@@ -23,9 +23,11 @@ beforeAll(async () => {
       import USStates from './client/src/pages/USStates';
       import USStatePage from './client/src/pages/USStatePage';
       import USCourses from './client/src/pages/USCourses';
+      import SeoLandingPage from './client/src/pages/SeoLandingPage';
       createRoot(document.getElementById('root')).render(<Switch>
         <Route path='/dashboard'>{()=><div className='us-page'><SiteNav currentPath='/dashboard'/></div>}</Route><Route path='/' component={USLanding}/><Route path='/us/resources' component={USResources}/><Route path='/us/teams' component={USTeams}/><Route path='/teams' component={USTeams}/><Route path='/us' component={USLanding}/><Route path='/us/states' component={USStates}/>
         <Route path='/us/states/:slug' component={USStatePage}/><Route path='/us/courses' component={USCourses}/>
+        <Route path='/courses/:courseKey' component={SeoLandingPage}/>
       </Switch>);` },
     alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
     plugins: [{ name: "isolate-external-services", setup(builder) {
@@ -79,7 +81,7 @@ async function fixture(path: string, width: number, check: (page: Page) => Promi
   });
   try {
     await page.goto(`https://${host}${path}`);
-    await page.locator(".us-page, [data-region-hero]").first().waitFor();
+    await page.locator(".us-page, [data-region-hero], .public-redesign-seo").first().waitFor();
     await check(page);
     expect(errors).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
@@ -349,6 +351,41 @@ for (const width of [390, 1440]) it(`retains state and stream through Resources 
     await resources.click();
     await page.waitForURL("**/us/resources?state=TX&stream=water-distribution");
     expect(await page.getByRole("link", {name:"State formula and exam references"}).getAttribute("href")).toBe("/us/states/texas?stream=water-distribution");
+  }, "echelonpass.com");
+});
+for (const width of [390, 1440]) it.each([
+  ["tx-water-b", "TX", "water-treatment"],
+  ["wpi-class1-wastewater", "VA", "wastewater-treatment"],
+])(`keeps public %s Pricing and footer on the exact course at ${width}px`, async (key, code, stream) => {
+  await fixture(`/courses/${key}?country=US&state=${code}&stream=${stream}`, width, async page => {
+    const catalogue = `/us/courses?country=US&state=${code}&stream=${stream}&usProduct=${key}`;
+    expect(await page.locator("footer").getByRole("link", { name: "US courses", exact: true }).getAttribute("href")).toBe(catalogue);
+    expect(await page.locator(".echelon-course-workspace").count()).toBe(0);
+    if (width < 1000) await page.getByRole("button", { name: "Open navigation menu" }).click();
+    const price = page.locator(width < 1000 ? ".echelon-mobile-pricing-link" : ".echelon-pricing-link");
+    expect(await price.getAttribute("href")).toBe(catalogue + "#course-prices");
+    await price.click();
+    await page.waitForURL(`**/us/courses?country=US&state=${code}&stream=${stream}&usProduct=${key}#course-prices`);
+    await page.locator(`[data-selected-course="${key}"]`).waitFor();
+  }, "echelonpass.com");
+});
+
+it.each([
+  ["kansas", "KS", "ks-water-supply"],
+  ["illinois", "IL", "il-water-supply"],
+  ["minnesota", "MN", "mn-water-supply"],
+])("retains distribution from %s through course details and phone Pricing", async (slug, code, key) => {
+  await fixture(`/us/states/${slug}?stream=water-distribution`, 390, async page => {
+    const details = page.locator(`[data-course-key="${key}"]`).getByRole("link", { name: /^Course details/ });
+    const href = `https://echelonpass.com/courses/${key}?country=US&state=${code}&stream=water-distribution`;
+    expect(await details.getAttribute("href")).toBe(href);
+    await page.goto(href);
+    await page.getByRole("button", { name: "Open navigation menu" }).click();
+    const price = page.locator(".echelon-mobile-pricing-link");
+    expect(await price.getAttribute("href")).toBe(`/us/courses?country=US&state=${code}&stream=water-distribution&usProduct=${key}#course-prices`);
+    await price.click();
+    await page.locator(`[data-selected-course="${key}"]`).waitFor();
+    expect(new URL(page.url()).searchParams.get("stream")).toBe("water-distribution");
   }, "echelonpass.com");
 });
 for (const width of [320, 390, 1440]) it(`shows only employer terms and verifies the manager at ${width}px`, async () => {

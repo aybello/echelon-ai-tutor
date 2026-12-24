@@ -48,3 +48,26 @@ it("keeps the selected Virginia treatment grade through the US homepage and less
     expect(usMarketingCatalogueHref("/us/courses", scope + "&lesson=" + bad)).toBe(course);
   }
 });
+
+it.each([
+  ["tx-water-b", "TX", "water-treatment"],
+  ["wpi-class1-wastewater", "VA", "wastewater-treatment"],
+  ["ks-water-supply", "KS", "water-distribution"],
+  ["il-water-supply", "IL", "water-distribution"],
+  ["mn-water-supply", "MN", "water-distribution"],
+])("keeps the public %s page's exact course and stream in marketing Pricing and footer links", (key, code, stream) => {
+  vi.stubGlobal("window", { location: { host: "echelonpass.com" } });
+  const path = `/courses/${key}`;
+  const search = `country=US&state=${code}&stream=${stream}&usProduct=tx-wastewater-a&token=private`;
+  const catalogue = `/us/courses?country=US&state=${code}&stream=${stream}&usProduct=${key}`;
+  expect(usMarketingCatalogueHref(path, search, "echelonpass.com")).toBe(catalogue);
+  const html = renderToStaticMarkup(createElement(SiteNav, { currentPath: `${path}?${search}` }));
+  expect(html).toContain(`href="${catalogue.replaceAll("&", "&amp;")}#course-prices" class="echelon-pricing-link"`);
+  expect(html).not.toContain("echelon-workspace-tabs");
+  expect(html).not.toContain("token=private");
+});
+
+it("does not attach a mismatched state or stream to a public shared course", () => {
+  expect(usMarketingCatalogueHref("/courses/wpi-class1-wastewater", "country=US&state=TX&stream=water-distribution", "echelonpass.com"))
+    .toBe("/us/courses?country=US&stream=wastewater-treatment&usProduct=wpi-class1-wastewater");
+});

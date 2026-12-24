@@ -84,7 +84,7 @@ it.each([
     expect([...html.matchAll(/data-course-key="([^"]+)"/g)][0][1]).toBe(key);
     const item = card(html, key);
     expect(item).toContain("Water Treatment and Distribution");
-    expect(item).toContain(`https://echelonpass.com/courses/${key}?country=US&amp;state=${code}`);
+    expect(item).toContain(`href="https://echelonpass.com/courses/${key}?country=US&amp;state=${code}&amp;stream=${stream}"`);
     expect(hero(html)).toContain(`href="/us/courses?state=${code}&amp;stream=${stream}#course-prices"`);
     expect(html).not.toContain("No state-matched course");
   }

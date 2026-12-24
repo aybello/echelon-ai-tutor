@@ -48,8 +48,8 @@ function renderCourses(query: string) {
   return renderToStaticMarkup(createElement(USCourses));
 }
 
-const courseLink = (key: string, state?: string) =>
-  `href="https://echelonpass.com/courses/${key}${state ? `?country=US&amp;state=${state}` : ""}"`;
+const courseLink = (key: string, state?: string, stream?: string) =>
+  `href="https://echelonpass.com/courses/${key}${state || stream ? `?country=US${state ? `&amp;state=${state}` : ""}${stream ? `&amp;stream=${stream}` : ""}` : ""}"`;
 /** One course card, or a failure naming the course that is missing. */
 function card(html: string, key: string) {
   const parts = html.split(`data-course-key="${key}"`);
@@ -173,7 +173,7 @@ describe("Course availability by state and stream", () => {
         for (const course of usCatalogueCourses(state, stream.key)) {
           const item = card(html, course.courseKey);
           expect(item).toContain(formatProductPrice(usCatalogueProduct(course)!));
-          expect(item).toContain(courseLink(course.courseKey, state.code));
+          expect(item).toContain(courseLink(course.courseKey, state.code, stream.key));
           expect(getCourseSeoPage(course.courseKey), course.courseKey).toBeDefined();
           // No card carries its own warning. The page and footer say it once.
           expect(item).not.toMatch(/not an official|confirmed|unconfirmed/i);
@@ -261,7 +261,7 @@ it("separates regional practice from course selection and rejects ambiguous filt
     expect(html).toContain("wastewater-collection&amp;grade=III");
     if (code === "NH" || code === "VT") {
       const key = usCatalogueCourses(US_STATE_CONFIGS[code], "wastewater-collection")[0].courseKey;
-      expect(card(html, key)).toContain(courseLink(key, code));
+      expect(card(html, key)).toContain(courseLink(key, code, "wastewater-collection"));
       const selected = renderCourses(`state=${code}${suffix}&usProduct=${key}`);
       expect(selected).not.toContain("data-newea-grade");
       expect(selected).toContain(`data-selected-course="${key}"`);
@@ -303,7 +303,7 @@ it("keeps a NEWEA grade visible when a pass key is stale, empty or ambiguous", (
       const html = renderCourses(`state=${state}&stream=wastewater-collection&grade=IV&usProduct=${product}`);
       expect(html).toContain('data-newea-grade="IV"');
       expect(html).not.toContain("data-selected-course");
-      expect(card(html, key)).toContain(courseLink(key, state));
+      expect(card(html, key)).toContain(courseLink(key, state, "wastewater-collection"));
     }
   }
 });
@@ -385,7 +385,7 @@ describe("US course discovery", () => {
       const html = renderDetails(state.slug, "");
       const links = [...html.matchAll(/href="https:\/\/echelonpass\.com\/courses\/([^"]+)"/g)].map(match => match[1]);
       const expected = usCatalogueCourses(state)
-        .map(course => `${course.courseKey}?country=US&amp;state=${state.code}`);
+        .map(course => `${course.courseKey}?country=US&amp;state=${state.code}&amp;stream=${course.track}`);
       expect(links.sort(), state.code).toEqual(expected.sort());
     }
     const nevada = renderDetails("nevada", "stream=wastewater-treatment");

@@ -22,6 +22,7 @@ import { getStateByCode, selectedUSCatalogueCourse, usCatalogueCourses } from "@
 import { hasNeweaPractice, neweaGrade } from "@/lib/newea";
 import { hasNYGuide, nyGrade } from "@/lib/nyWastewaterGuide";
 import SiteHomeLink from "./SiteHomeLink";
+import { usCataloguePassHref, usCatalogueProduct } from "@/lib/usCoursePass";
 
 export const ECHELON_LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/9KAR7mkGo7x7xavTEeEpiA/echelon-icon-v2_5c9ed3a7.webp";
 
@@ -133,6 +134,18 @@ function usCatalogueDestination(currentPath: string, search: string, hostname = 
   const state = getStateByCode(context.get("state"));
   const stream = context.get("stream") ?? undefined;
   const choices = state && stream ? usCatalogueCourses(state, stream) : undefined;
+  // Public detail pages remain marketing pages, but their catalogue links must
+  // select the course being viewed, not a stale query-string product.
+  const detailKey = /^\/courses\/([^/]+)$/.exec(path)?.[1];
+  const detail = detailKey && resolveCourseKey(detailKey);
+  if (detail && usCatalogueProduct(detail)) {
+    const detailStream = choices?.some(item => item.courseKey === detail.courseKey) ? stream : detail.track;
+    const lists = (candidate?: ReturnType<typeof getStateByCode>) => usCatalogueCourses(candidate, detailStream)
+      .some(item => item.courseKey === detail.courseKey);
+    const own = getStateByCode(statePracticeBank(detail.courseKey)?.stateCode);
+    const detailState = state && lists(state) ? state : own && lists(own) ? own : undefined;
+    if (lists(detailState)) return { href: usCataloguePassHref(detail, detailState, detailStream).split("#")[0], guideOnly: false };
+  }
   const guideOnly = !!choices && choices.length === 0 && (stream === "wastewater-treatment" || stream === "wastewater-collection");
   // Carry only a single valid selection. A course key must belong to this exact catalogue.
   if (state && choices && (statePath || path === "/us/courses" || path === "/us" || path === "/")

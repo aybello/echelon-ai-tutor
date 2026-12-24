@@ -1,0 +1,51 @@
+import { afterAll, beforeAll, expect, it } from "vitest";
+import { mkdtempSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { createServer, type ViteDevServer } from "vite";
+
+let server: ViteDevServer;
+let origin: string;
+
+beforeAll(async () => {
+  server = await createServer({
+    configFile: resolve("vite.config.ts"),
+    server: { host: "127.0.0.1", port: 0, strictPort: false, watch: null, hmr: false },
+    optimizeDeps: { noDiscovery: true, include: [] },
+  });
+  await server.listen();
+  const address = server.httpServer?.address();
+  if (!address || typeof address === "string") throw new Error("Missing isolated Vite HTTP listener");
+  origin = `http://127.0.0.1:${address.port}`;
+}, 30000);
+
+afterAll(async () => { await server?.close(); });
+
+it.each(["content/us-banks", "content/us-banks-addenda", "content/us-banks-v2"])(
+  "rejects actual staged files under %s through /@fs/", async directory => {
+    const file = readdirSync(directory, { recursive: true })
+      .map(name => resolve(directory, String(name)))
+      .find(path => path.endsWith(".json") && statSync(path).isFile());
+    expect(file, `Missing staged fixture in ${directory}`).toBeDefined();
+    const response = await fetch(`${origin}/@fs/${file}`);
+    expect(response.status).toBe(403);
+  },
+);
+
+it("rejects private environment files", async () => {
+  const directory = mkdtempSync(resolve("vite-private-fixture-"));
+  try {
+    const file = resolve(directory, ".env");
+    writeFileSync(file, "TEST_ONLY_PRIVATE_MARKER=synthetic\n", { flag: "wx" });
+    const response = await fetch(`${origin}/@fs/${file}`);
+    expect(response.status).toBe(403);
+  } finally {
+    rmSync(directory, { recursive: true });
+  }
+});
+
+it("still serves legitimate shared application modules", async () => {
+  const response = await fetch(`${origin}/@fs/${resolve("shared/usStateNames.ts")}`);
+  expect(response.status).toBe(200);
+  expect(response.headers.get("content-type")).toContain("javascript");
+  expect(await response.text()).toContain("US_STATE_NAMES");
+});

@@ -67,7 +67,7 @@ export function usCourseCardDetails(course: CourseEntry, state?: USStateConfig, 
     description: state ? description(course, state, grade) : COURSE_CARD_DESCRIPTION,
     price: formatProductPrice(product),
     term: COURSE_CARD_TERM,
-    href: usCourseDetailHref(course.courseKey, state) ?? usCataloguePassHref(course, state, stream),
+    href: usCourseDetailHref(course.courseKey, state, stream) ?? usCataloguePassHref(course, state, stream),
     lesson: lesson && { href: lesson.href, label: lesson.link },
   };
 }
@@ -119,5 +119,9 @@ export function usStateCards(state: USStateConfig, inventory: OperatorInventory,
     });
     return found.filter(card => card !== undefined);
   });
-  return [...new Map(cards.map(card => [card.key, card])).values()];
+  const unique = new Map<string, StateCard>();
+  for (const card of cards) {
+    if (!unique.has(card.key)) unique.set(card.key, card);
+  }
+  return [...unique.values()];
 }
