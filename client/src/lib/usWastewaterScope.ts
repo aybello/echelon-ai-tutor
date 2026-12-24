@@ -47,7 +47,6 @@ export const independentWastewaterScope: Readonly<Record<string, string>> = {
 export const independentCourseScope: Readonly<Record<string, string>> = {
   ...independentWastewaterScope,
   "de-water-distribution": "Base license and distribution endorsement practice. The separate Distribution License covers oversight without treatment plant duties. Check your assignment with the Office of Drinking Water.",
-  "ks-water-supply": "Water supply practice for Small System and Classes I through IV. Treatment and distribution topics share this bank.",
   "mn-water-supply": "Waterworks Classes E through A. Treatment and distribution practice share this bank. Check your assignment with the Minnesota Department of Health.",
   "de-water-treatment": "Base license and treatment endorsement practice. Match your study plan to the processes you operate. Distribution has a separate practice bank.",
   "ne-water-operator-grade-iv": "Distribution practice for Nebraska’s Grade IV public water system operator license. The treatment course covers a different set of topics in the same licensing program.",

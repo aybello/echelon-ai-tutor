@@ -219,7 +219,7 @@ export function usCourseChoiceLabel(state: USStateConfig | undefined, course: Co
 const combinedWaterPractice = new Map([
   ["il-water-supply", "Practice treatment and distribution for Illinois community water supplies. Class D focuses on pumping, storage and distribution."],
   ["mn-water-supply", "Minnesota combines treatment and distribution in one water supply certification program for Classes A through E."],
-  ["ks-water-supply", "Practice treatment and distribution for the KDHE water supply program. The voluntary KWEA Distribution Systems exam is separate."],
+  ["ks-water-supply", "Practice treatment and distribution for KDHE Small System and Classes I through IV. The voluntary KWEA Distribution Systems exam is separate."],
 ]);
 
 export function combinedUSWaterPracticeScope(courseKey: string): string | undefined {
