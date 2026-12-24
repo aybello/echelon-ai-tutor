@@ -1,5 +1,5 @@
 import type { USStateResearch } from "./usExamRouting";
-/** Program evidence from October 11, 2026 with targeted updates through December 24, 2026. Unresolved claims do not enable state-matched links. Georgia has verified standardized subsets with unresolved specialist exams, recorded as mixed. */
+/** Program evidence from October 11, 2026 with targeted updates through December 24, 2026. Unresolved claims do not enable state-matched links. Georgia and Tennessee have verified standardized subsets with unresolved specialist exams, recorded as mixed. */
 export const US_EXAM_RESEARCH: USStateResearch[] = [
   {
     "code": "AL",
@@ -570,6 +570,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://adeq.state.ar.us/water/wwl/pdfs/committee_minutes/2025/awlc_2025_september-meeting-minutes_approved.pdf",
             "title": "Arkansas Wastewater Licensing Committee · September 9, 2025 minutes",
             "evidence": "Item VI.C records a successful motion recommending a return from ABC/WPI Class IV to a state exam. The minutes give no effective date for the change."
+          },
+          {
+            "title": "Arkansas Environmental Training Academy · Municipal Class IV wastewater review",
+            "url": "https://www.aeta.sautech.edu/class-iv-wastewater-course-details-schedule",
+            "evidence": "Southern Arkansas University Tech describes an ABC Municipal Class IV review developed in partnership with DEQ. The 24 hours are training time and the listing gives no effective date for the exam change."
           }
         ],
         "stream": "wastewater-treatment",
@@ -675,32 +680,32 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://www.waterboards.ca.gov/water_issues/programs/operator_certification/operator_certification.html",
         "examSystem": "unverified",
         "localLevels": "Wastewater Treatment Plant Operator Grade I, Grade II, Grade III, Grade IV, Grade V; Operator-in-Training (OIT) is a separate status, not an additional examination grade",
-        "note": "Grades I to V have 80, 90, 61, 64 and 70 questions respectively. Allow 2½ hours for I or II, 3½ for III and four for IV or V. The overall minimums in grade order are 94.5/135, 105/150, 68/97, 90/128 and 98/140 points. You must also earn at least half the math points. The computer exam provides an on-screen calculator and formula sheets.",
+        "note": "Grades I to V have 80, 90, 61, 64 and 70 questions respectively. Allow 2½ hours for I or II, 3½ for III and four for IV or V. The overall minimums in grade order are 94.5/135, 105/150, 68/97, 90/128 and 98/140 points. You must also earn at least half the math points. The computer exam provides an on-screen calculator and formula sheets. A passing result is valid for four years from the date on your results notice.",
         "sources": [
           {
             "url": "https://www.waterboards.ca.gov/water_issues/programs/operator_certification/docs/grade1.pdf",
             "title": "California State Water Board — Wastewater Grade I exam outline",
-            "evidence": "150 minutes. 45 true/false, 25 multiple choice and 10 math questions. Minimum 94.5/135 overall and 20/40 on math."
+            "evidence": "150 minutes. 45 true/false, 25 multiple choice and 10 math questions. Minimum 94.5/135 overall and 20/40 on math. True/false items carry one point, ordinary multiple choice two and math four."
           },
           {
             "url": "https://www.waterboards.ca.gov/water_issues/programs/operator_certification/docs/grade_ii.pdf",
             "title": "California State Water Board — Wastewater Grade II exam outline",
-            "evidence": "150 minutes. 50 true/false, 30 multiple choice and 10 math questions. Minimum 105/150 overall and 20/40 on math."
+            "evidence": "150 minutes. 50 true/false, 30 multiple choice and 10 math questions. Minimum 105/150 overall and 20/40 on math. True/false items carry one point, ordinary multiple choice two and math four."
           },
           {
             "url": "https://www.waterboards.ca.gov/water_issues/programs/operator_certification/docs/grade_iii.pdf",
             "title": "California State Water Board — Wastewater Grade III exam outline",
-            "evidence": "210 minutes. 25 true/false, 20 multiple choice, six multiple-choice essay items and 10 math questions. Minimum 68/97 overall and 10/20 on math."
+            "evidence": "210 minutes. 25 true/false, 20 multiple choice, six multiple-choice essay items and 10 math questions. Minimum 68/97 overall and 10/20 on math. True/false items carry one point and all other items two."
           },
           {
             "url": "https://www.waterboards.ca.gov/water_issues/programs/operator_certification/docs/grade_iv.pdf",
             "title": "California State Water Board — Wastewater Grade IV exam outline",
-            "evidence": "240 minutes. 25 multiple choice, 24 multiple-choice essay items and 15 math questions. Minimum 90/128 overall and 15/30 on math."
+            "evidence": "240 minutes. 25 multiple choice, 24 multiple-choice essay items and 15 math questions. Minimum 90/128 overall and 15/30 on math. Each question carries two points."
           },
           {
             "url": "https://www.waterboards.ca.gov/water_issues/programs/operator_certification/docs/grade_v.pdf",
             "title": "California State Water Board — Wastewater Grade V exam outline",
-            "evidence": "240 minutes. 25 multiple choice, 29 multiple-choice essay items and 16 math questions. Minimum 98/140 overall and 16/32 on math."
+            "evidence": "240 minutes. 25 multiple choice, 29 multiple-choice essay items and 16 math questions. Minimum 98/140 overall and 16/32 on math. Each question carries two points."
           },
           {
             "url": "https://www.waterboards.ca.gov/water_issues/programs/operator_certification/docs/cbt_process_overview.pdf",
@@ -731,6 +736,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://www.waterboards.ca.gov/water_issues/programs/operator_certification/docs/cbt_faqs.pdf",
             "title": "California State Water Board · Computer-based testing FAQs",
             "evidence": "Questions 8 and 9 describe the on-screen calculator and the two versions of the equivalents and formulas sheet provided to wastewater candidates."
+          },
+          {
+            "title": "California State Water Board · Wastewater Operator Certification FAQ, question 17",
+            "url": "https://www.waterboards.ca.gov/water_issues/programs/operator_certification/docs/faqs.pdf",
+            "evidence": "Question 17 gives a four-year validity period from the date on the results notice, matching § 3701.2(c). Use current computer-testing guidance for scheduling."
           }
         ],
         "stream": "wastewater-treatment",
@@ -1109,6 +1119,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://regulations.justia.com/states/delaware/title-7/7000/7200/7204/section-7204-7-0/",
             "title": "7 Delaware Administrative Code 7204 § 7 · Examinations (Justia)",
             "evidence": "The Board or its designee prepares written wastewater facility examinations, with an alternate format available by Board determination. This section does not describe a separate sewer exam."
+          },
+          {
+            "title": "Delaware DNREC · Wastewater operator certification board FAQ",
+            "url": "https://dnrec.delaware.gov/water/boards/wastewater-operators/",
+            "evidence": "The Board specifies written exams in February, May, August and November for facility Classes I–IV, with a 75% pass mark. It does not identify a collection-specific examination."
           }
         ],
         "stream": "wastewater-collection",
@@ -1184,7 +1199,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://floridadep.gov/water/certification-restoration/content/water-and-domestic-wastewater-operator-certification",
         "examSystem": "unverified",
         "localLevels": "Class D, Class C, Class B, Class A (ascending), for domestic wastewater treatment.",
-        "note": "Florida’s domestic wastewater Class D exam has 50 multiple-choice questions in two hours. Classes C, B and A have 100 each in three hours. The passing mark is 70% and DEP normally uses PSI computer testing.",
+        "note": "For domestic wastewater, Class D has 50 multiple-choice questions in two hours. Classes C, B and A have 100 each in three hours. Scored questions carry equal weight and the passing mark is 70%. DEP normally uses PSI computer testing and provides formula sheets. Incarcerated candidates can apply for paper testing through Corrections.",
         "sources": [
           {
             "url": "https://floridadep.gov/sites/default/files/ocp_handbook%20July%202026.pdf",
@@ -1204,7 +1219,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           {
             "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-602-580",
             "title": "Florida Administrative Code 62-602.580 — Use of Operator Examinations (Cornell LII)",
-            "evidence": "Subsection (1) permits development by or for the department or use of national exams. It does not identify which form each class currently receives."
+            "evidence": "Subsection (1) permits development by or for the department or use of national exams. It does not identify which form each class currently receives. For written exams developed by or for DEP, subsection (4) permits unidentified unscored trials up to the larger of ten or 20% of the total, with no extra time. This is a ceiling only."
           },
           {
             "url": "https://floridadep.gov/sites/default/files/operator-exam-content-area_1.pdf",
@@ -1215,6 +1230,16 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://adeq.state.ar.us/water/wwl/pdfs/committee_minutes/2024/AWLC_April_2024_minutes.pdf",
             "title": "Arkansas Wastewater Licensing Committee · April 30, 2024, item V.A.3",
             "evidence": "The committee described a Florida Class A test as state generated and administered in a reciprocity case. That does not establish current authorship for every Florida class."
+          },
+          {
+            "title": "Florida DEP · Examination Application Overview",
+            "url": "https://floridadep.gov/water/certification-restoration/content/examination-application-overview",
+            "evidence": "Sections 3, 5 and 6 cover scheduling computer exams after approval, paper testing through Corrections with a 90-day application deadline, and formula sheets supplied during the exam."
+          },
+          {
+            "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-602-500",
+            "title": "Florida Administrative Code 62-602.500 · Exam materials and weighting, via Cornell LII",
+            "evidence": "Subsections (4) and (5) establish DEP ownership and review of content and equally weighted multiple-choice questions. They do not identify the item writer."
           }
         ],
         "stream": "wastewater-treatment",
@@ -1546,6 +1571,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://health.hawaii.gov/wastewater/files/2013/06/ceucreditsrepeats.pdf",
             "title": "Hawaiʻi Department of Health · Training courses approved for repeat credit",
             "evidence": "The training list includes course 104, Wastewater Collection System, among treatment continuing education topics. Course credit alone cannot establish a collection license."
+          },
+          {
+            "title": "Hawaiʻi Department of Health · February 2027 Kauaʻi exam application",
+            "url": "https://health.hawaii.gov/wastewater/files/2026/12/Form-1-Only-KAUAI-Rev-2027.pdf",
+            "evidence": "Section B lists Grades 1–4. The employment section requests only treatment plant operations experience. This application does not establish a separate collection exam."
           }
         ],
         "stream": "wastewater-collection",
@@ -1675,6 +1705,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://legislature.idaho.gov/statutesrules/idstat/title54/t54ch24/sect54-2406/",
             "title": "Idaho Code § 54-2406 · Board powers and duties",
             "evidence": "The Board is required to conduct written examinations. The statute does not name a test author."
+          },
+          {
+            "title": "Idaho Board of Drinking Water and Wastewater Professionals · February 8, 2023 minutes",
+            "url": "https://dopl.idaho.gov/wp-content/uploads/2023/05/WWP_MINUTES_2023-02-08-APPROVED.pdf",
+            "evidence": "The examination supervisor described joint ABC and PSI work developing an exam for drinking water and wastewater professionals. No treatment grade mapping or launch date is given."
           }
         ],
         "stream": "wastewater-treatment",
@@ -1686,7 +1721,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://dopl.idaho.gov/wwp/",
         "examSystem": "unverified",
         "localLevels": "Wastewater Collections Operator: Operator-In-Training; Class I Restricted; Class I; Class II; Class III; Class IV. Very Small Wastewater Systems is a separate combined-system credential, not a numbered collection class.",
-        "note": "Idaho lists collection Classes I–IV separately from treatment. Schedule the written exam for your eligible class through PSI. Scores are valid for one year, so confirm the time limit and passing mark for your class before booking.",
+        "note": "Choose collection Class I–IV based on your system’s rating. Responsible charge of both treatment and collection generally requires both licenses, with an exception for qualifying very small systems. Schedule your written test through PSI. Scores are valid for one year. Confirm your time limit and passing mark with the Board.",
         "sources": [
           {
             "url": "https://www2.deq.idaho.gov/water/TrainingEventCalendar/Events/EventDetails?eventId=5941",
@@ -1727,6 +1762,16 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://dopl.idaho.gov/wp-content/uploads/2026/07/WWP-Minutes-2026-06-24.pdf",
             "title": "Idaho Board of Drinking Water and Wastewater Professionals · June 24, 2026 minutes",
             "evidence": "The Board confirms that from July 1, 2026, scores expire one year from the examination date."
+          },
+          {
+            "title": "Idaho DEQ · IDAPA 58.01.16.203.01, effective July 2026",
+            "url": "https://adminrules.idaho.gov/rules/current/58/580116.pdf",
+            "evidence": "A responsible-charge operator needs the appropriate license at or above the system classification. A single very small system license can cover both functions in a qualifying system."
+          },
+          {
+            "title": "Idaho DEQ · Public wastewater collection system classification worksheet",
+            "url": "https://www2.deq.idaho.gov/admin/LEIA/api/document/download/6044",
+            "evidence": "The rating key separates Classes I–IV from the very small system category. The point bands are facility ratings, not exam scores."
           }
         ],
         "stream": "wastewater-collection",
@@ -2702,6 +2747,21 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://mde.maryland.gov/programs/permits/EnvironmentalBoards/Documents/WWSO-MeetingsStarting2021July/WWSO-2026-10-15-Minutes.pdf",
             "title": "Maryland Board of Waterworks and Waste Systems Operators · October 15, 2026 minutes",
             "evidence": "Third-quarter reports confirm both paper and online AMP wastewater and industrial wastewater exams in July, August and September 2026."
+          },
+          {
+            "title": "Maryland Board of Public Works · April 3, 2024 action agenda, item 55-S, pp. 193–194",
+            "url": "https://bpw.maryland.gov/MeetingDocs/2024-Apr-3-Agenda.pdf",
+            "evidence": "The award entry for contract U00B4600007 names Water Professionals International for water, wastewater and industrial wastewater testing. Its stated term ends June 30, 2026."
+          },
+          {
+            "title": "Maryland Board of Waterworks and Waste Systems Operators · October 17, 2024 minutes",
+            "url": "https://mde.maryland.gov/programs/permits/EnvironmentalBoards/Documents/WWSO-MeetingsStarting2021July/WWSO-2024-10-17-Minutes.pdf",
+            "evidence": "The minutes record the new wastewater 5A examination in use by PSI. This is a dated delivery reference."
+          },
+          {
+            "url": "https://bpw.maryland.gov/MeetingDocs/2024-Apr-3-Summary.pdf",
+            "title": "Maryland Board of Public Works · April 3, 2024 award summary",
+            "evidence": "Item 55-S records approval of the WPI award. Its original term ran through June 30, 2026. The award alone does not establish the supplier today."
           }
         ],
         "stream": "wastewater-treatment",
@@ -2713,7 +2773,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://mde.maryland.gov/programs/permits/environmentalboards/pages/bww.aspx",
         "examSystem": "unverified",
         "localLevels": "Class 1 covers gravity flow. Class 2 covers gravity flow with pumped or vacuum flow.",
-        "note": "Class 1 covers gravity systems. Class 2 includes pumped or vacuum flow. The application lists Class 2, with 69.5% required to pass. The Board reported a test change in 2026. Check the current version and whether a separate credential applies if certified treatment staff supervise your system.",
+        "note": "Class 1 covers gravity systems. Class 2 includes pumped or vacuum flow. The application lists Class 2, with 69.5% required to pass. The Board reported a test change in 2026. Confirm the current paper or computer options and whether you need a separate credential if certified treatment staff supervise your system.",
         "sources": [
           {
             "url": "https://regs.maryland.gov/us/md/exec/comar/26.06.01.10",
@@ -2759,6 +2819,26 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://mde.maryland.gov/programs/permits/EnvironmentalBoards/Documents/WWSO-MeetingsStarting2021July/WWSO-2026-9-17-Minutes.pdf",
             "title": "Maryland Board · September 17, 2026 minutes",
             "evidence": "During the Short Course discussion the Board recorded a recent change to the collections test and question order. The minutes do not confirm the present form or supplier."
+          },
+          {
+            "title": "Maryland Department of the Environment · Operator Training and Examinations",
+            "url": "https://mde.maryland.gov/programs/Water/water_supply/Pages/OperatorTrainingandExaminations.aspx",
+            "evidence": "The Computer Based Testing section describes electronic testing for all categories coordinated through ABC and continued paper availability. The page references an older schedule, so confirm current options with the Board."
+          },
+          {
+            "title": "Maryland operator board · PSI testing locations and fees",
+            "url": "https://mde.maryland.gov/programs/permits/EnvironmentalBoards/Documents/WWSO-PSI-Locations.pdf",
+            "evidence": "The Board directs candidates to the Maryland PSI listing for computer test costs and centers. It does not specify who writes the current collection exam."
+          },
+          {
+            "title": "Maryland Board of Public Works · April 3, 2024 action agenda, item 55-S, pp. 193–194",
+            "url": "https://bpw.maryland.gov/MeetingDocs/2024-Apr-3-Agenda.pdf",
+            "evidence": "The award entry for contract U00B4600007 names Water Professionals International for water, wastewater and industrial wastewater testing. Its stated term ends June 30, 2026."
+          },
+          {
+            "url": "https://bpw.maryland.gov/MeetingDocs/2024-Apr-3-Summary.pdf",
+            "title": "Maryland Board of Public Works · April 3, 2024 award summary",
+            "evidence": "Item 55-S records approval of the WPI award. Its original term ran through June 30, 2026. The award alone does not establish the supplier today."
           }
         ],
         "stream": "wastewater-collection",
@@ -3334,7 +3414,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://dnr.mo.gov/water/business-industry-other-entities/professional-certifications-training/drinking-wastewater-operator",
         "examSystem": "unverified",
         "localLevels": "Wastewater D, C, B and A",
-        "note": "Through December 31, 2026, Missouri wastewater exams D, C, B and A each list 100 single-answer questions worth 100 points in total. State rules set a 70% passing mark. On January 1, 2027, the grades switch to WPI Classes 1, 2, 3 and 4 respectively, with 100 scored and 10 unscored questions.",
+        "note": "Through December 31, 2026, Missouri wastewater exams D, C, B and A each list 100 single-answer questions worth 100 points in total. State rules set a 70% passing mark. On January 1, 2027, the grades switch to WPI Classes 1, 2, 3 and 4 respectively, with 100 scored and 10 unscored questions. DNR allows one year from application to complete the exam.",
         "sources": [
           {
             "url": "https://gowpi.org/wp-content/uploads/2025/06/WastewaterTreatment-%E2%80%93-Class-1.pdf",
@@ -3385,6 +3465,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://gowpi.org/wp-content/uploads/2025/06/WastewaterTreatment-%E2%80%93-Class-4.pdf",
             "title": "WPI · Wastewater Treatment Operator Class IV criteria",
             "evidence": "Class IV totals 100 scored questions and permits up to ten additional unscored pretest questions. Missouri DNR specifically lists ten from January 2027."
+          },
+          {
+            "title": "Missouri DNR · Operator examination application MO 780-1089, April 2026",
+            "url": "https://dnr.mo.gov/sites/dnr/files/vfc/2026/09/main/780-1089-application-examination-drinking-water-treatment-distribution-wastewater-concentrated-animal-feeding-operations-waste-management-systems-operator-certificate.pdf",
+            "evidence": "Page 1 offers a test center or remote proctoring. The completion window is one year from the application date. Rescheduling requires 48 hours’ notice to avoid a fresh application and fee."
           }
         ],
         "stream": "wastewater-treatment",
@@ -3590,6 +3675,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://mca.legmt.gov/bills/MCA/title_0370/chapter_0420/part_0010/section_0020/0370-0420-0010-0020.html",
             "title": "Montana Code Annotated § 37-42-102 · Definitions",
             "evidence": "The definition of wastewater treatment plant refers to removal of harmful constituents. A public sewage system can include such a plant without every collection function being treatment."
+          },
+          {
+            "title": "Montana DEQ · Water and wastewater certification classes",
+            "url": "https://deq.mt.gov/files/Water/WQInfo/Documents/opcert/docs/DW_WW_Classifications.docx",
+            "evidence": "The wastewater table assigns C to treatment, D to industrial treatment and E to on-site systems. It does not list an independent sewer collection class."
           }
         ],
         "stream": "wastewater-collection",
@@ -4122,6 +4212,21 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "title": "New Jersey Administrative Code §7:10A-1.3 — Examining board (Cornell LII)",
             "url": "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-10A-1-3",
             "evidence": "The Board of Examiners assists NJDEP with preparation and administration. This role does not identify who supplies questions or which form a candidate receives."
+          },
+          {
+            "title": "North Carolina WPCSOCC — February 13, 2026 meeting, reciprocity item 26021312",
+            "url": "https://www.deq.nc.gov/water-resources/pws/ww-operator-certification/20260213-wpcsocc-meeting-summarypdf/download?attachment",
+            "evidence": "Page 2 records an ABC examination for a New Jersey applicant seeking North Carolina PC-2. It does not identify an originating S or N license or prove which examinations NJDEP uses today."
+          },
+          {
+            "url": "https://dep.nj.gov/watersupply/drinking-water-systems/training-certification/water-wastewater-system-operator-licensing/",
+            "title": "NJDEP · Water and wastewater system operator licensing, October 2026 review",
+            "evidence": "The earlier review recorded an ABC/PSI announcement covering water and wastewater. The page could not be reread this time. It did not specify a current form for each grade."
+          },
+          {
+            "url": "https://gowpi.org/wp-content/uploads/2022/04/WastewaterTestingServiceExamEquivalencyChart0709.pdf",
+            "title": "ABC · Wastewater testing reciprocity chart, July 2009",
+            "evidence": "Page 2 lists New Jersey treatment and collection grades 1–4 and industrial I–IV. This is historical reciprocity information only."
           }
         ],
         "stream": "wastewater-treatment",
@@ -4133,7 +4238,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://dep.nj.gov/watersupply/drinking-water-systems/training-certification/water-wastewater-system-operator-licensing/",
         "examSystem": "unverified",
         "localLevels": "Public Wastewater Collection System: C-1, C-2, C-3, C-4 (also written C1–C4).",
-        "note": "Choose C for public collection. C-2 through C-4 require approved advanced training or a waiver for equivalent training. If you fail the same exam three times, submit proof that you retook and passed the required approved course before a fourth attempt. State rules allow written or oral questions, or both.",
+        "note": "Choose C for public collection. C-2 through C-4 require approved advanced training or a waiver for equivalent training. After three failures on the same exam, provide proof that you repeated and passed the required approved course. State rules require at least two exam offerings per year and allow written or oral questions, or both.",
         "sources": [
           {
             "url": "https://regulations.justia.com/states/new-jersey/title-7/chapter-10a/subchapter-1/section-7-10a-1-4/",
@@ -4164,6 +4269,21 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "title": "New Jersey Administrative Code §7:10A-1.3 — Examining board (Cornell LII)",
             "url": "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-10A-1-3",
             "evidence": "The Board of Examiners assists NJDEP with preparation and administration. This role does not identify who supplies questions or which form a candidate receives."
+          },
+          {
+            "title": "N.J.A.C. 7:10A-1.4 · Examinations, via Cornell LII",
+            "url": "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-10A-1-4",
+            "evidence": "Subsections (a) through (c) require offerings at least twice annually, allow written and oral questions and place preparation, delivery and scoring under departmental procedures with Board advice."
+          },
+          {
+            "url": "https://dep.nj.gov/watersupply/drinking-water-systems/training-certification/water-wastewater-system-operator-licensing/",
+            "title": "NJDEP · Water and wastewater system operator licensing, October 2026 review",
+            "evidence": "The earlier review recorded an ABC/PSI announcement covering water and wastewater. The page could not be reread this time. It did not specify a current form for each grade."
+          },
+          {
+            "url": "https://gowpi.org/wp-content/uploads/2022/04/WastewaterTestingServiceExamEquivalencyChart0709.pdf",
+            "title": "ABC · Wastewater testing reciprocity chart, July 2009",
+            "evidence": "Page 2 lists New Jersey treatment and collection grades 1–4 and industrial I–IV. This is historical reciprocity information only."
           }
         ],
         "stream": "wastewater-collection",
@@ -4481,7 +4601,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://www.deq.nc.gov/about/divisions/water-resources/operator-certification/wastewater-operator-certification",
         "examSystem": "unverified",
         "localLevels": "Biological Grade 1 (WW1), Grade 2 (WW2), Grade 3 (WW3), Grade 4 (WW4); Physical/Chemical Grade 1 (PC1), Grade 2 (PC2). Additional ungraded specialties: Surface Irrigation (SI), Subsurface (SS), Land Application (LA).",
-        "note": "For Biological WW1–WW4, use the outline for your grade and bring photo ID for the proctored exam. All Commission exams require 70% of available points. The three-hour, 50-question multiple-choice format is documented for Surface Irrigation, so check timing separately for your treatment grade. Hours in the course outline describe training time.",
+        "note": "Physical-Chemical I and Surface Irrigation each have 50 multiple-choice questions in three hours. About four questions involve math on Physical-Chemical I. For Biological WW1–WW4 or Physical-Chemical II, confirm the time and count for your own grade. All Commission exams require 70% of available points. Bring photo ID.",
         "sources": [
           {
             "url": "https://www.deq.nc.gov/about/divisions/water-resources/operator-certification/wastewater-operator/ww-and-aw-operator-exam-information",
@@ -4537,6 +4657,16 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://www.deq.nc.gov/water-resources/pws/ww-operator-certification/20260508-wpcsocc-meeting-summarypdf/download?attachment",
             "title": "North Carolina WPCSOCC · May 8, 2026 meeting summary",
             "evidence": "Item 26050822 describes scanning exams, grading and recording results in BIMS. This documents local processing without identifying the item writer."
+          },
+          {
+            "title": "North Carolina DEQ · Physical Chemical Grade 1 rules summary, September 21, 2026",
+            "url": "https://www.deq.nc.gov/water-resources/pws/ww-operator-certification/pc1rulessummaryhandoutpdf/download?attachment",
+            "evidence": "The Math & Exam Logistics section gives 50 multiple-choice questions with about four math problems, a 70% pass mark, a supplied formula sheet and a calculator allowance. Phones are prohibited."
+          },
+          {
+            "title": "North Carolina DEQ · Physical Chemical Grade 1 rules and regulations presentation, September 2026",
+            "url": "https://www.deq.nc.gov/water-resources/pws/ww-operator-certification/202609-pc1-rules-regspptx/download?attachment",
+            "evidence": "Slides 10 and 11 allow three hours, provide scratch paper and a formula sheet, and instruct candidates to bring a calculator."
           }
         ],
         "stream": "wastewater-treatment",
@@ -4548,7 +4678,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://www.deq.nc.gov/about/divisions/water-resources/operator-certification/wastewater-operator-certification",
         "examSystem": "unverified",
         "localLevels": "Collections Grade 1 (CS1), Grade 2 (CS2), Grade 3 (CS3), Grade 4 (CS4).",
-        "note": "For CS1–CS4, postmark the application at least 30 days ahead and bring photo ID. Practice slope and volume with DEQ’s collection formula sheet, the only one provided for the exam. The passing mark is 70% of available points.",
+        "note": "For CS1–CS4, postmark your application at least 30 days ahead and bring photo ID. Practice slope and volume with DEQ’s collection formula sheet, the only sheet allowed on the exam. You need 70% of available points. If you fall short, the Commission offers one scheduled review outside the 30 days before an upcoming exam.",
         "sources": [
           {
             "url": "https://www.deq.nc.gov/about/divisions/water-resources/operator-certification/wastewater-operator/ww-and-aw-operator-exam-information",
@@ -4584,6 +4714,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://www.deq.nc.gov/water-resources/pws/ww-operator-certification/202105-math-formulas-ww-cs-pcpdf/download?attachment",
             "title": "North Carolina DEQ · Math formulas for wastewater, collections and physical chemical exams",
             "evidence": "DEQ’s collection formula sheet includes pipe and tank geometry, slope and percent slope. The exam program permits the supplied sheet only."
+          },
+          {
+            "title": "15A NCAC 08G .0505 · Examination reviews, via Justia",
+            "url": "https://regulations.justia.com/states/north-carolina/title-15a/chapter-08/subchapter-g/section-0500/section-08g-0505/",
+            "evidence": "The Commission designates one review opportunity after a failure. No review is allowed within 30 days of an upcoming exam. Reports include topics and item outcomes without the actual questions."
           }
         ],
         "stream": "wastewater-collection",
@@ -4658,12 +4793,12 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://deq.nd.gov/MF/OperatorCertification/",
         "examSystem": "unverified",
         "localLevels": "Grade IA, Grade I, Grade II, Grade III, Grade IV; corresponding wastewater-treatment facility Classes IA, I, II, III, IV.",
-        "note": "DEQ’s guide for IA–II includes true/false and multiple-choice examples for Grade I. Its III–IV guide includes multiple-choice examples for Grade III. Check your appointment for the test method and duration because 8 a.m. to noon is the usual Bismarck session window.",
+        "note": "You need 70% to pass. DEQ must approve your application 15 days before the exam. Use the IA–II or III–IV treatment guide for your grade. Check your appointment for the test method and duration. The usual 8 a.m. to noon window in Bismarck covers the exam session. One retake is allowed within a year of the original test with a new application and fee.",
         "sources": [
           {
             "url": "https://www.legis.nd.gov/information/acdata/pdf/33.1-19-01.pdf",
             "title": "North Dakota Administrative Code 33.1-19-01 · Operator certification",
-            "evidence": "Section 05 requires a separate exam for each classification. DEQ can choose written, oral or electronic testing and may designate a grading service."
+            "evidence": "Sections 04 and 05 require approval 15 days before the exam. Applications last six months. DEQ can choose written, oral or electronic testing by class. One retake within a year of the first exam requires a new application and fee."
           },
           {
             "url": "https://deq.nd.gov/MF/OperatorCertification/Training.aspx",
@@ -4689,6 +4824,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://deq.nd.gov/Publications/MF/OperatorTrainingGuides/SG-WWT-III-and-IV.wpd.pdf",
             "title": "North Dakota DEQ · Wastewater Treatment Plant Operators, Grades III and IV",
             "evidence": "The advanced guide includes sample multiple-choice items for Grade III. The examples do not specify a fixed format or count for the live test."
+          },
+          {
+            "title": "North Dakota DEQ · System Requirements for Employing Certified Water and Wastewater Operators",
+            "url": "https://deq.nd.gov/Publications/MF/SystemRequirementsForEmployingCertifiedOperators.pdf?v=3",
+            "evidence": "Page 3, Becoming Certified, A(d), requires an exam score of 70% or higher. The guide covers water treatment, distribution, wastewater treatment and collection. Current rules govern application approval deadlines."
           }
         ],
         "stream": "wastewater-treatment",
@@ -4700,12 +4840,12 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://deq.nd.gov/MF/OperatorCertification/",
         "examSystem": "unverified",
         "localLevels": "Grade IA, Grade I, Grade II, Grade III, Grade IV; corresponding wastewater-collection-and-transfer Classes IA, I, II, III, IV.",
-        "note": "Use DEQ’s IA–II guide for pumping time and trench volume, or its III–IV guide for advanced questions such as wet-well flow. North Dakota permits written, oral or electronic testing. Check the mode and time limit on your exam notice.",
+        "note": "DEQ must approve your application 15 days before the exam. The passing mark is 70%. Use the IA–II guide for pumping time and trench volume or the III–IV guide for wet-well flow. Check your notice for the time limit and whether the exam is written, oral or electronic. One retake is allowed within a year of the original exam with a new application and fee.",
         "sources": [
           {
             "url": "https://www.legis.nd.gov/information/acdata/pdf/33.1-19-01.pdf",
             "title": "North Dakota Administrative Code 33.1-19-01 · Operator certification",
-            "evidence": "Section 05 requires a separate exam for each classification. DEQ can choose written, oral or electronic testing and may designate a grading service."
+            "evidence": "Sections 04 and 05 require approval 15 days before the exam. Applications last six months. DEQ can choose written, oral or electronic testing by class. One retake within a year of the first exam requires a new application and fee."
           },
           {
             "url": "https://deq.nd.gov/MF/OperatorCertification/Training.aspx",
@@ -4731,6 +4871,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://deq.nd.gov/Publications/MF/OperatorTrainingGuides/SG-WWC-III-and-IV.wpd.pdf",
             "title": "North Dakota DEQ · Grade III and IV collection study guide",
             "evidence": "The advanced guide includes sample multiple-choice items and a worked wet-well flow question. It does not specify the full test format."
+          },
+          {
+            "title": "North Dakota DEQ · System Requirements for Employing Certified Water and Wastewater Operators",
+            "url": "https://deq.nd.gov/Publications/MF/SystemRequirementsForEmployingCertifiedOperators.pdf?v=3",
+            "evidence": "Page 3, Becoming Certified, A(d), requires an exam score of 70% or higher. The guide covers water treatment, distribution, wastewater treatment and collection. Current rules govern application approval deadlines."
           }
         ],
         "stream": "wastewater-collection",
@@ -4966,6 +5111,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://oklahoma.gov/deq/divisions/water-quality/operator-certification/program-info.html",
             "title": "Oklahoma DEQ · Operator Certification Program Information",
             "evidence": "DEQ assigns testing and certification to its Operator Certification Unit and links the wastewater study guide separately from the collection guide. Testing responsibility does not establish authorship."
+          },
+          {
+            "title": "Oklahoma DEQ · Standard training class and online exam request",
+            "url": "https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/operatorcertificationstandardtrainingclassrequestform3-11-15.pdf",
+            "evidence": "The form lists wastewater operator D–A in item 5. Item 7 asks whether an online exam will be offered and asks for date, time and location. Class hours in item 5 are training hours."
           }
         ],
         "stream": "wastewater-treatment",
@@ -4977,7 +5127,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://oklahoma.gov/deq/divisions/water-quality/operator-certification.html",
         "examSystem": "unverified",
         "localLevels": "Combined Distribution and Collection Operator: Class C; combined Distribution and Collection Technician: Class T. Wastewater Works Operator Classes D, C, B, A also authorize collection duties subject to system/responsibility requirements.",
-        "note": "Oklahoma’s combined distribution and collection guide lists 100 multiple-choice questions for the Class C operator and 50 for the technician. You need 70% and must wait 30 days after a failed exam. Confirm the current Class T format under exam 100130 because the guide uses an older label.",
+        "note": "The combined guide lists 100 multiple-choice questions for Class C and 50 for technicians. Confirm the current Class T format for exam 100130 because the guide uses an older label. For an open exam, postmark or fax your application at least three weeks ahead. You need 70% to pass and must wait 30 days after a failed exam.",
         "sources": [
           {
             "url": "https://oklahoma.gov/content/dam/ok/en/deq/documents/rules/710.pdf",
@@ -4987,12 +5137,12 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           {
             "url": "https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/distribution-collection_study_guide.pdf",
             "title": "Oklahoma DEQ · Distribution and collection study guide",
-            "evidence": "The guide describes a 100-question operator exam and a 50-question technician exam worth two points per item. Its older technician label should not be used to register."
+            "evidence": "The guide describes a 100-question operator exam and a 50-question technician exam worth two points per item. Its older technician label should not be used to register. The operator exam awards one point per item."
           },
           {
             "url": "https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/Exam%20application.pdf",
             "title": "Oklahoma DEQ · Operator certification exam application",
-            "evidence": "The combined distribution and collection entries identify C Operator as 100129 and Technician as 100130."
+            "evidence": "The combined distribution and collection entries identify C Operator as 100129 and Technician as 100130. Postmark or fax at least three weeks before the first day of class or, for an open exam, the exam date."
           },
           {
             "url": "https://oklahoma.gov/deq/divisions/water-quality/operator-certification/program-info.html",
@@ -5644,7 +5794,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
     "limits": [
       "Eight official/state-designated source URLs opened; no search snippets, membership listings, reciprocity, or PSI delivery were used as standardized-exam proof.",
       "Evidence retrieved October 4, 2026 for the October 3, 2026 cutoff. The state page lists the Fall 2026 exam window; live pages are not archived October 3 snapshots, so exact day-level changes cannot be excluded.",
-      "Only distribution Grade II and collection Grade II local-to-WPI Class correspondence was directly confirmed in opened PDFs. Other numbered mappings remain unverified, not unsupported.",
+      "December 24, 2026: The four TDEC wastewater treatment links match 2025 WPI Classes I–IV individually. Biological/Natural System is separate. Keep shared course links off while Tennessee uses its independent treatment study pass.",
       "Biological/Natural System exam provenance is unresolved. No confirmed customized ABC exam was found; a separate local outline alone does not establish exam authorship.",
       "October 11, 2026 update: Both water-treatment and water-distribution Class I routes were re-verified against state-authority sources and enabled only for the standard WPI/ABC Class I courses. Specialist, OIT and small-system routes remain separate."
     ],
@@ -5701,15 +5851,10 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
       {
         "authorityName": "Tennessee Department of Environment and Conservation, Division of Water Resources  -  Board of Water and Wastewater Operator Certification; administered through Fleming Training Center",
         "authorityUrl": "https://www.tn.gov/environment/program-areas/wr-water-resources/fleming-training-center/op-cert.html",
-        "examSystem": "unverified",
+        "examSystem": "mixed",
         "localLevels": "Grade I, Grade II, Grade III, and Grade IV Wastewater Treatment Plant Operator; Biological/Natural System Operator",
-        "note": "Tennessee requires 70% on the written exam. Leave personal notes and course materials outside the exam room. Earlier TDEC guidance listed standardized WPI tests for I–IV. Biological/Natural Systems has a separate outline. Confirm your form and time limit with TDEC.",
+        "note": "Tennessee wastewater treatment Grades I–IV match WPI Classes I–IV in order. Each has 100 scored questions and up to 10 unscored questions. PSI gives the computer exam. The state sets a 70% passing standard and explains how scores are scaled. After a failure, wait five months to retest for the same classification. Biological/Natural Systems has a separate outline.",
         "sources": [
-          {
-            "url": "https://publications.tnsosfiles.com/rules/0400/0400-49/0400-49-01.pdf",
-            "title": "Tennessee Rule 0400-49-01 · Operator certification",
-            "evidence": "Section .02 specifies a written exam with 70% correct, subject to approved disability accommodations. Section .08 distinguishes numbered treatment grades and Biological/Natural Systems."
-          },
           {
             "url": "https://www.tn.gov/content/dam/tn/environment/water/ftc/references/ntk/tdec_ftc_ntk_bns.pdf",
             "title": "TDEC · Biological/Natural Systems Operator need-to-know criteria",
@@ -5718,10 +5863,10 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           {
             "url": "https://www.tn.gov/environment/program-areas/wr-water-resources/fleming-training-center/references.html",
             "title": "TDEC Fleming Training Center · Study guides and references",
-            "evidence": "The previously documented TDEC listing names standardized WPI wastewater treatment exams for Grades I–IV. The index was unavailable for a fresh check, so no grade-to-class equivalence is inferred."
+            "evidence": "TDEC identifies standardized WPI wastewater treatment exams for Grades I–IV and links the criteria for each. Biological/Natural System has separate references and criteria."
           },
           {
-            "evidence": "Rules .08 and .09 distinguish Biological/Natural systems from Grades I–IV wastewater treatment; .09(1)(e) separately names Biological/Natural System Operator.",
+            "evidence": "Rules .02 and .05(7) cover written and electronic exams, a 70% passing standard and a five-month wait from the failed sitting before retrying the same classification. Rules .08 and .09 distinguish Biological/Natural System from numbered grades.",
             "title": "Chapter 0400-49-01  -  Wastewater operator classifications",
             "url": "https://publications.tnsosfiles.com/rules/0400/0400-49/0400-49-01.20210711.pdf"
           },
@@ -5729,6 +5874,41 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://law.justia.com/codes/tennessee/title-68/environmental-protection/chapter-221/part-9/section-68-221-906/",
             "title": "Tennessee Code § 68-221-906 · Board duties, 2025 text via Justia",
             "evidence": "Subsections (a)(2) and (7) give the Board responsibility for preparing, conducting and grading exams. They do not specify the publisher of the questions or require the Board to write each item."
+          },
+          {
+            "title": "Tennessee Rule 0400-49-01-.02 · Examinations, Cornell LII reproduction",
+            "url": "https://www.law.cornell.edu/regulations/tennessee/Tenn-Comp-R-Regs-0400-49-01-.02",
+            "evidence": "Subsections (1) through (7) permit written or electronic testing, prohibit study aids, list several possible question types, require 70% on written exams and impose a five-month wait to retry the same classification. The July 2021 Secretary of State text agrees."
+          },
+          {
+            "url": "https://www.tn.gov/environment/program-areas/wr-water-resources/fleming-training-center/op-cert.html",
+            "title": "TDEC · Operator certification and electronic testing",
+            "evidence": "The Board offers computer-based certification exams at PSI centers and explains scaled scoring. The 70% standard does not establish a fixed number of raw correct responses."
+          },
+          {
+            "url": "https://test-takers.psiexams.com/api/content/bulletin/5150",
+            "title": "PSI · Tennessee water and wastewater operator certification",
+            "evidence": "The timed exam follows an untimed tutorial. Questions appear individually with A–D choices. A failed result is subject to Board review. No per-grade duration appears in this bulletin."
+          },
+          {
+            "url": "https://www.tn.gov/content/dam/tn/environment/water/ftc/references/ntk/tdec_ftc_wpi-ntk-ww1.pdf",
+            "title": "TDEC · Wastewater Treatment Operator Grade I criteria",
+            "evidence": "The state’s Grade I link opens WPI’s 2025 standardized Class I treatment guide. Page 4 lists 100 scored questions with up to ten extra unscored pretest questions."
+          },
+          {
+            "url": "https://www.tn.gov/content/dam/tn/environment/water/ftc/references/ntk/tdec_ftc_wpi-ntk-ww2.pdf",
+            "title": "TDEC · Wastewater Treatment Operator Grade II criteria",
+            "evidence": "The state’s Grade II link opens WPI’s 2025 standardized Class II treatment guide. Page 4 lists 100 scored questions with up to ten extra unscored pretest questions."
+          },
+          {
+            "url": "https://www.tn.gov/content/dam/tn/environment/water/ftc/references/ntk/tdec_ftc_wpi-ntk-ww3.pdf",
+            "title": "TDEC · Wastewater Treatment Operator Grade III criteria",
+            "evidence": "The state’s Grade III link opens WPI’s 2025 standardized Class III treatment guide. Page 4 lists 100 scored questions with up to ten extra unscored pretest questions."
+          },
+          {
+            "url": "https://www.tn.gov/content/dam/tn/environment/water/ftc/references/ntk/tdec_ftc_wpi-ntk-ww4.pdf",
+            "title": "TDEC · Wastewater Treatment Operator Grade IV criteria",
+            "evidence": "The state’s Grade IV link opens WPI’s 2025 standardized Class IV treatment guide. Page 4 lists 100 scored questions with up to ten extra unscored pretest questions."
           }
         ],
         "stream": "wastewater-treatment",
@@ -5838,8 +6018,28 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://www.tceq.texas.gov/licensing/licenses/wwlic",
         "examSystem": "unverified",
         "localLevels": "Wastewater Treatment Classes D, C, B and A. TCEQ also offers a provisional Class D license.",
-        "note": "Texas wastewater treatment exams allow three hours for D, C and B and six hours for A. Approved computer test centers provide scores and feedback immediately, with 70% required to pass. Spanish exams are listed for D and C, and Class A candidates should confirm the center can accommodate six hours.",
+        "note": "Allow three hours for Texas wastewater D, C or B and six hours for A. Confirm your center offers the full six hours for A. Computer centers give immediate results and feedback. You need 70% to pass. Spanish exams are listed for D and C. Submit accommodation requests with supporting documents at least 30 days ahead.",
         "sources": [
+          {
+            "evidence": "Start with discharge permits, Chapter 217 design standards, treatment equipment and basic flow and dose calculations.",
+            "title": "TCEQ Class D treatment exam criteria",
+            "url": "https://www.tceq.texas.gov/licensing/licenses/wastewaterntk.html#ClassD"
+          },
+          {
+            "evidence": "Add self-reporting, sample preservation, minimum detention times and process monitoring at smaller plants.",
+            "title": "TCEQ Class C treatment exam criteria",
+            "url": "https://www.tceq.texas.gov/licensing/licenses/wastewaterntk.html#ClassC"
+          },
+          {
+            "evidence": "Use monitoring data to identify permit violations, diagnose treatment problems and determine staffing requirements by facility category.",
+            "title": "TCEQ Class B treatment exam criteria",
+            "url": "https://www.tceq.texas.gov/licensing/licenses/wastewaterntk.html#ClassB"
+          },
+          {
+            "evidence": "Review the 75–90 rule, complex design decisions, limitations of laboratory results and process control at large plants.",
+            "title": "TCEQ Class A treatment exam criteria",
+            "url": "https://www.tceq.texas.gov/licensing/licenses/wastewaterntk.html#ClassA"
+          },
           {
             "url": "https://www.tceq.texas.gov/licensing/exams/cbt_occ_lic.html",
             "title": "TCEQ · Computer-based testing for occupational licenses",
@@ -5863,7 +6063,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           {
             "url": "https://www.tceq.texas.gov/downloads/licensing/occupational/exams/spanish-instructions-for-taking-a-cbt-exam.pdf",
             "title": "TCEQ · Instructions for computer-based exams in Spanish",
-            "evidence": "The Spanish instructions describe displaying questions one at a time, selecting answers, skipping and flagging items for review. The TCEQ list determines which licenses have a Spanish exam."
+            "evidence": "The Spanish instructions describe displaying questions one at a time, selecting answers, skipping and flagging items for review. The TCEQ list determines which licenses have a Spanish exam. The interface tells candidates if an item requires more than one selection. This does not guarantee such an item on any individual test."
           },
           {
             "url": "https://adeq.state.ar.us/water/wwl/pdfs/committee_minutes/2024/AWLC_April_2024_minutes.pdf",
@@ -5874,6 +6074,21 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://www.tceq.texas.gov/licensing/exams",
             "title": "Texas Commission on Environmental Quality · Licensing Exams",
             "evidence": "TCEQ says its licensing exams are given at approved computer testing centers with immediate scores and exam analysis. Same-day retesting varies by center."
+          },
+          {
+            "title": "TCEQ Water Utility Operator Licensing Advisory Committee — July 14, 2025 minutes",
+            "url": "https://www.tceq.texas.gov/downloads/licensing/occupational/committees/07142025-wuolac-meeting-minutes.pdf",
+            "evidence": "In the Q&A on exam delivery, TCEQ distinguishes written English and Spanish versions where offered from approved oral accommodations at regional offices. The bilingual computer instructions are linked separately in the existing sources."
+          },
+          {
+            "title": "TCEQ-20969 — Special exam accommodation request, June 2025",
+            "url": "https://www.tceq.texas.gov/downloads/licensing/occupational/forms/ada-exam-request.pdf",
+            "evidence": "The form lists oral exams and extended time as available requests and asks for supporting documents at least 30 days before the desired date."
+          },
+          {
+            "title": "Texas A&M University–Victoria Testing Center — TCEQ occupational licensing",
+            "url": "https://www.tamuv.edu/testing/services/tceq-occupational-licensing/",
+            "evidence": "The center lists wastewater A with six hours and no immediate retest at this site. It lists wastewater B, C and D under the standard three-hour limit."
           }
         ],
         "stream": "wastewater-treatment",
@@ -5885,8 +6100,23 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://www.tceq.texas.gov/licensing/licenses/wwlic",
         "examSystem": "unverified",
         "localLevels": "Wastewater Collection Classes I, II and III.",
-        "note": "TCEQ allows three hours for each computer-based collection exam, Classes I–III, and requires 70% to pass. Spanish testing is listed for Classes I and II. If you do not pass, you can request a performance analysis in writing.",
+        "note": "TCEQ allows three hours for each computer-based collection exam, Classes I–III, and requires 70% to pass. Spanish exams are listed for I and II. Watch for prompts to select more than one answer. The proctor supplies scratch paper. You may use a nonprogrammable calculator. If you fail, you can request a performance analysis in writing.",
         "sources": [
+          {
+            "evidence": "Start with Chapter 217 design standards, traffic control, sewer inspection, cleaning and lift station equipment.",
+            "title": "TCEQ Class I collection exam criteria",
+            "url": "https://www.tceq.texas.gov/licensing/licenses/wastewaterntk.html#ClassI"
+          },
+          {
+            "evidence": "Review staffing rules, separation of water and sewer lines, pump curves and how to select inspection and cleaning methods.",
+            "title": "TCEQ Class II collection exam criteria",
+            "url": "https://www.tceq.texas.gov/licensing/licenses/wastewaterntk.html#ClassII"
+          },
+          {
+            "evidence": "Plan for restricted clearances, check flow velocities, interpret SCADA data and design preventive maintenance programs.",
+            "title": "TCEQ Class III collection exam criteria",
+            "url": "https://www.tceq.texas.gov/licensing/licenses/wastewaterntk.html#ClassIII"
+          },
           {
             "url": "https://www.tceq.texas.gov/licensing/exams/cbt_occ_lic.html",
             "title": "TCEQ · Computer-based testing for occupational licenses",
@@ -5910,7 +6140,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           {
             "url": "https://www.tceq.texas.gov/downloads/licensing/occupational/exams/spanish-instructions-for-taking-a-cbt-exam.pdf",
             "title": "TCEQ · Instructions for computer-based exams in Spanish",
-            "evidence": "The Spanish instructions describe displaying questions one at a time, selecting answers, skipping and flagging items for review. The TCEQ list determines which licenses have a Spanish exam."
+            "evidence": "The Spanish instructions describe displaying questions one at a time, selecting answers, skipping and flagging items for review. The TCEQ list determines which licenses have a Spanish exam. The interface tells candidates if an item requires more than one selection. This does not guarantee such an item on any individual test."
           },
           {
             "url": "https://www.law.cornell.edu/regulations/texas/30-Tex-Admin-Code-SS-30-350",
@@ -5921,6 +6151,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://www.tceq.texas.gov/downloads/licensing/occupational/committees/04142025-wuolac-meeting-minutes.pdf",
             "title": "TCEQ · April 14, 2025 water utility licensing committee minutes",
             "evidence": "The Training Team Update reports analysis of item pass rates and plans for expert review. It does not establish who wrote the collection questions."
+          },
+          {
+            "title": "TCEQ · Occupational licensing examinations",
+            "url": "https://www.tceq.texas.gov/licensing/exams",
+            "evidence": "The test center provides results and feedback on completion. Proctors issue and collect scratch paper. The permitted materials include a nonprogrammable calculator."
           }
         ],
         "stream": "wastewater-collection",
@@ -6209,7 +6444,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://www.dpor.virginia.gov/Boards/WWWOOSSP",
         "examSystem": "unverified",
         "localLevels": "Virginia may consider distribution operations and maintenance experience for Waterworks Operator Classes 5 and 6 only.",
-        "note": "Virginia considers distribution-only experience for Waterworks Classes 5 and 6. VDH describes closed-book multiple-choice Waterworks exams and identifies WPI as a provider. Ask DPOR which Waterworks license applies to your work. A separate distribution exam remains unconfirmed.",
+        "note": "Virginia considers distribution-only experience for Waterworks Classes 5 and 6. After DPOR approval, PSI administers computerized, closed-book multiple-choice Waterworks exams. VDH names WPI as a provider. Ask DPOR which license applies to your duties. A separate distribution exam remains unconfirmed.",
         "sources": [
           {
             "url": "https://law.lis.virginia.gov/admincodefull/title18/agency160/chapter30/",
@@ -6235,6 +6470,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "title": "Virginia Department of Health — Waterworks training and licensure",
             "url": "https://www.vdh.virginia.gov/drinking-water/training-opportunities-landing-page/",
             "evidence": "The study guide section names WPI as the provider of Waterworks licensing exams. It does not establish a separate distribution examination or a class-to-class correspondence."
+          },
+          {
+            "title": "Virginia Rural Water Association — Certification exams and CPE regulations",
+            "url": "https://www.vrwa.org/certification_exams_and_cpe_re.php",
+            "evidence": "The association describes PSI computer testing at sites around Virginia, with pass or fail displayed at the end. DPOR separately identifies PSI for Waterworks licensing. Neither source establishes a separate distribution exam."
           }
         ],
         "stream": "water-distribution",
@@ -6299,6 +6539,16 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://www.dpor.virginia.gov/sites/default/files/boards/WWWOOSSP/A436-1965EXLIC.pdf",
             "title": "Virginia DPOR · Wastewater Works Operator License Application",
             "evidence": "The application offers wastewater operator Classes 4, 3, 2 and 1. It does not list separate collection exams."
+          },
+          {
+            "title": "Code of Virginia § 54.1-2301 · Board duties",
+            "url": "https://law.lis.virginia.gov/vacode/title54.1/chapter23/section54.1-2301/",
+            "evidence": "The Board examines applicants for wastewater works operator licenses. The provision does not identify a separate collection examination."
+          },
+          {
+            "title": "Code of Virginia § 54.1-2302 · License required",
+            "url": "https://law.lis.virginia.gov/vacode/title54.1/chapter23/section54.1-2302/",
+            "evidence": "The license requirement applies to operators within the statutory scope. Confirm the scope of a particular sewer assignment with DPOR."
           }
         ],
         "stream": "wastewater-collection",
@@ -6385,7 +6635,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://ecology.wa.gov/regulations-permits/permits-certifications/wastewater-operator-certification",
         "examSystem": "unverified",
         "localLevels": "Group I, Group II, Group III, Group IV; optional Operator in Training (OIT) Group I, Group II, Group III, Group IV.",
-        "note": "Washington generally requires a written exam for wastewater certification. Ecology usually allows one year after approval to take and pass it. Confirm your group’s time limit and passing score with Ecology because the ABC rule addresses reciprocity.",
+        "note": "Washington generally requires a written exam for wastewater certification. Groups I–IV also require an exam for the operator-in-training credential. Ecology usually allows one year after approval to pass. Confirm the time limit and passing score for your group.",
         "sources": [
           {
             "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=173-230&full=true",
@@ -6396,6 +6646,16 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=70A.212.090",
             "title": "Washington Legislature · RCW 70A.212.090",
             "evidence": "Subsection (1) requires passing a written examination unless an exception under RCW 70A.212.080 applies. It does not identify the publisher or require paper delivery."
+          },
+          {
+            "title": "Washington WAC 173-230-260 — Operator-in-training certifications",
+            "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=173-230-260",
+            "evidence": "Subsections (2) and (3) require an exam for Groups I–IV OIT. Upgrading requires an application and supervised experience. The two-exam-cycle limit applies to OIT certificates in Groups II–IV."
+          },
+          {
+            "title": "Washington RCW 70A.212.080 — Certificates without examination",
+            "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=70A.212.080",
+            "evidence": "Subsection (3) allows limited nonrenewable temporary coverage of a vacated position for at most twelve months. This exception does not waive the routine OIT exam requirement."
           }
         ],
         "stream": "wastewater-treatment",
@@ -6407,7 +6667,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://www.wastewatercpa.com/articles.html",
         "examSystem": "unverified",
         "localLevels": "Voluntary: Wastewater Collection Specialist in Training (WWC-SIT); Wastewater Collection Specialist I (WWC-I), II (WWC-II), III (WWC-III), IV (WWC-IV). No separate mandatory Ecology collection credential verified.",
-        "note": "WWCPA’s voluntary collection exams are cumulative and require at least 70 on each required module. Trainees and Specialist I candidates take Test I, and Specialist IV has an oral exam. Bring a nonprogrammable calculator and use the formula sheet provided.",
+        "note": "WWCPA’s voluntary collection exams are cumulative. You need at least 70 on each required module. Trainees and Specialist I candidates take Test I. Specialist IV has an oral exam. Bring a nonprogrammable calculator and use the formula sheet provided. WWCPA waives the fee if you retake a failed exam by the next exam date. No-shows must reapply and pay.",
         "sources": [
           {
             "url": "https://www.wastewatercpa.com/articles.html",
@@ -6422,7 +6682,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           {
             "url": "https://www.wastewatercpa.com/TrainingClass.html",
             "title": "WWCPA · Certification review and training",
-            "evidence": "For Levels I–III the association describes an in-person, proctored exam option after its review class. The class schedule does not specify an exam time limit."
+            "evidence": "The instructor describes a proctored exam at the facility after lunch on the third day of the I–III review class for those registered to take it. The class schedule does not define the exam duration."
           },
           {
             "url": "https://www.wastewatercpa.com/WWCPA_Exam_Application.doc",
@@ -6433,6 +6693,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://www.wastewatercpa.com/study_resources.html",
             "title": "WWCPA · Study resources",
             "evidence": "WWCPA includes WEF/ABC study materials among several publications. A recommended publication does not identify the supplier of the exams."
+          },
+          {
+            "title": "WWCPA · Member notice and bylaw 9.6",
+            "url": "https://www.wastewatercpa.com/member_notice.html",
+            "evidence": "Retake fees are waived after failure if the exam is retaken by the next exam date. A no-show counts as a failure and requires a new application and payment."
           }
         ],
         "stream": "wastewater-collection",
@@ -6525,12 +6790,12 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://apps.sos.wv.gov/adlaw/csr/ruleview.aspx?document=17827",
         "examSystem": "unverified",
         "localLevels": "Class H; Class HR (restricted Class H); Class S (formerly 1S); Class I; Class II; Class III; Class IV. Operator-in-Training (OIT) is a training certification; Advanced is an additional designation, not a numerical grade.",
-        "note": "Domestic wastewater Classes I–IV follow a sequence, while H and S have separate requirements. Choose your class on EW-102 and confirm the current filing deadline. You need 70% to pass and must wait at least 60 calendar days after a failure before reapplying.",
+        "note": "Domestic wastewater Classes I–IV follow a sequence. H and S have separate requirements. Complete the approved course first unless you have a written exception. Choose your class on EW-102 and confirm the filing deadline. You need 70% to pass. Results last five years. Wait at least 60 calendar days after a failed exam before reapplying.",
         "sources": [
           {
             "url": "https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=57052&Format=PDF",
             "title": "West Virginia 64 CSR 5 — Wastewater Systems and Operators",
-            "evidence": "Sections 5, 6 and 9 and Table 64-5B separate Class C collection from treatment. The rule sets 70% to pass, five-year result validity and a minimum 60-calendar-day wait before reapplying after failure."
+            "evidence": "Sections 9.2 and 9.5–9.7 require approved coursework before testing unless the Commissioner grants a written exception on written request. The pass mark is 70%. Results last five years. After failure, wait at least 60 calendar days from the exam before reapplying."
           },
           {
             "url": "https://apps.sos.wv.gov/adlaw/csr/ruleview.aspx?document=17827",
@@ -6557,12 +6822,12 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://apps.sos.wv.gov/adlaw/csr/ruleview.aspx?document=17827",
         "examSystem": "unverified",
         "localLevels": "Class C (previously 1C). No separate collection I–IV ladder is identified in the rule.",
-        "note": "Class C has a separate collection exam with a 70% passing score. Select wastewater Class C on the EW-102 exam request. A Class I or higher wastewater operator may also operate a Class C system.",
+        "note": "Class C has a separate collection exam. Complete the approved course first unless you have a written exception. Request Class C on EW-102. You need 70% to pass. Results last five years. If you fail, wait at least 60 calendar days from the test before reapplying. Class I or higher wastewater operators may also operate Class C systems.",
         "sources": [
           {
             "url": "https://apps.sos.wv.gov/adlaw/csr/readfile.aspx?DocId=57052&Format=PDF",
             "title": "West Virginia 64 CSR 5 — Wastewater Systems and Operators",
-            "evidence": "Sections 5, 6 and 9 and Table 64-5B separate Class C collection from treatment. The rule sets 70% to pass, five-year result validity and a minimum 60-calendar-day wait before reapplying after failure."
+            "evidence": "Sections 9.2 and 9.5–9.7 require approved coursework before testing unless the Commissioner grants a written exception on written request. The pass mark is 70%. Results last five years. After failure, wait at least 60 calendar days from the exam before reapplying."
           },
           {
             "url": "https://apps.sos.wv.gov/adlaw/csr/ruleview.aspx?document=17827",
@@ -6578,6 +6843,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "title": "West Virginia Certification and Training — Exam request form EW-102 (2021), hosted by WVRWA",
             "url": "https://img1.wsimg.com/blobby/go/b161de39-cf2d-4918-8087-beb30677b09a/downloads/EW-102%20-%20Request%20for%20Water%20or%20Wastewater%20Opera.pdf",
             "evidence": "The form lists 1D, R, WDS, water I–IV and wastewater H, S, C and I–IV. It requests the exam date and location and calls for receipt at least 30 days in advance. Confirm current dates and deadlines against the latest instructions."
+          },
+          {
+            "title": "West Virginia · ES-53 wastewater certification application, via WVRWA",
+            "url": "https://img1.wsimg.com/blobby/go/b161de39-cf2d-4918-8087-beb30677b09a/downloads/ES-53%20-%20Request%20for%20Wastewater%20Operator%20Certif.pdf?ver=1797623035386",
+            "evidence": "The form separately checks completion of required coursework and the passing Class C exam result. Use EW-102 to request the examination."
           }
         ],
         "stream": "wastewater-collection",

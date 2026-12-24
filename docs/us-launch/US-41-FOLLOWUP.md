@@ -2,7 +2,7 @@
 
 On December 24, 2026 we revisited the 41 systems left unconfirmed in the [first review](US-EXAM-FORMAT-REVIEW.md). The follow-up added 83 references to 65 distinct URLs and revised 34 learner notes in the [program records](../../shared/usExamResearch.ts). Some references apply to more than one stream. Previously documented facts were retained where the new sources did not support revisions.
 
-The remaining count is **36 unconfirmed systems**. Five streams now have evidence of an exam provider or a distinction between systems by grade. Those five still need exact form details. No new course or grade matches were inferred.
+At this stage, 36 systems remained unconfirmed. The [next review](US-36-FOLLOWUP.md) identified the numbered Tennessee treatment exams, leaving 35 program systems open. Five streams now have evidence of an exam provider or a distinction between systems by grade. Those five still need exact form details. No new course or grade matches were inferred.
 
 * The [NEWWA committee matrix, pages 1–2](https://www.newwa.org/wp-content/uploads/2025/04/NEWWA_Operator_Matrix_Reciprocity_March_2024.pdf) identifies ABC exams for New Hampshire treatment and distribution I–IV, state testing for I-A and a passing score of 70%. The chart is dated March 2024.
 * The [Kansas Water Environment Association](https://www.kwea.net/training/applications.html) lists the application for voluntary distribution and collection under ABC exams. Keep the state KDHE requirement separate.
