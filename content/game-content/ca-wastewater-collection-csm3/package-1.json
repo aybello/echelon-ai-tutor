@@ -1,0 +1,737 @@
+{
+ "courseKey": "ca-wastewater-collection-csm3",
+ "version": "deep-us-adv-20261224-v1",
+ "tasks": [
+  {
+   "id": "uswc-ladder-slope",
+   "revision": "r1",
+   "mode": "calculation-ladder",
+   "prompt": "A sewer drops 2.0 ft over a 400-ft run. Find the slope as a percent.",
+   "topicId": "gravity-slope",
+   "level": "class1",
+   "assumptions": "Fictional gravity sewer: fall 2.0 ft, run 400 ft.",
+   "choices": [
+    {
+     "id": "formula",
+     "prompt": "Select the slope formula.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "Slope = rise / run"
+      },
+      {
+       "id": "opt-b",
+       "label": "Slope = run / rise"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Slope is vertical fall divided by horizontal run."
+    },
+    {
+     "id": "units",
+     "prompt": "How do you express it as a percent?",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "Multiply the ratio by 100"
+      },
+      {
+       "id": "opt-b",
+       "label": "Divide the ratio by 100"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "A ratio becomes percent by multiplying by 100."
+    },
+    {
+     "id": "substitution",
+     "prompt": "Select the substitution.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "(2.0 / 400) x 100"
+      },
+      {
+       "id": "opt-b",
+       "label": "(400 / 2.0) x 100"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Rise over run, then x 100."
+    }
+   ],
+   "result": {
+    "id": "result",
+    "prompt": "Enter the slope as a percent.",
+    "unitOptions": [
+     {
+      "id": "pct",
+      "label": "%"
+     },
+     {
+      "id": "ftft",
+      "label": "ft/ft"
+     }
+    ],
+    "expected": "0.5",
+    "expectedUnitId": "pct",
+    "absoluteTolerance": "0",
+    "explanation": "2.0 / 400 = 0.005 ft/ft = 0.5%."
+   }
+  },
+  {
+   "id": "uswc-ladder-pumpdown",
+   "revision": "r1",
+   "mode": "calculation-ladder",
+   "prompt": "A wet well has 1,500 gal of effective volume; the pump moves 150 gpm while 50 gpm flows in. Find the draw-down time in minutes.",
+   "topicId": "lift-station-pumpdown",
+   "level": "class1",
+   "assumptions": "Fictional lift station: effective volume 1,500 gal, pump 150 gpm, inflow 50 gpm.",
+   "choices": [
+    {
+     "id": "formula",
+     "prompt": "Select the draw-down formula.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "Time = Volume / (Pump rate - Inflow)"
+      },
+      {
+       "id": "opt-b",
+       "label": "Time = Volume / (Pump rate + Inflow)"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Net removal is pump rate minus inflow."
+    },
+    {
+     "id": "units",
+     "prompt": "Which net rate is correct?",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "150 - 50 = 100 gpm"
+      },
+      {
+       "id": "opt-b",
+       "label": "150 + 50 = 200 gpm"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Inflow works against the pump, so subtract it."
+    },
+    {
+     "id": "substitution",
+     "prompt": "Select the substitution.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "1,500 / 100"
+      },
+      {
+       "id": "opt-b",
+       "label": "1,500 / 200"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Volume over net rate."
+    }
+   ],
+   "result": {
+    "id": "result",
+    "prompt": "Enter the draw-down time in minutes.",
+    "unitOptions": [
+     {
+      "id": "min",
+      "label": "min"
+     },
+     {
+      "id": "gpm",
+      "label": "gpm"
+     }
+    ],
+    "expected": "15",
+    "expectedUnitId": "min",
+    "absoluteTolerance": "0",
+    "explanation": "1,500 / (150 - 50) = 1,500 / 100 = 15 minutes."
+   }
+  },
+  {
+   "id": "uswc-process-cctv",
+   "revision": "r1",
+   "mode": "build-process",
+   "prompt": "Order the steps to CCTV-inspect a sewer segment for defects.",
+   "topicId": "process-cctv-inspection",
+   "level": "class1",
+   "assumptions": "Fictional sewer inspection using a camera crawler.",
+   "configuration": "Scope: from pre-work setup to logged inspection record.",
+   "cards": [
+    {
+     "id": "c-safe",
+     "label": "Confined-space / traffic safety setup"
+    },
+    {
+     "id": "c-clean",
+     "label": "Clean the segment"
+    },
+    {
+     "id": "c-cam",
+     "label": "Run the camera crawler"
+    },
+    {
+     "id": "c-code",
+     "label": "Code defects (PACP)"
+    },
+    {
+     "id": "c-log",
+     "label": "Record and report findings"
+    }
+   ],
+   "correctOrder": [
+    "c-safe",
+    "c-clean",
+    "c-cam",
+    "c-code",
+    "c-log"
+   ],
+   "explanation": "Safety first, clean so the camera can see, inspect, code defects, then record for the asset plan."
+  },
+  {
+   "id": "uswc-error-slope",
+   "revision": "r1",
+   "mode": "find-calculation-error",
+   "prompt": "An operator computes slope percent for a 3.0-ft fall over 500 ft. Find the first wrong line.",
+   "topicId": "slope-error",
+   "level": "class1",
+   "assumptions": "Fictional worksheet; correct answer is 0.6%.",
+   "lines": [
+    {
+     "id": "l1",
+     "label": "Line 1: slope = rise / run = 3.0 / 500"
+    },
+    {
+     "id": "l2",
+     "label": "Line 2: = 0.006 ft/ft"
+    },
+    {
+     "id": "l3",
+     "label": "Line 3: = 6%"
+    }
+   ],
+   "firstWrongLineId": "l3",
+   "correctedLine": "Line 3: 0.006 x 100 = 0.6%",
+   "explanation": "Lines 1-2 are right; 0.006 ft/ft is 0.6%, not 6% (decimal shifted), so Line 3 is the first error."
+  },
+  {
+   "id": "uswc-evidence-h2s",
+   "revision": "r1",
+   "mode": "evidence-detective",
+   "prompt": "A downstream manhole shows crown corrosion and rotten-egg odor. Diagnose the likely cause.",
+   "topicId": "odor-corrosion-h2s",
+   "level": "class1",
+   "assumptions": "Fictional collection system; data shown as evidence.",
+   "evidence": [
+    {
+     "id": "ev-odor",
+     "label": "Strong rotten-egg (H2S) odor"
+    },
+    {
+     "id": "ev-crown",
+     "label": "Concrete crown corrosion above the waterline"
+    },
+    {
+     "id": "ev-slow",
+     "label": "Long detention from an upstream low-slope reach"
+    }
+   ],
+   "inference": {
+    "id": "inference",
+    "prompt": "What is the mechanism?",
+    "options": [
+     {
+      "id": "opt-a",
+      "label": "Hydrogen-sulfide generation and crown corrosion"
+     },
+     {
+      "id": "opt-b",
+      "label": "Grease blockage only"
+     },
+     {
+      "id": "opt-c",
+      "label": "Root intrusion"
+     }
+    ],
+    "correctOptionId": "opt-a",
+    "explanation": "Septic, slow-moving sewage releases H2S; bacteria convert it to sulfuric acid that corrodes the exposed concrete crown."
+   },
+   "nextClue": {
+    "id": "next-clue",
+    "prompt": "Which action addresses the root cause?",
+    "options": [
+     {
+      "id": "clue-vel",
+      "label": "Restore self-cleaning velocity / reduce detention upstream"
+     },
+     {
+      "id": "clue-paint",
+      "label": "Repaint the manhole frame"
+     }
+    ],
+    "correctOptionId": "clue-vel",
+    "explanation": "Reducing septicity (more velocity, less detention) cuts H2S generation at the source."
+   },
+   "clueText": {
+    "clue-vel": "Flushing and correcting the flat upstream reach raised velocity and odor/corrosion eased — confirming septicity.",
+    "clue-paint": "Painting the frame does nothing about the H2S being generated upstream."
+   }
+  },
+  {
+   "id": "uswca-ladder-pump",
+   "revision": "r1",
+   "mode": "calculation-ladder",
+   "prompt": "A 10 ft by 10 ft wet well drops 3 ft in 5 minutes while 200 gpm flows in. Find the pump output in gpm.",
+   "topicId": "pumping-station-output",
+   "level": "class1",
+   "assumptions": "Fictional lift station: 100 ft2 wet well, 3 ft drop in 5 min, 200 gpm inflow.",
+   "choices": [
+    {
+     "id": "formula",
+     "prompt": "Select the right formula.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "Output = (area x drop x 7.48 / minutes) - inflow"
+      },
+      {
+       "id": "opt-b",
+       "label": "Output = (area x drop x 7.48 / minutes) + inflow"
+      }
+     ],
+     "correctOptionId": "opt-b",
+     "explanation": "The pump moved the stored water and the inflow, so add them."
+    },
+    {
+     "id": "units",
+     "prompt": "Which units belong in it?",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "Square feet, feet and minutes"
+      },
+      {
+       "id": "opt-b",
+       "label": "Square feet, inches and hours"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Cubic feet times 7.48 gives gallons, and minutes give gpm."
+    },
+    {
+     "id": "substitution",
+     "prompt": "Select the substitution.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "(100 x 3 x 7.48 / 5) - 200"
+      },
+      {
+       "id": "opt-b",
+       "label": "(100 x 3 x 7.48 / 5) + 200"
+      }
+     ],
+     "correctOptionId": "opt-b",
+     "explanation": "The drawdown part is 448.8 gpm."
+    }
+   ],
+   "result": {
+    "id": "result",
+    "prompt": "Enter the pump output in gpm.",
+    "unitOptions": [
+     {
+      "id": "gpm",
+      "label": "gpm"
+     },
+     {
+      "id": "MGD",
+      "label": "MGD"
+     }
+    ],
+    "expected": "648.8",
+    "expectedUnitId": "gpm",
+    "absoluteTolerance": "2",
+    "explanation": "100 x 3 x 7.48 / 5 = 448.8 gpm. Add 200 to get 648.8 gpm."
+   }
+  },
+  {
+   "id": "uswca-ladder-spill",
+   "revision": "r1",
+   "mode": "calculation-ladder",
+   "prompt": "A spill covers 40 ft by 25 ft with an average depth of 3 inches. Estimate the volume in gallons.",
+   "topicId": "spill-volume-estimate",
+   "level": "class1",
+   "assumptions": "Fictional ponded spill: 40 ft x 25 ft, average depth 3 in (0.25 ft).",
+   "choices": [
+    {
+     "id": "formula",
+     "prompt": "Select the right formula.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "Gallons = length x width x depth / 7.48"
+      },
+      {
+       "id": "opt-b",
+       "label": "Gallons = length x width x depth x 7.48"
+      }
+     ],
+     "correctOptionId": "opt-b",
+     "explanation": "Each cubic foot holds 7.48 gallons, so multiply."
+    },
+    {
+     "id": "units",
+     "prompt": "Which units belong in it?",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "All three measurements in feet"
+      },
+      {
+       "id": "opt-b",
+       "label": "Length and width in feet, depth in inches"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Change 3 inches to 0.25 ft first."
+    },
+    {
+     "id": "substitution",
+     "prompt": "Select the substitution.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "40 x 25 x 3 x 7.48"
+      },
+      {
+       "id": "opt-b",
+       "label": "40 x 25 x 0.25 x 7.48"
+      }
+     ],
+     "correctOptionId": "opt-b",
+     "explanation": "Use 0.25 ft, not 3."
+    }
+   ],
+   "result": {
+    "id": "result",
+    "prompt": "Enter the spill volume in gallons.",
+    "unitOptions": [
+     {
+      "id": "gal",
+      "label": "gal"
+     },
+     {
+      "id": "ft3",
+      "label": "cubic feet"
+     }
+    ],
+    "expected": "1870",
+    "expectedUnitId": "gal",
+    "absoluteTolerance": "5",
+    "explanation": "40 x 25 x 0.25 = 250 cubic feet. 250 x 7.48 = 1,870 gal."
+   }
+  },
+  {
+   "id": "uswca-process-report",
+   "revision": "r1",
+   "mode": "build-process",
+   "prompt": "A 3,000 gallon spill reached a creek in California. Order the response and reports.",
+   "topicId": "process-spill-reporting",
+   "level": "class1",
+   "assumptions": "Fictional Category 1 spill under the statewide sewer order.",
+   "configuration": "Scope: one spill of 1,000 gallons or more to surface water, from discovery to the last report change.",
+   "cards": [
+    {
+     "id": "c-1",
+     "label": "Stop and contain the spill"
+    },
+    {
+     "id": "c-2",
+     "label": "Notify Cal OES within two hours of knowing"
+    },
+    {
+     "id": "c-3",
+     "label": "Submit the draft report within three business days"
+    },
+    {
+     "id": "c-4",
+     "label": "Certify the report within 15 calendar days of the spill end"
+    },
+    {
+     "id": "c-5",
+     "label": "Amend the report, if needed, within 90 days of the spill end"
+    }
+   ],
+   "correctOrder": [
+    "c-1",
+    "c-2",
+    "c-3",
+    "c-4",
+    "c-5"
+   ],
+   "explanation": "Protect people and water first. Then the deadlines follow in order: two hours, three business days, 15 days and 90 days."
+  },
+  {
+   "id": "uswca-error-slope",
+   "revision": "r1",
+   "mode": "find-calculation-error",
+   "prompt": "A sewer drops 1.2 ft over 300 ft. Find the first wrong line in the slope work.",
+   "topicId": "hydraulics-slope-error",
+   "level": "class1",
+   "assumptions": "Fictional 300 ft sewer run.",
+   "lines": [
+    {
+     "id": "l1",
+     "label": "Line 1: Slope = drop / length"
+    },
+    {
+     "id": "l2",
+     "label": "Line 2: = 1.2 / 300"
+    },
+    {
+     "id": "l3",
+     "label": "Line 3: = 0.04 ft per ft, or 4 percent"
+    }
+   ],
+   "firstWrongLineId": "l3",
+   "correctedLine": "Line 3: = 0.004 ft per ft, or 0.4 percent",
+   "explanation": "1.2 / 300 = 0.004. Multiply by 100 to get 0.4 percent."
+  },
+  {
+   "id": "uswca-evidence-inflow",
+   "revision": "r1",
+   "mode": "evidence-detective",
+   "prompt": "A lift station sends high-level alarms only during storms. Find the likely cause.",
+   "topicId": "capacity-inflow",
+   "level": "class1",
+   "assumptions": "Fictional lift station with two working pumps.",
+   "evidence": [
+    {
+     "id": "ev-1",
+     "label": "Both pumps meet their rated output"
+    },
+    {
+     "id": "ev-2",
+     "label": "Dry-weather flow is steady and well below capacity"
+    },
+    {
+     "id": "ev-3",
+     "label": "Flow jumps within 20 minutes of heavy rain and drops soon after it stops"
+    }
+   ],
+   "inference": {
+    "id": "inference",
+    "prompt": "What is the likely cause?",
+    "options": [
+     {
+      "id": "opt-a",
+      "label": "Worn pump impellers"
+     },
+     {
+      "id": "opt-b",
+      "label": "Storm water inflow through direct connections"
+     },
+     {
+      "id": "opt-c",
+      "label": "Grease in the force main"
+     }
+    ],
+    "correctOptionId": "opt-b",
+    "explanation": "A fast rise and fall with rain points to direct connections. Slow groundwater infiltration would rise and fall over days."
+   },
+   "nextClue": {
+    "id": "next-clue",
+    "prompt": "What should you do next?",
+    "options": [
+     {
+      "id": "clue-bad",
+      "label": "Replace both pumps with larger ones"
+     },
+     {
+      "id": "clue-good",
+      "label": "Smoke test the area upstream"
+     }
+    ],
+    "correctOptionId": "clue-good",
+    "explanation": "Smoke testing finds roof drains, catch basins and broken cleanouts. Bigger pumps only move the problem."
+   },
+   "clueText": {
+    "clue-good": "Smoke rises from two roof drains and a broken cleanout, which can now be corrected.",
+    "clue-bad": "The new pumps overload the sewer downstream during the next storm."
+   }
+  }
+ ],
+ "missions": [
+  {
+   "id": "uswc-escape",
+   "revision": "r1",
+   "mode": "exam-escape-room",
+   "title": "Collection Math & Diagnosis Escape",
+   "tasks": [
+    {
+     "taskId": "uswc-ladder-pumpdown",
+     "revision": "r1",
+     "occurrenceId": "occ-1"
+    },
+    {
+     "taskId": "uswc-evidence-h2s",
+     "revision": "r1",
+     "occurrenceId": "occ-2"
+    }
+   ]
+  },
+  {
+   "id": "uswca-escape",
+   "revision": "r1",
+   "mode": "exam-escape-room",
+   "title": "Collection Lead Escape",
+   "tasks": [
+    {
+     "taskId": "uswca-ladder-spill",
+     "revision": "r1",
+     "occurrenceId": "occ-1"
+    },
+    {
+     "taskId": "uswca-error-slope",
+     "revision": "r1",
+     "occurrenceId": "occ-2"
+    },
+    {
+     "taskId": "uswca-evidence-inflow",
+     "revision": "r1",
+     "occurrenceId": "occ-3"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "epa-cwa",
+   "title": "US EPA Clean Water Act collection-system concepts (NPDES/SSO)",
+   "locator": "https://www.epa.gov/npdes"
+  },
+  {
+   "id": "op-math",
+   "title": "General collection-system operator math (US customary)",
+   "locator": "Standard set: slope = rise/run; velocity = Q/A; wet-well pump-down"
+  },
+  {
+   "id": "op-math-adv",
+   "title": "Operator math in US customary units",
+   "locator": "Standard operator formula set used on state exam conversion sheets"
+  },
+  {
+   "id": "ca-sso",
+   "title": "California Statewide Waste Discharge Requirements for Sanitary Sewer Systems, Order 2022-0103-DWQ",
+   "locator": "https://www.waterboards.ca.gov/water_issues/programs/sso/"
+  }
+ ],
+ "publication": {
+  "published": true,
+  "reviewedBy": "Echelon deep games build, AI review (owner-authorized, pending human review)",
+  "reviewedAt": "2026-12-24T00:57:04Z",
+  "packageSha256": "21f35bbb3fd4a7e01aacedfd0a09b70363f8a7d62dd8d5424c7f9195cc3bb7c5",
+  "taskReceipts": [
+   {
+    "taskId": "uswc-ladder-slope",
+    "revision": "r1",
+    "sha256": "648011615948151be3e7175cc2c9933eaf3b125ba47603b9b708a57f4987678b",
+    "sourceIds": [
+     "op-math"
+    ]
+   },
+   {
+    "taskId": "uswc-ladder-pumpdown",
+    "revision": "r1",
+    "sha256": "9fcf3d08e5ea7d50a270e038259c3faaca4e16f122c73e4511a7e4c75e945168",
+    "sourceIds": [
+     "op-math"
+    ]
+   },
+   {
+    "taskId": "uswc-process-cctv",
+    "revision": "r1",
+    "sha256": "0f61a42c208e435cd8c5bb49869ef551644caf29ed576e8f6b861970f6dd776b",
+    "sourceIds": [
+     "epa-cwa"
+    ]
+   },
+   {
+    "taskId": "uswc-error-slope",
+    "revision": "r1",
+    "sha256": "0d5e392daff2126b534a3142901a5c40312f29af1ecb4e458200e8933104f73e",
+    "sourceIds": [
+     "op-math"
+    ]
+   },
+   {
+    "taskId": "uswc-evidence-h2s",
+    "revision": "r1",
+    "sha256": "dcac0669a436310fef31dce9c149f0bb554d6d4e86b8202b1a84514b37d684b7",
+    "sourceIds": [
+     "epa-cwa"
+    ]
+   },
+   {
+    "taskId": "uswca-ladder-pump",
+    "revision": "r1",
+    "sha256": "99568289e4febd3d47ec8e47800c936c9895b5c2c61edfd28251819f890cffcc",
+    "sourceIds": [
+     "op-math-adv"
+    ]
+   },
+   {
+    "taskId": "uswca-ladder-spill",
+    "revision": "r1",
+    "sha256": "faaec3c087c83f7f887a33a69cd6b1deba67cf88c24470597cbc94c7e9006c47",
+    "sourceIds": [
+     "op-math-adv"
+    ]
+   },
+   {
+    "taskId": "uswca-process-report",
+    "revision": "r1",
+    "sha256": "d73416295e455b60dab7f87d4208b04dfb5cd49a4bcd8b85fa7a3ae8310341c3",
+    "sourceIds": [
+     "ca-sso"
+    ]
+   },
+   {
+    "taskId": "uswca-error-slope",
+    "revision": "r1",
+    "sha256": "1070d3cba0867f47d6fbc146466eabb491f7540074266b785924ebc6f61d03a6",
+    "sourceIds": [
+     "op-math-adv"
+    ]
+   },
+   {
+    "taskId": "uswca-evidence-inflow",
+    "revision": "r1",
+    "sha256": "a43ca0c0fe372fb467481f951f0dfe40a5f82e5570eb6e093e9515bbea8e1123",
+    "sourceIds": [
+     "ca-sso"
+    ]
+   }
+  ],
+  "missionReceipts": [
+   {
+    "missionId": "uswc-escape",
+    "revision": "r1",
+    "sha256": "dce6722cc2b1edb80a42bda289d1e3f9fa7fca532a107d3532312fe099493a8d"
+   },
+   {
+    "missionId": "uswca-escape",
+    "revision": "r1",
+    "sha256": "035065d49d1200e4c3d99723d260dc9b3a518590c8e3e2f35fa83571619f8bd5"
+   }
+  ]
+ }
+}

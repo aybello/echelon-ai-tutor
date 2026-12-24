@@ -84,7 +84,10 @@ describe("shared Canadian navigation", () => {
       expect(html).toContain('href="/team"');
     }
     const us = desktop(render("/us"));
-    labelsInOrder(us, homeLabels.filter(label => label !== "Continuing education"));
+    labelsInOrder(us, ["Teams", "US", "Resources"]);
+    // The US homepage has its own course finder, so its menu has no Courses entry.
+    expect(us).not.toContain(">Courses");
+    expect(us).not.toContain('href="/us/courses');
     for (const href of ["/partnerships", "/jobs", "/blog"]) expect(us).not.toContain(`href="${href}"`);
     expect(us).toContain('href="https://echelonpass.com/"');
   });

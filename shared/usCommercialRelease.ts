@@ -63,6 +63,21 @@ export const US_COMMERCIAL_RELEASE_KEYS = [
   "vt-water-distribution",
   "vt-wastewater-treatment",
   "vt-wastewater-collection",
+  // Owner-authorized December 24 release: the remaining California grades.
+  "ca-water-treatment-t2",
+  "ca-water-treatment-t3",
+  "ca-water-treatment-t4",
+  "ca-water-treatment-t5",
+  "ca-water-distribution-d2",
+  "ca-water-distribution-d3",
+  "ca-water-distribution-d4",
+  "ca-water-distribution-d5",
+  "ca-wastewater-treatment-i",
+  "ca-wastewater-treatment-iv",
+  "ca-wastewater-treatment-v",
+  "ca-wastewater-collection-csm2",
+  "ca-wastewater-collection-csm3",
+  "ca-wastewater-collection-csm4",
 ] as const;
 const released = new Set<string>(US_COMMERCIAL_RELEASE_KEYS);
 

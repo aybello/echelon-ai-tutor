@@ -1,0 +1,345 @@
+{
+  "courseKey": "stream-wastewater-treatment-advanced",
+  "version": "deep-us-adv-20261224-v1",
+  "sources": [
+    {
+      "id": "op-math-adv",
+      "title": "Operator math in US customary units",
+      "locator": "Standard operator formula set used on state exam conversion sheets"
+    },
+    {
+      "id": "wwtp-ops",
+      "title": "US EPA secondary treatment information and nutrient control concepts",
+      "locator": "https://www.epa.gov/npdes"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "uswwa-ladder-inventory",
+      "revision": "r1",
+      "mode": "calculation-ladder",
+      "prompt": "Find the pounds of solids under aeration in a 1.5 MG basin at 2,500 mg/L MLSS.",
+      "topicId": "activated-sludge-inventory",
+      "level": "class1",
+      "assumptions": "Fictional aeration basin: 1.5 MG, MLSS 2,500 mg/L.",
+      "sourceIds": [
+        "op-math-adv"
+      ],
+      "choices": [
+        {
+          "id": "formula",
+          "prompt": "Select the right formula.",
+          "options": [
+            {
+              "id": "opt-a",
+              "label": "lb = MG x mg/L / 8.34"
+            },
+            {
+              "id": "opt-b",
+              "label": "lb = MG x mg/L x 8.34"
+            }
+          ],
+          "correctOptionId": "opt-b",
+          "explanation": "Pounds equal volume times concentration times 8.34."
+        },
+        {
+          "id": "units",
+          "prompt": "Which units belong in it?",
+          "options": [
+            {
+              "id": "opt-a",
+              "label": "Volume in MG and MLSS in mg/L"
+            },
+            {
+              "id": "opt-b",
+              "label": "Volume in gallons and MLSS in percent"
+            }
+          ],
+          "correctOptionId": "opt-a",
+          "explanation": "The formula needs million gallons."
+        },
+        {
+          "id": "substitution",
+          "prompt": "Select the substitution.",
+          "options": [
+            {
+              "id": "opt-a",
+              "label": "1.5 x 2,500 / 8.34"
+            },
+            {
+              "id": "opt-b",
+              "label": "1.5 x 2,500 x 8.34"
+            }
+          ],
+          "correctOptionId": "opt-b",
+          "explanation": "Multiply all three."
+        }
+      ],
+      "result": {
+        "id": "result",
+        "prompt": "Enter the solids inventory in lb.",
+        "unitOptions": [
+          {
+            "id": "lb",
+            "label": "lb"
+          },
+          {
+            "id": "mg-L",
+            "label": "mg/L"
+          }
+        ],
+        "expected": "31275",
+        "expectedUnitId": "lb",
+        "absoluteTolerance": "50",
+        "explanation": "1.5 x 2,500 x 8.34 = 31,275 lb."
+      }
+    },
+    {
+      "id": "uswwa-ladder-waste",
+      "revision": "r1",
+      "mode": "calculation-ladder",
+      "prompt": "Find the solids to waste each day. Inventory is 30,000 lb, target sludge age is 10 days and the effluent carries 400 lb/day.",
+      "topicId": "activated-sludge-wasting",
+      "level": "class1",
+      "assumptions": "Fictional plant: 30,000 lb inventory, 10-day target, 400 lb/day in the effluent.",
+      "sourceIds": [
+        "op-math-adv"
+      ],
+      "choices": [
+        {
+          "id": "formula",
+          "prompt": "Select the right formula.",
+          "options": [
+            {
+              "id": "opt-a",
+              "label": "Waste = inventory / sludge age + effluent solids"
+            },
+            {
+              "id": "opt-b",
+              "label": "Waste = inventory / sludge age - effluent solids"
+            }
+          ],
+          "correctOptionId": "opt-b",
+          "explanation": "Solids in the effluent already leave the system, so subtract them."
+        },
+        {
+          "id": "units",
+          "prompt": "Which units belong in it?",
+          "options": [
+            {
+              "id": "opt-a",
+              "label": "Pounds and days"
+            },
+            {
+              "id": "opt-b",
+              "label": "Pounds and hours"
+            }
+          ],
+          "correctOptionId": "opt-a",
+          "explanation": "Pounds divided by days gives lb/day."
+        },
+        {
+          "id": "substitution",
+          "prompt": "Select the substitution.",
+          "options": [
+            {
+              "id": "opt-a",
+              "label": "30,000 / 10 + 400"
+            },
+            {
+              "id": "opt-b",
+              "label": "30,000 / 10 - 400"
+            }
+          ],
+          "correctOptionId": "opt-b",
+          "explanation": "3,000 lb/day must leave in total."
+        }
+      ],
+      "result": {
+        "id": "result",
+        "prompt": "Enter the solids to waste in lb/day.",
+        "unitOptions": [
+          {
+            "id": "lb-day",
+            "label": "lb/day"
+          },
+          {
+            "id": "MGD",
+            "label": "MGD"
+          }
+        ],
+        "expected": "2600",
+        "expectedUnitId": "lb-day",
+        "absoluteTolerance": "0",
+        "explanation": "30,000 / 10 = 3,000 lb/day. 3,000 - 400 = 2,600 lb/day."
+      }
+    },
+    {
+      "id": "uswwa-process-bnr",
+      "revision": "r1",
+      "mode": "build-process",
+      "prompt": "Order the zones in a plant that removes nitrogen and phosphorus biologically.",
+      "topicId": "process-nutrient-zones",
+      "level": "class1",
+      "assumptions": "Fictional plant with anaerobic, anoxic and aerobic zones in series.",
+      "sourceIds": [
+        "wwtp-ops"
+      ],
+      "configuration": "Scope: primary effluent through disinfection. Recycle lines are not shown.",
+      "cards": [
+        {
+          "id": "c-1",
+          "label": "Anaerobic zone: phosphorus release"
+        },
+        {
+          "id": "c-2",
+          "label": "Anoxic zone: nitrate removal"
+        },
+        {
+          "id": "c-3",
+          "label": "Aerobic zone: nitrification and phosphorus uptake"
+        },
+        {
+          "id": "c-4",
+          "label": "Secondary clarifier"
+        },
+        {
+          "id": "c-5",
+          "label": "Disinfection"
+        }
+      ],
+      "correctOrder": [
+        "c-1",
+        "c-2",
+        "c-3",
+        "c-4",
+        "c-5"
+      ],
+      "explanation": "Phosphorus release comes first with no oxygen or nitrate. Nitrate is removed next, then ammonia is oxidized and phosphorus taken up before settling."
+    },
+    {
+      "id": "uswwa-error-vsr",
+      "revision": "r1",
+      "mode": "find-calculation-error",
+      "prompt": "Digester feed is 75% volatile and digested sludge is 60% volatile. Find the first wrong line.",
+      "topicId": "digestion-volatile-reduction-error",
+      "level": "class1",
+      "assumptions": "Fictional digester; use decimals 0.75 and 0.60.",
+      "sourceIds": [
+        "op-math-adv"
+      ],
+      "lines": [
+        {
+          "id": "l1",
+          "label": "Line 1: Reduction = (in - out) / (in - in x out)"
+        },
+        {
+          "id": "l2",
+          "label": "Line 2: Top = 0.75 - 0.60 = 0.15"
+        },
+        {
+          "id": "l3",
+          "label": "Line 3: Bottom = 0.75"
+        },
+        {
+          "id": "l4",
+          "label": "Line 4: 0.15 / 0.75 = 20%"
+        }
+      ],
+      "firstWrongLineId": "l3",
+      "correctedLine": "Line 3: Bottom = 0.75 - (0.75 x 0.60) = 0.30",
+      "explanation": "The bottom of the formula also subtracts in times out. It is 0.30, so the reduction is 0.15 / 0.30 = 50%."
+    },
+    {
+      "id": "uswwa-evidence-rising",
+      "revision": "r1",
+      "mode": "evidence-detective",
+      "prompt": "Clumps of sludge are floating on the secondary clarifier. Find the cause.",
+      "topicId": "clarifier-rising-sludge",
+      "level": "class1",
+      "assumptions": "Fictional activated sludge plant in warm weather.",
+      "sourceIds": [
+        "wwtp-ops"
+      ],
+      "evidence": [
+        {
+          "id": "ev-1",
+          "label": "SVI is 110 and sludge settles well in the test"
+        },
+        {
+          "id": "ev-2",
+          "label": "Settled sludge floats after about an hour, with small bubbles"
+        },
+        {
+          "id": "ev-3",
+          "label": "Mixed liquor nitrate is 14 mg/L and the blanket is deep"
+        }
+      ],
+      "inference": {
+        "id": "inference",
+        "prompt": "What is happening?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "Filamentous bulking"
+          },
+          {
+            "id": "opt-b",
+            "label": "Denitrification in the settled sludge"
+          },
+          {
+            "id": "opt-c",
+            "label": "A toxic shock load"
+          }
+        ],
+        "correctOptionId": "opt-b",
+        "explanation": "The sludge settles well at first, then nitrogen gas lifts it. Bulking sludge would settle slowly from the start."
+      },
+      "nextClue": {
+        "id": "next-clue",
+        "prompt": "Which change helps first?",
+        "options": [
+          {
+            "id": "clue-bad",
+            "label": "Stop the return to build a deeper blanket"
+          },
+          {
+            "id": "clue-good",
+            "label": "Raise the return rate to shorten time in the clarifier"
+          }
+        ],
+        "correctOptionId": "clue-good",
+        "explanation": "Less time in the clarifier means less nitrogen gas. A deeper blanket makes it worse."
+      },
+      "clueText": {
+        "clue-good": "The blanket drops, and the floating clumps stop within a day.",
+        "clue-bad": "The blanket gets deeper, more gas forms and solids go over the weir."
+      }
+    }
+  ],
+  "missions": [
+    {
+      "id": "uswwa-escape",
+      "revision": "r1",
+      "mode": "exam-escape-room",
+      "title": "Senior Process Control Escape",
+      "tasks": [
+        {
+          "taskId": "uswwa-ladder-waste",
+          "revision": "r1",
+          "occurrenceId": "occ-1"
+        },
+        {
+          "taskId": "uswwa-error-vsr",
+          "revision": "r1",
+          "occurrenceId": "occ-2"
+        },
+        {
+          "taskId": "uswwa-evidence-rising",
+          "revision": "r1",
+          "occurrenceId": "occ-3"
+        }
+      ]
+    }
+  ]
+}

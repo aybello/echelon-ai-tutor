@@ -98,7 +98,7 @@ describe("finished training showcase", () => {
     expect(nav).toMatch(/isEmployerRoute\s*\?\s*<Link href=\{teamsHref\}[^>]*>\{t\("Team training"\)\}<\/Link>/);
     expect(nav).toMatch(/!isEmployerRoute\s*&&\s*<PricingLink\b[^>]*className="echelon-mobile-pricing-link"/);
     expect(nav).toMatch(/!isEmployerRoute\s*&&\s*<PricingLink\b[^>]*className=\{`echelon-pricing-link/);
-    expect(nav).toMatch(/!isEmployerRoute\s*&&\s*<div className="echelon-mobile-resources">\s*<span>\{t\("Course options"\)\}<\/span>/);
+    expect(nav).toMatch(/!isEmployerRoute\s*&&\s*showCoursesMenu\s*&&\s*<div className="echelon-mobile-resources">\s*<span>\{t\("Course options"\)\}<\/span>/);
     expect(nav).toContain('countryEntry(onUSHost ? "CA" : "US", isEmployerRoute)');
   });
 

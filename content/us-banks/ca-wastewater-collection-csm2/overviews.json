@@ -1,0 +1,189 @@
+{
+ "Operations and maintenance": {
+  "title": "Operations and maintenance",
+  "intro": "The CWEA Grade 2 outline gives this area 27 percent. Think like the experienced person on the crew.",
+  "keyPoints": [
+   {
+    "heading": "Choosing the method",
+    "body": "Jetting moves grease and loose debris. Rodding with a root saw cuts roots. Foam herbicide after cutting slows regrowth. A bucket machine removes heavy deposits."
+   },
+   {
+    "heading": "Repeat blockages",
+    "body": "If the same line plugs again, use a camera to look for roots, an offset joint, a sag or a broken pipe."
+   },
+   {
+    "heading": "Jetting safely",
+    "body": "Set up at the downstream manhole and clean upstream. Catch debris before it moves on. Match the nozzle to the pipe and the job."
+   },
+   {
+    "heading": "Spill response",
+    "body": "Protect people, stop the spill, contain it, recover what you can, clean up, and estimate volume. Photos and times support the report."
+   },
+   {
+    "heading": "Restoring a street",
+    "body": "Compact backfill in thin layers. Settled pavement usually means layers that were too deep."
+   }
+  ],
+  "examTips": [
+   "Clear water through a joint is infiltration. Rain from a direct connection is inflow.",
+   "A collapse that blocks flow comes before minor defects.",
+   "Never let a nozzle run free in a manhole."
+  ],
+  "formulaHint": "Slope (%) = drop ÷ length × 100; Q = A × V; travel time (min) = length (ft) ÷ velocity (ft/s) ÷ 60; spill (gal) = gpm × minutes."
+ },
+ "Tools and equipment": {
+  "title": "Tools and equipment",
+  "intro": "You set up, run and care for cleaning trucks, cameras and pumps.",
+  "keyPoints": [
+   {
+    "heading": "Camera work",
+    "body": "Clean first so the pipe wall is visible. Record street, both manhole numbers, direction, size and date."
+   },
+   {
+    "heading": "Combination trucks",
+    "body": "Lost suction often comes from rags, a loose clamp or a worn gasket. Shut the vacuum down before you clear the tube."
+   },
+   {
+    "heading": "Weight limits",
+    "body": "Add truck, water, fuel, crew and debris. Stay under the gross vehicle weight rating."
+   },
+   {
+    "heading": "Root cutters",
+    "body": "Match the cutter to pipe size and material. A wrong size can jam or damage the pipe."
+   },
+   {
+    "heading": "Daily checks",
+    "body": "Check tires, lights, fluids, hoses and guards. Report defects before you drive."
+   }
+  ],
+  "examTips": [
+   "Decant water only back to the sanitary sewer.",
+   "A laser ring measures pipe shape, so you do not have to guess.",
+   "Release hose pressure before you change nozzles."
+  ],
+  "formulaHint": "Debris weight (lb) = yd³ × lb/yd³; remaining payload = rated weight − current weight."
+ },
+ "Plans, maps and as-builts": {
+  "title": "Plans, maps and as-builts",
+  "intro": "Grade 2 asks you to read the drawings and correct them in the field.",
+  "keyPoints": [
+   {
+    "heading": "Plan and profile",
+    "body": "The plan looks down from above. The profile shows the side, with slope and depth."
+   },
+   {
+    "heading": "Flow arrows",
+    "body": "They tell you which manhole is downstream, so you know where to set up and catch debris."
+   },
+   {
+    "heading": "Red-line drawings",
+    "body": "Mark what you really find. Date it and send it in so the map can be fixed."
+   },
+   {
+    "heading": "Conflicting records",
+    "body": "A field survey or as-built is more reliable than an old sketch."
+   },
+   {
+    "heading": "Stationing",
+    "body": "Station 2+50 is 250 feet from the start."
+   }
+  ],
+  "examTips": [
+   "Rim minus invert gives the depth of the manhole.",
+   "Sort maintenance history by pipe segment to find problem lines.",
+   "Submittals show that materials meet the specification before they are installed."
+  ],
+  "formulaHint": "Slope = (upstream invert − downstream invert) ÷ length; depth = rim − invert; map distance × scale = real distance."
+ },
+ "Safety and regulations": {
+  "title": "Safety and regulations",
+  "intro": "This area carries 20 percent. Expect confined space, trench, traffic and spill questions.",
+  "keyPoints": [
+   {
+    "heading": "Manhole entry",
+    "body": "Test oxygen, then flammable gas, then toxic gas. Ventilate, keep an attendant outside, and use a tripod and winch. If the blower stops, everyone leaves."
+   },
+   {
+    "heading": "Trenches",
+    "body": "Type C soil is granular or has water seeping in. It needs the flattest slope, 1½ to 1. Keep spoil 2 feet back."
+   },
+   {
+    "heading": "Traffic control",
+    "body": "Place advance signs, tapers and flaggers with high-visibility clothing and a stop/slow paddle."
+   },
+   {
+    "heading": "Gas leak",
+    "body": "Move everyone upwind, remove ignition sources and call for help from a safe place."
+   },
+   {
+    "heading": "Spill notice",
+    "body": "A spill of 1,000 gallons or more that reaches, or threatens, waters of the state must be reported to Cal OES within two hours of knowing."
+   }
+  ],
+  "examTips": [
+   "Lock out the pump before you reach into it.",
+   "Rinse a splash to the eyes with clean water at once, then get medical care.",
+   "Hold a short safety talk before each job and cover that day's hazards."
+  ]
+ },
+ "Administration": {
+  "title": "Administration",
+  "intro": "Good records and good service prevent the next problem.",
+  "keyPoints": [
+   {
+    "heading": "Work records",
+    "body": "Write where, when, what you found, what you did and how long it took."
+   },
+   {
+    "heading": "Complaints",
+    "body": "Several calls from one area can show a failing line. Map them."
+   },
+   {
+    "heading": "Talking to customers",
+    "body": "Listen, give facts and tell them what happens next. Use an interpreter if needed."
+   },
+   {
+    "heading": "Media",
+    "body": "Send reporters to the agency's spokesperson."
+   },
+   {
+    "heading": "Parts and scheduling",
+    "body": "Set a reorder point for common parts. Group nearby jobs to cut driving."
+   }
+  ],
+  "examTips": [
+   "A pump that runs longer for less output is wearing out.",
+   "If a private lateral caused the problem, explain it politely and show the evidence.",
+   "Never guess at a spill volume or time."
+  ],
+  "formulaHint": "Labor cost = workers × hours × rate; productivity = feet cleaned ÷ crew-hours; unit cost = total cost ÷ feet."
+ },
+ "Math": {
+  "title": "Math",
+  "intro": "Math is 10 percent of the exam and also appears inside other areas.",
+  "keyPoints": [
+   {
+    "heading": "Units first",
+    "body": "Change inches to feet and minutes to hours before you use a formula."
+   },
+   {
+    "heading": "Shapes",
+    "body": "Circle, rectangle and cylinder cover most questions."
+   },
+   {
+    "heading": "Wet wells",
+    "body": "Level change × area × 7.48 ÷ minutes gives gpm."
+   },
+   {
+    "heading": "Spill area",
+    "body": "Average depth × area gives cubic feet. Multiply by 7.48."
+   }
+  ],
+  "examTips": [
+   "The CWEA formula sheet shows on the exam screen. Practice with it.",
+   "Estimate first, then calculate.",
+   "There are 27 cubic feet in a cubic yard."
+  ],
+  "formulaHint": "Area of a circle = 0.785 × D²; gallons = ft³ × 7.48; 1 cfs = 448.8 gpm; psi = ft ÷ 2.31."
+ }
+}

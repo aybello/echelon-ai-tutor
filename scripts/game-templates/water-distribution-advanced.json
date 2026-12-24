@@ -1,0 +1,346 @@
+{
+  "courseKey": "stream-water-distribution-advanced",
+  "version": "deep-us-adv-20261224-v1",
+  "sources": [
+    {
+      "id": "op-math-adv",
+      "title": "Operator math in US customary units",
+      "locator": "Standard operator formula set used on state exam conversion sheets"
+    },
+    {
+      "id": "ca-t22",
+      "title": "California Code of Regulations, Title 22, drinking water",
+      "locator": "https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/Lawbook.html"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "uswda-ladder-bhp",
+      "revision": "r1",
+      "mode": "calculation-ladder",
+      "prompt": "Find the brake horsepower for 1,980 gpm at 120 ft of head with a pump that is 80% efficient.",
+      "topicId": "pumping-brake-horsepower",
+      "level": "class1",
+      "assumptions": "Fictional booster station: 1,980 gpm, 120 ft total dynamic head, 80% pump efficiency.",
+      "sourceIds": [
+        "op-math-adv"
+      ],
+      "choices": [
+        {
+          "id": "formula",
+          "prompt": "Select the right formula.",
+          "options": [
+            {
+              "id": "opt-a",
+              "label": "BHP = (gpm x ft x efficiency) / 3,960"
+            },
+            {
+              "id": "opt-b",
+              "label": "BHP = (gpm x ft) / (3,960 x efficiency)"
+            }
+          ],
+          "correctOptionId": "opt-b",
+          "explanation": "The pump needs more power than the water receives, so divide by efficiency."
+        },
+        {
+          "id": "units",
+          "prompt": "Which units belong in it?",
+          "options": [
+            {
+              "id": "opt-a",
+              "label": "gpm, feet of head and efficiency as a decimal"
+            },
+            {
+              "id": "opt-b",
+              "label": "MGD, psi and efficiency as a whole number"
+            }
+          ],
+          "correctOptionId": "opt-a",
+          "explanation": "The 3,960 factor needs gpm and feet."
+        },
+        {
+          "id": "substitution",
+          "prompt": "Select the substitution.",
+          "options": [
+            {
+              "id": "opt-a",
+              "label": "(1,980 x 120 x 0.80) / 3,960"
+            },
+            {
+              "id": "opt-b",
+              "label": "(1,980 x 120) / (3,960 x 0.80)"
+            }
+          ],
+          "correctOptionId": "opt-b",
+          "explanation": "Put 0.80 in the bottom."
+        }
+      ],
+      "result": {
+        "id": "result",
+        "prompt": "Enter the brake horsepower.",
+        "unitOptions": [
+          {
+            "id": "hp",
+            "label": "hp"
+          },
+          {
+            "id": "kW",
+            "label": "kW"
+          }
+        ],
+        "expected": "75",
+        "expectedUnitId": "hp",
+        "absoluteTolerance": "0.5",
+        "explanation": "Water horsepower is 60. 60 / 0.80 = 75 hp."
+      }
+    },
+    {
+      "id": "uswda-ladder-hgl",
+      "revision": "r1",
+      "mode": "calculation-ladder",
+      "prompt": "The hydraulic grade line is at 650 ft and the main is at 465.2 ft. Find the pressure in psi.",
+      "topicId": "hydraulics-grade-line",
+      "level": "class1",
+      "assumptions": "Fictional main: grade line elevation 650 ft, pipe elevation 465.2 ft.",
+      "sourceIds": [
+        "op-math-adv"
+      ],
+      "choices": [
+        {
+          "id": "formula",
+          "prompt": "Select the right formula.",
+          "options": [
+            {
+              "id": "opt-a",
+              "label": "psi = (grade line - pipe elevation) x 2.31"
+            },
+            {
+              "id": "opt-b",
+              "label": "psi = (grade line - pipe elevation) / 2.31"
+            }
+          ],
+          "correctOptionId": "opt-b",
+          "explanation": "Each psi equals 2.31 feet of water, so divide."
+        },
+        {
+          "id": "units",
+          "prompt": "Which units belong in it?",
+          "options": [
+            {
+              "id": "opt-a",
+              "label": "Both elevations in feet"
+            },
+            {
+              "id": "opt-b",
+              "label": "One elevation in feet and one in psi"
+            }
+          ],
+          "correctOptionId": "opt-a",
+          "explanation": "Subtract like units first."
+        },
+        {
+          "id": "substitution",
+          "prompt": "Select the substitution.",
+          "options": [
+            {
+              "id": "opt-a",
+              "label": "(650 - 465.2) x 2.31"
+            },
+            {
+              "id": "opt-b",
+              "label": "(650 - 465.2) / 2.31"
+            }
+          ],
+          "correctOptionId": "opt-b",
+          "explanation": "The head is 184.8 ft. Divide it by 2.31."
+        }
+      ],
+      "result": {
+        "id": "result",
+        "prompt": "Enter the pressure in psi.",
+        "unitOptions": [
+          {
+            "id": "psi",
+            "label": "psi"
+          },
+          {
+            "id": "ft",
+            "label": "ft"
+          }
+        ],
+        "expected": "80",
+        "expectedUnitId": "psi",
+        "absoluteTolerance": "0.5",
+        "explanation": "650 - 465.2 = 184.8 ft. 184.8 / 2.31 = 80 psi."
+      }
+    },
+    {
+      "id": "uswda-process-break",
+      "revision": "r1",
+      "mode": "build-process",
+      "prompt": "A main broke and lost pressure. Order the steps to return it to service.",
+      "topicId": "process-main-break-return",
+      "level": "class1",
+      "assumptions": "Fictional main that lost pressure and was opened for repair.",
+      "sourceIds": [
+        "ca-t22"
+      ],
+      "configuration": "Scope: one isolated section of main, from shutdown to return to service.",
+      "cards": [
+        {
+          "id": "c-1",
+          "label": "Isolate the broken section"
+        },
+        {
+          "id": "c-2",
+          "label": "Make the repair and keep the pipe clean"
+        },
+        {
+          "id": "c-3",
+          "label": "Disinfect and hold for the contact time"
+        },
+        {
+          "id": "c-4",
+          "label": "Flush out the heavily chlorinated water"
+        },
+        {
+          "id": "c-5",
+          "label": "Collect bacteriological samples"
+        },
+        {
+          "id": "c-6",
+          "label": "Return to service when results are acceptable"
+        }
+      ],
+      "correctOrder": [
+        "c-1",
+        "c-2",
+        "c-3",
+        "c-4",
+        "c-5",
+        "c-6"
+      ],
+      "explanation": "Isolate, repair, disinfect, flush, sample, then return the main when the samples show it is safe."
+    },
+    {
+      "id": "uswda-error-90th",
+      "revision": "r1",
+      "mode": "find-calculation-error",
+      "prompt": "A system has 20 lead samples. Find the first wrong line in the 90th percentile work.",
+      "topicId": "compliance-90th-percentile-error",
+      "level": "class1",
+      "assumptions": "Fictional set of 20 lead results.",
+      "sourceIds": [
+        "op-math-adv"
+      ],
+      "lines": [
+        {
+          "id": "l1",
+          "label": "Line 1: Rank the 20 results from lowest to highest"
+        },
+        {
+          "id": "l2",
+          "label": "Line 2: 20 x 0.9 = 18"
+        },
+        {
+          "id": "l3",
+          "label": "Line 3: The 90th percentile is the 18th result counted from the highest"
+        }
+      ],
+      "firstWrongLineId": "l3",
+      "correctedLine": "Line 3: The 90th percentile is the 18th result counted from the lowest",
+      "explanation": "Results are ranked from low to high, so count up from the lowest. Only two results lie above the 18th."
+    },
+    {
+      "id": "uswda-evidence-nitrification",
+      "revision": "r1",
+      "mode": "evidence-detective",
+      "prompt": "A chloramine system has a falling residual near one tank in late summer. Find the cause.",
+      "topicId": "water-quality-nitrification",
+      "level": "class1",
+      "assumptions": "Fictional chloramine system with one slow-turnover tank.",
+      "sourceIds": [
+        "ca-t22"
+      ],
+      "evidence": [
+        {
+          "id": "ev-1",
+          "label": "Total chlorine at the tank fell from 2.2 to 0.6 mg/L"
+        },
+        {
+          "id": "ev-2",
+          "label": "Nitrite rose from 0.01 to 0.12 mg/L"
+        },
+        {
+          "id": "ev-3",
+          "label": "Tank water is warm and has changed little for nine days"
+        }
+      ],
+      "inference": {
+        "id": "inference",
+        "prompt": "What is happening?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "A chlorine overdose at the plant"
+          },
+          {
+            "id": "opt-b",
+            "label": "Nitrification in warm, old water"
+          },
+          {
+            "id": "opt-c",
+            "label": "A cross-connection with a hot water line"
+          }
+        ],
+        "correctOptionId": "opt-b",
+        "explanation": "A falling residual, rising nitrite, warmth and long water age together point to nitrifying bacteria."
+      },
+      "nextClue": {
+        "id": "next-clue",
+        "prompt": "Which step helps first?",
+        "options": [
+          {
+            "id": "clue-bad",
+            "label": "Hold the tank full and wait for cooler weather"
+          },
+          {
+            "id": "clue-good",
+            "label": "Lower water age by turning the tank over and flushing"
+          }
+        ],
+        "correctOptionId": "clue-good",
+        "explanation": "Fresh water removes the old water and restores the residual. Waiting lets the bacteria grow."
+      },
+      "clueText": {
+        "clue-good": "After deep cycling and flushing, total chlorine rises to 1.8 mg/L and nitrite falls.",
+        "clue-bad": "The residual drops to almost zero and the problem spreads to nearby mains."
+      }
+    }
+  ],
+  "missions": [
+    {
+      "id": "uswda-escape",
+      "revision": "r1",
+      "mode": "exam-escape-room",
+      "title": "Senior Distribution Escape",
+      "tasks": [
+        {
+          "taskId": "uswda-ladder-hgl",
+          "revision": "r1",
+          "occurrenceId": "occ-1"
+        },
+        {
+          "taskId": "uswda-error-90th",
+          "revision": "r1",
+          "occurrenceId": "occ-2"
+        },
+        {
+          "taskId": "uswda-evidence-nitrification",
+          "revision": "r1",
+          "occurrenceId": "occ-3"
+        }
+      ]
+    }
+  ]
+}

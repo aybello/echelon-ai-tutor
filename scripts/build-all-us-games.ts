@@ -9,7 +9,9 @@
  *   content/game-content/<courseKey>/package-1.json
  *   server/deepGames/content/<courseKey>.ts
  *
- * Usage (from repo root):  npx tsx scripts/build-all-us-games.ts
+ * Usage (from repo root):  npx tsx scripts/build-all-us-games.ts [--advanced] [courseKey ...]
+ * Named courses are built even when active. --advanced also adds the tasks and the
+ * mission from <stream>-advanced.json, for grades above entry level.
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -31,8 +33,17 @@ function templateForStream(stream: string): string {
   return "water-treatment"; // water-treatment, water-treatment-and-distribution (combined supply)
 }
 
+const advanced = process.argv.includes("--advanced");
+const requested = process.argv.slice(2).filter(arg => !arg.startsWith("--"));
+const template = (name: string) => JSON.parse(readFileSync(join(tmplDir, `${name}.json`), "utf8"));
+
 function build(courseKey: string, templateName: string) {
-  const raw = JSON.parse(readFileSync(join(tmplDir, `${templateName}.json`), "utf8"));
+  const raw = template(templateName);
+  if (advanced) {
+    const extra = template(`${templateName}-advanced`);
+    raw.version = extra.version;
+    for (const list of ["sources", "tasks", "missions"]) raw[list] = [...raw[list], ...extra[list]];
+  }
   const { version, sources } = raw;
   const tasks = raw.tasks.map((t: any) => { const { sourceIds, ...task } = t; return task; });
   const sourceIdsByTask: Record<string, string[]> = {};
@@ -66,7 +77,7 @@ for (const courseKey of readdirSync(banksDir)) {
   const cfgPath = join(banksDir, courseKey, "config.json");
   if (!existsSync(cfgPath)) continue;
   if (!deepContentCourseKeys.includes(courseKey as (typeof deepContentCourseKeys)[number])) continue; // only enum-registered keys
-  if (getCourseByKey(courseKey)?.isActive) continue; // never add games to an active course here
+  if (requested.length ? !requested.includes(courseKey) : getCourseByKey(courseKey)?.isActive) continue; // a bare run never touches an active course
   const cfg = JSON.parse(readFileSync(cfgPath, "utf8"));
   const stream = cfg.stream as string;
   const templateName = templateForStream(stream);

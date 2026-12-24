@@ -1,0 +1,189 @@
+{
+ "Operations and maintenance": {
+  "title": "Operations and maintenance",
+  "intro": "Grade 3 is the lead level. The outline gives this area 21 percent, and you direct the work.",
+  "keyPoints": [
+   {
+    "heading": "Cleaning intervals",
+    "body": "Set them by risk and history. Clean problem lines more often and good lines less."
+   },
+   {
+    "heading": "Fats, oils and grease",
+    "body": "Control them at the source with inspections, interceptor records and enforcement."
+   },
+   {
+    "heading": "Bypass pumping",
+    "body": "Size it for peak flow, keep a standby pump, and have someone watch it the whole time."
+   },
+   {
+    "heading": "Repair choices",
+    "body": "Pipe bursting replaces pipe through small pits and suits busy streets. Lining needs a host pipe that still holds its shape. Open cut suits collapses and bad grade."
+   },
+   {
+    "heading": "Wet-weather alarms",
+    "body": "High levels during storms point to inflow and infiltration. Investigate before you buy bigger pumps."
+   }
+  ],
+  "examTips": [
+   "Pothole to confirm utility depth before you dig.",
+   "Move work to low-flow hours if daytime flow prevents good cleaning.",
+   "The spill category decides the reporting deadline."
+  ],
+  "formulaHint": "Full pipe flow (cfs) = 0.785 × D² × V; percent of capacity = flow ÷ full flow × 100; spill = (upstream flow − flow getting past) × time."
+ },
+ "Tools and equipment": {
+  "title": "Tools and equipment",
+  "intro": "You choose equipment, plan inspections and judge results.",
+  "keyPoints": [
+   {
+    "heading": "Condition coding",
+    "body": "A standard system records defect type, severity, clock position and distance, so different crews get the same score."
+   },
+   {
+    "heading": "Choosing where to inspect",
+    "body": "Use age, material, criticality and history."
+   },
+   {
+    "heading": "Finding inflow",
+    "body": "Smoke testing shows roof drains, broken laterals and cross connections. Dye testing confirms one suspect at a time. Tell residents and the fire department first."
+   },
+   {
+    "heading": "Camera faults",
+    "body": "Clear video with poor control on a long run points to the cable or connector."
+   },
+   {
+    "heading": "New stations",
+    "body": "Give designers operator advice on access, spare parts and lifting."
+   }
+  ],
+  "examTips": [
+   "Lower the flow before inspection. Water over the invert hides defects.",
+   "Keep critical spares for pumps with no backup.",
+   "Test a rented bypass pump before you plug the line."
+  ],
+  "formulaHint": "Pump-down rate (gpm) = drop (ft) × area (ft²) × 7.48 ÷ minutes; add inflow for the pump's true output."
+ },
+ "Plans, maps and as-builts": {
+  "title": "Plans, maps and as-builts",
+  "intro": "You own the accuracy of the maps and use them to plan work.",
+  "keyPoints": [
+   {
+    "heading": "Correction path",
+    "body": "Field mark, review, GIS update, then check. Keep the date and name."
+   },
+   {
+    "heading": "Linking data",
+    "body": "Join cleaning, spill and camera records to the pipe number to see patterns."
+   },
+   {
+    "heading": "Plan review",
+    "body": "Look for access, slope, depth, crossings and manhole spacing. Small sewers often have manholes 300 to 500 feet apart."
+   },
+   {
+    "heading": "Mobile GIS",
+    "body": "Crews see current data and can fix errors on the spot."
+   },
+   {
+    "heading": "Notes and specifications",
+    "body": "General notes set the standard, the materials and the tests."
+   }
+  ],
+  "examTips": [
+   "A route change is cheap on paper and expensive after construction.",
+   "Check that inverts drop in the direction of flow.",
+   "Two assets with one number will corrupt every report."
+  ],
+  "formulaHint": "Invert at a point = upstream invert − slope × distance."
+ },
+ "Safety and regulations": {
+  "title": "Safety and regulations",
+  "intro": "This area is 21 percent. You are responsible for the crew and for the spill clock.",
+  "keyPoints": [
+   {
+    "heading": "Your safety role",
+    "body": "Make sure the injury prevention program is used, trained and updated. Give out entrant, attendant and supervisor roles before the job."
+   },
+   {
+    "heading": "Spill categories",
+    "body": "Category 1 reaches surface water, any volume. Category 2 is 1,000 gallons or more that does not. Category 3 is 50 to under 1,000 gallons. Category 4 is under 50 gallons."
+   },
+   {
+    "heading": "Deadlines",
+    "body": "Call Cal OES within two hours for Category 1 or 2 spills of 1,000 gallons or more that reach or threaten waters of the state. For both categories, file a draft in CIWQS within three business days and a certified report within 15 calendar days of the spill end."
+   },
+   {
+    "heading": "Large spills",
+    "body": "If 50,000 gallons or more reach surface water, take water samples within 18 hours and file a technical report within 45 days."
+   },
+   {
+    "heading": "Rescue",
+    "body": "Non-entry rescue with a winch is best because no second person goes in."
+   }
+  ],
+  "examTips": [
+   "The Legally Responsible Official, or a Data Submitter, enters data. Only the Legally Responsible Official certifies it.",
+   "Respirator users need a medical review, fit test and training.",
+   "Traffic plans must match road speed."
+  ]
+ },
+ "Administration": {
+  "title": "Administration",
+  "intro": "This is 17 percent at Grade 3. Lead people fairly and use numbers to improve.",
+  "keyPoints": [
+   {
+    "heading": "Indicators",
+    "body": "Track spills per 100 miles, feet cleaned, response time and repeat blockages. Look at the trend and act."
+   },
+   {
+    "heading": "Staff matters",
+    "body": "Get the facts, hear the employee and follow policy before you decide."
+   },
+   {
+    "heading": "Closing work orders",
+    "body": "Require pipe segment, method, finding and time."
+   },
+   {
+    "heading": "Responsibility",
+    "body": "Use evidence to decide whether a blockage is in the main or the private lateral."
+   },
+   {
+    "heading": "Reports",
+    "body": "A useful report shows what was done, what went wrong, the trend and what you need."
+   }
+  ],
+  "examTips": [
+   "A worse number is a reason to investigate, not to change the target.",
+   "Match people's skills to the work.",
+   "Budget requests are stronger with workload and failure data."
+  ],
+  "formulaHint": "Spill rate = spills ÷ miles × 100; cost per foot = total cost ÷ feet; % complete = done ÷ planned × 100."
+ },
+ "Math": {
+  "title": "Math",
+  "intro": "Grade 3 gives math 12 percent. Problems often take two or three steps.",
+  "keyPoints": [
+   {
+    "heading": "Plan the steps",
+    "body": "List what you need last, then work back to what you have."
+   },
+   {
+    "heading": "Mixed units",
+    "body": "Watch for inches with feet and gpm with cfs."
+   },
+   {
+    "heading": "Velocity",
+    "body": "About 2 feet per second keeps solids moving in a gravity sewer."
+   },
+   {
+    "heading": "Lift stations",
+    "body": "Turn a run-time and level change into pump output and compare it with the rated flow."
+   }
+  ],
+  "examTips": [
+   "Write units on every line.",
+   "Do not round before the last step.",
+   "Compare your answer with a normal value."
+  ],
+  "formulaHint": "V (ft/s) = Q (cfs) ÷ A (ft²); pump output = pumped-down volume ÷ time + inflow; water hp = gpm × ft ÷ 3,960."
+ }
+}

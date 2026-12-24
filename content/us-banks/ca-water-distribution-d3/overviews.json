@@ -1,0 +1,194 @@
+{
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "At D3 you solve residual problems and explain the chemistry behind them.",
+  "keyPoints": [
+   {
+    "heading": "Forms of free chlorine",
+    "body": "At lower pH, more of the free chlorine is hypochlorous acid, the stronger form. Higher pH favors hypochlorite ion."
+   },
+   {
+    "heading": "Byproduct compliance",
+    "body": "Trihalomethanes and haloacetic acids are judged by a running annual average at each approved site. The limits are 0.080 and 0.060 mg/L. One high grab sample is a warning, not the final answer."
+   },
+   {
+    "heading": "Tank turnover",
+    "body": "A wider operating range replaces more water each day and lowers age. Keep enough volume for fire and emergencies."
+   },
+   {
+    "heading": "Chlorine equipment",
+    "body": "Large feeds draw liquid from ton containers and use an evaporator. Ammonia vapor makes a white cloud at a chlorine gas leak. Never search for a leak by smell."
+   },
+   {
+    "heading": "New main disinfection",
+    "body": "With the tablet method, the pipe must be kept clean, because flushing first would wash the tablets away. Wells out of use for more than three months need a bacteriological sample before they return to service."
+   }
+  ],
+  "examTips": [
+   "At a fixed chlorine feed, more flow means a lower dose.",
+   "Changing to chloramine lowers regulated byproducts but brings a risk of nitrification.",
+   "The maximum residual level for chlorine and for chloramine is 4.0 mg/L as an annual average."
+  ],
+  "formulaHint": "Dose (mg/L) = lb/day ÷ (MGD × 8.34); CT = mg/L × min; chlorine-to-ammonia-nitrogen ratio is commonly near 5:1 by weight."
+ },
+ "Distribution system design and hydraulics": {
+  "title": "Distribution system design and hydraulics",
+  "intro": "D3 links pressures, valves and pumps into one system picture.",
+  "keyPoints": [
+   {
+    "heading": "Hydraulic grade line",
+    "body": "Pressure at a point is the height of the grade line above the pipe divided by 2.31. A tank fills only when the system grade is above its water level."
+   },
+   {
+    "heading": "Pressure-reducing valves",
+    "body": "If downstream pressure creeps up at night, look for leakage through the valve or an open bypass before you change the setting."
+   },
+   {
+    "heading": "Vacuum injectors",
+    "body": "A chlorine injector needs enough difference between inlet and outlet pressure. High back pressure or weak supply pressure cuts the vacuum and the feed."
+   },
+   {
+    "heading": "Artesian wells",
+    "body": "In a confined aquifer, water rises above the top of the aquifer. If the pressure surface is above ground, the well flows without a pump."
+   },
+   {
+    "heading": "Finding water loss",
+    "body": "A slow leak can pass through a meter below its accurate range, so it never shows as metered use."
+   }
+  ],
+  "examTips": [
+   "Compare static and flowing pressure. A normal static with a poor flowing pressure means a restriction.",
+   "If the feed controller misses a flow change, the dose changes even though the feed looks normal.",
+   "Draw the grade line when a question gives two tanks or two pressures."
+  ],
+  "formulaHint": "Pressure (psi) = (grade line elevation − pipe elevation) ÷ 2.31; velocity head (ft) = V² ÷ 64.4."
+ },
+ "Equipment operation, maintenance and inspections": {
+  "title": "Equipment operation, maintenance and inspections",
+  "intro": "This is the largest D3 topic. Learn to read pump curves and find the cause of a fault.",
+  "keyPoints": [
+   {
+    "heading": "Reading a pump curve",
+    "body": "The curve gives head at each flow. If head at a given flow is below the curve, look for a worn impeller, worn rings or air in the pump."
+   },
+   {
+    "heading": "Starting centrifugal pumps",
+    "body": "They draw the least power near shutoff, so start against a nearly closed valve and open it slowly."
+   },
+   {
+    "heading": "Control valves",
+    "body": "The pilot runs the main valve. A changed setting or plugged strainer is a common cause of poor control."
+   },
+   {
+    "heading": "Tanks and long mains",
+    "body": "Poor mixing leaves warm, old water on top. Draining a large, thin steel main too fast can collapse it, so let air in through a vacuum valve."
+   },
+   {
+    "heading": "Working safely",
+    "body": "Locking out the motor does not remove trapped pressure. Release both kinds of energy and check before you open the pump."
+   }
+  ],
+  "examTips": [
+   "If specific capacity has not changed, the well is fine. Look at the pump.",
+   "A combination air valve has a small orifice for daily air and a large one for filling and draining.",
+   "One deep pit can cause a leak even when average metal loss is small."
+  ],
+  "formulaHint": "Water hp = gpm × ft ÷ 3,960; brake hp = water hp ÷ efficiency; overall efficiency = pump efficiency × motor efficiency."
+ },
+ "Drinking water regulations, management and safety": {
+  "title": "Drinking water regulations, management and safety",
+  "intro": "You apply rules, train crews and keep the job site safe.",
+  "keyPoints": [
+   {
+    "heading": "Clocks that do not stop",
+    "body": "Repeat samples and calls to the state follow short deadlines, including weekends. Know who is on call."
+   },
+   {
+    "heading": "Treatment techniques",
+    "body": "When a contaminant is hard to measure, the rule sets a required process instead of a limit."
+   },
+   {
+    "heading": "Trench and traffic safety",
+    "body": "Keep spoil at least 2 feet from the edge. A trench 5 feet deep or more needs protection unless it is in stable rock. Set signs and cones so drivers have time to react."
+   },
+   {
+    "heading": "Heat illness",
+    "body": "Provide water, rest and shade. Confusion or poor coordination may be heat stroke. Call for help and cool the person right away."
+   },
+   {
+    "heading": "Near misses",
+    "body": "Report and investigate them. They show a hazard before someone is hurt."
+   }
+  ],
+  "examTips": [
+   "A backing vehicle stops the moment the driver loses sight of the spotter.",
+   "Take damaged electrical cords out of service at once.",
+   "Keep incompatible chemicals in separate containment."
+  ],
+  "formulaHint": "Unit cost ($/MG) = total cost ÷ MG produced; running annual average = sum of four quarters ÷ 4."
+ },
+ "Water mains and piping": {
+  "title": "Water mains and piping",
+  "intro": "At D3 you choose cleaning methods, test new mains and trace complaints.",
+  "keyPoints": [
+   {
+    "heading": "Cleaning choices",
+    "body": "Flushing moves loose sediment. Pigging or scraping is needed for hard deposits. Match the method to the deposit and to the condition of the pipe."
+   },
+   {
+    "heading": "Tracing complaints",
+    "body": "If the plant and upstream samples are normal and only one main has a problem, look for a local cause such as disturbed deposits or water age."
+   },
+   {
+    "heading": "Hidden restrictions",
+    "body": "A partly closed valve can look normal with no flow and cause a large drop when water moves. Test it under flow."
+   },
+   {
+    "heading": "Testing new mains",
+    "body": "Remove all air before a pressure test. Compare the make-up water with the allowance."
+   },
+   {
+    "heading": "Planned shutdowns",
+    "body": "Hospitals and other critical customers need advance planning and sometimes a temporary supply."
+   }
+  ],
+  "examTips": [
+   "If residual recovers after flushing and then falls again, treat water age, not just dose.",
+   "Horizontal and vertical separation keeps a sewer leak out of the water main.",
+   "Keep water away from energized equipment. Restrict access first."
+  ],
+  "formulaHint": "Velocity (ft/s) = Q (cfs) ÷ A (ft²); pipe volume (gal) = 0.0408 × D² (in) × L (ft)."
+ },
+ "Water quality and water source": {
+  "title": "Water quality and water source",
+  "intro": "Focus on corrosion, source changes and simple aquifer ideas.",
+  "keyPoints": [
+   {
+    "heading": "Langelier index",
+    "body": "A negative value means the water tends to dissolve calcium carbonate and may corrode metal. A positive value means it tends to form scale."
+   },
+   {
+    "heading": "Corrosion control",
+    "body": "Adjust pH and alkalinity, or feed an inhibitor that forms a protective film. Track lead and copper at the tap."
+   },
+   {
+    "heading": "Gases",
+    "body": "Hydrogen sulfide smells like rotten eggs, and aeration can strip it. Radon also leaves water easily, so vent the off-gas outdoors."
+   },
+   {
+    "heading": "Dissolved contaminants",
+    "body": "Nitrate and arsenic stay dissolved, so clear water can still be unsafe."
+   },
+   {
+    "heading": "Dry seasons",
+    "body": "With less rain to dilute it, river water often carries more minerals."
+   }
+  ],
+  "examTips": [
+   "Remove aerators and hoses before you take a bacteriological sample.",
+   "Specific capacity is gpm per foot of drawdown.",
+   "Natural organic matter is the raw material for byproducts."
+  ],
+  "formulaHint": "Specific capacity = gpm ÷ ft; flushing velocity (ft/s) = 0.408 × gpm ÷ D² (in)."
+ }
+}

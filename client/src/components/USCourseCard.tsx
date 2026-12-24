@@ -1,5 +1,5 @@
 import { alaskaPondHref, localStudyLesson } from "@/lib/usWastewaterLesson";
-import { independentWastewaterScope } from "@/lib/usWastewaterScope";
+import { independentCourseScope } from "@/lib/usWastewaterScope";
 import { CoursePracticeCount } from "./CoursePracticeCount";
 import type { OperatorInventory } from "@shared/operatorInventory";
 import { useEffect, useRef } from "react";
@@ -26,7 +26,7 @@ type CourseCardProps = {
 function describeCourse({ course, state, independent }: CourseCardProps) {
   if (independent) return {
     label: state && statePracticeBank(course.courseKey)?.stateCode === state.code ? `${state.name} course` : "Multi-state practice",
-    description: independentWastewaterScope[course.courseKey] ?? combinedUSWaterPracticeScope(course.courseKey) ?? "Practice questions with worked solutions, a timed mock exam and flashcards. Try 15 questions free.",
+    description: independentCourseScope[course.courseKey] ?? combinedUSWaterPracticeScope(course.courseKey) ?? "Practice questions with worked solutions, a timed mock exam and flashcards. Try 15 questions free.",
   };
   if (course.courseKey === "us-texas-class-d-water") return {
     label: "Texas-specific preparation",

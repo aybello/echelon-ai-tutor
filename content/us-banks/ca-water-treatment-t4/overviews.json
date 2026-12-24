@@ -1,0 +1,162 @@
+{
+ "Source water": {
+  "title": "Source water",
+  "intro": "T4 looks at the source the way a manager does: risk, reliability and long-term yield.",
+  "keyPoints": [
+   {
+    "heading": "Groundwater under surface influence",
+    "body": "A well that shows quick changes in turbidity, temperature or organisms after rain may be under the direct influence of surface water. It must then meet surface water treatment rules."
+   },
+   {
+    "heading": "Step-drawdown testing",
+    "body": "Pumping at increasing rates separates losses in the well from losses in the aquifer. High well loss means cleaning may help. High aquifer loss means it will not."
+   },
+   {
+    "heading": "Aquifer terms",
+    "body": "Transmissivity shows how easily an aquifer passes water through its full thickness. Pumping more than the long-term recharge mines the aquifer."
+   },
+   {
+    "heading": "Source protection",
+    "body": "A source water assessment maps the area that feeds the supply, lists possible contaminating activities and rates vulnerability. Use it to choose monitoring points and to plan for spills."
+   },
+   {
+    "heading": "Planning for seasons",
+    "body": "Trend raw turbidity, organic carbon, algae and temperature. The trend tells you when to order chemicals, change intake depth or switch sources."
+   }
+  ],
+  "examTips": [
+   "Water cascading into a well means the pumping level has dropped below a producing zone.",
+   "Match rehabilitation to the problem: acid for carbonate scale, disinfection and surging for biofouling.",
+   "A steady offset between instrument and tape is drift. Recalibrate it."
+  ],
+  "formulaHint": "Well loss shows as falling specific capacity at higher rates; detention time (hr) = volume (gal) × 24 ÷ flow (gpd)."
+ },
+ "Water treatment processes": {
+  "title": "Water treatment processes",
+  "intro": "Here you optimize the plant and defend the decision with data.",
+  "keyPoints": [
+   {
+    "heading": "Charge control",
+    "body": "Zeta potential and streaming current show how much charge is left on particles. Near zero means good neutralization. Too much coagulant reverses the charge, and turbidity rises again."
+   },
+   {
+    "heading": "Enhanced coagulation",
+    "body": "Lower pH and more coagulant remove more natural organic matter. High alkalinity makes this harder. Plan for more sludge and for raising the pH again before distribution."
+   },
+   {
+    "heading": "Reading a filter profile",
+    "body": "Look for a ripening spike, a long flat period, then breakthrough. A tall spike suggests a poor backwash or no filter-to-waste. A short run suggests poor settling or damaged media."
+   },
+   {
+    "heading": "Contaminants that need special steps",
+    "body": "Nitrate passes through coagulation and filtration. Use ion exchange, reverse osmosis or blending. Carbon near exhaustion shows rising effluent concentration."
+   },
+   {
+    "heading": "The disinfection balance",
+    "body": "More chlorine and more time improve CT but raise byproducts. Remove organic precursors first, improve baffling, and check CT at peak flow, lowest temperature and highest pH."
+   }
+  ],
+  "examTips": [
+   "Free chlorine earns more CT credit than chloramine at the same dose and time.",
+   "Tube or plate settlers add settling area without adding basin space.",
+   "Changing pH, coagulant or disinfectant can change lead release. Review corrosion control before you switch."
+  ],
+  "formulaHint": "CT ratio = CT achieved ÷ CT required, and it must be at least 1.0; T10 = theoretical detention time × baffling factor; blend with mass balance: Q1C1 + Q2C2 = QtCt."
+ },
+ "Operation and maintenance": {
+  "title": "Operation and maintenance",
+  "intro": "T4 covers the maintenance program, energy use and control systems.",
+  "keyPoints": [
+   {
+    "heading": "Pump and system curves",
+    "body": "A pump runs where its head-capacity curve crosses the system curve. Throttling raises system head and moves the point left. A worn impeller lowers the pump curve."
+   },
+   {
+    "heading": "Condition testing",
+    "body": "Vibration analysis finds imbalance, misalignment and bearing wear. A megger test finds weak motor insulation. These tests time the repair by condition instead of by calendar."
+   },
+   {
+    "heading": "Ranking work",
+    "body": "Rank equipment by how badly a failure would hurt health or compliance. Disinfection, filtration and compliance instruments come first."
+   },
+   {
+    "heading": "Control loops",
+    "body": "Set alarm limits, check signals for bad values, and define what happens on failure. Know which valves fail open and which fail closed."
+   },
+   {
+    "heading": "Energy",
+    "body": "Pumping is usually the largest power cost. Compare wire-to-water efficiency, run efficient units first and move pumping to off-peak hours when storage allows."
+   }
+  ],
+  "examTips": [
+   "The best answer usually protects water quality first and cost second.",
+   "Keep calibration records. Data without them are hard to defend.",
+   "A slamming check valve means reverse flow and water hammer."
+  ],
+  "formulaHint": "Water hp = gpm × ft ÷ 3,960; brake hp = water hp ÷ pump efficiency; kW = hp × 0.746 ÷ motor efficiency; cost = kW × hours × $/kWh."
+ },
+ "Laboratory procedures": {
+  "title": "Laboratory procedures",
+  "intro": "You supervise data quality as well as run tests.",
+  "keyPoints": [
+   {
+    "heading": "Quality control",
+    "body": "Blanks find contamination. Duplicates measure precision. Spikes measure recovery in your water. A known control sample checks the method. Look at all four before you accept a batch."
+   },
+   {
+    "heading": "If a check fails",
+    "body": "Results since the last good check are in doubt. Stop, find the cause, recalibrate and rerun the samples if they are still within holding time."
+   },
+   {
+    "heading": "Fluoride",
+    "body": "The ion-selective electrode reads fluoride against standards. A buffer holds ionic strength steady and frees fluoride from aluminum and iron."
+   },
+   {
+    "heading": "Interferences",
+    "body": "Oxidized manganese can look like chlorine in the DPD test. Turbidity adds to apparent color. Know the correction for each method."
+   },
+   {
+    "heading": "Detection limits",
+    "body": "The method detection limit is the smallest amount that can be told apart from a blank. Report a lower result as below the limit, not as zero."
+   }
+  ],
+  "examTips": [
+   "A failed spike with a good control sample points to the water, not the method.",
+   "Acidify metals samples so metal does not stick to the bottle.",
+   "MPN is a statistical estimate, not a count."
+  ],
+  "formulaHint": "Spike recovery (%) = (spiked result − unspiked result) ÷ amount added × 100; relative percent difference = difference ÷ average × 100."
+ },
+ "Regulations, administrative duties and safety": {
+  "title": "Regulations, administrative duties and safety",
+  "intro": "This is the largest T4 topic. You are answering as the person responsible for compliance, people and money.",
+  "keyPoints": [
+   {
+    "heading": "Turbidity limits",
+    "body": "For conventional and direct filtration, 95 percent of the month's combined filter effluent readings must be 0.3 NTU or lower, and the water must never exceed 1 NTU."
+   },
+   {
+    "heading": "Compliance calculations",
+    "body": "Byproducts are judged at each site by a running annual average: 0.080 mg/L for total trihalomethanes and 0.060 mg/L for five haloacetic acids. Lead and copper use the 90th percentile of tap samples: 0.015 mg/L for lead and 1.3 mg/L for copper."
+   },
+   {
+    "heading": "Coliform rule",
+    "body": "An E. coli-positive result paired with a total coliform-positive repeat violates the E. coli MCL and needs Tier 1 notice. Repeated positives trigger an assessment to find and fix sanitary defects."
+   },
+   {
+    "heading": "Planning and budgets",
+    "body": "An operations plan keeps practice the same across shifts. A capital plan ranks major projects over several years. Life-cycle cost includes purchase, energy, maintenance and disposal."
+   },
+   {
+    "heading": "Safety programs",
+    "body": "Permit spaces need testing, ventilation, an attendant and rescue plans. Arc-flash rules control work near live panels. A safety program works when hazards are corrected and the fix is checked."
+   }
+  ],
+  "examTips": [
+   "Delegating a task does not hand over your accountability.",
+   "Keep a compliance calendar. A late report is its own violation.",
+   "Prepare notice templates before an emergency."
+  ],
+  "formulaHint": "Running annual average = sum of the last four quarterly averages ÷ 4; 90th percentile position = number of samples × 0.9, counted from lowest to highest; % of readings met = readings at or below limit ÷ total × 100."
+ }
+}

@@ -1,0 +1,198 @@
+{
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "At D4 you manage disinfection as a program and protect it when conditions change.",
+  "keyPoints": [
+   {
+    "heading": "CT under stress",
+    "body": "Higher flow shortens contact time. Check CT at peak flow before you approve more production."
+   },
+   {
+    "heading": "Nitrification",
+    "body": "Warm, slow, low-residual zones let nitrifying bacteria grow. Signs are a falling residual, rising nitrite and falling ammonia. Lower water age, flush, balance ammonia and, if needed, plan a free-chlorine period."
+   },
+   {
+    "heading": "Overdose response",
+    "body": "Stop the source first. Then isolate, flush the high-chlorine water, sample and tell customers and the state."
+   },
+   {
+    "heading": "Standards for new work",
+    "body": "AWWA C651 covers mains. The usual steps are clean, chlorinate, hold, flush and pass bacteriological tests before use."
+   },
+   {
+    "heading": "Chemical storage",
+    "body": "Hypochlorite breaks down to chlorate, faster when it is warm and strong. Buy less at a time and keep it cool."
+   }
+  ],
+  "examTips": [
+   "Models point to where to look. Field data decide what to do.",
+   "If the residual falls across the whole system, suspect demand or age before a single main.",
+   "Frost on a chlorine cylinder means gas is being drawn too fast."
+  ],
+  "formulaHint": "CT = residual × time; dose after a flow change = lb/day ÷ (new MGD × 8.34)."
+ },
+ "Distribution system design and hydraulics": {
+  "title": "Distribution system design and hydraulics",
+  "intro": "You use demand, storage and grade lines to make planning decisions.",
+  "keyPoints": [
+   {
+    "heading": "Hydraulic grade line",
+    "body": "Its slope is head loss per length. Where it comes close to the ground, pressure is low and the system needs reinforcement."
+   },
+   {
+    "heading": "Storage parts",
+    "body": "Equalization covers daily swings, fire storage covers fire flow, and emergency storage covers outages. Only water that can be delivered at useful pressure counts."
+   },
+   {
+    "heading": "Surge",
+    "body": "A valve that closes faster than the pressure wave can travel to the end of the main and back gives the full surge. Long mains need slower closure."
+   },
+   {
+    "heading": "Low pressure danger",
+    "body": "Negative pressure can pull in groundwater or water from customer plumbing."
+   },
+   {
+    "heading": "Checking a model",
+    "body": "A mismatch in one area that grows with flow suggests a closed valve or a wrong connection, not a system-wide roughness error."
+   }
+  ],
+  "examTips": [
+   "Use maximum day for sources and peak hour for pipes and storage.",
+   "Check meter error before you announce a leak.",
+   "Per-person demand times population gives an estimate, not a design."
+  ],
+  "formulaHint": "Hydraulic gradient (ft/ft) = head loss ÷ length; peaking factor = peak demand ÷ average demand."
+ },
+ "Equipment operation, maintenance and inspections": {
+  "title": "Equipment operation, maintenance and inspections",
+  "intro": "D4 covers energy, reliability and protection of assets.",
+  "keyPoints": [
+   {
+    "heading": "Efficient operation",
+    "body": "Move the duty point toward best efficiency. A low motor current means little load, so the pump may not be lifting water."
+   },
+   {
+    "heading": "Power factor",
+    "body": "It shows how much of the supplied power does useful work. A low value can raise the bill."
+   },
+   {
+    "heading": "Standby tests",
+    "body": "Prove a standby pump or feeder at normal discharge pressure. A motor that turns is not proof of delivery."
+   },
+   {
+    "heading": "SCADA security",
+    "body": "Limit who can change setpoints, use separate accounts and log changes. Time-stamped data show what happened first."
+   },
+   {
+    "heading": "Corrosion and tanks",
+    "body": "Coupons measure average metal loss. A pressure tank with too little air makes the pump start too often."
+   }
+  ],
+  "examTips": [
+   "Too much grease ruins a bearing just as too little does.",
+   "Seal abandoned wells under permit. An open well is a direct path into the aquifer.",
+   "Investigate near misses as you would an injury."
+  ],
+  "formulaHint": "kW = gpm × ft × 0.746 ÷ (3,960 × overall efficiency); cost = kW × hours × $/kWh."
+ },
+ "Drinking water regulations, management and safety": {
+  "title": "Drinking water regulations, management and safety",
+  "intro": "This is the largest D4 topic. Answer as a supervisor responsible for people, records and compliance.",
+  "keyPoints": [
+   {
+    "heading": "Coliform response",
+    "body": "An E. coli-positive result means a call to the state by the end of the day you are told. Any total coliform-positive result means repeat samples within 24 hours. A sudden rise in positives needs an investigation to find the cause."
+   },
+   {
+    "heading": "Public notice",
+    "body": "Tier 1 is within 24 hours. Tier 2 is within 30 days and is repeated every three months while the violation lasts. Tier 3 is within a year."
+   },
+   {
+    "heading": "Averages",
+    "body": "Many limits use an average. Do the rule's calculation before you decide whether there is a violation."
+   },
+   {
+    "heading": "Honest records",
+    "body": "Correct an error openly. Keep the original, show the change, the reason and your name."
+   },
+   {
+    "heading": "Water loss",
+    "body": "Compare produced water with accounted-for water. Real losses are leaks. Apparent losses are meter error, billing error and theft."
+   },
+   {
+    "heading": "Safety management",
+    "body": "Test training with a practice problem, not just a sign-in sheet. Respirator fit tests apply only to the exact mask tested."
+   }
+  ],
+  "examTips": [
+   "Contractors need site-specific hazard information before they start.",
+   "If a permanent fix takes time, put interim protection in place.",
+   "Raising residual above the limit for an emergency is allowed only to protect health, with immediate notice to the state."
+  ],
+  "formulaHint": "Water loss (%) = (produced − accounted for) ÷ produced × 100; future demand = current × (1 + growth rate)^years."
+ },
+ "Water mains and piping": {
+  "title": "Water mains and piping",
+  "intro": "You decide which mains to repair, line or replace.",
+  "keyPoints": [
+   {
+    "heading": "Ranking risk",
+    "body": "Combine the likelihood of failure (breaks, age, soil, material) with the consequence (hospital, large customers, traffic)."
+   },
+   {
+    "heading": "Choosing pipe",
+    "body": "Look at life-cycle cost, soil and pressure, not just price."
+   },
+   {
+    "heading": "Lining and replacing",
+    "body": "Cleaning and lining restores flow and water quality but adds little strength. Weak pipe needs structural lining or replacement."
+   },
+   {
+    "heading": "Step testing",
+    "body": "Close sections one at a time at night. The drop in flow shows how much each section uses or loses."
+   },
+   {
+    "heading": "Coordinating work",
+    "body": "Plan with paving and other utilities so a new road is not cut."
+   }
+  ],
+  "examTips": [
+   "Between two equal pipes, consequence decides.",
+   "Large pressure loss between two taps on either side of a valve during flow means the valve is restricting.",
+   "A rising break rate moves a main up the list."
+  ],
+  "formulaHint": "Break rate = breaks ÷ miles ÷ year; leak volume = flow × time."
+ },
+ "Water quality and water source": {
+  "title": "Water quality and water source",
+  "intro": "D4 looks at trends, corrosion control and well protection.",
+  "keyPoints": [
+   {
+    "heading": "Corrosion control",
+    "body": "The Langelier index uses pH, alkalinity, calcium and temperature. Orthophosphate forms films that lower metal release. Check the effect of any new source on both."
+   },
+   {
+    "heading": "Blending wells",
+    "body": "Sample each well before the flows join. That keeps each one's contribution clear."
+   },
+   {
+    "heading": "Nitrate",
+    "body": "High nitrate can cause methemoglobinemia in infants, so it is treated as an acute risk."
+   },
+   {
+    "heading": "Well records",
+    "body": "Falling static level points to the aquifer. Falling specific capacity points to the well."
+   },
+   {
+    "heading": "Fast change after storms",
+    "body": "It suggests a short path from the surface, such as a poor annular seal or a nearby abandoned well."
+   }
+  ],
+  "examTips": [
+   "Preventing contamination is better than treating it. Keep sewage sources a safe distance away.",
+   "Have records ready for the state's sanitary survey.",
+   "Chloride and alkalinity changes can upset stable pipe scale."
+  ],
+  "formulaHint": "Blend (mg/L) = (Q1C1 + Q2C2) ÷ (Q1 + Q2); decline in capacity (%) = (old − new) ÷ old × 100."
+ }
+}
