@@ -258,7 +258,8 @@ it("filters all stream links and retains valid state context", async () => {
 it("keeps the mobile global menu in the US course path and supports dismissal", async () => {
   await fixture("/us/states/texas", 390, async page => {
     await page.getByRole("button", { name: "Open navigation menu" }).click();
-    expect(await page.locator(".echelon-mobile-links a").first().getAttribute("href")).toBe("/us/courses?state=TX");
+    expect(await page.locator(".echelon-mobile-links a").allTextContents()).toEqual(["Teams", "Resources"]);
+    expect(await page.locator(".echelon-mobile-menu").getByText("Course options").count()).toBe(0);
     expect(await page.locator(".echelon-mobile-pricing-link").getAttribute("href")).toBe("/us/courses?state=TX#course-prices");
     await page.getByRole("button", { name: "Close navigation menu", exact: true }).first().click();
     expect(await page.locator(".echelon-mobile-menu").count()).toBe(0);
