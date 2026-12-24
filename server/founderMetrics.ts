@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { and, eq, gt, gte, inArray, lt, sql } from "drizzle-orm";
+import { and, eq, gt, gte, inArray, lt, lte, or, sql } from "drizzle-orm";
 import { acquisitionSpend, examOutcomes, examOutcomeReviews, productAnalyticsEvents, purchaseEmailOutbox, purchases, teamFlexOrders } from "../drizzle/schema";
 import { channels, regionForMarket, type Channel } from "../shared/marketingDimensions";
 import { ALL_PRODUCTS } from "../shared/products";
@@ -82,12 +82,116 @@ function location(order: Payment, meta: Record<string, unknown>) {
   return { market, region };
 }
 
-export function founderSales(orders: Payment[], evidence: Parameters<typeof paidCourseStarts>[1],
-  events: Checkout[], spend: Spend[], window: ReturnType<typeof reportingWindow>, now: Date) {
-  const starts = new Set<string>(), paid = new Set<string>();
+function checkoutMatcher(events: Checkout[], since: Date, now: Date) {
   const internal = new Set(getInternalBuyerEmails().map(hashAnalyticsEmail));
   const completed = new Map<string, { event: Checkout; meta: Record<string, unknown> }>();
   const conflicts = new Set<string>();
+  for (const event of events) {
+    if (event.eventName !== "checkout_completed" || event.occurredAt < since || event.occurredAt > now ||
+      !event.productKey || !products.has(event.productKey) || (event.emailHash && internal.has(event.emailHash))) continue;
+    const meta = dimensions(event);
+    const hash = meta.checkoutHash;
+    if (typeof hash === "string" && !(meta.subscriptionType === "organization" && meta.paymentStatus === "paid")) {
+      const prior = completed.get(hash);
+      if (prior && (prior.event.emailHash !== event.emailHash || prior.event.productKey !== event.productKey ||
+        ["channel","market","region","amountCents","currency"].some(key => prior.meta[key] !== meta[key]))) {
+        conflicts.add(hash);
+      }
+      completed.set(hash, {event, meta});
+    }
+  }
+  return (order: Payment): Record<string, unknown> => {
+    const hash = checkoutHash(order.stripeSessionId);
+    const match = conflicts.has(hash) ? undefined : completed.get(hash);
+    return match && match.event.emailHash === hashAnalyticsEmail(order.email)
+      && match.event.productKey === order.productKey && match.meta.currency === order.currency
+      && match.meta.amountCents === order.amountCAD ? match.meta : {};
+  };
+}
+
+// Keep all individual sales displays on the same qualification and payment
+// identity rules. Acquisition and expiry dates affect activation separately.
+function saleIdentity(order: Payment) {
+  if (!order.email.trim() || !order.stripeSessionId.startsWith("cs_live_") ||
+    !isPersonalCoursePayment(order) || !isRealRevenueRow(order) ||
+    isInternalBuyerEmail(order.email) || !["active", "expired"].includes(order.status)) return null;
+  return order.stripePaymentIntentId ?? order.stripeSessionId;
+}
+
+function trendBounds(window: ReturnType<typeof reportingWindow>) {
+  const year = Date.UTC(window.end.getUTCFullYear(), 0, 1);
+  const month = Date.UTC(window.end.getUTCFullYear(), window.end.getUTCMonth(), 1);
+  const previous = window.start.getTime() - window.days.length * DAY;
+  return { year, month, previous, from: new Date(Math.min(year, previous)) };
+}
+
+/** Gross individual receipts in native minor units. Calendar totals include
+ * today. The two chart windows contain complete UTC days only. */
+export function founderTrend(orders: Payment[], window: ReturnType<typeof reportingWindow>, now: Date,
+  metadata: (order: Payment) => Record<string, unknown> = () => ({})) {
+  const { year, month, previous, from } = trendBounds(window);
+  type Region = { region: string; orders: number; previousOrders: number };
+  const byRegion = { cad: new Map<string, Region>(), usd: new Map<string, Region>() };
+  const series = () => ({
+    today: 0, month: 0, year: 0, regions: [] as Region[],
+    points: window.days.map((day, index) => ({
+      day, cents: 0, orders: 0,
+      previousDay: new Date(previous + index * DAY).toISOString().slice(0, 10),
+      previousCents: 0, previousOrders: 0,
+    })),
+  });
+  const trend = { asOf: now.toISOString(), cad: series(), usd: series() };
+  // Match the acquisition table's deduplication within its own date range.
+  // Neither the selected length nor a prior-year sale changes calendar totals.
+  const yearPayments = new Set<string>();
+  const currentPayments = new Set<string>();
+  const previousPayments = new Set<string>();
+  for (const row of orders) {
+    const time = row.createdAt.getTime();
+    if (!Number.isFinite(time) || time < +from || time > +now) continue;
+    const payment = saleIdentity(row);
+    if (!payment) continue;
+    const totals = trend[row.currency];
+    if (time >= year && !yearPayments.has(payment)) {
+      totals.year += row.amountCAD;
+      if (time >= month) totals.month += row.amountCAD;
+      if (time >= +window.end) totals.today += row.amountCAD;
+      yearPayments.add(payment);
+    }
+    if (time < previous || time >= +window.end) continue;
+    const current = time >= +window.start;
+    const seen = current ? currentPayments : previousPayments;
+    if (seen.has(payment)) continue;
+    seen.add(payment);
+    const {region} = location(row, metadata(row));
+    if (region !== "unknown") {
+      const regions = byRegion[row.currency];
+      const counts = regions.get(region) ?? {region, orders: 0, previousOrders: 0};
+      if (current) counts.orders++;
+      else counts.previousOrders++;
+      regions.set(region, counts);
+    }
+    const point = totals.points[Math.floor((time - (current ? +window.start : previous)) / DAY)];
+    if (current) {
+      point.orders++;
+      point.cents += row.amountCAD;
+    } else {
+      point.previousOrders++;
+      point.previousCents += row.amountCAD;
+    }
+  }
+  for (const currency of ["cad","usd"] as const) {
+    trend[currency].regions = [...byRegion[currency].values()]
+      .sort((a,b) => b.orders - a.orders || a.region.localeCompare(b.region));
+  }
+  return trend;
+}
+
+export function founderSales(orders: Payment[], evidence: Parameters<typeof paidCourseStarts>[1],
+  events: Checkout[], spend: Spend[], window: ReturnType<typeof reportingWindow>, now: Date,
+  metadata = checkoutMatcher(events, window.start, now)) {
+  const starts = new Set<string>(), paid = new Set<string>();
+  const internal = new Set(getInternalBuyerEmails().map(hashAnalyticsEmail));
   const subscriptions = { renewals: 0, cancellations: 0 };
   const team = { invoices: 0, cad: 0, usd: 0, amountUnavailable: 0 };
   let missingHash = 0;
@@ -116,12 +220,6 @@ export function founderSales(orders: Payment[], evidence: Parameters<typeof paid
       if (+now - +event.occurredAt >= DAY) starts.add(hash);
     } else if (event.eventName === "checkout_completed" && typeof hash === "string") {
       paid.add(hash);
-      const prior = completed.get(hash);
-      if (prior && (prior.event.emailHash !== event.emailHash || prior.event.productKey !== event.productKey ||
-        ["channel","market","region","amountCents","currency"].some(key => prior.meta[key] !== meta[key]))) {
-        conflicts.add(hash);
-      }
-      completed.set(hash, {event, meta});
     }
   }
   const referrals = { employer: 0, colleague: 0, answered: 0, eligibleOrders: 0 };
@@ -138,17 +236,11 @@ export function founderSales(orders: Payment[], evidence: Parameters<typeof paid
       if (isInternalBuyerEmail(order.email)) starts.delete(hash);
       else paid.add(hash);
     }
-    if (order.createdAt < window.start || order.createdAt >= window.end || !order.email.trim() ||
-      !order.stripeSessionId.startsWith("cs_live_") || !isPersonalCoursePayment(order) ||
-      !isRealRevenueRow(order) || isInternalBuyerEmail(order.email) ||
-      !["active", "expired"].includes(order.status)) continue;
-    const payment = order.stripePaymentIntentId ?? order.stripeSessionId;
-    if (payments.has(payment)) continue;
+    if (order.createdAt < window.start || order.createdAt >= window.end) continue;
+    const payment = saleIdentity(order);
+    if (!payment || payments.has(payment)) continue;
     payments.add(payment);
-    const match = conflicts.has(hash) ? undefined : completed.get(hash);
-    const meta = match && match.event.emailHash === hashAnalyticsEmail(order.email)
-      && match.event.productKey === order.productKey && match.meta.currency === order.currency
-      && match.meta.amountCents === order.amountCAD ? match.meta : {};
+    const meta = metadata(order);
     const channel = meta.channel === "google" || meta.channel === "meta" ? meta.channel : "unknown";
     rows.get(channel)!.push(order);
     referrals.eligibleOrders++;
@@ -183,6 +275,8 @@ export function founderSales(orders: Payment[], evidence: Parameters<typeof paid
 
 export async function readFounderReport(db: Db, days: number, now = new Date()) {
   const window = reportingWindow(days, now);
+  const { from, previous } = trendBounds(window);
+  const comparisonStart = new Date(previous);
   // Rank before applying the date window so a repeat buyer never becomes a new
   // customer after the first payment rolls out of view.
   const ranked = db.select({
@@ -200,15 +294,19 @@ export async function readFounderReport(db: Db, days: number, now = new Date()) 
       receiptState: sql<string | null>`CASE WHEN JSON_VALID(${purchaseEmailOutbox.payload}) THEN JSON_UNQUOTE(JSON_EXTRACT(${purchaseEmailOutbox.payload}, '$.checkoutState')) END`,
       receiptSite: sql<string | null>`CASE WHEN JSON_VALID(${purchaseEmailOutbox.payload}) THEN JSON_UNQUOTE(JSON_EXTRACT(${purchaseEmailOutbox.payload}, '$.checkoutSite')) END`,
     }).from(purchases).innerJoin(ranked, eq(ranked.id, purchases.id))
-      .leftJoin(purchaseEmailOutbox, eq(purchases.stripeSessionId, purchaseEmailOutbox.stripeSessionId))
-      // Include today's late completions for the abandonment check only.
-      .where(and(gte(purchases.createdAt, window.start), lt(purchases.createdAt, now))).orderBy(purchases.id),
+      .leftJoin(purchaseEmailOutbox, and(gte(purchases.createdAt, comparisonStart),
+        eq(purchases.stripeSessionId, purchaseEmailOutbox.stripeSessionId)))
+      // One ledger read serves both trend ranges and calendar totals. Other
+      // report data stays scoped to the original acquisition window.
+      .where(and(gte(purchases.createdAt, from), lte(purchases.createdAt, now))).orderBy(purchases.id),
     readPaidCourseEvidence(db, window.start),
     db.select({ eventName: productAnalyticsEvents.eventName, emailHash: productAnalyticsEvents.emailHash,
       occurredAt: productAnalyticsEvents.occurredAt, productKey: productAnalyticsEvents.productKey,
       metadata: productAnalyticsEvents.metadata,
-    }).from(productAnalyticsEvents).where(and(gte(productAnalyticsEvents.occurredAt, window.start),
-      inArray(productAnalyticsEvents.eventName, ["checkout_started", "checkout_completed", "subscription_renewed", "subscription_cancelled"]))),
+    }).from(productAnalyticsEvents).where(or(
+      and(eq(productAnalyticsEvents.eventName, "checkout_completed"), gte(productAnalyticsEvents.occurredAt, comparisonStart)),
+      and(gte(productAnalyticsEvents.occurredAt, window.start),
+        inArray(productAnalyticsEvents.eventName, ["checkout_started", "subscription_renewed", "subscription_cancelled"])))),
     db.select({ day: acquisitionSpend.day, channel: acquisitionSpend.channel, currency: acquisitionSpend.currency,
       version: acquisitionSpend.version, cents: acquisitionSpend.cents,
     }).from(acquisitionSpend).where(and(gte(acquisitionSpend.day, window.days[0]), lt(acquisitionSpend.day, window.end.toISOString().slice(0, 10)))),
@@ -220,8 +318,13 @@ export async function readFounderReport(db: Db, days: number, now = new Date()) 
       .from(teamFlexOrders).where(and(gte(teamFlexOrders.createdAt, window.start), lt(teamFlexOrders.createdAt, window.end))),
   ]);
   const teams = flex.filter(row => !isInternalBuyerEmail(row.manager));
+  // Keep older telemetry out of current attribution even if it contains a
+  // malformed replay of the same identifier. Both periods share one DB read.
+  const metadata = checkoutMatcher(events, window.start, now);
+  const priorMetadata = checkoutMatcher(events, comparisonStart, new Date(+window.start - 1));
   return {
-    ...founderSales(orders, evidence, events, spend, window, now),
+    ...founderSales(orders.filter(row => row.createdAt >= window.start && row.createdAt < now), evidence, events, spend, window, now, metadata),
+    trend: founderTrend(orders, window, now, row => row.createdAt < window.start ? priorMetadata(row) : metadata(row)),
     days: window.days, spend, outcomes: outcomeSources(outcomes),
     teamOrders: { created: teams.length, paid: teams.filter(row => row.status === "paid").length },
   };

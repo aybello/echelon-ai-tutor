@@ -85,10 +85,10 @@ function SpendEditor({data, currency, channel, close}: {
   </form>;
 }
 
-export function FounderPanel({data, onReview}: {data: Report; onReview: () => void}) {
-  const [currency, setCurrency] = useState<Currency>("cad");
-  const [editor, setEditor] = useState<Network | null>(null);
-  const [region, setRegion] = useState("");
+export function FounderPanel({data, onReview,currency,changeCurrency,region,setRegion,editor,setEditor}: {
+  data: Report; onReview: () => void;currency: Currency;changeCurrency:(code:Currency)=>void;
+  region:string;setRegion:(region:string)=>void;editor:Network|null;setEditor:(network:Network|null)=>void;
+}) {
   const {outcomes, checkout, team, teamOrders, referrals, subscriptions} = data;
   const transitions = subscriptions.renewals + subscriptions.cancellations;
   const channels = data.sales.filter(row => row.currency === currency);
@@ -102,10 +102,10 @@ export function FounderPanel({data, onReview}: {data: Report; onReview: () => vo
       <p>{data.days[0]} through {data.days.at(-1)} · Complete UTC days</p>
       <div role="group" aria-label="Sales currency" className="admin-subviews">
         {(["cad","usd"] as const).map(code => <button key={code} type="button" aria-pressed={currency === code}
-          disabled={!!editor} onClick={() => {setCurrency(code); setRegion("");}}>{code.toUpperCase()}</button>)}
+          disabled={!!editor} onClick={() => changeCurrency(code)}>{code.toUpperCase()}</button>)}
       </div>
     </div>
-    <h2>Individual course sales</h2>
+    <h2>Sales and acquisition details</h2>
     <p>Gross recorded live payments including applicable taxes. Excludes refunds, disputes, internal purchases, subscriptions and team sales. No currency conversion.</p>
     <p><strong>{all ? (all - unknown) + " of " + all + " orders linked to paid channels" : "No matching orders in " + currency.toUpperCase()}</strong>
       {unknown > 0 && <> · {unknown} orders have other or unknown sources. Costs and returns reflect matched orders only.</>}</p>
@@ -133,7 +133,7 @@ export function FounderPanel({data, onReview}: {data: Report; onReview: () => vo
     </div>
     {editor && <SpendEditor data={data} currency={currency} channel={editor} close={() => setEditor(null)}/>}
     <p>A dash means there is no reliable denominator or the data is incomplete. Only paid campaign signals matched to the exact checkout count toward Google or Meta. Earlier and untagged orders stay in Other or unknown. CAC divides spend by first-time course buyers. ROAS divides gross sales by spend. Both require every day entered. Cost per start also requires access observations for every new buyer and at least one verified course answer.</p>
-    <details>
+    <details id="founder-region-detail">
       <summary>Sales by study region and course</summary>
       <label>Storefront or study region
         <select value={region} onChange={event => setRegion(event.target.value)}>
@@ -166,15 +166,4 @@ export function FounderPanel({data, onReview}: {data: Report; onReview: () => vo
       </article>
     </div>
   </div>;
-}
-
-export default function FounderReport({days, onReview}: {days: 7|30|90; onReview: () => void}) {
-  const [open,setOpen] = useState(false);
-  const report = trpc.admin.founder.report.useQuery({days}, {enabled: open, retry: false});
-  return <details className="admin-report-details" onToggle={event => setOpen(event.currentTarget.open)}>
-    <summary>Acquisition costs, course sales and verified results · {days} days</summary>
-    {report.isLoading && <p role="status">Loading paid course and team figures…</p>}
-    {report.error && <p role="alert">Could not refresh this report. Check the reporting tables and retry.</p>}
-    {report.data && !report.error && <FounderPanel key={report.data.days[0]} data={report.data} onReview={onReview}/>}
-  </details>;
 }
