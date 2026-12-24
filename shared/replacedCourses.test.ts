@@ -37,7 +37,7 @@ describe.each(Object.entries(REPLACED_US_COURSES))("%s, replaced by one course f
     for (const tool of ["practice", "mock", "flashcards", "formula"] as const) {
       expect(usCourseHref(getCourseByKey(key)!, tool, "FL")).toContain(key);
     }
-    expect(purchasedCourseNavigation(key, "echelonpass.com", "FL").links.map(link => link.path))
+    expect(purchasedCourseNavigation(key, "echelonpass.com", "FL")!.links.map(link => link.path))
       .toContain(usCourseHref(getCourseByKey(key)!, "practice", "FL")!);
   });
 });

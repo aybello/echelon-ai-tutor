@@ -12,6 +12,7 @@ Owner instruction (2026-12-24): "Start Florida". This covers the two imports and
 | Water distribution | Levels 2, 1 (Level 1 is the highest) | 179, 229 |
 | Wastewater treatment | Classes D, C, B, A | 79, 129, 179, 229 |
 
+- **Distribution Level 3 goes from US$179 to US$129** with this deploy (owner instruction 2026-12-24: "Set Level 3 to 129"). No separate step.
 - **The combined wastewater course (`fl-wastewater-treatment`, Classes A-D, US$79) comes off sale** with this deploy, because the four wastewater courses replace it. Owner instruction (2026-12-24): "remove the one course and replace it". Its questions stay in the database and anyone who bought it keeps full access. Its old sales page forwards to the Florida page.
 
 Both imports only insert questions. No existing question, course or customer record is changed. Checkout sells a course only when its live questions exist. No database migration and no new secret.
