@@ -20,6 +20,10 @@ import wastewaterPaKyLa from "./usStudyPaths/wastewaterPaKyLa";
 import collectionPaKyLa from "./usStudyPaths/collectionPaKyLa";
 import distributionPa from "./usStudyPaths/distributionPa";
 import distributionKyLa from "./usStudyPaths/distributionKyLa";
+import waterDeNeWv from "./usStudyPaths/waterDeNeWv";
+import wastewaterDeNeWv from "./usStudyPaths/wastewaterDeNeWv";
+import distributionDe from "./usStudyPaths/distributionDe";
+import distributionNeWv from "./usStudyPaths/distributionNeWv";
 import waterNmOkUt from "./usStudyPaths/waterNmOkUt";
 import collectionNmOkUt from "./usStudyPaths/collectionNmOkUt";
 import wastewaterNmOkUt from "./usStudyPaths/wastewaterNmOkUt";
@@ -34,6 +38,7 @@ const url = (href: string) => new URL(href, "https://example.test");
 
 it("round trips every lesson against its own original bank, module and state", async () => {
   const courses = { ...ohio, ...illinois, ...carolina, ...indiana, ...michigan, ...wisconsin,
+    ...waterDeNeWv, ...wastewaterDeNeWv, ...distributionDe, ...distributionNeWv,
     ...waterNmOkUt, ...collectionNmOkUt, ...wastewaterNmOkUt, ...distributionNm, ...distributionOk, ...distributionUt,
     ...waterPaKyLa, ...wastewaterPaKyLa, ...collectionPaKyLa, ...distributionPa, ...distributionKyLa,
     ...distribution, ...collection, ...treatment, ...wastewater,
@@ -41,7 +46,7 @@ it("round trips every lesson against its own original bank, module and state", a
   const examples = new Set<string>();
   const plans = new Set<string>();
   const mockLinks = new Set<string>();
-  expect(Object.keys(courses)).toHaveLength(70);
+  expect(Object.keys(courses)).toHaveLength(79);
   for (const [key, data] of Object.entries(courses)) {
     const bank = studyBank(key)!;
     const paths = await loadStudyPaths(key);
@@ -94,8 +99,8 @@ it("round trips every lesson against its own original bank, module and state", a
       expect(usMockFormat(key, bank.stateCode, undefined, grade)?.count).toBe(mock.count);
     }
   }
-  expect(plans.size).toBe(250);
-  expect(examples.size).toBe(806);
+  expect(plans.size).toBe(282);
+  expect(examples.size).toBe(910);
   expect(mockLinks.size).toBe(35);
 });
 

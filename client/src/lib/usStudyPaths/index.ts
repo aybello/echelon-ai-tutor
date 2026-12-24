@@ -12,6 +12,9 @@ const courses = new Set([
     code + "-water-treatment", code + "-water-distribution",
     code + "-wastewater-treatment", code + "-wastewater-collection",
   ]),
+  "de-water-treatment", "de-water-distribution", "de-wastewater-treatment",
+  "ne-water-treatment", "ne-water-operator-grade-iv", "ne-wastewater-treatment",
+  "wv-water-treatment", "wv-water-distribution", "wv-wastewater-treatment",
   "nm-water-treatment", "nm-water-distribution-ds1", "nm-wastewater-treatment", "nm-cs1-wastewater-collection",
   "ok-water-treatment", "ok-water-distribution", "ok-wastewater-treatment", "ok-wastewater-collection",
   "ut-water-treatment", "ut-water-distribution-d1", "ut-wastewater-treatment", "ut-wastewater-collection",
@@ -52,6 +55,14 @@ export async function loadStudyPaths(key: string): Promise<StudyPath[]> {
       else if (key.endsWith("-wastewater-collection")) data = (await import("./collectionMsVtNd")).default;
       else if (key.endsWith("-wastewater-treatment")) data = (await import("./wastewaterMsVtNd")).default;
       else data = (await import("./waterMsVtNd")).default;
+      break;
+    case "DE":
+    case "NE":
+    case "WV":
+      if (bank.track === "wastewater-treatment") data = (await import("./wastewaterDeNeWv")).default;
+      else if (bank.track === "water-treatment") data = (await import("./waterDeNeWv")).default;
+      else if (bank.stateCode === "DE") data = (await import("./distributionDe")).default;
+      else data = (await import("./distributionNeWv")).default;
       break;
     case "NM":
     case "OK":
