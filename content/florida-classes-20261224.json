@@ -1,0 +1,181 @@
+{
+  "releaseKey": "florida-classes-20261224",
+  "reviewAttribution": "owner-authorized-ai-reviewed:2026-12-24",
+  "total": 4500,
+  "banks": [
+    {
+      "key": "fl-water-treatment-d",
+      "count": 500,
+      "mockCount": 50,
+      "sha256": "f237eff0f0271abb3c1e97330dbf9868f99802a251f4de699a0b9a0e5fb85433",
+      "notesSha256": "e5df4907f8dd2b631c6590f1639c08862848070f857c2f73f1cb893f87c73183",
+      "moduleTargets": {
+        "Chemical Treatment and Addition": 14,
+        "Maintain Equipment": 8,
+        "Safety and Security": 5,
+        "Plant Operation": 14,
+        "Regulations": 5,
+        "Reporting Requirements": 4
+      }
+    },
+    {
+      "key": "fl-water-treatment-b",
+      "count": 500,
+      "mockCount": 100,
+      "sha256": "8c5e3d61eb1fe65b0b2d64656df593ed3b72240b36029d0a26fbd4d95949adcc",
+      "notesSha256": "c36974e6f4135361b264051dc98208f5bc8b5e4e7b62a851ef1fe47fc4fa6d1b",
+      "moduleTargets": {
+        "Characteristics of Source Water": 3,
+        "Chemical Treatment and Addition": 7,
+        "Coagulation and Flocculation": 5,
+        "Corrosion Control": 4,
+        "Clarification and Sedimentation": 5,
+        "Disinfection and Disinfectant Byproducts": 8,
+        "Distribution": 4,
+        "Facility Operation and Maintenance": 4,
+        "Filtration": 8,
+        "Fluoridation": 3,
+        "Iron and Manganese Control": 4,
+        "Laboratory": 5,
+        "Maintain Equipment": 4,
+        "Operate Equipment": 5,
+        "Regulations": 7,
+        "Reservoir and Well Field Management": 6,
+        "Softening": 5,
+        "Taste and Odor Control": 3,
+        "Math": 10
+      }
+    },
+    {
+      "key": "fl-water-treatment-a",
+      "count": 500,
+      "mockCount": 100,
+      "sha256": "6a86563b8a2245cbf0fb25ad0b5b852c93c47c3713e67e2fb1c47208cc7c9865",
+      "notesSha256": "9316e09c1f1a871eccdc961ab45443f50b9d58f28c463521c9868f6399f75890",
+      "moduleTargets": {
+        "Chemical Treatment and Addition": 12,
+        "Clarification and Sedimentation": 8,
+        "Coagulation and Flocculation": 9,
+        "Facility Management": 10,
+        "Filtration": 11,
+        "Laboratory Sampling, Analysis and Interpretation": 9,
+        "Process Control": 9,
+        "Safety and Security": 6,
+        "Residuals Disposal": 6,
+        "Regulations": 8,
+        "Math": 12
+      }
+    },
+    {
+      "key": "fl-water-distribution-l2",
+      "count": 500,
+      "mockCount": 50,
+      "sha256": "12fca24998837e13c3a8048a5c5d49065d0f7ee654cebf58076a327c5cc9d66f",
+      "notesSha256": "41d43b052cc7466749e749f7c4d441b7664a3147ca3b026db71c0f68f0dd4123",
+      "moduleTargets": {
+        "Administrative Duties": 4,
+        "Drinking Water Regulations": 5,
+        "Install Equipment": 5,
+        "Maintain Equipment": 4,
+        "Disinfection": 6,
+        "Operate Equipment": 5,
+        "System Design": 5,
+        "System Inspection": 3,
+        "Water Quality": 3,
+        "Safety and Security": 3,
+        "Math": 7
+      }
+    },
+    {
+      "key": "fl-water-distribution-l1",
+      "count": 500,
+      "mockCount": 50,
+      "sha256": "febb6aeeac8e12992382acc8ebe604c14031c45462632d98b222bc3aa1d819d9",
+      "notesSha256": "06ebb263655a4bff48779424036e6748873c66fc8de371d6116058679fcba82f",
+      "moduleTargets": {
+        "Administrative Duties": 5,
+        "Drinking Water Regulations": 5,
+        "Install Equipment": 5,
+        "Maintain Equipment": 4,
+        "Disinfection": 6,
+        "Operate Equipment": 5,
+        "System Design": 6,
+        "System Inspection": 3,
+        "Water Quality": 3,
+        "Safety and Security": 3,
+        "Math": 5
+      }
+    },
+    {
+      "key": "fl-wastewater-treatment-d",
+      "count": 500,
+      "mockCount": 50,
+      "sha256": "f4571cc10814a9479093df5ff70da4e071a96226d89e052f84d51d6bf9769835",
+      "notesSha256": "39cbb580d9791f31a968f15c79b7250763f595a9f6eab53a94f9327ee42719cb",
+      "moduleTargets": {
+        "Disinfection": 12,
+        "Operate Equipment": 14,
+        "Package Plants and Disinfection": 11,
+        "Safety and Security": 6,
+        "Regulations": 7
+      }
+    },
+    {
+      "key": "fl-wastewater-treatment-c",
+      "count": 500,
+      "mockCount": 100,
+      "sha256": "a44e0d6955721f8be0aff701e72210f4edaade70d937285098f4784801dbaf7c",
+      "notesSha256": "a767b2a3dc4c0df71f4805459a919c9b08aebfa577efd86edba4ab7cc50cd165",
+      "moduleTargets": {
+        "Disinfection": 12,
+        "Facilities and Collection Systems": 10,
+        "Laboratory": 9,
+        "Maintenance": 8,
+        "Safety and Security": 6,
+        "Primary Treatment": 11,
+        "Records and Reporting": 4,
+        "Regulations": 8,
+        "Secondary Processes": 14,
+        "Solids Handling": 11,
+        "Math": 7
+      }
+    },
+    {
+      "key": "fl-wastewater-treatment-b",
+      "count": 500,
+      "mockCount": 100,
+      "sha256": "119812fd93a5549e911a1be50a34c35616aab7e9ff0cc852da4d0cb092d1cab9",
+      "notesSha256": "bcefe23a47b8967da7188ff75d4dc44d930c5d3e0524486365eab8401ffa625c",
+      "moduleTargets": {
+        "Disinfection": 8,
+        "Effluent Disposal": 6,
+        "Interpret Laboratory Analysis": 7,
+        "Primary Treatment": 7,
+        "Solids Handling": 13,
+        "Nutrient Removal": 9,
+        "Odor Control": 4,
+        "Perform Laboratory Analysis": 6,
+        "Regulations": 9,
+        "Safety and Security": 5,
+        "Secondary Processes": 16,
+        "Math": 10
+      }
+    },
+    {
+      "key": "fl-wastewater-treatment-a",
+      "count": 500,
+      "mockCount": 100,
+      "sha256": "91b89bbd140b5736c8e1b129d68ed20f02c9256eac813adb8e03365eee2fdb52",
+      "notesSha256": "6bdba8ba8a60e81e2f19dee4e3b45f235fb399d347aa67982646e951f4e23db3",
+      "moduleTargets": {
+        "Administrative Duties": 12,
+        "Employment Skills": 6,
+        "Facility Management": 16,
+        "Secondary Processes": 22,
+        "Process Control": 24,
+        "Regulations": 12,
+        "Math": 8
+      }
+    }
+  ]
+}

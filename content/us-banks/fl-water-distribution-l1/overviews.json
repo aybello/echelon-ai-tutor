@@ -25,7 +25,8 @@
    }
   ],
   "examTips": [
-   "Compare budget spent with work completed, not with time passed."
+   "Compare budget spent with work completed, not with time passed.",
+   "Rates must cover operation, debt and replacement, not only today's bills."
   ]
  },
  "Drinking Water Regulations": {
@@ -58,7 +59,8 @@
    }
   ],
   "examTips": [
-   "A single connection out for more than eight hours also has to be reported."
+   "A single connection out for more than eight hours also has to be reported.",
+   "This exam has 50 questions and a two-hour limit."
   ]
  },
  "Install Equipment": {
@@ -87,7 +89,8 @@
    }
   ],
   "examTips": [
-   "At a crossing, put the water main above the sewer with a full pipe length centered over it."
+   "At a crossing, put the water main above the sewer with a full pipe length centered over it.",
+   "Check the pressure class of the pipe against surge as well as normal pressure."
   ]
  },
  "Maintain Equipment": {
@@ -116,7 +119,8 @@
    }
   ],
   "examTips": [
-   "A pump whose power use climbs at the same flow is losing efficiency."
+   "A pump whose power use climbs at the same flow is losing efficiency.",
+   "Two breaks on one main in a short time move it up the replacement list."
   ]
  },
  "Disinfection": {
@@ -145,7 +149,8 @@
    }
   ],
   "examTips": [
-   "Falling residual with rising nitrite in a chloraminated tank points to nitrification."
+   "Falling residual with rising nitrite in a chloraminated tank points to nitrification.",
+   "A change of disinfectant can loosen old scale and raise lead or color."
   ]
  },
  "Operate Equipment": {
@@ -174,7 +179,8 @@
    }
   ],
   "examTips": [
-   "Power use drops sharply when a variable-speed pump slows down."
+   "Power use drops sharply when a variable-speed pump slows down.",
+   "Test standby pumps and generators under load, not only at idle."
   ]
  },
  "System Design": {
@@ -203,7 +209,8 @@
    }
   ],
   "examTips": [
-   "Pressure in feet divided by 2.31 gives psi."
+   "Pressure in feet divided by 2.31 gives psi.",
+   "Keep enough water in storage for peak hours, fire flow and emergencies."
   ]
  },
  "System Inspection": {
@@ -232,7 +239,8 @@
    }
   ],
   "examTips": [
-   "A submerged relief port is a cross-connection."
+   "A submerged relief port is a cross-connection.",
+   "Rank findings by risk to health first, and by cost second."
   ]
  },
  "Water Quality": {
@@ -261,7 +269,8 @@
    }
   ],
   "examTips": [
-   "A blend of two good waters can still be corrosive or form scale."
+   "A blend of two good waters can still be corrosive or form scale.",
+   "Compare the complaint area with recent valve, pump and source changes."
   ]
  },
  "Safety and Security": {
@@ -286,7 +295,8 @@
    }
   ],
   "examTips": [
-   "Recheck a trench after rain, before anyone goes back in."
+   "Recheck a trench after rain, before anyone goes back in.",
+   "Look for the pattern behind near misses, not for someone to blame."
   ]
  },
  "Math": {
@@ -311,7 +321,8 @@
    }
   ],
   "examTips": [
-   "Change pipe diameter from inches to feet before you square it."
+   "Change pipe diameter from inches to feet before you square it.",
+   "Water loss percent uses water produced as the bottom number."
   ],
   "formulaHint": "Volume in gallons = 0.785 x D x D x length x 7.48"
  }

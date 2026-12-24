@@ -55,7 +55,8 @@
    }
   ],
   "examTips": [
-   "If the jar settles well and the basin does not, look at flow patterns before you change the dose."
+   "If the jar settles well and the basin does not, look at flow patterns before you change the dose.",
+   "Surface overflow rate is flow divided by surface area. Depth is not part of it."
   ]
  },
  "Coagulation and Flocculation": {
@@ -114,7 +115,8 @@
    }
   ],
   "examTips": [
-   "Compare cost per thousand gallons, not total cost, when flow changes from year to year."
+   "Compare cost per thousand gallons, not total cost, when flow changes from year to year.",
+   "A backlog that keeps growing is a sign of too few people or poor planning."
   ]
  },
  "Filtration": {
@@ -143,7 +145,8 @@
    }
   ],
   "examTips": [
-   "Turbidity that rises while head loss is low points to breakthrough or a poor coagulant dose."
+   "Turbidity that rises while head loss is low points to breakthrough or a poor coagulant dose.",
+   "Mudballs and cracks point to weak backwashing."
   ]
  },
  "Laboratory Sampling, Analysis and Interpretation": {
@@ -172,7 +175,8 @@
    }
   ],
   "examTips": [
-   "A blank finds contamination, a duplicate checks precision and a spike checks recovery."
+   "A blank finds contamination, a duplicate checks precision and a spike checks recovery.",
+   "Rerun the check standard before you report any result from a failed batch."
   ]
  },
  "Process Control": {
@@ -201,7 +205,8 @@
    }
   ],
   "examTips": [
-   "Confirm the instrument with a grab sample before you change the process."
+   "Confirm the instrument with a grab sample before you change the process.",
+   "Change one setting at a time, and wait long enough to see the effect."
   ]
  },
  "Safety and Security": {
@@ -230,7 +235,8 @@
    }
   ],
   "examTips": [
-   "A person who tries a rescue without equipment often becomes the second victim."
+   "A person who tries a rescue without equipment often becomes the second victim.",
+   "Practice the emergency plan. A plan that nobody has tried often fails."
   ]
  },
  "Residuals Disposal": {
@@ -259,7 +265,8 @@
    }
   ],
   "examTips": [
-   "Thickening from 1 percent to 4 percent solids cuts sludge volume to one quarter."
+   "Thickening from 1 percent to 4 percent solids cuts sludge volume to one quarter.",
+   "Track dry tons per million gallons. A jump means a source or dose change."
   ]
  },
  "Regulations": {
@@ -288,7 +295,8 @@
    }
   ],
   "examTips": [
-   "A Class A license requires an active Class B license and 5 years, or 10,400 hours, of experience."
+   "A Class A license requires an active Class B license and 5 years, or 10,400 hours, of experience.",
+   "This exam has 100 questions and a three-hour limit."
   ]
  },
  "Math": {

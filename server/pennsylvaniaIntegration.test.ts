@@ -16,10 +16,10 @@ import { FREE_EXAM_TYPES } from "./_core/access";
 import { getAllSubscriptionExamTypes, allowedCourseKeysForOrg } from "./stripe/subscriptionProducts";
 
 describe("Pennsylvania exact course identity and scope", () => {
-  it("preserves 169 SQL courses, the 2 wastewater passes and the 38 game courses alongside Quebec and 309A", () => {
+  it("preserves 178 SQL courses, the 2 wastewater passes and the 38 game courses alongside Quebec and 309A", () => {
     const keys = getAllActiveCourseKeys().filter(key => key !== "electrician-309a" && getCourseByKey(key)?.examFamily !== "qc-state");
-    expect(keys).toHaveLength(171);
-    expect(new Set(keys).size).toBe(171);
+    expect(keys).toHaveLength(180);
+    expect(new Set(keys).size).toBe(180);
     // Signed wastewater games live in the course workspace, outside the interactive engine.
     expect(keys.filter(key => !eligibleCourseKeys().includes(key)).sort()).toEqual(US_STATE_PRACTICE_BANKS.filter(bank => getCourseByKey(bank.courseKey)?.isActive).map(bank => bank.courseKey as string).concat("limited-surface-water", "us-ww-treatment", "us-ww-collection").sort());
   });

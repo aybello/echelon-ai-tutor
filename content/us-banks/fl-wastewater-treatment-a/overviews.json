@@ -25,7 +25,8 @@
    }
   ],
   "examTips": [
-   "Support a budget request with risk and cost, not only with equipment age."
+   "Support a budget request with risk and cost, not only with equipment age.",
+   "Show the board the cost of waiting as well as the cost of acting."
   ]
  },
  "Employment Skills": {
@@ -54,7 +55,8 @@
    }
   ],
   "examTips": [
-   "Correct in private, act on facts, and write it down."
+   "Correct in private, act on facts, and write it down.",
+   "Explain, show, watch the person do it, and then check again later."
   ]
  },
  "Facility Management": {
@@ -83,7 +85,8 @@
    }
   ],
   "examTips": [
-   "Firm capacity is what remains with the largest unit out of service."
+   "Firm capacity is what remains with the largest unit out of service.",
+   "Plan bypass pumping before you take a critical unit out of service."
   ]
  },
  "Secondary Processes": {
@@ -116,7 +119,8 @@
    }
   ],
   "examTips": [
-   "Nitrification uses alkalinity. Denitrification gives part of it back."
+   "Nitrification uses alkalinity. Denitrification gives part of it back.",
+   "Nitrifiers grow slowly, so they are the first to wash out in cold weather."
   ]
  },
  "Process Control": {
@@ -149,7 +153,8 @@
    }
   ],
   "examTips": [
-   "A process with a 10-day sludge age needs weeks, not hours, to show the full effect of a change."
+   "A process with a 10-day sludge age needs weeks, not hours, to show the full effect of a change.",
+   "If only one basin is failing, look at flow split and equipment first."
   ]
  },
  "Regulations": {
@@ -178,7 +183,8 @@
    }
   ],
   "examTips": [
-   "Keep biosolids monitoring and hauling records at least 5 years."
+   "Keep biosolids monitoring and hauling records at least 5 years.",
+   "This exam has 100 questions and a three-hour limit."
   ]
  },
  "Math": {
@@ -203,7 +209,8 @@
    }
   ],
   "examTips": [
-   "Check that you used the concentration of the stream you were asked about."
+   "Check that you used the concentration of the stream you were asked about.",
+   "Wire-to-water efficiency is pump efficiency times motor efficiency."
   ],
   "formulaHint": "lb = MG x mg/L x 8.34"
  }

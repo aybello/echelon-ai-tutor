@@ -20,7 +20,7 @@ const usGameBanks = getAllCourses()
 
 describe("US deep-game packages", () => {
   it("has game packages for the US bank fleet", () => {
-    expect(usGameBanks.length).toBe(130); // every US state bank, including the December 24 California grades
+    expect(usGameBanks.length).toBe(139); // every US state bank, including the December 24 California grades and Florida classes
   });
 
   it.each(usGameBanks)("%s validates and covers all 5 modes", (courseKey) => {

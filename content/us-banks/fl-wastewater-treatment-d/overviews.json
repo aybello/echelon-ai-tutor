@@ -25,7 +25,8 @@
    }
   ],
   "examTips": [
-   "Clean the contact tank. Sludge there uses up chlorine and contact time."
+   "Clean the contact tank. Sludge there uses up chlorine and contact time.",
+   "A chlorine residual that drops at the same dose means demand has gone up."
   ],
   "formulaHint": "Dose = demand + residual"
  },
@@ -55,7 +56,8 @@
    }
   ],
   "examTips": [
-   "Listen, look and feel. A new noise or a hot motor is a reason to stop and check."
+   "Listen, look and feel. A new noise or a hot motor is a reason to stop and check.",
+   "Check the simple causes first: power, a closed valve, a clog."
   ]
  },
  "Package Plants and Disinfection": {
@@ -88,7 +90,8 @@
    }
   ],
   "examTips": [
-   "A dark, septic aeration tank needs air first."
+   "A dark, septic aeration tank needs air first.",
+   "Healthy mixed liquor is brown and smells earthy."
   ]
  },
  "Safety and Security": {
@@ -121,7 +124,8 @@
    }
   ],
   "examTips": [
-   "Do not enter a confined space alone."
+   "Do not enter a confined space alone.",
+   "Wash your hands before you eat, drink or smoke at the plant."
   ]
  },
  "Regulations": {
@@ -150,7 +154,8 @@
    }
   ],
   "examTips": [
-   "Sign only your own log entries, and write them before you leave."
+   "Sign only your own log entries, and write them before you leave.",
+   "This exam has 50 questions and a two-hour limit."
   ]
  }
 }

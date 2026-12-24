@@ -129,8 +129,8 @@ export const US_STATE_COURSE_EXAMPLES: Readonly<Record<string, CourseSeoContent>
     focus: "Cover every treatment step in DEP’s Class B list, from wells and softening to filters, fluoride and corrosion control.",
     question: "A filter is 20 ft by 15 ft and treats 1,200 gpm. What is the filtration rate?",
     explanation: "The area is 300 square feet. Divide 1,200 by 300 to get 4 gpm per square foot.",
-    faqQuestion: "How long is the Florida Class B exam?",
-    faqAnswer: "It has 100 multiple-choice questions and a three-hour limit. The mock exam uses the same count and time.",
+    faqQuestion: "Who needs a Class B water license in Florida?",
+    faqAnswer: "DEP sets the class by treatment process and plant capacity. For example, a 3 MGD lime softening plant needs at least a Class B lead operator.",
   },
   "fl-water-treatment-a": {
     focus: "Think like the lead operator of a large plant. Practice process control, residuals, staffing, budgets and Florida rules.",
@@ -388,8 +388,8 @@ export const US_STATE_COURSE_EXAMPLES: Readonly<Record<string, CourseSeoContent>
     focus: "Prepare for Florida’s highest distribution license. Practice water loss, main replacement, budgets, surge and disinfectant changes.",
     question: "A system has 480 miles of main and replaces 6 miles a year. How long is the replacement cycle?",
     explanation: "Divide 480 by 6. The cycle is 80 years.",
-    faqQuestion: "How long is the Florida Level 1 exam?",
-    faqAnswer: "It has 50 multiple-choice questions and a two-hour limit. The mock exam uses the same count and time.",
+    faqQuestion: "Which Florida exam format does Level 1 use?",
+    faqAnswer: "All three distribution levels use a 50-question multiple-choice exam with two hours. Level 1 goes deeper into planning, inspection and system design.",
   },
   "pa-class-e-water-distribution": {
     focus: "Study pressure, storage and water quality in the pipe network. Read a system map and predict which way water flows.",

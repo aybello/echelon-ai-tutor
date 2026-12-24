@@ -25,7 +25,8 @@
    }
   ],
   "examTips": [
-   "A cluster of complaints on one street points to a local cause."
+   "A cluster of complaints on one street points to a local cause.",
+   "A good work order lets the next crew understand the job without a phone call."
   ]
  },
  "Drinking Water Regulations": {
@@ -54,7 +55,8 @@
    }
   ],
   "examTips": [
-   "Test a backflow assembly at a business after installation or repair and at least yearly."
+   "Test a backflow assembly at a business after installation or repair and at least yearly.",
+   "This exam has 50 questions and a two-hour limit."
   ]
  },
  "Install Equipment": {
@@ -83,7 +85,8 @@
    }
   ],
   "examTips": [
-   "AWWA C651 covers disinfection of mains. C652 covers storage tanks."
+   "AWWA C651 covers disinfection of mains. C652 covers storage tanks.",
+   "Tighten mechanical joint bolts in a crossing pattern, a little at a time."
   ]
  },
  "Maintain Equipment": {
@@ -116,7 +119,8 @@
    }
   ],
   "examTips": [
-   "Close hydrants and valves slowly to prevent water hammer."
+   "Close hydrants and valves slowly to prevent water hammer.",
+   "Compare valve turns with the record. A short count means the valve did not close."
   ]
  },
  "Disinfection": {
@@ -145,7 +149,8 @@
    }
   ],
   "examTips": [
-   "Dechlorinate heavily chlorinated water before you discharge it."
+   "Dechlorinate heavily chlorinated water before you discharge it.",
+   "High pH weakens free chlorine, because less of it stays as hypochlorous acid."
   ]
  },
  "Operate Equipment": {
@@ -174,7 +179,8 @@
    }
   ],
   "examTips": [
-   "Low flow with high discharge pressure points to a restriction downstream."
+   "Low flow with high discharge pressure points to a restriction downstream.",
+   "A pump station that starts and stops too often needs its level settings checked."
   ]
  },
  "System Design": {
@@ -203,7 +209,8 @@
    }
   ],
   "examTips": [
-   "One psi equals 2.31 feet of water."
+   "One psi equals 2.31 feet of water.",
+   "Doubling the pipe diameter gives four times the area."
   ]
  },
  "System Inspection": {
@@ -228,7 +235,8 @@
    }
   ],
   "examTips": [
-   "Treat an open hatch or torn screen as possible contamination, not only as a repair."
+   "Treat an open hatch or torn screen as possible contamination, not only as a repair.",
+   "Note what you saw, where and when, and what you did about it."
   ]
  },
  "Water Quality": {
@@ -257,7 +265,8 @@
    }
   ],
   "examTips": [
-   "Blue-green stains point to copper. Rusty water often points to iron mains or old heaters."
+   "Blue-green stains point to copper. Rusty water often points to iron mains or old heaters.",
+   "Sample from a clean tap that you have flushed first."
   ]
  },
  "Safety and Security": {
@@ -286,7 +295,8 @@
    }
   ],
   "examTips": [
-   "Test the air in this order: oxygen, flammable gas, then toxic gas."
+   "Test the air in this order: oxygen, flammable gas, then toxic gas.",
+   "Keep spoil piles at least two feet back from the trench edge."
   ]
  },
  "Math": {
@@ -311,7 +321,8 @@
    }
   ],
   "examTips": [
-   "For a leak or fill question, find gallons first and then time."
+   "For a leak or fill question, find gallons first and then time.",
+   "Use 7.48 gallons per cubic foot and 2.31 feet per psi."
   ],
   "formulaHint": "Velocity (ft/s) = flow (cfs) / area (ft2)"
  }

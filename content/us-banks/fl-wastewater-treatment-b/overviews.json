@@ -25,7 +25,8 @@
    }
   ],
   "examTips": [
-   "Good residual with poor bacteria results points to short-circuiting or solids."
+   "Good residual with poor bacteria results points to short-circuiting or solids.",
+   "A dirty quartz sleeve lowers the UV dose even when the lamps are new."
   ]
  },
  "Effluent Disposal": {
@@ -54,7 +55,8 @@
    }
   ],
   "examTips": [
-   "Reclaimed water pipe is purple. It may not be used to fill a swimming pool."
+   "Reclaimed water pipe is purple. It may not be used to fill a swimming pool.",
+   "Check that signs and pipe colors match before you open any reclaimed water valve."
   ]
  },
  "Interpret Laboratory Analysis": {
@@ -83,7 +85,8 @@
    }
   ],
   "examTips": [
-   "Compare a result with its trend before you react to one odd value."
+   "Compare a result with its trend before you react to one odd value.",
+   "A blank with a high result means the whole batch needs a second look."
   ]
  },
  "Primary Treatment": {
@@ -112,7 +115,8 @@
    }
   ],
   "examTips": [
-   "Black, floating sludge means it stayed in the tank too long."
+   "Black, floating sludge means it stayed in the tank too long.",
+   "Poor grit removal shows up later as worn pumps and lost digester volume."
   ]
  },
  "Solids Handling": {
@@ -145,7 +149,8 @@
    }
   ],
   "examTips": [
-   "Rising volatile acids with falling alkalinity is an early digester warning."
+   "Rising volatile acids with falling alkalinity is an early digester warning.",
+   "Dirty centrate or filtrate sends solids back to the start of the plant."
   ]
  },
  "Nutrient Removal": {
@@ -174,7 +179,8 @@
    }
   ],
   "examTips": [
-   "Nitrate in the anaerobic zone hurts biological phosphorus removal."
+   "Nitrate in the anaerobic zone hurts biological phosphorus removal.",
+   "Nitrification needs oxygen and alkalinity. Denitrification needs carbon and no oxygen."
   ]
  },
  "Odor Control": {
@@ -203,7 +209,8 @@
    }
   ],
   "examTips": [
-   "Lower pH releases more hydrogen sulfide gas."
+   "Lower pH releases more hydrogen sulfide gas.",
+   "Treat the cause, such as old sludge, before you try to mask the smell."
   ]
  },
  "Perform Laboratory Analysis": {
@@ -236,7 +243,8 @@
    }
   ],
   "examTips": [
-   "Sample influent ahead of return flows such as digester supernatant."
+   "Sample influent ahead of return flows such as digester supernatant.",
+   "Cool composite samples while they are being collected."
   ]
  },
  "Regulations": {
@@ -261,7 +269,8 @@
    }
   ],
   "examTips": [
-   "Get written notice to the Department at least 60 days before closing a plant for good."
+   "Get written notice to the Department at least 60 days before closing a plant for good.",
+   "This exam has 100 questions and a three-hour limit."
   ]
  },
  "Safety and Security": {
@@ -290,7 +299,8 @@
    }
   ],
   "examTips": [
-   "Your nose stops smelling hydrogen sulfide at dangerous levels. Trust the meter."
+   "Your nose stops smelling hydrogen sulfide at dangerous levels. Trust the meter.",
+   "Test the air before entry and keep testing while people are inside."
   ]
  },
  "Secondary Processes": {
@@ -323,7 +333,8 @@
    }
   ],
   "examTips": [
-   "Raising the return rate moves solids. Only wasting removes them."
+   "Raising the return rate moves solids. Only wasting removes them.",
+   "Look at the sludge under a microscope before you treat bulking."
   ]
  },
  "Math": {
@@ -348,7 +359,8 @@
    }
   ],
   "examTips": [
-   "Never add removal percentages from two steps in a row."
+   "Never add removal percentages from two steps in a row.",
+   "Volatile solids reduction needs percentages as decimals."
   ],
   "formulaHint": "Percent removal = (in - out) / in x 100"
  }

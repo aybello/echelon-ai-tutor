@@ -25,7 +25,8 @@
    }
   ],
   "examTips": [
-   "The highest chlorine residual allowed in Florida is 4.0 mg/L."
+   "The highest chlorine residual allowed in Florida is 4.0 mg/L.",
+   "Prove a feed rate with a drawdown test, not with the pump's dial setting."
   ],
   "formulaHint": "Dose = demand + residual"
  },
@@ -55,7 +56,8 @@
    }
   ],
   "examTips": [
-   "Lock out and tag out the power before you work on a motor or pump."
+   "Lock out and tag out the power before you work on a motor or pump.",
+   "A centrifugal pump that runs but moves no water has usually lost its prime."
   ]
  },
  "Safety and Security": {
@@ -84,7 +86,8 @@
    }
   ],
   "examTips": [
-   "Never mix chlorine products with acids or ammonia."
+   "Never mix chlorine products with acids or ammonia.",
+   "Chlorine gas is heavier than air, so it collects near the floor."
   ]
  },
  "Plant Operation": {
@@ -113,7 +116,8 @@
    }
   ],
   "examTips": [
-   "Drawdown is the pumping level minus the static level."
+   "Drawdown is the pumping level minus the static level.",
+   "Take a reading twice before you act on an odd result."
   ]
  },
  "Regulations": {
@@ -138,7 +142,8 @@
    }
   ],
   "examTips": [
-   "If a renewal notice never arrives, the deadline still applies."
+   "If a renewal notice never arrives, the deadline still applies.",
+   "This exam has 50 questions and a two-hour limit."
   ]
  },
  "Reporting Requirements": {
@@ -167,7 +172,8 @@
    }
   ],
   "examTips": [
-   "Correct an error with one line and your initials. Do not erase it."
+   "Correct an error with one line and your initials. Do not erase it.",
+   "Write down times and actions while they are fresh."
   ]
  }
 }

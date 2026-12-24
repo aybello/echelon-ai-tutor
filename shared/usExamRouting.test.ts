@@ -114,7 +114,7 @@ describe("source-backed US exam routing", () => {
       expect(matchedUSCourses(getStateBySlug(slug)!)).toEqual([]);
     }
     const florida = getStateBySlug("florida")!;
-    expect(matchedUSCourses(florida).map(course => course.courseKey)).toEqual(["fl-water-distribution-l3"]);
+    expect(matchedUSCourses(florida).map(course => course.courseKey)).toEqual(["fl-water-distribution-l3", "fl-water-distribution-l2", "fl-water-distribution-l1"]);
     expect(matchedUSCourses(florida, "water-treatment")).toEqual([]);
     expect(matchedUSCourses(florida).every(course => course.examFamily === "us-state")).toBe(true);
     expect(florida.programs.every(program => !getUSProgramCoverage(program).hasSharedCourse)).toBe(true);

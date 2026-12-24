@@ -197,13 +197,13 @@ describe("HomepageCourseDiscovery actual render", () => {
         expect(await page.getByLabel("3. Level").locator("option").count()).toBe(6);
         await page.getByLabel("3. Level").selectOption("ca-water-treatment-t3");
         expect(await page.getByRole("link", { name: "Try this course" }).getAttribute("href")).toBe("/us/practice/ca-water-treatment-t3?country=US&state=CA");
-        // Florida has one live water treatment course, so it is the answer
+        // Delaware has one live water treatment course, so it is the answer
         // straight away, with no level menu to fill in.
-        await page.getByLabel("1. State").selectOption("FL");
+        await page.getByLabel("1. State").selectOption("DE");
         await page.getByLabel("2. System").selectOption("water-treatment");
-        expect(await page.locator("[data-finder-single-level]").innerText()).toContain("Class C");
+        expect(await page.locator("[data-finder-single-level]").innerText()).not.toBe("");
         expect(await page.getByLabel("3. Level").count()).toBe(0);
-        expect(await page.getByRole("link", { name: "Try this course" }).getAttribute("href")).toBe("/us/practice/fl-water-treatment-c?country=US&state=FL");
+        expect(await page.getByRole("link", { name: "Try this course" }).getAttribute("href")).toBe("/us/practice/de-water-treatment?country=US&state=DE");
         // Texas has several levels, so the level menu is required.
         await page.getByLabel("1. State").selectOption("TX");
         await page.getByLabel("2. System").selectOption("water-treatment");

@@ -126,7 +126,7 @@ it("flags answer drift despite reshuffled choices and identifies duplicates with
 });
 
 for (const [family, minimum] of [
-  ["us-banks", 130],
+  ["us-banks", 139],
   ["us-banks-v2", 122],
   ["qc-banks", 10],
   ["on-banks", 1],

@@ -25,7 +25,8 @@
    }
   ],
   "examTips": [
-   "Dose equals demand plus residual."
+   "Dose equals demand plus residual.",
+   "Measure chlorine right away. The sample cannot be stored."
   ]
  },
  "Facilities and Collection Systems": {
@@ -58,7 +59,8 @@
    }
   ],
   "examTips": [
-   "A pump that starts too often may have a wet well level set too narrowly or a leaking check valve."
+   "A pump that starts too often may have a wet well level set too narrowly or a leaking check valve.",
+   "High flow after rain with weak wastewater points to inflow."
   ]
  },
  "Laboratory": {
@@ -83,7 +85,8 @@
    }
   ],
   "examTips": [
-   "Use a grab sample for pH, chlorine residual and dissolved oxygen."
+   "Use a grab sample for pH, chlorine residual and dissolved oxygen.",
+   "A blank shows contamination, and a duplicate shows precision."
   ]
  },
  "Maintenance": {
@@ -112,7 +115,8 @@
    }
   ],
   "examTips": [
-   "Lock out the power, and release stored pressure, before you open a pump."
+   "Lock out the power, and release stored pressure, before you open a pump.",
+   "Record each repair, so that repeat failures stand out."
   ]
  },
  "Safety and Security": {
@@ -141,7 +145,8 @@
    }
   ],
   "examTips": [
-   "Call for help and stay out. Do not follow an unconscious worker into a tank."
+   "Call for help and stay out. Do not follow an unconscious worker into a tank.",
+   "Hydrogen sulfide is heavier than air and dulls your sense of smell."
   ]
  },
  "Primary Treatment": {
@@ -170,7 +175,8 @@
    }
   ],
   "examTips": [
-   "Rising sludge with bubbles means solids are held too long."
+   "Rising sludge with bubbles means solids are held too long.",
+   "Higher flow means shorter detention time and poorer settling."
   ]
  },
  "Records and Reporting": {
@@ -199,7 +205,8 @@
    }
   ],
   "examTips": [
-   "Correct an error with one line and your initials."
+   "Correct an error with one line and your initials.",
+   "Report what happened, even when the cause is still unknown."
   ]
  },
  "Regulations": {
@@ -224,7 +231,8 @@
    }
   ],
   "examTips": [
-   "Class B biosolids go only to sites the Department has permitted."
+   "Class B biosolids go only to sites the Department has permitted.",
+   "This exam has 100 questions and a three-hour limit."
   ]
  },
  "Secondary Processes": {
@@ -257,7 +265,8 @@
    }
   ],
   "examTips": [
-   "Rising clumps after an hour in the settling test usually mean nitrogen gas from denitrification."
+   "Rising clumps after an hour in the settling test usually mean nitrogen gas from denitrification.",
+   "Low oxygen favors filaments, which settle poorly."
   ]
  },
  "Solids Handling": {
@@ -286,7 +295,8 @@
    }
   ],
   "examTips": [
-   "Feed a digester small amounts often, not one large load."
+   "Feed a digester small amounts often, not one large load.",
+   "Do not smoke or make sparks near a digester. Its gas burns."
   ]
  },
  "Math": {
@@ -311,7 +321,8 @@
    }
   ],
   "examTips": [
-   "Change hours, minutes and days to the unit in the answer before you finish."
+   "Change hours, minutes and days to the unit in the answer before you finish.",
+   "Percent means divide by 100 before you multiply."
   ],
   "formulaHint": "lb/day = MGD x mg/L x 8.34"
  }

@@ -34,3 +34,9 @@ The 18 staged California banks in `content/us-banks-v2/ca-*` were repaired first
 The four folders here take questions from those repaired banks for the four California courses that are already live (T1, D1, Wastewater Grade II-III and Collection Grade 1). A question was left out if it repeats or closely follows a live one.
 
 Import: `scripts/california-expansion-release.mjs`. Instructions: `docs/handoff/MANUS-IMPORT-CALIFORNIA-500.md`.
+
+## Florida, 2026-12-24
+
+350 questions each for the two live Florida courses with 150 (Water Class C and Distribution Level 3). They come from the reviewed California and Texas questions that name no state rule, plus 65 new operating questions and new questions written from the Florida Administrative Code. A question was left out if it closely follows a live one. The drafts in `content/us-banks-v2/fl-*` were not used.
+
+Import: `scripts/florida-expansion-release.mjs`. Instructions: `docs/handoff/MANUS-IMPORT-FLORIDA.md`.
