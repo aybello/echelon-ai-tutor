@@ -377,7 +377,10 @@ for (const width of [320, 390, 720, 820]) {
         })).toBe(true);
       }
       if (width === 320) {
-        expect(await next.evaluate(el => el.getBoundingClientRect().top)).toBeGreaterThan(await back.evaluate(el => el.getBoundingClientRect().top));
+        // Tutor scrolling can move the page between viewport-coordinate reads.
+        // Measure both controls in one browser evaluation instead.
+        const previous = await back.elementHandle();
+        expect(await next.evaluate((el, previous) => el.getBoundingClientRect().top - previous!.getBoundingClientRect().top, previous)).toBeGreaterThan(0);
       }
       await back.click();
       await expect(question).toHaveText(firstQuestion);
