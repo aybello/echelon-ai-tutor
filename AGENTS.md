@@ -2,6 +2,16 @@
 
 Echelon helps operators prepare for certification and practise workplace decisions. Start with the [project guide](docs/project/README.md). It connects the product direction, current work, design examples and decisions. These instructions apply to this repository.
 
+## Working defaults for every task
+
+Read and apply the [delivery playbook](docs/project/DELIVERY.md) without waiting for the owner to request it. Scale these defaults to the work.
+
+- Define the customer outcome and what will prove it. Check existing work first and surface important risks or opportunities proactively.
+- Split independent work across available agents when useful. Assign clear ownership, use an independent review for consequential changes and have one lead verify the combined result.
+- Continue through the agreed scope without requesting routine batch approvals. Work around blockers where possible and respect explicit stopping points.
+- Trace defects across shared code and affected courses. Add regression coverage and test the actual user journey. For course work, review the content and simulate exam draws as applicable.
+- Distinguish local tests, pushed work, merged code, deployment and live verification. Leave merging and deployment to Manus unless the owner directs otherwise.
+
 ## Start a task
 
 1. Read the [roadmap](docs/project/ROADMAP.md) for related work. Check the [open pull requests](https://github.com/aybello/echelon-ai-tutor/pulls) and [issues](https://github.com/aybello/echelon-ai-tutor/issues) for newer evidence. A different chat may already be editing the feature.
