@@ -26,6 +26,7 @@ import { usPracticeSolution } from "../usPracticeSolution";
 import { learnerVisibleQuestionFilter } from "../questionGovernance";
 import { issuePracticeReceipt, practiceIdentity } from "../practiceQuestionReceipt";
 import { resolveAttemptAttribution } from "../teams/attemptAttribution";
+import { reviewedExamRow } from "../examFormatClarifications";
 import { pickQuick10, type Quick10History } from "../quick10Selection";
 import { issueAssessmentActivity } from "../assessmentActivity";
 import {
@@ -180,11 +181,12 @@ export const quick10Router = router({
 
       const db = await getDb();
       if (!db) return { saved: false as const };
-      const [row] = await db.select({ correctIndex: questions.correctIndex, explanation: questions.explanation, steps: questions.steps, tip: questions.tip })
+      const [raw] = await db.select({ question: questions.question, options: questions.options, correctIndex: questions.correctIndex, explanation: questions.explanation, steps: questions.steps, tip: questions.tip })
         .from(questions)
         .where(and(eq(questions.bankKey, course.questionBankKey), eq(questions.questionNum, input.questionId), learnerVisibleQuestionFilter()))
         .limit(1);
-      if (!row) return { saved: false as const };
+      if (!raw) return { saved: false as const };
+      const row = reviewedExamRow(course.questionBankKey, input.questionId, raw);
       let steps: { l: string; c: string }[] | undefined;
       try { steps = row.steps ? JSON.parse(row.steps) as { l: string; c: string }[] : undefined; } catch { steps = undefined; }
       return {

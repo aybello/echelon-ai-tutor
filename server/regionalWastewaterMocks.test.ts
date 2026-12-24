@@ -54,7 +54,7 @@ const treatment = ["Equipment Evaluation, Maintenance & Operation", "Treatment P
 const collection = ["Equipment Operation, Evaluation & Maintenance", "Collection System O&M & Restoration",
   "Lift Station Operation & Maintenance", "Collection System Monitoring, Evaluation & Adjustment",
   "Security, Safety & Administrative Procedures"];
-type State = "OR" | "NV" | "UT" | "AZ" | "MO";
+type State = "OR" | "NV" | "UT" | "AZ" | "MO" | "OH";
 const switchTime = Date.parse("2027-01-01T00:00:00-06:00");
 function atMissouriTime(offset = 0) {
   vi.useFakeTimers({ toFake: ["Date"] });
@@ -97,6 +97,13 @@ const editions: [State, string, number[]][] = [
   ["AZ", "wpi-class2-water-coll", [25,25,18,16,16]],
   ["AZ", "wpi-class3-water-coll", [23,24,18,18,17]],
   ["AZ", "wpi-class4-water-coll", [23,23,16,20,18]],
+  // Ohio shared routes cover supply I–III and distribution I–II. The
+  // higher classes use the synthetic metadata weights in this harness.
+  ["OH", "us-class1-water", [31,16,26,15,12]],
+  ["OH", "us-class1-water-dist", [35,30,15,20]],
+  ["OH", "wpi-class2-water", waterWeights],
+  ["OH", "wpi-class3-water", waterWeights],
+  ["OH", "wpi-class2-water-dist", waterWeights],
   // Missouri DNR links the 2025 outlines. Distribution System 1 starts at II.
   ["MO", "us-class1-water", [31,16,26,15,12]],
   ["MO", "wpi-class2-water", [32,16,24,15,13]],
@@ -132,6 +139,7 @@ function fixture(courseKey: string, targets?: number[], blueprintVersion = 1, la
   // a module name. Model the DB's serialized options from the local release.
   if (["fl-wastewater-treatment", "in-wastewater-treatment", "mi-wastewater-treatment", "nc-water-treatment",
     "ca-wastewater-treatment", "nm-water-treatment", "ok-water-distribution", "ok-wastewater-collection",
+    "oh-water-treatment", "oh-water-distribution", "oh-wastewater-treatment", "oh-wastewater-collection",
     "de-water-distribution", "de-water-treatment", "de-wastewater-treatment", "ms-wastewater-collection"].includes(courseKey)) {
     const source: Array<Omit<(typeof rows)[number], "options"> & { options: string[] }> = JSON.parse(
       readFileSync(`content/us-banks/${courseKey}/questions/bank-250.json`, "utf8"));
@@ -385,6 +393,8 @@ describe("regional water and wastewater mock issuance and submission", () => {
   it.each([
     ["fl-wastewater-treatment", "D", 7200],
     ["in-wastewater-treatment", "I-SP", 10800],
+    ["oh-water-treatment", "OH-A", 7200],
+    ["oh-wastewater-treatment", "OH-A", 7200],
   ] as const)("binds %s %s to 50 questions, its own deadline and a 35/50 pass", async (courseKey, municipalGrade, duration) => {
     const { exam, results, attempts, rows } = fixture(courseKey);
     const owner = mockOwner({ userId: null, studentEmail });
@@ -433,12 +443,117 @@ describe("regional water and wastewater mock issuance and submission", () => {
     await expect(exam.startMock({ courseKey, municipalGrade: "D" })).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
   });
 
+  // The Ohio local selector draws the whole form, including the extra ten,
+  // from one class plan. This checks a class-specific module before grading.
+  it.each([
+    ["oh-water-treatment", "OH-I", "Disinfection and CT", 15],
+    ["oh-water-treatment", "OH-II", "Filtration", 18],
+    ["oh-water-treatment", "OH-III", "Disinfection and CT", 18],
+    ["oh-wastewater-treatment", "OH-I", "Nutrient removal", 5],
+    ["oh-wastewater-treatment", "OH-II", "Nutrient removal", 8],
+    ["oh-wastewater-treatment", "OH-III", "Nutrient removal", 12],
+    ["oh-water-distribution", "OH-I", "Pumps and pressure", 12],
+    ["oh-water-distribution", "OH-II", "Pumps and pressure", 18],
+    ["oh-wastewater-collection", "OH-I", "Lift stations and pumps", 12],
+    ["oh-wastewater-collection", "OH-II", "Lift stations and pumps", 19],
+  ] as const)("binds Ohio %s %s to 100 scored and ten hidden items", async (courseKey, municipalGrade, module, quota) => {
+    const { exam, results, attempts } = fixture(courseKey);
+    const owner = mockOwner({ userId: null, studentEmail });
+    for (const score of [69, 70]) {
+      const active = await exam.startMock({ courseKey, municipalGrade, studyState: score === 69 ? "OH" : undefined });
+      const manifest = verifyMockSession(active.token, owner);
+      const ids = active.questions.map(q => q.id);
+      expect(active).toMatchObject({ municipalGrade, duration: 10800, preview: false });
+      expect(active.deadline - manifest.startedAt).toBe(10800_000);
+      expect(manifest).toMatchObject({ courseKey, bankKey: courseKey, municipalGrade, questionNums: ids });
+      expect(new Set(ids).size).toBe(110);
+      expect(active.questions.filter(q => q.module === module)).toHaveLength(quota);
+      expect(active.questions.every(q => !("scored" in q || "correctIndex" in q || "explanation" in q))).toBe(true);
+      const scored = new Set(scoredMockQuestionNums(manifest));
+      expect(scored.size).toBe(100);
+      const issued = session.issuedMockQuestions(manifest)!;
+      let index = 0;
+      const answers = issued.map(({ questionNum, correctIndex }) => ({
+        questionNum, selectedIndex: (scored.has(questionNum) ? index++ < score : score === 69) ? correctIndex : null,
+      })).reverse();
+      const input = { sessionId: active.sessionId, sessionToken: active.token, bankKey: courseKey, examType: active.examType, answers };
+      // Dropping the hidden ten must not turn the issued draw into a generic exam.
+      await expect(exam.submitMock({ ...input, answers: answers.filter(a => scored.has(a.questionNum)) }))
+        .rejects.toMatchObject({ code: "BAD_REQUEST" });
+      const result = await exam.submitMock(input);
+      expect(result).toMatchObject({ score, total: 100, passed: score === 70, persisted: true, unavailableCount: 0 });
+      // Review and attempt rows follow submitted order. Score membership
+      // stays attached to the original question IDs in the signed session.
+      expect(result.review.map(q => [q.questionNum, q.scored])).toEqual(
+        answers.map(a => [a.questionNum, scored.has(a.questionNum)]));
+      expect(Object.values(result.moduleBreakdown).reduce((n, group) => n + group.total, 0)).toBe(100);
+      expect(verifyMockReviewContext(active.token, result.reviewToken!, owner)).toEqual(manifest);
+      expect(await exam.submitMock(input)).toEqual(result);
+      const saved = attempts.filter(a => a.sessionId === active.sessionId);
+      expect(saved.map(a => a.questionId)).toEqual(answers.filter(a => scored.has(a.questionNum)).map(a => a.questionNum));
+      expect(saved.filter(a => a.correct === "yes")).toHaveLength(score);
+    }
+    expect(results.map(r => [r.courseKey, r.score, r.total, r.passed])).toEqual([
+      [courseKey, 69, 100, "no"], [courseKey, 70, 100, "yes"],
+    ]);
+  });
+
+  it.each([
+    "oh-water-treatment", "oh-water-distribution", "oh-wastewater-treatment", "oh-wastewater-collection",
+    "us-class1-water", "us-class1-water-dist", "wpi-class2-water", "wpi-class3-water", "wpi-class2-water-dist",
+  ])("keeps the generic %s session fully scored after issuing an Ohio form", async courseKey => {
+    const { exam } = fixture(courseKey, courseKey.startsWith("wpi-") ? waterWeights : undefined, 2025);
+    const owner = mockOwner({ userId: null, studentEmail });
+    const original = await exam.startMock({ courseKey });
+    const request = courseKey.startsWith("oh-") ? { courseKey, municipalGrade: "OH-I" as const }
+      : { courseKey, studyState: "OH" as const };
+    const ohio = await exam.startMock(request);
+    expect(ohio.questions).toHaveLength(110);
+    const legacy = verifyMockSession(original.token, owner);
+    expect(legacy.municipalGrade).toBeUndefined();
+    expect(legacy.pretestState).toBeUndefined();
+    expect(original.questions).toHaveLength(100);
+    expect(scoredMockQuestionNums(legacy)).toEqual(original.questions.map(q => q.id));
+    vi.mocked(resolveAccessForRequest).mockResolvedValueOnce(false);
+    await expect(exam.startMock(request)).rejects.toMatchObject({ code: "FORBIDDEN" });
+  });
+
+  it("rejects unsupported Ohio classes, foreign banks and conflicting selections before reading a bank", async () => {
+    const { exam } = fixture("oh-water-treatment");
+    for (const request of [
+      { courseKey: "oh-water-treatment", municipalGrade: "II" },
+      { courseKey: "oh-water-treatment", municipalGrade: "OH-I", studyState: "AZ" },
+      { courseKey: "oh-water-distribution", municipalGrade: "OH-A" },
+      { courseKey: "oh-wastewater-collection", municipalGrade: "OH-III" },
+      { courseKey: "oh-wastewater-treatment", municipalGrade: "OH-I", extendedPractice: true },
+      { courseKey: "nc-water-treatment", municipalGrade: "OH-I" },
+      { courseKey: "us-class1-water", municipalGrade: "OH-I", studyState: "OH" },
+      { courseKey: "wpi-class1-water", studyState: "OH" },
+      { courseKey: "wpi-class1-water-dist", studyState: "OH" },
+      { courseKey: "wpi-class4-water", studyState: "OH" },
+      { courseKey: "wpi-class3-water-dist", studyState: "OH" },
+      { courseKey: "wpi-class1-wastewater", studyState: "OH" },
+      { courseKey: "wpi-class2-water-coll", studyState: "OH" },
+    ] as const) await expect(exam.startMock(request)).rejects.toMatchObject({ code: "BAD_REQUEST" });
+    expect(getDb).not.toHaveBeenCalled();
+  });
+
+  it("refuses an incomplete Ohio class pool even with enough rows for general practice", async () => {
+    const courseKey = "oh-water-treatment";
+    const { exam, rows } = fixture(courseKey);
+    for (const row of rows) if (row.module === "Disinfection and CT") row.module = "Other";
+    expect(rows).toHaveLength(250);
+    for (const municipalGrade of ["OH-A", "OH-III"] as const) {
+      await expect(exam.startMock({ courseKey, municipalGrade })).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
+    }
+  });
+
   const cases = editions.flatMap(([state, courseKey, quotas]) =>
     [69, 70].map(score => ({ state, courseKey, quotas, score })));
   it.each(cases)("scores $state $courseKey at $score/100 with 10 hidden pretests", async ({ state, courseKey, quotas, score }) => {
     const water = drinkingWater(courseKey);
     const targets = state === "UT" || (water && courseKey.startsWith("wpi-")) ? quotas : undefined;
-    const version = state === "AZ" || state === "MO" ? 2025 : 1;
+    const version = state === "AZ" || state === "MO" || state === "OH" ? 2025 : 1;
     if (state === "MO") atMissouriTime();
     const labels = state === "MO" && water ? missouriWaterModules(courseKey) : undefined;
     const { bankKey, rows, modules, results, attempts, exam } = fixture(courseKey, labels ? undefined : targets, version, labels);
@@ -467,7 +582,7 @@ describe("regional water and wastewater mock issuance and submission", () => {
     // at 69 and leave all ten blank at 70 to detect either grading error.
     const scored = new Set(scoredMockQuestionNums(manifest));
     expect(scored.size).toBe(100);
-    if ((state === "AZ" || state === "MO") && (courseKey.startsWith("us-class1-")
+    if ((state === "AZ" || state === "MO" || state === "OH") && (courseKey.startsWith("us-class1-")
       || courseKey === "wpi-class4-wastewater" || courseKey === "wpi-class4-water-coll")) {
       checkScoredBlueprint(bankKey, version, rows.filter(q => scored.has(q.questionNum)));
     }

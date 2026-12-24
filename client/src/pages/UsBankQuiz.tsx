@@ -10,16 +10,35 @@ import QuizSettingsDrawer from "@/components/QuizSettingsDrawer";
 import { useQuestionBank } from "@/hooks/useQuestionBank";
 import { useQuizSession } from "@/hooks/useQuizSession";
 import QuizSkeleton from "@/components/QuizSkeleton";
+import { lazy, Suspense } from "react";
+import { returnToPath, studyBank } from "@/lib/usStudyPaths";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
 import { getCourseByKey } from "@shared/courseRegistry";
 import { getStateByCode } from "@shared/usExamRouting";
 import { statePracticeBank, type StatePracticeCourseKey } from "@shared/pennsylvaniaBanks";
-export default function UsBankQuiz({ courseKey }: { courseKey: StatePracticeCourseKey }) {
+const StudyPath = lazy(() => import("@/components/USStudyPath"));
+
+type Props = { courseKey: StatePracticeCourseKey };
+export default function UsBankQuiz({ courseKey }: Props) {
+  const search = useSearch();
+  const bank = studyBank(courseKey);
+  // A reading page does not start an attempt or fetch practice questions.
+  if (bank && new URLSearchParams(search).has("studyPath")) {
+    return <Suspense fallback={<QuizSkeleton />}>
+      <StudyPath key={courseKey} bank={bank} />
+    </Suspense>;
+  }
+  return <Practice key={courseKey} courseKey={courseKey} />;
+}
+
+function Practice({ courseKey }: Props) {
+  const search = useSearch();
+  const plan = returnToPath(courseKey, search);
   const course = getCourseByKey(courseKey)!;
   const bank = statePracticeBank(courseKey)!;
   const state = getStateByCode(bank.stateCode);
-  const water = waterPracticeContext(useSearch(), courseKey);
+  const water = waterPracticeContext(search, courseKey);
 
   usePageMeta({
     title: `${course.displayName} Practice Questions`,
@@ -113,6 +132,10 @@ export default function UsBankQuiz({ courseKey }: { courseKey: StatePracticeCour
             missedCount={session.missedCount}
             onSettingsOpen={() => session.setSettingsOpen(true)}
           />
+          {plan && <a href={plan} target="_blank" rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-blue-800 underline">
+            {new URLSearchParams(search).has("fromStudyPath") ? "Return to study plan" : "Choose a study plan"} (new tab)
+          </a>}
           {session.settingsOpen && (
             <QuizSettingsDrawer
               settings={session.quizSettings}

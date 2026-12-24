@@ -105,7 +105,9 @@ describe("course-specific interactive navigation", () => {
     expect(gate).toContain("session.trialDone && !session.trialUnlocked");
     expect(gate).toContain("<QuizGate");
     expect(gate).toContain("productKey={course.productKey}");
-    expect(quiz).toContain("const water = waterPracticeContext(useSearch(), courseKey)");
+    const practice = quiz.slice(quiz.indexOf("function Practice("), quiz.indexOf("gate={"));
+    expect(practice).toContain("const search = useSearch()");
+    expect(practice).toContain("const water = waterPracticeContext(search, courseKey)");
     expect(gate).toContain('backPath={water ? waterPracticeHref(water) : state ? `/us/states/${state.slug}` : "/us/courses"}');
     expect(gate).not.toContain("course-pass sales are not available yet");
     expect(gate).not.toContain('bank.stateName.toLowerCase()');

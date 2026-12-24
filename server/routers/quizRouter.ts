@@ -31,6 +31,7 @@ import { usPracticeSolution } from "../usPracticeSolution";
 import { learnerVisibleQuestionFilter } from "../questionGovernance";
 import { reconcileLearnerBankModules } from "../../shared/learnerBankModules";
 import { ontarioWastewaterMockProfile } from "../../shared/ontarioWastewaterMock";
+import { reviewedExamRow } from "../examFormatClarifications";
 import { QC_PRACTICE_MOCK } from "../../shared/quebecBanks";
 
 export const OIT_PREVIEW_LIMITS = {
@@ -222,8 +223,9 @@ function readMockOptions(raw: string): string[] | undefined {
 
 /** Parse before sampling, so malformed rows cannot shorten an issued exam. */
 export function parseLearnerQuestions(rows: (typeof questions.$inferSelect | Pick<typeof questions.$inferSelect, keyof typeof learnerQuestionColumns>)[]) {
-  return rows.flatMap(r => {
+  return rows.flatMap(raw => {
     try {
+      const r = reviewedExamRow(raw.bankKey, raw.questionNum, raw);
       const options = readMockOptions(r.options);
       if (!options || r.correctIndex < 0 || r.correctIndex >= options.length) return [];
       return [{ id: r.questionNum, module: r.bankKey === WPI_CLASS4_BANK ? normalizeWpiClass4Module(r.module) : r.module, cognitiveLevel: r.cognitiveLevel, difficulty: r.difficulty, question: r.question,

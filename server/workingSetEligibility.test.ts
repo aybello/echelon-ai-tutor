@@ -11,6 +11,7 @@ import { buildFullAccessSample, buildPreviewSample, OIT_PREVIEW_CALC_MINIMUMS, p
 import { appRouter } from "./routers";
 import { issuedMockQuestions, mockOwner, verifyMockSession } from "./mockExamSession";
 import { resolveCourseKey } from "../shared/courseRegistry";
+import clarifications from "../content/il-oh-exam-review-2026-12/corrections.json";
 
 // All content and persistence dependencies are local fixtures. Receipt signing,
 // owner binding, question parsing/sampling and exposed tRPC procedures stay real.
@@ -42,7 +43,7 @@ const reads: { params: unknown[]; ordered: boolean }[] = [];
 const writes = vi.fn(() => { throw new Error("Unexpected write from working-set content read"); });
 
 function useBank(rows: Row[]) {
-  vi.mocked(getDb).mockResolvedValue({ select: () => ({ from(table: unknown) {
+  vi.mocked(getDb).mockResolvedValue({ select: (fields?: { total?: unknown }) => ({ from(table: unknown) {
     if (table !== questions && table !== questionBankMeta) throw new Error("Unexpected fixture table");
     return { where(condition: Parameters<MySqlDialect["sqlToQuery"]>[0]) {
       const params = new MySqlDialect().sqlToQuery(condition).params;
@@ -50,8 +51,12 @@ function useBank(rows: Row[]) {
       const result = table === questions ? rows.filter(row => row.bankKey === bankKey)
         : [{ bankKey, modules: '["Safety"]', moduleTargets: "{}", blueprintVersion: 1 }];
       const read = { params, ordered: false }; reads.push(read);
+      if (fields?.total) return Promise.resolve([{ total: result.length }]);
       return Object.assign(Promise.resolve(result), {
-        orderBy: () => { read.ordered = true; return Promise.resolve(result); },
+        orderBy: () => {
+          read.ordered = true;
+          return Object.assign(Promise.resolve(result), { limit: (n: number) => Promise.resolve(result.slice(0, n)) });
+        },
         limit: () => Promise.resolve(result),
       });
     } };
@@ -83,6 +88,43 @@ async function expectPracticeIssuance(result: Awaited<ReturnType<typeof caller.g
   expect(attribution).toEqual(preview ? undefined : { orgId: null, organizationMemberId: null, flexLicenceId: null });
   expect(writes).not.toHaveBeenCalled();
 }
+
+describe("reviewed exam guidance in learner practice", () => {
+  it.each(clarifications)("keeps $bankKey #$questionNum consistent across practice, flashcards and paged draws",
+    async ({ bankKey, questionNum, expected, set }) => {
+      const row = Object.freeze(question(questionNum, { bankKey, ...expected, options: JSON.stringify(expected.options) }));
+      useBank([row]);
+      const reviewed = {
+        id: questionNum, question: set.question ?? expected.question, explanation: set.explanation,
+        options: expected.options, correctIndex: expected.correctIndex, module: row.module,
+      };
+      vi.mocked(resolveAccessForRequest).mockResolvedValue(false);
+      const preview = await caller.getQuestions({ bankKey });
+      expect(preview.locked).toBe(true);
+      expect(preview.questions[0]).toMatchObject(reviewed);
+      await expectPracticeIssuance(preview, [questionNum], bankKey, true);
+      const cards = await caller.getQuestions({ bankKey, previewSurface: "flashcards" });
+      expect(cards.questions[0]).toMatchObject(reviewed);
+      expect(issueAssessmentActivity).toHaveBeenCalledTimes(1);
+
+      vi.mocked(resolveAccessForRequest).mockResolvedValue(true);
+      const practice = await caller.getRandomQuestions({ bankKey, limit: 1 });
+      expect(practice).toMatchObject({ total: 1, locked: false, hasMore: false });
+      expect(practice.questions[0]).toMatchObject(reviewed);
+      expect(issuePracticeReceipt).toHaveBeenLastCalledWith(bankKey, [questionNum], expect.any(String), false, expect.any(Object));
+      expect(vi.mocked(issueAssessmentActivity).mock.calls.at(-1)![1].items[0].prompt).toBe(reviewed.question);
+      expect(writes).not.toHaveBeenCalled();
+    });
+
+  it("respects a replacement explanation instead of rewriting part of the item", async () => {
+    const { bankKey, questionNum, expected } = clarifications.find(c => c.bankKey === "il-water-supply" && c.questionNum === 3)!;
+    const explanation = "A newer reviewed solution from the current bank.";
+    useBank([question(questionNum, { ...expected, bankKey, options: JSON.stringify(expected.options), explanation })]);
+    const practice = await caller.getQuestions({ bankKey });
+    expect(practice.questions[0]).toMatchObject({ id: questionNum, question: expected.question, explanation });
+    await expectPracticeIssuance(practice, [questionNum], bankKey, false);
+  });
+});
 
 describe("exposed working-set eligibility and fixed membership", () => {
   it.each([true, false])("default getQuestions rejects a blank correct answer before receipts/activity (paid=%s)", async hasAccess => {

@@ -14,7 +14,7 @@
   "file": "questions/bank-500.json",
   "count": 500,
   "calculations": 150,
-  "sha256": "38d29204c900e820cb0b7638d74903eaf01a1210260e43f06425f9bab1f13319",
+  "sha256": "999683777dcfd3061eff9d866d55675b83adca2fc25c6c58e591032cef2ef938",
   "modules": {
     "Disinfection": 58,
     "Facilities and Collection Systems": 48,
@@ -163,7 +163,7 @@
     ],
     "answerCues": {
       "conceptualCount": 350,
-      "longestRate": 0.2571428571428571,
+      "longestRate": 0.2542857142857143,
       "shortestRate": 0.2,
       "longTells": [],
       "shortTells": [],

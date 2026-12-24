@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { questionAttempts, questions } from "../drizzle/schema";
+import clarifications from "../content/il-oh-exam-review-2026-12/corrections.json";
 import { quick10Router } from "./routers/quick10Router";
 import { buildPreviewSample, previewRowsForBank, quizRouter } from "./routers/quizRouter";
 import { getAccessibleCoursesForIdentity, resolveAccessForRequest } from "./_core/accessService";
@@ -32,11 +33,18 @@ const bankRows = Array.from({ length: 60 }, (_, i) => ({
 /** A tiny stand-in for the database: each table returns the rows it was given. */
 function fakeDb(rowsByTable: Map<unknown, unknown[]>) {
   return {
-    select: () => ({
+    select: (fields?: Record<string, unknown>) => ({
       from: (table: unknown) => {
         const chain: Record<string, unknown> = {};
         for (const m of ["where", "orderBy", "limit", "innerJoin", "groupBy"]) chain[m] = () => chain;
-        chain.then = (resolve: (v: unknown) => unknown) => resolve(rowsByTable.get(table) ?? []);
+        // A review read must select its own private comparison fields. Returning
+        // every column here would mask a query that forgot the prompt or options.
+        chain.then = (resolve: (v: unknown) => unknown) => {
+          const rows = rowsByTable.get(table) ?? [];
+          if (table !== questions || !fields) return resolve(rows);
+          return resolve(rows.map(row => Object.fromEntries(Object.entries(row as Record<string, unknown>)
+            .filter(([name]) => Object.hasOwn(fields, name)))));
+        };
         return chain;
       },
     }),
@@ -190,6 +198,45 @@ describe("quick10.answer", () => {
   };
   const logAttempt = vi.fn();
   beforeEach(() => { logAttempt.mockReset(); vi.mocked(quizRouter.createCaller).mockReturnValue({ logAttempt } as never); });
+
+  it.each([
+    ["oh-water-treatment", 4, true],
+    ["il-water-supply", 3, false],
+    ["oh-wastewater-collection", 17, true],
+    ["il-wastewater-collection", 2, false],
+  ] as const)("shows the reviewed %s #%i prompt and withholds the solution until saved", async (courseKey, questionId, paid) => {
+    const { expected, set } = clarifications.find(c => c.bankKey === courseKey && c.questionNum === questionId)!;
+    const row = { ...bankRows[0], bankKey: courseKey, questionNum: questionId, ...expected, options: JSON.stringify(expected.options) };
+    vi.mocked(getDb).mockResolvedValue(fakeDb(new Map<unknown, unknown[]>([[questions, [row]], [questionAttempts, []]])) as never);
+    vi.mocked(resolveAccessForRequest).mockResolvedValue(paid);
+    const start = await caller().start({ courseKey });
+    expect(start.locked).toBe(!paid);
+    expect(start.questions).toHaveLength(1);
+    expect(start.questions[0]).toMatchObject({ id: questionId, question: set.question ?? expected.question, options: expected.options });
+    const delivered = JSON.stringify(start);
+    expect(delivered).not.toMatch(/"(correctIndex|explanation|steps|tip)":|SECRET/);
+    expect(delivered).not.toContain(set.explanation);
+    expect(delivered).not.toContain(expected.explanation);
+    const submission = { ...payload, courseKey, questionId, selectedIndex: expected.correctIndex, attemptToken: start.attemptToken };
+    logAttempt.mockResolvedValueOnce({ success: false }).mockResolvedValue({ success: true, correct: true });
+    expect(await caller().answer(submission)).toEqual({ saved: false });
+    const answer = await caller().answer(submission);
+    expect(answer).toMatchObject({ saved: true, correct: true, correctIndex: expected.correctIndex, explanation: set.explanation });
+    expect(answer).not.toHaveProperty("question");
+    expect(answer).not.toHaveProperty("options");
+    expect(logAttempt).toHaveBeenLastCalledWith(expect.objectContaining({ bankKey: courseKey, questionId,
+      attemptToken: start.attemptToken, selectedIndex: expected.correctIndex, quizMode: "quick10" }));
+  });
+
+  it("checks the current choices on the private answer read", async () => {
+    const { bankKey, questionNum, expected } = clarifications.find(c => c.bankKey === "oh-water-treatment" && c.questionNum === 4)!;
+    const options = expected.options.map((value, index) => index === (expected.correctIndex + 1) % 4 ? "A new distractor" : value);
+    const row = { ...expected, options: JSON.stringify(options) };
+    vi.mocked(getDb).mockResolvedValue(fakeDb(new Map([[questions, [row]]])) as never);
+    logAttempt.mockResolvedValue({ success: true, correct: false });
+    const answer = await caller().answer({ ...payload, courseKey: bankKey, questionId: questionNum, selectedIndex: (expected.correctIndex + 1) % 4 });
+    expect(answer).toMatchObject({ saved: true, correct: false, explanation: expected.explanation });
+  });
 
   it("saves through the existing attempt log in quick10 mode, then reveals the answer", async () => {
     logAttempt.mockResolvedValue({ success: true, correct: false });

@@ -732,7 +732,7 @@ A pre-entry briefing covers the specific hazards and controls, including atmosph
 
 ### 207: Safety and Security (easy)
 
-What oxygen range is considered safe for entering a confined space?
+Under OSHA’s permit-required confined space standard, which oxygen range is neither oxygen-deficient nor oxygen-enriched?
 
 - **A.** 16.0 to 19.5 percent
 - **B.** 23.5 to 25.0 percent
@@ -741,7 +741,7 @@ What oxygen range is considered safe for entering a confined space?
 
 **Answer: C. 19.5 to 23.5 percent**
 
-OSHA defines an oxygen-deficient atmosphere as below 19.5 percent and an oxygen-enriched atmosphere as above 23.5 percent.
+Below 19.5 percent oxygen is deficient and above 23.5 percent is enriched. An oxygen reading in this range does not establish that entry is safe. Check other atmospheric and physical hazards and meet the entry program's authorization, control and rescue requirements.
 
 ### 208: Safety and Security (medium)
 

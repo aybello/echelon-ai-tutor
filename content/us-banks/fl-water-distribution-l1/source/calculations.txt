@@ -138,7 +138,7 @@ The upper zone has a hydraulic grade of 320 ft. A regulating station sits at 140
 A station has four 1,200-gpm pumps. What is its firm capacity with one pump out of service? Use 1,440 min per day.|MGD = pumps left × gpm × 1,440 ÷ 1,000,000|3*1200*1440/1000000|MGD|2|6.91,1.73,3.60|m
 A new main must carry 3,000 gpm at no more than 5.0 ft/s. Using 448.8 gpm per cfs, what inside area is needed?|Area = gpm ÷ 448.8 ÷ velocity|3000/448.8/5|sq ft|2|6.68,33.42,10.00|h
 A velocity change of 1 ft/s in a ductile iron main can add about 54 psi of surge. Static pressure is 70 psi and a pump trip stops a 3-ft/s flow at once. What peak pressure could occur?|Peak = static pressure + 54 × change in velocity|70+54*3|psi|0|162,124,264|h
-The hydraulic grade in a zone is 230 ft. What is the highest ground elevation that still gets 35 psi? Use 2.31 ft per psi.|Elevation = grade − pressure × 2.31|230-35*2.31|ft|1|195.0,214.8,230.0|h
+The hydraulic grade at a service connection is 230 ft. What is the maximum ground elevation at the connection for a pressure of at least 35 psi measured at ground level? Use 2.31 ft per psi and give your answer to two decimal places.|Elevation = hydraulic grade − minimum pressure × 2.31|230-35*2.31|ft|2|195.00,214.85,230.00|h
 
 @Water Quality|FLHB|Wells, drawdown and blending
 Well A gives 14 mg/L nitrate at 300 gpm and Well B gives 2 mg/L at 500 gpm. What is the blended nitrate level, and is it under 10 mg/L?|Blend = (C1 times Q1 plus C2 times Q2) divided by total flow|(14*300+2*500)/(300+500)|mg/L|2|8.00,16.00,0.65|h
