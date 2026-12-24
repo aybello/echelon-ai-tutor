@@ -2508,16 +2508,16 @@
       "percent": 70
     },
     "extended": false,
-    "source": "https://www.deq.nc.gov/about/divisions/water-resources/operator-certification/wastewater-operator/ww-and-aw-operator-exam-information",
+    "source": "https://regulations.justia.com/states/north-carolina/title-15a/chapter-08/subchapter-g/section-0500/section-08g-0504/",
     "status": "partial",
-    "evidence": "NC DEQ WW/AW Operator Exam Information, Exam Pass Rates, sets the passing score at 70. Scheduled start times do not establish duration.",
+    "evidence": "15A NCAC 08G .0504 sets 70% of the available points on each exam. Scheduled start times do not establish duration.",
     "observed": {
       "items": null,
       "scored": null,
       "minutes": null,
-      "threshold": "70 points"
+      "threshold": "70% of available points"
     },
-    "action": "Use collection-specific criteria. Confirm total, scored items, score scale and test duration."
+    "action": "Use collection-specific criteria. Confirm total, scored items and test duration."
   },
   {
     "id": 106,
@@ -2532,14 +2532,14 @@
       "percent": 70
     },
     "extended": false,
-    "source": "https://www.deq.nc.gov/about/divisions/water-resources/operator-certification/wastewater-operator/ww-and-aw-operator-exam-information",
+    "source": "https://regulations.justia.com/states/north-carolina/title-15a/chapter-08/subchapter-g/section-0500/section-08g-0504/",
     "status": "partial",
-    "evidence": "NC DEQ WW/AW Operator Exam Information, Exam Pass Rates, sets the passing score at 70. Scheduled start times do not establish duration.",
+    "evidence": "15A NCAC 08G .0504 sets 70% of the available points on each exam. Scheduled start times do not establish duration.",
     "observed": {
       "items": null,
       "scored": null,
       "minutes": null,
-      "threshold": "70 points"
+      "threshold": "70% of available points"
     },
     "action": "Confirm Biological WW1–WW4 timing and counts separately. The 50-question, three-hour Physical-Chemical I and Surface Irrigation outlines do not apply to the biological exams."
   },
@@ -3580,7 +3580,7 @@
     "state": "VT",
     "key": "vt-wastewater-treatment",
     "path": "/us/mock/vt-wastewater-treatment?country=US&state=VT",
-    "scope": "Domestic I–V and industrial paper, dairy and metal I, II and IV",
+    "scope": "Domestic wastewater treatment Grades I–V",
     "practice": {
       "count": 100,
       "scored": 100,
@@ -3597,7 +3597,7 @@
       "minutes": null,
       "threshold": null
     },
-    "action": "Verify OPR instructions by grade. Keep Domestic V distinct from WPI Class IV."
+    "action": "Confirm the domestic grade on the OPR approval. Industrial Paper, Dairy and Metal are separate licenses. Keep Domestic V distinct from WPI Class IV."
   },
   {
     "id": 151,

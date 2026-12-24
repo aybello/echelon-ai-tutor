@@ -641,7 +641,7 @@ export const appRouter = router({
             const form = selectOhioMock(spec.courseKey, grade, pool);
             selected = form.slice(0, count);
             ohioPretest = form.slice(count);
-          } else if (grade === "II" || grade === "III") {
+          } else if (grade && californiaRule(spec.courseKey, grade)) {
             selected = selectCaliforniaGradeQuestions(spec.courseKey, grade, pool);
           } else if (grade === "WS3") {
             selected = selectWs3Questions(pool);
@@ -929,7 +929,8 @@ export const appRouter = router({
         let correct = 0;
         const moduleBreakdown: Record<string, { correct: number; total: number }> = {};
         const scoredAnswers = input.answers.filter(answer => scoredIds.has(answer.questionNum));
-        const math = new Set(californiaRule(manifest.courseKey, manifest.municipalGrade) ? manifest.questionNums.slice(-10) : []);
+        const california = californiaRule(manifest.courseKey, manifest.municipalGrade);
+        const math = new Set(california ? manifest.questionNums.slice(-california.mathCount) : []);
         let mathCorrect = 0;
         // The signed order determines the value even when the request is reordered.
         const weights = new Map(manifest.questionNums.map((id, index) => [id, mockItemPoints(manifest.courseKey, manifest.municipalGrade, index)]));

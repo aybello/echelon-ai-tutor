@@ -585,6 +585,16 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "title": "Arkansas Rural Water Association · Wastewater training courses",
             "url": "https://arkansasruralwater.org/training/wastewater-courses/",
             "evidence": "The Class I, II and III descriptions each place exams at the end of the course. The 24, 32 and 40 hours are credit hours for the training."
+          },
+          {
+            "evidence": "The committee established a work group for reviewing Class I–III questions in the state test bank. It separately referred to ABC Class IV testing.",
+            "title": "Arkansas Wastewater Licensing Committee · May 2021 minutes",
+            "url": "https://adeq.state.ar.us/water/wwl/pdfs/committee_minutes/2021/AWLC_May_2021_minutes.pdf"
+          },
+          {
+            "evidence": "The special meeting addresses an applicant’s experience and records no implementation of the proposed Class IV switch.",
+            "title": "Arkansas Wastewater Licensing Committee · March 2026 special meeting minutes",
+            "url": "https://adeq.state.ar.us/water/wwl/pdfs/committee_minutes/2026/awlc_2026_march-special-meeting-minutes.pdf"
           }
         ],
         "stream": "wastewater-treatment",
@@ -1270,6 +1280,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-602-500",
             "title": "Florida Administrative Code 62-602.500 · Exam materials and weighting, via Cornell LII",
             "evidence": "Subsections (4) and (5) establish DEP ownership and review of content and equally weighted multiple-choice questions. They do not identify the item writer."
+          },
+          {
+            "evidence": "DEP receives applications and licenses domestic wastewater operators who pass and qualify. The statute does not specify exam authorship.",
+            "title": "Florida Statutes § 403.872 · Operator licensure",
+            "url": "https://www.flsenate.gov/Laws/Statutes/2025/403.872"
           }
         ],
         "stream": "wastewater-treatment",
@@ -2857,6 +2872,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://mde.maryland.gov/programs/Water/water_supply/Pages/ApplicationProcess.aspx",
             "title": "Maryland Department of the Environment · The application process",
             "evidence": "MDE requires applications at least three weeks before the exam. The operator application specifies receipt by the Board at least 21 days ahead. The published cutoff and remaining capacity also apply."
+          },
+          {
+            "evidence": "The Board must prepare and give the exams and determine the form and cutoff. The regulation does not identify the supplier of the current questions.",
+            "title": "Maryland COMAR 26.06.01.02 A(3) and A(5)",
+            "url": "https://regs.maryland.gov/us/md/exec/comar/26.06.01.02"
           }
         ],
         "stream": "wastewater-treatment",
@@ -2939,6 +2959,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://mde.maryland.gov/programs/Water/water_supply/Pages/ApplicationProcess.aspx",
             "title": "Maryland Department of the Environment · The application process",
             "evidence": "MDE requires applications at least three weeks before the exam. The operator application specifies receipt by the Board at least 21 days ahead. The published cutoff and remaining capacity also apply."
+          },
+          {
+            "evidence": "The Board must prepare and give the exams and determine the form and cutoff. The regulation does not identify the supplier of the current questions.",
+            "title": "Maryland COMAR 26.06.01.02 A(3) and A(5)",
+            "url": "https://regs.maryland.gov/us/md/exec/comar/26.06.01.02"
           }
         ],
         "stream": "wastewater-collection",
@@ -3639,6 +3664,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://mwea.org/images/downloads/Continuing_Education/mwea_collections_systems_study_guide_v4.pdf",
             "title": "MWEA · Collection Systems Study Guide, version 4",
             "evidence": "The collection guide covers operation and maintenance, collection equipment, safety, sampling and math. An outline does not establish the current publisher or question counts."
+          },
+          {
+            "evidence": "The DNR transition table lists water treatment, water distribution and wastewater treatment. It establishes no collection mapping.",
+            "title": "Missouri DNR, January 2027 exam crosswalk",
+            "url": "https://dnr.mo.gov/water/business-industry-other-entities/professional-certifications-training/drinking-wastewater-operator/exams"
           }
         ],
         "stream": "wastewater-collection",
@@ -4367,6 +4397,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "title": "N.J.A.C. 7:10A-1.9(c) · Renewal after lapse (Cornell LII)",
             "url": "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-10A-1-9",
             "evidence": "Failure to renew within one year following the renewal date requires meeting current license requirements and passing another qualifying examination."
+          },
+          {
+            "evidence": "Tables I(S) and I(N) use separate point scales for public and industrial treatment. I(C) uses population served or population equivalent. These determine facility classes, not exam marks.",
+            "title": "N.J.A.C. 7:10A-1.14 · System classification (Cornell LII)",
+            "url": "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-10A-1-14"
           }
         ],
         "stream": "wastewater-treatment",
@@ -4439,6 +4474,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "title": "N.J.A.C. 7:10A-1.9(c) · Renewal after lapse (Cornell LII)",
             "url": "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-10A-1-9",
             "evidence": "Failure to renew within one year following the renewal date requires meeting current license requirements and passing another qualifying examination."
+          },
+          {
+            "evidence": "Tables I(S) and I(N) use separate point scales for public and industrial treatment. I(C) uses population served or population equivalent. These determine facility classes, not exam marks.",
+            "title": "N.J.A.C. 7:10A-1.14 · System classification (Cornell LII)",
+            "url": "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-10A-1-14"
           }
         ],
         "stream": "wastewater-collection",
@@ -4842,6 +4882,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "title": "15A NCAC 08G .0505 · Examination reviews (via Justia)",
             "url": "https://regulations.justia.com/states/north-carolina/title-15a/chapter-08/subchapter-g/section-0500/section-08g-0505/",
             "evidence": "All examinees receive a score report with topic areas and correct and incorrect responses for each item. The questions themselves are omitted. A failing candidate gets one scheduled review opportunity outside the 30 days before an upcoming exam."
+          },
+          {
+            "evidence": "The Commission sets grade-specific minimum knowledge and exam procedures with help from the Secretary of Environmental Quality. This does not identify the item bank.",
+            "title": "North Carolina General Statutes § 90A-39 (2025, via Justia)",
+            "url": "https://law.justia.com/codes/north-carolina/chapter-90a/article-3/section-90a-39/"
           }
         ],
         "stream": "wastewater-treatment",
@@ -4899,6 +4944,16 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "title": "15A NCAC 08G .0401(b) · Examination eligibility (via Cornell LII)",
             "url": "https://www.law.cornell.edu/regulations/north-carolina/15A-N-C-Admin-Code-08G-0401",
             "evidence": "After three consecutive failed attempts for the same type and grade, candidates must successfully complete approved training for that type and grade and submit completion evidence with a subsequent application."
+          },
+          {
+            "evidence": "The Commission sets grade-specific minimum knowledge and exam procedures with help from the Secretary of Environmental Quality. This does not identify the item bank.",
+            "title": "North Carolina General Statutes § 90A-39 (2025, via Justia)",
+            "url": "https://law.justia.com/codes/north-carolina/chapter-90a/article-3/section-90a-39/"
+          },
+          {
+            "evidence": "The certification slide specifies a 70% passing grade. The slide deck supplies no official item count or clock.",
+            "title": "North Carolina DEQ · Collection Grade 2 laws and regulations",
+            "url": "https://www.deq.nc.gov/ppt-cs-ii-laws-regspdf/download?attachment"
           }
         ],
         "stream": "wastewater-collection",
@@ -6208,7 +6263,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://www.tceq.texas.gov/licensing/licenses/wwlic",
         "examSystem": "unverified",
         "localLevels": "Wastewater Treatment Classes D, C, B and A. TCEQ also offers a provisional Class D license.",
-        "note": "Texas allows three hours for wastewater D, C and B and six for A. Confirm your center offers six hours for A. You need 70% to pass. Spanish exams are available for D and C. Request accommodations at least 30 days ahead. After receiving your result, ask about same-day retests. Approval expires 365 days from application or after four failures on the same exam, whichever comes first.",
+        "note": "Texas allows three hours for wastewater D, C and B and six for A. Confirm your center offers six hours for A. You need 70% to pass. Follow the on-screen directions if a question asks for more than one answer. Spanish exams are available for D and C. Request accommodations at least 30 days ahead. After receiving your result, ask about same-day retests. Approval expires 365 days from application or after four failures on the same exam, whichever comes first.",
         "sources": [
           {
             "evidence": "Start with discharge permits, Chapter 217 design standards, treatment equipment and basic flow and dose calculations.",
@@ -6279,6 +6334,16 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "title": "Texas A&M University–Victoria Testing Center — TCEQ occupational licensing",
             "url": "https://www.tamuv.edu/testing/services/tceq-occupational-licensing/",
             "evidence": "The center lists wastewater A with six hours and no immediate retest at this site. It lists wastewater B, C and D under the standard three-hour limit."
+          },
+          {
+            "evidence": "The table addresses plant process, capacity and required operator licenses. Staffing criteria do not define the number of exam questions.",
+            "title": "TCEQ, License Level Required for Domestic Wastewater Facilities",
+            "url": "https://www.tceq.texas.gov/downloads/licensing/occupational/requirements/license-level-required-for-domestic-wastewater-facilities.pdf"
+          },
+          {
+            "evidence": "The committee distinguishes Spanish availability from oral accommodations. New resiliency items discussed for Class D water cannot be attributed to wastewater.",
+            "title": "TCEQ water utility advisory committee, January 12, 2026",
+            "url": "https://www.tceq.texas.gov/downloads/licensing/occupational/committees/2026-01-12_wuolac_minutes_final.pdf"
           }
         ],
         "stream": "wastewater-treatment",
@@ -6346,6 +6411,16 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "title": "TCEQ · Occupational licensing examinations",
             "url": "https://www.tceq.texas.gov/licensing/exams",
             "evidence": "The test center provides results and feedback on completion. Proctors issue and collect scratch paper. The permitted materials include a nonprogrammable calculator."
+          },
+          {
+            "evidence": "The flow table lists the minimum collection or treatment license for each collection category. It does not convert the exams into the same test.",
+            "title": "TCEQ, License Level Required for Collection Systems",
+            "url": "https://www.tceq.texas.gov/downloads/licensing/occupational/requirements/collections-system-requirements.pdf"
+          },
+          {
+            "evidence": "The committee distinguishes Spanish availability from oral accommodations. New resiliency items discussed for Class D water cannot be attributed to wastewater.",
+            "title": "TCEQ water utility advisory committee, January 12, 2026",
+            "url": "https://www.tceq.texas.gov/downloads/licensing/occupational/committees/2026-01-12_wuolac_minutes_final.pdf"
           }
         ],
         "stream": "wastewater-collection",
@@ -6637,9 +6712,9 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
       {
         "authorityName": "Virginia DPOR, Board for Waterworks and Wastewater Works Operators and Onsite Sewage System Professionals (waterworks licensing pathway, not a separately verified distribution credential)",
         "authorityUrl": "https://www.dpor.virginia.gov/Boards/WWWOOSSP",
-        "examSystem": "unverified",
+        "examSystem": "no-separate-state-class",
         "localLevels": "Virginia may consider distribution operations and maintenance experience for Waterworks Operator Classes 5 and 6 only.",
-        "note": "For community and nontransient noncommunity waterworks without treatment, the usual categories are Class 5 at 400 or more people and Class 6 below 400. Confirm the VDH designation. Distribution-only experience can count. PSI gives closed-book, multiple-choice Waterworks exams after DPOR approval. VDH names WPI as a provider. A separate distribution exam remains unconfirmed.",
+        "note": "Virginia lists Waterworks Classes 1–6 without a separate distribution class. Distribution experience can count toward Class 5 or 6. For community and nontransient noncommunity waterworks without treatment, the usual categories are Class 5 at 400 or more people and Class 6 below 400. Confirm the VDH designation before applying to DPOR.",
         "sources": [
           {
             "url": "https://law.lis.virginia.gov/admincodefull/title18/agency160/chapter30/",
@@ -6685,6 +6760,26 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "title": "Virginia 18VAC160-30-70 · Examination procedures",
             "url": "https://law.lis.virginia.gov/admincode/title18/agency160/chapter30/section70/",
             "evidence": "Applicants who do not pass within 24 months of application approval must reapply. A passing score remains valid for ten years from the exam date for the category and class on the application."
+          },
+          {
+            "evidence": "Category identifies the profession, Waterworks or Wastewater Works. Classification identifies the license division corresponding to the facility. Class 1 ranks highest.",
+            "title": "Virginia 18VAC160-30-10 · License definitions",
+            "url": "https://law.lis.virginia.gov/admincode/title18/agency160/chapter30/section10/"
+          },
+          {
+            "evidence": "The operator must hold the correct category and at least the facility classification. Provisional licensure alone does not authorize operation of a classified works.",
+            "title": "Virginia 18VAC160-30-90 · Applicable license",
+            "url": "https://law.lis.virginia.gov/admincode/title18/agency160/chapter30/section90/"
+          },
+          {
+            "evidence": "Page 1 requires one class choice among Waterworks 6 through 1. There is no separate distribution license class on the application.",
+            "title": "Virginia DPOR · Waterworks application",
+            "url": "https://www.dpor.virginia.gov/sites/default/files/boards/WWWOOSSP/A436-1955EXLIC.pdf"
+          },
+          {
+            "evidence": "Subsection C limits consideration of distribution operation and maintenance experience to Class 5 or Class 6 Waterworks applications.",
+            "title": "Virginia 18VAC160-30-95 · Qualifying experience",
+            "url": "https://law.lis.virginia.gov/admincode/title18/agency160/chapter30/section95/"
           }
         ],
         "stream": "water-distribution",
@@ -6726,9 +6821,9 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
       {
         "authorityName": "Virginia DPOR · wastewater operator licensing inquiries",
         "authorityUrl": "https://www.dpor.virginia.gov/Boards/WWWOOSSP",
-        "examSystem": "unverified",
+        "examSystem": "no-separate-state-class",
         "localLevels": "Verify the credential for collection duties separately from treatment Classes 1–4.",
-        "note": "Virginia licenses the designated operator in responsible charge of wastewater works. Ask DPOR which duties and facility class apply to your assignment. A separate collection exam remains unconfirmed. For a Wastewater Works exam, reapply if you do not pass within 24 months of approval.",
+        "note": "Virginia lists Wastewater Works Classes 1–4 without a separate collection class. Sewerage systems can fall under the licensing law. Confirm your facility classification and duties with DPOR. A designated operator in responsible charge needs the appropriate license.",
         "sources": [
           {
             "url": "https://www.dpor.virginia.gov/Boards/WWWOOSSP",
@@ -6769,6 +6864,21 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "title": "Virginia 18VAC160-30-70 · Examination procedures",
             "url": "https://law.lis.virginia.gov/admincode/title18/agency160/chapter30/section70/",
             "evidence": "Applicants who do not pass within 24 months of application approval must reapply. A passing score remains valid for ten years from the exam date for the category and class on the application."
+          },
+          {
+            "evidence": "Category identifies the profession, Waterworks or Wastewater Works. Classification identifies the license division corresponding to the facility. Class 1 ranks highest.",
+            "title": "Virginia 18VAC160-30-10 · License definitions",
+            "url": "https://law.lis.virginia.gov/admincode/title18/agency160/chapter30/section10/"
+          },
+          {
+            "evidence": "The operator must hold the correct category and at least the facility classification. Provisional licensure alone does not authorize operation of a classified works.",
+            "title": "Virginia 18VAC160-30-90 · Applicable license",
+            "url": "https://law.lis.virginia.gov/admincode/title18/agency160/chapter30/section90/"
+          },
+          {
+            "evidence": "Table 1 lists only 1–4 for Wastewater Works. Classes 5 and 6 are expressly Waterworks only.",
+            "title": "Virginia 18VAC160-30-110 · Examination qualifications",
+            "url": "https://law.lis.virginia.gov/admincode/title18/agency160/chapter30/section110/"
           }
         ],
         "stream": "wastewater-collection",
@@ -7111,6 +7221,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "title": "West Virginia Rural Water Association · Class I wastewater study guide",
             "url": "https://img1.wsimg.com/blobby/go/b161de39-cf2d-4918-8087-beb30677b09a/downloads/Class%20I%20Wastewater%20Study%20Guide.pdf",
             "evidence": "The introductory warning explains that the association may not know every change to the exam and the course is not comprehensive."
+          },
+          {
+            "evidence": "Page 1 associates restricted HR and ordinary H with the Class H course and Class H examination.",
+            "title": "West Virginia ES-53 · Wastewater certification application",
+            "url": "https://img1.wsimg.com/blobby/go/b161de39-cf2d-4918-8087-beb30677b09a/downloads/ES-53%20-%20Request%20for%20Wastewater%20Operator%20Certif.pdf"
           }
         ],
         "stream": "wastewater-treatment",

@@ -36,7 +36,7 @@ export default function MunicipalMockPicker({ profile, path, grade, disabled, mo
       <option value="">{profile.standard}</option>
       {profile.choices.map(item => <option key={item.grade} value={item.grade}>{item.label}</option>)}
     </select>
-    <p>{selected?.description ?? (profile.choices.length === 1 && profile.code !== "NM"
+    <p>{selected?.description ?? profile.standardDescription ?? (profile.choices.length === 1 && profile.code !== "NM"
       ? "The full-length form uses a mix of municipal wastewater topics across these classes."
       : "Choose your exam grade for the corresponding format, or use general practice to review a mix of topics.")}
       {" "}Each exam keeps its own answers and timer.</p>

@@ -281,7 +281,8 @@ describe("follow-up on 41 state exam systems", () => {
     ["kansas", "wastewater-collection", "wpi-unspecified", "KWEA"],
     ["iowa", "wastewater-collection", "wpi-unspecified", "IAWEA"],
     ["arkansas", "wastewater-treatment", "unverified", "recommend"],
-    ["virginia", "water-distribution", "unverified", "separate distribution exam"],
+    ["virginia", "water-distribution", "no-separate-state-class", "without a separate distribution class"],
+    ["virginia", "wastewater-collection", "no-separate-state-class", "without a separate collection class"],
     ["maryland", "wastewater-collection", "unverified", "test change"],
   ] as const)("does not grant an exam match from limited evidence in %s %s", (slug, stream, system, distinction) => {
     const program = getStateBySlug(slug)!.programs.find(p => p.stream === stream)!;

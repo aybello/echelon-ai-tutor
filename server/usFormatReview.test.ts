@@ -1,10 +1,12 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { getCourseByKey, wastewaterStreamForProduct } from "../shared/courseRegistry";
-import { usCourseHref } from "../shared/usExamRouting";
+import { getStateByCode, usCatalogueCourses, usCourseHref } from "../shared/usExamRouting";
 import { extendedStateFor, extendedStates } from "../shared/extendedMock";
 import { usStateIdentity } from "../shared/usStateNames";
-import { wastewaterEdition } from "../shared/wastewaterPaths";
+import { municipalMock } from "../shared/municipalMock";
+import { treatmentMockProfiles } from "../shared/treatmentGradeMock";
+import { wastewaterEdition, wastewaterProductKey } from "../shared/wastewaterPaths";
 import { mockSpecification } from "./mockExamSession";
 import { banks } from "./wastewaterCourses/banks";
 
@@ -54,5 +56,68 @@ describe("December review of outstanding US operator practice links", () => {
         count: 110, scoredCount: 100, extendedState: code,
       });
     } else expect(() => mockSpecification(row.key, code, undefined, undefined, true)).toThrow();
+  });
+});
+
+// A provider question is independent of a learner's route or practice settings.
+// Keep the dated population explicit so resolving a supplier never removes
+// a course from coverage. See docs/us-launch/US-30-MOCK-AUDIT.md.
+it("covers all 30 reviewed programs, including routes outside the earlier 179-link sample", () => {
+  const cohort = {
+    "wastewater-treatment": "AR CA FL MD MO NJ NC ND OK TX VT WA WV",
+    "wastewater-collection": "AR FL MD MO NJ NC ND OK TX VA WA WV",
+    "water-treatment": "NY WV",
+    "water-distribution": "NY VA WV",
+  };
+  const date = new Date("2026-12-24T12:00:00Z");
+  const routes = new Set<string>();
+  const settings = new Map<string, string>();
+  for (const [stream, states] of Object.entries(cohort)) for (const code of states.split(" ")) {
+    const state = getStateByCode(code)!;
+    const edition = stream === "wastewater-treatment" ? wastewaterEdition("treatment", code)
+      : stream === "wastewater-collection" ? wastewaterEdition("collection", code) : undefined;
+    const courses = usCatalogueCourses(state, stream, date);
+    if (edition) {
+      expect(courses).toHaveLength(0);
+      courses.push(getCourseByKey(wastewaterProductKey(edition.stream))!);
+    }
+    expect(courses.length, code + " " + stream).toBeGreaterThan(0);
+    for (const course of courses) {
+      const path = usCourseHref(course, "mock", state.code)!;
+      expect(new URL(path, "https://example.test").searchParams.get("state")).toBe(code);
+      expect(routes.has(path), path).toBe(false);
+      routes.add(path);
+      const record = (count: number, minutes: number, threshold: number, grade?: string) => {
+        const id = code + "/" + course.courseKey + (grade ? "/" + grade : "");
+        expect(settings.has(id), id).toBe(false);
+        settings.set(id, [count, minutes, threshold].join("/"));
+      };
+      if (edition) {
+        const general = banks[edition.key].metadata.exam;
+        record(general.questions, general.durationMinutes, general.passPercent);
+        for (const form of treatmentMockProfiles(edition.key))
+          record(form.questions, form.durationMinutes, form.passPercent, form.grade);
+      } else {
+        const options = municipalMock(course.courseKey)?.choices ?? [];
+        for (const choice of [undefined, ...options]) {
+          if (choice?.written || choice?.grade === "A" || choice?.grade === "B") throw new Error("Review new written form in " + course.courseKey);
+          const form = mockSpecification(course.courseKey, code, date, choice?.grade);
+          expect(form.count).toBe(form.scoredCount);
+          record(form.count, form.duration / 60, form.passThreshold * 100, choice?.grade);
+        }
+      }
+    }
+  }
+  expect(routes.size).toBe(41);
+  expect(settings.size).toBe(47);
+  // These are practice settings only. California's point and math thresholds
+  // are tested separately through signed submission in regionalWastewaterMocks.
+  expect(Object.fromEntries([...settings].filter(([, form]) => form !== "100/180/70"))).toEqual({
+    "CA/ca-wastewater-treatment-i": "80/150/70", "CA/ca-wastewater-treatment-i/I": "80/150/70",
+    "CA/ca-wastewater-treatment/II": "90/150/70", "CA/ca-wastewater-treatment/III": "61/210/70",
+    "CA/ca-wastewater-treatment-iv": "64/240/70", "CA/ca-wastewater-treatment-iv/IV": "64/240/70",
+    "CA/ca-wastewater-treatment-v": "70/240/70", "CA/ca-wastewater-treatment-v/V": "70/240/70",
+    "FL/fl-wastewater-treatment-d": "50/120/70", "MD/us-ww-treatment/5A": "125/180/69.5",
+    "OK/ok-wastewater-collection": "50/180/70", "TX/tx-wastewater-a": "100/360/70",
   });
 });

@@ -1,10 +1,10 @@
-/** Grades II and III have a separate weighted form with its own math check. */
+/** Only show this on an unweighted practice session, never on a grade form. */
 export function californiaPracticeScoring(courseKey: string) {
   switch (courseKey) {
     case "ca-wastewater-treatment-i":
     case "ca-wastewater-treatment-iv":
     case "ca-wastewater-treatment-v":
-      return "This practice score uses the overall percentage. California also requires at least half the math points on the state exam.";
+      return "General practice uses your overall percentage. California also requires at least half the math points.";
   }
 }
 
@@ -19,9 +19,9 @@ export const independentWastewaterScope: Readonly<Record<string, string>> = {
   "ca-wastewater-collection-csm2": "Voluntary CWEA Collection System Maintenance Grade 2, the journey level. Check whether your employer requires it.",
   "ca-wastewater-collection-csm3": "Voluntary CWEA Collection System Maintenance Grade 3, the lead level. Check whether your employer requires it.",
   "ca-wastewater-collection-csm4": "Voluntary CWEA Collection System Maintenance Grade 4, the manager level. The mock exam has 85 questions.",
-  "ca-wastewater-treatment-i": "For the state's Grade I exam. The state also uses true or false questions. Our mock exam is all multiple choice.",
-  "ca-wastewater-treatment-iv": "For the state's Grade IV exam. The mock exam has 64 questions in four hours, like the state's.",
-  "ca-wastewater-treatment-v": "For the state's Grade V exam. The mock exam has 70 questions in four hours, like the state's.",
+  "ca-wastewater-treatment-i": "Choose Grade I for 45 true or false questions, 25 multiple-choice questions and 10 math problems.",
+  "ca-wastewater-treatment-iv": "Grade IV has 64 questions in four hours. Choose the graded mock for a separate check on 15 math problems.",
+  "ca-wastewater-treatment-v": "Grade V has 70 questions in four hours. Choose the graded mock for a separate check on 16 math problems.",
   "co-wastewater-treatment": "Practice for Classes D through A. Industrial and Small Wastewater System exams have separate requirements.",
   "co-wastewater-collection": "Collection Classes 1 through 4. Check the separate criteria if you operate a small wastewater system.",
   "de-wastewater-treatment": "Levels I and II wastewater practice. Our mock uses multiple choice. DNREC also lists true or false questions on the state exam.",

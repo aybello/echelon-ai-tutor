@@ -4,6 +4,8 @@ import { canSnapshotMockSteps, selectMappedMockQuestions } from "./mockExamSessi
 import { isStateMockReserve, type ReserveRow } from "./stateMockReserve";
 import { californiaMockSupplement } from "./californiaMockSupplement";
 import { californiaVersions } from "./californiaQuestionVersions";
+import { dedicatedCaliforniaPools } from "./californiaDedicatedPools";
+import { californiaRule } from "../shared/municipalMock";
 
 export { californiaMockSupplement, isCurrentCaliforniaSupplement } from "./californiaMockSupplement";
 
@@ -102,14 +104,14 @@ const math: Record<"II" | "III", Section> = {
   },
 };
 
-function reviewed<T extends Candidate>(courseKey: string, pool: readonly T[]) {
+function reviewed<T extends Candidate>(courseKey: string, pool: readonly T[], versions: Readonly<Record<number, string>>) {
   const seen = new Set<number>();
   return pool.filter(row => {
     if (!Number.isSafeInteger(row.id) || row.id < 1 || seen.has(row.id) || isStateMockReserve(courseKey, row.id)) {
       throw new Error("Duplicate, invalid or reserved question number");
     }
     seen.add(row.id);
-    const expected = californiaVersions[row.id];
+    const expected = versions[row.id];
     if (!expected || !canSnapshotMockSteps(row.steps)) return false;
     const digest = createHash("sha256").update(JSON.stringify([
       row.id, row.module, row.question, row.options, row.correctIndex, row.isCalc === true,
@@ -136,11 +138,27 @@ function draw<T extends Candidate>(rows: T[], section: Section, size: number, ra
 export function selectCaliforniaGradeQuestions<T extends Candidate>(
   courseKey: string, grade: string, pool: readonly T[], random = Math.random,
 ): (T | ReserveRow)[] {
-  if (courseKey !== "ca-wastewater-treatment" || (grade !== "II" && grade !== "III")) {
+  const rule = californiaRule(courseKey, grade);
+  if (!rule) {
     throw new TRPCError({ code: "BAD_REQUEST", message: "Unsupported grade for this course." });
   }
   try {
-    const rows = reviewed(courseKey, pool);
+    if (grade === "I" || grade === "IV" || grade === "V") {
+      const form = dedicatedCaliforniaPools[grade];
+      const rows = reviewed(courseKey, pool, form.versions);
+      const ordinary = rows.filter(row => !row.isCalc);
+      const selected = [
+        ...(form.statements ? draw(californiaMockSupplement(), form.statements, rule.statements, random) : []),
+        ...draw(ordinary, form.choice, 25, random),
+        ...(form.cases ? draw(ordinary, form.cases, rule.count - rule.mathCount - 25, random) : []),
+        ...draw(rows.filter(row => row.isCalc), form.math, rule.mathCount, random),
+      ];
+      if (new Set(selected.map(row => row.id)).size !== rule.count)
+        throw new Error("Incomplete California practice form");
+      return selected;
+    }
+    if (grade !== "II" && grade !== "III") throw new Error("Unsupported California grade");
+    const rows = reviewed(courseKey, pool, californiaVersions);
     const extra = californiaMockSupplement();
     const advanced = grade === "III";
     return [
