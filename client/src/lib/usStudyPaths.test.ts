@@ -4,6 +4,10 @@ import { municipalSelection } from "@shared/municipalMock";
 import { regionalMockState, usMockFormat } from "@shared/usMockFormat";
 import { matchedUSCourses, US_STATE_CONFIGS } from "@shared/usExamRouting";
 import { loadStudyPaths, pathHref, pathMock, pathPractice, practiceMockHref, readPath, returnToPath, studyBank } from "./usStudyPaths";
+import distribution from "./usStudyPaths/distributionCentral";
+import collection from "./usStudyPaths/collectionCentral";
+import treatment from "./usStudyPaths/waterCentral";
+import wastewater from "./usStudyPaths/wastewaterCentral";
 import indiana from "./usStudyPaths/in";
 import michigan from "./usStudyPaths/mi";
 import wisconsin from "./usStudyPaths/wi";
@@ -14,11 +18,12 @@ import carolina from "./usStudyPaths/nc";
 const url = (href: string) => new URL(href, "https://example.test");
 
 it("round trips every lesson against its own original bank, module and state", async () => {
-  const courses = { ...ohio, ...illinois, ...carolina, ...indiana, ...michigan, ...wisconsin };
+  const courses = { ...ohio, ...illinois, ...carolina, ...indiana, ...michigan, ...wisconsin,
+    ...distribution, ...collection, ...treatment, ...wastewater };
   const examples = new Set<string>();
   const plans = new Set<string>();
   const mockLinks = new Set<string>();
-  expect(Object.keys(courses)).toHaveLength(21);
+  expect(Object.keys(courses)).toHaveLength(33);
   for (const [key, data] of Object.entries(courses)) {
     const bank = studyBank(key)!;
     const paths = await loadStudyPaths(key);
@@ -69,8 +74,8 @@ it("round trips every lesson against its own original bank, module and state", a
       expect(usMockFormat(key, bank.stateCode, undefined, grade)?.count).toBe(mock.count);
     }
   }
-  expect(plans.size).toBe(78);
-  expect(examples.size).toBe(257);
+  expect(plans.size).toBe(133);
+  expect(examples.size).toBe(422);
   expect(mockLinks.size).toBe(32);
 });
 

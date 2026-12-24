@@ -122,6 +122,22 @@ it("keeps the same chapter bookmark after entering paid practice and reopening t
   expect(await mock.getAttribute("href")).toBe("/us/mock/oh-water-treatment?country=US&state=OH&grade=OH-A");
 }), 15000);
 
+it.each([
+  ["co-water-distribution", "class-s", "3,300"],
+  ["ia-water-distribution", "grade-a", "250"],
+  ["mo-water-distribution", "system-1", "Class II"],
+] as const)("keeps %s guidance beside chapter practice without claiming exam equivalence", async (key,id,fact) => fixture(async page => {
+  await page.goto(base + pathHref(key,id));
+  await page.locator("summary").click();
+  expect(await page.locator("details p").innerText()).toContain(fact);
+  await noOverflow(page);
+  await page.goto(base + pathHref(key,id,3));
+  await page.getByRole("link", {name:"All plans"}).waitFor();
+  expect(await page.locator('a[href*="/us/mock/"]').count()).toBe(0);
+  expect(await page.evaluate(()=> "bankRead" in window)).toBe(false);
+  await noOverflow(page);
+}), 15000);
+
 it("rejects mismatched selections and keeps unsupported exams out of the lesson", async () => fixture(async page => {
   await page.goto(base + pathHref("il-water-supply","class-a",4) + "&state=OH");
   await page.getByText(/doesn’t match this course/).waitFor();

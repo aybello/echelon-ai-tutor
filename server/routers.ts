@@ -23,6 +23,7 @@ import { selectWs3Questions } from "./ws3Pool";
 import { extendedStates } from "../shared/extendedMock";
 import { michiganWrittenRouter } from "./routers/michiganWrittenRouter";
 import { pennsylvaniaSessionRouter } from "./routers/pennsylvaniaSessionRouter";
+import { reviewedExamRow } from "./examFormatClarifications";
 import { selectStateGradeQuestions } from "./stateGradePool";
 import { supplementalReviewStatus } from "./stateGradeAvailability";
 import { selectMunicipalGradeQuestions } from "./municipalGradePool";
@@ -1341,7 +1342,7 @@ export const appRouter = router({
               isCalc: issued.isCalc,
             };
           } else {
-          const [row] = isElectrician309A
+          const [stored] = isElectrician309A
             ? await db
               .select({
                 questionNum: certificationQuestions.bankItemNumber,
@@ -1387,9 +1388,10 @@ export const appRouter = router({
                 learnerVisibleQuestionFilter(),
               ))
               .limit(1);
-          if (!row) {
+          if (!stored) {
             throw new TRPCError({ code: "BAD_REQUEST", message: "The selected course question could not be verified." });
           }
+          const row = reviewedExamRow(course.questionBankKey, input.questionNum, stored);
           try {
             questionContext = {
               questionNum: row.questionNum,

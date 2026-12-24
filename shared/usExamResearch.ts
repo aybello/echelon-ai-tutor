@@ -1,5 +1,5 @@
 import type { USStateResearch } from "./usExamRouting";
-/** Program evidence from October 11, 2026 with targeted updates through December 20, 2026. Unresolved claims do not enable state-matched links. Georgia has verified standardized subsets with unresolved specialist exams, recorded as mixed. */
+/** Program evidence from October 11, 2026 with targeted updates through December 24, 2026. Unresolved claims do not enable state-matched links. Georgia has verified standardized subsets with unresolved specialist exams, recorded as mixed. */
 export const US_EXAM_RESEARCH: USStateResearch[] = [
   {
     "code": "AL",
@@ -697,10 +697,10 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
     ],
     "limits": [
       "Target date is October 3, 2026. Undated live official pages were retrieved October 4, 2026; no historical snapshot independently establishes the exact prior-day wording.",
-      "Eight source pages were opened, respecting the exploration cap. All evidence above comes from opened official CDPHE pages, not search snippets, membership listings or PSI delivery arrangements.",
+      "The October review used CDPHE pages. The December 24 review applies Regulation 100.10.5(c)–(e) for Class T and S scope, including the population boundary.",
       "Standardized exam scope is verified, but explicit grade-to-WPI-class crosswalks were not acquired. Empty verifiedSharedLevels arrays mean correspondence is unverified, not that standardized exams are unsupported.",
       "The state calls its special exams custom; the acquired wording does not separately establish whether their author is WPI or another party. Mixed classifications preserve the verified standardized/custom distinction without claiming customized exams are standardized.",
-      "Mandatory versus voluntary certification obligations by facility type were not independently examined in Regulation 100; no obligation or exam-coverage guarantees are asserted."
+      "Confirm the classification assigned by the Division. No obligation or exam-coverage guarantees are asserted."
     ],
     "name": "Colorado",
     "streams": [
@@ -708,8 +708,8 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityName": "Colorado Water and Wastewater Facility Operators Certification Board (WWFOCB); administered through Colorado Certified Water Professionals (CCWP)",
         "authorityUrl": "https://cdphe.colorado.gov/wwfocb",
         "examSystem": "mixed",
-        "localLevels": "Water Treatment Class D (entry), Class C, Class B, Class A (most advanced); Small Water System Class S (hybrid treatment/distribution). Official study page also identifies a custom Class T water exam, but its precise certification privileges were not established.",
-        "note": "The state expressly identifies WPI standardized sequential exams for ordinary certificate classes, with custom Classes S and T exceptions. Class S can cover Class D treatment for systems serving fewer than 3,300 persons. No explicit Colorado D/C/B/A-to-WPI I/II/III/IV crosswalk was found in the acquired sources; shared levels therefore remain unverified. The custom exceptions are not standardized WPI exams; their writer is not expressly identified.",
+        "localLevels": "Water Treatment Class D (entry), Class C, Class B, Class A (most advanced); Small Water System Class S (hybrid treatment/distribution). Class T is limited to qualifying transient noncommunity systems under section 100.10.5(c).",
+        "note": "The state expressly identifies WPI standardized sequential exams for ordinary certificate classes, with custom Classes S and T exceptions. Regulation 100.10.5(d) includes systems serving exactly 3,300 people with Class D water treatment, Class 1 distribution or both. No explicit Colorado D/C/B/A-to-WPI I/II/III/IV crosswalk was found in the acquired sources; shared levels therefore remain unverified. The custom exceptions are not standardized WPI exams; their writer is not expressly identified.",
         "sources": [
           {
             "evidence": "Colorado uses 'standardized, sequential examinations developed by Water Professionals International (WPI) for all classes of certificates, except Classes “S” and “T” which are custom exams.' It separately identifies custom Colorado Small Water System and Class T exams.",
@@ -717,9 +717,9 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://cdphe.colorado.gov/ccwp-need-to-know-criteria-and-study-resources"
           },
           {
-            "evidence": "Lists Water Treatment Classes D, C, B, A. Describes Small Water System Class S as a hybrid certificate permitting responsible charge of Class D treatment and/or Class 1 distribution below 3,300 persons.",
-            "title": "CCWP - Which certificate is right for you?",
-            "url": "https://cdphe.colorado.gov/ccwp-which-certificate-is-right-for-you"
+            "evidence": "Lists Water Treatment Classes D, C, B, A. Describes Small Water System Class S as a hybrid certificate permitting responsible charge of Class D treatment and/or Class 1 distribution serving no more than 3,300 people.",
+            "title": "Colorado Regulation 100, sections 100.4–100.9 and 100.10.5",
+            "url": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=11407&fileName=5%20CCR%201003-2"
           },
           {
             "evidence": "WWFOCB maintains certification for operators of water treatment plants, municipal and industrial wastewater treatment plants, water distribution systems and wastewater collection systems.",
@@ -735,7 +735,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://cdphe.colorado.gov/wwfocb",
         "examSystem": "mixed",
         "localLevels": "Distribution Class 1 (entry), Class 2, Class 3, Class 4 (most advanced); Small Water System Class S (hybrid treatment/distribution).",
-        "note": "Distribution Classes 1–4 fall within the state's explicit all-classes WPI standardized scope; the Class S alternative is custom. The acquired pages do not explicitly pair each Colorado numbered class with a WPI exam class, so shared-level correspondence is conservatively unverified. Class T distribution privileges were not established.",
+        "note": "Distribution Classes 1–4 fall within the state's explicit all-classes WPI standardized scope; the Class S alternative is custom. The acquired pages do not explicitly pair each Colorado numbered class with a WPI exam class, so shared-level correspondence is conservatively unverified. Under section 100.10.5(c), Class T may cover Class 1 distribution for a transient noncommunity system serving fewer than 100 people per day, using groundwater outside direct surface water influence, with only non-gaseous chlorine disinfection. Confirm every condition, including treatment classification.",
         "sources": [
           {
             "evidence": "States that all certificate classes use WPI standardized sequential examinations except custom Classes S and T. For the custom Small Water System exam, recommends both WPI Standardized Water Treatment Class I and Water Distribution Class I criteria.",
@@ -743,9 +743,9 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://cdphe.colorado.gov/ccwp-need-to-know-criteria-and-study-resources"
           },
           {
-            "evidence": "Lists Distribution Classes 1, 2, 3, 4; Class S can cover a Class 1 distribution system serving fewer than 3,300 persons.",
-            "title": "CCWP - Which certificate is right for you?",
-            "url": "https://cdphe.colorado.gov/ccwp-which-certificate-is-right-for-you"
+            "evidence": "Lists Distribution Classes 1, 2, 3, 4; Class S can cover a Class 1 distribution system serving no more than 3,300 people.",
+            "title": "Colorado Regulation 100, sections 100.4–100.9 and 100.10.5",
+            "url": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=11407&fileName=5%20CCR%201003-2"
           },
           {
             "evidence": "Explicitly includes water distribution systems in WWFOCB's operator certification program.",
@@ -769,9 +769,9 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://cdphe.colorado.gov/ccwp-need-to-know-criteria-and-study-resources"
           },
           {
-            "evidence": "Lists wastewater treatment D/C/B/A and separate industrial wastewater treatment D/C/B/A certificates. Small Wastewater System hybrid certification can cover Class D wastewater treatment and/or Class 1 collection below 3,300 persons.",
-            "title": "CCWP - Which certificate is right for you?",
-            "url": "https://cdphe.colorado.gov/ccwp-which-certificate-is-right-for-you"
+            "evidence": "Lists wastewater treatment D/C/B/A and separate industrial wastewater treatment D/C/B/A certificates. Small Wastewater System hybrid certification requires Class D wastewater treatment and Class 1 collection serving no more than 3,300 people.",
+            "title": "Colorado Regulation 100, sections 100.4–100.9 and 100.10.5",
+            "url": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=11407&fileName=5%20CCR%201003-2"
           },
           {
             "evidence": "Explicitly includes municipal and industrial wastewater treatment plants in WWFOCB's certification program.",
@@ -795,9 +795,9 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://cdphe.colorado.gov/ccwp-need-to-know-criteria-and-study-resources"
           },
           {
-            "evidence": "Lists Collection Classes 1, 2, 3, 4 and describes the Small Wastewater System hybrid's Class 1 collection privileges for systems serving fewer than 3,300 persons.",
-            "title": "CCWP - Which certificate is right for you?",
-            "url": "https://cdphe.colorado.gov/ccwp-which-certificate-is-right-for-you"
+            "evidence": "Lists Collection Classes 1, 2, 3, 4 and describes the Small Wastewater System hybrid’s Class 1 collection privileges only with Class D wastewater treatment for systems serving no more than 3,300 people.",
+            "title": "Colorado Regulation 100, sections 100.4–100.9 and 100.10.5",
+            "url": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=11407&fileName=5%20CCR%201003-2"
           },
           {
             "evidence": "Explicitly includes wastewater collection systems in WWFOCB's certification program.",

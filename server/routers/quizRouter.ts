@@ -31,6 +31,7 @@ import { usPracticeSolution } from "../usPracticeSolution";
 import { learnerVisibleQuestionFilter } from "../questionGovernance";
 import { reconcileLearnerBankModules } from "../../shared/learnerBankModules";
 import { ontarioWastewaterMockProfile } from "../../shared/ontarioWastewaterMock";
+import { reviewedCentralChapters } from "../centralCourseReview";
 import { reviewedExamRow } from "../examFormatClarifications";
 import { QC_PRACTICE_MOCK } from "../../shared/quebecBanks";
 
@@ -530,7 +531,7 @@ export const quizRouter = router({
         .limit(1);
       if (rows.length === 0) return null;
       try {
-        return JSON.parse(rows[0].overviewsJson);
+        return reviewedCentralChapters(input.bankKey, JSON.parse(rows[0].overviewsJson));
       } catch (err) {
         console.error(`[getModuleOverviews] malformed overviewsJson for ${input.bankKey}:`, err);
         throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Module overviews data is corrupted" });
