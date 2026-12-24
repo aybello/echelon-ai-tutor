@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import edits from "../content/central-review-2026-12/edits.json";
+import additional from "../content/ms-vt-nd-review-2026-12/edits.json";
+import central from "../content/central-review-2026-12/edits.json";
 import { reviewedCentralChapters } from "./centralCourseReview";
 import { reviewedExamRow } from "./examFormatClarifications";
 
@@ -12,15 +13,20 @@ const source = (key: string): Row[] =>
   JSON.parse(readFileSync("content/us-banks/" + key + "/questions/bank-250.json", "utf8"));
 const book = (key: string) =>
   JSON.parse(readFileSync("content/us-banks/" + key + "/overviews.json", "utf8")) as Record<string, { title: string; intro: string }>;
+const edits = { ...central, ...additional };
 const banks = Object.keys(edits) as (keyof typeof edits)[];
 const stored = (row: Row) => ({ ...row, options: JSON.stringify(row.options) });
 
-it("accounts for all four reviewed subjects in each state", () => {
-  expect(banks).toEqual(["co","ia","mo"].flatMap(s => ["wastewater-collection","wastewater-treatment","water-distribution","water-treatment"].map(subject => s + "-" + subject)));
-  expect(banks.reduce((n,k) => n + edits[k].questions.length, 0)).toBe(497);
-  expect(banks.reduce((n,k) => n + edits[k].chapters.length, 0)).toBe(99);
-  expect(banks.reduce((n,k) => n + Object.keys(book(k)).length, 0)).toBe(141);
-  expect(banks.reduce((n,k) => n + source(k).filter(q => q.isCalc === "yes").length, 0)).toBe(726);
+it.each([
+  { states: ["co","ia","mo"], revised: 497, notes: 99, chapters: 141, calculations: 726 },
+  { states: ["ms","nd","vt"], revised: 521, notes: 92, chapters: 142, calculations: 725 },
+])("accounts for all four subjects in $states", ({ states, revised, notes, chapters, calculations }) => {
+  const group = banks.filter(key => states.includes(key.slice(0, 2)));
+  expect(group).toEqual(states.flatMap(s => ["wastewater-collection","wastewater-treatment","water-distribution","water-treatment"].map(subject => s + "-" + subject)));
+  expect(group.reduce((n,k) => n + edits[k].questions.length, 0)).toBe(revised);
+  expect(group.reduce((n,k) => n + edits[k].chapters.length, 0)).toBe(notes);
+  expect(group.reduce((n,k) => n + Object.keys(book(k)).length, 0)).toBe(chapters);
+  expect(group.reduce((n,k) => n + source(k).filter(q => q.isCalc === "yes").length, 0)).toBe(calculations);
 });
 
 describe.each(banks)("%s", key => {
@@ -38,9 +44,9 @@ describe.each(banks)("%s", key => {
       expect(original.options[q.correctIndex]).toBe(original.correctAnswer);
       expect(shown.correctIndex).toBe(q.correctIndex);
       expect(new Set(options.map(x => x.trim().toLowerCase())).size).toBe(4);
-      expect(shown.explanation).not.toMatch(/×\s*×/);
+      expect(shown.explanation).not.toMatch(/×\s*×|\.\. Substitute/);
       if (q.isCalc === "yes") {
-        expect(shown.steps).not.toMatch(/×\s*×/);
+        expect(shown.steps).not.toMatch(/×\s*×|\.\. Substitute/);
         expect(JSON.parse(shown.steps!).length).toBeGreaterThan(0);
       }
       prompts.add(shown.question);
@@ -83,7 +89,7 @@ describe.each(banks)("%s", key => {
 });
 
 it("keeps the alarm, vertical-rise and revised concentration examples consistent", () => {
-  for (const state of ["co","ia","mo"]) {
+  for (const state of ["co","ia","mo","ms","vt"]) {
     const key = state + "-water-distribution";
     const rows = source(key).map(q => reviewedExamRow(key, q.questionNum, stored(q)));
     const alarm = rows.find(q => q.question.includes("hydrogen sulfide monitor alarms"))!;
@@ -94,4 +100,18 @@ it("keeps the alarm, vertical-rise and revised concentration examples consistent
     expect(ladder.explanation).toContain("longer");
     expect(rows.find(q => q.questionNum === 226)?.question).toContain("Ignoring demand");
   }
+});
+
+it("keeps state-specific limits visible in the correct distribution courses", () => {
+  const read = (state: string, n: number) => {
+    const key = state + "-water-distribution";
+    return reviewedExamRow(key, n, stored(source(key)[n - 1]));
+  };
+  expect(read("ms", 3).explanation).toContain("add no treatment");
+  expect(read("vt", 6).explanation).toContain("at least 500");
+  expect(read("nd", 9).explanation).toContain("from submission");
+  expect(read("nd", 33).explanation).toContain("one entry point");
+  const item = read("nd", 175);
+  expect(JSON.parse(item.options)[item.correctIndex]).toContain("immediate exit");
+  expect(read("nd", 178).question).toContain("no combined residual");
 });

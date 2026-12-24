@@ -2798,27 +2798,27 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
       "Requested cutoff: October 3, 2026. Live official sources were retrieved October 4, 2026; no archived October 3 snapshot was acquired. MDEQ's notice says the transition occurred in 2026 but gives no exact commencement date.",
       "Eight source opens total. Findings use opened official state documents/pages and the state-linked exam developer, not search snippets, membership listings, reciprocity, or delivery-provider identity.",
       "The MDEQ resources page labels September 2026 regulatory changes as proposed. They were not treated as enacted; the published 2017 regulation supplies local grades and voluntary/mandatory distinctions.",
-      "The current MSDH page still links a March 2021 examination handbook and May 2019 operations manual. These do not establish current standardized versus customized ABC/WPI exam provenance. All shared-level arrays are intentionally empty where an explicit Mississippi-to-WPI class correspondence was not verified.",
+      "The MSDH drinking-water regulations and qualification chart do not establish a standardized WPI class correspondence. The MDEQ wastewater evidence is separate.",
       "October 11, 2026 update: This state has a local, customized or state-defined drinking-water exam route that is not a verified match for Echelon's standardized WPI Class I course. Shared routing remains off."
     ],
     "name": "Mississippi",
     "streams": [
       {
         "authorityName": "Mississippi State Department of Health (MSDH), Bureau of Public Water Supply",
-        "authorityUrl": "https://msdh.ms.gov/msdhsite/index.cfm/30,23247,76,138,html",
+        "authorityUrl": "https://msdh.ms.gov/safe-food-water-and-housing/water-supply/water-supply-operator-training-and-certification",
         "examSystem": "state-specific",
         "localLevels": "Class D is the local entry treatment credential for chlorination, fluoridation or direct chemical-feed systems.",
         "note": "Mississippi rules state that the Bureau prepares written examinations. Class D treatment is locally defined and requires a Bureau exam; no WPI Class I equivalence is established, so shared routing is off.",
         "sources": [
           {
-            "url": "https://msdh.ms.gov/page/resources/3275.pdf",
+            "url": "https://msdh.ms.gov/resources/media/3275.pdf",
             "title": "Mississippi - Waterworks operator certification regulations",
             "evidence": "States that the Bureau prepares written examinations and defines local Class D and Class E credentials."
           },
           {
-            "url": "https://msdh.ms.gov/page/resources/20537.pdf",
-            "title": "Mississippi - Drinking water certification handbook",
-            "evidence": "Describes Bureau-controlled drinking-water certification examinations and candidate requirements."
+            "url": "https://msdh.ms.gov/resources/media/20537.pdf",
+            "title": "Mississippi - Classification of public water systems and operator qualifications",
+            "evidence": "Lists system classes, education, supervised experience and the written examination requirement."
           }
         ],
         "stream": "water-treatment",
@@ -2826,20 +2826,20 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
       },
       {
         "authorityName": "Mississippi State Department of Health (MSDH), Bureau of Public Water Supply",
-        "authorityUrl": "https://msdh.ms.gov/msdhsite/index.cfm/30,23247,76,138,html",
+        "authorityUrl": "https://msdh.ms.gov/safe-food-water-and-housing/water-supply/water-supply-operator-training-and-certification",
         "examSystem": "state-specific",
-        "localLevels": "Class E is the local distribution-only and purchased-water system credential.",
+        "localLevels": "Class E covers operators responsible only for distribution operation and maintenance, and systems that only purchase water and add no treatment.",
         "note": "Mississippi rules state that the Bureau prepares written examinations. Class E covers distribution-only operators, but no WPI Class I equivalence is established, so shared routing is off.",
         "sources": [
           {
-            "url": "https://msdh.ms.gov/page/resources/3275.pdf",
+            "url": "https://msdh.ms.gov/resources/media/3275.pdf",
             "title": "Mississippi - Waterworks operator certification regulations",
             "evidence": "States that the Bureau prepares written examinations and defines local Class D and Class E credentials."
           },
           {
-            "url": "https://msdh.ms.gov/page/resources/20537.pdf",
-            "title": "Mississippi - Drinking water certification handbook",
-            "evidence": "Describes Bureau-controlled drinking-water certification examinations and candidate requirements."
+            "url": "https://msdh.ms.gov/resources/media/20537.pdf",
+            "title": "Mississippi - Classification of public water systems and operator qualifications",
+            "evidence": "Lists system classes, education, supervised experience and the written examination requirement."
           }
         ],
         "stream": "water-distribution",
@@ -4053,13 +4053,13 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityName": "North Dakota Department of Environmental Quality, Division of Municipal Facilities  -  Operator Certification and Training",
         "authorityUrl": "https://deq.nd.gov/MF/OperatorCertification/",
         "examSystem": "state-specific",
-        "localLevels": "North Dakota Grade I water-treatment facility is a local state certification grade.",
-        "note": "North Dakota rules require the Department to develop and administer the relevant treatment exam. The 2026 program report says ABC testing exploration is ongoing, so shared WPI routing is intentionally off.",
+        "localLevels": "North Dakota water-treatment facility classes and corresponding operator grades are IA, I, II, III and IV.",
+        "note": "North Dakota requires separate examinations by facility classification and permits grading by a designated third party. A standardized WPI class match has not been verified.",
         "sources": [
           {
-            "url": "https://ndlegis.gov/prod/acdata/pdf.bak/pdf/33.1-19-01.pdf",
+            "url": "https://ndlegis.gov/prod/acdata/pdf/33.1-19-01.pdf",
             "title": "North Dakota operator certification rules",
-            "evidence": "Requires Department-developed and administered examinations for local facility grades."
+            "evidence": "NDAC 33.1-19-01-05 requires separate exams by classification and allows written, oral or electronic examinations."
           },
           {
             "url": "https://deq.nd.gov/Publications/mf/North%20Dakota%20Operator%20Certification%20Program%202026.pdf",
@@ -4074,13 +4074,13 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityName": "North Dakota Department of Environmental Quality, Division of Municipal Facilities  -  Operator Certification and Training",
         "authorityUrl": "https://deq.nd.gov/MF/OperatorCertification/",
         "examSystem": "state-specific",
-        "localLevels": "North Dakota Grade I water distribution and storage system is a local state certification grade.",
-        "note": "North Dakota rules require the Department to develop and administer the relevant distribution exam. The 2026 program report says ABC testing exploration is ongoing, so shared WPI routing is intentionally off.",
+        "localLevels": "North Dakota water distribution and storage system classes and corresponding operator grades are IA, I, II, III and IV.",
+        "note": "North Dakota requires separate examinations by system classification and permits grading by a designated third party. A standardized WPI class match has not been verified.",
         "sources": [
           {
-            "url": "https://ndlegis.gov/prod/acdata/pdf.bak/pdf/33.1-19-01.pdf",
+            "url": "https://ndlegis.gov/prod/acdata/pdf/33.1-19-01.pdf",
             "title": "North Dakota operator certification rules",
-            "evidence": "Requires Department-developed and administered examinations for local system grades."
+            "evidence": "NDAC 33.1-19-01-05 requires separate exams by classification and allows written, oral or electronic examinations."
           },
           {
             "url": "https://deq.nd.gov/Publications/mf/North%20Dakota%20Operator%20Certification%20Program%202026.pdf",
@@ -5419,7 +5419,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
   {
     "code": "VT",
     "dedicatedCourseNeeds": [
-      "Vermont drinking-water local-class and regulatory overlay: groundwater Class 2 versus advanced-treatment Class 3, surface-water/GWUDI Class 4A/B/C, and the Vermont Water Supply Rule. Obtain actual Class 2/3/4 exam outlines before declaring these unique or shared WPI exams; 1A/1B are not examination-preparation routes.",
+      "Vermont drinking-water local-class and regulatory overlay: groundwater Class 2 versus advanced-treatment Class 3, surface water and GWUDI without a filtration waiver in Class 4A/B/C, and the Class 3 provision for GWUDI with a filtration waiver, and the Vermont Water Supply Rule. Obtain actual Class 2/3/4 exam outlines before declaring these unique or shared WPI exams; 1A/1B are not examination-preparation routes.",
       "Separate Class D routing and local requirements, including the July 1, 2029 implementation deadline and restricted legacy training alternative. Obtain the D examination outline rather than assigning an unsupported WPI distribution level.",
       "Separate outline verification for Domestic V and Industrial Paper/Dairy/Metal I, II and IV. Their distinct local license types/grades are explicit, but their unique-exam syllabi are not verified. Include applicable OPR licensing rules and DEC facility/scope requirements in a Vermont regulatory overlay.",
       "Use NEWEA’s June 2026 grade-specific criteria and formula sheet for voluntary regional collection Grades I–IV. Confirm the Grade III percentages with NEWEA before setting question counts because the published weights total 99%."
@@ -5459,7 +5459,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://dec.vermont.gov/water/drinking-water/public-water-system-operator-certification",
         "examSystem": "wpi-customized",
         "localLevels": "Vermont Distribution Class D is the local distribution credential; there is no local distribution Class I exam.",
-        "note": "Vermont uses customized WPI examinations for Distribution Class D because WPI standardized exams do not match Vermont requirements. The shared standardized Class I distribution course is not a Vermont Class D match.",
+        "note": "Vermont lists a separate Distribution Class D route and uses customized WPI examinations where standard exams do not fit. A match to standardized WPI Class I has not been established.",
         "sources": [
           {
             "url": "https://dec.vermont.gov/sites/dec/files/dwgwp/capacitydev/pdf/VT%202025%20Annual%20Capacity%20Report.pdf",
