@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { TRPCError } from "@trpc/server";
-import { canSnapshotMockSteps, selectMappedMockQuestions } from "./mockExamSession";
+import { canSnapshotMockSteps, selectMappedMockQuestions, selectMockQuestions } from "./mockExamSession";
 import { isStateMockReserve, type ReserveRow } from "./stateMockReserve";
 import { californiaMockSupplement } from "./californiaMockSupplement";
 import { californiaVersions } from "./californiaQuestionVersions";
@@ -133,6 +133,23 @@ function draw<T extends Candidate>(rows: T[], section: Section, size: number, ra
   return selectMappedMockQuestions(rows, targets, size, row => topics.get(row.id) ?? null, random);
 }
 
+// Two distinct approved IDs can present the same problem with new numbers.
+// Rotate the representative before drawing each exam. Compare across topics
+// as well, since the same calculation can occur in two different chapters.
+function drawCalculations<T extends Candidate>(rows: T[], section: Section, count: number, random: () => number) {
+  const eligible = new Set(Object.values(section).flatMap(([, ids]) => ids));
+  const candidates = rows.filter(row => row.isCalc && eligible.has(row.id));
+  const seen = new Set<string>();
+  const distinct = selectMockQuestions(candidates, {}, candidates.length, random).filter(row => {
+    const template = row.question.normalize("NFKC").toLowerCase().replace(/\d+(?:[.,]\d+)*/g, "#").replace(/\s+/g, " ").trim();
+    if (seen.has(template)) return false;
+    seen.add(template);
+    return true;
+  });
+  // The usual quota check still rejects incomplete sections.
+  return draw(distinct, section, count, random);
+}
+
 /** Preserve the published section order. Grading uses the original slot, even
  * when a learner submits answers in a different order. */
 export function selectCaliforniaGradeQuestions<T extends Candidate>(
@@ -151,7 +168,7 @@ export function selectCaliforniaGradeQuestions<T extends Candidate>(
         ...(form.statements ? draw(californiaMockSupplement(), form.statements, rule.statements, random) : []),
         ...draw(ordinary, form.choice, 25, random),
         ...(form.cases ? draw(ordinary, form.cases, rule.count - rule.mathCount - 25, random) : []),
-        ...draw(rows.filter(row => row.isCalc), form.math, rule.mathCount, random),
+        ...drawCalculations(rows, form.math, rule.mathCount, random),
       ];
       if (new Set(selected.map(row => row.id)).size !== rule.count)
         throw new Error("Incomplete California practice form");

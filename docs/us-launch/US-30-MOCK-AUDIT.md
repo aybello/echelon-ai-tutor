@@ -47,6 +47,14 @@ The [Grade I](https://www.waterboards.ca.gov/water_issues/programs/operator_cert
 
 The three 500-item banks were reviewed. [The corrections](../../content/ca-mock-review-2026-12/edits.json) address 105 questions and clean up the wording of another 443 worked examples. They apply to exact source versions on fresh reads. They leave question IDs, correct option positions and existing signed attempts intact. The dedicated forms exclude the 105 flagged original questions. Grade I draws 45 statements from 55 applicable reviewed statements in the existing server reserve. Case questions for IV and V come from those grades’ own banks.
 
+### Repeated calculations
+
+Distinct question IDs can ask the same question with different numbers. A replay of 48 draws per grade with seed 407 found repeat calculation wording within 20 Grade IV exams and 19 Grade V exams. For example, Grade IV questions 420 and 494 use the same pump cost calculation. The dedicated forms now choose one representative of each numeric pattern before applying topic quotas. They can choose a different variant on the next attempt. General practice stays unchanged.
+
+The same replay after the change had no such repeats. A larger check of 1,000 graded draws per grade, 5,000 total, found none either. The [rotation tests](../../server/californiaGradePool.test.ts) check all five graded forms. This is a test for repeated wording with changed numbers. Different wordings of a similar concept can still appear together.
+
+### Review references
+
 Key references include [California confined-space entry](https://www.dir.ca.gov/title8/5157.html), [energy control](https://www.dir.ca.gov/title8/3314.html), [machine guarding](https://www.dir.ca.gov/title8/4002.html), [heat illness](https://www.cdc.gov/niosh/heat-stress/about/illnesses.html), [recycled water](https://www.law.cornell.edu/regulations/california/22-CCR-60341), [pretreatment](https://www.law.cornell.edu/cfr/text/40/403.3), [biosolids](https://www.law.cornell.edu/cfr/text/40/503.32) and [sample handling](https://www.law.cornell.edu/cfr/text/40/136.3).
 
 When integrating, verify the installed bank versions and reviewed release receipts. In particular, New York’s drinking water grade library is separate from its general mock and has its own release condition. Do not infer a release from course registration. Test the California picker and signed results for all five grades. Grade IV should fail with 90 overall points and seven correct math answers and pass with 90 overall and eight correct math answers. No outreach or production changes are part of this review.

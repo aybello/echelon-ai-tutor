@@ -7,6 +7,10 @@ import {
 import { californiaVersions } from "./californiaQuestionVersions";
 import { isStateMockReserve } from "./stateMockReserve";
 
+function calculationPatterns(rows: { question: string }[]) {
+  return new Set(rows.map(q => q.question.toLowerCase().replace(/[0-9.,]*[0-9]/g, "#").trim()));
+}
+
 const key = "ca-wastewater-treatment";
 const source: {
   questionNum: number; module: string; question: string; options: string[];
@@ -44,6 +48,7 @@ describe("California State Water Board wastewater treatment practice", () => {
         expect(new Set(cases.map(q => q.module)).size).toBe(essayCount);
         expect(cases.every(q => q.module.startsWith("Case · ") && !q.isCalc && q.options.length === 4)).toBe(true);
         expect(choices.every(q => q.id !== 6 && q.id !== 14)).toBe(true);
+        expect(calculationPatterns(calculations).size).toBe(10);
         expect(calculations.every(q => q.isCalc && q.options.length === 4)).toBe(true);
         expect(calculations.filter(q => !!californiaVersions[q.id])).toHaveLength(grade === "III" ? 7 : 10);
         if (grade === "II") {
@@ -160,6 +165,7 @@ describe("California dedicated grade banks", () => {
         expect(draw.slice(binary + 25, -math)).toHaveLength(cases);
         expect(draw.slice(binary + 25, -math).every(q => scenarios.has(q.id) && !q.isCalc)).toBe(true);
         expect(draw.slice(-math).every(q => q.isCalc && calculations.has(q.id))).toBe(true);
+        expect(calculationPatterns(draw.slice(-math)).size).toBe(math);
         draw.forEach(row => seen.add(row.id));
       }
       expect(seen.size).toBeGreaterThan(200);
