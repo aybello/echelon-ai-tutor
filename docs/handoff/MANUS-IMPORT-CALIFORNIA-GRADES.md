@@ -7,7 +7,7 @@ Adds 14 new California courses with 500 questions each. The import also adds eac
 
 | Stream | New courses | Price (US$) |
 |---|---|---|
-| Water treatment | T2, T3, T4, T5 | 129, 179, 229, 229 |
+| Water treatment | T2, T3, T4, T5 | 129, 179, 229, 129 |
 | Water distribution | D2, D3, D4, D5 | 129, 179, 229, 229 |
 | Wastewater treatment | Grades I, IV, V | 79, 229, 229 |
 | Collection (CWEA) | Grades 2, 3, 4 | 129, 179, 229 |

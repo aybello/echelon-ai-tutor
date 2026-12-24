@@ -20,6 +20,7 @@ const NEW_USD_PRICES = {
   "ca-wastewater-collection-csm1": 7900,
   "ca-water-distribution-d1": 7900,
   "ca-water-treatment-t1": 7900,
+  "ca-water-treatment-t5": 12900,
   "fl-water-treatment-c": 12900,
   "la-water-distribution": 7900,
   "nm-cs1-wastewater-collection": 7900,

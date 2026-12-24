@@ -89,7 +89,7 @@ export const US_STATE_USD_PRICE_CENTS: Record<StatePracticeCourseKey, number> = 
   "ca-water-treatment-t2": S,                      // Grade T2
   "ca-water-treatment-t3": A,                      // Grade T3
   "ca-water-treatment-t4": T,                      // Grade T4
-  "ca-water-treatment-t5": T,                      // Grade T5 (oral exam)
+  "ca-water-treatment-t5": S,                      // Grade T5: owner set the standard price, as the exam is oral
   "ca-water-distribution-d2": S,                   // Grade D2
   "ca-water-distribution-d3": A,                   // Grade D3
   "ca-water-distribution-d4": T,                   // Grade D4
