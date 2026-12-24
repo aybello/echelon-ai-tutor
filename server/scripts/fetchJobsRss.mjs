@@ -235,10 +235,27 @@ export async function ingestRss(upsertJob, options = {}) {
                 item["job-location"] ??
                 ""
               ).trim() || null;
-            const locationProvince = detectProvince(location);
-            const detectedProvince = locationProvince !== "other"
-              ? locationProvince
-              : detectProvince(`${title} ${description}`, { fullNamesOnly: true });
+            let detectedProvince = detectProvince(location);
+            if (detectedProvince === "other") {
+              // RSS summaries can end before the vacancy's actual work region.
+              const encoded = item["content:encoded"];
+              const supplemental = String(encoded?.__cdata ?? encoded ?? "")
+                // Do not let malformed optional numeric entities discard a job.
+                .replace(/&#(x[0-9a-f]+|[0-9]+);/gi, (entity, code) => {
+                  const point = code[0].toLowerCase() === "x"
+                    ? Number.parseInt(code.slice(1), 16) : Number(code);
+                  return point <= 0x10ffff ? entity : "\uFFFD";
+                });
+              // Strip actual tags before decoding literal comparisons. Excluding
+              // nested '<' bounds rescanning even for malformed source markup.
+              const prose = decodeHtmlEntities(supplemental.replace(/<[^<>]*>/g, " "))
+                .replace(/\s+/g, " ")
+                .trim();
+              detectedProvince = detectProvince(`${title} ${description}`, { fullNamesOnly: true });
+              if (detectedProvince === "other") {
+                detectedProvince = detectProvince(prose, { fullNamesOnly: true });
+              }
+            }
             const province =
               detectedProvince === "other" ? "ON" : detectedProvince;
             const postedAt = sourceDate(item.pubDate);
