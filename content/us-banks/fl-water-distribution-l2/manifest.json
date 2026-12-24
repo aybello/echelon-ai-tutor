@@ -14,7 +14,7 @@
   "file": "questions/bank-500.json",
   "count": 500,
   "calculations": 150,
-  "sha256": "9292bdb90d14972836ef4f14b0672b61addd945727f0ffdd8016c5bb04669aa4",
+  "sha256": "bb76c112a556cd3df1f70bfe74b5428fdc56e1457dea4cf8948c2ad41e3882de",
   "modules": {
     "Administrative Duties": 40,
     "Drinking Water Regulations": 45,
@@ -181,7 +181,7 @@
     ],
     "answerCues": {
       "conceptualCount": 350,
-      "longestRate": 0.28285714285714286,
+      "longestRate": 0.2857142857142857,
       "shortestRate": 0.22,
       "longTells": [],
       "shortTells": [],

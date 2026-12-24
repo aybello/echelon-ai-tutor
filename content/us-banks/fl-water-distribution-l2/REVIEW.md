@@ -1735,16 +1735,16 @@ Low insulation resistance points to moisture or failing winding insulation, so t
 
 ### 134: Leak detection, pipe selection and flow demand (medium)
 
-An operator responding to a chlorine gas leak should approach from which direction?
+During a chlorine release, the usual evacuation route passes through the affected area. The emergency plan identifies several alternate routes. Which route should the crew favor if it can be reached safely?
 
-- **A.** From directly below the cylinder
-- **B.** Downhill of the leak, where the gas is least likely to collect
-- **C.** Upwind of the leak with proper respiratory protection
-- **D.** Downwind to let the gas disperse
+- **A.** A route through a low drainage channel downwind of the release
+- **B.** A route close to the source where the crew can observe the equipment
+- **C.** A clear route away from the release toward an upwind assembly point
+- **D.** The shortest route to the normal muster point, regardless of wind
 
-**Answer: C. Upwind of the leak with proper respiratory protection**
+**Answer: C. A clear route away from the release toward an upwind assembly point**
 
-Chlorine is heavier than air; responders stay upwind and uphill with appropriate respiratory protection.
+Follow the site plan and emergency instructions. Move away from the release, avoid the plume and low areas, and use a safe upwind route when available. Do not move toward the source or cross the affected area to reach a preferred assembly point.
 
 ### 135: Leak detection, pipe selection and flow demand (medium)
 
@@ -4166,16 +4166,16 @@ Chemical spills are handled using the facility safety plan with ventilation, cor
 
 ### 321: Hazardous materials and electrical safety (medium)
 
-Why must self-contained breathing apparatus be available where chlorine gas is used?
+An operator has completed routine respirator fit testing. The operator asks whether access to self-contained breathing apparatus (SCBA) qualifies them to investigate a chlorine release. What determines who can respond?
 
-- **A.** So workers can breathe during a leak
-- **B.** So workers can skip the leak drill
-- **C.** So workers can taste the air for gas
-- **D.** So workers can feed chlorine faster
+- **A.** An assigned emergency role with the required training and protection
+- **B.** Access to breathing apparatus and permission from a coworker
+- **C.** A current fit test and familiarity with the chlorine feed system
+- **D.** A valid operator license and several years of operating experience
 
-**Answer: A. So workers can breathe during a leak**
+**Answer: A. An assigned emergency role with the required training and protection**
 
-Chlorine gas is acutely hazardous, so appropriate respiratory protection such as SCBA must be available for workers to respond to or evacuate from a leak.
+Fit testing checks how a respirator fits. It does not qualify a worker for emergency entry. A worker with no response assignment should stay clear and activate the site plan. Designated responders need appropriate training, protective equipment and team support for the hazard.
 
 ### 322: Safety: confined space, trenching, traffic (medium)
 

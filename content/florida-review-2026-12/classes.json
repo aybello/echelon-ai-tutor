@@ -1,0 +1,365 @@
+[
+  {
+    "bankKey": "fl-water-treatment-d",
+    "questionNum": 39,
+    "expected": {
+      "question": "How is a small chlorine gas leak at a cylinder connection usually located?",
+      "options": [
+        "Sniffing along the fittings until the odor is the strongest",
+        "Holding a lit match near it to look for a change in the flame",
+        "Holding an ammonia vapor bottle near it to look for a white cloud",
+        "Brushing soapy water on it and watching for bubbles to form"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ammonia vapor reacts with chlorine to form a visible white cloud. Open flame must not be used, and sniffing exposes the operator to the gas.",
+      "steps": null
+    },
+    "set": {
+      "question": "An operator at a safe assembly point hears that a chlorine cylinder connection may be leaking. A coworker suggests returning because no chlorine odor is noticeable there. What is the main flaw in this reasoning?",
+      "options": [
+        "Outdoor conditions match those inside the cylinder room",
+        "An odor check measures the strength of the remaining chlorine",
+        "A lack of odor outside does not establish safe conditions inside",
+        "A lack of odor confirms that the leak has been isolated"
+      ],
+      "explanation": "Odor is not a reliable measure of airborne chlorine. Conditions at an assembly point do not establish conditions in the room. Stay clear, follow the emergency notification plan and let authorized responders assess the hazard."
+    },
+    "keyChanged": false,
+    "reason": "Clarify gas alarms, safe evacuation and designated emergency response roles."
+  },
+  {
+    "bankKey": "fl-water-distribution-l2",
+    "questionNum": 134,
+    "expected": {
+      "question": "An operator responding to a chlorine gas leak should approach from which direction?",
+      "options": [
+        "From directly below the cylinder",
+        "Downhill of the leak, where the gas is least likely to collect",
+        "Upwind of the leak with proper respiratory protection",
+        "Downwind to let the gas disperse"
+      ],
+      "correctIndex": 2,
+      "explanation": "Chlorine is heavier than air; responders stay upwind and uphill with appropriate respiratory protection.",
+      "steps": null
+    },
+    "set": {
+      "question": "During a chlorine release, the usual evacuation route passes through the affected area. The emergency plan identifies several alternate routes. Which route should the crew favor if it can be reached safely?",
+      "options": [
+        "A route through a low drainage channel downwind of the release",
+        "A route close to the source where the crew can observe the equipment",
+        "A clear route away from the release toward an upwind assembly point",
+        "The shortest route to the normal muster point, regardless of wind"
+      ],
+      "explanation": "Follow the site plan and emergency instructions. Move away from the release, avoid the plume and low areas, and use a safe upwind route when available. Do not move toward the source or cross the affected area to reach a preferred assembly point."
+    },
+    "keyChanged": false,
+    "reason": "Clarify gas alarms, safe evacuation and designated emergency response roles."
+  },
+  {
+    "bankKey": "fl-water-distribution-l2",
+    "questionNum": 321,
+    "expected": {
+      "question": "Why must self-contained breathing apparatus be available where chlorine gas is used?",
+      "options": [
+        "So workers can breathe during a leak",
+        "So workers can skip the leak drill",
+        "So workers can taste the air for gas",
+        "So workers can feed chlorine faster"
+      ],
+      "correctIndex": 0,
+      "explanation": "Chlorine gas is acutely hazardous, so appropriate respiratory protection such as SCBA must be available for workers to respond to or evacuate from a leak.",
+      "steps": null
+    },
+    "set": {
+      "question": "An operator has completed routine respirator fit testing. The operator asks whether access to self-contained breathing apparatus (SCBA) qualifies them to investigate a chlorine release. What determines who can respond?",
+      "options": [
+        "An assigned emergency role with the required training and protection",
+        "Access to breathing apparatus and permission from a coworker",
+        "A current fit test and familiarity with the chlorine feed system",
+        "A valid operator license and several years of operating experience"
+      ],
+      "explanation": "Fit testing checks how a respirator fits. It does not qualify a worker for emergency entry. A worker with no response assignment should stay clear and activate the site plan. Designated responders need appropriate training, protective equipment and team support for the hazard."
+    },
+    "keyChanged": false,
+    "reason": "Clarify gas alarms, safe evacuation and designated emergency response roles."
+  },
+  {
+    "bankKey": "fl-water-distribution-l1",
+    "questionNum": 444,
+    "expected": {
+      "question": "The hydraulic grade in a zone is 230 ft. What is the highest ground elevation that still gets 35 psi? Use 2.31 ft per psi.",
+      "options": [
+        "230.0 ft",
+        "149.1 ft",
+        "195.0 ft",
+        "214.8 ft"
+      ],
+      "correctIndex": 1,
+      "explanation": "Elevation = grade − pressure × 2.31. Substitute the stated values: 230-35 × 2.31 = 149.1 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Elevation = grade − pressure × 2.31"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "230-35 × 2.31"
+        },
+        {
+          "l": "Final answer",
+          "c": "149.1 ft"
+        }
+      ]
+    },
+    "set": {
+      "question": "The hydraulic grade at a service connection is 230 ft. What is the maximum ground elevation at the connection for a pressure of at least 35 psi measured at ground level? Use 2.31 ft per psi and give your answer to two decimal places.",
+      "options": [
+        "230.00 ft",
+        "149.15 ft",
+        "195.00 ft",
+        "214.85 ft"
+      ],
+      "explanation": "Elevation = hydraulic grade − minimum pressure × 2.31. Substitute the stated values: 230-35 × 2.31 = 149.15 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.",
+      "steps": [
+        {
+          "l": "Relationship",
+          "c": "Elevation = hydraulic grade − minimum pressure × 2.31"
+        },
+        {
+          "l": "Substitute stated values",
+          "c": "230-35 × 2.31"
+        },
+        {
+          "l": "Final answer",
+          "c": "149.15 ft"
+        }
+      ]
+    },
+    "keyChanged": false,
+    "reason": "Specify ground-level pressure and retain 149.15 ft to two decimals."
+  },
+  {
+    "bankKey": "fl-wastewater-treatment-d",
+    "questionNum": 10,
+    "expected": {
+      "question": "An operator must respond to a small chlorine gas leak detected at a cylinder connection. Which first action fits the situation?",
+      "options": [
+        "Isolate it using the repair kit and breathing air",
+        "Open nearby doors to vent the gas outside",
+        "Spray water directly onto the leaking cylinder valve",
+        "Wait until the next shift crew arrives"
+      ],
+      "correctIndex": 0,
+      "explanation": "Chlorine leaks are isolated with the appropriate repair kit while wearing self-contained breathing air; water worsens gas leaks.",
+      "steps": null
+    },
+    "set": {
+      "question": "An operator outside the chlorine storage room learns of a possible leak. A coworker thinks it is minor. The operator has no emergency response assignment. What takes priority?",
+      "options": [
+        "Move clear, warn others and activate the emergency plan",
+        "Wait for another detector to confirm the first alert",
+        "Estimate the leak size from recent cylinder weight records",
+        "Compare the chlorine feed rate with the treatment target"
+      ],
+      "explanation": "An initial report does not establish the extent of a release. Move to safety, warn others and report the suspected leak under the site plan. Stay out of the affected area and leave investigation and control to designated, trained responders."
+    },
+    "keyChanged": false,
+    "reason": "Clarify gas alarms, safe evacuation and designated emergency response roles."
+  },
+  {
+    "bankKey": "fl-wastewater-treatment-d",
+    "questionNum": 28,
+    "expected": {
+      "question": "What is used to find a leak at a chlorine gas connection?",
+      "options": [
+        "Vapor from an ammonia solution",
+        "Soap bubbles made with bleach",
+        "A lit match held near the fitting",
+        "A magnet passed over the fitting"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ammonia vapor makes a white cloud when it meets chlorine gas.",
+      "steps": null
+    },
+    "set": {
+      "question": "From a safe location, a shift operator reports a possible chlorine release. Which information is most useful to the emergency team for immediate personnel safety?",
+      "options": [
+        "The suspected release location and who is still unaccounted for",
+        "The usual chlorine demand during the afternoon shift",
+        "The date and quantity of the last chlorine delivery",
+        "The average contact time at the current plant flow"
+      ],
+      "explanation": "Responders need the suspected location and any information about people at risk. Report what is known promptly from safety. Stay out of the area. Leave investigation and rescue to designated responders."
+    },
+    "keyChanged": false,
+    "reason": "Clarify gas alarms, safe evacuation and designated emergency response roles."
+  },
+  {
+    "bankKey": "fl-wastewater-treatment-c",
+    "questionNum": 26,
+    "expected": {
+      "question": "How should an operator check a chlorine cylinder valve for a small leak?",
+      "options": [
+        "Spray water on it and look for a line of bubbles",
+        "Touch it with a bare hand and feel for cold spots",
+        "Hold a lit match near it and look for a green flame",
+        "Hold ammonia vapor near it and look for white smoke"
+      ],
+      "correctIndex": 3,
+      "explanation": "Ammonia vapor and chlorine form a white cloud. Water makes a leak worse by forming acid.",
+      "steps": null
+    },
+    "set": {
+      "question": "A chlorine gas detector alarm for the feed room appears on the control panel. An operator proposes checking the cylinder fittings in person. Which fact best explains why the operator should stay out and activate the emergency plan?",
+      "options": [
+        "The alarm confirms that the room exhaust has cleared the air",
+        "The alarm measures chlorine remaining in the treated water",
+        "The alarm identifies the exact fitting that has failed",
+        "The alarm may indicate a dangerous airborne concentration"
+      ],
+      "explanation": "A gas alarm signals a possible hazardous atmosphere. A routine operator should move clear, warn others and follow the site notification plan. Locating the source of a suspected release is a task for designated emergency responders."
+    },
+    "keyChanged": false,
+    "reason": "Clarify gas alarms, safe evacuation and designated emergency response roles."
+  },
+  {
+    "bankKey": "fl-wastewater-treatment-c",
+    "questionNum": 30,
+    "expected": {
+      "question": "A chlorine gas leak is suspected in the disinfection building. What is the operator's correct first action?",
+      "options": [
+        "Spray a water stream directly onto the gas cloud",
+        "Enter at once to close the leaking feed valve",
+        "Evacuate and approach with proper protection",
+        "Turn off the building ventilation fans quickly"
+      ],
+      "correctIndex": 2,
+      "explanation": "Chlorine gas is highly toxic; evacuate, alert others, and enter only with proper respiratory protection and training.",
+      "steps": null
+    },
+    "set": {
+      "question": "A chlorine release was reported in the disinfection building. The crew evacuated and activated the emergency plan. The alarm has stopped, but the emergency team is still on site. What should the shift lead require before the crew returns?",
+      "options": [
+        "Confirmation that the alarm panel has stopped sounding",
+        "A return to the usual chlorine feed rate on the control display",
+        "Clearance from the authority designated by the emergency plan",
+        "An observation that the outdoor air near the building is clear"
+      ],
+      "explanation": "Alarm silence and normal process readings do not establish safe conditions. Keep the crew outside the affected area until the authorized response team has assessed the hazards and the designated authority has cleared re-entry under the plan."
+    },
+    "keyChanged": false,
+    "reason": "Clarify gas alarms, safe evacuation and designated emergency response roles."
+  },
+  {
+    "bankKey": "fl-wastewater-treatment-c",
+    "questionNum": 153,
+    "expected": {
+      "question": "What should an operator do before entering a digester gas control room after a gas alarm?",
+      "options": [
+        "Start the electric motors to move the air",
+        "Enter quickly and shut the main gas valve",
+        "Ventilate it and test the air from outside",
+        "Switch on the lights to look for damage"
+      ],
+      "correctIndex": 2,
+      "explanation": "Switches and motors can ignite gas. Ventilate and confirm the air is safe before going in.",
+      "steps": null
+    },
+    "set": {
+      "question": "A combustible gas detector alarms in the digester control room while a routine operator is outside. What should the operator do first?",
+      "options": [
+        "Check the maintenance log for the last detector calibration",
+        "Wait for the next automatic ventilation cycle to finish",
+        "Stay clear, warn others and activate the emergency plan",
+        "Review the blower trend to see whether gas flow has fallen"
+      ],
+      "explanation": "Digester gas can present fire, explosion and breathing hazards. Move to safety, keep others away and notify the designated responders. Do not enter or operate switches in the affected area. Wait for authorized clearance before returning."
+    },
+    "keyChanged": false,
+    "reason": "Clarify gas alarms, safe evacuation and designated emergency response roles."
+  },
+  {
+    "bankKey": "fl-wastewater-treatment-c",
+    "questionNum": 162,
+    "expected": {
+      "question": "Why does a plant keep self-contained breathing apparatus near chlorine gas feed and storage?",
+      "options": [
+        "Operators need air to respond to a leak safely",
+        "The apparatus removes the water's chlorine demand",
+        "The apparatus raises the chlorine feed pressure",
+        "The gas is harmless but has a very sharp odor"
+      ],
+      "correctIndex": 0,
+      "explanation": "Chlorine gas is highly toxic; self-contained breathing apparatus lets trained staff respond to a leak without being exposed.",
+      "steps": null
+    },
+    "set": {
+      "question": "Why might a trained, designated chlorine emergency team use positive-pressure self-contained breathing apparatus (SCBA) under its response plan?",
+      "options": [
+        "It supplies breathing air from a separate source",
+        "It filters chlorine out of the surrounding air",
+        "It protects uncovered skin from contact with chlorine",
+        "It measures the concentration of gas in the room"
+      ],
+      "explanation": "SCBA provides breathing air from its own supply. It does not monitor the atmosphere, protect exposed skin or authorize entry. Only designated personnel with the required training, equipment and support may undertake emergency response under the site plan."
+    },
+    "keyChanged": false,
+    "reason": "Clarify gas alarms, safe evacuation and designated emergency response roles."
+  },
+  {
+    "bankKey": "fl-wastewater-treatment-c",
+    "questionNum": 164,
+    "expected": {
+      "question": "Which element best describes a permit-required confined space?",
+      "options": [
+        "A confined space that requires a ladder for access and has poor lighting at the work level.",
+        "A space with a fall hazard that is open at the top and has a fixed ladder.",
+        "Any space deeper than five feet that holds water and is fully enclosed by solid walls.",
+        "A hazard such as a harmful atmosphere, plus a layout that limits entry and exit."
+      ],
+      "correctIndex": 3,
+      "explanation": "A confined space is defined by its hazards and its limited entry and exit. Depth alone or a warning sign does not define it.",
+      "steps": null
+    },
+    "set": {
+      "question": "A tank is large enough for bodily entry and work, has a restricted opening and is not designed for continuous occupancy. Which additional finding makes it a permit-required confined space under OSHA rules?",
+      "options": [
+        "The tank was designed for intermittent access",
+        "Workers normally inspect the tank once a year",
+        "The tank has a single restricted access hatch",
+        "The tank can develop a hazardous atmosphere"
+      ],
+      "explanation": "The tank meets the definition of a confined space. An actual or potential hazardous atmosphere is one condition that makes it permit-required. Other qualifying hazards include engulfment, a trapping or asphyxiating configuration, or another recognized serious safety or health hazard."
+    },
+    "keyChanged": false,
+    "reason": "Distinguish confined-space hazards, entry authorization and designated rescue duties."
+  },
+  {
+    "bankKey": "fl-wastewater-treatment-c",
+    "questionNum": 165,
+    "expected": {
+      "question": "A worker is found unconscious in a wet well after a single-person entry. What is the best immediate action?",
+      "options": [
+        "Enter at once, with no tools, and carry the worker out before help arrives.",
+        "Radio the shift supervisor to assess the situation at the hatch before requesting a confined-space response team.",
+        "Lower a rope and pull the worker up, with one person at the top holding the line.",
+        "Call trained rescue help and do not enter without proper equipment and a standby person."
+      ],
+      "correctIndex": 3,
+      "explanation": "Most rescuers are injured while trying to help without equipment or a standby person. Trained help and proper equipment come first.",
+      "steps": null
+    },
+    "set": {
+      "question": "A worker is unconscious in a wet well. A coworker outside has no rescue assignment or rescue training. What is the best immediate response?",
+      "options": [
+        "Wait for a supervisor to verify the incident before calling",
+        "Collect a complete set of air readings before requesting help",
+        "Review the entry permit before notifying the rescue service",
+        "Summon emergency rescue under the site plan and stay outside"
+      ],
+      "explanation": "A collapse may signal a lethal atmosphere. Immediately activate the planned emergency rescue response from a safe location and keep others out. Entry rescue requires a designated, trained and equipped team. Having equipment and a coworker nearby does not qualify someone to enter."
+    },
+    "keyChanged": false,
+    "reason": "Distinguish confined-space hazards, entry authorization and designated rescue duties."
+  }
+]

@@ -14,7 +14,7 @@
   "file": "questions/bank-500.json",
   "count": 500,
   "calculations": 150,
-  "sha256": "afb0e72a76cabe6effb3727c859741223167d9b007f639dca21e169a4310a7b3",
+  "sha256": "4a878b77197ba628e1a9587b69868487f2b4f1a94798019e4d463b6d29d01dbf",
   "modules": {
     "Disinfection": 118,
     "Operate Equipment": 136,
@@ -94,7 +94,7 @@
     ],
     "answerCues": {
       "conceptualCount": 350,
-      "longestRate": 0.27714285714285714,
+      "longestRate": 0.28,
       "shortestRate": 0.16,
       "longTells": [],
       "shortTells": [],

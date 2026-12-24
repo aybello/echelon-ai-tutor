@@ -17,6 +17,10 @@ Owner instruction (2026-12-24): "Start Florida". This covers the two imports and
 
 Both imports only insert questions. No existing question, course or customer record is changed. Checkout sells a course only when its live questions exist. No database migration and no new secret.
 
+## Check for earlier Florida imports first
+
+The rebuilt packages include [13 reviewed corrections](../../content/florida-review-2026-12/README.md). Check each package independently. Use the first-time steps below only for a clean target. If an earlier version was imported, use the linked comparison and correction procedure. Never repeat the insert or reuse a digest from an earlier build.
+
 ## Steps
 Run from an up-to-date `main`, with the same environment as the live app (external database settings). Do both imports first, then deploy.
 

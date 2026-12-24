@@ -500,16 +500,16 @@ Closing the cylinder valve first lets the running ejector pull the remaining gas
 
 ### 39: Chemical Treatment and Addition (medium)
 
-How is a small chlorine gas leak at a cylinder connection usually located?
+An operator at a safe assembly point hears that a chlorine cylinder connection may be leaking. A coworker suggests returning because no chlorine odor is noticeable there. What is the main flaw in this reasoning?
 
-- **A.** Sniffing along the fittings until the odor is the strongest
-- **B.** Holding a lit match near it to look for a change in the flame
-- **C.** Holding an ammonia vapor bottle near it to look for a white cloud
-- **D.** Brushing soapy water on it and watching for bubbles to form
+- **A.** Outdoor conditions match those inside the cylinder room
+- **B.** An odor check measures the strength of the remaining chlorine
+- **C.** A lack of odor outside does not establish safe conditions inside
+- **D.** A lack of odor confirms that the leak has been isolated
 
-**Answer: C. Holding an ammonia vapor bottle near it to look for a white cloud**
+**Answer: C. A lack of odor outside does not establish safe conditions inside**
 
-Ammonia vapor reacts with chlorine to form a visible white cloud. Open flame must not be used, and sniffing exposes the operator to the gas.
+Odor is not a reliable measure of airborne chlorine. Conditions at an assembly point do not establish conditions in the room. Stay clear, follow the emergency notification plan and let authorized responders assess the hazard.
 
 ### 40: Chemical Treatment and Addition (medium)
 

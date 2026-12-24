@@ -5765,16 +5765,16 @@ Peak = static pressure + 54 × change in velocity. Substitute the stated values:
 
 ### 444: System Design (hard)
 
-The hydraulic grade in a zone is 230 ft. What is the highest ground elevation that still gets 35 psi? Use 2.31 ft per psi.
+The hydraulic grade at a service connection is 230 ft. What is the maximum ground elevation at the connection for a pressure of at least 35 psi measured at ground level? Use 2.31 ft per psi and give your answer to two decimal places.
 
-- **A.** 230.0 ft
-- **B.** 149.1 ft
-- **C.** 195.0 ft
-- **D.** 214.8 ft
+- **A.** 230.00 ft
+- **B.** 149.15 ft
+- **C.** 195.00 ft
+- **D.** 214.85 ft
 
-**Answer: B. 149.1 ft**
+**Answer: B. 149.15 ft**
 
-Elevation = grade − pressure × 2.31. Substitute the stated values: 230-35 × 2.31 = 149.1 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Elevation = hydraulic grade − minimum pressure × 2.31. Substitute the stated values: 230-35 × 2.31 = 149.15 ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 445: Wells, drawdown and blending (hard)
 

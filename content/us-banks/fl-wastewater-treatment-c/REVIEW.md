@@ -331,16 +331,16 @@ A longer path keeps flow from cutting straight to the outlet.
 
 ### 26: Disinfection (medium)
 
-How should an operator check a chlorine cylinder valve for a small leak?
+A chlorine gas detector alarm for the feed room appears on the control panel. An operator proposes checking the cylinder fittings in person. Which fact best explains why the operator should stay out and activate the emergency plan?
 
-- **A.** Spray water on it and look for a line of bubbles
-- **B.** Touch it with a bare hand and feel for cold spots
-- **C.** Hold a lit match near it and look for a green flame
-- **D.** Hold ammonia vapor near it and look for white smoke
+- **A.** The alarm confirms that the room exhaust has cleared the air
+- **B.** The alarm measures chlorine remaining in the treated water
+- **C.** The alarm identifies the exact fitting that has failed
+- **D.** The alarm may indicate a dangerous airborne concentration
 
-**Answer: D. Hold ammonia vapor near it and look for white smoke**
+**Answer: D. The alarm may indicate a dangerous airborne concentration**
 
-Ammonia vapor and chlorine form a white cloud. Water makes a leak worse by forming acid.
+A gas alarm signals a possible hazardous atmosphere. A routine operator should move clear, warn others and follow the site notification plan. Locating the source of a suspected release is a task for designated emergency responders.
 
 ### 27: Disinfection (hard)
 
@@ -383,16 +383,16 @@ Bacteria are killed before dechlorination, so that is where the problem lies.
 
 ### 30: Chlorine gas safety (hard)
 
-A chlorine gas leak is suspected in the disinfection building. What is the operator's correct first action?
+A chlorine release was reported in the disinfection building. The crew evacuated and activated the emergency plan. The alarm has stopped, but the emergency team is still on site. What should the shift lead require before the crew returns?
 
-- **A.** Spray a water stream directly onto the gas cloud
-- **B.** Enter at once to close the leaking feed valve
-- **C.** Evacuate and approach with proper protection
-- **D.** Turn off the building ventilation fans quickly
+- **A.** Confirmation that the alarm panel has stopped sounding
+- **B.** A return to the usual chlorine feed rate on the control display
+- **C.** Clearance from the authority designated by the emergency plan
+- **D.** An observation that the outdoor air near the building is clear
 
-**Answer: C. Evacuate and approach with proper protection**
+**Answer: C. Clearance from the authority designated by the emergency plan**
 
-Chlorine gas is highly toxic; evacuate, alert others, and enter only with proper respiratory protection and training.
+Alarm silence and normal process readings do not establish safe conditions. Keep the crew outside the affected area until the authorized response team has assessed the hazards and the designated authority has cleared re-entry under the plan.
 
 ### 31: Effluent disinfection and discharge limits (medium)
 
@@ -1982,16 +1982,16 @@ Hydrogen sulfide is slightly heavier than air, so it can collect in low, poorly 
 
 ### 153: Safety and Security (medium)
 
-What should an operator do before entering a digester gas control room after a gas alarm?
+A combustible gas detector alarms in the digester control room while a routine operator is outside. What should the operator do first?
 
-- **A.** Start the electric motors to move the air
-- **B.** Enter quickly and shut the main gas valve
-- **C.** Ventilate it and test the air from outside
-- **D.** Switch on the lights to look for damage
+- **A.** Check the maintenance log for the last detector calibration
+- **B.** Wait for the next automatic ventilation cycle to finish
+- **C.** Stay clear, warn others and activate the emergency plan
+- **D.** Review the blower trend to see whether gas flow has fallen
 
-**Answer: C. Ventilate it and test the air from outside**
+**Answer: C. Stay clear, warn others and activate the emergency plan**
 
-Switches and motors can ignite gas. Ventilate and confirm the air is safe before going in.
+Digester gas can present fire, explosion and breathing hazards. Move to safety, keep others away and notify the designated responders. Do not enter or operate switches in the affected area. Wait for authorized clearance before returning.
 
 ### 154: Safety and Security (medium)
 
@@ -2099,16 +2099,16 @@ The attendant stays outside, keeps contact with the entrant, and summons trained
 
 ### 162: Chlorine PPE (medium)
 
-Why does a plant keep self-contained breathing apparatus near chlorine gas feed and storage?
+Why might a trained, designated chlorine emergency team use positive-pressure self-contained breathing apparatus (SCBA) under its response plan?
 
-- **A.** Operators need air to respond to a leak safely
-- **B.** The apparatus removes the water's chlorine demand
-- **C.** The apparatus raises the chlorine feed pressure
-- **D.** The gas is harmless but has a very sharp odor
+- **A.** It supplies breathing air from a separate source
+- **B.** It filters chlorine out of the surrounding air
+- **C.** It protects uncovered skin from contact with chlorine
+- **D.** It measures the concentration of gas in the room
 
-**Answer: A. Operators need air to respond to a leak safely**
+**Answer: A. It supplies breathing air from a separate source**
 
-Chlorine gas is highly toxic; self-contained breathing apparatus lets trained staff respond to a leak without being exposed.
+SCBA provides breathing air from its own supply. It does not monitor the atmosphere, protect exposed skin or authorize entry. Only designated personnel with the required training, equipment and support may undertake emergency response under the site plan.
 
 ### 163: Biological hazard (medium)
 
@@ -2125,29 +2125,29 @@ Raw wastewater contains pathogens; hygiene and protective equipment prevent expo
 
 ### 164: Hazard recognition and confined spaces (medium)
 
-Which element best describes a permit-required confined space?
+A tank is large enough for bodily entry and work, has a restricted opening and is not designed for continuous occupancy. Which additional finding makes it a permit-required confined space under OSHA rules?
 
-- **A.** A confined space that requires a ladder for access and has poor lighting at the work level.
-- **B.** A space with a fall hazard that is open at the top and has a fixed ladder.
-- **C.** Any space deeper than five feet that holds water and is fully enclosed by solid walls.
-- **D.** A hazard such as a harmful atmosphere, plus a layout that limits entry and exit.
+- **A.** The tank was designed for intermittent access
+- **B.** Workers normally inspect the tank once a year
+- **C.** The tank has a single restricted access hatch
+- **D.** The tank can develop a hazardous atmosphere
 
-**Answer: D. A hazard such as a harmful atmosphere, plus a layout that limits entry and exit.**
+**Answer: D. The tank can develop a hazardous atmosphere**
 
-A confined space is defined by its hazards and its limited entry and exit. Depth alone or a warning sign does not define it.
+The tank meets the definition of a confined space. An actual or potential hazardous atmosphere is one condition that makes it permit-required. Other qualifying hazards include engulfment, a trapping or asphyxiating configuration, or another recognized serious safety or health hazard.
 
 ### 165: Hazard recognition and confined spaces (medium)
 
-A worker is found unconscious in a wet well after a single-person entry. What is the best immediate action?
+A worker is unconscious in a wet well. A coworker outside has no rescue assignment or rescue training. What is the best immediate response?
 
-- **A.** Enter at once, with no tools, and carry the worker out before help arrives.
-- **B.** Radio the shift supervisor to assess the situation at the hatch before requesting a confined-space response team.
-- **C.** Lower a rope and pull the worker up, with one person at the top holding the line.
-- **D.** Call trained rescue help and do not enter without proper equipment and a standby person.
+- **A.** Wait for a supervisor to verify the incident before calling
+- **B.** Collect a complete set of air readings before requesting help
+- **C.** Review the entry permit before notifying the rescue service
+- **D.** Summon emergency rescue under the site plan and stay outside
 
-**Answer: D. Call trained rescue help and do not enter without proper equipment and a standby person.**
+**Answer: D. Summon emergency rescue under the site plan and stay outside**
 
-Most rescuers are injured while trying to help without equipment or a standby person. Trained help and proper equipment come first.
+A collapse may signal a lethal atmosphere. Immediately activate the planned emergency rescue response from a safe location and keep others out. Entry rescue requires a designated, trained and equipped team. Having equipment and a coworker nearby does not qualify someone to enter.
 
 ### 166: Job-site hazard recognition (medium)
 
