@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { MySqlDialect } from "drizzle-orm/mysql-core";
 import type { TrpcContext } from "./_core/context";
@@ -141,6 +142,19 @@ describe("tutor.chat", () => {
     })).rejects.toMatchObject({code:"BAD_REQUEST"});
     expect(mocks.enforceAiTutorDailyQuota).not.toHaveBeenCalled();
     expect(mocks.invokeLLM).not.toHaveBeenCalled();
+  });
+
+  it("grounds the regular tutor in the same revised vault question as practice", async () => {
+    const rows = JSON.parse(readFileSync("content/us-banks/co-water-distribution/questions/bank-250.json", "utf8"));
+    const row = rows[174];
+    questionWhere.mockReturnValueOnce({ limit: vi.fn().mockResolvedValue([{ ...row, options: JSON.stringify(row.options) }]) });
+    await appRouter.createCaller(createPaidContext()).tutor.chat({
+      examType: "co-water-distribution", questionNum: 175, selectedIndex: row.correctIndex,
+      patternMode: false, recentPerformance: [], messages: [{ role: "user", content: "Explain the alarm." }],
+    });
+    const system = mocks.invokeLLM.mock.calls[0][0].messages[0].content;
+    expect(system).toContain("Exit immediately, alert the attendant");
+    expect(system).not.toContain(row.correctAnswer);
   });
 
   it("uses a server-owned policy and canonical database question for a paid learner", async () => {

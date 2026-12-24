@@ -1,3 +1,4 @@
+import { hasReviewedItems, reviewedExamRow } from "../examFormatClarifications";
 import { observePaidCourse } from "../paidCourseActivation";
 import { parseExamCalendarDate, upsertExamDate, removeExamDate } from "../examDateRecords";
 import { createHash } from "node:crypto";
@@ -72,6 +73,24 @@ async function resolveCourseForRequest(ctx: Parameters<typeof resolveVerifiedIde
   }
   await assertAccess(ctx, course.courseKey);
   return course;
+}
+
+// Only reviewed banks need a private version check. Strip the key and
+// solution before diagnostic selection, activity tracking and serialization.
+async function diagnosticPool(db: NonNullable<Awaited<ReturnType<typeof getDb>>>, bank: string) {
+  const fields = {
+    questionNum: questions.questionNum, module: questions.module, difficulty: questions.difficulty,
+    question: questions.question, options: questions.options,
+  };
+  const visible = and(eq(questions.bankKey, bank), learnerVisibleQuestionFilter());
+  if (!hasReviewedItems(bank)) return db.select(fields).from(questions).where(visible);
+  const stored = await db.select({
+    ...fields, correctIndex: questions.correctIndex, explanation: questions.explanation, steps: questions.steps,
+  }).from(questions).where(visible);
+  return stored.map(row => {
+    const { questionNum, module, difficulty, question, options } = reviewedExamRow(bank, row.questionNum, row);
+    return { questionNum, module, difficulty, question, options };
+  });
 }
 
 function parseDiagnosticRow(row: typeof diagnosticSessions.$inferSelect | undefined) {
@@ -186,16 +205,7 @@ export const activationRouter = router({
       if (!onboarding) {
         throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Complete your study setup before starting the diagnostic." });
       }
-      const rows = await db.select({
-        questionNum: questions.questionNum,
-        module: questions.module,
-        difficulty: questions.difficulty,
-        question: questions.question,
-        options: questions.options,
-      }).from(questions).where(and(
-        eq(questions.bankKey, course.questionBankKey),
-        learnerVisibleQuestionFilter(),
-      ));
+      const rows = await diagnosticPool(db, course.questionBankKey);
       if (rows.length < DIAGNOSTIC_QUESTION_COUNT) {
         throw new TRPCError({ code: "PRECONDITION_FAILED", message: "This course does not have enough diagnostic questions yet." });
       }
