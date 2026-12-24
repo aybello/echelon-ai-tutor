@@ -4,6 +4,19 @@ Use this after integrating both the catalogue (#424, #426, #428) and exam (#425,
 
 The [state review](US-STATE-REVIEW.md) describes what each course can claim. Its H entries are the 35 state editions behind those two passes. Keep independent preparation, local credentials and exam equivalence distinct. US Teams remains inquiry-only.
 
+## Record what each check establishes
+
+For each changed exam, record its state, subject, grade, revision and check time. Keep a result and any unresolved gaps for each of the following. An offer count alone cannot establish course accuracy.
+
+| Check | Evidence to retain |
+| --- | --- |
+| Exam requirements | Current agency guide, rule or candidate notice. Check format, counts, weighting, time and passing mark. Identify practice settings where the agency gives no fixed value. |
+| Learning material | Scope of the reviewed questions and lessons. Check safety decisions against applicable guidance, recalculate numeric answers and check units, rounding, distractors and explanations. Record unreviewed items separately. |
+| Scoring and resume | Test the closest scores below and above the pass boundary, the exact boundary where attainable and a saved attempt from the earlier version. Verify that a grade change cannot resume a different exam. |
+| Deployed experience | Match build identity and private bank versions, then check the actual learner path and price. Record any unverified step and distinguish an advertised offer from a verified purchase and entitlement. |
+
+For example, [Wisconsin](WI-STUDY-PATHS.md) checks 37 and 38 correct on a new 50-question wastewater mock and preserves the original threshold for old drafts. The [Florida release notes](../../content/florida-review-2026-12/README.md) distinguish package validation from verification of the 13 corrections after import.
+
 ## 1. Verify the build and access paths
 
 Use a clean checkout, installed locked dependencies and a fresh production build from the same source. Follow [test safety](../test-safety.md), [build identity](../build-release-verification.md) and the [production gate](../production-release-gate.md). Use a credential-free testing environment. The commands below require Node, Python 3 and GNU grep. Run them from the repository root in Bash.

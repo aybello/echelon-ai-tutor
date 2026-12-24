@@ -38,6 +38,26 @@
 }
 .ww-review-links a:focus-visible { outline-color: white; }
 .ww-benchmark p { margin-top: 6px; }
+.ww-field-cases {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: 12px; margin-top: 14px; align-items: start;
+}
+.ww-field-cases article {
+  min-width: 0; padding: 14px; background: white; border: 1px solid #c6daee; border-radius: 12px;
+}
+.ww-field-cases h3, .ww-field-cases button {
+  display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1rem; font-weight: 750;
+}
+.ww-field-cases svg { flex: none; color: #0b7189; }
+.ww-field-cases details { border-top: 1px solid #dce6f2; margin-top: 12px; }
+.ww-field-cases summary { margin: 0; padding-block: 10px; min-height: 44px; color: #135397; }
+.ww-field-cases details p { margin: 0; }
+.ww-field-cases button {
+  min-height: 44px; margin-top: 10px; padding: 9px 12px; border-radius: 8px;
+  border: 1px solid #bbd6ed; text-align: left; background: #f1f8ff; color: #124c88; cursor: pointer;
+}
+.ww-field-cases button:hover { background: #e2f2ff; }
+.ww-field-cases :is(summary, a, button):focus-visible { outline: 3px solid #1757b8; outline-offset: 2px; }
 .ww-intro { margin-bottom: 12px; color: #112943; }
 .ww-intro button {
   color: var(--echelon-blue, #1757b8); font-weight: 650; text-decoration: underline;

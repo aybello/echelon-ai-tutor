@@ -24,6 +24,7 @@ const manifestSchema = z.object({
   pretestState: z.enum(["OR", "NV", "UT", "SD", "HI", "AZ", "MO", "OH"]).optional(),
   timerState: z.enum(["SC", "MS"]).optional(),
   delawareThreshold: z.literal(0.75).optional(),
+  wisconsinThreshold: z.literal(0.75).optional(),
   municipalGrade: z.enum(municipalGrades).optional(),
   extendedState: z.enum(extendedStates).optional(),
   scoring: z.string().optional(),
@@ -199,9 +200,11 @@ export function issueMockSession(input: Omit<MockManifest, "version" | "sessionI
     new Date(now), manifest.municipalGrade, !!manifest.extendedState);
   // Set this from the resolved course even if a caller omitted the marker.
   if (spec.delawareThreshold) manifest.delawareThreshold = spec.delawareThreshold;
+  if (spec.wisconsinThreshold) manifest.wisconsinThreshold = spec.wisconsinThreshold;
   const required = manifest.preview ? 30 : spec.count;
   if (manifest.pretestState !== spec.pretestState || manifest.timerState !== spec.timerState
     || manifest.delawareThreshold !== spec.delawareThreshold
+    || manifest.wisconsinThreshold !== spec.wisconsinThreshold
     || manifest.questionNums.length !== required || new Set(manifest.questionNums).size !== required
     || spec.bankKey !== manifest.bankKey || spec.examType !== manifest.examType || duration !== spec.duration
     || (manifest.preview && !["oit", "oit-ww"].includes(manifest.courseKey))) {

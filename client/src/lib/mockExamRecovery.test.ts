@@ -160,6 +160,8 @@ describe("mock exam terminal results recovery action", () => {
     ["SD", "us-class1-water", false, false],
     ["AL", "us-class1-water", true, false],
     ["DE", "de-water-treatment", false, false],
+    ["WI", "wi-wastewater-general", false, false],
+    ["WI", "wi-wastewater-ss-basic", false, false],
     ["GA", "wpi-class4-wastewater", false, true],
     ["NV", "wpi-class4-water-coll", false, true],
   ] as const)("existing startExam suppresses duplicate starts until the in-flight start finishes (studyState=%s, course=%s)", async (stateCode, productKey, extended, governedClassIV) => {
@@ -174,7 +176,7 @@ describe("mock exam terminal results recovery action", () => {
     const error = vi.fn();
     const info = vi.fn();
     const setters = Object.fromEntries([
-      "setSessionId", "setSessionToken", "setDelawareThreshold", "setSessionExamType", "setActivityTracking", "setTrackingActorKey", "setTrackingBankKey",
+      "setSessionId", "setSessionToken", "setDelawareThreshold", "setWisconsinThreshold", "setSessionExamType", "setActivityTracking", "setTrackingActorKey", "setTrackingBankKey",
       "setActivityRestored", "setActivityCompleted", "setReviewToken", "setPreviewSession", "setLegacyDraft", "setSaveStatus",
       "setLegacyAnonymousSession", "setAnonymousDraftKey",
       "setTransferable", "setTransferDevice", "setTransferNotice",
@@ -206,6 +208,7 @@ describe("mock exam terminal results recovery action", () => {
     expect(error).not.toHaveBeenCalled();
     expect(setExamState).toHaveBeenCalledWith("active");
     expect(setters.setDelawareThreshold).toHaveBeenCalledWith(stateCode === "DE" ? 0.75 : undefined);
+    expect(setters.setWisconsinThreshold).toHaveBeenCalledWith(stateCode === "WI" ? 0.75 : undefined);
     expect(setters.setTransferable).toHaveBeenCalledWith(false);
     expect(setters.setTransferDevice).toHaveBeenCalledWith(undefined);
     expect(setters.setTransferNotice).toHaveBeenCalledWith("");
@@ -242,7 +245,7 @@ describe("mock exam terminal results recovery action", () => {
     const startingRef = { current: false };
     const error = vi.fn();
     const setters = Object.fromEntries([
-      "setSessionId", "setSessionToken", "setDelawareThreshold", "setSessionExamType", "setActivityTracking", "setTrackingActorKey", "setTrackingBankKey",
+      "setSessionId", "setSessionToken", "setDelawareThreshold", "setWisconsinThreshold", "setSessionExamType", "setActivityTracking", "setTrackingActorKey", "setTrackingBankKey",
       "setActivityRestored", "setActivityCompleted", "setReviewToken", "setPreviewSession", "setLegacyDraft", "setSaveStatus",
       "setTransferable", "setTransferDevice", "setTransferNotice",
       "setSaveError", "setScoredResult", "setQuestions", "setCurrentIdx", "setAnswers", "setTimeLeft", "setFlagged", "setShowReview", "setExamState",

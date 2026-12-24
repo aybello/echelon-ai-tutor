@@ -3,7 +3,10 @@ import { expect, it } from "vitest";
 import { municipalSelection } from "@shared/municipalMock";
 import { regionalMockState, usMockFormat } from "@shared/usMockFormat";
 import { matchedUSCourses, US_STATE_CONFIGS } from "@shared/usExamRouting";
-import { loadStudyPaths, pathHref, pathMock, pathPractice, readPath, returnToPath, studyBank } from "./usStudyPaths";
+import { loadStudyPaths, pathHref, pathMock, pathPractice, practiceMockHref, readPath, returnToPath, studyBank } from "./usStudyPaths";
+import indiana from "./usStudyPaths/in";
+import michigan from "./usStudyPaths/mi";
+import wisconsin from "./usStudyPaths/wi";
 import ohio from "./usStudyPaths/oh";
 import illinois from "./usStudyPaths/il";
 import carolina from "./usStudyPaths/nc";
@@ -11,11 +14,11 @@ import carolina from "./usStudyPaths/nc";
 const url = (href: string) => new URL(href, "https://example.test");
 
 it("round trips every lesson against its own original bank, module and state", async () => {
-  const courses = { ...ohio, ...illinois, ...carolina };
+  const courses = { ...ohio, ...illinois, ...carolina, ...indiana, ...michigan, ...wisconsin };
   const examples = new Set<string>();
   const plans = new Set<string>();
   const mockLinks = new Set<string>();
-  expect(Object.keys(courses)).toHaveLength(11);
+  expect(Object.keys(courses)).toHaveLength(21);
   for (const [key, data] of Object.entries(courses)) {
     const bank = studyBank(key)!;
     const paths = await loadStudyPaths(key);
@@ -39,6 +42,7 @@ it("round trips every lesson against its own original bank, module and state", a
         expect(focus.searchParams.get("module")).toBe(step.module);
         expect(focus.searchParams.get("state")).toBe(bank.stateCode);
         expect(returnToPath(key, focus.search)).toBe(link);
+        expect(practiceMockHref(key, focus.search)).toBe(pathMock(key,path)?.href);
       }
       const mock = pathMock(key, path);
       if (!mock) {
@@ -49,13 +53,25 @@ it("round trips every lesson against its own original bank, module and state", a
       const target = url(mock.href);
       expect(target.pathname).toBe("/us/mock/" + key);
       const grade = municipalSelection(key, target.searchParams);
-      if (!grade || grade === "invalid" || grade === "A" || grade === "B") throw new Error(mock.href);
+      if (bank.stateCode === "WI") {
+        expect(grade).toBeUndefined();
+        expect(mock.count).toBe(usMockFormat(key)?.count);
+        continue;
+      }
+      if (grade === "A" || grade === "B") {
+        expect(key).toBe("mi-wastewater-treatment");
+        expect(grade).toBe(path.id.toUpperCase());
+        expect(mock.written).toBe(true);
+        expect(mock.count).toBeUndefined();
+        continue;
+      }
+      if (!grade || grade === "invalid") throw new Error(mock.href);
       expect(usMockFormat(key, bank.stateCode, undefined, grade)?.count).toBe(mock.count);
     }
   }
-  expect(plans.size).toBe(42);
-  expect(examples.size).toBe(135);
-  expect(mockLinks.size).toBe(19);
+  expect(plans.size).toBe(78);
+  expect(examples.size).toBe(257);
+  expect(mockLinks.size).toBe(32);
 });
 
 it("keeps ambiguous, malformed and cross-state bookmarks outside the lesson", async () => {
@@ -88,4 +104,18 @@ it("scopes Ohio's shared format to five approved water routes without affecting 
   expect(usMockFormat("oh-water-distribution", "OH", undefined, "OH-A")).toBeUndefined();
   expect(usMockFormat("oh-water-treatment", "IL", undefined, "OH-I")).toBeUndefined();
   expect(usMockFormat("oh-water-treatment", "OH")).toBeUndefined();
+});
+
+it("keeps similarly named study paths on their own mock route", () => {
+  expect(pathMock("oh-water-treatment", {id:"distribution-i"})).toBeUndefined();
+  expect(pathMock("in-wastewater-treatment", {id:"iv"})?.href).toContain("grade=IN-IV");
+  expect(pathMock("in-wastewater-treatment", {id:"i-sp"})?.href).toContain("grade=I-SP");
+  expect(pathMock("mi-water-treatment", {id:"d-1"})).toBeUndefined();
+  expect(pathMock("wi-water-distribution", {id:"subclass-s"})).toBeUndefined();
+  const key = "mi-wastewater-treatment";
+  const search = "?country=US&state=MI&module=Safety&fromStudyPath=a&step=1";
+  expect(practiceMockHref(key, search)).toBe("/us/mock/" + key + "?country=US&state=MI&grade=A");
+  for (const suffix of ["&state=IN", "&grade=B", "&module=Other", "&fromStudyPath=b", "&step=2"]) {
+    expect(practiceMockHref(key, search + suffix)).toBeUndefined();
+  }
 });

@@ -11,7 +11,7 @@ import { useQuestionBank } from "@/hooks/useQuestionBank";
 import { useQuizSession } from "@/hooks/useQuizSession";
 import QuizSkeleton from "@/components/QuizSkeleton";
 import { lazy, Suspense } from "react";
-import { returnToPath, studyBank } from "@/lib/usStudyPaths";
+import { practiceMockHref, returnToPath, studyBank } from "@/lib/usStudyPaths";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
 import { getCourseByKey } from "@shared/courseRegistry";
@@ -37,6 +37,7 @@ function Practice({ courseKey }: Props) {
   const plan = returnToPath(courseKey, search);
   const course = getCourseByKey(courseKey)!;
   const bank = statePracticeBank(courseKey)!;
+  const mock = practiceMockHref(courseKey, search) ?? course.mockExamPath;
   const state = getStateByCode(bank.stateCode);
   const water = waterPracticeContext(search, courseKey);
 
@@ -75,7 +76,7 @@ function Practice({ courseKey }: Props) {
       headerGradient="linear-gradient(135deg, #0F172A 0%, #1D4ED8 100%)"
       headerIcon="US"
       headerActions={[
-        { label: "Mock Exam", href: course.mockExamPath },
+        { label: "Mock Exam", href: mock },
         { label: "Flashcards", href: course.flashcardPath! },
         ...(course.formulaPath ? [{ label: "Formula sheet", href: course.formulaPath }] : []),
         { label: "Interactive drills", href: `/us/games/${courseKey}` },
@@ -112,7 +113,7 @@ function Practice({ courseKey }: Props) {
       onModeChange={session.handleModeChange}
       timedSeconds={session.quizSettings.timedMode ? session.quizSettings.timedSeconds : 0}
       onTimeUp={session.handleTimeUp}
-      mockExamHref={course.mockExamPath}
+      mockExamHref={mock}
       formulaLinks={formulaLinks ?? undefined}
       moduleOverviews={dbOverviews ?? undefined}
       headerExtra={

@@ -24,6 +24,7 @@ import { signInHref, usCoursePassHref } from "@shared/funnelNavigation";
 import { wastewaterEdition, wastewaterPaths, wastewaterPassName, wastewaterProductKey, wastewaterReviewRoot, wastewaterStreams,
   wastewaterStudyHref, wastewaterVersion, type WastewaterPath, type WastewaterStream } from "@shared/wastewaterPaths";
 import WastewaterLessonDiagram from "@/components/WastewaterLessonDiagram";
+import CollectionStudyCases from "@/components/CollectionStudyCases";
 import "./WastewaterCourse.css";
 
 type Client = ReturnType<typeof trpc.useUtils>["client"]["wastewaterCourse"];
@@ -240,6 +241,11 @@ function Workspace({ binding, book, deny, learner, profile, treatment, sd, base,
     session.changeModule(chapter);
     changePage("practice");
   } : undefined;
+  function practiceSection(area: string) {
+    session.changeModule(area);
+    if (profile) setTopic("chapters");
+    changePage("practice");
+  }
   const renderTools = (current: SignedSession, gradeWarning?: string) =>
     <CourseSuiteHost binding={binding} mockFormat={mockFormat} session={{ ...current, practiceFocus, practiceArea }} page={page} onPage={changePage}
       renderVisual={area => area === "1"
@@ -250,15 +256,12 @@ function Workspace({ binding, book, deny, learner, profile, treatment, sd, base,
               {book.references.find(r => r.area === area)?.sources.map(s =>
                 <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer">{s.title} ↗</a>)}
             </details>
+            <CollectionStudyCases path={path} book={book} onPractice={practiceSection} />
           </aside>
         : <WastewaterLessonDiagram key={area} area={area} stream={path.stream} />}
       answered={saved.seen.length} toolPrefix="ww-course" persistProgress={learner}
       flashcards={saved.flashcards} game={saved.game} onFlashcards={flashcards => save({ flashcards })}
-      onGame={game => save({ game })} onPracticeSection={area => {
-        session.changeModule(area);
-        if (profile) setTopic("chapters");
-        changePage("practice");
-      }}
+      onGame={game => save({ game })} onPracticeSection={practiceSection}
       notice={<>
         {warning && <p role="status">{warning}</p>}
         {gradeWarning && <p role="status">{gradeWarning}</p>}

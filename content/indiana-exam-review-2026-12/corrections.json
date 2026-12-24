@@ -1,0 +1,112 @@
+[
+  {
+    "bankKey": "in-water-treatment",
+    "questionNum": 7,
+    "expected": {
+      "question": "A training coordinator is building a checklist with one entry per Indiana drinking water treatment operator grade. How many WT entries belong on the checklist?",
+      "options": [
+        "Three grade entries",
+        "Five grade entries",
+        "Six grade entries",
+        "Ten grade entries"
+      ],
+      "correctIndex": 2,
+      "explanation": "Indiana has six WT grades. The three drinking water distribution grades are a separate set.",
+      "steps": null
+    },
+    "set": {
+      "question": "An operator is making a checklist of the WT plant grades in Table 1.4 of Indiana’s Transmission and Distribution Manual. Including the special classification for emerging technology, how many entries are needed?",
+      "explanation": "WT1 through WT5 plus WT6 make six plant grades. WT6 covers emerging treatment technology as determined by the IDEM commissioner. IDEM lists five water treatment exams."
+    },
+    "keyChanged": false,
+    "reason": "IDEM lists five water treatment exams. Its Transmission and Distribution Manual, Table 1.4, also lists WT6 as a special plant classification. Distinguish plant grades from exams. https://www.in.gov/idem/cleanwater/files/dw_ops_idwot_dist_manual.pdf https://www.in.gov/idem/cleanwater/drinking-water/drinking-water-operator-certification/"
+  },
+  {
+    "bankKey": "in-water-treatment",
+    "questionNum": 17,
+    "expected": {
+      "question": "A trainee wants a timed practice session that roughly matches the length of Indiana's state operator exam. How many questions should the session target?",
+      "options": [
+        "About 50 questions",
+        "About 100 questions",
+        "About 200 questions",
+        "About 150 questions"
+      ],
+      "correctIndex": 1,
+      "explanation": "Indiana's state operator exams contain about 100 questions, so a practice session of that size approximates the exam length.",
+      "steps": null
+    },
+    "set": {
+      "question": "A drinking water study group covers source water, filtration, disinfection and chemical feed. If the group answers 25 practice questions per topic, how many questions does it complete?",
+      "explanation": "Four topics times 25 questions gives 100 practice questions. This total comes from the group’s study plan. Confirm the current exam instructions with IDEM."
+    },
+    "keyChanged": false,
+    "reason": "IDEM identifies five treatment exams and three distribution exams but does not establish the question count for these drinking water exams on its certification page. Use an explicit practice exercise. https://www.in.gov/idem/cleanwater/drinking-water/drinking-water-operator-certification/"
+  },
+  {
+    "bankKey": "in-water-distribution",
+    "questionNum": 7,
+    "expected": {
+      "question": "A training coordinator is making a chart of Indiana's WT certification program. How many drinking water treatment operator grades should the chart show?",
+      "options": [
+        "Three grades",
+        "Five grades",
+        "Ten grades",
+        "Six grades"
+      ],
+      "correctIndex": 3,
+      "explanation": "Indiana has six WT grades for drinking water treatment plant operators. The distribution grade family has three grades.",
+      "steps": null
+    },
+    "set": {
+      "question": "A distribution operator separates the WT plant grades from DSS, DSM and DSL on a training chart. Counting the emerging-technology classification, how many grades belong in the WT column of IDEM’s Table 1.4?",
+      "explanation": "Table 1.4 of Indiana’s Transmission and Distribution Manual includes six WT plant grades, WT1 through WT6. IDEM lists five treatment exams. DSS, DSM and DSL are the three distribution classifications."
+    },
+    "keyChanged": false,
+    "reason": "IDEM lists five water treatment exams. Its Transmission and Distribution Manual, Table 1.4, also lists WT6 as a special plant classification. Distinguish plant grades from exams. https://www.in.gov/idem/cleanwater/files/dw_ops_idwot_dist_manual.pdf https://www.in.gov/idem/cleanwater/drinking-water/drinking-water-operator-certification/"
+  },
+  {
+    "bankKey": "in-water-distribution",
+    "questionNum": 14,
+    "expected": {
+      "question": "A trainer wants a mock exam close to the usual length of the IDEM operator exam. How many questions should the trainer plan for?",
+      "options": [
+        "About 70 questions",
+        "About 50 questions",
+        "About 150 questions",
+        "About 100 questions"
+      ],
+      "correctIndex": 3,
+      "explanation": "IDEM operator exams have about 100 questions. The number 70 refers to the passing percentage, not the usual question count.",
+      "steps": null
+    },
+    "set": {
+      "question": "A distribution trainer assigns 30 practice questions on mains, 25 on pumping, 25 on storage and 20 on backflow prevention. How many questions are in the set?",
+      "explanation": "Adding 30 + 25 + 25 + 20 gives 100 questions. The trainer chose this practice length. Check the current IDEM instructions for the distribution exam."
+    },
+    "keyChanged": false,
+    "reason": "IDEM identifies five treatment exams and three distribution exams but does not establish the question count for these drinking water exams on its certification page. Use an explicit practice exercise. https://www.in.gov/idem/cleanwater/drinking-water/drinking-water-operator-certification/"
+  },
+  {
+    "bankKey": "in-wastewater-treatment",
+    "questionNum": 13,
+    "expected": {
+      "question": "Approximately how many questions are on a typical Indiana wastewater treatment operator certification exam?",
+      "options": [
+        "About 125 questions",
+        "About 150 questions",
+        "About 100 questions",
+        "About 75 questions"
+      ],
+      "correctIndex": 2,
+      "explanation": "A typical Indiana wastewater treatment operator certification exam has about 100 questions. This is an approximate count, not an exact count for each exam form.",
+      "steps": null
+    },
+    "set": {
+      "question": "An operator is preparing for the Indiana municipal Class II wastewater exam. Which practice length matches the number of multiple-choice questions IDEM specifies for that exam?",
+      "explanation": "Municipal Classes I, II, III and IV each have 100 multiple-choice questions. The municipal I-SP stabilization pond exam has 50 questions."
+    },
+    "keyChanged": false,
+    "reason": "IDEM gives an exact count by exam. Specify a municipal class to avoid confusing the 100-question exams with the 50-question I-SP and A-SO exams. https://www.in.gov/idem/cleanwater/wastewater-compliance/wastewater-operator-certification-and-continuing-education/wastewater-certification-information"
+  }
+]

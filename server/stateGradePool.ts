@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import { TRPCError } from "@trpc/server";
 import { canSnapshotMockSteps, selectMappedMockQuestions } from "./mockExamSession";
+import { indiana, indianaVersions } from "./indianaGradePlans";
+import { indianaMockSupplement } from "./indianaMockSupplement";
 import { miMockSupplement } from "./miMockSupplement";
 import { ncMockSupplement } from "./ncMockSupplement";
 import { michigan, miVersions, northCarolina, ncVersions } from "./stateGradePlans";
@@ -30,12 +32,13 @@ export function selectStateGradeQuestions<T extends Candidate>(
   courseKey: string, grade: string, pool: readonly T[], random = Math.random,
 ): (T | ReserveRow)[] {
   const mi = courseKey === "mi-wastewater-treatment";
-  const forms = mi ? michigan : northCarolina;
-  if ((!mi && courseKey !== "nc-water-treatment") || !Object.hasOwn(forms, grade)) {
+  const isIndiana = courseKey === "in-wastewater-treatment";
+  const forms = mi ? michigan : isIndiana ? indiana : northCarolina;
+  if ((!mi && !isIndiana && courseKey !== "nc-water-treatment") || !Object.hasOwn(forms, grade)) {
     throw new TRPCError({ code: "BAD_REQUEST", message: "Unsupported grade for this course." });
   }
   try {
-    const versions = mi ? miVersions : ncVersions;
+    const versions = mi ? miVersions : isIndiana ? indianaVersions : ncVersions;
     const seen = new Set<number>();
     const eligible: (T | ReserveRow)[] = [];
     for (const row of pool) {
@@ -45,10 +48,10 @@ export function selectStateGradeQuestions<T extends Candidate>(
       seen.add(row.id);
       if (versions[row.id] && matchesReviewedVersion(row, versions[row.id])) eligible.push(row);
     }
-    eligible.push(...(mi ? miMockSupplement() : ncMockSupplement()));
+    eligible.push(...(mi ? miMockSupplement() : isIndiana ? indianaMockSupplement() : ncMockSupplement()));
 
     const used = new Set<number>();
-    const sizes = mi ? [50, 25] : [grade.startsWith("A-") ? 70 : 45];
+    const sizes = mi ? [50, 25] : isIndiana ? [100] : [grade.startsWith("A-") ? 70 : 45];
     const sections = forms[grade];
     if (sections.length !== sizes.length) throw new Error("Invalid section count");
     return sections.flatMap((section, i) => {

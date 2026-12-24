@@ -518,6 +518,7 @@ export const appRouter = router({
         return { mode: anonymous ? "anonymous" as const : "owned" as const,
           sessionId: manifest.sessionId, examType: manifest.examType, courseKey: manifest.courseKey,
           municipalGrade: manifest.municipalGrade, region: manifest.extendedState ?? manifest.pretestState ?? manifest.timerState,
+          wisconsinThreshold: manifest.wisconsinThreshold,
           extended: !!manifest.extendedState, deadline: manifest.deadline, preview: manifest.preview,
           questionNums: manifest.questionNums, questions: snapshot?.map(q => activeMockQuestion({ ...q, id: q.questionNum })) ?? null };
       }),
@@ -643,7 +644,7 @@ export const appRouter = router({
             selected = selectCaliforniaGradeQuestions(spec.courseKey, grade, pool);
           } else if (grade === "WS3") {
             selected = selectWs3Questions(pool);
-          } else if (spec.municipalGrade && (spec.courseKey === "mi-wastewater-treatment" || spec.courseKey === "nc-water-treatment")) {
+          } else if (spec.municipalGrade && (spec.courseKey === "mi-wastewater-treatment" || spec.courseKey === "nc-water-treatment" || spec.municipalGrade.startsWith("IN-"))) {
             selected = selectStateGradeQuestions(spec.courseKey, spec.municipalGrade, pool);
           } else if (spec.municipalGrade) {
             selected = selectMunicipalGradeQuestions(spec.courseKey, spec.municipalGrade, pool);
@@ -711,7 +712,7 @@ export const appRouter = router({
         try {
           form = drawForm();
         } catch (error) {
-          if (!(spec.pretestState || spec.extendedState || spec.municipalGrade === "WS3" || spec.municipalGrade?.startsWith("OH-")) || !(error instanceof MockReviewTooLargeError)) throw error;
+          if (!(spec.pretestState || spec.extendedState || spec.municipalGrade === "WS3" || spec.municipalGrade?.startsWith("OH-") || spec.municipalGrade?.startsWith("IN-")) || !(error instanceof MockReviewTooLargeError)) throw error;
           if (regionalWater) pool = compactWaterPool(pool, targets, spec.count);
           if ((spec.pretestState === "HI" || spec.extendedState) && blueprint)
             pool = compactClassifiedPool(pool, selectBlueprintQuestions(pool, blueprint, count), spec.count);

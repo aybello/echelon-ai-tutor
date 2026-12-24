@@ -1,12 +1,16 @@
 import { getCourseByKey } from "@shared/courseRegistry";
 import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 import { usCourseHref } from "@shared/usExamRouting";
+import { usMockFormat } from "@shared/usMockFormat";
 import { municipalMock } from "@shared/municipalMock";
 import type { CoursePaths, StudyPath } from "./types";
 
 // Route only the individual state banks in this release. Shared passes can
 // have the same subject and level but have different chapters and permissions.
 const courses = new Set([
+  "in-water-treatment", "in-water-distribution", "in-wastewater-treatment",
+  "mi-water-treatment", "mi-water-distribution", "mi-wastewater-treatment",
+  "wi-water-treatment", "wi-water-distribution", "wi-wastewater-general", "wi-wastewater-ss-basic",
   "oh-water-treatment", "oh-water-distribution", "oh-wastewater-treatment", "oh-wastewater-collection",
   "il-water-supply", "il-wastewater-treatment", "il-wastewater-collection",
   "nc-water-treatment", "nc-water-distribution", "nc-wastewater-treatment", "nc-wastewater-collection",
@@ -23,6 +27,9 @@ export async function loadStudyPaths(key: string): Promise<StudyPath[]> {
   if (!bank) return [];
   let data: CoursePaths;
   switch (bank.stateCode) {
+    case "IN": data = (await import("./in")).default; break;
+    case "MI": data = (await import("./mi")).default; break;
+    case "WI": data = (await import("./wi")).default; break;
     case "OH": data = (await import("./oh")).default; break;
     case "IL": data = (await import("./il")).default; break;
     case "NC": data = (await import("./nc")).default; break;
@@ -67,23 +74,59 @@ export function pathPractice(key: string, path: StudyPath, index: number) {
   return base + "&" + new URLSearchParams({ module: step.module, fromStudyPath: path.id, step: String(index+1) });
 }
 
-export function returnToPath(key: string, search: string) {
-  const query = new URLSearchParams(search);
+function readBookmark(key: string, query: URLSearchParams) {
   const id = query.get("fromStudyPath");
   const step = query.get("step");
   if (!id || !/^[a-z0-9-]{1,48}$/.test(id) || query.getAll("fromStudyPath").length !== 1 ||
     !step || !/^[1-9]\d?$/.test(step) || query.getAll("step").length !== 1 || query.has("province") ||
     query.getAll("country").length !== 1 || query.get("country") !== "US" ||
-    query.getAll("state").length !== 1 || query.get("state") !== studyBank(key)?.stateCode) return pathHref(key);
-  return pathHref(key, id, Number(step));
+    query.getAll("state").length !== 1 || query.get("state") !== studyBank(key)?.stateCode) return;
+  return { id, step: Number(step) };
 }
 
-// Only offer a specific exam when the course actually has that grade.
-// Ohio IV management cases and the Illinois paths stay study-only.
-export function pathMock(key: string, path: StudyPath) {
+export function returnToPath(key: string, search: string) {
+  const mark = readBookmark(key, new URLSearchParams(search));
+  return mark ? pathHref(key, mark.id, mark.step) : pathHref(key);
+}
+
+// Dedicated Wisconsin courses already resolve to one subject. Other states
+// must map a study selection to a real choice on the same mock route.
+const wisconsinPaths = new Map([
+  ["wi-water-treatment", "subclass-s"], ["wi-water-distribution", "subclass-d"],
+  ["wi-wastewater-general", "basic-general"], ["wi-wastewater-ss-basic", "ss-basic"],
+]);
+const ohioSubjects = new Map([
+  ["oh-water-treatment", "supply"], ["oh-water-distribution", "distribution"],
+  ["oh-wastewater-treatment", "reclamation"], ["oh-wastewater-collection", "collection"],
+]);
+
+export function pathMock(key: string, path: Pick<StudyPath, "id">) {
   const base = studyBase(key, "mock");
   if (!base) return;
-  const grade = key.startsWith("oh-") ? "oh-" + path.id.split("-").at(-1) : path.id;
-  const choice = municipalMock(key)?.choices.find(c => !c.written && c.grade.toLowerCase() === grade);
-  if (choice && !choice.written) return { href: base + "&grade=" + choice.grade, count: choice.count };
+  if (wisconsinPaths.get(key) === path.id) {
+    const format = usMockFormat(key);
+    if (format) return { href: base, written: false, count: format.count,
+      detail: "Aim for " + Math.ceil(format.count * format.passThreshold) + " of " + format.count +
+        " correct (" + Math.round(format.passThreshold * 100) + "%). The three-hour practice timer covers one subject. A DNR paper session may include multiple exams." };
+    return;
+  }
+  const subject = ohioSubjects.get(key);
+  const choice = municipalMock(key)?.choices.find(c => {
+    if (subject) return path.id === subject + "-" + c.grade.slice(3).toLowerCase();
+    if (key === "in-wastewater-treatment" && c.grade.startsWith("IN-"))
+      return c.grade.slice(3).toLowerCase() === path.id;
+    return c.grade.toLowerCase() === path.id;
+  });
+  if (choice) return { href: base + "&grade=" + choice.grade, written: !!choice.written,
+    count: choice.written ? undefined : choice.count, detail: choice.description };
+}
+
+// A chapter started from a plan should lead to the corresponding mock. A
+// standalone quiz, conflicting URL or unknown selection keeps the normal link.
+export function practiceMockHref(key: string, search: string) {
+  const query = new URLSearchParams(search);
+  if (!query.has("fromStudyPath") || query.has("grade") || query.has("mode") ||
+      query.getAll("module").length !== 1 || !query.get("module")) return;
+  const mark = readBookmark(key, query);
+  if (mark) return pathMock(key, mark)?.href;
 }
