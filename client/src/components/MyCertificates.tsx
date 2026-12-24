@@ -19,7 +19,7 @@ const BAND_LABELS: Record<CertificateStatusBand, string> = {
 };
 
 /**
- * The operator's own provincial certificates, as tracked by their
+ * The operator's own regulatory credentials, as tracked by their
  * organization's manager. Renders nothing when no certificates are on file,
  * so the account page is unchanged for learners without a tracked register.
  * The operator also receives the same 90/60/30/7/0-day email alerts as their
@@ -33,10 +33,10 @@ export function MyCertificates() {
   return (
     <Card className="mt-6">
       <CardHeader>
-        <CardTitle>My Certificates</CardTitle>
+        <CardTitle>My certificates and licenses</CardTitle>
         <p className="mt-1 text-sm text-slate-600">
-          Your provincial certificates as tracked by your organization. You and your managers are
-          emailed at 90, 60, 30, and 7 days before a certificate expires, and on the expiry date.
+          Your organization tracks these dates. Check renewal requirements with your issuing authority.
+          Reminders are scheduled 90, 60, 30 and 7 days before expiration and on the date itself.
         </p>
       </CardHeader>
       <CardContent>

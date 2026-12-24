@@ -1,4 +1,5 @@
-import { useMemo, useRef, useState } from "react";
+import { createPortal, flushSync } from "react-dom";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
 import { Download, FileText, Pencil, Plus, RotateCw, Search, Trash2, Upload } from "lucide-react";
 import { trpc } from "@/lib/trpc";
@@ -16,6 +17,10 @@ import {
 } from "@/components/ui/dialog";
 import {
   CERTIFICATE_TYPES,
+  parseUsLicense,
+  changingLinkedLicense,
+  usLicenseType,
+  US_LICENSE_TITLE_LIMIT,
   guessCertificateCsvMapping,
   parseCsv,
   validateCertificateCsv,
@@ -23,9 +28,12 @@ import {
   CERTIFICATE_STATUS_LABELS,
   type CertificateStatusBand,
 } from "@shared/certificates";
+import { US_STATE_NAMES, usStateIdentity } from "@shared/usStateNames";
 import { toast } from "sonner";
 
 interface CertificatesPanelProps {
+  organization: string;
+  region?: "US" | "CA";
   orgId: number;
 }
 
@@ -48,6 +56,7 @@ type CertificateRow = {
   version: number;
   operatorName: string;
   certificateLabel: string;
+  certificateType: string;
   certificateNumber: string;
   issuedAt: Date | string | null;
   expiresAt: Date | string;
@@ -56,6 +65,7 @@ type CertificateRow = {
   courseKey: string | null;
   coursePath: string | null;
   operatorMemberId: number | null;
+  operatorUserId?: number | null;
   rosterReviewStatus: string;
   followUpOwner: string | null;
   followUpStatus: string;
@@ -63,7 +73,7 @@ type CertificateRow = {
 
 function csvCell(value: unknown): string {
   let text = String(value ?? "");
-  if (/^[\u0000-\u001f]*[=+\-@]/.test(text)) text = `'${text}`;
+  if (/^[\s\u0000-\u001f]*[=+\-@]/.test(text)) text = `'${text}`;
   return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
@@ -97,6 +107,7 @@ interface CertFormState {
   operatorName: string;
   operatorEmail: string;
   certificateType: string;
+  state: string;
   certificateNumber: string;
   issuedAt: string;
   expiresAt: string;
@@ -106,12 +117,24 @@ const EMPTY_FORM: CertFormState = {
   operatorName: "",
   operatorEmail: "",
   certificateType: "oit",
+  state: "",
   certificateNumber: "",
   issuedAt: "",
   expiresAt: "",
 };
 
-export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
+function StateDirectoryLink({ type }: { type: string }) {
+  const state = usStateIdentity(parseUsLicense(type)?.state);
+  return state ? <Link href={`/us/states/${state.slug}`} className="text-blue-700 underline">
+    {state.name} requirements
+  </Link> : <span className="text-amber-800">Edit to add the state</span>;
+}
+
+export function CertificatesPanel({ orgId, organization, region = "CA" }: CertificatesPanelProps) {
+  const us = region === "US";
+  const formId = useId();
+  const emptyForm = us ? { ...EMPTY_FORM, certificateType: "" } : EMPTY_FORM;
+  const noun = us ? "license" : "certificate";
   const utils = trpc.useUtils();
   const listQuery = trpc.certificates.list.useQuery(
     { orgId },
@@ -126,9 +149,24 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
     { retry: false }
   );
 
+  // Reminder links can arrive before the dashboard has resolved its organization.
+  useEffect(() => {
+    if (window.location.hash === "#certificates") {
+      document.getElementById("certificates")?.scrollIntoView({ block: "start" });
+    }
+  }, [orgId]);
+
+  const [printing, setPrinting] = useState(false);
+  function printRegister() {
+    // The dashboard prints its own aggregate report. Isolate this export
+    // from that template, all other organizations and every hidden dialog.
+    flushSync(() => setPrinting(true));
+    try { window.print(); } finally { setPrinting(false); }
+  }
   const [formOpen, setFormOpen] = useState(false);
+  const [confirmedHolder, setConfirmedHolder] = useState("");
   const [editing, setEditing] = useState<CertificateRow | null>(null);
-  const [form, setForm] = useState<CertFormState>(EMPTY_FORM);
+  const [form, setForm] = useState<CertFormState>(emptyForm);
   const [renewing, setRenewing] = useState<CertificateRow | null>(null);
   const [renewExpiry, setRenewExpiry] = useState("");
   const [renewIssued, setRenewIssued] = useState("");
@@ -150,12 +188,14 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
   const [mapping, setMapping] = useState<{
     operatorName: number;
     certificateType: number;
+    state: number;
     certificateNumber: number;
     expiresAt: number;
     issuedAt: number | -1;
   }>({
     operatorName: 0,
     certificateType: 1,
+    state: -1,
     certificateNumber: 2,
     expiresAt: 3,
     issuedAt: -1,
@@ -171,9 +211,9 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
 
   const createMutation = trpc.certificates.create.useMutation({
     onSuccess: () => {
-      toast.success("Certificate added.");
+      toast.success(us ? "License added." : "Certificate added.");
       setFormOpen(false);
-      setForm(EMPTY_FORM);
+      setForm(emptyForm);
       invalidate();
     },
     onError: error => toast.error(error.message),
@@ -181,7 +221,7 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
 
   const updateMutation = trpc.certificates.update.useMutation({
     onSuccess: () => {
-      toast.success("Certificate updated.");
+      toast.success(us ? "License updated." : "Certificate updated.");
       setEditing(null);
       invalidate();
     },
@@ -190,7 +230,7 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
 
   const removeMutation = trpc.certificates.remove.useMutation({
     onSuccess: () => {
-      toast.success("Certificate removed.");
+      toast.success(us ? "License removed." : "Certificate removed.");
       setConfirmRemove(null);
       invalidate();
     },
@@ -200,9 +240,9 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
   const renewMutation = trpc.certificates.renew.useMutation({
     onSuccess: result => {
       toast.success(
-        result.coursePath
+        !us && result.coursePath
           ? `Renewed. Renewal prep course: ${result.certificateLabel} — open it from the row's course link.`
-          : "Certificate renewed."
+          : "Renewal date recorded."
       );
       setRenewing(null);
       invalidate();
@@ -214,7 +254,7 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
     onSuccess: result => {
       if (result.failures.length === 0) {
         toast.success(
-          `Imported ${result.imported} certificate${result.imported === 1 ? "" : "s"}.`
+          `Imported ${result.imported} ${noun}${result.imported === 1 ? "" : "s"}.`
         );
       } else {
         toast.warning(
@@ -274,17 +314,18 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
   );
 
   const openAdd = () => {
-    setForm(EMPTY_FORM);
+    setForm(emptyForm);
     setFormOpen(true);
   };
 
   const openEdit = (row: CertificateRow) => {
+    setConfirmedHolder("");
+    const license = parseUsLicense(row.certificateType);
     setForm({
       operatorName: row.operatorName,
       operatorEmail: "",
-      certificateType:
-        CERTIFICATE_TYPES.find(t => t.label === row.certificateLabel)?.key ??
-        "oit",
+      state: license?.state ?? "",
+      certificateType: us ? license?.title ?? "" : row.certificateType,
       certificateNumber: row.certificateNumber,
       issuedAt: toDateInputValue(row.issuedAt),
       expiresAt: toDateInputValue(row.expiresAt),
@@ -292,24 +333,37 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
     setEditing(row);
   };
 
+  const holderCheck = us && editing && changingLinkedLicense(editing, {
+    operatorName: form.operatorName, certificateNumber: form.certificateNumber,
+    certificateType: usLicenseType(form.state, form.certificateType) ?? "",
+  }) ? JSON.stringify([editing.id, form.operatorName, form.state, form.certificateType, form.certificateNumber]) : "";
+  const needsConfirmation = !!holderCheck && confirmedHolder !== holderCheck;
   const submitForm = () => {
+    if (needsConfirmation) return;
     if (
       !form.operatorName.trim() ||
       !form.certificateNumber.trim() ||
       !form.expiresAt
     ) {
       toast.error(
-        "Operator name, certificate number, and expiry date are required."
+        `Operator name, ${noun} number and expiry date are required.`
       );
+      return;
+    }
+    const certificateType = us ? usLicenseType(form.state, form.certificateType) : form.certificateType;
+    if (!certificateType) {
+      toast.error("Select the issuing state and enter the license title printed on the document.");
       return;
     }
     if (editing) {
       updateMutation.mutate({
+        ...(holderCheck ? { confirmSameHolder: true } : {}),
+        ...(us && form.operatorEmail ? { operatorEmail: form.operatorEmail } : {}),
         orgId,
         id: editing.id,
         expectedVersion: editing.version,
         operatorName: form.operatorName,
-        certificateType: form.certificateType,
+        certificateType,
         certificateNumber: form.certificateNumber,
         issuedAt: form.issuedAt ? new Date(`${form.issuedAt}T00:00:00Z`) : null,
         expiresAt: new Date(`${form.expiresAt}T00:00:00Z`),
@@ -319,7 +373,7 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
         orgId,
         operatorName: form.operatorName,
         ...(form.operatorEmail ? { operatorEmail: form.operatorEmail } : {}),
-        certificateType: form.certificateType,
+        certificateType,
         certificateNumber: form.certificateNumber,
         issuedAt: form.issuedAt ? new Date(`${form.issuedAt}T00:00:00Z`) : null,
         expiresAt: new Date(`${form.expiresAt}T00:00:00Z`),
@@ -339,21 +393,17 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
       const headers = rows[0] ?? [];
       setCsvHeaders(headers);
       const guessed = guessCertificateCsvMapping(headers);
-      setMapping({
+      const next = {
+        state: guessed.state ?? -1,
         operatorName: guessed.operatorName ?? 0,
         certificateType: guessed.certificateType ?? 1,
         certificateNumber: guessed.certificateNumber ?? 2,
         expiresAt: guessed.expiresAt ?? 3,
         issuedAt: guessed.issuedAt ?? -1,
-      });
+      };
+      setMapping(next);
       setCsvText(text);
-      setCsvPreview(validateCertificateCsv(text, {
-        operatorName: guessed.operatorName ?? 0,
-        certificateType: guessed.certificateType ?? 1,
-        certificateNumber: guessed.certificateNumber ?? 2,
-        expiresAt: guessed.expiresAt ?? 3,
-        ...(guessed.issuedAt != null && guessed.issuedAt >= 0 ? { issuedAt: guessed.issuedAt } : {}),
-      }));
+      refreshPreview(next, text);
     } catch (error) {
       if (generation !== csvReadGeneration.current) return;
       toast.error(
@@ -363,13 +413,14 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
   };
 
   const submitImport = () => {
-    if (!csvText) return;
+    if (!csvText || !csvPreview?.validRows.length) return;
     const generation = csvReadGeneration.current;
     csvSubmittedGeneration.current = generation;
     importMutation.mutate({
       orgId,
       csvText,
       mapping: {
+        ...(us ? { state: mapping.state } : {}),
         operatorName: mapping.operatorName,
         certificateType: mapping.certificateType,
         certificateNumber: mapping.certificateNumber,
@@ -385,24 +436,27 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
     }, onError: () => { csvSubmittedGeneration.current = null; } });
   };
 
-  const refreshPreview = (nextMapping = mapping) => {
-    if (!csvText) return;
+  const refreshPreview = (nextMapping = mapping, text = csvText) => {
+    if (!text) return;
     try {
       const canonicalMapping = {
+        ...(us ? { state: nextMapping.state } : {}),
         operatorName: nextMapping.operatorName,
         certificateType: nextMapping.certificateType,
         certificateNumber: nextMapping.certificateNumber,
         expiresAt: nextMapping.expiresAt,
         ...(nextMapping.issuedAt >= 0 ? { issuedAt: nextMapping.issuedAt } : {}),
       };
-      setCsvPreview(validateCertificateCsv(csvText, canonicalMapping));
+      setCsvPreview(validateCertificateCsv(text, canonicalMapping, region));
     } catch (error) {
       setCsvPreview(null);
       toast.error(error instanceof Error ? error.message : "Could not validate this CSV.");
     }
   };
 
-  const downloadTemplate = () => saveTextFile("Operator name,Certificate type,Certificate number,Expiry date,Issue date (optional)\nAva Chen,Class 1 Water Treatment,ON-1001,2027-03-31,2022-04-01\n", "echelon-certificate-import-template.csv");
+  const downloadTemplate = () => saveTextFile(us
+    ? "Operator name,Issuing state,License title,License number,Expiry date,Issue date (optional)\nExample Operator,TX,Water Operator Class D,TX-1001,2028-03-31,2025-04-01\n"
+    : "Operator name,Certificate type,Certificate number,Expiry date,Issue date (optional)\nAva Chen,Class 1 Water Treatment,ON-1001,2027-03-31,2022-04-01\n", "echelon-certificate-import-template.csv");
 
   const uploadEvidence = async (file: File) => {
     if (!workflowRow) return;
@@ -420,20 +474,33 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
   const summary = summaryQuery.data;
   const visibleRows = rows.filter(row => {
     const matchesStatus = statusFilter === "all" || (statusFilter === "action" ? row.statusBand !== "current" || (!row.operatorMemberId && row.rosterReviewStatus !== "reviewed_unmatched") || row.rosterReviewStatus === "needs_review" : statusFilter === "unmatched" ? !row.operatorMemberId : statusFilter === "within90" ? row.statusBand === "within30" || row.statusBand === "within90" : row.statusBand === statusFilter);
-    const haystack = `${row.operatorName} ${row.certificateLabel} ${row.certificateNumber}`.toLowerCase();
+    const state = usStateIdentity(parseUsLicense(row.certificateType)?.state);
+    const haystack = `${state?.name ?? ""} ${row.operatorName} ${row.certificateLabel} ${row.certificateNumber}`.toLowerCase();
     return matchesStatus && haystack.includes(search.trim().toLowerCase());
   });
   const errorCsv = csvPreview?.failures.length ? ["Row,Original values,Failure reason", ...csvPreview.failures.map(f => [f.rowNumber, f.raw.join(" | "), f.reason].map(csvCell).join(","))].join("\n") : "";
   const blankCsvRows = csvText ? parseCsv(csvText).slice(1).filter(row => row.every(cell => cell.trim() === "")).length : 0;
   const linkState = (row: CertificateRow) => row.operatorMemberId ? "Exact roster match" : row.rosterReviewStatus === "reviewed_unmatched" ? "Unmatched — reviewed" : "Unmatched — review needed";
-  const exportRows = ["Operator,Certificate,Number,Issue date,Expiry date,Status,Link state,Follow-up owner,Follow-up status", ...visibleRows.map(row => [row.operatorName, row.certificateLabel, row.certificateNumber, formatDate(row.issuedAt), formatDate(row.expiresAt), BAND_LABELS[row.statusBand], linkState(row), row.followUpOwner ?? "", row.followUpStatus].map(csvCell).join(","))].join("\n");
+  const exportRows = [
+    us ? "Operator,Issuing state,License title,License number,Issue date,Expiry date,Status,Link state,Follow-up owner,Follow-up status"
+      : "Operator,Certificate,Number,Issue date,Expiry date,Status,Link state,Follow-up owner,Follow-up status",
+    ...visibleRows.map(row => {
+      const license = parseUsLicense(row.certificateType);
+      return [
+        row.operatorName, ...(us ? [license?.state ?? "", license?.title ?? row.certificateLabel] : [row.certificateLabel]),
+        row.certificateNumber, us ? toDateInputValue(row.issuedAt) : formatDate(row.issuedAt),
+        us ? toDateInputValue(row.expiresAt) : formatDate(row.expiresAt),
+        BAND_LABELS[row.statusBand], linkState(row), row.followUpOwner ?? "", row.followUpStatus,
+      ].map(csvCell).join(",");
+    }),
+  ].join("\n");
 
   const formFields = (
-    <div className="space-y-3">
-      {!editing && (
+    <div className="space-y-4 [&_input]:mt-2 [&_select]:mt-2">
+      {(!editing || (us && !editing.operatorMemberId && !editing.operatorUserId)) && (
         <div>
-          <label className="text-sm font-medium">Operator (from roster)</label>
-          <select
+          <label htmlFor={formId + "-roster"} className="text-sm font-medium">Operator (from roster)</label>
+          <select id={formId + "-roster"}
             className="mt-1 w-full rounded-md border px-3 py-2 text-sm"
             value={form.operatorEmail}
             onChange={e => {
@@ -455,18 +522,30 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
         </div>
       )}
       <div>
-        <label className="text-sm font-medium">
-          Operator name (as on the certificate)
+        <label htmlFor={formId + "-operator"} className="text-sm font-medium">
+          Operator name (as on the {noun})
         </label>
-        <Input
+        <Input id={formId + "-operator"}
           className="mt-1"
           value={form.operatorName}
           onChange={e => setForm(f => ({ ...f, operatorName: e.target.value }))}
         />
       </div>
-      <div>
-        <label className="text-sm font-medium">Certificate type</label>
-        <select
+      {us ? <>
+        <label className="block text-sm font-medium">Issuing state
+          <select className="mt-2 min-h-11 w-full rounded-md border px-3 text-sm"
+            value={form.state} onChange={e => setForm(f => ({ ...f, state: e.target.value }))}>
+            <option value="">Choose a state</option>
+            {US_STATE_NAMES.map(item => <option key={item.code} value={item.code}>{item.name}</option>)}
+          </select>
+        </label>
+        <label className="block text-sm font-medium">License title and grade
+          <Input className="mt-2" placeholder="e.g. Water Operator Class D" maxLength={US_LICENSE_TITLE_LIMIT}
+            value={form.certificateType} onChange={e => setForm(f => ({ ...f, certificateType: e.target.value }))} />
+        </label>
+      </> : <div>
+        <label htmlFor={formId + "-type"} className="text-sm font-medium">Certificate type</label>
+        <select id={formId + "-type"}
           className="mt-1 w-full rounded-md border px-3 py-2 text-sm"
           value={form.certificateType}
           onChange={e =>
@@ -479,10 +558,10 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
             </option>
           ))}
         </select>
-      </div>
+      </div>}
       <div>
-        <label className="text-sm font-medium">Certificate number</label>
-        <Input
+        <label htmlFor={formId + "-number"} className="text-sm font-medium">{us ? "License number" : "Certificate number"}</label>
+        <Input id={formId + "-number"}
           className="mt-1"
           value={form.certificateNumber}
           onChange={e =>
@@ -492,8 +571,8 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
       </div>
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="text-sm font-medium">Issue date (optional)</label>
-          <Input
+          <label htmlFor={formId + "-issued"} className="text-sm font-medium">Issue date (optional)</label>
+          <Input id={formId + "-issued"}
             className="mt-1"
             type="date"
             value={form.issuedAt}
@@ -501,8 +580,8 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
           />
         </div>
         <div>
-          <label className="text-sm font-medium">Expiry date</label>
-          <Input
+          <label htmlFor={formId + "-expiry"} className="text-sm font-medium">Expiry date</label>
+          <Input id={formId + "-expiry"}
             className="mt-1"
             type="date"
             value={form.expiresAt}
@@ -515,24 +594,51 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
 
   return (
     <Card className="mt-6">
+      {printing && createPortal(
+        <section data-certificate-print="">
+          <style>{`
+            [data-certificate-print] { display: none; }
+            @media print {
+              body > :not([data-certificate-print]) { display: none !important; }
+              body [data-certificate-print] { display: block; color: #123457; font: 11pt/1.4 sans-serif; }
+              body [data-certificate-print], body [data-certificate-print] * { visibility: visible !important; }
+              [data-certificate-print] table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 9pt; }
+              [data-certificate-print] :is(th,td) { padding: 7px; text-align: left; vertical-align: top; overflow-wrap: anywhere; border-bottom: 1px solid #aac1d4; }
+              [data-certificate-print] tr { break-inside: avoid; }
+            }
+          `}</style>
+          <h1>{organization} — {us ? "License" : "Certificate"} register</h1>
+          <p>Generated {formatDate(new Date())} UTC · {visibleRows.length} of {rows.length} records · Organization records only. Verify with the issuing authority.</p>
+          <table>
+            <thead><tr>
+              {["Operator", us ? "State and license" : "Certificate", "Number", "Issued", "Expires", "Status", "Follow-up"].map(label =>
+                <th key={label}>{label}</th>)}
+            </tr></thead>
+            <tbody>{visibleRows.map(row => <tr key={row.id}>
+              <td>{row.operatorName}</td><td>{row.certificateLabel}</td><td>{row.certificateNumber}</td>
+              <td>{formatDate(row.issuedAt)}</td><td>{formatDate(row.expiresAt)}</td>
+              <td>{BAND_LABELS[row.statusBand]}</td><td>{row.followUpOwner} {row.followUpStatus?.replaceAll("_", " ")}</td>
+            </tr>)}</tbody>
+          </table>
+        </section>, document.body)}
       <CardHeader>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <CardTitle>Licence Expiry Tracking</CardTitle>
-            <p className="mt-1 text-sm text-slate-600">
-              Your operators' provincial certificates and when they expire.
-              Managers and operators are emailed at 90, 60, 30, and 7 days
-              before expiry, and on the expiry date.
+            <CardTitle>{us ? "Operator license renewals" : "Licence Expiry Tracking"}</CardTitle>
+            <p className="mt-2 max-w-2xl text-sm text-slate-600">
+              {us ? "Track the state, license and expiration date shown on each operator’s credential. Confirm renewal requirements with the issuing authority."
+                : "Track your operators’ provincial certificates and when they expire."}
+              {" "}Reminders are scheduled for managers and linked operators at 90, 60, 30 and 7 days before expiration and on the expiration date.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
             <Button type="button" variant="ghost" onClick={downloadTemplate}>
               <Download className="mr-2 h-4 w-4" /> CSV template
             </Button>
-            <Button type="button" variant="outline" onClick={() => { saveTextFile(exportRows, `certificate-register-${new Date().toISOString().slice(0, 10)}.csv`); }}>
+            <Button type="button" variant="outline" disabled={!visibleRows.length} onClick={() => { saveTextFile(exportRows, `certificate-register-${new Date().toISOString().slice(0, 10)}.csv`); }}>
               <Download className="mr-2 h-4 w-4" /> Export register
             </Button>
-            <Button type="button" variant="outline" onClick={() => window.print()}>
+            <Button type="button" variant="outline" disabled={!visibleRows.length} onClick={printRegister}>
               <FileText className="mr-2 h-4 w-4" /> Print / PDF
             </Button>
             <Button
@@ -554,7 +660,7 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
               }}
             />
             <Button type="button" onClick={openAdd}>
-              <Plus className="mr-2 h-4 w-4" /> Add certificate
+              <Plus className="mr-2 h-4 w-4" /> Add {noun}
             </Button>
           </div>
         </div>
@@ -584,13 +690,15 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
           <div className="mb-4 rounded-lg border border-blue-200 bg-blue-50 p-4">
             <p className="text-sm font-medium">
               Match your spreadsheet columns, then import.
+              {us && " Use two-letter state codes or full state names. Imported licenses stay unlinked until you edit the record and select a roster member."}
             </p>
             <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {(
                 [
                   ["operatorName", "Operator name"],
-                  ["certificateType", "Certificate type"],
-                  ["certificateNumber", "Certificate number"],
+                  ...(us ? [["state", "Issuing state"]] as const : []),
+                  ["certificateType", us ? "License title" : "Certificate type"],
+                  ["certificateNumber", us ? "License number" : "Certificate number"],
                   ["expiresAt", "Expiry date"],
                   ["issuedAt", "Issue date (optional)"],
                 ] as const
@@ -601,6 +709,7 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
                   </label>
                   <select
                     className="mt-1 w-full rounded-md border px-2 py-1.5 text-sm"
+                    aria-label={label}
                     value={mapping[field]}
                     disabled={importMutation.isPending}
                     onChange={e => {
@@ -609,6 +718,7 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
                       refreshPreview(nextMapping);
                     }}
                   >
+                    {field === "state" && <option value={-1}>Choose a column</option>}
                     {field === "issuedAt" && (
                       <option value={-1}>Not in my sheet</option>
                     )}
@@ -626,11 +736,11 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
                 type="button"
                 size="sm"
                 onClick={submitImport}
-                disabled={importMutation.isPending}
+                disabled={importMutation.isPending || !csvPreview?.validRows.length}
               >
                 {importMutation.isPending
                   ? "Importing…"
-                  : "Import certificates"}
+                  : `Import ${noun}s`}
               </Button>
               <Button
                 type="button"
@@ -665,7 +775,7 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
         <div className="mb-4 flex flex-wrap items-center gap-2 border-b pb-4">
           <div className="relative min-w-[220px] flex-1">
             <Search className="absolute left-2 top-2.5 h-4 w-4 text-slate-500" />
-            <Input aria-label="Search certificate register" className="pl-8" placeholder="Search operator, certificate, or number" value={search} onChange={e => setSearch(e.target.value)} />
+            <Input aria-label="Search certificate register" className="pl-8" placeholder={us ? "Search name, state, license or number" : "Search operator, certificate, or number"} value={search} onChange={e => setSearch(e.target.value)} />
           </div>
           <select aria-label="Filter certificate register" className="rounded-md border px-3 py-2 text-sm" value={statusFilter} onChange={e => setStatusFilter(e.target.value)}>
             <option value="all">All records</option><option value="action">Action needed</option><option value="unmatched">Unmatched roster</option><option value="expired">Expired</option><option value="within30">30 days or less</option><option value="within90">90 days or less</option><option value="current">Current</option>
@@ -682,11 +792,11 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
           <p className="text-sm text-slate-500">Loading certificates…</p>
         ) : listQuery.isError ? (
           <p className="text-sm text-red-600">
-            Could not load the certificate register.
+            Could not load the {noun} register.
           </p>
         ) : visibleRows.length === 0 ? (
           <p className="text-sm text-slate-500">
-            {rows.length === 0 ? "No certificates tracked yet. Add them one at a time, or import the spreadsheet your team already keeps." : "No records match the current search or filter."}
+            {rows.length === 0 ? `No ${noun}s tracked yet. Add them one at a time, or import the spreadsheet your team already keeps.` : "No records match the current search or filter."}
           </p>
         ) : (
           <div className="overflow-x-auto">
@@ -694,11 +804,11 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
               <thead>
                 <tr className="border-b text-left text-xs uppercase tracking-wide text-slate-500">
                   <th className="py-2 pr-3">Operator</th>
-                  <th className="py-2 pr-3">Certificate</th>
+                  <th className="py-2 pr-3">{us ? "License" : "Certificate"}</th>
                   <th className="py-2 pr-3">Number</th>
                   <th className="py-2 pr-3">Expiry</th>
                   <th className="py-2 pr-3">Status</th>
-                  <th className="py-2 pr-3">Renewal prep</th>
+                  <th className="py-2 pr-3">{us ? "State information" : "Renewal prep"}</th>
                   <th className="py-2">Actions</th>
                 </tr>
               </thead>
@@ -728,7 +838,7 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
                       <div className="mt-1 text-xs text-slate-500">{linkState(row)}</div>
                     </td>
                     <td className="py-2 pr-3">
-                      {row.coursePath ? (
+                      {us ? <StateDirectoryLink type={row.certificateType} /> : row.coursePath ? (
                         <Link
                           href={row.coursePath}
                           className="text-blue-700 underline"
@@ -757,6 +867,7 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
                           type="button"
                           size="sm"
                           variant="ghost"
+                          aria-label={`Edit ${noun} for ${row.operatorName}`}
                           onClick={() => openEdit(row)}
                         >
                           <Pencil className="h-3.5 w-3.5" />
@@ -813,24 +924,32 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
           }
         }}
       >
-        <DialogContent>
+        <DialogContent className="max-h-[90dvh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>
-              {editing ? "Edit certificate" : "Add certificate"}
+              {editing ? `Edit ${noun}` : `Add ${noun}`}
             </DialogTitle>
             <DialogDescription>
-              Record an operator's provincial certificate so expiry alerts can
-              be sent before it lapses.
+              {us ? "Use the exact title on the license. Select a roster member only after confirming the holder’s identity. Linking shares this record and reminders with that operator."
+                : "Record an operator’s provincial certificate for expiry reminders."}
             </DialogDescription>
           </DialogHeader>
           {formFields}
+          {editing && holderCheck && (
+            <label className="flex items-start gap-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-950">
+              <input type="checkbox" className="mt-1" checked={!needsConfirmation}
+                onChange={e => setConfirmedHolder(e.target.checked ? holderCheck : "")} />
+              <span>I confirm this is still the same operator ({editing.operatorName}). The linked account keeps
+                access and receives reminders. Add a separate license for a different operator.</span>
+            </label>
+          )}
           <DialogFooter>
             <Button
               type="button"
               onClick={submitForm}
-              disabled={createMutation.isPending || updateMutation.isPending}
+              disabled={needsConfirmation || createMutation.isPending || updateMutation.isPending}
             >
-              {editing ? "Save changes" : "Add certificate"}
+              {editing ? "Save changes" : `Add ${noun}`}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -847,16 +966,16 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
             <DialogTitle>Mark renewed</DialogTitle>
             <DialogDescription>
               {renewing
-                ? `${renewing.operatorName} — ${renewing.certificateLabel} (No. ${renewing.certificateNumber}). Enter the new expiry date from the renewed certificate; the alert cycle restarts from it.`
+                ? `${renewing.operatorName} — ${renewing.certificateLabel} (No. ${renewing.certificateNumber}). Enter the expiry date shown on the renewed ${noun} to restart reminders.`
                 : ""}
             </DialogDescription>
           </DialogHeader>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-sm font-medium">
+              <label htmlFor={formId + "-renewed"} className="text-sm font-medium">
                 New issue date (optional)
               </label>
-              <Input
+              <Input id={formId + "-renewed"}
                 className="mt-1"
                 type="date"
                 value={renewIssued}
@@ -864,8 +983,8 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
               />
             </div>
             <div>
-              <label className="text-sm font-medium">New expiry date</label>
-              <Input
+              <label htmlFor={formId + "-renewExpiry"} className="text-sm font-medium">New expiry date</label>
+              <Input id={formId + "-renewExpiry"}
                 className="mt-1"
                 type="date"
                 value={renewExpiry}
@@ -873,7 +992,7 @@ export function CertificatesPanel({ orgId }: CertificatesPanelProps) {
               />
             </div>
           </div>
-          {renewing?.coursePath && (
+          {!us && renewing?.coursePath && (
             <p className="text-sm text-slate-600">
               Renewal prep:{" "}
               <Link

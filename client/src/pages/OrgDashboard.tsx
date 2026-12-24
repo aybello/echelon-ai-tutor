@@ -898,6 +898,10 @@ export default function OrgDashboard() {
                 {billingPortal.isPending ? "Opening..." : "Manage Billing"}
               </Button>
             )}
+            {usTeam && <Button size="sm" variant="outline" onClick={() => {
+              flushSync(() => setManagerView("operators"));
+              document.getElementById("certificates")?.scrollIntoView({ block: "start" });
+            }}>License renewals</Button>}
             <a href="mailto:abello@echeloninstitute.ca" className="text-xs font-medium text-blue-700 underline px-2 py-2">Team support</a>
             <Button
               variant="outline"
@@ -1389,7 +1393,7 @@ export default function OrgDashboard() {
         {!usTeam && overview.orgId && <FlexLicencePanel key={`flex-${overview.orgId}`} orgId={overview.orgId} />}
 
         {/* ── Licence Expiry Tracking ────────────────────────────────── */}
-        {overview.orgId && <div id="certificates"><CertificatesPanel key={overview.orgId} orgId={overview.orgId} /></div>}
+        {overview.orgId && <div id="certificates"><CertificatesPanel key={overview.orgId} orgId={overview.orgId} organization={overview.orgName} region={usTeam ? "US" : "CA"} /></div>}
 
         </section>}
 

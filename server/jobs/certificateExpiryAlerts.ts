@@ -15,7 +15,9 @@ import {
   courseKeyForCertificateType,
   daysUntilExpiry,
   dueAlertThreshold,
+  parseUsLicense,
 } from "../../shared/certificates";
+import { SITE_ORIGINS } from "../../shared/sitePolicy";
 import { getCourseByKey } from "../../shared/courseRegistry";
 import {
   findUserIdByEmail,
@@ -56,7 +58,7 @@ export async function runCertificateExpiryAlerts(
       )
     );
 
-  const siteUrl = process.env.FRONTEND_URL ?? "https://echeloninstitute.ca";
+  const canadianSite = process.env.FRONTEND_URL ?? SITE_ORIGINS.CA;
   const retryProjection = {
     certificateId: certificateAlerts.certificateId,
     thresholdDays: certificateAlerts.thresholdDays,
@@ -133,8 +135,15 @@ export async function runCertificateExpiryAlerts(
       continue;
     considered += 1;
     const currentCert = live;
+    const us = !!parseUsLicense(currentCert.certificateType);
+    const siteUrl = us ? SITE_ORIGINS.US : canadianSite;
 
     for (const threshold of thresholdCandidates) {
+      // The job runs daily. Allow the next run to recover failed US deliveries
+      // for the original recipients only. Keep the ledger key but recalculate
+      // the visible countdown. Never stack thresholds or send past expiry.
+      if (us && threshold !== dueThreshold &&
+          (dueThreshold !== null || days < 0 || threshold !== days + 1 || dueAlertThreshold(threshold) === null)) continue;
       let recipients: Awaited<ReturnType<typeof getAlertRecipients>>;
       try {
         recipients = await getAlertRecipients(db, currentCert);
@@ -144,12 +153,6 @@ export async function runCertificateExpiryAlerts(
         );
         continue;
       }
-
-      const courseKey = courseKeyForCertificateType(
-        currentCert.certificateType
-      );
-      const quizPath = courseKey ? getCourseByKey(courseKey)?.quizPath : null;
-      const courseUrl = quizPath ? `${siteUrl}${quizPath}` : undefined;
 
       const allTargets: Array<{ email: string; isOperator: boolean }> = [
         ...recipients.managerEmails.map(email => ({
@@ -211,6 +214,9 @@ export async function runCertificateExpiryAlerts(
               !fresh ||
               fresh.expiresAt.getTime() !== currentCert.expiresAt.getTime() ||
               fresh.certificateType !== currentCert.certificateType ||
+              fresh.organizationId !== currentCert.organizationId ||
+              fresh.version !== currentCert.version ||
+              (us && daysUntilExpiry(fresh.expiresAt, new Date()) !== days) ||
               !recipientStillAuthorized
             ) {
               await markAlertFailed(
@@ -230,12 +236,12 @@ export async function runCertificateExpiryAlerts(
               certificateLabel: certificateTypeLabel(fresh.certificateType),
               certificateNumber: fresh.certificateNumber,
               expiresAt: fresh.expiresAt,
-              thresholdDays: threshold,
+              thresholdDays: us ? days : threshold,
               isOperator: target.isOperator,
               courseUrl: freshCourseUrl,
               dashboardUrl: target.isOperator
                 ? `${siteUrl}/account`
-                : `${siteUrl}/team`,
+                : `${siteUrl}/team${us ? "#certificates" : ""}`,
             });
             deliveryAccepted = true;
             let finalized = false;
