@@ -1,5 +1,6 @@
 import texasMath from "../content/us-practice-250/texas-math.json";
 import { createHash } from "node:crypto";
+import deNeWv from "../content/de-ne-wv-review-2026-12/edits.json";
 import nmOkUt from "../content/nm-ok-ut-review-2026-12/edits.json";
 import paKyLa from "../content/pa-ky-la-review-2026-12/edits.json";
 import additional from "../content/ms-vt-nd-review-2026-12/edits.json";
@@ -17,7 +18,7 @@ type Item = {
 };
 
 const courses = new Map<string, { questions: Map<number, Change>; chapters: Chapter[] }>();
-for (const [key, bank] of Object.entries({ ...review, ...additional, ...paKyLa, ...nmOkUt, ...texasMath })) {
+for (const [key, bank] of Object.entries({ ...review, ...additional, ...paKyLa, ...nmOkUt, ...deNeWv, ...texasMath })) {
   courses.set(key, {
     questions: new Map(bank.questions.map(edit => [edit.questionNum, edit])),
     chapters: bank.chapters,
