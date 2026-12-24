@@ -109,7 +109,7 @@ jobs:
       - name: Validate US practice supplements and shared insert-only release
         run: >-
           env -i PATH="$PATH" HOME=/tmp NODE_ENV=test
-          node --require ./scripts/test-safety.cjs --test scripts/us-practice-250.test.mjs
+          node --require ./scripts/test-safety.cjs --test scripts/us-practice-250.test.mjs scripts/reviewed-us-courses.test.mjs
           scripts/texas-expansion-release.test.mjs scripts/california-expansion-release.test.mjs scripts/florida-expansion-release.test.mjs
       - name: Validate guarded Pennsylvania bank importer transactions
         run: >-

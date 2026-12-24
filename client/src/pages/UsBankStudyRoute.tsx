@@ -37,7 +37,8 @@ function UsBankMock({ courseKey }: { courseKey: StatePracticeCourseKey }) {
   const scope = courseKey === "de-wastewater-treatment"
     ? "This multiple-choice practice covers wastewater treatment. Delaware also uses true or false questions. "
     : courseKey === "ok-wastewater-collection" || courseKey === "ok-water-distribution"
-      ? "The technician exam awards two points per question. You need 35 correct answers. The timer is for practice. "
+      ? "Oklahoma’s Class T exam covers distribution and collection together. This practice set covers " +
+        (courseKey === "ok-water-distribution" ? "water distribution" : "wastewater collection") + " only. "
       : courseKey === "ca-water-treatment-t5"
         ? "The state's T5 exam is oral. Use this practice to find gaps in your knowledge, not to copy the exam. "
         : courseKey === "ca-wastewater-treatment-i"

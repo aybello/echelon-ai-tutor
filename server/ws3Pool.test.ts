@@ -4,6 +4,7 @@ import {
   activeMockQuestion, issuedMockQuestions, issueMockSession, mockSpecification,
   scoredMockQuestionNums, validateMockSubmission, verifyMockSession,
 } from "./mockExamSession";
+import { reviewedExamRow } from "./examFormatClarifications";
 import { isCurrentWs3Supplement, selectWs3Questions } from "./ws3Pool";
 
 vi.mock("./_core/env", () => ({ ENV: { cookieSecret: "test-only-nm-ws3" } }));
@@ -14,10 +15,13 @@ const source: {
   question: string; options: string[]; correctIndex: number; explanation: string;
   isCalc: "yes" | "no"; steps?: string;
 }[] = JSON.parse(readFileSync("content/us-banks/nm-water-treatment/questions/bank-250.json", "utf8"));
-const bank = source.map(row => ({
-  ...row, id: row.questionNum, isCalc: row.isCalc === "yes",
-  steps: row.steps ? JSON.parse(row.steps) as { l: string; c: string }[] : undefined,
-}));
+const bank = source.map(original => {
+  const row = reviewedExamRow(courseKey, original.questionNum, original);
+  return {
+    ...row, id: row.questionNum, isCalc: row.isCalc === "yes",
+    steps: row.steps ? JSON.parse(row.steps) as { l: string; c: string }[] : undefined,
+  };
+});
 
 function seeded(seed: number) {
   return () => (seed = seed * 16807 % 2147483647) / 2147483647;
