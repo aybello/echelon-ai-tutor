@@ -1,0 +1,392 @@
+{
+  "us-texas-class-d-water": {
+    "Rules, licensing and records": {
+      "title": "Rules, licensing and records",
+      "intro": "A Class D study outline tells you which topics to practice. Use current TCEQ rules, the system’s classification and the duties assigned to you to establish what you may do on shift.",
+      "keyPoints": [
+        {
+          "heading": "Identify the assignment",
+          "body": "Locate the water source, treatment processes and population served in the system record. Confirm the license needed for the work with the responsible operator. Knowing how a surface plant works does not authorize a particular shift assignment."
+        },
+        {
+          "heading": "Make a reading traceable",
+          "body": "Record the date, time, location, result, units, method or instrument, and who took the reading. Follow the approved correction process so another operator can reconstruct the original entry."
+        },
+        {
+          "heading": "Work from the event clock",
+          "body": "If a laboratory calls at 3:20 p.m., record the notification time separately from the time the sample was taken. A rule measured from notification uses the call time. Escalate promptly under the system plan."
+        }
+      ],
+      "examTips": [
+        "Separate TCEQ licensing decisions from the water system’s operating records.",
+        "Check the event that starts a reporting deadline before counting hours."
+      ]
+    },
+    "Safety and operator responsibilities": {
+      "title": "Safety and operator responsibilities",
+      "intro": "A safe response starts with the hazard, the people who could be exposed and the limits of your training. Stop the task and follow the site emergency plan when conditions change.",
+      "keyPoints": [
+        {
+          "heading": "Recognize an uncontrolled release",
+          "body": "If a gas alarm sounds, move to safety by the designated route, warn others and summon the trained response team. A missing odor or a silent second instrument cannot clear the area."
+        },
+        {
+          "heading": "Control unexpected motion",
+          "body": "A pump in automatic mode can restart when the tank level changes. Authorized workers isolate all hazardous energy, control trapped pressure and verify isolation before servicing equipment. A stop button alone cannot accomplish that."
+        },
+        {
+          "heading": "Keep access clear",
+          "body": "An open hatch exposes the next person to a fall. From a safe position, restrict access and arrange an appropriate barrier or cover. A confined space may also require atmospheric testing, a permit and rescue arrangements."
+        }
+      ],
+      "examTips": [
+        "Choose the action that protects people before investigating damaged equipment.",
+        "Identify who is authorized to isolate a hazard or enter a space."
+      ]
+    },
+    "Source water and general water quality": {
+      "title": "Source water and general water quality",
+      "intro": "Follow a change in the watershed or aquifer to the raw water sample point. Temperature, turbidity, pH and conductivity describe different properties.",
+      "keyPoints": [
+        {
+          "heading": "Check recent events",
+          "body": "After heavy rain, runoff can carry sediment and organic matter to a surface intake. Compare intake readings with the upstream event and expected travel time. A rapid change at a well warrants investigation of possible intrusion."
+        },
+        {
+          "heading": "Separate dissolved and suspended material",
+          "body": "Turbidity measures light scattering. Conductivity responds to dissolved ions. Clear water can contain substantial dissolved salts or microbial hazards."
+        },
+        {
+          "heading": "Compare like locations",
+          "body": "If raw turbidity rises from 3 to 12 NTU while filtered turbidity remains stable, the raw water load has changed. Review trends through each barrier and check the instruments before interpreting treatment performance."
+        }
+      ],
+      "examTips": [
+        "Match the sample point to the question being asked.",
+        "A single clear sample cannot establish microbiological safety."
+      ]
+    },
+    "Groundwater systems": {
+      "title": "Groundwater systems",
+      "intro": "Trace water from the aquifer through the casing, pump and discharge. Compare well performance at similar pumping rates and elapsed times.",
+      "keyPoints": [
+        {
+          "heading": "Protect the wellhead",
+          "body": "Look for damage to the cap, casing, sanitary seal, screened vent and drainage. Ponding or flood damage requires prompt escalation and the system’s contamination response."
+        },
+        {
+          "heading": "Use a common measuring point",
+          "body": "A static water level is measured after adequate recovery. A pumping level is measured while the well is operating. Record both as depths below the same surveyed reference."
+        },
+        {
+          "heading": "Check the drawdown",
+          "body": "The static level is 32 ft below the reference and the pumping level is 58 ft below it at 260 gpm. Drawdown is 26 ft. Specific capacity is 260 ÷ 26 = 10 gpm per foot. Compare with earlier tests before assigning a cause."
+        }
+      ],
+      "examTips": [
+        "A deeper water level means a larger measured depth below the reference.",
+        "Compare the pumping rate and recovery conditions as well as the levels."
+      ],
+      "formulaHint": "Specific capacity (gpm/ft) = pumping rate (gpm) ÷ drawdown (ft)."
+    },
+    "Surface water treatment": {
+      "title": "Surface water treatment",
+      "intro": "A conventional plant uses a sequence of barriers. Locate the first point where the readings change to narrow a problem without guessing at a chemical setting.",
+      "keyPoints": [
+        {
+          "heading": "Prepare particles for separation",
+          "body": "Rapid mixing disperses coagulant. Gentler flocculation encourages destabilized particles to form larger floc. Observe pH, alkalinity and raw water changes when comparing jar tests."
+        },
+        {
+          "heading": "Check clarification",
+          "body": "Settling removes floc before filtration. If settled turbidity rises in one basin, compare flow split, sludge removal and visible carryover with the other units."
+        },
+        {
+          "heading": "Watch individual filters",
+          "body": "One filter rising while the others remain stable can disappear in a combined sample. Follow the response and filter-to-waste requirements for the affected unit. Check the instrument and recent backwash history promptly."
+        }
+      ],
+      "examTips": [
+        "Place rapid mix before flocculation and settling.",
+        "Use individual filter readings when diagnosing a single unit."
+      ]
+    },
+    "Storage and distribution": {
+      "title": "Storage and distribution",
+      "intro": "Storage balances supply and demand. Follow changes in tank level and pressure to distinguish a hydraulic issue from a problem with water age or protection.",
+      "keyPoints": [
+        {
+          "heading": "Compare elevations",
+          "body": "At no flow, a vented tank surface 92.4 ft above a gauge produces about 40 psi at the gauge. Friction reduces the pressure available during flow."
+        },
+        {
+          "heading": "Track turnover",
+          "body": "A tank may remain nearly full while little water passes through it. Compare level cycles and inlet and outlet residuals. Check hatches, vents, overflows and screens for sanitary defects."
+        },
+        {
+          "heading": "Protect the network",
+          "body": "Pressure loss can allow intrusion or backsiphonage. Notify the responsible operator immediately and follow the system response plan for isolation, public protection, sampling and return to service."
+        }
+      ],
+      "examTips": [
+        "Measure pressure head from the water surface to the gauge.",
+        "A tank level reading alone cannot establish water quality."
+      ],
+      "formulaHint": "Static pressure (psi) ≈ water head (ft) ÷ 2.31."
+    },
+    "Disinfection": {
+      "title": "Disinfection",
+      "intro": "Check the applied dose, demand, residual type and elapsed time together. The reading at one point cannot describe the whole distribution system.",
+      "keyPoints": [
+        {
+          "heading": "Compare the correct residual",
+          "body": "Free chlorine and combined chlorine make up total chlorine. If total is 1.1 mg/L and free is 0.7 mg/L, the combined fraction is 0.4 mg/L. Measure promptly using the correct procedure."
+        },
+        {
+          "heading": "Allow for demand",
+          "body": "A bench sample has no initial residual. A 2.6 mg/L dose leaves 0.9 mg/L total chlorine after the specified period. Demand for that test is 1.7 mg/L. Compare tests at the same contact time."
+        },
+        {
+          "heading": "Check contact conditions",
+          "body": "Higher flow through the same tank reduces nominal contact time. Review baffling, effective volume, disinfectant type, pH and temperature under the approved disinfection procedure."
+        }
+      ],
+      "examTips": [
+        "Read whether the instrument reports free or total chlorine.",
+        "Do not infer a required field dose from a practice example."
+      ],
+      "formulaHint": "For zero initial residual, demand = applied dose − final total residual at the specified time."
+    },
+    "Water utility math": {
+      "title": "Water utility math",
+      "intro": "Write the required unit beside the unknown. Carry units through the calculation and round only once at the end.",
+      "keyPoints": [
+        {
+          "heading": "Convert a pump rate to volume",
+          "body": "A pump runs at 240 gpm for 2.5 hours. Convert the run to 150 minutes. It moves 36,000 gallons. Use actual run time, including shutdowns."
+        },
+        {
+          "heading": "Find the available volume",
+          "body": "A rectangular tank has a 20 ft by 15 ft floor and 8 ft of usable depth. The usable volume is 2,400 cubic feet, about 17,952 gallons at 7.48 gal per cubic foot."
+        },
+        {
+          "heading": "Convert dose to active mass",
+          "body": "At 0.40 MGD and an illustrative dose of 1.5 mg/L, the active mass rate is 0.40 × 1.5 × 8.34 = 5.004 lb/day. A commercial solution requires an additional strength and density conversion."
+        }
+      ],
+      "examTips": [
+        "Convert gallons per day to MGD before using 8.34.",
+        "Check whether the question requests active ingredient, solution volume or total product mass."
+      ],
+      "formulaHint": "Active lb/day ≈ flow (MGD) × dose (mg/L) × 8.34."
+    }
+  },
+  "us-class1-water": {
+    "Equipment": {
+      "title": "Equipment",
+      "intro": "Trace the actual movement of water or chemical through the equipment. A control signal tells you what the controller requested. A field measurement shows what the equipment delivered.",
+      "keyPoints": [
+        {
+          "heading": "Check delivery",
+          "body": "A dry feeder can turn while a bridge of material blocks the hopper outlet. Compare the commanded rate with a timed mass check using the approved procedure. Keep guards in place and never reach into moving equipment."
+        },
+        {
+          "heading": "Convert a drawdown test",
+          "body": "A calibration column falls by 90 mL in 45 seconds during a steady run. That is 2 mL/s or 120 mL/min. Compare with the expected delivery at that setting and discharge pressure."
+        },
+        {
+          "heading": "Follow the energy path",
+          "body": "A falling discharge reading with stable suction at a comparable flow can indicate loss of pump head. Verify gauge condition, valve positions, speed and operating point before requesting service."
+        }
+      ],
+      "examTips": [
+        "Use actual output to assess a feeder.",
+        "Review isolation requirements before inspection or maintenance."
+      ],
+      "formulaHint": "Delivery (mL/min) = measured volume (mL) × 60 ÷ elapsed seconds."
+    },
+    "Laboratory": {
+      "title": "Laboratory",
+      "intro": "A defensible result requires a representative sample and a measurement system that passes its checks. Record the sample location and time through every transfer.",
+      "keyPoints": [
+        {
+          "heading": "Choose the right sample",
+          "body": "A grab represents a specific place and time. Residual disinfectant can change rapidly after collection. Use the specified method and measure promptly. A daily composite cannot recover the residual at a particular moment."
+        },
+        {
+          "heading": "Distinguish agreement from accuracy",
+          "body": "Duplicates of 1.12 and 1.13 mg/L agree closely. A check standard with an accepted range of 0.98 to 1.02 mg/L that reads 1.12 fails. Investigate, review affected results and repeat checks under the quality procedure."
+        },
+        {
+          "heading": "Keep the sample intact",
+          "body": "Use the prescribed bottle, preservative, cooling and holding time for each parameter. Do not rinse away a supplied neutralizer. Record a missed holding time and follow the laboratory’s rejection and notification rules."
+        }
+      ],
+      "examTips": [
+        "A method blank helps detect contamination. A standard checks response against a known value.",
+        "A failed quality check requires investigation even if duplicates agree."
+      ]
+    },
+    "Safety/security/administration": {
+      "title": "Safety/security/administration",
+      "intro": "During an incident, protect people and the water supply while keeping a clear record of actions and notifications.",
+      "keyPoints": [
+        {
+          "heading": "Recognize a possible intrusion",
+          "body": "An open access hatch and damaged lock require immediate escalation. Keep people clear, preserve observations and follow the utility security and water quality plans. Do not enter a tank to investigate."
+        },
+        {
+          "heading": "Prepare for chemical handling",
+          "body": "Match the product label and current safety data sheet to the transfer connection. Confirm compatibility, protective equipment, secondary containment and access to emergency washing facilities before starting."
+        },
+        {
+          "heading": "Make a usable handoff",
+          "body": "For a high turbidity alarm, record the unit, time, readings and units, verification checks, protective actions, contacts and next required action. Ask the incoming operator to confirm who owns the follow-up."
+        }
+      ],
+      "examTips": [
+        "Pause a delivery if the product or connection cannot be confirmed.",
+        "Use the correct incident chain and record both actions and remaining work."
+      ]
+    },
+    "Source water": {
+      "title": "Source water",
+      "intro": "Connect the source of a quality change with the time and place it could reach the intake. Choose monitoring that can distinguish competing explanations.",
+      "keyPoints": [
+        {
+          "heading": "Follow the watershed",
+          "body": "A release 6 miles upstream moving at an estimated mean 1.5 mph gives a bulk travel estimate of 4 hours. The leading edge may arrive sooner. Activate the response plan immediately instead of waiting for the estimate."
+        },
+        {
+          "heading": "Check seasonal changes",
+          "body": "Reservoir turnover can bring low-oxygen water, iron or manganese toward an intake. Compare depth profiles, temperature, dissolved oxygen and intake results before attributing a change to the plant."
+        },
+        {
+          "heading": "Compare wells separately",
+          "body": "A blended result can hide a change at one source. Check the operating wells, pumping rates, recent repairs, rainfall and individual samples. Use the approved source protection and response procedures."
+        }
+      ],
+      "examTips": [
+        "Separate watershed changes from treatment equipment failures.",
+        "Use comparable sample depths, operating wells and times when evaluating trends."
+      ],
+      "formulaHint": "Estimated bulk travel time = distance ÷ mean speed in compatible units."
+    },
+    "Treatment processes": {
+      "title": "Treatment processes",
+      "intro": "Use measurements across successive treatment steps to locate a change. First identify whether the problem reaches all trains or only one unit.",
+      "keyPoints": [
+        {
+          "heading": "Follow the floc",
+          "body": "A rapid mixer disperses chemical. Flocculation provides more gentle collisions. Weak floc after a raw water change calls for checking pH, alkalinity, water temperature and jar-test results."
+        },
+        {
+          "heading": "Calculate the loading",
+          "body": "Two 400 sq ft filters share 1,600 gpm equally. Each operates at 2 gpm per sq ft. Taking one out of service at unchanged flow would double the remaining rate to 4. Check approved capacity before changing service."
+        },
+        {
+          "heading": "Check the last barrier",
+          "body": "Good settled water cannot confirm disinfection. Use the required residual and effective contact time at the relevant flow. Compare performance with the applicable procedure and limits for the actual treatment train."
+        }
+      ],
+      "examTips": [
+        "Use only the surface area in service.",
+        "Look at individual filter effluents before relying on the combined reading."
+      ],
+      "formulaHint": "Hydraulic loading (gpm/sq ft) = applied flow (gpm) ÷ active filter area (sq ft)."
+    }
+  },
+  "us-class1-water-dist": {
+    "Distribution components": {
+      "title": "Distribution components",
+      "intro": "Follow the path from supply through storage, valves and mains to the customer. A loop can continue to feed a break even after one valve closes.",
+      "keyPoints": [
+        {
+          "heading": "Trace every feed",
+          "body": "Mark the damaged segment on the current system map. Check cross streets, multiple pressure zones, normally closed valves and critical services. Confirm actual isolation under the utility procedure before work."
+        },
+        {
+          "heading": "Interpret a pressure change",
+          "body": "At a fixed demand, compare simultaneous pressures on either side of a suspect restriction. A 23.1 ft elevation rise alone accounts for about 10 psi. Correct for elevation and velocity before assigning the remaining difference to friction."
+        },
+        {
+          "heading": "Identify the direction of risk",
+          "body": "A process pump can push liquid into a potable line by backpressure. A sudden drop in supply pressure can draw liquid back by backsiphonage. Follow approved protection and incident procedures for the hazard and mechanism."
+        }
+      ],
+      "examTips": [
+        "Locate the isolation valves on both sides of a looped feed.",
+        "Check the pressure reference and flow conditions before comparing two gauges."
+      ],
+      "formulaHint": "Water head (ft) ≈ pressure (psi) × 2.31."
+    },
+    "Equipment/field work": {
+      "title": "Equipment/field work",
+      "intro": "A field record should allow the next operator to reconstruct the measurement, the operating conditions and the status of the asset.",
+      "keyPoints": [
+        {
+          "heading": "Read the register",
+          "body": "Confirm the unit, multiplier, decimal position and whether the register rolled over. A change from 14,200 to 14,275 units on a meter recording hundreds of gallons represents 75 × 100 = 7,500 gallons."
+        },
+        {
+          "heading": "Check pump cycling",
+          "body": "Compare starts per hour with operating times, level records and actual flow. Frequent starts can reflect a small operating range or loss of usable storage. Verify controls before changing settings."
+        },
+        {
+          "heading": "Prepare for a main repair",
+          "body": "Confirm utility locations, traffic control, safe excavation and the isolation plan. Protect open pipe from contamination. Follow the approved disinfection, sampling and clearance process before returning it to service."
+        }
+      ],
+      "examTips": [
+        "Read the meter face and multiplier together.",
+        "Distinguish a device status indication from verified isolation or actual flow."
+      ],
+      "formulaHint": "Volume delivered = register change × volume per register unit."
+    },
+    "Water quality/laboratory": {
+      "title": "Water quality/laboratory",
+      "intro": "Start at an approved site and distinguish a network problem from a sample collection problem. Record the details needed for repeat sampling and investigation.",
+      "keyPoints": [
+        {
+          "heading": "Check the tap",
+          "body": "Follow the sampling plan and method. Avoid unapproved attachments and conditions that may contaminate a sample. Keep the inside of the sterile bottle and cap clean and preserve any supplied neutralizer."
+        },
+        {
+          "heading": "Compare like results",
+          "body": "Total chlorine of 1.3 mg/L and free chlorine of 0.5 mg/L indicate 0.8 mg/L combined chlorine. Compare the same residual type, location and operating conditions over time."
+        },
+        {
+          "heading": "Investigate a distant complaint",
+          "body": "If customer taste complaints cluster beyond a storage tank, compare inlet and outlet residuals, level cycles, operating changes and downstream results. Follow the response plan promptly for any possible public health hazard."
+        }
+      ],
+      "examTips": [
+        "A low free residual can coexist with a measurable combined residual.",
+        "Use the permit or approved plan for required locations, timing and follow-up."
+      ],
+      "formulaHint": "Combined chlorine = total chlorine − free chlorine, with matched units and samples."
+    },
+    "Safety/security/administration/public interactions": {
+      "title": "Safety/security/administration/public interactions",
+      "intro": "An operator responding to a public complaint has two responsibilities. Protect the public promptly and collect enough reliable information for the next decision.",
+      "keyPoints": [
+        {
+          "heading": "Record the pattern",
+          "body": "Ask when the problem started, whether hot and cold taps are affected, which fixtures are involved and whether nearby properties report a similar change. Avoid unsupported assurances or diagnoses."
+        },
+        {
+          "heading": "Protect the work area",
+          "body": "Keep traffic and the public away from an unstable excavation. Follow the competent person’s direction and approved protective system. Never enter a valve vault solely because a hatch reading appears acceptable."
+        },
+        {
+          "heading": "Close the loop",
+          "body": "Log dispatch time, locations, measurements, notifications and any pending follow-up. Refer public health instructions to the authorized spokesperson and use the approved notice for the incident."
+        }
+      ],
+      "examTips": [
+        "Separate the observed facts from a proposed explanation.",
+        "Emergency protection and required notifications take precedence over routine troubleshooting."
+      ]
+    }
+  }
+}

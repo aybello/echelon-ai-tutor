@@ -32,7 +32,8 @@ import { reconcileLearnerBankModules } from "../../shared/learnerBankModules";
 import { ontarioWastewaterMockProfile } from "../../shared/ontarioWastewaterMock";
 import { reviewedCentralChapters } from "../centralCourseReview";
 import { reviewedExamRow } from "../examFormatClarifications";
-import { QC_PRACTICE_MOCK } from "../../shared/quebecBanks";
+import { mockSpecification } from "../mockExamSession";
+import { waterStudyNotes } from "../usWaterStudyNotes";
 
 export const OIT_PREVIEW_LIMITS = {
   practice: 15,
@@ -528,9 +529,10 @@ export const quizRouter = router({
         .from(moduleOverviews)
         .where(eq(moduleOverviews.bankKey, input.bankKey))
         .limit(1);
-      if (rows.length === 0) return null;
+      if (rows.length === 0) return waterStudyNotes(input.bankKey, null);
       try {
-        return reviewedCentralChapters(input.bankKey, JSON.parse(rows[0].overviewsJson));
+        const book = reviewedCentralChapters(input.bankKey, JSON.parse(rows[0].overviewsJson));
+        return waterStudyNotes(input.bankKey, book);
       } catch (err) {
         console.error(`[getModuleOverviews] malformed overviewsJson for ${input.bankKey}:`, err);
         throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Module overviews data is corrupted" });
@@ -571,7 +573,8 @@ export const quizRouter = router({
         totalQuestions: total,
         conceptualCards: total - calculations,
         calculationQuestions: calculations,
-        mockQuestions: course.examFamily === "qc-state" ? QC_PRACTICE_MOCK.count : 100,
+        // Inventory describes the default form. Grade and regional choices can differ.
+        mockQuestions: mockSpecification(course.courseKey).count,
       };
     }),
 

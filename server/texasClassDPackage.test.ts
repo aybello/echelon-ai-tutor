@@ -83,7 +83,8 @@ describe("Texas Class D governed package", () => {
     const mockPage = readFileSync(path.resolve(import.meta.dirname, "../client/src/pages/UsTexasClassDMockExam.tsx"), "utf8");
     const mathBlueprint = TEXAS_CLASS_D_WATER_BLUEPRINT.find(item => item.module === "Water utility math");
 
-    expect(quizPage).toContain("TEXAS_CLASS_D_WATER_TOTAL_QUESTIONS");
+    expect(quizPage).not.toContain("TEXAS_CLASS_D_WATER_TOTAL_QUESTIONS");
+    expect(quizPage).toContain("${totalQuestions} original Texas Class D Water practice questions");
     expect(quizPage).toContain("TEXAS_CLASS_D_WATER_MOCK_QUESTIONS");
     expect(quizPage).toContain("TEXAS_CLASS_D_WATER_MATH_QUESTIONS_PER_MOCK");
     expect(quizPage).not.toContain("priceLabel=");
