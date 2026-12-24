@@ -9,21 +9,19 @@ import { initializeOrganizationRenewalTerm } from "./renewalTerm";
 import { stripe } from "./stripe";
 import { getOrganizationTierLabel } from "./subscriptionProducts";
 import { formatTeamPayment } from "./teamBillingDocuments";
-import { US_TEAM_BILLING, US_TEAM_ORDER, US_TEAM_READ_OPTIONS, usTeamOrderFingerprint } from "./usTeamCheckout";
-import { stripeObjectId, verifyUsTeamPayment } from "./usTeamContract";
+import { US_TEAM_BILLING, US_TEAM_ORDER, US_TEAM_READ_OPTIONS, matchesUsTeamCheckout, usTeamOrderFingerprint, type UsTeamOrder } from "./usTeamCheckout";
+import { assertUsTeamCharge, stripeObjectId, verifyUsTeamPayment } from "./usTeamContract";
 
 /** Bind even a checkout whose response was lost to the only paid Stripe session. */
 async function paidCheckout(
-  guard: typeof stripeEventLog.$inferSelect, sub: Stripe.Subscription, invoice: Stripe.Invoice,
+  guard: typeof stripeEventLog.$inferSelect, order: UsTeamOrder, sub: Stripe.Subscription, invoice: Stripe.Invoice,
 ) {
   const sessions = await stripe.checkout.sessions.list({ subscription: sub.id, limit: 2 }, US_TEAM_READ_OPTIONS);
   const session = sessions.data[0];
   if (sessions.has_more || sessions.data.length !== 1 || !session.id ||
       (guard.stripeObjectId && session.id !== guard.stripeObjectId) ||
-      session.metadata?.us_team_order !== guard.stripeEventId ||
-      session.metadata.us_team_attempt !== sub.metadata.us_team_attempt ||
-      session.mode !== "subscription" || session.status !== "complete" || session.payment_status !== "paid" ||
-      session.currency !== "usd" || session.amount_subtotal !== invoice.subtotal ||
+      !matchesUsTeamCheckout(session, order, guard.attemptCount, sub.metadata.catalogue_version) ||
+      session.status !== "complete" || session.payment_status !== "paid" ||
       session.amount_total !== invoice.total || session.livemode !== invoice.livemode ||
       stripeObjectId(session.subscription) !== sub.id || stripeObjectId(session.customer) !== stripeObjectId(sub.customer)) {
     throw new Error("US Teams checkout cannot be bound to this invoice");
@@ -82,8 +80,8 @@ export async function processPaidUsTeamInvoice(
           binding.status !== "us_paid" || binding.processingToken !== String(termEnd.getTime()) ||
           (binding.orgId && binding.orgId !== guard.orgId)) throw new Error("US Teams payment bound elsewhere or suspended");
       const charge = await stripe.charges.retrieve(chargeId, {}, US_TEAM_READ_OPTIONS);
-      if (charge.id !== chargeId || stripeObjectId(charge.payment_intent) !== paymentIntentId ||
-          charge.disputed || charge.refunded || charge.amount_refunded !== 0) throw new Error("US Teams payment reversed");
+      if (charge.id !== chargeId) throw new Error("US Teams charge changed");
+      assertUsTeamCharge(charge, paymentIntentId, customerId, invoice.total, sub.livemode);
       const [existing] = await tx.select().from(organizations)
         .where(eq(organizations.stripeSubscriptionId, subscriptionId)).limit(1).for("update");
 
@@ -110,7 +108,7 @@ export async function processPaidUsTeamInvoice(
       } else {
         if (guard.status !== "us_checkout" || guard.orgId || owned.dbProcessed ||
             invoice.billing_reason !== "subscription_create") throw new Error("US Teams initial payment missing");
-        const sessionId = await paidCheckout(guard, sub, invoice);
+        const sessionId = await paidCheckout(guard, order, sub, invoice);
         const [insert] = await tx.insert(organizations).values({
           name: order.orgName, province: "united-states", tier: order.tier, seatsTotal: order.seats,
           managerEmail: order.managerEmail, stripeSubscriptionId: subscriptionId, stripeCustomerId: customerId,

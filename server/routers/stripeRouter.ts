@@ -9,7 +9,7 @@ import { hasWastewaterPass } from "../wastewaterCourses/access";
 import { identityEmail, resolveVerifiedIdentity } from "../_core/accessService";
 import { randomInt } from "node:crypto";
 import { purchaseReadCurrency } from "../purchaseCurrencySql";
-import { checkoutOrigin, hostnameFromAuthority, marketingRegion, siteForHostname } from "../../shared/sitePolicy";
+import { checkoutOrigin, marketingRegion, siteForHostname } from "../../shared/sitePolicy";
 import { managerEmailForContext, resolveManagedOrganization } from "../teams/resolveManagerOrganization";
 import { checkoutIdentityMatches } from "../stripe/checkoutIdentity";
 import { getOperatorReceipt, listOperatorReceipts } from "../stripe/operatorReceipt";
@@ -780,7 +780,7 @@ export const stripeRouter = router({
       }
       if (usTeam) {
         if (!US_TEAM_COMMERCE_ENABLED || US_TEAM_TAX_POLICY !== "stripe-automatic" ||
-            siteForHostname(hostnameFromAuthority(ctx.req.headers.host))?.region !== "US" ||
+            siteForHostname(new URL(appBaseUrl).hostname)?.region !== "US" ||
             ctx.req.headers.origin !== appBaseUrl || input.termMonths !== 12) {
           throw new TRPCError({ code: "PRECONDITION_FAILED", message: US_TEAM_COMMERCE_HOLD_MESSAGE });
         }

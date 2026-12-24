@@ -1,3 +1,5 @@
+import { US_STATE_NAMES, usStateIdentity } from "@shared/usStateNames";
+import { teamStateOptions } from "@/lib/usTeamCoverage";
 import { getMarketingAttribution } from "@/lib/marketingAnalytics";
 import { getAnonymousAnalyticsId } from "@/lib/anonymousAnalytics";
 import { learnerActivityPreference } from "@/lib/learnerActivityPreference";
@@ -31,7 +33,9 @@ export function USTeamOrder({ offer }: { offer: { tiers: TeamStreamTier[]; manag
   const total = valid ? getUsTeamTotalPriceUsdCents(tier, seats) : 0;
   const base = getUsTeamBasePriceUsdCents(tier);
   const verified = Boolean(offer.manager || proof);
-  const courses = US_TEAM_LIBRARY[tier];
+  const [codeFilter, setCodeFilter] = useState<string>(() => usStateIdentity(new URLSearchParams(window.location.search).get("state"))?.code ?? "");
+  const local = codeFilter ? teamStateOptions(codeFilter, tier) : null;
+  const courses = US_TEAM_LIBRARY[tier].filter(key => !local || local.has(key));
 
   async function requestCode() {
     setError("");
@@ -46,6 +50,10 @@ export function USTeamOrder({ offer }: { offer: { tiers: TeamStreamTier[]; manag
     event.preventDefault();
     if (busy || !valid) return;
     setError("");
+    if (name.trim().length < 2 || /[<>\x00-\x1f]/.test(name)) {
+      setError("Enter an organization name of at least two characters without < or >.");
+      return;
+    }
     if (!verified && !sent) return requestCode();
     if (!verified) {
       try {
@@ -85,10 +93,18 @@ export function USTeamOrder({ offer }: { offer: { tiers: TeamStreamTier[]; manag
           <span>{TEAM_STREAM_TIER_LABELS[key]}</span><strong>{usd(getUsTeamBasePriceUsdCents(key))}</strong>
         </label>)}
       </fieldset>
-      <details key={tier}><summary>View {courses.length} included courses</summary>
-        <ul>{courses.map(key => <li key={key}>{getCourseByKey(key)?.displayName}</li>)}</ul>
+      <details><summary>View {US_TEAM_LIBRARY[tier].length} included courses</summary>
+        <label className="us-order-filter">Filter courses by state
+          <select value={codeFilter} onChange={event => setCodeFilter(event.target.value)}>
+            <option value="">All states</option>
+            {US_STATE_NAMES.map(s => <option key={s.code} value={s.code}>{s.name}</option>)}
+          </select>
+        </label>
+        <p>Filtering only changes this preview. Shared practice material can cover several states. Confirm your exam and grade before purchase.</p>
+        <ul>{courses.map(key => <li key={key}>{local?.get(key) ?? getCourseByKey(key)?.displayName}</li>)}</ul>
+        {!courses.length && <p role="status">Contact us to confirm course coverage for this state.</p>}
       </details>
-      <p>Managers choose courses for each operator. A seat stays with the same person for the full year, even if access is revoked.</p>
+      <p>Manager access is included. Assign up to 10 courses per operator. A seat stays with the same person for the full year, even if access is revoked.</p>
     </div>
     <section aria-labelledby="us-order-heading">
       <h2 id="us-order-heading">Your annual plan</h2>
@@ -103,9 +119,9 @@ export function USTeamOrder({ offer }: { offer: { tiers: TeamStreamTier[]; manag
       <label>Organization<input required minLength={2} maxLength={200} autoComplete="organization" disabled={busy} value={name} onChange={e => setName(e.target.value)} /></label>
       <label>Manager email<input required maxLength={320} type="email" autoComplete="email" readOnly={!!offer.manager} disabled={busy} value={email}
         onChange={e => { setEmail(e.target.value); setProof(undefined); setSent(false); setError(""); setCode(""); }} /></label>
-      {!verified && sent && <><label>Six-digit email code<input required inputMode="numeric" pattern="[0-9]{6}" autoComplete="one-time-code" maxLength={6} value={code} onChange={e => setCode(e.target.value)} /></label>
+      {!verified && sent && <><label>Six-digit email code<input required inputMode="numeric" pattern="[0-9]{6}" autoComplete="one-time-code" disabled={busy} value={code} onChange={e => setCode(e.target.value.replace(/[\s-]/g, ""))} /></label>
         <button className="us-text-link" type="button" disabled={busy} onClick={requestCode}>Send another code</button></>}
-      <p>{verified ? "Manager email verified. Assign courses after payment." : sent ? "Your code is valid for 10 minutes." : "Verify the manager’s email before checkout."}</p>
+      <p aria-live="polite">{verified ? "Manager email verified. Assign courses after payment." : sent ? "Your code is valid for 10 minutes." : "Verify the manager’s email before checkout."}</p>
       {error && <p role="alert">{error}</p>}
       <button type="submit" className="us-action" disabled={!valid || busy}>
         {busy ? "Please wait…" : verified ? "Continue to secure checkout" : sent ? "Verify email" : "Email me a code"}

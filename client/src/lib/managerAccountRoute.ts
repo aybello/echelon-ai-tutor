@@ -10,6 +10,11 @@ export function managerAccountDestination(search: string): string | null {
     return null;
   }
   const requested = params.get("next") ?? "";
+  // Keep the exact checkout reference through an existing manager session.
+  // The dashboard independently verifies the paid order and signed-in owner.
+  if (params.getAll("next").length === 1 && /^\/team\?session_id=cs_[A-Za-z0-9_-]{1,125}$/.test(requested)) {
+    return requested;
+  }
   if (
     /^\/team(?:\/|$)/.test(requested) &&
     !requested.startsWith("//") &&

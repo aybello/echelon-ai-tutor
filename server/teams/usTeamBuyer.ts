@@ -18,15 +18,24 @@ export function issueUsTeamProof(email: string) {
     .setExpirationTime("15m").sign(key());
 }
 
+/** Match the dashboard's primary identity. A second cookie may confirm it but
+ * must never supply a different or missing OAuth email for the purchase. */
+export function signedUsTeamBuyer(ctx: TrpcContext) {
+  if (ctx.assessmentOnlySession) return null;
+  const manager = normalizeEmail(ctx.user ? ctx.user.email : ctx.studentEmail);
+  return manager && manager.length <= 320 && checkoutIdentityMatches(ctx, manager) ? manager : null;
+}
+
 export async function verifiedUsTeamBuyer(ctx: TrpcContext, email: string, proof?: string) {
-  if (ctx.assessmentOnlySession || !normalizeEmail(email)) return false;
-  if (ctx.user || ctx.studentEmail) return checkoutIdentityMatches(ctx, email);
+  const manager = normalizeEmail(email);
+  if (ctx.assessmentOnlySession || !manager || manager.length > 320) return false;
+  if (ctx.user || ctx.studentEmail) return signedUsTeamBuyer(ctx) === manager;
   if (!proof) return false;
   try {
     const { payload } = await jwtVerify(proof, key(), {
       algorithms: ["HS256"], audience, requiredClaims: ["sub", "iat", "exp"],
     });
-    return payload.type === audience && payload.sub === normalizeEmail(email);
+    return payload.type === audience && payload.sub === manager;
   } catch {
     return false;
   }

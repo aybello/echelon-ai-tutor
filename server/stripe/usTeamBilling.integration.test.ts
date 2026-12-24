@@ -7,6 +7,7 @@ import { organizations, organizationMembers, organizationTermUsage, stripeEventL
 import { assertAuditIntegrationDatabaseTarget } from "../auditIntegrationGuard";
 import type { TrpcContext } from "../_core/context";
 import { getDb } from "../db";
+import { usTeamRouter } from "../routers/usTeamRouter";
 import { stripeRouter } from "../routers/stripeRouter";
 import { runUsTeamLearnerChecks } from "../teams/usTeamStudy.fixture";
 import { issueUsTeamProof } from "../teams/usTeamBuyer";
@@ -58,6 +59,9 @@ const caller = (email: string | null, host = "echelonpass.com") => stripeRouter.
   user: null, studentEmail: email, req: { headers: { host, origin: "https://" + host } }, res: {},
 } as TrpcContext);
 const owner = caller(input.managerEmail);
+const status = (studentEmail: string | null) => usTeamRouter.createCaller({
+  user: null, studentEmail, req: { headers: { host: "echelonpass.com" } }, res: { setHeader: vi.fn() },
+} as unknown as TrpcContext).checkoutStatus({ sessionId: session.id });
 const eventId = () => "evt_" + randomUUID();
 
 async function deliver(type: string, object: unknown, id = eventId(), valid = true) {
@@ -172,11 +176,17 @@ describe.skipIf(!enabled)("US employer signed checkout to actual course access",
     session.status = "complete"; session.payment_status = "paid";
     expect(await deliver("checkout.session.completed", session)).toBe(200);
     const paid = "invoice.payment_succeeded";
+    expect(await status(null)).toEqual({ state: "sign-in" });
+    expect(await status(input.managerEmail)).toEqual({ state: "pending" });
     const id = eventId();
     expect(await deliver(paid, fixture.invoice, id, false)).toBe(400);
     fixture.invoice.amount_paid--;
     expect(await deliver(paid, fixture.invoice, id)).toBe(503);
     fixture.invoice.amount_paid++;
+    adapter.charge.mockResolvedValueOnce({ ...fixture.charge, captured: false });
+    expect(await deliver(paid, fixture.invoice, id)).toBe(503);
+    adapter.sessions.mockResolvedValueOnce({ data: [{ ...session, customer_email: "other@example.invalid" }], has_more: false });
+    expect(await deliver(paid, fixture.invoice, id)).toBe(503);
     expect(await orgRows()).toHaveLength(0);
     adapter.receipt.mockRejectedValueOnce(new Error("Synthetic interrupted delivery"));
     expect(await deliver(paid, fixture.invoice, id)).toBe(503);
@@ -192,6 +202,8 @@ describe.skipIf(!enabled)("US employer signed checkout to actual course access",
     const rows = await orgRows();
     expect(rows).toHaveLength(1);
     const [org] = rows;
+    expect(await status("other@example.invalid")).toEqual({ state: "pending" });
+    expect(await status(input.managerEmail)).toEqual({ state: "ready", orgId: org.id });
     expect(org).toMatchObject({ province: "united-states", tier: input.tier, billingType: "stripe-us-12m",
       seatsTotal: 10, managerEmail: input.managerEmail, status: "active", termEnd: new Date(fixture.end * 1000) });
     const members = await db.select().from(organizationMembers).where(eq(organizationMembers.orgId, org.id));
@@ -213,6 +225,7 @@ describe.skipIf(!enabled)("US employer signed checkout to actual course access",
     renewal.sub.status = "past_due";
     expect(await deliver("invoice.payment_failed", renewal.invoice)).toBe(200);
     expect((await orgRows())[0]).toMatchObject({ status: "past_due", termEnd: org.termEnd });
+    expect(await status(input.managerEmail)).toEqual({ state: "pending" });
     renewal.sub.status = "active";
     expect(await deliver("customer.subscription.updated", renewal.sub)).toBe(200);
     expect((await orgRows())[0].status).toBe("past_due");

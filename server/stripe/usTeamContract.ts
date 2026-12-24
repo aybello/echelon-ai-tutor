@@ -38,6 +38,7 @@ export function verifyUsTeamPayment(
     meta.catalogue_version && meta.pricing_model === "graduated" &&
     Object.hasOwn(TEAM_STREAM_TIER_LABELS, tier) && meta.org_name && meta.manager_email,
   "unknown order");
+  requireProof(typeof sub.livemode === "boolean" && price.livemode === sub.livemode, "price environment");
   requireProof(sub.id && customerId && sub.status === "active" && sub.collection_method === "charge_automatically" &&
     sub.currency === "usd" && sub.automatic_tax?.enabled && !sub.discounts?.length &&
     !sub.pause_collection && !sub.trial_end && !sub.schedule && !sub.pending_update &&
@@ -100,15 +101,22 @@ export function verifyUsTeamPayment(
   const intent = allocation?.payment.payment_intent;
   requireProof(payments.has_more === false && payments.data.length === 1 && allocation.status === "paid" &&
     stripeObjectId(allocation.invoice) === invoice.id && allocation.amount_paid === invoice.total &&
-    allocation.currency === "usd" && allocation.payment.type === "payment_intent" &&
+    allocation.livemode === sub.livemode && allocation.currency === "usd" && allocation.payment.type === "payment_intent" &&
     intent && typeof intent === "object" && intent.id && intent.status === "succeeded" &&
     stripeObjectId(intent.customer) === customerId && intent.currency === "usd" &&
-    intent.amount_received === invoice.total, "payment allocation");
+    intent.livemode === sub.livemode && intent.amount === invoice.total && intent.amount_received === invoice.total, "payment allocation");
   const charge = intent.latest_charge;
-  requireProof(charge && typeof charge === "object" && charge.id && charge.paid && charge.captured &&
-    charge.status === "succeeded" && charge.amount === invoice.total && charge.amount_captured === invoice.total &&
-    charge.currency === "usd" && stripeObjectId(charge.payment_intent) === intent.id &&
-    stripeObjectId(charge.customer) === customerId && !charge.refunded && !charge.disputed &&
-    charge.amount_refunded === 0 && charge.livemode === sub.livemode, "captured charge");
+  assertUsTeamCharge(charge, intent.id, customerId, invoice.total, sub.livemode);
   return { order, customerId, termStart, termEnd, subtotal, tax, chargeId: charge.id, paymentIntentId: intent.id };
+}
+
+/** Apply the same checks to the expanded charge and the final read under the payment lock. */
+export function assertUsTeamCharge(
+  charge: Stripe.Charge | string | null, paymentIntentId: string, customerId: string, total: number, live: boolean,
+): asserts charge is Stripe.Charge {
+  requireProof(charge && typeof charge === "object" && charge.id && charge.paid && charge.captured &&
+    charge.status === "succeeded" && charge.amount === total && charge.amount_captured === total &&
+    charge.currency === "usd" && stripeObjectId(charge.payment_intent) === paymentIntentId &&
+    stripeObjectId(charge.customer) === customerId && !charge.refunded && !charge.disputed &&
+    charge.amount_refunded === 0 && charge.livemode === live, "captured charge");
 }
