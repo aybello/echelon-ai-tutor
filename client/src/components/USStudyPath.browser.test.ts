@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { chromium, type Browser, type Page } from "@playwright/test";
 import { build } from "esbuild";
 import { afterAll, beforeAll, expect, it } from "vitest";
-import { pathHref } from "@/lib/usStudyPaths";
+import { loadStudyPaths, pathHref } from "@/lib/usStudyPaths";
 
 let html: string;
 let browser: Browser;
@@ -123,6 +123,10 @@ it("keeps the same chapter bookmark after entering paid practice and reopening t
 }), 15000);
 
 it.each([
+  ["nm-water-distribution-ds1", "ds1", "501 to 5,000"],
+  ["ut-water-distribution-d1", "d1", "D1 distribution outline"],
+  ["ut-wastewater-collection", "grade-i", "pressurized flow"],
+  ["ok-water-treatment", "class-d", "sodium and chloride"],
   ["pa-wastewater-treatment-part1-general", "d", "100,000 gallons per day"],
   ["ky-wastewater-treatment", "i", "50,000 gallons per day"],
   ["la-wastewater-collection", "class-1", "Section 7319"],
@@ -137,7 +141,8 @@ it.each([
   await page.locator("summary").click();
   expect(await page.locator("details p").innerText()).toContain(fact);
   await noOverflow(page);
-  await page.goto(base + pathHref(key,id,3));
+  const plan = (await loadStudyPaths(key)).find(path => path.id === id)!;
+  await page.goto(base + pathHref(key,id,plan.steps.length));
   await page.getByRole("link", {name:"All plans"}).waitFor();
   expect(await page.locator('a[href*="/us/mock/"]').count()).toBe(0);
   expect(await page.evaluate(()=> "bankRead" in window)).toBe(false);
@@ -171,6 +176,20 @@ it.each([
   const mock = page.getByRole("link", {name:label});
   expect(await mock.getAttribute("href")).toBe("/us/mock/" + key + "?country=US&state=" + state);
   if (state === "WI") expect(await page.locator(".us-plan-exam").innerText()).toContain("38 of 50");
+  expect(await page.evaluate(()=> "bankRead" in window)).toBe(false);
+  await noOverflow(page);
+}), 15000);
+
+it.each([
+  ["nm-water-treatment", "ws3", 4, "&grade=WS3", "120 questions", "84 of 120"],
+  ["ok-water-distribution", "technician", 5, "", "50 questions", "water distribution only"],
+  ["ok-wastewater-collection", "technician", 4, "", "50 questions", "wastewater collection only"],
+] as const)("keeps %s timed practice attached to the right course", async (key, id, last, grade, count, detail) => fixture(async page => {
+  await page.goto(base + pathHref(key, id, last));
+  const link = page.locator('a[href*="/us/mock/"]');
+  expect(await link.innerText()).toContain(count);
+  expect(await link.getAttribute("href")).toBe("/us/mock/" + key + "?country=US&state=" + key.slice(0,2).toUpperCase() + grade);
+  expect(await page.locator(".us-plan-exam").innerText()).toContain(detail);
   expect(await page.evaluate(()=> "bankRead" in window)).toBe(false);
   await noOverflow(page);
 }), 15000);

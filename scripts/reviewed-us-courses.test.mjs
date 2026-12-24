@@ -1,0 +1,62 @@
+// Exercise the final learner view in addition to checking the pinned import.
+// Run with node --require ./scripts/test-safety.cjs --test scripts/reviewed-us-courses.test.mjs
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { tsImport } from 'tsx/esm/api';
+import { banksRoot, loadConfig, validateBank } from './lib/usBank.mjs';
+
+const { reviewedExamRow } = await tsImport('../server/examFormatClarifications.ts', import.meta.url);
+const read = path => JSON.parse(readFileSync(path, 'utf8'));
+const review = read(new URL('../content/nm-ok-ut-review-2026-12/edits.json', import.meta.url));
+
+for (const key of Object.keys(review)) {
+  test(key + ' retains valid calculations, distinct choices and balanced answer cues after review', () => {
+    const dir = banksRoot + key + '/';
+    const rows = read(dir + read(dir + 'manifest.json').file);
+    const projected = rows.map(raw => {
+      const id = key + ' #' + raw.questionNum;
+      const row = reviewedExamRow(key, raw.questionNum, { ...raw, options: JSON.stringify(raw.options) });
+      const options = JSON.parse(row.options);
+      const correctAnswer = options[row.correctIndex];
+      assert.ok(row.question.length <= 400, id + ' exceeds the bank authoring limit');
+      assert.ok(options.every(o => o.trim().length > 0), id);
+      if (row.isCalc === 'yes') {
+        const steps = JSON.parse(row.steps);
+        assert.equal(steps.at(-1).c, correctAnswer, id);
+        assert.ok(row.explanation.includes(correctAnswer), id + ' missing result or units');
+        for (const s of [row.explanation, ...steps.map(step => step.c)]) {
+          assert.doesNotMatch(s, /×\s*×|\.\.\s*Substitute|\bNaN\b|\bInfinity\b/, id);
+        }
+      }
+      // The import validator also checks the denormalized option fields, which
+      // are never used for scoring by the learner API. Project them for this check.
+      return { ...row, options, correctAnswer, optionA: options[0], optionB: options[1],
+        optionC: options[2], optionD: options[3] };
+    });
+    const { errors, answerCues } = validateBank(loadConfig(key), projected);
+    assert.deepEqual(errors, [], key + ' ' + JSON.stringify(answerCues));
+  });
+}
+
+// Older imports rendered an exponent as two multiplication signs. Check every
+// pinned US bank so a new copy cannot reintroduce that mistake in another state.
+test('every displayed US power expression keeps the exponent and numerical key', () => {
+  for (const bank of readdirSync(banksRoot, { withFileTypes: true })) {
+    if (!bank.isDirectory()) continue;
+    const dir = banksRoot + bank.name + '/';
+    const rows = read(dir + read(dir + 'manifest.json').file);
+    for (const raw of rows) {
+      if (raw.isCalc !== 'yes' || !raw.calculationExpression?.includes('**')) continue;
+      const id = raw.bankKey + ' #' + raw.questionNum;
+      const row = reviewedExamRow(raw.bankKey, raw.questionNum, raw);
+      const steps = JSON.parse(row.steps);
+      assert.equal(steps.at(-1).c, raw.correctAnswer, id);
+      assert.equal(row.options[row.correctIndex], raw.correctAnswer, id);
+      for (const s of [row.explanation, steps[1].c]) {
+        assert.doesNotMatch(s, /×\s*×/, id);
+        if (/\*\*\s*2\b/.test(raw.calculationExpression)) assert.match(s, /²|\^2/, id);
+      }
+    }
+  }
+});

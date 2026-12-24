@@ -12,6 +12,9 @@ const courses = new Set([
     code + "-water-treatment", code + "-water-distribution",
     code + "-wastewater-treatment", code + "-wastewater-collection",
   ]),
+  "nm-water-treatment", "nm-water-distribution-ds1", "nm-wastewater-treatment", "nm-cs1-wastewater-collection",
+  "ok-water-treatment", "ok-water-distribution", "ok-wastewater-treatment", "ok-wastewater-collection",
+  "ut-water-treatment", "ut-water-distribution-d1", "ut-wastewater-treatment", "ut-wastewater-collection",
   "pa-class-e-water-distribution", "pa-wastewater-collection-e4", "pa-wastewater-treatment-part1-general", "pa-water-treatment",
   "ky-water-treatment-groundwater", "ky-water-treatment-surface", "ky-water-distribution", "ky-wastewater-treatment", "ky-wastewater-collection",
   "la-water-treatment", "la-water-distribution", "la-wastewater-treatment", "la-wastewater-collection",
@@ -49,6 +52,16 @@ export async function loadStudyPaths(key: string): Promise<StudyPath[]> {
       else if (key.endsWith("-wastewater-collection")) data = (await import("./collectionMsVtNd")).default;
       else if (key.endsWith("-wastewater-treatment")) data = (await import("./wastewaterMsVtNd")).default;
       else data = (await import("./waterMsVtNd")).default;
+      break;
+    case "NM":
+    case "OK":
+    case "UT":
+      if (bank.track === "wastewater-collection") data = (await import("./collectionNmOkUt")).default;
+      else if (bank.track === "wastewater-treatment") data = (await import("./wastewaterNmOkUt")).default;
+      else if (bank.track === "water-treatment") data = (await import("./waterNmOkUt")).default;
+      else if (bank.stateCode === "NM") data = (await import("./distributionNm")).default;
+      else if (bank.stateCode === "OK") data = (await import("./distributionOk")).default;
+      else data = (await import("./distributionUt")).default;
       break;
     case "PA":
     case "KY":
@@ -136,6 +149,13 @@ const ohioSubjects = new Map([
 export function pathMock(key: string, path: Pick<StudyPath, "id">) {
   const base = studyBase(key, "mock");
   if (!base) return;
+  if ((key === "ok-water-distribution" || key === "ok-wastewater-collection") && path.id === "technician") {
+    const format = usMockFormat(key);
+    const subject = key === "ok-water-distribution" ? "water distribution" : "wastewater collection";
+    if (format) return { href: base, written: false, count: format.count,
+      detail: "This practice set covers " + subject + " only. Oklahoma’s Class T exam covers both distribution and collection." };
+    return;
+  }
   if (wisconsinPaths.get(key) === path.id) {
     const format = usMockFormat(key);
     if (format) return { href: base, written: false, count: format.count,

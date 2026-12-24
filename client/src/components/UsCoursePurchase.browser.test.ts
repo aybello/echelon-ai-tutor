@@ -90,6 +90,23 @@ describe("US native purchase control", { timeout: 20000 }, () => {
     },
   );
 
+  it.each([
+    ["ok-water-distribution", "water distribution", "Wastewater collection"],
+    ["ok-wastewater-collection", "wastewater collection", "Water distribution"],
+  ])("explains the combined Class T credential and the exact %s purchase before checkout", async (key, included, other) => {
+    const page = await mount(320, key, { products: [{ key }] }, false, false, false, undefined, { state: "OK" });
+    try {
+      const scope = page.locator("[data-class-t-scope]");
+      expect(await scope.innerText()).toContain("one Class T technician exam");
+      expect(await scope.innerText()).toContain("covers " + included + " only");
+      expect(await scope.innerText()).toContain(other + " practice is sold separately");
+      expect(await scope.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+      expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
+      await page.getByRole("button", { name: /Buy course pass/ }).click();
+      expect(await page.evaluate(() => (window as any).__calls.map((c: any) => c.productKey))).toEqual([key]);
+    } finally { await page.close(); }
+  });
+
   it.each([320, 390, 1280])("shows USD terms and starts only the selected product after a deliberate click at %ipx", async width => {
     const page = await mount(width);
     try {

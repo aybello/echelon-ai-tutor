@@ -2909,7 +2909,7 @@ const REGISTRY: CourseEntry[] = [
   },
   {
       "courseKey": "ok-water-distribution",
-      "displayName": "Oklahoma Water Distribution Technician",
+      "displayName": "Oklahoma Class T · Water Distribution",
       "shortName": "OK Water Distribution",
       "provinceOrRegion": "united-states",
       "examFamily": "us-state",
@@ -2947,7 +2947,7 @@ const REGISTRY: CourseEntry[] = [
   },
   {
       "courseKey": "ok-wastewater-collection",
-      "displayName": "Oklahoma Wastewater Collection Technician",
+      "displayName": "Oklahoma Class T · Wastewater Collection",
       "shortName": "OK Collection",
       "provinceOrRegion": "united-states",
       "examFamily": "us-state",
