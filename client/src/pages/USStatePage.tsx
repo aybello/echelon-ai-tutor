@@ -9,11 +9,13 @@ import { useOperatorInventory } from "@/hooks/useOperatorInventory";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useStructuredData } from "@/hooks/useStructuredData";
 import { hasNeweaPractice, neweaGrade, neweaHref } from "@/lib/newea";
-import { hasNYGuide, nyGrade } from "@/lib/nyWastewaterGuide";
+import { hasNYGuide } from "@/lib/nyWastewaterGuide";
 import { getStateBySlug, getUSProgramCoverage, resolveUSProgram, US_RESEARCH_CHECKED_DATE, US_STREAMS } from "@/lib/stateConfig";
 import { usStateCards } from "@/lib/usStateCourses";
 import { wastewaterStudy } from "@/lib/wastewaterStudy";
-import { nyWaterGrade } from "@shared/nyExamPrep";
+import { listedEdition } from "@/lib/wastewaterOffer";
+import { nyPracticeHref } from "@shared/nyGradePractice";
+import { nyStudyChoice } from "@/lib/usGradeLinks";
 import { SITE_ORIGINS } from "@shared/sitePolicy";
 import { selectedUSCatalogueCourse, usCatalogueCourses, type USStateConfig } from "@shared/usExamRouting";
 import { shortAuthorityName, usLocalLevels, usProgramSummary, usRegistrationCheck } from "@shared/usProgramSummary";
@@ -54,11 +56,12 @@ export default function USStatePage() {
   const available = !selected || catalogue.length > 0;
   const grades = query.getAll("grade");
   const requestedGrade = grades.length === 1 ? grades[0] : null;
+  const ny = nyStudyChoice(state?.code, query);
   const regional = hasNeweaPractice(state?.code, selected?.key);
   const regionalGrade = (regional && neweaGrade(requestedGrade)) || undefined;
   const cards = useMemo(
-    () => state ? usStateCards(state, inventory, selected?.key, regionalGrade && neweaHref(state.code, regionalGrade)) : [],
-    [state, inventory, selected, regionalGrade],
+    () => state ? usStateCards(state, inventory, selected?.key, regionalGrade && neweaHref(state.code, regionalGrade), ny) : [],
+    [state, inventory, selected, regionalGrade, ny],
   );
   const path = `/us/states/${params.slug}`;
   useStructuredData(state ? [{
@@ -91,27 +94,28 @@ export default function USStatePage() {
   const returnQuery = new URLSearchParams({ state: state.code });
   if (selected && available) returnQuery.set("stream", selected.key);
   if (chosen) returnQuery.set("usProduct", chosen.courseKey);
-  const waterGrade = state.code === "NY" ? nyWaterGrade(selected?.key, requestedGrade) : undefined;
-  if (waterGrade) returnQuery.set("grade", waterGrade);
   const study = wastewaterStudy(state.code, selected?.key, available);
   const guide = !available && selected && hasNYGuide(state.code, selected.key) ? selected.key : undefined;
-  const guideGrade = guide && nyGrade(guide, requestedGrade)?.grade;
+  // A wastewater grade guide stays free even when sales for its pass pause.
+  // Link to its price anchor only if the live inventory can render that offer.
+  const prices = new URLSearchParams({ state: state.code });
+  if (selected && (available || (guide && listedEdition(inventory, state.code, guide)))) {
+    prices.set("stream", selected.key);
+    if (ny) prices.set("grade", ny.grade);
+  }
   const regionalAction = { label: regionalGrade ? `Return to Grade ${regionalGrade} NEWEA practice` : "Try free NEWEA practice", href: neweaHref(state.code, regionalGrade) };
 
   const main: HeroAction = study?.kind === "local" ? { label: "Open guide and practice", href: study.href }
     : regional && !available ? regionalAction
-    : guide ? {
-      label: guideGrade ? `Return to Grade ${guideGrade} study guide` : "Open the free grade guide",
-      href: `/us/courses?state=NY&stream=${guide}${guideGrade ? `&grade=${guideGrade}` : ""}`,
-    }
-    : waterGrade ? { label: `Return to Grade ${waterGrade} study guide`, href: `/us/courses?${returnQuery}` }
+    : ny ? { label: `Return to Grade ${ny.grade} study guide`, href: nyPracticeHref(ny, "guide") }
+    : guide ? { label: "Open the free grade guide", href: `/us/courses?state=NY&stream=${guide}` }
     : chosen ? { label: `Return to ${chosen.displayName}`, href: `/us/courses?${returnQuery}` }
     : { label: "Browse courses", href: "#courses" };
   const actions = [
     main,
     ...(main.href === "#courses" ? [] : [{ label: "Browse courses", href: "#courses" }]),
     ...(regional && available ? [regionalAction] : []),
-    { label: "View pricing", href: `/us/courses?${new URLSearchParams({ state: state.code, ...(selected && available ? { stream: selected.key } : {}) })}#course-prices` },
+    { label: "View pricing", href: `/us/courses?${prices}#course-prices` },
   ];
   const programs = selected ? [selected, ...US_STREAMS.filter(item => item !== selected)] : US_STREAMS;
 

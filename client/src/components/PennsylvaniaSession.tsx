@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Clock3, Flag, RotateCcw } from "lucide-react";
 import { Link } from "wouter";
+import { pennsylvaniaPartOne, pennsylvaniaStudyHref } from "@shared/pennsylvaniaTechnology";
 import { z } from "zod";
 import { getCourseByKey } from "@shared/courseRegistry";
 import { watchIdentityChanges } from "@shared/identityChange";
@@ -170,6 +171,9 @@ function Workspace({ course, onLegacy }: { course: PaCourse; onLegacy: () => voi
         <button className="mes-start-button pa-primary" disabled={!entry || pending} onClick={() => void start()}>
           {pending ? "Preparing questions…" : "Start timed session"} <ArrowRight size={17} />
         </button>
+        {course === pennsylvaniaPartOne && <p className="pa-muted">
+          The wastewater test covers Part I. <Link href={pennsylvaniaStudyHref("activated-sludge")}>Study the three Part II treatment technologies</Link> separately.
+        </p>}
         <p className="pa-muted">Keep this tab open to resume. The timer keeps running when you leave. Unanswered questions count as incorrect.</p>
         <details>
           <summary>How the Pennsylvania format works</summary>

@@ -1,0 +1,115 @@
+.quiz-reading-content .pa-tech {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  color: #273f57;
+  font-size: 1rem;
+  line-height: 1.65;
+  padding-bottom: 2rem;
+}
+.pa-tech nav,
+.pa-tech-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+  gap: 0.625rem;
+}
+.pa-tech nav a,
+.pa-tech > section {
+  border-radius: 1rem;
+  border: 1px solid #d2dfed;
+  background: white;
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+.pa-tech a,
+.quiz-reading-page a.pa-tech-back {
+  color: #1554a4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.quiz-reading-page a.pa-tech-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.pa-tech nav a {
+  text-decoration: none;
+  padding: 0.75rem 1rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.pa-tech nav a span {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pa-tech nav a[aria-current] {
+  background: #174b90;
+  border-color: #174b90;
+  color: white;
+}
+.pa-tech nav a:hover { border-color: #174b90; }
+.pa-tech h2 {
+  margin: 0;
+  color: #123354;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  font-weight: 700;
+}
+.pa-tech p,
+.pa-tech figure,
+.pa-tech details,
+.pa-tech ul,
+.pa-tech-fields,
+.pa-tech-links {
+  margin: 0.875rem 0;
+}
+.pa-tech :is(section, details) > :last-child { margin-bottom: 0; }
+.pa-tech svg { width: 100%; max-width: 500px; margin: 0 auto; display: block; }
+.pa-tech figcaption,
+.pa-tech-links {
+  color: #48627b;
+  font-size: 0.875rem;
+}
+.pa-tech-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+.pa-tech summary,
+.pa-tech button {
+  cursor: pointer;
+  padding: 0.65rem 0;
+  font-weight: 650;
+  color: #095f53;
+}
+.pa-tech details,
+.pa-tech > .pa-tech-math {
+  background: #edf9f7;
+  border: 1px solid #b2ddd6;
+}
+.pa-tech details {
+  padding: 0 1rem;
+  border-radius: 0.75rem;
+}
+.pa-tech details p { margin-top: 0; padding-bottom: 1rem; }
+.pa-tech label {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.pa-tech input {
+  background: white;
+  border: 1px solid #829baf;
+  border-radius: 0.5rem;
+  padding: 0.625rem;
+  width: 100%;
+  font-size: 1rem;
+}
+.pa-tech output { font-size: 1.125rem; font-weight: 700; color: #095f53; overflow-wrap: anywhere; }
+.pa-tech li + li { margin-top: 0.65rem; }

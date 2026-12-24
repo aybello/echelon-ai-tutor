@@ -8,6 +8,7 @@ let html: string;
 let browser: Browser;
 beforeAll(async () => {
   const fixtures: Record<string, string> = {
+    "./SiteNav": "export default ()=>null;",
     "@/components/SiteNav": "export default ()=>null;",
     "@/components/PurchaseGate": "export default ({children})=>children;",
     "@/components/MockExamShell": "export default ()=> <div>Original practice set</div>;",
@@ -44,7 +45,7 @@ beforeAll(async () => {
   for (const name of ["QuestionBankGames", "FlashcardShell", "FlashcardErrorBoundary", "QuizSkeleton"]) {
     fixtures["@/components/" + name] = "export default ()=>null;";
   }
-  fixtures["./UsBankQuiz"] = "export default ()=>null;";
+  fixtures["./UsBankQuiz"] = "export default ({courseKey})=><p>Practice for {courseKey}</p>;";
   const result = await build({
     bundle: true, write: false, format: "iife", outfile: "fixture.js", jsx: "automatic",
     define: { "process.env.NODE_ENV": '"production"' },
@@ -53,11 +54,14 @@ beforeAll(async () => {
       import { Route } from 'wouter';
       import '@/styles/LearningRedesign.css';
       import UsBankStudyRoute from '@/pages/UsBankStudyRoute';
-      createRoot(document.getElementById('root')).render(<Route path="/us/mock/:courseKey"><UsBankStudyRoute tool="mock"/></Route>);
+      createRoot(document.getElementById('root')).render(<>
+        <Route path="/us/mock/:courseKey"><UsBankStudyRoute tool="mock"/></Route>
+        <Route path="/us/practice/:courseKey"><UsBankStudyRoute tool="practice"/></Route>
+      </>);
     ` },
     alias: { "@": process.cwd() + "/client/src", "@shared": process.cwd() + "/shared" },
     plugins: [{ name: "pa-fixtures", setup(b) {
-      b.onResolve({ filter: /^(@\/|\.\/UsBankQuiz$)/ }, a => a.path in fixtures ? { path: a.path, namespace: "fixture" } : undefined);
+      b.onResolve({ filter: /^(@\/|\.\/(UsBankQuiz|SiteNav)$)/ }, a => a.path in fixtures ? { path: a.path, namespace: "fixture" } : undefined);
       b.onLoad({ filter: /.*/, namespace: "fixture" }, a => ({ contents: fixtures[a.path], loader: "tsx", resolveDir: process.cwd() }));
     } }],
   });
@@ -152,4 +156,33 @@ it("checks all four entry courses, account changes and the older independent pra
   expect(await page.getByText("collection scenario 1").count()).toBe(0);
   await page.getByText(/Open 100-question/).click();
   await page.getByText("Original practice set").waitFor();
+}), 20000);
+
+it("opens all three ungraded treatment guides without issuing a timed form", async () => fixture(async page => {
+  await page.goto(path(2));
+  await page.getByRole("link", { name: /Study the three Part II/ }).click();
+  await page.getByRole("heading", { name: "Activated sludge" }).waitFor();
+  const result = page.locator(".pa-tech output");
+  await page.getByLabel(/Settled volume/).fill("1001");
+  expect(await result.textContent()).toMatch(/cannot exceed/);
+  await page.getByLabel(/Settled volume/).fill("300");
+  expect(await result.textContent()).toBe("100 mL/g");
+  await page.getByLabel(/MLSS/).fill("0");
+  expect(await result.textContent()).toMatch(/positive/);
+  await page.getByRole("button", { name: "Reset example" }).click();
+  for (const [name, expected] of [["Activated sludge", "120 mL/g"], ["Fixed film", "120 gal/ft²/day"], ["Ponds and lagoons", "25 days"]]) {
+    await page.getByRole("navigation", { name: "Treatment technology" }).getByRole("link", { name: new RegExp(name) }).click();
+    await page.getByRole("heading", { name }).waitFor();
+    expect(await result.textContent()).toBe(expected);
+    expect(await page.locator(".pa-tech details").count()).toBe(4);
+    await page.locator(".pa-tech summary").first().click();
+    expect(await page.locator(".pa-tech details[open] p").isVisible()).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    expect(await page.evaluate(() => sessionStorage.getItem("issued"))).toBeNull();
+  }
+  await page.getByRole("link", { name: "Back to Part I practice" }).click();
+  await page.getByText("Practice for " + paCourses[2]).waitFor();
+  const practice = path(3).replace("/mock/", "/practice/");
+  await page.goto(practice + "&technology=ponds");
+  await page.getByText("Practice for " + paCourses[3]).waitFor();
 }), 20000);

@@ -71,3 +71,17 @@ it("does not attach a mismatched state or stream to a public shared course", () 
   expect(usMarketingCatalogueHref("/courses/wpi-class1-wastewater", "country=US&state=TX&stream=water-distribution", "echelonpass.com"))
     .toBe("/us/courses?country=US&stream=wastewater-treatment&usProduct=wpi-class1-wastewater");
 });
+
+it("preserves a New York grade on its own pass, including returns from the public page", () => {
+  const scope = "state=NY&stream=water-treatment";
+  const key = "ny-water-treatment";
+  const selection = scope + "&usProduct=" + key;
+  const input = selection + "&grade=iia&token=private";
+  expect(usMarketingCatalogueHref("/us/courses", input)).toBe("/us/courses?" + selection + "&grade=IIA");
+  expect(usMarketingCatalogueHref("/courses/" + key, "country=US&" + input, "echelonpass.com"))
+    .toBe("/us/courses?country=US&" + selection + "&grade=IIA");
+  for (const suffix of ["&country=CA", "&state=NY", "&province=ON", "&grade=IA", "&usProduct=ny-water-distribution"]) {
+    expect(usMarketingCatalogueHref("/us/courses", input + suffix)).not.toContain("grade=");
+    expect(usMarketingCatalogueHref("/courses/" + key, input + suffix, "echelonpass.com")).not.toContain("grade=");
+  }
+});

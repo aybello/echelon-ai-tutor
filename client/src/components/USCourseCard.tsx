@@ -1,3 +1,5 @@
+import type { NYSelection } from "@shared/nyGradePractice";
+import { stateExamGuidance, withNYGrade } from "@/lib/usGradeLinks";
 import { alaskaPondHref, localStudyLesson } from "@/lib/usWastewaterLesson";
 import { independentCourseScope } from "@/lib/usWastewaterScope";
 import { CoursePracticeCount } from "./CoursePracticeCount";
@@ -19,6 +21,7 @@ type CourseCardProps = {
   course: CourseEntry;
   state?: USStateConfig;
   stream?: USStreamKey;
+  ny?: NYSelection;
   independent?: boolean;
   selected?: boolean;
 };
@@ -50,6 +53,7 @@ export default function USCourseCard(props: CourseCardProps) {
   const { course, state, stream, selected, independent } = props;
   const localGrade = usLocalExamLabel(state, course);
   const lesson = localStudyLesson(state, course);
+  const guidance = stateExamGuidance(course, state);
   const { label, description } = describeCourse(props);
   const titleId = selected ? "us-selected-course" : `course-${course.courseKey}`;
   const heading = useRef<HTMLHeadingElement>(null);
@@ -82,16 +86,17 @@ export default function USCourseCard(props: CourseCardProps) {
       {state?.code === "MO" && localGrade
         ? <p>Practice all 110 questions for {localGrade}. Only 100 count toward your score. Review identifies the 10 unscored questions.
           {course.examFamily === "western" && " This shared WPI course includes Canadian examples and is billed in US dollars."}</p>
-        : <p>{lesson?.scope ?? description}</p>}
+        : <p>{guidance?.description ?? lesson?.scope ?? description}</p>}
       {lesson && <div>
-        <Link className="us-text-link" aria-describedby={titleId} href={lesson.href}>{lesson.link}</Link>
+        <Link className="us-text-link" aria-describedby={titleId} href={withNYGrade(lesson.href, course.courseKey, props.ny)}>{lesson.link}</Link>
         {state?.code === "AK" && course.track === "wastewater-treatment" && course.classLevel === 1 &&
           <div><Link className="us-text-link" href={alaskaPondHref}>Studying for WWSP? Use the free pond guide</Link></div>}
       </div>}
       <div className="us-actions">
-        <Link href={practice} className="us-action us-action-secondary" aria-describedby={titleId}>Practice Quiz</Link>
+        <Link href={withNYGrade(practice, course.courseKey, props.ny)} className="us-action us-action-secondary" aria-describedby={titleId}>Practice Quiz</Link>
         {details && <a href={details} className="us-text-link" aria-label={`Course details for ${course.displayName}`}>Course details</a>}
         {mock && <Link href={mock} className="us-text-link" aria-describedby={titleId}>Mock Exam</Link>}
+        {guidance?.link && <Link href={guidance.link.href} className="us-text-link" aria-describedby={titleId}>{guidance.link.label}</Link>}
         {flashcards && <Link href={flashcards} className="us-text-link" aria-describedby={titleId}>Flashcards</Link>}
         {formula && <Link href={formula} className="us-text-link" aria-describedby={titleId}>Formulas</Link>}
       </div>

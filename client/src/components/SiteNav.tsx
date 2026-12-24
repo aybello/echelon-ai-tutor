@@ -1,4 +1,4 @@
-import { nyWaterGrade } from "@shared/nyExamPrep";
+import { nyStudyChoice, withNYGrade } from "@/lib/usGradeLinks";
 import { waterPracticeFromQuery } from "@shared/usWaterPractice";
 import { usPracticeNavigation } from "@/lib/usPracticeNavigation";
 import { regionalDiscoverySearch, hostnameFromAuthority, countryEntry, isEmployerPath, marketingRegion, siteForHostname } from "@shared/sitePolicy";
@@ -20,7 +20,6 @@ import { readUSStudyContext, usCatalogueHref } from "@shared/usStudyContext";
 import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 import { getStateByCode, selectedUSCatalogueCourse, usCatalogueCourses } from "@shared/usExamRouting";
 import { hasNeweaPractice, neweaGrade } from "@/lib/newea";
-import { hasNYGuide, nyGrade } from "@/lib/nyWastewaterGuide";
 import SiteHomeLink from "./SiteHomeLink";
 import { usCataloguePassHref, usCatalogueProduct } from "@/lib/usCoursePass";
 
@@ -144,7 +143,10 @@ function usCatalogueDestination(currentPath: string, search: string, hostname = 
       .some(item => item.courseKey === detail.courseKey);
     const own = getStateByCode(statePracticeBank(detail.courseKey)?.stateCode);
     const detailState = state && lists(state) ? state : own && lists(own) ? own : undefined;
-    if (lists(detailState)) return { href: usCataloguePassHref(detail, detailState, detailStream).split("#")[0], guideOnly: false };
+    if (lists(detailState)) {
+      const href = usCataloguePassHref(detail, detailState, detailStream).split("#")[0];
+      return { href: withNYGrade(href, detail.courseKey, nyStudyChoice(detailState?.code, source)), guideOnly: false };
+    }
   }
   const guideOnly = !!choices && choices.length === 0 && (stream === "wastewater-treatment" || stream === "wastewater-collection");
   // Carry only a single valid selection. A course key must belong to this exact catalogue.
@@ -157,10 +159,10 @@ function usCatalogueDestination(currentPath: string, search: string, hostname = 
     const product = selectedUSCatalogueCourse(choices, productKey);
     const rawGrade = source.getAll("grade").length === 1 ? source.get("grade") : null;
     if (product) context.set("usProduct", product.courseKey);
-    else if (rawGrade) {
-      const grade = hasNYGuide(state.code, stream) ? nyGrade(stream, rawGrade)?.grade
-        : state.code === "NY" ? nyWaterGrade(stream, rawGrade)
-        : hasNeweaPractice(state.code, stream) ? neweaGrade(rawGrade) : undefined;
+    const ny = nyStudyChoice(state.code, source);
+    if (ny) context.set("grade", ny.grade);
+    else if (!product && rawGrade && hasNeweaPractice(state.code, stream)) {
+      const grade = neweaGrade(rawGrade);
       if (grade) context.set("grade", grade);
     }
   }

@@ -2,7 +2,8 @@ import { readGuidePractice } from "@shared/usGuidePractice";
 import { readNYStudyPage } from "@shared/nyStudyPages";
 import { practice as regionalPractice, topics as regionalTopics } from "@/lib/neweaPractice";
 import { nyPracticeQuery } from "@shared/nyGradePractice";
-import { nyWaterGrade, nyWaterGrades } from "@shared/nyExamPrep";
+import { nyStudyChoice } from "@/lib/usGradeLinks";
+import { nyWaterGrades } from "@shared/nyExamPrep";
 import NYGradeStudy from "@/components/NYGradeStudy";
 import { waterPracticeFromQuery } from "@shared/usWaterPractice";
 import { lazy, Suspense, useEffect } from "react";
@@ -18,7 +19,7 @@ import { useOperatorInventory } from "@/hooks/useOperatorInventory";
 import NeweaPractice from "@/components/NeweaPractice";
 import { hasNeweaPractice, neweaGrade, neweaHref } from "@/lib/newea";
 import NYWastewaterGuide from "@/components/NYWastewaterGuide";
-import { hasNYGuide, nyGrade } from "@/lib/nyWastewaterGuide";
+import { hasNYGuide } from "@/lib/nyWastewaterGuide";
 import USCourseCard from "@/components/USCourseCard";
 import { CourseCard, CourseGrid } from "@/components/CatalogueParts";
 import { CoursePracticeCount } from "@/components/CoursePracticeCount";
@@ -111,7 +112,8 @@ function CourseCatalogue() {
   const selected = query.getAll("usProduct").length === 1
     ? selectedUSCatalogueCourse(choices, query.get("usProduct")) : undefined;
   const showPractice = regional && (!choices.length || (query.has("grade") && !selected));
-  const grade = waterGuide ? nyWaterGrade(waterGuide, requestedGrade) : guideStream ? nyGrade(guideStream, requestedGrade)?.grade
+  const ny = !invalidFilter ? nyStudyChoice(state?.code, query) : undefined;
+  const grade = waterGuide || guideStream ? ny?.grade
     : showPractice ? neweaGrade(requestedGrade ?? "I") : undefined;
   const details = new URLSearchParams();
   if (stream) details.set("stream", stream.key);
@@ -144,10 +146,10 @@ function CourseCatalogue() {
     const next = new URLSearchParams(search);
     next.delete("practice");
     if (value) next.set(key, value); else next.delete(key);
-    // A changed filter makes the old selection stale; drop it rather than risk
-    // presenting a course from a different state or stream as the choice.
+    // Grade changes stay in one NY pass. Changing state or stream clears
+    // the prior grade and selected pass so neither can cross a boundary.
     if (key !== "grade") next.delete("grade");
-    if (key !== "usProduct") next.delete("usProduct");
+    if (key !== "usProduct" && !(key === "grade" && state?.code === "NY" && (selected || chosenPass))) next.delete("usProduct");
     navigate(`/us/courses${next.size ? `?${next}` : ""}`);
   };
   return <USPageLayout>
@@ -215,7 +217,7 @@ function CourseCatalogue() {
         </section>}
         {localGuide && <WastewaterGuide key={state.code + localGuide.stream} guide={localGuide} stateName={state.name} />}
         {showPractice && <NeweaPractice key={state.code} grade={neweaGrade(grade ?? null)} onSelect={value => select("grade", value)} />}
-        {guideStream && <NYWastewaterGuide stream={guideStream} requested={requestedGrade}
+        {guideStream && <NYWastewaterGuide stream={guideStream} requested={requestedGrade === null ? null : ny?.grade ?? ""}
           onSelect={value => select("grade", value)} />}
         {(guideStream || waterGuide) && grade && stream &&
           <NYGradeStudy key={stream.key + "-" + grade} stream={stream.key} grade={grade} hasOffer={!!expandedPass}
@@ -248,14 +250,14 @@ function CourseCatalogue() {
             : query.get("usProduct") && !selected && !chosenPass && !passMismatch ? <p role="status">Your requested course is not listed for this selection. Review the options below before choosing a course.</p>
             : null}
           {selected && <div className="us-card-grid us-course-grid" data-selected-course={selected.courseKey}>
-            <USCourseCard inventory={inventory} key={selected.courseKey} course={selected} state={state} selected independent={practiceCourses.some(course => course.courseKey === selected.courseKey)} />
+            <USCourseCard inventory={inventory} key={selected.courseKey} course={selected} state={state} stream={stream?.key} ny={ny} selected independent={practiceCourses.some(course => course.courseKey === selected.courseKey)} />
           </div>}
       </section>}
       {listed.length > 0 && <section className="us-course-section us-catalogue public-redesign public-redesign-seo" aria-label="Courses">
         {US_STREAMS.filter(item => listed.some(course => course.track === item.key)).map(item => <section key={item.key} className="us-stream-courses">
           <h2>{item.label}</h2>
           <CourseGrid>{inLadderOrder(listed.filter(course => course.track === item.key)).map(course => {
-            const card = usCourseCardDetails(course, state, stream?.key);
+            const card = usCourseCardDetails(course, state, stream?.key, ny);
             return card && <CourseCard key={card.key} courseKey={card.courseKey} trackLabel={card.trackLabel} displayName={card.displayName}
               levelLabel={card.levelLabel} count={<CoursePracticeCount courseKey={course.courseKey} inventory={inventory} />}
               description={card.description} price={card.price} term={card.term} href={card.href}>
