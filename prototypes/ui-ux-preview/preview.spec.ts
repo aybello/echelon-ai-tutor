@@ -377,10 +377,13 @@ for (const width of [320, 390, 720, 820]) {
         })).toBe(true);
       }
       if (width === 320) {
-        // Tutor scrolling can move the page between viewport-coordinate reads.
-        // Measure both controls in one browser evaluation instead.
-        const previous = await back.elementHandle();
-        expect(await next.evaluate((el, previous) => el.getBoundingClientRect().top - previous!.getBoundingClientRect().top, previous)).toBeGreaterThan(0);
+        // Opening the tutor scrolls the page. Read both rectangles in the same
+        // browser frame so a scroll cannot skew the vertical order.
+        const [backBottom, nextTop] = await next.evaluate(
+          (forward, previous) => [previous.getBoundingClientRect().bottom, forward.getBoundingClientRect().top],
+          await back.elementHandle(),
+        );
+        expect(nextTop).toBeGreaterThanOrEqual(backBottom);
       }
       await back.click();
       await expect(question).toHaveText(firstQuestion);
