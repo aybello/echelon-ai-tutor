@@ -1,0 +1,355 @@
+{
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "Know the Florida levels, and why a unit can miss them.",
+  "keyPoints": [
+   {
+    "heading": "Modal contact time",
+    "body": "It is when the most tracer leaves the tank. Short-circuiting makes it shorter than the calculated detention time."
+   },
+   {
+    "heading": "Demand changes",
+    "body": "Partial nitrification leaves nitrite, which uses a lot of chlorine."
+   },
+   {
+    "heading": "Dechlorination",
+    "body": "In theory, 0.9 mg/L of sulfur dioxide removes 1 mg/L of chlorine. Operators often use 1 to 1."
+   },
+   {
+    "heading": "UV disinfection and sleeve fouling",
+    "body": "UV light damages microbial genetic material, limiting microorganisms' ability to reproduce. Deposits on lamp sleeves block UV light from reaching the wastewater. If intensity recovers after sleeve cleaning while lamp power and incoming UV transmittance stay steady, sleeve fouling is the likely cause."
+   },
+   {
+    "heading": "Florida levels",
+    "body": "Basic disinfection needs 0.5 mg/L after 15 minutes at peak flow, with a monthly fecal coliform mean of 200 per 100 mL. High-level needs at least 1.0 mg/L and turbidity control."
+   }
+  ],
+  "examTips": [
+   "Good residual with poor bacteria results points to short-circuiting or solids."
+  ]
+ },
+ "Effluent Disposal": {
+  "title": "Effluent Disposal",
+  "intro": "Florida reuses more reclaimed water than most states, so expect reuse questions.",
+  "keyPoints": [
+   {
+    "heading": "Cross-connections and outlet signs",
+    "body": "A hose linking reclaimed water and drinking water piping creates a cross-connection. If the pressure difference reverses, reclaimed water can flow into the drinking water system. A nonpotable sign identifies a public outlet as unsuitable for drinking, but it does not prevent backflow."
+   },
+   {
+    "heading": "Irrigation and nutrient loading",
+    "body": "Standing water signals limited capacity to absorb more irrigation, so postponing application reduces runoff risk. At the same irrigation volume, a higher nitrogen concentration delivers more nitrogen. Credit that added nitrogen by reducing supplemental fertilizer."
+   },
+   {
+    "heading": "Off-spec storage and backup disposal",
+    "body": "If effluent fails a reuse quality requirement, divert it to permitted off-spec storage when capacity is available. When reuse withdrawals decline, compare remaining usable storage with projected daily net inflow to estimate when a permitted backup disposal route will be needed."
+   },
+   {
+    "heading": "Turbidity as an early warning",
+    "body": "It reacts fast and shows whether filters and disinfection can be trusted. Tie it to alarms and automatic diversion."
+   },
+   {
+    "heading": "Reject water",
+    "body": "Water that misses the operating protocol goes to storage for more treatment or to a permitted lower use. Storage holds at least one day of average flow if there is no other outlet."
+   }
+  ],
+  "examTips": [
+   "Reclaimed water pipe is purple. It may not be used to fill a swimming pool."
+  ]
+ },
+ "Interpret Laboratory Analysis": {
+  "title": "Interpret Laboratory Analysis",
+  "intro": "Ask what the number says about the process.",
+  "keyPoints": [
+   {
+    "heading": "BOD detail",
+    "body": "With seeded samples, subtract the oxygen used by the seed. A bad seed control makes the reported BOD wrong."
+   },
+   {
+    "heading": "Proof of nitrification",
+    "body": "Falling ammonia with a matching rise in nitrate shows ammonia was oxidized. High nitrite means it stopped halfway."
+   },
+   {
+    "heading": "Settling tests",
+    "body": "A split or layered settling pattern can mean two kinds of solids. Look under a microscope and review the process."
+   },
+   {
+    "heading": "Volatile solids",
+    "body": "Solids that burn off at 550°C are the volatile part. They estimate the living mass."
+   },
+   {
+    "heading": "Flow-weighted results",
+    "body": "Weight each concentration by the discharge volume it represents, not by how many samples were collected. For example, 2.0 MG at 120 mg/L and 3.0 MG at 80 mg/L yield 96 mg/L because the lower concentration represents more of the discharge."
+   }
+  ],
+  "examTips": [
+   "Compare a result with its trend before you react to one odd value."
+  ]
+ },
+ "Primary Treatment": {
+  "title": "Primary Treatment",
+  "intro": "Primary treatment protects and unloads everything behind it.",
+  "keyPoints": [
+   {
+    "heading": "Grit separation",
+    "body": "An aerated grit chamber removes dense mineral particles such as sand while most lighter organic solids remain in the flow. In a channel-type grit chamber, splitting the same low flow among more channels reduces velocity and lets more light organics settle with the grit."
+   },
+   {
+    "heading": "Sludge and scum collection",
+    "body": "In a primary clarifier, gravity pulls settleable solids to the floor, where the bottom collector moves the sludge. The surface skimmer moves floating grease and other scum toward a separate collection trough."
+   },
+   {
+    "heading": "Clarifier loading",
+    "body": "When flow rises across the same clarifier surface area, the surface overflow rate increases and fewer slow-settling particles may be captured. Primary effluent total suspended solids (TSS) can therefore rise even when influent TSS is steady and the sludge blanket is low."
+   },
+   {
+    "heading": "Uneven splitting",
+    "body": "If one basin struggles, check the flow split before you change the process."
+   },
+   {
+    "heading": "Clarifiers",
+    "body": "Short-circuiting and density currents carry solids over the weir. Inlet baffles help. A rising blanket needs more return or less load."
+   }
+  ],
+  "examTips": [
+   "Black, floating sludge means it stayed in the tank too long."
+  ]
+ },
+ "Solids Handling": {
+  "title": "Solids Handling",
+  "intro": "Follow the solids from the clarifier to final use.",
+  "keyPoints": [
+   {
+    "heading": "Thickening",
+    "body": "It cuts volume, so digesters stay warmer and hold solids longer."
+   },
+   {
+    "heading": "Conditioning",
+    "body": "Polymer binds solids and releases water. Too little gives a wet cake. Too much wastes money and can blind a belt."
+   },
+   {
+    "heading": "Stable loading",
+    "body": "Overfeeding lets acid formers outrun methane formers. Gas falls and acids rise."
+   },
+   {
+    "heading": "Alkalinity",
+    "body": "Bicarbonate adds alkalinity directly. Lime reacts with carbon dioxide and can cause vacuum and scale."
+   },
+   {
+    "heading": "Struvite and relief valves",
+    "body": "Struvite forms where pH rises, such as pumps and elbows. The pressure and vacuum valve protects the cover both ways."
+   },
+   {
+    "heading": "Florida biosolids",
+    "body": "Class AA meets the strictest limits. Class B goes only to permitted sites, where soil pH must be at least 5.0. Storage at a site is normally limited to 7 days."
+   }
+  ],
+  "examTips": [
+   "Rising volatile acids with falling alkalinity is an early digester warning."
+  ]
+ },
+ "Nutrient Removal": {
+  "title": "Nutrient Removal",
+  "intro": "Know which zone does which job.",
+  "keyPoints": [
+   {
+    "heading": "Removing nitrogen",
+    "body": "Nitrifiers need oxygen, time and alkalinity. Denitrifiers need nitrate, carbon and no oxygen. Oxygen carried into the anoxic zone slows denitrification."
+   },
+   {
+    "heading": "Removing phosphorus",
+    "body": "Biological removal needs an anaerobic zone and then an aerobic one. Metal salts also work, but extra dose makes extra sludge."
+   },
+   {
+    "heading": "Leftover nitrogen",
+    "body": "Part of the nitrogen left at the end is dissolved organic nitrogen that biology barely removes."
+   },
+   {
+    "heading": "Denitrification and carbon",
+    "body": "In an anoxic zone, denitrifiers use nitrate as an electron acceptor and readily biodegradable organic carbon as an electron donor. Most of the nitrate nitrogen they remove leaves the liquid as nitrogen gas. If nitrate remains available and dissolved oxygen stays low, a loss of usable carbon can reduce nitrate removal."
+   },
+   {
+    "heading": "Chemical phosphorus removal",
+    "body": "Ferric chloride transfers dissolved phosphate into solid particles. When those particles settle in the clarifier, the captured phosphorus leaves the liquid treatment process with withdrawn sludge."
+   }
+  ],
+  "examTips": [
+   "Nitrate in the anaerobic zone hurts biological phosphorus removal."
+  ]
+ },
+ "Odor Control": {
+  "title": "Odor Control",
+  "intro": "Most plant odor is hydrogen sulfide made where there is no oxygen.",
+  "keyPoints": [
+   {
+    "heading": "Hydrogen sulfide and odor",
+    "body": "Hydrogen sulfide can dull the sense of smell. A fading rotten-egg odor does not show that the gas has cleared or that the area is safe."
+   },
+   {
+    "heading": "New stations",
+    "body": "Give designers operator advice on access, spare parts and lifting."
+   },
+   {
+    "heading": "Where it forms",
+    "body": "Long force mains, slow sewers and old sludge go septic. Turbulence at the headworks then releases the gas."
+   },
+   {
+    "heading": "Treating the air",
+    "body": "Wet scrubbers use a chemical liquid, biofilters use moist media with microbes, and carbon adsorbs odor until it is spent."
+   },
+   {
+    "heading": "Treating the liquid",
+    "body": "Nitrate gives bacteria an oxygen source other than sulfate. Iron salts bind sulfide as a solid."
+   }
+  ],
+  "examTips": [
+   "Lower pH releases more hydrogen sulfide gas."
+  ]
+ },
+ "Perform Laboratory Analysis": {
+  "title": "Perform Laboratory Analysis",
+  "intro": "Small handling errors cause most bad results.",
+  "keyPoints": [
+   {
+    "heading": "Quality checks",
+    "body": "Duplicates show precision. Spikes show recovery. Blanks show contamination."
+   },
+   {
+    "heading": "Holding times",
+    "body": "A late sample can be rejected. Preserve and cool samples as the method requires."
+   },
+   {
+    "heading": "Precision and accuracy",
+    "body": "A wide spread in duplicates is a precision problem. Poor recovery is an accuracy or interference problem."
+   },
+   {
+    "heading": "Blanks and duplicates",
+    "body": "Phosphorus detected in a reagent blank that went through the full method points first to possible contamination from reagents or labware, not from plant wastewater. Duplicate results outside the laboratory's acceptance criterion flag poor precision but do not pinpoint a source of bias."
+   },
+   {
+    "heading": "What TSS measures",
+    "body": "Total suspended solids (TSS) is based on the mass gained by the filter after the trapped material is dried. Dividing that mass gain by the volume filtered gives the solids concentration."
+   },
+   {
+    "heading": "Florida sampling",
+    "body": "Use grab samples for pH, chlorine residual and dissolved oxygen. A 0.5 MGD plant takes flow-proportioned composites for CBOD5."
+   }
+  ],
+  "examTips": [
+   "Sample influent ahead of return flows such as digester supernatant."
+  ]
+ },
+ "Regulations": {
+  "title": "Regulations",
+  "intro": "DEP rules can appear on any Florida exam.",
+  "keyPoints": [
+   {
+    "heading": "Plant class and license",
+    "body": "A 2.0 MGD conventional activated sludge plant needs at least a Class B lead operator. A Class B license takes 3 years, or 6,240 hours. Renewal takes 2 CEUs."
+   },
+   {
+    "heading": "Secondary limits",
+    "body": "CBOD5 and suspended solids average no more than 20 mg/L over a year. A surface water discharge also needs 85 percent CBOD5 removal each month."
+   },
+   {
+    "heading": "Monthly report",
+    "body": "The Discharge Monitoring Report is due by the 28th of the next month, even when there was no discharge."
+   },
+   {
+    "heading": "Spills",
+    "body": "Report orally within 24 hours, and in writing within 5 days. Include the estimated volume and the cause."
+   }
+  ],
+  "examTips": [
+   "Get written notice to the Department at least 60 days before closing a plant for good."
+  ]
+ },
+ "Safety and Security": {
+  "title": "Safety and Security",
+  "intro": "Look for the control that removes the hazard, not only the one that warns about it.",
+  "keyPoints": [
+   {
+    "heading": "Order of controls",
+    "body": "Remove the hazard, then engineer it out, then use procedures, then protective equipment. A guardrail beats a harness."
+   },
+   {
+    "heading": "Confined-space program",
+    "body": "Cover permits, air testing, ventilation, attendants, training and rescue. Entries that last need continuous monitoring."
+   },
+   {
+    "heading": "Gas areas",
+    "body": "Control hot work near digesters with permits and gas tests. Test chlorine alarms and drills."
+   },
+   {
+    "heading": "Respirators",
+    "body": "Fit test, medical check, training and a change-out schedule for cartridges are all required. Test breathing apparatus on schedule."
+   },
+   {
+    "heading": "Hydrogen sulfide",
+    "body": "Hydrogen sulfide can dull the sense of smell, so a fading rotten-egg odor does not mean exposure has ended. Use a suitable gas monitor to assess the atmosphere rather than relying on odor."
+   }
+  ],
+  "examTips": [
+   "Your nose stops smelling hydrogen sulfide at dangerous levels. Trust the meter."
+  ]
+ },
+ "Secondary Processes": {
+  "title": "Secondary Processes",
+  "intro": "Connect food, organisms and settling.",
+  "keyPoints": [
+   {
+    "heading": "Food and mass",
+    "body": "F/M compares BOD fed with the organisms available. Low F/M, low oxygen or missing nutrients can favor filaments."
+   },
+   {
+    "heading": "Selectors",
+    "body": "A small zone with high food favors floc-forming bacteria over filaments."
+   },
+   {
+    "heading": "Sludge age",
+    "body": "More wasting shortens it. Less wasting lengthens it. Hold it steady for a stable plant."
+   },
+   {
+    "heading": "Return rate",
+    "body": "A mass balance around the clarifier links return flow to mixed liquor and return concentrations."
+   },
+   {
+    "heading": "Blanket depth",
+    "body": "A rising blanket needs more return, less load or better settling. Look at return concentration and blanket together."
+   },
+   {
+    "heading": "Trickling filters",
+    "body": "Recirculation keeps the media wet, controls flies and evens the load. Organic loading is based on media volume."
+   }
+  ],
+  "examTips": [
+   "Raising the return rate moves solids. Only wasting removes them."
+  ]
+ },
+ "Math": {
+  "title": "Math",
+  "intro": "Loadings, detention times and removals make up most of this area.",
+  "keyPoints": [
+   {
+    "heading": "Solids inventory",
+    "body": "Multiply basin volume in MG by MLSS and 8.34. Include the clarifier if the question defines sludge age that way."
+   },
+   {
+    "heading": "Volume after thickening",
+    "body": "The pounds of dry solids stay the same, so volume falls as percent solids rises."
+   },
+   {
+    "heading": "Hydraulic loading",
+    "body": "Use total flow, including recirculation, over surface area."
+   },
+   {
+    "heading": "Concentration versus load",
+    "body": "BOD5 concentration in mg/L is not a daily load. At the same concentration, a higher flow brings in more pounds of BOD5 per day."
+   }
+  ],
+  "examTips": [
+   "Never add removal percentages from two steps in a row."
+  ],
+  "formulaHint": "Percent removal = (in - out) / in x 100"
+ }
+}

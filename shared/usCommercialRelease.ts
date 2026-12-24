@@ -78,6 +78,16 @@ export const US_COMMERCIAL_RELEASE_KEYS = [
   "ca-wastewater-collection-csm2",
   "ca-wastewater-collection-csm3",
   "ca-wastewater-collection-csm4",
+  // Owner-authorized December 24 release: the remaining Florida classes and levels.
+  "fl-water-treatment-d",
+  "fl-water-treatment-b",
+  "fl-water-treatment-a",
+  "fl-water-distribution-l2",
+  "fl-water-distribution-l1",
+  "fl-wastewater-treatment-d",
+  "fl-wastewater-treatment-c",
+  "fl-wastewater-treatment-b",
+  "fl-wastewater-treatment-a",
 ] as const;
 const released = new Set<string>(US_COMMERCIAL_RELEASE_KEYS);
 

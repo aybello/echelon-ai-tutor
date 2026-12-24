@@ -140,6 +140,16 @@ export const US_STATE_PRACTICE_BANKS = [
   { courseKey: "ca-wastewater-collection-csm2", label: "California Collection System Maintenance Grade 2", track: "wastewater-collection", count: 500, conceptualCount: 350, stateCode: "CA", stateName: "California" },
   { courseKey: "ca-wastewater-collection-csm3", label: "California Collection System Maintenance Grade 3", track: "wastewater-collection", count: 500, conceptualCount: 350, stateCode: "CA", stateName: "California" },
   { courseKey: "ca-wastewater-collection-csm4", label: "California Collection System Maintenance Grade 4", track: "wastewater-collection", count: 500, conceptualCount: 350, stateCode: "CA", stateName: "California" },
+  // Florida classes and levels added December 24, 2026 so every DEP license exam has its own course.
+  { courseKey: "fl-water-treatment-d", label: "Florida Drinking Water Treatment Class D", track: "water-treatment", count: 500, conceptualCount: 350, stateCode: "FL", stateName: "Florida" },
+  { courseKey: "fl-water-treatment-b", label: "Florida Drinking Water Treatment Class B", track: "water-treatment", count: 500, conceptualCount: 350, stateCode: "FL", stateName: "Florida" },
+  { courseKey: "fl-water-treatment-a", label: "Florida Drinking Water Treatment Class A", track: "water-treatment", count: 500, conceptualCount: 350, stateCode: "FL", stateName: "Florida" },
+  { courseKey: "fl-water-distribution-l2", label: "Florida Water Distribution Level 2", track: "water-distribution", count: 500, conceptualCount: 350, stateCode: "FL", stateName: "Florida" },
+  { courseKey: "fl-water-distribution-l1", label: "Florida Water Distribution Level 1", track: "water-distribution", count: 500, conceptualCount: 350, stateCode: "FL", stateName: "Florida" },
+  { courseKey: "fl-wastewater-treatment-d", label: "Florida Domestic Wastewater Treatment Class D", track: "wastewater-treatment", count: 500, conceptualCount: 350, stateCode: "FL", stateName: "Florida" },
+  { courseKey: "fl-wastewater-treatment-c", label: "Florida Domestic Wastewater Treatment Class C", track: "wastewater-treatment", count: 500, conceptualCount: 350, stateCode: "FL", stateName: "Florida" },
+  { courseKey: "fl-wastewater-treatment-b", label: "Florida Domestic Wastewater Treatment Class B", track: "wastewater-treatment", count: 500, conceptualCount: 350, stateCode: "FL", stateName: "Florida" },
+  { courseKey: "fl-wastewater-treatment-a", label: "Florida Domestic Wastewater Treatment Class A", track: "wastewater-treatment", count: 500, conceptualCount: 350, stateCode: "FL", stateName: "Florida" },
 ] as const;
 export type StatePracticeCourseKey = typeof US_STATE_PRACTICE_BANKS[number]["courseKey"];
 export function statePracticeBank(key: string) { return US_STATE_PRACTICE_BANKS.find(bank => bank.courseKey === key); }

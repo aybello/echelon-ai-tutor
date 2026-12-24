@@ -31,7 +31,7 @@ const stateFocus: Record<USStateCode, string> = {
   CO: "Check treatment Classes D through A and distribution and collection Classes 1–4.",
   CT: "Compare water treatment Classes I–IV, distribution Classes I–III and NEWEA collection grades.",
   DE: "Check water supply endorsements, distribution licensing and wastewater Levels I–IV.",
-  FL: "Compare Class C water treatment, Level 3 distribution and domestic wastewater Classes D through A.",
+  FL: "Compare water treatment Classes D–A, distribution Levels 3–1 and domestic wastewater Classes D–A.",
   GA: "Check public water supply and biological wastewater classes against your Georgia exam notice.",
   HI: "Check the Grade 1–4 requirements for treatment plant and distribution system operators.",
   ID: "Compare Operator-in-Training, Class I Restricted and Class I credentials.",

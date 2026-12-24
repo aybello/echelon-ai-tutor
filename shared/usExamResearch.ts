@@ -1060,7 +1060,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityName": "Florida Department of Environmental Protection (DEP), Operator Certification Program",
         "authorityUrl": "https://floridadep.gov/water/certification-restoration/content/water-and-domestic-wastewater-operator-certification",
         "examSystem": "state-specific",
-        "localLevels": "Florida Class C is the normal course-required entry treatment credential; Class D is a limited small-system route.",
+        "localLevels": "Treatment Classes D, C, B and A (ascending). Class C is the usual entry license; Class D is a limited small-system route.",
         "note": "Florida DEP publishes its own treatment exam subject outline, local class structure and approved-course requirement. No WPI Class I treatment mapping is established, so shared routing is off.",
         "sources": [
           {
@@ -1081,7 +1081,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityName": "Florida Department of Environmental Protection (DEP), Operator Certification Program",
         "authorityUrl": "https://floridadep.gov/water/certification-restoration/content/water-distribution-system-operator-licensing",
         "examSystem": "state-specific",
-        "localLevels": "Florida Distribution Level 3 is the local entry distribution credential; Level 1 is highest.",
+        "localLevels": "Distribution Levels 3, 2 and 1 (ascending). Level 3 is the entry license and Level 1 is the highest.",
         "note": "Florida DEP publishes its own distribution exam subject outline, local level structure and approved-course requirement. No WPI Class I distribution mapping is established, so shared routing is off.",
         "sources": [
           {
@@ -1096,7 +1096,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
-        "directCourseKeys": ["fl-water-distribution-l3"],
+        "directCourseKeys": ["fl-water-distribution-l3", "fl-water-distribution-l2", "fl-water-distribution-l1"],
         "verifiedSharedLevels": []
       },
       {

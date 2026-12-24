@@ -1,0 +1,173 @@
+{
+ "Chemical Treatment and Addition": {
+  "title": "Chemical Treatment and Addition",
+  "intro": "Class D plants mostly chlorinate, so know chlorine well.",
+  "keyPoints": [
+   {
+    "heading": "Dose, demand, and residual",
+    "body": "The dose is the amount of chlorine added, demand is the portion consumed by reactions, and residual is the amount left when measured. Iron, manganese, hydrogen sulfide, ammonia, and organic matter can increase chlorine demand."
+   },
+   {
+    "heading": "Free and combined chlorine",
+    "body": "Total chlorine includes both free and combined chlorine. If valid readings show zero free chlorine but a positive total, the measured residual is combined chlorine, which disinfects less effectively than free chlorine."
+   },
+   {
+    "heading": "Daily chlorine feed",
+    "body": "Use the treated flow and applied chlorine dose to calculate the pounds of chlorine fed per day. Keep the intermediate values unrounded and round only the final result as requested."
+   },
+   {
+    "heading": "Calibration and feed rate",
+    "body": "Calibration measures actual output at a given setting instead of relying on the dial. A timed drop in a calibration cylinder represents the volume pumped during that interval. Dividing the volume by elapsed time gives the feed rate."
+   },
+   {
+    "heading": "Stroke length and speed",
+    "body": "Increasing stroke length increases the volume delivered per stroke. Increasing speed adds more strokes per minute, so either adjustment raises the feed rate."
+   }
+  ],
+  "examTips": [
+   "The highest chlorine residual allowed in Florida is 4.0 mg/L."
+  ],
+  "formulaHint": "Dose = demand + residual"
+ },
+ "Maintain Equipment": {
+  "title": "Maintain Equipment",
+  "intro": "Learn the parts of a pump and a feeder, and what a small change in sound or flow means.",
+  "keyPoints": [
+   {
+    "heading": "Check and anti-siphon valves",
+    "body": "Suction and discharge check valves keep liquid moving forward through the pump head rather than flowing backward between strokes. An anti-siphon valve prevents a low-pressure injection point from drawing chemical through the feed line while the pump is off."
+   },
+   {
+    "heading": "Cavitation",
+    "body": "Low suction pressure lets vapor bubbles form and then collapse on the impeller. It sounds like gravel. Check for a partly closed suction valve, a plugged strainer or a low water level."
+   },
+   {
+    "heading": "Valves",
+    "body": "Gate valves work fully open or fully closed. Globe valves throttle. Butterfly valves suit large lines. Close any valve slowly to avoid water hammer."
+   },
+   {
+    "heading": "Liquid and dry feeders",
+    "body": "A diaphragm metering pump uses a flexible membrane to deliver small, adjustable volumes of liquid chemical. A dry feeder meters powder or granules, such as dry lime, from a hopper using a screw or belt."
+   },
+   {
+    "heading": "Florida check",
+    "body": "Run the auxiliary generator under load at least monthly, and keep a record of it."
+   }
+  ],
+  "examTips": [
+   "Lock out and tag out the power before you work on a motor or pump."
+  ]
+ },
+ "Safety and Security": {
+  "title": "Safety and Security",
+  "intro": "Think: stop, test, protect, then act.",
+  "keyPoints": [
+   {
+    "heading": "Confined spaces and chemicals",
+    "body": "Test the air before entry: oxygen first, then flammable gas, then toxic gas. Never store acid with hypochlorite, because mixing releases chlorine gas. Safety data sheets must be available on every shift."
+   },
+   {
+    "heading": "Chlorine gas leaks",
+    "body": "Chlorine gas is dense and irritating. It can build up in a closed room with poor air movement, putting workers inside at greater risk than they would face in open air, where the gas disperses more readily."
+   },
+   {
+    "heading": "Oxygen deficiency",
+    "body": "A vessel with too little oxygen can cause a person to collapse or lose consciousness with little warning. The immediate concern is the danger to the person, not a change in water chemistry."
+   },
+   {
+    "heading": "Chemical storage access",
+    "body": "Restricting access helps prevent unauthorized handling of treatment chemicals. It protects workers and the water supply from accidental misuse and deliberate interference."
+   },
+   {
+    "heading": "Tampering",
+    "body": "Report signs of sabotage to the State Warning Point within two hours."
+   }
+  ],
+  "examTips": [
+   "Never mix chlorine products with acids or ammonia."
+  ]
+ },
+ "Plant Operation": {
+  "title": "Plant Operation",
+  "intro": "This area covers the source, the treatment steps and daily checks.",
+  "keyPoints": [
+   {
+    "heading": "Well levels",
+    "body": "Static level is the depth to water with the pump off. Pumping level is the depth while it runs. The difference is drawdown. Pumping rate divided by drawdown gives specific capacity, and a falling value over time points to a clogged screen or a failing well."
+   },
+   {
+    "heading": "Well casing and screen",
+    "body": "The casing supports the borehole wall and helps keep surface water from entering above the screen. The screen admits groundwater from the water-bearing zone while holding back sand and other formation material."
+   },
+   {
+    "heading": "Flow rate and total volume",
+    "body": "A rate indicator shows how fast water is passing at that moment, while a totalizer records the volume that has passed over time. For a full circular pipe, cross-sectional area times average velocity gives flow in cubic feet per second when area is in square feet and velocity is in feet per second."
+   },
+   {
+    "heading": "Sources of turbidity",
+    "body": "Turbidity describes the cloudiness caused by suspended particles, not the amount of dissolved minerals. Storm runoff can quickly raise river turbidity by carrying in silt and clay. Algae and other microorganisms, living or dead, can also contribute."
+   },
+   {
+    "heading": "Conventional treatment",
+    "body": "Coagulation destabilizes particles, and gentle mixing during flocculation brings them together into larger clumps. Sedimentation removes settleable floc, filtration captures remaining particles, and disinfection protects finished water."
+   }
+  ],
+  "examTips": [
+   "Drawdown is the pumping level minus the static level."
+  ]
+ },
+ "Regulations": {
+  "title": "Regulations",
+  "intro": "DEP rules can appear on any Florida exam.",
+  "keyPoints": [
+   {
+    "heading": "Who may run a small plant",
+    "body": "A 40,000 gpd plant that only chlorinates may have a Class D lead operator, who visits at least twice a week on nonconsecutive days."
+   },
+   {
+    "heading": "Your license",
+    "body": "Renew every two years, by April 30 of the odd-numbered year. A Class D operator needs 0.5 CEU. Tell the Department when your address changes."
+   },
+   {
+    "heading": "Distribution minimums",
+    "body": "Keep at least 20 psi and 0.2 mg/L of free chlorine, or 0.6 mg/L of combined chlorine."
+   },
+   {
+    "heading": "Sampling",
+    "body": "Sample each raw water well for coliform every month. A positive routine sample needs repeat samples within 24 hours of being notified."
+   }
+  ],
+  "examTips": [
+   "If a renewal notice never arrives, the deadline still applies."
+  ]
+ },
+ "Reporting Requirements": {
+  "title": "Reporting Requirements",
+  "intro": "Good records protect the public and the operator.",
+  "keyPoints": [
+   {
+    "heading": "The logbook",
+    "body": "Use a hard-bound book with numbered pages. Enter your visit before you leave, and sign what you did. Keep the last three months at the plant."
+   },
+   {
+    "heading": "Monthly report",
+    "body": "Send the monthly operation report within 10 days after the month ends."
+   },
+   {
+    "heading": "How long to keep records",
+    "body": "Bacteriological results 5 years, chemical results and monthly reports 10 years, lead and copper records 12 years."
+   },
+   {
+    "heading": "When to call",
+    "body": "Phone in a treatment breakdown by noon of the next business day. Phone at once and speak to a person for abnormal color, odor or taste."
+   },
+   {
+    "heading": "Chain of custody",
+    "body": "A chain-of-custody record identifies the sample and documents who collected it and who handled or received it at each transfer. It supports traceability but does not by itself prove the sample remained unchanged."
+   }
+  ],
+  "examTips": [
+   "Correct an error with one line and your initials. Do not erase it."
+  ]
+ }
+}

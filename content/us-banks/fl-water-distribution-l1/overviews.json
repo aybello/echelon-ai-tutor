@@ -1,0 +1,318 @@
+{
+ "Administrative Duties": {
+  "title": "Administrative Duties",
+  "intro": "Level 1 is Florida's highest distribution license, so expect questions on money and people.",
+  "keyPoints": [
+   {
+    "heading": "Rates and revenue",
+    "body": "A fixed charge recovers costs that do not change with use, such as meters, billing and part of debt. A volume charge recovers costs that do. Fixed charges steady revenue."
+   },
+   {
+    "heading": "Budget control",
+    "body": "Compare actual spending with the budget every month. Explain large variances early."
+   },
+   {
+    "heading": "Goals that work",
+    "body": "Set a measurable result, an owner, a deadline and steps along the way."
+   },
+   {
+    "heading": "Honest records",
+    "body": "Correct an error openly. Keep the original, show the change, the reason and your name."
+   },
+   {
+    "heading": "Water loss",
+    "body": "Compare produced water with accounted-for water. Real losses are leaks. Apparent losses are meter error, billing error and theft."
+   }
+  ],
+  "examTips": [
+   "Compare budget spent with work completed, not with time passed."
+  ]
+ },
+ "Drinking Water Regulations": {
+  "title": "Drinking Water Regulations",
+  "intro": "DEP rules can appear on any Florida exam.",
+  "keyPoints": [
+   {
+    "heading": "System levels",
+    "body": "The class of the connected plant and the number of people served set the system's level. Level 1 is the highest. It takes 5 years, or 10,400 hours, of experience."
+   },
+   {
+    "heading": "Minimum pressure and residual",
+    "body": "Keep at least 20 psi, and 0.2 mg/L free or 0.6 mg/L combined chlorine, at every point."
+   },
+   {
+    "heading": "Calls and notices",
+    "body": "Phone in a break that affects many customers by noon of the next business day. Tell customers about a planned outage by the previous business day."
+   },
+   {
+    "heading": "Cross-connection control",
+    "body": "Each community system needs a program. Systems serving more than 10,000 people send a yearly report. Keep reports 10 years."
+   },
+   {
+    "heading": "Coliform response",
+    "body": "An E. coli-positive result means a call to the state by the end of the day you are told. Any total coliform-positive result means repeat samples within 24 hours. A sudden rise in positives needs an investigation to find the cause."
+   },
+   {
+    "heading": "Averages",
+    "body": "Many limits use an average. Do the rule's calculation before you decide whether there is a violation."
+   }
+  ],
+  "examTips": [
+   "A single connection out for more than eight hours also has to be reported."
+  ]
+ },
+ "Install Equipment": {
+  "title": "Install Equipment",
+  "intro": "Good installation prevents contamination and early failure.",
+  "keyPoints": [
+   {
+    "heading": "Choosing pipe",
+    "body": "Look at life-cycle cost, soil and pressure, not just price."
+   },
+   {
+    "heading": "Rules on location",
+    "body": "Keep new mains at least 100 feet from landfills, wastewater ponds and hazardous waste sites. Other separation exemptions need state approval and extra protection. Isolation valves on mains 12 inches and smaller may be no more than 1,320 feet apart."
+   },
+   {
+    "heading": "Acceptance testing",
+    "body": "Before you take over a new station, test flow, head, power, controls and alarms against the specification."
+   },
+   {
+    "heading": "Testing new mains",
+    "body": "Remove all air before a pressure test. Compare the make-up water with the allowance."
+   },
+   {
+    "heading": "Florida spacing",
+    "body": "Keep a new water main at least 6 feet, and preferably 10, from a parallel gravity sewer. It may be 3 feet away if it is at least 6 inches above the sewer. Keep it 10 feet from a septic system."
+   }
+  ],
+  "examTips": [
+   "At a crossing, put the water main above the sewer with a full pipe length centered over it."
+  ]
+ },
+ "Maintain Equipment": {
+  "title": "Maintain Equipment",
+  "intro": "Use condition and break history to choose which work comes first.",
+  "keyPoints": [
+   {
+    "heading": "Ranking risk",
+    "body": "Combine the likelihood of failure (breaks, age, soil, material) with the consequence (hospital, large customers, traffic)."
+   },
+   {
+    "heading": "Lining and replacing",
+    "body": "Cleaning and lining restores flow and water quality but adds little strength. Weak pipe needs structural lining or replacement."
+   },
+   {
+    "heading": "Replacement rate",
+    "body": "If you replace 0.5 percent of mains a year, the full cycle is 200 years. Few pipes last that long, so the backlog grows."
+   },
+   {
+    "heading": "Planned and emergency work",
+    "body": "Too much emergency work costs more and causes outages. Track the ratio and shift hours toward planned work."
+   },
+   {
+    "heading": "Leak indicators",
+    "body": "The infrastructure leakage index compares current real losses with the lowest losses that are practical. Minimum night flow into a closed zone is mostly leakage."
+   }
+  ],
+  "examTips": [
+   "A pump whose power use climbs at the same flow is losing efficiency."
+  ]
+ },
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "At this level, you compare options and manage risk.",
+  "keyPoints": [
+   {
+    "heading": "Changing disinfectant",
+    "body": "It can release lead from old scale and damage some rubber parts. Plan sampling, customer notice (including dialysis centers) and flushing."
+   },
+   {
+    "heading": "Nitrification",
+    "body": "Warm, slow, low-residual zones let nitrifying bacteria grow. Signs are a falling residual, rising nitrite and falling ammonia. Lower water age, flush, balance ammonia and, if needed, plan a free-chlorine period."
+   },
+   {
+    "heading": "CT under stress",
+    "body": "Higher flow shortens contact time. Check CT at peak flow before you approve more production."
+   },
+   {
+    "heading": "Overdose response",
+    "body": "Stop the source first. Then isolate, flush the high-chlorine water, sample and tell customers and the state."
+   },
+   {
+    "heading": "Tracer studies",
+    "body": "New contact time means you recalculate CT and confirm the requirement is still met."
+   }
+  ],
+  "examTips": [
+   "Falling residual with rising nitrite in a chloraminated tank points to nitrification."
+  ]
+ },
+ "Operate Equipment": {
+  "title": "Operate Equipment",
+  "intro": "Match pumps and storage to demand at the lowest risk and cost.",
+  "keyPoints": [
+   {
+    "heading": "Efficient operation",
+    "body": "Move the duty point toward best efficiency. A low motor current means little load, so the pump may not be lifting water."
+   },
+   {
+    "heading": "Pump performance",
+    "body": "Compare tested efficiency with the original. A large gap points to wear, a poor operating point or a motor fault. The energy savings may pay for the repair."
+   },
+   {
+    "heading": "Standby tests",
+    "body": "Prove a standby pump or feeder at normal discharge pressure. A motor that turns is not proof of delivery."
+   },
+   {
+    "heading": "SCADA security",
+    "body": "Limit who can change setpoints, use separate accounts and log changes. Time-stamped data show what happened first."
+   },
+   {
+    "heading": "Remote access",
+    "body": "Give vendors separate, time-limited, monitored accounts."
+   }
+  ],
+  "examTips": [
+   "Power use drops sharply when a variable-speed pump slows down."
+  ]
+ },
+ "System Design": {
+  "title": "System Design",
+  "intro": "Know which part of the system sets the limit.",
+  "keyPoints": [
+   {
+    "heading": "Hydraulic grade line",
+    "body": "Its slope is head loss per length. Where it comes close to the ground, pressure is low and the system needs reinforcement."
+   },
+   {
+    "heading": "Storage parts",
+    "body": "Equalization covers daily swings, fire storage covers fire flow, and emergency storage covers outages. Only water that can be delivered at useful pressure counts."
+   },
+   {
+    "heading": "Surge",
+    "body": "A valve that closes faster than the pressure wave can travel to the end of the main and back gives the full surge. Long mains need slower closure."
+   },
+   {
+    "heading": "What limits the system",
+    "body": "Find out whether supply, storage or pipe size is the real limit before you spend money."
+   },
+   {
+    "heading": "Interties",
+    "body": "Agree on pressure, disinfectant, metering and cost before an emergency, and test the valve."
+   }
+  ],
+  "examTips": [
+   "Pressure in feet divided by 2.31 gives psi."
+  ]
+ },
+ "System Inspection": {
+  "title": "System Inspection",
+  "intro": "Inspections find small faults before they become emergencies.",
+  "keyPoints": [
+   {
+    "heading": "Tank hatch security",
+    "body": "A locked hatch with a tight-fitting cover keeps unauthorized people, birds, and surface contaminants out of stored water. Fresh pry marks on the hatch hardware suggest attempted entry and should be reported as a security concern."
+   },
+   {
+    "heading": "Tank vent screens",
+    "body": "Air must pass through the vent as the tank water level rises or falls. An intact screen lets air move while keeping insects, birds, and debris out; report any tears."
+   },
+   {
+    "heading": "Backflow relief discharge",
+    "body": "Steady discharge from the relief port of a reduced-pressure backflow assembly suggests that a fouled or worn internal component is not sealing. The assembly should be tested and repaired by a qualified person."
+   },
+   {
+    "heading": "Corrosion and tanks",
+    "body": "Coupons measure average metal loss. A pressure tank with too little air makes the pump start too often."
+   },
+   {
+    "heading": "Florida intervals",
+    "body": "Check tank hatches and screens at least yearly. A Florida licensed professional engineer takes charge of the five-year inspection for structure and coating."
+   }
+  ],
+  "examTips": [
+   "A submerged relief port is a cross-connection."
+  ]
+ },
+ "Water Quality": {
+  "title": "Water Quality",
+  "intro": "Trace each change back to its cause: the source, a blend, the pipe wall or time.",
+  "keyPoints": [
+   {
+    "heading": "Blending wells",
+    "body": "Sample each well before the flows join. That keeps each one's contribution clear."
+   },
+   {
+    "heading": "Inhibitor programs",
+    "body": "A good dose at the plant does not prove protection at the far end. Check phosphate, pH and metals in the system."
+   },
+   {
+    "heading": "Returning a standby well",
+    "body": "Test quality and yield after maintenance. An old rating does not prove current performance."
+   },
+   {
+    "heading": "Following an odor",
+    "body": "Paired samples along the flow path show where it begins. Complaints near one tank point to storage, not the plant."
+   },
+   {
+    "heading": "Fast change after storms",
+    "body": "It suggests a short path from the surface, such as a poor annular seal or a nearby abandoned well."
+   }
+  ],
+  "examTips": [
+   "A blend of two good waters can still be corrosive or form scale."
+  ]
+ },
+ "Safety and Security": {
+  "title": "Safety and Security",
+  "intro": "A Level 1 operator sets up the program and checks that it is followed.",
+  "keyPoints": [
+   {
+    "heading": "Safety management",
+    "body": "Test training with a practice problem, not just a sign-in sheet. Respirator fit tests apply only to the exact mask tested."
+   },
+   {
+    "heading": "High-risk jobs",
+    "body": "Require a plan, a bypass, clear roles and a way back before a valve is closed."
+   },
+   {
+    "heading": "Trench and traffic safety",
+    "body": "Keep spoil at least 2 feet from the edge. A trench 5 feet deep or more needs protection unless it is in stable rock. Set signs and cones so drivers have time to react."
+   },
+   {
+    "heading": "Near misses",
+    "body": "Report and investigate them. They show a hazard before someone is hurt."
+   }
+  ],
+  "examTips": [
+   "Recheck a trench after rain, before anyone goes back in."
+  ]
+ },
+ "Math": {
+  "title": "Math",
+  "intro": "Read the whole question first, and mark what it asks for.",
+  "keyPoints": [
+   {
+    "heading": "Convert flow to a daily rate",
+    "body": "Multiply gallons per minute by 1,440 minutes per day to get gallons per day. Divide by 1,000,000 to express the same flow in million gallons per day (MGD)."
+   },
+   {
+    "heading": "Express pressure as head",
+    "body": "Feet of water head expresses pressure as the height of an equivalent water column. Using the stated conversion factor, multiply the gauge reading in psi by 2.31 to get feet of water head."
+   },
+   {
+    "heading": "Mixed units",
+    "body": "Watch for inches with feet and gpm with cfs."
+   },
+   {
+    "heading": "Debt coverage",
+    "body": "Coverage is net operating revenue divided by debt payments. Bond agreements usually set a minimum."
+   }
+  ],
+  "examTips": [
+   "Change pipe diameter from inches to feet before you square it."
+  ],
+  "formulaHint": "Volume in gallons = 0.785 x D x D x length x 7.48"
+ }
+}
