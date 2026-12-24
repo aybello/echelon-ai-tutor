@@ -292,3 +292,21 @@ describe("follow-up on 41 state exam systems", () => {
     expect(getUSProgramCoverage(program, date).hasSharedCourse).toBe(false);
   });
 });
+
+describe("Tennessee wastewater treatment evidence", () => {
+  it("distinguishes verified grade outlines from the existing study pass and specialty exam", () => {
+    const tn = getStateBySlug("tennessee")!;
+    const stream = "wastewater-treatment";
+    const program = tn.programs.find(p => p.stream === stream)!;
+    expect(program.examSystem).toBe("mixed");
+    expect(program.note).toContain("100 scored questions and up to 10 unscored");
+    expect(program.note).toContain("Biological/Natural Systems has a separate outline");
+    for (const [i, grade] of ["I", "II", "III", "IV"].entries()) {
+      const guide = program.sources.find(s => s.url.endsWith(`/tdec_ftc_wpi-ntk-ww${i + 1}.pdf`));
+      expect(guide?.title).toContain(`Grade ${grade} criteria`);
+      expect(guide?.evidence).toContain(`Class ${grade} treatment guide`);
+    }
+    expect(matchedUSCourses(tn, stream)).toEqual([]);
+    expect(usCatalogueCourses(tn, stream)).toEqual([]);
+  });
+});

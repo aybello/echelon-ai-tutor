@@ -188,3 +188,15 @@ it.each([
   slug = stateSlug;
   expect(render().split('id="exam-details"')[1]).toContain(text);
 });
+
+it.each([
+  ["tennessee", "100 scored questions and up to 10 unscored", "Biological/Natural Systems has a separate outline"],
+  ["north-carolina", "Physical-Chemical I and Surface Irrigation each have 50", "For Biological WW1–WW4 or Physical-Chemical II"],
+  ["north-dakota", "DEQ must approve your application 15 days before the exam", "The passing mark is 70%"],
+  ["florida", "Scored questions carry equal weight", "paper testing through Corrections"],
+])("shows the exam scope and limits on the %s page", (stateSlug, rule, detail) => {
+  slug = stateSlug;
+  const details = render().split('id="exam-details"')[1];
+  expect(details).toContain(rule);
+  expect(details).toContain(detail);
+});
