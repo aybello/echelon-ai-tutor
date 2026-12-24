@@ -164,13 +164,13 @@ export const plainsGuides: WastewaterGuide[] = [
   {
     state: "NE",
     stream: "wastewater-collection",
-    credential: "Sewer collection work in Nebraska",
-    status: "unconfirmed",
-    scope: "Nebraska Title 197 describes collection systems and lists treatment operator certificates. We could not verify a separate series of collection exams in those rules.",
-    nextStep: "Review Appendix A with your supervisor. Ask Nebraska DWEE which requirements apply to the equipment you operate before registering for an exam.",
+    credential: "Nebraska collection systems operator certification",
+    status: "voluntary",
+    scope: "The Nebraska Water Environment Association (NWEA) offers a voluntary ABC collection exam. Nebraska Title 197 separately covers treatment operator certificates and facility ratings.",
+    nextStep: "Ask NWEA about the grade and exam date. Confirm any treatment duties with your supervisor and the state certification program.",
     source: {
-      title: "Nebraska Title 197, Chapter 3 and Appendix A (PDF)",
-      url: "https://dwee.nebraska.gov/sites/default/files/titles/Title%20197%20Effective%2004-06-2020.pdf",
+      title: "Nebraska Water Environment Association · Collection Systems Committee",
+      url: "https://nebwea.org/index.php/committees/collectionsystems",
     },
     questions: [
       {

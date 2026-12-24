@@ -1,3 +1,4 @@
+import { dedicatedCaliforniaPools } from "./californiaDedicatedPools";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
@@ -5,6 +6,10 @@ import {
 } from "./californiaGradePool";
 import { californiaVersions } from "./californiaQuestionVersions";
 import { isStateMockReserve } from "./stateMockReserve";
+
+function calculationPatterns(rows: { question: string }[]) {
+  return new Set(rows.map(q => q.question.toLowerCase().replace(/[0-9.,]*[0-9]/g, "#").trim()));
+}
 
 const key = "ca-wastewater-treatment";
 const source: {
@@ -43,6 +48,7 @@ describe("California State Water Board wastewater treatment practice", () => {
         expect(new Set(cases.map(q => q.module)).size).toBe(essayCount);
         expect(cases.every(q => q.module.startsWith("Case · ") && !q.isCalc && q.options.length === 4)).toBe(true);
         expect(choices.every(q => q.id !== 6 && q.id !== 14)).toBe(true);
+        expect(calculationPatterns(calculations).size).toBe(10);
         expect(calculations.every(q => q.isCalc && q.options.length === 4)).toBe(true);
         expect(calculations.filter(q => !!californiaVersions[q.id])).toHaveLength(grade === "III" ? 7 : 10);
         if (grade === "II") {
@@ -124,4 +130,49 @@ describe("California State Water Board wastewater treatment practice", () => {
     }
     expect(selectCaliforniaGradeQuestions(key, "II", [...missing, svi]).some(q => q.id === svi.id)).toBe(true);
   });
+});
+
+describe("California dedicated grade banks", () => {
+  it.each([
+    ["I", 45, 0, 10, 80],
+    ["IV", 0, 24, 15, 64],
+    ["V", 0, 29, 16, 70],
+  ] as const)("rotates the Grade %s sections without borrowing another grade or an unreviewed revision",
+    (grade, binary, cases, math, total) => {
+      const course = key + "-" + grade.toLowerCase();
+      const source: Array<{questionNum: number; module: string; question: string; options: string[]; correctIndex: number; isCalc: string; steps?: string}> = JSON.parse(readFileSync("content/us-banks/" + course + "/questions/bank-500.json", "utf8"));
+      const candidates = source.map(row => ({ ...row, id: row.questionNum, isCalc: row.isCalc === "yes",
+        steps: typeof row.steps === "string" ? JSON.parse(row.steps) : undefined }));
+      const form = dedicatedCaliforniaPools[grade];
+      const ids = (section: typeof form.choice) => new Set(Object.values(section).flatMap(([, ids]) => ids));
+      const choices = ids(form.choice);
+      const scenarios = ids(form.cases ?? {});
+      const calculations = ids(form.math);
+      const statements = ids(form.statements ?? {});
+      expect([...choices].some(id => scenarios.has(id))).toBe(false);
+      expect([...choices, ...scenarios, ...calculations].sort((a,b) => a-b))
+        .toEqual(Object.keys(form.versions).map(Number));
+      const seen = new Set<number>();
+      let seed = 407;
+      const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+      for (let i = 0; i < 48; i++) {
+        const draw = selectCaliforniaGradeQuestions(course, grade, candidates, random);
+        expect(new Set(draw.map(row => row.id)).size).toBe(total);
+        expect(new Set(draw.map(row => row.question)).size).toBe(total);
+        expect(draw.slice(0, binary).every(q => statements.has(q.id) && q.options.length === 2
+          && isStateMockReserve(course, q.id) && !q.isCalc)).toBe(true);
+        expect(draw.slice(binary, binary + 25).every(q => choices.has(q.id) && !q.isCalc)).toBe(true);
+        expect(draw.slice(binary + 25, -math)).toHaveLength(cases);
+        expect(draw.slice(binary + 25, -math).every(q => scenarios.has(q.id) && !q.isCalc)).toBe(true);
+        expect(draw.slice(-math).every(q => q.isCalc && calculations.has(q.id))).toBe(true);
+        expect(calculationPatterns(draw.slice(-math)).size).toBe(math);
+        draw.forEach(row => seen.add(row.id));
+      }
+      expect(seen.size).toBeGreaterThan(200);
+      expect(() => selectCaliforniaGradeQuestions(course, grade, candidates.filter(q => !q.isCalc))).toThrow(/unavailable/);
+      expect(() => selectCaliforniaGradeQuestions(course, grade, candidates.map(q =>
+        q.isCalc ? { ...q, question: "Later revision" } : q))).toThrow(/unavailable/);
+      expect(() => selectCaliforniaGradeQuestions(course, grade, [...candidates, candidates[0]])).toThrow(/unavailable/);
+      expect(() => selectCaliforniaGradeQuestions(key, grade, candidates)).toThrow(/Unsupported/);
+    });
 });

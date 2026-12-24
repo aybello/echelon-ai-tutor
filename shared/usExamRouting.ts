@@ -13,10 +13,13 @@ export const US_STREAMS = [
   { key: "wastewater-collection", label: "Wastewater Collection", abbr: "WWC", color: "#6D28D9" },
 ] as const;
 export type USStreamKey = typeof US_STREAMS[number]["key"];
-export type USExamSystem = "wpi-standardized" | "wpi-customized" | "state-specific" | "mixed" | "unverified" | "not-offered";
+export type USExamSystem = "wpi-standardized" | "wpi-customized" | "state-specific" | "association-specific" | "wpi-unspecified" | "mixed" | "unverified" | "no-separate-state-class" | "not-offered";
 export interface USProgramEvidence {
   stream: USStreamKey;
   examSystem: USExamSystem;
+  /** Date the public exam note and supporting sources were checked for this stream.
+   * A review can confirm timing or scoring without identifying the exam author. */
+  formatReviewedAt?: string;
   authorityName: string;
   authorityUrl: string;
   localLevels: string;
@@ -54,7 +57,7 @@ export interface USStateConfig {
  * It is deliberately not a promise about every credential in a state.
  */
 export type USProgramCoverageKind = "wpi-direct" | "state-with-wpi-component" | "state-specific"
-  | "class-unconfirmed" | "scope-unconfirmed" | "exam-not-offered";
+  | "association-specific" | "class-unconfirmed" | "scope-unconfirmed" | "no-separate-state-class" | "exam-not-offered";
 export interface USProgramCoverage {
   kind: USProgramCoverageKind;
   label: string;
@@ -114,6 +117,16 @@ export function getUSProgramCoverage(evidence: USProgramEvidence, now?: Date): U
       hasSharedCourse: true,
     };
   }
+  // An employer may require a local or voluntary credential even when
+  // the state program does not list a standalone class for this work.
+  if (program.examSystem === "no-separate-state-class") {
+    return {
+      kind: "no-separate-state-class",
+      label: "No separate class listed by the state",
+      note: "Confirm with your utility whether your duties require a facility license or a voluntary credential.",
+      hasSharedCourse: false,
+    };
+  }
   if (program.examSystem === "not-offered") {
     return {
       kind: "exam-not-offered",
@@ -130,7 +143,23 @@ export function getUSProgramCoverage(evidence: USProgramEvidence, now?: Date): U
       hasSharedCourse: false,
     };
   }
-  if (["unverified", "mixed", "wpi-standardized"].includes(program.examSystem)) {
+  if (program.examSystem === "association-specific" && program.sources.length) {
+    return {
+      kind: "association-specific",
+      label: "Association certification",
+      note: "Check the association's grade requirements and whether your employer accepts this credential.",
+      hasSharedCourse: false,
+    };
+  }
+  if (program.examSystem === "wpi-unspecified" && program.sources.length) {
+    return {
+      kind: "scope-unconfirmed",
+      label: "WPI provider, exam version unconfirmed",
+      note: "WPI involvement alone does not identify a standardized exam or its class. Check the form for your grade.",
+      hasSharedCourse: false,
+    };
+  }
+  if (["unverified", "mixed", "wpi-standardized", "wpi-unspecified", "association-specific"].includes(program.examSystem)) {
     return {
       kind: "scope-unconfirmed",
       label: "Exam scope unconfirmed",
@@ -200,7 +229,7 @@ export function usCourseChoiceLabel(state: USStateConfig | undefined, course: Co
 const combinedWaterPractice = new Map([
   ["il-water-supply", "Practice treatment and distribution for Illinois community water supplies. Class D focuses on pumping, storage and distribution."],
   ["mn-water-supply", "Minnesota combines treatment and distribution in one water supply certification program for Classes A through E."],
-  ["ks-water-supply", "Practice treatment and distribution for the KDHE water supply program. The voluntary KWEA Distribution Systems exam is separate."],
+  ["ks-water-supply", "Practice treatment and distribution for KDHE Small System and Classes I through IV. The voluntary KWEA Distribution Systems exam is separate."],
 ]);
 
 export function combinedUSWaterPracticeScope(courseKey: string): string | undefined {

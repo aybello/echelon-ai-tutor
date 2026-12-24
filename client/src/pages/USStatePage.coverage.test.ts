@@ -164,3 +164,51 @@ it("keeps invalid stream links from showing all purchases", () => {
     expect(html).not.toContain("data-course-key");
   }
 });
+
+it.each([
+  ["connecticut", "standardized national ABC exams"],
+  ["new-york", "1A, 2A and 3A have 110 including ten unscored"],
+  ["california", "68/97, 90/128 and 98/140 points"],
+  ["south-dakota", "also lists 100 questions for Class I"],
+  ["rhode-island", "NEWEA offers Grades I–IV"],
+])("shows the specific reviewed exam guidance and month for %s", (stateSlug, text) => {
+  slug = stateSlug;
+  const details = render().split('id="exam-details"')[1];
+  expect(details).toContain(text);
+  expect(details).toContain("Exam information checked December 2026.");
+  expect(details).toContain("Program contact");
+});
+
+it.each([
+  ["new-hampshire", "a state exam for combined Grade I-A"],
+  ["iowa", "reports identify ABC collection exams"],
+  ["kansas", "voluntary Distribution Classes I–IV under ABC exams"],
+  ["oklahoma", "at least 30 days after a failed attempt"],
+])("shows the second review's grade-specific guidance in %s", (stateSlug, text) => {
+  slug = stateSlug;
+  expect(render().split('id="exam-details"')[1]).toContain(text);
+});
+
+it.each([
+  ["tennessee", "100 scored questions and up to 10 unscored", "Biological/Natural Systems has a separate outline"],
+  ["north-carolina", "Physical-Chemical I and Surface Irrigation each have 50", "For Biological WW1–WW4 or Physical-Chemical II"],
+  ["north-dakota", "DEQ must approve your application 15 days before the exam", "The passing mark is 70%"],
+  ["florida", "Scored questions carry equal weight", "paper testing through Corrections"],
+])("shows the exam scope and limits on the %s page", (stateSlug, rule, detail) => {
+  slug = stateSlug;
+  const details = render().split('id="exam-details"')[1];
+  expect(details).toContain(rule);
+  expect(details).toContain(detail);
+});
+
+it.each([
+  ["idaho", "2023 wastewater application names ABC Testing"],
+  ["delaware", "do not list a separate sewer collection grade"],
+  ["hawaii", "Board lists no separate collection grade"],
+  ["montana", "no separate wastewater collection grade"],
+  ["missouri", "MWEA reported using its earlier format in 2024"],
+  ["texas", "after four failures on the same exam"],
+])("renders updated exam guidance for %s", (stateSlug, guidance) => {
+  slug = stateSlug;
+  expect(render().split('id="exam-details"')[1]).toContain(guidance);
+});

@@ -3,28 +3,36 @@
 export const ncGrades = ["A-Surface", "B-Surface", "C-Surface", "A-Well", "B-Well", "C-Well", "D-Well"] as const;
 export const ohioGrades = ["OH-A", "OH-I", "OH-II", "OH-III"] as const;
 export const indianaGrades = ["IN-I", "IN-II", "IN-III", "IN-IV"] as const;
-export const municipalGrades = ["D", "I-SP", "C", "II", "III", "WS3", ...ncGrades, ...ohioGrades, ...indianaGrades] as const;
+export const municipalGrades = ["D", "I-SP", "C", "I", "II", "III", "IV", "V", "WS3", ...ncGrades, ...ohioGrades, ...indianaGrades] as const;
 export type MunicipalGrade = typeof municipalGrades[number];
 export type GradeChoice = MunicipalGrade | "A" | "B";
 type Choice = { grade: GradeChoice; label: string; description: string } & (
   { written: true } | { written?: false; count: number; scoredCount?: number; hours: number }
 );
 export type MunicipalProfile = {
-  code: string; state: string; standard: string; choices: readonly Choice[];
+  code: string; state: string; standard: string; standardDescription?: string; choices: readonly Choice[];
 };
 const general = "General practice · 100 questions";
+// California State Water Board WWTP examination information, Grades I–V.
+// Math is a separate gate. Grade IV needs at least 15 of 30 points,
+// which takes eight whole two-point answers. Grade I needs 94.5 of 135.
 const california = {
-  II: { count: 90, hours: 2.5, statements: 50, points: 150, minimum: 105, mathPoints: 4 },
-  III: { count: 61, hours: 3.5, statements: 25, points: 97, minimum: 68, mathPoints: 2 },
+  I: { count: 80, hours: 2.5, statements: 45, points: 135, minimum: 94.5, mathPoints: 4, mathCount: 10, mathMinimum: 5 },
+  II: { count: 90, hours: 2.5, statements: 50, points: 150, minimum: 105, mathPoints: 4, mathCount: 10, mathMinimum: 5 },
+  III: { count: 61, hours: 3.5, statements: 25, points: 97, minimum: 68, mathPoints: 2, mathCount: 10, mathMinimum: 5 },
+  IV: { count: 64, hours: 4, statements: 0, points: 128, minimum: 90, mathPoints: 2, mathCount: 15, mathMinimum: 8 },
+  V: { count: 70, hours: 4, statements: 0, points: 140, minimum: 98, mathPoints: 2, mathCount: 16, mathMinimum: 8 },
 } as const;
 export function californiaRule(courseKey: string, grade?: string) {
   if (courseKey === "ca-wastewater-treatment" && (grade === "II" || grade === "III")) return california[grade];
+  if ((grade === "I" || grade === "IV" || grade === "V") && courseKey === "ca-wastewater-treatment-" + grade.toLowerCase())
+    return california[grade];
 }
 
 /** Signed position is authoritative even if the learner submits answers in another order. */
 export function mockItemPoints(courseKey: string, grade: string | undefined, index: number) {
   const rule = californiaRule(courseKey, grade);
-  if (rule) return index < rule.statements ? 1 : index >= rule.count - 10 ? rule.mathPoints : 2;
+  if (rule) return index < rule.statements ? 1 : index >= rule.count - rule.mathCount ? rule.mathPoints : 2;
   return michiganPoints(courseKey, grade) ? michiganQuestionPoints(index) : 1;
 }
 
@@ -45,7 +53,23 @@ function ohioProfile(subject: string, treatment: boolean): MunicipalProfile {
   };
 }
 
+function dedicatedCalifornia(grade: "I" | "IV" | "V"): [string, MunicipalProfile] {
+  const rule = california[grade];
+  const sections = grade === "I" ? "45 true or false, 25 multiple choice"
+    : "25 multiple choice, " + (rule.count - 25 - rule.mathCount) + " case-based multiple choice";
+  return ["ca-wastewater-treatment-" + grade.toLowerCase(), {
+    code: "CA", state: "California", standard: "General practice · " + rule.count + " questions",
+    standardDescription: "All questions are multiple choice and carry equal weight. Choose Grade " + grade + " for the separate math requirement.",
+    choices: [{
+      grade, label: "Grade " + grade + " · Scored with math requirement", count: rule.count, hours: rule.hours,
+      description: sections + " and " + rule.mathCount + " math problems. You need " + rule.minimum + " of " + rule.points
+        + " points overall and at least " + rule.mathMinimum + " correct math answers.",
+    }],
+  }];
+}
+
 const profiles = new Map<string, MunicipalProfile>([
+  dedicatedCalifornia("I"), dedicatedCalifornia("IV"), dedicatedCalifornia("V"),
   ["oh-water-treatment", ohioProfile("Water Supply", true)],
   ["oh-water-distribution", ohioProfile("Water Distribution", false)],
   ["oh-wastewater-treatment", ohioProfile("Water Reclamation", true)],

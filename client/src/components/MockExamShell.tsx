@@ -1,3 +1,5 @@
+import { bankMockGuidance } from "@/lib/usMockGuidance";
+import { californiaPracticeScoring } from "@/lib/usWastewaterScope";
 import { usesStateMockAccess } from "@shared/stateMockAccess";
 import "./MockExamShell.css";
 import { californiaRule, michiganPoints, mockItemPoints, municipalMock, municipalSelection, type MunicipalGrade } from "@shared/municipalMock";
@@ -617,6 +619,8 @@ function MockExamWorkspace({
   const finalTimeRef = useRef(EXAM_DURATION);
   const municipal = municipalMock(productKeyProp);
   const california = californiaRule(productKeyProp, municipalGrade);
+  const mockGuidance = bankMockGuidance(productKeyProp, mockStudyState(search));
+  const practiceScoring = !california && californiaPracticeScoring(productKeyProp);
   const weighted = !!california || michiganPoints(productKeyProp, municipalGrade);
   const pointsLabel = (index: number) => {
     const value = mockItemPoints(productKeyProp, municipalGrade, index);
@@ -1008,7 +1012,10 @@ function MockExamWorkspace({
       }
       const saved = JSON.parse(raw);
       if (extended && (saved.version !== 2 || saved.questions?.length !== EXAM_QUESTIONS)) return;
-      if (municipalMock(productKeyProp) && (saved.municipalGrade !== municipalGrade || saved.questions?.length !== EXAM_QUESTIONS)) return;
+      // A generic issued draft keeps its original length. Only a selected grade
+      // must match the current graded form; never adopt another grade's draft.
+      if (municipalMock(productKeyProp) && (saved.municipalGrade !== municipalGrade
+        || (municipalGrade && saved.questions?.length !== EXAM_QUESTIONS))) return;
       if (![1, 2].includes(saved.version) || Date.now() - saved.updatedAt > 86400000
         || !Array.isArray(saved.questions) || !saved.questions.length || saved.questions.length > 200
         || !Array.isArray(saved.answers) || saved.answers.length !== saved.questions.length
@@ -1338,7 +1345,7 @@ function MockExamWorkspace({
                   ? " Mississippi allows four hours for this treatment exam. This practice timer follows that limit."
                   : " South Carolina allows four hours for the Class A exam. This practice timer follows that limit.")}
                 {" "}If the course uses a general practice mix, we’ll let you know at the start. Confirm your exam edition with your state.
-              </p> : infoLine && <p style={{ fontSize: 13, color: "#5B6B82", margin: "0 0 24px", lineHeight: 1.6 }}>{infoLine}</p>}
+              </p> : infoLine && <p style={{ fontSize: 13, color: "#5B6B82", margin: "0 0 24px", lineHeight: 1.6 }}>{mockGuidance && mockGuidance + " "}{infoLine}</p>}
               {extendedChoice && <div className="mes-grade-choice">
                 <label htmlFor="mes-length">Practice length</label>
                 <select id="mes-length" disabled={startMock.isPending} value={extended ? "110" : "100"}
@@ -1387,13 +1394,15 @@ function MockExamWorkspace({
                 </div>
               )}
 
+              {practiceScoring && <p style={{ fontSize: 14, lineHeight: 1.6, color: "#334155", marginBottom: 16 }}>{practiceScoring}</p>}
+
               {/* Stats grid */}
               <div className="mes-stats-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 28 }}>
                 {[
                   { icon: "📝", label: t("mock.intro.statQuestions"), value: california ? `${EXAM_QUESTIONS} items` : t("mock.intro.statQuestionsValue", { count: EXAM_QUESTIONS }) },
-                  { icon: "⏱️", label: t("mock.intro.statTimeLimit"), value: california ? `${Math.floor(EXAM_DURATION / 3600)} h ${EXAM_DURATION % 3600 / 60} min`
+                  { icon: "⏱️", label: t("mock.intro.statTimeLimit"), value: california ? `${Math.floor(EXAM_DURATION / 3600)} h${EXAM_DURATION % 3600 ? " " + EXAM_DURATION % 3600 / 60 + " min" : ""}`
                     : t(EXAM_DURATION >= 7200 ? "mock.intro.statHours" : "mock.intro.statHour", { count: examHours(EXAM_DURATION) }) },
-                  { icon: "🎯", label: t("mock.intro.statPassMark"), value: california ? `${california.minimum}/${california.points} + 5/10 math` : weighted ? "70/100 points"
+                  { icon: "🎯", label: practiceScoring ? "Practice target" : t("mock.intro.statPassMark"), value: california ? `${california.minimum}/${california.points} + ${california.mathMinimum}/${california.mathCount} math` : weighted ? "70/100 points"
                     : `${Math.round(passThreshold * 100)}% (${Math.ceil(Math.round(passThreshold * 100) * scoredQuestions / 100)}/${scoredQuestions})` },
                   locale === "en" && (municipal || (!moduleCount && !Object.keys(moduleTargets).length))
                     ? { icon: "📊", label: "Scored questions", value: scoredQuestions }
@@ -1465,7 +1474,7 @@ function MockExamWorkspace({
   if (examState === "results" && results) {
     const { correct, pct, passed, sortedModules } = results;
     const mathCorrect = california && questions.filter((q, i) =>
-      i >= california.count - 10 && q.correct != null && answers[i]?.selected === q.correct).length;
+      i >= california.count - california.mathCount && q.correct != null && answers[i]?.selected === q.correct).length;
     const correctItems = weighted
       ? questions.filter((q, i) => q.correct !== undefined && answers[i]?.selected === q.correct).length
       : correct;
@@ -1506,7 +1515,7 @@ function MockExamWorkspace({
             <div style={{ fontSize: 14, opacity: 0.85, marginBottom: 24 }}>
               {california ? <>
                 {correct} / {scoredTotal} points · {california.minimum} required
-                <br />Math · {mathCorrect} / 10 correct · 5 required
+                <br />Math · {mathCorrect} / {california.mathCount} correct · {california.mathMinimum} required
                 <br />You need both scores to pass.
               </> : weighted ? `${correct} / ${scoredTotal} points · 70 points to pass` : t("mock.results.scoreSummary", {
                 correct,
@@ -1516,6 +1525,7 @@ function MockExamWorkspace({
                   : t(passed ? "mock.results.passedDetail" : "mock.results.requiredDetail", { percent: Math.round(attemptThreshold * 100) }),
               })}
             </div>
+            {practiceScoring && !previewSession && <p>{practiceScoring}</p>}
             {scoredResult && questions.length > scoredResult.total && <p>{t("mock.results.unscoredExcluded", { count: questions.length - scoredResult.total })}</p>}
             <div className="mes-results-hero-btns" style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
               <button

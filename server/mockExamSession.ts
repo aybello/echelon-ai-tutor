@@ -66,7 +66,7 @@ const issuedMockSnapshotSchema = z.object({
 function matchesSlot(manifest: MockManifest, q: IssuedMockQuestion, index: number) {
   const rule = californiaRule(manifest.courseKey, manifest.municipalGrade);
   if (q.questionNum !== manifest.questionNums[index] || q.correctIndex >= q.options.length) return false;
-  if (rule && q.isCalc !== (index >= rule.count - 10)) return false;
+  if (rule && q.isCalc !== (index >= rule.count - rule.mathCount)) return false;
   if (rule && index < rule.statements)
     return q.options.length === 2 && q.options[0] === "True" && q.options[1] === "False";
   return q.options.length === 4;
@@ -342,7 +342,7 @@ export function validateMockSubmission(manifest: MockManifest, input: {
   const threshold = issuedPracticeThreshold(manifest.courseKey, manifest.questionNums.length, mockPassThreshold(manifest.courseKey), manifest);
   return {
     passes: (correct: number, scoredCount: number, mathCorrect = 0) =>
-      !manifest.preview && (rule ? scoredCount === rule.points && correct >= rule.minimum && mathCorrect >= 5
+      !manifest.preview && (rule ? scoredCount === rule.points && correct >= rule.minimum && mathCorrect >= rule.mathMinimum
         : correct / scoredCount >= threshold),
   };
 }

@@ -21,7 +21,7 @@ import { selectedUSCatalogueCourse, usCatalogueCourses, type USStateConfig } fro
 import { shortAuthorityName, usLocalLevels, usProgramSummary, usRegistrationCheck } from "@shared/usProgramSummary";
 import { usStateSeo } from "@shared/usStateSeo";
 
-const checkedDate = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(US_RESEARCH_CHECKED_DATE));
+const reviewMonth = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 const INDEPENDENT_OF = "WPI, ABC, or any state certifying authority";
 
 /** One link for each body that certifies operators in the state. */
@@ -158,7 +158,7 @@ export default function USStatePage() {
     </section>
     <section id="exam-details" className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-16">
       <CatalogueHeading eyebrow="Exam details" title={`How ${state.name} certifies operators`}>
-        Open a stream for its levels, exam and official sources. Checked {checkedDate}.
+        Open a stream for its levels, exam and official sources.
       </CatalogueHeading>
       <div className="mt-8 grid gap-3">
         {programs.map(stream => {
@@ -168,9 +168,11 @@ export default function USStatePage() {
           return <details key={stream.key} data-program={stream.key} open={stream === selected || undefined} className="rounded-2xl border border-slate-200 bg-white px-6 py-2">
             <summary className="min-h-11 cursor-pointer py-3 text-lg font-bold text-slate-950">{stream.label}</summary>
             <div className="grid gap-3 border-t border-slate-200 py-4 leading-7 text-slate-700">
-              {program.authorityName && <p><strong className="text-slate-950">Certified by:</strong> {program.authorityName.replace(/\s{2,}-\s+/g, ", ")}</p>}
+              {program.authorityName && <p><strong className="text-slate-950">{program.formatReviewedAt ? "Program contact" : "Certified by"}:</strong> {program.authorityName.replace(/\s{2,}-\s+/g, ", ")}</p>}
               <p><strong className="text-slate-950">Levels:</strong> {usLocalLevels(program)}</p>
-              <p>{coverage.kind === "exam-not-offered" ? `${coverage.label}. ${coverage.note}` : usProgramSummary(state, evidence)}</p>
+              <p>{coverage.kind === "exam-not-offered" && !program.formatReviewedAt
+                ? `${coverage.label}. ${coverage.note}` : usProgramSummary(state, evidence)}</p>
+              <p className="text-sm text-slate-600">Exam information checked {reviewMonth.format(new Date(program.formatReviewedAt ?? US_RESEARCH_CHECKED_DATE))}.</p>
               {program.authorityUrl && <p><a href={program.authorityUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-blue-700 underline">Official program information</a></p>}
               <USProgramSources stateCode={state.code} program={program} />
             </div>

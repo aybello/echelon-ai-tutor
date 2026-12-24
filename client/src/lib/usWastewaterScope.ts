@@ -1,3 +1,13 @@
+/** Only show this on an unweighted practice session, never on a grade form. */
+export function californiaPracticeScoring(courseKey: string) {
+  switch (courseKey) {
+    case "ca-wastewater-treatment-i":
+    case "ca-wastewater-treatment-iv":
+    case "ca-wastewater-treatment-v":
+      return "General practice uses your overall percentage. California also requires at least half the math points.";
+  }
+}
+
 /** Clarify the local credential without converting a practice bank into an exam match. */
 export const independentWastewaterScope: Readonly<Record<string, string>> = {
   "ar-wastewater-treatment": "Classes I through IV cover municipal treatment. Check the separate Basic and Advanced industrial requirements for your facility.",
@@ -9,9 +19,9 @@ export const independentWastewaterScope: Readonly<Record<string, string>> = {
   "ca-wastewater-collection-csm2": "Voluntary CWEA Collection System Maintenance Grade 2, the journey level. Check whether your employer requires it.",
   "ca-wastewater-collection-csm3": "Voluntary CWEA Collection System Maintenance Grade 3, the lead level. Check whether your employer requires it.",
   "ca-wastewater-collection-csm4": "Voluntary CWEA Collection System Maintenance Grade 4, the manager level. The mock exam has 85 questions.",
-  "ca-wastewater-treatment-i": "For the state's Grade I exam. The state also uses true or false questions. Our mock exam is all multiple choice.",
-  "ca-wastewater-treatment-iv": "For the state's Grade IV exam. The mock exam has 64 questions in four hours, like the state's.",
-  "ca-wastewater-treatment-v": "For the state's Grade V exam. The mock exam has 70 questions in four hours, like the state's.",
+  "ca-wastewater-treatment-i": "Choose Grade I for 45 true or false questions, 25 multiple-choice questions and 10 math problems.",
+  "ca-wastewater-treatment-iv": "Grade IV has 64 questions in four hours. Choose the graded mock for a separate check on 15 math problems.",
+  "ca-wastewater-treatment-v": "Grade V has 70 questions in four hours. Choose the graded mock for a separate check on 16 math problems.",
   "co-wastewater-treatment": "Practice for Classes D through A. Industrial and Small Wastewater System exams have separate requirements.",
   "co-wastewater-collection": "Collection Classes 1 through 4. Check the separate criteria if you operate a small wastewater system.",
   "de-wastewater-treatment": "Levels I and II wastewater practice. Our mock uses multiple choice. DNREC also lists true or false questions on the state exam.",
@@ -37,7 +47,6 @@ export const independentWastewaterScope: Readonly<Record<string, string>> = {
 export const independentCourseScope: Readonly<Record<string, string>> = {
   ...independentWastewaterScope,
   "de-water-distribution": "Base license and distribution endorsement practice. The separate Distribution License covers oversight without treatment plant duties. Check your assignment with the Office of Drinking Water.",
-  "ks-water-supply": "Water supply practice for Small System and Classes I through IV. Treatment and distribution topics share this bank.",
   "mn-water-supply": "Waterworks Classes E through A. Treatment and distribution practice share this bank. Check your assignment with the Minnesota Department of Health.",
   "de-water-treatment": "Base license and treatment endorsement practice. Match your study plan to the processes you operate. Distribution has a separate practice bank.",
   "ne-water-operator-grade-iv": "Distribution practice for Nebraska’s Grade IV public water system operator license. The treatment course covers a different set of topics in the same licensing program.",

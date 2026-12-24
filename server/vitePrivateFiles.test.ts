@@ -20,7 +20,7 @@ beforeAll(async () => {
 
 afterAll(async () => { await server?.close(); });
 
-it.each(["content/us-banks", "content/us-banks-addenda", "content/us-banks-v2"])(
+it.each(["content/us-banks", "content/us-banks-addenda", "content/us-banks-v2", "content/ca-mock-review-2026-12"])(
   "rejects actual staged files under %s through /@fs/", async directory => {
     const file = readdirSync(directory, { recursive: true })
       .map(name => resolve(directory, String(name)))

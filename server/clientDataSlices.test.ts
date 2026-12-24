@@ -16,6 +16,7 @@ describe("browser copies of the large records", () => {
     const describeStates = (routing: typeof full) => Object.values(routing.US_STATE_CONFIGS).map(state => ({
       code: state.code,
       programs: Object.values(state.programs).map(program => dates.map(date => ({
+        review: program.formatReviewedAt ? [program.formatReviewedAt, program.note] : undefined,
         coverage: routing.getUSProgramCoverage(program, date),
         shared: routing.isSharedProgram(program, date),
         label: routing.usProgramLabel(program, date),

@@ -91,12 +91,12 @@ const url = (key: string, state?: string) => origin + (standalone(key) ? "/" + k
 const format = (count: number, hours = 3, percent = 70) => ({ count, hours, percent, scored: count === 110 ? 100 : count });
 type Format = ReturnType<typeof format> & {
   uses2025Blueprint?: boolean;
-  california?: { statements: number; mathPoints: number; minimum: number; points: number };
+  california?: { mathCount: number; minMath: number; statements: number; mathPoints: number; minimum: number; points: number };
 };
 type RecoveryReceipt = { owner: string | null; sessionId: string; examType: string; courseKey: string;
   municipalGrade?: string; region?: string; extended?: boolean; deadline: number; preview?: boolean;
   questionNums: number[]; questions?: unknown[] | null };
-async function fixture(settings: (input: Start) => Format, run: (p: Page, starts: Start[], submits: Submit[], receipts: Map<string, RecoveryReceipt>) => Promise<void>) {
+async function fixture(settings: (input: Start) => Format, run: (p: Page, starts: Start[], submits: Submit[], receipts: Map<string, RecoveryReceipt>, sessions: Map<string, Format>) => Promise<void>) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
   const errors: string[] = [], starts: Start[] = [], submits: Submit[] = [];
   const sessions = new Map<string, Format>();
@@ -150,17 +150,17 @@ async function fixture(settings: (input: Start) => Format, run: (p: Page, starts
       }));
       const ca = spec.california;
       const weight = (index: number) => ca
-        ? (index < ca.statements ? 1 : index >= spec.count - 10 ? ca.mathPoints : 2)
+        ? (index < ca.statements ? 1 : index >= spec.count - ca.mathCount ? ca.mathPoints : 2)
         : spec.count === 75 && index >= 50 ? 2 : 1;
       const total = review.reduce((sum, item, i) => sum + (item.scored ? weight(i) : 0), 0);
       const score = review.reduce((sum, item, i) => sum +
         (item.scored && item.correctIndex === input.answers[i].selectedIndex ? weight(i) : 0), 0);
-      const passed = ca ? score >= ca.minimum && input.answers.slice(-10).filter(a => a.selectedIndex === 0).length >= 5
+      const passed = ca ? score >= ca.minimum && input.answers.slice(-ca.mathCount).filter(a => a.selectedIndex === 0).length >= ca.minMath
         : score / total >= spec.percent / 100;
       return { score, total, pct: Math.round(score / total * 100), passed, persisted: true,
         unavailableCount: 0, moduleBreakdown: { Operations: { correct: score, total } }, reviewToken: "receipt", review };
     });
-    await run(page, starts, submits, receipts);
+    await run(page, starts, submits, receipts, sessions);
     expect(errors).toEqual([]);
   } finally { await page.close(); }
 }
@@ -172,9 +172,10 @@ async function start(page: Page, { count, hours, percent, scored, california }: 
   if (count === 110 && new URL(page.url()).searchParams.get("state") === "AZ")
     expect(intro).toMatch(/up to 110\b/i);
   if (california) {
-    expect(intro).toContain(california.statements + " true or false");
-    expect(intro).toContain(Math.floor(hours) + " h 30 min");
-    expect(intro).toContain(california.minimum + "/" + california.points + " + 5/10 math");
+    if (california.statements) expect(intro).toContain(california.statements + " true or false");
+    else expect(intro).toContain((count - 25 - california.mathCount) + " case-based multiple choice");
+    expect(intro).toContain(Math.floor(hours) + (hours % 1 ? " h 30 min" : " h"));
+    expect(intro).toContain(california.minimum + "/" + california.points + " + " + california.minMath + "/" + california.mathCount + " math");
     if (count === 61) expect(intro).toContain("6 case-based multiple choice");
   } else {
     expect(intro).toContain(count + " MCQ");
@@ -196,7 +197,7 @@ async function start(page: Page, { count, hours, percent, scored, california }: 
   await button.click();
   await page.getByText("Practice item 1", { exact: true }).waitFor();
   expect(await page.locator(".mes-active-header").innerText()).toContain("Q1 / " + count);
-  expect(await page.locator(".mes-active-header-right").innerText()).toContain(Math.floor(hours) + (california ? ":30:00" : ":00:00"));
+  expect(await page.locator(".mes-active-header-right").innerText()).toContain(Math.floor(hours) + (hours % 1 ? ":30:00" : ":00:00"));
   const labels = await page.locator(".mes-navigator > div > button").evaluateAll(nodes => nodes.map(n => n.getAttribute("aria-label")));
   expect(labels).toEqual(Array.from({ length: count }, (_, i) => "Question " + (i + 1) + ", unanswered"));
   expect(await page.locator("body").innerText()).not.toMatch(/unscored|excluded from|explanation for/i);
@@ -739,12 +740,18 @@ it.each([
 }, 15000);
 
 const californiaForms = {
-  II: { ...format(90, 2.5), california: { statements: 50, mathPoints: 4, minimum: 105, points: 150 } },
-  III: { ...format(61, 3.5), california: { statements: 25, mathPoints: 2, minimum: 68, points: 97 } },
+  I: { ...format(80, 2.5), california: { mathCount: 10, minMath: 5, statements: 45, mathPoints: 4, minimum: 94.5, points: 135 } },
+  IV: { ...format(64, 4), california: { mathCount: 15, minMath: 8, statements: 0, mathPoints: 2, minimum: 90, points: 128 } },
+  V: { ...format(70, 4), california: { mathCount: 16, minMath: 8, statements: 0, mathPoints: 2, minimum: 98, points: 140 } },
+  II: { ...format(90, 2.5), california: { mathCount: 10, minMath: 5, statements: 50, mathPoints: 4, minimum: 105, points: 150 } },
+  III: { ...format(61, 3.5), california: { mathCount: 10, minMath: 5, statements: 25, mathPoints: 2, minimum: 68, points: 97 } },
 };
 
 it.each([
   // Grade, correct statements, multiple choice, math, weighted score, verdict.
+  ["I", 35, 20, 5, 95, "PASSED"],
+  ["IV", 0, 38, 7, 90, "NOT YET"],
+  ["V", 0, 41, 8, 98, "PASSED"],
   ["II", 45, 20, 5, 105, "PASSED"],
   ["II", 45, 22, 4, 105, "NOT YET"],
   ["II", 44, 20, 5, 104, "NOT YET"],
@@ -753,45 +760,45 @@ it.each([
   ["III", 17, 20, 5, 67, "NOT YET"],
 ] as const)("applies both California %s requirements with %i statements, %i choices and %i math correct", async (grade, tf, mc, math, score, verdict) => {
   const spec = californiaForms[grade];
-  const { statements, points, minimum } = spec.california;
-  const courseKey = "ca-wastewater-treatment";
+  const { statements, points, minimum, mathCount, minMath } = spec.california;
+  const courseKey = grade === "II" || grade === "III" ? "ca-wastewater-treatment" : "ca-wastewater-treatment-" + grade.toLowerCase();
   await fixture(() => spec, async (page, starts, submits) => {
     await page.goto(url(courseKey, "CA"));
     await page.getByLabel("California practice exam").selectOption(grade);
     await start(page, spec);
     expect(starts).toEqual([{ courseKey, municipalGrade: grade }]);
     // Exercise every displayed slot, including the switch to math at the end.
-    await page.evaluate(async ({ count, statements, mathPoints, tf, mc, math }) => {
+    await page.evaluate(async ({ count, statements, mathCount, mathPoints, tf, mc, math }) => {
       for (let i = 0; i < count; i++) {
         const card = document.querySelector<HTMLElement>(".mes-question-card")!;
         const choices = card.querySelectorAll<HTMLButtonElement>(".mes-option-btn");
-        const binary = i < statements, calculation = i >= count - 10;
+        const binary = i < statements, calculation = i >= count - mathCount;
         const expected = binary ? ["True", "False"] : ["Alpha", "Bravo", "Charlie", "Delta"];
         if (choices.length !== expected.length || !expected.every((text, j) => choices[j].textContent?.includes(text)))
           throw new Error("Unexpected options at question " + (i + 1));
         if (!card.innerText.includes(binary ? "1 point" : (calculation ? mathPoints : 2) + " points"))
           throw new Error("Unexpected weight at question " + (i + 1));
-        const correct = binary ? i < tf : calculation ? i < count - 10 + math : i < statements + mc;
+        const correct = binary ? i < tf : calculation ? i < count - mathCount + math : i < statements + mc;
         choices[correct ? 0 : 1].click();
         if (i + 1 < count) Array.from(card.querySelectorAll("button")).find(b => b.textContent === "Next →")!.click();
         await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
       }
-    }, { count: spec.count, statements, mathPoints: spec.california.mathPoints, tf, mc, math });
+    }, { count: spec.count, statements, mathCount, mathPoints: spec.california.mathPoints, tf, mc, math });
     await page.locator(".mes-question-card").getByRole("button", { name: "Submit Exam ✓", exact: true }).click();
     const hero = page.locator(".mes-results-hero");
     await hero.waitFor();
     expect(submits[0].answers).toHaveLength(spec.count);
     expect(await hero.getByText(verdict, { exact: true }).isVisible()).toBe(true);
     expect(await hero.innerText()).toContain(score + " / " + points + " points · " + minimum + " required");
-    expect(await hero.innerText()).toContain("Math · " + math + " / 10 correct · 5 required");
+    expect(await hero.innerText()).toContain("Math · " + math + " / " + mathCount + " correct · " + minMath + " required");
     expect(await page.locator(".mes-stats-4 > div").allTextContents()).toEqual([
       tf + mc + math + "Correct", spec.count - tf - mc - math + "Incorrect", "0Skipped", "0Flagged",
     ]);
     await page.getByRole("button", { name: "Review Answers", exact: true }).click();
     await page.getByText("Question Review", { exact: true }).waitFor();
     expect(await page.getByText("1 point", { exact: true }).count()).toBe(statements);
-    expect(await page.getByText("2 points", { exact: true }).count()).toBe(grade === "II" ? 30 : 36);
-    expect(await page.getByText("4 points", { exact: true }).count()).toBe(grade === "II" ? 10 : 0);
+    expect(await page.getByText("2 points", { exact: true }).count()).toBe(spec.count - statements - (spec.california.mathPoints === 4 ? mathCount : 0));
+    expect(await page.getByText("4 points", { exact: true }).count()).toBe(spec.california.mathPoints === 4 ? mathCount : 0);
   });
 }, 30000);
 
@@ -1066,3 +1073,103 @@ it("separates Indiana municipal classes even when all four have the same timer a
     expect(starts).toEqual(grades.map(municipalGrade => ({ courseKey:key, municipalGrade })));
   });
 }, 30000);
+
+it.each([
+  ["ca-wastewater-treatment-i", 80, 2.5],
+  ["ca-wastewater-treatment-iv", 64, 4],
+  ["ca-wastewater-treatment-v", 70, 4],
+] as const)("shows the California math warning before starting %s", async (key, count, hours) => {
+  await fixture(() => format(count, hours), async (page, starts) => {
+    await page.goto(url(key, "CA"));
+    const intro = await page.locator(".mes-intro-card").innerText();
+    expect(intro).toContain("Practice target");
+    expect(intro).toContain("half the math points");
+    expect(intro).toContain(count + " MCQ");
+    expect(starts).toHaveLength(0);
+  });
+});
+
+it.each([
+  ["ca-wastewater-treatment-i", "I", "active"],
+  ["ca-wastewater-treatment-i", "I", "results"],
+  ["ca-wastewater-treatment-iv", "IV", "active"],
+  ["ca-wastewater-treatment-iv", "IV", "results"],
+  ["ca-wastewater-treatment-v", "V", "active"],
+  ["ca-wastewater-treatment-v", "V", "results"],
+] as const)("restores older California 100-question %s %s %s drafts by their issued authority", async (key, grade, state) => {
+  await fixture(input => input.municipalGrade ? californiaForms[grade] : format(100), async (page, starts, submits, _receipts, sessions) => {
+    const instant = Date.now(), deadline = instant + (state === "active" ? 600000 : -600000);
+    const storageKey = "echelon.mock.v1:" + key + ":learner@example.test";
+    sessions.set("original-signed-token", format(100));
+    await page.clock.setFixedTime(new Date(instant));
+    await page.goto(url(key));
+    await page.evaluate(({ storageKey, instant, deadline, key, state }) => {
+      sessionStorage.setItem(storageKey, JSON.stringify({
+        version: 2, updatedAt: instant, sessionId: "released-original", sessionToken: "original-signed-token",
+        sessionExamType: key, previewSession: false, trackingActorKey: "user:1", reviewToken: "original-review-receipt",
+        questions: Array.from({ length: 100 }, (_, i) => ({ id: 9001 + i, module: "Operations",
+          question: "Released item " + (i + 1), options: ["Alpha", "Bravo", "Charlie", "Delta"] })),
+        answers: Array.from({ length: 100 }, (_, i) => ({ questionIndex: i, selected: i === 1 ? 1 : i < 71 ? 0 : null })),
+        currentIdx: 1, flagged: [1], examState: state, deadline, timeLeft: 600,
+      }));
+    }, { storageKey, instant, deadline, key, state });
+    await page.reload();
+    if (state === "active") {
+      await page.getByText("Released item 2", { exact: true }).waitFor();
+      expect(await page.getByRole("button", { name: /Bravo/ }).getAttribute("aria-pressed")).toBe("true");
+      expect(await page.locator(".mes-navigator > div > button").count()).toBe(100);
+      expect(await page.locator(".mes-active-header-right").innerText()).toContain("10:00");
+      expect(submits).toEqual([]);
+    } else {
+      const hero = page.locator(".mes-results-hero");
+      await hero.waitFor();
+      await page.getByText("70 / 100 scored questions correct", { exact: false }).waitFor();
+      expect(await hero.innerText()).toContain("70 / 100 scored questions correct");
+      expect(await hero.getByText("PASSED", { exact: true }).isVisible()).toBe(true);
+      expect(submits).toHaveLength(1);
+      expect(submits[0]).toMatchObject({ bankKey: key, sessionToken: "original-signed-token" });
+      expect(submits[0].answers).toHaveLength(100);
+      await page.getByRole("button", { name: "Review Answers", exact: true }).click();
+      expect(await page.getByText(/^Q\d+\. Released item \d+$/).count()).toBe(100);
+    }
+    expect(starts).toEqual([]);
+    const original = await page.evaluate(k => JSON.parse(sessionStorage.getItem(k)!), storageKey);
+    expect(original).toMatchObject({ sessionId: "released-original", sessionToken: "original-signed-token", deadline, flagged: [1] });
+    expect(original.questions).toHaveLength(100);
+    expect(original.answers[1]).toEqual({ questionIndex: 1, selected: 1 });
+    expect(original.reviewToken).toBe(state === "active" ? "original-review-receipt" : "receipt");
+    await page.goto(url(key, "CA") + "&grade=" + grade);
+    await page.getByRole("button", { name: /Start Exam/ }).click();
+    await page.getByText("Practice item 1", { exact: true }).waitFor();
+    expect(starts).toEqual([{ courseKey: key, municipalGrade: grade }]);
+    expect(await page.evaluate(k => JSON.parse(sessionStorage.getItem(k)!).sessionToken, storageKey)).toBe("original-signed-token");
+    await page.evaluate(k => {
+      const saved = JSON.parse(sessionStorage.getItem(k)!); saved.trackingActorKey = "user:2";
+      sessionStorage.setItem(k, JSON.stringify(saved));
+    }, storageKey);
+    await page.goto(url(key));
+    await page.getByRole("button", { name: /Start Exam/ }).waitFor();
+    expect(await page.getByText("Released item 2", { exact: true }).count()).toBe(0);
+  });
+}, 30000);
+
+it.each([
+  ["TX", "tx-wastewater-a", "select multiple answers"],
+  ["TX", "tx-wastewater-collection-ii", "select multiple answers"],
+  ["NC", "nc-wastewater-treatment", "WW1–WW4"],
+  ["VT", "vt-wastewater-treatment", "Domestic Grades I–V"],
+  ["NY", "ny-water-distribution", "oral or practical skills"],
+  ["VA", "abc-water-distribution", "Waterworks Classes 1–6"],
+] as const)("explains the scope of %s %s before starting a mock", async (state, key, note) => {
+  await fixture(() => format(100), async (page, starts) => {
+    await page.goto(url(key, state));
+    const intro = await page.locator(".mes-intro-card").innerText();
+    expect(intro).toContain(note);
+    expect(intro).toContain("100 questions");
+    expect(starts).toHaveLength(0);
+    if (state === "VA") {
+      await page.goto(url(key, "NY"));
+      expect(await page.locator(".mes-intro-card").innerText()).not.toContain(note);
+    }
+  });
+});
