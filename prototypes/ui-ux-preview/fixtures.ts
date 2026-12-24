@@ -1,3 +1,4 @@
+import { founderFixture } from "./founderFixture";
 import { academyProgress } from "../../shared/ceuAcademy";
 import { ceuCurricula } from "../../server/ceu/catalogue";
 /** Fictional preview fixtures only. No customer records, database, email or payments. */
@@ -38,7 +39,8 @@ export function previewResult(path: string, input: any): any {
     // Synthetic preview money only. Mirrors the live stats contract, including
     // the revenueBreakdown added when team flex revenue was made visible, so the
     // preview renders the same ledger rows the real dashboard does.
-    case "admin.stats": return { totalRevenueCAD:1980, totalRevenueUSD:0, purchaseCount:20, subscriptionCount:0, trialCount:12, feedbackCount:8, avgRating:4.8, revenueBreakdown:{ purchasesCAD:1500, purchasesUSD:0, subscriptionsCAD:180, teamFlexGrossCAD:400, teamFlexAddedCAD:300, teamFlexAlreadyCountedCAD:100, paidFlexOrders:2, flexLicencesSold:5 } };
+    case "admin.founder.report": return founderFixture(input?.days ?? 30);
+    case "admin.stats": return { totalRevenueCAD:169600, totalRevenueUSD:126745, purchaseCount:2385, subscriptionCount:0, trialCount:12, feedbackCount:8, avgRating:4.8, revenueBreakdown:{ purchasesCAD:169120, purchasesUSD:126745, subscriptionsCAD:180, teamFlexGrossCAD:400, teamFlexAddedCAD:300, teamFlexAlreadyCountedCAD:100, paidFlexOrders:2, flexLicencesSold:5 } };
     case "admin.getCeuKpis": return { enrollments:0, learningStarted:0, modulesCompleted:0, finalStarted:0, finalSubmitted:0, retries:0, completed:0, certificatesViewed:0, evaluations:0, averageRating:null };
     case "admin.gameActivity": return { players:0, identifiedPlayers:0, anonymousBrowsers:0, roundsStarted:0, roundsCompleted:0, questionsAnswered:0, returningPlayers:0, popularCourses:[], popularModes:[], firstTrackedAt:null };
     case "admin.learnerSearch": return { learners:members.filter(member => `${member.name} ${member.email}`.toLowerCase().includes(input.query.toLowerCase())).map(member => ({key:`user:${member.id}`, selection:{userId:member.id}, name:member.name, email:member.email})), partial:false };
@@ -51,7 +53,7 @@ export function previewResult(path: string, input: any): any {
     case "admin.getQuestionGovernanceBanks": return [];
     case "admin.getQuestionGovernanceQueue": return {rows:[],total:0,page:1,pageSize:25};
     case "admin.getProductKpis": return {
-      generatedAt:now, periodDays:30,
+      generatedAt:now, periodDays:input?.days ?? 30,
       funnel:{marketingPageViews:300, productSelections:50, buyerPathSelections:60, courseBrowses:120, previewPlansRequested:14, previewPlansOffered:60, previewGateHits:25, checkoutStarts:30, checkoutCompletions:20, signups:18, accessActivations:16, quizStarts:90, quizCompletions:40, diagnosticCompletions:10, mockExamCompletions:8},
       engagement:{weeklyActiveLearners:12, sevenDayReturnRate:60, sevenDayReturnCohort:10, sevenDayReturners:6, thirtyDayReturnRate:50, thirtyDayReturnCohort:8, thirtyDayReturners:4, recordedStudySessionCompletions:30, recordedStudySessionStarts:35, trainingRecordsAttested:0, trainingHoursExports:0, medianMinutesToFirstQuiz:4, quizImprovementPercentagePoints:5, quizImprovementSampleSize:3},
       commercial:{paidCourses:{paidOrders:12,unobserved:2,denied:paidAccessDenied ? 1 : 0,overdue:paidAccessDenied ? 1 : 2,waiting:0,review:[{purchaseId:19,productKey:"class1-water",reason:paidAccessDenied ? "denied" : "overdue"},{purchaseId:27,productKey:"oit",reason:"overdue"}]}, learningActivationRate:80, learningActivated:8, accessCohortSize:10, quizCompletionRate:80, quizCompleters:8, quizStarterCohortSize:10, pricingToCheckoutRate:20, attributedCheckouts:10, pricingCohortSize:50, refundRate:0, renewals:0, cancellations:0},

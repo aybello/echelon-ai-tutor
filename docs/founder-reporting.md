@@ -13,6 +13,10 @@ The features are restricted to authenticated administrators. Test with synthetic
 
 The acquisition report uses the last 7, 30 or 90 **complete UTC days** so it can match daily spend. Adjacent overview cards use rolling windows. All amounts stay in their original currency. Course sales show positive, live individual payments for current catalogue keys, including applicable tax, with refunds, disputes, test orders and internal addresses excluded. An expired pass can still represent historical revenue. The [receipt currency rules](../server/purchaseCurrencySql.ts) preserve historical CAD for shared products that lack a USD receipt marker. Study region reflects checkout context. An absent region remains unknown.
 
+The individual sales trend uses the same qualifying course payments and currency rules. **Today, month to date and year to date** include payments recorded through the report time in UTC. The chart compares the selected complete days with the immediately preceding period of equal length. Each point pairs one day with its counterpart and shows zero when there are no qualifying orders. The current day is still in progress and stays out of both chart periods.
+
+Regional comparisons use only validated study regions on receipts, purchase records or matched checkout events. Orders with unknown regions remain in sales and daily totals. Changes in regional coverage can affect comparisons, especially before checkout tracking was available. No region is inferred from the currency.
+
 Google and Meta rows require a matching checkout digest, email digest, product, amount and currency. A referral survey is separate. Missing or conflicting attribution appears under **Other or unknown**. The reported ad metrics cover only matched orders and can differ from an ad platform's estimates.
 
 1. Choose the currency for the sales being measured. Select **Edit** for the relevant network and use the same UTC dates. Enter only the ad spend allocated to these individual sales, once. There is no ad account import or automatic exchange rate. A pasted column fills consecutive dates, oldest first.

@@ -5,7 +5,7 @@ import type { TrpcContext } from "./_core/context";
 import { hashAnalyticsEmail } from "./analytics";
 import { getDb } from "./db";
 import { checkoutHash } from "./marketingDimensions";
-import { founderSales, reportingWindow } from "./founderMetrics";
+import { founderSales, founderTrend, readFounderReport, reportingWindow } from "./founderMetrics";
 import { founderRouter, reviewInput, spendInput } from "./routers/founderRouter";
 import { acquisitionCosts, spendCents } from "../client/src/components/admin/FounderReport";
 
@@ -30,6 +30,66 @@ const caller = (role = "admin", address = "admin@example.test") => founderRouter
 } as unknown as TrpcContext);
 
 describe("admin founder reporting", () => {
+  it.each([7, 30, 90])("pairs exactly %i full UTC days with the immediately preceding period", days => {
+    const at = new Date("2028-01-02T12:25:30.000Z");
+    const interval = reportingWindow(days,at);
+    const start = +interval.start, end = +interval.end, previous = 2 * start - end;
+    const rows = [previous - 1, previous, start - 1, start, end - 1, end, +at, +at + 1]
+      .map((ms,i) => ({...payment(i), createdAt:new Date(ms), amountCAD:i+1}));
+    const report = founderTrend(rows, interval, at);
+    const {points} = report.usd;
+    expect(points).toHaveLength(days);
+    expect(report.usd.regions).toEqual([{region:"US-NY",orders:2,previousOrders:2}]);
+    expect(report.cad.regions).toEqual([]);
+    expect(report.asOf).toBe(at.toISOString());
+    expect(points.map(row => row.day)).toEqual(interval.days);
+    expect(points.map(row => row.previousDay)).toEqual(reportingWindow(days, interval.start).days);
+    expect(points[0]).toMatchObject({orders:1,cents:4,previousOrders:1,previousCents:2});
+    expect(points.at(-1)).toMatchObject({orders:1,cents:5,previousOrders:1,previousCents:3});
+    expect(points.slice(1,-1).every(row => !row.orders && !row.cents && !row.previousOrders && !row.previousCents)).toBe(true);
+    expect(report.usd).toMatchObject({today:13,month:18,year:18});
+    expect(report.cad).toMatchObject({today:0,month:0,year:0});
+    expect(report.cad.points.every(row => !row.orders && !row.cents && !row.previousOrders && !row.previousCents)).toBe(true);
+    expect(JSON.stringify(report)).not.toMatch(/@|cs_live|productKey|emailHash/i);
+  });
+
+  it("keeps YTD and MTD stable across date windows and reconciles chart amounts to qualified course sales", () => {
+    const at = new Date("2028-03-02T04:00:00Z");
+    const valid = {...payment(1), createdAt:new Date("2028-02-29T23:59:59Z"), amountCAD:1500, stripePaymentIntentId:"pi_abc"};
+    const rows = [
+      valid,
+      {...valid,stripeSessionId:"cs_live_duplicate"}, {...payment(2), createdAt:new Date("2028-03-01T00:00:00Z"), status:"expired"},
+      {...payment(3),createdAt:new Date("2028-01-01T00:00:00Z"),currency:"cad" as const},
+      {...payment(4),createdAt:new Date("2028-03-02T00:01:00Z"),currency:"cad" as const,amountCAD:10},
+      {...valid,stripePaymentIntentId:"pi_disputed",status:"disputed"},
+      {...valid,stripePaymentIntentId:"pi_refunded",refundedAt:at},
+      {...valid,stripePaymentIntentId:"pi_test",stripeSessionId:"cs_test_demo"},
+      {...valid,stripePaymentIntentId:"pi_internal",email:"test@echelon.test"},
+      {...valid,stripePaymentIntentId:"pi_noncourse",productKey:"teams-annual"},
+    ];
+    for (const days of [7,30,90]) {
+      const interval = reportingWindow(days,at);
+      const report = founderTrend(rows, interval, at);
+      const table = founderSales(rows, [], [], [], interval, at);
+      expect(report.usd).toMatchObject({today:0,month:12345,year:13845});
+      expect(report.cad).toMatchObject({today:10,month:10,year:12355});
+      expect(report.usd.points.find(p => p.day === "2028-02-29")).toMatchObject({cents:1500,orders:1});
+      for (const currency of ["cad","usd"] as const) {
+        const channels = table.sales.filter(row => row.currency === currency);
+        expect(report[currency].points.reduce((sum,p) => sum + p.cents,0)).toBe(channels.reduce((sum,row) => sum + row.sales,0));
+        expect(report[currency].points.reduce((sum,p) => sum + p.orders,0)).toBe(channels.reduce((sum,row) => sum + row.orders,0));
+      }
+    }
+  });
+
+  it("excludes unknown, unsupported and conflicting regions without suppressing their sales", () => {
+    const orders = [1,2,3,4,5].map(id => ({...payment(id),receiptState:null,receiptSite:null}));
+    const regions = ["US-NY","US-BC","US-ZZ","CA-ON",null];
+    const trend = founderTrend(orders, window, now, row => ({market:"US",region:regions[row.id-1]}));
+    expect(trend.usd.regions).toEqual([{region:"US-NY",orders:1,previousOrders:0}]);
+    expect(trend.usd.points.reduce((n,p) => n+p.orders,0)).toBe(5);
+  });
+
   it("assigns paid attribution only to exact orders and matched, verified answers", () => {
     const answered = {id: 2, eventName: "paid_course_answered", emailHash: hashAnalyticsEmail(email), productKey: "class1-water",
       metadata: JSON.stringify({purchaseId:1}), occurredAt: new Date("2026-11-07T15:00:00Z")};
@@ -128,6 +188,23 @@ describe("admin founder reporting", () => {
       const report = await admin.report({days:7});
       expect(report.sales.find(row => row.orders)).toMatchObject({currency:"cad",orders:1,sales:14000,newCustomers:0});
       expect(report.outcomes.learner.passed).toBe(1);
+      expect(report.trend.cad.points[2]).toMatchObject({day,cents:14000,orders:1});
+      // Check the actual SQL lower bound with a fixed synthetic cutoff.
+      sqlite.exec(`
+        INSERT INTO purchases VALUES
+        (3,'prior@example.test','oit',777,'cs_live_prior',NULL,NULL,NULL,'2020-11-01 12:00:00','expired',NULL,NULL),
+        (4,'today@example.test','oit',111,'cs_live_today',NULL,NULL,NULL,'2020-11-11 06:00:00','active',NULL,NULL);
+      `);
+      sqlite.prepare("INSERT INTO product_analytics_events VALUES (5,'checkout_completed',?,'2020-11-01 12:00:01','oit',?)").run(
+        hashAnalyticsEmail("prior@example.test"),
+        JSON.stringify({checkoutHash:checkoutHash("cs_live_prior"),market:"CA",region:"CA-BC",channel:"google",currency:"cad",amountCents:777}),
+      );
+      const historical = await readFounderReport(db as never,7,new Date("2020-11-11T12:00:00Z"));
+      expect(historical.trend.cad).toMatchObject({today:111,month:888,year:10788});
+      expect(historical.trend.cad.points[4]).toMatchObject({previousDay:"2020-11-01",previousCents:777,previousOrders:1});
+      expect(historical.sales.every(row => row.orders === 0)).toBe(true);
+      expect(historical.trend.cad.regions).toEqual([{region:"CA-BC",orders:0,previousOrders:1}]);
+      expect(report.trend.cad.regions).toEqual([{region:"CA-ON",orders:1,previousOrders:0}]);
       await admin.saveSpend({currency:"cad",channel:"meta",entries:[{day,cents:200,version:0}]});
       const edit = {currency:"cad" as const,channel:"meta" as const,entries:[{day,cents:0,version:1}]};
       await admin.saveSpend(edit);
