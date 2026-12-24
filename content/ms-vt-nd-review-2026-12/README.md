@@ -13,7 +13,7 @@ On December 24, 2026 the AI-assisted review covered the original 250-question lo
 
 Identical prompts, keyed text, choices independent of order, explanations and steps count once when comparing content. This gives 2,042 distinct items across subjects and states. The 521 revised placements represent 366 distinct originals. Where identical content had already been reviewed for Colorado, Iowa or Missouri, the review reused that work after checking all those fields and mapping choices to the actual order in each state. State rules and unmatched items were examined separately. All 725 calculation placements matched the numerical keys at the displayed precision under the stated or clarified assumptions.
 
-Revisions include 500 changes to questions, explanations, worked solutions or choices, and 21 additional punctuation-only fixes. The punctuation issue also affected one already revised question. The classified calculation counts in three North Dakota internal review summaries now match the source and catalog. Question files and answer indices are unchanged.
+Revisions include 500 changes to questions, explanations, worked solutions or choices, and 21 additional punctuation-only fixes. The punctuation issue also affected one already revised question. The original North Dakota activation packages are pinned. Their summary counts are stale. The question files and catalog show 206 conceptual and 44 calculation items for collection, 188 and 62 for wastewater treatment, and 190 and 60 for water treatment. Question files and answer indices are unchanged.
 
 | Subject and evidence | Revised placements | Revised chapters | Calculations | Plans | New cases |
 | --- | ---: | ---: | ---: | ---: | ---: |

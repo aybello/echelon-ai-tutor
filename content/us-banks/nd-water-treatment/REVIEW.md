@@ -1,6 +1,6 @@
 # North Dakota Water Treatment Plant Operator: 250-question review
 
-250 original practice questions (190 conceptual, 60 calculations) for the North Dakota Water Treatment Plant Operator, in US customary units, with rule items from the state framework (read 2026-12-10) and operations items from general practice. A local content package, not a production import.
+250 original practice questions (about 175 conceptual, 75 calculations) for the North Dakota North Dakota Water Treatment Plant Operator, in US customary units, with rule items from the state framework (read 2026-12-10) and operations items from general practice. A local content package, not a production import.
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
