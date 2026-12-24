@@ -27,6 +27,7 @@ import { and, eq, desc, sql, gte, inArray, notInArray, or } from "drizzle-orm";
 import { z } from "zod";
 import { resolveCourseKey } from "../../shared/courseRegistry";
 import { attemptCourseFilter, attemptIdentityFilter, courseActivityScope } from "../courseActivityScope";
+import { collectionSolution } from "../collectionSolution";
 import { learnerVisibleQuestionFilter } from "../questionGovernance";
 import { reconcileLearnerBankModules } from "../../shared/learnerBankModules";
 import { ontarioWastewaterMockProfile } from "../../shared/ontarioWastewaterMock";
@@ -226,8 +227,8 @@ export function parseLearnerQuestions(rows: (typeof questions.$inferSelect | Pic
       const options = readMockOptions(r.options);
       if (!options || r.correctIndex < 0 || r.correctIndex >= options.length) return [];
       return [{ id: r.questionNum, module: r.bankKey === WPI_CLASS4_BANK ? normalizeWpiClass4Module(r.module) : r.module, cognitiveLevel: r.cognitiveLevel, difficulty: r.difficulty, question: r.question,
-        options, correctIndex: r.correctIndex, explanation: r.explanation,
-        steps: r.steps ? JSON.parse(r.steps) as { l: string; c: string }[] : undefined,
+        options, correctIndex: r.correctIndex,
+        ...collectionSolution(r.bankKey, r.questionNum, r.explanation, r.steps ? JSON.parse(r.steps) : undefined),
         tip: r.tip ?? undefined, isCalc: r.isCalc === "yes", topic: r.topic ?? undefined }];
     } catch { return []; }
   });
