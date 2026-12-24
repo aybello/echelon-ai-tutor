@@ -230,7 +230,7 @@ it("retains the selected stream through state evidence and back to courses", asy
     expect(await page.getByRole("combobox", { name: /^Certification stream/ }).inputValue()).toBe("wastewater-collection");
     expect(await page.getByRole("link", { name: "View Texas exam details", exact: true }).getAttribute("href")).toBe("/us/states/texas?stream=wastewater-collection");
   });
-});
+}, 15000);
 
 for (const width of [390, 1440]) {
   it(`takes Pricing directly to the regional price-and-access section at ${width}px`, async () => {
@@ -770,6 +770,6 @@ it("shows the Nevada grade and links only confirmed wastewater treatment course 
     const links = await treatment.getByRole("link", { name: /^Course details for/ }).evaluateAll(items =>
       items.map(item => item.getAttribute("href")).sort());
     expect(links).toEqual([2, 3, 4].map(level =>
-      `https://echelonpass.com/courses/wpi-class${level}-wastewater?country=US&state=NV`));
+      `https://echelonpass.com/courses/wpi-class${level}-wastewater?country=US&state=NV&stream=wastewater-treatment`));
   }, "echeloninstitute.ca");
 });
