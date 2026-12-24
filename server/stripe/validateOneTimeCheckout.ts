@@ -3,7 +3,7 @@ import { TRPCError } from "@trpc/server";
 import { ALL_PRODUCTS } from "./products";
 import { normalizeEmail } from "../_core/access";
 import { productForPaidSession } from "./individualPricing";
-import { LEGACY_CAD_TRANSITION_PRICES, legacyUsdSubtotalForProduct } from "./legacyUsdCheckout";
+import { LEGACY_CAD_TRANSITION_PRICES, LEGACY_NATIVE_USD_TRANSITION_PRICES, legacyUsdSubtotalForProduct } from "./legacyUsdCheckout";
 
 export type ValidatedOneTimeCheckout = {
   sessionId: string;
@@ -88,7 +88,10 @@ export function validateOneTimeCheckout(
       message: "Checkout uses an unsupported historical USD price.",
     });
   }
-  if (session.amount_subtotal !== expectedSubtotal) {
+  const legacyNativeUsdSubtotal = LEGACY_NATIVE_USD_TRANSITION_PRICES[productKey];
+  const exactHistoricalNativeUsdSubtotal = currency === "usd" && nativeCurrency === "usd" &&
+    legacyNativeUsdSubtotal != null && session.amount_subtotal === legacyNativeUsdSubtotal;
+  if (session.amount_subtotal !== expectedSubtotal && !exactHistoricalNativeUsdSubtotal) {
     throw new TRPCError({
       code: "BAD_REQUEST",
       message: "Checkout amount does not match the product catalogue.",
