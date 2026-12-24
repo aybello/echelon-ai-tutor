@@ -1,5 +1,6 @@
 import NYWaterFocus from "@/components/NYWaterFocus";
-import { useSearch } from "wouter";
+import { Link, useSearch } from "wouter";
+import { pennsylvaniaPartOne, pennsylvaniaStudyHref } from "@shared/pennsylvaniaTechnology";
 import { waterPracticeContext, waterPracticeHref } from "@shared/usWaterPractice";
 import QuizGate from "@/components/QuizGate";
 import QuizShell, { type ModuleConfig } from "@/components/QuizShell";
@@ -97,6 +98,10 @@ export default function UsBankQuiz({ courseKey }: { courseKey: StatePracticeCour
       moduleOverviews={dbOverviews ?? undefined}
       headerExtra={
         <>
+          {courseKey === pennsylvaniaPartOne &&
+            <Link className="inline-flex min-h-11 items-center text-sm font-semibold text-blue-800 underline underline-offset-4" href={pennsylvaniaStudyHref("activated-sludge")}>
+              Study Part II · Three treatment technologies
+            </Link>}
           {(courseKey === "ny-water-treatment" || courseKey === "ny-water-distribution") &&
             <NYWaterFocus key={courseKey} stream={courseKey === "ny-water-treatment" ? "water-treatment" : "water-distribution"}
               modules={dbModules} unlocked={session.trialUnlocked} current={session.selectedModule}

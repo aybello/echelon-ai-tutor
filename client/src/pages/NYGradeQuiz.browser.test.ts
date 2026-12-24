@@ -53,6 +53,7 @@ beforeAll(async () => {
           const empty = {useQuery: () => ({data: null})};
           const idle = {useMutation: () => ({isPending: false})};
           export const trpc = {
+            nyGrade: { status: { useQuery: () => ({ data: { enabled: !!window.released } }) } },
             useUtils: () => utils, auth: {me: empty}, dashboardAuth: {me: empty},
             quiz: {getMissedQuestions: empty, logAttempt: idle},
             dashboard: {toggleBookmark: idle, nextStep: empty},
@@ -273,6 +274,14 @@ it("hides feedback synchronously on account changes and fails closed when access
     expect(await page.locator(".practice-explanation, .qs-option").count()).toBe(0);
     expect(session.results).toHaveLength(1);
     expect(await page.getByRole("link", { name: "Free study plan" }).getAttribute("href")).toBe(nyStudyPageHref(path, "plan"));
+    expect(await page.getByRole("link", { name: "Check stream pass" }).count()).toBe(0);
+    await page.evaluate(() => { Object.assign(window, { released: true }); });
+    await button(page, "Try again").click();
+    expect(await page.getByRole("link", { name: "Check stream pass" }).getAttribute("href"))
+      .toBe("/us/courses?state=NY&stream=wastewater-treatment&grade=1A&usProduct=us-ww-treatment#course-prices");
+    expect(await page.getByRole("link", { name: "Sign in" }).getAttribute("href"))
+      .toBe("/account?next=" + encodeURIComponent(nyPracticeHref(path, "course")));
+    expect(await prompt(page).count()).toBe(0);
     expect(session.errors).toEqual([]);
   } finally { await page.close(); }
 }, 20000);

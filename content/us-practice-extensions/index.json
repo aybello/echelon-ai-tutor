@@ -1,0 +1,616 @@
+{
+  "files": {
+    "AR": "bb7eb4c6160f434c64c169675b5bc9f214fa0fe1f5e8acd894a2c6e747bd6885",
+    "CO": "825c19ce39d1ce2ec3216bd94135de0cffcd48fdb71be8583ed6819d31436def",
+    "DE": "20b308a8edb0dd448d02ed0e3db1697ea58d148bba902b8c4b5e132ba3f909aa",
+    "IA": "8124939574d091e4ad18dced1c476ab028fb4018c3bf1b0acb32154a861e7ee7",
+    "IL": "191b07a39c901f6c208371afd9f2b0975393fde053ee46ac4d6eb69077c9a89f",
+    "IN": "b989a2c7ab0f9ab71ca9f867850f4595deef863d8d9e8ca476aefa6e2b8d6ae6",
+    "KS": "ee6b43328433fbc918be28a845351b7e70b6f3f4feb512cfacea61ad781eaec4",
+    "KY": "46274370737f1c9c091614b293e5cfa27dd502d9701ae9b5d40df97daaac8e8e",
+    "LA": "da66b6c6049bb802f4eaddcf6d1248e5d56c846b1fcb8d47b4e978e1f5ca8485",
+    "MI": "6afbc9bcb10a8a65327fc009676a656d71dbeb0a560d89e1ae7376512aa64dac",
+    "MN": "faf00c668816a2b1112cdb04844e1db271f409cb256cefb2c94395caa8ed3602",
+    "MO": "74249e22154160cce0563618ef4efef1b779e15634450a8d4542d0b08da1a720",
+    "MS": "9ab970a213706afb6ac68076f93417af0ee92d3a7d3718bef2ff685296bf6c94",
+    "NC": "372c238d5c5f84345edf82e57bfafb776495ad327e3ea34ae704634e0bbee241",
+    "ND": "acb9c474f4dd82fcbb40930b4ee03ac7755be65a948fbd4ff3bc3aff141d80c6",
+    "NE": "4419c6fe577a4a682eb53071aab52b6cb4f887efb734baaa5a50ce860e5a4349",
+    "NH": "abacc3a8882ff7d41f2c39e86cbdfb3a7a44750e524e618729186d189747fbc5",
+    "NM": "da448ed9a37e43ed868511f02ef2a9c30625c7282d178569fde3fc50c1361946",
+    "NY": "d301373fbf8963602b2cf08f03a25ff052f2b020d1b045b230079282ac6478d6",
+    "OH": "677e9334d464b5218f0959789ddfc6523c178a83f47444828e7f9d04f6c7131d",
+    "OK": "6401310022139da476f2528aeacac4898dd19c0099d15c0d82caf74829a6801b",
+    "PA": "b355c114d7bfd67d7d4c10c494ba9509bd2b7afa5cc929960953987dd9035712",
+    "RI": "d657887ab3aa6f78da15fbe5162b3a32677ea21e343970983c64d0a4b5d32a54",
+    "US": "e88c481b5ddfe692195098496a795cc15cc5af88d95270993383f27efe7c9b0c",
+    "UT": "fcc0644fc5b716b5e1552e9421ccf0ae82d266324f100edaf8b963ab12a8acb8",
+    "VT": "b7c8b1cd6cd56e05b2961e7b659a22a8c41032dd8121b8d125900282d20bc99a",
+    "WI": "9db62b62588ea3121179a291a01c276446af4547f183f0597823034abb8ea2c7",
+    "WV": "2b39192b9a148422d7c662d3d3036a086da267ce51eb1e5c3f58e256c5ca301e"
+  },
+  "banks": {
+    "abc-wastewater-collection": {
+      "state": "US",
+      "count": 250,
+      "originalSha256": "5584cdd61eaa2932362590dba2f6316867131ddfc504b7c4b90d37075ef379bc",
+      "stagedSha256": "cbdfc8b7fbf85bcdb438251b450ef3f4baa9409bee408695383cbeaf197d7bde"
+    },
+    "abc-wastewater-treatment": {
+      "state": "US",
+      "count": 250,
+      "originalSha256": "9c5e0cd8aaf1799f0f3df7adf3e679de44458b1f9dd8c0789a5fa0df9827a585",
+      "stagedSha256": "b00897c00c5624f9f8db9c9f4ad8cb89c755de234c57d065863fcd320b898a48"
+    },
+    "abc-water-distribution": {
+      "state": "US",
+      "count": 250,
+      "originalSha256": "c726c25d6c66096337f268a27f5aa89e868f4da442aa9aeb4ca4d8742d52f042",
+      "stagedSha256": "242ba69dc75bf1b559aa05046d5f513dc03489939675e04af0b8feace6b59bf3"
+    },
+    "abc-water-treatment": {
+      "state": "US",
+      "count": 250,
+      "originalSha256": "33413c11181231b0772dbf253570141a73d733c516798c02d197f66db919d058",
+      "stagedSha256": "0008a6fd1ce39a25f0df5125db2e9144ece9220d847048d2d2bc7d27ea0ab63a"
+    },
+    "ar-wastewater-treatment": {
+      "state": "AR",
+      "count": 250,
+      "originalSha256": "d0649bae1343187c97028e39a5e3a962944520dd056c764ee6e9cadfd10ab1d9",
+      "stagedSha256": "9155f64e904f374ea815738c116f6856a9685901b0d4669116941598fb8d7d23"
+    },
+    "co-wastewater-collection": {
+      "state": "CO",
+      "count": 250,
+      "originalSha256": "044c567d4a9f8ef6cef29d64c1dcd2a086258411d6b39799a4dc7f979f1b913d",
+      "stagedSha256": "c501037e692b5df160fb26d4f75569044144064130d3f988715a669ac52f4f99"
+    },
+    "co-wastewater-treatment": {
+      "state": "CO",
+      "count": 250,
+      "originalSha256": "bfae4dc7a83212989307429e31775d9e54e48a8a7eab0901ada8d0e72ed8e093",
+      "stagedSha256": "91e06f75bc919a5b735a7064b64aae5485e86ab19ddff8266d26b02a5de54781"
+    },
+    "co-water-distribution": {
+      "state": "CO",
+      "count": 250,
+      "originalSha256": "6250c34da955657a7340df5fc58155af088850b30097d427240fd60d21e039e9",
+      "stagedSha256": "de6997ef63ff4ac6ce8720fac2684610aa8fea949f33acc723a6f9ac504b1a31"
+    },
+    "co-water-treatment": {
+      "state": "CO",
+      "count": 250,
+      "originalSha256": "8e46eab11d6fb0641f0fd5f397f7a6599b9ceae5729135dc3b61fa9667d0061f",
+      "stagedSha256": "fe054b14668adc0c09d7079e35c90c1385dfd346fbd5c68249996734b851f933"
+    },
+    "de-wastewater-treatment": {
+      "state": "DE",
+      "count": 250,
+      "originalSha256": "1bcdd9e0235a9b145180ee7aea3b04b99590b9ee2b14d710b1bd643e4b992622",
+      "stagedSha256": "68ea821a698e62b99aee055c92074db2c030ba48f8ba927506f9b93cee05cefe"
+    },
+    "de-water-distribution": {
+      "state": "DE",
+      "count": 250,
+      "originalSha256": "99a98481b2e4bf205fd5ccc803293ad51fe1369dcf66f4b8793766d58a8213ed",
+      "stagedSha256": "db066c70a36e2fe3521cf3f5eeb69939b058e91a324a3f6611cb316ed52ee865"
+    },
+    "de-water-treatment": {
+      "state": "DE",
+      "count": 250,
+      "originalSha256": "47d2015627ae60b33edd1a5a212a7b0104e9cdc2c76a37bd9c6af844557163fe",
+      "stagedSha256": "764441340f39b7eff70225ec248cd7f39410c427db18dfa96492b1f8b007001b"
+    },
+    "ia-wastewater-collection": {
+      "state": "IA",
+      "count": 250,
+      "originalSha256": "e3a36f3ed0bf0c8b5b9102067a24dbe6d81d29e5b935b528bbf1754981315966",
+      "stagedSha256": "19877b55f8dd37ed85ea7cfc9ec9c29a8ef2d4f4f3d762394fcdfadca49e697f"
+    },
+    "ia-wastewater-treatment": {
+      "state": "IA",
+      "count": 250,
+      "originalSha256": "296855634f5793630f44b499fc9ec575644354e760ec2239994201f55187ba3d",
+      "stagedSha256": "3fc4590ad06e8c4d9ee2511070c9bbba4ae6538cbed09e20644ed3668b7f83a8"
+    },
+    "ia-water-distribution": {
+      "state": "IA",
+      "count": 250,
+      "originalSha256": "43d0624143a77a8674799c621174b0a5290e21528fd6b6de2e89f91a70d1a25f",
+      "stagedSha256": "6e60f4981a58c7fdee6ffc32041a876594e90257e87bd7c02d53ff6b7a9998fd"
+    },
+    "ia-water-treatment": {
+      "state": "IA",
+      "count": 250,
+      "originalSha256": "32e1282836a5f138c98e8fbd980ebe2177ad4a91f5ff5793fce73cd71c65d91d",
+      "stagedSha256": "c230c9dbbe2ccf60a874ca3d48e5ce75b5a8142c278cf26482c1e566ad006a76"
+    },
+    "il-wastewater-collection": {
+      "state": "IL",
+      "count": 250,
+      "originalSha256": "da6b024222b56adfc7d3a0519b63c07758a7be56d1fc82688e9dde4c8ee85d5a",
+      "stagedSha256": "d7a74cc03c7f390aae34bda05cfc1d02b013f59ed3c8bf9e5411808844fc1a3c"
+    },
+    "il-wastewater-treatment": {
+      "state": "IL",
+      "count": 250,
+      "originalSha256": "e6eab9f5a03adb981a264103338eaebc5e24de6fcec82cd85836bf888010e465",
+      "stagedSha256": "d0e7cb3a863519ebe561e1511994241e30b80886c9c04b0353cc675c6a94dccf"
+    },
+    "il-water-supply": {
+      "state": "IL",
+      "count": 250,
+      "originalSha256": "19cfa78146ba405ef8c55188fb5b8e11a668fedc489d7aab059481eb898bc434",
+      "stagedSha256": "7cd0d578d30534237c6cfb21b486f9ee536ffd75d926f28225cfd1aef3ea22d9"
+    },
+    "in-wastewater-treatment": {
+      "state": "IN",
+      "count": 250,
+      "originalSha256": "5f0aee77e111ed393f654687a2ea2e74f1b0f839636a34aaffbbcad84f93a4cc",
+      "stagedSha256": "a6b2627e6ae47890af2ed3827478c0c197acdfe0df6bab2c7c25a20c65600650"
+    },
+    "in-water-distribution": {
+      "state": "IN",
+      "count": 250,
+      "originalSha256": "a0775d00002ff84224c1c9e7dd9398206598e9cccd1be62806e8a8d50da1fcde",
+      "stagedSha256": "4097002f1b8d001365d0300321998d5cb58dd7f43d57395559832e8ac36bc1af"
+    },
+    "in-water-treatment": {
+      "state": "IN",
+      "count": 250,
+      "originalSha256": "b98ca2dc15cbe344cf31f31dc41944bbc1af1d6f84fa6471233c4e4d14080805",
+      "stagedSha256": "b12f59d6740bc78a99df1a1273711708c554ab0f452dbf196c0b5de78e9eff04"
+    },
+    "ks-wastewater-treatment": {
+      "state": "KS",
+      "count": 250,
+      "originalSha256": "aacea96a6369be3b7dfa3fee02f3434d238514f90a297fa790a8637d162ed912",
+      "stagedSha256": "25ccda3c44c86dc3a8eb660cde71863eff0ed49d4f6ddba677abf68dd5a421e5"
+    },
+    "ks-water-supply": {
+      "state": "KS",
+      "count": 250,
+      "originalSha256": "5c503a59c4f36bcb57ded86fecee0da648d4dbfb1b546c5832be5212b1a0b6ac",
+      "stagedSha256": "280647b31884f697232d5400b01834017cdf8d650199ebcd8896b2a44614c4fa"
+    },
+    "ky-wastewater-collection": {
+      "state": "KY",
+      "count": 250,
+      "originalSha256": "3343ad3b1d50c29418ed112e3da8ef21437bf2e3de72d6232c5767e8ca10cdeb",
+      "stagedSha256": "4c957d5ef1e6827b8e0588850caf86fcb64fc595a3ac74b6fb4aa9842b429183"
+    },
+    "ky-wastewater-treatment": {
+      "state": "KY",
+      "count": 250,
+      "originalSha256": "f1196e5e66e6af97a1e87fac699e39fa8d22bd9d2410f95faaa97487434e5ac9",
+      "stagedSha256": "37c268ad2b0c4c3fb5fe9abf7ca0e44fe6511767c0be9ec1e95a093a19eb642d"
+    },
+    "ky-water-distribution": {
+      "state": "KY",
+      "count": 250,
+      "originalSha256": "19a2a04697f6bbf25a059a7ba1457ef74198fe1da91d22972d39270b4274176d",
+      "stagedSha256": "18c631ee43dfbe5d95bce85b27b4035a9ade11357f6358557fc53c1ea51659d4"
+    },
+    "ky-water-treatment-groundwater": {
+      "state": "KY",
+      "count": 250,
+      "originalSha256": "f1afbc0cfa7f644e64a3e22cf2d0299a6b2c9c2af5d153a62bb8069fc74c6407",
+      "stagedSha256": "e015b1d4f397a3e7e02d10b89bf7658163efaf95e97e384fd6537c82afdec8da"
+    },
+    "ky-water-treatment-surface": {
+      "state": "KY",
+      "count": 250,
+      "originalSha256": "6a1a106f67a7ac21f0716036b0a960ebe3403ab0118d791bcbf9b53b154d98df",
+      "stagedSha256": "b0f83a84e237bfd1efe093dc5fcec610e6c148641f917b60e0f1837097df7907"
+    },
+    "la-wastewater-collection": {
+      "state": "LA",
+      "count": 250,
+      "originalSha256": "4062c20b74b70d7bf8e821fbecbca9cf40258c3e00989ec22f5d352cc37e8e89",
+      "stagedSha256": "8a06caf1e1d3ee08ed9b5e5c80d5e0e7734f690b2ea35e8bd251df7933f942f2"
+    },
+    "la-wastewater-treatment": {
+      "state": "LA",
+      "count": 250,
+      "originalSha256": "e65d465c6f52ba6a03d4673481980f911a39b6761330bdd169e85a0b6cd9da27",
+      "stagedSha256": "f9f69779ae0817fc538a9cf8a51b010651d5362c85fce1689569a47163a4cdf2"
+    },
+    "la-water-distribution": {
+      "state": "LA",
+      "count": 250,
+      "originalSha256": "c1ee0c5ba5c55897deb37b749c338db3d6c310bf761d85f670d5f84cee174c84",
+      "stagedSha256": "9c9bde2cbd0cab8fe6243da63a99292c54d7461390c41d4e171e1a522af6b895"
+    },
+    "la-water-treatment": {
+      "state": "LA",
+      "count": 250,
+      "originalSha256": "4969dab033cc50df1ec886338b80591a079ea9ba0641d6f2d66d5077cb1dfe58",
+      "stagedSha256": "7dc05df350a7390e4eccd317732d802988b6182a6199b41d56e2505e23b9f069"
+    },
+    "mi-wastewater-treatment": {
+      "state": "MI",
+      "count": 250,
+      "originalSha256": "ae5b9fdf12355bec1a9a4eae35bcf92399ca89842b2d1ac7005bcb7f4da233ea",
+      "stagedSha256": "a25763a6d28d3f7212b034e28e3408de271eb26a800ef5e3c85a00926d883322"
+    },
+    "mi-water-distribution": {
+      "state": "MI",
+      "count": 250,
+      "originalSha256": "d279e81fa8dd5d6626772cfd9128f1a6fdeb7f3ab7afedfc7d470a0e98766f8a",
+      "stagedSha256": "d86995753d9ed867e088f43f69bf90df8246715425aa982960e6337edb4f265b"
+    },
+    "mi-water-treatment": {
+      "state": "MI",
+      "count": 250,
+      "originalSha256": "eda3089f4c18e9e5253cd1028cc2756336e55ef6b9404b8f0bb2ff9d00e9c005",
+      "stagedSha256": "48a40d3d703c86a4e7155790dad07044428214595664bf602a0bc8e1cb5b96be"
+    },
+    "mn-wastewater-collection": {
+      "state": "MN",
+      "count": 250,
+      "originalSha256": "4dc9f312dce341e35accd5aea866e03a19e64f9efafe5da986d42a962f743dd3",
+      "stagedSha256": "403ceb3d131b08dd6259023ec82169ebbcd0e531f5171cba09a6c97e8524fad7"
+    },
+    "mn-wastewater-treatment": {
+      "state": "MN",
+      "count": 250,
+      "originalSha256": "b1ee54e42abd85ab55b3bebc34774925bc89bc4180dfe0b5405de0a72b61728e",
+      "stagedSha256": "6bb3c312a9c3565c2e71c24e6153e0a27ec94ee772d0fd9bfda57ee25006a4b5"
+    },
+    "mn-water-supply": {
+      "state": "MN",
+      "count": 250,
+      "originalSha256": "84da0eda9c362d29660028157325199928dad87a14f92663fa20513e3443497c",
+      "stagedSha256": "a420a1edf75f2aa24da87f060ade7569cbf49d85ddc625dea336fc5d0187e246"
+    },
+    "mo-wastewater-collection": {
+      "state": "MO",
+      "count": 250,
+      "originalSha256": "a2e652031232da6d726eb5400ac36f2f23a83426b1ff2c638e9c3317f5adb47e",
+      "stagedSha256": "59704106e28468fbe8f171f8b322138ebcbf07d8f060b437e345a9192d71f596"
+    },
+    "mo-wastewater-treatment": {
+      "state": "MO",
+      "count": 250,
+      "originalSha256": "34fe9ef245882e80ebe630a8fd1b1d0a7b8219c9cf38df4a90a9ac3c574be761",
+      "stagedSha256": "cb0e5370aae1f6147457b1d145c8c4ffcb67578a0a05715471f1892c87b071dc"
+    },
+    "mo-water-distribution": {
+      "state": "MO",
+      "count": 250,
+      "originalSha256": "6aa451ccff12d4a58288b38a2e1863f926a343d269883fd06a3f9c8f63fc6911",
+      "stagedSha256": "abb9bbb4ebbf22bda8c144b48e3356fe1816c3853aa1a14cb9f2e1a65d78447b"
+    },
+    "mo-water-treatment": {
+      "state": "MO",
+      "count": 250,
+      "originalSha256": "45db9cd3f0eb9a0594da3408fef1f4fca4311352bba56030692be70b8ecd56a3",
+      "stagedSha256": "804336f2cdcf5edc019a724bb32bb3e8dd43c54d1f2a8c0c294487e6f361bd1b"
+    },
+    "ms-wastewater-collection": {
+      "state": "MS",
+      "count": 250,
+      "originalSha256": "36c081625fe07b3d0722d05ee4ac6c59bfd3379361fba4d558259fc0d0ae86a2",
+      "stagedSha256": "50b6426a9e29f7b272d3458c5ff2f7bfc6a5ff3a01a1d7e0328104c511f6b901"
+    },
+    "ms-wastewater-treatment": {
+      "state": "MS",
+      "count": 250,
+      "originalSha256": "7750bea1de663471a2e4487ca0955722628ab59973f1d19e6c5343182b56466f",
+      "stagedSha256": "c4ae04a263c4c6fcb99707a886e6c6b575dfad89cc88bc5b93a5301eddbe9842"
+    },
+    "ms-water-distribution": {
+      "state": "MS",
+      "count": 250,
+      "originalSha256": "040993e07a070e29eda40e1db829b79aa63dff43f765493792bdde140400d110",
+      "stagedSha256": "5dfcce44fdbc13d5925a28ca066395bbf8b50d20a0faf80e38d0562ae9798950"
+    },
+    "ms-water-treatment": {
+      "state": "MS",
+      "count": 250,
+      "originalSha256": "abecb1715db71f9f60ce5d1d6490fb2fda1a307c4424f6cca27532769fb2e06f",
+      "stagedSha256": "1a20f4a800b436d0468bf106391ccdbce662f53a44928fbf93ef6139f047be67"
+    },
+    "nc-wastewater-collection": {
+      "state": "NC",
+      "count": 250,
+      "originalSha256": "6bb20e8b1f93c965a3dfab9a05ad5594ae8cc224d4a138797d2aaa12347f7e2a",
+      "stagedSha256": "fbfd197dd7bfb573d2cf4379711f6fc0581879d59b039af6d9965ed9f7c6ec01"
+    },
+    "nc-wastewater-treatment": {
+      "state": "NC",
+      "count": 250,
+      "originalSha256": "e465776549f939deaed3d31502431ae4c1e78fd2e7ae72469ed589e733e45bdd",
+      "stagedSha256": "7a2c6ab2d3489e92b4b8cc5287e6d5ef4d6f16b08906b28287e29536051c67a9"
+    },
+    "nc-water-distribution": {
+      "state": "NC",
+      "count": 250,
+      "originalSha256": "5d7d44196406035629e2c7a26b2abbeee57cb607417c0418924fb4e5efc31cfe",
+      "stagedSha256": "d5eb9c322b73e15b3822b9d6c807a9208c89dec1bfaee5011ec15151b02af294"
+    },
+    "nc-water-treatment": {
+      "state": "NC",
+      "count": 250,
+      "originalSha256": "c41813956b84d40b0b4257b83babd9d72932d8aad737a478617c5ae892ae4039",
+      "stagedSha256": "bee2861715925b16c8d52bd666e4575d0c6947c172acc798d61746875e314922"
+    },
+    "nd-wastewater-collection": {
+      "state": "ND",
+      "count": 250,
+      "originalSha256": "7408576cad279deaa65be6b27d1fafbb882239f8be259eec55a68ac41ca9c0ae",
+      "stagedSha256": "790243d60bdf694b6760a0be015176282a34a06f577e4756296235e9232cee1a"
+    },
+    "nd-wastewater-treatment": {
+      "state": "ND",
+      "count": 250,
+      "originalSha256": "fe93f7362045b27cafbc5fe4c443135dcdc9c7510f32290dd2f567caebb7c4e2",
+      "stagedSha256": "8cde85ac4abda0fc7b7f6b980b7195cc67241d9dd14cc86b3a793f9692287506"
+    },
+    "nd-water-distribution": {
+      "state": "ND",
+      "count": 250,
+      "originalSha256": "84aab8765132393459c5c2cf0d137a4d092912d1f6f49c84df0765229e6fb9af",
+      "stagedSha256": "a68e1c88a5e1567640dfb6e0c57b431f20f9833caefba59a0891d7862fd6c433"
+    },
+    "nd-water-treatment": {
+      "state": "ND",
+      "count": 250,
+      "originalSha256": "649b23b66543f49307bb9a9bc295354a38bc916895d0de39dee42947dee2b052",
+      "stagedSha256": "30de3e76979243066b6afb5fd2c42c67aaebec99311a46d0c8d55f9dc1acbf90"
+    },
+    "ne-wastewater-treatment": {
+      "state": "NE",
+      "count": 250,
+      "originalSha256": "f182d5124feea55041b68260931434ad8d7ce68fe60cd2a0deee4d74fdcd9b0b",
+      "stagedSha256": "eb7445274bfd8aaa52b846d8f30b3ca5a263c20eb22f4302dc6316fd5d72ff84"
+    },
+    "ne-water-operator-grade-iv": {
+      "state": "NE",
+      "count": 250,
+      "originalSha256": "c18fa4cb1b782258a7ceeefc572055693f6fc06e2f4d42a0627d2295f9f21f5b",
+      "stagedSha256": "0c4e368eaa0ee4b9e71f6118a3871af449ed9cd45f5927b834f93abbd5e2264d"
+    },
+    "ne-water-treatment": {
+      "state": "NE",
+      "count": 250,
+      "originalSha256": "4b191526595f6b5c2ead7ba0011b3338af4804d917d86f57ead49107bbaa2a25",
+      "stagedSha256": "fc24e7ed8b05c89e9ff1d60bfa8e3f3fcbd1023528098100aed873b7fc626ff0"
+    },
+    "newea-collection-grade-1": {
+      "state": "NH",
+      "count": 250,
+      "originalSha256": "60dcb4ac84bdfa4aad391a9c12ce2b236f8f2904e28d1c700f58101e815cdcdc",
+      "stagedSha256": "3478bc74ccccfdab2126e6fa5ebca7dfdb4afaa2e0f7462c590fc718c8fc7b88"
+    },
+    "nm-cs1-wastewater-collection": {
+      "state": "NM",
+      "count": 250,
+      "originalSha256": "39f32e05721ed06a1aef8715ee6b09ef501c35e1825762f0454f3c67f5c4c1db",
+      "stagedSha256": "e213a6e8c696cf8c2dd2485921c4d0d95fb39d6f3b9dfc730cd58f63bdf9f07f"
+    },
+    "nm-wastewater-treatment": {
+      "state": "NM",
+      "count": 250,
+      "originalSha256": "84e3284dfd1b79a418e55268534ab0672017ea78edca55e7f4a0c04281f7c931",
+      "stagedSha256": "afc4974fb3b4556c93192dfb6e600459be8a160f4334a65b8bf5e93217ed1597"
+    },
+    "nm-water-distribution-ds1": {
+      "state": "NM",
+      "count": 250,
+      "originalSha256": "f8e302bffbae2b9ad9d376c96226207999836dca431b89adef374d6433187b52",
+      "stagedSha256": "6da29f4cb4b0a3991457d617ec567873d65cd4f66ff2c7cdae7a11a501ee64c8"
+    },
+    "nm-water-treatment": {
+      "state": "NM",
+      "count": 250,
+      "originalSha256": "ab5aa40d26a4d6dc66b3ac2704fff5d21ff825a2e7732b4a3b83169e38f192e3",
+      "stagedSha256": "961b735a07d098f0fae0b0809fd4ac69fc3f0d11c008abbbd13809eec10b555b"
+    },
+    "ny-water-distribution": {
+      "state": "NY",
+      "count": 250,
+      "originalSha256": "cbee3fad653b4893fae4b8b8a10df9af6edf98db7e914a06a4adc08dacfaddce",
+      "stagedSha256": "d025eb5d7c3693ae55abc46d5d03a3398c8806adedac1d99e1fd1a3b8cc64958"
+    },
+    "ny-water-treatment": {
+      "state": "NY",
+      "count": 250,
+      "originalSha256": "3c9b382831e54bb53cca380a2694875b5ac1b2807c742d5abc44b08aad78fe6e",
+      "stagedSha256": "1da8e16b31166a057644da746cd0dfbbb1f1fcd9f546690b56d91e0464503c1f"
+    },
+    "oh-wastewater-collection": {
+      "state": "OH",
+      "count": 250,
+      "originalSha256": "e5b60e6222f12683e331a130a88dd120f2a5a45d4ecd9804d37963f17d33a12a",
+      "stagedSha256": "aeab6759884e3a51beb1e0f152939ea2312a0aaf4398ff29430c26af8da58cf1"
+    },
+    "oh-wastewater-treatment": {
+      "state": "OH",
+      "count": 250,
+      "originalSha256": "541de204b3e12a00e8082e4f86fd41a8340827b557e56445f90b400644414621",
+      "stagedSha256": "2c034f688c450280097d5945f6bcbbe2eb50c3c6ef0c184b010666b9311bf59a"
+    },
+    "oh-water-distribution": {
+      "state": "OH",
+      "count": 250,
+      "originalSha256": "afa3b1aceb656276205fbac4e1b951d476950fa1de6109bac49f0918924001b2",
+      "stagedSha256": "389e6e40d73d5880ac24113873e3d91d66645fc213fcd35d64774ccb638166ae"
+    },
+    "oh-water-treatment": {
+      "state": "OH",
+      "count": 250,
+      "originalSha256": "098859c67a4d6182cd44a03da9d2642315eba98ee6d0925bd05ade0f3b58efbd",
+      "stagedSha256": "39c1c149a99031e4255e5e03f95234145e13ec43201fbe3e83c0c5c0eb5f2884"
+    },
+    "ok-wastewater-collection": {
+      "state": "OK",
+      "count": 250,
+      "originalSha256": "8c9346bc3615af18d242f6de749c1605a103f69370edc284e6ad32030ec5b024",
+      "stagedSha256": "eceb0e00463e1d19293c7c916d9935de84c647f5de77900906e06ee1d79d54f6"
+    },
+    "ok-wastewater-treatment": {
+      "state": "OK",
+      "count": 250,
+      "originalSha256": "7be6c5d0ab4a05c951c94b5febcab121eb7f3d0c8afa7c2c10e97951f73d336f",
+      "stagedSha256": "733622c65d64b05ba32a253d89146fdb06a30b8b148aaf388373f8f27898b58a"
+    },
+    "ok-water-distribution": {
+      "state": "OK",
+      "count": 250,
+      "originalSha256": "a51781d1b3714a9385e52e0a59267dbe93309b2383da0808c4951ffd7cc84c1b",
+      "stagedSha256": "2841d297371a51f333f6ed196fc18106bed5d9a81743631164c69329eba6e1d4"
+    },
+    "ok-water-treatment": {
+      "state": "OK",
+      "count": 250,
+      "originalSha256": "3a3c49da5f44b7af61614c29f4621b54137a7aebd87253a29349912c2ab097cf",
+      "stagedSha256": "64aed93f5a9968906ac751881413de732765e193cd831829769f1ad0b12b2d19"
+    },
+    "pa-wastewater-collection-e4": {
+      "state": "PA",
+      "count": 250,
+      "originalSha256": "b68fef5e291d620b426c73d6e2ed6364fc447b741b4fcfa57fe7f89f37fb09c0",
+      "stagedSha256": "e720173acd5ad9dd605567cc9e693b77e21a6b4755aa9ce76207fa61e32daf03"
+    },
+    "pa-wastewater-treatment-part1-general": {
+      "state": "PA",
+      "count": 122,
+      "originalSha256": "8ccfd978fe1c24f237707326a7fd74922e49bb469053235265796073c676dd84",
+      "stagedSha256": "aa4a47709c7542b44994792ca1c123d5b08638aa6925c5f15ce0ffd8e4fe99f2"
+    },
+    "pa-water-treatment": {
+      "state": "PA",
+      "count": 250,
+      "originalSha256": "95d7f1dc13cefd83548690dd9398f9669de1ecff866fbcfb7b4c47814b82c0ae",
+      "stagedSha256": "4d0db8a556e010efadf629ccdc0825d7316b91b493b1f834a0cfceb259418230"
+    },
+    "ri-wastewater-treatment": {
+      "state": "RI",
+      "count": 250,
+      "originalSha256": "e3b0a14e423023677dd91305b3423949a45db4f2308a2834dba1ec8f5e31c887",
+      "stagedSha256": "7c54f5a0ff6da661d9b5624393b51b27e2da244dce8529219da24c7a659ae262"
+    },
+    "ut-wastewater-collection": {
+      "state": "UT",
+      "count": 250,
+      "originalSha256": "a78c90737b9c3ff1fd6394acd434e81308262946781f06542e58e62834787fb1",
+      "stagedSha256": "c7ed4ce813a779308d1918d2a0251d14217f1fb226547c7e0c229002e0304055"
+    },
+    "ut-wastewater-treatment": {
+      "state": "UT",
+      "count": 250,
+      "originalSha256": "d09211db917eed88d2c41baa75000c62bca7e548a6f73c52929ab57b194c107c",
+      "stagedSha256": "bea21f02e39da97de4ec2f86e486b1c0eca3be8d206b4f9951fb81a168f52d69"
+    },
+    "ut-water-distribution-d1": {
+      "state": "UT",
+      "count": 250,
+      "originalSha256": "3cf93ff253a30e441dde6ad2849bc84ceafdebd712f5450f8d8f5f560e065965",
+      "stagedSha256": "8fcb29454e3128a63e6257d92581575d31cdb9b37f6a89ed2cc2da22c4544186"
+    },
+    "ut-water-treatment": {
+      "state": "UT",
+      "count": 250,
+      "originalSha256": "199bdb11016a13a9d278c0a614e69e5115ad0499298817bad3f1d644d0e31ea7",
+      "stagedSha256": "25db69544ba130012511add2b4224dc28e46068c2511081b078ffd3e5d52ae83"
+    },
+    "vt-wastewater-collection": {
+      "state": "VT",
+      "count": 250,
+      "originalSha256": "dd29cc04bfd574ad89d486a1baf9b7062ca65cb56fc177e98426c7e9c03e87d2",
+      "stagedSha256": "4b4b1bd81dace56503d006ab3c5df266a5e3344a9c9cd5c14715be57d6966a47"
+    },
+    "vt-wastewater-treatment": {
+      "state": "VT",
+      "count": 250,
+      "originalSha256": "084d33b78858f9d56e5c21d68d262353e59062608659127fc8d5e1e30fba6d71",
+      "stagedSha256": "11bb2a317f604e7046fc8af05f860391a7b94529bd22d79e186b627df1126cc1"
+    },
+    "vt-water-distribution": {
+      "state": "VT",
+      "count": 250,
+      "originalSha256": "84a88a5144a2ac201646146edf42d6f999c04ed29c2b098e3064ead746703b57",
+      "stagedSha256": "735928c1628f18cca23177e0380a4b7c5b56e1f836a24dbe24b3df879387c2f7"
+    },
+    "vt-water-treatment": {
+      "state": "VT",
+      "count": 250,
+      "originalSha256": "b0dc992604fcd02d03acba6f850b64a29b072c1b43ec6753ab3d48e77355cab7",
+      "stagedSha256": "ea2fd21f939d1a0499644214196fa40aa06f0fbfded6c7649a8f62fa5e45e752"
+    },
+    "wi-wastewater-general": {
+      "state": "WI",
+      "count": 250,
+      "originalSha256": "4c5f52d41b6cf49bab472fa3cf52aaae1ad1729653fbed2244efeb7402ec4cfa",
+      "stagedSha256": "609b45fbd84664743dda71825806e15ff4160254a5d6bb587b374d805ad34295"
+    },
+    "wi-wastewater-ss-basic": {
+      "state": "WI",
+      "count": 250,
+      "originalSha256": "d91ce2f920f2635a922ace6b47362583c9005cb59d676bd6608cc1354b19f5c5",
+      "stagedSha256": "800e0dffc7ade29651900c5cbe80e75355e10aef673ef375b6befbfcb14c54df"
+    },
+    "wi-water-distribution": {
+      "state": "WI",
+      "count": 250,
+      "originalSha256": "dcffe518954bd987c478c06560e358e4fea36faa06ef7046838292a8bd4b982e",
+      "stagedSha256": "1f0357937957bbfcbfa30e6db1350aa36eb835c749ef92f0fd7615f7d88e7b8b"
+    },
+    "wi-water-treatment": {
+      "state": "WI",
+      "count": 250,
+      "originalSha256": "8ecd3cf2b1cbba0bddbfc38a595433ca49c94de5e4573b57a0c15beceed0d405",
+      "stagedSha256": "50faba639e7be6c6477ced97504621622eaeedde367aa59bf9b2c4811c31919c"
+    },
+    "wv-wastewater-treatment": {
+      "state": "WV",
+      "count": 250,
+      "originalSha256": "3c168349de9bee2f294bcf57094de40c4feddfceaeb0bfe5d7aad7cb2e7bed38",
+      "stagedSha256": "8cbf70e1dc44f47e375e7d2118aac15b2e573fb1d5d0029c8e25cba718f03591"
+    },
+    "wv-water-distribution": {
+      "state": "WV",
+      "count": 250,
+      "originalSha256": "11e169be8895702a06a28bc3371d1a6cb86de2c3edb4645849c5af75d8bd87e9",
+      "stagedSha256": "9e807f05f5ff891f656eac1f6bf768e21ca6a502e5ffb3bac3334044599400cd"
+    },
+    "wv-water-treatment": {
+      "state": "WV",
+      "count": 250,
+      "originalSha256": "e32566ee65754a0b0b2da022315c7f889ff2496201761e1d02117bcc851ace5b",
+      "stagedSha256": "e8c3b0dda030eca3878e1bdd9ad29b8631318341398897aa4e78fdb68b25fc6b"
+    }
+  },
+  "packages": {
+    "AR": "68cfcb50a30a84a9393751935e46a41817074089694eb37d3bf71966fd993f86",
+    "CO": "b23642cee43c9383c7bd93a9504300a4a6d0be046f725e6f829a3070ef3e7cfe",
+    "DE": "cd438e438be572b2291807e626b2fca00d35ca36beaef09149652802d36191d5",
+    "IA": "47d6b6e8d46ec8ba44250e14913a3e0c80be4d2ca70adf5ff7d5e992ec3427f0",
+    "IL": "7e577ebf9ef9c2e8cf082d4964454b78cbe903a358129284193eb05b69d8996a",
+    "IN": "fabf6658823beb22d3bf2fdb8f8f7fc583eede90ff7321c0f93edf400d674777",
+    "KS": "d43686a209a8dda82f13d65a404efa036106448f833a3bd7b38e7db682aed26c",
+    "KY": "40784d23a3b2f92fae09857ec094eaf4f28bc57177f4cf4fb22c7ff3f4d8441d",
+    "LA": "9f580de9ee2eb77bea5747131286eef941546f02e52525805aa2d8ac30e5ec24",
+    "MI": "570413afd02b0f5bf332c8616ffa2c8f8e56a8e6830cc54f57afffd58fac6b99",
+    "MN": "dca7110e96c4af44ab42807bfe5c9200ebccbd533046cdf084e6f218149cfc6e",
+    "MO": "8adf717cd7f86d561f97cf728b7588ca3d2ed19ed5398a5329d76b8ca58f961e",
+    "MS": "b42b4d21b673843e5c286747c0d9a95fa981ba6dc75b09e53fa8c3f8ce3f992f",
+    "NC": "8931603b2e319c0047d9217efcab853bda35c599ded59c7709e8b1e9a2d03dec",
+    "ND": "7432a341f2701ca5d62663e28d5b0d1c1797b7743e14c09fdb9efd7db436f639",
+    "NE": "a50516ff949f90935e7e0d78e5a91688469caa9835b4a79354ea9f17596c718a",
+    "NH": "d89717523f5d667fe47d2ffe82a9cfaed1101f84ddb5c12ed52aead5837d8f81",
+    "NM": "04c7fc13ba801f711e53c7ce440800d6877517211030e0625bd3e48311699a66",
+    "NY": "01f8de7afb09bad07c390a48c6442b6ad892884e8d00fb2d1e10d80b0a097ab9",
+    "OH": "46b2eb864eb39963fdf60b301f18a8a048aaf9555a7ceee3bf868c1776aee50b",
+    "OK": "a96b3d1ad757c6677fa719f79dc487536da39c38fdd5f20fd60066c7f17e3799",
+    "PA": "ab80dc38f043df56a95743289cb04e6869bfa59262fb2c0ca913bb3b8a1eefdc",
+    "RI": "0cc56b5a31c0428e3cfb0e796c55af68eb814d32f080efef581a488487538b04",
+    "US": "6e4029e739f54fc5f62e9ae1fbade6dc8d38bb069124629177cbf70daee10c2a",
+    "UT": "34b28b5f2026974405b9cead09f7bc8e7d58eba62e5be777a1a2be469c26b76a",
+    "VT": "dca4ac961b42652c5ed4955c20d5f7969d4807f2e073e9654f19bfeaeed54a3f",
+    "WI": "8ffedae5354dc8df6ba8925dbe4eab7b3d07bea9e924e2ef0ce0c8ffb421087b",
+    "WV": "438acf3807215473fe12ea205ab964f4556bb9d3c2808015e24e5e61d72799a1"
+  }
+}

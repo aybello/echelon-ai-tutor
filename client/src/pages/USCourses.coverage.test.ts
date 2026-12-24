@@ -1,3 +1,5 @@
+import { nyGradePaths } from "@shared/nyGradePractice";
+import { municipalSelection } from "@shared/municipalMock";
 import { wastewaterPaths, wastewaterProductKey, wastewaterPassHref } from "@shared/wastewaterPaths";
 import * as React from "react";
 import { createElement } from "react";
@@ -393,5 +395,72 @@ describe("US course discovery", () => {
     expect(card(nevada, "wpi-class2-wastewater")).toContain(">Grade II</span>");
     expect(nevada).toContain("/courses/wpi-class2-wastewater?country=US&amp;state=NV");
     expect(nevada).not.toContain("/courses/wpi-class1-wastewater?");
+  });
+});
+
+describe("State course selection and exam limits", () => {
+  it.each(nyGradePaths)("preserves $stream grade $grade only on its own course and study guide", selection => {
+    const { stream, grade } = selection;
+    const query = `stream=${stream}&grade=${grade.toLowerCase()}`;
+    const html = renderDetails("new-york", query);
+    const study = `/us/courses?state=NY&amp;stream=${stream}&amp;grade=${grade}`;
+    expect(html).toContain(study + "#free-study");
+    if (stream.startsWith("water-")) {
+      expect(html).toContain(study + "#course-prices");
+      const key = "ny-" + stream;
+      const detail = `/courses/${key}?country=US&amp;state=NY&amp;stream=${stream}&amp;grade=${grade}`;
+      expect(card(html, key)).toContain(detail);
+      const other = stream === "water-treatment" ? "ny-water-distribution" : "ny-water-treatment";
+      expect(card(html, other)).not.toContain("grade=");
+      expect(card(renderCourses("state=NY&" + query), key)).toContain(detail);
+      const selected = card(renderCourses("state=NY&" + query + "&usProduct=" + key), key);
+      expect(selected).toContain(`/us/practice/${key}?country=US&amp;state=NY&amp;grade=${grade}`);
+      expect(selected).toContain(study + "#free-study");
+      // Water grades guide practice. The timed mock covers the stream.
+      expect(selected).toContain(`/us/mock/${key}?country=US&amp;state=NY"`);
+    } else {
+      const key = stream === "wastewater-treatment" ? "us-ww-treatment" : "us-ww-collection";
+      expect(html).not.toContain("usProduct=" + key);
+      expect(html).not.toContain(study + "#course-prices");
+      signedPasses = true;
+      const withOffer = renderDetails("new-york", query);
+      expect(withOffer).toContain(study + "#course-prices");
+      expect(withOffer).toContain(`/us/courses?state=NY&amp;stream=${stream}&amp;usProduct=${key}&amp;grade=${grade}#course-prices`);
+    }
+  });
+
+  it.each(["grade=1A", "grade=C&grade=D", "grade=D&province=ON", "grade=D&state=NJ",
+    "grade=D&country=CA", "grade=D&usProduct=ny-water-treatment", "grade=D&usProduct=ny-water-distribution&usProduct=ny-water-distribution"])
+    ("does not carry an ambiguous New York grade into another link for %s", suffix => {
+      const html = renderDetails("new-york", "stream=water-distribution&" + suffix);
+      expect(html).not.toMatch(/href="[^"]*grade=/);
+    });
+
+  it("keeps New Mexico WS3 as one practice choice in the existing treatment pass", () => {
+    const key = "nm-water-treatment";
+    for (const html of [renderDetails("new-mexico", ""), renderCourses("state=NM"),
+      renderCourses("state=NM&stream=water-treatment&usProduct=" + key)]) {
+      const item = card(html, key);
+      expect(item).toContain("Level 3");
+      expect(item).toContain("120 questions");
+      const links = [...html.matchAll(/href="([^"]*grade=WS3)"/g)];
+      expect(links).toHaveLength(1);
+      const link = new URL(links[0][1].replaceAll("&amp;", "&"), "https://echelonpass.com");
+      expect(link.pathname).toBe(getCourseByKey(key)?.mockExamPath);
+      expect(municipalSelection(key, link.searchParams)).toBe("WS3");
+    }
+  });
+
+  it("distinguishes the Alabama grades from WPI class numbers without offering unsupported matches", () => {
+    for (const html of [renderDetails("alabama", ""), renderCourses("state=AL")]) {
+      expect(card(html, "us-class1-water")).toContain("Alabama Water Grade II.");
+      expect(card(html, "wpi-class2-water")).toContain("Alabama Water Grade III.");
+      expect(card(html, "wpi-class2-water")).toContain("Grade IV, ask ADEM");
+      expect(card(html, "wpi-class1-wastewater")).toContain("Grades II–IV, ask ADEM");
+      expect(card(html, "us-class1-water-dist")).toContain("Water Grade I");
+      expect(html).not.toMatch(/data-course-key="(?:wpi-class[34]-water|wpi-class[234]-wastewater)"/);
+    }
+    const selected = renderCourses("state=AL&stream=wastewater-treatment&usProduct=wpi-class1-wastewater");
+    expect(card(selected, "wpi-class1-wastewater")).toContain("Grades II–IV, ask ADEM");
   });
 });

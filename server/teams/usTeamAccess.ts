@@ -1,6 +1,10 @@
+import { and, count, eq } from "drizzle-orm";
+import { questions } from "../../drizzle/schema";
+import { getCourseByKey } from "../../shared/courseRegistry";
+import { learnerVisibleQuestionFilter } from "../questionGovernance";
 import type { Organization, OrganizationMember } from "../../drizzle/schema";
 import { US_TEAM_LIBRARY } from "../../shared/usTeamLibrary";
-import { currentUsTeamKeys } from "../commercialAvailability";
+import { currentUsTeamKeys, MINIMUM_LIVE_QUESTION_COUNT } from "../commercialAvailability";
 
 type Contract = Partial<Pick<Organization, "province" | "billingType" | "tier" | "status" | "termStart" | "termEnd" | "stripeCustomerId" | "stripeSubscriptionId" | "seatsTotal">>;
 type Seat = Pick<OrganizationMember, "role" | "status" | "revokedAt" | "email" | "courseKey" | "courseKeys">;
@@ -27,5 +31,21 @@ export async function usSeatKeys(db: InventoryDb, org: Contract, seat: Seat, ver
   if (!Array.isArray(parsed) || !parsed.length || parsed.length > 10 ||
       parsed[0] !== seat.courseKey || !parsed.every(key => typeof key === "string")) return [];
   const allowed = await currentUsTeamKeys(org.tier!, db);
-  return allowed.filter(key => parsed.includes(key));
+  const assigned = allowed.filter(key => parsed.includes(key));
+
+  // The combined Florida course is retired from sale when Classes A–D
+  // launch. Honour only an existing explicit assignment for its paid term.
+  // Do not add the retired key to options, or convert it to class passes.
+  const legacy = "fl-wastewater-treatment";
+  if ((org.tier !== "stream-wastewater" && org.tier !== "all-access") ||
+      !parsed.includes(legacy) || US_TEAM_LIBRARY[org.tier].includes(legacy)) return assigned;
+  const course = getCourseByKey(legacy);
+  if (!course?.isActive || course.questionBankKey !== legacy) return assigned;
+  const rows = await db.select({ bankKey: questions.bankKey, questionCount: count() })
+    .from(questions)
+    .where(and(eq(questions.bankKey, legacy), learnerVisibleQuestionFilter()))
+    .groupBy(questions.bankKey);
+  const visible = Number(rows.find((row: { bankKey: string }) => row.bankKey === legacy)?.questionCount);
+  if (Number.isSafeInteger(visible) && visible >= MINIMUM_LIVE_QUESTION_COUNT) assigned.push(legacy);
+  return assigned;
 }
