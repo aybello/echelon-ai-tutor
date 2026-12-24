@@ -14,24 +14,24 @@
   "count": 350,
   "calculations": 114,
   "fullBankCount": 500,
-  "sha256": "556a83f2734996c45cb600feb75ecbba188dc8d9e1d7ab09ba8952630923f84b",
+  "sha256": "dc33a48e87a2bc9ab7610f9ce1565be7ae730e28e79b9189d5c28acdb17808cf",
   "modules": {
-    "Drinking water regulations": 46,
-    "Install equipment": 27,
+    "Drinking water regulations": 53,
+    "Install equipment": 23,
+    "Perform safety and security procedures": 13,
+    "System design": 27,
+    "Water quality": 25,
+    "Maintain equipment": 25,
+    "Disinfection": 55,
+    "Operate equipment": 40,
     "System inspection": 20,
-    "Administrative duties": 17,
-    "Perform safety and security procedures": 17,
-    "System design": 28,
-    "Water quality": 24,
-    "Maintain equipment": 27,
-    "Disinfection": 46,
-    "Operate equipment": 30,
-    "Math": 68
+    "Administrative duties": 14,
+    "Math": 55
   },
   "difficulty": {
-    "medium": 216,
-    "easy": 73,
-    "hard": 61
+    "hard": 66,
+    "medium": 185,
+    "easy": 99
   },
   "answerPositions": [
     88,
@@ -40,7 +40,7 @@
     88
   ],
   "cues": {
-    "longestRate": 0.2627118644067797,
-    "shortestRate": 0.1864406779661017
+    "longestRate": 0.2711864406779661,
+    "shortestRate": 0.17372881355932204
   }
 }

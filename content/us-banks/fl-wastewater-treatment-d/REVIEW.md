@@ -4,280 +4,85 @@
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
-### 1: Disinfection (medium)
+### 1: Disinfection (easy)
 
-What is one advantage of UV disinfection over chlorine?
+At the end of a chlorine contact basin, the measured total chlorine residual is lower than the applied dose. What does the difference represent?
 
-- **A.** It keeps disinfecting after the discharge
-- **B.** It needs no electric power to operate
-- **C.** It works well in cloudy, high-solids effluent
-- **D.** It leaves no toxic residual in the effluent
+- **A.** Chlorine left in the water as combined residual
+- **B.** Chlorine added downstream of the contact basin
+- **C.** Chlorine left in the water as free residual
+- **D.** Chlorine consumed by reactions in the wastewater
 
-**Answer: D. It leaves no toxic residual in the effluent**
+**Answer: D. Chlorine consumed by reactions in the wastewater**
 
-UV adds no chemical, so dechlorination is not needed. It does need clear water and power.
+Chlorine demand is the difference between the applied dose and the residual measured after a specified contact time.
 
-### 2: Disinfection (medium)
-
-What is combined chlorine residual?
-
-- **A.** Chlorine gas dissolved under high pressure
-- **B.** Chlorine mixed with sulfur dioxide
-- **C.** Chlorine joined with ammonia as chloramines
-- **D.** Chlorine from two feed points in one tank
-
-**Answer: C. Chlorine joined with ammonia as chloramines**
-
-When ammonia is present, chlorine forms chloramines. They disinfect, but more slowly than free chlorine.
-
-### 3: Disinfection (medium)
-
-Where should the chlorine residual sample for disinfection control be taken?
-
-- **A.** At the primary clarifier inlet
-- **B.** At the end of the contact tank
-- **C.** At the top of the storage tank
-- **D.** At the chlorine injection point
-
-**Answer: B. At the end of the contact tank**
-
-The sample at the end of the contact period shows the residual left after the demand and contact time.
-
-### 4: Disinfection (hard)
-
-A plant's dechlorination chemical feed fails and effluent residual chlorine rises. Why is this an urgent concern?
-
-- **A.** Residual chlorine can harm the receiving water
-- **B.** It raises the effluent dissolved oxygen
-- **C.** It makes the effluent look cloudy
-- **D.** It lowers the effluent bacteria count too far
-
-**Answer: A. Residual chlorine can harm the receiving water**
-
-A dechlorination failure lets toxic residual chlorine reach the receiving water, risking a permit violation.
-
-### 5: Disinfection (easy)
-
-What does chlorine residual measure?
-
-- **A.** The chlorine used up by ammonia
-- **B.** The chlorine fed over the past day
-- **C.** The bacteria left in the effluent
-- **D.** Disinfectant remaining after demand is met
-
-**Answer: D. Disinfectant remaining after demand is met**
-
-Residual is the chlorine still available after demand, indicating disinfecting capacity remains.
-
-### 6: Disinfection (medium)
-
-Disinfection is poor even with a good residual, and high effluent TSS is noted. How do solids affect disinfection?
-
-- **A.** Particles speed up the flow through the contact tank
-- **B.** Particles can shield organisms from the disinfectant
-- **C.** Particles raise the residual reading above its true value
-- **D.** Particles add oxygen that uses up the chlorine
-
-**Answer: B. Particles can shield organisms from the disinfectant**
-
-Suspended solids can shelter pathogens from contact with the disinfectant, so solids control aids disinfection.
-
-### 7: Disinfection (easy)
-
-What is ultraviolet disinfection?
-
-- **A.** Removing pathogens by settling them
-- **B.** Adding a sulfur chemical to the effluent
-- **C.** Using UV light to inactivate organisms
-- **D.** Filtering organisms out with fine screens
-
-**Answer: C. Using UV light to inactivate organisms**
-
-UV disinfection uses ultraviolet light to damage organisms' genetic material so they cannot reproduce.
-
-### 8: Disinfection (medium)
-
-A UV system's lamp sleeves are fouled with a film. How does this affect disinfection?
-
-- **A.** Less UV reaches the water, reducing dose
-- **B.** The chlorine residual rises in the effluent
-- **C.** The contact time in the channel becomes longer
-- **D.** More UV reaches the water, raising the dose
-
-**Answer: A. Less UV reaches the water, reducing dose**
-
-Fouling blocks UV transmission, lowering the delivered dose, so sleeves must be cleaned regularly.
-
-### 9: Disinfection (easy)
-
-Why is effluent UV transmittance important for UV disinfection?
-
-- **A.** It measures the ammonia left in the water
-- **B.** It affects how much UV penetrates the water
-- **C.** It sets the chlorine demand of the water
-- **D.** It shows the age of the activated sludge
-
-**Answer: B. It affects how much UV penetrates the water**
-
-Low UV transmittance from cloudy or colored water reduces penetration and the effective dose delivered.
-
-### 10: Disinfection (medium)
-
-Why is a continuous chlorine residual analyzer on the contact-tank effluent useful?
-
-- **A.** It tracks disinfection in near real time
-- **B.** It records the gas made by the digester
-- **C.** It measures the BOD of the influent each hour
-- **D.** It counts the bacteria left in the effluent
-
-**Answer: A. It tracks disinfection in near real time**
-
-A continuous residual analyzer gives near-real-time feedback so operators can keep disinfection on target.
-
-### 11: Disinfection (medium)
-
-An operator sees the chlorine residual swinging widely over a shift at steady flow. What should be checked first?
-
-- **A.** The gas production rate of the digester
-- **B.** The level in the grit hopper
-- **C.** The chlorine feed control and mixing
-- **D.** The sampling times for the influent
-
-**Answer: C. The chlorine feed control and mixing**
-
-Erratic residual at steady flow often traces to feed-control or mixing problems that should be checked first.
-
-### 12: Disinfection (easy)
+### 2: Disinfection (easy)
 
 A plant replaces chlorination with UV disinfection. An operator proposes using a downstream disinfectant residual to verify UV performance. What should the operator expect?
 
 - **A.** UV leaves a measurable free chlorine residual
-- **B.** UV leaves a persistent dissolved ozone residual
-- **C.** UV leaves a measurable combined chlorine residual
-- **D.** UV leaves no persistent disinfectant residual
+- **B.** UV leaves a measurable combined chlorine residual
+- **C.** UV leaves no persistent disinfectant residual
+- **D.** UV leaves a persistent dissolved ozone residual
 
-**Answer: D. UV leaves no persistent disinfectant residual**
+**Answer: C. UV leaves no persistent disinfectant residual**
 
 UV inactivates microorganisms as they pass through the reactor and does not leave a chemical disinfectant residual downstream.
 
-### 13: Disinfection (medium)
+### 3: Disinfection (easy)
 
-After nitrification deteriorates, ammonia entering the chlorine contact basin rises. Total chlorine residual remains measurable, but free chlorine residual falls. What best explains these readings?
+A chlorine contact basin stays at the same operating depth as flow rises during a storm. What happens to the nominal detention time?
 
-- **A.** More chlorine reacts with nitrate to form chloramines
-- **B.** More chlorine remains as free hypochlorite ion
-- **C.** More chlorine reacts with ammonia to form chloramines
-- **D.** More chlorine remains as free hypochlorous acid
+- **A.** It stays fixed at the same depth
+- **B.** It decreases as throughput rises
+- **C.** It changes with the chlorine dose
+- **D.** It increases as throughput rises
 
-**Answer: C. More chlorine reacts with ammonia to form chloramines**
+**Answer: B. It decreases as throughput rises**
 
-Chlorine reacts with ammonia to form chloramines. Chloramines contribute to the total residual but are counted as combined chlorine, not free chlorine.
+Nominal detention time is basin volume divided by flow. At the same depth, the volume stays fixed, so higher flow reduces detention time.
 
-### 14: Disinfection (easy)
+### 4: Disinfection (medium)
 
-What is chlorine demand?
+The pH in a chlorine contact basin rises while free chlorine residual, temperature, and contact time stay about the same. Why might bacterial inactivation decline?
 
-- **A.** Chlorine left after the contact time
-- **B.** Chlorine fed at the peak flow
-- **C.** Chlorine lost through a feed leak
-- **D.** Chlorine consumed before a residual remains
+- **A.** Less free chlorine is present as hypochlorous acid
+- **B.** More free chlorine is present as hypochlorous acid
+- **C.** Less combined chlorine is present at the same pH
+- **D.** More of the total chlorine is present as free chlorine
 
-**Answer: D. Chlorine consumed before a residual remains**
+**Answer: A. Less free chlorine is present as hypochlorous acid**
 
-Chlorine demand is the amount consumed by reactions before a measurable residual appears.
+As pH rises, the free chlorine balance shifts from hypochlorous acid toward hypochlorite ion. Hypochlorous acid is the more effective disinfecting form.
 
-### 15: Disinfection (medium)
+### 5: Disinfection (medium)
 
-An operator doses chlorine but measures no residual after the contact tank. What does this suggest?
+The online chlorine analyzer reads low, but a verified bench method repeatedly reads higher on fresh portions of the same sample delivered to the analyzer. What should the operator check first?
 
-- **A.** The sample was taken too soon after dosing
-- **B.** Demand is high and the dose must increase
-- **C.** The water is fully disinfected already
-- **D.** The contact time is longer than needed
+- **A.** The chlorine feed pump's capacity and discharge pressure
+- **B.** The contact basin's baffle spacing and outlet level
+- **C.** The dechlorination dose and downstream mixing pattern
+- **D.** The online analyzer's calibration and reagent condition
 
-**Answer: B. Demand is high and the dose must increase**
+**Answer: D. The online analyzer's calibration and reagent condition**
 
-No residual means demand consumed all the chlorine, so the dose or contact must be adjusted.
+Testing the same water by both methods controls for differences in sampling location and process conditions. A repeatable disagreement points first to the online analyzer or its reagents.
 
-### 16: Disinfection (medium)
+### 6: Disinfection (medium)
 
-A chlorine contact tank shows signs of short-circuiting. How does this affect disinfection?
+An operator collects chlorinated effluent for a bacterial indicator test in a sterile bottle containing sodium thiosulfate. Why is the thiosulfate in the bottle?
 
-- **A.** Some flow gets less than the design contact time
-- **B.** All of the flow gets extra contact time
-- **C.** The solids settle out faster than designed
-- **D.** The chlorine demand of the flow falls to zero
+- **A.** To maintain dissolved oxygen during transport to the laboratory
+- **B.** To stop residual chlorine from killing bacteria after collection
+- **C.** To keep suspended solids from settling before laboratory analysis
+- **D.** To preserve the chlorine residual until laboratory analysis
 
-**Answer: A. Some flow gets less than the design contact time**
+**Answer: B. To stop residual chlorine from killing bacteria after collection**
 
-Short-circuiting lets part of the flow exit early with too little contact, weakening disinfection.
+Sodium thiosulfate neutralizes residual chlorine in the sample. If disinfection continues after collection, the laboratory may report a bacterial count lower than the count at the sampling point.
 
-### 17: Disinfection (medium)
-
-Why is dechlorination used before discharge at some plants?
-
-- **A.** To raise the pH of the effluent before discharge
-- **B.** To lower the effluent solids
-- **C.** To recover chlorine for reuse
-- **D.** To protect aquatic life from residual chlorine
-
-**Answer: D. To protect aquatic life from residual chlorine**
-
-Residual chlorine is toxic to aquatic life, so it is neutralized before discharge to meet permit limits.
-
-### 18: Disinfection (easy)
-
-Which chemical is commonly used to remove chlorine residual before discharge?
-
-- **A.** Ferric chloride or alum
-- **B.** Sodium hypochlorite or chlorine gas
-- **C.** Sulfur dioxide or sodium bisulfite
-- **D.** Lime or sodium hydroxide
-
-**Answer: C. Sulfur dioxide or sodium bisulfite**
-
-Dechlorination typically uses sulfur-based chemicals such as sulfur dioxide or sodium bisulfite to neutralize chlorine.
-
-### 19: Disinfection (hard)
-
-A coliform test shows a high count, but the chlorine residual was normal. What should be checked?
-
-- **A.** Contact time, mixing, and effluent solids
-- **B.** Pond depth, weeds, and bank erosion
-- **C.** Grit removal, screening, and flow records
-- **D.** Digester pH, heat, and gas production
-
-**Answer: A. Contact time, mixing, and effluent solids**
-
-A normal residual does not prove disinfection. Short-circuiting, poor mixing, or solids can protect organisms.
-
-### 20: Disinfection (medium)
-
-A chlorine contact tank has a layer of sludge on the bottom. Why should it be cleaned?
-
-- **A.** The sludge raises the chlorine residual reading
-- **B.** The sludge uses chlorine and cuts contact time
-- **C.** The sludge lets the flow move more slowly
-- **D.** The sludge makes the tank hold more water
-
-**Answer: B. The sludge uses chlorine and cuts contact time**
-
-Settled solids add chlorine demand, shelter bacteria, and take up tank volume.
-
-### 21: Disinfection (easy)
-
-A plant monitors chlorine residual at the outlet of its contact basin and again after dechlorination. What is the purpose of the dechlorination stage?
-
-- **A.** Extend chlorine contact before effluent discharge
-- **B.** Reduce residual chlorine before effluent discharge
-- **C.** Raise the free chlorine fraction before discharge
-- **D.** Convert free chlorine into combined chlorine
-
-**Answer: B. Reduce residual chlorine before effluent discharge**
-
-Dechlorination reduces the chlorine remaining after the required contact period, limiting its toxic effects on aquatic life.
-
-### 22: Disinfection (medium)
+### 7: Disinfection (medium)
 
 During winter, wastewater entering the chlorine contact basin gets colder. The free chlorine residual, pH, flow, and basin depth stay about the same. How can colder water affect disinfection?
 
@@ -290,137 +95,306 @@ During winter, wastewater entering the chlorine contact basin gets colder. The f
 
 Chlorine generally inactivates microorganisms more slowly at lower temperatures. The same residual and nominal detention time may therefore produce less inactivation.
 
-### 23: Disinfection (medium)
+### 8: Disinfection (medium)
+
+An operator finds that a chlorine feeder is delivering a steady mass per hour while plant flow rises. What should happen if the feeder switches to flow pacing with the target dose held constant?
+
+- **A.** Chlorine feed per hour should rise with flow
+- **B.** Chlorine feed per hour should stay at its prior rate
+- **C.** Chlorine feed per hour should track basin depth
+- **D.** Chlorine feed per hour should fall with flow
+
+**Answer: A. Chlorine feed per hour should rise with flow**
+
+Maintaining the same applied dose per gallon requires feeding more chlorine per hour as more gallons pass through. Flow pacing adjusts the feed rate in proportion to flow.
+
+### 9: Disinfection (medium)
 
 An operator compares combined chlorine with free chlorine for disinfection strength. Which statement fits?
 
-- **A.** Free chlorine is the stronger disinfectant
-- **B.** Both forms disinfect at the identical rate
-- **C.** Neither form provides any disinfection
-- **D.** Combined chlorine is the stronger disinfectant
+- **A.** Neither form provides any disinfection
+- **B.** Free chlorine is the stronger disinfectant
+- **C.** Combined chlorine is the stronger disinfectant
+- **D.** Both forms disinfect at the identical rate
 
-**Answer: A. Free chlorine is the stronger disinfectant**
+**Answer: B. Free chlorine is the stronger disinfectant**
 
 Free chlorine disinfects faster and more strongly than combined chlorine formed with ammonia.
 
-### 24: Disinfection (easy)
+### 10: Disinfection (hard)
+
+An operator must respond to a small chlorine gas leak detected at a cylinder connection. Which first action fits the situation?
+
+- **A.** Isolate it using the repair kit and breathing air
+- **B.** Open nearby doors to vent the gas outside
+- **C.** Spray water directly onto the leaking cylinder valve
+- **D.** Wait until the next shift crew arrives
+
+**Answer: A. Isolate it using the repair kit and breathing air**
+
+Chlorine leaks are isolated with the appropriate repair kit while wearing self-contained breathing air; water worsens gas leaks.
+
+### 11: Disinfection (easy)
 
 What is the main purpose of effluent disinfection?
 
-- **A.** To thicken the waste sludge
-- **B.** To lower the effluent BOD
-- **C.** To remove the last of the grit and scum
-- **D.** To inactivate disease-causing organisms
+- **A.** To remove the last of the grit and scum
+- **B.** To thicken the waste sludge
+- **C.** To inactivate disease-causing organisms
+- **D.** To lower the effluent BOD
 
-**Answer: D. To inactivate disease-causing organisms**
+**Answer: C. To inactivate disease-causing organisms**
 
 Disinfection inactivates pathogens so the discharged effluent is safer for the receiving water.
 
-### 25: Disinfection (easy)
+### 12: Disinfection (easy)
+
+What is chlorine demand?
+
+- **A.** Chlorine left after the contact time
+- **B.** Chlorine lost through a feed leak
+- **C.** Chlorine fed at the peak flow
+- **D.** Chlorine consumed before a residual remains
+
+**Answer: D. Chlorine consumed before a residual remains**
+
+Chlorine demand is the amount consumed by reactions before a measurable residual appears.
+
+### 13: Disinfection (medium)
+
+An operator doses chlorine but measures no residual after the contact tank. What does this suggest?
+
+- **A.** The contact time is longer than needed
+- **B.** The sample was taken too soon after dosing
+- **C.** Demand is high and the dose must increase
+- **D.** The water is fully disinfected already
+
+**Answer: C. Demand is high and the dose must increase**
+
+No residual means demand consumed all the chlorine, so the dose or contact must be adjusted.
+
+### 14: Disinfection (easy)
 
 Why is chlorine contact time important?
 
-- **A.** Chlorine needs time to settle the solids
-- **B.** Chlorine needs time to raise the pH
-- **C.** Pathogens need time to be inactivated
-- **D.** Chlorine needs time to cool the effluent
+- **A.** Chlorine needs time to raise the pH
+- **B.** Chlorine needs time to settle the solids
+- **C.** Chlorine needs time to cool the effluent
+- **D.** Pathogens need time to be inactivated
 
-**Answer: C. Pathogens need time to be inactivated**
+**Answer: D. Pathogens need time to be inactivated**
 
 Adequate contact time lets the disinfectant act on organisms, improving pathogen inactivation.
 
-### 26: Disinfection (easy)
+### 15: Disinfection (medium)
+
+A chlorine contact tank shows signs of short-circuiting. How does this affect disinfection?
+
+- **A.** The solids settle out faster than designed
+- **B.** Some flow gets less than the design contact time
+- **C.** All of the flow gets extra contact time
+- **D.** The chlorine demand of the flow falls to zero
+
+**Answer: B. Some flow gets less than the design contact time**
+
+Short-circuiting lets part of the flow exit early with too little contact, weakening disinfection.
+
+### 16: Disinfection (easy)
+
+What does chlorine residual measure?
+
+- **A.** Disinfectant remaining after demand is met
+- **B.** The chlorine fed over the past day
+- **C.** The bacteria left in the effluent
+- **D.** The chlorine used up by ammonia
+
+**Answer: A. Disinfectant remaining after demand is met**
+
+Residual is the chlorine still available after demand, indicating disinfecting capacity remains.
+
+### 17: Disinfection (easy)
+
+Which chemical is commonly used to remove chlorine residual before discharge?
+
+- **A.** Sodium hypochlorite or chlorine gas
+- **B.** Lime or sodium hydroxide
+- **C.** Ferric chloride or alum
+- **D.** Sulfur dioxide or sodium bisulfite
+
+**Answer: D. Sulfur dioxide or sodium bisulfite**
+
+Dechlorination typically uses sulfur-based chemicals such as sulfur dioxide or sodium bisulfite to neutralize chlorine.
+
+### 18: Disinfection (medium)
+
+Disinfection is poor even with a good residual, and high effluent TSS is noted. How do solids affect disinfection?
+
+- **A.** Particles add oxygen that uses up the chlorine
+- **B.** Particles raise the residual reading above its true value
+- **C.** Particles can shield organisms from the disinfectant
+- **D.** Particles speed up the flow through the contact tank
+
+**Answer: C. Particles can shield organisms from the disinfectant**
+
+Suspended solids can shelter pathogens from contact with the disinfectant, so solids control aids disinfection.
+
+### 19: Disinfection (easy)
 
 What is a key safety hazard of gaseous chlorine?
 
-- **A.** It has no odor
-- **B.** It is toxic to breathe
+- **A.** It is toxic to breathe
+- **B.** It has no odor
 - **C.** It is lighter than air
 - **D.** It is flammable in air
 
-**Answer: B. It is toxic to breathe**
+**Answer: A. It is toxic to breathe**
 
 Chlorine gas is toxic and corrosive, requiring careful storage, handling, and leak-response planning.
 
-### 27: Disinfection (medium)
+### 20: Disinfection (medium)
 
 An operator wants better disinfection without changing chemicals. Which operational change helps most?
 
 - **A.** Shorten the flow path in the tank
-- **B.** Raise the flow through the tank
-- **C.** Lower the water level in the tank
-- **D.** Improve mixing and contact time
+- **B.** Improve mixing and contact time
+- **C.** Raise the flow through the tank
+- **D.** Lower the water level in the tank
 
-**Answer: D. Improve mixing and contact time**
+**Answer: B. Improve mixing and contact time**
 
 Good mixing and adequate contact time improve disinfectant exposure and pathogen inactivation.
 
-### 28: Disinfection (medium)
+### 21: Disinfection (easy)
 
-An operator notices disinfection worsens whenever effluent turbidity spikes. What is the best long-term response?
+What is ultraviolet disinfection?
 
-- **A.** Improve upstream solids removal
-- **B.** Reduce the output of the UV lamps
-- **C.** Lower the water level in the contact tank
-- **D.** Raise the flow through the filters
+- **A.** Adding a sulfur chemical to the effluent
+- **B.** Using UV light to inactivate organisms
+- **C.** Removing pathogens by settling them
+- **D.** Filtering organisms out with fine screens
 
-**Answer: A. Improve upstream solids removal**
+**Answer: B. Using UV light to inactivate organisms**
 
-Better upstream solids and turbidity control improves both chlorine and UV disinfection reliability.
+UV disinfection uses ultraviolet light to damage organisms' genetic material so they cannot reproduce.
 
-### 29: Disinfection (medium)
+### 22: Disinfection (medium)
+
+A UV system's lamp sleeves are fouled with a film. How does this affect disinfection?
+
+- **A.** The contact time in the channel becomes longer
+- **B.** More UV reaches the water, raising the dose
+- **C.** Less UV reaches the water, reducing dose
+- **D.** The chlorine residual rises in the effluent
+
+**Answer: C. Less UV reaches the water, reducing dose**
+
+Fouling blocks UV transmission, lowering the delivered dose, so sleeves must be cleaned regularly.
+
+### 23: Disinfection (easy)
+
+Why is effluent UV transmittance important for UV disinfection?
+
+- **A.** It affects how much UV penetrates the water
+- **B.** It shows the age of the activated sludge
+- **C.** It measures the ammonia left in the water
+- **D.** It sets the chlorine demand of the water
+
+**Answer: A. It affects how much UV penetrates the water**
+
+Low UV transmittance from cloudy or colored water reduces penetration and the effective dose delivered.
+
+### 24: Disinfection (easy)
+
+What is the benefit of a serpentine, baffled chlorine contact tank?
+
+- **A.** It blends the influent with the effluent
+- **B.** It strips ammonia out of the effluent
+- **C.** It lets solids settle for later removal
+- **D.** It promotes plug flow and full contact time
+
+**Answer: D. It promotes plug flow and full contact time**
+
+Baffling creates plug-flow conditions that reduce short-circuiting and help ensure the design contact time.
+
+### 25: Disinfection (medium)
 
 Chlorine use rises sharply though the flow is steady. What is a plausible cause?
 
-- **A.** Higher demand from more organics or ammonia
+- **A.** A lower ammonia level in the effluent
 - **B.** A longer contact time in the tank
-- **C.** A lower ammonia level in the effluent
+- **C.** Higher demand from more organics or ammonia
 - **D.** A lower solids level in the effluent
 
-**Answer: A. Higher demand from more organics or ammonia**
+**Answer: C. Higher demand from more organics or ammonia**
 
 Increased organics, ammonia, or solids raise chlorine demand, so dose climbs to hold the residual.
 
-### 30: Disinfection (medium)
+### 26: Disinfection (easy)
+
+Which form of chlorine is a pale yellow liquid often used at small plants?
+
+- **A.** Chlorine dioxide
+- **B.** Sodium hypochlorite
+- **C.** Chlorine gas
+- **D.** Calcium hypochlorite
+
+**Answer: B. Sodium hypochlorite**
+
+Sodium hypochlorite is liquid bleach. Calcium hypochlorite is a dry solid.
+
+### 27: Disinfection (medium)
+
+How does sodium hypochlorite change during long storage in a warm room?
+
+- **A.** It gains strength
+- **B.** It becomes acidic
+- **C.** It turns to a solid
+- **D.** It loses strength
+
+**Answer: D. It loses strength**
+
+Hypochlorite breaks down with time, heat, and light, so stock should be used fresh and kept cool.
+
+### 28: Disinfection (medium)
 
 What is used to find a leak at a chlorine gas connection?
 
-- **A.** A lit match held near the fitting
-- **B.** Vapor from an ammonia solution
-- **C.** Soap bubbles made with bleach
+- **A.** Vapor from an ammonia solution
+- **B.** Soap bubbles made with bleach
+- **C.** A lit match held near the fitting
 - **D.** A magnet passed over the fitting
 
-**Answer: B. Vapor from an ammonia solution**
+**Answer: A. Vapor from an ammonia solution**
 
 Ammonia vapor makes a white cloud when it meets chlorine gas.
 
-### 31: Disinfection (easy)
+### 29: Disinfection (easy)
 
 What color is chlorine gas?
 
-- **A.** Pale sky blue
-- **B.** Dark red
-- **C.** Greenish yellow
+- **A.** Greenish yellow
+- **B.** Pale sky blue
+- **C.** Dark red
 - **D.** Milky white
 
-**Answer: C. Greenish yellow**
+**Answer: A. Greenish yellow**
 
 Chlorine gas is greenish yellow, has a sharp odor, and is about 2.5 times heavier than air.
 
-### 32: Disinfection (medium)
+### 30: Disinfection (medium)
 
 What should an operator do before cleaning UV lamps in a channel?
 
-- **A.** Open the channel covers and look at the lamps
-- **B.** Add chlorine to the UV channel
-- **C.** Raise the lamp output to full power
-- **D.** Turn off the power and lock it out
+- **A.** Raise the lamp output to full power
+- **B.** Turn off the power and lock it out
+- **C.** Add chlorine to the UV channel
+- **D.** Open the channel covers and look at the lamps
 
-**Answer: D. Turn off the power and lock it out**
+**Answer: B. Turn off the power and lock it out**
 
 Lamps carry high voltage and UV light harms eyes and skin, so power is isolated first.
 
-### 33: Disinfection (medium)
+### 31: Disinfection (medium)
 
 What do UV lamps lose as they age?
 
@@ -433,254 +407,358 @@ What do UV lamps lose as they age?
 
 UV output drops with hours of use. Lamps are replaced on a schedule before the dose is too low.
 
+### 32: Disinfection (medium)
+
+What is combined chlorine residual?
+
+- **A.** Chlorine from two feed points in one tank
+- **B.** Chlorine mixed with sulfur dioxide
+- **C.** Chlorine gas dissolved under high pressure
+- **D.** Chlorine joined with ammonia as chloramines
+
+**Answer: D. Chlorine joined with ammonia as chloramines**
+
+When ammonia is present, chlorine forms chloramines. They disinfect, but more slowly than free chlorine.
+
+### 33: Disinfection (medium)
+
+A chlorine contact tank has a layer of sludge on the bottom. Why should it be cleaned?
+
+- **A.** The sludge raises the chlorine residual reading
+- **B.** The sludge makes the tank hold more water
+- **C.** The sludge uses chlorine and cuts contact time
+- **D.** The sludge lets the flow move more slowly
+
+**Answer: C. The sludge uses chlorine and cuts contact time**
+
+Settled solids add chlorine demand, shelter bacteria, and take up tank volume.
+
 ### 34: Disinfection (medium)
 
-Why is chlorine mixed quickly with the effluent at the feed point?
+Where should the chlorine residual sample for disinfection control be taken?
 
-- **A.** To spread it through all of the flow
-- **B.** To let the solids settle sooner
-- **C.** To strip it out before discharge
-- **D.** To keep it from reaching ammonia
+- **A.** At the end of the contact tank
+- **B.** At the primary clarifier inlet
+- **C.** At the chlorine injection point
+- **D.** At the top of the storage tank
 
-**Answer: A. To spread it through all of the flow**
+**Answer: A. At the end of the contact tank**
 
-Fast mixing brings chlorine into contact with organisms in the whole flow before the contact tank.
+The sample at the end of the contact period shows the residual left after the demand and contact time.
 
 ### 35: Disinfection (medium)
 
-What should be done with the water spray at a leaking chlorine cylinder?
+Why is chlorine mixed quickly with the effluent at the feed point?
 
-- **A.** Aim the water at the leak
-- **B.** Keep water off the leak
-- **C.** Fill the cylinder with water
-- **D.** Flood the floor with water
+- **A.** To strip it out before discharge
+- **B.** To spread it through all of the flow
+- **C.** To keep it from reaching ammonia
+- **D.** To let the solids settle sooner
 
-**Answer: B. Keep water off the leak**
+**Answer: B. To spread it through all of the flow**
 
-Water makes a chlorine leak worse because it forms acids that corrode the metal.
+Fast mixing brings chlorine into contact with organisms in the whole flow before the contact tank.
 
 ### 36: Disinfection (medium)
 
-An operator must verify disinfection is adequate during a high-flow event. Which factor is most at risk?
+What is one advantage of UV disinfection over chlorine?
 
-- **A.** The gas pressure in the digester
-- **B.** The headloss across the bar screen
-- **C.** The velocity in the grit chamber
-- **D.** The contact time as flow rises in the tank
+- **A.** It works well in cloudy, high-solids effluent
+- **B.** It needs no electric power to operate
+- **C.** It keeps disinfecting after the discharge
+- **D.** It leaves no toxic residual in the effluent
 
-**Answer: D. The contact time as flow rises in the tank**
+**Answer: D. It leaves no toxic residual in the effluent**
 
-Higher flow shortens contact time in a fixed tank, putting disinfection most at risk during high-flow events.
+UV adds no chemical, so dechlorination is not needed. It does need clear water and power.
 
-### 37: Disinfection (easy)
+### 37: Disinfection (hard)
 
-At the end of a chlorine contact basin, the measured total chlorine residual is lower than the applied dose. What does the difference represent?
+A plant's dechlorination chemical feed fails and effluent residual chlorine rises. Why is this an urgent concern?
 
-- **A.** Chlorine left in the water as free residual
-- **B.** Chlorine added downstream of the contact basin
-- **C.** Chlorine consumed by reactions in the wastewater
-- **D.** Chlorine left in the water as combined residual
+- **A.** It raises the effluent dissolved oxygen
+- **B.** It makes the effluent look cloudy
+- **C.** Residual chlorine can harm the receiving water
+- **D.** It lowers the effluent bacteria count too far
 
-**Answer: C. Chlorine consumed by reactions in the wastewater**
+**Answer: C. Residual chlorine can harm the receiving water**
 
-Chlorine demand is the difference between the applied dose and the residual measured after a specified contact time.
+A dechlorination failure lets toxic residual chlorine reach the receiving water, risking a permit violation.
 
 ### 38: Disinfection (medium)
 
-After a secondary clarifier upset, effluent suspended solids rise and UV disinfection performance declines. Lamp output and flow are near normal. How can the solids contribute to the decline?
+What should be done with the water spray at a leaking chlorine cylinder?
 
-- **A.** Particles can shield embedded bacteria from UV
-- **B.** Particles can increase lamp power at a fixed setting
-- **C.** Particles can extend passage through the UV reactor
-- **D.** Particles can increase the UV exposure of embedded bacteria
+- **A.** Keep water off the leak
+- **B.** Aim the water at the leak
+- **C.** Flood the floor with water
+- **D.** Fill the cylinder with water
 
-**Answer: A. Particles can shield embedded bacteria from UV**
+**Answer: A. Keep water off the leak**
 
-Bacteria within or behind suspended particles can receive less UV exposure than bacteria freely suspended in the water.
+Water makes a chlorine leak worse because it forms acids that corrode the metal.
 
 ### 39: Disinfection (medium)
 
-The pH in a chlorine contact basin rises while free chlorine residual, temperature, and contact time stay about the same. Why might bacterial inactivation decline?
+An operator must hit a strict bacteria limit with chlorine. Why is adequate CT essential?
 
-- **A.** More free chlorine is present as hypochlorous acid
-- **B.** Less combined chlorine is present at the same pH
-- **C.** More of the total chlorine is present as free chlorine
-- **D.** Less free chlorine is present as hypochlorous acid
+- **A.** Inactivation depends on the pH alone
+- **B.** Inactivation depends on the residual at the feed point
+- **C.** Inactivation depends on the flow meter reading
+- **D.** Inactivation depends on both residual and contact
 
-**Answer: D. Less free chlorine is present as hypochlorous acid**
+**Answer: D. Inactivation depends on both residual and contact**
 
-As pH rises, the free chlorine balance shifts from hypochlorous acid toward hypochlorite ion. Hypochlorous acid is the more effective disinfecting form.
+Disinfection efficacy depends on the product of residual concentration and contact time, so both are managed.
 
-### 40: Disinfection (easy)
+### 40: Disinfection (hard)
 
-What is the benefit of a serpentine, baffled chlorine contact tank?
+A plant switches from chlorine to UV disinfection. Which effluent quality factor becomes most critical?
 
-- **A.** It lets solids settle for later removal
-- **B.** It promotes plug flow and full contact time
-- **C.** It blends the influent with the effluent
-- **D.** It strips ammonia out of the effluent
+- **A.** Free chlorine residual and total ammonia nitrogen
+- **B.** UV transmittance and low suspended solids
+- **C.** Settleable solids and dissolved oxygen
+- **D.** Effluent alkalinity and calcium hardness
 
-**Answer: B. It promotes plug flow and full contact time**
+**Answer: B. UV transmittance and low suspended solids**
 
-Baffling creates plug-flow conditions that reduce short-circuiting and help ensure the design contact time.
+UV performance depends on light reaching organisms, so UV transmittance and solids control become critical.
 
-### 41: Disinfection (easy)
+### 41: Disinfection (medium)
 
-Which form of chlorine is a pale yellow liquid often used at small plants?
+Why does an operator profile chlorine residual along the contact tank?
 
-- **A.** Chlorine dioxide
-- **B.** Calcium hypochlorite
-- **C.** Sodium hypochlorite
-- **D.** Chlorine gas
+- **A.** To show that the residual rises along the whole tank
+- **B.** To find the best point to add sulfur dioxide
+- **C.** To confirm residual is held through the contact
+- **D.** To measure how much ammonia enters the tank
 
-**Answer: C. Sodium hypochlorite**
+**Answer: C. To confirm residual is held through the contact**
 
-Sodium hypochlorite is liquid bleach. Calcium hypochlorite is a dry solid.
+Checking residual along the tank verifies disinfectant persists through the required contact time.
 
-### 42: Disinfection (hard)
+### 42: Disinfection (medium)
 
-What happens if too much sulfur dioxide is fed during dechlorination?
+What does total chlorine residual include?
 
-- **A.** It can lower the oxygen and pH of the effluent
-- **B.** It can turn the effluent a yellow color
-- **C.** It can raise the coliform count above the limit
-- **D.** It can raise the chlorine residual of the effluent
+- **A.** Free chlorine plus combined chlorine
+- **B.** Chlorine dose minus free chlorine
+- **C.** Combined chlorine minus free chlorine
+- **D.** Free chlorine plus chloride ion
 
-**Answer: A. It can lower the oxygen and pH of the effluent**
+**Answer: A. Free chlorine plus combined chlorine**
 
-Extra sulfur dioxide or sulfite uses up dissolved oxygen and can lower the pH.
+Total residual is the sum of free chlorine and combined chlorine such as chloramines.
 
-### 43: Disinfection (easy)
+### 43: Disinfection (hard)
 
-Which group of bacteria is used to judge how well effluent is disinfected?
+A plant's disinfection fails intermittently with adequate residual. Which cause is most consistent with this?
 
-- **A.** Methane bacteria
-- **B.** Coliform bacteria
-- **C.** Nitrifying bacteria
-- **D.** Sulfur bacteria
+- **A.** Clean effluent leaving the solids content too low
+- **B.** Hydraulic short-circuiting cutting the contact time
+- **C.** Low ammonia in the effluent making the residual too strong
+- **D.** High alkalinity in the effluent slowing the flow
 
-**Answer: B. Coliform bacteria**
+**Answer: B. Hydraulic short-circuiting cutting the contact time**
 
-Coliforms are easy to test for and point to fecal contamination, so they are used as indicators.
+Adequate residual but intermittent failure fits short-circuiting that periodically cuts effective contact time.
 
 ### 44: Disinfection (medium)
 
-An operator collects chlorinated effluent for a bacterial indicator test in a sterile bottle containing sodium thiosulfate. Why is the thiosulfate in the bottle?
+A plant evaluates disinfection using the product of residual concentration and contact time. What does a higher value of this product generally provide?
 
-- **A.** To preserve the chlorine residual until laboratory analysis
-- **B.** To keep suspended solids from settling before laboratory analysis
-- **C.** To maintain dissolved oxygen during transport to the laboratory
-- **D.** To stop residual chlorine from killing bacteria after collection
+- **A.** Shorter detention time within the contact basin
+- **B.** Greater chlorine demand from the effluent solids
+- **C.** Lower residual at the contact basin outlet point
+- **D.** Greater inactivation of the target microorganisms
 
-**Answer: D. To stop residual chlorine from killing bacteria after collection**
+**Answer: D. Greater inactivation of the target microorganisms**
 
-Sodium thiosulfate neutralizes residual chlorine in the sample. If disinfection continues after collection, the laboratory may report a bacterial count lower than the count at the sampling point.
+A higher product of residual and contact time corresponds to greater microorganism inactivation.
 
 ### 45: Disinfection (hard)
 
-At stable flow and basin depth, a tracer test shows a sharp peak at the chlorine contact basin outlet well before nominal detention time. Residual at the outlet is within the usual operating range. What is the main concern?
+A plant adds sulfur dioxide or sodium bisulfite after chlorination and before discharge. What is the main purpose of this step?
 
-- **A.** Higher basin volume is retaining effluent past the expected time
-- **B.** Excess chlorine demand is consuming the residual near the outlet
-- **C.** A fast flow path gives some effluent too little contact time
-- **D.** A slow flow path holds the first effluent for extra contact time
+- **A.** To settle the remaining suspended solids from flow
+- **B.** To raise the dissolved oxygen of the final effluent
+- **C.** To remove chlorine residual that could harm aquatic life
+- **D.** To lower the effluent pH so it meets the discharge permit range
 
-**Answer: C. A fast flow path gives some effluent too little contact time**
+**Answer: C. To remove chlorine residual that could harm aquatic life**
 
-An early tracer peak indicates that part of the flow is short-circuiting. An acceptable outlet residual does not show that the fastest-moving water had enough contact time.
+Dechlorination removes the chlorine residual before discharge to protect aquatic organisms in the receiving water.
 
-### 46: Disinfection (hard)
+### 46: Disinfection (medium)
 
-A plant using sulfite for dechlorination increases its feed rate. Incoming dissolved oxygen is unchanged, but dissolved oxygen drops across the dechlorination zone and chlorine residual is below detection. What best explains the oxygen drop?
+A tablet chlorinator at a package plant is full, but the effluent residual is low. What should be checked first?
 
-- **A.** Chloride formation strips oxygen from the water
-- **B.** Excess sulfite reacts with dissolved oxygen
-- **C.** Residual chlorine reacts with dissolved oxygen
-- **D.** Sulfate formation releases oxygen from the water
+- **A.** Whether the sludge holding tank is half full
+- **B.** Whether tablets have jammed above the water
+- **C.** Whether the blower belts are the correct size
+- **D.** Whether the plant gate was locked overnight
 
-**Answer: B. Excess sulfite reacts with dissolved oxygen**
+**Answer: B. Whether tablets have jammed above the water**
 
-After the chlorine has been neutralized, excess sulfite can be oxidized by dissolved oxygen. Overfeeding sulfite can therefore depress effluent dissolved oxygen.
+Tablets that swell or bridge do not touch the flow, so little chlorine dissolves.
 
-### 47: Disinfection (medium)
+### 47: Disinfection (hard)
 
-A UV reactor reports declining intensity even though lamp power and the UV transmittance of the incoming water are steady. Intensity returns to its earlier value after the quartz sleeves are cleaned. What caused the decline?
+Why must swimming pool tablets be kept out of a wastewater tablet feeder?
 
-- **A.** Sleeve deposits reduced UV transmission
-- **B.** Dissolved color reduced UV transmission
-- **C.** Lamp aging reduced the UV generated
-- **D.** A peak flow shortened reactor exposure
+- **A.** They can be a different chemical and react dangerously
+- **B.** They are too small for an operator to pick up safely
+- **C.** They dissolve only when the water is above the boiling point
+- **D.** They change the color of the effluent to a bright blue
 
-**Answer: A. Sleeve deposits reduced UV transmission**
+**Answer: A. They can be a different chemical and react dangerously**
 
-Deposits on quartz sleeves block some of the UV from reaching the wastewater. Recovery after cleaning points to sleeve fouling rather than a change in lamp output or water quality.
+Mixing chlorine types, such as trichlor with calcium hypochlorite, can cause fire or explosion.
 
 ### 48: Disinfection (medium)
 
-An operator finds that a chlorine feeder is delivering a steady mass per hour while plant flow rises. What should happen if the feeder switches to flow pacing with the target dose held constant?
+What should be done if solids are flowing into the chlorine contact tank?
 
-- **A.** Chlorine feed per hour should track basin depth
-- **B.** Chlorine feed per hour should fall with flow
-- **C.** Chlorine feed per hour should stay at its prior rate
-- **D.** Chlorine feed per hour should rise with flow
+- **A.** Turn off the chlorine until the solids are gone
+- **B.** Raise the weir so that the solids will stay inside
+- **C.** Leave them, because the chlorine will dissolve them
+- **D.** Correct the clarifier problem and clean out the tank
 
-**Answer: D. Chlorine feed per hour should rise with flow**
+**Answer: D. Correct the clarifier problem and clean out the tank**
 
-Maintaining the same applied dose per gallon requires feeding more chlorine per hour as more gallons pass through. Flow pacing adjusts the feed rate in proportion to flow.
+Solids use up chlorine, shield germs and take up space needed for contact time.
 
-### 49: Disinfection (medium)
+### 49: Disinfection (easy)
 
-A plant switches from chlorine gas to sodium hypochlorite solution for disinfection. What is one operational difference to expect?
+When should the chlorine residual sample be tested after it is collected?
 
-- **A.** The solution loses strength during storage
-- **B.** The solution gains strength during storage
-- **C.** The solution raises no handling concerns
-- **D.** The solution needs no secondary containment
+- **A.** Right away at the plant
+- **B.** Within one week in the lab
+- **C.** At the end of the month
+- **D.** After it has been frozen
 
-**Answer: A. The solution loses strength during storage**
+**Answer: A. Right away at the plant**
 
-Hypochlorite solution degrades over time, so operators manage storage age and dosing to account for strength loss.
+Residual changes quickly, so the test is done on site at once.
 
 ### 50: Disinfection (medium)
 
-How does sodium hypochlorite change during long storage in a warm room?
+The flow at a small plant peaks each morning. When is the best time to check that chlorine contact is long enough?
 
-- **A.** It turns to a solid
-- **B.** It gains strength
-- **C.** It becomes acidic
-- **D.** It loses strength
+- **A.** When the plant has no flow
+- **B.** In the middle of the night
+- **C.** After a week of dry weather
+- **D.** At the morning peak flow
 
-**Answer: D. It loses strength**
+**Answer: D. At the morning peak flow**
 
-Hypochlorite breaks down with time, heat, and light, so stock should be used fresh and kept cool.
+Contact time is shortest at peak flow, so that is when the residual is hardest to meet.
 
-### 51: Disinfection (hard)
+### 51: Disinfection (easy)
 
-An operator must respond to a small chlorine gas leak detected at a cylinder connection. Which first action fits the situation?
+Why are effluent bacteria samples collected in sterile bottles?
 
-- **A.** Spray water directly onto the leaking cylinder valve
-- **B.** Isolate it using the repair kit and breathing air
-- **C.** Wait until the next shift crew arrives
-- **D.** Open nearby doors to vent the gas outside
+- **A.** So that the sample stays warm on the way to the lab
+- **B.** So that germs in the bottle do not change the result
+- **C.** So that the solids will settle before the test is run
+- **D.** So that the chlorine will keep working in the bottle
 
-**Answer: B. Isolate it using the repair kit and breathing air**
+**Answer: B. So that germs in the bottle do not change the result**
 
-Chlorine leaks are isolated with the appropriate repair kit while wearing self-contained breathing air; water worsens gas leaks.
+A bottle that is not sterile could add bacteria and make a good effluent look bad.
 
-### 52: Effluent disinfection and discharge limits (medium)
+### 52: Disinfection (medium)
+
+A tablet feeder tube is stacked full, but the lowest tablets have swollen and stuck. What is the result?
+
+- **A.** Upper tablets fall faster, and the dose climbs
+- **B.** The effluent takes longer to reach the feeder
+- **C.** Upper tablets do not drop, and the dose falls
+- **D.** The flow backs up into the aeration tank above
+
+**Answer: C. Upper tablets do not drop, and the dose falls**
+
+Tablets that bridge in the tube leave the water with little chlorine, so tubes are checked and cleaned.
+
+### 53: Short-circuiting (medium)
+
+Which wavelength of ultraviolet light is most used to disinfect effluent?
+
+- **A.** About 254 nanometers
+- **B.** About 1,000 nanometers
+- **C.** About 550 nanometers
+- **D.** About 25 nanometers
+
+**Answer: A. About 254 nanometers**
+
+Low-pressure mercury lamps give off light at about 254 nanometers, close to the range that best damages DNA.
+
+### 54: UV troubleshooting (hard)
+
+What does a chlorine cylinder's fusible plug do?
+
+- **A.** Shuts the valve when the scale reads empty
+- **B.** Melts at high heat to prevent a rupture
+- **C.** Filters liquid chlorine out of the gas
+- **D.** Signals the alarm panel when gas leaks
+
+**Answer: B. Melts at high heat to prevent a rupture**
+
+The plug melts at about 158 to 165 F and releases gas, which keeps an overheated container from bursting.
+
+### 55: Turbidity and UV (hard)
+
+Why is a chlorine cylinder weighed instead of being checked with a pressure gauge to see what is left?
+
+- **A.** Pressure rises as the liquid chlorine is used up
+- **B.** Pressure drops at a steady rate as the gas is used
+- **C.** Pressure depends on the size of the connecting pipe
+- **D.** Pressure stays nearly the same until the liquid is gone
+
+**Answer: D. Pressure stays nearly the same until the liquid is gone**
+
+Liquid chlorine keeps the vapor pressure steady at a given temperature. Weight is the reliable measure of contents.
+
+### 56: Breakpoint (hard)
+
+Effluent carries ammonia and the operator feeds chlorine to reach a free residual. Why must enough chlorine be fed to pass breakpoint?
+
+- **A.** Ammonia removes the need for any contact time
+- **B.** Ammonia speeds up the formation of free chlorine
+- **C.** Ammonia must be satisfied before free chlorine forms
+- **D.** Ammonia sharply lowers the water's chlorine demand
+
+**Answer: C. Ammonia must be satisfied before free chlorine forms**
+
+Below breakpoint chlorine combines with ammonia; only past breakpoint does a free residual form for stronger disinfection.
+
+### 57: Effluent disinfection and discharge limits (medium)
 
 An NPDES permit sets a maximum total residual chlorine limit. Why does the permit cap chlorine in the discharge?
 
-- **A.** Residual chlorine raises the effluent BOD
-- **B.** Residual chlorine feeds algae in the stream
+- **A.** Residual chlorine feeds algae in the stream
+- **B.** Residual chlorine lowers the stream temperature
 - **C.** Residual chlorine is toxic to aquatic life
-- **D.** Residual chlorine lowers the stream temperature
+- **D.** Residual chlorine raises the effluent BOD
 
 **Answer: C. Residual chlorine is toxic to aquatic life**
 
 Permits limit residual chlorine because it harms fish and aquatic organisms in the receiving water.
 
-### 53: Effluent disinfection and discharge limits (medium)
+### 58: Effluent disinfection and discharge limits (easy)
+
+Under the Clean Water Act, what is the goal of effluent limits on pathogens and chlorine?
+
+- **A.** To keep the plant flow below its design value
+- **B.** To set the class of the treatment plant
+- **C.** To limit the amount of chemicals a plant can buy
+- **D.** To protect public health and receiving waters
+
+**Answer: D. To protect public health and receiving waters**
+
+NPDES effluent limits protect human health and aquatic life in waters that receive treated discharge.
+
+### 59: Effluent disinfection and discharge limits (medium)
 
 A plant must meet both a bacteria limit and a chlorine residual limit. Why can these two limits create a balancing act?
 
@@ -693,213 +771,135 @@ A plant must meet both a bacteria limit and a chlorine residual limit. Why can t
 
 Operators must dose enough to disinfect yet dechlorinate so residual chlorine stays under the toxicity limit.
 
-### 54: Effluent disinfection and discharge limits (medium)
-
-A plant consistently meets its bacteria limit but trends near the chlorine residual cap. What is the best proactive step?
-
-- **A.** Stop sampling the residual to avoid a bad result
-- **B.** Optimize dechlorination to keep residual in check
-- **C.** Raise the chlorine dose well above the demand
-- **D.** Take no action until a violation occurs
-
-**Answer: B. Optimize dechlorination to keep residual in check**
-
-Trending near a limit calls for optimizing dechlorination proactively to keep residual safely below the cap.
-
-### 55: Effluent disinfection and discharge limits (easy)
-
-Under the Clean Water Act, what is the goal of effluent limits on pathogens and chlorine?
-
-- **A.** To keep the plant flow below its design value
-- **B.** To limit the amount of chemicals a plant can buy
-- **C.** To set the class of the treatment plant
-- **D.** To protect public health and receiving waters
-
-**Answer: D. To protect public health and receiving waters**
-
-NPDES effluent limits protect human health and aquatic life in waters that receive treated discharge.
-
-### 56: Effluent disinfection and discharge limits (medium)
-
-Under 40 CFR Part 133, what is the 30-day average limit for BOD5 from secondary treatment?
-
-- **A.** 60 mg/L
-- **B.** 10 mg/L
-- **C.** 30 mg/L
-- **D.** 45 mg/L
-
-**Answer: C. 30 mg/L**
-
-The federal secondary treatment standard is a 30-day average of 30 mg/L and a 7-day average of 45 mg/L.
-
-### 57: Effluent disinfection and discharge limits (medium)
-
-Under 40 CFR Part 133, what percent of BOD5 and TSS must secondary treatment normally remove?
-
-- **A.** 65 percent
-- **B.** 99 percent
-- **C.** 85 percent
-- **D.** 50 percent
-
-**Answer: C. 85 percent**
-
-The 30-day average percent removal must be at least 85 percent for BOD5 and for TSS.
-
-### 58: Effluent disinfection and discharge limits (medium)
-
-What effluent pH range does the federal secondary treatment standard allow?
-
-- **A.** 6.5 to 7.5
-- **B.** 7.0 to 10.0
-- **C.** 5.0 to 7.0
-- **D.** 6.0 to 9.0
-
-**Answer: D. 6.0 to 9.0**
-
-40 CFR Part 133 requires the effluent pH to stay between 6.0 and 9.0.
-
-### 59: Effluent disinfection and discharge limits (hard)
+### 60: Effluent disinfection and discharge limits (hard)
 
 A plant exceeds its effluent fecal coliform limit on one sample. What is the appropriate operator response?
 
-- **A.** Investigate the cause and follow reporting steps
-- **B.** Wait until the next quarter to look into it
-- **C.** Average it with samples that passed the limit
-- **D.** Discard the sample and report a passing result
+- **A.** Average it with samples that passed the limit
+- **B.** Investigate the cause and follow reporting steps
+- **C.** Discard the sample and report a passing result
+- **D.** Wait until the next quarter to look into it
 
-**Answer: A. Investigate the cause and follow reporting steps**
+**Answer: B. Investigate the cause and follow reporting steps**
 
 A limit exceedance is investigated and reported per the permit, not hidden or averaged away.
 
-### 60: Effluent disinfection and discharge limits (medium)
+### 61: Effluent disinfection and discharge limits (medium)
 
 Why does a discharge monitoring report require accurate, complete data?
 
-- **A.** It lists the training that operators have finished
-- **B.** It is the legal record of permit compliance
-- **C.** It sets the plant's chemical order for the month
-- **D.** It shows the energy used by each process
+- **A.** It sets the plant's chemical order for the month
+- **B.** It shows the energy used by each process
+- **C.** It lists the training that operators have finished
+- **D.** It is the legal record of permit compliance
 
-**Answer: B. It is the legal record of permit compliance**
+**Answer: D. It is the legal record of permit compliance**
 
 The discharge monitoring report is the legal compliance record, so its data must be accurate and complete.
 
-### 61: Effluent disinfection and discharge limits (easy)
+### 62: Effluent disinfection and discharge limits (medium)
 
-What is the purpose of an effluent limit in an NPDES permit?
+A plant consistently meets its bacteria limit but trends near the chlorine residual cap. What is the best proactive step?
 
-- **A.** To set the plant's yearly operating budget
-- **B.** To schedule the plant's maintenance work
-- **C.** To define the grade each operator must hold
-- **D.** To cap pollutants to protect the receiving water
+- **A.** Raise the chlorine dose well above the demand
+- **B.** Stop sampling the residual to avoid a bad result
+- **C.** Optimize dechlorination to keep residual in check
+- **D.** Take no action until a violation occurs
 
-**Answer: D. To cap pollutants to protect the receiving water**
+**Answer: C. Optimize dechlorination to keep residual in check**
 
-Effluent limits cap the pollutants a plant may discharge to protect the quality of the receiving water.
+Trending near a limit calls for optimizing dechlorination proactively to keep residual safely below the cap.
 
-### 62: Chlorine chemistry and dosage (medium)
+### 63: Operate Equipment (easy)
 
-Why is it important to monitor the chlorine residual at the effluent?
+Rags are wrapping around an influent pump impeller. Which upstream unit is designed to intercept large debris before it reaches the pump?
 
-- **A.** To confirm the flow is high enough to reach the filter at the peak load of the day
-- **B.** To confirm the chlorine is not in the sludge that goes to the digester for treatment
-- **C.** To check that disinfection is working and the residual meets requirements
-- **D.** To confirm the air above the chlorine room is free of any odor at each shift change
+- **A.** The coarse bar screen
+- **B.** The primary scum trough
+- **C.** The aerated grit chamber
+- **D.** The primary settling tank
 
-**Answer: C. To check that disinfection is working and the residual meets requirements**
+**Answer: A. The coarse bar screen**
 
-Residual monitoring checks the residual against requirements and helps assess disinfection. It does not check sludge chemistry, filter flow or room odor.
+A coarse bar screen intercepts rags and other large debris that can clog or damage downstream pumps.
 
-### 63: Chlorine chemistry and dosage (easy)
+### 64: Operate Equipment (easy)
 
-What is the purpose of disinfection at a wastewater plant?
+Sand accumulates in a channel ahead of the primary clarifiers. Which unit is intended to remove this material while keeping most organic solids in the flow?
 
-- **A.** To reduce pathogens before the effluent is released.
-- **B.** To remove the last of the suspended solids from the effluent.
-- **C.** To lower the flow rate passing through the plant.
-- **D.** To raise the solids content of the final sludge.
+- **A.** A mechanically cleaned bar screen
+- **B.** An aerated grit chamber
+- **C.** A primary settling tank
+- **D.** A flow equalization basin
 
-**Answer: A. To reduce pathogens before the effluent is released.**
+**Answer: B. An aerated grit chamber**
 
-Disinfection inactivates pathogens so the discharged effluent is safer.
+A grit chamber separates dense mineral particles such as sand while allowing most lighter organic solids to continue downstream.
 
-### 64: Breakpoint (hard)
+### 65: Operate Equipment (easy)
 
-Effluent carries ammonia and the operator feeds chlorine to reach a free residual. Why must enough chlorine be fed to pass breakpoint?
+A primary clarifier has a floating layer of grease, but its bottom sludge blanket is at the usual depth. Which mechanism should move the floating material to its collection trough?
 
-- **A.** Ammonia sharply lowers the water's chlorine demand
-- **B.** Ammonia must be satisfied before free chlorine forms
-- **C.** Ammonia speeds up the formation of free chlorine
-- **D.** Ammonia removes the need for any contact time
+- **A.** The effluent weir assembly
+- **B.** The bottom sludge collector
+- **C.** The surface skimmer assembly
+- **D.** The inlet energy dissipator
 
-**Answer: B. Ammonia must be satisfied before free chlorine forms**
+**Answer: C. The surface skimmer assembly**
 
-Below breakpoint chlorine combines with ammonia; only past breakpoint does a free residual form for stronger disinfection.
+The surface skimmer sweeps floating material toward the scum trough, while the bottom collector moves settled sludge.
 
-### 65: Chlorine gas safety (hard)
+### 66: Operate Equipment (medium)
 
-A chlorine gas leak is suspected in the disinfection building. What is the operator's correct first action?
+A primary clarifier receives steady flow and solids loading, but its sludge blanket rises after a change in the pump timer. Which finding best explains the rise?
 
-- **A.** Spray a water stream directly onto the gas cloud
-- **B.** Enter at once to close the leaking feed valve
-- **C.** Evacuate and approach with proper protection
-- **D.** Turn off the building ventilation fans quickly
+- **A.** The daily sludge withdrawal volume decreased
+- **B.** The surface scum removal frequency decreased
+- **C.** The surface scum removal frequency increased
+- **D.** The daily sludge withdrawal volume increased
 
-**Answer: C. Evacuate and approach with proper protection**
+**Answer: A. The daily sludge withdrawal volume decreased**
 
-Chlorine gas is highly toxic; evacuate, alert others, and enter only with proper respiratory protection and training.
-
-### 66: Turbidity and UV (hard)
-
-Why is a chlorine cylinder weighed instead of being checked with a pressure gauge to see what is left?
-
-- **A.** Pressure stays nearly the same until the liquid is gone
-- **B.** Pressure depends on the size of the connecting pipe
-- **C.** Pressure rises as the liquid chlorine is used up
-- **D.** Pressure drops at a steady rate as the gas is used
-
-**Answer: A. Pressure stays nearly the same until the liquid is gone**
-
-Liquid chlorine keeps the vapor pressure steady at a given temperature. Weight is the reliable measure of contents.
+When sludge withdrawal falls below the rate of solids accumulation, the blanket builds even if the incoming load is unchanged.
 
 ### 67: Operate Equipment (medium)
 
-Scum is accumulating on a primary clarifier surface. What is the correct operator response?
+A plant replaces a comminutor with a mechanically cleaned screen. What change should operators expect in how the equipment handles coarse debris?
 
-- **A.** Let it build up so it forms a crust
-- **B.** Skim and remove the scum regularly
-- **C.** Raise the tank level to submerge it
-- **D.** Break it up and send it over the weir
+- **A.** The screen shreds debris rather than removing it
+- **B.** The screen removes debris rather than shredding it
+- **C.** The screen floats debris rather than removing it
+- **D.** The screen settles debris rather than shredding it
 
-**Answer: B. Skim and remove the scum regularly**
+**Answer: B. The screen removes debris rather than shredding it**
 
-Floating scum must be skimmed and removed so it does not carry over into secondary treatment.
+A comminutor cuts coarse material into smaller pieces that continue downstream, while a screen captures that material for removal.
 
-### 68: Operate Equipment (easy)
+### 68: Operate Equipment (medium)
 
-Why is preliminary treatment placed before primary treatment?
+Which reading is used to start an automatic bar screen rake before the channel backs up?
 
-- **A.** To disinfect the flow before it is settled
-- **B.** To raise the temperature of the wastewater
-- **C.** To lower the BOD before the flow is settled
-- **D.** To protect downstream units from debris and grit
+- **A.** pH of the raw wastewater
+- **B.** Weight of the screenings container
+- **C.** Temperature of the influent channel
+- **D.** Difference in level across the screen
 
-**Answer: D. To protect downstream units from debris and grit**
+**Answer: D. Difference in level across the screen**
 
-Removing debris and grit first protects clarifiers, pumps, and piping from clogging and abrasion.
+A set difference in level shows that debris is building up. A timer is often used as a backup control.
 
 ### 69: Operate Equipment (medium)
 
-An operator sees grit appearing in the primary sludge and downstream pumps wearing fast. What is the likely cause?
+What does a sludge density of 8 percent solids in a primary hopper suggest to the operator?
 
-- **A.** The digester is running warmer than normal
-- **B.** The clarifier weir is set higher than normal
-- **C.** Grit is not being fully removed upstream
-- **D.** The chlorine dose is set lower than normal
+- **A.** The sludge is mostly grit and needs washing
+- **B.** The sludge is thin and should be pumped less
+- **C.** The sludge is thick and may be hard to pump
+- **D.** The sludge has too much dissolved oxygen
 
-**Answer: C. Grit is not being fully removed upstream**
+**Answer: C. The sludge is thick and may be hard to pump**
 
-Grit carrying past the grit chamber abrades downstream pumps, pointing to poor upstream grit removal.
+Primary sludge is usually pumped at about 3 to 6 percent solids. Much thicker sludge can plug lines or go septic.
 
 ### 70: Operate Equipment (easy)
 
@@ -916,304 +916,96 @@ Bar screens capture rags, sticks, and large solids that could clog or damage dow
 
 ### 71: Operate Equipment (easy)
 
-What is comminution at the headworks?
-
-- **A.** Measuring the influent flow rate
-- **B.** Shredding coarse solids into smaller pieces
-- **C.** Skimming grease from the surface
-- **D.** Settling grit out of the flow by gravity
-
-**Answer: B. Shredding coarse solids into smaller pieces**
-
-A comminutor or grinder shreds coarse solids so they pass through without clogging downstream units.
-
-### 72: Operate Equipment (easy)
-
-What is the purpose of a scum baffle in a primary clarifier?
-
-- **A.** To slow the sludge moving to the hopper
-- **B.** To protect the drive from wind and rain
-- **C.** To split the flow evenly along the weir
-- **D.** To hold floating material back from the weir
-
-**Answer: D. To hold floating material back from the weir**
-
-A scum baffle keeps floating scum from passing over the effluent weir so it can be skimmed off.
-
-### 73: Operate Equipment (easy)
-
-What is the purpose of skimming scum from a primary clarifier surface regularly?
-
-- **A.** To hold odors under a sealed surface
-- **B.** To send it back to the influent channel
-- **C.** To keep it from carrying into later stages
-- **D.** To raise the overflow rate of the tank
-
-**Answer: C. To keep it from carrying into later stages**
-
-Floating scum is skimmed and removed so it does not carry over into secondary treatment or the effluent.
-
-### 74: Operate Equipment (medium)
-
-A bar screen's channel is overflowing upstream. What is the most likely cause?
-
-- **A.** The downstream pumps are running too fast
-- **B.** The screen is clogged and needs cleaning
-- **C.** The influent flow is below the design value
-- **D.** The grit chamber velocity is set too high
-
-**Answer: B. The screen is clogged and needs cleaning**
-
-A clogged screen restricts flow and backs water up; cleaning the screenings restores normal flow.
-
-### 75: Operate Equipment (easy)
-
-What are screenings?
-
-- **A.** Sludge drawn from the bottom of a tank
-- **B.** Scum skimmed from a primary clarifier
-- **C.** Grit washed from the grit chamber
-- **D.** Debris removed by the bar screen
-
-**Answer: D. Debris removed by the bar screen**
-
-Screenings are the rags, plastics, and coarse solids captured on the bar screen for disposal.
-
-### 76: Operate Equipment (medium)
-
-How does an operator decide how often to remove grit from a manually cleaned chamber?
-
-- **A.** By how fast grit accumulates in the chamber
-- **B.** By the chlorine residual in the effluent
-- **C.** By the pH of the incoming wastewater
-- **D.** By the daily gas production in the digester
-
-**Answer: A. By how fast grit accumulates in the chamber**
-
-Grit removal frequency is set by how quickly grit builds up, which depends on flow and influent characteristics.
-
-### 77: Operate Equipment (medium)
-
-An operator finds the comminutor jammed and flow backing up. What is the appropriate immediate action?
-
-- **A.** Run the comminutor in reverse until it clears
-- **B.** Close the plant inlet gate and wait
-- **C.** Raise the influent pumping rate
-- **D.** Divert flow to the manual bar screen
-
-**Answer: D. Divert flow to the manual bar screen**
-
-Diverting to a backup bar screen keeps flow moving and solids captured while the comminutor is cleared.
-
-### 78: Operate Equipment (medium)
-
-An operator sees water backing up ahead of a mechanically cleaned bar screen. What is the most likely cause?
-
-- **A.** The effluent weir is longer than it should be
-- **B.** The screen is clogged or the rake has stalled
-- **C.** The grit chamber is deeper than it should be
-- **D.** The downstream pumps are running too fast
-
-**Answer: B. The screen is clogged or the rake has stalled**
-
-A backup upstream of the screen usually means it is clogged or the cleaning mechanism has stalled.
-
-### 79: Operate Equipment (medium)
-
-Wastewater moves through a grit channel at 2.5 feet per second. What is the likely result?
-
-- **A.** Grit is carried through to later units
-- **B.** Scum builds up on the channel surface
-- **C.** Grit settles sooner than designed
-- **D.** Organic solids settle with the grit
-
-**Answer: A. Grit is carried through to later units**
-
-At high velocity the sand and grit do not have time to settle and pass to the next units.
-
-### 80: Operate Equipment (medium)
-
-What happens if grit is left too long in a grit chamber before it is removed?
-
-- **A.** The wastewater becomes too acidic to treat
-- **B.** The bar screen upstream runs more often
-- **C.** The channel fills and grit passes downstream
-- **D.** The clarifier weirs rise out of level
-
-**Answer: C. The channel fills and grit passes downstream**
-
-Built-up grit narrows the channel, raises the velocity, and lets grit carry through to pumps and tanks.
-
-### 81: Operate Equipment (easy)
-
-What does a grit chamber remove?
-
-- **A.** Sand, gravel, and heavy inorganic solids
-- **B.** Floating grease and oil
-- **C.** Fine colloidal solids
-- **D.** Dissolved organic matter and nutrients
-
-**Answer: A. Sand, gravel, and heavy inorganic solids**
-
-Grit chambers remove dense inorganic particles like sand and gravel to protect pumps and reduce wear.
-
-### 82: Operate Equipment (easy)
-
 What is the primary function of a primary clarifier?
 
-- **A.** To add oxygen to the mixed liquor
-- **B.** To thicken the digested sludge
-- **C.** To settle out settleable solids
+- **A.** To thicken the digested sludge
+- **B.** To settle out settleable solids
+- **C.** To add oxygen to the mixed liquor
 - **D.** To kill the organisms in the effluent
 
-**Answer: C. To settle out settleable solids**
+**Answer: B. To settle out settleable solids**
 
 Primary clarifiers remove settleable solids and some floating material by gravity before secondary treatment.
 
-### 83: Operate Equipment (medium)
-
-A grit chamber is removing a lot of organic material along with the grit. What adjustment usually helps?
-
-- **A.** Remove grit less often from the channel
-- **B.** Restore the proper channel velocity
-- **C.** Add polymer ahead of the grit channel
-- **D.** Lower the velocity well below design
-
-**Answer: B. Restore the proper channel velocity**
-
-Maintaining the proper channel velocity settles heavy grit while keeping lighter organics moving on.
-
-### 84: Operate Equipment (easy)
+### 72: Operate Equipment (easy)
 
 Why is removing grit early important?
 
-- **A.** It replaces the need for bar screening
-- **B.** It raises the pH of the incoming wastewater
-- **C.** It lowers the BOD load on the primary tank
+- **A.** It lowers the BOD load on the primary tank
+- **B.** It replaces the need for bar screening
+- **C.** It raises the pH of the incoming wastewater
 - **D.** It protects pumps and equipment from wear
 
 **Answer: D. It protects pumps and equipment from wear**
 
 Grit is abrasive; removing it early reduces wear on pumps, pipes, and downstream equipment.
 
-### 85: Operate Equipment (easy)
+### 73: Operate Equipment (medium)
 
-What is septic primary sludge?
+Scum is accumulating on a primary clarifier surface. What is the correct operator response?
 
-- **A.** Sludge that has been disinfected
-- **B.** Sludge with a high grit content
-- **C.** Sludge that has been aerated for a long time
-- **D.** Sludge that has gone anaerobic and odorous
+- **A.** Let it build up so it forms a crust
+- **B.** Break it up and send it over the weir
+- **C.** Skim and remove the scum regularly
+- **D.** Raise the tank level to submerge it
 
-**Answer: D. Sludge that has gone anaerobic and odorous**
+**Answer: C. Skim and remove the scum regularly**
 
-Primary sludge left too long turns septic, producing odors and gas as it decomposes without oxygen.
+Floating scum must be skimmed and removed so it does not carry over into secondary treatment.
 
-### 86: Operate Equipment (medium)
+### 74: Operate Equipment (easy)
 
-What share of suspended solids does a primary clarifier usually remove?
+What is an effluent weir in a clarifier used for?
 
-- **A.** About 85 to 95 percent
-- **B.** About 5 to 10 percent
-- **C.** About 50 to 65 percent
-- **D.** About 20 to 30 percent
+- **A.** To catch rags before they leave the tank
+- **B.** To control overflow uniformly around the tank
+- **C.** To mix the incoming flow with the tank contents
+- **D.** To measure the sludge drawn from the tank
 
-**Answer: C. About 50 to 65 percent**
+**Answer: B. To control overflow uniformly around the tank**
 
-Primary clarifiers typically remove about 50 to 65 percent of suspended solids.
+Effluent weirs provide a uniform overflow around a clarifier to help even distribution and reduce short-circuiting.
 
-### 87: Operate Equipment (medium)
-
-What detention time is typical for a primary clarifier?
-
-- **A.** About 12 hours
-- **B.** About 2 hours
-- **C.** About 3 days
-- **D.** About 10 minutes
-
-**Answer: B. About 2 hours**
-
-Primary clarifiers are commonly designed for about 1.5 to 2.5 hours at average flow.
-
-### 88: Operate Equipment (medium)
-
-How should collected screenings usually be handled?
-
-- **A.** Drained, contained, and hauled to disposal
-- **B.** Spread on the pond banks to dry in the sun
-- **C.** Stored beside the screen until month end
-- **D.** Ground up and added to the final effluent
-
-**Answer: A. Drained, contained, and hauled to disposal**
-
-Screenings carry pathogens and attract insects, so they are drained, covered, and removed for disposal.
-
-### 89: Operate Equipment (easy)
-
-An operator must dispose of screenings collected from the bar screen. Why handle them as a contaminated waste?
-
-- **A.** They must be returned to the influent flow
-- **B.** They are inert and need no special care
-- **C.** They can be composted on the plant grounds
-- **D.** They carry pathogens and must be contained
-
-**Answer: D. They carry pathogens and must be contained**
-
-Screenings carry pathogens and odors, so they are contained and disposed of as a contaminated solid waste.
-
-### 90: Operate Equipment (easy)
-
-What is the job of a bar screen's rake?
-
-- **A.** To press the bars closer together
-- **B.** To lift trapped debris off the bars
-- **C.** To push debris through the bars
-- **D.** To cut debris into smaller pieces
-
-**Answer: B. To lift trapped debris off the bars**
-
-The rake moves along the bars and lifts the screenings into a trough or container.
-
-### 91: Operate Equipment (medium)
-
-An operator notices the primary effluent is unusually cloudy with fine solids. What should be evaluated first?
-
-- **A.** The daily gas production from the digester
-- **B.** The schedule for sampling the influent
-- **C.** Clarifier loading and solids-removal performance
-- **D.** The water level in the chlorine contact tank
-
-**Answer: C. Clarifier loading and solids-removal performance**
-
-Cloudy primary effluent points to a settling or loading issue in the clarifier that should be checked first.
-
-### 92: Operate Equipment (medium)
+### 75: Operate Equipment (medium)
 
 An operator sees heavy solids carrying over a primary clarifier weir. What is a likely cause?
 
-- **A.** The surface overflow rate is too high
-- **B.** The sludge is being pumped too often
-- **C.** The scum skimmer is running too slowly
-- **D.** The influent has too little alkalinity
+- **A.** The influent has too little alkalinity
+- **B.** The scum skimmer is running too slowly
+- **C.** The sludge is being pumped too often
+- **D.** The surface overflow rate is too high
 
-**Answer: A. The surface overflow rate is too high**
+**Answer: D. The surface overflow rate is too high**
 
 Excessive overflow rate reduces settling time, so solids escape over the weir; loading or flow should be checked.
 
-### 93: Operate Equipment (medium)
+### 76: Operate Equipment (easy)
+
+What is comminution at the headworks?
+
+- **A.** Shredding coarse solids into smaller pieces
+- **B.** Settling grit out of the flow by gravity
+- **C.** Measuring the influent flow rate
+- **D.** Skimming grease from the surface
+
+**Answer: A. Shredding coarse solids into smaller pieces**
+
+A comminutor or grinder shreds coarse solids so they pass through without clogging downstream units.
+
+### 77: Operate Equipment (medium)
 
 A primary sludge pump short-cycles and draws thin, watery sludge. What adjustment usually helps?
 
 - **A.** Add dilution water to the sludge suction line
-- **B.** Run the pump at full speed around the clock
-- **C.** Raise the elevation of the clarifier weirs
+- **B.** Raise the elevation of the clarifier weirs
+- **C.** Run the pump at full speed around the clock
 - **D.** Pump for shorter periods to draw thicker sludge
 
 **Answer: D. Pump for shorter periods to draw thicker sludge**
 
 Timing withdrawals to pull a thicker blanket avoids pumping mostly water and improves sludge concentration.
 
-### 94: Operate Equipment (medium)
+### 78: Operate Equipment (medium)
 
 Influent surges sharply during a storm and solids wash through the primary clarifier. What is the underlying cause?
 
@@ -1226,740 +1018,974 @@ Influent surges sharply during a storm and solids wash through the primary clari
 
 Storm surges raise the overflow rate and cut detention time, so solids have less time to settle out.
 
-### 95: Operate Equipment (medium)
+### 79: Operate Equipment (easy)
+
+What is septic primary sludge?
+
+- **A.** Sludge that has gone anaerobic and odorous
+- **B.** Sludge with a high grit content
+- **C.** Sludge that has been disinfected
+- **D.** Sludge that has been aerated for a long time
+
+**Answer: A. Sludge that has gone anaerobic and odorous**
+
+Primary sludge left too long turns septic, producing odors and gas as it decomposes without oxygen.
+
+### 80: Operate Equipment (medium)
 
 A primary clarifier develops strong odors and floating, gassy sludge. What is the most likely cause?
 
-- **A.** The influent is colder than normal for the season
-- **B.** The weir is longer than the design calls for
+- **A.** The chlorine dose at the headworks is too high
+- **B.** The influent is colder than normal for the season
 - **C.** Sludge is being held too long in the tank
-- **D.** The chlorine dose at the headworks is too high
+- **D.** The weir is longer than the design calls for
 
 **Answer: C. Sludge is being held too long in the tank**
 
 Holding sludge too long lets it go septic and release gas that floats solids and causes odors.
 
-### 96: Operate Equipment (medium)
-
-During low overnight flow, a primary clarifier's detention time becomes very long. What problem can result?
-
-- **A.** Sludge may turn septic in the tank
-- **B.** The weir overflow rate will rise sharply
-- **C.** Grit will carry over the effluent weir
-- **D.** Solids will stay suspended in the tank
-
-**Answer: A. Sludge may turn septic in the tank**
-
-Very long detention at low flow can let settled sludge go septic, causing odors and rising solids.
-
-### 97: Operate Equipment (medium)
-
-A primary clarifier's sludge blanket keeps rising toward the overflow. What is the best operator response?
-
-- **A.** Reduce the sludge pumping rate
-- **B.** Increase sludge withdrawal from the tank
-- **C.** Lower the speed of the scum skimmer
-- **D.** Raise the effluent weir elevation
-
-**Answer: B. Increase sludge withdrawal from the tank**
-
-Increasing withdrawal lowers the blanket so solids do not approach the weir and carry over.
-
-### 98: Operate Equipment (medium)
-
-A primary clarifier mechanism trips offline and the rake stops turning. Why act quickly?
-
-- **A.** Settled sludge can accumulate and go septic
-- **B.** The effluent weirs will flood right away
-- **C.** The influent flow meter will stop recording
-- **D.** The chlorine demand will drop to zero
-
-**Answer: A. Settled sludge can accumulate and go septic**
-
-Without the rake moving sludge to the hopper, solids pile up, compact, and can turn septic, causing problems.
-
-### 99: Operate Equipment (medium)
-
-An operator notices one of two parallel primary clarifiers receives most of the flow. What should be checked first?
-
-- **A.** The pH of the final effluent
-- **B.** The level in the chlorine contact tank
-- **C.** The gas pressure in the digester
-- **D.** The flow-splitting structure and its gates
-
-**Answer: D. The flow-splitting structure and its gates**
-
-Uneven splitting usually traces to the distribution structure or gate settings, which should be balanced.
-
-### 100: Operate Equipment (medium)
-
-What velocity is a gravity grit channel usually designed to hold?
-
-- **A.** About 0.1 foot per second
-- **B.** About 10 feet per second
-- **C.** About 1 foot per second
-- **D.** About 5 feet per second
-
-**Answer: C. About 1 foot per second**
-
-About 1 foot per second lets sand and gravel settle while most organic solids stay suspended.
-
-### 101: Operate Equipment (easy)
-
-What is the job of the sludge collector in a primary clarifier?
-
-- **A.** To add air to the settled sludge
-- **B.** To lift floating scum over the weir
-- **C.** To mix the sludge with the influent
-- **D.** To move settled sludge to the hopper
-
-**Answer: D. To move settled sludge to the hopper**
-
-Flights or plows push settled sludge along the floor to a hopper, where it is pumped out.
-
-### 102: Operate Equipment (medium)
-
-A primary sludge pump is started and the discharge soon runs clear. What does this tell the operator?
-
-- **A.** The suction line is blocked by rags
-- **B.** The sludge blanket is close to the weir
-- **C.** Pumping can stop because the thick sludge is out
-- **D.** Pumping should continue at a higher speed
-
-**Answer: C. Pumping can stop because the thick sludge is out**
-
-When the sludge thins to near water, the hopper has been emptied of thick sludge. More pumping only sends water to the digester.
-
-### 103: Operate Equipment (medium)
-
-Gas bubbles lift clumps of dark sludge to the surface of a primary clarifier. What should the operator do?
-
-- **A.** Slow the collector so sludge rests longer
-- **B.** Remove sludge from the tank more often
-- **C.** Add grit to help the sludge settle
-- **D.** Raise the level of the effluent weirs
-
-**Answer: B. Remove sludge from the tank more often**
-
-Gas forms when sludge stays in the tank too long and turns septic. More frequent removal keeps it fresh.
-
-### 104: Operate Equipment (medium)
-
-What does an inlet baffle do in a primary clarifier?
-
-- **A.** It slows and spreads the incoming flow
-- **B.** It holds back scum at the effluent weir
-- **C.** It pushes sludge toward the hopper
-- **D.** It measures the flow into the tank
-
-**Answer: A. It slows and spreads the incoming flow**
-
-The inlet baffle breaks up the incoming jet so the flow spreads out and does not short-circuit.
-
-### 105: Operate Equipment (medium)
-
-A primary clarifier's collector mechanism trips offline. Why should the operator respond quickly?
-
-- **A.** Settled sludge can pile up and go septic
-- **B.** The influent flow meter will stop reading
-- **C.** The chlorine demand of the effluent will drop
-- **D.** The grit chamber will fill up at once
-
-**Answer: A. Settled sludge can pile up and go septic**
-
-Without the collector moving sludge to the hopper, solids compact and can turn septic, causing problems.
-
-### 106: Operate Equipment (easy)
-
-What is an effluent weir in a clarifier used for?
-
-- **A.** To catch rags before they leave the tank
-- **B.** To mix the incoming flow with the tank contents
-- **C.** To measure the sludge drawn from the tank
-- **D.** To control overflow uniformly around the tank
-
-**Answer: D. To control overflow uniformly around the tank**
-
-Effluent weirs provide a uniform overflow around a clarifier to help even distribution and reduce short-circuiting.
-
-### 107: Operate Equipment (easy)
-
-What is the purpose of flow equalization ahead of treatment?
-
-- **A.** To remove dissolved salts from the flow
-- **B.** To disinfect the flow before it is settled
-- **C.** To dampen peaks in flow and load
-- **D.** To thicken the sludge before digestion
-
-**Answer: C. To dampen peaks in flow and load**
-
-Equalization basins smooth out flow and load variations so downstream processes operate more steadily.
-
-### 108: Operate Equipment (easy)
+### 81: Operate Equipment (easy)
 
 What is the role of a flow meter at the plant inlet?
 
-- **A.** To split the flow between the clarifiers
-- **B.** To measure the influent flow rate
+- **A.** To measure the influent flow rate
+- **B.** To split the flow between the clarifiers
 - **C.** To set the level in the wet well
 - **D.** To remove grit from the influent
 
-**Answer: B. To measure the influent flow rate**
+**Answer: A. To measure the influent flow rate**
 
 Inlet flow metering provides the flow data needed for loading calculations and compliance reporting.
 
-### 109: Operate Equipment (easy)
+### 82: Operate Equipment (medium)
+
+A bar screen's channel is overflowing upstream. What is the most likely cause?
+
+- **A.** The grit chamber velocity is set too high
+- **B.** The influent flow is below the design value
+- **C.** The screen is clogged and needs cleaning
+- **D.** The downstream pumps are running too fast
+
+**Answer: C. The screen is clogged and needs cleaning**
+
+A clogged screen restricts flow and backs water up; cleaning the screenings restores normal flow.
+
+### 83: Operate Equipment (easy)
+
+What are screenings?
+
+- **A.** Sludge drawn from the bottom of a tank
+- **B.** Debris removed by the bar screen
+- **C.** Scum skimmed from a primary clarifier
+- **D.** Grit washed from the grit chamber
+
+**Answer: B. Debris removed by the bar screen**
+
+Screenings are the rags, plastics, and coarse solids captured on the bar screen for disposal.
+
+### 84: Operate Equipment (easy)
+
+What is the purpose of a scum baffle in a primary clarifier?
+
+- **A.** To protect the drive from wind and rain
+- **B.** To split the flow evenly along the weir
+- **C.** To slow the sludge moving to the hopper
+- **D.** To hold floating material back from the weir
+
+**Answer: D. To hold floating material back from the weir**
+
+A scum baffle keeps floating scum from passing over the effluent weir so it can be skimmed off.
+
+### 85: Operate Equipment (medium)
+
+A primary clarifier's sludge blanket keeps rising toward the overflow. What is the best operator response?
+
+- **A.** Raise the effluent weir elevation
+- **B.** Lower the speed of the scum skimmer
+- **C.** Reduce the sludge pumping rate
+- **D.** Increase sludge withdrawal from the tank
+
+**Answer: D. Increase sludge withdrawal from the tank**
+
+Increasing withdrawal lowers the blanket so solids do not approach the weir and carry over.
+
+### 86: Operate Equipment (easy)
+
+Why is preliminary treatment placed before primary treatment?
+
+- **A.** To raise the temperature of the wastewater
+- **B.** To lower the BOD before the flow is settled
+- **C.** To protect downstream units from debris and grit
+- **D.** To disinfect the flow before it is settled
+
+**Answer: C. To protect downstream units from debris and grit**
+
+Removing debris and grit first protects clarifiers, pumps, and piping from clogging and abrasion.
+
+### 87: Operate Equipment (medium)
+
+An operator finds the comminutor jammed and flow backing up. What is the appropriate immediate action?
+
+- **A.** Run the comminutor in reverse until it clears
+- **B.** Divert flow to the manual bar screen
+- **C.** Close the plant inlet gate and wait
+- **D.** Raise the influent pumping rate
+
+**Answer: B. Divert flow to the manual bar screen**
+
+Diverting to a backup bar screen keeps flow moving and solids captured while the comminutor is cleared.
+
+### 88: Operate Equipment (easy)
 
 What does detention time in a clarifier describe?
 
 - **A.** How long flow stays in the tank
-- **B.** The time between sludge pumpings
-- **C.** The depth of the sludge blanket
-- **D.** The flow over each foot of weir
+- **B.** The flow over each foot of weir
+- **C.** The time between sludge pumpings
+- **D.** The depth of the sludge blanket
 
 **Answer: A. How long flow stays in the tank**
 
 Detention time is the average period water remains in the tank, which affects how well solids settle.
 
-### 110: Operate Equipment (easy)
+### 89: Operate Equipment (medium)
+
+A primary clarifier mechanism trips offline and the rake stops turning. Why act quickly?
+
+- **A.** The chlorine demand will drop to zero
+- **B.** The effluent weirs will flood right away
+- **C.** The influent flow meter will stop recording
+- **D.** Settled sludge can accumulate and go septic
+
+**Answer: D. Settled sludge can accumulate and go septic**
+
+Without the rake moving sludge to the hopper, solids pile up, compact, and can turn septic, causing problems.
+
+### 90: Operate Equipment (easy)
 
 What is the benefit of even flow distribution to parallel clarifiers?
 
 - **A.** The sludge can then be pumped once a week
-- **B.** The effluent then needs less disinfection
-- **C.** One tank can then be left empty as a spare
-- **D.** Each unit settles its solids effectively
+- **B.** Each unit settles its solids effectively
+- **C.** The effluent then needs less disinfection
+- **D.** One tank can then be left empty as a spare
 
-**Answer: D. Each unit settles its solids effectively**
+**Answer: B. Each unit settles its solids effectively**
 
 Splitting flow evenly keeps each clarifier within its design overflow rate for good settling.
 
-### 111: Operate Equipment (medium)
+### 91: Operate Equipment (medium)
+
+What velocity is a gravity grit channel usually designed to hold?
+
+- **A.** About 5 feet per second
+- **B.** About 0.1 foot per second
+- **C.** About 1 foot per second
+- **D.** About 10 feet per second
+
+**Answer: C. About 1 foot per second**
+
+About 1 foot per second lets sand and gravel settle while most organic solids stay suspended.
+
+### 92: Operate Equipment (medium)
+
+Wastewater moves through a grit channel at 2.5 feet per second. What is the likely result?
+
+- **A.** Grit is carried through to later units
+- **B.** Organic solids settle with the grit
+- **C.** Grit settles sooner than designed
+- **D.** Scum builds up on the channel surface
+
+**Answer: A. Grit is carried through to later units**
+
+At high velocity the sand and grit do not have time to settle and pass to the next units.
+
+### 93: Operate Equipment (medium)
+
+What share of suspended solids does a primary clarifier usually remove?
+
+- **A.** About 20 to 30 percent
+- **B.** About 5 to 10 percent
+- **C.** About 85 to 95 percent
+- **D.** About 50 to 65 percent
+
+**Answer: D. About 50 to 65 percent**
+
+Primary clarifiers typically remove about 50 to 65 percent of suspended solids.
+
+### 94: Operate Equipment (medium)
+
+What detention time is typical for a primary clarifier?
+
+- **A.** About 3 days
+- **B.** About 2 hours
+- **C.** About 12 hours
+- **D.** About 10 minutes
+
+**Answer: B. About 2 hours**
+
+Primary clarifiers are commonly designed for about 1.5 to 2.5 hours at average flow.
+
+### 95: Operate Equipment (medium)
+
+How should collected screenings usually be handled?
+
+- **A.** Spread on the pond banks to dry in the sun
+- **B.** Stored beside the screen until month end
+- **C.** Drained, contained, and hauled to disposal
+- **D.** Ground up and added to the final effluent
+
+**Answer: C. Drained, contained, and hauled to disposal**
+
+Screenings carry pathogens and attract insects, so they are drained, covered, and removed for disposal.
+
+### 96: Operate Equipment (easy)
+
+What is the job of the sludge collector in a primary clarifier?
+
+- **A.** To move settled sludge to the hopper
+- **B.** To lift floating scum over the weir
+- **C.** To add air to the settled sludge
+- **D.** To mix the sludge with the influent
+
+**Answer: A. To move settled sludge to the hopper**
+
+Flights or plows push settled sludge along the floor to a hopper, where it is pumped out.
+
+### 97: Operate Equipment (medium)
 
 Why is a sludge pump run at short, regular intervals instead of once a day?
 
-- **A.** It lets grit settle below the sludge hopper
-- **B.** It keeps the pump motor from wearing evenly
-- **C.** It draws thick sludge before it turns septic
+- **A.** It keeps the pump motor from wearing evenly
+- **B.** It draws thick sludge before it turns septic
+- **C.** It lets grit settle below the sludge hopper
 - **D.** It keeps the pump motor from running hot
 
-**Answer: C. It draws thick sludge before it turns septic**
+**Answer: B. It draws thick sludge before it turns septic**
 
 Frequent short pumping removes thick, fresh sludge and keeps solids from going septic or rising in the tank.
 
-### 112: Operate Equipment (medium)
+### 98: Operate Equipment (medium)
+
+What does an inlet baffle do in a primary clarifier?
+
+- **A.** It slows and spreads the incoming flow
+- **B.** It holds back scum at the effluent weir
+- **C.** It measures the flow into the tank
+- **D.** It pushes sludge toward the hopper
+
+**Answer: A. It slows and spreads the incoming flow**
+
+The inlet baffle breaks up the incoming jet so the flow spreads out and does not short-circuit.
+
+### 99: Operate Equipment (medium)
 
 One side of a clarifier weir has much more flow than the other. What is the likely cause?
 
 - **A.** The scum trough is full
-- **B.** The weir is not level
+- **B.** The influent is too warm
 - **C.** The sludge is too thin
-- **D.** The influent is too warm
+- **D.** The weir is not level
 
-**Answer: B. The weir is not level**
+**Answer: D. The weir is not level**
 
 An unlevel weir draws more flow at the low side, which causes short-circuiting there.
 
-### 113: Operate Equipment (easy)
+### 100: Operate Equipment (easy)
 
 What is the main reason to exercise plant valves and gates on a schedule?
 
 - **A.** To wash grit out of the channels
 - **B.** To lower the pressure in the piping
-- **C.** To keep the flow meter in calibration
-- **D.** To keep them working when they are needed
+- **C.** To keep them working when they are needed
+- **D.** To keep the flow meter in calibration
 
-**Answer: D. To keep them working when they are needed**
+**Answer: C. To keep them working when they are needed**
 
 Valves and gates that are left in one position can seize. Moving them on a schedule keeps them usable.
 
-### 114: Operate Equipment (medium)
+### 101: Operate Equipment (easy)
 
-What should an operator check first when a centrifugal pump runs but moves no water?
+An operator must dispose of screenings collected from the bar screen. Why handle them as a contaminated waste?
 
-- **A.** Whether the motor is a larger size
-- **B.** Whether the pump paint is peeling
-- **C.** Whether the pump has lost its prime
-- **D.** Whether the discharge gauge is new
+- **A.** They can be composted on the plant grounds
+- **B.** They must be returned to the influent flow
+- **C.** They are inert and need no special care
+- **D.** They carry pathogens and must be contained
 
-**Answer: C. Whether the pump has lost its prime**
+**Answer: D. They carry pathogens and must be contained**
 
-A pump with air in the casing or suction line cannot move water until it is primed again.
+Screenings carry pathogens and odors, so they are contained and disposed of as a contaminated solid waste.
 
-### 115: Operate Equipment (medium)
+### 102: Operate Equipment (medium)
+
+What happens if grit is left too long in a grit chamber before it is removed?
+
+- **A.** The clarifier weirs rise out of level
+- **B.** The bar screen upstream runs more often
+- **C.** The channel fills and grit passes downstream
+- **D.** The wastewater becomes too acidic to treat
+
+**Answer: C. The channel fills and grit passes downstream**
+
+Built-up grit narrows the channel, raises the velocity, and lets grit carry through to pumps and tanks.
+
+### 103: Operate Equipment (medium)
 
 What does the packing on a pump shaft do?
 
-- **A.** It limits leakage along the shaft
-- **B.** It balances the weight of the impeller
-- **C.** It increases the speed of the shaft
-- **D.** It connects the shaft to the motor
+- **A.** It balances the weight of the impeller
+- **B.** It limits leakage along the shaft
+- **C.** It connects the shaft to the motor
+- **D.** It increases the speed of the shaft
 
-**Answer: A. It limits leakage along the shaft**
+**Answer: B. It limits leakage along the shaft**
 
 Packing seals the space around the shaft. A slow drip cools and lubricates it.
 
-### 116: Operate Equipment (medium)
+### 104: Operate Equipment (easy)
+
+What is the purpose of skimming scum from a primary clarifier surface regularly?
+
+- **A.** To keep it from carrying into later stages
+- **B.** To hold odors under a sealed surface
+- **C.** To send it back to the influent channel
+- **D.** To raise the overflow rate of the tank
+
+**Answer: A. To keep it from carrying into later stages**
+
+Floating scum is skimmed and removed so it does not carry over into secondary treatment or the effluent.
+
+### 105: Operate Equipment (easy)
+
+What is the job of a bar screen's rake?
+
+- **A.** To lift trapped debris off the bars
+- **B.** To push debris through the bars
+- **C.** To cut debris into smaller pieces
+- **D.** To press the bars closer together
+
+**Answer: A. To lift trapped debris off the bars**
+
+The rake moves along the bars and lifts the screenings into a trough or container.
+
+### 106: Operate Equipment (medium)
 
 Why should bearings not be overfilled with grease?
 
 - **A.** Extra grease thins out and lets the shaft speed up
-- **B.** Extra grease builds up heat and can damage seals
-- **C.** Extra grease raises the discharge pressure of the pump
-- **D.** Extra grease blocks the flow of water to the pump
+- **B.** Extra grease raises the discharge pressure of the pump
+- **C.** Extra grease blocks the flow of water to the pump
+- **D.** Extra grease builds up heat and can damage seals
 
-**Answer: B. Extra grease builds up heat and can damage seals**
+**Answer: D. Extra grease builds up heat and can damage seals**
 
 Too much grease churns and overheats the bearing and can push the seals out. Follow the maker's amount and schedule.
 
-### 117: Operate Equipment (medium)
+### 107: Operate Equipment (medium)
 
-During a brief storm peak, primary effluent TSS rises even though influent TSS stays near its prior value and the sludge blanket stays low. Which change best explains the loss of capture?
+An operator notices a packed-gland sewage pump with no drip from the packing and a hot gland. What does this most likely indicate?
 
-- **A.** A decrease in influent liquid velocity
-- **B.** An increase in surface overflow rate
-- **C.** An increase in hydraulic detention time
-- **D.** A decrease in effluent weir loading
+- **A.** Suction line air leak reducing the pump flow
+- **B.** Packing adjusted too loose, letting air leak into the stuffing box
+- **C.** Packing adjusted too tight, restricting the cooling flow
+- **D.** Discharge valve closed against the running pump
 
-**Answer: B. An increase in surface overflow rate**
+**Answer: C. Packing adjusted too tight, restricting the cooling flow**
 
-Higher flow over the same clarifier surface area raises the surface overflow rate, making it harder to capture slower-settling particles.
+Packing needs a slight drip for lubrication and cooling; a dry, hot gland usually means it is over-tightened.
 
-### 118: Operate Equipment (medium)
+### 108: Operate Equipment (medium)
 
-At steady flow, most primary effluent spills over one short section of a peripheral weir. The water surface is calm and the weir is free of deposits. What should the operator check first?
+Over several months a sewage pump delivers steadily less flow at the same speed and discharge head, with no valve or control changes. Which cause is most consistent?
 
-- **A.** Whether the grit classifier is draining
-- **B.** Whether the sludge pump is cycling
-- **C.** Whether the scum blade is worn
-- **D.** Whether the weir crest is level
+- **A.** A new throttle setting left on the discharge valve
+- **B.** Progressive impeller and wear-ring wear reducing capacity
+- **C.** A one-time blockage lodged against the impeller eye
+- **D.** A gradual rise in the level of the wet well over the same few months
 
-**Answer: D. Whether the weir crest is level**
+**Answer: B. Progressive impeller and wear-ring wear reducing capacity**
 
-A low section of the weir crest draws more flow and can cause uneven collection even when the tank surface looks calm.
+Gradual loss of capacity at the same conditions points to impeller and wear-ring wear widening internal clearances.
 
-### 119: Operate Equipment (medium)
+### 109: Operate Equipment (medium)
 
-A primary clarifier receives steady flow and solids loading, but its sludge blanket rises after a change in the pump timer. Which finding best explains the rise?
+A primary clarifier's surface skimmer moves floatables to a collection point. Where do these floatables normally go next?
 
-- **A.** The daily sludge withdrawal volume decreased
-- **B.** The daily sludge withdrawal volume increased
-- **C.** The surface scum removal frequency decreased
-- **D.** The surface scum removal frequency increased
+- **A.** To a scum pit for removal and further handling
+- **B.** Out through the effluent weir to disinfection
+- **C.** Back to the clarifier inlet for another pass
+- **D.** Into the return activated sludge stream
 
-**Answer: A. The daily sludge withdrawal volume decreased**
+**Answer: A. To a scum pit for removal and further handling**
 
-When sludge withdrawal falls below the rate of solids accumulation, the blanket builds even if the incoming load is unchanged.
+Skimmed scum is directed to a scum pit or well for removal, not returned to the flow or sent to the effluent.
 
-### 120: Operate Equipment (medium)
+### 110: Operate Equipment (medium)
 
-Primary clarification removes most of the settleable solids, but primary effluent still has substantial BOD. Filtered effluent samples also show substantial BOD. What best explains the filtered result?
+What must never be done to a positive displacement pump?
 
-- **A.** Coarse organic debris passes the bar screen
-- **B.** Large sludge particles escape over the weir
-- **C.** Dissolved organic matter passes through settling
-- **D.** Dense mineral grit escapes the grit chamber
+- **A.** Run it at a speed below its rating
+- **B.** Run it with the suction valve open
+- **C.** Run it with a relief valve installed
+- **D.** Run it against a closed discharge valve
 
-**Answer: C. Dissolved organic matter passes through settling**
+**Answer: D. Run it against a closed discharge valve**
 
-Gravity settling removes settleable particles, but dissolved biodegradable material can remain in the effluent and contribute to filtered BOD.
+Pressure rises until something breaks. A relief valve protects the pump and pipe.
 
-### 121: Operate Equipment (medium)
+### 111: Operate Equipment (medium)
 
-Two parallel primary clarifiers carry unequal but steady flows. The operator combines their effluent samples to estimate the TSS concentration of the blended stream. How should the sample volumes be apportioned?
+Which pump lifts sludge or return flow with a rotating open screw?
 
-- **A.** In proportion to each clarifier's surface area
-- **B.** In equal amounts from the two clarifiers
-- **C.** In proportion to each clarifier's effluent flow
-- **D.** In proportion to each clarifier's sludge withdrawal
+- **A.** Turbine pump
+- **B.** Piston pump
+- **C.** Screw pump
+- **D.** Peristaltic pump
 
-**Answer: C. In proportion to each clarifier's effluent flow**
+**Answer: C. Screw pump**
 
-The higher-flow clarifier contributes more water to the blend, so its effluent should make up a larger share of the composite sample.
+Screw pumps move large flows at low head and handle solids well.
 
-### 122: Operate Equipment (hard)
+### 112: Operate Equipment (easy)
 
-Primary effluent TSS rises after an inlet baffle is damaged. At the usual flow, a tracer reaches the outlet much sooner than expected and remains detectable long afterward. What does that pattern suggest?
+At steady influent flow, the level upstream of a mechanical bar screen rises while the downstream level holds steady. What does the growing head difference indicate?
 
-- **A.** Some flow takes a short path while other flow lingers
-- **B.** Flow moves uniformly through the full settling volume
-- **C.** Most flow follows a single path at the expected speed
-- **D.** Flow remains evenly distributed but travels more slowly
+- **A.** Grit is settling in the inlet channel
+- **B.** Debris is blocking the screen openings
+- **C.** The downstream channel is backing up
+- **D.** Wear has enlarged the screen openings
 
-**Answer: A. Some flow takes a short path while other flow lingers**
+**Answer: B. Debris is blocking the screen openings**
 
-Early tracer breakthrough indicates short-circuiting, while the long tail shows that another portion of the flow spends much longer in the tank.
+Debris reduces the open screen area, so more head is needed to pass the same flow across the screen.
 
-### 123: Operate Equipment (hard)
+### 113: Operate Equipment (medium)
 
-Raw influent sampled upstream of a dewatering return stays steady in flow and TSS. During each dewatering run, TSS rises at the primary clarifier inlet downstream of the return and then rises in the effluent. What best explains the pattern?
+Grit settles visibly in a grit chamber, but the deposit grows deeper while little grit reaches the discharge container. What problem best fits?
 
-- **A.** The raw influent carries a solids surge into the clarifier feed
-- **B.** The effluent weir concentrates solids in the clarifier effluent
-- **C.** The sludge collector releases solids into the clarifier effluent
-- **D.** The recycle stream adds suspended solids to the clarifier feed
+- **A.** The upstream screen captures too much debris
+- **B.** The grit washer retains too much organic matter
+- **C.** The chamber velocity is too high to settle grit
+- **D.** The withdrawal system is not removing settled grit
 
-**Answer: D. The recycle stream adds suspended solids to the clarifier feed**
+**Answer: D. The withdrawal system is not removing settled grit**
 
-The increase appears across the return connection while upstream conditions stay steady, pointing to a solids load from the dewatering recycle.
+Settling is occurring, but the growing deposit and low discharge show grit is not being withdrawn effectively.
 
-### 124: Operate Equipment (hard)
-
-After primary sludge pump run times are increased, the withdrawn sludge becomes dilute near the end of each cycle. The blanket is already shallow, and primary effluent TSS is unchanged. Which adjustment is best supported?
-
-- **A.** Raise the pump speed while keeping cycle length
-- **B.** Shorten each cycle while monitoring blanket depth
-- **C.** Add another cycle while keeping the pump speed
-- **D.** Lengthen each cycle while monitoring blanket depth
-
-**Answer: B. Shorten each cycle while monitoring blanket depth**
-
-Dilution late in a cycle suggests the pump is drawing excess water after removing the available concentrated sludge. Shorter cycles can limit that dilution while blanket checks confirm adequate withdrawal.
-
-### 125: Operate Equipment (medium)
-
-Why is a primary sludge pump often a positive displacement type rather than a standard centrifugal pump?
-
-- **A.** It uses no seals or moving parts
-- **B.** It can run dry without being harmed
-- **C.** It mixes air into the sludge as it pumps
-- **D.** It can move thick sludge at a steady rate
-
-**Answer: D. It can move thick sludge at a steady rate**
-
-Thick sludge resists flow. Positive displacement pumps deliver a fixed volume each stroke or turn even against higher pressure.
-
-### 126: Operate Equipment (medium)
-
-How does chemically enhanced primary treatment change what a primary clarifier removes?
-
-- **A.** It captures more fine and colloidal solids
-- **B.** It turns settled solids into biogas
-- **C.** It adds oxygen to the settled wastewater
-- **D.** It removes more dissolved ammonia
-
-**Answer: A. It captures more fine and colloidal solids**
-
-A coagulant and polymer bind fine particles into floc that settles, so TSS, BOD, and phosphorus removal all rise.
-
-### 127: Operate Equipment (medium)
-
-What may happen if the low-level float fails and a pump keeps running?
-
-- **A.** The pump can raise the level to the alarm
-- **B.** The pump can lose prime and overheat
-- **C.** The pump can fill the wet well again
-- **D.** The pump can turn itself into a standby unit
-
-**Answer: B. The pump can lose prime and overheat**
-
-Running dry removes cooling and lubrication, which damages seals and bearings.
-
-### 128: Operate Equipment (medium)
-
-What should an operator check when a pump runs but the level does not drop?
-
-- **A.** The amount of diesel in the generator
-- **B.** The paint and lettering on the hatch
-- **C.** A closed valve, a clog or an air lock
-- **D.** The date on the last inspection tag
-
-**Answer: C. A closed valve, a clog or an air lock**
-
-If the motor turns but the flow is low, something is stopping the liquid from moving.
-
-### 129: Operate Equipment (medium)
-
-What does a pump that vibrates more than usual suggest?
-
-- **A.** A wet well that has just been cleaned
-- **B.** A motor that is running at low cost
-- **C.** A clog, worn bearing or misalignment
-- **D.** A valve that has been fully opened
-
-**Answer: C. A clog, worn bearing or misalignment**
-
-Rags on the impeller, bad bearings and poor alignment all cause vibration and need attention.
-
-### 130: Operate Equipment (medium)
+### 114: Operate Equipment (medium)
 
 Two alternating pumps have run times of 90 hours and 30 hours for the month. What should be checked first?
 
-- **A.** Whether the alternator is working
+- **A.** Whether the hatch is locked
 - **B.** Whether the wet well is too deep
-- **C.** Whether the hatch is locked
+- **C.** Whether the alternator is working
 - **D.** Whether the vent is large enough
 
-**Answer: A. Whether the alternator is working**
+**Answer: C. Whether the alternator is working**
 
 Alternating pumps should have similar hours. A large gap points to the alternator, a clog or a wrong setting.
 
-### 131: Screens and comminutors (medium)
+### 115: Operate Equipment (medium)
 
-How does a comminutor differ from a bar screen in handling solids?
+A blower's discharge pressure is higher than normal and the air flow is low. What is the likely cause?
 
-- **A.** It dries solids into a cake for hauling
-- **B.** It floats solids to a surface skimmer trough
-- **C.** It dissolves solids with a chemical dose
-- **D.** It cuts solids into smaller pieces in the flow
+- **A.** Clogged diffusers or a closed air valve
+- **B.** A break in the air pipe near the tank
+- **C.** A belt that has come off of the pulley
+- **D.** An air filter that was changed that day
 
-**Answer: D. It cuts solids into smaller pieces in the flow**
+**Answer: A. Clogged diffusers or a closed air valve**
 
-A comminutor shreds large solids in place rather than removing them like a screen.
+A restriction downstream makes the blower push harder while less air gets through.
 
-### 132: Screens and comminutors (easy)
+### 116: Operate Equipment (medium)
 
-What is the main job of a bar screen at the head of a plant?
+A blower's discharge pressure has dropped, and the tank has little mixing. What should be looked for?
 
-- **A.** To settle fine grit into a collection hopper
-- **B.** To remove large debris before downstream units
-- **C.** To raise the pH of the incoming wastewater
-- **D.** To add dissolved oxygen to the raw sewage
+- **A.** A diffuser that has become clogged
+- **B.** A broken air line or a slipping belt
+- **C.** A water level that has risen in the tank
+- **D.** A valve that has been closed too far
 
-**Answer: B. To remove large debris before downstream units**
+**Answer: B. A broken air line or a slipping belt**
 
-A bar screen catches rags, sticks and large solids that could damage pumps and clog units.
+Low pressure means that air is escaping or that the blower is not turning at full speed.
 
-### 133: Pump types and operation (hard)
+### 117: Operate Equipment (easy)
 
-Why should a pump not be run with its discharge valve closed for a long period?
+How often should a blower's inlet air filter be checked?
 
-- **A.** It can overheat the liquid and damage the pump casing
-- **B.** It causes the impeller to lose its balance, but only when the pump is off
-- **C.** It increases the level of the wet well so that the pump runs dry
-- **D.** It makes the motor run slower, which lowers the flow to the plant
+- **A.** Each time that the chlorine tablets are changed
+- **B.** At regular intervals, and more often in dusty places
+- **C.** Once in the life of the blower when it is replaced
+- **D.** Only when the effluent fails a bacteria test
 
-**Answer: A. It can overheat the liquid and damage the pump casing**
+**Answer: B. At regular intervals, and more often in dusty places**
 
-Running a pump against a closed valve heats the trapped liquid and can damage the pump. The other choices describe effects that do not follow from this condition.
+A dirty filter starves the blower, raises its heat and cuts the air to the tank.
 
-### 134: Pump types and operation (medium)
+### 118: Operate Equipment (medium)
 
-Which pump type is most common for moving raw wastewater that carries solids?
+How should the drive belts on a blower be replaced?
 
-- **A.** A precise metering pump sized for acid feed
-- **B.** A centrifugal pump with a non-clog impeller
-- **C.** A hand diaphragm pump kept for sampling
-- **D.** A small peristaltic pump used for polymer
+- **A.** With the blower turning at a low speed
+- **B.** One at a time, as each of them breaks
+- **C.** With any belts that are close in length
+- **D.** As a matched set, with the tension set
 
-**Answer: B. A centrifugal pump with a non-clog impeller**
+**Answer: D. As a matched set, with the tension set**
 
-Non-clog centrifugal pumps handle solids-bearing raw wastewater; metering and peristaltic pumps dose chemicals.
+Matched belts share the load. A new belt next to old ones carries too much and fails early.
 
-### 135: Scum handling (medium)
+### 119: Operate Equipment (easy)
 
-Why does a primary clarifier skim and remove floating scum rather than let it stay on the surface?
+A lift station's high-level alarm sounds. What should the operator check first?
 
-- **A.** Scum provides the alkalinity the plant needs
-- **B.** Scum settles into a useful primary sludge stream
-- **C.** Scum helps disinfect the clarifier water surface
-- **D.** Scum would carry over and foul later units
+- **A.** Whether the pumps have power and are running
+- **B.** Whether the effluent residual is above the limit
+- **C.** Whether the aeration tank has the right color
+- **D.** Whether the sludge hauler has sent the bill
 
-**Answer: D. Scum would carry over and foul later units**
+**Answer: A. Whether the pumps have power and are running**
 
-Floating scum must be skimmed and handled, or it carries over and fouls downstream processes and weirs.
+A high level means that flow in is more than flow out, so pump operation comes first.
 
-### 136: Primary overload (medium)
+### 120: Operate Equipment (easy)
 
-A primary clarifier is pushing solids over the weir during the morning peak. Which action reduces the carryover?
+Why does a small lift station have two pumps?
 
-- **A.** Stop pumping the primary sludge until overnight
-- **B.** Add a chlorine dose at the primary clarifier inlet
-- **C.** Pump the primary sludge more often during the peak
-- **D.** Raise the influent flow to the overloaded clarifier
+- **A.** Two pumps keep the wet well from ever filling up
+- **B.** Two pumps are needed to lift the wet well's cover
+- **C.** One can carry the flow if the other one fails
+- **D.** One pumps clean water while the other pumps grit
 
-**Answer: C. Pump the primary sludge more often during the peak**
+**Answer: C. One can carry the flow if the other one fails**
 
-Pumping sludge more frequently during the peak keeps the blanket low so solids do not wash over the weir.
+A standby pump keeps the station working during a failure or repair.
 
-### 137: Grit disposal (easy)
+### 121: Operate Equipment (easy)
 
-How is grit removed from an aerated grit chamber typically handled?
+What do float switches do in a wet well?
 
-- **A.** Digested together with the raw primary sludge
-- **B.** Discharged along with the final plant effluent
-- **C.** Returned to the aeration basin as added feed
-- **D.** Washed, dewatered, and hauled to a landfill
+- **A.** Keep the grease from sticking to the walls
+- **B.** Measure the chlorine that is left in the water
+- **C.** Start and stop the pumps as the level changes
+- **D.** Hold the pump in place while it is running
 
-**Answer: D. Washed, dewatered, and hauled to a landfill**
+**Answer: C. Start and stop the pumps as the level changes**
 
-Grit is washed to strip organics, dewatered, and hauled to a landfill, protecting downstream units from its abrasive load.
+Floats tip at set levels and send the signal to start, stop or sound the alarm.
 
-### 138: Sedimentation basins and Imhoff tanks (easy)
+### 122: Operate Equipment (medium)
 
-What is removed in a primary clarifier under normal operation?
+A float switch is coated with grease and hangs at an angle. What can happen?
 
-- **A.** Settleable solids and floating scum
-- **B.** Nitrogen gas and carbon dioxide
-- **C.** Chlorine residual and excess acid
-- **D.** Dissolved salts and soluble metals
+- **A.** The pump may not start or stop when it should
+- **B.** The pump may turn faster than it was built for
+- **C.** The power company may cut the station's supply
+- **D.** The wet well may fill with clean groundwater
 
-**Answer: A. Settleable solids and floating scum**
+**Answer: A. The pump may not start or stop when it should**
 
-Primary clarifiers remove settleable solids to the bottom and scum at the surface.
+Grease and tangled cords keep a float from tipping, which leads to overflow or a pump that runs dry.
 
-### 139: Comminutor (medium)
+### 123: Operate Equipment (easy)
+
+A small submersible pump hums but does not move water. What should be done first?
+
+- **A.** Reach in and feel for the impeller
+- **B.** Pour grease remover into the well
+- **C.** Turn the pump on and off quickly
+- **D.** Shut off and lock out the power
+
+**Answer: D. Shut off and lock out the power**
+
+The pump may be jammed with rags. Power is isolated before anyone lifts or clears it.
+
+### 124: Operate Equipment (medium)
+
+Why is a check valve placed on each lift station pump's discharge?
+
+- **A.** To measure the flow that leaves the wet well each day
+- **B.** To stop flow from running back when the pump is off
+- **C.** To let the operator add chlorine to the force main
+- **D.** To grind up any rags that pass through the pump
+
+**Answer: B. To stop flow from running back when the pump is off**
+
+Without it, the force main and the other pump would push wastewater back into the wet well.
+
+### 125: Operate Equipment (medium)
+
+Pump run hours at a lift station have gone up, but flow has not. What does this suggest?
+
+- **A.** A lower level in the wet well
+- **B.** A new pump with greater output
+- **C.** A shorter force main than before
+- **D.** A worn or partly clogged pump
+
+**Answer: D. A worn or partly clogged pump**
+
+A pump that moves less each minute must run longer to handle the same flow.
+
+### 126: Operate Equipment (easy)
+
+What should be recorded at each visit for pumps and blowers?
+
+- **A.** Run hours, amps, unusual noise and work done
+- **B.** Rainfall in the next county and the wind speed
+- **C.** Names of customers and the number of homes served
+- **D.** Paint color, brand, purchase price and shop hours
+
+**Answer: A. Run hours, amps, unusual noise and work done**
+
+These records show wear early and support maintenance decisions.
+
+### 127: Operate Equipment (medium)
+
+The control panel's breaker for a pump trips each time it is reset. What is the right response?
+
+- **A.** Reset it until it stays in by itself
+- **B.** Leave it off and have the cause found
+- **C.** Hold the breaker in place with a clamp
+- **D.** Replace it with a much larger breaker
+
+**Answer: B. Leave it off and have the cause found**
+
+Repeated trips point to a fault such as a short or jammed pump, and forcing it risks fire or shock.
+
+### 128: Operate Equipment (medium)
+
+What is the purpose of a comminutor bypass channel with a manual bar screen?
+
+- **A.** To collect the scum from the clarifier surface
+- **B.** To double the plant's flow on ordinary days
+- **C.** To pass flow safely while the unit is repaired
+- **D.** To store the waste sludge until it is hauled
+
+**Answer: C. To pass flow safely while the unit is repaired**
+
+The bypass keeps wastewater moving and still catches large debris when the machine is down.
+
+### 129: Operate Equipment (easy)
+
+A blower's oil level is low, and the housing is hot. What should the operator do?
+
+- **A.** Add cold water to the oil until it cools down
+- **B.** Run it faster so that more air passes over it
+- **C.** Stop it, let it cool and add the right oil
+- **D.** Leave it alone until the next yearly service
+
+**Answer: C. Stop it, let it cool and add the right oil**
+
+Low oil lets metal parts rub and overheat, so the unit is stopped before damage gets worse.
+
+### 130: Operate Equipment (easy)
+
+Why should the duty blower and the standby blower be switched on a schedule?
+
+- **A.** Both stay ready, and the wear is shared
+- **B.** Both run at once, so that the air is doubled
+- **C.** One can be sold when the other is worn out
+- **D.** One rusts, so that the other lasts forever
+
+**Answer: A. Both stay ready, and the wear is shared**
+
+Alternating keeps each unit in working order and shows a problem before the spare is needed.
+
+### 131: Operate Equipment (easy)
+
+A package plant's blower room has an air filter that is black with dust. What will happen if it is left?
+
+- **A.** The clarifier gets more air and mixes too much
+- **B.** The chlorine tablets dissolve at a faster rate
+- **C.** The return sludge line fills with clear water
+- **D.** The blower gets less air and runs hotter
+
+**Answer: D. The blower gets less air and runs hotter**
+
+A blocked filter starves the blower, so the tank gets less oxygen and the blower overheats.
+
+### 132: Operate Equipment (easy)
+
+What does the timer on a small plant's blower control?
+
+- **A.** How much chlorine enters the contact tank
+- **B.** How long air is on and off each day
+- **C.** How many gallons flow through the plant
+- **D.** How fast sludge falls in the clarifier
+
+**Answer: B. How long air is on and off each day**
+
+Timed air saves power while keeping enough oxygen for the organisms.
+
+### 133: Operate Equipment (medium)
+
+A surge tank ahead of a package plant has a pump that will not shut off. What may be wrong?
+
+- **A.** The low level float is stuck or tangled
+- **B.** The chlorine feeder is out of tablets
+- **C.** The blower timer is set for too few hours
+- **D.** The clarifier skimmer is set too high
+
+**Answer: A. The low level float is stuck or tangled**
+
+A stuck float keeps calling for the pump after the tank is empty.
+
+### 134: Comminutor (medium)
 
 Why are velocity and level kept in range in a Parshall flume at the headworks?
 
-- **A.** So the screens can be cleaned less often
-- **B.** So that grit settles inside the flume throat
-- **C.** So the depth reading gives an accurate flow
+- **A.** So that grit settles inside the flume throat
+- **B.** So the depth reading gives an accurate flow
+- **C.** So the screens can be cleaned less often
 - **D.** So that scum collects above the flume
 
-**Answer: C. So the depth reading gives an accurate flow**
+**Answer: B. So the depth reading gives an accurate flow**
 
 A flume works from the upstream depth. High downstream water that submerges the throat makes the reading wrong unless corrected.
 
-### 140: Headworks safety (medium)
+### 135: Headworks safety (medium)
 
 Why is hydrogen sulfide a special concern at the headworks and in influent wet wells?
 
 - **A.** It is harmless but carries a very strong odor
-- **B.** It is toxic and collects in low enclosed areas
-- **C.** It raises the dissolved oxygen in the raw flow
-- **D.** It is lighter than air and vents off quickly
+- **B.** It raises the dissolved oxygen in the raw flow
+- **C.** It is lighter than air and vents off quickly
+- **D.** It is toxic and collects in low enclosed areas
 
-**Answer: B. It is toxic and collects in low enclosed areas**
+**Answer: D. It is toxic and collects in low enclosed areas**
 
 Hydrogen sulfide is toxic and heavier than air, collecting in wells and channels, so atmospheric testing precedes entry.
 
-### 141: Bar screen (medium)
+### 136: Pump types and operation (hard)
 
-What is the danger of closing a discharge valve while a progressing cavity pump is running?
+Why should a pump not be run with its discharge valve closed for a long period?
 
-- **A.** Pressure can build until a pipe or the pump fails
-- **B.** The pump can lose its prime and fill with air
-- **C.** The motor can turn backward and drain the line
-- **D.** The sludge can settle out and turn to grit
+- **A.** It increases the level of the wet well so that the pump runs dry
+- **B.** It causes the impeller to lose its balance, but only when the pump is off
+- **C.** It can overheat the liquid and damage the pump casing
+- **D.** It makes the motor run slower, which lowers the flow to the plant
 
-**Answer: A. Pressure can build until a pipe or the pump fails**
+**Answer: C. It can overheat the liquid and damage the pump casing**
 
-Positive displacement pumps keep pushing. A closed valve can burst a pipe or damage the stator, so relief protection is used.
+Running a pump against a closed valve heats the trapped liquid and can damage the pump. The other choices describe effects that do not follow from this condition.
 
-### 142: Influent flow spike (medium)
+### 137: Pump types and operation (hard)
 
-A sudden flow spike hits the headworks at night with no rain. What should the operator suspect first?
+Two identical pumps run in parallel and do not double the flow at the same head. Why?
 
-- **A.** A loss of chlorine residual at the outfall
-- **B.** A rise in the digester gas holder pressure
-- **C.** A drop in the plant's influent pump speed
-- **D.** An inflow source such as a line flush or break
+- **A.** The two units split the discharge pressure, reducing the output of each one.
+- **B.** The second unit sends part of its output backward through the first unit's discharge branch.
+- **C.** Parallel pumps deliver the same flow regardless of the head in the line.
+- **D.** The system curve rises with flow, so the added pump works against higher head.
 
-**Answer: D. An inflow source such as a line flush or break**
+**Answer: D. The system curve rises with flow, so the added pump works against higher head.**
 
-A dry-weather flow spike points to an inflow event such as a hydrant or main flush, a tank drain, or a line break.
+Higher flow raises friction losses, so the combined flow rises less than double. The pumps operate on the system curve.
 
-### 143: Reading and using gauges and meters (easy)
+### 138: Screening (easy)
 
-A pressure gauge on a jetter reads in which units?
+What is a sign of a worn or damaged screen?
 
-- **A.** Cubic yards (yd3)
-- **B.** Pounds per square inch (psi)
-- **C.** Degrees of slope (deg)
-- **D.** Feet per second (fps) of water velocity
+- **A.** Debris passes through the openings, and the screen bars show gaps or bends.
+- **B.** The upstream channel level climbs as the screenings build up between cleanings.
+- **C.** The rake chain stretches a little each week, so the rake starts to lag behind the screen.
+- **D.** The screen makes a humming sound when it is turned on and off.
 
-**Answer: B. Pounds per square inch (psi)**
+**Answer: A. Debris passes through the openings, and the screen bars show gaps or bends.**
 
-A psi reading shows the pressure of the water supplied to the hose and nozzle.
+Gaps and bent bars let debris pass. Bypassing the screen can damage downstream equipment.
 
-### 144: Reading and using gauges and meters (hard)
+### 139: Grit removal (medium)
+
+Why is grit separated from its attached matter in a washer?
+
+- **A.** Grit washers remove the odor from the wastewater before it is sampled.
+- **B.** Organic material clings to grit and makes the grit heavier to lift.
+- **C.** Washing removes organic material clinging to grit, which lowers odor.
+- **D.** The washer dissolves the grit's coating so the discharge flows more evenly to the bin.
+
+**Answer: C. Washing removes organic material clinging to grit, which lowers odor.**
+
+Clean grit handles better and produces less odor. Organic material is removed and handled separately.
+
+### 140: Pumps and portable equipment (hard)
+
+What does a self-priming pump do?
+
+- **A.** Fills itself with chemicals before the pump is used for the first time
+- **B.** Removes air from its suction line on its own to start pumping
+- **C.** Starts itself when the wet well level rises
+- **D.** Runs in either direction without changing the motor wiring
+
+**Answer: B. Removes air from its suction line on its own to start pumping**
+
+Air in the suction line stops many pumps from moving liquid. A self-priming type clears the air and draws the liquid in.
+
+### 141: Reading and using gauges and meters (medium)
+
+Which gauge shows both pressure and vacuum on a pump suction line?
+
+- **A.** A compound gauge
+- **B.** A rain gauge
+- **C.** A float gauge
+- **D.** A tape gauge
+
+**Answer: A. A compound gauge**
+
+A compound gauge reads above and below atmospheric pressure, so it can show suction on the intake side.
+
+### 142: Reading and using gauges and meters (hard)
 
 What is the difference between a flow rate reading and a totalizer reading on a flow meter?
 
 - **A.** They both show gas levels near the meter housing
-- **B.** Rate shows volume stored in the pipe while the totalizer shows the pressure
-- **C.** Rate shows the flow at the moment, while the totalizer shows the volume passed
-- **D.** They both show the pipe size at the meter location
+- **B.** They both show the pipe size at the meter location
+- **C.** Rate shows volume stored in the pipe while the totalizer shows the pressure
+- **D.** Rate shows the flow at the moment, while the totalizer shows the volume passed
 
-**Answer: C. Rate shows the flow at the moment, while the totalizer shows the volume passed**
+**Answer: D. Rate shows the flow at the moment, while the totalizer shows the volume passed**
 
 A rate reading, such as gpm, is instantaneous, while a totalizer adds up the gallons that have passed over time.
 
-### 145: Reading and using gauges and meters (medium)
+### 143: Reading and using gauges and meters (medium)
 
 What does a gas meter's gas-reading alarm tell the user?
 
 - **A.** The pipe ahead is full of water
-- **B.** The work area is clear and the job is complete
-- **C.** The meter battery is fully charged and the unit is ready for use
-- **D.** The atmosphere has reached a set warning level
+- **B.** The atmosphere has reached a set warning level
+- **C.** The work area is clear and the job is complete
+- **D.** The meter battery is fully charged and the unit is ready for use
 
-**Answer: D. The atmosphere has reached a set warning level**
+**Answer: B. The atmosphere has reached a set warning level**
 
 A gas-reading alarm means a reading went past a preset limit, which is a signal to follow the crew training and safety plan.
 
-### 146: Pumps and portable equipment (hard)
-
-What does a self-priming pump do?
-
-- **A.** Removes air from its suction line on its own to start pumping
-- **B.** Starts itself when the wet well level rises
-- **C.** Fills itself with chemicals before the pump is used for the first time
-- **D.** Runs in either direction without changing the motor wiring
-
-**Answer: A. Removes air from its suction line on its own to start pumping**
-
-Air in the suction line stops many pumps from moving liquid. A self-priming type clears the air and draws the liquid in.
-
-### 147: Pumps and portable equipment (medium)
-
-What work is a diaphragm pump well suited to?
-
-- **A.** Reading the flow rate at a manhole
-- **B.** Pumping gritty water and solids
-- **C.** Sending a locate signal down a pipe
-- **D.** Supplying high-pressure jetting water
-
-**Answer: B. Pumping gritty water and solids**
-
-A diaphragm pump handles muddy, gritty water well and can run dry briefly, so it suits trench and sump dewatering.
-
-### 148: Pump removal and bypass pumping (medium)
+### 144: Pump removal and bypass pumping (medium)
 
 Why are wet wells cleaned and pumps checked for rags and debris during maintenance?
 
-- **A.** Buildup mostly causes odor and does not affect pumps
-- **B.** Rags coat the impeller and reduce wear between services
+- **A.** Debris lowers the level setting on the float switch
+- **B.** Buildup mostly causes odor and does not affect pumps
 - **C.** Buildup can clog pumps and cut output
-- **D.** Debris lowers the level setting on the float switch
+- **D.** Rags coat the impeller and reduce wear between services
 
 **Answer: C. Buildup can clog pumps and cut output**
 
 Solids and rags collect in wet wells and plug impellers, so cleaning protects pump performance.
 
-### 149: Package Plants and Disinfection (easy)
+### 145: Package Plants and Disinfection (easy)
+
+A wind blows steadily from west to east across a pond. Where should the operator first look for a buildup of floating scum?
+
+- **A.** Along the north bank of the pond
+- **B.** Along the south bank of the pond
+- **C.** Along the west bank of the pond
+- **D.** Along the east bank of the pond
+
+**Answer: D. Along the east bank of the pond**
+
+Wind drives surface water and floating material toward the downwind bank, which is the east bank in this case.
+
+### 146: Package Plants and Disinfection (medium)
+
+Pond flow stays steady, but influent BOD rises for several days. Predawn dissolved oxygen drops and odors become more noticeable. Which explanation best fits the observations?
+
+- **A.** More incoming organic matter raises microbial oxygen demand
+- **B.** Reduced organic loading limits the bacterial use of oxygen
+- **C.** Lower hydraulic loading gives algae more time to add oxygen
+- **D.** Stronger daytime photosynthesis raises the oxygen supply
+
+**Answer: A. More incoming organic matter raises microbial oxygen demand**
+
+At the same flow, higher influent BOD means a greater organic load. Microorganisms consume more oxygen as they break down that material.
+
+### 147: Package Plants and Disinfection (medium)
+
+In winter, a facultative pond shows poorer soluble BOD removal even though influent strength, flow, and pond depth are similar to summer conditions. What is a likely seasonal cause?
+
+- **A.** Colder water speeds bacterial oxidation of organics
+- **B.** Colder water slows biological breakdown of organics
+- **C.** Colder water reduces the nominal detention time
+- **D.** Colder water increases the incoming organic load
+
+**Answer: B. Colder water slows biological breakdown of organics**
+
+Lower temperatures generally slow microbial activity. Treatment can therefore decline even when the organic load and nominal detention time are unchanged.
+
+### 148: Package Plants and Disinfection (easy)
 
 An operator traces the return activated sludge (RAS) line from the secondary clarifier. What is the purpose of this flow?
 
-- **A.** Return thickened waste to aeration
-- **B.** Return primary sludge to aeration
-- **C.** Return clarified effluent to aeration
-- **D.** Return settled biomass to aeration
+- **A.** Return primary sludge to aeration
+- **B.** Return clarified effluent to aeration
+- **C.** Return settled biomass to aeration
+- **D.** Return thickened waste to aeration
 
-**Answer: D. Return settled biomass to aeration**
+**Answer: C. Return settled biomass to aeration**
 
 RAS carries settled biomass back to the aeration basin so it can continue treating incoming wastewater.
 
-### 150: Package Plants and Disinfection (easy)
+### 149: Package Plants and Disinfection (easy)
 
 The aeration basin solids inventory has been increasing because biomass production exceeds solids losses. Which adjustment directly increases the amount of solids deliberately removed from the activated sludge system?
 
-- **A.** Increase the waste activated sludge flow
-- **B.** Increase the mixed liquor recycle flow
+- **A.** Increase the mixed liquor recycle flow
+- **B.** Increase the return activated sludge flow
 - **C.** Increase the aeration basin airflow rate
-- **D.** Increase the return activated sludge flow
+- **D.** Increase the waste activated sludge flow
 
-**Answer: A. Increase the waste activated sludge flow**
+**Answer: D. Increase the waste activated sludge flow**
 
 Waste activated sludge leaves the process. Return sludge and internal recycle move solids within the process rather than removing them.
 
+### 150: Package Plants and Disinfection (easy)
+
+A blower is running, but the operator wants to know how much dissolved oxygen is available in the mixed liquor at the end of the basin. Which reading answers that question?
+
+- **A.** Dissolved oxygen at the basin outlet
+- **B.** Oxygen in the air above the basin
+- **C.** Pressure at the blower discharge
+- **D.** Airflow through the basin air header
+
+**Answer: A. Dissolved oxygen at the basin outlet**
+
+The dissolved oxygen reading measures oxygen in the water at that location. Airflow and pressure describe air delivery rather than the resulting oxygen concentration.
+
 ### 151: Package Plants and Disinfection (medium)
+
+Secondary effluent TSS spikes during storm flow and drops when flow subsides. Settleometer results remain good, and the basin MLSS and dissolved oxygen stay near normal. What should the operator check first?
+
+- **A.** Ammonia oxidation loss during peak flow
+- **B.** Aeration basin oxygen depletion during peak flow
+- **C.** Secondary clarifier loading during peak flow
+- **D.** Settling deterioration from filamentous growth
+
+**Answer: C. Secondary clarifier loading during peak flow**
+
+A clarifier can carry solids over its weirs at peak flow even when the mixed liquor settles well in a batch test.
+
+### 152: Package Plants and Disinfection (medium)
+
+Primary effluent flow and BOD concentration stay steady, but the aeration basin MLVSS inventory drops. How does that change the food-to-microorganism ratio?
+
+- **A.** It falls because the biomass inventory falls
+- **B.** It rises because the biomass inventory falls
+- **C.** It rises because the food loading increases
+- **D.** It stays steady because the food loading holds
+
+**Answer: B. It rises because the biomass inventory falls**
+
+The same daily BOD load is applied to a smaller mass of MLVSS, so the food load per pound of biomass increases.
+
+### 153: Package Plants and Disinfection (medium)
 
 An oxidation ditch uses a looped channel and aerators that help move the mixed liquor. Besides supplying oxygen, what is the main purpose of maintaining channel velocity?
 
-- **A.** Increase grit deposition before the clarifier inlet
-- **B.** Promote floc settling as mixed liquor circulates
+- **A.** Promote floc settling as mixed liquor circulates
+- **B.** Increase grit deposition before the clarifier inlet
 - **C.** Keep biomass suspended as mixed liquor circulates
 - **D.** Concentrate return sludge before it reenters the ditch
 
@@ -1967,85 +1993,137 @@ An oxidation ditch uses a looped channel and aerators that help move the mixed l
 
 Channel circulation keeps biomass in suspension and helps distribute it through the ditch. Sludge settling is intended to take place in the clarifier.
 
-### 152: Package Plants and Disinfection (medium)
+### 154: Package Plants and Disinfection (easy)
 
-A plant with filamentous bulking adds a small aerobic selector where primary effluent first mixes with return sludge. What condition is the selector intended to create?
+A trainee asks why the plant pumps return activated sludge from the secondary clarifier to the aeration basin. What is the main process control purpose?
 
-- **A.** A short low-food zone favoring filamentous bacteria
-- **B.** A short high-food zone favoring floc-forming bacteria
-- **C.** A quiet settling zone separating dense biological floc
-- **D.** A long stabilization zone consuming stored organics
+- **A.** Maintain biomass in the aeration basin.
+- **B.** Increase water storage in the clarifier.
+- **C.** Control waste sludge feed to the thickener.
+- **D.** Reduce organic loading to the aeration basin.
 
-**Answer: B. A short high-food zone favoring floc-forming bacteria**
+**Answer: A. Maintain biomass in the aeration basin.**
 
-A brief period of high food availability can favor floc-forming organisms that take up readily available substrate quickly, helping control some types of filamentous bulking.
+Return activated sludge brings settled microorganisms back to the aeration basin, where they continue treating incoming wastewater.
 
-### 153: Package Plants and Disinfection (easy)
+### 155: Package Plants and Disinfection (medium)
+
+An operator must raise the MLSS held under aeration. Which routine change moves the system toward that goal?
+
+- **A.** Reduce the return activated sludge flow
+- **B.** Reduce the rate of waste activated sludge
+- **C.** Increase the rate of waste activated sludge
+- **D.** Increase the plant influent flow rate
+
+**Answer: B. Reduce the rate of waste activated sludge**
+
+Wasting less sludge leaves more biomass in the system, so the MLSS inventory climbs over time.
+
+### 156: Package Plants and Disinfection (medium)
+
+What is the danger of leaving an aeration basin's air off for several hours?
+
+- **A.** The basin can lose its alkalinity to the air
+- **B.** The diffusers can grow larger bubbles
+- **C.** The mixed liquor can turn into digested sludge
+- **D.** The biomass can turn septic and release odors
+
+**Answer: D. The biomass can turn septic and release odors**
+
+Without air the bacteria use up the oxygen, solids settle, and the sludge turns septic. Treatment may suffer for days.
+
+### 157: Package Plants and Disinfection (medium)
+
+A plant running extended aeration operates at a long sludge age compared with a conventional plant. What operating result follows from that long sludge age?
+
+- **A.** A larger primary clarifier is required
+- **B.** A shorter aeration time is needed
+- **C.** Less waste sludge is produced per day
+- **D.** More waste sludge is produced per day
+
+**Answer: C. Less waste sludge is produced per day**
+
+Extended aeration holds biomass longer, so more cell material is oxidized and less waste sludge is generated.
+
+### 158: Package Plants and Disinfection (easy)
 
 What provides most of the oxygen in a facultative pond's upper layer?
 
 - **A.** Wind mixing at the pond banks
-- **B.** Release from the bottom sludge
-- **C.** Algae through photosynthesis
-- **D.** Oxygen in the raw wastewater
+- **B.** Algae through photosynthesis
+- **C.** Oxygen in the raw wastewater
+- **D.** Release from the bottom sludge
 
-**Answer: C. Algae through photosynthesis**
+**Answer: B. Algae through photosynthesis**
 
 Algae produce oxygen by photosynthesis in the aerobic upper layer of a facultative pond.
 
-### 154: Package Plants and Disinfection (medium)
+### 159: Package Plants and Disinfection (medium)
 
 A facultative pond develops a strong odor and a grayish surface in early spring. What is the most likely cause?
 
-- **A.** Reduced algae activity and more anaerobic conditions
-- **B.** Too high a pH from heavy algae growth
-- **C.** Too little organic load and more dissolved oxygen
-- **D.** Too much dissolved oxygen at the surface
+- **A.** Too much dissolved oxygen at the surface
+- **B.** Too little organic load and more dissolved oxygen
+- **C.** Too high a pH from heavy algae growth
+- **D.** Reduced algae activity and more anaerobic conditions
 
-**Answer: A. Reduced algae activity and more anaerobic conditions**
+**Answer: D. Reduced algae activity and more anaerobic conditions**
 
 Cold, low-light conditions cut algal oxygen production, so the pond shifts anaerobic and odors increase.
 
-### 155: Package Plants and Disinfection (easy)
+### 160: Package Plants and Disinfection (easy)
 
 Why is water-level control important in stabilization ponds?
 
-- **A.** It sets the BOD of the influent
-- **B.** It affects detention time and treatment
+- **A.** It affects detention time and treatment
+- **B.** It sets the BOD of the influent
 - **C.** It sets the pH of the pond contents
 - **D.** It sets the color of the effluent
 
-**Answer: B. It affects detention time and treatment**
+**Answer: A. It affects detention time and treatment**
 
 Water level and depth influence detention time, which affects how completely the pond treats the waste.
 
-### 156: Package Plants and Disinfection (easy)
+### 161: Package Plants and Disinfection (medium)
+
+An operator sees heavy floating mats of algae and scum on a pond. Why manage or remove them?
+
+- **A.** They keep the bottom layer aerobic
+- **B.** They use up the grit settled in the pond
+- **C.** They raise the pond's water level
+- **D.** They can wash out and raise effluent solids
+
+**Answer: D. They can wash out and raise effluent solids**
+
+Floating mats can break up and leave over the outlet, increasing effluent TSS and BOD, so they are managed.
+
+### 162: Package Plants and Disinfection (easy)
 
 What is a common sign of good treatment in a facultative pond?
 
-- **A.** A gray color with rising bubbles
-- **B.** A dark color with little odor
-- **C.** A thick mat of floating scum
-- **D.** A green color from healthy algae
+- **A.** A dark color with little odor
+- **B.** A gray color with rising bubbles
+- **C.** A green color from healthy algae
+- **D.** A thick mat of floating scum
 
-**Answer: D. A green color from healthy algae**
+**Answer: C. A green color from healthy algae**
 
 A green color indicates an active algal population producing oxygen, a sign of healthy pond function.
 
-### 157: Package Plants and Disinfection (medium)
+### 163: Package Plants and Disinfection (medium)
 
 Short-circuiting is suspected in a large pond. What does short-circuiting do to treatment?
 
-- **A.** It lengthens the time for settling
+- **A.** It cuts the effective detention time
 - **B.** It raises the pond's water level
-- **C.** It cuts the effective detention time
-- **D.** It adds dissolved oxygen to the pond
+- **C.** It adds dissolved oxygen to the pond
+- **D.** It lengthens the time for settling
 
-**Answer: C. It cuts the effective detention time**
+**Answer: A. It cuts the effective detention time**
 
 Short-circuiting lets water bypass much of the pond, reducing effective detention and treatment.
 
-### 158: Package Plants and Disinfection (easy)
+### 164: Package Plants and Disinfection (easy)
 
 Why are multiple ponds often operated in series?
 
@@ -2058,239 +2136,161 @@ Why are multiple ponds often operated in series?
 
 Ponds in series provide staged treatment, improving removal compared with a single pond.
 
-### 159: Package Plants and Disinfection (easy)
-
-What is the main treatment mechanism for pathogens in a long-detention pond?
-
-- **A.** Removal with the algae at the outlet
-- **B.** Capture in the bottom sludge layer
-- **C.** Exposure to high oxygen in the inlet
-- **D.** Natural die-off over time
-
-**Answer: D. Natural die-off over time**
-
-Long detention, sunlight, and a hostile environment cause natural pathogen die-off in ponds.
-
-### 160: Package Plants and Disinfection (easy)
-
-What is one reason stabilization ponds suit many small communities?
-
-- **A.** Low operating and energy costs
-- **B.** Low effluent solids in all seasons
-- **C.** Little land needed for treatment
-- **D.** Short detention time needed
-
-**Answer: A. Low operating and energy costs**
-
-Ponds are relatively simple and inexpensive to operate, suiting many small systems.
-
-### 161: Package Plants and Disinfection (medium)
-
-An operator wants to control weed growth around a pond's edges. Why does this matter for operation?
-
-- **A.** Weeds shorten the time needed for treatment
-- **B.** Weeds lower the pH of the pond contents
-- **C.** Weeds raise the oxygen in the bottom layer
-- **D.** Weeds can harbor pests and block flow
-
-**Answer: D. Weeds can harbor pests and block flow**
-
-Vegetation can shelter mosquitoes and rodents and impede flow, so pond edges are kept clear.
-
-### 162: Package Plants and Disinfection (medium)
-
-A pond series shows rising effluent BOD over several weeks. What should the operator evaluate first?
-
-- **A.** The width of the headworks screen
-- **B.** The velocity in the grit channel
-- **C.** Organic loading and detention in the cells
-- **D.** The gas production in the digester
-
-**Answer: C. Organic loading and detention in the cells**
-
-Rising effluent BOD points to loading or detention issues in the ponds, which should be assessed first.
-
-### 163: Package Plants and Disinfection (easy)
-
-What simple observation helps an operator judge pond health daily?
-
-- **A.** Color, odor, and surface appearance
-- **B.** The weekly BOD of the influent
-- **C.** The depth of sludge on the bottom
-- **D.** The daily rainfall at the site
-
-**Answer: A. Color, odor, and surface appearance**
-
-Daily visual checks of color, odor, and surface conditions give quick cues to pond performance.
-
-### 164: Package Plants and Disinfection (medium)
-
-What is a common depth for a facultative pond?
-
-- **A.** About 6 to 12 inches
-- **B.** About 3 to 6 feet
-- **C.** About 12 to 18 feet
-- **D.** About 20 to 30 feet
-
-**Answer: B. About 3 to 6 feet**
-
-Facultative ponds are usually about 3 to 6 feet deep so light reaches the upper layer and sludge can settle below.
-
 ### 165: Package Plants and Disinfection (medium)
-
-Why is controlling weeds and vegetation around a pond's edge part of good operation?
-
-- **A.** To lengthen the detention time
-- **B.** To add oxygen to the bottom layer
-- **C.** It limits pests and keeps flow paths open
-- **D.** To raise the pH along the banks
-
-**Answer: C. It limits pests and keeps flow paths open**
-
-Edge vegetation shelters mosquitoes and rodents and can impede flow, so pond edges are kept clear.
-
-### 166: Package Plants and Disinfection (easy)
-
-An operator is collecting a sample for the aeration basin MLSS test. Which location provides the intended sample?
-
-- **A.** The well-mixed aeration basin
-- **B.** The primary clarifier effluent
-- **C.** The secondary clarifier overflow
-- **D.** The return sludge pump discharge
-
-**Answer: A. The well-mixed aeration basin**
-
-Mixed liquor suspended solids are measured on a representative sample of the wastewater and biomass mixed together in the aeration basin.
-
-### 167: Package Plants and Disinfection (easy)
-
-What happens in the bottom layer of a facultative pond?
-
-- **A.** Settling of chlorine by-products
-- **B.** Nitrification of the ammonia
-- **C.** Growth of algae in low light
-- **D.** Anaerobic breakdown of settled solids
-
-**Answer: D. Anaerobic breakdown of settled solids**
-
-The bottom zone is anaerobic, where settled solids decompose without oxygen.
-
-### 168: Package Plants and Disinfection (medium)
-
-An operator sees heavy floating mats of algae and scum on a pond. Why manage or remove them?
-
-- **A.** They keep the bottom layer aerobic
-- **B.** They can wash out and raise effluent solids
-- **C.** They use up the grit settled in the pond
-- **D.** They raise the pond's water level
-
-**Answer: B. They can wash out and raise effluent solids**
-
-Floating mats can break up and leave over the outlet, increasing effluent TSS and BOD, so they are managed.
-
-### 169: Package Plants and Disinfection (medium)
 
 During a hot, calm week a pond's dissolved oxygen swings high by day and low at night. What explains this?
 
-- **A.** Sunlight drives chlorine out of the water by day
-- **B.** Influent flow brings in more oxygen by day
+- **A.** Warm water holds more oxygen by day than by night
+- **B.** Sunlight drives chlorine out of the water by day
 - **C.** Algae make oxygen by day and use it at night
-- **D.** Warm water holds more oxygen by day than by night
+- **D.** Influent flow brings in more oxygen by day
 
 **Answer: C. Algae make oxygen by day and use it at night**
 
 Daytime photosynthesis raises DO; at night algae and bacteria respire, drawing DO down.
 
-### 170: Package Plants and Disinfection (medium)
+### 166: Package Plants and Disinfection (easy)
+
+What is the main treatment mechanism for pathogens in a long-detention pond?
+
+- **A.** Natural die-off over time
+- **B.** Removal with the algae at the outlet
+- **C.** Capture in the bottom sludge layer
+- **D.** Exposure to high oxygen in the inlet
+
+**Answer: A. Natural die-off over time**
+
+Long detention, sunlight, and a hostile environment cause natural pathogen die-off in ponds.
+
+### 167: Package Plants and Disinfection (medium)
 
 A pond embankment shows erosion and burrowing animals near the waterline. Why address this promptly?
 
-- **A.** It lets extra oxygen reach the bottom sludge
-- **B.** It lowers the pH of the pond contents
-- **C.** It shades the edge and slows algae growth
+- **A.** It lowers the pH of the pond contents
+- **B.** It shades the edge and slows algae growth
+- **C.** It lets extra oxygen reach the bottom sludge
 - **D.** It can weaken the berm and cause leaks
 
 **Answer: D. It can weaken the berm and cause leaks**
 
 Erosion and burrows weaken berms, risking seepage or failure, so they are repaired and controlled.
 
-### 171: Package Plants and Disinfection (easy)
+### 168: Package Plants and Disinfection (easy)
+
+What is one reason stabilization ponds suit many small communities?
+
+- **A.** Short detention time needed
+- **B.** Low operating and energy costs
+- **C.** Little land needed for treatment
+- **D.** Low effluent solids in all seasons
+
+**Answer: B. Low operating and energy costs**
+
+Ponds are relatively simple and inexpensive to operate, suiting many small systems.
+
+### 169: Package Plants and Disinfection (medium)
+
+An operator wants to control weed growth around a pond's edges. Why does this matter for operation?
+
+- **A.** Weeds lower the pH of the pond contents
+- **B.** Weeds shorten the time needed for treatment
+- **C.** Weeds can harbor pests and block flow
+- **D.** Weeds raise the oxygen in the bottom layer
+
+**Answer: C. Weeds can harbor pests and block flow**
+
+Vegetation can shelter mosquitoes and rodents and impede flow, so pond edges are kept clear.
+
+### 170: Package Plants and Disinfection (easy)
 
 What causes odors in an overloaded stabilization pond?
 
-- **A.** Anaerobic conditions from excess organic load
-- **B.** Too much dissolved oxygen at the surface
-- **C.** Too little organic load at the inlet
-- **D.** Too much detention time in the last pond
+- **A.** Too much dissolved oxygen at the surface
+- **B.** Too little organic load at the inlet
+- **C.** Too much detention time in the last pond
+- **D.** Anaerobic conditions from excess organic load
 
-**Answer: A. Anaerobic conditions from excess organic load**
+**Answer: D. Anaerobic conditions from excess organic load**
 
 Overloading overwhelms the aerobic zone, so anaerobic decomposition dominates and odors rise.
 
-### 172: Package Plants and Disinfection (easy)
+### 171: Package Plants and Disinfection (easy)
 
 Why is freeboard maintained on a pond?
 
-- **A.** To give algae more light at the surface
-- **B.** To contain waves and prevent overtopping
-- **C.** To raise the pressure at the pond outlet
-- **D.** To allow the sludge layer to dry out
+- **A.** To contain waves and prevent overtopping
+- **B.** To give algae more light at the surface
+- **C.** To allow the sludge layer to dry out
+- **D.** To raise the pressure at the pond outlet
 
-**Answer: B. To contain waves and prevent overtopping**
+**Answer: A. To contain waves and prevent overtopping**
 
 Freeboard is the height above the water that prevents waves or surges from overtopping the berm.
 
+### 172: Package Plants and Disinfection (easy)
+
+What simple observation helps an operator judge pond health daily?
+
+- **A.** The depth of sludge on the bottom
+- **B.** Color, odor, and surface appearance
+- **C.** The daily rainfall at the site
+- **D.** The weekly BOD of the influent
+
+**Answer: B. Color, odor, and surface appearance**
+
+Daily visual checks of color, odor, and surface conditions give quick cues to pond performance.
+
 ### 173: Package Plants and Disinfection (medium)
-
-An operator notices a pond outlet draws water only from the very surface. Why can this be a problem?
-
-- **A.** The detention time in the pond will grow too long
-- **B.** Floating algae and scum may leave in the effluent
-- **C.** The bottom sludge will be drawn into the outlet
-- **D.** The clear water at mid-depth will be lost first
-
-**Answer: B. Floating algae and scum may leave in the effluent**
-
-A surface-only draw can carry floating algae and scum out, raising effluent solids; outlet depth matters.
-
-### 174: Package Plants and Disinfection (medium)
 
 What are the layers of a facultative pond, from top to bottom?
 
 - **A.** Facultative, aerobic, anaerobic
-- **B.** Anaerobic, facultative, aerobic
+- **B.** Aerobic, facultative, anaerobic
 - **C.** Anaerobic, aerobic, facultative
-- **D.** Aerobic, facultative, anaerobic
+- **D.** Anaerobic, facultative, aerobic
 
-**Answer: D. Aerobic, facultative, anaerobic**
+**Answer: B. Aerobic, facultative, anaerobic**
 
 Sunlight, algae, and wind keep the top aerobic. The bottom sludge layer has no oxygen, and the middle can go either way.
 
-### 175: Package Plants and Disinfection (medium)
+### 174: Package Plants and Disinfection (medium)
 
 Why does the pH in a pond often rise on a sunny afternoon?
 
-- **A.** Warm water dissolves more carbon dioxide
+- **A.** Sunlight breaks ammonia down into nitrate
 - **B.** Algae release acids into the water as they grow
-- **C.** Algae take up carbon dioxide from the water
-- **D.** Sunlight breaks ammonia down into nitrate
+- **C.** Warm water dissolves more carbon dioxide
+- **D.** Algae take up carbon dioxide from the water
 
-**Answer: C. Algae take up carbon dioxide from the water**
+**Answer: D. Algae take up carbon dioxide from the water**
 
 As algae use carbon dioxide during photosynthesis, less carbonic acid is left and the pH rises.
 
-### 176: Package Plants and Disinfection (medium)
+### 175: Package Plants and Disinfection (medium)
 
 When is the dissolved oxygen in a facultative pond usually at its lowest?
 
-- **A.** Just before sunrise
+- **A.** Just after sunset
 - **B.** At noon
-- **C.** Just after sunset
+- **C.** Just before sunrise
 - **D.** In mid-afternoon
 
-**Answer: A. Just before sunrise**
+**Answer: C. Just before sunrise**
 
 Algae make no oxygen at night but keep using it, so the lowest reading comes near dawn.
+
+### 176: Package Plants and Disinfection (medium)
+
+What is a common depth for a facultative pond?
+
+- **A.** About 3 to 6 feet
+- **B.** About 6 to 12 inches
+- **C.** About 20 to 30 feet
+- **D.** About 12 to 18 feet
+
+**Answer: A. About 3 to 6 feet**
+
+Facultative ponds are usually about 3 to 6 feet deep so light reaches the upper layer and sludge can settle below.
 
 ### 177: Package Plants and Disinfection (hard)
 
@@ -2424,686 +2424,1037 @@ Removing a cell reduces treatment capacity, so routing must keep enough detentio
 
 ### 187: Package Plants and Disinfection (easy)
 
-What is the main job of the secondary clarifier immediately downstream of an aeration basin?
+What is a package plant?
 
-- **A.** Oxidize dissolved organics from the influent
-- **B.** Separate biological floc from treated water
-- **C.** Capture grit carried in the raw wastewater
-- **D.** Convert dissolved ammonia to nitrate
+- **A.** A building where treated sludge is bagged
+- **B.** A small treatment plant built as a compact unit
+- **C.** A truck that hauls wastewater to a landfill
+- **D.** A large plant that serves an entire county
 
-**Answer: B. Separate biological floc from treated water**
+**Answer: B. A small treatment plant built as a compact unit**
 
-The secondary clarifier settles biological floc so clarified water can leave and the settled solids can be returned or wasted.
+Package plants arrive mostly prebuilt and serve small flows such as parks, schools and subdivisions.
 
 ### 188: Package Plants and Disinfection (easy)
 
-Why does a trickling filter system normally have a secondary clarifier after the filter?
+About how long is wastewater aerated in an extended aeration plant?
 
-- **A.** To oxidize ammonia passing through the filter.
-- **B.** To remove dissolved organics left by the filter.
-- **C.** To settle biological solids shed by the filter.
-- **D.** To settle raw wastewater grit carried to the filter.
+- **A.** About 10 days
+- **B.** About 2 hours
+- **C.** About 24 hours
+- **D.** About 30 minutes
 
-**Answer: C. To settle biological solids shed by the filter.**
+**Answer: C. About 24 hours**
 
-Pieces of biofilm that detach from the media travel with the filter effluent and can be removed by settling.
+Extended aeration holds wastewater for roughly a day, far longer than conventional activated sludge.
 
-### 189: Package Plants and Disinfection (medium)
+### 189: Package Plants and Disinfection (easy)
 
-Secondary effluent TSS spikes during storm flow and drops when flow subsides. Settleometer results remain good, and the basin MLSS and dissolved oxygen stay near normal. What should the operator check first?
+What color and smell does healthy mixed liquor have in an extended aeration plant?
 
-- **A.** Settling deterioration from filamentous growth
-- **B.** Secondary clarifier loading during peak flow
-- **C.** Ammonia oxidation loss during peak flow
-- **D.** Aeration basin oxygen depletion during peak flow
+- **A.** Gray with a sour milk smell
+- **B.** Brown with an earthy smell
+- **C.** Clear with a chlorine smell
+- **D.** Black with a rotten-egg smell
 
-**Answer: B. Secondary clarifier loading during peak flow**
+**Answer: B. Brown with an earthy smell**
 
-A clarifier can carry solids over its weirs at peak flow even when the mixed liquor settles well in a batch test.
+Brown color and an earthy smell show that the organisms have enough oxygen.
 
-### 190: Package Plants and Disinfection (medium)
+### 190: Package Plants and Disinfection (easy)
 
-Primary effluent flow and BOD concentration stay steady, but the aeration basin MLVSS inventory drops. How does that change the food-to-microorganism ratio?
+The mixed liquor in a small plant has turned black and smells bad. What should be checked first?
 
-- **A.** It rises because the biomass inventory falls
-- **B.** It rises because the food loading increases
-- **C.** It stays steady because the food loading holds
-- **D.** It falls because the biomass inventory falls
+- **A.** Whether the blower is supplying enough air
+- **B.** Whether the plant fence has been painted lately
+- **C.** Whether the effluent meter reads in gallons
+- **D.** Whether the chlorine tablets are the right brand
 
-**Answer: A. It rises because the biomass inventory falls**
+**Answer: A. Whether the blower is supplying enough air**
 
-The same daily BOD load is applied to a smaller mass of MLVSS, so the food load per pound of biomass increases.
+A black, foul mixed liquor has gone septic, which points to a loss of air.
 
-### 191: Package Plants and Disinfection (easy)
+### 191: Package Plants and Disinfection (medium)
 
-A trainee asks why the plant pumps return activated sludge from the secondary clarifier to the aeration basin. What is the main process control purpose?
+How does an airlift pump return sludge to the aeration tank?
 
-- **A.** Control waste sludge feed to the thickener.
-- **B.** Increase water storage in the clarifier.
-- **C.** Maintain biomass in the aeration basin.
-- **D.** Reduce organic loading to the aeration basin.
+- **A.** A spinning blade throws the sludge up the pipe
+- **B.** A vacuum in the tank draws the sludge over the wall
+- **C.** Air makes the mix in the pipe lighter, so it rises
+- **D.** A piston pushes the sludge ahead in small batches
 
-**Answer: C. Maintain biomass in the aeration basin.**
+**Answer: C. Air makes the mix in the pipe lighter, so it rises**
 
-Return activated sludge brings settled microorganisms back to the aeration basin, where they continue treating incoming wastewater.
+Air bubbles lower the density inside the lift pipe, and the heavier liquid outside pushes the mix upward.
 
 ### 192: Package Plants and Disinfection (medium)
 
-Which adjustment can save a clarifier with bulking sludge while the cause is being fixed?
+The airlift sludge return has stopped, but the blower is running. What is the most likely cause?
 
-- **A.** Lower the weirs to increase the outflow
-- **B.** Stop the return sludge until the blanket falls
-- **C.** Raise the influent flow to scour the blanket
-- **D.** Add polymer or chlorinate the return sludge
+- **A.** A meter that has not been calibrated
+- **B.** A drop in the pH of the final effluent
+- **C.** A residual that is higher than the goal
+- **D.** A clog in the lift pipe or its air line
 
-**Answer: D. Add polymer or chlorinate the return sludge**
+**Answer: D. A clog in the lift pipe or its air line**
 
-Polymer weights the floc and careful RAS chlorination cuts filaments. Both are short-term steps.
+Rags or grease often plug a small airlift, so it is cleared by backflushing with air or water.
 
 ### 193: Package Plants and Disinfection (medium)
 
-An operator must raise the MLSS held under aeration. Which routine change moves the system toward that goal?
+What happens in the clarifier of a package plant if the sludge return stops?
 
-- **A.** Reduce the return activated sludge flow
-- **B.** Increase the plant influent flow rate
-- **C.** Increase the rate of waste activated sludge
-- **D.** Reduce the rate of waste activated sludge
+- **A.** Sludge moves back to the aeration tank by itself
+- **B.** Sludge loses its solids and leaves as a gas
+- **C.** Sludge turns into clear water within a few hours
+- **D.** Sludge builds up and starts to go over the weir
 
-**Answer: D. Reduce the rate of waste activated sludge**
+**Answer: D. Sludge builds up and starts to go over the weir**
 
-Wasting less sludge leaves more biomass in the system, so the MLSS inventory climbs over time.
+Settled solids that are not returned fill the clarifier, turn septic and wash out with the effluent.
 
-### 194: Package Plants and Disinfection (easy)
+### 194: Package Plants and Disinfection (medium)
 
-A wind blows steadily from west to east across a pond. Where should the operator first look for a buildup of floating scum?
+Which two devices return material from a package plant's clarifier to the aeration tank?
 
-- **A.** Along the south bank of the pond
-- **B.** Along the east bank of the pond
-- **C.** Along the west bank of the pond
-- **D.** Along the north bank of the pond
+- **A.** The blower filter and the control timer
+- **B.** The sludge return and the surface skimmer
+- **C.** The bar screen and the effluent weir
+- **D.** The chlorine feeder and the flow meter
 
-**Answer: B. Along the east bank of the pond**
+**Answer: B. The sludge return and the surface skimmer**
 
-Wind drives surface water and floating material toward the downwind bank, which is the east bank in this case.
+The return line brings back settled sludge, and the skimmer brings back floating scum.
 
-### 195: Package Plants and Disinfection (medium)
+### 195: Package Plants and Disinfection (hard)
 
-After a pond inlet is relocated, a tracer reaches the outlet much earlier than expected from the pond volume and flow. The operating depth is unchanged. What does the early arrival suggest?
+A 30-minute settling test in a small plant shows 90 percent settled volume with clear water on top. What should be tried first?
 
-- **A.** A slower flow path extends contact in the pond
-- **B.** A deeper mixing zone increases the active volume
-- **C.** A direct flow path bypasses part of the pond
-- **D.** A wider flow path distributes the incoming water
+- **A.** Double the chlorine dose at the contact tank
+- **B.** Stop the sludge return for the whole day
+- **C.** Dilute a sample and repeat the settling test
+- **D.** Turn off the blower until the next visit
 
-**Answer: C. A direct flow path bypasses part of the pond**
+**Answer: C. Dilute a sample and repeat the settling test**
 
-Early tracer arrival indicates that some water takes a shorter route through the basin, reducing its effective treatment time.
+If a diluted sample settles well, the sludge is too thick and needs wasting. If it does not, the sludge is bulking.
 
 ### 196: Package Plants and Disinfection (medium)
 
-Two similar ponds receive wastewater in series. Samples show that soluble BOD drops substantially across the first pond. What does this imply for the second pond?
+Why must sludge be wasted from an extended aeration plant from time to time?
 
-- **A.** It receives less soluble organic load to treat
-- **B.** It receives the same soluble organic load as before
-- **C.** It receives a higher flow from the first pond
-- **D.** It receives a higher soluble organic load to treat
+- **A.** Solids build up until they spill over the clarifier weir
+- **B.** Wasting is the step that kills germs in the final effluent
+- **C.** Solids disappear so fast that new sludge has to be added
+- **D.** Wasting is what adds oxygen to the aeration tank
 
-**Answer: A. It receives less soluble organic load to treat**
+**Answer: A. Solids build up until they spill over the clarifier weir**
 
-The first pond removes part of the soluble BOD before the flow reaches the second pond, leaving less soluble organic load for the second stage.
+Extended aeration makes less sludge, but inert and old solids still collect and must be removed.
 
-### 197: Package Plants and Disinfection (medium)
+### 197: Package Plants and Disinfection (easy)
 
-In a contact stabilization plant, what is the purpose of aerating the return sludge in a separate stabilization tank before it reenters the contact tank?
+Where does waste sludge from a small package plant usually go?
 
-- **A.** Store volatile acids within the returned floc
-- **B.** Settle captured organics out of the returned floc
-- **C.** Oxidize organics captured on the returned floc
-- **D.** Concentrate grit carried with the returned floc
+- **A.** To the bar screen to be shredded once more
+- **B.** To the chlorine contact tank for a second pass
+- **C.** To a holding tank, and then to a licensed hauler
+- **D.** To the nearest storm drain after it has settled
 
-**Answer: C. Oxidize organics captured on the returned floc**
+**Answer: C. To a holding tank, and then to a licensed hauler**
 
-During contact, the floc captures organics from the wastewater. Separate aeration gives the biomass time to oxidize those organics before it contacts fresh wastewater again.
+Many small plants store waste sludge in an aerated holding tank until it is hauled for treatment.
 
 ### 198: Package Plants and Disinfection (medium)
 
-After a flow-split gate adjustment, one of two parallel secondary clarifiers develops a deeper sludge blanket. Both receive the same mixed liquor, and their return sludge withdrawal rates are similar. What should the operator compare first?
+Why are blowers in a small plant often run by a timer?
 
-- **A.** Actual feed flow to each secondary clarifier.
-- **B.** Measured sludge settleability at each aeration outlet.
-- **C.** Dissolved oxygen near each clarifier feedwell.
-- **D.** Pressure at each return sludge pump discharge.
+- **A.** To match air to the load and to save energy
+- **B.** To keep the clarifier weir from getting dirty
+- **C.** To give the operator less work on the log
+- **D.** To stop the plant's flow for part of each day
 
-**Answer: A. Actual feed flow to each secondary clarifier.**
+**Answer: A. To match air to the load and to save energy**
 
-The gate adjustment may have shifted more mixed liquor to one clarifier. With similar return withdrawal rates, a higher incoming solids load can deepen that clarifier's blanket.
+Low-load periods need less air, so a timer can cut power use while still keeping enough oxygen.
 
 ### 199: Package Plants and Disinfection (medium)
 
-A pond operator sees the water turn from green to gray with a sour odor during a stretch of cloudy, cold days. What is the likely cause?
+Air comes up in one corner of the aeration tank, and the rest is still. What is the likely problem?
 
-- **A.** Increased algal oxygen production under low sunlight
-- **B.** Reduced algal oxygen production under low sunlight
-- **C.** A complete loss of all incoming flow
-- **D.** A sudden rise in dissolved oxygen levels
+- **A.** A clarifier skimmer that is set too low
+- **B.** A broken air pipe or a missing diffuser
+- **C.** A chlorine feeder that is out of tablets
+- **D.** A flow meter that needs new batteries
 
-**Answer: B. Reduced algal oxygen production under low sunlight**
+**Answer: B. A broken air pipe or a missing diffuser**
 
-Low sunlight cuts photosynthesis and oxygen, so the pond can turn septic and gray with odor until conditions improve.
+Air takes the easiest path, so a break sends most of it to one spot and leaves dead zones.
 
 ### 200: Package Plants and Disinfection (medium)
 
-A pond shows a heavy floating mat of algae and scum along the downwind shoreline. Which action best addresses it?
+What does thick, dark brown foam on an extended aeration tank usually suggest?
 
-- **A.** Shut the pond inlet until the mat clears
-- **B.** Raise the pond level to submerge the mat
-- **C.** Add dye to block all sunlight to the pond
-- **D.** Break up and remove the accumulated mat
+- **A.** A lack of food caused by an empty holding tank
+- **B.** New sludge in a plant that has just started up
+- **C.** A high dose of chlorine in the aeration tank
+- **D.** Old sludge that has been in the plant too long
 
-**Answer: D. Break up and remove the accumulated mat**
+**Answer: D. Old sludge that has been in the plant too long**
 
-Removing or breaking up the mat restores surface exchange and light penetration the pond needs to function.
+Dark, greasy foam goes with a high sludge age, and more wasting is the usual cure.
 
 ### 201: Package Plants and Disinfection (medium)
 
-An RBC shaft shows uneven, heavy growth that makes it run out of balance and strain the bearings. Which response is appropriate?
+What does white, billowing foam on the aeration tank usually suggest?
 
-- **A.** Shed the excess growth to restore balance
-- **B.** Speed up the shaft to fling off growth
-- **C.** Add more media to the loaded shaft
-- **D.** Raise the tank level over the media
+- **A.** Young sludge, as when a plant is starting up
+- **B.** Old sludge that has not been wasted for months
+- **C.** Too little flow reaching the plant's headworks
+- **D.** Too many solids being held in the clarifier
 
-**Answer: A. Shed the excess growth to restore balance**
+**Answer: A. Young sludge, as when a plant is starting up**
 
-Removing the excess biomass rebalances the shaft and relieves the bearing strain from the uneven load.
+Light, white foam is common when there are too few organisms for the load.
 
 ### 202: Package Plants and Disinfection (medium)
 
-What does the volatile portion of MLSS, called MLVSS, estimate?
+A small plant serves a school. What should the operator expect in the summer?
 
-- **A.** The mass of solids in the effluent
-- **B.** The mass of grit and mineral solids
-- **C.** The mass of dissolved salts
-- **D.** The mass of living and organic solids
+- **A.** A steady rise in the number of screenings
+- **B.** Very high flow and too much food each day
+- **C.** The same flow and load as in the school year
+- **D.** Very low flow and little food for the organisms
 
-**Answer: D. The mass of living and organic solids**
+**Answer: D. Very low flow and little food for the organisms**
 
-MLVSS is the part that burns off at 550 C. It is used in F/M because it is closer to the active biomass.
+When the school closes, flow and load fall, and air and wasting need to be adjusted.
 
 ### 203: Package Plants and Disinfection (medium)
 
-What is the danger of leaving an aeration basin's air off for several hours?
+A motor home park dumps holding tanks into a package plant on weekends. What is the main concern?
 
-- **A.** The mixed liquor can turn into digested sludge
-- **B.** The basin can lose its alkalinity to the air
-- **C.** The biomass can turn septic and release odors
-- **D.** The diffusers can grow larger bubbles
+- **A.** Lower flow can leave the effluent meter unable to read
+- **B.** Extra oxygen can make the mixed liquor too clear
+- **C.** Strong waste and chemicals can upset the organisms
+- **D.** Cleaner water can wash the sludge off the diffusers
 
-**Answer: C. The biomass can turn septic and release odors**
+**Answer: C. Strong waste and chemicals can upset the organisms**
 
-Without air the bacteria use up the oxygen, solids settle, and the sludge turns septic. Treatment may suffer for days.
+Holding tank waste is very strong and may hold deodorizers that harm the biology.
 
-### 204: Package Plants and Disinfection (medium)
+### 204: Package Plants and Disinfection (easy)
 
-A plant running extended aeration operates at a long sludge age compared with a conventional plant. What operating result follows from that long sludge age?
+What is the first thing to look at when arriving at a package plant?
 
-- **A.** A larger primary clarifier is required
-- **B.** Less waste sludge is produced per day
-- **C.** A shorter aeration time is needed
-- **D.** More waste sludge is produced per day
+- **A.** The number of cars that are parked by the fence
+- **B.** The aeration, clarifier surface and effluent clarity
+- **C.** The level of the pond on the neighbor's property
+- **D.** The date on the fire extinguisher in the truck
 
-**Answer: B. Less waste sludge is produced per day**
+**Answer: B. The aeration, clarifier surface and effluent clarity**
 
-Extended aeration holds biomass longer, so more cell material is oxidized and less waste sludge is generated.
+A quick look shows whether air, settling and effluent are normal before any tests are run.
 
 ### 205: Package Plants and Disinfection (easy)
 
-On a calm, sunny day, when should an operator expect dissolved oxygen near the surface of a facultative pond to be lowest?
+Why should grease be kept out of a small plant's collection system?
 
-- **A.** In late afternoon after hours of sunlight
-- **B.** Near dawn after a night of respiration
-- **C.** At sunset as light begins to fade
-- **D.** Near midday during strong photosynthesis
+- **A.** It raises the residual in the contact tank
+- **B.** It clogs lines and floats on the clarifier
+- **C.** It makes the grit settle far too quickly
+- **D.** It gives the organisms too much oxygen
 
-**Answer: B. Near dawn after a night of respiration**
+**Answer: B. It clogs lines and floats on the clarifier**
 
-Respiration consumes oxygen overnight while algae are not photosynthesizing. Surface dissolved oxygen is therefore typically lowest near dawn.
+Grease plugs pumps and airlifts, forms scum and is slow to break down.
 
-### 206: Package Plants and Disinfection (easy)
+### 206: Package Plants and Disinfection (medium)
 
-An operator measures oxygen near the surface of a facultative pond but finds oxygen depleted just above the sludge. Which process is most consistent with conditions in the bottom sludge?
+What does a surge or equalization tank do ahead of a package plant?
 
-- **A.** Nitrification of dissolved ammonia
-- **B.** Photosynthetic production of oxygen
-- **C.** Anaerobic breakdown of settled solids
-- **D.** Aerobic oxidation of settled solids
+- **A.** It adds the chlorine that the contact tank needs
+- **B.** It dries the waste sludge so that it can be hauled
+- **C.** It evens out peaks so the plant gets a steadier flow
+- **D.** It removes the last of the germs before discharge
 
-**Answer: C. Anaerobic breakdown of settled solids**
+**Answer: C. It evens out peaks so the plant gets a steadier flow**
 
-Settled organic solids can decompose anaerobically in the oxygen-depleted bottom zone even when the surface water contains oxygen.
+Small plants see sharp peaks in flow, and a surge tank feeds the flow forward more evenly.
 
-### 207: Bulking control (medium)
+### 207: Package Plants and Disinfection (medium)
+
+Solids flow over the clarifier weir each morning at the peak and clear by noon. What is the best explanation?
+
+- **A.** The peak flow is more than the clarifier can settle
+- **B.** The chlorine tablets dissolve too fast each morning
+- **C.** The effluent meter counts the same water two times
+- **D.** The night shift has turned the blowers up too high
+
+**Answer: A. The peak flow is more than the clarifier can settle**
+
+A short hydraulic overload lifts solids, which points to flow equalization or a look at the inflow.
+
+### 208: Package Plants and Disinfection (hard)
+
+Small clumps of sludge rise in the clarifier with tiny bubbles, although the test jar settled well at first. What is the likely cause?
+
+- **A.** Steam released because the effluent is too warm
+- **B.** Methane released by the pump that feeds the plant
+- **C.** Oxygen released from the chlorine that was added
+- **D.** Nitrogen gas released while sludge sits too long
+
+**Answer: D. Nitrogen gas released while sludge sits too long**
+
+In a long-aeration plant, nitrate turns to nitrogen gas in settled sludge, and a faster return helps.
+
+### 209: Package Plants and Disinfection (easy)
+
+What does scraping the sides of a small clarifier's hopper do?
+
+- **A.** It polishes the walls so the weir stays level
+- **B.** It moves stuck sludge down to the return pipe
+- **C.** It adds oxygen to the water that leaves the tank
+- **D.** It breaks the sludge into pieces that float away
+
+**Answer: B. It moves stuck sludge down to the return pipe**
+
+Sludge that clings to the hopper walls goes septic and rises, so it is scraped down often.
+
+### 210: Package Plants and Disinfection (easy)
+
+Why should the clarifier weir in a package plant be brushed regularly?
+
+- **A.** Brushing makes the settled sludge dissolve faster
+- **B.** A wet brush adds organisms to the final effluent
+- **C.** A clean weir raises the pressure in the air header
+- **D.** Algae and slime disturb the flow and leave solids
+
+**Answer: D. Algae and slime disturb the flow and leave solids**
+
+Growth on the weir makes the flow uneven, breaks loose and adds solids to the effluent.
+
+### 211: Package Plants and Disinfection (medium)
+
+A power failure lasted six hours at an extended aeration plant. What should be done when power returns?
+
+- **A.** Leave the blowers off until the next day to rest them
+- **B.** Empty the aeration tank and begin again with new sludge
+- **C.** Confirm that the blowers restart, and watch the settling
+- **D.** Add a full drum of chlorine to the aeration tank
+
+**Answer: C. Confirm that the blowers restart, and watch the settling**
+
+Aeration must start again quickly, and the operator watches odor, color and settling as the biology recovers.
+
+### 212: Package Plants and Disinfection (easy)
+
+Which test tells a package plant operator the most about how well sludge will separate in the clarifier?
+
+- **A.** The 30-minute settling test
+- **B.** The chlorine residual test
+- **C.** The daily rainfall reading
+- **D.** The pump motor voltage test
+
+**Answer: A. The 30-minute settling test**
+
+A clear jar with a firm, settled layer shows that the clarifier should be able to do the same.
+
+### 213: Package Plants and Disinfection (easy)
+
+What is the main risk of adding chlorine tablets directly to an aeration tank?
+
+- **A.** It can raise the level of water in the clarifier
+- **B.** It can make the organisms grow far too quickly
+- **C.** It can cause the settled sludge to turn into grit
+- **D.** It can kill the organisms that treat the wastewater
+
+**Answer: D. It can kill the organisms that treat the wastewater**
+
+Disinfectant belongs after the clarifier. In the aeration tank, it harms the biology.
+
+### 214: Package Plants and Disinfection (easy)
+
+Flow to a small plant doubles after each heavy rain. What does this suggest?
+
+- **A.** The blowers are making extra water in the tank
+- **B.** The effluent meter runs faster in damp weather
+- **C.** Rain or groundwater is entering the sewer lines
+- **D.** The customers use more water when it is raining
+
+**Answer: C. Rain or groundwater is entering the sewer lines**
+
+A jump in flow with rain points to inflow and infiltration through manholes, joints or illegal drains.
+
+### 215: Package Plants and Disinfection (medium)
+
+The skimmer in a small clarifier is returning clear water and leaving the scum behind. What should be adjusted?
+
+- **A.** The height of the skimmer at the water surface
+- **B.** The size of the openings in the bar screen
+- **C.** The time that the operator visits the plant
+- **D.** The number of tablets in the chlorine feeder
+
+**Answer: A. The height of the skimmer at the water surface**
+
+A skimmer set too deep pulls clear water, so it is raised until it draws from the surface.
+
+### 216: Package Plants and Disinfection (hard)
+
+Why should groundwater be checked before a package plant's aeration tank is drained?
+
+- **A.** An empty tank can make the groundwater salty
+- **B.** An empty tank can float up and break its pipes
+- **C.** An empty tank can freeze the soil around it
+- **D.** An empty tank can fill the clarifier with air
+
+**Answer: B. An empty tank can float up and break its pipes**
+
+Water pressure in the soil can lift an empty steel or concrete tank.
+
+### 217: Package Plants and Disinfection (medium)
+
+A small plant is started up for the first time. What helps the biology develop faster?
+
+- **A.** Seed sludge from a plant that is working well
+- **B.** Clean water in place of the first wastewater
+- **C.** A strong dose of chlorine in the first week
+- **D.** A full week with the blowers turned off
+
+**Answer: A. Seed sludge from a plant that is working well**
+
+Seed sludge brings a ready supply of organisms, so good treatment starts sooner.
+
+### 218: Bulking control (medium)
 
 Mixed liquor is bulking from filamentous growth linked to low dissolved oxygen. Which operating change addresses the cause most directly?
 
-- **A.** Raise the aeration basin dissolved oxygen level
-- **B.** Lower the mixed liquor suspended solids control target
-- **C.** Lower the secondary clarifier weir overflow
-- **D.** Raise the return activated sludge pumping rate to the basin
+- **A.** Lower the mixed liquor suspended solids control target
+- **B.** Lower the secondary clarifier weir overflow
+- **C.** Raise the return activated sludge pumping rate to the basin
+- **D.** Raise the aeration basin dissolved oxygen level
 
-**Answer: A. Raise the aeration basin dissolved oxygen level**
+**Answer: D. Raise the aeration basin dissolved oxygen level**
 
 Raising DO removes the low-oxygen condition that favors filamentous organisms, treating the underlying cause.
 
-### 208: Foam diagnosis (medium)
+### 219: Pond DO monitoring (medium)
 
-A thick chocolate-brown foam blankets an aeration basin and resists water sprays. Which condition most often drives this foam?
+What does a pond operator learn from measuring sludge depth at several points each year?
 
-- **A.** Cold weather lowering the mixed liquor temperature
-- **B.** Over-wasting that stripped the basin of its solids
-- **C.** A sudden drop in the influent oxygen demand loading
-- **D.** Nocardia-type foaming organisms at long sludge age
+- **A.** When the algae will be at their peak
+- **B.** When the pond needs to have sludge removed
+- **C.** How much rain fell on the pond surface
+- **D.** How much chlorine the effluent will need
 
-**Answer: D. Nocardia-type foaming organisms at long sludge age**
+**Answer: B. When the pond needs to have sludge removed**
 
-Stable brown foam that resists sprays is classic Nocardia (actinomycete) foaming, often tied to long sludge age and grease.
+Sludge takes up volume and shortens detention time. Tracking its depth helps plan removal before treatment suffers.
 
-### 209: Foam control (medium)
-
-To control a persistent Nocardia foam tied to a long sludge age, which change works toward the underlying cause?
-
-- **A.** Add polymer just ahead of the aeration
-- **B.** Increase wasting to shorten the sludge age
-- **C.** Increase return sludge to thicken the clarifier blanket
-- **D.** Raise the aeration basin dissolved oxygen set point
-
-**Answer: B. Increase wasting to shorten the sludge age**
-
-Shortening sludge age by wasting more selectively discourages slow-growing foam-forming organisms.
-
-### 210: Filter vs activated sludge (medium)
-
-How does a trickling filter differ fundamentally from the activated sludge process?
-
-- **A.** Biomass stays suspended and is returned
-- **B.** Solids are held in and are not removed
-- **C.** Air is forced through diffusers at the base
-- **D.** Biomass grows attached on the fixed media
-
-**Answer: D. Biomass grows attached on the fixed media**
-
-A trickling filter is a fixed-film process with attached growth, unlike the suspended-growth activated sludge process.
-
-### 211: Pond types (hard)
+### 220: Pond types (hard)
 
 What distinguishes a facultative pond from an aerated lagoon?
 
-- **A.** A facultative pond is covered with a roof, while an aerated lagoon is open
-- **B.** A facultative pond uses mechanical aeration, while an aerated lagoon relies on algae
+- **A.** A facultative pond receives only sludge, while an aerated lagoon receives raw sewage
+- **B.** A facultative pond is covered with a roof, while an aerated lagoon is open
 - **C.** A facultative pond relies on natural aeration and algae, not mechanical aeration
-- **D.** A facultative pond receives only sludge, while an aerated lagoon receives raw sewage
+- **D.** A facultative pond uses mechanical aeration, while an aerated lagoon relies on algae
 
 **Answer: C. A facultative pond relies on natural aeration and algae, not mechanical aeration**
 
 A facultative pond depends on natural surface aeration and algae, while an aerated lagoon adds oxygen mechanically. The other pairings reverse or misstate these features.
 
-### 212: Pond types (medium)
+### 221: Process modes and flow patterns (medium)
 
-In a facultative pond, where does aerobic activity mainly occur?
+What does wasting activated sludge control in the process?
 
-- **A.** In the upper layer near the surface
-- **B.** In the deep layer near the bottom
-- **C.** Inside the inlet pipe before the pond
-- **D.** Within the clay liner under the pond
+- **A.** The amount of oxygen that the blowers can supply each day.
+- **B.** The amount of microorganisms held in the treatment system.
+- **C.** The color of the sludge returned from the clarifier.
+- **D.** The temperature maintained in the aeration basin.
 
-**Answer: A. In the upper layer near the surface**
+**Answer: B. The amount of microorganisms held in the treatment system.**
 
-The upper layer of a facultative pond is aerobic, supported by surface reaeration and algae.
+Wasting removes excess biomass to hold the target solids inventory and sludge age.
 
-### 213: F/M interpretation (medium)
+### 222: Safety and Security (easy)
 
-An activated sludge basin runs at an F/M ratio well below the normal range for the process. Which outcome should the operator expect?
+An operator finds a wet patch across a walkway that the next shift will use. What is the best immediate response?
 
-- **A.** A sharp overnight drop in the mixed liquor solids
-- **B.** A young, high-rate sludge that will settle
-- **C.** A rapid rise in effluent BOD well above the limit
-- **D.** An extended-aeration, well-nitrified effluent
+- **A.** Restrict access and arrange to have the spill cleaned up.
+- **B.** Mark the nearby leak and wait for the floor to dry.
+- **C.** Enter a repair request and inspect the floor next round.
+- **D.** Notify the incoming shift and leave the walkway open.
 
-**Answer: D. An extended-aeration, well-nitrified effluent**
+**Answer: A. Restrict access and arrange to have the spill cleaned up.**
 
-Low F/M means a long sludge age (extended aeration), which favors nitrification and generally good settling.
+Restricting access protects workers from slipping while the spill is being addressed.
 
-### 214: Pond odor (hard)
+### 223: Safety and Security (easy)
 
-A facultative pond turns gray and smells of sulfide after a heavy organic load. What has happened?
+Operators in a blower room must raise their voices to talk at arm's length. What is the best way to determine whether their work involves hazardous noise exposure?
 
-- **A.** The pond received too much direct sunlight
-- **B.** The pond lost almost all of its influent flow
-- **C.** The pond overloaded and has gone anaerobic
-- **D.** The pond cooled below the algae growth range
+- **A.** Survey operators for ringing after a typical shift.
+- **B.** Compare blower motor ratings with equipment records.
+- **C.** Measure background noise while the blowers are off.
+- **D.** Measure worker noise exposure during typical duties.
 
-**Answer: C. The pond overloaded and has gone anaerobic**
+**Answer: D. Measure worker noise exposure during typical duties.**
 
-An organic overload can drive a pond anaerobic, producing sulfide odors; reducing load or adding aeration helps recover.
+Measurements during representative work account for the sound levels and exposure durations workers actually experience.
 
-### 215: Trickling filter media and distribution (easy)
+### 224: Safety and Security (easy)
 
-What grows on trickling filter media to treat the wastewater?
+A pallet of supplies is parked in front of an emergency eyewash in a chemical feed room. What is the main reason to move it promptly?
 
-- **A.** A biological film of microorganisms
-- **B.** A coating of dried chemical scale
-- **C.** A mat of floating surface grease
-- **D.** A layer of settled inorganic grit
+- **A.** Operators need room to read the feed pump gauges.
+- **B.** Supplies need separation from routine eyewash spray.
+- **C.** Workers need immediate access if a splash occurs.
+- **D.** Maintenance needs a clear view of chemical labels.
 
-**Answer: A. A biological film of microorganisms**
+**Answer: C. Workers need immediate access if a splash occurs.**
 
-A biofilm of microbes on the media removes organic matter as wastewater trickles over it.
+Even a brief delay in reaching an eyewash can prolong eye contact with a harmful chemical.
 
-### 216: Trickling filter media and distribution (medium)
+### 225: Safety and Security (medium)
 
-Why does a trickling filter use a rotating distributor arm?
+A sludge pump motor has been locked out, but the discharge line has a check valve and is still connected to a pressurized header. What hazard must be addressed before the pump casing is opened?
 
-- **A.** To grind the incoming solids before they reach the media.
-- **B.** To spread the wastewater evenly across the media surface.
-- **C.** To add a chlorine dose directly onto the filter media.
-- **D.** To pump the underdrain flow back up to the plant inlet.
+- **A.** Bearing damage caused by a change in pump speed
+- **B.** Trapped or returning sludge pressure at the casing
+- **C.** Motor heating caused by reduced cooling airflow
+- **D.** Suction lift changes caused by wet-well drawdown
 
-**Answer: B. To spread the wastewater evenly across the media surface.**
+**Answer: B. Trapped or returning sludge pressure at the casing**
 
-The distributor applies flow uniformly over the media for even treatment.
+Electrical lockout prevents motor operation but does not address pressure trapped in the pump or supplied by connected piping.
 
-### 217: Process modes and flow patterns (easy)
+### 226: Safety and Security (medium)
 
-What is returned to the aeration basin as return activated sludge?
+During washdown at the headworks, a high-pressure spray creates a visible mist from raw sewage residue. Which change most directly reduces inhalation exposure at its source?
 
-- **A.** Settled microorganisms from the clarifier
-- **B.** Digested gas from the sludge digester
-- **C.** Primary sludge pumped ahead of the clarifier
-- **D.** Filtered effluent from the final weir
+- **A.** Schedule the same washdown for a shorter shift.
+- **B.** Increase the distance between nearby crew members.
+- **C.** Use a cleaning method that produces less mist.
+- **D.** Assign a different operator to each washdown.
 
-**Answer: A. Settled microorganisms from the clarifier**
+**Answer: C. Use a cleaning method that produces less mist.**
 
-RAS returns settled biomass from the secondary clarifier to maintain the microbial population.
+Generating less mist reduces the amount of wastewater aerosol available to be inhaled. Rotating staff changes who is exposed, not how much mist is generated.
 
-### 218: Pond series (medium)
+### 227: Safety and Security (medium)
 
-Why are stabilization ponds often operated in series rather than all in parallel?
+A hoist is lifting a pump out of a wet well. The suspended pump begins swinging toward a railing where a worker is standing. What is the safest immediate response?
 
-- **A.** To shorten the total system detention time
-- **B.** To skip the final disinfection step
-- **C.** To raise the influent strength going downstream
-- **D.** To stage the treatment and polish the flow
+- **A.** Lower the pump while the worker guides it past the railing.
+- **B.** Continue raising the pump as the worker watches its path.
+- **C.** Have the worker steady the pump by hand at the railing.
+- **D.** Clear the worker from the swing area and pause the lift.
 
-**Answer: D. To stage the treatment and polish the flow**
+**Answer: D. Clear the worker from the swing area and pause the lift.**
 
-Ponds in series treat the flow in stages, with later ponds polishing the water for better effluent quality.
+A swinging load can pin the worker against the railing. Clearing the swing area and pausing the lift address the immediate struck-by and crush hazards.
 
-### 219: Pond short-circuit (medium)
+### 228: Safety and Security (hard)
 
-Wind pushes pond flow straight from inlet to outlet along one path. How does this short-circuiting affect treatment?
+A competent person inspected a trench before the shift. While workers are in the trench, a nearby process line starts leaking and water begins seeping through the trench wall. What should the crew do?
 
-- **A.** It raises the pond's effective detention time
-- **B.** It cuts the effective detention and treatment
-- **C.** It improves the pond's algae growth rate
-- **D.** It removes the need for an earthen liner
+- **A.** Stop work, have the workers exit, and bar reentry until a competent person reassesses the trench and confirms it is safe.
+- **B.** Move the workers to the end farthest from the seepage and continue work there while the leaking process line is shut down.
+- **C.** Keep the workers in the trench and assign someone at ground level to watch the wall for movement while the leak is investigated.
+- **D.** Pause work, have the workers exit, and let them return once the water that has collected at the bottom is pumped out.
 
-**Answer: B. It cuts the effective detention and treatment**
+**Answer: A. Stop work, have the workers exit, and bar reentry until a competent person reassesses the trench and confirms it is safe.**
 
-Short-circuiting lets water bypass much of the pond, cutting real detention time and lowering treatment.
+Seepage can weaken the trench walls after the initial inspection. Pumping out pooled water or watching for movement does not replace a competent person's reassessment before reentry.
 
-### 220: Pond DO monitoring (medium)
+### 229: Safety and Security (easy)
 
-What does a pond operator learn from measuring sludge depth at several points each year?
+An operator connects a chemical dosing line where the solution could splash. Which protection best covers both the eyes and face?
 
-- **A.** How much chlorine the effluent will need
-- **B.** How much rain fell on the pond surface
-- **C.** When the pond needs to have sludge removed
-- **D.** When the algae will be at their peak
+- **A.** Vented safety glasses with a face shield
+- **B.** Chemical splash goggles with a hard hat
+- **C.** Wraparound safety glasses with a hard hat
+- **D.** Chemical splash goggles with a face shield
 
-**Answer: C. When the pond needs to have sludge removed**
+**Answer: D. Chemical splash goggles with a face shield**
 
-Sludge takes up volume and shortens detention time. Tracking its depth helps plan removal before treatment suffers.
+Splash goggles protect the eyes while a face shield covers the rest of the face against the chemical.
 
-### 221: Safety and Security (easy)
+### 230: Safety and Security (medium)
 
-Why is heat stress a recognized hazard for operators in impermeable protective suits?
+A drum in the chemical room has a label with a skull and crossbones pictogram. What does it warn of?
 
-- **A.** Suits reflect body heat but let sunlight in
-- **B.** Suits trap body heat and limit cooling
-- **C.** Suits raise the oxygen need of the wearer
-- **D.** Suits absorb water and grow heavier with use
+- **A.** Gas that is stored under pressure
+- **B.** A material that burns easily
+- **C.** Acute toxicity that can kill
+- **D.** A material that corrodes metal
 
-**Answer: B. Suits trap body heat and limit cooling**
+**Answer: C. Acute toxicity that can kill**
 
-Impermeable suits reduce evaporative cooling, so body heat builds up and heat illness becomes a risk.
+In the hazard communication system the skull and crossbones marks chemicals that are toxic or fatal after a short exposure.
 
-### 222: Safety and Security (medium)
+### 231: Safety and Security (medium)
 
-At what combustible gas reading is a confined space treated as having a hazardous atmosphere?
+How often must a tight-fitting respirator be fit tested under OSHA rules?
 
-- **A.** Above 10 percent of the lower explosive limit
-- **B.** Above 50 percent of the lower explosive limit
-- **C.** Above 100 percent of the lower explosive limit
-- **D.** Above 25 percent of the lower explosive limit
+- **A.** At least once a month
+- **B.** At least once a year
+- **C.** At least every five years
+- **D.** At least once a week
 
-**Answer: A. Above 10 percent of the lower explosive limit**
+**Answer: B. At least once a year**
 
-OSHA's confined space rule treats flammable gas above 10 percent of the lower explosive limit as hazardous.
+Fit testing is done before first use, at least yearly, and when the respirator or the person's face changes.
 
-### 223: Safety and Security (hard)
+### 232: Safety and Security (easy)
 
-A pump-room floor is wet and an electrical panel door is open nearby. Which hazard should the operator address first?
+After maintenance, a blower’s belt guard is missing. What must be done before the blower is restarted?
 
-- **A.** The small drop in pump efficiency
-- **B.** The added humidity in the room air
-- **C.** The slow corrosion of the panel door
-- **D.** The shock hazard from water near live parts
+- **A.** Reinstall and secure the belt guard
+- **B.** Post a warning at the blower controls
+- **C.** Mark a clearance zone around the drive
+- **D.** Check the belt tension against the manual
 
-**Answer: D. The shock hazard from water near live parts**
+**Answer: A. Reinstall and secure the belt guard**
 
-Water near energized electrical parts creates a serious shock hazard that must be controlled first.
+A secured guard is the physical barrier to the moving belts; markings and warnings do not restore that barrier.
 
-### 224: Safety and Security (medium)
+### 233: Safety and Security (medium)
+
+During setup to lift a pump, an operator finds the sling’s capacity tag is unreadable. What is the best decision about that sling?
+
+- **A.** Use it since a similar sling handled that pump
+- **B.** Use it if inspection finds no cuts or damage
+- **C.** Set it aside and pick a sling with a readable rating
+- **D.** Compare its width to a rated sling and use that
+
+**Answer: C. Set it aside and pick a sling with a readable rating**
+
+A readable rating confirms the sling suits the load and hitch; appearance and past use do not establish capacity.
+
+### 234: Safety and Security (medium)
+
+An operator finds a used syringe on the floor beside an influent screen. Which handling method best reduces a needlestick?
+
+- **A.** Use a pickup tool and a sharps container
+- **B.** Use heavy work gloves and a rigid bucket
+- **C.** Use a dustpan and a contaminated-waste bag
+- **D.** Use disposable gloves and a lidded pail
+
+**Answer: A. Use a pickup tool and a sharps container**
+
+A pickup tool keeps hands away from the needle, and a puncture-resistant sharps container lowers the risk during disposal.
+
+### 235: Safety and Security (easy)
+
+Where can an operator find a chemical's hazards, incompatibilities, and first-aid steps?
+
+- **A.** On the chemical delivery receipt
+- **B.** On the product's safety data sheet
+- **C.** On the plant's monthly discharge report
+- **D.** On the equipment maintenance log
+
+**Answer: B. On the product's safety data sheet**
+
+A safety data sheet lists a product's hazards, incompatible materials, handling precautions, and first-aid measures.
+
+### 236: Safety and Security (easy)
+
+What is the purpose of a lockout/tagout procedure before servicing a pump?
+
+- **A.** To record the pump's run hours for maintenance
+- **B.** To raise the pump's discharge pressure safely
+- **C.** To schedule the pump's next lubrication interval
+- **D.** To isolate and de-energize hazardous energy
+
+**Answer: D. To isolate and de-energize hazardous energy**
+
+Lockout/tagout isolates and controls hazardous energy so equipment cannot start while it is being serviced.
+
+### 237: Safety and Security (easy)
+
+What does a Class ABC fire extinguisher indicate?
+
+- **A.** It works on electrical equipment fires only
+- **B.** It is intended for combustible metal fires
+- **C.** It holds three separate extinguishing agents
+- **D.** It is rated for several common fire types
+
+**Answer: D. It is rated for several common fire types**
+
+A Class ABC extinguisher is rated for ordinary combustibles, flammable liquids, and energized electrical equipment.
+
+### 238: Safety and Security (medium)
+
+Before climbing a fixed ladder to a tank walkway, what should the operator check first?
+
+- **A.** The ladder and fall-protection points for defects
+- **B.** The tank level and the dissolved oxygen reading
+- **C.** The weather forecast for the rest of the shift
+- **D.** The lighting level on the far side of the tank
+
+**Answer: A. The ladder and fall-protection points for defects**
+
+Inspecting the ladder and fall-protection anchors before climbing helps prevent falls from height.
+
+### 239: Safety and Security (easy)
+
+What is the purpose of a self-contained breathing apparatus during a chlorine leak response?
+
+- **A.** To cool the wearer during heavy work
+- **B.** To filter chlorine from the surrounding air
+- **C.** To supply clean air independent of the area
+- **D.** To warn the wearer when chlorine is present
+
+**Answer: C. To supply clean air independent of the area**
+
+An SCBA supplies breathing air independent of the contaminated atmosphere during a gas release.
+
+### 240: Safety and Security (medium)
+
+An operator must work near an open primary clarifier at night. Which control best reduces the fall-in hazard?
+
+- **A.** A flashlight carried by each operator on rounds
+- **B.** Adequate lighting plus guardrails along the edge
+- **C.** A life ring stored inside the control building
+- **D.** A sign reminding staff to be careful near water
+
+**Answer: B. Adequate lighting plus guardrails along the edge**
+
+Combining proper lighting with physical guardrails addresses both visibility and the edge hazard directly.
+
+### 241: Safety and Security (easy)
+
+Which gas, with a rotten-egg odor at low levels, is a common hazard near sludge and wet wells?
+
+- **A.** Methane gas
+- **B.** Carbon dioxide gas
+- **C.** Carbon monoxide gas
+- **D.** Hydrogen sulfide gas
+
+**Answer: D. Hydrogen sulfide gas**
+
+Hydrogen sulfide forms as organics decompose without oxygen and is toxic and, at higher levels, odor-deadening.
+
+### 242: Safety and Security (medium)
+
+An operator notices a rotten-egg odor near a wet well that then fades while standing there. Why is the fading odor not reassuring?
+
+- **A.** The gas has dispersed into the fresh air
+- **B.** Hydrogen sulfide can deaden the sense of smell
+- **C.** Humidity is masking the remaining odor
+- **D.** Oxygen levels have returned to normal
+
+**Answer: B. Hydrogen sulfide can deaden the sense of smell**
+
+At higher concentrations hydrogen sulfide can paralyze the sense of smell even while dangerous gas remains.
+
+### 243: Safety and Security (easy)
+
+What atmospheric hazard is most associated with decomposing wastewater in an unventilated space?
+
+- **A.** Elevated air pressure near the water surface
+- **B.** Excess oxygen from the influent turbulence
+- **C.** Oxygen deficiency from biological activity
+- **D.** High humidity that fogs the gas monitor
+
+**Answer: C. Oxygen deficiency from biological activity**
+
+Microbial activity consumes oxygen and can create an oxygen-deficient, hazardous atmosphere.
+
+### 244: Safety and Security (medium)
+
+An operator must open a UV disinfection cabinet while the lamps may still be energized. What exposure is the main concern?
+
+- **A.** Ultraviolet radiation that can injure the eyes
+- **B.** Bright visible light that strains color vision
+- **C.** Infrared heat that burns the face and hands
+- **D.** Ozone odor that irritates the nose and throat
+
+**Answer: A. Ultraviolet radiation that can injure the eyes**
+
+Energized germicidal UV lamps can harm unprotected eyes and skin even at a comfortable distance.
+
+### 245: Safety and Security (easy)
+
+Why is contact with raw wastewater a biological hazard?
+
+- **A.** It can carry disease-causing pathogens
+- **B.** It is usually corrosive to unprotected skin
+- **C.** It holds metals that pass through the skin
+- **D.** It contains enough chlorine to burn the skin
+
+**Answer: A. It can carry disease-causing pathogens**
+
+Raw wastewater contains pathogens, so skin contact and ingestion must be avoided with hygiene and PPE.
+
+### 246: Safety and Security (medium)
 
 A grit-channel area has slippery biological growth and intermittent gas release. Which combined hazard should the operator plan for?
 
 - **A.** Loud noise plus strong ultraviolet light
-- **B.** Cold stress plus static electric shock
-- **C.** Slips plus a possible toxic atmosphere
+- **B.** Slips plus a possible toxic atmosphere
+- **C.** Cold stress plus static electric shock
 - **D.** Airborne dust plus high-pressure steam
 
-**Answer: C. Slips plus a possible toxic atmosphere**
+**Answer: B. Slips plus a possible toxic atmosphere**
 
 The operator faces both a fall hazard from slick surfaces and a potential toxic or oxygen-deficient atmosphere.
 
-### 225: Safety and Security (easy)
+### 247: Safety and Security (easy)
 
 Why should an operator avoid working alone when entering a confined space?
 
-- **A.** A second person can sign the work order
-- **B.** An attendant is needed for rescue and monitoring
+- **A.** A second person can carry the extra tools
+- **B.** A second person can sign the work order
 - **C.** A second person makes the work go faster
-- **D.** A second person can carry the extra tools
+- **D.** An attendant is needed for rescue and monitoring
 
-**Answer: B. An attendant is needed for rescue and monitoring**
+**Answer: D. An attendant is needed for rescue and monitoring**
 
 Confined-space entry requires an attendant outside to monitor and summon rescue if the entrant is overcome.
 
-### 226: Safety and Security (easy)
+### 248: Safety and Security (easy)
 
 What is the primary hazard of energized electrical equipment in wet plant areas?
 
-- **A.** Loss of the chemical feed signal
-- **B.** Overheating of the motor windings
+- **A.** False alarms at the control panel
+- **B.** Loss of the chemical feed signal
 - **C.** Electric shock or electrocution
-- **D.** False alarms at the control panel
+- **D.** Overheating of the motor windings
 
 **Answer: C. Electric shock or electrocution**
 
 Water and electricity together greatly increase shock and electrocution risk, so wet electrical gear is dangerous.
 
-### 227: Safety and Security (easy)
+### 249: Safety and Security (easy)
 
-Why is methane generated in digesters and sludge areas a hazard?
+Why are backup alarms and mirrors used on plant hauling trucks?
 
-- **A.** It has a strong odor that masks other gases
-- **B.** It corrodes concrete above the water line
-- **C.** It is highly toxic at low concentrations
-- **D.** It is flammable and can explode
+- **A.** To reduce the risk of striking workers
+- **B.** To help drivers park closer to the hopper
+- **C.** To keep the load from spilling on turns
+- **D.** To record each load for the hauling report
 
-**Answer: D. It is flammable and can explode**
+**Answer: A. To reduce the risk of striking workers**
 
-Methane is flammable; accumulations in enclosed spaces create a fire and explosion hazard.
+Backup alarms and mirrors warn and help drivers see pedestrians, reducing struck-by incidents.
 
-### 228: Safety and Security (medium)
-
-A confined-space monitor alarms for a combustible gas reading of 12 percent LEL in a wet well. What does this indicate?
-
-- **A.** A flammable atmosphere is developing
-- **B.** The oxygen level in the space is too high
-- **C.** The sensor is reading normal background gas
-- **D.** The space is safe for entry with a respirator
-
-**Answer: A. A flammable atmosphere is developing**
-
-A rising percent-LEL reading shows flammable gas accumulating; entry must wait until it is controlled.
-
-### 229: Safety and Security (easy)
-
-What atmospheric hazard is most associated with decomposing wastewater in an unventilated space?
-
-- **A.** Excess oxygen from the influent turbulence
-- **B.** High humidity that fogs the gas monitor
-- **C.** Elevated air pressure near the water surface
-- **D.** Oxygen deficiency from biological activity
-
-**Answer: D. Oxygen deficiency from biological activity**
-
-Microbial activity consumes oxygen and can create an oxygen-deficient, hazardous atmosphere.
-
-### 230: Safety and Security (easy)
-
-Why is contact with raw wastewater a biological hazard?
-
-- **A.** It is usually corrosive to unprotected skin
-- **B.** It contains enough chlorine to burn the skin
-- **C.** It can carry disease-causing pathogens
-- **D.** It holds metals that pass through the skin
-
-**Answer: C. It can carry disease-causing pathogens**
-
-Raw wastewater contains pathogens, so skin contact and ingestion must be avoided with hygiene and PPE.
-
-### 231: Safety and Security (easy)
-
-What hazard is created when flammable vapors collect in a poorly ventilated pump room?
-
-- **A.** Corrosion of the pump casing
-- **B.** Fire and explosion potential
-- **C.** Loss of pump suction lift
-- **D.** Overloading of the motor starter
-
-**Answer: B. Fire and explosion potential**
-
-Accumulated flammable vapors can ignite, so ventilation and ignition-source control are required.
-
-### 232: Safety and Security (medium)
-
-An operator reads 23.5 percent oxygen on a monitor in a space recently purged with pure oxygen by mistake. What is the concern?
-
-- **A.** An oxygen-enriched atmosphere raises fire risk
-- **B.** The monitor is measuring humidity, not oxygen
-- **C.** The reading shows the space is safe to enter
-- **D.** Extra oxygen will slow the start of a fire
-
-**Answer: A. An oxygen-enriched atmosphere raises fire risk**
-
-Oxygen above the normal 20.9 percent enriches the atmosphere and increases the severity of any fire.
-
-### 233: Safety and Security (hard)
-
-Why should an operator treat a confined-space gas reading taken only at the top of a vault with caution?
-
-- **A.** Sunlight at the opening affects the sensor
-- **B.** Fresh air collects at the bottom of the space
-- **C.** Heavier gases can collect lower in the space
-- **D.** The monitor reads low when it is held still
-
-**Answer: C. Heavier gases can collect lower in the space**
-
-Some gases are denser than air and pool near the bottom, so the atmosphere must be tested at several depths.
-
-### 234: Safety and Security (easy)
-
-Which gas, with a rotten-egg odor at low levels, is a common hazard near sludge and wet wells?
-
-- **A.** Hydrogen sulfide gas
-- **B.** Carbon dioxide gas
-- **C.** Carbon monoxide gas
-- **D.** Methane gas
-
-**Answer: A. Hydrogen sulfide gas**
-
-Hydrogen sulfide forms as organics decompose without oxygen and is toxic and, at higher levels, odor-deadening.
-
-### 235: Safety and Security (medium)
-
-During digester cleaning, an operator plans to enter the empty tank. Which hazard is most specific to this space?
-
-- **A.** Contact with corrosive polymer
-- **B.** Residual flammable and toxic gases
-- **C.** Excess chlorine residual in the air
-- **D.** Intense ultraviolet light exposure
-
-**Answer: B. Residual flammable and toxic gases**
-
-Digesters can retain flammable methane and toxic gases, so testing and ventilation are essential before entry.
-
-### 236: Safety and Security (medium)
+### 250: Safety and Security (medium)
 
 A biosolids truck backs across a doorway operators use, though it has mirrors and an alarm. What change best reduces the struck-by risk?
 
-- **A.** Add one more mirror to the truck cab
-- **B.** Post a crossing reminder at the doorway
-- **C.** Install a louder backup alarm on the truck
-- **D.** Separate foot traffic from the backing route
+- **A.** Install a louder backup alarm on the truck
+- **B.** Add one more mirror to the truck cab
+- **C.** Separate foot traffic from the backing route
+- **D.** Post a crossing reminder at the doorway
 
-**Answer: D. Separate foot traffic from the backing route**
+**Answer: C. Separate foot traffic from the backing route**
 
 Physically separating pedestrians from the truck path removes the hazard rather than relying on warnings.
 
-### 237: Safety and Security (easy)
+### 251: Safety and Security (easy)
+
+Why is heat stress a recognized hazard for operators in impermeable protective suits?
+
+- **A.** Suits absorb water and grow heavier with use
+- **B.** Suits raise the oxygen need of the wearer
+- **C.** Suits reflect body heat but let sunlight in
+- **D.** Suits trap body heat and limit cooling
+
+**Answer: D. Suits trap body heat and limit cooling**
+
+Impermeable suits reduce evaporative cooling, so body heat builds up and heat illness becomes a risk.
+
+### 252: Safety and Security (medium)
+
+An operator hears a loud, steady whine from a blower and later notices muffled hearing. What does this suggest?
+
+- **A.** The hearing change is unrelated to the work
+- **B.** Noise exposure may be affecting hearing
+- **C.** Humid air in the room is affecting the ears
+- **D.** The blower is running close to its rated load
+
+**Answer: B. Noise exposure may be affecting hearing**
+
+Temporary hearing changes after loud noise signal overexposure; hearing protection and controls are needed.
+
+### 253: Safety and Security (easy)
 
 What is a key hazard of manually cleaning a bar screen at the headworks?
 
-- **A.** Exposure to intense ultraviolet light
+- **A.** Breathing of ozone from the screen drive
 - **B.** Contact with concentrated chlorine
-- **C.** Breathing of ozone from the screen drive
-- **D.** Contact with sharp debris and pathogens
+- **C.** Contact with sharp debris and pathogens
+- **D.** Exposure to intense ultraviolet light
 
-**Answer: D. Contact with sharp debris and pathogens**
+**Answer: C. Contact with sharp debris and pathogens**
 
 Raw screenings carry sharp objects and pathogens, so gloves, tools, and hygiene are important.
 
-### 238: Safety and Security (easy)
+### 254: Safety and Security (medium)
+
+An operator finds a grating missing over a deep channel during a night round. What is the best immediate action?
+
+- **A.** Place one cone nearby and keep moving
+- **B.** Record it in the log for the day shift
+- **C.** Step across it carefully and finish the round
+- **D.** Barricade the opening and warn others
+
+**Answer: D. Barricade the opening and warn others**
+
+An open floor opening is a serious fall hazard; barricading and warning protect others until it is fixed.
+
+### 255: Safety and Security (medium)
+
+What is the correct way to remove a lock during a group lockout?
+
+- **A.** The operator cuts the locks once the pump is needed
+- **B.** Each worker removes their own lock when finished
+- **C.** The first worker done removes every lock on the box
+- **D.** The supervisor removes all the locks at shift change
+
+**Answer: B. Each worker removes their own lock when finished**
+
+In group lockout each worker applies and removes a personal lock, so equipment stays isolated until the last person is clear.
+
+### 256: Safety and Security (medium)
+
+A worker shows confusion and heavy sweating in protective gear on a hot day. What is the best first action?
+
+- **A.** Stop work, move them to shade, and cool them
+- **B.** Give a salty snack and keep them working
+- **C.** Have them finish the task and rest later
+- **D.** Let them sit in the sun until it passes
+
+**Answer: A. Stop work, move them to shade, and cool them**
+
+Confusion and heavy sweating can signal heat illness; stopping work and cooling the worker is the priority.
+
+### 257: Safety and Security (medium)
+
+A spill of corrosive cleaner spreads across a chemical room floor. What is the best first step for the operator?
+
+- **A.** Wash it toward the nearest floor drain
+- **B.** Walk through it quickly to reach the valve
+- **C.** Finish the feed task and then report it
+- **D.** Protect themselves, then contain and control it
+
+**Answer: D. Protect themselves, then contain and control it**
+
+Responders first protect themselves with PPE, then contain the spill to limit spread and exposure.
+
+### 258: Safety and Security (easy)
+
+What is a key reason to keep safety data sheets accessible to all operators on every shift?
+
+- **A.** So the plant can order chemicals more quickly
+- **B.** So hazard and first-aid information is available fast
+- **C.** So the shift can record chemical use each day
+- **D.** So the lab can skip testing a new delivery
+
+**Answer: B. So hazard and first-aid information is available fast**
+
+Ready access to safety data sheets gives operators immediate hazard and first-aid information when needed.
+
+### 259: Safety and Security (medium)
+
+Why should operators avoid using water to fight a fire involving energized electrical equipment?
+
+- **A.** Water cools the equipment too quickly
+- **B.** Water makes the smoke more toxic
+- **C.** Water can conduct current and cause shock
+- **D.** Water damages the control wiring
+
+**Answer: C. Water can conduct current and cause shock**
+
+Water conducts electricity, so using it on energized equipment creates a serious shock hazard.
+
+### 260: Safety and Security (easy)
+
+What hazard does inadequate lighting create for operators walking plant catwalks at night?
+
+- **A.** It raises the risk of slips, trips, and falls
+- **B.** It lets operators' eyes adjust to the dark
+- **C.** It shortens the time needed for rounds
+- **D.** It makes the walkway surface colder
+
+**Answer: A. It raises the risk of slips, trips, and falls**
+
+Poor lighting makes trip and fall hazards harder to see, increasing the chance of injury on walkways.
+
+### 261: Safety and Security (medium)
+
+A trench 6 feet deep is dug to repair a plant sewer line. What protection do workers in it need?
+
+- **A.** Sloping, shoring, or a trench box
+- **B.** Hard hats and a spotter at the edge
+- **C.** Plywood laid across the open top
+- **D.** Safety harnesses tied to the backhoe
+
+**Answer: A. Sloping, shoring, or a trench box**
+
+Trenches 5 feet or deeper need a protective system unless they are cut in stable rock.
+
+### 262: Safety and Security (easy)
+
+At what level does OSHA set the oxygen content below which air is oxygen-deficient?
+
+- **A.** 20.9 percent
+- **B.** 16.5 percent
+- **C.** 23.5 percent
+- **D.** 19.5 percent
+
+**Answer: D. 19.5 percent**
+
+Normal air is about 20.9 percent oxygen. Below 19.5 percent it is treated as oxygen-deficient.
+
+### 263: Safety and Security (medium)
+
+At what combustible gas reading is a confined space treated as having a hazardous atmosphere?
+
+- **A.** Above 50 percent of the lower explosive limit
+- **B.** Above 25 percent of the lower explosive limit
+- **C.** Above 10 percent of the lower explosive limit
+- **D.** Above 100 percent of the lower explosive limit
+
+**Answer: C. Above 10 percent of the lower explosive limit**
+
+OSHA's confined space rule treats flammable gas above 10 percent of the lower explosive limit as hazardous.
+
+### 264: Safety and Security (easy)
 
 Why is carbon monoxide a hazard when an engine runs inside an enclosed plant building?
 
-- **A.** It is toxic and can build up unseen
-- **B.** It is heavier than air and settles in low spots
-- **C.** It reacts with moisture to form an acid
-- **D.** It has a strong odor that hides other gases
+- **A.** It is heavier than air and settles in low spots
+- **B.** It is toxic and can build up unseen
+- **C.** It has a strong odor that hides other gases
+- **D.** It reacts with moisture to form an acid
 
-**Answer: A. It is toxic and can build up unseen**
+**Answer: B. It is toxic and can build up unseen**
 
 Carbon monoxide is a colorless, odorless toxic gas that can accumulate dangerously in enclosed spaces.
 
-### 239: Safety and Security (medium)
+### 265: Safety and Security (medium)
+
+Where is methane most likely to collect in a covered, unventilated tank?
+
+- **A.** In the water, because it dissolves readily
+- **B.** Near the top, because it is lighter than air
+- **C.** At mid-depth, because it matches the air's weight
+- **D.** Near the floor, because it is heavier than air
+
+**Answer: B. Near the top, because it is lighter than air**
+
+Methane is lighter than air and rises, so test the upper part of a space as well as the middle and bottom.
+
+### 266: Safety and Security (medium)
 
 Which chemical reaction is a hazard when bleach contacts an acid cleaner?
 
-- **A.** Solid lime scale is deposited
-- **B.** Flammable methane gas is formed
+- **A.** Flammable methane gas is formed
+- **B.** Solid lime scale is deposited
 - **C.** Toxic chlorine gas is released
 - **D.** Oxygen is removed from the air
 
@@ -3111,538 +3462,187 @@ Which chemical reaction is a hazard when bleach contacts an acid cleaner?
 
 Acid lowers the pH of hypochlorite and releases chlorine gas.
 
-### 240: Safety and Security (medium)
-
-A chlorine leak occurs outdoors on a windy day. Which way should people move?
-
-- **A.** Downwind and to lower ground
-- **B.** Upwind and to higher ground
-- **C.** Upwind and to lower ground
-- **D.** Downwind and to higher ground
-
-**Answer: B. Upwind and to higher ground**
-
-Chlorine is heavier than air and drifts with the wind, so move upwind and uphill.
-
-### 241: Safety and Security (medium)
-
-An operator must enter a dry pit below grade that may hold hazardous atmosphere. What should be done before entry?
-
-- **A.** Open the hatch and begin work right away
-- **B.** Enter quickly while holding a single breath
-- **C.** Rely on the odor to judge the air quality
-- **D.** Test the air and ventilate as the permit requires
-
-**Answer: D. Test the air and ventilate as the permit requires**
-
-Confined-space entry requires atmospheric testing and ventilation under a permit before anyone enters.
-
-### 242: Safety and Security (medium)
-
-An operator must open a UV disinfection cabinet while the lamps may still be energized. What exposure is the main concern?
-
-- **A.** Bright visible light that strains color vision
-- **B.** Ultraviolet radiation that can injure the eyes
-- **C.** Infrared heat that burns the face and hands
-- **D.** Ozone odor that irritates the nose and throat
-
-**Answer: B. Ultraviolet radiation that can injure the eyes**
-
-Energized germicidal UV lamps can harm unprotected eyes and skin even at a comfortable distance.
-
-### 243: Safety and Security (medium)
-
-An operator finds a grating missing over a deep channel during a night round. What is the best immediate action?
-
-- **A.** Place one cone nearby and keep moving
-- **B.** Step across it carefully and finish the round
-- **C.** Barricade the opening and warn others
-- **D.** Record it in the log for the day shift
-
-**Answer: C. Barricade the opening and warn others**
-
-An open floor opening is a serious fall hazard; barricading and warning protect others until it is fixed.
-
-### 244: Safety and Security (easy)
-
-Before opening a chlorine gas system for maintenance, what document should the operator review for hazards and first aid?
-
-- **A.** The safety data sheet for chlorine
-- **B.** The plant's monthly discharge report
-- **C.** The run-hour log for the feed pumps
-- **D.** The weight ticket from the last delivery
-
-**Answer: A. The safety data sheet for chlorine**
-
-The safety data sheet lists the chemical's hazards, handling steps, and first-aid measures for responders.
-
-### 245: Safety and Security (medium)
-
-A combustible-gas detector alarms in an enclosed digester gas equipment room. One operator suggests there is no fire hazard because the room has no open flame. Which factor does that reasoning miss?
-
-- **A.** An electrical spark can ignite a flammable gas mixture.
-- **B.** Elevated gas pressure can serve as the ignition source.
-- **C.** Low oxygen can cause a gas mixture to ignite spontaneously.
-- **D.** Normal ventilation airflow can serve as the ignition source.
-
-**Answer: A. An electrical spark can ignite a flammable gas mixture.**
-
-Methane mixed with air in its flammable range can ignite from a spark or other ignition source, even if no open flame is present.
-
-### 246: Safety and Security (hard)
-
-A competent person inspected a trench before the shift. While workers are in the trench, a nearby process line starts leaking and water begins seeping through the trench wall. What should the crew do?
-
-- **A.** Pause work, have the workers exit, and let them return once the water that has collected at the bottom is pumped out.
-- **B.** Stop work, have the workers exit, and bar reentry until a competent person reassesses the trench and confirms it is safe.
-- **C.** Move the workers to the end farthest from the seepage and continue work there while the leaking process line is shut down.
-- **D.** Keep the workers in the trench and assign someone at ground level to watch the wall for movement while the leak is investigated.
-
-**Answer: B. Stop work, have the workers exit, and bar reentry until a competent person reassesses the trench and confirms it is safe.**
-
-Seepage can weaken the trench walls after the initial inspection. Pumping out pooled water or watching for movement does not replace a competent person's reassessment before reentry.
-
-### 247: Safety and Security (medium)
-
-An operator notices a rotten-egg odor near a wet well that then fades while standing there. Why is the fading odor not reassuring?
-
-- **A.** Humidity is masking the remaining odor
-- **B.** Oxygen levels have returned to normal
-- **C.** The gas has dispersed into the fresh air
-- **D.** Hydrogen sulfide can deaden the sense of smell
-
-**Answer: D. Hydrogen sulfide can deaden the sense of smell**
-
-At higher concentrations hydrogen sulfide can paralyze the sense of smell even while dangerous gas remains.
-
-### 248: Safety and Security (easy)
-
-What does a rising hydrogen sulfide reading near a pump station suggest about the wastewater?
-
-- **A.** It is picking up oxygen in the force main
-- **B.** It is carrying a high chlorine residual
-- **C.** It is turning septic from low oxygen
-- **D.** It is colder than the normal seasonal range
-
-**Answer: C. It is turning septic from low oxygen**
-
-Septic conditions from oxygen depletion generate hydrogen sulfide and associated odor and corrosion.
-
-### 249: Safety and Security (medium)
-
-An operator notices white fuming and a sharp odor near a chlorine cylinder connection. What is the safest first action?
-
-- **A.** Evacuate upwind and begin leak response
-- **B.** Tighten the connection by hand right away
-- **C.** Stay at the cylinder and watch the gauge
-- **D.** Spray water on the leaking connection
-
-**Answer: A. Evacuate upwind and begin leak response**
-
-A chlorine release calls for evacuating upwind and following the leak-response plan, not close approach.
-
-### 250: Safety and Security (easy)
-
-Why are backup alarms and mirrors used on plant hauling trucks?
-
-- **A.** To keep the load from spilling on turns
-- **B.** To help drivers park closer to the hopper
-- **C.** To reduce the risk of striking workers
-- **D.** To record each load for the hauling report
-
-**Answer: C. To reduce the risk of striking workers**
-
-Backup alarms and mirrors warn and help drivers see pedestrians, reducing struck-by incidents.
-
-### 251: Safety and Security (medium)
-
-An operator hears a loud, steady whine from a blower and later notices muffled hearing. What does this suggest?
-
-- **A.** Humid air in the room is affecting the ears
-- **B.** The hearing change is unrelated to the work
-- **C.** The blower is running close to its rated load
-- **D.** Noise exposure may be affecting hearing
-
-**Answer: D. Noise exposure may be affecting hearing**
-
-Temporary hearing changes after loud noise signal overexposure; hearing protection and controls are needed.
-
-### 252: Safety and Security (easy)
-
-At what level does OSHA set the oxygen content below which air is oxygen-deficient?
-
-- **A.** 23.5 percent
-- **B.** 19.5 percent
-- **C.** 20.9 percent
-- **D.** 16.5 percent
-
-**Answer: B. 19.5 percent**
-
-Normal air is about 20.9 percent oxygen. Below 19.5 percent it is treated as oxygen-deficient.
-
-### 253: Safety and Security (easy)
-
-Why does hydrogen sulfide tend to collect at the bottom of a manhole or wet well?
-
-- **A.** It dissolves in concrete
-- **B.** It is attracted to metal
-- **C.** It is heavier than air
-- **D.** It is lighter than air
-
-**Answer: C. It is heavier than air**
-
-Hydrogen sulfide is slightly heavier than air, so it can collect in low, poorly ventilated spaces.
-
-### 254: Safety and Security (medium)
-
-Where is methane most likely to collect in a covered, unventilated tank?
-
-- **A.** In the water, because it dissolves readily
-- **B.** At mid-depth, because it matches the air's weight
-- **C.** Near the floor, because it is heavier than air
-- **D.** Near the top, because it is lighter than air
-
-**Answer: D. Near the top, because it is lighter than air**
-
-Methane is lighter than air and rises, so test the upper part of a space as well as the middle and bottom.
-
-### 255: Safety and Security (medium)
-
-What should an operator do before entering a digester gas control room after a gas alarm?
-
-- **A.** Start the electric motors to move the air
-- **B.** Ventilate it and test the air from outside
-- **C.** Enter quickly and shut the main gas valve
-- **D.** Switch on the lights to look for damage
-
-**Answer: B. Ventilate it and test the air from outside**
-
-Switches and motors can ignite gas. Ventilate and confirm the air is safe before going in.
-
-### 256: Safety and Security (easy)
-
-What is the main danger of smoking near a digester or gas storage area?
-
-- **A.** It can ignite leaking digester gas
-- **B.** It can raise the digester temperature
-- **C.** It can contaminate the gas samples
-- **D.** It can set off the odor control unit
-
-**Answer: A. It can ignite leaking digester gas**
-
-Digester gas is mostly methane, which burns or explodes in air when ignited.
-
-### 257: Safety and Security (medium)
+### 267: Safety and Security (medium)
 
 Above what oxygen level is the air in a space treated as oxygen-enriched?
 
-- **A.** 20.9 percent
-- **B.** 19.5 percent
-- **C.** 21.5 percent
+- **A.** 21.5 percent
+- **B.** 20.9 percent
+- **C.** 19.5 percent
 - **D.** 23.5 percent
 
 **Answer: D. 23.5 percent**
 
 Air above 23.5 percent oxygen is oxygen-enriched and makes materials burn more easily.
 
-### 258: Safety and Security (easy)
+### 268: Safety and Security (easy)
 
 Why do operators limit time and exert care around high-noise blower rooms?
 
-- **A.** Noise lowers the efficiency of the blowers
-- **B.** Prolonged noise can cause hearing loss
+- **A.** Prolonged noise can cause hearing loss
+- **B.** Noise lowers the efficiency of the blowers
 - **C.** Noise makes the room air harder to breathe
 - **D.** Noise raises the oxygen demand in the basin
 
-**Answer: B. Prolonged noise can cause hearing loss**
+**Answer: A. Prolonged noise can cause hearing loss**
 
 Prolonged exposure to high noise damages hearing, so exposure time and protection are controlled.
 
-### 259: Safety and Security (easy)
+### 269: Safety and Security (easy)
 
 What is the safest way to cross an open tank to reach equipment on the far side?
 
-- **A.** Walk along the top of the tank wall
-- **B.** Step over the narrowest channel
-- **C.** Use the walkway with guardrails
-- **D.** Lay a plank across the open tank
+- **A.** Step over the narrowest channel
+- **B.** Walk along the top of the tank wall
+- **C.** Lay a plank across the open tank
+- **D.** Use the walkway with guardrails
 
-**Answer: C. Use the walkway with guardrails**
+**Answer: D. Use the walkway with guardrails**
 
 Tank walls and planks offer no fall protection. Walkways with guardrails are built for crossing.
 
-### 260: Safety and Security (easy)
+### 270: Safety and Security (easy)
 
 Which vaccine-preventable disease can wounds exposed to soil or wastewater lead to?
 
 - **A.** Tetanus
-- **B.** Asthma
+- **B.** Arthritis
 - **C.** Diabetes
-- **D.** Arthritis
+- **D.** Asthma
 
 **Answer: A. Tetanus**
 
 Tetanus bacteria can enter through cuts. Operators should keep the shot up to date and clean wounds right away.
 
-### 261: Safety and Security (easy)
+### 271: Safety and Security (easy)
 
 Why should rings and loose clothing be avoided around rotating equipment?
 
-- **A.** They can catch and pull a worker in
+- **A.** They can set off vibration alarms
 - **B.** They can block the oil sight glass
-- **C.** They can set off vibration alarms
+- **C.** They can catch and pull a worker in
 - **D.** They can scratch the shaft coating
 
-**Answer: A. They can catch and pull a worker in**
+**Answer: C. They can catch and pull a worker in**
 
 Loose clothing and jewelry can catch on shafts, belts, and couplings and draw a worker into the machine.
 
-### 262: Safety and Security (medium)
+### 272: Safety and Security (medium)
 
 What does a sulfur dioxide leak do to people nearby?
 
 - **A.** It causes skin to turn yellow within minutes
-- **B.** It dulls the sense of hearing for a time
+- **B.** It irritates the eyes, nose, and lungs
 - **C.** It raises the oxygen level in the blood
-- **D.** It irritates the eyes, nose, and lungs
+- **D.** It dulls the sense of hearing for a time
 
-**Answer: D. It irritates the eyes, nose, and lungs**
+**Answer: B. It irritates the eyes, nose, and lungs**
 
 Sulfur dioxide, used for dechlorination, is a toxic gas that irritates the eyes and breathing passages.
 
-### 263: Safety and Security (medium)
-
-A sludge pump motor has been locked out, but the discharge line has a check valve and is still connected to a pressurized header. What hazard must be addressed before the pump casing is opened?
-
-- **A.** Suction lift changes caused by wet-well drawdown
-- **B.** Motor heating caused by reduced cooling airflow
-- **C.** Trapped or returning sludge pressure at the casing
-- **D.** Bearing damage caused by a change in pump speed
-
-**Answer: C. Trapped or returning sludge pressure at the casing**
-
-Electrical lockout prevents motor operation but does not address pressure trapped in the pump or supplied by connected piping.
-
-### 264: Safety and Security (medium)
-
-During a chemical-room review, an operator finds acidic cleaner and sodium hypochlorite stored where spills could enter the same containment sump. What is the main hazard of this arrangement?
-
-- **A.** The spilled liquids can react and release ammonia gas.
-- **B.** The spilled liquids can react and release chlorine gas.
-- **C.** The spilled liquids can react and release methane gas.
-- **D.** The spilled liquids can react and release hydrogen gas.
-
-**Answer: B. The spilled liquids can react and release chlorine gas.**
-
-Acid contacting sodium hypochlorite can release toxic chlorine gas, so shared spill containment creates a serious incompatibility hazard.
-
-### 265: Safety and Security (medium)
-
-How often must a tight-fitting respirator be fit tested under OSHA rules?
-
-- **A.** At least once a week
-- **B.** At least once a year
-- **C.** At least every five years
-- **D.** At least once a month
-
-**Answer: B. At least once a year**
-
-Fit testing is done before first use, at least yearly, and when the respirator or the person's face changes.
-
-### 266: Safety and Security (medium)
-
-A contractor plans to weld beside dry polymer bags and cardboard. Which action most directly reduces the chance sparks start a fire?
-
-- **A.** Assign a worker to watch for smoke or flame
-- **B.** Review the plant alarm signals with the crew
-- **C.** Move the combustible materials away from the work
-- **D.** Place an extra extinguisher near the work area
-
-**Answer: C. Move the combustible materials away from the work**
-
-Removing the fuel from the spark zone lowers ignition risk; a fire watch and extinguishers only help detect or respond.
-
-### 267: Safety and Security (easy)
-
-Where can an operator find a chemical's hazards, incompatibilities, and first-aid steps?
-
-- **A.** On the chemical delivery receipt
-- **B.** On the equipment maintenance log
-- **C.** On the plant's monthly discharge report
-- **D.** On the product's safety data sheet
-
-**Answer: D. On the product's safety data sheet**
-
-A safety data sheet lists a product's hazards, incompatible materials, handling precautions, and first-aid measures.
-
-### 268: Safety and Security (easy)
-
-What is the purpose of a lockout/tagout procedure before servicing a pump?
-
-- **A.** To isolate and de-energize hazardous energy
-- **B.** To record the pump's run hours for maintenance
-- **C.** To schedule the pump's next lubrication interval
-- **D.** To raise the pump's discharge pressure safely
-
-**Answer: A. To isolate and de-energize hazardous energy**
-
-Lockout/tagout isolates and controls hazardous energy so equipment cannot start while it is being serviced.
-
-### 269: Safety and Security (easy)
-
-Before entering a dry well or wet well classified as a permit-required confined space, what must be done first?
-
-- **A.** Open the hatch and wait for the air to clear
-- **B.** Lower the wet well and lock out the pumps
-- **C.** Post a sign and tell the shift supervisor
-- **D.** Test the atmosphere and follow entry procedures
-
-**Answer: D. Test the atmosphere and follow entry procedures**
-
-Confined-space entry requires atmospheric testing and the entry program's precautions before anyone goes in.
-
-### 270: Safety and Security (medium)
-
-Before climbing a fixed ladder to a tank walkway, what should the operator check first?
-
-- **A.** The ladder and fall-protection points for defects
-- **B.** The lighting level on the far side of the tank
-- **C.** The weather forecast for the rest of the shift
-- **D.** The tank level and the dissolved oxygen reading
-
-**Answer: A. The ladder and fall-protection points for defects**
-
-Inspecting the ladder and fall-protection anchors before climbing helps prevent falls from height.
-
-### 271: Safety and Security (easy)
-
-What is a key reason to keep safety data sheets accessible to all operators on every shift?
-
-- **A.** So the shift can record chemical use each day
-- **B.** So the lab can skip testing a new delivery
-- **C.** So hazard and first-aid information is available fast
-- **D.** So the plant can order chemicals more quickly
-
-**Answer: C. So hazard and first-aid information is available fast**
-
-Ready access to safety data sheets gives operators immediate hazard and first-aid information when needed.
-
-### 272: Safety and Security (medium)
-
-Why should operators avoid using water to fight a fire involving energized electrical equipment?
-
-- **A.** Water makes the smoke more toxic
-- **B.** Water can conduct current and cause shock
-- **C.** Water damages the control wiring
-- **D.** Water cools the equipment too quickly
-
-**Answer: B. Water can conduct current and cause shock**
-
-Water conducts electricity, so using it on energized equipment creates a serious shock hazard.
-
 ### 273: Safety and Security (medium)
 
-A trench 6 feet deep is dug to repair a plant sewer line. What protection do workers in it need?
+A chlorine leak occurs outdoors on a windy day. Which way should people move?
 
-- **A.** Hard hats and a spotter at the edge
-- **B.** Safety harnesses tied to the backhoe
-- **C.** Plywood laid across the open top
-- **D.** Sloping, shoring, or a trench box
+- **A.** Downwind and to lower ground
+- **B.** Downwind and to higher ground
+- **C.** Upwind and to lower ground
+- **D.** Upwind and to higher ground
 
-**Answer: D. Sloping, shoring, or a trench box**
+**Answer: D. Upwind and to higher ground**
 
-Trenches 5 feet or deeper need a protective system unless they are cut in stable rock.
+Chlorine is heavier than air and drifts with the wind, so move upwind and uphill.
 
-### 274: Safety and Security (easy)
+### 274: Safety and Security (hard)
 
-Operators in a blower room must raise their voices to talk at arm's length. What is the best way to determine whether their work involves hazardous noise exposure?
+A pump-room floor is wet and an electrical panel door is open nearby. Which hazard should the operator address first?
 
-- **A.** Measure worker noise exposure during typical duties.
-- **B.** Compare blower motor ratings with equipment records.
-- **C.** Survey operators for ringing after a typical shift.
-- **D.** Measure background noise while the blowers are off.
+- **A.** The shock hazard from water near live parts
+- **B.** The added humidity in the room air
+- **C.** The small drop in pump efficiency
+- **D.** The slow corrosion of the panel door
 
-**Answer: A. Measure worker noise exposure during typical duties.**
+**Answer: A. The shock hazard from water near live parts**
 
-Measurements during representative work account for the sound levels and exposure durations workers actually experience.
+Water near energized electrical parts creates a serious shock hazard that must be controlled first.
 
-### 275: Safety and Security (hard)
+### 275: Safety and Security (easy)
 
-Before a wet-well entry, atmospheric readings at the access opening are acceptable, but the well has a deep sump and side recesses. Which change best addresses the limitation of the opening readings?
+An operator must work at a small plant alone at night. Which step matters most for safety?
 
-- **A.** Repeat the opening readings with a second calibrated instrument.
-- **B.** Average several readings taken across the top of the opening.
-- **C.** Evaluate the atmosphere at different depths and in poorly ventilated areas.
-- **D.** Extend the observation time at the opening before recording results.
+- **A.** Leave the gate and the panel unlocked
+- **B.** Turn off the lights to save on power
+- **C.** Arrange a check-in time with someone
+- **D.** Bring extra chlorine in case it is needed
 
-**Answer: C. Evaluate the atmosphere at different depths and in poorly ventilated areas.**
+**Answer: C. Arrange a check-in time with someone**
 
-A reading at the opening may be accurate yet miss hazardous pockets or layers deeper in the well or in poorly ventilated recesses.
+A check-in lets someone send help if the operator does not call back on time.
 
 ### 276: Safety and Security (easy)
 
-What does a Class ABC fire extinguisher indicate?
+A child is seen inside the fence near an open aeration tank. What should the operator do first?
 
-- **A.** It works on electrical equipment fires only
-- **B.** It is rated for several common fire types
-- **C.** It holds three separate extinguishing agents
-- **D.** It is intended for combustible metal fires
+- **A.** Finish the test that is running and then call the owner
+- **B.** Get the child away from the tank and out of the plant
+- **C.** Turn up the blower so that the tank is easier to see
+- **D.** Post a new warning sign on the fence near the open gate
 
-**Answer: B. It is rated for several common fire types**
+**Answer: B. Get the child away from the tank and out of the plant**
 
-A Class ABC extinguisher is rated for ordinary combustibles, flammable liquids, and energized electrical equipment.
+Open tanks are a drowning hazard, and aerated water gives little support to a swimmer.
 
-### 277: Safety and Security (easy)
+### 277: Safety and Security (medium)
 
-What is the purpose of a self-contained breathing apparatus during a chlorine leak response?
+Why is falling into an aeration tank more dangerous than falling into still water?
 
-- **A.** To cool the wearer during heavy work
-- **B.** To supply clean air independent of the area
-- **C.** To filter chlorine from the surrounding air
-- **D.** To warn the wearer when chlorine is present
+- **A.** Air bubbles make the tank much deeper than it looks
+- **B.** Air bubbles make it hard for a person to float
+- **C.** Air bubbles make the water far too hot to stand
+- **D.** Air bubbles push a person quickly to the edge
 
-**Answer: B. To supply clean air independent of the area**
+**Answer: B. Air bubbles make it hard for a person to float**
 
-An SCBA supplies breathing air independent of the contaminated atmosphere during a gas release.
+Aerated water is less dense, so a person sinks. Guardrails and life rings are kept in place and in good repair.
 
-### 278: Safety and Security (medium)
+### 278: Safety and Security (easy)
 
-An operator must work near an open primary clarifier at night. Which control best reduces the fall-in hazard?
+What should be close at hand beside an open treatment tank?
 
-- **A.** A life ring stored inside the control building
-- **B.** A sign reminding staff to be careful near water
-- **C.** A flashlight carried by each operator on rounds
-- **D.** Adequate lighting plus guardrails along the edge
+- **A.** A ladder stored in the locked office
+- **B.** A spare drum of hypochlorite
+- **C.** A bucket of dry sand for spills
+- **D.** A life ring with a line attached
 
-**Answer: D. Adequate lighting plus guardrails along the edge**
+**Answer: D. A life ring with a line attached**
 
-Combining proper lighting with physical guardrails addresses both visibility and the edge hazard directly.
+A ring with a rope lets a coworker help without entering the tank.
 
-### 279: Confined space testing order (hard)
+### 279: Safety and Security (easy)
 
-Before entry into a permit-required confined space, in which order does an operator test the atmosphere?
+An operator will hose down a slippery walkway beside a tank. What footwear is best?
 
-- **A.** Oxygen first, then flammables, then toxics
-- **B.** Flammables first, then toxics, then the oxygen
-- **C.** Toxics first, then oxygen, then the flammables
-- **D.** Temperature first, then oxygen, then the toxics
+- **A.** Rubber boots with a slip-resistant sole
+- **B.** Open sandals that will dry out quickly
+- **C.** Leather shoes with a smooth, flat sole
+- **D.** Steel shoes with cleats worn down flat
 
-**Answer: A. Oxygen first, then flammables, then toxics**
+**Answer: A. Rubber boots with a slip-resistant sole**
 
-The instrument sequence is oxygen, then flammable gases, then toxic gases, since later readings depend on oxygen level.
+Good grip and waterproof boots reduce falls and contact with wastewater.
 
-### 280: Trench shoring (hard)
+### 280: Safety and Security (easy)
 
-A crew will enter a 6-foot-deep trench to repair a plant yard pipe. What protection does the depth require?
+Where should the emergency phone numbers for a small plant be kept?
 
-- **A.** A ladder placed in only after the work
-- **B.** A single warning sign at the trench edge
-- **C.** A protective system such as shoring or a box
-- **D.** A faster dig to limit the exposure time
+- **A.** Saved on the phone of the operator on leave
+- **B.** Locked in a drawer in the owner's main office
+- **C.** Posted at the plant where they are easy to see
+- **D.** Written on the last page of the yearly report
 
-**Answer: C. A protective system such as shoring or a box**
+**Answer: C. Posted at the plant where they are easy to see**
 
-Trenches five feet or deeper generally require a protective system such as shoring, sloping, or a trench box before entry.
+Anyone at the plant should be able to call for help right away.
 
 ### 281: Ventilation entry (medium)
 
@@ -3657,51 +3657,441 @@ A confined-space atmosphere tests unsafe. What is the correct response before an
 
 Forced ventilation followed by retesting brings the atmosphere into a safe range before entry is allowed.
 
-### 282: Hazard recognition (medium)
+### 282: Operator licensing in Florida (medium)
 
-An operator must enter a dry pit below grade that has limited ventilation. How is this space best classified before entry?
+Each Class C or D wastewater plant needs a daily check. When a licensed operator visits that day, what happens to the check?
 
-- **A.** A safe area as long as the pump has been switched off
-- **B.** A confined space that needs atmospheric testing
-- **C.** A routine area that needs a floor-dry mat
-- **D.** A spare area that needs a padlock change
+- **A.** It moves to the next day
+- **B.** The visit fulfills it
+- **C.** It must still be done by the owner
+- **D.** It must be done twice
 
-**Answer: B. A confined space that needs atmospheric testing**
+**Answer: B. The visit fulfills it**
 
-A below-grade pit with limited ventilation is a confined space; test the atmosphere before entry.
+Rule 62-699.311 says that a daily visit or staffing by a licensed operator meets the daily check.
 
-### 283: Secondary treatment limits (easy)
+### 283: Operator licensing in Florida (hard)
 
-What is the monthly average limit for suspended solids in secondary effluent?
+Several small plants have one owner. How many may a Class D operator lead at most?
+
+- **A.** Five in total
+- **B.** Ten in total
+- **C.** Twelve in total
+- **D.** Two in total
+
+**Answer: A. Five in total**
+
+Rule 62-699.311 allows a Class D operator to lead as many as five plants and systems when they share an owner.
+
+### 284: Operator licensing in Florida (medium)
+
+When must an operator enter a visit in the plant log?
+
+- **A.** With the monthly report
+- **B.** Within 24 hours of the visit
+- **C.** By the end of the week
+- **D.** Before leaving the plant
+
+**Answer: D. Before leaving the plant**
+
+Rule 62-602.650 requires the information to be entered during each visit before leaving.
+
+### 285: Operator licensing in Florida (medium)
+
+For how long can a passing score on the Class C exam be used to apply for the license?
+
+- **A.** Ten years
+- **B.** Two years
+- **C.** Four years
+- **D.** One year
+
+**Answer: C. Four years**
+
+Rule 62-602.300 accepts the passing score for four years from the date it was earned.
+
+### 286: Operator licensing in Florida (medium)
+
+An operator does not receive a renewal notice. What is the effect on the renewal deadline?
+
+- **A.** The deadline still applies
+- **B.** The deadline moves to the next year
+- **C.** The deadline moves 90 days
+- **D.** The license stays active until a notice arrives
+
+**Answer: A. The deadline still applies**
+
+Rule 62-602.710 says that failure to receive a notice does not excuse late renewal.
+
+### 287: Operator licensing in Florida (hard)
+
+An operator lets another person use his license as their own. Which penalty range applies?
+
+- **A.** A 30-day suspension up to 90 days
+- **B.** One-year suspension up to revocation
+- **C.** A written warning up to a small fine
+- **D.** One extra CEU up to probation
+
+**Answer: B. One-year suspension up to revocation**
+
+Rule 62-602.850 sets a one-year suspension as the minimum and revocation as the maximum.
+
+### 288: Operator licensing in Florida (easy)
+
+How must a paper operation and maintenance log be kept in Florida?
+
+- **A.** On daily cards filed by equipment type
+- **B.** On a wall calendar in the control room
+- **C.** On loose sheets in a three-ring binder
+- **D.** In a hard-bound book with numbered pages
+
+**Answer: D. In a hard-bound book with numbered pages**
+
+Rule 62-602.650 calls for a hard-bound book with consecutive page numbering, unless an electronic log is approved.
+
+### 289: Operator licensing in Florida (medium)
+
+What does a probation letter require of an operator during probation?
+
+- **A.** One additional CEU
+- **B.** A year without work
+- **C.** Ten more CEUs
+- **D.** A new license exam
+
+**Answer: A. One additional CEU**
+
+Rule 62-602.200 describes a probation of up to two years in which one additional CEU must be completed.
+
+### 290: Operator licensing in Florida (easy)
+
+How much experience does a Class C license require?
+
+- **A.** 3 years, or 6,240 hours
+- **B.** 2 years, or 4,160 hours
+- **C.** 6 months, or 1,040 hours
+- **D.** 1 year, or 2,080 hours
+
+**Answer: D. 1 year, or 2,080 hours**
+
+Rule 62-602.300 requires at least one year, stated as 2,080 hours, before the license application.
+
+### 291: Operator licensing in Florida (easy)
+
+An operator's address changes. Who must make sure the Department has the new one?
+
+- **A.** The operator's training provider
+- **B.** The local health department
+- **C.** The licensed operator
+- **D.** The utility's human resources office
+
+**Answer: C. The licensed operator**
+
+Rule 62-602.700 makes the licensee responsible for keeping mailing address and name information current.
+
+### 292: Operator licensing in Florida (medium)
+
+How long does an operator have to reactivate an inactive license before it expires for good?
+
+- **A.** One year
+- **B.** Two years
+- **C.** Six months
+- **D.** Five years
+
+**Answer: B. Two years**
+
+Rule 62-602.720 makes the license null and void if it is not active again within two years after the licensing period.
+
+### 293: Operator licensing in Florida (medium)
+
+What penalty does Florida recommend when an operator falsifies a required operating report?
+
+- **A.** A verbal warning
+- **B.** Extra CEUs at renewal
+- **C.** Revocation of the license
+- **D.** A fifty dollar fine
+
+**Answer: C. Revocation of the license**
+
+Rules 62-602.850 and 62-602.870 call for revocation when required data are falsified.
+
+### 294: Operator licensing in Florida (easy)
+
+How many CEUs does a Class D operator or a distribution system operator need for renewal?
+
+- **A.** 1 CEU
+- **B.** 2 CEUs
+- **C.** 1.5 CEUs
+- **D.** 0.5 CEU
+
+**Answer: D. 0.5 CEU**
+
+Rule 62-602.710 requires one-half of one CEU, or 5 hours, for these licenses.
+
+### 295: Operator licensing in Florida (easy)
+
+Who does Florida law hold responsible for signing entries in the plant's operation and maintenance log?
+
+- **A.** The operator who makes the entry
+- **B.** The owner at the end of the month
+- **C.** The laboratory that tests the samples
+- **D.** The office clerk who files the log
+
+**Answer: A. The operator who makes the entry**
+
+Rule 62-602.650 requires the signature and license number of the operator making any entry.
+
+### 296: Operator licensing in Florida (easy)
+
+How much past data must the operation and maintenance log hold at the plant at any time?
+
+- **A.** The previous five years
+- **B.** The previous three months
+- **C.** The previous two weeks
+- **D.** The previous month
+
+**Answer: B. The previous three months**
+
+Rule 62-602.650 requires at least the previous three months of data at all times.
+
+### 297: Operator licensing in Florida (medium)
+
+What does "available" mean for a lead operator under Florida staffing rules?
+
+- **A.** Standing at the plant during each hour of operation
+- **B.** Able to be contacted in time to start the right action
+- **C.** Living within ten miles of the plant boundary
+- **D.** Listed on the permit but reached by mail
+
+**Answer: B. Able to be contacted in time to start the right action**
+
+Rule 62-699.311 defines available as able to be contacted as needed to begin the appropriate action in a timely manner.
+
+### 298: Operator licensing in Florida (medium)
+
+How long does a person have to ask for a hearing after receiving a proposed license suspension notice?
+
+- **A.** 7 days
+- **B.** 90 days
+- **C.** 60 days
+- **D.** 21 days
+
+**Answer: D. 21 days**
+
+Rule 62-602.870 allows a petition for an administrative hearing within 21 days of receiving the notice.
+
+### 299: Operator licensing in Florida (easy)
+
+A license was not renewed on time. What status does it take?
+
+- **A.** Inactive
+- **B.** Revoked
+- **C.** Suspended
+- **D.** On probation
+
+**Answer: A. Inactive**
+
+Rule 62-602.720 changes the license to inactive when renewal requirements are not met.
+
+### 300: Operator licensing in Florida (easy)
+
+On what date does each Florida license biennium end?
+
+- **A.** October 1 of odd-numbered years
+- **B.** June 30 of every year
+- **C.** April 30 of odd-numbered years
+- **D.** December 31 of even-numbered years
+
+**Answer: C. April 30 of odd-numbered years**
+
+Rule 62-602.710 runs each biennium through the 30th of April of odd-numbered years.
+
+### 301: Operator licensing in Florida (easy)
+
+How many classroom hours of approved instruction equal one CEU in Florida?
+
+- **A.** 20
+- **B.** 10
+- **C.** 5
+- **D.** 1
+
+**Answer: B. 10**
+
+Rule 62-602.200 defines a continuing education unit as 10 classroom hours of approved instruction.
+
+### 302: Operator licensing in Florida (medium)
+
+A plant wants to keep its operation and maintenance log on a computer. What is needed first?
+
+- **A.** A new operating permit for the whole plant
+- **B.** A second licensed operator on each shift
+- **C.** Written approval from the Department or local program
+- **D.** Three months of trial entries sent to the state
+
+**Answer: C. Written approval from the Department or local program**
+
+Rule 62-602.650 allows an electronic log after a written request and written approval.
+
+### 303: Operator licensing in Florida (medium)
+
+A person performs operator duties for two months without an active license. What does Florida recommend?
+
+- **A.** A fine of at least $100 for each month
+- **B.** Two extra CEUs before the next renewal
+- **C.** A written warning for the first offense
+- **D.** A flat $25 fee paid at the next renewal
+
+**Answer: A. A fine of at least $100 for each month**
+
+Rule 62-602.850 recommends at least $100 for each month, up to $1,000.
+
+### 304: Operator licensing in Florida (medium)
+
+An operator makes an electronic log entry. What must go with it?
+
+- **A.** An email to the Department's district office
+- **B.** A printed copy signed by the plant owner that day
+- **C.** A photograph of the equipment that was serviced
+- **D.** A date and time stamp and a unique electronic signature
+
+**Answer: D. A date and time stamp and a unique electronic signature**
+
+Rule 62-602.650 requires a date and time stamp plus a signature under the operator's sole control.
+
+### 305: Operator licensing in Florida (easy)
+
+How often must a Florida operator license be renewed?
+
+- **A.** Every three years
+- **B.** Every five years
+- **C.** Every two years
+- **D.** Every year
+
+**Answer: C. Every two years**
+
+Rule 62-602.600 sets a biennial renewal for every operator license class and level.
+
+### 306: Wastewater plant classification and staffing (hard)
+
+How often must a Class D operator visit a 15,000 gpd extended aeration plant?
+
+- **A.** Three visits a week on nonconsecutive days
+- **B.** One visit a week on any day
+- **C.** Two visits a day including weekends
+- **D.** One visit a month near its end
+
+**Answer: A. Three visits a week on nonconsecutive days**
+
+From 10,000 up to 25,000 gpd the rule sets three visits, for a total of 1½ hours a week.
+
+### 307: Wastewater plant classification and staffing (medium)
+
+A 15,000 gpd extended aeration plant is visited by its operator. What is the lowest class allowed?
+
+- **A.** Class B
+- **B.** Class D
+- **C.** Class C
+- **D.** Class A
+
+**Answer: B. Class D**
+
+Rule 62-699.310 allows Class D for extended aeration under 25,000 gpd.
+
+### 308: Wastewater plant classification and staffing (hard)
+
+What is the longest gap allowed between a small plant's last visit one week and first visit the next?
+
+- **A.** 7 days
+- **B.** 2 days
+- **C.** 10 days
+- **D.** 5 days
+
+**Answer: D. 5 days**
+
+Rule 62-699.310 states that no more than five days may pass between those visits.
+
+### 309: Wastewater plant classification and staffing (easy)
+
+What decides the class of a Florida domestic wastewater plant?
+
+- **A.** The number of homes and businesses it serves
+- **B.** Its treatment processes and permitted capacity
+- **C.** Its age and the number of plant employees
+- **D.** The quality of the water that receives its flow
+
+**Answer: B. Its treatment processes and permitted capacity**
+
+Rule 62-699.310 uses the treatment processes to set a category, then the permitted capacity to set the class.
+
+### 310: Secondary treatment limits (easy)
+
+What pH range must effluent stay within after disinfection?
+
+- **A.** 6.0 to 8.5
+- **B.** 7.0 to 9.5
+- **C.** 4.0 to 7.0
+- **D.** 5.0 to 10.0
+
+**Answer: A. 6.0 to 8.5**
+
+Rule 62-600.445 sets 6.0 to 8.5 except where another rule applies.
+
+### 311: Secondary treatment limits (hard)
+
+What weekly average limit applies to CBOD5 for a surface water discharge?
+
+- **A.** 60 mg/L
+- **B.** 20 mg/L
+- **C.** 40 mg/L
+- **D.** 25 mg/L
+
+**Answer: C. 40 mg/L**
+
+Rule 62-600.420 sets 40.0 mg/L as the weekly average for CBOD5 in surface water discharges.
+
+### 312: Secondary treatment limits (easy)
+
+What is Florida's annual average limit for CBOD5 and suspended solids in most secondary effluent?
+
+- **A.** 45 mg/L
+- **B.** 10 mg/L
+- **C.** 30 mg/L
+- **D.** 20 mg/L
+
+**Answer: D. 20 mg/L**
+
+Rule 62-600.420 sets an annual average of 20.0 mg/L for each.
+
+### 313: Secondary treatment limits (medium)
+
+How far ahead must the Department get written notice before a treatment plant is shut down for good?
+
+- **A.** At least 60 days
+- **B.** At least 14 days
+- **C.** At least 5 days
+- **D.** At least 180 days
+
+**Answer: A. At least 60 days**
+
+Rule 62-600.410 requires at least 60 days, with the steps that will protect public health.
+
+### 314: Secondary treatment limits (medium)
+
+What is the highest suspended solids result allowed in any single secondary effluent sample?
 
 - **A.** 30 mg/L
-- **B.** 20 mg/L
-- **C.** 60 mg/L
-- **D.** 5 mg/L
+- **B.** 60 mg/L
+- **C.** 45 mg/L
+- **D.** 90 mg/L
 
-**Answer: A. 30 mg/L**
+**Answer: B. 60 mg/L**
 
-Rule 62-600.420 sets 30.0 mg/L as the monthly average for suspended solids.
+Rule 62-600.420 sets a maximum permissible concentration of 60.0 mg/L in any single sample.
 
-### 284: Secondary treatment limits (easy)
-
-What percent removal of CBOD5 must a plant with a surface water discharge average each month?
-
-- **A.** At least 98 percent
-- **B.** At least 65 percent
-- **C.** At least 50 percent
-- **D.** At least 85 percent
-
-**Answer: D. At least 85 percent**
-
-Rule 62-600.420 requires a monthly average removal of not less than 85 percent.
-
-### 285: Secondary treatment limits (easy)
+### 315: Secondary treatment limits (easy)
 
 What is the lowest level of treatment required before reuse or disposal of domestic wastewater?
 
-- **A.** Advanced treatment
-- **B.** Primary treatment
+- **A.** Primary treatment
+- **B.** Advanced treatment
 - **C.** Secondary treatment
 - **D.** Preliminary treatment
 
@@ -3709,220 +4099,64 @@ What is the lowest level of treatment required before reuse or disposal of domes
 
 Rule 62-600.420 requires at least secondary treatment, unless another rule or law applies.
 
-### 286: Secondary treatment limits (medium)
+### 316: Secondary treatment limits (easy)
 
-What is the highest suspended solids result allowed in any single secondary effluent sample?
+What percent removal of CBOD5 must a plant with a surface water discharge average each month?
 
-- **A.** 60 mg/L
-- **B.** 45 mg/L
-- **C.** 30 mg/L
-- **D.** 90 mg/L
+- **A.** At least 50 percent
+- **B.** At least 98 percent
+- **C.** At least 65 percent
+- **D.** At least 85 percent
 
-**Answer: A. 60 mg/L**
+**Answer: D. At least 85 percent**
 
-Rule 62-600.420 sets a maximum permissible concentration of 60.0 mg/L in any single sample.
+Rule 62-600.420 requires a monthly average removal of not less than 85 percent.
 
-### 287: Secondary treatment limits (medium)
+### 317: Secondary treatment limits (easy)
 
-How far ahead must the Department get written notice before a treatment plant is shut down for good?
+What is the monthly average limit for suspended solids in secondary effluent?
 
-- **A.** At least 180 days
-- **B.** At least 60 days
-- **C.** At least 5 days
-- **D.** At least 14 days
-
-**Answer: B. At least 60 days**
-
-Rule 62-600.410 requires at least 60 days, with the steps that will protect public health.
-
-### 288: Secondary treatment limits (hard)
-
-A plant's three-month average flow passes 50 percent of permitted capacity. What must the permittee submit?
-
-- **A.** A public Tier 1 notice
-- **B.** A sludge hauling contract
-- **C.** A request for a new license
-- **D.** A capacity analysis report
-
-**Answer: D. A capacity analysis report**
-
-Rule 62-600.405 requires the report when the average flow for the latest three months exceeds 50 percent.
-
-### 289: Secondary treatment limits (easy)
-
-What is Florida's annual average limit for CBOD5 and suspended solids in most secondary effluent?
-
-- **A.** 20 mg/L
-- **B.** 30 mg/L
-- **C.** 45 mg/L
-- **D.** 10 mg/L
-
-**Answer: A. 20 mg/L**
-
-Rule 62-600.420 sets an annual average of 20.0 mg/L for each.
-
-### 290: Secondary treatment limits (hard)
-
-What weekly average limit applies to CBOD5 for a surface water discharge?
-
-- **A.** 60 mg/L
-- **B.** 25 mg/L
+- **A.** 30 mg/L
+- **B.** 60 mg/L
 - **C.** 20 mg/L
-- **D.** 40 mg/L
+- **D.** 5 mg/L
 
-**Answer: D. 40 mg/L**
+**Answer: A. 30 mg/L**
 
-Rule 62-600.420 sets 40.0 mg/L as the weekly average for CBOD5 in surface water discharges.
+Rule 62-600.420 sets 30.0 mg/L as the monthly average for suspended solids.
 
-### 291: Reclaimed water (easy)
+### 318: Biosolids (hard)
 
-What is reclaimed water called when it does not meet the operating protocol?
+What is the lowest soil pH allowed when Class B biosolids are applied?
 
-- **A.** Return water
-- **B.** Wash water
-- **C.** Reject water
-- **D.** Process water
+- **A.** 3.0
+- **B.** 5.0
+- **C.** 8.0
+- **D.** 6.5
 
-**Answer: C. Reject water**
+**Answer: B. 5.0**
 
-Rule 62-610.463 calls substandard reclaimed water reject water.
+Rule 62-640.700 requires a soil or mixture pH of 5.0 or greater, tested at least yearly.
 
-### 292: Reclaimed water (medium)
+### 319: Biosolids (easy)
 
-What must happen to reject water at a public access reuse plant?
+Which class of biosolids meets Florida's strictest treatment and metals limits?
 
-- **A.** It is held for one hour and then released to golf courses
-- **B.** It is stored for more treatment or sent to a permitted lower use
-- **C.** It is mixed with drinking water and sent to customers
-- **D.** It is sent to customers with a printed notice
+- **A.** Class C
+- **B.** Class B
+- **C.** Class A
+- **D.** Class AA
 
-**Answer: B. It is stored for more treatment or sent to a permitted lower use**
+**Answer: D. Class AA**
 
-Rule 62-610.463 keeps it out of system storage and the reuse system.
+Rule 62-640.200 defines Class AA with the highest pathogen reduction and the lower monthly metals limits.
 
-### 293: Reclaimed water (easy)
-
-Which monitor must run continuously before the disinfectant at a public access reuse plant?
-
-- **A.** Total nitrogen
-- **B.** Total phosphorus
-- **C.** Turbidity
-- **D.** Fecal coliform
-
-**Answer: C. Turbidity**
-
-Rule 62-610.463 requires continuous on-line turbidity monitoring before the disinfectant.
-
-### 294: Reclaimed water (easy)
-
-What color marks underground plastic reclaimed water pipe in Florida?
-
-- **A.** Green
-- **B.** White
-- **C.** Red
-- **D.** Purple
-
-**Answer: D. Purple**
-
-Rule 62-610.469 calls for Pantone Purple 522C on this piping.
-
-### 295: Reclaimed water (hard)
-
-During which months are Florida's Giardia and Cryptosporidium reuse samples collected?
-
-- **A.** August to October
-- **B.** April to June
-- **C.** November to December
-- **D.** January to March
-
-**Answer: A. August to October**
-
-Rule 62-610.463 requires sampling in peak flow periods between August and October.
-
-### 296: Reclaimed water (easy)
-
-Which use of reclaimed water does Florida prohibit?
-
-- **A.** Irrigating home lawns
-- **B.** Filling a swimming pool
-- **C.** Watering a golf course
-- **D.** Irrigating a park
-
-**Answer: B. Filling a swimming pool**
-
-Rule 62-610.469 does not allow reclaimed water in swimming pools, hot tubs or wading pools.
-
-### 297: Reclaimed water (hard)
-
-A 2.0 MGD public access reuse plant must sample for Giardia and Cryptosporidium how often?
-
-- **A.** Once every month
-- **B.** Once every two years
-- **C.** Once every quarter
-- **D.** Once every ten years
-
-**Answer: B. Once every two years**
-
-Rule 62-610.463 sets two years for plants of 1.0 MGD or larger and five years for smaller ones.
-
-### 298: Reclaimed water (hard)
-
-How large must reject water storage be at a minimum, when no other permitted outlet exists?
-
-- **A.** One hour of peak flow
-- **B.** Thirty days of average flow
-- **C.** Seven days of average flow
-- **D.** One day of average flow
-
-**Answer: D. One day of average flow**
-
-Rule 62-610.464 sets the volume of one day at the average daily design or permitted flow, whichever is less.
-
-### 299: Biosolids (medium)
-
-Where may Class B biosolids be applied in Florida?
-
-- **A.** On sites permitted by the Department
-- **B.** On any home lawn or garden
-- **C.** On golf courses open to players
-- **D.** On any farm that asks for them
-
-**Answer: A. On sites permitted by the Department**
-
-Rule 62-640.700 limits application to permitted sites with a valid nutrient management plan.
-
-### 300: Biosolids (medium)
-
-What sets the application rate of biosolids at a farm?
-
-- **A.** The operator's license class
-- **B.** The price of commercial fertilizer
-- **C.** The nutrient management plan
-- **D.** The size of the hauling truck
-
-**Answer: C. The nutrient management plan**
-
-Rule 62-640.700 requires rates that follow the site's nutrient management plan.
-
-### 301: Biosolids (medium)
-
-How long may biosolids normally be stored at a land application site?
-
-- **A.** No more than 5 years
-- **B.** No more than 7 days
-- **C.** No more than 6 months
-- **D.** No more than 60 days
-
-**Answer: B. No more than 7 days**
-
-Rule 62-640.700 sets seven days unless the Department approves longer storage.
-
-### 302: Biosolids (medium)
+### 320: Biosolids (medium)
 
 How long must biosolids monitoring and hauling records be kept?
 
-- **A.** At least 2 years
-- **B.** At least 1 year
+- **A.** At least 1 year
+- **B.** At least 2 years
 - **C.** At least 5 years
 - **D.** At least 3 years
 
@@ -3930,527 +4164,228 @@ How long must biosolids monitoring and hauling records be kept?
 
 Rule 62-640.650 sets a minimum of five years for these records.
 
-### 303: Biosolids (hard)
+### 321: Biosolids (medium)
 
-How soon must lime-treated Class B biosolids be applied after they reach the site?
+How long may biosolids normally be stored at a land application site?
 
-- **A.** Within 24 hours
-- **B.** Within 30 days
-- **C.** Within 2 hours
-- **D.** Within 14 days
+- **A.** No more than 60 days
+- **B.** No more than 6 months
+- **C.** No more than 7 days
+- **D.** No more than 5 years
 
-**Answer: A. Within 24 hours**
+**Answer: C. No more than 7 days**
 
-Rule 62-640.700 requires application within 24 hours of delivery for biosolids treated by alkaline addition.
+Rule 62-640.700 sets seven days unless the Department approves longer storage.
 
-### 304: Biosolids (hard)
+### 322: Biosolids (medium)
 
-What is the ceiling concentration for cadmium in land-applied biosolids?
+Where may Class B biosolids be applied in Florida?
 
-- **A.** 4,300 mg/kg
-- **B.** 17 mg/kg
-- **C.** 300 mg/kg
-- **D.** 85 mg/kg
+- **A.** On any farm with the owner's consent
+- **B.** On sites permitted by the Department
+- **C.** On home lawns and vegetable gardens
+- **D.** On public parks and golf courses
 
-**Answer: D. 85 mg/kg**
+**Answer: B. On sites permitted by the Department**
 
-Rule 62-640.700 sets 85 mg/kg on a dry weight basis for any single sample.
+Rule 62-640.700 limits application to permitted sites with a valid nutrient management plan.
 
-### 305: Biosolids (easy)
+### 323: Spills and abnormal events (medium)
 
-Which class of biosolids meets Florida's strictest treatment and metals limits?
+How often must a collection system owner update the emergency response plan?
 
-- **A.** Class B
-- **B.** Class C
-- **C.** Class AA
-- **D.** Class A
+- **A.** Yearly
+- **B.** Every five years
+- **C.** Every ten years
+- **D.** Monthly
 
-**Answer: C. Class AA**
+**Answer: A. Yearly**
 
-Rule 62-640.200 defines Class AA with the highest pathogen reduction and the lower monthly metals limits.
+Rule 62-604.500 requires the emergency response plan to be evaluated and updated annually.
 
-### 306: Biosolids (hard)
+### 324: Spills and abnormal events (medium)
 
-What is the lowest soil pH allowed when Class B biosolids are applied?
+An unplanned bypass causes effluent to exceed a permit limit. How soon must it be reported?
 
-- **A.** 5.0
-- **B.** 3.0
-- **C.** 8.0
-- **D.** 6.5
-
-**Answer: A. 5.0**
-
-Rule 62-640.700 requires a soil or mixture pH of 5.0 or greater, tested at least yearly.
-
-### 307: Operator licensing in Florida (easy)
-
-How often must a Florida operator license be renewed?
-
-- **A.** Every three years
-- **B.** Every two years
-- **C.** Every year
-- **D.** Every five years
-
-**Answer: B. Every two years**
-
-Rule 62-602.600 sets a biennial renewal for every operator license class and level.
-
-### 308: Operator licensing in Florida (medium)
-
-An operator makes an electronic log entry. What must go with it?
-
-- **A.** A photograph of the equipment that was serviced
-- **B.** A printed copy signed by the plant owner that day
-- **C.** An email to the Department's district office
-- **D.** A date and time stamp and a unique electronic signature
-
-**Answer: D. A date and time stamp and a unique electronic signature**
-
-Rule 62-602.650 requires a date and time stamp plus a signature under the operator's sole control.
-
-### 309: Operator licensing in Florida (medium)
-
-A plant wants to keep its operation and maintenance log on a computer. What is needed first?
-
-- **A.** A new operating permit for the whole plant
-- **B.** Written approval from the Department or local program
-- **C.** A second licensed operator on each shift
-- **D.** Three months of trial entries sent to the state
-
-**Answer: B. Written approval from the Department or local program**
-
-Rule 62-602.650 allows an electronic log after a written request and written approval.
-
-### 310: Operator licensing in Florida (easy)
-
-How many CEUs does a Class A or Class B treatment plant operator need for renewal?
-
-- **A.** 2 CEUs
-- **B.** 4 CEUs
-- **C.** 1 CEU
-- **D.** 0.5 CEU
-
-**Answer: A. 2 CEUs**
-
-Rule 62-602.710 requires two CEUs, or 20 hours, for each Class A or B renewal.
-
-### 311: Operator licensing in Florida (easy)
-
-How many classroom hours of approved instruction equal one CEU in Florida?
-
-- **A.** 20
-- **B.** 1
-- **C.** 10
-- **D.** 5
-
-**Answer: C. 10**
-
-Rule 62-602.200 defines a continuing education unit as 10 classroom hours of approved instruction.
-
-### 312: Operator licensing in Florida (easy)
-
-An operator's address changes. Who must make sure the Department has the new one?
-
-- **A.** The training provider
-- **B.** The plant owner
-- **C.** The local health department
-- **D.** The licensed operator
-
-**Answer: D. The licensed operator**
-
-Rule 62-602.700 makes the licensee responsible for keeping mailing address and name information current.
-
-### 313: Operator licensing in Florida (easy)
-
-On what date does each Florida license biennium end?
-
-- **A.** April 30 of odd-numbered years
-- **B.** June 30 of every year
-- **C.** December 31 of even-numbered years
-- **D.** October 1 of odd-numbered years
-
-**Answer: A. April 30 of odd-numbered years**
-
-Rule 62-602.710 runs each biennium through the 30th of April of odd-numbered years.
-
-### 314: Operator licensing in Florida (easy)
-
-A license was not renewed on time. What status does it take?
-
-- **A.** Revoked
-- **B.** Inactive
-- **C.** Suspended
-- **D.** On probation
-
-**Answer: B. Inactive**
-
-Rule 62-602.720 changes the license to inactive when renewal requirements are not met.
-
-### 315: Spills and abnormal events (hard)
-
-A 300-gallon spill stays on site and endangers no one. What does Florida require?
-
-- **A.** A call to a newspaper within a day
-- **B.** A report after three more spills
-- **C.** An oral report within 24 hours
-- **D.** A line in the yearly report
-
-**Answer: C. An oral report within 24 hours**
-
-Rule 62-604.550 still requires an oral report to the Department within 24 hours for smaller spills.
-
-### 316: Spills and abnormal events (easy)
-
-Which fact belongs in a spill report?
-
-- **A.** The names of customers nearby
-- **B.** The price of the repair parts
-- **C.** The age of the operator on duty
-- **D.** The estimated volume and the cause
-
-**Answer: D. The estimated volume and the cause**
-
-Rule 62-604.550 lists date and time, volume, location, cause, affected waters and cleanup.
-
-### 317: Spills and abnormal events (easy)
-
-When is the written report of a spill due?
-
-- **A.** Within 5 days
-- **B.** Within 90 days
-- **C.** Within 30 days
+- **A.** With the permit renewal
+- **B.** Within 5 business days
+- **C.** With the next monthly report
 - **D.** Within 24 hours
 
-**Answer: A. Within 5 days**
+**Answer: D. Within 24 hours**
 
-Rules 62-604.550 and 62-620.610 require a written submission within five days of learning of the event.
+Rule 62-620.610 lists this among events that must be reported within 24 hours.
 
-### 318: Spills and abnormal events (easy)
-
-A sewer spill of 5,000 gallons is found. Whom must the operator or permittee call?
-
-- **A.** The county tax collector
-- **B.** The State Watch Office
-- **C.** The nearest newspaper
-- **D.** The chemical supplier
-
-**Answer: B. The State Watch Office**
-
-Rules 62-604.550 and 62-620.610 require a call to the State Watch Office for spills over 1,000 gallons.
-
-### 319: Spills and abnormal events (easy)
+### 325: Spills and abnormal events (easy)
 
 What is the latest time for an oral report of a wastewater spill?
 
 - **A.** 60 days after learning of it
-- **B.** The 28th of the next month
-- **C.** 10 days after learning of it
+- **B.** 10 days after learning of it
+- **C.** The 28th of the next month
 - **D.** 24 hours after learning of it
 
 **Answer: D. 24 hours after learning of it**
 
 The rules say as soon as practicable, but no later than 24 hours after becoming aware.
 
-### 320: Spills and abnormal events (hard)
+### 326: Spills and abnormal events (easy)
 
-When does Florida treat infiltration and inflow as excessive?
+Which fact belongs in a spill report?
 
-- **A.** When it is seen on a camera inspection
-- **B.** When it happens during the rainy season
-- **C.** When it contributes to sewer overflows
-- **D.** When it exceeds one gallon a day
+- **A.** The license number of each operator on staff
+- **B.** The cost of the repair and the cleanup
+- **C.** The estimated volume and the cause
+- **D.** The plant's average flow for the past year
 
-**Answer: C. When it contributes to sewer overflows**
+**Answer: C. The estimated volume and the cause**
 
-Rule 62-604.500 calls it excessive if it causes or contributes to sanitary sewer overflows.
+Rule 62-604.550 lists date and time, volume, location, cause, affected waters and cleanup.
 
-### 321: Spills and abnormal events (medium)
+### 327: Spills and abnormal events (easy)
 
-An unplanned bypass causes effluent to exceed a permit limit. How soon must it be reported?
+A sewer spill of 5,000 gallons is found. Whom must the operator or permittee call?
 
-- **A.** Within 5 business days
-- **B.** With the next monthly report
+- **A.** The National Weather Service
+- **B.** The State Watch Office
+- **C.** The county road department
+- **D.** The regional planning council
+
+**Answer: B. The State Watch Office**
+
+Rules 62-604.550 and 62-620.610 require a call to the State Watch Office for spills over 1,000 gallons.
+
+### 328: Spills and abnormal events (easy)
+
+When is the written report of a spill due?
+
+- **A.** Within 5 days
+- **B.** Within 90 days
 - **C.** Within 24 hours
-- **D.** With the permit renewal
+- **D.** Within 30 days
 
-**Answer: C. Within 24 hours**
+**Answer: A. Within 5 days**
 
-Rule 62-620.610 lists this among events that must be reported within 24 hours.
+Rules 62-604.550 and 62-620.610 require a written submission within five days of learning of the event.
 
-### 322: Spills and abnormal events (medium)
+### 329: Spills and abnormal events (hard)
 
-How often must a collection system owner update the emergency response plan?
+A 300-gallon spill stays on site and endangers no one. What does Florida require?
 
-- **A.** Every ten years
-- **B.** Yearly
-- **C.** Monthly
-- **D.** Every five years
+- **A.** A line in the next monthly report
+- **B.** A written report within 30 days
+- **C.** A call only if it happens again
+- **D.** An oral report within 24 hours
 
-**Answer: B. Yearly**
+**Answer: D. An oral report within 24 hours**
 
-Rule 62-604.500 requires the emergency response plan to be evaluated and updated annually.
+Rule 62-604.550 still requires an oral report to the Department within 24 hours for smaller spills.
 
-### 323: Wastewater plant classification and staffing (hard)
-
-A 0.6 MGD oxidation ditch without nutrient limits needs a lead operator of at least which class?
-
-- **A.** Class C
-- **B.** Class B
-- **C.** Class A
-- **D.** Class D
-
-**Answer: A. Class C**
-
-Extended aeration, including oxidation ditches, is Category III. This size falls in the Class C range.
-
-### 324: Wastewater plant classification and staffing (medium)
-
-A 6.0 MGD activated sludge plant is staffed for how much of the day?
-
-- **A.** 6 hours on weekdays
-- **B.** 16 hours, every day
-- **C.** 8 hours on weekdays
-- **D.** 24 hours, every day
-
-**Answer: D. 24 hours, every day**
-
-Category II plants of 5.0 MGD and above need a Class C or higher operator around the clock.
-
-### 325: Wastewater plant classification and staffing (medium)
-
-A 15,000 gpd extended aeration plant is visited by its operator. What is the lowest class allowed?
-
-- **A.** Class A
-- **B.** Class C
-- **C.** Class B
-- **D.** Class D
-
-**Answer: D. Class D**
-
-Rule 62-699.310 allows Class D for extended aeration under 25,000 gpd.
-
-### 326: Wastewater plant classification and staffing (hard)
-
-A plant uses trickling filters at 12 MGD. What class must its lead operator hold?
-
-- **A.** Class B
-- **B.** Class D
-- **C.** Class A
-- **D.** Class C
-
-**Answer: C. Class A**
-
-Trickling filters are Category IV, and plants of 10 MGD and above are Class A.
-
-### 327: Wastewater plant classification and staffing (hard)
-
-How often must a Class D operator visit a 15,000 gpd extended aeration plant?
-
-- **A.** One visit a week on any day
-- **B.** Three visits a week on nonconsecutive days
-- **C.** One visit a month near its end
-- **D.** Two visits a day including weekends
-
-**Answer: B. Three visits a week on nonconsecutive days**
-
-From 10,000 up to 25,000 gpd the rule sets three visits, for a total of 1½ hours a week.
-
-### 328: Wastewater plant classification and staffing (hard)
-
-What is the longest gap allowed between a small plant's last visit one week and first visit the next?
-
-- **A.** 5 days
-- **B.** 10 days
-- **C.** 2 days
-- **D.** 7 days
-
-**Answer: A. 5 days**
-
-Rule 62-699.310 states that no more than five days may pass between those visits.
-
-### 329: Wastewater plant classification and staffing (hard)
-
-Which process puts a plant in Florida's highest wastewater category?
-
-- **A.** A trickling filter
-- **B.** An oxidation ditch
-- **C.** A rotating biological contactor
-- **D.** A membrane bioreactor
-
-**Answer: D. A membrane bioreactor**
-
-Category I includes membrane processes and treatment to meet nitrogen or phosphorus limits.
-
-### 330: Wastewater plant classification and staffing (medium)
-
-A 4.0 MGD plant removes nitrogen to meet a permit limit. What class must its lead operator hold?
-
-- **A.** Class A
-- **B.** Class D
-- **C.** Class C
-- **D.** Class B
-
-**Answer: A. Class A**
-
-Nutrient removal plants are Category I. Those of 3.0 MGD and above are Class A.
-
-### 331: Monitoring and reports (hard)
-
-When should an effluent grab sample be collected?
-
-- **A.** At the same hour that the lab opens
-- **B.** When removal is lowest or loading is highest
-- **C.** Right after the filters are backwashed
-- **D.** When flow is lowest and removal is best
-
-**Answer: B. When removal is lowest or loading is highest**
-
-Rule 62-600.660 aims grab samples at periods of minimal removal efficiency or maximum organic loading.
-
-### 332: Monitoring and reports (medium)
-
-Why must an influent sample point be ahead of return flows such as digester supernatant?
-
-- **A.** Recycle streams would stop the flow meter
-- **B.** Recycle streams would raise the plant's permit fee
-- **C.** Recycle streams would change the raw wastewater result
-- **D.** Recycle streams would freeze the sample bottle
-
-**Answer: C. Recycle streams would change the raw wastewater result**
-
-Rule 62-600.660 says influent samples must not contain supernatant, return sludge or other recycled water.
-
-### 333: Monitoring and reports (medium)
-
-A 0.5 MGD plant samples effluent for CBOD5. Which sample type does Florida generally require?
-
-- **A.** A grab taken at low flow
-- **B.** A single grab at noon
-- **C.** A flow-proportioned composite
-- **D.** A sample of the return sludge
-
-**Answer: C. A flow-proportioned composite**
-
-Rule 62-600.660 requires flow-proportioned composites at plants of 100,000 gpd or more.
-
-### 334: Monitoring and reports (easy)
-
-Which kind of sample is used for pH, chlorine residual and dissolved oxygen?
-
-- **A.** 24-hour composite
-- **B.** Flow-weighted composite
-- **C.** 8-hour composite
-- **D.** Grab
-
-**Answer: D. Grab**
-
-Rule 62-600.660 lists these as grab sample tests because they change quickly.
-
-### 335: Monitoring and reports (medium)
-
-A plant had no discharge last month. What must be done about its Discharge Monitoring Report?
-
-- **A.** Call the State Watch Office instead
-- **B.** Submit it and show no discharge
-- **C.** Skip it until flow begins again
-- **D.** Send last month's report again
-
-**Answer: B. Submit it and show no discharge**
-
-Rule 62-600.680 requires a report for each monitoring period, including periods with no discharge.
-
-### 336: Monitoring and reports (easy)
+### 330: Monitoring and reports (easy)
 
 When is a Discharge Monitoring Report due?
 
 - **A.** By the 28th of the next month
-- **B.** Within 60 days of the month's end
-- **C.** On the last day of the same month
+- **B.** On the last day of the same month
+- **C.** Within 60 days of the month's end
 - **D.** By the 5th of the next month
 
 **Answer: A. By the 28th of the next month**
 
 Rule 62-600.680 sets the 28th day of the month after the month of operation.
 
-### 337: Disinfection levels (easy)
+### 331: Monitoring and reports (medium)
 
-What is the monthly geometric mean limit for fecal coliform under basic disinfection?
+A plant had no discharge last month. What must be done about its Discharge Monitoring Report?
 
-- **A.** 200 per 100 mL
-- **B.** 14 per 100 mL
-- **C.** 2,400 per 100 mL
-- **D.** 25 per 100 mL
+- **A.** Send last month's report again
+- **B.** Submit it and show no discharge
+- **C.** Call the State Watch Office instead
+- **D.** Skip it until flow begins again
 
-**Answer: A. 200 per 100 mL**
+**Answer: B. Submit it and show no discharge**
 
-Rule 62-600.440 sets 200 per 100 mL for the monthly geometric mean and the annual average.
+Rule 62-600.680 requires a report for each monitoring period, including periods with no discharge.
 
-### 338: Disinfection levels (hard)
+### 332: Monitoring and reports (easy)
 
-Filter effluent before chlorination holds 8,000 fecal coliforms per 100 mL. What design CT applies to high-level disinfection?
+Which kind of sample is used for pH, chlorine residual and dissolved oxygen?
 
-- **A.** At least 120
-- **B.** At least 10
-- **C.** At least 25
-- **D.** At least 40
+- **A.** 8-hour composite
+- **B.** Flow-weighted composite
+- **C.** Grab
+- **D.** 24-hour composite
 
-**Answer: D. At least 40**
+**Answer: C. Grab**
 
-Rule 62-600.440 uses 25 up to 1,000 per 100 mL, 40 up to 10,000, and 120 above 10,000.
+Rule 62-600.660 lists these as grab sample tests because they change quickly.
 
-### 339: Disinfection levels (medium)
+### 333: Monitoring and reports (medium)
 
-Which level of disinfection is the minimum for irrigating a fenced hay field?
+A 0.5 MGD plant samples effluent for CBOD5. Which sample type does Florida generally require?
 
-- **A.** High-level
-- **B.** Basic
-- **C.** Low-level
-- **D.** Intermediate
+- **A.** Three grab samples kept in separate bottles
+- **B.** A single grab sample at peak flow
+- **C.** A flow-proportioned composite
+- **D.** A composite of equal parts taken once a week
 
-**Answer: B. Basic**
+**Answer: C. A flow-proportioned composite**
 
-Rule 62-610.410 requires secondary treatment and basic disinfection where public access is restricted.
+Rule 62-600.660 requires flow-proportioned composites at plants of 100,000 gpd or more.
 
-### 340: Disinfection levels (medium)
+### 334: Monitoring and reports (hard)
+
+When should an effluent grab sample be collected?
+
+- **A.** When flow is lowest and removal is best
+- **B.** At the same hour that the lab opens
+- **C.** Right after the filters are backwashed
+- **D.** When removal is lowest or loading is highest
+
+**Answer: D. When removal is lowest or loading is highest**
+
+Rule 62-600.660 aims grab samples at periods of minimal removal efficiency or maximum organic loading.
+
+### 335: Monitoring and reports (medium)
+
+Why must an influent sample point be ahead of return flows such as digester supernatant?
+
+- **A.** Recycle streams would lower the measured influent flow
+- **B.** Recycle streams would change the raw wastewater result
+- **C.** Recycle streams would remove solids from the raw sample
+- **D.** Recycle streams would shorten the sample holding time
+
+**Answer: B. Recycle streams would change the raw wastewater result**
+
+Rule 62-600.660 says influent samples must not contain supernatant, return sludge or other recycled water.
+
+### 336: Disinfection levels (easy)
+
+What chlorine residual and contact time does basic disinfection need at peak hourly flow?
+
+- **A.** 0.5 mg/L after 15 minutes
+- **B.** 2.0 mg/L after 60 minutes
+- **C.** 5.0 mg/L after 30 minutes
+- **D.** 0.1 mg/L after 5 minutes
+
+**Answer: A. 0.5 mg/L after 15 minutes**
+
+Rule 62-600.440 requires a total residual of at least 0.5 mg/L after at least 15 minutes at peak hourly flow.
+
+### 337: Disinfection levels (medium)
 
 Why must suspended solids be low before high-level disinfection?
 
-- **A.** Low solids raise the pH of the effluent
-- **B.** Solids turn chlorine into ammonia gas
-- **C.** Particles can shield germs from the disinfectant
-- **D.** Solids make the chlorine residual last longer
+- **A.** Particles can shield germs from the disinfectant
+- **B.** Particles make the chlorine residual last longer
+- **C.** Particles use up the alkalinity needed for chlorine
+- **D.** Particles raise the pH so chlorine works faster
 
-**Answer: C. Particles can shield germs from the disinfectant**
+**Answer: A. Particles can shield germs from the disinfectant**
 
 Rule 62-610.460 explains that filtration increases the ability of disinfection to inactivate viruses and other pathogens.
 
-### 341: Disinfection levels (medium)
-
-Under high-level disinfection, what share of monthly fecal coliform results must be below detection?
-
-- **A.** 75 percent
-- **B.** 50 percent
-- **C.** 100 percent
-- **D.** 10 percent
-
-**Answer: A. 75 percent**
-
-Rule 62-600.440 requires 75 percent of values over 30 days to be below the detection limit.
-
-### 342: Disinfection levels (medium)
-
-What is the highest fecal coliform result allowed in one sample under basic disinfection?
-
-- **A.** 25 per 100 mL
-- **B.** 200 per 100 mL
-- **C.** 800 per 100 mL
-- **D.** 86 per 100 mL
-
-**Answer: C. 800 per 100 mL**
-
-Rule 62-600.440 sets 800 per 100 mL as the single sample limit.
-
-### 343: Disinfection levels (easy)
+### 338: Disinfection levels (easy)
 
 Which level of disinfection does irrigation of a public golf course need?
 
@@ -4463,759 +4398,824 @@ Which level of disinfection does irrigation of a public golf course need?
 
 Part III public access reuse requires at least secondary treatment and high-level disinfection.
 
-### 344: Disinfection levels (medium)
+### 339: Disinfection levels (medium)
 
-What is the highest fecal coliform result allowed in one sample under high-level disinfection?
+What is the highest fecal coliform result allowed in one sample under basic disinfection?
+
+- **A.** 86 per 100 mL
+- **B.** 800 per 100 mL
+- **C.** 25 per 100 mL
+- **D.** 200 per 100 mL
+
+**Answer: B. 800 per 100 mL**
+
+Rule 62-600.440 sets 800 per 100 mL as the single sample limit.
+
+### 340: Disinfection levels (medium)
+
+Which level of disinfection is the minimum for irrigating a fenced hay field?
+
+- **A.** High-level
+- **B.** Intermediate
+- **C.** Basic
+- **D.** Low-level
+
+**Answer: C. Basic**
+
+Rule 62-610.410 requires secondary treatment and basic disinfection where public access is restricted.
+
+### 341: Disinfection levels (easy)
+
+What is the monthly geometric mean limit for fecal coliform under basic disinfection?
 
 - **A.** 200 per 100 mL
 - **B.** 25 per 100 mL
-- **C.** 2 per 100 mL
-- **D.** 800 per 100 mL
+- **C.** 2,400 per 100 mL
+- **D.** 14 per 100 mL
 
-**Answer: B. 25 per 100 mL**
+**Answer: A. 200 per 100 mL**
 
-Rule 62-600.440 sets 25 per 100 mL as the single sample limit.
+Rule 62-600.440 sets 200 per 100 mL for the monthly geometric mean and the annual average.
+
+### 342: Reclaimed water (easy)
+
+Which use of reclaimed water does Florida prohibit?
+
+- **A.** Watering a golf course
+- **B.** Irrigating home lawns
+- **C.** Filling a swimming pool
+- **D.** Irrigating a park
+
+**Answer: C. Filling a swimming pool**
+
+Rule 62-610.469 does not allow reclaimed water in swimming pools, hot tubs or wading pools.
+
+### 343: Reclaimed water (medium)
+
+What must a locked box with a reclaimed water hose connection say?
+
+- **A.** "Authorized staff only" in English
+- **B.** "Nonpotable water" in English only
+- **C.** "Irrigation water" in English and Spanish
+- **D.** "Do not drink" in English and Spanish
+
+**Answer: D. "Do not drink" in English and Spanish**
+
+Rule 62-610.469 requires that wording along with the standard international symbol.
+
+### 344: Reclaimed water (easy)
+
+What color marks underground plastic reclaimed water pipe in Florida?
+
+- **A.** Red
+- **B.** Purple
+- **C.** Green
+- **D.** White
+
+**Answer: B. Purple**
+
+Rule 62-610.469 calls for Pantone Purple 522C on this piping.
 
 ### 345: Regulations (medium)
+
+A permit sets a monthly average E. coli limit and a single-sample maximum. One grab exceeds the single-sample maximum while the monthly geometric mean stays below its limit. How is compliance assessed?
+
+- **A.** The monthly mean overrides the single sample
+- **B.** Each criterion is evaluated against its own basis
+- **C.** The single sample overrides the monthly mean
+- **D.** The two values are averaged and compared with one limit
+
+**Answer: B. Each criterion is evaluated against its own basis**
+
+The single-sample maximum and the monthly mean are separate criteria, each evaluated on its own terms.
+
+### 346: Regulations (medium)
 
 A permit requires reporting a noncompliance event within a fixed time. The event occurs on a weekend. What should the operator plan for?
 
 - **A.** Reporting on the next scheduled business day
-- **B.** Reporting within the time stated in the permit
-- **C.** Reporting at the next monthly submission
-- **D.** Reporting after the internal review closes
+- **B.** Reporting at the next monthly submission
+- **C.** Reporting after the internal review closes
+- **D.** Reporting within the time stated in the permit
 
-**Answer: B. Reporting within the time stated in the permit**
+**Answer: D. Reporting within the time stated in the permit**
 
 The permit reporting clock runs from the event; weekend timing does not by itself extend the stated deadline.
 
-### 346: Regulations (medium)
-
-A permit sets a monthly average ammonia limit. The superintendent wants an early warning before results approach that limit. What is the best tool?
-
-- **A.** A revised permit limit requested from the agency
-- **B.** A monthly report filed after the limit is exceeded
-- **C.** A note added to the operator training schedule
-- **D.** An internal action level set below the permit limit
-
-**Answer: D. An internal action level set below the permit limit**
-
-An internal action level below the permit limit prompts corrective steps before a compliance limit is threatened.
-
-### 347: Regulations (easy)
-
-A plant exceeds a permit limit during an upset, and the permit requires prompt reporting of such events. What should the superintendent do?
-
-- **A.** Record the event in the log and take no other step
-- **B.** Finish the internal investigation first, then report the exceedance and its cause
-- **C.** Notify the agency within the permit's reporting timeframe
-- **D.** Report the event if a second exceedance later occurs
-
-**Answer: C. Notify the agency within the permit's reporting timeframe**
-
-Permits require prompt notification of limit exceedances and upsets within specified timeframes.
-
-### 348: Regulations (medium)
-
-A permit sets a monthly average E. coli limit and a single-sample maximum. One grab exceeds the single-sample maximum while the monthly geometric mean stays below its limit. How is compliance assessed?
-
-- **A.** Each criterion is evaluated against its own basis
-- **B.** The two values are averaged and compared with one limit
-- **C.** The monthly mean overrides the single sample
-- **D.** The single sample overrides the monthly mean
-
-**Answer: A. Each criterion is evaluated against its own basis**
-
-The single-sample maximum and the monthly mean are separate criteria, each evaluated on its own terms.
-
-### 349: Waste discharge permit terms (easy)
+### 347: Waste discharge permit terms (easy)
 
 An operator reads a daily maximum limit on the permit. What does that value describe?
 
-- **A.** The average value allowed across the month
-- **B.** The lowest value expected during wet weather
+- **A.** The target value used to set the alarm point
+- **B.** The average value allowed across the month
 - **C.** The highest value allowed for any single day
-- **D.** The target value used to set the alarm point
+- **D.** The lowest value expected during wet weather
 
 **Answer: C. The highest value allowed for any single day**
 
 A daily maximum is a not-to-exceed ceiling for a single day, distinct from a monthly average.
 
-### 350: Waste discharge permit terms (medium)
+### 348: Waste discharge permit terms (medium)
 
 A permit lists a monitoring frequency of "1/week" for a parameter. How should the operator schedule sampling?
 
-- **A.** Collect one sample during each calendar month
-- **B.** Collect and report one sample during each week
-- **C.** Collect samples only before an agency inspection
+- **A.** Collect and report one sample during each week
+- **B.** Collect samples only before an agency inspection
+- **C.** Collect one sample during each calendar month
 - **D.** Collect samples only when the value looks high
 
-**Answer: B. Collect and report one sample during each week**
+**Answer: A. Collect and report one sample during each week**
 
 A frequency of one per week means a representative sample each week, not monthly or only when convenient.
 
-### 351: Disinfection (easy)
+### 349: Permit conditions and monitoring (hard)
+
+A plant plans a second clarifier, and the permit's design flow will not change. What is the key check before construction?
+
+- **A.** Assume the permit covers it because the change is like-for-like.
+- **B.** Verify that the existing splitter box can divide the permitted discharge evenly between the two clarifiers.
+- **C.** Check the new unit's loading and whether the flow basis still applies.
+- **D.** Check the construction schedule against the permit's effective date.
+
+**Answer: C. Check the new unit's loading and whether the flow basis still applies.**
+
+A new unit can change how loads reach downstream processes. The permitting question is whether the existing flow basis still fits the changed plant.
+
+### 350: Permit conditions and monitoring (easy)
+
+Why does an operator compare each day’s results against the plant’s permit conditions?
+
+- **A.** To decide which results are worth entering in the daily log.
+- **B.** To catch a developing problem before it becomes a compliance issue.
+- **C.** To choose which monitoring the plant can safely stop running.
+- **D.** To set the resale value of the plant for the owner records.
+
+**Answer: B. To catch a developing problem before it becomes a compliance issue.**
+
+Daily comparison against permit conditions helps operators respond before limits are exceeded.
+
+### 351: Disinfection (medium)
+
+A contact basin receives a chlorine dose of 4.6 mg/L. At the end of the contact period, the measured chlorine residual is 0.9 mg/L. What chlorine demand did the operator observe?
+
+- **A.** 3.7 mg/L
+- **B.** 5.5 mg/L
+- **C.** 0.9 mg/L
+- **D.** 4.6 mg/L
+
+**Answer: A. 3.7 mg/L**
+
+Chlorine dose minus chlorine residual. Substitute the stated values: 4.6-0.9 = 3.7 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 352: Disinfection (medium)
+
+A plant applies a chlorine dose of 2.4 mg/L and measures an outlet residual of 1.6 mg/L. The effective contact time is 24 minutes. What is the CT value based on the outlet residual?
+
+- **A.** 19.2 mg-min/L
+- **B.** 15.0 mg-min/L
+- **C.** 57.6 mg-min/L
+- **D.** 38.4 mg-min/L
+
+**Answer: D. 38.4 mg-min/L**
+
+Outlet chlorine residual times effective contact time. Substitute the stated values: 1.6 × 24 = 38.4 mg-min/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 353: Disinfection (medium)
+
+A plant needs to apply 86.4 lb/day of available chlorine. Its sodium hypochlorite solution contains 1.2 lb of available chlorine per gallon. What daily volume of solution supplies that amount?
+
+- **A.** 72.0 gal/day
+- **B.** 3.0 gal/day
+- **C.** 10.4 gal/day
+- **D.** 103.7 gal/day
+
+**Answer: A. 72.0 gal/day**
+
+Daily available chlorine requirement divided by available chlorine per gallon of solution. Substitute the stated values: 86.4 ÷ 1.2 = 72.0 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 354: Disinfection (medium)
+
+A chlorine contact tank holds 50,000 gallons and the flow is 2,000,000 gallons per day. What is the contact time?
+
+- **A.** 60 minutes
+- **B.** 48 minutes
+- **C.** 24 minutes
+- **D.** 36 minutes
+
+**Answer: D. 36 minutes**
+
+Contact time (min) = tank volume (gal) ÷ flow (gpd) × 1440. Substitute the stated values: 50000  ÷  2000000  ×  1440 = 36 minutes. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 355: Disinfection (hard)
+
+A plant must feed the equivalent of 100 lb/day of chlorine using a hypochlorite that is 65 percent available chlorine. How many pounds of product are needed?
+
+- **A.** 180.0 pounds per day
+- **B.** 200.0 pounds per day
+- **C.** 153.8 pounds per day
+- **D.** 120.0 pounds per day
+
+**Answer: C. 153.8 pounds per day**
+
+Product (lb/day) = chlorine required (lb/day) ÷ available chlorine fraction. Substitute the stated values: 100  ÷  0.65 = 153.8 pounds per day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 356: Disinfection (easy)
 
 An operator applies 8.0 mg/L chlorine and measures 1.5 mg/L residual. What is the chlorine demand? Round to one decimal place.
 
-- **A.** 6.5 mg/L
-- **B.** 9.5 mg/L
-- **C.** 8.0 mg/L
+- **A.** 8.0 mg/L
+- **B.** 6.5 mg/L
+- **C.** 9.5 mg/L
 - **D.** 1.5 mg/L
 
-**Answer: A. 6.5 mg/L**
+**Answer: B. 6.5 mg/L**
 
 Subtract the residual from the applied dose.. Substitute the stated values: 8.0-1.5 = 6.5 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 352: Disinfection (easy)
+### 357: Disinfection (easy)
 
 Chlorine demand is 5.0 mg/L and a 0.5 mg/L residual is required. What dose is needed? Round to one decimal place.
 
 - **A.** 10.0 mg/L
-- **B.** 2.5 mg/L
+- **B.** 5.5 mg/L
 - **C.** 4.5 mg/L
-- **D.** 5.5 mg/L
+- **D.** 2.5 mg/L
 
-**Answer: D. 5.5 mg/L**
+**Answer: B. 5.5 mg/L**
 
 Add the chlorine demand and the required residual.. Substitute the stated values: 5.0+0.5 = 5.5 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 353: Disinfection (easy)
+### 358: Disinfection (easy)
 
-A contact tank maintains a 1.0 mg/L residual over 30 minutes of contact. What CT value does this provide? Round to the nearest whole number.
+A chlorine contact tank is 50 ft long, 10 ft wide, and 8 ft deep. Using 7.48, what is its volume? Round to the nearest gallon.
 
-- **A.** 30 mg-min/L
-- **B.** 3 mg-min/L
-- **C.** 60 mg-min/L
-- **D.** 15 mg-min/L
+- **A.** 4,000 gal
+- **B.** 299,200 gal
+- **C.** 2,992 gal
+- **D.** 29,920 gal
 
-**Answer: A. 30 mg-min/L**
+**Answer: D. 29,920 gal**
 
-Multiply the residual concentration by the contact time.. Substitute the stated values: 1.0 × 30 = 30 mg-min/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Multiply length, width, depth, and 7.48.. Substitute the stated values: 50 × 10 × 8 × 7.48 = 29,920 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 354: Disinfection (medium)
+### 359: Disinfection (medium)
 
 Chlorine applied is 10.0 mg/L and the residual after contact is 2.5 mg/L. What percent of the dose was demand? Round to one decimal place.
 
-- **A.** 7.5 %
+- **A.** 75.0 %
 - **B.** 100.0 %
 - **C.** 25.0 %
-- **D.** 75.0 %
+- **D.** 7.5 %
 
-**Answer: D. 75.0 %**
+**Answer: A. 75.0 %**
 
 Divide the demand by the applied dose and multiply by 100.. Substitute the stated values: (10.0-2.5) ÷ 10.0 × 100 = 75.0 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 355: Disinfection (easy)
+### 360: Disinfection (easy)
 
 An operator applies 8.0 mg/L chlorine with a chlorine demand of 6.5 mg/L. What residual remains? Round to one decimal place.
 
-- **A.** 6.5 mg/L
+- **A.** 14.5 mg/L
 - **B.** 0.5 mg/L
 - **C.** 1.5 mg/L
-- **D.** 14.5 mg/L
+- **D.** 6.5 mg/L
 
 **Answer: C. 1.5 mg/L**
 
 Subtract the demand from the applied dose.. Substitute the stated values: 8.0-6.5 = 1.5 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 356: Disinfection (medium)
+### 361: Disinfection (easy)
 
-A plant applies a chlorine dose of 2.4 mg/L and measures an outlet residual of 1.6 mg/L. The effective contact time is 24 minutes. What is the CT value based on the outlet residual?
+A contact tank maintains a 1.0 mg/L residual over 30 minutes of contact. What CT value does this provide? Round to the nearest whole number.
 
-- **A.** 15.0 mg-min/L
-- **B.** 38.4 mg-min/L
-- **C.** 57.6 mg-min/L
-- **D.** 19.2 mg-min/L
+- **A.** 3 mg-min/L
+- **B.** 60 mg-min/L
+- **C.** 30 mg-min/L
+- **D.** 15 mg-min/L
 
-**Answer: B. 38.4 mg-min/L**
+**Answer: C. 30 mg-min/L**
 
-Outlet chlorine residual times effective contact time. Substitute the stated values: 1.6 × 24 = 38.4 mg-min/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 357: Disinfection (easy)
-
-A plant treats 2.0 MGD and doses 6.0 mg/L chlorine. Using 8.34, how many pounds of chlorine are used per day? Round to the nearest pound per day.
-
-- **A.** 150 lb/day
-- **B.** 100 lb/day
-- **C.** 50 lb/day
-- **D.** 500 lb/day
-
-**Answer: B. 100 lb/day**
-
-Multiply flow by dose and 8.34.. Substitute the stated values: 2.0 × 6.0 × 8.34 = 100 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 358: Disinfection (medium)
-
-A plant doses 100 lb/day of chlorine into 1.5 MGD. Using 8.34, what is the dose? Round to one decimal place.
-
-- **A.** 6.7 mg/L
-- **B.** 16.7 mg/L
-- **C.** 12.5 mg/L
-- **D.** 8.0 mg/L
-
-**Answer: D. 8.0 mg/L**
-
-Divide the pounds per day by flow and 8.34.. Substitute the stated values: 100 ÷ (1.5 × 8.34) = 8.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 359: Disinfection (easy)
-
-A chlorine contact tank is 50 ft long, 10 ft wide, and 8 ft deep. Using 7.48, what is its volume? Round to the nearest gallon.
-
-- **A.** 29,920 gal
-- **B.** 2,992 gal
-- **C.** 4,000 gal
-- **D.** 299,200 gal
-
-**Answer: A. 29,920 gal**
-
-Multiply length, width, depth, and 7.48.. Substitute the stated values: 50 × 10 × 8 × 7.48 = 29,920 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 360: Disinfection (medium)
-
-An operator needs a 2.5 mg/L dose in 3.0 MGD. Using 8.34, how many pounds per day of chlorine are required? Round to the nearest pound per day.
-
-- **A.** 25 lb/day
-- **B.** 125 lb/day
-- **C.** 63 lb/day
-- **D.** 75 lb/day
-
-**Answer: C. 63 lb/day**
-
-Multiply flow by dose and 8.34.. Substitute the stated values: 3.0 × 2.5 × 8.34 = 63 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 361: Disinfection (medium)
-
-A hypochlorite feed supplies 120 lb/day of chlorine to 2.4 MGD. Using 8.34, what is the dose? Round to one decimal place.
-
-- **A.** 12.0 mg/L
-- **B.** 10.0 mg/L
-- **C.** 6.0 mg/L
-- **D.** 5.0 mg/L
-
-**Answer: C. 6.0 mg/L**
-
-Divide the pounds per day by flow and 8.34.. Substitute the stated values: 120 ÷ (2.4 × 8.34) = 6.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Multiply the residual concentration by the contact time.. Substitute the stated values: 1.0 × 30 = 30 mg-min/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 362: Disinfection (medium)
 
-A plant uses 150 lb of chlorine in one day treating 2.0 MGD. Using 8.34, what dose does this represent? Round to one decimal place.
+Chlorine costs 0.40 dollars per pound and the plant uses 167 lb/day. What is the daily chlorine cost?
 
-- **A.** 9.0 mg/L
-- **B.** 7.5 mg/L
-- **C.** 18.0 mg/L
-- **D.** 4.5 mg/L
+- **A.** 66.80 dollars/day
+- **B.** 41.75 dollars/day
+- **C.** 668.00 dollars/day
+- **D.** 133.60 dollars/day
 
-**Answer: A. 9.0 mg/L**
+**Answer: A. 66.80 dollars/day**
 
-Divide the pounds per day by flow and 8.34.. Substitute the stated values: 150 ÷ (2.0 × 8.34) = 9.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Multiply the pounds used per day by the unit cost.. Substitute the stated values: 167 × 0.40 = 66.80 dollars/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 363: Disinfection (medium)
 
-A plant must dose 4.0 mg/L into 0.9 MGD. Using 8.34, how many pounds per day of chlorine are needed? Round to one decimal place.
-
-- **A.** 3.3 lb/day
-- **B.** 30.0 lb/day
-- **C.** 60.0 lb/day
-- **D.** 36.0 lb/day
-
-**Answer: B. 30.0 lb/day**
-
-Multiply flow by dose and 8.34.. Substitute the stated values: 0.9 × 4.0 × 8.34 = 30.0 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 364: Disinfection (medium)
-
-A contact basin receives a chlorine dose of 4.6 mg/L. At the end of the contact period, the measured chlorine residual is 0.9 mg/L. What chlorine demand did the operator observe?
-
-- **A.** 0.9 mg/L
-- **B.** 4.6 mg/L
-- **C.** 5.5 mg/L
-- **D.** 3.7 mg/L
-
-**Answer: D. 3.7 mg/L**
-
-Chlorine dose minus chlorine residual. Substitute the stated values: 4.6-0.9 = 3.7 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 365: Disinfection (hard)
-
-At 1.8 MGD, a plant plans to reduce its chlorine residual from 1.4 to 0.1 mg/L. The planning factor is 1.5 lb of active dechlorinating chemical per pound of chlorine removed, and the solution contains 4.0 lb of active chemical per gallon. Using 8.34 as the mass conversion factor, what daily solution volume is needed?
-
-- **A.** 7.88 gal/day
-- **B.** 7.32 gal/day
-- **C.** 29.27 gal/day
-- **D.** 4.88 gal/day
-
-**Answer: B. 7.32 gal/day**
-
-Residual reduction times flow times the mass conversion factor times the chemical requirement per pound removed, divided by active chemical per gallon. Substitute the stated values: (1.4-0.1) × 1.8 × 8.34 × 1.5 ÷ 4.0 = 7.32 gal/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 366: Disinfection (easy)
-
-A contact tank holds 30,000 gal and the flow is 1.44 MGD. What is the contact time? Round to the nearest minute.
-
-- **A.** 30 minutes
-- **B.** 100 minutes
-- **C.** 20 minutes
-- **D.** 50 minutes
-
-**Answer: A. 30 minutes**
-
-Divide the tank volume by flow converted to gallons per minute.. Substitute the stated values: 30000 ÷ (1440000 ÷ 1440) = 30 minutes. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 367: Disinfection (medium)
-
-A contact tank gives 45 minutes of contact at 1.0 MGD. If flow rises to 1.5 MGD, what is the new contact time at the same volume? Round to the nearest minute.
-
-- **A.** 68 minutes
-- **B.** 15 minutes
-- **C.** 30 minutes
-- **D.** 23 minutes
-
-**Answer: C. 30 minutes**
-
-Multiply the original time by the ratio of old flow to new flow.. Substitute the stated values: 45 × (1.0 ÷ 1.5) = 30 minutes. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 368: Disinfection (medium)
-
-A plant treats 2.4 MGD and applies a chlorine dose of 5.5 mg/L. Using 8.34 as the conversion factor, how many pounds of chlorine are applied per day?
-
-- **A.** 13.2 lb/day
-- **B.** 1,100.9 lb/day
-- **C.** 55.0 lb/day
-- **D.** 110.1 lb/day
-
-**Answer: D. 110.1 lb/day**
-
-Flow in MGD times chlorine dose times the conversion factor. Substitute the stated values: 2.4 × 5.5 × 8.34 = 110.1 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 369: Disinfection (medium)
-
-A plant needs to apply 86.4 lb/day of available chlorine. Its sodium hypochlorite solution contains 1.2 lb of available chlorine per gallon. What daily volume of solution supplies that amount?
-
-- **A.** 10.4 gal/day
-- **B.** 103.7 gal/day
-- **C.** 3.0 gal/day
-- **D.** 72.0 gal/day
-
-**Answer: D. 72.0 gal/day**
-
-Daily available chlorine requirement divided by available chlorine per gallon of solution. Substitute the stated values: 86.4 ÷ 1.2 = 72.0 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 370: Disinfection (hard)
-
-For 8 hours, a plant operates at 3.0 MGD with a chlorine dose of 6.0 mg/L. For the other 16 hours, it operates at 1.5 MGD with a dose of 4.0 mg/L. Using 8.34 as the conversion factor and 24 hours per day, what total mass of chlorine is applied that day?
-
-- **A.** 116.8 lb
-- **B.** 93.8 lb
-- **C.** 83.4 lb
-- **D.** 250.2 lb
-
-**Answer: C. 83.4 lb**
-
-Sum the chlorine feed rate for each period multiplied by that period's fraction of the day. Substitute the stated values: (3.0 × 6.0 × 8 ÷ 24+1.5 × 4.0 × 16 ÷ 24) × 8.34 = 83.4 lb. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 371: Disinfection (hard)
-
-A plant must feed the equivalent of 100 lb/day of chlorine using a hypochlorite that is 65 percent available chlorine. How many pounds of product are needed?
-
-- **A.** 153.8 pounds per day
-- **B.** 120.0 pounds per day
-- **C.** 180.0 pounds per day
-- **D.** 200.0 pounds per day
-
-**Answer: A. 153.8 pounds per day**
-
-Product (lb/day) = chlorine required (lb/day) ÷ available chlorine fraction. Substitute the stated values: 100  ÷  0.65 = 153.8 pounds per day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 372: Disinfection (medium)
-
-An operator checks a chlorine contact basin with 72,000 gal of usable volume at a flow of 1,800 gpm. What is the theoretical detention time?
-
-- **A.** 4.0 min
-- **B.** 40.0 min
-- **C.** 0.7 min
-- **D.** 80.0 min
-
-**Answer: B. 40.0 min**
-
-Usable basin volume divided by flow in gallons per minute. Substitute the stated values: 72000 ÷ 1800 = 40.0 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 373: Disinfection (hard)
-
-A rectangular chlorine contact basin is 60 ft long and 20 ft wide, with an 8 ft water depth. Flow is 2,500 gpm. Using 7.48 gal per cubic foot and a baffling factor of 0.65, what is the effective contact time? Multiply theoretical detention time by the baffling factor.
-
-- **A.** 18.7 min
-- **B.** 44.2 min
-- **C.** 28.7 min
-- **D.** 2.5 min
-
-**Answer: A. 18.7 min**
-
-Basin length times width times water depth times gallons per cubic foot, divided by flow, times the baffling factor. Substitute the stated values: 60 × 20 × 8 × 7.48 ÷ 2500 × 0.65 = 18.7 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 374: Disinfection (medium)
-
-A chlorine contact tank holds 50,000 gallons and the flow is 2,000,000 gallons per day. What is the contact time?
-
-- **A.** 48 minutes
-- **B.** 60 minutes
-- **C.** 36 minutes
-- **D.** 24 minutes
-
-**Answer: C. 36 minutes**
-
-Contact time (min) = tank volume (gal) ÷ flow (gpd) × 1440. Substitute the stated values: 50000  ÷  2000000  ×  1440 = 36 minutes. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 375: Disinfection (medium)
-
-A plant treats 1.5 MGD and applies a sulfur dioxide dose of 5 mg/L for dechlorination. What is the sulfur dioxide feed rate?
-
-- **A.** 75.0 pounds per day
-- **B.** 50.0 pounds per day
-- **C.** 90.0 pounds per day
-- **D.** 62.6 pounds per day
-
-**Answer: D. 62.6 pounds per day**
-
-Feed rate (lb/day) = flow (MGD) × dose (mg/L) × 8.34. Substitute the stated values: 1.5  ×  5  ×  8.34 = 62.6 pounds per day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 376: Disinfection (medium)
-
 A CT target is 450 mg-min/L. If the residual is 3.0 mg/L, what contact time in minutes is required?
 
-- **A.** 75 minutes
+- **A.** 1,350 minutes
 - **B.** 150 minutes
-- **C.** 15 minutes
-- **D.** 1,350 minutes
+- **C.** 75 minutes
+- **D.** 15 minutes
 
 **Answer: B. 150 minutes**
 
 Divide the target CT by the residual concentration.. Substitute the stated values: 450 ÷ 3.0 = 150 minutes. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 377: Disinfection (medium)
+### 364: Disinfection (medium)
 
 An operator applies 9.0 mg/L chlorine and measures a 2.0 mg/L residual. What is the chlorine demand?
 
-- **A.** 11.0 mg/L
+- **A.** 9.0 mg/L
 - **B.** 2.0 mg/L
-- **C.** 7.0 mg/L
-- **D.** 9.0 mg/L
+- **C.** 11.0 mg/L
+- **D.** 7.0 mg/L
 
-**Answer: C. 7.0 mg/L**
+**Answer: D. 7.0 mg/L**
 
 Subtract the residual from the applied dose.. Substitute the stated values: 9.0-2.0 = 7.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 378: Disinfection (medium)
-
-Sodium bisulfite neutralizes chlorine. To remove 1.5 mg/L residual from 4.0 MGD, how many pounds per day are neutralized? Use 8.34.
-
-- **A.** 200 lb/day
-- **B.** 50 lb/day
-- **C.** 100 lb/day
-- **D.** 25 lb/day
-
-**Answer: B. 50 lb/day**
-
-Multiply flow by the residual and 8.34.. Substitute the stated values: 4.0 × 1.5 × 8.34 = 50 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 379: Disinfection (medium)
-
-Dechlorination must neutralize a 2.0 mg/L residual from 5.0 MGD. Using 8.34, how many pounds of chlorine per day are neutralized?
-
-- **A.** 83 lb/day
-- **B.** 42 lb/day
-- **C.** 167 lb/day
-- **D.** 250 lb/day
-
-**Answer: A. 83 lb/day**
-
-Multiply flow by the residual and 8.34.. Substitute the stated values: 5.0 × 2.0 × 8.34 = 83 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 380: Disinfection (medium)
+### 365: Disinfection (medium)
 
 Chlorine applied is 11.0 mg/L and the residual after contact is 2.0 mg/L. What percent of the dose was demand?
 
-- **A.** 9.0 %
-- **B.** 18.2 %
-- **C.** 100.0 %
-- **D.** 81.8 %
+- **A.** 18.2 %
+- **B.** 81.8 %
+- **C.** 9.0 %
+- **D.** 100.0 %
 
-**Answer: D. 81.8 %**
+**Answer: B. 81.8 %**
 
 Divide the demand by the applied dose and multiply by 100.. Substitute the stated values: (11.0-2.0) ÷ 11.0 × 100 = 81.8 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 381: Disinfection (medium)
+### 366: Disinfection (medium)
 
-Chlorine costs 0.40 dollars per pound and the plant uses 167 lb/day. What is the daily chlorine cost?
+A package plant treats 15,000 gal/day (0.015 MGD) at a chlorine dose of 6 mg/L. Using 8.34, how many pounds are fed each day?
 
-- **A.** 41.75 dollars/day
-- **B.** 133.60 dollars/day
-- **C.** 66.80 dollars/day
-- **D.** 668.00 dollars/day
+- **A.** 0.75 lb/day
+- **B.** 1.33 lb/day
+- **C.** 0.09 lb/day
+- **D.** 7.51 lb/day
 
-**Answer: C. 66.80 dollars/day**
+**Answer: A. 0.75 lb/day**
 
-Multiply the pounds used per day by the unit cost.. Substitute the stated values: 167 × 0.40 = 66.80 dollars/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+lb/day = MGD times mg/L times 8.34. Substitute the stated values: 0.015 × 6 × 8.34 = 0.75 lb/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 382: Disinfection (medium)
+### 367: Disinfection (easy)
 
-A UV system treats 5.0 MGD and draws 40 kW. What energy per million gallons does it use? Use 24 hr/day.
+A contact tank holds 400 gal, and the peak flow is 20 gpm. What is the contact time?
 
-- **A.** 192 kWh/MG
-- **B.** 384 kWh/MG
-- **C.** 96 kWh/MG
-- **D.** 240 kWh/MG
+- **A.** 80 min
+- **B.** 33 min
+- **C.** 20 min
+- **D.** 5 min
 
-**Answer: A. 192 kWh/MG**
+**Answer: C. 20 min**
 
-Multiply the power by hours per day, then divide by the daily flow in million gallons.. Substitute the stated values: 40 × 24 ÷ 5.0 = 192 kWh/MG. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Minutes = gallons divided by gpm. Substitute the stated values: 400 ÷ 20 = 20 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 383: Chlorine chemistry and dosage (medium)
+### 368: Disinfection (easy)
 
-A chlorine demand of 4.5 mg/L is measured and a residual of 1.0 mg/L is wanted. What dose is required?
+A small plant must give 15 minutes of contact at a peak flow of 25 gpm. What tank volume is needed?
 
-- **A.** 3.5 mg/L
-- **B.** 11.0 mg/L
-- **C.** 4.5 mg/L
-- **D.** 5.5 mg/L
+- **A.** 40 gal
+- **B.** 500 gal
+- **C.** 250 gal
+- **D.** 375 gal
 
-**Answer: D. 5.5 mg/L**
+**Answer: D. 375 gal**
 
-Dose = demand + residual. Substitute the stated values: 4.5+1.0 = 5.5 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Gallons = minutes times gpm. Substitute the stated values: 15 × 25 = 375 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 384: Chlorine chemistry and dosage (medium)
+### 369: Disinfection (medium)
 
-A chlorine dose of 7 mg/L is applied to 1.1 MGD. Use 8.34 lb/gal. What is the chlorine feed in lb/day?
+A plant feeds tablets that supply 0.6 lb/day of chlorine to a flow of 12,000 gal/day (0.012 MGD). Using 8.34, what is the dose?
 
-- **A.** 128.0 lb/day
-- **B.** 64.2 lb/day
-- **C.** 32.1 lb/day
-- **D.** 9.2 lb/day
+- **A.** 0.1 mg/L
+- **B.** 50.0 mg/L
+- **C.** 7.2 mg/L
+- **D.** 6.0 mg/L
 
-**Answer: B. 64.2 lb/day**
+**Answer: D. 6.0 mg/L**
 
-Feed = MGD × mg/L × 8.34. Substitute the stated values: 1.1 × 7 × 8.34 = 64.2 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Dose = lb/day divided by (MGD times 8.34). Substitute the stated values: 0.6 ÷ (0.012 × 8.34) = 6.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 385: Chlorine chemistry and dosage (hard)
+### 370: Disinfection (easy)
 
-A contact chamber holds 20,000 gallons and the flow is 0.72 MGD. Using 1,440 minutes per day, what is the contact time?
+Chlorine is dosed at 7.5 mg/L and the residual after contact is 1.1 mg/L. What is the demand?
 
-- **A.** 40.0 min
-- **B.** 27.8 min
-- **C.** 72.5 min
-- **D.** 50.0 min
+- **A.** 8.3 mg/L
+- **B.** 6.8 mg/L
+- **C.** 6.4 mg/L
+- **D.** 8.6 mg/L
 
-**Answer: A. 40.0 min**
+**Answer: C. 6.4 mg/L**
 
-Contact time = volume ÷ (flow ÷ 1,440). Substitute the stated values: 20000 ÷ (720000 ÷ 1440) = 40.0 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Demand = dose minus residual. Substitute the stated values: 7.5-1.1 = 6.4 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 386: CT value (medium)
+### 371: Disinfection (medium)
 
-A contact tank gives 30 minutes of contact at a 1.4 mg/L residual. What is the CT value, in mg-min per liter?
+A plant needs 1.5 lb/day of chlorine from solution with 0.9 lb of chlorine per gallon. How many gallons are fed each day?
 
-- **A.** 43 mg-min/L
-- **B.** 21 mg-min/L
-- **C.** 30 mg-min/L
-- **D.** 42 mg-min/L
+- **A.** 1.67 gal/day
+- **B.** 1.35 gal/day
+- **C.** 0.60 gal/day
+- **D.** 2.40 gal/day
 
-**Answer: D. 42 mg-min/L**
+**Answer: A. 1.67 gal/day**
 
-CT = residual x contact time. Substitute the stated values: 1.4 × 30 = 42 mg-min/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+gal/day = lb/day divided by lb per gallon. Substitute the stated values: 1.5 ÷ 0.9 = 1.67 gal/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 387: Residual after demand (medium)
+### 372: Disinfection (easy)
 
-A dose of 7.5 mg/L meets a 5.8 mg/L chlorine demand. What free residual remains, in mg/L?
+A rectangular contact tank is 6 ft long, 3 ft wide and has 4 ft of water. Using 7.48 gal per cubic foot, how many gallons does it hold?
 
-- **A.** 5.8 mg/L
-- **B.** 1.7 mg/L
-- **C.** 13.3 mg/L
+- **A.** 97 gal
+- **B.** 539 gal
+- **C.** 72 gal
+- **D.** 10 gal
+
+**Answer: B. 539 gal**
+
+Gallons = length times width times depth times 7.48. Substitute the stated values: 6 × 3 × 4 × 7.48 = 539 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 373: Disinfection (easy)
+
+A 55-gal drum of hypochlorite is used at 2.2 gal/day. How many days will it last?
+
+- **A.** 25 days
+- **B.** 12 days
+- **C.** 121 days
+- **D.** 53 days
+
+**Answer: A. 25 days**
+
+Days = gallons on hand divided by gallons per day. Substitute the stated values: 55 ÷ 2.2 = 25 days. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 374: Disinfection (hard)
+
+A tank of 540 gal gives how many minutes of contact when flow is 21,600 gal/day? Use 1,440 min per day.
+
+- **A.** 25 min
+- **B.** 15 min
+- **C.** 36 min
+- **D.** 40 min
+
+**Answer: C. 36 min**
+
+Minutes = gallons divided by (gal/day divided by 1,440). Substitute the stated values: 540 ÷ (21600 ÷ 1440) = 36 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 375: Disinfection (medium)
+
+Dechlorination needs 1.5 mg/L of sulfite product for each 1.0 mg/L of chlorine. The residual is 1.2 mg/L. What product dose is needed?
+
+- **A.** 2.7 mg/L
+- **B.** 0.8 mg/L
+- **C.** 1.3 mg/L
+- **D.** 1.8 mg/L
+
+**Answer: D. 1.8 mg/L**
+
+Dose = residual times the ratio. Substitute the stated values: 1.2 × 1.5 = 1.8 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 376: Disinfection (easy)
+
+Four fecal coliform results are 10, 20, 40 and 80 per 100 mL. What is the simple average?
+
+- **A.** 50.0 per 100 mL
+- **B.** 37.5 per 100 mL
+- **C.** 150.0 per 100 mL
+- **D.** 30.0 per 100 mL
+
+**Answer: B. 37.5 per 100 mL**
+
+Average = sum divided by the number of results. Substitute the stated values: (10+20+40+80) ÷ 4 = 37.5 per 100 mL. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 377: Disinfection (medium)
+
+The dose is 5 mg/L at 0.02 MGD. If flow doubles and the feed rate is not changed, what is the new dose?
+
+- **A.** 10.0 mg/L
+- **B.** 5.0 mg/L
+- **C.** 2.5 mg/L
+- **D.** 7.0 mg/L
+
+**Answer: C. 2.5 mg/L**
+
+New dose = old dose times old flow divided by new flow. Substitute the stated values: 5 × 0.02 ÷ 0.04 = 2.5 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 378: Disinfection (medium)
+
+A feed pump delivers 30 mL per minute. Using 1,440 min per day and 3,785 mL per gal, how many gallons is this each day?
+
+- **A.** 114.1 gal/day
+- **B.** 11.4 gal/day
+- **C.** 0.5 gal/day
+- **D.** 78.9 gal/day
+
+**Answer: B. 11.4 gal/day**
+
+gal/day = mL/min times 1,440 divided by 3,785. Substitute the stated values: 30 × 1440 ÷ 3785 = 11.4 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 379: Disinfection (medium)
+
+A chlorine solution holds 2 percent chlorine by weight. Using 8.34 lb/gal, how many pounds are in 25 gal?
+
+- **A.** 4.17 lb
+- **B.** 0.50 lb
+- **C.** 417.00 lb
+- **D.** 2.09 lb
+
+**Answer: A. 4.17 lb**
+
+Pounds = gallons times 8.34 times percent as a decimal. Substitute the stated values: 25 × 8.34 × 0.02 = 4.17 lb. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 380: Disinfection (hard)
+
+Sludge fills 60 gal of a 500-gal contact tank. The flow is 22 gpm. What contact time is left?
+
+- **A.** 3 min
+- **B.** 23 min
+- **C.** 25 min
+- **D.** 20 min
+
+**Answer: D. 20 min**
+
+Minutes = (tank volume minus sludge) divided by gpm. Substitute the stated values: (500-60) ÷ 22 = 20 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 381: Disinfection (easy)
+
+A plant used 14 lb of calcium hypochlorite tablets with 70 percent available chlorine. How many pounds of chlorine is this?
+
+- **A.** 20.0 lb
+- **B.** 14.7 lb
+- **C.** 9.8 lb
+- **D.** 4.2 lb
+
+**Answer: C. 9.8 lb**
+
+Chlorine = pounds of product times percent as a decimal. Substitute the stated values: 14 × 0.70 = 9.8 lb. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 382: Disinfection (easy)
+
+A day tank starts at 32 gal and ends at 27.5 gal after 3 days. What is the average daily use?
+
+- **A.** 1.5 gal/day
+- **B.** 13.5 gal/day
+- **C.** 4.5 gal/day
+- **D.** 9.2 gal/day
+
+**Answer: A. 1.5 gal/day**
+
+Average use = gallons used divided by days. Substitute the stated values: (32-27.5) ÷ 3 = 1.5 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 383: Disinfection (medium)
+
+A UV unit treats 20 gpm, and its two lamps use 60 watts each. How many kWh do they use in 24 hours?
+
+- **A.** 1.44 kWh
+- **B.** 28.80 kWh
+- **C.** 2.40 kWh
+- **D.** 2.88 kWh
+
+**Answer: D. 2.88 kWh**
+
+kWh = total watts times hours divided by 1,000. Substitute the stated values: 2 × 60 × 24 ÷ 1000 = 2.88 kWh. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 384: Disinfection (easy)
+
+A plant wants a 0.8 mg/L residual, and the demand is 4.7 mg/L. What dose is needed?
+
+- **A.** 5.9 mg/L
+- **B.** 5.5 mg/L
+- **C.** 3.8 mg/L
+- **D.** 3.9 mg/L
+
+**Answer: B. 5.5 mg/L**
+
+Dose = demand plus residual. Substitute the stated values: 4.7+0.8 = 5.5 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 385: Disinfection (hard)
+
+Flow through a contact tank is 36 gpm for the peak hour and 12 gpm on average. The tank gives 45 minutes at average flow. What contact time does it give at peak?
+
+- **A.** 15 min
+- **B.** 135 min
+- **C.** 30 min
+- **D.** 45 min
+
+**Answer: A. 15 min**
+
+Peak time = average time times average flow divided by peak flow. Substitute the stated values: 45 × 12 ÷ 36 = 15 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 386: Disinfection (medium)
+
+A chlorine dose of 8 mg/L is fed to 0.03 MGD. Using 8.34, how many pounds are used in a 30-day month?
+
+- **A.** 7.2 lb
+- **B.** 2.0 lb
+- **C.** 240.0 lb
+- **D.** 60.0 lb
+
+**Answer: D. 60.0 lb**
+
+Pounds = MGD times mg/L times 8.34 times days. Substitute the stated values: 0.03 × 8 × 8.34 × 30 = 60.0 lb. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 387: Disinfection (easy)
+
+Hypochlorite costs $3.20 a gallon, and a plant uses 1.5 gal/day. What does 30 days of supply cost?
+
+- **A.** 48.00 dollars
+- **B.** 144.00 dollars
+- **C.** 4.80 dollars
+- **D.** 96.00 dollars
+
+**Answer: B. 144.00 dollars**
+
+Cost = gallons per day times days times price. Substitute the stated values: 1.5 × 30 × 3.20 = 144.00 dollars. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 388: Disinfection (medium)
+
+A 300-gal contact tank and a 200-gal tank run one after the other at 25 gpm. What is the total contact time?
+
+- **A.** 8 min
+- **B.** 12 min
+- **C.** 20 min
+- **D.** 40 min
+
+**Answer: C. 20 min**
+
+Minutes = total gallons divided by gpm. Substitute the stated values: (300+200) ÷ 25 = 20 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 389: Disinfection (hard)
+
+A residual reads 0.4 mg/L, and the goal is 1.0 mg/L. The flow is 0.02 MGD. Using 8.34, how much more chlorine is needed each day?
+
+- **A.** 0.067 lb/day
+- **B.** 0.167 lb/day
+- **C.** 0.012 lb/day
+- **D.** 0.100 lb/day
+
+**Answer: D. 0.100 lb/day**
+
+Extra lb/day = MGD times the added mg/L times 8.34. Substitute the stated values: 0.02 × (1.0-0.4) × 8.34 = 0.100 lb/day. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+
+### 390: Disinfection (medium)
+
+A sample is diluted 1 part to 4 parts total and reads 0.7 mg/L chlorine. What is the residual in the original water?
+
+- **A.** 0.2 mg/L
+- **B.** 2.8 mg/L
+- **C.** 4.7 mg/L
+- **D.** 3.5 mg/L
+
+**Answer: B. 2.8 mg/L**
+
+Original = reading times the dilution factor. Substitute the stated values: 0.7 × 4 = 2.8 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 391: Disinfection (hard)
+
+A tank must be dosed once at 20 mg/L. It holds 1,200 gal. Using 8.34, how many pounds of chlorine are needed?
+
+- **A.** 2.00 lb
+- **B.** 24.00 lb
+- **C.** 0.20 lb
+- **D.** 0.02 lb
+
+**Answer: C. 0.20 lb**
+
+Pounds = million gallons times mg/L times 8.34. Substitute the stated values: 0.0012 × 20 × 8.34 = 0.20 lb. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 392: Disinfection (hard)
+
+A contact tank is 8 ft long and 2.5 ft wide. The water must hold 600 gal. Using 7.48, what depth is needed?
+
+- **A.** 4.0 ft
+- **B.** 30.0 ft
+- **C.** 8.0 ft
+- **D.** 224.4 ft
+
+**Answer: A. 4.0 ft**
+
+Depth = gallons divided by 7.48, divided by area. Substitute the stated values: 600 ÷ 7.48 ÷ (8 × 2.5) = 4.0 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 393: Disinfection (medium)
+
+Chlorine use was 9 lb in week 1 and 12 lb in week 2 at the same flow. By what percent did use rise?
+
+- **A.** 75 percent
+- **B.** 25 percent
+- **C.** 33 percent
+- **D.** 3 percent
+
+**Answer: C. 33 percent**
+
+Percent change = change divided by the first value, times 100. Substitute the stated values: (12-9) ÷ 9 × 100 = 33 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 394: Disinfection (medium)
+
+A plant feeds 3 lb/day of chlorine and the residual accounts for 0.4 lb/day. What percent of the chlorine is used by demand?
+
+- **A.** 86.7 percent
+- **B.** 15.4 percent
+- **C.** 115.4 percent
+- **D.** 13.3 percent
+
+**Answer: A. 86.7 percent**
+
+Percent = (fed minus residual) divided by fed, times 100. Substitute the stated values: (3-0.4) ÷ 3 × 100 = 86.7 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 395: Disinfection (easy)
+
+A pump stroke delivers 0.5 mL, and it strokes 60 times a minute. How much does it deliver in one hour?
+
+- **A.** 120 mL
+- **B.** 3,600 mL
+- **C.** 30 mL
+- **D.** 1,800 mL
+
+**Answer: D. 1,800 mL**
+
+mL/hr = mL per stroke times strokes per minute times 60. Substitute the stated values: 0.5 × 60 × 60 = 1,800 mL. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 396: Disinfection (easy)
+
+The plant flow is 18,000 gal/day. What is this in gallons per minute? Use 1,440 min per day.
+
+- **A.** 0.1 gpm
+- **B.** 12.5 gpm
+- **C.** 300.0 gpm
+- **D.** 750.0 gpm
+
+**Answer: B. 12.5 gpm**
+
+gpm = gal/day divided by 1,440. Substitute the stated values: 18000 ÷ 1440 = 12.5 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 397: Disinfection (hard)
+
+A plant must keep 0.5 mg/L or more after contact. The dose is 6 mg/L and the demand is 5.2 mg/L. How far above the minimum is the residual?
+
+- **A.** 0.5 mg/L
+- **B.** 0.3 mg/L
+- **C.** 0.8 mg/L
 - **D.** 1.3 mg/L
 
-**Answer: B. 1.7 mg/L**
+**Answer: B. 0.3 mg/L**
 
-Residual = dose - demand. Substitute the stated values: 7.5-5.8 = 1.7 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Margin = dose minus demand, minus the required residual. Substitute the stated values: 6-5.2-0.5 = 0.3 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 388: Contact time (medium)
-
-A chlorine contact tank of 0.05 MG passes 1.2 MGD. What is the contact time, in minutes?
-
-- **A.** 6 min
-- **B.** 24 min
-- **C.** 60 min
-- **D.** 30 min
-
-**Answer: C. 60 min**
-
-Contact time = (volume / flow) x 1440. Substitute the stated values: (0.05 ÷ 1.2) × 1440 = 60 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 389: Hypochlorite volume (hard)
+### 398: Hypochlorite volume (hard)
 
 A plant needs 50 lb of available chlorine using a 12.5 percent hypochlorite solution weighing 8.34 lb/gal. How many gallons of solution are needed?
 
-- **A.** 47.9 gal
+- **A.** 48.0 gal
 - **B.** 6.0 gal
 - **C.** 400.0 gal
-- **D.** 48.0 gal
+- **D.** 47.9 gal
 
-**Answer: D. 48.0 gal**
+**Answer: A. 48.0 gal**
 
 Gallons = pounds needed / (8.34 x percent as decimal). Substitute the stated values: 50 ÷ (8.34 × 0.125) = 48.0 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 390: Disinfection calculations (medium)
+### 399: CT value (medium)
 
-A plant treats 7.0 MGD, applies 6.0 mg/L of chlorine, and reads a 1.2 mg/L outlet residual. Using 8.34, how many pounds of chlorine per day are consumed?
+A contact tank gives 30 minutes of contact at a 1.4 mg/L residual. What is the CT value, in mg-min per liter?
 
-- **A.** 350.3 lb/day
-- **B.** 280.2 lb/day
-- **C.** 467.0 lb/day
-- **D.** 70.1 lb/day
+- **A.** 21 mg-min/L
+- **B.** 43 mg-min/L
+- **C.** 42 mg-min/L
+- **D.** 30 mg-min/L
 
-**Answer: B. 280.2 lb/day**
+**Answer: C. 42 mg-min/L**
 
-Consumed = flow times dose minus residual, times 8.34. Substitute the stated values: 7 × (6.0-1.2) × 8.34 = 280.2 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+CT = residual x contact time. Substitute the stated values: 1.4 × 30 = 42 mg-min/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 391: Disinfection calculations (medium)
+### 400: Residual after demand (medium)
 
-A contact basin holds 0.25 MG at a flow of 10 MGD with a baffling factor of 0.7 and a 1.5 mg/L outlet residual. Using 1,440 minutes per day, what is the CT value?
+A dose of 7.5 mg/L meets a 5.8 mg/L chlorine demand. What free residual remains, in mg/L?
 
-- **A.** 25.2 mg-min/L
-- **B.** 18.9 mg-min/L
-- **C.** 37.8 mg-min/L
-- **D.** 54.0 mg-min/L
+- **A.** 1.3 mg/L
+- **B.** 13.3 mg/L
+- **C.** 5.8 mg/L
+- **D.** 1.7 mg/L
 
-**Answer: C. 37.8 mg-min/L**
+**Answer: D. 1.7 mg/L**
 
-CT = volume over flow, times 1,440, times factor, times residual. Substitute the stated values: 0.25 ÷ 10 × 1440 × 0.7 × 1.5 = 37.8 mg-min/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Residual = dose - demand. Substitute the stated values: 7.5-5.8 = 1.7 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 392: Disinfection calculations (medium)
-
-At 10 MGD the chlorine residual entering dechlorination is 2.0 mg/L and the target after it is 0.1 mg/L, needing 1.40 lb of active agent per lb of chlorine neutralized. Using 8.34, what active-agent feed rate is needed?
-
-- **A.** 221.8 lb/day
-- **B.** 233.5 lb/day
-- **C.** 151.9 lb/day
-- **D.** 158.5 lb/day
-
-**Answer: A. 221.8 lb/day**
-
-Feed = residual drop times flow times 8.34 times agent ratio. Substitute the stated values: (2.0-0.1) × 10 × 8.34 × 1.40 = 221.8 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 393: Disinfection calculations (medium)
-
-At 3.8 MGD, a chlorine demand test shows 2.5 mg/L consumed, and the operator wants a 0.9 mg/L residual at the end of contact. Using 8.34, what chlorine feed rate is needed?
-
-- **A.** 215.5 lb/day
-- **B.** 79.2 lb/day
-- **C.** 107.8 lb/day
-- **D.** 28.4 lb/day
-
-**Answer: C. 107.8 lb/day**
-
-Feed = MGD × (demand + residual) × 8.34. Substitute the stated values: 3.8 × (2.5+0.9) × 8.34 = 107.8 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 394: Disinfection calculations (hard)
-
-A contact basin holds 160,000 gal and receives 4.0 MGD. A tracer study found effective contact time is 0.60 of theoretical, and the outlet residual is 1.2 mg/L. Using 1,440 min/day, what is the estimated CT?
-
-- **A.** 41.5 mg-min/L
-- **B.** 34.6 mg-min/L
-- **C.** 48.0 mg-min/L
-- **D.** 69.1 mg-min/L
-
-**Answer: A. 41.5 mg-min/L**
-
-CT = volume ÷ flow × 1,440 × factor × residual. Substitute the stated values: 160000 ÷ (4.0 × 1000000) × 1440 × 0.60 × 1.2 = 41.5 mg-min/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 395: Disinfection calculations (hard)
-
-At 5.5 MGD a plant must reduce residual chlorine from 1.30 to 0.10 mg/L, using 1.42 lb of dechlor chemical per lb of chlorine removed, in a solution 40 percent active by weight. Using 8.34, what daily solution mass is needed?
-
-- **A.** 78.2 lb/day
-- **B.** 48.9 lb/day
-- **C.** 55.0 lb/day
-- **D.** 195.4 lb/day
-
-**Answer: D. 195.4 lb/day**
-
-Mass = MGD × (Δresidual) × 8.34 × ratio ÷ fraction. Substitute the stated values: 5.5 × (1.30-0.10) × 8.34 × 1.42 ÷ 0.40 = 195.4 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 396: Disinfection calculations (hard)
-
-Two disinfected streams combine: 2.6 MGD at 1.10 mg/L residual and 1.4 MGD at 0.50 mg/L. After mixing the residual drops 0.12 mg/L before sampling. What residual should the operator expect?
-
-- **A.** 0.56 mg/L
-- **B.** 0.77 mg/L
-- **C.** 0.65 mg/L
-- **D.** 0.89 mg/L
-
-**Answer: B. 0.77 mg/L**
-
-Residual = Σ(flow × residual) ÷ total flow − loss. Substitute the stated values: (2.6 × 1.10+1.4 × 0.50) ÷ (2.6+1.4)-0.12 = 0.77 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 397: Disinfection calculations (hard)
+### 401: Disinfection calculations (hard)
 
 A chlorine feed pump delivered 4.0 gal in 10.0 minutes of a 12.5 percent available chlorine solution weighing 10.0 lb/gal. Running continuously, what maximum plant flow can it serve at a 5.0 mg/L dose? Use 1,440 min/day and 8.34.
 
-- **A.** 69.06 MGD
-- **B.** 17.27 MGD
-- **C.** 1.73 MGD
-- **D.** 115.11 MGD
+- **A.** 17.27 MGD
+- **B.** 69.06 MGD
+- **C.** 115.11 MGD
+- **D.** 1.73 MGD
 
-**Answer: B. 17.27 MGD**
+**Answer: A. 17.27 MGD**
 
 Flow = daily chlorine fed divided by dose and 8.34. Substitute the stated values: (4.0 ÷ 10 × 1440 × 10.0 × 0.125) ÷ (5.0 × 8.34) = 17.27 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 398: Disinfection calculations (medium)
-
-A plant treats 5.0 MGD and needs a 4.0 mg/L chlorine dose from a solution that is 12.5 percent available chlorine and weighs 10.0 lb/gal. Using 8.34, what solution feed rate delivers the dose?
-
-- **A.** 133.4 gal/day
-- **B.** 16.7 gal/day
-- **C.** 1,068.0 gal/day
-- **D.** 1,334.4 gal/day
-
-**Answer: A. 133.4 gal/day**
-
-Feed = flow times dose times 8.34 divided by density and fraction. Substitute the stated values: 5 × 4.0 × 8.34 ÷ (10.0 × 0.125) = 133.4 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 399: Disinfection calculations (medium)
-
-A chlorine contact basin holds 0.50 MG, receives a peak flow of 15 MGD, and has a baffling factor of 0.6. Using 1,440 minutes per day, what effective contact time applies at peak?
-
-- **A.** 48.0 min
-- **B.** 17.3 min
-- **C.** 28.8 min
-- **D.** 12.0 min
-
-**Answer: C. 28.8 min**
-
-Contact time = volume over flow, times 1,440, times baffling factor. Substitute the stated values: 0.50 ÷ 15 × 1440 × 0.6 = 28.8 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 400: Disinfection calculations (medium)
-
-A UV reactor has an active volume of 1,500 gal and treats 6,000 gpm with an effective irradiance of 3.0 mW/cm2, using nominal detention as exposure time. Using 60 seconds per minute, what is the estimated UV dose?
-
-- **A.** 15.0 mJ/cm2
-- **B.** 0.8 mJ/cm2
-- **C.** 180.0 mJ/cm2
-- **D.** 45.0 mJ/cm2
-
-**Answer: D. 45.0 mJ/cm2**
-
-Dose = volume over flow, times 60, times irradiance. Substitute the stated values: 1500 ÷ 6000 × 60 × 3.0 = 45.0 mJ/cm2. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 401: Disinfection calculations (medium)
-
-A UV system has four banks, each drawing 20 kW. Three banks ran 24 hours and one ran 8 hours, while the plant treated 20 MG that day. What was the UV energy use per million gallons treated?
-
-- **A.** 80.0 kWh/MG
-- **B.** 44.0 kWh/MG
-- **C.** 108.0 kWh/MG
-- **D.** 72.0 kWh/MG
-
-**Answer: A. 80.0 kWh/MG**
-
-Energy per MG = sum of bank energy divided by treated volume. Substitute the stated values: (3 × 20 × 24+20 × 8) ÷ 20 = 80.0 kWh/MG. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 402: Disinfection calculations (medium)
 
@@ -5256,527 +5256,501 @@ During a feed pump calibration, the pump draws 0.55 gal in 10 minutes. The solut
 
 Delivery = gal ÷ minutes × 1,440 × density × fraction. Substitute the stated values: 0.55 ÷ 10 × 1440 × 10.0 × 0.12 = 95.0 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 405: Chlorine chemistry and dosing (hard)
+### 405: Chlorine chemistry and dosage (medium)
+
+A chlorine demand of 4.5 mg/L is measured and a residual of 1.0 mg/L is wanted. What dose is required?
+
+- **A.** 4.5 mg/L
+- **B.** 11.0 mg/L
+- **C.** 3.5 mg/L
+- **D.** 5.5 mg/L
+
+**Answer: D. 5.5 mg/L**
+
+Dose = demand + residual. Substitute the stated values: 4.5+1.0 = 5.5 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 406: Chlorine chemistry and dosing (hard)
 
 Sodium hypochlorite is 12.5 percent available chlorine and weighs 10.0 lb per gallon. To supply 100 lb per day of available chlorine, how many gallons per day of solution are needed? Round to one decimal place.
 
-- **A.** 800.0 gal/day
+- **A.** 80.0 gal/day
 - **B.** 0.8 gal/day
-- **C.** 8.0 gal/day
-- **D.** 80.0 gal/day
+- **C.** 800.0 gal/day
+- **D.** 8.0 gal/day
 
-**Answer: D. 80.0 gal/day**
+**Answer: A. 80.0 gal/day**
 
 Chlorine needed divided by pounds of available chlorine per gallon. Substitute the stated values: 100 ÷ (10 × 0.125) = 80.0 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 406: Chlorine chemistry and dosing (medium)
+### 407: Operate Equipment (medium)
 
-A plant treats 3.5 MGD and doses chlorine at 6 mg/L. Use 8.34 lb per gallon. How many pounds of chlorine per day are fed? Round to one decimal place.
+Two circular primary clarifiers, each 50 ft in diameter, share a total flow of 3,200,000 gpd equally. What is the surface overflow rate in each clarifier? Use 0.785 times diameter squared for the surface area of one clarifier.
 
-- **A.** 175.1 lb/day
-- **B.** 350.3 lb/day
-- **C.** 1,751.4 lb/day
-- **D.** 21.0 lb/day
+- **A.** 640 gpd/sq ft
+- **B.** 815 gpd/sq ft
+- **C.** 1,631 gpd/sq ft
+- **D.** 408 gpd/sq ft
 
-**Answer: A. 175.1 lb/day**
+**Answer: B. 815 gpd/sq ft**
 
-Flow in MGD times dose in mg/L times 8.34. Substitute the stated values: 3.5 × 6 × 8.34 = 175.1 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 407: Operate Equipment (easy)
-
-A grit chamber must be cleaned when it holds 50 cu ft of grit and it fills at 5 cu ft/day. How many days pass between cleanings?
-
-- **A.** 100 days
-- **B.** 10 days
-- **C.** 5 days
-- **D.** 25 days
-
-**Answer: B. 10 days**
-
-Divide the grit capacity by the daily accumulation rate.. Substitute the stated values: 50 ÷ 5 = 10 days. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Divide the total daily flow by the combined surface area of both clarifiers.. Substitute the stated values: 3200000 ÷ (2 × 0.785 × 50 × 50) = 815 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 408: Operate Equipment (medium)
 
-A rectangular grit channel is 3.0 ft wide with water 1.0 ft deep, carrying 1.0 cfs. What is the approach velocity? Round to two decimal places.
-
-- **A.** 1.00 ft/s
-- **B.** 0.30 ft/s
-- **C.** 0.33 ft/s
-- **D.** 3.00 ft/s
-
-**Answer: C. 0.33 ft/s**
-
-Divide the flow in cubic feet per second by the wetted cross-sectional area.. Substitute the stated values: 1.0 ÷ (3.0 × 1.0) = 0.33 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 409: Operate Equipment (medium)
-
-A circular primary clarifier is 40 ft in diameter and treats 1,200,000 gpd. Using 0.785 for the area factor, what is the surface overflow rate? Round to the nearest gpd/sq ft.
-
-- **A.** 955 gpd/sq ft
-- **B.** 478 gpd/sq ft
-- **C.** 750 gpd/sq ft
-- **D.** 1,500 gpd/sq ft
-
-**Answer: A. 955 gpd/sq ft**
-
-Divide the daily flow by the clarifier surface area.. Substitute the stated values: 1200000 ÷ (0.785 × 40 × 40) = 955 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 410: Operate Equipment (medium)
-
-A rectangular primary clarifier is 60 ft long, 20 ft wide, and 10 ft deep. Using 7.48, what is its volume? Round to the nearest gallon.
-
-- **A.** 8,976 gal
-- **B.** 89,760 gal
-- **C.** 12,000 gal
-- **D.** 897,600 gal
-
-**Answer: B. 89,760 gal**
-
-Multiply length, width, and depth, then multiply by 7.48.. Substitute the stated values: 60 × 20 × 10 × 7.48 = 89,760 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 411: Operate Equipment (easy)
-
-A grit chamber is 30 ft long, 2 ft wide, with water 2 ft deep. Using 7.48, what is its volume? Round to the nearest gallon.
-
-- **A.** 8,976 gal
-- **B.** 120 gal
-- **C.** 898 gal
-- **D.** 449 gal
-
-**Answer: C. 898 gal**
-
-Multiply length, width, and depth, then by 7.48.. Substitute the stated values: 30 × 2 × 2 × 7.48 = 898 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 412: Operate Equipment (medium)
-
-A primary clarifier reduces BOD5 from 220 to 150 mg/L at 2.0 MGD. Using 8.34, how many pounds of BOD5 are removed per day? Round to the nearest pound per day.
-
-- **A.** 70 lb/day
-- **B.** 2,502 lb/day
-- **C.** 584 lb/day
-- **D.** 1,168 lb/day
-
-**Answer: D. 1,168 lb/day**
-
-Subtract effluent from influent concentration, then multiply by flow and 8.34.. Substitute the stated values: (220-150) × 2.0 × 8.34 = 1,168 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 413: Operate Equipment (medium)
-
-A bar screen channel is 2.5 ft wide, water 1.2 ft deep, flow 1.5 cfs. What is the approach velocity? Round to two decimal places.
-
-- **A.** 1.00 ft/s
-- **B.** 0.40 ft/s
-- **C.** 1.25 ft/s
-- **D.** 0.50 ft/s
-
-**Answer: D. 0.50 ft/s**
-
-Divide the flow by the wetted cross-sectional area.. Substitute the stated values: 1.5 ÷ (2.5 × 1.2) = 0.50 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 414: Operate Equipment (medium)
-
-A grit channel carries 2.0 cfs with width 3 ft and depth 1.5 ft. What is the velocity? Round to two decimal places.
-
-- **A.** 1.00 ft/s
-- **B.** 0.22 ft/s
-- **C.** 0.44 ft/s
-- **D.** 0.67 ft/s
-
-**Answer: C. 0.44 ft/s**
-
-Divide the flow by the wetted cross-sectional area.. Substitute the stated values: 2.0 ÷ (3 × 1.5) = 0.44 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 415: Operate Equipment (easy)
-
-A primary clarifier is 60 ft in diameter. Using 0.785, what is its surface area? Round to the nearest sq ft.
-
-- **A.** 2,826 sq ft
-- **B.** 3,140 sq ft
-- **C.** 5,652 sq ft
-- **D.** 1,413 sq ft
-
-**Answer: A. 2,826 sq ft**
-
-Multiply 0.785 by the diameter squared.. Substitute the stated values: 0.785 × 60 × 60 = 2,826 sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 416: Operate Equipment (medium)
-
-A clarifier holds 90,000 gal and flow is 1.5 MGD. What is the detention time? Round to two decimal places.
-
-- **A.** 2.40 hours
-- **B.** 1.44 hours
-- **C.** 0.06 hours
-- **D.** 1.00 hours
-
-**Answer: B. 1.44 hours**
-
-Divide the tank volume by the daily flow, then convert days to hours.. Substitute the stated values: 90000 ÷ 1500000 × 24 = 1.44 hours. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 417: Operate Equipment (easy)
-
-A clarifier weir is 120 ft long and the effluent flow is 960,000 gpd. What is the weir overflow rate? Round to the nearest gpd/ft.
-
-- **A.** 800 gpd/ft
-- **B.** 80,000 gpd/ft
-- **C.** 8,000 gpd/ft
-- **D.** 12,000 gpd/ft
-
-**Answer: C. 8,000 gpd/ft**
-
-Divide the daily effluent flow by the weir length.. Substitute the stated values: 960000 ÷ 120 = 8,000 gpd/ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 418: Operate Equipment (easy)
-
-Flow is 800 gpm. Using 1,440 min/day and 1,000,000 gal/MG, what is the flow in MGD? Round to two decimal places.
-
-- **A.** 1.44 MGD
-- **B.** 0.80 MGD
-- **C.** 2.30 MGD
-- **D.** 1.15 MGD
-
-**Answer: D. 1.15 MGD**
-
-Multiply gpm by minutes per day, then divide by one million.. Substitute the stated values: 800 × 1440 ÷ 1000000 = 1.15 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 419: Operate Equipment (easy)
-
-A clarifier surface is 1,250 sq ft and flow is 1,000,000 gpd. What is the overflow rate? Round to the nearest gpd/sq ft.
-
-- **A.** 400 gpd/sq ft
-- **B.** 800 gpd/sq ft
-- **C.** 1,600 gpd/sq ft
-- **D.** 1,250 gpd/sq ft
-
-**Answer: B. 800 gpd/sq ft**
-
-Divide the daily flow by the surface area.. Substitute the stated values: 1000000 ÷ 1250 = 800 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 420: Operate Equipment (easy)
-
-A pump moves 500 gpm. How many gallons move in an 8-hour shift? Use 60 min/hour. Round to the nearest gallon.
-
-- **A.** 240,000 gal
-- **B.** 480,000 gal
-- **C.** 30,000 gal
-- **D.** 4,000 gal
-
-**Answer: A. 240,000 gal**
-
-Multiply the pumping rate by minutes per hour and hours.. Substitute the stated values: 500 × 60 × 8 = 240,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 421: Operate Equipment (hard)
-
-Two circular clarifiers each 45 ft in diameter share 2,000,000 gpd equally. Using 0.785, what is each unit's overflow rate? Round to the nearest gpd/sq ft.
-
-- **A.** 315 gpd/sq ft
-- **B.** 790 gpd/sq ft
-- **C.** 1,259 gpd/sq ft
-- **D.** 629 gpd/sq ft
-
-**Answer: D. 629 gpd/sq ft**
-
-Divide the total flow by the combined surface area of both clarifiers.. Substitute the stated values: 2000000 ÷ (2 × 0.785 × 45 × 45) = 629 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 422: Operate Equipment (medium)
-
-A clarifier detention target is 2.0 hours at 1.2 MGD. Using 1,000,000 gal/MG and 24 hr/day, what tank volume is needed? Round to the nearest gallon.
-
-- **A.** 50,000 gal
-- **B.** 120,000 gal
-- **C.** 100,000 gal
-- **D.** 240,000 gal
-
-**Answer: C. 100,000 gal**
-
-Multiply the daily flow by the detention hours divided by 24.. Substitute the stated values: 1200000 × 2.0 ÷ 24 = 100,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 423: Operate Equipment (easy)
-
-A pump station must move 1.44 MGD. What is this in gallons per minute? Use 1,440 min/day. Round to the nearest gpm.
-
-- **A.** 100 gpm
-- **B.** 1,000 gpm
-- **C.** 500 gpm
-- **D.** 2,000 gpm
-
-**Answer: B. 1,000 gpm**
-
-Divide the daily flow in gallons by minutes per day.. Substitute the stated values: 1440000 ÷ 1440 = 1,000 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 424: Operate Equipment (medium)
-
-A rectangular clarifier is 70 ft long, 15 ft wide, with a flow of 900,000 gpd. What is the surface overflow rate? Round to the nearest gpd/sq ft.
-
-- **A.** 857 gpd/sq ft
-- **B.** 428 gpd/sq ft
-- **C.** 1,286 gpd/sq ft
-- **D.** 640 gpd/sq ft
-
-**Answer: A. 857 gpd/sq ft**
-
-Divide the daily flow by the length times width.. Substitute the stated values: 900000 ÷ (70 × 15) = 857 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 425: Operate Equipment (medium)
-
 A primary clarifier discharges 1,080,000 gpd over two effluent troughs. Each trough is 36 ft long, and water spills over both long edges of each trough. The ends do not serve as weirs. What is the average weir overflow rate?
 
-- **A.** 15,000 gpd/ft
-- **B.** 30,000 gpd/ft
-- **C.** 3,750 gpd/ft
-- **D.** 7,500 gpd/ft
+- **A.** 30,000 gpd/ft
+- **B.** 15,000 gpd/ft
+- **C.** 7,500 gpd/ft
+- **D.** 3,750 gpd/ft
 
-**Answer: D. 7,500 gpd/ft**
+**Answer: C. 7,500 gpd/ft**
 
 Divide the daily effluent flow by the total length of the four active weir edges.. Substitute the stated values: 1080000 ÷ (2 × 2 × 36) = 7,500 gpd/ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 426: Operate Equipment (medium)
+### 409: Operate Equipment (medium)
+
+A clarifier has a surface area of 2,000 square feet and treats 2,000,000 gallons per day. What is the surface overflow rate?
+
+- **A.** 1,000 gpd/sq ft
+- **B.** 1,500 gpd/sq ft
+- **C.** 800 gpd/sq ft
+- **D.** 1,200 gpd/sq ft
+
+**Answer: A. 1,000 gpd/sq ft**
+
+Surface overflow rate (gpd/sq ft) = flow (gpd) ÷ surface area (sq ft). Substitute the stated values: 2000000  ÷  2000 = 1,000 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 410: Operate Equipment (medium)
 
 A rectangular primary clarifier measures 80 ft long, 20 ft wide, and 10 ft deep. What is its volume in gallons?
 
-- **A.** 119,680 gallons
-- **B.** 130,000 gallons
-- **C.** 150,000 gallons
-- **D.** 100,000 gallons
+- **A.** 130,000 gallons
+- **B.** 119,680 gallons
+- **C.** 100,000 gallons
+- **D.** 150,000 gallons
 
-**Answer: A. 119,680 gallons**
+**Answer: B. 119,680 gallons**
 
 Volume (gal) = length (ft) × width (ft) × depth (ft) × 7.48. Substitute the stated values: 80  ×  20  ×  10  ×  7.48 = 119,680 gallons. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 427: Operate Equipment (medium)
+### 411: Operate Equipment (medium)
 
 A grit channel carries 4.0 cubic feet per second through a cross-sectional area of 5.0 square feet. What is the flow velocity?
 
-- **A.** 1.0 ft/sec
+- **A.** 1.2 ft/sec
 - **B.** 0.5 ft/sec
 - **C.** 0.8 ft/sec
-- **D.** 1.2 ft/sec
+- **D.** 1.0 ft/sec
 
 **Answer: C. 0.8 ft/sec**
 
 Velocity (ft/sec) = flow (cfs) ÷ cross-sectional area (sq ft). Substitute the stated values: 4.0  ÷  5.0 = 0.8 ft/sec. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 428: Operate Equipment (medium)
+### 412: Operate Equipment (medium)
 
-A clarifier has a surface area of 2,000 square feet and treats 2,000,000 gallons per day. What is the surface overflow rate?
+A rectangular grit channel is 3.0 ft wide with water 1.0 ft deep, carrying 1.0 cfs. What is the approach velocity? Round to two decimal places.
 
-- **A.** 800 gpd/sq ft
-- **B.** 1,000 gpd/sq ft
-- **C.** 1,200 gpd/sq ft
-- **D.** 1,500 gpd/sq ft
+- **A.** 0.30 ft/s
+- **B.** 3.00 ft/s
+- **C.** 1.00 ft/s
+- **D.** 0.33 ft/s
 
-**Answer: B. 1,000 gpd/sq ft**
+**Answer: D. 0.33 ft/s**
 
-Surface overflow rate (gpd/sq ft) = flow (gpd) ÷ surface area (sq ft). Substitute the stated values: 2000000  ÷  2000 = 1,000 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Divide the flow in cubic feet per second by the wetted cross-sectional area.. Substitute the stated values: 1.0 ÷ (3.0 × 1.0) = 0.33 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 429: Operate Equipment (easy)
+### 413: Operate Equipment (medium)
+
+A circular primary clarifier is 40 ft in diameter and treats 1,200,000 gpd. Using 0.785 for the area factor, what is the surface overflow rate? Round to the nearest gpd/sq ft.
+
+- **A.** 1,500 gpd/sq ft
+- **B.** 750 gpd/sq ft
+- **C.** 478 gpd/sq ft
+- **D.** 955 gpd/sq ft
+
+**Answer: D. 955 gpd/sq ft**
+
+Divide the daily flow by the clarifier surface area.. Substitute the stated values: 1200000 ÷ (0.785 × 40 × 40) = 955 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 414: Operate Equipment (medium)
+
+A rectangular primary clarifier is 60 ft long, 20 ft wide, and 10 ft deep. Using 7.48, what is its volume? Round to the nearest gallon.
+
+- **A.** 897,600 gal
+- **B.** 12,000 gal
+- **C.** 89,760 gal
+- **D.** 8,976 gal
+
+**Answer: C. 89,760 gal**
+
+Multiply length, width, and depth, then multiply by 7.48.. Substitute the stated values: 60 × 20 × 10 × 7.48 = 89,760 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 415: Operate Equipment (easy)
+
+A clarifier weir is 120 ft long and the effluent flow is 960,000 gpd. What is the weir overflow rate? Round to the nearest gpd/ft.
+
+- **A.** 8,000 gpd/ft
+- **B.** 80,000 gpd/ft
+- **C.** 12,000 gpd/ft
+- **D.** 800 gpd/ft
+
+**Answer: A. 8,000 gpd/ft**
+
+Divide the daily effluent flow by the weir length.. Substitute the stated values: 960000 ÷ 120 = 8,000 gpd/ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 416: Operate Equipment (easy)
+
+A grit chamber is 30 ft long, 2 ft wide, with water 2 ft deep. Using 7.48, what is its volume? Round to the nearest gallon.
+
+- **A.** 449 gal
+- **B.** 898 gal
+- **C.** 120 gal
+- **D.** 8,976 gal
+
+**Answer: B. 898 gal**
+
+Multiply length, width, and depth, then by 7.48.. Substitute the stated values: 30 × 2 × 2 × 7.48 = 898 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 417: Operate Equipment (easy)
+
+A clarifier surface is 1,250 sq ft and flow is 1,000,000 gpd. What is the overflow rate? Round to the nearest gpd/sq ft.
+
+- **A.** 400 gpd/sq ft
+- **B.** 1,600 gpd/sq ft
+- **C.** 800 gpd/sq ft
+- **D.** 1,250 gpd/sq ft
+
+**Answer: C. 800 gpd/sq ft**
+
+Divide the daily flow by the surface area.. Substitute the stated values: 1000000 ÷ 1250 = 800 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 418: Operate Equipment (easy)
+
+A pump moves 500 gpm. How many gallons move in an 8-hour shift? Use 60 min/hour. Round to the nearest gallon.
+
+- **A.** 30,000 gal
+- **B.** 4,000 gal
+- **C.** 480,000 gal
+- **D.** 240,000 gal
+
+**Answer: D. 240,000 gal**
+
+Multiply the pumping rate by minutes per hour and hours.. Substitute the stated values: 500 × 60 × 8 = 240,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 419: Operate Equipment (hard)
+
+Two circular clarifiers each 45 ft in diameter share 2,000,000 gpd equally. Using 0.785, what is each unit's overflow rate? Round to the nearest gpd/sq ft.
+
+- **A.** 315 gpd/sq ft
+- **B.** 629 gpd/sq ft
+- **C.** 790 gpd/sq ft
+- **D.** 1,259 gpd/sq ft
+
+**Answer: B. 629 gpd/sq ft**
+
+Divide the total flow by the combined surface area of both clarifiers.. Substitute the stated values: 2000000 ÷ (2 × 0.785 × 45 × 45) = 629 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 420: Operate Equipment (medium)
+
+A bar screen channel is 2.5 ft wide, water 1.2 ft deep, flow 1.5 cfs. What is the approach velocity? Round to two decimal places.
+
+- **A.** 0.50 ft/s
+- **B.** 1.25 ft/s
+- **C.** 1.00 ft/s
+- **D.** 0.40 ft/s
+
+**Answer: A. 0.50 ft/s**
+
+Divide the flow by the wetted cross-sectional area.. Substitute the stated values: 1.5 ÷ (2.5 × 1.2) = 0.50 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 421: Operate Equipment (medium)
+
+A grit channel carries 2.0 cfs with width 3 ft and depth 1.5 ft. What is the velocity? Round to two decimal places.
+
+- **A.** 0.22 ft/s
+- **B.** 1.00 ft/s
+- **C.** 0.67 ft/s
+- **D.** 0.44 ft/s
+
+**Answer: D. 0.44 ft/s**
+
+Divide the flow by the wetted cross-sectional area.. Substitute the stated values: 2.0 ÷ (3 × 1.5) = 0.44 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 422: Operate Equipment (easy)
+
+A primary clarifier is 60 ft in diameter. Using 0.785, what is its surface area? Round to the nearest sq ft.
+
+- **A.** 1,413 sq ft
+- **B.** 3,140 sq ft
+- **C.** 2,826 sq ft
+- **D.** 5,652 sq ft
+
+**Answer: C. 2,826 sq ft**
+
+Multiply 0.785 by the diameter squared.. Substitute the stated values: 0.785 × 60 × 60 = 2,826 sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 423: Operate Equipment (medium)
+
+A rectangular clarifier is 70 ft long, 15 ft wide, with a flow of 900,000 gpd. What is the surface overflow rate? Round to the nearest gpd/sq ft.
+
+- **A.** 640 gpd/sq ft
+- **B.** 857 gpd/sq ft
+- **C.** 428 gpd/sq ft
+- **D.** 1,286 gpd/sq ft
+
+**Answer: B. 857 gpd/sq ft**
+
+Divide the daily flow by the length times width.. Substitute the stated values: 900000 ÷ (70 × 15) = 857 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 424: Operate Equipment (easy)
+
+A grit chamber must be cleaned when it holds 50 cu ft of grit and it fills at 5 cu ft/day. How many days pass between cleanings?
+
+- **A.** 10 days
+- **B.** 5 days
+- **C.** 25 days
+- **D.** 100 days
+
+**Answer: A. 10 days**
+
+Divide the grit capacity by the daily accumulation rate.. Substitute the stated values: 50 ÷ 5 = 10 days. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 425: Operate Equipment (easy)
+
+Flow is 600 gpm. Using 1,440 min/day and 1,000,000 gal/MG, what is the flow in MGD? Round to two decimal places.
+
+- **A.** 0.60 MGD
+- **B.** 1.44 MGD
+- **C.** 1.80 MGD
+- **D.** 0.86 MGD
+
+**Answer: D. 0.86 MGD**
+
+Multiply gpm by minutes per day, then divide by one million.. Substitute the stated values: 600 × 1440 ÷ 1000000 = 0.86 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 426: Operate Equipment (easy)
 
 A pump runs at 350 gpm continuously. What daily volume does it move? Use 1,440 min/day. Round to the nearest gallon.
 
 - **A.** 504,000 gal
 - **B.** 50,400 gal
-- **C.** 21,000 gal
-- **D.** 5,040,000 gal
+- **C.** 5,040,000 gal
+- **D.** 21,000 gal
 
 **Answer: A. 504,000 gal**
 
 Multiply the pumping rate by minutes per day.. Substitute the stated values: 350 × 1440 = 504,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 430: Operate Equipment (hard)
-
-A plant water pump delivers 950 gpm against 46 ft of total dynamic head. The pump is 72 percent efficient at this operating point. Using 3,960 as the water horsepower conversion constant, how much horsepower is required at the pump shaft?
-
-- **A.** 7.95 hp
-- **B.** 0.15 hp
-- **C.** 15.33 hp
-- **D.** 11.04 hp
-
-**Answer: C. 15.33 hp**
-
-Multiply flow in gpm by head in feet, then divide by 3,960 and by pump efficiency as a decimal. Substitute the stated values: (950 × 46) ÷ (3960 × (72 ÷ 100)) = 15.33 hp. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 431: Operate Equipment (medium)
-
-A pump moves 800 gpm against 30 ft TDH. Using 3,960, what is the water horsepower?
-
-- **A.** 24.2 hp
-- **B.** 6.1 hp
-- **C.** 3.0 hp
-- **D.** 12.1 hp
-
-**Answer: B. 6.1 hp**
-
-Multiply flow by head and divide by 3,960.. Substitute the stated values: 800 × 30 ÷ 3960 = 6.1 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 432: Operate Equipment (medium)
-
-The same pump is 65 percent efficient. Using 3,960, what brake horsepower is required at 800 gpm and 30 ft?
-
-- **A.** 18.7 hp
-- **B.** 6.1 hp
-- **C.** 3.9 hp
-- **D.** 9.3 hp
-
-**Answer: D. 9.3 hp**
-
-Multiply flow by head, then divide by 3,960 and the efficiency as a decimal.. Substitute the stated values: 800 × 30 ÷ (3960 × 0.65) = 9.3 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 433: Operate Equipment (medium)
+### 427: Operate Equipment (medium)
 
 A 9.3 hp motor runs 24 hours. Using 0.746 kW/hp, how many kWh per day does it draw?
 
-- **A.** 166.5 kWh/day
-- **B.** 83.3 kWh/day
-- **C.** 6.9 kWh/day
-- **D.** 416.3 kWh/day
+- **A.** 416.3 kWh/day
+- **B.** 6.9 kWh/day
+- **C.** 166.5 kWh/day
+- **D.** 83.3 kWh/day
 
-**Answer: A. 166.5 kWh/day**
+**Answer: C. 166.5 kWh/day**
 
 Multiply horsepower by 0.746 and by hours per day.. Substitute the stated values: 9.3 × 0.746 × 24 = 166.5 kWh/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 434: Operate Equipment (medium)
+### 428: Operate Equipment (medium)
 
 At 0.12 dollars per kWh, a pump drawing 167 kWh/day costs how much per day to run?
 
-- **A.** 40.08 dollars/day
-- **B.** 1.39 dollars/day
-- **C.** 16.70 dollars/day
-- **D.** 20.04 dollars/day
+- **A.** 16.70 dollars/day
+- **B.** 20.04 dollars/day
+- **C.** 1.39 dollars/day
+- **D.** 40.08 dollars/day
 
-**Answer: D. 20.04 dollars/day**
+**Answer: B. 20.04 dollars/day**
 
 Multiply the daily energy by the unit cost.. Substitute the stated values: 167 × 0.12 = 20.04 dollars/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 435: Operate Equipment (medium)
-
-A lift station pumps 1,200 gpm. Using 1,440 min/day and 1,000,000 gal/MG, what daily flow is that?
-
-- **A.** 3.46 MGD
-- **B.** 1.44 MGD
-- **C.** 1.73 MGD
-- **D.** 0.83 MGD
-
-**Answer: C. 1.73 MGD**
-
-Multiply the rate by minutes per day and divide by one million.. Substitute the stated values: 1200 × 1440 ÷ 1000000 = 1.73 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 436: Operate Equipment (medium)
+### 429: Operate Equipment (medium)
 
 Two pumps each draw 8.0 hp and run 20 hours per day. Using 0.746, what is the combined daily energy use?
 
-- **A.** 477.4 kWh/day
-- **B.** 238.7 kWh/day
-- **C.** 59.7 kWh/day
-- **D.** 119.4 kWh/day
+- **A.** 238.7 kWh/day
+- **B.** 477.4 kWh/day
+- **C.** 119.4 kWh/day
+- **D.** 59.7 kWh/day
 
-**Answer: B. 238.7 kWh/day**
+**Answer: A. 238.7 kWh/day**
 
 Multiply the combined horsepower by 0.746 and the hours per day.. Substitute the stated values: 2 × 8.0 × 0.746 × 20 = 238.7 kWh/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 437: Operate Equipment (medium)
+### 430: Operate Equipment (medium)
 
-A plant's average dry-weather flow is 2.5 MGD and wet weather peaks at 6.0 MGD. What is the estimated infiltration and inflow?
+A pump requires 20.0 hp at the shaft and runs at that load for 12.0 hours. The motor is 90 percent efficient. How much electrical energy does the motor use? Use 0.746 kW per hp.
 
-- **A.** 1.5 MGD
-- **B.** 3.5 MGD
-- **C.** 3.0 MGD
-- **D.** 8.5 MGD
+- **A.** 161.1 kWh
+- **B.** 240.0 kWh
+- **C.** 198.9 kWh
+- **D.** 179.0 kWh
 
-**Answer: B. 3.5 MGD**
+**Answer: C. 198.9 kWh**
 
-Subtract the dry-weather flow from the wet-weather peak flow.. Substitute the stated values: 6.0-2.5 = 3.5 MGD. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Energy = shaft hp × 0.746 ÷ efficiency × hours. Substitute the stated values: 20.0 × 0.746 ÷ 0.90 × 12.0 = 198.9 kWh. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 438: Operate Equipment (medium)
+### 431: Operate Equipment (medium)
 
-An I&I study finds 1.0 MGD of infiltration in a system treating 4.0 MGD. What percent of the flow is infiltration?
+A blower supplies 2,400 scfm split equally among four aeration basins. Each basin has two grids with 30 operating diffusers per grid. What is the airflow per diffuser if split equally?
 
-- **A.** 25 %
-- **B.** 40 %
-- **C.** 4 %
-- **D.** 10 %
+- **A.** 5.0 scfm/diffuser
+- **B.** 10.0 scfm/diffuser
+- **C.** 40.0 scfm/diffuser
+- **D.** 20.0 scfm/diffuser
 
-**Answer: A. 25 %**
+**Answer: B. 10.0 scfm/diffuser**
 
-Divide the infiltration by the total flow and multiply by 100.. Substitute the stated values: 1.0 ÷ 4.0 × 100 = 25 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Airflow = total ÷ (basins × grids × diffusers). Substitute the stated values: 2400 ÷ (4 × 2 × 30) = 10.0 scfm/diffuser. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 439: Operate Equipment (medium)
-
-A sewershed's base flow is 3.0 MGD and rain raises it to 3.5 times that flow. What is the peak flow during the rain?
-
-- **A.** 0.9 MGD
-- **B.** 6.0 MGD
-- **C.** 10.5 MGD
-- **D.** 3.0 MGD
-
-**Answer: C. 10.5 MGD**
-
-Multiply the base flow by the given factor.. Substitute the stated values: 3.0 × 3.5 = 10.5 MGD. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 440: Operate Equipment (medium)
+### 432: Operate Equipment (medium)
 
 During a drawdown test with inflow shut off, a 6-ft diameter circular wet well drops 2 ft in 8 minutes. What is the pumping rate?
 
-- **A.** 74 gpm
+- **A.** 45 gpm
 - **B.** 61 gpm
-- **C.** 45 gpm
+- **C.** 74 gpm
 - **D.** 53 gpm
 
 **Answer: D. 53 gpm**
 
 Pumping rate = (0.785 times diameter squared times drop times 7.48) divided by time. Substitute the stated values: (0.785 × 6 × 6 × 2 × 7.48) ÷ 8 = 53 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 441: Grit removal (medium)
+### 433: Operate Equipment (medium)
 
-A plant collects 0.9 cubic feet of grit per million gallons and treats 2.0 MGD. How much grit is collected per day?
+A gauge reads 35 psi at a pump discharge. How many feet of water is that? Use 2.31 ft per psi.
 
-- **A.** 3.8 cu ft/day
-- **B.** 0.5 cu ft/day
-- **C.** 2.2 cu ft/day
-- **D.** 1.8 cu ft/day
+- **A.** 80.9 ft
+- **B.** 291.9 ft
+- **C.** 15.2 ft
+- **D.** 37.3 ft
 
-**Answer: D. 1.8 cu ft/day**
+**Answer: A. 80.9 ft**
 
-Grit = flow in MG × grit per MG. Substitute the stated values: 2.0 × 0.9 = 1.8 cu ft/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Pressure times 2.31. Substitute the stated values: 35 × 2.31 = 80.9 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 442: Grit removal (medium)
+### 434: Pump capacity (easy)
 
-A grit channel is 1.5 ft wide with water 1.0 ft deep. Flow is 2.1 cfs. What is the velocity?
+A pump moves 350 gallons per minute. How many gallons does it move in one hour?
 
-- **A.** 3.15 ft/s
-- **B.** 1.05 ft/s
-- **C.** 1.40 ft/s
-- **D.** 0.71 ft/s
+- **A.** 10,500 gal
+- **B.** 350 gal
+- **C.** 5,833 gal
+- **D.** 21,000 gal
 
-**Answer: C. 1.40 ft/s**
+**Answer: D. 21,000 gal**
 
-Velocity = flow ÷ (width × depth). Substitute the stated values: 2.1 ÷ (1.5 × 1.0) = 1.40 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Gallons = gpm x 60. Substitute the stated values: 350 × 60 = 21,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 443: Pump types and operation (easy)
+### 435: Pumping calculations (medium)
+
+A wet well is 20 ft long by 10 ft wide. During a 5-minute test one pump drops the level 3.0 ft while influent continues at 200 gpm. Using 7.48 gal per cubic foot, what is the pump's discharge rate?
+
+- **A.** 5,688 gpm
+- **B.** 898 gpm
+- **C.** 1,098 gpm
+- **D.** 698 gpm
+
+**Answer: C. 1,098 gpm**
+
+Rate = area times drop times 7.48 divided by minutes, plus influent. Substitute the stated values: (20 × 10 × 3 × 7.48) ÷ 5+200 = 1,098 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 436: Pumping calculations (medium)
+
+Full pump discharge passes through a circular main with a 12-inch inside diameter at an average velocity of 4.0 ft/s. Using 3.1416 for pi, 12 inches per foot, 7.48 gal per cubic foot, and 60 seconds per minute, what flow is delivered?
+
+- **A.** 705 gpm
+- **B.** 1,410 gpm
+- **C.** 23 gpm
+- **D.** 5,639 gpm
+
+**Answer: B. 1,410 gpm**
+
+Flow = circular area times velocity times 7.48 times 60. Substitute the stated values: 3.1416 × (12 ÷ 12) × (12 ÷ 12) ÷ 4 × 4.0 × 7.48 × 60 = 1,410 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 437: Pumping calculations (medium)
+
+During a drawdown test, a pump lowers a 10 ft by 10 ft wet well from 8.5 ft to 6.5 ft in 5.0 minutes with no inflow. Using 7.48 gal per cubic foot, what is the pump discharge rate?
+
+- **A.** 75 gpm
+- **B.** 299 gpm
+- **C.** 598 gpm
+- **D.** 150 gpm
+
+**Answer: B. 299 gpm**
+
+Rate = area × drop × 7.48 ÷ minutes. Substitute the stated values: 10 × 10 × (8.5-6.5) × 7.48 ÷ 5 = 299 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 438: Pumping calculations (medium)
+
+A wet well holds 500 gal when inflow rises to 600 gpm. The running pump delivers 400 gpm, both steady. How long until the volume reaches the 1,500-gal alarm point?
+
+- **A.** 5.0 min
+- **B.** 1.7 min
+- **C.** 2.5 min
+- **D.** 10.0 min
+
+**Answer: A. 5.0 min**
+
+Time = (alarm − start) ÷ (inflow − pump). Substitute the stated values: (1500-500) ÷ (600-400) = 5.0 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 439: Pumping calculations (medium)
+
+A pump delivers 500 gpm through a full 8.0-in inside-diameter force main. Using 7.48 gal/cu ft, 60 s/min, 12 in/ft and pi 3.14, what is the average velocity?
+
+- **A.** 4.26 ft/s
+- **B.** 2.55 ft/s
+- **C.** 3.19 ft/s
+- **D.** 1.60 ft/s
+
+**Answer: C. 3.19 ft/s**
+
+Velocity = flow (cfs) ÷ pipe area. Substitute the stated values: 500 ÷ (7.48 × 60 × (3.14 ÷ 4) × (8 ÷ 12) × (8 ÷ 12)) = 3.19 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 440: Primary Treatment calculations (medium)
+
+A circular primary clarifier is 50 ft in diameter and receives 1,500,000 gpd. Using 0.785 times diameter squared for area, what is the surface overflow rate?
+
+- **A.** 1,910 gpd/sq ft
+- **B.** 3,058 gpd/sq ft
+- **C.** 382 gpd/sq ft
+- **D.** 764 gpd/sq ft
+
+**Answer: D. 764 gpd/sq ft**
+
+Overflow = flow divided by surface area. Substitute the stated values: 1500000 ÷ (0.785 × 50 × 50) = 764 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 441: Pump types and operation (easy)
 
 A pump moves 550 gpm. How many gallons does it move in 45 minutes of run time?
 
-- **A.** 24,750 gal
+- **A.** 49,500 gal
 - **B.** 2,475 gal
 - **C.** 12 gal
-- **D.** 49,500 gal
+- **D.** 24,750 gal
 
-**Answer: A. 24,750 gal**
+**Answer: D. 24,750 gal**
 
 Gallons = gpm × minutes. Substitute the stated values: 550 × 45 = 24,750 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 444: Pump types and operation (easy)
+### 442: Pump types and operation (easy)
 
 A pump delivers 475 gpm and runs for 30 minutes. How many gallons does it move?
 
-- **A.** 950 gal
-- **B.** 14,250 gal
-- **C.** 28,500 gal
-- **D.** 16 gal
+- **A.** 16 gal
+- **B.** 28,500 gal
+- **C.** 14,250 gal
+- **D.** 950 gal
 
-**Answer: B. 14,250 gal**
+**Answer: C. 14,250 gal**
 
 Gallons = gpm × minutes. Substitute the stated values: 475 × 30 = 14,250 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 445: Pump types and operation (medium)
+### 443: Pump types and operation (medium)
 
 A wet well holds 1,800 gallons of usable volume. Inflow is 150 gpm. With the pump off, how long until it fills?
 
@@ -5789,72 +5763,46 @@ A wet well holds 1,800 gallons of usable volume. Inflow is 150 gpm. With the pum
 
 Time = volume ÷ inflow. Substitute the stated values: 1800 ÷ 150 = 12.0 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 446: Pump types and operation (hard)
+### 444: Pump types and operation (hard)
 
 Two pumps run in sequence: 320 gpm for 20 minutes, then 280 gpm for 15 minutes. What total volume is pumped?
 
-- **A.** 21,000 gal
+- **A.** 4,200 gal
 - **B.** 10,600 gal
-- **C.** 6,400 gal
-- **D.** 4,200 gal
+- **C.** 21,000 gal
+- **D.** 6,400 gal
 
 **Answer: B. 10,600 gal**
 
 Volume = each rate × its minutes, summed. Substitute the stated values: 320 × 20+280 × 15 = 10,600 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 447: Screenings rate (easy)
+### 445: Grit removal (medium)
 
-A plant removes 3.2 cubic feet of screenings per million gallons and treats 4.5 MGD. How many cubic feet of screenings are produced per day?
+A grit channel is 1.5 ft wide with water 1.0 ft deep. Flow is 2.1 cfs. What is the velocity?
 
-- **A.** 1.4 ft3/day
-- **B.** 7.7 ft3/day
-- **C.** 32.0 ft3/day
-- **D.** 14.4 ft3/day
+- **A.** 1.40 ft/s
+- **B.** 0.71 ft/s
+- **C.** 3.15 ft/s
+- **D.** 1.05 ft/s
 
-**Answer: D. 14.4 ft3/day**
+**Answer: A. 1.40 ft/s**
 
-Screenings = rate per MG x flow in MG. Substitute the stated values: 3.2 × 4.5 = 14.4 ft3/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Velocity = flow ÷ (width × depth). Substitute the stated values: 2.1 ÷ (1.5 × 1.0) = 1.40 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 448: Detention time primary (medium)
-
-A primary clarifier of 0.18 MG receives 1.9 MGD. What is the detention time, in hours?
-
-- **A.** 0.09 hr
-- **B.** 1.14 hr
-- **C.** 2.27 hr
-- **D.** 4.55 hr
-
-**Answer: C. 2.27 hr**
-
-Detention = (volume / flow) x 24. Substitute the stated values: (0.18 ÷ 1.9) × 24 = 2.27 hr. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 449: Surface overflow primary (medium)
-
-A primary clarifier surface is 1,250 square feet and passes 1.5 MGD. What is the surface overflow rate, in gallons per day per square foot?
-
-- **A.** 1,200 gpd/ft2
-- **B.** 1,500 gpd/ft2
-- **C.** 833 gpd/ft2
-- **D.** 600 gpd/ft2
-
-**Answer: A. 1,200 gpd/ft2**
-
-Overflow rate = flow in gallons per day / surface area. Substitute the stated values: 1500000 ÷ 1250 = 1,200 gpd/ft2. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 450: Sedimentation basins and Imhoff tanks (hard)
+### 446: Sedimentation basins and Imhoff tanks (hard)
 
 A circular primary clarifier is 45 ft in diameter and receives 900,000 gal/day. Use 0.785 × diameter squared. What is the surface overflow rate?
 
-- **A.** 283 gpd/sq ft
+- **A.** 450 gpd/sq ft
 - **B.** 566 gpd/sq ft
-- **C.** 1,590 gpd/sq ft
-- **D.** 450 gpd/sq ft
+- **C.** 283 gpd/sq ft
+- **D.** 1,590 gpd/sq ft
 
 **Answer: B. 566 gpd/sq ft**
 
 Overflow rate = flow ÷ surface area. Substitute the stated values: 900000 ÷ (0.785 × 45 × 45) = 566 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 451: Sedimentation basins and Imhoff tanks (medium)
+### 447: Sedimentation basins and Imhoff tanks (medium)
 
 A primary clarifier influent is 230 mg/L TSS and the effluent is 92 mg/L. What is the percent TSS removal?
 
@@ -5867,462 +5815,228 @@ A primary clarifier influent is 230 mg/L TSS and the effluent is 92 mg/L. What i
 
 Removal = (in − out) ÷ in × 100. Substitute the stated values: (230-92) ÷ 230 × 100 = 60 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 452: Sedimentation basins and Imhoff tanks (medium)
+### 448: Sedimentation basins and Imhoff tanks (medium)
 
 A primary clarifier reduces BOD from 260 mg/L to 104 mg/L. What is the percent BOD removal?
 
-- **A.** 156 percent
-- **B.** 78 percent
+- **A.** 40 percent
+- **B.** 156 percent
 - **C.** 60 percent
-- **D.** 40 percent
+- **D.** 78 percent
 
 **Answer: C. 60 percent**
 
 Removal = (in − out) ÷ in × 100. Substitute the stated values: (260-104) ÷ 260 × 100 = 60 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 453: Pump capacity (easy)
-
-A pump moves 350 gallons per minute. How many gallons does it move in one hour?
-
-- **A.** 21,000 gal
-- **B.** 350 gal
-- **C.** 5,833 gal
-- **D.** 10,500 gal
-
-**Answer: A. 21,000 gal**
-
-Gallons = gpm x 60. Substitute the stated values: 350 × 60 = 21,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 454: Pumping calculations (medium)
-
-A pump delivers 1,200 gpm at 1,750 rpm. Its speed is lowered to 1,400 rpm with the same impeller and liquid. Assuming a dynamically similar point, what flow do the affinity laws predict?
-
-- **A.** 1,500 gpm
-- **B.** 768 gpm
-- **C.** 960 gpm
-- **D.** 614 gpm
-
-**Answer: C. 960 gpm**
-
-Flow scales directly with the speed ratio. Substitute the stated values: 1200 × (1400 ÷ 1750) = 960 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 455: Pumping calculations (hard)
-
-A pump delivers 1,500 gpm at 50 ft of head for 8 hours per day. Pump efficiency is 80 percent, motor 90 percent, and power costs $0.12/kWh. Use 3,960 and 0.746 kW/hp. What is the daily electricity cost?
-
-- **A.** 16.96 dollars/day
-- **B.** 18.84 dollars/day
-- **C.** 15.07 dollars/day
-- **D.** 23.55 dollars/day
-
-**Answer: B. 18.84 dollars/day**
-
-Cost = whp ÷ efficiencies × 0.746 × hours × rate. Substitute the stated values: 1500 × 50 ÷ (3960 × 0.80 × 0.90) × 0.746 × 8 × 0.12 = 18.84 dollars/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 456: Pumping calculations (medium)
-
-A wet well holds 500 gal when inflow rises to 600 gpm. The running pump delivers 400 gpm, both steady. How long until the volume reaches the 1,500-gal alarm point?
-
-- **A.** 10.0 min
-- **B.** 2.5 min
-- **C.** 1.7 min
-- **D.** 5.0 min
-
-**Answer: D. 5.0 min**
-
-Time = (alarm − start) ÷ (inflow − pump). Substitute the stated values: (1500-500) ÷ (600-400) = 5.0 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 457: Pumping calculations (medium)
-
-A wet well is 20 ft long by 10 ft wide. During a 5-minute test one pump drops the level 3.0 ft while influent continues at 200 gpm. Using 7.48 gal per cubic foot, what is the pump's discharge rate?
-
-- **A.** 1,098 gpm
-- **B.** 5,688 gpm
-- **C.** 898 gpm
-- **D.** 698 gpm
-
-**Answer: A. 1,098 gpm**
-
-Rate = area times drop times 7.48 divided by minutes, plus influent. Substitute the stated values: (20 × 10 × 3 × 7.48) ÷ 5+200 = 1,098 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 458: Pumping calculations (medium)
-
-At 1,800 gpm the suction surface is 10 ft below the pump and the discharge surface 55 ft above it, both open to air, with 12 ft of head loss and 75 percent efficiency. Using 3,960, what shaft horsepower is required?
-
-- **A.** 33.3 hp
-- **B.** 39.4 hp
-- **C.** 35.0 hp
-- **D.** 46.7 hp
-
-**Answer: D. 46.7 hp**
-
-hp = flow times total head divided by 3,960 and efficiency. Substitute the stated values: 1800 × (10+55+12) ÷ (3960 × 0.75) = 46.7 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 459: Screening (medium)
+### 449: Screening (medium)
 
 A plant collects 2.1 cu ft of screenings per day and a bin holds 15 cu ft of usable space. How many days to fill the bin? Round to one decimal.
 
-- **A.** 3.5 days
-- **B.** 7.1 days
-- **C.** 0.1 days
-- **D.** 31.5 days
+- **A.** 7.1 days
+- **B.** 0.1 days
+- **C.** 31.5 days
+- **D.** 3.5 days
 
-**Answer: B. 7.1 days**
+**Answer: A. 7.1 days**
 
 Days = capacity divided by daily screenings. Substitute the stated values: 15 ÷ 2.1 = 7.1 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 460: Cleaning and pump rates (hard)
+### 450: Travel time and detention (hard)
+
+A pump moves 120 gpm and inflow is 40 gpm. Use net rate = pump minus inflow and time = volume divided by net rate. How long to pump a 2400 gal well down?
+
+- **A.** 20 min
+- **B.** 30 min
+- **C.** 80 min
+- **D.** 60 min
+
+**Answer: B. 30 min**
+
+Time = volume / (pump rate minus inflow). Substitute the stated values: 2400 ÷ (120-40) = 30 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 451: Cleaning and pump rates (medium)
+
+A jetter supplies 60 gpm for a 40 minute run. Use gallons = rate times minutes. How much water is used?
+
+- **A.** 100 gal
+- **B.** 2 gal
+- **C.** 24,000 gal
+- **D.** 2,400 gal
+
+**Answer: D. 2,400 gal**
+
+Gallons = rate x minutes. Substitute the stated values: 60 × 40 = 2,400 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 452: Cleaning and pump rates (medium)
+
+A combination truck's water tank holds 1500 gal. At 60 gpm, how many minutes of jetting before refill? Use minutes = tank divided by rate.
+
+- **A.** 90 min
+- **B.** 15 min
+- **C.** 25 min
+- **D.** 90,000 min
+
+**Answer: C. 25 min**
+
+Minutes = tank volume / flow rate. Substitute the stated values: 1500 ÷ 60 = 25 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 453: Cleaning and pump rates (hard)
+
+A jetter runs 50 gpm. Over a 1200 ft line pulled at 30 ft per minute, how many gallons are used for the pass? Use minutes = length divided by speed, then gallons = rate times minutes.
+
+- **A.** 2,000 gal
+- **B.** 60 gal
+- **C.** 40 gal
+- **D.** 720 gal
+
+**Answer: A. 2,000 gal**
+
+Gallons = (length / speed) x rate. Substitute the stated values: (1200 ÷ 30) × 50 = 2,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 454: Cleaning and pump rates (medium)
+
+A root-foam chemical is dosed at 0.5 gal per linear foot on a 350 ft reach. Use gallons = dose per foot times length. How many gallons are needed?
+
+- **A.** 175,000 gal
+- **B.** 70 gal
+- **C.** 175 gal
+- **D.** 700 gal
+
+**Answer: C. 175 gal**
+
+Gallons = dose per foot x length. Substitute the stated values: 0.5 × 350 = 175 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 455: Cleaning and pump rates (medium)
+
+A degreaser is dosed at 2 gal per 100 ft on a 650 ft reach. Use gallons = dose per 100 ft times length divided by 100. How many gallons are used?
+
+- **A.** 26.0 gal
+- **B.** 13.0 gal
+- **C.** 3.3 gal
+- **D.** 650.0 gal
+
+**Answer: B. 13.0 gal**
+
+Gallons = (length / 100) x dose. Substitute the stated values: (650 ÷ 100) × 2 = 13.0 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 456: Cleaning and pump rates (hard)
 
 A bypass pump must carry a peak of 350 gpm. The crew has pumps rated 150 gpm each. Use pumps = peak divided by rating, rounded up. How many pumps at minimum are needed?
 
-- **A.** 0.43 pumps
-- **B.** 52.50 pumps
-- **C.** 2.33 pumps
-- **D.** 1.00 pumps
+- **A.** 52.50 pumps
+- **B.** 1.00 pumps
+- **C.** 0.43 pumps
+- **D.** 2.33 pumps
 
-**Answer: C. 2.33 pumps**
+**Answer: D. 2.33 pumps**
 
 Pumps = peak flow / rating. Substitute the stated values: 350 ÷ 150 = 2.33 pumps. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 461: Package Plants and Disinfection (easy)
+### 457: Cleaning and pump rates (medium)
 
-A pond holds 3,000,000 gal and the flow is 250,000 gpd. What is the detention time? Round to one decimal place.
+A pump runs 18 hours in a day at 95 gpm. Use gallons = rate x minutes x hours, with 60 min per hour. How many gallons are pumped?
 
-- **A.** 8.3 days
-- **B.** 24.0 days
-- **C.** 120.0 days
-- **D.** 12.0 days
+- **A.** 102,600 gal
+- **B.** 205,200,000 gal
+- **C.** 5,700 gal
+- **D.** 1,710 gal
 
-**Answer: D. 12.0 days**
+**Answer: A. 102,600 gal**
 
-Divide the pond volume by the daily flow.. Substitute the stated values: 3000000 ÷ 250000 = 12.0 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Gallons = rate x 60 x hours. Substitute the stated values: 95 × 60 × 18 = 102,600 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 462: Package Plants and Disinfection (medium)
+### 458: Volume and pump-down (medium)
 
-An aeration basin receives 2.40 MGD of primary effluent with a BOD5 of 180 mg/L. The basin holds 0.90 million gal and contains 3,200 mg/L MLSS and 2,400 mg/L MLVSS. What is the F/M ratio based on MLVSS?
+A 14-in sewer (1.167 ft diameter) runs 280 ft. Use volume = 0.785 x D squared x length x 7.48. How many gallons full?
 
-- **A.** 0.083 lb BOD5/lb MLVSS/day
-- **B.** 0.150 lb BOD5/lb MLVSS/day
-- **C.** 0.200 lb BOD5/lb MLVSS/day
-- **D.** 0.480 lb BOD5/lb MLVSS/day
+- **A.** 747 gal
+- **B.** 4,477 gal
+- **C.** 1,120 gal
+- **D.** 2,239 gal
 
-**Answer: C. 0.200 lb BOD5/lb MLVSS/day**
+**Answer: D. 2,239 gal**
 
-Divide the applied BOD5 load in pounds per day by the MLVSS inventory in pounds.. Substitute the stated values: (2.40 × 180 × 8.34) ÷ (0.90 × 2400 × 8.34) = 0.200 lb BOD5/lb MLVSS/day. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+Volume = 0.785 x D x D x length x 7.48. Substitute the stated values: 0.785 × 1.167 × 1.167 × 280 × 7.48 = 2,239 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 463: Package Plants and Disinfection (medium)
+### 459: Volume and pump-down (easy)
 
-An operator wastes 0.042 MGD from the return sludge line. The waste stream contains 7,800 mg/L suspended solids, while the aeration basin contains 3,000 mg/L MLSS. How many pounds of dry suspended solids are wasted per day?
+A tanker holds 2500 gal and offloads at 125 gpm. Use time = volume divided by rate. How many minutes to empty?
 
-- **A.** 273 lb/day
-- **B.** 2,732 lb/day
-- **C.** 1,051 lb/day
-- **D.** 328 lb/day
+- **A.** 40 min
+- **B.** 20 min
+- **C.** 10 min
+- **D.** 312,500 min
 
-**Answer: B. 2,732 lb/day**
+**Answer: B. 20 min**
 
-Multiply the waste sludge flow in MGD by the waste stream suspended solids concentration and the pounds conversion factor.. Substitute the stated values: 0.042 × 7800 × 8.34 = 2,732 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Time = volume / rate. Substitute the stated values: 2500 ÷ 125 = 20 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 464: Package Plants and Disinfection (medium)
+### 460: Slope, flow, capacity and complex spill (medium)
 
-A pond is 400 ft long, 200 ft wide, and 5 ft deep, with a flow of 200,000 gpd. Using 7.48, what is the detention time? Round to two decimal places.
+A pump moves 400 gpm while 100 gpm flows into the wet well. What is the net rate at which the well is drawn down?
 
-- **A.** 14.96 days
-- **B.** 7.48 days
-- **C.** 29.92 days
-- **D.** 1.50 days
+- **A.** 4 gpm
+- **B.** 150 gpm
+- **C.** 300 gpm
+- **D.** 500 gpm
 
-**Answer: A. 14.96 days**
+**Answer: C. 300 gpm**
 
-Multiply length, width, depth, and 7.48 for volume, then divide by the daily flow.. Substitute the stated values: 400 × 200 × 5 × 7.48 ÷ 200000 = 14.96 days. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Net drawdown rate = pumping rate minus the inflow rate. Substitute the stated values: 400-100 = 300 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 465: Package Plants and Disinfection (medium)
-
-A facultative pond has 20 acres of surface and receives 0.5 MGD at 150 mg/L BOD5. Using 8.34, what is the surface organic loading? Round to one decimal place.
-
-- **A.** 31.3 lb BOD5/acre/day
-- **B.** 625.5 lb BOD5/acre/day
-- **C.** 6.3 lb BOD5/acre/day
-- **D.** 125.1 lb BOD5/acre/day
-
-**Answer: A. 31.3 lb BOD5/acre/day**
-
-Multiply flow by BOD5 and 8.34, then divide by acres.. Substitute the stated values: 0.5 × 150 × 8.34 ÷ 20 = 31.3 lb BOD5/acre/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 466: Package Plants and Disinfection (medium)
-
-Pond influent BOD5 is 180 mg/L and effluent is 36 mg/L. What is the BOD5 removal? Round to the nearest whole percent.
-
-- **A.** 20 %
-- **B.** 36 %
-- **C.** 144 %
-- **D.** 80 %
-
-**Answer: D. 80 %**
-
-Subtract effluent from influent, divide by influent, and multiply by 100.. Substitute the stated values: (180-36) ÷ 180 × 100 = 80 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 467: Package Plants and Disinfection (easy)
-
-A pond cell is 300 ft by 150 ft. What is its surface area in square feet?
-
-- **A.** 90,000 sq ft
-- **B.** 45,000 sq ft
-- **C.** 450 sq ft
-- **D.** 4,500 sq ft
-
-**Answer: B. 45,000 sq ft**
-
-Multiply length by width.. Substitute the stated values: 300 × 150 = 45,000 sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 468: Package Plants and Disinfection (easy)
-
-A pond surface is 45,000 sq ft. Using 43,560 sq ft/acre, what is its area in acres? Round to two decimal places.
-
-- **A.** 1.97 acres
-- **B.** 0.52 acres
-- **C.** 1.03 acres
-- **D.** 2.00 acres
-
-**Answer: C. 1.03 acres**
-
-Divide the surface area in square feet by square feet per acre.. Substitute the stated values: 45000 ÷ 43560 = 1.03 acres. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 469: Package Plants and Disinfection (medium)
-
-Two pond cells discharge to one channel: 0.3 MGD at 20 mg/L and 0.2 MGD at 40 mg/L. What is the blended BOD5? Round to one decimal place.
-
-- **A.** 14.0 mg/L
-- **B.** 28.0 mg/L
-- **C.** 24.0 mg/L
-- **D.** 30.0 mg/L
-
-**Answer: B. 28.0 mg/L**
-
-Multiply each flow by its concentration, sum, and divide by total flow.. Substitute the stated values: (0.3 × 20+0.2 × 40) ÷ (0.3+0.2) = 28.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 470: Package Plants and Disinfection (medium)
-
-A pond receives 0.4 MGD at 160 mg/L BOD5. Using 8.34, what BOD5 load enters per day? Round to the nearest pound per day.
-
-- **A.** 1,335 lb/day
-- **B.** 320 lb/day
-- **C.** 64 lb/day
-- **D.** 534 lb/day
-
-**Answer: D. 534 lb/day**
-
-Multiply flow by concentration and 8.34.. Substitute the stated values: 0.4 × 160 × 8.34 = 534 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 471: Package Plants and Disinfection (medium)
-
-A pond is 500 ft by 250 ft with a 6 ft depth. Using 7.48, what is its volume? Round to the nearest gallon.
-
-- **A.** 750,000 gal
-- **B.** 125,000 gal
-- **C.** 5,610,000 gal
-- **D.** 561,000 gal
-
-**Answer: C. 5,610,000 gal**
-
-Multiply length, width, depth, and 7.48.. Substitute the stated values: 500 × 250 × 6 × 7.48 = 5,610,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 472: Package Plants and Disinfection (easy)
-
-A pond's organic load is 500 lb BOD5/day over 10 acres. What is the areal loading? Round to the nearest whole number.
-
-- **A.** 50 lb BOD5/acre/day
-- **B.** 100 lb BOD5/acre/day
-- **C.** 5 lb BOD5/acre/day
-- **D.** 250 lb BOD5/acre/day
-
-**Answer: A. 50 lb BOD5/acre/day**
-
-Divide the daily BOD5 load by the surface acres.. Substitute the stated values: 500 ÷ 10 = 50 lb BOD5/acre/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 473: Package Plants and Disinfection (medium)
-
-A pond system reduces TSS from 200 to 50 mg/L. What is the TSS removal? Round to the nearest whole percent.
-
-- **A.** 50 %
-- **B.** 150 %
-- **C.** 75 %
-- **D.** 25 %
-
-**Answer: C. 75 %**
-
-Subtract effluent from influent, divide by influent, and multiply by 100.. Substitute the stated values: (200-50) ÷ 200 × 100 = 75 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 474: Package Plants and Disinfection (easy)
-
-A pond receives 0.6 MGD. Over a 30-day month, how many million gallons arrive? Round to the nearest MG.
-
-- **A.** 6 MG
-- **B.** 180 MG
-- **C.** 36 MG
-- **D.** 18 MG
-
-**Answer: D. 18 MG**
-
-Multiply the daily flow by the number of days.. Substitute the stated values: 0.6 × 30 = 18 MG. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 475: Package Plants and Disinfection (medium)
-
-A 1-L mixed liquor sample settles to a sludge volume of 315 mL after 30 minutes. The sample contains 2,800 mg/L MLSS and 2,500 mg/L MLVSS. What is the sludge volume index?
-
-- **A.** 0.1 mL/g
-- **B.** 112.5 mL/g
-- **C.** 8.9 mL/g
-- **D.** 126.0 mL/g
-
-**Answer: B. 112.5 mL/g**
-
-Multiply the 30-minute settled volume in milliliters per liter by one thousand and divide by MLSS in milligrams per liter.. Substitute the stated values: 315 × 1000 ÷ 2800 = 112.5 mL/g. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 476: Package Plants and Disinfection (medium)
-
-An aeration basin holds 0.84 million gal. It receives 2.80 MGD of primary effluent plus 1.40 MGD of return activated sludge. What is the theoretical detention time for one pass through the basin, counting both flows?
-
-- **A.** 4.8 hours
-- **B.** 0.2 hours
-- **C.** 14.4 hours
-- **D.** 7.2 hours
-
-**Answer: A. 4.8 hours**
-
-Divide the basin volume by the combined primary effluent and return sludge flows, then convert days to hours.. Substitute the stated values: 0.84 ÷ (2.80+1.40) × 24 = 4.8 hours. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 477: Package Plants and Disinfection (medium)
-
-A system holds 24,000 lb of MLSS and adds 3,000 lb/day of new suspended solids. What is the sludge age?
-
-- **A.** 12.0 days
-- **B.** 10.0 days
-- **C.** 6.0 days
-- **D.** 8.0 days
-
-**Answer: D. 8.0 days**
-
-Sludge age (days) = solids inventory (lb) ÷ solids added (lb/day). Substitute the stated values: 24000  ÷  3000 = 8.0 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 478: Package Plants and Disinfection (medium)
-
-A system holds 25,000 lb of MLSS and loses 2,500 lb/day as waste sludge plus 300 lb/day in the effluent. What is the mean cell residence time?
-
-- **A.** 12.5 days
-- **B.** 6.0 days
-- **C.** 8.9 days
-- **D.** 10.0 days
-
-**Answer: C. 8.9 days**
-
-MCRT (days) = solids inventory (lb) ÷ total solids leaving (lb/day). Substitute the stated values: 25000  ÷  (2500 + 300) = 8.9 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 479: Package Plants and Disinfection (medium)
-
-An MLSS of 25,000 lb is 78 percent volatile. What mass of MLVSS is present?
-
-- **A.** 19,500 pounds
-- **B.** 23,000 pounds
-- **C.** 21,000 pounds
-- **D.** 17,000 pounds
-
-**Answer: A. 19,500 pounds**
-
-MLVSS (lb) = MLSS (lb) × volatile fraction. Substitute the stated values: 25000  ×  0.78 = 19,500 pounds. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 480: Package Plants and Disinfection (medium)
+### 461: Package Plants and Disinfection (medium)
 
 A rectangular stabilization pond is 480 ft long and 220 ft wide, with an average operating depth of 5.0 ft and a flow of 330,000 gal/day. Using 7.48 gal per cu ft, what is the nominal detention time in days, rounded to two decimal places?
 
-- **A.** 1.60 days
-- **B.** 11.97 days
+- **A.** 2.39 days
+- **B.** 1.60 days
 - **C.** 23.94 days
-- **D.** 2.39 days
+- **D.** 11.97 days
 
-**Answer: B. 11.97 days**
+**Answer: D. 11.97 days**
 
 Multiply length by width, average depth, and gallons per cubic foot, then divide by daily flow. Substitute the stated values: 480 × 220 × 5.0 × 7.48 ÷ 330000 = 11.97 days. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 481: Package Plants and Disinfection (medium)
-
-A facultative pond with 18 acres of water surface receives 0.72 MGD at an influent BOD5 of 180 mg/L. Using 8.34 as the pounds-per-day conversion factor, what is the surface organic loading, rounded to one decimal place?
-
-- **A.** 7.2 lb BOD5/acre/day
-- **B.** 1,080.9 lb BOD5/acre/day
-- **C.** 83.4 lb BOD5/acre/day
-- **D.** 60.0 lb BOD5/acre/day
-
-**Answer: D. 60.0 lb BOD5/acre/day**
-
-Multiply flow in MGD by influent BOD5 concentration and the pounds-per-day conversion factor, then divide by surface acres. Substitute the stated values: 0.72 × 180 × 8.34 ÷ 18 = 60.0 lb BOD5/acre/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 482: Package Plants and Disinfection (medium)
+### 462: Package Plants and Disinfection (medium)
 
 During a performance check, a pond system has an influent BOD5 of 210 mg/L and an effluent BOD5 of 42 mg/L. What is the BOD5 removal efficiency based on these concentrations, rounded to the nearest whole percent?
 
-- **A.** 80 %
+- **A.** 25 %
 - **B.** 20 %
-- **C.** 25 %
+- **C.** 80 %
 - **D.** 400 %
 
-**Answer: A. 80 %**
+**Answer: C. 80 %**
 
 Subtract effluent BOD5 from influent BOD5, divide the difference by influent BOD5, and multiply by one hundred. Substitute the stated values: (210-42) ÷ 210 × 100 = 80 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 483: Package Plants and Disinfection (hard)
+### 463: Package Plants and Disinfection (hard)
 
 Two parallel pond cells discharge to a common channel. The east cell discharges 0.36 MGD at 24 mg/L BOD5, and the west cell discharges 0.24 MGD at 39 mg/L BOD5. What is the expected BOD5 concentration after the discharges mix, rounded to one decimal place?
 
 - **A.** 33.0 mg/L
 - **B.** 30.0 mg/L
-- **C.** 31.5 mg/L
-- **D.** 14.4 mg/L
+- **C.** 14.4 mg/L
+- **D.** 31.5 mg/L
 
 **Answer: B. 30.0 mg/L**
 
 Add the products of each discharge flow and its BOD5 concentration, then divide by the combined flow. Substitute the stated values: (0.36 × 24+0.24 × 39) ÷ (0.36+0.24) = 30.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 484: Package Plants and Disinfection (medium)
-
-A circular trickling filter is 80 ft in diameter. It receives 1.20 MGD of primary effluent and 0.80 MGD of recirculated flow. Using 0.785 for the circle area factor and 1,000,000 gal per million gal, what is the hydraulic loading on the filter surface, including recirculation?
-
-- **A.** 239 gpd/sq ft
-- **B.** 100 gpd/sq ft
-- **C.** 398 gpd/sq ft
-- **D.** 159 gpd/sq ft
-
-**Answer: C. 398 gpd/sq ft**
-
-Add the forward and recirculated flows, convert to gallons per day, and divide by the filter surface area.. Substitute the stated values: (1.20+0.80) × 1000000 ÷ (0.785 × 80 × 80) = 398 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 485: Package Plants and Disinfection (hard)
-
-A trickling filter is 70 ft in diameter and has 6 ft of media depth. It receives 0.90 MGD of primary effluent at 150 mg/L BOD5 and 0.60 MGD of recycle at 30 mg/L BOD5. Using 8.34 as the mass-loading factor and 0.785 as the circle area factor, what total organic loading is applied per 1,000 cu ft of media?
-
-- **A.** 9.2 lb BOD5/day per 1,000 cu ft
-- **B.** 48.8 lb BOD5/day per 1,000 cu ft
-- **C.** 55.3 lb BOD5/day per 1,000 cu ft
-- **D.** 81.3 lb BOD5/day per 1,000 cu ft
-
-**Answer: C. 55.3 lb BOD5/day per 1,000 cu ft**
-
-Add the daily BOD5 loads from both streams and divide by the media volume expressed in thousands of cubic feet.. Substitute the stated values: (0.90 × 150+0.60 × 30) × 8.34 × 1000 ÷ (0.785 × 70 × 70 × 6) = 55.3 lb BOD5/day per 1,000 cu ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 486: Package Plants and Disinfection (hard)
+### 464: Package Plants and Disinfection (hard)
 
 A trickling filter recirculation pump delivers 420 gpm against a total dynamic head equivalent to 18 psi. Pump efficiency is 70 percent. Using 2.31 ft of head per psi and 3,960 as the water horsepower divisor, what brake horsepower does the pump require?
 
-- **A.** 9.0 hp
+- **A.** 6.3 hp
 - **B.** 4.4 hp
-- **C.** 2.7 hp
-- **D.** 6.3 hp
+- **C.** 9.0 hp
+- **D.** 2.7 hp
 
-**Answer: D. 6.3 hp**
+**Answer: A. 6.3 hp**
 
 Convert pressure to feet of head, multiply flow by head, and divide by the water horsepower divisor and the pump efficiency as a decimal.. Substitute the stated values: 420 × 18 × 2.31 ÷ (3960 × (70 ÷ 100)) = 6.3 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 487: Package Plants and Disinfection (medium)
+### 465: Package Plants and Disinfection (medium)
 
 During a performance test with no recirculation or side flows, a trickling filter receives wastewater at 120 mg/L soluble BOD5. Its underdrain effluent contains 42 mg/L soluble BOD5. Inlet and outlet flows are equal and steady. What percent of the incoming soluble BOD5 is removed across the filter?
 
@@ -6335,111 +6049,423 @@ During a performance test with no recirculation or side flows, a trickling filte
 
 Subtract the outlet concentration from the inlet concentration, divide by the inlet concentration, and multiply by one hundred.. Substitute the stated values: (120-42) ÷ 120 × 100 = 65 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 488: Package Plants and Disinfection (medium)
+### 466: Package Plants and Disinfection (medium)
+
+A 1-L mixed liquor sample settles to a sludge volume of 315 mL after 30 minutes. The sample contains 2,800 mg/L MLSS and 2,500 mg/L MLVSS. What is the sludge volume index?
+
+- **A.** 126.0 mL/g
+- **B.** 8.9 mL/g
+- **C.** 0.1 mL/g
+- **D.** 112.5 mL/g
+
+**Answer: D. 112.5 mL/g**
+
+Multiply the 30-minute settled volume in milliliters per liter by one thousand and divide by MLSS in milligrams per liter.. Substitute the stated values: 315 × 1000 ÷ 2800 = 112.5 mL/g. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 467: Package Plants and Disinfection (medium)
+
+An operator wastes 0.042 MGD from the return sludge line. The waste stream contains 7,800 mg/L suspended solids, while the aeration basin contains 3,000 mg/L MLSS. How many pounds of dry suspended solids are wasted per day?
+
+- **A.** 1,051 lb/day
+- **B.** 2,732 lb/day
+- **C.** 328 lb/day
+- **D.** 273 lb/day
+
+**Answer: B. 2,732 lb/day**
+
+Multiply the waste sludge flow in MGD by the waste stream suspended solids concentration and the pounds conversion factor.. Substitute the stated values: 0.042 × 7800 × 8.34 = 2,732 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 468: Package Plants and Disinfection (medium)
 
 Matched composite samples show that BOD5 falls from 215 mg/L in the primary effluent feeding the activated sludge stage to 18 mg/L in the secondary effluent. What is the concentration-based BOD5 removal across this stage?
 
-- **A.** 84.5 %
-- **B.** 91.6 %
-- **C.** 109.1 %
-- **D.** 8.4 %
+- **A.** 109.1 %
+- **B.** 8.4 %
+- **C.** 91.6 %
+- **D.** 84.5 %
 
-**Answer: B. 91.6 %**
+**Answer: C. 91.6 %**
 
 Subtract the outlet concentration from the inlet concentration, divide by the inlet concentration, and multiply by one hundred.. Substitute the stated values: (215-18) ÷ 215 × 100 = 91.6 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 489: Package Plants and Disinfection (medium)
-
-A nitrifying activated sludge stage treats 2.20 MGD. Ammonia nitrogen drops from 26 mg/L to 4 mg/L across the stage. Assume the decrease is due to nitrification, which consumes 7.14 lb of alkalinity as CaCO3 per lb of ammonia nitrogen oxidized. How much alkalinity does nitrification consume per day?
-
-- **A.** 2,882 lb/day as CaCO3
-- **B.** 404 lb/day as CaCO3
-- **C.** 524 lb/day as CaCO3
-- **D.** 3,406 lb/day as CaCO3
-
-**Answer: A. 2,882 lb/day as CaCO3**
-
-Convert the ammonia nitrogen decrease to pounds oxidized per day and multiply by the alkalinity consumed per pound.. Substitute the stated values: 2.20 × (26-4) × 8.34 × 7.14 = 2,882 lb/day as CaCO3. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 490: Package Plants and Disinfection (medium)
+### 469: Package Plants and Disinfection (medium)
 
 A return activated sludge pump delivers 700 gpm against 24 ft of total dynamic head. The pump is 72 percent efficient. Using the standard water horsepower relationship and assuming the sludge has the same density as water, what shaft horsepower is required?
 
-- **A.** 3.1 hp
-- **B.** 4.2 hp
-- **C.** 13.6 hp
-- **D.** 5.9 hp
+- **A.** 13.6 hp
+- **B.** 5.9 hp
+- **C.** 3.1 hp
+- **D.** 4.2 hp
 
-**Answer: D. 5.9 hp**
+**Answer: B. 5.9 hp**
 
 Calculate water horsepower from flow and head, then divide by pump efficiency expressed as a decimal.. Substitute the stated values: 700 × 24 ÷ (3960 × 0.72) = 5.9 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 491: Package Plants and Disinfection (medium)
+### 470: Package Plants and Disinfection (medium)
 
 An empty lab dish weighs 52.680 g. The dish with dried mixed liquor solids weighs 52.845 g, and after ignition it weighs 52.737 g. What percentage of the mixed liquor suspended solids is volatile?
 
-- **A.** 0.2 %
-- **B.** 65.5 %
+- **A.** 152.8 %
+- **B.** 0.2 %
 - **C.** 34.5 %
-- **D.** 152.8 %
+- **D.** 65.5 %
 
-**Answer: B. 65.5 %**
+**Answer: D. 65.5 %**
 
 Divide the mass lost during ignition by the net dry solids mass, then multiply by one hundred.. Substitute the stated values: (52.845-52.737) ÷ (52.845-52.680) × 100 = 65.5 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 492: Package Plants and Disinfection (medium)
+### 471: Package Plants and Disinfection (medium)
 
-Two aeration basins, each with a working volume of 22,500 cu ft, share a total primary effluent flow of 1.80 MGD at 190 mg/L BOD5. What is the applied volumetric BOD5 loading per 1,000 cu ft of aeration volume?
+A mixed liquor sample settles to 360 mL/L after 30 minutes. The MLSS concentration of the sample is 3,000 mg/L. What is the sludge volume index?
 
-- **A.** 126.8 lb BOD5/day per 1,000 cu ft
-- **B.** 7.6 lb BOD5/day per 1,000 cu ft
-- **C.** 63.4 lb BOD5/day per 1,000 cu ft
-- **D.** 0.1 lb BOD5/day per 1,000 cu ft
+- **A.** 12 mL/g
+- **B.** 360 mL/g
+- **C.** 120 mL/g
+- **D.** 1,200 mL/g
 
-**Answer: C. 63.4 lb BOD5/day per 1,000 cu ft**
+**Answer: C. 120 mL/g**
 
-Convert flow and BOD5 concentration to pounds per day and divide by the combined volume expressed in thousands of cubic feet.. Substitute the stated values: 1.80 × 190 × 8.34 ÷ ((2 × 22500) ÷ 1000) = 63.4 lb BOD5/day per 1,000 cu ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Multiply the 30-minute settled volume by one thousand and divide by the MLSS concentration.. Substitute the stated values: 360 × 1000 ÷ 3000 = 120 mL/g. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 493: Package Plants and Disinfection (hard)
+### 472: Package Plants and Disinfection (medium)
 
-A plant sends 2.8 MGD of forward flow to aeration. The target MLSS is 3,000 mg/L, and the return activated sludge contains 9,000 mg/L suspended solids. Using a steady-state secondary clarifier solids balance and neglecting waste and effluent solids losses, what RAS flow is needed?
+An aeration basin holds 1.2 million gal. Over a shift, MLSS increases from 2,900 to 3,400 mg/L while the basin volume stays constant. How many pounds did the MLSS inventory increase?
 
-- **A.** 8.40 MGD
-- **B.** 1.40 MGD
-- **C.** 0.93 MGD
-- **D.** 4.20 MGD
+- **A.** 5,004 lb
+- **B.** 29,023 lb
+- **C.** 34,027 lb
+- **D.** 4,170 lb
 
-**Answer: B. 1.40 MGD**
+**Answer: A. 5,004 lb**
 
-Multiply forward flow by target MLSS and divide by the difference between RAS solids concentration and target MLSS.. Substitute the stated values: 2.8 × 3000 ÷ (9000-3000) = 1.40 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Multiply the increase in MLSS concentration by the basin volume in million gallons and the pounds conversion factor.. Substitute the stated values: (3400-2900) × 1.2 × 8.34 = 5,004 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 494: Package Plants and Disinfection (hard)
+### 473: Package Plants and Disinfection (medium)
 
-Two 60-ft-diameter secondary clarifiers share the flow and solids equally. Forward flow is 3.2 MGD, total RAS flow is 1.1 MGD, and clarifier feed MLSS is 3,100 mg/L. What is the solids loading rate on each clarifier?
+A pond surface measures 217,800 square feet. What is its area in acres?
 
-- **A.** 14.6 lb/(sq ft-day)
-- **B.** 4.9 lb/(sq ft-day)
-- **C.** 19.7 lb/(sq ft-day)
-- **D.** 39.3 lb/(sq ft-day)
+- **A.** 10.0 acres
+- **B.** 7.5 acres
+- **C.** 5.0 acres
+- **D.** 2.5 acres
 
-**Answer: C. 19.7 lb/(sq ft-day)**
+**Answer: C. 5.0 acres**
 
-Convert the combined forward and return flows to a daily solids load using feed MLSS, then divide by the combined clarifier surface area.. Substitute the stated values: (3.2+1.1) × 3100 × 8.34 ÷ (2 × 0.785 × 60 × 60) = 19.7 lb/(sq ft-day). Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Area (acres) = area (sq ft) ÷ 43,560. Substitute the stated values: 217800  ÷  43560 = 5.0 acres. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 495: Pond biology and operation (easy)
+### 474: Package Plants and Disinfection (hard)
+
+A pond covers 217,800 square feet with an average depth of 5 feet. What is its volume in gallons?
+
+- **A.** 6,000,000 gallons
+- **B.** 10,000,000 gallons
+- **C.** 9,000,000 gallons
+- **D.** 8,145,720 gallons
+
+**Answer: D. 8,145,720 gallons**
+
+Volume (gal) = area (sq ft) × depth (ft) × 7.48. Substitute the stated values: 217800  ×  5  ×  7.48 = 8,145,720 gallons. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 475: Package Plants and Disinfection (medium)
+
+A trickling filter with 15,000 cubic feet of media receives 900 lb/day of BOD. What is the organic loading rate?
+
+- **A.** 90 lb BOD/1000 cu ft
+- **B.** 60 lb BOD/1000 cu ft
+- **C.** 75 lb BOD/1000 cu ft
+- **D.** 45 lb BOD/1000 cu ft
+
+**Answer: B. 60 lb BOD/1000 cu ft**
+
+Organic loading (lb BOD/1000 cu ft) = BOD load (lb/day) ÷ (media volume in thousands of cu ft). Substitute the stated values: 900  ÷  (15000  ÷  1000) = 60 lb BOD/1000 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 476: Package Plants and Disinfection (medium)
+
+A rotating biological contactor has 250,000 square feet of media and treats 500,000 gallons per day. What is the hydraulic loading rate?
+
+- **A.** 2.0 gpd/sq ft
+- **B.** 4.0 gpd/sq ft
+- **C.** 3.0 gpd/sq ft
+- **D.** 1.0 gpd/sq ft
+
+**Answer: A. 2.0 gpd/sq ft**
+
+Hydraulic loading (gpd/sq ft) = flow (gpd) ÷ media area (sq ft). Substitute the stated values: 500000  ÷  250000 = 2.0 gpd/sq ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 477: Package Plants and Disinfection (medium)
+
+A system holds 25,000 lb of MLSS and loses 2,500 lb/day as waste sludge plus 300 lb/day in the effluent. What is the mean cell residence time?
+
+- **A.** 12.5 days
+- **B.** 10.0 days
+- **C.** 6.0 days
+- **D.** 8.9 days
+
+**Answer: D. 8.9 days**
+
+MCRT (days) = solids inventory (lb) ÷ total solids leaving (lb/day). Substitute the stated values: 25000  ÷  (2500 + 300) = 8.9 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 478: Package Plants and Disinfection (hard)
+
+A 30-minute settling test gives 250 mL/L. Using the settling ratio, what return sludge ratio does this suggest?
+
+- **A.** 0.50 to 1
+- **B.** 0.25 to 1
+- **C.** 0.33 to 1
+- **D.** 0.40 to 1
+
+**Answer: C. 0.33 to 1**
+
+Return ratio = settled volume ÷ (1000 − settled volume). Substitute the stated values: 250  ÷  (1000 - 250) = 0.33 to 1. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 479: Package Plants and Disinfection (medium)
+
+A system holds 24,000 lb of MLSS and adds 3,000 lb/day of new suspended solids. What is the sludge age?
+
+- **A.** 8.0 days
+- **B.** 12.0 days
+- **C.** 10.0 days
+- **D.** 6.0 days
+
+**Answer: A. 8.0 days**
+
+Sludge age (days) = solids inventory (lb) ÷ solids added (lb/day). Substitute the stated values: 24000  ÷  3000 = 8.0 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 480: Package Plants and Disinfection (hard)
+
+An aeration basin of 160,000 cubic feet receives 3,000 lb/day of BOD. What is the volumetric BOD loading?
+
+- **A.** 22.5 lb BOD/1000 cu ft
+- **B.** 18.8 lb BOD/1000 cu ft
+- **C.** 25.0 lb BOD/1000 cu ft
+- **D.** 15.0 lb BOD/1000 cu ft
+
+**Answer: B. 18.8 lb BOD/1000 cu ft**
+
+Volumetric loading (lb BOD/1000 cu ft) = BOD load (lb/day) ÷ (volume in thousands of cu ft). Substitute the stated values: 3000  ÷  (160000  ÷  1000) = 18.8 lb BOD/1000 cu ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 481: Package Plants and Disinfection (easy)
+
+A return activated sludge pump moves 1.0 million gallons per day. What is that rate in gallons per minute?
+
+- **A.** 500 gpm
+- **B.** 800 gpm
+- **C.** 1,000 gpm
+- **D.** 694 gpm
+
+**Answer: D. 694 gpm**
+
+Flow (gpm) = flow (MGD) × 1,000,000 ÷ 1440. Substitute the stated values: 1.0  ×  1000000  ÷  1440 = 694 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 482: Package Plants and Disinfection (medium)
+
+An MLSS of 25,000 lb is 78 percent volatile. What mass of MLVSS is present?
+
+- **A.** 19,500 pounds
+- **B.** 17,000 pounds
+- **C.** 21,000 pounds
+- **D.** 23,000 pounds
+
+**Answer: A. 19,500 pounds**
+
+MLVSS (lb) = MLSS (lb) × volatile fraction. Substitute the stated values: 25000  ×  0.78 = 19,500 pounds. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 483: Package Plants and Disinfection (medium)
+
+A pond is 400 ft long, 200 ft wide, and 5 ft deep, with a flow of 200,000 gpd. Using 7.48, what is the detention time? Round to two decimal places.
+
+- **A.** 1.50 days
+- **B.** 14.96 days
+- **C.** 7.48 days
+- **D.** 29.92 days
+
+**Answer: B. 14.96 days**
+
+Multiply length, width, depth, and 7.48 for volume, then divide by the daily flow.. Substitute the stated values: 400 × 200 × 5 × 7.48 ÷ 200000 = 14.96 days. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 484: Package Plants and Disinfection (medium)
+
+A facultative pond has 20 acres of surface and receives 0.5 MGD at 150 mg/L BOD5. Using 8.34, what is the surface organic loading? Round to one decimal place.
+
+- **A.** 6.3 lb BOD5/acre/day
+- **B.** 125.1 lb BOD5/acre/day
+- **C.** 31.3 lb BOD5/acre/day
+- **D.** 625.5 lb BOD5/acre/day
+
+**Answer: C. 31.3 lb BOD5/acre/day**
+
+Multiply flow by BOD5 and 8.34, then divide by acres.. Substitute the stated values: 0.5 × 150 × 8.34 ÷ 20 = 31.3 lb BOD5/acre/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 485: Package Plants and Disinfection (medium)
+
+Pond influent BOD5 is 180 mg/L and effluent is 36 mg/L. What is the BOD5 removal? Round to the nearest whole percent.
+
+- **A.** 144 %
+- **B.** 20 %
+- **C.** 80 %
+- **D.** 36 %
+
+**Answer: C. 80 %**
+
+Subtract effluent from influent, divide by influent, and multiply by 100.. Substitute the stated values: (180-36) ÷ 180 × 100 = 80 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 486: Package Plants and Disinfection (easy)
+
+A pond cell is 300 ft by 150 ft. What is its surface area in square feet?
+
+- **A.** 90,000 sq ft
+- **B.** 450 sq ft
+- **C.** 4,500 sq ft
+- **D.** 45,000 sq ft
+
+**Answer: D. 45,000 sq ft**
+
+Multiply length by width.. Substitute the stated values: 300 × 150 = 45,000 sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 487: Package Plants and Disinfection (easy)
+
+A pond surface is 45,000 sq ft. Using 43,560 sq ft/acre, what is its area in acres? Round to two decimal places.
+
+- **A.** 1.03 acres
+- **B.** 1.97 acres
+- **C.** 0.52 acres
+- **D.** 2.00 acres
+
+**Answer: A. 1.03 acres**
+
+Divide the surface area in square feet by square feet per acre.. Substitute the stated values: 45000 ÷ 43560 = 1.03 acres. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 488: Package Plants and Disinfection (medium)
+
+Two pond cells discharge to one channel: 0.3 MGD at 20 mg/L and 0.2 MGD at 40 mg/L. What is the blended BOD5? Round to one decimal place.
+
+- **A.** 14.0 mg/L
+- **B.** 28.0 mg/L
+- **C.** 24.0 mg/L
+- **D.** 30.0 mg/L
+
+**Answer: B. 28.0 mg/L**
+
+Multiply each flow by its concentration, sum, and divide by total flow.. Substitute the stated values: (0.3 × 20+0.2 × 40) ÷ (0.3+0.2) = 28.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 489: Package Plants and Disinfection (easy)
+
+A pond holds 3,000,000 gal and the flow is 250,000 gpd. What is the detention time? Round to one decimal place.
+
+- **A.** 12.0 days
+- **B.** 8.3 days
+- **C.** 120.0 days
+- **D.** 24.0 days
+
+**Answer: A. 12.0 days**
+
+Divide the pond volume by the daily flow.. Substitute the stated values: 3000000 ÷ 250000 = 12.0 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 490: Package Plants and Disinfection (medium)
+
+A pond receives 0.4 MGD at 160 mg/L BOD5. Using 8.34, what BOD5 load enters per day? Round to the nearest pound per day.
+
+- **A.** 320 lb/day
+- **B.** 64 lb/day
+- **C.** 1,335 lb/day
+- **D.** 534 lb/day
+
+**Answer: D. 534 lb/day**
+
+Multiply flow by concentration and 8.34.. Substitute the stated values: 0.4 × 160 × 8.34 = 534 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 491: Package Plants and Disinfection (medium)
+
+A pond is 500 ft by 250 ft with a 6 ft depth. Using 7.48, what is its volume? Round to the nearest gallon.
+
+- **A.** 125,000 gal
+- **B.** 5,610,000 gal
+- **C.** 750,000 gal
+- **D.** 561,000 gal
+
+**Answer: B. 5,610,000 gal**
+
+Multiply length, width, depth, and 7.48.. Substitute the stated values: 500 × 250 × 6 × 7.48 = 5,610,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 492: Package Plants and Disinfection (easy)
+
+A pond's organic load is 500 lb BOD5/day over 10 acres. What is the areal loading? Round to the nearest whole number.
+
+- **A.** 5 lb BOD5/acre/day
+- **B.** 100 lb BOD5/acre/day
+- **C.** 50 lb BOD5/acre/day
+- **D.** 250 lb BOD5/acre/day
+
+**Answer: C. 50 lb BOD5/acre/day**
+
+Divide the daily BOD5 load by the surface acres.. Substitute the stated values: 500 ÷ 10 = 50 lb BOD5/acre/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 493: Package Plants and Disinfection (medium)
+
+A pond system reduces TSS from 200 to 50 mg/L. What is the TSS removal? Round to the nearest whole percent.
+
+- **A.** 50 %
+- **B.** 75 %
+- **C.** 25 %
+- **D.** 150 %
+
+**Answer: B. 75 %**
+
+Subtract effluent from influent, divide by influent, and multiply by 100.. Substitute the stated values: (200-50) ÷ 200 × 100 = 75 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 494: Sludge age change (medium)
+
+A plant holds 10,200 lb of solids and wastes 600 lb/day with 40 lb/day lost in the effluent. What is the sludge age, in days?
+
+- **A.** 17.0 days
+- **B.** 8.0 days
+- **C.** 15.9 days
+- **D.** 25.5 days
+
+**Answer: C. 15.9 days**
+
+Sludge age = solids in system / solids leaving per day. Substitute the stated values: 10200 ÷ (600+40) = 15.9 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 495: Pond area (medium)
+
+A pond must be loaded at 25 lb BOD per acre per day and receives 150 lb BOD per day. How many acres of pond are needed?
+
+- **A.** 6 acres
+- **B.** 175 acres
+- **C.** 3,750 acres
+- **D.** 3 acres
+
+**Answer: A. 6 acres**
+
+Area = BOD per day / loading rate. Substitute the stated values: 150 ÷ 25 = 6 acres. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 496: Pond volume gallons (hard)
+
+A pond surface is 4 acres with an average depth of 5 feet. Using 43,560 ft2/acre and 7.48 gal/ft3, how many gallons does it hold?
+
+- **A.** 1,631,216 gal
+- **B.** 871,200 gal
+- **C.** 6,516,864 gal
+- **D.** 6,516,576 gal
+
+**Answer: D. 6,516,576 gal**
+
+Volume = area x depth x 43560 x 7.48. Substitute the stated values: 4 × 5 × 43560 × 7.48 = 6,516,576 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 497: Pond biology and operation (easy)
 
 A pond is 400 ft long and 250 ft wide. What is its surface area?
 
 - **A.** 100,000 sq ft
-- **B.** 1,300 sq ft
-- **C.** 650 sq ft
-- **D.** 50,000 sq ft
+- **B.** 650 sq ft
+- **C.** 50,000 sq ft
+- **D.** 1,300 sq ft
 
 **Answer: A. 100,000 sq ft**
 
 Area = length × width. Substitute the stated values: 400 × 250 = 100,000 sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 496: Pond biology and operation (medium)
+### 498: Pond biology and operation (medium)
 
 A 2.0-acre pond receives 60 lb/day of BOD. What is the areal BOD loading per acre?
 
@@ -6452,54 +6478,28 @@ A 2.0-acre pond receives 60 lb/day of BOD. What is the areal BOD loading per acr
 
 Loading = BOD ÷ acres. Substitute the stated values: 60 ÷ 2.0 = 30 lb/day per acre. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 497: Trickling filter media and distribution (medium)
+### 499: Trickling filter media and distribution (medium)
 
 A trickling filter is 60 ft in diameter. Use 0.785 × diameter squared. What is its surface area?
 
-- **A.** 2,826 sq ft
-- **B.** 188 sq ft
-- **C.** 5,652 sq ft
-- **D.** 47 sq ft
+- **A.** 188 sq ft
+- **B.** 47 sq ft
+- **C.** 2,826 sq ft
+- **D.** 5,652 sq ft
 
-**Answer: A. 2,826 sq ft**
+**Answer: C. 2,826 sq ft**
 
 Area = 0.785 × diameter squared. Substitute the stated values: 0.785 × 60 × 60 = 2,826 sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 498: Trickling filter media and distribution (hard)
+### 500: Trickling filter media and distribution (hard)
 
 A trickling filter receives 0.5 MGD over a surface area of 2,826 sq ft. What is the hydraulic loading rate?
 
-- **A.** 5,652 gpd/sq ft
-- **B.** 88 gpd/sq ft
+- **A.** 88 gpd/sq ft
+- **B.** 177 gpd/sq ft
 - **C.** 250 gpd/sq ft
-- **D.** 177 gpd/sq ft
+- **D.** 5,652 gpd/sq ft
 
-**Answer: D. 177 gpd/sq ft**
+**Answer: B. 177 gpd/sq ft**
 
 Loading = flow ÷ area. Substitute the stated values: 500000 ÷ 2826 = 177 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 499: MCRT (hard)
-
-A system holds 2,800 mg/L MLSS in 1.2 MG. It wastes 0.03 MGD at 6,000 mg/L and loses 2.0 MGD of effluent at 15 mg/L TSS. What is the mean cell residence time, in days?
-
-- **A.** 11.2 days
-- **B.** 20.0 days
-- **C.** 16.0 days
-- **D.** 8.4 days
-
-**Answer: C. 16.0 days**
-
-MCRT = solids under aeration / solids leaving per day. Substitute the stated values: (2800 × 1.2) ÷ (0.03 × 6000+2.0 × 15) = 16.0 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 500: Sludge age change (medium)
-
-A plant holds 10,200 lb of solids and wastes 600 lb/day with 40 lb/day lost in the effluent. What is the sludge age, in days?
-
-- **A.** 8.0 days
-- **B.** 15.9 days
-- **C.** 17.0 days
-- **D.** 25.5 days
-
-**Answer: B. 15.9 days**
-
-Sludge age = solids in system / solids leaving per day. Substitute the stated values: 10200 ÷ (600+40) = 15.9 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.

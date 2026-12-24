@@ -4,350 +4,207 @@
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
-### 1: Administrative Duties (hard)
+### 1: Administrative Duties (easy)
 
-You must prioritize capital projects with a limited budget. Which basis is most defensible?
+A trainee has read the sampling procedure but keeps choosing the wrong sampling point on rounds. What is the best way for the supervisor to verify that coaching worked?
 
-- **A.** The projects with the lowest total cost come first
-- **B.** The order in which department heads submitted requests
-- **C.** Risk to compliance, reliability, and safety
-- **D.** The projects that are easiest to explain to the public
+- **A.** Review the trainee's previous sampling results for consistency
+- **B.** Ask the trainee to explain why sampling frequency matters
+- **C.** Observe the trainee select and use the correct sampling point
+- **D.** Have the trainee identify the sample bottles used on rounds
 
-**Answer: C. Risk to compliance, reliability, and safety**
+**Answer: C. Observe the trainee select and use the correct sampling point**
 
-Ranking projects by their risk to compliance, reliability, and safety directs limited capital to the greatest needs.
+Direct observation verifies that the trainee can apply the procedure in the field. Consistent results can still come from the wrong sampling point.
 
-### 2: Administrative Duties (hard)
+### 2: Administrative Duties (easy)
 
-A superintendent must present an asset-management case for pump replacement to the board. Which basis is strongest?
+An operator notices a new intermittent vibration in a clarifier drive. Which work-order note would best help maintenance reproduce and diagnose the problem?
 
-- **A.** The age printed on the nameplate and the color of the pump casing
-- **B.** The amount of money left in the budget at the end of the year
-- **C.** A request from the crew for a newer model with a digital display
-- **D.** Condition assessment, failure risk, and life-cycle cost
+- **A.** Clarifier ID, installation date, warranty term, and vendor contact
+- **B.** Clarifier ID, tank dimensions, design flow, and construction date
+- **C.** Clarifier ID, previous repair cost, crew assignment, and labor estimate
+- **D.** Clarifier ID, vibration location, operating load, and time observed
 
-**Answer: D. Condition assessment, failure risk, and life-cycle cost**
+**Answer: D. Clarifier ID, vibration location, operating load, and time observed**
 
-Condition, failure risk, and life-cycle cost together make the strongest asset-management case for replacement.
+The symptom location and operating conditions help maintenance look for the vibration under the conditions in which it occurred.
 
-### 3: Administrative Duties (hard)
+### 3: Administrative Duties (medium)
 
-A manager weighs preventive versus reactive maintenance budgets. What argument favors preventive investment?
+A supervisor wants to evaluate how well a treatment train handled a brief influent BOD spike. Which sampling plan best accounts for the time wastewater takes to pass through the train?
 
-- **A.** Lower failure risk and life-cycle cost over time
-- **B.** Shorter warranties on the equipment being serviced
-- **C.** Lower spending in the first month of the program
-- **D.** Fewer records to keep for each piece of equipment
+- **A.** Track the influent spike and sample effluent across its expected arrival window
+- **B.** Collect effluent when influent BOD returns to baseline and end the comparison there
+- **C.** Sample influent and effluent together when the influent spike first reaches the plant
+- **D.** Sample the effluent peak and pair it with influent collected at that same time
 
-**Answer: A. Lower failure risk and life-cycle cost over time**
+**Answer: A. Track the influent spike and sample effluent across its expected arrival window**
 
-Preventive maintenance lowers failure risk and total life-cycle cost, justifying the up-front investment.
+The effluent response is delayed and may be spread out by mixing. Sampling across the expected arrival window is more informative than pairing simultaneous grabs.
 
 ### 4: Administrative Duties (medium)
 
-Why does a supervisor develop written standard operating procedures?
+Plant influent flow rises sharply during storms, while influent BOD concentration drops and local industrial production stays steady. Which cause should the supervisor investigate first?
 
-- **A.** They take the place of the equipment manuals
-- **B.** They give consistent, repeatable operation across staff
-- **C.** They keep operators from asking for more pay
-- **D.** They let new staff work alone without any training first
+- **A.** Increased digester sidestream return entering the plant headworks
+- **B.** Rain-derived inflow and infiltration entering the collection system
+- **C.** More concentrated sanitary sewage arriving during normal peak hours
+- **D.** Higher-strength industrial wastewater entering through the collection system
 
-**Answer: B. They give consistent, repeatable operation across staff**
+**Answer: B. Rain-derived inflow and infiltration entering the collection system**
 
-Written SOPs provide a consistent basis so operation is repeatable and defensible across operators and shifts.
+A storm-linked flow increase accompanied by dilution points toward rainwater or groundwater entering the sewer system.
 
 ### 5: Administrative Duties (medium)
 
-Two staffing options cost the same, but one relies on heavy overtime. What hidden cost should the manager weigh?
+A supervisor investigates a permit exceedance with the crew. What is the main goal of a root-cause review?
 
-- **A.** Fewer training classes for the day shift crew
-- **B.** More vacation days for the senior operators
-- **C.** Lower pay for operators who work fewer hours
-- **D.** Fatigue, errors, and injuries from long hours
+- **A.** Close the file without any changes
+- **B.** Raise the effluent permit limit
+- **C.** Assign blame to a single operator
+- **D.** Find and correct the underlying cause
 
-**Answer: D. Fatigue, errors, and injuries from long hours**
+**Answer: D. Find and correct the underlying cause**
 
-Long hours raise the risk of mistakes, injuries, and turnover. These costs may not show in the first budget comparison.
+A root-cause review identifies why the exceedance happened so corrective action prevents it from recurring.
 
-### 6: Administrative Duties (hard)
+### 6: Administrative Duties (medium)
 
-A plant's governing board questions ongoing energy costs. What analysis best informs decisions?
+A supervisor must keep enough certified operators on each shift. Why does proper staffing matter for compliance?
 
-- **A.** Benchmarking energy per volume treated against efficiency measures
-- **B.** A chart that shows the hourly wage of the electricians on staff
-- **C.** A count of the light fixtures replaced during the past year
-- **D.** A comparison of the plant's electric bill with a nearby school
+- **A.** Rules require qualified operators on duty
+- **B.** Staffing lowers the plant class
+- **C.** Staffing calibrates the flow meter
+- **D.** Staffing sets the effluent limits
 
-**Answer: A. Benchmarking energy per volume treated against efficiency measures**
+**Answer: A. Rules require qualified operators on duty**
 
-Benchmarking energy per unit treated against efficiency options gives the board a sound basis for decisions.
+Certification rules require qualified operators on duty, so proper staffing supports both safety and compliance.
 
-### 7: Administrative Duties (hard)
+### 7: Administrative Duties (medium)
 
-A manager must prioritize corrective maintenance after a storm damaged several assets. What basis is soundest?
+A supervisor plans a capital replacement for aging equipment. What does a replacement plan help the utility do?
 
-- **A.** The assets that are cheapest to fix come before all of the others
-- **B.** Impact on compliance, safety, and treatment reliability
-- **C.** The equipment that is closest to the maintenance shop building
-- **D.** The order in which the damage reports were turned in by the crew
+- **A.** Calibrate the plant flow meter
+- **B.** Budget and time the needed upgrades
+- **C.** Issue the operator licenses
+- **D.** Set the effluent permit limits
 
-**Answer: B. Impact on compliance, safety, and treatment reliability**
+**Answer: B. Budget and time the needed upgrades**
 
-Prioritizing by impact on compliance, safety, and reliability directs limited repair resources to the greatest needs.
+A replacement plan lets the utility budget and schedule upgrades before aging equipment fails unexpectedly.
 
 ### 8: Administrative Duties (hard)
 
-A manager must prioritize a limited maintenance budget across many assets. What basis is soundest?
+Your plant's lockout/tagout program lacks machine-specific procedures. Why is adding them a priority?
 
-- **A.** The ease of reaching each asset
-- **B.** The number of work orders in the queue
-- **C.** Criticality and failure consequence of each asset
-- **D.** The age of each asset and the date it was purchased
+- **A.** Each machine must be locked out by a contractor
+- **B.** Each machine's total run hours must be recorded at shutdown
+- **C.** Each machine's energy sources must be isolated correctly
+- **D.** Each machine needs its own color of lock and tag
 
-**Answer: C. Criticality and failure consequence of each asset**
+**Answer: C. Each machine's energy sources must be isolated correctly**
 
-Prioritizing by how critical an asset is and the consequence of failure directs limited maintenance funds best.
+Machine-specific procedures identify every hazardous-energy source so each unit is isolated and verified before work.
 
-### 9: Administrative Duties (hard)
+### 9: Administrative Duties (medium)
 
-A superintendent must build staff competency for a new advanced treatment process. What approach is most effective?
+A supervisor develops an operator training plan. What should drive its content?
 
-- **A.** Targeted training and documented procedures before startup
-- **B.** A plan to learn by trial and error during the first month of operation
-- **C.** An email with the equipment manual attached the night before startup
-- **D.** A tour of the new building after the process has been turned over
+- **A.** Required competencies and plant-specific tasks
+- **B.** The training used at a neighboring plant
+- **C.** The topics that the operators already know the best
+- **D.** The courses with the lowest cost
 
-**Answer: A. Targeted training and documented procedures before startup**
+**Answer: A. Required competencies and plant-specific tasks**
 
-Targeted training and documented procedures before startup build the competency needed to run a new process safely.
+Training should target the competencies and tasks operators need for this plant's processes and compliance.
 
-### 10: Administrative Duties (hard)
+### 10: Administrative Duties (medium)
 
-As plant superintendent, how do you best demonstrate sustained compliance to the governing board?
+Why does a plant maintain a preventive maintenance program?
 
-- **A.** A list of the repairs finished during the year
-- **B.** A verbal report that the plant is running well
-- **C.** A single month of results from the best season
-- **D.** Trended performance data tied to permit limits
+- **A.** To replace all of the equipment every five years
+- **B.** To raise the plant's design flow
+- **C.** To use up the yearly repair budget
+- **D.** To reduce failures and extend equipment life
 
-**Answer: D. Trended performance data tied to permit limits**
+**Answer: D. To reduce failures and extend equipment life**
 
-Trended performance against permit limits shows the board the plant's sustained compliance objectively.
+Preventive maintenance catches wear early, reducing failures and extending equipment life and reliability.
 
-### 11: Administrative Duties (medium)
-
-Why does a superintendent build a staffing plan around the facility classification?
-
-- **A.** Required staffing is set by the plant's yearly budget
-- **B.** Required operator grades and coverage follow the class
-- **C.** Coverage is the same for each class of plant
-- **D.** Classification sets how many vacation days staff receive
-
-**Answer: B. Required operator grades and coverage follow the class**
-
-Minimum operator grades and coverage are tied to the facility classification, so staffing is planned around it.
-
-### 12: Administrative Duties (hard)
-
-Why does a manager tie the operating budget to a documented process-control and maintenance plan?
-
-- **A.** It keeps the regulator from asking about maintenance records
-- **B.** It makes the budget the same as the one used by other plants
-- **C.** It links spending to the needs that keep the plant compliant
-- **D.** It lets the plant spend the full budget early in the year
-
-**Answer: C. It links spending to the needs that keep the plant compliant**
-
-Linking the budget to control and maintenance needs directs spending where it sustains reliable, compliant operation.
-
-### 13: Administrative Duties (hard)
-
-A superintendent evaluates whether to formalize a management-of-change procedure. Why is this valuable?
-
-- **A.** It delays projects until the budget for the next year is set
-- **B.** It ensures process or equipment changes are reviewed for risk
-- **C.** It takes the place of the plant's written operating procedures
-- **D.** It lets each shift change the process without telling the others
-
-**Answer: B. It ensures process or equipment changes are reviewed for risk**
-
-A management-of-change procedure ensures changes are reviewed for safety and process risk before they are made.
-
-### 14: Administrative Duties (medium)
-
-What is the purpose of a capital improvement budget, as opposed to an operating budget?
-
-- **A.** To cover wages and overtime for staff
-- **B.** To pay for chemicals and electricity
-- **C.** To fund major assets that last many years
-- **D.** To pay for routine laboratory supplies
-
-**Answer: C. To fund major assets that last many years**
-
-Capital budgets cover long-lived assets such as clarifiers or blowers. Operating budgets cover yearly costs.
-
-### 15: Administrative Duties (hard)
-
-A superintendent evaluates a CMMS to manage maintenance. Which benefit is most relevant to reliability?
-
-- **A.** Scheduling preventive work and tracking asset history
-- **B.** Posting the names of the operators who finish the most work orders
-- **C.** Cutting the time needed to hire a new maintenance worker
-- **D.** Printing larger labels for the shelves in the maintenance shop
-
-**Answer: A. Scheduling preventive work and tracking asset history**
-
-A CMMS schedules preventive maintenance and records asset history, directly supporting equipment reliability.
-
-### 16: Administrative Duties (hard)
-
-What is the purpose of a user charge study at a wastewater utility?
-
-- **A.** To set the limits in the plant's discharge permit
-- **B.** To choose the contractor for the next plant expansion
-- **C.** To count the number of toilets in each customer's building
-- **D.** To match rates with the cost of serving each customer class
-
-**Answer: D. To match rates with the cost of serving each customer class**
-
-It ties flow and strength to the cost of treatment, so each class pays a fair share and revenue covers expenses.
-
-### 17: Administrative Duties (medium)
-
-A plant must demonstrate operator certification coverage to a regulator. What recordkeeping supports this best?
-
-- **A.** Current certificate records matched to the required staffing
-- **B.** A count of the hours each operator worked over the past ten years
-- **C.** A list of retired operators who might come back in an emergency
-- **D.** A group photo of the operations staff taken at the plant entrance
-
-**Answer: A. Current certificate records matched to the required staffing**
-
-Current certificate records matched against the required staffing demonstrate the plant's certification coverage.
-
-### 18: Administrative Duties (hard)
+### 11: Administrative Duties (hard)
 
 A supervisor must reduce chemical costs without risking compliance. What is the best approach?
 
-- **A.** Cut every chemical dose by the same percent
+- **A.** Stop feeding chemicals on weekends
 - **B.** Optimize dosing to process needs with monitoring
-- **C.** Stop feeding chemicals on weekends
+- **C.** Cut every chemical dose by the same percent
 - **D.** Switch to the cheapest product on the market
 
 **Answer: B. Optimize dosing to process needs with monitoring**
 
 Optimizing dose to actual process demand, with monitoring, lowers cost while protecting compliance.
 
-### 19: Administrative Duties (medium)
+### 12: Administrative Duties (medium)
 
-A supervisor develops an operator training plan. What should drive its content?
+Why does a plant conduct safety drills for chlorine or confined-space emergencies?
 
-- **A.** The training used at a neighboring plant
-- **B.** The topics that the operators already know the best
-- **C.** Required competencies and plant-specific tasks
-- **D.** The courses with the lowest cost
+- **A.** To use up supplies before they expire
+- **B.** To replace written emergency procedures
+- **C.** To ensure a fast, coordinated real response
+- **D.** To test the plant's insurance coverage
 
-**Answer: C. Required competencies and plant-specific tasks**
+**Answer: C. To ensure a fast, coordinated real response**
 
-Training should target the competencies and tasks operators need for this plant's processes and compliance.
+Drills build the coordinated, practiced response needed to act quickly and safely during a real emergency.
 
-### 20: Administrative Duties (easy)
+### 13: Administrative Duties (medium)
 
-A superintendent classifies the purchase of a replacement blower expected to last many years. Which budget category fits this purchase?
+What does the person who signs a discharge monitoring report certify?
 
-- **A.** The operating budget for the monthly utilities
-- **B.** The petty cash account for small supplies
-- **C.** The operating budget for routine chemicals
-- **D.** The capital budget for long-lived equipment
+- **A.** That the results were reviewed by the public
+- **B.** That the report is true, accurate, and complete
+- **C.** That the laboratory used the cheapest method
+- **D.** That the plant met each permit limit during the month
 
-**Answer: D. The capital budget for long-lived equipment**
+**Answer: B. That the report is true, accurate, and complete**
 
-Long-lived equipment such as a blower is a capital expenditure rather than a routine operating expense.
+The signer certifies the information under penalty of law. The report must be accurate even when a limit was exceeded.
 
-### 21: Administrative Duties (hard)
+### 14: Administrative Duties (medium)
 
-A superintendent must respond to a serious permit violation. What is the most responsible first action?
+What does a variable-frequency drive on a pump or blower do to save energy?
 
-- **A.** Wait for the regulator's letter before taking any steps
-- **B.** Issue a press release that disputes the limit
-- **C.** Investigate the root cause and correct it
-- **D.** Assign the matter to the newest supervisor
+- **A.** It lowers the friction in the piping
+- **B.** It raises the voltage at the motor
+- **C.** It matches the motor speed to the demand
+- **D.** It stores power for use at night
 
-**Answer: C. Investigate the root cause and correct it**
+**Answer: C. It matches the motor speed to the demand**
 
-A responsible response investigates and corrects the root cause while meeting reporting obligations.
+Slowing a centrifugal pump or blower cuts power sharply, because power falls with the cube of the speed.
 
-### 22: Administrative Duties (medium)
+### 15: Administrative Duties (medium)
 
-Why does a superintendent conduct after-action reviews following emergencies?
+What is the purpose of a capital improvement budget, as opposed to an operating budget?
 
-- **A.** To improve the response and prevent recurrence
-- **B.** To show the public that the emergency was small
-- **C.** To close the insurance claim as quickly as possible
-- **D.** To find out who should be blamed for the event
+- **A.** To fund major assets that last many years
+- **B.** To pay for chemicals and electricity
+- **C.** To pay for routine laboratory supplies
+- **D.** To cover wages and overtime for staff
 
-**Answer: A. To improve the response and prevent recurrence**
+**Answer: A. To fund major assets that last many years**
 
-After-action reviews capture lessons to strengthen future response and reduce the chance of recurrence.
+Capital budgets cover long-lived assets such as clarifiers or blowers. Operating budgets cover yearly costs.
 
-### 23: Administrative Duties (hard)
-
-A superintendent must prepare the plant for a projected growth in flow and load. Which planning step comes first?
-
-- **A.** A purchase order for the largest pumps on the market
-- **B.** A color scheme for the new buildings and signs
-- **C.** A press release that announces the expansion to the public
-- **D.** A capacity analysis against current and projected loads
-
-**Answer: D. A capacity analysis against current and projected loads**
-
-A capacity analysis against projected loads identifies where and when upgrades are needed before capacity is exceeded.
-
-### 24: Administrative Duties (hard)
-
-A plant must report a significant noncompliance event transparently. Why is prompt, accurate reporting the right approach?
-
-- **A.** It takes the place of an investigation into the cause
-- **B.** It meets legal duties and preserves regulator trust
-- **C.** It moves the duty for the correction to the regulatory agency
-- **D.** It lets the plant avoid any penalty for the violation
-
-**Answer: B. It meets legal duties and preserves regulator trust**
-
-Prompt, accurate reporting meets legal obligations and maintains the credibility the plant needs with regulators.
-
-### 25: Administrative Duties (medium)
-
-A manager reviews whether SCADA data are being used for decisions or just stored. Why does this matter?
-
-- **A.** Stored data must be deleted each month to free up server space
-- **B.** Acting on trended data improves control and reliability
-- **C.** Operators should rely on memory and use SCADA for alarms alone
-- **D.** Trended data are useful to the regulator but not to the plant
-
-**Answer: B. Acting on trended data improves control and reliability**
-
-Using trended SCADA data for decisions improves process control and reliability, beyond merely storing it.
-
-### 26: Administrative Duties (medium)
-
-What is the main value of an asset management program at a treatment plant?
-
-- **A.** It lists the operators who work each shift
-- **B.** It removes the need for spare parts
-- **C.** It plans repair and replacement before failure
-- **D.** It takes the place of the yearly maintenance budget
-
-**Answer: C. It plans repair and replacement before failure**
-
-Knowing the condition, criticality, and cost of assets lets managers replace them before they fail.
-
-### 27: Administrative Duties (medium)
+### 16: Administrative Duties (medium)
 
 Which cost usually takes the largest share of energy use at an activated sludge plant?
 
-- **A.** Effluent sampling
-- **B.** Grit removal
+- **A.** Grit removal
+- **B.** Effluent sampling
 - **C.** Lighting
 - **D.** Aeration
 
@@ -355,501 +212,683 @@ Which cost usually takes the largest share of energy use at an activated sludge 
 
 Aeration often uses about half or more of the electricity at an activated sludge plant, so it is the first place to save.
 
-### 28: Administrative Duties (hard)
+### 17: Administrative Duties (medium)
+
+What is the main value of an asset management program at a treatment plant?
+
+- **A.** It plans repair and replacement before failure
+- **B.** It removes the need for spare parts
+- **C.** It lists the operators who work each shift
+- **D.** It takes the place of the yearly maintenance budget
+
+**Answer: A. It plans repair and replacement before failure**
+
+Knowing the condition, criticality, and cost of assets lets managers replace them before they fail.
+
+### 18: Administrative Duties (hard)
 
 You must integrate a new UV system into the plant safety program. Which hazard most needs a new procedure?
 
-- **A.** UV exposure and lamp lockout during servicing
-- **B.** Glare from the new lights in the UV building
-- **C.** Noise from the ballast cooling fans on the panel
-- **D.** Slippery floors around the channel during a wet cleaning day
+- **A.** Glare from the new lights in the UV building
+- **B.** UV exposure and lamp lockout during servicing
+- **C.** Slippery floors around the channel during a wet cleaning day
+- **D.** Noise from the ballast cooling fans on the panel
 
-**Answer: A. UV exposure and lamp lockout during servicing**
+**Answer: B. UV exposure and lamp lockout during servicing**
 
 Energized UV lamps pose eye and skin hazards, so exposure control and lockout procedures are added.
 
-### 29: Administrative Duties (hard)
+### 19: Administrative Duties (hard)
+
+As plant superintendent, how do you best demonstrate sustained compliance to the governing board?
+
+- **A.** A single month of results from the best season
+- **B.** A list of the repairs finished during the year
+- **C.** Trended performance data tied to permit limits
+- **D.** A verbal report that the plant is running well
+
+**Answer: C. Trended performance data tied to permit limits**
+
+Trended performance against permit limits shows the board the plant's sustained compliance objectively.
+
+### 20: Administrative Duties (hard)
+
+You must prioritize capital projects with a limited budget. Which basis is most defensible?
+
+- **A.** The projects with the lowest total cost come first
+- **B.** The projects that are easiest to explain to the public
+- **C.** The order in which department heads submitted requests
+- **D.** Risk to compliance, reliability, and safety
+
+**Answer: D. Risk to compliance, reliability, and safety**
+
+Ranking projects by their risk to compliance, reliability, and safety directs limited capital to the greatest needs.
+
+### 21: Administrative Duties (medium)
+
+Why does a superintendent build a staffing plan around the facility classification?
+
+- **A.** Required staffing is set by the plant's yearly budget
+- **B.** Classification sets how many vacation days staff receive
+- **C.** Required operator grades and coverage follow the class
+- **D.** Coverage is the same for each class of plant
+
+**Answer: C. Required operator grades and coverage follow the class**
+
+Minimum operator grades and coverage are tied to the facility classification, so staffing is planned around it.
+
+### 22: Administrative Duties (hard)
+
+A superintendent must respond to a serious permit violation. What is the most responsible first action?
+
+- **A.** Investigate the root cause and correct it
+- **B.** Assign the matter to the newest supervisor
+- **C.** Issue a press release that disputes the limit
+- **D.** Wait for the regulator's letter before taking any steps
+
+**Answer: A. Investigate the root cause and correct it**
+
+A responsible response investigates and corrects the root cause while meeting reporting obligations.
+
+### 23: Administrative Duties (hard)
+
+A manager weighs preventive versus reactive maintenance budgets. What argument favors preventive investment?
+
+- **A.** Shorter warranties on the equipment being serviced
+- **B.** Lower spending in the first month of the program
+- **C.** Fewer records to keep for each piece of equipment
+- **D.** Lower failure risk and life-cycle cost over time
+
+**Answer: D. Lower failure risk and life-cycle cost over time**
+
+Preventive maintenance lowers failure risk and total life-cycle cost, justifying the up-front investment.
+
+### 24: Administrative Duties (medium)
+
+Why does a supervisor develop written standard operating procedures?
+
+- **A.** They keep operators from asking for more pay
+- **B.** They give consistent, repeatable operation across staff
+- **C.** They take the place of the equipment manuals
+- **D.** They let new staff work alone without any training first
+
+**Answer: B. They give consistent, repeatable operation across staff**
+
+Written SOPs provide a consistent basis so operation is repeatable and defensible across operators and shifts.
+
+### 25: Administrative Duties (medium)
+
+Why does a superintendent conduct after-action reviews following emergencies?
+
+- **A.** To find out who should be blamed for the event
+- **B.** To improve the response and prevent recurrence
+- **C.** To close the insurance claim as quickly as possible
+- **D.** To show the public that the emergency was small
+
+**Answer: B. To improve the response and prevent recurrence**
+
+After-action reviews capture lessons to strengthen future response and reduce the chance of recurrence.
+
+### 26: Administrative Duties (hard)
 
 A plant adds a FOG receiving station feeding the digesters. Which new hazard most needs a written procedure?
 
-- **A.** Glare from the lights on the receiving pad during night deliveries
+- **A.** Noise exposure for the drivers during a short unloading period
 - **B.** Hand-arm vibration from the hose used to unload the tanker trucks
 - **C.** Confined-space and flammable-atmosphere control at the receiving pit
-- **D.** Noise exposure for the drivers during a short unloading period
+- **D.** Glare from the lights on the receiving pad during night deliveries
 
 **Answer: C. Confined-space and flammable-atmosphere control at the receiving pit**
 
 A FOG receiving pit can generate flammable and toxic atmospheres, so confined-space and gas control procedures are added.
 
-### 30: Administrative Duties (medium)
+### 27: Administrative Duties (hard)
 
-A utility is building an asset management plan with limited funds. How should it decide which assets to address first?
+A superintendent must present an asset-management case for pump replacement to the board. Which basis is strongest?
 
-- **A.** Rank assets by the age of each installed component
-- **B.** Rank assets by age, so the oldest equipment is replaced before the rest
-- **C.** Rank assets by the vendor that supplied the equipment
-- **D.** Rank assets by failure likelihood and consequence of failure
+- **A.** A request from the crew for a newer model with a digital display
+- **B.** The amount of money left in the budget at the end of the year
+- **C.** The age printed on the nameplate and the color of the pump casing
+- **D.** Condition assessment, failure risk, and life-cycle cost
 
-**Answer: D. Rank assets by failure likelihood and consequence of failure**
+**Answer: D. Condition assessment, failure risk, and life-cycle cost**
 
-Risk-based asset management prioritizes assets by both the likelihood of failure and the consequences if they fail.
+Condition, failure risk, and life-cycle cost together make the strongest asset-management case for replacement.
+
+### 28: Administrative Duties (hard)
+
+A superintendent evaluates a CMMS to manage maintenance. Which benefit is most relevant to reliability?
+
+- **A.** Scheduling preventive work and tracking asset history
+- **B.** Cutting the time needed to hire a new maintenance worker
+- **C.** Printing larger labels for the shelves in the maintenance shop
+- **D.** Posting the names of the operators who finish the most work orders
+
+**Answer: A. Scheduling preventive work and tracking asset history**
+
+A CMMS schedules preventive maintenance and records asset history, directly supporting equipment reliability.
+
+### 29: Administrative Duties (medium)
+
+Two staffing options cost the same, but one relies on heavy overtime. What hidden cost should the manager weigh?
+
+- **A.** Fewer training classes for the day shift crew
+- **B.** More vacation days for the senior operators
+- **C.** Fatigue, errors, and injuries from long hours
+- **D.** Lower pay for operators who work fewer hours
+
+**Answer: C. Fatigue, errors, and injuries from long hours**
+
+Long hours raise the risk of mistakes, injuries, and turnover. These costs may not show in the first budget comparison.
+
+### 30: Administrative Duties (hard)
+
+What is the purpose of a user charge study at a wastewater utility?
+
+- **A.** To choose the contractor for the next plant expansion
+- **B.** To count the number of toilets in each customer's building
+- **C.** To set the limits in the plant's discharge permit
+- **D.** To match rates with the cost of serving each customer class
+
+**Answer: D. To match rates with the cost of serving each customer class**
+
+It ties flow and strength to the cost of treatment, so each class pays a fair share and revenue covers expenses.
 
 ### 31: Administrative Duties (hard)
 
-Your plant's lockout/tagout program lacks machine-specific procedures. Why is adding them a priority?
+A superintendent must prepare the plant for a projected growth in flow and load. Which planning step comes first?
 
-- **A.** Each machine's total run hours must be recorded at shutdown
-- **B.** Each machine's energy sources must be isolated correctly
-- **C.** Each machine needs its own color of lock and tag
-- **D.** Each machine must be locked out by a contractor
+- **A.** A press release that announces the expansion to the public
+- **B.** A capacity analysis against current and projected loads
+- **C.** A color scheme for the new buildings and signs
+- **D.** A purchase order for the largest pumps on the market
 
-**Answer: B. Each machine's energy sources must be isolated correctly**
+**Answer: B. A capacity analysis against current and projected loads**
 
-Machine-specific procedures identify every hazardous-energy source so each unit is isolated and verified before work.
+A capacity analysis against projected loads identifies where and when upgrades are needed before capacity is exceeded.
 
-### 32: Administrative Duties (medium)
+### 32: Administrative Duties (hard)
 
-Why does a plant maintain a preventive maintenance program?
+A plant's governing board questions ongoing energy costs. What analysis best informs decisions?
 
-- **A.** To reduce failures and extend equipment life
-- **B.** To use up the yearly repair budget
-- **C.** To raise the plant's design flow
-- **D.** To replace all of the equipment every five years
+- **A.** Benchmarking energy per volume treated against efficiency measures
+- **B.** A chart that shows the hourly wage of the electricians on staff
+- **C.** A comparison of the plant's electric bill with a nearby school
+- **D.** A count of the light fixtures replaced during the past year
 
-**Answer: A. To reduce failures and extend equipment life**
+**Answer: A. Benchmarking energy per volume treated against efficiency measures**
 
-Preventive maintenance catches wear early, reducing failures and extending equipment life and reliability.
+Benchmarking energy per unit treated against efficiency options gives the board a sound basis for decisions.
 
-### 33: Administrative Duties (medium)
+### 33: Administrative Duties (hard)
 
-Why does a plant conduct safety drills for chlorine or confined-space emergencies?
+Why does a manager tie the operating budget to a documented process-control and maintenance plan?
 
-- **A.** To ensure a fast, coordinated real response
-- **B.** To replace written emergency procedures
-- **C.** To test the plant's insurance coverage
-- **D.** To use up supplies before they expire
+- **A.** It links spending to the needs that keep the plant compliant
+- **B.** It makes the budget the same as the one used by other plants
+- **C.** It lets the plant spend the full budget early in the year
+- **D.** It keeps the regulator from asking about maintenance records
 
-**Answer: A. To ensure a fast, coordinated real response**
+**Answer: A. It links spending to the needs that keep the plant compliant**
 
-Drills build the coordinated, practiced response needed to act quickly and safely during a real emergency.
+Linking the budget to control and maintenance needs directs spending where it sustains reliable, compliant operation.
 
-### 34: Administrative Duties (medium)
+### 34: Administrative Duties (hard)
 
-What does the person who signs a discharge monitoring report certify?
+A superintendent evaluates whether to formalize a management-of-change procedure. Why is this valuable?
 
-- **A.** That the plant met each permit limit during the month
-- **B.** That the results were reviewed by the public
-- **C.** That the laboratory used the cheapest method
-- **D.** That the report is true, accurate, and complete
+- **A.** It lets each shift change the process without telling the others
+- **B.** It delays projects until the budget for the next year is set
+- **C.** It takes the place of the plant's written operating procedures
+- **D.** It ensures process or equipment changes are reviewed for risk
 
-**Answer: D. That the report is true, accurate, and complete**
+**Answer: D. It ensures process or equipment changes are reviewed for risk**
 
-The signer certifies the information under penalty of law. The report must be accurate even when a limit was exceeded.
+A management-of-change procedure ensures changes are reviewed for safety and process risk before they are made.
 
-### 35: Administrative Duties (medium)
+### 35: Administrative Duties (hard)
 
-What does a variable-frequency drive on a pump or blower do to save energy?
+A plant must report a significant noncompliance event transparently. Why is prompt, accurate reporting the right approach?
 
-- **A.** It lowers the friction in the piping
-- **B.** It stores power for use at night
-- **C.** It matches the motor speed to the demand
-- **D.** It raises the voltage at the motor
+- **A.** It moves the duty for the correction to the regulatory agency
+- **B.** It takes the place of an investigation into the cause
+- **C.** It meets legal duties and preserves regulator trust
+- **D.** It lets the plant avoid any penalty for the violation
 
-**Answer: C. It matches the motor speed to the demand**
+**Answer: C. It meets legal duties and preserves regulator trust**
 
-Slowing a centrifugal pump or blower cuts power sharply, because power falls with the cube of the speed.
+Prompt, accurate reporting meets legal obligations and maintains the credibility the plant needs with regulators.
 
 ### 36: Administrative Duties (medium)
 
-A supervisor plans a capital replacement for aging equipment. What does a replacement plan help the utility do?
+A manager reviews whether SCADA data are being used for decisions or just stored. Why does this matter?
 
-- **A.** Calibrate the plant flow meter
-- **B.** Budget and time the needed upgrades
-- **C.** Set the effluent permit limits
-- **D.** Issue the operator licenses
+- **A.** Operators should rely on memory and use SCADA for alarms alone
+- **B.** Acting on trended data improves control and reliability
+- **C.** Stored data must be deleted each month to free up server space
+- **D.** Trended data are useful to the regulator but not to the plant
 
-**Answer: B. Budget and time the needed upgrades**
+**Answer: B. Acting on trended data improves control and reliability**
 
-A replacement plan lets the utility budget and schedule upgrades before aging equipment fails unexpectedly.
+Using trended SCADA data for decisions improves process control and reliability, beyond merely storing it.
 
-### 37: Administrative Duties (easy)
+### 37: Administrative Duties (hard)
 
-A trainee has read the sampling procedure but keeps choosing the wrong sampling point on rounds. What is the best way for the supervisor to verify that coaching worked?
+A superintendent must build staff competency for a new advanced treatment process. What approach is most effective?
 
-- **A.** Have the trainee identify the sample bottles used on rounds
-- **B.** Observe the trainee select and use the correct sampling point
-- **C.** Review the trainee's previous sampling results for consistency
-- **D.** Ask the trainee to explain why sampling frequency matters
+- **A.** A plan to learn by trial and error during the first month of operation
+- **B.** Targeted training and documented procedures before startup
+- **C.** An email with the equipment manual attached the night before startup
+- **D.** A tour of the new building after the process has been turned over
 
-**Answer: B. Observe the trainee select and use the correct sampling point**
+**Answer: B. Targeted training and documented procedures before startup**
 
-Direct observation verifies that the trainee can apply the procedure in the field. Consistent results can still come from the wrong sampling point.
+Targeted training and documented procedures before startup build the competency needed to run a new process safely.
 
 ### 38: Administrative Duties (medium)
 
-A supervisor must keep enough certified operators on each shift. Why does proper staffing matter for compliance?
+A utility is building an asset management plan with limited funds. How should it decide which assets to address first?
 
-- **A.** Staffing lowers the plant class
-- **B.** Staffing calibrates the flow meter
-- **C.** Rules require qualified operators on duty
-- **D.** Staffing sets the effluent limits
+- **A.** Rank assets by the vendor that supplied the equipment
+- **B.** Rank assets by the age of each installed component
+- **C.** Rank assets by failure likelihood and consequence of failure
+- **D.** Rank assets by age, so the oldest equipment is replaced before the rest
 
-**Answer: C. Rules require qualified operators on duty**
+**Answer: C. Rank assets by failure likelihood and consequence of failure**
 
-Certification rules require qualified operators on duty, so proper staffing supports both safety and compliance.
+Risk-based asset management prioritizes assets by both the likelihood of failure and the consequences if they fail.
 
 ### 39: Administrative Duties (medium)
 
-A supervisor investigates a permit exceedance with the crew. What is the main goal of a root-cause review?
+A discharge monitoring report was sent with a wrong flow value. What should the plant do once it is found?
 
-- **A.** Find and correct the underlying cause
-- **B.** Close the file without any changes
-- **C.** Assign blame to a single operator
-- **D.** Raise the effluent permit limit
+- **A.** Send a corrected report with an explanation
+- **B.** Adjust next month's report to balance it out
+- **C.** Leave it, since the report has been accepted
+- **D.** Change the plant's copy to match the report
 
-**Answer: A. Find and correct the underlying cause**
+**Answer: A. Send a corrected report with an explanation**
 
-A root-cause review identifies why the exceedance happened so corrective action prevents it from recurring.
+Errors are corrected openly, and the record shows what was changed and why.
 
-### 40: Administrative Duties (medium)
+### 40: Administrative Duties (easy)
 
-A supervisor wants to evaluate how well a treatment train handled a brief influent BOD spike. Which sampling plan best accounts for the time wastewater takes to pass through the train?
+Why should a plant compare its spending with its budget each month and not only at year end?
 
-- **A.** Collect effluent when influent BOD returns to baseline and end the comparison there
-- **B.** Sample the effluent peak and pair it with influent collected at that same time
-- **C.** Sample influent and effluent together when the influent spike first reaches the plant
-- **D.** Track the influent spike and sample effluent across its expected arrival window
+- **A.** The budget can then be written afterward
+- **B.** The board can then skip its yearly review
+- **C.** The accounts can then be closed early
+- **D.** There is still time to change course
 
-**Answer: D. Track the influent spike and sample effluent across its expected arrival window**
+**Answer: D. There is still time to change course**
 
-The effluent response is delayed and may be spread out by mixing. Sampling across the expected arrival window is more informative than pairing simultaneous grabs.
+Monthly checks catch overspending while something can be done about it.
 
 ### 41: Administrative Duties (medium)
 
-Plant influent flow rises sharply during storms, while influent BOD concentration drops and local industrial production stays steady. Which cause should the supervisor investigate first?
+Two people can both approve and pay for purchases at a plant. What is the concern?
 
-- **A.** Higher-strength industrial wastewater entering through the collection system
-- **B.** More concentrated sanitary sewage arriving during normal peak hours
-- **C.** Increased digester sidestream return entering the plant headworks
-- **D.** Rain-derived inflow and infiltration entering the collection system
+- **A.** One person would need to work longer each week
+- **B.** Suppliers would need to send two copies of each bill
+- **C.** Orders would take more time to reach the supplier
+- **D.** One person could buy and hide a false purchase
 
-**Answer: D. Rain-derived inflow and infiltration entering the collection system**
+**Answer: D. One person could buy and hide a false purchase**
 
-A storm-linked flow increase accompanied by dilution points toward rainwater or groundwater entering the sewer system.
+Splitting approval and payment between people reduces the chance of theft.
 
-### 42: Work orders and work records (hard)
+### 42: Administrative Duties (medium)
 
-The work order says 8-inch pipe, but the pipe in the ground measures 10 inches. What is the best entry on the record?
+A plant's permit expires in 14 months. What should be on the calendar now?
 
-- **A.** Open a new work order number for the same job
-- **B.** Write the size actually found and tell the supervisor
-- **C.** Write the size on the order so the record matches
-- **D.** Leave the size blank so no one is confused
+- **A.** Notifying customers that the plant is about to close
+- **B.** Gathering data and preparing the renewal application
+- **C.** Asking for the permit limits to be removed for a year
+- **D.** Sending the final monitoring report to the Department
 
-**Answer: B. Write the size actually found and tell the supervisor**
+**Answer: B. Gathering data and preparing the renewal application**
 
-Records should show what is really in the field. A difference from the order is reported so the maps and files can be corrected.
+A renewal is due well before the expiration date and takes time to prepare.
 
-### 43: Work orders and work records (easy)
+### 43: Administrative Duties (easy)
 
-Why is the location of the work written on a work order?
+What should a written staffing plan show for holidays and sick leave?
 
-- **A.** So the crew and later staff can find the same spot again
-- **B.** So the resident can be charged for the street frontage
-- **C.** So the supervisor can pick the right color of truck
-- **D.** So the pipe slope can be worked out from the address
+- **A.** Who covers each shift and holds the needed license
+- **B.** Which tasks can be moved to the maintenance budget
+- **C.** How many hours the plant can be left without staff
+- **D.** Which operators have asked for the fewest days off
 
-**Answer: A. So the crew and later staff can find the same spot again**
+**Answer: A. Who covers each shift and holds the needed license**
 
-An accurate location lets the crew find the job and lets others review or repeat the work at the same place later.
+Licensed coverage is required on those days as well.
 
-### 44: Work orders and work records (easy)
+### 44: Administrative Duties (easy)
+
+A resident asks why sewer rates went up. Which reply is best?
+
+- **A.** Ask the resident to attend the next budget hearing
+- **B.** Say that the reason is private to the utility board
+- **C.** Name the costs that rose and what they pay for
+- **D.** Say that rates are decided by the State each year
+
+**Answer: C. Name the costs that rose and what they pay for**
+
+A plain, factual answer builds trust.
+
+### 45: Work orders and work records (easy)
 
 What is the main purpose of a work order?
 
-- **A.** To set the weekly schedule for each crew member
-- **B.** To show the layout of the sewer lines in an area
-- **C.** To assign a task and track it through completion
-- **D.** To give permission to dig in a public street
+- **A.** To show the layout of the sewer lines in an area
+- **B.** To set the weekly schedule for each crew member
+- **C.** To give permission to dig in a public street
+- **D.** To assign a task and track it through completion
 
-**Answer: C. To assign a task and track it through completion**
+**Answer: D. To assign a task and track it through completion**
 
 A work order describes the job, who is to do it and where, and it is used to follow the job until it is finished and closed out.
 
-### 45: Work orders and work records (medium)
-
-A job is closed without listing the equipment that was used. What is the likely effect?
-
-- **A.** A manhole disappears from the system map
-- **B.** The pipe material changes in the database
-- **C.** The slope of the line is recorded incorrectly
-- **D.** Equipment use and job costs are missing from the records
-
-**Answer: D. Equipment use and job costs are missing from the records**
-
-Work records are used to track equipment hours and costs, so leaving out the equipment leaves gaps in that information.
-
 ### 46: Budgeting and procurement (medium)
-
-What is the main difference between an operating budget and a capital budget?
-
-- **A.** Yearly running costs versus long-lived assets
-- **B.** Costs that are known versus costs that are guessed
-- **C.** Costs for the plant versus costs for the sewers
-- **D.** Funds from rates versus funds from state grants
-
-**Answer: A. Yearly running costs versus long-lived assets**
-
-Operating budgets cover wages, supplies, and power. Capital budgets cover assets such as sewers, stations, and large equipment.
-
-### 47: Budgeting and procurement (medium)
 
 A manager sets up a process to track actual costs against the budget. Why is that tracking valuable?
 
-- **A.** It lets the manager change the budget without approval from the board
-- **B.** It shows which vendors sent the most invoices
-- **C.** It catches variances early and informs next year's plan
+- **A.** It catches variances early and informs next year's plan
+- **B.** It lets the manager change the budget without approval from the board
+- **C.** It shows which vendors sent the most invoices
 - **D.** It removes the need for a year-end report
 
-**Answer: C. It catches variances early and informs next year's plan**
+**Answer: A. It catches variances early and informs next year's plan**
 
 Tracking actuals against budget catches variances early and builds the evidence for next year's budget, improving both control and planning.
 
-### 48: Records, work orders and reporting (hard)
+### 47: Budgeting and procurement (medium)
 
-A line is cleaned far more often than its neighbors to prevent backups. What should the records prompt?
+What is the main difference between an operating budget and a capital budget?
 
-- **A.** A new number for the segment on the map
-- **B.** A review for a repair or a source-control fix
-- **C.** A larger crew for the same cleaning
-- **D.** A longer time between the cleanings
+- **A.** Costs that are known versus costs that are guessed
+- **B.** Costs for the plant versus costs for the sewers
+- **C.** Yearly running costs versus long-lived assets
+- **D.** Funds from rates versus funds from state grants
 
-**Answer: B. A review for a repair or a source-control fix**
+**Answer: C. Yearly running costs versus long-lived assets**
 
-A line needing unusually frequent cleaning signals an underlying defect or grease source, so the record should trigger a look at a lasting repair.
+Operating budgets cover wages, supplies, and power. Capital budgets cover assets such as sewers, stations, and large equipment.
 
-### 49: Records, reports and asset condition (easy)
+### 48: Budgeting and procurement (medium)
 
-A lead keeps records of permits, easements, and as-builts current. Why does that recordkeeping matter to crews?
+You track and forecast resources for staffing, equipment, and materials. Why integrate these rather than budget them separately?
 
-- **A.** Permits show which crew has the best safety record this year
-- **B.** Crews rely on them to locate lines and access rights
-- **C.** As-builts tell the crew when the pipe will fail
-- **D.** Easements list the tools needed for each repair
+- **A.** The vendors prefer to see one large order
+- **B.** The work needs all of them at the same time
+- **C.** Separate budgets are not allowed by law
+- **D.** A single budget line is quicker to type
 
-**Answer: B. Crews rely on them to locate lines and access rights**
+**Answer: B. The work needs all of them at the same time**
 
-Current permit, easement, and as-built records let crews find lines and confirm access rights, which is essential for routine and emergency work.
+Field work needs staffing, equipment, and materials together, so integrated forecasting prevents a shortfall in one from stalling work funded in the others.
 
-### 50: Records, reports and asset condition (medium)
+### 49: Budgeting and procurement (medium)
 
-You report on the condition of system assets to support the capital plan. Which basis makes the report credible?
+You calculate the cost of a maintenance activity to inform the budget. What makes the cost estimate reliable?
 
-- **A.** The number of assets listed in the inventory
-- **B.** The opinions of the employees who have retired
-- **C.** The estimates made when the pipes were first installed
-- **D.** Graded inspection data and failure history
+- **A.** Using the wages of the crew and leaving out the rest
+- **B.** Including labor, equipment, materials, and overhead
+- **C.** Asking the crew leader for a round number
+- **D.** Taking the cost of the same work ten years ago
 
-**Answer: D. Graded inspection data and failure history**
+**Answer: B. Including labor, equipment, materials, and overhead**
 
-Credible asset-condition reporting rests on graded inspection data and failure history, which is objective, rather than impressions or unrelated activity counts.
+A reliable estimate includes labor, equipment, materials, and overhead, since counting labor alone or lowballing understates the true cost and misleads the budget.
 
-### 51: Employment Skills (medium)
+### 50: Budgeting and procurement (medium)
 
-A supervisor must document a safety-program element for regulators. Why keep training records?
+You review mid-year spending and a capital project is trending under budget. What is the prudent management step?
 
-- **A.** They demonstrate required training was completed
-- **B.** They show how many hours each person worked
-- **C.** They take the place of a written program
-- **D.** They set the pay rate of each operator
+- **A.** Return the funds and close the project
+- **B.** Report the project as finished ahead of time
+- **C.** Spend the surplus on new furniture at once
+- **D.** Confirm the scope before moving the surplus
 
-**Answer: A. They demonstrate required training was completed**
+**Answer: D. Confirm the scope before moving the surplus**
 
-Training records provide evidence that required safety and operations training occurred, supporting compliance.
+Confirming the scope is fully delivered before reallocating a surplus avoids mistaking deferred work for savings, which prudent budget management requires.
 
-### 52: Employment Skills (medium)
-
-A supervisor builds a cross-training plan. What is its main operational benefit?
-
-- **A.** Lower wages for the operators on staff
-- **B.** Fewer standard procedures to write
-- **C.** Coverage continuity when staff are absent
-- **D.** A shorter shift for the most senior operators
-
-**Answer: C. Coverage continuity when staff are absent**
-
-Cross-training ensures critical tasks are covered when individuals are absent, maintaining reliable operation.
-
-### 53: Employment Skills (hard)
-
-A supervisor must verify safety training is effective, not just attended. What approach helps?
-
-- **A.** A certificate mailed to each operator
-- **B.** Competency checks and observed field performance
-- **C.** A signed attendance sheet for each class
-- **D.** A longer class with more slides
-
-**Answer: B. Competency checks and observed field performance**
-
-Verifying competency through checks and field observation confirms training actually produced the needed skills.
-
-### 54: Employment Skills (easy)
-
-A supervisor gives feedback on an operator's error. What approach works best?
-
-- **A.** Delayed until the yearly review
-- **B.** Public, so that others learn from it
-- **C.** Private, prompt, and specific to the action
-- **D.** General, with no mention of the event
-
-**Answer: C. Private, prompt, and specific to the action**
-
-Timely private feedback about the specific action corrects the problem and keeps trust.
-
-### 55: Employment Skills (easy)
-
-An operator performs well on nights but has not run the new membrane system. What should the supervisor do first?
-
-- **A.** Provide hands-on training and check the skill
-- **B.** Move the operator to a different plant
-- **C.** Assign the system to them alone to build confidence
-- **D.** Wait until a problem occurs with the system
-
-**Answer: A. Provide hands-on training and check the skill**
-
-Training followed by a competency check fills the gap safely before the operator works alone.
-
-### 56: Employment Skills (medium)
-
-A supervisor schedules required safety training for the crew. Why document the completed training?
-
-- **A.** It replaces the operator certification
-- **B.** It calibrates the plant flow meter
-- **C.** It sets the effluent discharge limits
-- **D.** It records that training requirements were met
-
-**Answer: D. It records that training requirements were met**
-
-Training records document that required instruction was completed, supporting compliance and competence.
-
-### 57: Employment Skills (hard)
+### 51: Employment Skills (hard)
 
 A contractor and plant crew are repairing the same screw conveyor under group lockout. The plant shift changes while contractor employees remain exposed to the equipment. What is the key requirement during the handoff?
 
-- **A.** Transfer control to the incoming operator using the shift log as the lock record.
+- **A.** Maintain continuous lockout protection and account for each exposed worker.
 - **B.** Keep the outgoing shift listed as protected until the maintenance job ends.
 - **C.** Leave the disconnect open and assign the contractor to watch the controls.
-- **D.** Maintain continuous lockout protection and account for each exposed worker.
+- **D.** Transfer control to the incoming operator using the shift log as the lock record.
 
-**Answer: D. Maintain continuous lockout protection and account for each exposed worker.**
+**Answer: A. Maintain continuous lockout protection and account for each exposed worker.**
 
 Group lockout must preserve protection through a personnel change and track the workers who remain exposed. A shift note or a watch at the controls does not replace that protection.
 
-### 58: Employment Skills (medium)
+### 52: Employment Skills (medium)
 
 A supervisor reviews a near-miss report from the crew. Why act on near misses rather than ignore them?
 
-- **A.** They lower the operating budget
-- **B.** They increase the plant flow rate
+- **A.** They raise the plant permit limits
+- **B.** They lower the operating budget
 - **C.** They reveal hazards before an injury
-- **D.** They raise the plant permit limits
+- **D.** They increase the plant flow rate
 
 **Answer: C. They reveal hazards before an injury**
 
 Near misses point to hazards that have not yet caused harm, giving a chance to fix them before an injury occurs.
 
-### 59: Staffing and training (easy)
+### 53: Employment Skills (medium)
 
-Why does a utility keep training records for its operators?
+A supervisor builds a cross-training plan. What is its main operational benefit?
 
-- **A.** To decide which operator should be assigned the oldest equipment.
-- **B.** To show that staff hold the knowledge and credentials their roles require.
-- **C.** To replace the daily operating log kept at the control panel.
-- **D.** To set the resale value of the plant when the owner sells it.
+- **A.** A shorter shift for the most senior operators
+- **B.** Coverage continuity when staff are absent
+- **C.** Lower wages for the operators on staff
+- **D.** Fewer standard procedures to write
 
-**Answer: B. To show that staff hold the knowledge and credentials their roles require.**
+**Answer: B. Coverage continuity when staff are absent**
 
-Training records document that operators have the qualifications their duties require.
+Cross-training ensures critical tasks are covered when individuals are absent, maintaining reliable operation.
 
-### 60: Staffing and training (medium)
+### 54: Employment Skills (hard)
+
+A supervisor must verify safety training is effective, not just attended. What approach helps?
+
+- **A.** A longer class with more slides
+- **B.** A signed attendance sheet for each class
+- **C.** Competency checks and observed field performance
+- **D.** A certificate mailed to each operator
+
+**Answer: C. Competency checks and observed field performance**
+
+Verifying competency through checks and field observation confirms training actually produced the needed skills.
+
+### 55: Employment Skills (easy)
+
+A supervisor gives feedback on an operator's error. What approach works best?
+
+- **A.** Private, prompt, and specific to the action
+- **B.** General, with no mention of the event
+- **C.** Public, so that others learn from it
+- **D.** Delayed until the yearly review
+
+**Answer: A. Private, prompt, and specific to the action**
+
+Timely private feedback about the specific action corrects the problem and keeps trust.
+
+### 56: Employment Skills (easy)
+
+An operator performs well on nights but has not run the new membrane system. What should the supervisor do first?
+
+- **A.** Move the operator to a different plant
+- **B.** Wait until a problem occurs with the system
+- **C.** Assign the system to them alone to build confidence
+- **D.** Provide hands-on training and check the skill
+
+**Answer: D. Provide hands-on training and check the skill**
+
+Training followed by a competency check fills the gap safely before the operator works alone.
+
+### 57: Employment Skills (medium)
+
+A supervisor must schedule a required annual safety drill without leaving a shift short of coverage. Which approach best meets both needs?
+
+- **A.** Run one drill with the full staff at once
+- **B.** Hold the drill after the next inspection
+- **C.** Give the drill to one crew and have them brief the other shifts
+- **D.** Stagger the drill across shifts with planned coverage
+
+**Answer: D. Stagger the drill across shifts with planned coverage**
+
+Staggering the drill with planned coverage satisfies the training requirement while keeping each shift staffed.
+
+### 58: Employment Skills (easy)
+
+An operator is upset after a mistake on shift. The supervisor wants to discuss it. When and where is best?
+
+- **A.** At the yearly review, with the other records
+- **B.** By a note that is left on the control room desk
+- **C.** Soon, in private, once the operator is calm
+- **D.** At once, on the plant floor, with the crew there
+
+**Answer: C. Soon, in private, once the operator is calm**
+
+A calm and private talk soon after the event works best.
+
+### 59: Employment Skills (medium)
+
+Which question in a job interview gives the most useful answer about judgment?
+
+- **A.** "Do you consider yourself to be a careful operator?"
+- **B.** "Tell me about a time an alarm did not make sense"
+- **C.** "Would you be able to work on a weekend if asked?"
+- **D.** "How many years ago did you finish your training?"
+
+**Answer: B. "Tell me about a time an alarm did not make sense"**
+
+Past behavior in a real event shows how a person thinks.
+
+### 60: Utility management duties (easy)
+
+Why is communication among shift crews important in a treatment plant?
+
+- **A.** So that each crew knows the current process condition, open work and any safety concerns
+- **B.** So that one crew can be held responsible for any problem that the next crew finds in its reports
+- **C.** So that each crew can avoid the work that the previous crew has already completed
+- **D.** So that the plant's logs can be kept on paper rather than in electronic form
+
+**Answer: A. So that each crew knows the current process condition, open work and any safety concerns**
+
+Shift handoffs pass on process conditions, open work and safety concerns. Avoiding finished work or changing the log format are not the main goals of communication.
+
+### 61: Staffing and training (medium)
 
 Why should overtime be tracked alongside equipment problems?
 
-- **A.** Fatigue from long hours can raise the risk of process errors.
-- **B.** Overtime raises the cost of each shift, which can change the budget for spare parts.
-- **C.** Overtime is paid at a higher rate, so the plant should track it.
-- **D.** Overtime tracks each breakdown, since crews log extra hours just when equipment fails.
+- **A.** Overtime raises the cost of each shift, which can change the budget for spare parts.
+- **B.** Fatigue from long hours can raise the risk of process errors.
+- **C.** Overtime tracks each breakdown, since crews log extra hours just when equipment fails.
+- **D.** Overtime is paid at a higher rate, so the plant should track it.
 
-**Answer: A. Fatigue from long hours can raise the risk of process errors.**
+**Answer: B. Fatigue from long hours can raise the risk of process errors.**
 
 Tired crews make more errors. Looking at overtime with process problems can show a staffing cause behind them.
 
-### 61: Supervision, training and labor relations (medium)
+### 62: Staffing and training (easy)
 
-You coach a supervisor who avoids giving corrective feedback. Why does this matter to the program?
+Why does a utility keep training records for its operators?
 
-- **A.** Supervisors are paid by the number of warnings
-- **B.** Problems left alone spread through the crew
-- **C.** The crew will ask for a different manager
-- **D.** Feedback is needed to fill in the time sheet
+- **A.** To show that staff hold the knowledge and credentials their roles require.
+- **B.** To set the resale value of the plant when the owner sells it.
+- **C.** To replace the daily operating log kept at the control panel.
+- **D.** To decide which operator should be assigned the oldest equipment.
 
-**Answer: B. Problems left alone spread through the crew**
+**Answer: A. To show that staff hold the knowledge and credentials their roles require.**
 
-A supervisor who avoids corrective feedback lets performance issues spread and standards slip, so the manager coaches them to address issues, which protects the program.
+Training records document that operators have the qualifications their duties require.
 
-### 62: Supervision, training and labor relations (hard)
+### 63: Training, supervision and leadership (medium)
 
-A manager coaches a supervisor who struggles to hold their crew accountable. What is a useful step?
+Why does a lead evaluate and document employee performance?
 
-- **A.** Model clear expectations and follow-through together
-- **B.** Tell the crew to report to a different supervisor
-- **C.** Wait to see if the supervisor works it out alone
-- **D.** Take over the crew until the results improve
+- **A.** It takes the place of the training program
+- **B.** It is needed to publish a ranking of the crew
+- **C.** It guides development and supports fair personnel decisions
+- **D.** It lets the lead avoid talking with the employee
 
-**Answer: A. Model clear expectations and follow-through together**
+**Answer: C. It guides development and supports fair personnel decisions**
 
-Coaching helps the supervisor set clear expectations and follow through, building the skill rather than removing the person or avoiding accountability.
+Performance evaluation guides training and development and supports fair, defensible personnel decisions such as assignments, recognition, and discipline.
 
-### 63: Supervision, training and labor relations (medium)
+### 64: Training, supervision and leadership (medium)
 
-An employee's attendance has become excessive and is affecting the crew. As supervisor, what is the sound first step?
+You coach an employee whose work quality has slipped. What approach best supports improvement?
 
-- **A.** Wait for the crew to deal with it
-- **B.** Transfer the employee to a crew far away
-- **C.** Discuss the impact and what must improve
-- **D.** Post the absences where the crew can see them
+- **A.** Wait to see if the quality improves without a talk
+- **B.** Give the harder tasks to someone else for good
+- **C.** Compare the employee with the best worker on the crew
+- **D.** Give specific, constructive feedback and a clear path to improve
 
-**Answer: C. Discuss the impact and what must improve**
+**Answer: D. Give specific, constructive feedback and a clear path to improve**
 
-Discussing the impact and the expectation directly with the employee is the sound first step, giving a chance to correct before escalating, which indirect hints do not.
+Specific, constructive feedback with a clear improvement path supports the employee and the work, which public criticism or silence would not achieve.
 
-### 64: Supervision, training and labor relations (hard)
+### 65: Training, supervision and leadership (medium)
 
-A manager motivates staff toward performance goals. What approach tends to work best?
+You plan, prioritize, and assign the week's work for your crews. Which goal guides a sound assignment?
 
-- **A.** Pressure from daily calls about each task
-- **B.** Rewards given to everyone whatever the results
-- **C.** A long list of rules with a penalty for breaking each one
-- **D.** Clear goals, recognition, and support to meet them
+- **A.** Matching skills and resources to priority work
+- **B.** Finishing the easiest work before the hard jobs
+- **C.** Giving each crew the same number of jobs every day
+- **D.** Sending the largest crew to the nearest location
 
-**Answer: D. Clear goals, recognition, and support to meet them**
+**Answer: A. Matching skills and resources to priority work**
 
-People perform best with clear goals, recognition of good work, and the support and tools to succeed, where threats or unreachable targets undercut motivation.
+Matching crew skills and resources to the priority work, done safely and efficiently, is the goal of sound assignment, not uniform or arbitrary allocation.
 
-### 65: Supervision, training and labor relations (medium)
+### 66: Training, supervision and leadership (medium)
 
-A supervisor keeps sending decisions back to the manager. What should the manager do?
+You participate in investigating a possible violation of agency policy by an employee. How should you conduct it?
 
-- **A.** Define what the supervisor may decide and support it
-- **B.** Tell the supervisor to stop asking questions
-- **C.** Make each decision so that the work is not delayed
-- **D.** Take the duties back and give them to someone else
+- **A.** Openly, with updates given to the whole crew
+- **B.** Quickly, using what coworkers say about the employee
+- **C.** Privately, with no notes kept of the interviews
+- **D.** Fairly and factually, documenting findings per agency procedure
 
-**Answer: A. Define what the supervisor may decide and support it**
+**Answer: D. Fairly and factually, documenting findings per agency procedure**
 
-Delegation needs clear authority. Knowing the limits, and being backed up, builds the supervisor's confidence.
+A policy investigation is conducted fairly and factually with documented findings per procedure, which protects the employee's rights and the integrity of the process.
 
-### 66: Supervision, training and labor relations (hard)
+### 67: Safety programs, incident investigation and lockout/tagout (medium)
+
+You assign roles for a confined-space entry your crews will perform. Why must the entrant, attendant, and supervisor each know their duties?
+
+- **A.** The duties are the same, so any one of them can be absent
+- **B.** Each role has duties that a safe entry depends on
+- **C.** The duties are needed to work out each person's pay
+- **D.** The permit is valid only if all three are supervisors
+
+**Answer: B. Each role has duties that a safe entry depends on**
+
+A compliant entry depends on the entrant, attendant, and supervisor each performing their defined, safety-critical duties, so the lead confirms each knows their role.
+
+### 68: Confined space oversight (hard)
+
+Atmospheric testing before entry follows a set order. As supervisor, which order do you confirm the crew uses?
+
+- **A.** Toxics, then flammable gas, then oxygen
+- **B.** Flammable gas, then toxics, then oxygen
+- **C.** Oxygen, then flammable gas, then toxics
+- **D.** Toxics, then oxygen, then flammable gas
+
+**Answer: C. Oxygen, then flammable gas, then toxics**
+
+Oxygen is tested first because the combustible and toxic sensors need adequate oxygen to read correctly, then flammable gas, then toxics, which the supervisor confirms.
+
+### 69: Supervision, training and labor relations (hard)
 
 A skilled employee becomes disengaged and less productive. What is a sound first response from the manager?
 
@@ -862,857 +901,766 @@ A skilled employee becomes disengaged and less productive. What is a sound first
 
 A sound first step is a respectful conversation to understand what changed and how to re-engage the employee before any formal action is considered.
 
-### 67: Supervision, training and labor relations (hard)
+### 70: Supervision, training and labor relations (hard)
 
 A manager must implement a disciplinary process fairly. What principle should guide it?
 
-- **A.** Quick action before the employee can respond
+- **A.** Different steps for employees who are well liked by the staff
 - **B.** Consistent, documented steps applied even-handedly
-- **C.** Different steps for employees who are well liked by the staff
+- **C.** Quick action before the employee can respond
 - **D.** A decision made before the facts are gathered
 
 **Answer: B. Consistent, documented steps applied even-handedly**
 
 Fair discipline follows consistent, documented steps applied even-handedly, which protects both the employee's rights and the agency in any later review.
 
-### 68: Supervision, training and labor relations (medium)
-
-A manager develops the training plan for collection-system personnel. What should the plan be built around?
-
-- **A.** A list of videos that are easy to assign
-- **B.** The subjects that managers studied in college
-- **C.** Required skills, certifications, and job hazards
-- **D.** The courses that are offered free of charge
-
-**Answer: C. Required skills, certifications, and job hazards**
-
-A training plan is built around the skills and certifications the work requires and its hazards, so it closes real gaps rather than filling time with available courses.
-
-### 69: Supervision, training and labor relations (hard)
+### 71: Supervision, training and labor relations (hard)
 
 A manager participates in hiring for a key field position. What should most influence the selection?
 
-- **A.** The lowest salary that the person will accept
-- **B.** A family tie to someone at the agency
-- **C.** The first application that was received
-- **D.** Demonstrated skills, safety record, and fit to the role
+- **A.** Demonstrated skills, safety record, and fit to the role
+- **B.** The first application that was received
+- **C.** The lowest salary that the person will accept
+- **D.** A family tie to someone at the agency
 
-**Answer: D. Demonstrated skills, safety record, and fit to the role**
+**Answer: A. Demonstrated skills, safety record, and fit to the role**
 
 Hiring is driven by demonstrated skills, safety record, and fit to the role so the selected candidate can perform the work safely and well, not by convenience alone.
 
-### 70: Training, supervision and leadership (medium)
+### 72: Supervision, training and labor relations (hard)
 
-A crew member lacks confidence with a new shoring system. As supervisor, how do you respond?
+A manager motivates staff toward performance goals. What approach tends to work best?
 
-- **A.** Move them to a crew that does not use shoring
-- **B.** Arrange hands-on training before field use
-- **C.** Tell them to follow what the others on the crew do
-- **D.** Give them the manual and send them out the next day
+- **A.** A long list of rules with a penalty for breaking each one
+- **B.** Pressure from daily calls about each task
+- **C.** Clear goals, recognition, and support to meet them
+- **D.** Rewards given to everyone whatever the results
 
-**Answer: B. Arrange hands-on training before field use**
+**Answer: C. Clear goals, recognition, and support to meet them**
 
-Arranging hands-on training before field use ensures the worker can set up and use the protective system safely rather than learning it during a live dig.
+People perform best with clear goals, recognition of good work, and the support and tools to succeed, where threats or unreachable targets undercut motivation.
 
-### 71: Training, supervision and leadership (medium)
+### 73: Supervision, training and labor relations (hard)
 
-You coach an employee whose work quality has slipped. What approach best supports improvement?
+A manager coaches a supervisor who struggles to hold their crew accountable. What is a useful step?
 
-- **A.** Give specific, constructive feedback and a clear path to improve
-- **B.** Give the harder tasks to someone else for good
-- **C.** Wait to see if the quality improves without a talk
-- **D.** Compare the employee with the best worker on the crew
+- **A.** Take over the crew until the results improve
+- **B.** Tell the crew to report to a different supervisor
+- **C.** Model clear expectations and follow-through together
+- **D.** Wait to see if the supervisor works it out alone
 
-**Answer: A. Give specific, constructive feedback and a clear path to improve**
+**Answer: C. Model clear expectations and follow-through together**
 
-Specific, constructive feedback with a clear improvement path supports the employee and the work, which public criticism or silence would not achieve.
+Coaching helps the supervisor set clear expectations and follow through, building the skill rather than removing the person or avoiding accountability.
 
-### 72: Training, supervision and leadership (hard)
+### 74: Supervision, training and labor relations (medium)
 
-A lead gives an employee constructive feedback after a mistake. What makes the feedback effective?
+An employee's attendance has become excessive and is affecting the crew. As supervisor, what is the sound first step?
 
-- **A.** It is saved for the yearly review and kept general
-- **B.** It is given in front of the crew as an example
-- **C.** It is specific, timely, and focused on improvement
-- **D.** It focuses on the employee's personality
+- **A.** Transfer the employee to a crew far away
+- **B.** Discuss the impact and what must improve
+- **C.** Post the absences where the crew can see them
+- **D.** Wait for the crew to deal with it
 
-**Answer: C. It is specific, timely, and focused on improvement**
+**Answer: B. Discuss the impact and what must improve**
 
-Effective feedback is specific, timely, and aimed at improvement, so the employee understands what to change without being demeaned or left guessing.
+Discussing the impact and the expectation directly with the employee is the sound first step, giving a chance to correct before escalating, which indirect hints do not.
 
-### 73: Training, supervision and leadership (medium)
+### 75: Supervision, training and labor relations (medium)
 
-A new employee is onboarding to field crews. What should the lead ensure is covered first?
+A supervisor keeps sending decisions back to the manager. What should the manager do?
 
-- **A.** The agency's budget process and purchasing rules
-- **B.** The history of the system and its older pipes
-- **C.** Confined space and traffic safety
-- **D.** The names of the managers in each division
+- **A.** Define what the supervisor may decide and support it
+- **B.** Make each decision so that the work is not delayed
+- **C.** Take the duties back and give them to someone else
+- **D.** Tell the supervisor to stop asking questions
 
-**Answer: C. Confined space and traffic safety**
+**Answer: A. Define what the supervisor may decide and support it**
 
-Onboarding leads with life-safety practices, confined space, traffic, and excavation, because those hazards are present from the new worker's first day.
+Delegation needs clear authority. Knowing the limits, and being backed up, builds the supervisor's confidence.
 
-### 74: Training, supervision and leadership (medium)
+### 76: Supervision, training and labor relations (medium)
 
-Why does a lead evaluate and document employee performance?
+You coach a supervisor who avoids giving corrective feedback. Why does this matter to the program?
 
-- **A.** It is needed to publish a ranking of the crew
-- **B.** It guides development and supports fair personnel decisions
-- **C.** It lets the lead avoid talking with the employee
-- **D.** It takes the place of the training program
+- **A.** Supervisors are paid by the number of warnings
+- **B.** The crew will ask for a different manager
+- **C.** Feedback is needed to fill in the time sheet
+- **D.** Problems left alone spread through the crew
 
-**Answer: B. It guides development and supports fair personnel decisions**
+**Answer: D. Problems left alone spread through the crew**
 
-Performance evaluation guides training and development and supports fair, defensible personnel decisions such as assignments, recognition, and discipline.
+A supervisor who avoids corrective feedback lets performance issues spread and standards slip, so the manager coaches them to address issues, which protects the program.
 
-### 75: Training, supervision and leadership (medium)
+### 77: Supervision, training and labor relations (medium)
 
-You plan, prioritize, and assign the week's work for your crews. Which goal guides a sound assignment?
+A capable employee is ready for more responsibility. As manager, how do you develop them?
 
-- **A.** Matching skills and resources to priority work
-- **B.** Giving each crew the same number of jobs every day
-- **C.** Sending the largest crew to the nearest location
-- **D.** Finishing the easiest work before the hard jobs
+- **A.** Stretch assignments, mentoring, and a clear path
+- **B.** A promise of promotion with no date
+- **C.** More of the same work at a faster pace
+- **D.** A new title with no change in the duties
 
-**Answer: A. Matching skills and resources to priority work**
+**Answer: A. Stretch assignments, mentoring, and a clear path**
 
-Matching crew skills and resources to the priority work, done safely and efficiently, is the goal of sound assignment, not uniform or arbitrary allocation.
+Developing a ready employee with stretch assignments, mentoring, and a path builds capacity and retention, where holding them back or promoting without support serves neither.
 
-### 76: Training, supervision and leadership (medium)
+### 78: Supervision, training and labor relations (medium)
 
-You participate in investigating a possible violation of agency policy by an employee. How should you conduct it?
+You assign, evaluate, and supervise crew work across the program. What makes supervision effective at this level?
 
-- **A.** Openly, with updates given to the whole crew
-- **B.** Privately, with no notes kept of the interviews
-- **C.** Quickly, using what coworkers say about the employee
-- **D.** Fairly and factually, documenting findings per agency procedure
+- **A.** The same task given to the same person each day of the week
+- **B.** Little contact, so that crews can work alone
+- **C.** Daily reports on how each hour was spent
+- **D.** Clear expectations, fair evaluation, and support
 
-**Answer: D. Fairly and factually, documenting findings per agency procedure**
+**Answer: D. Clear expectations, fair evaluation, and support**
 
-A policy investigation is conducted fairly and factually with documented findings per procedure, which protects the employee's rights and the integrity of the process.
+Effective supervision sets clear expectations, evaluates fairly, and supports safe work, where doing the work for crews or avoiding evaluation undermines performance.
 
-### 77: Accident investigation, training and traffic safety (hard)
-
-A manager reviews a crew's traffic setup during an unannounced site visit and finds it deficient. What is the sound response?
-
-- **A.** Correct it on the spot and coach the crew
-- **B.** Send the crew home and cancel the project
-- **C.** Leave it, because the work is nearly finished
-- **D.** Take photos and mention it at the next review
-
-**Answer: A. Correct it on the spot and coach the crew**
-
-A deficient traffic setup is corrected on the spot to protect the crew and public and the crew is coached, since leaving a known hazard in place to spare feelings is unacceptable.
-
-### 78: Accident investigation, training and traffic safety (medium)
-
-How can a manager tell whether safety training changed what crews do?
-
-- **A.** Ask the trainer if the class went well
-- **B.** Check that the training budget was all spent
-- **C.** Count the certificates that were handed out
-- **D.** Compare field observations before and after
-
-**Answer: D. Compare field observations before and after**
-
-Seeing the skill used on the job is stronger evidence than attendance or a test score.
-
-### 79: Accident investigation, training and traffic safety (medium)
-
-A manager must ensure a new regulation is reflected in the agency's safety training. Why update training promptly?
-
-- **A.** The old training is no longer kept on file
-- **B.** Training must be changed on the first of each month
-- **C.** Crews must work to the current legal requirements
-- **D.** New rules apply only to workers hired afterward
-
-**Answer: C. Crews must work to the current legal requirements**
-
-Training is updated promptly when rules change so crews work to the current legal requirements, since outdated training leaves both workers and the agency exposed.
-
-### 80: Accident investigation, training and traffic safety (hard)
+### 79: Accident investigation, training and traffic safety (hard)
 
 A manager must decide how to respond to repeated unsafe shortcuts by one crew. What is the sound step?
 
-- **A.** Give the crew the hardest jobs as a penalty
-- **B.** Investigate why and address the cause and the behavior
-- **C.** Move each member of the crew to a new team
-- **D.** Overlook it if the crew is meeting its targets
+- **A.** Move each member of the crew to a new team
+- **B.** Overlook it if the crew is meeting its targets
+- **C.** Investigate why and address the cause and the behavior
+- **D.** Give the crew the hardest jobs as a penalty
 
-**Answer: B. Investigate why and address the cause and the behavior**
+**Answer: C. Investigate why and address the cause and the behavior**
 
 Repeated unsafe shortcuts are addressed by finding why they happen, whether pressure, tools, or training, and correcting both the cause and the behavior before someone is hurt.
 
-### 81: Accident investigation, training and traffic safety (medium)
+### 80: Accident investigation, training and traffic safety (medium)
 
-A manager must ensure new field employees receive safety orientation before fieldwork. Why prioritize that?
+A manager must ensure a new regulation is reflected in the agency's safety training. Why update training promptly?
 
-- **A.** Orientation is needed before pay can begin
-- **B.** Collection hazards are present from the first day
-- **C.** New workers are not allowed to ask for it later in the year
-- **D.** New workers learn faster than the older ones
+- **A.** New rules apply only to workers hired afterward
+- **B.** Crews must work to the current legal requirements
+- **C.** The old training is no longer kept on file
+- **D.** Training must be changed on the first of each month
 
-**Answer: B. Collection hazards are present from the first day**
+**Answer: B. Crews must work to the current legal requirements**
 
-New employees face confined-space, traffic, and excavation hazards from their first field day, so safety orientation is completed before they are sent out to work.
+Training is updated promptly when rules change so crews work to the current legal requirements, since outdated training leaves both workers and the agency exposed.
 
-### 82: Utility management duties (medium)
+### 81: Accident investigation, training and traffic safety (hard)
 
-A new operator asks where the required discharge limits for the plant are written down. Where should the supervisor point?
+A pattern of similar injuries appears across several crews. As manager, what does the pattern call for?
 
-- **A.** The break-room posting of the work schedule
-- **B.** The vendor catalog for the chemical feed pump
-- **C.** The facility waste discharge permit document
-- **D.** The plant's monthly electric usage file
+- **A.** A separate warning to each of the crews
+- **B.** A shared cause that needs a program-level fix
+- **C.** A run of bad luck that will even out over time
+- **D.** A change in how the injuries are counted
 
-**Answer: C. The facility waste discharge permit document**
+**Answer: B. A shared cause that needs a program-level fix**
 
-Effluent limits and monitoring requirements are stated in the facility permit.
+A pattern across crews points to a systemic cause, so the manager seeks a program-level correction rather than treating each injury as isolated or blaming one worker.
 
-### 83: Facility Management (medium)
+### 82: Developing and overseeing safety programs (hard)
 
-A plant needs a pump that delivers a nearly constant metered flow of polymer against varying backpressure. Which pump type best fits?
+You review whether safety training is current across active crews. Which gap most increases risk if unaddressed?
 
-- **A.** A radial non-clog solids pump
-- **B.** A standard centrifugal transfer pump
-- **C.** A low-head axial propeller pump
-- **D.** A positive displacement metering pump
+- **A.** An old version of the agency's logo on its forms
+- **B.** A missed class on the purchasing rules
+- **C.** Lapsed confined space or gas monitor training
+- **D.** An overdue refresher on the phone system
 
-**Answer: D. A positive displacement metering pump**
+**Answer: C. Lapsed confined space or gas monitor training**
 
-A positive displacement pump delivers a nearly fixed volume per stroke, holding flow steady despite backpressure changes.
+Lapsed confined-space or gas-monitoring training leaves active crews doing high-hazard work without current competency, which is the gap that most raises risk.
 
-### 84: Facility Management (medium)
-
-An operator notices a packed-gland sewage pump with no drip from the packing and a hot gland. What does this most likely indicate?
-
-- **A.** Packing adjusted too tight, restricting the cooling flow
-- **B.** Suction line air leak reducing the pump flow
-- **C.** Packing adjusted too loose, letting air leak into the stuffing box
-- **D.** Discharge valve closed against the running pump
-
-**Answer: A. Packing adjusted too tight, restricting the cooling flow**
-
-Packing needs a slight drip for lubrication and cooling; a dry, hot gland usually means it is over-tightened.
-
-### 85: Facility Management (medium)
-
-Over several months a sewage pump delivers steadily less flow at the same speed and discharge head, with no valve or control changes. Which cause is most consistent?
-
-- **A.** Progressive impeller and wear-ring wear reducing capacity
-- **B.** A gradual rise in the level of the wet well over the same few months
-- **C.** A one-time blockage lodged against the impeller eye
-- **D.** A new throttle setting left on the discharge valve
-
-**Answer: A. Progressive impeller and wear-ring wear reducing capacity**
-
-Gradual loss of capacity at the same conditions points to impeller and wear-ring wear widening internal clearances.
-
-### 86: Facility Management (easy)
-
-An operator wants to avoid cavitation in a centrifugal sewage pump. Which condition most directly protects against it?
-
-- **A.** Keeping the wet well drawn down as low as the controls will allow
-- **B.** Keeping available suction head above the pump's requirement
-- **C.** Keeping the wet well drawn down to its lowest level
-- **D.** Keeping the discharge valve throttled during each run
-
-**Answer: B. Keeping available suction head above the pump's requirement**
-
-Cavitation is avoided when the net positive suction head available stays above what the pump requires.
-
-### 87: Facility Management (medium)
-
-A pump mounted above the wet well relies on suction lift. Why is there a practical limit to how high it can lift water on the suction side?
-
-- **A.** Pipe material sets the maximum suction lift value
-- **B.** Discharge head sets the maximum suction lift value
-- **C.** Atmospheric pressure limits the achievable suction lift
-- **D.** Motor horsepower sets the maximum suction lift value
-
-**Answer: C. Atmospheric pressure limits the achievable suction lift**
-
-Suction lift is limited by atmospheric pressure, which can support a water column of only limited height.
-
-### 88: Facility Management (hard)
+### 83: Facility Management (hard)
 
 A superintendent wants to judge whether the plant's energy use is reasonable. Which comparison gives the most useful context?
 
 - **A.** The number of operators against the plant's bed count
-- **B.** The largest motor's rating against its nameplate value
-- **C.** Total monthly energy bills against last year's totals
+- **B.** Total monthly energy bills against last year's totals
+- **C.** The largest motor's rating against its nameplate value
 - **D.** Energy per unit of flow and load against similar plants
 
 **Answer: D. Energy per unit of flow and load against similar plants**
 
 Normalizing energy by flow and load allows meaningful benchmarking against comparable facilities.
 
-### 89: Facility Management (easy)
+### 84: Facility Management (easy)
 
-Which pump type is best for metering a chemical?
+An operator wants to avoid cavitation in a centrifugal sewage pump. Which condition most directly protects against it?
 
-- **A.** Axial flow pump
-- **B.** Diaphragm pump
-- **C.** Airlift pump
-- **D.** Centrifugal pump
+- **A.** Keeping available suction head above the pump's requirement
+- **B.** Keeping the wet well drawn down to its lowest level
+- **C.** Keeping the discharge valve throttled during each run
+- **D.** Keeping the wet well drawn down as low as the controls will allow
 
-**Answer: B. Diaphragm pump**
+**Answer: A. Keeping available suction head above the pump's requirement**
 
-A positive displacement pump gives a set volume with each stroke.
+Cavitation is avoided when the net positive suction head available stays above what the pump requires.
 
-### 90: Facility Management (medium)
+### 85: Facility Management (medium)
 
-What must never be done to a positive displacement pump?
+A plant needs a pump that delivers a nearly constant metered flow of polymer against varying backpressure. Which pump type best fits?
 
-- **A.** Run it against a closed discharge valve
-- **B.** Run it at a speed below its rating
-- **C.** Run it with a relief valve installed
-- **D.** Run it with the suction valve open
+- **A.** A positive displacement metering pump
+- **B.** A standard centrifugal transfer pump
+- **C.** A radial non-clog solids pump
+- **D.** A low-head axial propeller pump
 
-**Answer: A. Run it against a closed discharge valve**
+**Answer: A. A positive displacement metering pump**
 
-Pressure rises until something breaks. A relief valve protects the pump and pipe.
+A positive displacement pump delivers a nearly fixed volume per stroke, holding flow steady despite backpressure changes.
 
-### 91: Facility Management (medium)
+### 86: Facility Management (medium)
 
-Which pump lifts sludge or return flow with a rotating open screw?
+A pump mounted above the wet well relies on suction lift. Why is there a practical limit to how high it can lift water on the suction side?
 
-- **A.** Turbine pump
-- **B.** Peristaltic pump
-- **C.** Screw pump
-- **D.** Piston pump
+- **A.** Motor horsepower sets the maximum suction lift value
+- **B.** Atmospheric pressure limits the achievable suction lift
+- **C.** Pipe material sets the maximum suction lift value
+- **D.** Discharge head sets the maximum suction lift value
 
-**Answer: C. Screw pump**
+**Answer: B. Atmospheric pressure limits the achievable suction lift**
 
-Screw pumps move large flows at low head and handle solids well.
+Suction lift is limited by atmospheric pressure, which can support a water column of only limited height.
 
-### 92: Facility Management (easy)
+### 87: Facility Management (medium)
 
-What does a loud rattling sound like gravel in a pump most often mean?
+An operator compares a flooded-suction installation with a suction-lift installation at startup. How do they differ?
 
-- **A.** Normal wear
-- **B.** Low voltage
-- **C.** A new bearing
-- **D.** Cavitation
+- **A.** Both fill by gravity once the impeller begins to spin
+- **B.** Flooded suction needs priming; suction lift fills by gravity
+- **C.** Flooded suction fills by gravity; suction lift needs priming
+- **D.** Both need priming before the impeller will move water
 
-**Answer: D. Cavitation**
+**Answer: C. Flooded suction fills by gravity; suction lift needs priming**
 
-Vapor bubbles collapse inside the pump. Check the suction level, strainer and valve.
+With the source above the inlet, flooded suction fills by gravity; a suction-lift pump and line must be primed first.
 
-### 93: Facility Management (easy)
+### 88: Facility Management (easy)
 
 A lift station pump short-cycles after a control change, starting more often with shorter runs at unchanged inflow. Which setpoint change explains it?
 
-- **A.** The start-to-stop level band was widened
-- **B.** The running pump capacity was reduced
-- **C.** The inflow rate to the wet well increased
+- **A.** The running pump capacity was reduced
+- **B.** The inflow rate to the wet well increased
+- **C.** The start-to-stop level band was widened
 - **D.** The start-to-stop level band was narrowed
 
 **Answer: D. The start-to-stop level band was narrowed**
 
 A narrower level band means less volume per fill and drawdown, shortening both the off and run times.
 
-### 94: Facility Management (easy)
-
-What is an hour meter on a pump used for?
-
-- **A.** To count the operators' working hours
-- **B.** To show the flow leaving the station
-- **C.** To track how long the pump has run
-- **D.** To set the time that the pump starts
-
-**Answer: C. To track how long the pump has run**
-
-Run time shows changes in performance and helps schedule maintenance.
-
-### 95: Facility Management (medium)
-
-An operator compares a flooded-suction installation with a suction-lift installation at startup. How do they differ?
-
-- **A.** Flooded suction fills by gravity; suction lift needs priming
-- **B.** Flooded suction needs priming; suction lift fills by gravity
-- **C.** Both need priming before the impeller will move water
-- **D.** Both fill by gravity once the impeller begins to spin
-
-**Answer: A. Flooded suction fills by gravity; suction lift needs priming**
-
-With the source above the inlet, flooded suction fills by gravity; a suction-lift pump and line must be primed first.
-
-### 96: Facility Management (medium)
+### 89: Facility Management (medium)
 
 Which control keeps a lift station pump from running dry?
 
-- **A.** A high-level alarm that calls the operator on duty
+- **A.** An hour meter that shows the total run time
 - **B.** A low-level cutoff that stops the pump
-- **C.** An hour meter that shows the total run time
-- **D.** A check valve that closes when the pump stops
+- **C.** A check valve that closes when the pump stops
+- **D.** A high-level alarm that calls the operator on duty
 
 **Answer: B. A low-level cutoff that stops the pump**
 
 A low-level cutoff stops the pump before air is drawn in; a high-level alarm serves a different purpose.
 
-### 97: Facility Management (easy)
+### 90: Facility Management (easy)
 
-What does the term lead pump mean in a station with two pumps?
+What is an hour meter on a pump used for?
 
-- **A.** The pump that runs backward
-- **B.** The pump that is larger
-- **C.** The pump that is newer
-- **D.** The pump that starts first
+- **A.** To track how long the pump has run
+- **B.** To show the flow leaving the station
+- **C.** To set the time that the pump starts
+- **D.** To count the operators' working hours
 
-**Answer: D. The pump that starts first**
+**Answer: A. To track how long the pump has run**
 
-The lead pump starts at the first level and the lag pump helps if the level keeps rising.
+Run time shows changes in performance and helps schedule maintenance.
 
-### 98: Repair/replacement decisions and computerized systems (medium)
+### 91: Facility Management (medium)
 
-Historical maintenance and property records are researched before a planned replacement. What is the main benefit?
+What may happen if the low-level float fails and a pump keeps running?
 
-- **A.** They show how much the contractor will charge for the job
-- **B.** They reveal past repairs, conflicts, and access issues
-- **C.** They give the current flow in the pipe to be replaced
-- **D.** They let the project skip the utility locate request
+- **A.** The pump can raise the level to the alarm
+- **B.** The pump can turn itself into a standby unit
+- **C.** The pump can lose prime and overheat
+- **D.** The pump can fill the wet well again
 
-**Answer: B. They reveal past repairs, conflicts, and access issues**
+**Answer: C. The pump can lose prime and overheat**
 
-Reviewing past repairs, utility conflicts, and access constraints lets the lead plan a replacement that avoids repeating old problems and surprises.
+Running dry removes cooling and lubrication, which damages seals and bearings.
 
-### 99: Repair/replacement decisions and computerized systems (hard)
+### 92: Facility Management (medium)
 
-You compare life-cycle cost of repeated point repairs versus one replacement on a failing run. What makes replacement the better value here?
+What should an operator check when a pump runs but the level does not drop?
 
-- **A.** Recurring repairs cost more than a single renewal
-- **B.** The point repairs were made by the agency's own crews
-- **C.** The run is located in a street that will be repaved
-- **D.** The replacement can be paid for in a single budget year
+- **A.** The paint and lettering on the hatch
+- **B.** The date on the last inspection tag
+- **C.** The amount of diesel in the generator
+- **D.** A closed valve, a clog or an air lock
 
-**Answer: A. Recurring repairs cost more than a single renewal**
+**Answer: D. A closed valve, a clog or an air lock**
 
-When the running cost of repeated repairs and overflows exceeds the cost of one renewal, replacement is the sounder long-term value for that failing run.
+If the motor turns but the flow is low, something is stopping the liquid from moving.
 
-### 100: Repair/replacement decisions and computerized systems (hard)
+### 93: Facility Management (easy)
 
-CCTV and condition data indicate widespread structural failure along a run. What does that support?
+What causes the high-level alarm float to trip?
 
-- **A.** A yearly smoke test in place of more camera work
-- **B.** Cleaning with a larger nozzle at a higher pressure
-- **C.** Rehabilitation or replacement of the run
-- **D.** A lower priority until the pipe has failed
+- **A.** The pump turns off at its normal level
+- **B.** The generator starts its weekly test
+- **C.** The float is lifted out by the operator
+- **D.** The level rises to the float and tilts it
 
-**Answer: C. Rehabilitation or replacement of the run**
+**Answer: D. The level rises to the float and tilts it**
 
-Pervasive structural defects point to lining or replacing the segment; continued cleaning will not restore a pipe that has lost integrity.
+The float switch closes when the rising level tilts it, which signals that the pumps are not keeping up.
 
-### 101: Repair/replacement decisions and computerized systems (hard)
+### 94: Facility Management (medium)
 
-How does a lead use SCADA trends from a lift station to make maintenance decisions?
+What does a pump that vibrates more than usual suggest?
 
-- **A.** Falling run times show that the pumps are wearing out
-- **B.** Steady run times show that the force main is blocked
-- **C.** Run times show how much grease is in the wet well
-- **D.** Rising run times can flag I/I or a developing fault
+- **A.** A valve that has been fully opened
+- **B.** A motor that is running at low cost
+- **C.** A clog, worn bearing or misalignment
+- **D.** A wet well that has just been cleaned
 
-**Answer: D. Rising run times can flag I/I or a developing fault**
+**Answer: C. A clog, worn bearing or misalignment**
 
-SCADA run-time and level trends reveal added inflow or a developing mechanical problem, prompting inspection or maintenance before a failure.
+Rags on the impeller, bad bearings and poor alignment all cause vibration and need attention.
 
-### 102: Repair/replacement decisions and computerized systems (medium)
+### 95: Facility Management (medium)
 
-Why does a lead rely on GIS and historical records when planning a rehabilitation project?
+A plant's effluent pumps are 25 years old and run well. A failure would put the plant out of compliance within an hour. How should they rank for renewal?
 
-- **A.** They list the contractors who are likely to bid
-- **B.** They show pipe age, material, and failure history
-- **C.** They show the current flow and the depth of sewage
-- **D.** They give the exact cost of the new pipe
+- **A.** High, since the effect of a failure is severe
+- **B.** Low, since they have run well for many years
+- **C.** Low, since a failure would be quickly noticed
+- **D.** Middle, since age and condition cancel out
 
-**Answer: B. They show pipe age, material, and failure history**
+**Answer: A. High, since the effect of a failure is severe**
 
-GIS and historical records reveal where old, failure-prone pipe is, so rehabilitation can be targeted to the segments that most need it.
+Risk includes consequence. A pump that can cause a violation within an hour ranks high, even if it runs well.
 
-### 103: Repair/replacement decisions and computerized systems (hard)
+### 96: Facility Management (medium)
 
-A lead evaluates whether to pothole before a repair dig in a congested corridor. What justifies potholing?
+A plant relies on one influent flow meter for its permit reports. What makes the best backup?
 
-- **A.** Speeding up the excavation by using a larger bucket
-- **B.** Finding the soil type for the pavement design
-- **C.** Confirming utility depths to avoid a strike
-- **D.** Meeting the rule that each trench needs two holes
+- **A.** A spare meter of the same type kept in the storeroom
+- **B.** A second way to measure flow, checked against the first
+- **C.** A larger meter that covers twice the range of the first
+- **D.** A written estimate of flow based on last year's average
 
-**Answer: C. Confirming utility depths to avoid a strike**
+**Answer: B. A second way to measure flow, checked against the first**
 
-Potholing exposes and confirms the depth of crossing utilities so the repair excavation avoids striking them in a congested corridor.
+A separate method shows drift in the main meter and fills in when it fails.
 
-### 104: Repair/replacement decisions and computerized systems (hard)
+### 97: Facility Management (medium)
 
-A segment shows a sag holding standing water plus several open joints on CCTV. As lead, which remedy fits the defect pattern?
+Which question should a management-of-change review answer before a new polymer is used?
 
-- **A.** Replacement or repair that corrects grade and seals joints
-- **B.** Root cutting followed by a heavier dose of root foam
-- **C.** A shorter cleaning cycle with a larger jetting nozzle
-- **D.** A flexible liner that follows the sag and the open joints
+- **A.** What discount applies to a full truckload of it
+- **B.** Which operator suggested it and how long ago
+- **C.** How many plants of the same size have bought it
+- **D.** What could it do to the process, staff and permit
 
-**Answer: A. Replacement or repair that corrects grade and seals joints**
+**Answer: D. What could it do to the process, staff and permit**
 
-A sag with open joints is a structural and grade problem, so correcting the line by replacement or point repair addresses it where cleaning cannot.
+The review looks for effects on treatment, safety and compliance before the change is made.
 
-### 105: Repair/replacement decisions and computerized systems (medium)
+### 98: Facility Management (medium)
 
-Your crew finds a repair is larger than the work order described once the pipe is exposed. As lead on call, what is the right action?
+A superintendent wants operators to report small process problems early. Which response builds that habit?
 
-- **A.** Finish the repair as written and note the change later
-- **B.** Let the crew decide how far to extend the work
-- **C.** Reassess the scope and resources before going on
-- **D.** Close the trench and wait for the next scheduled visit
+- **A.** Ask them to report only what they can prove
+- **B.** Thank them, look into it and share the result
+- **C.** Send the report back until it has a solution
+- **D.** Log their name each time and count the reports
 
-**Answer: C. Reassess the scope and resources before going on**
+**Answer: B. Thank them, look into it and share the result**
 
-Field conditions that exceed the planned scope require reassessing resources and the plan so the repair is done correctly and safely, not forced to the old estimate.
+People keep reporting when they see that it leads to action.
 
-### 106: Repair/replacement decisions and computerized systems (hard)
+### 99: Facility Management (medium)
 
-A segment's condition grade worsens across successive inspections. What does that trend indicate?
+Energy use per million gallons has risen for a year while flow and load stayed level. Which equipment should be reviewed first?
 
-- **A.** Normal settling that needs no change to the plan
-- **B.** A change in the camera's resolution between the runs
-- **C.** A line that is being cleaned more often than needed
-- **D.** Deterioration that should move it up the repair list
+- **A.** Blowers and diffusers
+- **B.** Clarifier drives and skimmers
+- **C.** Samplers and flow recorders
+- **D.** Bar screens and grit washers
 
-**Answer: D. Deterioration that should move it up the repair list**
+**Answer: A. Blowers and diffusers**
 
-A worsening condition grade over time shows active deterioration, which raises the segment's priority in the repair and capital program.
+Aeration uses the most power at an activated sludge plant, so fouled diffusers and worn blowers show there first.
 
-### 107: Repair/replacement decisions and computerized systems (hard)
+### 100: Facility Management (medium)
 
-A lead must sequence three graded defects for repair. What ordering is sound?
+A storm is forecast to reach the plant in 48 hours. Which step belongs at the top of the list?
 
-- **A.** Worst structural risk first, then by severity
-- **B.** Least severe first, so that more repairs get finished
-- **C.** Newest defect first, then by the date of the video
-- **D.** Shortest segment first, then by distance from the yard
+- **A.** Collect the month's permit samples ahead of time
+- **B.** Raise the chlorine dose for the next 48 hours
+- **C.** Fill fuel tanks and test the generators under load
+- **D.** Send the night shift home to rest until the storm ends
 
-**Answer: A. Worst structural risk first, then by severity**
+**Answer: C. Fill fuel tanks and test the generators under load**
 
-Defects are sequenced by structural risk and severity so the ones most likely to fail or cause an overflow are addressed first.
+Power is lost in most hurricanes, and treatment depends on standby power that works.
 
-### 108: Repair/replacement decisions and computerized systems (medium)
+### 101: Facility Management (medium)
 
-Before a crew digs to repair a main in a utility corridor, what must the lead confirm is done?
+A lab contract is up for renewal. What must the new laboratory have before it runs permit samples?
 
-- **A.** That the spoil pile has been covered with a tarp
-- **B.** A one-call locate with utilities marked
-- **C.** That the street has been repaved within the last year
-- **D.** That the main has been filled with water and tested
+- **A.** An office within the same county as the plant
+- **B.** A price that is below that of the old laboratory
+- **C.** A courier who can collect samples on weekends
+- **D.** Certification for each test the permit requires
 
-**Answer: B. A one-call locate with utilities marked**
+**Answer: D. Certification for each test the permit requires**
 
-The lead confirms the one-call locate is complete and utilities are marked before excavation so the dig does not strike a buried line.
+Florida accepts permit results only from a laboratory certified for those tests.
 
-### 109: Repair/replacement decisions and computerized systems (hard)
+### 102: Facility Management (medium)
 
-A lead sets preventive maintenance intervals across many crews. What makes the schedule effective?
+Why is a wet-weather operating plan written before the rainy season?
 
-- **A.** Intervals that change with the number of staff on duty
-- **B.** Intervals set by the order in which streets were built
-- **C.** One fixed interval so that each crew has the same workload
-- **D.** Risk-based intervals matched to each line's history
+- **A.** So the permit limits can be raised during storms
+- **B.** So staff know which steps to take at each flow
+- **C.** So staff can leave the plant once the flow is high
+- **D.** So the plant can stop sampling when flow is high
 
-**Answer: D. Risk-based intervals matched to each line's history**
+**Answer: B. So staff know which steps to take at each flow**
 
-An effective program sets risk-based intervals so trouble-prone lines get frequent attention while sound lines are not needlessly over-serviced.
+Set steps for each flow level protect the biology when there is little time to decide.
 
-### 110: Repair/replacement decisions and computerized systems (hard)
+### 103: Facility Management (easy)
 
-A consultant recommends CIPP lining for a cracked but structurally sound run. As lead reviewing the recommendation, what do you confirm fits the method?
+A filter rehabilitation needs the plant to run at reduced capacity for six weeks. When should it be scheduled?
 
-- **A.** The host pipe has collapsed and will be opened by the liner as it cures
-- **B.** The run is free of laterals and has not been cleaned before
-- **C.** The host pipe holds shape and the defect suits a cured liner
-- **D.** The liner will add slope where the pipe has settled
+- **A.** In the month when the budget year comes to an end
+- **B.** In the week right after new operators are hired
+- **C.** In the season with the lowest expected flow
+- **D.** In the season when storms bring the most flow
 
-**Answer: C. The host pipe holds shape and the defect suits a cured liner**
+**Answer: C. In the season with the lowest expected flow**
 
-CIPP suits a pipe that still holds its shape with sealable defects; a collapsed or badly deformed pipe or a need for more capacity points to another method.
+Work that cuts capacity is planned for the time when the plant can spare it.
 
-### 111: Repair/replacement decisions and computerized systems (hard)
+### 104: Facility Management (medium)
 
-Your condition data lets you rank many defects for a limited repair budget. Which defects do you fund first?
+Two suppliers offer the same chemical at different strengths and prices. How should they be compared?
 
-- **A.** Defects on the shortest segments, to finish more repairs in the year
-- **B.** Flow-restricting structural defects that risk an overflow
-- **C.** Defects near public buildings, whatever the grade
-- **D.** Defects that were logged first, in the order of the date
+- **A.** By cost per pound of active chemical delivered
+- **B.** By cost per gallon as it is shown on the quote
+- **C.** By the number of years each one has been in business
+- **D.** By the size of the drum or tote that is offered
 
-**Answer: B. Flow-restricting structural defects that risk an overflow**
+**Answer: A. By cost per pound of active chemical delivered**
 
-Funding the structural, flow-restricting defects first targets the ones most likely to cause an overflow, which is the responsible use of a limited budget.
+Strength changes how much active chemical each gallon holds.
 
-### 112: Repair/replacement decisions and computerized systems (medium)
+### 105: Facility Management (medium)
 
-A CMMS report shows several segments overdue for inspection. How should a lead act on it?
+A maintenance backlog has doubled in a year. What should the manager look at first?
 
-- **A.** Reprioritize and schedule the overdue segments
-- **B.** Close the overdue items so that the report is up to date
-- **C.** Assign the overdue segments to the newest employee
-- **D.** Wait for the next report to see if the list gets shorter
+- **A.** Which overdue jobs would be easiest to close
+- **B.** How long each mechanic has worked at the plant
+- **C.** Which overdue jobs carry the most risk
+- **D.** How the backlog can be left out of the report
 
-**Answer: A. Reprioritize and schedule the overdue segments**
+**Answer: C. Which overdue jobs carry the most risk**
 
-A CMMS overdue report is used to reprioritize and schedule the lagging work so inspection and maintenance stay on track, not to hide the backlog.
+Ranking the overdue work by risk protects the plant while staffing is sorted out.
 
-### 113: Repair/replacement decisions and computerized systems (hard)
+### 106: Facility Management (easy)
 
-You weigh pipe bursting against open-cut for replacing a deteriorated 10-inch main under a paved arterial. What favors bursting?
+What makes a spare parts list for critical equipment useful?
 
-- **A.** Less surface disruption and faster restoration
-- **B.** Better access to the soil around the pipe for testing
-- **C.** The ability to correct a sag in the old pipe's grade
-- **D.** Lower cost when many laterals must be dug up and rejoined
+- **A.** It lists parts by the date that each was last cleaned
+- **B.** It shows the part, its price and its country of origin
+- **C.** It lists the parts that have not been used in ten years
+- **D.** It shows the part, the lead time and where it is kept
 
-**Answer: A. Less surface disruption and faster restoration**
+**Answer: D. It shows the part, the lead time and where it is kept**
 
-Bursting replaces the pipe through small pits with little surface disruption, which is a strong advantage under a busy paved arterial versus open-cut.
+Staff need to know what is on hand, where it is and how long a new one takes.
 
-### 114: Supervising cleaning, preventive maintenance and root/FOG control (hard)
+### 107: Facility Management (hard)
 
-A crew lead must decide whether a recurring blockage needs repair rather than more cleaning. What supports that call?
+A contractor will tie new piping into a live effluent line. What should the superintendent require in writing?
 
-- **A.** A resident's report that the street smells after rain
-- **B.** A map showing that the segment is near a busy street
-- **C.** CCTV showing a structural defect behind the blockage
-- **D.** A record showing that two crews have cleaned it
+- **A.** A step-by-step plan with a way to stop and recover
+- **B.** A copy of the contractor's price for the pipe work
+- **C.** A list of the other plants the contractor has worked at
+- **D.** A promise that the job will take less than one shift
 
-**Answer: C. CCTV showing a structural defect behind the blockage**
+**Answer: A. A step-by-step plan with a way to stop and recover**
 
-When inspection reveals a structural cause behind repeat blockages, the decision shifts from cleaning to repair or rehabilitation of that segment.
+A tie-in plan covers isolation, bypass, timing and what happens if the work runs late.
 
-### 115: Supervising cleaning, preventive maintenance and root/FOG control (hard)
+### 108: Facility Management (easy)
 
-You must decide whether to keep cleaning a segment or recommend rehabilitation. Which data best informs that call?
+An operator's log says "adjusted RAS" with no other detail. Why is this entry weak?
 
-- **A.** The number of hours the cleaning crew has spent on the segment
-- **B.** CCTV condition grades combined with the blockage history
-- **C.** The resale value of the homes along the street above the pipe
-- **D.** The age of the pipe taken from the original drawing alone
+- **A.** It was made by an operator and not by a manager
+- **B.** It does not say from what, to what or why
+- **C.** It uses an abbreviation in place of full words
+- **D.** It was written by hand and not typed in the system
 
-**Answer: B. CCTV condition grades combined with the blockage history**
+**Answer: B. It does not say from what, to what or why**
 
-Pairing graded CCTV condition with the repeat-blockage history shows whether a structural defect, not just debris, drives the problem and warrants repair.
+The next shift needs the old and new settings and the reason for the change.
 
-### 116: Supervising cleaning, preventive maintenance and root/FOG control (medium)
+### 109: Facility Management (hard)
 
-A supervisor evaluates whether to add a night cleaning shift in a commercial corridor. What justifies it?
+A plant is near its permitted capacity, and a developer asks to connect 900 homes. What should the superintendent supply to decision makers?
 
-- **A.** Operators on the night shift are paid at a lower base rate
-- **B.** The jetter pump makes higher pressure in the cooler night air
-- **C.** Cleaning at night removes the need for traffic control
-- **D.** Daytime flow and traffic make cleaning difficult there
+- **A.** The construction cost of the plant when it was first built
+- **B.** The effluent results for the past seven days of sampling
+- **C.** The plant's staffing chart and yearly training budget
+- **D.** Present flow, committed flow and remaining capacity
 
-**Answer: D. Daytime flow and traffic make cleaning difficult there**
+**Answer: D. Present flow, committed flow and remaining capacity**
 
-High daytime flow and traffic can prevent effective cleaning, so shifting to low-flow night hours can justify the added shift for that corridor.
+Capacity already promised to others has to be counted with today's flow.
 
-### 117: Supervising cleaning, preventive maintenance and root/FOG control (hard)
+### 110: Facility Management (easy)
 
-To judge whether a preventive maintenance program is working, which measure is most useful to track?
+What is the main value of testing the emergency response plan with a drill?
 
-- **A.** The hours of overtime worked by the cleaning crews
-- **B.** The number of work orders printed during the quarter
-- **C.** The total feet of pipe cleaned by the crews each month
-- **D.** The overflow and repeat-blockage rate on cleaned lines
+- **A.** It proves to the public that the plant is safe
+- **B.** It takes the place of training for new operators
+- **C.** It shows gaps while there is time to fix them
+- **D.** It lets the plant skip its yearly plan update
 
-**Answer: D. The overflow and repeat-blockage rate on cleaned lines**
+**Answer: C. It shows gaps while there is time to fix them**
 
-Program effectiveness is read from outcomes such as fewer overflows and repeat blockages on the lines being maintained, not from unrelated tallies.
+A drill finds wrong phone numbers, missing keys and unclear roles before a real event.
 
-### 118: Supervising cleaning, preventive maintenance and root/FOG control (hard)
+### 111: Facility Management (medium)
 
-A supervisor sets cleaning frequencies across the system. What data should drive those intervals?
+A blower's bearing temperature has climbed 2 degrees a week for six weeks but is still within limits. What is the best action?
 
-- **A.** The date when each line was last seen on camera
-- **B.** The order in which the lines appear on the system map
-- **C.** Each line's history of blockages, grease, and roots
-- **D.** The length of each line and the size of the crew assigned
+- **A.** Wait for the alarm, since the reading is within limits
+- **B.** Plan an inspection now, before it reaches the limit
+- **C.** Run the blower harder to see how fast it heats up
+- **D.** Raise the alarm limit so that it does not trip at night
 
-**Answer: C. Each line's history of blockages, grease, and roots**
+**Answer: B. Plan an inspection now, before it reaches the limit**
 
-Risk-based intervals come from each segment's maintenance history, so trouble-prone lines are cleaned more often than sound ones.
+A steady climb is an early sign of failure, and planned work costs less than a breakdown.
 
-### 119: Supervising cleaning, preventive maintenance and root/FOG control (medium)
+### 112: Facility Management (easy)
 
-Two crews clean the same footage but one reports far more recovered debris. As lead, how do you interpret this?
+A plant's standard procedures were last reviewed nine years ago. What is the greatest risk?
 
-- **A.** The heavier-debris line may need more frequent cleaning
-- **B.** The amount of debris shows only how long the crew worked
-- **C.** The crew with less debris did not use the jetter correctly
-- **D.** The heavier-debris line should be dropped from the program
+- **A.** Staff may follow steps that no longer fit the plant
+- **B.** Staff may read them more slowly than newer versions
+- **C.** The steps may be longer than those used at other plants
+- **D.** The binders may not match the format used by the State
 
-**Answer: A. The heavier-debris line may need more frequent cleaning**
+**Answer: A. Staff may follow steps that no longer fit the plant**
 
-More recovered material points to a faster-fouling segment, so the data supports tightening that line's interval rather than treating both the same.
+Equipment and rules change, so old steps can be unsafe or out of compliance.
 
-### 120: Supervising cleaning, preventive maintenance and root/FOG control (hard)
+### 113: Facility Management (hard)
 
-A supervisor reviews a main that blocks from grease every few months despite jetting. What program change fits best?
+A utility is choosing between two centrifuges. Which cost comparison is the most complete?
 
-- **A.** Raise the jetting pressure and keep the same yearly cycle
-- **B.** Add targeted FOG source control and shorten the clean cycle
-- **C.** Switch the main to root control and extend the clean cycle for a year
-- **D.** Wait for the next backup so the cause can be seen
+- **A.** Purchase, power, polymer, repair and hauling over its life
+- **B.** Purchase price and delivery to the site in the first year
+- **C.** Yearly power use and the length of the maker's warranty
+- **D.** Polymer use in the pilot test and the cost of the building
 
-**Answer: B. Add targeted FOG source control and shorten the clean cycle**
+**Answer: A. Purchase, power, polymer, repair and hauling over its life**
 
-Repeat grease blockages call for addressing the FOG source and tightening the maintenance interval, not dropping the line from the schedule.
+Life-cycle cost counts what is spent after the machine is bought, which is often more than its price.
 
-### 121: Supervising cleaning, preventive maintenance and root/FOG control (medium)
+### 114: Facility Management (medium)
 
-A preventive-maintenance program's effectiveness is questioned by management. Which measure best demonstrates its value?
+Why should a superintendent read the draft permit before it is made final?
 
-- **A.** A higher count of cleaning work orders closed each month
-- **B.** A downward trend in blockages and overflows on treated lines
-- **C.** A lower number of complaints about the noise of the trucks in the area
-- **D.** A larger budget approved for the program each year
+- **A.** The draft is the last chance to skip a renewal fee
+- **B.** The plant can start using the new limits right away
+- **C.** Errors and unworkable limits can still be changed
+- **D.** The final permit will no longer show the plant's limits
 
-**Answer: B. A downward trend in blockages and overflows on treated lines**
+**Answer: C. Errors and unworkable limits can still be changed**
 
-A falling blockage and overflow rate on maintained lines directly shows the preventive program is reducing failures, the outcome it exists to achieve.
+Comments made during the draft stage are considered before the permit is issued.
 
-### 122: Supervising cleaning, preventive maintenance and root/FOG control (medium)
+### 115: Facility Management (medium)
 
-You are setting the order of work for a week of preventive cleaning. Which segments take priority?
+Which arrangement gives the clearest control during a plant emergency?
 
-- **A.** Lines that were cleaned most recently and are easy to finish
-- **B.** Lines in new subdivisions that have not had a cleaning yet
-- **C.** Lines with a history of overflows or near-capacity flow
-- **D.** Lines that are the closest to where the trucks are parked
+- **A.** Each shift leader directing part of the response alone
+- **B.** One person in charge, with roles assigned to others
+- **C.** A vote by the staff on each step before it is taken
+- **D.** The first person on site making decisions until it ends
 
-**Answer: C. Lines with a history of overflows or near-capacity flow**
+**Answer: B. One person in charge, with roles assigned to others**
 
-Prioritizing lines that have overflowed or run near capacity puts limited crew time where a failure would do the most harm, which is sound planning.
+A single line of command stops conflicting orders and missed tasks.
 
-### 123: Supervising cleaning, preventive maintenance and root/FOG control (medium)
+### 116: Facility Management (medium)
 
-A crew proposes skipping a hard-to-access easement line because cleaning is slow there. How do you respond as lead?
+A plant plans to add a second operator to nights. What information best supports the request?
 
-- **A.** Keep it scheduled and plan access and equipment to reach it
-- **B.** Move the line to the end of the list for the next five years
-- **C.** Let the property owner decide when the line needs cleaning
-- **D.** Approve the skip because the easier lines have more footage
+- **A.** The number of nights the plant ran without an alarm
+- **B.** The wages paid at plants that run with one shift a day
+- **C.** The number of nights the present operator has worked
+- **D.** Rounds missed, alarms handled and safety risks at night
 
-**Answer: A. Keep it scheduled and plan access and equipment to reach it**
+**Answer: D. Rounds missed, alarms handled and safety risks at night**
 
-Hard-access lines still fail and spill, so the supervisor keeps them scheduled and plans the access and tools rather than letting a gap grow.
+Workload and risk show why one person is not enough.
 
-### 124: Supervising cleaning, preventive maintenance and root/FOG control (hard)
+### 117: Facility Management (easy)
 
-You direct an excavation to replace a failed main section in a busy street. Which plan element most protects the crew?
+What should be done with the lessons from a permit violation once it is corrected?
 
-- **A.** A second excavator parked at the edge to steady the wall
-- **B.** A longer work shift so that the trench can be closed the same day
-- **C.** A larger spoil pile placed close to the trench for backfilling
-- **D.** An engineered protective system matched to the soil and depth
+- **A.** Wait until the next violation to compare the two
+- **B.** Move the operator on duty to a different shift
+- **C.** File the report so that it is not discussed again
+- **D.** Update the procedure and train each shift on it
 
-**Answer: D. An engineered protective system matched to the soil and depth**
+**Answer: D. Update the procedure and train each shift on it**
 
-An engineered shoring or shielding system matched to the soil class and depth is the control that keeps the trench from collapsing on the crew.
+A correction lasts when the way of working is changed for the whole staff.
 
-### 125: Supervising cleaning, preventive maintenance and root/FOG control (medium)
+### 118: Facility Management (hard)
 
-Why is odor and vector control treated as an ongoing program rather than a one-time fix?
+A new nutrient limit takes effect in three years. What should the superintendent do in the first year?
 
-- **A.** Pests and odor are caused by the cleaning work itself
-- **B.** The products used in the program must be reapplied each day
-- **C.** State rules call for an odor test at each manhole weekly
-- **D.** Conditions that create odor and pests keep recurring
+- **A.** Ask operators to waste more sludge each month
+- **B.** Wait for the final year so that prices may come down
+- **C.** Test what the present plant can do and find the gap
+- **D.** Order the equipment that a neighbor plant installed
 
-**Answer: D. Conditions that create odor and pests keep recurring**
+**Answer: C. Test what the present plant can do and find the gap**
 
-Septic conditions and harborage recur, so sulfide dosing, cleaning, and structure upkeep are managed continuously rather than treated once.
+Knowing the gap decides whether operating changes or construction are needed.
 
-### 126: Supervising cleaning, preventive maintenance and root/FOG control (hard)
+### 119: Facility Management (easy)
 
-Your root-control records show one main regrows roots within three months each time. What change do you direct?
+Which item is a sign that a plant's maintenance is mostly reactive?
 
-- **A.** Pair cutting with root treatment and shorten the cycle
-- **B.** Cut the roots more often and stop using any chemical treatment
-- **C.** Remove the main from the root list since cutting is not working
-- **D.** Switch the main from root cutting to a yearly smoke test
+- **A.** Most work orders are opened after something breaks
+- **B.** Most work orders are closed within the same week
+- **C.** Most work orders are opened from a set schedule
+- **D.** Most work orders list the parts and hours used
 
-**Answer: A. Pair cutting with root treatment and shorten the cycle**
+**Answer: A. Most work orders are opened after something breaks**
 
-Rapid regrowth means cutting alone is not enough, so directing combined chemical treatment and a shorter interval slows the roots and stretches the clean.
+Work driven by failures costs more and brings more downtime.
 
-### 127: Supervising cleaning, preventive maintenance and root/FOG control (medium)
+### 120: Facility Management (medium)
 
-You review a CMMS report and see several work orders closed with no findings recorded. Why is this a problem to correct?
+What does a pump performance test tell a manager that run hours do not?
 
-- **A.** The system will reopen each order after thirty days
-- **B.** Missing findings weaken the condition history used for planning
-- **C.** Closed orders without findings use up storage in the system
-- **D.** The crew will not be paid until the crew has filled in each blank on the form
+- **A.** How long the pump has been on the plant's asset list
+- **B.** How far the pump has moved from its original curve
+- **C.** How often the pump has been started by hand
+- **D.** How many operators have been trained to run it
 
-**Answer: B. Missing findings weaken the condition history used for planning**
+**Answer: B. How far the pump has moved from its original curve**
 
-Work orders closed without recorded findings leave gaps in the asset history, so future cleaning, inspection, and capital decisions rest on weaker data.
+Head and flow compared with the original curve show real wear.
 
-### 128: Reading and using gauges and meters (medium)
+### 121: Facility Management (medium)
 
-Which gauge shows both pressure and vacuum on a pump suction line?
+A plant sends its reclaimed water to three golf courses. Who should be told first when water fails the operating limits?
 
-- **A.** A float gauge
-- **B.** A tape gauge
-- **C.** A compound gauge
-- **D.** A rain gauge
+- **A.** The golfers who are on the courses at that time of day
+- **B.** The reuse customers and the staff who control the valve
+- **C.** The company that supplies chlorine to the plant
+- **D.** The county office that issues building permits
 
-**Answer: C. A compound gauge**
+**Answer: B. The reuse customers and the staff who control the valve**
 
-A compound gauge reads above and below atmospheric pressure, so it can show suction on the intake side.
+Water that fails goes to reject storage, and customers need to know that supply is stopping.
 
-### 129: Reading and using gauges and meters (medium)
+### 122: Facility Management (easy)
 
-What does a vacuum gauge on a vacuum truck show?
+Why are critical valves exercised even when they are not needed?
 
-- **A.** How much water is left in the tank
-- **B.** How deep the manhole runs below grade
-- **C.** How fast the flow moves in the pipe
-- **D.** How strongly the unit pulls suction
+- **A.** So their flow rating will rise a little each year
+- **B.** So the pipe on each side will stay free of air
+- **C.** So they will move when an emergency calls for them
+- **D.** So their position switch does not need to be tested
 
-**Answer: D. How strongly the unit pulls suction**
+**Answer: C. So they will move when an emergency calls for them**
 
-A vacuum gauge reads the suction the blower is drawing, which helps the operator judge the pickup at the hose.
+A valve left in one position for years can seize.
 
-### 130: Pump types and operation (hard)
+### 123: Facility Management (medium)
 
-Two identical pumps run in parallel and do not double the flow at the same head. Why?
+A utility wants to know if outside contractors or its own staff should haul biosolids. Which comparison is fair?
 
-- **A.** The second unit sends part of its output backward through the first unit's discharge branch.
-- **B.** The system curve rises with flow, so the added pump works against higher head.
-- **C.** Parallel pumps deliver the same flow regardless of the head in the line.
-- **D.** The two units split the discharge pressure, reducing the output of each one.
+- **A.** Full cost of each choice, with equipment and labor
+- **B.** Cost of a new truck against one month of contract hauling
+- **C.** Contractor price against the wages of a single driver
+- **D.** Contractor price against the fuel used by its own trucks
 
-**Answer: B. The system curve rises with flow, so the added pump works against higher head.**
+**Answer: A. Full cost of each choice, with equipment and labor**
 
-Higher flow raises friction losses, so the combined flow rises less than double. The pumps operate on the system curve.
+Leaving out equipment, repair and labor makes in-house work look cheaper than it is.
 
-### 131: Pump types and operation (medium)
+### 124: Facility Management (medium)
+
+A chemical delivery driver is about to connect to a fill line. What must an operator confirm?
+
+- **A.** The weather will stay dry until the truck has left
+- **B.** The truck has more product than the tank can accept
+- **C.** The driver has delivered to the plant in the past year
+- **D.** The product matches the tank and the label on the line
+
+**Answer: D. The product matches the tank and the label on the line**
+
+Mixing the wrong chemicals can release toxic gas, so the product and fill point are matched first.
+
+### 125: Facility Management (medium)
+
+How should a superintendent treat a consultant's process recommendation that conflicts with plant data?
+
+- **A.** Try it on the full plant during the next wet weather
+- **B.** Follow it at once, since the consultant is an expert
+- **C.** Set it aside, since outside advice seldom fits a plant
+- **D.** Review the data together before any change is made
+
+**Answer: D. Review the data together before any change is made**
+
+Real plant data should be settled with the consultant before the process is put at risk.
+
+### 126: Facility Management (medium)
+
+Which budget line should a plant expect to rise when it starts chemical phosphorus removal?
+
+- **A.** Coagulant and sludge handling
+- **B.** Chlorine and dechlorination
+- **C.** Aeration energy and diffusers
+- **D.** Influent pumping and screening
+
+**Answer: A. Coagulant and sludge handling**
+
+Metal salts cost money and add solids that must be thickened, dewatered and hauled.
+
+### 127: Pump types and operation (medium)
 
 Why is a non-clog centrifugal pump commonly used for raw wastewater?
 
-- **A.** Its impeller is shaped to pass the solids carried in the flow.
-- **B.** Its casing is designed to dose acid at a precise feed rate.
-- **C.** Its motor is sized to run only during the daytime hours.
-- **D.** Its body is built to store finished biosolids between hauls.
+- **A.** Its body is built to store finished biosolids between hauls.
+- **B.** Its impeller is shaped to pass the solids carried in the flow.
+- **C.** Its casing is designed to dose acid at a precise feed rate.
+- **D.** Its motor is sized to run only during the daytime hours.
 
-**Answer: A. Its impeller is shaped to pass the solids carried in the flow.**
+**Answer: B. Its impeller is shaped to pass the solids carried in the flow.**
 
 Non-clog impellers pass solids-laden raw wastewater without plugging.
 
-### 132: Pump controls and performance (medium)
+### 128: Pump controls and performance (medium)
 
 Why does a pump operate near its best point on the curve?
 
-- **A.** It gives the pump its greatest suction lift, making it easier to hold prime.
-- **B.** It puts the motor at the lowest current draw shown on the pump curve.
+- **A.** It puts the motor at the lowest current draw shown on the pump curve.
+- **B.** It gives the pump its greatest suction lift, making it easier to hold prime.
 - **C.** It uses less energy per unit of water moved and reduces wear.
 - **D.** It produces the highest discharge head the pump can develop at its rated speed.
 
@@ -1720,449 +1668,189 @@ Why does a pump operate near its best point on the curve?
 
 Efficiency is highest near the best efficiency point. Running there reduces energy use per gallon and wear on the pump.
 
-### 133: Force mains and pump station basics (easy)
+### 129: Force mains and pump station basics (easy)
 
 What does a check valve on a pump discharge do?
 
-- **A.** Sets the speed of the pump motor to match the incoming flow
-- **B.** Lets air into the force main to relieve pressure
-- **C.** Keeps pumped flow from running back into the pump
-- **D.** Measures the rate of flow leaving the station
+- **A.** Lets air into the force main to relieve pressure
+- **B.** Measures the rate of flow leaving the station
+- **C.** Sets the speed of the pump motor to match the incoming flow
+- **D.** Keeps pumped flow from running back into the pump
 
-**Answer: C. Keeps pumped flow from running back into the pump**
+**Answer: D. Keeps pumped flow from running back into the pump**
 
 The check valve closes when the pump stops. It stops the column of water in the force main from draining back into the wet well.
 
-### 134: Preventive and corrective maintenance (medium)
+### 130: Force mains and pump station basics (medium)
 
-Why is preventive maintenance generally favored over waiting for failures?
+What problem can trapped air at a high point cause in a force main?
 
-- **A.** It makes old pipes behave like new pipes
-- **B.** It tends to reduce overflows and emergency repairs
-- **C.** It removes the need to inspect the pipes at all
-- **D.** It makes keeping maintenance records unnecessary
+- **A.** Backflow of wastewater into the wet well
+- **B.** Less flow area and more resistance for the pumps
+- **C.** Faster flow and lower pressure in the pipe
+- **D.** Corrosion at the low points of the line
 
-**Answer: B. It tends to reduce overflows and emergency repairs**
+**Answer: B. Less flow area and more resistance for the pumps**
 
-Planned cleaning and inspection find trouble early. This usually costs less than emergency response and lowers the risk of overflows.
+Air pockets act like a partial blockage. They raise pumping head and reduce the flow that the main can deliver.
 
-### 135: Preventive and corrective maintenance (medium)
+### 131: Preventive and corrective maintenance (easy)
 
-What is a hot spot in a cleaning program?
+What is corrective maintenance?
 
-- **A.** A pump station that has a standby generator
-- **B.** A point where flow is measured for billing purposes
-- **C.** A manhole where the air temperature is high
-- **D.** A location with repeated problems that is cleaned often
+- **A.** Work done to fix a problem after it has occurred
+- **B.** Scheduled work meant to head off future problems
+- **C.** A routine inspection with no repairs
+- **D.** A planned replacement of parts before they wear out
 
-**Answer: D. A location with repeated problems that is cleaned often**
+**Answer: A. Work done to fix a problem after it has occurred**
 
-Some lines have recurring grease, roots or low spots. They are placed on a more frequent cleaning list than the rest of the system.
+Corrective, or reactive, maintenance responds to failures or complaints such as a stoppage or a pipe defect.
 
-### 136: Repair of gravity systems (medium)
+### 132: Pumps and portable equipment (medium)
 
-Why does a repair crew judge how severe a pipe defect is before choosing how to fix it?
+Why should a portable generator be run outdoors in open air?
 
-- **A.** The type of repair depends on the extent of the damage
-- **B.** Severe damage can be monitored until it gets worse
-- **C.** Severity decides which agency permit form is filed
-- **D.** Any defect is repaired the same way with a full dig
+- **A.** It runs on gas drawn from the sewer
+- **B.** Its noise can damage buried pipes nearby
+- **C.** Its exhaust contains carbon monoxide
+- **D.** It needs direct sunlight to charge its battery
 
-**Answer: A. The type of repair depends on the extent of the damage**
+**Answer: C. Its exhaust contains carbon monoxide**
 
-A small crack and a collapsed pipe call for different repair methods, so the crew assesses damage first.
+Engine exhaust holds a poisonous gas that can build up in enclosed space, so the unit is placed where fresh air can carry it off.
 
-### 137: Directing maintenance programs and performance indicators (hard)
+### 133: Pump removal and bypass pumping (medium)
 
-A manager must decide whether a chronically failing segment warrants capital replacement. What supports that decision?
+A crew is about to lift a submersible pump out of a wet well with a hoist. Why do hand signals and rigging matter?
 
-- **A.** The number of residents who live along the street
-- **B.** Condition data, repair history, and failure risk
-- **C.** The year in which the segment appeared on the map
-- **D.** A discount from a contractor who is working nearby
+- **A.** They let the crew skip checking the rigging before lifts
+- **B.** They set the pump speed when it is restarted later
+- **C.** They keep the load controlled and the crew clear
+- **D.** They keep the pump motor from overheating while lifted
 
-**Answer: B. Condition data, repair history, and failure risk**
+**Answer: C. They keep the load controlled and the crew clear**
 
-Capital replacement is justified by condition data, repair history, and failure risk, which together show the segment can no longer be maintained cost-effectively.
+Suspended loads can swing or drop, so correct rigging and clear signals help the operator and crew move the pump safely.
 
-### 138: Directing maintenance programs and performance indicators (hard)
+### 134: Repair/replacement decisions and computerized systems (hard)
 
-You review a maintenance program that cleans every main on the same cycle. What change do you direct to improve outcomes and cost?
+How does a lead use SCADA trends from a lift station to make maintenance decisions?
 
-- **A.** Contract out the cleaning and keep the same cycle
-- **B.** Shorten the cycle for each main by the same amount
-- **C.** Adopt a risk-based cycle driven by condition
-- **D.** Skip cleaning in the mains that are hard to reach
+- **A.** Run times show how much grease is in the wet well
+- **B.** Rising run times can flag I/I or a developing fault
+- **C.** Falling run times show that the pumps are wearing out
+- **D.** Steady run times show that the force main is blocked
 
-**Answer: C. Adopt a risk-based cycle driven by condition**
+**Answer: B. Rising run times can flag I/I or a developing fault**
 
-A risk-based cycle focuses effort on lines that fail most, improving prevention while controlling cost, which a uniform cycle does not achieve.
+SCADA run-time and level trends reveal added inflow or a developing mechanical problem, prompting inspection or maintenance before a failure.
 
-### 139: Secondary Processes (hard)
+### 135: Secondary Processes (easy)
 
-An operator must decide whether a bulking event is low-F/M or low-DO filaments. What distinguishes the response?
+Why does a trickling filter system normally have a secondary clarifier after the filter?
 
-- **A.** The color of the foam on the surface of the aeration basin
-- **B.** The time of day when the bulking was first noticed
-- **C.** The depth of the blanket in the secondary clarifier
-- **D.** Microscopic identification of the dominant filament type
+- **A.** To oxidize ammonia passing through the filter.
+- **B.** To remove dissolved organics left by the filter.
+- **C.** To settle raw wastewater grit carried to the filter.
+- **D.** To settle biological solids shed by the filter.
 
-**Answer: D. Microscopic identification of the dominant filament type**
+**Answer: D. To settle biological solids shed by the filter.**
 
-Identifying the dominant filament under the microscope points to the specific low-F/M or low-DO corrective action.
+Pieces of biofilm that detach from the media travel with the filter effluent and can be removed by settling.
 
-### 140: Secondary Processes (hard)
-
-A plant operating at long SRT shows Nocardioform foam. Which change is a common response?
-
-- **A.** Reduce SRT and manage selective foam wasting
-- **B.** Add grease to the influent to break up the foam
-- **C.** Raise the airflow to mix the foam back into the basin
-- **D.** Raise the SRT and return the foam to the aeration basin
-
-**Answer: A. Reduce SRT and manage selective foam wasting**
-
-Lowering SRT and selectively removing foam solids are common responses to Nocardioform foaming.
-
-### 141: Secondary Processes (hard)
-
-A plant compares a selector versus RAS chlorination for chronic bulking. What favors the selector long-term?
-
-- **A.** It changes the growth environment to prevent filaments
-- **B.** It kills the filaments that extend outside of the floc
-- **C.** It costs less because it uses the chlorine already on site
-- **D.** It gives results within hours and needs no change to the tanks
-
-**Answer: A. It changes the growth environment to prevent filaments**
-
-A selector alters the growth environment to suppress filaments durably, unlike short-term RAS chlorination.
-
-### 142: Secondary Processes (medium)
-
-What is the difference between foaming and bulking in activated sludge?
-
-- **A.** Foam forms in the digester; bulking forms in the thickener
-- **B.** Foam is caused by grit; bulking is caused by grease
-- **C.** Foam settles too fast; bulking sludge floats to the surface
-- **D.** Foam floats on the surface; bulking sludge settles poorly
-
-**Answer: D. Foam floats on the surface; bulking sludge settles poorly**
-
-Foam is a floating layer often linked to Nocardia-type filaments. Bulking is sludge that compacts poorly in the clarifier.
-
-### 143: Secondary Processes (hard)
-
-A bulking sludge is traced to low food-to-microorganism conditions. Which modification discourages the filaments?
-
-- **A.** Lower the return sludge rate for several weeks
-- **B.** Add a high-rate selector at the basin inlet
-- **C.** Lengthen the SRT to give the floc-formers more time to grow
-- **D.** Add more aeration volume at the same organic load
-
-**Answer: B. Add a high-rate selector at the basin inlet**
-
-A selector exposes biomass to high substrate at the inlet, favoring floc-formers over low-F/M filaments.
-
-### 144: Secondary Processes (medium)
-
-What is step-feed activated sludge designed to do?
-
-- **A.** Hold all of the solids in the first pass of the basin
-- **B.** Remove the need for a final clarifier in wet weather
-- **C.** Distribute load and lower clarifier solids loading
-- **D.** Send return sludge to the last pass and feed to the first
-
-**Answer: C. Distribute load and lower clarifier solids loading**
-
-Step-feed introduces influent at multiple points, balancing load and reducing clarifier solids loading.
-
-### 145: Secondary Processes (medium)
-
-An operator must weigh wasting from RAS versus the basin while controlling nutrient-removal SRT. Why prefer RAS wasting here?
-
-- **A.** It sends thin solids to the digester in a large volume of water
-- **B.** It leaves the inert solids in the system to build up over the year
-- **C.** It removes thick solids in a small, controllable volume
-- **D.** It removes more nitrifiers than wasting from the basin does
-
-**Answer: C. It removes thick solids in a small, controllable volume**
-
-RAS carries concentrated solids, so wasting from it removes the target mass precisely for tight SRT control.
-
-### 146: Secondary Processes (medium)
-
-Why does low DO in an aeration basin sometimes trigger filamentous bulking?
-
-- **A.** Low DO kills the filaments and leaves debris
-- **B.** Some filaments outcompete floc-formers at low DO
-- **C.** Low DO raises the pH and feeds the filaments
-- **D.** Low DO makes filaments settle more quickly
-
-**Answer: B. Some filaments outcompete floc-formers at low DO**
-
-Certain filaments thrive at low DO and outgrow floc-formers, worsening settling, so DO is kept adequate.
-
-### 147: Secondary Processes (hard)
-
-An operator sees poor settling with low DO and suspects a specific filament response. What DO strategy helps?
-
-- **A.** Raise DO to a level that discourages the filaments
-- **B.** Lower DO so that the filaments run out of oxygen first
-- **C.** Switch the air off at night to starve the filaments
-- **D.** Hold DO at the same level and raise the SRT
-
-**Answer: A. Raise DO to a level that discourages the filaments**
-
-Many low-DO filaments recede when DO is raised to an adequate level, improving floc settling.
-
-### 148: Secondary Processes (hard)
-
-A plant's SVI is excellent but the effluent has fine turbidity. What modification target fits?
-
-- **A.** Preliminary treatment such as screens and grit tanks
-- **B.** Disinfection conditions such as the dose and contact time
-- **C.** Digester conditions such as the feed rate and heat
-- **D.** Floc-formation conditions such as F/M and selector use
-
-**Answer: D. Floc-formation conditions such as F/M and selector use**
-
-Good SVI with fine turbidity suggests addressing floc formation through F/M and selector strategy, not bulking.
-
-### 149: Secondary Processes (medium)
-
-What is the main purpose of return activated sludge in nutrient-removal designs?
-
-- **A.** To maintain biomass and seed the reactor zones
-- **B.** To raise the overflow rate of the clarifier
-- **C.** To carry nitrogen gas out of the reactor zones
-- **D.** To dilute the influent so that the basin stays cool
-
-**Answer: A. To maintain biomass and seed the reactor zones**
-
-Return activated sludge seeds the reactor and sustains the microbial populations across the treatment zones.
-
-### 150: Secondary Processes (hard)
-
-A plant's SVI is low but effluent carries fine pin floc. Which modification target fits best?
-
-- **A.** Lower the alkalinity so that the floc particles repel each other
-- **B.** Raise the clarifier overflow rate to carry the pin floc away
-- **C.** Adjust F/M and selector operation to improve floc formation
-- **D.** Raise the SRT and lower the F/M until the pin floc disappears
-
-**Answer: C. Adjust F/M and selector operation to improve floc formation**
-
-Good SVI with pin floc points to floc-formation issues addressed through F/M and selector operation, not bulking.
-
-### 151: Secondary Processes (medium)
-
-An operator sees foaming with a thick brown scum on the aeration basin. What is a common cause?
-
-- **A.** Grit carried over from the primary tanks
-- **B.** Nocardia-type filaments or high sludge age
-- **C.** Excess alkalinity in the influent
-- **D.** A very young sludge with a very high F/M ratio
-
-**Answer: B. Nocardia-type filaments or high sludge age**
-
-Thick brown biological foam often links to Nocardioform filaments, frequently associated with high sludge age.
-
-### 152: Secondary Processes (hard)
-
-A plant uses step feed to distribute influent at several points along the aeration basin. What benefit does step feed provide during high flows?
-
-- **A.** Higher oxygen transfer at each diffuser through the peak hours
-- **B.** Higher solids loading concentrated at the basin inlet
-- **C.** A larger clarifier surface area without new building
-- **D.** Lower solids loading on the clarifier by shifting inventory
-
-**Answer: D. Lower solids loading on the clarifier by shifting inventory**
-
-Step feed redistributes mixed liquor solids along the basin, reducing the load carried to the clarifier at peak flow.
-
-### 153: Secondary Processes (medium)
-
-What happens to floc structure under sustained very low F/M operation?
-
-- **A.** It can grow into large floc that settles too quickly
-- **B.** It can become slimy and trap grease from the influent
-- **C.** It can turn into grit that collects on the floor
-- **D.** It can disperse into pin floc, raising turbidity
-
-**Answer: D. It can disperse into pin floc, raising turbidity**
-
-Very low F/M over time can produce pin floc that settles poorly as fines, increasing effluent turbidity.
-
-### 154: Secondary Processes (medium)
-
-Why might an operator run a plant at a longer SRT in winter?
-
-- **A.** To make up for the higher oxygen level in cold water
-- **B.** To use less oxygen for each pound of BOD removed
-- **C.** To offset slower nitrifier growth at low temperature
-- **D.** To raise the F/M ratio when the influent load is lowest
-
-**Answer: C. To offset slower nitrifier growth at low temperature**
-
-A longer winter SRT compensates for slower cold-weather nitrification kinetics, keeping ammonia removal stable.
-
-### 155: Secondary Processes (hard)
-
-At an internal recycle of 3Q and a return sludge flow of 1Q, what is the highest nitrate removal an MLE process can reach in theory?
-
-- **A.** 80 percent
-- **B.** 95 percent
-- **C.** 50 percent
-- **D.** 67 percent
-
-**Answer: A. 80 percent**
-
-Maximum removal is (IR + RAS) divided by (1 + IR + RAS). With 3Q and 1Q this is 4/5, or 80 percent.
-
-### 156: Secondary Processes (hard)
-
-An operator sees a high SVI with a slow-settling, bulking sludge. What is a common cause?
-
-- **A.** A very short time in the clarifier
-- **B.** Filamentous organism overgrowth
-- **C.** Too much inert grit in the sludge
-- **D.** Heavy loss of solids in the effluent
-
-**Answer: B. Filamentous organism overgrowth**
-
-Filamentous bulking raises SVI and hinders settling; its causes include low DO, low F/M, or nutrient limits.
-
-### 157: Secondary Processes (medium)
-
-What does a rising MLSS at constant load do to the F/M ratio?
-
-- **A.** It lowers the F/M ratio
-- **B.** It leaves the F/M ratio unchanged
-- **C.** It raises the F/M ratio
-- **D.** It doubles the BOD load
-
-**Answer: A. It lowers the F/M ratio**
-
-More biomass at the same food load decreases the food-to-microorganism ratio.
-
-### 158: Secondary Processes (hard)
-
-To control filamentous bulking quickly while finding the root cause, which short-term step is common?
-
-- **A.** Doubling the influent flow for one day
-- **B.** Lowering the pH of the aeration basin
-- **C.** Targeted RAS chlorination under close control
-- **D.** Adding grit to the return sludge line
-
-**Answer: C. Targeted RAS chlorination under close control**
-
-Carefully dosed RAS chlorination can suppress filaments short-term while the underlying cause is corrected.
-
-### 159: Secondary Processes (easy)
-
-An operator describes a pond that is aerobic at the top and anaerobic at the bottom. What type of pond is this?
-
-- **A.** A fully aerated polishing pond
-- **B.** A mechanically mixed equalization pond
-- **C.** A strictly aerobic maturation pond
-- **D.** A facultative stabilization pond
-
-**Answer: D. A facultative stabilization pond**
-
-A facultative pond has an aerobic upper layer and an anaerobic lower layer, with a facultative zone between them.
-
-### 160: Secondary Processes (medium)
-
-A stabilization pond shows odors and poor treatment after a new contributor raises the organic load. Which parameter has most likely been exceeded?
-
-- **A.** The pond's freeboard allowance above the water
-- **B.** The pond's organic loading rate per surface area
-- **C.** The pond's hydraulic retention time per inch
-- **D.** The pond's embankment slope on the inside face
-
-**Answer: B. The pond's organic loading rate per surface area**
-
-Exceeding the organic loading rate per unit surface area can overwhelm a pond and cause odors and poor treatment.
-
-### 161: Secondary Processes (easy)
-
-An operator explains the difference between return and waste activated sludge. What distinguishes wasting from returning sludge?
-
-- **A.** Returning biomass discards it to the digester feed
-- **B.** Wasting removes biomass from the system permanently
-- **C.** Wasting sends biomass back to the aeration basin
-- **D.** Returning biomass sends it out with the final effluent
-
-**Answer: B. Wasting removes biomass from the system permanently**
-
-Wasting removes excess biomass from the process, while return sludge recycles biomass back to aeration.
-
-### 162: Secondary Processes (hard)
-
-An operator must protect EBPR from nitrate intrusion in the return sludge. Which design or control feature helps?
-
-- **A.** A pre-anoxic zone to denitrify the return before the anaerobic zone
-- **B.** A metal salt feed that turns the nitrate into a solid
-- **C.** An extra blower that raises the oxygen in the return sludge line
-- **D.** A larger clarifier that holds the return sludge until it turns septic
-
-**Answer: A. A pre-anoxic zone to denitrify the return before the anaerobic zone**
-
-A pre-anoxic zone removes nitrate from the return before it reaches the anaerobic zone, protecting EBPR.
-
-### 163: Secondary Processes (medium)
+### 136: Secondary Processes (medium)
 
 What does the F/M ratio describe in an activated sludge system?
 
-- **A.** Solids wasted relative to the solids returned
+- **A.** Food load relative to the microbial mass
 - **B.** Flow rate relative to the clarifier area
-- **C.** Food load relative to the microbial mass
+- **C.** Solids wasted relative to the solids returned
 - **D.** Air supplied relative to the BOD removed
 
-**Answer: C. Food load relative to the microbial mass**
+**Answer: A. Food load relative to the microbial mass**
 
 F/M compares the applied BOD load to the microorganisms available to treat it, guiding process control.
 
-### 164: Secondary Processes (medium)
+### 137: Secondary Processes (medium)
+
+An operator sees a high F/M with a dispersed, poorly settling floc. What adjustment usually helps?
+
+- **A.** Lower the dissolved oxygen in the basin
+- **B.** Reduce wasting to build more biomass
+- **C.** Increase wasting to lower the biomass
+- **D.** Increase the influent flow to the basin
+
+**Answer: B. Reduce wasting to build more biomass**
+
+Lowering the wasting rate raises MLSS and lowers F/M, encouraging better-settling floc at high loading.
+
+### 138: Secondary Processes (hard)
+
+A plant targets biological phosphorus removal. Which configuration is characteristic?
+
+- **A.** A single aerobic zone with a long sludge age
+- **B.** An aerobic zone followed by an anaerobic zone
+- **C.** An anaerobic zone preceding the aerobic zone
+- **D.** An anoxic zone after the final clarifier
+
+**Answer: C. An anaerobic zone preceding the aerobic zone**
+
+Enhanced biological phosphorus removal uses an anaerobic zone before aeration to select phosphorus-accumulating organisms.
+
+### 139: Secondary Processes (medium)
 
 Why does an operator track MCRT rather than MLSS alone?
 
-- **A.** It counts the filaments in the sample
+- **A.** It shows how well the sludge settles
 - **B.** It measures the oxygen used by the solids
-- **C.** It shows how well the sludge settles
+- **C.** It counts the filaments in the sample
 - **D.** It reflects how long solids stay in the system
 
 **Answer: D. It reflects how long solids stay in the system**
 
 MCRT accounts for solids inventory and wasting, giving a more complete control parameter than MLSS alone.
 
-### 165: Secondary Processes (medium)
+### 140: Secondary Processes (medium)
 
 An operator raises the RAS rate. What is the main effect on the secondary clarifier?
 
-- **A.** It stops the scum from reaching the weir
+- **A.** It lowers the blanket by returning more solids
 - **B.** It lowers the solids loading on the clarifier floor
-- **C.** It raises the blanket by adding more solids
-- **D.** It lowers the blanket by returning more solids
+- **C.** It stops the scum from reaching the weir
+- **D.** It raises the blanket by adding more solids
 
-**Answer: D. It lowers the blanket by returning more solids**
+**Answer: A. It lowers the blanket by returning more solids**
 
 Increasing RAS returns settled solids to aeration, lowering the clarifier blanket and thickening it less.
 
-### 166: Secondary Processes (hard)
+### 141: Secondary Processes (medium)
 
-A plant uses step-feed activated sludge during wet weather. What benefit does step-feed provide?
+What does a rising MLSS at constant load do to the F/M ratio?
 
-- **A.** It redistributes solids to protect the clarifier
-- **B.** It raises the BOD load at the front of the first pass
-- **C.** It stops the return sludge from going septic
-- **D.** It lets the operator skip primary settling
+- **A.** It lowers the F/M ratio
+- **B.** It leaves the F/M ratio unchanged
+- **C.** It doubles the BOD load
+- **D.** It raises the F/M ratio
 
-**Answer: A. It redistributes solids to protect the clarifier**
+**Answer: A. It lowers the F/M ratio**
 
-Step-feed shifts influent entry points to lower clarifier solids loading during peak flows, reducing washout.
+More biomass at the same food load decreases the food-to-microorganism ratio.
 
-### 167: Secondary Processes (medium)
+### 142: Secondary Processes (medium)
+
+An operator observes a dark, septic-smelling mixed liquor with low DO. What is the first corrective action?
+
+- **A.** Raise the wasting rate to clear the basin
+- **B.** Add chlorine to the influent until the odor stops
+- **C.** Lower the return sludge rate to rest the blanket
+- **D.** Increase aeration to restore dissolved oxygen
+
+**Answer: D. Increase aeration to restore dissolved oxygen**
+
+Low DO and septicity call for more aeration to restore aerobic conditions and protect the process.
+
+### 143: Secondary Processes (medium)
 
 What is the effect of excessive wasting on an activated sludge system?
 
@@ -2175,226 +1863,538 @@ What is the effect of excessive wasting on an activated sludge system?
 
 Over-wasting removes too much biomass, dropping MLSS and pushing F/M up, which can impair treatment.
 
-### 168: Secondary Processes (medium)
+### 144: Secondary Processes (medium)
 
-What does the return activated sludge do in the process?
+Why does an operator aim for a target MLSS range rather than a single fixed value?
 
-- **A.** Removes excess solids from the system
-- **B.** Adds oxygen to the influent channel
-- **C.** Returns settled biomass to the aeration basin
-- **D.** Carries clarified effluent to the disinfection tank
+- **A.** The laboratory rounds MLSS results to a range
+- **B.** The MLSS meter reads in steps of 500 mg/L
+- **C.** Load and conditions vary, so a range fits
+- **D.** The permit sets a range for the MLSS
 
-**Answer: C. Returns settled biomass to the aeration basin**
+**Answer: C. Load and conditions vary, so a range fits**
 
-RAS returns settled microorganisms from the clarifier to the aeration basin to maintain the biomass.
+A target range lets the operator adjust biomass to changing load and temperature while keeping control.
 
-### 169: Secondary Processes (hard)
+### 145: Secondary Processes (hard)
 
-What does a high ratio of soluble BOD in the influent favor in an activated sludge basin?
+An extended-aeration plant shows very low F/M and pin floc with turbid effluent. What does this indicate?
 
-- **A.** Growth of nitrifiers at a very short sludge age
-- **B.** Settling of solids in the grit chamber
-- **C.** Growth of filaments at low F/M or low oxygen
-- **D.** Loss of alkalinity in the primary tank
+- **A.** A sludge short of nitrogen and phosphorus
+- **B.** A sludge overloaded with soluble BOD
+- **C.** An over-oxidized, old sludge condition
+- **D.** A young sludge that is growing rapidly
 
-**Answer: C. Growth of filaments at low F/M or low oxygen**
+**Answer: C. An over-oxidized, old sludge condition**
 
-Readily used soluble BOD can favor filaments when oxygen or food is limited. A selector helps control this.
+Very low F/M and pin floc point to an old, over-oxidized sludge; increasing wasting can restore floc quality.
 
-### 170: Secondary Processes (hard)
+### 146: Secondary Processes (medium)
 
-An operator must decide whether to add a selector or chlorinate RAS for a bulking episode. What favors the selector long-term?
+Why does a sudden toxic industrial discharge threaten activated sludge?
 
-- **A.** It costs less to build than a new chlorine feed system
-- **B.** It lets the plant run without any wasting
-- **C.** It works within a few hours of being started
-- **D.** It addresses the cause rather than suppressing symptoms
+- **A.** It can settle in the primary tank as grit
+- **B.** It can inhibit or kill the treatment microbes
+- **C.** It can lower the flow through the clarifier
+- **D.** It can raise the MLSS far above the target range
 
-**Answer: D. It addresses the cause rather than suppressing symptoms**
+**Answer: B. It can inhibit or kill the treatment microbes**
 
-A selector changes the growth environment to prevent filaments, a durable fix versus short-term RAS chlorination.
+Toxic loads can inhibit or kill the biomass, causing loss of treatment until the microbes recover.
 
-### 171: Secondary Processes (medium)
-
-A thick floating plant mat has covered much of a pond's surface. Which adverse effect on treatment should the operator expect first?
-
-- **A.** Faster settling of grit near the pond inlet zone
-- **B.** Reduced surface reaeration lowering dissolved oxygen
-- **C.** Increased algae growth raising dissolved oxygen
-- **D.** Higher evaporation raising the pond salinity level
-
-**Answer: B. Reduced surface reaeration lowering dissolved oxygen**
-
-A surface mat blocks sunlight and reaeration, reducing oxygen production and transfer into the pond.
-
-### 172: Secondary Processes (easy)
-
-A treatment pond is built with a compacted clay or synthetic liner. What is the main purpose of the liner?
-
-- **A.** To limit seepage that could reach the groundwater
-- **B.** To increase algae growth along the bottom
-- **C.** To keep plant roots from growing up through the pond bottom
-- **D.** To raise the water temperature of the pond
-
-**Answer: A. To limit seepage that could reach the groundwater**
-
-A liner limits seepage of wastewater through the pond bottom, protecting the underlying groundwater.
-
-### 173: Secondary Processes (easy)
-
-An operator explains how a trickling filter treats wastewater. Where does the biological treatment mainly occur?
-
-- **A.** In the biofilm attached to the media surfaces
-- **B.** In the clarifier downstream of the filter
-- **C.** In the rock pile stored beside the filter
-- **D.** In the suspended flocs within the liquid flow
-
-**Answer: A. In the biofilm attached to the media surfaces**
-
-A trickling filter is a fixed-film process; microbes attached to the media degrade organics as flow trickles over them.
-
-### 174: Secondary Processes (medium)
-
-A plant raises its mixed liquor solids while flow and BOD load stay steady. What happens to the food-to-microorganism ratio?
-
-- **A.** It falls because the applied BOD load increased
-- **B.** It rises because more biomass shares the same load
-- **C.** It stays fixed because the load did not change
-- **D.** It falls because more biomass shares the same load
-
-**Answer: D. It falls because more biomass shares the same load**
-
-With the same food, or BOD, and more microorganisms, the food-to-microorganism ratio decreases.
-
-### 175: Secondary Processes (medium)
-
-An oxidation ditch uses a looped channel with surface aerators. How does the dissolved oxygen vary around the loop?
-
-- **A.** Oxygen has no effect on treatment in the channel
-- **B.** Oxygen is uniform at every point around the loop
-- **C.** Oxygen is higher near aerators and lower farther along
-- **D.** Oxygen is highest at the point farthest from aerators
-
-**Answer: C. Oxygen is higher near aerators and lower farther along**
-
-An oxidation ditch creates aerobic zones near the aerators and lower-oxygen zones downstream, aiding nitrogen removal.
-
-### 176: Secondary Processes (hard)
-
-A plant must manage filamentous foam carrying over into secondary effluent. Which O&M combination is most effective?
-
-- **A.** More return sludge plus a longer solids retention time
-- **B.** Selective foam wasting plus addressing the underlying cause
-- **C.** Lower influent flow plus a higher clarifier weir
-- **D.** Higher airflow plus recycling the foam to the headworks
-
-**Answer: B. Selective foam wasting plus addressing the underlying cause**
-
-Removing foam solids while correcting the SRT or loading cause controls the foam and its effluent carryover.
-
-### 177: Secondary Processes (medium)
-
-An operator sees a high F/M with a dispersed, poorly settling floc. What adjustment usually helps?
-
-- **A.** Increase wasting to lower the biomass
-- **B.** Reduce wasting to build more biomass
-- **C.** Lower the dissolved oxygen in the basin
-- **D.** Increase the influent flow to the basin
-
-**Answer: B. Reduce wasting to build more biomass**
-
-Lowering the wasting rate raises MLSS and lowers F/M, encouraging better-settling floc at high loading.
-
-### 178: Secondary Processes (medium)
-
-What is the purpose of a selector at the head of an aeration basin?
-
-- **A.** To remove grit before it reaches the aeration basin
-- **B.** To raise the pH ahead of nitrification
-- **C.** To store return sludge during peak flows
-- **D.** To favor floc-formers over filamentous growth
-
-**Answer: D. To favor floc-formers over filamentous growth**
-
-A selector provides conditions that favor good floc-forming organisms, helping control filamentous bulking.
-
-### 179: Secondary Processes (hard)
+### 147: Secondary Processes (hard)
 
 A plant adds an oxidation ditch for a small community. What operating feature is characteristic?
 
-- **A.** Fixed media with effluent recirculation
+- **A.** Long SRT with alternating aerobic and anoxic zones
 - **B.** Short SRT with a very high F/M ratio
-- **C.** Long SRT with alternating aerobic and anoxic zones
+- **C.** Fixed media with effluent recirculation
 - **D.** Fill, settle, and decant phases in one tank
 
-**Answer: C. Long SRT with alternating aerobic and anoxic zones**
+**Answer: A. Long SRT with alternating aerobic and anoxic zones**
 
 Oxidation ditches run at long SRT and create aerobic and anoxic regions supporting nitrogen removal.
 
-### 180: Secondary Processes (medium)
+### 148: Secondary Processes (medium)
 
 An operator must decide a wasting change after MLSS drifts above target. What is the right direction?
 
-- **A.** Increase wasting modestly to lower the MLSS
-- **B.** Reduce wasting modestly to hold more solids
-- **C.** Raise the return rate to lower the inventory
-- **D.** Stop wasting until the MLSS drops by itself
+- **A.** Raise the return rate to lower the inventory
+- **B.** Stop wasting until the MLSS drops by itself
+- **C.** Reduce wasting modestly to hold more solids
+- **D.** Increase wasting modestly to lower the MLSS
 
-**Answer: A. Increase wasting modestly to lower the MLSS**
+**Answer: D. Increase wasting modestly to lower the MLSS**
 
 When MLSS exceeds target, a measured increase in wasting brings biomass back toward the desired range.
 
-### 181: Secondary Processes (medium)
+### 149: Secondary Processes (medium)
+
+Why is the sludge settleability test run alongside SVI?
+
+- **A.** It shows how the sludge settles and concentrates
+- **B.** It shows how much waste sludge to feed the digester
+- **C.** It gives the volatile fraction of the solids
+- **D.** It measures the oxygen that the sludge uses
+
+**Answer: A. It shows how the sludge settles and concentrates**
+
+Settleability with SVI reveals settling and compaction behavior, guiding RAS and wasting decisions.
+
+### 150: Secondary Processes (medium)
 
 What is the operational purpose of wasting activated sludge?
 
 - **A.** To lower the hydraulic load on the final clarifier
-- **B.** To add oxygen to the return sludge
+- **B.** To raise the BOD fed to the digester
 - **C.** To control the solids inventory and sludge age
-- **D.** To raise the BOD fed to the digester
+- **D.** To add oxygen to the return sludge
 
 **Answer: C. To control the solids inventory and sludge age**
 
 Wasting removes excess biomass to hold the target solids inventory and sludge age for stable treatment.
 
-### 182: Secondary Processes (hard)
+### 151: Secondary Processes (medium)
+
+Why does low DO in an aeration basin sometimes trigger filamentous bulking?
+
+- **A.** Low DO kills the filaments and leaves debris
+- **B.** Some filaments outcompete floc-formers at low DO
+- **C.** Low DO raises the pH and feeds the filaments
+- **D.** Low DO makes filaments settle more quickly
+
+**Answer: B. Some filaments outcompete floc-formers at low DO**
+
+Certain filaments thrive at low DO and outgrow floc-formers, worsening settling, so DO is kept adequate.
+
+### 152: Secondary Processes (hard)
 
 An operator must recover a plant after over-wasting dropped MLSS too far. What is the best approach?
 
-- **A.** Turn off the air until the solids recover
-- **B.** Reduce wasting and rebuild the biomass gradually
-- **C.** Raise the influent load to feed the biomass
-- **D.** Increase wasting to renew the biomass as fast as possible
+- **A.** Raise the influent load to feed the biomass
+- **B.** Increase wasting to renew the biomass as fast as possible
+- **C.** Turn off the air until the solids recover
+- **D.** Reduce wasting and rebuild the biomass gradually
 
-**Answer: B. Reduce wasting and rebuild the biomass gradually**
+**Answer: D. Reduce wasting and rebuild the biomass gradually**
 
 Cutting back wasting lets the biomass rebuild over several sludge ages to restore treatment capacity.
 
-### 183: Secondary Processes (hard)
+### 153: Secondary Processes (hard)
+
+Why can an MBR run at higher MLSS than a conventional plant?
+
+- **A.** Membranes add oxygen to the mixed liquor
+- **B.** Membranes remove the need for wasting any sludge
+- **C.** Membranes let filaments settle more quickly
+- **D.** Membranes separate solids instead of settling
+
+**Answer: D. Membranes separate solids instead of settling**
+
+MBRs separate solids by membrane rather than gravity settling, allowing much higher MLSS than clarifier-based systems.
+
+### 154: Secondary Processes (hard)
 
 A plant uses an IFAS system adding media to the aeration basin. What benefit does the media provide?
 
-- **A.** Extra attached-growth biomass for nitrification
+- **A.** Extra storage for digested sludge
 - **B.** Extra oxygen released from the surface of the media
-- **C.** Extra storage for digested sludge
+- **C.** Extra attached-growth biomass for nitrification
 - **D.** Extra settling area for the primary sludge
 
-**Answer: A. Extra attached-growth biomass for nitrification**
+**Answer: C. Extra attached-growth biomass for nitrification**
 
 IFAS media add fixed-film biomass that boosts nitrification capacity without needing larger clarifiers.
 
-### 184: Secondary Processes (medium)
+### 155: Secondary Processes (medium)
+
+What do stalked ciliates and a few rotifers in the mixed liquor usually show?
+
+- **A.** A stable sludge with good settling
+- **B.** A sludge with very little oxygen
+- **C.** A young sludge during plant startup
+- **D.** A sludge shocked by a toxic discharge
+
+**Answer: A. A stable sludge with good settling**
+
+Stalked ciliates with some rotifers are common in a mature, well-settling sludge. Many amoebae and flagellates point to young sludge.
+
+### 156: Secondary Processes (medium)
 
 An operator sees the RAS line running septic with low DO and rising clarifier solids. What corrective step fits?
 
-- **A.** Raise the clarifier weirs to hold more solids
-- **B.** Decrease the RAS rate to rest the clarifier
-- **C.** Turn off the air to let the solids settle
-- **D.** Increase RAS rate and aeration to keep solids fresh
+- **A.** Turn off the air to let the solids settle
+- **B.** Increase RAS rate and aeration to keep solids fresh
+- **C.** Decrease the RAS rate to rest the clarifier
+- **D.** Raise the clarifier weirs to hold more solids
 
-**Answer: D. Increase RAS rate and aeration to keep solids fresh**
+**Answer: B. Increase RAS rate and aeration to keep solids fresh**
 
 Septic RAS from slow return is addressed by increasing RAS and aeration to keep returned solids aerobic and fresh.
+
+### 157: Secondary Processes (medium)
+
+What is the difference between foaming and bulking in activated sludge?
+
+- **A.** Foam floats on the surface; bulking sludge settles poorly
+- **B.** Foam is caused by grit; bulking is caused by grease
+- **C.** Foam settles too fast; bulking sludge floats to the surface
+- **D.** Foam forms in the digester; bulking forms in the thickener
+
+**Answer: A. Foam floats on the surface; bulking sludge settles poorly**
+
+Foam is a floating layer often linked to Nocardia-type filaments. Bulking is sludge that compacts poorly in the clarifier.
+
+### 158: Secondary Processes (medium)
+
+Which wasting change should be made per day when adjusting an activated sludge plant?
+
+- **A.** At least 100 percent of the current rate
+- **B.** At least 50 percent of the current rate
+- **C.** No more than about 10 to 15 percent
+- **D.** No more than about 1 to 2 percent
+
+**Answer: C. No more than about 10 to 15 percent**
+
+Small daily changes, about 10 to 15 percent, let the biomass adjust and keep cause and effect clear.
+
+### 159: Secondary Processes (hard)
+
+What is the main purpose of a reaeration tank in contact stabilization?
+
+- **A.** To strip ammonia from the return sludge line
+- **B.** To remove phosphorus with a metal salt
+- **C.** To settle the solids before they reach the basin
+- **D.** To let return sludge digest what it has adsorbed
+
+**Answer: D. To let return sludge digest what it has adsorbed**
+
+Return sludge is aerated without new food, so organisms use the material they adsorbed in the contact tank.
+
+### 160: Secondary Processes (medium)
+
+A plant sees mixed liquor DO rising with no aeration change as load drops overnight. Why lower the blower output?
+
+- **A.** The sludge settles better with the air turned off
+- **B.** Match aeration to demand and save energy
+- **C.** The probes last longer at a lower oxygen level
+- **D.** The ammonia limit does not apply overnight
+
+**Answer: B. Match aeration to demand and save energy**
+
+When demand falls, DO climbs; turning blowers down matches oxygen supply to demand and saves energy.
+
+### 161: Secondary Processes (hard)
+
+A nitrifying activated sludge plant loses ammonia removal after a cold front. What is the best first operating response?
+
+- **A.** Lower the DO setpoint to match the colder water
+- **B.** Lengthen the SRT to retain more nitrifiers
+- **C.** Shorten the SRT so that younger nitrifiers can take over the work
+- **D.** Raise the influent load to warm up the basin
+
+**Answer: B. Lengthen the SRT to retain more nitrifiers**
+
+Cold slows nitrifier kinetics, so extending SRT retains enough nitrifiers to maintain ammonia removal.
+
+### 162: Secondary Processes (hard)
+
+Secondary clarifiers wash out solids during a wet-weather peak. Which operating change best protects the inventory?
+
+- **A.** Step-feed or equalize to cut clarifier loading
+- **B.** Raise the DO so that the sludge settles faster
+- **C.** Shut off the return pumps until the peak has passed
+- **D.** Raise wasting to clear solids before they reach the clarifiers
+
+**Answer: A. Step-feed or equalize to cut clarifier loading**
+
+Step-feeding or equalization lowers peak solids loading on clarifiers, protecting the biomass from washout.
+
+### 163: Secondary Processes (medium)
+
+An operator sees a thick, rising blanket in a secondary clarifier with good settling. What is the likely cause?
+
+- **A.** Air supply to the basin is higher than the demand
+- **B.** Influent flow is too low to push the solids over the weir
+- **C.** Return sludge rate is too low for the solids
+- **D.** Polymer dose is too high in the thickener
+
+**Answer: C. Return sludge rate is too low for the solids**
+
+A rising blanket with good settling usually means return pumping is not keeping pace with settled solids.
+
+### 164: Secondary Processes (medium)
+
+An operator notices trickling-filter ponding worsening after cold weather. What is a plausible cause?
+
+- **A.** Lower solids in the primary effluent during winter
+- **B.** Stronger airflow through the media during cold nights
+- **C.** Faster biofilm growth from the cold and a higher oxygen level
+- **D.** Slower biofilm sloughing and partial clogging
+
+**Answer: D. Slower biofilm sloughing and partial clogging**
+
+Cold can slow sloughing and thicken biofilm, contributing to clogging and ponding on the media.
+
+### 165: Secondary Processes (hard)
+
+A plant must restore a secondary process after a toxic slug killed much of the biomass. What is the best recovery plan?
+
+- **A.** Raise wasting to clear out all of the dead solids at once
+- **B.** Drain the whole system and restart with tap water
+- **C.** Raise the load to feed the survivors and speed up their growth
+- **D.** Reduce load, protect remaining biomass, and reseed
+
+**Answer: D. Reduce load, protect remaining biomass, and reseed**
+
+Reducing load, protecting survivors, and reseeding rebuilds the biomass after a toxic event.
+
+### 166: Secondary Processes (medium)
+
+Why does an operator monitor the RAS concentration along with the blanket?
+
+- **A.** Together they show solids distribution for control
+- **B.** Together they show the coliform count in the final effluent
+- **C.** Together they give the BOD load on the aeration basin
+- **D.** Together they replace the need for an MLSS test
+
+**Answer: A. Together they show solids distribution for control**
+
+Viewing RAS strength with blanket depth reveals whether return is adequate and how solids are distributed.
+
+### 167: Secondary Processes (medium)
+
+An operator restarts a nitrifying basin after maintenance. Why reseed with return sludge?
+
+- **A.** It adds alkalinity that the empty basin has lost
+- **B.** It reintroduces nitrifiers to speed recovery
+- **C.** It lowers the oxygen demand so that the blowers can stay off
+- **D.** It removes ammonia by settling it in the basin
+
+**Answer: B. It reintroduces nitrifiers to speed recovery**
+
+Seeding with return sludge reintroduces nitrifiers, shortening the time to reestablish nitrification.
+
+### 168: Secondary Processes (hard)
+
+A bulking sludge is traced to low food-to-microorganism conditions. Which modification discourages the filaments?
+
+- **A.** Lengthen the SRT to give the floc-formers more time to grow
+- **B.** Add more aeration volume at the same organic load
+- **C.** Add a high-rate selector at the basin inlet
+- **D.** Lower the return sludge rate for several weeks
+
+**Answer: C. Add a high-rate selector at the basin inlet**
+
+A selector exposes biomass to high substrate at the inlet, favoring floc-formers over low-F/M filaments.
+
+### 169: Secondary Processes (hard)
+
+A plant operating at long SRT shows Nocardioform foam. Which change is a common response?
+
+- **A.** Raise the SRT and return the foam to the aeration basin
+- **B.** Raise the airflow to mix the foam back into the basin
+- **C.** Reduce SRT and manage selective foam wasting
+- **D.** Add grease to the influent to break up the foam
+
+**Answer: C. Reduce SRT and manage selective foam wasting**
+
+Lowering SRT and selectively removing foam solids are common responses to Nocardioform foaming.
+
+### 170: Secondary Processes (medium)
+
+Why does an EBPR operator limit dissolved oxygen and nitrate entering the anaerobic zone?
+
+- **A.** Both raise the pH above the range for phosphorus uptake
+- **B.** Both react with phosphorus to form a hard scale
+- **C.** Both cause the sludge to settle in the anaerobic zone
+- **D.** Both consume carbon the phosphorus accumulators need
+
+**Answer: D. Both consume carbon the phosphorus accumulators need**
+
+Oxygen and nitrate let other bacteria use carbon, undermining the anaerobic conditions EBPR depends on.
+
+### 171: Secondary Processes (medium)
+
+What is step-feed activated sludge designed to do?
+
+- **A.** Remove the need for a final clarifier in wet weather
+- **B.** Distribute load and lower clarifier solids loading
+- **C.** Hold all of the solids in the first pass of the basin
+- **D.** Send return sludge to the last pass and feed to the first
+
+**Answer: B. Distribute load and lower clarifier solids loading**
+
+Step-feed introduces influent at multiple points, balancing load and reducing clarifier solids loading.
+
+### 172: Secondary Processes (medium)
+
+What happens to floc structure under sustained very low F/M operation?
+
+- **A.** It can disperse into pin floc, raising turbidity
+- **B.** It can turn into grit that collects on the floor
+- **C.** It can grow into large floc that settles too quickly
+- **D.** It can become slimy and trap grease from the influent
+
+**Answer: A. It can disperse into pin floc, raising turbidity**
+
+Very low F/M over time can produce pin floc that settles poorly as fines, increasing effluent turbidity.
+
+### 173: Secondary Processes (hard)
+
+An operator must protect nitrification from a recurring industrial pH swing. Which approach is most robust?
+
+- **A.** Equalization and alkalinity control ahead of aeration
+- **B.** A larger polymer dose ahead of the final clarifier
+- **C.** A higher DO setpoint during the hours of the discharge
+- **D.** A shorter SRT with more wasting on the days of the pH swing
+
+**Answer: A. Equalization and alkalinity control ahead of aeration**
+
+Buffering and equalizing pH upstream protects sensitive nitrifiers from damaging swings.
+
+### 174: Secondary Processes (medium)
+
+What does rising nitrite with limited nitrate formation usually indicate?
+
+- **A.** The first nitrification step has stopped
+- **B.** The nitrification process has too much alkalinity available
+- **C.** The denitrifying zone is short of organic carbon
+- **D.** The second nitrification step is lagging or inhibited
+
+**Answer: D. The second nitrification step is lagging or inhibited**
+
+Nitrite buildup signals the nitrite-oxidizing step is lagging, often from inhibition or insufficient conditions.
+
+### 175: Secondary Processes (hard)
+
+A plant converts to a sequencing-type operation with timed phases. What does this allow in one tank?
+
+- **A.** Settling of raw solids before any air is added
+- **B.** Constant feed with fixed zones and a separate clarifier
+- **C.** Cycled aerobic, anoxic, and settling phases over time
+- **D.** Growth of biofilm on media fixed inside the tank
+
+**Answer: C. Cycled aerobic, anoxic, and settling phases over time**
+
+Timed phases let one tank cycle through react and settle conditions, enabling nutrient removal in a single basin.
+
+### 176: Secondary Processes (medium)
+
+An operator finds the SVI improving but MLSS dropping unexpectedly. What should be checked?
+
+- **A.** Whether the influent grit load is higher than usual
+- **B.** Whether wasting is higher than intended
+- **C.** Whether the clarifier weirs are out of level
+- **D.** Whether the chlorine residual is lower than usual
+
+**Answer: B. Whether wasting is higher than intended**
+
+A falling MLSS with better settling warrants checking that wasting is not higher than intended.
+
+### 177: Secondary Processes (medium)
+
+A plant's RBC media show heavy, uneven biofilm after an organic load increase. What O&M response fits?
+
+- **A.** Raise the load so that the biofilm becomes too heavy to stay on
+- **B.** Manage load and rotation to shed excess biofilm evenly
+- **C.** Stop the rotation for a week so that the biofilm dries and falls off
+- **D.** Cover the units to block the light that feeds the biofilm
+
+**Answer: B. Manage load and rotation to shed excess biofilm evenly**
+
+Managing load and rotation sheds excess biofilm evenly, protecting RBC shafts from overload and imbalance.
+
+### 178: Secondary Processes (hard)
+
+An operator must decide whether a bulking event is low-F/M or low-DO filaments. What distinguishes the response?
+
+- **A.** The color of the foam on the surface of the aeration basin
+- **B.** The depth of the blanket in the secondary clarifier
+- **C.** The time of day when the bulking was first noticed
+- **D.** Microscopic identification of the dominant filament type
+
+**Answer: D. Microscopic identification of the dominant filament type**
+
+Identifying the dominant filament under the microscope points to the specific low-F/M or low-DO corrective action.
+
+### 179: Secondary Processes (hard)
+
+A plant adds a fermenter to generate volatile fatty acids for EBPR. What problem does this solve?
+
+- **A.** Too much alkalinity in the raw influent wastewater
+- **B.** Too much nitrate leaving the aerobic zone of the process
+- **C.** Insufficient readily biodegradable carbon for phosphorus uptake
+- **D.** Too little dissolved oxygen in the last aerobic zone
+
+**Answer: C. Insufficient readily biodegradable carbon for phosphorus uptake**
+
+A fermenter supplies volatile fatty acids, the readily biodegradable carbon EBPR needs when influent carbon is low.
+
+### 180: Secondary Processes (hard)
+
+Which carbon source for denitrification is not flammable, unlike methanol?
+
+- **A.** Glycerin-based products
+- **B.** Isopropyl alcohol solutions
+- **C.** Acetone and water blends
+- **D.** Denatured ethanol
+
+**Answer: A. Glycerin-based products**
+
+Methanol is flammable and needs special storage. Glycerin-based products are often chosen because they are safer to store and handle.
+
+### 181: Secondary Processes (hard)
+
+At an internal recycle of 3Q and a return sludge flow of 1Q, what is the highest nitrate removal an MLE process can reach in theory?
+
+- **A.** 95 percent
+- **B.** 50 percent
+- **C.** 80 percent
+- **D.** 67 percent
+
+**Answer: C. 80 percent**
+
+Maximum removal is (IR + RAS) divided by (1 + IR + RAS). With 3Q and 1Q this is 4/5, or 80 percent.
+
+### 182: Secondary Processes (hard)
+
+A plant's SVI is low but effluent carries fine pin floc. Which modification target fits best?
+
+- **A.** Lower the alkalinity so that the floc particles repel each other
+- **B.** Adjust F/M and selector operation to improve floc formation
+- **C.** Raise the clarifier overflow rate to carry the pin floc away
+- **D.** Raise the SRT and lower the F/M until the pin floc disappears
+
+**Answer: B. Adjust F/M and selector operation to improve floc formation**
+
+Good SVI with pin floc points to floc-formation issues addressed through F/M and selector operation, not bulking.
+
+### 183: Secondary Processes (hard)
+
+A plant compares a selector versus RAS chlorination for chronic bulking. What favors the selector long-term?
+
+- **A.** It changes the growth environment to prevent filaments
+- **B.** It kills the filaments that extend outside of the floc
+- **C.** It costs less because it uses the chlorine already on site
+- **D.** It gives results within hours and needs no change to the tanks
+
+**Answer: A. It changes the growth environment to prevent filaments**
+
+A selector alters the growth environment to suppress filaments durably, unlike short-term RAS chlorination.
+
+### 184: Secondary Processes (easy)
+
+An operator describes a pond that is aerobic at the top and anaerobic at the bottom. What type of pond is this?
+
+- **A.** A mechanically mixed equalization pond
+- **B.** A fully aerated polishing pond
+- **C.** A strictly aerobic maturation pond
+- **D.** A facultative stabilization pond
+
+**Answer: D. A facultative stabilization pond**
+
+A facultative pond has an aerobic upper layer and an anaerobic lower layer, with a facultative zone between them.
 
 ### 185: Secondary Processes (medium)
 
@@ -2409,441 +2409,909 @@ In a facultative pond, what key role do algae play during daylight hours?
 
 Algae photosynthesize during daylight, producing oxygen used by aerobic bacteria to degrade organic matter.
 
-### 186: Secondary Processes (hard)
+### 186: Secondary Processes (medium)
 
-A pond system can run its cells in series or in parallel. What is a key treatment advantage of operating the cells in series?
+A stabilization pond shows odors and poor treatment after a new contributor raises the organic load. Which parameter has most likely been exceeded?
 
-- **A.** Lower total detention time for the same volume of wastewater
-- **B.** Staged treatment with lower short-circuiting risk overall
-- **C.** Lower embankment maintenance across the system
-- **D.** Higher peak flow capacity through each single cell
+- **A.** The pond's freeboard allowance above the water
+- **B.** The pond's organic loading rate per surface area
+- **C.** The pond's embankment slope on the inside face
+- **D.** The pond's hydraulic retention time per inch
 
-**Answer: B. Staged treatment with lower short-circuiting risk overall**
+**Answer: B. The pond's organic loading rate per surface area**
 
-Series operation stages treatment through successive cells and generally reduces short-circuiting versus parallel flow.
+Exceeding the organic loading rate per unit surface area can overwhelm a pond and cause odors and poor treatment.
 
 ### 187: Secondary Processes (medium)
 
+A thick floating plant mat has covered much of a pond's surface. Which adverse effect on treatment should the operator expect first?
+
+- **A.** Higher evaporation raising the pond salinity level
+- **B.** Increased algae growth raising dissolved oxygen
+- **C.** Faster settling of grit near the pond inlet zone
+- **D.** Reduced surface reaeration lowering dissolved oxygen
+
+**Answer: D. Reduced surface reaeration lowering dissolved oxygen**
+
+A surface mat blocks sunlight and reaeration, reducing oxygen production and transfer into the pond.
+
+### 188: Secondary Processes (hard)
+
+A pond system can run its cells in series or in parallel. What is a key treatment advantage of operating the cells in series?
+
+- **A.** Lower embankment maintenance across the system
+- **B.** Lower total detention time for the same volume of wastewater
+- **C.** Staged treatment with lower short-circuiting risk overall
+- **D.** Higher peak flow capacity through each single cell
+
+**Answer: C. Staged treatment with lower short-circuiting risk overall**
+
+Series operation stages treatment through successive cells and generally reduces short-circuiting versus parallel flow.
+
+### 189: Secondary Processes (medium)
+
 An operator recirculates effluent from a later pond cell back to the first cell. What is a common purpose of this recirculation?
 
-- **A.** Removing settled sludge from the first cell
+- **A.** Disinfecting the effluent before it is discharged
 - **B.** Raising the influent organic strength on purpose
-- **C.** Disinfecting the effluent before it is discharged
-- **D.** Seeding and diluting the stronger incoming load
+- **C.** Seeding and diluting the stronger incoming load
+- **D.** Removing settled sludge from the first cell
 
-**Answer: D. Seeding and diluting the stronger incoming load**
+**Answer: C. Seeding and diluting the stronger incoming load**
 
 Recirculating treated water dilutes and seeds the incoming load, helping stabilize the first cell's performance.
 
-### 188: Secondary Processes (medium)
+### 190: Secondary Processes (easy)
+
+A treatment pond is built with a compacted clay or synthetic liner. What is the main purpose of the liner?
+
+- **A.** To limit seepage that could reach the groundwater
+- **B.** To increase algae growth along the bottom
+- **C.** To raise the water temperature of the pond
+- **D.** To keep plant roots from growing up through the pond bottom
+
+**Answer: A. To limit seepage that could reach the groundwater**
+
+A liner limits seepage of wastewater through the pond bottom, protecting the underlying groundwater.
+
+### 191: Secondary Processes (easy)
+
+An operator explains how a trickling filter treats wastewater. Where does the biological treatment mainly occur?
+
+- **A.** In the clarifier downstream of the filter
+- **B.** In the rock pile stored beside the filter
+- **C.** In the suspended flocs within the liquid flow
+- **D.** In the biofilm attached to the media surfaces
+
+**Answer: D. In the biofilm attached to the media surfaces**
+
+A trickling filter is a fixed-film process; microbes attached to the media degrade organics as flow trickles over them.
+
+### 192: Secondary Processes (medium)
 
 A trickling filter plant recirculates part of its flow back over the media. What is a primary benefit of this recirculation?
 
 - **A.** Disinfecting the filter effluent before discharge
-- **B.** Removing grit that settles on the media surface
-- **C.** Keeping the media wetted and diluting strong influent
+- **B.** Keeping the media wetted and diluting strong influent
+- **C.** Removing grit that settles on the media surface
 - **D.** Raising the organic load so the biofilm grows much thicker
 
-**Answer: C. Keeping the media wetted and diluting strong influent**
+**Answer: B. Keeping the media wetted and diluting strong influent**
 
 Recirculation maintains even wetting of the media and dilutes high-strength influent, improving performance.
 
-### 189: Secondary Processes (medium)
+### 193: Secondary Processes (medium)
 
 Natural draft ventilation keeps a rock trickling filter aerobic. What drives the airflow through the media under natural draft?
 
-- **A.** The chemical dose applied at the filter inlet
-- **B.** A blower forcing air through the underdrains
-- **C.** A temperature difference between air and wastewater
-- **D.** The suction created by wastewater draining from the underdrain
+- **A.** A blower forcing air through the underdrains
+- **B.** The suction created by wastewater draining from the underdrain
+- **C.** The chemical dose applied at the filter inlet
+- **D.** A temperature difference between air and wastewater
 
-**Answer: C. A temperature difference between air and wastewater**
+**Answer: D. A temperature difference between air and wastewater**
 
 Natural draft ventilation is driven by temperature differences between the ambient air and the wastewater in the filter.
 
-### 190: Secondary Processes (medium)
+### 194: Secondary Processes (medium)
 
 An operator distinguishes hydraulic loading from organic loading on a trickling filter. What does organic loading describe?
 
-- **A.** The mass of BOD applied per volume of media
-- **B.** The depth of standing water on the media top
-- **C.** The number of distributor passes made per hour
+- **A.** The number of distributor passes made per hour
+- **B.** The mass of BOD applied per volume of media
+- **C.** The depth of standing water on the media top
 - **D.** The volume of flow applied per area of media
 
-**Answer: A. The mass of BOD applied per volume of media**
+**Answer: B. The mass of BOD applied per volume of media**
 
 Organic loading is the BOD mass applied per unit volume of media, distinct from the hydraulic flow loading.
 
-### 191: Secondary Processes (hard)
+### 195: Secondary Processes (hard)
 
 A plant wants reliable nitrification using trickling filters treating strong wastewater. Which configuration best supports nitrification?
 
-- **A.** Parallel stages each receiving the full raw strength load
-- **B.** A nitrifying stage placed ahead of the carbon removal
-- **C.** A single stage handling carbon and ammonia together
-- **D.** Carbon removal in a first stage ahead of a nitrifying stage
+- **A.** Carbon removal in a first stage ahead of a nitrifying stage
+- **B.** A single stage handling carbon and ammonia together
+- **C.** Parallel stages each receiving the full raw strength load
+- **D.** A nitrifying stage placed ahead of the carbon removal
 
-**Answer: D. Carbon removal in a first stage ahead of a nitrifying stage**
+**Answer: A. Carbon removal in a first stage ahead of a nitrifying stage**
 
 Removing carbonaceous BOD first reduces heterotroph competition, letting a following stage nitrify more reliably.
 
-### 192: Secondary Processes (easy)
+### 196: Secondary Processes (medium)
+
+An operator slows a hydraulically driven distributor so it turns more slowly, increasing the dose per pass. What operating effect is this flushing-dose approach intended to achieve?
+
+- **A.** A lower ventilation rate through the underdrains
+- **B.** A faster drying of the media between the passes
+- **C.** A stronger periodic flush that controls excess biofilm
+- **D.** A higher recirculation ratio across the whole plant
+
+**Answer: C. A stronger periodic flush that controls excess biofilm**
+
+A higher instantaneous dose per pass flushes the media more strongly, helping control excess biofilm and ponding.
+
+### 197: Secondary Processes (easy)
 
 A plant compares rock media with plastic media for a trickling filter tower. What is a common advantage of plastic media?
 
-- **A.** Natural alkalinity that buffers the applied flow
-- **B.** More surface area and void space per unit volume
-- **C.** Lower cost than rock for the same tower volume
-- **D.** Greater weight that stabilizes the tower base
+- **A.** Greater weight that stabilizes the tower base
+- **B.** Lower cost than rock for the same tower volume
+- **C.** Natural alkalinity that buffers the applied flow
+- **D.** More surface area and void space per unit volume
 
-**Answer: B. More surface area and void space per unit volume**
+**Answer: D. More surface area and void space per unit volume**
 
 Plastic media offers high specific surface area and void space in a lighter package, supporting taller towers and airflow.
 
-### 193: Secondary Processes (medium)
+### 198: Secondary Processes (easy)
+
+An operator explains the difference between return and waste activated sludge. What distinguishes wasting from returning sludge?
+
+- **A.** Returning biomass sends it out with the final effluent
+- **B.** Wasting sends biomass back to the aeration basin
+- **C.** Wasting removes biomass from the system permanently
+- **D.** Returning biomass discards it to the digester feed
+
+**Answer: C. Wasting removes biomass from the system permanently**
+
+Wasting removes excess biomass from the process, while return sludge recycles biomass back to aeration.
+
+### 199: Secondary Processes (medium)
 
 An operator holds a dissolved oxygen setpoint of about 2 mg/L in the aeration basin. Why is a target in this range commonly used?
 
-- **A.** It is the highest level that oxygen can reach in wastewater
-- **B.** It raises the mixed liquor temperature for settling
-- **C.** It prevents biological activity from occurring at all
-- **D.** It supports treatment while limiting wasted aeration energy
+- **A.** It prevents biological activity from occurring at all
+- **B.** It supports treatment while limiting wasted aeration energy
+- **C.** It raises the mixed liquor temperature for settling
+- **D.** It is the highest level that oxygen can reach in wastewater
 
-**Answer: D. It supports treatment while limiting wasted aeration energy**
+**Answer: B. It supports treatment while limiting wasted aeration energy**
 
 A moderate dissolved oxygen setpoint sustains aerobic treatment while avoiding the energy cost of over-aeration.
 
-### 194: Secondary Processes (medium)
-
-Operators increase the target sludge age as water temperatures drop in winter. What is the main reason for this seasonal change?
-
-- **A.** Warmer sludge settles poorly, so more must be wasted
-- **B.** Colder water slows nitrifiers, so more must be retained
-- **C.** Higher flow in winter requires faster solids turnover
-- **D.** Colder water speeds nitrifiers, so fewer are needed
-
-**Answer: B. Colder water slows nitrifiers, so more must be retained**
-
-Nitrifiers grow more slowly in cold water, so a longer solids retention time retains enough of them to nitrify.
-
-### 195: Secondary Processes (medium)
+### 200: Secondary Processes (medium)
 
 A plant runs a contact-stabilization mode with a short contact zone and a separate stabilization zone. What happens in the contact zone?
 
 - **A.** Organic material is taken up onto the biomass quickly
-- **B.** Dissolved oxygen is stored for later respiration
+- **B.** Nitrate is produced for downstream denitrification
 - **C.** Alkalinity is consumed during rapid nitrification
-- **D.** Nitrate is produced for downstream denitrification
+- **D.** Dissolved oxygen is stored for later respiration
 
 **Answer: A. Organic material is taken up onto the biomass quickly**
 
 In contact stabilization, biomass rapidly adsorbs organic matter in the short contact zone before stabilization.
 
-### 196: Secondary Processes (medium)
-
-An operator notices trickling-filter ponding worsening after cold weather. What is a plausible cause?
-
-- **A.** Lower solids in the primary effluent during winter
-- **B.** Faster biofilm growth from the cold and a higher oxygen level
-- **C.** Slower biofilm sloughing and partial clogging
-- **D.** Stronger airflow through the media during cold nights
-
-**Answer: C. Slower biofilm sloughing and partial clogging**
-
-Cold can slow sloughing and thicken biofilm, contributing to clogging and ponding on the media.
-
-### 197: Secondary Processes (medium)
-
-Why does an EBPR operator limit dissolved oxygen and nitrate entering the anaerobic zone?
-
-- **A.** Both raise the pH above the range for phosphorus uptake
-- **B.** Both cause the sludge to settle in the anaerobic zone
-- **C.** Both react with phosphorus to form a hard scale
-- **D.** Both consume carbon the phosphorus accumulators need
-
-**Answer: D. Both consume carbon the phosphorus accumulators need**
-
-Oxygen and nitrate let other bacteria use carbon, undermining the anaerobic conditions EBPR depends on.
-
-### 198: Secondary Processes (hard)
-
-An operator converts a conventional basin to the modified Ludzack-Ettinger layout. What does this add?
-
-- **A.** An anaerobic zone with a volatile acid feed
-- **B.** A second clarifier with separate sludge return lines
-- **C.** A pre-anoxic zone with internal nitrate recycle
-- **D.** A post-aeration tank with a chemical feed point
-
-**Answer: C. A pre-anoxic zone with internal nitrate recycle**
-
-The modified Ludzack-Ettinger process adds a pre-anoxic zone fed internal nitrate recycle for nitrogen removal.
-
-### 199: Secondary Processes (medium)
-
-What does rising nitrite with limited nitrate formation usually indicate?
-
-- **A.** The first nitrification step has stopped
-- **B.** The second nitrification step is lagging or inhibited
-- **C.** The denitrifying zone is short of organic carbon
-- **D.** The nitrification process has too much alkalinity available
-
-**Answer: B. The second nitrification step is lagging or inhibited**
-
-Nitrite buildup signals the nitrite-oxidizing step is lagging, often from inhibition or insufficient conditions.
-
-### 200: Secondary Processes (hard)
-
-A plant converts to a sequencing-type operation with timed phases. What does this allow in one tank?
-
-- **A.** Cycled aerobic, anoxic, and settling phases over time
-- **B.** Growth of biofilm on media fixed inside the tank
-- **C.** Settling of raw solids before any air is added
-- **D.** Constant feed with fixed zones and a separate clarifier
-
-**Answer: A. Cycled aerobic, anoxic, and settling phases over time**
-
-Timed phases let one tank cycle through react and settle conditions, enabling nutrient removal in a single basin.
-
 ### 201: Secondary Processes (medium)
 
-An operator finds the SVI improving but MLSS dropping unexpectedly. What should be checked?
+An oxidation ditch uses a looped channel with surface aerators. How does the dissolved oxygen vary around the loop?
 
-- **A.** Whether the clarifier weirs are out of level
-- **B.** Whether the influent grit load is higher than usual
-- **C.** Whether the chlorine residual is lower than usual
-- **D.** Whether wasting is higher than intended
+- **A.** Oxygen has no effect on treatment in the channel
+- **B.** Oxygen is uniform at every point around the loop
+- **C.** Oxygen is highest at the point farthest from aerators
+- **D.** Oxygen is higher near aerators and lower farther along
 
-**Answer: D. Whether wasting is higher than intended**
+**Answer: D. Oxygen is higher near aerators and lower farther along**
 
-A falling MLSS with better settling warrants checking that wasting is not higher than intended.
+An oxidation ditch creates aerobic zones near the aerators and lower-oxygen zones downstream, aiding nitrogen removal.
 
 ### 202: Secondary Processes (hard)
 
-A plant adds a fermenter to generate volatile fatty acids for EBPR. What problem does this solve?
+State point analysis puts the point outside of the settling flux curve. What does this mean for the clarifier?
 
-- **A.** Too much nitrate leaving the aerobic zone of the process
-- **B.** Too little dissolved oxygen in the last aerobic zone
-- **C.** Insufficient readily biodegradable carbon for phosphorus uptake
-- **D.** Too much alkalinity in the raw influent wastewater
+- **A.** Solids load is far below its limit, so flow can be raised
+- **B.** The sludge is too thin, so the flow has to be shut off
+- **C.** Solids load is above what can settle, so the blanket will rise
+- **D.** The return rate is too high, so the blanket will disappear
 
-**Answer: C. Insufficient readily biodegradable carbon for phosphorus uptake**
+**Answer: C. Solids load is above what can settle, so the blanket will rise**
 
-A fermenter supplies volatile fatty acids, the readily biodegradable carbon EBPR needs when influent carbon is low.
+When the state point lies above the curve, the clarifier is overloaded for clarification.
 
 ### 203: Secondary Processes (hard)
 
-Which carbon source for denitrification is not flammable, unlike methanol?
+A plant lowers its return rate, and the state point stays put while the underflow line gets flatter and crosses the curve. What will happen?
 
-- **A.** Glycerin-based products
-- **B.** Denatured ethanol
-- **C.** Isopropyl alcohol solutions
-- **D.** Acetone and water blends
+- **A.** Solids will build up in the clarifier blanket
+- **B.** Solids will drain from the clarifier at once
+- **C.** The sludge will settle at twice its usual speed
+- **D.** The aeration basin will gain more solids each day
 
-**Answer: A. Glycerin-based products**
+**Answer: A. Solids will build up in the clarifier blanket**
 
-Methanol is flammable and needs special storage. Glycerin-based products are often chosen because they are safer to store and handle.
+The clarifier is now thickening-limited, so solids stay in it.
 
-### 204: Secondary Processes (hard)
+### 204: Secondary Processes (medium)
 
-An operator adds alum for phosphorus polishing downstream of biology. Why monitor effluent pH and alkalinity?
+A membrane bioreactor plant sees fast fouling after its fine screens are bypassed. Why?
 
-- **A.** Metal-salt dosing turns ammonia into nitrate and lowers DO
-- **B.** Metal-salt dosing consumes alkalinity and can depress pH
-- **C.** Metal-salt dosing adds BOD that uses up the alkalinity
-- **D.** Metal-salt dosing adds alkalinity and can raise the pH too far
+- **A.** Rags use up the oxygen that the membranes need
+- **B.** Hair and fibers wrap around the membranes
+- **C.** Debris lowers the salt level in the mixed liquor
+- **D.** Grit makes the mixed liquor too light to pump
 
-**Answer: B. Metal-salt dosing consumes alkalinity and can depress pH**
+**Answer: B. Hair and fibers wrap around the membranes**
 
-Metal-salt coagulants consume alkalinity and can lower pH, so both are monitored when dosing for phosphorus.
+Fine screens protect the membranes from hair and fibrous material that is hard to wash off.
 
-### 205: Secondary Processes (hard)
+### 205: Pond odor (hard)
 
-An operator sees EBPR phosphorus release in the anaerobic zone but poor aerobic uptake. What should be checked?
+A facultative pond turns gray and smells of sulfide after a heavy organic load. What has happened?
 
-- **A.** Primary clarifier detention time and the sludge depth
-- **B.** Aerobic detention time and dissolved oxygen for uptake
-- **C.** Anaerobic volatile acid level and the mixing speed of that zone
-- **D.** Anoxic nitrate level and the carbon dose for that zone
+- **A.** The pond lost almost all of its influent flow
+- **B.** The pond overloaded and has gone anaerobic
+- **C.** The pond received too much direct sunlight
+- **D.** The pond cooled below the algae growth range
 
-**Answer: B. Aerobic detention time and dissolved oxygen for uptake**
+**Answer: B. The pond overloaded and has gone anaerobic**
 
-Phosphorus release without aerobic uptake points to insufficient aerobic time or DO for the uptake step.
+An organic overload can drive a pond anaerobic, producing sulfide odors; reducing load or adding aeration helps recover.
 
-### 206: Secondary Processes (hard)
+### 206: Pond types and operation (hard)
 
-What is the danger of nitrous oxide from a nutrient-removal plant?
+A pond shows short-circuiting, with flow reaching the outlet quickly. What is the likely cause?
 
-- **A.** It is a strong greenhouse gas made when nitrification is stressed
-- **B.** It is a liquid that corrodes the walls of the aeration basin
-- **C.** It is a flammable gas that collects under the clarifier covers
-- **D.** It is a solid that scales the diffusers in the aerobic zone
+- **A.** Inlet and outlet placement that lets flow bypass the pond.
+- **B.** The pond is too deep, so the water sinks too fast to be treated.
+- **C.** The inlet is set too close to the crest, so wastewater spills over the embankment.
+- **D.** A uniform layer of settled solids has raised the bottom across the basin.
 
-**Answer: A. It is a strong greenhouse gas made when nitrification is stressed**
+**Answer: A. Inlet and outlet placement that lets flow bypass the pond.**
 
-Low DO, high nitrite, and sudden load changes raise nitrous oxide. It has about 270 times the warming effect of carbon dioxide.
+Poor inlet and outlet placement, or missing baffles, lets flow skip most of the pond volume.
 
-### 207: Secondary Processes (hard)
+### 207: Process Control (medium)
 
-Which organisms carry out the anammox process used on digester centrate?
+Two similar ponds receive wastewater in series. Samples show that soluble BOD drops substantially across the first pond. What does this imply for the second pond?
 
-- **A.** Bacteria that turn phosphate into stored granules
-- **B.** Algae that turn nitrate into new cell mass
-- **C.** Bacteria that turn ammonia and nitrite into nitrogen gas
-- **D.** Protozoa that eat the bacteria in the return sludge
+- **A.** It receives a higher flow from the first pond
+- **B.** It receives the same soluble organic load as before
+- **C.** It receives less soluble organic load to treat
+- **D.** It receives a higher soluble organic load to treat
 
-**Answer: C. Bacteria that turn ammonia and nitrite into nitrogen gas**
+**Answer: C. It receives less soluble organic load to treat**
 
-Anammox bacteria oxidize ammonia with nitrite and need no organic carbon. They suit warm, ammonia-rich centrate.
+The first pond removes part of the soluble BOD before the flow reaches the second pond, leaving less soluble organic load for the second stage.
 
-### 208: Secondary Processes (medium)
+### 208: Process Control (medium)
 
-A plant's total nitrogen limit is a mass load in pounds per day. What happens to the allowed concentration as flow grows?
+In a contact stabilization plant, what is the purpose of aerating the return sludge in a separate stabilization tank before it reenters the contact tank?
 
-- **A.** It doubles each time that the flow grows by ten percent
-- **B.** It stays fixed, because the permit does not mention flow
-- **C.** It rises, because more water can carry more nitrogen
-- **D.** It falls, because the same mass is spread over more water
+- **A.** Store volatile acids within the returned floc
+- **B.** Concentrate grit carried with the returned floc
+- **C.** Settle captured organics out of the returned floc
+- **D.** Oxidize organics captured on the returned floc
 
-**Answer: D. It falls, because the same mass is spread over more water**
+**Answer: D. Oxidize organics captured on the returned floc**
 
-Pounds equal flow times concentration times 8.34. If pounds are capped, higher flow needs a lower concentration.
+During contact, the floc captures organics from the wastewater. Separate aeration gives the biomass time to oxidize those organics before it contacts fresh wastewater again.
 
-### 209: Secondary Processes (hard)
+### 209: Process Control (medium)
 
-An operator must tell whether a rising SVI reflects bulking or a clarifier mechanical fault. What distinguishes them?
+An online effluent turbidity reading jumps immediately after analyzer maintenance, but the treatment units show no visible change. What is the best first check before adjusting the process?
 
-- **A.** Microscopic exam and settling tests versus a clarifier inspection
-- **B.** The amount of chlorine used in the week before the SVI went up
-- **C.** The age of the clarifier drive compared with the age of the blowers
-- **D.** The influent pH compared with the pH of the final plant effluent
+- **A.** Compare the online reading with a bench reading from the same location
+- **B.** Compare the online reading with the influent reading at the same time
+- **C.** Compare the online reading with the plant's previous monthly average
+- **D.** Compare the online reading with the concurrent secondary effluent flow
 
-**Answer: A. Microscopic exam and settling tests versus a clarifier inspection**
+**Answer: A. Compare the online reading with a bench reading from the same location**
 
-Microscopic and settling tests indicate bulking, while a clarifier inspection reveals a mechanical fault, separating the two.
+A bench measurement from the same location helps distinguish a real change in effluent turbidity from an analyzer or sample-line problem.
 
-### 210: Secondary Processes (medium)
+### 210: Process Control (medium)
 
-Why does an operator aim for a target MLSS range rather than a single fixed value?
+Final effluent TSS has increased. Which sampling comparison best shows whether the tertiary filters are receiving more solids or removing a smaller fraction of the incoming solids?
 
-- **A.** The laboratory rounds MLSS results to a range
-- **B.** Load and conditions vary, so a range fits
-- **C.** The MLSS meter reads in steps of 500 mg/L
-- **D.** The permit sets a range for the MLSS
+- **A.** Compare paired TSS results in raw influent and primary effluent
+- **B.** Compare paired TSS results at the filter inlet and outlet
+- **C.** Compare paired TSS results in waste sludge and digester feed
+- **D.** Compare paired TSS results in aeration mixed liquor and return sludge
 
-**Answer: B. Load and conditions vary, so a range fits**
+**Answer: B. Compare paired TSS results at the filter inlet and outlet**
 
-A target range lets the operator adjust biomass to changing load and temperature while keeping control.
+Filter inlet and outlet data show both the solids concentration entering the filters and the fraction removed across them.
 
 ### 211: Process Control (medium)
 
-Why do operators change only one process variable at a time when troubleshooting?
+One of two secondary clarifiers is scheduled for maintenance during a period of variable flow. Which review best determines whether the remaining clarifier can handle the load during the outage?
 
-- **A.** So the laboratory can run the same test each day
-- **B.** So the permit limits stay the same during the work
-- **C.** So the operator can finish the adjustment in one shift
-- **D.** So the effect of each change can be identified
+- **A.** Compare projected peak hydraulic and solids loading at the normal flow split with each clarifier's limits
+- **B.** Compare recent effluent TSS with its permit limit and review the normal flow split between the clarifiers
+- **C.** Compare average hydraulic and solids loading across both clarifiers with their combined operating limits
+- **D.** Compare projected peak hydraulic and solids loading on the remaining clarifier with its operating limits
 
-**Answer: D. So the effect of each change can be identified**
+**Answer: D. Compare projected peak hydraulic and solids loading on the remaining clarifier with its operating limits**
 
-Changing one variable isolates its effect, letting the operator learn what actually drives the response.
+During the outage, the remaining clarifier must carry the full load. Comparing its projected peak hydraulic and solids loading with its operating limits tests capacity under outage conditions rather than normal two-unit operation.
 
-### 212: Process Control (hard)
+### 212: Process Control (medium)
 
-A plant's effluent degrades gradually over weeks with no single cause evident. What approach fits?
+The plant must prepare a composite sample that represents the volume discharged over a day. Flow varies substantially. If each aliquot has the same volume, what should trigger collection?
 
-- **A.** A new polymer added at several points in the plant
-- **B.** A return to the settings used five years ago
-- **C.** A systematic review of loading, SRT, and trends
-- **D.** A large increase in wasting to restart the biomass
+- **A.** A preset change in the effluent flow rate
+- **B.** A preset change in the effluent turbidity
+- **C.** The passage of a preset volume of effluent
+- **D.** The passage of a preset interval of time
 
-**Answer: C. A systematic review of loading, SRT, and trends**
+**Answer: C. The passage of a preset volume of effluent**
 
-Gradual, multi-factor decline calls for a systematic review of loading, sludge age, and trend data.
+Equal aliquots taken after equal volumes pass give high-flow periods more weight. Equal-time sampling with fixed aliquots does not reflect that difference in volume.
 
 ### 213: Process Control (hard)
 
-An operator faces foam, bulking, and rising effluent solids at once. How should priorities be set?
+After a change in the dewatering schedule, effluent ammonia peaks recur during centrate return. Aeration basin dissolved oxygen and pH remain in their normal ranges. Which comparison best tests whether the revised schedule is overloading nitrification?
 
-- **A.** Treat each symptom at the same time with its own chemical
-- **B.** Diagnose the common root cause before acting
-- **C.** Wait for the next monthly report before doing anything
-- **D.** Start with the easiest symptom and leave the others
+- **A.** Compare centrate ammonia concentration at the beginning and end of each return
+- **B.** Compare ammonia mass loading to aeration during and between centrate returns
+- **C.** Compare basin dissolved oxygen at peak ammonia and at the daily flow minimum
+- **D.** Compare raw influent BOD loading on dewatering days and nondewatering days
 
-**Answer: B. Diagnose the common root cause before acting**
+**Answer: B. Compare ammonia mass loading to aeration during and between centrate returns**
 
-Overlapping symptoms often share a root cause, so diagnosis precedes action to avoid conflicting fixes.
+Ammonia mass loading accounts for both concentration and flow, including the centrate contribution. Comparing return and nonreturn periods can show whether the schedule creates short loading peaks.
 
-### 214: Process Control (medium)
+### 214: Process Control (hard)
 
-Why does an operator keep detailed logs of each process adjustment and its result?
+Two parallel aeration trains use different control settings. The train with lower effluent ammonia receives less flow and a smaller ammonia load. Which follow-up best tests whether the setting explains the difference?
 
-- **A.** To show auditors that each shift made at least one change
-- **B.** To take the place of the laboratory's bench sheets
-- **C.** To keep the total number of adjustments the same
-- **D.** To learn which actions produce which outcomes
+- **A.** Extend the comparison while keeping the current unequal flow split
+- **B.** Repeat the comparison using matched sampling times and laboratory methods
+- **C.** Compare blower energy per gallon under the existing operating conditions
+- **D.** Repeat the comparison at similar ammonia loads and solids retention times
 
-**Answer: D. To learn which actions produce which outcomes**
+**Answer: D. Repeat the comparison at similar ammonia loads and solids retention times**
 
-Logging adjustments and outcomes builds the cause-and-effect knowledge needed for reliable process control.
+Ammonia loading and solids retention time can affect nitrification apart from the control setting. Matching those conditions makes the effect of the setting easier to isolate.
 
 ### 215: Process Control (medium)
 
-An operator must respond to a sudden low-DO alarm during a load spike. What is the first action?
+A pond operator sees the water turn from green to gray with a sour odor during a stretch of cloudy, cold days. What is the likely cause?
 
-- **A.** Turn off the alarm and check it at the next shift
-- **B.** Raise the return sludge rate and lower the airflow
-- **C.** Increase aeration to meet the higher demand
-- **D.** Lower the MLSS by wasting sludge until the alarm clears
+- **A.** A complete loss of all incoming flow
+- **B.** A sudden rise in dissolved oxygen levels
+- **C.** Reduced algal oxygen production under low sunlight
+- **D.** Increased algal oxygen production under low sunlight
 
-**Answer: C. Increase aeration to meet the higher demand**
+**Answer: C. Reduced algal oxygen production under low sunlight**
 
-A low-DO alarm during a load spike calls for more air to meet oxygen demand and protect the process.
+Low sunlight cuts photosynthesis and oxygen, so the pond can turn septic and gray with odor until conditions improve.
 
-### 216: Process Control (medium)
+### 216: Process Control (hard)
 
-Why does an operator compare today's data against recent trends before adjusting?
+A plant experiences a slug of high-strength waste that spikes the organic load. What process response helps absorb the shock?
 
-- **A.** To avoid overreacting to normal variation
-- **B.** To avoid having to run the same laboratory test again
-- **C.** To prove that no change is needed at any time
-- **D.** To make the monthly average look more consistent
+- **A.** Hold more biomass by reducing wasting
+- **B.** Discard more biomass by increasing wasting
+- **C.** Cut the aeration air to the basin
+- **D.** Stop the return activated sludge flow
 
-**Answer: A. To avoid overreacting to normal variation**
+**Answer: A. Hold more biomass by reducing wasting**
 
-Comparing to trends prevents overreacting to normal scatter, keeping control steady and deliberate.
+Keeping more biomass available gives the process capacity to treat a sudden rise in organic load.
 
-### 217: Process Control (hard)
+### 217: Process Control (medium)
 
-A plant must decide if a permit excursion was process or sampling error. What is the first step?
+Why might an operator run contact stabilization at a plant with variable load?
 
-- **A.** Review sampling, handling, and analysis records
-- **B.** Report it as a sampling error until it is proven real
-- **C.** Change the process first and then look at the records
-- **D.** Ask the laboratory to repeat the test on a new sample
+- **A.** It separates contact and reaeration for stability
+- **B.** It removes the need for a secondary clarifier
+- **C.** It removes both nitrogen and phosphorus in one tank
+- **D.** It lets the plant run without return sludge
 
-**Answer: A. Review sampling, handling, and analysis records**
+**Answer: A. It separates contact and reaeration for stability**
 
-Confirming whether sampling or analysis caused the value guides whether a process change is even warranted.
+Contact stabilization uses a short contact zone and a separate reaeration zone, adding resilience to load swings.
 
-### 218: Process Control (hard)
+### 218: Process Control (medium)
+
+An operator uses MCRT to control the process. If MCRT is too long, what adjustment is typical?
+
+- **A.** Lower the airflow to slow the growth
+- **B.** Decrease wasting to lengthen the MCRT
+- **C.** Increase the return rate and stop wasting
+- **D.** Increase wasting to shorten the MCRT
+
+**Answer: D. Increase wasting to shorten the MCRT**
+
+Raising the wasting rate removes more solids and shortens the mean cell residence time toward target.
+
+### 219: Process Control (medium)
+
+Why do operators trend process data rather than react to single readings?
+
+- **A.** Single readings are too costly to record
+- **B.** Trends remove the need for quality checks
+- **C.** Trends reveal direction and filter out noise
+- **D.** Trends are required by the plant's insurance company
+
+**Answer: C. Trends reveal direction and filter out noise**
+
+Trending shows where the process is heading and dampens day-to-day variability that single values carry.
+
+### 220: Process Control (hard)
+
+An operator must choose a wasting rate using the MCRT method. What inputs are required?
+
+- **A.** SVI and the clarifier surface area
+- **B.** System solids inventory and daily solids leaving
+- **C.** DO setpoint and the blower capacity
+- **D.** Influent flow, chlorine dose, and detention time
+
+**Answer: B. System solids inventory and daily solids leaving**
+
+MCRT control compares the solids inventory to the solids wasted and lost, so both are needed to set wasting.
+
+### 221: Process Control (medium)
+
+A DO control loop keeps aeration DO at setpoint. Why avoid an excessively high DO setpoint?
+
+- **A.** It increases the sludge yield too much
+- **B.** It wastes energy and can harm settling
+- **C.** It lowers the pH and stops nitrification
+- **D.** It makes the DO probe read below its range
+
+**Answer: B. It wastes energy and can harm settling**
+
+An overly high DO setpoint wastes blower energy and can contribute to pin floc, so DO is tuned to need.
+
+### 222: Process Control (medium)
+
+Why does an operator verify the flow meter before using it for load calculations?
+
+- **A.** Load math works best with a high reading
+- **B.** Load math needs the flow at the lowest hour
+- **C.** Load math depends on an accurate flow value
+- **D.** Load math uses the meter's age as a factor
+
+**Answer: C. Load math depends on an accurate flow value**
+
+Loadings are flow times concentration, so an inaccurate flow meter skews every load-based control decision.
+
+### 223: Process Control (medium)
+
+An operator must decide whether to waste from the RAS line or the aeration basin. What is a practical reason to waste from RAS?
+
+- **A.** RAS is more concentrated, so less volume is wasted
+- **B.** RAS holds more oxygen than the basin
+- **C.** RAS is free of nitrifiers, so they stay in the basin
+- **D.** RAS is thinner, so the wasting pump has to run longer
+
+**Answer: A. RAS is more concentrated, so less volume is wasted**
+
+RAS carries thicker solids, so wasting from it removes the target mass in a smaller volume.
+
+### 224: Process Control (medium)
+
+Why can over-aeration harm the activated sludge process?
+
+- **A.** It can raise the SVI by adding grit
+- **B.** It can stop solids from reaching the clarifier
+- **C.** It can lower the sludge age in one day
+- **D.** It can shear floc and waste blower energy
+
+**Answer: D. It can shear floc and waste blower energy**
+
+Excessive aeration can break up floc and increase energy use without improving treatment.
+
+### 225: Process Control (medium)
+
+An operator finds F/M below the target range with sluggish, over-oxidized floc. What change is indicated?
+
+- **A.** Increase wasting to reduce excess biomass
+- **B.** Decrease wasting to hold more biomass
+- **C.** Raise the return rate to thicken the basin
+- **D.** Lower the influent load to rest the sludge
+
+**Answer: A. Increase wasting to reduce excess biomass**
+
+A low F/M with old floc calls for more wasting to trim biomass and bring F/M back into range.
+
+### 226: Process Control (hard)
+
+A plant experiences a solids washout after a storm. What is the best recovery-control step?
+
+- **A.** Shut off the air until the MLSS recovers
+- **B.** Raise the flow to flush the clarifiers
+- **C.** Raise the wasting rate to clear out the old solids
+- **D.** Reduce flow and wasting to rebuild inventory
+
+**Answer: D. Reduce flow and wasting to rebuild inventory**
+
+After a washout, lowering hydraulic load and reducing wasting let the system rebuild its solids inventory.
+
+### 227: Process Control (hard)
+
+An operator sees straggler floc and a slightly turbid effluent with otherwise good settling. What does this usually indicate?
+
+- **A.** A low F/M with little food for growth
+- **B.** A young sludge with low solids retention time
+- **C.** An old sludge with a long retention time
+- **D.** A toxic load that killed the filaments
+
+**Answer: B. A young sludge with low solids retention time**
+
+Straggler floc with mild turbidity often reflects a young, low-SRT sludge; increasing SRT improves floc capture.
+
+### 228: Process Control (medium)
+
+A membrane bioreactor plant sees rising transmembrane pressure. What does this indicate operationally?
+
+- **A.** A lower flux with cleaner membranes
+- **B.** A broken membrane that lets solids through
+- **C.** Membrane fouling that needs cleaning or relaxation
+- **D.** A drop in the mixed liquor solids
+
+**Answer: C. Membrane fouling that needs cleaning or relaxation**
+
+Rising transmembrane pressure signals fouling, cueing relaxation, backpulse, or cleaning to restore flux.
+
+### 229: Process Control (hard)
+
+An operator runs a sequencing batch reactor. What distinguishes SBR operation?
+
+- **A.** Solids return from a separate final clarifier
+- **B.** Flow passes through four tanks at the same time
+- **C.** Treatment uses fixed media and no air supply
+- **D.** Treatment and settling occur in timed phases in one tank
+
+**Answer: D. Treatment and settling occur in timed phases in one tank**
+
+An SBR cycles fill, react, settle, and decant phases in a single tank rather than using separate continuous units.
+
+### 230: Process Control (medium)
+
+A plant adds alum for chemical phosphorus removal. Why monitor and control the dose carefully?
+
+- **A.** Overdosing makes the phosphorus dissolve again in the basin
+- **B.** Overdosing wastes chemical and adds sludge
+- **C.** Overdosing raises the alkalinity too far
+- **D.** Overdosing adds BOD to the effluent
+
+**Answer: B. Overdosing wastes chemical and adds sludge**
+
+Excess metal-salt dosing wastes chemical and generates extra chemical sludge, so dose is tuned to the phosphorus load.
+
+### 231: Process Control (medium)
+
+Which pH range suits nitrifying bacteria best?
+
+- **A.** About 4.5 to 5.5
+- **B.** About 5.5 to 6.5
+- **C.** About 7.5 to 8.5
+- **D.** About 9.5 to 10.5
+
+**Answer: C. About 7.5 to 8.5**
+
+Nitrifiers slow sharply as pH falls below about 7. They work best near 7.5 to 8.5.
+
+### 232: Process Control (hard)
+
+What does the solids flux to a secondary clarifier depend on?
+
+- **A.** Flow plus return flow, MLSS, and surface area
+- **B.** BOD load, blower output, and basin depth
+- **C.** Flow, chlorine dose, and volume of the contact tank
+- **D.** Weir length, scum volume, and drive speed
+
+**Answer: A. Flow plus return flow, MLSS, and surface area**
+
+Solids loading rate is the pounds of MLSS carried by influent and return flow divided by the clarifier area.
+
+### 233: Process Control (medium)
+
+Which control approach holds F/M steady from day to day?
+
+- **A.** Adjust the MLVSS as the BOD load changes
+- **B.** Hold the MLSS the same at all loads
+- **C.** Adjust the clarifier weirs with the flow
+- **D.** Hold the wasting flow the same each day
+
+**Answer: A. Adjust the MLVSS as the BOD load changes**
+
+F/M is the BOD load divided by the MLVSS under aeration. As the load changes, the biomass must change too.
+
+### 234: Process Control (medium)
+
+What does a sour, rotten odor with a DO below 0.5 mg/L call for first?
+
+- **A.** More chlorine at the contact tank
+- **B.** More air or less load on the basin
+- **C.** More polymer at the thickener
+- **D.** More sludge wasting from the return line
+
+**Answer: B. More air or less load on the basin**
+
+Low oxygen causes septic conditions. Restoring the oxygen balance comes before other changes.
+
+### 235: Process Control (medium)
+
+What causes blower discharge pressure to climb slowly over several months?
+
+- **A.** Leaking air headers near the blowers
+- **B.** Lower water depth above the diffusers
+- **C.** Fouled diffusers that resist the airflow
+- **D.** Shorter solids retention time in the basin
+
+**Answer: C. Fouled diffusers that resist the airflow**
+
+As fine-bubble diffusers foul, the headloss rises. Cleaning restores the pressure and the transfer efficiency.
+
+### 236: Process Control (medium)
+
+A SCADA trend shows the effluent flow meter flat for six hours during a storm. What is the best response?
+
+- **A.** Use the flat reading because the system recorded it
+- **B.** Reset the totalizer and leave the record blank
+- **C.** Lower the wasting rate to match the flat flow
+- **D.** Check the meter and signal, and note the data gap
+
+**Answer: D. Check the meter and signal, and note the data gap**
+
+A flat line during changing flow points to a stuck signal. Verify it and document the bad data.
+
+### 237: Process Control (medium)
+
+What does increasing the RAS rate do to the RAS concentration, if the solids load stays the same?
+
+- **A.** It makes the RAS thicker
+- **B.** It leaves the RAS unchanged
+- **C.** It turns the RAS septic
+- **D.** It makes the RAS thinner
+
+**Answer: D. It makes the RAS thinner**
+
+The same mass of solids is moved in more water, so the return sludge concentration falls.
+
+### 238: Process Control (medium)
+
+Which action lowers peak electrical demand at a treatment plant?
+
+- **A.** Start all of the blowers at the same time each morning
+- **B.** Shift backwashing and sludge pumping to off-peak hours
+- **C.** Raise the DO setpoint before the afternoon peak
+- **D.** Run the standby generator and utility power together all day
+
+**Answer: B. Shift backwashing and sludge pumping to off-peak hours**
+
+Demand charges follow the highest draw. Moving flexible loads off-peak lowers it.
+
+### 239: Process Control (medium)
+
+How does an operator confirm that a DO sag is due to load and not a bad probe?
+
+- **A.** Check the probe against a calibrated portable meter
+- **B.** Move the probe to the clarifier overflow
+- **C.** Compare the reading with the influent pH
+- **D.** Raise the setpoint and wait for the next day
+
+**Answer: A. Check the probe against a calibrated portable meter**
+
+A second calibrated meter at the same spot shows whether the reading is real.
+
+### 240: Process Control (medium)
+
+What is the first thing to protect when storm flow threatens to wash solids out of the clarifiers?
+
+- **A.** The chlorine in the storage tank
+- **B.** The volume of sludge in the digester
+- **C.** The biomass inventory in the system
+- **D.** The grit stored in the hopper
+
+**Answer: C. The biomass inventory in the system**
+
+If the biomass is lost, treatment can take weeks to recover. Step feed or storage keeps solids in the basins.
+
+### 241: Process Control (medium)
+
+A clarifier's dye test shows color at the weir in 20 minutes at a design detention of 2 hours. What does this show?
+
+- **A.** Complete mixing within the aeration basin
+- **B.** Short-circuiting through the clarifier
+- **C.** Slow settling of the return sludge
+- **D.** Good plug flow through the clarifier
+
+**Answer: B. Short-circuiting through the clarifier**
+
+Dye that arrives far ahead of the design time shows a fast path from the inlet to the weir.
+
+### 242: Process Control (medium)
+
+An operator resumes control after a low-flow holiday weekend. Why re-evaluate targets first?
+
+- **A.** The laboratory methods change each week
+- **B.** The permit limits change after each holiday
+- **C.** The flow meter resets itself on weekends
+- **D.** Load and solids inventory shifted over the break
+
+**Answer: D. Load and solids inventory shifted over the break**
+
+A low-flow period shifts load and inventory, so control targets are rechecked before resuming normal wasting.
+
+### 243: Process Control (hard)
+
+A plant with fixed-film and suspended-growth stages must optimize both. Why balance loading between them?
+
+- **A.** Each stage must receive exactly the same flow each hour
+- **B.** Each stage removes the same compounds at the same rate
+- **C.** Each stage performs best within its loading range
+- **D.** Each stage can run without return flow if the loads are equal
+
+**Answer: C. Each stage performs best within its loading range**
+
+Keeping each process within its design loading range optimizes overall removal and stability.
+
+### 244: Process Control (hard)
+
+A plant evaluates converting to biological nutrient removal. Which existing condition most favors it?
+
+- **A.** Adequate SRT and basin volume for the zones
+- **B.** High influent grit and a shallow primary clarifier
+- **C.** A discharge permit with no nutrient limits
+- **D.** Short SRT and little volume beyond the carbon removal need
+
+**Answer: A. Adequate SRT and basin volume for the zones**
+
+Biological nutrient removal needs sufficient SRT and basin volume to stage anaerobic, anoxic, and aerobic zones.
+
+### 245: Process Control (medium)
+
+An operator sees secondary effluent BOD rising while TSS stays low. What does this point to?
+
+- **A.** Loss of biological solids over the clarifier weir at peak flow
+- **B.** Soluble BOD passing through the process
+- **C.** Heavy growth of algae in the chlorine contact tank
+- **D.** Grit passing through the preliminary treatment units
+
+**Answer: B. Soluble BOD passing through the process**
+
+Rising BOD with low TSS points to soluble BOD breakthrough rather than a solids-separation problem.
+
+### 246: Process Control (hard)
+
+A plant must meet a tight total nitrogen limit at low temperature. What operating change supports it?
+
+- **A.** Raise the DO carried into the anoxic zone
+- **B.** Shorten the anoxic time and lower the internal recycle
+- **C.** Increase anoxic time and the internal recycle
+- **D.** Raise the wasting rate and shorten the sludge age
+
+**Answer: C. Increase anoxic time and the internal recycle**
+
+More anoxic time and internal recycle enhance denitrification, helping meet total nitrogen at low temperature.
+
+### 247: Process Control (hard)
+
+A plant evaluates adding chemical phosphorus removal alongside biology. Why add a metal salt?
+
+- **A.** To precipitate phosphorus the biology leaves behind
+- **B.** To supply carbon to the phosphorus accumulators
+- **C.** To add weight so that primary sludge settles sooner
+- **D.** To raise the pH so that nitrifiers grow at a faster rate
+
+**Answer: A. To precipitate phosphorus the biology leaves behind**
+
+A metal salt precipitates residual phosphorus, backing up biological removal to meet a strict limit.
+
+### 248: Process Control (hard)
+
+An operator controls to a constant SRT. Influent solids load rises 30 percent. What keeps SRT on target?
+
+- **A.** Hold the wasting mass at its current value for another SRT
+- **B.** Raise the return sludge rate by 30 percent
+- **C.** Lower the wasting mass because more solids are entering
+- **D.** Recompute and increase the daily wasting mass
+
+**Answer: D. Recompute and increase the daily wasting mass**
+
+Holding SRT constant as inventory rises requires wasting more solids per day, recomputed from the new inventory.
+
+### 249: Process Control (hard)
 
 A plant's effluent BOD climbs while MLSS and DO look normal. Which troubleshooting step is most useful next?
 
 - **A.** Lower the return rate and look at the sludge blanket
-- **B.** Raise the chlorine dose and check the residual at the outfall
-- **C.** Waste more sludge and check the MLSS the next morning
-- **D.** Check for toxic inhibition with a respiration test
+- **B.** Waste more sludge and check the MLSS the next morning
+- **C.** Check for toxic inhibition with a respiration test
+- **D.** Raise the chlorine dose and check the residual at the outfall
 
-**Answer: D. Check for toxic inhibition with a respiration test**
+**Answer: C. Check for toxic inhibition with a respiration test**
 
 A respiration or OUR test checks whether inhibition is suppressing treatment when the usual indicators look normal.
 
-### 219: Process Control (hard)
+### 250: Process Control (medium)
+
+Why do operators change only one process variable at a time when troubleshooting?
+
+- **A.** So the effect of each change can be identified
+- **B.** So the operator can finish the adjustment in one shift
+- **C.** So the permit limits stay the same during the work
+- **D.** So the laboratory can run the same test each day
+
+**Answer: A. So the effect of each change can be identified**
+
+Changing one variable isolates its effect, letting the operator learn what actually drives the response.
+
+### 251: Process Control (medium)
+
+An operator sees DO rising sharply while load is unchanged. What does this often indicate?
+
+- **A.** Rising oxygen demand, usually from a higher BOD load
+- **B.** Falling oxygen demand, possibly a process upset
+- **C.** Falling airflow, usually from a fouled blower filter
+- **D.** Rising nitrification, usually from a longer SRT
+
+**Answer: B. Falling oxygen demand, possibly a process upset**
+
+A sudden DO rise at steady airflow can mean demand fell, which may signal an inhibited or declining biomass.
+
+### 252: Process Control (hard)
+
+A nitrifying plant loses ammonia removal with no temperature change. What should the operator check first?
+
+- **A.** Chlorine dose, contact time, and effluent coliform count
+- **B.** Primary sludge pumping, grit removal, and screen cleaning
+- **C.** Cake solids, polymer dose, and centrate return time
+- **D.** Alkalinity, pH, and possible inhibitory inputs
+
+**Answer: D. Alkalinity, pH, and possible inhibitory inputs**
+
+With temperature steady, lost nitrification points to alkalinity, pH, or an inhibitory discharge to investigate.
+
+### 253: Process Control (medium)
+
+Why does an operator trend the F/M, SRT, and SVI together?
+
+- **A.** They are the three values that the discharge permit limits
+- **B.** They give a fuller picture than any single value
+- **C.** They each move in the same direction at all times
+- **D.** They can be measured with one sample and one test
+
+**Answer: B. They give a fuller picture than any single value**
+
+Trending loading, sludge age, and settling together reveals process direction better than any single metric.
+
+### 254: Process Control (medium)
+
+A plant's wasting pump runs but MLSS keeps climbing. What should the operator verify?
+
+- **A.** That the clarifier skimmer is moving at the right speed
+- **B.** That the influent flow meter was read at midnight
+- **C.** That the wasting pump is painted and labeled correctly
+- **D.** That the pump is actually moving the expected solids
+
+**Answer: D. That the pump is actually moving the expected solids**
+
+A climbing MLSS despite wasting suggests verifying the pump's actual output and the solids concentration wasted.
+
+### 255: Process Control (hard)
 
 An operator sees effluent turbidity rise only during peak flow. What is the most likely cause?
 
-- **A.** Organic loading raising the F/M ratio in the basin
-- **B.** Biological growth forming pin floc over many days
+- **A.** Biological growth forming pin floc over many days
+- **B.** Organic loading raising the F/M ratio in the basin
 - **C.** Hydraulic loading lifting the clarifier blanket
 - **D.** Chemical dosing falling behind in the tertiary filter
 
@@ -2851,527 +3319,254 @@ An operator sees effluent turbidity rise only during peak flow. What is the most
 
 Peak-flow turbidity usually reflects higher clarifier loading lifting the blanket, so flow management is examined.
 
-### 220: Process Control (hard)
+### 256: Process Control (medium)
 
-A plant's effluent phosphorus rises after the anaerobic zone receives return flow with nitrate. What is the control fix?
+Why does an operator compute solids in pounds rather than track concentration alone?
 
-- **A.** Send the return flow to the primary clarifier inlet
-- **B.** Reduce the nitrate reaching the anaerobic zone
-- **C.** Lower the volatile acids in the anaerobic zone
-- **D.** Raise the DO at the end of the aerobic zone to strip nitrate
+- **A.** Mass combines flow and concentration for control
+- **B.** Mass can be read directly from a meter in the basin
+- **C.** Concentration is used only for the discharge permit
+- **D.** Mass stays the same when solids are wasted
 
-**Answer: B. Reduce the nitrate reaching the anaerobic zone**
+**Answer: A. Mass combines flow and concentration for control**
 
-Keeping nitrate out of the anaerobic zone preserves the carbon the phosphorus accumulators need, restoring removal.
+Solids mass accounts for both flow and concentration, giving the true inventory needed for wasting decisions.
 
-### 221: Process Control (hard)
-
-An operator must stabilize a plant swinging between over- and under-aeration. What control improvement helps most?
-
-- **A.** A manual valve check at the start of each shift
-- **B.** Automatic DO control tied to the measured demand
-- **C.** A timer that turns the air on and off each hour
-- **D.** A larger blower that runs at one speed at all times
-
-**Answer: B. Automatic DO control tied to the measured demand**
-
-DO-based automatic control matches air to real-time demand, damping the swings between over- and under-aeration.
-
-### 222: Process Control (hard)
-
-Why is a PID loop's integral action needed for DO control?
-
-- **A.** It holds the airflow at one value all day
-- **B.** It filters noise from the probe's cleaning cycle
-- **C.** It removes the steady offset from the setpoint
-- **D.** It makes the blower start in manual mode
-
-**Answer: C. It removes the steady offset from the setpoint**
-
-Proportional action alone can settle slightly off the setpoint. Integral action keeps correcting until the offset is gone.
-
-### 223: Process Control (medium)
-
-Why does an operator trend the F/M, SRT, and SVI together?
-
-- **A.** They give a fuller picture than any single value
-- **B.** They each move in the same direction at all times
-- **C.** They can be measured with one sample and one test
-- **D.** They are the three values that the discharge permit limits
-
-**Answer: A. They give a fuller picture than any single value**
-
-Trending loading, sludge age, and settling together reveals process direction better than any single metric.
-
-### 224: Process Control (medium)
-
-Which measurement lets a control system give a nitrifying basin only the air it needs?
-
-- **A.** Online turbidity at the influent screens
-- **B.** Online gas flow at the digester
-- **C.** Online chlorine residual at the outfall
-- **D.** Online ammonia at the end of the aerobic zone
-
-**Answer: D. Online ammonia at the end of the aerobic zone**
-
-Ammonia-based aeration control sets the DO target from the ammonia reading, so air is not wasted once ammonia is low.
-
-### 225: Process Control (medium)
-
-An operator uses MCRT to control the process. If MCRT is too long, what adjustment is typical?
-
-- **A.** Increase wasting to shorten the MCRT
-- **B.** Decrease wasting to lengthen the MCRT
-- **C.** Lower the airflow to slow the growth
-- **D.** Increase the return rate and stop wasting
-
-**Answer: A. Increase wasting to shorten the MCRT**
-
-Raising the wasting rate removes more solids and shortens the mean cell residence time toward target.
-
-### 226: Process Control (medium)
-
-Why do operators trend process data rather than react to single readings?
-
-- **A.** Trends are required by the plant's insurance company
-- **B.** Trends remove the need for quality checks
-- **C.** Single readings are too costly to record
-- **D.** Trends reveal direction and filter out noise
-
-**Answer: D. Trends reveal direction and filter out noise**
-
-Trending shows where the process is heading and dampens day-to-day variability that single values carry.
-
-### 227: Process Control (medium)
-
-Why do operators keep a process-control log of wasting, MLSS, and SVI?
-
-- **A.** It sets the classification of the plant
-- **B.** It links actions to results for better control
-- **C.** It takes the place of the discharge monitoring report
-- **D.** It shows which operator worked each shift
-
-**Answer: B. It links actions to results for better control**
-
-A control log ties wasting actions to MLSS and settling trends, improving decisions over time.
-
-### 228: Process Control (hard)
-
-A plant uses ammonia-based aeration control. What does the controller adjust to meet the ammonia target?
-
-- **A.** The chlorine dose at the contact tank
-- **B.** The sludge wasting rate from the return line
-- **C.** Airflow and DO setpoint to match nitrification demand
-- **D.** The primary sludge pumping time
-
-**Answer: C. Airflow and DO setpoint to match nitrification demand**
-
-Ammonia-based control modulates airflow and DO to supply just enough oxygen to meet the nitrification demand.
-
-### 229: Process Control (hard)
-
-An operator must diagnose a sudden SVI spike. Which investigation sequence is most logical?
-
-- **A.** Raise the RAS rate, lower the DO, and wait one SRT
-- **B.** Change the influent screens, then sample the grit
-- **C.** Add polymer, raise wasting, and then look at the sludge
-- **D.** Check DO, F/M, and nutrients, then identify filaments
-
-**Answer: D. Check DO, F/M, and nutrients, then identify filaments**
-
-A logical sequence checks the common drivers, DO, F/M, and nutrients, then confirms the filament type.
-
-### 230: Process Control (hard)
+### 257: Process Control (hard)
 
 A plant's digester and aeration both degrade after a new industrial customer connects. What is the prudent first step?
 
-- **A.** Raise the chlorine dose at the plant's final outfall
+- **A.** Ask the customer to stop all discharge for one year
 - **B.** Characterize the new discharge for inhibitory content
-- **C.** Ask the customer to stop all discharge for one year
-- **D.** Increase wasting in both the aeration and digester systems
+- **C.** Increase wasting in both the aeration and digester systems
+- **D.** Raise the chlorine dose at the plant's final outfall
 
 **Answer: B. Characterize the new discharge for inhibitory content**
 
 Simultaneous degradation after a new connection points to characterizing that discharge for toxicity or inhibition.
 
-### 231: Process Control (medium)
+### 258: Process Control (medium)
 
-An operator notices clarifier effluent clarity drops as RAS is reduced. What does this show?
+Why does an operator verify instrument calibration before acting on an alarm?
 
-- **A.** Return rate sets the oxygen level in the clarifier effluent
-- **B.** Return rate changes the settling speed of the grit
-- **C.** Return rate affects the blanket and carryover
-- **D.** Return rate has little effect on the sludge blanket
+- **A.** A calibration check resets the alarm to its normal state
+- **B.** A faulty alarm must be reported to the regulator at once
+- **C.** A faulty reading can trigger the wrong response
+- **D.** An alarm limit applies only on the day of calibration
 
-**Answer: C. Return rate affects the blanket and carryover**
+**Answer: C. A faulty reading can trigger the wrong response**
 
-Lower return lets the blanket rise and solids carry over, showing the link between return rate and clarity.
+Acting on an uncalibrated or faulty reading risks the wrong response, so the signal is verified first.
 
-### 232: Process Control (hard)
+### 259: Process Control (medium)
 
-A plant must decide whether rising effluent ammonia is a loading or an inhibition problem. What distinguishes them?
+Why does an operator keep detailed logs of each process adjustment and its result?
 
-- **A.** A nitrification-rate or respiration test under load
-- **B.** A visual check of the color of the mixed liquor
-- **C.** A single ammonia grab sample taken at the peak hour
-- **D.** A test of settleable solids in the primary effluent
+- **A.** To keep the total number of adjustments the same
+- **B.** To take the place of the laboratory's bench sheets
+- **C.** To show auditors that each shift made at least one change
+- **D.** To learn which actions produce which outcomes
 
-**Answer: A. A nitrification-rate or respiration test under load**
+**Answer: D. To learn which actions produce which outcomes**
 
-Specialized nitrification-rate or respiration testing distinguishes simple overloading from microbial inhibition.
+Logging adjustments and outcomes builds the cause-and-effect knowledge needed for reliable process control.
 
-### 233: Process Control (hard)
+### 260: Process Control (medium)
 
-A plant's SRT calculation looks correct but nitrification is marginal. What refinement often helps?
+An operator must respond to a sudden low-DO alarm during a load spike. What is the first action?
 
-- **A.** Account for nitrifiers lost in the effluent solids
-- **B.** Use the total basin depth in place of the basin volume
-- **C.** Add the primary sludge solids to the MLSS inventory
-- **D.** Leave the wasting flow out of the SRT calculation
+- **A.** Increase aeration to meet the higher demand
+- **B.** Lower the MLSS by wasting sludge until the alarm clears
+- **C.** Turn off the alarm and check it at the next shift
+- **D.** Raise the return sludge rate and lower the airflow
 
-**Answer: A. Account for nitrifiers lost in the effluent solids**
+**Answer: A. Increase aeration to meet the higher demand**
 
-Including solids lost in the effluent sharpens the true SRT, which matters when nitrification is marginal.
+A low-DO alarm during a load spike calls for more air to meet oxygen demand and protect the process.
 
-### 234: Process Control (medium)
+### 261: Process Control (medium)
 
-Why does an operator monitor return and waste flows with a reliable meter?
+Why does an operator compare today's data against recent trends before adjusting?
 
-- **A.** Accurate flows are used to find the sludge's pH
-- **B.** Accurate flows are essential to the solids control
-- **C.** Accurate flows take the place of solids testing
-- **D.** Accurate flows set the voltage of the pump motors
+- **A.** To make the monthly average look more consistent
+- **B.** To prove that no change is needed at any time
+- **C.** To avoid having to run the same laboratory test again
+- **D.** To avoid overreacting to normal variation
 
-**Answer: B. Accurate flows are essential to the solids control**
+**Answer: D. To avoid overreacting to normal variation**
 
-Reliable return and waste flow measurement underpins accurate solids inventory and wasting control.
+Comparing to trends prevents overreacting to normal scatter, keeping control steady and deliberate.
 
-### 235: Process Control (medium)
+### 262: Process Control (hard)
+
+An operator sees gas bubbles and floating sludge only in one of several clarifiers. What does this localized pattern suggest?
+
+- **A.** A plant-wide loss of alkalinity after a storm
+- **B.** A drop in MLSS across all of the aeration basins
+- **C.** A flow or sludge-residence difference in that unit
+- **D.** A change in the influent that affects the whole plant
+
+**Answer: C. A flow or sludge-residence difference in that unit**
+
+A problem in one unit points to a local flow split or longer sludge residence there rather than a plant-wide cause.
+
+### 263: Process Control (hard)
+
+A plant's effluent degrades gradually over weeks with no single cause evident. What approach fits?
+
+- **A.** A new polymer added at several points in the plant
+- **B.** A systematic review of loading, SRT, and trends
+- **C.** A return to the settings used five years ago
+- **D.** A large increase in wasting to restart the biomass
+
+**Answer: B. A systematic review of loading, SRT, and trends**
+
+Gradual, multi-factor decline calls for a systematic review of loading, sludge age, and trend data.
+
+### 264: Process Control (hard)
+
+A plant must decide if a permit excursion was process or sampling error. What is the first step?
+
+- **A.** Review sampling, handling, and analysis records
+- **B.** Change the process first and then look at the records
+- **C.** Report it as a sampling error until it is proven real
+- **D.** Ask the laboratory to repeat the test on a new sample
+
+**Answer: A. Review sampling, handling, and analysis records**
+
+Confirming whether sampling or analysis caused the value guides whether a process change is even warranted.
+
+### 265: Process Control (medium)
 
 Why does an operator set alarm limits based on process knowledge rather than defaults?
 
-- **A.** Limits should be set so that alarms are rare
-- **B.** Limits should be the same at each plant in the region
-- **C.** Limits should reflect the plant's normal range
-- **D.** Limits should match the widest range the meter can read
+- **A.** Limits should match the widest range the meter can read
+- **B.** Limits should reflect the plant's normal range
+- **C.** Limits should be the same at each plant in the region
+- **D.** Limits should be set so that alarms are rare
 
-**Answer: C. Limits should reflect the plant's normal range**
+**Answer: B. Limits should reflect the plant's normal range**
 
 Alarm limits tuned to the plant's normal operating range catch real deviations without nuisance alarms.
 
-### 236: Process Control (hard)
+### 266: Process Control (hard)
+
+An operator must stabilize a plant swinging between over- and under-aeration. What control improvement helps most?
+
+- **A.** Automatic DO control tied to the measured demand
+- **B.** A timer that turns the air on and off each hour
+- **C.** A manual valve check at the start of each shift
+- **D.** A larger blower that runs at one speed at all times
+
+**Answer: A. Automatic DO control tied to the measured demand**
+
+DO-based automatic control matches air to real-time demand, damping the swings between over- and under-aeration.
+
+### 267: Process Control (hard)
+
+A reuse project for groundwater recharge needs very low nitrogen. Which treatment combination fits?
+
+- **A.** Chemical disinfection with a longer contact time
+- **B.** Extended storage with surface aeration only
+- **C.** Biological nitrogen removal with tertiary polishing
+- **D.** Primary treatment with coarse media filtration
+
+**Answer: C. Biological nitrogen removal with tertiary polishing**
+
+Recharge projects require low nitrogen, achieved by biological nitrogen removal plus tertiary polishing.
+
+### 268: Process Control (hard)
+
+An operator sees a trickling filter's effluent degrade as recirculation is cut to save energy. What is the trade-off?
+
+- **A.** Recirculation adds the oxygen needed by the primary clarifier
+- **B.** Recirculation keeps solids from settling in the final clarifier
+- **C.** Recirculation raises the BOD of the flow applied to the media
+- **D.** Recirculation supports wetting and dilution needed for performance
+
+**Answer: D. Recirculation supports wetting and dilution needed for performance**
+
+Recirculation maintains media wetting and dilutes strong influent, so cutting it can reduce filter performance.
+
+### 269: Process Control (hard)
+
+A pond effluent has high TSS but a low soluble BOD in midsummer. What does this combination suggest?
+
+- **A.** Chlorine by-products are being counted as solids
+- **B.** Grit is washing out of the bottom layer into the outlet
+- **C.** Algae are leaving with the effluent, not untreated waste
+- **D.** Raw sewage is short-circuiting straight through the pond
+
+**Answer: C. Algae are leaving with the effluent, not untreated waste**
+
+Algae add to TSS and particulate BOD. A low soluble BOD shows that the wastewater itself has been treated.
+
+### 270: Process Control (hard)
 
 A plant controls to constant SRT and influent load drops sharply over a holiday. Why adjust wasting downward?
 
-- **A.** More inventory is needed to hold the same SRT at a lower load
-- **B.** Wasting has no effect on SRT when the plant load is low
-- **C.** A lower load makes the old wasting rate too small to hold SRT
-- **D.** Less inventory is needed to hold the same SRT at lower load
+- **A.** A lower load makes the old wasting rate too small to hold SRT
+- **B.** Less inventory is needed to hold the same SRT at lower load
+- **C.** More inventory is needed to hold the same SRT at a lower load
+- **D.** Wasting has no effect on SRT when the plant load is low
 
-**Answer: D. Less inventory is needed to hold the same SRT at lower load**
+**Answer: B. Less inventory is needed to hold the same SRT at lower load**
 
 At lower load the system needs less biomass, so wasting is trimmed to hold SRT and avoid over-wasting.
 
-### 237: Process Control (hard)
+### 271: Process Control (hard)
+
+Why is a PID loop's integral action needed for DO control?
+
+- **A.** It removes the steady offset from the setpoint
+- **B.** It makes the blower start in manual mode
+- **C.** It filters noise from the probe's cleaning cycle
+- **D.** It holds the airflow at one value all day
+
+**Answer: A. It removes the steady offset from the setpoint**
+
+Proportional action alone can settle slightly off the setpoint. Integral action keeps correcting until the offset is gone.
+
+### 272: Process Control (hard)
+
+A pretreatment program inspector finds an industry adding water to meet its limits. What is this called?
+
+- **A.** Slug control at the industrial site
+- **B.** Pass through at the treatment plant
+- **C.** Equalization ahead of the discharge
+- **D.** Dilution as a substitute for treatment
+
+**Answer: D. Dilution as a substitute for treatment**
+
+Federal pretreatment rules in 40 CFR Part 403 do not allow dilution to take the place of treatment.
+
+### 273: Process Control (hard)
 
 Under federal pretreatment rules, what does interference mean?
 
-- **A.** A discharge that is measured with a poorly calibrated flow meter
-- **B.** A dispute between two industries that share a sewer connection
-- **C.** A delay in an industry's yearly payment of its sewer charges
+- **A.** A dispute between two industries that share a sewer connection
+- **B.** A delay in an industry's yearly payment of its sewer charges
+- **C.** A discharge that is measured with a poorly calibrated flow meter
 - **D.** A discharge that disrupts treatment and causes a permit violation
 
 **Answer: D. A discharge that disrupts treatment and causes a permit violation**
 
 Interference is a discharge that inhibits or disrupts the plant or its sludge use and causes a violation. Pass through leaves the plant untreated.
 
-### 238: Process Control (medium)
-
-An operator must confirm a wasting change actually moved the solids inventory. What verification fits?
-
-- **A.** Look at the influent flow chart from the same day last year
-- **B.** Trend the MLSS and computed solids mass after the change
-- **C.** Measure the effluent pH before and after the pump is started
-- **D.** Check that the wasting pump was painted and serviced on time
-
-**Answer: B. Trend the MLSS and computed solids mass after the change**
-
-Trending MLSS and computed solids mass confirms the wasting change produced the intended inventory shift.
-
-### 239: Process Control (medium)
-
-A DO control loop keeps aeration DO at setpoint. Why avoid an excessively high DO setpoint?
-
-- **A.** It wastes energy and can harm settling
-- **B.** It increases the sludge yield too much
-- **C.** It lowers the pH and stops nitrification
-- **D.** It makes the DO probe read below its range
-
-**Answer: A. It wastes energy and can harm settling**
-
-An overly high DO setpoint wastes blower energy and can contribute to pin floc, so DO is tuned to need.
-
-### 240: Process Control (medium)
-
-Why is sludge age a useful process-control parameter for nitrification?
-
-- **A.** Nitrifiers are removed when sludge gets old
-- **B.** Nitrifiers need fresh sludge at a low age
-- **C.** Nitrifiers persist only above a minimum age
-- **D.** Nitrifiers grow faster than other bacteria
-
-**Answer: C. Nitrifiers persist only above a minimum age**
-
-A minimum sludge age is required to retain slow-growing nitrifiers, so operators control to that target.
-
-### 241: Process Control (hard)
-
-A plant uses respirometry for control. A sudden OUR drop with rising effluent BOD suggests what?
-
-- **A.** A lower oxygen supply from the aeration blowers
-- **B.** Possible toxic inhibition of the biomass
-- **C.** A higher return sludge concentration
-- **D.** Faster growth of the biomass
-
-**Answer: B. Possible toxic inhibition of the biomass**
-
-A sharp OUR decline with worsening effluent can signal toxicity inhibiting microbial respiration.
-
-### 242: Process Control (medium)
-
-An operator sees nitrate in the clarifier and rising sludge. What process-control link explains it?
-
-- **A.** Grease from the influent is coating it
-- **B.** Extra oxygen makes the solids lighter
-- **C.** Grit under the sludge is pushing it up
-- **D.** Denitrification gas is floating the solids
-
-**Answer: D. Denitrification gas is floating the solids**
-
-Nitrate in the blanket can denitrify, releasing gas that floats solids, so clarifier residence or anoxic control is adjusted.
-
-### 243: Process Control (medium)
-
-A DO control loop holds setpoint but blower energy is high. Why reconsider the setpoint?
-
-- **A.** A high DO causes the sludge to turn septic
-- **B.** A high DO lowers the oxygen used by the biomass
-- **C.** An excessive DO wastes energy without added benefit
-- **D.** A high DO makes the blowers run at low speed
-
-**Answer: C. An excessive DO wastes energy without added benefit**
-
-Carrying DO above process need wastes blower energy and can harm floc, so the setpoint is tuned to demand.
-
-### 244: Process Control (medium)
-
-Which is a leading indicator rather than a final result in process control?
-
-- **A.** Sludge blanket depth in the clarifier
-- **B.** Annual pounds of BOD discharged
-- **C.** Number of permit violations last year
-- **D.** Monthly average effluent TSS
-
-**Answer: A. Sludge blanket depth in the clarifier**
-
-Blanket depth changes before the effluent does, so the operator has time to act.
-
-### 245: Process Control (medium)
-
-An operator changes one variable at a time during a process upset. Why is this preferred?
-
-- **A.** It uses less paper in the operating log
-- **B.** It lets the operator see what each change does
-- **C.** It lets the lab run fewer samples each day
-- **D.** It keeps the discharge permit from changing
-
-**Answer: B. It lets the operator see what each change does**
-
-Changing one variable at a time lets the operator attribute the response and keep the process under control.
-
-### 246: Process Control (medium)
-
-An operator sees DO rising sharply while load is unchanged. What does this often indicate?
-
-- **A.** Rising nitrification, usually from a longer SRT
-- **B.** Rising oxygen demand, usually from a higher BOD load
-- **C.** Falling oxygen demand, possibly a process upset
-- **D.** Falling airflow, usually from a fouled blower filter
-
-**Answer: C. Falling oxygen demand, possibly a process upset**
-
-A sudden DO rise at steady airflow can mean demand fell, which may signal an inhibited or declining biomass.
-
-### 247: Process Control (medium)
-
-Why does an operator compute solids in pounds rather than track concentration alone?
-
-- **A.** Mass combines flow and concentration for control
-- **B.** Concentration is used only for the discharge permit
-- **C.** Mass stays the same when solids are wasted
-- **D.** Mass can be read directly from a meter in the basin
-
-**Answer: A. Mass combines flow and concentration for control**
-
-Solids mass accounts for both flow and concentration, giving the true inventory needed for wasting decisions.
-
-### 248: Process Control (hard)
-
-An operator sees gas bubbles and floating sludge only in one of several clarifiers. What does this localized pattern suggest?
-
-- **A.** A change in the influent that affects the whole plant
-- **B.** A plant-wide loss of alkalinity after a storm
-- **C.** A drop in MLSS across all of the aeration basins
-- **D.** A flow or sludge-residence difference in that unit
-
-**Answer: D. A flow or sludge-residence difference in that unit**
-
-A problem in one unit points to a local flow split or longer sludge residence there rather than a plant-wide cause.
-
-### 249: Process Control (hard)
-
-What is the usual sign that a secondary clarifier is thickening-limited rather than hydraulically limited?
-
-- **A.** The weirs flood while the return sludge becomes much thicker
-- **B.** The scum layer grows while the blanket falls to the floor
-- **C.** The blanket rises steadily while the effluent stays clear at first
-- **D.** The effluent turns cloudy at once while the blanket stays low
-
-**Answer: C. The blanket rises steadily while the effluent stays clear at first**
-
-In thickening failure, solids are not removed fast enough and the blanket builds. In clarification failure, solids do not settle in the upflow.
-
-### 250: Process Control (hard)
-
-Which statistic best shows how reliably a plant meets a limit?
-
-- **A.** The 95th percentile of daily effluent values
-- **B.** The single best result of the year
-- **C.** The sum of the monthly averages
-- **D.** The number of samples taken each month
-
-**Answer: A. The 95th percentile of daily effluent values**
-
-The average can hide bad days. A high percentile shows what the plant achieves nearly all of the time.
-
-### 251: Process Control (hard)
-
-What is the purpose of a stress test on a secondary clarifier?
-
-- **A.** To find how much weight the bridge and drive can hold
-- **B.** To find the loading at which solids begin to carry over
-- **C.** To see how long the clarifier can run without return flow
-- **D.** To check whether the coating will last another ten years
-
-**Answer: B. To find the loading at which solids begin to carry over**
-
-Flow to one clarifier is raised in steps while blanket and effluent solids are tracked. The result shows the true capacity.
-
-### 252: Process Control (medium)
-
-A SCADA trend shows the effluent flow meter flat for six hours during a storm. What is the best response?
-
-- **A.** Lower the wasting rate to match the flat flow
-- **B.** Use the flat reading because the system recorded it
-- **C.** Reset the totalizer and leave the record blank
-- **D.** Check the meter and signal, and note the data gap
-
-**Answer: D. Check the meter and signal, and note the data gap**
-
-A flat line during changing flow points to a stuck signal. Verify it and document the bad data.
-
-### 253: Process Control (hard)
-
-An operator controls to a constant SRT. Influent solids load rises 30 percent. What keeps SRT on target?
-
-- **A.** Hold the wasting mass at its current value for another SRT
-- **B.** Recompute and increase the daily wasting mass
-- **C.** Raise the return sludge rate by 30 percent
-- **D.** Lower the wasting mass because more solids are entering
-
-**Answer: B. Recompute and increase the daily wasting mass**
-
-Holding SRT constant as inventory rises requires wasting more solids per day, recomputed from the new inventory.
-
-### 254: Process Control (hard)
-
-A clarifier shows rising sludge with clumps surfacing in the afternoon. What is the most likely mechanism?
-
-- **A.** Excess oxygen that makes the solids lighter
-- **B.** Grease that coats the solids and makes them float
-- **C.** Hydraulic overload that pushes the blanket over the weir
-- **D.** Denitrification producing gas that floats solids
-
-**Answer: D. Denitrification producing gas that floats solids**
-
-Afternoon rising sludge often reflects denitrification in the blanket releasing nitrogen gas that floats solids.
-
-### 255: Process Control (hard)
-
-A nitrifying plant loses ammonia removal with no temperature change. What should the operator check first?
-
-- **A.** Chlorine dose, contact time, and effluent coliform count
-- **B.** Primary sludge pumping, grit removal, and screen cleaning
-- **C.** Alkalinity, pH, and possible inhibitory inputs
-- **D.** Cake solids, polymer dose, and centrate return time
-
-**Answer: C. Alkalinity, pH, and possible inhibitory inputs**
-
-With temperature steady, lost nitrification points to alkalinity, pH, or an inhibitory discharge to investigate.
-
-### 256: Process Control (medium)
-
-A plant's wasting pump runs but MLSS keeps climbing. What should the operator verify?
-
-- **A.** That the pump is actually moving the expected solids
-- **B.** That the wasting pump is painted and labeled correctly
-- **C.** That the influent flow meter was read at midnight
-- **D.** That the clarifier skimmer is moving at the right speed
-
-**Answer: A. That the pump is actually moving the expected solids**
-
-A climbing MLSS despite wasting suggests verifying the pump's actual output and the solids concentration wasted.
-
-### 257: Process Control (medium)
-
-Why does an operator verify instrument calibration before acting on an alarm?
-
-- **A.** A calibration check resets the alarm to its normal state
-- **B.** A faulty reading can trigger the wrong response
-- **C.** An alarm limit applies only on the day of calibration
-- **D.** A faulty alarm must be reported to the regulator at once
-
-**Answer: B. A faulty reading can trigger the wrong response**
-
-Acting on an uncalibrated or faulty reading risks the wrong response, so the signal is verified first.
-
-### 258: Process Control (hard)
-
-A pretreatment program inspector finds an industry adding water to meet its limits. What is this called?
-
-- **A.** Equalization ahead of the discharge
-- **B.** Pass through at the treatment plant
-- **C.** Dilution as a substitute for treatment
-- **D.** Slug control at the industrial site
-
-**Answer: C. Dilution as a substitute for treatment**
-
-Federal pretreatment rules in 40 CFR Part 403 do not allow dilution to take the place of treatment.
-
-### 259: Process Control (hard)
+### 274: Process Control (hard)
 
 What does a dynamic SRT give an operator that a steady-state SRT does not?
 
-- **A.** The air needed for each pound of BOD that is removed
-- **B.** The clarifier's surface overflow rate during a storm
-- **C.** The exact number of nitrifiers in each gallon of mixed liquor
-- **D.** The true average age when solids and wasting are changing
+- **A.** The clarifier's surface overflow rate during a storm
+- **B.** The exact number of nitrifiers in each gallon of mixed liquor
+- **C.** The true average age when solids and wasting are changing
+- **D.** The air needed for each pound of BOD that is removed
 
-**Answer: D. The true average age when solids and wasting are changing**
+**Answer: C. The true average age when solids and wasting are changing**
 
 Steady-state SRT assumes the inventory is constant. A dynamic SRT tracks the age day by day when it is not.
 
-### 260: Process Control (medium)
+### 275: Process Control (medium)
 
 Flow to four clarifiers is split by weirs, and one weir is half an inch lower than the rest. What will happen?
 
@@ -3384,1006 +3579,811 @@ Flow to four clarifiers is split by weirs, and one weir is half an inch lower th
 
 Flow over a weir changes quickly with head, so a small level difference shifts a large share of flow to the low weir.
 
-### 261: Process Control (hard)
+### 276: Process Control (medium)
+
+Which measurement lets a control system give a nitrifying basin only the air it needs?
+
+- **A.** Online gas flow at the digester
+- **B.** Online ammonia at the end of the aerobic zone
+- **C.** Online turbidity at the influent screens
+- **D.** Online chlorine residual at the outfall
+
+**Answer: B. Online ammonia at the end of the aerobic zone**
+
+Ammonia-based aeration control sets the DO target from the ammonia reading, so air is not wasted once ammonia is low.
+
+### 277: Process Control (hard)
 
 What does a rising ratio of MLSS to MLVSS over several months suggest?
 
-- **A.** More BOD is reaching the aeration basin
+- **A.** Inert solids are building up in the system
 - **B.** The clarifier is losing volatile solids
 - **C.** Nitrifiers are taking over the biomass
-- **D.** Inert solids are building up in the system
+- **D.** More BOD is reaching the aeration basin
 
-**Answer: D. Inert solids are building up in the system**
+**Answer: A. Inert solids are building up in the system**
 
 A falling volatile fraction means more inert matter, such as grit or metal salt sludge. It takes up tank space without treating waste.
 
-### 262: Process Control (hard)
-
-A plant doses ferric chloride at the primary clarifiers and then loses nitrification. What link should be checked?
-
-- **A.** Ferric chloride blocked the screens in the headworks
-- **B.** Ferric chloride raised the BOD load on the aeration basin
-- **C.** Ferric chloride used alkalinity that the nitrifiers needed
-- **D.** Ferric chloride added ammonia to the primary effluent
-
-**Answer: C. Ferric chloride used alkalinity that the nitrifiers needed**
-
-Iron salts use up alkalinity. With less left for nitrification, pH falls and the nitrifiers slow.
-
-### 263: Process Control (hard)
+### 278: Process Control (hard)
 
 Blower output is at its limit and basin DO is 0.4 mg/L at peak load. What lowers oxygen demand the fastest?
 
-- **A.** Lengthen the SRT to grow more nitrifiers
+- **A.** Raise the MLSS so that more organisms are present
 - **B.** Store or shift part of the load and recycle flows
 - **C.** Add alkalinity to the return sludge line
-- **D.** Raise the MLSS so that more organisms are present
+- **D.** Lengthen the SRT to grow more nitrifiers
 
 **Answer: B. Store or shift part of the load and recycle flows**
 
 Equalizing influent and holding back centrate cuts demand within hours. More MLSS or nitrifiers would use even more oxygen.
 
-### 264: Process Control (medium)
+### 279: Process Control (hard)
 
-How can an operator tell denitrification in the settleometer from bulking?
+Which statistic best shows how reliably a plant meets a limit?
 
-- **A.** Settled sludge rises after an hour or two with gas bubbles
-- **B.** Sludge stays high in the cylinder and does not compact
-- **C.** The liquid above the sludge turns cloudy right away
-- **D.** The sludge settles quickly and stays at the bottom all day
+- **A.** The sum of the monthly averages
+- **B.** The number of samples taken each month
+- **C.** The single best result of the year
+- **D.** The 95th percentile of daily effluent values
 
-**Answer: A. Settled sludge rises after an hour or two with gas bubbles**
+**Answer: D. The 95th percentile of daily effluent values**
 
-Rising sludge settles well first and then floats as nitrogen gas forms. Bulking sludge settles slowly from the start.
-
-### 265: Process Control (medium)
-
-Why should critical SCADA alarms be separated from advisory alarms?
-
-- **A.** So advisory alarms can be left out of the operating record
-- **B.** So operators act first on events that threaten safety or permits
-- **C.** So critical alarms can be silenced for the whole shift
-- **D.** So the server can store fewer alarm messages each day
-
-**Answer: B. So operators act first on events that threaten safety or permits**
-
-Ranking alarms by consequence cuts alarm floods and makes sure urgent events are seen and answered.
-
-### 266: Process Control (medium)
-
-What is the most direct field check of a wasting flow meter?
-
-- **A.** A timed drawdown or fill of a tank of known volume
-- **B.** A look at the reading while the pump is turned off
-- **C.** A phone call to the company that made the meter
-- **D.** A comparison with the meter's purchase specifications
-
-**Answer: A. A timed drawdown or fill of a tank of known volume**
-
-Volume change over time gives the actual flow, which can be compared with the meter.
-
-### 267: Process Control (hard)
-
-In a jar test for phosphorus removal, dose is plotted against residual phosphorus. Why does the curve flatten at low phosphorus?
-
-- **A.** The metal salt turns back into phosphorus at a high dose
-- **B.** The phosphorus test stops working when metal salt is present
-- **C.** More metal is needed for each extra bit of phosphorus removed
-- **D.** The jar mixer slows down as the sludge becomes thicker
-
-**Answer: C. More metal is needed for each extra bit of phosphorus removed**
-
-Near very low levels, the metal also reacts with hydroxide, so the molar dose for each unit of phosphorus rises sharply.
-
-### 268: Process Control (medium)
-
-An operator adjusts wasting based on a weekly MCRT target. Why change wasting gradually?
-
-- **A.** Gradual changes use less pumping energy
-- **B.** Abrupt changes make the flow meter drift
-- **C.** Gradual changes let the grit settle out
-- **D.** Abrupt changes can upset the biomass balance
-
-**Answer: D. Abrupt changes can upset the biomass balance**
-
-Gradual wasting changes let the biomass adjust across sludge ages, avoiding process upsets from sharp swings.
-
-### 269: Process Control (medium)
-
-An operator trends RAS suspended solids and clarifier blanket together. Why pair these?
-
-- **A.** They jointly show the grit in the sludge
-- **B.** They jointly show the chlorine demand
-- **C.** They jointly show solids distribution and control
-- **D.** They jointly show the BOD of the influent
-
-**Answer: C. They jointly show solids distribution and control**
-
-Viewing RAS concentration with blanket depth shows how solids are distributed and whether return is adequate.
-
-### 270: Process Control (medium)
-
-Why do operators avoid making several large process changes at once?
-
-- **A.** Large changes are barred by the permit
-- **B.** It becomes hard to tell which change worked
-- **C.** Large changes use up the plant's chemical supply
-- **D.** Large changes make the lab tests invalid
-
-**Answer: B. It becomes hard to tell which change worked**
-
-Changing one variable at a time lets the operator attribute the response and control the process reliably.
-
-### 271: Process Control (medium)
-
-An operator sees DO sag only during morning peak load. What control action fits?
-
-- **A.** Increase aeration during the peak period
-- **B.** Lower the dissolved oxygen setpoint for the whole day
-- **C.** Waste more sludge just before the peak
-- **D.** Return less sludge during the peak
-
-**Answer: A. Increase aeration during the peak period**
-
-Matching aeration to the diurnal load keeps DO at setpoint during the morning demand peak.
-
-### 272: Process Control (medium)
-
-Which control approach holds F/M steady from day to day?
-
-- **A.** Adjust the clarifier weirs with the flow
-- **B.** Hold the wasting flow the same each day
-- **C.** Hold the MLSS the same at all loads
-- **D.** Adjust the MLVSS as the BOD load changes
-
-**Answer: D. Adjust the MLVSS as the BOD load changes**
-
-F/M is the BOD load divided by the MLVSS under aeration. As the load changes, the biomass must change too.
-
-### 273: Process Control (medium)
-
-An operator resumes control after a low-flow holiday weekend. Why re-evaluate targets first?
-
-- **A.** The flow meter resets itself on weekends
-- **B.** The laboratory methods change each week
-- **C.** The permit limits change after each holiday
-- **D.** Load and solids inventory shifted over the break
-
-**Answer: D. Load and solids inventory shifted over the break**
-
-A low-flow period shifts load and inventory, so control targets are rechecked before resuming normal wasting.
-
-### 274: Process Control (medium)
-
-An operator notices the clarifier blanket rising while RAS is fixed. What control move is appropriate?
-
-- **A.** Raise the clarifier weirs above the blanket
-- **B.** Decrease RAS to hold solids in the clarifier
-- **C.** Increase RAS to return more settled solids
-- **D.** Stop wasting until the blanket settles
-
-**Answer: C. Increase RAS to return more settled solids**
-
-Raising RAS returns settling solids to aeration, lowering a rising blanket before carryover occurs.
-
-### 275: Process Control (hard)
-
-A plant controls to a target SVI. SVI climbs steadily over a week. What should the operator evaluate?
-
-- **A.** DO, F/M, and nutrients for filament causes
-- **B.** Grit, screenings, and scum volumes
-- **C.** Cake solids and polymer use
-- **D.** Chlorine demand and contact time
-
-**Answer: A. DO, F/M, and nutrients for filament causes**
-
-A rising SVI signals settling problems, so DO, loading, and nutrients are checked for filamentous causes.
-
-### 276: Process Control (medium)
-
-Why do operators calculate pounds of solids rather than just concentrations for control?
-
-- **A.** Concentration is used for reports only
-- **B.** Mass accounts for both flow and concentration
-- **C.** Pounds are easier to measure than mg/L
-- **D.** Concentration changes with the size of the sample
-
-**Answer: B. Mass accounts for both flow and concentration**
-
-Solids mass combines flow and concentration, giving the true inventory needed for wasting decisions.
-
-### 277: Process Control (medium)
-
-Why can over-aeration harm the activated sludge process?
-
-- **A.** It can shear floc and waste blower energy
-- **B.** It can stop solids from reaching the clarifier
-- **C.** It can raise the SVI by adding grit
-- **D.** It can lower the sludge age in one day
-
-**Answer: A. It can shear floc and waste blower energy**
-
-Excessive aeration can break up floc and increase energy use without improving treatment.
-
-### 278: Process Control (hard)
-
-A plant experiences a solids washout after a storm. What is the best recovery-control step?
-
-- **A.** Raise the wasting rate to clear out the old solids
-- **B.** Reduce flow and wasting to rebuild inventory
-- **C.** Shut off the air until the MLSS recovers
-- **D.** Raise the flow to flush the clarifiers
-
-**Answer: B. Reduce flow and wasting to rebuild inventory**
-
-After a washout, lowering hydraulic load and reducing wasting let the system rebuild its solids inventory.
-
-### 279: Process Control (medium)
-
-An operator interprets a 30-minute settling test of 250 mL/L at 2,500 mg/L MLSS. What does pairing these give?
-
-- **A.** The oxygen uptake rate of the sludge
-- **B.** The food to microorganism ratio
-- **C.** The mean cell residence time in days
-- **D.** The sludge volume index for settling control
-
-**Answer: D. The sludge volume index for settling control**
-
-Settled volume and MLSS together yield SVI, a key indicator for settling and process control.
+The average can hide bad days. A high percentile shows what the plant achieves nearly all of the time.
 
 ### 280: Process Control (medium)
 
-What causes blower discharge pressure to climb slowly over several months?
+Why should critical SCADA alarms be separated from advisory alarms?
 
-- **A.** Lower water depth above the diffusers
-- **B.** Shorter solids retention time in the basin
-- **C.** Fouled diffusers that resist the airflow
-- **D.** Leaking air headers near the blowers
+- **A.** So critical alarms can be silenced for the whole shift
+- **B.** So advisory alarms can be left out of the operating record
+- **C.** So operators act first on events that threaten safety or permits
+- **D.** So the server can store fewer alarm messages each day
 
-**Answer: C. Fouled diffusers that resist the airflow**
+**Answer: C. So operators act first on events that threaten safety or permits**
 
-As fine-bubble diffusers foul, the headloss rises. Cleaning restores the pressure and the transfer efficiency.
+Ranking alarms by consequence cuts alarm floods and makes sure urgent events are seen and answered.
 
 ### 281: Process Control (medium)
 
-Why is methanol sometimes added to a denitrification process?
+An operator must confirm a wasting change actually moved the solids inventory. What verification fits?
 
-- **A.** To kill filaments in the return sludge
-- **B.** To supply carbon for the denitrifying bacteria
-- **C.** To remove phosphorus as a solid
-- **D.** To raise the dissolved oxygen in the zone
+- **A.** Measure the effluent pH before and after the pump is started
+- **B.** Trend the MLSS and computed solids mass after the change
+- **C.** Check that the wasting pump was painted and serviced on time
+- **D.** Look at the influent flow chart from the same day last year
 
-**Answer: B. To supply carbon for the denitrifying bacteria**
+**Answer: B. Trend the MLSS and computed solids mass after the change**
 
-Denitrifiers need organic carbon. When little BOD is left after nitrification, a carbon source is added.
+Trending MLSS and computed solids mass confirms the wasting change produced the intended inventory shift.
 
-### 282: Process Control (hard)
+### 282: Process Control (medium)
 
-An operator adjusts internal recycle to tune denitrification. What does more recycle do, within limits?
+What is the most direct field check of a wasting flow meter?
 
-- **A.** It sends more ammonia to the final effluent
-- **B.** It raises the dissolved oxygen in the anoxic zone to 2 mg/L
-- **C.** It delivers more nitrate to the anoxic zone
-- **D.** It lowers the flow through the anoxic zone
+- **A.** A phone call to the company that made the meter
+- **B.** A comparison with the meter's purchase specifications
+- **C.** A timed drawdown or fill of a tank of known volume
+- **D.** A look at the reading while the pump is turned off
 
-**Answer: C. It delivers more nitrate to the anoxic zone**
+**Answer: C. A timed drawdown or fill of a tank of known volume**
 
-Increasing internal recycle sends more nitrate to the anoxic zone for denitrification, up to the point DO carryover limits it.
+Volume change over time gives the actual flow, which can be compared with the meter.
 
 ### 283: Process Control (hard)
 
-A nitrifying activated sludge plant loses ammonia removal after a cold front. What is the best first operating response?
+In a jar test for phosphorus removal, dose is plotted against residual phosphorus. Why does the curve flatten at low phosphorus?
 
-- **A.** Lengthen the SRT to retain more nitrifiers
-- **B.** Raise the influent load to warm up the basin
-- **C.** Shorten the SRT so that younger nitrifiers can take over the work
-- **D.** Lower the DO setpoint to match the colder water
+- **A.** More metal is needed for each extra bit of phosphorus removed
+- **B.** The phosphorus test stops working when metal salt is present
+- **C.** The metal salt turns back into phosphorus at a high dose
+- **D.** The jar mixer slows down as the sludge becomes thicker
 
-**Answer: A. Lengthen the SRT to retain more nitrifiers**
+**Answer: A. More metal is needed for each extra bit of phosphorus removed**
 
-Cold slows nitrifier kinetics, so extending SRT retains enough nitrifiers to maintain ammonia removal.
+Near very low levels, the metal also reacts with hydroxide, so the molar dose for each unit of phosphorus rises sharply.
 
 ### 284: Process Control (hard)
 
-An operator must choose a wasting rate using the MCRT method. What inputs are required?
+What is the purpose of a stress test on a secondary clarifier?
 
-- **A.** SVI and the clarifier surface area
-- **B.** DO setpoint and the blower capacity
-- **C.** Influent flow, chlorine dose, and detention time
-- **D.** System solids inventory and daily solids leaving
+- **A.** To see how long the clarifier can run without return flow
+- **B.** To check whether the coating will last another ten years
+- **C.** To find how much weight the bridge and drive can hold
+- **D.** To find the loading at which solids begin to carry over
 
-**Answer: D. System solids inventory and daily solids leaving**
+**Answer: D. To find the loading at which solids begin to carry over**
 
-MCRT control compares the solids inventory to the solids wasted and lost, so both are needed to set wasting.
+Flow to one clarifier is raised in steps while blanket and effluent solids are tracked. The result shows the true capacity.
 
 ### 285: Process Control (medium)
 
-Why does an operator verify the flow meter before using it for load calculations?
+In a plant achieving nitrogen removal, which sequence describes the main nitrogen transformations?
 
-- **A.** Load math needs the flow at the lowest hour
-- **B.** Load math depends on an accurate flow value
-- **C.** Load math uses the meter's age as a factor
-- **D.** Load math works best with a high reading
+- **A.** Nitrogen gas to nitrate first, then nitrate to ammonia uptake
+- **B.** Ammonia to nitrate by nitrifiers, then nitrate to nitrogen gas
+- **C.** Nitrate to ammonia by nitrifiers, then ammonia to nitrite
+- **D.** Ammonia to sulfate by nitrifiers, then sulfate to sulfide
 
-**Answer: B. Load math depends on an accurate flow value**
+**Answer: B. Ammonia to nitrate by nitrifiers, then nitrate to nitrogen gas**
 
-Loadings are flow times concentration, so an inaccurate flow meter skews every load-based control decision.
+Nitrification oxidizes ammonia to nitrate, and denitrification reduces nitrate to nitrogen gas.
 
-### 286: Process Control (medium)
+### 286: Process Control (hard)
 
-What does a sour, rotten odor with a DO below 0.5 mg/L call for first?
+Effluent ammonia is low, nitrate is high and the supply of carbon is short in the second anoxic zone. What fits a tight total nitrogen limit?
 
-- **A.** More polymer at the thickener
-- **B.** More chlorine at the contact tank
-- **C.** More air or less load on the basin
-- **D.** More sludge wasting from the return line
+- **A.** Add a metal salt ahead of the final clarifier
+- **B.** Waste more sludge to shorten the sludge age
+- **C.** Feed an outside carbon source to that zone
+- **D.** Raise the air supplied to that zone at night
 
-**Answer: C. More air or less load on the basin**
+**Answer: C. Feed an outside carbon source to that zone**
 
-Low oxygen causes septic conditions. Restoring the oxygen balance comes before other changes.
+Denitrifiers need carbon. Late zones have little left, so methanol or glycerin is added.
 
-### 287: Process Control (hard)
+### 287: Process Control (medium)
 
-An operator notices rising effluent ammonia only when a large recycle stream returns. What O&M link explains it?
+A reclaimed water plant sees turbidity over its operating limit. Where should the water go?
 
-- **A.** The recycle adds ammonia load that can exceed nitrification capacity
-- **B.** The recycle adds clean water that dilutes the nitrifiers in the basin
-- **C.** The recycle adds oxygen that turns nitrate back into ammonia
-- **D.** The recycle adds grit that covers the diffusers near the inlet
+- **A.** To reject storage until limits are met again
+- **B.** To the golf course at a lower rate of flow
+- **C.** To the public reuse main with extra chlorine
+- **D.** To the final clarifier through the sampler line
 
-**Answer: A. The recycle adds ammonia load that can exceed nitrification capacity**
+**Answer: A. To reject storage until limits are met again**
 
-Strong sidestream recycle adds ammonia load that can overwhelm nitrification, so recycle timing is managed.
+Florida's reuse rules send water that fails the operating protocol to storage or another permitted outlet.
 
-### 288: Process Control (hard)
+### 288: Control chart (medium)
 
-An operator optimizes DO setpoints to cut aeration energy without losing nitrification. What approach is soundest?
+An operator plots MLSS on a control chart and sees points drifting steadily in one direction. What does a sustained drift indicate?
 
-- **A.** Turn the blowers off each night and restart them in the morning
-- **B.** Raise DO well above the demand to protect the nitrifiers
-- **C.** Hold the same DO setpoint through the year whatever the load
-- **D.** Lower DO to the minimum that still sustains nitrification
+- **A.** A normal day-to-day variation around the mean
+- **B.** A single bad laboratory result for one day only
+- **C.** A failed dissolved oxygen probe in the basin
+- **D.** A real process change, not random scatter
 
-**Answer: D. Lower DO to the minimum that still sustains nitrification**
+**Answer: D. A real process change, not random scatter**
 
-Trimming DO to the lowest level that still sustains nitrification saves energy while protecting the process.
+A steady one-directional drift signals a real process shift; random scatter stays within the usual band.
 
-### 289: Process Control (hard)
+### 289: Wastewater plant classification and staffing (medium)
 
-An extended-aeration plant shows very low F/M and pin floc with turbid effluent. What does this indicate?
+A 4.0 MGD plant removes nitrogen to meet a permit limit. What class must its lead operator hold?
 
-- **A.** A young sludge that is growing rapidly
-- **B.** A sludge overloaded with soluble BOD
-- **C.** A sludge short of nitrogen and phosphorus
-- **D.** An over-oxidized, old sludge condition
+- **A.** Class B
+- **B.** Class C
+- **C.** Class D
+- **D.** Class A
 
-**Answer: D. An over-oxidized, old sludge condition**
+**Answer: D. Class A**
 
-Very low F/M and pin floc point to an old, over-oxidized sludge; increasing wasting can restore floc quality.
+Nutrient removal plants are Category I. Those of 3.0 MGD and above are Class A.
 
-### 290: Process Control (medium)
+### 290: Wastewater plant classification and staffing (medium)
 
-Why does a sudden toxic industrial discharge threaten activated sludge?
+A 6.0 MGD activated sludge plant is staffed for how much of the day?
 
-- **A.** It can inhibit or kill the treatment microbes
-- **B.** It can settle in the primary tank as grit
-- **C.** It can lower the flow through the clarifier
-- **D.** It can raise the MLSS far above the target range
+- **A.** 24 hours, every day
+- **B.** 8 hours on weekdays
+- **C.** 6 hours on weekdays
+- **D.** 16 hours, every day
 
-**Answer: A. It can inhibit or kill the treatment microbes**
+**Answer: A. 24 hours, every day**
 
-Toxic loads can inhibit or kill the biomass, causing loss of treatment until the microbes recover.
+Category II plants of 5.0 MGD and above need a Class C or higher operator around the clock.
 
-### 291: Process Control (medium)
+### 291: Wastewater plant classification and staffing (hard)
 
-Why is the sludge settleability test run alongside SVI?
+A plant uses trickling filters at 12 MGD. What class must its lead operator hold?
 
-- **A.** It measures the oxygen that the sludge uses
-- **B.** It shows how much waste sludge to feed the digester
-- **C.** It shows how the sludge settles and concentrates
-- **D.** It gives the volatile fraction of the solids
+- **A.** Class B
+- **B.** Class D
+- **C.** Class A
+- **D.** Class C
 
-**Answer: C. It shows how the sludge settles and concentrates**
+**Answer: C. Class A**
 
-Settleability with SVI reveals settling and compaction behavior, guiding RAS and wasting decisions.
+Trickling filters are Category IV, and plants of 10 MGD and above are Class A.
 
-### 292: Process Control (medium)
+### 292: Wastewater plant classification and staffing (hard)
 
-An operator must decide whether to waste from the RAS line or the aeration basin. What is a practical reason to waste from RAS?
+Which process puts a plant in Florida's highest wastewater category?
 
-- **A.** RAS is thinner, so the wasting pump has to run longer
-- **B.** RAS is more concentrated, so less volume is wasted
-- **C.** RAS holds more oxygen than the basin
-- **D.** RAS is free of nitrifiers, so they stay in the basin
+- **A.** A trickling filter
+- **B.** A membrane bioreactor
+- **C.** A rotating biological contactor
+- **D.** An oxidation ditch
 
-**Answer: B. RAS is more concentrated, so less volume is wasted**
+**Answer: B. A membrane bioreactor**
 
-RAS carries thicker solids, so wasting from it removes the target mass in a smaller volume.
+Category I includes membrane processes and treatment to meet nitrogen or phosphorus limits.
 
-### 293: Spills and abnormal events (easy)
+### 293: Wastewater plant classification and staffing (easy)
 
-A sewer spill of 5,000 gallons is found. Whom must the operator or permittee call?
+What decides the class of a Florida domestic wastewater plant?
 
-- **A.** The State Watch Office
-- **B.** The nearest newspaper
-- **C.** The county tax collector
-- **D.** The chemical supplier
+- **A.** Its treatment processes and permitted capacity
+- **B.** The quality of the water that receives its flow
+- **C.** Its age and the number of plant employees
+- **D.** The number of homes and businesses it serves
 
-**Answer: A. The State Watch Office**
+**Answer: A. Its treatment processes and permitted capacity**
 
-Rules 62-604.550 and 62-620.610 require a call to the State Watch Office for spills over 1,000 gallons.
+Rule 62-699.310 uses the treatment processes to set a category, then the permitted capacity to set the class.
 
-### 294: Spills and abnormal events (easy)
+### 294: Wastewater plant classification and staffing (hard)
 
-What is the latest time for an oral report of a wastewater spill?
+What is the longest gap allowed between a small plant's last visit one week and first visit the next?
 
-- **A.** The 28th of the next month
-- **B.** 10 days after learning of it
-- **C.** 24 hours after learning of it
-- **D.** 60 days after learning of it
+- **A.** 7 days
+- **B.** 2 days
+- **C.** 5 days
+- **D.** 10 days
 
-**Answer: C. 24 hours after learning of it**
+**Answer: C. 5 days**
 
-The rules say as soon as practicable, but no later than 24 hours after becoming aware.
+Rule 62-699.310 states that no more than five days may pass between those visits.
 
-### 295: Spills and abnormal events (hard)
-
-A 300-gallon spill stays on site and endangers no one. What does Florida require?
-
-- **A.** A call to a newspaper within a day
-- **B.** A line in the yearly report
-- **C.** A report after three more spills
-- **D.** An oral report within 24 hours
-
-**Answer: D. An oral report within 24 hours**
-
-Rule 62-604.550 still requires an oral report to the Department within 24 hours for smaller spills.
-
-### 296: Spills and abnormal events (medium)
-
-How often must a collection system owner update the emergency response plan?
-
-- **A.** Monthly
-- **B.** Yearly
-- **C.** Every five years
-- **D.** Every ten years
-
-**Answer: B. Yearly**
-
-Rule 62-604.500 requires the emergency response plan to be evaluated and updated annually.
-
-### 297: Spills and abnormal events (easy)
-
-When is the written report of a spill due?
-
-- **A.** Within 90 days
-- **B.** Within 24 hours
-- **C.** Within 30 days
-- **D.** Within 5 days
-
-**Answer: D. Within 5 days**
-
-Rules 62-604.550 and 62-620.610 require a written submission within five days of learning of the event.
-
-### 298: Spills and abnormal events (medium)
-
-An unplanned bypass causes effluent to exceed a permit limit. How soon must it be reported?
-
-- **A.** With the permit renewal
-- **B.** Within 5 business days
-- **C.** Within 24 hours
-- **D.** With the next monthly report
-
-**Answer: C. Within 24 hours**
-
-Rule 62-620.610 lists this among events that must be reported within 24 hours.
-
-### 299: Spills and abnormal events (easy)
-
-Which fact belongs in a spill report?
-
-- **A.** The estimated volume and the cause
-- **B.** The age of the operator on duty
-- **C.** The price of the repair parts
-- **D.** The names of customers nearby
-
-**Answer: A. The estimated volume and the cause**
-
-Rule 62-604.550 lists date and time, volume, location, cause, affected waters and cleanup.
-
-### 300: Operator licensing in Florida (easy)
+### 295: Operator licensing in Florida (easy)
 
 How much experience does a Class A license require?
 
 - **A.** 4 years, or 8,320 hours
-- **B.** 5 years, or 10,400 hours
+- **B.** 3 years, or 6,240 hours
 - **C.** 7 years, or 14,560 hours
-- **D.** 3 years, or 6,240 hours
+- **D.** 5 years, or 10,400 hours
 
-**Answer: B. 5 years, or 10,400 hours**
+**Answer: D. 5 years, or 10,400 hours**
 
 Rule 62-602.300 requires at least five years, stated as 10,400 hours, plus an active Class B license.
 
+### 296: Operator licensing in Florida (medium)
+
+What penalty does Florida recommend when an operator falsifies a required operating report?
+
+- **A.** A verbal warning
+- **B.** Revocation of the license
+- **C.** A fifty dollar fine
+- **D.** Extra CEUs at renewal
+
+**Answer: B. Revocation of the license**
+
+Rules 62-602.850 and 62-602.870 call for revocation when required data are falsified.
+
+### 297: Operator licensing in Florida (easy)
+
+How often must a Florida operator license be renewed?
+
+- **A.** Every five years
+- **B.** Every year
+- **C.** Every three years
+- **D.** Every two years
+
+**Answer: D. Every two years**
+
+Rule 62-602.600 sets a biennial renewal for every operator license class and level.
+
+### 298: Operator licensing in Florida (easy)
+
+On what date does each Florida license biennium end?
+
+- **A.** October 1 of odd-numbered years
+- **B.** December 31 of even-numbered years
+- **C.** April 30 of odd-numbered years
+- **D.** June 30 of every year
+
+**Answer: C. April 30 of odd-numbered years**
+
+Rule 62-602.710 runs each biennium through the 30th of April of odd-numbered years.
+
+### 299: Operator licensing in Florida (medium)
+
+What does "available" mean for a lead operator under Florida staffing rules?
+
+- **A.** Able to be contacted in time to start the right action
+- **B.** Living within ten miles of the plant boundary
+- **C.** Listed on the permit but reached by mail
+- **D.** Standing at the plant during each hour of operation
+
+**Answer: A. Able to be contacted in time to start the right action**
+
+Rule 62-699.311 defines available as able to be contacted as needed to begin the appropriate action in a timely manner.
+
+### 300: Operator licensing in Florida (easy)
+
+How much past data must the operation and maintenance log hold at the plant at any time?
+
+- **A.** The previous month
+- **B.** The previous three months
+- **C.** The previous five years
+- **D.** The previous two weeks
+
+**Answer: B. The previous three months**
+
+Rule 62-602.650 requires at least the previous three months of data at all times.
+
 ### 301: Operator licensing in Florida (medium)
 
-An operator makes an electronic log entry. What must go with it?
+A person performs operator duties for two months without an active license. What does Florida recommend?
 
-- **A.** A photograph of the equipment that was serviced
-- **B.** A date and time stamp and a unique electronic signature
-- **C.** A printed copy signed by the plant owner that day
-- **D.** An email to the Department's district office
+- **A.** A flat $25 fee paid at the next renewal
+- **B.** A fine of at least $100 for each month
+- **C.** A written warning for the first offense
+- **D.** Two extra CEUs before the next renewal
 
-**Answer: B. A date and time stamp and a unique electronic signature**
+**Answer: B. A fine of at least $100 for each month**
 
-Rule 62-602.650 requires a date and time stamp plus a signature under the operator's sole control.
+Rule 62-602.850 recommends at least $100 for each month, up to $1,000.
 
 ### 302: Operator licensing in Florida (medium)
 
-A plant wants to keep its operation and maintenance log on a computer. What is needed first?
+How long does a person have to ask for a hearing after receiving a proposed license suspension notice?
 
-- **A.** Written approval from the Department or local program
-- **B.** A second licensed operator on each shift
-- **C.** A new operating permit for the whole plant
-- **D.** Three months of trial entries sent to the state
+- **A.** 21 days
+- **B.** 7 days
+- **C.** 60 days
+- **D.** 90 days
 
-**Answer: A. Written approval from the Department or local program**
+**Answer: A. 21 days**
 
-Rule 62-602.650 allows an electronic log after a written request and written approval.
+Rule 62-602.870 allows a petition for an administrative hearing within 21 days of receiving the notice.
 
-### 303: Operator licensing in Florida (medium)
+### 303: Operator licensing in Florida (easy)
 
-Which license must an applicant already hold to receive a Class A water treatment license?
+How must a paper operation and maintenance log be kept in Florida?
 
-- **A.** An active Level 1 distribution license
-- **B.** An active Class C license of either type
-- **C.** An active Class B wastewater license
-- **D.** An active Class B water treatment license
+- **A.** On a wall calendar in the control room
+- **B.** On loose sheets in a three-ring binder
+- **C.** On daily cards filed by equipment type
+- **D.** In a hard-bound book with numbered pages
 
-**Answer: D. An active Class B water treatment license**
+**Answer: D. In a hard-bound book with numbered pages**
 
-Rule 62-602.300 requires an active Class B license of the same type, so a wastewater license does not count.
+Rule 62-602.650 calls for a hard-bound book with consecutive page numbering, unless an electronic log is approved.
 
 ### 304: Operator licensing in Florida (easy)
 
-How many classroom hours of approved instruction equal one CEU in Florida?
+An operator's address changes. Who must make sure the Department has the new one?
 
-- **A.** 5
-- **B.** 20
-- **C.** 10
-- **D.** 1
+- **A.** The local health department
+- **B.** The operator's training provider
+- **C.** The licensed operator
+- **D.** The utility's human resources office
 
-**Answer: C. 10**
+**Answer: C. The licensed operator**
 
-Rule 62-602.200 defines a continuing education unit as 10 classroom hours of approved instruction.
+Rule 62-602.700 makes the licensee responsible for keeping mailing address and name information current.
 
-### 305: Operator licensing in Florida (medium)
+### 305: Operator licensing in Florida (easy)
 
-For how long can a passing score on the Class C exam be used to apply for the license?
+How many CEUs does a Class A or Class B treatment plant operator need for renewal?
 
-- **A.** Ten years
-- **B.** One year
-- **C.** Four years
+- **A.** 4 CEUs
+- **B.** 1 CEU
+- **C.** 2 CEUs
+- **D.** 0.5 CEU
+
+**Answer: C. 2 CEUs**
+
+Rule 62-602.710 requires two CEUs, or 20 hours, for each Class A or B renewal.
+
+### 306: Operator licensing in Florida (hard)
+
+An operator lets another person use his license as their own. Which penalty range applies?
+
+- **A.** One-year suspension up to revocation
+- **B.** One extra CEU up to probation
+- **C.** A 30-day suspension up to 90 days
+- **D.** A written warning up to a small fine
+
+**Answer: A. One-year suspension up to revocation**
+
+Rule 62-602.850 sets a one-year suspension as the minimum and revocation as the maximum.
+
+### 307: Operator licensing in Florida (medium)
+
+When must an operator enter a visit in the plant log?
+
+- **A.** By the end of the week
+- **B.** Before leaving the plant
+- **C.** With the monthly report
+- **D.** Within 24 hours of the visit
+
+**Answer: B. Before leaving the plant**
+
+Rule 62-602.650 requires the information to be entered during each visit before leaving.
+
+### 308: Operator licensing in Florida (easy)
+
+Who does Florida law hold responsible for signing entries in the plant's operation and maintenance log?
+
+- **A.** The laboratory that tests the samples
+- **B.** The office clerk who files the log
+- **C.** The owner at the end of the month
+- **D.** The operator who makes the entry
+
+**Answer: D. The operator who makes the entry**
+
+Rule 62-602.650 requires the signature and license number of the operator making any entry.
+
+### 309: Operator licensing in Florida (medium)
+
+How long does an operator have to reactivate an inactive license before it expires for good?
+
+- **A.** One year
+- **B.** Six months
+- **C.** Five years
 - **D.** Two years
 
-**Answer: C. Four years**
+**Answer: D. Two years**
 
-Rule 62-602.300 accepts the passing score for four years from the date it was earned.
+Rule 62-602.720 makes the license null and void if it is not active again within two years after the licensing period.
 
-### 306: Operator licensing in Florida (easy)
+### 310: Operator licensing in Florida (medium)
+
+What does a probation letter require of an operator during probation?
+
+- **A.** A year without work
+- **B.** One additional CEU
+- **C.** Ten more CEUs
+- **D.** A new license exam
+
+**Answer: B. One additional CEU**
+
+Rule 62-602.200 describes a probation of up to two years in which one additional CEU must be completed.
+
+### 311: Operator licensing in Florida (medium)
+
+An operator does not receive a renewal notice. What is the effect on the renewal deadline?
+
+- **A.** The deadline moves to the next year
+- **B.** The license stays active until a notice arrives
+- **C.** The deadline still applies
+- **D.** The deadline moves 90 days
+
+**Answer: C. The deadline still applies**
+
+Rule 62-602.710 says that failure to receive a notice does not excuse late renewal.
+
+### 312: Operator licensing in Florida (easy)
 
 A license was not renewed on time. What status does it take?
 
 - **A.** Inactive
-- **B.** Suspended
-- **C.** On probation
+- **B.** On probation
+- **C.** Suspended
 - **D.** Revoked
 
 **Answer: A. Inactive**
 
 Rule 62-602.720 changes the license to inactive when renewal requirements are not met.
 
-### 307: Wastewater plant classification and staffing (hard)
+### 313: Operator licensing in Florida (easy)
 
-How often must a Class D operator visit a 15,000 gpd extended aeration plant?
+How many classroom hours of approved instruction equal one CEU in Florida?
 
-- **A.** One visit a week on any day
-- **B.** Three visits a week on nonconsecutive days
-- **C.** Two visits a day including weekends
-- **D.** One visit a month near its end
+- **A.** 5
+- **B.** 20
+- **C.** 1
+- **D.** 10
 
-**Answer: B. Three visits a week on nonconsecutive days**
+**Answer: D. 10**
 
-From 10,000 up to 25,000 gpd the rule sets three visits, for a total of 1½ hours a week.
+Rule 62-602.200 defines a continuing education unit as 10 classroom hours of approved instruction.
 
-### 308: Wastewater plant classification and staffing (hard)
+### 314: Spills and abnormal events (hard)
 
-Which process puts a plant in Florida's highest wastewater category?
+When does Florida treat infiltration and inflow as excessive?
 
-- **A.** A rotating biological contactor
-- **B.** A trickling filter
-- **C.** An oxidation ditch
-- **D.** A membrane bioreactor
+- **A.** When it exceeds one gallon a day
+- **B.** When it is seen on a camera inspection
+- **C.** When it contributes to sewer overflows
+- **D.** When it happens during the rainy season
 
-**Answer: D. A membrane bioreactor**
+**Answer: C. When it contributes to sewer overflows**
 
-Category I includes membrane processes and treatment to meet nitrogen or phosphorus limits.
+Rule 62-604.500 calls it excessive if it causes or contributes to sanitary sewer overflows.
 
-### 309: Wastewater plant classification and staffing (easy)
+### 315: Spills and abnormal events (hard)
 
-What decides the class of a Florida domestic wastewater plant?
+A 300-gallon spill stays on site and endangers no one. What does Florida require?
 
-- **A.** The distance to the nearest river
-- **B.** Its age and the number of plant employees
-- **C.** The size of its laboratory
-- **D.** Its treatment processes and permitted capacity
+- **A.** An oral report within 24 hours
+- **B.** A call only if it happens again
+- **C.** A line in the next monthly report
+- **D.** A written report within 30 days
 
-**Answer: D. Its treatment processes and permitted capacity**
+**Answer: A. An oral report within 24 hours**
 
-Rule 62-699.310 uses the treatment processes to set a category, then the permitted capacity to set the class.
+Rule 62-604.550 still requires an oral report to the Department within 24 hours for smaller spills.
 
-### 310: Wastewater plant classification and staffing (medium)
+### 316: Spills and abnormal events (medium)
 
-A 2.0 MGD conventional activated sludge plant needs a lead operator of at least which class?
+An unplanned bypass causes effluent to exceed a permit limit. How soon must it be reported?
 
-- **A.** Class C
-- **B.** Class B
-- **C.** Class D
-- **D.** Class A
+- **A.** With the next monthly report
+- **B.** Within 24 hours
+- **C.** Within 5 business days
+- **D.** With the permit renewal
 
-**Answer: B. Class B**
+**Answer: B. Within 24 hours**
 
-Activated sludge is Category II. From 1.0 up to 5.0 MGD the lead operator must be Class B or higher.
+Rule 62-620.610 lists this among events that must be reported within 24 hours.
 
-### 311: Wastewater plant classification and staffing (medium)
+### 317: Spills and abnormal events (easy)
 
-A 15,000 gpd extended aeration plant is visited by its operator. What is the lowest class allowed?
+A sewer spill of 5,000 gallons is found. Whom must the operator or permittee call?
 
-- **A.** Class B
-- **B.** Class A
-- **C.** Class D
-- **D.** Class C
+- **A.** The regional planning council
+- **B.** The National Weather Service
+- **C.** The county road department
+- **D.** The State Watch Office
 
-**Answer: C. Class D**
+**Answer: D. The State Watch Office**
 
-Rule 62-699.310 allows Class D for extended aeration under 25,000 gpd.
+Rules 62-604.550 and 62-620.610 require a call to the State Watch Office for spills over 1,000 gallons.
 
-### 312: Wastewater plant classification and staffing (hard)
+### 318: Spills and abnormal events (easy)
 
-What is the longest gap allowed between a small plant's last visit one week and first visit the next?
+When is the written report of a spill due?
 
-- **A.** 5 days
-- **B.** 10 days
-- **C.** 7 days
-- **D.** 2 days
+- **A.** Within 5 days
+- **B.** Within 90 days
+- **C.** Within 30 days
+- **D.** Within 24 hours
 
-**Answer: A. 5 days**
+**Answer: A. Within 5 days**
 
-Rule 62-699.310 states that no more than five days may pass between those visits.
-
-### 313: Wastewater plant classification and staffing (hard)
-
-A plant uses trickling filters at 12 MGD. What class must its lead operator hold?
-
-- **A.** Class C
-- **B.** Class D
-- **C.** Class B
-- **D.** Class A
-
-**Answer: D. Class A**
-
-Trickling filters are Category IV, and plants of 10 MGD and above are Class A.
-
-### 314: Disinfection levels (easy)
-
-What suspended solids limit applies before the disinfectant in high-level disinfection?
-
-- **A.** 30 mg/L as a monthly average
-- **B.** 10 mg/L as a weekly average
-- **C.** 5.0 mg/L in any sample
-- **D.** 20 mg/L as an annual average
-
-**Answer: C. 5.0 mg/L in any sample**
-
-Rule 62-600.440 sets 5.0 mg/L in any one sample at a point before the disinfectant is added.
-
-### 315: Disinfection levels (medium)
-
-Which level of disinfection is the minimum for irrigating a fenced hay field?
-
-- **A.** Basic
-- **B.** Intermediate
-- **C.** Low-level
-- **D.** High-level
-
-**Answer: A. Basic**
-
-Rule 62-610.410 requires secondary treatment and basic disinfection where public access is restricted.
-
-### 316: Disinfection levels (easy)
-
-What minimum chlorine residual must high-level disinfection keep at all times?
-
-- **A.** 0.5 mg/L
-- **B.** 1.0 mg/L
-- **C.** 0.2 mg/L
-- **D.** 4.0 mg/L
-
-**Answer: B. 1.0 mg/L**
-
-Rule 62-600.440 requires at least 1.0 mg/L total chlorine with at least 15 minutes at peak hourly flow.
-
-### 317: Disinfection levels (medium)
-
-What is the highest fecal coliform result allowed in one sample under high-level disinfection?
-
-- **A.** 800 per 100 mL
-- **B.** 2 per 100 mL
-- **C.** 200 per 100 mL
-- **D.** 25 per 100 mL
-
-**Answer: D. 25 per 100 mL**
-
-Rule 62-600.440 sets 25 per 100 mL as the single sample limit.
-
-### 318: Disinfection levels (hard)
-
-What median fecal coliform limit applies to intermediate disinfection each month?
-
-- **A.** 14 per 100 mL
-- **B.** 200 per 100 mL
-- **C.** 43 per 100 mL
-- **D.** 1 per 100 mL
-
-**Answer: A. 14 per 100 mL**
-
-Rule 62-600.440 sets a median of 14, with no more than 10 percent of samples above 43.
+Rules 62-604.550 and 62-620.610 require a written submission within five days of learning of the event.
 
 ### 319: Disinfection levels (easy)
 
-Which level of disinfection does irrigation of a public golf course need?
+What is the monthly geometric mean limit for fecal coliform under basic disinfection?
 
-- **A.** Low-level
-- **B.** High-level
-- **C.** Intermediate
-- **D.** Basic
+- **A.** 14 per 100 mL
+- **B.** 200 per 100 mL
+- **C.** 2,400 per 100 mL
+- **D.** 25 per 100 mL
 
-**Answer: B. High-level**
+**Answer: B. 200 per 100 mL**
 
-Part III public access reuse requires at least secondary treatment and high-level disinfection.
+Rule 62-600.440 sets 200 per 100 mL for the monthly geometric mean and the annual average.
 
-### 320: Disinfection levels (hard)
+### 320: Disinfection levels (medium)
+
+What is the highest fecal coliform result allowed in one sample under basic disinfection?
+
+- **A.** 86 per 100 mL
+- **B.** 25 per 100 mL
+- **C.** 800 per 100 mL
+- **D.** 200 per 100 mL
+
+**Answer: C. 800 per 100 mL**
+
+Rule 62-600.440 sets 800 per 100 mL as the single sample limit.
+
+### 321: Disinfection levels (easy)
+
+What chlorine residual and contact time does basic disinfection need at peak hourly flow?
+
+- **A.** 5.0 mg/L after 30 minutes
+- **B.** 2.0 mg/L after 60 minutes
+- **C.** 0.5 mg/L after 15 minutes
+- **D.** 0.1 mg/L after 5 minutes
+
+**Answer: C. 0.5 mg/L after 15 minutes**
+
+Rule 62-600.440 requires a total residual of at least 0.5 mg/L after at least 15 minutes at peak hourly flow.
+
+### 322: Disinfection levels (medium)
+
+Under high-level disinfection, what share of monthly fecal coliform results must be below detection?
+
+- **A.** 50 percent
+- **B.** 75 percent
+- **C.** 10 percent
+- **D.** 100 percent
+
+**Answer: B. 75 percent**
+
+Rule 62-600.440 requires 75 percent of values over 30 days to be below the detection limit.
+
+### 323: Disinfection levels (medium)
+
+Why must suspended solids be low before high-level disinfection?
+
+- **A.** Particles can shield germs from the disinfectant
+- **B.** Particles raise the pH so chlorine works faster
+- **C.** Particles make the chlorine residual last longer
+- **D.** Particles use up the alkalinity needed for chlorine
+
+**Answer: A. Particles can shield germs from the disinfectant**
+
+Rule 62-610.460 explains that filtration increases the ability of disinfection to inactivate viruses and other pathogens.
+
+### 324: Disinfection levels (hard)
 
 Filter effluent before chlorination holds 8,000 fecal coliforms per 100 mL. What design CT applies to high-level disinfection?
 
 - **A.** At least 25
-- **B.** At least 10
-- **C.** At least 40
-- **D.** At least 120
+- **B.** At least 120
+- **C.** At least 10
+- **D.** At least 40
 
-**Answer: C. At least 40**
+**Answer: D. At least 40**
 
 Rule 62-600.440 uses 25 up to 1,000 per 100 mL, 40 up to 10,000, and 120 above 10,000.
 
-### 321: Reclaimed water (easy)
+### 325: Disinfection levels (easy)
 
-Which use of reclaimed water does Florida prohibit?
+Which level of disinfection does irrigation of a public golf course need?
 
-- **A.** Irrigating home lawns
-- **B.** Irrigating a park
-- **C.** Filling a swimming pool
-- **D.** Watering a golf course
+- **A.** High-level
+- **B.** Low-level
+- **C.** Basic
+- **D.** Intermediate
 
-**Answer: C. Filling a swimming pool**
+**Answer: A. High-level**
 
-Rule 62-610.469 does not allow reclaimed water in swimming pools, hot tubs or wading pools.
+Part III public access reuse requires at least secondary treatment and high-level disinfection.
 
-### 322: Reclaimed water (easy)
+### 326: Disinfection levels (hard)
 
-What is reclaimed water called when it does not meet the operating protocol?
+What median fecal coliform limit applies to intermediate disinfection each month?
 
-- **A.** Wash water
-- **B.** Reject water
-- **C.** Process water
-- **D.** Return water
+- **A.** 1 per 100 mL
+- **B.** 43 per 100 mL
+- **C.** 14 per 100 mL
+- **D.** 200 per 100 mL
 
-**Answer: B. Reject water**
+**Answer: C. 14 per 100 mL**
 
-Rule 62-610.463 calls substandard reclaimed water reject water.
+Rule 62-600.440 sets a median of 14, with no more than 10 percent of samples above 43.
 
-### 323: Reclaimed water (easy)
+### 327: Reclaimed water (hard)
 
-Which monitor must run continuously before the disinfectant at a public access reuse plant?
+How large must reject water storage be at a minimum, when no other permitted outlet exists?
 
-- **A.** Turbidity
-- **B.** Fecal coliform
-- **C.** Total nitrogen
-- **D.** Total phosphorus
+- **A.** Thirty days of average flow
+- **B.** Seven days of average flow
+- **C.** One hour of peak flow
+- **D.** One day of average flow
 
-**Answer: A. Turbidity**
+**Answer: D. One day of average flow**
 
-Rule 62-610.463 requires continuous on-line turbidity monitoring before the disinfectant.
+Rule 62-610.464 sets the volume of one day at the average daily design or permitted flow, whichever is less.
 
-### 324: Reclaimed water (medium)
+### 328: Reclaimed water (easy)
 
-What must a locked box with a reclaimed water hose connection say?
+What color marks underground plastic reclaimed water pipe in Florida?
 
-- **A.** "Hot water" with a red symbol
-- **B.** "Out of service" with the date
-- **C.** "Drinking water" in English and Spanish
-- **D.** "Do not drink" in English and Spanish
+- **A.** Red
+- **B.** Purple
+- **C.** White
+- **D.** Green
 
-**Answer: D. "Do not drink" in English and Spanish**
+**Answer: B. Purple**
 
-Rule 62-610.469 requires that wording along with the standard international symbol.
+Rule 62-610.469 calls for Pantone Purple 522C on this piping.
 
-### 325: Reclaimed water (hard)
-
-During which months are Florida's Giardia and Cryptosporidium reuse samples collected?
-
-- **A.** August to October
-- **B.** January to March
-- **C.** April to June
-- **D.** November to December
-
-**Answer: A. August to October**
-
-Rule 62-610.463 requires sampling in peak flow periods between August and October.
-
-### 326: Reclaimed water (hard)
+### 329: Reclaimed water (hard)
 
 A 2.0 MGD public access reuse plant must sample for Giardia and Cryptosporidium how often?
 
-- **A.** Once every month
-- **B.** Once every quarter
-- **C.** Once every two years
-- **D.** Once every ten years
+- **A.** Once every quarter
+- **B.** Once every month
+- **C.** Once every ten years
+- **D.** Once every two years
 
-**Answer: C. Once every two years**
+**Answer: D. Once every two years**
 
 Rule 62-610.463 sets two years for plants of 1.0 MGD or larger and five years for smaller ones.
 
-### 327: Biosolids (hard)
+### 330: Reclaimed water (hard)
 
-How soon must lime-treated Class B biosolids be applied after they reach the site?
+During which months are Florida's Giardia and Cryptosporidium reuse samples collected?
 
-- **A.** Within 30 days
-- **B.** Within 14 days
-- **C.** Within 2 hours
-- **D.** Within 24 hours
+- **A.** January to March
+- **B.** August to October
+- **C.** November to December
+- **D.** April to June
 
-**Answer: D. Within 24 hours**
+**Answer: B. August to October**
 
-Rule 62-640.700 requires application within 24 hours of delivery for biosolids treated by alkaline addition.
+Rule 62-610.463 requires sampling in peak flow periods between August and October.
 
-### 328: Biosolids (hard)
+### 331: Reclaimed water (medium)
 
-What is the lowest soil pH allowed when Class B biosolids are applied?
+What does a reuse operating protocol tell the operator?
 
-- **A.** 6.5
-- **B.** 5.0
-- **C.** 8.0
-- **D.** 3.0
+- **A.** How to release water that meets the standards
+- **B.** How to set the rate that reuse customers pay
+- **C.** How to calibrate each customer's flow meter
+- **D.** How to apply for a larger reuse permit
 
-**Answer: B. 5.0**
+**Answer: A. How to release water that meets the standards**
 
-Rule 62-640.700 requires a soil or mixture pH of 5.0 or greater, tested at least yearly.
+Rule 62-610.320 describes it as detailed instructions that allow release of reclaimed water that meets the standards.
 
-### 329: Biosolids (hard)
+### 332: Monitoring and reports (medium)
 
-What is the ceiling concentration for cadmium in land-applied biosolids?
+Why must an influent sample point be ahead of return flows such as digester supernatant?
 
-- **A.** 300 mg/kg
-- **B.** 17 mg/kg
-- **C.** 4,300 mg/kg
-- **D.** 85 mg/kg
+- **A.** Recycle streams would shorten the sample holding time
+- **B.** Recycle streams would remove solids from the raw sample
+- **C.** Recycle streams would change the raw wastewater result
+- **D.** Recycle streams would lower the measured influent flow
 
-**Answer: D. 85 mg/kg**
+**Answer: C. Recycle streams would change the raw wastewater result**
 
-Rule 62-640.700 sets 85 mg/kg on a dry weight basis for any single sample.
+Rule 62-600.660 says influent samples must not contain supernatant, return sludge or other recycled water.
 
-### 330: Biosolids (medium)
+### 333: Monitoring and reports (medium)
 
-How long must biosolids monitoring and hauling records be kept?
+A 0.5 MGD plant samples effluent for CBOD5. Which sample type does Florida generally require?
 
-- **A.** At least 1 year
-- **B.** At least 5 years
-- **C.** At least 3 years
-- **D.** At least 2 years
+- **A.** Three grab samples kept in separate bottles
+- **B.** A single grab sample at peak flow
+- **C.** A composite of equal parts taken once a week
+- **D.** A flow-proportioned composite
 
-**Answer: B. At least 5 years**
+**Answer: D. A flow-proportioned composite**
 
-Rule 62-640.650 sets a minimum of five years for these records.
+Rule 62-600.660 requires flow-proportioned composites at plants of 100,000 gpd or more.
 
-### 331: Biosolids (medium)
+### 334: Monitoring and reports (easy)
 
-What sets the application rate of biosolids at a farm?
+When is a Discharge Monitoring Report due?
 
-- **A.** The nutrient management plan
-- **B.** The size of the hauling truck
-- **C.** The operator's license class
-- **D.** The price of commercial fertilizer
+- **A.** By the 28th of the next month
+- **B.** Within 60 days of the month's end
+- **C.** By the 5th of the next month
+- **D.** On the last day of the same month
 
-**Answer: A. The nutrient management plan**
+**Answer: A. By the 28th of the next month**
 
-Rule 62-640.700 requires rates that follow the site's nutrient management plan.
-
-### 332: Biosolids (medium)
-
-How long may biosolids normally be stored at a land application site?
-
-- **A.** No more than 6 months
-- **B.** No more than 60 days
-- **C.** No more than 7 days
-- **D.** No more than 5 years
-
-**Answer: C. No more than 7 days**
-
-Rule 62-640.700 sets seven days unless the Department approves longer storage.
-
-### 333: Secondary treatment limits (easy)
-
-What percent removal of CBOD5 must a plant with a surface water discharge average each month?
-
-- **A.** At least 65 percent
-- **B.** At least 50 percent
-- **C.** At least 98 percent
-- **D.** At least 85 percent
-
-**Answer: D. At least 85 percent**
-
-Rule 62-600.420 requires a monthly average removal of not less than 85 percent.
-
-### 334: Secondary treatment limits (easy)
-
-What is the lowest level of treatment required before reuse or disposal of domestic wastewater?
-
-- **A.** Secondary treatment
-- **B.** Primary treatment
-- **C.** Preliminary treatment
-- **D.** Advanced treatment
-
-**Answer: A. Secondary treatment**
-
-Rule 62-600.420 requires at least secondary treatment, unless another rule or law applies.
+Rule 62-600.680 sets the 28th day of the month after the month of operation.
 
 ### 335: Secondary treatment limits (hard)
 
-What weekly average limit applies to CBOD5 for a surface water discharge?
+A plant's three-month average flow passes 50 percent of permitted capacity. What must the permittee submit?
 
-- **A.** 60 mg/L
-- **B.** 20 mg/L
-- **C.** 40 mg/L
-- **D.** 25 mg/L
+- **A.** A public notice to customers in the service area
+- **B.** An application for a higher plant class
+- **C.** A capacity analysis report
+- **D.** A plan for hauling sludge to another plant
 
-**Answer: C. 40 mg/L**
+**Answer: C. A capacity analysis report**
 
-Rule 62-600.420 sets 40.0 mg/L as the weekly average for CBOD5 in surface water discharges.
+Rule 62-600.405 requires the report when the average flow for the latest three months exceeds 50 percent.
 
-### 336: Secondary treatment limits (easy)
+### 336: Secondary treatment limits (medium)
 
-What is Florida's annual average limit for CBOD5 and suspended solids in most secondary effluent?
+What is the highest suspended solids result allowed in any single secondary effluent sample?
 
-- **A.** 45 mg/L
-- **B.** 20 mg/L
-- **C.** 30 mg/L
-- **D.** 10 mg/L
-
-**Answer: B. 20 mg/L**
-
-Rule 62-600.420 sets an annual average of 20.0 mg/L for each.
-
-### 337: Secondary treatment limits (easy)
-
-What is the monthly average limit for suspended solids in secondary effluent?
-
-- **A.** 30 mg/L
+- **A.** 90 mg/L
 - **B.** 60 mg/L
-- **C.** 20 mg/L
-- **D.** 5 mg/L
+- **C.** 45 mg/L
+- **D.** 30 mg/L
 
-**Answer: A. 30 mg/L**
+**Answer: B. 60 mg/L**
 
-Rule 62-600.420 sets 30.0 mg/L as the monthly average for suspended solids.
+Rule 62-600.420 sets a maximum permissible concentration of 60.0 mg/L in any single sample.
+
+### 337: Secondary treatment limits (medium)
+
+How far ahead must the Department get written notice before a treatment plant is shut down for good?
+
+- **A.** At least 60 days
+- **B.** At least 180 days
+- **C.** At least 14 days
+- **D.** At least 5 days
+
+**Answer: A. At least 60 days**
+
+Rule 62-600.410 requires at least 60 days, with the steps that will protect public health.
 
 ### 338: Secondary treatment limits (easy)
 
@@ -4398,109 +4398,109 @@ What pH range must effluent stay within after disinfection?
 
 Rule 62-600.445 sets 6.0 to 8.5 except where another rule applies.
 
-### 339: Monitoring and reports (hard)
+### 339: Secondary treatment limits (easy)
 
-When should an effluent grab sample be collected?
+What is the monthly average limit for suspended solids in secondary effluent?
 
-- **A.** At the same hour that the lab opens
-- **B.** When removal is lowest or loading is highest
-- **C.** Right after the filters are backwashed
-- **D.** When flow is lowest and removal is best
+- **A.** 20 mg/L
+- **B.** 30 mg/L
+- **C.** 60 mg/L
+- **D.** 5 mg/L
 
-**Answer: B. When removal is lowest or loading is highest**
+**Answer: B. 30 mg/L**
 
-Rule 62-600.660 aims grab samples at periods of minimal removal efficiency or maximum organic loading.
+Rule 62-600.420 sets 30.0 mg/L as the monthly average for suspended solids.
 
-### 340: Monitoring and reports (medium)
+### 340: Secondary treatment limits (easy)
 
-A plant had no discharge last month. What must be done about its Discharge Monitoring Report?
+What is Florida's annual average limit for CBOD5 and suspended solids in most secondary effluent?
 
-- **A.** Skip it until flow begins again
-- **B.** Send last month's report again
-- **C.** Call the State Watch Office instead
-- **D.** Submit it and show no discharge
+- **A.** 10 mg/L
+- **B.** 30 mg/L
+- **C.** 45 mg/L
+- **D.** 20 mg/L
 
-**Answer: D. Submit it and show no discharge**
+**Answer: D. 20 mg/L**
 
-Rule 62-600.680 requires a report for each monitoring period, including periods with no discharge.
+Rule 62-600.420 sets an annual average of 20.0 mg/L for each.
 
-### 341: Monitoring and reports (easy)
+### 341: Biosolids (easy)
 
-Which kind of sample is used for pH, chlorine residual and dissolved oxygen?
+Which class of biosolids meets Florida's strictest treatment and metals limits?
 
-- **A.** 24-hour composite
-- **B.** Flow-weighted composite
-- **C.** 8-hour composite
-- **D.** Grab
+- **A.** Class A
+- **B.** Class B
+- **C.** Class C
+- **D.** Class AA
 
-**Answer: D. Grab**
+**Answer: D. Class AA**
 
-Rule 62-600.660 lists these as grab sample tests because they change quickly.
+Rule 62-640.200 defines Class AA with the highest pathogen reduction and the lower monthly metals limits.
 
-### 342: Monitoring and reports (medium)
+### 342: Biosolids (medium)
 
-Why must an influent sample point be ahead of return flows such as digester supernatant?
+How long may biosolids normally be stored at a land application site?
 
-- **A.** Recycle streams would change the raw wastewater result
-- **B.** Recycle streams would stop the flow meter
-- **C.** Recycle streams would raise the plant's permit fee
-- **D.** Recycle streams would freeze the sample bottle
+- **A.** No more than 7 days
+- **B.** No more than 5 years
+- **C.** No more than 6 months
+- **D.** No more than 60 days
 
-**Answer: A. Recycle streams would change the raw wastewater result**
+**Answer: A. No more than 7 days**
 
-Rule 62-600.660 says influent samples must not contain supernatant, return sludge or other recycled water.
+Rule 62-640.700 sets seven days unless the Department approves longer storage.
 
-### 343: Monitoring and reports (easy)
+### 343: Biosolids (medium)
 
-When is a Discharge Monitoring Report due?
+How long must biosolids monitoring and hauling records be kept?
 
-- **A.** By the 5th of the next month
-- **B.** By the 28th of the next month
-- **C.** On the last day of the same month
-- **D.** Within 60 days of the month's end
+- **A.** At least 1 year
+- **B.** At least 5 years
+- **C.** At least 3 years
+- **D.** At least 2 years
 
-**Answer: B. By the 28th of the next month**
+**Answer: B. At least 5 years**
 
-Rule 62-600.680 sets the 28th day of the month after the month of operation.
+Rule 62-640.650 sets a minimum of five years for these records.
 
-### 344: Monitoring and reports (medium)
+### 344: Biosolids (hard)
 
-A 0.5 MGD plant samples effluent for CBOD5. Which sample type does Florida generally require?
+What is the ceiling concentration for cadmium in land-applied biosolids?
 
-- **A.** A grab taken at low flow
-- **B.** A sample of the return sludge
-- **C.** A flow-proportioned composite
-- **D.** A single grab at noon
+- **A.** 300 mg/kg
+- **B.** 4,300 mg/kg
+- **C.** 85 mg/kg
+- **D.** 17 mg/kg
 
-**Answer: C. A flow-proportioned composite**
+**Answer: C. 85 mg/kg**
 
-Rule 62-600.660 requires flow-proportioned composites at plants of 100,000 gpd or more.
+Rule 62-640.700 sets 85 mg/kg on a dry weight basis for any single sample.
 
-### 345: Permit conditions and monitoring (easy)
+### 345: Biosolids (hard)
 
-Why does an operator compare each day’s results against the plant’s permit conditions?
+What is the lowest soil pH allowed when Class B biosolids are applied?
 
-- **A.** To catch a developing problem before it becomes a compliance issue.
-- **B.** To decide which results are worth entering in the daily log.
-- **C.** To set the resale value of the plant for the owner records.
-- **D.** To choose which monitoring the plant can safely stop running.
+- **A.** 5.0
+- **B.** 3.0
+- **C.** 6.5
+- **D.** 8.0
 
-**Answer: A. To catch a developing problem before it becomes a compliance issue.**
+**Answer: A. 5.0**
 
-Daily comparison against permit conditions helps operators respond before limits are exceeded.
+Rule 62-640.700 requires a soil or mixture pH of 5.0 or greater, tested at least yearly.
 
-### 346: Permit conditions and monitoring (hard)
+### 346: Regulations (medium)
 
-A plant plans a second clarifier, and the permit's design flow will not change. What is the key check before construction?
+A permit sets a monthly average ammonia limit. The superintendent wants an early warning before results approach that limit. What is the best tool?
 
-- **A.** Verify that the existing splitter box can divide the permitted discharge evenly between the two clarifiers.
-- **B.** Assume the permit covers it because the change is like-for-like.
-- **C.** Check the new unit's loading and whether the flow basis still applies.
-- **D.** Check the construction schedule against the permit's effective date.
+- **A.** A monthly report filed after the limit is exceeded
+- **B.** A revised permit limit requested from the agency
+- **C.** An internal action level set below the permit limit
+- **D.** A note added to the operator training schedule
 
-**Answer: C. Check the new unit's loading and whether the flow basis still applies.**
+**Answer: C. An internal action level set below the permit limit**
 
-A new unit can change how loads reach downstream processes. The permitting question is whether the existing flow basis still fits the changed plant.
+An internal action level below the permit limit prompts corrective steps before a compliance limit is threatened.
 
 ### 347: Regulations (medium)
 
@@ -4554,31 +4554,31 @@ A permit lists a 7-day average BOD5 limit of 45 mg/L. The plant records daily va
 
 A 7-day average limit is evaluated against the average of that week, which is about 42 mg/L here, not against single days.
 
-### 351: Budget, cost and resource (medium)
+### 351: Labor, cost, budget and performance (medium)
 
-A capital project costs 1,200,000 dollars and extends asset life by 50 years. What is the annualized cost?
+A 4-person crew works 7 hours at a labor rate of $46 per hour per person. What is the labor cost?
 
-- **A.** 24,000 dollars/yr
-- **B.** 12,000 dollars/yr
-- **C.** 240,000 dollars/yr
-- **D.** 48,000 dollars/yr
+- **A.** 1,288 dollars
+- **B.** 184 dollars
+- **C.** 2,576 dollars
+- **D.** 322 dollars
 
-**Answer: A. 24,000 dollars/yr**
+**Answer: A. 1,288 dollars**
 
-Annualized cost = project cost divided by the years of life added. Substitute the stated values: 1200000 ÷ 50 = 24,000 dollars/yr. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Cost = workers times hours times hourly rate. Substitute the stated values: 4 × 7 × 46 = 1,288 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 352: Budget, cost and resource (medium)
+### 352: Labor, cost, budget and performance (medium)
 
-A budget request totals 2,400,000 dollars and the board approves 90 percent. How many dollars are approved?
+A crew logs 240 overtime hours in a year at $69 per hour. What is the total overtime cost?
 
-- **A.** 1,080,000 dollars
-- **B.** 2,160,000 dollars
-- **C.** 4,320,000 dollars
-- **D.** 21,600,000 dollars
+- **A.** 309 dollars
+- **B.** 16,560 dollars
+- **C.** 3 dollars
+- **D.** 8,280 dollars
 
-**Answer: B. 2,160,000 dollars**
+**Answer: B. 16,560 dollars**
 
-Approved amount = request times 0.90. Substitute the stated values: 2400000 × 0.90 = 2,160,000 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Cost = overtime hours times the hourly overtime rate. Substitute the stated values: 240 × 69 = 16,560 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 353: Labor, cost, budget and performance (medium)
 
@@ -4595,380 +4595,380 @@ Cost = cost per foot times the feet lined. Substitute the stated values: 110 × 
 
 ### 354: Labor, cost, budget and performance (medium)
 
-A 4-person crew works 7 hours at a labor rate of $46 per hour per person. What is the labor cost?
-
-- **A.** 2,576 dollars
-- **B.** 184 dollars
-- **C.** 322 dollars
-- **D.** 1,288 dollars
-
-**Answer: D. 1,288 dollars**
-
-Cost = workers times hours times hourly rate. Substitute the stated values: 4 × 7 × 46 = 1,288 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 355: Labor, cost, budget and performance (easy)
-
-A program has a $120,000 annual budget and has spent $87,350. How much remains?
-
-- **A.** 32,650 dollars
-- **B.** 32,000 dollars
-- **C.** 16,325 dollars
-- **D.** 207,350 dollars
-
-**Answer: A. 32,650 dollars**
-
-Remaining = total budget minus amount spent. Substitute the stated values: 120000-87350 = 32,650 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 356: Labor, cost, budget and performance (medium)
-
-A crew logs 240 overtime hours in a year at $69 per hour. What is the total overtime cost?
-
-- **A.** 8,280 dollars
-- **B.** 16,560 dollars
-- **C.** 309 dollars
-- **D.** 3 dollars
-
-**Answer: B. 16,560 dollars**
-
-Cost = overtime hours times the hourly overtime rate. Substitute the stated values: 240 × 69 = 16,560 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 357: Labor, cost, budget and performance (easy)
-
-A repair uses 1,900 dollars in materials and 2,600 dollars in labor. What is the total job cost?
-
-- **A.** 2,250 dollars
-- **B.** 45,000 dollars
-- **C.** 4,500 dollars
-- **D.** 9,000 dollars
-
-**Answer: C. 4,500 dollars**
-
-Total cost = material cost plus labor cost. Substitute the stated values: 1900+2600 = 4,500 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 358: Labor, cost, budget and performance (medium)
-
 A program budget is 480,000 dollars and labor is 60 percent of it. How many dollars are budgeted for labor?
 
-- **A.** 576,000 dollars
-- **B.** 2,880,000 dollars
-- **C.** 144,000 dollars
+- **A.** 2,880,000 dollars
+- **B.** 144,000 dollars
+- **C.** 576,000 dollars
 - **D.** 288,000 dollars
 
 **Answer: D. 288,000 dollars**
 
 Labor budget = total budget times 0.60. Substitute the stated values: 480000 × 0.60 = 288,000 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
+### 355: Labor, cost, budget and performance (hard)
+
+A budget line of 75,000 dollars has 48,000 dollars spent. What percent of the line remains?
+
+- **A.** 36 %
+- **B.** 360 %
+- **C.** 18 %
+- **D.** 72 %
+
+**Answer: A. 36 %**
+
+Percent remaining = (budget minus spent) divided by budget, times 100. Substitute the stated values: (75000-48000) ÷ 75000 × 100 = 36 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 356: Labor, cost, budget and performance (easy)
+
+A fleet of 6 trucks each costs 18,000 dollars per year to operate. What is the annual fleet operating cost?
+
+- **A.** 1,080,000 dollars
+- **B.** 108,000 dollars
+- **C.** 54,000 dollars
+- **D.** 216,000 dollars
+
+**Answer: B. 108,000 dollars**
+
+Cost = cost per truck times the number of trucks. Substitute the stated values: 6 × 18000 = 108,000 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 357: Budget, cost and resource (medium)
+
+A capital project costs 1,200,000 dollars and extends asset life by 50 years. What is the annualized cost?
+
+- **A.** 12,000 dollars/yr
+- **B.** 240,000 dollars/yr
+- **C.** 24,000 dollars/yr
+- **D.** 48,000 dollars/yr
+
+**Answer: C. 24,000 dollars/yr**
+
+Annualized cost = project cost divided by the years of life added. Substitute the stated values: 1200000 ÷ 50 = 24,000 dollars/yr. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 358: Budget, cost and resource (medium)
+
+A budget request totals 2,400,000 dollars and the board approves 90 percent. How many dollars are approved?
+
+- **A.** 4,320,000 dollars
+- **B.** 21,600,000 dollars
+- **C.** 1,080,000 dollars
+- **D.** 2,160,000 dollars
+
+**Answer: D. 2,160,000 dollars**
+
+Approved amount = request times 0.90. Substitute the stated values: 2400000 × 0.90 = 2,160,000 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
 ### 359: Facility Management (medium)
-
-A pump moves 1,000 gpm against 35 ft TDH. Using 3,960, what is the water horsepower?
-
-- **A.** 35.4 hp
-- **B.** 8.8 hp
-- **C.** 17.7 hp
-- **D.** 4.4 hp
-
-**Answer: B. 8.8 hp**
-
-Multiply flow by head and divide by 3,960.. Substitute the stated values: 1000 × 35 ÷ 3960 = 8.8 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 360: Facility Management (medium)
-
-The same pump is 68 percent efficient. Using 3,960, what brake horsepower is required at 1,000 gpm and 35 ft?
-
-- **A.** 13.0 hp
-- **B.** 5.2 hp
-- **C.** 8.8 hp
-- **D.** 26.0 hp
-
-**Answer: A. 13.0 hp**
-
-Multiply flow by head, then divide by 3,960 and the efficiency as a decimal.. Substitute the stated values: 1000 × 35 ÷ (3960 × 0.68) = 13.0 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 361: Facility Management (medium)
-
-A 13 hp motor runs 24 hours. Using 0.746 kW/hp, how many kWh per day does it draw?
-
-- **A.** 116.4 kWh/day
-- **B.** 232.8 kWh/day
-- **C.** 9.7 kWh/day
-- **D.** 465.6 kWh/day
-
-**Answer: B. 232.8 kWh/day**
-
-Multiply horsepower by 0.746 and by hours per day.. Substitute the stated values: 13 × 0.746 × 24 = 232.8 kWh/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 362: Facility Management (medium)
-
-At 0.14 dollars per kWh, a pump drawing 233 kWh/day costs how much per day to run?
-
-- **A.** 32.62 dollars/day
-- **B.** 3.26 dollars/day
-- **C.** 16.64 dollars/day
-- **D.** 46.60 dollars/day
-
-**Answer: A. 32.62 dollars/day**
-
-Multiply the daily energy by the unit cost.. Substitute the stated values: 233 × 0.14 = 32.62 dollars/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 363: Facility Management (medium)
-
-A lift station pumps 1,500 gpm. Using 1,440 min/day and 1,000,000 gal/MG, what daily flow is that?
-
-- **A.** 4.32 MGD
-- **B.** 2.50 MGD
-- **C.** 1.08 MGD
-- **D.** 2.16 MGD
-
-**Answer: D. 2.16 MGD**
-
-Multiply the rate by minutes per day and divide by one million.. Substitute the stated values: 1500 × 1440 ÷ 1000000 = 2.16 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 364: Facility Management (medium)
 
 Two pumps each draw 10.0 hp and run 18 hours per day. Using 0.746, what is the combined daily energy use?
 
 - **A.** 67.1 kWh/day
-- **B.** 537.1 kWh/day
-- **C.** 268.6 kWh/day
+- **B.** 268.6 kWh/day
+- **C.** 537.1 kWh/day
 - **D.** 134.3 kWh/day
 
-**Answer: C. 268.6 kWh/day**
+**Answer: B. 268.6 kWh/day**
 
 Multiply the combined horsepower by 0.746 and the hours per day.. Substitute the stated values: 2 × 10.0 × 0.746 × 18 = 268.6 kWh/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 365: Facility Management (medium)
+### 360: Facility Management (medium)
+
+A 13 hp motor runs 24 hours. Using 0.746 kW/hp, how many kWh per day does it draw?
+
+- **A.** 232.8 kWh/day
+- **B.** 465.6 kWh/day
+- **C.** 9.7 kWh/day
+- **D.** 116.4 kWh/day
+
+**Answer: A. 232.8 kWh/day**
+
+Multiply horsepower by 0.746 and by hours per day.. Substitute the stated values: 13 × 0.746 × 24 = 232.8 kWh/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 361: Facility Management (medium)
+
+At 0.14 dollars per kWh, a pump drawing 233 kWh/day costs how much per day to run?
+
+- **A.** 46.60 dollars/day
+- **B.** 32.62 dollars/day
+- **C.** 16.64 dollars/day
+- **D.** 3.26 dollars/day
+
+**Answer: B. 32.62 dollars/day**
+
+Multiply the daily energy by the unit cost.. Substitute the stated values: 233 × 0.14 = 32.62 dollars/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 362: Facility Management (medium)
 
 A plant's dry-weather flow is 3.0 MGD and wet weather peaks at 7.5 MGD. What is the estimated infiltration and inflow?
 
-- **A.** 10.5 MGD
-- **B.** 4.5 MGD
-- **C.** 2.5 MGD
-- **D.** 1.5 MGD
+- **A.** 4.5 MGD
+- **B.** 1.5 MGD
+- **C.** 10.5 MGD
+- **D.** 2.5 MGD
 
-**Answer: B. 4.5 MGD**
+**Answer: A. 4.5 MGD**
 
 Subtract the dry-weather flow from the wet-weather peak flow.. Substitute the stated values: 7.5-3.0 = 4.5 MGD. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 366: Facility Management (medium)
-
-A sewershed's base flow is 2.0 MGD and rain raises it to four times that flow. What is the peak flow during the rain?
-
-- **A.** 6.0 MGD
-- **B.** 10.0 MGD
-- **C.** 2.0 MGD
-- **D.** 8.0 MGD
-
-**Answer: D. 8.0 MGD**
-
-Multiply the base flow by the given factor.. Substitute the stated values: 2.0 × 4 = 8.0 MGD. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 367: Facility Management (medium)
+### 363: Facility Management (medium)
 
 An I&I study finds 1.2 MGD of infiltration in a system treating 4.0 MGD. What percent of the flow is infiltration?
 
-- **A.** 30 %
-- **B.** 12 %
-- **C.** 48 %
-- **D.** 20 %
+- **A.** 20 %
+- **B.** 48 %
+- **C.** 12 %
+- **D.** 30 %
 
-**Answer: A. 30 %**
+**Answer: D. 30 %**
 
 Divide the infiltration by the total flow and multiply by 100.. Substitute the stated values: 1.2 ÷ 4.0 × 100 = 30 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 368: Facility Management (hard)
-
-A pump runs 10 hours at 1,800 gpm and 55 ft of total dynamic head with 78 percent pump efficiency and 92 percent motor efficiency. Using 3,960 and 0.746 kW per hp, how much electrical energy does the motor draw?
-
-- **A.** 324.9 kWh
-- **B.** 288.5 kWh
-- **C.** 259.9 kWh
-- **D.** 216.0 kWh
-
-**Answer: C. 259.9 kWh**
-
-Energy = flow times head over 3,960 and both efficiencies, times kW per hp and hours. Substitute the stated values: 1800 × 55 ÷ (3960 × 0.78 × 0.92) × 0.746 × 10 = 259.9 kWh. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 369: Facility Management (medium)
+### 364: Facility Management (medium)
 
 A pump delivers 1,500 gpm against 70 ft of total dynamic head at 78 percent efficiency. Using 3,960, what shaft horsepower is required?
 
-- **A.** 34.0 hp
+- **A.** 45.5 hp
 - **B.** 43.6 hp
-- **C.** 26.5 hp
-- **D.** 45.5 hp
+- **C.** 34.0 hp
+- **D.** 26.5 hp
 
-**Answer: A. 34.0 hp**
+**Answer: C. 34.0 hp**
 
 hp = flow times head divided by 3,960 and efficiency. Substitute the stated values: 1500 × 70 ÷ (3960 × 0.78) = 34.0 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
+### 365: Facility Management (hard)
+
+A pump runs 10 hours at 1,800 gpm and 55 ft of total dynamic head with 78 percent pump efficiency and 92 percent motor efficiency. Using 3,960 and 0.746 kW per hp, how much electrical energy does the motor draw?
+
+- **A.** 216.0 kWh
+- **B.** 259.9 kWh
+- **C.** 324.9 kWh
+- **D.** 288.5 kWh
+
+**Answer: B. 259.9 kWh**
+
+Energy = flow times head over 3,960 and both efficiencies, times kW per hp and hours. Substitute the stated values: 1800 × 55 ÷ (3960 × 0.78 × 0.92) × 0.746 × 10 = 259.9 kWh. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 366: Facility Management (medium)
+
+During a drawdown test with inflow shut off, a 6-ft diameter circular wet well drops 3 ft in 5 minutes. What is the pumping rate?
+
+- **A.** 108 gpm
+- **B.** 178 gpm
+- **C.** 146 gpm
+- **D.** 127 gpm
+
+**Answer: D. 127 gpm**
+
+Pumping rate = (0.785 times diameter squared times drop times 7.48) divided by time. Substitute the stated values: (0.785 × 6 × 6 × 3 × 7.48) ÷ 5 = 127 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 367: Facility Management (hard)
+
+A 150-hp blower is slowed to 82 percent speed by a drive. If power follows the cube of speed, what horsepower does it draw?
+
+- **A.** 82.7 hp
+- **B.** 123.0 hp
+- **C.** 100.9 hp
+- **D.** 27.0 hp
+
+**Answer: A. 82.7 hp**
+
+New hp = old hp × (speed ratio)³. Substitute the stated values: 150 × 0.82 × 0.82 × 0.82 = 82.7 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 368: Facility Management (easy)
+
+A plant's three-month average flow is 3.9 MGD, and its permitted capacity is 5.0 MGD. What percent of capacity is in use?
+
+- **A.** 22 percent
+- **B.** 28 percent
+- **C.** 78 percent
+- **D.** 128 percent
+
+**Answer: C. 78 percent**
+
+Percent = average flow ÷ permitted capacity × 100. Substitute the stated values: 3.9 ÷ 5.0 × 100 = 78 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 369: Facility Management (medium)
+
+A plant's highest demand in the month was 420 kW, and the utility charges $11.50 per kW of peak demand. What is the demand charge?
+
+- **A.** 4,830 dollars
+- **B.** 1,159 dollars
+- **C.** 3,603 dollars
+- **D.** 365 dollars
+
+**Answer: A. 4,830 dollars**
+
+Charge = peak kW × dollars per kW. Substitute the stated values: 420 × 11.50 = 4,830 dollars. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
 ### 370: Facility Management (medium)
 
-A blower supplies 2,400 scfm split equally among four aeration basins. Each basin has two grids with 30 operating diffusers per grid. What is the airflow per diffuser if split equally?
+An influent station has three 2,200-gpm pumps. What is its firm capacity in MGD with one pump out of service? Use 1,440 min per day.
 
-- **A.** 5.0 scfm/diffuser
-- **B.** 10.0 scfm/diffuser
-- **C.** 20.0 scfm/diffuser
-- **D.** 40.0 scfm/diffuser
+- **A.** 4.40 MGD
+- **B.** 6.34 MGD
+- **C.** 3.17 MGD
+- **D.** 9.50 MGD
 
-**Answer: B. 10.0 scfm/diffuser**
+**Answer: B. 6.34 MGD**
 
-Airflow = total ÷ (basins × grids × diffusers). Substitute the stated values: 2400 ÷ (4 × 2 × 30) = 10.0 scfm/diffuser. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+MGD = pumps left × gpm × 1,440 ÷ 1,000,000. Substitute the stated values: 2 × 2200 × 1440 ÷ 1000000 = 6.34 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 371: Pumping calculations (medium)
+### 371: Facility Management (hard)
+
+A drive costs $64,000 and saves 380 kWh a day at $0.12 per kWh. What is the simple payback?
+
+- **A.** 1.9 years
+- **B.** 0.5 years
+- **C.** 2.0 years
+- **D.** 3.8 years
+
+**Answer: D. 3.8 years**
+
+Years = cost ÷ (kWh per day × 365 × dollars per kWh). Substitute the stated values: 64000 ÷ (380 × 365 × 0.12) = 3.8 years. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 372: Facility Management (hard)
+
+Pump A costs $38,000 and uses $14,000 of power a year. Pump B costs $55,000 and uses $11,000 a year. How many years does it take for pump B's savings to cover its higher price?
+
+- **A.** 2.7 years
+- **B.** 1.5 years
+- **C.** 5.7 years
+- **D.** 5.0 years
+
+**Answer: C. 5.7 years**
+
+Years = difference in price ÷ yearly savings. Substitute the stated values: (55000-38000) ÷ (14000-11000) = 5.7 years. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 373: Pumping calculations (medium)
+
+At 1,800 gpm the suction surface is 10 ft below the pump and the discharge surface 55 ft above it, both open to air, with 12 ft of head loss and 75 percent efficiency. Using 3,960, what shaft horsepower is required?
+
+- **A.** 33.3 hp
+- **B.** 35.0 hp
+- **C.** 39.4 hp
+- **D.** 46.7 hp
+
+**Answer: D. 46.7 hp**
+
+hp = flow times total head divided by 3,960 and efficiency. Substitute the stated values: 1800 × (10+55+12) ÷ (3960 × 0.75) = 46.7 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 374: Pumping calculations (medium)
 
 A lift station has 4,000 gal of usable volume between pump start and stop. Inflow is steady at 400 gpm and the lead pump delivers 1,000 gpm. Assuming one start per cycle and 60 minutes per hour, what is the average starts per hour?
 
 - **A.** 9.0 starts per hour
-- **B.** 6.0 starts per hour
+- **B.** 3.6 starts per hour
 - **C.** 4.3 starts per hour
-- **D.** 3.6 starts per hour
+- **D.** 6.0 starts per hour
 
-**Answer: D. 3.6 starts per hour**
+**Answer: B. 3.6 starts per hour**
 
 Starts = 60 divided by the sum of fill time and drawdown time. Substitute the stated values: 60 ÷ (4000 ÷ 400+4000 ÷ (1000-400)) = 3.6 starts per hour. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 372: Pumping calculations (medium)
+### 375: Pumping calculations (medium)
 
-Full pump discharge passes through a circular main with a 12-inch inside diameter at an average velocity of 4.0 ft/s. Using 3.1416 for pi, 12 inches per foot, 7.48 gal per cubic foot, and 60 seconds per minute, what flow is delivered?
+A pump delivers 1,200 gpm at 1,750 rpm. Its speed is lowered to 1,400 rpm with the same impeller and liquid. Assuming a dynamically similar point, what flow do the affinity laws predict?
 
-- **A.** 705 gpm
-- **B.** 23 gpm
-- **C.** 1,410 gpm
-- **D.** 5,639 gpm
+- **A.** 960 gpm
+- **B.** 768 gpm
+- **C.** 1,500 gpm
+- **D.** 614 gpm
 
-**Answer: C. 1,410 gpm**
+**Answer: A. 960 gpm**
 
-Flow = circular area times velocity times 7.48 times 60. Substitute the stated values: 3.1416 × (12 ÷ 12) × (12 ÷ 12) ÷ 4 × 4.0 × 7.48 × 60 = 1,410 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Flow scales directly with the speed ratio. Substitute the stated values: 1200 × (1400 ÷ 1750) = 960 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 373: Pumping calculations (medium)
+### 376: Pumping calculations (medium)
 
 A return sludge pump moves 900 gpm against 52 ft of total dynamic head at 70 percent efficiency with a specific gravity of 1.00. Using 3,960, what brake horsepower is required?
 
 - **A.** 23.6 hp
 - **B.** 11.8 hp
-- **C.** 24.1 hp
-- **D.** 16.9 hp
+- **C.** 16.9 hp
+- **D.** 24.1 hp
 
-**Answer: D. 16.9 hp**
+**Answer: C. 16.9 hp**
 
 bhp = flow times head times gravity divided by 3,960 and efficiency. Substitute the stated values: 900 × 52 × 1.00 ÷ (3960 × 0.70) = 16.9 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 374: Pumping calculations (medium)
-
-During a drawdown test, a pump lowers a 10 ft by 10 ft wet well from 8.5 ft to 6.5 ft in 5.0 minutes with no inflow. Using 7.48 gal per cubic foot, what is the pump discharge rate?
-
-- **A.** 75 gpm
-- **B.** 299 gpm
-- **C.** 598 gpm
-- **D.** 150 gpm
-
-**Answer: B. 299 gpm**
-
-Rate = area × drop × 7.48 ÷ minutes. Substitute the stated values: 10 × 10 × (8.5-6.5) × 7.48 ÷ 5 = 299 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 375: Pumping calculations (medium)
-
-A replacement pump must deliver 1,200 gpm at 38 ft of total dynamic head at 72 percent efficiency. Using 3,960, what brake horsepower is required at the shaft?
-
-- **A.** 16.0 hp
-- **B.** 12.8 hp
-- **C.** 64.0 hp
-- **D.** 11.5 hp
-
-**Answer: A. 16.0 hp**
-
-bhp = gpm × head ÷ (3,960 × efficiency). Substitute the stated values: 1200 × 38 ÷ (3960 × 0.72) = 16.0 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 376: Pumping calculations (medium)
+### 377: Pumping calculations (medium)
 
 Over a day with no bypass, Pump 1 runs 300 minutes at 800 gpm and Pump 2 runs 180 minutes at 700 gpm. Using 1,000,000 gal per MG, what was the average flow?
 
-- **A.** 0.488 MGD
-- **B.** 0.240 MGD
-- **C.** 0.366 MGD
-- **D.** 0.126 MGD
+- **A.** 0.366 MGD
+- **B.** 0.126 MGD
+- **C.** 0.240 MGD
+- **D.** 0.488 MGD
 
-**Answer: C. 0.366 MGD**
+**Answer: A. 0.366 MGD**
 
 MGD = Σ(rate × minutes) ÷ 1,000,000. Substitute the stated values: (800 × 300+700 × 180) ÷ 1000000 = 0.366 MGD. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
 
-### 377: Pumping calculations (medium)
+### 378: Pumping calculations (medium)
 
 A transfer pump sends 0.75 MGD to an aeration basin at a BOD5 of 220 mg/L. Using 8.34, what daily BOD5 load does the pump deliver?
 
-- **A.** 1,376 lb/day
-- **B.** 1,835 lb/day
+- **A.** 1,835 lb/day
+- **B.** 2,200 lb/day
 - **C.** 165 lb/day
-- **D.** 2,200 lb/day
+- **D.** 1,376 lb/day
 
-**Answer: A. 1,376 lb/day**
+**Answer: D. 1,376 lb/day**
 
 Load = MGD × mg/L × 8.34. Substitute the stated values: 0.75 × 220 × 8.34 = 1,376 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 378: Pumping calculations (medium)
+### 379: Pumping calculations (hard)
 
-A pump delivers 500 gpm through a full 8.0-in inside-diameter force main. Using 7.48 gal/cu ft, 60 s/min, 12 in/ft and pi 3.14, what is the average velocity?
+A pump delivers 1,500 gpm at 50 ft of head for 8 hours per day. Pump efficiency is 80 percent, motor 90 percent, and power costs $0.12/kWh. Use 3,960 and 0.746 kW/hp. What is the daily electricity cost?
 
-- **A.** 2.55 ft/s
-- **B.** 4.26 ft/s
-- **C.** 1.60 ft/s
-- **D.** 3.19 ft/s
+- **A.** 23.55 dollars/day
+- **B.** 15.07 dollars/day
+- **C.** 18.84 dollars/day
+- **D.** 16.96 dollars/day
 
-**Answer: D. 3.19 ft/s**
+**Answer: C. 18.84 dollars/day**
 
-Velocity = flow (cfs) ÷ pipe area. Substitute the stated values: 500 ÷ (7.48 × 60 × (3.14 ÷ 4) × (8 ÷ 12) × (8 ÷ 12)) = 3.19 ft/s. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Cost = whp ÷ efficiencies × 0.746 × hours × rate. Substitute the stated values: 1500 × 50 ÷ (3960 × 0.80 × 0.90) × 0.746 × 8 × 0.12 = 18.84 dollars/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 379: Pump controls and performance (hard)
+### 380: Pump controls and performance (hard)
 
 The plant needs 2.4 MGD pumped in 6 hours of run time. What average flow in gpm is needed during those hours, rounded to the nearest gpm?
 
-- **A.** 66,667 gpm
-- **B.** 1,667 gpm
-- **C.** 6,667 gpm
+- **A.** 1,667 gpm
+- **B.** 6,667 gpm
+- **C.** 66,667 gpm
 - **D.** 2,400 gpm
 
-**Answer: C. 6,667 gpm**
+**Answer: B. 6,667 gpm**
 
 Daily volume in gallons divided by run time in minutes. Substitute the stated values: 2400000 ÷ (6 × 60) = 6,667 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 380: Pump types and operation (easy)
-
-A pump delivers 480 gpm and runs for 25 minutes. How many gallons does it move?
-
-- **A.** 19 gal
-- **B.** 12,000 gal
-- **C.** 24,000 gal
-- **D.** 505 gal
-
-**Answer: B. 12,000 gal**
-
-Gallons = gpm times minutes. Substitute the stated values: 480 × 25 = 12,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
 ### 381: Math (medium)
 
-A digester destroys 1,500 lb/day of volatile solids at 14 cu ft of gas per pound destroyed. What is the daily gas production?
+Dewatered cake is 25 percent solids weighing 6,000 lb/day wet. How many pounds of dry solids is that per day?
 
-- **A.** 2,100 cu ft/day
-- **B.** 107 cu ft/day
-- **C.** 21,000 cu ft/day
-- **D.** 210,000 cu ft/day
+- **A.** 2,400 lb/day
+- **B.** 240 lb/day
+- **C.** 1,500 lb/day
+- **D.** 750 lb/day
 
-**Answer: C. 21,000 cu ft/day**
+**Answer: C. 1,500 lb/day**
 
-Multiply the volatile solids destroyed by the gas yield per pound.. Substitute the stated values: 1500 × 14 = 21,000 cu ft/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Multiply the wet cake weight by the percent solids as a decimal.. Substitute the stated values: 6000 × (25 ÷ 100) = 1,500 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 382: Math (medium)
 
-A digester holds 300,000 gal and is fed 15,000 gal/day. What is the detention time?
+Volatile solids entering a digester are 9,000 lb/day with 3,600 lb/day remaining. What is the volatile-solids reduction?
 
-- **A.** 20 days
-- **B.** 100 days
-- **C.** 10 days
-- **D.** 40 days
+- **A.** 60 %
+- **B.** 150 %
+- **C.** 40 %
+- **D.** 36 %
 
-**Answer: A. 20 days**
+**Answer: A. 60 %**
 
-Divide the digester volume by the daily feed.. Substitute the stated values: 300000 ÷ 15000 = 20 days. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Subtract the out value from the in value, divide by the in value, and multiply by 100.. Substitute the stated values: (9000-3600) ÷ 9000 × 100 = 60 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 383: Math (medium)
 
@@ -5061,59 +5061,98 @@ A digester receives 5,000 lb/day of volatile solids at 58 percent VS reduction. 
 
 Multiply the volatile solids fed by the reduction fraction.. Substitute the stated values: 5000 × (58 ÷ 100) = 2,900 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 390: Math (medium)
+### 390: Math (hard)
 
-A plant doses 6.0 mg/L chlorine into 5.0 MGD. Using 8.34, how many pounds per day are used?
+A digester destroys 2,200 lb/day of volatile solids and yields 15.5 cu ft of gas per pound. If the gas is 64 percent methane, how much methane is produced per day?
 
-- **A.** 50 lb/day
-- **B.** 500 lb/day
-- **C.** 250 lb/day
-- **D.** 125 lb/day
+- **A.** 34,100 cu ft/day
+- **B.** 13,962 cu ft/day
+- **C.** 21,824 cu ft/day
+- **D.** 53,281 cu ft/day
 
-**Answer: C. 250 lb/day**
+**Answer: C. 21,824 cu ft/day**
 
-Multiply flow by dose and 8.34.. Substitute the stated values: 5.0 × 6.0 × 8.34 = 250 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Multiply the volatile solids destroyed by the gas yield, then by the methane fraction.. Substitute the stated values: 2200 × 15.5 × (64 ÷ 100) = 21,824 cu ft/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 391: Math (medium)
 
-A contact tank holds 90,000 gal at a flow of 4.32 MGD. What is the contact time? Use 1,440 min/day.
+Chlorine costs 0.45 dollars per pound and the plant uses 250 lb/day. What is the daily chlorine cost?
 
-- **A.** 30 minutes
-- **B.** 90 minutes
-- **C.** 45 minutes
-- **D.** 20 minutes
+- **A.** 112.50 dollars/day
+- **B.** 1,125.00 dollars/day
+- **C.** 225.00 dollars/day
+- **D.** 56.25 dollars/day
 
-**Answer: A. 30 minutes**
+**Answer: A. 112.50 dollars/day**
 
-Divide the tank volume by the flow converted to gallons per minute.. Substitute the stated values: 90000 ÷ (4320000 ÷ 1440) = 30 minutes. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Multiply the pounds used per day by the unit cost.. Substitute the stated values: 250 × 0.45 = 112.50 dollars/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 392: Math (medium)
 
+A contact tank holds 90,000 gal at a flow of 4.32 MGD. What is the contact time? Use 1,440 min/day.
+
+- **A.** 20 minutes
+- **B.** 45 minutes
+- **C.** 90 minutes
+- **D.** 30 minutes
+
+**Answer: D. 30 minutes**
+
+Divide the tank volume by the flow converted to gallons per minute.. Substitute the stated values: 90000 ÷ (4320000 ÷ 1440) = 30 minutes. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 393: Math (medium)
+
+A UV system treats 8.0 MGD and draws 60 kW. What energy per million gallons does it use? Use 24 hr/day.
+
+- **A.** 90 kWh/MG
+- **B.** 45 kWh/MG
+- **C.** 180 kWh/MG
+- **D.** 360 kWh/MG
+
+**Answer: C. 180 kWh/MG**
+
+Multiply the power by hours per day, then divide by the daily flow in million gallons.. Substitute the stated values: 60 × 24 ÷ 8.0 = 180 kWh/MG. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 394: Math (medium)
+
 A plant must dose 7.0 mg/L into 4.5 MGD. Using 8.34, how many pounds per day of chlorine are required?
 
-- **A.** 60 lb/day
+- **A.** 263 lb/day
 - **B.** 210 lb/day
-- **C.** 560 lb/day
-- **D.** 263 lb/day
+- **C.** 60 lb/day
+- **D.** 560 lb/day
 
-**Answer: D. 263 lb/day**
+**Answer: A. 263 lb/day**
 
 Multiply flow by dose and 8.34.. Substitute the stated values: 4.5 × 7.0 × 8.34 = 263 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 393: Math (hard)
+### 395: Math (medium)
+
+Dechlorination must neutralize a 2.0 mg/L residual from 5.0 MGD. Using 8.34, how many pounds of chlorine per day are neutralized?
+
+- **A.** 42 lb/day
+- **B.** 250 lb/day
+- **C.** 167 lb/day
+- **D.** 83 lb/day
+
+**Answer: D. 83 lb/day**
+
+Multiply flow by the residual and 8.34.. Substitute the stated values: 5.0 × 2.0 × 8.34 = 83 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 396: Math (hard)
 
 A gravity thickener 50 ft in diameter is loaded with 18,000 lb/day of solids. Using 0.785, what is the solids loading rate per square foot?
 
-- **A.** 4.6 lb/sq ft/day
-- **B.** 14.7 lb/sq ft/day
-- **C.** 9.2 lb/sq ft/day
-- **D.** 18.3 lb/sq ft/day
+- **A.** 18.3 lb/sq ft/day
+- **B.** 9.2 lb/sq ft/day
+- **C.** 14.7 lb/sq ft/day
+- **D.** 4.6 lb/sq ft/day
 
-**Answer: C. 9.2 lb/sq ft/day**
+**Answer: B. 9.2 lb/sq ft/day**
 
 Divide the daily solids by the thickener surface area.. Substitute the stated values: 18000 ÷ (0.785 × 50 × 50) = 9.2 lb/sq ft/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 394: Math (medium)
+### 397: Math (medium)
 
 A polymer is dosed at 10 lb per dry ton and the plant dewaters 8 dry tons/day. How many pounds of polymer per day are used?
 
@@ -5126,70 +5165,31 @@ A polymer is dosed at 10 lb per dry ton and the plant dewaters 8 dry tons/day. H
 
 Multiply the dose per dry ton by the dry tons per day.. Substitute the stated values: 10 × 8 = 80 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 395: Math (hard)
+### 398: Math (hard)
 
 A centrifuge feed is 4.0 percent solids at 60 gpm. Using 8.34 and 1,440 min/day, how many pounds of solids are fed per day?
 
-- **A.** 7,205 lb/day
-- **B.** 36,029 lb/day
-- **C.** 720,576 lb/day
-- **D.** 28,823 lb/day
+- **A.** 36,029 lb/day
+- **B.** 720,576 lb/day
+- **C.** 28,823 lb/day
+- **D.** 7,205 lb/day
 
-**Answer: D. 28,823 lb/day**
+**Answer: C. 28,823 lb/day**
 
 Multiply flow per day by 8.34 and the percent solids as a decimal.. Substitute the stated values: 60 × 1440 × 8.34 × (4.0 ÷ 100) = 28,823 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 396: Math (hard)
-
-A thickener underflow is 6.0 percent solids at 25 gpm. Using 8.34 and 1,440 min/day, how many pounds of solids are in the underflow per day?
-
-- **A.** 300,240 lb/day
-- **B.** 18,014 lb/day
-- **C.** 30,024 lb/day
-- **D.** 3,002 lb/day
-
-**Answer: B. 18,014 lb/day**
-
-Multiply flow per day by 8.34 and the percent solids as a decimal.. Substitute the stated values: 25 × 1440 × 8.34 × (6.0 ÷ 100) = 18,014 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 397: Math (medium)
+### 399: Math (medium)
 
 A belt press captures 92 percent of 5,000 lb/day of feed solids. How many pounds per day are lost to the filtrate?
 
-- **A.** 400 lb/day
-- **B.** 4,600 lb/day
-- **C.** 460 lb/day
-- **D.** 200 lb/day
+- **A.** 4,600 lb/day
+- **B.** 400 lb/day
+- **C.** 200 lb/day
+- **D.** 460 lb/day
 
-**Answer: A. 400 lb/day**
+**Answer: B. 400 lb/day**
 
 Subtract the captured solids from the feed; captured is the feed times the capture fraction.. Substitute the stated values: 5000-5000 × (92 ÷ 100) = 400 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 398: Math (medium)
-
-Dewatered cake is 25 percent solids weighing 6,000 lb/day wet. How many pounds of dry solids is that per day?
-
-- **A.** 750 lb/day
-- **B.** 2,400 lb/day
-- **C.** 1,500 lb/day
-- **D.** 240 lb/day
-
-**Answer: C. 1,500 lb/day**
-
-Multiply the wet cake weight by the percent solids as a decimal.. Substitute the stated values: 6000 × (25 ÷ 100) = 1,500 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 399: Math (medium)
-
-A thickener receives 12,000 lb/day of solids with underflow carrying 10,800 lb/day. What is the percent solids capture?
-
-- **A.** 108 %
-- **B.** 90 %
-- **C.** 900 %
-- **D.** 75 %
-
-**Answer: B. 90 %**
-
-Divide the underflow solids by the feed solids and multiply by 100.. Substitute the stated values: 10800 ÷ 12000 × 100 = 90 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 400: Math (medium)
 
@@ -5206,250 +5206,250 @@ Divide the active polymer needed by the percent active as a decimal.. Substitute
 
 ### 401: Math (hard)
 
-A gravity belt thickener handles 200 gpm of 1.2 percent solids. Using 8.34 and 1,440 min/day, how many pounds of solids per day?
-
-- **A.** 2,402 lb/day
-- **B.** 28,823 lb/day
-- **C.** 240,192 lb/day
-- **D.** 48,038 lb/day
-
-**Answer: B. 28,823 lb/day**
-
-Multiply flow per day by 8.34 and the percent as a decimal.. Substitute the stated values: 200 × 1440 × 8.34 × (1.2 ÷ 100) = 28,823 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 402: Math (medium)
-
-Ammonia removal runs from 32 mg/L to 1 mg/L. What is the percent ammonia removal?
-
-- **A.** 97 %
-- **B.** 31 %
-- **C.** 3 %
-- **D.** 78 %
-
-**Answer: A. 97 %**
-
-Subtract effluent from influent, divide by influent, and multiply by 100.. Substitute the stated values: (32-1) ÷ 32 × 100 = 97 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 403: Math (medium)
-
-A tertiary sand filter is 500 sq ft and treats 1,500 gpm. What is the filtration rate?
-
-- **A.** 6.0 gpm/sq ft
-- **B.** 0.3 gpm/sq ft
-- **C.** 15.0 gpm/sq ft
-- **D.** 3.0 gpm/sq ft
-
-**Answer: D. 3.0 gpm/sq ft**
-
-Divide the flow in gpm by the filter area.. Substitute the stated values: 1500 ÷ 500 = 3.0 gpm/sq ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 404: Math (hard)
-
 A disk filter treats 4.0 MGD over 600 sq ft. Using 1,440 min/day, what is the hydraulic loading in gpm/sq ft?
 
-- **A.** 2.3 gpm/sq ft
-- **B.** 23.1 gpm/sq ft
-- **C.** 4.6 gpm/sq ft
-- **D.** 9.3 gpm/sq ft
+- **A.** 9.3 gpm/sq ft
+- **B.** 4.6 gpm/sq ft
+- **C.** 2.3 gpm/sq ft
+- **D.** 23.1 gpm/sq ft
 
-**Answer: C. 4.6 gpm/sq ft**
+**Answer: B. 4.6 gpm/sq ft**
 
 Convert the daily flow to gpm and divide by the media area.. Substitute the stated values: 4000000 ÷ 1440 ÷ 600 = 4.6 gpm/sq ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 405: Math (medium)
+### 402: Math (medium)
 
 A filter backwash uses 18 gpm/sq ft over 400 sq ft for 12 minutes. How many gallons does one backwash use?
 
-- **A.** 7,200 gal
-- **B.** 43,200 gal
-- **C.** 14,400 gal
-- **D.** 86,400 gal
+- **A.** 86,400 gal
+- **B.** 14,400 gal
+- **C.** 7,200 gal
+- **D.** 43,200 gal
 
-**Answer: D. 86,400 gal**
+**Answer: A. 86,400 gal**
 
 Multiply the rate by the area and the duration.. Substitute the stated values: 18 × 400 × 12 = 86,400 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 406: Math (hard)
+### 403: Math (hard)
 
 A membrane unit produces 0.8 MGD through 3,000 sq ft of membrane. Using 1,440 min/day, what is the flux in gpm/sq ft?
 
 - **A.** 1.852 gpm/sq ft
-- **B.** 0.741 gpm/sq ft
-- **C.** 0.185 gpm/sq ft
-- **D.** 0.093 gpm/sq ft
+- **B.** 0.093 gpm/sq ft
+- **C.** 0.741 gpm/sq ft
+- **D.** 0.185 gpm/sq ft
 
-**Answer: C. 0.185 gpm/sq ft**
+**Answer: D. 0.185 gpm/sq ft**
 
 Convert the permeate flow to gpm and divide by the membrane area.. Substitute the stated values: 800000 ÷ 1440 ÷ 3000 = 0.185 gpm/sq ft. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
 
-### 407: Math (medium)
+### 404: Math (medium)
 
 A tertiary filter influent turbidity is 10 NTU and effluent is 1.5 NTU. What is the percent turbidity reduction?
 
-- **A.** 70 %
-- **B.** 85 %
-- **C.** 120 %
+- **A.** 120 %
+- **B.** 70 %
+- **C.** 85 %
 - **D.** 15 %
 
-**Answer: B. 85 %**
+**Answer: C. 85 %**
 
 Subtract effluent from influent, divide by influent, and multiply by 100.. Substitute the stated values: (10-1.5) ÷ 10 × 100 = 85 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 408: Math (medium)
+### 405: Math (medium)
 
 A reclamation filter runs at 6 gpm/sq ft over 350 sq ft. What flow does it treat in gpm?
 
-- **A.** 2,100 gpm
+- **A.** 60 gpm
 - **B.** 4,200 gpm
 - **C.** 1,050 gpm
-- **D.** 60 gpm
+- **D.** 2,100 gpm
 
-**Answer: A. 2,100 gpm**
+**Answer: D. 2,100 gpm**
 
 Multiply the filtration rate by the filter area.. Substitute the stated values: 6 × 350 = 2,100 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 409: Math (medium)
+### 406: Math (medium)
 
 A trickling filter 100 ft in diameter receives 3.0 MGD including recirculation. Using 0.785, what is the hydraulic loading?
 
-- **A.** 191 gpd/sq ft
+- **A.** 573 gpd/sq ft
 - **B.** 764 gpd/sq ft
-- **C.** 573 gpd/sq ft
-- **D.** 382 gpd/sq ft
+- **C.** 382 gpd/sq ft
+- **D.** 191 gpd/sq ft
 
-**Answer: D. 382 gpd/sq ft**
+**Answer: C. 382 gpd/sq ft**
 
 Divide the daily flow in gpd by the filter surface area.. Substitute the stated values: 3000000 ÷ (0.785 × 100 × 100) = 382 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 410: Math (medium)
+### 407: Math (medium)
 
-Volatile solids entering a digester are 10,000 lb/day with 3,500 lb/day remaining. What is the volatile-solids reduction?
+Chlorine applied is 13.0 mg/L and the residual after contact is 3.0 mg/L. What percent of the dose was demand?
 
-- **A.** 65 %
-- **B.** 50 %
-- **C.** 186 %
-- **D.** 35 %
+- **A.** 10.0 %
+- **B.** 76.9 %
+- **C.** 100.0 %
+- **D.** 23.1 %
 
-**Answer: A. 65 %**
+**Answer: B. 76.9 %**
 
-Subtract the out value from the in value, divide by the in value, and multiply by 100.. Substitute the stated values: (10000-3500) ÷ 10000 × 100 = 65 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Divide the demand by the applied dose and multiply by 100.. Substitute the stated values: (13.0-3.0) ÷ 13.0 × 100 = 76.9 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 411: Math (hard)
-
-A digester destroys 2,500 lb/day of volatile solids at 15 cu ft of gas per pound, and the gas is 65 percent methane. How much methane is produced per day?
-
-- **A.** 16,250 cu ft/day
-- **B.** 24,375 cu ft/day
-- **C.** 37,500 cu ft/day
-- **D.** 2,438 cu ft/day
-
-**Answer: B. 24,375 cu ft/day**
-
-Multiply the volatile solids destroyed by the gas yield, then by the methane fraction.. Substitute the stated values: 2500 × 15 × (65 ÷ 100) = 24,375 cu ft/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 412: Math (medium)
-
-Chlorine costs 0.50 dollars per pound and the plant uses 300 lb/day. What is the daily chlorine cost?
-
-- **A.** 600.00 dollars/day
-- **B.** 60.00 dollars/day
-- **C.** 150.00 dollars/day
-- **D.** 1,500.00 dollars/day
-
-**Answer: C. 150.00 dollars/day**
-
-Multiply the pounds used per day by the unit cost.. Substitute the stated values: 300 × 0.50 = 150.00 dollars/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 413: Math (medium)
-
-A CT target is 450 mg-min/L. If the residual is 5.0 mg/L, what contact time in minutes is required?
-
-- **A.** 45 minutes
-- **B.** 9 minutes
-- **C.** 90 minutes
-- **D.** 2,250 minutes
-
-**Answer: C. 90 minutes**
-
-Divide the target CT by the residual concentration.. Substitute the stated values: 450 ÷ 5.0 = 90 minutes. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 414: Math (medium)
-
-An operator applies 12.0 mg/L chlorine and measures a 3.5 mg/L residual. What is the chlorine demand?
-
-- **A.** 8.5 mg/L
-- **B.** 3.5 mg/L
-- **C.** 15.5 mg/L
-- **D.** 12.0 mg/L
-
-**Answer: A. 8.5 mg/L**
-
-Subtract the residual from the applied dose.. Substitute the stated values: 12.0-3.5 = 8.5 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 415: Math (medium)
-
-A UV system treats 10.0 MGD and draws 75 kW. What energy per million gallons does it use? Use 24 hr/day.
-
-- **A.** 45 kWh/MG
-- **B.** 180 kWh/MG
-- **C.** 90 kWh/MG
-- **D.** 360 kWh/MG
-
-**Answer: B. 180 kWh/MG**
-
-Multiply the power by hours per day, then divide by the daily flow in million gallons.. Substitute the stated values: 75 × 24 ÷ 10.0 = 180 kWh/MG. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 416: Math (medium)
-
-Dewatering feed is 3,500 lb/day of solids with a cake holding 3,220 lb/day. What is the percent solids capture?
-
-- **A.** 108 %
-- **B.** 80 %
-- **C.** 109 %
-- **D.** 92 %
-
-**Answer: D. 92 %**
-
-Divide the cake solids by the feed solids and multiply by 100.. Substitute the stated values: 3220 ÷ 3500 × 100 = 92 %. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 417: Math (medium)
-
-A gravity thickener surface is 2,000 sq ft and receives 18,000 lb/day of solids. What is the solids loading rate?
-
-- **A.** 18.0 lb/sq ft/day
-- **B.** 9.0 lb/sq ft/day
-- **C.** 22.5 lb/sq ft/day
-- **D.** 4.5 lb/sq ft/day
-
-**Answer: B. 9.0 lb/sq ft/day**
-
-Divide the daily solids by the thickener surface area.. Substitute the stated values: 18000 ÷ 2000 = 9.0 lb/sq ft/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 418: Math (hard)
+### 408: Math (hard)
 
 A trickling filter receives 2.0 MGD at 160 mg/L BOD5 over 12,000 cu ft of media. Using 8.34, what is the organic loading per 1,000 cu ft?
 
-- **A.** 22.2 lb BOD5/day per 1,000 cu ft
-- **B.** 8.3 lb BOD5/day per 1,000 cu ft
-- **C.** 222.4 lb BOD5/day per 1,000 cu ft
-- **D.** 444.8 lb BOD5/day per 1,000 cu ft
+- **A.** 222.4 lb BOD5/day per 1,000 cu ft
+- **B.** 444.8 lb BOD5/day per 1,000 cu ft
+- **C.** 8.3 lb BOD5/day per 1,000 cu ft
+- **D.** 22.2 lb BOD5/day per 1,000 cu ft
 
-**Answer: C. 222.4 lb BOD5/day per 1,000 cu ft**
+**Answer: A. 222.4 lb BOD5/day per 1,000 cu ft**
 
 Convert flow and BOD5 to pounds per day, then divide by the media volume in thousands of cubic feet.. Substitute the stated values: 2.0 × 160 × 8.34 ÷ (12000 ÷ 1000) = 222.4 lb BOD5/day per 1,000 cu ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 419: Math (medium)
+### 409: Math (hard)
 
-A tertiary filter treats 3,000 lb/day of solids over 500 sq ft of media. What is the solids loading rate?
+A plant irrigates 500 acres with 2.0 MGD of reclaimed water. Using 27,154 gal per acre-inch, how many inches are applied in a week?
 
-- **A.** 6.0 lb/sq ft/day
-- **B.** 12.0 lb/sq ft/day
-- **C.** 15.0 lb/sq ft/day
-- **D.** 3.0 lb/sq ft/day
+- **A.** 0.15 inches
+- **B.** 0.14 inches
+- **C.** 4.42 inches
+- **D.** 1.03 inches
 
-**Answer: A. 6.0 lb/sq ft/day**
+**Answer: D. 1.03 inches**
 
-Divide the daily solids by the filter area.. Substitute the stated values: 3000 ÷ 500 = 6.0 lb/sq ft/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Inches = gal/day × 7 ÷ (27,154 × acres). Substitute the stated values: 2000000 × 7 ÷ (27154 × 500) = 1.03 inches. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 410: Math (medium)
+
+A crop needs 160 lb of nitrogen per acre. The biosolids supply 32 lb of available nitrogen per dry ton. What application rate meets the need?
+
+- **A.** 5.0 dry tons/acre
+- **B.** 2.6 dry tons/acre
+- **C.** 10.0 dry tons/acre
+- **D.** 0.2 dry tons/acre
+
+**Answer: A. 5.0 dry tons/acre**
+
+Dry tons per acre = nitrogen needed ÷ nitrogen per dry ton. Substitute the stated values: 160 ÷ 32 = 5.0 dry tons/acre. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 411: Math (medium)
+
+A plant makes 66 wet tons of cake a day, and each truck hauls 22 tons. How many truckloads leave in a 5-day hauling week if a full 7 days of cake must be moved?
+
+- **A.** 3 loads
+- **B.** 21 loads
+- **C.** 15 loads
+- **D.** 29 loads
+
+**Answer: B. 21 loads**
+
+Loads per week = daily wet tons × 7 ÷ tons per truck. Substitute the stated values: 66 × 7 ÷ 22 = 21 loads. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 412: Math (medium)
+
+A thickener takes 10,000 gal of sludge at 1 percent solids and raises it to 5 percent. If no solids are lost, what volume is left?
+
+- **A.** 8,000 gal
+- **B.** 5,000 gal
+- **C.** 2,000 gal
+- **D.** 2,500 gal
+
+**Answer: C. 2,000 gal**
+
+New volume = old volume × old percent ÷ new percent. Substitute the stated values: 10000 × 1 ÷ 5 = 2,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 413: Math (medium)
+
+Ultraviolet light in a reactor averages 6 mW per sq cm, and water is exposed for 8 seconds. What dose does it receive?
+
+- **A.** 384 mJ/sq cm
+- **B.** 75 mJ/sq cm
+- **C.** 48 mJ/sq cm
+- **D.** 14 mJ/sq cm
+
+**Answer: C. 48 mJ/sq cm**
+
+Dose = intensity × time. Substitute the stated values: 6 × 8 = 48 mJ/sq cm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 414: Math (hard)
+
+An injection well with a 20-inch (20/12 ft) casing takes 10 MGD. Using 0.785 and 1.547 cfs per MGD, what is the velocity in the casing?
+
+- **A.** 7.1 ft/s
+- **B.** 4.6 ft/s
+- **C.** 11.8 ft/s
+- **D.** 1.8 ft/s
+
+**Answer: A. 7.1 ft/s**
+
+Velocity = MGD × 1.547 ÷ (0.785 × D²). Substitute the stated values: 10 × 1.547 ÷ (0.785 × (20 ÷ 12) × (20 ÷ 12)) = 7.1 ft/s. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 415: Math (easy)
+
+A belt press handles 1,600 lb of dry solids an hour. The plant must press 40,000 lb a week. How many hours of run time are needed?
+
+- **A.** 12 hr
+- **B.** 25 hr
+- **C.** 36 hr
+- **D.** 40 hr
+
+**Answer: B. 25 hr**
+
+Hours = pounds ÷ pounds per hour. Substitute the stated values: 40000 ÷ 1600 = 25 hr. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 416: Math (medium)
+
+Two sludges are blended: 20,000 gal at 3 percent solids and 10,000 gal at 5 percent. What is the percent solids of the blend?
+
+- **A.** 4.33 percent
+- **B.** 4.00 percent
+- **C.** 5.50 percent
+- **D.** 3.67 percent
+
+**Answer: D. 3.67 percent**
+
+Percent = (gal 1 × % 1 + gal 2 × % 2) ÷ total gal. Substitute the stated values: (20000 × 3+10000 × 5) ÷ 30000 = 3.67 percent. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 417: Math (medium)
+
+Cake costs $62 per wet ton to haul and is 18 percent solids. What is the cost per dry ton?
+
+- **A.** 75.61 dollars/dry ton
+- **B.** 344.44 dollars/dry ton
+- **C.** 73.16 dollars/dry ton
+- **D.** 11.16 dollars/dry ton
+
+**Answer: B. 344.44 dollars/dry ton**
+
+Cost per dry ton = cost per wet ton ÷ percent solids as a decimal. Substitute the stated values: 62 ÷ 0.18 = 344.44 dollars/dry ton. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 418: Math (hard)
+
+A digester is fed 30,000 gal/day of sludge at 70 °F and is held at 95 °F. Using 8.34 lb/gal and 1 BTU per lb per °F, how much heat warms the feed?
+
+- **A.** 750,000 BTU/day
+- **B.** 23,769,000 BTU/day
+- **C.** 6,255,000 BTU/day
+- **D.** 17,514,000 BTU/day
+
+**Answer: C. 6,255,000 BTU/day**
+
+BTU/day = gal × 8.34 × temperature rise. Substitute the stated values: 30000 × 8.34 × (95-70) = 6,255,000 BTU/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 419: Math (hard)
+
+Reject storage must hold one full day of a 3.5-MGD flow. The pond is 10 ft deep. Using 7.48 and 43,560 sq ft per acre, what area is needed?
+
+- **A.** 1.07 acres
+- **B.** 10.74 acres
+- **C.** 2.15 acres
+- **D.** 8.03 acres
+
+**Answer: A. 1.07 acres**
+
+Acres = gallons ÷ 7.48 ÷ depth ÷ 43,560. Substitute the stated values: 3500000 ÷ 7.48 ÷ 10 ÷ 43560 = 1.07 acres. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 420: Laboratory calculations (medium)
 
@@ -5464,31 +5464,31 @@ A TSS test filters 100 mL of effluent. The dry filter weighs 1.2050 g before and
 
 TSS = retained mass in mg divided by sample volume in liters. Substitute the stated values: (1.2185-1.2050) × 1000 ÷ (100 ÷ 1000) = 135.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 421: Secondary Processes (medium)
+### 421: Gould sludge age (hard)
 
-An aeration basin receives 2.8 MGD at 200 mg/L BOD5 with 0.9 MG at 2,700 mg/L MLSS. Using MLSS, what is the F/M?
+An aeration basin holds 2,500 mg/L MLSS in 1.0 MG. Influent is 1.4 MGD at 220 mg/L TSS. What is the Gould sludge age, in days?
 
-- **A.** 0.230 lb BOD5/lb MLSS/day
-- **B.** 0.115 lb BOD5/lb MLSS/day
-- **C.** 0.300 lb BOD5/lb MLSS/day
-- **D.** 0.150 lb BOD5/lb MLSS/day
+- **A.** 8.1 days
+- **B.** 2.5 days
+- **C.** 12.5 days
+- **D.** 6.5 days
 
-**Answer: A. 0.230 lb BOD5/lb MLSS/day**
+**Answer: A. 8.1 days**
 
-Divide the daily BOD5 load by the MLSS mass; the 8.34 cancels.. Substitute the stated values: (2.8 × 200) ÷ (0.9 × 2700) = 0.230 lb BOD5/lb MLSS/day. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+Sludge age = solids under aeration / influent solids per day. Substitute the stated values: (2500 × 1.0) ÷ (220 × 1.4) = 8.1 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 422: Secondary Processes (medium)
+### 422: Secondary Processes (hard)
 
-An aeration basin treats 3.0 MGD at 215 mg/L BOD5 with 1.0 MG at 2,600 mg/L MLSS. Using MLSS, what is the F/M?
+An aeration basin treats 4.0 MGD at 220 mg/L BOD5 with 1.5 MG at 2,800 mg/L MLVSS. What is the F/M on MLVSS?
 
-- **A.** 0.124 lb BOD5/lb MLSS/day
-- **B.** 0.400 lb BOD5/lb MLSS/day
-- **C.** 0.248 lb BOD5/lb MLSS/day
-- **D.** 0.330 lb BOD5/lb MLSS/day
+- **A.** 0.157 lb BOD5/lb MLVSS/day
+- **B.** 0.105 lb BOD5/lb MLVSS/day
+- **C.** 0.210 lb BOD5/lb MLVSS/day
+- **D.** 0.260 lb BOD5/lb MLVSS/day
 
-**Answer: C. 0.248 lb BOD5/lb MLSS/day**
+**Answer: C. 0.210 lb BOD5/lb MLVSS/day**
 
-Divide the daily BOD5 load by the MLSS mass; the 8.34 cancels.. Substitute the stated values: (3.0 × 215) ÷ (1.0 × 2600) = 0.248 lb BOD5/lb MLSS/day. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+Divide the daily BOD5 load by the MLVSS inventory; the 8.34 factor cancels.. Substitute the stated values: (4.0 × 220) ÷ (1.5 × 2800) = 0.210 lb BOD5/lb MLVSS/day. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 423: Secondary Processes (medium)
 
@@ -5529,343 +5529,343 @@ At steady state 4.0 MGD primary effluent mixes with RAS. MLSS is 3,500 mg/L and 
 
 Multiply the influent flow by MLSS and divide by the difference between RAS and MLSS.. Substitute the stated values: 4.0 × 3500 ÷ (10000-3500) = 2.15 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 426: Secondary Processes (hard)
-
-Three aeration basins each 110 ft long, 32 ft wide, and 16 ft deep hold 2,900 mg/L MLSS. Using 7.48 and 8.34, what is the combined MLSS inventory?
-
-- **A.** 61,134 lb
-- **B.** 15,283 lb
-- **C.** 152,834 lb
-- **D.** 30,567 lb
-
-**Answer: D. 30,567 lb**
-
-Find the combined volume, convert to million gallons, and multiply by MLSS and 8.34.. Substitute the stated values: 3 × 110 × 32 × 16 × 7.48 ÷ 1000000 × 2900 × 8.34 = 30,567 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 427: Secondary Processes (hard)
-
-A clarifier receives 5.0 MGD plus 2.5 MGD RAS at 3,100 mg/L MLSS over 3,316 sq ft. Using 8.34, what is the solids loading rate?
-
-- **A.** 58.5 lb/sq ft/day
-- **B.** 11.7 lb/sq ft/day
-- **C.** 117.0 lb/sq ft/day
-- **D.** 29.2 lb/sq ft/day
-
-**Answer: A. 58.5 lb/sq ft/day**
-
-Multiply the combined flow by MLSS and 8.34, then divide by the surface area.. Substitute the stated values: (5.0+2.5) × 3100 × 8.34 ÷ 3316 = 58.5 lb/sq ft/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 428: Secondary Processes (medium)
-
-An aeration basin F/M target is 0.15 with an MLVSS inventory of 20,000 lb. What applied BOD5 load matches that F/M?
-
-- **A.** 300 lb BOD5/day
-- **B.** 1,500 lb BOD5/day
-- **C.** 3,000 lb BOD5/day
-- **D.** 6,000 lb BOD5/day
-
-**Answer: C. 3,000 lb BOD5/day**
-
-Multiply the F/M ratio by the MLVSS inventory.. Substitute the stated values: 0.15 × 20000 = 3,000 lb BOD5/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 429: Secondary Processes (hard)
-
-An aeration basin treats 4.0 MGD at 220 mg/L BOD5 with 1.5 MG at 2,800 mg/L MLVSS. What is the F/M on MLVSS?
-
-- **A.** 0.210 lb BOD5/lb MLVSS/day
-- **B.** 0.260 lb BOD5/lb MLVSS/day
-- **C.** 0.105 lb BOD5/lb MLVSS/day
-- **D.** 0.157 lb BOD5/lb MLVSS/day
-
-**Answer: A. 0.210 lb BOD5/lb MLVSS/day**
-
-Divide the daily BOD5 load by the MLVSS inventory; the 8.34 factor cancels.. Substitute the stated values: (4.0 × 220) ÷ (1.5 × 2800) = 0.210 lb BOD5/lb MLVSS/day. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
-
-### 430: Secondary Processes (medium)
-
-An aeration basin holds 1.2 MG and receives 3.6 MGD primary effluent plus 1.8 MGD RAS. What is the detention time counting both flows?
-
-- **A.** 8.00 hours
-- **B.** 0.22 hours
-- **C.** 10.67 hours
-- **D.** 5.33 hours
-
-**Answer: D. 5.33 hours**
-
-Divide the volume by the combined flow and convert days to hours.. Substitute the stated values: 1.2 ÷ (3.6+1.8) × 24 = 5.33 hours. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 431: Secondary Processes (hard)
-
-An aeration system holds 1.8 MG at 3,000 mg/L MLSS with daily solids leaving of 4,500 lb. Using 8.34, what is the MCRT?
-
-- **A.** 5.00 days
-- **B.** 15.01 days
-- **C.** 10.01 days
-- **D.** 20.02 days
-
-**Answer: C. 10.01 days**
-
-Divide the aeration solids inventory in pounds by the daily solids leaving.. Substitute the stated values: 1.8 × 3000 × 8.34 ÷ 4500 = 10.01 days. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 432: Secondary Processes (medium)
-
-An operator targets an MCRT of 10 days with an aeration inventory of 60,000 lb of solids. How many pounds must leave per day?
-
-- **A.** 12,000 lb/day
-- **B.** 6,000 lb/day
-- **C.** 3,000 lb/day
-- **D.** 600 lb/day
-
-**Answer: B. 6,000 lb/day**
-
-Divide the solids inventory by the target MCRT.. Substitute the stated values: 60000 ÷ 10 = 6,000 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 433: Secondary Processes (medium)
-
-A plant wastes to lower MLSS from 3,400 to 3,000 mg/L in a 1.8 MG basin. Using 8.34, how many pounds must be removed?
-
-- **A.** 6,005 lb
-- **B.** 3,003 lb
-- **C.** 12,005 lb
-- **D.** 400 lb
-
-**Answer: A. 6,005 lb**
-
-Multiply the MLSS change by the basin volume and 8.34.. Substitute the stated values: (3400-3000) × 1.8 × 8.34 = 6,005 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 434: Secondary Processes (medium)
+### 426: Secondary Processes (medium)
 
 An operator wastes 0.07 MGD from the RAS line at 9,200 mg/L. Using 8.34, how many pounds of dry solids are wasted per day?
 
 - **A.** 2,685 lb/day
-- **B.** 10,742 lb/day
-- **C.** 5,371 lb/day
-- **D.** 644 lb/day
+- **B.** 644 lb/day
+- **C.** 10,742 lb/day
+- **D.** 5,371 lb/day
 
-**Answer: C. 5,371 lb/day**
+**Answer: D. 5,371 lb/day**
 
 Multiply the waste flow by the solids concentration and 8.34.. Substitute the stated values: 0.07 × 9200 × 8.34 = 5,371 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 435: Secondary Processes (hard)
+### 427: Secondary Processes (hard)
+
+Three aeration basins each 110 ft long, 32 ft wide, and 16 ft deep hold 2,900 mg/L MLSS. Using 7.48 and 8.34, what is the combined MLSS inventory?
+
+- **A.** 30,567 lb
+- **B.** 61,134 lb
+- **C.** 152,834 lb
+- **D.** 15,283 lb
+
+**Answer: A. 30,567 lb**
+
+Find the combined volume, convert to million gallons, and multiply by MLSS and 8.34.. Substitute the stated values: 3 × 110 × 32 × 16 × 7.48 ÷ 1000000 × 2900 × 8.34 = 30,567 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 428: Secondary Processes (medium)
+
+An aeration basin holds 1.2 MG and receives 3.6 MGD primary effluent plus 1.8 MGD RAS. What is the detention time counting both flows?
+
+- **A.** 10.67 hours
+- **B.** 8.00 hours
+- **C.** 5.33 hours
+- **D.** 0.22 hours
+
+**Answer: C. 5.33 hours**
+
+Divide the volume by the combined flow and convert days to hours.. Substitute the stated values: 1.2 ÷ (3.6+1.8) × 24 = 5.33 hours. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 429: Secondary Processes (medium)
+
+An aeration basin receives 2.8 MGD at 200 mg/L BOD5 with 0.9 MG at 2,700 mg/L MLSS. Using MLSS, what is the F/M?
+
+- **A.** 0.230 lb BOD5/lb MLSS/day
+- **B.** 0.150 lb BOD5/lb MLSS/day
+- **C.** 0.115 lb BOD5/lb MLSS/day
+- **D.** 0.300 lb BOD5/lb MLSS/day
+
+**Answer: A. 0.230 lb BOD5/lb MLSS/day**
+
+Divide the daily BOD5 load by the MLSS mass; the 8.34 cancels.. Substitute the stated values: (2.8 × 200) ÷ (0.9 × 2700) = 0.230 lb BOD5/lb MLSS/day. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+
+### 430: Secondary Processes (hard)
 
 A return sludge pump moves 900 gpm against 26 ft TDH at 70 percent efficiency. Using 3,960, what brake horsepower is needed?
 
-- **A.** 16.9 hp
-- **B.** 8.4 hp
-- **C.** 11.8 hp
-- **D.** 5.9 hp
+- **A.** 5.9 hp
+- **B.** 11.8 hp
+- **C.** 16.9 hp
+- **D.** 8.4 hp
 
-**Answer: B. 8.4 hp**
+**Answer: D. 8.4 hp**
 
 Multiply flow by head, then divide by 3,960 and the efficiency as a decimal.. Substitute the stated values: 900 × 26 ÷ (3960 × 0.70) = 8.4 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 436: Secondary Processes (medium)
-
-A secondary clarifier is 80 ft in diameter at 4.5 MGD. Using 0.785, what is the surface overflow rate?
-
-- **A.** 448 gpd/sq ft
-- **B.** 1,792 gpd/sq ft
-- **C.** 1,344 gpd/sq ft
-- **D.** 896 gpd/sq ft
-
-**Answer: D. 896 gpd/sq ft**
-
-Divide the flow in gpd by the clarifier surface area.. Substitute the stated values: 4500000 ÷ (0.785 × 80 × 80) = 896 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 437: Secondary Processes (medium)
-
-An aeration basin receives 3.0 MGD at 180 mg/L BOD5. It holds 1.2 MG at 2,500 mg/L MLVSS. What is the F/M ratio on MLVSS?
-
-- **A.** 0.450 lb BOD5/lb MLVSS/day
-- **B.** 0.180 lb BOD5/lb MLVSS/day
-- **C.** 0.216 lb BOD5/lb MLVSS/day
-- **D.** 0.060 lb BOD5/lb MLVSS/day
-
-**Answer: B. 0.180 lb BOD5/lb MLVSS/day**
-
-Divide the applied BOD5 load by the MLVSS inventory; the 8.34 factor cancels.. Substitute the stated values: (3.0 × 180) ÷ (1.2 × 2500) = 0.180 lb BOD5/lb MLVSS/day. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
-
-### 438: Secondary Processes (hard)
-
-An aeration system holds 1.1 MG at 2,900 mg/L MLSS. Daily solids leaving total 2,700 lb per day. What is the MCRT?
-
-- **A.** 19.70 days
-- **B.** 26.60 days
-- **C.** 3.30 days
-- **D.** 9.85 days
-
-**Answer: D. 9.85 days**
-
-Divide the aeration solids inventory in pounds by the daily solids leaving in pounds.. Substitute the stated values: 1.1 × 2900 × 8.34 ÷ 2700 = 9.85 days. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 439: Secondary Processes (hard)
-
-Aeration basins hold 5.0 MG at 2,800 mg/L MLSS. Waste sludge leaves at 0.12 MGD and 7,500 mg/L TSS and effluent at 9 MGD and 18 mg/L TSS. Using 8.34, what is the MCRT?
-
-- **A.** 15.6 days
-- **B.** 60.0 days
-- **C.** 13.2 days
-- **D.** 24.0 days
-
-**Answer: C. 13.2 days**
-
-MCRT = aeration solids divided by daily wasted plus effluent solids. Substitute the stated values: (5.0 × 2800 × 8.34) ÷ (0.12 × 7500 × 8.34+9 × 18 × 8.34) = 13.2 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 440: Secondary Processes (medium)
+### 431: Secondary Processes (medium)
 
 An operator measures OUR as DO falling from 7.5 to 3.5 mg/L in 8 minutes. What is the oxygen uptake rate per hour? Use 60 min/hour.
 
-- **A.** 30 mg/L/hr
+- **A.** 4 mg/L/hr
 - **B.** 45 mg/L/hr
-- **C.** 4 mg/L/hr
+- **C.** 30 mg/L/hr
 - **D.** 60 mg/L/hr
 
-**Answer: A. 30 mg/L/hr**
+**Answer: C. 30 mg/L/hr**
 
 Divide the DO drop by the time in minutes and multiply by 60.. Substitute the stated values: (7.5-3.5) ÷ 8 × 60 = 30 mg/L/hr. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 441: Secondary Processes (hard)
+### 432: Secondary Processes (hard)
+
+A clarifier receives 5.0 MGD plus 2.5 MGD RAS at 3,100 mg/L MLSS over 3,316 sq ft. Using 8.34, what is the solids loading rate?
+
+- **A.** 11.7 lb/sq ft/day
+- **B.** 58.5 lb/sq ft/day
+- **C.** 29.2 lb/sq ft/day
+- **D.** 117.0 lb/sq ft/day
+
+**Answer: B. 58.5 lb/sq ft/day**
+
+Multiply the combined flow by MLSS and 8.34, then divide by the surface area.. Substitute the stated values: (5.0+2.5) × 3100 × 8.34 ÷ 3316 = 58.5 lb/sq ft/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 433: Secondary Processes (hard)
+
+An aeration system holds 1.8 MG at 3,000 mg/L MLSS with daily solids leaving of 4,500 lb. Using 8.34, what is the MCRT?
+
+- **A.** 10.01 days
+- **B.** 15.01 days
+- **C.** 20.02 days
+- **D.** 5.00 days
+
+**Answer: A. 10.01 days**
+
+Divide the aeration solids inventory in pounds by the daily solids leaving.. Substitute the stated values: 1.8 × 3000 × 8.34 ÷ 4500 = 10.01 days. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 434: Secondary Processes (medium)
+
+An operator targets an MCRT of 10 days with an aeration inventory of 60,000 lb of solids. How many pounds must leave per day?
+
+- **A.** 12,000 lb/day
+- **B.** 600 lb/day
+- **C.** 6,000 lb/day
+- **D.** 3,000 lb/day
+
+**Answer: C. 6,000 lb/day**
+
+Divide the solids inventory by the target MCRT.. Substitute the stated values: 60000 ÷ 10 = 6,000 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 435: Secondary Processes (hard)
 
 A basin's volumetric loading is 3.0 MGD at 200 mg/L BOD5 over 60,000 cu ft. Using 8.34, what is the loading per 1,000 cu ft?
 
-- **A.** 16.7 lb BOD5/day per 1,000 cu ft
-- **B.** 8.3 lb BOD5/day per 1,000 cu ft
-- **C.** 83.4 lb BOD5/day per 1,000 cu ft
-- **D.** 41.7 lb BOD5/day per 1,000 cu ft
+- **A.** 41.7 lb BOD5/day per 1,000 cu ft
+- **B.** 83.4 lb BOD5/day per 1,000 cu ft
+- **C.** 8.3 lb BOD5/day per 1,000 cu ft
+- **D.** 16.7 lb BOD5/day per 1,000 cu ft
 
-**Answer: C. 83.4 lb BOD5/day per 1,000 cu ft**
+**Answer: B. 83.4 lb BOD5/day per 1,000 cu ft**
 
 Convert flow and BOD5 to pounds per day, then divide by the volume in thousands of cubic feet.. Substitute the stated values: 3.0 × 200 × 8.34 ÷ (60000 ÷ 1000) = 83.4 lb BOD5/day per 1,000 cu ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 442: Secondary Processes (hard)
+### 436: Secondary Processes (medium)
 
-An activated sludge train has 12 MGD of forward flow. Clarifier feed MLSS is 3,000 mg/L and return sludge is 9,000 mg/L. For a steady balance with negligible effluent solids and wasting, what return sludge flow is needed?
+A plant wastes to lower MLSS from 3,400 to 3,000 mg/L in a 1.8 MG basin. Using 8.34, how many pounds must be removed?
 
-- **A.** 8.00 MGD
-- **B.** 4.00 MGD
-- **C.** 18.00 MGD
-- **D.** 6.00 MGD
+- **A.** 400 lb
+- **B.** 3,003 lb
+- **C.** 12,005 lb
+- **D.** 6,005 lb
 
-**Answer: D. 6.00 MGD**
+**Answer: D. 6,005 lb**
 
-Return = forward flow times feed solids over return minus feed solids. Substitute the stated values: 12 × 3000 ÷ (9000-3000) = 6.00 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Multiply the MLSS change by the basin volume and 8.34.. Substitute the stated values: (3400-3000) × 1.8 × 8.34 = 6,005 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 443: Secondary Processes (medium)
+### 437: Secondary Processes (medium)
+
+A secondary clarifier is 80 ft in diameter at 4.5 MGD. Using 0.785, what is the surface overflow rate?
+
+- **A.** 1,344 gpd/sq ft
+- **B.** 896 gpd/sq ft
+- **C.** 448 gpd/sq ft
+- **D.** 1,792 gpd/sq ft
+
+**Answer: B. 896 gpd/sq ft**
+
+Divide the flow in gpd by the clarifier surface area.. Substitute the stated values: 4500000 ÷ (0.785 × 80 × 80) = 896 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 438: Secondary Processes (medium)
+
+An aeration basin F/M target is 0.15 with an MLVSS inventory of 20,000 lb. What applied BOD5 load matches that F/M?
+
+- **A.** 300 lb BOD5/day
+- **B.** 6,000 lb BOD5/day
+- **C.** 1,500 lb BOD5/day
+- **D.** 3,000 lb BOD5/day
+
+**Answer: D. 3,000 lb BOD5/day**
+
+Multiply the F/M ratio by the MLVSS inventory.. Substitute the stated values: 0.15 × 20000 = 3,000 lb BOD5/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 439: Secondary Processes (medium)
 
 An aeration system receives 8 MGD at 170 mg/L BOD5 and holds 2.5 MG at 3,200 mg/L MLSS and 2,600 mg/L MLVSS. Using 8.34, what is the F/M ratio based on MLVSS?
 
-- **A.** 0.21 lb BOD5/(lb MLVSS-day)
-- **B.** 0.53 lb BOD5/(lb MLVSS-day)
-- **C.** 0.17 lb BOD5/(lb MLVSS-day)
+- **A.** 0.53 lb BOD5/(lb MLVSS-day)
+- **B.** 0.17 lb BOD5/(lb MLVSS-day)
+- **C.** 0.21 lb BOD5/(lb MLVSS-day)
 - **D.** 0.06 lb BOD5/(lb MLVSS-day)
 
-**Answer: A. 0.21 lb BOD5/(lb MLVSS-day)**
+**Answer: C. 0.21 lb BOD5/(lb MLVSS-day)**
 
 F/M = daily BOD load divided by the MLVSS inventory. Substitute the stated values: (8 × 170 × 8.34) ÷ (2.5 × 2600 × 8.34) = 0.21 lb BOD5/(lb MLVSS-day). Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
+### 440: Secondary Processes (hard)
+
+Aeration basins hold 5.0 MG at 2,800 mg/L MLSS. Waste sludge leaves at 0.12 MGD and 7,500 mg/L TSS and effluent at 9 MGD and 18 mg/L TSS. Using 8.34, what is the MCRT?
+
+- **A.** 13.2 days
+- **B.** 15.6 days
+- **C.** 60.0 days
+- **D.** 24.0 days
+
+**Answer: A. 13.2 days**
+
+MCRT = aeration solids divided by daily wasted plus effluent solids. Substitute the stated values: (5.0 × 2800 × 8.34) ÷ (0.12 × 7500 × 8.34+9 × 18 × 8.34) = 13.2 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 441: Secondary Processes (hard)
+
+A plant removes 6,000 lb/day of BOD and nitrifies 900 lb/day of ammonia-nitrogen. It needs 1.1 lb of oxygen per lb of BOD and 4.57 lb per lb of ammonia-nitrogen. What total oxygen is needed?
+
+- **A.** 6,600 lb/day
+- **B.** 7,590 lb/day
+- **C.** 10,713 lb/day
+- **D.** 28,410 lb/day
+
+**Answer: C. 10,713 lb/day**
+
+Oxygen = BOD × 1.1 + ammonia-N × 4.57. Substitute the stated values: 6000 × 1.1+900 × 4.57 = 10,713 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 442: Secondary Processes (hard)
+
+Mixed liquor needs 10,000 lb of oxygen a day. Diffusers transfer 8 percent of the oxygen supplied, and air holds 0.0173 lb of oxygen per cubic foot. What air flow is needed? Use 1,440 min per day.
+
+- **A.** 32 cfm
+- **B.** 401 cfm
+- **C.** 87 cfm
+- **D.** 5,018 cfm
+
+**Answer: D. 5,018 cfm**
+
+cfm = oxygen ÷ (transfer × 0.0173 × 1,440). Substitute the stated values: 10000 ÷ (0.08 × 0.0173 × 1440) = 5,018 cfm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 443: Secondary Processes (hard)
+
+Clarifiers with 10,000 sq ft of area must not pass 28 lb per sq ft per day of solids. Plant flow plus return flow is 9.0 MGD. What is the highest MLSS the plant can carry?
+
+- **A.** 3,730 mg/L
+- **B.** 2,487 mg/L
+- **C.** 31,111 mg/L
+- **D.** 2,595 mg/L
+
+**Answer: A. 3,730 mg/L**
+
+MLSS = loading limit × area ÷ (MGD × 8.34). Substitute the stated values: 28 × 10000 ÷ (9 × 8.34) = 3,730 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
 ### 444: Secondary Processes (medium)
 
-A 30-minute settleability test gives 320 mL/L with a mixed liquor of 2,900 mg/L MLSS. What is the sludge volume index?
+Nitrifiers need a minimum sludge age of 4.4 days at the plant's winter temperature. The design uses a safety factor of 2.5. What sludge age should be held?
 
-- **A.** 128.0 mL/g
-- **B.** 110.3 mL/g
-- **C.** 90.6 mL/g
-- **D.** 1,103.4 mL/g
+- **A.** 6.9 days
+- **B.** 11.0 days
+- **C.** 1.8 days
+- **D.** 27.5 days
 
-**Answer: B. 110.3 mL/g**
+**Answer: B. 11.0 days**
 
-SVI = settled volume times 1,000 divided by MLSS. Substitute the stated values: 320 × 1000 ÷ 2900 = 110.3 mL/g. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Design SRT = minimum SRT × safety factor. Substitute the stated values: 4.4 × 2.5 = 11.0 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 445: Secondary Processes (medium)
 
-An operator measures OUR by watching DO fall from 7.0 to 4.0 mg/L in 5 minutes. What is the oxygen uptake rate per hour? Use 60 min/hour.
+A nutrient removal plant holds a total sludge age of 15 days, and 60 percent of its solids are in aerated zones. What is the aerobic sludge age?
 
-- **A.** 3 mg/L/hr
-- **B.** 72 mg/L/hr
-- **C.** 15 mg/L/hr
-- **D.** 36 mg/L/hr
+- **A.** 25.0 days
+- **B.** 14.4 days
+- **C.** 6.0 days
+- **D.** 9.0 days
 
-**Answer: D. 36 mg/L/hr**
+**Answer: D. 9.0 days**
 
-Divide the DO drop by the time in minutes and multiply by 60.. Substitute the stated values: (7.0-4.0) ÷ 5 × 60 = 36 mg/L/hr. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Aerobic SRT = total SRT × aerated fraction. Substitute the stated values: 15 × 0.60 = 9.0 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 446: Secondary Processes (hard)
+### 446: Secondary Processes (medium)
 
-An activated sludge system has 1.10 million gal under aeration at 3,000 mg/L MLSS. It wastes 0.065 MGD at 8,500 mg/L suspended solids and discharges 2.60 MGD of effluent at 15 mg/L TSS. Using aeration basin solids as the inventory, what is the MCRT?
+A membrane bioreactor treats 2.4 MGD through 160,000 sq ft of membrane. What is the average flux?
 
-- **A.** 84.62 days
-- **B.** 5.58 days
-- **C.** 5.23 days
-- **D.** 5.97 days
+- **A.** 10 gal/sq ft/day
+- **B.** 15 gal/sq ft/day
+- **C.** 30 gal/sq ft/day
+- **D.** 7 gal/sq ft/day
 
-**Answer: B. 5.58 days**
+**Answer: B. 15 gal/sq ft/day**
 
-Divide the aeration basin solids inventory by the combined daily solids losses in waste sludge and final effluent.. Substitute the stated values: (1.10 × 3000 × 8.34) ÷ (0.065 × 8500 × 8.34+2.60 × 15 × 8.34) = 5.58 days. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Flux = gal/day ÷ membrane area. Substitute the stated values: 2400000 ÷ 160000 = 15 gal/sq ft/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 447: Secondary Processes (hard)
+### 447: Secondary Processes (medium)
 
-At steady state, 3.00 MGD of primary effluent mixes with return activated sludge before aeration. Mixed liquor entering the secondary clarifier contains 3,200 mg/L MLSS, and the return sludge contains 9,600 mg/L suspended solids. With no separate wasting stream and negligible effluent solids, what RAS flow balances the clarifier solids?
+A plant removes 5,200 lb/day of BOD and makes 0.65 lb of solids for each pound removed. How many pounds of solids must leave the system each day at steady state?
 
-- **A.** 1.00 MGD
-- **B.** 4.50 MGD
-- **C.** 1.50 MGD
-- **D.** 0.50 MGD
+- **A.** 8,000 lb/day
+- **B.** 1,820 lb/day
+- **C.** 3,380 lb/day
+- **D.** 2,197 lb/day
 
-**Answer: C. 1.50 MGD**
+**Answer: C. 3,380 lb/day**
 
-Multiply the primary effluent flow by MLSS and divide by the difference between the return sludge concentration and MLSS.. Substitute the stated values: 3.00 × 3200 ÷ (9600-3200) = 1.50 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Solids = BOD removed × yield. Substitute the stated values: 5200 × 0.65 = 3,380 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 448: Activated Sludge calculations (hard)
+### 448: Secondary Processes (medium)
 
-Plant flow upstream of the return sludge junction is 10 MGD, mixed liquor to the clarifier is 3,000 mg/L MLSS, and return sludge is 9,500 mg/L. For a steady clarifier balance with negligible wasting and effluent solids, what return sludge flow balances the solids?
+A plant has two sequencing batch reactors. Each decants 0.25 MG per cycle and runs 4 cycles a day. What flow can the plant treat?
 
-- **A.** 4.62 MGD
-- **B.** 6.50 MGD
-- **C.** 3.16 MGD
-- **D.** 9.50 MGD
+- **A.** 2.0 MGD
+- **B.** 4.0 MGD
+- **C.** 1.0 MGD
+- **D.** 0.5 MGD
 
-**Answer: A. 4.62 MGD**
+**Answer: A. 2.0 MGD**
 
-Return = plant flow times MLSS divided by return minus MLSS. Substitute the stated values: 10 × 3000 ÷ (9500-3000) = 4.62 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Flow = tanks × cycles × volume decanted. Substitute the stated values: 2 × 4 × 0.25 = 2.0 MGD. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 449: Activated Sludge calculations (medium)
+### 449: Secondary Processes (medium)
 
-To check settleability, an operator mixes equal volumes of mixed liquor and clear effluent, and the diluted sample settles to 200 mL/L. The original mixed liquor holds 3,000 mg/L MLSS. What is the dilution-corrected SVI?
+A rotating biological contactor receives 1,200 lb/day of soluble BOD on 600,000 sq ft of media. What is its loading per 1,000 sq ft?
 
-- **A.** 66.7 mL/g
-- **B.** 133.3 mL/g
-- **C.** 266.7 mL/g
-- **D.** 62.5 mL/g
+- **A.** 0.5 lb/day/1000 sq ft
+- **B.** 2.0 lb/day/1000 sq ft
+- **C.** 0.2 lb/day/1000 sq ft
+- **D.** 7.2 lb/day/1000 sq ft
 
-**Answer: B. 133.3 mL/g**
+**Answer: B. 2.0 lb/day/1000 sq ft**
 
-SVI = settled volume times 1,000 divided by the diluted MLSS. Substitute the stated values: 200 × 1000 ÷ (3000 ÷ 2) = 133.3 mL/g. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Loading = lb/day ÷ thousands of sq ft. Substitute the stated values: 1200 ÷ 600 = 2.0 lb/day/1000 sq ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 450: Activated Sludge calculations (medium)
 
-An aeration basin of 2.8 MG at 2,400 mg/L MLVSS receives 7.0 MGD at 170 mg/L BOD5. Using 8.34, what is the F/M ratio?
+An aeration basin holds 1.5 MG, and the flow through it is 5.0 MGD. What is the hydraulic detention time?
 
-- **A.** 0.177 lb BOD5/lb MLVSS/day
-- **B.** 0.125 lb BOD5/lb MLVSS/day
-- **C.** 0.071 lb BOD5/lb MLVSS/day
-- **D.** 0.354 lb BOD5/lb MLVSS/day
+- **A.** 7.2 hours
+- **B.** 0.3 hours
+- **C.** 14.4 hours
+- **D.** 3.6 hours
 
-**Answer: A. 0.177 lb BOD5/lb MLVSS/day**
+**Answer: A. 7.2 hours**
 
-F/M = daily BOD load divided by the MLVSS inventory. Substitute the stated values: (7 × 170 × 8.34) ÷ (2.8 × 2400 × 8.34) = 0.177 lb BOD5/lb MLVSS/day. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+Detention = volume divided by flow, times 24. Substitute the stated values: 1.5 ÷ 5.0 × 24 = 7.2 hours. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 451: Activated Sludge calculations (medium)
 
-An aeration system holds 3.0 MG at 3,000 mg/L MLSS. The plant wastes 0.12 MGD at 7,500 mg/L and discharges 6.0 MGD at 18 mg/L TSS. Using the aeration inventory and 8.34, what is the MCRT?
+Two secondary clarifiers each have 6,500 sq ft of surface area and share 7.0 MGD of effluent equally. What is the surface overflow rate on a clarifier?
 
-- **A.** 7.14 days
-- **B.** 10.00 days
-- **C.** 80.00 days
-- **D.** 8.93 days
+- **A.** 1,000 gpd/sq ft
+- **B.** 1,077 gpd/sq ft
+- **C.** 269 gpd/sq ft
+- **D.** 538 gpd/sq ft
 
-**Answer: D. 8.93 days**
+**Answer: D. 538 gpd/sq ft**
 
-MCRT = aeration solids divided by daily wasted plus effluent solids. Substitute the stated values: (3.0 × 3000 × 8.34) ÷ ((0.12 × 7500+6 × 18) × 8.34) = 8.93 days. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Overflow = total flow divided by the combined surface area. Substitute the stated values: 7 × 1000000 ÷ (2 × 6500) = 538 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 452: Activated Sludge calculations (medium)
 
@@ -5880,12 +5880,64 @@ The aeration system receives 6.0 MGD of plant flow plus 3.0 MGD of return sludge
 
 Loading = combined flow times MLSS times 8.34 divided by area. Substitute the stated values: (6+3) × 3200 × 8.34 ÷ (2 × 7000) = 17.2 lb/sq ft/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 453: Activated Sludge calculations (hard)
+### 453: Activated Sludge calculations (medium)
+
+At 4.0 MGD, ammonia nitrogen drops from 24 to 3 mg/L through nitrification. Using 8.34 and 4.57 lb of oxygen per lb of ammonia nitrogen oxidized, what is the daily nitrification oxygen demand?
+
+- **A.** 14,632 lb oxygen/day
+- **B.** 3,659 lb oxygen/day
+- **C.** 701 lb oxygen/day
+- **D.** 3,202 lb oxygen/day
+
+**Answer: D. 3,202 lb oxygen/day**
+
+Demand = flow times the drop times 8.34 times 4.57. Substitute the stated values: 4 × (24-3) × 8.34 × 4.57 = 3,202 lb oxygen/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 454: Activated Sludge calculations (hard)
+
+Plant flow upstream of the return sludge junction is 10 MGD, mixed liquor to the clarifier is 3,000 mg/L MLSS, and return sludge is 9,500 mg/L. For a steady clarifier balance with negligible wasting and effluent solids, what return sludge flow balances the solids?
+
+- **A.** 4.62 MGD
+- **B.** 6.50 MGD
+- **C.** 3.16 MGD
+- **D.** 9.50 MGD
+
+**Answer: A. 4.62 MGD**
+
+Return = plant flow times MLSS divided by return minus MLSS. Substitute the stated values: 10 × 3000 ÷ (9500-3000) = 4.62 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 455: Activated Sludge calculations (medium)
+
+A system receives 5.0 MGD at 190 mg/L BOD5 and 2.0 MGD at 260 mg/L, with a combined effluent of 7.0 MGD at 20 mg/L. What percent of the incoming BOD5 load is removed?
+
+- **A.** 85.00 percent
+- **B.** 9.52 percent
+- **C.** 90.48 percent
+- **D.** 92.00 percent
+
+**Answer: C. 90.48 percent**
+
+Removal = influent load minus effluent load, over influent, times 100. Substitute the stated values: ((5 × 190+2 × 260)-(7 × 20)) ÷ (5 × 190+2 × 260) × 100 = 90.48 percent. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 456: Activated Sludge calculations (medium)
+
+To check settleability, an operator mixes equal volumes of mixed liquor and clear effluent, and the diluted sample settles to 200 mL/L. The original mixed liquor holds 3,000 mg/L MLSS. What is the dilution-corrected SVI?
+
+- **A.** 66.7 mL/g
+- **B.** 133.3 mL/g
+- **C.** 266.7 mL/g
+- **D.** 62.5 mL/g
+
+**Answer: B. 133.3 mL/g**
+
+SVI = settled volume times 1,000 divided by the diluted MLSS. Substitute the stated values: 200 × 1000 ÷ (3000 ÷ 2) = 133.3 mL/g. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 457: Activated Sludge calculations (hard)
 
 A superintendent targets a 12-day MCRT using aeration solids. The basin is 3.0 MG at 3,500 mg/L MLSS, effluent is 7.0 MGD at 16 mg/L TSS, and waste sludge is 8,500 mg/L. Using 8.34 and no other losses, what waste sludge flow meets the target?
 
-- **A.** 150,000 gpd
-- **B.** 102,000 gpd
+- **A.** 102,000 gpd
+- **B.** 150,000 gpd
 - **C.** 72,000 gpd
 - **D.** 89,765 gpd
 
@@ -5893,371 +5945,59 @@ A superintendent targets a 12-day MCRT using aeration solids. The basin is 3.0 M
 
 Waste flow = inventory over MCRT, minus effluent solids, converted. Substitute the stated values: ((3.0 × 3500 × 8.34) ÷ 12-7 × 16 × 8.34) ÷ (8500 × 8.34) × 1000000 = 89,765 gpd. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 454: Activated Sludge calculations (medium)
-
-An aeration basin holds 1.5 MG, and the flow through it is 5.0 MGD. What is the hydraulic detention time?
-
-- **A.** 7.2 hours
-- **B.** 0.3 hours
-- **C.** 3.6 hours
-- **D.** 14.4 hours
-
-**Answer: A. 7.2 hours**
-
-Detention = volume divided by flow, times 24. Substitute the stated values: 1.5 ÷ 5.0 × 24 = 7.2 hours. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 455: Activated Sludge calculations (medium)
-
-Two secondary clarifiers each have 6,500 sq ft of surface area and share 7.0 MGD of effluent equally. What is the surface overflow rate on a clarifier?
-
-- **A.** 1,077 gpd/sq ft
-- **B.** 1,000 gpd/sq ft
-- **C.** 538 gpd/sq ft
-- **D.** 269 gpd/sq ft
-
-**Answer: C. 538 gpd/sq ft**
-
-Overflow = total flow divided by the combined surface area. Substitute the stated values: 7 × 1000000 ÷ (2 × 6500) = 538 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 456: Activated Sludge calculations (medium)
+### 458: Activated Sludge calculations (medium)
 
 A 0.80-MG anoxic zone receives 5.0 MGD of forward flow, 10 MGD of internal recycle, and 2.5 MGD of return sludge at the head of the zone. What is the nominal single-pass detention time?
 
-- **A.** 3.84 hours
-- **B.** 1.10 hours
-- **C.** 2.29 hours
-- **D.** 0.05 hours
+- **A.** 1.10 hours
+- **B.** 2.29 hours
+- **C.** 0.05 hours
+- **D.** 3.84 hours
 
-**Answer: B. 1.10 hours**
+**Answer: A. 1.10 hours**
 
 Detention = zone volume divided by the sum of the three flows, times 24. Substitute the stated values: 0.80 ÷ (5.0+10+2.5) × 24 = 1.10 hours. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 457: Activated Sludge calculations (medium)
+### 459: Activated Sludge calculations (medium)
 
 Two secondary clarifiers each have 7,200 sq ft of surface area and share 9.0 MGD of effluent, with the east clarifier carrying 60 percent. What is the east clarifier's surface overflow rate?
 
-- **A.** 1,250 gpd/sq ft
-- **B.** 625 gpd/sq ft
-- **C.** 500 gpd/sq ft
-- **D.** 750 gpd/sq ft
+- **A.** 500 gpd/sq ft
+- **B.** 750 gpd/sq ft
+- **C.** 1,250 gpd/sq ft
+- **D.** 625 gpd/sq ft
 
-**Answer: D. 750 gpd/sq ft**
+**Answer: B. 750 gpd/sq ft**
 
 Overflow = combined flow times share divided by its surface area. Substitute the stated values: 9 × 1000000 × 0.60 ÷ 7200 = 750 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 458: Activated Sludge calculations (medium)
+### 460: Pond loading and performance (medium)
 
-At 4.0 MGD, ammonia nitrogen drops from 24 to 3 mg/L through nitrification. Using 8.34 and 4.57 lb of oxygen per lb of ammonia nitrogen oxidized, what is the daily nitrification oxygen demand?
+A pond of 12 acres receives 0.45 MGD of influent at 180 mg/L BOD. Use 8.34 lb per gallon. What is the BOD loading per acre in pounds per day? Round to one decimal place.
 
-- **A.** 3,202 lb oxygen/day
-- **B.** 701 lb oxygen/day
-- **C.** 14,632 lb oxygen/day
-- **D.** 3,659 lb oxygen/day
+- **A.** 675.5 lb/day/acre
+- **B.** 112.6 lb/day/acre
+- **C.** 56.3 lb/day/acre
+- **D.** 0.6 lb/day/acre
 
-**Answer: A. 3,202 lb oxygen/day**
+**Answer: C. 56.3 lb/day/acre**
 
-Demand = flow times the drop times 8.34 times 4.57. Substitute the stated values: 4 × (24-3) × 8.34 × 4.57 = 3,202 lb oxygen/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+BOD load in lb/day divided by pond area in acres. Substitute the stated values: 0.45 × 180 × 8.34 ÷ 12 = 56.3 lb/day/acre. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 459: Activated Sludge calculations (medium)
+### 461: Process Control (hard)
 
-A system receives 5.0 MGD at 190 mg/L BOD5 and 2.0 MGD at 260 mg/L, with a combined effluent of 7.0 MGD at 20 mg/L. What percent of the incoming BOD5 load is removed?
+Two 60-ft-diameter secondary clarifiers share the flow and solids equally. Forward flow is 3.2 MGD, total RAS flow is 1.1 MGD, and clarifier feed MLSS is 3,100 mg/L. What is the solids loading rate on each clarifier?
 
-- **A.** 92.00 percent
-- **B.** 90.48 percent
-- **C.** 85.00 percent
-- **D.** 9.52 percent
+- **A.** 39.3 lb/(sq ft-day)
+- **B.** 14.6 lb/(sq ft-day)
+- **C.** 4.9 lb/(sq ft-day)
+- **D.** 19.7 lb/(sq ft-day)
 
-**Answer: B. 90.48 percent**
+**Answer: D. 19.7 lb/(sq ft-day)**
 
-Removal = influent load minus effluent load, over influent, times 100. Substitute the stated values: ((5 × 190+2 × 260)-(7 × 20)) ÷ (5 × 190+2 × 260) × 100 = 90.48 percent. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Convert the combined forward and return flows to a daily solids load using feed MLSS, then divide by the combined clarifier surface area.. Substitute the stated values: (3.2+1.1) × 3100 × 8.34 ÷ (2 × 0.785 × 60 × 60) = 19.7 lb/(sq ft-day). Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 460: Gould sludge age (hard)
-
-An aeration basin holds 2,500 mg/L MLSS in 1.0 MG. Influent is 1.4 MGD at 220 mg/L TSS. What is the Gould sludge age, in days?
-
-- **A.** 12.5 days
-- **B.** 6.5 days
-- **C.** 8.1 days
-- **D.** 2.5 days
-
-**Answer: C. 8.1 days**
-
-Sludge age = solids under aeration / influent solids per day. Substitute the stated values: (2500 × 1.0) ÷ (220 × 1.4) = 8.1 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 461: Process Control (medium)
-
-Nitrification uses 4.57 lb oxygen per lb ammonia nitrogen. A plant oxidizes 400 lb/day of ammonia N. How much oxygen does nitrification demand per day?
-
-- **A.** 457 lb/day
-- **B.** 88 lb/day
-- **C.** 3,656 lb/day
-- **D.** 1,828 lb/day
-
-**Answer: D. 1,828 lb/day**
-
-Multiply the ammonia nitrogen oxidized by 4.57.. Substitute the stated values: 400 × 4.57 = 1,828 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 462: Process Control (hard)
-
-Three secondary clarifiers each 65 ft in diameter handle 6.0 MGD of effluent flow. Using 0.785, what is the surface overflow rate?
-
-- **A.** 603 gpd/sq ft
-- **B.** 905 gpd/sq ft
-- **C.** 402 gpd/sq ft
-- **D.** 1,206 gpd/sq ft
-
-**Answer: A. 603 gpd/sq ft**
-
-Divide the effluent flow in gpd by the combined surface area.. Substitute the stated values: 6000000 ÷ (3 × 0.785 × 65 × 65) = 603 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 463: Process Control (hard)
-
-A plant wastes 0.08 MGD at 8,000 mg/L and the effluent is 4.0 MGD at 12 mg/L. Using 8.34, how many pounds of solids leave per day?
-
-- **A.** 5,338 lb/day
-- **B.** 6,672 lb/day
-- **C.** 5,738 lb/day
-- **D.** 400 lb/day
-
-**Answer: C. 5,738 lb/day**
-
-Add the waste and effluent solids loads, each flow times concentration times 8.34.. Substitute the stated values: (0.08 × 8000+4.0 × 12) × 8.34 = 5,738 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 464: Process Control (medium)
-
-Primary effluent BOD5 is 215 mg/L and secondary effluent is 10 mg/L. What is the concentration-based removal?
-
-- **A.** 80.0 %
-- **B.** 95.3 %
-- **C.** 88.0 %
-- **D.** 4.7 %
-
-**Answer: B. 95.3 %**
-
-Subtract effluent from influent, divide by influent, and multiply by 100.. Substitute the stated values: (215-10) ÷ 215 × 100 = 95.3 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 465: Process Control (hard)
-
-A nitrifying stage treats 3.0 MGD and ammonia drops from 30 to 2 mg/L as N. Nitrification uses 7.14 lb alkalinity per lb N. Using 8.34, how much alkalinity is consumed per day?
-
-- **A.** 5,002 lb/day as CaCO3
-- **B.** 700 lb/day as CaCO3
-- **C.** 980 lb/day as CaCO3
-- **D.** 2,501 lb/day as CaCO3
-
-**Answer: A. 5,002 lb/day as CaCO3**
-
-Convert the ammonia removed to pounds per day and multiply by 7.14.. Substitute the stated values: 3.0 × (30-2) × 8.34 × 7.14 = 5,002 lb/day as CaCO3. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 466: Process Control (medium)
-
-An anoxic zone denitrifies 300 lb/day of nitrate N, recovering 2.86 lb oxygen equivalent per lb N. How much oxygen equivalent is recovered per day?
-
-- **A.** 105 lb/day
-- **B.** 858 lb/day
-- **C.** 1,716 lb/day
-- **D.** 286 lb/day
-
-**Answer: B. 858 lb/day**
-
-Multiply the nitrate nitrogen denitrified by 2.86.. Substitute the stated values: 300 × 2.86 = 858 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 467: Process Control (hard)
-
-Secondary BOD removal runs from 205 mg/L to 12 mg/L. What is the concentration-based removal?
-
-- **A.** 6.2 %
-- **B.** 88.0 %
-- **C.** 80.5 %
-- **D.** 94.1 %
-
-**Answer: D. 94.1 %**
-
-Subtract effluent from influent, divide by influent, and multiply by 100.. Substitute the stated values: (205-12) ÷ 205 × 100 = 94.1 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 468: Process Control (medium)
-
-A denitrification zone removes 250 lb/day of nitrate N, recovering 2.86 lb oxygen equivalent per lb N. How much oxygen equivalent is recovered per day?
-
-- **A.** 1,430 lb/day
-- **B.** 87 lb/day
-- **C.** 715 lb/day
-- **D.** 286 lb/day
-
-**Answer: C. 715 lb/day**
-
-Multiply the nitrate nitrogen denitrified by 2.86.. Substitute the stated values: 250 × 2.86 = 715 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 469: Process Control (medium)
-
-Carbonaceous BOD is 160 mg/L and nitrogenous oxygen demand adds 90 mg/L. What is the total oxygen demand?
-
-- **A.** 130 mg/L
-- **B.** 320 mg/L
-- **C.** 250 mg/L
-- **D.** 70 mg/L
-
-**Answer: C. 250 mg/L**
-
-Add the carbonaceous and nitrogenous oxygen demands.. Substitute the stated values: 160+90 = 250 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 470: Process Control (hard)
-
-A plant oxidizes 300 lb/day of ammonia N needing 4.57 lb oxygen per lb, and blowers deliver 2.2 lb oxygen per kWh. How many kWh per day are needed for that oxygen?
-
-- **A.** 1,371 kWh/day
-- **B.** 312 kWh/day
-- **C.** 3,017 kWh/day
-- **D.** 623 kWh/day
-
-**Answer: D. 623 kWh/day**
-
-Multiply the ammonia oxidized by 4.57, then divide by the oxygen delivered per kWh.. Substitute the stated values: 300 × 4.57 ÷ 2.2 = 623 kWh/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 471: Process Control (medium)
-
-A sample's total Kjeldahl nitrogen is 45 mg/L. Using 4.57 lb oxygen per lb N, what nitrogenous oxygen demand does this represent?
-
-- **A.** 206 mg/L
-- **B.** 45 mg/L
-- **C.** 103 mg/L
-- **D.** 457 mg/L
-
-**Answer: A. 206 mg/L**
-
-Multiply the nitrogen concentration by 4.57.. Substitute the stated values: 45 × 4.57 = 206 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 472: Process Control (medium)
-
-Mixed liquor BOD removal runs from 210 mg/L primary effluent to 15 mg/L secondary effluent. What is the concentration-based removal?
-
-- **A.** 85.0 %
-- **B.** 92.9 %
-- **C.** 7.1 %
-- **D.** 78.0 %
-
-**Answer: B. 92.9 %**
-
-Subtract effluent from influent, divide by influent, and multiply by 100.. Substitute the stated values: (210-15) ÷ 210 × 100 = 92.9 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 473: Process Control (medium)
-
-A plant's influent ammonia is 35 mg/L at 4.0 MGD. Using 8.34, what is the ammonia load?
-
-- **A.** 140 lb/day
-- **B.** 350 lb/day
-- **C.** 1,168 lb/day
-- **D.** 2,335 lb/day
-
-**Answer: C. 1,168 lb/day**
-
-Multiply flow by concentration and 8.34.. Substitute the stated values: 4.0 × 35 × 8.34 = 1,168 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 474: Process Control (medium)
-
-A BOD5 is 220 mg/L and the ultimate BOD is estimated at BOD5 times 1.6. What is the ultimate BOD?
-
-- **A.** 110 mg/L
-- **B.** 352 mg/L
-- **C.** 440 mg/L
-- **D.** 138 mg/L
-
-**Answer: B. 352 mg/L**
-
-Multiply the BOD5 by the given factor.. Substitute the stated values: 220 × 1.6 = 352 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 475: Process Control (medium)
-
-A plant receives 2.8 MGD at 170 mg/L BOD5. Using 8.34, what is the BOD5 load?
-
-- **A.** 476 lb/day
-- **B.** 1,700 lb/day
-- **C.** 4,760 lb/day
-- **D.** 3,970 lb/day
-
-**Answer: D. 3,970 lb/day**
-
-Multiply flow by concentration and 8.34.. Substitute the stated values: 2.8 × 170 × 8.34 = 3,970 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 476: Process Control (hard)
-
-A plant receives two influent streams: 1.8 MGD at 250 mg/L BOD5 and 0.7 MGD at 150 mg/L BOD5. The combined effluent is 2.5 MGD at 24 mg/L BOD5. What is the plant's BOD5 removal based on mass loading?
-
-- **A.** 89.2 percent
-- **B.** 88.0 percent
-- **C.** 10.8 percent
-- **D.** 90.4 percent
-
-**Answer: A. 89.2 percent**
-
-Add the two influent BOD5 loads, subtract the effluent load, divide by the total influent load, and multiply by one hundred; the common pounds conversion factor cancels.. Substitute the stated values: (1.8 × 250+0.7 × 150-2.5 × 24) ÷ (1.8 × 250+0.7 × 150) × 100 = 89.2 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 477: Process Control (hard)
-
-A system holds 24,000 lb of solids, loses 250 lb/day in the effluent, and the operator targets a 10-day MCRT. About how much should be wasted per day?
-
-- **A.** 2,600 pounds per day
-- **B.** 1,800 pounds per day
-- **C.** 2,150 pounds per day
-- **D.** 2,400 pounds per day
-
-**Answer: C. 2,150 pounds per day**
-
-Waste solids (lb/day) = inventory ÷ target MCRT − effluent solids (lb/day). Substitute the stated values: 24000  ÷  10 - 250 = 2,150 pounds per day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 478: Process Control (medium)
-
-An aeration basin treats 2.4 MGD of primary effluent containing 190 mg/L BOD5. The basin holds 1.6 million gal at an MLVSS concentration of 2,400 mg/L. What is the F/M ratio?
-
-- **A.** 0.119 lb BOD5/(lb MLVSS-day)
-- **B.** 0.304 lb BOD5/(lb MLVSS-day)
-- **C.** 0.190 lb BOD5/(lb MLVSS-day)
-- **D.** 0.079 lb BOD5/(lb MLVSS-day)
-
-**Answer: A. 0.119 lb BOD5/(lb MLVSS-day)**
-
-Divide the daily BOD5 load by the MLVSS mass in the aeration basin; the common pounds conversion factor cancels.. Substitute the stated values: (2.4 × 190) ÷ (1.6 × 2400) = 0.119 lb BOD5/(lb MLVSS-day). Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
-
-### 479: Process Control (medium)
-
-Water enters an aeration basin with 215 mg/L alkalinity as CaCO3. Ammonia nitrogen drops from 28 to 3 mg/L due to nitrification. If nitrification consumes 7.14 mg/L alkalinity as CaCO3 per mg/L ammonia nitrogen oxidized and no other process changes alkalinity, what residual alkalinity is expected?
-
-- **A.** 15.1 mg/L as CaCO3
-- **B.** 190.0 mg/L as CaCO3
-- **C.** 178.5 mg/L as CaCO3
-- **D.** 36.5 mg/L as CaCO3
-
-**Answer: D. 36.5 mg/L as CaCO3**
-
-Multiply the ammonia nitrogen oxidized by the alkalinity consumption factor and subtract the amount consumed from the starting alkalinity.. Substitute the stated values: 215-(28-3) × 7.14 = 36.5 mg/L as CaCO3. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 480: Process Control (hard)
-
-Aeration basins hold 1.8 million gal at 3,200 mg/L MLSS. The plant wastes 0.065 MGD at 8,600 mg/L suspended solids and discharges 2.7 MGD at 14 mg/L TSS. Using the solids inventory under aeration, what is the MCRT?
-
-- **A.** 10.3 days
-- **B.** 9.7 days
-- **C.** 23.4 days
-- **D.** 152.4 days
-
-**Answer: B. 9.7 days**
-
-Divide the aeration solids inventory by the sum of the daily waste and effluent solids loads; the common pounds conversion factor cancels.. Substitute the stated values: (1.8 × 3200) ÷ (0.065 × 8600+2.7 × 14) = 9.7 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 481: Process Control (medium)
-
-A mixed liquor sample settles to 360 mL/L after 30 minutes. The MLSS concentration of the sample is 3,000 mg/L. What is the sludge volume index?
-
-- **A.** 360 mL/g
-- **B.** 120 mL/g
-- **C.** 12 mL/g
-- **D.** 1,200 mL/g
-
-**Answer: B. 120 mL/g**
-
-Multiply the 30-minute settled volume by one thousand and divide by the MLSS concentration.. Substitute the stated values: 360 × 1000 ÷ 3000 = 120 mL/g. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 482: Process Control (medium)
+### 462: Process Control (medium)
 
 A rectangular aeration basin is 120 ft long and 32 ft wide, with a water depth of 15 ft. Forward flow is 2.16 MGD. What is the hydraulic detention time based on forward flow, excluding return flow?
 
@@ -6270,236 +6010,496 @@ A rectangular aeration basin is 120 ft long and 32 ft wide, with a water depth o
 
 Multiply length, width, and water depth, convert the volume to gallons, divide by daily forward flow, and convert days to hours.. Substitute the stated values: 120 × 32 × 15 × 7.48 × 24 ÷ (2.16 × 1000000) = 4.8 hours. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 483: Process Control (medium)
+### 463: Process Control (medium)
 
 An operator needs to waste 2,700 lb of dry solids. The waste activated sludge pump delivers 180 gpm, and the sludge contains 9,500 mg/L suspended solids. How many hours should the pump run at this rate?
 
-- **A.** 0.4 hours
-- **B.** 189.3 hours
-- **C.** 26.3 hours
-- **D.** 3.2 hours
+- **A.** 189.3 hours
+- **B.** 26.3 hours
+- **C.** 3.2 hours
+- **D.** 0.4 hours
 
-**Answer: D. 3.2 hours**
+**Answer: C. 3.2 hours**
 
 Convert the pump flow and sludge concentration to pounds of dry solids per hour, then divide the target solids mass by that rate.. Substitute the stated values: 2700 ÷ (180 × 60 × 9500 × 8.34 ÷ 1000000) = 3.2 hours. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 484: Process Control (medium)
+### 464: Process Control (hard)
 
-An aeration basin holds 1.2 million gal. Over a shift, MLSS increases from 2,900 to 3,400 mg/L while the basin volume stays constant. How many pounds did the MLSS inventory increase?
+A plant receives two influent streams: 1.8 MGD at 250 mg/L BOD5 and 0.7 MGD at 150 mg/L BOD5. The combined effluent is 2.5 MGD at 24 mg/L BOD5. What is the plant's BOD5 removal based on mass loading?
 
-- **A.** 34,027 lb
-- **B.** 29,023 lb
-- **C.** 5,004 lb
-- **D.** 4,170 lb
+- **A.** 90.4 percent
+- **B.** 89.2 percent
+- **C.** 10.8 percent
+- **D.** 88.0 percent
 
-**Answer: C. 5,004 lb**
+**Answer: B. 89.2 percent**
 
-Multiply the increase in MLSS concentration by the basin volume in million gallons and the pounds conversion factor.. Substitute the stated values: (3400-2900) × 1.2 × 8.34 = 5,004 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Add the two influent BOD5 loads, subtract the effluent load, divide by the total influent load, and multiply by one hundred; the common pounds conversion factor cancels.. Substitute the stated values: (1.8 × 250+0.7 × 150-2.5 × 24) ÷ (1.8 × 250+0.7 × 150) × 100 = 89.2 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 485: Process Control (medium)
+### 465: Process Control (medium)
 
-A return sludge pump delivers 750 gpm against 48 ft of total dynamic head. Pump efficiency is 72 percent at this operating point. What brake horsepower is required at the pump shaft?
+On a day with equal influent and final effluent flows, a plant measures BOD5 concentrations of 216 mg/L in the raw influent, 135 mg/L after primary clarification, and 27 mg/L in the final effluent. What is the overall plant BOD5 removal efficiency?
 
-- **A.** 12.6 hp
-- **B.** 9.1 hp
-- **C.** 29.2 hp
-- **D.** 6.5 hp
+- **A.** 87.5 percent
+- **B.** 12.5 percent
+- **C.** 37.5 percent
+- **D.** 80.0 percent
 
-**Answer: A. 12.6 hp**
+**Answer: A. 87.5 percent**
 
-Multiply flow in gpm by head in feet, divide by the water horsepower constant, and divide by pump efficiency as a decimal.. Substitute the stated values: 750 × 48 ÷ (3960 × 0.72) = 12.6 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Subtract final effluent BOD5 from raw influent BOD5, divide by raw influent BOD5, and multiply by 100. Substitute the stated values: (216-27) ÷ 216 × 100 = 87.5 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 486: Process Control (medium)
-
-An operator keeps the return sludge flow at 0.6 times the plant flow of 2.4 MGD. What return flow does that require?
-
-- **A.** 1.80 MGD
-- **B.** 1.00 MGD
-- **C.** 1.44 MGD
-- **D.** 2.00 MGD
-
-**Answer: C. 1.44 MGD**
-
-Return flow (MGD) = plant flow (MGD) × return ratio. Substitute the stated values: 2.4  ×  0.6 = 1.44 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 487: Process Control (medium)
-
-An operator increases the wasting rate from 2,000 lb/day to 2,400 lb/day. What is the percent increase?
-
-- **A.** 15.0 percent
-- **B.** 20.0 percent
-- **C.** 25.0 percent
-- **D.** 10.0 percent
-
-**Answer: B. 20.0 percent**
-
-Percent increase (%) = (new − old) ÷ old × 100. Substitute the stated values: (2400 - 2000)  ÷  2000  ×  100 = 20.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 488: Process Control (medium)
-
-An operator targets an 8-day MCRT while total solids leave at 2,800 lb/day. What solids inventory supports that target?
-
-- **A.** 25,000 pounds
-- **B.** 18,000 pounds
-- **C.** 30,000 pounds
-- **D.** 22,400 pounds
-
-**Answer: D. 22,400 pounds**
-
-Inventory (lb) = target MCRT (days) × total solids leaving (lb/day). Substitute the stated values: 8  ×  2800 = 22,400 pounds. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 489: Process Control (hard)
+### 466: Process Control (hard)
 
 An operator estimates return sludge concentration from a sludge volume index of 100. What concentration does that estimate give?
 
 - **A.** 8,000 mg/L
-- **B.** 15,000 mg/L
-- **C.** 12,000 mg/L
-- **D.** 10,000 mg/L
+- **B.** 10,000 mg/L
+- **C.** 15,000 mg/L
+- **D.** 12,000 mg/L
 
-**Answer: D. 10,000 mg/L**
+**Answer: B. 10,000 mg/L**
 
 Estimated RAS concentration (mg/L) = 1,000,000 ÷ SVI. Substitute the stated values: 1000000  ÷  100 = 10,000 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 490: Process Control (easy)
-
-A plant is running 2.4 MGD against a design flow of 3.2 MGD. What percent of design flow is in use?
-
-- **A.** 75.0 percent
-- **B.** 80.0 percent
-- **C.** 60.0 percent
-- **D.** 90.0 percent
-
-**Answer: A. 75.0 percent**
-
-Percent of design (%) = current flow ÷ design flow × 100. Substitute the stated values: 2.4  ÷  3.2  ×  100 = 75.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 491: Process Control (easy)
+### 467: Process Control (easy)
 
 A pond holds 4,000,000 gal and the flow is 200,000 gpd. What is the detention time? Round to one decimal place.
 
-- **A.** 24.0 days
-- **B.** 200.0 days
-- **C.** 20.0 days
-- **D.** 8.0 days
+- **A.** 8.0 days
+- **B.** 24.0 days
+- **C.** 200.0 days
+- **D.** 20.0 days
 
-**Answer: C. 20.0 days**
+**Answer: D. 20.0 days**
 
 Divide the pond volume by the daily flow.. Substitute the stated values: 4000000 ÷ 200000 = 20.0 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
+### 468: Process Control (hard)
+
+Three secondary clarifiers each 65 ft in diameter handle 6.0 MGD of effluent flow. Using 0.785, what is the surface overflow rate?
+
+- **A.** 905 gpd/sq ft
+- **B.** 402 gpd/sq ft
+- **C.** 603 gpd/sq ft
+- **D.** 1,206 gpd/sq ft
+
+**Answer: C. 603 gpd/sq ft**
+
+Divide the effluent flow in gpd by the combined surface area.. Substitute the stated values: 6000000 ÷ (3 × 0.785 × 65 × 65) = 603 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 469: Process Control (hard)
+
+A plant wastes 0.08 MGD at 8,000 mg/L and the effluent is 4.0 MGD at 12 mg/L. Using 8.34, how many pounds of solids leave per day?
+
+- **A.** 6,672 lb/day
+- **B.** 400 lb/day
+- **C.** 5,738 lb/day
+- **D.** 5,338 lb/day
+
+**Answer: C. 5,738 lb/day**
+
+Add the waste and effluent solids loads, each flow times concentration times 8.34.. Substitute the stated values: (0.08 × 8000+4.0 × 12) × 8.34 = 5,738 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 470: Process Control (hard)
+
+A nitrifying stage treats 3.0 MGD and ammonia drops from 30 to 2 mg/L as N. Nitrification uses 7.14 lb alkalinity per lb N. Using 8.34, how much alkalinity is consumed per day?
+
+- **A.** 700 lb/day as CaCO3
+- **B.** 2,501 lb/day as CaCO3
+- **C.** 980 lb/day as CaCO3
+- **D.** 5,002 lb/day as CaCO3
+
+**Answer: D. 5,002 lb/day as CaCO3**
+
+Convert the ammonia removed to pounds per day and multiply by 7.14.. Substitute the stated values: 3.0 × (30-2) × 8.34 × 7.14 = 5,002 lb/day as CaCO3. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 471: Process Control (medium)
+
+Nitrification uses 4.57 lb oxygen per lb ammonia nitrogen. A plant oxidizes 400 lb/day of ammonia N. How much oxygen does nitrification demand per day?
+
+- **A.** 1,828 lb/day
+- **B.** 88 lb/day
+- **C.** 3,656 lb/day
+- **D.** 457 lb/day
+
+**Answer: A. 1,828 lb/day**
+
+Multiply the ammonia nitrogen oxidized by 4.57.. Substitute the stated values: 400 × 4.57 = 1,828 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 472: Process Control (medium)
+
+A plant's influent ammonia is 35 mg/L at 4.0 MGD. Using 8.34, what is the ammonia load?
+
+- **A.** 350 lb/day
+- **B.** 1,168 lb/day
+- **C.** 140 lb/day
+- **D.** 2,335 lb/day
+
+**Answer: B. 1,168 lb/day**
+
+Multiply flow by concentration and 8.34.. Substitute the stated values: 4.0 × 35 × 8.34 = 1,168 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 473: Process Control (medium)
+
+A BOD5 is 220 mg/L and the ultimate BOD is estimated at BOD5 times 1.6. What is the ultimate BOD?
+
+- **A.** 138 mg/L
+- **B.** 110 mg/L
+- **C.** 352 mg/L
+- **D.** 440 mg/L
+
+**Answer: C. 352 mg/L**
+
+Multiply the BOD5 by the given factor.. Substitute the stated values: 220 × 1.6 = 352 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 474: Process Control (medium)
+
+Carbonaceous BOD is 160 mg/L and nitrogenous oxygen demand adds 90 mg/L. What is the total oxygen demand?
+
+- **A.** 320 mg/L
+- **B.** 250 mg/L
+- **C.** 130 mg/L
+- **D.** 70 mg/L
+
+**Answer: B. 250 mg/L**
+
+Add the carbonaceous and nitrogenous oxygen demands.. Substitute the stated values: 160+90 = 250 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 475: Process Control (hard)
+
+A plant oxidizes 300 lb/day of ammonia N needing 4.57 lb oxygen per lb, and blowers deliver 2.2 lb oxygen per kWh. How many kWh per day are needed for that oxygen?
+
+- **A.** 1,371 kWh/day
+- **B.** 3,017 kWh/day
+- **C.** 312 kWh/day
+- **D.** 623 kWh/day
+
+**Answer: D. 623 kWh/day**
+
+Multiply the ammonia oxidized by 4.57, then divide by the oxygen delivered per kWh.. Substitute the stated values: 300 × 4.57 ÷ 2.2 = 623 kWh/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 476: Process Control (medium)
+
+An anoxic zone denitrifies 300 lb/day of nitrate N, recovering 2.86 lb oxygen equivalent per lb N. How much oxygen equivalent is recovered per day?
+
+- **A.** 858 lb/day
+- **B.** 105 lb/day
+- **C.** 286 lb/day
+- **D.** 1,716 lb/day
+
+**Answer: A. 858 lb/day**
+
+Multiply the nitrate nitrogen denitrified by 2.86.. Substitute the stated values: 300 × 2.86 = 858 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 477: Process Control (medium)
+
+A sample's total Kjeldahl nitrogen is 45 mg/L. Using 4.57 lb oxygen per lb N, what nitrogenous oxygen demand does this represent?
+
+- **A.** 103 mg/L
+- **B.** 45 mg/L
+- **C.** 206 mg/L
+- **D.** 457 mg/L
+
+**Answer: C. 206 mg/L**
+
+Multiply the nitrogen concentration by 4.57.. Substitute the stated values: 45 × 4.57 = 206 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 478: Process Control (hard)
+
+A nutrient train starts at 250 mg/L alkalinity as CaCO3, nitrifies 28 mg/L ammonia-N using 7.14 mg per mg N, and denitrifies 15 mg/L nitrate-N recovering 3.57 mg per mg N. What residual alkalinity is expected?
+
+- **A.** 103.6 mg/L as CaCO3
+- **B.** 196.5 mg/L as CaCO3
+- **C.** 149.9 mg/L as CaCO3
+- **D.** 50.1 mg/L as CaCO3
+
+**Answer: A. 103.6 mg/L as CaCO3**
+
+Residual = initial minus nitrification demand plus denitrification recovery. Substitute the stated values: 250-28 × 7.14+15 × 3.57 = 103.6 mg/L as CaCO3. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 479: Process Control (easy)
+
+A plant wastes 4,000 lb/day of solids, and its operator raises wasting by 12 percent. What is the new wasting rate?
+
+- **A.** 480 lb/day
+- **B.** 4,800 lb/day
+- **C.** 3,520 lb/day
+- **D.** 4,480 lb/day
+
+**Answer: D. 4,480 lb/day**
+
+New rate = old rate × 1.12. Substitute the stated values: 4000 × 1.12 = 4,480 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 480: Process Control (hard)
+
+Mixed liquor uses oxygen at 45 mg/L per hour and has 2,500 mg/L of MLVSS. What is the specific oxygen uptake rate?
+
+- **A.** 55.6 mg/g/hr
+- **B.** 18.0 mg/g/hr
+- **C.** 11.2 mg/g/hr
+- **D.** 1.8 mg/g/hr
+
+**Answer: B. 18.0 mg/g/hr**
+
+SOUR = OUR × 1,000 ÷ MLVSS. Substitute the stated values: 45 × 1000 ÷ 2500 = 18.0 mg/g/hr. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 481: Process Control (hard)
+
+A plant receives 6,000 lb/day of BOD and has a 1.5-MG aeration volume. What MLVSS gives a food-to-microorganism ratio of 0.20?
+
+- **A.** 2,000 mg/L
+- **B.** 2,398 mg/L
+- **C.** 959 mg/L
+- **D.** 480 mg/L
+
+**Answer: B. 2,398 mg/L**
+
+MLVSS = BOD ÷ F/M ÷ (MG × 8.34). Substitute the stated values: 6000 ÷ 0.20 ÷ (1.5 × 8.34) = 2,398 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 482: Process Control (hard)
+
+A plant must remove 3.0 mg/L of phosphorus from 5.0 MGD. It feeds 2.0 moles of aluminum per mole of phosphorus, and 1 mole ratio equals 0.87 lb of aluminum per lb of phosphorus. How much aluminum is fed?
+
+- **A.** 217.7 lb/day
+- **B.** 287.6 lb/day
+- **C.** 108.8 lb/day
+- **D.** 250.2 lb/day
+
+**Answer: A. 217.7 lb/day**
+
+lb/day = P removed × 2.0 × 0.87 × MGD × 8.34. Substitute the stated values: 3.0 × 2.0 × 0.87 × 5 × 8.34 = 217.7 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 483: Process Control (hard)
+
+Methanol is fed at 3.0 lb per lb of nitrate-nitrogen removed. The plant removes 8 mg/L of nitrate-nitrogen from 4.0 MGD. How much methanol is used?
+
+- **A.** 96 lb/day
+- **B.** 267 lb/day
+- **C.** 89 lb/day
+- **D.** 801 lb/day
+
+**Answer: D. 801 lb/day**
+
+lb/day = mg/L removed × MGD × 8.34 × 3.0. Substitute the stated values: 8 × 4 × 8.34 × 3 = 801 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 484: Process Control (hard)
+
+An industrial waste has 5,000 lb/day of BOD and 160 lb/day of nitrogen. Using a BOD to nitrogen need of 100 to 5, how much nitrogen must be added?
+
+- **A.** 250 lb/day
+- **B.** 110 lb/day
+- **C.** 90 lb/day
+- **D.** 410 lb/day
+
+**Answer: C. 90 lb/day**
+
+Added = BOD × 5 ÷ 100 − nitrogen present. Substitute the stated values: 5000 × 5 ÷ 100-160 = 90 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 485: Process Control (hard)
+
+In a settling test, 1 L of mixed liquor settles to 280 mL in 30 minutes. What return rate, as a percent of plant flow, matches this test?
+
+- **A.** 38.9 percent
+- **B.** 28.0 percent
+- **C.** 35.7 percent
+- **D.** 72.0 percent
+
+**Answer: A. 38.9 percent**
+
+Return percent = settled volume ÷ (1,000 − settled volume) × 100. Substitute the stated values: 280 ÷ (1000-280) × 100 = 38.9 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 486: Process Control (hard)
+
+A clarifier has 5,000 sq ft of area and a 2-ft blanket that averages 6,000 mg/L. Using 7.48 and 8.34, how many pounds of solids are in the blanket?
+
+- **A.** 1,871 lb
+- **B.** 500 lb
+- **C.** 3,743 lb
+- **D.** 449 lb
+
+**Answer: C. 3,743 lb**
+
+lb = area × depth × 7.48 ÷ 1,000,000 × mg/L × 8.34. Substitute the stated values: 5000 × 2 × 7.48 ÷ 1000000 × 6000 × 8.34 = 3,743 lb. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 487: Process Control (medium)
+
+Aeration holds 40,000 lb of solids, and the clarifiers hold 6,000 lb more. Solids leave at 4,600 lb/day. What is the sludge age counting all of the solids?
+
+- **A.** 8.7 days
+- **B.** 10.0 days
+- **C.** 1.3 days
+- **D.** 7.4 days
+
+**Answer: B. 10.0 days**
+
+SRT = total solids held ÷ solids leaving per day. Substitute the stated values: (40000+6000) ÷ 4600 = 10.0 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 488: Process Control (hard)
+
+A food processor sends 0.15 MGD at 1,800 mg/L BOD. The plant's total load is 11,000 lb/day. What percent of the load comes from the processor? Use 8.34.
+
+- **A.** 16.4 percent
+- **B.** 24.5 percent
+- **C.** 13.6 percent
+- **D.** 20.5 percent
+
+**Answer: D. 20.5 percent**
+
+Percent = industrial lb/day ÷ total lb/day × 100. Substitute the stated values: 0.15 × 1800 × 8.34 ÷ 11000 × 100 = 20.5 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 489: Process Control (hard)
+
+A plant can accept 2.0 lb/day of copper. Homes supply 0.8 lb/day, and permitted industries discharge 0.25 MGD. What uniform local limit do the industries get? Use 8.34.
+
+- **A.** 0.96 mg/L
+- **B.** 4.80 mg/L
+- **C.** 0.38 mg/L
+- **D.** 0.58 mg/L
+
+**Answer: D. 0.58 mg/L**
+
+Limit = (allowable − domestic) ÷ (industrial MGD × 8.34). Substitute the stated values: (2.0-0.8) ÷ (0.25 × 8.34) = 0.58 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 490: Process Control (medium)
+
+Effluent has 1.9 mg/L of total Kjeldahl nitrogen, 2.6 mg/L of nitrate-nitrogen and 0.1 mg/L of nitrite-nitrogen. What is its total nitrogen?
+
+- **A.** 4.6 mg/L
+- **B.** 4.0 mg/L
+- **C.** 2.7 mg/L
+- **D.** 2.0 mg/L
+
+**Answer: A. 4.6 mg/L**
+
+Total N = TKN + nitrate-N + nitrite-N. Substitute the stated values: 1.9+2.6+0.1 = 4.6 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 491: Process Control (medium)
+
+A plant discharges 4.0 MGD with 3.0 mg/L of total nitrogen. How many pounds does it release in a year?
+
+- **A.** 4,380 lb/yr
+- **B.** 3,002 lb/yr
+- **C.** 36,529 lb/yr
+- **D.** 100 lb/yr
+
+**Answer: C. 36,529 lb/yr**
+
+lb/yr = MGD × mg/L × 8.34 × 365. Substitute the stated values: 4 × 3 × 8.34 × 365 = 36,529 lb/yr. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
 ### 492: Process Control (hard)
 
-An aeration basin receives 1.80 MGD with a BOD5 concentration of 160 mg/L. The basin holds 0.72 million gal, its MLSS is 2,600 mg/L, and MLVSS is 75 percent of MLSS. Using 8.34 to convert the load and inventory to pounds, what is the basin's F/M ratio?
+Morning flow runs at 6.0 MGD for 4 hours, and the plant wants to treat a steady 4.0 MGD. What storage volume takes up the difference?
 
-- **A.** 0.154 lb BOD5/(lb MLVSS-day)
-- **B.** 0.205 lb BOD5/(lb MLVSS-day)
-- **C.** 0.615 lb BOD5/(lb MLVSS-day)
-- **D.** 0.082 lb BOD5/(lb MLVSS-day)
+- **A.** 1.00 MG
+- **B.** 0.33 MG
+- **C.** 0.67 MG
+- **D.** 0.50 MG
 
-**Answer: B. 0.205 lb BOD5/(lb MLVSS-day)**
+**Answer: B. 0.33 MG**
 
-Divide the incoming daily BOD5 load by the MLVSS inventory, using the volatile fraction to convert MLSS to MLVSS. Substitute the stated values: (1.80 × 160 × 8.34) ÷ (0.72 × 2600 × (75 ÷ 100) × 8.34) = 0.205 lb BOD5/(lb MLVSS-day). Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+Volume = (peak − steady flow) × hours ÷ 24. Substitute the stated values: (6.0-4.0) × 4 ÷ 24 = 0.33 MG. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 493: Process Control (medium)
+### 493: Process Control (easy)
 
-A pond surface measures 217,800 square feet. What is its area in acres?
+A plant's peak hour flow is 9.6 MGD, and its average flow is 4.0 MGD. What is the peaking factor?
 
-- **A.** 5.0 acres
-- **B.** 2.5 acres
-- **C.** 10.0 acres
-- **D.** 7.5 acres
+- **A.** 2.4 to 1
+- **B.** 0.4 to 1
+- **C.** 5.6 to 1
+- **D.** 1.4 to 1
 
-**Answer: A. 5.0 acres**
+**Answer: A. 2.4 to 1**
 
-Area (acres) = area (sq ft) ÷ 43,560. Substitute the stated values: 217800  ÷  43560 = 5.0 acres. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Factor = peak flow ÷ average flow. Substitute the stated values: 9.6 ÷ 4.0 = 2.4 to 1. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 494: Activated Sludge calculations (medium)
+### 494: Process Control (easy)
 
-A mixed liquor sample settles to 330 mL/L after 30 minutes with an MLSS of 2,750 mg/L. What SVI should the operator record? Use 1,000 mg per gram.
+Water at the basin's temperature can hold 8.0 mg/L of dissolved oxygen. The basin has 1.5 mg/L. What percent of saturation is this?
 
-- **A.** 110 mL/g
-- **B.** 132 mL/g
-- **C.** 120 mL/g
-- **D.** 240 mL/g
+- **A.** 81.2 percent
+- **B.** 53.3 percent
+- **C.** 18.8 percent
+- **D.** 12.0 percent
 
-**Answer: C. 120 mL/g**
+**Answer: C. 18.8 percent**
 
-SVI = settled mL/L × 1,000 ÷ MLSS. Substitute the stated values: 330 × 1000 ÷ 2750 = 120 mL/g. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Percent = measured ÷ saturation × 100. Substitute the stated values: 1.5 ÷ 8.0 × 100 = 18.8 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 495: Activated Sludge calculations (medium)
+### 495: Process Control (hard)
 
-A secondary clarifier receives mixed liquor at 3,000 mg/L MLSS with return sludge at 9,000 mg/L. Plant flow before return is 2.6 MGD. What return flow balances the solids if losses are negligible?
+A settling column shows that mixed liquor falls 2.4 ft per hour. Using 7.48 and 24 hours, what clarifier overflow rate equals this speed?
 
-- **A.** 0.87 MGD
-- **B.** 1.30 MGD
-- **C.** 2.60 MGD
-- **D.** 3.90 MGD
+- **A.** 58 gpd/sq ft
+- **B.** 431 gpd/sq ft
+- **C.** 770 gpd/sq ft
+- **D.** 18 gpd/sq ft
 
-**Answer: B. 1.30 MGD**
+**Answer: B. 431 gpd/sq ft**
 
-Return = flow × MLSS ÷ (RAS − MLSS). Substitute the stated values: 2.6 × 3000 ÷ (9000-3000) = 1.30 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Rate = ft per hour × 7.48 × 24. Substitute the stated values: 2.4 × 7.48 × 24 = 431 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 496: Activated Sludge calculations (hard)
+### 496: Process Control (medium)
 
-A plant has 0.85 MG of aeration at 3,000 mg/L MLSS. It wastes 0.040 MGD at 8,500 mg/L and discharges 2.5 MGD of effluent at 14 mg/L TSS. What is the MCRT?
+An operator feeds 1.5 mg/L of settling polymer to 6.0 MGD of mixed liquor. How many pounds are used in a day?
 
-- **A.** 72.86 days
-- **B.** 7.50 days
-- **C.** 15.00 days
-- **D.** 6.80 days
+- **A.** 33.4 lb/day
+- **B.** 9.0 lb/day
+- **C.** 12.5 lb/day
+- **D.** 75.1 lb/day
 
-**Answer: D. 6.80 days**
+**Answer: D. 75.1 lb/day**
 
-MCRT = aeration solids ÷ (waste + effluent solids). Substitute the stated values: (0.85 × 3000) ÷ (0.040 × 8500+2.5 × 14) = 6.80 days. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+lb/day = mg/L × MGD × 8.34. Substitute the stated values: 1.5 × 6 × 8.34 = 75.1 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 497: Activated Sludge calculations (hard)
+### 497: Process Control (medium)
 
-Plant flow before recycle is 2.6 MGD and return sludge is 1.3 MGD, with clarifier feed at 3,000 mg/L MLSS. The online clarifiers have 11,000 sq ft combined. What is their solids loading rate? Use 8.34.
+Return sludge will be chlorinated at 3 lb per 1,000 lb of MLVSS each day. The plant holds 45,000 lb of MLVSS. How much chlorine is needed each day?
 
-- **A.** 5.91 lb/day per sq ft
-- **B.** 13.31 lb/day per sq ft
-- **C.** 17.74 lb/day per sq ft
-- **D.** 8.87 lb/day per sq ft
+- **A.** 45 lb/day
+- **B.** 15 lb/day
+- **C.** 14 lb/day
+- **D.** 135 lb/day
 
-**Answer: D. 8.87 lb/day per sq ft**
+**Answer: D. 135 lb/day**
 
-Loading = (flow + RAS) × MLSS × 8.34 ÷ area. Substitute the stated values: (2.6+1.3) × 3000 × 8.34 ÷ 11000 = 8.87 lb/day per sq ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+lb/day = dose × MLVSS ÷ 1,000. Substitute the stated values: 3 × 45000 ÷ 1000 = 135 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 498: Activated Sludge calculations (hard)
+### 498: Process Control (hard)
+
+Centrate at 0.04 MGD carries 900 mg/L of ammonia-nitrogen. The influent carries 1,200 lb/day. By what percent does the centrate raise the ammonia load? Use 8.34.
+
+- **A.** 25.0 percent
+- **B.** 20.0 percent
+- **C.** 3.0 percent
+- **D.** 75.0 percent
+
+**Answer: A. 25.0 percent**
+
+Percent = centrate lb/day ÷ influent lb/day × 100. Substitute the stated values: 0.04 × 900 × 8.34 ÷ 1200 × 100 = 25.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 499: MCRT (hard)
+
+A system holds 2,800 mg/L MLSS in 1.2 MG. It wastes 0.03 MGD at 6,000 mg/L and loses 2.0 MGD of effluent at 15 mg/L TSS. What is the mean cell residence time, in days?
+
+- **A.** 11.2 days
+- **B.** 16.0 days
+- **C.** 20.0 days
+- **D.** 8.4 days
+
+**Answer: B. 16.0 days**
+
+MCRT = solids under aeration / solids leaving per day. Substitute the stated values: (2800 × 1.2) ÷ (0.03 × 6000+2.0 × 15) = 16.0 days. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 500: Activated Sludge calculations (hard)
 
 A plant has 24,000 lb of solids under aeration and targets a 10-day MCRT. Final effluent carries out 240 lb of solids per day, and the waste sludge contains 9000 mg/L solids. What average waste flow is needed if the inventory stays steady? Use 8.34 for the mass conversion and 1,000,000 gal per MG.
 
-- **A.** 28,777 gpd
-- **B.** 240,000 gpd
-- **C.** 31,974 gpd
-- **D.** 35,172 gpd
+- **A.** 31,974 gpd
+- **B.** 35,172 gpd
+- **C.** 28,777 gpd
+- **D.** 240,000 gpd
 
-**Answer: A. 28,777 gpd**
+**Answer: C. 28,777 gpd**
 
 Aeration solids inventory divided by target MCRT, minus effluent solids loss, then divided by waste solids concentration and the mass conversion factor and converted to gallons per day. Substitute the stated values: (24000 ÷ 10-240) ÷ (9000 × 8.34) × 1000000 = 28,777 gpd. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 499: Activated Sludge calculations (hard)
-
-A plant has 26,000 lb of solids under aeration and targets a 12-day MCRT. Effluent carries 220 lb/day and waste sludge is 9,500 mg/L. What waste flow holds the inventory steady? Use 8.34 and 1,000,000 gal per MG.
-
-- **A.** 27,337 gpd
-- **B.** 24,570 gpd
-- **C.** 220,000 gpd
-- **D.** 20,000 gpd
-
-**Answer: B. 24,570 gpd**
-
-Waste = (inventory ÷ MCRT − effluent) ÷ (9,500 × 8.34) × 1e6. Substitute the stated values: (26000 ÷ 12-220) ÷ (9500 × 8.34) × 1000000 = 24,570 gpd. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 500: Pond loading and performance (medium)
-
-A pond of 12 acres receives 0.45 MGD of influent at 180 mg/L BOD. Use 8.34 lb per gallon. What is the BOD loading per acre in pounds per day? Round to one decimal place.
-
-- **A.** 675.5 lb/day/acre
-- **B.** 112.6 lb/day/acre
-- **C.** 56.3 lb/day/acre
-- **D.** 0.6 lb/day/acre
-
-**Answer: C. 56.3 lb/day/acre**
-
-BOD load in lb/day divided by pond area in acres. Substitute the stated values: 0.45 × 180 × 8.34 ÷ 12 = 56.3 lb/day/acre. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.

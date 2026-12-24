@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { REPLACED_US_COURSES } from "../shared/usCommercialRelease";
 import { readFileSync } from "node:fs";
 import { getAllActiveCourseKeys, getAllCourses, getCourseByKey, getTeamAssignableCourses, getCoursesForSubscriptionTier } from "../shared/courseRegistry";
 import { US_STATE_PRACTICE_BANKS } from "../shared/pennsylvaniaBanks";
@@ -84,7 +85,7 @@ describe("owner-authorized US state practice activation", () => {
   });
   it("lists every activated bank without inventing state adoption for the four ABC banks", () => {
     const global = independentUSPracticeCourses().map(course => course.courseKey);
-    expect(global).toHaveLength(139);
+    expect(global).toHaveLength(138);
     for (const key of FIVE_STATE_KEYS) {
       const bank = US_STATE_PRACTICE_BANKS.find(item => item.courseKey === key)!;
       expect(bank).toMatchObject({ count: 250 });
@@ -94,7 +95,7 @@ describe("owner-authorized US state practice activation", () => {
       expect(US_STATE_PRACTICE_BANKS.find(item => item.courseKey === key)).toMatchObject({ count: 500, stateCode });
       expect(independentUSPracticeCourses(getStateByCode(stateCode)).map(course => course.courseKey)).toContain(key);
     }
-    for (const key of approvedKeys) expect(global).toContain(key);
+    for (const key of approvedKeys) expect(global.includes(key), key).toBe(!Object.hasOwn(REPLACED_US_COURSES, key));
     for (const key of approvedKeys) {
       const bank = US_STATE_PRACTICE_BANKS.find(item => item.courseKey === key)!;
       const course = getCourseByKey(key)!;
@@ -102,7 +103,7 @@ describe("owner-authorized US state practice activation", () => {
         expect(usCourseHref(course, tool)).toContain("country=US");
         const state = getStateByCode(bank.stateCode);
         if (state) {
-          expect(independentUSPracticeCourses(state, bank.track).map(item => item.courseKey)).toContain(key);
+          if (!Object.hasOwn(REPLACED_US_COURSES, key)) expect(independentUSPracticeCourses(state, bank.track).map(item => item.courseKey)).toContain(key);
           expect(usCourseHref(course, tool, state.code)).toContain(`state=${state.code}`);
           const wrong = getStateByCode(state.code === "TX" ? "CA" : "TX")!;
           expect(usCourseHref(course, tool, wrong.code)).toBeNull();
@@ -117,7 +118,7 @@ describe("owner-authorized US state practice activation", () => {
     }
   });
   it("releases individual offers without granting free-full-access or Canadian subscriptions", () => {
-    for (const key of approvedKeys) {
+    for (const key of approvedKeys.filter(key => !Object.hasOwn(REPLACED_US_COURSES, key))) {
       expect(getActiveIndividualProductByKey(key)).toBeUndefined();
       expect(resolvePurchaseGateOffer({ productKey: key }).available).toBe(true);
       expect(FREE_EXAM_TYPES.has(key)).toBe(false);

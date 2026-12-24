@@ -4,72 +4,228 @@
 
 Correct answers are shown beneath each item. See README.md for scope, sources and limits.
 
-### 1: Disinfection control and byproducts (medium)
+### 1: Chlorine chemistry, demand and residual (medium)
 
-Operating past the breakpoint makes the measured chlorine residual mostly what?
+Why is a free chlorine residual maintained into the distribution system?
 
-- **A.** Free chlorine, now that the demand has been met
-- **B.** Monochloramine, which peaks after breakpoint
-- **C.** Chloride, which the test kit reads as chlorine
-- **D.** Dichloramine, which rises in step with the dose
+- **A.** It limits regrowth in the mains
+- **B.** It raises the pressure at dead ends
+- **C.** It keeps the water at a steady pH
+- **D.** It removes scale from old pipe
 
-**Answer: A. Free chlorine, now that the demand has been met**
+**Answer: A. It limits regrowth in the mains**
 
-Past the breakpoint the demand and combined forms are satisfied, so added chlorine shows up mainly as free residual.
+A maintained residual suppresses microbial regrowth in the mains and provides a warning sign if contamination enters the system.
 
-### 2: Disinfection control and byproducts (easy)
+### 2: Disinfection byproducts, reduction and TOC (medium)
 
-The maximum residual disinfectant level limits what?
+Trihalomethanes and haloacetic acids form mainly from what reaction?
 
-- **A.** The level of byproducts allowed at each sample site
-- **B.** The time water may be held in contact with chlorine
-- **C.** The level of disinfectant allowed in distributed water
-- **D.** The dose of disinfectant that a feeder can deliver
+- **A.** Oxygen and dissolved iron
+- **B.** Alum and alkalinity
+- **C.** Chlorine and organic matter
+- **D.** Fluoride and calcium
 
-**Answer: C. The level of disinfectant allowed in distributed water**
+**Answer: C. Chlorine and organic matter**
 
-An MRDL caps the running average disinfectant level in distribution to control disinfectant exposure and byproducts.
+These byproducts form when chlorine reacts with natural organic matter, so removing organics before chlorination limits their formation.
 
-### 3: Disinfection control and byproducts (medium)
+### 3: Disinfection, CT and chlorine chemistry (medium)
 
-A system converts to chloramines mainly to accomplish what?
+Chloramines give a lasting residual but are weak for which task?
 
-- **A.** Oxidize dissolved iron and manganese in the raw water
-- **B.** Speed up virus inactivation ahead of the clearwell
-- **C.** End the need for a residual in the distribution system
-- **D.** Lower regulated byproducts while holding a residual
+- **A.** Limiting THM formation
+- **B.** Keeping a residual in long mains
+- **C.** Reducing chlorine taste
+- **D.** Primary disinfection of Giardia
 
-**Answer: D. Lower regulated byproducts while holding a residual**
+**Answer: D. Primary disinfection of Giardia**
 
-Chloramines form fewer regulated byproducts and persist well, so systems use them for a stable distribution residual.
+Chloramines persist but give little CT credit, so free chlorine handles primary inactivation.
 
-### 4: Disinfection control and byproducts (hard)
+### 4: Disinfection, CT and chlorine chemistry (medium)
 
-In a chloraminated system, a falling residual with rising nitrite signals what?
+The chlorine residual falls steadily along a long transmission main. The likely cause is what?
 
-- **A.** Corrosion of copper in the customer plumbing
-- **B.** Nitrification in the distribution system
-- **C.** Nitrate breaking through an ion exchange bed
-- **D.** Breakpoint chlorination at the plant clearwell
+- **A.** Meters that remove the residual
+- **B.** Reactions at the pipe wall and time
+- **C.** Chlorine settling on the pipe floor
+- **D.** A rise in pressure along the main
 
-**Answer: B. Nitrification in the distribution system**
+**Answer: B. Reactions at the pipe wall and time**
 
-Falling chloramine residual with rising nitrite indicates nitrification, which the operator controls with flushing or chemistry changes.
+Residual decays with water age as it reacts with pipe walls and remaining demand.
 
-### 5: Disinfection control and byproducts (hard)
+### 5: Disinfection, CT and chlorine chemistry (medium)
+
+Below the breakpoint, adding chlorine to water bearing ammonia produces chiefly what?
+
+- **A.** Hydrochloric acid
+- **B.** Chloramines
+- **C.** Nitrogen gas
+- **D.** Free chlorine
+
+**Answer: B. Chloramines**
+
+Before breakpoint, chlorine and ammonia form combined chloramine, not free residual.
+
+### 6: Disinfection byproducts and precursor control (medium)
+
+A plant with high TOC and rising THMs weighs chloramines for the distribution residual because they do what?
+
+- **A.** Lower the water's hardness
+- **B.** Kill Giardia much faster
+- **C.** Remove organics from the water
+- **D.** Form fewer THMs and HAAs
+
+**Answer: D. Form fewer THMs and HAAs**
+
+Chloramine residual produces fewer regulated THMs and HAAs than free chlorine in the mains.
+
+### 7: Disinfection optimization, CT and DBP tradeoffs (hard)
+
+Moving the chlorination point later in the plant helps byproduct control for what reason?
+
+- **A.** Later addition gives a longer contact time
+- **B.** Filters remove the chlorine before it can react
+- **C.** Earlier steps remove organics before chlorine is added
+- **D.** Chlorine is stronger in water that has more turbidity
+
+**Answer: C. Earlier steps remove organics before chlorine is added**
+
+Delaying chlorination until after coagulation and settling leaves fewer organic precursors to react with chlorine, lowering byproducts.
+
+### 8: Disinfectant selection and byproducts (hard)
+
+Chloramine is often chosen as a distribution-system residual for what reason?
+
+- **A.** It is more stable and forms fewer regulated byproducts
+- **B.** It is stronger and acts faster than free chlorine
+- **C.** It needs no ammonia control in the system
+- **D.** It removes lead scale from old mains
+
+**Answer: A. It is more stable and forms fewer regulated byproducts**
+
+Chloramine persists longer in the distribution system and forms fewer regulated byproducts, though it is a weaker, slower disinfectant.
+
+### 9: Disinfectant selection and byproducts (medium)
+
+Free chlorine earns more inactivation credit than chloramine because it is what?
+
+- **A.** A longer lasting and more stable residual
+- **B.** A stronger, faster-acting disinfectant
+- **C.** A form that needs no contact time
+- **D.** A compound that doesn't react with organics
+
+**Answer: B. A stronger, faster-acting disinfectant**
+
+Free chlorine inactivates pathogens faster than chloramine, so it earns greater CT credit for the same concentration and time.
+
+### 10: Disinfectant selection and byproducts (hard)
+
+Ultraviolet disinfection inactivates pathogens mainly by doing what?
+
+- **A.** Heating the water above 100 degrees F
+- **B.** Coating them with a chlorine layer
+- **C.** Raising the pH inside the cell
+- **D.** Damaging their genetic material
+
+**Answer: D. Damaging their genetic material**
+
+UV light damages the DNA and RNA of microorganisms so they fail to reproduce, but it leaves no lasting residual in the system.
+
+### 11: Disinfectant selection and byproducts (hard)
+
+Ozonating a bromide-bearing water raises concern about forming what byproduct?
+
+- **A.** Bromate, a regulated disinfection byproduct
+- **B.** Chlorite, a byproduct of chlorine dioxide
+- **C.** Nitrite, a product of nitrification
+- **D.** Chloroform, a type of trihalomethane
+
+**Answer: A. Bromate, a regulated disinfection byproduct**
+
+Ozone can oxidize bromide to bromate, a regulated byproduct, so bromide-bearing sources need careful ozone dose control.
+
+### 12: Disinfection control and byproducts (hard)
 
 A plant barely meets its required CT at peak flow. The operator's most durable fix is to do what?
 
-- **A.** Move the residual analyzer closer to the injection point
-- **B.** Add baffling or contact volume to raise the contact time
-- **C.** Draw the clearwell lower to increase water turnover
-- **D.** Raise the pH so that chlorine works faster in the clearwell
+- **A.** Raise the pH so that chlorine works faster in the clearwell
+- **B.** Draw the clearwell lower to increase water turnover
+- **C.** Add baffling or contact volume to raise the contact time
+- **D.** Move the residual analyzer closer to the injection point
 
-**Answer: B. Add baffling or contact volume to raise the contact time**
+**Answer: C. Add baffling or contact volume to raise the contact time**
 
 Baffling and added contact volume raise the time component of CT, a lasting improvement to inactivation at peak flow.
 
-### 6: Disinfection and byproduct control (medium)
+### 13: Disinfection control and byproducts (hard)
+
+In a chloraminated system, a falling residual with rising nitrite signals what?
+
+- **A.** Nitrate breaking through an ion exchange bed
+- **B.** Breakpoint chlorination at the plant clearwell
+- **C.** Corrosion of copper in the customer plumbing
+- **D.** Nitrification in the distribution system
+
+**Answer: D. Nitrification in the distribution system**
+
+Falling chloramine residual with rising nitrite indicates nitrification, which the operator controls with flushing or chemistry changes.
+
+### 14: Disinfection control and byproducts (medium)
+
+Operating past the breakpoint makes the measured chlorine residual mostly what?
+
+- **A.** Dichloramine, which rises in step with the dose
+- **B.** Free chlorine, now that the demand has been met
+- **C.** Chloride, which the test kit reads as chlorine
+- **D.** Monochloramine, which peaks after breakpoint
+
+**Answer: B. Free chlorine, now that the demand has been met**
+
+Past the breakpoint the demand and combined forms are satisfied, so added chlorine shows up mainly as free residual.
+
+### 15: Disinfection control and byproducts (easy)
+
+The maximum residual disinfectant level limits what?
+
+- **A.** The level of disinfectant allowed in distributed water
+- **B.** The time water may be held in contact with chlorine
+- **C.** The level of byproducts allowed at each sample site
+- **D.** The dose of disinfectant that a feeder can deliver
+
+**Answer: A. The level of disinfectant allowed in distributed water**
+
+An MRDL caps the running average disinfectant level in distribution to control disinfectant exposure and byproducts.
+
+### 16: Instrumentation and SCADA (hard)
+
+A lime feeder repeatedly plugs. The soundest standing fix for the operator is to do what?
+
+- **A.** Shut the feeder down for longer between dosing cycles
+- **B.** Raise the slurry temperature until the lime dissolves
+- **C.** Add routine flushing and control of the dilution water
+- **D.** Feed the lime at a thicker slurry to cut the line velocity
+
+**Answer: C. Add routine flushing and control of the dilution water**
+
+Lime feeders plug from scale and poor dilution, so a flushing and dilution-water routine is the durable preventive fix.
+
+### 17: Disinfection and byproduct control (hard)
+
+An operator must inactivate Cryptosporidium, which resists chlorine. Which barrier is most appropriate?
+
+- **A.** Ultraviolet light
+- **B.** Potassium permanganate
+- **C.** Free chlorine at a normal dose
+- **D.** Chloramine at a normal dose
+
+**Answer: A. Ultraviolet light**
+
+Cryptosporidium is highly chlorine-resistant, so UV (or membranes) provides the effective barrier rather than more chlorine.
+
+### 18: Disinfection and byproduct control (medium)
 
 Ozone is selected as a primary disinfectant. What limitation must the operator still manage?
 
@@ -82,7 +238,7 @@ Ozone is selected as a primary disinfectant. What limitation must the operator s
 
 Ozone is a strong oxidant but decays fast and leaves no residual, so a secondary disinfectant maintains a distribution residual.
 
-### 7: Disinfection and byproduct control (hard)
+### 19: Disinfection and byproduct control (hard)
 
 Switching the disinfection approach to cut byproducts, the operator must still verify what each day?
 
@@ -95,124 +251,59 @@ Switching the disinfection approach to cut byproducts, the operator must still v
 
 Any byproduct-control change is bounded by the need to keep meeting required CT, so inactivation is verified continuously.
 
-### 8: Disinfection and byproduct control (hard)
+### 20: Chemical feed, electrical and energy (hard)
 
-An operator must inactivate Cryptosporidium, which resists chlorine. Which barrier is most appropriate?
+A metering pump holds its stroke setting but feeds less chemical over time. What should the operator check?
 
-- **A.** Ultraviolet light
-- **B.** Free chlorine at a normal dose
-- **C.** Chloramine at a normal dose
-- **D.** Potassium permanganate
+- **A.** The color of the chemical tank
+- **B.** The check valves and suction line
+- **C.** The height of the injection point
+- **D.** The motor nameplate voltage
 
-**Answer: A. Ultraviolet light**
+**Answer: B. The check valves and suction line**
 
-Cryptosporidium is highly chlorine-resistant, so UV (or membranes) provides the effective barrier rather than more chlorine.
+A pump feeding low at a fixed stroke usually has worn or fouled check valves or a suction-side air or blockage problem.
 
-### 9: Chemical Treatment and Addition (medium)
-
-Why might a plant use UV and then add chlorine or chloramine?
-
-- **A.** UV raises the pH of the water
-- **B.** UV leaves no residual for the mains
-- **C.** UV works only when chlorine is present
-- **D.** UV adds ammonia that must be removed
-
-**Answer: B. UV leaves no residual for the mains**
-
-UV gives strong Giardia and Cryptosporidium inactivation, and chlorine protects the distribution system.
-
-### 10: Chemical Treatment and Addition (easy)
+### 21: Chemical Treatment and Addition (easy)
 
 Free chlorine residual and temperature hold steady while pH rises. Why reassess disinfection performance?
 
-- **A.** A smaller fraction is present as hypochlorite ion
-- **B.** A larger fraction is present as combined chlorine
-- **C.** A larger fraction of free chlorine is hypochlorous acid
-- **D.** A smaller fraction of free chlorine is hypochlorous acid
+- **A.** A larger fraction is present as combined chlorine
+- **B.** A smaller fraction is present as hypochlorite ion
+- **C.** A smaller fraction of free chlorine is hypochlorous acid
+- **D.** A larger fraction of free chlorine is hypochlorous acid
 
-**Answer: D. A smaller fraction of free chlorine is hypochlorous acid**
+**Answer: C. A smaller fraction of free chlorine is hypochlorous acid**
 
 As pH rises, free chlorine shifts toward hypochlorite ion and away from the more effective hypochlorous acid.
 
-### 11: Chemical Treatment and Addition (medium)
+### 22: Chemical Treatment and Addition (hard)
 
-After an intake change brings ammonia into raw water, the contact-basin total residual holds but free chlorine is much lower. What explains the readings?
+Trihalomethanes are near the limit at the far end of the system. Which step should be tried first?
 
-- **A.** More of the residual is present as combined chlorine
-- **B.** More of the residual is present as hypochlorous acid
-- **C.** More of the residual is present as chlorine gas
-- **D.** More of the residual is present as hypochlorite ion
+- **A.** Raise the chlorine dose at the plant
+- **B.** Hold the tanks full through the week
+- **C.** Add ammonia at the source water intake
+- **D.** Lower water age and remove more organics
 
-**Answer: A. More of the residual is present as combined chlorine**
+**Answer: D. Lower water age and remove more organics**
 
-Chlorine reacts with ammonia to form chloramines, which add to total residual but are not measured as free chlorine.
+Less time and less precursor mean fewer THMs. Higher pH and chlorine raise THM formation.
 
-### 12: Chemical Treatment and Addition (medium)
+### 23: Chemical Treatment and Addition (medium)
 
 What is a tradeoff of changing from free chlorine to chloramines?
 
-- **A.** Higher THMs but a stronger disinfectant
-- **B.** Lower cost but no residual in the mains
-- **C.** Lower THMs but a risk of nitrification
-- **D.** Better taste but higher hardness
+- **A.** Lower cost but no residual in the mains
+- **B.** Lower THMs but a risk of nitrification
+- **C.** Better taste but higher hardness
+- **D.** Higher THMs but a stronger disinfectant
 
-**Answer: C. Lower THMs but a risk of nitrification**
+**Answer: B. Lower THMs but a risk of nitrification**
 
 Chloramines are weaker and need control of free ammonia, but they form fewer regulated byproducts.
 
-### 13: Chemical Treatment and Addition (hard)
-
-What should be done before a plant lowers its chlorine dose to cut byproducts?
-
-- **A.** Drain the clearwell and measure its walls
-- **B.** Tell the customers that the water will taste better
-- **C.** Raise the filter rate by an equal percent
-- **D.** Compare the change with the disinfection benchmark
-
-**Answer: D. Compare the change with the disinfection benchmark**
-
-Benchmarking makes sure that microbial protection is not lost when byproducts are reduced.
-
-### 14: Chemical Treatment and Addition (easy)
-
-A trainee uses the chlorine feed dose and the inlet pipe travel time as inputs for clearwell CT. Which pair should be used instead?
-
-- **A.** The applied dose and effective contact time
-- **B.** The measured residual and effective contact time
-- **C.** The applied dose and the sample holding time
-- **D.** The measured residual and chemical feed time
-
-**Answer: B. The measured residual and effective contact time**
-
-CT uses the appropriate residual and effective contact time for the segment, not the applied dose or pipe travel time alone.
-
-### 15: Chemical Treatment and Addition (hard)
-
-Chlorine dioxide is used at a plant. Which regulated byproduct must be watched?
-
-- **A.** Chlorite
-- **B.** Nitrite
-- **C.** Chloroform
-- **D.** Bromate
-
-**Answer: A. Chlorite**
-
-Chlorine dioxide forms chlorite, which has an MCL of 1.0 mg/L.
-
-### 16: Chemical Treatment and Addition (medium)
-
-What does a temporary switch from chloramine to free chlorine do for a system?
-
-- **A.** Removes the need to flush
-- **B.** Raises the free ammonia
-- **C.** Controls nitrifying bacteria
-- **D.** Lowers THMs in the mains
-
-**Answer: C. Controls nitrifying bacteria**
-
-Free chlorine removes the ammonia that nitrifiers use. Customers are told about taste changes.
-
-### 17: Chemical Treatment and Addition (medium)
+### 24: Chemical Treatment and Addition (medium)
 
 Why must dialysis centers be told before a system starts using chloramines?
 
@@ -225,527 +316,202 @@ Why must dialysis centers be told before a system starts using chloramines?
 
 Chloramines pass into the blood through dialysis membranes. Clinics must treat the water.
 
-### 18: Chemical Treatment and Addition (hard)
+### 25: Chemical Treatment and Addition (hard)
+
+A plant raises pH from 7.0 to 8.5 for corrosion control ahead of the clearwell. What happens to Giardia CT credit?
+
+- **A.** More CT is needed for the same credit
+- **B.** CT is no longer required for the plant
+- **C.** Less CT is needed for the same credit
+- **D.** CT depends on temperature, so credit is unchanged
+
+**Answer: A. More CT is needed for the same credit**
+
+At higher pH, less HOCl is present. The pH adjustment is often moved to after the contact tank.
+
+### 26: Chemical Treatment and Addition (hard)
+
+Chlorine dioxide is used at a plant. Which regulated byproduct must be watched?
+
+- **A.** Bromate
+- **B.** Chlorite
+- **C.** Nitrite
+- **D.** Chloroform
+
+**Answer: B. Chlorite**
+
+Chlorine dioxide forms chlorite, which has an MCL of 1.0 mg/L.
+
+### 27: Chemical Treatment and Addition (hard)
 
 How is ozone contact credit usually checked in a multi-chamber contactor?
 
-- **A.** By the pressure of the raw water main
+- **A.** By the power used by the ozone generator
 - **B.** By the color of the water in each chamber
-- **C.** By the power used by the ozone generator
-- **D.** By residual and time in each chamber
+- **C.** By residual and time in each chamber
+- **D.** By the pressure of the raw water main
 
-**Answer: D. By residual and time in each chamber**
+**Answer: C. By residual and time in each chamber**
 
 Residual is measured through the contactor, and CT for each chamber is added for total credit.
 
-### 19: Chemical Treatment and Addition (hard)
+### 28: Chemical Treatment and Addition (hard)
 
 How can an operator tell nitrification from normal chloramine decay?
 
 - **A.** Turbidity falls and total chlorine is steady
 - **B.** Temperature falls and total chlorine rises
-- **C.** Nitrite rises and free ammonia falls
-- **D.** Hardness rises and free ammonia climbs
+- **C.** Hardness rises and free ammonia climbs
+- **D.** Nitrite rises and free ammonia falls
 
-**Answer: C. Nitrite rises and free ammonia falls**
+**Answer: D. Nitrite rises and free ammonia falls**
 
 Bacterial conversion of ammonia to nitrite is the clear sign. Chemical decay does not make much nitrite.
 
-### 20: Chemical Treatment and Addition (medium)
+### 29: Chemical Treatment and Addition (medium)
 
-Which residual usually lasts longest in a very large, warm system?
+Why might a plant use UV and then add chlorine or chloramine?
 
-- **A.** Hypochlorous acid
-- **B.** Monochloramine
-- **C.** Dissolved ozone
-- **D.** Free chlorine
+- **A.** UV leaves no residual for the mains
+- **B.** UV adds ammonia that must be removed
+- **C.** UV raises the pH of the water
+- **D.** UV works only when chlorine is present
 
-**Answer: B. Monochloramine**
+**Answer: A. UV leaves no residual for the mains**
 
-Monochloramine reacts more slowly, so it travels farther, but nitrification has to be controlled.
+UV gives strong Giardia and Cryptosporidium inactivation, and chlorine protects the distribution system.
 
-### 21: Chemical Treatment and Addition (hard)
+### 30: Chemical Treatment and Addition (medium)
+
+What does a temporary switch from chloramine to free chlorine do for a system?
+
+- **A.** Lowers THMs in the mains
+- **B.** Raises the free ammonia
+- **C.** Controls nitrifying bacteria
+- **D.** Removes the need to flush
+
+**Answer: C. Controls nitrifying bacteria**
+
+Free chlorine removes the ammonia that nitrifiers use. Customers are told about taste changes.
+
+### 31: Chemical Treatment and Addition (hard)
 
 Why is the lowest pH-dependent CT margin checked at the time of highest pH?
 
-- **A.** The residual is highest then
-- **B.** Flow is lowest at that time
-- **C.** Free chlorine is weakest then
-- **D.** Water is the warmest then
+- **A.** Water is the warmest then
+- **B.** Free chlorine is weakest then
+- **C.** The residual is highest then
+- **D.** Flow is lowest at that time
 
-**Answer: C. Free chlorine is weakest then**
+**Answer: B. Free chlorine is weakest then**
 
 As pH rises, more CT is needed, so that condition sets the smallest margin.
 
-### 22: Disinfection optimization, CT and DBP tradeoffs (hard)
+### 32: Chemical Treatment and Addition (hard)
 
-Optimizing disinfection means balancing adequate CT against what?
+What should be done before a plant lowers its chlorine dose to cut byproducts?
 
-- **A.** The hardness of the finished water in summer
-- **B.** The settling rate of floc in the basin
-- **C.** The head loss that builds up in the filters
-- **D.** The formation of byproducts
+- **A.** Tell the customers that the water will taste better
+- **B.** Drain the clearwell and measure its walls
+- **C.** Raise the filter rate by an equal percent
+- **D.** Compare the change with the disinfection benchmark
 
-**Answer: D. The formation of byproducts**
+**Answer: D. Compare the change with the disinfection benchmark**
 
-Operators balance enough CT for pathogen inactivation against byproduct formation, since higher chlorine and contact can raise byproducts.
+Benchmarking makes sure that microbial protection is not lost when byproducts are reduced.
 
-### 23: Disinfection optimization, CT and DBP tradeoffs (hard)
+### 33: Chemical Treatment and Addition (hard)
 
-Moving the chlorination point later in the plant helps byproduct control for what reason?
+Total chlorine is 2.5 mg/L leaving the plant and 0.4 mg/L at a far tank with nitrite present. What is the best short-term action?
 
-- **A.** Later addition gives a longer contact time
-- **B.** Earlier steps remove organics before chlorine is added
-- **C.** Filters remove the chlorine before it can react
-- **D.** Chlorine is stronger in water that has more turbidity
+- **A.** Hold the tank full until nitrite is gone
+- **B.** Drain and refill the tank and flush the zone
+- **C.** Isolate the tank and wait for the residual to recover
+- **D.** Lower the plant's total chlorine dose
 
-**Answer: B. Earlier steps remove organics before chlorine is added**
+**Answer: B. Drain and refill the tank and flush the zone**
 
-Delaying chlorination until after coagulation and settling leaves fewer organic precursors to react with chlorine, lowering byproducts.
+Fresh, well-chlorinated water removes the bacteria's food and restores residual. The operator then corrects the cause.
 
-### 24: Disinfectant selection and byproducts (hard)
+### 34: Chemical Treatment and Addition (hard)
 
-Chloramine is often chosen as a distribution-system residual for what reason?
+A plant feeds chlorine ahead of clarification, meets disinfection goals, and has rising byproducts at a high-age site, while tests show precursor is removed before filtration. Which trial fits?
 
-- **A.** It is more stable and forms fewer regulated byproducts
-- **B.** It removes lead scale from old mains
-- **C.** It is stronger and acts faster than free chlorine
-- **D.** It needs no ammonia control in the system
+- **A.** Reduce chlorine at each point and check the outlet residual
+- **B.** Shift more chlorine ahead of clarification and check turbidity
+- **C.** Shift some chlorine downstream of precursor removal and verify CT
+- **D.** Increase early chlorination and check the high-age site
 
-**Answer: A. It is more stable and forms fewer regulated byproducts**
+**Answer: C. Shift some chlorine downstream of precursor removal and verify CT**
 
-Chloramine persists longer in the distribution system and forms fewer regulated byproducts, though it is a weaker, slower disinfectant.
+Feeding less chlorine before precursor removal can cut byproduct formation, so a trial moving chlorine downstream, with verified CT, tests the approach.
 
-### 25: Disinfectant selection and byproducts (medium)
+### 35: Chemical Treatment and Addition (easy)
 
-Free chlorine earns more inactivation credit than chloramine because it is what?
+A trainee uses the chlorine feed dose and the inlet pipe travel time as inputs for clearwell CT. Which pair should be used instead?
 
-- **A.** A stronger, faster-acting disinfectant
-- **B.** A compound that doesn't react with organics
-- **C.** A longer lasting and more stable residual
-- **D.** A form that needs no contact time
+- **A.** The measured residual and effective contact time
+- **B.** The applied dose and effective contact time
+- **C.** The measured residual and chemical feed time
+- **D.** The applied dose and the sample holding time
 
-**Answer: A. A stronger, faster-acting disinfectant**
+**Answer: A. The measured residual and effective contact time**
 
-Free chlorine inactivates pathogens faster than chloramine, so it earns greater CT credit for the same concentration and time.
+CT uses the appropriate residual and effective contact time for the segment, not the applied dose or pipe travel time alone.
 
-### 26: Disinfectant selection and byproducts (hard)
+### 36: Chemical Treatment and Addition (medium)
 
-Ultraviolet disinfection inactivates pathogens mainly by doing what?
+After an intake change brings ammonia into raw water, the contact-basin total residual holds but free chlorine is much lower. What explains the readings?
 
-- **A.** Raising the pH inside the cell
-- **B.** Damaging their genetic material
-- **C.** Heating the water above 100 degrees F
-- **D.** Coating them with a chlorine layer
+- **A.** More of the residual is present as chlorine gas
+- **B.** More of the residual is present as hypochlorous acid
+- **C.** More of the residual is present as hypochlorite ion
+- **D.** More of the residual is present as combined chlorine
 
-**Answer: B. Damaging their genetic material**
+**Answer: D. More of the residual is present as combined chlorine**
 
-UV light damages the DNA and RNA of microorganisms so they fail to reproduce, but it leaves no lasting residual in the system.
+Chlorine reacts with ammonia to form chloramines, which add to total residual but are not measured as free chlorine.
 
-### 27: Disinfectant selection and byproducts (hard)
+### 37: Chemical Treatment and Addition (hard)
 
-Ozonating a bromide-bearing water raises concern about forming what byproduct?
+A bulk hypochlorite tank is refilled on top of old solution each month. What problem does this cause over time?
 
-- **A.** Chloroform, a type of trihalomethane
-- **B.** Chlorite, a byproduct of chlorine dioxide
-- **C.** Bromate, a regulated disinfection byproduct
-- **D.** Nitrite, a product of nitrification
+- **A.** The solution grows stronger with each new delivery
+- **B.** New solution freezes when it meets the old solution
+- **C.** Old solution and byproducts build up in the tank
+- **D.** The tank slowly loses its rated storage capacity
 
-**Answer: C. Bromate, a regulated disinfection byproduct**
+**Answer: C. Old solution and byproducts build up in the tank**
 
-Ozone can oxidize bromide to bromate, a regulated byproduct, so bromide-bearing sources need careful ozone dose control.
+Aged hypochlorite is weaker and holds more chlorate, so tanks are drawn down before refilling.
 
-### 28: Disinfection, CT and chlorine chemistry (hard)
+### 38: Chemical Treatment and Addition (medium)
 
-Why does free-chlorine disinfection achieve a higher CT at lower pH?
+Where should an antiscalant be added in a reverse osmosis plant?
 
-- **A.** The water moves more slowly
-- **B.** Germs grow faster at low pH
-- **C.** Less chlorine is lost to the air
-- **D.** More of the strong form is present
+- **A.** To the permeate after it leaves the membranes
+- **B.** To the cleaning tank between the cleaning cycles
+- **C.** To the concentrate just before it is disposed of
+- **D.** To the feed water ahead of the membranes
 
-**Answer: D. More of the strong form is present**
+**Answer: D. To the feed water ahead of the membranes**
 
-Lower pH shifts the balance toward hypochlorous acid, a more effective disinfectant.
+Antiscalant must be in the water before salts are concentrated along the membrane.
 
-### 29: Disinfection, CT and chlorine chemistry (medium)
+### 39: Coagulation and settling basics (expansion) (medium)
 
-Chloramines give a lasting residual but are weak for which task?
+A sedimentation basin shows floc carrying over the effluent weir. What is a likely cause?
 
-- **A.** Primary disinfection of Giardia
-- **B.** Limiting THM formation
-- **C.** Keeping a residual in long mains
-- **D.** Reducing chlorine taste
+- **A.** The flow is too high for the basin
+- **B.** The sludge is removed too often
+- **C.** The water has stayed in the basin too long
+- **D.** The floc is too heavy to be carried
 
-**Answer: A. Primary disinfection of Giardia**
+**Answer: A. The flow is too high for the basin**
 
-Chloramines persist but give little CT credit, so free chlorine handles primary inactivation.
+Floc carryover often means the basin is overloaded hydraulically, so solids do not have time to settle before reaching the weir.
 
-### 30: Disinfection, CT and chlorine chemistry (medium)
-
-Below the breakpoint, adding chlorine to water bearing ammonia produces chiefly what?
-
-- **A.** Free chlorine
-- **B.** Hydrochloric acid
-- **C.** Chloramines
-- **D.** Nitrogen gas
-
-**Answer: C. Chloramines**
-
-Before breakpoint, chlorine and ammonia form combined chloramine, not free residual.
-
-### 31: Disinfection, CT and chlorine chemistry (medium)
-
-The chlorine residual falls steadily along a long transmission main. The likely cause is what?
-
-- **A.** A rise in pressure along the main
-- **B.** Reactions at the pipe wall and time
-- **C.** Chlorine settling on the pipe floor
-- **D.** Meters that remove the residual
-
-**Answer: B. Reactions at the pipe wall and time**
-
-Residual decays with water age as it reacts with pipe walls and remaining demand.
-
-### 32: Breakpoint, chloramine and CT concept (medium)
-
-At the breakpoint, further chlorine addition produces what?
-
-- **A.** A falling free residual
-- **B.** More monochloramine
-- **C.** A drop in pH to 4
-- **D.** A rising free residual
-
-**Answer: D. A rising free residual**
-
-Once demand and chloramine destruction are complete at breakpoint, additional chlorine builds a free available residual.
-
-### 33: Breakpoint, chloramine and CT concept (medium)
-
-Chloramines are chosen for distribution residual for what reason?
-
-- **A.** They remove nitrate from the mains
-- **B.** They last and form fewer byproducts
-- **C.** They act faster than free chlorine
-- **D.** They need no testing after the plant
-
-**Answer: B. They last and form fewer byproducts**
-
-Chloramines persist longer in the mains and form fewer trihalomethanes, which makes them useful for a stable distribution residual.
-
-### 34: Breakpoint, chloramine and CT concept (hard)
-
-To raise the CT achieved without changing the disinfectant, an operator can do what?
-
-- **A.** Lower the level in the clearwell
-- **B.** Raise the flow through the clearwell
-- **C.** Raise contact time or residual
-- **D.** Raise the pH of the water
-
-**Answer: C. Raise contact time or residual**
-
-Because CT is concentration times time, increasing either the residual or the effective contact time raises the CT achieved.
-
-### 35: Disinfection byproducts, reduction and TOC (medium)
-
-Trihalomethanes and haloacetic acids form mainly from what reaction?
-
-- **A.** Chlorine and organic matter
-- **B.** Fluoride and calcium
-- **C.** Oxygen and dissolved iron
-- **D.** Alum and alkalinity
-
-**Answer: A. Chlorine and organic matter**
-
-These byproducts form when chlorine reacts with natural organic matter, so removing organics before chlorination limits their formation.
-
-### 36: Disinfection byproducts, reduction and TOC (hard)
-
-Removing organic precursors before chlorination reduces byproducts for what reason?
-
-- **A.** Filters add organics back to the water
-- **B.** Chlorine turns to a gas without organics
-- **C.** Organics keep the water from settling
-- **D.** Less material reacts with chlorine
-
-**Answer: D. Less material reacts with chlorine**
-
-With the organic precursors removed by coagulation or adsorption, less material remains to form byproducts when chlorine is added.
-
-### 37: Chlorine chemistry, demand and residual (medium)
-
-Why is a free chlorine residual maintained into the distribution system?
-
-- **A.** It keeps the water at a steady pH
-- **B.** It removes scale from old pipe
-- **C.** It limits regrowth in the mains
-- **D.** It raises the pressure at dead ends
-
-**Answer: C. It limits regrowth in the mains**
-
-A maintained residual suppresses microbial regrowth in the mains and provides a warning sign if contamination enters the system.
-
-### 38: Disinfection byproducts and precursor control (medium)
-
-A plant with high TOC and rising THMs weighs chloramines for the distribution residual because they do what?
-
-- **A.** Kill Giardia much faster
-- **B.** Lower the water's hardness
-- **C.** Remove organics from the water
-- **D.** Form fewer THMs and HAAs
-
-**Answer: D. Form fewer THMs and HAAs**
-
-Chloramine residual produces fewer regulated THMs and HAAs than free chlorine in the mains.
-
-### 39: Sedimentation and clarification (hard)
-
-Short-circuiting is suspected in a sedimentation basin. What symptom best supports that conclusion?
-
-- **A.** Floc carryover and a short measured detention time
-- **B.** A steady rise in the pH of the settled water
-- **C.** Clear effluent and a slowly rising sludge blanket
-- **D.** High head loss through the filters after backwash
-
-**Answer: A. Floc carryover and a short measured detention time**
-
-Short-circuiting lowers effective detention and carries floc over the weirs, so floc carryover with low detention time is the tell.
-
-### 40: Sedimentation and clarification (medium)
-
-Weir loading on a settling basin is kept within limits chiefly to prevent what?
-
-- **A.** Low velocity that lets algae grow on the weir plates
-- **B.** High upflow velocity that lifts floc over the weir
-- **C.** Dense sludge that the collectors are unable to move
-- **D.** Warm water that enters at the top of the basin
-
-**Answer: B. High upflow velocity that lifts floc over the weir**
-
-Overloaded weirs create high local upflow that resuspends and carries floc over, so loading is held within design limits.
-
-### 41: Sedimentation and clarification (medium)
-
-Dissolved air flotation is chosen over sedimentation mainly for which water?
-
-- **A.** Water with a high level of dissolved nitrate
-- **B.** Heavy silt and sand from a flooded river
-- **C.** Clear groundwater with high hardness
-- **D.** Light floc and algae that settle poorly
-
-**Answer: D. Light floc and algae that settle poorly**
-
-DAF suits light, buoyant solids such as algal floc, which float with fine bubbles rather than settling by gravity.
-
-### 42: Sedimentation and clarification (medium)
-
-Sludge is drawn from a sedimentation basin on a schedule to prevent what outcome?
-
-- **A.** The basin floating when the water table is high
-- **B.** Solids turning septic and rising into the flow
-- **C.** Coagulant building up to a toxic concentration
-- **D.** Solids drying out and hardening on the floor
-
-**Answer: B. Solids turning septic and rising into the flow**
-
-Solids left too long go anaerobic and can resuspend, degrading water quality, so sludge is removed on a planned schedule.
-
-### 43: Sedimentation performance and hydraulics (hard)
-
-Surface overflow rate in a sedimentation basin relates flow to what?
-
-- **A.** The basin's plan surface area
-- **B.** The basin's depth at the outlet weir
-- **C.** The total length of the outlet weir
-- **D.** The volume of sludge on the floor
-
-**Answer: A. The basin's plan surface area**
-
-Surface overflow rate is flow divided by basin surface area, and particles settle well when their settling velocity exceeds it.
-
-### 44: Sedimentation performance and hydraulics (hard)
-
-In an upflow solids-contact clarifier, the sludge blanket serves what role?
-
-- **A.** It stores chlorine for contact time
-- **B.** It adds oxygen to the raw water
-- **C.** It filters rising water through floc
-- **D.** It measures the flow through the unit
-
-**Answer: C. It filters rising water through floc**
-
-Rising water passes through a suspended sludge blanket, and contact with existing floc helps capture new particles.
-
-### 45: Sedimentation performance and hydraulics (hard)
-
-Short-circuiting in a sedimentation basin reduces performance because it does what?
-
-- **A.** Lets sludge build up at the inlet end
-- **B.** Makes the floc too heavy to stay suspended
-- **C.** Lets water leave before the design time
-- **D.** Raises the water level above the weirs
-
-**Answer: C. Lets water leave before the design time**
-
-Short-circuiting routes water to the outlet faster than the design detention, giving floc too little time to settle.
-
-### 46: Sedimentation performance and hydraulics (medium)
-
-A high weir overflow rate at a basin's outlet can cause what problem?
-
-- **A.** Septic sludge at the inlet baffle
-- **B.** Carryover of light floc onto the filters
-- **C.** A longer detention time than designed
-- **D.** A lower flow to the next process
-
-**Answer: B. Carryover of light floc onto the filters**
-
-Excessive weir loading pulls light floc up and over the launders, carrying solids onto the filters instead of settling them.
-
-### 47: Sedimentation performance and hydraulics (medium)
-
-Tube or plate settlers increase a basin's capacity by doing what?
-
-- **A.** Adding settling area in the same space
-- **B.** Heating the water to lower its viscosity
-- **C.** Adding chemical feed points along the basin
-- **D.** Raising the speed of the water in the basin
-
-**Answer: A. Adding settling area in the same space**
-
-Inclined tubes or plates add effective settling area within the basin, letting it clarify more flow in the same footprint.
-
-### 48: Sedimentation basins and tube settlers (medium)
-
-Tube settlers improve a sedimentation basin by doing what?
-
-- **A.** Feeding extra coagulant along the basin
-- **B.** Raising the speed of the water at the outlet
-- **C.** Heating the water so that floc drops faster
-- **D.** Giving particles a short distance to fall
-
-**Answer: D. Giving particles a short distance to fall**
-
-Tube settlers add inclined surfaces that shorten the distance a particle must fall, increasing the effective settling capacity of the basin.
-
-### 49: Sedimentation basins and tube settlers (hard)
-
-A rising sludge blanket carrying floc over the basin weirs most likely indicates what?
-
-- **A.** A basin that has too much detention time
-- **B.** A coagulant dose that is just right
-- **C.** Overloading or poor settling in the basin
-- **D.** A filter that needs to be backwashed
-
-**Answer: C. Overloading or poor settling in the basin**
-
-Floc carrying over the weirs signals the basin is overloaded or settling poorly, so the operator checks flow, dose, and sludge level.
-
-### 50: Sedimentation basins and tube settlers (easy)
-
-Sedimentation removes floc from water by what mechanism?
-
-- **A.** Adsorption
-- **B.** Oxidation
-- **C.** Filtration
-- **D.** Gravity
-
-**Answer: D. Gravity**
-
-In sedimentation, the heavier coagulated floc settles out of the slowly moving water under gravity before the water reaches the filters.
-
-### 51: Sedimentation basins and tube settlers (medium)
-
-Why does a sedimentation basin need periodic sludge removal?
-
-- **A.** Old sludge takes up space and goes septic
-- **B.** Sludge adds alkalinity that wastes chemical
-- **C.** Sludge raises the chlorine residual
-- **D.** Clean floors let the water flow uphill
-
-**Answer: A. Old sludge takes up space and goes septic**
-
-Settled sludge takes up volume and can turn septic, causing taste, odor, and quality problems, so it is removed on a schedule.
-
-### 52: Sedimentation and solids-contact units (medium)
-
-Weir overflow rate is watched on a settling basin because an excessive rate does what?
-
-- **A.** Lets sludge pack too tightly
-- **B.** Pulls floc over the weirs
-- **C.** Holds the water too long
-- **D.** Lowers the settled turbidity
-
-**Answer: B. Pulls floc over the weirs**
-
-Too high a weir loading pulls floc over the launders, degrading settled quality.
-
-### 53: Sedimentation and solids-contact units (hard)
-
-Density currents from temperature or solids differences in a settling basin tend to do what?
-
-- **A.** Improve settling
-- **B.** Remove dissolved salts
-- **C.** Cause short-circuiting
-- **D.** Add oxygen to sludge
-
-**Answer: C. Cause short-circuiting**
-
-Density currents create preferential paths, short-circuiting the basin.
-
-### 54: Sedimentation and solids-contact units (hard)
-
-Floc that settles well in a jar but poorly in the basin points to what kind of problem?
-
-- **A.** A jar that was mixed too long
-- **B.** Basin flow, not the chemistry
-- **C.** A coagulant that has expired
-- **D.** Raw water that is too clear
-
-**Answer: B. Basin flow, not the chemistry**
-
-Good jar chemistry with poor basin settling implicates hydraulics like short-circuiting.
-
-### 55: Sedimentation and solids-contact units (medium)
-
-Settled turbidity is higher at one of two identical basins. What should be checked first?
-
-- **A.** How the flow is split between them
-- **B.** The brand of the coagulant
-- **C.** The level in the elevated tank
-- **D.** The hardness of the raw water
-
-**Answer: A. How the flow is split between them**
-
-Uneven flow overloads one basin. The operator compares inlet gates, weir levels and sludge depth.
-
-### 56: Enhanced and advanced coagulation (hard)
-
-On windy days, floc spills over one side of a large open sedimentation basin. What should the operator suspect?
-
-- **A.** A coagulant dose that is too low for the raw water
-- **B.** A sludge collector that is running too slowly
-- **C.** A change in the raw water's alkalinity
-- **D.** Wind-driven currents that short-circuit the basin
-
-**Answer: D. Wind-driven currents that short-circuit the basin**
-
-Wind across a large open basin sets up surface currents that carry floc to the weirs. Baffles, covers or better inlet flow control reduce it.
-
-### 57: Recognizing and correcting sedimentation and floc problems (hard)
-
-Large, fast-settling floc that still leaves high turbidity after filtration suggests what?
-
-- **A.** A raw-water intake problem
-- **B.** A flash mixing problem
-- **C.** A filtration problem
-- **D.** A sludge removal problem
-
-**Answer: C. A filtration problem**
-
-Good floc with high filtered turbidity shifts the focus to the filters, since settling appears to be working but filtration is not.
-
-### 58: Recognizing and correcting sedimentation and floc problems (hard)
+### 40: Recognizing and correcting sedimentation and floc problems (hard)
 
 Why does cold water often require a coagulation adjustment?
 
@@ -758,668 +524,902 @@ Why does cold water often require a coagulation adjustment?
 
 Cold water increases viscosity and slows the chemistry, so floc forms and settles more slowly and the dose or process may need adjusting.
 
-### 59: Clarification and Sedimentation (hard)
+### 41: Recognizing and correcting sedimentation and floc problems (hard)
+
+Large, fast-settling floc that still leaves high turbidity after filtration suggests what?
+
+- **A.** A sludge removal problem
+- **B.** A flash mixing problem
+- **C.** A raw-water intake problem
+- **D.** A filtration problem
+
+**Answer: D. A filtration problem**
+
+Good floc with high filtered turbidity shifts the focus to the filters, since settling appears to be working but filtration is not.
+
+### 42: Sedimentation and solids-contact units (medium)
+
+Settled turbidity is higher at one of two identical basins. What should be checked first?
+
+- **A.** The brand of the coagulant
+- **B.** How the flow is split between them
+- **C.** The level in the elevated tank
+- **D.** The hardness of the raw water
+
+**Answer: B. How the flow is split between them**
+
+Uneven flow overloads one basin. The operator compares inlet gates, weir levels and sludge depth.
+
+### 43: Sedimentation and solids-contact units (hard)
+
+Floc that settles well in a jar but poorly in the basin points to what kind of problem?
+
+- **A.** Basin flow, not the chemistry
+- **B.** A coagulant that has expired
+- **C.** A jar that was mixed too long
+- **D.** Raw water that is too clear
+
+**Answer: A. Basin flow, not the chemistry**
+
+Good jar chemistry with poor basin settling implicates hydraulics like short-circuiting.
+
+### 44: Sedimentation performance and hydraulics (medium)
+
+Tube or plate settlers increase a basin's capacity by doing what?
+
+- **A.** Adding chemical feed points along the basin
+- **B.** Raising the speed of the water in the basin
+- **C.** Adding settling area in the same space
+- **D.** Heating the water to lower its viscosity
+
+**Answer: C. Adding settling area in the same space**
+
+Inclined tubes or plates add effective settling area within the basin, letting it clarify more flow in the same footprint.
+
+### 45: Sedimentation performance and hydraulics (hard)
+
+Surface overflow rate in a sedimentation basin relates flow to what?
+
+- **A.** The basin's depth at the outlet weir
+- **B.** The volume of sludge on the floor
+- **C.** The basin's plan surface area
+- **D.** The total length of the outlet weir
+
+**Answer: C. The basin's plan surface area**
+
+Surface overflow rate is flow divided by basin surface area, and particles settle well when their settling velocity exceeds it.
+
+### 46: Sedimentation performance and hydraulics (hard)
+
+In an upflow solids-contact clarifier, the sludge blanket serves what role?
+
+- **A.** It stores chlorine for contact time
+- **B.** It filters rising water through floc
+- **C.** It adds oxygen to the raw water
+- **D.** It measures the flow through the unit
+
+**Answer: B. It filters rising water through floc**
+
+Rising water passes through a suspended sludge blanket, and contact with existing floc helps capture new particles.
+
+### 47: Enhanced and advanced coagulation (hard)
+
+On windy days, floc spills over one side of a large open sedimentation basin. What should the operator suspect?
+
+- **A.** Wind-driven currents that short-circuit the basin
+- **B.** A change in the raw water's alkalinity
+- **C.** A sludge collector that is running too slowly
+- **D.** A coagulant dose that is too low for the raw water
+
+**Answer: A. Wind-driven currents that short-circuit the basin**
+
+Wind across a large open basin sets up surface currents that carry floc to the weirs. Baffles, covers or better inlet flow control reduce it.
+
+### 48: Sedimentation and clarification (hard)
+
+Short-circuiting is suspected in a sedimentation basin. What symptom best supports that conclusion?
+
+- **A.** High head loss through the filters after backwash
+- **B.** Clear effluent and a slowly rising sludge blanket
+- **C.** A steady rise in the pH of the settled water
+- **D.** Floc carryover and a short measured detention time
+
+**Answer: D. Floc carryover and a short measured detention time**
+
+Short-circuiting lowers effective detention and carries floc over the weirs, so floc carryover with low detention time is the tell.
+
+### 49: Sedimentation and clarification (medium)
+
+Weir loading on a settling basin is kept within limits chiefly to prevent what?
+
+- **A.** Low velocity that lets algae grow on the weir plates
+- **B.** Dense sludge that the collectors are unable to move
+- **C.** High upflow velocity that lifts floc over the weir
+- **D.** Warm water that enters at the top of the basin
+
+**Answer: C. High upflow velocity that lifts floc over the weir**
+
+Overloaded weirs create high local upflow that resuspends and carries floc over, so loading is held within design limits.
+
+### 50: Sedimentation and clarification (medium)
+
+Dissolved air flotation is chosen over sedimentation mainly for which water?
+
+- **A.** Clear groundwater with high hardness
+- **B.** Water with a high level of dissolved nitrate
+- **C.** Heavy silt and sand from a flooded river
+- **D.** Light floc and algae that settle poorly
+
+**Answer: D. Light floc and algae that settle poorly**
+
+DAF suits light, buoyant solids such as algal floc, which float with fine bubbles rather than settling by gravity.
+
+### 51: Sedimentation and clarification (medium)
+
+Sludge is drawn from a sedimentation basin on a schedule to prevent what outcome?
+
+- **A.** Solids turning septic and rising into the flow
+- **B.** Solids drying out and hardening on the floor
+- **C.** The basin floating when the water table is high
+- **D.** Coagulant building up to a toxic concentration
+
+**Answer: A. Solids turning septic and rising into the flow**
+
+Solids left too long go anaerobic and can resuspend, degrading water quality, so sludge is removed on a planned schedule.
+
+### 52: Clarification and Sedimentation (hard)
 
 A cold storm inflow forms a dense cold layer along the clarifier floor that rises near the outlet, though jars settle well. What should the operator target first?
 
 - **A.** Excessive late-stage shear breaking the floc
-- **B.** An underfed coagulant pump producing weak floc
+- **B.** An inlet density current carrying floc toward the outlet
 - **C.** Sludge rising from the floor because of gas trapped in it
-- **D.** An inlet density current carrying floc toward the outlet
+- **D.** An underfed coagulant pump producing weak floc
 
-**Answer: D. An inlet density current carrying floc toward the outlet**
+**Answer: B. An inlet density current carrying floc toward the outlet**
 
 Colder, denser influent can travel along the floor and rise near the outlet, carrying floc past the settling zone.
 
-### 60: Clarification and Sedimentation (easy)
-
-After a coagulant change, settled water clarifies well but the operator wants to confirm the right dose before committing. What tool gives a quick comparison of doses?
-
-- **A.** A jar test on current raw water at several doses
-- **B.** A tracer study of the flocculation basin at peak flow
-- **C.** A check of the clearwell chlorine residual
-- **D.** A single grab sample of the finished water
-
-**Answer: A. A jar test on current raw water at several doses**
-
-A jar test on current raw water compares candidate doses and shows floc formation and settling under present conditions.
-
-### 61: Clarification and Sedimentation (medium)
-
-An operator notices the sedimentation basin performs worse on very windy days, with surface currents disturbing the settling zone. What design or operating feature helps?
-
-- **A.** Feeding more coagulant only on windy days
-- **B.** Raising the basin flow to overcome the wind
-- **C.** Baffling or wind protection to limit surface current disturbance
-- **D.** Lowering the outlet weirs to draw water from deeper in the basin
-
-**Answer: C. Baffling or wind protection to limit surface current disturbance**
-
-Wind can set up surface currents that disrupt settling, so baffling or shelter helps maintain quiescent conditions in the basin.
-
-### 62: Clarification and Sedimentation (medium)
-
-A plant adds a coagulant aid and sees better settling but also faster filter clogging. How should the operator balance the two effects?
-
-- **A.** Add the aid only in the clearwell after filtration
-- **B.** Raise the filtration rate so the clogging solids move through the bed
-- **C.** Maximize the aid dose for the best possible settling
-- **D.** Optimize the aid dose to keep settling gains without quick clogging
-
-**Answer: D. Optimize the aid dose to keep settling gains without quick clogging**
-
-The aid dose is optimized so settling improvements do not come at the cost of rapid filter clogging, balancing the two effects.
-
-### 63: Clarification and Sedimentation (medium)
-
-After an inlet baffle is damaged, tracer appears at the sedimentation outlet much earlier than expected though volume and flow are unchanged. What does that indicate?
-
-- **A.** A portion of the flow is recirculating near the inlet
-- **B.** A portion of the flow is short-circuiting the basin
-- **C.** The average settling velocity of floc has increased
-- **D.** The sludge blanket is storing more incoming solids
-
-**Answer: B. A portion of the flow is short-circuiting the basin**
-
-Early tracer arrival means some water takes a faster route to the outlet, so the nominal detention time can remain unchanged even with short-circuiting.
-
-### 64: Clarification and Sedimentation (easy)
-
-What does a filter remove that a settling basin leaves behind?
-
-- **A.** Fine floc particles
-- **B.** Dissolved salt
-- **C.** Dissolved oxygen
-- **D.** Water hardness
-
-**Answer: A. Fine floc particles**
-
-Filtration is the polishing step after sedimentation.
-
-### 65: Clarification and Sedimentation (medium)
+### 53: Clarification and Sedimentation (medium)
 
 A trainee asks why sedimentation precedes filtration at a surface water plant. What is the main benefit?
 
-- **A.** It strips dissolved gases before filtration
-- **B.** It raises the water's hardness before filtration
-- **C.** It lets the plant run without adding any coagulant
-- **D.** It removes most solids so filters are not overloaded
+- **A.** It lets the plant run without adding any coagulant
+- **B.** It strips dissolved gases before filtration
+- **C.** It removes most solids so filters are not overloaded
+- **D.** It raises the water's hardness before filtration
 
-**Answer: D. It removes most solids so filters are not overloaded**
+**Answer: C. It removes most solids so filters are not overloaded**
 
 Sedimentation removes most settleable solids so the filters receive a lighter load and run longer.
 
+### 54: Clarification and Sedimentation (medium)
+
+Why are sedimentation basins cleaned even when effluent looks good?
+
+- **A.** Sludge makes the water too soft
+- **B.** Built-up sludge cuts settling volume
+- **C.** Clean walls raise the chlorine dose
+- **D.** Empty basins use less electricity
+
+**Answer: B. Built-up sludge cuts settling volume**
+
+Sludge takes up space, can go septic and may be scoured during high flow.
+
+### 55: Clarification and Sedimentation (medium)
+
+A plant adds a coagulant aid and sees better settling but also faster filter clogging. How should the operator balance the two effects?
+
+- **A.** Optimize the aid dose to keep settling gains without quick clogging
+- **B.** Add the aid only in the clearwell after filtration
+- **C.** Raise the filtration rate so the clogging solids move through the bed
+- **D.** Maximize the aid dose for the best possible settling
+
+**Answer: A. Optimize the aid dose to keep settling gains without quick clogging**
+
+The aid dose is optimized so settling improvements do not come at the cost of rapid filter clogging, balancing the two effects.
+
+### 56: Clarification and Sedimentation (medium)
+
+A sedimentation basin's surface overflow rate rises after flow increases. What effect does a higher overflow rate tend to have on settling?
+
+- **A.** It reliably improves the capture of fine floc
+- **B.** It lowers the basin's chlorine demand
+- **C.** It shortens the time needed for coagulant to disperse
+- **D.** It can carry smaller or lighter floc into the outlet
+
+**Answer: D. It can carry smaller or lighter floc into the outlet**
+
+A higher overflow rate reduces the time and area for settling, so lighter floc can be carried toward the outlet.
+
+### 57: Clarification and Sedimentation (medium)
+
+A clarifier uses a sludge blanket for contact clarification. What happens if the blanket is allowed to rise too high?
+
+- **A.** The raw-water turbidity falls sharply
+- **B.** The blanket improves disinfection in the clearwell
+- **C.** Solids can carry over into the settled water
+- **D.** The chlorine residual rises on its own
+
+**Answer: C. Solids can carry over into the settled water**
+
+A blanket that rises too high can carry solids into the settled water, so withdrawal keeps it below the outlet zone.
+
+### 58: Clarification and Sedimentation (medium)
+
+A plant doubles its flow through the same settling basins. What happens to the surface overflow rate and the detention time?
+
+- **A.** The rate is cut in half, and the time doubles
+- **B.** The rate doubles, and the time is cut in half
+- **C.** Both double, since each depends on the flow
+- **D.** Both are cut in half, since the basin is the same
+
+**Answer: B. The rate doubles, and the time is cut in half**
+
+Overflow rate is flow over area, and detention time is volume over flow.
+
+### 59: Clarification and Sedimentation (hard)
+
+A solids-contact clarifier's blanket is light and will not form after a cold front. What may help build it?
+
+- **A.** Raise the upflow rate until the blanket starts to lift
+- **B.** Drain the sludge cone more often than on a normal day
+- **C.** Shut the coagulant off until the water has warmed up
+- **D.** Add a weighting agent or raise the solids recirculation
+
+**Answer: D. Add a weighting agent or raise the solids recirculation**
+
+Heavier or more numerous solids help the blanket hold together in cold, thin floc conditions.
+
+### 60: Clarification and Sedimentation (medium)
+
+Two operators disagree on whether a basin is overloaded. Which pair of numbers settles it?
+
+- **A.** Overflow rate at present flow and the design rate
+- **B.** Water temperature today and on the same day last year
+- **C.** Hours since the last cleaning and the age of the basin
+- **D.** Chlorine residual at the inlet and at the outlet
+
+**Answer: A. Overflow rate at present flow and the design rate**
+
+Comparing the actual rate with the design rate shows whether the basin is beyond its limit.
+
+### 61: Clarification and Sedimentation (hard)
+
+In a rectangular basin, sludge is found deepest in the last third of the tank. What does this suggest?
+
+- **A.** The basin has more depth than the present flow requires
+- **B.** Floc is settling early, from a heavy coagulant dose
+- **C.** Floc is settling late, from high velocity or light floc
+- **D.** The collector is running faster than its design speed
+
+**Answer: C. Floc is settling late, from high velocity or light floc**
+
+Most sludge should fall near the inlet end. A far-end deposit means solids are being carried down the basin.
+
+### 62: Clarification and Sedimentation (medium)
+
+Flow to four basins is split by gates that were set by eye. What is the best way to confirm an even split?
+
+- **A.** Feel the vibration of each of the inlet pipes
+- **B.** Count the turns on each of the gate stems
+- **C.** Compare the color of the water at each inlet
+- **D.** Measure the flow or weir head at each basin
+
+**Answer: D. Measure the flow or weir head at each basin**
+
+Gate position does not show flow. A measured head or flow does.
+
+### 63: Clarification and Sedimentation (hard)
+
+What limits how fast a plate settler can be loaded?
+
+- **A.** The length of the channel that feeds the basin
+- **B.** The rise rate through the projected plate area
+- **C.** The slope of the walls in the sludge hopper
+- **D.** The chlorine residual in the water at the inlet
+
+**Answer: B. The rise rate through the projected plate area**
+
+Capacity depends on flow divided by the horizontal projection of all of the plates.
+
+### 64: Clarification and Sedimentation (hard)
+
+A basin's outlet launders draw evenly, but floc still lifts near the outlet wall. Which current is the likely cause?
+
+- **A.** A density current that rises at the end wall
+- **B.** A cross current made by the inlet diffuser wall
+- **C.** A back current from the high service pump suction
+- **D.** A thermal current made by the sludge collector motor
+
+**Answer: A. A density current that rises at the end wall**
+
+Colder or heavier water runs along the floor, hits the end wall and turns up toward the launders.
+
+### 65: Clarification and Sedimentation (hard)
+
+A plant uses dissolved air flotation for a colored, low-turbidity surface water. Which operating value matters most?
+
+- **A.** The size of the sand grains in the filters downstream
+- **B.** The speed of the scraper chain along the floor
+- **C.** The depth of the sludge hopper at the inlet end
+- **D.** The recycle rate and pressure that make the bubbles
+
+**Answer: D. The recycle rate and pressure that make the bubbles**
+
+Flotation works only when enough fine bubbles are released to lift the light floc.
+
 ### 66: Clarification and Sedimentation (medium)
 
-What is the purpose of tube settlers?
+A basin is put back in service after cleaning. Why is it filled with chlorinated water and wasted first?
 
-- **A.** To collect samples from the basin floor
-- **B.** To add settling area in the same basin
-- **C.** To feed chemicals at several depths
-- **D.** To warm the water before filtration
+- **A.** To lower the temperature of the inlet channel
+- **B.** To disinfect surfaces that workers have touched
+- **C.** To test whether the sludge pump can be primed
+- **D.** To give the concrete time to soak up the water
 
-**Answer: B. To add settling area in the same basin**
+**Answer: B. To disinfect surfaces that workers have touched**
 
-Inclined tubes give particles a short distance to settle, so more flow can be treated.
+People and tools have been inside, so the basin is disinfected before it treats water again.
 
-### 67: Advanced coagulation: zeta potential and particle forces (hard)
-
-Zeta potential is used in advanced coagulation to indicate what?
-
-- **A.** How much calcium is dissolved in the water
-- **B.** How much chlorine the water will use
-- **C.** How well particle charges are neutralized
-- **D.** How quickly the filters are losing head
-
-**Answer: C. How well particle charges are neutralized**
-
-Zeta potential measures the residual surface charge on particles, so a value near zero indicates good charge neutralization for coagulation.
-
-### 68: Advanced coagulation: zeta potential and particle forces (hard)
-
-Why does an operator monitoring zeta potential adjust coagulant toward a target range?
-
-- **A.** Near-zero charge gives the best particle aggregation
-- **B.** A high negative charge makes particles settle fastest
-- **C.** A wide swing in charge improves disinfection
-- **D.** A high positive charge gives the longest filter runs
-
-**Answer: A. Near-zero charge gives the best particle aggregation**
-
-Driving zeta potential toward a small, near-zero value reduces repulsion so particles aggregate, which guides fine coagulant-dose control.
-
-### 69: Advanced coagulation: zeta potential and particle forces (hard)
-
-Van der Waals forces matter in coagulation because they do what?
-
-- **A.** Dissolve the coagulant before it can react
-- **B.** Lift light floc to the surface of the basin
-- **C.** Repel like-charged particles so they stay apart
-- **D.** Attract destabilized particles so they can aggregate
-
-**Answer: D. Attract destabilized particles so they can aggregate**
-
-Once charge repulsion is reduced, short-range Van der Waals attraction lets destabilized particles come together and aggregate into floc.
-
-### 70: Coagulation aids and mixing control (medium)
-
-A coagulant aid polymer improves floc mainly by doing what?
-
-- **A.** Raising the pH of the settled water
-- **B.** Bridging small particles into floc
-- **C.** Lowering the water's viscosity
-- **D.** Dissolving the metal hydroxide floc
-
-**Answer: B. Bridging small particles into floc**
-
-A high-molecular-weight polymer bridges destabilized particles into larger, tougher floc that settles and filters better.
-
-### 71: Coagulation aids and mixing control (hard)
-
-Ferric coagulant is sometimes chosen over alum in cold water for what reason?
-
-- **A.** It forms dense floc over a wide pH range
-- **B.** It adds alkalinity as it reacts
-- **C.** It works without any rapid mixing
-- **D.** It leaves no sludge in the basins
-
-**Answer: A. It forms dense floc over a wide pH range**
-
-Ferric salts often floc well across a wider pH range and in cold water, which can outperform alum under those conditions.
-
-### 72: Coagulation aids and mixing control (medium)
-
-Flash or rapid mixing is applied right after coagulant addition to do what?
-
-- **A.** Give floc time to grow to a large size
-- **B.** Let the coagulant settle to the floor
-- **C.** Disperse the coagulant before it reacts
-- **D.** Strip carbon dioxide from the raw water
-
-**Answer: C. Disperse the coagulant before it reacts**
-
-Rapid mix disperses the coagulant uniformly in a second or two so charge neutralization happens before the chemistry is wasted.
-
-### 73: Coagulation aids and mixing control (hard)
-
-Tapering the mixing energy down through successive flocculation stages serves what purpose?
-
-- **A.** It keeps chlorine from escaping to the air
-- **B.** It grows floc without tearing it apart
-- **C.** It heats the water evenly in each stage
-- **D.** It saves power by stopping the final mixer
-
-**Answer: B. It grows floc without tearing it apart**
-
-High energy first forms small floc, then lower energy lets it grow without shearing the fragile aggregates apart.
-
-### 74: Coagulation aids and mixing control (hard)
-
-Sweep-floc coagulation removes particles mainly by which mechanism?
-
-- **A.** Trapping them in a metal hydroxide
-- **B.** Repelling them with a strong like charge
-- **C.** Floating them to the top with fine air
-- **D.** Dissolving them in a low-pH solution
-
-**Answer: A. Trapping them in a metal hydroxide**
-
-At higher doses a metal hydroxide precipitate forms and enmeshes particles, sweeping them down as it settles.
-
-### 75: Flash mix, flocculation and basin hydraulics (medium)
-
-Dosing a coagulant aid at flocculation rather than at flash mix is meant to do what?
-
-- **A.** Remove dissolved gases
-- **B.** Kill algae in the basin
-- **C.** Lower the raw-water pH
-- **D.** Make the floc stronger
-
-**Answer: D. Make the floc stronger**
-
-A flocculation-stage aid bridges and weights floc, improving settling and filterability.
-
-### 76: Flash mix, flocculation and basin hydraulics (medium)
-
-The flash mixer disperses coagulant in a fraction of a second so that what occurs?
-
-- **A.** It leaves the water before it reacts
-- **B.** It has time to settle to the floor
-- **C.** It reaches particles as it reacts
-- **D.** It warms the water for filtration
-
-**Answer: C. It reaches particles as it reacts**
-
-Rapid dispersion spreads coagulant to every particle in the brief hydrolysis window.
-
-### 77: Flash mix, flocculation and basin hydraulics (medium)
-
-Floc looks good leaving the last flocculator but is broken at the settling basin inlet. What is a likely cause?
-
-- **A.** Too much alkalinity in the raw water
-- **B.** A sludge blanket that is too low
-- **C.** High velocity in the connecting channel
-- **D.** Too little chlorine in the basin
-
-**Answer: C. High velocity in the connecting channel**
-
-Floc can be sheared by fast flow, sharp turns or a drop between the two basins.
-
-### 78: Flash mix, flocculation and basin hydraulics (medium)
-
-Floc carryover from a flocculation basin with dead zones is best corrected by doing what?
-
-- **A.** Lowering the water temperature
-- **B.** Improving the baffles or mixing
-- **C.** Turning off half of the mixers
-- **D.** Raising the flow through the basin
-
-**Answer: B. Improving the baffles or mixing**
-
-Dead zones cut effective volume; better baffling restores detention and settling.
-
-### 79: Enhanced and advanced coagulation (hard)
-
-Jar tests show good floc but high settled turbidity at the chosen dose. The operator should suspect what?
-
-- **A.** A filter backwash rate that is too low to clean the bed
-- **B.** A jar tester that was run at the plant's own mixing speed
-- **C.** A coagulant dose that is far too low for the turbidity
-- **D.** Poor flash-mix or flocculation energy, not the dose
-
-**Answer: D. Poor flash-mix or flocculation energy, not the dose**
-
-Good floc that will not settle points to mixing or flocculation energy or basin hydraulics, not simply the coagulant dose.
-
-### 80: Enhanced and advanced coagulation (hard)
-
-In charge-neutralization coagulation the operator drives zeta potential toward what?
-
-- **A.** A value near zero, so that particles can come together
-- **B.** A strongly positive value, so that charges fully reverse
-- **C.** The same value that was measured in the raw water
-- **D.** A strongly negative value, so that particles stay apart
-
-**Answer: A. A value near zero, so that particles can come together**
-
-Near-zero zeta potential means surface charge is neutralized, so particles can overcome repulsion and aggregate into settleable floc.
-
-### 81: Enhanced and advanced coagulation (hard)
-
-Ballasted (microsand) flocculation is selected mainly to achieve what?
-
-- **A.** Floc light enough to float to the surface for skimming
-- **B.** Coagulation without any chemical feed ahead of the basin
-- **C.** Removal of dissolved salts that alum does not precipitate
-- **D.** Faster settling, so basins can run at high loading rates
-
-**Answer: D. Faster settling, so basins can run at high loading rates**
-
-Microsand gives floc a dense ballast that settles quickly, letting compact basins operate at high surface loading rates.
-
-### 82: Enhanced and advanced coagulation (medium)
-
-If flash-mix energy is too low, coagulation suffers because the coagulant is not what?
-
-- **A.** Settled long enough to leave the bottom of the basin
-- **B.** Dispersed fast enough to destabilize the particles
-- **C.** Heated enough to dissolve in the raw water stream
-- **D.** Diluted enough to pass through the filter media
-
-**Answer: B. Dispersed fast enough to destabilize the particles**
-
-Rapid mixing disperses coagulant before it hydrolyzes, so weak flash-mix energy leaves particles poorly destabilized.
-
-### 83: Coagulation optimization and control (hard)
-
-A plant's settled turbidity worsens though the coagulant dose is unchanged and jar tests look good. What should the operator check next?
-
-- **A.** The age of the media in the slowest filter
-- **B.** The backwash schedule of each of the filters
-- **C.** Mixing energy, flocculation and basin flow
-- **D.** The chlorine feed rate at the clearwell inlet
-
-**Answer: C. Mixing energy, flocculation and basin flow**
-
-Good jar floc with poor plant settling points to mixing, flocculation energy, or basin hydraulics rather than the dose itself.
-
-### 84: Coagulation optimization and control (medium)
-
-A jar test series brackets the alum dose. How does the operator read the best dose from it?
-
-- **A.** The lowest dose that gives good floc and low turbidity
-- **B.** The dose that produces the darkest supernatant
-- **C.** The dose that forms floc of the largest size
-- **D.** The highest dose that does not lower the pH below 7
-
-**Answer: A. The lowest dose that gives good floc and low turbidity**
-
-The best jar-test dose is the lowest that produces good, settleable floc and the lowest residual turbidity, balancing cost and performance.
-
-### 85: Coagulation optimization and control (hard)
-
-A streaming current monitor after the flash mix helps the operator control what?
-
-- **A.** Coagulant dose, from the charge on the particles
-- **B.** Chlorine dose, from the residual at the outlet
-- **C.** Sludge removal, from the depth of the blanket
-- **D.** Filter rate, from the level over the media
-
-**Answer: A. Coagulant dose, from the charge on the particles**
-
-The monitor responds to the net charge left after coagulant is added, so it can warn of an overdose or underdose before settled turbidity changes.
-
-### 86: Coagulation optimization and control (medium)
-
-Raw water turns cold and floc forms slowly. What adjustment does the operator most likely make?
-
-- **A.** Stop sludge removal until the temperature rises
-- **B.** Raise the flow so that the water warms in the basins
-- **C.** Shorten the flocculation time to protect the floc
-- **D.** Increase the coagulant or feed a coagulant aid
-
-**Answer: D. Increase the coagulant or feed a coagulant aid**
-
-Cold water slows coagulation chemistry, so the operator raises dose or adds an aid to restore adequate floc formation.
-
-### 87: Coagulation optimization and control (hard)
-
-About how much alkalinity does each 1 mg/L of alum consume?
-
-- **A.** 10 mg/L as calcium carbonate
-- **B.** 2.5 mg/L as calcium carbonate
-- **C.** 0.5 mg/L as calcium carbonate
-- **D.** 5.0 mg/L as calcium carbonate
-
-**Answer: C. 0.5 mg/L as calcium carbonate**
-
-Alum uses about 0.5 mg/L of alkalinity as calcium carbonate for each 1 mg/L fed, so a high dose in low-alkalinity water can pull the pH down.
-
-### 88: Coagulation and the coagulation/flocculation process (medium)
+### 67: Coagulation and the coagulation/flocculation process (medium)
 
 What is the main difference between coagulation and flocculation?
 
-- **A.** One needs heat; the other needs cold water
-- **B.** One destabilizes; the other builds floc
-- **C.** One uses chemicals; the other uses filters
-- **D.** One takes hours; the other takes seconds
+- **A.** One takes hours; the other takes seconds
+- **B.** One uses chemicals; the other uses filters
+- **C.** One destabilizes; the other builds floc
+- **D.** One needs heat; the other needs cold water
 
-**Answer: B. One destabilizes; the other builds floc**
+**Answer: C. One destabilizes; the other builds floc**
 
 Coagulation destabilizes particles through rapid mixing, while flocculation gently mixes them so they collide and grow into settleable floc.
 
-### 89: Coagulation and the coagulation/flocculation process (medium)
-
-A jar test is run before adjusting coagulant dose for what reason?
-
-- **A.** It measures the bacteria in raw water
-- **B.** It shows the pressure loss in the basins
-- **C.** It sets the depth of the filter media
-- **D.** It finds the best dose on a small scale
-
-**Answer: D. It finds the best dose on a small scale**
-
-A jar test simulates coagulation, flocculation, and settling on the bench so the operator can select an effective dose before full-scale changes.
-
-### 90: Coagulation and the coagulation/flocculation process (medium)
-
-Why is rapid, high-energy mixing used at the point of coagulant addition?
-
-- **A.** To spread the coagulant quickly
-- **B.** To let large floc settle in the mixer
-- **C.** To remove air from the raw water
-- **D.** To warm the coagulant before it is used
-
-**Answer: A. To spread the coagulant quickly**
-
-Flash mixing spreads the coagulant through the water almost instantly so charge neutralization happens uniformly before floc grows.
-
-### 91: Jar testing and coagulant selection (medium)
+### 68: Jar testing and coagulant selection (medium)
 
 A jar test gives good floc but the settled pH has fallen too far. The best fix is what?
 
-- **A.** Add more alum
-- **B.** Add lime or soda ash
+- **A.** Add lime or soda ash
+- **B.** Add more alum
 - **C.** Raise the filter rate
 - **D.** Lower the mixing speed
 
-**Answer: B. Add lime or soda ash**
+**Answer: A. Add lime or soda ash**
 
 Supplementing alkalinity offsets acid the metal coagulant consumes, restoring pH.
 
-### 92: Jar testing and coagulant selection (medium)
+### 69: Jar testing and coagulant selection (medium)
 
 A cationic polymer used as the primary coagulant works chiefly by doing what?
 
 - **A.** Killing bacteria in the floc
-- **B.** Raising the water's hardness
-- **C.** Neutralizing particle charge
-- **D.** Dissolving the clay
+- **B.** Dissolving the clay
+- **C.** Raising the water's hardness
+- **D.** Neutralizing particle charge
 
-**Answer: C. Neutralizing particle charge**
+**Answer: D. Neutralizing particle charge**
 
 A cationic polymer neutralizes negative particle charge, promoting agglomeration.
 
-### 93: Jar testing and coagulant selection (medium)
+### 70: Flash mix, flocculation and basin hydraulics (medium)
 
-In a jar test the lowest dose giving clear, well-settling floc is chosen to do what?
+Floc looks good leaving the last flocculator but is broken at the settling basin inlet. What is a likely cause?
 
-- **A.** Meet goals at a low cost
-- **B.** Use up the oldest chemical first
-- **C.** Make the largest amount of sludge
-- **D.** Raise the pH of the raw water
+- **A.** A sludge blanket that is too low
+- **B.** High velocity in the connecting channel
+- **C.** Too much alkalinity in the raw water
+- **D.** Too little chlorine in the basin
 
-**Answer: A. Meet goals at a low cost**
+**Answer: B. High velocity in the connecting channel**
 
-The optimum jar dose balances clarification against chemical use and sludge output.
+Floc can be sheared by fast flow, sharp turns or a drop between the two basins.
 
-### 94: Jar testing and coagulant selection (medium)
+### 71: Flash mix, flocculation and basin hydraulics (medium)
 
-A jar test run only at plant temperature can mislead when the source turns cold, because cold water does what?
+Floc carryover from a flocculation basin with dead zones is best corrected by doing what?
 
-- **A.** Makes floc grow too fast
-- **B.** Slows floc growth and settling
-- **C.** Uses up the chlorine residual
-- **D.** Removes the need for mixing
+- **A.** Improving the baffles or mixing
+- **B.** Raising the flow through the basin
+- **C.** Turning off half of the mixers
+- **D.** Lowering the water temperature
 
-**Answer: B. Slows floc growth and settling**
+**Answer: A. Improving the baffles or mixing**
 
-Cold water slows coagulation kinetics and settling, so winter doses run higher.
+Dead zones cut effective volume; better baffling restores detention and settling.
 
-### 95: Ballasted flocculation and gradient velocity (hard)
+### 72: Flash mix, flocculation and basin hydraulics (medium)
 
-Ballasted flocculation speeds settling by doing what?
+Dosing a coagulant aid at flocculation rather than at flash mix is meant to do what?
 
-- **A.** Lowering the pH until the floc dissolves and re-forms
-- **B.** Adding air bubbles that carry floc to the surface
-- **C.** Weighting floc with fine media so it settles fast
-- **D.** Heating the water so that floc rises and is skimmed
+- **A.** Lower the raw-water pH
+- **B.** Remove dissolved gases
+- **C.** Make the floc stronger
+- **D.** Kill algae in the basin
 
-**Answer: C. Weighting floc with fine media so it settles fast**
+**Answer: C. Make the floc stronger**
 
-Ballasted flocculation adds fine media such as microsand that weights the floc, producing dense, fast-settling floc in a compact footprint.
+A flocculation-stage aid bridges and weights floc, improving settling and filterability.
 
-### 96: Enhanced coagulation optimization for DBP control (medium)
+### 73: Advanced coagulation: zeta potential and particle forces (hard)
+
+Zeta potential is used in advanced coagulation to indicate what?
+
+- **A.** How quickly the filters are losing head
+- **B.** How well particle charges are neutralized
+- **C.** How much calcium is dissolved in the water
+- **D.** How much chlorine the water will use
+
+**Answer: B. How well particle charges are neutralized**
+
+Zeta potential measures the residual surface charge on particles, so a value near zero indicates good charge neutralization for coagulation.
+
+### 74: Advanced coagulation: zeta potential and particle forces (hard)
+
+Van der Waals forces matter in coagulation because they do what?
+
+- **A.** Attract destabilized particles so they can aggregate
+- **B.** Repel like-charged particles so they stay apart
+- **C.** Lift light floc to the surface of the basin
+- **D.** Dissolve the coagulant before it can react
+
+**Answer: A. Attract destabilized particles so they can aggregate**
+
+Once charge repulsion is reduced, short-range Van der Waals attraction lets destabilized particles come together and aggregate into floc.
+
+### 75: Enhanced coagulation optimization for DBP control (medium)
 
 Lowering pH during enhanced coagulation generally does what to organic removal?
 
-- **A.** Reverses it by turning organics into turbidity
-- **B.** Stops it because metal coagulants need high pH
-- **C.** Has no effect since organics carry no charge
+- **A.** Has no effect since organics carry no charge
+- **B.** Reverses it by turning organics into turbidity
+- **C.** Stops it because metal coagulants need high pH
 - **D.** Improves it within the coagulant's effective range
 
 **Answer: D. Improves it within the coagulant's effective range**
 
 Lowering pH into the coagulant's effective band generally improves removal of natural organic matter during enhanced coagulation.
 
-### 97: Flash mixing and flocculation tanks (medium)
+### 76: Coagulation aids and mixing control (medium)
 
-A flash mixer is designed to do what?
+A coagulant aid polymer improves floc mainly by doing what?
 
-- **A.** Grow large floc over thirty minutes
-- **B.** Spread the coagulant rapidly
-- **C.** Strip gases from the raw water
-- **D.** Settle grit before it reaches the pumps
+- **A.** Dissolving the metal hydroxide floc
+- **B.** Lowering the water's viscosity
+- **C.** Bridging small particles into floc
+- **D.** Raising the pH of the settled water
 
-**Answer: B. Spread the coagulant rapidly**
+**Answer: C. Bridging small particles into floc**
 
-The flash mixer applies brief, intense mixing to spread the coagulant uniformly before the slower flocculation step grows the floc.
+A high-molecular-weight polymer bridges destabilized particles into larger, tougher floc that settles and filters better.
 
-### 98: Flash mixing and flocculation tanks (medium)
+### 77: Coagulation aids and mixing control (hard)
 
-Why is flocculation mixing gentle rather than violent?
+Tapering the mixing energy down through successive flocculation stages serves what purpose?
 
-- **A.** Gentle mixing adds oxygen to the floc
-- **B.** Fast mixing makes the floc too heavy
-- **C.** Violent mixing breaks up floc
-- **D.** Slow mixing kills more bacteria
+- **A.** It saves power by stopping the final mixer
+- **B.** It keeps chlorine from escaping to the air
+- **C.** It grows floc without tearing it apart
+- **D.** It heats the water evenly in each stage
 
-**Answer: C. Violent mixing breaks up floc**
+**Answer: C. It grows floc without tearing it apart**
 
-Gentle mixing lets destabilized particles collide and grow, while violent mixing would shear the fragile floc back into small pieces.
+High energy first forms small floc, then lower energy lets it grow without shearing the fragile aggregates apart.
 
-### 99: Flash mixing and flocculation tanks (hard)
+### 78: Coagulation aids and mixing control (hard)
 
-Tapered flocculation reduces the mixing energy from inlet to outlet for what reason?
+Sweep-floc coagulation removes particles mainly by which mechanism?
 
-- **A.** To let floc grow without shearing
-- **B.** To save chlorine in the last stage
-- **C.** To keep the water at one temperature
-- **D.** To let solids settle in the first stage
+- **A.** Dissolving them in a low-pH solution
+- **B.** Trapping them in a metal hydroxide
+- **C.** Floating them to the top with fine air
+- **D.** Repelling them with a strong like charge
 
-**Answer: A. To let floc grow without shearing**
+**Answer: B. Trapping them in a metal hydroxide**
 
-Tapered mixing applies more energy early to start floc and less energy later so the enlarging, more fragile floc is not sheared apart.
+At higher doses a metal hydroxide precipitate forms and enmeshes particles, sweeping them down as it settles.
 
-### 100: Flash mixing and flocculation tanks (hard)
+### 79: Coagulation aids and mixing control (hard)
 
-A flocculation basin with short-circuiting will show what problem?
+Ferric coagulant is sometimes chosen over alum in cold water for what reason?
 
-- **A.** All of the water stays longer than planned
-- **B.** The coagulant turns back into a powder
-- **C.** The mixers use less power than normal
-- **D.** Some water leaves with poor floc
+- **A.** It works without any rapid mixing
+- **B.** It leaves no sludge in the basins
+- **C.** It adds alkalinity as it reacts
+- **D.** It forms dense floc over a wide pH range
 
-**Answer: D. Some water leaves with poor floc**
+**Answer: D. It forms dense floc over a wide pH range**
 
-Short-circuiting lets some water pass through quickly without enough mixing time, so its floc is poorly formed and carries over.
+Ferric salts often floc well across a wider pH range and in cold water, which can outperform alum under those conditions.
 
-### 101: Principles of supervision and staff development (medium)
+### 80: Enhanced and advanced coagulation (hard)
 
-A core principle of supervising operations staff is what?
+Jar tests show good floc but high settled turbidity at the chosen dose. The operator should suspect what?
 
-- **A.** Clear direction and accountability
-- **B.** Frequent changes of the rules
-- **C.** Strict silence about mistakes
-- **D.** Equal work for each skill level
+- **A.** Poor flash-mix or flocculation energy, not the dose
+- **B.** A jar tester that was run at the plant's own mixing speed
+- **C.** A filter backwash rate that is too low to clean the bed
+- **D.** A coagulant dose that is far too low for the turbidity
 
-**Answer: A. Clear direction and accountability**
+**Answer: A. Poor flash-mix or flocculation energy, not the dose**
 
-Effective supervision provides clear direction, training, and accountability so staff operate the plant safely and consistently.
+Good floc that will not settle points to mixing or flocculation energy or basin hydraulics, not simply the coagulant dose.
 
-### 102: Principles of supervision and staff development (medium)
+### 81: Enhanced and advanced coagulation (hard)
 
-Why does a supervisor document staff training and certifications?
+In charge-neutralization coagulation the operator drives zeta potential toward what?
 
-- **A.** To shorten the time needed for shift change
-- **B.** To confirm that operators are qualified
-- **C.** To replace the need for refresher courses
-- **D.** To compare staff with those at other plants
+- **A.** A strongly positive value, so that charges fully reverse
+- **B.** The same value that was measured in the raw water
+- **C.** A strongly negative value, so that particles stay apart
+- **D.** A value near zero, so that particles can come together
 
-**Answer: B. To confirm that operators are qualified**
+**Answer: D. A value near zero, so that particles can come together**
 
-Documenting training and certification confirms staff are qualified and that the system meets operator-certification requirements.
+Near-zero zeta potential means surface charge is neutralized, so particles can overcome repulsion and aggregate into settleable floc.
+
+### 82: Enhanced and advanced coagulation (hard)
+
+Ballasted (microsand) flocculation is selected mainly to achieve what?
+
+- **A.** Floc light enough to float to the surface for skimming
+- **B.** Faster settling, so basins can run at high loading rates
+- **C.** Removal of dissolved salts that alum does not precipitate
+- **D.** Coagulation without any chemical feed ahead of the basin
+
+**Answer: B. Faster settling, so basins can run at high loading rates**
+
+Microsand gives floc a dense ballast that settles quickly, letting compact basins operate at high surface loading rates.
+
+### 83: Enhanced and advanced coagulation (medium)
+
+If flash-mix energy is too low, coagulation suffers because the coagulant is not what?
+
+- **A.** Diluted enough to pass through the filter media
+- **B.** Settled long enough to leave the bottom of the basin
+- **C.** Dispersed fast enough to destabilize the particles
+- **D.** Heated enough to dissolve in the raw water stream
+
+**Answer: C. Dispersed fast enough to destabilize the particles**
+
+Rapid mixing disperses coagulant before it hydrolyzes, so weak flash-mix energy leaves particles poorly destabilized.
+
+### 84: Coagulation optimization and control (medium)
+
+Raw water turns cold and floc forms slowly. What adjustment does the operator most likely make?
+
+- **A.** Increase the coagulant or feed a coagulant aid
+- **B.** Stop sludge removal until the temperature rises
+- **C.** Shorten the flocculation time to protect the floc
+- **D.** Raise the flow so that the water warms in the basins
+
+**Answer: A. Increase the coagulant or feed a coagulant aid**
+
+Cold water slows coagulation chemistry, so the operator raises dose or adds an aid to restore adequate floc formation.
+
+### 85: Coagulation optimization and control (medium)
+
+An operator sets flash-mix intensity. What is the governing aim of that setting?
+
+- **A.** Disperse the coagulant within seconds
+- **B.** Keep settled solids off the basin floor
+- **C.** Strip carbon dioxide from the raw water
+- **D.** Grow the floc to its final settling size
+
+**Answer: A. Disperse the coagulant within seconds**
+
+Flash mixing must disperse coagulant rapidly to destabilize particles before the coagulant hydrolyzes and loses effectiveness.
+
+### 86: Coagulation optimization and control (medium)
+
+A jar test series brackets the alum dose. How does the operator read the best dose from it?
+
+- **A.** The dose that produces the darkest supernatant
+- **B.** The highest dose that does not lower the pH below 7
+- **C.** The dose that forms floc of the largest size
+- **D.** The lowest dose that gives good floc and low turbidity
+
+**Answer: D. The lowest dose that gives good floc and low turbidity**
+
+The best jar-test dose is the lowest that produces good, settleable floc and the lowest residual turbidity, balancing cost and performance.
+
+### 87: Coagulation optimization and control (hard)
+
+A streaming current monitor after the flash mix helps the operator control what?
+
+- **A.** Sludge removal, from the depth of the blanket
+- **B.** Filter rate, from the level over the media
+- **C.** Coagulant dose, from the charge on the particles
+- **D.** Chlorine dose, from the residual at the outlet
+
+**Answer: C. Coagulant dose, from the charge on the particles**
+
+The monitor responds to the net charge left after coagulant is added, so it can warn of an overdose or underdose before settled turbidity changes.
+
+### 88: Coagulation optimization and control (hard)
+
+About how much alkalinity does each 1 mg/L of alum consume?
+
+- **A.** 5.0 mg/L as calcium carbonate
+- **B.** 0.5 mg/L as calcium carbonate
+- **C.** 2.5 mg/L as calcium carbonate
+- **D.** 10 mg/L as calcium carbonate
+
+**Answer: B. 0.5 mg/L as calcium carbonate**
+
+Alum uses about 0.5 mg/L of alkalinity as calcium carbonate for each 1 mg/L fed, so a high dose in low-alkalinity water can pull the pH down.
+
+### 89: Coagulation and Flocculation (medium)
+
+An operator notices floc that floats rather than settles, with tiny gas bubbles attached. What property is making the floc buoyant?
+
+- **A.** Attached gas bubbles raising the aggregate density
+- **B.** A rise in the water's alkalinity at the outlet
+- **C.** A sudden rise in the floc's settling velocity
+- **D.** Attached gas bubbles lowering the aggregate density
+
+**Answer: D. Attached gas bubbles lowering the aggregate density**
+
+Gas bubbles attached to floc reduce the effective density of the aggregate, making it float instead of settle.
+
+### 90: Coagulation and Flocculation (medium)
+
+What is the usual effect of a polymer overdose ahead of filters?
+
+- **A.** Sticky media and fast head loss
+- **B.** Clear water and very long runs
+- **C.** Low head loss and high pH
+- **D.** Loss of sand through the underdrain
+
+**Answer: A. Sticky media and fast head loss**
+
+Extra polymer coats the media and can form mudballs.
+
+### 91: Coagulation and Flocculation (hard)
+
+Raw water pH is 9.2 from algae in the afternoon. What effect may this have on alum?
+
+- **A.** Better floc at half of the usual dose
+- **B.** Poor floc and more dissolved aluminum
+- **C.** Faster settling with no sludge
+- **D.** No effect since alum works at any pH
+
+**Answer: B. Poor floc and more dissolved aluminum**
+
+Alum works best at about pH 6 to 7.5. High pH leaves more aluminum in solution.
+
+### 92: Coagulation and Flocculation (medium)
+
+Two reservoirs supply a plant. One is clear with low organic content, and the other is colored with higher organics. Which raw water is likely to need more coagulant for a given clarity?
+
+- **A.** Both waters need the same coagulant dose
+- **B.** The clear water with low organic content
+- **C.** The colored water with higher organic content
+- **D.** Coagulant demand does not depend on organics
+
+**Answer: C. The colored water with higher organic content**
+
+Higher organic content and color generally raise coagulant demand because more coagulant is needed to destabilize and remove that material.
+
+### 93: Coagulation and Flocculation (medium)
+
+Source water in a Florida river turns dark brown after heavy rain, but its turbidity stays low. What does the color come from?
+
+- **A.** Natural organic matter washed from swamps
+- **B.** Iron bacteria that grow on the intake screen
+- **C.** Fine clay that is too small to be measured
+- **D.** Dissolved oxygen that the rain has added
+
+**Answer: A. Natural organic matter washed from swamps**
+
+Tannins and other organic acids color the water without adding many particles.
+
+### 94: Coagulation and Flocculation (hard)
+
+Which pH range usually removes the most natural color when alum is the coagulant?
+
+- **A.** About 7 to 8
+- **B.** About 5 to 6
+- **C.** About 8 to 9
+- **D.** About 9 to 10
+
+**Answer: B. About 5 to 6**
+
+Organic color is removed best at a lower pH, where alum carries more positive charge.
+
+### 95: Coagulation and Flocculation (hard)
+
+Ferric sulfate replaces alum at a plant with a tight pH limit on finished water. What must still be planned for?
+
+- **A.** A loss of disinfection, since ferric uses up chlorine
+- **B.** A rise in fluoride, since ferric contains fluoride
+- **C.** Alkalinity use and a pH adjustment after filtration
+- **D.** A higher hardness, since ferric adds calcium to water
+
+**Answer: C. Alkalinity use and a pH adjustment after filtration**
+
+Ferric salts also consume alkalinity and lower the pH, so the pH is raised again later.
+
+### 96: Coagulation and Flocculation (hard)
+
+A plant removes enough TOC in the jar at pH 6.0 but not at pH 7.2 with the same dose. What does the plant gain by adding acid?
+
+- **A.** A harder water that forms scale inside of the mains
+- **B.** A higher coagulant dose for the same TOC removal
+- **C.** A longer filter run from the lower water temperature
+- **D.** A lower coagulant dose for the same TOC removal
+
+**Answer: D. A lower coagulant dose for the same TOC removal**
+
+At a lower pH each unit of coagulant removes more organic carbon.
+
+### 97: Coagulation and Flocculation (hard)
+
+Floc forms well in the first two stages and settles poorly in summer afternoons only. Which cause should be checked?
+
+- **A.** Lower light that slows the floc in the evening
+- **B.** Algae that raise the pH during daylight hours
+- **C.** Heavier water that forms at higher temperatures
+- **D.** Chlorine gas that escapes from the open basins
+
+**Answer: B. Algae that raise the pH during daylight hours**
+
+Algae take up carbon dioxide in sunlight, which can push the pH out of the best range.
+
+### 98: Coagulation and Flocculation (hard)
+
+Streaming current readings and jar tests give different answers for the best dose. What should the operator do?
+
+- **A.** Use the average of the two doses until the next storm
+- **B.** Use the instrument alone, since it reads all of the time
+- **C.** Verify the instrument, then trust confirmed plant results
+- **D.** Use the higher dose, since extra coagulant is harmless
+
+**Answer: C. Verify the instrument, then trust confirmed plant results**
+
+The monitor needs a set point tied to real settling and filter results, and it can foul.
+
+### 99: Coagulation and Flocculation (medium)
+
+What does a plant check with a bench titration of raw water before it switches to a new coagulant?
+
+- **A.** How much alkalinity the new dose will use up
+- **B.** How long the new chemical can be kept in a tank
+- **C.** How fast the rapid mixer turns at the new dose
+- **D.** How much sludge the drying beds can still hold
+
+**Answer: A. How much alkalinity the new dose will use up**
+
+Knowing the alkalinity shows whether lime or soda ash will be needed with the new product.
+
+### 100: Coagulation and Flocculation (hard)
+
+A polymer is fed 5 seconds after alum, and floc is weak. A longer gap gives strong floc. Why?
+
+- **A.** Polymer needs time to cool before it can be diluted
+- **B.** Alum needs time to raise the pH of the raw water
+- **C.** Polymer needs time to settle before alum is present
+- **D.** Alum needs time to neutralize charge before bridging
+
+**Answer: D. Alum needs time to neutralize charge before bridging**
+
+Particles are first destabilized by the coagulant, and then the polymer ties them together.
+
+### 101: Management principles and budgeting (medium)
+
+An operating budget for a treatment plant primarily plans what?
+
+- **A.** The resources needed to run the plant
+- **B.** The samples needed for each month
+- **C.** The chemicals needed for one day's flow
+- **D.** The bonds that will pay for a new plant
+
+**Answer: A. The resources needed to run the plant**
+
+An operating budget plans the staffing, chemicals, energy, and maintenance resources needed to run and maintain the plant for the period.
+
+### 102: Management principles and budgeting (hard)
+
+Why does a manager separate operating costs from capital costs?
+
+- **A.** Operating costs are paid by the contractor
+- **B.** They are funded and planned differently
+- **C.** Both must be spent in the same year
+- **D.** Capital costs are repeated every week
+
+**Answer: B. They are funded and planned differently**
+
+Operating costs are recurring and capital costs are long-term investments, so they are planned and funded differently in utility budgeting.
 
 ### 103: Principles of supervision and staff development (medium)
 
-Cross-training operators supports a utility by doing what?
+Why does a supervisor document staff training and certifications?
 
-- **A.** Cutting the staff needed on each shift in half
-- **B.** Removing the need for written procedures
-- **C.** Letting operators choose their own tasks
-- **D.** Keeping critical tasks covered during absences
+- **A.** To compare staff with those at other plants
+- **B.** To shorten the time needed for shift change
+- **C.** To replace the need for refresher courses
+- **D.** To confirm that operators are qualified
 
-**Answer: D. Keeping critical tasks covered during absences**
+**Answer: D. To confirm that operators are qualified**
 
-Cross-training ensures critical operating tasks are covered during absences, vacations, or emergencies, improving reliability and resilience.
+Documenting training and certification confirms staff are qualified and that the system meets operator-certification requirements.
 
-### 104: Management and supervision (hard)
+### 104: Utility management and finance (medium)
 
-An operator sets priorities for a lean operating budget. The soundest approach is to do what?
+A capital improvement plan helps a utility do what?
 
-- **A.** Cut maintenance, since its effects appear slowly
-- **B.** Fund the projects that customers can see first
-- **C.** Fund compliance and safety before optional items
-- **D.** Divide the money equally among all departments
+- **A.** Collect overdue payments from customers
+- **B.** Order chemicals for the coming month
+- **C.** Schedule and fund major projects over years
+- **D.** Assign operators to daily shifts
 
-**Answer: C. Fund compliance and safety before optional items**
+**Answer: C. Schedule and fund major projects over years**
 
-With limited funds, compliance and safety-critical needs are funded first, since failing them carries the greatest risk.
+A capital improvement plan prioritizes and funds major rehabilitation and expansion projects over a multi-year horizon.
 
-### 105: Management and supervision (hard)
+### 105: Utility management and finance (hard)
 
-A core principle of supervision in a treatment plant is to do what?
+An asset management plan links asset condition to which decision?
 
-- **A.** Assign each task to whoever happens to be free
-- **B.** Keep decisions and the reasons for them private
-- **C.** Correct mistakes only at the yearly review
-- **D.** Set clear expectations and check the work
+- **A.** Which laboratory method to use
+- **B.** When to renew operator certificates
+- **C.** Where to collect coliform samples
+- **D.** When to repair or replace assets
 
-**Answer: D. Set clear expectations and check the work**
+**Answer: D. When to repair or replace assets**
 
-Good supervision sets clear expectations and confirms that work is performed correctly and safely, not simply assigning tasks.
+An asset management plan uses condition and criticality to guide repair, replacement, and reinvestment timing and funding.
 
-### 106: Management and supervision (hard)
+### 106: Compliance administration and oversight (medium)
 
-Delegating a task while retaining responsibility means the operator does what?
+Why does a plant keep controlled, current versions of its procedures?
 
-- **A.** Hands over both the task and the blame for any error
-- **B.** Keeps the task and asks others only for an opinion
-- **C.** Hands over the task but still answers for the result
-- **D.** Gives the task to a contractor under a signed release
+- **A.** Old versions are needed for daily use
+- **B.** Each shift writes its own version
+- **C.** Staff must follow the current method
+- **D.** Procedures expire when a pump is replaced
 
-**Answer: C. Hands over the task but still answers for the result**
+**Answer: C. Staff must follow the current method**
 
-Delegation hands off the work but not the accountability, so the supervisor still answers for the result and its safety.
+Document control ensures operators work from the current approved procedure, not a superseded copy, supporting consistent compliant operation.
 
 ### 107: Management and supervision (hard)
 
+A core principle of supervision in a treatment plant is to do what?
+
+- **A.** Correct mistakes only at the yearly review
+- **B.** Set clear expectations and check the work
+- **C.** Keep decisions and the reasons for them private
+- **D.** Assign each task to whoever happens to be free
+
+**Answer: B. Set clear expectations and check the work**
+
+Good supervision sets clear expectations and confirms that work is performed correctly and safely, not simply assigning tasks.
+
+### 108: Management and supervision (hard)
+
+Delegating a task while retaining responsibility means the operator does what?
+
+- **A.** Hands over the task but still answers for the result
+- **B.** Gives the task to a contractor under a signed release
+- **C.** Keeps the task and asks others only for an opinion
+- **D.** Hands over both the task and the blame for any error
+
+**Answer: A. Hands over the task but still answers for the result**
+
+Delegation hands off the work but not the accountability, so the supervisor still answers for the result and its safety.
+
+### 109: Management and supervision (hard)
+
 Two qualified operators disagree on a process change mid-shift. The supervisor should do what?
 
-- **A.** Make half of each change to keep both satisfied
+- **A.** Let the more senior operator run the plant alone
 - **B.** Decide from the data and document the direction
-- **C.** Let the more senior operator run the plant alone
-- **D.** Leave the decision for the next shift supervisor
+- **C.** Leave the decision for the next shift supervisor
+- **D.** Make half of each change to keep both satisfied
 
 **Answer: B. Decide from the data and document the direction**
 
 The supervisor resolves the disagreement using data and compliance needs and records the decision and its basis.
-
-### 108: Management and supervision (hard)
-
-A customer reports illness and blames the water. The operator's best first step is to do what?
-
-- **A.** Review recent data and contact health officials
-- **B.** Ask for a doctor's note before opening a file
-- **C.** Flush the hydrant nearest the caller's street
-- **D.** Tell the caller that the water meets every standard
-
-**Answer: A. Review recent data and contact health officials**
-
-The operator reviews recent monitoring and operating data and works with health authorities before drawing a conclusion.
-
-### 109: Management and supervision (medium)
-
-Good public relations during a water-quality event means the utility does what?
-
-- **A.** Waits for complete laboratory confirmation
-- **B.** Gives timely, accurate and clear information
-- **C.** Uses technical terms to discourage questions
-- **D.** Releases only what reporters have already asked
-
-**Answer: B. Gives timely, accurate and clear information**
-
-Sound public relations provides prompt, accurate, and clear information so customers can make informed decisions and keep trust.
 
 ### 110: Management and supervision (medium)
 
@@ -1434,644 +1434,592 @@ Cross-training plant operators chiefly helps the utility by doing what?
 
 Cross-training keeps qualified coverage so the plant runs safely and in compliance when a particular operator is unavailable.
 
-### 111: Management principles and budgeting (hard)
+### 111: Management and supervision (medium)
 
-Why does a manager separate operating costs from capital costs?
+Good public relations during a water-quality event means the utility does what?
 
-- **A.** Operating costs are paid by the contractor
-- **B.** Both must be spent in the same year
-- **C.** They are funded and planned differently
-- **D.** Capital costs are repeated every week
+- **A.** Releases only what reporters have already asked
+- **B.** Uses technical terms to discourage questions
+- **C.** Gives timely, accurate and clear information
+- **D.** Waits for complete laboratory confirmation
 
-**Answer: C. They are funded and planned differently**
+**Answer: C. Gives timely, accurate and clear information**
 
-Operating costs are recurring and capital costs are long-term investments, so they are planned and funded differently in utility budgeting.
+Sound public relations provides prompt, accurate, and clear information so customers can make informed decisions and keep trust.
 
-### 112: Management principles and budgeting (medium)
+### 112: Management and supervision (hard)
 
-An operating budget for a treatment plant primarily plans what?
+A customer reports illness and blames the water. The operator's best first step is to do what?
 
-- **A.** The resources needed to run the plant
-- **B.** The chemicals needed for one day's flow
-- **C.** The bonds that will pay for a new plant
-- **D.** The samples needed for each month
+- **A.** Review recent data and contact health officials
+- **B.** Tell the caller that the water meets every standard
+- **C.** Flush the hydrant nearest the caller's street
+- **D.** Ask for a doctor's note before opening a file
 
-**Answer: A. The resources needed to run the plant**
+**Answer: A. Review recent data and contact health officials**
 
-An operating budget plans the staffing, chemicals, energy, and maintenance resources needed to run and maintain the plant for the period.
+The operator reviews recent monitoring and operating data and works with health authorities before drawing a conclusion.
 
-### 113: Management, supervision and finance (medium)
+### 113: Management and supervision (hard)
+
+An operator sets priorities for a lean operating budget. The soundest approach is to do what?
+
+- **A.** Fund the projects that customers can see first
+- **B.** Cut maintenance, since its effects appear slowly
+- **C.** Fund compliance and safety before optional items
+- **D.** Divide the money equally among all departments
+
+**Answer: C. Fund compliance and safety before optional items**
+
+With limited funds, compliance and safety-critical needs are funded first, since failing them carries the greatest risk.
+
+### 114: Safety program and hazards (hard)
+
+A plant's own staff will stop a chlorine release instead of evacuating. Which training applies to them?
+
+- **A.** Defensive driving training for utility vehicles
+- **B.** Bloodborne pathogen training for first aid staff
+- **C.** Commercial driver training for hazardous loads
+- **D.** Hazardous waste and emergency response training
+
+**Answer: D. Hazardous waste and emergency response training**
+
+Employees who respond to stop a release need emergency response training at the right level. Staff who only evacuate do not.
+
+### 115: Management, supervision and finance (medium)
+
+An operator reports a near miss in the chemical building. How should the chief operator treat it?
+
+- **A.** File it, since nobody was injured
+- **B.** Investigate it and fix the hazard
+- **C.** Wait to see whether it happens again
+- **D.** Discipline the operator who reported it
+
+**Answer: B. Investigate it and fix the hazard**
+
+A near miss shows a hazard before anyone is hurt. Acting on the report also encourages staff to keep reporting.
+
+### 116: Management, supervision and finance (medium)
 
 A new operator repeatedly skips a required logging step. How should the supervisor respond first?
 
-- **A.** Fill in the missing entries at the end of the shift
-- **B.** Remove the logging step from the procedure
-- **C.** Retrain and explain why the record matters
-- **D.** Suspend the operator for the rest of the week
+- **A.** Retrain and explain why the record matters
+- **B.** Suspend the operator for the rest of the week
+- **C.** Fill in the missing entries at the end of the shift
+- **D.** Remove the logging step from the procedure
 
-**Answer: C. Retrain and explain why the record matters**
+**Answer: A. Retrain and explain why the record matters**
 
 A skipped procedure is corrected by retraining and explaining its compliance purpose, not by dropping the step or unrelated measures.
 
-### 114: Management, supervision and finance (medium)
-
-Which goal is written so that an operator's performance can be measured?
-
-- **A.** Show a stronger interest in the work
-- **B.** Try to keep the plant in better condition
-- **C.** Be a more careful and helpful employee
-- **D.** Finish the filter inspections by June 30
-
-**Answer: D. Finish the filter inspections by June 30**
-
-A useful goal states a specific result and a date, so both the operator and the supervisor can tell whether it was met.
-
-### 115: Management, supervision and finance (medium)
+### 117: Management, supervision and finance (medium)
 
 Three shifts dose the same raw water differently. What should the chief operator do?
 
 - **A.** Let each shift use the method that it prefers
-- **B.** Write a dosing procedure and train all shifts on it
-- **C.** Put the most senior operator on every shift
-- **D.** Average the three doses and lock the feeder there
+- **B.** Put the most senior operator on every shift
+- **C.** Average the three doses and lock the feeder there
+- **D.** Write a dosing procedure and train all shifts on it
 
-**Answer: B. Write a dosing procedure and train all shifts on it**
+**Answer: D. Write a dosing procedure and train all shifts on it**
 
 A written procedure based on jar tests and plant data gives consistent treatment and a clear standard to train to.
 
-### 116: Management, supervision and finance (medium)
-
-An operator reports a near miss in the chemical building. How should the chief operator treat it?
-
-- **A.** Investigate it and fix the hazard
-- **B.** File it, since nobody was injured
-- **C.** Discipline the operator who reported it
-- **D.** Wait to see whether it happens again
-
-**Answer: A. Investigate it and fix the hazard**
-
-A near miss shows a hazard before anyone is hurt. Acting on the report also encourages staff to keep reporting.
-
-### 117: Management, supervision and finance (medium)
+### 118: Management, supervision and finance (medium)
 
 A reporter calls the plant during a water quality event. Who should respond?
 
-- **A.** The operator who answers the telephone
+- **A.** The laboratory that analyzed the samples
 - **B.** The chemical supplier's representative
-- **C.** The laboratory that analyzed the samples
-- **D.** The utility's designated spokesperson
+- **C.** The utility's designated spokesperson
+- **D.** The operator who answers the telephone
 
-**Answer: D. The utility's designated spokesperson**
+**Answer: C. The utility's designated spokesperson**
 
 One trained spokesperson with verified facts keeps the message consistent, while operators stay focused on the plant.
 
-### 118: Management, supervision and finance (hard)
+### 119: Management, supervision and finance (hard)
 
 Several illness complaints come from one small part of the system. What does the pattern suggest?
 
-- **A.** A seasonal change in the source water
-- **B.** An error in the laboratory's detection limit
-- **C.** A local problem such as a cross-connection
-- **D.** A plant failure that affects all customers
+- **A.** A local problem such as a cross-connection
+- **B.** A plant failure that affects all customers
+- **C.** A seasonal change in the source water
+- **D.** An error in the laboratory's detection limit
 
-**Answer: C. A local problem such as a cross-connection**
+**Answer: A. A local problem such as a cross-connection**
 
 Complaints grouped in one area point to a local cause. A plant or source problem would usually show up across the system.
 
-### 119: Safety program and hazards (hard)
-
-A plant's own staff will stop a chlorine release instead of evacuating. Which training applies to them?
-
-- **A.** Hazardous waste and emergency response training
-- **B.** Commercial driver training for hazardous loads
-- **C.** Bloodborne pathogen training for first aid staff
-- **D.** Defensive driving training for utility vehicles
-
-**Answer: A. Hazardous waste and emergency response training**
-
-Employees who respond to stop a release need emergency response training at the right level. Staff who only evacuate do not.
-
-### 120: Utility management and finance (hard)
-
-An asset management plan links asset condition to which decision?
-
-- **A.** Which laboratory method to use
-- **B.** When to repair or replace assets
-- **C.** Where to collect coliform samples
-- **D.** When to renew operator certificates
-
-**Answer: B. When to repair or replace assets**
-
-An asset management plan uses condition and criticality to guide repair, replacement, and reinvestment timing and funding.
-
-### 121: Utility management and finance (medium)
-
-A capital improvement plan helps a utility do what?
-
-- **A.** Collect overdue payments from customers
-- **B.** Schedule and fund major projects over years
-- **C.** Assign operators to daily shifts
-- **D.** Order chemicals for the coming month
-
-**Answer: B. Schedule and fund major projects over years**
-
-A capital improvement plan prioritizes and funds major rehabilitation and expansion projects over a multi-year horizon.
-
-### 122: Compliance administration and oversight (medium)
-
-Why does a plant keep controlled, current versions of its procedures?
-
-- **A.** Old versions are needed for daily use
-- **B.** Each shift writes its own version
-- **C.** Procedures expire when a pump is replaced
-- **D.** Staff must follow the current method
-
-**Answer: D. Staff must follow the current method**
-
-Document control ensures operators work from the current approved procedure, not a superseded copy, supporting consistent compliant operation.
-
-### 123: Facility Management (medium)
+### 120: Facility Management (medium)
 
 A contractor will apply a solvent coating inside a plant building while operators work nearby. What should the supervisor arrange before work begins?
 
-- **A.** File the coating specifications and set acceptance test criteria
-- **B.** Ask the contractor to work at night so that the plant's operators need no briefing
-- **C.** Exchange hazard information and coordinate controls for the shared area
-- **D.** Collect the contractor's injury record and review past trends
+- **A.** Collect the contractor's injury record and review past trends
+- **B.** Exchange hazard information and coordinate controls for the shared area
+- **C.** Ask the contractor to work at night so that the plant's operators need no briefing
+- **D.** File the coating specifications and set acceptance test criteria
 
-**Answer: C. Exchange hazard information and coordinate controls for the shared area**
+**Answer: B. Exchange hazard information and coordinate controls for the shared area**
 
 Shared-worksite hazard communication covers chemicals brought in by contractors as well as existing hazards, so hazards and controls are coordinated.
 
-### 124: Facility Management (medium)
-
-A contractor's crew ignores the plant's lockout rules. What should the supervisor do?
-
-- **A.** Stop the work until the rules are followed
-- **B.** Send the bill back to the contractor
-- **C.** Ask the plant's staff to work around them
-- **D.** Let the crew finish and write a report
-
-**Answer: A. Stop the work until the rules are followed**
-
-The host has a duty to control hazards and can stop unsafe work.
-
-### 125: Facility Management (medium)
+### 121: Facility Management (medium)
 
 A city plans to sell treated water to a neighboring system. Which duty should be clear in the contract?
 
 - **A.** Who will read the plant's electric meter
-- **B.** Who will paint the storage tank on each side
-- **C.** Who will choose the name of the shared main
-- **D.** Who is responsible for monitoring and residual
+- **B.** Who is responsible for monitoring and residual
+- **C.** Who will paint the storage tank on each side
+- **D.** Who will choose the name of the shared main
 
-**Answer: D. Who is responsible for monitoring and residual**
+**Answer: B. Who is responsible for monitoring and residual**
 
 Consecutive systems both have duties. The contract sets the water quality and pressure at the connection.
 
-### 126: Facility Management (medium)
+### 122: Facility Management (medium)
 
-A contractor will spray a hazardous coating inside a pump building while utility staff work nearby. What should be exchanged before work starts?
+A contractor's crew ignores the plant's lockout rules. What should the supervisor do?
 
-- **A.** The coating hazards, how to reach its SDS, and worker precautions
-- **B.** The crew schedule, parking plan, and daily sign-in sheet
-- **C.** The rental tool list, fuel needs, and cleanup assignments
-- **D.** The spray technique, finish inspection standards, and warranty terms
+- **A.** Let the crew finish and write a report
+- **B.** Ask the plant's staff to work around them
+- **C.** Send the bill back to the contractor
+- **D.** Stop the work until the rules are followed
 
-**Answer: A. The coating hazards, how to reach its SDS, and worker precautions**
+**Answer: D. Stop the work until the rules are followed**
 
-Shared-worksite hazard communication covers the chemicals that may affect workers, access to their safety data sheets, and the precautions to take.
+The host has a duty to control hazards and can stop unsafe work.
 
-### 127: Facility Management (easy)
-
-After a reminder, an operator keeps logging the wrong well pressure gauge. How can the supervisor verify correct technique?
-
-- **A.** Ask the operator to describe it
-- **B.** Have the operator reread the steps
-- **C.** Watch the operator take a reading
-- **D.** Review the operator's past entries
-
-**Answer: C. Watch the operator take a reading**
-
-Direct observation lets the supervisor confirm the technique and give specific feedback on the spot.
-
-### 128: Facility Management (medium)
-
-A trainee describes the sampling procedure accurately but has not collected a sample under observation. What is the best basis for clearing the trainee for the duty?
-
-- **A.** Attendance at a classroom session on sampling
-- **B.** A watched, correctly documented sample collection
-- **C.** A verbal quiz about the sampling steps
-- **D.** The trainee's written summary of the procedure
-
-**Answer: B. A watched, correctly documented sample collection**
-
-A supervised, correctly documented collection shows the trainee can apply the procedure, not merely describe it.
-
-### 129: Facility Management (medium)
+### 123: Facility Management (medium)
 
 A chlorine gas alarm sounds in the feed room, and an operator offers to enter to check a sensor. What should the supervisor do?
 
-- **A.** Treat it as maintenance until feed readings shift
-- **B.** Have the crew finish the task before reporting it
-- **C.** Silence the alarm and restart it to see if it sounds again
-- **D.** Keep staff out and activate the emergency response plan
+- **A.** Silence the alarm and restart it to see if it sounds again
+- **B.** Treat it as maintenance until feed readings shift
+- **C.** Keep staff out and activate the emergency response plan
+- **D.** Have the crew finish the task before reporting it
 
-**Answer: D. Keep staff out and activate the emergency response plan**
+**Answer: C. Keep staff out and activate the emergency response plan**
 
 A chlorine alarm may indicate a hazardous atmosphere, so the emergency plan governs access and assigns assessment to trained responders.
 
-### 130: Facility Management (medium)
+### 124: Facility Management (easy)
+
+After a reminder, an operator keeps logging the wrong well pressure gauge. How can the supervisor verify correct technique?
+
+- **A.** Watch the operator take a reading
+- **B.** Have the operator reread the steps
+- **C.** Ask the operator to describe it
+- **D.** Review the operator's past entries
+
+**Answer: A. Watch the operator take a reading**
+
+Direct observation lets the supervisor confirm the technique and give specific feedback on the spot.
+
+### 125: Facility Management (medium)
+
+A trainee describes the sampling procedure accurately but has not collected a sample under observation. What is the best basis for clearing the trainee for the duty?
+
+- **A.** A verbal quiz about the sampling steps
+- **B.** The trainee's written summary of the procedure
+- **C.** Attendance at a classroom session on sampling
+- **D.** A watched, correctly documented sample collection
+
+**Answer: D. A watched, correctly documented sample collection**
+
+A supervised, correctly documented collection shows the trainee can apply the procedure, not merely describe it.
+
+### 126: Facility Management (medium)
 
 A plant manager wants to know whether unit treatment cost is rising. Which measure is most useful?
 
-- **A.** Number of chemical deliveries in the past month
-- **B.** Average age of the pumps in the high service room
-- **C.** Operating dollars per thousand gallons produced
+- **A.** Operating dollars per thousand gallons produced
+- **B.** Number of chemical deliveries in the past month
+- **C.** Average age of the pumps in the high service room
 - **D.** Total payroll hours in the busiest single week
 
-**Answer: C. Operating dollars per thousand gallons produced**
+**Answer: A. Operating dollars per thousand gallons produced**
 
 Dividing cost by production removes the effect of flow, so months and years can be compared.
 
-### 131: Facility Management (easy)
+### 127: Facility Management (easy)
 
 What is the main purpose of a preventive maintenance schedule at a treatment plant?
 
-- **A.** To service equipment before it is likely to fail
-- **B.** To replace each machine at the end of the year
-- **C.** To move repair costs into the capital budget
-- **D.** To record failures after a pump has shut down
+- **A.** To record failures after a pump has shut down
+- **B.** To move repair costs into the capital budget
+- **C.** To service equipment before it is likely to fail
+- **D.** To replace each machine at the end of the year
 
-**Answer: A. To service equipment before it is likely to fail**
+**Answer: C. To service equipment before it is likely to fail**
 
 Planned service lowers breakdowns and lets the work be done at a convenient time.
 
-### 132: Facility Management (medium)
+### 128: Facility Management (medium)
 
 A chief operator finds that two shifts run the same process in different ways. What is the best fix?
 
 - **A.** Move one operator from each shift to other duties
 - **B.** Agree on one written procedure and train both shifts
-- **C.** Let each shift keep its own method for the season
-- **D.** Remove the step from the daily operating records
+- **C.** Remove the step from the daily operating records
+- **D.** Let each shift keep its own method for the season
 
 **Answer: B. Agree on one written procedure and train both shifts**
 
 A single written procedure with training gives steady results and makes problems easier to trace.
 
-### 133: Facility Management (easy)
+### 129: Facility Management (easy)
 
 Which item belongs in a capital budget and not in the operating budget?
 
-- **A.** Replacing a major filter building
+- **A.** Paying overtime for a weekend crew
 - **B.** Renewing a yearly software license
-- **C.** Paying overtime for a weekend crew
-- **D.** Buying the monthly chlorine supply
+- **C.** Buying the monthly chlorine supply
+- **D.** Replacing a major filter building
 
-**Answer: A. Replacing a major filter building**
+**Answer: D. Replacing a major filter building**
 
 Capital budgets fund large, long-lived assets, while routine supplies and wages are operating costs.
 
-### 134: Facility Management (medium)
+### 130: Facility Management (medium)
 
 Why does a manager keep critical spare parts on site even though they tie up money?
 
-- **A.** A larger inventory lowers the plant's yearly power use
+- **A.** A stored part gains value in the utility's accounts
 - **B.** A full parts room removes the need for maintenance
 - **C.** A long lead time could leave the plant out of service
-- **D.** A stored part gains value in the utility's accounts
+- **D.** A larger inventory lowers the plant's yearly power use
 
 **Answer: C. A long lead time could leave the plant out of service**
 
 The cost of holding a critical part is small beside the cost of an outage while waiting for delivery.
 
-### 135: Facility Management (medium)
+### 131: Facility Management (medium)
 
 A plant's peak-day demand has reached 88 percent of permitted capacity. What should management do?
 
-- **A.** Wait until demand is higher than the permit allows
-- **B.** Stop recording the peak day in the monthly report
+- **A.** Begin planning for added capacity or lower demand
+- **B.** Wait until demand is higher than the permit allows
 - **C.** Lower the clearwell level to make demand look lower
-- **D.** Begin planning for added capacity or lower demand
+- **D.** Stop recording the peak day in the monthly report
 
-**Answer: D. Begin planning for added capacity or lower demand**
+**Answer: A. Begin planning for added capacity or lower demand**
 
 Design, permits and construction take years, so planning has to start well before capacity is reached.
 
-### 136: Facility Management (easy)
+### 132: Facility Management (easy)
 
 What makes a performance goal for plant staff most useful?
 
-- **A.** It is broad so that each person can interpret it
+- **A.** It is kept private until the yearly review is held
 - **B.** It is specific, measurable and has a target date
-- **C.** It is kept private until the yearly review is held
+- **C.** It is broad so that each person can interpret it
 - **D.** It is changed each week to keep staff interested
 
 **Answer: B. It is specific, measurable and has a target date**
 
 Clear, measurable goals with dates let the staff and the supervisor judge progress the same way.
 
-### 137: Facility Management (medium)
+### 133: Facility Management (medium)
 
 A neighboring utility offers to share a mobile generator during storms. What should be settled first?
 
-- **A.** A single password for the two control systems
-- **B.** A written agreement on terms, access and hookups
-- **C.** A verbal promise between the two shift operators
-- **D.** A joint logo to place on the generator's trailer
+- **A.** A written agreement on terms, access and hookups
+- **B.** A single password for the two control systems
+- **C.** A joint logo to place on the generator's trailer
+- **D.** A verbal promise between the two shift operators
 
-**Answer: B. A written agreement on terms, access and hookups**
+**Answer: A. A written agreement on terms, access and hookups**
 
 A written agreement and tested connections make sure that shared equipment works when it is needed.
 
-### 138: Facility Management (hard)
+### 134: Facility Management (hard)
 
 A manager reviews the plant's energy bill and sees a high demand charge. What does that charge reflect?
 
-- **A.** The cost of repairs to the utility's power lines
-- **B.** The total number of days in the billing period
+- **A.** The total number of days in the billing period
+- **B.** The amount of power returned to the electric grid
 - **C.** The highest rate of power use in the billing period
-- **D.** The amount of power returned to the electric grid
+- **D.** The cost of repairs to the utility's power lines
 
 **Answer: C. The highest rate of power use in the billing period**
 
 Demand charges are set by peak kilowatts, so staggering large motor starts can lower them.
 
-### 139: Operations planning and site sampling plans (medium)
+### 135: Facility Management (medium)
 
-Why is an operations plan valuable during a staffing transition?
+A plant's only operator who can rebuild the ozone generator retires in eight months. What is the best plan now?
 
-- **A.** It keeps operation consistent
-- **B.** It removes the need for a shift log
-- **C.** It lets new staff work without training
-- **D.** It shows why the earlier staff left
+- **A.** Order a second generator to use as a source of parts
+- **B.** Wait to see whether a contractor can be found later
+- **C.** Ask the person to stay on call after they have retired
+- **D.** Have that person train others and write down the steps
 
-**Answer: A. It keeps operation consistent**
+**Answer: D. Have that person train others and write down the steps**
 
-A written operations plan captures how the plant runs, so operation stays consistent and critical knowledge survives staff changes.
+Knowledge that sits with one person is a risk, so it is passed on and recorded before they leave.
 
-### 140: Management principles and supervision (medium)
+### 136: Facility Management (medium)
 
-Good recordkeeping supports management decisions for what reason?
+Bids for a new filter control panel differ by 40 percent. What should the manager check before choosing the lowest?
 
-- **A.** Records make audits unnecessary
-- **B.** Paper files cost less than computers
-- **C.** Old data predicts the weather
-- **D.** Good data supports good decisions
+- **A.** Whether the low bidder is the closest to the plant
+- **B.** Whether the low bid meets the full specification
+- **C.** Whether the high bidder will agree to match the price
+- **D.** Whether the low bidder can deliver before the others
 
-**Answer: D. Good data supports good decisions**
+**Answer: B. Whether the low bid meets the full specification**
 
-Reliable operating and cost records give managers the data they need for budgeting, staffing, and long-term planning decisions.
+A price that is far below the rest often leaves out part of the scope.
 
-### 141: Filtration performance and advanced filters (medium)
+### 137: Facility Management (hard)
 
-Air scour is added to a filter backwash sequence to accomplish what?
+A chief operator wants to know whether overtime comes from vacancies or from poor scheduling. Which comparison answers this?
 
-- **A.** Dry the filter bed so that the media can be inspected
-- **B.** Break up mudballs and scour the media before the rinse
-- **C.** Restore the oxygen that filtration takes from the water
-- **D.** Push the remaining filtered water into the clearwell
+- **A.** Overtime cost against the overtime of a nearby utility
+- **B.** Overtime hours against open positions, by shift
+- **C.** Overtime hours against the plant's average daily flow
+- **D.** Overtime cost against the cost of treatment chemicals
 
-**Answer: B. Break up mudballs and scour the media before the rinse**
+**Answer: B. Overtime hours against open positions, by shift**
 
-Air scour agitates the media to break up mudballs and surface deposits, improving cleaning before the water rinse.
+Lining up overtime with vacancies on each shift separates the two causes.
 
-### 142: Filtration performance and advanced filters (easy)
+### 138: Facility Management (medium)
 
-In a dual-media filter, which media normally sits on top?
+A plant's chlorine supplier says deliveries may stop for ten days after a hurricane. What should the plant's plan include?
 
-- **A.** Silica sand, which is finer than the coal beneath it
-- **B.** Gravel, which spreads the settled water over the bed
-- **C.** Anthracite, which is lighter and coarser than sand
-- **D.** Garnet, which is heavier and finer than the sand
+- **A.** A plan to stretch the supply with water from storage
+- **B.** A lower chlorine dose until deliveries return
+- **C.** Enough stored chemical and a second supplier
+- **D.** A request that the State waive the residual for ten days
 
-**Answer: C. Anthracite, which is lighter and coarser than sand**
+**Answer: C. Enough stored chemical and a second supplier**
 
-Lighter, coarser anthracite is placed above denser, finer sand so the bed grades from coarse to fine in the flow direction.
+Storage on site and a backup source keep disinfection going when roads are closed.
 
-### 143: Filtration performance and advanced filters (hard)
+### 139: Facility Management (easy)
 
-A comprehensive performance evaluation of a filter is conducted to accomplish what?
+A new hire has the right license but has never run a membrane plant. What should come before the first shift alone?
 
-- **A.** Compare the prices of replacement media from suppliers
-- **B.** Set the permit capacity from the filter surface area
-- **C.** Test each operator's knowledge of the filter controls
-- **D.** Find what limits performance and rank the corrections
+- **A.** Supervised shifts and a check of the skills needed
+- **B.** A written promise to call if there is any trouble
+- **C.** A review of the membrane maker's printed manual
+- **D.** A tour of the plant with the day shift operator
 
-**Answer: D. Find what limits performance and rank the corrections**
+**Answer: A. Supervised shifts and a check of the skills needed**
 
-A CPE identifies the factors limiting filter performance and prioritizes corrective steps without necessarily adding capital.
+A license shows general knowledge. Plant skills have to be shown on that plant.
 
-### 144: Filtration performance and advanced filters (hard)
+### 140: Facility Management (medium)
 
-A filter profile of turbidity through a run is used to identify what?
+An insurer asks how the utility decides which pumps to replace first. Which answer shows good asset management?
 
-- **A.** Ripening, breakthrough and the best run length
-- **B.** The media depth remaining after years of backwashing
-- **C.** The backwash rate that expands the bed by one-half
-- **D.** The coagulant dose that gives the lowest settled turbidity
+- **A.** Each is replaced on the day its warranty expires
+- **B.** The pumps with the most run hours are replaced first
+- **C.** The pumps with the lowest price are replaced first
+- **D.** Each is scored on condition and effect of failure
 
-**Answer: A. Ripening, breakthrough and the best run length**
+**Answer: D. Each is scored on condition and effect of failure**
 
-A filter profile shows ripening at the start and breakthrough later, guiding run-length and terminal-turbidity decisions.
+Risk combines how likely a failure is with how much harm it would cause.
 
-### 145: Filtration performance and advanced filters (medium)
-
-Granular activated carbon in a filter adsorber mainly removes what?
-
-- **A.** Dissolved sodium and chloride from seawater intrusion
-- **B.** Nitrate and other small, highly soluble inorganic ions
-- **C.** Hardness ions such as dissolved calcium and magnesium
-- **D.** Dissolved organics such as taste-and-odor compounds
-
-**Answer: D. Dissolved organics such as taste-and-odor compounds**
-
-GAC adsorbs dissolved organic compounds, including taste-and-odor and some trace organics, as water passes through the bed.
-
-### 146: Filtration performance and advanced filters (hard)
-
-Effluent turbidity climbs late in a run while head loss is still low. The operator concludes what?
-
-- **A.** Air binding, so the head-loss gauge should be replaced
-- **B.** A clean bed, so the filtration rate can be increased
-- **C.** Turbidity breakthrough, so the run should end now
-- **D.** Normal ripening, so the run should be allowed to continue
-
-**Answer: C. Turbidity breakthrough, so the run should end now**
-
-Rising effluent turbidity with low head loss indicates breakthrough, so the run is ended on turbidity rather than head loss.
-
-### 147: Filtration performance and media (hard)
-
-Backwash appears incomplete and mudballs form. What should the operator adjust in the sequence?
-
-- **A.** Add air scour and check the backwash rate
-- **B.** Raise the filtration rate to break the mudballs
-- **C.** Skip the surface wash to save backwash water
-- **D.** Feed more polymer ahead of the filters
-
-**Answer: A. Add air scour and check the backwash rate**
-
-Mudballs indicate inadequate cleaning, addressed by proper air scour, adequate backwash rate, and verified bed expansion.
-
-### 148: Filtration performance and media (hard)
-
-Core samples show that a filter has lost four inches of anthracite over several years. What should be done?
-
-- **A.** Add garnet on top of the bed to make up the depth
-- **B.** Correct the backwash rate, then replace the lost media
-- **C.** Raise the filter rate, since the bed is now shallower
-- **D.** Replace the lost media and leave the backwash unchanged
-
-**Answer: B. Correct the backwash rate, then replace the lost media**
-
-Media loss usually means that the backwash is too strong or air is trapped in the bed. New media would be lost too unless the cause is fixed first.
-
-### 149: Filtration performance and media (medium)
-
-A granular activated carbon cap is added over sand chiefly to accomplish what?
-
-- **A.** Release a small, steady dose of oxidant
-- **B.** Exchange calcium and magnesium for sodium
-- **C.** Raise the pH of the water leaving the filter
-- **D.** Adsorb taste, odor and some organics
-
-**Answer: D. Adsorb taste, odor and some organics**
-
-A GAC cap adsorbs dissolved organics and taste-and-odor compounds while the bed continues to remove particles by filtration.
-
-### 150: Filtration performance and media (hard)
-
-Terminal head loss is reached quickly after a coagulant change. What does this most likely indicate?
-
-- **A.** The rate-of-flow controller has failed open
-- **B.** Floc is passing through into the clearwell
-- **C.** Floc is blinding the surface of the bed
-- **D.** Media is being lost during each backwash
-
-**Answer: C. Floc is blinding the surface of the bed**
-
-Rapid head-loss buildup after a chemistry change suggests surface blinding, where floc loads the top of the bed and plugs it quickly.
-
-### 151: Air scour systems and filter media replacement (medium)
-
-Filter media is scheduled for replacement based mainly on what?
-
-- **A.** Loss of depth, fouling, or degraded media condition
-- **B.** The chlorine residual measured in the filter effluent
-- **C.** A fixed calendar date set when the plant was built
-- **D.** The number of operators who have run the filter
-
-**Answer: A. Loss of depth, fouling, or degraded media condition**
-
-Media is replaced when depth is lost, grains are fouled or degraded, or performance declines, which a surveillance program helps document.
-
-### 152: Air scour systems and filter media replacement (medium)
-
-Operating an air scour system during backwash accomplishes what?
-
-- **A.** Cooling the media so that grains contract and shed solids
-- **B.** Agitating the bed to loosen deposits water alone leaves
-- **C.** Adding oxygen that keeps the filtered water fresh
-- **D.** Drying the surface so that mudballs break apart
-
-**Answer: B. Agitating the bed to loosen deposits water alone leaves**
-
-Air scour agitates the media so trapped deposits and mud balls are loosened, letting the following water wash carry them away.
-
-### 153: Air scour systems and filter media replacement (hard)
-
-Filter porosity affects filtration because it governs what?
-
-- **A.** The pore space available to hold captured particles
-- **B.** The amount of chlorine that the media absorbs
-- **C.** The electrical charge on the underdrain
-- **D.** The strength of the filter's concrete walls
-
-**Answer: A. The pore space available to hold captured particles**
-
-Porosity sets the void space available to store captured solids and pass water, influencing head loss development and run length.
-
-### 154: Filter media types, uses and conditions (hard)
-
-A loss of filter media over several backwashes most likely results from what?
-
-- **A.** A run that ended on turbidity
-- **B.** A backwash rate that is too high
-- **C.** Chlorine that dissolves the sand
-- **D.** Raw water that has too much color
-
-**Answer: B. A backwash rate that is too high**
-
-A backwash rate that is too high can fluidize and wash fine media over the troughs, so media depth is monitored and the rate controlled.
-
-### 155: Filter media types, uses and conditions (medium)
-
-A dual-media filter typically layers which two materials?
-
-- **A.** Sand over anthracite
-- **B.** Garnet over gravel
-- **C.** Resin over activated carbon
-- **D.** Anthracite over sand
-
-**Answer: D. Anthracite over sand**
-
-A dual-media filter places lighter, coarser anthracite over finer, denser sand so the bed grades from coarse to fine in the flow direction.
-
-### 156: Filter media types, uses and conditions (hard)
-
-Why does a dual-media bed stay layered after backwash?
-
-- **A.** A screen keeps the layers apart
-- **B.** The layers are glued in place
-- **C.** Anthracite is lighter than sand
-- **D.** Sand is lighter than anthracite
-
-**Answer: C. Anthracite is lighter than sand**
-
-Because anthracite is lighter and coarser and sand is denser, they resettle in the same order after each backwash, keeping the grading.
-
-### 157: Filter media types, uses and conditions (medium)
+### 141: Filter media types, uses and conditions (medium)
 
 Mud balls and surface cracking in a filter bed indicate what?
 
-- **A.** A new underdrain
+- **A.** A low chlorine dose
 - **B.** Poor backwashing
-- **C.** A low chlorine dose
-- **D.** Water that is too soft
+- **C.** Water that is too soft
+- **D.** A new underdrain
 
 **Answer: B. Poor backwashing**
 
 Mud balls and cracks form when backwashing fails to clean the bed, so solids accumulate and clump, reducing effective filter area.
 
-### 158: Filter hydraulics and run performance (medium)
+### 142: Filter media types, uses and conditions (hard)
+
+A loss of filter media over several backwashes most likely results from what?
+
+- **A.** Raw water that has too much color
+- **B.** Chlorine that dissolves the sand
+- **C.** A backwash rate that is too high
+- **D.** A run that ended on turbidity
+
+**Answer: C. A backwash rate that is too high**
+
+A backwash rate that is too high can fluidize and wash fine media over the troughs, so media depth is monitored and the rate controlled.
+
+### 143: Backwash sequencing and maximum filtration rates (hard)
+
+Why does each filter have a maximum allowable filtration rate?
+
+- **A.** A lower rate wears out the media
+- **B.** A higher rate makes the water too warm
+- **C.** A lower rate wastes backwash water
+- **D.** A higher rate can cause breakthrough
+
+**Answer: D. A higher rate can cause breakthrough**
+
+Running above the design rate shortens contact with the media and drives particle breakthrough, so a maximum rate protects water quality.
+
+### 144: Backwash sequencing and maximum filtration rates (medium)
+
+A slow-start or ripening sequence after backwash is used for what reason?
+
+- **A.** To bring the filter up to rate slowly
+- **B.** To use up water left in the wash tank
+- **C.** To let chlorine build up in the media
+- **D.** To raise head loss before the run starts
+
+**Answer: A. To bring the filter up to rate slowly**
+
+Easing a clean filter up to rate lets the bed ripen and limits the turbidity spike that a sudden high-rate start would cause.
+
+### 145: Correcting gravity and multimedia filter problems (medium)
+
+Filter bed cracking and pulling away from the walls suggests what corrective action?
+
+- **A.** Lower the coagulant dose to zero
+- **B.** Add sand on top until it looks level
+- **C.** Raise the filter rate to close the cracks
+- **D.** Improve washing and inspect the media
+
+**Answer: D. Improve washing and inspect the media**
+
+Cracks and media pulling from the walls point to incomplete cleaning or mud balls, so the operator improves backwash and inspects the bed.
+
+### 146: Filtration operation and media (easy)
+
+Why is gravel or a porous plate placed below the media in some filters?
+
+- **A.** To add hardness to the filtered water
+- **B.** To keep the bed from being washed
+- **C.** To support media and spread wash water
+- **D.** To catch floc that the media misses
+
+**Answer: C. To support media and spread wash water**
+
+The support layer holds the media above the underdrain and helps give even backwash flow.
+
+### 147: Filtration operation and media (medium)
+
+After backwash, the media should restratify with the finest grains located where?
+
+- **A.** At the top of each layer
+- **B.** At the bottom of the bed
+- **C.** Along the filter walls
+- **D.** In the wash trough
+
+**Answer: A. At the top of each layer**
+
+Hydraulic backwash restratifies media fine-to-coarse from the top within each layer.
+
+### 148: Filter troubleshooting and backwash (hard)
+
+A filter's effluent is clear, but head loss is high at the start of a run. What does this suggest?
+
+- **A.** The media is too coarse
+- **B.** The wash did not clean the bed
+- **C.** The filter rate is too low
+- **D.** The coagulant dose is too low
+
+**Answer: B. The wash did not clean the bed**
+
+Starting head loss should be near the clean-bed value. A rise over weeks means solids are staying in the media.
+
+### 149: Filter troubleshooting and backwash (medium)
+
+What should be done before a crew enters a drained filter to inspect the media?
+
+- **A.** Remove the warning signs
+- **B.** Fill the bed with two feet of water
+- **C.** Start the surface wash arms
+- **D.** Lock out valves and check the air
+
+**Answer: D. Lock out valves and check the air**
+
+Water, moving parts and poor air are hazards in a filter box.
+
+### 150: Filter troubleshooting and backwash (hard)
+
+Why is unit filter run volume a better measure than run hours alone?
+
+- **A.** It counts each operator's hours
+- **B.** It shows the hardness removed
+- **C.** It accounts for the filter rate
+- **D.** It ignores the turbidity limit
+
+**Answer: C. It accounts for the filter rate**
+
+Gallons per square foot per run lets filters at different rates be compared fairly.
+
+### 151: Filter troubleshooting and backwash (hard)
+
+Boils or uneven upwelling seen during backwash usually mean what?
+
+- **A.** Damaged gravel or underdrain
+- **B.** A wash rate that is too low
+- **C.** A normal and even wash
+- **D.** Media that is too heavy
+
+**Answer: A. Damaged gravel or underdrain**
+
+Uneven backwash boils indicate disturbed support gravel and poor flow distribution.
+
+### 152: Comprehensive performance evaluation and filter profiling (medium)
+
+A filter assessment surveillance program is used mainly to do what?
+
+- **A.** Replace individual filter turbidity monitoring
+- **B.** Track filter performance over time and flag declines
+- **C.** Approve new filter media before it is bought
+- **D.** Set the chemical budget for the next fiscal year
+
+**Answer: B. Track filter performance over time and flag declines**
+
+An assessment program trends individual filter performance so gradual declines are caught and addressed before they affect finished water.
+
+### 153: Air scour systems and filter media replacement (medium)
+
+Filter media is scheduled for replacement based mainly on what?
+
+- **A.** Loss of depth, fouling, or degraded media condition
+- **B.** The number of operators who have run the filter
+- **C.** The chlorine residual measured in the filter effluent
+- **D.** A fixed calendar date set when the plant was built
+
+**Answer: A. Loss of depth, fouling, or degraded media condition**
+
+Media is replaced when depth is lost, grains are fouled or degraded, or performance declines, which a surveillance program helps document.
+
+### 154: Air scour systems and filter media replacement (hard)
+
+Filter porosity affects filtration because it governs what?
+
+- **A.** The strength of the filter's concrete walls
+- **B.** The pore space available to hold captured particles
+- **C.** The electrical charge on the underdrain
+- **D.** The amount of chlorine that the media absorbs
+
+**Answer: B. The pore space available to hold captured particles**
+
+Porosity sets the void space available to store captured solids and pass water, influencing head loss development and run length.
+
+### 155: Filter hydraulics and run performance (medium)
 
 A dual-media filter places coarse anthracite above fine sand to achieve what?
 
-- **A.** Depth filtration that uses more of the bed
-- **B.** Removal of dissolved salts by the coal layer
-- **C.** Surface straining that keeps solids on top
-- **D.** A lower backwash rate than sand alone needs
+- **A.** A lower backwash rate than sand alone needs
+- **B.** Surface straining that keeps solids on top
+- **C.** Removal of dissolved salts by the coal layer
+- **D.** Depth filtration that uses more of the bed
 
-**Answer: A. Depth filtration that uses more of the bed**
+**Answer: D. Depth filtration that uses more of the bed**
 
 Coarser media on top and finer below lets particles penetrate deeper, using the whole bed and lengthening runs.
 
-### 159: Filter hydraulics and run performance (medium)
-
-Mudballs forming in a filter bed are a sign of what?
-
-- **A.** A backwash rate that is too high
-- **B.** Media that was bought in the wrong size
-- **C.** A chlorine residual that is too low
-- **D.** Backwash that leaves solids behind
-
-**Answer: D. Backwash that leaves solids behind**
-
-Mudballs are clumps of media and trapped solids left by poor backwash, and they reduce effective area and run length.
-
-### 160: Filter hydraulics and run performance (medium)
+### 156: Filter hydraulics and run performance (medium)
 
 Running a filter to waste after backwash accomplishes what?
 
@@ -2084,304 +2032,356 @@ Running a filter to waste after backwash accomplishes what?
 
 Filter-to-waste sends the higher-turbidity ripening water to waste until the filter settles, protecting finished-water quality.
 
-### 161: Filtration operation and media (easy)
+### 157: Filter hydraulics and run performance (hard)
 
-Why is gravel or a porous plate placed below the media in some filters?
+Air binding in a filter most commonly results from what?
 
-- **A.** To catch floc that the media misses
-- **B.** To keep the bed from being washed
-- **C.** To add hardness to the filtered water
-- **D.** To support media and spread wash water
+- **A.** Chlorine gas released from the residual
+- **B.** Gases coming out of solution within the bed
+- **C.** Air pumped in during surface wash
+- **D.** A leak in the wall of the clearwell
 
-**Answer: D. To support media and spread wash water**
+**Answer: B. Gases coming out of solution within the bed**
 
-The support layer holds the media above the underdrain and helps give even backwash flow.
+Dissolved gases released in the bed, often with negative head, blind parts of the filter and shorten runs until backwashed.
 
-### 162: Filtration operation and media (medium)
+### 158: Filter hydraulics and run performance (medium)
 
-After backwash, the media should restratify with the finest grains located where?
+A declining-rate filter differs from a constant-rate filter in that its flow does what?
 
-- **A.** At the top of each layer
-- **B.** Along the filter walls
-- **C.** At the bottom of the bed
-- **D.** In the wash trough
+- **A.** Starts high when clean and tapers as it clogs
+- **B.** Reverses when head loss reaches its limit
+- **C.** Stays the same through the full run
+- **D.** Rises steadily as the filter clogs
 
-**Answer: A. At the top of each layer**
+**Answer: A. Starts high when clean and tapers as it clogs**
 
-Hydraulic backwash restratifies media fine-to-coarse from the top within each layer.
+In declining-rate operation a clean filter takes more flow and the rate falls as it loads, without a rate controller on each filter.
 
-### 163: Filtration operation and media (medium)
+### 159: Filtration performance and advanced filters (hard)
 
-Filtering to waste, or slow-start, after a backwash is practiced to do what?
+A comprehensive performance evaluation of a filter is conducted to accomplish what?
 
-- **A.** Test the pump at its highest rate
-- **B.** Keep cloudy water out of the clearwell
-- **C.** Fill the wash tank for the next filter
-- **D.** Save chlorine during the first hour
+- **A.** Set the permit capacity from the filter surface area
+- **B.** Test each operator's knowledge of the filter controls
+- **C.** Compare the prices of replacement media from suppliers
+- **D.** Find what limits performance and rank the corrections
 
-**Answer: B. Keep cloudy water out of the clearwell**
+**Answer: D. Find what limits performance and rank the corrections**
 
-Filter-to-waste during ripening keeps the turbidity spike out of finished water.
+A CPE identifies the factors limiting filter performance and prioritizes corrective steps without necessarily adding capital.
 
-### 164: Filtration operation and media (medium)
+### 160: Filtration performance and advanced filters (hard)
 
-Running a filter past its terminal head loss instead of backwashing risks what?
+A filter profile of turbidity through a run is used to identify what?
 
-- **A.** Loss of water hardness
-- **B.** A stronger residual
-- **C.** Turbidity breakthrough
-- **D.** A lower raw-water flow
+- **A.** The coagulant dose that gives the lowest settled turbidity
+- **B.** The backwash rate that expands the bed by one-half
+- **C.** Ripening, breakthrough and the best run length
+- **D.** The media depth remaining after years of backwashing
 
-**Answer: C. Turbidity breakthrough**
+**Answer: C. Ripening, breakthrough and the best run length**
 
-Pushing past terminal head loss invites breakthrough and air binding.
+A filter profile shows ripening at the start and breakthrough later, guiding run-length and terminal-turbidity decisions.
 
-### 165: Backwash sequencing and maximum filtration rates (medium)
+### 161: Filtration performance and advanced filters (medium)
 
-Why is an air scour or surface wash run before or during the water backwash?
+Air scour is added to a filter backwash sequence to accomplish what?
 
-- **A.** It cools the bed for the next run
-- **B.** It settles the media before washing
-- **C.** It loosens solids that water leaves
-- **D.** It adds oxygen to the filtered water
+- **A.** Dry the filter bed so that the media can be inspected
+- **B.** Push the remaining filtered water into the clearwell
+- **C.** Restore the oxygen that filtration takes from the water
+- **D.** Break up mudballs and scour the media before the rinse
 
-**Answer: C. It loosens solids that water leaves**
+**Answer: D. Break up mudballs and scour the media before the rinse**
 
-Air scour or surface wash agitates and loosens surface deposits and mud balls so the following water wash can carry them away.
+Air scour agitates the media to break up mudballs and surface deposits, improving cleaning before the water rinse.
 
-### 166: Backwash sequencing and maximum filtration rates (hard)
+### 162: Filtration performance and advanced filters (hard)
 
-Why does each filter have a maximum allowable filtration rate?
+Effluent turbidity climbs late in a run while head loss is still low. The operator concludes what?
 
-- **A.** A lower rate wastes backwash water
-- **B.** A higher rate makes the water too warm
-- **C.** A lower rate wears out the media
-- **D.** A higher rate can cause breakthrough
+- **A.** Turbidity breakthrough, so the run should end now
+- **B.** Air binding, so the head-loss gauge should be replaced
+- **C.** Normal ripening, so the run should be allowed to continue
+- **D.** A clean bed, so the filtration rate can be increased
 
-**Answer: D. A higher rate can cause breakthrough**
+**Answer: A. Turbidity breakthrough, so the run should end now**
 
-Running above the design rate shortens contact with the media and drives particle breakthrough, so a maximum rate protects water quality.
+Rising effluent turbidity with low head loss indicates breakthrough, so the run is ended on turbidity rather than head loss.
 
-### 167: Backwash sequencing and maximum filtration rates (medium)
+### 163: Filtration performance and media (hard)
 
-Starting a filter at a high rate right after backwash tends to cause what?
+Core samples show that a filter has lost four inches of anthracite over several years. What should be done?
 
-- **A.** A turbidity spike
-- **B.** A longer filter run
-- **C.** A loss of chlorine residual
-- **D.** A rise in raw-water pH
+- **A.** Add garnet on top of the bed to make up the depth
+- **B.** Correct the backwash rate, then replace the lost media
+- **C.** Replace the lost media and leave the backwash unchanged
+- **D.** Raise the filter rate, since the bed is now shallower
 
-**Answer: A. A turbidity spike**
+**Answer: B. Correct the backwash rate, then replace the lost media**
 
-A clean, unripened bed removes particles less effectively, so a fast start can push turbidity through until the bed ripens.
+Media loss usually means that the backwash is too strong or air is trapped in the bed. New media would be lost too unless the cause is fixed first.
 
-### 168: Backwash sequencing and maximum filtration rates (medium)
+### 164: Filtration performance and media (hard)
 
-A slow-start or ripening sequence after backwash is used for what reason?
+Terminal head loss is reached quickly after a coagulant change. What does this most likely indicate?
 
-- **A.** To use up water left in the wash tank
-- **B.** To bring the filter up to rate slowly
-- **C.** To let chlorine build up in the media
-- **D.** To raise head loss before the run starts
+- **A.** Floc is passing through into the clearwell
+- **B.** The rate-of-flow controller has failed open
+- **C.** Floc is blinding the surface of the bed
+- **D.** Media is being lost during each backwash
 
-**Answer: B. To bring the filter up to rate slowly**
+**Answer: C. Floc is blinding the surface of the bed**
 
-Easing a clean filter up to rate lets the bed ripen and limits the turbidity spike that a sudden high-rate start would cause.
+Rapid head-loss buildup after a chemistry change suggests surface blinding, where floc loads the top of the bed and plugs it quickly.
 
-### 169: Filter troubleshooting and backwash (hard)
+### 165: Filtration performance and media (medium)
 
-A filter's effluent is clear, but head loss is high at the start of a run. What does this suggest?
+A granular activated carbon cap is added over sand chiefly to accomplish what?
 
-- **A.** The filter rate is too low
-- **B.** The coagulant dose is too low
-- **C.** The wash did not clean the bed
-- **D.** The media is too coarse
+- **A.** Exchange calcium and magnesium for sodium
+- **B.** Release a small, steady dose of oxidant
+- **C.** Adsorb taste, odor and some organics
+- **D.** Raise the pH of the water leaving the filter
 
-**Answer: C. The wash did not clean the bed**
+**Answer: C. Adsorb taste, odor and some organics**
 
-Starting head loss should be near the clean-bed value. A rise over weeks means solids are staying in the media.
+A GAC cap adsorbs dissolved organics and taste-and-odor compounds while the bed continues to remove particles by filtration.
 
-### 170: Filter troubleshooting and backwash (medium)
+### 166: Filtration (hard)
 
-What should be done before a crew enters a drained filter to inspect the media?
+How much should a sand and anthracite bed usually expand in a backwash?
 
-- **A.** Fill the bed with two feet of water
-- **B.** Start the surface wash arms
-- **C.** Remove the warning signs
-- **D.** Lock out valves and check the air
+- **A.** About 150 percent
+- **B.** About 1 to 2 percent
+- **C.** About 75 to 90 percent
+- **D.** About 20 to 30 percent
 
-**Answer: D. Lock out valves and check the air**
+**Answer: D. About 20 to 30 percent**
 
-Water, moving parts and poor air are hazards in a filter box.
+Enough expansion lets grains rub and release solids. Too much washes out media.
 
-### 171: Filter troubleshooting and backwash (hard)
+### 167: Filtration (easy)
 
-Why is unit filter run volume a better measure than run hours alone?
+What does a rising pressure loss through a cartridge filter mean?
 
-- **A.** It ignores the turbidity limit
-- **B.** It accounts for the filter rate
-- **C.** It counts each operator's hours
-- **D.** It shows the hardness removed
+- **A.** The filter is loaded and needs changing
+- **B.** The pump has stopped turning
+- **C.** The filter has a hole in its side
+- **D.** The water has become softer
 
-**Answer: B. It accounts for the filter rate**
+**Answer: A. The filter is loaded and needs changing**
 
-Gallons per square foot per run lets filters at different rates be compared fairly.
+Trapped solids block flow, so the pressure difference grows.
 
-### 172: Filter troubleshooting and backwash (hard)
+### 168: Filtration (medium)
 
-Boils or uneven upwelling seen during backwash usually mean what?
+Two parallel filters receive the same settled water, but one consistently reaches terminal head loss sooner. What should the operator investigate?
 
-- **A.** Damaged gravel or underdrain
-- **B.** A normal and even wash
-- **C.** A wash rate that is too low
-- **D.** Media that is too heavy
+- **A.** The plant's overall chlorine residual trend
+- **B.** Differences in media condition or flow split between them
+- **C.** The coagulant dose being applied ahead of the two filters
+- **D.** The raw-water intake gate position only
 
-**Answer: A. Damaged gravel or underdrain**
+**Answer: B. Differences in media condition or flow split between them**
 
-Uneven backwash boils indicate disturbed support gravel and poor flow distribution.
+A consistent difference between parallel filters points to differences in media condition, flow distribution, or wash effectiveness between them.
 
-### 173: Comprehensive performance evaluation and filter profiling (medium)
+### 169: Filtration (medium)
 
-A filter assessment surveillance program is used mainly to do what?
+What does pilot filter testing help a plant do?
 
-- **A.** Set the chemical budget for the next fiscal year
-- **B.** Approve new filter media before it is bought
-- **C.** Track filter performance over time and flag declines
-- **D.** Replace individual filter turbidity monitoring
+- **A.** Lower the turbidity of the source
+- **B.** Meet the daily demand during a drought
+- **C.** Compare options before a full-scale change
+- **D.** Take the place of compliance sampling
 
-**Answer: C. Track filter performance over time and flag declines**
+**Answer: C. Compare options before a full-scale change**
 
-An assessment program trends individual filter performance so gradual declines are caught and addressed before they affect finished water.
+Small filters show how media, polymer and rate choices perform on the plant's own water.
 
-### 174: Correcting gravity and multimedia filter problems (medium)
+### 170: Filtration (hard)
 
-Filter bed cracking and pulling away from the walls suggests what corrective action?
+Particle counts rise two hours before turbidity does near the end of a filter run. How should the operator use this?
 
-- **A.** Raise the filter rate to close the cracks
-- **B.** Lower the coagulant dose to zero
-- **C.** Add sand on top until it looks level
-- **D.** Improve washing and inspect the media
+- **A.** Ignore the counts until turbidity goes over the limit
+- **B.** Raise the flow so that both readings rise at one time
+- **C.** Recalibrate the turbidimeter to match the counts
+- **D.** End the run on the earlier warning from the counts
 
-**Answer: D. Improve washing and inspect the media**
+**Answer: D. End the run on the earlier warning from the counts**
 
-Cracks and media pulling from the walls point to incomplete cleaning or mud balls, so the operator improves backwash and inspects the bed.
+Particle counters often show breakthrough sooner, which gives time to act.
 
-### 175: Wet chemistry and sampling (hard)
+### 171: Filtration (medium)
 
-A pH electrode shows a slope of 82 percent after a two-buffer calibration. What should the analyst do?
+A plant wants a filter to go back on line without a turbidity spike. Which practice can help besides filter-to-waste?
 
-- **A.** Clean or replace the electrode
-- **B.** Dilute both of the buffers and repeat
-- **C.** Accept it, since it is above 80 percent
-- **D.** Raise the sample temperature to match
+- **A.** Stop the coagulant feed for the first hour of the run
+- **B.** Rest the filter after washing, or bring it up slowly
+- **C.** Wash the filter a second time at half of the usual rate
+- **D.** Start the filter at its highest rate to seat the media
 
-**Answer: A. Clean or replace the electrode**
+**Answer: B. Rest the filter after washing, or bring it up slowly**
 
-A good electrode has a slope of roughly 95 to 105 percent. A low slope means that it is dirty, worn or dry.
+A rest period or a gradual start reduces the ripening spike.
 
-### 176: Wet chemistry and sampling (hard)
+### 172: Filtration (hard)
 
-Oxidized manganese is present when free chlorine is measured with DPD. How does it affect the result?
+Biologically active filters lose organic removal after the backwash water is switched to chlorinated water. Why?
 
-- **A.** The sample turns blue instead of pink
-- **B.** The chlorine reading is too high
-- **C.** The reading drops to zero
-- **D.** The chlorine reading is too low
+- **A.** The chlorine kills the bacteria on the media
+- **B.** The chlorine dissolves the anthracite grains
+- **C.** The chlorine raises the head loss in the bed
+- **D.** The chlorine lowers the density of the water
 
-**Answer: B. The chlorine reading is too high**
+**Answer: A. The chlorine kills the bacteria on the media**
 
-Oxidized manganese reacts with DPD just as chlorine does, so the color includes a false residual unless a correction is made.
+Biofiltration depends on a living film, so it is washed with water that has no chlorine.
 
-### 177: Wet chemistry and sampling (hard)
+### 173: Filtration (medium)
 
-A plant's raw water quality swings through the day. Which sample best shows the average load to the plant?
+A filter's underdrain has failed at one corner. What will an operator see during the wash?
 
-- **A.** A grab sample at the time of peak flow
-- **B.** A composite collected in proportion to flow
-- **C.** A composite of samples from several days ago
-- **D.** A grab sample at the start of the shift
+- **A.** A drop in the wash flow across the plant
+- **B.** A bright foam that covers the whole bed
+- **C.** A boil of strong flow at that corner
+- **D.** A dry spot at the corner that stays still
 
-**Answer: B. A composite collected in proportion to flow**
+**Answer: C. A boil of strong flow at that corner**
 
-Flow-proportioned portions give more weight to the hours when more water is treated, so the result reflects the true average load.
+Water rushes up where the underdrain no longer spreads it, and media can be lost there.
 
-### 178: Wet chemistry and sampling (medium)
+### 174: Filtration (medium)
 
-A hardness titration with EDTA gives the result in what terms?
+Why does a plant rank its filters by turbidity each month?
 
-- **A.** Micromhos per centimeter at a set temperature
-- **B.** Colony forming units per 100 milliliters
-- **C.** Nephelometric units against a formazin standard
-- **D.** Milligrams per liter as calcium carbonate
+- **A.** To choose which filter should run the longest
+- **B.** To prove that the combined effluent is not needed
+- **C.** To decide which operator should run each filter
+- **D.** To find the weakest filter and fix it first
 
-**Answer: D. Milligrams per liter as calcium carbonate**
+**Answer: D. To find the weakest filter and fix it first**
 
-EDTA complexes calcium and magnesium to an endpoint, and hardness is reported as calcium carbonate from the titrant volume used.
+Ranking shows a filter that performs worse than the rest while there is time to correct it.
 
-### 179: Wet chemistry and sampling (medium)
+### 175: Sampling, chain of custody and holding (easy)
 
-Why are trihalomethane sample vials filled with no air bubble?
+A bottle arrives at the lab with no sample time on its label. What is the likely result?
 
-- **A.** To keep the preservative from evaporating
-- **B.** To keep the bacteria without any oxygen
-- **C.** To keep the volatile compounds in the water
-- **D.** To keep the glass from breaking in the cooler
+- **A.** The sample may be rejected
+- **B.** The result will count double
+- **C.** The lab will guess the time
+- **D.** The holding time will be longer
 
-**Answer: C. To keep the volatile compounds in the water**
+**Answer: A. The sample may be rejected**
 
-Trihalomethanes are volatile and move into any headspace, which would make the measured result too low.
+Without a time, the holding time can't be verified, so the site is resampled.
 
-### 180: Representative sampling and preservation (medium)
+### 176: Laboratory QA/QC and data quality (medium)
 
-A composite sample differs from a grab sample in that it does what?
+A laboratory quality control program mainly ensures what?
 
-- **A.** Combines portions taken over time
-- **B.** Is collected without a sample bottle
-- **C.** Is taken at one place and one moment
-- **D.** Contains water from several wells at once
+- **A.** Reports are printed in the required format
+- **B.** Results are accurate, precise, and defensible
+- **C.** Tests cost less than at an outside lab
+- **D.** Samples are collected by the same person
 
-**Answer: A. Combines portions taken over time**
+**Answer: B. Results are accurate, precise, and defensible**
 
-A composite blends aliquots collected over a period, giving an average, while a grab captures conditions at one instant.
+A QA/QC program uses blanks, duplicates, standards, and documentation so results are accurate, precise, and defensible for compliance.
+
+### 177: Laboratory QA/QC and data quality (medium)
+
+A duplicate sample is analyzed primarily to assess what?
+
+- **A.** The strength of the preservative that was used
+- **B.** The precision, or repeatability, of the measurement
+- **C.** The contamination picked up in transport
+- **D.** The accuracy of the result against a true value
+
+**Answer: B. The precision, or repeatability, of the measurement**
+
+Analyzing a duplicate shows how repeatable the measurement is, giving a check on the precision of the laboratory result.
+
+### 178: Sampling plans and representative sampling (medium)
+
+A monitoring plan specifies sampling locations and timing to achieve what?
+
+- **A.** Results that come from the easiest taps to reach
+- **B.** Results that take the least time to analyze
+- **C.** Results that show the best water in the system
+- **D.** Results that represent the whole system
+
+**Answer: D. Results that represent the whole system**
+
+A monitoring plan sets where and when to sample so results represent the system and satisfy regulatory monitoring requirements.
+
+### 179: Sampling plans and representative sampling (medium)
+
+Chain of custody is maintained for a compliance sample to do what?
+
+- **A.** Show which analyst has the most experience
+- **B.** Preserve the sample until it reaches the lab
+- **C.** Document handling so the result is defensible
+- **D.** Shorten the time needed for analysis
+
+**Answer: C. Document handling so the result is defensible**
+
+Chain of custody records each handoff so the compliance result can be defended as representing the sample that was collected.
+
+### 180: Alkalinity, hardness titration and endpoints (hard)
+
+An alkalinity titration measures the result by adding what to a defined endpoint?
+
+- **A.** Standardized acid to a color or pH endpoint
+- **B.** Thiosulfate until the color disappears
+- **C.** EDTA to a color change from red to blue
+- **D.** Sodium hydroxide to a pH of 7
+
+**Answer: A. Standardized acid to a color or pH endpoint**
+
+Alkalinity is measured by titrating with standard acid to a defined endpoint, with the volume of acid giving the alkalinity value.
 
 ### 181: Representative sampling and preservation (medium)
 
-Why are microbiological samples analyzed within a short holding time?
+A composite sample differs from a grab sample in that it does what?
 
-- **A.** The bottles lose their seal after an hour
-- **B.** The incubator can be used only in the morning
-- **C.** The lab must report results the same day
-- **D.** Organism counts change as the sample ages
+- **A.** Is taken at one place and one moment
+- **B.** Contains water from several wells at once
+- **C.** Is collected without a sample bottle
+- **D.** Combines portions taken over time
 
-**Answer: D. Organism counts change as the sample ages**
+**Answer: D. Combines portions taken over time**
 
-Bacterial populations shift during storage, so a short holding time keeps the result representative of the water sampled.
+A composite blends aliquots collected over a period, giving an average, while a grab captures conditions at one instant.
 
-### 182: Representative sampling and preservation (hard)
-
-A bottle for a coliform sample contains sodium thiosulfate to do what?
-
-- **A.** Lower the pH so that spores can't grow
-- **B.** Feed the bacteria until the test begins
-- **C.** Neutralize chlorine at collection
-- **D.** Show the collector where to stop filling
-
-**Answer: C. Neutralize chlorine at collection**
-
-Sodium thiosulfate quenches the disinfectant residual at collection so continued disinfection does not bias the result.
-
-### 183: Representative sampling and preservation (medium)
+### 182: Representative sampling and preservation (medium)
 
 A sample for dissolved metals is preserved with acid to do what?
 
-- **A.** Keep the metals in solution until analysis
-- **B.** Lower the turbidity of the sample
-- **C.** Turn the metals into a visible color
-- **D.** Kill bacteria that would use the metals
+- **A.** Turn the metals into a visible color
+- **B.** Kill bacteria that would use the metals
+- **C.** Keep the metals in solution until analysis
+- **D.** Lower the turbidity of the sample
 
-**Answer: A. Keep the metals in solution until analysis**
+**Answer: C. Keep the metals in solution until analysis**
 
 Acidifying a metals sample keeps the metals dissolved and prevents adsorption to the bottle wall before analysis.
+
+### 183: Representative sampling and preservation (hard)
+
+A bottle for a coliform sample contains sodium thiosulfate to do what?
+
+- **A.** Neutralize chlorine at collection
+- **B.** Show the collector where to stop filling
+- **C.** Lower the pH so that spores can't grow
+- **D.** Feed the bacteria until the test begins
+
+**Answer: A. Neutralize chlorine at collection**
+
+Sodium thiosulfate quenches the disinfectant residual at collection so continued disinfection does not bias the result.
 
 ### 184: Representative sampling and preservation (hard)
 
@@ -2396,514 +2396,592 @@ A Lead and Copper Rule tap sample is collected as a first-draw after what condit
 
 A first-draw LCR sample follows a stagnation period of at least six hours, capturing water that sat in contact with plumbing.
 
-### 185: Quality assurance and data review (hard)
+### 185: Representative sampling and preservation (medium)
 
-A laboratory control sample recovers within limits while a matrix spike does not. What does this point to?
+Why are microbiological samples analyzed within a short holding time?
 
-- **A.** An error in the control sample's label
-- **B.** A failed calibration of the instrument
-- **C.** Contamination of the reagent water
-- **D.** A matrix interference in that sample
+- **A.** The lab must report results the same day
+- **B.** The bottles lose their seal after an hour
+- **C.** The incubator can be used only in the morning
+- **D.** Organism counts change as the sample ages
 
-**Answer: D. A matrix interference in that sample**
+**Answer: D. Organism counts change as the sample ages**
 
-An in-control control sample with a failing matrix spike isolates the problem to a matrix interference in that sample, not the method.
+Bacterial populations shift during storage, so a short holding time keeps the result representative of the water sampled.
 
-### 186: Quality assurance and data review (hard)
+### 186: Quality assurance and data quality (medium)
 
-A duplicate pair differs far more than the method's precision allows. What does the analyst conclude?
+A laboratory analyzes a proficiency-testing sample to demonstrate what?
 
-- **A.** A bias caused by the sample matrix
-- **B.** A sampling or analysis precision problem
-- **C.** A detection limit that is set too low
-- **D.** A blank contaminated by the glassware
+- **A.** Its costs are lower than those of other labs
+- **B.** Its results agree with a known reference value
+- **C.** Its reagents came from an approved vendor
+- **D.** Its samples were collected on schedule
 
-**Answer: B. A sampling or analysis precision problem**
+**Answer: B. Its results agree with a known reference value**
 
-Poor duplicate agreement signals a precision problem in sampling or analysis that is investigated before results are accepted.
+A proficiency-testing sample of known value checks whether the lab's results are accurate, supporting its certification.
 
-### 187: Quality assurance and data review (hard)
+### 187: Quality assurance and data quality (medium)
 
-Which blank travels to the field and back unopened to check volatile organic samples?
+Why does an analyst check reagent expiration dates before a run?
 
-- **A.** A trip blank
-- **B.** A reagent blank
-- **C.** A calibration blank
-- **D.** A method blank
+- **A.** Degraded reagents can bias the result
+- **B.** Dates show which analyst made the reagent
+- **C.** Fresh reagents make the test run faster
+- **D.** Expired reagents can't be ordered again
 
-**Answer: A. A trip blank**
+**Answer: A. Degraded reagents can bias the result**
 
-A trip blank stays with the sample bottles, so any volatile organics found in it were picked up during shipping or storage.
+Expired or degraded reagents can shift a measurement, so dates are checked and old reagents replaced to protect data quality.
 
-### 188: Quality assurance and data review (hard)
+### 188: Disinfectant analysis methods (hard)
 
-A method blank shows measurable analyte. What is the correct interpretation?
+In the DPD method, reading free chlorine before the second reagent distinguishes it from what?
 
-- **A.** A matrix effect in the field samples
-- **B.** An expired calibration standard
-- **C.** Contamination from reagents or glassware
-- **D.** Loss of the analyte during storage
+- **A.** The chloride left after the reaction
+- **B.** The turbidity that scatters light
+- **C.** The combined chlorine measured as total
+- **D.** The dissolved oxygen in the sample
 
-**Answer: C. Contamination from reagents or glassware**
+**Answer: C. The combined chlorine measured as total**
 
-A contaminated blank reveals reagent or glassware contamination that biases results high and must be eliminated.
+DPD develops color with free chlorine first; adding iodide then includes combined chlorine, so the reagent steps separate the forms.
 
-### 189: Quality assurance and data review (hard)
-
-Calibration verification during a run drifts beyond acceptance. What should the analyst do?
-
-- **A.** Recalibrate and rerun samples since the last good check
-- **B.** Finish the run and note the drift in the report
-- **C.** Subtract the drift from each of the sample results
-- **D.** Average the drifted check with the first calibration
-
-**Answer: A. Recalibrate and rerun samples since the last good check**
-
-Failed calibration verification means results since the last good check are suspect, so the analyst recalibrates and reanalyzes them.
-
-### 190: Sampling plans and representative sampling (medium)
-
-Why is proper preservation and holding time part of a sampling plan?
-
-- **A.** Preservation makes the sample easier to pour
-- **B.** Samples change over time, so limits keep results valid
-- **C.** Limits let samples be mailed without a form
-- **D.** Holding times give the lab a chance to batch samples
-
-**Answer: B. Samples change over time, so limits keep results valid**
-
-Preservation and holding-time limits keep analytes stable so the measured result still represents the water at the time of sampling.
-
-### 191: Sampling plans and representative sampling (medium)
-
-A monitoring plan specifies sampling locations and timing to achieve what?
-
-- **A.** Results that come from the easiest taps to reach
-- **B.** Results that take the least time to analyze
-- **C.** Results that represent the whole system
-- **D.** Results that show the best water in the system
-
-**Answer: C. Results that represent the whole system**
-
-A monitoring plan sets where and when to sample so results represent the system and satisfy regulatory monitoring requirements.
-
-### 192: Sampling plans and representative sampling (medium)
-
-Chain of custody is maintained for a compliance sample to do what?
-
-- **A.** Preserve the sample until it reaches the lab
-- **B.** Show which analyst has the most experience
-- **C.** Shorten the time needed for analysis
-- **D.** Document handling so the result is defensible
-
-**Answer: D. Document handling so the result is defensible**
-
-Chain of custody records each handoff so the compliance result can be defended as representing the sample that was collected.
-
-### 193: Laboratory QA/QC and data quality (medium)
-
-Why does a lab analyze a method blank with a batch of samples?
-
-- **A.** To compare results from two analysts
-- **B.** To detect contamination introduced during analysis
-- **C.** To measure how much of the analyte was recovered
-- **D.** To set the wavelength of the instrument
-
-**Answer: B. To detect contamination introduced during analysis**
-
-A method blank reveals contamination from reagents or glassware, so a high blank flags a problem before results are reported.
-
-### 194: Laboratory QA/QC and data quality (medium)
-
-A duplicate sample is analyzed primarily to assess what?
-
-- **A.** The precision, or repeatability, of the measurement
-- **B.** The contamination picked up in transport
-- **C.** The accuracy of the result against a true value
-- **D.** The strength of the preservative that was used
-
-**Answer: A. The precision, or repeatability, of the measurement**
-
-Analyzing a duplicate shows how repeatable the measurement is, giving a check on the precision of the laboratory result.
-
-### 195: Laboratory QA/QC and data quality (medium)
-
-A laboratory quality control program mainly ensures what?
-
-- **A.** Reports are printed in the required format
-- **B.** Tests cost less than at an outside lab
-- **C.** Samples are collected by the same person
-- **D.** Results are accurate, precise, and defensible
-
-**Answer: D. Results are accurate, precise, and defensible**
-
-A QA/QC program uses blanks, duplicates, standards, and documentation so results are accurate, precise, and defensible for compliance.
-
-### 196: Disinfectant analysis methods (medium)
+### 189: Disinfectant analysis methods (medium)
 
 Zeroing a colorimeter on a reagent blank before reading chlorine does what?
 
-- **A.** Doubles the range of the instrument
-- **B.** Removes chlorine from the glass cell
-- **C.** Sets the zero for the reagent's own color
-- **D.** Cools the meter to the sample's temperature
+- **A.** Sets the zero for the reagent's own color
+- **B.** Cools the meter to the sample's temperature
+- **C.** Removes chlorine from the glass cell
+- **D.** Doubles the range of the instrument
 
-**Answer: C. Sets the zero for the reagent's own color**
+**Answer: A. Sets the zero for the reagent's own color**
 
 Zeroing on a blank subtracts the sample's own color and the reagent background, so the reading reflects the analyte alone.
 
-### 197: Wet chemistry and quality control (hard)
+### 190: Advanced instrument methods (hard)
+
+A fluoride ion-selective electrode uses an ionic-strength buffer so it can do what?
+
+- **A.** Raise the temperature so that the electrode reads faster
+- **B.** Fix the ionic strength and free the fluoride from complexes
+- **C.** Precipitate the fluoride so that it can be weighed
+- **D.** Remove dissolved oxygen that would slow the electrode
+
+**Answer: B. Fix the ionic strength and free the fluoride from complexes**
+
+The TISAB buffer sets a constant ionic strength and releases fluoride from complexes so the electrode reads free fluoride accurately.
+
+### 191: Microbiological methods (medium)
+
+The membrane filter coliform method gives a result expressed as what?
+
+- **A.** The time it takes for the sample to change color
+- **B.** The weight of solids that remain on the filter
+- **C.** Colonies counted per 100 mL on a selective medium
+- **D.** Positive tubes read against a probability table
+
+**Answer: C. Colonies counted per 100 mL on a selective medium**
+
+Membrane filtration retains organisms on a filter that is incubated on selective medium, and colonies are counted per 100 mL.
+
+### 192: Microbiological methods (medium)
+
+A membrane filter plate is overgrown with confluent colonies. What should the analyst do?
+
+- **A.** Incubate it for one more day and count again
+- **B.** Rinse the plate and count what is left
+- **C.** Count the largest colonies and double the number
+- **D.** Repeat it with a smaller sample volume
+
+**Answer: D. Repeat it with a smaller sample volume**
+
+A confluent plate cannot be counted, so it is reported TNTC and the analysis is repeated with a smaller sample volume.
+
+### 193: Microbiological methods (hard)
+
+Within how many hours after collection must a drinking water coliform sample normally begin analysis?
+
+- **A.** 96 hours
+- **B.** 30 hours
+- **C.** 6 hours
+- **D.** 72 hours
+
+**Answer: B. 30 hours**
+
+The maximum holding time from collection to the start of incubation for drinking water coliform samples is 30 hours.
+
+### 194: Wet chemistry and quality control (medium)
+
+An alkalinity titration endpoint is the point at which what happens?
+
+- **A.** The indicator changes color at the target pH
+- **B.** The sample stops giving off bubbles of gas
+- **C.** The sample turns cloudy as calcium separates
+- **D.** The burette has been emptied into the sample
+
+**Answer: A. The indicator changes color at the target pH**
+
+At the endpoint the indicator changes color as the titrant brings the sample to the defined endpoint pH for the alkalinity measured.
+
+### 195: Wet chemistry and quality control (hard)
 
 A matrix-spike recovery far outside the control limits tells the analyst what?
 
 - **A.** The sample was collected from the wrong tap
-- **B.** The instrument was left on overnight before the run
-- **C.** The analyst used more reagent water than was needed
+- **B.** The analyst used more reagent water than was needed
+- **C.** The instrument was left on overnight before the run
 - **D.** The sample matrix or the method is biasing the results
 
 **Answer: D. The sample matrix or the method is biasing the results**
 
 A spike recovery outside limits points to a matrix interference or method problem that must be resolved before results are trusted.
 
-### 198: Wet chemistry and quality control (medium)
+### 196: Wet chemistry and quality control (medium)
 
 Analyzing a sample past its maximum holding time means the result may do what?
 
-- **A.** Read lower only because the bottle has cooled
-- **B.** No longer represent the water when it was collected
-- **C.** Be reported once it is multiplied by the hours held
-- **D.** Need a second analyst to sign the bench sheet
+- **A.** Need a second analyst to sign the bench sheet
+- **B.** Be reported once it is multiplied by the hours held
+- **C.** No longer represent the water when it was collected
+- **D.** Read lower only because the bottle has cooled
 
-**Answer: B. No longer represent the water when it was collected**
+**Answer: C. No longer represent the water when it was collected**
 
 Holding times bound how long a sample stays representative, so a result past the limit may not reflect the water as collected.
 
-### 199: Wet chemistry and quality control (easy)
+### 197: Wet chemistry and quality control (medium)
 
-A dechlorinating agent in a bacteriological sample bottle is there to do what?
+A turbidimeter is calibrated against a primary standard using what?
 
-- **A.** Keep the bottle sterile until it is opened
-- **B.** Feed the bacteria on the way to the laboratory
-- **C.** Stop disinfection once the sample is collected
-- **D.** Lower the pH to preserve the coliforms
+- **A.** A potassium chloride solution of known strength
+- **B.** A bottle of filtered water from the plant tap
+- **C.** A set of colored glass discs matched by eye
+- **D.** A prepared formazin suspension of known turbidity
 
-**Answer: C. Stop disinfection once the sample is collected**
+**Answer: D. A prepared formazin suspension of known turbidity**
 
-The agent neutralizes residual disinfectant at collection so chlorine does not keep killing organisms and bias the count.
+Formazin is the primary turbidity standard, prepared to a known value and used to calibrate turbidimeters.
 
-### 200: Wet chemistry and quality control (hard)
+### 198: Wet chemistry and quality control (hard)
 
 Chlorine can interfere with some colorimetric tests, so the analyst does what first?
 
-- **A.** Neutralizes the chlorine before the color is developed
-- **B.** Adds more reagent until the color stops fading
+- **A.** Adds more reagent until the color stops fading
+- **B.** Neutralizes the chlorine before the color is developed
 - **C.** Reads the sample at a longer wavelength of light
 - **D.** Boils the sample to dryness and dissolves the residue
 
-**Answer: A. Neutralizes the chlorine before the color is developed**
+**Answer: B. Neutralizes the chlorine before the color is developed**
 
 A dechlorinating or quenching agent removes chlorine interference before color is developed, protecting the measurement.
 
-### 201: Microbiological methods (medium)
+### 199: Quality assurance and data review (hard)
 
-A membrane filter plate is overgrown with confluent colonies. What should the analyst do?
+A duplicate pair differs far more than the method's precision allows. What does the analyst conclude?
 
-- **A.** Rinse the plate and count what is left
-- **B.** Repeat it with a smaller sample volume
-- **C.** Count the largest colonies and double the number
-- **D.** Incubate it for one more day and count again
+- **A.** A bias caused by the sample matrix
+- **B.** A blank contaminated by the glassware
+- **C.** A sampling or analysis precision problem
+- **D.** A detection limit that is set too low
 
-**Answer: B. Repeat it with a smaller sample volume**
+**Answer: C. A sampling or analysis precision problem**
 
-A confluent plate cannot be counted, so it is reported TNTC and the analysis is repeated with a smaller sample volume.
+Poor duplicate agreement signals a precision problem in sampling or analysis that is investigated before results are accepted.
 
-### 202: Laboratory Sampling, Analysis and Interpretation (easy)
+### 200: Quality assurance and data review (hard)
 
-A reagent blank shows unexpected color before any samples are run. What should the operator investigate first?
+A method blank shows measurable analyte. What is the correct interpretation?
 
-- **A.** A calibration standard that was prepared at too low a strength
-- **B.** Loss of analyte during finished-water storage
-- **C.** Interference from the raw-water sample matrix
-- **D.** Contamination in the reagents, blank water, or glassware
+- **A.** Contamination from reagents or glassware
+- **B.** Loss of the analyte during storage
+- **C.** An expired calibration standard
+- **D.** A matrix effect in the field samples
 
-**Answer: D. Contamination in the reagents, blank water, or glassware**
+**Answer: A. Contamination from reagents or glassware**
 
-The blank contains no plant sample, so unexpected color points to the reagents, blank water, or equipment rather than the samples.
+A contaminated blank reveals reagent or glassware contamination that biases results high and must be eliminated.
 
-### 203: Sampling, chain of custody and holding times (medium)
+### 201: Quality assurance and data review (hard)
 
-Why does each analyte carry a maximum holding time?
+A laboratory control sample recovers within limits while a matrix spike does not. What does this point to?
 
-- **A.** Samples change while they are stored
-- **B.** Labs charge more for older samples
-- **C.** Bottles lose their labels over time
-- **D.** Analysts prefer to work with cold samples
+- **A.** An error in the control sample's label
+- **B.** A matrix interference in that sample
+- **C.** A failed calibration of the instrument
+- **D.** Contamination of the reagent water
 
-**Answer: A. Samples change while they are stored**
+**Answer: B. A matrix interference in that sample**
 
-Analytes degrade, volatilize, or react during storage, so exceeding the holding time can give results that no longer represent the water.
+An in-control control sample with a failing matrix spike isolates the problem to a matrix interference in that sample, not the method.
 
-### 204: Chlorine analysis and colorimeters (easy)
+### 202: Quality assurance and data review (hard)
 
-The DPD colorimetric method measures what in a water sample?
+Calibration verification during a run drifts beyond acceptance. What should the analyst do?
 
-- **A.** Total hardness
-- **B.** Alkalinity
-- **C.** Chlorine residual
-- **D.** Turbidity
+- **A.** Subtract the drift from each of the sample results
+- **B.** Average the drifted check with the first calibration
+- **C.** Finish the run and note the drift in the report
+- **D.** Recalibrate and rerun samples since the last good check
 
-**Answer: C. Chlorine residual**
+**Answer: D. Recalibrate and rerun samples since the last good check**
 
-The DPD method develops a color proportional to chlorine, so a colorimeter reads free and total chlorine residual from it.
+Failed calibration verification means results since the last good check are suspect, so the analyst recalibrates and reanalyzes them.
 
-### 205: Chlorine analysis and colorimeters (medium)
+### 203: Quality assurance and data review (hard)
 
-A colorimeter must be zeroed with a blank for what reason?
+Which blank travels to the field and back unopened to check volatile organic samples?
 
-- **A.** To warm the lamp before each test
-- **B.** To correct for the cell and sample
-- **C.** To remove chlorine from the reagent
-- **D.** To set the pH of the sample
+- **A.** A trip blank
+- **B.** A method blank
+- **C.** A calibration blank
+- **D.** A reagent blank
 
-**Answer: B. To correct for the cell and sample**
+**Answer: A. A trip blank**
 
-Zeroing on a blank corrects for the color and light scatter of the cell and sample matrix, so only the developed color is measured.
+A trip blank stays with the sample bottles, so any volatile organics found in it were picked up during shipping or storage.
 
-### 206: Alkalinity, hardness titration and endpoints (hard)
+### 204: Wet chemistry and sampling (hard)
 
-An alkalinity titration measures the result by adding what to a defined endpoint?
+Why is raw water alkalinity measured along with source TOC at a conventional plant?
 
-- **A.** EDTA to a color change from red to blue
-- **B.** Thiosulfate until the color disappears
-- **C.** Sodium hydroxide to a pH of 7
-- **D.** Standardized acid to a color or pH endpoint
+- **A.** Alkalinity interferes with the TOC analyzer
+- **B.** Alkalinity is one of the regulated byproducts
+- **C.** The required TOC removal depends on both
+- **D.** The two values must add up to the hardness
 
-**Answer: D. Standardized acid to a color or pH endpoint**
+**Answer: C. The required TOC removal depends on both**
 
-Alkalinity is measured by titrating with standard acid to a defined endpoint, with the volume of acid giving the alkalinity value.
+The TOC removal table uses source TOC and source alkalinity together, because high alkalinity makes TOC harder to remove.
 
-### 207: Alkalinity, hardness titration and endpoints (medium)
+### 205: Wet chemistry and sampling (medium)
 
-A hardness titration with EDTA quantifies which ions?
+A hardness titration with EDTA gives the result in what terms?
 
-- **A.** Sodium and potassium
-- **B.** Iron and nitrate
-- **C.** Calcium and magnesium
-- **D.** Chloride and sulfate
+- **A.** Nephelometric units against a formazin standard
+- **B.** Milligrams per liter as calcium carbonate
+- **C.** Micromhos per centimeter at a set temperature
+- **D.** Colony forming units per 100 milliliters
 
-**Answer: C. Calcium and magnesium**
+**Answer: B. Milligrams per liter as calcium carbonate**
 
-An EDTA titration complexes calcium and magnesium to an indicator endpoint, reporting total hardness as calcium carbonate equivalent.
+EDTA complexes calcium and magnesium to an endpoint, and hardness is reported as calcium carbonate from the titrant volume used.
 
-### 208: Alkalinity, hardness titration and endpoints (medium)
+### 206: Wet chemistry and sampling (hard)
 
-Why must a titration endpoint be clearly defined and consistently read?
+A pH electrode shows a slope of 82 percent after a two-buffer calibration. What should the analyst do?
 
-- **A.** The endpoint determines the reported result
-- **B.** A clear endpoint speeds the flow from the buret
-- **C.** The reading fixes the strength of the titrant
-- **D.** The endpoint sets the volume of the sample
+- **A.** Accept it, since it is above 80 percent
+- **B.** Raise the sample temperature to match
+- **C.** Dilute both of the buffers and repeat
+- **D.** Clean or replace the electrode
 
-**Answer: A. The endpoint determines the reported result**
+**Answer: D. Clean or replace the electrode**
 
-The endpoint marks reaction completion, so reading it consistently is essential for an accurate and reproducible titration result.
+A good electrode has a slope of roughly 95 to 105 percent. A low slope means that it is dirty, worn or dry.
 
-### 209: Quality assurance and data quality (medium)
+### 207: Wet chemistry and sampling (hard)
 
-Why does an analyst check reagent expiration dates before a run?
+Oxidized manganese is present when free chlorine is measured with DPD. How does it affect the result?
 
-- **A.** Dates show which analyst made the reagent
-- **B.** Fresh reagents make the test run faster
-- **C.** Expired reagents can't be ordered again
-- **D.** Degraded reagents can bias the result
+- **A.** The chlorine reading is too low
+- **B.** The reading drops to zero
+- **C.** The chlorine reading is too high
+- **D.** The sample turns blue instead of pink
 
-**Answer: D. Degraded reagents can bias the result**
+**Answer: C. The chlorine reading is too high**
 
-Expired or degraded reagents can shift a measurement, so dates are checked and old reagents replaced to protect data quality.
+Oxidized manganese reacts with DPD just as chlorine does, so the color includes a false residual unless a correction is made.
 
-### 210: Sampling, chain of custody and holding (easy)
+### 208: Wet chemistry and sampling (medium)
 
-A bottle arrives at the lab with no sample time on its label. What is the likely result?
+Why are trihalomethane sample vials filled with no air bubble?
 
-- **A.** The sample may be rejected
-- **B.** The holding time will be longer
-- **C.** The result will count double
-- **D.** The lab will guess the time
+- **A.** To keep the volatile compounds in the water
+- **B.** To keep the glass from breaking in the cooler
+- **C.** To keep the preservative from evaporating
+- **D.** To keep the bacteria without any oxygen
 
-**Answer: A. The sample may be rejected**
+**Answer: A. To keep the volatile compounds in the water**
 
-Without a time, the holding time can't be verified, so the site is resampled.
+Trihalomethanes are volatile and move into any headspace, which would make the measured result too low.
 
-### 211: SCADA architecture and process control optimization (medium)
+### 209: Wet chemistry and sampling (hard)
+
+A plant's raw water quality swings through the day. Which sample best shows the average load to the plant?
+
+- **A.** A composite of samples from several days ago
+- **B.** A grab sample at the time of peak flow
+- **C.** A grab sample at the start of the shift
+- **D.** A composite collected in proportion to flow
+
+**Answer: D. A composite collected in proportion to flow**
+
+Flow-proportioned portions give more weight to the hours when more water is treated, so the result reflects the true average load.
+
+### 210: Wet chemistry and sampling (medium)
+
+An acid must be diluted for a bench procedure. Which order is correct?
+
+- **A.** Add the acid slowly to the water
+- **B.** Warm the acid before adding water
+- **C.** Mix equal parts at the same time
+- **D.** Add the water slowly to the acid
+
+**Answer: A. Add the acid slowly to the water**
+
+Adding acid to water spreads the heat through a larger volume. Adding water to acid can boil and splash the acid.
+
+### 211: Coagulation, flocculation and sedimentation control (medium)
+
+A jar test gives the clearest settled water at 20 mg/L alum, then a storm sharply raises raw turbidity. What is the best next step?
+
+- **A.** Reduce the dose to save chemical during high flow
+- **B.** Keep the previous dose since the jar test was done
+- **C.** Rerun the jar test and increase the coagulant dose
+- **D.** Halt coagulation until raw turbidity drops on its own
+
+**Answer: C. Rerun the jar test and increase the coagulant dose**
+
+Coagulant demand tracks raw water quality, so a turbidity spike usually needs a higher dose confirmed by a fresh jar test.
+
+### 212: Feeder calibration, adjustment and replacement (medium)
+
+To double a metering pump's output, an operator might adjust what?
+
+- **A.** The color of the chemical line
+- **B.** The stroke length or frequency
+- **C.** The height of the solution tank
+- **D.** The pressure in the raw-water main
+
+**Answer: B. The stroke length or frequency**
+
+Metering-pump output depends on stroke length and frequency, so adjusting them together changes the delivered dose as needed.
+
+### 213: Disinfection byproducts and precursor control (medium)
+
+Which sites are chosen for Stage 2 byproduct compliance samples?
+
+- **A.** Sites closest to the treatment plant
+- **B.** Sites with the highest expected levels
+- **C.** Sites that have the most hydrants
+- **D.** Sites with the newest pipes
+
+**Answer: B. Sites with the highest expected levels**
+
+An evaluation of the system found where TTHM and HAA5 are likely to be highest.
+
+### 214: Disinfection byproducts and precursor control (hard)
+
+What unit is used to report SUVA?
+
+- **A.** NTU
+- **B.** mg/L
+- **C.** psi per ft
+- **D.** L/mg-m
+
+**Answer: D. L/mg-m**
+
+SUVA is UV absorbance per meter divided by dissolved organic carbon in mg/L.
+
+### 215: Disinfection byproducts and precursor control (medium)
+
+Why do warmer water and longer detention tend to raise THM levels?
+
+- **A.** Warm water has fewer organics
+- **B.** Long pipes remove chlorine first
+- **C.** Heat and time speed the reaction
+- **D.** Cold water holds less chlorine
+
+**Answer: C. Heat and time speed the reaction**
+
+THM formation increases with temperature and contact time, so warm, aged water reads higher.
+
+### 216: Disinfection byproducts and precursor control (hard)
+
+A system exceeding a byproduct running annual average must first do what?
+
+- **A.** Find the cause and adjust treatment
+- **B.** Stop sampling at the high site
+- **C.** Wait three years for a new average
+- **D.** Lower the coagulant dose to zero
+
+**Answer: A. Find the cause and adjust treatment**
+
+An exceedance triggers investigation and treatment changes to restore compliance.
+
+### 217: SCADA and online analyzers (medium)
+
+Setting a sensible deadband on a SCADA control loop prevents what?
+
+- **A.** Loss of the trend data
+- **B.** A slow leak in the tank
+- **C.** Drift of the sensor
+- **D.** Rapid on and off cycling
+
+**Answer: D. Rapid on and off cycling**
+
+A deadband stops equipment from hunting and cycling rapidly around the setpoint.
+
+### 218: Ballasted flocculation and gradient velocity (hard)
+
+Velocity gradient in a mixing basin describes what?
+
+- **A.** The intensity of mixing applied to the water
+- **B.** The slope of the water surface in the basin
+- **C.** The speed at which floc sinks to the floor
+- **D.** The change in temperature from inlet to outlet
+
+**Answer: A. The intensity of mixing applied to the water**
+
+The velocity gradient quantifies mixing intensity, and it is set high for flash mixing and lower and tapered through flocculation.
+
+### 219: Enhanced coagulation optimization for DBP control (hard)
+
+Enhanced coagulation is optimized primarily to remove more of what?
+
+- **A.** Calcium hardness that forms scale in the mains
+- **B.** Free chlorine left over from pre-oxidation
+- **C.** Natural organic matter that forms disinfection byproducts
+- **D.** Dissolved nitrate from farm runoff in the watershed
+
+**Answer: C. Natural organic matter that forms disinfection byproducts**
+
+Enhanced coagulation targets natural organic matter, the precursor to disinfection byproducts, by adjusting dose and pH for greater removal.
+
+### 220: Chemical oxidation and nitrate removal (hard)
+
+Nitrate is difficult to remove by conventional treatment because it is what?
+
+- **A.** Too large to pass through the filter media
+- **B.** Highly soluble and not settled or filtered
+- **C.** A gas that escapes before it can be measured
+- **D.** Bound to clay that stays in suspension
+
+**Answer: B. Highly soluble and not settled or filtered**
+
+Nitrate is highly soluble and passes conventional settling and filtration, so ion exchange, reverse osmosis, or blending is used to control it.
+
+### 221: Iron and manganese advanced removal and sequestration (medium)
+
+Manganese often needs a higher pH or stronger oxidant than iron because it does what?
+
+- **A.** Dissolves only when chlorine is present
+- **B.** Oxidizes more slowly than iron under the same conditions
+- **C.** Reacts with alkalinity before it meets the oxidant
+- **D.** Settles faster than iron in the basins
+
+**Answer: B. Oxidizes more slowly than iron under the same conditions**
+
+Manganese resists oxidation more than iron, so its removal typically requires a higher pH, a stronger oxidant, or more contact time.
+
+### 222: SCADA architecture and process control optimization (medium)
 
 A key benefit of SCADA for a large plant's process control is what?
 
-- **A.** Lower chemical prices from the plant's suppliers
-- **B.** Automatic approval of compliance reports
+- **A.** Removal of the need for operators on shift
+- **B.** Lower chemical prices from the plant's suppliers
 - **C.** Centralized monitoring and control with trend data
-- **D.** Removal of the need for operators on shift
+- **D.** Automatic approval of compliance reports
 
 **Answer: C. Centralized monitoring and control with trend data**
 
 SCADA centralizes monitoring, control, alarms, and trend data, letting operators optimize processes and respond quickly across the plant.
 
-### 212: SCADA architecture and process control optimization (hard)
+### 223: SCADA architecture and process control optimization (hard)
 
 Why does a supervisor insist that SCADA setpoints be documented and change-controlled?
 
-- **A.** To shorten the time between backwashes
-- **B.** To keep control logic consistent and traceable
+- **A.** To keep control logic consistent and traceable
+- **B.** To shorten the time between backwashes
 - **C.** To let each shift choose the values it prefers
 - **D.** To keep the vendor from servicing the system
 
-**Answer: B. To keep control logic consistent and traceable**
+**Answer: A. To keep control logic consistent and traceable**
 
 Documented, change-controlled setpoints keep process logic consistent and traceable, which supports safe operation and troubleshooting.
 
-### 213: SCADA architecture and process control optimization (hard)
+### 224: SCADA architecture and process control optimization (hard)
 
 A critical control loop should have what safeguard against a bad sensor signal?
 
-- **A.** A faster pump that responds to each spike
-- **B.** Alarms and a fallback for a bad signal
+- **A.** A longer pipe between the sensor and the feed
+- **B.** A faster pump that responds to each spike
 - **C.** A second operator who watches the screen at night
-- **D.** A longer pipe between the sensor and the feed
+- **D.** Alarms and a fallback for a bad signal
 
-**Answer: B. Alarms and a fallback for a bad signal**
+**Answer: D. Alarms and a fallback for a bad signal**
 
 Alarm limits, signal validation, and a defined fallback keep a control loop from acting on a faulty sensor, protecting the process.
 
-### 214: Enhanced coagulation optimization for DBP control (hard)
+### 225: Valves and surge control (hard)
 
-Enhanced coagulation is optimized primarily to remove more of what?
+Why is the fail-safe position of a critical valve's actuator defined in advance?
 
-- **A.** Dissolved nitrate from farm runoff in the watershed
-- **B.** Calcium hardness that forms scale in the mains
-- **C.** Free chlorine left over from pre-oxidation
-- **D.** Natural organic matter that forms disinfection byproducts
+- **A.** So the actuator uses less power each day
+- **B.** So a power or air loss leaves a safe state
+- **C.** So the valve moves faster in normal use
+- **D.** So operators can open it by hand sooner
 
-**Answer: D. Natural organic matter that forms disinfection byproducts**
+**Answer: B. So a power or air loss leaves a safe state**
 
-Enhanced coagulation targets natural organic matter, the precursor to disinfection byproducts, by adjusting dose and pH for greater removal.
+Defining whether a valve fails open or closed ensures a loss of power or air leaves the process in a safe, predictable state.
 
-### 215: Corrosion control and specialty treatment (hard)
+### 226: Corrosion control and conditioning (hard)
 
-Orthophosphate dosing is optimized for corrosion control by tracking what in the system?
+For a low-alkalinity corrosive water, the operator most likely selects what?
 
-- **A.** Turbidity, color and odor at the filter effluent
-- **B.** Coliforms and residual at the clearwell outlet
-- **C.** Lead, copper, pH and phosphate at customer taps
-- **D.** Nitrate, sulfate and chloride in the raw water
+- **A.** A higher chlorine residual to passivate the pipe wall
+- **B.** A larger alum dose to lower the pH and the alkalinity
+- **C.** Alkalinity and pH adjustment to support a protective scale
+- **D.** Added carbon dioxide to bring the pH below neutral
 
-**Answer: C. Lead, copper, pH and phosphate at customer taps**
+**Answer: C. Alkalinity and pH adjustment to support a protective scale**
 
-Orthophosphate programs are tuned by watching tap lead and copper against pH and phosphate residual to confirm a protective film forms.
+Adjusting pH and alkalinity promotes a stable mineral film on pipe walls, the usual corrosion-control approach for soft, corrosive water.
 
-### 216: Corrosion control and specialty treatment (hard)
+### 227: Corrosion control and specialty treatment (hard)
 
 A lead action-level exceedance follows a source switch. What should the operator evaluate first?
 
 - **A.** Whether the new water has disturbed the pipe scale
 - **B.** Whether the new water has a lower chlorine demand
-- **C.** Whether the new source has enough yearly capacity
-- **D.** Whether the plant's filters have been backwashed
+- **C.** Whether the plant's filters have been backwashed
+- **D.** Whether the new source has enough yearly capacity
 
 **Answer: A. Whether the new water has disturbed the pipe scale**
 
 A source switch can change chemistry and destabilize protective scale, releasing lead, so corrosion-control chemistry is reviewed first.
 
-### 217: Corrosion control and specialty treatment (hard)
+### 228: Corrosion control and specialty treatment (hard)
 
 A well exceeds the arsenic limit. Which treatment is a recognized best available technology for it?
 
 - **A.** Breakpoint chlorination with a long contact time
-- **B.** Packed-tower aeration with vapor treatment
-- **C.** Ultraviolet light with hydrogen peroxide
+- **B.** Ultraviolet light with hydrogen peroxide
+- **C.** Packed-tower aeration with vapor treatment
 - **D.** Adsorptive media or coagulation with filtration
 
 **Answer: D. Adsorptive media or coagulation with filtration**
 
 Arsenic is removed by adsorptive media, coagulation/filtration, or similar BAT; chlorination, softening, and aeration do not remove it.
 
-### 218: Corrosion control and specialty treatment (medium)
+### 229: Corrosion control and specialty treatment (medium)
 
 Packed-tower aeration is added for a VOC-laden well. What secondary issue must the operator manage?
 
-- **A.** Off-gas handling and scaling of the packing
+- **A.** High turbidity from breakdown of the packing
 - **B.** Low pH and corrosion in the tower's effluent
-- **C.** High turbidity from breakdown of the packing
+- **C.** Off-gas handling and scaling of the packing
 - **D.** Loss of the pressure that feeds the clearwell
 
-**Answer: A. Off-gas handling and scaling of the packing**
+**Answer: C. Off-gas handling and scaling of the packing**
 
 Air stripping transfers VOCs to air, so the operator manages the off-gas and the tower's tendency to scale or foul.
 
-### 219: Coagulation optimization and control (medium)
-
-An operator sets flash-mix intensity. What is the governing aim of that setting?
-
-- **A.** Grow the floc to its final settling size
-- **B.** Strip carbon dioxide from the raw water
-- **C.** Disperse the coagulant within seconds
-- **D.** Keep settled solids off the basin floor
-
-**Answer: C. Disperse the coagulant within seconds**
-
-Flash mixing must disperse coagulant rapidly to destabilize particles before the coagulant hydrolyzes and loses effectiveness.
-
-### 220: SCADA, control and data integrity (hard)
-
-A plant adds remote monitoring so operators can respond off-site. What control must accompany it?
-
-- **A.** A shorter shift for the operator on call
-- **B.** Cybersecurity controls on the remote access
-- **C.** A second internet provider at the plant
-- **D.** A larger display in the control room
-
-**Answer: B. Cybersecurity controls on the remote access**
-
-Remote access widens the attack surface, so cybersecurity controls protect the control system as a condition of enabling it.
-
-### 221: SCADA, control and data integrity (medium)
-
-Historian trends are used in a performance review mainly to do what?
-
-- **A.** The cost of each alarm that occurred
-- **B.** Slow drifts and repeated upsets
-- **C.** Errors in the original plant drawings
-- **D.** The next day's raw water turbidity
-
-**Answer: B. Slow drifts and repeated upsets**
-
-Logged trends expose gradual drift and repeating upsets that spot readings miss, informing corrective and preventive action.
-
-### 222: SCADA, control and data integrity (hard)
-
-A control loop hunts, cycling a chemical feed up and down. What tuning issue is most likely?
-
-- **A.** A feed pump that is too small
-- **B.** A sample line that is too short
-- **C.** Controller gain that is set too high
-- **D.** Controller gain that is set too low
-
-**Answer: C. Controller gain that is set too high**
-
-A loop that oscillates is usually over-tuned, with gain too high relative to the process lag, so the gain is reduced to stabilize it.
-
-### 223: SCADA, control and data integrity (hard)
-
-An alarm floods the operator with nuisance trips during a storm. What is the right standing fix?
-
-- **A.** Review the alarm limits and priorities
-- **B.** Assign one person to acknowledge each alarm
-- **C.** Silence the alarms until the storm ends
-- **D.** Delay each alarm by a further thirty minutes
-
-**Answer: A. Review the alarm limits and priorities**
-
-Nuisance alarms are fixed by rationalizing set points and priorities, not by disabling alarms, which removes a safety function.
-
-### 224: SCADA, control and data integrity (hard)
+### 230: SCADA, control and data integrity (hard)
 
 A SCADA tag shows a steady value while the field instrument clearly reads differently. What should the operator conclude?
 
@@ -2916,187 +2994,109 @@ A SCADA tag shows a steady value while the field instrument clearly reads differ
 
 A SCADA value that disagrees with a verified field reading indicates a sensor or signal fault, so the displayed data is not trusted.
 
-### 225: Corrosion control and conditioning (hard)
+### 231: SCADA, control and data integrity (hard)
 
-For a low-alkalinity corrosive water, the operator most likely selects what?
+An alarm floods the operator with nuisance trips during a storm. What is the right standing fix?
 
-- **A.** A higher chlorine residual to passivate the pipe wall
-- **B.** Alkalinity and pH adjustment to support a protective scale
-- **C.** A larger alum dose to lower the pH and the alkalinity
-- **D.** Added carbon dioxide to bring the pH below neutral
+- **A.** Silence the alarms until the storm ends
+- **B.** Review the alarm limits and priorities
+- **C.** Assign one person to acknowledge each alarm
+- **D.** Delay each alarm by a further thirty minutes
 
-**Answer: B. Alkalinity and pH adjustment to support a protective scale**
+**Answer: B. Review the alarm limits and priorities**
 
-Adjusting pH and alkalinity promotes a stable mineral film on pipe walls, the usual corrosion-control approach for soft, corrosive water.
+Nuisance alarms are fixed by rationalizing set points and priorities, not by disabling alarms, which removes a safety function.
 
-### 226: Comprehensive performance evaluation and filter profiling (hard)
+### 232: SCADA, control and data integrity (hard)
 
-A comprehensive performance evaluation of a plant assesses what?
+A control loop hunts, cycling a chemical feed up and down. What tuning issue is most likely?
 
-- **A.** How many customers the plant could serve in a drought
-- **B.** How well the operators score on license exams
-- **C.** How well existing units perform against their potential
-- **D.** How closely the plant's costs match its budget
+- **A.** Controller gain that is set too high
+- **B.** Controller gain that is set too low
+- **C.** A feed pump that is too small
+- **D.** A sample line that is too short
 
-**Answer: C. How well existing units perform against their potential**
+**Answer: A. Controller gain that is set too high**
 
-A comprehensive performance evaluation reviews design, operation, and maintenance to judge how each unit performs relative to its capability.
+A loop that oscillates is usually over-tuned, with gain too high relative to the process lag, so the gain is reduced to stabilize it.
 
-### 227: Chemical oxidation and nitrate removal (hard)
+### 233: SCADA, control and data integrity (hard)
 
-Nitrate is difficult to remove by conventional treatment because it is what?
+A plant adds remote monitoring so operators can respond off-site. What control must accompany it?
 
-- **A.** Highly soluble and not settled or filtered
-- **B.** A gas that escapes before it can be measured
-- **C.** Bound to clay that stays in suspension
-- **D.** Too large to pass through the filter media
+- **A.** Cybersecurity controls on the remote access
+- **B.** A shorter shift for the operator on call
+- **C.** A second internet provider at the plant
+- **D.** A larger display in the control room
 
-**Answer: A. Highly soluble and not settled or filtered**
+**Answer: A. Cybersecurity controls on the remote access**
 
-Nitrate is highly soluble and passes conventional settling and filtration, so ion exchange, reverse osmosis, or blending is used to control it.
+Remote access widens the attack surface, so cybersecurity controls protect the control system as a condition of enabling it.
 
-### 228: Instruments, meters and assets (hard)
+### 234: SCADA, control and data integrity (medium)
 
-A conventional plant serves 10,000 or more people. How soon must a failed combined filter effluent turbidimeter be back on line?
+Historian trends are used in a performance review mainly to do what?
 
-- **A.** Within five working days
-- **B.** Within 30 days
-- **C.** Within 14 working days
-- **D.** Within 48 hours
+- **A.** Errors in the original plant drawings
+- **B.** The next day's raw water turbidity
+- **C.** Slow drifts and repeated upsets
+- **D.** The cost of each alarm that occurred
 
-**Answer: D. Within 48 hours**
+**Answer: C. Slow drifts and repeated upsets**
 
-The combined filter effluent unit must be restored within 48 hours. Individual filter units have five working days at a system of this size.
+Logged trends expose gradual drift and repeating upsets that spot readings miss, informing corrective and preventive action.
 
-### 229: Process Control (easy)
-
-An operator sets the rapid-mix intensity ahead of flocculation. What is the purpose of rapid mixing?
-
-- **A.** Hold the water still so solids settle out
-- **B.** Grow large settleable floc through gentle contact
-- **C.** Disperse the coagulant quickly and evenly into the water
-- **D.** Give the water enough detention time for the floc to settle
-
-**Answer: C. Disperse the coagulant quickly and evenly into the water**
-
-Rapid mixing disperses coagulant quickly so destabilization is uniform before gentle flocculation grows the floc.
-
-### 230: Process Control (hard)
-
-What does a filter media core analysis show?
-
-- **A.** The amount of alum in the raw water
-- **B.** The clearwell's detention time
-- **C.** The bacteria in the finished water
-- **D.** Media depth, mixing and mud retained
-
-**Answer: D. Media depth, mixing and mud retained**
-
-Cores before and after backwash show whether washing removes solids and whether layers have mixed.
-
-### 231: Process Control (medium)
+### 235: Process Control (medium)
 
 After backwash water gets colder, a filter bed expands more at the same measured rate. What explains the change?
 
-- **A.** Colder water increases the density of the grains
+- **A.** Colder water decreases the volume of the grains
 - **B.** Colder water exerts more drag on the media grains
-- **C.** Colder water decreases the volume of the grains
-- **D.** Colder water reduces the drag on the grains
+- **C.** Colder water reduces the drag on the grains
+- **D.** Colder water increases the density of the grains
 
 **Answer: B. Colder water exerts more drag on the media grains**
 
 Cold water is more viscous, so at the same upflow rate it exerts more drag on the grains and can expand the bed farther.
 
-### 232: Process Control (medium)
-
-After backwash, a filter shows a turbidity spike that settles to baseline as it ripens, and it has a working filter-to-waste route. Which adjustment limits the spike reaching finished water?
-
-- **A.** Extend filter-to-waste until individual turbidity stabilizes
-- **B.** Open the filter at a higher rate so that the spike passes sooner
-- **C.** Delay filter-to-waste until individual turbidity peaks
-- **D.** Shorten filter-to-waste when the backwash water clears
-
-**Answer: A. Extend filter-to-waste until individual turbidity stabilizes**
-
-A freshly washed bed passes more particles during ripening, and individual effluent turbidity shows when it has recovered enough to return to production.
-
-### 233: Process Control (medium)
-
-What is a drawback of using ferric chloride instead of alum?
-
-- **A.** It is more corrosive and can stain
-- **B.** It forms no floc below a pH of 8
-- **C.** It works only in very warm water
-- **D.** It adds aluminum to the water
-
-**Answer: A. It is more corrosive and can stain**
-
-Ferric salts work over a wide pH range and form dense floc, but they need corrosion-resistant equipment.
-
-### 234: Process Control (medium)
-
-Filter effluent is 0.05 NTU on nine filters and 0.28 NTU on one. What is the best management response?
-
-- **A.** Shut down the nine good filters for inspection
-- **B.** Raise the flow on that filter until it matches
-- **C.** Inspect that filter's media, underdrain and controls
-- **D.** Accept the results, since the combined value is low
-
-**Answer: C. Inspect that filter's media, underdrain and controls**
-
-An outlier filter is a weak barrier even if the combined effluent looks good.
-
-### 235: Process Control (medium)
+### 236: Process Control (medium)
 
 In winter, floc develops slowly at the usual settings, and cold-water jars reach the prior clarity when gentle mixing time is extended. What change is supported?
 
-- **A.** Increase the coagulant dose at the current settings
-- **B.** Provide more flocculation time at gentle mixing intensity
+- **A.** Raise final-stage mixing intensity at the same time
+- **B.** Increase the coagulant dose at the current settings
 - **C.** Double the coagulant dose and keep the mixing time as it is
-- **D.** Raise final-stage mixing intensity at the same time
+- **D.** Provide more flocculation time at gentle mixing intensity
 
-**Answer: B. Provide more flocculation time at gentle mixing intensity**
+**Answer: D. Provide more flocculation time at gentle mixing intensity**
 
 The jars show the chemistry works in cold water when floc has more time to build, so more gentle flocculation time is supported.
 
-### 236: Process Control (hard)
+### 237: Process Control (medium)
+
+After backwash, a filter shows a turbidity spike that settles to baseline as it ripens, and it has a working filter-to-waste route. Which adjustment limits the spike reaching finished water?
+
+- **A.** Open the filter at a higher rate so that the spike passes sooner
+- **B.** Extend filter-to-waste until individual turbidity stabilizes
+- **C.** Delay filter-to-waste until individual turbidity peaks
+- **D.** Shorten filter-to-waste when the backwash water clears
+
+**Answer: B. Extend filter-to-waste until individual turbidity stabilizes**
+
+A freshly washed bed passes more particles during ripening, and individual effluent turbidity shows when it has recovered enough to return to production.
+
+### 238: Process Control (hard)
 
 A set of alum jars clears, then worsens as dose increases, and pH drops sharply at the highest doses. How can dose and pH effects be distinguished?
 
-- **A.** Repeat the dose series with longer settling times
-- **B.** Repeat the dose series with faster flocculator speeds
-- **C.** Repeat the dose series at a warmer water temperature
-- **D.** Repeat the dose series at controlled coagulation pH
+- **A.** Repeat the dose series at controlled coagulation pH
+- **B.** Repeat the dose series at a warmer water temperature
+- **C.** Repeat the dose series with longer settling times
+- **D.** Repeat the dose series with faster flocculator speeds
 
-**Answer: D. Repeat the dose series at controlled coagulation pH**
+**Answer: A. Repeat the dose series at controlled coagulation pH**
 
 Each higher alum dose changes both coagulant amount and pH, so holding pH constant while varying dose separates the two effects.
-
-### 237: Process Control (hard)
-
-Why does the filter backwash recycling rule require recycle to return to the head of the plant?
-
-- **A.** So it can be measured by the lab's staff
-- **B.** So it passes through all treatment steps
-- **C.** So it doesn't mix with the raw water
-- **D.** So it can be sold as finished water
-
-**Answer: B. So it passes through all treatment steps**
-
-Recycle can hold concentrated Cryptosporidium, so it needs full treatment.
-
-### 238: Process Control (medium)
-
-An operator plans to raise coagulation efficiency on a low-alkalinity water that drops pH sharply with alum. What jar step tests the fix?
-
-- **A.** Add alkalinity in jars and compare floc at the same alum dose
-- **B.** Reduce rapid-mix speed while keeping the low pH
-- **C.** Switch to a larger jar and repeat the same dose at the same pH value
-- **D.** Lengthen settling time while keeping the low pH
-
-**Answer: A. Add alkalinity in jars and compare floc at the same alum dose**
-
-Adding alkalinity restores buffering and raises coagulation pH, so comparing floc at the same alum dose tests whether pH depression was limiting performance.
 
 ### 239: Process Control (hard)
 
@@ -3126,317 +3126,395 @@ Cold water is thicker and lifts media more, so a lower winter rate gives the sam
 
 ### 241: Process Control (hard)
 
+What does a filter media core analysis show?
+
+- **A.** The bacteria in the finished water
+- **B.** The amount of alum in the raw water
+- **C.** Media depth, mixing and mud retained
+- **D.** The clearwell's detention time
+
+**Answer: C. Media depth, mixing and mud retained**
+
+Cores before and after backwash show whether washing removes solids and whether layers have mixed.
+
+### 242: Process Control (medium)
+
+What is a drawback of using ferric chloride instead of alum?
+
+- **A.** It works only in very warm water
+- **B.** It is more corrosive and can stain
+- **C.** It forms no floc below a pH of 8
+- **D.** It adds aluminum to the water
+
+**Answer: B. It is more corrosive and can stain**
+
+Ferric salts work over a wide pH range and form dense floc, but they need corrosion-resistant equipment.
+
+### 243: Process Control (hard)
+
 What does biological filtration remove that conventional filtration does not?
 
 - **A.** Dissolved sodium
 - **B.** Calcium hardness
-- **C.** Biodegradable organics
-- **D.** Coarse sand and gravel
+- **C.** Coarse sand and gravel
+- **D.** Biodegradable organics
 
-**Answer: C. Biodegradable organics**
+**Answer: D. Biodegradable organics**
 
 Bacteria on the media use organics, often after ozone, which helps limit regrowth in the mains.
 
-### 242: Process Control (medium)
+### 244: Process Control (hard)
+
+Why does the filter backwash recycling rule require recycle to return to the head of the plant?
+
+- **A.** So it passes through all treatment steps
+- **B.** So it can be measured by the lab's staff
+- **C.** So it can be sold as finished water
+- **D.** So it doesn't mix with the raw water
+
+**Answer: A. So it passes through all treatment steps**
+
+Recycle can hold concentrated Cryptosporidium, so it needs full treatment.
+
+### 245: Process Control (medium)
+
+Filter effluent is 0.05 NTU on nine filters and 0.28 NTU on one. What is the best management response?
+
+- **A.** Inspect that filter's media, underdrain and controls
+- **B.** Shut down the nine good filters for inspection
+- **C.** Accept the results, since the combined value is low
+- **D.** Raise the flow on that filter until it matches
+
+**Answer: A. Inspect that filter's media, underdrain and controls**
+
+An outlier filter is a weak barrier even if the combined effluent looks good.
+
+### 246: Process Control (medium)
 
 During flocculation, an operator observes that increasing paddle speed in the last stage breaks apart floc that formed well earlier. What adjustment is best first?
 
-- **A.** Raise the last-stage paddle speed further
-- **B.** Lower the last-stage paddle speed to preserve the floc
-- **C.** Add another rapid mixer ahead of the first flocculator
-- **D.** Raise the raw-water flow through the basin
+- **A.** Raise the raw-water flow through the basin
+- **B.** Add another rapid mixer ahead of the first flocculator
+- **C.** Raise the last-stage paddle speed further
+- **D.** Lower the last-stage paddle speed to preserve the floc
 
-**Answer: B. Lower the last-stage paddle speed to preserve the floc**
+**Answer: D. Lower the last-stage paddle speed to preserve the floc**
 
 Excessive shear in the final stage breaks floc, so reducing that stage's mixing intensity helps preserve settleable floc.
 
-### 243: Process Control (easy)
+### 247: Process Control (medium)
 
-Large floc forms in the first flocculation stage but breaks up after the final-stage mixer speed is raised. What should the operator try first?
+An operator plans to raise coagulation efficiency on a low-alkalinity water that drops pH sharply with alum. What jar step tests the fix?
 
-- **A.** Raise the coagulant dose until the floc no longer breaks apart
-- **B.** Reduce the rapid-mix speed at the inlet
-- **C.** Raise the final-stage mixer speed further
-- **D.** Reduce the final-stage mixer speed to preserve floc
+- **A.** Switch to a larger jar and repeat the same dose at the same pH value
+- **B.** Add alkalinity in jars and compare floc at the same alum dose
+- **C.** Reduce rapid-mix speed while keeping the low pH
+- **D.** Lengthen settling time while keeping the low pH
 
-**Answer: D. Reduce the final-stage mixer speed to preserve floc**
+**Answer: B. Add alkalinity in jars and compare floc at the same alum dose**
 
-The floc forms well upstream, so reducing mixing where it breaks up helps preserve larger floc for settling.
+Adding alkalinity restores buffering and raises coagulation pH, so comparing floc at the same alum dose tests whether pH depression was limiting performance.
 
-### 244: Process Control (medium)
+### 248: Process Control (medium)
 
-Coagulant dose is right but floc is small and light in cold water. What may help?
+A lime softening plant wants a steady finished pH. Which control measurement should trim the carbon dioxide feed?
 
-- **A.** A coagulant aid or more mixing time
-- **B.** A shorter flocculation time
-- **C.** A lower dose of the coagulant
-- **D.** A higher rate through the filters
+- **A.** pH measured in the raw water
+- **B.** Flow measured at the raw water pump
+- **C.** pH measured after recarbonation
+- **D.** Turbidity measured at the settling basin
 
-**Answer: A. A coagulant aid or more mixing time**
+**Answer: C. pH measured after recarbonation**
 
-Cold water slows floc growth and settling. Polymer or longer flocculation can strengthen the floc.
+Feedback from the point just after the carbon dioxide is added shows the result of the feed.
 
-### 245: Ballasted flocculation and gradient velocity (hard)
+### 249: Process Control (hard)
 
-Velocity gradient in a mixing basin describes what?
+Finished water has a calcium carbonate precipitation potential of 25 mg/L. What should the operator expect in the mains?
 
-- **A.** The intensity of mixing applied to the water
-- **B.** The change in temperature from inlet to outlet
-- **C.** The slope of the water surface in the basin
-- **D.** The speed at which floc sinks to the floor
+- **A.** A drop in pH that dissolves the cement lining
+- **B.** A film too thin to protect the pipe from attack
+- **C.** Heavy scale unless the water is stabilized
+- **D.** Rapid loss of metal from the inside of the pipe
 
-**Answer: A. The intensity of mixing applied to the water**
+**Answer: C. Heavy scale unless the water is stabilized**
 
-The velocity gradient quantifies mixing intensity, and it is set high for flash mixing and lower and tapered through flocculation.
+A few mg/L gives a light coating. A value this high leaves heavy deposits.
 
-### 246: Iron and manganese advanced removal and sequestration (medium)
+### 250: Process Control (hard)
 
-Manganese often needs a higher pH or stronger oxidant than iron because it does what?
+A plant treats groundwater with radium. Which process already in use at many Florida plants also removes it?
 
-- **A.** Reacts with alkalinity before it meets the oxidant
-- **B.** Settles faster than iron in the basins
-- **C.** Dissolves only when chlorine is present
-- **D.** Oxidizes more slowly than iron under the same conditions
+- **A.** Fluoride addition
+- **B.** Simple aeration
+- **C.** Chlorine disinfection
+- **D.** Lime softening
 
-**Answer: D. Oxidizes more slowly than iron under the same conditions**
+**Answer: D. Lime softening**
 
-Manganese resists oxidation more than iron, so its removal typically requires a higher pH, a stronger oxidant, or more contact time.
+Radium behaves like calcium, so softening and ion exchange remove much of it.
 
-### 247: Valves and surge control (hard)
+### 251: Process Control (hard)
 
-Why is the fail-safe position of a critical valve's actuator defined in advance?
+Hydrogen sulfide is stripped in a packed tower, and white cloudiness appears in the water. What is the cloudiness?
 
-- **A.** So the valve moves faster in normal use
-- **B.** So a power or air loss leaves a safe state
-- **C.** So the actuator uses less power each day
-- **D.** So operators can open it by hand sooner
+- **A.** Fine sulfur formed from sulfide that was oxidized
+- **B.** Fine calcium formed from hardness that was heated
+- **C.** Fine air held under pressure in the clearwell water
+- **D.** Fine media that has washed out of the packed tower
 
-**Answer: B. So a power or air loss leaves a safe state**
+**Answer: A. Fine sulfur formed from sulfide that was oxidized**
 
-Defining whether a valve fails open or closed ensures a loss of power or air leaves the process in a safe, predictable state.
+Sulfide that is oxidized instead of stripped forms colloidal sulfur. A lower pH helps stripping.
 
-### 248: Disinfection byproducts and precursor control (hard)
+### 252: Process Control (medium)
 
-A system exceeding a byproduct running annual average must first do what?
+An operator sees reverse osmosis feed pressure climb while permeate flow stays the same. What does this point to?
 
-- **A.** Stop sampling at the high site
-- **B.** Wait three years for a new average
-- **C.** Find the cause and adjust treatment
-- **D.** Lower the coagulant dose to zero
+- **A.** A tear in one of the membranes
+- **B.** Fouling or scale on the membranes
+- **C.** A higher temperature in the feed water
+- **D.** A lower salt level in the feed water
 
-**Answer: C. Find the cause and adjust treatment**
+**Answer: B. Fouling or scale on the membranes**
 
-An exceedance triggers investigation and treatment changes to restore compliance.
+More pressure is needed to push the same flow through a coated membrane.
 
-### 249: Disinfection byproducts and precursor control (medium)
+### 253: Safety, PPE and discharge (hard)
 
-Which sites are chosen for Stage 2 byproduct compliance samples?
+Lock-out and tag-out is performed before servicing a pump chiefly to do what?
 
-- **A.** Sites with the newest pipes
-- **B.** Sites that have the most hydrants
-- **C.** Sites with the highest expected levels
-- **D.** Sites closest to the treatment plant
+- **A.** Keep it from leaking
+- **B.** Lower its flow rate
+- **C.** Keep it from starting
+- **D.** Cool its bearings
 
-**Answer: C. Sites with the highest expected levels**
+**Answer: C. Keep it from starting**
 
-An evaluation of the system found where TTHM and HAA5 are likely to be highest.
+Lock-out/tag-out isolates hazardous energy so machinery stays off during maintenance.
 
-### 250: Disinfection byproducts and precursor control (hard)
+### 254: Resilience, security and continuity (medium)
 
-What unit is used to report SUVA?
+Joining a water and wastewater mutual aid network helps a utility do what?
 
-- **A.** psi per ft
-- **B.** mg/L
-- **C.** NTU
-- **D.** L/mg-m
+- **A.** Avoid writing its own emergency plan
+- **B.** Get help from peers in a disaster
+- **C.** Lower its yearly permit fees
+- **D.** Share its customers during a drought
 
-**Answer: D. L/mg-m**
+**Answer: B. Get help from peers in a disaster**
 
-SUVA is UV absorbance per meter divided by dissolved organic carbon in mg/L.
+A mutual aid network lets utilities share crews, equipment, and expertise to respond to and recover from disasters.
 
-### 251: Disinfection byproducts and precursor control (medium)
+### 255: Resilience, security and continuity (hard)
 
-Why do warmer water and longer detention tend to raise THM levels?
+Why does a utility segregate its control network from its business network?
 
-- **A.** Heat and time speed the reaction
-- **B.** Warm water has fewer organics
-- **C.** Cold water holds less chlorine
-- **D.** Long pipes remove chlorine first
+- **A.** To limit how far a cyber intrusion can spread
+- **B.** To avoid backing up the control programs
+- **C.** To let vendors log in from anywhere
+- **D.** To make the control screens load faster
 
-**Answer: A. Heat and time speed the reaction**
+**Answer: A. To limit how far a cyber intrusion can spread**
 
-THM formation increases with temperature and contact time, so warm, aged water reads higher.
+Separating control and business networks limits the pathways by which a cyber intrusion could reach and disrupt plant controls.
 
-### 252: Coagulation, flocculation and sedimentation control (medium)
+### 256: Safety program hazards (hard)
 
-A jar test gives the clearest settled water at 20 mg/L alum, then a storm sharply raises raw turbidity. What is the best next step?
+Hydrogen sulfide is a particular hazard in confined spaces because it does what?
 
-- **A.** Keep the previous dose since the jar test was done
-- **B.** Rerun the jar test and increase the coagulant dose
-- **C.** Reduce the dose to save chemical during high flow
-- **D.** Halt coagulation until raw turbidity drops on its own
+- **A.** Turns visible when it is concentrated
+- **B.** Adds oxygen that feeds a fire
+- **C.** Rises quickly and leaves the space
+- **D.** Is toxic and can deaden the sense of smell
 
-**Answer: B. Rerun the jar test and increase the coagulant dose**
+**Answer: D. Is toxic and can deaden the sense of smell**
 
-Coagulant demand tracks raw water quality, so a turbidity spike usually needs a higher dose confirmed by a fresh jar test.
+Hydrogen sulfide is toxic and can quickly deaden the sense of smell, so detection relies on monitors rather than odor.
 
-### 253: Safety program and hazards (hard)
+### 257: Safety program hazards (medium)
+
+Self-contained breathing apparatus is required for a chlorine emergency because it does what?
+
+- **A.** Filters chlorine out of the room's air
+- **B.** Warms the air for easier breathing
+- **C.** Supplies clean air to the user
+- **D.** Lets the user enter without training
+
+**Answer: C. Supplies clean air to the user**
+
+SCBA provides a clean, independent air supply so a responder can work in an atmosphere that would otherwise be dangerous to breathe.
+
+### 258: Safety program hazards (hard)
+
+Arc-flash protective practices on plant switchgear guard against what?
+
+- **A.** A steady hum from the transformer
+- **B.** A sudden electrical arc's heat and blast
+- **C.** Low voltage during a power sag
+- **D.** Water dripping on the outside of a panel
+
+**Answer: B. A sudden electrical arc's heat and blast**
+
+Arc-flash practices and protective equipment guard workers from the intense heat and pressure of an electrical arc during switching or faults.
+
+### 259: Safety program hazards (medium)
+
+Protecting workers in a deep pipe trench from a cave-in requires what?
+
+- **A.** Shoring, sloping, or a trench box
+- **B.** A ladder placed every 50 ft
+- **C.** A sign at each end of the work area
+- **D.** A spotter who watches from the truck
+
+**Answer: A. Shoring, sloping, or a trench box**
+
+Excavations deep enough to bury a worker require protective systems such as shoring, sloping, or a trench box to prevent cave-in.
+
+### 260: Safety program and hazards (hard)
 
 A new chemical is added at the plant. The safety program must be updated to do what?
 
-- **A.** Replace the plan with the supplier's brochure
-- **B.** Remove a chemical so that the count stays the same
-- **C.** Add its hazards, storage and emergency steps
-- **D.** Wait for a full year of use before changing the plan
+- **A.** Remove a chemical so that the count stays the same
+- **B.** Replace the plan with the supplier's brochure
+- **C.** Wait for a full year of use before changing the plan
+- **D.** Add its hazards, storage and emergency steps
 
-**Answer: C. Add its hazards, storage and emergency steps**
+**Answer: D. Add its hazards, storage and emergency steps**
 
 Adding a chemical requires updating the safety program with its hazards, handling, storage, and emergency procedures.
 
-### 254: Safety program and hazards (medium)
+### 261: Safety program and hazards (hard)
+
+Before entry into a plant dry well classified as a permit-required confined space, the crew must do what?
+
+- **A.** Test the air, ventilate, and post an attendant
+- **B.** Wear a dust mask and carry a flashlight
+- **C.** Open the hatch and wait for ten minutes
+- **D.** Enter in pairs so each can watch the other
+
+**Answer: A. Test the air, ventilate, and post an attendant**
+
+Permit-required confined-space entry demands atmospheric testing, ventilation, and an attendant with rescue provisions.
+
+### 262: Safety program and hazards (medium)
+
+A confined space is dangerous mainly because it can do what?
+
+- **A.** Block a radio signal from the control room
+- **B.** Hold a toxic or low-oxygen atmosphere
+- **C.** Become slippery after a heavy rain
+- **D.** Make it hard to carry tools in and out
+
+**Answer: B. Hold a toxic or low-oxygen atmosphere**
+
+Confined spaces can contain oxygen-deficient or toxic atmospheres that are not apparent, making them hazardous to enter.
+
+### 263: Safety program and hazards (medium)
+
+Selecting personal protective equipment for a chemical task starts with what?
+
+- **A.** The operator's personal preference
+- **B.** The lowest-cost item in the catalog
+- **C.** The equipment used on the last job
+- **D.** The chemical's safety data sheet
+
+**Answer: D. The chemical's safety data sheet**
+
+PPE selection begins with the chemical's safety data sheet, which identifies hazards and the exposure routes to guard against.
+
+### 264: Safety program and hazards (medium)
 
 Chlorine gas handling and emergency planning are driven by the fact that chlorine is what?
 
 - **A.** Inert and stored as a solid
-- **B.** Toxic and heavier than air
-- **C.** Odorless and slightly soluble
+- **B.** Odorless and slightly soluble
+- **C.** Toxic and heavier than air
 - **D.** Flammable and lighter than air
 
-**Answer: B. Toxic and heavier than air**
+**Answer: C. Toxic and heavier than air**
 
 Chlorine is a toxic gas denser than air, so handling and emergency planning address its inhalation hazard and tendency to settle.
 
-### 255: Safety program and hazards (medium)
-
-Incompatible chemicals are separated in storage chiefly to do what?
-
-- **A.** Prevent a dangerous reaction if containers leak
-- **B.** Give the delivery driver more room to unload
-- **C.** Keep each chemical at its best temperature
-- **D.** Make it simpler to count the stock each month
-
-**Answer: A. Prevent a dangerous reaction if containers leak**
-
-Separation keeps incompatible chemicals from reacting if containers leak, preventing fire, heat, or toxic gas release.
-
-### 256: Safety program and hazards (medium)
-
-Electrical safety in a wet plant environment depends heavily on what?
-
-- **A.** Larger fuses so that circuits do not trip
-- **B.** Extension cords rated for outdoor use
-- **C.** Rubber mats placed over any standing water
-- **D.** Grounding, ground-fault protection and isolation
-
-**Answer: D. Grounding, ground-fault protection and isolation**
-
-Wet environments raise shock risk, so grounding, ground-fault protection, and proper isolation practices are essential.
-
-### 257: Safety program and hazards (hard)
+### 265: Safety program and hazards (hard)
 
 Storing incompatible chemicals such as hypochlorite and acid together risks what?
 
 - **A.** A slow loss of strength in the acid
-- **B.** A scale that plugs the acid feed line
+- **B.** A color change with no other effect
 - **C.** A reaction that releases chlorine gas
-- **D.** A color change with no other effect
+- **D.** A scale that plugs the acid feed line
 
 **Answer: C. A reaction that releases chlorine gas**
 
 Mixing hypochlorite with acid can release toxic chlorine gas, so incompatible chemicals are stored separately.
 
-### 258: Safety program and hazards (medium)
+### 266: Safety program and hazards (medium)
 
 Compressed-gas cylinders are secured and capped in storage to do what?
 
-- **A.** Keep the gas inside from cooling and settling
+- **A.** Keep the labels where the driver can read them
 - **B.** Keep them from falling and shearing the valve
-- **C.** Keep the labels where the driver can read them
-- **D.** Keep the steel from touching a painted wall
+- **C.** Keep the steel from touching a painted wall
+- **D.** Keep the gas inside from cooling and settling
 
 **Answer: B. Keep them from falling and shearing the valve**
 
 Securing and capping cylinders prevents them from toppling and shearing a valve, which could release gas violently.
 
-### 259: Safety program and hazards (hard)
+### 267: Safety program and hazards (medium)
 
-An operator smells chlorine near the feed room. The correct first response is to do what?
+A safety data sheet is kept accessible to staff so they can do what?
 
-- **A.** Stay upwind, limit entry and follow the emergency plan
-- **B.** Spray water on the leak from the feed room doorway
-- **C.** Open the door and wait for the odor to clear
-- **D.** Go in at once and close the valve on the cylinder
+- **A.** Reorder the chemical from the lowest bidder
+- **B.** Calculate the feed rate for the day's flow
+- **C.** Prove the chemical was certified for potable use
+- **D.** Learn a chemical's hazards and first aid quickly
 
-**Answer: A. Stay upwind, limit entry and follow the emergency plan**
+**Answer: D. Learn a chemical's hazards and first aid quickly**
 
-On detecting chlorine, the operator stays upwind, limits entry, and follows the emergency plan rather than rushing in.
+Accessible safety data sheets let staff quickly find a chemical's hazards, safe handling, and first-aid measures.
 
-### 260: Safety program and hazards (hard)
+### 268: Safety program and hazards (easy)
 
-A chemical spill occurs in the feed room during a delivery. The safety plan should direct staff to do what?
+The main purpose of personal protective equipment is to do what?
 
-- **A.** Finish unloading so that the truck can leave
-- **B.** Wash the spill to the floor drain with a hose
-- **C.** Photograph the spill before warning anyone
-- **D.** Protect people, contain the spill and notify
+- **A.** Protect a worker from a hazard that remains
+- **B.** Identify which crew a worker belongs to
+- **C.** Allow longer exposure than the limits permit
+- **D.** Take the place of ventilation and guards
 
-**Answer: D. Protect people, contain the spill and notify**
+**Answer: A. Protect a worker from a hazard that remains**
 
-Spill response protects people first, then contains the release and makes required notifications before cleanup proceeds.
+PPE guards a worker against a hazard that cannot be eliminated by other controls, as the last line of defense.
 
-### 261: Safety program and hazardous materials (medium)
-
-When must a worker who uses a tight-fitting respirator be fit-tested?
-
-- **A.** Before first use and at least once a year
-- **B.** Only after the respirator has been repaired
-- **C.** Whenever the cartridges are replaced
-- **D.** Every five years with the medical exam
-
-**Answer: A. Before first use and at least once a year**
-
-Fit can change with weight, dental work or a new model, so it is tested before first use, yearly and after such changes.
-
-### 262: Safety program and hazardous materials (medium)
-
-Which oxygen reading in a tank is safe for entry, if other tests are also acceptable?
-
-- **A.** 16.5 percent
-- **B.** 20.9 percent
-- **C.** 18.0 percent
-- **D.** 24.5 percent
-
-**Answer: B. 20.9 percent**
-
-Air must hold from 19.5 to 23.5 percent oxygen. Normal air is 20.9 percent. Lower levels are deficient and higher levels raise the fire risk.
-
-### 263: Safety program and hazardous materials (hard)
+### 269: Safety program and hazardous materials (hard)
 
 A plant keeps 2,000 pounds of chlorine connected in one process. Which OSHA standard does this trigger?
 
-- **A.** Bloodborne pathogens
-- **B.** Powered industrial trucks
-- **C.** Hearing conservation
+- **A.** Hearing conservation
+- **B.** Bloodborne pathogens
+- **C.** Powered industrial trucks
 - **D.** Process safety management
 
 **Answer: D. Process safety management**
 
 The process safety management threshold for chlorine is 1,500 pounds in one process, so this plant is above it.
 
-### 264: Safety program and hazardous materials (medium)
+### 270: Safety program and hazardous materials (medium)
 
 Where should the exhaust intake of a chlorine room be located?
 
-- **A.** Beside the light switch
-- **B.** Above the outside door
-- **C.** Near the floor
-- **D.** Near the ceiling
+- **A.** Near the ceiling
+- **B.** Near the floor
+- **C.** Above the outside door
+- **D.** Beside the light switch
 
-**Answer: C. Near the floor**
+**Answer: B. Near the floor**
 
 Chlorine gas is about two and a half times as heavy as air, so it collects at floor level.
 
-### 265: Safety program and hazardous materials (hard)
+### 271: Safety program and hazardous materials (hard)
 
 Which Chlorine Institute emergency kit is made for one-ton containers?
 
@@ -3449,345 +3527,137 @@ Which Chlorine Institute emergency kit is made for one-ton containers?
 
 Kit A is for 100 and 150 pound cylinders, Kit B is for ton containers and Kit C is for tank cars and trucks.
 
-### 266: Safety program and hazardous materials (medium)
-
-Acid splashes into an operator's eyes. What is the first action?
-
-- **A.** Cover both eyes and drive to the hospital
-- **B.** Flush the eyes with water for at least 15 minutes
-- **C.** Apply ointment from the first-aid kit
-- **D.** Neutralize the acid with a baking soda solution
-
-**Answer: B. Flush the eyes with water for at least 15 minutes**
-
-Immediate flushing limits the damage. Medical care follows once the flushing is complete or while it continues.
-
-### 267: Safety program and hazardous materials (medium)
-
-An emergency response plan for a chlorine release is exercised periodically so that what is true?
-
-- **A.** Staff can skip the yearly class on chemical safety
-- **B.** The utility can store more chlorine on the site
-- **C.** The fire department can leave the response to staff
-- **D.** Staff can act quickly and correctly in a release
-
-**Answer: D. Staff can act quickly and correctly in a release**
-
-Exercising the plan keeps staff ready to respond quickly and correctly to an actual chlorine release.
-
-### 268: Safety program hazards (hard)
-
-On detecting a chlorine gas leak, trained responders should do what?
-
-- **A.** Wear proper respirators and follow the plan
-- **B.** Open the doors and return to normal work
-- **C.** Spray water directly on the leaking cylinder
-- **D.** Enter quickly to close the valve by hand
-
-**Answer: A. Wear proper respirators and follow the plan**
-
-A chlorine leak is addressed with proper respiratory protection and the facility's emergency plan, keeping others upwind and away.
-
-### 269: Safety program hazards (medium)
-
-Self-contained breathing apparatus is required for a chlorine emergency because it does what?
-
-- **A.** Warms the air for easier breathing
-- **B.** Filters chlorine out of the room's air
-- **C.** Lets the user enter without training
-- **D.** Supplies clean air to the user
-
-**Answer: D. Supplies clean air to the user**
-
-SCBA provides a clean, independent air supply so a responder can work in an atmosphere that would otherwise be dangerous to breathe.
-
-### 270: Safety program administration and emergency response (hard)
-
-Why does a safety program include job hazard analyses for key tasks?
-
-- **A.** They replace personal protective equipment
-- **B.** They find hazards before work begins
-- **C.** They set the pay rate for risky jobs
-- **D.** They are needed only after an injury
-
-**Answer: B. They find hazards before work begins**
-
-A job hazard analysis breaks a task into steps to identify hazards and set controls before the work begins, reducing the chance of injury.
-
-### 271: Resilience, security and continuity (hard)
-
-A risk and resilience assessment under federal law evaluates what for a water system?
-
-- **A.** The number of customers who pay on time
-- **B.** The hardness of each water source
-- **C.** Threats to the system and its resilience
-- **D.** The training needs of new operators
-
-**Answer: C. Threats to the system and its resilience**
-
-A risk and resilience assessment examines malevolent and natural threats and the system's ability to withstand and recover from them.
-
-### 272: Resilience, security and continuity (medium)
-
-An emergency response plan is kept consistent with which assessment?
-
-- **A.** The risk and resilience assessment
-- **B.** The laboratory's proficiency test
-- **C.** The utility's rate study
-- **D.** The manufacturer's warranty terms
-
-**Answer: A. The risk and resilience assessment**
-
-The emergency response plan is built from and kept consistent with the risk and resilience assessment's identified threats.
-
-### 273: Resilience, security and continuity (medium)
-
-Joining a water and wastewater mutual aid network helps a utility do what?
-
-- **A.** Get help from peers in a disaster
-- **B.** Avoid writing its own emergency plan
-- **C.** Share its customers during a drought
-- **D.** Lower its yearly permit fees
-
-**Answer: A. Get help from peers in a disaster**
-
-A mutual aid network lets utilities share crews, equipment, and expertise to respond to and recover from disasters.
-
-### 274: Resilience, security and continuity (medium)
-
-A continuity of operations plan prepares a utility to do what?
-
-- **A.** Close its accounts at the end of the year
-- **B.** Move customers to another utility
-- **C.** Shut down all services in a safe order
-- **D.** Keep key functions running
-
-**Answer: D. Keep key functions running**
-
-A continuity plan identifies essential functions and the staff, facilities, and resources needed to maintain them during a disruption.
-
-### 275: Safety and Security (medium)
-
-What must be included in a respiratory protection program?
-
-- **A.** A spare mask for each visitor to the plant
-- **B.** Medical evaluation, fit testing and training
-- **C.** A list of brands sold in local stores
-- **D.** A record of the weather on days of use
-
-**Answer: B. Medical evaluation, fit testing and training**
-
-OSHA requires a written program with those elements when respirators are required.
-
-### 276: Safety and Security (medium)
-
-A crew must enter a 6-foot-deep trench dug in soil to repair a main. What must be in place before anyone enters?
-
-- **A.** A gas detector reading taken at the bottom of the trench
-- **B.** A traffic flagger posted at each end of the trench
-- **C.** A protective system such as a trench box, shoring or sloping
-- **D.** A second crew member stationed at the nearest valve
-
-**Answer: C. A protective system such as a trench box, shoring or sloping**
-
-OSHA requires a protective system for trenches 5 feet or deeper in soil, and a competent person must inspect the excavation before entry.
-
-### 277: Safety and Security (medium)
+### 272: Safety and Security (medium)
 
 In a trench 4 feet deep or more, what is the farthest a worker may have to travel to reach a ladder or other way out?
 
 - **A.** 25 feet
-- **B.** 100 feet
-- **C.** 50 feet
-- **D.** 75 feet
+- **B.** 50 feet
+- **C.** 75 feet
+- **D.** 100 feet
 
 **Answer: A. 25 feet**
 
 OSHA requires a stairway, ladder, ramp or other safe means of egress in trenches 4 feet or more deep, placed so that no more than 25 feet of lateral travel is needed.
 
-### 278: Safety and Security (easy)
-
-A new chemical arrives, and operators need to know its hazards, handling, and first-aid steps. Which single document gathers that information?
-
-- **A.** The purchase order for the shipment
-- **B.** The plant's annual budget summary
-- **C.** The vendor's marketing brochure
-- **D.** The product's safety data sheet
-
-**Answer: D. The product's safety data sheet**
-
-The safety data sheet consolidates the product's hazards, safe handling, protective equipment, and first-aid guidance.
-
-### 279: Safety and Security (medium)
-
-A tailgate meeting precedes a confined-space entry. Which item most belongs on that meeting's agenda?
-
-- **A.** The utility's long-term capital improvement budget
-- **B.** Atmospheric testing results and the rescue plan for the entry
-- **C.** The number of clean filters left in the supply room for the month
-- **D.** The color scheme chosen for the new pump station
-
-**Answer: B. Atmospheric testing results and the rescue plan for the entry**
-
-A pre-entry briefing should cover the specific hazards and controls, including atmospheric testing and rescue arrangements for the entry.
-
-### 280: Safety and Security (medium)
-
-A supervisor sets up a lockout program for a pump with electrical and stored-hydraulic energy. What must the program address for that pump?
-
-- **A.** Only a warning sign posted near the pump
-- **B.** Only the main electrical disconnect for the motor
-- **C.** Isolation and control of each hazardous energy source present
-- **D.** Isolation of the electrical supply, since hydraulic pressure bleeds off by itself
-
-**Answer: C. Isolation and control of each hazardous energy source present**
-
-Energy control must isolate and verify each hazardous energy source, so both the electrical supply and the stored hydraulic energy must be addressed.
-
-### 281: Safety and Security (medium)
+### 273: Safety and Security (medium)
 
 A worker reports a minor cut while handling pipe, and the supervisor logs it. Why does recording even minor injuries matter?
 
-- **A.** It matters only during an external compliance audit
-- **B.** It is useful only if the worker later misses work
-- **C.** It helps identify hazards and trends before a serious event
+- **A.** It helps identify hazards and trends before a serious event
+- **B.** It matters only during an external compliance audit
+- **C.** It is useful only if the worker later misses work
 - **D.** It lets the supervisor compare the workers' skill with hand tools
 
-**Answer: C. It helps identify hazards and trends before a serious event**
+**Answer: A. It helps identify hazards and trends before a serious event**
 
 Recording minor injuries and near misses helps the utility spot hazards and trends so controls can be improved before a serious incident.
 
-### 282: Safety, PPE and discharge (hard)
-
-Lock-out and tag-out is performed before servicing a pump chiefly to do what?
-
-- **A.** Keep it from leaking
-- **B.** Lower its flow rate
-- **C.** Cool its bearings
-- **D.** Keep it from starting
-
-**Answer: D. Keep it from starting**
-
-Lock-out/tag-out isolates hazardous energy so machinery stays off during maintenance.
-
-### 283: Sedimentation and solids-contact units (easy)
+### 274: Sedimentation and solids-contact units (easy)
 
 What does a sludge judge or blanket finder measure in a clarifier?
 
-- **A.** The weight of the floc
-- **B.** The depth of the sludge
-- **C.** The speed of the water
-- **D.** The dose of the polymer
+- **A.** The dose of the polymer
+- **B.** The speed of the water
+- **C.** The weight of the floc
+- **D.** The depth of the sludge
 
-**Answer: B. The depth of the sludge**
+**Answer: D. The depth of the sludge**
 
 Blanket depth guides how often and how long sludge is drawn off.
 
-### 284: Sedimentation and solids-contact units (medium)
+### 275: Sedimentation and solids-contact units (medium)
 
 Sludge drawn from a settling basin turns thin and watery after two minutes. What should be done?
 
-- **A.** Stop drawing until sludge builds up again
-- **B.** Drain the basin and wash the walls
-- **C.** Raise the coagulant dose right away
-- **D.** Keep the valve open for the full shift
+- **A.** Raise the coagulant dose right away
+- **B.** Stop drawing until sludge builds up again
+- **C.** Keep the valve open for the full shift
+- **D.** Drain the basin and wash the walls
 
-**Answer: A. Stop drawing until sludge builds up again**
+**Answer: B. Stop drawing until sludge builds up again**
 
 Long draws pull clear water through a hole in the sludge. Short, frequent draws waste less water.
 
-### 285: Sedimentation and solids-contact units (medium)
+### 276: Sedimentation and solids-contact units (medium)
 
 A sludge-collector failure in a rectangular basin leads to what over time?
 
-- **A.** Solids that wash to the filters
-- **B.** Weirs that rust through
-- **C.** Water that loses its hardness
-- **D.** Pumps that lose suction
+- **A.** Water that loses its hardness
+- **B.** Pumps that lose suction
+- **C.** Solids that wash to the filters
+- **D.** Weirs that rust through
 
-**Answer: A. Solids that wash to the filters**
+**Answer: C. Solids that wash to the filters**
 
 Without collection, sludge builds and eventually resuspends onto the filters.
 
-### 286: Residuals Disposal (medium)
+### 277: Residuals Disposal (medium)
 
 What is the result of removing sludge from a basin too rarely?
 
-- **A.** Clearer water and longer filter runs
+- **A.** Septic sludge, odors and lost volume
 - **B.** Colder water at the filter inlet
-- **C.** Septic sludge, odors and lost volume
+- **C.** Clearer water and longer filter runs
 - **D.** Lower chlorine demand in the plant
 
-**Answer: C. Septic sludge, odors and lost volume**
+**Answer: A. Septic sludge, odors and lost volume**
 
 Old sludge can go septic, rise and take up settling space.
 
-### 287: Residuals Disposal (medium)
-
-A new operator asks what the sludge blanket in an upflow clarifier does. What is its function?
-
-- **A.** It measures the chlorine demand of the water
-- **B.** It provides contact that helps capture incoming particles
-- **C.** It thickens the sludge so the basin needs no withdrawal
-- **D.** It stores finished water for distribution use
-
-**Answer: B. It provides contact that helps capture incoming particles**
-
-The sludge blanket provides a contact zone where incoming floc is captured, improving clarification, and it is not storage or a disinfection step.
-
-### 288: Residuals Disposal (medium)
+### 278: Residuals Disposal (medium)
 
 Settled turbidity rises late each shift while raw water and jars stay stable and the sludge interface approaches the outlet before withdrawal. What adjustment fits?
 
-- **A.** Increase coagulant feed late in each shift
-- **B.** Increase basin flow late in each shift
-- **C.** Withdraw sludge less frequently to build the blanket
+- **A.** Withdraw sludge less frequently to build the blanket
+- **B.** Increase coagulant feed late in each shift
+- **C.** Increase basin flow late in each shift
 - **D.** Withdraw sludge more frequently to control the blanket
 
 **Answer: D. Withdraw sludge more frequently to control the blanket**
 
 The timing and rising interface point to accumulated sludge reaching the outlet zone, so more frequent withdrawal reduces carryover.
 
-### 289: Residuals Disposal (medium)
+### 279: Residuals Disposal (medium)
 
 A plant recycles spent filter backwash water to the headworks. What should the operator manage to protect treatment?
 
-- **A.** The color of the finished water only
-- **B.** The chlorine dose used at the clearwell outlet
-- **C.** The rate and solids load returned to the process
-- **D.** The clearwell level setpoint
+- **A.** The clearwell level setpoint
+- **B.** The rate and solids load returned to the process
+- **C.** The color of the finished water only
+- **D.** The chlorine dose used at the clearwell outlet
 
-**Answer: C. The rate and solids load returned to the process**
+**Answer: B. The rate and solids load returned to the process**
 
 Recycled backwash adds a solids and hydraulic load, so managing the return rate and solids protects coagulation and settling.
 
-### 290: Residuals Disposal (medium)
+### 280: Residuals Disposal (medium)
 
 Spent filter backwash water differs from settling-basin sludge mainly in what way?
 
-- **A.** It is much smaller in volume and higher in solids
-- **B.** It is much larger in volume and lower in solids
-- **C.** It has a very low pH and needs lime addition
-- **D.** It holds dissolved salts and very few particles
+- **A.** It holds dissolved salts and very few particles
+- **B.** It is much smaller in volume and higher in solids
+- **C.** It is much larger in volume and lower in solids
+- **D.** It has a very low pH and needs lime addition
 
-**Answer: B. It is much larger in volume and lower in solids**
+**Answer: C. It is much larger in volume and lower in solids**
 
 Backwash is a large, thin flow, often well under 1 percent solids, while basin sludge is smaller and thicker.
 
-### 291: Residuals Disposal (medium)
+### 281: Residuals Disposal (medium)
 
 Why do many plants send spent backwash water to an equalization basin before recycling it?
 
-- **A.** To return it at a slow and steady rate
-- **B.** To add oxygen that dissolves the solids
-- **C.** To raise its temperature before mixing
+- **A.** To add oxygen that dissolves the solids
+- **B.** To raise its temperature before mixing
+- **C.** To return it at a slow and steady rate
 - **D.** To let chlorine turn into chloride there
 
-**Answer: A. To return it at a slow and steady rate**
+**Answer: C. To return it at a slow and steady rate**
 
 Returning a large slug quickly changes plant flow and raw water quality, which can upset coagulation.
 
-### 292: Residuals Disposal (medium)
+### 282: Residuals Disposal (medium)
 
 Recycled backwash water should normally rejoin the treatment train at which point?
 
@@ -3800,46 +3670,46 @@ Recycled backwash water should normally rejoin the treatment train at which poin
 
 The recycle must pass through all of the treatment steps, so it enters at or before the coagulant feed.
 
-### 293: Residuals Disposal (hard)
+### 283: Residuals Disposal (hard)
 
 What is the main public health concern with recycling backwash water that has not been settled?
 
-- **A.** It can return concentrated protozoan cysts to the plant
-- **B.** It can make the raw water too low in turbidity
+- **A.** It can strip fluoride out of the finished water
+- **B.** It can return concentrated protozoan cysts to the plant
 - **C.** It can raise the hardness of the filtered water
-- **D.** It can strip fluoride out of the finished water
+- **D.** It can make the raw water too low in turbidity
 
-**Answer: A. It can return concentrated protozoan cysts to the plant**
+**Answer: B. It can return concentrated protozoan cysts to the plant**
 
 Filters capture Giardia and Cryptosporidium, and backwash water carries them back in a concentrated form.
 
-### 294: Residuals Disposal (medium)
+### 284: Residuals Disposal (medium)
 
 Alum sludge is known for being hard to dewater. Which property explains this?
 
-- **A.** Its low pH dissolves the drying media
-- **B.** Its large sand grains block the drains
+- **A.** Its gelatinous floc holds water tightly
+- **B.** Its low pH dissolves the drying media
 - **C.** Its high salt content attracts moisture
-- **D.** Its gelatinous floc holds water tightly
+- **D.** Its large sand grains block the drains
 
-**Answer: D. Its gelatinous floc holds water tightly**
+**Answer: A. Its gelatinous floc holds water tightly**
 
 Aluminum hydroxide floc is gelatinous and binds water, so it thickens poorly without conditioning.
 
-### 295: Residuals Disposal (medium)
+### 285: Residuals Disposal (medium)
 
 How does lime-softening sludge usually compare with alum sludge?
 
-- **A.** It stays suspended and will not settle
-- **B.** It is denser and dewaters more easily
-- **C.** It has far more bound water per pound
-- **D.** It is lighter and dewaters less easily
+- **A.** It is denser and dewaters more easily
+- **B.** It has far more bound water per pound
+- **C.** It is lighter and dewaters less easily
+- **D.** It stays suspended and will not settle
 
-**Answer: B. It is denser and dewaters more easily**
+**Answer: A. It is denser and dewaters more easily**
 
 Calcium carbonate sludge is crystalline and dense, so it releases water more readily than alum sludge.
 
-### 296: Residuals Disposal (medium)
+### 286: Residuals Disposal (medium)
 
 What does adding polymer to sludge ahead of a belt press accomplish?
 
@@ -3852,603 +3722,733 @@ What does adding polymer to sludge ahead of a belt press accomplish?
 
 Conditioning gathers fine particles into larger, stronger flocs that release water under pressure.
 
-### 297: Residuals Disposal (medium)
+### 287: Residuals Disposal (medium)
 
 A sand drying bed that once drained in two days now takes a week. What should be checked first?
 
-- **A.** A clogged sand surface or blocked underdrain
-- **B.** A rise in the static level of the supply wells
+- **A.** A rise in the static level of the supply wells
+- **B.** A clogged sand surface or blocked underdrain
 - **C.** A change in the color of the dried sludge cake
 - **D.** A drop in the plant's daily chlorine demand
 
-**Answer: A. A clogged sand surface or blocked underdrain**
+**Answer: B. A clogged sand surface or blocked underdrain**
 
 Fine solids seal the sand surface and can blind the underdrains, which slows drainage.
 
-### 298: Residuals Disposal (easy)
+### 288: Residuals Disposal (easy)
 
 Which weather makes a sand drying bed least effective?
 
-- **A.** Long periods of sun with low humidity
+- **A.** Steady warm wind across the open beds
 - **B.** Clear and dry days following a cool night
-- **C.** Steady warm wind across the open beds
+- **C.** Long periods of sun with low humidity
 - **D.** Long periods of rain and high humidity
 
 **Answer: D. Long periods of rain and high humidity**
 
 Drying beds rely on drainage and evaporation, and both slow down in wet, humid weather.
 
-### 299: Residuals Disposal (easy)
+### 289: Residuals Disposal (easy)
 
 What is the supernatant from a residuals lagoon?
 
 - **A.** The dense sludge layer on the lagoon floor
-- **B.** The clearer liquid above the settled solids
-- **C.** The dried crust that forms at the water line
-- **D.** The gas that is released as solids break down
+- **B.** The gas that is released as solids break down
+- **C.** The clearer liquid above the settled solids
+- **D.** The dried crust that forms at the water line
 
-**Answer: B. The clearer liquid above the settled solids**
+**Answer: C. The clearer liquid above the settled solids**
 
 Solids settle in the lagoon, leaving a clearer liquid on top that can be drawn off.
 
-### 300: Residuals Disposal (medium)
+### 290: Residuals Disposal (medium)
 
 Before a plant releases lagoon supernatant to a stream, what must be in place?
 
-- **A.** A fluoride variance for the receiving stream
-- **B.** A new operating license for each shift operator
-- **C.** A discharge permit that covers the release
-- **D.** A signed purchase order for the hauled water
+- **A.** A signed purchase order for the hauled water
+- **B.** A discharge permit that covers the release
+- **C.** A fluoride variance for the receiving stream
+- **D.** A new operating license for each shift operator
 
-**Answer: C. A discharge permit that covers the release**
+**Answer: B. A discharge permit that covers the release**
 
 A discharge to surface water needs permit coverage, and the permit sets limits and monitoring.
 
-### 301: Residuals Disposal (medium)
+### 291: Residuals Disposal (medium)
 
 Why should an operator track the percent solids of dewatered sludge cake?
 
-- **A.** It shows chlorine demand and disinfection contact time
+- **A.** It shows hauling cost and dewatering performance
 - **B.** It shows the head loss that built up in the filters
-- **C.** It shows the hardness removed in the softening unit
-- **D.** It shows hauling cost and dewatering performance
+- **C.** It shows chlorine demand and disinfection contact time
+- **D.** It shows the hardness removed in the softening unit
 
-**Answer: D. It shows hauling cost and dewatering performance**
+**Answer: A. It shows hauling cost and dewatering performance**
 
 Drier cake means fewer tons of water hauled, and a drop in cake solids points to a process problem.
 
-### 302: Residuals Disposal (medium)
+### 292: Residuals Disposal (medium)
 
 A landfill refuses a load of water plant sludge because of free liquid. What does this show?
 
 - **A.** The sludge was dried too long before it was hauled
 - **B.** The sludge contained too much calcium carbonate
-- **C.** The sludge was not dewatered enough for disposal
-- **D.** The sludge had been stored in a covered container
+- **C.** The sludge had been stored in a covered container
+- **D.** The sludge was not dewatered enough for disposal
 
-**Answer: C. The sludge was not dewatered enough for disposal**
+**Answer: D. The sludge was not dewatered enough for disposal**
 
 Landfills do not accept wastes with free liquid, so the cake must pass a liquids test before disposal.
 
-### 303: Residuals Disposal (medium)
+### 293: Residuals Disposal (medium)
 
 Reject water from a reverse osmosis plant is best described as what?
 
-- **A.** A backwash with large amounts of coarse sand
-- **B.** A concentrate with most of the removed salts
-- **C.** A clean stream that is ready for blending
-- **D.** A sludge with a high percent of dry solids
+- **A.** A concentrate with most of the removed salts
+- **B.** A backwash with large amounts of coarse sand
+- **C.** A sludge with a high percent of dry solids
+- **D.** A clean stream that is ready for blending
 
-**Answer: B. A concentrate with most of the removed salts**
+**Answer: A. A concentrate with most of the removed salts**
 
 The membrane rejects salts, which leave in a smaller, saltier stream called concentrate.
 
-### 304: Residuals Disposal (hard)
+### 294: Residuals Disposal (hard)
 
 Which option is a common way to dispose of membrane concentrate in Florida?
 
-- **A.** Injection into a deep, permitted well
-- **B.** Burning in a multiple-hearth furnace
-- **C.** Spreading on household lawns by truck
-- **D.** Blending into the finished water main
+- **A.** Burning in a multiple-hearth furnace
+- **B.** Spreading on household lawns by truck
+- **C.** Blending into the finished water main
+- **D.** Injection into a deep, permitted well
 
-**Answer: A. Injection into a deep, permitted well**
+**Answer: D. Injection into a deep, permitted well**
 
 Permitted deep injection wells are widely used in Florida for concentrate disposal.
 
-### 305: Residuals Disposal (hard)
+### 295: Residuals Disposal (hard)
 
 Why might a plant test its residuals for arsenic or radium before choosing a disposal route?
 
-- **A.** Drying creates new metals from the coagulant floc
-- **B.** Hauling trucks add those elements during transport
+- **A.** Hauling trucks add those elements during transport
+- **B.** Treatment can concentrate contaminants from the source
 - **C.** Polymers react with chlorine to make those elements
-- **D.** Treatment can concentrate contaminants from the source
+- **D.** Drying creates new metals from the coagulant floc
 
-**Answer: D. Treatment can concentrate contaminants from the source**
+**Answer: B. Treatment can concentrate contaminants from the source**
 
 Contaminants removed from the water collect in the residuals and may limit disposal options.
 
-### 306: Residuals Disposal (medium)
+### 296: Residuals Disposal (medium)
 
 A gravity thickener's overflow suddenly turns cloudy. Which action is a sound first step?
 
-- **A.** Check the feed rate, sludge blanket and polymer dose
-- **B.** Raise the chlorine dose at the finished-water point
-- **C.** Increase the backwash rate on each of the filters
-- **D.** Shut down the raw-water pumps until the next shift
+- **A.** Shut down the raw-water pumps until the next shift
+- **B.** Increase the backwash rate on each of the filters
+- **C.** Check the feed rate, sludge blanket and polymer dose
+- **D.** Raise the chlorine dose at the finished-water point
 
-**Answer: A. Check the feed rate, sludge blanket and polymer dose**
+**Answer: C. Check the feed rate, sludge blanket and polymer dose**
 
 Overloading, a high blanket or poor conditioning lets solids escape over the thickener weir.
 
-### 307: Residuals Disposal (easy)
+### 297: Residuals Disposal (easy)
 
 Regular removal of sludge from a settling basin mainly prevents which problem?
 
-- **A.** Lost hardness and a drop in finished alkalinity
+- **A.** Lost settling volume and septic, rising solids
 - **B.** Low head loss across the filter media surface
-- **C.** Lost settling volume and septic, rising solids
-- **D.** High fluoride levels in the settled water
+- **C.** High fluoride levels in the settled water
+- **D.** Lost hardness and a drop in finished alkalinity
 
-**Answer: C. Lost settling volume and septic, rising solids**
+**Answer: A. Lost settling volume and septic, rising solids**
 
 Sludge left in place takes up basin volume and can turn septic, producing gas that lifts solids.
 
-### 308: Residuals Disposal (medium)
+### 298: Residuals Disposal (medium)
 
 Which record best helps a manager forecast residuals disposal cost?
 
-- **A.** Monthly count of customer taste and odor calls
-- **B.** Dry tons produced for each million gallons treated
-- **C.** Daily chlorine residual at the plant's entry point
-- **D.** Yearly hours of generator exercise under load
+- **A.** Daily chlorine residual at the plant's entry point
+- **B.** Yearly hours of generator exercise under load
+- **C.** Monthly count of customer taste and odor calls
+- **D.** Dry tons produced for each million gallons treated
 
-**Answer: B. Dry tons produced for each million gallons treated**
+**Answer: D. Dry tons produced for each million gallons treated**
 
 Solids production per volume treated can be multiplied by forecast flow to estimate disposal needs.
 
-### 309: Water plant classification and staffing (hard)
+### 299: Residuals Disposal (medium)
 
-A groundwater system uses only aeration and chlorination at 1.0 MGD. What is the lowest class for its lead operator?
+A plant sends clarifier sludge to a sanitary sewer. Whose approval does it need first?
 
-- **A.** Class A
-- **B.** Class B
-- **C.** Class D
-- **D.** Class C
+- **A.** The chemical company that sold the alum
+- **B.** The wastewater utility that receives it
+- **C.** The contractor that hauls its dried sludge
+- **D.** The county office that issues building permits
 
-**Answer: D. Class C**
+**Answer: B. The wastewater utility that receives it**
 
-These processes are Category V. From 0.25 up to 3.0 MGD the lead operator must be Class C or higher.
+The receiving utility must accept the flow and solids, since they affect its own plant and permit.
 
-### 310: Water plant classification and staffing (medium)
+### 300: Water plant classification and staffing (hard)
 
-A plant uses both chlorination and lime softening. Which process sets its category?
-
-- **A.** Lime softening, the higher category
-- **B.** Chlorination, the last process used
-- **C.** The process that was installed first
-- **D.** The process with the larger tank
-
-**Answer: A. Lime softening, the higher category**
-
-Rule 62-699.310 uses the highest category among the plant's treatment processes.
-
-### 311: Water plant classification and staffing (medium)
-
-A conventional surface water plant is permitted for 6.0 MGD. What class must its lead operator hold?
+A reverse osmosis plant is permitted for 7.0 MGD. What class is it?
 
 - **A.** Class D
-- **B.** Class A
-- **C.** Class C
+- **B.** Class C
+- **C.** Class A
 - **D.** Class B
 
-**Answer: B. Class A**
+**Answer: C. Class A**
 
-Conventional filtration is Category I, and plants of 5.0 MGD and above are Class A under Rule 62-699.310.
+Membrane plants are Category II, and those of 6.5 MGD and above are Class A.
 
-### 312: Water plant classification and staffing (medium)
+### 301: Water plant classification and staffing (medium)
+
+How is a 6.0 MGD conventional filtration plant staffed in Florida?
+
+- **A.** 16 hours a day, 7 days a week
+- **B.** One visit each day of the week
+- **C.** 8 hours a day, 5 days a week
+- **D.** 24 hours a day, 7 days a week
+
+**Answer: D. 24 hours a day, 7 days a week**
+
+Category I plants of 5.0 MGD and above need a Class C or higher operator around the clock.
+
+### 302: Water plant classification and staffing (medium)
+
+A 3.0 MGD conventional filtration plant needs how much operator time?
+
+- **A.** 24 hours a day, 7 days a week
+- **B.** 6 hours a day, 5 days a week
+- **C.** 16 hours a day, 7 days a week
+- **D.** 3 hours a day, 5 days a week
+
+**Answer: C. 16 hours a day, 7 days a week**
+
+Category I plants from 1.0 up to 5.0 MGD are staffed 16 hours a day, every day.
+
+### 303: Water plant classification and staffing (medium)
 
 A lime softening plant is permitted for 3.0 MGD. What is the lowest class its lead operator may hold?
 
-- **A.** Class C
-- **B.** Class A
-- **C.** Class B
-- **D.** Class D
+- **A.** Class D
+- **B.** Class B
+- **C.** Class A
+- **D.** Class C
 
-**Answer: C. Class B**
+**Answer: B. Class B**
 
 Lime softening is in Category I. From 1.0 up to 5.0 MGD the lead operator must be Class B or higher.
 
-### 313: Water plant classification and staffing (hard)
+### 304: Water plant classification and staffing (medium)
 
-A Class D chlorination plant treats 40,000 gpd. How often must an operator visit?
+A conventional surface water plant is permitted for 6.0 MGD. What class must its lead operator hold?
 
-- **A.** One visit each day including holidays
-- **B.** One visit every month near its end
-- **C.** Two visits a week on nonconsecutive days
-- **D.** Five visits a week plus one each weekend
+- **A.** Class A
+- **B.** Class D
+- **C.** Class B
+- **D.** Class C
 
-**Answer: C. Two visits a week on nonconsecutive days**
+**Answer: A. Class A**
 
-Category V plants under 50,000 gpd need two visits a week on nonconsecutive days, with no more than five days between weeks.
+Conventional filtration is Category I, and plants of 5.0 MGD and above are Class A under Rule 62-699.310.
 
-### 314: Water plant classification and staffing (easy)
+### 305: Water plant classification and staffing (easy)
 
 What decides the class of a Florida water treatment plant?
 
-- **A.** The number of operators on its payroll
+- **A.** Its age and the size of its buildings
 - **B.** The county population and water rates
-- **C.** Its age and the size of its buildings
+- **C.** The number of operators on its payroll
 - **D.** Its treatment processes and permitted capacity
 
 **Answer: D. Its treatment processes and permitted capacity**
 
 Rule 62-699.310 first uses the treatment processes to set a category, then the permitted capacity to set the class.
 
-### 315: Water plant classification and staffing (medium)
+### 306: Operator licensing in Florida (easy)
 
-A 3.0 MGD conventional filtration plant needs how much operator time?
+How much experience does a Class A license require?
 
-- **A.** 16 hours a day, 7 days a week
-- **B.** 6 hours a day, 5 days a week
-- **C.** 24 hours a day, 7 days a week
-- **D.** 3 hours a day, 5 days a week
+- **A.** 5 years, or 10,400 hours
+- **B.** 4 years, or 8,320 hours
+- **C.** 7 years, or 14,560 hours
+- **D.** 3 years, or 6,240 hours
 
-**Answer: A. 16 hours a day, 7 days a week**
+**Answer: A. 5 years, or 10,400 hours**
 
-Category I plants from 1.0 up to 5.0 MGD are staffed 16 hours a day, every day.
+Rule 62-602.300 requires at least five years, stated as 10,400 hours, plus an active Class B license.
 
-### 316: Operating a water plant in Florida (easy)
-
-How long must monthly operation reports be kept?
-
-- **A.** At least 3 years
-- **B.** At least 10 years
-- **C.** At least 2 years
-- **D.** At least 5 years
-
-**Answer: B. At least 10 years**
-
-Rule 62-550.720 requires monthly operation reports to be kept for not less than 10 years.
-
-### 317: Operating a water plant in Florida (medium)
-
-A plant uses ultraviolet light for virus treatment and the dose drops below the minimum. Which step does the rule name?
-
-- **A.** Clean the sleeves or replace the lamps
-- **B.** Add fluoride ahead of the units
-- **C.** Increase flow through the units
-- **D.** Lower the pH of the finished water
-
-**Answer: A. Clean the sleeves or replace the lamps**
-
-Rule 62-555.350 requires cleaning lamp sleeves or replacing lamps to restore the dose.
-
-### 318: Operating a water plant in Florida (medium)
-
-How long must records of chemical analyses be kept?
-
-- **A.** At least 5 years
-- **B.** At least 7 years
-- **C.** At least 10 years
-- **D.** At least 3 years
-
-**Answer: C. At least 10 years**
-
-Rule 62-550.720 sets not less than 10 years for physical, chemical and radiological analyses.
-
-### 319: Operating a water plant in Florida (easy)
-
-When is the monthly operation report due in Florida?
-
-- **A.** On the last day of the same month
-- **B.** Within 30 days after the month ends
-- **C.** Within 45 days after the month ends
-- **D.** Within 10 days after the month ends
-
-**Answer: D. Within 10 days after the month ends**
-
-Rules 62-550.730 and 62-555.350 set 10 days after the month of operation.
-
-### 320: Operating a water plant in Florida (medium)
-
-How long must records of bacteriological analyses be kept?
-
-- **A.** At least 3 years
-- **B.** At least 5 years
-- **C.** At least 1 year
-- **D.** At least 2 years
-
-**Answer: B. At least 5 years**
-
-Rule 62-550.720 sets not less than five years for microbiological and turbidity records.
-
-### 321: Operating a water plant in Florida (medium)
-
-The CT provided at a groundwater plant falls below the minimum required. What must the operator do first?
-
-- **A.** Lower the disinfectant dose
-- **B.** Collect lead and copper samples
-- **C.** Wait for the next monthly report
-- **D.** Raise the disinfectant dose
-
-**Answer: D. Raise the disinfectant dose**
-
-Rule 62-555.350 requires a higher dose until CT is met, along with notice to the Department.
-
-### 322: Emergencies and notices (medium)
-
-A treatment breakdown will affect finished water quality. What is the latest time to telephone the Department or health department?
-
-- **A.** Ten days after the month ends
-- **B.** The day the monthly report is due
-- **C.** Noon of the next business day
-- **D.** One week after the repair
-
-**Answer: C. Noon of the next business day**
-
-Rule 62-555.350 says as soon as possible, but never later than noon of the next business day.
-
-### 323: Emergencies and notices (hard)
-
-How far away may a portable generator be kept if it is the required standby power?
-
-- **A.** Within 150 miles
-- **B.** Within 25 miles
-- **C.** Within 5 miles
-- **D.** Within 75 miles
-
-**Answer: B. Within 25 miles**
-
-Rule 62-555.320 requires a portable unit to be reasonably close, defined as within 25 miles.
-
-### 324: Emergencies and notices (easy)
-
-An operator finds signs of sabotage at a well. How soon must the State Warning Point be called?
-
-- **A.** Within two hours
-- **B.** By noon the next day
-- **C.** Within five days
-- **D.** Within 24 hours
-
-**Answer: A. Within two hours**
-
-Rule 62-555.350 requires an immediate call, defined as within two hours, for sabotage or a security breach.
-
-### 325: Emergencies and notices (hard)
-
-How much useful finished water storage does Florida generally require?
-
-- **A.** 10 percent of average-day demand
-- **B.** 50 percent of peak-hour demand
-- **C.** 100 percent of maximum-day demand
-- **D.** 25 percent of maximum-day demand
-
-**Answer: D. 25 percent of maximum-day demand**
-
-Rule 62-555.320 sets at least 25 percent of maximum-day demand, not counting fire storage.
-
-### 326: Emergencies and notices (hard)
-
-A hurricane forces an unplanned temporary change from chloramines to free chlorine. Is advance notice required?
-
-- **A.** Yes, by the previous business day
-- **B.** No, not for an unplanned emergency change
-- **C.** Yes, ten days before the change
-- **D.** Yes, one full month before the change
-
-**Answer: B. No, not for an unplanned emergency change**
-
-Rule 62-555.350 exempts unplanned temporary changes made to protect public health in an emergency.
-
-### 327: Emergencies and notices (medium)
-
-Which community systems must keep a written emergency response plan?
-
-- **A.** Those serving 350 or more people or 150 or more connections
-- **B.** Those with more than one Class A operator
-- **C.** Those serving more than 100,000 people in one county
-- **D.** Those that treat only surface water at one plant
-
-**Answer: A. Those serving 350 or more people or 150 or more connections**
-
-Rule 62-555.350 sets this size for the emergency preparedness and response plan.
-
-### 328: Operator licensing in Florida (medium)
-
-For how long can a passing score on the Class C exam be used to apply for the license?
-
-- **A.** One year
-- **B.** Two years
-- **C.** Four years
-- **D.** Ten years
-
-**Answer: C. Four years**
-
-Rule 62-602.300 accepts the passing score for four years from the date it was earned.
-
-### 329: Operator licensing in Florida (medium)
-
-Each Class C or D wastewater plant needs a daily check. When a licensed operator visits that day, what happens to the check?
-
-- **A.** It must be done twice
-- **B.** It moves to the next day
-- **C.** It must still be done by the owner
-- **D.** The visit fulfills it
-
-**Answer: D. The visit fulfills it**
-
-Rule 62-699.311 says that a daily visit or staffing by a licensed operator meets the daily check.
-
-### 330: Operator licensing in Florida (medium)
-
-How long does an operator have to reactivate an inactive license before it expires for good?
-
-- **A.** Two years
-- **B.** One year
-- **C.** Five years
-- **D.** Six months
-
-**Answer: A. Two years**
-
-Rule 62-602.720 makes the license null and void if it is not active again within two years after the licensing period.
-
-### 331: Operator licensing in Florida (medium)
+### 307: Operator licensing in Florida (medium)
 
 Which license must an applicant already hold to receive a Class A water treatment license?
 
-- **A.** An active Class B wastewater license
-- **B.** An active Class B water treatment license
-- **C.** An active Class C license of either type
+- **A.** An active Class C license of either type
+- **B.** An active Class B wastewater license
+- **C.** An active Class B water treatment license
 - **D.** An active Level 1 distribution license
 
-**Answer: B. An active Class B water treatment license**
+**Answer: C. An active Class B water treatment license**
 
 Rule 62-602.300 requires an active Class B license of the same type, so a wastewater license does not count.
 
-### 332: Operator licensing in Florida (easy)
+### 308: Operator licensing in Florida (medium)
 
-How much experience does a Class B license require?
+A plant wants to keep its operation and maintenance log on a computer. What is needed first?
 
-- **A.** 1 year, or 2,080 hours
-- **B.** 5 years, or 10,400 hours
-- **C.** 3 years, or 6,240 hours
-- **D.** 4 years, or 8,320 hours
+- **A.** A new operating permit for the whole plant
+- **B.** Written approval from the Department or local program
+- **C.** A second licensed operator on each shift
+- **D.** Three months of trial entries sent to the state
 
-**Answer: C. 3 years, or 6,240 hours**
+**Answer: B. Written approval from the Department or local program**
 
-Rule 62-602.300 requires at least three years, stated as 6,240 hours, plus an active Class C license.
+Rule 62-602.650 allows an electronic log after a written request and written approval.
 
-### 333: Operator licensing in Florida (medium)
+### 309: Operator licensing in Florida (easy)
 
-How long does a person have to ask for a hearing after receiving a proposed license suspension notice?
+How many CEUs does a Class A or Class B treatment plant operator need for renewal?
 
-- **A.** 60 days
-- **B.** 90 days
-- **C.** 21 days
-- **D.** 7 days
+- **A.** 4 CEUs
+- **B.** 0.5 CEU
+- **C.** 1 CEU
+- **D.** 2 CEUs
 
-**Answer: C. 21 days**
+**Answer: D. 2 CEUs**
 
-Rule 62-602.870 allows a petition for an administrative hearing within 21 days of receiving the notice.
+Rule 62-602.710 requires two CEUs, or 20 hours, for each Class A or B renewal.
 
-### 334: Drinking water limits and sampling (easy)
+### 310: Operator licensing in Florida (hard)
 
-What is the maximum residual disinfectant level for chlorine in Florida?
+An operator lets another person use his license as their own. Which penalty range applies?
 
-- **A.** 4.0 mg/L
-- **B.** 8.0 mg/L
-- **C.** 1.0 mg/L
-- **D.** 2.0 mg/L
+- **A.** One-year suspension up to revocation
+- **B.** A written warning up to a small fine
+- **C.** A 30-day suspension up to 90 days
+- **D.** One extra CEU up to probation
 
-**Answer: A. 4.0 mg/L**
+**Answer: A. One-year suspension up to revocation**
 
-Rule 62-550.310 sets 4.0 mg/L for chlorine and for chloramines, measured as chlorine.
+Rule 62-602.850 sets a one-year suspension as the minimum and revocation as the maximum.
 
-### 335: Drinking water limits and sampling (easy)
+### 311: Operator licensing in Florida (medium)
 
-What are the limits for total trihalomethanes and five haloacetic acids?
+An operator makes an electronic log entry. What must go with it?
 
-- **A.** 0.010 and 0.015 mg/L
-- **B.** 0.080 and 0.060 mg/L
-- **C.** 0.100 and 0.050 mg/L
-- **D.** 0.060 and 0.080 mg/L
+- **A.** An email to the Department's district office
+- **B.** A date and time stamp and a unique electronic signature
+- **C.** A photograph of the equipment that was serviced
+- **D.** A printed copy signed by the plant owner that day
 
-**Answer: B. 0.080 and 0.060 mg/L**
+**Answer: B. A date and time stamp and a unique electronic signature**
 
-Rule 62-550.310 sets 0.080 mg/L for TTHM and 0.060 mg/L for HAA5.
+Rule 62-602.650 requires a date and time stamp plus a signature under the operator's sole control.
 
-### 336: Drinking water limits and sampling (medium)
+### 312: Operator licensing in Florida (medium)
 
-A groundwater system in Florida must sample each raw water well for coliform at least how often?
+What does "available" mean for a lead operator under Florida staffing rules?
 
-- **A.** Quarterly
+- **A.** Living within ten miles of the plant boundary
+- **B.** Standing at the plant during each hour of operation
+- **C.** Able to be contacted in time to start the right action
+- **D.** Listed on the permit but reached by mail
+
+**Answer: C. Able to be contacted in time to start the right action**
+
+Rule 62-699.311 defines available as able to be contacted as needed to begin the appropriate action in a timely manner.
+
+### 313: Operator licensing in Florida (easy)
+
+How many classroom hours of approved instruction equal one CEU in Florida?
+
+- **A.** 20
+- **B.** 1
+- **C.** 10
+- **D.** 5
+
+**Answer: C. 10**
+
+Rule 62-602.200 defines a continuing education unit as 10 classroom hours of approved instruction.
+
+### 314: Operator licensing in Florida (easy)
+
+Who does Florida law hold responsible for signing entries in the plant's operation and maintenance log?
+
+- **A.** The owner at the end of the month
+- **B.** The laboratory that tests the samples
+- **C.** The office clerk who files the log
+- **D.** The operator who makes the entry
+
+**Answer: D. The operator who makes the entry**
+
+Rule 62-602.650 requires the signature and license number of the operator making any entry.
+
+### 315: Operator licensing in Florida (easy)
+
+How must a paper operation and maintenance log be kept in Florida?
+
+- **A.** In a hard-bound book with numbered pages
+- **B.** On a wall calendar in the control room
+- **C.** On loose sheets in a three-ring binder
+- **D.** On daily cards filed by equipment type
+
+**Answer: A. In a hard-bound book with numbered pages**
+
+Rule 62-602.650 calls for a hard-bound book with consecutive page numbering, unless an electronic log is approved.
+
+### 316: Operator licensing in Florida (medium)
+
+What penalty does Florida recommend when an operator falsifies a required operating report?
+
+- **A.** A fifty dollar fine
+- **B.** Revocation of the license
+- **C.** A verbal warning
+- **D.** Extra CEUs at renewal
+
+**Answer: B. Revocation of the license**
+
+Rules 62-602.850 and 62-602.870 call for revocation when required data are falsified.
+
+### 317: Operator licensing in Florida (easy)
+
+How often must a Florida operator license be renewed?
+
+- **A.** Every two years
+- **B.** Every three years
+- **C.** Every year
+- **D.** Every five years
+
+**Answer: A. Every two years**
+
+Rule 62-602.600 sets a biennial renewal for every operator license class and level.
+
+### 318: Operator licensing in Florida (medium)
+
+An operator does not receive a renewal notice. What is the effect on the renewal deadline?
+
+- **A.** The deadline moves to the next year
+- **B.** The license stays active until a notice arrives
+- **C.** The deadline still applies
+- **D.** The deadline moves 90 days
+
+**Answer: C. The deadline still applies**
+
+Rule 62-602.710 says that failure to receive a notice does not excuse late renewal.
+
+### 319: Operating a water plant in Florida (easy)
+
+How often must finished water storage tanks be cleaned in Florida?
+
+- **A.** At least twice every year
+- **B.** At least once every ten years
+- **C.** At least once every 15 years
+- **D.** At least once every five years
+
+**Answer: D. At least once every five years**
+
+Rule 62-555.350 requires cleaning at least every five years to remove sludge, biogrowths and deposits.
+
+### 320: Operating a water plant in Florida (easy)
+
+Who certifies on the monthly report that treatment chemicals meet the required standards?
+
+- **A.** The owner's consulting engineer
+- **B.** The lead or chief operator
+- **C.** The chemical supplier's representative
+- **D.** The certified laboratory's manager
+
+**Answer: B. The lead or chief operator**
+
+Rule 62-555.350 has the lead or chief plant operator certify this in writing on the monthly operation report.
+
+### 321: Operating a water plant in Florida (medium)
+
+How often must sludge and biogrowth be cleaned from water treatment units not designed to hold them?
+
+- **A.** Once in three years
+- **B.** Once in seven years
+- **C.** Once in five years
+- **D.** Yearly at a minimum
+
+**Answer: D. Yearly at a minimum**
+
+Rule 62-555.350 treats routine cleaning as at least annually.
+
+### 322: Operating a water plant in Florida (medium)
+
+Who must be in responsible charge of the five-year tank inspection for structure and coating?
+
+- **A.** A Class D water plant operator on staff
+- **B.** A certified laboratory analyst
+- **C.** A Florida licensed professional engineer
+- **D.** A member of the city council
+
+**Answer: C. A Florida licensed professional engineer**
+
+Rule 62-555.350 calls for personnel under the responsible charge of a professional engineer licensed in Florida.
+
+### 323: Operating a water plant in Florida (hard)
+
+A groundwater plant that must provide virus treatment serves 5,000 people. How is its disinfectant residual monitored before the first customer?
+
+- **A.** Once a month
+- **B.** Continuously
+- **C.** Once a week
+- **D.** Twice a day
+
+**Answer: B. Continuously**
+
+Rule 62-555.350 requires continuous monitoring at plants serving 3,300 or more persons.
+
+### 324: Operating a water plant in Florida (medium)
+
+How long must lead and copper records be kept?
+
+- **A.** At least 12 years
+- **B.** At least 5 years
+- **C.** At least 10 years
+- **D.** At least 3 years
+
+**Answer: A. At least 12 years**
+
+Rule 62-550.720 sets no fewer than 12 years for lead and copper data, letters and evaluations.
+
+### 325: Operating a water plant in Florida (medium)
+
+What must a supplier have before running a plant above its permitted capacity?
+
+- **A.** The lead operator's note in the log
+- **B.** A signed notice from each large customer
+- **C.** A second operator on duty during each shift
+- **D.** The Department's prior approval
+
+**Answer: D. The Department's prior approval**
+
+Rule 62-555.350 allows it with prior approval, or in documented cases that are highly unusual and not recurring.
+
+### 326: Operating a water plant in Florida (medium)
+
+The continuous chlorine analyzer used for virus treatment fails. What may the plant do for up to one week?
+
+- **A.** Stop recording until it is repaired
+- **B.** Take a grab sample every four hours
+- **C.** Take a grab sample once a day
+- **D.** Estimate residual from the feed rate
+
+**Answer: B. Take a grab sample every four hours**
+
+Rule 62-555.350 allows grab samples every four hours for no more than one week.
+
+### 327: Operating a water plant in Florida (easy)
+
+A water plant's auxiliary generator must be run under load at least how often?
+
+- **A.** Monthly
 - **B.** Yearly
 - **C.** Weekly
-- **D.** Monthly
+- **D.** Quarterly
 
-**Answer: D. Monthly**
+**Answer: A. Monthly**
 
-Rule 62-550.518 requires at least one raw sample each month for each groundwater source.
+Rule 62-555.350 says auxiliary power sources may not be run under load less often than monthly.
 
-### 337: Drinking water limits and sampling (medium)
+### 328: Operating a water plant in Florida (easy)
 
-What is the maximum residual disinfectant level for chlorine dioxide?
+How often must an operator check that tank hatches are closed and screens are in place?
 
-- **A.** 4.0 mg/L
-- **B.** 2.0 mg/L
-- **C.** 0.8 mg/L
-- **D.** 0.2 mg/L
+- **A.** Once in two years
+- **B.** Once in five years
+- **C.** Yearly at a minimum
+- **D.** Once in ten years
 
-**Answer: C. 0.8 mg/L**
+**Answer: C. Yearly at a minimum**
 
-Rule 62-550.310 sets 0.8 mg/L for chlorine dioxide.
+Rule 62-555.350 requires this check of finished water tanks at least annually.
 
-### 338: Drinking water limits and sampling (easy)
+### 329: Emergencies and notices (hard)
 
-What is the nitrate limit, measured as nitrogen?
+Standby power at a community water system must be able to supply water at what rate?
 
-- **A.** 4 mg/L
-- **B.** 10 mg/L
-- **C.** 45 mg/L
-- **D.** 1 mg/L
+- **A.** At least the fire flow demand
+- **B.** At least half of the average daily demand
+- **C.** At least the peak hourly demand
+- **D.** At least the average daily demand
 
-**Answer: B. 10 mg/L**
+**Answer: D. At least the average daily demand**
 
-Rule 62-550.310 uses 10 mg/L as nitrogen. High nitrate is an acute risk for infants.
+Rule 62-555.320 requires standby power for a rate at least equal to average daily demand.
 
-### 339: Drinking water limits and sampling (medium)
+### 330: Emergencies and notices (medium)
+
+When must customers be told about a planned change from free chlorine to chloramines?
+
+- **A.** By the previous business day
+- **B.** With the next yearly water quality report
+- **C.** Within one month after the change
+- **D.** Within ten days after the change
+
+**Answer: A. By the previous business day**
+
+Rule 62-555.350 requires notice to customers and the state by no later than the previous business day.
+
+### 331: Drinking water limits and sampling (easy)
+
+A routine coliform sample is positive. How soon must repeat samples be collected?
+
+- **A.** With the next routine samples
+- **B.** Within 24 hours of being notified
+- **C.** Within 48 hours of collection
+- **D.** Within one week of being notified
+
+**Answer: B. Within 24 hours of being notified**
+
+Rule 62-550.518 sets 24 hours after the system is told of the positive result.
+
+### 332: Drinking water limits and sampling (medium)
+
+How close to the original tap must the upstream and downstream repeat samples be?
+
+- **A.** Within one mile of the tap
+- **B.** Within two pressure zones
+- **C.** Within five service connections
+- **D.** Within twenty service connections
+
+**Answer: C. Within five service connections**
+
+Rule 62-550.518 places these taps within five service connections of the original site.
+
+### 333: Drinking water limits and sampling (medium)
+
+What is the drinking water limit for bromate?
+
+- **A.** 0.080 mg/L
+- **B.** 1.0 mg/L
+- **C.** 0.010 mg/L
+- **D.** 0.060 mg/L
+
+**Answer: C. 0.010 mg/L**
+
+Rule 62-550.310 sets 0.010 mg/L for bromate, which can form when ozone reacts with bromide.
+
+### 334: Drinking water limits and sampling (medium)
+
+What happens when a bacteriological sample is older than its 30-hour holding time?
+
+- **A.** The result is rejected as unreliable
+- **B.** The result is accepted with a note
+- **C.** The result is averaged with others
+- **D.** The result counts as a negative
+
+**Answer: A. The result is rejected as unreliable**
+
+Rule 62-550.730 says that the Department rejects results from samples held past the allowed time.
+
+### 335: Drinking water limits and sampling (medium)
+
+How is compliance with the trihalomethane limit judged?
+
+- **A.** By the lowest quarterly result in a year
+- **B.** By a running annual average at each site
+- **C.** By the average of the plant tap samples
+- **D.** By the highest single sample in a year
+
+**Answer: B. By a running annual average at each site**
+
+Rule 62-550.310 uses a locational running annual average for each monitoring location.
+
+### 336: Drinking water limits and sampling (easy)
+
+How soon must a Tier 2 notice go to customers?
+
+- **A.** Within 6 months
+- **B.** Within one year
+- **C.** Within 24 hours
+- **D.** Within 30 days
+
+**Answer: D. Within 30 days**
+
+Rule 62-560.410 requires Tier 2 notice as soon as possible and not later than 30 days.
+
+### 337: Drinking water limits and sampling (hard)
+
+A plant fails to meet a drinking water rule that is not an acute risk. How soon must it generally tell the Department or health department?
+
+- **A.** Within 90 days
+- **B.** Within 30 days
+- **C.** Within 48 hours
+- **D.** Within 10 days
+
+**Answer: C. Within 48 hours**
+
+Rule 62-550.730 sets 48 hours unless the rules give another time.
+
+### 338: Drinking water limits and sampling (medium)
+
+Who may analyze a compliance sample for coliform bacteria?
+
+- **A.** The distribution crew using a field test kit
+- **B.** A laboratory certified by the Department of Health
+- **C.** The nearest plant with its own process lab
+- **D.** The plant operator who collected the sample
+
+**Answer: B. A laboratory certified by the Department of Health**
+
+Florida requires a Department of Health laboratory or one certified by it for these analyses.
+
+### 339: Drinking water limits and sampling (easy)
+
+Which event needs Tier 1 public notice within 24 hours?
+
+- **A.** A trihalomethane average above its limit
+- **B.** A monthly report sent two days late
+- **C.** Iron above its secondary limit
+- **D.** Nitrate above its limit
+
+**Answer: D. Nitrate above its limit**
+
+Rule 62-560.410 lists nitrate, nitrite and E. coli violations as acute risks that need notice within 24 hours.
+
+### 340: Drinking water limits and sampling (medium)
+
+A Tier 2 violation continues. How often must notice be repeated?
+
+- **A.** At least every three months
+- **B.** At least every week
+- **C.** At least every month
+- **D.** At least every two years
+
+**Answer: A. At least every three months**
+
+Rule 62-560.410 requires repeat notice at least once every three months while it lasts.
+
+### 341: Drinking water limits and sampling (medium)
 
 What is the limit for arsenic in drinking water?
 
-- **A.** 0.050 mg/L
+- **A.** 0.010 mg/L
 - **B.** 1.0 mg/L
 - **C.** 0.100 mg/L
-- **D.** 0.010 mg/L
+- **D.** 0.050 mg/L
 
-**Answer: D. 0.010 mg/L**
+**Answer: A. 0.010 mg/L**
 
 Rule 62-550.310 lists the revised arsenic limit of 0.010 mg/L.
 
-### 340: Florida wells (hard)
+### 342: Florida wells (medium)
 
-How many consecutive workday samples does the usual bacteriological survey of a new Florida well need?
+Which wells must be disinfected before they go back into service?
 
-- **A.** At least 20
-- **B.** At least 2
-- **C.** At least 5
-- **D.** At least 10
+- **A.** Those that share a header with another well
+- **B.** Those out of operation for more than two days
+- **C.** Those out of operation for more than six months
+- **D.** Those that ran below their rated flow for a month
 
-**Answer: A. At least 20**
+**Answer: C. Those out of operation for more than six months**
 
-Rule 62-555.315 calls for at least 20 samples. With Department approval the number can be reduced, but not below ten.
-
-### 341: Florida wells (medium)
-
-A well survey sample contains free chlorine. How is it treated?
-
-- **A.** As invalid
-- **B.** As a duplicate
-- **C.** As a positive result
-- **D.** As passing
-
-**Answer: A. As invalid**
-
-Rule 62-555.315 makes a sample invalid if any free or combined chlorine is present.
-
-### 342: Florida wells (hard)
-
-How far must a new public well be from an activity that poses a potentially high risk, such as a junkyard?
-
-- **A.** At least 50 feet
-- **B.** At least 10 feet
-- **C.** At least 100 feet
-- **D.** At least 25 feet
-
-**Answer: C. At least 100 feet**
-
-Rule 62-555.312 sets 100 feet for potentially high risk hazards and 50 feet for moderate ones.
+Rule 62-555.315 covers new, altered and repaired wells, wells with new pumps, and wells idle for more than six months.
 
 ### 343: Florida wells (medium)
 
@@ -4463,155 +4463,220 @@ How long is a well pumped to waste before each survey sample?
 
 Rule 62-555.315 calls for pumping to waste at about the normal rate for at least 15 minutes.
 
-### 344: Florida wells (medium)
+### 344: Florida wells (hard)
 
-Which wells must be disinfected before they go back into service?
+How far must a new public well be from an activity that poses a potentially high risk, such as a junkyard?
 
-- **A.** Those that ran at a lower rate for one day
-- **B.** Those with a new sign on the fence
-- **C.** Those whose meter was read late
-- **D.** Those out of operation for more than six months
+- **A.** At least 10 feet
+- **B.** At least 50 feet
+- **C.** At least 25 feet
+- **D.** At least 100 feet
 
-**Answer: D. Those out of operation for more than six months**
+**Answer: D. At least 100 feet**
 
-Rule 62-555.315 covers new, altered and repaired wells, wells with new pumps, and wells idle for more than six months.
+Rule 62-555.312 sets 100 feet for potentially high risk hazards and 50 feet for moderate ones.
 
-### 345: Compliance program administration and primacy (medium)
-
-A water system operating permit chiefly defines what?
-
-- **A.** The sources, treatment and conditions of operation
-- **B.** The property boundaries of each customer served
-- **C.** The design standards for household plumbing
-- **D.** The wages and benefits of the certified operators
-
-**Answer: A. The sources, treatment and conditions of operation**
-
-An operating permit sets the approved sources, treatment, and conditions under which a public water system may operate.
-
-### 346: Lead and Copper Rule compliance (medium)
+### 345: Lead and Copper Rule compliance (medium)
 
 The Lead and Copper Rule centers on which control strategy?
 
-- **A.** Filtering lead out at the treatment plant
-- **B.** Corrosion control to limit metal release
+- **A.** Corrosion control to limit metal release
+- **B.** Blending until lead is below detection
 - **C.** Shutting off homes that have old plumbing
-- **D.** Blending until lead is below detection
+- **D.** Filtering lead out at the treatment plant
 
-**Answer: B. Corrosion control to limit metal release**
+**Answer: A. Corrosion control to limit metal release**
 
 The rule relies on corrosion control, with tap monitoring, to limit lead and copper released from premise plumbing into drinking water.
 
-### 347: Lead and Copper Rule compliance (hard)
+### 346: Lead and Copper Rule compliance (hard)
 
 Lead and copper monitoring under the rule is performed at what point?
 
-- **A.** Storage tanks at the edge of the system
-- **B.** The plant's entry point to the system
-- **C.** Customer taps in targeted higher-risk homes
+- **A.** The plant's entry point to the system
+- **B.** Customer taps in targeted higher-risk homes
+- **C.** Storage tanks at the edge of the system
 - **D.** Wells and intakes at the raw-water source
 
-**Answer: C. Customer taps in targeted higher-risk homes**
+**Answer: B. Customer taps in targeted higher-risk homes**
 
 The rule requires sampling at customer taps, targeting higher-risk homes, since lead and copper come mostly from premise plumbing.
 
-### 348: Lead and Copper Rule compliance (medium)
+### 347: Lead and Copper Rule compliance (medium)
 
 Exceeding the lead action level requires a system to do what?
 
-- **A.** Stop serving water until levels fall
-- **B.** Collect fewer samples in the next period
-- **C.** Lower the pH of the finished water
-- **D.** Improve treatment and educate the public
+- **A.** Collect fewer samples in the next period
+- **B.** Stop serving water until levels fall
+- **C.** Improve treatment and educate the public
+- **D.** Lower the pH of the finished water
 
-**Answer: D. Improve treatment and educate the public**
+**Answer: C. Improve treatment and educate the public**
 
 Exceeding the action level triggers corrective steps that can include optimized corrosion control, public education, and line replacement.
 
-### 349: Disinfectants and Disinfection Byproducts Rule compliance (medium)
+### 348: Disinfectants and Disinfection Byproducts Rule compliance (medium)
 
 The disinfection byproducts rules limit what in finished water?
 
 - **A.** Hardness and total dissolved solids
-- **B.** Disinfectants and their byproducts
-- **C.** Lead, copper and other plumbing metals
-- **D.** Coliform bacteria and viruses
+- **B.** Lead, copper and other plumbing metals
+- **C.** Coliform bacteria and viruses
+- **D.** Disinfectants and their byproducts
 
-**Answer: B. Disinfectants and their byproducts**
+**Answer: D. Disinfectants and their byproducts**
 
 These rules cap disinfectant residuals and byproducts such as trihalomethanes and haloacetic acids to balance pathogen control and risk.
 
-### 350: Disinfectants and Disinfection Byproducts Rule compliance (hard)
+### 349: Compliance program administration and primacy (medium)
 
-Byproduct compliance is often assessed as what kind of average?
+A water system operating permit chiefly defines what?
 
-- **A.** The median of all results since startup
-- **B.** A daily average at the plant outlet
-- **C.** A running annual average at each site
-- **D.** The highest single result of the year
+- **A.** The wages and benefits of the certified operators
+- **B.** The sources, treatment and conditions of operation
+- **C.** The design standards for household plumbing
+- **D.** The property boundaries of each customer served
 
-**Answer: C. A running annual average at each site**
+**Answer: B. The sources, treatment and conditions of operation**
 
-Byproduct compliance is commonly based on a locational running annual average, so systems track results over time at each site.
+An operating permit sets the approved sources, treatment, and conditions under which a public water system may operate.
 
-### 351: Disinfection CT and demand (medium)
+### 350: Discharge, replenishment and pending rules (medium)
 
-A contact basin holds a 2.2 mg/L residual with a 45-minute contact time. What is the CT value?
+An operator tracks pending regulations chiefly so the system can do what?
 
-- **A.** 20 mg-min/L
-- **B.** 47 mg-min/L
-- **C.** 198 mg-min/L
-- **D.** 99 mg-min/L
+- **A.** Apply for exemptions from the current rules
+- **B.** Reduce sampling until the new rule is final
+- **C.** Plan and budget changes before a rule takes effect
+- **D.** Challenge each new rule before it is adopted
 
-**Answer: D. 99 mg-min/L**
+**Answer: C. Plan and budget changes before a rule takes effect**
 
-CT = concentration times contact time. Substitute the stated values: 2.2 × 45 = 99 mg-min/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Watching pending rules lets the system plan capital and operating changes in time to comply when they take effect.
 
-### 352: Disinfection CT and demand (medium)
+### 351: Chlorine solution strength and hypochlorite (hard)
+
+A plant needs 30 lb/day of chlorine from a 10 percent hypochlorite weighing 9.0 lb/gal. How many gal/day of solution must be fed?
+
+- **A.** 16.7 gal/day
+- **B.** 66.7 gal/day
+- **C.** 3.3 gal/day
+- **D.** 33.3 gal/day
+
+**Answer: D. 33.3 gal/day**
+
+Gallons per day = pounds needed divided by (weight per gallon times percent as a fraction). Substitute the stated values: 30 ÷ (9.0 × 0.10) = 33.3 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 352: Chlorine solution strength and hypochlorite (hard)
+
+A feeder delivers 70 gal/day of a 12 percent hypochlorite solution weighing 8.34 lb/gal. How many lb/day of available chlorine are fed?
+
+- **A.** 70.1 lb/day
+- **B.** 35.0 lb/day
+- **C.** 7.0 lb/day
+- **D.** 583.8 lb/day
+
+**Answer: A. 70.1 lb/day**
+
+lb/day = gal/day times 8.34 times strength as a decimal. Substitute the stated values: 70 × 8.34 × 0.12 = 70.1 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 353: Feeder calibration and feed rate (medium)
+
+A calibration cylinder shows a feeder delivering 200 mL per minute. Use 3,785 mL per gal and 1,440 min per day. What is the feed rate in gal/day?
+
+- **A.** 76.1 gal/day
+- **B.** 152.2 gal/day
+- **C.** 38.0 gal/day
+- **D.** 7.6 gal/day
+
+**Answer: A. 76.1 gal/day**
+
+Gallons per day = mL per minute divided by 3,785 times 1,440. Substitute the stated values: 200 ÷ 3785 × 1440 = 76.1 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 354: Feeder calibration and feed rate (medium)
+
+A metering pump delivers 125 mL per minute. Use 3,785 mL per gal and 60 min per hour. What is the feed rate in gal/hr?
+
+- **A.** 0.99 gal/hr
+- **B.** 0.20 gal/hr
+- **C.** 3.96 gal/hr
+- **D.** 1.98 gal/hr
+
+**Answer: D. 1.98 gal/hr**
+
+gal/hr = mL/min times 60 divided by 3,785. Substitute the stated values: 125 × 60 ÷ 3785 = 1.98 gal/hr. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 355: Chemical dose in pounds per day (hard)
+
+A dry product is 88 percent pure. The dose is 2.5 mg/L of active chemical at 3.0 MGD. Use lb/day = flow × dose × 8.34. How many lb/day of product are fed?
+
+- **A.** 142.2 lb/day
+- **B.** 55.0 lb/day
+- **C.** 71.1 lb/day
+- **D.** 62.6 lb/day
+
+**Answer: C. 71.1 lb/day**
+
+lb/day of product = flow times dose times 8.34 divided by decimal purity. Substitute the stated values: 3.0 × 2.5 × 8.34 ÷ 0.88 = 71.1 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 356: CT value for disinfection (medium)
 
 A required CT is 120 mg-min/L and the residual is 1.5 mg/L. What contact time in minutes is needed?
 
-- **A.** 80 min
-- **B.** 40 min
-- **C.** 180 min
-- **D.** 53 min
+- **A.** 40 min
+- **B.** 80 min
+- **C.** 53 min
+- **D.** 180 min
 
-**Answer: A. 80 min**
+**Answer: B. 80 min**
 
 Contact time = required CT divided by concentration. Substitute the stated values: 120 ÷ 1.5 = 80 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 353: Disinfection CT and demand (medium)
+### 357: Fluoride dosing (medium)
 
-A contact time is 70 minutes and the residual is 1.4 mg/L. What CT value is achieved?
+A plant maintains a fluoride dose of 0.9 mg/L at a flow of 2.5 MGD. Use lb/day = flow × dose × 8.34. How many lb/day of fluoride ion are added?
 
-- **A.** 98 mg-min/L
-- **B.** 196 mg-min/L
-- **C.** 50 mg-min/L
-- **D.** 20 mg-min/L
+- **A.** 1.9 lb/day
+- **B.** 187.7 lb/day
+- **C.** 9.4 lb/day
+- **D.** 18.8 lb/day
 
-**Answer: A. 98 mg-min/L**
+**Answer: D. 18.8 lb/day**
 
-CT = concentration times contact time. Substitute the stated values: 1.4 × 70 = 98 mg-min/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+lb/day = flow times dose times 8.34. Substitute the stated values: 2.5 × 0.9 × 8.34 = 18.8 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 354: Disinfection CT and demand (medium)
+### 358: Fluoride dosing (hard)
 
-A chlorine dose is 3.5 mg/L and the measured residual is 0.9 mg/L. What is the chlorine demand?
+Raw water carries 0.3 mg/L fluoride and the target is 0.8 mg/L at a flow of 4.0 MGD. Use lb/day = flow × (target − raw) × 8.34. How many lb/day must be added?
 
-- **A.** 1.3 mg/L
-- **B.** 4.4 mg/L
-- **C.** 0.3 mg/L
-- **D.** 2.6 mg/L
+- **A.** 16.7 lb/day
+- **B.** 33.4 lb/day
+- **C.** 8.3 lb/day
+- **D.** 1.7 lb/day
 
-**Answer: D. 2.6 mg/L**
+**Answer: A. 16.7 lb/day**
 
-Demand = dose minus residual. Substitute the stated values: 3.5-0.9 = 2.6 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+lb/day = flow times the dose to add times 8.34. Substitute the stated values: 4.0 × (0.8-0.3) × 8.34 = 16.7 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 355: Chemical dose (medium)
+### 359: Chemical dose (medium)
+
+A plant treats 6.0 MGD at a dose of 2.5 mg/L. Use lb/day = flow x dose x 8.34. How many lb/day are fed?
+
+- **A.** 62.6 lb/day
+- **B.** 125.1 lb/day
+- **C.** 12.5 lb/day
+- **D.** 1,251.0 lb/day
+
+**Answer: B. 125.1 lb/day**
+
+Pounds per day = flow times dose times 8.34. Substitute the stated values: 6.0 × 2.5 × 8.34 = 125.1 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 360: Chemical dose (medium)
 
 A lime feed treats 4.0 MGD at a dose of 15 mg/L. Use lb/day = flow x dose x 8.34. How many lb/day are fed?
 
-- **A.** 250.2 lb/day
-- **B.** 50.0 lb/day
+- **A.** 50.0 lb/day
+- **B.** 250.2 lb/day
 - **C.** 500.4 lb/day
 - **D.** 60.0 lb/day
 
@@ -4619,382 +4684,317 @@ A lime feed treats 4.0 MGD at a dose of 15 mg/L. Use lb/day = flow x dose x 8.34
 
 Pounds per day = flow times dose times 8.34. Substitute the stated values: 4 × 15 × 8.34 = 500.4 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 356: Chemical dose (medium)
+### 361: Disinfection CT and demand (medium)
 
-A plant treats 6.0 MGD at a dose of 2.5 mg/L. Use lb/day = flow x dose x 8.34. How many lb/day are fed?
+A contact basin holds a 2.2 mg/L residual with a 45-minute contact time. What is the CT value?
 
-- **A.** 62.6 lb/day
-- **B.** 125.1 lb/day
-- **C.** 1,251.0 lb/day
-- **D.** 12.5 lb/day
+- **A.** 20 mg-min/L
+- **B.** 198 mg-min/L
+- **C.** 99 mg-min/L
+- **D.** 47 mg-min/L
 
-**Answer: B. 125.1 lb/day**
+**Answer: C. 99 mg-min/L**
 
-Pounds per day = flow times dose times 8.34. Substitute the stated values: 6.0 × 2.5 × 8.34 = 125.1 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+CT = concentration times contact time. Substitute the stated values: 2.2 × 45 = 99 mg-min/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 357: Feeders and metering (medium)
+### 362: Disinfection CT and demand (medium)
 
-A feeder treats 5.0 MGD at a dose of 1.2 mg/L. Use lb/day = flow x dose x 8.34. How many lb/day are fed?
+A chlorine dose is 3.5 mg/L and the measured residual is 0.9 mg/L. What is the chlorine demand?
 
-- **A.** 5.0 lb/day
-- **B.** 500.4 lb/day
-- **C.** 25.0 lb/day
-- **D.** 50.0 lb/day
+- **A.** 4.4 mg/L
+- **B.** 2.6 mg/L
+- **C.** 0.3 mg/L
+- **D.** 1.3 mg/L
 
-**Answer: D. 50.0 lb/day**
+**Answer: B. 2.6 mg/L**
 
-Pounds per day = flow times dose times 8.34. Substitute the stated values: 5.0 × 1.2 × 8.34 = 50.0 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Demand = dose minus residual. Substitute the stated values: 3.5-0.9 = 2.6 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 358: Feeders and metering (medium)
+### 363: Feeders and metering (medium)
 
 A metering pump draws down 2000 mL of solution in 4.0 minutes during calibration. What is the feed rate in mL per minute?
 
-- **A.** 500 mL per min
-- **B.** 125 mL per min
-- **C.** 250 mL per min
-- **D.** 8,000 mL per min
+- **A.** 8,000 mL per min
+- **B.** 250 mL per min
+- **C.** 125 mL per min
+- **D.** 500 mL per min
 
-**Answer: A. 500 mL per min**
+**Answer: D. 500 mL per min**
 
 Rate = volume drawn divided by time. Substitute the stated values: 2000 ÷ 4 = 500 mL per min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 359: Disinfection calculations (medium)
+### 364: Feeders and metering (medium)
+
+A pump fills a 50,000-gallon tank in 40 minutes. What is the pumping rate in gpm?
+
+- **A.** 1,250 gpm
+- **B.** 31 gpm
+- **C.** 2,000,000 gpm
+- **D.** 625 gpm
+
+**Answer: A. 1,250 gpm**
+
+Rate = gallons divided by minutes. Substitute the stated values: 50000 ÷ 40 = 1,250 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 365: Feeders and metering (medium)
+
+A specific capacity after rehabilitation is 850 gpm at 68 ft of drawdown. What is the specific capacity?
+
+- **A.** 0.1 gpm/ft
+- **B.** 57,800.0 gpm/ft
+- **C.** 12.5 gpm/ft
+- **D.** 6.3 gpm/ft
+
+**Answer: C. 12.5 gpm/ft**
+
+Specific capacity = yield divided by drawdown. Substitute the stated values: 850 ÷ 68 = 12.5 gpm/ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 366: Disinfection calculations (medium)
 
 A chlorine dose of 3.2 mg/L leaves a residual of 0.8 mg/L at the clearwell outlet. If demand stays the same, what dose produces a 1.2 mg/L residual?
 
-- **A.** 1.60 mg/L
-- **B.** 3.60 mg/L
-- **C.** 2.40 mg/L
-- **D.** 4.80 mg/L
+- **A.** 2.40 mg/L
+- **B.** 1.60 mg/L
+- **C.** 4.80 mg/L
+- **D.** 3.60 mg/L
 
-**Answer: B. 3.60 mg/L**
+**Answer: D. 3.60 mg/L**
 
 Subtract the measured residual from the current dose, then add the target residual. Substitute the stated values: 3.2-0.8+1.2 = 3.60 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 360: Disinfection calculations (medium)
+### 367: Disinfection calculations (medium)
 
 A clearwell holds 420,000 gal at 3,400 gpm with a 0.60 effective contact fraction and a 1.1 mg/L residual. What CT does it provide?
 
-- **A.** 203.8 mg-min/L
+- **A.** 81.5 mg-min/L
 - **B.** 123.5 mg-min/L
-- **C.** 81.5 mg-min/L
-- **D.** 44.5 mg-min/L
+- **C.** 44.5 mg-min/L
+- **D.** 203.8 mg-min/L
 
-**Answer: C. 81.5 mg-min/L**
+**Answer: A. 81.5 mg-min/L**
 
 Divide volume by flow, then multiply by the effective fraction and the residual. Substitute the stated values: 420000 ÷ 3400 × 0.60 × 1.1 = 81.5 mg-min/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 361: Disinfection calculations (hard)
+### 368: Disinfection calculations (hard)
 
 A contact basin holds 1,000,000 gal at 8.5 MGD with a baffling factor of 0.55 and a 1.1 mg/L residual. What CT does it provide? Use 1,440 minutes per day.
 
 - **A.** 108.0 mg-min/L
-- **B.** 245.5 mg-min/L
-- **C.** 102.5 mg-min/L
-- **D.** 196.4 mg-min/L
+- **B.** 102.5 mg-min/L
+- **C.** 196.4 mg-min/L
+- **D.** 245.5 mg-min/L
 
-**Answer: C. 102.5 mg-min/L**
+**Answer: B. 102.5 mg-min/L**
 
 Divide volume by flow in gpm, then multiply by the factor and residual. Substitute the stated values: 1000000 ÷ (8500000 ÷ 1440) × 0.55 × 1.1 = 102.5 mg-min/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 362: Disinfection calculations (hard)
+### 369: Disinfection calculations (hard)
 
 Two basins in series carry the same flow. Basin 1 holds 190,000 gal with a factor of 0.60 and a 1.4 mg/L residual; Basin 2 holds 240,000 gal with a factor of 0.75 and a 0.9 mg/L residual. What flow gives a combined CT of 95 mg-min/L?
 
 - **A.** 5,000.0 gpm
-- **B.** 3,385.3 gpm
-- **C.** 4,000.0 gpm
-- **D.** 3,000.0 gpm
+- **B.** 4,000.0 gpm
+- **C.** 3,000.0 gpm
+- **D.** 3,385.3 gpm
 
-**Answer: B. 3,385.3 gpm**
+**Answer: D. 3,385.3 gpm**
 
 Multiply each volume by its factor and residual, add them, and divide by the target combined CT. Substitute the stated values: (190000 × 0.60 × 1.4+240000 × 0.75 × 0.9) ÷ 95 = 3,385.3 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 363: Disinfection calculations (medium)
+### 370: Chemical Treatment and Addition (hard)
 
-A plant needs a CT of 80 mg-min/L from a basin with a 50-minute effective contact time and a 0.95 mg/L residual. With contact time fixed, by how much must the residual rise?
+A plant forms monochloramine at a 4.5 to 1 chlorine-to-ammonia-nitrogen ratio. Chlorine is dosed at 3.6 mg/L in 6.0 MGD. How many pounds of ammonia-nitrogen are fed each day?
 
-- **A.** 1.60 mg/L
-- **B.** 0.95 mg/L
-- **C.** 2.55 mg/L
-- **D.** 0.65 mg/L
+- **A.** 62.5 lb/day
+- **B.** 180.1 lb/day
+- **C.** 40.0 lb/day
+- **D.** 810.6 lb/day
 
-**Answer: D. 0.65 mg/L**
+**Answer: C. 40.0 lb/day**
 
-Divide target CT by effective contact time, then subtract the current residual. Substitute the stated values: 80 ÷ 50-0.95 = 0.65 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+lb/day = chlorine dose ÷ ratio × MGD × 8.34. Substitute the stated values: 3.6 ÷ 4.5 × 6 × 8.34 = 40.0 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 364: Disinfection calculations (medium)
+### 371: Chemical Treatment and Addition (medium)
 
-A plant applies a chlorine dose of 3.8 mg/L and measures a residual of 1.0 mg/L after contact. What chlorine demand did the plant observe?
+A feeder needed 40 gal/day of hypochlorite when the solution was 12.5 percent. The solution has now fallen to 10 percent. What feed keeps the same dose?
 
-- **A.** 2.8 mg/L
-- **B.** 1.0 mg/L
-- **C.** 4.8 mg/L
-- **D.** 3.3 mg/L
+- **A.** 32 gal/day
+- **B.** 50 gal/day
+- **C.** 45 gal/day
+- **D.** 42 gal/day
 
-**Answer: A. 2.8 mg/L**
+**Answer: B. 50 gal/day**
 
-Subtract the measured residual from the applied dose. Substitute the stated values: 3.8-1.0 = 2.8 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+New feed = old feed × old strength ÷ new strength. Substitute the stated values: 40 × 12.5 ÷ 10 = 50 gal/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 365: Disinfection calculations (medium)
+### 372: Chemical Treatment and Addition (hard)
 
-At 5.0 MGD a plant applies a chlorine dose of 3.2 mg/L and measures a 0.8 mg/L residual at the contact outlet. Using 8.34, how many pounds per day are consumed before that point?
+Caustic soda is dosed at 15 mg/L in 4.0 MGD. The solution is 50 percent by weight and weighs 12.76 lb/gal. How many gallons are fed each day?
 
-- **A.** 133.44 lb/day
-- **B.** 33.36 lb/day
-- **C.** 100.08 lb/day
-- **D.** 116.76 lb/day
+- **A.** 78.4 gal/day
+- **B.** 39.2 gal/day
+- **C.** 120.0 gal/day
+- **D.** 500.4 gal/day
 
-**Answer: C. 100.08 lb/day**
+**Answer: A. 78.4 gal/day**
 
-Subtract residual from dose, then multiply by flow and the factor. Substitute the stated values: (3.2-0.8) × 5.0 × 8.34 = 100.08 lb/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+gal/day = dose × MGD × 8.34 ÷ (lb/gal × strength). Substitute the stated values: 15 × 4 × 8.34 ÷ (12.76 × 0.5) = 78.4 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 366: Chemical dose in pounds per day (hard)
+### 373: CT, filtration and sedimentation rates (medium)
 
-A dry product is 88 percent pure. The dose is 2.5 mg/L of active chemical at 3.0 MGD. Use lb/day = flow × dose × 8.34. How many lb/day of product are fed?
+A sedimentation basin holds 180,000 gal and flow is 600 gpm. What is the detention time?
 
-- **A.** 55.0 lb/day
-- **B.** 142.2 lb/day
-- **C.** 62.6 lb/day
-- **D.** 71.1 lb/day
+- **A.** 5.0 hr
+- **B.** 3.0 hr
+- **C.** 10.0 hr
+- **D.** 7.5 hr
 
-**Answer: D. 71.1 lb/day**
+**Answer: A. 5.0 hr**
 
-lb/day of product = flow times dose times 8.34 divided by decimal purity. Substitute the stated values: 3.0 × 2.5 × 8.34 ÷ 0.88 = 71.1 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Detention = volume divided by flow, converted to hours. Substitute the stated values: 180000 ÷ 600 ÷ 60 = 5.0 hr. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 367: Fluoride dosing (medium)
+### 374: Clarification and Sedimentation (medium)
 
-A plant maintains a fluoride dose of 0.9 mg/L at a flow of 2.5 MGD. Use lb/day = flow × dose × 8.34. How many lb/day of fluoride ion are added?
+A clarifier with a 60-ft diameter treats 2.0 MGD. What is the surface overflow rate? Use 0.785.
 
-- **A.** 18.8 lb/day
-- **B.** 9.4 lb/day
-- **C.** 187.7 lb/day
-- **D.** 1.9 lb/day
+- **A.** 177 gpd/sq ft
+- **B.** 425 gpd/sq ft
+- **C.** 556 gpd/sq ft
+- **D.** 708 gpd/sq ft
 
-**Answer: A. 18.8 lb/day**
+**Answer: D. 708 gpd/sq ft**
 
-lb/day = flow times dose times 8.34. Substitute the stated values: 2.5 × 0.9 × 8.34 = 18.8 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Flow in gpd divided by surface area. Substitute the stated values: 2000000 ÷ (0.785 × 60 × 60) = 708 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 368: Chemical Treatment and Addition (medium)
+### 375: Clarification and Sedimentation (medium)
 
-A plant needs a CT of 70 mg-min/L from a basin with an effective contact time of 50 minutes and an outlet residual of 0.90 mg/L. With contact time fixed, by how much must the residual rise to meet the target?
+A clarifier has 180 ft of weir and treats 2.7 MGD. What is the weir overflow rate?
 
-- **A.** 1.40 mg/L
-- **B.** 0.50 mg/L
-- **C.** 2.30 mg/L
-- **D.** 0.90 mg/L
+- **A.** 10,417 gpd/ft
+- **B.** 15,000 gpd/ft
+- **C.** 150 gpd/ft
+- **D.** 7,500 gpd/ft
 
-**Answer: B. 0.50 mg/L**
+**Answer: B. 15,000 gpd/ft**
 
-Divide target CT by effective contact time, then subtract the current residual. Substitute the stated values: 70 ÷ 50-0.90 = 0.50 mg/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Flow in gpd divided by weir length. Substitute the stated values: 2700000 ÷ 180 = 15,000 gpd/ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 369: Chlorine solution strength and hypochlorite (hard)
-
-A feeder delivers 70 gal/day of a 12 percent hypochlorite solution weighing 8.34 lb/gal. How many lb/day of available chlorine are fed?
-
-- **A.** 7.0 lb/day
-- **B.** 583.8 lb/day
-- **C.** 35.0 lb/day
-- **D.** 70.1 lb/day
-
-**Answer: D. 70.1 lb/day**
-
-lb/day = gal/day times 8.34 times strength as a decimal. Substitute the stated values: 70 × 8.34 × 0.12 = 70.1 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 370: Chlorine solution strength and hypochlorite (hard)
-
-A plant needs 30 lb/day of chlorine from a 10 percent hypochlorite weighing 9.0 lb/gal. How many gal/day of solution must be fed?
-
-- **A.** 3.3 gal/day
-- **B.** 16.7 gal/day
-- **C.** 33.3 gal/day
-- **D.** 66.7 gal/day
-
-**Answer: C. 33.3 gal/day**
-
-Gallons per day = pounds needed divided by (weight per gallon times percent as a fraction). Substitute the stated values: 30 ÷ (9.0 × 0.10) = 33.3 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 371: Feeder calibration and feed rate (medium)
-
-A calibration cylinder shows a feeder delivering 200 mL per minute. Use 3,785 mL per gal and 1,440 min per day. What is the feed rate in gal/day?
-
-- **A.** 38.0 gal/day
-- **B.** 76.1 gal/day
-- **C.** 152.2 gal/day
-- **D.** 7.6 gal/day
-
-**Answer: B. 76.1 gal/day**
-
-Gallons per day = mL per minute divided by 3,785 times 1,440. Substitute the stated values: 200 ÷ 3785 × 1440 = 76.1 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 372: Feeder calibration and feed rate (medium)
-
-A feeder is to deliver 55 gal/day. Use 3,785 mL per gal and 1,440 min per day. What mL/min should the calibration cylinder show?
-
-- **A.** 144.6 mL/min
-- **B.** 14.5 mL/min
-- **C.** 72.3 mL/min
-- **D.** 289.1 mL/min
-
-**Answer: A. 144.6 mL/min**
-
-mL/min = gal/day times 3,785 divided by 1,440. Substitute the stated values: 55 × 3785 ÷ 1440 = 144.6 mL/min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 373: Clarification and Sedimentation (medium)
+### 376: Clarification and Sedimentation (medium)
 
 Two rectangular settling basins share 5,000,000 gal/day equally, and each has a water surface 100 ft long and 36 ft wide. What is the surface overflow rate in each basin?
 
-- **A.** 694 gpd/sq ft
+- **A.** 1,389 gpd/sq ft
 - **B.** 347 gpd/sq ft
-- **C.** 1,389 gpd/sq ft
+- **C.** 694 gpd/sq ft
 - **D.** 1,157 gpd/sq ft
 
-**Answer: A. 694 gpd/sq ft**
+**Answer: C. 694 gpd/sq ft**
 
 Divide total daily flow by the combined water surface area. Substitute the stated values: 5000000 ÷ (2 × 100 × 36) = 694 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 374: Clarification and Sedimentation (medium)
+### 377: Clarification and Sedimentation (medium)
+
+A bench test starts at 20,000 particles/mL. Settling removes 99.5 percent of them, and filtration then removes 90 percent of those entering the filter. What concentration remains?
+
+- **A.** 90 particles/mL
+- **B.** 2,000 particles/mL
+- **C.** 100 particles/mL
+- **D.** 10 particles/mL
+
+**Answer: D. 10 particles/mL**
+
+Multiply the starting concentration by the fraction remaining after settling and after filtration. Substitute the stated values: 20000 × (1-0.995) × (1-0.90) = 10 particles/mL. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 378: Clarification and Sedimentation (medium)
 
 A single rectangular settling basin treats 3,600,000 gal/day with a water surface 90 ft long and 40 ft wide. What is the surface overflow rate?
 
 - **A.** 500 gpd/sq ft
-- **B.** 1,500 gpd/sq ft
+- **B.** 1,000 gpd/sq ft
 - **C.** 2,000 gpd/sq ft
-- **D.** 1,000 gpd/sq ft
+- **D.** 1,500 gpd/sq ft
 
-**Answer: D. 1,000 gpd/sq ft**
+**Answer: B. 1,000 gpd/sq ft**
 
 Divide the daily flow by the water surface area of the basin. Substitute the stated values: 3600000 ÷ (90 × 40) = 1,000 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 375: Clarification and Sedimentation (medium)
+### 379: Clarification and Sedimentation (hard)
 
-Two settling basins share 5.0 MGD equally, and each has a water surface 100 ft by 34 ft. What is the surface overflow rate in each basin?
+Settled sludge leaves a basin at 1.5 percent solids. The basin collects 2,500 lb of dry solids a day. How many gallons of sludge are drawn off each day?
 
-- **A.** 367.6 gpd/sq ft
-- **B.** 735.3 gpd/sq ft
-- **C.** 2,000.0 gpd/sq ft
-- **D.** 1,470.6 gpd/sq ft
+- **A.** 313 gal/day
+- **B.** 300 gal/day
+- **C.** 19,984 gal/day
+- **D.** 1,998 gal/day
 
-**Answer: B. 735.3 gpd/sq ft**
+**Answer: C. 19,984 gal/day**
 
-Divide total daily flow by the combined water surface area. Substitute the stated values: 5000000 ÷ (2 × 100 × 34) = 735.3 gpd/sq ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+gal/day = dry lb ÷ (8.34 × percent solids as a decimal). Substitute the stated values: 2500 ÷ (8.34 × 0.015) = 19,984 gal/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 376: Clarification and Sedimentation (medium)
+### 380: Clarification and Sedimentation (hard)
 
-A clarifier with a 60-ft diameter treats 2.0 MGD. What is the surface overflow rate? Use 0.785.
+Three equal basins treat 9.0 MGD, and each has 3,200 sq ft of surface. One is taken out of service. What is the surface overflow rate of each basin still in use?
 
-- **A.** 556 gpd/sq ft
-- **B.** 177 gpd/sq ft
-- **C.** 708 gpd/sq ft
-- **D.** 425 gpd/sq ft
+- **A.** 1,406 gpd/sq ft
+- **B.** 2,812 gpd/sq ft
+- **C.** 703 gpd/sq ft
+- **D.** 938 gpd/sq ft
 
-**Answer: C. 708 gpd/sq ft**
+**Answer: A. 1,406 gpd/sq ft**
 
-Flow in gpd divided by surface area. Substitute the stated values: 2000000 ÷ (0.785 × 60 × 60) = 708 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Overflow rate = gal/day ÷ (basins in use × area). Substitute the stated values: 9000000 ÷ (2 × 3200) = 1,406 gpd/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 377: Clarification and Sedimentation (medium)
+### 381: Clarification and Sedimentation (medium)
 
-A clarifier has 180 ft of weir and treats 2.7 MGD. What is the weir overflow rate?
+New basins must stay at or below 700 gpd per sq ft at 7.5 MGD. What total surface area is needed?
 
-- **A.** 7,500 gpd/ft
-- **B.** 150 gpd/ft
-- **C.** 10,417 gpd/ft
-- **D.** 15,000 gpd/ft
+- **A.** 1,432 sq ft
+- **B.** 5,357 sq ft
+- **C.** 7,440 sq ft
+- **D.** 10,714 sq ft
 
-**Answer: D. 15,000 gpd/ft**
+**Answer: D. 10,714 sq ft**
 
-Flow in gpd divided by weir length. Substitute the stated values: 2700000 ÷ 180 = 15,000 gpd/ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Area = gal/day ÷ overflow rate. Substitute the stated values: 7500000 ÷ 700 = 10,714 sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 378: Clarification and Sedimentation (medium)
+### 382: Clarification and Sedimentation (hard)
 
-A bench test starts at 20,000 particles/mL. Settling removes 99.5 percent of them, and filtration then removes 90 percent of those entering the filter. What concentration remains?
+A settling basin is 30 ft wide with 12 ft of water and treats 3.0 MGD. Using 7.48 gal per cubic foot, what is the forward velocity?
 
-- **A.** 100 particles/mL
-- **B.** 10 particles/mL
-- **C.** 2,000 particles/mL
-- **D.** 90 particles/mL
+- **A.** 9.28 ft/min
+- **B.** 0.01 ft/min
+- **C.** 0.77 ft/min
+- **D.** 5.79 ft/min
 
-**Answer: B. 10 particles/mL**
+**Answer: C. 0.77 ft/min**
 
-Multiply the starting concentration by the fraction remaining after settling and after filtration. Substitute the stated values: 20000 × (1-0.995) × (1-0.90) = 10 particles/mL. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Velocity = gal/day ÷ (7.48 × 1,440 × width × depth). Substitute the stated values: 3000000 ÷ (7.48 × 1440 × 30 × 12) = 0.77 ft/min. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 379: CT, filtration and sedimentation rates (hard)
+### 383: Filter-aid and jar-test coagulant dose (hard)
 
-A sedimentation basin 60 ft by 20 ft treats 0.9 MGD. What is the surface overflow rate?
+A filter-aid polymer is dosed at 0.2 mg/L at a flow of 3.0 MGD. Use lb/day = flow × dose × 8.34. How many lb/day are fed?
 
-- **A.** 1,080 gpd/sf
-- **B.** 1,500 gpd/sf
-- **C.** 750 gpd/sf
-- **D.** 375 gpd/sf
+- **A.** 5.0 lb/day
+- **B.** 0.5 lb/day
+- **C.** 10.0 lb/day
+- **D.** 2.5 lb/day
 
-**Answer: C. 750 gpd/sf**
+**Answer: A. 5.0 lb/day**
 
-Rate = flow in gpd divided by surface area. Substitute the stated values: 900000 ÷ (60 × 20) = 750 gpd/sf. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+lb/day = flow times dose times 8.34. Substitute the stated values: 3.0 × 0.2 × 8.34 = 5.0 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 380: CT, filtration and sedimentation rates (medium)
+### 384: Filter-aid and jar-test coagulant dose (hard)
 
-A sedimentation basin has 250 ft of weir and passes 1.2 MGD. What is the weir overflow rate?
+In a jar test, 8 mL of a 1 percent alum stock (10,000 mg/L) is added to a 1 L jar. What is the dose in mg/L?
 
-- **A.** 4,800 gpd/ft
-- **B.** 9,600 gpd/ft
-- **C.** 4,000 gpd/ft
-- **D.** 2,400 gpd/ft
+- **A.** 160.0 mg/L
+- **B.** 80.0 mg/L
+- **C.** 8.0 mg/L
+- **D.** 40.0 mg/L
 
-**Answer: A. 4,800 gpd/ft**
+**Answer: B. 80.0 mg/L**
 
-Rate = flow in gpd divided by weir length. Substitute the stated values: 1200000 ÷ 250 = 4,800 gpd/ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 381: CT, filtration and sedimentation rates (medium)
-
-A sedimentation basin holds 180,000 gal and flow is 600 gpm. What is the detention time?
-
-- **A.** 3.0 hr
-- **B.** 7.5 hr
-- **C.** 10.0 hr
-- **D.** 5.0 hr
-
-**Answer: D. 5.0 hr**
-
-Detention = volume divided by flow, converted to hours. Substitute the stated values: 180000 ÷ 600 ÷ 60 = 5.0 hr. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 382: CT, filtration and sedimentation rates (medium)
-
-A filter has 400 sq ft of surface area and treats 2000 gpm. What is the loading rate?
-
-- **A.** 8.0 gpm/sf
-- **B.** 10.0 gpm/sf
-- **C.** 5.0 gpm/sf
-- **D.** 2.5 gpm/sf
-
-**Answer: C. 5.0 gpm/sf**
-
-Rate = flow divided by filter area. Substitute the stated values: 2000 ÷ 400 = 5.0 gpm/sf. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 383: CT, filtration and sedimentation rates (medium)
-
-A flash-mix basin holds 500 gal and flow is 250 gpm. What is the detention time?
-
-- **A.** 2.0 min
-- **B.** 1.0 min
-- **C.** 4.0 min
-- **D.** 0.5 min
-
-**Answer: A. 2.0 min**
-
-Detention = volume divided by flow. Substitute the stated values: 500 ÷ 250 = 2.0 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 384: CT, filtration and sedimentation rates (medium)
-
-A basin is 50 ft long, 20 ft wide, and 12 ft deep. How many gallons does it hold? Use 7.48 gal/cu ft.
-
-- **A.** 44,880 gal
-- **B.** 89,760 gal
-- **C.** 12,000 gal
-- **D.** 179,520 gal
-
-**Answer: B. 89,760 gal**
-
-Gallons = length x width x depth x 7.48. Substitute the stated values: 50 × 20 × 12 × 7.48 = 89,760 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Dose = stock volume times stock concentration divided by jar volume in mL. Substitute the stated values: 8 × 10000 ÷ 1000 = 80.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 385: Coagulation and compliance blending (hard)
 
@@ -5011,96 +5011,31 @@ Pounds per day = flow times dose times 8.34. Substitute the stated values: 5.5 �
 
 ### 386: Coagulation and compliance blending (hard)
 
-A flocculation basin holds 20,000 gal and the plant flow is 1.5 MGD. Use 1,440 min per day. What is the detention time in minutes?
-
-- **A.** 9.6 min
-- **B.** 192.0 min
-- **C.** 19.2 min
-- **D.** 1.9 min
-
-**Answer: C. 19.2 min**
-
-Minutes = basin gallons divided by flow in gpm. Substitute the stated values: 20000 ÷ (1.5 × 1000000 ÷ 1440) = 19.2 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 387: Coagulation and compliance blending (hard)
-
-Two equal flows are blended, one at 18 mg/L nitrate and one at 2 mg/L nitrate. What is the blended nitrate concentration?
-
-- **A.** 16.0 mg/L
-- **B.** 5.0 mg/L
-- **C.** 20.0 mg/L
-- **D.** 10.0 mg/L
-
-**Answer: D. 10.0 mg/L**
-
-Blended value = the sum of the two values divided by two. Substitute the stated values: (18+2) ÷ 2 = 10.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 388: Coagulation and compliance blending (hard)
-
 A flow of 5 MGD at 16 mg/L nitrate is blended with 3 MGD of nitrate-free water. What is the blended nitrate concentration?
 
-- **A.** 16.0 mg/L
-- **B.** 10.0 mg/L
-- **C.** 80.0 mg/L
-- **D.** 6.7 mg/L
+- **A.** 6.7 mg/L
+- **B.** 80.0 mg/L
+- **C.** 10.0 mg/L
+- **D.** 16.0 mg/L
 
-**Answer: B. 10.0 mg/L**
+**Answer: C. 10.0 mg/L**
 
 Blended value = total pounds of nitrate divided by total flow. Substitute the stated values: (5 × 16+3 × 0) ÷ (5+3) = 10.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 389: Filter-aid and jar-test coagulant dose (medium)
+### 387: Coagulation and compliance blending (hard)
 
-A jar test indicates a best alum dose of 14 mg/L at a flow of 4.0 MGD. Use lb/day = flow × dose × 8.34. How many lb/day of alum are needed?
+A flocculation basin holds 20,000 gal and the plant flow is 1.5 MGD. Use 1,440 min per day. What is the detention time in minutes?
 
-- **A.** 233.5 lb/day
-- **B.** 467.0 lb/day
-- **C.** 934.1 lb/day
-- **D.** 46.7 lb/day
+- **A.** 192.0 min
+- **B.** 9.6 min
+- **C.** 1.9 min
+- **D.** 19.2 min
 
-**Answer: B. 467.0 lb/day**
+**Answer: D. 19.2 min**
 
-lb/day = flow times dose times 8.34. Substitute the stated values: 4.0 × 14 × 8.34 = 467.0 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Minutes = basin gallons divided by flow in gpm. Substitute the stated values: 20000 ÷ (1.5 × 1000000 ÷ 1440) = 19.2 min. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 390: Filter-aid and jar-test coagulant dose (hard)
-
-In a jar test, 8 mL of a 1 percent alum stock (10,000 mg/L) is added to a 1 L jar. What is the dose in mg/L?
-
-- **A.** 40.0 mg/L
-- **B.** 8.0 mg/L
-- **C.** 160.0 mg/L
-- **D.** 80.0 mg/L
-
-**Answer: D. 80.0 mg/L**
-
-Dose = stock volume times stock concentration divided by jar volume in mL. Substitute the stated values: 8 × 10000 ÷ 1000 = 80.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 391: Filter-aid and jar-test coagulant dose (hard)
-
-A filter-aid polymer is dosed at 0.2 mg/L at a flow of 3.0 MGD. Use lb/day = flow × dose × 8.34. How many lb/day are fed?
-
-- **A.** 5.0 lb/day
-- **B.** 10.0 lb/day
-- **C.** 2.5 lb/day
-- **D.** 0.5 lb/day
-
-**Answer: A. 5.0 lb/day**
-
-lb/day = flow times dose times 8.34. Substitute the stated values: 3.0 × 0.2 × 8.34 = 5.0 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 392: Filter-aid and jar-test coagulant dose (medium)
-
-A coagulant dose of 25 mg/L is applied at a flow of 1.8 MGD. Use lb/day = flow × dose × 8.34. How many lb/day are fed?
-
-- **A.** 37.5 lb/day
-- **B.** 750.6 lb/day
-- **C.** 375.3 lb/day
-- **D.** 187.7 lb/day
-
-**Answer: C. 375.3 lb/day**
-
-lb/day = flow times dose times 8.34. Substitute the stated values: 1.8 × 25 × 8.34 = 375.3 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 393: Coagulation and Flocculation (medium)
+### 388: Coagulation and Flocculation (medium)
 
 Raw turbidity is 18 NTU and alum is 30 mg/L. Dry sludge in lb per million gallons is 8.34 times (0.44 times alum plus 1.5 times turbidity). What is it?
 
@@ -5113,33 +5048,111 @@ Raw turbidity is 18 NTU and alum is 30 mg/L. Dry sludge in lb per million gallon
 
 8.34 times (0.44 times alum plus 1.5 times turbidity). Substitute the stated values: 8.34 × (0.44 × 30+1.5 × 18) = 335 lb/MG. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 394: Coagulation and Flocculation (medium)
+### 389: Coagulation and Flocculation (medium)
 
 A jar test shows 30 mg/L of alum is best at 3.6 MGD. How many pounds of dry alum are needed per day? Use 8.34.
 
-- **A.** 108 lb/day
-- **B.** 808 lb/day
-- **C.** 450 lb/day
-- **D.** 901 lb/day
+- **A.** 450 lb/day
+- **B.** 901 lb/day
+- **C.** 808 lb/day
+- **D.** 108 lb/day
 
-**Answer: D. 901 lb/day**
+**Answer: B. 901 lb/day**
 
 Flow times dose times 8.34. Substitute the stated values: 3.6 × 30 × 8.34 = 901 lb/day. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 395: Cost, budget and rate math (medium)
+### 390: Coagulation and Flocculation (hard)
 
-Chemicals cost 84,000 dollars of a 420,000-dollar operating budget. What percent of the budget is chemicals?
+Raw water has 35 mg/L of alkalinity. Alum at 40 mg/L uses 0.5 mg/L of alkalinity per mg/L. How much alkalinity must be added to leave 30 mg/L?
 
-- **A.** 20 percent
-- **B.** 40 percent
-- **C.** 500 percent
-- **D.** 5 percent
+- **A.** 45 mg/L
+- **B.** 20 mg/L
+- **C.** 25 mg/L
+- **D.** 15 mg/L
 
-**Answer: A. 20 percent**
+**Answer: D. 15 mg/L**
 
-Percent = chemical cost divided by budget, times 100. Substitute the stated values: 84000 ÷ 420000 × 100 = 20 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Added = target − (raw − 0.5 × alum dose). Substitute the stated values: 30-(35-0.5 × 40) = 15 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 396: Cost, budget and rate math (medium)
+### 391: Coagulation and Flocculation (medium)
+
+Liquid alum holds 5.4 lb of dry alum per gallon. The jar test calls for 30 mg/L at 5.0 MGD. How many gallons are fed each day?
+
+- **A.** 231.7 gal/day
+- **B.** 27.8 gal/day
+- **C.** 150.0 gal/day
+- **D.** 1,251.0 gal/day
+
+**Answer: A. 231.7 gal/day**
+
+gal/day = dose × MGD × 8.34 ÷ lb per gallon. Substitute the stated values: 30 × 5 × 8.34 ÷ 5.4 = 231.7 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 392: Coagulation and Flocculation (medium)
+
+A flocculation basin has a velocity gradient of 40 per second and a detention time of 25 minutes. What is the Gt value?
+
+- **A.** 1,000 (no unit)
+- **B.** 2,400 (no unit)
+- **C.** 60,000 (no unit)
+- **D.** 2,500 (no unit)
+
+**Answer: C. 60,000 (no unit)**
+
+Gt = velocity gradient × detention time in seconds. Substitute the stated values: 40 × 25 × 60 = 60,000 (no unit). Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 393: Cost of treatment operations (medium)
+
+A treatment chemical costs $0.15 per lb and the plant feeds 400 lb/day. What is the daily chemical cost?
+
+- **A.** 6.00 dollars/day
+- **B.** 60.00 dollars/day
+- **C.** 600.00 dollars/day
+- **D.** 30.00 dollars/day
+
+**Answer: B. 60.00 dollars/day**
+
+Daily cost = unit cost times pounds per day. Substitute the stated values: 0.15 × 400 = 60.00 dollars/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 394: Cost of treatment operations (medium)
+
+A plant treats 5.0 MG per day at a cost of $50 per MG treated. What is the daily cost?
+
+- **A.** 25.00 dollars/day
+- **B.** 500.00 dollars/day
+- **C.** 125.00 dollars/day
+- **D.** 250.00 dollars/day
+
+**Answer: D. 250.00 dollars/day**
+
+Daily cost = cost per MG times MG treated. Substitute the stated values: 5.0 × 50 = 250.00 dollars/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 395: Cost of treatment operations (medium)
+
+A plant uses 800 kWh per day at $0.14 per kWh. What is the daily power cost?
+
+- **A.** 112.00 dollars/day
+- **B.** 56.00 dollars/day
+- **C.** 224.00 dollars/day
+- **D.** 11.20 dollars/day
+
+**Answer: A. 112.00 dollars/day**
+
+Daily cost = energy used times unit cost. Substitute the stated values: 800 × 0.14 = 112.00 dollars/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 396: Cost of treatment operations (medium)
+
+An annual chemical budget is $40,000. Use 365 days per year. What is the average daily cost?
+
+- **A.** 10.96 dollars/day
+- **B.** 219.18 dollars/day
+- **C.** 109.59 dollars/day
+- **D.** 54.79 dollars/day
+
+**Answer: C. 109.59 dollars/day**
+
+Average daily cost = annual budget divided by days per year. Substitute the stated values: 40000 ÷ 365 = 109.59 dollars/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 397: Cost, budget and rate math (medium)
 
 Chemicals cost 540 dollars per day while the plant treats 4.5 MGD. What is the chemical cost per million gallons?
 
@@ -5152,213 +5165,200 @@ Chemicals cost 540 dollars per day while the plant treats 4.5 MGD. What is the c
 
 Cost per MG = daily cost divided by MGD. Substitute the stated values: 540 ÷ 4.5 = 120.00 dollars per MG. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 397: Cost, budget and rate math (medium)
+### 398: Cost, budget and rate math (medium)
 
 Annual operating cost is 720,000 dollars across 6,000 connections. What is the cost per connection?
 
-- **A.** 12.00 dollars per connection
-- **B.** 1,200.00 dollars per connection
-- **C.** 120.00 dollars per connection
-- **D.** 60.00 dollars per connection
+- **A.** 1,200.00 dollars per connection
+- **B.** 12.00 dollars per connection
+- **C.** 60.00 dollars per connection
+- **D.** 120.00 dollars per connection
 
-**Answer: C. 120.00 dollars per connection**
+**Answer: D. 120.00 dollars per connection**
 
 Cost per connection = annual cost divided by connections. Substitute the stated values: 720000 ÷ 6000 = 120.00 dollars per connection. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 398: Cost, budget and rate math (medium)
-
-A reserve fund holds 90,000 dollars and monthly operating cost is 15,000 dollars. How many months of operation does the reserve cover?
-
-- **A.** 105,000 months
-- **B.** 1 months
-- **C.** 3 months
-- **D.** 6 months
-
-**Answer: D. 6 months**
-
-Months = reserve divided by monthly cost. Substitute the stated values: 90000 ÷ 15000 = 6 months. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
 ### 399: Cost, budget and rate math (medium)
-
-A plant runs on 1200 kWh per day at 0.11 dollars per kWh. What is the electricity cost for a 30-day month?
-
-- **A.** 396.00 dollars
-- **B.** 3,960.00 dollars
-- **C.** 1,980.00 dollars
-- **D.** 132.00 dollars
-
-**Answer: B. 3,960.00 dollars**
-
-Cost = daily kWh times rate times 30 days. Substitute the stated values: 1200 × 0.11 × 30 = 3,960.00 dollars. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 400: Cost, budget and rate math (medium)
-
-A plant runs on 1500 kWh per day at 0.12 dollars per kWh. What is the electricity cost for a 30-day month?
-
-- **A.** 5,400.00 dollars
-- **B.** 2,700.00 dollars
-- **C.** 450.00 dollars
-- **D.** 180.00 dollars
-
-**Answer: A. 5,400.00 dollars**
-
-Cost = daily kWh times rate times 30 days. Substitute the stated values: 1500 × 0.12 × 30 = 5,400.00 dollars. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 401: Cost, budget and rate math (medium)
 
 A utility must recover 600,000 dollars from 400 million gallons sold. What rate per million gallons is needed?
 
-- **A.** 750.00 dollars per MG
-- **B.** 15,000.00 dollars per MG
-- **C.** 1,500.00 dollars per MG
-- **D.** 150.00 dollars per MG
+- **A.** 150.00 dollars per MG
+- **B.** 1,500.00 dollars per MG
+- **C.** 750.00 dollars per MG
+- **D.** 15,000.00 dollars per MG
 
-**Answer: C. 1,500.00 dollars per MG**
+**Answer: B. 1,500.00 dollars per MG**
 
 Rate = dollars to recover divided by million gallons sold. Substitute the stated values: 600000 ÷ 400 = 1,500.00 dollars per MG. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 402: Cost of treatment operations (medium)
+### 400: Cost, budget and rate math (medium)
 
-An annual chemical budget is $40,000. Use 365 days per year. What is the average daily cost?
+Chemicals cost 84,000 dollars of a 420,000-dollar operating budget. What percent of the budget is chemicals?
 
-- **A.** 219.18 dollars/day
-- **B.** 54.79 dollars/day
-- **C.** 10.96 dollars/day
-- **D.** 109.59 dollars/day
+- **A.** 20 percent
+- **B.** 40 percent
+- **C.** 500 percent
+- **D.** 5 percent
 
-**Answer: D. 109.59 dollars/day**
+**Answer: A. 20 percent**
 
-Average daily cost = annual budget divided by days per year. Substitute the stated values: 40000 ÷ 365 = 109.59 dollars/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Percent = chemical cost divided by budget, times 100. Substitute the stated values: 84000 ÷ 420000 × 100 = 20 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 403: Cost of treatment operations (medium)
+### 401: Cost, budget and rate math (medium)
 
-A treatment chemical costs $0.15 per lb and the plant feeds 400 lb/day. What is the daily chemical cost?
+A reserve fund holds 90,000 dollars and monthly operating cost is 15,000 dollars. How many months of operation does the reserve cover?
 
-- **A.** 30.00 dollars/day
-- **B.** 60.00 dollars/day
-- **C.** 6.00 dollars/day
-- **D.** 600.00 dollars/day
+- **A.** 3 months
+- **B.** 105,000 months
+- **C.** 6 months
+- **D.** 1 months
 
-**Answer: B. 60.00 dollars/day**
+**Answer: C. 6 months**
 
-Daily cost = unit cost times pounds per day. Substitute the stated values: 0.15 × 400 = 60.00 dollars/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Months = reserve divided by monthly cost. Substitute the stated values: 90000 ÷ 15000 = 6 months. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 404: Cost of treatment operations (medium)
+### 402: Cost, budget and rate math (medium)
 
-A plant treats 5.0 MG per day at a cost of $50 per MG treated. What is the daily cost?
+A plant runs on 1200 kWh per day at 0.11 dollars per kWh. What is the electricity cost for a 30-day month?
 
-- **A.** 250.00 dollars/day
-- **B.** 125.00 dollars/day
-- **C.** 500.00 dollars/day
-- **D.** 25.00 dollars/day
+- **A.** 132.00 dollars
+- **B.** 1,980.00 dollars
+- **C.** 396.00 dollars
+- **D.** 3,960.00 dollars
 
-**Answer: A. 250.00 dollars/day**
+**Answer: D. 3,960.00 dollars**
 
-Daily cost = cost per MG times MG treated. Substitute the stated values: 5.0 × 50 = 250.00 dollars/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Cost = daily kWh times rate times 30 days. Substitute the stated values: 1200 × 0.11 × 30 = 3,960.00 dollars. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 405: Daily filter production and backwash (medium)
+### 403: Filter backwash rate (medium)
 
-A filter produces 8.0 MG in a run and uses 0.3 MG for backwash. What is the net water produced in MG?
+A filter is 22 ft by 22 ft and is backwashed at 9500 gpm. What is the backwash rate in gpm/ft²?
 
-- **A.** 1.30 MG
-- **B.** 8.30 MG
-- **C.** 3.85 MG
-- **D.** 7.70 MG
+- **A.** 9.8 gpm/ft2
+- **B.** 19.6 gpm/ft2
+- **C.** 2.0 gpm/ft2
+- **D.** 39.3 gpm/ft2
 
-**Answer: D. 7.70 MG**
+**Answer: B. 19.6 gpm/ft2**
 
-Net = production minus backwash water. Substitute the stated values: 8.0-0.3 = 7.70 MG. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Backwash rate = backwash flow divided by filter area. Substitute the stated values: 9500 ÷ (22 × 22) = 19.6 gpm/ft2. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 406: Daily filter production and backwash (medium)
+### 404: Filter backwash rate (medium)
 
-A filter is 20 ft by 20 ft and is backwashed at 6000 gpm. What is the backwash rate in gpm/ft²?
+A backwash rate of 20 gpm/ft² is applied to a 400 ft² filter. What backwash flow in gpm is required?
 
-- **A.** 1.5 gpm/ft2
-- **B.** 15.0 gpm/ft2
-- **C.** 7.5 gpm/ft2
-- **D.** 30.0 gpm/ft2
+- **A.** 8,000.0 gpm
+- **B.** 4,000.0 gpm
+- **C.** 20.0 gpm
+- **D.** 800.0 gpm
 
-**Answer: B. 15.0 gpm/ft2**
+**Answer: A. 8,000.0 gpm**
 
-Backwash rate = flow divided by filter area. Substitute the stated values: 6000 ÷ (20 × 20) = 15.0 gpm/ft2. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Backwash flow = rate times filter area. Substitute the stated values: 20 × 400 = 8,000.0 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 407: Daily filter production and backwash (medium)
+### 405: Filtration and loading rate (hard)
 
-A filter runs at 2500 gpm for 36 hours between backwashes. Use 60 min per hour. How many gallons does it produce?
+A filter of 500 ft² treats 3.0 MGD. Use 1 MGD = 1,000,000 gal/day and 1,440 min per day. What is the filtration rate in gpm/ft²?
 
-- **A.** 150,000 gal
-- **B.** 2,700,000 gal
-- **C.** 5,400,000 gal
-- **D.** 9,000,000 gal
+- **A.** 8.3 gpm/ft2
+- **B.** 2.1 gpm/ft2
+- **C.** 6.0 gpm/ft2
+- **D.** 4.2 gpm/ft2
 
-**Answer: C. 5,400,000 gal**
+**Answer: D. 4.2 gpm/ft2**
 
-Gallons = flow in gpm times 60 times hours. Substitute the stated values: 2500 × 60 × 36 = 5,400,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Rate = flow in gpm divided by area. Substitute the stated values: 3.0 × 1000000 ÷ 1440 ÷ 500 = 4.2 gpm/ft2. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 408: Filter media volume (medium)
-
-A filter is 22 ft by 22 ft with a media depth of 24 inches (24/12 ft). What is the media volume in cubic feet?
-
-- **A.** 968.0 ft3
-- **B.** 1,936.0 ft3
-- **C.** 96.8 ft3
-- **D.** 484.0 ft3
-
-**Answer: A. 968.0 ft3**
-
-Volume = length times width times depth in feet. Substitute the stated values: 22 × 22 × (24 ÷ 12) = 968.0 ft3. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 409: Filter media volume (easy)
+### 406: Filter media volume (easy)
 
 A filter bed holds 1200 cubic feet of media. Use 1 ft³ = 7.48 gal. What is this volume in gallons?
 
-- **A.** 160 gal
+- **A.** 4,488 gal
 - **B.** 8,976 gal
-- **C.** 17,952 gal
-- **D.** 4,488 gal
+- **C.** 160 gal
+- **D.** 17,952 gal
 
 **Answer: B. 8,976 gal**
 
 Gallons = cubic feet times 7.48. Substitute the stated values: 1200 × 7.48 = 8,976 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 410: Filtration rates and production (medium)
+### 407: Filter media volume (medium)
 
-A filter has 360 ft squared of surface area and treats 1800 gpm. What is the filtration rate in gpm per ft squared?
+A filter is 22 ft by 22 ft with a media depth of 24 inches (24/12 ft). What is the media volume in cubic feet?
 
-- **A.** 2.5 gpm/ft2
-- **B.** 10.0 gpm/ft2
-- **C.** 5.0 gpm/ft2
-- **D.** 0.2 gpm/ft2
+- **A.** 96.8 ft3
+- **B.** 484.0 ft3
+- **C.** 968.0 ft3
+- **D.** 1,936.0 ft3
 
-**Answer: C. 5.0 gpm/ft2**
+**Answer: C. 968.0 ft3**
 
-Rate = flow divided by filter area. Substitute the stated values: 1800 ÷ 360 = 5.0 gpm/ft2. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Volume = length times width times depth in feet. Substitute the stated values: 22 × 22 × (24 ÷ 12) = 968.0 ft3. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 411: Filtration rates and production (medium)
+### 408: Daily filter production and backwash (medium)
 
-A filter is 28 ft by 26 ft and treats 2912 gpm. What is the filtration rate in gpm per ft squared?
+A filter runs at 2500 gpm for 36 hours between backwashes. Use 60 min per hour. How many gallons does it produce?
 
-- **A.** 4.0 gpm/ft2
-- **B.** 2.0 gpm/ft2
-- **C.** 0.2 gpm/ft2
-- **D.** 8.0 gpm/ft2
+- **A.** 5,400,000 gal
+- **B.** 9,000,000 gal
+- **C.** 150,000 gal
+- **D.** 2,700,000 gal
 
-**Answer: A. 4.0 gpm/ft2**
+**Answer: A. 5,400,000 gal**
 
-Rate = flow divided by filter area. Substitute the stated values: 2912 ÷ (28 × 26) = 4.0 gpm/ft2. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Gallons = flow in gpm times 60 times hours. Substitute the stated values: 2500 × 60 × 36 = 5,400,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 412: Filtration rates and production (medium)
+### 409: Daily filter production and backwash (medium)
 
-A filter 25 ft by 20 ft is backwashed at 7500 gpm. What is the backwash rate in gpm per ft squared?
+A filter produces 8.0 MG in a run and uses 0.3 MG for backwash. What is the net water produced in MG?
+
+- **A.** 3.85 MG
+- **B.** 7.70 MG
+- **C.** 1.30 MG
+- **D.** 8.30 MG
+
+**Answer: B. 7.70 MG**
+
+Net = production minus backwash water. Substitute the stated values: 8.0-0.3 = 7.70 MG. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 410: Daily filter production and backwash (medium)
+
+A filter is 20 ft by 20 ft and is backwashed at 6000 gpm. What is the backwash rate in gpm/ft²?
 
 - **A.** 30.0 gpm/ft2
 - **B.** 7.5 gpm/ft2
-- **C.** 1.5 gpm/ft2
-- **D.** 15.0 gpm/ft2
+- **C.** 15.0 gpm/ft2
+- **D.** 1.5 gpm/ft2
 
-**Answer: D. 15.0 gpm/ft2**
+**Answer: C. 15.0 gpm/ft2**
 
-Rate = backwash flow divided by filter area. Substitute the stated values: 7500 ÷ (25 × 20) = 15.0 gpm/ft2. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Backwash rate = flow divided by filter area. Substitute the stated values: 6000 ÷ (20 × 20) = 15.0 gpm/ft2. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 411: Filtration rates and production (medium)
+
+A filter has 360 ft squared of surface area and treats 1800 gpm. What is the filtration rate in gpm per ft squared?
+
+- **A.** 5.0 gpm/ft2
+- **B.** 10.0 gpm/ft2
+- **C.** 0.2 gpm/ft2
+- **D.** 2.5 gpm/ft2
+
+**Answer: A. 5.0 gpm/ft2**
+
+Rate = flow divided by filter area. Substitute the stated values: 1800 ÷ 360 = 5.0 gpm/ft2. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 412: Filtration rates and production (medium)
+
+A filter is 28 ft by 26 ft and treats 2912 gpm. What is the filtration rate in gpm per ft squared?
+
+- **A.** 8.0 gpm/ft2
+- **B.** 2.0 gpm/ft2
+- **C.** 0.2 gpm/ft2
+- **D.** 4.0 gpm/ft2
+
+**Answer: D. 4.0 gpm/ft2**
+
+Rate = flow divided by filter area. Substitute the stated values: 2912 ÷ (28 × 26) = 4.0 gpm/ft2. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 413: Filtration rates and production (medium)
 
@@ -5373,174 +5373,174 @@ A filter is backwashed at 7500 gpm for 12 minutes. How many gallons of backwash 
 
 Gallons = backwash flow times minutes. Substitute the stated values: 7500 × 12 = 90,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 414: Filtration rates and production (medium)
+### 414: Filtration (hard)
 
-A filter has 400 ft squared of surface area and treats 2000 gpm. What is the filtration rate in gpm per ft squared?
+A filter runs at 5.0 gpm per sq ft for 48 hours. What is the unit filter run volume?
 
-- **A.** 5.0 gpm/ft2
-- **B.** 2.5 gpm/ft2
-- **C.** 10.0 gpm/ft2
-- **D.** 0.2 gpm/ft2
+- **A.** 14,400 gal/sq ft
+- **B.** 7,200 gal/sq ft
+- **C.** 5,760 gal/sq ft
+- **D.** 240 gal/sq ft
 
-**Answer: A. 5.0 gpm/ft2**
+**Answer: A. 14,400 gal/sq ft**
 
-Rate = flow divided by filter area. Substitute the stated values: 2000 ÷ 400 = 5.0 gpm/ft2. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Unit run volume = rate × 60 × hours. Substitute the stated values: 5 × 60 × 48 = 14,400 gal/sq ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 415: Filtration rates and production (medium)
+### 415: Filtration (medium)
 
-A filter 24 ft by 20 ft is backwashed at 7200 gpm. What is the backwash rate in gpm per ft squared?
+A filter makes 6.2 MG in a run and uses 150,000 gal to wash. What percent of its production is used for backwash?
 
-- **A.** 1.5 gpm/ft2
-- **B.** 30.0 gpm/ft2
-- **C.** 15.0 gpm/ft2
-- **D.** 7.5 gpm/ft2
+- **A.** 0.2 percent
+- **B.** 41.3 percent
+- **C.** 2.4 percent
+- **D.** 24.2 percent
 
-**Answer: C. 15.0 gpm/ft2**
+**Answer: C. 2.4 percent**
 
-Rate = backwash flow divided by filter area. Substitute the stated values: 7200 ÷ (24 × 20) = 15.0 gpm/ft2. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Percent = wash volume ÷ run volume × 100. Substitute the stated values: 0.15 ÷ 6.2 × 100 = 2.4 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 416: Filtration rates and production (medium)
+### 416: Filtration (medium)
 
-A filter is backwashed at 7200 gpm for 10 minutes. How many gallons of backwash water are used?
+A filter bed is 30 inches deep at rest and 37.5 inches deep during backwash. What is the bed expansion?
 
-- **A.** 720 gal
-- **B.** 36,000 gal
-- **C.** 144,000 gal
-- **D.** 72,000 gal
+- **A.** 20 percent
+- **B.** 125 percent
+- **C.** 80 percent
+- **D.** 25 percent
 
-**Answer: D. 72,000 gal**
+**Answer: D. 25 percent**
 
-Gallons = backwash flow times minutes. Substitute the stated values: 7200 × 10 = 72,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Expansion = rise ÷ depth at rest × 100. Substitute the stated values: (37.5-30) ÷ 30 × 100 = 25 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 417: Filtration rates and production (hard)
+### 417: Filtration (hard)
 
-A filter produces a steady 3000 gpm through a 22-hour run. How many gallons does it produce in the run?
+The influent valve is closed and the water over a filter falls 14 inches in 4 minutes. Using 7.48 gal per cubic foot, what is the filtration rate?
 
-- **A.** 3,960,000 gal
-- **B.** 3,600,000 gal
-- **C.** 180,000 gal
-- **D.** 1,980,000 gal
+- **A.** 2.18 gpm/sq ft
+- **B.** 0.29 gpm/sq ft
+- **C.** 26.18 gpm/sq ft
+- **D.** 8.73 gpm/sq ft
 
-**Answer: A. 3,960,000 gal**
+**Answer: A. 2.18 gpm/sq ft**
 
-Gallons = flow times 60 times run hours. Substitute the stated values: 3000 × 60 × 22 = 3,960,000 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Rate = drop in ft × 7.48 ÷ minutes. Substitute the stated values: 14 ÷ 12 × 7.48 ÷ 4 = 2.18 gpm/sq ft. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 418: Filtration and loading rate (hard)
+### 418: Filtration (medium)
 
-A filter of 500 ft² treats 3.0 MGD. Use 1 MGD = 1,000,000 gal/day and 1,440 min per day. What is the filtration rate in gpm/ft²?
+Six filters share the flow at 3.0 gpm per sq ft each. One is taken off for washing, and plant flow stays the same. What is the rate on the others?
 
-- **A.** 8.3 gpm/ft2
-- **B.** 2.1 gpm/ft2
-- **C.** 4.2 gpm/ft2
-- **D.** 6.0 gpm/ft2
+- **A.** 4.0 gpm/sq ft
+- **B.** 2.5 gpm/sq ft
+- **C.** 3.6 gpm/sq ft
+- **D.** 4.5 gpm/sq ft
 
-**Answer: C. 4.2 gpm/ft2**
+**Answer: C. 3.6 gpm/sq ft**
 
-Rate = flow in gpm divided by area. Substitute the stated values: 3.0 × 1000000 ÷ 1440 ÷ 500 = 4.2 gpm/ft2. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+New rate = old rate × filters before ÷ filters after. Substitute the stated values: 3.0 × 6 ÷ 5 = 3.6 gpm/sq ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 419: Filtration and loading rate (medium)
+### 419: Filtration (hard)
 
-A filter has 600 ft² of surface area and treats 2400 gpm. What is the filtration rate in gpm/ft²?
+A single-media bed is 762 mm deep with an effective size of 0.60 mm. What is its depth-to-size ratio?
 
-- **A.** 0.3 gpm/ft2
-- **B.** 8.0 gpm/ft2
-- **C.** 2.0 gpm/ft2
-- **D.** 4.0 gpm/ft2
+- **A.** 457 to 1
+- **B.** 127 to 1
+- **C.** 500 to 1
+- **D.** 1,270 to 1
 
-**Answer: D. 4.0 gpm/ft2**
+**Answer: D. 1,270 to 1**
 
-Filtration rate = flow divided by filter area. Substitute the stated values: 2400 ÷ 600 = 4.0 gpm/ft2. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Ratio = bed depth ÷ effective size. Substitute the stated values: 762 ÷ 0.60 = 1,270 to 1. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 420: Filter backwash rate (medium)
+### 420: Filtration (medium)
 
-A filter is 22 ft by 22 ft and is backwashed at 9500 gpm. What is the backwash rate in gpm/ft²?
+A filter with 480 sq ft of area has lost 3 inches of anthracite. How many cubic feet of media must be added?
 
-- **A.** 9.8 gpm/ft2
-- **B.** 19.6 gpm/ft2
-- **C.** 2.0 gpm/ft2
-- **D.** 39.3 gpm/ft2
+- **A.** 144 cu ft
+- **B.** 120 cu ft
+- **C.** 1,440 cu ft
+- **D.** 160 cu ft
 
-**Answer: B. 19.6 gpm/ft2**
+**Answer: B. 120 cu ft**
 
-Backwash rate = backwash flow divided by filter area. Substitute the stated values: 9500 ÷ (22 × 22) = 19.6 gpm/ft2. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Volume = area × depth lost in feet. Substitute the stated values: 480 × 3 ÷ 12 = 120 cu ft. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 421: Filter backwash rate (medium)
-
-A backwash rate of 20 gpm/ft² is applied to a 400 ft² filter. What backwash flow in gpm is required?
-
-- **A.** 4,000.0 gpm
-- **B.** 20.0 gpm
-- **C.** 8,000.0 gpm
-- **D.** 800.0 gpm
-
-**Answer: C. 8,000.0 gpm**
-
-Backwash flow = rate times filter area. Substitute the stated values: 20 × 400 = 8,000.0 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 422: Filter backwash rate (medium)
-
-A filter is 20 ft by 20 ft and is backwashed at 8000 gpm. What is the backwash rate in gpm/ft²?
-
-- **A.** 20.0 gpm/ft2
-- **B.** 40.0 gpm/ft2
-- **C.** 10.0 gpm/ft2
-- **D.** 2.0 gpm/ft2
-
-**Answer: A. 20.0 gpm/ft2**
-
-Backwash rate = backwash flow divided by filter area. Substitute the stated values: 8000 ÷ (20 × 20) = 20.0 gpm/ft2. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 423: Dilutions and solution strength (medium)
-
-An EDTA titration uses 15.0 mL of titrant on a 50-mL sample where 1 mL equals 1 mg of hardness as CaCO3. What is the hardness?
-
-- **A.** 750 mg/L as CaCO3
-- **B.** 150 mg/L as CaCO3
-- **C.** 30 mg/L as CaCO3
-- **D.** 300 mg/L as CaCO3
-
-**Answer: D. 300 mg/L as CaCO3**
-
-Hardness = titrant mL times 1,000 divided by sample mL. Substitute the stated values: 15.0 × 1000 ÷ 50 = 300 mg/L as CaCO3. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 424: Dilutions and solution strength (medium)
+### 421: Dilutions and solution strength (medium)
 
 A sample is diluted one part to four parts water and the diluted reading is 2.0 mg/L. What is the original concentration?
 
 - **A.** 2.0 mg/L
-- **B.** 10.0 mg/L
-- **C.** 8.0 mg/L
+- **B.** 8.0 mg/L
+- **C.** 10.0 mg/L
 - **D.** 0.4 mg/L
 
-**Answer: B. 10.0 mg/L**
+**Answer: C. 10.0 mg/L**
 
 Original = reading times the total dilution factor of five. Substitute the stated values: 2.0 × 5 = 10.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 425: Dilutions and solution strength (medium)
+### 422: Dilutions and solution strength (medium)
 
 A 10-mL sample is brought to 100 mL total and the diluted reading is 0.3 mg/L. What is the original concentration?
 
 - **A.** 3.0 mg/L
-- **B.** 0.0 mg/L
+- **B.** 0.3 mg/L
 - **C.** 30.0 mg/L
-- **D.** 0.3 mg/L
+- **D.** 0.0 mg/L
 
 **Answer: A. 3.0 mg/L**
 
 Original = reading times the dilution factor of ten. Substitute the stated values: 0.3 × 10 = 3.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 426: Dilutions and solution strength (medium)
+### 423: Dilutions and solution strength (medium)
 
 A reagent is made by dissolving 5.0 g of chemical in 50 L of water. What is the concentration in mg/L?
 
-- **A.** 50 mg/L
-- **B.** 10 mg/L
-- **C.** 250 mg/L
+- **A.** 250 mg/L
+- **B.** 50 mg/L
+- **C.** 10 mg/L
 - **D.** 100 mg/L
 
 **Answer: D. 100 mg/L**
 
 Concentration = grams times 1,000 divided by liters. Substitute the stated values: 5 × 1000 ÷ 50 = 100 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 424: Dilutions and solution strength (medium)
+
+An EDTA titration uses 15.0 mL of titrant on a 50-mL sample where 1 mL equals 1 mg of hardness as CaCO3. What is the hardness?
+
+- **A.** 150 mg/L as CaCO3
+- **B.** 300 mg/L as CaCO3
+- **C.** 750 mg/L as CaCO3
+- **D.** 30 mg/L as CaCO3
+
+**Answer: B. 300 mg/L as CaCO3**
+
+Hardness = titrant mL times 1,000 divided by sample mL. Substitute the stated values: 15.0 × 1000 ÷ 50 = 300 mg/L as CaCO3. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 425: Conductance, counts and recovery (medium)
+
+A matrix spike of 100 units is added and the lab measures 92 units. What is the percent recovery?
+
+- **A.** 92 percent
+- **B.** 108 percent
+- **C.** 184 percent
+- **D.** 8 percent
+
+**Answer: A. 92 percent**
+
+Recovery = measured divided by added, times 100. Substitute the stated values: 92 ÷ 100 × 100 = 92 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 426: Conductance, counts and recovery (medium)
+
+A membrane filter plate grown from 50 mL shows 45 colonies. What is the count per 100 mL?
+
+- **A.** 180 per 100 mL
+- **B.** 23 per 100 mL
+- **C.** 45 per 100 mL
+- **D.** 90 per 100 mL
+
+**Answer: D. 90 per 100 mL**
+
+Count = colonies divided by mL filtered, times 100. Substitute the stated values: 45 ÷ 50 × 100 = 90 per 100 mL. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 427: Laboratory Sampling, Analysis and Interpretation (medium)
 
@@ -5594,343 +5594,343 @@ A dry filter weighs 1.3050 g before and 1.3146 g after filtering and drying a 25
 
 Convert the mass gain to milligrams, subtract the blank, and divide by sample volume in liters. Substitute the stated values: ((1.3146-1.3050) × 1000-0.5) ÷ (250 ÷ 1000) = 36.4 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 431: Conductance, counts and recovery (medium)
+### 431: Storage volume and detention time (medium)
 
-A matrix spike of 100 units is added and the lab measures 92 units. What is the percent recovery?
+A cylindrical tank is 80 ft in diameter and holds water 24 ft deep. Use volume = 0.785 × D² × depth × 7.48 gal/ft³. How many gallons does it hold?
 
-- **A.** 92 percent
-- **B.** 184 percent
-- **C.** 8 percent
-- **D.** 108 percent
+- **A.** 901,908 gal
+- **B.** 450,954 gal
+- **C.** 1,803,817 gal
+- **D.** 120,576 gal
 
-**Answer: A. 92 percent**
+**Answer: A. 901,908 gal**
 
-Recovery = measured divided by added, times 100. Substitute the stated values: 92 ÷ 100 × 100 = 92 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Volume = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × 80 × 80 × 24 × 7.48 = 901,908 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 432: Conductance, counts and recovery (medium)
+### 432: Storage volume and detention time (hard)
 
-A membrane filter plate grown from 50 mL shows 45 colonies. What is the count per 100 mL?
+A 1.5 MG basin runs full with steady inflow and outflow of 2500 gpm. Use 1 MG = 1,000,000 gal. What is the theoretical detention time in hours?
 
-- **A.** 23 per 100 mL
-- **B.** 45 per 100 mL
-- **C.** 90 per 100 mL
-- **D.** 180 per 100 mL
+- **A.** 1.0 hr
+- **B.** 20.0 hr
+- **C.** 10.0 hr
+- **D.** 6.0 hr
 
-**Answer: C. 90 per 100 mL**
+**Answer: C. 10.0 hr**
 
-Count = colonies divided by mL filtered, times 100. Substitute the stated values: 45 ÷ 50 × 100 = 90 per 100 mL. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Hours = volume in gallons divided by flow in gpm divided by 60. Substitute the stated values: 1.5 × 1000000 ÷ 2500 ÷ 60 = 10.0 hr. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 433: Flow rate and velocity (medium)
-
-A 24-inch pipe (2.0 ft diameter) carries water at 3.5 ft/s. Use area = 0.785 x D squared and 1 cfs = 448.8 gpm. What is the flow in gpm?
-
-- **A.** 9,864.6 gpm
-- **B.** 1,233.1 gpm
-- **C.** 4,932.3 gpm
-- **D.** 2,466.2 gpm
-
-**Answer: C. 4,932.3 gpm**
-
-Flow in gpm = area times velocity times 448.8. Substitute the stated values: 0.785 × 2 × 2 × 3.5 × 448.8 = 4,932.3 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 434: Flow rate and velocity (medium)
-
-A rectangular channel is 6 ft wide with water 2.5 ft deep moving at 2.0 ft/s. Use 1 cfs = 448.8 gpm. What is the flow in gpm?
-
-- **A.** 13,464 gpm
-- **B.** 26,928 gpm
-- **C.** 6,732 gpm
-- **D.** 30 gpm
-
-**Answer: A. 13,464 gpm**
-
-Flow in gpm = width times depth times velocity times 448.8. Substitute the stated values: 6 × 2.5 × 2 × 448.8 = 13,464 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 435: Storage volume and detention time (medium)
+### 433: Storage volume and detention time (medium)
 
 A standpipe is 20 ft in diameter and holds water 60 ft deep. Use volume = 0.785 x D squared x depth x 7.48 gal per cubic foot. How many gallons does it hold?
 
-- **A.** 18,840 gal
-- **B.** 281,846 gal
-- **C.** 70,462 gal
-- **D.** 140,923 gal
+- **A.** 281,846 gal
+- **B.** 70,462 gal
+- **C.** 140,923 gal
+- **D.** 18,840 gal
 
-**Answer: D. 140,923 gal**
+**Answer: C. 140,923 gal**
 
 Volume = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × 20 × 20 × 60 × 7.48 = 140,923 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 436: Storage volume and detention time (medium)
+### 434: Storage volume and detention time (medium)
 
 A rectangular basin is 100 ft by 40 ft and holds water 15 ft deep. Use 7.48 gal per cubic foot. How many gallons does it hold?
 
-- **A.** 60,000 gal
-- **B.** 448,800 gal
+- **A.** 448,800 gal
+- **B.** 224,400 gal
 - **C.** 4,488,000 gal
-- **D.** 224,400 gal
+- **D.** 60,000 gal
 
-**Answer: B. 448,800 gal**
+**Answer: A. 448,800 gal**
 
 Volume = length times width times depth times 7.48. Substitute the stated values: 100 × 40 × 15 × 7.48 = 448,800 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 437: Storage volume and detention time (medium)
+### 435: Storage volume and detention time (medium)
 
 A clearwell holds 0.75 MG with steady inflow and outflow of 1800 gpm. What is the theoretical detention time in hours?
 
 - **A.** 3.5 hr
 - **B.** 13.9 hr
-- **C.** 6.9 hr
-- **D.** 0.1 hr
+- **C.** 0.1 hr
+- **D.** 6.9 hr
 
-**Answer: C. 6.9 hr**
+**Answer: D. 6.9 hr**
 
 Hours = gallons divided by flow in gpm divided by 60. Substitute the stated values: 0.75 × 1000000 ÷ 1800 ÷ 60 = 6.9 hr. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 438: Storage volume and detention time (medium)
+### 436: Blending (hard)
 
-A 50,000-gallon basin runs full at a steady 500 gpm. What is the theoretical detention time in minutes?
+Blending 3.0 MGD at 50 mg/L with 2.0 MGD at 10 mg/L gives what blended concentration?
 
-- **A.** 50 min
-- **B.** 1,000 min
-- **C.** 10 min
-- **D.** 100 min
+- **A.** 30.0 mg/L
+- **B.** 34.0 mg/L
+- **C.** 60.0 mg/L
+- **D.** 17.0 mg/L
 
-**Answer: D. 100 min**
+**Answer: B. 34.0 mg/L**
 
-Minutes = gallons divided by flow in gpm. Substitute the stated values: 50000 ÷ 500 = 100 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Blended = sum of flow times concentration divided by total flow. Substitute the stated values: (3.0 × 50+2.0 × 10) ÷ (3.0+2.0) = 34.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 439: Storage volume and detention time (medium)
+### 437: Meter readings and flow (medium)
 
-A cylindrical tank is 30 ft in diameter and holds water 24 ft deep. Use 0.785 x D squared x depth x 7.48 gal per cubic foot. How many gallons does it hold?
+A meter reads 3,000,000 gal, then 3,045,000 gal 5 hours later. Use 60 min per hour. What is the average flow in gpm?
 
-- **A.** 126,831 gal
-- **B.** 16,956 gal
-- **C.** 161,568 gal
-- **D.** 4,228 gal
+- **A.** 15.0 gpm
+- **B.** 300.0 gpm
+- **C.** 150.0 gpm
+- **D.** 9,000.0 gpm
 
-**Answer: A. 126,831 gal**
+**Answer: C. 150.0 gpm**
 
-Volume = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × 30 × 30 × 24 × 7.48 = 126,831 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+gpm = volume change divided by hours divided by 60. Substitute the stated values: (3045000-3000000) ÷ 5 ÷ 60 = 150.0 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 440: Storage volume and detention time (medium)
+### 438: Meter readings and flow (medium)
 
-A rectangular reservoir is 120 ft long and 60 ft wide, with water 10 ft deep. Use 1 cubic foot = 7.48 gal. How many gallons does it hold?
+A meter registers 6.0 MG in one day. Use 1 MG = 1,000,000 gal and 1,440 min per day. What is the average flow in gpm?
 
-- **A.** 9,626 gal
-- **B.** 538,560 gal
-- **C.** 1,077,120 gal
-- **D.** 72,000 gal
+- **A.** 250,000.0 gpm
+- **B.** 8,333.3 gpm
+- **C.** 416.7 gpm
+- **D.** 4,166.7 gpm
 
-**Answer: B. 538,560 gal**
+**Answer: D. 4,166.7 gpm**
 
-Volume = length times width times depth times 7.48. Substitute the stated values: 120 × 60 × 10 × 7.48 = 538,560 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+gpm = MG times 1,000,000 divided by 1,440. Substitute the stated values: 6.0 × 1000000 ÷ 1440 = 4,166.7 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 441: Storage volume and detention time (medium)
+### 439: Pressure and head of water (medium)
 
-A cylindrical tank is 80 ft in diameter and holds water 24 ft deep. Use volume = 0.785 × D² × depth × 7.48 gal/ft³. How many gallons does it hold?
+A gauge reads 90 psi. Use 1 psi = 2.31 ft. What head of water in feet does this represent?
 
-- **A.** 1,803,817 gal
-- **B.** 901,908 gal
-- **C.** 450,954 gal
-- **D.** 120,576 gal
+- **A.** 207.9 ft
+- **B.** 104.0 ft
+- **C.** 39.0 ft
+- **D.** 415.8 ft
 
-**Answer: B. 901,908 gal**
+**Answer: A. 207.9 ft**
 
-Volume = 0.785 times diameter squared times depth times 7.48. Substitute the stated values: 0.785 × 80 × 80 × 24 × 7.48 = 901,908 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Head = pressure times 2.31. Substitute the stated values: 90 × 2.31 = 207.9 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 442: Storage volume and detention time (hard)
+### 440: Solution concentration (hard)
 
-A 1.5 MG basin runs full with steady inflow and outflow of 2500 gpm. Use 1 MG = 1,000,000 gal. What is the theoretical detention time in hours?
+A chemical is dissolved at 12 lb in 200 gallons of solution. Use mg/L = lb ÷ (MG × 8.34) with 200 gal = 0.0002 MG. What is the concentration in mg/L?
 
-- **A.** 10.0 hr
-- **B.** 20.0 hr
-- **C.** 1.0 hr
-- **D.** 6.0 hr
+- **A.** 3,597.1 mg/L
+- **B.** 7,194.2 mg/L
+- **C.** 14,388.5 mg/L
+- **D.** 719.4 mg/L
 
-**Answer: A. 10.0 hr**
+**Answer: B. 7,194.2 mg/L**
 
-Hours = volume in gallons divided by flow in gpm divided by 60. Substitute the stated values: 1.5 × 1000000 ÷ 2500 ÷ 60 = 10.0 hr. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+mg/L = pounds divided by (million gallons times 8.34). Substitute the stated values: 12 ÷ (0.0002 × 8.34) = 7,194.2 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 443: Well performance (medium)
+### 441: Solution concentration (medium)
+
+A 5 percent solution weighs 8.6 lb/gal. How many lb of chemical are in 60 gallons of the solution?
+
+- **A.** 51.6 lb
+- **B.** 25.8 lb
+- **C.** 12.9 lb
+- **D.** 2.6 lb
+
+**Answer: B. 25.8 lb**
+
+Pounds = decimal strength times gallons times lb/gal. Substitute the stated values: 0.05 × 60 × 8.6 = 25.8 lb. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 442: Dilution factor and dilutions (medium)
+
+To make 600 mL of a 1-in-20 dilution, how many mL of concentrate are needed?
+
+- **A.** 30.0 mL
+- **B.** 12,000.0 mL
+- **C.** 3.0 mL
+- **D.** 60.0 mL
+
+**Answer: A. 30.0 mL**
+
+Concentrate = final volume divided by the dilution factor. Substitute the stated values: 600 ÷ 20 = 30.0 mL. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 443: Log removal as percent reduction (medium)
+
+A 2-log removal corresponds to what percent reduction? Use percent = (1 − 1/100) × 100.
+
+- **A.** 49.5 %
+- **B.** 90.0 %
+- **C.** 98.0 %
+- **D.** 99.0 %
+
+**Answer: D. 99.0 %**
+
+Percent = one minus one over one hundred, times 100. Substitute the stated values: (1-1 ÷ 100) × 100 = 99.0 %. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 444: Container volume (medium)
+
+A cylindrical chemical tank is 10 ft in diameter and 12 ft tall. Use 0.785 × D² × height × 7.48 gal/ft³. How many gallons does it hold when full?
+
+- **A.** 704.6 gal
+- **B.** 3,523.1 gal
+- **C.** 7,046.2 gal
+- **D.** 14,092.3 gal
+
+**Answer: C. 7,046.2 gal**
+
+Volume = 0.785 times diameter squared times height times 7.48. Substitute the stated values: 0.785 × 10 × 10 × 12 × 7.48 = 7,046.2 gal. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 445: Flow rate and velocity (medium)
+
+A 24-inch pipe (2.0 ft diameter) carries water at 3.5 ft/s. Use area = 0.785 x D squared and 1 cfs = 448.8 gpm. What is the flow in gpm?
+
+- **A.** 4,932.3 gpm
+- **B.** 1,233.1 gpm
+- **C.** 2,466.2 gpm
+- **D.** 9,864.6 gpm
+
+**Answer: A. 4,932.3 gpm**
+
+Flow in gpm = area times velocity times 448.8. Substitute the stated values: 0.785 × 2 × 2 × 3.5 × 448.8 = 4,932.3 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+
+### 446: Flow rate and velocity (medium)
+
+A rectangular channel is 6 ft wide with water 2.5 ft deep moving at 2.0 ft/s. Use 1 cfs = 448.8 gpm. What is the flow in gpm?
+
+- **A.** 6,732 gpm
+- **B.** 26,928 gpm
+- **C.** 13,464 gpm
+- **D.** 30 gpm
+
+**Answer: C. 13,464 gpm**
+
+Flow in gpm = width times depth times velocity times 448.8. Substitute the stated values: 6 × 2.5 × 2 × 448.8 = 13,464 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 447: Well performance (medium)
 
 A well has a static water level of 62 ft and a pumping water level of 148 ft. What is the drawdown?
 
 - **A.** 210.0 ft
-- **B.** 43.0 ft
+- **B.** 86.0 ft
 - **C.** 110.0 ft
-- **D.** 86.0 ft
+- **D.** 43.0 ft
 
-**Answer: D. 86.0 ft**
+**Answer: B. 86.0 ft**
 
 Drawdown = pumping level minus static level. Substitute the stated values: 148-62 = 86.0 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 444: Well performance (medium)
+### 448: Well performance (medium)
 
 A well yields 900 gpm with a drawdown of 75 ft. What is the specific capacity?
 
 - **A.** 0.1 gpm/ft
-- **B.** 825.0 gpm/ft
-- **C.** 12.0 gpm/ft
-- **D.** 67,500.0 gpm/ft
+- **B.** 67,500.0 gpm/ft
+- **C.** 825.0 gpm/ft
+- **D.** 12.0 gpm/ft
 
-**Answer: C. 12.0 gpm/ft**
+**Answer: D. 12.0 gpm/ft**
 
 Specific capacity = yield divided by drawdown. Substitute the stated values: 900 ÷ 75 = 12.0 gpm/ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 445: Well performance (hard)
+### 449: Well performance (hard)
 
-A well's specific capacity has fallen from 20 gpm/ft to 14 gpm/ft. What is the percent decline?
+A well's specific capacity has fallen from 25 gpm/ft to 16 gpm/ft. What is the percent decline?
 
-- **A.** 30 percent
-- **B.** 43 percent
-- **C.** 6 percent
-- **D.** 70 percent
+- **A.** 64 percent
+- **B.** 36 percent
+- **C.** 9 percent
+- **D.** 44 percent
 
-**Answer: A. 30 percent**
+**Answer: B. 36 percent**
 
-Percent decline = original minus current, divided by original, times 100. Substitute the stated values: (20-14) ÷ 20 × 100 = 30 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+Percent decline = original minus current, divided by original, times 100. Substitute the stated values: (25-16) ÷ 25 × 100 = 36 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 446: Unit and pressure conversions (medium)
+### 450: Unit and pressure conversions (medium)
 
 Convert 3.6 MGD to gpm. Use 1,000,000 gal per MG and 1,440 min per day.
 
-- **A.** 5,000.0 gpm
-- **B.** 25,000.0 gpm
-- **C.** 2,500.0 gpm
-- **D.** 250.0 gpm
+- **A.** 25,000.0 gpm
+- **B.** 250.0 gpm
+- **C.** 5,000.0 gpm
+- **D.** 2,500.0 gpm
 
-**Answer: C. 2,500.0 gpm**
+**Answer: D. 2,500.0 gpm**
 
 gpm = MGD times 1,000,000 divided by 1,440. Substitute the stated values: 3.6 × 1000000 ÷ 1440 = 2,500.0 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 447: Unit and pressure conversions (medium)
+### 451: Unit and pressure conversions (medium)
 
 Convert 3500 gpm to MGD. Use 1,440 min per day and 1,000,000 gal per MG.
 
 - **A.** 2.52 MGD
-- **B.** 5.04 MGD
-- **C.** 0.50 MGD
-- **D.** 50.40 MGD
+- **B.** 50.40 MGD
+- **C.** 5.04 MGD
+- **D.** 0.50 MGD
 
-**Answer: B. 5.04 MGD**
+**Answer: C. 5.04 MGD**
 
 MGD = gpm times 1,440 divided by 1,000,000. Substitute the stated values: 3500 × 1440 ÷ 1000000 = 5.04 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 448: Unit and pressure conversions (medium)
+### 452: Unit and pressure conversions (medium)
 
 A tank holds a water column 110 ft high. Use 0.433 psi per foot of water. What is the pressure at the base?
 
-- **A.** 254.0 psi
+- **A.** 47.6 psi
 - **B.** 110.0 psi
 - **C.** 95.3 psi
-- **D.** 47.6 psi
+- **D.** 254.0 psi
 
-**Answer: D. 47.6 psi**
+**Answer: A. 47.6 psi**
 
 Pressure = height of water times 0.433. Substitute the stated values: 110 × 0.433 = 47.6 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 449: Chemical dose (hard)
-
-A product supplies 65 percent available chlorine. The plant needs 40 lb/day of available chlorine. How many lb/day of product are required?
-
-- **A.** 615.4 lb/day
-- **B.** 61.5 lb/day
-- **C.** 26.0 lb/day
-- **D.** 40.0 lb/day
-
-**Answer: B. 61.5 lb/day**
-
-Pounds of product = pounds needed divided by the decimal purity. Substitute the stated values: 40 ÷ 0.65 = 61.5 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 450: Chemical dose (medium)
-
-A plant treats 4.0 MGD with a polymer filter aid at 0.3 mg/L. Use lb/day = flow x dose x 8.34. How many lb/day are fed?
-
-- **A.** 5.0 lb/day
-- **B.** 1.0 lb/day
-- **C.** 100.1 lb/day
-- **D.** 10.0 lb/day
-
-**Answer: D. 10.0 lb/day**
-
-Pounds per day = flow times dose times 8.34. Substitute the stated values: 4.0 × 0.3 × 8.34 = 10.0 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 451: Chemical dose (medium)
+### 453: Chemical dose (medium)
 
 A fluoride feed treats 2.5 MGD to add 0.7 mg/L fluoride ion. Use lb/day = flow x dose x 8.34. How many lb/day are fed?
 
-- **A.** 1.5 lb/day
-- **B.** 146.0 lb/day
+- **A.** 7.3 lb/day
+- **B.** 1.5 lb/day
 - **C.** 14.6 lb/day
-- **D.** 7.3 lb/day
+- **D.** 146.0 lb/day
 
 **Answer: C. 14.6 lb/day**
 
 Pounds per day = flow times dose times 8.34. Substitute the stated values: 2.5 × 0.7 × 8.34 = 14.6 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 452: Hypochlorite and solution strength (hard)
+### 454: Hypochlorite and solution strength (hard)
 
 A plant needs 25 lb/day of available chlorine from a 12.5 percent hypochlorite weighing 8.34 lb/gal. How many gal/day of solution are needed?
 
 - **A.** 24.0 gal/day
-- **B.** 240.4 gal/day
-- **C.** 208.5 gal/day
+- **B.** 208.5 gal/day
+- **C.** 240.4 gal/day
 - **D.** 2.4 gal/day
 
 **Answer: A. 24.0 gal/day**
 
 Gallons per day = pounds needed divided by (lb per gal times decimal strength). Substitute the stated values: 25 ÷ (8.34 × 0.125) = 24.0 gal/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 453: Hypochlorite and solution strength (hard)
+### 455: Hypochlorite and solution strength (hard)
 
 A solution carries 8 lb of available chlorine in 50 gal weighing 8.34 lb/gal. What is the percent strength?
 
-- **A.** 3.84 percent
-- **B.** 0.19 percent
-- **C.** 1.92 percent
-- **D.** 19.18 percent
+- **A.** 0.19 percent
+- **B.** 3.84 percent
+- **C.** 19.18 percent
+- **D.** 1.92 percent
 
-**Answer: C. 1.92 percent**
+**Answer: D. 1.92 percent**
 
 Percent = pounds divided by (gallons times 8.34), times 100. Substitute the stated values: 8 ÷ (50 × 8.34) × 100 = 1.92 percent. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 454: Hypochlorite and solution strength (hard)
+### 456: Hypochlorite and solution strength (hard)
 
 A polymer feed delivers 30 gal/day of a 0.5 percent solution weighing 8.34 lb/gal. How many lb/day of polymer are fed?
 
-- **A.** 1.25 lb/day
-- **B.** 2.50 lb/day
-- **C.** 12.51 lb/day
-- **D.** 0.13 lb/day
+- **A.** 0.13 lb/day
+- **B.** 1.25 lb/day
+- **C.** 2.50 lb/day
+- **D.** 12.51 lb/day
 
-**Answer: A. 1.25 lb/day**
+**Answer: B. 1.25 lb/day**
 
 Pounds per day = gal/day times 8.34 times decimal strength. Substitute the stated values: 30 × 8.34 × 0.005 = 1.25 lb/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
-
-### 455: Feeders and metering (medium)
-
-A pump fills a 50,000-gallon tank in 40 minutes. What is the pumping rate in gpm?
-
-- **A.** 2,000,000 gpm
-- **B.** 625 gpm
-- **C.** 31 gpm
-- **D.** 1,250 gpm
-
-**Answer: D. 1,250 gpm**
-
-Rate = gallons divided by minutes. Substitute the stated values: 50000 ÷ 40 = 1,250 gpm. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 456: Feeders and metering (medium)
-
-A specific capacity after rehabilitation is 850 gpm at 68 ft of drawdown. What is the specific capacity?
-
-- **A.** 0.1 gpm/ft
-- **B.** 12.5 gpm/ft
-- **C.** 6.3 gpm/ft
-- **D.** 57,800.0 gpm/ft
-
-**Answer: B. 12.5 gpm/ft**
-
-Specific capacity = yield divided by drawdown. Substitute the stated values: 850 ÷ 68 = 12.5 gpm/ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 457: Pumps, power and cost (hard)
 
@@ -6010,447 +6010,447 @@ A pump rated 1500 gpm must deliver 180,000 gal. How many minutes must it run?
 
 Minutes = gallons needed divided by rate. Substitute the stated values: 180000 ÷ 1500 = 120 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 463: Pumps, power and cost (medium)
-
-A pump rated 1800 gpm must deliver 216,000 gal. How many minutes must it run?
-
-- **A.** 120 min
-- **B.** 12 min
-- **C.** 388,800,000 min
-- **D.** 60 min
-
-**Answer: A. 120 min**
-
-Minutes = gallons needed divided by rate. Substitute the stated values: 216000 ÷ 1800 = 120 min. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
-
-### 464: Conductance, counts and recovery (medium)
+### 463: Conductance, counts and recovery (medium)
 
 A finished water reads 800 microsiemens per cm. Use a TDS factor of 0.64. What is the estimated TDS?
 
-- **A.** 128 mg/L
-- **B.** 512 mg/L
-- **C.** 256 mg/L
-- **D.** 1,250 mg/L
+- **A.** 512 mg/L
+- **B.** 128 mg/L
+- **C.** 1,250 mg/L
+- **D.** 256 mg/L
 
-**Answer: B. 512 mg/L**
+**Answer: A. 512 mg/L**
 
 TDS = specific conductance times the factor. Substitute the stated values: 800 × 0.64 = 512 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 465: Conductance, counts and recovery (hard)
+### 464: Conductance, counts and recovery (hard)
 
 A water has a measured TDS of 448 mg/L and a specific conductance of 700 microsiemens per cm. What is the EC-to-TDS ratio?
 
-- **A.** 1.56 ratio
-- **B.** 0.32 ratio
-- **C.** 0.64 ratio
-- **D.** 1.28 ratio
+- **A.** 0.32 ratio
+- **B.** 0.64 ratio
+- **C.** 1.28 ratio
+- **D.** 1.56 ratio
 
-**Answer: C. 0.64 ratio**
+**Answer: B. 0.64 ratio**
 
 Ratio = TDS divided by specific conductance. Substitute the stated values: 448 ÷ 700 = 0.64 ratio. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 466: Conductance, counts and recovery (hard)
+### 465: Conductance, counts and recovery (hard)
 
 Raw water carries 4.0 mg/L TOC and the finished water carries 2.6 mg/L. What is the percent TOC removal?
 
-- **A.** 70 percent
-- **B.** 35 percent
-- **C.** 14 percent
-- **D.** 65 percent
+- **A.** 65 percent
+- **B.** 14 percent
+- **C.** 35 percent
+- **D.** 70 percent
 
-**Answer: B. 35 percent**
+**Answer: C. 35 percent**
 
 Percent removal = raw minus finished, divided by raw, times 100. Substitute the stated values: (4.0-2.6) ÷ 4.0 × 100 = 35 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 467: Removal and compliance math (medium)
+### 466: Removal and compliance math (medium)
 
 Influent turbidity is 12 NTU and filtered turbidity is 0.3 NTU. What is the percent removal of turbidity?
 
 - **A.** 195.0 percent
-- **B.** 2.5 percent
+- **B.** 97.5 percent
 - **C.** 40.0 percent
-- **D.** 97.5 percent
+- **D.** 2.5 percent
 
-**Answer: D. 97.5 percent**
+**Answer: B. 97.5 percent**
 
 Percent removal = influent minus effluent, divided by influent, times 100. Substitute the stated values: (12-0.3) ÷ 12 × 100 = 97.5 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 468: Removal and compliance math (medium)
+### 467: Removal and compliance math (medium)
 
 An influent carries 5000 organisms and the effluent carries 5. What is the percent removal?
 
-- **A.** 99.9 percent
-- **B.** 1,000.0 percent
-- **C.** 50.0 percent
-- **D.** 0.1 percent
+- **A.** 50.0 percent
+- **B.** 0.1 percent
+- **C.** 1,000.0 percent
+- **D.** 99.9 percent
 
-**Answer: A. 99.9 percent**
+**Answer: D. 99.9 percent**
 
 Percent removal = influent minus effluent, divided by influent, times 100. Substitute the stated values: (5000-5) ÷ 5000 × 100 = 99.9 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 469: Removal and compliance math (hard)
+### 468: Removal and compliance math (hard)
 
 A source carries 8000 oocysts per liter and 2-log removal is required. What effluent target in oocysts per liter does 2-log removal give?
 
-- **A.** 800 oocysts per L
-- **B.** 80 oocysts per L
+- **A.** 80 oocysts per L
+- **B.** 800 oocysts per L
 - **C.** 8 oocysts per L
 - **D.** 4,000 oocysts per L
 
-**Answer: B. 80 oocysts per L**
+**Answer: A. 80 oocysts per L**
 
 Target = influent divided by 100 for 2-log removal. Substitute the stated values: 8000 ÷ 100 = 80 oocysts per L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 470: Removal and compliance math (hard)
+### 469: Removal and compliance math (hard)
 
 Raw arsenic is 25 micrograms per liter and the limit is 10 micrograms per liter. What percent removal is needed to meet the limit?
 
-- **A.** 120 percent
-- **B.** 40 percent
-- **C.** 15 percent
-- **D.** 60 percent
+- **A.** 15 percent
+- **B.** 60 percent
+- **C.** 120 percent
+- **D.** 40 percent
 
-**Answer: D. 60 percent**
+**Answer: B. 60 percent**
 
 Percent removal = raw minus limit, divided by raw, times 100. Substitute the stated values: (25-10) ÷ 25 × 100 = 60 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 471: Removal and compliance math (hard)
-
-A flow of 5 MGD at 16 mg/L nitrate is blended with 3 MGD of nitrate-free water to meet the limit. What is the resulting nitrate value?
-
-- **A.** 10.0 mg/L
-- **B.** 80.0 mg/L
-- **C.** 16.0 mg/L
-- **D.** 6.7 mg/L
-
-**Answer: A. 10.0 mg/L**
-
-Blended value = total nitrate pounds divided by total flow. Substitute the stated values: (5 × 16+3 × 0) ÷ 8 = 10.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 472: Removal and compliance math (hard)
-
-An influent carries 8000 organisms and the effluent carries 8. What is the percent removal?
-
-- **A.** 50.0 percent
-- **B.** 1,000.0 percent
-- **C.** 99.9 percent
-- **D.** 0.1 percent
-
-**Answer: C. 99.9 percent**
-
-Percent removal = influent minus effluent, divided by influent, times 100. Substitute the stated values: (8000-8) ÷ 8000 × 100 = 99.9 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
-
-### 473: Averages, demand and capacity (hard)
+### 470: Averages, demand and capacity (hard)
 
 Quarterly trihalomethane results are 55, 62, 70, and 65 micrograms per liter. What is the running annual average?
 
-- **A.** 252.0 ug/L
-- **B.** 63.0 ug/L
-- **C.** 70.0 ug/L
-- **D.** 65.0 ug/L
+- **A.** 70.0 ug/L
+- **B.** 252.0 ug/L
+- **C.** 65.0 ug/L
+- **D.** 63.0 ug/L
 
-**Answer: B. 63.0 ug/L**
+**Answer: D. 63.0 ug/L**
 
 Average = the sum of the four quarters divided by four. Substitute the stated values: (55+62+70+65) ÷ 4 = 63.0 ug/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 474: Averages, demand and capacity (hard)
+### 471: Averages, demand and capacity (hard)
 
 A monitoring site reports quarters of 78, 85, 90, and 88 micrograms per liter. What is the locational running annual average?
 
 - **A.** 85.25 ug/L
-- **B.** 341.00 ug/L
-- **C.** 80.00 ug/L
+- **B.** 80.00 ug/L
+- **C.** 341.00 ug/L
 - **D.** 90.00 ug/L
 
 **Answer: A. 85.25 ug/L**
 
 Average = the sum of the four quarters divided by four. Substitute the stated values: (78+85+90+88) ÷ 4 = 85.25 ug/L. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 475: Averages, demand and capacity (medium)
+### 472: Averages, demand and capacity (medium)
 
 A system delivers 2.4 MGD to 16,000 people. What is the per-capita demand in gallons per person per day?
 
-- **A.** 15 gpcd
-- **B.** 75 gpcd
-- **C.** 1,500 gpcd
-- **D.** 150 gpcd
+- **A.** 75 gpcd
+- **B.** 1,500 gpcd
+- **C.** 150 gpcd
+- **D.** 15 gpcd
 
-**Answer: D. 150 gpcd**
+**Answer: C. 150 gpcd**
 
 Demand = gallons per day divided by population. Substitute the stated values: 2400000 ÷ 16000 = 150 gpcd. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 476: Averages, demand and capacity (medium)
+### 473: Averages, demand and capacity (medium)
 
 Average-day demand is 3.2 MGD and plant capacity is 5.0 MGD. What percent of capacity is the average-day demand?
 
-- **A.** 32 percent
-- **B.** 156 percent
-- **C.** 64 percent
-- **D.** 128 percent
+- **A.** 156 percent
+- **B.** 64 percent
+- **C.** 128 percent
+- **D.** 32 percent
 
-**Answer: C. 64 percent**
+**Answer: B. 64 percent**
 
 Percent = average demand divided by capacity, times 100. Substitute the stated values: 3.2 ÷ 5.0 × 100 = 64 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 477: Averages, demand and capacity (medium)
+### 474: Averages, demand and capacity (medium)
 
 Maximum-day demand is 6.0 MGD and average-day demand is 3.0 MGD. What is the peaking factor?
 
-- **A.** 0.5 ratio
-- **B.** 1.0 ratio
+- **A.** 2.0 ratio
+- **B.** 0.5 ratio
 - **C.** 18.0 ratio
-- **D.** 2.0 ratio
+- **D.** 1.0 ratio
 
-**Answer: D. 2.0 ratio**
+**Answer: A. 2.0 ratio**
 
 Peaking factor = maximum-day demand divided by average-day demand. Substitute the stated values: 6.0 ÷ 3.0 = 2.0 ratio. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 478: Averages, demand and capacity (medium)
+### 475: Averages, demand and capacity (medium)
 
 A plant uses 1,250 lb of coagulant to treat 10 million gallons. What is the use rate in pounds per million gallons?
 
-- **A.** 12,500.0 lb per MG
-- **B.** 125.0 lb per MG
-- **C.** 62.5 lb per MG
-- **D.** 12.5 lb per MG
+- **A.** 12.5 lb per MG
+- **B.** 62.5 lb per MG
+- **C.** 12,500.0 lb per MG
+- **D.** 125.0 lb per MG
 
-**Answer: B. 125.0 lb per MG**
+**Answer: D. 125.0 lb per MG**
 
 Rate = pounds used divided by million gallons treated. Substitute the stated values: 1250 ÷ 10 = 125.0 lb per MG. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 479: Averages, demand and capacity (medium)
+### 476: Averages, demand and capacity (medium)
 
 A plant has 4,000 lb of chlorine on hand and uses 160 lb/day. How many days of supply are on hand?
 
-- **A.** 25 days
-- **B.** 13 days
-- **C.** 640,000 days
-- **D.** 6 days
+- **A.** 6 days
+- **B.** 640,000 days
+- **C.** 25 days
+- **D.** 13 days
 
-**Answer: A. 25 days**
+**Answer: C. 25 days**
 
 Days = pounds on hand divided by pounds used per day. Substitute the stated values: 4000 ÷ 160 = 25 days. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 480: Averages, demand and capacity (medium)
+### 477: Averages, demand and capacity (medium)
 
 A staff of 3 operators each works 2,080 hours per year. What is the total annual staff-hours?
 
-- **A.** 693 hours
+- **A.** 2,080 hours
 - **B.** 12,480 hours
-- **C.** 6,240 hours
-- **D.** 2,080 hours
+- **C.** 693 hours
+- **D.** 6,240 hours
 
-**Answer: C. 6,240 hours**
+**Answer: D. 6,240 hours**
 
 Total = operators times annual hours each. Substitute the stated values: 3 × 2080 = 6,240 hours. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 481: Flow, velocity and conversions (medium)
+### 478: Math (hard)
 
-Convert 2800 gpm to MGD. Use 1,440 min per day and 1,000,000 gal per MG.
+A finished water pump delivers 2,100 gpm against 165 ft of total head. The pump is 82 percent efficient and the motor is 93 percent efficient. What motor input horsepower is needed?
 
-- **A.** 4.03 MGD
-- **B.** 40.32 MGD
-- **C.** 0.40 MGD
-- **D.** 1.94 MGD
+- **A.** 106.7 hp
+- **B.** 114.7 hp
+- **C.** 66.7 hp
+- **D.** 87.5 hp
 
-**Answer: A. 4.03 MGD**
+**Answer: B. 114.7 hp**
 
-MGD = gpm times 1,440 divided by 1,000,000. Substitute the stated values: 2800 × 1440 ÷ 1000000 = 4.03 MGD. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Input hp = gpm × head ÷ (3,960 × pump efficiency × motor efficiency). Substitute the stated values: 2100 × 165 ÷ (3960 × 0.82 × 0.93) = 114.7 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 482: Flow, velocity and conversions (medium)
+### 479: Math (medium)
 
-A water column stands 95 ft high. Use 0.433 psi per foot of water. What is the pressure at the base?
+A pump motor draws 85 kW and runs 18 hours a day. Power costs $0.11 per kWh. What does it cost to run the pump each day?
 
-- **A.** 219.4 psi
-- **B.** 82.3 psi
-- **C.** 95.0 psi
-- **D.** 41.1 psi
+- **A.** 168.30 dollars/day
+- **B.** 9.35 dollars/day
+- **C.** 224.40 dollars/day
+- **D.** 125.55 dollars/day
 
-**Answer: D. 41.1 psi**
+**Answer: A. 168.30 dollars/day**
 
-Pressure = height of water times 0.433. Substitute the stated values: 95 × 0.433 = 41.1 psi. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Cost = kW × hours × dollars per kWh. Substitute the stated values: 85 × 18 × 0.11 = 168.30 dollars/day. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 483: Chemical dose in pounds per day (medium)
+### 480: Math (hard)
 
-A polymer filter aid is fed at 0.4 mg/L into a 6.0 MGD plant. Use lb/day = flow x dose x 8.34. How many lb/day are fed?
+A high service pump uses 60 hp at full speed. A drive slows it to 80 percent speed. If power follows the cube of speed, what horsepower does it use?
 
-- **A.** 2.4 lb/day
-- **B.** 200.2 lb/day
-- **C.** 20.0 lb/day
-- **D.** 2.0 lb/day
+- **A.** 38.4 hp
+- **B.** 12.0 hp
+- **C.** 30.7 hp
+- **D.** 48.0 hp
 
-**Answer: C. 20.0 lb/day**
+**Answer: C. 30.7 hp**
 
-Pounds per day = flow times dose times 8.34. Substitute the stated values: 6.0 × 0.4 × 8.34 = 20.0 lb/day. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+New hp = old hp × (speed ratio)³. Substitute the stated values: 60 × 0.8 × 0.8 × 0.8 = 30.7 hp. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 484: Filtration rates and production (medium)
+### 481: Math (hard)
 
-A filter is 32 ft by 24 ft and treats 3072 gpm. What is the loading rate in gpm per ft squared?
+A pump makes 120 ft of head at 1,750 rpm. Head follows the square of speed. What head does the same impeller make at 1,400 rpm?
 
-- **A.** 2.0 gpm/ft2
-- **B.** 4.0 gpm/ft2
-- **C.** 0.2 gpm/ft2
-- **D.** 8.0 gpm/ft2
+- **A.** 76.8 ft
+- **B.** 61.4 ft
+- **C.** 96.0 ft
+- **D.** 150.0 ft
 
-**Answer: B. 4.0 gpm/ft2**
+**Answer: A. 76.8 ft**
 
-Rate = flow divided by filter area. Substitute the stated values: 3072 ÷ (32 × 24) = 4.0 gpm/ft2. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+New head = old head × (new speed ÷ old speed)². Substitute the stated values: 120 × (1400 ÷ 1750) × (1400 ÷ 1750) = 76.8 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 485: Unit conversions (medium)
+### 482: Math (hard)
 
-Convert 2000 gpm to MGD. Use 1,440 min per day and 1 MG = 1,000,000 gal.
+The CT table calls for 120 mg-min/L for 3-log Giardia inactivation. The plant achieves 90 mg-min/L. If credit is in proportion to CT, what log inactivation is achieved?
 
-- **A.** 0.200 MGD
-- **B.** 2.880 MGD
-- **C.** 5.760 MGD
-- **D.** 1.440 MGD
+- **A.** 4.00 log
+- **B.** 1.80 log
+- **C.** 0.75 log
+- **D.** 2.25 log
 
-**Answer: B. 2.880 MGD**
+**Answer: D. 2.25 log**
 
-MGD = gpm times 1,440 divided by 1,000,000. Substitute the stated values: 2000 × 1440 ÷ 1000000 = 2.880 MGD. Round only the final result to 3 decimal place(s). The result uses the assumptions stated in the question.
+Log achieved = 3 × CT achieved ÷ CT for 3-log. Substitute the stated values: 3 × 90 ÷ 120 = 2.25 log. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 486: Filtration and loading rate (medium)
+### 483: Math (hard)
 
-A filter is 28 ft by 24 ft and treats 4032 gpm. What is the loading rate in gpm/ft²?
+Filtration earns 2.5 log of the 3 log Giardia removal required. The table value for 3-log inactivation is 150 mg-min/L. What CT must disinfection provide for the rest?
 
-- **A.** 12.0 gpm/ft2
-- **B.** 0.3 gpm/ft2
-- **C.** 3.0 gpm/ft2
-- **D.** 6.0 gpm/ft2
+- **A.** 75 mg-min/L
+- **B.** 50 mg-min/L
+- **C.** 25 mg-min/L
+- **D.** 125 mg-min/L
 
-**Answer: D. 6.0 gpm/ft2**
+**Answer: C. 25 mg-min/L**
 
-Loading rate = flow divided by filter area. Substitute the stated values: 4032 ÷ (28 × 24) = 6.0 gpm/ft2. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+CT needed = table CT ÷ 3 × log still needed. Substitute the stated values: 150 ÷ 3 × (3-2.5) = 25 mg-min/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 487: Blending (hard)
+### 484: Math (medium)
 
-Blending 3.0 MGD at 50 mg/L with 2.0 MGD at 10 mg/L gives what blended concentration?
+Water has a UV254 of 0.12 per cm and dissolved organic carbon of 4.0 mg/L. Using SUVA = UV254 × 100 ÷ DOC, what is the SUVA?
 
-- **A.** 34.0 mg/L
-- **B.** 17.0 mg/L
-- **C.** 30.0 mg/L
-- **D.** 60.0 mg/L
+- **A.** 0.3 L/mg-m
+- **B.** 3.0 L/mg-m
+- **C.** 48.0 L/mg-m
+- **D.** 33.3 L/mg-m
 
-**Answer: A. 34.0 mg/L**
+**Answer: B. 3.0 L/mg-m**
 
-Blended = sum of flow times concentration divided by total flow. Substitute the stated values: (3.0 × 50+2.0 × 10) ÷ (3.0+2.0) = 34.0 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+SUVA = UV254 per cm × 100 ÷ DOC in mg/L. Substitute the stated values: 0.12 × 100 ÷ 4 = 3.0 L/mg-m. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 488: Feeder calibration and feed rate (medium)
+### 485: Math (medium)
 
-A metering pump delivers 125 mL per minute. Use 3,785 mL per gal and 60 min per hour. What is the feed rate in gal/hr?
+A plant must remove 35 percent of its source TOC and it removed 30 percent this month. What is the removal ratio?
 
-- **A.** 0.20 gal/hr
-- **B.** 3.96 gal/hr
-- **C.** 1.98 gal/hr
-- **D.** 0.99 gal/hr
+- **A.** 0.65 ratio
+- **B.** 0.86 ratio
+- **C.** 0.05 ratio
+- **D.** 1.17 ratio
 
-**Answer: C. 1.98 gal/hr**
+**Answer: B. 0.86 ratio**
 
-gal/hr = mL/min times 60 divided by 3,785. Substitute the stated values: 125 × 60 ÷ 3785 = 1.98 gal/hr. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+Removal ratio = percent achieved ÷ percent required. Substitute the stated values: 30 ÷ 35 = 0.86 ratio. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
 
-### 489: Meter readings and flow (medium)
+### 486: Math (hard)
 
-A meter reads 3,000,000 gal, then 3,045,000 gal 5 hours later. Use 60 min per hour. What is the average flow in gpm?
+A site has quarterly TTHM results of 72, 84 and 91 µg/L. What is the highest fourth result that keeps the running annual average at 80 µg/L?
 
-- **A.** 150.0 gpm
-- **B.** 300.0 gpm
-- **C.** 15.0 gpm
-- **D.** 9,000.0 gpm
+- **A.** 82 µg/L
+- **B.** 80 µg/L
+- **C.** 66 µg/L
+- **D.** 73 µg/L
 
-**Answer: A. 150.0 gpm**
+**Answer: D. 73 µg/L**
 
-gpm = volume change divided by hours divided by 60. Substitute the stated values: (3045000-3000000) ÷ 5 ÷ 60 = 150.0 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Fourth result = 4 × limit − sum of the first three. Substitute the stated values: 4 × 80-(72+84+91) = 73 µg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 490: Meter readings and flow (medium)
+### 487: Math (hard)
 
-A meter registers 96,000 gal over 8 hours. Use 60 min per hour. What is the average flow in gpm?
+The operational evaluation level is the sum of the two previous quarters plus twice the current quarter, divided by 4. TTHM results were 60, 74 and now 88 µg/L. What is the level?
 
-- **A.** 100.0 gpm
-- **B.** 20.0 gpm
-- **C.** 200.0 gpm
-- **D.** 12,000.0 gpm
+- **A.** 77.5 µg/L
+- **B.** 103.3 µg/L
+- **C.** 74.0 µg/L
+- **D.** 81.0 µg/L
 
-**Answer: C. 200.0 gpm**
+**Answer: A. 77.5 µg/L**
 
-gpm = volume divided by hours divided by 60. Substitute the stated values: 96000 ÷ 8 ÷ 60 = 200.0 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Level = (Q1 + Q2 + 2 × Q3) ÷ 4. Substitute the stated values: (60+74+2 × 88) ÷ 4 = 77.5 µg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 491: Meter readings and flow (medium)
+### 488: Math (medium)
 
-A meter registers 6.0 MG in one day. Use 1 MG = 1,000,000 gal and 1,440 min per day. What is the average flow in gpm?
+A reverse osmosis unit receives 2.5 MGD and makes 2.0 MGD of permeate. What is the percent recovery?
 
-- **A.** 416.7 gpm
-- **B.** 4,166.7 gpm
-- **C.** 250,000.0 gpm
-- **D.** 8,333.3 gpm
+- **A.** 20 percent
+- **B.** 125 percent
+- **C.** 80 percent
+- **D.** 25 percent
 
-**Answer: B. 4,166.7 gpm**
+**Answer: C. 80 percent**
 
-gpm = MG times 1,000,000 divided by 1,440. Substitute the stated values: 6.0 × 1000000 ÷ 1440 = 4,166.7 gpm. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Recovery = permeate flow ÷ feed flow × 100. Substitute the stated values: 2.0 ÷ 2.5 × 100 = 80 percent. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 492: Pressure and head of water (medium)
+### 489: Math (hard)
 
-A gauge reads 90 psi. Use 1 psi = 2.31 ft. What head of water in feet does this represent?
+Permeate at 60 mg/L TDS is blended with bypassed feed water at 900 mg/L TDS. What percent of the blend should be bypass water to reach 300 mg/L?
 
-- **A.** 104.0 ft
-- **B.** 39.0 ft
-- **C.** 415.8 ft
-- **D.** 207.9 ft
+- **A.** 28.6 percent
+- **B.** 33.3 percent
+- **C.** 71.4 percent
+- **D.** 26.7 percent
 
-**Answer: D. 207.9 ft**
+**Answer: A. 28.6 percent**
 
-Head = pressure times 2.31. Substitute the stated values: 90 × 2.31 = 207.9 ft. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Bypass fraction = (target − permeate) ÷ (feed − permeate) × 100. Substitute the stated values: (300-60) ÷ (900-60) × 100 = 28.6 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 493: Solution concentration (hard)
+### 490: Math (medium)
 
-A chemical is dissolved at 12 lb in 200 gallons of solution. Use mg/L = lb ÷ (MG × 8.34) with 200 gal = 0.0002 MG. What is the concentration in mg/L?
+Feed water to a membrane has 2,400 mg/L TDS, and the permeate has 72 mg/L. What is the salt rejection?
 
-- **A.** 7,194.2 mg/L
-- **B.** 3,597.1 mg/L
-- **C.** 14,388.5 mg/L
-- **D.** 719.4 mg/L
+- **A.** 94.0 percent
+- **B.** 3.0 percent
+- **C.** 97.0 percent
+- **D.** 33.3 percent
 
-**Answer: A. 7,194.2 mg/L**
+**Answer: C. 97.0 percent**
 
-mg/L = pounds divided by (million gallons times 8.34). Substitute the stated values: 12 ÷ (0.0002 × 8.34) = 7,194.2 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Rejection = (feed − permeate) ÷ feed × 100. Substitute the stated values: (2400-72) ÷ 2400 × 100 = 97.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 494: Solution concentration (medium)
+### 491: Math (hard)
 
-A 5 percent solution weighs 8.6 lb/gal. How many lb of chemical are in 60 gallons of the solution?
+A membrane plant recovers 75 percent of a feed that has 1,200 mg/L TDS. If the permeate carries almost no salt, what is the TDS of the concentrate?
 
-- **A.** 12.9 lb
-- **B.** 25.8 lb
-- **C.** 51.6 lb
-- **D.** 2.6 lb
+- **A.** 1,600 mg/L
+- **B.** 4,800 mg/L
+- **C.** 300 mg/L
+- **D.** 900 mg/L
 
-**Answer: B. 25.8 lb**
+**Answer: B. 4,800 mg/L**
 
-Pounds = decimal strength times gallons times lb/gal. Substitute the stated values: 0.05 × 60 × 8.6 = 25.8 lb. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Concentrate TDS = feed TDS ÷ (1 − recovery). Substitute the stated values: 1200 ÷ (1-0.75) = 4,800 mg/L. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
 
-### 495: Filtration rates and production (medium)
+### 492: Math (hard)
 
-A filter is 28 ft by 25 ft and treats 2100 gpm. What is the filtration rate in gpm per ft squared?
+Softening must remove 150 mg/L of calcium hardness as CaCO3. Each 1 mg/L needs 0.56 mg/L of pure quicklime. The quicklime is 88 percent pure. What dose is needed?
 
-- **A.** 0.3 gpm/ft2
-- **B.** 6.0 gpm/ft2
-- **C.** 12.0 gpm/ft2
-- **D.** 3.0 gpm/ft2
+- **A.** 73.9 mg/L
+- **B.** 84.0 mg/L
+- **C.** 235.7 mg/L
+- **D.** 95.5 mg/L
 
-**Answer: D. 3.0 gpm/ft2**
+**Answer: D. 95.5 mg/L**
 
-Rate = flow divided by filter area. Substitute the stated values: 2100 ÷ (28 × 25) = 3.0 gpm/ft2. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Dose = hardness × 0.56 ÷ purity. Substitute the stated values: 150 × 0.56 ÷ 0.88 = 95.5 mg/L. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
-### 496: Filtration rates and production (medium)
+### 493: Math (medium)
 
-A filter is 30 ft by 20 ft and treats 3600 gpm. What is the loading rate in gpm per ft squared?
+A 3.0-MG tank is 30 ft deep when full. Each day its level moves between 24 ft and 18 ft. How much water is exchanged in one cycle?
 
-- **A.** 0.2 gpm/ft2
-- **B.** 12.0 gpm/ft2
-- **C.** 6.0 gpm/ft2
-- **D.** 3.0 gpm/ft2
+- **A.** 0.60 MG
+- **B.** 0.90 MG
+- **C.** 2.40 MG
+- **D.** 1.80 MG
 
-**Answer: C. 6.0 gpm/ft2**
+**Answer: A. 0.60 MG**
 
-Rate = flow divided by filter area. Substitute the stated values: 3600 ÷ (30 × 20) = 6.0 gpm/ft2. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
+Volume = full volume × change in level ÷ full depth. Substitute the stated values: 3.0 × (24-18) ÷ 30 = 0.60 MG. Round only the final result to 2 decimal place(s). The result uses the assumptions stated in the question.
+
+### 494: Math (easy)
+
+A plant uses 4,800 kWh to treat 3.2 MG in a day. What is its energy use per million gallons?
+
+- **A.** 625 kWh/MG
+- **B.** 1,500 kWh/MG
+- **C.** 200 kWh/MG
+- **D.** 15,360 kWh/MG
+
+**Answer: B. 1,500 kWh/MG**
+
+Energy use = kWh ÷ MG. Substitute the stated values: 4800 ÷ 3.2 = 1,500 kWh/MG. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 495: Surface water treatment calculations (medium)
+
+A 22 ft by 28 ft filter is backwashed at 15 gpm per square foot for 11 minutes. How much water is used?
+
+- **A.** 10,164 gal
+- **B.** 50,820 gal
+- **C.** 203,280 gal
+- **D.** 101,640 gal
+
+**Answer: D. 101,640 gal**
+
+Multiply filter area by the backwash rate per square foot and the duration. Substitute the stated values: 22 × 28 × 15 × 11 = 101,640 gal. Round only the final result to 0 decimal place(s). The result uses the assumptions stated in the question.
+
+### 496: Process Control (medium)
+
+A plant took 180 combined filter effluent readings in a month, and 171 were at or below 0.3 NTU. What percent met that value?
+
+- **A.** 5.0 percent
+- **B.** 85.5 percent
+- **C.** 95.0 percent
+- **D.** 90.5 percent
+
+**Answer: C. 95.0 percent**
+
+Percent = readings that met ÷ total readings × 100. Substitute the stated values: 171 ÷ 180 × 100 = 95.0 percent. Round only the final result to 1 decimal place(s). The result uses the assumptions stated in the question.
 
 ### 497: Residuals Disposal (medium)
 
