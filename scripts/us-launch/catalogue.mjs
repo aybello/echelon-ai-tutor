@@ -31,6 +31,11 @@ export function sourceCatalogue() {
   const { counts, asOf } = JSON.parse(
     readFileSync("shared/operatorQuestionCounts.json", "utf8")
   );
+  // Banks added after the dated live snapshot use the count their import pins.
+  for (const { key, count } of JSON.parse(
+    readFileSync("content/california-grades-20261224.json", "utf8")
+  ).banks)
+    counts[key] ??= count;
   const reviews = JSON.parse(
     readFileSync("docs/us-launch/us-format-review-2026-12.json", "utf8")
   );
@@ -116,9 +121,9 @@ export function sourceCatalogue() {
     }
   }
   assert.equal(moGrades, Date.now() >= transition ? 11 : 0);
-  assert.equal(links, 292 + moGrades);
-  assert.equal(products.size, 133);
-  assert.deepEqual(currencies, { usd: 133, cad: 0 });
+  assert.equal(links, 306 + moGrades);
+  assert.equal(products.size, 147);
+  assert.deepEqual(currencies, { usd: 147, cad: 0 });
   assert.equal(
     selectCommercialAvailability(
       [...products.values()],
