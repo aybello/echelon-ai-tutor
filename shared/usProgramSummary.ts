@@ -38,6 +38,8 @@ export function usProgramSummary(state: Pick<USStateConfig, "code" | "name">, ev
       return `${state.name} uses standardized WPI exams for this stream. Ask the authority which WPI class matches your grade before you choose a course.`;
     case "wpi-unspecified":
       return "WPI provides testing services here. Confirm your exam version and class with the program before selecting practice.";
+    case "no-separate-state-class":
+      return `The ${state.name} certification program lists no separate class for this work. Check local requirements with your utility.`;
     case "association-specific":
       return "Check the association’s exam requirements and confirm which credential your employer accepts.";
     case "wpi-customized":

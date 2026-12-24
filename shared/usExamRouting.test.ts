@@ -310,3 +310,24 @@ describe("Tennessee wastewater treatment evidence", () => {
     expect(usCatalogueCourses(tn, stream)).toEqual([]);
   });
 });
+
+describe("State licensing scope and exam providers", () => {
+  it.each(["delaware", "hawaii", "montana"])("separates state treatment licensing from collection duties in %s", slug => {
+    const state = getStateBySlug(slug)!;
+    const collection = state.programs.find(p => p.stream === "wastewater-collection")!;
+    const treatment = state.programs.find(p => p.stream === "wastewater-treatment")!;
+    expect(getUSProgramCoverage(collection)).toMatchObject({ kind: "no-separate-state-class", hasSharedCourse: false });
+    expect(getUSProgramCoverage(treatment).kind).not.toBe("no-separate-state-class");
+    expect(matchedUSCourses(state, collection.stream)).toEqual([]);
+  });
+
+  it.each(["wastewater-treatment", "wastewater-collection"] as const)("keeps Idaho's dated ABC form separate from a standardized course match for %s", stream => {
+    const idaho = getStateBySlug("idaho")!;
+    const evidence = idaho.programs.find(p => p.stream === stream)!;
+    expect(evidence.examSystem).toBe("wpi-unspecified");
+    expect(evidence.note).toContain("2023");
+    expect(evidence.note).toContain("ABC Testing");
+    expect(getUSProgramCoverage(evidence).hasSharedCourse).toBe(false);
+    expect(matchedUSCourses(idaho, stream)).toEqual([]);
+  });
+});
