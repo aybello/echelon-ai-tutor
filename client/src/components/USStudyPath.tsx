@@ -93,13 +93,17 @@ function Lesson({ bank, path, index }: { bank: Bank; path: StudyPath; index: num
             <p>{step.solution}</p>
           </details>
         </div>
+        {!next && mock && !metadata.dbUnavailable && <div className="us-plan-exam">
+          <strong>{mock.written ? "Written practice" : "Timed practice"}</strong>
+          <p>{mock.detail}</p>
+        </div>}
         <div className="us-plan-actions">
           {focus ? <Link className="us-plan-primary" href={focus}>Practice this chapter <ArrowRight size={16}/></Link>
             : metadata.isLoading || access.isFetching ? <span role="status">Checking practice access…</span>
             : !available ? <span>Chapter practice is currently unavailable.</span>
             : <Link className="us-plan-primary" href={base}>Open practice quiz <ArrowRight size={16}/></Link>}
           {next && <Link href={pathHref(key,path.id,index+2)!}>Next lesson <ArrowRight size={16}/></Link>}
-          {!next && mock && !metadata.dbUnavailable && <Link href={mock.href}>Mock options · {mock.count} questions <ArrowRight size={16}/></Link>}
+          {!next && mock && !metadata.dbUnavailable && <Link href={mock.href}>{mock.written ? "Written mock · 2 timed parts" : "Mock options · " + mock.count + " questions"} <ArrowRight size={16}/></Link>}
           {!next && !mock && <Link href={pathHref(key)!}>All plans <ArrowRight size={16}/></Link>}
         </div>
         {!focus && !access.isFetching && available &&

@@ -118,6 +118,7 @@ export function unpackTransfer(
     duration: (manifest.deadline - manifest.startedAt) / 1000,
     municipalGrade: manifest.municipalGrade,
     delawareThreshold: manifest.delawareThreshold,
+    wisconsinThreshold: manifest.wisconsinThreshold,
     progress: saved,
     uses2025Blueprint: manifest.uses2025Blueprint,
     generalPractice: manifest.generalPractice,

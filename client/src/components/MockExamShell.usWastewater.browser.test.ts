@@ -225,11 +225,13 @@ it.each([
     await start(page, format(50, hours));
     await page.getByRole("button", { name: /Alpha/ }).click();
     await page.clock.setFixedTime(new Date(now + 60_000));
-    await page.getByRole("link", { name: /Switch to Classes/ }).click();
+    if (state === "IN") await page.getByLabel("Switch practice exam").selectOption("");
+    else await page.getByRole("link", { name: /Switch to Classes/ }).click();
     await start(page, format(100));
     await page.getByRole("button", { name: /Bravo/ }).click();
     await page.clock.setFixedTime(new Date(now + 120_000));
-    await page.getByRole("link", { name: "Switch to Class " + grade, exact: true }).click();
+    if (state === "IN") await page.getByLabel("Switch practice exam").selectOption(grade);
+    else await page.getByRole("link", { name: "Switch to Class " + grade, exact: true }).click();
     for (const [path, answer, time] of [
       [url(key, state) + "&grade=" + grade, /Alpha/, (hours - 1) + ":58:00"],
       [url(key, state), /Bravo/, "2:59:00"],
@@ -321,8 +323,8 @@ const formats: [state: string | undefined, key: string, count: number, forwarded
   ["SC", "wpi-class4-wastewater", 110, "SC", 4],
   ["WI", "wi-water-treatment", 80, undefined, 3, 75],
   ["WI", "wi-water-distribution", 40, undefined, 3, 75],
-  ["WI", "wi-wastewater-general", 50],
-  ["WI", "wi-wastewater-ss-basic", 50],
+  ["WI", "wi-wastewater-general", 50, undefined, 3, 75],
+  ["WI", "wi-wastewater-ss-basic", 50, undefined, 3, 75],
   ["FL", "fl-water-distribution-l3", 50, undefined, 2],
   ["TX", "tx-water-a", 100, undefined, 6],
   ["TX", "tx-wastewater-a", 100, undefined, 6],
@@ -496,6 +498,8 @@ it.each([
   ["HI", "us-class1-water", 69, "NOT YET", format(110)],
   ["WI", "wi-water-distribution", 29, "NOT YET", format(40, 3, 75)],
   ["WI", "wi-water-distribution", 30, "PASSED", format(40, 3, 75)],
+  ["WI", "wi-wastewater-general", 37, "NOT YET", format(50, 3, 75)],
+  ["WI", "wi-wastewater-ss-basic", 38, "PASSED", format(50, 3, 75)],
 ] as const)("reviews %s / %s with %i correct at the local pass threshold", async (state, key, score, verdict, spec) => {
   await reviewThreshold(state, key, score, verdict, spec);
 }, 25000);
@@ -670,6 +674,37 @@ it.each([
     expect(await page.evaluate(k => JSON.parse(sessionStorage.getItem(k)!).sessionToken, regionalKey)).toBe("ticket-1");
   });
 }, 20000);
+
+it.each([
+  ["wi-wastewater-general", 70],
+  ["wi-wastewater-ss-basic", 75],
+] as const)("restores the issued %s target of %i%% on a 35/50 attempt", async (key, issuedPercent) => {
+  await fixture(() => format(50, 3, issuedPercent), async (page, starts, submits) => {
+    await page.goto(url(key, "WI"));
+    await start(page, format(50, 3, 75));
+    const marker = await page.evaluate(({ key, issuedPercent }) => {
+      const storageKey = "echelon.mock.v1:" + key + ":learner@example.test";
+      const saved = JSON.parse(sessionStorage.getItem(storageKey)!);
+      const current = saved.wisconsinThreshold;
+      // Earlier attempts have the same count and clock but no signed target.
+      if (issuedPercent === 70) delete saved.wisconsinThreshold;
+      saved.answers.forEach((answer: { selected: number }, i: number) => { answer.selected = i < 35 ? 0 : 1; });
+      saved.currentIdx = 49;
+      sessionStorage.setItem(storageKey, JSON.stringify(saved));
+      return current;
+    }, { key, issuedPercent });
+    expect(marker).toBe(0.75);
+    await page.reload();
+    await page.getByText("Practice item 50", { exact: true }).waitFor();
+    await page.locator(".mes-question-card").getByRole("button", { name: "Submit Exam ✓", exact: true }).click();
+    const hero = page.locator(".mes-results-hero");
+    await hero.waitFor();
+    expect(await hero.innerText()).toContain(issuedPercent === 70
+      ? "You met the 70% pass threshold" : "75% required to pass");
+    expect(starts).toHaveLength(1);
+    expect(submits).toHaveLength(1);
+  });
+}, 15000);
 
 it.each([
   ["de-wastewater-treatment", 70],
@@ -1009,3 +1044,25 @@ it("keeps unsupported Ohio grades out of both the shared and local exams", async
     expect(starts).toHaveLength(0);
   });
 }, 15000);
+
+it("separates Indiana municipal classes even when all four have the same timer and length", async () => {
+  const key = "in-wastewater-treatment";
+  const grades = ["IN-I", "IN-II", "IN-III", "IN-IV"];
+  await fixture(() => format(100), async (page, starts) => {
+    await page.goto(url(key, "IN"));
+    const picker = page.getByLabel("Indiana practice exam");
+    await picker.waitFor();
+    expect(await picker.locator("option").evaluateAll(nodes => nodes.map(n => (n as HTMLOptionElement).value)))
+      .toEqual(["", "I-SP", ...grades]);
+    for (const [i, grade] of grades.entries()) {
+      await (i === 0 ? picker : page.getByLabel("Switch practice exam")).selectOption(grade);
+      await start(page, format(100));
+      await page.getByRole("button", { name: i === 2 ? /Alpha/ : /Bravo/ }).click();
+    }
+    await page.getByLabel("Switch practice exam").selectOption("IN-III");
+    const answer = page.getByRole("button", { name: /Alpha/ });
+    await answer.waitFor();
+    expect(await answer.getAttribute("aria-pressed")).toBe("true");
+    expect(starts).toEqual(grades.map(municipalGrade => ({ courseKey:key, municipalGrade })));
+  });
+}, 30000);

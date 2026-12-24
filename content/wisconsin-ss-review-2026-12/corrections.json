@@ -1,0 +1,68 @@
+[
+  {
+    "bankKey": "wi-wastewater-ss-basic",
+    "questionNum": 23,
+    "expected": {
+      "question": "Why are sewer operators exposed to bloodborne pathogens?",
+      "options": [
+        "Pathogens are produced in air inside storm drains",
+        "Sewer gas is used as a disinfectant during cleaning",
+        "Sewage turns metal pipes into a radiation source",
+        "Sewage can carry microorganisms that cause disease"
+      ],
+      "correctIndex": 3,
+      "explanation": "Blood and other body fluids can carry bloodborne pathogens, and sewage can carry pathogenic bacteria, viruses, and parasites. Operators therefore need protective equipment.",
+      "steps": null
+    },
+    "set": {
+      "question": "Why can a splash of untreated sewage present an infection risk for a sewer operator?",
+      "explanation": "Sewage can carry disease-causing bacteria, viruses and parasites. Use splash protection suited to the task and wash after contact. A puncture from a blood-contaminated sharp presents a separate bloodborne exposure risk. Follow the exposure plan and seek immediate medical evaluation after such an injury."
+    },
+    "keyChanged": false,
+    "reason": "Distinguish infectious material in sewage from occupational exposure to blood or other potentially infectious materials. https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1030"
+  },
+  {
+    "bankKey": "wi-wastewater-ss-basic",
+    "questionNum": 45,
+    "expected": {
+      "question": "What is an excavation protective system designed to do?",
+      "options": [
+        "Carry wastewater around a work area during construction",
+        "Hold the pipe in line during a cleaning pass",
+        "Support trench faces or protect workers from a cave-in",
+        "Measure the depth of the groundwater table below the street"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sloping, benching, and shoring support trench faces to prevent soil movement and collapse. Shielding instead protects workers inside the trench if a wall fails.",
+      "steps": null
+    },
+    "set": {
+      "question": "What is the main purpose of a protective system in a trench?",
+      "explanation": "Sloping cuts the sides back at an angle. Benching cuts them into steps. Shoring supports the sides. A shield protects workers inside it if soil collapses. A competent person must evaluate site conditions before work begins."
+    },
+    "keyChanged": false,
+    "reason": "Distinguish reshaping the excavation from supporting its sides or shielding workers. https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.650"
+  },
+  {
+    "bankKey": "wi-wastewater-ss-basic",
+    "questionNum": 52,
+    "expected": {
+      "question": "Which device measures the air in a confined space and warns of gas hazards?",
+      "options": [
+        "Flow meter",
+        "Pressure gauge",
+        "Staff gauge",
+        "Four-gas meter"
+      ],
+      "correctIndex": 3,
+      "explanation": "The four-gas meter is the atmospheric monitor the guide requires for confined space entry. It alarms when gas readings exceed preset limits.",
+      "steps": null
+    },
+    "set": {
+      "question": "Which instrument can warn a sewer crew of low oxygen as well as hazardous gas readings?",
+      "explanation": "A four-gas meter can alarm when oxygen drops below its low limit or rises above its high limit. Other sensors warn of the gases they are designed to detect. An alarm calls for immediate evacuation under the entry procedure. Silence alone cannot establish safe entry."
+    },
+    "keyChanged": false,
+    "reason": "Cover low and high oxygen hazards and the limits of atmospheric monitors. https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.146"
+  }
+]

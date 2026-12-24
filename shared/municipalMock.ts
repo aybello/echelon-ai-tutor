@@ -2,7 +2,8 @@
 // use their own signed, self-assessed sessions and cannot enter the MCQ engine.
 export const ncGrades = ["A-Surface", "B-Surface", "C-Surface", "A-Well", "B-Well", "C-Well", "D-Well"] as const;
 export const ohioGrades = ["OH-A", "OH-I", "OH-II", "OH-III"] as const;
-export const municipalGrades = ["D", "I-SP", "C", "II", "III", "WS3", ...ncGrades, ...ohioGrades] as const;
+export const indianaGrades = ["IN-I", "IN-II", "IN-III", "IN-IV"] as const;
+export const municipalGrades = ["D", "I-SP", "C", "II", "III", "WS3", ...ncGrades, ...ohioGrades, ...indianaGrades] as const;
 export type MunicipalGrade = typeof municipalGrades[number];
 export type GradeChoice = MunicipalGrade | "A" | "B";
 type Choice = { grade: GradeChoice; label: string; description: string } & (
@@ -69,9 +70,17 @@ const profiles = new Map<string, MunicipalProfile>([
       description: "Practise disinfection, equipment operation, safety and Florida rules for domestic wastewater treatment." }],
   }],
   ["in-wastewater-treatment", {
-    code: "IN", state: "Indiana", standard: "Classes I–IV",
+    code: "IN", state: "Indiana", standard: general,
     choices: [{ grade: "I-SP", label: "Class I-SP", count: 50, hours: 3,
-      description: "Practise stabilization pond operations, sampling, maintenance, safety and calculations for the municipal I-SP exam." }],
+      description: "Practise stabilization pond operations, sampling, maintenance, safety and calculations for the municipal I-SP exam." },
+      ...indianaGrades.map(grade => ({
+        grade, label: "Class " + grade.slice(3), count: 100, hours: 3,
+        description: "100 questions including 10 calculations. Aim for 70 correct in three hours. " +
+          (grade === "IN-I" ? "Review reporting, activated sludge and other municipal operations."
+            : grade === "IN-II" ? "Includes industrial pretreatment and advanced treatment."
+              : "Classes III and IV follow the same IDEM topic outline and have separate practice attempts."),
+      })),
+    ],
   }],
   ["mi-wastewater-treatment", {
     code: "MI", state: "Michigan", standard: general,

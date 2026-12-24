@@ -10,8 +10,8 @@ These settings follow the course even when opened without a state query. Texas C
 
 | State | Course and mock path | Total | Scored | Minutes | Practice target |
 | --- | --- | ---: | ---: | ---: | ---: |
-| WI | Wastewater General · `/us/mock/wi-wastewater-general` | 50 | 50 | 180 | 70% |
-| WI | Sanitary Sewer Collection System · `/us/mock/wi-wastewater-ss-basic` | 50 | 50 | 180 | 70% |
+| WI | Wastewater General · `/us/mock/wi-wastewater-general` | 50 | 50 | 180 | 75% |
+| WI | Sanitary Sewer Collection System · `/us/mock/wi-wastewater-ss-basic` | 50 | 50 | 180 | 75% |
 | WI | Surface Water S · `/us/mock/wi-water-treatment` | 80 | 80 | 180 | 75% |
 | WI | Distribution D · `/us/mock/wi-water-distribution` | 40 | 40 | 180 | 75% |
 | FL | Distribution Level 3 · `/us/mock/fl-water-distribution-l3` | 50 | 50 | 120 | 70% |
@@ -19,7 +19,7 @@ These settings follow the course even when opened without a state query. Texas C
 | TX | Wastewater treatment A · `/us/mock/tx-wastewater-a` | 100 | 100 | 360 | 70% |
 | TX | Water D · `/us-texas-class-d-water-mock` | 60 | 60 | 180 | 70% |
 
-- **Wisconsin.** [DNR](https://dnr.wisconsin.gov/topic/opcert/exams.html) lists separate subjects and counts. Groundwater and the other wastewater modules remain separate. The three-hour paper session may cover several exams. Keep 180 minutes as a practice setting pending computer-based timing evidence. [Waterworks study tips, item 4](https://dnr.wisconsin.gov/sites/default/files/topic/OpCert/StudyTipsWaterworks.pdf) give 60/80 for S and 30/40 for D. The 75% rule here applies only to these two waterworks subjects.
+- **Wisconsin.** [NR 114.54(1)](https://docs.legis.wisconsin.gov/code/admin_code/nr/100/114/iv/54) specifies 75% for each wastewater exam. With equal weighting, 38 of 50 meets the target. Existing 50-question drafts keep their original 70% threshold. [DNR](https://dnr.wisconsin.gov/topic/opcert/exams.html) lists separate subjects and counts. Groundwater and the other wastewater modules remain separate. The three-hour paper session may cover several exams. Keep 180 minutes as a practice setting pending computer-based timing evidence. [Waterworks study tips, item 4](https://dnr.wisconsin.gov/sites/default/files/topic/OpCert/StudyTipsWaterworks.pdf) give 60/80 for S and 30/40 for D.
 - **Florida.** [DEP’s distribution outline](https://floridadep.gov/sites/default/files/ds-operator-exam-content-area_0.pdf) specifies 50 multiple-choice questions in two hours. The existing course covers Level 3.
 - **Texas.** [TCEQ’s computer testing table](https://www.tceq.texas.gov/licensing/exams/cbt_occ_lic.html) gives six hours for both Class A exams and the standard three hours for Class D water. Only timers change. The table does not verify question counts, including the 60 used in water D.
 
@@ -62,7 +62,7 @@ Append `?country=US&state=AZ` to every path below. The eight drinking water sele
 
 ## Municipal wastewater treatment forms
 
-Select a class in Mock Exam, or open the short form directly. The same links without the grade select the existing 100-question, three-hour practice exam. All questions on these four forms count toward the score.
+Select a class in Mock Exam, or open the short form directly. The same links without the grade select the existing 100-question, three-hour practice exam. All questions on these forms count toward the score.
 
 | State | Full-length classes | Short form | Questions | Time | Practice target |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -70,7 +70,7 @@ Select a class in Mock Exam, or open the short form directly. The same links wit
 | Indiana | I through IV | [I-SP](/us/mock/in-wastewater-treatment?country=US&state=IN&grade=I-SP) | 50 | 3 hours | 35/50 |
 
 - The [Florida DEP outline](https://floridadep.gov/sites/default/files/operator-exam-content-area_1.pdf) gives the lengths, times and subject areas. The 70% target and topic counts are practice settings. Package plant skills are covered through aeration, clarification, controls and disinfection.
-- [Indiana IDEM](https://www.in.gov/idem/cleanwater/wastewater-compliance/wastewater-operator-certification-and-continuing-education/wastewater-certification-information) specifies the lengths, time and 70% threshold. The [I-SP study guide](https://www.in.gov/dA/3b4ed79861/wastewater_cert_study_guide_isp.pdf?language_id=1) informs the stabilization pond mix. The industrial A-SO credential is outside this municipal course.
+- [Indiana IDEM](https://www.in.gov/idem/cleanwater/wastewater-compliance/wastewater-operator-certification-and-continuing-education/wastewater-certification-information) specifies the lengths, time and 70% threshold. The [I-SP study guide](https://www.in.gov/dA/3b4ed79861/wastewater_cert_study_guide_isp.pdf?language_id=1) informs the stabilization pond mix. The industrial A-SO credential is outside this municipal course. [The four Indiana class selections](IN-STUDY-PATHS.md#how-the-practice-exams-use-the-guides) each use 100 questions in three hours with a 70/100 target. Their topics follow IDEM’s approximate percentages.
 - Before release, check the approved bank against the versioned question selections in `server/municipalGradePool.ts`. A full match gives 65 Florida and 63 Indiana candidates. Confirm that both short forms can draw from every topic in the deployment database. A shortage blocks the form. Review changed questions before updating their fingerprints.
 
 ## Michigan, North Carolina, Hawaii and Pennsylvania
