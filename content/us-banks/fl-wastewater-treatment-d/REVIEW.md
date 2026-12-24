@@ -123,16 +123,16 @@ Free chlorine disinfects faster and more strongly than combined chlorine formed 
 
 ### 10: Disinfection (hard)
 
-An operator must respond to a small chlorine gas leak detected at a cylinder connection. Which first action fits the situation?
+An operator outside the chlorine storage room learns of a possible leak. A coworker thinks it is minor. The operator has no emergency response assignment. What takes priority?
 
-- **A.** Isolate it using the repair kit and breathing air
-- **B.** Open nearby doors to vent the gas outside
-- **C.** Spray water directly onto the leaking cylinder valve
-- **D.** Wait until the next shift crew arrives
+- **A.** Move clear, warn others and activate the emergency plan
+- **B.** Wait for another detector to confirm the first alert
+- **C.** Estimate the leak size from recent cylinder weight records
+- **D.** Compare the chlorine feed rate with the treatment target
 
-**Answer: A. Isolate it using the repair kit and breathing air**
+**Answer: A. Move clear, warn others and activate the emergency plan**
 
-Chlorine leaks are isolated with the appropriate repair kit while wearing self-contained breathing air; water worsens gas leaks.
+An initial report does not establish the extent of a release. Move to safety, warn others and report the suspected leak under the site plan. Stay out of the affected area and leave investigation and control to designated, trained responders.
 
 ### 11: Disinfection (easy)
 
@@ -357,16 +357,16 @@ Hypochlorite breaks down with time, heat, and light, so stock should be used fre
 
 ### 28: Disinfection (medium)
 
-What is used to find a leak at a chlorine gas connection?
+From a safe location, a shift operator reports a possible chlorine release. Which information is most useful to the emergency team for immediate personnel safety?
 
-- **A.** Vapor from an ammonia solution
-- **B.** Soap bubbles made with bleach
-- **C.** A lit match held near the fitting
-- **D.** A magnet passed over the fitting
+- **A.** The suspected release location and who is still unaccounted for
+- **B.** The usual chlorine demand during the afternoon shift
+- **C.** The date and quantity of the last chlorine delivery
+- **D.** The average contact time at the current plant flow
 
-**Answer: A. Vapor from an ammonia solution**
+**Answer: A. The suspected release location and who is still unaccounted for**
 
-Ammonia vapor makes a white cloud when it meets chlorine gas.
+Responders need the suspected location and any information about people at risk. Report what is known promptly from safety. Stay out of the area. Leave investigation and rescue to designated responders.
 
 ### 29: Disinfection (easy)
 

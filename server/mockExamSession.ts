@@ -21,7 +21,7 @@ const manifestSchema = z.object({
   version: z.union([z.literal(1), z.literal(2), z.literal(3)]), sessionId: z.string().uuid(), owner: z.string(),
   courseKey: z.string(), bankKey: z.string(), examType: z.string(),
   questionNums: z.array(z.number().int().positive()).min(1).max(120),
-  pretestState: z.enum(["OR", "NV", "UT", "SD", "HI", "AZ", "MO"]).optional(),
+  pretestState: z.enum(["OR", "NV", "UT", "SD", "HI", "AZ", "MO", "OH"]).optional(),
   timerState: z.enum(["SC", "MS"]).optional(),
   delawareThreshold: z.literal(0.75).optional(),
   municipalGrade: z.enum(municipalGrades).optional(),

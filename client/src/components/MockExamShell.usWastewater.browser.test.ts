@@ -301,6 +301,13 @@ const formats: [state: string | undefined, key: string, count: number, forwarded
   // Arizona uses the dedicated US Class I pages for water treatment and distribution.
   ["AZ", "wpi-class1-water", 100],
   ["AZ", "wpi-class1-water-dist", 100],
+  ["OH", "us-class1-water", 110, "OH"],
+  ["OH", "us-class1-water-dist", 110, "OH"],
+  ["OH", "wpi-class2-water", 110, "OH"],
+  ["OH", "wpi-class3-water", 110, "OH"],
+  ["OH", "wpi-class2-water-dist", 110, "OH"],
+  ["OH", "wpi-class4-water", 100],
+  ["OH", "wpi-class3-water-dist", 100],
   ["ID", "us-class1-water-dist", 100],
   ["AK", "wpi-class3-water", 100],
   ["AK", "wpi-class2-water-coll", 100, "AK"],
@@ -454,6 +461,7 @@ it.each([
 it.each([
   ["SD", "us-class1-water", 110, 3, 100],
   ["HI", "us-class1-water-dist", 110, 3, 100],
+  ["OH", "wpi-class3-water", 110, 3, 100],
   ["SC", "wpi-class4-water-dist", 100, 4, 100],
   ["SC", "wpi-class4-wastewater", 110, 4, 110],
 ] as const)("restores the %s draft and deadline independently of generic %s", async (state, key, count, hours, genericCount) => {
@@ -493,10 +501,17 @@ it.each([
 }, 25000);
 
 it.each([
+  ["OH", "oh-water-treatment", 35, "PASSED", format(50, 2), "OH-A"],
   ["FL", "fl-wastewater-treatment", 35, "PASSED", format(50, 2), "D"],
   ["IN", "in-wastewater-treatment", 34, "NOT YET", format(50), "I-SP"],
 ] as const)("reviews the %s municipal grade with a 50-question denominator", async (state, key, score, verdict, spec, grade) => {
   await reviewThreshold(state, key, score, verdict, spec, grade);
+}, 25000);
+
+it.each([
+  ["OH-I", 69, "NOT YET"], ["OH-III", 70, "PASSED"],
+] as const)("scores Ohio reclamation %s on 100 questions and shows the unscored ten only in review", async (grade, correct, verdict) => {
+  await reviewThreshold("OH", "oh-wastewater-treatment", correct, verdict, format(110), grade);
 }, 25000);
 
 it.each([
@@ -755,6 +770,8 @@ it.each([
   ["CA", "ca-wastewater-treatment", "II", californiaForms.II, "2:29:00"],
   ["CA", "ca-wastewater-treatment", "III", californiaForms.III, "3:29:00"],
   ["NM", "nm-water-treatment", "WS3", format(120), "2:59:00"],
+  ["OH", "oh-wastewater-treatment", "OH-A", format(50, 2), "1:59:00"],
+  ["OH", "oh-wastewater-collection", "OH-II", format(110), "2:59:00"],
 ] as const)("preserves the general %s / %s draft separately from %s", async (state, courseKey, grade, graded, remaining) => {
   const generic = format(100);
   await fixture(input => input.municipalGrade ? graded : generic, async (page, starts) => {
@@ -978,3 +995,17 @@ it("transfers question position, marks and remaining time to an empty browser se
     expect(submits[0].answers[0].selectedIndex).toBe(1);
   });
 },20000);
+
+it("keeps unsupported Ohio grades out of both the shared and local exams", async () => {
+  await fixture(() => format(100), async (page, starts) => {
+    const shared = url("wpi-class2-water", "OH");
+    await page.goto(shared + "&grade=OH-IV");
+    const link = page.getByRole("link", { name: "Return to the course exam" });
+    await link.waitFor();
+    expect(new URL(await link.getAttribute("href") ?? "", shared).toString()).toBe(shared);
+    await page.goto(url("oh-water-distribution", "OH") + "&grade=OH-A");
+    await page.getByRole("heading", { name: "Check your water exam selection" }).waitFor();
+    expect(await page.locator(".mes-start-button").count()).toBe(0);
+    expect(starts).toHaveLength(0);
+  });
+}, 15000);

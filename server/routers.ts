@@ -17,6 +17,7 @@ import { wastewaterTopicDraw } from "./usWastewaterPracticeDraw";
 import { regionalWaterPool, compactWaterPool, compactClassifiedPool } from "./regionalWaterMock";
 import { missouriWaterTargets } from "../shared/missouriWaterMock";
 import { californiaRule, michiganPoints, mockItemPoints, municipalGrades } from "../shared/municipalMock";
+import { selectOhioMock } from "./ohioMockPool";
 import { selectCaliforniaGradeQuestions } from "./californiaGradePool";
 import { selectWs3Questions } from "./ws3Pool";
 import { extendedStates } from "../shared/extendedMock";
@@ -536,12 +537,15 @@ export const appRouter = router({
     startMock: publicProcedure
       .input(z.object({
         courseKey: z.string().min(1).max(64), accessToken: z.string().optional(),
-        studyState: z.enum(["AZ", "SD", "HI", "MO", ...REGIONAL_WASTEWATER_STATES, ...extendedStates]).optional(),
+        studyState: z.enum(["AZ", "SD", "HI", "MO", "OH", ...REGIONAL_WASTEWATER_STATES, ...extendedStates]).optional(),
         extendedPractice: z.literal(true).optional(),
         municipalGrade: z.enum(municipalGrades).optional(),
       }))
       .mutation(async ({ input, ctx }) => {
         const spec = mockSpecification(input.courseKey, input.studyState, undefined, input.municipalGrade, input.extendedPractice);
+        if (input.studyState === "OH" && spec.pretestState !== "OH" && !spec.municipalGrade?.startsWith("OH-")) {
+          throw new TRPCError({ code: "BAD_REQUEST", message: "Choose an Ohio exam available for this course." });
+        }
         if (input.studyState === "MO" && spec.pretestState !== "MO") {
           throw new TRPCError({ code: "BAD_REQUEST", message: "This Missouri grade is unavailable. Refresh the course list and check the exam date." });
         }
@@ -601,7 +605,7 @@ export const appRouter = router({
         }
         const missouriWater = spec.pretestState === "MO" ? missouriWaterTargets(spec.courseKey) : undefined;
         if (missouriWater) targets = missouriWater;
-        const regionalWater = (spec.pretestState === "AZ" || spec.pretestState === "MO" || !!spec.extendedState)
+        const regionalWater = (spec.pretestState === "AZ" || spec.pretestState === "MO" || spec.pretestState === "OH" || !!spec.extendedState)
           && !blueprint && /^wpi-class[234]-water(-dist)?$/.test(spec.courseKey);
         if (regionalWater) pool = regionalWaterPool(spec.courseKey, pool, targets, spec.count);
         if (spec.pretestState === "MO") {
@@ -628,7 +632,14 @@ export const appRouter = router({
           let selected: typeof pool;
           let generalPractice = false;
           const grade = spec.municipalGrade;
-          if (grade === "II" || grade === "III") {
+          let ohioPretest: typeof pool | undefined;
+          if (grade?.startsWith("OH-")) {
+            // Draw the whole form inside the same class pool so the hidden
+            // questions cannot be identified by topic or borrowed from another class.
+            const form = selectOhioMock(spec.courseKey, grade, pool);
+            selected = form.slice(0, count);
+            ohioPretest = form.slice(count);
+          } else if (grade === "II" || grade === "III") {
             selected = selectCaliforniaGradeQuestions(spec.courseKey, grade, pool);
           } else if (grade === "WS3") {
             selected = selectWs3Questions(pool);
@@ -659,7 +670,7 @@ export const appRouter = router({
             throw new TRPCError({ code: "PRECONDITION_FAILED", message: "A complete question set is temporarily unavailable. Please try again shortly." });
           }
           const selectedIds = new Set(selected.map(q => q.id));
-          const pretest = selectMockQuestions(pool.filter(q => !selectedIds.has(q.id)), {}, preview ? 0 : spec.count - spec.scoredCount);
+          const pretest = ohioPretest ?? selectMockQuestions(pool.filter(q => !selectedIds.has(q.id)), {}, preview ? 0 : spec.count - spec.scoredCount);
           if (selected.length + pretest.length !== (preview ? 30 : spec.count)) {
             throw new TRPCError({ code: "PRECONDITION_FAILED", message: "A complete question set is temporarily unavailable." });
           }
@@ -700,7 +711,7 @@ export const appRouter = router({
         try {
           form = drawForm();
         } catch (error) {
-          if (!(spec.pretestState || spec.extendedState || spec.municipalGrade === "WS3") || !(error instanceof MockReviewTooLargeError)) throw error;
+          if (!(spec.pretestState || spec.extendedState || spec.municipalGrade === "WS3" || spec.municipalGrade?.startsWith("OH-")) || !(error instanceof MockReviewTooLargeError)) throw error;
           if (regionalWater) pool = compactWaterPool(pool, targets, spec.count);
           if ((spec.pretestState === "HI" || spec.extendedState) && blueprint)
             pool = compactClassifiedPool(pool, selectBlueprintQuestions(pool, blueprint, count), spec.count);

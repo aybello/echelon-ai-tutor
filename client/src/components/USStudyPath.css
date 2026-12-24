@@ -1,0 +1,69 @@
+.us-plan {
+  --plan-blue: var(--echelon-blue, #1757b8);
+  --plan-line: var(--echelon-line, #d9e3ef);
+  color: #102743;
+  padding: 0 0 40px;
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.52;
+  min-width: 0;
+}
+.us-plan :is(h2, h3, strong) { font-family: "Manrope", system-ui, sans-serif; letter-spacing: -.02em; }
+.us-plan :is(h2,h3,p,ul) { margin: 0; }
+.us-plan h2 { font-size: clamp(22px, 2.9vw, 30px); font-weight: 800; line-height: 1.25; margin-bottom: 8px; }
+.us-plan h3 { font-size: 21px; font-weight: 800; line-height: 1.3; margin-bottom: 12px; }
+.us-plan p { color: #3d526e; max-width: 68ch; }
+.us-plan :is(a, button, summary) { color: var(--plan-blue); font-weight: 650; cursor: pointer; text-decoration: none; }
+.us-plan :is(a,button,summary):focus-visible { outline: 3px solid #265fbb; outline-offset: 3px; }
+.us-plan svg { flex: none; }
+.us-plan-tools, .us-plan-actions {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 18px;
+}
+.us-plan-tools { margin-bottom: 15px; border-bottom: 1px solid var(--plan-line); }
+.us-plan-tools span { color: #526783; font-size: 14px; font-weight: 600; }
+.us-plan-tools a, .us-plan-actions a, .us-plan-example summary {
+  display: inline-flex; min-height: 44px; align-items: center; gap: 7px; font-size: 15px;
+}
+.us-plan .us-plan-choices, .us-plan-grid { margin-top: 22px; display: grid; gap: 16px; }
+.us-plan .us-plan-choices { grid-template-columns: repeat(2,minmax(0,1fr)); list-style: none; padding: 0; }
+.us-plan-choices a, .us-plan-lesson, .us-plan-grid nav {
+  padding: 22px; border: 1px solid var(--plan-line); border-radius: 14px;
+  background: white; min-width: 0; box-shadow: 0 3px 12px #17396a05;
+}
+.us-plan-choices a { display: flex; flex-direction: column; gap: 9px; height: 100%; color: #435a77; font-weight: 400; }
+.us-plan-choices a:hover { border-color: var(--plan-blue); box-shadow: 0 5px 16px #17396a12; }
+.us-plan-choices strong { font-size: 20px; color: #102743; display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+.us-plan-choices strong svg { color: var(--plan-blue); }
+.us-plan-kicker { font: 600 12px/1.5 "IBM Plex Mono", monospace; color: #295b9f; display: flex; gap: 7px; align-items: center; letter-spacing: .02em; }
+.us-plan-grid { grid-template-columns: minmax(200px, 30%) minmax(0,1fr); align-items: start; }
+.us-plan-grid nav { display: grid; gap: 6px; padding: 12px; }
+.us-plan-grid nav .us-plan-kicker { margin: 5px 9px 9px; }
+.us-plan-grid nav a { display: flex; gap: 9px; font-size: 14px; line-height: 1.42; align-items: center; color: #304962; padding: 10px; border-radius: 9px; min-height: 44px; }
+.us-plan-grid nav a:hover { background: #f3f7fc; }
+.us-plan-grid nav a[aria-current] { background: #eaf3ff; color: #104caa; }
+.us-plan-grid nav a span { display: grid; place-items: center; border-radius: 50%; background: #edf2f9; width: 24px; height: 24px; flex: none; }
+.us-plan-grid nav a[aria-current] span { color: #fff; background: var(--plan-blue); }
+.us-plan-example { margin: 22px 0 14px; background: #f2f7fe; padding: 18px; border-radius: 10px; }
+.us-plan-example strong { color: #154981; font-size: 15px; }
+.us-plan-example p { margin-top: 8px; color: #1f3859; }
+.us-plan-example details { margin-top: 14px; border-top: 1px solid var(--plan-line); }
+.us-plan-example summary { list-style: none; width: 100%; }
+.us-plan-example summary::-webkit-details-marker { display: none; }
+.us-plan-example summary svg:last-child { margin-left: auto; }
+.us-plan-example details[open] summary svg:last-child { transform: rotate(180deg); }
+.us-plan-actions .us-plan-primary { background: var(--plan-blue); color: #fff; border-radius: 10px; padding: 8px 14px; }
+.us-plan-actions .us-plan-primary:hover { background: #103f90; }
+.us-plan footer, .us-plan .us-plan-note { color: #526783; font-size: 14px; margin-top: 16px; }
+.us-plan footer { border-top: 1px solid var(--plan-line); padding: 18px 0; }
+.us-plan footer a { text-decoration: underline; text-underline-offset: 3px; }
+.us-plan footer svg { display: inline; }
+.us-plan footer p { margin-top: 7px; }
+@media (max-width: 650px) {
+  .us-plan-grid, .us-plan .us-plan-choices { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .us-plan-grid nav { padding: 9px; gap: 2px; }
+  .us-plan-grid nav a { padding-block: 7px; }
+  .us-plan-grid nav .us-plan-kicker { margin-bottom: 3px; }
+  .us-plan-choices a, .us-plan-lesson { padding: 16px; }
+  .us-plan-tools { margin-bottom: 12px; }
+  .us-plan-tools span { font-size: 13px; }
+}
