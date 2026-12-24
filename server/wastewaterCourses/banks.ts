@@ -1,5 +1,7 @@
 import { createHash } from "node:crypto";
 import type { CourseSuiteMetadata, SuitePrompt, validateCourseSuiteSources } from "../../shared/courseSuite";
+import treatmentExtra from "./treatmentPracticeExtra";
+import collectionExtra from "./collectionPracticeExtra";
 import { treatmentProcess } from "./treatmentProcess";
 import { treatmentOperations } from "./treatmentOperations";
 import { collectionSystems } from "./collectionSystems";
@@ -9,7 +11,10 @@ import { localTreatment } from "./localTreatment";
 import { regionalCollection } from "./regionalCollection";
 import type { Item, Module } from "./module";
 
-export const VERSION = "ww-2026-12-v3";
+export const VERSION = "ww-2026-12-v4";
+// Practice expansion changes the commercial release version, while saved
+// mock receipts reference the original option positions. Keep that ordering.
+const optionOrderSeed = "ww-2026-12-v3";
 type Pool = "practice" | "mock";
 type Row = ReturnType<typeof makeRow>;
 const normalize = (s: string) => s.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
@@ -19,7 +24,7 @@ export function makeRow(item: Item, area: string, topic: string, pool: Pool, id:
   // Reproducible across hosts and attempts within this release. No answer is
   // inferred from row number. Changing answer order requires a version bump.
   const positions = [correct, other1, other2, other3].map((label, index) => ({
-    label, index, order: createHash("sha256").update(JSON.stringify([VERSION, id, label])).digest("hex"),
+    label, index, order: createHash("sha256").update(JSON.stringify([optionOrderSeed, id, label])).digest("hex"),
   })).sort((a, b) => a.order < b.order ? -1 : a.order > b.order ? 1 : 0);
   return {
     id, area, topic, stem, pool, difficulty, explanation, calculation,
@@ -57,7 +62,7 @@ function buildBank(code: string, stream: "treatment" | "collection", local: Modu
     throw new Error("Duplicate chapter for " + key);
   if (local.lesson.area !== "local" || modules.length !== 11) throw new Error("Missing chapters for " + key);
   for (const mod of modules) {
-    if (mod.practice.length !== (mod === local ? 6 : 15) || mod.mock.length !== (mod === local ? 4 : 10) ||
+    if ((mod === local ? mod.practice.length !== 6 : ![24, 25].includes(mod.practice.length)) || mod.mock.length !== (mod === local ? 4 : 10) ||
       mod.cards.length !== (mod === local ? 6 : 8) || !mod.sources.length ||
       mod.sources.some(s => !s.title.trim() || new URL(s.url).protocol !== "https:")) {
       throw new Error("Incomplete wastewater module " + key + " " + mod.lesson.area);
@@ -80,9 +85,21 @@ function buildBank(code: string, stream: "treatment" | "collection", local: Modu
   };
 }
 
+// Appending to each chapter preserves the IDs of the original practice and
+// reserved questions. Local requirements are specific to the edition.
+function extendPractice(core: Module[], extra: Record<string, Item[]>): Module[] {
+  if (Object.keys(extra).length !== core.length) throw new Error("Unexpected wastewater supplement");
+  return core.map(mod => {
+    const added = extra[mod.lesson.area];
+    if (mod.practice.length !== 15 || !added || ![9, 10].includes(added.length))
+      throw new Error("Incomplete practice supplement for " + mod.lesson.area);
+    return { ...mod, practice: [...mod.practice, ...added] };
+  });
+}
+
 export const curricula = {
-  treatment: { local: localTreatment, core: [...treatmentProcess, ...treatmentOperations] },
-  collection: { local: { ...localCollection, ...regionalCollection }, core: [...collectionSystems, ...collectionField] },
+  treatment: { local: localTreatment, core: extendPractice([...treatmentProcess, ...treatmentOperations], treatmentExtra) },
+  collection: { local: { ...localCollection, ...regionalCollection }, core: extendPractice([...collectionSystems, ...collectionField], collectionExtra) },
 };
 if (Object.keys(localCollection).some(k => Object.hasOwn(regionalCollection, k))) throw new Error("Conflicting collection paths");
 export type WastewaterBank = ReturnType<typeof buildBank>;

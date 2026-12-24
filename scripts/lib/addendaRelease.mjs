@@ -18,7 +18,6 @@ const json = path => JSON.parse(readFileSync(resolve(ROOT, path), 'utf8'));
 
 /** state names the release in messages and in the two CONFIRM_ settings that publish needs. */
 export function addendaRelease({ state, RELEASE_KEY, ACTOR, BANK_COUNT }) {
-  const NAME = state.toUpperCase();
   const assert = (ok, message) => { if (!ok) throw new Error(`${state} expansion blocked: ${message}`); };
 
   function loadPackage() {
@@ -40,6 +39,14 @@ export function addendaRelease({ state, RELEASE_KEY, ACTOR, BANK_COUNT }) {
     return { ...body, packageSha256: digest(body) };
   }
 
+  return insertOnlyRelease({ state, RELEASE_KEY, ACTOR, loadPackage });
+}
+
+/** Share the existing transaction, read-back and confirmation gates with other
+ * pinned local sources. Their loader is responsible for validating the package. */
+export function insertOnlyRelease({ state, RELEASE_KEY, ACTOR, loadPackage, validateBaseline }) {
+  const NAME = state.toUpperCase();
+  const assert = (ok, message) => { if (!ok) throw new Error(`${state} expansion blocked: ${message}`); };
   const stable = row => ({ ...projectStored(row), id: row.id, reviewStatus: row.reviewStatus, reviewedBy: row.reviewedBy ?? null, reviewedAt: row.reviewedAt ? new Date(row.reviewedAt).toISOString() : null });
   const metaIdentity = ({ totalQuestions, contentVersion, ...rest }) => rest;
 
@@ -65,6 +72,7 @@ export function addendaRelease({ state, RELEASE_KEY, ACTOR, BANK_COUNT }) {
       banks.push({ bank: bank.key, live: rows.length, add: bank.added, after: bank.total });
       if (byNumber.size !== rows.length) problems.push(`${bank.key}: duplicate question numbers`);
       if (!info) { problems.push(`${bank.key}: no question_bank_meta row`); continue; }
+      if (validateBaseline) problems.push(...validateBaseline(bank, rows, info, receipts));
       if (receipts.length === pkg.total) {
         for (const item of bank.rows) {
           const row = byNumber.get(item.questionNum);

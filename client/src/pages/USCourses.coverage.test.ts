@@ -28,7 +28,7 @@ vi.mock("wouter", () => ({
 vi.mock("@/lib/trpc", () => ({
   trpc: { auth: { me: { useQuery: () => ({ data: reviewRole ? { role: reviewRole } : null }) } }, stripe: { getCommercialAvailability: { useQuery: () => ({
     data: { products: signedPasses ? [
-      { key: "us-ww-treatment", questionCount: 228 }, { key: "us-ww-collection", questionCount: 273 },
+      { key: "us-ww-treatment", questionCount: 322 }, { key: "us-ww-collection", questionCount: 367 },
     ] : [{ key: "us-texas-class-d-water", questionCount: 135 }] },
   }) } } },
 }));

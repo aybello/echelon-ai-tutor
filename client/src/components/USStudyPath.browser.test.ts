@@ -123,6 +123,9 @@ it("keeps the same chapter bookmark after entering paid practice and reopening t
 }), 15000);
 
 it.each([
+  ["pa-wastewater-treatment-part1-general", "d", "100,000 gallons per day"],
+  ["ky-wastewater-treatment", "i", "50,000 gallons per day"],
+  ["la-wastewater-collection", "class-1", "Section 7319"],
   ["co-water-distribution", "class-s", "3,300"],
   ["ia-water-distribution", "grade-a", "250"],
   ["mo-water-distribution", "system-1", "Class II"],

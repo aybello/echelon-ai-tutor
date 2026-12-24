@@ -96,7 +96,7 @@ describe("US independent wastewater courses", () => {
       expect(book.suite).toMatchObject({ key, version: VERSION, exam: course.exam });
       expect(book.references.map(r => r.area)).toEqual(course.sections);
       expect(book.lessons).toHaveLength(11);
-      expect(book.practice).toHaveLength(156);
+      expect(book.practice).toHaveLength(250);
       expect(study.deck).toHaveLength(86);
       expect(study.rounds.flatMap(round => round.pairs)).toHaveLength(86);
       expect("mock" in book).toBe(false);
@@ -106,7 +106,7 @@ describe("US independent wastewater courses", () => {
       expect(packet.items.filter(q => q.area === "1")).toHaveLength(4);
       expect(new Set(packet.items.map(q => q.area)).size).toBe(11);
       const combined = [...packet.items, ...book.practice];
-      expect(new Set(combined.map(q => q.stem)).size).toBe(256);
+      expect(new Set(combined.map(q => q.stem)).size).toBe(350);
       expect(combined.every(q => Object.keys(q).sort().join() === "area,id,options,stem,topic")).toBe(true);
       const { mock } = banks[key]!;
       const keys = new Map(mock.map(q => [q.id, q.key]));

@@ -15,6 +15,11 @@ import wastewaterMsVtNd from "./usStudyPaths/wastewaterMsVtNd";
 import indiana from "./usStudyPaths/in";
 import michigan from "./usStudyPaths/mi";
 import wisconsin from "./usStudyPaths/wi";
+import waterPaKyLa from "./usStudyPaths/waterPaKyLa";
+import wastewaterPaKyLa from "./usStudyPaths/wastewaterPaKyLa";
+import collectionPaKyLa from "./usStudyPaths/collectionPaKyLa";
+import distributionPa from "./usStudyPaths/distributionPa";
+import distributionKyLa from "./usStudyPaths/distributionKyLa";
 import ohio from "./usStudyPaths/oh";
 import illinois from "./usStudyPaths/il";
 import carolina from "./usStudyPaths/nc";
@@ -23,17 +28,20 @@ const url = (href: string) => new URL(href, "https://example.test");
 
 it("round trips every lesson against its own original bank, module and state", async () => {
   const courses = { ...ohio, ...illinois, ...carolina, ...indiana, ...michigan, ...wisconsin,
+    ...waterPaKyLa, ...wastewaterPaKyLa, ...collectionPaKyLa, ...distributionPa, ...distributionKyLa,
     ...distribution, ...collection, ...treatment, ...wastewater,
     ...distributionMsVtNd, ...collectionMsVtNd, ...waterMsVtNd, ...wastewaterMsVtNd };
   const examples = new Set<string>();
   const plans = new Set<string>();
   const mockLinks = new Set<string>();
-  expect(Object.keys(courses)).toHaveLength(45);
+  expect(Object.keys(courses)).toHaveLength(58);
   for (const [key, data] of Object.entries(courses)) {
     const bank = studyBank(key)!;
     const paths = await loadStudyPaths(key);
     expect(paths).toEqual(data);
-    const rows: { module: string }[] = JSON.parse(readFileSync("content/us-banks/" + key + "/questions/bank-250.json", "utf8"));
+    const dir = "content/us-banks/" + key + "/";
+    const { file } = JSON.parse(readFileSync(dir + "manifest.json", "utf8"));
+    const rows: { module: string }[] = JSON.parse(readFileSync(dir + file, "utf8"));
     const modules = new Set(rows.map(row => row.module));
     for (const path of paths) {
       expect(path.id).toMatch(/^[a-z0-9-]+$/);
@@ -79,8 +87,8 @@ it("round trips every lesson against its own original bank, module and state", a
       expect(usMockFormat(key, bank.stateCode, undefined, grade)?.count).toBe(mock.count);
     }
   }
-  expect(plans.size).toBe(177);
-  expect(examples.size).toBe(564);
+  expect(plans.size).toBe(218);
+  expect(examples.size).toBe(691);
   expect(mockLinks.size).toBe(32);
 });
 

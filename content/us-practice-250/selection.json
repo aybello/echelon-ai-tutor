@@ -1,0 +1,2723 @@
+{
+  "packageSha256": "4cc19711bc19949b2b0c8e6eab48005f47706d51805f002be251ff34300b477b",
+  "selection": {
+    "us-texas-class-d-water": [
+      [
+        "tx-water-c",
+        1,
+        "Rules, licensing and records"
+      ],
+      [
+        "tx-water-c",
+        2,
+        "Rules, licensing and records"
+      ],
+      [
+        "tx-water-c",
+        3,
+        "Rules, licensing and records"
+      ],
+      [
+        "tx-water-c",
+        4,
+        "Rules, licensing and records"
+      ],
+      [
+        "tx-water-c",
+        5,
+        "Rules, licensing and records",
+        {
+          "question": "What distinguishes a Tier 1 drinking water public notice from less urgent federal notice categories?",
+          "options": [
+            "The size of the service area",
+            "Potential for serious health effects after short exposure",
+            "The month of the sample result",
+            "The number of customer accounts"
+          ],
+          "explanation": "Tier 1 covers situations that could cause serious adverse health effects after short-term exposure. Follow the applicable public notice rule and the state’s instructions for the particular event."
+        }
+      ],
+      [
+        "tx-water-c",
+        7,
+        "Rules, licensing and records",
+        {
+          "question": "A second contact basin goes out of service just as demand rises. Which record lets a reviewer reconstruct the free chlorine CT of the basin still online?",
+          "options": [
+            "Outlet residual and effective time for the new flow and basin configuration",
+            "Feed dose and design detention time for both basins at normal flow",
+            "Inlet residual and yesterday’s peak flow for the two basins",
+            "Outlet residual and nominal volume of the basin taken offline"
+          ],
+          "explanation": "Disinfection credit depends on the residual at the end of the segment and the effective contact time under the conditions being evaluated. A changed flow path can change that time."
+        }
+      ],
+      [
+        "tx-water-c",
+        8,
+        "Rules, licensing and records"
+      ],
+      [
+        "tx-water-c",
+        14,
+        "Rules, licensing and records"
+      ],
+      [
+        "tx-water-c",
+        16,
+        "Rules, licensing and records"
+      ],
+      [
+        "tx-water-c",
+        17,
+        "Rules, licensing and records"
+      ],
+      [
+        "tx-water-c",
+        18,
+        "Rules, licensing and records"
+      ],
+      [
+        "tx-water-c",
+        19,
+        "Rules, licensing and records"
+      ],
+      [
+        "tx-water-c",
+        20,
+        "Rules, licensing and records"
+      ],
+      [
+        "tx-water-c",
+        21,
+        "Rules, licensing and records"
+      ],
+      [
+        "tx-water-c",
+        183,
+        "Rules, licensing and records",
+        {
+          "options": [
+            "Store the entry date in place of the collection date",
+            "Store verified collection and entry dates as separate linked fields",
+            "Use the review date as the basis for the monitoring period",
+            "Use the earliest database timestamp as the monitoring period"
+          ]
+        }
+      ],
+      [
+        "tx-water-c",
+        184,
+        "Rules, licensing and records",
+        {
+          "options": [
+            "Send the annual report and summarize the event at the next meeting",
+            "Advance the annual report release and log it as the notice",
+            "Use the annual report as the notice with an added explanation",
+            "Issue the required tiered notice promptly and keep annual reporting separate"
+          ]
+        }
+      ],
+      [
+        "tx-water-c",
+        28,
+        "Safety and operator responsibilities"
+      ],
+      [
+        "tx-water-c",
+        29,
+        "Safety and operator responsibilities"
+      ],
+      [
+        "tx-water-c",
+        30,
+        "Safety and operator responsibilities"
+      ],
+      [
+        "tx-water-c",
+        31,
+        "Safety and operator responsibilities"
+      ],
+      [
+        "tx-water-c",
+        32,
+        "Safety and operator responsibilities"
+      ],
+      [
+        "tx-water-c",
+        33,
+        "Safety and operator responsibilities"
+      ],
+      [
+        "tx-water-c",
+        34,
+        "Safety and operator responsibilities"
+      ],
+      [
+        "tx-water-c",
+        35,
+        "Safety and operator responsibilities"
+      ],
+      [
+        "tx-water-c",
+        36,
+        "Safety and operator responsibilities"
+      ],
+      [
+        "tx-water-c",
+        37,
+        "Safety and operator responsibilities"
+      ],
+      [
+        "tx-water-c",
+        38,
+        "Safety and operator responsibilities",
+        {
+          "question": "A contractor will work beside an active chemical feed line. Which briefing best addresses the immediate risk of an unintended release?",
+          "options": [
+            "The installation drawings, purchase date and routine maintenance schedule",
+            "The repair procedure, final inspection date and normal pump output",
+            "Site hazards, isolation responsibilities and emergency contacts",
+            "The chemical inventory, delivery schedule and ordering contacts"
+          ],
+          "explanation": "A shared briefing identifies release hazards, who controls energy isolation, when to stop work and how to get help. Normal operating data alone cannot establish safe work boundaries."
+        }
+      ],
+      [
+        "tx-water-c",
+        39,
+        "Safety and operator responsibilities"
+      ],
+      [
+        "tx-water-c",
+        40,
+        "Safety and operator responsibilities"
+      ],
+      [
+        "tx-water-c",
+        41,
+        "Safety and operator responsibilities"
+      ],
+      [
+        "tx-water-c",
+        44,
+        "Safety and operator responsibilities"
+      ],
+      [
+        "tx-water-c",
+        46,
+        "Safety and operator responsibilities"
+      ],
+      [
+        "tx-water-c",
+        52,
+        "Source water and general water quality"
+      ],
+      [
+        "tx-water-c",
+        53,
+        "Source water and general water quality"
+      ],
+      [
+        "tx-water-c",
+        54,
+        "Source water and general water quality"
+      ],
+      [
+        "tx-water-c",
+        55,
+        "Source water and general water quality"
+      ],
+      [
+        "tx-water-c",
+        56,
+        "Source water and general water quality"
+      ],
+      [
+        "tx-water-c",
+        58,
+        "Source water and general water quality"
+      ],
+      [
+        "tx-water-c",
+        59,
+        "Source water and general water quality"
+      ],
+      [
+        "tx-water-c",
+        60,
+        "Source water and general water quality"
+      ],
+      [
+        "tx-water-c",
+        62,
+        "Source water and general water quality"
+      ],
+      [
+        "tx-water-c",
+        63,
+        "Source water and general water quality"
+      ],
+      [
+        "tx-water-c",
+        64,
+        "Source water and general water quality"
+      ],
+      [
+        "tx-water-c",
+        65,
+        "Source water and general water quality"
+      ],
+      [
+        "tx-water-c",
+        66,
+        "Source water and general water quality"
+      ],
+      [
+        "tx-water-c",
+        68,
+        "Source water and general water quality"
+      ],
+      [
+        "tx-water-c",
+        69,
+        "Source water and general water quality"
+      ],
+      [
+        "tx-water-c",
+        74,
+        "Source water and general water quality"
+      ],
+      [
+        "tx-water-c",
+        76,
+        "Groundwater systems"
+      ],
+      [
+        "tx-water-c",
+        77,
+        "Groundwater systems"
+      ],
+      [
+        "tx-water-c",
+        78,
+        "Groundwater systems"
+      ],
+      [
+        "tx-water-c",
+        79,
+        "Groundwater systems"
+      ],
+      [
+        "tx-water-c",
+        81,
+        "Groundwater systems"
+      ],
+      [
+        "tx-water-c",
+        84,
+        "Groundwater systems"
+      ],
+      [
+        "tx-water-c",
+        85,
+        "Groundwater systems"
+      ],
+      [
+        "tx-water-c",
+        86,
+        "Groundwater systems"
+      ],
+      [
+        "tx-water-c",
+        89,
+        "Groundwater systems"
+      ],
+      [
+        "tx-water-c",
+        92,
+        "Groundwater systems"
+      ],
+      [
+        "tx-water-c",
+        96,
+        "Groundwater systems"
+      ],
+      [
+        "tx-water-c",
+        97,
+        "Groundwater systems"
+      ],
+      [
+        "tx-water-c",
+        98,
+        "Groundwater systems"
+      ],
+      [
+        "tx-water-c",
+        100,
+        "Groundwater systems"
+      ],
+      [
+        "tx-water-c",
+        250,
+        "Groundwater systems",
+        {
+          "options": [
+            "Increased friction in one discharge line",
+            "A damaged impeller at the first well",
+            "A regional decline in the aquifer water level",
+            "A localized obstruction in the first well screen"
+          ]
+        }
+      ],
+      [
+        "tx-water-c",
+        257,
+        "Groundwater systems",
+        {
+          "options": [
+            "To maintain a seal around the upper casing",
+            "To prevent backflow through the pump discharge",
+            "To provide a vent above the well cap",
+            "To admit water while holding back aquifer sand"
+          ]
+        }
+      ],
+      [
+        "tx-water-c",
+        101,
+        "Surface water treatment"
+      ],
+      [
+        "tx-water-c",
+        102,
+        "Surface water treatment"
+      ],
+      [
+        "tx-water-c",
+        103,
+        "Surface water treatment"
+      ],
+      [
+        "tx-water-c",
+        104,
+        "Surface water treatment"
+      ],
+      [
+        "tx-water-c",
+        105,
+        "Surface water treatment"
+      ],
+      [
+        "tx-water-c",
+        109,
+        "Surface water treatment"
+      ],
+      [
+        "tx-water-c",
+        110,
+        "Surface water treatment"
+      ],
+      [
+        "tx-water-c",
+        111,
+        "Surface water treatment",
+        {
+          "options": [
+            "Higher viscosity can slow particle collisions during gentle mixing",
+            "Cooling makes small particles settle too fast to form a floc",
+            "Low temperatures increase the charge on every particle equally",
+            "Cold water causes immediate chemical breakdown of all formed floc"
+          ],
+          "explanation": "Cold water is more viscous. For the same mixing power, the velocity gradient falls and the particles can meet less frequently. This slows growth even after charge destabilization."
+        }
+      ],
+      [
+        "tx-water-c",
+        112,
+        "Surface water treatment"
+      ],
+      [
+        "tx-water-c",
+        113,
+        "Surface water treatment"
+      ],
+      [
+        "tx-water-c",
+        114,
+        "Surface water treatment"
+      ],
+      [
+        "tx-water-c",
+        115,
+        "Surface water treatment"
+      ],
+      [
+        "tx-water-c",
+        116,
+        "Surface water treatment"
+      ],
+      [
+        "tx-water-c",
+        117,
+        "Surface water treatment"
+      ],
+      [
+        "tx-water-c",
+        120,
+        "Surface water treatment"
+      ],
+      [
+        "tx-water-c",
+        125,
+        "Surface water treatment"
+      ],
+      [
+        "tx-water-c",
+        126,
+        "Storage and distribution",
+        {
+          "options": [
+            "The hill hydrant is closer in elevation to the common water surface.",
+            "Higher demand in the valley raises its static pressure.",
+            "The valley hydrant has less pressure head above it.",
+            "The hill hydrant loses more friction head at rest."
+          ]
+        }
+      ],
+      [
+        "tx-water-c",
+        127,
+        "Storage and distribution"
+      ],
+      [
+        "tx-water-c",
+        129,
+        "Storage and distribution"
+      ],
+      [
+        "tx-water-c",
+        130,
+        "Storage and distribution"
+      ],
+      [
+        "tx-water-c",
+        131,
+        "Storage and distribution"
+      ],
+      [
+        "tx-water-c",
+        132,
+        "Storage and distribution"
+      ],
+      [
+        "tx-water-c",
+        133,
+        "Storage and distribution"
+      ],
+      [
+        "tx-water-c",
+        134,
+        "Storage and distribution"
+      ],
+      [
+        "tx-water-c",
+        136,
+        "Storage and distribution"
+      ],
+      [
+        "tx-water-c",
+        137,
+        "Storage and distribution"
+      ],
+      [
+        "tx-water-c",
+        138,
+        "Storage and distribution"
+      ],
+      [
+        "tx-water-c",
+        139,
+        "Storage and distribution"
+      ],
+      [
+        "tx-water-c",
+        140,
+        "Storage and distribution"
+      ],
+      [
+        "tx-water-c",
+        142,
+        "Storage and distribution"
+      ],
+      [
+        "tx-water-c",
+        143,
+        "Storage and distribution"
+      ],
+      [
+        "tx-water-c",
+        145,
+        "Storage and distribution"
+      ],
+      [
+        "tx-water-c",
+        151,
+        "Disinfection",
+        {
+          "question": "Water enters a contact tank with no chlorine residual before dosing. After a fixed contact interval, the operator subtracts the total chlorine residual from the dose applied to that water. What does the difference represent?"
+        }
+      ],
+      [
+        "tx-water-c",
+        152,
+        "Disinfection"
+      ],
+      [
+        "tx-water-c",
+        153,
+        "Disinfection"
+      ],
+      [
+        "tx-water-c",
+        155,
+        "Disinfection"
+      ],
+      [
+        "tx-water-c",
+        158,
+        "Disinfection"
+      ],
+      [
+        "tx-water-c",
+        159,
+        "Disinfection"
+      ],
+      [
+        "tx-water-c",
+        160,
+        "Disinfection"
+      ],
+      [
+        "tx-water-c",
+        161,
+        "Disinfection"
+      ],
+      [
+        "tx-water-c",
+        162,
+        "Disinfection"
+      ],
+      [
+        "tx-water-c",
+        163,
+        "Disinfection"
+      ],
+      [
+        "tx-water-c",
+        164,
+        "Disinfection"
+      ],
+      [
+        "tx-water-c",
+        165,
+        "Disinfection"
+      ],
+      [
+        "tx-water-c",
+        167,
+        "Disinfection"
+      ],
+      [
+        "tx-water-c",
+        168,
+        "Disinfection"
+      ],
+      [
+        "tx-water-c",
+        169,
+        "Disinfection"
+      ],
+      [
+        "tx-water-c",
+        170,
+        "Disinfection"
+      ],
+      [
+        "tx-water-c",
+        388,
+        "Water utility math",
+        {
+          "explanation": "Divide the daily chemical mass by the product of flow and the conversion factor. Substituting gives 28.356 ÷ (1.70 × 8.34) = 2.00 mg/L."
+        }
+      ],
+      [
+        "tx-water-c",
+        389,
+        "Water utility math",
+        {
+          "question": "Water initially contains no chlorine. After a 3.80 mg/L chlorine dose and a specified contact interval, total residual chlorine measures 1.25 mg/L. What is the demand over that interval?",
+          "explanation": "Subtract the measured chlorine residual from the applied dose. Substituting gives 3.80-1.25 = 2.55 mg/L."
+        }
+      ],
+      [
+        "tx-water-c",
+        390,
+        "Water utility math",
+        {
+          "question": "A sample with no starting chlorine residual has a demand of 1.85 mg/L over 30 minutes. What dose will leave 0.95 mg/L total chlorine after the same interval under the same conditions?",
+          "explanation": "Add the chlorine demand and the desired residual. Substituting gives 1.85+0.95 = 2.80 mg/L."
+        }
+      ],
+      [
+        "tx-water-c",
+        391,
+        "Water utility math",
+        {
+          "explanation": "Multiply the disinfectant concentration by the effective contact time. Substituting gives 1.35 × 28 = 37.8 mg-min/L."
+        }
+      ],
+      [
+        "tx-water-c",
+        393,
+        "Water utility math",
+        {
+          "explanation": "Divide basin volume by flow in gallons per minute, then convert minutes to hours. Substituting gives 72000 ÷ 480 ÷ 60 = 2.5 hr."
+        }
+      ],
+      [
+        "tx-water-c",
+        395,
+        "Water utility math",
+        {
+          "explanation": "Divide the filter flow by the product of bed length and width. Substituting gives 1450 ÷ (18 × 24) = 3.36 gpm/sq ft."
+        }
+      ],
+      [
+        "tx-water-c",
+        399,
+        "Water utility math",
+        {
+          "explanation": "Convert the level rise to feet, multiply by the clearwell floor area, then convert to gallons. Substituting gives 20 × 32 × (9 ÷ 12) × 7.48 = 3,590.4 gal."
+        }
+      ],
+      [
+        "tx-water-c",
+        400,
+        "Water utility math",
+        {
+          "explanation": "Subtract the initial total from the final total and divide by elapsed minutes. Substituting gives (160200-135000) ÷ 42 = 600.00 gpm."
+        }
+      ],
+      [
+        "tx-water-c",
+        402,
+        "Water utility math",
+        {
+          "explanation": "Multiply gauge pressure by feet of water head per psi. Substituting gives 52 × 2.31 = 120.12 ft."
+        }
+      ],
+      [
+        "tx-water-c",
+        403,
+        "Water utility math",
+        {
+          "explanation": "Divide the vertical difference between the water surface and the gauge by feet of head per psi. Substituting gives 138.6 ÷ 2.31 = 60.00 psi."
+        }
+      ],
+      [
+        "tx-water-c",
+        405,
+        "Water utility math",
+        {
+          "explanation": "Subtract downstream turbidity from upstream turbidity, divide by upstream turbidity, then multiply by one hundred. Substituting gives (8.0-0.40) ÷ 8.0 × 100 = 95 %."
+        }
+      ],
+      [
+        "tx-water-c",
+        407,
+        "Water utility math",
+        {
+          "explanation": "Subtract the ending level from the starting level and multiply by gallons per foot. Substituting gives (16.5-10.5) × 12500 = 75,000 gal."
+        }
+      ],
+      [
+        "tx-water-c",
+        409,
+        "Water utility math",
+        {
+          "explanation": "Divide the volume of solution used by the elapsed hours. Substituting gives 36 ÷ 8 = 4.50 gal/hr."
+        }
+      ],
+      [
+        "tx-water-c",
+        410,
+        "Water utility math",
+        {
+          "explanation": "Subtract the accounted volume from the input volume, divide by input volume, then multiply by one hundred. Substituting gives (1.25-0.98) ÷ 1.25 × 100 = 21.6 %."
+        }
+      ],
+      [
+        "tx-water-c",
+        411,
+        "Water utility math",
+        {
+          "explanation": "Add the three daily average flows and divide by the number of days. Substituting gives (0.62+0.73+0.96) ÷ 3 = 0.77 MGD."
+        }
+      ],
+      [
+        "tx-water-c",
+        415,
+        "Water utility math",
+        {
+          "explanation": "Add the four quarterly results from the location and divide by four. Substituting gives (0.070+0.090+0.084+0.076) ÷ 4 = 0.080 mg/L."
+        }
+      ],
+      [
+        "tx-water-c",
+        420,
+        "Water utility math",
+        {
+          "explanation": "Multiply each pump's flow by its own runtime in minutes and add the two volumes. Substituting gives (410 × 3.50+560 × 2.25) × 60 = 161,700 gal."
+        }
+      ],
+      [
+        "tx-water-c",
+        424,
+        "Water utility math",
+        {
+          "explanation": "Subtract backwash volume from filtered volume, divide by filtered volume, then multiply by one hundred. Substituting gives (640000-24000) ÷ 640000 × 100 = 96.25 %."
+        }
+      ]
+    ],
+    "us-class1-water": [
+      [
+        "abc-water-treatment",
+        19,
+        "Equipment"
+      ],
+      [
+        "abc-water-treatment",
+        40,
+        "Equipment"
+      ],
+      [
+        "abc-water-treatment",
+        59,
+        "Equipment"
+      ],
+      [
+        "abc-water-treatment",
+        67,
+        "Equipment"
+      ],
+      [
+        "abc-water-treatment",
+        135,
+        "Equipment"
+      ],
+      [
+        "abc-water-treatment",
+        137,
+        "Equipment"
+      ],
+      [
+        "abc-water-treatment",
+        140,
+        "Equipment"
+      ],
+      [
+        "abc-water-treatment",
+        141,
+        "Equipment"
+      ],
+      [
+        "abc-water-treatment",
+        142,
+        "Equipment"
+      ],
+      [
+        "abc-water-treatment",
+        143,
+        "Equipment"
+      ],
+      [
+        "abc-water-treatment",
+        366,
+        "Equipment",
+        {
+          "explanation": "Multiply bed width by bed length, backwash loading rate, and wash duration. Substituting gives 18 × 20 × 15 × 8 = 43,200 gal."
+        }
+      ],
+      [
+        "abc-water-treatment",
+        400,
+        "Equipment",
+        {
+          "explanation": "Multiply flow by dose and the conversion factor, then divide by the active fraction, product density, and hours per day. Substituting gives (3.2 × 1.8 × 8.34) ÷ (0.125 × 10.2 × 24) = 1.57 gal/hr."
+        }
+      ],
+      [
+        "abc-water-treatment",
+        401,
+        "Equipment",
+        {
+          "explanation": "Convert the collected mass to pounds and divide by the collection time in hours. Substituting gives (18 ÷ 16) ÷ (45 ÷ 3600) = 90.0 lb/hr."
+        }
+      ],
+      [
+        "abc-water-treatment",
+        167,
+        "Laboratory"
+      ],
+      [
+        "abc-water-treatment",
+        168,
+        "Laboratory"
+      ],
+      [
+        "abc-water-treatment",
+        169,
+        "Laboratory"
+      ],
+      [
+        "abc-water-treatment",
+        171,
+        "Laboratory"
+      ],
+      [
+        "abc-water-treatment",
+        172,
+        "Laboratory"
+      ],
+      [
+        "abc-water-treatment",
+        173,
+        "Laboratory"
+      ],
+      [
+        "abc-water-treatment",
+        174,
+        "Laboratory"
+      ],
+      [
+        "abc-water-treatment",
+        409,
+        "Laboratory",
+        {
+          "explanation": "Subtract the empty dish mass from the dish plus dried residue mass, convert the difference to milligrams, and divide by the filtrate volume in liters. Substituting gives (52.332-52.314) × 1000 ÷ (250 ÷ 1000) = 72 mg/L."
+        }
+      ],
+      [
+        "abc-water-treatment",
+        178,
+        "Safety/security/administration"
+      ],
+      [
+        "abc-water-treatment",
+        179,
+        "Safety/security/administration"
+      ],
+      [
+        "abc-water-treatment",
+        181,
+        "Safety/security/administration"
+      ],
+      [
+        "abc-water-treatment",
+        182,
+        "Safety/security/administration"
+      ],
+      [
+        "abc-water-treatment",
+        185,
+        "Safety/security/administration",
+        {
+          "question": "Two adjacent storage tanks have similar hose fittings and both have enough capacity. Which check most directly prevents a delivery into the wrong chemical tank?"
+        }
+      ],
+      [
+        "abc-water-treatment",
+        186,
+        "Safety/security/administration"
+      ],
+      [
+        "abc-water-treatment",
+        17,
+        "Source water"
+      ],
+      [
+        "abc-water-treatment",
+        18,
+        "Source water"
+      ],
+      [
+        "abc-water-treatment",
+        20,
+        "Source water"
+      ],
+      [
+        "abc-water-treatment",
+        21,
+        "Source water"
+      ],
+      [
+        "abc-water-treatment",
+        22,
+        "Source water"
+      ],
+      [
+        "abc-water-treatment",
+        23,
+        "Source water"
+      ],
+      [
+        "abc-water-treatment",
+        24,
+        "Source water"
+      ],
+      [
+        "abc-water-treatment",
+        352,
+        "Source water",
+        {
+          "explanation": "Length times width times operating water depth times gallons per cubic foot divided by flow in gpm. Substituting gives 50 × 24 × 8 × 7.48 ÷ 600 = 120 min."
+        }
+      ],
+      [
+        "abc-water-treatment",
+        37,
+        "Treatment processes"
+      ],
+      [
+        "abc-water-treatment",
+        38,
+        "Treatment processes"
+      ],
+      [
+        "abc-water-treatment",
+        39,
+        "Treatment processes"
+      ],
+      [
+        "abc-water-treatment",
+        45,
+        "Treatment processes",
+        {
+          "options": [
+            "Greater viscosity can slow floc development and settling",
+            "Less viscous water increases drag on the particles",
+            "Higher water density makes the same floc fall faster",
+            "A temperature drop increases surface overflow rate at constant flow"
+          ]
+        }
+      ],
+      [
+        "abc-water-treatment",
+        57,
+        "Treatment processes"
+      ],
+      [
+        "abc-water-treatment",
+        58,
+        "Treatment processes"
+      ],
+      [
+        "abc-water-treatment",
+        61,
+        "Treatment processes"
+      ],
+      [
+        "abc-water-treatment",
+        63,
+        "Treatment processes"
+      ],
+      [
+        "abc-water-treatment",
+        78,
+        "Treatment processes",
+        {
+          "question": "Two samples taken before and after a storm have no initial chlorine residual. The operator gives both the same chlorine dose. At the same contact time and temperature, the second sample has a lower confirmed total residual. What changed?"
+        }
+      ],
+      [
+        "abc-water-treatment",
+        79,
+        "Treatment processes"
+      ],
+      [
+        "abc-water-treatment",
+        81,
+        "Treatment processes"
+      ],
+      [
+        "abc-water-treatment",
+        82,
+        "Treatment processes"
+      ],
+      [
+        "abc-water-treatment",
+        363,
+        "Treatment processes",
+        {
+          "explanation": "Divide the filtration flow by the product of bed width and length. Substituting gives 2880 ÷ (24 × 30) = 4.00 gpm/sq ft."
+        }
+      ],
+      [
+        "abc-water-treatment",
+        373,
+        "Treatment processes",
+        {
+          "question": "Water enters with no chlorine. Of a 2.6 mg/L chlorine dose, demand consumes 1.1 mg/L. The remaining chlorine at the outlet is entirely free chlorine. What free chlorine CT is provided at 24 minutes of effective contact time?",
+          "explanation": "Subtract chlorine demand from the applied dose, then multiply the outlet residual by the effective contact time. Substituting gives (2.6-1.1) × 24 = 36.0 mg-min/L."
+        }
+      ],
+      [
+        "abc-water-treatment",
+        374,
+        "Treatment processes",
+        {
+          "explanation": "Multiply the flow in MGD by the dose in mg/L and the pounds-per-day conversion factor. Substituting gives 3.2 × 2.5 × 8.34 = 66.72 lb/day."
+        }
+      ]
+    ],
+    "us-class1-water-dist": [
+      [
+        "abc-water-distribution",
+        19,
+        "Distribution components"
+      ],
+      [
+        "abc-water-distribution",
+        20,
+        "Distribution components"
+      ],
+      [
+        "abc-water-distribution",
+        21,
+        "Distribution components",
+        {
+          "question": "A line remains connected to one elevated tank with no flow. Which statement describes the hydraulic grade and pressure head measured at a lower tapping on the same line?",
+          "options": [
+            "Both the hydraulic grade and pressure head fall",
+            "Hydraulic grade stays constant and pressure head rises",
+            "Hydraulic grade rises while pressure head stays constant",
+            "Both are unchanged because the water is static"
+          ],
+          "explanation": "With no flow, the hydraulic grade is the elevation of the tank water surface. At the lower tapping the distance below that elevation is greater, so pressure head increases."
+        }
+      ],
+      [
+        "abc-water-distribution",
+        22,
+        "Distribution components"
+      ],
+      [
+        "abc-water-distribution",
+        23,
+        "Distribution components"
+      ],
+      [
+        "abc-water-distribution",
+        24,
+        "Distribution components"
+      ],
+      [
+        "abc-water-distribution",
+        26,
+        "Distribution components"
+      ],
+      [
+        "abc-water-distribution",
+        27,
+        "Distribution components"
+      ],
+      [
+        "abc-water-distribution",
+        28,
+        "Distribution components"
+      ],
+      [
+        "abc-water-distribution",
+        67,
+        "Distribution components"
+      ],
+      [
+        "abc-water-distribution",
+        70,
+        "Distribution components"
+      ],
+      [
+        "abc-water-distribution",
+        85,
+        "Distribution components"
+      ],
+      [
+        "abc-water-distribution",
+        86,
+        "Distribution components"
+      ],
+      [
+        "abc-water-distribution",
+        87,
+        "Distribution components"
+      ],
+      [
+        "abc-water-distribution",
+        88,
+        "Distribution components"
+      ],
+      [
+        "abc-water-distribution",
+        369,
+        "Distribution components",
+        {
+          "explanation": "Multiply the circular floor area by the water depth and convert cubic feet to gallons. Substituting gives 0.785 × 60 × 60 × 22 × 7.48 = 465,047 gal."
+        }
+      ],
+      [
+        "abc-water-distribution",
+        370,
+        "Distribution components",
+        {
+          "explanation": "Multiply the floor area by the difference between the operating depths and convert cubic feet to gallons. Substituting gives 80 × 50 × (18-6) × 7.48 = 359,040 gal."
+        }
+      ],
+      [
+        "abc-water-distribution",
+        372,
+        "Distribution components",
+        {
+          "explanation": "Divide the required volume by inflow minus outflow, then convert minutes to hours. Substituting gives 144000 ÷ (850-450) ÷ 60 = 6.00 hr."
+        }
+      ],
+      [
+        "abc-water-distribution",
+        43,
+        "Equipment/field work"
+      ],
+      [
+        "abc-water-distribution",
+        44,
+        "Equipment/field work"
+      ],
+      [
+        "abc-water-distribution",
+        46,
+        "Equipment/field work"
+      ],
+      [
+        "abc-water-distribution",
+        48,
+        "Equipment/field work"
+      ],
+      [
+        "abc-water-distribution",
+        50,
+        "Equipment/field work"
+      ],
+      [
+        "abc-water-distribution",
+        68,
+        "Equipment/field work"
+      ],
+      [
+        "abc-water-distribution",
+        74,
+        "Equipment/field work"
+      ],
+      [
+        "abc-water-distribution",
+        94,
+        "Equipment/field work"
+      ],
+      [
+        "abc-water-distribution",
+        103,
+        "Equipment/field work"
+      ],
+      [
+        "abc-water-distribution",
+        107,
+        "Equipment/field work"
+      ],
+      [
+        "abc-water-distribution",
+        109,
+        "Equipment/field work"
+      ],
+      [
+        "abc-water-distribution",
+        111,
+        "Equipment/field work"
+      ],
+      [
+        "abc-water-distribution",
+        365,
+        "Equipment/field work",
+        {
+          "explanation": "Calculate each segment's volume, add the volumes, convert the total to gallons, and divide by the fill rate. Substituting gives 0.785 × ((12 ÷ 12) × (12 ÷ 12) × 600+(6 ÷ 12) × (6 ÷ 12) × 400) × 7.48 ÷ 110 = 37.4 min."
+        }
+      ],
+      [
+        "abc-water-distribution",
+        375,
+        "Equipment/field work",
+        {
+          "explanation": "Subtract the gauge elevation from the current water surface elevation and divide by feet of head per psi. Substituting gives (812.4-706.2) ÷ 2.31 = 46.0 psi."
+        }
+      ],
+      [
+        "abc-water-distribution",
+        379,
+        "Equipment/field work",
+        {
+          "explanation": "Subtract the sum of the elevation rise and head loss, converted to psi, from the discharge gauge pressure. Substituting gives 80-(138.6+11.55) ÷ 2.31 = 15 psi."
+        }
+      ],
+      [
+        "abc-water-distribution",
+        145,
+        "Safety/security/administration/public interactions"
+      ],
+      [
+        "abc-water-distribution",
+        146,
+        "Safety/security/administration/public interactions"
+      ],
+      [
+        "abc-water-distribution",
+        147,
+        "Safety/security/administration/public interactions",
+        {
+          "options": [
+            "An unobstructed vertical gap of the required size above the flood-level rim",
+            "A vertical air space above the tank's normal waterline",
+            "A vent opening in the tank above the fill spout",
+            "A drain opening in the tank below the fill spout"
+          ]
+        }
+      ],
+      [
+        "abc-water-distribution",
+        148,
+        "Safety/security/administration/public interactions"
+      ],
+      [
+        "abc-water-distribution",
+        150,
+        "Safety/security/administration/public interactions"
+      ],
+      [
+        "abc-water-distribution",
+        186,
+        "Safety/security/administration/public interactions"
+      ],
+      [
+        "abc-water-distribution",
+        190,
+        "Safety/security/administration/public interactions",
+        {
+          "question": "A booster pump has stopped at its local panel but remains in remote control. Which condition still threatens someone about to work on the coupling?",
+          "options": [
+            "A stopped motor always generates more torque than a running motor.",
+            "The local stop automatically drains pressure from the piping.",
+            "A remote start requires a manual reset at every motor disconnect.",
+            "A remote command could restart the motor while its energy supply remains connected."
+          ],
+          "explanation": "The stop command changes the control state. Hazardous electrical, mechanical and hydraulic energy must be isolated and controlled under the approved procedure before maintenance."
+        }
+      ],
+      [
+        "abc-water-distribution",
+        192,
+        "Safety/security/administration/public interactions"
+      ],
+      [
+        "abc-water-distribution",
+        193,
+        "Safety/security/administration/public interactions"
+      ],
+      [
+        "abc-water-distribution",
+        194,
+        "Safety/security/administration/public interactions"
+      ],
+      [
+        "abc-water-distribution",
+        123,
+        "Water quality/laboratory"
+      ],
+      [
+        "abc-water-distribution",
+        124,
+        "Water quality/laboratory"
+      ],
+      [
+        "abc-water-distribution",
+        125,
+        "Water quality/laboratory"
+      ],
+      [
+        "abc-water-distribution",
+        126,
+        "Water quality/laboratory"
+      ],
+      [
+        "abc-water-distribution",
+        128,
+        "Water quality/laboratory"
+      ],
+      [
+        "abc-water-distribution",
+        165,
+        "Water quality/laboratory"
+      ],
+      [
+        "abc-water-distribution",
+        167,
+        "Water quality/laboratory"
+      ],
+      [
+        "abc-water-distribution",
+        171,
+        "Water quality/laboratory"
+      ],
+      [
+        "abc-water-distribution",
+        172,
+        "Water quality/laboratory"
+      ]
+    ],
+    "pa-wastewater-treatment-part1-general": [
+      [
+        "pa-wastewater-treatment-part1-general",
+        95,
+        "Treatment fundamentals",
+        {
+          "question": "After screening and grit removal, a plant uses primary settling, activated sludge and UV. Which sequence correctly classifies these stages?"
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        102,
+        "Treatment fundamentals",
+        {
+          "options": [
+            "It tracks grit volume settled in channels",
+            "It reflects organics that consume stream oxygen",
+            "It reports pH swings seen across the plant",
+            "It measures chlorine residual in effluent"
+          ],
+          "question": "Why can a discharge with high biochemical oxygen demand stress fish even when its initial dissolved oxygen is adequate?",
+          "explanation": "Biochemical oxygen demand reflects oxygen consumed during biological oxidation. Microbes can continue to use oxygen in the receiving stream as they break down discharged material."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        104,
+        "Treatment fundamentals"
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        107,
+        "Treatment fundamentals",
+        {
+          "options": [
+            "The aeration basin downstream",
+            "The sludge digestion tank",
+            "The chlorine contact basin",
+            "The grit chamber at the headworks"
+          ],
+          "question": "Sand is wearing downstream pump impellers even though the bar screens are working. Which unit should remove most of this abrasive material?"
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        110,
+        "Treatment fundamentals",
+        {
+          "options": [
+            "It lowers the organic load reaching aeration",
+            "It converts most ammonia to nitrate",
+            "It returns active biomass to the basin",
+            "It supplies oxygen for biological treatment"
+          ]
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        112,
+        "Treatment fundamentals",
+        {
+          "options": [
+            "Increase return activated sludge flow",
+            "Increase the rate of sludge withdrawal",
+            "Store excess inflow and release it later",
+            "Increase the air supply to the basins"
+          ],
+          "question": "A permitted equalization basin has storage available. Which response can limit peak flow to secondary treatment during a storm?"
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        113,
+        "Treatment fundamentals",
+        {
+          "options": [
+            "The monthly average supersedes the daily maximum",
+            "The daily value can be replaced with the next result",
+            "The two limits may be averaged for the month",
+            "The daily exceedance still requires reporting"
+          ],
+          "question": "A discharge permit sets separate daily and monthly limits. The daily maximum was exceeded but the monthly average is below its limit. Which statement is accurate?",
+          "explanation": "Compare each result with the applicable limit and averaging period. Preserve the data and follow the permit’s reporting requirements for the daily exceedance."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        124,
+        "Treatment fundamentals",
+        {
+          "options": [
+            "To reduce hydraulic loading on the inlet screen",
+            "To meet stricter nutrient or solids limits",
+            "To increase headworks grit capture",
+            "To improve primary sludge thickening"
+          ],
+          "question": "A plant consistently meets secondary treatment targets. Why might it still need a polishing filter or nutrient removal stage?"
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        130,
+        "Treatment fundamentals",
+        {
+          "question": "Which pair of units collects raw primary sludge and settled activated sludge, respectively?",
+          "options": [
+            "Primary and secondary clarifiers",
+            "Screens and grit chambers",
+            "Aeration and contact tanks",
+            "Secondary and primary clarifiers"
+          ],
+          "explanation": "Primary clarifiers collect settleable influent solids. Secondary clarifiers recover biological solids for return or wasting."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        178,
+        "Treatment fundamentals",
+        {
+          "question": "Which lab result should be reported as MLSS for the aeration basin?",
+          "options": [
+            "Suspended solids in a representative mixed liquor sample",
+            "Total solids in primary effluent",
+            "Settleable solids in the final effluent",
+            "Suspended solids in the return line"
+          ]
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        179,
+        "Treatment fundamentals",
+        {
+          "question": "A plant uses BOD and mixed liquor volatile suspended solids for F/M. Which quantities belong in this ratio?",
+          "options": [
+            "Return flow and basin biomass",
+            "Daily BOD load and clarifier area",
+            "Daily BOD load and aeration basin MLVSS mass",
+            "Oxygen supplied and daily BOD load"
+          ],
+          "explanation": "F/M divides food supplied per day by the mass of microorganisms present. Applied BOD estimates food and basin MLVSS mass serves as a biomass estimate."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        180,
+        "Treatment fundamentals",
+        {
+          "question": "For comparable samples with valid test results, the sludge volume index rises from 95 to 250 mL/g. What can be concluded from this measurement alone?",
+          "options": [
+            "Grit carryover is the cause",
+            "The sludge now compacts more tightly",
+            "Filamentous organisms have been confirmed",
+            "Each gram of settled solids occupies more volume"
+          ],
+          "explanation": "A higher SVI indicates poorer compaction under the test conditions. Check settling curves, solids concentration and microscopy before diagnosing filamentous bulking."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        184,
+        "Treatment fundamentals",
+        {
+          "question": "In a nitrifying plant, sludge initially settles well. Later, clumps rise with small bubbles after the nitrate-rich blanket loses oxygen. What is the likely cause?"
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        186,
+        "Treatment fundamentals",
+        {
+          "question": "What does the volatile suspended solids test estimate in an aeration basin sample?",
+          "options": [
+            "The settled sludge volume",
+            "The fixed mineral fraction",
+            "The dissolved oxygen demand",
+            "The volatile, largely organic fraction"
+          ],
+          "explanation": "MLVSS estimates the suspended solids lost on ignition. Living cells and other volatile organic matter both contribute, so the result alone cannot measure viable biomass."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        190,
+        "Treatment fundamentals"
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        191,
+        "Treatment fundamentals"
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        192,
+        "Treatment fundamentals",
+        {
+          "explanation": "Divide the 30-minute settled volume in mL/L by mixed liquor suspended solids in g/L to obtain SVI in mL/g. Convert mg/L to g/L first by dividing by 1,000."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        196,
+        "Treatment fundamentals",
+        {
+          "question": "A plant wastes sludge and loses solids in final effluent. For mean cell residence time, divide the system solids inventory by which daily quantity?",
+          "options": [
+            "Return sludge volume",
+            "Combined mass of wasted and effluent solids",
+            "Mass of solids recirculated",
+            "Influent suspended solids mass"
+          ],
+          "explanation": "Only solids leaving the defined system count in the denominator. Include waste and final effluent solids on the same mass basis. Returned solids remain in the system."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        197,
+        "Treatment fundamentals",
+        {
+          "question": "A tracer pulse produces a large, sharp peak at one section of a clarifier weir well before the nominal detention time. What flow problem does this suggest?"
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        141,
+        "Disinfection and chlorination",
+        {
+          "question": "During a chlorine release, why do depressions and pits present a particular hazard?",
+          "options": [
+            "Chlorine rapidly rises above the roof",
+            "Chlorine gas is denser than air and can collect there",
+            "Chlorine reacts only in direct sunlight",
+            "Chlorine becomes harmless at floor level"
+          ],
+          "explanation": "Chlorine is about 2.5 times as dense as air and can collect in low spaces. Withdraw, raise the alarm and follow the emergency plan. Leave leak response to properly equipped responders."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        143,
+        "Disinfection and chlorination",
+        {
+          "question": "Which high-test hypochlorite product is commonly supplied as a dry solid?"
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        144,
+        "Disinfection and chlorination",
+        {
+          "question": "In a simplified chlorine disinfection calculation, which quantities give effective CT?",
+          "explanation": "Multiply the representative chlorine residual in mg/L by the effective contact time in minutes. Short-circuiting can reduce that time below the nominal volume divided by flow."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        148,
+        "Disinfection and chlorination"
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        153,
+        "Disinfection and chlorination",
+        {
+          "question": "A UV unit has a declining dose and visible mineral film on its quartz sleeves. Which maintenance task addresses the cause?",
+          "options": [
+            "Throttle the downstream gate",
+            "Exceed the rated lamp power",
+            "Increase the upstream chemical feed",
+            "Clean the sleeves using the approved procedure"
+          ],
+          "explanation": "Scale reduces the UV reaching the water. Follow the manufacturer’s cleaning procedure. Before manual servicing, isolate hazardous energy and protect against UV exposure and chemical contact."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        201,
+        "Disinfection and chlorination",
+        {
+          "question": "How should a standard 150-pound chlorine cylinder be secured in an approved storage area?",
+          "explanation": "Store individual cylinders upright and restrained against tipping. Larger ton containers use different arrangements. Follow the supplier’s storage and emergency procedures."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        202,
+        "Disinfection and chlorination",
+        {
+          "question": "What is the benefit of operating the gas feed line downstream of a chlorine vacuum regulator below atmospheric pressure?",
+          "explanation": "While vacuum is maintained, air tends to enter a leaking vacuum line. Pressurized components can still release chlorine. Treat alarms as emergencies under the facility plan."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        203,
+        "Disinfection and chlorination"
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        205,
+        "Disinfection and chlorination",
+        {
+          "question": "Why must moisture be kept out of the dry chlorine gas piping upstream of the injector?"
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        207,
+        "Disinfection and chlorination"
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        210,
+        "Disinfection and chlorination",
+        {
+          "explanation": "The DPD colorimetric method develops color in response to chlorine within the method range. Use the specified reagents and timing for free or total residual. A very high residual can bleach the color."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        211,
+        "Disinfection and chlorination",
+        {
+          "question": "Matched DPD tests give a total chlorine reading above the free chlorine reading. What does total minus free represent?"
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        215,
+        "Disinfection and chlorination"
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        221,
+        "Disinfection and chlorination",
+        {
+          "question": "In a simplified model with uniform UV intensity, which factor multiplies intensity to give dose?",
+          "explanation": "Intensity in mW/cm² times exposure in seconds gives mJ/cm². Actual delivered dose depends on reactor hydraulics, UV transmittance and validated operating conditions."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        223,
+        "Disinfection and chlorination"
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        225,
+        "Disinfection and chlorination",
+        {
+          "question": "At comparable residual, temperature and pH, how do chloramines generally compare with free chlorine for rapid bacterial inactivation?",
+          "options": [
+            "More effective at all pH values",
+            "Faster acting in the contact basin",
+            "Slower acting in the contact basin",
+            "Identical at a given residual"
+          ],
+          "explanation": "Chloramines generally persist longer but inactivate many bacteria more slowly. The same total residual can therefore represent different disinfection performance."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        226,
+        "Disinfection and chlorination",
+        {
+          "question": "A plant dechlorinates downstream of the contact basin. Which sample determines compliance with its final effluent total residual chlorine limit?",
+          "options": [
+            "A sample from the location specified in the discharge permit",
+            "A sample from the midpoint of the contact basin",
+            "A sample just before dechlorination",
+            "A sample from the chlorine feed point"
+          ],
+          "explanation": "Check the permit for the required monitoring location, timing and method. A pre-dechlorination reading helps control disinfection but need not represent the permitted discharge."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        161,
+        "Solids handling and disposal",
+        {
+          "question": "A gravity thickener has thin underflow after its solids loading rises above design. Withdrawal settings are normal. What change addresses the overload?",
+          "explanation": "Restoring the loading to the operating range allows more settling and compaction. Track the blanket and underflow concentration while redistributing feed."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        162,
+        "Solids handling and disposal",
+        {
+          "options": [
+            "Low loading on the thickener",
+            "Hydraulic overload of the unit",
+            "Low moisture in the dewatered cake",
+            "Low loading on the belt press"
+          ],
+          "question": "A hydraulic surge is followed by solids washing over a gravity thickener weir. What is the most likely problem?"
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        164,
+        "Solids handling and disposal",
+        {
+          "question": "A thickener has held a deep blanket for an unusually long time. Fixed monitors indicate rising hydrogen sulfide, and gas bubbles disturb the blanket. What does this suggest?",
+          "explanation": "Long retention can produce septic conditions and release hazardous gases. Follow the gas alarm and withdrawal procedure. Never rely on odor to assess exposure."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        165,
+        "Solids handling and disposal",
+        {
+          "options": [
+            "Fine air bubbles lift solids to the surface",
+            "Heavy grit settles out to the floor",
+            "Fine screens strain solids from flow",
+            "Chemical heat drives off the free water"
+          ]
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        166,
+        "Solids handling and disposal",
+        {
+          "options": [
+            "Weir height on the primary clarifier",
+            "Polymer dose and recycle air pressure",
+            "Grit pump run time on the channel",
+            "Chlorine residual in the plant water"
+          ],
+          "question": "A dissolved air flotation thickener using polymer now produces weak float. Which two process settings directly affect bubble formation and floc quality?",
+          "explanation": "Recycle saturation pressure affects the supply of fine bubbles. Polymer conditioning affects whether solids form flocs that bubbles can lift."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        167,
+        "Solids handling and disposal",
+        {
+          "options": [
+            "Water lost per pound of polymer",
+            "Scum skimmed per gallon treated",
+            "Air supplied per mass of solids fed",
+            "Grit removed per hour of operation"
+          ],
+          "explanation": "The ratio relates the mass of air available for flotation to the mass of solids fed over the same time interval."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        170,
+        "Solids handling and disposal",
+        {
+          "options": [
+            "Raise the solids to a dry cake",
+            "Reduce volatile solids and stabilize sludge",
+            "Float grease to a skimmed layer",
+            "Screen rags out of the stream"
+          ]
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        172,
+        "Solids handling and disposal",
+        {
+          "options": [
+            "Scum blanket sealing the surface",
+            "Polymer feed raising the acidity",
+            "Nitrification consuming the alkalinity",
+            "Grit settling at the tank bottom"
+          ],
+          "question": "In an aerobic digester, nitrate is rising while ammonia, alkalinity and pH fall. Which process best explains the trend?"
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        174,
+        "Solids handling and disposal",
+        {
+          "options": [
+            "Added polymer carried in the return",
+            "Grit dissolving into the liquid",
+            "Chlorine stripped from the sidestream",
+            "Released ammonia from solids breakdown"
+          ],
+          "question": "A sludge digester has little nitrification. Returning its supernatant produces a spike in plant influent ammonia. What explains this?",
+          "explanation": "Decomposition releases nitrogen from organic matter as ammonia. Without sufficient nitrification, ammonia can accumulate in the sidestream and return as a concentrated load."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        227,
+        "Solids handling and disposal",
+        {
+          "options": [
+            "It reads the gas meter totalizer",
+            "It measures the cake dryness level",
+            "It sets the polymer feed rate",
+            "It warns of a souring, upset digester"
+          ],
+          "question": "Why trend volatile acids relative to alkalinity in an anaerobic digester?",
+          "explanation": "Acid accumulation relative to the available buffer can warn of instability before a marked pH drop. Compare with gas production, feed changes and temperature."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        230,
+        "Solids handling and disposal",
+        {
+          "options": [
+            "Settling solids to the bottom",
+            "Floating grit to the surface",
+            "Even contact of sludge and organisms",
+            "Cooling the sludge rapidly"
+          ],
+          "question": "What is the main purpose of mixing in a conventional heated anaerobic digester during active treatment?"
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        234,
+        "Solids handling and disposal",
+        {
+          "options": [
+            "Chlorine residual in the wash water",
+            "Weir level on the final clarifier",
+            "Polymer dose and belt tension setting",
+            "Grit pump timing at the headworks"
+          ],
+          "question": "A belt press is losing solids in the filtrate and making soft cake at a steady feed rate. Which two operating settings should be checked?",
+          "explanation": "Incorrect conditioning can leave fines in the filtrate and inadequate belt pressure can leave wet cake. Verify floc formation and indicated settings safely. Isolate the press before servicing."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        235,
+        "Solids handling and disposal",
+        {
+          "options": [
+            "The belt wash spray zone",
+            "The gravity drainage zone of the belt",
+            "The cake discharge scraper zone",
+            "The high pressure shear zone"
+          ],
+          "question": "Conditioned sludge lands on a moving porous belt. Where should most free water escape before the belts converge?"
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        237,
+        "Solids handling and disposal",
+        {
+          "options": [
+            "Air bubbles float solids to the top",
+            "Centrifugal force spins solids to the wall",
+            "Gravity settles solids to the floor",
+            "Fine screens strain solids from flow"
+          ]
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        240,
+        "Solids handling and disposal",
+        {
+          "options": [
+            "A foam layer and a wash rinse",
+            "A gas stream and a grit slurry",
+            "A float layer and a skim return",
+            "Dewatered cake and liquid centrate"
+          ]
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        241,
+        "Solids handling and disposal",
+        {
+          "options": [
+            "How much chlorine the cake holds",
+            "How warm the feed sludge becomes",
+            "How fast cake is conveyed out of the bowl",
+            "How much air is fed to the sludge"
+          ]
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        247,
+        "Solids handling and disposal",
+        {
+          "question": "Under 40 CFR Part 503, what does the distinction between Class A and Class B address?",
+          "options": [
+            "Permissible metal content",
+            "Degree of pathogen reduction",
+            "Minimum cake dryness",
+            "Type of polymer used"
+          ],
+          "explanation": "Section 503.32 sets different pathogen reduction requirements. Class A is more stringent. Separate pollutant limits, vector attraction reduction and management requirements can also apply."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        249,
+        "Solids handling and disposal",
+        {
+          "explanation": "Class B material may retain pathogens. Section 503.32 requires applicable restrictions on activities such as harvesting, grazing and public access to allow further die-off."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        252,
+        "Chemical feed systems",
+        {
+          "options": [
+            "Discharge pipe diameter size",
+            "Stroke length of the diaphragm",
+            "Suction lift of the pump head",
+            "Solution tank vent opening"
+          ],
+          "question": "A diaphragm metering pump has adjustable stroke and constant speed. Which setting directly changes the volume displaced per cycle?"
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        253,
+        "Chemical feed systems",
+        {
+          "options": [
+            "Pressure relief valve on the line",
+            "Foot valve at the tank bottom",
+            "Calibration cylinder sight gauge",
+            "Squeeze tubing inside the pump head"
+          ]
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        254,
+        "Chemical feed systems",
+        {
+          "question": "Which device controls a dry chemical feed by measuring mass delivered over time?"
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        255,
+        "Chemical feed systems",
+        {
+          "options": [
+            "Draw-down test with a calibration column",
+            "Reading the pump speed dial setting",
+            "Checking the motor nameplate rating",
+            "Timing the solution tank refill cycle"
+          ],
+          "explanation": "With a suitable calibration column and approved procedure, divide the measured drawdown volume by the elapsed time. Check for leakage, air and loss of prime before equating drawdown with delivery."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        257,
+        "Chemical feed systems",
+        {
+          "options": [
+            "Aluminum sulfate, an alum salt",
+            "Sodium chloride brine salt",
+            "Potassium permanganate feed",
+            "Calcium carbonate limestone"
+          ]
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        258,
+        "Chemical feed systems",
+        {
+          "options": [
+            "Raised alkalinity in the basin",
+            "Depressed pH from acidic reaction",
+            "Reduced turbidity to near zero",
+            "Increased dissolved oxygen level"
+          ],
+          "question": "A plant increases its ferric chloride dose while raw water alkalinity is low. Which water quality change should the operator watch for?",
+          "explanation": "Ferric chloride hydrolysis consumes alkalinity. In a poorly buffered stream a large dose can depress pH. Confirm the response with testing."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        265,
+        "Chemical feed systems",
+        {
+          "explanation": "Provide compatible, separate containment and dedicated transfer connections. A leak, drain or shared fill point must not allow the incompatible chemicals to mix."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        266,
+        "Chemical feed systems",
+        {
+          "question": "A sodium hypochlorite pump loses output as gas collects in its head. The suction line is leak-free and the gas forms in the stored solution. What explains the gas binding?"
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        269,
+        "Chemical feed systems"
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        273,
+        "Pumps, hydraulics and maintenance",
+        {
+          "question": "Why should the net positive suction head available to a centrifugal pump exceed its required NPSH by an appropriate margin?",
+          "options": [
+            "To reduce motor speed at fixed frequency",
+            "To reduce the risk of vapor formation and cavitation",
+            "To increase the diameter of the suction pipe",
+            "To prevent reverse motor rotation"
+          ],
+          "explanation": "Pressure decreases as liquid approaches the impeller eye. Adequate suction head above vapor pressure, including the specified margin, limits cavitation."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        278,
+        "Pumps, hydraulics and maintenance",
+        {
+          "options": [
+            "It eliminates the need for a liquid film",
+            "It increases suction lift",
+            "It raises the developed head",
+            "It generally permits much less external leakage"
+          ],
+          "explanation": "Conventional packing typically needs controlled leakage for cooling. Mechanical seals generally leak far less externally and still require the specified cooling and lubrication."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        280,
+        "Pumps, hydraulics and maintenance",
+        {
+          "explanation": "A discharge check valve is designed to prevent reverse flow. It is insufficient by itself for hazardous energy isolation during maintenance."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        281,
+        "Pumps, hydraulics and maintenance",
+        {
+          "question": "A shutdown study attributes a pressure surge to abrupt valve closure. Which design change addresses the cause?",
+          "options": [
+            "Use an engineered gradual closure sequence",
+            "Close the valve in a shorter time",
+            "Reduce the discharge pipe diameter",
+            "Raise the flow just before closure"
+          ],
+          "explanation": "Reducing the rate of velocity change can limit water hammer. Shutdown timing must be engineered for the specific line, pump and check valve."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        282,
+        "Pumps, hydraulics and maintenance"
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        287,
+        "Pumps, hydraulics and maintenance"
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        288,
+        "Pumps, hydraulics and maintenance"
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        290,
+        "Pumps, hydraulics and maintenance",
+        {
+          "question": "A grease-lubricated motor bearing with a regreasing fitting runs hot after excess grease is added. What explains this?",
+          "options": [
+            "Churning creates heat and may damage seals",
+            "Grease increases the pump discharge head",
+            "Grease lowers suction pressure",
+            "Grease raises the motor supply voltage"
+          ],
+          "explanation": "Too much grease causes churning and can damage seals. Follow the specified amount and interval. Sealed-for-life bearings typically do not accept grease."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        291,
+        "Pumps, hydraulics and maintenance",
+        {
+          "explanation": "A drive can vary motor speed to match changing flow. Verify the permitted speed range, cooling and minimum line velocity. Savings depend on the system head and operating pattern."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        292,
+        "Pumps, hydraulics and maintenance",
+        {
+          "question": "A full pipe narrows with no branches or leaks. At steady flow, how does average water velocity change?"
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        297,
+        "Pumps, hydraulics and maintenance",
+        {
+          "question": "Which valve in a pump station is normally used for full-open or full-closed service instead of throttling?",
+          "options": [
+            "A needle valve for sample flow",
+            "A pressure-reducing valve",
+            "A gate valve in the suction line",
+            "A globe valve for flow control"
+          ],
+          "explanation": "Gate valves are generally intended for open or closed service. Follow the full isolation procedure, including verification of stored energy and pressure, before pump service."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        302,
+        "Flow measurement"
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        305,
+        "Flow measurement",
+        {
+          "question": "A conventional full-bore magnetic flow meter reads erratically in a partly filled pipe. Which installation condition is needed?"
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        306,
+        "Flow measurement",
+        {
+          "explanation": "An ultrasonic unit measures round-trip echo time to find distance to the water. Use the installation elevation to obtain stage, then the applicable stage–discharge relationship for flow."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        307,
+        "Flow measurement"
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        308,
+        "Flow measurement",
+        {
+          "options": [
+            "Multiply mean velocity by the wetted cross-sectional area",
+            "Divide mean velocity by the wetted area",
+            "Multiply depth by channel length",
+            "Divide cross-sectional area by mean velocity"
+          ]
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        311,
+        "Flow measurement",
+        {
+          "question": "A Parshall flume uses its standard single-head rating with no submergence correction. What condition does that rating require?",
+          "options": [
+            "A submerged throat above the transition limit",
+            "Equal upstream and downstream water levels",
+            "Free flow within the flume’s submergence limit",
+            "Reverse flow in the approach channel"
+          ],
+          "explanation": "Excessive downstream head invalidates the free-flow relationship. Check the limit for this flume size. Submerged measurements may require a second head reading and a different calculation."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        312,
+        "Flow measurement"
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        316,
+        "Laboratory and administration"
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        320,
+        "Laboratory and administration",
+        {
+          "question": "A membrane dissolved oxygen probe passes inspection. Which step establishes its response before testing?",
+          "options": [
+            "Filter the wastewater sample",
+            "Calibrate the probe using the approved method",
+            "Acidify the sample",
+            "Heat the sample to boiling"
+          ],
+          "explanation": "Follow the instrument and method requirements for calibration, temperature and pressure compensation. Allow the probe to stabilize and provide the specified flow across its membrane."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        323,
+        "Laboratory and administration",
+        {
+          "explanation": "Use fresh buffers with known pH that bracket the expected sample range. Rinse between buffers and check calibration acceptance before testing."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        326,
+        "Laboratory and administration",
+        {
+          "question": "A plant is reviewing what its NPDES discharge permit controls. Which requirement belongs in that permit?",
+          "explanation": "An NPDES permit governs the discharge, including applicable effluent limits, monitoring locations, sampling and reporting requirements."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        327,
+        "Laboratory and administration",
+        {
+          "question": "The operator is preparing the DMR required by a discharge permit. Which document should be completed?",
+          "options": [
+            "Daily Maintenance Record",
+            "Diffuser Maintenance Review",
+            "Digester Methane Record",
+            "Discharge Monitoring Report"
+          ]
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        328,
+        "Laboratory and administration",
+        {
+          "question": "A sampler fails overnight. At 7 a.m. an operator collects one bottle by hand. How should that bottle be identified?",
+          "explanation": "Record the actual time and method as a grab. It cannot be labeled a daily composite. Document the sampler failure and follow the permit’s missed-sample procedure."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        329,
+        "Laboratory and administration",
+        {
+          "question": "A permit calls for a flow-weighted daily average from a sample suitable for compositing. Flow changes substantially throughout the day. Which approach fits?",
+          "explanation": "Collect larger aliquots at higher flow or equal aliquots per fixed volume of flow. Confirm the required frequency, preservation and holding time."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        330,
+        "Laboratory and administration",
+        {
+          "question": "For an ordinary NPDES effluent sample unrelated to sewage sludge, what federal minimum generally applies to its monitoring record if no extension is required?",
+          "explanation": "Under 40 CFR 122.41(j)(2), retain the sample record at least three years from sampling. The director may extend retention, the permit may require longer, and sewage sludge records have separate requirements."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        331,
+        "Laboratory and administration",
+        {
+          "question": "An operator verifies an effluent exceedance. What should be done with the result?",
+          "options": [
+            "Replace it with a passing repeat sample",
+            "Wait until the next inspection to disclose it",
+            "Report only the monthly average",
+            "Keep the result and follow the required reporting procedure"
+          ],
+          "explanation": "Preserve the original data, escalate promptly and follow permit-specific notification and reporting deadlines. Evaluate whether immediate action or accelerated reporting is required."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        334,
+        "Laboratory and administration",
+        {
+          "question": "Which measurement is most vulnerable to aeration or respiration if samples are pooled and transported for later testing?",
+          "explanation": "Dissolved oxygen can change quickly through air contact and biological activity. Follow the specified field measurement or immediate fixation procedure."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        336,
+        "Laboratory and administration",
+        {
+          "question": "Who may certify a municipal discharge monitoring report under federal NPDES signatory rules?",
+          "options": [
+            "Any employee who collected the samples",
+            "Any licensed operator who worked that day",
+            "An eligible municipal official or duly authorized representative",
+            "Any chemist who performed the analyses"
+          ],
+          "explanation": "Under 40 CFR 122.22, a municipal principal executive officer or ranking elected official may sign. A representative needs valid written authorization meeting the regulation and submitted to the director. A license or shift assignment alone is insufficient."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        338,
+        "General chemistry for wastewater",
+        {
+          "question": "How does hydrogen ion activity in a pH 5 sample compare with that in a pH 6 sample?",
+          "options": [
+            "One tenth as high",
+            "Ten times as high",
+            "Five times as high",
+            "Twice as high"
+          ],
+          "explanation": "pH is the negative base-ten logarithm of hydrogen ion activity. A drop of one pH unit means a tenfold increase in activity. Titratable acidity is a separate measurement."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        339,
+        "General chemistry for wastewater"
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        347,
+        "General chemistry for wastewater"
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        349,
+        "General chemistry for wastewater"
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        380,
+        "Basic math",
+        {
+          "question": "A round basin has a 10 ft radius. What surface area should be used for its loading calculation? Double the radius to find diameter, then use 0.785 times diameter squared.",
+          "options": [
+            "314.0 sq ft",
+            "78.5 sq ft",
+            "62.8 sq ft",
+            "400.0 sq ft"
+          ],
+          "explanation": "0.785 times diameter squared. Substituting gives 0.785 × 20 × 20 = 314.0 sq ft."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        412,
+        "Basic math",
+        {
+          "question": "A cylindrical basin has an inside radius of 10 ft. The sidewall is 12 ft high with 2 ft of freeboard. What volume is in the basin? Use 0.785 times diameter squared for area and 7.48 gal per cubic foot.",
+          "options": [
+            "23,487 gal",
+            "5,872 gal",
+            "28,185 gal",
+            "3,140 gal"
+          ],
+          "explanation": "0.785 times diameter squared times depth times 7.48. Substituting gives 0.785 × 20 × 20 × 10 × 7.48 = 23,487 gal."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        428,
+        "Basic math",
+        {
+          "question": "Of 200 preventive maintenance work orders due this month, 20 were overdue at month end. What percentage was overdue?",
+          "options": [
+            "90.0 percent",
+            "0.1 percent",
+            "10.0 percent",
+            "20.0 percent"
+          ],
+          "explanation": "Part divided by whole, times one hundred. Substituting gives 20 ÷ 200 × 100 = 10.0 percent."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        444,
+        "Basic math",
+        {
+          "question": "An alum dose increases from 12 to 18 mg/L at 0.5 MGD. How many additional pounds of alum are required per day? Use 8.34 lb per MG per mg/L.",
+          "options": [
+            "50.0 lb/day",
+            "75.1 lb/day",
+            "25.0 lb/day",
+            "3.0 lb/day"
+          ],
+          "explanation": "Flow times dose times 8.34. Substituting gives 0.5 × 6 × 8.34 = 25.0 lb/day."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        476,
+        "Basic math",
+        {
+          "question": "Rain increases inflow from 0.8 to 1.2 MGD. What additional pumping rate does the increase represent? Use 1,440 minutes per day and 1,000,000 gallons per MG.",
+          "options": [
+            "278 gpm",
+            "556 gpm",
+            "833 gpm",
+            "400 gpm"
+          ],
+          "explanation": "MGD times 1,000,000 divided by 1,440. Substituting gives 0.4 × 1000000 ÷ 1440 = 278 gpm."
+        }
+      ],
+      [
+        "pa-wastewater-treatment-part1-general",
+        486,
+        "Basic math",
+        {
+          "question": "A turbidity instrument reports 10, 20 and 8 units at three equally weighted checks. What is their arithmetic mean?",
+          "options": [
+            "10.00 units",
+            "19.00 units",
+            "12.67 units",
+            "38.00 units"
+          ],
+          "explanation": "Sum divided by the count. Substituting gives (10+20+8) ÷ 3 = 12.67 units."
+        }
+      ],
+      [
+        "abc-wastewater-treatment",
+        351,
+        "Basic math",
+        {
+          "explanation": "The wetted section is 6.0 sq ft, of which 65% is open. Divide flow by the submerged cross-sectional area multiplied by the open fraction. 7.8 ÷ (3.0 × 2.0 × 0.65) = 2.00 ft/sec. The approach velocity uses the entire wetted section."
+        }
+      ],
+      [
+        "abc-wastewater-treatment",
+        352,
+        "Basic math",
+        {
+          "explanation": "Divide the chamber water volume by the flow rate. Substituting gives 45 × 3 × 2 ÷ 6 = 45.0 sec."
+        }
+      ],
+      [
+        "abc-wastewater-treatment",
+        357,
+        "Basic math",
+        {
+          "explanation": "Multiply flow by total dynamic head and divide by the water horsepower conversion constant and the pump efficiency as a decimal. Substituting gives 450 × 44 ÷ (3960 × 0.75) = 6.67 hp."
+        }
+      ],
+      [
+        "abc-wastewater-treatment",
+        388,
+        "Basic math",
+        {
+          "explanation": "Basin volume divided by daily flow times minutes per day times the contact time factor times the chlorine residual. Substituting gives 112500 ÷ 4500000 × 1440 × 0.65 × 1.2 = 28.1 mg-min/L."
+        }
+      ],
+      [
+        "abc-wastewater-treatment",
+        389,
+        "Basic math",
+        {
+          "explanation": "Flow times dose times the conversion factor divided by the product of the available chlorine weight fraction and solution density. Substituting gives 1.8 × 5.0 × 8.34 ÷ (0.125 × 10.0) = 60.0 gal/day."
+        }
+      ],
+      [
+        "abc-wastewater-treatment",
+        401,
+        "Basic math",
+        {
+          "explanation": "Multiply the incoming dry solids mass rate by the capture fraction and divide by the cake dry solids fraction. Substituting gives 12000 × 0.95 ÷ 0.24 = 47,500 lb/day."
+        }
+      ],
+      [
+        "abc-wastewater-treatment",
+        403,
+        "Basic math",
+        {
+          "explanation": "Multiply the flow by the head and specific gravity, then divide by the horsepower conversion constant times the pump efficiency fraction. Substituting gives 120 × 44 × 1.00 ÷ (3960 × 0.65) = 2.05 hp."
+        }
+      ],
+      [
+        "abc-wastewater-treatment",
+        411,
+        "Basic math",
+        {
+          "explanation": "Multiply the measured concentration by the final diluted volume and divide by the original aliquot volume. Substituting gives 3.6 × 100 ÷ 25 = 14.4 mg/L as N."
+        }
+      ],
+      [
+        "abc-wastewater-treatment",
+        412,
+        "Basic math",
+        {
+          "explanation": "Subtract the seed control oxygen depletion multiplied by the seed volume ratio from the sample bottle oxygen depletion, then divide by the wastewater fraction of the bottle volume. Substituting gives ((8.8-3.6)-(8.9-6.9) × 0.30) ÷ (12 ÷ 300) = 115 mg/L."
+        }
+      ],
+      [
+        "abc-wastewater-treatment",
+        430,
+        "Basic math",
+        {
+          "question": "A well-mixed sample isolated from re-aeration drops from 8.2 to 2.2 mg/L of dissolved oxygen over 10 minutes. What is the average oxygen uptake rate?",
+          "explanation": "Uptake rate (mg/L/min) = DO drop (mg/L) ÷ time (min). Substituting gives (8.2 - 2.2)  ÷  10 = 0.60 mg/L/min."
+        }
+      ],
+      [
+        "abc-wastewater-treatment",
+        467,
+        "Basic math",
+        {
+          "explanation": "Available chlorine (lb) = product mass (lb) × available chlorine fraction. Substituting gives 50  ×  0.65 = 32.5 pounds."
+        }
+      ],
+      [
+        "abc-wastewater-treatment",
+        476,
+        "Basic math",
+        {
+          "explanation": "Percent solids (%) = dry solids ÷ wet sludge × 100. Substituting gives 480  ÷  12000  ×  100 = 4.0 percent."
+        }
+      ],
+      [
+        "abc-wastewater-treatment",
+        483,
+        "Basic math",
+        {
+          "explanation": "Polymer dose (lb/ton) = polymer used (lb/day) ÷ dry solids (tons/day). Substituting gives 40  ÷  5 = 8.0 lb/ton."
+        }
+      ],
+      [
+        "abc-wastewater-treatment",
+        486,
+        "Basic math",
+        {
+          "explanation": "Capture (%) = cake solids (lb/day) ÷ feed solids (lb/day) × 100. Substituting gives 1900  ÷  2000  ×  100 = 95.0 percent."
+        }
+      ],
+      [
+        "abc-wastewater-treatment",
+        498,
+        "Basic math",
+        {
+          "question": "Duplicate TSS results are 32 mg/L and 28 mg/L, averaging 30 mg/L. What is the relative percent difference between the duplicates?",
+          "explanation": "Percent difference (%) = (higher − lower) ÷ average × 100. Substituting gives (32 - 28)  ÷  30  ×  100 = 13.3 percent."
+        }
+      ],
+      [
+        "abc-wastewater-treatment",
+        387,
+        "Basic math",
+        {
+          "explanation": "Operating basin volume divided by daily flow times minutes per day. Substituting gives 90000 ÷ 3600000 × 1440 = 36.0 min."
+        }
+      ],
+      [
+        "abc-wastewater-treatment",
+        484,
+        "Basic math",
+        {
+          "explanation": "Percent moisture (%) = 100 − percent solids. Substituting gives 100 - 22 = 78 percent."
+        }
+      ],
+      [
+        "nm-wastewater-treatment",
+        358,
+        "Basic math",
+        {
+          "explanation": "Convert the grit volume to cubic feet and divide by the treated volume in million gallons. Substituting gives 3.2 × 27 ÷ 6.0 = 14.4 cu ft/MG."
+        }
+      ],
+      [
+        "nm-wastewater-treatment",
+        404,
+        "Basic math",
+        {
+          "explanation": "Test volume divided by test duration in minutes, times run minutes per hour and total hours. Substituting gives 0.45 ÷ (90 ÷ 60) × 18 × 24 = 129.6 gal."
+        }
+      ],
+      [
+        "nm-wastewater-treatment",
+        405,
+        "Basic math",
+        {
+          "explanation": "Flow times head divided by the horsepower constant and both efficiencies as decimals, then multiplied by kilowatts per horsepower, run hours, and energy rate. Substituting gives 660 × 72 ÷ (3960 × 0.80 × 0.90) × 0.746 × 14 × 0.12 = 20.89 dollars."
+        }
+      ],
+      [
+        "de-wastewater-treatment",
+        359,
+        "Basic math",
+        {
+          "explanation": "Convert the pressure difference to feet of head, multiply by flow, then divide by the water horsepower divisor and the pump efficiency as a decimal. Substituting gives 600 × (48-8) × 2.31 ÷ (3960 × 0.75) = 18.7 hp."
+        }
+      ],
+      [
+        "de-wastewater-treatment",
+        405,
+        "Basic math",
+        {
+          "explanation": "Add the dry solids weights, divide by the combined wet sludge weight, and multiply by one hundred. Substituting gives (8000 × 3 ÷ 100+2000 × 8 ÷ 100) ÷ (8000+2000) × 100 = 4.0 %."
+        }
+      ],
+      [
+        "de-wastewater-treatment",
+        416,
+        "Basic math",
+        {
+          "explanation": "Multiply width by water depth and average velocity, then divide by cubic feet per second per million gallons per day. Substituting gives 2.5 × 1.2 × 1.8 ÷ 1.55 = 3.48 MGD."
+        }
+      ],
+      [
+        "de-wastewater-treatment",
+        417,
+        "Basic math",
+        {
+          "explanation": "Divide the required volume increase by the difference between inflow and outflow. Substituting gives 18000 ÷ (320-170) = 120 min."
+        }
+      ],
+      [
+        "il-wastewater-treatment",
+        391,
+        "Basic math",
+        {
+          "explanation": "Average UV intensity times exposure time. Substituting gives ((4.0+5.0) ÷ 2) × 8.0 = 36.0 mJ/cm2."
+        }
+      ],
+      [
+        "il-wastewater-treatment",
+        412,
+        "Basic math",
+        {
+          "explanation": "Subtract the effluent BOD load from the influent BOD load, divide by the influent load, and multiply by one hundred. Substituting gives (2.4 × 180 × 8.34-2.1 × 24 × 8.34) ÷ (2.4 × 180 × 8.34) × 100 = 88.3 percent."
+        }
+      ]
+    ]
+  }
+}
