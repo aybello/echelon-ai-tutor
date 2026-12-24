@@ -11,10 +11,11 @@ import { localTreatment } from "./localTreatment";
 import { regionalCollection } from "./regionalCollection";
 import type { Item, Module } from "./module";
 
-export const VERSION = "ww-2026-12-v4";
-// Practice expansion changes the commercial release version, while saved
-// mock receipts reference the original option positions. Keep that ordering.
-const optionOrderSeed = "ww-2026-12-v3";
+// This insert-only practice expansion leaves every original mock and option
+// position intact. Preserve the approved sales gate, proofs and saved receipts.
+export const VERSION = "ww-2026-12-v3";
+export const PRACTICE_CONTENT_REVISION = "ww-2026-12-v4";
+const optionOrderSeed = VERSION;
 type Pool = "practice" | "mock";
 type Row = ReturnType<typeof makeRow>;
 const normalize = (s: string) => s.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();

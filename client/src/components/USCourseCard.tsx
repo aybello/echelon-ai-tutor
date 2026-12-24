@@ -30,7 +30,8 @@ type CourseCardProps = {
 function describeCourse({ course, state, independent }: CourseCardProps) {
   if (independent) return {
     label: state && statePracticeBank(course.courseKey)?.stateCode === state.code ? `${state.name} course` : "Multi-state practice",
-    description: independentCourseScope[course.courseKey] ?? combinedUSWaterPracticeScope(course.courseKey) ?? "Practice questions with worked solutions, a timed mock exam and flashcards. Try 15 questions free.",
+    description: [independentCourseScope[course.courseKey], combinedUSWaterPracticeScope(course.courseKey)]
+      .filter(Boolean).join(" ") || "Practice questions with worked solutions, a timed mock exam and flashcards. Try 15 questions free.",
   };
   if (course.courseKey === "us-texas-class-d-water") return {
     label: "Texas-specific preparation",

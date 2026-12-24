@@ -2,7 +2,8 @@ import { wastewaterProductKey, wastewaterStreams, wastewaterStudyRoot, type Wast
 export { wastewaterPassName, wastewaterProductKey, wastewaterStreamForProduct, wastewaterStreams, type WastewaterStream } from "./courseRegistry";
 import { usStateIdentity, type USStateCode } from "./usStateNames";
 
-export const wastewaterVersion = "ww-2026-12-v4";
+// Compatible practice additions must not retire paid offers or saved mock slots.
+export const wastewaterVersion = "ww-2026-12-v3";
 export const wastewaterReviewRoot = "/admin/course-review/wastewater";
 
 // A path describes a curriculum, never an entitlement or an official exam

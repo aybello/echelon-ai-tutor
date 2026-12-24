@@ -60,9 +60,15 @@ describe("water treatment leak recognition", () => {
     const row = JSON.parse(readFileSync("content/us-banks/" + bank + "/questions/bank-250.json", "utf8"))[number - 1];
     const [view] = parseLearnerQuestions([{ ...row, options: JSON.stringify(row.options) }]);
     expect(view.explanation).toContain("activate the site emergency plan");
-    expect(view.explanation).toContain("designated responders");
+    expect(view.explanation).toContain("authorized responders");
+    expect(view.explanation).toContain("Leave investigation, rescue and clearance for re-entry");
+    expect(view.question).toBe("A chlorine alarm sounds near the feed room. You have no emergency response assignment. What should you do?");
     expect(view.correctIndex).toBe(row.correctIndex);
-    expect(view.options).toEqual(row.options);
+    expect(view.options).toHaveLength(4);
+    expect(view.options[view.correctIndex]).toBe("Move to safety and activate the emergency plan");
+    const legacy = usPracticeSolution(bank, number, row.explanation).explanation;
+    expect(legacy).toContain("controlled check by trained, authorized personnel");
+    expect(legacy).toContain("designated responders");
     expect(usPracticeSolution(bank, number + 1, row.explanation).explanation).toBe(row.explanation);
     expect(usPracticeSolution(bank, number, "Revised").explanation).toBe("Revised");
   });

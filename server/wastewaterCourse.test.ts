@@ -1,13 +1,16 @@
 import { nyExamProfile, nyMockVersion } from "../shared/nyExamPrep";
 import { nyMockPool, selectNYMock } from "./wastewaterCourses/nyMock";
+import { createHash } from "node:crypto";
+import originalMocks from "./wastewaterCourses/mockCompatibility.fixture.json";
+import { getCommercialAvailability } from "./commercialAvailability";
 import { decodeJwt } from "jose";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
-import { wastewaterPaths } from "../shared/wastewaterPaths";
+import { wastewaterPaths, wastewaterVersion } from "../shared/wastewaterPaths";
 import { courseSuiteRegistry, prepareCourseStudy } from "../shared/courseSuite";
 import { US_STATE_CONFIGS, usCatalogueCourses } from "../shared/usExamRouting";
 import { US_COMMERCIAL_RELEASE_KEYS } from "../shared/usCommercialRelease";
 import type { TrpcContext } from "./_core/context";
-import { banks, prompt, VERSION, validateWastewaterGrades } from "./wastewaterCourses/banks";
+import { banks, prompt, VERSION, PRACTICE_CONTENT_REVISION, validateWastewaterGrades } from "./wastewaterCourses/banks";
 import * as access from "./wastewaterCourses/access";
 import { createSignedMock } from "./signedMock";
 import { wastewaterCourseRouter } from "./routers/wastewaterCourseRouter";
@@ -71,6 +74,48 @@ afterEach(() => {
 });
 
 describe("US independent wastewater courses", () => {
+  it("expands practice without changing any published mock bytes or the approved sales gate", async () => {
+    expect(VERSION).toBe(originalMocks.version);
+    expect(wastewaterVersion).toBe("ww-2026-12-v3");
+    expect(PRACTICE_CONTENT_REVISION).toBe("ww-2026-12-v4");
+    expect(Object.keys(banks).sort()).toEqual(Object.keys(originalMocks.hashes).sort());
+    for (const [key, expected] of Object.entries(originalMocks.hashes)) {
+      expect(createHash("sha256").update(JSON.stringify(banks[key]!.mock)).digest("hex"), key).toBe(expected);
+      expect(banks[key]!.practice).toHaveLength(250);
+    }
+    vi.stubEnv("US_WASTEWATER_RELEASE", "ww-2026-12-v3");
+    const select = vi.fn(() => { throw new Error("File-backed sales must not read a SQL bank"); });
+    expect(await getCommercialAvailability({ select }, [{ key: "us-ww-treatment" }, { key: "us-ww-collection" }]))
+      .toEqual([{ key: "us-ww-treatment", questionCount: 322 }, { key: "us-ww-collection", questionCount: 367 }]);
+    expect(select).not.toHaveBeenCalled();
+  });
+
+  it("resumes a real v3 attempt and restores its submitted review after the original deadline", async () => {
+    const bank = banks[scope.key]!;
+    const { rpc, input } = await paidNYTreatment();
+    const portableScope = { owner: input.owner, key: scope.key, version: "ww-2026-12-v3" } as const;
+    const legacy = createSignedMock({
+      version: "ww-2026-12-v3", issuer: "echelon:private:" + scope.key, type: "echelon-wastewater+jwt",
+      questions: 100, poolSize: bank.mock.length, guaranteed: 4, seconds: 180 * 60, passPercent: 70,
+      areas: bank.lessons.map(lesson => lesson.area), data: () => ({ mock: bank.mock }), prompt,
+      portablePractice: owner => owner.startsWith("ww-"),
+    });
+    const original = await legacy.startMock(portableScope.owner);
+    expect(await rpc.resume({ ...portableScope, ticket: original.ticket }))
+      .toMatchObject({ items: original.items, deadline: original.deadline });
+    const keys = new Map(bank.mock.map(row => [row.id, row.key]));
+    const answers = original.items.map(row => keys.get(row.id)!);
+    const submitted = await legacy.finishMock(portableScope.owner, original.ticket, answers);
+    if (submitted.status !== "submitted") throw new Error("The original in-time submission must issue a receipt");
+    expect(submitted).toMatchObject({ status: "submitted", correct: 100, passed: true });
+    vi.setSystemTime(new Date(original.deadline + 60_000));
+    expect(await rpc.review({ ...portableScope, ticket: submitted.ticket })).toEqual(submitted);
+    await expect(caller(5).rpc.review({ ...scope, owner: "5", ticket: submitted.ticket }))
+      .rejects.toMatchObject({ code: "BAD_REQUEST" });
+    await expect(rpc.review({ ...portableScope, key: other.key, ticket: submitted.ticket }))
+      .rejects.toMatchObject({ code: "BAD_REQUEST" });
+  });
+
   it("covers the 35 independent editions without registering each as its own product", () => {
     const at = new Date("2026-12-18T12:00:00Z");
     const gaps = Object.values(US_STATE_CONFIGS).flatMap(state =>
