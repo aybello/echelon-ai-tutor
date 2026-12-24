@@ -1,0 +1,52 @@
+{
+  "id": "fl-wastewater-treatment-c",
+  "bankKey": "fl-wastewater-treatment-c",
+  "itemPrefix": "FL-C-WW",
+  "version": "2026-12-24-v1-500",
+  "state": "FL",
+  "stream": "wastewater-treatment",
+  "label": "Florida Domestic Wastewater Treatment Class C",
+  "startNumber": 1,
+  "count": 500,
+  "calcCount": 150,
+  "purpose": "Practice questions for the Florida Department of Environmental Protection Class C domestic wastewater treatment plant operator examination. Original items in US units, arranged by the subject areas DEP publishes in its Operator Certification Program Handbook (July 2026). DEP publishes no weights, so module sizes are an editorial choice. Not an official exam or blueprint, and not affiliated with or endorsed by DEP.",
+  "reviewIntro": "500 original practice questions: 350 conceptual and 150 calculations, in US customary units, for the Class C domestic wastewater treatment plant operator examination. Florida rule items were written from Florida Administrative Code Chapters 62-550, 62-555, 62-600, 62-602, 62-610, 62-620, 62-640 and 62-699 as applicable. General operating items were reused from Echelon's reviewed banks where they fit a published subject area and name no other state's rules. This is a local content package, not proof of a production import.",
+  "sources": {
+    "FLHB": [
+      "Florida DEP, Operator Certification Program Handbook (July 2026), Examination Subject Area Overview",
+      "https://floridadep.gov/sites/default/files/ocp_handbook%20July%202026.pdf"
+    ],
+    "FL602": [
+      "Florida Administrative Code, Rule 62-602.300 and related sections, operator licensing",
+      "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-602-300"
+    ],
+    "FL699": [
+      "Florida Administrative Code, Rule 62-699.310 and 62-699.311, classification and staffing of plants and systems",
+      "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-699-310"
+    ],
+    "FL600": [
+      "Florida Administrative Code, Rule 62-600.420, secondary treatment limits",
+      "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-600-420"
+    ],
+    "FL600D": [
+      "Florida Administrative Code, Rule 62-600.440, disinfection levels",
+      "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-600-440"
+    ],
+    "FL610": [
+      "Florida Administrative Code, Rule 62-610.460 and related sections, reclaimed water",
+      "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-610-460"
+    ],
+    "FL600M": [
+      "Florida Administrative Code, Rule 62-600.660 and related sections, monitoring and reports",
+      "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-600-660"
+    ],
+    "FL620": [
+      "Florida Administrative Code, Rule 62-620.610, general permit conditions",
+      "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-620-610"
+    ],
+    "FL640": [
+      "Florida Administrative Code, Rule 62-640.500 to 62-640.700, biosolids",
+      "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-640-500"
+    ]
+  }
+}

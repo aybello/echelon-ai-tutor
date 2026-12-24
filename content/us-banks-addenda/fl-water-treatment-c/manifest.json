@@ -1,0 +1,53 @@
+{
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "fl-water-treatment-c",
+  "label": "Florida Class C Drinking Water Treatment — Independent Practice",
+  "live": {
+    "count": 150,
+    "sha256": "f8daced3559bd47401f81ea2ef8578349286ee98cab391b5c7a811b3579ba8fe"
+  },
+  "file": "questions/addendum-151-500.json",
+  "numberRange": {
+    "start": 151,
+    "end": 500
+  },
+  "count": 350,
+  "calculations": 114,
+  "fullBankCount": 500,
+  "sha256": "0eab088aebf168de22bdad758512dde7d972c6be08e045b8440a503372b1a783",
+  "modules": {
+    "Regulations": 37,
+    "Clarification and Sedimentation": 12,
+    "Softening": 11,
+    "Safety and Security": 10,
+    "Corrosion Control": 10,
+    "Distribution": 14,
+    "Aeration": 7,
+    "Coagulation and Flocculation": 19,
+    "Source Water": 24,
+    "Filtration": 26,
+    "Facility Operation and Maintenance": 12,
+    "Iron and Manganese Control": 8,
+    "Water Process": 8,
+    "Disinfection and Disinfection Byproducts": 40,
+    "Equipment Evaluation and Operation": 24,
+    "Reservoir and Well-Field Management": 13,
+    "Laboratory Sampling, Analysis and Interpretation": 22,
+    "Mathematics": 53
+  },
+  "difficulty": {
+    "easy": 50,
+    "medium": 240,
+    "hard": 60
+  },
+  "answerPositions": [
+    88,
+    87,
+    88,
+    87
+  ],
+  "cues": {
+    "longestRate": 0.3347457627118644,
+    "shortestRate": 0.05508474576271186
+  }
+}

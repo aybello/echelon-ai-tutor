@@ -1,0 +1,29 @@
+{
+  "id": "fl-water-distribution-l3",
+  "sources": {
+    "FL602": [
+      "Florida Administrative Code, Rule 62-602.300 and related sections, operator licensing",
+      "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-602-300"
+    ],
+    "FL699": [
+      "Florida Administrative Code, Rule 62-699.310 and 62-699.311, classification and staffing of plants and systems",
+      "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-699-310"
+    ],
+    "FL555": [
+      "Florida Administrative Code, Rule 62-555.350, operation and maintenance of public water systems",
+      "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-555-350"
+    ],
+    "FL555M": [
+      "Florida Administrative Code, Rule 62-555.345 and 62-555.340, clearing mains and tanks for service",
+      "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-555-340"
+    ],
+    "FL555S": [
+      "Florida Administrative Code, Rule 62-555.314, separation of mains from sewers",
+      "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-555-314"
+    ],
+    "FL555B": [
+      "Florida Administrative Code, Rule 62-555.360, cross-connection control",
+      "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-555-360"
+    ]
+  }
+}

@@ -1,0 +1,237 @@
+# Florida Water Distribution Level 2: calculation items
+
+@Administrative Duties|FLHB|Cost of water production math
+A system produces 2.5 MG at a production cost of $220 per MG. What is the production cost in dollars?|Cost = volume in MG times unit cost|2.5*220|dollars|2|88.00,222.50,1375.00|m
+A system produces 1,500 thousand gallons at $0.95 per thousand gallons. What is the production cost in dollars?|Cost = thousand-gallon units times unit cost|1500*0.95|dollars|2|1578.95,0.63,2850.00|m
+A system produces 36 MG in a month at $200 per MG. What is the monthly production cost in dollars?|Cost = volume in MG times unit cost|36*200|dollars|2|0.18,236.00,3600.00|m
+
+@Administrative Duties|FLHB|Production cost and compliance-average math
+A system produces 1.8 MG of water at a production cost of 95 dollars per MG. What is the daily production cost?|Cost = volume in MG times cost per MG|1.8*95|dollars|2|52.78,170.00,190.00|m
+A plant spends 4,800 dollars to produce 6,000 thousand gallons. What is the unit cost in dollars per thousand gallons?|Unit cost = total cost divided by thousands of gallons|4800/6000|dollars/kgal|2|1.25,8.00,0.08|h
+Four quarterly by-product results are 62, 70, 58 and 66 ug/L. What is the running annual average in ug/L?|Average = sum of the four quarters divided by 4|(62+70+58+66)/4|ug/L|1|256.0,60.0,66.0|m
+
+@Install Equipment|FLHB|Pipe volume, capacity, velocity and thrust math
+A 10-inch cap (10 in) holds back 110 psi. Use thrust = pressure x 0.785 x D squared with D in inches. What is the thrust on the cap in lb?|Thrust = pressure times 0.785 times diameter squared|110*0.785*10*10|lb|0|863,10000,7850|h
+A thrust of 15,000 lb must bear on soil rated 2,500 lb/ft2. What bearing area in ft2 is needed?|Area = thrust divided by soil bearing value|15000/2500|ft2|2|0.17,2.50,10.00|m
+A trench is 140 ft long, 3 ft wide and 6 ft deep. What is its volume in cubic feet?|Volume = length times width times depth|140*3*6|ft3|0|420,840,25200|e
+A trench is 160 ft long, 3 ft wide and 5.5 ft deep. Use 27 ft3 per cubic yard. What is its volume in cubic yards?|Cubic yards = (length times width times depth) divided by 27|160*3*5.5/27|yd3|2|2640.00,1320.00,9.78|h
+An 8-inch main (8/12 ft) is 2,000 ft long. Use 0.785 x D squared x length x 7.48 gal/ft3. How many gallons does it hold?|Volume = 0.785 times diameter squared times length times 7.48|0.785*(8/12)*(8/12)*2000*7.48|gal|0|10439,696,3480|m
+How many gallons flush three volumes of a 900 ft run of 6-inch main (0.5 ft)? Use 0.785 x D squared x length x 7.48 gal/ft3.|Gallons = 3 times 0.785 times diameter squared times length times 7.48|3*0.785*0.5*0.5*900*7.48|gal|0|1321,7927,660|m
+A 1,500 ft run of 10-inch main (10/12 ft) is flushed one volume at 700 gpm. Use 0.785 x D squared x length x 7.48 gal/ft3. How many minutes does it take?|Time = main volume in gallons divided by flow|0.785*(10/12)*(10/12)*1500*7.48/700|min|2|87.38,0.87,1.75|h
+
+@Install Equipment|FLHB|Pipe capacity, velocity and thrust math
+A 16-inch isolation valve (16 in) holds back 70 psi. Use force = pressure x 0.785 x D squared with D in inches. What is the force on the valve face in lb?|Force = pressure times 0.785 times diameter squared|70*0.785*16*16|lb|1|201.0,18060.0,1757.6|h
+What is the volume of one foot of 8-inch main (8/12 ft) in gallons? Use 0.785 x D squared x 1 x 7.48 gal/ft3.|Volume = 0.785 times diameter squared times 7.48|0.785*(8/12)*(8/12)*1*7.48|gal|2|0.35,19.57,0.03|m
+
+@Install Equipment|FLHB|Additional pipe volume, trench and loss math
+A main zone produces 7.5 MG and 0.9 MG is non-revenue water. What is the loss rate in percent?|Loss percent = non-revenue water divided by produced times 100|0.9/7.5*100|%|1|88.0,0.9,8.3|h
+
+@Install Equipment|FLHB|Trench volume
+A trench is 100 ft long, 3 ft wide and 5 ft deep. What is the volume of the trench in ft3?|Volume = length times width times depth|100*3*5|ft3|0|300,108,55|m
+A trench is 60 ft long, 2.5 ft wide and 4 ft deep. Use 27 ft3 = 1 yd3. How many cubic yards of soil are removed?|Cubic yards = length times width times depth divided by 27|60*2.5*4/27|yd3|2|600,80.21,66.67|m
+A trench is 45 ft long and 2.5 ft wide. A bedding layer 6 inches (0.5 ft) deep is placed along its full length and width. Use 27 ft3 = 1 yd3. How many cubic yards of bedding material are needed?|Bedding in yd3 = length times width times layer depth divided by 27|45*2.5*0.5/27|yd3|2|56.25,16.67,7.52|h
+
+@Install Equipment|FLHB|Volume, fill, thrust and trench
+A trench is dug 6 ft deep and backfilled in 1-ft lifts. How many lifts are placed?|Lifts = depth divided by lift thickness|6/1|lifts|0|3,12,36|e
+A dead end on a 12-inch main sees 150 psi. The end area is 0.785 times diameter squared in square inches. What thrust force acts on it?|Thrust = pressure times end area in square inches|150*0.785*12*12|lb|0|1130,169560,1695|h
+A bedding layer 100 ft long, 2 ft wide, and 0.5 ft deep is placed. How many cubic yards of sand are needed?|Cubic yards = length times width times depth divided by 27|100*2*0.5/27|cu yd|2|100.00,37.04,0.37|m
+
+@Maintain Equipment|FLHB|Hydrant flushing flow and volume
+A pump delivers 1,200 gpm against 90 ft of head at 80% efficiency. What is the brake horsepower?|bhp = flow (gpm) × head (ft) ÷ (3960 × efficiency)|1200 * 90 / (3960 * 0.80)|hp|2|32.00,36.00,38.00|h
+A feeder draws 200 mL from a graduated cylinder in 5 minutes. What is the feed rate?|feed rate (mL/min) = volume (mL) ÷ time (min)|200 / 5|mL/min|0|35,45,50|m
+
+@Maintain Equipment|FLHB|Pumps, meters and flushing
+An operator flushes a 20,000-gallon main segment at 500 gpm. How long must the flush run to move one full volume?|Time = volume divided by flow|20000/500|min|0|500,4000,25|m
+A pump delivers 300 gpm at 120 ft of head at 75% efficiency. What brake horsepower is required?|Brake HP = gpm times head divided by (3960 times efficiency)|300*120/(3960*0.75)|HP|2|9.09,121.20,1.21|h
+A meter registers 980 gallons when 1000 gallons actually passed. What is its accuracy?|Accuracy = registered divided by actual times 100|980/1000*100|%|1|102.0,20.0,9.8|m
+A pump produces 9 water horsepower while drawing 12 brake horsepower. What is its efficiency?|Efficiency = water HP divided by brake HP times 100|9/12*100|%|1|133.3,0.8,7.5|m
+A pump runs at 250 gpm for 8 hours. How many gallons does it deliver?|Volume = flow times 60 times hours|250*60*8|gal|0|2000,120,20000|e
+
+@Maintain Equipment|FLHB|Flushing volumes and unit conversions
+A hydrant flows 900 gpm for 25 minutes. Use 1 ft3 = 7.48 gal. How many cubic feet of water are discharged?|Cubic feet = gpm times minutes divided by 7.48|900*25/7.48|ft3|0|168300,22500,36|m
+
+@Disinfection|FLHB|Additional dosage, demand, CT and chloramine math
+A chlorine dose of 3.2 mg/L is fed and the residual is 0.8 mg/L. What is the chlorine demand in mg/L?|Demand = dose minus residual|3.2-0.8|mg/L|1|4.0,1.6,0.4|m
+A reservoir holds a 0.8 mg/L residual for 90 minutes of contact. What CT is achieved?|CT = residual times contact time|0.8*90|mg/L-min|0|90,112,8|h
+A 0.6 MG tank is disinfected at 14 mg/L using calcium hypochlorite that is 65% available chlorine. Use 8.34 lb/gal. How many lb of calcium hypochlorite are needed?|Pounds of product = (dose times MG times 8.34) divided by strength as a decimal|14*0.6*8.34/0.65|lb|2|70.06,45.54,165.82|h
+A system targets a 3 to 1 chlorine-to-ammonia ratio and feeds 4.2 mg/L of chlorine. How much ammonia-nitrogen in mg/L is needed?|Ammonia = chlorine divided by the ratio|4.2/3|mg/L|2|12.60,0.71,0.47|m
+A system wants 0.9 mg/L of ammonia-nitrogen at a 5 to 1 chlorine-to-ammonia ratio. How much chlorine in mg/L is needed?|Chlorine = ammonia times the ratio|0.9*5|mg/L|1|0.2,5.0,45.0|m
+How many lb of chlorine dose 0.7 MG of water at 20 mg/L? Use 8.34 lb/gal.|Pounds = concentration times volume in MG times 8.34|20*0.7*8.34|lb|2|140.11,14.01,16.68|m
+A crew adds 12 lb of chlorine to 0.2 MG of water. Use 8.34 lb/gal. What is the dose in mg/L?|Dose = pounds divided by (volume in MG times 8.34)|12/(0.2*8.34)|mg/L|2|100.08,0.14,3.60|m
+A 0.3 MG tank is dosed at 10 mg/L with a 12.5% hypochlorite solution weighing 8.34 lb/gal. Use 8.34 lb/gal for water. How many gallons of solution are needed?|Gallons = pounds of chlorine divided by (8.34 times strength as a decimal)|10*0.3*8.34/(8.34*0.125)|gal|2|3.00,200.16,0.06|h
+A 6-inch well (6/12 ft) holds water 180 ft deep. Use 0.785 x D squared x depth x 7.48 gal/ft3. How many gallons are in the well?|Volume = 0.785 times diameter squared times depth times 7.48|0.785*(6/12)*(6/12)*180*7.48|gal|0|529,18,1057|h
+A cylindrical reservoir is 55 ft in diameter and holds water 22 ft deep. Use 0.785 x D squared x depth x 7.48 gal/ft3. How many gallons does it hold?|Volume = 0.785 times diameter squared times depth times 7.48|0.785*55*55*22*7.48|gal|0|97692,260512,5230|m
+A rectangular reservoir is 110 ft long, 60 ft wide and 12 ft deep. Use 7.48 gal/ft3. How many gallons does it hold?|Volume = length times width times depth times 7.48|110*60*12*7.48|gal|0|79200,4452768,7920|m
+
+@Disinfection|FLHB|Additional disinfection dosage, volume and chloramine math
+A chlorine dose of 2.8 mg/L is fed and the residual after contact is 0.7 mg/L. What is the chlorine demand in mg/L?|Demand = dose minus residual|2.8-0.7|mg/L|1|3.5,1.4,0.4|m
+A cylindrical reservoir is 25 ft in diameter with a water depth of 30 ft. Use lateral area = 3.14 x diameter x depth. What is the wetted wall area in ft2?|Wall area = 3.14 times diameter times depth|3.14*25*30|ft2|0|785,1963,5888|h
+A rectangular tank is 70 ft long, 35 ft wide and holds water 14 ft deep. Use 7.48 gal/ft3. How many gallons does it hold?|Volume = length times width times depth times 7.48|70*35*14*7.48|gal|0|34300,512820,4900|m
+
+@Disinfection|FLHB|Dosage, demand, CT and volume math
+A residual of 1.2 mg/L is held for a contact time of 90 minutes. What is the CT value in mg/L-min?|CT = residual concentration times contact time|1.2*90|mg/L-min|0|54,216,75|h
+A target CT of 120 mg/L-min must be met with a 1.5 mg/L residual. What contact time in minutes is needed?|Contact time = target CT divided by residual|120/1.5|min|0|180,40,320|h
+How many lb of chlorine are needed to dose 0.6 MG at 28 mg/L? Use 8.34 lb/gal.|Pounds = concentration times volume in MG times 8.34|28*0.6*8.34|lb|2|16.80,233.52,0.20|m
+
+@Disinfection|FLHB|Disinfection dosage, volume and chloramination math
+How many lb of chlorine are needed to dose 0.4 MG of water at 30 mg/L? Use 8.34 lb/gal.|Pounds = concentration times volume in MG times 8.34|30*0.4*8.34|lb|2|12.00,250.20,0.14|m
+
+@Disinfection|FLHB|Additional dosage, CT and volume math
+A clearwell holds a 1.5 mg/L residual for 60 minutes of contact. What CT is achieved?|CT = residual times contact time|1.5*60|mg/L-min|0|40,61,900|h
+
+@Disinfection|FLHB|Disinfection
+A plant doses 2.9 mg/L into 0.6 MGD using a hypochlorite product that is 15 percent available chlorine. Using 8.34 pounds per gallon, how many pounds of product are needed per day?|Divide the chlorine pounds per day by the available-chlorine fraction|0.6*2.9*8.34/(15/100)|lb/day|1|14.5,2.2,1|h
+A system treats 1.2 MGD and must apply a chlorine dose of 3.9 mg/L. Using 8.34 pounds per gallon, how many pounds of chlorine are needed per day?|Pounds per day equals flow in MGD times dose in mg/L times 8.34|1.2*3.9*8.34|lb/day|1|4.7,3.9,0.6|m
+An operator adds 35 lb of chlorine to a tank holding 1.5 million gallons. Using 8.34 pounds per gallon, what dose does this produce?|Dose equals pounds added divided by volume in MG and 8.34|35/(1.5*8.34)|mg/L|2|23.33,194.6,1.4|m
+
+@Operate Equipment|FLHB|Pump efficiency, horsepower, drawdown and meter math
+A well has a static level of 130 ft and a pumping level of 180 ft. What is the drawdown in ft?|Drawdown = pumping level minus static level|180-130|ft|0|310,130,180|m
+A pump moves 500 gpm against 120 ft of head. Use WHP = gpm x head divided by 3960. What is the water horsepower?|Water horsepower = flow times head divided by 3960|500*120/3960|hp|2|60000.00,3.30,30.30|h
+A pump needs 20 water horsepower and is 75% efficient. What brake horsepower in hp is required?|Brake horsepower = water horsepower divided by efficiency|20/0.75|hp|2|15.00,53.33,0.04|h
+A meter registers 1,800 cubic feet of use. Use 7.48 gal per cubic foot. How many gallons is that?|Gallons = cubic feet times 7.48|1800*7.48|gal|0|241,26928,13500|m
+A feeder fills a cylinder with 300 mL in 40 seconds. What is the feed rate in mL per minute?|Rate = milliliters divided by seconds times 60|300/40*60|mL/min|0|8,18000,225|m
+A chemical feeder runs at 3.0 gallons per hour. How many gallons does it feed in 24 hours?|Gallons = rate times hours|3.0*24|gal|0|27,8,576|e
+A meter reads 596,400 cubic feet now and 589,200 cubic feet last period. How many cubic feet were used?|Use = present reading minus prior reading|596400-589200|ft3|0|1185600,589200,720|e
+A well yields 400 gpm at 50 ft of drawdown. What is the specific capacity in gpm per foot?|Specific capacity = yield divided by drawdown|400/50|gpm/ft|2|20000.00,0.13,4.00|h
+A customer used 12,000 gallons. Use 7.48 gal per cubic foot. How many cubic feet is that?|Cubic feet = gallons divided by 7.48|12000/7.48|ft3|1|89760.0,3208.6,1595.7|m
+
+@Operate Equipment|FLHB|Well drawdown, volume and meter math
+The static level is 142 ft and the pumping level is 210 ft below the reference point. What is the drawdown in ft?|Drawdown = pumping level minus static level|210-142|ft|0|352,142,210|m
+A pump delivers 600 gpm. How many gallons does it move in 30 minutes?|Gallons = flow times minutes|600*30|gal|0|20,630,1800|e
+
+@Operate Equipment|FLHB|Additional well, meter and feeder math
+A tape touches the bottom of a well at 300 ft. The reference point is 3 ft above the ground. What is the well depth below ground in ft?|Depth below ground = tape reading minus reference height|300-3|ft|0|303,900,99|m
+
+@Operate Equipment|FLHB|Operate Equipment
+At a booster station the discharge gauge reads 99 psi and the suction gauge reads 6 psi at the same elevation. Using 2.31 feet per psi, what head is the pump adding?|Convert the pressure rise across the pump to feet of head|(99-6)*2.31|ft|1|40.3,242.6,236.3|m
+
+@Operate Equipment|FLHB|Pump efficiency, horsepower and pumping-cost math
+A pump station draws 40 kW and runs 10 hours at $0.14 per kWh. What is the pumping cost in dollars?|Cost = power times hours times rate|40*10*0.14|dollars|2|5.60,400.00,0.56|m
+A motor draws 35 brake horsepower. Use 0.746 kW per hp. What is the power draw in kW?|Kilowatts = brake horsepower times 0.746|35*0.746|kW|2|46.92,0.75,52.22|m
+
+@Operate Equipment|FLHB|Additional horsepower, efficiency and pumping-cost math
+A pump moves 700 gpm against 140 ft of head at 78% efficiency. Use 3960. What is the brake horsepower?|Brake horsepower = (flow times head divided by 3960) divided by efficiency as a decimal|(700*140/3960)/0.78|hp|2|24.75,43.75,19.31|h
+
+@System Design|FLHB|Additional pressure, head, force and flow math
+A storage tank delivers 180,000 gal over 45 minutes. What is the average flow in gpm?|Flow = volume divided by time|180000/45|gpm|0|3600,4400,8100|m
+
+@System Design|FLHB|Volume, flow and velocity math
+A zone serves 1,800 people at a per-capita demand of 150 gal per person per day. What is the total demand in gpd?|Demand = population times per-capita use|1800*150|gpd|0|12,1950,27000|m
+A pressure zone uses 350 gpm steadily. How many gallons are used over 8 hours?|Gallons = flow times 60 times hours|350*60*8|gal|0|2800,168060,21000|m
+
+@System Design|FLHB|Hydraulic gradient, head and velocity math
+A main loses 24 ft of head over a 4,000 ft run. What is the hydraulic gradient in ft per 1,000 ft?|Gradient = head loss divided by length times 1000|24/4000*1000|ft/1000ft|1|166.7,0.6,12.0|h
+A gauge reads 70 psi. Use 1 psi = 2.31 ft of head. How many feet of head does this equal?|Feet of head = psi times 2.31|70*2.31|ft|1|30.3,323.4,72.3|m
+A pressure head of 200 ft is measured. Use 1 psi = 2.31 ft. What is the pressure in psi?|Psi = feet of head divided by 2.31|200/2.31|psi|1|462.0,197.7,17.3|m
+A tank water surface is 160 ft above a gauge. Use 0.433 psi per foot of water. What is the static pressure in psi?|Psi = height in feet times 0.433|160*0.433|psi|1|369.5,159.6,34.6|m
+A gauge reads 90 psi static and 66 psi while a hydrant flows. Use 2.31 ft per psi. How many feet of head are lost?|Feet lost = (static psi minus flowing psi) times 2.31|(90-66)*2.31|ft|1|10.4,381.2,24.0|h
+Water flows at 1,600 gpm through a 10-inch main (10/12 ft). Use 448.8 gpm per cfs and area = 0.785 x D squared. What is the velocity in ft/s?|Velocity = flow in cfs divided by pipe area|1600/448.8/(0.785*(10/12)*(10/12))|ft/s|2|3.57,16.35,0.07|h
+What flow in gpm moves at 3.5 ft/s through a 10-inch main (10/12 ft)? Use area = 0.785 x D squared and 448.8 gpm per cfs.|Flow = area times velocity times 448.8|0.785*(10/12)*(10/12)*3.5*448.8|gpm|1|244.7,2447.9,1.9|m
+
+@System Design|FLHB|Additional hydraulic gradient, head, velocity and force math
+A tank surface is at elevation 1680 ft and a hydrant is at 1500 ft. Use 0.433 psi per foot. What is the static pressure at the hydrant in psi?|Psi = (tank elevation minus hydrant elevation) times 0.433|(1680-1500)*0.433|psi|2|180.00,415.68,54.00|h
+
+@System Design|FLHB|Pressure, head, flow and velocity
+Average demand is 0.5 MGD and the peak factor is 2.5. What is the peak-day demand?|Peak = average times peak factor|0.5*2.5|MGD|2|0.20,3.00,5.00|m
+A system stores 500,000 gallons and uses 80,000 gallons per day. How many days of supply is that?|Days = storage divided by daily use|500000/80000|days|2|0.16,62.50,6.00|m
+
+@System Design|FLHB|Additional gradient, head, velocity and force math
+The hydraulic grade line falls from elevation 560 ft to 545 ft over 5,000 ft. What is the gradient in ft per 1000 ft?|Gradient = head loss divided by length, expressed per 1000 ft|(560-545)/5000*1000|ft per 1000 ft|1|0.3,333.3,15.0|h
+A main loses 24 ft of head over a 4,000 ft run. What is the hydraulic gradient in ft per 1000 ft?|Gradient = head loss divided by length, expressed per 1000 ft|24/4000*1000|ft per 1000 ft|1|0.6,166.7,96.0|h
+
+@System Design|FLHB|System Design
+Water moves at 4.5 ft/s through a 6-inch main. Using a pipe area of 0.785 times the diameter squared and 448.8 gpm per cubic foot per second, what flow does this represent?|Flow equals velocity times pipe area in square feet, converted to gpm|4.5*0.785*0.5*0.5*448.8|gpm|0|57074,1,53|m
+A pressure gauge on a main reads 72 psi. Using 2.31 feet of head per psi, what is the equivalent head in feet of water?|Head in feet equals pressure in psi times 2.31|72*2.31|ft|1|31.2,81.4,183|e
+An operator applies a chlorine dose of 4.1 mg/L and measures a residual of 1.1 mg/L after the contact period. What chlorine demand did the water exert?|Chlorine demand equals dose applied minus residual measured|4.1-1.1|mg/L|1|5.2,4.5,0.3|e
+
+@Math|FLHB|Pressure, head, velocity and force math
+A tank surface is at elevation 1380 ft and a hydrant is at 1210 ft. Use 0.433 psi per foot. What is the static pressure at the hydrant in psi?|Psi = (tank elevation minus hydrant elevation) times 0.433|(1380-1210)*0.433|psi|1|170.0,392.7,62.3|h
+What is the face area of a 12-inch valve disc in square inches? Use area = 0.785 x D squared.|Area = 0.785 times diameter squared|0.785*12*12|in2|2|37.68,144.00,9.42|m
+A reservoir delivers 200,000 gal over 40 minutes. What is the average flow in gpm?|Flow = volume divided by time|200000/40|gpm|0|8000000,4950,500|m
+What is the cross-section area of an 8-inch (8/12 ft) pipe in ft2? Use area = 0.785 x D squared.|Area = 0.785 times diameter squared|0.785*(8/12)*(8/12)|ft2|3|1.396,0.524,0.087|m
+A column of water 96 ft deep sits above a gauge. Use 0.433 psi per foot. What pressure in psi does it produce?|Psi = depth times 0.433|96*0.433|psi|1|221.7,95.6,20.8|m
+
+@Math|FLHB|Velocity, specific capacity, well depth and pressure-depth math
+A 6-inch main (0.5 ft) is flushed at 650 gpm. Use 448.8 gpm per cfs and area = 0.785 x D squared. What is the flushing velocity in ft/s?|Velocity = flow in cfs divided by pipe area|650/448.8/(0.785*0.5*0.5)|ft/s|2|1.45,29.52,0.09|h
+A gauge reads 30 psi at a well. Use 0.433 psi per foot of water. What depth of water in ft is above the gauge?|Depth = psi divided by 0.433|30/0.433|ft|1|13.0,138.6,60.0|h
+A gauge reads 24 psi at a point. Use 1 psi = 2.31 ft. What is the equivalent depth of water in ft?|Depth = psi times 2.31|24*2.31|ft|1|10.4,110.9,51.9|m
+
+@Math|FLHB|Additional pressure, head, force and flow math
+A pressure head of 165 ft is measured in the system. Use 1 psi = 2.31 ft. What is the pressure in psi?|Psi = feet of head divided by 2.31|165/2.31|psi|2|381.15,162.69,82.50|m
+A tank surface is at elevation 1620 ft and a hydrant is at 1455 ft. Use 0.433 psi per foot. What is the static pressure at the hydrant in psi?|Psi = (tank elevation minus hydrant elevation) times 0.433|(1620-1455)*0.433|psi|2|165.00,381.15,54.00|h
+What flow in gpm gives 4 ft/s in a 10-inch main (10/12 ft)? Use area = 0.785 x D squared and 448.8 gpm per cfs.|Flow = area times velocity times 448.8|0.785*(10/12)*(10/12)*4*448.8|gpm|1|244.6,2447.9,2.2|m
+A map scale is 1 inch = 400 ft. A line measures 3.8 inches. What actual distance in ft does it represent?|Distance = inches times feet per inch|3.8*400|ft|0|105,1524,760|m
+A map scale is 1 inch = 75 ft. A main measures 14 inches on the map. What is its length in ft?|Distance = inches times feet per inch|14*75|ft|0|89,1125,525|m
+A main is 1,500 ft long. On a map at 1 inch = 250 ft, how many inches long is it?|Inches = length divided by feet per inch|1500/250|in|2|375000.00,0.17,12.00|m
+A pressure gauge at a well reads 28 psi above the pump. Use 0.433 psi per foot of water. What depth of water in ft is above the gauge?|Depth = psi divided by 0.433|28/0.433|ft|1|12.1,140.0,129.3|h
+
+@Math|FLHB|Additional drawdown, specific yield, horsepower and efficiency math
+A well yields 300 gpm with 25 ft of drawdown. What is the specific yield in gpm per ft?|Specific yield = well yield divided by drawdown|300/25|gpm/ft|1|7500.0,0.1,10.0|h
+A pump develops 18 water horsepower while drawing 24 brake horsepower. What is its efficiency in percent?|Efficiency percent = water horsepower divided by brake horsepower times 100|18/24*100|%|1|133.3,42.0,6.0|h
+
+@Math|FLHB|Production cost and compliance-average math
+A system collects 40 samples and 3 are positive. What percent of the samples are positive?|Percent = positives divided by total times 100|3/40*100|%|1|13.3,7.0,0.1|m
+
+@Math|FLHB|Pressure, head and force math
+A tank surface is at elevation 1420 ft and a hydrant is at 1240 ft. Use 0.433 psi per foot. What is the static pressure at the hydrant in psi?|Psi = (tank elevation minus hydrant elevation) times 0.433|(1420-1240)*0.433|psi|1|180.0,415.7,66.0|h
+
+@Math|FLHB|Map scale and pressure-to-depth math
+A gauge reads 40 psi at the base of a standpipe. Use 0.433 psi per foot. What depth of water in ft is above it?|Depth = psi divided by 0.433|40/0.433|ft|1|17.3,184.8,86.6|h
+A gauge at a tank base reads 30 psi. Use 1 psi = 2.31 ft. What is the depth of water in ft above the gauge?|Depth = psi times 2.31|30*2.31|ft|1|13.0,138.6,64.9|m
+
+@Math|FLHB|Math
+A 1787-ft run of 6-inch water main is full of water. Using 12 inches per foot, a pipe area of 0.785 times the diameter squared, and 7.48 gallons per cubic foot, what volume does the segment hold?|Volume equals pipe area in square feet times length times 7.48|0.785*0.5*0.5*1787*7.48|gal|0|377745,351,5246|m
+A 6-inch main carries 1515 gpm. Using 448.8 gpm per cubic foot per second and a pipe area of 0.785 times the diameter squared, what is the average velocity?|Velocity equals flow in cubic feet per second divided by pipe area in square feet|(1515/448.8)/(0.785*0.5*0.5)|ft/s|2|0.12,0.66,27.52|m
+A chlorinator feeds 59 lb/day of chlorine into a flow of 4.2 MGD. Using 8.34 pounds per gallon, what dose does this deliver?|Dose in mg/L equals pounds per day divided by flow in MGD and 8.34|59/(4.2*8.34)|mg/L|2|14.05,117.16,3.37|m
+A pump moves 421 gpm against 152 ft of head at 60 percent pump efficiency. Using a water horsepower divisor of 3960, what brake horsepower is required?|Divide the water horsepower by the pump efficiency expressed as a decimal|421*152/(3960*60/100)|hp|1|16.2,9.7,0.3|h
+A pipe trench is 168 ft long, 2 ft wide, and 9 ft deep. Using 27 cubic feet per cubic yard, how many cubic yards of soil must be removed?|Volume in cubic yards equals length times width times depth divided by 27|168*2*9/27|cu yd|1|3024,1008,336|m
+A circular tank is 72 ft across. Using an area of 0.785 times the diameter squared, what is the area of its floor?|Area equals 0.785 times the diameter squared|0.785*72*72|sq ft|0|16278,113,57|e
+Water leaves a contact basin with a free chlorine residual of 1.6 mg/L after a contact time of 38 minutes. What CT value does this provide?|CT equals residual concentration times contact time|1.6*38|mg/L-min|1|39.6,23.8,30.4|m
+A well pump runs 3.5 hours at 905 gpm. Using 60 minutes per hour, how many gallons does it deliver during that period?|Multiply the pumping rate by the run time in minutes|905*3.5*60|gal|0|3168,76020,25408|e
+A source pumps a steady 1837 gpm. Using 1440 minutes per day and 1,000,000 gallons per million gallons, what is the flow in MGD?|Multiply gpm by 1440 minutes per day and divide by one million|1837*1440/1000000|MGD|3|0.354,26.453,0.11|e
+A system produced 1234 million gallons in a year and billed customers for 465 million gallons. What percent of the water produced was not billed?|Subtract billed from produced, divide by produced, and multiply by 100|(1234-465)/1234*100|percent|1|37.7,165.4,0.6|m
+A cylindrical storage tank is 73 ft in diameter and holds water to a depth of 31 ft. Using 7.48 gallons per cubic foot and a tank area of 0.785 times the diameter squared, what is the stored volume?|Volume equals 0.785 times diameter squared times depth, converted to gallons|0.785*73*73*31*7.48|gal|0|13288,1235689,129681|m
+A hardness test reports 237 mg/L as calcium carbonate. Using 17.1 mg/L per grain per gallon, what is the hardness in grains per gallon?|Divide the concentration in mg/L by 17.1|237/17.1|gpg|1|4052.7,31.7,4.1|e
+A rectangular clearwell measures 78 ft long, 36 ft wide, and 11 ft deep. Using 7.48 gallons per cubic foot, how many gallons does it hold when full?|Volume equals length times width times depth, converted to gallons|78*36*11*7.48|gal|0|30888,21004,24247|e
+A pump delivers 1206 gpm against a total head of 137 ft. Using a water horsepower divisor of 3960, what is the water horsepower?|Water horsepower equals flow in gpm times head in feet divided by 3960|1206*137/3960|hp|2|5.01,55.93,34859.56|m
+A 62-ft diameter tank must rise 6 ft while the net fill rate is 303 gpm. Using a tank area of 0.785 times the diameter squared and 7.48 gallons per cubic foot, how long will that take?|Divide the volume of the level change in gallons by the net fill rate|0.785*62*62*6*7.48/303|min|1|59.8,7.4,569.4|h
+
+@Math|FLHB|Water loss, production cost and planning math
+A system produces 5.0 MG and bills 4.4 MG. What is the water loss rate in percent?|Loss rate = (produced minus billed) divided by produced times 100|(5.0-4.4)/5.0*100|percent|1|88.0,0.6,13.6|h
+A system produces 6.2 MG and bills 5.5 MG. What is the unaccounted-for volume in MG?|Unaccounted volume = produced minus billed|6.2-5.5|MG|2|11.70,5.50,6.20|m
+It costs $4,800 to produce 3.0 MG. What is the unit production cost in dollars per MG?|Unit cost = total cost divided by volume in MG|4800/3.0|dollars/MG|2|14400.00,0.63,1584.00|m
+It costs $2,100 to produce 1,500 thousand gallons. What is the unit cost in dollars per thousand gallons?|Unit cost = total cost divided by thousand-gallon units|2100/1500|dollars/kgal|2|0.71,3150000.00,2.80|m
+A projected population of 12,000 uses 165 gal per person per day. What is the projected demand in gpd?|Demand = population times per-capita use|12000*165|gpd|0|73,12165,198000|m
+A population of 18,000 grows 3% in a year. What is the projected population next year?|Projected = present population times growth factor|18000*1.03|people|0|540,17476,55620|m
+A 20 kW pump runs all 8,760 hours of a year at $0.12 per kWh. What is the annual energy cost in dollars?|Cost = power times hours times rate|20*8760*0.12|dollars|2|175200.00,2102.40,42048.00|h
+Labor is $420,000 of a $600,000 operating budget. What percent of the budget is labor?|Percent = labor divided by total budget times 100|420000/600000*100|percent|1|142.9,30.0,7.0|m
+A system bills 88% of the 5.0 MG it produces. What volume in MG is billed?|Billed volume = produced times billed fraction|5.0*0.88|MG|2|0.18,5.68,8.80|m
+
+@Math|FLHB|Water loss and pipe volume math
+A system loses an estimated 36,000 gpd across 12 miles of main. What is the loss per mile in gpd?|Loss per mile = total loss divided by miles|36000/12|gpd/mile|0|432000,2988,300|m
+A leak runs at 15 gpm. How many gallons are lost per day?|Gallons per day = flow times 1440 minutes|15*1440|gpd|0|900,21615,10800|m
+
+@Math|FLHB|Additional horsepower, efficiency and pumping-cost math
+A pump draws 30 brake horsepower and runs 10 hours. Use 0.746 kW per hp. How many kWh does it use?|Energy = horsepower times 0.746 times hours|30*0.746*10|kWh|1|402.2,22.4,300.0|h
+A pump uses 224 kWh of energy at a power cost of 0.14 dollars per kWh. What is the energy cost?|Cost = kWh times cost per kWh|224*0.14|dollars|2|1600.00,3.14,22.40|m
+A well yields 400 gpm with 32 ft of drawdown. What is the specific capacity in gpm per ft?|Specific capacity = well yield divided by drawdown|400/32|gpm/ft|1|12800.0,0.1,11.25|h
+
+@Math|FLHB|Water loss, production cost, future-needs and planning math
+A system produces 6.0 MG and bills 5.4 MG. What is the non-revenue water volume in MG?|Non-revenue water = produced minus billed|6.0-5.4|MG|1|5.4,11.4,0.1|m
+A plant produces 2.2 MG at a production cost of 105 dollars per MG. What is the daily production cost?|Cost = volume in MG times cost per MG|2.2*105|dollars|2|210.00,242.00,47.73|m
+A system plans for 30,000 people at 150 gallons per person per day. What is the projected demand in gpd?|Demand = population times per-capita use|30000*150|gpd|0|200,4500,3000000|m
+A plant produces 2.0 MG per day at 80 dollars per MG. What is the annual production cost over 365 days?|Annual cost = daily volume in MG times cost per MG times 365|2.0*80*365|dollars|0|584,146000,730|h
+A system reports 48 of 50 required samples collected on time. What percent is that?|Percent = collected divided by required times 100|48/50*100|%|1|104.2,2.0,0.96|m
+
+@Math|FLHB|Chlorine demand, dosage and volume
+A tank contains 0.25 MG of water. For this calculation, use a chlorine dose of 10 mg/L and a hypochlorite solution containing 12.5% available chlorine by weight. Assume 8.34 lb/gal for both water and solution. How many gallons of solution are needed?|Gallons = pounds of chlorine needed divided by (8.34 times percent strength as a decimal)|10*0.25*8.34/(8.34*0.125)|gal|2|2.50,166.80,0.05|h
+A well casing has a 6-inch diameter (0.5 ft) and holds water 85 ft deep. Use volume = 0.785 × D² × depth × 7.48 gal/ft³. How many gallons of water are in the well?|Volume = 0.785 times diameter squared times depth times 7.48|0.785*0.5*0.5*85*7.48|gal|0|250,499,17969|h
+Measured from the top of the casing, the bottom of a well is 240 ft down and the water surface is 118 ft down. What is the height of the water column in ft?|Water depth = total well depth minus depth to water|240-118|ft|0|358,118,240|m
+An 8-inch well (8/12 ft) holds water 100 ft deep. Use 0.785 × D² × depth × 7.48 gal/ft³ for volume, a chlorine dose of 50 mg/L, and a hypochlorite solution containing 5% available chlorine by weight. Assume 8.34 lb/gal for the solution. How many gallons of solution are needed?|Gallons = well volume in MG times dose times 8.34 divided by (8.34 times strength)|0.785*(8/12)*(8/12)*100*7.48*50*8.34/1000000/(8.34*0.05)|gal|2|0.11,1.04,0.01|h
+A tank contains 0.3 MG of water. For a chlorine dose of 10 mg/L using calcium hypochlorite that is 65% available chlorine by weight, how many lb of product are needed? Use 8.34 lb/gal.|Pounds of product = (dose times MG times 8.34) divided by strength as a decimal|10*0.3*8.34/0.65|lb|2|25.02,16.26,0.38|h
+A 12-inch main (1.0 ft diameter) is 1,500 ft long. Use 0.785 × D² × length × 7.48 gal/ft³ for volume, a chlorine dose of 25 mg/L, and a hypochlorite solution containing 5% available chlorine by weight. Assume 8.34 lb/gal for the solution. How many gallons of solution are needed?|Gallons = pipe volume in MG times dose times 8.34 divided by (8.34 times strength)|0.785*1*1*1500*7.48*25/1000000/0.05|gal|2|0.22,17.62,0.01|h
+
+@Math|FLHB|Well depth, flushing velocity and flushing volume
+A weighted tape touches the bottom of a well at the 312 ft mark. The reference point is 3 ft above the ground surface. What is the well depth below ground in ft?|Depth below ground = tape reading minus height of reference point above ground|312-3|ft|0|315,104,936|m
+The static water level in a well is 112 ft below the reference point. While the pump runs, the water level is 148 ft below that point. What is the drawdown in ft?|Drawdown = pumping level minus static level|148-112|ft|0|260,148,112|m
+How many gallons are needed to flush three volumes of a 1,000 ft run of 6-inch main (0.5 ft)? Use volume = 0.785 × D² × length × 7.48 gal/ft³.|Gallons = 3 times 0.785 times diameter squared times length times 7.48|3*0.785*0.5*0.5*1000*7.48|gal|0|1468,17615,589|m

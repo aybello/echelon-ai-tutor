@@ -1,0 +1,46 @@
+{
+  "status": "validated-local-candidate-not-imported",
+  "bankKey": "fl-water-distribution-l3",
+  "label": "Florida Water Distribution System Operator, Level 3 (DEP)",
+  "live": {
+    "count": 150,
+    "sha256": "3e03bc9e0fdfaa3ba954ce6964217e6d835ff7755f7e9cb08ab5361350a1251e"
+  },
+  "file": "questions/addendum-151-500.json",
+  "numberRange": {
+    "start": 151,
+    "end": 500
+  },
+  "count": 350,
+  "calculations": 114,
+  "fullBankCount": 500,
+  "sha256": "556a83f2734996c45cb600feb75ecbba188dc8d9e1d7ab09ba8952630923f84b",
+  "modules": {
+    "Drinking water regulations": 46,
+    "Install equipment": 27,
+    "System inspection": 20,
+    "Administrative duties": 17,
+    "Perform safety and security procedures": 17,
+    "System design": 28,
+    "Water quality": 24,
+    "Maintain equipment": 27,
+    "Disinfection": 46,
+    "Operate equipment": 30,
+    "Math": 68
+  },
+  "difficulty": {
+    "medium": 216,
+    "easy": 73,
+    "hard": 61
+  },
+  "answerPositions": [
+    88,
+    87,
+    87,
+    88
+  ],
+  "cues": {
+    "longestRate": 0.2627118644067797,
+    "shortestRate": 0.1864406779661017
+  }
+}
