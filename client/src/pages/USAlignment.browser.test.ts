@@ -807,3 +807,62 @@ it("shows the Nevada grade and links only confirmed wastewater treatment course 
       `https://echelonpass.com/courses/wpi-class${level}-wastewater?country=US&state=NV&stream=wastewater-treatment`));
   }, "echeloninstitute.ca");
 });
+
+for (const width of [320, 1280]) it(`chooses a mock by grade without changing the course or starting a session at ${width}px`, async () => {
+  await fixture("/us/states/california?stream=water-treatment&usProduct=ca-water-treatment-t5&session_id=omit", width, async page => {
+    const finder = page.locator("#mock-exams");
+    const expand = finder.getByRole("button", { name: /Find a mock exam/ });
+    await expand.focus();
+    await page.keyboard.press("Enter");
+    expect(await expand.getAttribute("aria-expanded")).toBe("true");
+    const select = finder.getByLabel("Grade or format");
+    expect(await finder.getByRole("combobox", {name: "Course", exact: true}).inputValue()).toBe("ca-water-treatment-t5");
+    expect(await finder.locator(".usmf-action").count()).toBe(0);
+    await select.selectOption({ label: "T5 · Oral rehearsal" });
+    const preview = finder.locator(".usmf-preview");
+    expect(await preview.innerText()).toMatch(/6[\s\S]*30 min[\s\S]*Self-assessment/);
+    expect(await finder.locator(".usmf-action").getAttribute("href")).toBe("/us/mock/ca-water-treatment-t5?country=US&state=CA&grade=T5");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await finder.getByLabel("Certification stream").selectOption("water-distribution");
+    expect(await finder.locator(".usmf-action").count()).toBe(0);
+    expect(await select.isDisabled()).toBe(true);
+    expect(page.url()).toContain("usProduct=ca-water-treatment-t5");
+  }, "echelonpass.com");
+}, 30000);
+
+it.each([
+  ["new-york", "wastewater-collection", "Grade 4", "100 scored · 10 unscored", "/us/wastewater/collection?state=NY&tab=mock&grade=4"],
+  ["south-dakota", "wastewater-collection", "All classes · Full practice", "100 scored · 10 unscored", "/us/wastewater/collection?state=SD&tab=mock&grade=all"],
+  ["south-dakota", "wastewater-collection", "General practice", "General practice covers", "/us/wastewater/collection?state=SD&tab=mock&grade=general"],
+  ["michigan", "wastewater-treatment", "Class A · Written", "Part 2", "/us/mock/mi-wastewater-treatment?country=US&state=MI&grade=A"],
+  ["new-york", "water-treatment", "Standard practice", "combines grades", "/us/mock/ny-water-treatment?country=US&state=NY"],
+  ["texas", "water-treatment&usProduct=us-texas-class-d-water", "Include multiple-response questions", "Three of the 60", "/us-texas-class-d-water-mock?country=US&state=TX&grade=TX-MIX"],
+  ["pennsylvania", "water-treatment", "General practice", "Open 100-question practice", "/us/mock/pa-water-treatment?country=US&state=PA"],
+  ["pennsylvania", "water-treatment", "Pennsylvania sitting", "share one four-hour clock", "/us/mock/pa-water-treatment?country=US&state=PA"],
+])("keeps the correct exam setup and clock for %s", async (state, stream, choice, description, href) => {
+  await fixture("/us/states/" + state + "?stream=" + stream, 390, async page => {
+    const finder = page.locator("#mock-exams");
+    await finder.getByRole("button", { name: /Find a mock exam/ }).click();
+    await finder.getByLabel("Grade or format").selectOption({ label: choice });
+    expect(await finder.locator(".usmf-preview").innerText()).toContain(description);
+    expect(await finder.locator(".usmf-action").getAttribute("href")).toBe(href);
+    expect(await finder.locator(".usmf-action").count()).toBe(1);
+  }, "echelonpass.com");
+}, 30000);
+
+it.each([
+  ["michigan", "wastewater-collection", "voluntary CWEA"],
+  ["delaware", "wastewater-collection", "No separate class"],
+  ["hawaii", "wastewater-collection", "No separate class"],
+  ["montana", "wastewater-collection", "No separate class"],
+  ["virginia", "wastewater-collection", "No separate class"],
+  ["virginia", "water-distribution", "No separate class"],
+])("shows credential limits before opening %s %s practice", async (state, stream, scope) => {
+  await fixture("/us/states/" + state + "?stream=" + stream, 390, async page => {
+    const finder = page.locator("#mock-exams");
+    await finder.getByRole("button", { name: /Find a mock exam/ }).click();
+    expect(await finder.locator(".usmf-scope").innerText()).toContain(scope);
+    await finder.getByLabel("Certification stream").selectOption("water-treatment");
+    expect(await finder.locator(".usmf-scope").count()).toBe(0);
+  }, "echelonpass.com");
+}, 30000);

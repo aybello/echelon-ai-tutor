@@ -4,6 +4,7 @@ import {
   CatalogueHeading, CataloguePage, CourseCard, CourseGrid, OfficialRequirements, RegionHero, type HeroAction,
 } from "@/components/CatalogueParts";
 import { CoursePracticeCount } from "@/components/CoursePracticeCount";
+import USMockFinder from "@/components/USMockFinder";
 import USProgramSources from "@/components/USProgramSources";
 import { useOperatorInventory } from "@/hooks/useOperatorInventory";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -136,6 +137,8 @@ export default function USStatePage() {
       <CatalogueHeading title="Choose the stream and level on your exam">
         Try 15 questions free in any course. Each pass covers one course and is a one-time payment.
       </CatalogueHeading>
+      <USMockFinder key={[state.code, selected?.key, chosen?.courseKey, ny?.grade].join(":")} state={state} initialStream={selected?.key}
+        product={chosen?.courseKey} grade={ny?.grade} />
       <CourseGrid>
         {cards.map(card => (
           <CourseCard
