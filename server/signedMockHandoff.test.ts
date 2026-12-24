@@ -170,7 +170,8 @@ describe("signed paid mock transfer", () => {
     ).rejects.toMatchObject(conflict);
   });
 
-  it("binds owner, deadline and edition, validates selections, and fails closed on missing storage", async () => {
+  it.each([0, 999])("binds owner, deadline and edition, validates selections, and fails closed on missing storage at %dms", async milliseconds => {
+    vi.setSystemTime(new Date(Date.UTC(2026, 11, 19, 0, 0, 0, milliseconds)));
     const { worker, rows } = fixture();
     const a = worker();
     const { ticket, deadline } = await a.startMock(owner);
@@ -207,8 +208,12 @@ describe("signed paid mock transfer", () => {
     vi.advanceTimersByTime(1);
     const second = await a.startMock(owner);
     await a.saveTransfer(owner, second.ticket, picks);
-    vi.setSystemTime(deadline);
-    await expect(a.claimTransfer(owner, randomUUID())).rejects.toMatchObject(
+    expect(second.deadline).toBe(deadline + (milliseconds === 999 ? 1000 : 0));
+    const secondDevice = randomUUID();
+    vi.setSystemTime(second.deadline - 1);
+    expect((await a.claimTransfer(owner, secondDevice)).active.deadline).toBe(second.deadline);
+    vi.setSystemTime(second.deadline);
+    await expect(a.claimTransfer(owner, secondDevice)).rejects.toMatchObject(
       absent
     );
     expect(await a.finishMock(owner, second.ticket, picks.answers)).toEqual({
