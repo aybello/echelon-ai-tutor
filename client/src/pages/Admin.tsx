@@ -12,6 +12,7 @@ import PurchaseEmailDelivery from "@/components/PurchaseEmailDelivery";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { EmployerInsights } from "@/components/adoption/EmployerInsights";
+import { SessionBoundary } from "@/components/adoption/SessionBoundary";
 import { trpc } from "@/lib/trpc";
 import { getLoginUrl } from "@/const";
 import { Link } from "wouter";
@@ -225,6 +226,12 @@ function formatDate(d: Date | string) {
 }
 
 export default function Admin() {
+  // A cookie-replacement hint retires all private reports and drafts. A native
+  // page refresh creates a fresh auth/query cache before any workspace remount.
+  return <SessionBoundary refreshHref="/admin"><AdminWorkspace /></SessionBoundary>;
+}
+
+function AdminWorkspace() {
   usePageMeta({
     title: "Admin Dashboard",
     description: "Echelon Institute administration panel.",
