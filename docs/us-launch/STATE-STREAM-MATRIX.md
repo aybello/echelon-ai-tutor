@@ -32,7 +32,7 @@ Rule of thumb: **one foundation bank per stream**, split into multiple banks onl
 | State | WT | WD | WWT | WWC | Notes |
 |-------|----|----|-----|-----|-------|
 | Texas (TX) | built | built | built | built | **4/4.** 15 banks across A/B/C/D grades + surface/ground/dist splits; TCEQ NTK-verified. |
-| California (CA) | built | built | built | built | **4/4.** SWRCB T/D/WWT/collection. |
+| California (CA) | built | built | built | built | **4/4.** Every grade: T1–T5 (T5 is an oral exam review), D1–D5, wastewater I–V, CWEA collection 1–4. |
 | Pennsylvania (PA) | built | built | built | built | **4/4.** Origin state; WD + collection active (released), WT + WWT inactive. |
 | New Mexico (NM) | built | built | built | built | **4/4.** NMED WS (treatment) / DS (distribution) / WW (wastewater) / CS (collection). |
 | Wisconsin (WI) | built | built | built | built | **4/4.** WI DNR; collection = Subclass SS. |

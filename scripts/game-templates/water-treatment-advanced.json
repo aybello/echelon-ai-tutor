@@ -1,0 +1,346 @@
+{
+  "courseKey": "stream-water-treatment-advanced",
+  "version": "deep-us-adv-20261224-v1",
+  "sources": [
+    {
+      "id": "op-math-adv",
+      "title": "Operator math in US customary units",
+      "locator": "Standard operator formula set used on state exam conversion sheets"
+    },
+    {
+      "id": "ca-t22",
+      "title": "California Code of Regulations, Title 22, drinking water",
+      "locator": "https://www.waterboards.ca.gov/drinking_water/certlic/drinkingwater/Lawbook.html"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "uswta-ladder-hypo",
+      "revision": "r1",
+      "mode": "calculation-ladder",
+      "prompt": "Find the pounds of 12.5% hypochlorite needed each day for 2.0 MGD at a dose of 3.0 mg/L.",
+      "topicId": "disinfection-product-strength",
+      "level": "class1",
+      "assumptions": "Fictional plant: 2.0 MGD, chlorine dose 3.0 mg/L, product with 12.5% available chlorine by weight.",
+      "sourceIds": [
+        "op-math-adv"
+      ],
+      "choices": [
+        {
+          "id": "formula",
+          "prompt": "Select the right formula.",
+          "options": [
+            {
+              "id": "opt-a",
+              "label": "Product = MGD x mg/L x 8.34 x 0.125"
+            },
+            {
+              "id": "opt-b",
+              "label": "Product = (MGD x mg/L x 8.34) / 0.125"
+            }
+          ],
+          "correctOptionId": "opt-b",
+          "explanation": "Divide by the strength, because only part of the product is chlorine."
+        },
+        {
+          "id": "units",
+          "prompt": "Which units belong in it?",
+          "options": [
+            {
+              "id": "opt-a",
+              "label": "MGD, mg/L and strength as a decimal"
+            },
+            {
+              "id": "opt-b",
+              "label": "gpm, mg/L and strength as a whole number"
+            }
+          ],
+          "correctOptionId": "opt-a",
+          "explanation": "The pounds formula needs MGD and mg/L, and 12.5% is 0.125."
+        },
+        {
+          "id": "substitution",
+          "prompt": "Select the substitution.",
+          "options": [
+            {
+              "id": "opt-a",
+              "label": "2.0 x 3.0 x 8.34 x 0.125"
+            },
+            {
+              "id": "opt-b",
+              "label": "(2.0 x 3.0 x 8.34) / 0.125"
+            }
+          ],
+          "correctOptionId": "opt-b",
+          "explanation": "Find the chlorine first, then divide by 0.125."
+        }
+      ],
+      "result": {
+        "id": "result",
+        "prompt": "Enter the product needed in lb/day.",
+        "unitOptions": [
+          {
+            "id": "lb-day",
+            "label": "lb/day"
+          },
+          {
+            "id": "mg-L",
+            "label": "mg/L"
+          }
+        ],
+        "expected": "400.32",
+        "expectedUnitId": "lb-day",
+        "absoluteTolerance": "2",
+        "explanation": "Chlorine is 50.04 lb/day. 50.04 / 0.125 = 400.32 lb/day of product."
+      }
+    },
+    {
+      "id": "uswta-ladder-t10",
+      "revision": "r1",
+      "mode": "calculation-ladder",
+      "prompt": "Find the credited contact time for a 300,000 gal clearwell at 2,500 gpm with a baffling factor of 0.5.",
+      "topicId": "disinfection-contact-credit",
+      "level": "class1",
+      "assumptions": "Fictional clearwell: 300,000 gal in use, 2,500 gpm, baffling factor 0.5.",
+      "sourceIds": [
+        "op-math-adv"
+      ],
+      "choices": [
+        {
+          "id": "formula",
+          "prompt": "Select the right formula.",
+          "options": [
+            {
+              "id": "opt-a",
+              "label": "T10 = (volume / flow) / baffling factor"
+            },
+            {
+              "id": "opt-b",
+              "label": "T10 = (volume / flow) x baffling factor"
+            }
+          ],
+          "correctOptionId": "opt-b",
+          "explanation": "Poor baffling lowers the time you can claim."
+        },
+        {
+          "id": "units",
+          "prompt": "Which units belong in it?",
+          "options": [
+            {
+              "id": "opt-a",
+              "label": "Gallons and gallons per minute"
+            },
+            {
+              "id": "opt-b",
+              "label": "Gallons and MGD"
+            }
+          ],
+          "correctOptionId": "opt-a",
+          "explanation": "Gallons divided by gpm gives minutes."
+        },
+        {
+          "id": "substitution",
+          "prompt": "Select the substitution.",
+          "options": [
+            {
+              "id": "opt-a",
+              "label": "(300,000 / 2,500) / 0.5"
+            },
+            {
+              "id": "opt-b",
+              "label": "(300,000 / 2,500) x 0.5"
+            }
+          ],
+          "correctOptionId": "opt-b",
+          "explanation": "Multiply the 120 minutes by 0.5."
+        }
+      ],
+      "result": {
+        "id": "result",
+        "prompt": "Enter the credited contact time in minutes.",
+        "unitOptions": [
+          {
+            "id": "min",
+            "label": "min"
+          },
+          {
+            "id": "mg-min-L",
+            "label": "mg-min/L"
+          }
+        ],
+        "expected": "60",
+        "expectedUnitId": "min",
+        "absoluteTolerance": "0",
+        "explanation": "300,000 / 2,500 = 120 min. 120 x 0.5 = 60 min."
+      }
+    },
+    {
+      "id": "uswta-process-turbidity",
+      "revision": "r1",
+      "mode": "build-process",
+      "prompt": "One filter's effluent turbidity is rising. Order the response.",
+      "topicId": "process-filter-response",
+      "level": "class1",
+      "assumptions": "Fictional plant with several filters and filter-to-waste piping.",
+      "sourceIds": [
+        "ca-t22"
+      ],
+      "configuration": "Scope: one filter, from the first alarm to its return to service.",
+      "cards": [
+        {
+          "id": "c-1",
+          "label": "Verify the turbidity reading"
+        },
+        {
+          "id": "c-2",
+          "label": "Take the filter out of service"
+        },
+        {
+          "id": "c-3",
+          "label": "Review head loss, run time and settled water"
+        },
+        {
+          "id": "c-4",
+          "label": "Backwash and filter to waste"
+        },
+        {
+          "id": "c-5",
+          "label": "Return it to service when turbidity is low"
+        },
+        {
+          "id": "c-6",
+          "label": "Record the event and the cause"
+        }
+      ],
+      "correctOrder": [
+        "c-1",
+        "c-2",
+        "c-3",
+        "c-4",
+        "c-5",
+        "c-6"
+      ],
+      "explanation": "Confirm the reading, protect the water, find the cause, clean the filter, return it only when it is ready, then document it."
+    },
+    {
+      "id": "uswta-error-raa",
+      "revision": "r1",
+      "mode": "find-calculation-error",
+      "prompt": "Quarterly trihalomethane results at one site are 70, 90, 85 and 95 ug/L. Find the first wrong line.",
+      "topicId": "compliance-running-average-error",
+      "level": "class1",
+      "assumptions": "Fictional site; the limit is 80 ug/L (0.080 mg/L) as a running annual average.",
+      "sourceIds": [
+        "op-math-adv"
+      ],
+      "lines": [
+        {
+          "id": "l1",
+          "label": "Line 1: Average = sum of four quarters / 4"
+        },
+        {
+          "id": "l2",
+          "label": "Line 2: Sum = 70 + 90 + 85 + 95 = 340"
+        },
+        {
+          "id": "l3",
+          "label": "Line 3: 340 / 4 = 75, so the site meets the limit"
+        }
+      ],
+      "firstWrongLineId": "l3",
+      "correctedLine": "Line 3: 340 / 4 = 85, so the site is over the 80 ug/L limit",
+      "explanation": "The formula and the sum are right. 340 / 4 is 85, not 75, and 85 is over the limit."
+    },
+    {
+      "id": "uswta-evidence-alkalinity",
+      "revision": "r1",
+      "mode": "evidence-detective",
+      "prompt": "Floc has turned small and weak two days after a storm, even though alum was raised. Find the cause.",
+      "topicId": "coagulation-low-alkalinity",
+      "level": "class1",
+      "assumptions": "Fictional surface water plant that uses alum.",
+      "sourceIds": [
+        "ca-t22"
+      ],
+      "evidence": [
+        {
+          "id": "ev-1",
+          "label": "Raw alkalinity fell from 60 to 18 mg/L"
+        },
+        {
+          "id": "ev-2",
+          "label": "Alum dose rose from 20 to 45 mg/L"
+        },
+        {
+          "id": "ev-3",
+          "label": "Coagulated water pH fell to 5.4"
+        }
+      ],
+      "inference": {
+        "id": "inference",
+        "prompt": "What is limiting coagulation?",
+        "options": [
+          {
+            "id": "opt-a",
+            "label": "The filters are overloaded"
+          },
+          {
+            "id": "opt-b",
+            "label": "Not enough alkalinity to support the alum dose"
+          },
+          {
+            "id": "opt-c",
+            "label": "The flocculators are too slow"
+          }
+        ],
+        "correctOptionId": "opt-b",
+        "explanation": "Alum uses alkalinity. The higher dose used up the little that was left, so pH fell below the range where alum works."
+      },
+      "nextClue": {
+        "id": "next-clue",
+        "prompt": "Which step should you test first?",
+        "options": [
+          {
+            "id": "clue-bad",
+            "label": "Raise the alum dose again"
+          },
+          {
+            "id": "clue-good",
+            "label": "Run jar tests with added alkalinity"
+          }
+        ],
+        "correctOptionId": "clue-good",
+        "explanation": "Adding alkalinity brings pH back into range. More alum would push it lower."
+      },
+      "clueText": {
+        "clue-good": "In the jars with added alkalinity, pH holds near 6.5 and strong floc forms.",
+        "clue-bad": "More alum lowers the pH further and the floc gets worse."
+      }
+    }
+  ],
+  "missions": [
+    {
+      "id": "uswta-escape",
+      "revision": "r1",
+      "mode": "exam-escape-room",
+      "title": "Senior Treatment Escape",
+      "tasks": [
+        {
+          "taskId": "uswta-ladder-t10",
+          "revision": "r1",
+          "occurrenceId": "occ-1"
+        },
+        {
+          "taskId": "uswta-error-raa",
+          "revision": "r1",
+          "occurrenceId": "occ-2"
+        },
+        {
+          "taskId": "uswta-evidence-alkalinity",
+          "revision": "r1",
+          "occurrenceId": "occ-3"
+        }
+      ]
+    }
+  ]
+}

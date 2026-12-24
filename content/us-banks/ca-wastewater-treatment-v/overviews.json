@@ -1,0 +1,489 @@
+{
+ "Safety-program development and advanced hazards": {
+  "title": "Safety-program development and advanced hazards",
+  "intro": "Grade V questions ask you to set priorities and prove that the program works.",
+  "keyPoints": [
+   {
+    "heading": "Rank the risks",
+    "body": "Score hazards by severity and likelihood. Put money and training on the top of the list first."
+   },
+   {
+    "heading": "Proof that it works",
+    "body": "Use exposure tests, fit tests, medical checks, drills and closed corrective actions. Attendance sheets alone prove little."
+   },
+   {
+    "heading": "Electrical work",
+    "body": "An arc-flash study sets the boundary, the label and the protective equipment. The safest choice is to work on dead equipment."
+   },
+   {
+    "heading": "Gas emergencies",
+    "body": "Pre-plan the rescue with monitors, supplied air and trained people. Air in a gas-prone space can change in minutes, so test before every entry."
+   },
+   {
+    "heading": "Chemical areas",
+    "body": "Spilled polymer is very slippery. Acids, hypochlorite and bisulfite need separate storage and containment."
+   }
+  ],
+  "examTips": [
+   "Ask what would stop it from happening again.",
+   "Contractors must follow your permit rules or an equal program.",
+   "Injury counts can look good while exposure stays high."
+  ]
+ },
+ "Sampling QA/QC and advanced analysis": {
+  "title": "Sampling QA/QC and advanced analysis",
+  "intro": "You must decide whether data are good enough to act on and to certify.",
+  "keyPoints": [
+   {
+    "heading": "A complete package",
+    "body": "Calibration, blanks, duplicates, spikes and control samples together make results defensible."
+   },
+   {
+    "heading": "Precision and accuracy",
+    "body": "A wide spread in duplicates is a precision problem. Poor recovery is an accuracy or interference problem."
+   },
+   {
+    "heading": "Near the detection limit",
+    "body": "Report the qualifier and the limit. Do not report zero."
+   },
+   {
+    "heading": "Proof of nitrification",
+    "body": "Falling ammonia with a matching rise in nitrate shows ammonia was oxidized. High nitrite means it stopped halfway."
+   },
+   {
+    "heading": "Settling tests",
+    "body": "A split or layered settling pattern can mean two kinds of solids. Look under a microscope and review the process."
+   }
+  ],
+  "examTips": [
+   "Correct dissolved oxygen readings for temperature, pressure and salinity.",
+   "Preserve samples so they still match the wastewater when they are analyzed.",
+   "Investigate an outlier. Do not delete it."
+  ],
+  "formulaHint": "Relative percent difference = difference ÷ average × 100; recovery (%) = (spiked − unspiked) ÷ added × 100."
+ },
+ "Secondary and advanced treatment O&M": {
+  "title": "Secondary and advanced treatment O&M",
+  "intro": "Balance cold weather, peak flow and side streams at the same time.",
+  "keyPoints": [
+   {
+    "heading": "Cold weather",
+    "body": "Nitrifiers slow down, so build a longer sludge age before the cold arrives."
+   },
+   {
+    "heading": "Peak flow",
+    "body": "Step feed and storm mode move solids out of the clarifiers' way. Watch the blanket and the return rate."
+   },
+   {
+    "heading": "Side streams",
+    "body": "Digester supernatant and centrate carry a heavy ammonia load. Return them slowly at low-load hours."
+   },
+   {
+    "heading": "Zones",
+    "body": "Nutrient removal needs anaerobic, anoxic and aerobic volume, plus enough sludge age."
+   },
+   {
+    "heading": "Oxygen profile",
+    "body": "If oxygen drops near the outlet, move air to that end or raise the total."
+   }
+  ],
+  "examTips": [
+   "Seeding from a healthy plant shortens the restart of nitrification.",
+   "High suspended solids with low soluble BOD in a pond effluent usually means algae.",
+   "Plan basin shutdowns for warm, dry months."
+  ],
+  "formulaHint": "Oxygen needed (lb/day) ≈ 1.0 to 1.2 × lb BOD removed + 4.6 × lb ammonia N oxidized; net alkalinity = start − 7.1 × N oxidized + 3.6 × N denitrified."
+ },
+ "Activated sludge modifications and nutrient removal": {
+  "title": "Activated sludge modifications and nutrient removal",
+  "intro": "Choose and tune the right process for the limit you must meet.",
+  "keyPoints": [
+   {
+    "heading": "Nitrifier needs",
+    "body": "Enough sludge age, oxygen, alkalinity and warmth. Toxins affect nitrifiers first."
+   },
+   {
+    "heading": "Low-oxygen filaments",
+    "body": "They often fade when oxygen is raised. Low F/M, sulfide and grease favor other types, so identify the filament first."
+   },
+   {
+    "heading": "Phosphorus removal",
+    "body": "Release in the anaerobic zone must be followed by uptake in the aerobic zone. If uptake is weak, look at aerobic time, oxygen or nitrate entering the anaerobic zone."
+   },
+   {
+    "heading": "Batch reactors",
+    "body": "One tank fills, reacts, settles and decants. Timing replaces extra tanks."
+   },
+   {
+    "heading": "Leftover nitrogen",
+    "body": "Part of the nitrogen left at the end is dissolved organic nitrogen that biology barely removes."
+   }
+  ],
+  "examTips": [
+   "More internal recycle returns more nitrate but also more oxygen.",
+   "Add carbon in the anoxic zone, not the aerobic one.",
+   "Metal salt uses alkalinity and adds sludge."
+  ],
+  "formulaHint": "Total nitrogen = ammonia + nitrite + nitrate + organic N; nitrate removal is limited by recycle: about R ÷ (R + 1), where R is total recycle ÷ influent flow."
+ },
+ "Process control and troubleshooting": {
+  "title": "Process control and troubleshooting",
+  "intro": "Use a logical order: check the data, then the load, then the biology.",
+  "keyPoints": [
+   {
+    "heading": "Verify first",
+    "body": "A failed probe can make a good plant look bad and lead you to the wrong move."
+   },
+   {
+    "heading": "One basin or all",
+    "body": "A problem in one basin points to flow split, air or mechanical trouble there. A plant-wide problem points to load, toxins or sludge age."
+   },
+   {
+    "heading": "Bulking and rising",
+    "body": "Bulking sludge settles slowly from the start. Rising sludge settles well, then floats as nitrogen gas forms."
+   },
+   {
+    "heading": "State point",
+    "body": "If the state point is above the settling curve, solids arrive faster than they can settle. Lower the solids or spread the flow. More return alone will not fix it."
+   },
+   {
+    "heading": "Dynamic sludge age",
+    "body": "When inventory changes from day to day, a simple sludge age can mislead. Use a moving average or a dynamic value."
+   }
+  ],
+  "examTips": [
+   "Change one thing, then wait two to three sludge ages for the full effect.",
+   "Holding sludge age while inventory grows means wasting more pounds.",
+   "Write down what you changed, when and why."
+  ],
+  "formulaHint": "Sludge age = inventory ÷ (lb wasted + lb in effluent) per day; underflow rate = return flow ÷ clarifier area."
+ },
+ "Anaerobic digestion optimization": {
+  "title": "Anaerobic digestion optimization",
+  "intro": "Get more gas and drier solids without upsetting the process.",
+  "keyPoints": [
+   {
+    "heading": "Solids time",
+    "body": "Thickening the feed or returning digested solids makes the solids time longer than the liquid time."
+   },
+   {
+    "heading": "Ammonia toxicity",
+    "body": "Un-ionized ammonia slows methane formers. Its share grows with pH and temperature."
+   },
+   {
+    "heading": "Gas yield check",
+    "body": "Low yield with good destruction may just be a bad gas meter."
+   },
+   {
+    "heading": "Co-digestion",
+    "body": "Grease and food waste raise gas, but add them slowly and watch acids and alkalinity."
+   },
+   {
+    "heading": "Using the gas",
+    "body": "Remove hydrogen sulfide, moisture and siloxanes before engines."
+   }
+  ],
+  "examTips": [
+   "Keep temperature changes to about 1°F a day.",
+   "Keep a steady volatile acids to alkalinity ratio, commonly below about 0.3.",
+   "Strong supernatant can upset the main process."
+  ],
+  "formulaHint": "Gas yield = ft³/day ÷ lb VS destroyed/day; VS loading = lb VS/day ÷ ft³ of digester; electrical output (kW) = Btu/hr × efficiency ÷ 3,412."
+ },
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "Match the method to permits, reuse rules, toxicity and cost.",
+  "keyPoints": [
+   {
+    "heading": "Several limits at once",
+    "body": "Effluent may have to meet secondary, coliform, reuse and toxicity limits together. The strictest one controls."
+   },
+   {
+    "heading": "CT for reuse",
+    "body": "Use total chlorine residual and modal contact time at the same point. The minimum is 450 mg-min/L with at least 90 minutes."
+   },
+   {
+    "heading": "The other route",
+    "body": "With filtration, a process such as ultraviolet must remove or inactivate 99.999 percent of MS2 virus or poliovirus."
+   },
+   {
+    "heading": "Failures that come and go",
+    "body": "A good residual with random high coliforms suggests short-circuiting, shielding solids or sampling error."
+   },
+   {
+    "heading": "Demand changes",
+    "body": "Partial nitrification leaves nitrite, which uses a lot of chlorine."
+   }
+  ],
+  "examTips": [
+   "A dechlorination failure can cause a toxicity violation even when coliforms are fine.",
+   "As flow rises, add lamps or lower the flow per channel.",
+   "Keep a standby feed for both chlorine and dechlorination."
+  ],
+  "formulaHint": "CT = residual × modal time; 5-log = 99.999%; chlorine used by nitrite ≈ 5 mg/L per 1 mg/L nitrite N."
+ },
+ "Tertiary treatment and water reclamation and reuse": {
+  "title": "Tertiary treatment and water reclamation and reuse",
+  "intro": "Direct a reliable reuse program from filter to customer.",
+  "keyPoints": [
+   {
+    "heading": "Turbidity as an early warning",
+    "body": "It reacts fast and shows whether filters and disinfection can be trusted. Tie it to alarms and automatic diversion."
+   },
+   {
+    "heading": "If the meter fails",
+    "body": "Take grab samples at least every 1.2 hours, for no more than 24 hours."
+   },
+   {
+    "heading": "Reliability",
+    "body": "Title 22 calls for alarms, standby units or storage. Short-term retention holds at least 24 hours. Long-term storage or disposal holds at least 20 days."
+   },
+   {
+    "heading": "Potable reuse",
+    "body": "It needs several independent barriers, continuous monitoring and set responses."
+   },
+   {
+    "heading": "Membrane brine",
+    "body": "Reverse osmosis leaves about 15 to 25 percent of the feed as brine. Getting rid of it is often the hardest part."
+   }
+  ],
+  "examTips": [
+   "Diversion must be automatic or very fast. Never let doubtful water reach users.",
+   "Filters must stay inside the approved rate even with one out for backwash.",
+   "Train users on signs, backflow and cross-connection tests."
+  ],
+  "formulaHint": "Recovery (%) = product ÷ feed × 100; brine = feed × (1 − recovery)."
+ },
+ "Sludge handling and process evaluation": {
+  "title": "Sludge handling and process evaluation",
+  "intro": "Use a solids balance to find the cheapest reliable path.",
+  "keyPoints": [
+   {
+    "heading": "Solids balance",
+    "body": "Track solids made, stored, captured, recycled and hauled. A gap shows a bad measurement or a hidden recycle."
+   },
+   {
+    "heading": "Cost of water in cake",
+    "body": "Hauling is charged by wet ton. A small gain in dryness can save a lot."
+   },
+   {
+    "heading": "Side stream load",
+    "body": "Low capture and strong centrate raise load at the front of the plant."
+   },
+   {
+    "heading": "Clarifier underflow",
+    "body": "Pull enough to match solids coming in. Too little raises the blanket. Too much thins the sludge."
+   },
+   {
+    "heading": "Struvite",
+    "body": "Control pH, add a sequestrant or remove phosphorus before it scales pumps and lines."
+   }
+  ],
+  "examTips": [
+   "Test polymer on real sludge before you change products.",
+   "Look at a full year. Storage hides seasonal swings.",
+   "Compare total cost per dry ton, including power, polymer and hauling."
+  ],
+  "formulaHint": "Wet tons = dry tons ÷ % solids; annual saving = (old wet tons − new wet tons) × $/wet ton."
+ },
+ "Supervision management and administration": {
+  "title": "Supervision management and administration",
+  "intro": "Grade V covers leadership, money, law and public trust.",
+  "keyPoints": [
+   {
+    "heading": "State staffing rule",
+    "body": "The chief plant operator's grade must match the plant class. At a Class V plant, the designated operator-in-charge needs at least Grade III."
+   },
+   {
+    "heading": "Cost-based charges",
+    "body": "Industrial charges based on flow and strength make each user pay a fair share."
+   },
+   {
+    "heading": "Keeping knowledge",
+    "body": "Cross-train, write procedures and plan for retirements."
+   },
+   {
+    "heading": "Reporting to a board",
+    "body": "Show trends against limits, the risk of doing nothing and the full cost of each choice."
+   },
+   {
+    "heading": "Honest reporting",
+    "body": "Report violations on time and in full. A cover-up does far more harm than the violation."
+   }
+  ],
+  "examTips": [
+   "Link every budget request to compliance, safety or lower cost.",
+   "Fix system causes before blaming a person.",
+   "Document training by skill shown, not by hours alone."
+  ],
+  "formulaHint": "Present worth compares choices in today's dollars; net benefit = savings − cost; unit cost = annual cost ÷ MG treated."
+ },
+ "Activated sludge and process control": {
+  "title": "Activated sludge and process control",
+  "intro": "Expect several steps in one problem. Write each result with units.",
+  "keyPoints": [
+   {
+    "heading": "Inventory and wasting",
+    "body": "Find total solids, divide by target sludge age, subtract effluent solids and turn the rest into WAS flow."
+   },
+   {
+    "heading": "Change of target",
+    "body": "Work out the wasting rate for the old and new sludge age. The difference is the change you make."
+   },
+   {
+    "heading": "F/M or MLVSS targets",
+    "body": "Turn the F/M formula around to find the solids you need."
+   },
+   {
+    "heading": "Clarifier loading",
+    "body": "Include return flow when you calculate solids loading, but not when you calculate overflow rate."
+   }
+  ],
+  "examTips": [
+   "Ask whether sludge age is based on aeration solids or total solids.",
+   "Use WAS concentration, not MLSS, for the wasting flow.",
+   "Check that the answer is a possible number for the plant size."
+  ],
+  "formulaHint": "MLVSS needed (lb) = lb BOD/day ÷ target F/M; solids loading = (Q + R) × MLSS × 8.34 ÷ ft²."
+ },
+ "Anaerobic digestion": {
+  "title": "Anaerobic digestion",
+  "intro": "These problems join loading, destruction, gas and heat.",
+  "keyPoints": [
+   {
+    "heading": "Volatile solids fed",
+    "body": "Sludge pounds × percent solids × percent volatile."
+   },
+   {
+    "heading": "Destruction",
+    "body": "Use the formula that needs only the two volatile percentages when solids weight is unknown."
+   },
+   {
+    "heading": "Gas and heat",
+    "body": "Pounds destroyed × yield gives gas. Gas × heat value gives Btu."
+   },
+   {
+    "heading": "Heating the feed",
+    "body": "Raising sludge 1°F takes about 1 Btu per pound."
+   }
+  ],
+  "examTips": [
+   "Use decimals in the destruction formula.",
+   "Boiler or engine efficiency lowers the useful heat.",
+   "A longer solids time normally gives more destruction."
+  ],
+  "formulaHint": "VS reduction = (in − out) ÷ (in − in × out); heat for sludge (Btu/day) = gpd × 8.34 × °F rise."
+ },
+ "Sludge thickening and dewatering": {
+  "title": "Sludge thickening and dewatering",
+  "intro": "Solve the dry solids first. The rest follows.",
+  "keyPoints": [
+   {
+    "heading": "Capture",
+    "body": "When the cake, feed and centrate concentrations are given, capture can be found without flow."
+   },
+   {
+    "heading": "Cake production",
+    "body": "Dry solids captured divided by cake percent solids gives wet cake."
+   },
+   {
+    "heading": "Polymer cost",
+    "body": "Pounds per dry ton × dry tons × price."
+   },
+   {
+    "heading": "Unit loading",
+    "body": "Belt loading is per meter of width. Thickener loading is per square foot."
+   }
+  ],
+  "examTips": [
+   "Percent solids goes in as a decimal.",
+   "A ton is 2,000 pounds.",
+   "Do not count solids lost to centrate as cake."
+  ],
+  "formulaHint": "Capture (%) = cake% × (feed% − centrate%) ÷ [feed% × (cake% − centrate%)] × 100; wet cake (tons/day) = dry tons captured ÷ cake decimal."
+ },
+ "Nitrification and BOD": {
+  "title": "Nitrification and BOD",
+  "intro": "Combine carbon, nitrogen, oxygen and alkalinity in one balance.",
+  "keyPoints": [
+   {
+    "heading": "Oxygen",
+    "body": "Add oxygen for BOD and 4.6 pounds per pound of ammonia nitrogen, then take off credit for denitrification (about 2.9 per pound of nitrate nitrogen)."
+   },
+   {
+    "heading": "Alkalinity",
+    "body": "Lose 7.1 per pound nitrified and get back about 3.6 per pound denitrified."
+   },
+   {
+    "heading": "Air flow",
+    "body": "Air holds about 23 percent oxygen by weight, and only part of it dissolves."
+   },
+   {
+    "heading": "Nitrogenous BOD",
+    "body": "It is the oxygen used to turn ammonia into nitrate, separate from carbon BOD."
+   }
+  ],
+  "examTips": [
+   "Keep all nitrogen values as N.",
+   "Divide by transfer efficiency. Do not multiply.",
+   "If the alkalinity left is below about 50 mg/L, plan to add some."
+  ],
+  "formulaHint": "Air (ft³/day) = lb oxygen/day ÷ (0.075 lb/ft³ × 0.23 × transfer efficiency)."
+ },
+ "Loading rates and tertiary": {
+  "title": "Loading rates and tertiary",
+  "intro": "Check each unit at average flow, peak flow and with one unit out.",
+  "keyPoints": [
+   {
+    "heading": "Firm capacity",
+    "body": "It is what the plant can treat with the largest unit out of service."
+   },
+   {
+    "heading": "Filter rate",
+    "body": "Divide peak flow by the filters that are still running."
+   },
+   {
+    "heading": "Clarifier checks",
+    "body": "Overflow rate, solids loading and weir loading can each be the limit."
+   },
+   {
+    "heading": "Net production",
+    "body": "Take backwash water away from filtered water."
+   }
+  ],
+  "examTips": [
+   "Show which limit is reached first.",
+   "Convert MGD to gpm with 694.",
+   "Peak hour can be two to three times the average."
+  ],
+  "formulaHint": "Filter rate = MGD × 694 ÷ ft² in service; surface overflow = gpd ÷ ft²; net = filtered − backwash."
+ },
+ "Pumping efficiency and infiltration": {
+  "title": "Pumping efficiency and infiltration",
+  "intro": "Use these to justify repairs and sewer work.",
+  "keyPoints": [
+   {
+    "heading": "Wire-to-water efficiency",
+    "body": "Compare water horsepower with electrical power used."
+   },
+   {
+    "heading": "Payback",
+    "body": "Divide project cost by yearly savings."
+   },
+   {
+    "heading": "Cost of clear water",
+    "body": "Infiltration costs power and chemicals and uses capacity you may need to build again."
+   },
+   {
+    "heading": "Variable speed",
+    "body": "Flow follows speed, head follows speed squared, and power follows speed cubed."
+   }
+  ],
+  "examTips": [
+   "A small cut in speed gives a big cut in power.",
+   "Compare pumps at the same flow and head.",
+   "Use wet-season minimum night flow to estimate infiltration."
+  ],
+  "formulaHint": "Efficiency (%) = water hp ÷ (kW ÷ 0.746) × 100; new power = old power × (new speed ÷ old speed)³; payback (years) = cost ÷ yearly savings."
+ }
+}

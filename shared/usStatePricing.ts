@@ -86,6 +86,20 @@ export const US_STATE_USD_PRICE_CENTS: Record<StatePracticeCourseKey, number> = 
   "ca-water-distribution-d1": E,                   // Grade D1 (entry)
   "ca-water-treatment-t1": E,                      // Grade T1 (entry)
   "ca-wastewater-treatment": S,                    // Grades II–III → entry II
+  "ca-water-treatment-t2": S,                      // Grade T2
+  "ca-water-treatment-t3": A,                      // Grade T3
+  "ca-water-treatment-t4": T,                      // Grade T4
+  "ca-water-treatment-t5": T,                      // Grade T5 (oral exam)
+  "ca-water-distribution-d2": S,                   // Grade D2
+  "ca-water-distribution-d3": A,                   // Grade D3
+  "ca-water-distribution-d4": T,                   // Grade D4
+  "ca-water-distribution-d5": T,                   // Grade D5
+  "ca-wastewater-treatment-i": E,                  // Grade I
+  "ca-wastewater-treatment-iv": T,                 // Grade IV
+  "ca-wastewater-treatment-v": T,                  // Grade V
+  "ca-wastewater-collection-csm2": S,              // Grade 2
+  "ca-wastewater-collection-csm3": A,              // Grade 3
+  "ca-wastewater-collection-csm4": T,              // Grade 4
 
   // New Mexico
   "nm-cs1-wastewater-collection": E,               // Level 1 (CS1)

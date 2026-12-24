@@ -1,0 +1,287 @@
+{
+ "California classification and certification rules": {
+  "title": "California classification and certification rules",
+  "intro": "The Grade I exam includes state rules on plant classes and operator certification.",
+  "keyPoints": [
+   {
+    "heading": "Five grades and five classes",
+    "body": "Operators are certified in Grades I through V. Plants are Class I through V. The grade is a person's credential. The class describes the plant."
+   },
+   {
+    "heading": "Class I plants",
+    "body": "Class I covers primary treatment plants of 1.0 MGD or less and conventional treatment ponds of any size."
+   },
+   {
+    "heading": "Chief plant operator",
+    "body": "The chief is responsible for the whole operation, including meeting the waste discharge requirements. The chief's grade must be at least as high as the plant class."
+   },
+   {
+    "heading": "Honesty",
+    "body": "False statements on an application can lead to denial or to loss of a certificate."
+   },
+   {
+    "heading": "The Grade I exam",
+    "body": "The state lists 45 true or false, 25 multiple choice and 10 math questions in 2½ hours. You need 70 percent of the 135 points and at least half of the math points."
+   }
+  ],
+  "examTips": [
+   "A job title is not a certificate. Look at the state record.",
+   "Do not neglect math. A good total score cannot make up for failing the math part.",
+   "Practice true or false statements: one wrong word makes the whole statement false."
+  ]
+ },
+ "Safety practices": {
+  "title": "Safety practices",
+  "intro": "Know the protective step for each common job around a small plant.",
+  "keyPoints": [
+   {
+    "heading": "Safety data sheets",
+    "body": "They give hazards, protective equipment, first aid and chemicals that must be kept apart. Workers must be able to reach them on every shift."
+   },
+   {
+    "heading": "Chemical handling",
+    "body": "Wear goggles, gloves and an apron with hypochlorite. Eyewash and shower must be close. Rinse eyes at once, then get medical care."
+   },
+   {
+    "heading": "Storage",
+    "body": "Keep acids away from hypochlorite. In one spill they can mix and release chlorine gas."
+   },
+   {
+    "heading": "Falls and sharp waste",
+    "body": "Guardrails are the best protection at a basin edge. Raw screenings can hold glass, metal and needles, so do not handle them with bare hands."
+   },
+   {
+    "heading": "Noise and fumes",
+    "body": "Measure noise during normal work. Ventilate when you use solvents indoors."
+   }
+  ],
+  "examTips": [
+   "Remove the hazard first. Protective equipment is the last line of defense.",
+   "Wash your hands before eating, drinking or smoking.",
+   "Report damaged guards and ladders and take them out of use."
+  ]
+ },
+ "Hazards during plant operations": {
+  "title": "Hazards during plant operations",
+  "intro": "Gases, moving machinery, traffic and heat cause the most serious injuries.",
+  "keyPoints": [
+   {
+    "heading": "Hydrogen sulfide",
+    "body": "It forms where waste has no oxygen. It smells like rotten eggs at low levels, then deadens your sense of smell, so you cannot rely on your nose."
+   },
+   {
+    "heading": "Low oxygen and flammable gas",
+    "body": "Bacteria use up oxygen in closed spaces. Methane can explode. Entry is unsafe if flammable gas is above 10 percent of its lower explosive limit."
+   },
+   {
+    "heading": "Confined spaces",
+    "body": "Test before entry, ventilate, keep an attendant outside and have a rescue plan. Test oxygen first, then flammable gas, then toxic gas."
+   },
+   {
+    "heading": "Machinery",
+    "body": "Lock out and tag out before you clear a jam. Loose clothing and jewelry catch on shafts and belts."
+   },
+   {
+    "heading": "Heat",
+    "body": "Suits that do not breathe trap heat. Rest, drink water and watch each other."
+   }
+  ],
+  "examTips": [
+   "Never enter to rescue a coworker without training and supplied air.",
+   "Methane is lighter than air. Hydrogen sulfide is heavier and collects in low places.",
+   "Acid plus bleach makes chlorine gas."
+  ]
+ },
+ "Sampling and simple analysis": {
+  "title": "Sampling and simple analysis",
+  "intro": "Results count only if the sample is right and the meter is calibrated.",
+  "keyPoints": [
+   {
+    "heading": "Grab and composite",
+    "body": "A grab shows one moment. A flow-proportional composite represents the whole day. Use grabs for pH, chlorine, dissolved oxygen and bacteria."
+   },
+   {
+    "heading": "Act fast",
+    "body": "Read chlorine within 15 minutes. Dissolved oxygen changes as soon as the sample meets air, so measure or fix it at once."
+   },
+   {
+    "heading": "BOD",
+    "body": "The test runs five days at 20°C in the dark. It measures the oxygen used by bacteria."
+   },
+   {
+    "heading": "Solids",
+    "body": "Suspended solids stay on the filter. Settleable solids drop in an Imhoff cone in one hour, read in mL per liter."
+   },
+   {
+    "heading": "Records",
+    "body": "Label each bottle with place, date, time and your name. Write down high results and report them. Do not average them away."
+   }
+  ],
+  "examTips": [
+   "Cool composite samples while they collect.",
+   "Percent removal needs both influent and effluent results.",
+   "If the meter was not calibrated, calibrate it and test again."
+  ],
+  "formulaHint": "% removal = (in − out) ÷ in × 100; BOD (mg/L) = (starting DO − final DO) × 300 ÷ mL sample; TSS (mg/L) = mg solids × 1,000 ÷ mL sample."
+ },
+ "Preliminary and primary treatment": {
+  "title": "Preliminary and primary treatment",
+  "intro": "These units protect equipment and remove solids that settle or float.",
+  "keyPoints": [
+   {
+    "heading": "Screens and grit",
+    "body": "Screens catch rags and sticks. Grit chambers slow the water to about 1 foot per second so sand settles while organics stay in the flow."
+   },
+   {
+    "heading": "Primary clarifiers",
+    "body": "Settled solids go to a hopper and scum is skimmed off. Weirs spread the flow evenly."
+   },
+   {
+    "heading": "Pumping sludge",
+    "body": "Pump often enough to keep sludge fresh. Stop when it turns thin, because more pumping only sends water to the digester."
+   },
+   {
+    "heading": "Signs of trouble",
+    "body": "Black, gassy, rising sludge means it stayed too long. Flow rushing to one weir means the weir is not level."
+   },
+   {
+    "heading": "Detention time",
+    "body": "More flow means less settling time and lower removal."
+   }
+  ],
+  "examTips": [
+   "High velocity in the grit chamber carries sand through. Low velocity lets organics settle and smell.",
+   "Broken collector chains let sludge pack and turn septic.",
+   "Use the surface area for overflow rate and the volume for detention time."
+  ],
+  "formulaHint": "Detention time (hr) = volume (gal) × 24 ÷ flow (gpd); surface overflow rate = gpd ÷ ft²; weir overflow rate = gpd ÷ ft."
+ },
+ "Stabilization ponds": {
+  "title": "Stabilization ponds",
+  "intro": "Ponds appear by name on the Grade I exam. Learn how sun, wind, depth and season affect them.",
+  "keyPoints": [
+   {
+    "heading": "Layers of a facultative pond",
+    "body": "Sun, algae and wind keep the top aerobic. The bottom sludge has no oxygen. The middle changes."
+   },
+   {
+    "heading": "Daily cycle",
+    "body": "Algae make oxygen by day and use it at night. Dissolved oxygen and pH are lowest near dawn."
+   },
+   {
+    "heading": "Series and parallel",
+    "body": "Series gives clearer effluent with fewer algae. Parallel spreads a heavy load."
+   },
+   {
+    "heading": "Care of berms",
+    "body": "Keep freeboard to hold waves. Remove weeds, trees and burrowing animals, which cause leaks and mosquitoes."
+   },
+   {
+    "heading": "Trouble signs",
+    "body": "A gray or black pond with odor is overloaded or short of oxygen. Rest the cell, use recirculation or shift flow."
+   }
+  ],
+  "examTips": [
+   "A drop in level beyond evaporation may be a leak.",
+   "Cloudy days lower the daytime oxygen.",
+   "High suspended solids in summer effluent are often algae."
+  ],
+  "formulaHint": "Organic loading (lb BOD/day/acre) = MGD × mg/L × 8.34 ÷ acres; detention time (days) = volume (MG) ÷ flow (MGD)."
+ },
+ "Anaerobic sludge digestion": {
+  "title": "Anaerobic sludge digestion",
+  "intro": "Digesters depend on two groups of bacteria working in balance.",
+  "keyPoints": [
+   {
+    "heading": "Two steps",
+    "body": "Acid formers turn solids into volatile acids. Methane formers turn acids into gas. Methane formers are slower and more easily upset."
+   },
+   {
+    "heading": "Temperature",
+    "body": "Most digesters run near 95°F. Keep it steady and change it slowly."
+   },
+   {
+    "heading": "Early warning",
+    "body": "A rising ratio of volatile acids to alkalinity comes first. Then the carbon dioxide share rises, gas falls, and pH drops last."
+   },
+   {
+    "heading": "Recovery",
+    "body": "Cut the feed, keep mixing and heat steady, and add alkalinity if needed."
+   },
+   {
+    "heading": "Gas safety",
+    "body": "Digester gas burns and can explode when mixed with air. No smoking, sparks or open flames nearby."
+   }
+  ],
+  "examTips": [
+   "Feed small amounts often. One large feed can upset the balance.",
+   "Supernatant is strong, so return it slowly.",
+   "pH is a late sign of trouble."
+  ],
+  "formulaHint": "Volatile solids reduction (%) = (in − out) ÷ (in − in × out) × 100, with in and out as decimals; volatile solids fed (lb/day) = sludge lb/day × % solids × % volatile."
+ },
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "Disinfection is the last barrier before water leaves the plant.",
+  "keyPoints": [
+   {
+    "heading": "Dose, demand and residual",
+    "body": "Dose equals demand plus residual. Ammonia, sulfide and solids raise the demand."
+   },
+   {
+    "heading": "Mixing and contact",
+    "body": "Mix chlorine quickly, then give it time. Baffles stop water from taking a shortcut through the tank."
+   },
+   {
+    "heading": "Good residual, bad bacteria",
+    "body": "Look for short-circuiting, poor mixing or solids that shield bacteria."
+   },
+   {
+    "heading": "Dechlorination",
+    "body": "Residual chlorine harms fish. Sulfur dioxide or bisulfite removes it before discharge."
+   },
+   {
+    "heading": "Ultraviolet light",
+    "body": "Dose drops when sleeves are dirty or water is cloudy. Switch the power off before you open a unit, because it carries high voltage and the light injures eyes."
+   }
+  ],
+  "examTips": [
+   "Secondary treatment rules call for at least 85 percent removal of BOD and suspended solids as a 30-day average.",
+   "Sodium hypochlorite is a liquid. Calcium hypochlorite is a dry solid.",
+   "Keep chlorine room fans and alarms working, and use the buddy system."
+  ],
+  "formulaHint": "Chlorine (lb/day) = MGD × mg/L × 8.34; demand = dose − residual; contact time (min) = volume (gal) ÷ flow (gpm)."
+ },
+ "Wastewater math": {
+  "title": "Wastewater math",
+  "intro": "Ten math questions carry almost a third of the Grade I points, so practice a method you can repeat.",
+  "keyPoints": [
+   {
+    "heading": "Set it up",
+    "body": "Write what is given and what is asked, with units. Pick the formula, convert the units, then calculate."
+   },
+   {
+    "heading": "Pounds",
+    "body": "Most load, dose and solids problems use the same formula: MGD × mg/L × 8.34."
+   },
+   {
+    "heading": "Areas and volumes",
+    "body": "A circle is 0.785 × D². Multiply by depth for a tank. Multiply cubic feet by 7.48 for gallons."
+   },
+   {
+    "heading": "Check the size",
+    "body": "Does the answer make sense? A clarifier usually holds water for hours, not days."
+   },
+   {
+    "heading": "Pumping rate",
+    "body": "Gallons pumped divided by minutes gives gpm. Level change times area gives volume."
+   }
+  ],
+  "examTips": [
+   "Change percent to a decimal before you multiply. For sludge, 4 percent is 40,000 mg/L.",
+   "Flow into the pounds formula must be in MGD.",
+   "Round only at the end."
+  ],
+  "formulaHint": "lb/day = MGD × mg/L × 8.34; volume of a cylinder (gal) = 0.785 × D² × depth × 7.48; 1 MGD = 694 gpm; 1% = 10,000 mg/L."
+ }
+}

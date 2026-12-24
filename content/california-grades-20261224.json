@@ -1,0 +1,232 @@
+{
+  "releaseKey": "california-grades-20261224",
+  "reviewAttribution": "owner-authorized-ai-reviewed:2026-12-24",
+  "total": 7000,
+  "banks": [
+    {
+      "key": "ca-water-treatment-t2",
+      "count": 500,
+      "mockCount": 100,
+      "sha256": "120df18b892f1604fa2d7aa4e3a2604069a0d4da6d5882ef26dc2a667e275a94",
+      "notesSha256": "12947913697804b6326d79b32e25dafafa3c728744cae0099a9c96c8b896440a",
+      "moduleTargets": {
+        "Source water": 25,
+        "Water treatment processes": 25,
+        "Operation and maintenance": 20,
+        "Laboratory procedures": 15,
+        "Regulations, administrative duties and safety": 15
+      }
+    },
+    {
+      "key": "ca-water-treatment-t3",
+      "count": 500,
+      "mockCount": 100,
+      "sha256": "fce04614e3d7e851dfb4486c332524fba1bc844eaf5c342298ed795f2cd3e610",
+      "notesSha256": "ada007c4848417669c42ec4c59e8080fee8b1562cab45a75fa6604a7dae8e77a",
+      "moduleTargets": {
+        "Source water": 20,
+        "Water treatment processes": 35,
+        "Operation and maintenance": 15,
+        "Laboratory procedures": 15,
+        "Regulations, administrative duties and safety": 15
+      }
+    },
+    {
+      "key": "ca-water-treatment-t4",
+      "count": 500,
+      "mockCount": 100,
+      "sha256": "d941250e6f2c1278a2775a116b447d0bab240e2fb4c5a7f120514bc00cb41580",
+      "notesSha256": "890ebbb7e57113910adc6109b0958d51a86234f5debfbbbef77a0670c0fb0bc8",
+      "moduleTargets": {
+        "Source water": 15,
+        "Water treatment processes": 20,
+        "Operation and maintenance": 15,
+        "Laboratory procedures": 15,
+        "Regulations, administrative duties and safety": 35
+      }
+    },
+    {
+      "key": "ca-water-treatment-t5",
+      "count": 500,
+      "mockCount": 100,
+      "sha256": "8bb15a24677091a5ab81c575d7fb375c1821c1f2e91ad28a0f03166ae938dc1d",
+      "notesSha256": "86e801bfcdbdf69342d475f327d1423af40242cc8709505e0ae97f32c34cdc1a",
+      "moduleTargets": {
+        "Source water": 12,
+        "Water treatment processes": 20,
+        "Operation and maintenance": 13,
+        "Laboratory procedures": 14,
+        "Regulations, administrative duties and safety": 41
+      }
+    },
+    {
+      "key": "ca-water-distribution-d2",
+      "count": 500,
+      "mockCount": 100,
+      "sha256": "465fcd36af7d636e765dd6d19c788b8960a10b1366b0e67fb2b844a133d95d25",
+      "notesSha256": "2673842c3220c3675bc49e66b86746bd240a2692e418b92fce6b6a294871376e",
+      "moduleTargets": {
+        "Disinfection": 20,
+        "Distribution system design and hydraulics": 20,
+        "Equipment operation, maintenance and inspections": 20,
+        "Drinking water regulations, management and safety": 10,
+        "Water mains and piping": 20,
+        "Water quality and water source": 10
+      }
+    },
+    {
+      "key": "ca-water-distribution-d3",
+      "count": 500,
+      "mockCount": 100,
+      "sha256": "227bf43b82f843448c071fa5bb9e5a58d0370711d57c16e1116bd3ed509a6641",
+      "notesSha256": "cdfbc1f6581dfae57d3f2f94c59a6f6a6cac02030677a4751e815a1468dcb2f8",
+      "moduleTargets": {
+        "Disinfection": 20,
+        "Distribution system design and hydraulics": 15,
+        "Equipment operation, maintenance and inspections": 25,
+        "Drinking water regulations, management and safety": 15,
+        "Water mains and piping": 15,
+        "Water quality and water source": 10
+      }
+    },
+    {
+      "key": "ca-water-distribution-d4",
+      "count": 500,
+      "mockCount": 100,
+      "sha256": "1f3908a0976e16153befd936d060c423eb9a8380bd4941169ad7859a3d721ebb",
+      "notesSha256": "07c17d5254f51a87a0c22d11a9c39879579088e3ca260b8b3294e676f9a6c231",
+      "moduleTargets": {
+        "Disinfection": 15,
+        "Distribution system design and hydraulics": 10,
+        "Equipment operation, maintenance and inspections": 20,
+        "Drinking water regulations, management and safety": 35,
+        "Water mains and piping": 5,
+        "Water quality and water source": 15
+      }
+    },
+    {
+      "key": "ca-water-distribution-d5",
+      "count": 500,
+      "mockCount": 100,
+      "sha256": "539ceca7f5c2362b3319ee3191e31540ccf6c63706cd35f59f8f2cdef5233772",
+      "notesSha256": "576c5fae65bf0f7a1cbf0b22794867cf5bb070655a79c64540df207d25721278",
+      "moduleTargets": {
+        "Disinfection": 10,
+        "Distribution system design and hydraulics": 10,
+        "Equipment operation, maintenance and inspections": 15,
+        "Drinking water regulations, management and safety": 45,
+        "Water mains and piping": 5,
+        "Water quality and water source": 15
+      }
+    },
+    {
+      "key": "ca-wastewater-treatment-i",
+      "count": 500,
+      "mockCount": 80,
+      "sha256": "5be9d2ce1928dfa1686df16f381893a000de1bbed1293327166cf3f1dd6eeba6",
+      "notesSha256": "fff3f5b826908527be05df1028e2990ab8ab80401d41dc10896a2e1722afb50d",
+      "moduleTargets": {
+        "California classification and certification rules": 6,
+        "Safety practices": 9,
+        "Hazards during plant operations": 7,
+        "Sampling and simple analysis": 12,
+        "Preliminary and primary treatment": 14,
+        "Stabilization ponds": 10,
+        "Anaerobic sludge digestion": 8,
+        "Disinfection": 11,
+        "Wastewater math": 3
+      }
+    },
+    {
+      "key": "ca-wastewater-treatment-iv",
+      "count": 500,
+      "mockCount": 64,
+      "sha256": "090fbd32582d0b68a87b9ee6f47570846ff014d75a84e6ae65a089350211f132",
+      "notesSha256": "1628708890e2effef129bf9dfa317074d0fa2ac0c4cc70deb6e623b9433571ae",
+      "moduleTargets": {
+        "Safety practices and safety-program development": 4,
+        "Sampling and wastewater analysis": 4,
+        "Preliminary primary and secondary treatment": 4,
+        "Activated sludge and process modifications": 8,
+        "Process control": 7,
+        "Anaerobic sludge digestion": 6,
+        "Disinfection": 5,
+        "Tertiary treatment and water reclamation and reuse": 5,
+        "Sludge handling and process evaluation": 3,
+        "Supervision and management": 5,
+        "Activated sludge and process control": 3,
+        "Sludge thickening and dewatering": 3,
+        "Nitrification and BOD": 2,
+        "Loading rates and tertiary": 2,
+        "Pumping efficiency and infiltration": 3
+      }
+    },
+    {
+      "key": "ca-wastewater-treatment-v",
+      "count": 500,
+      "mockCount": 70,
+      "sha256": "b8d90b6b90085017ca6db7f91f70ded5379f650d036d9110044d9a40047a054a",
+      "notesSha256": "e18869cdb888aa9fbc41f281d86f936c761a2d7663bc8c38a98e48a629beae3f",
+      "moduleTargets": {
+        "Safety-program development and advanced hazards": 5,
+        "Sampling QA/QC and advanced analysis": 4,
+        "Secondary and advanced treatment O&M": 5,
+        "Activated sludge modifications and nutrient removal": 7,
+        "Process control and troubleshooting": 7,
+        "Anaerobic digestion optimization": 4,
+        "Disinfection": 5,
+        "Tertiary treatment and water reclamation and reuse": 5,
+        "Sludge handling and process evaluation": 4,
+        "Supervision management and administration": 6,
+        "Anaerobic digestion": 3,
+        "Activated sludge and process control": 4,
+        "Sludge thickening and dewatering": 3,
+        "Nitrification and BOD": 3,
+        "Loading rates and tertiary": 2,
+        "Pumping efficiency and infiltration": 3
+      }
+    },
+    {
+      "key": "ca-wastewater-collection-csm2",
+      "count": 500,
+      "mockCount": 100,
+      "sha256": "a99de7fc25dd5d511b2b27ae4290f602aa503407abae1acbc62f9de2cf6a9d32",
+      "notesSha256": "9901dd744b35851de353c24e9ae11c29c55381cd9d8244335fb0fbc8edf5de73",
+      "moduleTargets": {
+        "Operations and maintenance": 27,
+        "Tools and equipment": 18,
+        "Plans, maps and as-builts": 13,
+        "Safety and regulations": 20,
+        "Administration": 12,
+        "Math": 10
+      }
+    },
+    {
+      "key": "ca-wastewater-collection-csm3",
+      "count": 500,
+      "mockCount": 100,
+      "sha256": "50275d09640d9b67b6daa468737cf331a33b4ee4a6657488efd5ff3afc3deefb",
+      "notesSha256": "58b6ca1c6229e8423d99de7e79cf3e8039ce80eeeab880fc4b4c684bd1b51582",
+      "moduleTargets": {
+        "Operations and maintenance": 21,
+        "Tools and equipment": 16,
+        "Plans, maps and as-builts": 13,
+        "Safety and regulations": 21,
+        "Administration": 17,
+        "Math": 12
+      }
+    },
+    {
+      "key": "ca-wastewater-collection-csm4",
+      "count": 500,
+      "mockCount": 85,
+      "sha256": "954578f80343b57b932626eba59466c8369a2156adfc6bbe11f5fce18ecd7477",
+      "notesSha256": "3c3789c233494d71f3caafc05a7de5bb772b53bdd62727ec2d1fe49956d400c6",
+      "moduleTargets": {
+        "Operations and maintenance": 24,
+        "Collection system management": 33,
+        "Safety and regulations": 28
+      }
+    }
+  ]
+}

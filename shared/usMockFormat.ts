@@ -84,6 +84,14 @@ export function usMockFormat(courseKey: string, state?: string, now?: Date, grad
     // four hours. These dedicated banks keep their existing scoring plan.
     case "ms-wastewater-treatment":
     case "ms-wastewater-collection": return scoredOnly(100, 4);
+    // State Water Board exam information sheets, Rev. 2/2021. Grades IV and V
+    // are all two-point multiple choice. Grade I also has true or false items,
+    // so its form keeps only the total and the clock.
+    case "ca-wastewater-treatment-i": return scoredOnly(80, 2.5);
+    case "ca-wastewater-treatment-iv": return scoredOnly(64, 4);
+    case "ca-wastewater-treatment-v": return scoredOnly(70, 4);
+    // CWEA CSM Candidate Handbook, May 2025: Grade 4 has 85 questions.
+    case "ca-wastewater-collection-csm4": return scoredOnly(85);
     case "tx-water-a":
     case "tx-wastewater-a": return scoredOnly(100, 6);
   }

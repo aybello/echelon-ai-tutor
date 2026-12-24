@@ -27,7 +27,7 @@ const stateFocus: Record<USStateCode, string> = {
   AK: "Check Levels 1–4 and the separate wastewater stabilization pond exam.",
   AZ: "Find the right ADEQ grade from 1 to 4 for treatment, distribution or collections.",
   AR: "Check your treatment license grade or municipal wastewater class, from Apprentice to Class IV.",
-  CA: "Compare T1 treatment, D1 distribution and wastewater treatment Grades I–V.",
+  CA: "Compare treatment T1–T5, distribution D1–D5, wastewater I–V and collection 1–4.",
   CO: "Check treatment Classes D through A and distribution and collection Classes 1–4.",
   CT: "Compare water treatment Classes I–IV, distribution Classes I–III and NEWEA collection grades.",
   DE: "Check water supply endorsements, distribution licensing and wastewater Levels I–IV.",

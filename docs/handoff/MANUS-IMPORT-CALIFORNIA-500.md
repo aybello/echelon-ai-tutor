@@ -30,7 +30,7 @@ Run from an up-to-date `main`, with the same environment as the live app (extern
 Stop and send the full `problems` list to the owner. Do not edit the script, the files or the database to get past it.
 
 ## Do not
-- Do not import anything from `content/us-banks-v2/ca-*`. The other 14 California courses there are finished but have no course page yet.
+- Do not import anything from `content/us-banks-v2/ca-*`. The other 14 California courses have their own instructions in `MANUS-IMPORT-CALIFORNIA-GRADES.md`.
 - Do not change question text, prices, access or any other bank.
 
 ## Report back
