@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { questionAttempts, questions } from "../drizzle/schema";
 import { reviewedClarifications as clarifications } from "./examFormatClarifications";
@@ -222,6 +223,22 @@ describe("quick10.answer", () => {
     expect(answer).not.toHaveProperty("options");
     expect(logAttempt).toHaveBeenLastCalledWith(expect.objectContaining({ bankKey: courseKey, questionId,
       attemptToken: start.attemptToken, selectedIndex: expected.correctIndex, quizMode: "quick10" }));
+  });
+
+  it("keeps revised options and a worked solution behind the same Quick 10 receipt", async () => {
+    const courseKey = "co-water-distribution";
+    const rows = JSON.parse(readFileSync("content/us-banks/co-water-distribution/questions/bank-250.json", "utf8"));
+    for (const questionId of [175, 245]) {
+      const source = rows[questionId - 1];
+      const row = { ...source, options: JSON.stringify(source.options) };
+      vi.mocked(getDb).mockResolvedValue(fakeDb(new Map<unknown, unknown[]>([[questions, [row]], [questionAttempts, []]])) as never);
+      const start = await caller().start({ courseKey });
+      expect(JSON.stringify(start)).not.toMatch(/correctIndex|correctAnswer|explanation|renewed authorization|vertical rise/);
+      if (questionId === 175) expect(start.questions[0].options[source.correctIndex]).toContain("Exit immediately");
+      logAttempt.mockResolvedValueOnce({ success: true, correct: true });
+      const answer = await caller().answer({ ...payload, courseKey, questionId, selectedIndex: source.correctIndex });
+      expect(JSON.stringify(answer)).toContain(questionId === 175 ? "renewed authorization" : "13 ft of vertical rise");
+    }
   });
 
   it("checks the current choices on the private answer read", async () => {

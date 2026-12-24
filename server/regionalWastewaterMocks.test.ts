@@ -194,6 +194,33 @@ describe("regional water and wastewater mock issuance and submission", () => {
     [...new Set(editions.map(([, key]) => key))].filter(key => extendedStateFor(key, studyState))
       .map(courseKey => ({ studyState, courseKey })));
 
+  it("scores a revised choice from the issued copy even when a later local revision exists", async () => {
+    const courseKey = "co-water-distribution";
+    const { exam, rows } = fixture(courseKey);
+    // Use exactly one form so the alarm scenario is always selected.
+    const original = JSON.parse(readFileSync("content/us-banks/co-water-distribution/questions/bank-250.json", "utf8"));
+    rows.splice(0, rows.length, ...original.slice(100, 200).map((row: typeof original[number]) =>
+      ({ ...row, options: JSON.stringify(row.options) })));
+    const active = await exam.startMock({ courseKey });
+    const owner = mockOwner({ userId: null, studentEmail });
+    const signed = session.issuedMockQuestions(verifyMockSession(active.token, owner))!;
+    const alarm = signed.find(q => q.questionNum === 175)!;
+    expect(alarm.options[alarm.correctIndex]).toContain("Exit immediately");
+    expect(active.questions.find(q => q.id === 175)?.options).toEqual(alarm.options);
+    expect(JSON.stringify(active.questions)).not.toMatch(/correctIndex|explanation|renewed authorization/);
+    const later = rows.find(q => q.questionNum === 175)!;
+    later.explanation = "Later correction";
+    const next = await exam.startMock({ courseKey });
+    const updated = session.issuedMockQuestions(verifyMockSession(next.token, owner))!;
+    expect(updated.find(q => q.questionNum === 175)?.explanation).toBe(later.explanation);
+    const result = await exam.submitMock({
+      examType: active.examType, bankKey: courseKey, sessionToken: active.token, sessionId: active.sessionId,
+      answers: signed.map(q => ({ questionNum: q.questionNum, selectedIndex: q.correctIndex })),
+    });
+    expect(result.score).toBe(100);
+    expect(result.review.find(q => q.questionNum === 175)?.explanation).toBe(alarm.explanation);
+  });
+
   it("keeps the variable-length practice option on its reviewed courses", async () => {
     expect(longerForms).toHaveLength(54);
     const { exam } = fixture("wpi-class2-water");

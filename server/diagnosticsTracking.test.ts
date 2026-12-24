@@ -69,6 +69,20 @@ describe("trusted diagnostic tracking delivery", () => {
     expect(assertAccess).toHaveBeenCalledWith(ctx, "oit");
   });
 
+  it("delivers revised diagnostic wording and strips private fields before tracking and response", async () => {
+    const source = JSON.parse(readFileSync("content/us-banks/co-water-distribution/questions/bank-250.json", "utf8"));
+    const vault = source[174];
+    const pool = source.slice(160, 175).map((row: typeof vault) => ({ ...row, options: JSON.stringify(row.options) }));
+    vi.mocked(getDb).mockResolvedValue(memoryDb(pool));
+    const result = await activationRouter.createCaller(ctx).diagnosticQuestions({ courseKey: "co-water-distribution" });
+    const item = result.questions.find(q => q.id === 175)!;
+    expect(item.options[vault.correctIndex]).toContain("Exit immediately");
+    expect(Object.keys(item).sort()).toEqual(["difficulty", "id", "module", "options", "question"]);
+    const issue = vi.mocked(issueAssessmentActivity).mock.calls[0][1];
+    expect(issue.items.find(q => q.id === "175")?.prompt).toBe(item.question);
+    expect(JSON.stringify([issue, result])).not.toMatch(/correctIndex|correctAnswer|explanation|Ventilation alone/);
+  });
+
   it("keeps the exact verified OTP context and never supplies email/account aliases to the tracking issuer", async () => {
     const otpCtx = { ...ctx, user: null, studentEmail: "owner@example.test" };
     vi.mocked(resolveVerifiedIdentity).mockReturnValue({ type: "otp", email: "owner@example.test" } as any);
