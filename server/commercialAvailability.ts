@@ -84,8 +84,15 @@ export const ORGANIZATION_COMMERCE_HOLD_MESSAGE =
  * Separate approvals for US employer terms and tax treatment. These controls
  * never disable individual sales or deny a previously paid term.
  */
-export const US_TEAM_COMMERCE_ENABLED = false;
-export const US_TEAM_TAX_POLICY: "stripe-automatic" | null = null;
+export function usTeamRelease(terms?: string, tax?: string) {
+  // A generic truthy environment value cannot approve a future offer. Keep
+  // both decisions independent and fail closed on a missing or stale value.
+  const policy = tax === "stripe-automatic" ? "stripe-automatic" as const : null;
+  return { enabled: terms === "usd-annual-449-749-v1" && policy !== null, policy };
+}
+const usTeams = usTeamRelease(process.env.US_TEAM_OFFER_RELEASE, process.env.US_TEAM_TAX_POLICY);
+export const US_TEAM_COMMERCE_ENABLED = usTeams.enabled;
+export const US_TEAM_TAX_POLICY = usTeams.policy;
 
 export async function currentUsTeamKeys(tier: string, db: Parameters<typeof getCommercialAvailability>[0]) {
   if (!Object.hasOwn(US_TEAM_LIBRARY, tier)) return [];

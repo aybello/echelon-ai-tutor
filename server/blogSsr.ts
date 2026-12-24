@@ -1,3 +1,4 @@
+import { canadianJournal, canadianJournalArticle } from "./canadianJournal";
 import { blogPosting } from "../shared/blogPosting";
 import { canonicalPage, siteForHostname } from "../shared/sitePolicy";
 import { articleBody, articleResources } from "../shared/articleResources";
@@ -20,7 +21,7 @@ import type { Express, Request, Response } from "express";
 import fs from "fs";
 import path from "path";
 import { getDb } from "./db";
-import { blogPosts } from "../drizzle/schema";
+import { blogPosts, type BlogPost } from "../drizzle/schema";
 import { eq, and, desc } from "drizzle-orm";
 import { STATIC_PAGE_META } from "./pageSsr";
 import { isQuebecLandingActive } from "../shared/seoCatalog";
@@ -217,21 +218,19 @@ export function registerBlogSsrRoutes(app: Express, isDev: boolean) {
     }
 
     try {
-      const db = await getDb();
-      if (!db) {
-        // DB unavailable — fall through to SPA (graceful degradation)
-        const template = getIndexHtml(isDev);
-        return res
-          .status(200)
-          .set({ "Content-Type": "text/html" })
-          .end(template);
+      let post: BlogPost | undefined = canadianJournalArticle(slug);
+      if (!post) {
+        const db = await getDb();
+        if (!db) {
+          // Preserve the legacy SPA fallback during an archive outage.
+          return res.status(200).set({ "Content-Type": "text/html" }).end(getIndexHtml(isDev));
+        }
+        [post] = await db
+          .select()
+          .from(blogPosts)
+          .where(and(eq(blogPosts.slug, slug), eq(blogPosts.published, 1)))
+          .limit(1);
       }
-
-      const [post] = await db
-        .select()
-        .from(blogPosts)
-        .where(and(eq(blogPosts.slug, slug), eq(blogPosts.published, 1)))
-        .limit(1);
 
       if (!post) {
         // Real 404 — not a soft 404 SPA shell
@@ -300,7 +299,7 @@ export async function buildDynamicSitemap(hostname?: string): Promise<string> {
     return canonical?.region === region ? [[canonical.href, { ...route, url: canonical.href }] as const] : [];
   })).values());
 
-  let postEntries = "";
+  const blogUrls: { slug: string; publishedAt: Date; updatedAt: Date }[] = region === "CA" ? [...canadianJournal] : [];
   try {
     const db = region === "CA" ? await getDb() : null;
     if (db) {
@@ -314,21 +313,23 @@ export async function buildDynamicSitemap(hostname?: string): Promise<string> {
         .where(eq(blogPosts.published, 1))
         .orderBy(desc(blogPosts.publishedAt));
 
-      postEntries = posts
-        .map(
-          p => `
+      blogUrls.push(...posts.filter(post => !canadianJournalArticle(post.slug)));
+    }
+  } catch (err) {
+    console.error("[blogSsr] sitemap DB error:", err);
+  }
+
+  const postEntries = blogUrls
+    .map(
+      p => `
   <url>
     <loc>${SITE_URL}/blog/${p.slug}</loc>
     <lastmod>${(p.updatedAt || p.publishedAt).toISOString().split("T")[0]}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>`
-        )
-        .join("");
-    }
-  } catch (err) {
-    console.error("[blogSsr] sitemap DB error:", err);
-  }
+    )
+    .join("");
 
   const videos = new Map(STATIC_PAGE_META.filter(meta => meta.sitemapVideo)
     .map(meta => [SITE_URL + meta.path, meta.sitemapVideo]));

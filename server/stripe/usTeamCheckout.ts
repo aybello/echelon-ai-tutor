@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import type Stripe from "stripe";
 import { TRPCError } from "@trpc/server";
-import { and, eq } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { stripeEventLog } from "../../drizzle/schema";
 import { CATALOGUE_VERSION } from "../../shared/pricingCatalogue";
 import { SITE_ORIGINS } from "../../shared/sitePolicy";
@@ -35,6 +35,28 @@ export function usTeamOrderFingerprint(order: UsTeamOrder, catalogueVersion: str
     order.seats, order.priceId, getUsTeamTotalPriceUsdCents(order.tier, order.seats)]);
 }
 
+function orderMetadata(order: UsTeamOrder, attempt: number, catalogueVersion: string) {
+  const { managerEmail, orgName, tier, seats } = order;
+  return {
+    type: "org", subscription_province: "united-states", subscription_tier: tier,
+    term_months: "12", org_name: orgName, manager_email: managerEmail, seats: String(seats),
+    pricing_model: "graduated", catalogue_version: catalogueVersion,
+    expected_total_cents: String(getUsTeamTotalPriceUsdCents(tier, seats)),
+    us_team_policy: US_TEAM_POLICY, us_team_order: usTeamOrderId(order), us_team_attempt: String(attempt),
+  };
+}
+
+/** Bind the hosted payment page to the same order before redirect and on fulfilment. */
+export function matchesUsTeamCheckout(
+  session: Stripe.Checkout.Session, order: UsTeamOrder, attempt: number, catalogueVersion: string = CATALOGUE_VERSION,
+) {
+  const metadata = orderMetadata(order, attempt, catalogueVersion);
+  return session.mode === "subscription" && session.currency === "usd" && session.automatic_tax?.enabled === true &&
+    (session.customer_email ?? session.customer_details?.email)?.trim().toLowerCase() === order.managerEmail &&
+    session.amount_subtotal === Number(metadata.expected_total_cents) &&
+    Object.entries(metadata).every(([key, value]) => session.metadata?.[key] === value);
+}
+
 function conflict(): never {
   throw new TRPCError({ code: "CONFLICT", message:
     "An order for this team already exists. Check your dashboard or contact support before starting another payment." });
@@ -64,15 +86,15 @@ export async function createUsTeamCheckout(db: Database, order: UsTeamOrder, ses
     if (row.stripeObjectId) {
       const session = await sessions.retrieve(row.stripeObjectId, {}, US_TEAM_READ_OPTIONS);
       if (session.id !== row.stripeObjectId || session.metadata?.us_team_order !== id ||
-          session.metadata.us_team_attempt !== String(row.attemptCount)) conflict();
+          session.metadata.us_team_attempt !== String(row.attemptCount) ||
+          session.metadata.manager_email !== order.managerEmail) conflict();
       if (session.status === "expired" && !session.subscription && session.payment_status === "unpaid") {
         await tx.update(stripeEventLog).set({ ...fresh, attemptCount: row.attemptCount + 1 })
           .where(eq(stripeEventLog.id, row.id));
         return { number: row.attemptCount + 1 };
       }
       if (session.status !== "open" || !session.url || row.processingToken !== fingerprint ||
-          session.mode !== "subscription" || session.currency !== "usd" ||
-          session.amount_subtotal !== getUsTeamTotalPriceUsdCents(order.tier, order.seats)) conflict();
+          session.payment_status !== "unpaid" || !matchesUsTeamCheckout(session, order, row.attemptCount)) conflict();
       return { url: session.url, number: row.attemptCount };
     }
     // Stripe can prune idempotency keys after 24 hours. Never retry an unknown
@@ -83,14 +105,8 @@ export async function createUsTeamCheckout(db: Database, order: UsTeamOrder, ses
   });
   if (attempt.url) return { url: attempt.url };
 
-  const { managerEmail, orgName, tier, seats, priceId } = order;
-  const metadata = {
-    type: "org", subscription_province: "united-states", subscription_tier: tier,
-    term_months: "12", org_name: orgName, manager_email: managerEmail, seats: String(seats),
-    pricing_model: "graduated", catalogue_version: CATALOGUE_VERSION,
-    expected_total_cents: String(getUsTeamTotalPriceUsdCents(tier, seats)),
-    us_team_policy: US_TEAM_POLICY, us_team_order: id, us_team_attempt: String(attempt.number),
-  };
+  const { managerEmail, seats, priceId } = order;
+  const metadata = orderMetadata(order, attempt.number, CATALOGUE_VERSION);
   const session = await sessions.create({
     mode: "subscription", customer_email: managerEmail,
     line_items: [{ price: priceId, quantity: seats }],
@@ -101,14 +117,20 @@ export async function createUsTeamCheckout(db: Database, order: UsTeamOrder, ses
     success_url: SITE_ORIGINS.US + "/team?session_id={CHECKOUT_SESSION_ID}",
     cancel_url: SITE_ORIGINS.US + "/us/teams",
   }, { idempotencyKey: id + "." + attempt.number });
-  if (!session.id || !session.url || session.status !== "open" || session.mode !== "subscription" ||
-      session.currency !== "usd" || session.metadata?.us_team_order !== id ||
-      session.metadata.us_team_attempt !== String(attempt.number) ||
-      session.amount_subtotal !== Number(metadata.expected_total_cents)) conflict();
+  if (!session.id || !session.url || session.status !== "open" || session.payment_status !== "unpaid" ||
+      !matchesUsTeamCheckout(session, order, attempt.number)) conflict();
 
-  await db.update(stripeEventLog).set({ stripeObjectId: session.id }).where(and(
-    eq(stripeEventLog.stripeEventId, id), eq(stripeEventLog.processingToken, fingerprint),
-    eq(stripeEventLog.status, "us_checkout"), eq(stripeEventLog.attemptCount, attempt.number),
-  ));
+  // A webhook or concurrent retry may win while Stripe's response is in flight.
+  // A late response must never overwrite a different session or return a stale URL.
+  await db.transaction(async tx => {
+    const [row] = await tx.select().from(stripeEventLog)
+      .where(eq(stripeEventLog.stripeEventId, id)).limit(1).for("update");
+    if (!row || row.eventType !== US_TEAM_ORDER || row.status !== "us_checkout" || row.orgId ||
+        row.attemptCount !== attempt.number || row.processingToken !== fingerprint ||
+        (row.stripeObjectId && row.stripeObjectId !== session.id)) conflict();
+    if (!row.stripeObjectId) {
+      await tx.update(stripeEventLog).set({ stripeObjectId: session.id }).where(eq(stripeEventLog.id, row.id));
+    }
+  });
   return { url: session.url };
 }

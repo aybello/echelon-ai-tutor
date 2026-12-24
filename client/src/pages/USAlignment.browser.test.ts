@@ -260,7 +260,10 @@ it("filters all stream links and retains valid state context", async () => {
 it("keeps the mobile global menu in the US course path and supports dismissal", async () => {
   await fixture("/us/states/texas", 390, async page => {
     await page.getByRole("button", { name: "Open navigation menu" }).click();
-    expect(await page.locator(".echelon-mobile-links a").allTextContents()).toEqual(["Teams", "Resources"]);
+    expect(await page.locator(".echelon-mobile-links a").allTextContents()).toEqual(["Teams", "Resources", "Jobs", "Blog"]);
+    expect(await page.locator(".echelon-mobile-links a").evaluateAll(links => links.map(a => a.getAttribute("href")))).toEqual([
+      "/us/teams?state=TX", "/us/resources?state=TX", "/us/jobs?state=TX", "/us/blog",
+    ]);
     expect(await page.locator(".echelon-mobile-menu").getByText("Course options").count()).toBe(0);
     expect(await page.locator(".echelon-mobile-pricing-link").getAttribute("href")).toBe("/us/courses?state=TX#course-prices");
     await page.getByRole("button", { name: "Close navigation menu", exact: true }).first().click();
@@ -392,19 +395,42 @@ for (const width of [320, 390, 1440]) it(`shows only employer terms and verifies
   await fixture("/us/teams", width, async page => {
     expect(await page.locator("a[href*='/pricing'], a[href*='/us/courses'], a[href*='/course-pass']").count()).toBe(0);
     expect(await page.locator("#team-order").innerText()).toContain("US$898 per year");
+    await page.locator("#team-order summary").click();
+    await page.getByLabel("Filter courses by state").selectOption("CA");
+    expect(await page.locator("#team-order li").count()).toBe(5);
     await page.getByRole("radio", { name: /All Streams/ }).check();
+    expect(await page.locator("#team-order li").count()).toBeGreaterThan(5);
     await page.getByLabel("Named operators", { exact: true }).fill("10");
     expect(await page.locator(".us-order-price").innerText()).toContain("US$7,415.10");
     await page.getByLabel("Organization", { exact: true }).fill("Example Water");
     await page.getByLabel("Manager email", { exact: true }).fill("buyer@example.test");
     await page.getByRole("button", { name: "Email me a code" }).click();
-    await page.getByLabel("Six-digit email code").fill("123456");
+    await page.getByLabel("Six-digit email code").fill("123 456");
+    expect(await page.getByLabel("Six-digit email code").inputValue()).toBe("123456");
     await page.getByRole("button", { name: "Verify email" }).click();
     await page.getByRole("button", { name: "Continue to secure checkout" }).waitFor();
     await page.getByLabel("Manager email", { exact: true }).fill("changed@example.test");
     expect(await page.getByRole("button", { name: "Email me a code" }).count()).toBe(1);
   }, "offer.example.test");
 }, 30000);
+
+it("plans team coverage for local and shared courses without offering held checkout", async () => {
+  await fixture("/us/teams?state=NY&stream=wastewater-treatment&token=redacted", 390, async page => {
+    expect(await page.getByLabel("Training state").inputValue()).toBe("NY");
+    expect(await page.locator(".ust-match ul").innerText()).toContain("New York");
+    await page.getByLabel("Training state").selectOption("CA");
+    await page.getByRole("radio", {name: "Water Treatment", exact: true}).check();
+    expect(await page.locator(".ust-match li").count()).toBe(5);
+    await page.getByLabel("Number of operators").fill("7");
+    const href = await page.getByRole("link", { name: "Request a team plan" }).getAttribute("href");
+    expect(decodeURIComponent(href!)).toContain("State: California");
+    expect(decodeURIComponent(href!)).toContain("Operators: 7");
+    expect(href).not.toContain("redacted");
+    expect(await page.locator("#team-order").count()).toBe(0);
+    expect(await page.locator(".echelon-desktop-links a[href^='/us/jobs']").getAttribute("href")).toBe("/us/jobs?state=NY&stream=wastewater-treatment");
+    expect(await page.locator(".echelon-desktop-links a[href='/us/blog']").count()).toBe(1);
+  }, "echelonpass.com");
+});
 
 it("keeps US employer dashboard actions in the manager workspace", async () => {
   await fixture("/us/teams", 390, async page => {

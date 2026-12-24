@@ -121,9 +121,17 @@ export const US_DOCUMENTS = {
     title: "US Operator Study Resources | Echelon Institute",
     description: "Explore operator process guides, equipment walkthroughs, formula references and state exam information. Check the requirements for your own exam.",
   },
+  blog: {
+    title: "US Water & Wastewater Operator Blog | Echelon Institute",
+    description: "Read practical guides to US operator certification, state exam outlines, treatment math and starting a career in water or wastewater.",
+  },
+  jobs: {
+    title: "US Water & Wastewater Operator Jobs | Echelon Institute",
+    description: "Find water treatment, distribution, wastewater and collection jobs by state. Check current requirements and apply directly with the employer.",
+  },
   teams: {
     title: "US Operator Team Training | Echelon Institute",
-    description: "Discuss water and wastewater operator training for your US team. Share your states, certification streams and operator count with Echelon Institute.",
+    description: "Plan US water and wastewater exam prep by state. Assign courses to operators and follow their progress from one manager dashboard.",
   },
 } as const;
 

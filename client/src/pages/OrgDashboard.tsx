@@ -78,6 +78,9 @@ import {
 } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Link, useLocation, useSearch } from "wouter";
+import { hostnameFromAuthority, siteForHostname } from "@shared/sitePolicy";
+import { teamStateOptions } from "@/lib/usTeamCoverage";
+import { US_STATE_NAMES } from "@shared/usStateNames";
 import { getTeamCourseOptions, courseKeyToLabel } from "@shared/courseRegistry";
 import { isTeamRegion, TEAM_REGION_LABELS } from "@shared/teamPricing";
 import { getManagerLearnerCourses } from "@/lib/managerLearnerAccess";
@@ -177,12 +180,70 @@ function MetricCard({
   );
 }
 
+/** Checkout-only email verification does not create a signed-in manager session. */
+function UsTeamCheckoutReturn({ sessionId, onReady }: { sessionId: string; onReady: (orgId: number) => void }) {
+  const [checks, setChecks] = useState(0);
+  const status = trpc.usTeam.checkoutStatus.useQuery({ sessionId }, {
+    retry: false, staleTime: 0, gcTime: 0, refetchOnMount: "always",
+  });
+  const state = status.isError ? "error" : status.isFetchedAfterMount ? status.data?.state : undefined;
+  const waiting = state === "pending" && checks < 20;
+  useEffect(() => {
+    if (!waiting || status.isFetching) return;
+    const timer = setTimeout(() => {
+      setChecks(count => count + 1);
+      void status.refetch();
+    }, 3000);
+    return () => clearTimeout(timer);
+  }, [waiting, checks, status.isFetching, status.refetch]);
+  const orgId = status.isSuccess && status.isFetchedAfterMount && !status.isFetching && status.data.state === "ready"
+    ? status.data.orgId : undefined;
+  useEffect(() => {
+    if (orgId) onReady(orgId);
+  }, [orgId, onReady]);
+  const signIn = `/account?next=${encodeURIComponent(`/team?session_id=${sessionId}`)}`;
+  return (
+    <main className="min-h-screen bg-slate-50 flex items-center justify-center px-6 py-10">
+      <section className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-7 shadow-sm" aria-live="polite">
+        <Building2 aria-hidden="true" className="mb-4 h-8 w-8 text-blue-700" />
+        <h1 className="text-xl font-semibold text-slate-900">
+          {state === "sign-in" ? "Sign in to open your team"
+            : state === "error" || (state === "pending" && !waiting) ? "Team order not confirmed" : "Checking your team order"}
+        </h1>
+        <p className="mt-3 text-sm leading-6 text-slate-600">
+          {state === "sign-in"
+            ? "Use the manager email you verified at checkout. Request a new sign-in code to open your dashboard."
+            : state === "error"
+            ? "We couldn’t check your order. Try again or contact team support before making another payment."
+            : state === "pending" && !waiting
+            ? "We couldn’t match a paid order to this account yet. Check that you signed in with the manager email or contact team support. Please don’t pay again."
+            : "We’re checking for a confirmed payment linked to your manager account. This can take a minute. Please don’t pay again."}
+        </p>
+        <div className="mt-5 flex flex-wrap items-center gap-4 text-sm">
+          {state === "sign-in" && <Button asChild><a href={signIn}>Sign in as manager</a></Button>}
+          {(state === "pending" || state === "error") && <>
+            <Button disabled={status.isFetching} onClick={() => { setChecks(0); void status.refetch(); }}>Check again</Button>
+            <a href="/account" className="text-blue-700 underline">Check your account</a>
+            <a href="/team" className="text-blue-700 underline">Open existing teams</a>
+          </>}
+          <a href="mailto:abello@echeloninstitute.ca" className="text-blue-700 underline">Contact team support</a>
+        </div>
+      </section>
+    </main>
+  );
+}
+
 // ── Main component ────────────────────────────────────────────────────────────
 
 export default function OrgDashboard() {
   const [, navigate] = useLocation();
   const search = useSearch();
   const flexReturn = flexCheckoutReturn(search);
+  const sessionId = new URLSearchParams(search).get("session_id") ?? "";
+  const usReturn = !flexReturn && /^cs_[A-Za-z0-9_-]{1,125}$/.test(sessionId) && typeof window !== "undefined" &&
+    siteForHostname(hostnameFromAuthority(window.location.host))?.region === "US";
+  const [confirmedUsSession, setConfirmedUsSession] = useState<string>();
+  const checkingUsOrder = usReturn && confirmedUsSession !== sessionId;
   const [confirmedFlexOrder, setConfirmedFlexOrder] = useState<{ orderId: number; sessionId: string; orgId: number }>();
   const confirmedFlexOrgId = flexReturn && confirmedFlexOrder?.orderId === flexReturn.orderId && confirmedFlexOrder.sessionId === flexReturn.sessionId
     ? confirmedFlexOrder.orgId : undefined;
@@ -225,13 +286,14 @@ export default function OrgDashboard() {
 
   const [selectedOrgId, setSelectedOrgId] = useState<number | undefined>();
   const [assessmentMember, setAssessmentMember] = useState<{ orgId: number; memberId: number; label: string } | null>(null);
-  const organizationQuery = trpc.org.listManagedOrganizations.useQuery(undefined, { retry: false });
+  const organizationQuery = trpc.org.listManagedOrganizations.useQuery(undefined, { retry: false, enabled: !checkingUsOrder });
   const orgInput = { orgId: selectedOrgId ?? confirmedFlexOrgId };
   function handleOrganizationChange(value: string) {
     const nextOrgId = Number(value);
     if (nextOrgId === selectedOrgId) return;
     // Discard the old organization's drafts in the same update as the chooser.
     // A shared operator email must never carry a pending action into another org.
+    setShowWelcomeBanner(false);
     setAssignOpen(false);
     setAssignEmail("");
     setAssignName("");
@@ -259,19 +321,21 @@ export default function OrgDashboard() {
 
   const [courseSearch, setCourseSearch] = useState("");
   const [editSearch, setEditSearch] = useState("");
-  useEffect(() => { setCourseSearch(""); setEditSearch(""); }, [assignOpen, editCourseTarget, selectedOrgId]);
+  const [courseState, setCourseState] = useState("");
+  useEffect(() => { setCourseState(""); setCourseSearch(""); setEditSearch(""); }, [assignOpen, editCourseTarget, selectedOrgId]);
 
   // Queries
   // P2b fix: when arriving post-purchase, retry up to 6 times (every 3s = 18s window)
   // to give the Stripe webhook time to provision the org before showing an error.
   const overviewQuery = trpc.org.getOrgOverview.useQuery(orgInput, {
+    enabled: !checkingUsOrder,
     retry: (failureCount, error) => {
       if (isPostPurchase && failureCount < 6) return true;
       return false;
     },
     retryDelay: 3000,
   });
-  const isManager = !!overviewQuery.data;
+  const isManager = !checkingUsOrder && !!overviewQuery.data;
   const membersQuery = trpc.org.listMembers.useQuery(orgInput, { retry: false, enabled: isManager });
   const attentionQuery = trpc.org.getAttention.useQuery(orgInput, { retry: false, enabled: isManager });
   const passRateQuery = trpc.org.getPassRateSummary.useQuery(orgInput, { retry: false, enabled: isManager });
@@ -299,13 +363,13 @@ export default function OrgDashboard() {
   useEffect(() => {
     if (welcomeShownRef.current) return;
     const params = new URLSearchParams(search);
-    if (params.get("session_id")) {
+    if (!usReturn && params.get("session_id")) {
       welcomeShownRef.current = true;
       setIsPostPurchase(true);
       // Keep the exact order/session reference through sign-in and refresh.
       // A session parameter alone does not prove payment or activation.
     }
-  }, [search]);
+  }, [search, usReturn]);
 
   // Mutations
   const assignSeat = trpc.org.assignSeat.useMutation({
@@ -478,6 +542,14 @@ export default function OrgDashboard() {
 
   // ── Auth check ─────────────────────────────────────────────────────────────
 
+  if (checkingUsOrder) {
+    return <UsTeamCheckoutReturn key={sessionId} sessionId={sessionId} onReady={orgId => {
+      handleOrganizationChange(String(orgId));
+      setConfirmedUsSession(sessionId);
+      setShowWelcomeBanner(true);
+    }} />;
+  }
+
   if (flexReturn && !confirmedFlexOrgId) {
     return <div className="min-h-screen bg-slate-50 px-6 py-10"><FlexCheckoutReturn key={`${flexReturn.orderId}:${flexReturn.sessionId}`} order={flexReturn} onReady={orgId => {
       setConfirmedFlexOrder({ ...flexReturn, orgId });
@@ -557,8 +629,19 @@ export default function OrgDashboard() {
   const availableOptions = getTeamCourseOptions(overview.province).filter(opt =>
     usTeam ? overview.allowedCourseKeys?.includes(opt.key) : !overview.allowedCourseKeys?.length || overview.allowedCourseKeys.includes(opt.key)
   );
+  const localOptions = usTeam && courseState ? teamStateOptions(courseState, overview.tier) : null;
   const optionsFor = (search: string) => availableOptions.filter(option =>
-    !usTeam || (option.label + " " + option.key).toLowerCase().includes(search.trim().toLowerCase()));
+    !usTeam || ((!localOptions || localOptions.has(option.key)) &&
+      [option.label, option.key, localOptions?.get(option.key)].join(" ").toLowerCase().includes(search.trim().toLowerCase())));
+  const stateFilter = usTeam && <label className="grid gap-2 text-sm text-slate-700">
+    Filter courses by state
+    <select className="w-full rounded-md border border-slate-300 bg-white p-2" value={courseState}
+      onChange={event => setCourseState(event.target.value)}>
+      <option value="">All states</option>
+      {US_STATE_NAMES.map(state => <option key={state.code} value={state.code}>{state.name}</option>)}
+    </select>
+    <small>Filtering keeps your selections. Choose up to 10 courses per operator.</small>
+  </label>;
   const hasAnnualContract = overview.tier !== "course-pass" && overview.billingType !== "course-pass";
   const hasActiveAnnualLearnerAccess = hasAnnualContract
     && (usTeam ? overview.status === "active" && overview.billingType === "stripe-us-12m" &&
@@ -1091,8 +1174,10 @@ export default function OrgDashboard() {
                         <td className="px-4 py-3" data-label="Course">
                           {editCourseTarget === m.email ? (
                             <div className="space-y-1.5">
+                              {stateFilter}
                               {usTeam && <Input type="search" aria-label="Find an assigned course" placeholder="Search courses" value={editSearch} onChange={event => setEditSearch(event.target.value)} />}
                               <div className="border border-slate-200 rounded-lg p-2 space-y-1 max-h-40 overflow-y-auto w-52">
+                                {usTeam && !optionsFor(editSearch).length && <p role="status">No matching courses available.</p>}
                                 {optionsFor(editSearch).map(opt => (
                                   <label key={opt.key} className="flex items-center gap-2 cursor-pointer hover:bg-slate-50 rounded px-1 py-0.5">
                                     <Checkbox
@@ -1104,7 +1189,7 @@ export default function OrgDashboard() {
                                         );
                                       }}
                                     />
-                                    <span className="text-xs text-slate-700">{opt.label}</span>
+                                    <span className="text-xs text-slate-700">{localOptions?.get(opt.key) ?? opt.label}</span>
                                   </label>
                                 ))}
                               </div>
@@ -1916,7 +2001,8 @@ export default function OrgDashboard() {
             {/* Shared course picker — required for both single and bulk mode */}
             <div className="space-y-1.5">
               <Label className="text-slate-700">Courses <span className="text-red-400 font-normal">*</span></Label>
-              {usTeam && <Input type="search" aria-label="Search team courses" placeholder="Search by state or course" value={courseSearch} onChange={event => setCourseSearch(event.target.value)} />}
+              {stateFilter}
+              {usTeam && <Input type="search" aria-label="Search team courses" placeholder="Search courses" value={courseSearch} onChange={event => setCourseSearch(event.target.value)} />}
               <div className="border border-slate-200 rounded-lg p-3 space-y-2 max-h-48 overflow-y-auto">
                 {usTeam && !optionsFor(courseSearch).length && <p role="status">No matching courses available.</p>}
                 {optionsFor(courseSearch).map(opt => (
@@ -1931,7 +2017,7 @@ export default function OrgDashboard() {
                         );
                       }}
                     />
-                    <span className="text-sm text-slate-700">{opt.label}</span>
+                    <span className="text-sm text-slate-700">{localOptions?.get(opt.key) ?? opt.label}</span>
                   </label>
                 ))}
               </div>

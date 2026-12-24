@@ -6,6 +6,23 @@ describe("manager account routing", () => {
     expect(managerAccountDestination("")).toBe("/team");
   });
 
+  it("retains the exact US checkout reference for an already signed-in manager", () => {
+    const path = "/team?session_id=cs_live_Example-123";
+    const next = "next=" + encodeURIComponent(path);
+    expect(managerAccountDestination(next)).toBe(path);
+    expect(managerAccountDestination(next + "&next=%2Fteam")).toBe("/team");
+    expect(managerAccountDestination("billing=personal&" + next)).toBeNull();
+  });
+
+  it.each([
+    "/team?session_id=cs_", "/team?session_id=pi_123", "/team?session_id=cs_123&orgId=9",
+    "/team?session_id=cs_123#extra", "/team?session_id=cs_123&session_id=cs_456",
+    "/team?session_id=cs_123%26next=external", "/team?session_id=cs_" + "x".repeat(126),
+    "//evil.test/team?session_id=cs_123",
+  ])("rejects a malformed checkout destination %s", path => {
+    expect(managerAccountDestination("next=" + encodeURIComponent(path))).toBe("/team");
+  });
+
   it("preserves a team training-hours destination", () => {
     expect(managerAccountDestination("?next=%2Fteam%2Ftraining-hours"))
       .toBe("/team/training-hours");

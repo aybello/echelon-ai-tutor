@@ -15,7 +15,7 @@ export function usTeamFixture(tier: TeamStreamTier = "stream-water", seats = 10)
   const total = subtotal + tax;
   const customer = "cus_" + id;
   const price = {
-    id: "price_" + id, currency: "usd", tax_behavior: "exclusive", tiers_mode: "graduated", billing_scheme: "tiered",
+    id: "price_" + id, livemode: false, currency: "usd", tax_behavior: "exclusive", tiers_mode: "graduated", billing_scheme: "tiered",
     lookup_key: buildLookupKey(tier, base, CATALOGUE_VERSION, "usd", US_TEAM_VOLUME_BANDS),
     recurring: { interval: "year", interval_count: 1, usage_type: "licensed" },
     metadata: { list_price_cents: String(base), catalogue_version: CATALOGUE_VERSION, stream_tier: tier,
@@ -30,6 +30,7 @@ export function usTeamFixture(tier: TeamStreamTier = "stream-water", seats = 10)
   };
   const session = {
     id: "cs_" + id, url: "https://checkout.example.invalid/" + id, customer, mode: "subscription", metadata,
+    customer_email: managerEmail, automatic_tax: { enabled: true },
     status: "open", payment_status: "unpaid", currency: "usd", amount_subtotal: subtotal, amount_total: total,
     subscription: "sub_" + id, livemode: false,
   };
@@ -55,8 +56,8 @@ export function usTeamFixture(tier: TeamStreamTier = "stream-water", seats = 10)
       lines: { has_more: false, data: [line] }, hosted_invoice_url: "https://invoice.stripe.com/synthetic" };
     const charge = { customer, id: "ch_" + invoiceId, amount: total, amount_captured: total, payment_intent: "pi_" + invoiceId,
       status: "succeeded", paid: true, captured: true, currency: "usd", amount_refunded: 0, refunded: false, disputed: false, livemode: false };
-    const intent = { id: charge.payment_intent, customer, amount_received: total, status: "succeeded", currency: "usd", latest_charge: charge };
-    const payments = { has_more: false, data: [{ status: "paid", invoice: invoiceId, amount_paid: total, currency: "usd",
+    const intent = { id: charge.payment_intent, customer, livemode: false, amount: total, amount_received: total, status: "succeeded", currency: "usd", latest_charge: charge };
+    const payments = { has_more: false, data: [{ status: "paid", livemode: false, invoice: invoiceId, amount_paid: total, currency: "usd",
       payment: { type: "payment_intent", payment_intent: intent } }] };
     return { item, line, invoice, sub, intent, payments, charge, start, end };
   }

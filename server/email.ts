@@ -1076,7 +1076,7 @@ export async function sendOperatorStudyReminderEmail(
 // ─── Email OTP ──────────────────────────────────────────────────────────────
 
 export interface OtpEmailPayload {
-  purpose?: "individual-offer";
+  purpose?: "individual-offer" | "us-team-checkout";
   email: string;
   code: string;
   expiresInMinutes: number;
@@ -1085,11 +1085,14 @@ export interface OtpEmailPayload {
 }
 
 /**
- * Sends a 6-digit OTP code email for org operator login.
+ * Send the six-digit code with instructions for the flow that issued it.
  */
 export async function sendOtpEmail(payload: OtpEmailPayload): Promise<void> {
   const { email, code, expiresInMinutes } = payload;
   const fr = payload.locale === "fr";
+  const team = payload.purpose === "us-team-checkout";
+  const teamPrompt = "Enter this code on the US Teams checkout page.";
+  const teamScope = "This confirms your manager email only. It does not sign you in or make a payment.";
   const offer = payload.purpose === "individual-offer";
   const L = (english: string, french: string) => fr ? french : english;
 
@@ -1110,35 +1113,35 @@ export async function sendOtpEmail(payload: OtpEmailPayload): Promise<void> {
   }
 
   // Format code with a space in the middle for readability: 123 456
-  const displayCode = `${code.slice(0, 3)} ${code.slice(3)}`;
+  const displayCode = team ? code : `${code.slice(0, 3)} ${code.slice(3)}`;
 
   const mail = {
     from: `"Echelon Institute" <${ENV.smtpUser || "no-reply@echeloninstitute.ca"}>`,
     to: email,
-    subject: offer ? L("Confirm your email for the Echelon discount", "Confirmez votre courriel pour le rabais Echelon") : fr ? `Votre code de connexion Echelon Institute : ${displayCode}` : `Your Echelon Institute login code: ${displayCode}`,
+    subject: team ? "Confirm your manager email for Echelon Teams" : offer ? L("Confirm your email for the Echelon discount", "Confirmez votre courriel pour le rabais Echelon") : fr ? `Votre code de connexion Echelon Institute : ${displayCode}` : `Your Echelon Institute login code: ${displayCode}`,
     text: [
       L(`Hi there,`, `Bonjour,`),
       ``,
-      offer ? L("Your one-time Echelon discount code", "Votre code de vérification du rabais Echelon") : L(`Your one-time login code for Echelon Institute is:`, `Votre code de connexion à usage unique pour Echelon Institute est :`),
+      team ? teamPrompt : offer ? L("Your one-time Echelon discount code", "Votre code de vérification du rabais Echelon") : L(`Your one-time login code for Echelon Institute is:`, `Votre code de connexion à usage unique pour Echelon Institute est :`),
       ``,
       `  ${displayCode}`,
       ``,
-      offer ? L(`Enter this code on the offer page within ${expiresInMinutes} minutes.`, `Saisissez ce code sur la page de l’offre dans les ${expiresInMinutes} minutes.`) : L(`Enter this code on the login page. It expires in ${expiresInMinutes} minutes.`, `Entrez ce code sur la page de connexion. Il expire dans ${expiresInMinutes} minutes.`),
+      team ? `${teamScope} The code expires in ${expiresInMinutes} minutes.` : offer ? L(`Enter this code on the offer page within ${expiresInMinutes} minutes.`, `Saisissez ce code sur la page de l’offre dans les ${expiresInMinutes} minutes.`) : L(`Enter this code on the login page. It expires in ${expiresInMinutes} minutes.`, `Entrez ce code sur la page de connexion. Il expire dans ${expiresInMinutes} minutes.`),
       ``,
       L(`If you didn't request this, you can safely ignore this email.`, `Si vous n'avez pas fait cette demande, vous pouvez ignorer ce courriel.`),
       ``,
       L(`- The Echelon Institute Team`, `- L'équipe d'Echelon Institute`),
     ].join("\n"),
     html: renderEchelonEmail({
-      headingHtml: offer ? L("Verify your email", "Confirmez votre courriel") : L(`Your Login Code`, `Votre code de connexion`),
+      headingHtml: team ? "Confirm your manager email" : offer ? L("Verify your email", "Confirmez votre courriel") : L(`Your Login Code`, `Votre code de connexion`),
       beforeHeadingHtml: `
 <div style="margin-bottom:12px;background-color:#0F172A;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">🔑</div>
 `,
       bodyHtml: `
-<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${offer ? L("Enter this code on the Echelon offer page.", "Saisissez ce code sur la page de l’offre Echelon.") : L("Enter this code to access your courses.", "Entrez ce code pour accéder à vos cours.")}</p>
+<p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${team ? teamPrompt : offer ? L("Enter this code on the Echelon offer page.", "Saisissez ce code sur la page de l’offre Echelon.") : L("Enter this code to access your courses.", "Entrez ce code pour accéder à vos cours.")}</p>
 
 <p style="margin:0 0 24px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
-              ${offer ? L("This code only verifies your email for an individual exam pass discount.", "Ce code sert uniquement à confirmer votre courriel pour un rabais sur un accès individuel.") : L("Use the code below to sign in to Echelon Institute. No password needed.", "Utilisez le code ci-dessous pour vous connecter à Echelon Institute. Aucun mot de passe requis.")}
+              ${team ? teamScope : offer ? L("This code only verifies your email for an individual exam pass discount.", "Ce code sert uniquement à confirmer votre courriel pour un rabais sur un accès individuel.") : L("Use the code below to sign in to Echelon Institute. No password needed.", "Utilisez le code ci-dessous pour vous connecter à Echelon Institute. Aucun mot de passe requis.")}
             </p>
 <div style="padding:24px;margin:0 auto 24px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border:1px solid #E2E8F0;border-radius:6px;">
 <span style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-family:'Courier New',Courier,monospace;font-size:32px;line-height:40px;letter-spacing:1px;font-weight:700;white-space:nowrap;">${displayCode}</span>
@@ -1154,7 +1157,7 @@ export async function sendOtpEmail(payload: OtpEmailPayload): Promise<void> {
 
 `,
       titleHtml: `Echelon Institute`,
-      lang: fr ? "fr-CA" : "en-CA",
+      lang: team ? "en-US" : fr ? "fr-CA" : "en-CA",
     }),
   };
 

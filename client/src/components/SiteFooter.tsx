@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "wouter";
 import { useSiteLanguage } from "@/lib/siteLanguage";
-import { countryEntry, hostnameFromAuthority, isEmployerPath, siteForHostname } from "@shared/sitePolicy";
+import { countryEntry, regionalDiscoverySearch, hostnameFromAuthority, isEmployerPath, siteForHostname } from "@shared/sitePolicy";
 import SiteHomeLink from "./SiteHomeLink";
 import "./SiteFooter.css";
 
@@ -27,6 +27,7 @@ export default function SiteFooter({ note, locale: fixedLocale, us, currentPath,
   if (us || onUSHost) {
     const links: USFooterLinks = us && us !== true ? us : {};
     // Employer pages arrange team training. They never point at learner prices.
+    const context = regionalDiscoverySearch(currentPath ?? globalThis.window?.location?.pathname ?? "/", search ?? globalThis.window?.location?.search);
     const employer = isEmployerPath(currentPath ?? globalThis.window?.location?.pathname ?? "/");
     return (
       <footer className="site-footer">
@@ -37,8 +38,8 @@ export default function SiteFooter({ note, locale: fixedLocale, us, currentPath,
           </SiteHomeLink>
           <nav className="site-footer-links" aria-label="Footer navigation">
             {!employer && <div><strong>Explore</strong><Link href={links.states ?? "/us/states"}>Find your state</Link><Link href={links.courses ?? "/us/courses"}>US courses</Link><Link href={links.resources ?? "/us/resources"}>Study resources</Link><Link href="/formulas">Formula library</Link></div>}
-            <div><strong>Teams</strong><Link href="/us/teams">Team training</Link><Link href="/team/login">Manager sign-in</Link><a href={countryEntry("CA", employer)} referrerPolicy="no-referrer">Canada</a>{!onUSHost && <a href={countryEntry("US", employer)} referrerPolicy="no-referrer">US site</a>}</div>
-            <div><strong>Support</strong><Link href="/about">About Echelon</Link><Link href="/refund">Refund policy</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div>
+            <div><strong>Teams</strong><Link href={`/us/teams${context}`}>Team training</Link><Link href="/team/login">Manager sign-in</Link><a href={countryEntry("CA", employer)} referrerPolicy="no-referrer">Canada</a>{!onUSHost && <a href={countryEntry("US", employer)} referrerPolicy="no-referrer">US site</a>}</div>
+            <div><strong>Resources</strong><Link href={`/us/jobs${context}`}>Operator jobs</Link><Link href="/us/blog">US blog</Link><Link href="/about">About Echelon</Link><Link href="/refund">Refund policy</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div>
           </nav>
         </div>
         <div className="site-footer-bottom">

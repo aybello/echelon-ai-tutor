@@ -1,6 +1,5 @@
 import { SITE_ORIGINS } from "./sitePolicy";
 
-const SITE_URL = SITE_ORIGINS.CA;
 const DEFAULT_OG_IMAGE =
   "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/9KAR7mkGo7x7xavTEeEpiA/og-image-new-NPyJfV6kq45KpTXHZ5UW8N.png";
 const PUBLISHER_LOGO =
@@ -13,12 +12,15 @@ export function blogPosting(post: {
   author: string;
   publishedAt: Date | string;
   updatedAt?: Date | string;
-}) {
-  const postUrl = `${SITE_URL}/blog/${post.slug}`;
+  language?: "en" | "fr";
+}, region: "CA" | "US" = "CA") {
+  const SITE_URL = SITE_ORIGINS[region];
+  const postUrl = `${SITE_URL}${region === "US" ? "/us" : ""}/blog/${post.slug}`;
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
+    inLanguage: region === "US" ? "en-US" : post.language === "fr" ? "fr-CA" : "en-CA",
     description: post.excerpt,
     url: postUrl,
     mainEntityOfPage: {

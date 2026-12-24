@@ -4,6 +4,8 @@ import { preferUSCourseView } from "../shared/usStudyContext";
 import { getCourseSeoContent } from "../shared/courseSeoContent";
 import { courseDiscovery } from "../shared/courseDiscovery";
 import { buildPricingHref } from "../shared/funnelNavigation";
+import { usJournal } from "../shared/operatorJournal";
+import { blogPosting } from "../shared/blogPosting";
 import { publicDocumentHost } from "./publicDocumentHost";
 import { REPLACED_US_COURSES, US_COMMERCIAL_RELEASE_KEYS, getReleasedUSProduct } from "../shared/usCommercialRelease";
 import { getCourseByKey } from "../shared/courseRegistry";
@@ -1048,7 +1050,32 @@ export const STATIC_PAGE_META: PageMeta[] = [
 /** Build a map for O(1) lookup */
 STATIC_PAGE_META.push(
   { path: "/us/resources", ...US_DOCUMENTS.resources, h1: "Build your understanding.", bodyHtml: `<h2>Study a process</h2><p><a href="/guides">Technical guides</a> and <a href="/equipment-lab">Equipment Lab</a> explain treatment processes and equipment. Training walkthroughs use Canadian facilities as learning examples, not US plant guidance.</p><h2>Check a calculation</h2><p>Explore the <a href="/formulas">formula library</a> and confirm permitted references on your <a href="/us/states">state exam page</a>.</p><h2>Keep learning</h2><p><a href="/continuing-education">Noncredit lessons</a> offer completion certificates, not state CEU approval or contact hours.</p>` },
-  { path: "/us/teams", ...US_DOCUMENTS.teams, h1: "Training built around your team.", bodyHtml: `<h2>Discuss your training needs</h2><p>Share your states, certification streams, local grades and operator count. We will confirm course fit and delivery options before proposing a plan.</p><p><a href="mailto:abello@echeloninstitute.ca?subject=US%20team%20training%20enquiry">Discuss US team training</a></p><h2>Process walkthroughs</h2><p>Ask about equipment explanations and narrated process training. US team training is arranged by enquiry; online US team checkout is not available.</p><p><a href="/team/login">Existing manager sign-in</a></p>` },
+  {
+    path: "/us/teams", ...US_DOCUMENTS.teams, h1: "Training built around your team.",
+    bodyHtml: `<h2>Plan training by state</h2><p>Check course coverage for water treatment, distribution, wastewater treatment and collection. Share your operators’ grades and team size to confirm the right fit.</p>
+      <p><a href="mailto:abello@echeloninstitute.ca?subject=US%20team%20training%20enquiry">Discuss US team training</a></p>
+      <h2>Follow each operator’s progress</h2><p>Assign courses by name, review practice results and use equipment walkthroughs for coaching.</p><p><a href="/team/login">Existing manager sign-in</a></p>`,
+  },
+  {
+    path: "/us/jobs", ...US_DOCUMENTS.jobs, usOnly: true, h1: "Water & wastewater jobs",
+    bodyHtml: `<h2>Find operator jobs by state</h2><p>Search for water treatment, distribution, wastewater treatment and collection positions. Check the required license, shift pattern and closing date in the original listing. Apply directly with the employer.</p>
+      <p>Explore <a href="https://www.governmentjobs.com/jobs?keyword=water%20operator">public utility openings</a> and <a href="https://www.indeed.com/jobs?q=water+operator">water operator jobs</a>.</p>
+      <p><a href="/us/states">Check state certification requirements</a> or <a href="/us/blog">read the US operator blog</a>.</p>`,
+  },
+  {
+    path: "/us/blog", ...US_DOCUMENTS.blog, h1: "The US operator journal.", usOnly: true,
+    bodyHtml: `<p>Explore certification, operator math and careers in US water and wastewater.</p>
+      ${usJournal.map(post => `<h2><a href="/us/blog/${post.slug}">${escapeHtml(post.title)}</a></h2><p>${escapeHtml(post.excerpt)}</p>`).join("")}
+      <p><a href="/us/jobs">Find US operator jobs</a></p>`,
+  },
+  // Only source-controlled editorial copy is rendered here. Database posts
+  // follow their own publishing and sanitization path in blogSsr.
+  ...usJournal.map(post => ({
+    path: `/us/blog/${post.slug}`, usOnly: true, title: post.metaTitle, description: post.metaDescription,
+    h1: post.title, jsonLd: JSON.stringify(blogPosting(post, "US")),
+    bodyHtml: `<p>By ${escapeHtml(post.author)} · <time datetime="${post.publishedAt}">${post.publishedAt}</time></p>
+      ${post.content}<p><a href="/us/blog">More US operator articles</a></p>`,
+  })),
 );
 
 export function regionalPageMeta(meta: PageMeta, hostname?: string, search = ""): PageMeta {
@@ -1242,6 +1269,9 @@ An Individual Exam Pass provides one named learner with one selected course and 
 - [US courses, independent practice and prices](${origin}/us/courses)
 - [US teams](${origin}/us/teams)
 - [US study resources](${origin}/us/resources)
+- [US operator jobs](${origin}/us/jobs)
+- [US operator blog](${origin}/us/blog)
+${full ? usJournal.map(post => `- [${post.title}](${origin}/us/blog/${post.slug})`).join("\n") : ""}
 
 ## Course overviews
 ${courseLinks.join("\n")}
@@ -1374,6 +1404,10 @@ export function registerPageSsrRoutes(
         try {
           const template = getIndexHtml(isDev);
           res.vary("X-Original-Host").vary("X-Forwarded-Host");
+          if ((pagePath === "/blog" || pagePath === "/jobs") && siteForHostname(publicDocumentHost(req))?.region === "US") {
+            res.setHeader("Cache-Control", "private, no-store");
+            return res.redirect(302, `/us${pagePath}${regionalDiscoverySearch(req.originalUrl)}`);
+          }
           let renderMeta = { ...regionalPageMeta(meta, publicDocumentHost(req), req.originalUrl.split("?")[1]), requestPath: req.originalUrl };
           let blogUnavailable = false;
           if (pagePath === "/blog") {

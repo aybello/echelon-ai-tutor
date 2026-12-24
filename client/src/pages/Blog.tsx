@@ -32,24 +32,25 @@ export default function Blog() {
     title: t("Water Operator Certification & Workforce Blog | Echelon Institute", "Blogue sur la certification des opérateurs | Echelon Institute"),
     description: t(
       "Official-source-backed certification guides, exam preparation, career advice, and municipal workforce resources for water and wastewater operators across Canada and the United States.",
-      "Guides de certification fondés sur des sources officielles, préparation aux examens, conseils de carrière et ressources pour les services publics. Articles en anglais."),
+      "Guides de certification fondés sur des sources officielles, préparation aux examens, conseils de carrière et ressources pour les services publics. Nouveaux articles en français et en anglais."),
     keywords:
       "water operator certification, wastewater operator exam, OIT exam, WPI exam prep, municipal operator training, utility workforce readiness",
   });
 
-  const { data: posts, isPending, isLoading, fetchStatus, isError, isFetching, refetch } = trpc.blog.listPosts.useQuery(undefined, { retry: 1 });
+  const { data: posts, isPending, isLoading, fetchStatus, isError, isFetching, refetch } = trpc.blog.listPosts.useQuery({ language: currentSiteLanguage() }, { retry: 1 });
   const nav = useBlogNavigation();
   const [category, setCategory] = useState<Category>("All");
   const [query, setQuery] = useState("");
   const { results, hasUS } = useMemo(() => {
-    const terms = query.toLowerCase().trim().split(/\s+/);
+    const normalize = (value: string) => value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const terms = normalize(query).trim().split(/\s+/);
     const items = (posts ?? []).map(post => {
       const tags = articleTags(post.tags);
       return { post, tags, us: isUSArticle(tags) };
     });
     const results = items.filter(({ post, tags, us }) => {
       const matches = category === "US exams" ? us : category === "All" || tags.includes(category);
-      const text = [post.title, post.excerpt, ...tags].join(" ").toLowerCase();
+      const text = normalize([post.title, post.excerpt, ...tags].join(" "));
       return matches && terms.every(term => text.includes(term));
     });
     // Keep chronological order within each group, including on Canadian pages.
@@ -66,12 +67,12 @@ export default function Blog() {
             <div>
               <span className="journal-kicker">{t("Echelon Institute Blog", "Blogue Echelon Institute")}</span>
               <h1>{t("The operator", "Le journal des")} <em>{t("journal.", "opérateurs.")}</em></h1>
-              <p>{t("Explore water and wastewater operations, prepare for your exam and plan your next career move.", "Explorez les procédés de traitement, préparez votre examen et planifiez votre carrière. Les articles sont en anglais.")}</p>
+              <p>{t("Explore water and wastewater operations, prepare for your exam and plan your next career move.", "Explorez les procédés de traitement, préparez votre examen et planifiez votre carrière. Les articles récents sont bilingues. Les archives sont en anglais.")}</p>
               <label className="journal-search">
                 <span className="sr-only">{t("Search articles", "Chercher un article")}</span>
                 <Search size={19} aria-hidden />
                 <input type="search" value={query} onChange={event => setQuery(event.target.value)}
-                  placeholder={t("Search by exam, location or topic", "Examen, lieu ou sujet en anglais")} />
+                  placeholder={t("Search by exam, location or topic", "Examen, lieu ou sujet")} />
               </label>
             </div>
             <BlogClarifier />
@@ -134,8 +135,8 @@ export default function Blog() {
                       {lane ? t(lane, CATEGORY_FR[lane]) : (tags[0] || t("Field notes", "Sur le terrain"))}
                       <ArrowUpRight size={19} aria-hidden />
                     </div>
-                    <h2 lang="en">{post.title}</h2>
-                    <p lang="en">{post.excerpt}</p>
+                    <h2 lang={post.language ?? "en"}>{post.title}</h2>
+                    <p lang={post.language ?? "en"}>{post.excerpt}</p>
                     <div className="journal-byline">
                       {post.author && post.author !== "Echelon Institute" && <span>{post.author}</span>}
                       <time dateTime={new Date(post.publishedAt).toISOString()}>{formatDate(post.publishedAt)}</time>

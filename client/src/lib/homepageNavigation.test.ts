@@ -76,20 +76,53 @@ describe("shared Canadian navigation", () => {
     for (const path of ["/about", "/jobs", "/blog", "/continuing-education"]) {
       labelsInOrder(desktop(render(path)), homeLabels);
     }
-    for (const path of ["/teams", "/partnerships", "/us/teams"]) {
-      const html = render(path);
-      labelsInOrder(desktop(html), ["Team training", "Partnerships", "Blog"]);
-      expect(html).not.toContain('href="/pricing"');
-      expect(html).not.toContain('aria-controls="echelon-courses-menu"');
-      expect(html).toContain('href="/team"');
-    }
     const us = desktop(render("/us"));
-    labelsInOrder(us, ["Teams", "US", "Resources"]);
+    labelsInOrder(us, ["Teams", "Jobs", "Blog", "US", "Resources"]);
     // The US homepage has its own course finder, so its menu has no Courses entry.
     expect(us).not.toContain(">Courses");
     expect(us).not.toContain('href="/us/courses');
     for (const href of ["/partnerships", "/jobs", "/blog"]) expect(us).not.toContain(`href="${href}"`);
     expect(us).toContain('href="https://echelonpass.com/"');
+  });
+
+  it.each(["/teams", "/partnerships", "/us/teams"])("protects employer navigation on %s on desktop and mobile", path => {
+    state.openMenus = true;
+    const html = render(path);
+    const us = path === "/us/teams";
+    const teamHref = us ? "/us/teams" : "/teams";
+    labelsInOrder(desktop(html), us
+      ? ["Team training", "Jobs", "Blog"]
+      : ["Team training", "Partnerships", "Jobs", "Blog"]);
+    for (const links of [desktop(html), mobile(html)]) {
+      const teamLinks = Array.from(links.matchAll(/href="(\/(?:us\/)?teams)"/g), match => match[1]);
+      expect(teamLinks).toEqual([teamHref]);
+      expect(links).toContain(`href="${us ? "/us" : ""}/jobs"`);
+      expect(links).toContain(`href="${us ? "/us" : ""}/blog"`);
+      expect(links).toContain('href="https://echelonpass.com/us/teams"');
+      if (us) expect(links).not.toMatch(/href="\/(?:partnerships|teams|jobs|blog)"/);
+      else expect(links).toContain('href="/partnerships"');
+    }
+    expect(html).not.toMatch(/href="\/(?:pricing|us\/courses)|#course-prices|echelon-(?:mobile-)?pricing-link/);
+    expect(html).not.toContain('aria-controls="echelon-courses-menu"');
+    expect(mobile(html)).not.toContain("<span>Course options</span>");
+    expect(html).toContain('href="/team" class="echelon-dashboard-link');
+    expect(mobile(html)).toContain('href="/team"');
+  });
+
+  it("passes only validated state and stream context to US team and job links", () => {
+    state.openMenus = true;
+    state.search = "state=NY&stream=water-treatment&unrelated=ignored";
+    const html = render("/us/states/texas");
+    for (const links of [desktop(html), mobile(html)]) {
+      for (const route of ["teams", "jobs", "resources"]) {
+        expect(links).toContain(`href="/us/${route}?state=TX&amp;stream=water-treatment"`);
+      }
+      expect(links).toContain('href="/us/blog"');
+    }
+    state.search = "state=ZZ&stream=unknown";
+    const invalid = desktop(render("/us"));
+    expect(invalid).toContain('href="/us/teams"');
+    expect(invalid).toContain('href="/us/jobs"');
   });
 
   it("uses My courses for an explicitly requested learning header", () => {

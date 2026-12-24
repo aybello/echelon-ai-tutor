@@ -1,3 +1,4 @@
+import { canadianJournal, canadianJournalArticle } from "./canadianJournal";
 import { desc, eq } from "drizzle-orm";
 import { blogPosts } from "../drizzle/schema";
 import { getDb } from "./db";
@@ -18,7 +19,15 @@ export async function loadPublicBlogLinks(): Promise<PublicBlogLink[]> {
   return posts.map(repairPublishedArticle);
 }
 
-export async function boundedPublicBlogLinks(load = loadPublicBlogLinks): Promise<PublicBlogLink[]> {
+async function loadJournalLinks(): Promise<PublicBlogLink[]> {
+  const archive = await loadPublicBlogLinks();
+  return [
+    ...canadianJournal.map(({ slug, title, excerpt }) => ({ slug, title, excerpt })),
+    ...archive.filter(post => !canadianJournalArticle(post.slug)),
+  ].slice(0, PUBLIC_BLOG_INDEX_LIMIT);
+}
+
+export async function boundedPublicBlogLinks(load = loadJournalLinks): Promise<PublicBlogLink[]> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     return await Promise.race([
