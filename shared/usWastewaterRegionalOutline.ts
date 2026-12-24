@@ -154,12 +154,16 @@ export function regionalWastewaterOutline(stateCode: string, courseKey: string):
 
   if (stateCode !== "NV" && stateCode !== "GA") return { edition: "2025 WPI", ...usWastewaterOutline(track, classLevel) };
 
-  const { sources, calculations, exercises } = historical[track][classLevel];
-  const url = sources[stateCode];
+  const url = historical[track][classLevel].sources[stateCode];
   if (!url) return;
+  return { url, ...historicalWastewaterOutline(track, classLevel) };
+}
+
+/** April 2023 subject totals, also used by the independent Wyoming edition. */
+export function historicalWastewaterOutline(track: Stream, classLevel: Grade) {
+  const { calculations, exercises } = historical[track][classLevel];
   return {
     edition: "ABC (April 2023 reprint)",
-    url,
     calculations,
     topics: exercises.map(([count, objective], index) => ({ name: areas[track][index], count, objective })),
   };

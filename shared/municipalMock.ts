@@ -1,13 +1,21 @@
-// Public settings for the existing state-specific mock routes. Written grades
-// use their own signed, self-assessed sessions and cannot enter the MCQ engine.
+import { texasCourses } from "./texasPractice";
+import { illinoisGrades } from "./illinoisMock";
+import { californiaOral, utahTreatmentGrades, utahTreatmentTargets } from "./dedicatedWater";
+
+// Public settings for the existing state-specific mock routes. Oral and written
+// exams use separate signed sessions and cannot enter the MCQ engine.
 export const ncGrades = ["A-Surface", "B-Surface", "C-Surface", "A-Well", "B-Well", "C-Well", "D-Well"] as const;
 export const ohioGrades = ["OH-A", "OH-I", "OH-II", "OH-III"] as const;
 export const indianaGrades = ["IN-I", "IN-II", "IN-III", "IN-IV"] as const;
-export const municipalGrades = ["D", "I-SP", "C", "I", "II", "III", "IV", "V", "WS3", ...ncGrades, ...ohioGrades, ...indianaGrades] as const;
+export const vermontGrades = ["VT-I", "VT-II", "VT-III", "VT-IV"] as const;
+export const municipalGrades = ["D", "I-SP", "C", "I", "II", "III", "IV", "V", "WS3", ...ncGrades, ...ohioGrades, ...indianaGrades, ...utahTreatmentGrades, ...illinoisGrades, ...vermontGrades, "TX-MIX"] as const;
 export type MunicipalGrade = typeof municipalGrades[number];
-export type GradeChoice = MunicipalGrade | "A" | "B";
-type Choice = { grade: GradeChoice; label: string; description: string } & (
-  { written: true } | { written?: false; count: number; scoredCount?: number; hours: number }
+export type GradeChoice = MunicipalGrade | "A" | "B" | "T5";
+type Choice = { label: string; description: string } & (
+  // The existing written flag routes self-assessment outside the scored engine.
+  { written: true; oral?: false; grade: "A" | "B" }
+  | { written: true; oral: true; grade: "T5"; count: number; hours: number }
+  | { grade: MunicipalGrade; written?: false; oral?: false; count: number; scoredCount?: number; hours: number }
 );
 export type MunicipalProfile = {
   code: string; state: string; standard: string; standardDescription?: string; choices: readonly Choice[];
@@ -27,6 +35,14 @@ export function californiaRule(courseKey: string, grade?: string) {
   if (courseKey === "ca-wastewater-treatment" && (grade === "II" || grade === "III")) return california[grade];
   if ((grade === "I" || grade === "IV" || grade === "V") && courseKey === "ca-wastewater-treatment-" + grade.toLowerCase())
     return california[grade];
+}
+
+// Only new combined Class T forms carry this range in the signed draw.
+// Older single-subject forms still report raw correct answers out of 50.
+export const technicianReserve = (id: number) => id >= 83001 && id <= 83999;
+export function technicianPoints(key: string, ids: readonly number[]) {
+  return (key === "ok-water-distribution" || key === "ok-wastewater-collection")
+    && ids.length === 50 && ids.some(technicianReserve);
 }
 
 /** Signed position is authoritative even if the learner submits answers in another order. */
@@ -70,6 +86,22 @@ function dedicatedCalifornia(grade: "I" | "IV" | "V"): [string, MunicipalProfile
 
 const profiles = new Map<string, MunicipalProfile>([
   dedicatedCalifornia("I"), dedicatedCalifornia("IV"), dedicatedCalifornia("V"),
+  ["ca-water-treatment-t5", {
+    code: "CA", state: "California", standard: "General practice · 100 multiple-choice questions",
+    standardDescription: "Choose the oral rehearsal to practice the six questions under the State Water Board’s 30-minute time limit. This multiple-choice option is for general study.",
+    choices: [{ ...californiaOral, written: true, oral: true, label: "T5 · Oral rehearsal",
+      description: "Answer two regulatory questions, two on management and emergencies, and two on operations. Speak aloud and check your answers after the rehearsal." }],
+  }],
+  ["ut-water-treatment", {
+    code: "UT", state: "Utah", standard: general,
+    choices: utahTreatmentGrades.map(grade => {
+      const outline = utahTreatmentTargets[grade];
+      return { grade, label: "Treatment " + grade.slice(3), count: 100, hours: 3,
+        description: "Aim for 70 correct in three hours. The Utah DDW outline includes " + outline.Math
+          + " math, " + outline.Pumps + " pump and " + outline["Safety and security"]
+          + " safety and security questions. All four grades share practice material." };
+    }),
+  }],
   ["oh-water-treatment", ohioProfile("Water Supply", true)],
   ["oh-water-distribution", ohioProfile("Water Distribution", false)],
   ["oh-wastewater-treatment", ohioProfile("Water Reclamation", true)],
@@ -92,6 +124,35 @@ const profiles = new Map<string, MunicipalProfile>([
     code: "FL", state: "Florida", standard: "Classes A, B and C",
     choices: [{ grade: "D", label: "Class D", count: 50, hours: 2,
       description: "Practise disinfection, equipment operation, safety and Florida rules for domestic wastewater treatment." }],
+  }],
+  ["vt-wastewater-collection", {
+    code: "VT", state: "Vermont", standard: general,
+    choices: vermontGrades.map(grade => ({
+      grade, label: "Voluntary NEWEA Grade " + grade.slice(3), count: 100, hours: 3,
+      description: "Practise the voluntary NEWEA collection topic mix. Aim for 70 of 100. The three-hour timer is for practice." +
+        (grade === "VT-III" ? " The five published weights total 99%. Echelon adds one practice item." : ""),
+    })),
+  }],
+  ["il-wastewater-treatment", {
+    code: "IL", state: "Illinois", standard: general,
+    choices: illinoisGrades.map((grade, i) => ({
+      grade, label: "Class " + grade.slice(3), count: 100, hours: 3,
+      description: ["Lagoons and pond calculations.", "Fixed film and intermediate math.",
+        "Activated sludge and solids calculations.", "Advanced process control and complex calculations."][i] +
+        " Aim for 70 of 100 in three hours. Includes 10 math questions. Illinois EPA topic counts vary by exam." +
+        (i < 2 ? " The guide totals " + (102 - i) + ". Echelon uses " + (2 - i) + " fewer general information " +
+          (i === 0 ? "questions." : "question.") : ""),
+    })),
+  }],
+  ["de-wastewater-treatment", {
+    code: "DE", state: "Delaware", standard: "Mixed Levels I and II",
+    standardDescription: "Includes multiple choice and true or false. Choose a level to focus your practice. Delaware tests each level separately.",
+    choices: (["I", "II"] as const).map(grade => ({
+      grade, label: "Level " + grade, count: 100, hours: 3,
+      description: (grade === "I" ? "Focus on equipment, sampling, safety and routine operation. "
+        : "Focus on process control, reporting and interpreting plant performance. ") +
+        "Delaware requires 75%. Echelon sets the three-hour timer and the mix of 90 multiple-choice and 10 true or false questions.",
+    })),
   }],
   ["in-wastewater-treatment", {
     code: "IN", state: "Indiana", standard: general,
@@ -124,10 +185,21 @@ const profiles = new Map<string, MunicipalProfile>([
     choices: ncGrades.map(grade => ({
       grade, label: grade.replace("-", " · "), count: grade.startsWith("A-") ? 70 : 45, hours: 3,
       description: "Follow the NC DEQ " + grade + " outline with " + (grade.startsWith("A-") ? 15 : 10)
-        + " calculation questions. The 70% target is for practice.",
+        + " calculation questions. DEQ allows three hours and requires at least 70%.",
     })),
   }],
 ]);
+
+for (const key of texasCourses) {
+  const count = key === "us-texas-class-d-water" ? 60 : 100;
+  profiles.set(key, {
+    code: "TX", state: "Texas", standard: "Single-answer practice · " + count + " questions",
+    standardDescription: "Choose one answer per question here. During TCEQ testing, follow any prompts to select multiple answers.",
+    choices: [{ grade: "TX-MIX", label: "Include multiple-response questions", count,
+      hours: key === "tx-water-a" || key === "tx-wastewater-a" ? 6 : 3,
+      description: "Three of the " + count + " questions ask you to select all that apply. Choose the complete set for one point. This practice mix and scoring are Echelon’s. Your exam may differ." }],
+  });
+}
 
 export function municipalMock(courseKey: string) {
   return profiles.get(courseKey);

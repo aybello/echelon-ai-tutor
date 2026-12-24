@@ -101,13 +101,13 @@ it("round trips every lesson against its own original bank, module and state", a
         expect(mock.count).toBeUndefined();
         continue;
       }
-      if (!grade || grade === "invalid") throw new Error(mock.href);
+      if (!grade || grade === "invalid" || grade === "T5") throw new Error(mock.href);
       expect(usMockFormat(key, bank.stateCode, undefined, grade)?.count).toBe(mock.count);
     }
   }
   expect(plans.size).toBe(328);
   expect(examples.size).toBe(1061);
-  expect(mockLinks.size).toBe(35);
+  expect(mockLinks.size).toBe(49);
 });
 
 it("keeps ambiguous, malformed and cross-state bookmarks outside the lesson", async () => {

@@ -1,6 +1,6 @@
 import { getCourseByKey } from "./courseRegistry";
 import { getStateByCode, usLocalExamLabel } from "./usExamRouting";
-import { regionalWastewaterOutline, hasLocalWastewaterStudy } from "./usWastewaterRegionalOutline";
+import { regionalWastewaterOutline, historicalWastewaterOutline, hasLocalWastewaterStudy } from "./usWastewaterRegionalOutline";
 import { usWastewaterOutline } from "./usWastewaterOutline";
 
 // The two Utah banks are dedicated courses. Shared WPI courses require
@@ -37,7 +37,8 @@ const labels: Record<"wastewater-treatment" | "wastewater-collection", Record<st
 };
 
 export function usWastewaterMock(courseKey: string, stateCode?: string, now?: Date) {
-  if (stateCode !== "AK" && stateCode !== "AZ" && stateCode !== "MO" && !hasLocalWastewaterStudy(stateCode)) return;
+  if (stateCode !== "AK" && stateCode !== "AZ" && stateCode !== "MO"
+    && stateCode !== "AL" && stateCode !== "MT" && stateCode !== "TN" && !hasLocalWastewaterStudy(stateCode)) return;
   const course = getCourseByKey(courseKey);
   if (!course) return;
   const stream = course.track;
@@ -47,10 +48,15 @@ export function usWastewaterMock(courseKey: string, stateCode?: string, now?: Da
   const state = getStateByCode(stateCode);
   const level = usLocalExamLabel(state, course, now);
   if (!state || !level) return;
-  const historical = stateCode === "NV" || stateCode === "GA";
-  const regional = historical ? regionalWastewaterOutline(stateCode, courseKey) : undefined;
+  const historical = stateCode === "NV" || stateCode === "GA" || stateCode === "MT";
+  // Montana DEQ's Class 1C link points to the 2022 Class II reprint.
+  // Its page 3 totals agree with the later reprint. No other MT grade uses it.
+  const regional = stateCode === "MT"
+    ? stream === "wastewater-treatment" && grade === 2
+      ? { ...historicalWastewaterOutline(stream, grade), edition: "ABC (2022 reprint)" } : undefined
+    : historical ? regionalWastewaterOutline(stateCode, courseKey) : undefined;
   if (historical && !regional) return;
-  const { topics } = regional ?? usWastewaterOutline(stream, grade);
+  const { topics, calculations } = regional ?? usWastewaterOutline(stream, grade);
   // The shared bank does not separate the two equipment areas in the
   // historical treatment outline. Only the combined target is enforceable.
   const commonName: Record<string, string> = {
@@ -68,7 +74,7 @@ export function usWastewaterMock(courseKey: string, stateCode?: string, now?: Da
     for (const label of labels[stream][name]) byModule.set(label, name);
   }
   return {
-    stateCode, name: state.name + " " + level, targets,
+    stateCode, name: state.name + " " + level, targets, calculations,
     edition: regional?.edition ?? "2025 WPI",
     combinesEquipment: historical && stream === "wastewater-treatment",
     classFourOverride: historical && grade === 4,

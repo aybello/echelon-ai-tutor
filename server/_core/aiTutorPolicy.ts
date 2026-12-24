@@ -1,3 +1,4 @@
+import { texasResponseList } from "../../shared/texasPractice";
 import { TRPCError } from "@trpc/server";
 import { and, count, eq, gte, or, sql } from "drizzle-orm";
 import { productAnalyticsEvents } from "../../drizzle/schema";
@@ -115,6 +116,7 @@ export function buildTutorSystemPrompt(input: {
   recentPerformance: TutorPerformanceContext[];
   studentMemory?: string;
 }): string {
+  const multiple = !!input.question && texasResponseList(input.question.options);
   const questionContext = input.question
     ? JSON.stringify({
         questionNumber: input.question.questionNum,
@@ -122,13 +124,14 @@ export function buildTutorSystemPrompt(input: {
         module: input.question.module,
         topic: input.question.topic,
         question: input.question.question,
-        options: input.question.options,
-        correctIndex: input.question.correctIndex,
+        options: multiple ? input.question.options.slice(0, 4) : input.question.options,
+        responseType: multiple ? "Select all that apply. Score the complete set." : undefined,
+        correctIndex: multiple ? undefined : input.question.correctIndex,
         explanation: input.question.explanation,
         steps: input.question.steps,
         tip: input.question.tip,
         calculation: input.question.isCalc,
-        selectedIndex: input.selectedIndex,
+        selectedIndex: multiple ? undefined : input.selectedIndex,
         selectedOptionText: input.selectedIndex === null ? null : input.question.options[input.selectedIndex] ?? null,
         correctOptionText: input.question.options[input.question.correctIndex],
       })

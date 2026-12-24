@@ -23,12 +23,18 @@ const modules: Record<string, string> = {
   "@/hooks/useAssessmentActivity": "export const useAssessmentActivity=()=>({observe:()=>{},retry:async()=>{}});",
   "@/_core/hooks/useAuth": "export const useAuth=()=>({user:{id:1},loading:false});",
   "@/lib/trpc": `
-    import {useQuery} from '@tanstack/react-query';
+    import {useQuery, useMutation} from '@tanstack/react-query';
     export const trpc={
       useUtils:()=>({client:{}}),
       stripe:{checkAccess:{useQuery:()=>({data:{hasAccess:true}})}},
       exam:{startMock:{useMutation:()=>({})},submitMock:{useMutation:()=>({})}},
       tutor:{chat:{useMutation:()=>({})}},
+      dedicatedWaterOral:{
+        access:{useQuery:(input,opts)=>useQuery({...opts,queryKey:['oral'],queryFn:()=>window.verify(input)})},
+        start:{useMutation:()=>useMutation({mutationFn:()=>window.oralStart()})},
+        resume:{useMutation:()=>useMutation({mutationFn:input=>window.oralResume(input)})},
+        finish:{useMutation:()=>useMutation({mutationFn:input=>window.oralFinish(input,Date.now())})},
+      },
       michiganWritten:{
         access:{useQuery:(input,opts)=>useQuery({...opts,queryKey:['verified'],queryFn:()=>window.verify(input)})},
         start:{useMutation:()=>({mutateAsync:input=>window.start(input,Date.now())})},
@@ -278,3 +284,46 @@ it("requires both self-marked parts, applies the 70-point boundary, and replaces
     expect(await p.getByText(/Your self-assessment ·/).count()).toBe(0);
   }, true);
 }, 22000);
+
+it("opens the T5 oral route, resumes the original clock and unlocks the checklist after rehearsal", async () => {
+  await fixture(async (p, state, now) => {
+    const questions = Array.from({ length: 6 }, (_, i) => ({ area: "Operations", prompt: "Discuss scenario " + (i + 1) }));
+    const form = { token: "t5-session", deadline: now + 1800000, questions };
+    await p.exposeFunction("oralStart", () => form);
+    await p.exposeFunction("oralResume", ({ token }: { token: string }) => token === form.token ? form : null);
+    await p.exposeFunction("oralFinish", (_: unknown, time: number) => ({
+      expired: time >= form.deadline, review: questions.map(() => ["Check the safety decision."]),
+    }));
+    const href = origin + "/us/mock/ca-water-treatment-t5?country=US&state=CA";
+    await p.goto(href);
+    await p.getByLabel("California practice exam").selectOption("T5");
+    await button(p, "Start oral rehearsal").waitFor();
+    await checkLayout(p);
+    await button(p, "Start oral rehearsal").click();
+    await p.getByText("Discuss scenario 1").waitFor();
+    expect(await p.getByRole("timer").innerText()).toContain("30:00");
+    await button(p, "Next question").click();
+    await p.getByText("Discuss scenario 2").waitFor();
+    await p.clock.setFixedTime(new Date(now + 120000));
+    await p.reload();
+    await button(p, "Resume rehearsal").click();
+    await p.getByText("Discuss scenario 2").waitFor();
+    expect(await p.getByRole("timer").innerText()).toContain("28:00");
+    expect(await p.getByText("Check the safety decision.").count()).toBe(0);
+    for (let q = 3; q <= 6; q++) await button(p, "Next question").click();
+    await button(p, "Finish and review").click();
+    await p.getByText("Check the safety decision.").waitFor();
+    await p.getByText("Discuss scenario 1").waitFor();
+    await checkLayout(p);
+    await p.reload();
+    await button(p, "Start oral rehearsal").click();
+    await p.getByText("Discuss scenario 1").waitFor();
+    await p.clock.setFixedTime(new Date(form.deadline + 100));
+    await button(p, "Review all six questions").click();
+    await p.getByText("Submitted after time expired.").waitFor();
+    state.denied = true;
+    await p.reload();
+    await p.getByText("Check your course access").waitFor();
+    expect(await p.getByText("Discuss scenario 1").count()).toBe(0);
+  });
+}, 30000);

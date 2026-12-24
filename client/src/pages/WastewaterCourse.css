@@ -87,3 +87,17 @@
 .ww-mock-settings + .machinist-panel .signed-mock-actions .machinist-button:hover:not(:disabled) {
   background: #edf6ff;
 }
+
+.ww-written { display: grid; gap: 12px; margin-block: 16px 4px; }
+.ww-written label { font-weight: 500; }
+.ww-written input, .ww-written textarea {
+  width: 100%; max-width: 35rem; padding: 12px; color: #0f263f; background: white;
+  border: 1px solid #6d8faf; border-radius: 8px; font: inherit;
+}
+.ww-written ul { padding-left: 1.4rem; list-style: disc; }
+.ww-written li + li { margin-top: 6px; }
+.ww-written button {
+  justify-self: start; padding: 12px 16px; font-weight: 700; cursor: pointer;
+  background: #104f98; color: white; border-radius: 8px;
+}
+.ww-written :is(textarea, input, button):focus-visible { outline: 3px solid #135cbf; outline-offset: 3px; }

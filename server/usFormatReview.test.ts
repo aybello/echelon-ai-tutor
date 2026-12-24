@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { getCourseByKey, wastewaterStreamForProduct } from "../shared/courseRegistry";
 import { getStateByCode, usCatalogueCourses, usCourseHref } from "../shared/usExamRouting";
-import { extendedStateFor, extendedStates } from "../shared/extendedMock";
+import { extendedStateFor } from "../shared/extendedMock";
 import { usStateIdentity } from "../shared/usStateNames";
 import { municipalMock } from "../shared/municipalMock";
 import { treatmentMockProfiles } from "../shared/treatmentGradeMock";
@@ -24,7 +24,9 @@ describe("December review of outstanding US operator practice links", () => {
     expect(records.map(row => row.id)).toEqual(Array.from({ length: 179 }, (_, i) => i + 1));
     const extended = records.filter(row => row.extended);
     expect(extended).toHaveLength(54);
-    for (const state of extendedStates) for (const key of new Set(records.map(row => row.key))) {
+    // Later source reviews add routes outside this historical sample.
+    // Check all pairings independently in wpiGradeAlignment.test.ts.
+    for (const { state, key } of records) {
       expect(!!extendedStateFor(key, state)).toBe(extended.some(row => row.key === key && row.state === state));
     }
   });
@@ -100,7 +102,7 @@ it("covers all 30 reviewed programs, including routes outside the earlier 179-li
       } else {
         const options = municipalMock(course.courseKey)?.choices ?? [];
         for (const choice of [undefined, ...options]) {
-          if (choice?.written || choice?.grade === "A" || choice?.grade === "B") throw new Error("Review new written form in " + course.courseKey);
+          if (choice?.written) throw new Error("Review new self-assessed form in " + course.courseKey);
           const form = mockSpecification(course.courseKey, code, date, choice?.grade);
           expect(form.count).toBe(form.scoredCount);
           record(form.count, form.duration / 60, form.passThreshold * 100, choice?.grade);
@@ -109,7 +111,7 @@ it("covers all 30 reviewed programs, including routes outside the earlier 179-li
     }
   }
   expect(routes.size).toBe(41);
-  expect(settings.size).toBe(47);
+  expect(settings.size).toBe(54);
   // These are practice settings only. California's point and math thresholds
   // are tested separately through signed submission in regionalWastewaterMocks.
   expect(Object.fromEntries([...settings].filter(([, form]) => form !== "100/180/70"))).toEqual({
@@ -119,5 +121,6 @@ it("covers all 30 reviewed programs, including routes outside the earlier 179-li
     "CA/ca-wastewater-treatment-v": "70/240/70", "CA/ca-wastewater-treatment-v/V": "70/240/70",
     "FL/fl-wastewater-treatment-d": "50/120/70", "MD/us-ww-treatment/5A": "125/180/69.5",
     "OK/ok-wastewater-collection": "50/180/70", "TX/tx-wastewater-a": "100/360/70",
+    "TX/tx-wastewater-a/TX-MIX": "100/360/70",
   });
 });

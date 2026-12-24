@@ -813,7 +813,7 @@
       "minutes": null,
       "threshold": "75%"
     },
-    "action": "Apply 75% to new sessions. Label the multiple-choice practice format. Preserve the previous threshold for existing attempts."
+    "action": "Apply 75% to new sessions. Label the practice mix of 90 multiple-choice items and ten true or false statements for general practice and Levels I and II. Preserve the previous threshold for existing attempts."
   },
   {
     "id": 35,
@@ -1125,7 +1125,7 @@
       "minutes": 180,
       "threshold": "70%"
     },
-    "action": "Keep 100 questions, three hours and 70%. Exclude the distinct industrial K and R exams."
+    "action": "Offer the four municipal classes separately with 100 questions, ten calculations, three hours and 70%. Exclude the distinct industrial K and R exams."
   },
   {
     "id": 48,
@@ -1149,7 +1149,7 @@
       "minutes": 180,
       "threshold": "70%"
     },
-    "action": "Keep 100 questions, three hours and 70%. Exclude the distinct industrial K and R exams."
+    "action": "Offer the four municipal classes separately with 100 questions, ten calculations, three hours and 70%. Exclude the distinct industrial K and R exams."
   },
   {
     "id": 49,
@@ -2733,7 +2733,7 @@
       "minutes": null,
       "threshold": "70%"
     },
-    "action": "Offer 50 questions with 35 correct required. Use a practice timer. The oral alternative is separate."
+    "action": "Offer 50 combined distribution and collection questions with 35 correct required. Use a practice timer. The oral alternative is separate."
   },
   {
     "id": 115,
@@ -2781,7 +2781,7 @@
       "minutes": null,
       "threshold": "70%"
     },
-    "action": "Offer 50 questions with 35 correct required. Use a practice timer. The oral alternative is separate."
+    "action": "Offer 50 combined distribution and collection questions with 35 correct required. Use a practice timer. The oral alternative is separate."
   },
   {
     "id": 117,

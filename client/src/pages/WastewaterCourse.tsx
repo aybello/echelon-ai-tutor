@@ -1,8 +1,10 @@
+import NewHampshireWritten from "@/components/NewHampshireWritten";
 import { editionMockGuidance } from "@/lib/usMockGuidance";
 import NYPracticeLink from "@/components/NYPracticeLink";
 import { nySelection } from "@shared/nyGradePractice";
 import { nyExamProfile, nyMockVersion, type NYExamProfile } from "@shared/nyExamPrep";
 import { treatmentMockProfile, treatmentMockProfiles, treatmentMockVersion, type TreatmentMockProfile } from "@shared/treatmentGradeMock";
+import { outlineMockProfile, outlineMockProfiles, outlineMockVersion, type OutlineGradeProfile } from "@shared/outlineGradeMock";
 import { sdExamGuide, sdGeneral, sdMockProfile, sdMockProfiles, sdMockVersion, type SDMockProfile } from "@shared/sdWastewaterMock";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
@@ -78,8 +80,8 @@ function isDenied(error: unknown) {
 
 type Scope = { owner: string; key: string; version: typeof wastewaterVersion };
 type Verified = { scope: Scope; book: Book; deny: () => void };
-type GradeSelection = { profile?: NYExamProfile; treatment?: TreatmentMockProfile; sd?: SDMockProfile };
-function Study({ api, scope, book, deny, learner, profile, treatment }: Verified & GradeSelection & {
+type GradeSelection = { profile?: NYExamProfile; treatment?: TreatmentMockProfile; sd?: SDMockProfile; outline?: OutlineGradeProfile };
+function Study({ api, scope, book, deny, learner, profile, treatment, outline }: Verified & GradeSelection & {
   api: Client; learner: boolean;
 }) {
   const slot = [learner ? "echelon.study" : "echelon:review", scope.key, scope.version, encodeURIComponent(scope.owner)].join(":");
@@ -94,6 +96,7 @@ function Study({ api, scope, book, deny, learner, profile, treatment }: Verified
     const sources = book.suite.sources;
     const examScope = profile ? { ...scope, nyMock: { version: nyMockVersion, grade: profile.grade } as const }
       : sd ? { ...scope, sdMock: { version: sdMockVersion, grade: sd.grade } as const }
+      : outline ? { ...scope, outlineMock: { version: outlineMockVersion, grade: outline.grade } as const }
       : treatment ? { ...scope, treatmentMock: { version: treatmentMockVersion, grade: treatment.grade } as const }
       : scope;
     try {
@@ -125,9 +128,9 @@ function Study({ api, scope, book, deny, learner, profile, treatment }: Verified
         cards: { [sources.cards]: book.cards },
       });
     } catch { return null; }
-  }, [api, scope, book, deny, profile, treatment, sd, learner]);
+  }, [api, scope, book, deny, profile, treatment, outline, sd, learner]);
   if (!result) return <p role="alert">This edition could not be verified. Reload to check its sources.</p>;
-  return <Workspace profile={profile} treatment={treatment} sd={sd} slot={slot} base={base}
+  return <Workspace profile={profile} treatment={treatment} outline={outline} sd={sd} slot={slot} base={base}
     learner={learner} binding={result} book={book} deny={deny} />;
 }
 
@@ -143,11 +146,12 @@ function GradeDraft({ slot, book, deny, questions, children }: {
 }
 
 function RegionalSettings({ path, selected, choose, invalid, ready }: {
-  path: WastewaterPath; selected?: TreatmentMockProfile | SDMockProfile; choose: (grade: string) => void;
+  path: WastewaterPath; selected?: TreatmentMockProfile | SDMockProfile | OutlineGradeProfile; choose: (grade: string) => void;
   invalid: boolean; ready: boolean;
 }) {
   const sd = path.code === "SD";
-  const options = sd ? sdMockProfiles(path.key) : treatmentMockProfiles(path.key);
+  const tn = path.code === "TN";
+  const options = sd ? sdMockProfiles(path.key) : [...treatmentMockProfiles(path.key), ...outlineMockProfiles(path.key)];
   const general = sd ? "general" : "";
   const scored = selected && selected.questions - ("unscored" in selected ? selected.unscored : 0);
   const classI = sd && path.stream === "treatment" && (selected?.grade === "I" || selected?.grade === "all");
@@ -155,6 +159,11 @@ function RegionalSettings({ path, selected, choose, invalid, ready }: {
     : invalid ? "This grade is unavailable. Choose an exam above."
     : path.code === "MA" ? "Grades 1–4 cover municipal treatment. Grades 5C and 6C include industrial treatment."
     : path.code === "MD" ? "Choose Class 5A if it matches your approval. For other classes, choose general practice. Maryland requires 69.5%. The three-hour timer is for practice."
+    : tn && selected ? "TDEC links this grade to a WPI outline with up to 10 unscored questions. This mock includes all 10. The three-hour timer is for practice. Tennessee scales exam scores."
+    : tn ? "Choose Grade I, II, III or IV for a timed mock with grade-specific topics and calculations. Biological/Natural System has a separate outline."
+    : path.code === "WY" && selected ? "This mock uses the April 2023 ABC outline linked by DEQ and all 10 possible unscored questions. Three hours and 70% are practice settings. Confirm your exam version with DEQ."
+    : path.code === "WY" ? "Choose your level to follow the DEQ study outline. Lagoon System has a separate exam."
+    : hasNeweaPractice(path.code, "wastewater-" + path.stream) ? "NEWEA offers voluntary regional collection certification. Each exam has 100 multiple-choice questions and a 70% minimum. Three hours is a practice setting."
     : !selected ? "Original practice form. Choose a class for the full exam."
     : selected.grade === "SP" ? "Ponds only. Use this for the Small Wastewater System exam."
     : classI ? "DANR lists two lengths for Class I treatment. Check your exam notice."
@@ -172,7 +181,9 @@ function RegionalSettings({ path, selected, choose, invalid, ready }: {
     <p id="ww-treatment-guidance" role={invalid ? "alert" : undefined}>
       {gradeHelp}
     </p>
-    {selected && scored && <p><strong>{sd ? "Pass with" : "Pass mark " + selected.passPercent + "% · At least"} {Math.ceil(scored * selected.passPercent / 100)} correct out of {scored}</strong></p>}
+    {selected && "additionalPractice" in selected && selected.additionalPractice &&
+      <p>NEWEA’s Grade III weights total 99%. One additional scored practice question comes from a randomly selected topic.</p>}
+    {selected && scored && <p><strong>{"outlineUrl" in selected ? "Practice target" : sd ? "Pass with" : "Pass mark " + selected.passPercent + "% · At least"} {Math.ceil(scored * selected.passPercent / 100)} correct out of {scored}</strong></p>}
     {!invalid && !sd && <p>Keep this tab open. Each exam saves separately and the timer keeps running when you switch.</p>}
     {selected &&
       <details><summary>{sd ? "Timing and scored topics" : "See practice topic counts"}</summary>
@@ -182,12 +193,16 @@ function RegionalSettings({ path, selected, choose, invalid, ready }: {
           <a href={sdExamGuide} target="_blank" rel="noopener noreferrer">Read the South Dakota certification guide (PDF)</a>
           <p>Echelon’s practice mix</p>
         </>}
-        <ul>{selected.topics.map(t => <li key={t.area}>{t.area} · {t.count}</li>)}</ul>
+        {"math" in selected && <p>Includes {selected.math} calculations in the {scored} scored questions.</p>}
+        <ul>{selected.topics.map(t => <li key={t.area}>{t.area} · {t.count}
+          {"math" in t && t.math !== undefined && ` (${t.math} calculation${t.math === 1 ? "" : "s"})`}</li>)}</ul>
+        {"outlineUrl" in selected && selected.outlineUrl &&
+          <a href={selected.outlineUrl} target="_blank" rel="noopener noreferrer">Read the {selected.label} outline (PDF)</a>}
       </details>}
   </section>;
 }
 
-function Workspace({ binding, book, deny, learner, profile, treatment, sd, base, slot }: GradeSelection & {
+function Workspace({ binding, book, deny, learner, profile, treatment, outline, sd, base, slot }: GradeSelection & {
   learner: boolean;
   slot: string; base: ReturnType<typeof useSignedSession>;
   binding: BoundCourseSuite<SignedAuthority, SignedSession>;
@@ -198,12 +213,15 @@ function Workspace({ binding, book, deny, learner, profile, treatment, sd, base,
   const { saved, session, save, warning } = base;
   const [, navigate] = useLocation();
   const search = useSearch();
-  const hasGrades = path.code === "SD" || treatmentMockProfiles(path.key).length > 0;
+  const hasOutline = outlineMockProfiles(path.key).length > 0;
+  const hasGrades = path.code === "SD" || hasOutline || treatmentMockProfiles(path.key).length > 0;
   const grades = new URLSearchParams(search).getAll("grade");
   const requested = hasGrades && grades.length > 0;
-  const invalid = requested && !treatment && !sd && !(grades.length === 1 && sdGeneral(path.key, grades[0]));
-  const mockFormat = invalid ? null : sd ?? treatment ?? profile;
-  const tab = (learner || hasGrades ? studyTab(search) : undefined) ?? (requested ? "mock" : undefined);
+  const invalid = requested && !treatment && !outline && !sd && !(grades.length === 1 && sdGeneral(path.key, grades[0]));
+  const mockFormat = invalid ? null : sd ?? treatment ?? outline ?? profile;
+  // Existing NEWEA links can select a free guide without selecting a tab.
+  const guideGrade = hasNeweaPractice(path.code, "wastewater-" + path.stream);
+  const tab = (learner || hasGrades ? studyTab(search) : undefined) ?? (requested && !guideGrade ? "mock" : undefined);
   const page = tab ?? saved.page;
   useEffect(() => {
     if (tab && tab !== saved.page) save({ page: tab });
@@ -267,8 +285,11 @@ function Workspace({ binding, book, deny, learner, profile, treatment, sd, base,
       notice={<>
         {warning && <p role="status">{warning}</p>}
         {gradeWarning && <p role="status">{gradeWarning}</p>}
-        {hasGrades && page === "mock" && <RegionalSettings path={path} selected={sd ?? treatment}
-          choose={chooseGrade} invalid={invalid} ready={path.code === "SD" ? book.sdMockVersion === sdMockVersion : book.treatmentMockVersion === treatmentMockVersion} />}
+        {page === "mock" && path.code === "NH" && path.stream === "treatment" && !current.saved.mock && book.nhWritten?.length
+          ? <NewHampshireWritten sets={book.nhWritten} /> : null}
+        {hasGrades && page === "mock" && <RegionalSettings path={path} selected={sd ?? treatment ?? outline}
+          choose={chooseGrade} invalid={invalid} ready={path.code === "SD" ? book.sdMockVersion === sdMockVersion
+            : hasOutline ? book.outlineMockVersion === outlineMockVersion : book.treatmentMockVersion === treatmentMockVersion} />}
         {ny && (page === "mock" || page === "practice") && <section className="ww-benchmark ww-mock-settings" aria-label="New York study settings">
           <label>{page === "mock" ? "New York practice exam" : "New York practice grade"}
             <select value={profile?.grade ?? ""} onChange={e => chooseGrade(e.target.value)}>
@@ -327,7 +348,7 @@ function Workspace({ binding, book, deny, learner, profile, treatment, sd, base,
       </>}
     />;
   const gradeSlot = mockFormat && page === "mock"
-    ? [slot, sd ? sdMockVersion : treatment ? treatmentMockVersion : nyMockVersion, mockFormat.grade].join(":") : undefined;
+    ? [slot, sd ? sdMockVersion : treatment ? treatmentMockVersion : outline ? outlineMockVersion : nyMockVersion, mockFormat.grade].join(":") : undefined;
   return <CourseFrame><section className="practice-screen-main">
     {gradeSlot && mockFormat ? <GradeDraft questions={mockFormat.questions} key={gradeSlot} slot={gradeSlot} book={book} deny={deny}>{renderTools}</GradeDraft> : renderTools(session)}
   </section></CourseFrame>;
@@ -342,8 +363,9 @@ function AccessHelp({ path, reason, retry }: { path: WastewaterPath; reason: Fai
   const treatment = grades.length === 1 ? treatmentMockProfile(path.key, grades[0]) : undefined;
   const sd = grades.length === 1 ? sdMockProfile(path.key, grades[0]) : undefined;
   const general = grades.length === 1 && sdGeneral(path.key, grades[0]);
-  const requested = profile ?? treatment ?? sd;
-  const tab = studyTab(search) ?? (treatment || sd || general ? "mock" : undefined);
+  const outline = grades.length === 1 ? outlineMockProfile(path.key, grades[0]) : undefined;
+  const requested = profile ?? treatment ?? sd ?? outline;
+  const tab = studyTab(search) ?? (treatment || sd || outline || general ? "mock" : undefined);
   const account = signInHref(openHref(path.stream, path.code, tab) + (requested ? "&grade=" + requested.grade : general ? "&grade=general" : ""));
   const inventory = useOperatorInventory();
   const pass = listedWastewater(inventory, path.stream)
@@ -357,8 +379,8 @@ function AccessHelp({ path, reason, retry }: { path: WastewaterPath; reason: Fai
       : reason === "pass"
       ? `We couldn’t verify an active wastewater ${path.stream} pass. Check that you’re using your checkout email. If you’re signed in to another account, sign out first. Expired or refunded passes no longer give access.`
       : "Check your connection and try again. You can still use the free study guide."}</p>
-    {(treatment || sd) && pass && reason !== "unavailable" && <p>Buying a pass? Open Mock Exam after checkout and choose {treatment?.label ?? sd?.label}.</p>}
-    {grades.length > 0 && !requested && !general && (path.code === "SD" || treatmentMockProfiles(path.key).length > 0) &&
+    {(treatment || sd || outline) && pass && reason !== "unavailable" && <p>Buying a pass? Open Mock Exam after checkout and choose {treatment?.label ?? sd?.label ?? outline?.label}.</p>}
+    {grades.length > 0 && !requested && !general && (path.code === "SD" || treatmentMockProfiles(path.key).length > 0 || outlineMockProfiles(path.key).length > 0) &&
       <p>This grade link is unavailable. Choose your exam in the Mock Exam tab after signing in.</p>}
     <div className="ww-actions">
       {reason !== "unavailable" && <Link href={account}>{reason === "signed-out" ? "Sign in" : "Check my account"}</Link>}
@@ -377,6 +399,7 @@ function Edition({ path, reviewOwner }: { path: WastewaterPath; reviewOwner?: st
     : hasNYGuide(path.code, stream) ? nyGrade(stream, grades[0])?.grade
     : hasNeweaPractice(path.code, stream) ? neweaGrade(grades[0]) : undefined;
   const profile = useMemo(() => path.code === "NY" ? nyExamProfile(stream, grade) : undefined, [path.code, stream, grade]);
+  const outline = grades.length === 1 ? outlineMockProfile(path.key, grades[0]) : undefined;
   const treatment = grades.length === 1 ? treatmentMockProfile(path.key, grades[0]) : undefined;
   const guide = new URLSearchParams({ state: path.code, stream });
   if (grade) guide.set("grade", grade);
@@ -447,6 +470,7 @@ function Edition({ path, reviewOwner }: { path: WastewaterPath; reviewOwner?: st
     {!access ? <p className="ww-directory" role="status">Verifying access to {path.title}…</p>
       : typeof access !== "string" ? <Study key={access.scope.owner} api={api} learner={!reviewOwner}
         profile={access.book.nyMockVersion === nyMockVersion ? profile : undefined}
+        outline={access.book.outlineMockVersion === outlineMockVersion ? outline : undefined}
         treatment={access.book.treatmentMockVersion === treatmentMockVersion ? treatment : undefined} {...access} />
       : reviewOwner ? <p className="ww-directory" role="alert">Review access could not be verified. Check your account and reload.</p>
       : <AccessHelp path={path} reason={access} retry={() => { setAccess(undefined); setEpoch(n => n + 1); }} />}

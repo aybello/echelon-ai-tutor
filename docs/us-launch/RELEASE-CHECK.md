@@ -4,6 +4,8 @@ Use this after integrating both the catalogue (#424, #426, #428) and exam (#425,
 
 The [state review](US-STATE-REVIEW.md) describes what each course can claim. Its H entries are the 35 state editions behind those two passes. Keep independent preparation, local credentials and exam equivalence distinct. US Teams remains inquiry-only.
 
+See the [grade alignment register](GRADE-ALIGNMENT.md) for the latest practice forms, source limits, release order and checks for previous attempts.
+
 ## Record what each check establishes
 
 For each changed exam, record its state, subject, grade, revision and check time. Keep a result and any unresolved gaps for each of the following. An offer count alone cannot establish course accuracy.
@@ -38,7 +40,7 @@ The [checker](../../scripts/us-launch/check.mjs) makes no network requests. It v
 | Catalogue | 50 states × 4 subjects, 155 distinct products, all priced in USD on the US site |
 | Shared WPI | 14 of the 155 products share a Canadian course key. US Classes I–IV cost US$79, US$129, US$179 and US$229 respectively. |
 | Purchase placements | 314 before [Missouri’s transition](MISSOURI-MOCKS.md), 325 from January 1, 2027 at 06:00 UTC |
-| US mocks | 288 distinct mock links before the transition. Four subjects reuse an existing mock in the same state. The [179-route review](US-FORMAT-REVIEW.md) includes 54 optional extended forms. |
+| US mocks | 310 distinct mock links before the transition and 321 after it. Four subjects reuse an existing mock in the same state. The [179-route review](US-FORMAT-REVIEW.md) includes 54 optional extended forms. The [WPI review](WPI-NY-ALIGNMENT.md) adds 19, for 73 total. |
 | Wastewater | 13 treatment and 22 collection editions in 24 states. US$79 per stream. Each pass uses its own distinct question count. |
 | New York | 19 private banks with 1,000 placements each. Topics recur across grades. Keep the release revision unchanged until qualified review and owner approval. |
 
@@ -49,7 +51,7 @@ Run the following application tests with local browser fixtures. They cover simu
   server/usIndividualPurchase.integration.test.ts server/usPaidSales.test.ts \
   server/usStudyReadiness.test.ts server/usWastewaterCommerce.test.ts \
   server/wastewaterLearner.test.ts server/nyGradePractice.test.ts server/nyGradeRouter.test.ts \
-  server/usFormatReview.test.ts server/regionalWaterMock.test.ts \
+  server/usFormatReview.test.ts server/regionalWaterMock.test.ts server/wpiGradeAlignment.test.ts \
   server/californiaGradePool.test.ts server/ws3Pool.test.ts server/mississippiMockTiming.test.ts \
   server/delawareMockScoring.test.ts server/michiganWrittenRouter.test.ts server/municipalGradePool.test.ts \
   client/src/components/MockExamShell.usWastewater.browser.test.ts \
