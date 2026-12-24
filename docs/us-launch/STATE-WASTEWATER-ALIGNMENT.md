@@ -1,6 +1,6 @@
 # State wastewater mock formats
 
-Reviewed 24 December 2026. This inventory covers the independent wastewater passes and state banks. Use the [shared WPI crosswalk](WPI-REGIONAL-OUTLINES.md) and [issuer records](../../shared/usExamResearch.ts) for shared courses. A matching outline verifies specific practice settings. It cannot establish the questions, difficulty, current delivered edition or a candidate's eligibility.
+Reviewed 24 December 2026. This inventory covers the independent wastewater passes and state banks. Use the [shared WPI crosswalk](WPI-NY-ALIGNMENT.md) and [issuer records](../../shared/usExamResearch.ts) for shared courses. A matching outline verifies specific practice settings. It cannot establish the questions, difficulty, current delivered edition or a candidate's eligibility.
 
 ## Selecting a grade in an independent pass
 
@@ -69,9 +69,9 @@ The [route register](us-format-review-2026-12.json), [local treatment review](LO
 | MN | General A–D. | General S-A through S-D. |
 | MS | [I–IV](MISSISSIPPI-WASTEWATER.md) general local bank with four-hour timer. | Voluntary I-C and II-C general, four hours. |
 | MO | General D–A alongside [dated 2027 grade routes](MISSOURI-MOCKS.md). | Voluntary MWEA general D–A. |
-| MT | Shared treatment route. | Operations only. |
+| MT | Municipal 1C maps to WPI II only. | Operations only. |
 | NE | General L and I–IV. | Operations only. |
-| NH | General I–IV. Matching and written components remain outside the mock. | Separate [NEWEA Grade I bank](MN-NEWEA-ABC-COLLECTION.md). |
+| NH | General timed I–IV. [Separate matching and math](GRADE-ALIGNMENT.md) for I–IV plus essay review for III and IV. | Separate [NEWEA Grade I bank](MN-NEWEA-ABC-COLLECTION.md). |
 | NJ | General public S1–S4. Industrial and oral exams separate. | General C1–C4. Confirm oral assessment. |
 | NM | General WW1–WW4. | CS1 only. |
 | NY | [1–4 and 1A–4A](NY-BANK-COVERAGE.md). | Voluntary NYWEA 1–4. |
@@ -79,16 +79,16 @@ The [route register](us-format-review-2026-12.json), [local treatment review](LO
 | ND | General IA and I–IV. | General IA and I–IV. |
 | OH | [Reclamation A and I–III](OH-STUDY-PATHS.md). Class IV assessment separate. | Direct I–II forms. |
 | OK | General D–A, 100 items. | Technician practice uses 35 questions from the collection bank and 15 from a mixed water and sewer supplement. Class C has a separate exam. |
-| PA | [Part I](PENNSYLVANIA-SESSIONS.md), 54/82. | E4, 50/78. Four hours for a combined sitting. |
+| PA | [Part I](PENNSYLVANIA-SESSIONS.md), 54/82. | E4, 50/78. Four hours for a combined sitting. The three [technology lessons](../../shared/pennsylvaniaTechnology.ts) are study only. |
 | RI | General 1–4. | NEWEA I–IV above. |
 | SD | [I–IV](SOUTH-DAKOTA-WASTEWATER.md), 110 with ten trials. Pond form 50. | I–IV, 110 with ten trials. |
-| TN | Grades I–IV above. | Shared course. |
-| TX | [D, C, B and A](TEXAS-WASTEWATER.md) separate. A has six hours, others three. | I, II, III each three hours. Counts are practice settings. |
+| TN | Grades I–IV above. | Shared Grade II route only. |
+| TX | [D, C, B and A](TEXAS-WASTEWATER.md) separate. A has six hours, others three. [Optional multiple responses](GRADE-ALIGNMENT.md) on all four. | I, II, III each three hours. Optional multiple responses on three of 100 questions. Counts are practice settings. |
 | UT | [General I–IV](UTAH-WASTEWATER.md), 110 with ten trials. | General I–IV, 110 with ten trials. |
-| VT | General domestic I–V. | Separate [NEWEA general bank](MS-VT-ND-COLLECTION.md) covering I–IV. |
-| VA | Shared treatment route. | Operations only. |
+| VT | General domestic I–V. | [Voluntary NEWEA I–IV](../../server/neweaVermont.ts) plus general practice. Grade III assigns the extra item to a varying topic. |
+| VA | Classes 4, 3, 2 and 1 map to WPI I–IV. | Operations only. |
 | WA | General groups I–IV and OIT. | Voluntary WWCPA general. Module minimums and Specialist IV oral exam remain separate. |
-| WV | General domestic I–IV, H and S. | Class C general. |
+| WV | General domestic I–IV, H and S. HR is covered within H only. | Class C general. |
 | WI | [General](US-MOCK-FORMATS.md), 50, 75%. | Sanitary Sewer Basic, 50, 75%. |
 | WY | Levels 1–4 above. | Levels 1–2 above. |
 

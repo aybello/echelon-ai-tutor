@@ -27,3 +27,11 @@ export function texasAnswers(choices: string[]) {
   if (choices.length !== 4 || new Set(choices).size !== 4) throw new Error("Expected four different choices");
   return answerMasks.map(mask => choices.filter((_, pos) => mask & (1 << pos)).join(" • "));
 }
+
+// Existing receipts store response labels as well as the four original
+// choices. Present only the choices to a reviewer or the AI tutor.
+export function texasResponseList(options: string[]) {
+  if (options.length !== answerMasks.length) return false;
+  const first = options.slice(0, 4);
+  return new Set(first).size === 4 && texasAnswers(first).every((text, i) => options[i] === text);
+}

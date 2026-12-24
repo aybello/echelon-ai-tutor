@@ -382,6 +382,7 @@ export interface MockExamConfig {
 }
 
 interface ExamAnswer {
+  previouslySelected?: boolean;
   questionIndex: number;
   selected: number | null;
 }
@@ -1848,9 +1849,12 @@ function MockExamWorkspace({
                   onClick={() => {
                     if ((isSelected && !multiple) || showPreviewGate) return;
                     const next = multiple ? toggleTexasAnswer(selection, i) : i;
-                    if (next !== null) observeActivity({ action: selection == null ? "answer_submitted" : "selection_changed",
+                    const changed = selection !== null || answers[currentIdx]?.previouslySelected;
+                    if (next === null) observeActivity({ action: "item_skipped", itemId: activityItemId(currentQ) });
+                    else observeActivity({ action: changed ? "selection_changed" : "answer_submitted",
                       itemId: activityItemId(currentQ), chosenAnswer: String(next) });
-                    setAnswers(prev => prev.map((a, idx) => idx === currentIdx ? { ...a, selected: next } : a));
+                    setAnswers(prev => prev.map((a, idx) => idx === currentIdx
+                      ? { ...a, selected: next, ...(multiple && { previouslySelected: true }) } : a));
                   }}
                   style={{
                     padding: "14px 18px", borderRadius: 12, textAlign: "left",

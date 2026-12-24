@@ -6578,14 +6578,14 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
       {
         "authorityName": "Vermont Department of Environmental Conservation, Drinking Water & Groundwater Protection Division (DWGPD)",
         "authorityUrl": "https://dec.vermont.gov/water/drinking-water/public-water-system-operator-certification",
-        "examSystem": "not-offered",
-        "localLevels": "Vermont 1A and 1B treatment credentials are registration-only local classes with no examination.",
-        "note": "Vermont Class 1A and 1B treatment credentials are registration-only, not WPI Class I examinations. The shared WPI treatment course is not a Vermont Class 1 exam-prep match.",
+        "examSystem": "mixed",
+        "localLevels": "Treatment Classes 2, 3, 4A, 4B and 4C require an exam. Classes 1A and 1B require registration only.",
+        "note": "Vermont requires a state-approved exam for treatment Classes 2 through 4. Choose the local course for general preparation and confirm the exam version for your class with Vermont DEC.",
         "sources": [
           {
             "url": "https://dec.vermont.gov/sites/dec/files/documents/Final%20Water%20Supply%20Rule%20Effective%201.1.2026.pdf",
             "title": "Vermont Water Supply Rule effective January 1, 2026",
-            "evidence": "States that local Class 1 operators require registration only and defines the Vermont class structure."
+            "evidence": "Section 12.3.1(c) requires a passing grade on an approved examination for Classes 2, 3, 4 and D. Class 1 requires registration only."
           },
           {
             "url": "https://dec.vermont.gov/water/drinking-water/public-water-system-operator-certification/public-water-system-operator-exams",

@@ -119,6 +119,10 @@ describe("source-backed US exam routing", () => {
     expect(matchedUSCourses(florida).every(course => course.examFamily === "us-state")).toBe(true);
     expect(florida.programs.every(program => !getUSProgramCoverage(program).hasSharedCourse)).toBe(true);
     const vermont = getStateBySlug("vermont")!;
+    const treatment = vermont.programs.find(p => p.stream === "water-treatment")!;
+    expect(getUSProgramCoverage(treatment).kind).toBe("scope-unconfirmed");
+    expect(treatment.localLevels).toMatch(/2, 3, 4A, 4B and 4C require an exam/);
+    expect(treatment.localLevels).toMatch(/1A and 1B require registration only/);
     expect(matchedUSCourses(vermont, "water-treatment")).toEqual([]);
     expect(matchedUSCourses(vermont, "water-distribution")).toEqual([]);
   });

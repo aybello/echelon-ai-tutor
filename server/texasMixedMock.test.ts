@@ -42,3 +42,15 @@ it("validates each Texas item only on the intended form and rejects changed opti
   expect(() => mockSpecification("tx-water-a", "IL", undefined, "TX-MIX")).toThrow();
   expect(() => mockSpecification("il-wastewater-treatment", undefined, undefined, "TX-MIX")).toThrow();
 });
+
+it("presents four choices to the tutor while retaining the complete selected and correct sets", async () => {
+  const { buildTutorSystemPrompt } = await import("./_core/aiTutorPolicy");
+  const row = texasWastewaterItems["tx-wastewater-d"][0];
+  const options = texasAnswers(["First option", "Second option", "Third option", "Fourth option"]);
+  const prompt = buildTutorSystemPrompt({ courseName: "Texas wastewater", examFamily: "us-state",
+    question: { ...row, options, correctIndex: 6, questionNum: row.id, steps: null, tip: null }, selectedIndex: 4, patternMode: false, recentPerformance: [] });
+  expect(prompt).toContain("First option • Second option");
+  expect(prompt).toContain("Second option • Third option");
+  expect(prompt).not.toContain("Third option • Fourth option");
+  expect(prompt).toContain("Select all that apply");
+});

@@ -25,6 +25,11 @@ import { banks } from "../server/wastewaterCourses/banks";
 import { mockSpecification } from "../server/mockExamSession";
 import { michiganWrittenBank } from "../server/michiganWrittenBank";
 
+const neweaSource = "https://www.newea.org/wp-content/uploads/2026/06/CS-BROCHURE-Rev-06_2026-1.pdf";
+const utahOutline = "https://deq.utah.gov/ddw/study-help";
+const nyCollection = "https://nywea.org/operator-certification/voluntary-collections/";
+const nyTreatment = "https://nywea.org/wp-content/uploads/2025/03/CertificationManual_Update_12.17.2024-revised-forms-and-website-links-3.12.2025.pdf#page=9";
+
 type Form = {
   path: string;
   variant: "course" | "grade" | "extended" | "written" | "oral" | "mixed" | "section";
@@ -67,7 +72,9 @@ export function auditUSMockGrades() {
         const sd = sdMockProfiles(edition.key);
         options.push({ path: path + (sd.length ? "&grade=general" : ""), variant: "course",
           questions: general.questions, unscored: 0, minutes: general.durationMinutes, target: general.passPercent + "%",
-          label: "General practice", source, scope: "Independent state edition. General practice spans topics." });
+          label: "General practice", source, scope: row.code === "NH" && track === "treatment"
+            ? "General timed practice. Separate matching and math for Grades I–IV and essay checklists for III and IV are untimed."
+            : "Independent state edition. General practice spans topics." });
         for (const p of [...sd, ...treatmentMockProfiles(edition.key), ...outlineMockProfiles(edition.key)]) {
           options.push({ path: p.grade === "all" ? path : path + "&grade=" + p.grade,
             variant: p.grade === "all" ? "course" : "grade", label: p.label,
@@ -80,7 +87,11 @@ export function auditUSMockGrades() {
           const p = nyExamProfile(g.stream, g.grade)!;
           options.push({ path: path + "&grade=" + g.grade, variant: "grade", label: "Grade " + g.grade,
             questions: p.questions, unscored: p.unscored, minutes: general.durationMinutes,
-            target: general.passPercent + "%", source, scope: "NYWEA study outline. Trial count is a practice setting." });
+            target: general.passPercent + "%",
+            source: track === "collection" ? nyCollection : nyTreatment,
+            scope: track === "collection"
+              ? "Voluntary NYWEA collection. The FAQ specifies 110 questions, ten unscored and three hours. Confirm the pass mark."
+              : "NYWEA treatment practice. Confirm the current grade notice and criterion edition before booking." });
         }
       } else {
         const profile = municipalMock(key);
@@ -94,7 +105,11 @@ export function auditUSMockGrades() {
             target: rule ? rule.minimum + "/" + rule.points + " and " + rule.mathMinimum + "/" + rule.mathCount + " math"
               : isTechnician || (key === "mi-wastewater-treatment" && grade) ? "70/100 points"
               : Number((100 * form.passThreshold).toFixed(2)) + "%",
-            source: grade === "TX-MIX" ? texasInstructions : grade?.startsWith("IL-") ? illinoisGuide : source, scope });
+            source: grade === "TX-MIX" ? texasInstructions
+              : grade?.startsWith("IL-") ? illinoisGuide
+              : grade?.startsWith("VT-") || key === "newea-collection-grade-1" ? neweaSource
+              : grade?.startsWith("UT-T") || key === "ut-water-distribution-d1" ? utahOutline
+              : source, scope });
         };
         add(profile?.standard ?? local ?? course.displayName,
           profile?.standardDescription ?? (profile ? "General practice. See the separate grade options."

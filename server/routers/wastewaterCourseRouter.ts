@@ -1,3 +1,4 @@
+import { nhWritten } from "../wastewaterCourses/newHampshireWritten";
 import { observePaidCourse } from "../paidCourseActivation";
 import { outlineMockProfile, outlineMockProfiles, outlineMockVersion, type OutlineGradeProfile } from "../../shared/outlineGradeMock";
 import { outlineGradePool, selectOutlineGrade } from "../wastewaterCourses/outlineGradeMock";
@@ -173,6 +174,7 @@ export const wastewaterCourseRouter = router({
     const ny = metadata.key === "us-ww-ny-treatment" || metadata.key === "us-ww-ny-collection";
     const treatment = treatmentMockProfiles(metadata.key).length > 0;
     return { owner: ctx.owner, version: VERSION, ...(!ctx.reviewer && await ctx.course.handoff.available() ? { transferEnabled: true } : {}), ...(treatment ? { treatmentMockVersion } : {}),
+      ...(metadata.key === "us-ww-nh-treatment" ? { nhWritten } : {}),
       ...(sdMockProfiles(metadata.key).length ? { sdMockVersion } : {}),
       ...(outlineMockProfiles(metadata.key).length ? { outlineMockVersion } : {}),
       ...(ny ? { nyMockVersion, nyPractice: nyPracticeTopics(ctx.course.bank) } : {}), suite: metadata, practice: practice.map(prompt), cards, lessons, references };

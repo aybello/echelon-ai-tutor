@@ -4,6 +4,8 @@ Use this after integrating both the catalogue (#424, #426, #428) and exam (#425,
 
 The [state review](US-STATE-REVIEW.md) describes what each course can claim. Its H entries are the 35 state editions behind those two passes. Keep independent preparation, local credentials and exam equivalence distinct. US Teams remains inquiry-only.
 
+See the [grade alignment register](GRADE-ALIGNMENT.md) for the latest practice forms, source limits, release order and checks for previous attempts.
+
 ## Record what each check establishes
 
 For each changed exam, record its state, subject, grade, revision and check time. Keep a result and any unresolved gaps for each of the following. An offer count alone cannot establish course accuracy.

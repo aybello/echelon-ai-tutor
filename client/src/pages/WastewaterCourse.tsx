@@ -1,3 +1,4 @@
+import NewHampshireWritten from "@/components/NewHampshireWritten";
 import { editionMockGuidance } from "@/lib/usMockGuidance";
 import NYPracticeLink from "@/components/NYPracticeLink";
 import { nySelection } from "@shared/nyGradePractice";
@@ -284,6 +285,8 @@ function Workspace({ binding, book, deny, learner, profile, treatment, outline, 
       notice={<>
         {warning && <p role="status">{warning}</p>}
         {gradeWarning && <p role="status">{gradeWarning}</p>}
+        {page === "mock" && path.code === "NH" && path.stream === "treatment" && !current.saved.mock && book.nhWritten?.length
+          ? <NewHampshireWritten sets={book.nhWritten} /> : null}
         {hasGrades && page === "mock" && <RegionalSettings path={path} selected={sd ?? treatment ?? outline}
           choose={chooseGrade} invalid={invalid} ready={path.code === "SD" ? book.sdMockVersion === sdMockVersion
             : hasOutline ? book.outlineMockVersion === outlineMockVersion : book.treatmentMockVersion === treatmentMockVersion} />}

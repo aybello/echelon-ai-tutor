@@ -1211,6 +1211,7 @@ it.each([
   ["TX", "tx-wastewater-collection-ii", "select multiple answers"],
   ["NC", "nc-wastewater-treatment", "WW1–WW4"],
   ["VT", "vt-wastewater-treatment", "Domestic Grades I–V"],
+  ["VT", "vt-water-treatment", "1A and 1B require registration only"],
   ["NY", "ny-water-distribution", "oral or practical skills"],
   ["VA", "abc-water-distribution", "Waterworks Classes 1–6"],
 ] as const)("explains the scope of %s %s before starting a mock", async (state, key, note) => {

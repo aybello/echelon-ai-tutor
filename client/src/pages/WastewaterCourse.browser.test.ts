@@ -980,3 +980,40 @@ it("transfers a paid NY exam between isolated browsers with its exact selections
     });
   } finally { transfer.enabled = false; }
 }, 30000);
+
+it("keeps New Hampshire matching, math and essays separate from the signed treatment mock", async () => {
+  const { nhWritten } = await import("../../../server/wastewaterCourses/newHampshireWritten");
+  await learnerFixture(async (page, open, state) => {
+    state.studentEmail = "operator@example.test";
+    grants = ["us-ww-treatment"];
+    await open(wastewaterStudyHref("treatment", "NH") + "&tab=mock");
+    const toggle = page.getByText("New Hampshire · Practise the written questions", { exact: true });
+    await toggle.click();
+    const grade = page.getByLabel("Written practice grade");
+    expect(nhWritten.map(x => x.grade)).toEqual(["I", "II", "III", "IV"]);
+    for (const [i, set] of nhWritten.entries()) {
+      await grade.selectOption(String(i));
+      const exercise = page.locator(".ww-written:visible");
+      expect(await exercise.locator("select").count()).toBe(4);
+      expect(await exercise.locator("textarea").count()).toBe(i < 2 ? 0 : 1);
+      for (const [index, pair] of set.pairs.entries()) {
+        await exercise.locator("select").nth(index).selectOption(pair.term);
+      }
+      await exercise.getByRole("spinbutton").fill(String(set.math.answer));
+      if (i > 1) await exercise.getByRole("textbox").fill("Local notes only");
+      await exercise.getByRole("button", { name: "Check written practice" }).click();
+      expect(await exercise.getByRole("status").innerText()).toContain("4 of 4 matches correct. Calculation correct.");
+      if (i > 1) expect(await exercise.getByRole("listitem").count()).toBe(3);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+    expect(state.attempts).toHaveLength(0);
+    expect(state.reports).toHaveLength(0);
+    await page.getByRole("button", { name: "Start three-hour mock now" }).click();
+    await checkActive(page, state, { questions: 100 });
+    expect(await toggle.count()).toBe(0);
+    expect(await page.evaluate(() => JSON.stringify([sessionStorage, localStorage]))).not.toContain("Local notes only");
+    await open(wastewaterStudyHref("treatment", "ME") + "&tab=mock");
+    await page.getByRole("button", { name: "Start three-hour mock now" }).waitFor();
+    expect(await toggle.count()).toBe(0);
+  });
+}, 30000);
