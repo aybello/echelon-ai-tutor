@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
 import { classifyAppRoute } from "../shared/appRoutes";
 import { blogPosting } from "../shared/blogPosting";
 import { usJournal, usJournalArticle } from "../shared/operatorJournal";
@@ -18,6 +19,12 @@ const french = canadianJournal.map(post => canadianJournalArticle(post.slug, "fr
 beforeEach(() => vi.mocked(getDb).mockReset());
 
 describe("operator journal editions", () => {
+  it("declares the new US journal and jobs pages in the preview route manifest", () => {
+    const manifest = JSON.parse(readFileSync("client/public/manus-routes.json", "utf8"));
+    for (const path of ["/us/blog", "/us/blog/:slug", "/us/jobs"]) {
+      expect(manifest.routes).toContainEqual({ path });
+    }
+  });
   it("publishes only the authored US routes with matching canonical and structured data", () => {
     expect(usJournal.map(post => post.slug).sort()).toEqual(Object.values(usJournalSlugs).sort());
     for (const post of usJournal) {
