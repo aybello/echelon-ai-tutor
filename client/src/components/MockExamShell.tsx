@@ -386,6 +386,9 @@ type ExamState = "stream-select" | "intro" | "active" | "results";
 
 // ─── Question selector ────────────────────────────────────────────────────────
 
+/** Whole hours, or one decimal for a form such as 2.5 hours. */
+const examHours = (seconds: number) => Math.round(seconds / 360) / 10;
+
 function formatTime(seconds: number): string {
   const h = Math.floor(seconds / 3600);
   const m = Math.floor((seconds % 3600) / 60);
@@ -556,7 +559,7 @@ function MockExamWorkspace({
     description: metaDescription ?? t("mock.meta.description", {
       title,
       questions: EXAM_QUESTIONS,
-      hours: Math.round(EXAM_DURATION / 3600),
+      hours: examHours(EXAM_DURATION),
       percent: Math.round(passThreshold * 100),
     }),
     keywords: metaKeywords,
@@ -1223,7 +1226,7 @@ function MockExamWorkspace({
               <p style={{ color: "#5B6B82", fontSize: 14, lineHeight: 1.6, margin: 0 }}>
                 {t("mock.intro.summary", {
                   questions: EXAM_QUESTIONS,
-                  hours: Math.round(EXAM_DURATION / 3600),
+                  hours: examHours(EXAM_DURATION),
                   percent: Math.round(passThreshold * 100),
                 })}
               </p>
@@ -1378,7 +1381,7 @@ function MockExamWorkspace({
                 {[
                   { icon: "📝", label: t("mock.intro.statQuestions"), value: california ? `${EXAM_QUESTIONS} items` : t("mock.intro.statQuestionsValue", { count: EXAM_QUESTIONS }) },
                   { icon: "⏱️", label: t("mock.intro.statTimeLimit"), value: california ? `${Math.floor(EXAM_DURATION / 3600)} h ${EXAM_DURATION % 3600 / 60} min`
-                    : t(EXAM_DURATION >= 7200 ? "mock.intro.statHours" : "mock.intro.statHour", { count: Math.round(EXAM_DURATION / 3600) }) },
+                    : t(EXAM_DURATION >= 7200 ? "mock.intro.statHours" : "mock.intro.statHour", { count: examHours(EXAM_DURATION) }) },
                   { icon: "🎯", label: t("mock.intro.statPassMark"), value: california ? `${california.minimum}/${california.points} + 5/10 math` : weighted ? "70/100 points"
                     : `${Math.round(passThreshold * 100)}% (${Math.ceil(Math.round(passThreshold * 100) * scoredQuestions / 100)}/${scoredQuestions})` },
                   locale === "en" && (municipal || (!moduleCount && !Object.keys(moduleTargets).length))

@@ -35,7 +35,7 @@ export const US_STATE_COURSE_EXAMPLES: Readonly<Record<string, CourseSeoContent>
     faqAnswer: "Regulations and administrative duties grow to 35 of 100 questions. Expect more on planning, supervision and compliance.",
   },
   "ca-water-treatment-t5": {
-    focus: "Prepare to speak as a chief operator. Review regulations, emergencies, staffing and treatment choices, then practice full answers out loud.",
+    focus: "The state's T5 exam is oral, not multiple choice. Review regulations, emergencies, staffing and treatment choices here, then practice full answers out loud.",
     question: "The T5 oral exam has six questions in 30 minutes. About how long do you have for each answer?",
     explanation: "Divide 30 by 6 to get 5 minutes. Name the action, the rule, the person and the deadline.",
     faqQuestion: "Is the T5 exam multiple choice?",

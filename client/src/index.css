@@ -352,7 +352,7 @@
   .echelon-mobile-menu { top: 58px; }
   .echelon-course-bar { min-height: 50px; display: block; }
   .echelon-course-identity { min-width: 0; height: 30px; padding: 0 14px; border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.09); }
-  .echelon-course-identity small { margin-left: auto; }
+  .echelon-course-identity small { min-width: 0; margin-left: auto; overflow: hidden; text-overflow: ellipsis; }
   .echelon-course-tabs-desktop { display: none; }
   .echelon-course-tabs-mobile { display: flex; align-items: stretch; gap: 4px; padding: 4px 8px; }
   .echelon-mobile-course-tab {
