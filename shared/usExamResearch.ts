@@ -5841,6 +5841,26 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "note": "Texas wastewater treatment exams allow three hours for D, C and B and six hours for A. Approved computer test centers provide scores and feedback immediately, with 70% required to pass. Spanish exams are listed for D and C, and Class A candidates should confirm the center can accommodate six hours.",
         "sources": [
           {
+            "evidence": "Start with discharge permits, Chapter 217 design standards, treatment equipment and basic flow and dose calculations.",
+            "title": "TCEQ Class D treatment exam criteria",
+            "url": "https://www.tceq.texas.gov/licensing/licenses/wastewaterntk.html#ClassD"
+          },
+          {
+            "evidence": "Add self-reporting, sample preservation, minimum detention times and process monitoring at smaller plants.",
+            "title": "TCEQ Class C treatment exam criteria",
+            "url": "https://www.tceq.texas.gov/licensing/licenses/wastewaterntk.html#ClassC"
+          },
+          {
+            "evidence": "Use monitoring data to identify permit violations, diagnose treatment problems and determine staffing requirements by facility category.",
+            "title": "TCEQ Class B treatment exam criteria",
+            "url": "https://www.tceq.texas.gov/licensing/licenses/wastewaterntk.html#ClassB"
+          },
+          {
+            "evidence": "Review the 75–90 rule, complex design decisions, limitations of laboratory results and process control at large plants.",
+            "title": "TCEQ Class A treatment exam criteria",
+            "url": "https://www.tceq.texas.gov/licensing/licenses/wastewaterntk.html#ClassA"
+          },
+          {
             "url": "https://www.tceq.texas.gov/licensing/exams/cbt_occ_lic.html",
             "title": "TCEQ · Computer-based testing for occupational licenses",
             "evidence": "TCEQ lists a three-hour limit for wastewater collection I–III and treatment B–D and six hours for treatment A. Spanish CBT is listed for collection I and II and wastewater treatment D and C."
@@ -5887,6 +5907,21 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "localLevels": "Wastewater Collection Classes I, II and III.",
         "note": "TCEQ allows three hours for each computer-based collection exam, Classes I–III, and requires 70% to pass. Spanish testing is listed for Classes I and II. If you do not pass, you can request a performance analysis in writing.",
         "sources": [
+          {
+            "evidence": "Start with Chapter 217 design standards, traffic control, sewer inspection, cleaning and lift station equipment.",
+            "title": "TCEQ Class I collection exam criteria",
+            "url": "https://www.tceq.texas.gov/licensing/licenses/wastewaterntk.html#ClassI"
+          },
+          {
+            "evidence": "Review staffing rules, separation of water and sewer lines, pump curves and how to select inspection and cleaning methods.",
+            "title": "TCEQ Class II collection exam criteria",
+            "url": "https://www.tceq.texas.gov/licensing/licenses/wastewaterntk.html#ClassII"
+          },
+          {
+            "evidence": "Plan for restricted clearances, check flow velocities, interpret SCADA data and design preventive maintenance programs.",
+            "title": "TCEQ Class III collection exam criteria",
+            "url": "https://www.tceq.texas.gov/licensing/licenses/wastewaterntk.html#ClassIII"
+          },
           {
             "url": "https://www.tceq.texas.gov/licensing/exams/cbt_occ_lic.html",
             "title": "TCEQ · Computer-based testing for occupational licenses",
