@@ -355,8 +355,12 @@ describe("Independent wastewater pass discovery", () => {
     expect(renderCourses(selection + "&usProduct=" + key)).toContain(`data-us-purchase="${key}"`);
     const state = US_STATE_CONFIGS[path.code];
     expect(renderDetails(state.slug, "stream=wastewater-" + path.stream)).toContain(url.replaceAll("&", "&amp;"));
-    if (path.stream === "collection" && ["DE", "HI", "MT", "NE", "VA"].includes(path.code))
+    if (path.stream === "collection" && ["DE", "HI", "MT", "VA"].includes(path.code))
       expect(html).toContain("separate state collection exam has not been confirmed");
+    if (path.stream === "collection" && path.code === "NE") {
+      expect(html).toContain("Nebraska collection systems operator certification. This credential is voluntary.");
+      expect(html).not.toContain("separate state collection exam has not been confirmed");
+    }
   });
 
   it("never substitutes a different edition, duplicated key, stream or stale pass", () => {

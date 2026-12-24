@@ -1066,3 +1066,18 @@ it("separates Indiana municipal classes even when all four have the same timer a
     expect(starts).toEqual(grades.map(municipalGrade => ({ courseKey:key, municipalGrade })));
   });
 }, 30000);
+
+it.each([
+  ["ca-wastewater-treatment-i", 80, 2.5],
+  ["ca-wastewater-treatment-iv", 64, 4],
+  ["ca-wastewater-treatment-v", 70, 4],
+] as const)("shows the California math warning before starting %s", async (key, count, hours) => {
+  await fixture(() => format(count, hours), async (page, starts) => {
+    await page.goto(url(key, "CA"));
+    const intro = await page.locator(".mes-intro-card").innerText();
+    expect(intro).toContain("Practice target");
+    expect(intro).toContain("half the math points");
+    expect(intro).toContain(count + " MCQ");
+    expect(starts).toHaveLength(0);
+  });
+});

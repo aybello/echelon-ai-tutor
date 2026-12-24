@@ -25,7 +25,7 @@ export function usProgramSummary(state: Pick<USStateConfig, "code" | "name">, ev
   const program = resolveUSProgram(evidence, now);
   // A dated change carries its own learner-ready announcement.
   if (program.note !== evidence.note) return program.note;
-  if (US_LEARNER_NOTE_PROGRAMS.has(`${state.code}:${program.stream}`)) return program.note;
+  if (program.formatReviewedAt || US_LEARNER_NOTE_PROGRAMS.has(`${state.code}:${program.stream}`)) return program.note;
   const matches = Object.entries(program.localLabelsByWpiClass ?? {})
     .filter(([level]) => program.verifiedSharedLevels.includes(Number(level)))
     .map(([level, label]) => `${label} matches WPI Class ${ROMAN[Number(level)]}`);
@@ -36,6 +36,10 @@ export function usProgramSummary(state: Pick<USStateConfig, "code" | "name">, ev
   switch (program.examSystem) {
     case "wpi-standardized":
       return `${state.name} uses standardized WPI exams for this stream. Ask the authority which WPI class matches your grade before you choose a course.`;
+    case "wpi-unspecified":
+      return "WPI provides testing services here. Confirm your exam version and class with the program before selecting practice.";
+    case "association-specific":
+      return "Check the association’s exam requirements and confirm which credential your employer accepts.";
     case "wpi-customized":
       return `WPI prepares a customized exam for ${state.name}. Follow the state’s own exam outline and use our practice for the shared technical topics.`;
     case "state-specific":

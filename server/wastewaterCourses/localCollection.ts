@@ -1054,14 +1054,14 @@ export const localCollection: Record<string, Module> = {
     lesson: {
       area: "local",
       title: "Nebraska collection boundaries and force main turnover",
-      summary: "Nebraska Title 197 distinguishes collection functions from treatment plant ratings. A separate statewide collection exam is unconfirmed. Estimate turnover during low flow.",
+      summary: "Distinguish Nebraska’s voluntary NWEA collection exam from Title 197 treatment credentials. Estimate force main turnover during low flow.",
       objectives: [
         "Interpret Title 197 facility terminology",
         "Estimate travel time in a full main",
         "Explain the effect of intermittent pumping",
       ],
       lesson: [
-        "Nebraska Title 197 defines collection as the part of a wastewater facility that gathers and transports wastewater. Its operator certificate list includes Class L, municipal Classes I through IV and Industrial Classes I through IV. The facility terminology does not establish a separate sewer examination series. Confirm any assigned treatment responsibilities with Nebraska’s certification program. Appendix A treats a municipal system consisting solely of sewers, lift stations and chlorination as collection for the plant point rating. Keep that rating decision separate from the operator certificate list.",
+        "Nebraska Title 197 defines collection as the part of a wastewater facility that gathers and transports wastewater. Its operator certificate list includes Class L, municipal Classes I through IV and Industrial Classes I through IV. The Nebraska Water Environment Association (NWEA) offers a separate voluntary ABC collection exam. Check with NWEA about the exam grade and with your employer about recognition. Confirm any assigned treatment responsibilities with Nebraska’s certification program. Appendix A treats a municipal system consisting solely of sewers, lift stations and chlorination as collection for the plant point rating. Keep that rating decision separate from the operator certificate list.",
         "Consider a lift station transferring wastewater from a small community to another facility. A force main can remain full when pumping stops. Estimate the time needed to displace one pipe volume by dividing the stored gallons by the average forward flow in gallons per minute. For a cycling station, calculate that average over elapsed time including periods between runs.",
         "A long interval between pump cycles can increase wastewater age. During low use, compare overnight flows and event histories with receiving facility odor reports. Distinguish movement through the main from time spent in the upstream wet well. Mixing, backflow and changes in pump output limit the estimate. Use the result to investigate timing with the receiving operator.",
       ],
@@ -1160,6 +1160,7 @@ export const localCollection: Record<string, Module> = {
       ],
     ],
     sources: [
+      { title: "Nebraska Water Environment Association, Collection Systems Committee", url: "https://nebwea.org/index.php/committees/collectionsystems" },
       { title: "Title 197, Chapter 1 §001.03 and Chapter 3 §001", url: "https://dwee.nebraska.gov/sites/default/files/titles/Title%20197%20Effective%2004-06-2020.pdf" },
       { title: "Wastewater Treatment Facility Operator Certification Program", url: "https://dwee.nebraska.gov/surface-water/wastewater/wastewater-treatment-facility-operator-certification-program" },
     ],

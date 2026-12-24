@@ -13,10 +13,13 @@ export const US_STREAMS = [
   { key: "wastewater-collection", label: "Wastewater Collection", abbr: "WWC", color: "#6D28D9" },
 ] as const;
 export type USStreamKey = typeof US_STREAMS[number]["key"];
-export type USExamSystem = "wpi-standardized" | "wpi-customized" | "state-specific" | "mixed" | "unverified" | "not-offered";
+export type USExamSystem = "wpi-standardized" | "wpi-customized" | "state-specific" | "association-specific" | "wpi-unspecified" | "mixed" | "unverified" | "not-offered";
 export interface USProgramEvidence {
   stream: USStreamKey;
   examSystem: USExamSystem;
+  /** Date the public exam note and supporting sources were checked for this stream.
+   * A review can confirm timing or scoring without identifying the exam author. */
+  formatReviewedAt?: string;
   authorityName: string;
   authorityUrl: string;
   localLevels: string;
@@ -54,7 +57,7 @@ export interface USStateConfig {
  * It is deliberately not a promise about every credential in a state.
  */
 export type USProgramCoverageKind = "wpi-direct" | "state-with-wpi-component" | "state-specific"
-  | "class-unconfirmed" | "scope-unconfirmed" | "exam-not-offered";
+  | "association-specific" | "class-unconfirmed" | "scope-unconfirmed" | "exam-not-offered";
 export interface USProgramCoverage {
   kind: USProgramCoverageKind;
   label: string;
@@ -130,7 +133,23 @@ export function getUSProgramCoverage(evidence: USProgramEvidence, now?: Date): U
       hasSharedCourse: false,
     };
   }
-  if (["unverified", "mixed", "wpi-standardized"].includes(program.examSystem)) {
+  if (program.examSystem === "association-specific" && program.sources.length) {
+    return {
+      kind: "association-specific",
+      label: "Association certification",
+      note: "Check the association's grade requirements and whether your employer accepts this credential.",
+      hasSharedCourse: false,
+    };
+  }
+  if (program.examSystem === "wpi-unspecified" && program.sources.length) {
+    return {
+      kind: "scope-unconfirmed",
+      label: "WPI provider, exam version unconfirmed",
+      note: "WPI involvement alone does not identify a standardized exam or its class. Check the form for your grade.",
+      hasSharedCourse: false,
+    };
+  }
+  if (["unverified", "mixed", "wpi-standardized", "wpi-unspecified", "association-specific"].includes(program.examSystem)) {
     return {
       kind: "scope-unconfirmed",
       label: "Exam scope unconfirmed",

@@ -164,3 +164,17 @@ it("keeps invalid stream links from showing all purchases", () => {
     expect(html).not.toContain("data-course-key");
   }
 });
+
+it.each([
+  ["connecticut", "standardized national ABC exams"],
+  ["new-york", "1A, 2A and 3A have 110 including ten unscored"],
+  ["california", "68/97, 90/128 and 98/140 points"],
+  ["south-dakota", "also lists 100 questions for Class I"],
+  ["rhode-island", "NEWEA offers Grades I–IV"],
+])("shows the specific reviewed exam guidance and month for %s", (stateSlug, text) => {
+  slug = stateSlug;
+  const details = render().split('id="exam-details"')[1];
+  expect(details).toContain(text);
+  expect(details).toContain("Exam information checked December 2026.");
+  expect(details).toContain("Program contact");
+});

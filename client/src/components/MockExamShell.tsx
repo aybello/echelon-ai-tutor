@@ -1,3 +1,4 @@
+import { californiaPracticeScoring } from "@/lib/usWastewaterScope";
 import { usesStateMockAccess } from "@shared/stateMockAccess";
 import "./MockExamShell.css";
 import { californiaRule, michiganPoints, mockItemPoints, municipalMock, municipalSelection, type MunicipalGrade } from "@shared/municipalMock";
@@ -617,6 +618,7 @@ function MockExamWorkspace({
   const finalTimeRef = useRef(EXAM_DURATION);
   const municipal = municipalMock(productKeyProp);
   const california = californiaRule(productKeyProp, municipalGrade);
+  const practiceScoring = californiaPracticeScoring(productKeyProp);
   const weighted = !!california || michiganPoints(productKeyProp, municipalGrade);
   const pointsLabel = (index: number) => {
     const value = mockItemPoints(productKeyProp, municipalGrade, index);
@@ -1387,13 +1389,15 @@ function MockExamWorkspace({
                 </div>
               )}
 
+              {practiceScoring && <p style={{ fontSize: 14, lineHeight: 1.6, color: "#334155", marginBottom: 16 }}>{practiceScoring}</p>}
+
               {/* Stats grid */}
               <div className="mes-stats-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 28 }}>
                 {[
                   { icon: "📝", label: t("mock.intro.statQuestions"), value: california ? `${EXAM_QUESTIONS} items` : t("mock.intro.statQuestionsValue", { count: EXAM_QUESTIONS }) },
                   { icon: "⏱️", label: t("mock.intro.statTimeLimit"), value: california ? `${Math.floor(EXAM_DURATION / 3600)} h ${EXAM_DURATION % 3600 / 60} min`
                     : t(EXAM_DURATION >= 7200 ? "mock.intro.statHours" : "mock.intro.statHour", { count: examHours(EXAM_DURATION) }) },
-                  { icon: "🎯", label: t("mock.intro.statPassMark"), value: california ? `${california.minimum}/${california.points} + 5/10 math` : weighted ? "70/100 points"
+                  { icon: "🎯", label: practiceScoring ? "Practice target" : t("mock.intro.statPassMark"), value: california ? `${california.minimum}/${california.points} + 5/10 math` : weighted ? "70/100 points"
                     : `${Math.round(passThreshold * 100)}% (${Math.ceil(Math.round(passThreshold * 100) * scoredQuestions / 100)}/${scoredQuestions})` },
                   locale === "en" && (municipal || (!moduleCount && !Object.keys(moduleTargets).length))
                     ? { icon: "📊", label: "Scored questions", value: scoredQuestions }
@@ -1516,6 +1520,7 @@ function MockExamWorkspace({
                   : t(passed ? "mock.results.passedDetail" : "mock.results.requiredDetail", { percent: Math.round(attemptThreshold * 100) }),
               })}
             </div>
+            {practiceScoring && !previewSession && <p>{practiceScoring}</p>}
             {scoredResult && questions.length > scoredResult.total && <p>{t("mock.results.unscoredExcluded", { count: questions.length - scoredResult.total })}</p>}
             <div className="mes-results-hero-btns" style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
               <button

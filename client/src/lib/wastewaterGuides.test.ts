@@ -3,7 +3,7 @@ import { matchedUSCourses, usCatalogueCourses, US_STATE_CONFIGS } from "@shared/
 import { getCourseByKey } from "@shared/courseRegistry";
 import { wastewaterGuide, wastewaterGuides } from "./wastewaterGuides";
 import { wastewaterStudy } from "./wastewaterStudy";
-import { independentWastewaterScope } from "./usWastewaterScope";
+import { californiaPracticeScoring, independentWastewaterScope } from "./usWastewaterScope";
 
 const snapshot = new Date("2026-12-18T12:00:00Z");
 
@@ -50,6 +50,10 @@ it("requires distinct, source-linked guides with complete explanations and one k
   expect(prompts.size).toBe(87);
   expect(wastewaterGuide("MI", "wastewater-collection")?.status).toBe("future");
   expect(wastewaterGuide("WA", "wastewater-collection")?.status).toBe("voluntary");
+  expect(wastewaterGuide("NE", "wastewater-collection")).toMatchObject({
+    status: "voluntary", scope: expect.stringMatching(/NWEA.*ABC.*Title 197/),
+    source: { url: expect.stringMatching(/nebwea.org/) },
+  });
   expect(wastewaterGuide("WA", "wastewater-treatment")?.status).toBe("state");
   expect(wastewaterGuide("HI", "wastewater-collection")?.status).toBe("unconfirmed");
 });
@@ -60,4 +64,12 @@ it("keeps the independent study descriptions tied to existing wastewater banks",
     expect(course?.track, key).toMatch(/^wastewater-/);
     expect(course?.examFamily, key).toBe("us-state");
   }
+});
+
+it("distinguishes California practice targets from the state math minimum", () => {
+  for (const grade of ["i", "iv", "v"]) {
+    expect(californiaPracticeScoring("ca-wastewater-treatment-" + grade)).toContain("half the math points");
+  }
+  expect(californiaPracticeScoring("ca-wastewater-treatment")).toBeUndefined();
+  expect(californiaPracticeScoring("ca-wastewater-collection-csm1")).toBeUndefined();
 });

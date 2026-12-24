@@ -1,3 +1,13 @@
+/** Grades II and III have a separate weighted form with its own math check. */
+export function californiaPracticeScoring(courseKey: string) {
+  switch (courseKey) {
+    case "ca-wastewater-treatment-i":
+    case "ca-wastewater-treatment-iv":
+    case "ca-wastewater-treatment-v":
+      return "This practice score uses the overall percentage. California also requires at least half the math points on the state exam.";
+  }
+}
+
 /** Clarify the local credential without converting a practice bank into an exam match. */
 export const independentWastewaterScope: Readonly<Record<string, string>> = {
   "ar-wastewater-treatment": "Classes I through IV cover municipal treatment. Check the separate Basic and Advanced industrial requirements for your facility.",

@@ -431,6 +431,7 @@ for (const width of [390, 1440]) it(`shows California courses before the exam de
       ['wastewater-treatment', true], ['water-treatment', false], ['water-distribution', false], ['wastewater-collection', false],
     ]);
     expect(await details.first().innerText()).toContain('California State Water Resources Control Board');
+    expect(await details.first().innerText()).toContain('68/97, 90/128 and 98/140 points');
     expect(await page.locator('.public-redesign-seo').innerText()).not.toMatch(/Exam scope unconfirmed|no shared course|not a confirmed match/i);
     expect(await page.getByRole('link', {name:'Browse courses',exact:true}).getAttribute('href')).toBe('#courses');
     expect(await page.getByRole('link', {name:'View pricing',exact:true}).getAttribute('href')).toBe('/us/courses?state=CA&stream=wastewater-treatment#course-prices');
