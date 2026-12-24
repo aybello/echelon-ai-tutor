@@ -1,3 +1,5 @@
+import { stateExamGuidance, withNYGrade } from "./usGradeLinks";
+import { nyPracticeHref, type NYSelection } from "@shared/nyGradePractice";
 import type { CourseEntry } from "@shared/courseRegistry";
 import { formatProductPrice, US_WASTEWATER_PRODUCTS } from "@shared/products";
 import { stateLevelLabel } from "@shared/seoCatalog";
@@ -25,7 +27,7 @@ export type StateCard = {
   term: string;
   href: string;
   linkLabel?: string;
-  /** A free lesson that belongs to this course. */
+  /** Secondary study link. Mock access remains gated by the course. */
   lesson?: { href: string; label: string };
 };
 
@@ -51,11 +53,13 @@ function description(course: CourseEntry, state: USStateConfig, grade: string | 
   return COURSE_CARD_DESCRIPTION;
 }
 
-export function usCourseCardDetails(course: CourseEntry, state?: USStateConfig, stream?: USStreamKey): StateCard | undefined {
+export function usCourseCardDetails(course: CourseEntry, state?: USStateConfig, stream?: USStreamKey, ny?: NYSelection): StateCard | undefined {
   const product = usCatalogueProduct(course);
   if (!product) return;
   const grade = usLocalExamLabel(state, course);
   const lesson = localStudyLesson(state, course);
+  const guidance = stateExamGuidance(course, state);
+  const href = usCourseDetailHref(course.courseKey, state, stream) ?? usCataloguePassHref(course, state, stream);
   return {
     key: course.courseKey,
     courseKey: course.courseKey,
@@ -64,11 +68,11 @@ export function usCourseCardDetails(course: CourseEntry, state?: USStateConfig, 
     displayName: course.displayName,
     levelLabel: grade ?? (course.courseKey === "us-texas-class-d-water" ? "Class D"
       : course.examFamily === "us-state" ? stateLevelLabel(course.courseKey) : `Class ${["", "I", "II", "III", "IV"][course.classLevel]}`),
-    description: state ? description(course, state, grade) : COURSE_CARD_DESCRIPTION,
+    description: guidance?.description ?? (state ? description(course, state, grade) : COURSE_CARD_DESCRIPTION),
     price: formatProductPrice(product),
     term: COURSE_CARD_TERM,
-    href: usCourseDetailHref(course.courseKey, state, stream) ?? usCataloguePassHref(course, state, stream),
-    lesson: lesson && { href: lesson.href, label: lesson.link },
+    href: withNYGrade(href, course.courseKey, ny),
+    lesson: lesson ? { href: withNYGrade(lesson.href, course.courseKey, ny), label: lesson.link } : guidance?.link,
   };
 }
 
@@ -86,11 +90,11 @@ export function inLadderOrder(courses: CourseEntry[]): CourseEntry[] {
  * Everything a learner can study for one state, one card each: courses, free
  * guides and multi-state passes. A chosen stream comes first.
  */
-export function usStateCards(state: USStateConfig, inventory: OperatorInventory, selected?: USStreamKey, neweaPracticeHref?: string): StateCard[] {
+export function usStateCards(state: USStateConfig, inventory: OperatorInventory, selected?: USStreamKey, neweaPracticeHref?: string, ny?: NYSelection): StateCard[] {
   const streams = [...US_STREAMS].sort((a, b) => Number(b.key === selected) - Number(a.key === selected));
   const cards = streams.flatMap(stream => {
     const courses = usCatalogueCourses(state, stream.key);
-    const found: (StateCard | undefined)[] = inLadderOrder(courses).map(course => usCourseCardDetails(course, state, stream.key));
+    const found: (StateCard | undefined)[] = inLadderOrder(courses).map(course => usCourseCardDetails(course, state, stream.key, ny));
     const edition = listedEdition(inventory, state.code, stream.key);
     if (edition) {
       const product = US_WASTEWATER_PRODUCTS.find(item => item.key === wastewaterProductKey(edition.stream))!;
@@ -98,7 +102,7 @@ export function usStateCards(state: USStateConfig, inventory: OperatorInventory,
         key: `${stream.key}-pass`, trackLabel: stream.label, displayName: `${state.name} ${stream.label} Study Pass`,
         description: "Technical lessons, a state chapter, practice questions, a timed mock and flashcards.",
         price: formatProductPrice(product), term: COURSE_CARD_TERM,
-        href: wastewaterPassHref(edition.stream, state.code), linkLabel: "View study pass",
+        href: withNYGrade(wastewaterPassHref(edition.stream, state.code), product.key, ny), linkLabel: "View study pass",
       });
     }
     const guide = wastewaterStudy(state.code, stream.key, courses.length > 0);
@@ -110,7 +114,8 @@ export function usStateCards(state: USStateConfig, inventory: OperatorInventory,
         ? "Practice for NEWEA’s voluntary regional certification. Check which credential your employer requires."
         : guide.kind === "ny" ? "A study plan, a worked case and a practice quiz for each grade."
           : "The certification path for this stream, with three practice questions.",
-      href: guide.kind === "regional" ? neweaPracticeHref ?? guide.href : guide.href,
+      href: guide.kind === "regional" ? neweaPracticeHref ?? guide.href
+        : guide.kind === "ny" && ny?.stream === stream.key ? nyPracticeHref(ny, "guide") : guide.href,
       linkLabel: guide.kind === "regional" ? "Open practice" : FREE.linkLabel,
     });
     if (state.code === "AK" && stream.key === "wastewater-treatment") found.push({

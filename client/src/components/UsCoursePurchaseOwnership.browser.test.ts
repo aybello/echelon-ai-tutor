@@ -11,7 +11,7 @@ beforeAll(async () => {
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import React from 'react'; import {createRoot} from 'react-dom/client';
       import Purchase from './client/src/components/UsCoursePurchase';
-      createRoot(document.getElementById('root')).render(<Purchase courseKey="tx-water-c-distribution" />);` },
+      createRoot(document.getElementById('root')).render(<Purchase courseKey={window.__product} stateCode={window.__state} />);` },
     alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
     plugins: [{ name: "isolated-ownership-transport", setup(builder) {
       builder.onResolve({ filter: /^@\/lib\/trpc$/ }, args => ({ path: args.path, namespace: "fixture" }));
@@ -33,12 +33,13 @@ beforeAll(async () => {
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
-async function mount(ownership: unknown) {
+async function mount(ownership: unknown, product = "tx-water-c-distribution", state?: string, search = "") {
   const page = await browser.newPage({ viewport: { width: 320, height: 800 } });
   await page.route("**/*", route => route.request().isNavigationRequest()
     ? route.fulfill({ contentType: "text/html", body: '<!doctype html><div id="root"></div>' }) : route.abort());
-  await page.goto("https://ownership.echelon.test/us/courses");
-  await page.evaluate(value => Object.assign(window, { __ownership: value, __calls: [], __retries: 0 }), ownership);
+  await page.goto("https://ownership.echelon.test/us/courses" + search);
+  await page.evaluate(value => { Object.assign(window, value); },
+    { __ownership: ownership, __product: product, __state: state, __calls: [], __retries: 0 });
   await page.addScriptTag({ content: script });
   return page;
 }
@@ -71,4 +72,20 @@ describe("US ownership check before purchase", () => {
       expect(await page.evaluate(() => (window as any).__calls)).toEqual([{ productKey: "tx-water-c-distribution", utmSource: "us-course-catalogue" }]);
     } finally { await page.close(); }
   });
+});
+
+it.each([
+  ["ny-water-treatment", "water-treatment", "iia", "/us/practice/ny-water-treatment?country=US&state=NY&grade=IIA"],
+  ["ny-water-distribution", "water-distribution", "D", "/us/practice/ny-water-distribution?country=US&state=NY&grade=D"],
+  ["us-ww-treatment", "wastewater-treatment", "3a", "/us/wastewater/treatment?state=NY&tab=practice&grade=3A"],
+  ["us-ww-collection", "wastewater-collection", "4", "/us/wastewater/collection?state=NY&tab=practice&grade=4"],
+  ["us-ww-collection", "wastewater-collection", "2A", "/us/wastewater/collection?state=NY&tab=practice"],
+  ["ny-water-treatment", "water-distribution", "C", "/us/practice/ny-water-treatment?country=US&state=NY"],
+  ["ny-water-treatment", "water-treatment", "IB&grade=IIB", "/us/practice/ny-water-treatment?country=US&state=NY"],
+])("returns the owner to %s with only a matching %s grade %s", async (key, stream, grade, expected) => {
+  const page = await mount({ data: { hasAccess: true } }, key, "NY", `?state=NY&stream=${stream}&grade=${grade}&usProduct=${key}`);
+  try {
+    expect(await page.getByRole("link", { name: /^Open / }).getAttribute("href", { timeout: 4000 })).toBe(expected);
+    expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
+  } finally { await page.close(); }
 });

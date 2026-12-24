@@ -1,3 +1,4 @@
+import { nyStudyChoice, withNYGrade } from "@/lib/usGradeLinks";
 import { paidCheckoutContext } from "@/lib/marketingAnalytics";
 import { wastewaterStreamForProduct, type WastewaterStream } from "@shared/wastewaterPaths";
 import { missouriCheckoutState } from "@shared/funnelNavigation";
@@ -89,9 +90,12 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
   }
 
   if (owned.data?.hasAccess === true) {
+    const ny = nyStudyChoice(stateCode, new URLSearchParams(globalThis.window?.location?.search));
+    const studyHref = !stateCode && course.examFamily === "us-state" && courseKey !== "us-texas-class-d-water"
+      ? course.quizPath : withNYGrade(practiceHref, courseKey, ny);
     return <div data-us-purchase={courseKey} data-purchase-status="owned" style={{ marginTop: 18 }}>
       <p style={{ margin: "0 0 10px", color: "#334155" }}><strong>You already have this course pass.</strong> No need to buy it again.</p>
-      <a className="us-action us-purchase-button" href={!stateCode && course.examFamily === "us-state" && courseKey !== "us-texas-class-d-water" ? course.quizPath : practiceHref}>Open {course.displayName}</a>
+      <a className="us-action us-purchase-button" href={studyHref}>Open {course.displayName}</a>
     </div>;
   }
 

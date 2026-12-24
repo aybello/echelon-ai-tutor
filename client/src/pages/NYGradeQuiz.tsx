@@ -5,6 +5,7 @@ import { flushSync } from "react-dom";
 import { Link } from "wouter";
 import { TRPCClientError } from "@trpc/client";
 import { trpc } from "@/lib/trpc";
+import { nyStreamPass } from "@/lib/usGradeLinks";
 import { watchIdentityChanges } from "@shared/identityChange";
 import { signInHref } from "@shared/funnelNavigation";
 import { nyPracticeHref, nyStreamTitles, type NYSelection } from "@shared/nyGradePractice";
@@ -64,6 +65,25 @@ export default function NYGradeQuiz({ selection, sample }: Props) {
   </GradeReader>;
 }
 
+// A denied read can mean a closed grade release as well as missing access.
+// Never tell a learner that buying a stream will open an unavailable bank.
+function GradeAccess({ selection }: { selection: NYSelection }) {
+  const status = trpc.nyGrade.status.useQuery(undefined, { staleTime: 0, retry: false });
+  const released = !status.isFetching && !status.isError && status.data?.enabled === true;
+  const pass = new URLSearchParams({
+    state: "NY", stream: selection.stream, grade: selection.grade, usProduct: nyStreamPass(selection),
+  });
+  return <>
+    <p role="alert">{released
+      ? "Grade practice requires an active pass for this stream. If you already have one, sign in with your checkout email."
+      : "We couldn’t confirm access to this grade. Even with an active pass, only released grades are available. You can still use the free study plan."}</p>
+    <div className="flex flex-wrap gap-5 font-semibold text-blue-800">
+      <Link href={signInHref(nyPracticeHref(selection, "course"))}>Sign in</Link>
+      {released && <Link href={"/us/courses?" + pass + "#course-prices"}>Check stream pass</Link>}
+    </div>
+  </>;
+}
+
 function GradeCourse({ selection }: { selection: NYSelection }) {
   const utils = trpc.useUtils();
   const api = useMemo(() => utils.client.nyGrade, [utils]);
@@ -111,10 +131,10 @@ function GradeCourse({ selection }: { selection: NYSelection }) {
   if (typeof loaded === "string") return <>
     <SiteNav currentPath="/us/courses" />
     <main className="mx-auto max-w-2xl space-y-5 p-6">
-      <h1 className="text-2xl font-bold">New York · Grade {grade}</h1>
-      <p role="alert">{loaded === "denied" ? "Course practice requires a released grade and an active pass for this stream. Sign in with your checkout email." : "Your quiz could not be loaded. Check your connection and try again."}</p>
+      <h1 className="text-2xl font-bold">New York · {nyStreamTitles[selection.stream]} · Grade {grade}</h1>
+      {loaded === "denied" ? <GradeAccess selection={selection} /> :
+        <p role="alert">Your quiz could not be loaded. Check your connection and try again.</p>}
       <div className="flex flex-wrap gap-5 font-semibold text-blue-800">
-        {loaded === "denied" && <Link href={signInHref(nyPracticeHref(selection, "course"))}>Sign in</Link>}
         <Link href={back}>Free study plan</Link>
         <button type="button" onClick={() => { setLoaded(undefined); setRetry(n => n + 1); }}>Try again</button>
       </div>
