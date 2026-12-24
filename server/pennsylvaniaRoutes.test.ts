@@ -11,6 +11,7 @@ import * as courseRegistry from "../shared/courseRegistry";
 import { courseActivityScope } from "./courseActivityScope";
 import { resolveUSStudyContext } from "./usStudyContextServer";
 import { issueSubscriptionToken } from "./_core/subscriptionToken";
+vi.mock("./stripe/stripe", () => ({ stripe: {} }));
 vi.mock("./db", async original => ({ ...await original<typeof import("./db")>(), getDb: vi.fn() }));
 // Preserve resolveAccessForRequest and its verified identity/token recheck logic.
 // Only the authoritative entitlement lookup is synthetic; no production PA SKU exists.
