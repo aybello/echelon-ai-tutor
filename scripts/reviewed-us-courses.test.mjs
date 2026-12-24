@@ -9,6 +9,7 @@ import { banksRoot, loadConfig, validateBank } from './lib/usBank.mjs';
 const { reviewedExamRow } = await tsImport('../server/examFormatClarifications.ts', import.meta.url);
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
 const review = {
+  ...read(new URL('../content/final-us-review-2026-12/edits.json', import.meta.url)),
   ...read(new URL('../content/nm-ok-ut-review-2026-12/edits.json', import.meta.url)),
   ...read(new URL('../content/de-ne-wv-review-2026-12/edits.json', import.meta.url)),
 };
@@ -34,7 +35,16 @@ for (const key of Object.keys(review)) {
       }
       // The import validator also checks the denormalized option fields, which
       // are never used for scoring by the learner API. Project them for this check.
-      return { ...row, options, correctAnswer, optionA: options[0], optionB: options[1],
+      // The pre-existing reference correction reverses the repeated velocity
+      // problem. The import-only fields describe the old question in ft/s.
+      const flow = key === 'abc-water-distribution' && raw.questionNum === 208;
+      if (flow) {
+        assert.match(row.question, /8-inch.*3 ft\/s/);
+        assert.equal(correctAnswer, Math.round(0.785 * (8 / 12) ** 2 * 3 * 7.48 * 60) + ' gpm');
+      }
+      const calculation = flow ? { calculationExpression: '0.785*(8/12)*(8/12)*3*7.48*60',
+        unit: 'gpm', decimalPlaces: 0, formula: JSON.parse(row.steps)[0].c } : {};
+      return { ...row, ...calculation, options, correctAnswer, optionA: options[0], optionB: options[1],
         optionC: options[2], optionD: options[3] };
     });
     const { errors, answerCues } = validateBank(loadConfig(key), projected);

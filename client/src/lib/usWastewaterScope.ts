@@ -1,5 +1,10 @@
 /** Clarify the local credential without converting a practice bank into an exam match. */
 export const independentWastewaterScope: Readonly<Record<string, string>> = {
+  "ar-wastewater-treatment": "Classes I through IV cover municipal treatment. Check the separate Basic and Advanced industrial requirements for your facility.",
+  "ks-wastewater-treatment": "Small System and Class I through IV wastewater practice. Check your facility classification with KDHE.",
+  "mn-wastewater-treatment": "Class D through A wastewater treatment practice. Collection certificates have a separate S designation.",
+  "mn-wastewater-collection": "Class S-D through S-A collection system practice. Check the certificate required for your assignment with MPCA.",
+  "ri-wastewater-treatment": "Grade 1 through 4 wastewater practice. Check your facility and role with Rhode Island’s certification board.",
   "ca-wastewater-collection-csm1": "Voluntary CWEA Collection System Maintenance Grade 1. Check whether your employer requires it.",
   "ca-wastewater-collection-csm2": "Voluntary CWEA Collection System Maintenance Grade 2, the journey level. Check whether your employer requires it.",
   "ca-wastewater-collection-csm3": "Voluntary CWEA Collection System Maintenance Grade 3, the lead level. Check whether your employer requires it.",
@@ -32,6 +37,8 @@ export const independentWastewaterScope: Readonly<Record<string, string>> = {
 export const independentCourseScope: Readonly<Record<string, string>> = {
   ...independentWastewaterScope,
   "de-water-distribution": "Base license and distribution endorsement practice. The separate Distribution License covers oversight without treatment plant duties. Check your assignment with the Office of Drinking Water.",
+  "ks-water-supply": "Water supply practice for Small System and Classes I through IV. Treatment and distribution topics share this bank.",
+  "mn-water-supply": "Waterworks Classes E through A. Treatment and distribution practice share this bank. Check your assignment with the Minnesota Department of Health.",
   "de-water-treatment": "Base license and treatment endorsement practice. Match your study plan to the processes you operate. Distribution has a separate practice bank.",
   "ne-water-operator-grade-iv": "Distribution practice for Nebraska’s Grade IV public water system operator license. The treatment course covers a different set of topics in the same licensing program.",
   "ne-water-treatment": "Treatment topics for Nebraska’s public water operator program. Check your system class before choosing a study plan. Grade IV distribution practice has its own course.",

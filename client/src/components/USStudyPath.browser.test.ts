@@ -17,7 +17,7 @@ beforeAll(async () => {
         window.bankRead = true;
         return {questions:[], modules:[]};
       }
-      export const useMockExamMetadata=()=>({modules:["Source water and water quality"],dbUnavailable:localStorage.offline==="1"});
+      export const useMockExamMetadata=()=>({modules:["Source water and water quality","Distribution system components and hydraulics"],dbUnavailable:localStorage.offline==="1"});
     `,
     "@/hooks/useQuizSession": "export function useQuizSession(){return {quizSettings:{}};}",
     "@/components/QuizShell": "export default ({headerExtra,mockExamHref})=><section>Practice{headerExtra}<a href={mockExamHref}>Selected mock</a></section>;",
@@ -123,6 +123,14 @@ it("keeps the same chapter bookmark after entering paid practice and reopening t
 }), 15000);
 
 it.each([
+  ["mn-water-supply", "class-e", "qualify for E"],
+  ["mn-wastewater-collection", "s-d", "1,260"],
+  ["ks-water-supply", "small", "no population ceiling"],
+  ["ar-wastewater-treatment", "i", "40 hours"],
+  ["ri-wastewater-treatment", "1", "one year"],
+  ["newea-collection-grade-1", "grade-i", "nine qualifying months"],
+  ["abc-water-distribution", "pressure", "12 psi"],
+  ["abc-wastewater-treatment", "storm", "36,000 gallons"],
   ["de-water-distribution", "endorsement", "500 gpm at 20 psi"],
   ["de-water-distribution", "oversight", "no treatment plant operating responsibilities"],
   ["ne-water-operator-grade-iv", "grade-iv", "Filtration makes the second Class III"],
@@ -196,4 +204,19 @@ it.each([
   expect(await page.locator(".us-plan-exam").innerText()).toContain(detail);
   expect(await page.evaluate(()=> "bankRead" in window)).toBe(false);
   await noOverflow(page);
+}), 15000);
+
+it("retains Virginia through shared distribution study and paid practice", async () => fixture(async page => {
+  await page.addInitScript(() => { localStorage.access = "paid"; });
+  const key = "abc-water-distribution";
+  const lesson = pathHref(key, "pressure", 1, "VA");
+  await page.goto(base + pathHref(key, "choose", 1, "VA"));
+  await page.locator(".us-plan-choices a").first().click();
+  await page.getByRole("link", { name: "Practice this chapter" }).waitFor();
+  expect(page.url()).toBe(base + lesson);
+  expect(await page.evaluate(() => "bankRead" in window)).toBe(false);
+  await page.getByRole("link", { name: "Practice this chapter" }).click();
+  const back = page.getByRole("link", { name: /Return to study plan/ });
+  expect(await back.getAttribute("href")).toBe(lesson);
+  expect(new URL(page.url()).searchParams.get("state")).toBe("VA");
 }), 15000);

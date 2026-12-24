@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import remaining from "../content/final-us-review-2026-12/edits.json";
 import deNeWv from "../content/de-ne-wv-review-2026-12/edits.json";
 import nmOkUt from "../content/nm-ok-ut-review-2026-12/edits.json";
 import paKyLa from "../content/pa-ky-la-review-2026-12/edits.json";
@@ -19,7 +20,7 @@ function source(key: string): Row[] {
 }
 const book = (key: string) =>
   JSON.parse(readFileSync("content/us-banks/" + key + "/overviews.json", "utf8")) as Record<string, { title: string; intro: string }>;
-const edits = { ...central, ...additional, ...paKyLa, ...nmOkUt, ...deNeWv };
+const edits = { ...central, ...additional, ...paKyLa, ...nmOkUt, ...deNeWv, ...remaining };
 const banks = Object.keys(edits) as (keyof typeof edits)[];
 const stored = (row: Row) => ({ ...row, options: JSON.stringify(row.options) });
 
@@ -237,4 +238,57 @@ it("separates Delaware credentials, Nebraska programs and West Virginia wastewat
   expect(lesson("ne-water-operator-grade-iv", 5).explanation).toContain("Grade IV");
   expect(lesson("wv-wastewater-treatment", 1).explanation).toContain("Bureau for Public Health");
   expect(lesson("wv-wastewater-treatment", 20).explanation).toContain("Class H");
+});
+
+it("checks the 12 remaining banks against their actual catalog counts and chapters", async () => {
+  const { statePracticeBank } = await import("../shared/pennsylvaniaBanks");
+  const keys = Object.keys(remaining);
+  expect(keys).toHaveLength(12);
+  expect(keys.flatMap(source)).toHaveLength(3000);
+  expect(keys.flatMap(source).filter(q => q.isCalc === "yes")).toHaveLength(682);
+  expect(keys.flatMap(key => Object.keys(book(key)))).toHaveLength(130);
+  for (const key of keys) {
+    const rows = source(key);
+    expect(statePracticeBank(key)).toMatchObject({
+      count: 250, conceptualCount: rows.filter(q => q.isCalc === "no").length,
+    });
+  }
+});
+
+it("keeps facility boundaries, chlorine fractions and measured solids changes distinct", () => {
+  function shown(bank: keyof typeof remaining, n: number) {
+    const row = reviewedExamRow(bank, n, stored(source(bank)[n - 1]));
+    return { answer: JSON.parse(row.options)[row.correctIndex], ...row };
+  }
+  expect(shown("ar-wastewater-treatment", 2).answer).toBe("Class II");
+  expect(shown("ri-wastewater-treatment", 3).answer).toBe("Grade 3");
+  expect(shown("ks-wastewater-treatment", 4).answer).toBe("Small Systems");
+  expect(shown("ks-water-supply", 142).answer).toContain("Combined residual increased by 0.5");
+  expect(shown("mn-water-supply", 1).answer).toBe("Minnesota Department of Health");
+  expect(shown("mn-wastewater-collection", 3).answer).toBe("S-D");
+  expect(shown("mn-wastewater-treatment", 4).answer).toContain("56 points");
+  expect(shown("abc-water-distribution", 168).explanation).toContain("same day");
+  expect(shown("abc-water-distribution", 208).answer).toBe("470 gpm");
+  expect(shown("abc-water-distribution", 243).question).toContain("no initial chlorine residual");
+  expect(shown("abc-wastewater-treatment", 238).explanation).toContain("3,000 to 3,300 lb/day");
+  expect(shown("abc-wastewater-collection", 2).answer).toContain("Up to ten");
+  expect(shown("abc-water-treatment", 139).answer).toContain("larger percentage");
+});
+
+it("handles the exact previous distribution release while preserving later operator edits", () => {
+  const bank = "abc-water-distribution";
+  const corrections = JSON.parse(readFileSync("content/us-reference-review-2026-12/corrections.json", "utf8")) as {
+    bankKey: string; questionNum: number; set: { explanation: string; steps: unknown[] };
+  }[];
+  const originals = source(bank);
+  for (const n of [225, 243, 247]) {
+    const { set } = corrections.find(edit => edit.bankKey === bank && edit.questionNum === n)!;
+    const original = stored(originals[n - 1]);
+    const prior = { ...original, ...set, steps: JSON.stringify(set.steps) };
+    const expected = reviewedExamRow(bank, n, original);
+    expect(expected.question).not.toBe(prior.question);
+    expect(reviewedExamRow(bank, n, prior)).toEqual(expected);
+    const custom = { ...prior, question: prior.question + " (local revision)" };
+    expect(reviewedExamRow(bank, n, custom)).toBe(custom);
+  }
 });
