@@ -362,6 +362,45 @@ it("opens the correct paid lesson book and state references on mobile for every 
   });
 }, 45000);
 
+it("links Indiana and Michigan collection field cases to their own practice chapters on mobile", async () => {
+  await learnerFixture(async (page, open, state) => {
+    state.studentEmail = "operator@example.test";
+    grants = ["us-ww-collection"];
+    const cases = [
+      ["IN", "Indiana", "inspection", "605 unique feet", "rehabilitation", "eighth by location", "indianawea.org"],
+      ["MI", "Michigan", "wetweather", "28,000 extra gallons", "local", "C2 planning band", "www.michigan.gov"],
+    ] as const;
+    for (const [code, name, first, firstAnswer, second, secondAnswer, authority] of cases) {
+      const key = `us-ww-${code.toLowerCase()}-collection`;
+      for (const [index, chapter, answer] of [[0, first, firstAnswer], [1, second, secondAnswer]] as const) {
+        await open(wastewaterStudyHref("collection", code) + "&tab=notes");
+        await page.locator(".section-notes-card").first().click();
+        const panel = page.getByRole("region", { name: name + " collection field cases" });
+        await panel.waitFor();
+        expect(await panel.getByRole("article").count()).toBe(2);
+        const card = panel.getByRole("article").nth(index);
+        expect(await card.getByRole("button").count()).toBe(0);
+        await card.locator("summary").press("Enter");
+        expect(await card.innerText()).toContain(answer);
+        if (index === 1) expect(new URL((await card.getByRole("link").getAttribute("href"))!).hostname).toBe(authority);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+        await card.getByRole("button", { name: /^Practise / }).click();
+        const question = banks[key]!.practice.find(q => q.id === `${key}.${chapter}.practice.1`)!;
+        await page.getByText(question.stem, { exact: false }).first().waitFor();
+        expect(await page.locator("select[aria-label=Module]").inputValue()).toBe(question.area);
+        expect(new URL(page.url()).searchParams.get("state")).toBe(code);
+        expect(new URL(page.url()).searchParams.get("tab")).toBe("practice");
+      }
+    }
+    await open(wastewaterStudyHref("collection", "MA") + "&tab=notes");
+    await page.locator(".section-notes-card").first().click();
+    await page.getByRole("complementary", { name: "Local guidance" }).waitFor();
+    expect(await page.locator(".ww-field-cases").count()).toBe(0);
+    expect(state.calls).not.toContain("start");
+    expect(state.calls).not.toContain("practiceAnswer");
+  });
+}, 30000);
+
 const jumpTo = (page: Page) => page.getByRole("navigation", { name: "Question navigation" })
   .getByRole("combobox", { name: "Jump to item" });
 

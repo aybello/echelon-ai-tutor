@@ -11,7 +11,7 @@ import { buildFullAccessSample, buildPreviewSample, OIT_PREVIEW_CALC_MINIMUMS, p
 import { appRouter } from "./routers";
 import { issuedMockQuestions, mockOwner, verifyMockSession } from "./mockExamSession";
 import { resolveCourseKey } from "../shared/courseRegistry";
-import clarifications from "../content/il-oh-exam-review-2026-12/corrections.json";
+import { reviewedClarifications as clarifications } from "./examFormatClarifications";
 
 // All content and persistence dependencies are local fixtures. Receipt signing,
 // owner binding, question parsing/sampling and exposed tRPC procedures stay real.

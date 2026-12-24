@@ -603,6 +603,7 @@ function MockExamWorkspace({
   const [selectedAnonymousKey, setSelectedAnonymousKey] = useState<string>();
   // Display only. Server grading reads the marker from the signed session.
   const [delawareThreshold, setDelawareThreshold] = useState<0.75>();
+  const [wisconsinThreshold, setWisconsinThreshold] = useState<0.75>();
   const [saveError, setSaveError] = useState("");
   const startMock = trpc.exam.startMock.useMutation();
   const [transferable, setTransferable] = useState(false);
@@ -662,7 +663,7 @@ function MockExamWorkspace({
     && (!qc.proof || trackingActorKey !== qc.proof.owner || recoveryLoaded.current !== identityRecoveryKey)
     ? "intro" : draftExamState;
   const [questions, setQuestions] = useState<ExamQuestion[]>([]);
-  const attemptThreshold = issuedPracticeThreshold(productKey, questions.length, passThreshold, { delawareThreshold });
+  const attemptThreshold = issuedPracticeThreshold(productKey, questions.length, passThreshold, { delawareThreshold, wisconsinThreshold });
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answers, setAnswers] = useState<ExamAnswer[]>([]);
   const [timeLeft, setTimeLeft] = useState(EXAM_DURATION);
@@ -780,7 +781,8 @@ function MockExamWorkspace({
       setTransferNotice("");
       setSessionId(issued.sessionId);
       setSessionToken(issued.token);
-      setDelawareThreshold(usMockFormat(productKey)?.delawareThreshold);
+      setDelawareThreshold(moved ? moved.delawareThreshold : usMockFormat(productKey)?.delawareThreshold);
+      setWisconsinThreshold(moved ? moved.wisconsinThreshold : usMockFormat(productKey)?.wisconsinThreshold);
       setSessionExamType(issued.examType);
       setActivityTracking(issued.activityTracking?.tracking ? issued.activityTracking : null);
       setTrackingActorKey(activityActorKey);
@@ -876,6 +878,7 @@ function MockExamWorkspace({
       setScoredResult(null);
       setSessionToken("");
       setDelawareThreshold(undefined);
+      setWisconsinThreshold(undefined);
       setExamState(streamOptions?.length ? "stream-select" : "intro");
       if (verifiedRecovery) {
         startMock.reset();
@@ -961,6 +964,7 @@ function MockExamWorkspace({
               id: q.id, module: q.module, question: q.question, options: q.options,
             }));
             saved.deadline = result.deadline;
+            saved.wisconsinThreshold = result.wisconsinThreshold;
             saved.previewSession = result.preview;
             saved.activityTracking = null;
             saved.reviewToken = undefined;
@@ -1039,6 +1043,7 @@ function MockExamWorkspace({
       setTransferDevice(typeof saved.transferDevice === "string" ? saved.transferDevice : undefined);
       setSessionToken(saved.sessionToken ?? "");
       setDelawareThreshold(!legacy && saved.delawareThreshold === 0.75 ? 0.75 : undefined);
+      setWisconsinThreshold(!legacy && saved.wisconsinThreshold === 0.75 ? 0.75 : undefined);
       setSessionExamType(saved.sessionExamType ?? "");
       setReviewToken(typeof saved.reviewToken === "string" ? saved.reviewToken : undefined);
       setPreviewSession(saved.previewSession === true);
@@ -1068,7 +1073,7 @@ function MockExamWorkspace({
       || !["active", "results"].includes(examState) || !questions.length) return;
     try {
       sessionStorage.setItem(recoveryKey, JSON.stringify({
-        version: legacyDraft ? 1 : 2, updatedAt: Date.now(), sessionId, sessionToken, delawareThreshold, sessionExamType, reviewToken, previewSession, questions, answers, currentIdx, flagged,
+        version: legacyDraft ? 1 : 2, updatedAt: Date.now(), sessionId, sessionToken, delawareThreshold, wisconsinThreshold, sessionExamType, reviewToken, previewSession, questions, answers, currentIdx, flagged,
         legacyAnonymousSession, transferable, transferDevice,
         activityTracking, trackingActorKey, trackingBankKey, activityCompleted,
         examState, municipalGrade, timeLeft: finalTimeRef.current, deadline: deadlineRef.current, streamKey: selectedStream?.productKey,
@@ -1078,7 +1083,7 @@ function MockExamWorkspace({
     } catch { /* Saving to the server remains available if local storage is full. */ }
   // The deadline is fixed. Timer ticks require no storage writes; answers,
   // navigation, flags and save status are persisted immediately for refresh.
-  }, [transferClaimKey, transferable, transferDevice, recoveryKey, identityRecoveryKey, currentActorRef, verifiedRecovery, municipalGrade, sessionId, sessionToken, delawareThreshold, sessionExamType, reviewToken, previewSession, legacyDraft, legacyAnonymousSession, questions, answers, currentIdx, flagged, examState, selectedStream, saveStatus, authLoading, activityTracking, trackingActorKey, trackingBankKey, activityCompleted, activityActorKey]);
+  }, [transferClaimKey, transferable, transferDevice, recoveryKey, identityRecoveryKey, currentActorRef, verifiedRecovery, municipalGrade, sessionId, sessionToken, delawareThreshold, wisconsinThreshold, sessionExamType, reviewToken, previewSession, legacyDraft, legacyAnonymousSession, questions, answers, currentIdx, flagged, examState, selectedStream, saveStatus, authLoading, activityTracking, trackingActorKey, trackingBankKey, activityCompleted, activityActorKey]);
 
   useEffect(() => {
     if (!activityRestored || !activityTracking || trackingActorKey !== activityActorKey || authLoading) return;

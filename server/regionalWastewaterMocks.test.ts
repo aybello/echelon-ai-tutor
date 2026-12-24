@@ -12,7 +12,9 @@ import { ENV } from "./_core/env";
 import { issueSubscriptionToken } from "./_core/subscriptionToken";
 import { trackEvent } from "./analytics";
 import { getDb } from "./db";
+import { isCurrentIndianaSupplement } from "./indianaMockSupplement";
 import { mockBlueprintForBank } from "./mockBlueprint";
+import * as handoff from "./mockHandoff";
 import * as session from "./mockExamSession";
 import {
   mockOwner, mockSpecification, scoredMockQuestionNums, verifyMockReviewContext, verifyMockSession,
@@ -314,7 +316,8 @@ describe("regional water and wastewater mock issuance and submission", () => {
     expect(results).toHaveLength(0);
   });
 
-  it.each([["mi-wastewater-treatment", 60001], ["nc-water-treatment", 50001]] as const)(
+  it.each([["mi-wastewater-treatment", 60001], ["nc-water-treatment", 50001],
+    ["in-wastewater-treatment", 61001], ["in-wastewater-treatment", 61999]] as const)(
     "omits private %s mock-only items from the missed practice list", async (examType, questionId) => {
       const rows = [{ questionId, correct: "no" }, { questionId: 19, correct: "no" }];
       const db = { select: () => ({ from: () => ({ where: () => ({ orderBy: () => ({ limit: async () => rows }) }) }) }) };
@@ -430,6 +433,78 @@ describe("regional water and wastewater mock issuance and submission", () => {
     await expect(exam.startMock({ courseKey, municipalGrade })).rejects.toMatchObject({ code: "FORBIDDEN" });
   });
 
+  it.each(["IN-I", "IN-II", "IN-III", "IN-IV"] as const)(
+    "signs and scores Indiana %s including its private questions at the 70-point boundary", async municipalGrade => {
+      const courseKey = "in-wastewater-treatment";
+      const { exam, rows, attempts, results } = fixture(courseKey);
+      const owner = mockOwner({ userId: null, studentEmail });
+      const reserve = (id: number) => id >= 61001 && id <= 61999;
+      expect(rows.some(q => reserve(q.questionNum))).toBe(false);
+      for (const score of [69, 70]) {
+        const active = await exam.startMock({ courseKey, municipalGrade });
+        const ids = active.questions.map(q => q.id);
+        expect(active).toMatchObject({ municipalGrade, duration: 10800, preview: false });
+        expect(ids).toHaveLength(100);
+        expect(new Set(ids).size).toBe(100);
+        expect(active.questions.every(q => q.options.length === 4)).toBe(true);
+        expect(JSON.stringify(active.questions)).not.toMatch(/"(?:correctIndex|explanation|steps|tip|scored)":/);
+        const manifest = verifyMockSession(active.token, owner);
+        expect(manifest).toMatchObject({ courseKey, bankKey: courseKey, municipalGrade, questionNums: ids });
+        expect(active.deadline - manifest.startedAt).toBe(10_800_000);
+        expect(scoredMockQuestionNums(manifest)).toEqual(ids);
+        const issued = session.issuedMockQuestions(manifest)!;
+        const supplements = issued.filter(q => reserve(q.questionNum));
+        expect(ids).not.toContain(13);
+        expect(ids.filter(id => id >= 61101 && id <= 61108)).toHaveLength(municipalGrade === "IN-I" ? 5 : 4);
+        expect(ids.filter(id => id >= 61201 && id <= 61208)).toHaveLength(municipalGrade === "IN-I" ? 0 : 5);
+        expect(supplements.every(isCurrentIndianaSupplement)).toBe(true);
+        // A reserved question must be capable of earning the 70th point.
+        const pivotal = supplements[0].questionNum;
+        const correct = new Set(ids.filter(id => id !== pivotal).slice(0, 69));
+        if (score === 70) correct.add(pivotal);
+        const answers = issued.map(({ questionNum, correctIndex }) => ({
+          questionNum, selectedIndex: correct.has(questionNum) ? correctIndex : null,
+        })).reverse();
+        const input = { sessionId: active.sessionId, sessionToken: active.token, bankKey: courseKey, examType: active.examType, answers };
+        await expect(exam.submitMock({ ...input, answers: answers.filter(q => q.questionNum !== pivotal) }))
+          .rejects.toMatchObject({ code: "BAD_REQUEST" });
+        vi.mocked(resolveAccessForRequest).mockResolvedValueOnce(false);
+        await expect(exam.submitMock(input)).rejects.toMatchObject({ code: "FORBIDDEN" });
+        const result = await exam.submitMock(input);
+        expect(result).toMatchObject({ score, total: 100, passed: score === 70, persisted: true, unavailableCount: 0 });
+        expect(verifyMockReviewContext(active.token, result.reviewToken!, owner).municipalGrade).toBe(municipalGrade);
+        for (const { questionNum, correctIndex, explanation } of supplements) {
+          expect(result.review.find(q => q.questionNum === questionNum)).toEqual({ questionNum, scored: true, correctIndex, explanation });
+        }
+        expect(attempts.find(q => q.sessionId === active.sessionId && q.questionId === pivotal)?.correct)
+          .toBe(score === 70 ? "yes" : "no");
+        expect(await exam.submitMock(input)).toEqual(result);
+      }
+      expect(results.map(q => q.score)).toEqual([69, 70]);
+      expect(attempts).toHaveLength(200);
+
+      // Simulate a migrated database, then exercise the real signed transfer
+      // reconstruction without disclosing the grading keys at the destination.
+      vi.spyOn(handoff, "canTransferMock").mockResolvedValueOnce(true);
+      const draft = await exam.startMock({ courseKey, municipalGrade });
+      const currentIdx = draft.questions.findIndex(q => reserve(q.id));
+      expect(currentIdx).toBeGreaterThanOrEqual(0);
+      const progress = { currentIdx, flagged: [currentIdx], selected: draft.questions.map((_, i) => i === currentIdx ? 1 : null) };
+      const form = handoff.transferForm(courseKey, undefined, municipalGrade);
+      const resumed = handoff.unpackTransfer(owner, form, draft.token, progress);
+      expect(resumed).toMatchObject({ municipalGrade, deadline: draft.deadline, progress });
+      expect(resumed.questions).toEqual(draft.questions);
+      expect(JSON.stringify(resumed.questions)).not.toMatch(/"(?:correctIndex|explanation|steps|tip|scored)":/);
+      const wrongForm = handoff.transferForm(courseKey, undefined, municipalGrade === "IN-I" ? "IN-II" : "IN-I");
+      expect(() => handoff.unpackTransfer(owner, wrongForm, draft.token, progress)).toThrow();
+      const otherOwner = mockOwner({ userId: null, studentEmail: "other@example.test" });
+      expect(() => handoff.unpackTransfer(otherOwner, form, draft.token, progress)).toThrow();
+      vi.mocked(resolveAccessForRequest).mockResolvedValue(false);
+      await expect(exam.transferMock({ action: "save", courseKey, municipalGrade, sessionToken: draft.token, progress }))
+        .rejects.toMatchObject({ code: "FORBIDDEN" });
+      await expect(exam.startMock({ courseKey, municipalGrade })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    });
+
   it("rejects foreign grades, conflicting state hints and incomplete municipal pools", async () => {
     const courseKey = "fl-wastewater-treatment";
     const { exam, rows } = fixture(courseKey);
@@ -438,6 +513,11 @@ describe("regional water and wastewater mock issuance and submission", () => {
       { courseKey, municipalGrade: "D", studyState: "AZ" },
       { courseKey: "fl-water-distribution-l3", municipalGrade: "D" },
       { courseKey: "in-wastewater-treatment", municipalGrade: "D" },
+      { courseKey: "in-wastewater-treatment", municipalGrade: "II" },
+      { courseKey: "in-wastewater-treatment", municipalGrade: "IN-I", studyState: "AZ" },
+      { courseKey: "in-wastewater-treatment", municipalGrade: "IN-IV", extendedPractice: true },
+      { courseKey: "in-water-treatment", municipalGrade: "IN-III" },
+      { courseKey: "mi-wastewater-treatment", municipalGrade: "IN-II" },
     ] as const) await expect(exam.startMock(request)).rejects.toMatchObject({ code: "BAD_REQUEST" });
     rows.splice(30);
     await expect(exam.startMock({ courseKey, municipalGrade: "D" })).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
@@ -824,8 +904,8 @@ describe("US drinking water and wastewater exam formats", () => {
     { courseKey: "us-class1-water-dist", studyState: "HI", extras: 10 },
     { courseKey: "wi-water-treatment", scored: 80, percent: 75 },
     { courseKey: "wi-water-distribution", scored: 40, percent: 75 },
-    { courseKey: "wi-wastewater-general", scored: 50 },
-    { courseKey: "wi-wastewater-ss-basic", scored: 50 },
+    { courseKey: "wi-wastewater-general", scored: 50, percent: 75 },
+    { courseKey: "wi-wastewater-ss-basic", scored: 50, percent: 75 },
     { courseKey: "fl-water-distribution-l3", scored: 50, hours: 2 },
     { courseKey: "tx-water-a", hours: 6 },
     { courseKey: "tx-wastewater-a", hours: 6 },

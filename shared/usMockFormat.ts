@@ -18,6 +18,7 @@ type USMockFormat = {
   pretestState?: "OR" | "NV" | "UT" | "SD" | "HI" | "AZ" | "MO" | "OH";
   timerState?: "SC" | "MS";
   delawareThreshold?: 0.75;
+  wisconsinThreshold?: 0.75;
   municipalGrade?: MunicipalGrade;
   extendedState?: ExtendedState;
 };
@@ -77,8 +78,10 @@ export function usMockFormat(courseKey: string, state?: string, now?: Date, grad
       return { ...scoredOnly(100, 3, 0.75), delawareThreshold: 0.75 };
     case "wi-water-treatment": return scoredOnly(80, 3, 0.75);
     case "wi-water-distribution": return scoredOnly(40, 3, 0.75);
+    // NR 114.54(1) requires 75% per wastewater exam. Old 50-item drafts
+    // have the same length, so the signed session must carry the target.
     case "wi-wastewater-general":
-    case "wi-wastewater-ss-basic": return scoredOnly(50);
+    case "wi-wastewater-ss-basic": return { ...scoredOnly(50, 3, 0.75), wisconsinThreshold: 0.75 };
     // DEP Operator Certification Program Handbook, July 2026: distribution and
     // Class D exams have 50 questions in two hours. Classes A to C have 100 in three.
     case "fl-water-distribution-l1":
@@ -112,8 +115,10 @@ export function usMockFormat(courseKey: string, state?: string, now?: Date, grad
   if (wastewater) return { ...scoredOnly(100), ...wastewater };
 }
 
-/** Wisconsin changed the item count. Delaware kept 100, so its issued target is signed. */
-export function issuedPracticeThreshold(courseKey: string, count: number, threshold: number, issued?: { delawareThreshold?: 0.75 }) {
+/** Old receipts keep the target they were issued, even when the length is unchanged. */
+export function issuedPracticeThreshold(courseKey: string, count: number, threshold: number, issued?: { delawareThreshold?: 0.75; wisconsinThreshold?: 0.75 }) {
+  if (issued && (courseKey === "wi-wastewater-general" || courseKey === "wi-wastewater-ss-basic"))
+    return count === 50 && issued.wisconsinThreshold === 0.75 ? 0.75 : 0.7;
   if (issued && threshold === 0.75 && usMockFormat(courseKey)?.delawareThreshold) return issued.delawareThreshold ?? 0.7;
   return count === 100 && (courseKey === "wi-water-treatment" || courseKey === "wi-water-distribution")
     ? 0.7 : threshold;

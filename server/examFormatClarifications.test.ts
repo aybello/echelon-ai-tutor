@@ -1,9 +1,12 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import changes from "../content/il-oh-exam-review-2026-12/corrections.json";
-import { clarifyExamFormat } from "./examFormatClarifications";
+import { clarifyExamFormat, reviewedClarifications as changes } from "./examFormatClarifications";
 
 const banks: Record<string, number[]> = {
+  "wi-wastewater-ss-basic": [23, 45, 52],
+  "in-water-treatment": [7, 17],
+  "in-water-distribution": [7, 14],
+  "in-wastewater-treatment": [13],
   "il-water-supply": [3, 4],
   "il-wastewater-collection": [2, 3],
   "il-wastewater-treatment": [5, 6],
@@ -13,9 +16,9 @@ const banks: Record<string, number[]> = {
   "oh-wastewater-collection": [4, 5, 17],
 };
 
-describe("Illinois and Ohio exam format clarifications", () => {
-  it("projects only exact reviewed text pairs from the seven original banks", () => {
-    expect(changes).toHaveLength(15);
+describe("state exam and safety clarifications", () => {
+  it("projects only exact reviewed text pairs from the eleven original banks", () => {
+    expect(changes).toHaveLength(23);
     for (const [key, numbers] of Object.entries(banks)) {
       const rows: (Parameters<typeof clarifyExamFormat>[2] & { questionNum: number })[] =
         JSON.parse(readFileSync("content/us-banks/" + key + "/questions/bank-250.json", "utf8"));
@@ -54,6 +57,14 @@ describe("Illinois and Ohio exam format clarifications", () => {
       expect(clarifyExamFormat("unrelated", questionNum, expected)).toEqual({ question, explanation });
       expect(clarifyExamFormat(bankKey, questionNum + 1, expected)).toEqual({ question, explanation });
     }
+  });
+
+  it("distinguishes sewage hazards, trench protection and oxygen alarms", () => {
+    const explanation = (n: number) => changes.find(edit =>
+      edit.bankKey === "wi-wastewater-ss-basic" && edit.questionNum === n)!.set.explanation;
+    expect(explanation(23)).toMatch(/splash protection.*blood-contaminated sharp/);
+    expect(explanation(45)).toMatch(/Benching cuts.*Shoring supports.*shield protects/);
+    expect(explanation(52)).toMatch(/below its low limit.*above its high limit.*evacuation/);
   });
 
   it("distinguishes the state programs and the two Ohio Class A exams", () => {

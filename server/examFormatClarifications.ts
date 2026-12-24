@@ -1,4 +1,9 @@
-import changes from "../content/il-oh-exam-review-2026-12/corrections.json";
+import ilOhio from "../content/il-oh-exam-review-2026-12/corrections.json";
+import indianaEdits from "../content/indiana-exam-review-2026-12/corrections.json";
+import wisconsinEdits from "../content/wisconsin-ss-review-2026-12/corrections.json";
+
+export const reviewedClarifications = [...ilOhio, ...indianaEdits, ...wisconsinEdits];
+const reviewedBanks = new Set(reviewedClarifications.map(edit => edit.bankKey));
 
 type ExamItem = {
   question: string;
@@ -8,7 +13,7 @@ type ExamItem = {
   steps?: unknown;
 };
 
-const edits = new Map(changes.map(edit => [edit.bankKey + ":" + edit.questionNum, edit]));
+const edits = new Map(reviewedClarifications.map(edit => [edit.bankKey + ":" + edit.questionNum, edit]));
 
 /** Project only reviewed text on a fresh learner read. A newer edit, even a
  * reordered distractor, takes precedence. Never rewrite issued mock snapshots. */
@@ -32,7 +37,7 @@ export function clarifyExamFormat(bankKey: string, questionNum: number, row: Exa
 
 /** Keep the common path allocation-free and leave the original database row intact. */
 export function reviewedExamRow<T extends ExamItem>(bankKey: string, questionNum: number, row: T): T {
-  if (!bankKey?.startsWith("oh-") && !bankKey?.startsWith("il-")) return row;
+  if (!reviewedBanks.has(bankKey)) return row;
   const text = clarifyExamFormat(bankKey, questionNum, row);
   return text.question === row.question && text.explanation === row.explanation ? row : { ...row, ...text };
 }

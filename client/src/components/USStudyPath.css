@@ -67,3 +67,5 @@
   .us-plan-tools { margin-bottom: 12px; }
   .us-plan-tools span { font-size: 13px; }
 }
+.us-plan-exam { padding: 5px 0 16px; font-size: 15px; }
+.us-plan-exam strong { display: block; margin-bottom: 5px; }

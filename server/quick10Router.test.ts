@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { questionAttempts, questions } from "../drizzle/schema";
-import clarifications from "../content/il-oh-exam-review-2026-12/corrections.json";
+import { reviewedClarifications as clarifications } from "./examFormatClarifications";
 import { quick10Router } from "./routers/quick10Router";
 import { buildPreviewSample, previewRowsForBank, quizRouter } from "./routers/quizRouter";
 import { getAccessibleCoursesForIdentity, resolveAccessForRequest } from "./_core/accessService";
@@ -199,12 +199,8 @@ describe("quick10.answer", () => {
   const logAttempt = vi.fn();
   beforeEach(() => { logAttempt.mockReset(); vi.mocked(quizRouter.createCaller).mockReturnValue({ logAttempt } as never); });
 
-  it.each([
-    ["oh-water-treatment", 4, true],
-    ["il-water-supply", 3, false],
-    ["oh-wastewater-collection", 17, true],
-    ["il-wastewater-collection", 2, false],
-  ] as const)("shows the reviewed %s #%i prompt and withholds the solution until saved", async (courseKey, questionId, paid) => {
+  it.each(clarifications.map(({ bankKey, questionNum }, index) =>
+    [bankKey, questionNum, index % 2 === 0] as const))("shows the reviewed %s #%i prompt and withholds the solution until saved", async (courseKey, questionId, paid) => {
     const { expected, set } = clarifications.find(c => c.bankKey === courseKey && c.questionNum === questionId)!;
     const row = { ...bankRows[0], bankKey: courseKey, questionNum: questionId, ...expected, options: JSON.stringify(expected.options) };
     vi.mocked(getDb).mockResolvedValue(fakeDb(new Map<unknown, unknown[]>([[questions, [row]], [questionAttempts, []]])) as never);

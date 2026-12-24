@@ -1,4 +1,5 @@
 import type { IssuedMockQuestion, MockManifest } from "./mockExamSession";
+import { isCurrentIndianaSupplement } from "./indianaMockSupplement";
 import { isCurrentMiSupplement } from "./miMockSupplement";
 import { isCurrentNcSupplement } from "./ncMockSupplement";
 import { isStateMockReserve } from "./stateMockReserve";
@@ -13,6 +14,8 @@ export function supplementalReviewStatus(
   row: IssuedMockQuestion,
 ): boolean | undefined {
   if (!form.municipalGrade || !isStateMockReserve(form.courseKey, row.questionNum)) return;
+  if (form.courseKey === "in-wastewater-treatment")
+    return form.municipalGrade.startsWith("IN-") && isCurrentIndianaSupplement(row);
   if (form.courseKey === "ca-wastewater-treatment") return isCurrentCaliforniaSupplement(row);
   if (form.courseKey === "nm-water-treatment") return isCurrentWs3Supplement(row);
   return form.courseKey === "nc-water-treatment" ? isCurrentNcSupplement(row) : isCurrentMiSupplement(row);

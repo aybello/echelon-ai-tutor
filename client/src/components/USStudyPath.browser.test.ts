@@ -20,7 +20,7 @@ beforeAll(async () => {
       export const useMockExamMetadata=()=>({modules:["Source water and water quality"],dbUnavailable:localStorage.offline==="1"});
     `,
     "@/hooks/useQuizSession": "export function useQuizSession(){return {quizSettings:{}};}",
-    "@/components/QuizShell": "export default ({headerExtra})=><section>Practice{headerExtra}</section>;",
+    "@/components/QuizShell": "export default ({headerExtra,mockExamHref})=><section>Practice{headerExtra}<a href={mockExamHref}>Selected mock</a></section>;",
     "@/lib/trpc": `export const trpc={stripe:{checkAccess:{useQuery:()=>({
       data:{hasAccess:localStorage.access==="paid"}, error:localStorage.access==="failed"
     })}}};`,
@@ -111,6 +111,7 @@ it("keeps the same chapter bookmark after entering paid practice and reopening t
   const exit = page.getByRole("link", { name: /Return to study plan/ });
   expect(await exit.getAttribute("href")).toBe(link);
   expect(await exit.getAttribute("target")).toBe("_blank");
+  expect(await page.getByText("Selected mock").getAttribute("href")).toBe("/us/mock/oh-water-treatment?country=US&state=OH&grade=OH-A");
   expect(new URL(page.url()).searchParams.get("module")).toBe("Source water and water quality");
   await page.goBack();
   await page.getByRole("link", {name:"Practice this chapter"}).waitFor();
@@ -135,4 +136,19 @@ it("rejects mismatched selections and keeps unsupported exams out of the lesson"
   await page.goto(base + pathHref("oh-water-treatment","supply-a"));
   await page.getByText(/couldn’t verify your pass/).waitFor();
   expect(await page.locator('a[href*="module="]').count()).toBe(0);
+}), 15000);
+
+it.each([
+  ["mi-wastewater-treatment", "a", 4, "Written mock · 2 timed parts", "MI&grade=A"],
+  ["mi-wastewater-treatment", "d", 3, "Mock options · 75 questions", "MI&grade=D"],
+  ["in-wastewater-treatment", "i-sp", 3, "Mock options · 50 questions", "IN&grade=I-SP"],
+  ["in-wastewater-treatment", "iv", 3, "Mock options · 100 questions", "IN&grade=IN-IV"],
+  ["wi-wastewater-general", "basic-general", 6, "Mock options · 50 questions", "WI"],
+] as const)("routes %s / %s to the right mock without starting an attempt", async (key,id,step,label,state) => fixture(async page => {
+  await page.goto(base + pathHref(key,id,step));
+  const mock = page.getByRole("link", {name:label});
+  expect(await mock.getAttribute("href")).toBe("/us/mock/" + key + "?country=US&state=" + state);
+  if (state === "WI") expect(await page.locator(".us-plan-exam").innerText()).toContain("38 of 50");
+  expect(await page.evaluate(()=> "bankRead" in window)).toBe(false);
+  await noOverflow(page);
 }), 15000);
