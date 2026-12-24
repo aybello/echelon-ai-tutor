@@ -20,8 +20,22 @@ DEP's [preparation page](https://www.pa.gov/agencies/dep/programs-and-services/w
 - A signed receipt binds the original deadline, learner, course, ordered forms and content revisions. Resume and submission recheck access and current question visibility. The tab stores the receipt, answers, flags, position and submission state. Refreshing cannot reset the clock. Repeating a successful submission with identical answers returns the saved outcome. The standard submission grace period is for transit.
 - The existing 100-question independent practice option remains available from setup for earlier attempts. No new checkout products or course grants.
 
+## Wastewater technology study
+
+Checked December 24, 2026. [25 Pa. Code § 302.702](https://www.pacodeandbulletin.gov/display/pacode?file=/secure/pacode/data/025/chapter302/s302.702.html&d=reduce) distinguishes the general and technology examinations. [§ 302.902](https://www.pacodeandbulletin.gov/display/pacode?file=/secure/pacode/data/025/chapter302/s302.902.html&d=reduce) and [DEP definitions](https://www.pa.gov/agencies/dep/programs-and-services/water/bureau-of-safe-drinking-water/operator-certification/initial-certification/definitions-of-classes-and-subclasses) identify the three treatment technologies. The [DEP study recommendations](https://files.dep.state.pa.us/Water/BSDW/OperatorCertification/Training%20Advice%20for%20WW%20Part%202_2024.pdf) and [workbook index](https://www.pa.gov/agencies/dep/programs-and-services/water/bureau-of-safe-drinking-water/operator-certification/operator-certification-training/department-training-modules) provide topic references.
+
+Open the free reading pages through the Part I quiz options or the wastewater mock setup. The practice route `/us/practice/pa-wastewater-treatment-part1-general?country=US&state=PA` accepts these additional parameters.
+
+| Query parameter | Treatment subclass | Worked calculation |
+| --- | --- | --- |
+| `&technology=activated-sludge` | 1 · Activated sludge | Sludge volume index |
+| `&technology=fixed-film` | 2 · Fixed film | Trickling filter hydraulic loading |
+| `&technology=ponds` | 3 · Treatment ponds and lagoons | Nominal detention time |
+
+Each page includes four original, ungraded cases. These guides do not issue exams, supply paid bank items, change pass boundaries or predict readiness for a technology exam. The timed treatment form still covers Part I only. Collection E4 remains separate.
+
 ## Release checks
 
-1. Run `server/pennsylvaniaSession.test.ts`, `client/src/components/PennsylvaniaSession.browser.test.ts` and `client/src/pages/UsBankStudyRoute.activation.test.ts` using the repository's safe test setup. These use local course files and synthetic identities.
+1. Run `server/pennsylvaniaSession.test.ts`, `client/src/components/PennsylvaniaTechnologyStudy.test.ts`, `client/src/components/PennsylvaniaSession.browser.test.ts` and `client/src/pages/UsBankStudyRoute.activation.test.ts` using the repository's safe test setup. These use local course files and synthetic identities.
 2. In staging, open `/us/mock/<course>?country=US&state=PA` for each key in the table. Confirm the current reviewed banks meet each topic quota. Verify an unrelated pass cannot see or start the tests and a water treatment pass offers exactly the two water treatment tests.
 3. With an authorized multi-course test account, select all five, flag items, switch tests, refresh the same tab and confirm the shared deadline. Submit and verify five separate results, review feedback and no duplicate writes after a retry. Check the independent practice option and return to course study.
