@@ -1,5 +1,7 @@
 # US operator exam review · December 24, 2026
 
+**Update.** The [follow-up on the remaining 41 systems](US-41-FOLLOWUP.md) clarified five more, leaving 36 unconfirmed. The figures below describe the first pass at PR #456.
+
 The [program records](../../shared/usExamResearch.ts) with `formatReviewedAt` set to this date cover the 73 previously unclassified state and stream combinations in 38 states. The 235 references include 165 distinct URLs. The scope is 31 wastewater treatment, 32 collection, four water treatment and six distribution programs. Each record carries its own learner guidance and supporting references.
 
 ## How to read the results

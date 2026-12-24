@@ -13,6 +13,8 @@ At 09:17–09:21 UTC the public Echelon US catalog, bank metadata and course inv
 
 The last column describes the default Echelon mock in code. A learner selecting a regional or grade-specific form may see a different exam. The production inventory API reported 100 for every row. This revision uses [the mock specification](../../server/mockExamSession.ts) and takes the Texas quiz’s practice count from live metadata. It supplies [17 missing study notes](../../content/us-practice-250/water-overviews.json) only where a bank lacks a stored chapter. These changes do not change the tests, purchase rights or question banks.
 
+See the [revised four-bank release and checks](../../content/us-practice-250/README.md#release-verification) for the tested package and post-deployment verification.
+
 ## Release sequence for Manus
 
 1. Leave the two Florida banks at 500. The [Florida package](../../content/florida-expansion-20261224.json) starts at 151. The counts alone cannot establish which release or revisions are present.

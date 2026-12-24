@@ -271,3 +271,24 @@ describe("December exam format review", () => {
     expect(isSharedProgram(collection, after)).toBe(false);
   });
 });
+
+describe("follow-up on 41 state exam systems", () => {
+  const date = new Date("2026-12-24T12:00:00Z");
+  it.each([
+    ["new-hampshire", "water-treatment", "mixed", "Grade I-A"],
+    ["new-hampshire", "water-distribution", "mixed", "Grade I-A"],
+    ["kansas", "water-distribution", "wpi-unspecified", "KWEA"],
+    ["kansas", "wastewater-collection", "wpi-unspecified", "KWEA"],
+    ["iowa", "wastewater-collection", "wpi-unspecified", "IAWEA"],
+    ["arkansas", "wastewater-treatment", "unverified", "recommend"],
+    ["virginia", "water-distribution", "unverified", "separate distribution exam"],
+    ["maryland", "wastewater-collection", "unverified", "test change"],
+  ] as const)("does not grant an exam match from limited evidence in %s %s", (slug, stream, system, distinction) => {
+    const program = getStateBySlug(slug)!.programs.find(p => p.stream === stream)!;
+    expect(program.examSystem).toBe(system);
+    expect(program.note).toContain(distinction);
+    expect(program.verifiedSharedLevels).toEqual([]);
+    expect(isSharedProgram(program, date)).toBe(false);
+    expect(getUSProgramCoverage(program, date).hasSharedCourse).toBe(false);
+  });
+});
