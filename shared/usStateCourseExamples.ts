@@ -352,7 +352,7 @@ export const US_STATE_COURSE_EXAMPLES: Readonly<Record<string, CourseSeoContent>
   "ms-water-treatment": {
     focus: "Study aeration, pH adjustment and disinfection for groundwater supplies. Learn which gases aeration removes and which it adds.",
     question: "A lime feed of 45 lb a day treats 0.9 MGD. What is the dose?",
-    explanation: "Divide 45 by 0.9 × 8.34. The dose is about 6 mg/L.",
+    explanation: "Use 45 ÷ (0.9 × 8.34) ≈ 6 mg/L. Keep both conversion terms together in the denominator.",
     faqQuestion: "Why does aeration raise pH?",
     faqAnswer: "It strips carbon dioxide from the water. Less carbon dioxide means less carbonic acid.",
   },
@@ -562,9 +562,9 @@ export const US_STATE_COURSE_EXAMPLES: Readonly<Record<string, CourseSeoContent>
   "vt-water-distribution": {
     focus: "Study pipes, pumps and storage for a small community system. Learn how to keep water safe during a repair.",
     question: "A 4-inch main is flushed at 200 gpm. What is the velocity?",
-    explanation: "The flow is 0.446 cubic feet per second and the pipe area is 0.087 square feet. The velocity is about 5.1 feet per second.",
+    explanation: "Assuming a 4-inch inside diameter, 200 gpm is about 0.446 cubic feet per second. Dividing by the 0.087-square-foot area gives about 5.1 feet per second.",
     faqQuestion: "Why keep trench water below the pipe during a repair?",
-    faqAnswer: "Muddy water can enter an open main. Keeping the trench drained and swabbing parts with chlorine lowers that risk.",
+    faqAnswer: "Muddy water can enter the main. Control trench water and keep exposed pipe protected. Follow the approved repair, disinfection and clearance procedure before returning the main to service.",
   },
   "pa-wastewater-treatment-part1-general": {
     focus: "Review the general topics every treatment operator needs: flow, loading, safety and lab basics. Then move on to the processes at your plant.",
@@ -743,7 +743,7 @@ export const US_STATE_COURSE_EXAMPLES: Readonly<Record<string, CourseSeoContent>
   },
   "nd-wastewater-treatment": {
     focus: "Study lagoon systems and mechanical plants. Practice planning a controlled discharge from sampling to shutdown.",
-    question: "An 8-acre lagoon cell drops 1.5 feet during a discharge. How much water left the cell?",
+    question: "An 8-acre lagoon drops 1.5 feet during discharge. Assume constant surface area and no other gains or losses. What volume was discharged?",
     explanation: "That is 12 acre-feet. At about 325,851 gallons per acre-foot, it is about 3.9 million gallons.",
     faqQuestion: "What should be checked before discharging a lagoon?",
     faqAnswer: "Check the sample results, the receiving stream and the permit conditions. Record the start, the flow rate and the end of the discharge.",
@@ -792,8 +792,8 @@ export const US_STATE_COURSE_EXAMPLES: Readonly<Record<string, CourseSeoContent>
   },
   "ms-wastewater-treatment": {
     focus: "Study lagoons, package plants and activated sludge. Compare the signs of a healthy process in each.",
-    question: "A chlorine contact tank holds 25,000 gallons and peak flow is 1,000 gpm. What is the contact time at peak?",
-    explanation: "Divide 25,000 by 1,000 to get 25 minutes.",
+    question: "A chlorine contact tank holds 25,000 gallons at a steady peak flow of 1,000 gpm. What is the theoretical detention time?",
+    explanation: "The nominal time is 25,000 gal ÷ 1,000 gpm = 25 minutes. Short-circuiting can reduce the effective contact time.",
     faqQuestion: "Why check contact time at peak flow?",
     faqAnswer: "That is when water moves through the tank fastest. Disinfection must still work in the shortest time.",
   },
@@ -953,8 +953,8 @@ export const US_STATE_COURSE_EXAMPLES: Readonly<Record<string, CourseSeoContent>
   },
   "ms-wastewater-collection": {
     focus: "Study gravity lines, lift stations and overflow prevention. Learn which alarms need an immediate response.",
-    question: "A wet well has 1,800 gallons of space above the high-level alarm. Inflow is 120 gpm. How long until it overflows if the pumps fail?",
-    explanation: "Divide 1,800 by 120 to get 15 minutes.",
+    question: "At the high-level alarm, a wet well has 1,800 gallons left before overflow. With steady inflow at 120 gpm and no pumping, how long until overflow?",
+    explanation: "The estimate is 1,800 ÷ 120 = 15 minutes. Start the emergency response immediately. Rising inflow would shorten that window.",
     faqQuestion: "What should a lift station alarm tell the operator?",
     faqAnswer: "It should show which condition was reached and where. A high-level alarm with no pump running needs the fastest response.",
   },

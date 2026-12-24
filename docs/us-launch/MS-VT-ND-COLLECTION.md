@@ -1,0 +1,30 @@
+# Mississippi, Vermont and North Dakota wastewater collection
+
+Reviewed December 24, 2026. The [11 study plans](../../client/src/lib/usStudyPaths/collectionMsVtNd.ts) include 43 original worked cases. Each case links to a different chapter within its plan. Students share the existing state practice bank across grades. The selection and sequence are Echelon teaching decisions. No grade-specific mock, exam timing, credit or eligibility is inferred from these routes.
+
+| Source bank | Study choices | Cases | Edited questions | Edited chapter overviews |
+| --- | --- | ---: | ---: | ---: |
+| [Mississippi](../../content/us-banks/ms-wastewater-collection) | Class I-C and II-C | 6 | 42 | 10 of 11 |
+| [Vermont](../../content/us-banks/vt-wastewater-collection) | NEWEA Grades I through IV | 12 | 42 | 10 of 11 |
+| [North Dakota](../../content/us-banks/nd-wastewater-collection) | Grades IA, I, II, III and IV | 25 | 43 | 7 of 12 |
+
+## Content checks
+
+This AI-assisted review covered 750 source questions and 34 chapter overviews. Grouping required identical prompts, choice sets, keyed text, explanations and worked steps. Mississippi and Vermont share 239 items after allowing for shuffled options. That left 511 distinct items to read across the three banks. The material overlaps other states as well. Avoid presenting the total as 750 unique questions.
+
+All 170 calculations were recomputed from the givens using the specified constants and final precision. Mississippi and Vermont each have the same 63 worked problems. North Dakota has 44. Each result matched the keyed answer and the final step. The two additional conceptual slope checks give 0.4% for a 1.2 ft fall over 300 ft. No key positions needed to move.
+
+For the shared banks, the edits include a legible squared diameter, explicit pump efficiency and power assumptions, continuing inflow during drawdown, overflow response, excavation hazards, entry rescue and energy isolation. For North Dakota, changes separate treatment rules from collection rules, replace repeated definitions with diagnosis, clarify discharge valve functions and improve alarm, evacuation and overflow scenarios. Check that a fresh attempt shows the updated choices and explanation together. Stored historical attempts may retain prior wording.
+
+## State sources and limits
+
+- [Mississippi Rule 3.3 and Rule 3.4](https://www.mdeq.ms.gov/wp-content/uploads/2017/06/11-Miss.-Admin.-Code-Pt.-6.-Ch.-3.pdf) list voluntary collection-only classes. Exactly 1,000,000 GPD of capacity falls in I-C. A storm peak cannot establish that classification. II-C has two experience routes. Confirm training substitutions with MDEQ. [Operator resources](https://www.mdeq.ms.gov/water/municipal-and-commercial-wastewater-division/wastewater-operator-resources/) specify verbal notice within 24 hours of a sewer overflow and a completed NeT-SewerOverflow report within five days. Begin response immediately and observe earlier permit requirements. The reviewed materials did not establish a collection-specific WPI match.
+- [NEWEA’s Vermont guidance](https://www.newea.org/careers/professional-development/resources-vermont/) describes a voluntary regional collection program. The [June 2026 brochure](https://www.newea.org/wp-content/uploads/2026/06/CS-BROCHURE-Rev-06_2026-1.pdf) separates system points in section 9 from personal qualifications in section 10. Operator-in-training status is available within each grade. Section 6.4 and the examination table give a 70% minimum and 100 multiple-choice questions per grade. Confirm current arrangements with NEWEA. The program is separate from Vermont wastewater treatment licensing.
+- [North Dakota NDAC 33.1-19-01](https://www.legis.nd.gov/information/acdata/pdf/33.1-19-01.pdf), amended April 1, 2026, distinguishes the mixed treatment process provision in section 03(4) from collection classification in section 09.1. DEQ assigns the system class based on population, system type, waste characteristics and other factors. Use its assignment at boundaries. Section 03(5) concerns direct responsible charge. [NDCC 23.1-07-07](https://www.legis.nd.gov/cencode/t23-1c07.pdf) separately excludes collection operators serving fewer than 500 population equivalent. Offering Grade IA does not make it mandatory for those operators.
+- The DEQ study guides for [IA, I and II](https://deq.nd.gov/Publications/MF/OperatorTrainingGuides/SG-WWC-IA-I-and-II.wpd.pdf) and [III and IV](https://deq.nd.gov/Publications/MF/OperatorTrainingGuides/SG-WWC-III-and-IV.wpd.pdf) span more than pump arithmetic. Extra worked cases address wastewater characteristics, trench protection, cross-connections, sampling, cavitation, indicator organisms, sulfide chemistry, electrical hazards, generator starting loads and a project-specific sewer slope. The bank still has limited practice in chemistry, microbiology, electrical equipment and detailed design standards. It should be used alongside the DEQ materials. Grade-by-grade question weights and complete coverage have not been established.
+
+## Operational references
+
+Compare the safety cases with OSHA guidance on [excavations](https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.651), [cave-in protection](https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.652), [permit spaces](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.146) and [hazardous energy](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147), plus [NIOSH hydrogen sulfide information](https://www.cdc.gov/niosh/npg/npgd0337.html). Check overflow distinctions against EPA’s [combined](https://www.epa.gov/npdes/combined-sewer-overflows-csos) and [sanitary](https://www.epa.gov/npdes/sanitary-sewer-overflows-ssos) guidance. Site procedures, applicable workplace rules and permit terms govern actual work. The scenarios do not prescribe field authorization.
+
+This review excludes expansion banks, live production rows, checkout, past learner impact and independent operator sign-off.

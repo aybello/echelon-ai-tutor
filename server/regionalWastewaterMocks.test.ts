@@ -194,18 +194,20 @@ describe("regional water and wastewater mock issuance and submission", () => {
     [...new Set(editions.map(([, key]) => key))].filter(key => extendedStateFor(key, studyState))
       .map(courseKey => ({ studyState, courseKey })));
 
-  it("scores a revised choice from the issued copy even when a later local revision exists", async () => {
-    const courseKey = "co-water-distribution";
+  it.each([
+    ["co-water-distribution", "Exit immediately"],
+    ["nd-water-distribution", "immediate exit"],
+  ])("scores a revised %s choice from the issued copy even after a later edit", async (courseKey, expected) => {
     const { exam, rows } = fixture(courseKey);
     // Use exactly one form so the alarm scenario is always selected.
-    const original = JSON.parse(readFileSync("content/us-banks/co-water-distribution/questions/bank-250.json", "utf8"));
+    const original = JSON.parse(readFileSync("content/us-banks/" + courseKey + "/questions/bank-250.json", "utf8"));
     rows.splice(0, rows.length, ...original.slice(100, 200).map((row: typeof original[number]) =>
       ({ ...row, options: JSON.stringify(row.options) })));
     const active = await exam.startMock({ courseKey });
     const owner = mockOwner({ userId: null, studentEmail });
     const signed = session.issuedMockQuestions(verifyMockSession(active.token, owner))!;
     const alarm = signed.find(q => q.questionNum === 175)!;
-    expect(alarm.options[alarm.correctIndex]).toContain("Exit immediately");
+    expect(alarm.options[alarm.correctIndex]).toContain(expected);
     expect(active.questions.find(q => q.id === 175)?.options).toEqual(alarm.options);
     expect(JSON.stringify(active.questions)).not.toMatch(/correctIndex|explanation|renewed authorization/);
     const later = rows.find(q => q.questionNum === 175)!;

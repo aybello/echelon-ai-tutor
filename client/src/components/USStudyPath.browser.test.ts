@@ -126,6 +126,9 @@ it.each([
   ["co-water-distribution", "class-s", "3,300"],
   ["ia-water-distribution", "grade-a", "250"],
   ["mo-water-distribution", "system-1", "Class II"],
+  ["ms-water-distribution", "class-e", "Class E"],
+  ["vt-water-distribution", "class-d", "500 people"],
+  ["nd-water-distribution", "grade-ia", "six-month Grade IA"],
 ] as const)("keeps %s guidance beside chapter practice without claiming exam equivalence", async (key,id,fact) => fixture(async page => {
   await page.goto(base + pathHref(key,id));
   await page.locator("summary").click();

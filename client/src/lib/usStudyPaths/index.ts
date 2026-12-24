@@ -8,7 +8,7 @@ import type { CoursePaths, StudyPath } from "./types";
 // Route only the individual state banks in this release. Shared passes can
 // have the same subject and level but have different chapters and permissions.
 const courses = new Set([
-  ...["co", "ia", "mo"].flatMap(code => [
+  ...["co", "ia", "mo", "ms", "vt", "nd"].flatMap(code => [
     code + "-water-treatment", code + "-water-distribution",
     code + "-wastewater-treatment", code + "-wastewater-collection",
   ]),
@@ -38,6 +38,14 @@ export async function loadStudyPaths(key: string): Promise<StudyPath[]> {
       else if (key.endsWith("-wastewater-collection")) data = (await import("./collectionCentral")).default;
       else if (key.endsWith("-wastewater-treatment")) data = (await import("./wastewaterCentral")).default;
       else data = (await import("./waterCentral")).default;
+      break;
+    case "MS":
+    case "VT":
+    case "ND":
+      if (key.endsWith("-water-distribution")) data = (await import("./distributionMsVtNd")).default;
+      else if (key.endsWith("-wastewater-collection")) data = (await import("./collectionMsVtNd")).default;
+      else if (key.endsWith("-wastewater-treatment")) data = (await import("./wastewaterMsVtNd")).default;
+      else data = (await import("./waterMsVtNd")).default;
       break;
     case "IN": data = (await import("./in")).default; break;
     case "MI": data = (await import("./mi")).default; break;
