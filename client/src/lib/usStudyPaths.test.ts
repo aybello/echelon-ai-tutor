@@ -20,6 +20,12 @@ import wastewaterPaKyLa from "./usStudyPaths/wastewaterPaKyLa";
 import collectionPaKyLa from "./usStudyPaths/collectionPaKyLa";
 import distributionPa from "./usStudyPaths/distributionPa";
 import distributionKyLa from "./usStudyPaths/distributionKyLa";
+import waterNmOkUt from "./usStudyPaths/waterNmOkUt";
+import collectionNmOkUt from "./usStudyPaths/collectionNmOkUt";
+import wastewaterNmOkUt from "./usStudyPaths/wastewaterNmOkUt";
+import distributionNm from "./usStudyPaths/distributionNm";
+import distributionOk from "./usStudyPaths/distributionOk";
+import distributionUt from "./usStudyPaths/distributionUt";
 import ohio from "./usStudyPaths/oh";
 import illinois from "./usStudyPaths/il";
 import carolina from "./usStudyPaths/nc";
@@ -28,13 +34,14 @@ const url = (href: string) => new URL(href, "https://example.test");
 
 it("round trips every lesson against its own original bank, module and state", async () => {
   const courses = { ...ohio, ...illinois, ...carolina, ...indiana, ...michigan, ...wisconsin,
+    ...waterNmOkUt, ...collectionNmOkUt, ...wastewaterNmOkUt, ...distributionNm, ...distributionOk, ...distributionUt,
     ...waterPaKyLa, ...wastewaterPaKyLa, ...collectionPaKyLa, ...distributionPa, ...distributionKyLa,
     ...distribution, ...collection, ...treatment, ...wastewater,
     ...distributionMsVtNd, ...collectionMsVtNd, ...waterMsVtNd, ...wastewaterMsVtNd };
   const examples = new Set<string>();
   const plans = new Set<string>();
   const mockLinks = new Set<string>();
-  expect(Object.keys(courses)).toHaveLength(58);
+  expect(Object.keys(courses)).toHaveLength(70);
   for (const [key, data] of Object.entries(courses)) {
     const bank = studyBank(key)!;
     const paths = await loadStudyPaths(key);
@@ -71,7 +78,7 @@ it("round trips every lesson against its own original bank, module and state", a
       const target = url(mock.href);
       expect(target.pathname).toBe("/us/mock/" + key);
       const grade = municipalSelection(key, target.searchParams);
-      if (bank.stateCode === "WI") {
+      if (bank.stateCode === "WI" || bank.stateCode === "OK") {
         expect(grade).toBeUndefined();
         expect(mock.count).toBe(usMockFormat(key)?.count);
         continue;
@@ -87,9 +94,9 @@ it("round trips every lesson against its own original bank, module and state", a
       expect(usMockFormat(key, bank.stateCode, undefined, grade)?.count).toBe(mock.count);
     }
   }
-  expect(plans.size).toBe(218);
-  expect(examples.size).toBe(691);
-  expect(mockLinks.size).toBe(32);
+  expect(plans.size).toBe(250);
+  expect(examples.size).toBe(806);
+  expect(mockLinks.size).toBe(35);
 });
 
 it("keeps ambiguous, malformed and cross-state bookmarks outside the lesson", async () => {

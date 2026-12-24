@@ -58,13 +58,24 @@ export default function USCourseFit({ courseKey, stateCode }: { courseKey: strin
       : kind === "independent" && state ? tr("Match the class or grade to your approval before you buy.", "Vérifiez que la classe ou le niveau correspond à votre approbation avant l’achat.")
       : state ? tr(`No confirmed exam match for this pass in ${state}.`, `Aucune correspondance confirmée avec un examen de cet État (${state}) pour ce cours.`)
       : tr("Select a state to check the exam and grade before buying.", "Choisissez un État pour vérifier l’examen et le niveau avant l’achat.");
+  const classT = courseKey === "ok-water-distribution"
+    ? tr("This pass covers water distribution only. Wastewater collection practice is sold separately.",
+         "Ce cours couvre uniquement la distribution d’eau. Les exercices sur la collecte des eaux usées sont vendus séparément.")
+    : courseKey === "ok-wastewater-collection"
+      ? tr("This pass covers wastewater collection only. Water distribution practice is sold separately.",
+           "Ce cours couvre uniquement la collecte des eaux usées. Les exercices sur la distribution d’eau sont vendus séparément.")
+      : undefined;
   const warn = kind === "unconfirmed" && state;
   return <div data-course-fit={kind} style={{
     background: warn ? "#FFFBEB" : "#F1F5F9", borderLeft: `3px solid ${warn ? "#B45309" : "#1757B8"}`,
     borderRadius: 6, padding: "9px 12px", marginBottom: 10, textAlign: "left", fontSize: 14, lineHeight: 1.5, color: "#334155",
   }}>
     <strong style={{ display: "block", color: warn ? "#92400E" : "#0F172A" }}>{label}</strong>
-    {note}
+    {classT && <div data-class-t-scope>
+      {tr("Oklahoma has one Class T technician exam for distribution and collection.",
+          "L’Oklahoma propose un seul examen de technicien de classe T pour la distribution et la collecte.")} {classT}
+    </div>}
+    {(!classT || !ownState) && note}
     {(kind === "unconfirmed" || !state) && <a href={fit.href} style={{ display: "block", color: "#1757B8", fontWeight: 700, textDecoration: "underline", marginTop: 4 }}>
       {state ? tr(`Check ${state} study options`, `Voir les options d’étude pour ${state}`) : tr("Choose your state", "Choisir votre État")}
     </a>}

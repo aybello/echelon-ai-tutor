@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import nmOkUt from "../content/nm-ok-ut-review-2026-12/edits.json";
 import paKyLa from "../content/pa-ky-la-review-2026-12/edits.json";
 import additional from "../content/ms-vt-nd-review-2026-12/edits.json";
 import central from "../content/central-review-2026-12/edits.json";
@@ -17,7 +18,7 @@ function source(key: string): Row[] {
 }
 const book = (key: string) =>
   JSON.parse(readFileSync("content/us-banks/" + key + "/overviews.json", "utf8")) as Record<string, { title: string; intro: string }>;
-const edits = { ...central, ...additional, ...paKyLa };
+const edits = { ...central, ...additional, ...paKyLa, ...nmOkUt };
 const banks = Object.keys(edits) as (keyof typeof edits)[];
 const stored = (row: Row) => ({ ...row, options: JSON.stringify(row.options) });
 
@@ -170,4 +171,39 @@ it("keys Kentucky distribution correctly at exactly 1,500 and keeps the original
   expect(shown.explanation).toContain("Class I is below 1,500");
   const local = { ...original, explanation: "Updated state criteria" };
   expect(reviewedExamRow(bank, 1, local)).toBe(local);
+});
+
+it("covers four separate 250-question courses in each of New Mexico, Oklahoma and Utah", () => {
+  const keys = Object.keys(nmOkUt);
+  expect(keys).toEqual([
+    "nm-cs1-wastewater-collection", "nm-wastewater-treatment", "nm-water-distribution-ds1", "nm-water-treatment",
+    "ok-wastewater-collection", "ok-wastewater-treatment", "ok-water-distribution", "ok-water-treatment",
+    "ut-wastewater-collection", "ut-wastewater-treatment", "ut-water-distribution-d1", "ut-water-treatment",
+  ]);
+  expect(keys.flatMap(source)).toHaveLength(3000);
+  expect(keys.flatMap(source).filter(q => q.isCalc === "yes")).toHaveLength(707);
+  expect(keys.flatMap(key => Object.keys(book(key)))).toHaveLength(136);
+});
+
+it("preserves the corrected New Mexico certification answer whether or not the prior bank fix ran", () => {
+  const key = "nm-water-treatment";
+  const original = stored(source(key)[17]);
+  const [migration] = JSON.parse(readFileSync("content/nm-water-review-2026-12/corrections.json", "utf8"));
+  const migrated = { ...original, ...migration.set };
+  const corrected = reviewedExamRow(key, 18, original);
+  expect(corrected.correctIndex).toBe(original.correctIndex);
+  expect(JSON.parse(corrected.options)[corrected.correctIndex]).toBe(JSON.parse(migrated.options)[migrated.correctIndex]);
+  expect(corrected.explanation).toEqual(migrated.explanation);
+  expect(reviewedExamRow(key, 18, migrated)).toBe(migrated);
+});
+
+it("distinguishes credentials, trainee scope and the number of scored Utah questions", () => {
+  function learner(key: string, n: number) {
+    const row = reviewedExamRow(key, n, stored(source(key)[n - 1]));
+    return { answer: JSON.parse(row.options)[row.correctIndex], explanation: row.explanation };
+  }
+  expect(learner("nm-water-distribution-ds1", 126).explanation).toContain("25 to 500 column lists SW");
+  expect(learner("nm-wastewater-treatment", 9).answer).toContain("WW2 covers both CS1 and CS2");
+  expect(learner("ok-wastewater-collection", 17).answer).toContain("Eight training hours");
+  expect(learner("ut-wastewater-collection", 6).answer).toBe("110 presented, including 100 scored");
 });
