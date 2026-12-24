@@ -8,7 +8,10 @@ import { banksRoot, loadConfig, validateBank } from './lib/usBank.mjs';
 
 const { reviewedExamRow } = await tsImport('../server/examFormatClarifications.ts', import.meta.url);
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
-const review = read(new URL('../content/nm-ok-ut-review-2026-12/edits.json', import.meta.url));
+const review = {
+  ...read(new URL('../content/nm-ok-ut-review-2026-12/edits.json', import.meta.url)),
+  ...read(new URL('../content/de-ne-wv-review-2026-12/edits.json', import.meta.url)),
+};
 
 for (const key of Object.keys(review)) {
   test(key + ' retains valid calculations, distinct choices and balanced answer cues after review', () => {

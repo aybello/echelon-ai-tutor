@@ -123,6 +123,10 @@ it("keeps the same chapter bookmark after entering paid practice and reopening t
 }), 15000);
 
 it.each([
+  ["de-water-distribution", "endorsement", "500 gpm at 20 psi"],
+  ["de-water-distribution", "oversight", "no treatment plant operating responsibilities"],
+  ["ne-water-operator-grade-iv", "grade-iv", "Filtration makes the second Class III"],
+  ["wv-water-distribution", "wds", "960 hours count"],
   ["nm-water-distribution-ds1", "ds1", "501 to 5,000"],
   ["ut-water-distribution-d1", "d1", "D1 distribution outline"],
   ["ut-wastewater-collection", "grade-i", "pressurized flow"],

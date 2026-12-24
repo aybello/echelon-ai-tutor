@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import deNeWv from "../content/de-ne-wv-review-2026-12/edits.json";
 import nmOkUt from "../content/nm-ok-ut-review-2026-12/edits.json";
 import paKyLa from "../content/pa-ky-la-review-2026-12/edits.json";
 import additional from "../content/ms-vt-nd-review-2026-12/edits.json";
@@ -18,7 +19,7 @@ function source(key: string): Row[] {
 }
 const book = (key: string) =>
   JSON.parse(readFileSync("content/us-banks/" + key + "/overviews.json", "utf8")) as Record<string, { title: string; intro: string }>;
-const edits = { ...central, ...additional, ...paKyLa, ...nmOkUt };
+const edits = { ...central, ...additional, ...paKyLa, ...nmOkUt, ...deNeWv };
 const banks = Object.keys(edits) as (keyof typeof edits)[];
 const stored = (row: Row) => ({ ...row, options: JSON.stringify(row.options) });
 
@@ -206,4 +207,34 @@ it("distinguishes credentials, trainee scope and the number of scored Utah quest
   expect(learner("nm-wastewater-treatment", 9).answer).toContain("WW2 covers both CS1 and CS2");
   expect(learner("ok-wastewater-collection", 17).answer).toContain("Eight training hours");
   expect(learner("ut-wastewater-collection", 6).answer).toBe("110 presented, including 100 scored");
+});
+
+it("checks the three actual bank splits per state against the course catalog", async () => {
+  const { statePracticeBank } = await import("../shared/pennsylvaniaBanks");
+  const keys = Object.keys(deNeWv) as (keyof typeof deNeWv)[];
+  const inventory = [
+    ["de-water-treatment", 73], ["de-water-distribution", 65], ["de-wastewater-treatment", 75],
+    ["ne-water-treatment", 75], ["ne-water-operator-grade-iv", 75], ["ne-wastewater-treatment", 63],
+    ["wv-water-treatment", 60], ["wv-water-distribution", 48], ["wv-wastewater-treatment", 62],
+  ] as const;
+  expect(keys.sort()).toEqual(inventory.map(([key]) => key).sort());
+  for (const [key, math] of inventory) {
+    const rows = source(key);
+    expect(rows.filter(row => row.isCalc === "yes")).toHaveLength(math);
+    expect(statePracticeBank(key)).toMatchObject({ count: rows.length, conceptualCount: rows.length - math });
+  }
+});
+
+it("separates Delaware credentials, Nebraska programs and West Virginia wastewater authorities", () => {
+  const lesson = (bank: string, n: number) => reviewedExamRow(bank, n, stored(source(bank)[n - 1]));
+  for (const bank of ["de-water-treatment", "de-water-distribution"]) {
+    expect(lesson(bank, 1).explanation).toContain("Secretary of Health and Social Services");
+  }
+  expect(lesson("de-water-distribution", 17).explanation).toContain("20 psi");
+  expect(lesson("de-water-distribution", 155).explanation).toContain("Distribution License written exam");
+  expect(lesson("de-water-distribution", 161).explanation).toContain("within 24 hours");
+  expect(lesson("ne-wastewater-treatment", 1).explanation).toContain("DWEE");
+  expect(lesson("ne-water-operator-grade-iv", 5).explanation).toContain("Grade IV");
+  expect(lesson("wv-wastewater-treatment", 1).explanation).toContain("Bureau for Public Health");
+  expect(lesson("wv-wastewater-treatment", 20).explanation).toContain("Class H");
 });
