@@ -1,10 +1,7 @@
 import type { NYTrack } from "../../shared/nyExamPrep";
 import { createHash } from "node:crypto";
-import { collectionField } from "./collectionField";
-import { collectionSystems } from "./collectionSystems";
+import { curricula } from "./banks";
 import type { Module } from "./module";
-import { treatmentOperations } from "./treatmentOperations";
-import { treatmentProcess } from "./treatmentProcess";
 
 type Assignments = Record<string, [practice: string, mock: string]>;
 
@@ -15,31 +12,31 @@ type Assignments = Record<string, [practice: string, mock: string]>;
 // M = maintenance, O = equipment operation, P = process control, L = lab,
 // S = safety and administration. Lowercase means activated-sludge track only.
 const treatment: Assignments = {
-  inlet:          ["OMMOO MMPPO PPPPP", "OPPOP PLPMO"],
-  biological:     ["PpLOO POMPO OPOMP", "POlMO pPOPp"],
-  control:        ["PppPl mplMp pOpPM", "ppPLp ppPpM"],
-  nutrients:      ["PPLLP LPPPP POPLP", "LPPMP OPPPL"],
-  residuals:      ["POOPP POOPP POOPP", "POOOP PPLOM"],
-  hydraulics:     ["MPPPO PPOOO MPPOO", "MOOMP MOMOO"],
-  monitoring:     ["LLLLL LLLLL LLLLL", "LLSPL LMLLL"],
-  disinfection:   ["MPOPL LPMPP LLOLP", "POOLP SPOML"],
-  equipment:      ["MMMOO MOOMM OOMMM", "OOMMM MOMMM"],
-  stewardship:    ["SSSSS SSSSS SSSSS", "SSSSS SSSSS"],
+  inlet:          ["OMMOO MMPPO PPPPP OPPOM PPPPL", "OPPOP PLPMO"],
+  biological:     ["PpLOO POMPO OPOMP pllMp OMPPP", "POlMO pPOPp"],
+  control:        ["PppPl mplMp pOpPM ppppl llppp", "ppPLp ppPpM"],
+  nutrients:      ["PPLLP LPPPP POPLP pPpPP ppPPL", "LPPMP OPPPL"],
+  residuals:      ["POOPP POOPP POOPP OOOPP LPOP", "POOOP PPLOM"],
+  hydraulics:     ["MPPPO PPOOO MPPOO OOOMM OOOO", "MOOMP MOMOO"],
+  monitoring:     ["LLLLL LLLLL LLLLL LLLLL LLML", "LLSPL LMLLL"],
+  disinfection:   ["MPOPL LPMPP LLOLP PLPLP MPLP", "POOLP SPOML"],
+  equipment:      ["MMMOO MOOMM OOMMM SOMMS OOMM", "OOMMM MOMMM"],
+  stewardship:    ["SSSSS SSSSS SSSSS SSSSS SSSS", "SSSSS SSSSS"],
 };
 
 // E = equipment, R = sewer operation and repair, L = lift stations,
 // M = monitoring, S = safety and administration.
 const collection: Assignments = {
-  conveyance:     ["RRRRR MRRRR RRREM", "MRRRR RRRSR"],
-  gravity:        ["RRMMM MRRRM MRRMM", "RMRMR MRMMM"],
-  wetweather:     ["MMMMM MMEMM MMMMM", "MMMMM MMMEM"],
-  lift:           ["LLLLL LLLLL LLLLL", "LLLLL LLLLL"],
-  pumping:        ["ELLEE EELSL LEEEL", "LLELE ELELE"],
-  inspection:     ["REEEE EEEEE MEMME", "REEES EEEES"],
-  cleaning:       ["ERRRR EEMSM EEEMR", "REEMR MEEMS"],
-  rehabilitation: ["RRRMR RRSMS RRRMM", "RMMSR SRRMR"],
-  safety:         ["SSSSS SSSSS SSSSS", "SSSSS SSSSS"],
-  management:     ["SRSSS SSSMR SSSSS", "SSSSS SRSSS"],
+  conveyance:     ["RRRRR MRRRR RRREM RRRRM RRRRR", "MRRRR RRRSR"],
+  gravity:        ["RRMMM MRRRM MRRMM RMMRM MRMMR", "RMRMR MRMMM"],
+  wetweather:     ["MMMMM MMEMM MMMMM MMMMM MMEMM", "MMMMM MMMEM"],
+  lift:           ["LLLLL LLLLL LLLLL LLLLL LLLLL", "LLLLL LLLLL"],
+  pumping:        ["ELLEE EELSL LEEEL LLELL ELES", "LLELE ELELE"],
+  inspection:     ["REEEE EEEEE MEMME MEEEE MMME", "REEES EEEES"],
+  cleaning:       ["ERRRR EEMSM EEEMR REMSM EMSE", "REEMR MEEMS"],
+  rehabilitation: ["RRRMR RRSMS RRRMM RRLMM RMRS", "RMMSR SRRMR"],
+  safety:         ["SSSSS SSSSS SSSSS SSSSS SSSS", "SSSSS SSSSS"],
+  management:     ["SRSSS SSSMR SSSSS SMSSR SSSS", "SSSSS SRSSS"],
 };
 
 // Bind each position to the complete authored tuples. Changing a prompt,
@@ -64,10 +61,10 @@ function indexCore(
   return rows;
 }
 
-const plant = indexCore("treatment", [...treatmentProcess, ...treatmentOperations], treatment,
-  "a20eee1c94a8e3dd55fb24c48c1241570fe4162bdc749b13549322aaee43d6cc");
-const sewer = indexCore("collection", [...collectionSystems, ...collectionField], collection,
-  "b5147902981d55644158034840cc762db70793467955c15446e5b5023282561b");
+const plant = indexCore("treatment", curricula.treatment.core, treatment,
+  "d587ac18d9381eeeb58359d20db46a1cae86f075d6f58936e986603a862bd739");
+const sewer = indexCore("collection", curricula.collection.core, collection,
+  "7c7dffb50707563d264df00d822a0404555a0d83d2d6edf0a20aff61a01886a8");
 
 // Positions follow the public NY guide. The activated outline combines
 // equipment evaluation, maintenance and operation into the same domain.

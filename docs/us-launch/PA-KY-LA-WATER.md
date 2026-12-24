@@ -1,0 +1,24 @@
+# Pennsylvania, Kentucky and Louisiana drinking water treatment
+
+Reviewed December 24, 2026. The four local practice banks contain 1,000 distinct question records. The review covered each prompt, the keyed answer, the other choices, rationale and any worked steps. Independent calculation from the supplied values reproduced all 285 numerical answers at the recorded precision. Several exercises needed clearer inputs, intermediate steps or a distinction between arithmetic and compliance.
+
+| Bank | Questions | Calculations | Chapters read | Question edits | Chapter edits | Paths |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Pennsylvania | 250 | 75 | 13 | 49 | 5 | 2 |
+| Kentucky groundwater | 250 | 75 | 16 | 69 | 7 | 3 |
+| Kentucky surface | 250 | 75 | 17 | 60 | 7 | 3 |
+| Louisiana | 250 | 60 | 11 | 53 | 5 | 4 |
+
+The [12 study paths](../../client/src/lib/usStudyPaths/waterPaKyLa.ts) add 37 original worked cases. Each uses the existing chapters. The banks share material across levels within a course. A path selects practice topics and does not create a separate exam bank or authorize work.
+
+## State references
+
+- **Pennsylvania.** [25 Pa. Code Chapter 302](https://pacodeandbulletin.gov/secure/pacode/data/025/chapter302/chap302toc.html), especially §§302.301–303, 302.601, 302.901 and 302.1004, separates exam preparation, Board action, certification, plant size and technology. Classes A through D use average gallons served per day. The course covers selected Part I General topics and Part II Subclassification 1 Conventional Filtration using the [DEP handbook, Appendix A](https://www.pa.gov/content/dam/copapwp-pagov/en/dep/documents/business/water/bureausafedrinkingwater/operatorcertification/operators/documents/391-2300-001.pdf), pp. 52–54 and 59–60. The handbook is an older reference. No separate small groundwater classes, distribution or additional treatment technologies are claimed. The basin split example now checks each basin independently before accepting a total flow.
+- **Kentucky.** [401 KAR 8:030](https://apps.legislature.ky.gov/law/kar/titles/401/008/030/) uses design capacity and distinguishes Subclass A, including groundwater with gravity filtration, from Subclass B. [401 KAR 11:040](https://apps.legislature.ky.gov/law/kar/titles/401/011/040/) describes certificate scope, combination systems and qualifying experience. [401 KAR 11:050](https://apps.legislature.ky.gov/law/kar/titles/401/011/050/) covers examination and renewal. The routes follow the course scopes IA-D, IIA, IIIA and IB-D, IIB-D, IIIB. They omit Class IV. The review also checked [cross-connections](https://apps.legislature.ky.gov/law/kar/titles/401/008/020/) and [distribution requirements](https://apps.legislature.ky.gov/law/kar/titles/401/008/150/). The EEC preparation page and manuals could not be retrieved directly during this pass. Product-specific settings and illustrative site thresholds must be checked against actual equipment, current instructions and approvals.
+- **Louisiana.** [Louisiana Administrative Code index](https://www.doa.la.gov/doa/osr/louisiana-administrative-code/) and [Title 48, Part V, Chapter 73](https://www.doa.la.gov/media/nddmoi1p/48v2.docx) §§7305–7311, 7317–7325 and 7331 distinguish production from treatment, class from category and provisional from professional status. The groundwater exception requires simple disinfection alone and a determination that the wells are outside direct surface influence. The §7307 table leaves exactly 1,000 people unresolved. Confirm that boundary with LDH. The normal 32-hour course minimum concerns exams following training and has a specific conference exception. The application’s Certification Law and Rules Examination is separate. Direct access to the [LDH technical outline](https://ldh.la.gov/assets/oph/Center-EH/operator/Need2Know-WaterTreatment.pdf) was unavailable. Class 1–4 paths are independent selections. The changes also separate free and combined residual from demand and measured CT from inactivation credit.
+
+## Technical scope
+
+The review used [40 CFR Part 141](https://www.law.cornell.edu/cfr/text/40/part-141), including §§141.2, 141.74, 141.173, 141.202, 141.208 and 141.858, for selected definitions, disinfection, filtration, notification and repeat sample requirements. Safety cases refer to applicable [permit entry](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.146) and [hazardous energy controls](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147). Follow state requirements, approved facility plans and the responsible operator for real incidents.
+
+This AI-assisted repository review does not certify professional approval, complete outline alignment, exam lengths, grade-specific coverage or WPI equivalence. Production import, active entitlements, billing and learner access need separate verification.

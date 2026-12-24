@@ -25,15 +25,15 @@ The totals follow [NYWEA’s March 2025 certification manual, printed page 6](ht
 
 ## Existing technical inventory
 
-The [two cores](../../server/wastewaterCourses/banks.ts) contribute 150 practice and 100 reserved items each. Each state chapter's six practice questions and four reserved items stay outside the weighted pool. This keeps eligibility examples and regional administration separate from technical subject weights.
+The [two cores](../../server/wastewaterCourses/banks.ts) contribute 244 practice and 100 reserved items each. Each state chapter's six practice questions and four reserved items stay outside the weighted pool. This keeps eligibility examples and regional administration separate from technical subject weights.
 
 Each entry below is a vector in the stated domain order. Numbers in parentheses are the calculations already included. The two treatment rows overlap.
 
 | Route | Domain order | Technical practice | Technical reserve |
 | --- | --- | --- | --- |
-| Treatment 1–4 | Upkeep, operation, process, lab, safety and administration | 21, 32, 47, 25, 15 (3, 13, 13, 9, 4) | 18, 22, 25, 14, 12 (2, 9, 10, 4, 3) |
-| Treatment 1A–4A | Equipment, process, lab, safety and administration | 54, 54, 27, 15 (16, 15, 11, 4) | 40, 33, 15, 12 (11, 12, 4, 3) |
-| Collection 1–4 | Equipment, sewer operation and repair, lift stations, monitoring, safety and administration | 27, 36, 21, 35, 31 (8, 11, 6, 11, 11) | 17, 21, 15, 22, 25 (5, 6, 5, 6, 8) |
+| Treatment 1–4 | Upkeep, operation, process, lab, safety and administration | 32, 49, 70, 39, 26 (4, 23, 25, 15, 7) | 18, 22, 25, 14, 12 (2, 9, 10, 4, 3) |
+| Treatment 1A–4A | Equipment, process, lab, safety and administration | 82, 90, 46, 26 (27, 31, 18, 7) | 40, 33, 15, 12 (11, 12, 4, 3) |
+| Collection 1–4 | Equipment, sewer operation and repair, lift stations, monitoring, safety and administration | 39, 55, 37, 62, 51 (9, 16, 15, 24, 15) | 17, 21, 15, 22, 25 (5, 6, 5, 6, 8) |
 
 The mapping uses the task tested in each prompt. Evaluating a drifting flow instrument counts as equipment upkeep. Interpreting a combined-stream load belongs to process control. Sample handling belongs to laboratory analysis. A pump-curve question can assess equipment knowledge while a wet-well cycle tests station operation. Every item receives at most one domain per track.
 

@@ -153,7 +153,7 @@ for (const [code, stream, width] of [["md", "treatment", 1280], ["ma", "collecti
       await button("Submit final answers").click();
       await button("AI Tutor").waitFor();
       await button("Notes").click();
-      await page.getByText("1 / 156 practice questions answered.", { exact: true }).waitFor();
+      await page.getByText("1 / 250 practice questions answered.", { exact: true }).waitFor();
       expect(errors).toEqual([]);
     } finally { await page.close(); }
   }, 35000);
@@ -277,7 +277,7 @@ it("retains only learner study progress across tabs, isolating owners, editions 
   await learnerFixture(async (page, open, state) => {
     const ny = wastewaterStudyHref("treatment", "NY");
     const button = (name: string) => page.getByRole("button", { name, exact: true });
-    const progress = (n: number) => page.getByText(n + " / 156 practice questions answered.", { exact: true });
+    const progress = (n: number) => page.getByText(n + " / 250 practice questions answered.", { exact: true });
     const hint = () => page.evaluate(() => window.dispatchEvent(new StorageEvent("storage", {
       key: "echelon.identity-change.event", newValue: crypto.randomUUID().replaceAll("-", ""),
     })));
@@ -511,7 +511,10 @@ it.each(["treatment", "collection"] as const)("runs the South Dakota %s full exa
     expect(await checkReview(page, state, sdMockProfile(key, "all")!, started)).toEqual(report);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     await page.getByRole("button", { name: /^Practice / }).filter({ hasNotText: "Practice Quiz" }).first().click();
-    await page.getByRole("heading", { name: "Question 1 of 15" }).waitFor();
+    const module = await page.locator('select[aria-label="Module"]').inputValue();
+    const chapter = banks[key]!.practice.filter(q => q.area === module);
+    expect([24, 25]).toContain(chapter.length);
+    await page.getByRole("heading", { name: "Question 1 of " + chapter.length, exact: true }).waitFor();
     await button("Mock Exam").click();
     await button("Open submitted review").waitFor();
   });
@@ -817,7 +820,7 @@ it("filters verified practice by grade, topic and calculations without mixing in
     await open(wastewaterStudyHref("treatment", "NY") + "&tab=practice&grade=3A");
     const grade = page.getByRole("combobox", { name: "New York practice grade" });
     const focus = page.getByRole("combobox", { name: "Practice focus" });
-    expect(await focus.locator("option").first().textContent()).toContain("(150)");
+    expect(await focus.locator("option").first().textContent()).toContain("(244)");
     await focus.selectOption("1");
     expect(await focus.locator("option:checked").textContent()).toContain("Process control");
     await focus.selectOption("math");
@@ -829,8 +832,8 @@ it("filters verified practice by grade, topic and calculations without mixing in
     await page.getByRole("button", { name: "AI Tutor" }).waitFor();
     await grade.selectOption("3");
     expect(await focus.inputValue()).toBe("all");
-    expect(await focus.locator("option").first().textContent()).toContain("(140)");
-    expect(await focus.locator("option").allTextContents()).toContain("Calculations only (42)");
+    expect(await focus.locator("option").first().textContent()).toContain("(216)");
+    expect(await focus.locator("option").allTextContents()).toContain("Calculations only (74)");
     await focus.selectOption("chapters");
     expect(await page.locator("select[aria-label=Module]").count()).toBe(1);
     await grade.selectOption("");

@@ -86,7 +86,7 @@ describe("New York study paths", () => {
     expect(profile.unscored).toBe(questions - 100);
     expect(pool.length).toBeGreaterThanOrEqual(questions);
     const practice = nyPracticeTopics(bank)[profile.track]!;
-    expect(practice).toHaveLength(profile.track === "nonactivated" ? 140 : 150);
+    expect(practice).toHaveLength(profile.track === "nonactivated" ? 216 : 244);
     expect(practice.every(q => bank.practice.some(x => x.id === q.id && Boolean(x.calculation) === q.math))).toBe(true);
     expect(profile.topics.every((_, i) => practice.some(q => q.section === i))).toBe(true);
     const practiceIds = new Set(practice.map(x => x.id));
