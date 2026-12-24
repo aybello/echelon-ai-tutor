@@ -23,18 +23,18 @@ const modules: Record<string, string> = {
   "@/hooks/useAssessmentActivity": "export const useAssessmentActivity=()=>({observe:()=>{},retry:async()=>{}});",
   "@/_core/hooks/useAuth": "export const useAuth=()=>({user:{id:1},loading:false});",
   "@/lib/trpc": `
-    import {useQuery, useMutation} from '@tanstack/react-query';
+    import {useQuery} from '@tanstack/react-query';
+    const oral={
+      access:{mutate:input=>window.verify(input)},
+      start:{mutate:input=>window.oralStart(input)},
+      resume:{mutate:input=>window.oralResume(input)},
+      finish:{mutate:input=>window.oralFinish(input,Date.now())},
+    };
     export const trpc={
-      useUtils:()=>({client:{}}),
+      useUtils:()=>({client:{dedicatedWaterOral:oral}}),
       stripe:{checkAccess:{useQuery:()=>({data:{hasAccess:true}})}},
       exam:{startMock:{useMutation:()=>({})},submitMock:{useMutation:()=>({})}},
       tutor:{chat:{useMutation:()=>({})}},
-      dedicatedWaterOral:{
-        access:{useQuery:(input,opts)=>useQuery({...opts,queryKey:['oral'],queryFn:()=>window.verify(input)})},
-        start:{useMutation:()=>useMutation({mutationFn:()=>window.oralStart()})},
-        resume:{useMutation:()=>useMutation({mutationFn:input=>window.oralResume(input)})},
-        finish:{useMutation:()=>useMutation({mutationFn:input=>window.oralFinish(input,Date.now())})},
-      },
       michiganWritten:{
         access:{useQuery:(input,opts)=>useQuery({...opts,queryKey:['verified'],queryFn:()=>window.verify(input)})},
         start:{useMutation:()=>({mutateAsync:input=>window.start(input,Date.now())})},
