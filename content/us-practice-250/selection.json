@@ -1,5 +1,5 @@
 {
-  "packageSha256": "4cc19711bc19949b2b0c8e6eab48005f47706d51805f002be251ff34300b477b",
+  "packageSha256": "b32a04eaebae269480f179abb3b9cf3c4b47ba85ccb0ad851298dbe5d6aa9766",
   "selection": {
     "us-texas-class-d-water": [
       [
@@ -42,7 +42,7 @@
         7,
         "Rules, licensing and records",
         {
-          "question": "A second contact basin goes out of service just as demand rises. Which record lets a reviewer reconstruct the free chlorine CT of the basin still online?",
+          "question": "One contact basin is offline and demand has risen. The operator must document free chlorine CT, the residual concentration multiplied by effective contact time. Which record best supports the calculation for the basin in service?",
           "options": [
             "Outlet residual and effective time for the new flow and basin configuration",
             "Feed dose and design detention time for both basins at normal flow",
@@ -271,7 +271,15 @@
       [
         "tx-water-c",
         66,
-        "Source water and general water quality"
+        "Source water and general water quality",
+        {
+          "options": [
+            "Weak mixing while decomposition consumes oxygen at depth",
+            "Greater sunlight and oxygen use near the bottom",
+            "Rapid mixing and oxygen gain near the bottom",
+            "Lower temperature and reduced oxygen solubility near the bottom"
+          ]
+        }
       ],
       [
         "tx-water-c",
@@ -451,7 +459,11 @@
       [
         "tx-water-c",
         115,
-        "Surface water treatment"
+        "Surface water treatment",
+        {
+          "question": "A filter is running to waste after backwash. Its effluent turbidity briefly rises while the influent and the other filters remain steady. Which explanation best fits?",
+          "explanation": "During filter ripening, particle capture can improve as the bed settles. Keep the filter out of supply until it meets the approved return-to-service criteria. Investigate persistent or unusual turbidity."
+        }
       ],
       [
         "tx-water-c",
@@ -607,7 +619,17 @@
       [
         "tx-water-c",
         162,
-        "Disinfection"
+        "Disinfection",
+        {
+          "question": "A tracer enters a contact basin at the inlet. Some of it reaches the outlet well before the expected travel time. What does this early arrival suggest?",
+          "options": [
+            "All water follows the same path at the design velocity",
+            "The entire flow stays longer than the expected time",
+            "Some water takes a shorter path through the basin",
+            "Every part of the basin has the same flow velocity"
+          ],
+          "explanation": "When water takes a shortcut through a basin, some leaves early. This is called short-circuiting. It can reduce the contact time available for disinfection."
+        }
       ],
       [
         "tx-water-c",
@@ -835,7 +857,11 @@
       [
         "abc-water-treatment",
         142,
-        "Equipment"
+        "Equipment",
+        {
+          "question": "An online chlorine analyzer suddenly reads low. Feed is under safe backup control following the plant procedure. A grab sample from the same point reads close to the usual residual. What should the operator do before changing the dose setpoint?",
+          "explanation": "Keep feed under safe control while following the analyzer-failure procedure. Checking sample flow and comparing the instrument with a fresh grab test helps distinguish a sampling or instrument problem from a real change in residual."
+        }
       ],
       [
         "abc-water-treatment",
@@ -2618,7 +2644,8 @@
         486,
         "Basic math",
         {
-          "explanation": "Capture (%) = cake solids (lb/day) ÷ feed solids (lb/day) × 100. Substituting gives 1900  ÷  2000  ×  100 = 95.0 percent."
+          "explanation": "Capture (%) = cake solids (lb/day) ÷ feed solids (lb/day) × 100. Substituting gives 1900  ÷  2000  ×  100 = 95.0 percent.",
+          "question": "A centrifuge receives 2,000 lb/day of dry solids in its feed and recovers 1,900 lb/day of dry solids in the cake. What percentage of the feed solids does it capture?"
         }
       ],
       [

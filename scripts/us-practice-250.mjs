@@ -73,8 +73,35 @@ export function loadPackage() {
   return pkg;
 }
 
+// The quiz discards malformed choices, invalid steps and out-of-range keys.
+// Check the combined pool both before insert and when reading the release back.
+// Keep this in sync with readMockOptions and practiceRowEligible. The database
+// rehearsal also runs the application parser on all 1,000 rows.
+export function usablePracticeRow(row) {
+  try {
+    const choices = JSON.parse(row.options);
+    if (!Array.isArray(choices) || choices.length !== 4 ||
+        !choices.every(c => typeof c === 'string' && c.trim() && c.length <= 20_000) ||
+        new Set(choices.map(c => c.trim())).size !== 4 ||
+        !Number.isInteger(row.correctIndex) || row.correctIndex < 0 || row.correctIndex > 3 ||
+        !row.question?.trim() || !row.explanation?.trim()) return false;
+    if (row.steps && !Array.isArray(JSON.parse(row.steps))) return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function validateBaseline(bank, rows, info, receipts) {
   const problems = [];
+  const finalRows = receipts.length ? rows : rows.concat(bank.rows);
+  const invalid = finalRows.filter(row => !usablePracticeRow(row) || !bank.modules.includes(row.module));
+  if (invalid.length) {
+    const positions = invalid.slice(0, 10).map(row => row.questionNum).join(', ');
+    problems.push(bank.key + ': invalid practice items or modules at ' + positions);
+  }
+  if (finalRows.length !== 250 || new Set(finalRows.map(row => row.questionNum)).size !== 250)
+    problems.push(bank.key + ': the final bank must contain 250 distinct positions');
   const expected = receipts.length ? bank.total : bank.live;
   const numbers = new Set(rows.map(row => row.questionNum));
   if (Number(info.totalQuestions) !== expected || !Array.from({ length: expected }, (_, i) => numbers.has(i + 1)).every(Boolean))
@@ -93,7 +120,7 @@ function validateBaseline(bank, rows, info, receipts) {
   return problems;
 }
 
-export const { plan, main } = insertOnlyRelease({
+export const { plan, publish, main } = insertOnlyRelease({
   state: 'US_PRACTICE_250', RELEASE_KEY, ACTOR: 'echelon-ai-content-review:2026-12-24', loadPackage, validateBaseline,
 });
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url))

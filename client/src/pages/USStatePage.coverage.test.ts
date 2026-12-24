@@ -178,3 +178,13 @@ it.each([
   expect(details).toContain("Exam information checked December 2026.");
   expect(details).toContain("Program contact");
 });
+
+it.each([
+  ["new-hampshire", "a state exam for combined Grade I-A"],
+  ["iowa", "reports identify ABC collection exams"],
+  ["kansas", "voluntary Distribution Classes I–IV under ABC exams"],
+  ["oklahoma", "at least 30 days after a failed attempt"],
+])("shows the second review's grade-specific guidance in %s", (stateSlug, text) => {
+  slug = stateSlug;
+  expect(render().split('id="exam-details"')[1]).toContain(text);
+});
