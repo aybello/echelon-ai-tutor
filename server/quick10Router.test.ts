@@ -225,20 +225,24 @@ describe("quick10.answer", () => {
       attemptToken: start.attemptToken, selectedIndex: expected.correctIndex, quizMode: "quick10" }));
   });
 
-  it("keeps revised options and a worked solution behind the same Quick 10 receipt", async () => {
-    const courseKey = "co-water-distribution";
-    const rows = JSON.parse(readFileSync("content/us-banks/co-water-distribution/questions/bank-250.json", "utf8"));
-    for (const questionId of [175, 245]) {
-      const source = rows[questionId - 1];
-      const row = { ...source, options: JSON.stringify(source.options) };
-      vi.mocked(getDb).mockResolvedValue(fakeDb(new Map<unknown, unknown[]>([[questions, [row]], [questionAttempts, []]])) as never);
-      const start = await caller().start({ courseKey });
-      expect(JSON.stringify(start)).not.toMatch(/correctIndex|correctAnswer|explanation|renewed authorization|vertical rise/);
-      if (questionId === 175) expect(start.questions[0].options[source.correctIndex]).toContain("Exit immediately");
-      logAttempt.mockResolvedValueOnce({ success: true, correct: true });
-      const answer = await caller().answer({ ...payload, courseKey, questionId, selectedIndex: source.correctIndex });
-      expect(JSON.stringify(answer)).toContain(questionId === 175 ? "renewed authorization" : "13 ft of vertical rise");
-    }
+  it.each([
+    ["co-water-distribution", 175, "Exit immediately", "renewed authorization"],
+    ["co-water-distribution", 245, "", "13 ft of vertical rise"],
+    ["nd-water-distribution", 175, "immediate exit", "account for entrants"],
+    ["ms-water-distribution", 7, "supervisor", "qualifying experience"],
+    ["vt-water-distribution", 6, "July 1, 2029", "at least 500"],
+  ] as const)("keeps %s #%d feedback behind the Quick 10 receipt", async (courseKey, questionId, correct, detail) => {
+    const rows = JSON.parse(readFileSync("content/us-banks/" + courseKey + "/questions/bank-250.json", "utf8"));
+    const source = rows[questionId - 1];
+    const row = { ...source, options: JSON.stringify(source.options) };
+    vi.mocked(getDb).mockResolvedValue(fakeDb(new Map<unknown, unknown[]>([[questions, [row]], [questionAttempts, []]])) as never);
+    const start = await caller().start({ courseKey });
+    expect(JSON.stringify(start)).not.toMatch(/correctIndex|correctAnswer|explanation/);
+    expect(JSON.stringify(start)).not.toContain(detail);
+    if (correct) expect(start.questions[0].options[source.correctIndex]).toContain(correct);
+    logAttempt.mockResolvedValueOnce({ success: true, correct: true });
+    const answer = await caller().answer({ ...payload, courseKey, questionId, selectedIndex: source.correctIndex });
+    expect(JSON.stringify(answer)).toContain(detail);
   });
 
   it("checks the current choices on the private answer read", async () => {

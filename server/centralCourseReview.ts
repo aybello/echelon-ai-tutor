@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import additional from "../content/ms-vt-nd-review-2026-12/edits.json";
 import review from "../content/central-review-2026-12/edits.json";
 
 type Change = {
@@ -13,7 +14,7 @@ type Item = {
 };
 
 const courses = new Map<string, { questions: Map<number, Change>; chapters: Chapter[] }>();
-for (const [key, bank] of Object.entries(review)) {
+for (const [key, bank] of Object.entries({ ...review, ...additional })) {
   courses.set(key, {
     questions: new Map(bank.questions.map(edit => [edit.questionNum, edit])),
     chapters: bank.chapters,
