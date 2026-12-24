@@ -386,8 +386,9 @@ for (const width of [390, 1440]) it(`shows California courses before the exam de
   await fixture('/us/states/california?stream=wastewater-treatment', width, async page => {
     // The chosen stream comes first, and its exam details are already open.
     const first = page.locator('#courses article').first();
-    expect(await first.getAttribute('data-course-key')).toBe('ca-wastewater-treatment');
-    expect(await first.innerText()).toContain('US$129');
+    expect(await first.getAttribute('data-course-key')).toBe('ca-wastewater-treatment-i');
+    expect(await first.innerText()).toContain('US$79');
+    expect(await page.locator('#courses article[data-course-key="ca-wastewater-treatment"]').innerText()).toContain('US$129');
     const details = page.locator('#exam-details [data-program]');
     expect(await details.evaluateAll(items => items.map(item => [item.getAttribute('data-program'), (item as HTMLDetailsElement).open]))).toEqual([
       ['wastewater-treatment', true], ['water-treatment', false], ['water-distribution', false], ['wastewater-collection', false],
