@@ -34,6 +34,7 @@ test("every state assembles from pinned questions, keeps originals and reconcile
   let added = 0,
     retained = 0,
     shared = 0;
+  const safety = new Map();
   const banks = new Set(),
     fixes = new Map([
       ["de-water-treatment:444", "312.8 lb"],
@@ -74,6 +75,28 @@ test("every state assembles from pinned questions, keeps originals and reconcile
         assert.equal(row.questionNum, records.length + i + 1);
         assert.equal(row.reviewStatus, "unreviewed");
         assert(!/^(ca|tx|fl)-/.test(provenance[i]));
+        if (
+          row.sourceTitle.startsWith("OSHA 29 CFR ") &&
+          row.sourceReference === row.sourceTitle
+        ) {
+          assert(
+            row.sourceUrl.startsWith(
+              "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/"
+            )
+          );
+          assert.equal(row.correctAnswer, row.options[row.correctIndex]);
+          assert.equal(row.sourceReference, row.sourceTitle);
+          const section = row.sourceUrl.split("/").at(-1);
+          safety.set(section, (safety.get(section) ?? 0) + 1);
+          if (section === "1910.120")
+            assert.match(row.correctAnswer, /activate the emergency/i);
+          if (section === "1910.134")
+            assert.match(row.explanation, /IDLH|pressure-demand/);
+          assert.doesNotMatch(
+            row.correctAnswer,
+            /approach the leak|stop and use the proper leak-detection method/i
+          );
+        }
         if (row.isCalc === "yes") {
           assert(
             !used.has(pattern(row)),
@@ -94,6 +117,11 @@ test("every state assembles from pinned questions, keeps originals and reconcile
       }
     }
   }
+  assert.deepEqual(Object.fromEntries(safety), {
+    "1910.120": 8,
+    1910.134: 8,
+    1910.146: 6,
+  });
   assert.deepEqual(
     [banks.size, retained, added, shared, fixes.size],
     [92, 22872, 23128, 7526, 0]

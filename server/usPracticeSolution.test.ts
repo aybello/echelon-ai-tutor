@@ -5,7 +5,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import StepSolution from "../client/src/components/StepSolution";
 import { PracticeFeedback } from "../client/src/components/PracticeQuiz";
 import { parseLearnerQuestions } from "./routers/quizRouter";
-import { collectionSolution } from "./collectionSolution";
+import { usPracticeSolution } from "./usPracticeSolution";
 
 vi.mock("./db", () => ({ getDb: vi.fn() }));
 
@@ -46,9 +46,24 @@ describe("legacy US collection worked solutions", () => {
   it("does not reinterpret other banks, numbers, or ordinary products", () => {
     const legacy = "0.785 × 1.25 ×  × 2 × 2.2";
     const steps = [{ l: "Substitute stated values", c: legacy }];
-    expect(collectionSolution("ia-water-treatment", 198, legacy, steps)).toEqual({ explanation: legacy, steps });
-    expect(collectionSolution("ia-wastewater-collection", 398, legacy, steps)).toEqual({ explanation: legacy, steps });
+    expect(usPracticeSolution("ia-water-treatment", 198, legacy, steps)).toEqual({ explanation: legacy, steps });
+    expect(usPracticeSolution("ia-wastewater-collection", 398, legacy, steps)).toEqual({ explanation: legacy, steps });
     const product = "0.785 × 1.25 × 2 × 2.2";
-    expect(collectionSolution("ia-wastewater-collection", 198, product).explanation).toBe(product);
+    expect(usPracticeSolution("ia-wastewater-collection", 198, product).explanation).toBe(product);
+  });
+});
+
+describe("water treatment leak recognition", () => {
+  it.each(["co", "ia", "mo", "ms", "vt"])("distinguishes a controlled check from emergency response in %s", state => {
+    const bank = state + "-water-treatment";
+    const number = state === "co" || state === "ia" ? 169 : 168;
+    const row = JSON.parse(readFileSync("content/us-banks/" + bank + "/questions/bank-250.json", "utf8"))[number - 1];
+    const [view] = parseLearnerQuestions([{ ...row, options: JSON.stringify(row.options) }]);
+    expect(view.explanation).toContain("activate the site emergency plan");
+    expect(view.explanation).toContain("designated responders");
+    expect(view.correctIndex).toBe(row.correctIndex);
+    expect(view.options).toEqual(row.options);
+    expect(usPracticeSolution(bank, number + 1, row.explanation).explanation).toBe(row.explanation);
+    expect(usPracticeSolution(bank, number, "Revised").explanation).toBe("Revised");
   });
 });

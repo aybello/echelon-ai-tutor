@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { digest, rawHash, mapRow } from "./lib/pennsylvaniaRelease.mjs";
 import { validateBank, normalise } from "./lib/usBank.mjs";
 import { analyseOitAnswerCues } from "./lib/oitAnswerCues.mjs";
+import { clarifySafety, safetyReferences } from "./lib/usPracticeSafety.mjs";
 import { auditBank, exactAnswer } from "./us-course-quality.mjs";
 
 const root = fileURLToPath(new URL("../content/", import.meta.url));
@@ -134,7 +135,7 @@ function assemble(key, groups) {
   const draft = source(key, true);
   const modules = new Set(baseline.map(r => r.module));
   const references = new Set();
-  const combinedSources = { ...config.sources };
+  const combinedSources = { ...config.sources, ...safetyReferences };
   const picks = [];
   let shared = 0;
   for (const [from, override, ids] of groups) {
@@ -150,7 +151,7 @@ function assemble(key, groups) {
         key + " source " + ref
       );
       references.add(ref);
-      const row = correct(original);
+      const row = clarifySafety(correct(original));
       if (from !== key) {
         assert(transferable(row), ref + " requires jurisdiction review");
         shared++;

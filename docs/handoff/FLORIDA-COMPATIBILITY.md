@@ -13,3 +13,20 @@ Local simulations with test signatures reproduced the lost seat on the Florida b
 ## Content check for the Florida author
 
 [Distribution Level 1, item 444](https://github.com/aybello/echelon-ai-tutor/blob/115dfa075cb25ae0bec01ec4f5424ff6d4a2432d/content/us-banks/fl-water-distribution-l1/source/calculations.txt#L141) has a rounding ambiguity. The highest elevation is 230 − 35 × 2.31 = **149.15 ft**. A conventional nearest-tenth answer is 149.2 ft, which would fall just below the specified pressure. The keyed 149.1 ft is conservative but the explanation instructs normal rounding. Ask for the maximum elevation to two decimal places and use 149.15 ft, or explicitly require rounding down to a tenth to maintain the minimum pressure. Rebuild the choices, explanation and bank checks together. The original data is unchanged here.
+
+## Emergency response review
+
+Hold the Florida content import pending review of these twelve safety items and the calculation above. A separate source-only patch was tested against 115dfa075. It does not modify the Florida branch, generated release packages, approvals or hashes.
+
+| Course | Items | What to check |
+| --- | --- | --- |
+| Wastewater D | 10, 28 | The first action for a routine operator on discovering a possible release is to move clear, warn others and activate the emergency plan. Keep leak investigation and control with designated responders. |
+| Wastewater C | 26, 30, 153, 162 | Keep routine operators outside suspected hazardous atmospheres. A quiet alarm or available respirator does not authorize re-entry. |
+| Wastewater C | 164, 165 | Separate a confined space from a permit-required space. An unassigned coworker summons the designated rescue service and stays outside. |
+| Water treatment D | 39 | Odor cannot establish safe conditions. |
+| Water treatment C | 207 | Oxygen within range alone does not authorize entry. Change the addendum only. |
+| Distribution Level 2 | 134, 321 | Follow a safe evacuation route under the site plan. Respirator fit testing by itself does not qualify an emergency responder. |
+
+See OSHA's [emergency response roles](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.120), [respirator selection](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.134) and [permit space and rescue rules](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.146). Use these as safety references and check the employer's applicable program. They do not establish Florida exam equivalency.
+
+Rebuilding in isolation preserved the 3,000 identifiers and answer positions of the six affected banks. All 2,987 other items remained identical, including the original 150 Water C questions. Review the source changes on the Florida revision, regenerate its derived banks and release records, then repeat the content and import checks before publishing. An older approved package hash cannot verify a changed package.

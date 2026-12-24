@@ -31,3 +31,7 @@ After content review, use the project's verified database connection in the auth
 4. Run `node scripts/us-practice-import.mjs PA verify` and require an already-published result for every bank. Test the actual course, module filters, old attempts, worked solutions and a new mock as outlined in the [release checklist](../../docs/us-launch/RELEASE-CHECK.md). If anything differs, pause further groups and investigate using the receipts. Preserve prior learner records.
 
 No production release or external database verification is included in this repository review.
+
+## Emergency response content
+
+The [safety changes](../../scripts/lib/usPracticeSafety.mjs) clarify 22 proposed placements in 16 states. Eight questions now distinguish an awareness-level worker from a designated responder. Eight cover respirator selection for an unknown hazard. Six cover atmospheric testing or unexpected pump starts in a permit space. The updated items cite the corresponding OSHA standard. Five existing questions about detecting leaks in water treatment also show a safety qualification in quiz and Quick 10 feedback. Their stored text and scoring stay intact.

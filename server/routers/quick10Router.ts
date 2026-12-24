@@ -22,7 +22,7 @@ import { resolveLearningIdentity } from "../_core/learningIdentity";
 import { resolvePrimaryStudyFocus } from "../_core/studyFocus";
 import { resolveCourseKey } from "../../shared/courseRegistry";
 import { attemptCourseFilter, attemptIdentityFilter, courseActivityScope } from "../courseActivityScope";
-import { collectionSolution } from "../collectionSolution";
+import { usPracticeSolution } from "../usPracticeSolution";
 import { learnerVisibleQuestionFilter } from "../questionGovernance";
 import { issuePracticeReceipt, practiceIdentity } from "../practiceQuestionReceipt";
 import { resolveAttemptAttribution } from "../teams/attemptAttribution";
@@ -191,7 +191,7 @@ export const quick10Router = router({
         saved: true as const,
         correct: saved.correct === true,
         correctIndex: row.correctIndex,
-        ...collectionSolution(course.questionBankKey, input.questionId, row.explanation, steps),
+        ...usPracticeSolution(course.questionBankKey, input.questionId, row.explanation, steps),
         tip: row.tip ?? undefined,
       };
     }),
