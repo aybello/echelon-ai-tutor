@@ -50,6 +50,10 @@ Use one branch per independent change. Continue an existing branch when the task
 
 Manus handles deployment in the current workflow. Hand over the approved revision, dependencies, applicable migration or content steps, checks and rollback notes. Follow the [production release gate](../production-release-gate.md) and [serving build verification](../build-release-verification.md). Record what the affected host actually serves. Keep release approval, data operations and outbound communications within the scope granted for that work.
 
+## 6. Keep working defaults in the repository
+
+**24 December 2026 · All Echelon work.** Follow the [delivery playbook](DELIVERY.md) from the start of each task. Independent work can run in parallel while one lead checks the combined result. Keep evidence of engineering progress and customer availability separate. These defaults travel with the branch so a new contributor can work without the original chat history. They preserve the review and publication responsibilities above.
+
 ## Recording a change
 
 Add the date, scope, decision, reason, supporting code or review, and which earlier choice it replaces. Mark proposals as open in the roadmap until decided. Update this record alongside a change to the corresponding behaviour.
