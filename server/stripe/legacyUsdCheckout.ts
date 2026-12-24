@@ -68,3 +68,10 @@ export const LEGACY_CAD_TRANSITION_PRICES: Readonly<Record<string, number>> = {
   "us-class1-water-dist": 14900,
   "us-texas-class-d-water": 14900,
 };
+
+/** Exact former native-USD subtotals, accepted only from trusted paid sessions.
+ * New checkout creation continues to use the current server-owned catalogue.
+ */
+export const LEGACY_NATIVE_USD_TRANSITION_PRICES: Readonly<Record<string, number>> = {
+  "fl-water-distribution-l3": 17900,
+};
