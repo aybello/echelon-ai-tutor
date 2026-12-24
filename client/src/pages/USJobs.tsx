@@ -1,3 +1,5 @@
+import USJobRequirements from "@/components/USJobRequirements";
+import { usJobExamReference } from "@/lib/usJobRequirements";
 import { useState } from "react";
 import { Link, useLocation, useSearch } from "wouter";
 import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Building2, CalendarDays, MapPin, Search } from "lucide-react";
@@ -66,8 +68,7 @@ export default function USJobs() {
     gov.set("location", state.name);
     indeed.set("l", state.name);
   }
-  const studyPath = state ? "/us/states/" + state.slug : "/us/states";
-  const streamSearch = stream ? "?stream=" + stream.key : "";
+  const reference = usJobExamReference(state?.code, stream?.key);
   const extraBoards = <aside className="us-card usj-boards" aria-labelledby="usj-more">
     <span className="usj-symbol" aria-hidden="true"><Building2 size={21} /></span>
     <h2 id="usj-more">Search more employers</h2>
@@ -111,6 +112,8 @@ export default function USJobs() {
         <button type="button" onClick={clear} disabled={!filtered}>Clear filters</button>
       </section>
 
+      <USJobRequirements stateCode={state?.code} streamKey={stream?.key} />
+
       <div className="usj-layout">
         <section aria-labelledby="usj-results">
           <h2 id="usj-results">Recent openings</h2>
@@ -148,6 +151,7 @@ export default function USJobs() {
                       <span><MapPin size={16} aria-hidden="true" />{job.city}, {job.state}</span>
                       {job.schedule && <span><BriefcaseBusiness size={16} aria-hidden="true" />{job.schedule}</span>}
                     </div>
+                    <USJobRequirements listing stateCode={job.state} streamKey={job.stream} />
                   </article>
                 </li>)}
               </ul>}
@@ -162,7 +166,7 @@ export default function USJobs() {
           <aside className="us-card usj-prep" aria-labelledby="usj-prepare">
             <h2 id="usj-prepare">Before you apply</h2>
             <p>Check the license grade in the posting. Some utilities accept trainees and give new hires time to earn certification.</p>
-            <Link className="us-text-link" href={studyPath + streamSearch + (state ? "#exam-details" : "")}>
+            <Link className="us-text-link" href={reference.href}>
               {state ? state.name + " exam requirements" : "Find your state’s requirements"}
               <ArrowRight size={17} aria-hidden="true" />
             </Link>

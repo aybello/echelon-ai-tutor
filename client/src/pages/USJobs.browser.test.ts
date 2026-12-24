@@ -118,3 +118,71 @@ it("hides stale jobs on failed refresh and ignores invalid or ambiguous filters"
     expect(await page.getByRole("button", { name: "Try again" }).isEnabled()).toBe(true);
   } finally { await page.close(); }
 }, 12_000);
+
+for (const width of [320, 1320]) it(`reviews job excerpts on the device and clears them on close at ${width}px`, async () => {
+  const page = await render("");
+  try {
+    await page.setViewportSize({ width, height: 980 });
+    const card = page.getByRole("article").nth(1);
+    const toggle = card.getByRole("button", { name: "Check qualifications" });
+    const requests: string[] = [], logs: string[] = [];
+    page.on("request", req => requests.push(req.url()));
+    page.on("console", message => logs.push(message.text()));
+    const originalUrl = page.url();
+    await toggle.click();
+    const input = card.getByLabel("Job requirements");
+    const canary = "SYNTHETIC-PRIVATE-EXCERPT";
+    await input.fill([
+      "Must hold a T2 license at hire.",
+      "Lab experience preferred.",
+      "Obtain an operator certificate within six months of hire.",
+      `CDL or equivalent ${canary} <img src="https://example.test/no">`,
+    ].join("\n"));
+    await card.getByRole("button", { name: "Review requirements" }).click();
+    for (const label of ["Required now", "Preferred", "Obtain after hire", "Ask the employer"]) {
+      await card.getByText(label, { exact: true }).waitFor();
+    }
+    expect(await card.locator("img").count()).toBe(0);
+    expect(await card.getByRole("status").innerText()).toContain("4 to review");
+    await card.getByLabel("My response to requirement 1").selectOption("prepare");
+    await card.getByLabel("My response to requirement 2").selectOption("ask");
+    expect(await card.getByRole("status").innerText()).toBe("2 to review · 1 to prepare · 1 to ask about");
+    // The listing location controls the reference even when the pasted text names a different credential.
+    expect(await card.getByRole("link", { name: /New York exam details/ }).getAttribute("href"))
+      .toBe("/us/states/new-york?stream=water-treatment#exam-details");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    expect(await page.evaluate(() => JSON.stringify([localStorage, sessionStorage, document.cookie, history.state]))).not.toContain(canary);
+    expect(await page.locator("a").evaluateAll(links => links.some(a => a.getAttribute("href")?.includes("SYNTHETIC-PRIVATE-EXCERPT")))).toBe(false);
+    expect(logs.join("")).not.toContain(canary);
+    expect(requests).toEqual([]);
+    expect(page.url()).toBe(originalUrl);
+    await toggle.click();
+    expect(await page.content()).not.toContain(canary);
+    await toggle.click();
+    expect(await input.inputValue()).toBe("");
+    expect(await card.getByRole("status").count()).toBe(0);
+  } finally { await page.close(); }
+}, 20_000);
+
+it("keeps a standalone checker during a feed outage and discards the old text when the selected context changes", async () => {
+  const page = await render("?state=TX&stream=wastewater-collection", true);
+  try {
+    await page.getByRole("button", { name: "Check a job description" }).click();
+    const input = page.getByLabel("Job requirements");
+    await input.fill("Apply online.");
+    await page.getByRole("button", { name: "Review requirements" }).click();
+    await page.getByText(/couldn’t identify a clear license/).waitFor();
+    expect(await page.getByRole("link", { name: /View Texas exam details/ }).getAttribute("href"))
+      .toBe("/us/states/texas?stream=wastewater-collection#exam-details");
+    await input.fill("Must hold a current operator license.");
+    expect(await page.getByText(/couldn’t identify a clear license/).count()).toBe(0);
+    await page.getByRole("button", { name: "Clear text" }).click();
+    expect(await input.inputValue()).toBe("");
+    await input.fill("x".repeat(16_001));
+    expect(await page.getByRole("button", { name: "Review requirements" }).isDisabled()).toBe(true);
+    await page.getByRole("combobox", { name: /^State/ }).selectOption("CA");
+    expect(await input.inputValue()).toBe("");
+    expect(await page.getByRole("link", { name: /View California exam details/ }).getAttribute("href"))
+      .toBe("/us/states/california?stream=wastewater-collection#exam-details");
+  } finally { await page.close(); }
+}, 20_000);
