@@ -420,12 +420,17 @@ export default function MockExamShell(config: MockExamConfig) {
   const state = mockStudyState(search);
   const now = new Date();
   const practicePath = withUSStudyContext(config.practicePath, config.productKey, search);
-  const municipalGrade = municipalSelection(config.productKey, new URLSearchParams(search));
-  if (municipalGrade === "invalid") {
+  const params = new URLSearchParams(search);
+  const municipalGrade = municipalSelection(config.productKey, params);
+  const extraOhioGrade = params.has("grade") && !municipalGrade &&
+    (state === "OH" || params.getAll("grade").some(value => value.startsWith("OH-")));
+  if (municipalGrade === "invalid" || extraOhioGrade) {
     return <main className="mx-auto max-w-xl p-6">
-      <h1 className="text-xl font-bold">Check your {config.productKey.endsWith("-water-treatment") ? "water" : "wastewater"} exam selection</h1>
+      <h1 className="text-xl font-bold">Check your {config.stream === "wastewater" ? "wastewater" : "water"} exam selection</h1>
       <p className="my-4">This link has a conflicting state or grade. Your saved exams are still available.</p>
-      <Link className="underline" href={config.currentPath}>Choose a grade</Link>
+      <Link className="underline" href={withUSStudyContext(config.currentPath, config.productKey, extraOhioGrade ? search : "")}>
+        {extraOhioGrade ? "Return to the course exam" : "Choose a grade"}
+      </Link>
     </main>;
   }
   if (municipalGrade === "A" || municipalGrade === "B") {
@@ -439,7 +444,6 @@ export default function MockExamShell(config: MockExamConfig) {
       </Suspense>
     </PurchaseGate>;
   }
-  const params = new URLSearchParams(search);
   const extendedChoice = !params.has("grade") ? extendedStateFor(config.productKey, state) : undefined;
   const extended = !!extendedChoice && params.getAll("mode").length === 1 && params.get("mode") === "extended";
   const format = usMockFormat(config.productKey, state, now, municipalGrade, extended);
@@ -1313,6 +1317,8 @@ function MockExamWorkspace({
               {municipal ? gradeChoice("intro") : region === "HI" ? <p className="mb-5 text-sm leading-relaxed text-slate-600">
                 Hawaii allows three hours for 110 questions. This practice exam follows the WPI scoring model
                 with ten unscored items and a 70% practice target. Check your registration notice for official scoring.
+              </p> : region === "OH" ? <p className="mb-5 text-sm leading-relaxed text-slate-600">
+                This practice exam follows the Ohio EPA three-hour format for numbered classes. Aim for 70% on the scored questions.
               </p> : region === "MO" ? <p style={{ fontSize: 14, color: "#475569", margin: "0 0 24px", lineHeight: 1.6 }}>
                 The topic counts follow the WPI outline for your Missouri grade.
                 Use the three-hour timer and 70% target for practice. Check your exam instructions for official requirements.

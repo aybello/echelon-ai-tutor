@@ -1,0 +1,327 @@
+[
+  {
+    "bankKey": "il-water-supply",
+    "questionNum": 3,
+    "expected": {
+      "question": "A candidate is choosing a full-length practice test for an IEPA operator certification exam. Which question count best matches the state exam?",
+      "options": [
+        "About 60 questions",
+        "About 100 questions",
+        "About 75 questions",
+        "About 125 questions"
+      ],
+      "correctIndex": 1,
+      "explanation": "An IEPA operator certification exam has about 100 questions.",
+      "steps": null
+    },
+    "set": {
+      "question": "A water supply trainee plans four practice sets of 25 questions, one each on pumping, storage, distribution and safety. How many questions are in this study plan?",
+      "explanation": "Four sets of 25 give 100 practice questions. This count belongs to the study plan. Check current Illinois EPA instructions for the exam itself."
+    },
+    "keyChanged": false,
+    "reason": "The Illinois EPA drinking water schedule gives a testing window. It does not specify a question count or a separate time limit. Use a hypothetical study plan. https://epa.illinois.gov/topics/drinking-water/operator-certification/publications.html"
+  },
+  {
+    "bankKey": "il-water-supply",
+    "questionNum": 4,
+    "expected": {
+      "question": "A supervisor is scheduling a timed practice session to match the IEPA operator certification exam. How long should the session run?",
+      "options": [
+        "Five hours",
+        "Four hours",
+        "Three hours",
+        "Two hours"
+      ],
+      "correctIndex": 2,
+      "explanation": "The state certification exam has a three-hour time limit.",
+      "steps": null
+    },
+    "set": {
+      "question": "A supervisor sets aside 9 a.m. to 2 p.m. for a water supply study day. The crew spends the first two hours reviewing field records. How much time remains for practice?",
+      "explanation": "The five-hour block leaves three hours after the two-hour review. Illinois EPA normally schedules drinking water exams from 9 a.m. to 2 p.m. unless otherwise noted. The shorter practice period is the crew’s choice."
+    },
+    "keyChanged": false,
+    "reason": "The Illinois EPA drinking water schedule gives a testing window. It does not specify a question count or a separate time limit. Use a hypothetical study plan. https://epa.illinois.gov/topics/drinking-water/operator-certification/publications.html"
+  },
+  {
+    "bankKey": "il-wastewater-collection",
+    "questionNum": 2,
+    "expected": {
+      "question": "An operator is planning a timed practice session for the Illinois Collection Systems exam. How much testing time should the operator allow to match the state exam?",
+      "options": [
+        "Two hours of testing time",
+        "Five hours of testing time",
+        "Four hours of testing time",
+        "Three hours of testing time"
+      ],
+      "correctIndex": 3,
+      "explanation": "The IEPA allows three hours for each state certification exam.",
+      "steps": null
+    },
+    "set": {
+      "explanation": "Illinois EPA allows up to three hours for the Collection System Operator exam. Use the schedule for that program when arranging shift coverage."
+    },
+    "keyChanged": false,
+    "reason": "Limit the statement to the applicable Illinois wastewater examination. Illinois EPA Wastewater Operator Certification Guide, pages 6 and 15–17. https://epa.illinois.gov/content/dam/soi/en/web/epa/topics/water-quality/wastewater-operator-certification/documents/wastewater-operator-certification-guide-11012024.pdf"
+  },
+  {
+    "bankKey": "il-wastewater-collection",
+    "questionNum": 3,
+    "expected": {
+      "question": "An operator wants a mock exam with roughly the same number of questions as the Illinois Collection Systems exam. How many questions should the operator use?",
+      "options": [
+        "About 125 questions",
+        "About 60 questions",
+        "About 100 questions",
+        "About 75 questions"
+      ],
+      "correctIndex": 2,
+      "explanation": "Each IEPA certification exam has about 100 questions, so a 100-question practice set is a reasonable match.",
+      "steps": null
+    },
+    "set": {
+      "explanation": "The Illinois EPA guide lists 100 multiple-choice questions for the Collection System Operator exam."
+    },
+    "keyChanged": false,
+    "reason": "Limit the statement to the applicable Illinois wastewater examination. Illinois EPA Wastewater Operator Certification Guide, pages 6 and 15–17. https://epa.illinois.gov/content/dam/soi/en/web/epa/topics/water-quality/wastewater-operator-certification/documents/wastewater-operator-certification-guide-11012024.pdf"
+  },
+  {
+    "bankKey": "il-wastewater-treatment",
+    "questionNum": 5,
+    "expected": {
+      "question": "A shift supervisor is arranging coverage for an employee taking an IEPA operator certification exam. Which block matches the exam's time limit, excluding travel and check-in?",
+      "options": [
+        "A five-hour testing block",
+        "A two-hour testing block",
+        "A three-hour testing block",
+        "A four-hour testing block"
+      ],
+      "correctIndex": 2,
+      "explanation": "IEPA allows three hours for each operator certification exam.",
+      "steps": null
+    },
+    "set": {
+      "question": "A supervisor is arranging coverage for an employee taking the Illinois municipal Class 3 wastewater exam. Which block matches the maximum testing time, excluding travel and check-in?",
+      "explanation": "Illinois EPA allows up to three hours for the municipal wastewater exams, Classes 4 through 1."
+    },
+    "keyChanged": false,
+    "reason": "Limit the statement to the applicable Illinois wastewater examination. Illinois EPA Wastewater Operator Certification Guide, pages 6 and 15–17. https://epa.illinois.gov/content/dam/soi/en/web/epa/topics/water-quality/wastewater-operator-certification/documents/wastewater-operator-certification-guide-11012024.pdf"
+  },
+  {
+    "bankKey": "il-wastewater-treatment",
+    "questionNum": 6,
+    "expected": {
+      "question": "An operator wants a practice set with roughly the same number of questions as an IEPA certification exam. Which set is the closest match?",
+      "options": [
+        "A set of about 100 questions",
+        "A set of about 150 questions",
+        "A set of about 200 questions",
+        "A set of about 50 questions"
+      ],
+      "correctIndex": 0,
+      "explanation": "An IEPA operator certification exam contains about 100 questions.",
+      "steps": null
+    },
+    "set": {
+      "question": "An operator preparing for the Illinois Class 2 municipal wastewater exam wants a full-length practice set. Which set matches the number of exam questions?",
+      "explanation": "The Illinois EPA guide lists 100 multiple-choice questions for each municipal wastewater class, from Class 4 through Class 1."
+    },
+    "keyChanged": false,
+    "reason": "Limit the statement to the applicable Illinois wastewater examination. Illinois EPA Wastewater Operator Certification Guide, pages 6 and 15–17. https://epa.illinois.gov/content/dam/soi/en/web/epa/topics/water-quality/wastewater-operator-certification/documents/wastewater-operator-certification-guide-11012024.pdf"
+  },
+  {
+    "bankKey": "oh-water-treatment",
+    "questionNum": 4,
+    "expected": {
+      "question": "A trainee is setting up a mock exam and wants it to contain the same number of scored items as the Ohio operator certification exam. How many should the trainee include?",
+      "options": [
+        "100 scored questions",
+        "80 scored questions",
+        "120 scored questions",
+        "90 scored questions"
+      ],
+      "correctIndex": 0,
+      "explanation": "Each Ohio operator certification exam contains 100 scored multiple-choice questions.",
+      "steps": null
+    },
+    "set": {
+      "question": "A trainee is setting up practice for the Ohio EPA Water Supply Class I exam. How many items should count toward the score?",
+      "explanation": "Water Supply Classes I, II and III have 100 scored and 10 unscored questions. Class A has 50 scored questions and no unscored items."
+    },
+    "keyChanged": false,
+    "reason": "Identify the applicable Ohio EPA exam and distinguish scored from total items. Ohio EPA Certification Examination Information, page 1. https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/28/documents/opcert/WPI-OH-Handbook%20Jan%202024%20new.pdf"
+  },
+  {
+    "bankKey": "oh-water-treatment",
+    "questionNum": 5,
+    "expected": {
+      "question": "An operator wants to reserve the full testing window for an Ohio certification exam. What time limit should the operator plan for?",
+      "options": [
+        "150 minutes",
+        "120 minutes",
+        "180 minutes",
+        "210 minutes"
+      ],
+      "correctIndex": 2,
+      "explanation": "The time limit for an Ohio operator certification exam is 180 minutes.",
+      "steps": null
+    },
+    "set": {
+      "question": "A crew member is preparing for the Ohio EPA Water Supply Class II exam. How much time is allowed for the exam itself?",
+      "explanation": "The Ohio EPA handbook allows 180 minutes for Water Supply Classes I, II and III. The separate Water Supply Class A exam allows 120 minutes."
+    },
+    "keyChanged": false,
+    "reason": "Identify the applicable Ohio EPA exam and distinguish scored from total items. Ohio EPA Certification Examination Information, page 1. https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/28/documents/opcert/WPI-OH-Handbook%20Jan%202024%20new.pdf"
+  },
+  {
+    "bankKey": "oh-water-distribution",
+    "questionNum": 10,
+    "expected": {
+      "question": "A trainer wants a practice test with the same number of scored questions as an Ohio Water Distribution certification exam. Which format should the trainer use?",
+      "options": [
+        "80 scored multiple-choice questions",
+        "150 scored multiple-choice questions",
+        "120 scored multiple-choice questions",
+        "100 scored multiple-choice questions"
+      ],
+      "correctIndex": 3,
+      "explanation": "The certification exam contains 100 scored multiple-choice questions.",
+      "steps": null
+    },
+    "set": {
+      "explanation": "Both Ohio EPA Water Distribution exams, Classes I and II, have 110 multiple-choice questions. Of those, 100 count toward the score and 10 are unscored."
+    },
+    "keyChanged": false,
+    "reason": "Identify the applicable Ohio EPA exam and distinguish scored from total items. Ohio EPA Certification Examination Information, page 1. https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/28/documents/opcert/WPI-OH-Handbook%20Jan%202024%20new.pdf"
+  },
+  {
+    "bankKey": "oh-water-distribution",
+    "questionNum": 11,
+    "expected": {
+      "question": "A candidate wants to take a full-length practice exam under the same time limit as the Ohio Water Distribution exam. How long should the candidate set the timer?",
+      "options": [
+        "120 minutes",
+        "150 minutes",
+        "180 minutes",
+        "210 minutes"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Ohio Water Distribution certification exam has a 180-minute time limit.",
+      "steps": null
+    },
+    "set": {
+      "explanation": "Ohio EPA allows 180 minutes for Water Distribution Class I and Class II. Include all 110 questions when practicing pacing."
+    },
+    "keyChanged": false,
+    "reason": "Identify the applicable Ohio EPA exam and distinguish scored from total items. Ohio EPA Certification Examination Information, page 1. https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/28/documents/opcert/WPI-OH-Handbook%20Jan%202024%20new.pdf"
+  },
+  {
+    "bankKey": "oh-wastewater-treatment",
+    "questionNum": 5,
+    "expected": {
+      "question": "An applicant wants a mock test with the same number of scored questions as the Ohio operator certification exam. How many questions should be scored?",
+      "options": [
+        "180 questions",
+        "120 questions",
+        "150 questions",
+        "100 questions"
+      ],
+      "correctIndex": 3,
+      "explanation": "Each Ohio operator certification exam contains 100 scored multiple-choice questions.",
+      "steps": null
+    },
+    "set": {
+      "question": "An applicant preparing for the Ohio EPA Wastewater Treatment Class III exam wants to match its scored question count. How many questions should be scored?",
+      "explanation": "Wastewater Treatment Classes I, II and III have 100 scored questions and 10 unscored items. The Class A exam has 50 questions, all scored."
+    },
+    "keyChanged": false,
+    "reason": "Identify the applicable Ohio EPA exam and distinguish scored from total items. Ohio EPA Certification Examination Information, page 1. https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/28/documents/opcert/WPI-OH-Handbook%20Jan%202024%20new.pdf"
+  },
+  {
+    "bankKey": "oh-wastewater-treatment",
+    "questionNum": 6,
+    "expected": {
+      "question": "A candidate is setting a timer to match the full Ohio operator certification exam time limit. Which setting should the candidate use?",
+      "options": [
+        "180 minutes",
+        "120 minutes",
+        "150 minutes",
+        "210 minutes"
+      ],
+      "correctIndex": 0,
+      "explanation": "The time limit for each Ohio operator certification exam is 180 minutes.",
+      "steps": null
+    },
+    "set": {
+      "question": "A Water Reclamation operator is preparing for the Ohio EPA Wastewater Treatment Class I exam. Which timer setting matches its full testing time?",
+      "explanation": "Ohio EPA allows 180 minutes for Wastewater Treatment Classes I, II and III. Set aside 120 minutes for the separate Class A exam."
+    },
+    "keyChanged": false,
+    "reason": "Identify the applicable Ohio EPA exam and distinguish scored from total items. Ohio EPA Certification Examination Information, page 1. https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/28/documents/opcert/WPI-OH-Handbook%20Jan%202024%20new.pdf"
+  },
+  {
+    "bankKey": "oh-wastewater-collection",
+    "questionNum": 4,
+    "expected": {
+      "question": "An instructor wants a mock collection exam to match the number of scored questions on the Ohio certification exam. How many questions should count toward the mock score?",
+      "options": [
+        "150 questions",
+        "120 questions",
+        "75 questions",
+        "100 questions"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Ohio certification exam contains 100 scored multiple-choice questions.",
+      "steps": null
+    },
+    "set": {
+      "explanation": "Ohio EPA Wastewater Collection Classes I and II each have 100 scored multiple-choice questions and 10 additional unscored questions."
+    },
+    "keyChanged": false,
+    "reason": "Identify the applicable Ohio EPA exam and distinguish scored from total items. Ohio EPA Certification Examination Information, page 1. https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/28/documents/opcert/WPI-OH-Handbook%20Jan%202024%20new.pdf"
+  },
+  {
+    "bankKey": "oh-wastewater-collection",
+    "questionNum": 5,
+    "expected": {
+      "question": "A candidate wants to set a practice timer equal to the Ohio operator certification exam limit. What setting should the candidate use?",
+      "options": [
+        "210 minutes",
+        "180 minutes",
+        "150 minutes",
+        "120 minutes"
+      ],
+      "correctIndex": 1,
+      "explanation": "The time limit for the Ohio operator certification exam is 180 minutes.",
+      "steps": null
+    },
+    "set": {
+      "question": "A candidate wants to practice under the time limit for the Ohio EPA Wastewater Collection Class II exam. What setting should the candidate use?",
+      "explanation": "The 180-minute limit applies to both Ohio EPA Wastewater Collection classes. Allow time for all 110 items, including the 10 unscored items."
+    },
+    "keyChanged": false,
+    "reason": "Identify the applicable Ohio EPA exam and distinguish scored from total items. Ohio EPA Certification Examination Information, page 1. https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/28/documents/opcert/WPI-OH-Handbook%20Jan%202024%20new.pdf"
+  },
+  {
+    "bankKey": "oh-wastewater-collection",
+    "questionNum": 17,
+    "expected": {
+      "question": "An editor changes the exam description from '100 scored multiple-choice questions' to '100 questions total.' With no further information about the exam, how should the description be revised?",
+      "options": [
+        "Treat the scored count as the total item count.",
+        "Use 100 as the total and leave the scored count unspecified.",
+        "Keep the scored count and leave the total unspecified.",
+        "Report 100 scored items plus a set of unscored items."
+      ],
+      "correctIndex": 2,
+      "explanation": "The stated figure is the number of scored questions. It does not establish a separate total or show whether unscored items are present.",
+      "steps": null
+    },
+    "set": {
+      "question": "A draft practice guide describes a sample test as having ‘100 scored multiple-choice questions.’ An editor changes this to ‘100 questions total.’ Based on that line alone, what should the editor do?",
+      "explanation": "A scored count alone leaves the total unspecified. For an actual Ohio EPA Wastewater Collection exam the handbook supplies the missing detail. It lists 100 scored and 10 unscored questions, or 110 in total."
+    },
+    "keyChanged": false,
+    "reason": "Identify the applicable Ohio EPA exam and distinguish scored from total items. Ohio EPA Certification Examination Information, page 1. https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/28/documents/opcert/WPI-OH-Handbook%20Jan%202024%20new.pdf"
+  }
+]

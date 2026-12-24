@@ -12,6 +12,7 @@ import { combinedUSWaterPracticeScope, usLocalExamLabel, type USStreamKey } from
 import type { CourseEntry } from "@shared/courseRegistry";
 import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 import { formatProductPrice } from "@shared/products";
+import { pathHref } from "@/lib/usStudyPaths";
 import UsCoursePurchase from "./UsCoursePurchase";
 
 type CourseCardProps = {
@@ -65,6 +66,7 @@ export default function USCourseCard(props: CourseCardProps) {
   const product = !expanded && usCatalogueProduct(course);
   const practice = usCourseHref(course, "practice", state?.code);
   const mock = usCourseHref(course, "mock", state?.code);
+  const studyPlan = pathHref(course.courseKey);
   const flashcards = usCourseHref(course, "flashcards", state?.code);
   const formula = usCourseHref(course, "formula", state?.code);
   const details = !independent && usCourseDetailHref(course.courseKey, state);
@@ -78,6 +80,7 @@ export default function USCourseCard(props: CourseCardProps) {
           : <span className="us-course-scope" data-independent={independent || undefined}>{label}</span>}
       </div>
       <h3 id={titleId} ref={heading} aria-describedby={localGrade ? `${titleId}-grade` : undefined} tabIndex={selected ? -1 : undefined}>{course.displayName}</h3>
+      {studyPlan && <Link href={studyPlan} className="us-text-link" aria-describedby={titleId}>Choose a study plan</Link>}
       <CoursePracticeCount inventory={props.inventory} courseKey={course.courseKey} />
       {state?.code === "MO" && localGrade
         ? <p>Practice all 110 questions for {localGrade}. Only 100 count toward your score. Review identifies the 10 unscored questions.

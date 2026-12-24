@@ -1,11 +1,12 @@
 // Public settings for the existing state-specific mock routes. Written grades
 // use their own signed, self-assessed sessions and cannot enter the MCQ engine.
 export const ncGrades = ["A-Surface", "B-Surface", "C-Surface", "A-Well", "B-Well", "C-Well", "D-Well"] as const;
-export const municipalGrades = ["D", "I-SP", "C", "II", "III", "WS3", ...ncGrades] as const;
+export const ohioGrades = ["OH-A", "OH-I", "OH-II", "OH-III"] as const;
+export const municipalGrades = ["D", "I-SP", "C", "II", "III", "WS3", ...ncGrades, ...ohioGrades] as const;
 export type MunicipalGrade = typeof municipalGrades[number];
 export type GradeChoice = MunicipalGrade | "A" | "B";
 type Choice = { grade: GradeChoice; label: string; description: string } & (
-  { written: true } | { written?: false; count: number; hours: number }
+  { written: true } | { written?: false; count: number; scoredCount?: number; hours: number }
 );
 export type MunicipalProfile = {
   code: string; state: string; standard: string; choices: readonly Choice[];
@@ -26,7 +27,28 @@ export function mockItemPoints(courseKey: string, grade: string | undefined, ind
   return michiganPoints(courseKey, grade) ? michiganQuestionPoints(index) : 1;
 }
 
+// Direct Ohio EPA exams. The PSI handbook lists the two small-system
+// forms separately. Class IV is a different assessment and has no MCQ choice.
+function ohioProfile(subject: string, treatment: boolean): MunicipalProfile {
+  return {
+    code: "OH", state: "Ohio", standard: general,
+    choices: ohioGrades.filter(grade => treatment || grade === "OH-I" || grade === "OH-II").map(grade => {
+      const small = grade === "OH-A";
+      return {
+        grade, label: subject + " Class " + grade.slice(3),
+        count: small ? 50 : 110, scoredCount: small ? 50 : 100, hours: small ? 2 : 3,
+        description: (small ? "Small systems · 50 scored questions in two hours." : "100 scored and 10 unscored questions in three hours.")
+          + " This follows the Ohio EPA exam length. Echelon sets the practice topics and 70% target.",
+      };
+    }),
+  };
+}
+
 const profiles = new Map<string, MunicipalProfile>([
+  ["oh-water-treatment", ohioProfile("Water Supply", true)],
+  ["oh-water-distribution", ohioProfile("Water Distribution", false)],
+  ["oh-wastewater-treatment", ohioProfile("Water Reclamation", true)],
+  ["oh-wastewater-collection", ohioProfile("Wastewater Collection", false)],
   ["ca-wastewater-treatment", {
     code: "CA", state: "California", standard: general,
     choices: (["II", "III"] as const).map(grade => {
