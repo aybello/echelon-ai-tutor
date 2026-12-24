@@ -629,13 +629,6 @@ export const US_STATE_COURSE_EXAMPLES: Readonly<Record<string, CourseSeoContent>
     faqQuestion: "Why does dissolved oxygen in a pond change through the day?",
     faqAnswer: "Algae make oxygen in sunlight and use it at night. The lowest reading is often near dawn.",
   },
-  "fl-wastewater-treatment": {
-    focus: "Study domestic treatment from the headworks to reuse. Learn how filtration and disinfection prepare water for its next use.",
-    question: "Chlorine is dosed at 8 mg/L and the residual is 1.5 mg/L. What is the chlorine demand?",
-    explanation: "Subtract the residual from the dose. The demand is 6.5 mg/L.",
-    faqQuestion: "Why filter effluent before disinfection?",
-    faqAnswer: "Solids can shield microorganisms. Clearer water lets chlorine or UV light reach them.",
-  },
   "fl-wastewater-treatment-d": {
     focus: "Learn how a small package plant works: screens, aeration, settling, chlorine and safe entry.",
     question: "Chlorine is dosed at 6 mg/L and the residual is 1 mg/L. What is the demand?",

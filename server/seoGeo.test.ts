@@ -42,7 +42,7 @@ describe("SEO and geographic landing-page contract", () => {
       [...INDIVIDUAL_PRODUCTS, ...US_COMMERCIAL_RELEASE_KEYS.map(key => getReleasedUSProduct(key)!)]
         .map(product => [product.key, product])
     );
-    expect(US_COMMERCIAL_RELEASE_KEYS).toHaveLength(139);
+    expect(US_COMMERCIAL_RELEASE_KEYS).toHaveLength(138);
     const expected = getAllCourses().filter(
       course => course.isActive && course.examFamily !== "qc-state" && productByKey.has(course.productKey)
     );

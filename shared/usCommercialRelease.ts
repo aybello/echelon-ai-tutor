@@ -12,7 +12,7 @@ export const US_COMMERCIAL_RELEASE_KEYS = [
   "tx-wastewater-collection-i", "tx-wastewater-collection-ii", "tx-wastewater-collection-iii",
   "pa-water-treatment", "ca-wastewater-treatment", "wi-water-treatment", "wi-water-distribution",
   "ut-water-treatment", "ky-water-distribution", "de-water-treatment", "de-water-distribution",
-  "ne-water-treatment", "nm-water-treatment", "nm-wastewater-treatment", "fl-wastewater-treatment",
+  "ne-water-treatment", "nm-water-treatment", "nm-wastewater-treatment",
   "ne-wastewater-treatment", "wi-wastewater-ss-basic", "ky-wastewater-treatment", "ky-wastewater-collection",
   "ut-wastewater-treatment", "ut-wastewater-collection", "oh-water-treatment", "oh-water-distribution",
   "oh-wastewater-treatment", "oh-wastewater-collection", "nc-water-treatment", "nc-water-distribution",
@@ -89,6 +89,17 @@ export const US_COMMERCIAL_RELEASE_KEYS = [
   "fl-wastewater-treatment-b",
   "fl-wastewater-treatment-a",
 ] as const;
+/**
+ * Combined courses replaced by one course for each license exam (owner instruction, December 24, 2026).
+ * They are no longer listed or sold. Learners who bought one keep every study tool until their access ends,
+ * so the course itself stays active. The value is the page that lists the replacements.
+ */
+export const REPLACED_US_COURSES: Readonly<Record<string, { page: string; courses: readonly string[] }>> = {
+  "fl-wastewater-treatment": {
+    page: "/us/states/florida",
+    courses: ["fl-wastewater-treatment-d", "fl-wastewater-treatment-c", "fl-wastewater-treatment-b", "fl-wastewater-treatment-a"],
+  },
+};
 const released = new Set<string>(US_COMMERCIAL_RELEASE_KEYS);
 
 /** Presentation eligibility only. Checkout separately rechecks live bank inventory. */

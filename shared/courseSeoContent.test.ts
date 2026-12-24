@@ -146,7 +146,6 @@ describe("public course study examples", () => {
   ["wi-wastewater-general", (48*100/1000).toFixed(1)+" liters"],
   ["ca-wastewater-treatment", Math.round(0.9/3*100)+"%"],
   ["nm-wastewater-treatment", (5*4*325851/1e6).toFixed(1)+" million gallons"],
-  ["fl-wastewater-treatment", 8-1.5+" mg/L"],
   ["ne-wastewater-treatment", 150/6+" lb per acre per day"],
   ["ky-wastewater-treatment", Math.round(270/2.7)+" mL per gram"],
   ["ut-wastewater-treatment", ((28-0.7)/28*100).toFixed(1)+"%"],

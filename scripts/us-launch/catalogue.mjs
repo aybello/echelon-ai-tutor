@@ -122,9 +122,9 @@ export function sourceCatalogue() {
     }
   }
   assert.equal(moGrades, Date.now() >= transition ? 11 : 0);
-  assert.equal(links, 315 + moGrades);
-  assert.equal(products.size, 156);
-  assert.deepEqual(currencies, { usd: 156, cad: 0 });
+  assert.equal(links, 314 + moGrades);
+  assert.equal(products.size, 155);
+  assert.deepEqual(currencies, { usd: 155, cad: 0 });
   assert.equal(
     selectCommercialAvailability(
       [...products.values()],

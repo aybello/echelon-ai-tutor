@@ -12,6 +12,8 @@ Owner instruction (2026-12-24): "Start Florida". This covers the two imports and
 | Water distribution | Levels 2, 1 (Level 1 is the highest) | 179, 229 |
 | Wastewater treatment | Classes D, C, B, A | 79, 129, 179, 229 |
 
+- **The combined wastewater course (`fl-wastewater-treatment`, Classes A-D, US$79) comes off sale** with this deploy, because the four wastewater courses replace it. Owner instruction (2026-12-24): "remove the one course and replace it". Its questions stay in the database and anyone who bought it keeps full access. Its old sales page forwards to the Florida page.
+
 Both imports only insert questions. No existing question, course or customer record is changed. Checkout sells a course only when its live questions exist. No database migration and no new secret.
 
 ## Steps
@@ -31,7 +33,7 @@ Run from an up-to-date `main`, with the same environment as the live app (extern
 
 **C. Deploy and look**
 1. Deploy `main`.
-2. Open https://echelonpass.com/us/states/florida and confirm that the 12 Florida courses are listed with prices. Open one practice question in Water Class A and in Wastewater Class D. Do not make a purchase.
+2. Open https://echelonpass.com/us/states/florida and confirm that 11 Florida courses are listed with prices and that the combined "Class A-D" wastewater course is not. https://echelonpass.com/courses/fl-wastewater-treatment must forward to that page. Open one practice question in Water Class A and in Wastewater Class D. Do not make a purchase.
 
 Each publish is one transaction. If anything fails, nothing is saved.
 
@@ -40,6 +42,7 @@ Stop and send the full `problems` list to the owner. Do not edit the script, the
 
 ## Do not
 - Do not import anything from `content/us-banks-v2/fl-*`.
+- Do not delete the combined wastewater course, its questions or any customer access.
 - Do not change question text, prices, access or any other bank.
 
 ## Report back

@@ -13,7 +13,7 @@ import { quebecBank } from "./quebecBanks";
 import { hostnameFromAuthority, marketingRegion, siteForHostname } from "./sitePolicy";
 import { usStateIdentity } from "./usStateNames";
 import { readUSStudyContext, withUSStudyContext } from "./usStudyContext";
-import { getReleasedUSProduct } from "./usCommercialRelease";
+import { REPLACED_US_COURSES, getReleasedUSProduct } from "./usCommercialRelease";
 import { combinedUSWaterPracticeScope, getStateByCode, getStateBySlug, selectedUSCatalogueCourse, sharedUSCourses, US_STREAMS, usCatalogueCourses, type USStateConfig } from "./usExamRouting";
 import { statePracticeBank } from "./pennsylvaniaBanks";
 import { municipalSelection } from "./municipalMock";
@@ -115,6 +115,7 @@ export function buildPricingHref(productKey?: string | null, province?: string |
   // A released US state bank is sold from its own course card. This used to
   // return the course's quiz path, which left a learner who tapped "Unlock all
   // questions" or "Pricing" on the quiz they were already taking.
+  if (productKey && Object.hasOwn(REPLACED_US_COURSES, productKey)) return REPLACED_US_COURSES[productKey].page;
   if (productKey && (wastewaterStreamForProduct(productKey) || getReleasedUSProduct(productKey))) {
     if (funnelProvince(province) === "NS" || hasNovaScotiaProvince(new URLSearchParams(search))) return "/pricing?province=NS";
     return usCoursePassHref(productKey, search) ?? "/us/courses#course-prices";
