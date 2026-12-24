@@ -1,0 +1,227 @@
+{
+  "us-texas-class-d-water": {
+    "questions": [
+      {
+        "questionNum": 111,
+        "expect": "d99dd938f929d576584c0dc573a497996aa0566e152a0982985415b505d2330a",
+        "set": {
+          "question": "A circular clearwell is 34 ft across on the inside. A central column 4 ft in diameter passes through the floor. What floor area is exposed to water? Use 0.785 × diameter squared for each circle.",
+          "options": [
+            "894.9 ft²",
+            "907.46 ft²",
+            "706.5 ft²",
+            "920.0 ft²"
+          ],
+          "explanation": "Subtract the column footprint from the full circle. The exposed area is 0.785 × (34² − 4²) = 894.9 ft². Subtracting the diameters first would remove too much area.",
+          "steps": [
+            {
+              "l": "Target",
+              "c": "Find the wet floor area."
+            },
+            {
+              "l": "Given",
+              "c": "The two diameters are 34 ft and 4 ft."
+            },
+            {
+              "l": "Relationship",
+              "c": "Exposed area = tank area − column area."
+            },
+            {
+              "l": "Unit conversion",
+              "c": "Both dimensions are in feet, so the areas are in square feet."
+            },
+            {
+              "l": "Substitution",
+              "c": "0.785 × (1,156 − 16) = 894.9"
+            },
+            {
+              "l": "Answer",
+              "c": "894.9 ft²"
+            },
+            {
+              "l": "Check",
+              "c": "The 12.56 ft² column leaves slightly less than the 907.46 ft² tank footprint."
+            }
+          ]
+        }
+      },
+      {
+        "questionNum": 116,
+        "expect": "a1082079f913d237ba5af1a6dc75755eadd2ce316aed00a41f0f3d7bf78c3ef2",
+        "set": {
+          "question": "Two identical circular clearwells each have an inside radius of 12 ft. How much total floor area needs coating in both tanks? Use π = 3.14.",
+          "options": [
+            "904.32 ft²",
+            "452.16 ft²",
+            "226.08 ft²",
+            "1,808.64 ft²"
+          ],
+          "explanation": "The given measurement is a radius. One floor covers 3.14 × 12² = 452.16 ft². Two floors cover 904.32 ft².",
+          "steps": [
+            {
+              "l": "Target",
+              "c": "Find the area of both floors."
+            },
+            {
+              "l": "Given",
+              "c": "Two circles, each 12 ft in radius."
+            },
+            {
+              "l": "Relationship",
+              "c": "Total area = 2 × π × radius²."
+            },
+            {
+              "l": "Unit conversion",
+              "c": "The equivalent diameter is 24 ft."
+            },
+            {
+              "l": "Substitution",
+              "c": "2 × 3.14 × 144 = 904.32"
+            },
+            {
+              "l": "Answer",
+              "c": "904.32 ft²"
+            },
+            {
+              "l": "Check",
+              "c": "With diameters, 2 × 0.785 × 24² gives the same result."
+            }
+          ]
+        }
+      },
+      {
+        "questionNum": 117,
+        "expect": "a9a8b6cddd29e66366c41506bc4bd3903c6763644d293d48c4d15aa3e0dba61a",
+        "set": {
+          "question": "A rectangular reservoir is 60 ft long and 25 ft wide. A low-level cutoff stops the outlet pump when 3 ft of water remains. Starting at a depth of 11 ft, how many gallons can be delivered without inflow? Use 7.48 gal/ft³.",
+          "options": [
+            "123,420 gal",
+            "33,660 gal",
+            "89,760 gal",
+            "157,080 gal"
+          ],
+          "explanation": "Only the 8 ft above the cutoff is available. Multiply 60 × 25 × 8 to obtain 12,000 ft³ of usable water. That delivers 89,760 gal.",
+          "steps": [
+            {
+              "l": "Target",
+              "c": "Find usable storage."
+            },
+            {
+              "l": "Given",
+              "c": "Depth falls from 11 ft to 3 ft across a 60 ft by 25 ft floor."
+            },
+            {
+              "l": "Relationship",
+              "c": "Volume = floor area × usable depth."
+            },
+            {
+              "l": "Unit conversion",
+              "c": "Multiply cubic feet by 7.48 gal/ft³."
+            },
+            {
+              "l": "Substitution",
+              "c": "60 × 25 × (11 − 3) × 7.48 = 89,760"
+            },
+            {
+              "l": "Answer",
+              "c": "89,760 gal"
+            },
+            {
+              "l": "Check",
+              "c": "The original 123,420 gal less the remaining 33,660 gal agrees."
+            }
+          ]
+        }
+      },
+      {
+        "questionNum": 119,
+        "expect": "5be2c633394af8cbeb4f748455c766a5aeaa052152498aba8ee9e3e42d6b7428",
+        "set": {
+          "question": "A daily report shows 750,000 gal treated. The applied dose was 2.0 mg/L before a change and 2.4 mg/L afterward. At this same daily volume, how much additional active chemical would the new setting use per day? Use 8.34 lb per MG per mg/L.",
+          "options": [
+            "15.012 lb/day",
+            "2.502 lb/day",
+            "12.510 lb/day",
+            "3.336 lb/day"
+          ],
+          "explanation": "The increase is 0.4 mg/L at 0.75 MGD. Multiplying 0.75 × 0.4 × 8.34 gives an additional 2.502 lb/day.",
+          "steps": [
+            {
+              "l": "Target",
+              "c": "Find the increase in daily mass."
+            },
+            {
+              "l": "Given",
+              "c": "Flow is unchanged. Dose increases by 2.4 − 2.0 = 0.4 mg/L."
+            },
+            {
+              "l": "Relationship",
+              "c": "Additional mass = flow in MGD × change in dose × 8.34."
+            },
+            {
+              "l": "Unit conversion",
+              "c": "750,000 ÷ 1,000,000 = 0.75 MGD."
+            },
+            {
+              "l": "Substitution",
+              "c": "0.75 × 0.4 × 8.34 = 2.502"
+            },
+            {
+              "l": "Answer",
+              "c": "2.502 lb/day"
+            },
+            {
+              "l": "Check",
+              "c": "Subtracting 12.510 from 15.012 lb/day gives 2.502 lb/day."
+            }
+          ]
+        }
+      },
+      {
+        "questionNum": 120,
+        "expect": "6be75cf28530e7db7f826c0d7cfb78ccba703c5f771fb0765bf1e7150d9c674b",
+        "set": {
+          "question": "A well delivers 350 gpm when running. During one 24-hour day it is off for 6 hours. What is the average flow in MGD over the full day?",
+          "options": [
+            "0.126 MGD",
+            "0.378 MGD",
+            "0.504 MGD",
+            "0.630 MGD"
+          ],
+          "explanation": "The well runs for 18 hours, or 1,080 minutes. It delivers 378,000 gallons in one day. The average is 0.378 MGD.",
+          "steps": [
+            {
+              "l": "Target",
+              "c": "Find flow averaged over the day."
+            },
+            {
+              "l": "Given",
+              "c": "The pump delivers 350 gpm for 18 hours."
+            },
+            {
+              "l": "Relationship",
+              "c": "Daily volume = running rate × minutes of operation."
+            },
+            {
+              "l": "Unit conversion",
+              "c": "18 × 60 = 1,080 minutes. One MG is 1,000,000 gal."
+            },
+            {
+              "l": "Substitution",
+              "c": "350 × 1,080 ÷ 1,000,000 = 0.378"
+            },
+            {
+              "l": "Answer",
+              "c": "0.378 MGD"
+            },
+            {
+              "l": "Check",
+              "c": "The well ran for three quarters of the day. Three quarters of the continuous rate of 0.504 MGD is 0.378 MGD."
+            }
+          ]
+        }
+      }
+    ],
+    "chapters": []
+  }
+}

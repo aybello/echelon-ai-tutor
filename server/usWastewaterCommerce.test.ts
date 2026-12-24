@@ -14,8 +14,8 @@ describe("independent wastewater passes", () => {
     expect(selectCommercialAvailability(products, wastewaterInventory)).toEqual([]);
     expect(selectCommercialAvailability(products, wastewaterInventory, new Map([["us-ww-collection", 99]]))).toEqual([]);
     expect(selectCommercialAvailability(products, new Map(), wastewaterInventory)).toEqual([
-      { key: "us-ww-treatment", questionCount: 228 },
-      { key: "us-ww-collection", questionCount: 273 },
+      { key: "us-ww-treatment", questionCount: 322 },
+      { key: "us-ww-collection", questionCount: 367 },
     ]);
     for (const product of products) {
       expect(product).toMatchObject({ currency: "usd", priceUSD: 7900, examTypes: [product.key] });

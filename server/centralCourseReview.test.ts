@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import paKyLa from "../content/pa-ky-la-review-2026-12/edits.json";
 import additional from "../content/ms-vt-nd-review-2026-12/edits.json";
 import central from "../content/central-review-2026-12/edits.json";
 import { reviewedCentralChapters } from "./centralCourseReview";
@@ -9,11 +10,14 @@ type Row = {
   questionNum: number; bankKey: string; question: string; options: string[]; steps?: string;
   correctIndex: number; correctAnswer: string; explanation: string; isCalc: "yes" | "no";
 };
-const source = (key: string): Row[] =>
-  JSON.parse(readFileSync("content/us-banks/" + key + "/questions/bank-250.json", "utf8"));
+function source(key: string): Row[] {
+  const dir = "content/us-banks/" + key + "/";
+  const { file } = JSON.parse(readFileSync(dir + "manifest.json", "utf8"));
+  return JSON.parse(readFileSync(dir + file, "utf8"));
+}
 const book = (key: string) =>
   JSON.parse(readFileSync("content/us-banks/" + key + "/overviews.json", "utf8")) as Record<string, { title: string; intro: string }>;
-const edits = { ...central, ...additional };
+const edits = { ...central, ...additional, ...paKyLa };
 const banks = Object.keys(edits) as (keyof typeof edits)[];
 const stored = (row: Row) => ({ ...row, options: JSON.stringify(row.options) });
 
@@ -29,10 +33,24 @@ it.each([
   expect(group.reduce((n,k) => n + source(k).filter(q => q.isCalc === "yes").length, 0)).toBe(calculations);
 });
 
+it("covers the 13 Pennsylvania, Kentucky and Louisiana banks including the two Kentucky treatment tracks", () => {
+  const keys = Object.keys(paKyLa) as (keyof typeof paKyLa)[];
+  expect(keys).toEqual([
+    "ky-wastewater-collection", "ky-wastewater-treatment", "ky-water-distribution",
+    "ky-water-treatment-groundwater", "ky-water-treatment-surface",
+    "la-wastewater-collection", "la-wastewater-treatment", "la-water-distribution", "la-water-treatment",
+    "pa-class-e-water-distribution", "pa-wastewater-collection-e4", "pa-wastewater-treatment-part1-general", "pa-water-treatment",
+  ]);
+  expect(keys.flatMap(source)).toHaveLength(3372);
+  expect(keys.flatMap(source).filter(q => q.isCalc === "yes")).toHaveLength(872);
+  expect(keys.flatMap(key => Object.keys(book(key)))).toHaveLength(146);
+});
+
 describe.each(banks)("%s", key => {
   it("matches every reviewed version, preserves answer position and leaves all other items alone", () => {
     const rows = source(key);
-    expect(rows).toHaveLength(250);
+    const size = key === "pa-class-e-water-distribution" ? 500 : key === "pa-wastewater-treatment-part1-general" ? 122 : 250;
+    expect(rows).toHaveLength(size);
     const actual: number[] = [];
     const prompts = new Set<string>();
     for (const original of rows) {
@@ -72,7 +90,7 @@ describe.each(banks)("%s", key => {
       }
     }
     expect(actual).toEqual(edits[key].questions.map(e => e.questionNum));
-    expect(prompts.size).toBe(250);
+    expect(prompts.size).toBe(rows.length);
   });
   it("preserves later chapter revisions and applies each change only to the complete matching chapter", () => {
     const original = book(key);
@@ -114,4 +132,42 @@ it("keeps state-specific limits visible in the correct distribution courses", ()
   const item = read("nd", 175);
   expect(JSON.parse(item.options)[item.correctIndex]).toContain("immediate exit");
   expect(read("nd", 178).question).toContain("no combined residual");
+});
+
+it("applies the five Texas math cases only to their original versions, including JSON fields", () => {
+  const key = "us-texas-class-d-water";
+  const { questions } = JSON.parse(readFileSync("content/us-texas-class-d-water/texas-class-d-reviewed-package.json", "utf8"));
+  const expected = new Map([
+    [111, "894.9 ft²"], [116, "904.32 ft²"], [117, "89,760 gal"], [119, "2.502 lb/day"], [120, "0.378 MGD"],
+  ]);
+  const problems = new Set<string>();
+  for (const original of questions) {
+    const n = original.questionNum;
+    const input = { ...original, options: JSON.stringify(original.options), steps: JSON.stringify(original.steps) };
+    const shown = reviewedExamRow(key, n, input);
+    if (!expected.has(n)) {
+      expect(shown).toBe(input);
+      continue;
+    }
+    const answer = JSON.parse(shown.options)[original.correctIndex];
+    expect(answer).toBe(expected.get(n));
+    expect(shown.correctIndex).toBe(original.correctIndex);
+    expect(JSON.parse(shown.steps)[5].c).toBe(answer);
+    expect(reviewedExamRow(key, n, original).options[original.correctIndex]).toBe(answer);
+    const changed = { ...input, question: "Updated locally" };
+    expect(reviewedExamRow(key, n, changed)).toBe(changed);
+    problems.add(shown.question);
+  }
+  expect(problems.size).toBe(expected.size);
+});
+
+it("keys Kentucky distribution correctly at exactly 1,500 and keeps the original on a newer revision", () => {
+  const bank = "ky-water-distribution";
+  const original = stored(source(bank)[0]);
+  const shown = reviewedExamRow(bank, 1, original);
+  expect(shown.question).toContain("1,500");
+  expect(JSON.parse(shown.options)[shown.correctIndex]).toBe("Class II distribution system");
+  expect(shown.explanation).toContain("Class I is below 1,500");
+  const local = { ...original, explanation: "Updated state criteria" };
+  expect(reviewedExamRow(bank, 1, local)).toBe(local);
 });
