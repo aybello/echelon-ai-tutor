@@ -163,7 +163,7 @@
       "keyPoints": [
         {
           "heading": "Convert a pump rate to volume",
-          "body": "A pump runs at 240 gpm for 2.5 hours. Convert the run to 150 minutes. It moves 36,000 gallons. Use actual run time, including shutdowns."
+          "body": "Over a 2.5-hour period, a 240 gpm pump is off for 15 minutes. Subtract the shutdown from 150 elapsed minutes. The pump runs for 135 minutes and moves 240 × 135 = 32,400 gallons."
         },
         {
           "heading": "Find the available volume",
@@ -171,7 +171,7 @@
         },
         {
           "heading": "Convert dose to active mass",
-          "body": "At 0.40 MGD and an illustrative dose of 1.5 mg/L, the active mass rate is 0.40 × 1.5 × 8.34 = 5.004 lb/day. A commercial solution requires an additional strength and density conversion."
+          "body": "At 0.40 MGD and an illustrative dose of 1.5 mg/L, the active mass rate is 0.40 × 1.5 × 8.34 = 5.004 lb/day. For a solution labeled by weight, divide by its active mass fraction to get product mass per day. Divide by solution density to get volume per day."
         }
       ],
       "examTips": [

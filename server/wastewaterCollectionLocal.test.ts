@@ -30,12 +30,14 @@ describe("US collection chapters", () => {
   });
 
   it("keeps voluntary, unconfirmed and forthcoming programs distinct in the visible scope", () => {
-    for (const code of [...regional, "AR", "FL", "IN", "KS", "NY", "WA"]) {
+    for (const code of [...regional, "AR", "FL", "IN", "KS", "NE", "NY", "WA"]) {
       expect(chapters[code]!.lesson.summary, code).toMatch(/voluntary/i);
     }
-    for (const code of ["DE", "HI", "MT", "NE", "VA"]) {
+    for (const code of ["DE", "HI", "MT", "VA"]) {
       expect(chapters[code]!.lesson.summary, code).toMatch(/unconfirmed/i);
     }
+    expect(chapters.NE!.lesson.summary).toMatch(/NWEA.*Title 197/);
+    expect(chapters.NE!.sources.some(source => new URL(source.url).hostname === "nebwea.org")).toBe(true);
     const michigan = chapters.MI!.lesson.summary;
     expect(michigan).toMatch(/EGLE estimates.*2028/);
     expect(michigan).toMatch(/MWEA.*voluntary/);
