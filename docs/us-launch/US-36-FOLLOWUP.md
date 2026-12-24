@@ -2,6 +2,8 @@
 
 On December 24, 2026 we revisited the 36 records left open in the [previous review](US-41-FOLLOWUP.md). Of these, 19 have revised learner notes, nine have reference changes only and eight have no change. The [program records](../../shared/usExamResearch.ts) contain the evidence, including 48 additional references to 43 distinct URLs and seven restored TCEQ class links.
 
+The [subsequent review of 35 programs](US-35-FOLLOWUP.md) narrowed five of these records. The totals here describe the previous pass.
+
 Tennessee now has a documented numbered route. **35 program systems in 19 states still need confirmation** of the exam supplier or scope. That total includes separate voluntary credentials and cases where a collection exam may not exist. It does not describe the number of incomplete courses.
 
 ## How this affects exam practice

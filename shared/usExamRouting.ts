@@ -13,7 +13,7 @@ export const US_STREAMS = [
   { key: "wastewater-collection", label: "Wastewater Collection", abbr: "WWC", color: "#6D28D9" },
 ] as const;
 export type USStreamKey = typeof US_STREAMS[number]["key"];
-export type USExamSystem = "wpi-standardized" | "wpi-customized" | "state-specific" | "association-specific" | "wpi-unspecified" | "mixed" | "unverified" | "not-offered";
+export type USExamSystem = "wpi-standardized" | "wpi-customized" | "state-specific" | "association-specific" | "wpi-unspecified" | "mixed" | "unverified" | "no-separate-state-class" | "not-offered";
 export interface USProgramEvidence {
   stream: USStreamKey;
   examSystem: USExamSystem;
@@ -57,7 +57,7 @@ export interface USStateConfig {
  * It is deliberately not a promise about every credential in a state.
  */
 export type USProgramCoverageKind = "wpi-direct" | "state-with-wpi-component" | "state-specific"
-  | "association-specific" | "class-unconfirmed" | "scope-unconfirmed" | "exam-not-offered";
+  | "association-specific" | "class-unconfirmed" | "scope-unconfirmed" | "no-separate-state-class" | "exam-not-offered";
 export interface USProgramCoverage {
   kind: USProgramCoverageKind;
   label: string;
@@ -115,6 +115,16 @@ export function getUSProgramCoverage(evidence: USProgramEvidence, now?: Date): U
       label: "State program + WPI component",
       note: "Only the listed standardized WPI classes are linked. State-specific or specialist credentials remain separate.",
       hasSharedCourse: true,
+    };
+  }
+  // An employer may require a local or voluntary credential even when
+  // the state program does not list a standalone class for this work.
+  if (program.examSystem === "no-separate-state-class") {
+    return {
+      kind: "no-separate-state-class",
+      label: "No separate class listed by the state",
+      note: "Confirm with your utility whether your duties require a facility license or a voluntary credential.",
+      hasSharedCourse: false,
     };
   }
   if (program.examSystem === "not-offered") {

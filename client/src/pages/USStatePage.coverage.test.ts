@@ -200,3 +200,15 @@ it.each([
   expect(details).toContain(rule);
   expect(details).toContain(detail);
 });
+
+it.each([
+  ["idaho", "2023 wastewater application names ABC Testing"],
+  ["delaware", "do not list a separate sewer collection grade"],
+  ["hawaii", "Board lists no separate collection grade"],
+  ["montana", "no separate wastewater collection grade"],
+  ["missouri", "MWEA reported using its earlier format in 2024"],
+  ["texas", "after four failures on the same exam"],
+])("renders updated exam guidance for %s", (stateSlug, guidance) => {
+  slug = stateSlug;
+  expect(render().split('id="exam-details"')[1]).toContain(guidance);
+});
