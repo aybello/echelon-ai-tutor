@@ -49,8 +49,8 @@ it("requires real paid term evidence and an explicit annual library", () => {
   for (const change of [{ termEnd: now }, { termStart: new Date(+now + 1) }, { status: "past_due" },
     { stripeSubscriptionId: null }, { seatsTotal: 1 }, { billingType: "stripe" }, { termStart: null },
     { tier: "class1" }, { stripeCustomerId: null }]) expect(paidUsTeam({ ...contract, ...change }, now)).toBe(false);
-  expect(new Set(US_TEAM_LIBRARY["all-access"]).size).toBe(133);
-  expect(getTeamCourseOptions(contract.province)).toHaveLength(133);
+  expect(new Set(US_TEAM_LIBRARY["all-access"]).size).toBe(136);
+  expect(getTeamCourseOptions(contract.province)).toHaveLength(136);
   for (const [tier, keys] of Object.entries(US_TEAM_LIBRARY)) {
     expect(keys.every(k => getCourseByKey(k)?.isActive)).toBe(true);
     expect(validateOrgCourseKeys(keys, tier, contract.province)).toEqual(keys);

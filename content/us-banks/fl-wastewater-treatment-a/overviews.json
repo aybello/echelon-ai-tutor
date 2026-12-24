@@ -1,0 +1,217 @@
+{
+ "Administrative Duties": {
+  "title": "Administrative Duties",
+  "intro": "Class A operators plan work, control spending and explain results.",
+  "keyPoints": [
+   {
+    "heading": "Reporting to a board",
+    "body": "Show trends against limits, the risk of doing nothing and the full cost of each choice."
+   },
+   {
+    "heading": "Cost-based charges",
+    "body": "Industrial charges based on flow and strength make each user pay a fair share."
+   },
+   {
+    "heading": "Honest reporting",
+    "body": "Report violations on time and in full. A cover-up does far more harm than the violation."
+   },
+   {
+    "heading": "Budgets",
+    "body": "Operating budgets cover yearly costs such as power and chemicals. Capital budgets cover long-lived assets."
+   },
+   {
+    "heading": "Shift handoffs and work orders",
+    "body": "At shift change, flag any standby equipment that remains unavailable and explain the current plan if the duty unit fails. For an intermittent fault, record the equipment ID, where the symptom occurred, the operating load, and when it happened so maintenance can check under similar conditions."
+   }
+  ],
+  "examTips": [
+   "Support a budget request with risk and cost, not only with equipment age.",
+   "Show the board the cost of waiting as well as the cost of acting."
+  ]
+ },
+ "Employment Skills": {
+  "title": "Employment Skills",
+  "intro": "Expect short cases about supervising, training and giving feedback.",
+  "keyPoints": [
+   {
+    "heading": "Keeping knowledge",
+    "body": "Cross-train, write procedures and plan for retirements."
+   },
+   {
+    "heading": "People",
+    "body": "Correct performance early, clearly and in private. Discipline moves in documented steps."
+   },
+   {
+    "heading": "Verify coaching in the field",
+    "body": "Watch the trainee choose and use the correct sampling point. Repeatable results do not prove that the sample came from the right location."
+   },
+   {
+    "heading": "Staff matters",
+    "body": "Get the facts, hear the employee and follow policy before you decide."
+   },
+   {
+    "heading": "Supervising people",
+    "body": "Give feedback that is specific, timely and private. Handle grievances under the labor agreement, with no retaliation."
+   }
+  ],
+  "examTips": [
+   "Correct in private, act on facts, and write it down.",
+   "Explain, show, watch the person do it, and then check again later."
+  ]
+ },
+ "Facility Management": {
+  "title": "Facility Management",
+  "intro": "Keep the plant ready through storms, failures and growth.",
+  "keyPoints": [
+   {
+    "heading": "Firm capacity",
+    "body": "It is what the plant can treat with the largest unit out of service."
+   },
+   {
+    "heading": "Variable speed",
+    "body": "Flow follows speed, head follows speed squared, and power follows speed cubed."
+   },
+   {
+    "heading": "Wire-to-water efficiency",
+    "body": "Compare water horsepower with electrical power used."
+   },
+   {
+    "heading": "Condition program",
+    "body": "Set the next inspection by material, age, condition and the harm a failure would do."
+   },
+   {
+    "heading": "Florida capacity rule",
+    "body": "When three-month average flow passes 50 percent of permitted capacity, the permittee submits a capacity analysis report."
+   }
+  ],
+  "examTips": [
+   "Firm capacity is what remains with the largest unit out of service.",
+   "Plan bypass pumping before you take a critical unit out of service."
+  ]
+ },
+ "Secondary Processes": {
+  "title": "Secondary Processes",
+  "intro": "This is the core of the Class A exam: activated sludge and nutrient removal.",
+  "keyPoints": [
+   {
+    "heading": "Nitrifier needs",
+    "body": "Enough sludge age, oxygen, alkalinity and warmth. Toxins affect nitrifiers first."
+   },
+   {
+    "heading": "Phosphorus removal",
+    "body": "Release in the anaerobic zone must be followed by uptake in the aerobic zone. If uptake is weak, look at aerobic time, oxygen or nitrate entering the anaerobic zone."
+   },
+   {
+    "heading": "Low-oxygen filaments",
+    "body": "They often fade when oxygen is raised. Low F/M, sulfide and grease favor other types, so identify the filament first."
+   },
+   {
+    "heading": "Zones",
+    "body": "Nutrient removal needs anaerobic, anoxic and aerobic volume, plus enough sludge age."
+   },
+   {
+    "heading": "Step feed",
+    "body": "It adds influent at several points and lowers solids loading to the clarifiers during storms."
+   },
+   {
+    "heading": "Batch reactors",
+    "body": "One tank fills, reacts, settles and decants. Timing replaces extra tanks."
+   }
+  ],
+  "examTips": [
+   "Nitrification uses alkalinity. Denitrification gives part of it back.",
+   "Nitrifiers grow slowly, so they are the first to wash out in cold weather."
+  ]
+ },
+ "Process Control": {
+  "title": "Process Control",
+  "intro": "Confirm the data, change one thing, and then give the process time.",
+  "keyPoints": [
+   {
+    "heading": "Verify first",
+    "body": "A failed probe can make a good plant look bad and lead you to the wrong move."
+   },
+   {
+    "heading": "One basin or all",
+    "body": "A problem in one basin points to flow split, air or mechanical trouble there. A plant-wide problem points to load, toxins or sludge age."
+   },
+   {
+    "heading": "Bulking and rising",
+    "body": "Bulking sludge settles slowly from the start. Rising sludge settles well, then floats as nitrogen gas forms."
+   },
+   {
+    "heading": "Dynamic sludge age",
+    "body": "When inventory changes from day to day, a simple sludge age can mislead. Use a moving average or a dynamic value."
+   },
+   {
+    "heading": "State-point analysis",
+    "body": "It compares solids coming in with how fast they can settle. It shows whether the clarifier or the return rate is the limit."
+   },
+   {
+    "heading": "Ammonia-based control",
+    "body": "Air is set to meet the ammonia load, which saves energy."
+   }
+  ],
+  "examTips": [
+   "A process with a 10-day sludge age needs weeks, not hours, to show the full effect of a change.",
+   "If only one basin is failing, look at flow split and equipment first."
+  ]
+ },
+ "Regulations": {
+  "title": "Regulations",
+  "intro": "DEP rules can appear on any Florida exam.",
+  "keyPoints": [
+   {
+    "heading": "Plant class and staffing",
+    "body": "A 4.0 MGD plant that removes nitrogen needs a Class A lead operator. A 6.0 MGD activated sludge plant is staffed 24 hours every day."
+   },
+   {
+    "heading": "Secondary limits",
+    "body": "Most effluent must average no more than 20 mg/L for CBOD5 and suspended solids over a year. Suspended solids must average no more than 30 mg/L in a month, and pH stays between 6.0 and 8.5."
+   },
+   {
+    "heading": "Public access reuse",
+    "body": "High-level disinfection keeps at least 1.0 mg/L of chlorine, suspended solids at 5.0 mg/L or less before the disinfectant, and 75 percent of monthly fecal coliform results below detection."
+   },
+   {
+    "heading": "Reporting",
+    "body": "Discharge Monitoring Reports are due by the 28th of the next month. Report spills and unplanned bypasses within 24 hours and in writing within 5 days."
+   },
+   {
+    "heading": "License",
+    "body": "A Class A license takes an active Class B license and 5 years, or 10,400 hours, of experience. Renewal takes 2 CEUs."
+   }
+  ],
+  "examTips": [
+   "Keep biosolids monitoring and hauling records at least 5 years.",
+   "This exam has 100 questions and a three-hour limit."
+  ]
+ },
+ "Math": {
+  "title": "Math",
+  "intro": "Expect solids inventory, loading and power problems.",
+  "keyPoints": [
+   {
+    "heading": "Inventory and wasting",
+    "body": "Find total solids, divide by target sludge age, subtract effluent solids and turn the rest into WAS flow."
+   },
+   {
+    "heading": "Volatile solids fed",
+    "body": "Sludge pounds × percent solids × percent volatile."
+   },
+   {
+    "heading": "Oxygen",
+    "body": "Add oxygen for BOD and 4.6 pounds per pound of ammonia nitrogen, then take off credit for denitrification (about 2.9 per pound of nitrate nitrogen)."
+   },
+   {
+    "heading": "The 8.34 factor",
+    "body": "Multiply flow in million gallons per day (MGD) by BOD5 concentration in mg/L and by 8.34 to calculate the load in pounds per day. The factor applies to those input units."
+   }
+  ],
+  "examTips": [
+   "Check that you used the concentration of the stream you were asked about.",
+   "Wire-to-water efficiency is pump efficiency times motor efficiency."
+  ],
+  "formulaHint": "lb = MG x mg/L x 8.34"
+ }
+}

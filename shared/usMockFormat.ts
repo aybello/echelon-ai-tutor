@@ -79,11 +79,25 @@ export function usMockFormat(courseKey: string, state?: string, now?: Date, grad
     case "wi-water-distribution": return scoredOnly(40, 3, 0.75);
     case "wi-wastewater-general":
     case "wi-wastewater-ss-basic": return scoredOnly(50);
-    case "fl-water-distribution-l3": return scoredOnly(50, 2);
+    // DEP Operator Certification Program Handbook, July 2026: distribution and
+    // Class D exams have 50 questions in two hours. Classes A to C have 100 in three.
+    case "fl-water-distribution-l1":
+    case "fl-water-distribution-l2":
+    case "fl-water-distribution-l3":
+    case "fl-water-treatment-d":
+    case "fl-wastewater-treatment-d": return scoredOnly(50, 2);
     // PSI bulletin 7764, p. 1 gives MDEQ treatment I–IV and collection I–II
     // four hours. These dedicated banks keep their existing scoring plan.
     case "ms-wastewater-treatment":
     case "ms-wastewater-collection": return scoredOnly(100, 4);
+    // State Water Board exam information sheets, Rev. 2/2021. Grades IV and V
+    // are all two-point multiple choice. Grade I also has true or false items,
+    // so its form keeps only the total and the clock.
+    case "ca-wastewater-treatment-i": return scoredOnly(80, 2.5);
+    case "ca-wastewater-treatment-iv": return scoredOnly(64, 4);
+    case "ca-wastewater-treatment-v": return scoredOnly(70, 4);
+    // CWEA CSM Candidate Handbook, May 2025: Grade 4 has 85 questions.
+    case "ca-wastewater-collection-csm4": return scoredOnly(85);
     case "tx-water-a":
     case "tx-wastewater-a": return scoredOnly(100, 6);
   }

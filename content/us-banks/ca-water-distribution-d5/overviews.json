@@ -1,0 +1,198 @@
+{
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "D5 asks for decisions, not tasks. Balance microbial safety, byproducts, cost and neighboring systems.",
+  "keyPoints": [
+   {
+    "heading": "Protection first",
+    "body": "A byproduct change that weakens disinfection is not acceptable. Test it at the worst case: highest flow, lowest temperature, lowest residual."
+   },
+   {
+    "heading": "Changing disinfectant",
+    "body": "It can release lead from old scale and damage some rubber parts. Plan sampling, customer notice (including dialysis centers) and flushing."
+   },
+   {
+    "heading": "Consecutive systems",
+    "body": "If you buy or sell water, plan changes together. Mixing free chlorine and chloramine can lose residual."
+   },
+   {
+    "heading": "Comparing options",
+    "body": "Include training, power, salt, replacement parts, risk programs and storage. Purchase price hides these."
+   },
+   {
+    "heading": "Tracer studies",
+    "body": "New contact time means you recalculate CT and confirm the requirement is still met."
+   }
+  ],
+  "examTips": [
+   "In a running average question, find the total allowed for four quarters, then subtract the first three.",
+   "Repeated feed failures point to equipment, procedure or training. Find which.",
+   "Limit and log who can change disinfection setpoints."
+  ],
+  "formulaHint": "Highest allowed fourth quarter = (4 × limit) − sum of the first three quarters."
+ },
+ "Distribution system design and hydraulics": {
+  "title": "Distribution system design and hydraulics",
+  "intro": "You plan capacity, storage and connections with other systems.",
+  "keyPoints": [
+   {
+    "heading": "Capacity rules",
+    "body": "Source capacity must meet maximum day demand at all times. Find that demand from the highest-use day of the past ten years. Systems with 1,000 or more connections must also meet four hours of peak hourly demand."
+   },
+   {
+    "heading": "Pressure rules",
+    "body": "Keep at least 20 psi at the service connection. New systems, or those growing by more than 20 percent, are designed for at least 40 psi."
+   },
+   {
+    "heading": "What limits the system",
+    "body": "Find out whether supply, storage or pipe size is the real limit before you spend money."
+   },
+   {
+    "heading": "Shared weak points",
+    "body": "Two wells on one power feeder are not true backup. Prove that the second supply does not depend on the first."
+   },
+   {
+    "heading": "Interties",
+    "body": "Agree on pressure, disinfectant, metering and cost before an emergency, and test the valve."
+   }
+  ],
+  "examTips": [
+   "Aquifer storage and recovery needs compatible water chemistry.",
+   "Oversizing for future growth is often shared with the developer or the utility.",
+   "Surge tanks protect mains when a pump trips."
+  ],
+  "formulaHint": "Peak hour (gpm) × 60 × 4 = four-hour volume (gal); surplus = capacity − maximum day demand."
+ },
+ "Equipment operation, maintenance and inspections": {
+  "title": "Equipment operation, maintenance and inspections",
+  "intro": "Focus on budgets, risk and performance measures.",
+  "keyPoints": [
+   {
+    "heading": "Pump performance",
+    "body": "Compare tested efficiency with the original. A large gap points to wear, a poor operating point or a motor fault. The energy savings may pay for the repair."
+   },
+   {
+    "heading": "Planned and emergency work",
+    "body": "Too much emergency work costs more and causes outages. Track the ratio and shift hours toward planned work."
+   },
+   {
+    "heading": "High-risk jobs",
+    "body": "Require a plan, a bypass, clear roles and a way back before a valve is closed."
+   },
+   {
+    "heading": "Acceptance testing",
+    "body": "Before you take over a new station, test flow, head, power, controls and alarms against the specification."
+   },
+   {
+    "heading": "Remote access",
+    "body": "Give vendors separate, time-limited, monitored accounts."
+   }
+  ],
+  "examTips": [
+   "Remote tank images show where to look. Measure metal loss before you choose a repair.",
+   "Source meter error flows into every water-loss figure.",
+   "Use one scoring method so sites can be compared fairly."
+  ],
+  "formulaHint": "Annual energy cost = kW × hours × $/kWh; simple payback (years) = cost ÷ yearly savings; capacity loss (%) = (old − new) ÷ old × 100."
+ },
+ "Drinking water regulations, management and safety": {
+  "title": "Drinking water regulations, management and safety",
+  "intro": "This is by far the largest D5 topic. Expect rates, budgets, compliance, people and public trust.",
+  "keyPoints": [
+   {
+    "heading": "Rates and revenue",
+    "body": "A fixed charge recovers costs that do not change with use, such as meters, billing and part of debt. A volume charge recovers costs that do. Fixed charges steady revenue."
+   },
+   {
+    "heading": "Debt coverage",
+    "body": "Coverage is net operating revenue divided by debt payments. Bond agreements usually set a minimum."
+   },
+   {
+    "heading": "Budget control",
+    "body": "Compare actual spending with the budget every month. Explain large variances early."
+   },
+   {
+    "heading": "Compliance program",
+    "body": "Byproducts use a running annual average at each site. Lead uses the 90th percentile and a 0.015 mg/L action level. Copper is 1.3 mg/L. E. coli MCL violations and nitrate need Tier 1 notice within 24 hours. Monitoring violations are normally Tier 3."
+   },
+   {
+    "heading": "Signing reports",
+    "body": "Your signature says the records are true and complete. Check the data before you sign."
+   },
+   {
+    "heading": "Goals that work",
+    "body": "Set a measurable result, an owner, a deadline and steps along the way."
+   }
+  ],
+  "examTips": [
+   "For the 90th percentile, rank results from low to high and multiply the number of samples by 0.9.",
+   "A good laboratory cannot fix a bad sample. Fund training and quality checks.",
+   "Set clear triggers for who is called and when."
+  ],
+  "formulaHint": "Coverage = (revenue − operating cost) ÷ debt payments; rate increase (%) = shortfall ÷ current revenue × 100; reserve needed = daily operating cost × target days."
+ },
+ "Water mains and piping": {
+  "title": "Water mains and piping",
+  "intro": "D5 covers replacement policy, water loss control and exemptions.",
+  "keyPoints": [
+   {
+    "heading": "Replacement rate",
+    "body": "If you replace 0.5 percent of mains a year, the full cycle is 200 years. Few pipes last that long, so the backlog grows."
+   },
+   {
+    "heading": "Water loss control",
+    "body": "Real losses are leaks. Apparent losses are meter and billing errors. A water audit separates them so you fund the right fix."
+   },
+   {
+    "heading": "Leak indicators",
+    "body": "The infrastructure leakage index compares current real losses with the lowest losses that are practical. Minimum night flow into a closed zone is mostly leakage."
+   },
+   {
+    "heading": "Rules on location",
+    "body": "Keep new mains at least 100 feet from landfills, wastewater ponds and hazardous waste sites. Other separation exemptions need state approval and extra protection. Isolation valves on mains 12 inches and smaller may be no more than 1,320 feet apart."
+   },
+   {
+    "heading": "Lead service lines",
+    "body": "Partial replacement can raise lead for a time. Full replacement removes the source."
+   }
+  ],
+  "examTips": [
+   "Use current prices. Old cost figures hide a funding gap.",
+   "Join pipe work with paving to share restoration cost.",
+   "Net benefit is savings minus cost, over the same period."
+  ],
+  "formulaHint": "Replacement cycle (years) = 100 ÷ percent replaced per year; leakage index = current real losses ÷ unavoidable real losses."
+ },
+ "Water quality and water source": {
+  "title": "Water quality and water source",
+  "intro": "You interpret mixed evidence and direct the response.",
+  "keyPoints": [
+   {
+    "heading": "Following an odor",
+    "body": "Paired samples along the flow path show where it begins. Complaints near one tank point to storage, not the plant."
+   },
+   {
+    "heading": "Inhibitor programs",
+    "body": "A good dose at the plant does not prove protection at the far end. Check phosphate, pH and metals in the system."
+   },
+   {
+    "heading": "Returning a standby well",
+    "body": "Test quality and yield after maintenance. An old rating does not prove current performance."
+   },
+   {
+    "heading": "Lab evidence",
+    "body": "If the clean control recovers well but both matrix spikes do not, the sample water is interfering."
+   },
+   {
+    "heading": "Capture area",
+    "body": "It shows where groundwater may flow toward the well at the modeled pumping rate. Use it for protection planning."
+   }
+  ],
+  "examTips": [
+   "Secondary limits are enforceable for California community systems.",
+   "A neighbor's pump can change the level in your idle well through shared drawdown.",
+   "The Division of Drinking Water issues permits, reviews compliance and certifies operators."
+  ],
+  "formulaHint": "Recovery (%) = (spiked − unspiked) ÷ added × 100; specific capacity = gpm ÷ ft of drawdown."
+ }
+}

@@ -24,14 +24,14 @@ test("catalogue covers the full selection and the Missouri change on both sides 
     now: Date.parse("2027-01-01T05:59:59Z"),
   });
   const before = sourceCatalogue();
-  assert.equal(before.summary.links, 292);
-  assert.deepEqual(before.summary.currencies, { usd: 133, cad: 0 });
-  assert.equal(before.summary.distinctMockLinks, 288);
+  assert.equal(before.summary.links, 314);
+  assert.deepEqual(before.summary.currencies, { usd: 155, cad: 0 });
+  assert.equal(before.summary.distinctMockLinks, 310);
   assert.equal(before.summary.missouriGradeLinks, 0);
   t.mock.timers.tick(1000);
   const after = sourceCatalogue();
-  assert.equal(after.summary.links, 303);
-  assert.deepEqual(after.summary.currencies, { usd: 133, cad: 0 });
+  assert.equal(after.summary.links, 325);
+  assert.deepEqual(after.summary.currencies, { usd: 155, cad: 0 });
   assert.equal(after.summary.missouriGradeLinks, 11);
   assert.equal(after.summary.stateSubjects, 200);
   assert.equal(after.summary.editions, 35);

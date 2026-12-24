@@ -56,12 +56,13 @@ describe("pinned Class 3–4 Claude publication", () => {
     // PR #375 adds admin sub-view, period-select, grouped-metric and table-scroll styles; admin presentation only, no protected course content changes.
     // PR #376 enlarges homepage section labels (font size only); presentation only, no protected course content changes.
     // 4d962c1b1 made the landing and admin brand marks home links. Only the link styles changed.
+    // PR #444 lets a long course name shorten with an ellipsis in the phone course bar; presentation only, no protected course content changes.
     // Keep the original publication fixture and every other protected hash unchanged.
     const protectedHashes = {
       ...counts.protectedHashes,
       "client/src/components/USPageLayout.css": "213a0b1b78abd48e2cd7b271e36a64437a059a7dcb63b7308ffd2e877c43f06c",
       // Site language switch styles (EN | FR), added 2026-12-15; text contrast, pinned exam bar and phone menu alignment, 2026-12-23.
-      "client/src/index.css": "d5ff4682779f52459966b6bd0b7b2cd52ac4398e391eb91503ceed54123dc2b8",
+      "client/src/index.css": "f8acea6844f245892bdf2f21b4b14c07f519452cb6f032aadeeb1f9de6b66e99",
       // Course finder single-level field (US one-course results), added 2026-12-15.
       "client/src/components/StudyWorkspace.css": "ba2ad3aa2382254fb82e0bcbee88a30ffdd7438b2cfa31f600ce34057b55c753",
       "client/src/pages/admin.css": "f8ce88e0513852addffaca22e5eb24100297bb1e40a6b698c45d996cdb220fb9",

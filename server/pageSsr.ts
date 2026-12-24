@@ -5,7 +5,7 @@ import { getCourseSeoContent } from "../shared/courseSeoContent";
 import { courseDiscovery } from "../shared/courseDiscovery";
 import { buildPricingHref } from "../shared/funnelNavigation";
 import { publicDocumentHost } from "./publicDocumentHost";
-import { US_COMMERCIAL_RELEASE_KEYS, getReleasedUSProduct } from "../shared/usCommercialRelease";
+import { REPLACED_US_COURSES, US_COMMERCIAL_RELEASE_KEYS, getReleasedUSProduct } from "../shared/usCommercialRelease";
 import { getCourseByKey } from "../shared/courseRegistry";
 import { inventoryDate, operatorCountAnswer, operatorInventory } from "../shared/operatorInventory";
 import { formatProductPrice, getActiveIndividualProductByKey, productUnitAmountCents, PRODUCT_STUDY_PATHS, usPricedProduct, type EchelonProduct } from "../shared/products";
@@ -1344,6 +1344,11 @@ export function registerPageSsrRoutes(
       res.status(503).set({ "Cache-Control": "no-store", "X-Robots-Tag": "noindex, follow" }).send("Préparation Québec temporairement indisponible.");
     }
   });
+
+  // A course replaced by separate courses sends its old sales page to the new list.
+  for (const [courseKey, { page }] of Object.entries(REPLACED_US_COURSES)) {
+    app.get(`/courses/${courseKey}`, (_req: Request, res: Response) => res.redirect(301, page));
+  }
 
   app.get(["/llms.txt", "/llms-full.txt"], (req: Request, res: Response) => {
     res.vary("X-Original-Host").vary("X-Forwarded-Host")

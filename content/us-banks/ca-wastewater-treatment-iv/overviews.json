@@ -1,0 +1,461 @@
+{
+ "Safety practices and safety-program development": {
+  "title": "Safety practices and safety-program development",
+  "intro": "Grade IV asks you to build and run the safety program, not only follow it.",
+  "keyPoints": [
+   {
+    "heading": "Order of controls",
+    "body": "Remove the hazard, then engineer it out, then use procedures, then protective equipment. A guardrail beats a harness."
+   },
+   {
+    "heading": "Confined-space program",
+    "body": "Cover permits, air testing, ventilation, attendants, training and rescue. Entries that last need continuous monitoring."
+   },
+   {
+    "heading": "Gas areas",
+    "body": "Control hot work near digesters with permits and gas tests. Test chlorine alarms and drills."
+   },
+   {
+    "heading": "Respirators",
+    "body": "Fit test, medical check, training and a change-out schedule for cartridges are all required. Test breathing apparatus on schedule."
+   },
+   {
+    "heading": "Keep it working",
+    "body": "Inspect, investigate near misses, assign fixes and check that they were done."
+   }
+  ],
+  "examTips": [
+   "The best answer usually corrects the cause, not only the worker.",
+   "Rescue must be arranged before the entry, not after an alarm.",
+   "Rank training by how severe and how likely each hazard is."
+  ]
+ },
+ "Sampling and wastewater analysis": {
+  "title": "Sampling and wastewater analysis",
+  "intro": "You are responsible for data that drive control and compliance.",
+  "keyPoints": [
+   {
+    "heading": "Quality checks",
+    "body": "Duplicates show precision. Spikes show recovery. Blanks show contamination."
+   },
+   {
+    "heading": "BOD detail",
+    "body": "With seeded samples, subtract the oxygen used by the seed. A bad seed control makes the reported BOD wrong."
+   },
+   {
+    "heading": "Volatile solids",
+    "body": "Solids that burn off at 550°C are the volatile part. They estimate the living mass."
+   },
+   {
+    "heading": "Online meters",
+    "body": "Dissolved oxygen, ammonia and nitrate probes drift. Compare them with lab results before you change air or wasting."
+   },
+   {
+    "heading": "Holding times",
+    "body": "A late sample can be rejected. Preserve and cool samples as the method requires."
+   }
+  ],
+  "examTips": [
+   "A high sludge volume index means slow-settling sludge, often from filaments.",
+   "Sample before and after a unit to judge that unit.",
+   "Fix the instrument first if one reading disagrees with everything else."
+  ],
+  "formulaHint": "SVI (mL/g) = settled volume (mL/L) × 1,000 ÷ MLSS (mg/L); seeded BOD = [(sample DO drop) − (seed correction)] × 300 ÷ mL sample."
+ },
+ "Preliminary primary and secondary treatment": {
+  "title": "Preliminary primary and secondary treatment",
+  "intro": "Look for the reason a unit is losing performance and correct the cause.",
+  "keyPoints": [
+   {
+    "heading": "Uneven splitting",
+    "body": "If one basin struggles, check the flow split before you change the process."
+   },
+   {
+    "heading": "Clarifiers",
+    "body": "Short-circuiting and density currents carry solids over the weir. Inlet baffles help. A rising blanket needs more return or less load."
+   },
+   {
+    "heading": "Infiltration and inflow",
+    "body": "Groundwater leaks in as infiltration. Storm water enters as inflow. Both use up capacity and wash out solids."
+   },
+   {
+    "heading": "Trickling filters",
+    "body": "Recirculation keeps the media wet, controls flies and evens the load. Organic loading is based on media volume."
+   },
+   {
+    "heading": "Diffusers",
+    "body": "Fouled diffusers raise air pressure and energy use. Clean them on a schedule."
+   }
+  ],
+  "examTips": [
+   "Slow loss of efficiency often means more load or short-circuiting.",
+   "To start a new basin, seed with return sludge and raise the load gradually.",
+   "Pond recirculation brings oxygen and algae to the inlet."
+  ],
+  "formulaHint": "Organic loading (lb BOD/day/1,000 ft³) = lb BOD/day ÷ (media volume ÷ 1,000); solids loading = lb solids/day ÷ ft²."
+ },
+ "Activated sludge and process modifications": {
+  "title": "Activated sludge and process modifications",
+  "intro": "Know how each process change affects settling, nitrogen and phosphorus.",
+  "keyPoints": [
+   {
+    "heading": "Food and mass",
+    "body": "F/M compares BOD fed with the organisms available. Low F/M, low oxygen or missing nutrients can favor filaments."
+   },
+   {
+    "heading": "Step feed",
+    "body": "It adds influent at several points and lowers solids loading to the clarifiers during storms."
+   },
+   {
+    "heading": "Selectors",
+    "body": "A small zone with high food favors floc-forming bacteria over filaments."
+   },
+   {
+    "heading": "Removing nitrogen",
+    "body": "Nitrifiers need oxygen, time and alkalinity. Denitrifiers need nitrate, carbon and no oxygen. Oxygen carried into the anoxic zone slows denitrification."
+   },
+   {
+    "heading": "Removing phosphorus",
+    "body": "Biological removal needs an anaerobic zone and then an aerobic one. Metal salts also work, but extra dose makes extra sludge."
+   }
+  ],
+  "examTips": [
+   "Change wasting by about 10 to 15 percent a day and give it time.",
+   "Nitrification uses about 7.1 mg/L of alkalinity for each 1 mg/L of ammonia nitrogen.",
+   "Return moves solids. Wasting removes them."
+  ],
+  "formulaHint": "F/M = lb BOD/day ÷ lb MLVSS under aeration; oxygen for nitrification ≈ 4.6 lb per lb of ammonia nitrogen."
+ },
+ "Process control": {
+  "title": "Process control",
+  "intro": "Good control uses trends and one change at a time.",
+  "keyPoints": [
+   {
+    "heading": "Sludge age",
+    "body": "More wasting shortens it. Less wasting lengthens it. Hold it steady for a stable plant."
+   },
+   {
+    "heading": "Blanket depth",
+    "body": "A rising blanket needs more return, less load or better settling. Look at return concentration and blanket together."
+   },
+   {
+    "heading": "State-point analysis",
+    "body": "It compares solids coming in with how fast they can settle. It shows whether the clarifier or the return rate is the limit."
+   },
+   {
+    "heading": "Ammonia-based control",
+    "body": "Air is set to meet the ammonia load, which saves energy."
+   },
+   {
+    "heading": "After a washout",
+    "body": "Lower the flow if you can, cut wasting and rebuild solids."
+   }
+  ],
+  "examTips": [
+   "Check the instrument before you act on a strange value.",
+   "High return can hurt if it pushes too much flow through the clarifier.",
+   "If BOD is used up before denitrification, add a carbon source."
+  ],
+  "formulaHint": "Sludge age (days) = lb solids in the system ÷ lb solids leaving per day; WAS (MGD) = lb/day to waste ÷ (WAS mg/L × 8.34)."
+ },
+ "Anaerobic sludge digestion": {
+  "title": "Anaerobic sludge digestion",
+  "intro": "Grade IV adds gas production, heat value and biosolids rules.",
+  "keyPoints": [
+   {
+    "heading": "Stable loading",
+    "body": "Overfeeding lets acid formers outrun methane formers. Gas falls and acids rise."
+   },
+   {
+    "heading": "Mixing and heat",
+    "body": "Poor mixing leaves dead zones and shortens the real detention time."
+   },
+   {
+    "heading": "Alkalinity",
+    "body": "Bicarbonate adds alkalinity directly. Lime reacts with carbon dioxide and can cause vacuum and scale."
+   },
+   {
+    "heading": "Pathogen rules",
+    "body": "For Class B by digestion, the time and temperature are 15 days at 35 to 55°C, or 60 days at 20°C."
+   },
+   {
+    "heading": "Struvite and relief valves",
+    "body": "Struvite forms where pH rises, such as pumps and elbows. The pressure and vacuum valve protects the cover both ways."
+   }
+  ],
+  "examTips": [
+   "Methane has about 1,000 Btu per cubic foot. Digester gas, about 65 percent methane, has about 600 to 650.",
+   "Typical gas yield is 12 to 18 cubic feet per pound of volatile solids destroyed.",
+   "Never let air into the gas system."
+  ],
+  "formulaHint": "Gas (ft³/day) = lb VS destroyed × ft³/lb; heat (Btu/day) = ft³/day × Btu/ft³; VS destroyed = VS fed × % reduction."
+ },
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "Reuse limits are stricter than discharge limits. Know both.",
+  "keyPoints": [
+   {
+    "heading": "Recycled water CT",
+    "body": "Disinfected tertiary water using chlorine needs a CT of at least 450 mg-min/L and a modal contact time of at least 90 minutes at peak dry weather design flow."
+   },
+   {
+    "heading": "Modal contact time",
+    "body": "It is when the most tracer leaves the tank. Short-circuiting makes it shorter than the calculated detention time."
+   },
+   {
+    "heading": "Coliform limits for tertiary reuse",
+    "body": "The 7-day median may not exceed 2.2 per 100 mL. One sample in 30 days may exceed 23. No sample may exceed 240."
+   },
+   {
+    "heading": "Ultraviolet",
+    "body": "Reuse guidelines used in California call for 100 mJ/cm² after media filters and 80 after membranes. Sleeve fouling and low transmittance cut the dose."
+   },
+   {
+    "heading": "Dechlorination",
+    "body": "In theory, 0.9 mg/L of sulfur dioxide removes 1 mg/L of chlorine. Operators often use 1 to 1."
+   }
+  ],
+  "examTips": [
+   "Total residual is free plus combined.",
+   "Secondary limits are 30 mg/L as a 30-day average and 45 mg/L as a 7-day average for BOD and suspended solids.",
+   "Compare options by dose, cost, safety and byproducts."
+  ],
+  "formulaHint": "CT = total chlorine residual × modal contact time; chlorine cost = lb/day × $/lb."
+ },
+ "Tertiary treatment and water reclamation and reuse": {
+  "title": "Tertiary treatment and water reclamation and reuse",
+  "intro": "California's recycled water rules are in Title 22. Learn the uses and the limits.",
+  "keyPoints": [
+   {
+    "heading": "Turbidity after media filters",
+    "body": "It may not average more than 2 NTU in 24 hours, exceed 5 NTU more than 5 percent of the time, or exceed 10 NTU at any time."
+   },
+   {
+    "heading": "Turbidity after membranes",
+    "body": "It may not exceed 0.2 NTU more than 5 percent of the time in 24 hours, or 0.5 NTU at any time."
+   },
+   {
+    "heading": "Match water to use",
+    "body": "Parks, playgrounds, school yards and home landscaping need disinfected tertiary water. Uses with less contact may accept disinfected secondary water."
+   },
+   {
+    "heading": "Monitoring",
+    "body": "A continuous turbidity meter and recorder is required. If it fails, grab samples can be used for up to 24 hours."
+   },
+   {
+    "heading": "Keeping systems apart",
+    "body": "Purple pipe, signs and cross-connection tests protect drinking water. An approved engineering report describes how the system will meet the rules."
+   }
+  ],
+  "examTips": [
+   "Backwash on head loss or turbidity, not only on the clock.",
+   "More public contact means stricter treatment.",
+   "Send off-spec water to storage or disposal, never to users."
+  ],
+  "formulaHint": "Filtration rate (gpm/ft²) = gpm ÷ ft²; backwash volume (gal) = gpm/ft² × ft² × minutes."
+ },
+ "Sludge handling and process evaluation": {
+  "title": "Sludge handling and process evaluation",
+  "intro": "Judge each step by solids captured, cake dryness and cost.",
+  "keyPoints": [
+   {
+    "heading": "Thickening",
+    "body": "It cuts volume, so digesters stay warmer and hold solids longer."
+   },
+   {
+    "heading": "Conditioning",
+    "body": "Polymer binds solids and releases water. Too little gives a wet cake. Too much wastes money and can blind a belt."
+   },
+   {
+    "heading": "Capture",
+    "body": "Low capture sends solids back to the front of the plant in the centrate or filtrate."
+   },
+   {
+    "heading": "Biosolids",
+    "body": "Class B sites have access limits: 1 year where public contact is high and 30 days where it is low. Apply at a rate that meets the crop's nitrogen need."
+   },
+   {
+    "heading": "Alkaline stabilization",
+    "body": "Raise pH to 12 for 2 hours and keep it at 11.5 or higher for 22 more hours without adding more."
+   }
+  ],
+  "examTips": [
+   "When solids in and out do not match, suspect the measurements first.",
+   "Include recycle streams in the plant load.",
+   "Compare choices per dry ton."
+  ],
+  "formulaHint": "Dry tons = wet tons × % solids; polymer (lb/dry ton) = lb polymer ÷ dry tons; capture (%) = solids in cake ÷ solids fed × 100."
+ },
+ "Supervision and management": {
+  "title": "Supervision and management",
+  "intro": "Expect questions on budgets, training, records and state rules.",
+  "keyPoints": [
+   {
+    "heading": "Plant classes",
+    "body": "For activated sludge, Class III is 5 MGD or less, Class IV is over 5 up to 20 MGD, and Class V is over 20 MGD."
+   },
+   {
+    "heading": "Change of chief",
+    "body": "The owner must notify the state in writing within 30 days of a new chief plant operator."
+   },
+   {
+    "heading": "Reporting",
+    "body": "Standard permit conditions call for an oral report within 24 hours of a serious noncompliance and a written one within 5 days."
+   },
+   {
+    "heading": "Budgets",
+    "body": "Operating budgets cover yearly costs such as power and chemicals. Capital budgets cover long-lived assets."
+   },
+   {
+    "heading": "People",
+    "body": "Correct performance early, clearly and in private. Discipline moves in documented steps."
+   }
+  ],
+  "examTips": [
+   "Repair in house or contract out: compare cost, skill and downtime.",
+   "Written procedures keep shifts consistent.",
+   "Drills find the weak points in an emergency plan."
+  ],
+  "formulaHint": "Energy cost = kW × hours × $/kWh; budget variance (%) = (actual − budget) ÷ budget × 100."
+ },
+ "Activated sludge and process control": {
+  "title": "Activated sludge and process control",
+  "intro": "These calculations turn lab results into wasting, return and air decisions.",
+  "keyPoints": [
+   {
+    "heading": "Solids inventory",
+    "body": "Multiply basin volume in MG by MLSS and 8.34. Include the clarifier if the question defines sludge age that way."
+   },
+   {
+    "heading": "Wasting",
+    "body": "Find pounds to remove for the target sludge age, subtract what leaves in the effluent, then turn pounds into flow."
+   },
+   {
+    "heading": "Return rate",
+    "body": "A mass balance around the clarifier links return flow to mixed liquor and return concentrations."
+   },
+   {
+    "heading": "Change problems",
+    "body": "Work out the current value, then the target. The difference is the change."
+   }
+  ],
+  "examTips": [
+   "Use MLVSS for F/M and usually MLSS for sludge age.",
+   "WAS concentration is much higher than MLSS. Do not mix them up.",
+   "Answer in the unit asked: MGD, gpd or gpm."
+  ],
+  "formulaHint": "Inventory (lb) = MG × MLSS × 8.34; return flow = Q × MLSS ÷ (RAS − MLSS); WAS lb/day = inventory ÷ target sludge age − effluent lb/day."
+ },
+ "Sludge thickening and dewatering": {
+  "title": "Sludge thickening and dewatering",
+  "intro": "These problems follow solids through thickeners, belts and centrifuges.",
+  "keyPoints": [
+   {
+    "heading": "Volume after thickening",
+    "body": "The pounds of dry solids stay the same, so volume falls as percent solids rises."
+   },
+   {
+    "heading": "Loading",
+    "body": "Solids loading uses pounds per day over area. Hydraulic loading uses gallons per day over area."
+   },
+   {
+    "heading": "Polymer",
+    "body": "Dose is pounds of active polymer per dry ton of solids."
+   },
+   {
+    "heading": "Capture",
+    "body": "Compare solids in the cake with solids fed."
+   }
+  ],
+  "examTips": [
+   "Going from 2 to 4 percent solids cuts the volume about in half.",
+   "Work in dry solids first, then turn them into wet cake.",
+   "Check whether polymer strength is given as active or as delivered."
+  ],
+  "formulaHint": "V1 × %1 = V2 × %2; dry solids (lb/day) = gpd × 8.34 × % solids; efficiency (%) = (in − out) ÷ in × 100."
+ },
+ "Nitrification and BOD": {
+  "title": "Nitrification and BOD",
+  "intro": "These problems cover oxygen demand, alkalinity and nitrogenous BOD.",
+  "keyPoints": [
+   {
+    "heading": "Nitrogenous demand",
+    "body": "Each pound of ammonia nitrogen needs about 4.6 pounds of oxygen."
+   },
+   {
+    "heading": "Alkalinity",
+    "body": "Each pound of ammonia nitrogen uses about 7.1 pounds of alkalinity as calcium carbonate. Denitrification gives back about half."
+   },
+   {
+    "heading": "Total oxygen",
+    "body": "Add the carbon demand to the nitrogen demand."
+   },
+   {
+    "heading": "BOD tests",
+    "body": "Leave out bottles that used less than 2 mg/L or ended below 1 mg/L."
+   }
+  ],
+  "examTips": [
+   "Leave about 50 to 100 mg/L of alkalinity in the effluent to protect pH.",
+   "Use nitrogen as N, not as ammonia.",
+   "Check whether the question gives BOD removed or BOD applied."
+  ],
+  "formulaHint": "Alkalinity needed = 7.1 × mg/L ammonia N; nitrogenous demand = 4.6 × mg/L; lb/day = MGD × mg/L × 8.34."
+ },
+ "Loading rates and tertiary": {
+  "title": "Loading rates and tertiary",
+  "intro": "Loading problems compare the work given to a unit with its size.",
+  "keyPoints": [
+   {
+    "heading": "Hydraulic loading",
+    "body": "Use total flow, including recirculation, over surface area."
+   },
+   {
+    "heading": "Organic loading",
+    "body": "Use pounds of BOD over volume or area. Recirculation is usually left out."
+   },
+   {
+    "heading": "Filters",
+    "body": "Divide gpm by filter area. Take off any filter that is out of service."
+   },
+   {
+    "heading": "Backwash share",
+    "body": "Compare wash water used with water produced."
+   }
+  ],
+  "examTips": [
+   "Read the units asked. They tell you what to divide.",
+   "Peak and average flows give different answers.",
+   "For round tanks, find the area from the diameter first."
+  ],
+  "formulaHint": "Hydraulic loading = gpd ÷ ft²; organic loading = lb/day ÷ 1,000 ft³ or ÷ acre; backwash (%) = backwash volume ÷ volume filtered × 100."
+ },
+ "Pumping efficiency and infiltration": {
+  "title": "Pumping efficiency and infiltration",
+  "intro": "These problems cover power, cost and clear water in the sewer.",
+  "keyPoints": [
+   {
+    "heading": "Power chain",
+    "body": "Water horsepower is the useful work. Brake horsepower is what the pump needs. Motor power is what you buy."
+   },
+   {
+    "heading": "Cost",
+    "body": "Turn horsepower into kilowatts, then multiply by hours and price."
+   },
+   {
+    "heading": "Infiltration",
+    "body": "Compare dry-weather night flow with wet-season night flow."
+   },
+   {
+    "heading": "Inflow",
+    "body": "Compare flow during rain with dry flow at the same hour."
+   }
+  ],
+  "examTips": [
+   "Efficiency always makes the power you buy larger. Divide by it.",
+   "Use total dynamic head, not just the lift.",
+   "Overall efficiency is pump times motor."
+  ],
+  "formulaHint": "Water hp = gpm × ft ÷ 3,960; motor hp = water hp ÷ (pump eff × motor eff); $ = hp × 0.746 × hours × $/kWh; I/I = wet flow − dry flow."
+ }
+}

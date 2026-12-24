@@ -1,0 +1,329 @@
+{
+ "Chemical Treatment and Addition": {
+  "title": "Chemical Treatment and Addition",
+  "intro": "Class A questions ask why a dose is failing, not only what the dose should be.",
+  "keyPoints": [
+   {
+    "heading": "The disinfection balance",
+    "body": "More chlorine and more time improve CT but raise byproducts. Remove organic precursors first, improve baffling, and check CT at peak flow, lowest temperature and highest pH."
+   },
+   {
+    "heading": "Changing disinfection",
+    "body": "Before a major change, prepare a disinfection profile and benchmark, and show the state how the change affects protection. Never trade required CT for lower byproducts."
+   },
+   {
+    "heading": "Fluoride",
+    "body": "The ion-selective electrode reads fluoride against standards. A buffer holds ionic strength steady and frees fluoride from aluminum and iron."
+   },
+   {
+    "heading": "Metering pumps",
+    "body": "A diaphragm pump moves a set volume on every stroke, so its output changes little with pressure. If it loses prime again and again, look for air leaks on the suction side. Prove the feed with a calibration cylinder."
+   },
+   {
+    "heading": "Florida limits to know",
+    "body": "Chlorine and chloramines have a maximum residual of 4.0 mg/L in Florida. Chlorine dioxide is limited to 0.8 mg/L and bromate to 0.010 mg/L."
+   }
+  ],
+  "examTips": [
+   "Find demand first: dose equals demand plus residual.",
+   "For a feed rate, multiply flow in MGD by dose in mg/L by 8.34, then correct for product strength."
+  ]
+ },
+ "Clarification and Sedimentation": {
+  "title": "Clarification and Sedimentation",
+  "intro": "Expect a basin problem with a short list of causes. Separate flow problems from chemical problems.",
+  "keyPoints": [
+   {
+    "heading": "Settling problems",
+    "body": "Uneven inlet gates or weirs overload one basin. Sludge left too long becomes septic and rises. Good settled water with poor filtered water points to the filters."
+   },
+   {
+    "heading": "Mixing energy",
+    "body": "Rapid mix is short and strong. Flocculation is slow and tapers down so large floc does not shear. Cold water slows both reaction and settling, so doses or times often rise in winter."
+   },
+   {
+    "heading": "Overflow rate",
+    "body": "Surface overflow rate compares flow with basin surface area. If flow doubles while basin dimensions stay the same, the overflow rate doubles and detention time is cut in half, so more fine floc may escape."
+   },
+   {
+    "heading": "Detention and short-circuiting",
+    "body": "Calculated detention time gives the average time water spends in the basin. Wind, density currents, or poor baffling can send some of the flow to the outlet early, giving that water less time to settle."
+   },
+   {
+    "heading": "Weir loading",
+    "body": "Weir loading compares flow with the length of the outlet weir. Too much flow per foot of weir can create upward currents near the outlet that lift light floc into the settled water."
+   }
+  ],
+  "examTips": [
+   "If the jar settles well and the basin does not, look at flow patterns before you change the dose.",
+   "Surface overflow rate is flow divided by surface area. Depth is not part of it."
+  ]
+ },
+ "Coagulation and Flocculation": {
+  "title": "Coagulation and Flocculation",
+  "intro": "This area covers how coagulant works and how to correct it when the source water changes.",
+  "keyPoints": [
+   {
+    "heading": "Charge control",
+    "body": "Zeta potential and streaming current show how much charge is left on particles. Near zero means good neutralization. Too much coagulant reverses the charge, and turbidity rises again."
+   },
+   {
+    "heading": "Enhanced coagulation",
+    "body": "Lower pH and more coagulant remove more natural organic matter. High alkalinity makes this harder. Plan for more sludge and for raising the pH again before distribution."
+   },
+   {
+    "heading": "Coagulation",
+    "body": "Alum and ferric salts neutralize the negative charge on fine particles. They also use up alkalinity. If floc fails after a storm, check alkalinity and pH as well as dose, and run jar tests."
+   },
+   {
+    "heading": "Jar-test interpretation",
+    "body": "Jar tests simulate plant mixing and settling in small raw-water samples so operators can compare doses and pH conditions before adjusting the plant feed. The lowest settled turbidity indicates the best result among the conditions tested. If turbidity rises at a higher dose, overfeeding may have made the particles repel one another again."
+   },
+   {
+    "heading": "Gentle flocculation",
+    "body": "Slow stirring brings destabilized particles into contact so they can form larger clumps called floc. Too much mixing force can break fragile floc into smaller pieces."
+   }
+  ],
+  "examTips": [
+   "Alum uses about 0.5 mg/L of alkalinity for each 1 mg/L added.",
+   "Overdosing can reverse the charge and make settled water cloudy again."
+  ]
+ },
+ "Facility Management": {
+  "title": "Facility Management",
+  "intro": "A Class A operator plans money, people and equipment as well as treatment.",
+  "keyPoints": [
+   {
+    "heading": "Planning and budgets",
+    "body": "An operations plan keeps practice the same across shifts. A capital plan ranks major projects over several years. Life-cycle cost includes purchase, energy, maintenance and disposal."
+   },
+   {
+    "heading": "Ranking work",
+    "body": "Rank equipment by how badly a failure would hurt health or compliance. Disinfection, filtration and compliance instruments come first."
+   },
+   {
+    "heading": "Asset management",
+    "body": "Rank assets by condition and by the harm a failure would do. Remove single points of failure on critical feeds first."
+   },
+   {
+    "heading": "Budget and responsibility",
+    "body": "Fund compliance and safety first. You may delegate work, but you still answer for the result."
+   },
+   {
+    "heading": "Florida staffing",
+    "body": "A Class A conventional plant above 5 MGD is staffed 24 hours a day, 7 days a week. The lead operator must hold a license at least as high as the plant's class."
+   }
+  ],
+  "examTips": [
+   "Compare cost per thousand gallons, not total cost, when flow changes from year to year.",
+   "A backlog that keeps growing is a sign of too few people or poor planning."
+  ]
+ },
+ "Filtration": {
+  "title": "Filtration",
+  "intro": "Read turbidity and head loss together. They tell different stories about the same filter.",
+  "keyPoints": [
+   {
+    "heading": "Reading a filter profile",
+    "body": "Look for a ripening spike, a long flat period, then breakthrough. A tall spike suggests a poor backwash or no filter-to-waste. A short run suggests poor settling or damaged media."
+   },
+   {
+    "heading": "Filter condition",
+    "body": "Bed expansion of about 20 to 30 percent is common during backwash. Cracks, mudballs and media pulling from the walls show poor cleaning. Air scour or surface wash before the water rinse helps."
+   },
+   {
+    "heading": "The filter run",
+    "body": "A clean filter passes some particles until it ripens. Head loss then rises as solids collect. Backwash on time, high head loss or rising turbidity, whichever comes first. Waiting too long invites breakthrough or air binding."
+   },
+   {
+    "heading": "Backwash rate",
+    "body": "Too little flow leaves dirt and mudballs behind. Too much carries media over the troughs. Watch bed expansion and the clarity of the wash water."
+   },
+   {
+    "heading": "Filter monitoring",
+    "body": "Every filter is monitored on its own because one bad filter can hide inside good combined water."
+   }
+  ],
+  "examTips": [
+   "Turbidity that rises while head loss is low points to breakthrough or a poor coagulant dose.",
+   "Mudballs and cracks point to weak backwashing."
+  ]
+ },
+ "Laboratory Sampling, Analysis and Interpretation": {
+  "title": "Laboratory Sampling, Analysis and Interpretation",
+  "intro": "Know what a quality-control result means before you act on the sample result.",
+  "keyPoints": [
+   {
+    "heading": "Quality control",
+    "body": "Blanks find contamination. Duplicates measure precision. Spikes measure recovery in your water. A known control sample checks the method. Look at all four before you accept a batch."
+   },
+   {
+    "heading": "If a check fails",
+    "body": "Results since the last good check are in doubt. Stop, find the cause, recalibrate and rerun the samples if they are still within holding time."
+   },
+   {
+    "heading": "Interferences",
+    "body": "Oxidized manganese can look like chlorine in the DPD test. Turbidity adds to apparent color. Know the correction for each method."
+   },
+   {
+    "heading": "Detection limits",
+    "body": "The method detection limit is the smallest amount that can be told apart from a blank. Report a lower result as below the limit, not as zero."
+   },
+   {
+    "heading": "Surrogates",
+    "body": "UV254 tracks organic matter that forms byproducts. Turbidity tracks particle removal. Conductance tracks dissolved solids."
+   }
+  ],
+  "examTips": [
+   "A blank finds contamination, a duplicate checks precision and a spike checks recovery.",
+   "Rerun the check standard before you report any result from a failed batch."
+  ]
+ },
+ "Process Control": {
+  "title": "Process Control",
+  "intro": "These questions give you a trend or an alarm and ask what it means.",
+  "keyPoints": [
+   {
+    "heading": "Control loops",
+    "body": "Set alarm limits, check signals for bad values, and define what happens on failure. Know which valves fail open and which fail closed."
+   },
+   {
+    "heading": "Pump and system curves",
+    "body": "A pump runs where its head-capacity curve crosses the system curve. Throttling raises system head and moves the point left. A worn impeller lowers the pump curve."
+   },
+   {
+    "heading": "Drift in instruments",
+    "body": "Online analyzers foul and drift. Compare them with grab samples, clean, then recalibrate. Old mechanical meters usually read low."
+   },
+   {
+    "heading": "Plant evaluation",
+    "body": "A comprehensive performance evaluation finds what limits the plant: design, operation, maintenance or administration. Many fixes need no new construction."
+   },
+   {
+    "heading": "Compliance instruments",
+    "body": "If a filter turbidimeter fails, take grab samples every four hours and repair it within five working days. Fix it before any instrument that is only for convenience."
+   }
+  ],
+  "examTips": [
+   "Confirm the instrument with a grab sample before you change the process.",
+   "Change one setting at a time, and wait long enough to see the effect."
+  ]
+ },
+ "Safety and Security": {
+  "title": "Safety and Security",
+  "intro": "Choose the answer that protects people first, then the process.",
+  "keyPoints": [
+   {
+    "heading": "Safety programs",
+    "body": "Permit spaces need testing, ventilation, an attendant and rescue plans. Arc-flash rules control work near live panels. A safety program works when hazards are corrected and the fix is checked."
+   },
+   {
+    "heading": "Confined spaces and chemicals",
+    "body": "Test the air before entry: oxygen first, then flammable gas, then toxic gas. Never store acid with hypochlorite, because mixing releases chlorine gas. Safety data sheets must be available on every shift."
+   },
+   {
+    "heading": "Chlorine gas leaks",
+    "body": "Chlorine gas is dense and irritating. It can build up in a closed room with poor air movement, putting workers inside at greater risk than they would face in open air, where the gas disperses more readily."
+   },
+   {
+    "heading": "Safety versus security",
+    "body": "Safety focuses on preventing accidental harm to people and property. Security focuses on preventing unauthorized access, tampering, and other deliberate harm."
+   },
+   {
+    "heading": "Florida emergencies",
+    "body": "Signs of sabotage at a water system must be reported to the State Warning Point within two hours. Community systems serving 350 or more people need a written emergency plan, and it must cover hurricanes."
+   }
+  ],
+  "examTips": [
+   "A person who tries a rescue without equipment often becomes the second victim.",
+   "Practice the emergency plan. A plan that nobody has tried often fails."
+  ]
+ },
+ "Residuals Disposal": {
+  "title": "Residuals Disposal",
+  "intro": "Everything removed from the water has to go somewhere, and the plant must account for it.",
+  "keyPoints": [
+   {
+    "heading": "Main solid residuals",
+    "body": "The main solid residuals are sludge that settles in sedimentation basins and solids washed out of filters during backwashing. Gases released during aeration are not solid waste."
+   },
+   {
+    "heading": "Backwash water and recovery",
+    "body": "Spent backwash water can carry captured solids and organisms back into treatment, adding to the plant’s treatment load. A recovery basin lets solids settle, but clearer water can still contain organisms and chemicals. Review is needed before returning it to the process."
+   },
+   {
+    "heading": "Dewatering and drying beds",
+    "body": "Dewatering removes water, reducing the weight and volume of sludge to haul or landfill. On drying beds, water drains and evaporates, leaving drier residuals. Dewatering does not by itself adjust sludge pH for discharge."
+   },
+   {
+    "heading": "Daily solids loading",
+    "body": "Daily solids loading is the weight of solids sent to sludge handling each day, not the total weight of the wet sludge. It depends on both the solids concentration and the sludge flow rate. At 1,200 mg/L and 0.6 MGD, the load is about 6,005 lb/day."
+   },
+   {
+    "heading": "Return flows",
+    "body": "Send recycled backwash water back ahead of the coagulant feed at a slow, steady rate. A large slug can upset coagulation and bring back concentrated cysts."
+   }
+  ],
+  "examTips": [
+   "Thickening from 1 percent to 4 percent solids cuts sludge volume to one quarter.",
+   "Track dry tons per million gallons. A jump means a source or dose change."
+  ]
+ },
+ "Regulations": {
+  "title": "Regulations",
+  "intro": "DEP rules can appear on any Florida exam. Learn the numbers and the deadlines.",
+  "keyPoints": [
+   {
+    "heading": "License renewal",
+    "body": "Florida licenses renew every two years, and each period ends April 30 of an odd-numbered year. Class A and B treatment operators need 2 CEUs. Ten classroom hours equal one CEU."
+   },
+   {
+    "heading": "Reports and records",
+    "body": "The monthly operation report is due within 10 days after the month ends. Keep those reports and chemical results 10 years, bacteriological results 5 years, and lead and copper records 12 years."
+   },
+   {
+    "heading": "Calls to the Department",
+    "body": "A breakdown that will affect finished water must be phoned in by noon of the next business day. Speak directly to a person for abnormal color, odor or taste."
+   },
+   {
+    "heading": "Public notice",
+    "body": "Tier 1 notice goes out within 24 hours, for example when nitrate is above its limit. Tier 2 notice is due within 30 days and is repeated every three months while the violation continues."
+   },
+   {
+    "heading": "Limits",
+    "body": "Total trihalomethanes 0.080 mg/L, haloacetic acids 0.060 mg/L, arsenic 0.010 mg/L and nitrate 10 mg/L as nitrogen."
+   }
+  ],
+  "examTips": [
+   "A Class A license requires an active Class B license and 5 years, or 10,400 hours, of experience.",
+   "This exam has 100 questions and a three-hour limit."
+  ]
+ },
+ "Math": {
+  "title": "Math",
+  "intro": "Class A math often joins two steps, such as a tank volume and then a feed rate.",
+  "keyPoints": [
+   {
+    "heading": "Flow conversions",
+    "body": "A day has 1,440 minutes, and 1 MGD is 1,000,000 gallons per day. Converting to gallons per minute gives about 694 gpm for each MGD."
+   },
+   {
+    "heading": "Dose and daily mass",
+    "body": "A dose in mg/L describes the amount of chemical per unit volume of water, while lb/day describes the mass a feeder must deliver each day. At a fixed dose, doubling the flow doubles the daily chemical mass."
+   },
+   {
+    "heading": "Cylindrical tank volume",
+    "body": "For a cylindrical tank, multiply 0.785 by the diameter squared and the water depth to find the water volume in cubic feet when both dimensions are in feet. Multiply by 7.48 gallons per cubic foot to express the volume in gallons."
+   },
+   {
+    "heading": "Plan the steps",
+    "body": "List what you need last, then work back to what you have."
+   }
+  ],
+  "examTips": [
+   "Write the units next to every number and cancel them before you calculate.",
+   "Round only at the last step."
+  ],
+  "formulaHint": "lb/day = MGD x mg/L x 8.34"
+ }
+}

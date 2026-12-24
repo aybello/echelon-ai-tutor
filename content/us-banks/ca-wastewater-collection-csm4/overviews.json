@@ -1,0 +1,98 @@
+{
+ "Operations and maintenance": {
+  "title": "Operations and maintenance",
+  "intro": "Grade 4 is the manager level: 85 questions, with 28 percent in this area. Judge programs, not single jobs.",
+  "keyPoints": [
+   {
+    "heading": "Results over activity",
+    "body": "Fewer spills, fewer repeats and faster response show success. Feet cleaned alone does not."
+   },
+   {
+    "heading": "Condition program",
+    "body": "Set the next inspection by material, age, condition and the harm a failure would do."
+   },
+   {
+    "heading": "Capacity",
+    "body": "Use flow monitoring and a model to see if new development can be accepted. Study infiltration and inflow before you enlarge pipes."
+   },
+   {
+    "heading": "Repair or contract",
+    "body": "Compare skill, downtime, risk and total cost."
+   },
+   {
+    "heading": "After an event",
+    "body": "Hold a review, assign each action to a person with a date, and check that it is done."
+   }
+  ],
+  "examTips": [
+   "Rising wet-weather spills call for an infiltration and inflow study.",
+   "Rank repairs by likelihood times consequence.",
+   "Support an equipment purchase with workload and downtime data."
+  ],
+  "formulaHint": "Peak wet-weather factor = peak wet flow ÷ average dry flow; remaining capacity = full flow − peak flow."
+ },
+ "Collection system management": {
+  "title": "Collection system management",
+  "intro": "This is the largest Grade 4 area, 39 percent. It covers money, contracts, people and the public.",
+  "keyPoints": [
+   {
+    "heading": "Budgets",
+    "body": "Build them from workload, condition and risk. If cuts are requested, explain the effect and offer a plan based on risk."
+   },
+   {
+    "heading": "Buying and contracts",
+    "body": "Compare quotes on the same scope. If a required item is missing, have it corrected before you award. Watch scope, schedule, cost and inspection."
+   },
+   {
+    "heading": "Supervising people",
+    "body": "Give feedback that is specific, timely and private. Handle grievances under the labor agreement, with no retaliation."
+   },
+   {
+    "heading": "Public and media",
+    "body": "Give early notice of work. In a spill, give confirmed facts, what people should do and the next update time."
+   },
+   {
+    "heading": "Grants and data",
+    "body": "Check match, reporting work and fit before you apply. Good CMMS and GIS data make budgets and audits easier."
+   }
+  ],
+  "examTips": [
+   "Life-cycle cost beats lowest price.",
+   "Set service standards, measure them and coach to them.",
+   "For a new rule, first find what it changes, then plan staff, money and dates."
+  ],
+  "formulaHint": "Variance (%) = (actual − budget) ÷ budget × 100; staff needed = yearly work hours ÷ productive hours per person; payback = cost ÷ yearly savings."
+ },
+ "Safety and regulations": {
+  "title": "Safety and regulations",
+  "intro": "This area is 33 percent. A manager is accountable for the program and for certified data.",
+  "keyPoints": [
+   {
+    "heading": "Statewide sewer order",
+    "body": "Order 2022-0103-DWQ requires a sewer system management plan, spill response, monitoring and reporting."
+   },
+   {
+    "heading": "Plan dates",
+    "body": "Audit the management plan at least every three years. Update it at least every six years, with approval by the governing board at a public meeting."
+   },
+   {
+    "heading": "Reporting dates",
+    "body": "Annual Reports are due by April 1. A certified spill report can be amended within 90 days of the spill end."
+   },
+   {
+    "heading": "Volume estimates",
+    "body": "Use flow rate and time, or measured area and depth. Keep photos and notes. Never pick a number because it is small."
+   },
+   {
+    "heading": "Safety leadership",
+    "body": "Spend first on the highest risks. Involve crews in writing rules. Check that fixes work."
+   }
+  ],
+  "examTips": [
+   "Where two rules overlap, follow the stricter one.",
+   "Only the Legally Responsible Official certifies reports.",
+   "Add safety results to management reviews."
+  ],
+  "formulaHint": "Spill volume (gal) = area (ft²) × average depth (ft) × 7.48; air changes per hour = blower cfm × 60 ÷ space volume (ft³)."
+ }
+}

@@ -74,7 +74,8 @@ describe("bounded external overlay runtime", () => {
     expect(source).not.toContain(doc.additions[0].example.prompt);
     expect(source).not.toContain("committedOverlayDocuments");
     expect(source).not.toContain("enumerateOverlayDocuments");
-    expect(source.length).toBeLessThan(300000);
+    // Room for the course catalogue, which this bundle includes. Overlay documents are far larger.
+    expect(source.length).toBeLessThan(320000);
     const buildScript = readFileSync("scripts/buildServer.ts", "utf8");
     expect(buildScript.indexOf('resolve("dist/interactive-content/overlays")')).toBeLessThan(buildScript.indexOf('writeInteractiveArtifactManifest(resolve('));
   });

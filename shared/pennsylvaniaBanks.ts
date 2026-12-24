@@ -125,6 +125,31 @@ export const US_STATE_PRACTICE_BANKS = [
   { courseKey: "vt-water-distribution", label: "Vermont Water Distribution Operator (Class D)", track: "water-distribution", count: 250, conceptualCount: 190, stateCode: "VT", stateName: "Vermont" },
   { courseKey: "vt-wastewater-treatment", label: "Vermont Wastewater Treatment Operator (Domestic I-V)", track: "wastewater-treatment", count: 250, conceptualCount: 189, stateCode: "VT", stateName: "Vermont" },
   { courseKey: "vt-wastewater-collection", label: "Vermont Wastewater Collection Operator (NEWEA voluntary)", track: "wastewater-collection", count: 250, conceptualCount: 187, stateCode: "VT", stateName: "Vermont" },
+  // California grades added December 24, 2026 so every state grade has its own course.
+  { courseKey: "ca-water-treatment-t2", label: "California Water Treatment Grade T2", track: "water-treatment", count: 500, conceptualCount: 350, stateCode: "CA", stateName: "California" },
+  { courseKey: "ca-water-treatment-t3", label: "California Water Treatment Grade T3", track: "water-treatment", count: 500, conceptualCount: 350, stateCode: "CA", stateName: "California" },
+  { courseKey: "ca-water-treatment-t4", label: "California Water Treatment Grade T4", track: "water-treatment", count: 500, conceptualCount: 350, stateCode: "CA", stateName: "California" },
+  { courseKey: "ca-water-treatment-t5", label: "California Water Treatment Grade T5 (Oral Exam Review)", track: "water-treatment", count: 500, conceptualCount: 350, stateCode: "CA", stateName: "California" },
+  { courseKey: "ca-water-distribution-d2", label: "California Water Distribution Grade D2", track: "water-distribution", count: 500, conceptualCount: 350, stateCode: "CA", stateName: "California" },
+  { courseKey: "ca-water-distribution-d3", label: "California Water Distribution Grade D3", track: "water-distribution", count: 500, conceptualCount: 350, stateCode: "CA", stateName: "California" },
+  { courseKey: "ca-water-distribution-d4", label: "California Water Distribution Grade D4", track: "water-distribution", count: 500, conceptualCount: 350, stateCode: "CA", stateName: "California" },
+  { courseKey: "ca-water-distribution-d5", label: "California Water Distribution Grade D5", track: "water-distribution", count: 500, conceptualCount: 350, stateCode: "CA", stateName: "California" },
+  { courseKey: "ca-wastewater-treatment-i", label: "California Wastewater Treatment Operator, Grade I", track: "wastewater-treatment", count: 500, conceptualCount: 350, stateCode: "CA", stateName: "California" },
+  { courseKey: "ca-wastewater-treatment-iv", label: "California Wastewater Treatment Operator, Grade IV", track: "wastewater-treatment", count: 500, conceptualCount: 350, stateCode: "CA", stateName: "California" },
+  { courseKey: "ca-wastewater-treatment-v", label: "California Wastewater Treatment Operator, Grade V", track: "wastewater-treatment", count: 500, conceptualCount: 350, stateCode: "CA", stateName: "California" },
+  { courseKey: "ca-wastewater-collection-csm2", label: "California Collection System Maintenance Grade 2", track: "wastewater-collection", count: 500, conceptualCount: 350, stateCode: "CA", stateName: "California" },
+  { courseKey: "ca-wastewater-collection-csm3", label: "California Collection System Maintenance Grade 3", track: "wastewater-collection", count: 500, conceptualCount: 350, stateCode: "CA", stateName: "California" },
+  { courseKey: "ca-wastewater-collection-csm4", label: "California Collection System Maintenance Grade 4", track: "wastewater-collection", count: 500, conceptualCount: 350, stateCode: "CA", stateName: "California" },
+  // Florida classes and levels added December 24, 2026 so every DEP license exam has its own course.
+  { courseKey: "fl-water-treatment-d", label: "Florida Drinking Water Treatment Class D", track: "water-treatment", count: 500, conceptualCount: 350, stateCode: "FL", stateName: "Florida" },
+  { courseKey: "fl-water-treatment-b", label: "Florida Drinking Water Treatment Class B", track: "water-treatment", count: 500, conceptualCount: 350, stateCode: "FL", stateName: "Florida" },
+  { courseKey: "fl-water-treatment-a", label: "Florida Drinking Water Treatment Class A", track: "water-treatment", count: 500, conceptualCount: 350, stateCode: "FL", stateName: "Florida" },
+  { courseKey: "fl-water-distribution-l2", label: "Florida Water Distribution Level 2", track: "water-distribution", count: 500, conceptualCount: 350, stateCode: "FL", stateName: "Florida" },
+  { courseKey: "fl-water-distribution-l1", label: "Florida Water Distribution Level 1", track: "water-distribution", count: 500, conceptualCount: 350, stateCode: "FL", stateName: "Florida" },
+  { courseKey: "fl-wastewater-treatment-d", label: "Florida Domestic Wastewater Treatment Class D", track: "wastewater-treatment", count: 500, conceptualCount: 350, stateCode: "FL", stateName: "Florida" },
+  { courseKey: "fl-wastewater-treatment-c", label: "Florida Domestic Wastewater Treatment Class C", track: "wastewater-treatment", count: 500, conceptualCount: 350, stateCode: "FL", stateName: "Florida" },
+  { courseKey: "fl-wastewater-treatment-b", label: "Florida Domestic Wastewater Treatment Class B", track: "wastewater-treatment", count: 500, conceptualCount: 350, stateCode: "FL", stateName: "Florida" },
+  { courseKey: "fl-wastewater-treatment-a", label: "Florida Domestic Wastewater Treatment Class A", track: "wastewater-treatment", count: 500, conceptualCount: 350, stateCode: "FL", stateName: "Florida" },
 ] as const;
 export type StatePracticeCourseKey = typeof US_STATE_PRACTICE_BANKS[number]["courseKey"];
 export function statePracticeBank(key: string) { return US_STATE_PRACTICE_BANKS.find(bank => bank.courseKey === key); }

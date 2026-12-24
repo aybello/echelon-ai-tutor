@@ -191,13 +191,19 @@ describe("HomepageCourseDiscovery actual render", () => {
         }));
         expect(await page.getByRole("link", { name: "Try this course" }).getAttribute("href")).toBe("/class1-water?province=ON");
         await page.getByRole("tab", { name: "United States" }).click();
-        // California has one live water treatment course, so it is the answer
-        // straight away, with no level menu to fill in.
+        // California has a course for every treatment grade.
         await page.getByLabel("1. State").selectOption("CA");
         await page.getByLabel("2. System").selectOption("water-treatment");
-        expect(await page.locator("[data-finder-single-level]").innerText()).toContain("T1");
+        expect(await page.getByLabel("3. Level").locator("option").count()).toBe(6);
+        await page.getByLabel("3. Level").selectOption("ca-water-treatment-t3");
+        expect(await page.getByRole("link", { name: "Try this course" }).getAttribute("href")).toBe("/us/practice/ca-water-treatment-t3?country=US&state=CA");
+        // Delaware has one live water treatment course, so it is the answer
+        // straight away, with no level menu to fill in.
+        await page.getByLabel("1. State").selectOption("DE");
+        await page.getByLabel("2. System").selectOption("water-treatment");
+        expect(await page.locator("[data-finder-single-level]").innerText()).not.toBe("");
         expect(await page.getByLabel("3. Level").count()).toBe(0);
-        expect(await page.getByRole("link", { name: "Try this course" }).getAttribute("href")).toBe("/us/practice/ca-water-treatment-t1?country=US&state=CA");
+        expect(await page.getByRole("link", { name: "Try this course" }).getAttribute("href")).toBe("/us/practice/de-water-treatment?country=US&state=DE");
         // Texas has several levels, so the level menu is required.
         await page.getByLabel("1. State").selectOption("TX");
         await page.getByLabel("2. System").selectOption("water-treatment");

@@ -1,0 +1,162 @@
+{
+ "Source water": {
+  "title": "Source water",
+  "intro": "At T3 you explain why the source is changing and what the plant should do about it.",
+  "keyPoints": [
+   {
+    "heading": "Limits of flow devices",
+    "body": "Venturi and orifice meters read a pressure difference. Flow changes with the square root of that difference, not in a straight line. A flume that becomes submerged reads high unless the reading is corrected. A V-notch weir gives good detail at low flow."
+   },
+   {
+    "heading": "Well interference",
+    "body": "Two nearby wells have cones of depression that can overlap, which adds drawdown to both. Safe yield is the rate an aquifer can supply without steady decline."
+   },
+   {
+    "heading": "Well condition",
+    "body": "A sounded depth shallower than the record means the bottom is filling. Encrustation lowers specific capacity, and rehabilitation can restore some of it."
+   },
+   {
+    "heading": "Turnover",
+    "body": "In the fall the surface cools and mixes with the oxygen-poor bottom water. Iron, manganese, hydrogen sulfide and odor all rise. Before turnover, draw from above the low-oxygen layer."
+   },
+   {
+    "heading": "Corrosive water",
+    "body": "Dissolved carbon dioxide forms carbonic acid and lowers pH. Soft water with low alkalinity has little buffering, so it is often corrosive."
+   }
+  ],
+  "examTips": [
+   "A fish kill calls for protecting the intake first and naming the cause second.",
+   "When the flow meter's differential doubles, flow rises by about 1.41 times, not 2.",
+   "Off-stream storage lets a plant skip the worst raw water."
+  ],
+  "formulaHint": "Q (cfs) = A (ft²) × V (ft/s); 1 cfs = 448.8 gpm; specific capacity = gpm ÷ ft of drawdown; new flow = old flow × √(new differential ÷ old differential)."
+ },
+ "Water treatment processes": {
+  "title": "Water treatment processes",
+  "intro": "This is the largest T3 topic. Coagulation, settling and filtration all appear in troubleshooting form.",
+  "keyPoints": [
+   {
+    "heading": "Coagulation",
+    "body": "Alum and ferric salts neutralize the negative charge on fine particles. They also use up alkalinity. If floc fails after a storm, check alkalinity and pH as well as dose, and run jar tests."
+   },
+   {
+    "heading": "Mixing energy",
+    "body": "Rapid mix is short and strong. Flocculation is slow and tapers down so large floc does not shear. Cold water slows both reaction and settling, so doses or times often rise in winter."
+   },
+   {
+    "heading": "Settling problems",
+    "body": "Uneven inlet gates or weirs overload one basin. Sludge left too long becomes septic and rises. Good settled water with poor filtered water points to the filters."
+   },
+   {
+    "heading": "Filter condition",
+    "body": "Bed expansion of about 20 to 30 percent is common during backwash. Cracks, mudballs and media pulling from the walls show poor cleaning. Air scour or surface wash before the water rinse helps."
+   },
+   {
+    "heading": "Iron, manganese and byproducts",
+    "body": "Permanganate or chlorine oxidizes dissolved iron and manganese so filters can catch them. Trihalomethanes form when chlorine meets natural organic matter, so remove organics before you add chlorine."
+   }
+  ],
+  "examTips": [
+   "Compare settled turbidity with filtered turbidity to find which step is failing.",
+   "Alum uses about 0.5 mg/L of alkalinity, as calcium carbonate, for each 1 mg/L.",
+   "In a galvanic couple, the more active metal corrodes."
+  ],
+  "formulaHint": "Chlorine demand = dose − residual; blend = (Q1C1 + Q2C2) ÷ (Q1 + Q2); weir overflow rate = gpd ÷ ft of weir; surface overflow rate = gpd ÷ ft²."
+ },
+ "Operation and maintenance": {
+  "title": "Operation and maintenance",
+  "intro": "T3 asks you to connect a symptom to a cause and keep critical equipment ready.",
+  "keyPoints": [
+   {
+    "heading": "Suction head",
+    "body": "The suction head available must exceed what the pump requires. If not, water vaporizes at the impeller and causes cavitation. Warm water, high lift and long suction piping all make it worse."
+   },
+   {
+    "heading": "Pump operation",
+    "body": "Running far from the best efficiency point adds vibration and wear. A centrifugal pump draws less power at low flow, so start it against a nearly closed discharge valve and open the valve slowly."
+   },
+   {
+    "heading": "Blowers and compressors",
+    "body": "A clogged intake filter makes the machine run hot and lose output. Drain moisture and check safety valves on schedule."
+   },
+   {
+    "heading": "Standby power",
+    "body": "Weak batteries are the most common reason a generator fails to start. Test under load, not just at idle."
+   },
+   {
+    "heading": "Drift in instruments",
+    "body": "Online analyzers foul and drift. Compare them with grab samples, clean, then recalibrate. Old mechanical meters usually read low."
+   }
+  ],
+  "examTips": [
+   "Recalibrate a feeder after any change to the pump, tubing or chemical strength.",
+   "Hot equipment changes shape, so follow the maker's hot or cold alignment instructions.",
+   "A dry feeder that \"arches\" needs dry storage and vibration, not a higher setting."
+  ],
+  "formulaHint": "Feed (mL/min) = (gpm × mg/L × 3.785) ÷ (solution strength in mg/mL); head (ft) = psi × 2.31."
+ },
+ "Laboratory procedures": {
+  "title": "Laboratory procedures",
+  "intro": "Expect method detail: why a step exists and what an error does to the result.",
+  "keyPoints": [
+   {
+    "heading": "Holding times",
+    "body": "Chlorine is read within about 15 minutes. A sample with no collection time cannot be checked against its holding time, so collect it again. Chain of custody shows who had the sample and when."
+   },
+   {
+    "heading": "pH electrodes",
+    "body": "Slope compares the electrode with theory. A slow or drifting probe is dirty or worn. Choose buffers that bracket the sample."
+   },
+   {
+    "heading": "Alkalinity",
+    "body": "Titrate with standard acid. If there is no pink color at pH 8.3, there is no phenolphthalein alkalinity and the total is all bicarbonate."
+   },
+   {
+    "heading": "Coliform confirmation",
+    "body": "Some other bacteria can give a presumptive positive. A confirmed test shows that coliforms are really there. Good sterile technique prevents false positives."
+   },
+   {
+    "heading": "Conductance",
+    "body": "Conductance rises with dissolved minerals. Multiply by the factor for your water to estimate TDS."
+   }
+  ],
+  "examTips": [
+   "A very high chlorine residual can bleach DPD and look like zero. Dilute and retest.",
+   "Filtered turbidity is the best quick sign of particle and pathogen removal.",
+   "Percent removal and log removal are two ways to state one result: 1-log is 90 percent and 2-log is 99 percent."
+  ],
+  "formulaHint": "% removal = (in − out) ÷ in × 100; log removal = log10(in ÷ out); TDS ≈ conductance × factor; alkalinity (mg/L as CaCO3) = mL acid × N × 50,000 ÷ mL sample."
+ },
+ "Regulations, administrative duties and safety": {
+  "title": "Regulations, administrative duties and safety",
+  "intro": "At T3 you apply the rules, track compliance and keep records others can rely on.",
+  "keyPoints": [
+   {
+    "heading": "Pathogen credit",
+    "body": "The surface water rules require set log removals for Giardia, viruses and Cryptosporidium. Filtration earns part and disinfection earns the rest. Chlorine does little to Cryptosporidium, so filtration or UV matters most there."
+   },
+   {
+    "heading": "Filter monitoring",
+    "body": "Every filter is monitored on its own because one bad filter can hide inside good combined water."
+   },
+   {
+    "heading": "Total coliform and nitrate",
+    "body": "A positive coliform result starts repeat sampling within 24 hours. Nitrate is an acute risk for infants, so a high result needs a quick confirmation sample."
+   },
+   {
+    "heading": "Sanitary surveys",
+    "body": "The state reviews your source, treatment, storage, operation and records on site. Fix the deficiencies and document the work."
+   },
+   {
+    "heading": "Records and cost",
+    "body": "Maintenance history supports repair-or-replace decisions. Instrument logs and calibration records make compliance numbers defensible. Cost per million gallons makes different months comparable."
+   }
+  ],
+  "examTips": [
+   "A missed sample is a violation even if the water was safe.",
+   "Groundwater Rule questions are about fecal contamination in wells.",
+   "Filter-to-waste and dewatering discharges are regulated too."
+  ],
+  "formulaHint": "Cost ($/MG) = total cost ÷ million gallons treated; % removal from log = (1 − 10^−log) × 100."
+ }
+}

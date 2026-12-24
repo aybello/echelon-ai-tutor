@@ -1,0 +1,194 @@
+{
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "D2 asks you to disinfect mains, wells and tanks correctly and to handle chlorine safely.",
+  "keyPoints": [
+   {
+    "heading": "Dose, demand and residual",
+    "body": "Dose is what you add. Demand is what reacts with iron, organics or ammonia. Residual is what is left to protect the water. A new repair often shows a low residual until the main is flushed."
+   },
+   {
+    "heading": "Filling a main for disinfection",
+    "body": "Release air at high points. Where air is trapped, the pipe wall stays dry and is not disinfected. Hold the water for the full contact time. If the residual falls below the target, restore it and start the time again."
+   },
+   {
+    "heading": "Forms of chlorine",
+    "body": "Gas is heavier than air and collects in low spots. Sodium hypochlorite is liquid and weakens with age. Calcium hypochlorite is a dry, strong oxidizer that can start a fire if it touches oil or organics."
+   },
+   {
+    "heading": "Free chlorine and chloramine",
+    "body": "Free chlorine is stronger. Chloramine lasts longer in large systems. Know which one your system uses before you test or flush."
+   },
+   {
+    "heading": "Safety",
+    "body": "Wear splash goggles, gloves and an apron with liquid chlorine. A chlorine room door should open outward and have panic hardware. Escape upwind and uphill."
+   }
+  ],
+  "examTips": [
+   "Find the pipe or well volume first, then the pounds of chlorine.",
+   "Divide by the available strength to turn pounds of chlorine into pounds of product.",
+   "Put heavily chlorinated water where it will do no harm, or remove the chlorine first."
+  ],
+  "formulaHint": "Volume (gal) = 0.785 × D² (ft) × L (ft) × 7.48; chlorine (lb) = MG × mg/L × 8.34; product (lb) = chlorine (lb) ÷ % available (as a decimal)."
+ },
+ "Distribution system design and hydraulics": {
+  "title": "Distribution system design and hydraulics",
+  "intro": "You need pressure, head and demand, and the reasons behind loops, tanks and valves.",
+  "keyPoints": [
+   {
+    "heading": "Pressure and height",
+    "body": "Every 2.31 feet of water adds 1 psi. With little flow, pressure at a hydrant depends only on how far it sits below the tank water level."
+   },
+   {
+    "heading": "Head loss",
+    "body": "Rough pipe, long pipe, small pipe and high velocity all raise head loss. As velocity rises, pressure tends to drop."
+   },
+   {
+    "heading": "Loops and dead ends",
+    "body": "A loop feeds each point from two directions. A dead end lets water age and lose residual, so it needs flushing."
+   },
+   {
+    "heading": "Demand terms",
+    "body": "Average day, maximum day and peak hour are different. Maximum day is the largest one-day use and drives source sizing. In California, a main must keep at least 20 psi at the service connection at all times."
+   },
+   {
+    "heading": "Backflow and surge",
+    "body": "An air gap is the surest protection because nothing connects the two sides. Close valves slowly to prevent water hammer."
+   }
+  ],
+  "examTips": [
+   "Sketch the tank, the pipe and the point in the question. It shows which height to use.",
+   "A falling tank during normal hours means demand is higher than supply.",
+   "On a map with 1 inch = 200 feet, 2.5 inches is 500 feet."
+  ],
+  "formulaHint": "psi = ft ÷ 2.31; force (lb) = psi × area (in²); Q (cfs) = A × V; velocity (ft/s) = 0.408 × gpm ÷ D² (in)."
+ },
+ "Equipment operation, maintenance and inspections": {
+  "title": "Equipment operation, maintenance and inspections",
+  "intro": "This topic covers hydrants, valves, meters and pumps you work on every day.",
+  "keyPoints": [
+   {
+    "heading": "Hydrants",
+    "body": "Open a dry-barrel hydrant fully so its drain closes. Partly open, it can wash out the soil at its base. After use, check that the barrel drains."
+   },
+   {
+    "heading": "Meters",
+    "body": "A meter that is too large misses low flows, so water goes unbilled. Match meter size to real demand."
+   },
+   {
+    "heading": "Pump packing",
+    "body": "Packing needs a slow, steady drip to cool and lubricate the shaft. Running it dry scores the shaft."
+   },
+   {
+    "heading": "Pump checks",
+    "body": "Low flow and low discharge pressure suggest a clogged or worn impeller. Differential pressure turned into feet is close to the pump's head."
+   },
+   {
+    "heading": "Air valves and logs",
+    "body": "Air collects at high points and blocks flow, so air valves release it. Write down only what you saw. An invented reading is falsification."
+   }
+  ],
+  "examTips": [
+   "Trends in run time and tank level show trouble before an alarm does.",
+   "Count the turns when you exercise a valve and record which way it opens.",
+   "Check analyzer reagents before you blame the water."
+  ],
+  "formulaHint": "Drawdown = pumping level − static level; specific capacity = gpm ÷ drawdown; meter accuracy (%) = metered volume ÷ actual volume × 100."
+ },
+ "Drinking water regulations, management and safety": {
+  "title": "Drinking water regulations, management and safety",
+  "intro": "Know the main rules, sampling basics and job-site safety.",
+  "keyPoints": [
+   {
+    "heading": "Limits and rules",
+    "body": "An MCL is an enforceable limit in delivered water. Byproduct rules set sampling and limits for trihalomethanes and haloacetic acids. Secondary standards cover taste, odor and color."
+   },
+   {
+    "heading": "Bacteriological sampling",
+    "body": "The siting plan names the taps. Choose clean taps without attachments. Collect repeat samples quickly after a positive."
+   },
+   {
+    "heading": "Lead and copper",
+    "body": "Samples are first-draw from customer taps after the water has sat. They capture metal from the customer's plumbing."
+   },
+   {
+    "heading": "Injury and illness prevention",
+    "body": "California employers need a written program to find hazards, correct them and train workers. Lockout and tagout keeps equipment from starting while you work on it."
+   },
+   {
+    "heading": "Confined spaces",
+    "body": "A vault can hold low oxygen or toxic gas. Never go in to rescue someone without training and supplied air."
+   }
+  ],
+  "examTips": [
+   "If a sample is missed, report it. A missed sample is a violation.",
+   "After a main break with loss of pressure, think isolate, repair, disinfect, flush, sample.",
+   "Exercising valves is planned work, so record it."
+  ],
+  "formulaHint": "Percent of samples positive = positive ÷ total × 100."
+ },
+ "Water mains and piping": {
+  "title": "Water mains and piping",
+  "intro": "Expect joints, tapping, trenching, leak detection and pipe condition.",
+  "keyPoints": [
+   {
+    "heading": "Laying pipe",
+    "body": "A dirty or twisted gasket leaks. Restrained joints or thrust blocks hold fittings where water changes direction."
+   },
+   {
+    "heading": "Separation from sewers",
+    "body": "In California, a new water main laid parallel to a sewer needs at least 10 feet of horizontal and 1 foot of vertical separation, with the water main higher."
+   },
+   {
+    "heading": "Taps and services",
+    "body": "Tap into sound barrel wall, away from joints. If only one home has low pressure, the cause is on that service or in the home."
+   },
+   {
+    "heading": "Tuberculation",
+    "body": "Corrosion mounds make the pipe rougher and narrower. Both raise head loss."
+   },
+   {
+    "heading": "Trenches and leaks",
+    "body": "Loose, wet, granular soil is the most dangerous. Call for utility locates before you dig. Leaks are harder to hear in deep cover and soft soil. Keep positive pressure during a clamp repair so trench water stays out."
+   }
+  ],
+  "examTips": [
+   "For connecting different metals, use proper fittings to avoid galvanic corrosion.",
+   "Trench questions often need cubic yards: divide cubic feet by 27.",
+   "Warn customers before flushing so they do not wash clothes."
+  ],
+  "formulaHint": "Thrust at a dead end (lb) = psi × 0.785 × D² (in); trench volume (yd³) = L × W × D (ft) ÷ 27; flushing time = pipe volume ÷ flow."
+ },
+ "Water quality and water source": {
+  "title": "Water quality and water source",
+  "intro": "Learn what each test tells you and how wells and mains change the water.",
+  "keyPoints": [
+   {
+    "heading": "Indicators",
+    "body": "Coliforms are easy to find and warn that pathogens could be present. A high plate count points to lost residual or regrowth."
+   },
+   {
+    "heading": "Corrosion",
+    "body": "Corrosive water dissolves lead and copper from pipe and plumbing. pH and alkalinity both matter."
+   },
+   {
+    "heading": "Hardness and alkalinity",
+    "body": "Calcium and magnesium cause hardness and form scale when heated. Alkalinity is the ability to neutralize acid. Two waters with the same pH can react very differently to acid."
+   },
+   {
+    "heading": "Wells",
+    "body": "Drawdown shows how hard the aquifer is being pumped. Keep contamination out of the zone that feeds the well, and keep standing water away from the casing."
+   },
+   {
+    "heading": "Flushing",
+    "body": "Unidirectional flushing works only if the valves are set correctly. A wrong valve can pull older water into a clean area."
+   }
+  ],
+  "examTips": [
+   "Sample a well before chemical feed or blending if you want to know the well itself.",
+   "Color in a reagent blank points to the reagent or glassware, not the plant sample.",
+   "Giardia is a protozoan parasite spread by water."
+  ],
+  "formulaHint": "Flushing flow (gpm) = 2.448 × D² (in) × velocity (ft/s); pressure at depth (psi) = ft ÷ 2.31."
+ }
+}

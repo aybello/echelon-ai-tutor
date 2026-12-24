@@ -1,0 +1,750 @@
+{
+ "courseKey": "ca-wastewater-treatment-iv",
+ "version": "deep-us-adv-20261224-v1",
+ "tasks": [
+  {
+   "id": "cawwt-ladder-loading",
+   "revision": "r1",
+   "mode": "calculation-ladder",
+   "prompt": "Find the BOD loading in lb/day for a plant treating 2.0 MGD of influent at 180 mg/L BOD.",
+   "topicId": "loading-pounds-formula",
+   "level": "class1",
+   "assumptions": "Fictional steady-state plant: flow 2.0 MGD, influent BOD 180 mg/L, water weighs 8.34 lb/gal.",
+   "choices": [
+    {
+     "id": "formula",
+     "prompt": "Select the correct loading formula.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "lb/day = MGD x mg/L x 8.34"
+      },
+      {
+       "id": "opt-b",
+       "label": "lb/day = MGD x mg/L / 8.34"
+      },
+      {
+       "id": "opt-c",
+       "label": "lb/day = mg/L / (MGD x 8.34)"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "The pounds formula multiplies flow (MGD) by concentration (mg/L) by 8.34 lb/gal."
+    },
+    {
+     "id": "units",
+     "prompt": "Which quantities keep the units consistent?",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "Flow in MGD and concentration in mg/L"
+      },
+      {
+       "id": "opt-b",
+       "label": "Flow in gpm and concentration in percent"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "The 8.34 pounds formula expects MGD and mg/L to return lb/day."
+    },
+    {
+     "id": "substitution",
+     "prompt": "Select the correct substitution.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "2.0 x 180 x 8.34"
+      },
+      {
+       "id": "opt-b",
+       "label": "2.0 x 180 / 8.34"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Substitute flow, concentration, and 8.34 directly."
+    }
+   ],
+   "result": {
+    "id": "result",
+    "prompt": "Enter the BOD loading in lb/day.",
+    "unitOptions": [
+     {
+      "id": "lb-day",
+      "label": "lb/day"
+     },
+     {
+      "id": "mg-L",
+      "label": "mg/L"
+     }
+    ],
+    "expected": "3002.4",
+    "expectedUnitId": "lb-day",
+    "absoluteTolerance": "1",
+    "explanation": "2.0 x 180 x 8.34 = 3,002.4 lb/day."
+   }
+  },
+  {
+   "id": "cawwt-ladder-dt",
+   "revision": "r1",
+   "mode": "calculation-ladder",
+   "prompt": "Find the detention time in hours for a 100,000-gallon tank receiving 200,000 gal/hr.",
+   "topicId": "hydraulics-detention-time",
+   "level": "class1",
+   "assumptions": "Fictional tank: volume 100,000 gal, flow 200,000 gal/hr, steady state.",
+   "choices": [
+    {
+     "id": "formula",
+     "prompt": "Select the detention-time formula.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "DT = Volume / Flow"
+      },
+      {
+       "id": "opt-b",
+       "label": "DT = Flow / Volume"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Detention time is tank volume divided by flow rate."
+    },
+    {
+     "id": "units",
+     "prompt": "Which units give hours?",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "Gallons divided by gallons-per-hour"
+      },
+      {
+       "id": "opt-b",
+       "label": "Gallons divided by MGD"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "gal / (gal/hr) = hours."
+    },
+    {
+     "id": "substitution",
+     "prompt": "Select the correct substitution.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "100,000 / 200,000"
+      },
+      {
+       "id": "opt-b",
+       "label": "200,000 / 100,000"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Volume over flow: 100,000 / 200,000."
+    }
+   ],
+   "result": {
+    "id": "result",
+    "prompt": "Enter the detention time in hours.",
+    "unitOptions": [
+     {
+      "id": "h",
+      "label": "h"
+     },
+     {
+      "id": "gal",
+      "label": "gal"
+     }
+    ],
+    "expected": "0.5",
+    "expectedUnitId": "h",
+    "absoluteTolerance": "0",
+    "explanation": "100,000 gal / 200,000 gal/hr = 0.5 h (30 minutes)."
+   }
+  },
+  {
+   "id": "cawwt-process-train",
+   "revision": "r1",
+   "mode": "build-process",
+   "prompt": "Order the unit processes in a conventional activated-sludge wastewater train.",
+   "topicId": "process-treatment-train",
+   "level": "class1",
+   "assumptions": "Fictional municipal plant, influent through disinfected effluent.",
+   "configuration": "Scope: raw influent to disinfected effluent, conventional activated sludge.",
+   "cards": [
+    {
+     "id": "c-bar",
+     "label": "Bar screen (remove large debris)"
+    },
+    {
+     "id": "c-grit",
+     "label": "Grit removal"
+    },
+    {
+     "id": "c-primary",
+     "label": "Primary clarifier"
+    },
+    {
+     "id": "c-aer",
+     "label": "Aeration basin (activated sludge)"
+    },
+    {
+     "id": "c-sec",
+     "label": "Secondary clarifier"
+    },
+    {
+     "id": "c-dis",
+     "label": "Disinfection"
+    }
+   ],
+   "correctOrder": [
+    "c-bar",
+    "c-grit",
+    "c-primary",
+    "c-aer",
+    "c-sec",
+    "c-dis"
+   ],
+   "explanation": "Preliminary (screening, grit) precedes primary settling, then biological aeration, secondary clarification, and disinfection before discharge."
+  },
+  {
+   "id": "cawwt-error-fm",
+   "revision": "r1",
+   "mode": "find-calculation-error",
+   "prompt": "An operator computes BOD loading = 1.5 MGD x 220 mg/L x 8.34. Find the first wrong line.",
+   "topicId": "loading-error",
+   "level": "class1",
+   "assumptions": "Fictional worksheet; correct answer is 2,752.2 lb/day.",
+   "lines": [
+    {
+     "id": "l1",
+     "label": "Line 1: lb/day = 1.5 x 220 x 8.34"
+    },
+    {
+     "id": "l2",
+     "label": "Line 2: = 330 x 8.34"
+    },
+    {
+     "id": "l3",
+     "label": "Line 3: = 2,547.2 lb/day"
+    }
+   ],
+   "firstWrongLineId": "l3",
+   "correctedLine": "Line 3: 330 x 8.34 = 2,752.2 lb/day",
+   "explanation": "Lines 1 and 2 are correct; 330 x 8.34 = 2,752.2, not 2,547.2, so Line 3 is the first error."
+  },
+  {
+   "id": "cawwt-evidence-bulking",
+   "revision": "r1",
+   "mode": "evidence-detective",
+   "prompt": "A secondary clarifier shows a rising sludge blanket and turbid effluent. Diagnose the likely cause.",
+   "topicId": "activated-sludge-settleability",
+   "level": "class1",
+   "assumptions": "Fictional activated-sludge plant; recent data shown as evidence.",
+   "evidence": [
+    {
+     "id": "ev-svi",
+     "label": "SVI = 240 mL/g (rising over a week)"
+    },
+    {
+     "id": "ev-do",
+     "label": "Aeration-basin DO = 0.8 mg/L"
+    },
+    {
+     "id": "ev-micro",
+     "label": "Microscopy: abundant filamentous organisms"
+    }
+   ],
+   "inference": {
+    "id": "inference",
+    "prompt": "What is the most likely condition?",
+    "options": [
+     {
+      "id": "opt-a",
+      "label": "Filamentous bulking sludge"
+     },
+     {
+      "id": "opt-b",
+      "label": "Pin floc from over-oxidation"
+     },
+     {
+      "id": "opt-c",
+      "label": "Hydraulic washout from storm flow"
+     }
+    ],
+    "correctOptionId": "opt-a",
+    "explanation": "High SVI, low DO, and filaments together indicate filamentous bulking, which settles poorly and carries over solids."
+   },
+   "nextClue": {
+    "id": "next-clue",
+    "prompt": "Which check best confirms the cause?",
+    "options": [
+     {
+      "id": "clue-do",
+      "label": "Trend aeration DO and loading"
+     },
+     {
+      "id": "clue-flow",
+      "label": "Check influent flow for storm spikes"
+     }
+    ],
+    "correctOptionId": "clue-do",
+    "explanation": "Low DO favoring filaments is the controllable driver; confirm by trending DO against loading."
+   },
+   "clueText": {
+    "clue-do": "DO has sat near 0.8 mg/L for days while loading held steady — a classic low-DO filament trigger.",
+    "clue-flow": "Influent flow was steady with no storm spikes, so hydraulic washout is unlikely."
+   }
+  },
+  {
+   "id": "uswwa-ladder-inventory",
+   "revision": "r1",
+   "mode": "calculation-ladder",
+   "prompt": "Find the pounds of solids under aeration in a 1.5 MG basin at 2,500 mg/L MLSS.",
+   "topicId": "activated-sludge-inventory",
+   "level": "class1",
+   "assumptions": "Fictional aeration basin: 1.5 MG, MLSS 2,500 mg/L.",
+   "choices": [
+    {
+     "id": "formula",
+     "prompt": "Select the right formula.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "lb = MG x mg/L / 8.34"
+      },
+      {
+       "id": "opt-b",
+       "label": "lb = MG x mg/L x 8.34"
+      }
+     ],
+     "correctOptionId": "opt-b",
+     "explanation": "Pounds equal volume times concentration times 8.34."
+    },
+    {
+     "id": "units",
+     "prompt": "Which units belong in it?",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "Volume in MG and MLSS in mg/L"
+      },
+      {
+       "id": "opt-b",
+       "label": "Volume in gallons and MLSS in percent"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "The formula needs million gallons."
+    },
+    {
+     "id": "substitution",
+     "prompt": "Select the substitution.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "1.5 x 2,500 / 8.34"
+      },
+      {
+       "id": "opt-b",
+       "label": "1.5 x 2,500 x 8.34"
+      }
+     ],
+     "correctOptionId": "opt-b",
+     "explanation": "Multiply all three."
+    }
+   ],
+   "result": {
+    "id": "result",
+    "prompt": "Enter the solids inventory in lb.",
+    "unitOptions": [
+     {
+      "id": "lb",
+      "label": "lb"
+     },
+     {
+      "id": "mg-L",
+      "label": "mg/L"
+     }
+    ],
+    "expected": "31275",
+    "expectedUnitId": "lb",
+    "absoluteTolerance": "50",
+    "explanation": "1.5 x 2,500 x 8.34 = 31,275 lb."
+   }
+  },
+  {
+   "id": "uswwa-ladder-waste",
+   "revision": "r1",
+   "mode": "calculation-ladder",
+   "prompt": "Find the solids to waste each day. Inventory is 30,000 lb, target sludge age is 10 days and the effluent carries 400 lb/day.",
+   "topicId": "activated-sludge-wasting",
+   "level": "class1",
+   "assumptions": "Fictional plant: 30,000 lb inventory, 10-day target, 400 lb/day in the effluent.",
+   "choices": [
+    {
+     "id": "formula",
+     "prompt": "Select the right formula.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "Waste = inventory / sludge age + effluent solids"
+      },
+      {
+       "id": "opt-b",
+       "label": "Waste = inventory / sludge age - effluent solids"
+      }
+     ],
+     "correctOptionId": "opt-b",
+     "explanation": "Solids in the effluent already leave the system, so subtract them."
+    },
+    {
+     "id": "units",
+     "prompt": "Which units belong in it?",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "Pounds and days"
+      },
+      {
+       "id": "opt-b",
+       "label": "Pounds and hours"
+      }
+     ],
+     "correctOptionId": "opt-a",
+     "explanation": "Pounds divided by days gives lb/day."
+    },
+    {
+     "id": "substitution",
+     "prompt": "Select the substitution.",
+     "options": [
+      {
+       "id": "opt-a",
+       "label": "30,000 / 10 + 400"
+      },
+      {
+       "id": "opt-b",
+       "label": "30,000 / 10 - 400"
+      }
+     ],
+     "correctOptionId": "opt-b",
+     "explanation": "3,000 lb/day must leave in total."
+    }
+   ],
+   "result": {
+    "id": "result",
+    "prompt": "Enter the solids to waste in lb/day.",
+    "unitOptions": [
+     {
+      "id": "lb-day",
+      "label": "lb/day"
+     },
+     {
+      "id": "MGD",
+      "label": "MGD"
+     }
+    ],
+    "expected": "2600",
+    "expectedUnitId": "lb-day",
+    "absoluteTolerance": "0",
+    "explanation": "30,000 / 10 = 3,000 lb/day. 3,000 - 400 = 2,600 lb/day."
+   }
+  },
+  {
+   "id": "uswwa-process-bnr",
+   "revision": "r1",
+   "mode": "build-process",
+   "prompt": "Order the zones in a plant that removes nitrogen and phosphorus biologically.",
+   "topicId": "process-nutrient-zones",
+   "level": "class1",
+   "assumptions": "Fictional plant with anaerobic, anoxic and aerobic zones in series.",
+   "configuration": "Scope: primary effluent through disinfection. Recycle lines are not shown.",
+   "cards": [
+    {
+     "id": "c-1",
+     "label": "Anaerobic zone: phosphorus release"
+    },
+    {
+     "id": "c-2",
+     "label": "Anoxic zone: nitrate removal"
+    },
+    {
+     "id": "c-3",
+     "label": "Aerobic zone: nitrification and phosphorus uptake"
+    },
+    {
+     "id": "c-4",
+     "label": "Secondary clarifier"
+    },
+    {
+     "id": "c-5",
+     "label": "Disinfection"
+    }
+   ],
+   "correctOrder": [
+    "c-1",
+    "c-2",
+    "c-3",
+    "c-4",
+    "c-5"
+   ],
+   "explanation": "Phosphorus release comes first with no oxygen or nitrate. Nitrate is removed next, then ammonia is oxidized and phosphorus taken up before settling."
+  },
+  {
+   "id": "uswwa-error-vsr",
+   "revision": "r1",
+   "mode": "find-calculation-error",
+   "prompt": "Digester feed is 75% volatile and digested sludge is 60% volatile. Find the first wrong line.",
+   "topicId": "digestion-volatile-reduction-error",
+   "level": "class1",
+   "assumptions": "Fictional digester; use decimals 0.75 and 0.60.",
+   "lines": [
+    {
+     "id": "l1",
+     "label": "Line 1: Reduction = (in - out) / (in - in x out)"
+    },
+    {
+     "id": "l2",
+     "label": "Line 2: Top = 0.75 - 0.60 = 0.15"
+    },
+    {
+     "id": "l3",
+     "label": "Line 3: Bottom = 0.75"
+    },
+    {
+     "id": "l4",
+     "label": "Line 4: 0.15 / 0.75 = 20%"
+    }
+   ],
+   "firstWrongLineId": "l3",
+   "correctedLine": "Line 3: Bottom = 0.75 - (0.75 x 0.60) = 0.30",
+   "explanation": "The bottom of the formula also subtracts in times out. It is 0.30, so the reduction is 0.15 / 0.30 = 50%."
+  },
+  {
+   "id": "uswwa-evidence-rising",
+   "revision": "r1",
+   "mode": "evidence-detective",
+   "prompt": "Clumps of sludge are floating on the secondary clarifier. Find the cause.",
+   "topicId": "clarifier-rising-sludge",
+   "level": "class1",
+   "assumptions": "Fictional activated sludge plant in warm weather.",
+   "evidence": [
+    {
+     "id": "ev-1",
+     "label": "SVI is 110 and sludge settles well in the test"
+    },
+    {
+     "id": "ev-2",
+     "label": "Settled sludge floats after about an hour, with small bubbles"
+    },
+    {
+     "id": "ev-3",
+     "label": "Mixed liquor nitrate is 14 mg/L and the blanket is deep"
+    }
+   ],
+   "inference": {
+    "id": "inference",
+    "prompt": "What is happening?",
+    "options": [
+     {
+      "id": "opt-a",
+      "label": "Filamentous bulking"
+     },
+     {
+      "id": "opt-b",
+      "label": "Denitrification in the settled sludge"
+     },
+     {
+      "id": "opt-c",
+      "label": "A toxic shock load"
+     }
+    ],
+    "correctOptionId": "opt-b",
+    "explanation": "The sludge settles well at first, then nitrogen gas lifts it. Bulking sludge would settle slowly from the start."
+   },
+   "nextClue": {
+    "id": "next-clue",
+    "prompt": "Which change helps first?",
+    "options": [
+     {
+      "id": "clue-bad",
+      "label": "Stop the return to build a deeper blanket"
+     },
+     {
+      "id": "clue-good",
+      "label": "Raise the return rate to shorten time in the clarifier"
+     }
+    ],
+    "correctOptionId": "clue-good",
+    "explanation": "Less time in the clarifier means less nitrogen gas. A deeper blanket makes it worse."
+   },
+   "clueText": {
+    "clue-good": "The blanket drops, and the floating clumps stop within a day.",
+    "clue-bad": "The blanket gets deeper, more gas forms and solids go over the weir."
+   }
+  }
+ ],
+ "missions": [
+  {
+   "id": "cawwt-escape-loading",
+   "revision": "r1",
+   "mode": "exam-escape-room",
+   "title": "Loading & Diagnosis Escape",
+   "tasks": [
+    {
+     "taskId": "cawwt-ladder-loading",
+     "revision": "r1",
+     "occurrenceId": "occ-1"
+    },
+    {
+     "taskId": "cawwt-evidence-bulking",
+     "revision": "r1",
+     "occurrenceId": "occ-2"
+    }
+   ]
+  },
+  {
+   "id": "uswwa-escape",
+   "revision": "r1",
+   "mode": "exam-escape-room",
+   "title": "Senior Process Control Escape",
+   "tasks": [
+    {
+     "taskId": "uswwa-ladder-waste",
+     "revision": "r1",
+     "occurrenceId": "occ-1"
+    },
+    {
+     "taskId": "uswwa-error-vsr",
+     "revision": "r1",
+     "occurrenceId": "occ-2"
+    },
+    {
+     "taskId": "uswwa-evidence-rising",
+     "revision": "r1",
+     "occurrenceId": "occ-3"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "epa-cwa",
+   "title": "US EPA Clean Water Act secondary treatment concepts (40 CFR 133)",
+   "locator": "https://www.epa.gov/npdes"
+  },
+  {
+   "id": "op-math",
+   "title": "General wastewater operator math (US customary)",
+   "locator": "Standard operator formula set: lb/day = MGD x mg/L x 8.34; F/M; SVI"
+  },
+  {
+   "id": "op-math-adv",
+   "title": "Operator math in US customary units",
+   "locator": "Standard operator formula set used on state exam conversion sheets"
+  },
+  {
+   "id": "wwtp-ops",
+   "title": "US EPA secondary treatment information and nutrient control concepts",
+   "locator": "https://www.epa.gov/npdes"
+  }
+ ],
+ "publication": {
+  "published": true,
+  "reviewedBy": "Echelon deep games build, AI review (owner-authorized, pending human review)",
+  "reviewedAt": "2026-12-24T00:57:04Z",
+  "packageSha256": "98f23c2ec731b3f88d1ae2543ccd564e5773668a17f7c81cc3df2fb9e416dc49",
+  "taskReceipts": [
+   {
+    "taskId": "cawwt-ladder-loading",
+    "revision": "r1",
+    "sha256": "0cd1de99b53cb405fbf1117c80a378266fe7a4ed38f62bde2c89ad7727ce5a47",
+    "sourceIds": [
+     "op-math"
+    ]
+   },
+   {
+    "taskId": "cawwt-ladder-dt",
+    "revision": "r1",
+    "sha256": "b129cb6bf3f8cabdc39d50d879f914287935324df814f0dbb8623026ceaa2495",
+    "sourceIds": [
+     "op-math"
+    ]
+   },
+   {
+    "taskId": "cawwt-process-train",
+    "revision": "r1",
+    "sha256": "467d4be0126c716120cfaa714c1e19d6caf9109881b1f27eb3131c2e78699dc3",
+    "sourceIds": [
+     "epa-cwa"
+    ]
+   },
+   {
+    "taskId": "cawwt-error-fm",
+    "revision": "r1",
+    "sha256": "bad2011ba240acd88ce122cf216494573147e85e7feb09f389683ca6b80459e9",
+    "sourceIds": [
+     "op-math"
+    ]
+   },
+   {
+    "taskId": "cawwt-evidence-bulking",
+    "revision": "r1",
+    "sha256": "c61d992cab877d5d27ed71958f8f8e9e6cb1d3de3ef9fada31ae28d30c764c0b",
+    "sourceIds": [
+     "epa-cwa"
+    ]
+   },
+   {
+    "taskId": "uswwa-ladder-inventory",
+    "revision": "r1",
+    "sha256": "2fa2d98b7c5b8e8ef1395e6dfd06f0edb975d3d88fb44aa6e960968ab1fabec5",
+    "sourceIds": [
+     "op-math-adv"
+    ]
+   },
+   {
+    "taskId": "uswwa-ladder-waste",
+    "revision": "r1",
+    "sha256": "4fabe3f1e0c10a08f70b1acf1b59d6082fd921b1421607aacb25f5eca1d54a6a",
+    "sourceIds": [
+     "op-math-adv"
+    ]
+   },
+   {
+    "taskId": "uswwa-process-bnr",
+    "revision": "r1",
+    "sha256": "3235b82eefb833b8bd4931290f667e2199daeb9b8010b3f4b951ebc1670882ef",
+    "sourceIds": [
+     "wwtp-ops"
+    ]
+   },
+   {
+    "taskId": "uswwa-error-vsr",
+    "revision": "r1",
+    "sha256": "9490785e6b06afafbc07bc4e26ba3e5e205e6da19b1f0e0f38da8027cb7572a2",
+    "sourceIds": [
+     "op-math-adv"
+    ]
+   },
+   {
+    "taskId": "uswwa-evidence-rising",
+    "revision": "r1",
+    "sha256": "2fff4c9ac4c16c0d6cdcf268409776e7b90d9423837c9987a6592ef25f4c7004",
+    "sourceIds": [
+     "wwtp-ops"
+    ]
+   }
+  ],
+  "missionReceipts": [
+   {
+    "missionId": "cawwt-escape-loading",
+    "revision": "r1",
+    "sha256": "58369d2d21d28af956645730ba4a26f1154080b2d3ef1d3bf9248088a8faa739"
+   },
+   {
+    "missionId": "uswwa-escape",
+    "revision": "r1",
+    "sha256": "ff4b0295c47331da80cadc3a767712841758969fb97841150f0061bfbc1f1c61"
+   }
+  ]
+ }
+}

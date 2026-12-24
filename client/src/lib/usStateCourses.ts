@@ -11,7 +11,7 @@ import { alaskaPondHref, localStudyLesson } from "./usWastewaterLesson";
 import { usCatalogueProduct, usCataloguePassHref } from "./usCoursePass";
 import { listedEdition } from "./wastewaterOffer";
 import { wastewaterStudy } from "./wastewaterStudy";
-import { independentWastewaterScope } from "./usWastewaterScope";
+import { independentCourseScope } from "./usWastewaterScope";
 import { COURSE_CARD_DESCRIPTION, COURSE_CARD_TERM } from "@/components/CatalogueParts";
 
 export type StateCard = {
@@ -44,7 +44,7 @@ function description(course: CourseEntry, state: USStateConfig, grade: string | 
   if (state.code === "OH" && grade && course.track === "water-distribution") {
     return "Ohio EPA assigns the WPI exam based on your certificate level. Check your assigned WPI class before you choose a pass.";
   }
-  const scope = combinedUSWaterPracticeScope(course.courseKey) ?? independentWastewaterScope[course.courseKey];
+  const scope = combinedUSWaterPracticeScope(course.courseKey) ?? independentCourseScope[course.courseKey];
   if (scope) return scope;
   if (course.courseKey === "us-texas-class-d-water") return `Covers both water treatment and distribution. ${COURSE_CARD_DESCRIPTION}`;
   if (course.displayName.endsWith("General Practice")) return `A mixed review of treatment, wells and distribution. ${COURSE_CARD_DESCRIPTION}`;

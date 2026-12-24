@@ -1,0 +1,161 @@
+{
+ "Disinfection": {
+  "title": "Disinfection",
+  "intro": "Small plants depend on simple chlorine systems, so know them well.",
+  "keyPoints": [
+   {
+    "heading": "Dose, demand and residual",
+    "body": "Dose equals demand plus residual. Ammonia, sulfide and solids raise the demand."
+   },
+   {
+    "heading": "Mixing and contact",
+    "body": "Mix chlorine quickly, then give it time. Baffles stop water from taking a shortcut through the tank."
+   },
+   {
+    "heading": "Good residual, bad bacteria",
+    "body": "Look for short-circuiting, poor mixing or solids that shield bacteria."
+   },
+   {
+    "heading": "Dechlorination",
+    "body": "Residual chlorine harms fish. Sulfur dioxide or bisulfite removes it before discharge."
+   },
+   {
+    "heading": "Florida basic disinfection",
+    "body": "Keep at least 0.5 mg/L of chlorine after 15 minutes of contact at peak hourly flow."
+   }
+  ],
+  "examTips": [
+   "Clean the contact tank. Sludge there uses up chlorine and contact time.",
+   "A chlorine residual that drops at the same dose means demand has gone up."
+  ],
+  "formulaHint": "Dose = demand + residual"
+ },
+ "Operate Equipment": {
+  "title": "Operate Equipment",
+  "intro": "Know what each unit does and what a problem looks like.",
+  "keyPoints": [
+   {
+    "heading": "Screens and grit",
+    "body": "Screens catch rags and sticks. Grit chambers slow the water to about 1 foot per second so sand settles while organics stay in the flow."
+   },
+   {
+    "heading": "Pumping sludge",
+    "body": "Pump often enough to keep sludge fresh. Stop when it turns thin, because more pumping only sends water to the digester."
+   },
+   {
+    "heading": "Signs of trouble",
+    "body": "Black, gassy, rising sludge means it stayed too long. Flow rushing to one weir means the weir is not level."
+   },
+   {
+    "heading": "Pumping rate",
+    "body": "Gallons pumped divided by minutes gives gpm. Level change times area gives volume."
+   },
+   {
+    "heading": "Screen and filter restrictions",
+    "body": "At steady influent flow, a rising level before a bar screen with no change after it points to debris restricting the screen openings. A blower inlet filter shows a similar pattern: at comparable airflow, a larger pressure drop across the filter indicates increasing resistance from dust buildup."
+   }
+  ],
+  "examTips": [
+   "Listen, look and feel. A new noise or a hot motor is a reason to stop and check.",
+   "Check the simple causes first: power, a closed valve, a clog."
+  ]
+ },
+ "Package Plants and Disinfection": {
+  "title": "Package Plants and Disinfection",
+  "intro": "Many Class D plants are small extended aeration units.",
+  "keyPoints": [
+   {
+    "heading": "Extended aeration",
+    "body": "Wastewater stays in the aeration tank for about a day. Long aeration keeps food low, so the plant makes less sludge, but it still needs wasting."
+   },
+   {
+    "heading": "Airlift pumps",
+    "body": "Many package plants return sludge with an airlift. Low air or a clog stops the return, and solids then collect in the clarifier."
+   },
+   {
+    "heading": "Watch the settling",
+    "body": "Do a 30-minute settling test. Very high settled volume or solids going over the weir means sludge needs to be wasted or is not settling."
+   },
+   {
+    "heading": "Dissolved oxygen and MLSS",
+    "body": "Use a dissolved oxygen (DO) reading at the basin outlet to determine how much oxygen is dissolved there; blower airflow and pressure describe air delivery, not the resulting DO. Measure mixed liquor suspended solids (MLSS) using a representative sample from the well-mixed aeration basin."
+   },
+   {
+    "heading": "Layers of a facultative pond",
+    "body": "Sun, algae and wind keep the top aerobic. The bottom sludge has no oxygen. The middle changes."
+   },
+   {
+    "heading": "Trouble signs",
+    "body": "A gray or black pond with odor is overloaded or short of oxygen. Rest the cell, use recirculation or shift flow."
+   }
+  ],
+  "examTips": [
+   "A dark, septic aeration tank needs air first.",
+   "Healthy mixed liquor is brown and smells earthy."
+  ]
+ },
+ "Safety and Security": {
+  "title": "Safety and Security",
+  "intro": "Small plants often have one operator on site, so plan before you act.",
+  "keyPoints": [
+   {
+    "heading": "Hydrogen sulfide",
+    "body": "It forms where waste has no oxygen. It smells like rotten eggs at low levels, then deadens your sense of smell, so you cannot rely on your nose."
+   },
+   {
+    "heading": "Low oxygen and flammable gas",
+    "body": "Bacteria use up oxygen in closed spaces. Methane can explode. Entry is unsafe if flammable gas is above 10 percent of its lower explosive limit."
+   },
+   {
+    "heading": "Confined spaces",
+    "body": "Test before entry, ventilate, keep an attendant outside and have a rescue plan. Test oxygen first, then flammable gas, then toxic gas."
+   },
+   {
+    "heading": "Machinery",
+    "body": "Lock out and tag out before you clear a jam. Loose clothing and jewelry catch on shafts and belts."
+   },
+   {
+    "heading": "Chemical handling",
+    "body": "Wear goggles, gloves and an apron with hypochlorite. Eyewash and shower must be close. Rinse eyes at once, then get medical care."
+   },
+   {
+    "heading": "Falls and sharp waste",
+    "body": "Guardrails are the best protection at a basin edge. Raw screenings can hold glass, metal and needles, so do not handle them with bare hands."
+   }
+  ],
+  "examTips": [
+   "Do not enter a confined space alone.",
+   "Wash your hands before you eat, drink or smoke at the plant."
+  ]
+ },
+ "Regulations": {
+  "title": "Regulations",
+  "intro": "DEP rules can appear on any Florida exam.",
+  "keyPoints": [
+   {
+    "heading": "Class D plants",
+    "body": "A 15,000 gpd extended aeration plant may have a Class D operator, who visits three times a week on nonconsecutive days. A small plant may not go more than 5 days between visits from one week to the next."
+   },
+   {
+    "heading": "Several plants",
+    "body": "A Class D operator may be lead operator at no more than five plants, even when one owner has them all."
+   },
+   {
+    "heading": "Your license",
+    "body": "Renew every two years by April 30 of the odd-numbered year. A Class D operator needs 0.5 CEU."
+   },
+   {
+    "heading": "Limits",
+    "body": "Suspended solids and CBOD5 average no more than 20 mg/L over a year. Effluent pH stays between 6.0 and 8.5."
+   },
+   {
+    "heading": "Spills",
+    "body": "Report a spill orally within 24 hours, and in writing within 5 days."
+   }
+  ],
+  "examTips": [
+   "Sign only your own log entries, and write them before you leave.",
+   "This exam has 50 questions and a two-hour limit."
+  ]
+ }
+}

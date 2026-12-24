@@ -107,10 +107,11 @@ describe("U.S. catalogue by state and stream", () => {
     expect(html).toContain('href="/us/states/alaska?stream=water-treatment"');
   });
 
-  it("lists only California's own course where the state does not use a shared exam", () => {
+  it("lists only California's own courses where the state does not use a shared exam", () => {
     const html = renderCourses("state=CA&stream=water-treatment");
     expect(getCourseByKey("ca-water-treatment-t1")?.isActive).toBe(true);
-    expect([...html.matchAll(/data-course-key="([^"]+)"/g)].map(match => match[1])).toEqual(["ca-water-treatment-t1"]);
+    expect([...html.matchAll(/data-course-key="([^"]+)"/g)].map(match => match[1])).toEqual(
+      ["t1", "t2", "t3", "t4", "t5"].map(grade => "ca-water-treatment-" + grade));
     expect(html).not.toContain('class="us-empty"');
   });
 

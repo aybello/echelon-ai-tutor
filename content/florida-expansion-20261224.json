@@ -1,0 +1,22 @@
+{
+  "releaseKey": "florida-expansion-20261224",
+  "reviewAttribution": "owner-authorized-ai-reviewed:2026-12-24",
+  "limits": "AI written and AI reviewed. Rule questions compared with the Florida Administrative Code on 2026-12-24. No human subject-matter review.",
+  "total": 700,
+  "banks": [
+    {
+      "key": "fl-water-treatment-c",
+      "live": 150,
+      "added": 350,
+      "total": 500,
+      "sha256": "8c87beb103b70357aa829f4cab442194a6b3889148b689e31a9836135b8e4b1d"
+    },
+    {
+      "key": "fl-water-distribution-l3",
+      "live": 150,
+      "added": 350,
+      "total": 500,
+      "sha256": "dc33a48e87a2bc9ab7610f9ce1565be7ae730e28e79b9189d5c28acdb17808cf"
+    }
+  ]
+}

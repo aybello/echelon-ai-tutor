@@ -1,0 +1,162 @@
+{
+ "Source water": {
+  "title": "Source water",
+  "intro": "T2 builds on the T1 basics. You read flow and level instruments, judge well performance, and use changes in raw water to predict what the plant will need.",
+  "keyPoints": [
+   {
+    "heading": "Flumes and level sensors",
+    "body": "A Parshall flume has a fixed shape, so the head measured at its standard point converts directly to flow. Ultrasonic level sensors can misread when fog, foam or condensation blocks the sound path. Check an odd reading by hand before you act on it."
+   },
+   {
+    "heading": "Well levels",
+    "body": "Static level is the depth to water with the pump off. Pumping level is the depth while it runs. The difference is drawdown. Pumping rate divided by drawdown gives specific capacity, and a falling value over time points to a clogged screen or a failing well."
+   },
+   {
+    "heading": "Sand in the discharge",
+    "body": "Sand usually means a damaged screen or gravel pack. It wears the pump and can fill the bottom of the well, so report it early."
+   },
+   {
+    "heading": "Alkalinity and hardness",
+    "body": "Alkalinity is mostly bicarbonate and resists a drop in pH when acid or alum is added. Hardness is calcium and magnesium, reported as calcium carbonate. A water can be high in one and low in the other."
+   },
+   {
+    "heading": "Reservoir changes",
+    "body": "Warm, still water favors algae at the surface and low oxygen at the bottom. Several intake depths let you avoid both. Runoff from bare slopes raises turbidity quickly after rain."
+   }
+  ],
+  "examTips": [
+   "Work out drawdown first, then specific capacity. Many wrong answers use the pumping level alone.",
+   "Treat a cut fence or an open hatch as a security event: secure it, report it, and check the water before use.",
+   "Convert acre-feet, cubic feet and gallons before you compare storage volumes."
+  ],
+  "formulaHint": "Specific capacity (gpm/ft) = pumping rate (gpm) ÷ drawdown (ft); detention time = volume ÷ flow, in matching units; pressure (psi) = head (ft) ÷ 2.31."
+ },
+ "Water treatment processes": {
+  "title": "Water treatment processes",
+  "intro": "This is one of the two largest T2 topics. Expect filter runs, backwash, chlorine chemistry and CT.",
+  "keyPoints": [
+   {
+    "heading": "The filter run",
+    "body": "A clean filter passes some particles until it ripens. Head loss then rises as solids collect. Backwash on time, high head loss or rising turbidity, whichever comes first. Waiting too long invites breakthrough or air binding."
+   },
+   {
+    "heading": "Backwash rate",
+    "body": "Too little flow leaves dirt and mudballs behind. Too much carries media over the troughs. Watch bed expansion and the clarity of the wash water."
+   },
+   {
+    "heading": "Breakpoint chlorination",
+    "body": "Chlorine first reacts with iron, manganese and ammonia. With ammonia it forms combined residual. Free residual builds only after breakpoint. Hypochlorous acid, favored at lower pH, is the stronger form."
+   },
+   {
+    "heading": "CT",
+    "body": "CT is residual times contact time. If flow rises, contact time falls, so the residual or the volume must make up the difference. Use the contact time the plant is credited with, not the simple volume divided by flow."
+   },
+   {
+    "heading": "Taste, odor, iron and copper",
+    "body": "Activated carbon adsorbs geosmin and MIB, which chlorine does not remove well. Iron stains red and manganese stains black. Blue-green stains point to copper corrosion from low-pH water."
+   }
+  ],
+  "examTips": [
+   "For a high-flow CT question, first decide which term changed.",
+   "Rising turbidity soon after backwash is ripening. Rising turbidity late in a run is breakthrough.",
+   "Byproducts tend to peak in summer, when water is warm and older in the system."
+  ],
+  "formulaHint": "CT (mg-min/L) = residual (mg/L) × contact time (min); feed (lb/day) = MGD × mg/L × 8.34; filtration rate = gpm ÷ ft² of filter; hypochlorite (lb) = chlorine needed (lb) ÷ available chlorine (as a decimal)."
+ },
+ "Operation and maintenance": {
+  "title": "Operation and maintenance",
+  "intro": "You need to know how pumps, feeders, valves and meters fail, and which check comes first.",
+  "keyPoints": [
+   {
+    "heading": "Metering pumps",
+    "body": "A diaphragm pump moves a set volume on every stroke, so its output changes little with pressure. If it loses prime again and again, look for air leaks on the suction side. Prove the feed with a calibration cylinder."
+   },
+   {
+    "heading": "Siphoning",
+    "body": "When line pressure falls below the level of the chemical tank, an unprotected feed line can siphon and overdose. An anti-siphon valve and an interlock with the main pump prevent this."
+   },
+   {
+    "heading": "Cavitation",
+    "body": "Low suction pressure lets vapor bubbles form and then collapse on the impeller. It sounds like gravel. Check for a partly closed suction valve, a plugged strainer or a low water level."
+   },
+   {
+    "heading": "Valves",
+    "body": "Gate valves work fully open or fully closed. Globe valves throttle. Butterfly valves suit large lines. Close any valve slowly to avoid water hammer."
+   },
+   {
+    "heading": "Motors, gauges and SCADA",
+    "body": "A motor that hums but does not start often has a lost phase or a locked rotor, so cut the power first. Pick a gauge that reads near mid-scale. If SCADA and a field check disagree, trust the verified field reading and test the sensor."
+   }
+  ],
+  "examTips": [
+   "For \"what do you check first\", choose the simple, safe check before taking anything apart.",
+   "Follow lockout and tagout before you put a hand near a coupling or impeller.",
+   "The right order to replace a gauge is isolate, relieve the pressure, then unscrew."
+  ],
+  "formulaHint": "Feed rate (gal/day) = volume pumped (gal) ÷ time (min) × 1,440; average flow = change in totalizer ÷ elapsed time."
+ },
+ "Laboratory procedures": {
+  "title": "Laboratory procedures",
+  "intro": "T2 lab questions test whether a sample represents the water and whether you can trust the reading.",
+  "keyPoints": [
+   {
+    "heading": "Choosing a tap",
+    "body": "Use a clean, non-leaking tap without threads, a swivel or an aerator. Flush it until the water comes from the main. Lead and copper samples are the exception: they are first-draw samples after the water has sat for at least six hours."
+   },
+   {
+    "heading": "Chlorine by DPD",
+    "body": "DPD turns pink with free chlorine at once. Adding potassium iodide brings in the combined chlorine, giving total. Combined residual is total minus free. Read it on site right away."
+   },
+   {
+    "heading": "pH and turbidity",
+    "body": "Calibrate pH with two buffers on either side of the expected value. Standardize a turbidimeter with formazin or an approved equivalent. Bubbles, scratches and fingerprints raise turbidity readings."
+   },
+   {
+    "heading": "Bacteria",
+    "body": "A presence/absence test shows whether coliforms are there, not how many. Thiosulfate in the bottle removes chlorine so the result matches the moment of sampling. Never rinse it out."
+   },
+   {
+    "heading": "Color, hardness and VOCs",
+    "body": "True color is read after turbidity is removed. In the EDTA hardness test, the indicator turns from wine-red to blue. Fill VOC bottles with no air space."
+   }
+  ],
+  "examTips": [
+   "Free chlorine can never be higher than total chlorine. If it is, repeat the test.",
+   "Reagent blanks show contamination. Duplicates show precision.",
+   "A climbing plate count with a falling residual in a chloramine system suggests nitrification."
+  ],
+  "formulaHint": "Dilution factor = final volume ÷ sample volume; true value = reading × dilution factor; C1 × V1 = C2 × V2."
+ },
+ "Regulations, administrative duties and safety": {
+  "title": "Regulations, administrative duties and safety",
+  "intro": "Know what each rule protects, how fast the public must hear about a problem, and how to work safely around plant hazards.",
+  "keyPoints": [
+   {
+    "heading": "Primary and secondary limits",
+    "body": "Primary MCLs protect health. Secondary MCLs cover taste, color and staining. In California, community systems must meet the secondary limits too."
+   },
+   {
+    "heading": "Main rules",
+    "body": "The surface water rules require filtration and disinfection to remove or inactivate Giardia, viruses and Cryptosporidium. The Lead and Copper Rule uses action levels at customer taps. The byproduct rules limit trihalomethanes and haloacetic acids."
+   },
+   {
+    "heading": "Public notice",
+    "body": "Tier 1 covers immediate health risks and needs notice within 24 hours. Tier 2 is due as soon as possible and within 30 days. Tier 3 covers lesser violations, such as most missed samples, and may take up to a year."
+   },
+   {
+    "heading": "Records",
+    "body": "If a sample is late or a result is over the limit, record it, report it and correct it. Never change an original entry. Draw one line through an error, then add the correction, your initials and the date."
+   },
+   {
+    "heading": "Confined spaces and chemicals",
+    "body": "Test the air before entry: oxygen first, then flammable gas, then toxic gas. Never store acid with hypochlorite, because mixing releases chlorine gas. Safety data sheets must be available on every shift."
+   }
+  ],
+  "examTips": [
+   "An action level is not an MCL. Exceeding it starts required steps.",
+   "Keep the annual Consumer Confidence Report separate in your mind from urgent public notice.",
+   "Secondary containment must hold at least the largest container it protects."
+  ],
+  "formulaHint": "Volume of a cylinder (gal) = 0.785 × D² × H × 7.48; 1% strength = 10,000 mg/L."
+ }
+}

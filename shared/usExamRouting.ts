@@ -4,6 +4,7 @@ import { getCoursesForFamily, type CourseEntry } from "./courseRegistry";
 import { US_STATE_NAMES, type USStateCode, usStateIdentity } from "./usStateNames";
 import { US_EXAM_RESEARCH } from "./usExamResearch";
 import { statePracticeBank } from "./pennsylvaniaBanks";
+import { REPLACED_US_COURSES } from "./usCommercialRelease";
 
 export const US_STREAMS = [
   { key: "water-treatment", label: "Water Treatment", abbr: "WT", color: "#0369A1" },
@@ -208,6 +209,10 @@ export function combinedUSWaterPracticeScope(courseKey: string): string | undefi
 
 /** Independent practice is not a verified state exam match or a commercial grant. */
 export function independentUSPracticeCourses(state?: USStateConfig, stream?: string): CourseEntry[] {
+  return statePracticeCourses(state, stream).filter(course => !Object.hasOwn(REPLACED_US_COURSES, course.courseKey));
+}
+/** Includes replaced courses, so the links of a learner who bought one keep working. */
+function statePracticeCourses(state?: USStateConfig, stream?: string): CourseEntry[] {
   return getCoursesForFamily("us-state").filter(course => {
     const bank = statePracticeBank(course.courseKey);
     if (!bank || (state && bank.stateCode !== state.code && !waterPracticeForCourse(state.code, course.courseKey))) return false;
@@ -243,7 +248,7 @@ export function usCourseHref(course: CourseEntry, tool: "practice" | "mock" | "f
     const href = wastewaterStudyHref(wastewater, state);
     return href + (state ? "&" : "?") + "tab=" + tool;
   }
-  if (state && ![...matchedUSCourses(US_STATE_CONFIGS[state]), ...independentUSPracticeCourses(US_STATE_CONFIGS[state])].some(item => item.courseKey === course.courseKey)) return null;
+  if (state && ![...matchedUSCourses(US_STATE_CONFIGS[state]), ...statePracticeCourses(US_STATE_CONFIGS[state])].some(item => item.courseKey === course.courseKey)) return null;
   const path = tool === "practice" ? course.quizPath : tool === "mock" ? course.mockExamPath : tool === "formula" ? course.formulaPath : course.flashcardPath;
   if (!path) return null;
   const query = new URLSearchParams({ country: "US" });

@@ -32,14 +32,14 @@ Rule of thumb: **one foundation bank per stream**, split into multiple banks onl
 | State | WT | WD | WWT | WWC | Notes |
 |-------|----|----|-----|-----|-------|
 | Texas (TX) | built | built | built | built | **4/4.** 15 banks across A/B/C/D grades + surface/ground/dist splits; TCEQ NTK-verified. |
-| California (CA) | built | built | built | built | **4/4.** SWRCB T/D/WWT/collection. |
+| California (CA) | built | built | built | built | **4/4.** Every grade: T1–T5 (T5 is an oral exam review), D1–D5, wastewater I–V, CWEA collection 1–4. |
 | Pennsylvania (PA) | built | built | built | built | **4/4.** Origin state; WD + collection active (released), WT + WWT inactive. |
 | New Mexico (NM) | built | built | built | built | **4/4.** NMED WS (treatment) / DS (distribution) / WW (wastewater) / CS (collection). |
 | Wisconsin (WI) | built | built | built | built | **4/4.** WI DNR; collection = Subclass SS. |
 | Kentucky (KY) | built | built | built | built | **4/4.** WT split surface/groundwater; WWT + collection Classes I–IV (401 KAR 11). |
 | Utah (UT) | built | built | built | built | **4/4.** WWT + collection Grades I–IV (R317-10, WPI/ABC Need-to-Know). |
 | Delaware (DE) | built | built | built | not-offered | Single combined wastewater operator cert (Levels I–IV, 7 DE Admin. Code 7204); **no separate collection license**. Effectively complete (3 real streams). |
-| Florida (FL) | built | built | built | not-offered | Class A–D. **No separate state wastewater-collection license** (within WWT operator scope). Effectively complete. |
+| Florida (FL) | built | built | built | not-offered | Water Classes A–D, distribution Levels 1–3 and wastewater Classes A–D each have a course. **No separate state wastewater-collection license** (within WWT operator scope). Effectively complete. |
 | Nebraska (NE) | built | built | built | not-offered | WT (Title 179) + WWT (Title 197). Grade-IV water bank is distribution-focused. **Title 197 has no distinct collection operator grade** (collection-only systems are a facility classification). Effectively complete. |
 | Oklahoma (OK) | built | built | built | built | **4/4.** OK DEQ waterworks / distribution tech / wastewater works / collection tech (OAC 252:710, levels A–D). |
 | North Dakota (ND) | built | built | built | built | **4/4.** ND DEQ four tracks (NDAC 33.1-19): WT, WD, WWT, collection. |

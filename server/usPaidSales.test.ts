@@ -11,15 +11,17 @@ import { allowedCourseKeysForOrg, getAllSubscriptionExamTypes, validateOrgCourse
 import { getCourseKeyPricingBand, getFlexListPrice } from "./teams/teamFlexPricing";
 import { purchasedCourseNavigation } from "../client/src/pages/accountAccess";
 import { renderPurchaseConfirmationEmail } from "./purchaseConfirmationTemplate";
-import { getReleasedUSProduct } from "../shared/usCommercialRelease";
+import { REPLACED_US_COURSES, getReleasedUSProduct } from "../shared/usCommercialRelease";
 import type Stripe from "stripe";
 
-// Never filter this cohort by isActive: all 116 are required to pass these guards.
-const active = US_STATE_PRACTICE_BANKS;
+// Never filter this cohort by isActive: all 138 on sale are required to pass these guards.
+// Replaced courses are covered by shared/replacedCourses.test.ts.
+const active = US_STATE_PRACTICE_BANKS.filter(bank => !Object.hasOwn(REPLACED_US_COURSES, bank.courseKey));
 const NEW_USD_PRICES = {
   "ca-wastewater-collection-csm1": 7900,
   "ca-water-distribution-d1": 7900,
   "ca-water-treatment-t1": 7900,
+  "ca-water-treatment-t5": 12900,
   "fl-water-treatment-c": 12900,
   "la-water-distribution": 7900,
   "nm-cs1-wastewater-collection": 7900,
@@ -37,8 +39,8 @@ const NEW_USD_PRICES = {
 afterEach(() => vi.restoreAllMocks());
 
 describe("owner-authorized US individual paid sales", () => {
-  it("has exactly 116 active state products without changing the Canadian pricing catalogue", () => {
-    expect(active).toHaveLength(116);
+  it("has exactly 138 active state products without changing the Canadian pricing catalogue", () => {
+    expect(active).toHaveLength(138);
     for (const bank of active) {
       expect(getCourseByKey(bank.courseKey)?.isActive).toBe(true);
       expect(getActiveIndividualProductByKey(bank.courseKey)).toBeUndefined();

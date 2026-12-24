@@ -600,8 +600,8 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityName": "California State Water Resources Control Board  -  Drinking Water Operator Certification Program (DWOCP)",
         "authorityUrl": "https://www.waterboards.ca.gov/drinking_water/certlic/occupations/DWopcert.html",
         "examSystem": "state-specific",
-        "localLevels": "Treatment Grade T1 is the local entry treatment credential.",
-        "note": "California SWRCB administers T1 to T4 examinations through its own operator-certification program and publishes California Expected Range of Knowledge material. No WPI Class I equivalence is established, so shared routing is off.",
+        "localLevels": "Treatment Grades T1, T2, T3, T4 and T5. T1 is the entry grade.",
+        "note": "California SWRCB administers T1 to T4 written examinations through its own operator-certification program and publishes California Expected Range of Knowledge material. The T5 examination is oral, with six questions in 30 minutes. No WPI Class I equivalence is established, so shared routing is off.",
         "sources": [
           {
             "url": "https://www.waterboards.ca.gov/water_issues/programs/operator_certification/",
@@ -612,6 +612,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://www.waterboards.ca.gov/drinking_water/certlic/occupations/documents/opcert/treatment_exam.pdf",
             "title": "California SWRCB - Treatment examination information",
             "evidence": "Describes state T1 to T4 treatment exam administration and eligibility."
+          },
+          {
+            "url": "https://www.waterboards.ca.gov/drinking_water/certlic/occupations/documents/2026/t5-exam-description.pdf",
+            "title": "California SWRCB - Preparing for the Water Treatment Grade 5 (T5) Exam, Rev. 1/22/26",
+            "evidence": "States that T5 is a 30-minute oral exam before a panel: two regulatory questions, two on utility management and emergencies, and two operational questions."
           }
         ],
         "stream": "water-treatment",
@@ -621,7 +626,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityName": "California State Water Resources Control Board  -  Drinking Water Operator Certification Program (DWOCP)",
         "authorityUrl": "https://www.waterboards.ca.gov/drinking_water/certlic/occupations/DWopcert.html",
         "examSystem": "state-specific",
-        "localLevels": "Distribution Grade D1 is the local entry distribution credential.",
+        "localLevels": "Distribution Grades D1, D2, D3, D4 and D5. D1 is the entry grade.",
         "note": "California SWRCB administers D1 to D5 examinations through its own operator-certification program and publishes California Expected Range of Knowledge material. No WPI Class I equivalence is established, so shared routing is off.",
         "sources": [
           {
@@ -1055,7 +1060,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityName": "Florida Department of Environmental Protection (DEP), Operator Certification Program",
         "authorityUrl": "https://floridadep.gov/water/certification-restoration/content/water-and-domestic-wastewater-operator-certification",
         "examSystem": "state-specific",
-        "localLevels": "Florida Class C is the normal course-required entry treatment credential; Class D is a limited small-system route.",
+        "localLevels": "Treatment Classes D, C, B and A (ascending). Class C is the usual entry license; Class D is a limited small-system route.",
         "note": "Florida DEP publishes its own treatment exam subject outline, local class structure and approved-course requirement. No WPI Class I treatment mapping is established, so shared routing is off.",
         "sources": [
           {
@@ -1076,7 +1081,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityName": "Florida Department of Environmental Protection (DEP), Operator Certification Program",
         "authorityUrl": "https://floridadep.gov/water/certification-restoration/content/water-distribution-system-operator-licensing",
         "examSystem": "state-specific",
-        "localLevels": "Florida Distribution Level 3 is the local entry distribution credential; Level 1 is highest.",
+        "localLevels": "Distribution Levels 3, 2 and 1 (ascending). Level 3 is the entry license and Level 1 is the highest.",
         "note": "Florida DEP publishes its own distribution exam subject outline, local level structure and approved-course requirement. No WPI Class I distribution mapping is established, so shared routing is off.",
         "sources": [
           {
@@ -1091,7 +1096,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
-        "directCourseKeys": ["fl-water-distribution-l3"],
+        "directCourseKeys": ["fl-water-distribution-l3", "fl-water-distribution-l2", "fl-water-distribution-l1"],
         "verifiedSharedLevels": []
       },
       {
