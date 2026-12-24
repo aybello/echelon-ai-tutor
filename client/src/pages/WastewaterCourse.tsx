@@ -1,3 +1,4 @@
+import { editionMockGuidance } from "@/lib/usMockGuidance";
 import NYPracticeLink from "@/components/NYPracticeLink";
 import { nySelection } from "@shared/nyGradePractice";
 import { nyExamProfile, nyMockVersion, type NYExamProfile } from "@shared/nyExamPrep";
@@ -153,7 +154,7 @@ function RegionalSettings({ path, selected, choose, invalid, ready }: {
   const gradeHelp = !ready ? "Grade exams are unavailable in this course version. Reload or choose general practice."
     : invalid ? "This grade is unavailable. Choose an exam above."
     : path.code === "MA" ? "Grades 1–4 cover municipal treatment. Grades 5C and 6C include industrial treatment."
-    : path.code === "MD" ? "Choose Class 5A if it matches your approval. For other classes, choose general practice."
+    : path.code === "MD" ? "Choose Class 5A if it matches your approval. For other classes, choose general practice. Maryland requires 69.5%. The three-hour timer is for practice."
     : !selected ? "Original practice form. Choose a class for the full exam."
     : selected.grade === "SP" ? "Ponds only. Use this for the Small Wastewater System exam."
     : classI ? "DANR lists two lengths for Class I treatment. Check your exam notice."
@@ -246,6 +247,7 @@ function Workspace({ binding, book, deny, learner, profile, treatment, sd, base,
     if (profile) setTopic("chapters");
     changePage("practice");
   }
+  const mockGuidance = page === "mock" && editionMockGuidance(path.code, path.stream);
   const renderTools = (current: SignedSession, gradeWarning?: string) =>
     <CourseSuiteHost binding={binding} mockFormat={mockFormat} session={{ ...current, practiceFocus, practiceArea }} page={page} onPage={changePage}
       renderVisual={area => area === "1"
@@ -306,6 +308,7 @@ function Workspace({ binding, book, deny, learner, profile, treatment, sd, base,
         </p>}
         {(page === "home" || (page === "mock" && !hasGrades && !profile)) && <div className="ww-benchmark">
           <strong>Independent operator preparation</strong>
+          {mockGuidance && <p>{mockGuidance}</p>}
           <p>Technical chapters are shared across states. The local chapter covers credential scope.{" "}
             {mockFormat === undefined && "Echelon’s general mock has 100 questions, a three-hour timer and a 70% target. "}
             Check the issuer’s rules for your exam.</p>

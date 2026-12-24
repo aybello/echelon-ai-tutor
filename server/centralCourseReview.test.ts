@@ -1,3 +1,4 @@
+import california from "../content/ca-mock-review-2026-12/edits.json";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import remaining from "../content/final-us-review-2026-12/edits.json";
@@ -20,7 +21,7 @@ function source(key: string): Row[] {
 }
 const book = (key: string) =>
   JSON.parse(readFileSync("content/us-banks/" + key + "/overviews.json", "utf8")) as Record<string, { title: string; intro: string }>;
-const edits = { ...central, ...additional, ...paKyLa, ...nmOkUt, ...deNeWv, ...remaining };
+const edits = { ...central, ...additional, ...paKyLa, ...nmOkUt, ...deNeWv, ...remaining, ...california };
 const banks = Object.keys(edits) as (keyof typeof edits)[];
 const stored = (row: Row) => ({ ...row, options: JSON.stringify(row.options) });
 
@@ -52,7 +53,7 @@ it("covers the 13 Pennsylvania, Kentucky and Louisiana banks including the two K
 describe.each(banks)("%s", key => {
   it("matches every reviewed version, preserves answer position and leaves all other items alone", () => {
     const rows = source(key);
-    const size = key === "pa-class-e-water-distribution" ? 500 : key === "pa-wastewater-treatment-part1-general" ? 122 : 250;
+    const size = key === "pa-class-e-water-distribution" || key in california ? 500 : key === "pa-wastewater-treatment-part1-general" ? 122 : 250;
     expect(rows).toHaveLength(size);
     const actual: number[] = [];
     const prompts = new Set<string>();

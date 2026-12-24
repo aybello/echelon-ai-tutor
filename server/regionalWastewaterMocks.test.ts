@@ -139,12 +139,13 @@ function fixture(courseKey: string, targets?: number[], blueprintVersion = 1, la
   }));
   // Short municipal forms require real, reviewed item identities, not just
   // a module name. Model the DB's serialized options from the local release.
-  if (["fl-wastewater-treatment", "in-wastewater-treatment", "mi-wastewater-treatment", "nc-water-treatment",
+  const dedicatedCalifornia = /^ca-wastewater-treatment-(i|iv|v)$/.test(courseKey);
+  if (dedicatedCalifornia || ["fl-wastewater-treatment", "in-wastewater-treatment", "mi-wastewater-treatment", "nc-water-treatment",
     "ca-wastewater-treatment", "nm-water-treatment", "ok-water-distribution", "ok-wastewater-collection",
     "oh-water-treatment", "oh-water-distribution", "oh-wastewater-treatment", "oh-wastewater-collection",
     "de-water-distribution", "de-water-treatment", "de-wastewater-treatment", "ms-wastewater-collection"].includes(courseKey)) {
     const source: Array<Omit<(typeof rows)[number], "options"> & { options: string[] }> = JSON.parse(
-      readFileSync(`content/us-banks/${courseKey}/questions/bank-250.json`, "utf8"));
+      readFileSync(`content/us-banks/${courseKey}/questions/bank-${dedicatedCalifornia ? 500 : 250}.json`, "utf8"));
     rows.splice(0, rows.length, ...source.map(row => ({ ...row, bankKey, options: JSON.stringify(row.options) })));
   }
   const meta = {
@@ -277,6 +278,48 @@ describe("regional water and wastewater mock issuance and submission", () => {
         examType: active.examType, answers })).toMatchObject({ score, total, passed: score >= threshold, unavailableCount: 0 });
     }
   });
+
+  it.each([
+    ["I", 80, 9000, 45, 95, 135, 10, 5],
+    ["IV", 64, 14400, 0, 90, 128, 15, 8],
+    ["V", 70, 14400, 0, 98, 140, 16, 8],
+  ] as const)("grades California %s against both limits and keeps the original full-length practice available",
+    async (municipalGrade, count, seconds, statements, minimum, total, mathCount, minMath) => {
+      const courseKey = "ca-wastewater-treatment-" + municipalGrade.toLowerCase();
+      const { exam } = fixture(courseKey);
+      const owner = mockOwner({ userId: null, studentEmail });
+      const general = await exam.startMock({ courseKey });
+      expect(general.questions).toHaveLength(count);
+      expect(general.questions.every(q => q.options.length === 4)).toBe(true);
+      expect(verifyMockSession(general.token, owner).municipalGrade).toBeUndefined();
+      await expect(exam.startMock({ courseKey, municipalGrade: "II" })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+      for (const [score, math, passed] of [
+        [minimum - (statements ? 1 : 2), minMath, false],
+        [minimum, minMath - 1, false],
+        [minimum, minMath, true],
+      ] as const) {
+        const active = await exam.startMock({ courseKey, municipalGrade });
+        expect(active.duration).toBe(seconds);
+        expect(active.questions).toHaveLength(count);
+        expect(active.questions.every((q, i) => q.options.length === (i < statements ? 2 : 4)
+          && !("correctIndex" in q || "explanation" in q))).toBe(true);
+        const issued = session.issuedMockQuestions(verifyMockSession(active.token, owner))!;
+        expect(issued.every((q, i) => q.isCalc === (i >= count - mathCount))).toBe(true);
+        const choices = statements ? 20 : score / 2 - math;
+        const binary = statements ? score - math * 4 - 2 * choices : 0;
+        const answers = issued.map(({ questionNum, correctIndex }, i) => ({
+          questionNum, selectedIndex: (i < binary || (i >= statements && i < statements + choices)
+            || i >= count - math) ? correctIndex : null,
+        })).reverse();
+        const submission = { sessionId: active.sessionId, sessionToken: active.token, bankKey: courseKey, examType: active.examType, answers };
+        if (statements) await expect(exam.submitMock({ ...submission, answers: answers.map(a => a.questionNum === issued[0].questionNum
+          ? { ...a, selectedIndex: 2 } : a) })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+        const result = await exam.submitMock(submission);
+        expect(result).toMatchObject({ score, total, passed, persisted: true, unavailableCount: 0 });
+        expect(result.review.every(row => row.scored && row.correctIndex !== null)).toBe(true);
+        expect(verifyMockReviewContext(active.token, result.reviewToken!, owner).municipalGrade).toBe(municipalGrade);
+      }
+    });
 
   it.each([
     ["II", 90, 9000, 50, 105, 150, 4],

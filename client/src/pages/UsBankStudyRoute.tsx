@@ -54,9 +54,7 @@ function UsBankMock({ courseKey }: { courseKey: StatePracticeCourseKey }) {
         (courseKey === "ok-water-distribution" ? "water distribution" : "wastewater collection") + " only. "
       : courseKey === "ca-water-treatment-t5"
         ? "The state's T5 exam is oral. Use this practice to find gaps in your knowledge, not to copy the exam. "
-        : courseKey === "ca-wastewater-treatment-i"
-          ? "The state's Grade I exam has 45 true or false, 25 multiple-choice and 10 math questions. This practice is all multiple choice. "
-          : "";
+        : "";
   const { isLoading, dbUnavailable, modules } = useMockExamMetadata(courseKey);
   if (isLoading) return <QuizSkeleton />;
   if (dbUnavailable) return <QuizSkeleton dbUnavailable />;
