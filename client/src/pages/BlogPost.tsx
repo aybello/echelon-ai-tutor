@@ -48,10 +48,15 @@ function formatDate(d: Date | string) {
   });
 }
 
-function TagBadge({ tag }: { tag: string }) {
+function TagBadge({ tag, language = "en" }: { tag: string; language?: "en" | "fr" }) {
+  const labels: Record<string, string> = {
+    "Study Strategy": "Stratégie d’étude",
+    "Operator Guides": "Guides pour opérateurs",
+    "Employer Resources": "Ressources pour employeurs",
+  };
   return (
-    <span lang="en" className="inline-block bg-blue-50 text-blue-700 text-xs font-medium px-2 py-0.5 rounded-full border border-blue-100">
-      {tag.trim()}
+    <span lang={language} className="inline-block bg-blue-50 text-blue-700 text-xs font-medium px-2 py-0.5 rounded-full border border-blue-100">
+      {language === "fr" ? labels[tag] ?? tag : tag}
     </span>
   );
 }
@@ -59,19 +64,20 @@ function TagBadge({ tag }: { tag: string }) {
 export default function BlogPost() {
   const params = useParams<{ slug: string }>();
   const slug = params.slug ?? "";
+  const language = currentSiteLanguage();
 
   const { data: post, isPending, isLoading, fetchStatus, isError, isFetching, refetch } = trpc.blog.getPostBySlug.useQuery(
-    { slug },
+    { slug, language },
     { enabled: !!slug, retry: 1 }
   );
   const { data: related } = trpc.blog.getRelatedPosts.useQuery(
-    { slug, limit: 3 },
+    { slug, language, limit: 3 },
     { enabled: !!slug, retry: 1 }
   );
 
   const t = useT();
   const nav = useBlogNavigation(post?.tags);
-  const resources = articleResources(slug, nav.usSite, nav.context);
+  const resources = articleResources(slug, nav.usSite, nav.context, post?.language);
   const content = useMemo(() => post ? renderContent(articleBody(post.content, post.title), nav.courses, nav.teams, nav.us) : "",
     [post, nav.courses, nav.teams, nav.us]);
 
@@ -164,16 +170,16 @@ export default function BlogPost() {
             {post.tags && (
               <div className="flex flex-wrap gap-1.5 mb-4">
                 {articleTags(post.tags).map(tag => (
-                  <TagBadge key={tag} tag={tag} />
+                  <TagBadge key={tag} tag={tag} language={post.language} />
                 ))}
               </div>
             )}
 
-            <h1 lang="en" className="mb-4 leading-tight">
+            <h1 lang={post.language ?? "en"} className="mb-4 leading-tight">
               {post.title}
             </h1>
 
-            <p lang="en" className="text-slate-600 text-lg leading-relaxed mb-6">
+            <p lang={post.language ?? "en"} className="text-slate-600 text-lg leading-relaxed mb-6">
               {post.excerpt}
             </p>
 
@@ -189,7 +195,7 @@ export default function BlogPost() {
 
         {/* Article body */}
         <div className="max-w-3xl mx-auto px-4 py-10">
-          <article lang="en"
+          <article lang={post.language ?? "en"}
             className="journal-reading prose prose-slate prose-lg max-w-none
               prose-headings:font-bold prose-headings:text-slate-900
               prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
@@ -209,7 +215,7 @@ export default function BlogPost() {
           />
 
           {resources && (
-            <section lang="en" className="journal-next journal-resources">
+            <section lang={post.language ?? "en"} className="journal-next journal-resources">
               <h2>{resources.heading}</h2>
               <ul>
                 {resources.links.map(({ label, href }) => (
@@ -218,7 +224,7 @@ export default function BlogPost() {
               </ul>
             </section>
           )}
-          {(!resources || currentSiteLanguage() === "fr") && <BlogNextStep nav={nav} />}
+          {(!resources || (language === "fr" && post.language !== "fr")) && <BlogNextStep nav={nav} />}
 
           {/* Related posts */}
           {related && related.length > 0 && (
@@ -233,10 +239,10 @@ export default function BlogPost() {
                       <div className="text-xs text-slate-500 mb-1">
                         {formatDate(r.publishedAt)} · {r.readingTimeMinutes} {t("min read", "min de lecture")}
                       </div>
-                      <h3 lang="en" className="font-semibold text-slate-900 group-hover:text-blue-700 transition-colors">
+                      <h3 lang={r.language ?? "en"} className="font-semibold text-slate-900 group-hover:text-blue-700 transition-colors">
                         {r.title}
                       </h3>
-                      <p lang="en" className="text-slate-600 text-sm mt-1 line-clamp-2">
+                      <p lang={r.language ?? "en"} className="text-slate-600 text-sm mt-1 line-clamp-2">
                         {r.excerpt}
                       </p>
                     </div>

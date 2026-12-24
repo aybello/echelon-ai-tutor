@@ -66,6 +66,10 @@ const chooseOit = canada(
 // A direct course link is an editorial choice. A grade number alone cannot
 // establish which exam a province or state requires.
 export const ARTICLE_RESOURCES = new Map<string, Reading>([
+  ["ontario-oit-module-choice", chooseOit],
+  ["ontario-class-1-study-outline", canada("Explore Ontario Class 1 exams", ontario)],
+  ["alberta-operator-experience-record", province("Alberta", "alberta")],
+  ["eocp-2027-application-and-booking", canada("Explore opportunities in Canada", jobs)],
   [
     "document-water-wastewater-operator-experience-ontario",
     canada("Plan your next Ontario exam", ontario),
@@ -201,9 +205,21 @@ export const ARTICLE_RESOURCES = new Map<string, Reading>([
   ],
 ]);
 
+const frenchReadings = new Map<string, Reading>([
+  ["ontario-oit-module-choice", canada("Préparez votre examen d’EF en Ontario",
+    { ...oitWater, label: "Traitement de l’eau" },
+    { ...oitWastewater, label: "Traitement des eaux usées" })],
+  ["ontario-class-1-study-outline", canada("Examens ontariens de catégorie 1",
+    { ...ontario, label: "Préparation aux examens de l’Ontario" })],
+  ["alberta-operator-experience-record", canada("Préparez votre examen en Alberta",
+    { label: "Guide de l’Alberta", href: "/canada/alberta" })],
+  ["eocp-2027-application-and-booking", canada("Possibilités de carrière au Canada",
+    { ...jobs, label: "Emplois au Canada" })],
+]);
+
 /** Shared by the crawlable article and the interactive reading view. */
-export function articleResources(slug: string, usSite: boolean, search = "") {
-  const reading = ARTICLE_RESOURCES.get(slug);
+export function articleResources(slug: string, usSite: boolean, search = "", language: "en" | "fr" = "en") {
+  const reading = (language === "fr" && frenchReadings.get(slug)) || ARTICLE_RESOURCES.get(slug);
   if (!reading) return;
   if (usSite && reading.usAlternative) {
     const context = regionalDiscoverySearch("/blog", search);
