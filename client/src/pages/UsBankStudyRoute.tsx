@@ -48,12 +48,11 @@ function UsBankMock({ courseKey }: { courseKey: StatePracticeCourseKey }) {
   const bank = statePracticeBank(courseKey)!;
   const { count, duration, passThreshold } = usMockFormat(courseKey) ?? PA_PRACTICE_MOCK;
   const scope = courseKey === "de-wastewater-treatment"
-    ? "This multiple-choice practice covers wastewater treatment. Delaware also uses true or false questions. "
+    ? "Practise multiple choice and true or false for Delaware wastewater. "
     : courseKey === "ok-wastewater-collection" || courseKey === "ok-water-distribution"
-      ? "Oklahoma’s Class T exam covers distribution and collection together. This practice set covers " +
-        (courseKey === "ok-water-distribution" ? "water distribution" : "wastewater collection") + " only. "
+      ? "Oklahoma Class T combines distribution and collection. Each correct answer earns two points. Aim for 35 of 50 correct (70 points). The timing and topic split are for practice. "
       : courseKey === "ca-water-treatment-t5"
-        ? "The state's T5 exam is oral. Use this practice to find gaps in your knowledge, not to copy the exam. "
+        ? "Choose T5 oral rehearsal to practise six spoken answers in 30 minutes. The multiple-choice set is for general study. "
         : "";
   const { isLoading, dbUnavailable, modules } = useMockExamMetadata(courseKey);
   if (isLoading) return <QuizSkeleton />;

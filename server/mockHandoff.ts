@@ -1,3 +1,4 @@
+import { maxAnswerIndex } from "../shared/texasPractice";
 import { createHash } from "node:crypto";
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq, gt, isNull, or } from "drizzle-orm";
@@ -18,7 +19,7 @@ const position = z.number().int().min(0).max(119);
 export const mockProgress = z
   .object({
     selected: z
-      .array(z.number().int().min(0).max(3).nullable())
+      .array(z.number().int().min(0).max(maxAnswerIndex).nullable())
       .min(1)
       .max(120),
     flagged: z.array(position).max(120),

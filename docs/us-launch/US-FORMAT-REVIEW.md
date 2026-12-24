@@ -25,7 +25,7 @@ The `practice` fields describe the default Echelon session. The separate `observ
 
 Where a reviewed WPI outline allows up to ten trial items, the optional 110-question practice form uses the maximum. The standard 100-question form remains available. Keep both in the same quiz layout. The longer attempt has its own timer and answers. The server chooses and conceals the ten unscored items until submission. Those items do not enter scored attempts, module totals or pass calculations. Use the canonical URL in the register and append `&mode=extended` only when `extended` is true. Do not apply this option by state alone. The grade, certification body and course must agree.
 
-The three already extended Class IV links are Alaska, Georgia and Virginia. Ohio permits a variable trial proportion. Wyoming’s shared wastewater passes span multiple grades. A fixed ten would imply a level of precision the sources do not establish for those courses.
+The three already extended Class IV links are Alaska, Georgia and Virginia. Ohio permits a variable trial proportion. The [Wyoming and Tennessee wastewater grade selectors](STATE-WASTEWATER-ALIGNMENT.md) now offer practice at the maximum of ten trials for each documented numbered grade. General practice stays at 100 scored questions. The actual trial count may differ.
 
 ### California content boundaries
 

@@ -52,11 +52,17 @@ export function treatmentGradePool(bank: WastewaterBank, profile: TreatmentMockP
     maryland[index + 1].map((item, i) => makeRow(item, area, area, "mock", `md.5a.${index+1}.mock.${i+1}`)));
 }
 
+type ScoredOutline = {
+  questions: number;
+  unscored?: number;
+  topics: readonly { area: string; count: number; math?: number }[];
+};
+
 /** Return the scored outline in shuffled order. The signed engine alone mixes
  * hidden items from the remaining eligible questions into their positions. */
-export function selectScoredByTopic(profile: TreatmentMockProfile & { unscored?: number }, pool: readonly Row[], shuffled: readonly number[]) {
+export function selectScoredByTopic(profile: ScoredOutline, pool: readonly Row[], shuffled: readonly number[]) {
   const scored = profile.questions - (profile.unscored ?? 0);
-  const remaining = new Map(profile.topics.map(({ area, count }) => [area, count]));
+  const remaining = new Map(profile.topics.map(({ area, count, math }) => [area, { count, math }]));
   if (pool.length < profile.questions || remaining.size !== profile.topics.length
     || shuffled.length !== pool.length || new Set(shuffled).size !== pool.length
     || shuffled.some(index => !Number.isInteger(index) || index < 0 || index >= pool.length))
@@ -71,13 +77,18 @@ export function selectScoredByTopic(profile: TreatmentMockProfile & { unscored?:
     ids.add(row.id);
   }
   const selected = shuffled.filter(index => {
-    const area = pool[index].area;
+    const { area, calculation } = pool[index];
     const left = remaining.get(area)!;
-    if (left <= 0) return false;
-    remaining.set(area, left - 1);
+    if (left.count <= 0) return false;
+    if (left.math !== undefined) {
+      if (calculation ? left.math <= 0 : left.count <= left.math) return false;
+      if (calculation) left.math--;
+    }
+    left.count--;
     return true;
   });
   if (selected.length !== scored || new Set(selected).size !== scored
-    || [...remaining.values()].some(left => left !== 0)) throw new Error("Incomplete wastewater grade coverage");
+    || [...remaining.values()].some(left => left.count !== 0 || (left.math ?? 0) !== 0))
+    throw new Error("Incomplete wastewater grade coverage");
   return selected;
 }

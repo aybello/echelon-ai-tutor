@@ -65,6 +65,8 @@ export function usMockFormat(courseKey: string, state?: string, now?: Date, grad
     const profile = municipalMock(courseKey);
     const form = profile?.choices.find(choice => choice.grade === grade);
     if (!form || form.written || (state && state !== profile?.code)) return;
+    if (courseKey === "de-wastewater-treatment")
+      return { ...scoredOnly(form.count, form.hours, 0.75), delawareThreshold: 0.75, municipalGrade: grade };
     return { ...scoredOnly(form.count, form.hours), scoredCount: form.scoredCount ?? form.count, municipalGrade: grade };
   }
   switch (courseKey) {

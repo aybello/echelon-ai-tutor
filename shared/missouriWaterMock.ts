@@ -23,6 +23,17 @@ function distribution(components: number, equipment: number, quality: number, sa
 
 /** Called only for an active Missouri form. The dated catalogue owns eligibility. */
 export function missouriWaterTargets(courseKey: string): Record<string, number> | undefined {
+  return wpiWaterTargets(courseKey);
+}
+
+// The same standardized outlines serve other verified state/grade pairs.
+// Georgia's Board points to the ABC Class III and IV reprints, page 3.
+export function wpiWaterTargets(courseKey: string, historicalGeorgia = false): Record<string, number> | undefined {
+  if (historicalGeorgia) {
+    if (courseKey === "wpi-class3-water") return treatment(30, 13, 23, 10, 24);
+    if (courseKey === "wpi-class4-water") return treatment(33, 13, 21, 9, 24);
+    return;
+  }
   switch (courseKey) {
     case "us-class1-water":
       return { "Treatment processes": 31, Laboratory: 16, Equipment: 26, "Source water": 15, "Safety/security/administration": 12 };

@@ -1,3 +1,4 @@
+import { texasAnswers } from "../../../shared/texasPractice";
 import { existsSync } from "node:fs";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { chromium, type Browser, type Page } from "@playwright/test";
@@ -128,24 +129,26 @@ async function fixture(settings: (input: Start) => Format, run: (p: Page, starts
       const spec = settings(input);
       const duration = spec.hours * 3600;
       const token = "ticket-" + id;
+      const mixed = input.municipalGrade === "TX-MIX";
+      const questionId = (index: number) => mixed && index < 3 ? 89001 + index : 7001 + index;
       sessions.set(token, spec);
       receipts.set(token, { owner: await page.evaluate(() => localStorage.getItem("fixture-email") || "learner@example.test"),
         sessionId: "mock-" + id, examType: input.courseKey, courseKey: input.courseKey, municipalGrade: input.municipalGrade,
         region: input.studyState, extended: input.extendedPractice, deadline: now + duration * 1000,
-        questionNums: Array.from({ length: spec.count }, (_, i) => 7001 + i) });
+        questionNums: Array.from({ length: spec.count }, (_, i) => questionId(i)) });
       return transferable = { transferable:true, sessionId: "mock-" + id, token, examType: input.courseKey, preview: false, uses2025Blueprint: spec.uses2025Blueprint,
         municipalGrade: input.municipalGrade,
         duration, deadline: now + duration * 1000,
         questions: Array.from({ length: spec.count }, (_, i) => ({
-          id: 7001 + i, module: "Operations", question: "Practice item " + (i + 1),
-          options: i < (spec.california?.statements ?? 0) ? ["True", "False"] : ["Alpha", "Bravo", "Charlie", "Delta"],
+          id: questionId(i), module: "Operations", question: "Practice item " + (i + 1),
+          options: mixed && i < 3 ? texasAnswers(["Alpha", "Bravo", "Charlie", "Delta"]) : i < (spec.california?.statements ?? 0) ? ["True", "False"] : ["Alpha", "Bravo", "Charlie", "Delta"],
         })) };
     });
     await page.exposeFunction("submit", (input: Submit) => {
       submits.push(input);
       const spec = sessions.get(input.sessionToken)!;
       const review = input.answers.map(({ questionNum }) => ({
-        questionNum, correctIndex: 0, explanation: "Explanation for " + questionNum,
+        questionNum, correctIndex: questionNum >= 89001 ? 5 : 0, explanation: "Explanation for " + questionNum,
         scored: spec.count === spec.scored || !trials.includes(questionNum - 7000),
       }));
       const ca = spec.california;
@@ -178,7 +181,7 @@ async function start(page: Page, { count, hours, percent, scored, california }: 
     expect(intro).toContain(california.minimum + "/" + california.points + " + " + california.minMath + "/" + california.mathCount + " math");
     if (count === 61) expect(intro).toContain("6 case-based multiple choice");
   } else {
-    expect(intro).toContain(count + " MCQ");
+    expect(intro).toContain(count + (page.url().includes("/us/mock/de-wastewater-treatment") || page.url().includes("TX-MIX") ? " items" : " MCQ"));
     expect(intro).toContain(hours + " Hours");
     if (count === 75) expect(intro).toContain("70/100 points");
     else expect(intro).toContain(percent + "% (" + Math.ceil(scored * percent / 100) + "/" + scored + ")");
@@ -312,7 +315,11 @@ const formats: [state: string | undefined, key: string, count: number, forwarded
   ["OH", "wpi-class4-water", 100],
   ["OH", "wpi-class3-water-dist", 100],
   ["ID", "us-class1-water-dist", 100],
-  ["AK", "wpi-class3-water", 100],
+  ["AK", "wpi-class3-water", 100, "AK"],
+  ["CT", "wpi-class2-water-dist", 100, "CT"],
+  ["MT", "wpi-class2-wastewater", 100, "MT"],
+  ["AL", "wpi-class1-water-coll", 100, "AL"],
+  ["TN", "wpi-class2-water-coll", 100, "TN"],
   ["AK", "wpi-class2-water-coll", 100, "AK"],
   ["GA", "wpi-class3-wastewater", 100, "GA"],
   ["SD", "us-class1-water", 110, "SD"],
@@ -625,6 +632,8 @@ async function reviewThreshold(state: string | undefined, key: string, score: nu
 
 it.each([
   ["OR", "wpi-class2-wastewater", 100],
+  ["CT", "wpi-class2-water-dist", 100],
+  ["MT", "wpi-class2-wastewater", 100],
   ["NV", "wpi-class3-wastewater", 100],
   ["AZ", "us-class1-water", 100],
   ["SD", "us-class1-water-dist", 100],
@@ -673,6 +682,49 @@ it.each([
     expect(starts).toEqual([{ courseKey: key, studyState: state }]);
     expect(await page.evaluate(k => JSON.parse(sessionStorage.getItem(k)!).sessionToken, oldKey)).toBe("original-signed-token");
     expect(await page.evaluate(k => JSON.parse(sessionStorage.getItem(k)!).sessionToken, regionalKey)).toBe("ticket-1");
+  });
+}, 20000);
+
+it.each([
+  ["GA", "AK", "wpi-class1-wastewater"],
+  ["AK", "GA", "wpi-class1-water-coll"],
+] as const)("transfers a legacy %s receipt recovered from the generic slot via %s", async (state, other, key) => {
+  await fixture(() => format(100), async (page, starts) => {
+    await page.goto(url(key, state));
+    await start(page, format(100));
+    await page.getByRole("button", { name: /Bravo/ }).click();
+    await page.getByRole("button", { name: "Next →" }).click();
+    const slot = "echelon.mock.v1:" + key + ":learner@example.test";
+    const regional = "echelon.mock.v1:" + key + ":" + state + ":learner@example.test";
+    const transferForm = JSON.stringify([key, state, "", false]);
+    const token = Buffer.from(JSON.stringify({ version: 3, sessionId: "mock-1", courseKey: key, transferForm }))
+      .toString("base64url") + ".synthetic-signature";
+    await page.evaluate(({ slot, regional, token }) => {
+      const draft = JSON.parse(sessionStorage.getItem(regional)!);
+      sessionStorage.setItem(slot, JSON.stringify({ ...draft, sessionToken: token }));
+      sessionStorage.removeItem(regional);
+    }, { slot, regional, token });
+    await page.goto(url(key, other));
+    await page.getByRole("link", { name: "Recover previous attempt" }).click();
+    await page.getByText("Practice item 2", { exact: true }).waitFor();
+    expect(new URL(page.url()).searchParams.has("state")).toBe(false);
+    await page.evaluate(() => {
+      const host = window as unknown as { transfer: (input: unknown) => Promise<unknown> };
+      const original = host.transfer;
+      host.transfer = input => {
+        sessionStorage.setItem("legacy-save-request", JSON.stringify(input));
+        return original(input);
+      };
+    });
+    await page.getByRole("button", { name: "Save and switch device" }).click();
+    await page.getByText("Saved. Open this exam with " + state + " selected", { exact: false }).waitFor();
+    const request = await page.evaluate(() => JSON.parse(sessionStorage.getItem("legacy-save-request")!));
+    expect(request).toMatchObject({ action: "save", courseKey: key, sessionToken: token, studyState: state });
+    expect(JSON.stringify([request.courseKey, request.studyState, request.municipalGrade ?? "", request.extendedPractice ?? false])).toBe(transferForm);
+    expect(request.progress.currentIdx).toBe(1);
+    expect(request.progress.selected[0]).toBe(1);
+    expect(await page.evaluate(k => sessionStorage.getItem(k), slot)).toBeNull();
+    expect(starts).toEqual([{ courseKey: key, studyState: state }]);
   });
 }, 20000);
 
@@ -844,6 +896,7 @@ it.each([
 
 it.each([
   ["AK", "wpi-class3-wastewater"],
+  ["CT", "wpi-class2-water-dist"],
   ["MA", "us-class1-water-dist"],
   ["VA", "wpi-class2-water"],
   ["WA", "wpi-class2-water-dist"],
@@ -1173,3 +1226,64 @@ it.each([
     }
   });
 });
+
+it.each([
+  ["DE", "de-wastewater-treatment", "II", 75, "10 true or false"],
+  ["IL", "il-wastewater-treatment", "IL-4", 70, "Lagoons and pond calculations"],
+  ["VT", "vt-wastewater-collection", "VT-III", 70, "total 99%"],
+  ["UT", "ut-water-treatment", "UT-T4", 70, "100"],
+] as const)("issues the selected %s graded practice and keeps it separate from general practice", async (state, courseKey, grade, target, detail) => {
+  const spec = format(100, 3, target);
+  await fixture(() => spec, async (page, starts) => {
+    await page.goto(url(courseKey, state) + "&grade=" + grade);
+    const picker = page.locator("#mes-municipal-grade");
+    expect(await picker.inputValue()).toBe(grade);
+    expect(await page.locator(".mes-intro-card").innerText()).toContain(detail);
+    await page.setViewportSize({ width: 320, height: 780 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await start(page, spec);
+    expect(starts).toEqual([{ courseKey, municipalGrade: grade }]);
+    await page.goto(url(courseKey, state));
+    expect(await picker.inputValue()).toBe("");
+    expect(starts).toHaveLength(1);
+  });
+}, 20000);
+
+it("does not silently start a generic exam from an unsupported US grade URL", async () => {
+  await fixture(() => format(100), async (page, starts) => {
+    for (const link of [url("ny-water-treatment", "NY") + "&grade=IA",
+      url("il-wastewater-treatment", "IL") + "&grade=IL-1&mode=extended"]) {
+      await page.goto(link);
+      await page.getByRole("heading", { name: /Check your/ }).waitFor();
+      expect(await page.locator(".mes-start-button").count()).toBe(0);
+    }
+    expect(starts).toHaveLength(0);
+  });
+}, 15000);
+
+it("keeps Texas checkbox responses across reload and submits one exact subset", async () => {
+  await fixture(() => format(100), async (page, starts, submits) => {
+    await page.goto(url("tx-wastewater-d", "TX"));
+    await page.getByLabel("Texas practice exam").selectOption("TX-MIX");
+    await page.getByText(/Three of the 100/).waitFor();
+    await start(page, format(100));
+    const boxes = page.getByRole("checkbox");
+    expect(await boxes.count()).toBe(4);
+    await boxes.first().click();
+    await boxes.first().click();
+    expect(await page.getByLabel("Question 1, unanswered", { exact: true }).count()).toBe(1);
+    await boxes.first().click();
+    await boxes.nth(2).click();
+    await page.waitForTimeout(400);
+    await page.reload();
+    await boxes.nth(2).waitFor();
+    expect(await boxes.evaluateAll(nodes => nodes.map(n => n.getAttribute("aria-checked")))).toEqual(["true", "false", "true", "false"]);
+    if (!(await page.locator(".mes-navigator[open]").count())) await page.locator(".mes-navigator summary").click();
+    await page.getByLabel("Question 100, unanswered", { exact: true }).click();
+    expect(await boxes.count()).toBe(0);
+    await page.locator(".mes-question-card").getByRole("button", { name: "Submit Exam ✓", exact: true }).click();
+    await page.locator(".mes-results-hero").waitFor();
+    expect(starts).toEqual([{ courseKey: "tx-wastewater-d", municipalGrade: "TX-MIX" }]);
+    expect(submits[0].answers[0]).toEqual({ questionNum: 89001, selectedIndex: 5 });
+  });
+}, 20000);

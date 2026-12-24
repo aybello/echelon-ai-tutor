@@ -4,9 +4,10 @@ import { build } from "esbuild";
 import type { TrpcContext } from "../../../server/_core/context";
 import { wastewaterCourseRouter } from "../../../server/routers/wastewaterCourseRouter";
 import { banks } from "../../../server/wastewaterCourses/banks";
-import { nyExamProfile, nyMockVersion, type NYExamProfile } from "@shared/nyExamPrep";
-import { sdMockProfile, sdMockVersion, type SDMockProfile } from "@shared/sdWastewaterMock";
+import { nyExamProfile, nyMockVersion } from "@shared/nyExamPrep";
+import { sdMockProfile, sdMockVersion } from "@shared/sdWastewaterMock";
 import { treatmentMockVersion } from "@shared/treatmentGradeMock";
+import { outlineMockProfile } from "@shared/outlineGradeMock";
 import { wastewaterPaths, wastewaterReviewRoot, wastewaterStudyHref, wastewaterStreams } from "@shared/wastewaterPaths";
 
 let browser: Browser, script: string, css: string;
@@ -191,7 +192,7 @@ async function learnerFixture(run: (p: Page, open: (url: string) => Promise<void
       // The page receives only the reply authorized for the current operation.
       const reply = await (rpc[method as keyof typeof rpc] as (arg: unknown) => Promise<unknown>)(input);
       if (method === "open" && state.missingLessons) return { ...(reply as object), lessons: [] };
-      if (method === "open" && state.oldRelease) return { ...(reply as object), treatmentMockVersion: undefined, sdMockVersion: undefined };
+      if (method === "open" && state.oldRelease) return { ...(reply as object), treatmentMockVersion: undefined, sdMockVersion: undefined, outlineMockVersion: undefined };
       if (method === "start" || method === "resume") state.attempts.push(reply as Attempt);
       if (method === "claimTransfer") state.attempts.push((reply as { active: Attempt }).active);
       if (method === "finish") state.answers = (input as Parameters<Caller["finish"]>[0]).answers;
@@ -421,7 +422,9 @@ async function checkActive(page: Page, state: LearnerState, profile: { questions
   return active;
 }
 
-async function checkReview(page: Page, state: LearnerState, profile: NYExamProfile | SDMockProfile, started: Attempt) {
+async function checkReview(page: Page, state: LearnerState, profile: {
+  questions: number; unscored: number; topics: readonly { area: string; count: number }[];
+}, started: Attempt) {
   const results = page.getByRole("list", { name: "Correct by section" });
   await results.waitFor();
   const report = state.reports.at(-1)!;
@@ -584,6 +587,84 @@ it("keeps an incomplete South Dakota edition out of tab storage", async () => {
     expect(state.calls).toEqual(["identity", "open"]);
   });
 }, 15000);
+
+it("keeps the four Tennessee treatment grades separate from general practice", async () => {
+  await learnerFixture(async (page, open, state) => {
+    const root = wastewaterStudyHref("treatment", "TN") + "&tab=mock";
+    const picker = page.getByRole("combobox", { name: "Tennessee practice exam" });
+    const button = (name: string) => page.getByRole("button", { name, exact: true });
+    state.studentEmail = "operator@example.test";
+    grants = ["us-ww-treatment"];
+    await open(root);
+    expect(await picker.inputValue()).toBe("");
+    await page.getByText(/Biological\/Natural System has a separate outline/).waitFor();
+    await button("Start three-hour mock now").click();
+    const original = await checkActive(page, state, { questions: 100 });
+    for (const grade of ["I", "II", "III", "IV"]) {
+      await picker.selectOption(grade);
+      await page.getByText("Practice target 70 correct out of 100").waitFor();
+      await page.getByText("110 questions · 100 scored · 10 unscored").waitFor();
+      expect(new URL(page.url()).searchParams.get("grade")).toBe(grade);
+    }
+    const profile = outlineMockProfile("us-ww-tn-treatment", "IV")!;
+    await page.getByText("See practice topic counts").click();
+    expect(await page.getByRole("link", { name: /Grade IV outline/ }).getAttribute("href")).toBe(profile.outlineUrl);
+    expect(await page.locator(".ww-mock-settings li").allInnerTexts()).toEqual(
+      profile.topics.map(t => `${t.area} · ${t.count} (${t.math} calculations)`));
+    await button("Start three-hour mock now").click();
+    const started = await checkActive(page, state, profile);
+    await page.getByRole("radio").first().check();
+    await button("Finish mock…").click();
+    await button("Submit final answers").click();
+    await checkReview(page, state, profile, started);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await picker.selectOption("");
+    await button("Resume existing attempt").click();
+    expect((await checkActive(page, state, { questions: 100 })).ticket).toBe(original.ticket);
+  });
+}, 30000);
+
+it.each(["treatment", "collection"] as const)("checks Wyoming %s grade choices and review", async stream => {
+  await learnerFixture(async (page, open, state) => {
+    const root = wastewaterStudyHref(stream, "WY") + "&tab=mock";
+    const picker = page.getByRole("combobox", { name: "Wyoming practice exam" });
+    const button = (name: string) => page.getByRole("button", { name, exact: true });
+    state.studentEmail = "operator@example.test";
+    grants = ["us-ww-" + stream];
+    const grade = stream === "treatment" ? "4" : "2";
+    const profile = outlineMockProfile("us-ww-wy-" + stream, grade)!;
+    await open(root + "&grade=" + grade);
+    expect(await picker.inputValue()).toBe(grade);
+    expect(await picker.locator("option").count()).toBe(Number(grade) + 1);
+    await page.getByText("See practice topic counts").click();
+    await page.getByText(`Includes ${profile.math} calculations in the 100 scored questions.`).waitFor();
+    await button("Start three-hour mock now").click();
+    const started = await checkActive(page, state, profile);
+    await page.getByRole("radio").first().check();
+    await button("Finish mock…").click();
+    await button("Submit final answers").click();
+    await checkReview(page, state, profile, started);
+    state.oldRelease = true;
+    await open(root + "&grade=1");
+    await page.getByText(/Grade exams are unavailable/).waitFor();
+    expect(await button("Start three-hour mock now").count()).toBe(0);
+  });
+}, 30000);
+
+it("explains the unallocated NEWEA Grade III percentage in collection", async () => {
+  await learnerFixture(async (page, open, state) => {
+    grants = ["us-ww-collection"];
+    state.studentEmail = "operator@example.test";
+    await open("/us/wastewater/collection?state=CT&tab=mock&grade=III");
+    const picker = page.getByRole("combobox", { name: "Connecticut practice exam" });
+    expect(await picker.inputValue()).toBe("III");
+    await page.getByText(/NEWEA’s Grade III weights total 99%/).waitFor();
+    await picker.selectOption("IV");
+    await page.getByText(/NEWEA’s Grade III weights total 99%/).waitFor({ state: "hidden" });
+    await page.getByRole("button", { name: "Start three-hour mock now" }).click();
+    await checkActive(page, state, { questions: 100 });
+  });
+}, 30000);
 
 const treatmentCases = [
   ["MA", "1", "Municipal Grade 1", 50, 66, 33],

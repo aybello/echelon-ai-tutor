@@ -1,3 +1,4 @@
+import { texasCourses, texasReserved } from "../shared/texasPractice";
 import type { SQL } from "drizzle-orm";
 import { readFileSync } from "node:fs";
 import { MySqlDialect } from "drizzle-orm/mysql-core";
@@ -49,8 +50,8 @@ afterEach(() => {
   ENV.cookieSecret = oldSecret;
 });
 
-// Independent scored quotas for AZ, OR and NV. The Utah banks and higher
-// drinking water classes use synthetic weights to exercise the metadata draw.
+// Independent scored quotas for shared WPI classes. The Utah banks use
+// synthetic weights to exercise the metadata draw.
 const treatment = ["Equipment Evaluation, Maintenance & Operation", "Treatment Process Evaluation & Adjustment",
   "Laboratory Analysis", "Security, Safety & Administrative Procedures"];
 const collection = ["Equipment Operation, Evaluation & Maintenance", "Collection System O&M & Restoration",
@@ -65,7 +66,7 @@ function atMissouriTime(offset = 0) {
 const treatmentWater = ["Treatment Process", "Laboratory Analysis", "Equipment O&M", "Source Water", "Safety & Admin"];
 const distributionWater = ["Distribution System Components", "Equipment Installation, O&M & Repair",
   "Water Quality Monitoring & Lab", "Security, Safety, Admin & Public Interactions"];
-const missouriWaterModules = (key: string) => key.endsWith("-dist") ? distributionWater : treatmentWater;
+const wpiWaterModules = (key: string) => key.endsWith("-dist") ? distributionWater : treatmentWater;
 const waterWeights = [37, 29, 21, 13];
 const editions: [State, string, number[]][] = [
   ["OR", "wpi-class1-wastewater", [39,38,10,13]],
@@ -84,13 +85,13 @@ const editions: [State, string, number[]][] = [
   ["UT", "ut-wastewater-treatment", [55,45]],
   ["UT", "ut-wastewater-collection", [45,55]],
   ["AZ", "us-class1-water", [31,16,26,15,12]],
-  ["AZ", "wpi-class2-water", waterWeights],
-  ["AZ", "wpi-class3-water", waterWeights],
-  ["AZ", "wpi-class4-water", waterWeights],
+  ["AZ", "wpi-class2-water", [32,16,24,15,13]],
+  ["AZ", "wpi-class3-water", [33,16,23,15,13]],
+  ["AZ", "wpi-class4-water", [35,17,20,14,14]],
   ["AZ", "us-class1-water-dist", [35,30,15,20]],
-  ["AZ", "wpi-class2-water-dist", waterWeights],
-  ["AZ", "wpi-class3-water-dist", waterWeights],
-  ["AZ", "wpi-class4-water-dist", waterWeights],
+  ["AZ", "wpi-class2-water-dist", [32,28,20,20]],
+  ["AZ", "wpi-class3-water-dist", [23,25,25,27]],
+  ["AZ", "wpi-class4-water-dist", [23,21,30,26]],
   ["AZ", "wpi-class1-wastewater", [39,38,10,13]],
   ["AZ", "wpi-class2-wastewater", [37,40,10,13]],
   ["AZ", "wpi-class3-wastewater", [30,40,15,15]],
@@ -99,13 +100,12 @@ const editions: [State, string, number[]][] = [
   ["AZ", "wpi-class2-water-coll", [25,25,18,16,16]],
   ["AZ", "wpi-class3-water-coll", [23,24,18,18,17]],
   ["AZ", "wpi-class4-water-coll", [23,23,16,20,18]],
-  // Ohio shared routes cover supply I–III and distribution I–II. The
-  // higher classes use the synthetic metadata weights in this harness.
+  // Ohio shared routes cover supply I–III and distribution I–II.
   ["OH", "us-class1-water", [31,16,26,15,12]],
   ["OH", "us-class1-water-dist", [35,30,15,20]],
-  ["OH", "wpi-class2-water", waterWeights],
-  ["OH", "wpi-class3-water", waterWeights],
-  ["OH", "wpi-class2-water-dist", waterWeights],
+  ["OH", "wpi-class2-water", [32,16,24,15,13]],
+  ["OH", "wpi-class3-water", [33,16,23,15,13]],
+  ["OH", "wpi-class2-water-dist", [32,28,20,20]],
   // Missouri DNR links the 2025 outlines. Distribution System 1 starts at II.
   ["MO", "us-class1-water", [31,16,26,15,12]],
   ["MO", "wpi-class2-water", [32,16,24,15,13]],
@@ -143,7 +143,7 @@ function fixture(courseKey: string, targets?: number[], blueprintVersion = 1, la
   if (dedicatedCalifornia || ["fl-wastewater-treatment", "in-wastewater-treatment", "mi-wastewater-treatment", "nc-water-treatment",
     "ca-wastewater-treatment", "nm-water-treatment", "ok-water-distribution", "ok-wastewater-collection",
     "oh-water-treatment", "oh-water-distribution", "oh-wastewater-treatment", "oh-wastewater-collection",
-    "de-water-distribution", "de-water-treatment", "de-wastewater-treatment", "ms-wastewater-collection"].includes(courseKey)) {
+    "il-wastewater-treatment", "de-water-distribution", "de-water-treatment", "de-wastewater-treatment", "ms-wastewater-collection"].includes(courseKey)) {
     const source: Array<Omit<(typeof rows)[number], "options"> & { options: string[] }> = JSON.parse(
       readFileSync(`content/us-banks/${courseKey}/questions/bank-${dedicatedCalifornia ? 500 : 250}.json`, "utf8"));
     rows.splice(0, rows.length, ...source.map(row => ({ ...row, bankKey, options: JSON.stringify(row.options) })));
@@ -225,13 +225,54 @@ describe("regional water and wastewater mock issuance and submission", () => {
   });
 
   it("keeps the variable-length practice option on its reviewed courses", async () => {
-    expect(longerForms).toHaveLength(54);
+    expect(longerForms).toHaveLength(73);
     const { exam } = fixture("wpi-class2-water");
     for (const studyState of ["MO", "AZ", "SC", undefined] as const) {
       await expect(exam.startMock({ courseKey: "wpi-class2-water", studyState, extendedPractice: true }))
         .rejects.toMatchObject({ code: "BAD_REQUEST" });
     }
   });
+
+  it("discloses a general draw if a full topic mix leaves no eligible hidden trials", async () => {
+    const courseKey = "wpi-class2-water-dist";
+    const targets = [32, 28, 20, 20];
+    const { exam, rows } = fixture(courseKey, targets, 1, distributionWater);
+    const retained = rows.filter((q, i) => i % 60 < targets[distributionWater.indexOf(q.module)]);
+    const extra = rows.slice(-10).map(q => ({ ...q, module: "Unmapped" }));
+    rows.splice(0, rows.length, ...retained, ...extra);
+    const standard = await exam.startMock({ courseKey, studyState: "CT" });
+    expect(standard.generalPractice).toBeUndefined();
+    expect(standard.questions.every(q => q.module !== "Unmapped")).toBe(true);
+    const longer = await exam.startMock({ courseKey, studyState: "CT", extendedPractice: true });
+    expect(longer.generalPractice).toBe(true);
+    expect(longer.questions).toHaveLength(110);
+    expect(new Set(longer.questions.map(q => q.id)).size).toBe(110);
+    expect(longer.questions.every(q => !("scored" in q || "correctIndex" in q))).toBe(true);
+  });
+
+  it.each(longerForms.filter(({ studyState }) => ["CT", "GA", "MT"].includes(studyState)))(
+    "binds the $studyState / $courseKey transfer to the state, length, owner and deadline",
+    async ({ courseKey, studyState }) => {
+      const labels = drinkingWater(courseKey) ? wpiWaterModules(courseKey) : undefined;
+      const { exam } = fixture(courseKey, undefined, 2025, labels);
+      vi.spyOn(handoff, "canTransferMock").mockResolvedValue(true);
+      const owner = mockOwner({ userId: null, studentEmail });
+      for (const extended of [false, true]) {
+        const draft = await exam.startMock({ courseKey, studyState, extendedPractice: extended ? true : undefined });
+        expect(draft.generalPractice).toBeUndefined();
+        const progress = { currentIdx: 2, flagged: [2], selected: draft.questions.map((_, i) => i === 2 ? 0 : null) };
+        const form = handoff.transferForm(courseKey, studyState, undefined, extended);
+        const resume = (key: string) => handoff.unpackTransfer(owner, key, draft.token, progress);
+        const resumed = resume(form);
+        expect(resumed.deadline).toBe(draft.deadline);
+        expect(resumed.questions).toEqual(draft.questions);
+        expect(resumed.progress).toEqual(progress);
+        expect(() => resume(handoff.transferForm(courseKey, studyState, undefined, !extended))).toThrow();
+        expect(() => resume(handoff.transferForm(courseKey, "AK", undefined, extended))).toThrow();
+        expect(() => handoff.unpackTransfer("other", form, draft.token, progress)).toThrow();
+        expect(() => handoff.unpackTransfer(owner, form, draft.token, progress, draft.deadline)).toThrow();
+      }
+    });
 
   it.each(longerForms)("preserves the 100-item $studyState $courseKey default and signs a separate 110",
     async ({ courseKey, studyState }) => {
@@ -259,8 +300,93 @@ describe("regional water and wastewater mock issuance and submission", () => {
       expect(scoredMockQuestionNums(verifyMockSession(standard.token, owner))).toHaveLength(100);
     });
 
+  it.each(texasCourses)("signs and scores exact response sets only for %s", async courseKey => {
+    const { exam } = fixture(courseKey);
+    const active = await exam.startMock({ courseKey, municipalGrade: "TX-MIX" });
+    const owner = mockOwner({ userId: null, studentEmail });
+    const manifest = verifyMockSession(active.token, owner);
+    const rows = session.issuedMockQuestions(manifest)!;
+    const reserved = rows.filter(q => texasReserved(courseKey, q.questionNum));
+    expect(reserved).toHaveLength(3);
+    expect(active.questions.every(q => !("correctIndex" in q) && !("explanation" in q))).toBe(true);
+    expect(active.duration).toBe(["tx-water-a", "tx-wastewater-a"].includes(courseKey) ? 21600 : 10800);
+    if (courseKey === "us-texas-class-d-water") {
+      expect(rows).toHaveLength(60);
+      expect(rows.filter(q => q.isCalc)).toHaveLength(8);
+      for (const area of mockBlueprintForBank(courseKey, 1)!)
+        expect(rows.filter(q => q.module === area.module)).toHaveLength(area.total);
+    } else expect(rows).toHaveLength(100);
+    const answers = rows.map(({ questionNum, correctIndex }) => ({ questionNum, selectedIndex: correctIndex })).reverse();
+    const submit = () => exam.submitMock({ sessionId: active.sessionId, sessionToken: active.token,
+      examType: active.examType, bankKey: courseKey, answers });
+    const single = answers.find(a => !texasReserved(courseKey, a.questionNum))!;
+    const correct = single.selectedIndex;
+    single.selectedIndex = 5;
+    await expect(submit()).rejects.toThrow(/available response/);
+    single.selectedIndex = correct;
+    const partial = answers.find(a => a.questionNum === reserved[0].questionNum)!;
+    partial.selectedIndex = reserved[0].options.slice(0, 4).findIndex(opt => reserved[0].options[reserved[0].correctIndex].includes(opt));
+    expect(partial.selectedIndex).toBeGreaterThanOrEqual(0);
+    answers.find(a => a.questionNum === reserved[1].questionNum)!.selectedIndex = 14; // all four
+    const result = await submit();
+    expect(result).toMatchObject({ score: rows.length - 2, total: rows.length, passed: true, unavailableCount: 0 });
+    expect(result.review.find(q => q.questionNum === reserved[0].questionNum)?.correctIndex).toBe(reserved[0].correctIndex);
+  });
+
+  it.each(["IL-4", "IL-3", "IL-2", "IL-1"] as const)("scores a signed Illinois %s grade including technical reserves", async municipalGrade => {
+    const courseKey = "il-wastewater-treatment";
+    const { exam } = fixture(courseKey);
+    const active = await exam.startMock({ courseKey, municipalGrade });
+    const manifest = verifyMockSession(active.token, mockOwner({ userId: null, studentEmail }));
+    expect(manifest.municipalGrade).toBe(municipalGrade);
+    const rows = session.issuedMockQuestions(manifest)!;
+    expect(rows.filter(r => r.isCalc)).toHaveLength(10);
+    expect(rows.some(r => r.questionNum >= 85001)).toBe(true);
+    const answers = rows.map(({ questionNum, correctIndex }, index) => ({
+      questionNum, selectedIndex: index < 70 ? correctIndex : null,
+    }));
+    expect(await exam.submitMock({ sessionId: active.sessionId, sessionToken: active.token, bankKey: courseKey,
+      examType: active.examType, answers })).toMatchObject({ score: 70, total: 100, passed: true, unavailableCount: 0 });
+  });
+
+  it.each(["ok-water-distribution", "ok-wastewater-collection"])("scores combined %s on 100 points", async courseKey => {
+    const { exam } = fixture(courseKey);
+    for (const correct of [34, 35]) {
+      const active = await exam.startMock({ courseKey });
+      expect(active.duration).toBe(10800);
+      const manifest = verifyMockSession(active.token, mockOwner({ userId: null, studentEmail }));
+      const items = session.issuedMockQuestions(manifest)!;
+      expect(items).toHaveLength(50);
+      expect(items.filter(q => q.questionNum >= 83001)).toHaveLength(15);
+      const answers = items.map(({ questionNum, correctIndex }, index) => ({
+        questionNum, selectedIndex: index < correct ? correctIndex : null,
+      })).reverse();
+      expect(await exam.submitMock({ sessionId: active.sessionId, sessionToken: active.token, bankKey: courseKey,
+        examType: active.examType, answers })).toMatchObject({ score: correct * 2, total: 100, passed: correct >= 35, unavailableCount: 0 });
+    }
+  });
+
+  it.each(["I", "II"] as const)("enforces Delaware Level %s binary choices and threshold", async municipalGrade => {
+    const courseKey = "de-wastewater-treatment";
+    const { exam } = fixture(courseKey);
+    for (const correct of [74, 75]) {
+      const active = await exam.startMock({ courseKey, municipalGrade });
+      const manifest = verifyMockSession(active.token, mockOwner({ userId: null, studentEmail }));
+      const items = session.issuedMockQuestions(manifest)!;
+      const binary = items.filter(q => q.options.length === 2);
+      expect(binary).toHaveLength(10);
+      expect(active.questions.every(q => !("correctIndex" in q) && !("explanation" in q))).toBe(true);
+      const answers = items.map(({ questionNum, correctIndex }, index) => ({
+        questionNum, selectedIndex: index < correct ? correctIndex : null,
+      })).reverse();
+      const request = { sessionId: active.sessionId, sessionToken: active.token, bankKey: courseKey, examType: active.examType, answers };
+      await expect(exam.submitMock({ ...request, answers: answers.map(a =>
+        a.questionNum === binary[0].questionNum ? { ...a, selectedIndex: 2 } : a) })).rejects.toThrow("true or false");
+      expect(await exam.submitMock(request)).toMatchObject({ score: correct, total: 100, passed: correct >= 75, unavailableCount: 0 });
+    }
+  });
+
   it.each([
-    ["ok-water-distribution", 50, 35, 10800], ["ok-wastewater-collection", 50, 35, 10800],
     ["de-water-distribution", 100, 75, 10800], ["de-water-treatment", 100, 75, 10800],
     ["de-wastewater-treatment", 100, 75, 10800], ["ms-wastewater-collection", 100, 70, 14400],
   ] as const)("enforces the signed %s pass mark and duration", async (courseKey, total, threshold, duration) => {
@@ -707,7 +833,7 @@ describe("regional water and wastewater mock issuance and submission", () => {
     const targets = state === "UT" || (water && courseKey.startsWith("wpi-")) ? quotas : undefined;
     const version = state === "AZ" || state === "MO" || state === "OH" ? 2025 : 1;
     if (state === "MO") atMissouriTime();
-    const labels = state === "MO" && water ? missouriWaterModules(courseKey) : undefined;
+    const labels = water && state !== "UT" ? wpiWaterModules(courseKey) : undefined;
     const { bankKey, rows, modules, results, attempts, exam } = fixture(courseKey, labels ? undefined : targets, version, labels);
     const studyState = state === "UT" ? undefined : state;
     const spec = mockSpecification(courseKey, studyState);
@@ -871,9 +997,9 @@ describe("regional water and wastewater mock issuance and submission", () => {
     await expect(exam.startMock({ courseKey, studyState: "AZ" })).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
   });
 
-  it("keeps the scored mix and complete explanations on an oversized Arizona water redraw", async () => {
+  it.each(["legacy", "current"])("keeps the scored mix and complete explanations on an oversized Arizona water redraw (%s labels)", async labels => {
     const courseKey = "wpi-class4-water-dist";
-    const { exam, modules, rows } = fixture(courseKey, [23, 21, 30, 26]);
+    const { exam, modules, rows } = fixture(courseKey, [23, 21, 30, 26], 1, labels === "current" ? distributionWater : undefined);
     const issue = vi.spyOn(session, "issueMockSession").mockImplementationOnce(() => {
       throw new session.MockReviewTooLargeError();
     });
@@ -886,6 +1012,7 @@ describe("regional water and wastewater mock issuance and submission", () => {
     }
     const active = await exam.startMock({ courseKey, studyState: "AZ" });
     expect(issue).toHaveBeenCalledTimes(2);
+    expect(!!active.generalPractice).toBe(labels === "legacy");
     const manifest = verifyMockSession(active.token, mockOwner({ userId: null, studentEmail }));
     const scored = new Set(scoredMockQuestionNums(manifest));
     expect(modules.map(m => rows.filter(q => q.module === m && scored.has(q.questionNum)).length))

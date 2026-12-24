@@ -656,6 +656,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "note": "California SWRCB administers T1 to T4 written examinations through its own operator-certification program and publishes California Expected Range of Knowledge material. The T5 examination is oral, with six questions in 30 minutes. No WPI Class I equivalence is established, so shared routing is off.",
         "sources": [
           {
+            "url": "https://www.waterboards.ca.gov/drinking_water/certlic/occupations/documents/opcert/2016/treat_range_of_know.pdf",
+            "title": "California State Water Board · Expected Range of Knowledge for Drinking Water Treatment Exam",
+            "evidence": "Page 1 lists the number of questions by topic for each of T1 to T4. The categories total 100 per grade."
+          },
+          {
             "url": "https://www.waterboards.ca.gov/water_issues/programs/operator_certification/",
             "title": "California SWRCB - Operator certification",
             "evidence": "Describes the State Board operator certification program and its treatment and distribution credentials."
@@ -681,6 +686,11 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "localLevels": "Distribution Grades D1, D2, D3, D4 and D5. D1 is the entry grade.",
         "note": "California SWRCB administers D1 to D5 examinations through its own operator-certification program and publishes California Expected Range of Knowledge material. No WPI Class I equivalence is established, so shared routing is off.",
         "sources": [
+          {
+            "url": "https://www.waterboards.ca.gov/drinking_water/certlic/occupations/documents/opcert/2016/dist_range_of_know.pdf",
+            "title": "California State Water Board · Expected Range of Knowledge for Drinking Water Distribution Exam",
+            "evidence": "Page 1 lists the number of questions by topic for each of D1 to D5. The categories total 100 per grade."
+          },
           {
             "url": "https://www.waterboards.ca.gov/water_issues/programs/operator_certification/",
             "title": "California SWRCB - Operator certification",
@@ -4769,7 +4779,12 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           {
             "url": "https://www.deq.nc.gov/about/divisions/water-resources/operator-certification/drinking-water-operator-certification/dw-operator-certification-exams",
             "title": "North Carolina DEQ - Drinking water operator exams",
-            "evidence": "Describes the North Carolina state examination program and local treatment and distribution tracks."
+            "evidence": "The drinking water exam has a three-hour time limit. The page lists the separate local grades."
+          },
+          {
+            "url": "https://www.deq.nc.gov/about/divisions/water-resources/operator-certification/drinking-water-operator-certification/dw-operator-certification-faqs",
+            "title": "North Carolina DEQ · What type of exam is given?",
+            "evidence": "The drinking water exam is multiple choice and requires a score of 70 percent or higher."
           },
           {
             "url": "https://www.deq.nc.gov/water-quality/operator-certification-files/dw-files/needs-knows-2021-well-and-surfacepdf/download?attachment",
@@ -4790,7 +4805,12 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           {
             "url": "https://www.deq.nc.gov/about/divisions/water-resources/operator-certification/drinking-water-operator-certification/dw-operator-certification-exams",
             "title": "North Carolina DEQ - Drinking water operator exams",
-            "evidence": "Describes the North Carolina state examination program and local treatment and distribution tracks."
+            "evidence": "The drinking water exam has a three-hour time limit. The page lists the separate local grades."
+          },
+          {
+            "url": "https://www.deq.nc.gov/about/divisions/water-resources/operator-certification/drinking-water-operator-certification/dw-operator-certification-faqs",
+            "title": "North Carolina DEQ · What type of exam is given?",
+            "evidence": "The drinking water exam is multiple choice and requires a score of 70 percent or higher."
           },
           {
             "url": "http://files.nc.gov/ncdeq/Water%20Quality/Operator_Certification_Files/DW_Files/DW_Downloads/Distribution-NTK-52119.pdf",
@@ -5154,7 +5174,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           {
             "evidence": "Ohio EPA’s equivalency chart maps Ohio Water Supply 1 to WPI Water Supply 1, 2 to 2 and 3 to 3, and Class A to Very Small Water System.",
             "title": "Ohio EPA/WPI Professional Operator Exam Equivalency Chart  -  revised June 2025",
-            "url": "https://epa.ohio.gov/static/Portals/28/documents/opcert/ABC-EEC.pdf"
+            "url": "https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/28/documents/opcert/ABC-EEC.pdf"
           },
           {
             "evidence": "Under the heading ‘WPI Need to Know Criteria’, Ohio EPA hosts the Class 1 Water Supply outline on its own domain, alongside Class 2 and Class 3.",
@@ -5188,9 +5208,9 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "url": "https://epa.ohio.gov/divisions-and-offices/drinking-and-ground-waters/certified-operators/exam-information"
           },
           {
-            "evidence": "Ohio EPA’s equivalency chart maps Ohio Water Supply 1 to WPI Water Supply 1, 2 to 2 and 3 to 3, and Class A to Very Small Water System.",
+            "evidence": "Ohio EPA’s equivalency chart pairs Water Distribution Class I with WPI Water Distribution 1 and Class II with WPI Water Distribution 2.",
             "title": "Ohio EPA/WPI Professional Operator Exam Equivalency Chart  -  revised June 2025",
-            "url": "https://epa.ohio.gov/static/Portals/28/documents/opcert/ABC-EEC.pdf"
+            "url": "https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/28/documents/opcert/ABC-EEC.pdf"
           },
           {
             "evidence": "Under the heading ‘WPI Need to Know Criteria’, Ohio EPA hosts the Class 1 Water Distribution outline on its own domain, alongside Class 2.",
@@ -5204,6 +5224,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           }
         ],
         "stream": "water-distribution",
+        "localLabelsByWpiClass": {"1": "Water Distribution Class I", "2": "Water Distribution Class II"},
         "verifiedSharedLevels": [
           1,
           2

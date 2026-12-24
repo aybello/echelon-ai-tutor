@@ -54,7 +54,7 @@ function indexCore(
       const labels = assignments[area]?.[pool === "practice" ? 0 : 1]?.replaceAll(" ", "");
       if (!labels || labels.length !== chapter[pool].length) return new Map<string, string>();
       Array.from(labels).forEach((label, index) => {
-        rows.set(`us-ww-ny-${stream}.${area}.${pool}.${index + 1}`, label);
+        rows.set(`${stream}.${area}.${pool}.${index + 1}`, label);
       });
     }
   }
@@ -66,9 +66,24 @@ const plant = indexCore("treatment", curricula.treatment.core, treatment,
 const sewer = indexCore("collection", curricula.collection.core, collection,
   "7c7dffb50707563d264df00d822a0404555a0d83d2d6edf0a20aff61a01886a8");
 
-// Positions follow the public NY guide. The activated outline combines
-// equipment evaluation, maintenance and operation into the same domain.
+// TN combines equipment domains. WY separates them, lists laboratory first
+// and includes activated sludge. Neither edition uses local licensing items.
+export function outlineDomain(id: string) {
+  if (id.startsWith("us-ww-tn-treatment.")) return domain("activated", id.slice("us-ww-tn-".length));
+  if (/^us-ww-(?:wy|ct|ma|me|ri)-collection\./.test(id)) return domain("collection", id.slice("us-ww-wy-".length));
+  if (id.startsWith("us-ww-wy-treatment.")) {
+    const label = plant.get(id.slice("us-ww-wy-".length));
+    if (label) return "LMOPS".indexOf(label.toUpperCase());
+  }
+}
+
 export function nyDomain(track: NYTrack, id: string): number | undefined {
+  if (!id.startsWith("us-ww-ny-")) return;
+  return domain(track, id.slice("us-ww-ny-".length));
+}
+
+// The activated outline combines equipment evaluation, maintenance and operation.
+function domain(track: NYTrack, id: string): number | undefined {
   const label = track === "collection" ? sewer.get(id) : plant.get(id);
   if (!label) return undefined;
   let index = -1;

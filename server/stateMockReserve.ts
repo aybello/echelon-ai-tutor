@@ -1,10 +1,20 @@
+import { texasReserved } from "../shared/texasPractice";
+import { technicianReserve } from "../shared/municipalMock";
 import type { IssuedMockQuestion } from "./mockExamSession";
 
 // These numbers exist in signed mock review, never in the regular quiz bank.
+export const isDelawareStatement = (id: number) => id >= 82001 && id <= 82999;
+export const isTechnicianSupplement = technicianReserve;
+
 export function isStateMockReserve(course: string, id: number) {
-  return (course === "mi-wastewater-treatment" && id >= 60001 && id <= 60999)
+  return texasReserved(course, id)
+    || (course === "de-wastewater-treatment" && isDelawareStatement(id))
+    || ((course === "ok-water-distribution" || course === "ok-wastewater-collection") && isTechnicianSupplement(id))
+    || (course === "mi-wastewater-treatment" && id >= 60001 && id <= 60999)
+    || (course === "il-wastewater-treatment" && id >= 85001 && id <= 88999)
     || (course === "in-wastewater-treatment" && id >= 61001 && id <= 61999)
     || ((course === "ca-wastewater-treatment" || course === "ca-wastewater-treatment-i") && id >= 70001 && id <= 79999)
+    || (course === "ut-water-treatment" && id >= 81001 && id <= 81999)
     || (course === "nm-water-treatment" && id >= 80001 && id <= 80999)
     || (course === "nc-water-treatment" && id >= 50001 && id <= 59999);
 }

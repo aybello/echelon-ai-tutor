@@ -2,13 +2,14 @@ import { bankMockGuidance } from "@/lib/usMockGuidance";
 import { californiaPracticeScoring } from "@/lib/usWastewaterScope";
 import { usesStateMockAccess } from "@shared/stateMockAccess";
 import "./MockExamShell.css";
-import { californiaRule, michiganPoints, mockItemPoints, municipalMock, municipalSelection, type MunicipalGrade } from "@shared/municipalMock";
+import { californiaRule, michiganPoints, mockItemPoints, technicianPoints, municipalMock, municipalSelection, type MunicipalGrade } from "@shared/municipalMock";
 import MunicipalMockPicker from "./MunicipalMockPicker";
 import "./MockExamScoring.css";
 // MockExamShell — unified mock exam UI shared by all Ontario and WPI exam pages.
 // Full feature parity: ScoreHistory, usePageMeta, stats grid, weakest-first module sort,
 // timer colour changes, province selector, report modal, flag/review system.
 
+import { answerMasks, toggleTexasAnswer, texasReserved } from "@shared/texasPractice";
 import { class1OptionOrder } from "@/lib/class1OptionOrder";
 import { lazy, Suspense, useState, useEffect, useCallback, useRef, useMemo, type ReactNode } from "react";
 import { Link, useSearch } from "wouter";
@@ -37,6 +38,7 @@ import { TutorAssistantMessage } from "@/components/TutorAssistantMessage";
 import { useLearningActivitySession } from "@/hooks/useLearningActivitySession";
 import { TutorGuideMark } from "@/components/TutorGuideMark";
 import { usWastewaterMock } from "@shared/usWastewaterMock";
+import { wpiWaterMock } from "@shared/wpiWaterMock";
 import { missouriWaterTargets } from "@shared/missouriWaterMock";
 import { issuedPracticeThreshold, missouriMockGrade, mockStudyState, regionalMockState, usMockFormat } from "@shared/usMockFormat";
 import { readTutorStudyLocale, withUSStudyContext } from "@shared/usStudyContext";
@@ -415,6 +417,7 @@ const PROVINCE_OPTIONS_DEFAULT: ProvinceOption[] = [
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
+const CaliforniaOralMock = lazy(() => import("./CaliforniaOralMock"));
 const MichiganWrittenMock = lazy(() => import("./MichiganWrittenMock"));
 
 export default function MockExamShell(config: MockExamConfig) {
@@ -424,25 +427,28 @@ export default function MockExamShell(config: MockExamConfig) {
   const practicePath = withUSStudyContext(config.practicePath, config.productKey, search);
   const params = new URLSearchParams(search);
   const municipalGrade = municipalSelection(config.productKey, params);
-  const extraOhioGrade = params.has("grade") && !municipalGrade &&
-    (state === "OH" || params.getAll("grade").some(value => value.startsWith("OH-")));
-  if (municipalGrade === "invalid" || extraOhioGrade) {
+  // An unsupported US grade link must never issue a different, generic form.
+  const extraGrade = params.has("grade") && !municipalGrade &&
+    (params.getAll("country").includes("US") || /^\/us[/-]/.test(config.currentPath) ||
+      params.getAll("grade").some(value => value.startsWith("OH-")));
+  if (municipalGrade === "invalid" || extraGrade || (municipalGrade && params.getAll("mode").includes("extended"))) {
     return <main className="mx-auto max-w-xl p-6">
       <h1 className="text-xl font-bold">Check your {config.stream === "wastewater" ? "wastewater" : "water"} exam selection</h1>
       <p className="my-4">This link has a conflicting state or grade. Your saved exams are still available.</p>
-      <Link className="underline" href={withUSStudyContext(config.currentPath, config.productKey, extraOhioGrade ? search : "")}>
-        {extraOhioGrade ? "Return to the course exam" : "Choose a grade"}
+      <Link className="underline" href={withUSStudyContext(config.currentPath, config.productKey, extraGrade ? search : "")}>
+        {extraGrade ? "Return to the course exam" : "Choose a grade"}
       </Link>
     </main>;
   }
-  if (municipalGrade === "A" || municipalGrade === "B") {
+  if (municipalGrade === "A" || municipalGrade === "B" || municipalGrade === "T5") {
+    const picker = <MunicipalMockPicker mode="intro" profile={municipalMock(config.productKey)!}
+      grade={municipalGrade} path={config.currentPath} disabled={false} />;
     return <PurchaseGate examType={config.productKey} productKey={config.productKey}
       productName={config.productName} price={config.price} features={config.features}
       backPath={practicePath}>
-      <Suspense fallback={<p role="status" className="p-8">Opening the written exam…</p>}>
-        <MichiganWrittenMock key={municipalGrade} grade={municipalGrade}
-          picker={<MunicipalMockPicker mode="intro" profile={municipalMock(config.productKey)!}
-            grade={municipalGrade} path={config.currentPath} disabled={false} />} />
+      <Suspense fallback={<p role="status" className="p-8">Opening the {municipalGrade === "T5" ? "oral" : "written"} exam…</p>}>
+        {municipalGrade === "T5" ? <CaliforniaOralMock picker={picker} />
+          : <MichiganWrittenMock key={municipalGrade} grade={municipalGrade} picker={picker} />}
       </Suspense>
     </PurchaseGate>;
   }
@@ -452,8 +458,9 @@ export default function MockExamShell(config: MockExamConfig) {
   // A shared WPI route can switch between state forms without a page load.
   // Remount before restoring so an in-flight response cannot cross attempts.
   const region = regionalMockState(config.productKey, state, now);
+  const localState = (usWastewaterMock(config.productKey, state, now) ?? wpiWaterMock(config.productKey, state, now))?.stateCode;
   const grade = region === "MO" ? missouriMockGrade(config.productKey, search, now) : undefined;
-  return <MockExamWorkspace key={config.productKey + ":" + (extended ? "extended-" + extendedChoice : region ?? municipalGrade ?? "")}
+  return <MockExamWorkspace key={config.productKey + ":" + (extended ? "extended-" + extendedChoice : region ?? municipalGrade ?? localState ?? "")}
     {...config} municipalGrade={municipalGrade} extendedChoice={extendedChoice} extended={extended}
     title={grade ? `Missouri ${grade} Mock Exam` : region === "HI"
       ? `Hawaii ${config.productKey.endsWith("-dist") ? "DSO" : "WTPO"} Grade 1 Mock Exam` : config.title}
@@ -581,7 +588,10 @@ function MockExamWorkspace({
   const productKey     = selectedStream?.productKey     ?? productKeyProp;
   const productName    = selectedStream?.productName    ?? productNameProp;
   const price          = selectedStream?.price          ?? priceProp;
-  const localPractice = useMemo(() => usWastewaterMock(productKey, mockStudyState(search)), [productKey, search]);
+  const localPractice = useMemo(() => {
+    const state = mockStudyState(search);
+    return usWastewaterMock(productKey, state) ?? wpiWaterMock(productKey, state);
+  }, [productKey, search]);
   const governedClassIV = blueprintVersion === 2025 && localPractice?.classFourOverride &&
     (productKey === "wpi-class4-wastewater" || productKey === "wpi-class4-water-coll");
   const moduleTargets = governedClassIV ? moduleTargetsProp
@@ -621,9 +631,11 @@ function MockExamWorkspace({
   const california = californiaRule(productKeyProp, municipalGrade);
   const mockGuidance = bankMockGuidance(productKeyProp, mockStudyState(search));
   const practiceScoring = !california && californiaPracticeScoring(productKeyProp);
-  const weighted = !!california || michiganPoints(productKeyProp, municipalGrade);
+  const [questions, setQuestions] = useState<ExamQuestion[]>([]);
+  const twoPoints = technicianPoints(productKeyProp, questions.map(q => q.id));
+  const weighted = !!california || twoPoints || michiganPoints(productKeyProp, municipalGrade);
   const pointsLabel = (index: number) => {
-    const value = mockItemPoints(productKeyProp, municipalGrade, index);
+    const value = twoPoints ? 2 : mockItemPoints(productKeyProp, municipalGrade, index);
     return value === 1 ? "1 point" : value + " points";
   };
   const gradeChoice = (mode: "intro" | "active" | "results") => municipal &&
@@ -635,7 +647,8 @@ function MockExamWorkspace({
     {(active || saveStatus !== "saving") && <Link href={lengthHref(!extended)}>Switch to {extended ? 100 : 110} questions</Link>}
     {active && <span>Your timer keeps running if you switch exams.</span>}
   </div>;
-  const recoveryForm = extended ? "extended-" + extendedChoice : region ?? municipalGrade;
+  const localState = localPractice?.stateCode;
+  const recoveryForm = extended ? "extended-" + extendedChoice : region ?? municipalGrade ?? localState;
   const recoveryKey = verifiedRecovery
     ? qc.proof ? `echelon.mock.v1:${productKeyProp}:${recoveryForm ? recoveryForm + ":" : ""}${qc.proof.owner}` : null
     : `echelon.mock.v1:${productKeyProp}:${recoveryForm ? recoveryForm + ":" : ""}${user?.email ?? storedEmailForAccess ?? "guest"}`;
@@ -666,7 +679,7 @@ function MockExamWorkspace({
   const examState = verifiedRecovery && (draftExamState === "active" || draftExamState === "results")
     && (!qc.proof || trackingActorKey !== qc.proof.owner || recoveryLoaded.current !== identityRecoveryKey)
     ? "intro" : draftExamState;
-  const [questions, setQuestions] = useState<ExamQuestion[]>([]);
+
   const attemptThreshold = issuedPracticeThreshold(productKey, questions.length, passThreshold, { delawareThreshold, wisconsinThreshold });
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answers, setAnswers] = useState<ExamAnswer[]>([]);
@@ -826,16 +839,33 @@ function MockExamWorkspace({
     } finally { startingRef.current = false; setMoving(undefined); }
   }, [transferClaimKey, rpcClient, locale, productKey, region, municipalGrade, extended, extendedChoice, EXAM_QUESTIONS, EXAM_DURATION, localPractice, governedClassIV, storedAccessTokenForAccess, showProvinceSelector, selectedProvince, startMock.mutateAsync, activityActorKey, currentActorRef, startingRef, t]);
 
+  // Earlier WPI wastewater drafts shared a generic storage slot even when
+  // issued for a state. Use the receipt only as a transfer routing hint.
+  // The server verifies the signature, owner and exact transfer form.
+  function previousTransferState() {
+    if (recoveryForm || !productKey.startsWith("wpi-") || sessionToken.length > 64000) return;
+    try {
+      const [payload, signature, ...extra] = sessionToken.split(".");
+      if (!signature || extra.length) return;
+      const receipt = JSON.parse(atob(payload.replace(/-/g, "+").replace(/_/g, "/")));
+      if (receipt.sessionId !== sessionId || receipt.courseKey !== productKey || typeof receipt.transferForm !== "string") return;
+      const state = JSON.parse(receipt.transferForm)[1];
+      if (typeof state === "string" && receipt.transferForm === JSON.stringify([productKey, state, "", false]))
+        return usWastewaterMock(productKey, state)?.stateCode;
+    } catch { /* An opaque or older receipt has no usable routing hint. */ }
+  }
+
   async function saveAndSwitch() {
     if (moving || !transferable || !recoveryKey || !sessionToken || timeLeft <= 30) return;
     if (!window.confirm(locale === "fr" ? "Enregistrer et quitter cet appareil ? Le temps continue de s’écouler."
       : "Save and leave this device? The timer keeps running. Resume the same exam on your other device.")) return;
     setMoving("save");
     try {
+      const previousState = previousTransferState();
       await rpcClient.exam.transferMock.mutate({
         action:"save", courseKey:productKey, sessionToken, device:transferDevice, accessToken:storedAccessTokenForAccess,
         municipalGrade, ...(extended && extendedChoice ? {studyState:extendedChoice,extendedPractice:true as const}
-          : {studyState:region ?? localPractice?.stateCode}),
+          : {studyState:region ?? localPractice?.stateCode ?? previousState}),
         progress: {currentIdx, flagged, selected:answers.map(a=>a.selected)},
       });
       if (currentActorRef.current !== activityActorKey) return;
@@ -846,7 +876,9 @@ function MockExamWorkspace({
       setTransferDevice(undefined); setTransferable(false); setExamState("intro");
       setTransferNotice(locale === "fr"
         ? "Enregistré. Ouvrez ce même examen et choisissez Reprendre avant la fin du temps imparti."
-        : "Saved. Open this same exam on your other device and choose Resume before the original deadline.");
+        : previousState
+          ? `Saved. Open this exam with ${previousState} selected on your other device and choose Resume before the original deadline.`
+          : "Saved. Open this same exam on your other device and choose Resume before the original deadline.");
     } catch {
       if (currentActorRef.current === activityActorKey) toast.error(locale === "fr"
         ? "Transfert non confirmé. Réessayez avant de fermer cet onglet."
@@ -985,7 +1017,7 @@ function MockExamWorkspace({
         // Never copy or reinterpret one as a new regional form. Let its owner
         // deliberately open the original generic route, whose existing restore
         // path retains the issued questions, signed token, answers and deadline.
-        if (region && !verifiedRecovery) {
+        if ((region || localState) && !verifiedRecovery) {
           const previousKey = `echelon.mock.v1:${productKeyProp}:${user?.email ?? storedEmailForAccess ?? "guest"}`;
           const previousRaw = sessionStorage.getItem(previousKey);
           if (previousRaw) {
@@ -1072,7 +1104,7 @@ function MockExamWorkspace({
     } catch { /* Storage may be unavailable or an old draft invalid. */ } };
     void restore();
     return () => { cancelled = true; };
-  }, [recoveryKey, identityRecoveryKey, streamOptions, authLoading, activityActorKey, productKeyProp, verifiedRecovery, qc.tokenVersion, qc.denied, currentActorRef, EXAM_DURATION, EXAM_QUESTIONS, municipalGrade, extended, region, user?.email, storedEmailForAccess, selectedAnonymousKey]);
+  }, [recoveryKey, identityRecoveryKey, streamOptions, authLoading, activityActorKey, productKeyProp, verifiedRecovery, qc.tokenVersion, qc.denied, currentActorRef, EXAM_DURATION, EXAM_QUESTIONS, municipalGrade, extended, region, localState, user?.email, storedEmailForAccess, selectedAnonymousKey]);
 
   useEffect(() => {
     if (!recoveryKey || authLoading || recoveryLoaded.current !== identityRecoveryKey
@@ -1206,6 +1238,7 @@ function MockExamWorkspace({
   }, [examState, results]);
 
   const currentQ = questions[currentIdx];
+  const multiple = municipalGrade === "TX-MIX" && currentQ && texasReserved(productKey, currentQ.id);
   const timerColor = timeLeft < 600 ? "#DC2626" : timeLeft < 1800 ? "#B45309" : resolvedAccent;
 
   const toggleFlag = () => {
@@ -1344,7 +1377,7 @@ function MockExamWorkspace({
                 {localPractice.fourHourExam && (localPractice.stateCode === "MS"
                   ? " Mississippi allows four hours for this treatment exam. This practice timer follows that limit."
                   : " South Carolina allows four hours for the Class A exam. This practice timer follows that limit.")}
-                {" "}If the course uses a general practice mix, we’ll let you know at the start. Confirm your exam edition with your state.
+                {" "}Calculation and recall counts depend on the available questions. If the course uses a general practice mix, we’ll let you know at the start. Confirm your exam edition with your state.
               </p> : infoLine && <p style={{ fontSize: 13, color: "#5B6B82", margin: "0 0 24px", lineHeight: 1.6 }}>{mockGuidance && mockGuidance + " "}{infoLine}</p>}
               {extendedChoice && <div className="mes-grade-choice">
                 <label htmlFor="mes-length">Practice length</label>
@@ -1399,10 +1432,10 @@ function MockExamWorkspace({
               {/* Stats grid */}
               <div className="mes-stats-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 28 }}>
                 {[
-                  { icon: "📝", label: t("mock.intro.statQuestions"), value: california ? `${EXAM_QUESTIONS} items` : t("mock.intro.statQuestionsValue", { count: EXAM_QUESTIONS }) },
+                  { icon: "📝", label: t("mock.intro.statQuestions"), value: california || municipalGrade === "TX-MIX" || productKeyProp === "de-wastewater-treatment" ? `${EXAM_QUESTIONS} items` : t("mock.intro.statQuestionsValue", { count: EXAM_QUESTIONS }) },
                   { icon: "⏱️", label: t("mock.intro.statTimeLimit"), value: california ? `${Math.floor(EXAM_DURATION / 3600)} h${EXAM_DURATION % 3600 ? " " + EXAM_DURATION % 3600 / 60 + " min" : ""}`
                     : t(EXAM_DURATION >= 7200 ? "mock.intro.statHours" : "mock.intro.statHour", { count: examHours(EXAM_DURATION) }) },
-                  { icon: "🎯", label: practiceScoring ? "Practice target" : t("mock.intro.statPassMark"), value: california ? `${california.minimum}/${california.points} + ${california.mathMinimum}/${california.mathCount} math` : weighted ? "70/100 points"
+                  { icon: "🎯", label: practiceScoring || mockStudyState(search) || canonicalCourse?.examFamily === "us-state" ? "Practice target" : t("mock.intro.statPassMark"), value: california ? `${california.minimum}/${california.points} + ${california.mathMinimum}/${california.mathCount} math` : weighted ? "70/100 points"
                     : `${Math.round(passThreshold * 100)}% (${Math.ceil(Math.round(passThreshold * 100) * scoredQuestions / 100)}/${scoredQuestions})` },
                   locale === "en" && (municipal || (!moduleCount && !Object.keys(moduleTargets).length))
                     ? { icon: "📊", label: "Scored questions", value: scoredQuestions }
@@ -1799,22 +1832,25 @@ function MockExamWorkspace({
           </div>
           {/* Options */}
           <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 24 }}>
-            {class1OptionOrder(productKey, currentQ.id, currentQ.options.length).map((i, displayIndex) => {
+            {class1OptionOrder(productKey, currentQ.id, multiple ? 4 : currentQ.options.length).map((i, displayIndex) => {
               const rawOpt = currentQ.options[i];
               // Strip any baked-in letter prefix (e.g. "A. ", "B. ") to avoid doubling
               const opt = rawOpt.replace(/^[A-Da-d][.):]\s*/, "");
-              const isSelected = answers[currentIdx]?.selected === i;
+              const selection = answers[currentIdx]?.selected ?? null;
+              const isSelected = multiple ? selection !== null && !!(answerMasks[selection] & (1 << i)) : selection === i;
               return (
                 <button
                   key={i}
                   className="mes-option-btn"
-                  aria-pressed={isSelected}
+                  role={multiple ? "checkbox" : undefined}
+                  aria-checked={multiple ? isSelected : undefined}
+                  aria-pressed={multiple ? undefined : isSelected}
                   onClick={() => {
-                    if (isSelected || showPreviewGate) return;
-                    // The alias is the original bank option index, not its shuffled
-                    // display letter. Revisions remain observations, never scored retries.
-                    observeActivity({ action: answers[currentIdx]?.selected == null ? "answer_submitted" : "selection_changed", itemId: activityItemId(currentQ), chosenAnswer: String(i) });
-                    setAnswers(prev => prev.map((a, idx) => idx === currentIdx ? { ...a, selected: i } : a));
+                    if ((isSelected && !multiple) || showPreviewGate) return;
+                    const next = multiple ? toggleTexasAnswer(selection, i) : i;
+                    if (next !== null) observeActivity({ action: selection == null ? "answer_submitted" : "selection_changed",
+                      itemId: activityItemId(currentQ), chosenAnswer: String(next) });
+                    setAnswers(prev => prev.map((a, idx) => idx === currentIdx ? { ...a, selected: next } : a));
                   }}
                   style={{
                     padding: "14px 18px", borderRadius: 12, textAlign: "left",
@@ -1825,7 +1861,7 @@ function MockExamWorkspace({
                   }}
                 >
                   <span style={{ marginRight: 10, fontWeight: 800, color: isSelected ? accentColor : "#5B6B82" }}>
-                    {String.fromCharCode(65 + displayIndex)}.
+                    {multiple && <span aria-hidden="true">{isSelected ? "☑ " : "☐ "}</span>}{String.fromCharCode(65 + displayIndex)}.
                   </span>
                   {opt}
                 </button>

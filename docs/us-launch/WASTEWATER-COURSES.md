@@ -20,6 +20,8 @@ See the [New York grade review](NY-OPERATOR-PREP.md) for the 12 wastewater grade
 
 ## Curriculum and limitations
 
+The [state wastewater inventory](STATE-WASTEWATER-ALIGNMENT.md) documents 26 additional grade choices within seven editions. Tennessee treatment and Wyoming treatment and collection use the maximum ten trials permitted by the linked outlines. Connecticut, Maine, Massachusetts and Rhode Island collection use voluntary NEWEA Grades I–IV. All use technical material from the existing reserves. Each grade has its own signed attempt, separate from general practice.
+
 Version 4 adds 94 questions to each technical core. Each edition offers 244 shared questions and six local questions. Pass totals above count distinct prompts across all included editions. Only the full practice bank is counted. Reserved mocks, grade-specific filters and guide exercises are separate. See the [Massachusetts and Maryland treatment forms](TREATMENT-GRADE-MOCKS.md) and [South Dakota wastewater forms](SOUTH-DAKOTA-WASTEWATER.md) for additional grade choices and separate exam reserves. In South Dakota the full practice form has 110 questions, and the separate pond form has 50.
 
 Each edition has one local chapter, ten technical chapters, 250 practice questions, 104 reserved questions, 86 cards, matching games, illustrated notes and AI Tutor. The general mock draws four local questions and 96 technical questions. [New York grade mocks](NY-BANK-COVERAGE.md#timed-mock-format) score 100 technical questions according to the selected outline. Treatment Grades 1A–3A and collection Grades 1–4 also include ten unscored questions. Echelon allows 180 minutes and sets a 70% practice target. Check the issuer’s own timing, format and scoring.

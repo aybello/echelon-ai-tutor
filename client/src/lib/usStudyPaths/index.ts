@@ -191,9 +191,8 @@ export function pathMock(key: string, path: Pick<StudyPath, "id">) {
   if (!base) return;
   if ((key === "ok-water-distribution" || key === "ok-wastewater-collection") && path.id === "technician") {
     const format = usMockFormat(key);
-    const subject = key === "ok-water-distribution" ? "water distribution" : "wastewater collection";
     if (format) return { href: base, written: false, count: format.count,
-      detail: "This practice set covers " + subject + " only. Oklahoma’s Class T exam covers both distribution and collection." };
+      detail: "Combined distribution and collection practice. Aim for 35 of 50 correct (70 of 100 points)." };
     return;
   }
   if (wisconsinPaths.get(key) === path.id) {
@@ -205,6 +204,9 @@ export function pathMock(key: string, path: Pick<StudyPath, "id">) {
   }
   const subject = ohioSubjects.get(key);
   const choice = municipalMock(key)?.choices.find(c => {
+    if (key === "ut-water-treatment") return path.id === c.grade.slice(3).toLowerCase();
+    if (key === "vt-wastewater-collection") return path.id === "grade-" + c.grade.slice(3).toLowerCase();
+    if (key === "il-wastewater-treatment") return path.id === "class-" + c.grade.slice(3);
     if (subject) return path.id === subject + "-" + c.grade.slice(3).toLowerCase();
     if (key === "in-wastewater-treatment" && c.grade.startsWith("IN-"))
       return c.grade.slice(3).toLowerCase() === path.id;

@@ -44,6 +44,7 @@ export function wpiClass4StoredModuleNames(module: string): string[] {
 export function normalizeWpiClass4Module(module: string): string {
   return Object.hasOwn(aliases, module) ? aliases[module] : module;
 }
+export class InsufficientBlueprintCoverageError extends Error {}
 export type BlueprintArea = { module: string; total: number; recall: number; calculations: number };
 export type ClassifiedQuestion = { id: number; module: string; isCalc?: boolean; cognitiveLevel?: string | null };
 function shuffle<T>(items: readonly T[], random: () => number): T[] {
@@ -76,7 +77,7 @@ export function selectBlueprintQuestions<T extends ClassifiedQuestion>(pool: T[]
     // x = recall calculations. These bounds solve all four bucket capacities together.
     const lo = Math.max(0, area.calculations - app, area.recall - rn.length, area.calculations - ac.length);
     const hi = Math.min(area.recall, area.calculations, rc.length, an.length - app + area.calculations);
-    if (lo > hi) throw new Error(`Insufficient classified questions for ${area.module}`);
+    if (lo > hi) throw new InsufficientBlueprintCoverageError(`Insufficient classified questions for ${area.module}`);
     const x = lo + Math.floor(random() * (hi - lo + 1));
     selected.push(...rc.slice(0, x), ...rn.slice(0, area.recall - x),
       ...ac.slice(0, area.calculations - x), ...an.slice(0, app - area.calculations + x));
