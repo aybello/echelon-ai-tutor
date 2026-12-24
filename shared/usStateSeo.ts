@@ -2,7 +2,7 @@ import { getCourseSeoPage } from "./seoCatalog";
 import { SITE_ORIGINS } from "./sitePolicy";
 import { usPricedProduct, getActiveIndividualProductByKey } from "./products";
 import { getReleasedUSProduct } from "./usCommercialRelease";
-import type { USStateConfig } from "./usExamRouting";
+import { usCatalogueCourses, type USStateConfig, type USStreamKey } from "./usExamRouting";
 import type { USStateCode } from "./usStateNames";
 
 export const US_COURSES_META = {
@@ -87,13 +87,15 @@ export function usStateSeo(state: USStateConfig) {
 
 // Only use the catalogue's actual course key. Local grades can differ from WPI
 // classes. Even on legacy .ca/us pages, send readers to the USD course details.
-export function usCourseDetailHref(courseKey: string, state?: USStateConfig) {
+export function usCourseDetailHref(courseKey: string, state?: USStateConfig, stream?: USStreamKey) {
   const page = getCourseSeoPage(courseKey);
   if (!page || !(usPricedProduct(getActiveIndividualProductByKey(courseKey)) ?? getReleasedUSProduct(courseKey)))
     return;
-  return (
-    SITE_ORIGINS.US +
-    page.path +
-    (state ? `?country=US&state=${state.code}` : "")
-  );
+  const selectedStream = stream && usCatalogueCourses(state, stream).some(course => course.courseKey === courseKey)
+    ? stream : undefined;
+  const query = new URLSearchParams();
+  if (state || selectedStream) query.set("country", "US");
+  if (state) query.set("state", state.code);
+  if (selectedStream) query.set("stream", selectedStream);
+  return SITE_ORIGINS.US + page.path + (query.size ? `?${query}` : "");
 }

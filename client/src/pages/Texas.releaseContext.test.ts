@@ -44,7 +44,7 @@ describe("Texas published course identity", () => {
     expect(card).toContain("Covers both water treatment and distribution.");
     expect(card).toContain("practice questions</strong>");
     expect(card).toContain("<small> (as of ");
-    expect(card).toContain('href="https://echelonpass.com/courses/us-texas-class-d-water?country=US&amp;state=TX"');
+    expect(card).toContain('href="https://echelonpass.com/courses/us-texas-class-d-water?country=US&amp;state=TX&amp;stream=water-treatment"');
     expect(html).toContain("is not affiliated with or endorsed by WPI, ABC, or any state certifying authority");
     expect(html).toContain("Visit Texas Commission on Environmental Quality (TCEQ)");
     expect(html).toContain("Confirm the class on your TCEQ approval");
