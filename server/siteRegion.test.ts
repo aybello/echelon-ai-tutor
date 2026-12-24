@@ -194,6 +194,10 @@ describe("regional initial HTML", () => {
       const response = await get("echelonpass.com", path);
       expect(response.status).toBe(200);
       expect(response.html).toContain(`rel="canonical" href="https://echelonpass.com${path}"`);
+      const navigation = response.html.match(/<nav class="ssr-nav"[^>]*>(.*?)<\/nav>/s)?.[1];
+      expect(navigation).toContain('href="/us/jobs"');
+      expect(navigation).toContain('href="/us/blog"');
+      expect(navigation).not.toContain('href="/blog"');
     }
     const index = await get("echelonpass.com", "/us/blog");
     for (const post of usJournal) {
