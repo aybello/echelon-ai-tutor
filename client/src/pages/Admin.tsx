@@ -1,4 +1,6 @@
-import FounderReport from "@/components/admin/FounderReport";
+import {FounderPanel} from "@/components/admin/FounderReport";
+import {FounderOverview} from "@/components/admin/FounderOverview";
+import {RefreshCw, CalendarDays, ChevronDown, AlertCircle, GraduationCap, Settings2} from "lucide-react";
 import { formatPurchaseAmount } from "@shared/purchaseCurrency";
 import AdminLearnerActivity, { useLearnerActivityRefresh } from "@/components/AdminLearnerActivity";
 import AdminGamesActivity from "@/components/AdminGamesActivity";
@@ -10,6 +12,7 @@ import PurchaseEmailDelivery from "@/components/PurchaseEmailDelivery";
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { EmployerInsights } from "@/components/adoption/EmployerInsights";
+import { SessionBoundary } from "@/components/adoption/SessionBoundary";
 import { trpc } from "@/lib/trpc";
 import { getLoginUrl } from "@/const";
 import { Link } from "wouter";
@@ -48,6 +51,7 @@ import ExamResultsReport from "@/components/admin/ExamResultsReport";
 import type { LucideIcon } from "lucide-react";
 import "./admin.css";
 import "./AdminReports.css";
+import "@/components/admin/FounderOverview.css";
 
 type Tab = "learners" | "insights" | "leads" | "trials" | "waitlist" | "errors" | "scores" | "revenue" | "subscriptions" | "health" | "feedback" | "orgs" | "questions" | "changelog" | "recovery" | "explorer" | "managedDesk" | "examResults";
 type ReviewStatus = "unreviewed" | "in_review" | "approved" | "rejected";
@@ -222,6 +226,12 @@ function formatDate(d: Date | string) {
 }
 
 export default function Admin() {
+  // A cookie-replacement hint retires all private reports and drafts. A native
+  // page refresh creates a fresh auth/query cache before any workspace remount.
+  return <SessionBoundary refreshHref="/admin"><AdminWorkspace /></SessionBoundary>;
+}
+
+function AdminWorkspace() {
   usePageMeta({
     title: "Admin Dashboard",
     description: "Echelon Institute administration panel.",
@@ -253,6 +263,34 @@ export default function Admin() {
   // Data queries
   const stats = trpc.admin.stats.useQuery(undefined, { enabled: user?.role === "admin" });
   const [overviewDays, setOverviewDays] = useState<7 | 30 | 90>(30);
+  const [currency,setCurrency]=useState<"cad"|"usd">("cad");
+  const [studyRegion,setStudyRegion]=useState("");
+  const [spendEditor,setSpendEditor]=useState<"google"|"meta"|null>(null);
+  const founderRef=useRef<HTMLDetailsElement>(null);
+  const founderQ=trpc.admin.founder.report.useQuery({days:overviewDays}, {
+    enabled:user?.role==="admin" && activeTab==="insights",retry:false, gcTime:0, refetchOnWindowFocus:false,
+    queryKeyHashFn:key=>JSON.stringify([user?.id,key]),
+  });
+  useEffect(() => {
+    if (founderQ.error) setSpendEditor(null);
+  }, [founderQ.error]);
+  const changeCurrency=(code:"cad"|"usd")=>{
+    if(!spendEditor){setCurrency(code);setStudyRegion("");}
+  };
+  const showReport=(region?:string)=>{
+    const report=founderRef.current;
+    if(!report)return;
+    report.open=true;
+    if(region!==undefined)setStudyRegion(region);
+    requestAnimationFrame(()=>{
+      if(!report.isConnected)return;
+      const detail=report.querySelector<HTMLDetailsElement>("#founder-region-detail");
+      if(detail)detail.open=region!==undefined;
+      const destination=region!==undefined&&detail?detail:report;
+      destination.querySelector("summary")?.focus({preventScroll:true});
+      destination.scrollIntoView({block:"start"});
+    });
+  };
   const kpisQ = trpc.admin.getProductKpis.useQuery({ days: overviewDays }, { enabled: user?.role === "admin" && activeTab === "insights" });
   const businessQ = trpc.admin.getBusinessRevenue.useQuery(undefined, { enabled: user?.role === "admin" && (activeTab === "insights" || activeTab === "revenue") });
   const ceuKpisQ = trpc.admin.getCeuKpis.useQuery(undefined, { enabled: user?.role === "admin" && activeTab === "insights" });
@@ -420,6 +458,7 @@ export default function Admin() {
   const learnerRefresh = useLearnerActivityRefresh();
 
   const selectSection = (section: Tab) => {
+    if(section!=="insights"){setSpendEditor(null);setStudyRegion("");}
     setActiveTab(section);
     setNavigationOpen(false);
   };
@@ -432,7 +471,7 @@ export default function Admin() {
     stats.refetch();
     if (activeTab === "insights") {
       kpisQ.refetch();
-      void utils.admin.founder.report.invalidate();
+      void founderQ.refetch();
       ceuKpisQ.refetch();
       businessQ.refetch();
       leadsQ.refetch();
@@ -593,6 +632,7 @@ export default function Admin() {
     kpisQ.data?.funnel?.checkoutCompletions,
     kpisQ.data?.funnel?.checkoutStarts,
   );
+  const refreshing = stats.isFetching || kpisQ.isFetching || founderQ.isFetching || businessQ.isFetching;
   const founderLedgerRows = [
     {
       label: "Recorded order value",
@@ -696,7 +736,7 @@ export default function Admin() {
   };
 
   return (
-    <div className="admin-portal ops-admin-surface admin-simplified" style={{ minHeight: "100vh", background: "#F3F7F9", fontFamily: "'Sora', sans-serif", color: "#15283A" }}>
+    <div className="admin-portal ops-admin-surface admin-simplified fi-workspace" style={{ minHeight: "100vh", background: "#F3F7F9", fontFamily: "'Sora', sans-serif", color: "#15283A" }}>
       <a className="admin-skip-link" href="#admin-main-content">Skip to content</a>
       <style>{`
         .admin-row:hover { background: rgba(0,0,0,0.04) !important; }
@@ -736,7 +776,7 @@ export default function Admin() {
                 <section className="admin-sidebar-group" key={group.label} aria-label={group.label}>{destinations}</section>
               ) : (
                 <details className="admin-sidebar-group" key={group.label}>
-                  <summary>{group.label}</summary>
+                  <summary><span>{group.label==="Sales"?<CreditCard size={17}/>:group.label==="Learning"?<GraduationCap size={18}/>:group.label==="Customers"?<UsersRound size={17}/>:<Settings2 size={17}/>}{group.label}<ChevronDown size={15}/></span></summary>
                   <div className="admin-sidebar-children">{destinations}</div>
                 </details>
               );
@@ -757,12 +797,15 @@ export default function Admin() {
           <div className="admin-content-inner">
         {/* Page header */}
         {activeTab === "insights" ? (
-          <header className="admin-overview-header">
+          <header className="admin-overview-header fi-header">
             <h1 id="admin-founder-title">Overview</h1>
-            <label className="admin-period-select">Period <select value={overviewDays} onChange={event => setOverviewDays(Number(event.target.value) as 7 | 30 | 90)}><option value={7}>Last 7 days</option><option value={30}>Last 30 days</option><option value={90}>Last 90 days</option></select></label>
-            <button className="admin-btn admin-refresh-button" onClick={refreshActiveSection} disabled={stats.isFetching || kpisQ.isFetching}>
-              {stats.isFetching || kpisQ.isFetching ? "Refreshing…" : "Refresh"}
-            </button>
+            <div className="fi-controls">
+              <div className="fi-tabs" role="group" aria-label="Sales currency">
+                {(["cad","usd"] as const).map(code=><button type="button" key={code} disabled={!!spendEditor} aria-pressed={currency===code} onClick={()=>changeCurrency(code)}>{code.toUpperCase()}</button>)}
+              </div>
+              <label className="fi-period"><CalendarDays size={16} aria-hidden="true"/><select aria-label="Sales period" disabled={!!spendEditor} value={overviewDays} onChange={event=>{setStudyRegion(""); setOverviewDays(Number(event.target.value) as 7|30|90);}}><option value={7}>Last 7 days</option><option value={30}>Last 30 days</option><option value={90}>Last 90 days</option></select><ChevronDown size={14} aria-hidden="true"/></label>
+              <button type="button" className="fi-refresh" onClick={refreshActiveSection} aria-label="Refresh overview" title="Refresh overview" disabled={refreshing}><RefreshCw aria-hidden="true" size={16}/></button>
+            </div>
           </header>
         ) : (
           <div className="admin-header" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 26, gap: 16 }}>
@@ -781,6 +824,11 @@ export default function Admin() {
         {activeTab === "learners" && <AdminLearnerActivity />}
         {activeTab === "insights" && (
           <>
+            {paidCourses && paidCourses.denied>0 && <button type="button" className="fi-alert" onClick={()=>selectSection("revenue")}><AlertCircle size={18}/>{paidCourses.denied} paid {paidCourses.denied===1?"pass needs":"passes need"} an access review. Review purchases →</button>}
+            {founderQ.isLoading && <div className="fi-loading" role="status">Loading sales and study data…</div>}
+            {(founderQ.error || (founderQ.data && !founderQ.data.trend)) && <p className="admin-panel-error" role="alert">Sales charts are unavailable. Check reporting access and refresh the overview.</p>}
+            {founderQ.data?.trend && !founderQ.error && <FounderOverview data={founderQ.data} currency={currency} kpis={kpisQ.error?undefined:kpisQ.data} unpaid={businessQ.error?undefined:businessQ.data?.abandonedOrders} navigate={selectSection} openReport={showReport}/>}
+            <h2 className="fi-subheading">Business summary</h2>
             <section className="admin-overview-summary" aria-label="Business summary">
               {founderLedgerRows.map(row => (
                 <article className="admin-summary-metric" key={row.label}>
@@ -797,7 +845,15 @@ export default function Admin() {
             </section>
             {(stats.error || kpisQ.error || businessQ.error) && <p className="admin-panel-error" role="alert">Some summary data could not be refreshed. Use Refresh to try again.</p>}
 
-            <FounderReport days={overviewDays} onReview={() => selectSection("examResults")} />
+            <details ref={founderRef} className="admin-report-details">
+              <summary>Acquisition costs, course sales and verified results · {overviewDays} days</summary>
+              {founderQ.isLoading && <p role="status">Loading paid course and team figures…</p>}
+              {founderQ.error && <p role="alert">Could not refresh this report. Check the reporting tables and retry.</p>}
+              {founderQ.data && !founderQ.error && <FounderPanel key={founderQ.data.days[0]}
+                data={founderQ.data} onReview={()=>selectSection("examResults")} currency={currency}
+                changeCurrency={changeCurrency} region={studyRegion} setRegion={setStudyRegion}
+                editor={spendEditor} setEditor={setSpendEditor}/>}
+            </details>
 
             {paidCourses && <details className="admin-report-details" open={paidCourses.denied > 0}>
               <summary>Paid course starts · {overviewDays} days</summary>
