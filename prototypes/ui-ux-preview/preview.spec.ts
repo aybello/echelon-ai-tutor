@@ -377,7 +377,10 @@ for (const width of [320, 390, 720, 820]) {
         })).toBe(true);
       }
       if (width === 320) {
-        expect(await next.evaluate(el => el.getBoundingClientRect().top)).toBeGreaterThan(await back.evaluate(el => el.getBoundingClientRect().top));
+        // Tutor scrolling can move the page between viewport-coordinate reads.
+        // Measure both controls in one browser evaluation instead.
+        const previous = await back.elementHandle();
+        expect(await next.evaluate((el, previous) => el.getBoundingClientRect().top - previous!.getBoundingClientRect().top, previous)).toBeGreaterThan(0);
       }
       await back.click();
       await expect(question).toHaveText(firstQuestion);
@@ -676,7 +679,8 @@ test("admin sales filters, keyboard comparison and regional drill-down work on p
     const chart = page.getByRole("region", {name:"Daily sales and orders"});
     await expect(chart).toContainText("CA$16,292.00");
     await page.locator(".fi-header").getByRole("button", {name:"USD"}).click();
-    await expect(chart).toContainText("US$11,376.00");
+    // Four FL Distribution Level 3 fixture orders use the current US$129 price.
+    await expect(chart).toContainText("US$11,176.00");
     await chart.getByRole("button", {name:"Orders", exact:true}).click();
     await expect(chart.locator(".fi-total strong")).toHaveText("94");
     const slider = chart.getByRole("slider");
@@ -702,6 +706,59 @@ test("admin sales filters, keyboard comparison and regional drill-down work on p
     }
   }
 });
+
+test("admin spend editing locks its currency and dates, cancels safely and resets regional filters", async ({page}) => {
+  const apiRequests: string[] = [];
+  page.on("request", request => { if (new URL(request.url()).pathname.startsWith("/api/")) apiRequests.push(request.url()); });
+  await page.goto("/#/admin");
+  const report = page.locator(".admin-report-details").filter({has:page.locator(":scope > summary", {hasText:/^Acquisition costs, course sales and verified results/})});
+  await report.locator(":scope > summary").click();
+  const detail = report.locator("#founder-region-detail");
+  await detail.locator(":scope > summary").click();
+  await detail.locator("select").selectOption("CA-ON");
+  await report.getByRole("button", {name:"Edit Google spend in CAD"}).click();
+  const editor = report.locator(".founder-editor");
+  await expect(editor.locator("input")).toHaveCount(30);
+  await expect(page.getByLabel("Sales period")).toBeDisabled();
+  await expect(page.locator(".fi-header").getByRole("button", {name:"USD",exact:true})).toBeDisabled();
+  await editor.locator("input").first().fill("12.345");
+  await expect(editor.getByRole("alert")).toContainText("up to two decimal places");
+  await expect(editor.getByRole("button", {name:/^Save changes/})).toBeDisabled();
+  await editor.locator("input").first().fill("12.34");
+  await expect(editor.getByRole("button", {name:/^Save changes/})).toBeEnabled();
+  await editor.getByRole("button", {name:"Cancel",exact:true}).click();
+  await expect(editor).toHaveCount(0);
+  await expect(page.getByLabel("Sales period")).toBeEnabled();
+  await page.locator(".fi-header").getByRole("button", {name:"USD",exact:true}).click();
+  await expect(detail.locator("select")).toHaveValue("");
+  await detail.locator("select").selectOption("US-TX");
+  await page.getByLabel("Sales period").selectOption("7");
+  await expect(detail.locator("select")).toHaveValue("");
+  await report.getByRole("button", {name:"Edit Google spend in USD"}).click();
+  await expect(editor.locator("input")).toHaveCount(7);
+  await expect(editor.getByRole("heading")).toHaveText("Google spend · USD");
+  await editor.getByRole("button", {name:"Cancel",exact:true}).click();
+  expect(apiRequests).toEqual([]);
+});
+
+for (const signal of ["identity", "persisted-page"] as const) {
+  test(`admin retires private reports and drafts synchronously on ${signal}`, async ({page}) => {
+    await page.goto("/#/admin");
+    const report = page.locator(".admin-report-details").filter({has:page.locator(":scope > summary", {hasText:/^Acquisition costs, course sales and verified results/})});
+    await report.locator(":scope > summary").click();
+    await report.getByRole("button", {name:"Edit Google spend in CAD"}).click();
+    await report.locator(".founder-editor input").first().fill("123.45");
+    const retiredImmediately = await page.evaluate(kind => {
+      if (kind === "identity") window.dispatchEvent(new StorageEvent("storage", {key:"echelon.identity-change.event",newValue:"a".repeat(32)}));
+      else window.dispatchEvent(new PageTransitionEvent("pageshow", {persisted:true}));
+      return document.querySelector(".admin-portal") === null && document.querySelector(".founder-editor") === null;
+    }, signal);
+    expect(retiredImmediately).toBe(true);
+    await expect(page.getByRole("link", {name:"Refresh for your current account"})).toHaveAttribute("href","/admin");
+    await expect(page.getByRole("region", {name:"Business summary"})).toHaveCount(0);
+    await expect(page.getByRole("region", {name:"Daily sales and orders"})).toHaveCount(0);
+  });
+}
 
 test("admin paid-access warnings open the report and review orders on phone and desktop", async ({page}) => {
   for (const width of [390, 1440]) {
