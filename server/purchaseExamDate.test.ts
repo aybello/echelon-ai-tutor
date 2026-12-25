@@ -51,7 +51,11 @@ function fakeDb(opts: { purchase?: Record<string, unknown> | null; existingDate?
     date = value.examDate;
   });
   const db = {
-    select: () => ({ from: () => ({ where: () => ({ limit: async () => opts.purchase ? [opts.purchase] : [] }) }) }),
+    transaction: async (work: (tx: any) => Promise<unknown>) => work(db),
+    select: () => ({ from: () => ({ where: () => ({ limit: () => {
+      const rows = opts.purchase ? [opts.purchase] : [];
+      return Object.assign(Promise.resolve(rows), { for: () => Promise.resolve(rows) });
+    } }) }) }),
     insert: () => ({ values: insertDate }),
   };
   return { db: db as any, insertDate, savedDate: () => date };

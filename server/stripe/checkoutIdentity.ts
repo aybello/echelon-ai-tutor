@@ -19,19 +19,22 @@ export function checkoutIdentityMatches(
 
 /** Recheck ownership at write time, even if the confirmation page is still open. */
 export async function activeCheckoutForBuyer(
-  db: Database,
+  db: Pick<Database, "select">,
   ctx: Pick<TrpcContext, "user" | "studentEmail">,
   sessionId: string,
-  now = new Date()
+  now: Date | (() => Date) = () => new Date(),
+  lockForUpdate = false
 ) {
   if (!ctx.user?.email && !ctx.studentEmail) return null;
-  const [row] = await db
+  const lookup = db
     .select({ id: purchases.id, email: purchases.email, productKey: purchases.productKey,
       status: purchases.status, refundedAt: purchases.refundedAt, accessExpiresAt: purchases.accessExpiresAt })
     .from(purchases)
     .where(eq(purchases.stripeSessionId, sessionId))
     .limit(1);
-  if (!row || row.status !== "active" || row.refundedAt || (row.accessExpiresAt && row.accessExpiresAt <= now)
+  const [row] = await (lockForUpdate ? lookup.for("update") : lookup);
+  const currentTime = typeof now === "function" ? now() : now;
+  if (!row || row.status !== "active" || row.refundedAt || (row.accessExpiresAt && row.accessExpiresAt <= currentTime)
     || !checkoutIdentityMatches(ctx, row.email)) return null;
   return row;
 }

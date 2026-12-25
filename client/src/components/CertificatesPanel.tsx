@@ -1,5 +1,5 @@
 import { createPortal, flushSync } from "react-dom";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
 import { Download, FileText, Pencil, Plus, RotateCw, Search, Trash2, Upload } from "lucide-react";
 import { trpc } from "@/lib/trpc";
@@ -29,6 +29,7 @@ import {
   type CertificateStatusBand,
 } from "@shared/certificates";
 import { US_STATE_NAMES, usStateIdentity } from "@shared/usStateNames";
+import { watchIdentityChanges } from "@shared/identityChange";
 import { toast } from "sonner";
 
 interface CertificatesPanelProps {
@@ -136,6 +137,27 @@ export function CertificatesPanel({ orgId, organization, region = "CA" }: Certif
   const emptyForm = us ? { ...EMPTY_FORM, certificateType: "" } : EMPTY_FORM;
   const noun = us ? "license" : "certificate";
   const utils = trpc.useUtils();
+  // Capture an immutable completion permission per operation. Inspecting only
+  // the current org/ref would revive A's work after an A → B → A transition.
+  const actionScope = useRef<AbortSignal | undefined>(undefined);
+  useLayoutEffect(() => {
+    const lifetime = new AbortController();
+    actionScope.current = lifetime.signal;
+    const retire = () => lifetime.abort();
+    const pageshow = (event: PageTransitionEvent) => { if (event.persisted) retire(); };
+    const stop = watchIdentityChanges(retire);
+    window.addEventListener("pageshow", pageshow);
+    return () => {
+      retire();
+      stop();
+      window.removeEventListener("pageshow", pageshow);
+    };
+  }, [orgId]);
+  const beginAction = () => actionScope.current;
+  const canComplete = (scope?: AbortSignal) => !!scope && !scope.aborted;
+  const actionError = (error: { message: string }, _input: unknown, scope?: AbortSignal) => {
+    if (canComplete(scope)) toast.error(error.message);
+  };
   const listQuery = trpc.certificates.list.useQuery(
     { orgId },
     { retry: false }
@@ -209,36 +231,44 @@ export function CertificatesPanel({ orgId, organization, region = "CA" }: Certif
     void utils.certificates.summary.invalidate({ orgId });
   };
 
-  const createMutation = trpc.certificates.create.useMutation({
-    onSuccess: () => {
+  const createMutation = trpc.certificates.create.useMutation<AbortSignal | undefined>({
+    onMutate: beginAction,
+    onSuccess: (_result, _input, scope) => {
+      if (!canComplete(scope)) return;
       toast.success(us ? "License added." : "Certificate added.");
       setFormOpen(false);
       setForm(emptyForm);
       invalidate();
     },
-    onError: error => toast.error(error.message),
+    onError: actionError,
   });
 
-  const updateMutation = trpc.certificates.update.useMutation({
-    onSuccess: () => {
+  const updateMutation = trpc.certificates.update.useMutation<AbortSignal | undefined>({
+    onMutate: beginAction,
+    onSuccess: (_result, _input, scope) => {
+      if (!canComplete(scope)) return;
       toast.success(us ? "License updated." : "Certificate updated.");
       setEditing(null);
       invalidate();
     },
-    onError: error => toast.error(error.message),
+    onError: actionError,
   });
 
-  const removeMutation = trpc.certificates.remove.useMutation({
-    onSuccess: () => {
+  const removeMutation = trpc.certificates.remove.useMutation<AbortSignal | undefined>({
+    onMutate: beginAction,
+    onSuccess: (_result, _input, scope) => {
+      if (!canComplete(scope)) return;
       toast.success(us ? "License removed." : "Certificate removed.");
       setConfirmRemove(null);
       invalidate();
     },
-    onError: error => toast.error(error.message),
+    onError: actionError,
   });
 
-  const renewMutation = trpc.certificates.renew.useMutation({
-    onSuccess: result => {
+  const renewMutation = trpc.certificates.renew.useMutation<AbortSignal | undefined>({
+    onMutate: beginAction,
+    onSuccess: (result, _input, scope) => {
+      if (!canComplete(scope)) return;
       toast.success(
         !us && result.coursePath
           ? `Renewed. Renewal prep course: ${result.certificateLabel} — open it from the row's course link.`
@@ -247,11 +277,13 @@ export function CertificatesPanel({ orgId, organization, region = "CA" }: Certif
       setRenewing(null);
       invalidate();
     },
-    onError: error => toast.error(error.message),
+    onError: actionError,
   });
 
-  const importMutation = trpc.certificates.importCsv.useMutation({
-    onSuccess: result => {
+  const importMutation = trpc.certificates.importCsv.useMutation<AbortSignal | undefined>({
+    onMutate: beginAction,
+    onSuccess: (result, _input, scope) => {
+      if (!canComplete(scope)) return;
       if (result.failures.length === 0) {
         toast.success(
           `Imported ${result.imported} ${noun}${result.imported === 1 ? "" : "s"}.`
@@ -271,12 +303,16 @@ export function CertificatesPanel({ orgId, organization, region = "CA" }: Certif
       }
       invalidate();
     },
-    onError: error => toast.error(error.message),
+    onError: actionError,
   });
 
-  const workflowMutation = trpc.certificates.setWorkflow.useMutation({
-    onSuccess: () => { toast.success("Manager follow-up saved."); setWorkflowRow(null); invalidate(); },
-    onError: error => toast.error(error.message),
+  const workflowMutation = trpc.certificates.setWorkflow.useMutation<AbortSignal | undefined>({
+    onMutate: beginAction,
+    onSuccess: (_result, _input, scope) => {
+      if (!canComplete(scope)) return;
+      toast.success("Manager follow-up saved."); setWorkflowRow(null); invalidate();
+    },
+    onError: actionError,
   });
   const auditQuery = trpc.certificates.audit.useQuery(
     { orgId, id: workflowRow?.id ?? 0 },
@@ -290,17 +326,29 @@ export function CertificatesPanel({ orgId, organization, region = "CA" }: Certif
     { orgId, evidenceId: openingEvidenceId ?? 0 },
     { enabled: openingEvidenceId !== null, retry: false }
   );
-  const uploadEvidenceMutation = trpc.certificates.uploadEvidence.useMutation({
-    onSuccess: () => { toast.success("Evidence uploaded. It remains unverified until a manager reviews it."); void evidenceQuery.refetch(); void auditQuery.refetch(); },
-    onError: error => toast.error(error.message),
+  const uploadEvidenceMutation = trpc.certificates.uploadEvidence.useMutation<AbortSignal | undefined>({
+    onMutate: beginAction,
+    onSuccess: (_result, _input, scope) => {
+      if (!canComplete(scope)) return;
+      toast.success("Evidence uploaded. It remains unverified until a manager reviews it."); void evidenceQuery.refetch(); void auditQuery.refetch();
+    },
+    onError: actionError,
   });
-  const reviewEvidenceMutation = trpc.certificates.reviewEvidence.useMutation({
-    onSuccess: () => { toast.success("Evidence marked manager-reviewed."); void evidenceQuery.refetch(); void auditQuery.refetch(); },
-    onError: error => toast.error(error.message),
+  const reviewEvidenceMutation = trpc.certificates.reviewEvidence.useMutation<AbortSignal | undefined>({
+    onMutate: beginAction,
+    onSuccess: (_result, _input, scope) => {
+      if (!canComplete(scope)) return;
+      toast.success("Evidence marked manager-reviewed."); void evidenceQuery.refetch(); void auditQuery.refetch();
+    },
+    onError: actionError,
   });
-  const deleteEvidenceMutation = trpc.certificates.deleteEvidence.useMutation({
-    onSuccess: () => { toast.success("Evidence deleted."); setOpeningEvidenceId(null); void evidenceQuery.refetch(); void auditQuery.refetch(); },
-    onError: error => toast.error(error.message),
+  const deleteEvidenceMutation = trpc.certificates.deleteEvidence.useMutation<AbortSignal | undefined>({
+    onMutate: beginAction,
+    onSuccess: (_result, _input, scope) => {
+      if (!canComplete(scope)) return;
+      toast.success("Evidence deleted."); setOpeningEvidenceId(null); void evidenceQuery.refetch(); void auditQuery.refetch();
+    },
+    onError: actionError,
   });
 
   // org.listMembers returns the org's operator roster (no managers).
@@ -382,13 +430,15 @@ export function CertificatesPanel({ orgId, organization, region = "CA" }: Certif
   };
 
   const onCsvFile = async (file: File) => {
+    const scope = beginAction();
+    if (!canComplete(scope)) return;
     const generation = ++csvReadGeneration.current;
     setCsvText(null);
     setCsvHeaders([]);
     setCsvPreview(null);
     try {
       const text = await file.text();
-      if (generation !== csvReadGeneration.current) return;
+      if (!canComplete(scope) || generation !== csvReadGeneration.current) return;
       const rows = parseCsv(text);
       const headers = rows[0] ?? [];
       setCsvHeaders(headers);
@@ -405,7 +455,7 @@ export function CertificatesPanel({ orgId, organization, region = "CA" }: Certif
       setCsvText(text);
       refreshPreview(next, text);
     } catch (error) {
-      if (generation !== csvReadGeneration.current) return;
+      if (!canComplete(scope) || generation !== csvReadGeneration.current) return;
       toast.error(
         error instanceof Error ? error.message : "Could not read this CSV file."
       );
@@ -413,7 +463,8 @@ export function CertificatesPanel({ orgId, organization, region = "CA" }: Certif
   };
 
   const submitImport = () => {
-    if (!csvText || !csvPreview?.validRows.length) return;
+    const scope = beginAction();
+    if (!canComplete(scope) || !csvText || !csvPreview?.validRows.length) return;
     const generation = csvReadGeneration.current;
     csvSubmittedGeneration.current = generation;
     importMutation.mutate({
@@ -428,12 +479,13 @@ export function CertificatesPanel({ orgId, organization, region = "CA" }: Certif
         ...(mapping.issuedAt >= 0 ? { issuedAt: mapping.issuedAt } : {}),
       },
     }, { onSuccess: () => {
+      if (!canComplete(scope)) return;
       if (generation === csvReadGeneration.current) {
         setCsvText(null);
         setCsvPreview(null);
       }
       if (csvSubmittedGeneration.current === generation) csvSubmittedGeneration.current = null;
-    }, onError: () => { csvSubmittedGeneration.current = null; } });
+    }, onError: () => { if (canComplete(scope)) csvSubmittedGeneration.current = null; } });
   };
 
   const refreshPreview = (nextMapping = mapping, text = csvText) => {
@@ -459,15 +511,23 @@ export function CertificatesPanel({ orgId, organization, region = "CA" }: Certif
     : "Operator name,Certificate type,Certificate number,Expiry date,Issue date (optional)\nAva Chen,Class 1 Water Treatment,ON-1001,2027-03-31,2022-04-01\n", "echelon-certificate-import-template.csv");
 
   const uploadEvidence = async (file: File) => {
-    if (!workflowRow) return;
+    const scope = beginAction();
+    if (!canComplete(scope) || !workflowRow) return;
+    const id = workflowRow.id;
     if (!(["application/pdf", "image/png", "image/jpeg"] as string[]).includes(file.type) || file.size > 5 * 1024 * 1024) {
       toast.error("Evidence must be a PDF, PNG, or JPEG no larger than 5 MB.");
       return;
     }
-    const bytes = new Uint8Array(await file.arrayBuffer());
-    let binary = "";
-    for (const byte of bytes) binary += String.fromCharCode(byte);
-    uploadEvidenceMutation.mutate({ orgId, id: workflowRow.id, fileName: file.name, contentType: file.type as "application/pdf" | "image/png" | "image/jpeg", dataBase64: btoa(binary) });
+    try {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      if (!canComplete(scope)) return;
+      let binary = "";
+      for (const byte of bytes) binary += String.fromCharCode(byte);
+      uploadEvidenceMutation.mutate({ orgId, id, fileName: file.name, contentType: file.type as "application/pdf" | "image/png" | "image/jpeg", dataBase64: btoa(binary) });
+    } catch (error) {
+      if (!canComplete(scope)) return;
+      toast.error(error instanceof Error ? error.message : "Could not read this evidence file.");
+    }
   };
 
   const rows = (listQuery.data ?? []) as CertificateRow[];

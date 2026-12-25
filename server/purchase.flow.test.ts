@@ -111,9 +111,10 @@ vi.mock("./db", () => ({
             // For duplicate check: return existing rows matching stripeSessionId
             // We approximate by returning all rows (tests control state)
             const rows = mockPurchases.slice(0, n);
-            return Promise.resolve(projection ? rows.map(row => Object.fromEntries(
+            const result = projection ? rows.map(row => Object.fromEntries(
               Object.keys(projection).map(key => [key, row[key as keyof PurchaseRow]]),
-            )) : rows);
+            )) : rows;
+            return Object.assign(Promise.resolve(result), { for: () => Promise.resolve(result) });
           },
           then: (resolve: (value: PurchaseRow[]) => unknown) => Promise.resolve(mockPurchases).then(resolve),
         }),
