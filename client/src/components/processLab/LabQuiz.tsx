@@ -1,3 +1,4 @@
+import { municipalChecks } from "@shared/municipalChecks";
 import USGuideQuiz from "@/pages/USGuideQuiz";
 import { GUIDE_CHECKS } from "@/lib/guideChecks";
 import type { StudyQuestion } from "@/lib/wastewaterGuides/types";
@@ -19,6 +20,8 @@ type Props = {
 const titles: Record<PathKey, string> = {
   wastewater: "Wastewater treatment",
   water: "Drinking water treatment",
+  supply: "Water distribution",
+  sewer: "Wastewater collection",
   field: "Field and laboratory equipment",
 };
 
@@ -41,6 +44,7 @@ const sewer = GUIDE_CHECKS["wastewater-collection"];
 // These public questions use short-lived session IDs, never paid bank IDs.
 function checks(us: boolean): Record<UnitId, [Check, Check]> {
   return {
+    ...municipalChecks,
     screens: [
       { part: 3, question: ww.screening },
       check(

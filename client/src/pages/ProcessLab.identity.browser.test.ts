@@ -481,10 +481,12 @@ for (const course of ["class3-water-dist", "qc-opa"]) {
         expect(url.searchParams.has("state")).toBe(false);
         expect(url.searchParams.has("fromCommand")).toBe(detour === "Command");
         await expect.poll(() => returned.getByRole("combobox", {name:"Study-hours course"}).inputValue()).toBe(course);
-        // Introductory Command and Quebec hub CTAs open an overview. Select an
-        // actual unit so tutor eligibility and training attribution are tested.
+        // Both passes are distribution courses. The hub opens the town,
+        // while Command can take a learner straight to the incident.
+        if (detour === "hub") expect(url.searchParams.get("plant")).toBe("supply");
         if (!await returned.getByRole("link", {name:"Study guide",exact:true}).count()) {
-          await returned.locator(".pl-stages").getByRole("button", {name:/Chlorine contact/}).click();
+          const unit = detour === "hub" ? /High-lift pumping/ : /Chlorine contact/;
+          await returned.locator(".pl-stages").getByRole("button", {name:unit}).click();
         }
         await returned.getByRole("button", {name:"Select part",exact:true}).click();
         await expect.poll(async () => (await calls(returned)).filter(c => c.path === "training.start").length).toBe(1);

@@ -1,3 +1,13 @@
+import {
+  isNetwork,
+  waterModes,
+  sewerModes,
+  validMode,
+  networkFaults,
+  networkReadings,
+  networkNote,
+  workedExample,
+} from "../shared/municipality";
 import { z } from "zod";
 import {
   hydraulics,
@@ -21,8 +31,16 @@ export const labInput = z
     ),
     part: z.number().int().min(0).max(3).optional(),
     flow: z.number().refine(validFlow),
+    mode: z.enum([...waterModes, ...sewerModes]).optional(),
     fault: z
-      .enum(["blower", "blanket", "rain", "breakthrough", "residual"])
+      .enum([
+        "blower",
+        "blanket",
+        "rain",
+        "breakthrough",
+        "residual",
+        ...networkFaults,
+      ])
       .optional(),
     phase: z.union([z.literal(0), z.literal(1), z.literal(2)]).optional(),
     us: z.boolean(),
@@ -32,6 +50,15 @@ export const labInput = z
 export function labContext(focus: LabFocus) {
   const { unit, flow, phase, fault, part, us } = focus;
   const path = plantFor(unit);
+  if (isNetwork(path)) {
+    if (
+      flow !== 6000 ||
+      (fault
+        ? focus.mode !== undefined
+        : !focus.mode || !validMode(path, focus.mode))
+    )
+      return null;
+  } else if (focus.mode !== undefined) return null;
   const incident = incidents.find(i => i.unit === unit && i.id === fault);
   if (
     fault &&
@@ -53,7 +80,19 @@ export function labContext(focus: LabFocus) {
     if (!component) return null;
     notes.push("Selected component", ...component);
   }
-  if (path !== "field" && !(fault === "rain" && phase === 0)) {
+  if (isNetwork(path) && focus.mode) {
+    notes.push(
+      "Municipal simulation",
+      networkNote[focus.mode],
+      ...networkReadings(focus.mode, us).map(([k, v]) => k + " " + v),
+      workedExample(focus.mode, us)
+    );
+  }
+  if (
+    !isNetwork(path) &&
+    path !== "field" &&
+    !(fault === "rain" && phase === 0)
+  ) {
     const h = hydraulics(path, flow, us);
     notes.push(
       "Illustrative forward flow " + fmt(h.q) + " " + h.qUnit,
@@ -83,7 +122,7 @@ export function labContext(focus: LabFocus) {
       "Simulated incident",
       incident.title,
       incident.signal,
-      ...incidentReadings(incident, us)
+      ...incidentReadings(incident, us, phase)
     );
     if (phase !== 0) notes.push(incident.evidence);
     notes.push(

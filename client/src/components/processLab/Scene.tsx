@@ -12,6 +12,7 @@ import {
   Minus,
   Route,
 } from "lucide-react";
+import { isNetwork } from "@shared/municipality";
 import { useT } from "@/lib/siteLanguage";
 import { supportsWebGL2 } from "@/lib/webglSupport";
 import {
@@ -25,6 +26,7 @@ import { posterPins } from "./posters";
 import type { Frame, mount } from "./renderer";
 
 type Props = {
+  camera?: { current: { az: number; el: number; zoom: number } | null };
   plant: PathKey;
   unit?: UnitId;
   selected: number | null;
@@ -40,6 +42,7 @@ type Props = {
 };
 export default function Scene({
   plant,
+  camera,
   unit,
   selected,
   frame,
@@ -87,7 +90,7 @@ export default function Scene({
     import("./renderer")
       .then(({ mount }) => {
         if (cancelled) return;
-        const scene = mount(cv, plant, unit, latest.current);
+        const scene = mount(cv, plant, unit, latest.current, camera);
         api.current = scene;
         if (scene.markers) onMarkers(scene.markers);
         setStatus("live");
@@ -99,7 +102,7 @@ export default function Scene({
       api.current?.destroy();
       api.current = null;
     };
-  }, [unit, plant, onMarkers]);
+  }, [unit, plant, onMarkers, camera]);
   useEffect(() => {
     if (!large) return;
     const el = panel.current!,
@@ -138,6 +141,22 @@ export default function Scene({
     ? t("Exit expanded view", "Réduire")
     : t("Expand view", "Agrandir");
   const tracing = frame.drop >= 0;
+  const municipal = isNetwork(plant);
+  const networkTitle =
+    plant === "supply"
+      ? t("Water distribution", "Distribution d’eau")
+      : t("Wastewater collection", "Collecte des eaux usées");
+  const legend =
+    plant === "supply"
+      ? [
+          [t("Trunk", "Adduction"), "#0c4eb3"],
+          [t("Local", "Local"), "#008dde"],
+        ]
+      : [
+          [t("Gravity", "Gravité"), "#007268"],
+          [t("Force main", "Refoulement"), "#963cb2"],
+          [t("Combined", "Unitaire"), "#c4670b"],
+        ];
   return (
     <section
       className="pl-card pl-visual"
@@ -161,7 +180,9 @@ export default function Scene({
           ) : (
             <b>
               <Box />
-              {t("Plant overview", "Vue d’ensemble")}
+              {municipal
+                ? t("Millbrook · 3D map", "Millbrook · Plan 3D")
+                : t("Plant overview", "Vue d’ensemble")}
             </b>
           )}
           <div>
@@ -203,9 +224,11 @@ export default function Scene({
               alt={
                 unit
                   ? lessonFor(unit)[0]
-                  : plant === "water"
-                    ? "Drinking water plant"
-                    : "Wastewater plant"
+                  : municipal
+                    ? networkTitle
+                    : plant === "water"
+                      ? "Drinking water plant"
+                      : "Wastewater plant"
               }
             />
           )}
@@ -279,6 +302,8 @@ export default function Scene({
               </>
             ) : status === "loading" ? (
               t("Loading 3D…", "Chargement…")
+            ) : municipal ? (
+              t("Reference view · normal conditions", "Vue fixe · état normal")
             ) : (
               t("Still view · select a part", "Vue fixe · choisissez un repère")
             )}
@@ -334,7 +359,49 @@ export default function Scene({
       ) : (
         <div className="pl-trace">
           <Route />
-          {plant === "wastewater" && live && !tracing ? (
+          {municipal ? (
+            <>
+              {tracing ? (
+                <span>
+                  {t(
+                    "Guided route · Includes branches and separate sites",
+                    "Visite guidée · Branches et sites distincts"
+                  )}
+                </span>
+              ) : live ? (
+                [
+                  t("Network", "Réseau"),
+                  t("Underground", "Sous-sol"),
+                  t("Streets", "Rues"),
+                ].map((s, i) => (
+                  <button
+                    key={s}
+                    aria-pressed={frame.layer === i}
+                    onClick={() => onLayer(i)}
+                  >
+                    {s}
+                  </button>
+                ))
+              ) : (
+                <span>
+                  {t(
+                    "Reference map · normal conditions",
+                    "Plan de référence · état normal"
+                  )}
+                </span>
+              )}
+              {(frame.layer !== 2 || !live) && (
+                <span className="town-key">
+                  {legend.map(([name, color]) => (
+                    <span key={name}>
+                      <i style={{ background: color }} />
+                      {name}
+                    </span>
+                  ))}
+                </span>
+              )}
+            </>
+          ) : plant === "wastewater" && live && !tracing ? (
             [
               t("All paths", "Tous"),
               t("Water", "Eau"),

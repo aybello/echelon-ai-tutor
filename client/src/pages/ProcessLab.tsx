@@ -40,6 +40,16 @@ import {
   type Fault,
 } from "@shared/processLab";
 import { parts } from "@shared/processParts";
+import {
+  incidentMode,
+  isNetwork,
+  validMode,
+  type Network,
+  type Mode,
+  type WaterMode,
+  type SewerMode,
+} from "@shared/municipality";
+import NetworkExperiment from "@/components/municipality/NetworkExperiment";
 import Scene from "@/components/processLab/Scene";
 import Experiment from "@/components/processLab/Experiment";
 import { Incident, Scenarios } from "@/components/processLab/Incident";
@@ -68,15 +78,19 @@ function lessonCourse(
 ) {
   const active = resolveCourseKey(entry ?? "");
   const track =
-    key === "water"
-      ? "water-treatment"
-      : key === "wastewater"
-        ? "wastewater-treatment"
-        : unit === "distribution"
-          ? "water-distribution"
-          : unit === "laboratory"
-            ? "water-quality"
-            : "wastewater-collection";
+    key === "supply"
+      ? "water-distribution"
+      : key === "sewer"
+        ? "wastewater-collection"
+        : key === "water"
+          ? "water-treatment"
+          : key === "wastewater"
+            ? "wastewater-treatment"
+            : unit === "distribution"
+              ? "water-distribution"
+              : unit === "laboratory"
+                ? "water-quality"
+                : "wastewater-collection";
   // A related unit (e.g. tower storage) still belongs to the learner’s starting pass.
   if (
     active?.isActive &&
@@ -98,35 +112,89 @@ function lessonCourse(
 }
 
 export default function ProcessLab() {
-  const search = useSearch();
-  usePageMeta({
-    title: "Treatment processes | Operator lab | Echelon Institute",
-    description:
-      "Explore water and wastewater treatment in 3D. Follow the flow, inspect equipment and investigate five simulated plant faults.",
-    noindex: new URLSearchParams(search).get("quiz") === "1",
-  });
-  return <Lab key={search} search={search} />;
+  return <OperatorLab />;
 }
-function Lab({ search }: { search: string }) {
+
+export function OperatorLab({ initialNetwork }: { initialNetwork?: Network }) {
+  const search = useSearch();
+  const params = new URLSearchParams(search);
+  const raw = params.get("plant") ?? "";
+  const start = unitIds.find(id => id === params.get("unit"));
+  const first =
+    initialNetwork ??
+    (start
+      ? plantFor(start)
+      : isNetwork(raw) || raw === "field" || raw === "water"
+        ? raw
+        : "wastewater");
+  const city = isNetwork(first);
+  usePageMeta({
+    title: city
+      ? "Municipal networks | Operator lab | Echelon Institute"
+      : "Treatment processes | Operator lab | Echelon Institute",
+    description: city
+      ? "Explore water distribution and wastewater collection in one interactive 3D town. Inspect pipes, follow flow and investigate five simulated incidents."
+      : "Explore water and wastewater treatment in 3D. Follow the flow, inspect equipment and investigate five simulated plant faults.",
+    noindex: params.get("quiz") === "1" || !!initialNetwork,
+  });
+  return (
+    <Lab
+      key={first + search}
+      search={search}
+      first={first}
+      start={start && first === plantFor(start) ? start : undefined}
+    />
+  );
+}
+function Lab({
+  search,
+  first,
+  start,
+}: {
+  search: string;
+  first: PathKey;
+  start?: UnitId;
+}) {
   const t = useT(),
     params = new URLSearchParams(search);
-  // Resolve one unambiguous active course for every attribution and return link.
-  // Do not collapse repeated hints or let the host replace a Canadian pass.
-  const entry = guideNavigation(search).originCourse?.courseKey;
-  const context = labLink(search, { course: entry });
-  const { isUS: us, link } = guideNavigation(
-    context.split("?")[1] ?? ""
+  // A valid originating pass takes priority over the host and regional hints.
+  const {
+    isUS: us,
+    link: originalLink,
+    originCourse,
+  } = guideNavigation(
+    search,
+    typeof window === "undefined" ? undefined : window.location.hostname
   );
-  const start = unitIds.find(id => id === params.get("unit"));
-  const [plant, setPlant] = useState<PathKey>(
-    start
-      ? plantFor(start)
-      : params.get("plant") === "water"
-        ? "water"
-        : params.get("plant") === "field"
-          ? "field"
-          : "wastewater"
+  const [plant, setPlant] = useState<PathKey>(first);
+  const city = isNetwork(plant);
+  const context = new URLSearchParams(search);
+  if (city && us)
+    context.set(
+      "stream",
+      plant === "supply" ? "water-distribution" : "wastewater-collection"
+    );
+  const link =
+    city && us
+      ? guideNavigation(
+          context.toString(),
+          typeof window === "undefined" ? undefined : window.location.hostname
+        ).link
+      : originalLink;
+  const savedMode =
+    params.getAll("mode").length === 1 ? params.get("mode")! : "";
+  const [supply, setSupply] = useState<WaterMode>(
+    first === "supply" && validMode("supply", savedMode) ? savedMode : "normal"
   );
+  const [sewer, setSewer] = useState<SewerMode>(
+    first === "sewer" && validMode("sewer", savedMode) ? savedMode : "dry"
+  );
+  const mode: Mode = plant === "supply" ? supply : sewer;
+  function changeMode(m: Mode) {
+    if (validMode("supply", m)) setSupply(m);
+    else setSewer(m);
+  }
+  const camera = useRef<{ az: number; el: number; zoom: number } | null>(null);
   const [unit, setUnit] = useState<UnitId | undefined>(start);
   const [selected, pick] = useState<number | null>(
     start && /^[0-3]$/.test(params.get("part") ?? "")
@@ -151,6 +219,15 @@ function Lab({ search }: { search: string }) {
     [temporary, temp] = useState(false);
   const top = useRef<HTMLDivElement>(null);
   const active = incidents.find(i => i.id === fault);
+  const simulation = city
+    ? drop >= 0
+      ? plant === "supply"
+        ? "normal"
+        : "dry"
+      : active && validMode(plant, active.id)
+        ? incidentMode(active.id, phase)
+        : mode
+    : undefined;
   const units: readonly UnitId[] = paths[plant];
   const steps = units.filter(id => id !== "digester");
   const tracing = drop >= 0;
@@ -209,6 +286,7 @@ function Lab({ search }: { search: string }) {
     ? progress.isCurrentBookmarked
     : local.includes("saved-outfall");
   const completed = units.filter(done).length;
+  const entry = originCourse?.courseKey;
   const course = lessonCourse(plant, unit, us, entry);
   const command = link("/command");
   const fromCommand = params.get("fromCommand") === "1";
@@ -221,7 +299,9 @@ function Lab({ search }: { search: string }) {
         us,
         course: entry ? lessonCourse(key, id, us, entry) : undefined,
         fromCommand,
-      }) + (index == null ? "" : "&part=" + index)
+      }) +
+      (index == null ? "" : "&part=" + index) +
+      (isNetwork(key) && validMode(key, mode) ? "&mode=" + mode : "")
     );
   }
   const back = url(unit, selected ?? undefined);
@@ -233,7 +313,7 @@ function Lab({ search }: { search: string }) {
     advance(0);
     pick(null);
     highlightPin(null);
-    setLayer(0);
+    if (!city || !isNetwork(key) || tracing) setLayer(0);
     setCut(true);
     trace(-1);
     ask(false);
@@ -256,6 +336,8 @@ function Lab({ search }: { search: string }) {
   const labels = {
     water: t("Drinking water", "Eau potable"),
     wastewater: t("Wastewater", "Eaux usées"),
+    supply: t("Distribution", "Distribution"),
+    sewer: t("Collection", "Collecte"),
     field: t("Field & lab", "Terrain et labo"),
   };
   const loading = <p role="status">{t("Loading…", "Chargement…")}</p>;
@@ -273,6 +355,7 @@ function Lab({ search }: { search: string }) {
     part: selected ?? undefined,
     us,
     flow: rate,
+    mode: active ? undefined : simulation,
     fault,
     phase: active ? phase : undefined,
   };
@@ -312,8 +395,13 @@ function Lab({ search }: { search: string }) {
   const navigation = (
     <nav className="pl-nav" aria-label={t("Operator lab", "Laboratoire")}>
       <div className="pl-switch">
-        {(["wastewater", "water", "field"] as const).map((key, i) => {
-          const Icon = [Waves, Droplets, Wrench][i];
+        {(city
+          ? (["supply", "sewer"] as const)
+          : (["wastewater", "water", "field"] as const)
+        ).map((key, i) => {
+          const Icon = city
+            ? [Droplets, Waves][i]
+            : [Waves, Droplets, Wrench][i];
           return (
             <button
               key={key}
@@ -337,8 +425,14 @@ function Lab({ search }: { search: string }) {
   return (
     <QuizWorkspacePage
       currentPath="/process-lab"
-      className="process-lab"
-      title={t("Treatment processes", "Procédés de traitement")}
+      className={
+        city ? "process-lab municipal-lab town-" + plant : "process-lab"
+      }
+      title={
+        city
+          ? t("Municipal networks", "Réseaux municipaux")
+          : t("Treatment processes", "Procédés de traitement")
+      }
       subtitle={t(
         "Study guides  /  Operator lab",
         "Guides  /  Laboratoire en anglais"
@@ -370,7 +464,16 @@ function Lab({ search }: { search: string }) {
               plant={plant}
               unit={unit}
               selected={selected}
-              frame={{ cut, flow: rate, fault, paused, layer, drop }}
+              frame={{
+                cut,
+                flow: rate,
+                fault,
+                paused,
+                layer,
+                drop,
+                mode: simulation,
+              }}
+              camera={city && !unit ? camera : undefined}
               onPin={i => {
                 if (unit) {
                   pick(i);
@@ -396,7 +499,10 @@ function Lab({ search }: { search: string }) {
               phase={phase}
               us={us}
               command={command}
-              leave={() => show(plant, unit)}
+              leave={() => {
+                if (simulation) changeMode(simulation);
+                show(plant, unit);
+              }}
               advance={n => {
                 advance(n);
                 if (n === 2) remember(active.id, true);
@@ -429,7 +535,9 @@ function Lab({ search }: { search: string }) {
                 {mapped && (
                   <a href={link(GUIDE_BY_ID[guide].route, true, mapped[1])}>
                     <BookOpen />
-                    {t("Study guide", "Guide")}
+                    {city
+                      ? t("Study notes", "Fiche")
+                      : t("Study guide", "Guide")}
                   </a>
                 )}
               </div>
@@ -472,8 +580,10 @@ function Lab({ search }: { search: string }) {
             <section className="pl-card pl-lesson">
               <div className="pl-row">
                 <span className="pl-tag">
-                  {t("Water route", "Trajet de l’eau")} · {at + 1} /{" "}
-                  {steps.length}
+                  {city
+                    ? t("Network tour", "Circuit")
+                    : t("Water route", "Trajet de l’eau")}{" "}
+                  · {at + 1} / {steps.length}
                 </span>
                 <button
                   className="pl-text"
@@ -550,15 +660,24 @@ function Lab({ search }: { search: string }) {
                 </span>
               </div>
               <h2>
-                {plant === "field"
-                  ? t("Field equipment", "Équipement de terrain")
-                  : t("Follow the water", "Suivez l’eau")}
+                {city
+                  ? plant === "supply"
+                    ? t("From plant to tap", "De l’usine au robinet")
+                    : t("From drain to station", "De la maison à la station")
+                  : plant === "field"
+                    ? t("Field equipment", "Équipement de terrain")
+                    : t("Follow the water", "Suivez l’eau")}
               </h2>
               <p>
-                {t(
-                  "Choose a unit to explore its working parts.",
-                  "Choisissez une unité pour explorer ses composants."
-                )}
+                {city
+                  ? t(
+                      "Select a number on the map to look inside.",
+                      "Choisissez un numéro pour voir la coupe."
+                    )
+                  : t(
+                      "Choose a unit to explore its working parts.",
+                      "Choisissez une unité pour explorer ses composants."
+                    )}
               </p>
               <div className="pl-stages">
                 {units.map((id, i) => (
@@ -588,11 +707,13 @@ function Lab({ search }: { search: string }) {
                   onClick={() => {
                     trace(0);
                     pause(false);
-                    setLayer(1);
+                    setLayer(city ? 0 : 1);
                   }}
                 >
                   <Droplets />
-                  {t("Follow a drop", "Suivre une goutte")}
+                  {city
+                    ? t("Trace the network", "Suivre le réseau")
+                    : t("Follow a drop", "Suivre une goutte")}
                 </button>
               ) : (
                 <Link className="pl-primary" href={quiz}>
@@ -608,13 +729,29 @@ function Lab({ search }: { search: string }) {
             {insight}
             {tutorButton}
           </section>
+        ) : isNetwork(plant) ? (
+          !tracing && (
+            <NetworkExperiment
+              network={plant}
+              unit={unit}
+              mode={mode}
+              change={changeMode}
+              open={open}
+              us={us}
+            />
+          )
         ) : (
           plant !== "field" && (
             <Experiment plant={plant} flow={flow} us={us} onFlow={setFlow} />
           )
         )}
         {!active && (
-          <Scenarios open={investigate} done={local} command={command} />
+          <Scenarios
+            municipal={city}
+            open={investigate}
+            done={local}
+            command={command}
+          />
         )}
         <div className="pl-footer">
           <div className="pl-row">
@@ -622,6 +759,53 @@ function Lab({ search }: { search: string }) {
               <ArrowLeft />
               {t("All study guides", "Tous les guides")}
             </a>
+            {city ? (
+              <>
+                <a
+                  href={link(
+                    plant === "supply"
+                      ? "/distribution-guide"
+                      : "/collection-guide",
+                    true,
+                    mapped?.[1]
+                  )}
+                >
+                  <BookOpen />
+                  {t("Guide and diagrams", "Guide et schémas")}
+                </a>
+                <a href={url(plant === "supply" ? "tower" : "screens")}>
+                  {t("Treatment lab", "Laboratoire de traitement")}
+                  <ArrowRight />
+                </a>
+              </>
+            ) : (
+              <a
+                href={labLink(search, {
+                  plant:
+                    plant === "wastewater" ||
+                    unit === "pump" ||
+                    unit === "collection"
+                      ? "sewer"
+                      : "supply",
+                  unit:
+                    unit === "collection"
+                      ? "gravity"
+                      : unit === "pump"
+                        ? "lift"
+                        : unit === "distribution"
+                          ? "mains"
+                          : undefined,
+                  us,
+                  course: entry ?? undefined,
+                })}
+              >
+                {t(
+                  "Explore municipal networks",
+                  "Explorer les réseaux municipaux"
+                )}
+                <ArrowRight />
+              </a>
+            )}
             {fromCommand && (
               <a href={command}>
                 {t("Back to Command", "Retour à Command")}
@@ -631,7 +815,10 @@ function Lab({ search }: { search: string }) {
           </div>
           <LabIdentityBoundary onRetire={() => ask(false)}>
             <GuideStudyRecording
-              topic={active?.title ?? (unit ? name : "Operator lab · " + labels[plant])}
+              topic={
+                active?.title ??
+                (unit ? name : "Operator lab · " + labels[plant])
+              }
               preferredCourse={course}
               unitsCompleted={completed}
             />

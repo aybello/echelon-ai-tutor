@@ -1,3 +1,13 @@
+import { city } from "../municipality/city";
+import { supply } from "../municipality/supply";
+import { sewer } from "../municipality/sewer";
+import {
+  isNetwork,
+  collection,
+  distribution,
+  validMode,
+  type Mode,
+} from "@shared/municipality";
 import * as T from "three";
 import { buildSite } from "./site";
 import { drinking } from "./drinking";
@@ -13,9 +23,11 @@ export type Frame = {
   layer: number;
   paused: boolean;
   drop: number;
+  mode?: Mode;
 };
 export function assemble(id: UnitId): Section {
-  const part = waste(id) ?? drinking(id) ?? field(id);
+  const part =
+    supply(id) ?? sewer(id) ?? waste(id) ?? drinking(id) ?? field(id);
   if (!part) throw new Error("Unknown process model");
   return part;
 }
@@ -51,11 +63,17 @@ export function mount(
   canvas: HTMLCanvasElement,
   group: PathKey,
   unit: UnitId | undefined,
-  initial: Frame
+  initial: Frame,
+  camera?: { current: { az: number; el: number; zoom: number } | null }
 ) {
   const scene = new T.Scene();
   const clock = { value: 1.3 };
-  const plant = unit ? null : buildSite(group === "water", clock);
+  const network = isNetwork(group);
+  const plant = unit
+    ? null
+    : network
+      ? city(group)
+      : buildSite(group === "water", clock);
   const section = unit ? assemble(unit) : null;
   const round =
     unit === "secondary" || unit === "primary" || unit === "settling";
@@ -109,10 +127,12 @@ export function mount(
     dirty = true,
     stopped = false;
   let drag: { x: number; y: number; az: number; el: number } | null = null;
-  const startAz = plant ? 0.277 : round ? 0.13 : 0.193,
-    startEl = plant ? 0.61 : round ? 0.438 : 0.43;
-  let az = startAz,
-    el = startEl;
+  const startAz =
+      network && plant ? 0.285 : plant ? 0.277 : round ? 0.13 : 0.193,
+    startEl = network && plant ? 0.685 : plant ? 0.61 : round ? 0.438 : 0.43;
+  let az = camera?.current?.az ?? startAz,
+    el = camera?.current?.el ?? startEl;
+  zoom = camera?.current?.zoom ?? 1;
   const clamp = (n: number, lo: number, hi: number) =>
     Math.max(lo, Math.min(n, hi));
   const mark = () => {
@@ -123,7 +143,11 @@ export function mount(
     canvas.parentElement!.querySelectorAll<HTMLButtonElement>("[data-pin]")
   );
   const point = new T.Vector3();
-  const target = new T.Vector3(0, plant ? 0.63 : round ? 1.45 : 1.66, 0);
+  const target = new T.Vector3(
+    0,
+    network && plant ? 0.88 : plant ? 0.63 : round ? 1.45 : 1.66,
+    0
+  );
   const draw = () => {
     if (!w || !h) return;
     const aspect = w / h;
@@ -132,9 +156,9 @@ export function mount(
       Math.abs(Math.sin(az)) * (plant ? 30.42 : 10.5);
     const ht = plant
       ? Math.max(
-          34.9 / aspect,
+          (network ? 35.2 : 34.9) / aspect,
           16.4,
-          extent * Math.sin(el) + 3.32 * Math.cos(el)
+          extent * Math.sin(el) + (network ? 7.18 : 3.32) * Math.cos(el)
         )
       : Math.max(
           (round ? 12.3 : 12.55) / aspect,
@@ -161,13 +185,23 @@ export function mount(
     cam.updateMatrixWorld();
     if (plant) {
       plant.follow(state.drop);
-      plant.tick(clock.value, phase, state.layer);
+      plant.tick(clock.value, phase, state.layer, state.mode);
     }
     section?.tick(
       clock.value,
-      (state.flow - 6000) / 6000,
+      group === "supply"
+        ? distribution(
+            state.mode && validMode("supply", state.mode)
+              ? state.mode
+              : "normal"
+          ).fill
+        : group === "sewer"
+          ? collection(
+              state.mode && validMode("sewer", state.mode) ? state.mode : "dry"
+            ).fill
+          : (state.flow - 6000) / 6000,
       state.cut,
-      state.fault
+      state.mode ?? state.fault
     );
     gl.shadowMap.needsUpdate = dirty;
     gl.render(scene, cam);
@@ -291,6 +325,7 @@ export function mount(
     markers: plant?.markers,
     update(next: Frame) {
       if (
+        next.mode !== state.mode ||
         next.cut !== state.cut ||
         next.fault !== state.fault ||
         next.layer !== state.layer ||
@@ -306,6 +341,7 @@ export function mount(
       redraw();
     },
     destroy() {
+      if (camera) camera.current = { az, el, zoom };
       stopped = true;
       abort.abort();
       cancelAnimationFrame(req);

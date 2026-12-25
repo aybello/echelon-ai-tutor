@@ -1,6 +1,8 @@
+import { municipalParts } from "./municipalLessons";
 import type { UnitId } from "./processLab";
 // Model pins, accessible text, static sections and tutor share this order.
 export const parts: Record<UnitId, [string, string, string][]> = {
+  ...municipalParts,
   screens: [
     [
       "Bar screen",
