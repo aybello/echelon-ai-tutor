@@ -1,3 +1,4 @@
+import type { skid, SkidState } from "../dosing/skid";
 import type { twin, TwinState } from "../instrumentation/twin";
 import type { Rig, RigState } from "../pumping/rigState";
 import { city } from "../municipality/city";
@@ -28,6 +29,7 @@ export type Frame = {
   mode?: Mode;
   rigState?: RigState;
   twinState?: TwinState;
+  skidState?: SkidState;
 };
 export function assemble(id: UnitId): Section {
   const part =
@@ -70,19 +72,20 @@ export function mount(
   initial: Frame,
   camera?: { current: { az: number; el: number; zoom: number } | null },
   rig?: Rig,
-  station?: ReturnType<typeof twin>
+  station?: ReturnType<typeof twin>,
+  dosing?: ReturnType<typeof skid>
 ) {
   const scene = new T.Scene();
   const clock = { value: 1.3 };
   const network = isNetwork(group);
   const plant =
-    unit || rig || station
+    unit || rig || station || dosing
       ? null
       : network
         ? city(group)
         : buildSite(group === "water", clock);
-  const section = unit && !rig && !station ? assemble(unit) : null;
-  const model = station ?? rig ?? section;
+  const section = unit && !rig && !station && !dosing ? assemble(unit) : null;
+  const model = dosing ?? station ?? rig ?? section;
   const round =
     unit === "secondary" || unit === "primary" || unit === "settling";
   const gl = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
@@ -195,6 +198,8 @@ export function mount(
       plant.follow(state.drop);
       plant.tick(clock.value, phase, state.layer, state.mode);
     }
+    if (dosing && state.skidState)
+      dosing.tick(clock.value, state.skidState, state.cut);
     if (station && state.twinState)
       station.tick(clock.value, state.twinState, state.cut);
     if (rig && state.rigState) rig.tick(clock.value, state.rigState, state.cut);
@@ -339,6 +344,7 @@ export function mount(
         next.mode !== state.mode ||
         next.rigState !== state.rigState ||
         next.twinState !== state.twinState ||
+        next.skidState !== state.skidState ||
         next.cut !== state.cut ||
         next.fault !== state.fault ||
         next.layer !== state.layer ||

@@ -21,6 +21,13 @@ import {
   networkNote,
   workedExample,
 } from "../shared/municipality";
+import { calculate, products } from "../shared/dosing";
+import {
+  chemicals,
+  conditions,
+  equipment as dosingEquipment,
+} from "../shared/dosingLesson";
+import { inventory, num, units } from "../shared/dosingUnits";
 import { z } from "zod";
 import {
   hydraulics,
@@ -36,12 +43,122 @@ import {
 } from "../shared/processLab";
 import { parts } from "../shared/processParts";
 
+// Match the station sliders, including fractional ticks such as 0.012 mg/L.
+function onSlider(value: number, step: number, min: number, max: number) {
+  const tick = value / step;
+  const nearest = Math.round(tick);
+  return nearest >= min && nearest <= max && Math.abs(tick - nearest) < 1e-8;
+}
+
+const dosingInput = z
+  .object({
+    chemical: z.enum(chemicals),
+    mode: z.enum(["auto", "manual"]),
+    fault: z.enum(["normal", "air", "block", "weak", "empty"]),
+    index: z
+      .number()
+      .int()
+      .min(0)
+      .max(dosingEquipment.length - 1)
+      .optional(),
+    flow: z.number().int().min(0).max(24000).multipleOf(100),
+    dose: z.number().min(0),
+    strength: z.number().positive(),
+    density: z.number().min(1).max(1.6).multipleOf(0.01),
+    fill: z.number().int().min(0).max(100),
+    // Switching to manual copies the full-precision automatic command.
+    manual: z.number().min(0).max(100),
+  })
+  .strict()
+  .refine(s => {
+    const p = products[s.chemical];
+    return (
+      onSlider(s.dose, p.dose / 50, 0, 150) &&
+      onSlider(s.strength, p.strength / 100, 25, 150)
+    );
+  });
+
+function dosingContext(s: z.infer<typeof dosingInput>, us: boolean) {
+  const p = products[s.chemical];
+  const r = calculate(s);
+  const u = units(us);
+  const fill = inventory(s);
+  const [condition, lesson] = conditions[s.fault];
+  const concentration = r.concentration * (s.fault === "weak" ? 0.75 : 1);
+  const runtime =
+    r.remaining === null ? "no drawdown" : num(r.remaining, 1) + " h to empty";
+  return [
+    "Chemical feed and dosing · simulated training station",
+    p.solution,
+    p.lesson,
+    ...(s.index === undefined ? [] : dosingEquipment[s.index]),
+    "Selected condition · " + condition,
+    "Water flow " +
+      u.water(s.flow) +
+      ", target dose " +
+      num(s.dose, 3) +
+      " mg/L, target mass " +
+      u.mass(r.active) +
+      ".",
+    "Stock " +
+      num(s.strength, 3) +
+      "% by mass at " +
+      u.density(s.density) +
+      ", nominal " +
+      num(r.concentration) +
+      " g/L, effective " +
+      num(concentration) +
+      " g/L.",
+    "Required feed " +
+      u.feed(r.required) +
+      ", pump capacity " +
+      u.feed(p.capacity) +
+      ".",
+    (s.mode === "manual"
+      ? "Manual setting " + num(s.manual, 1) + "%"
+      : "Flow paced") +
+      ", pump command " +
+      num(r.speed, 1) +
+      "%, discharge pressure " +
+      u.pressure(r.pressure) +
+      ".",
+    "Solution feed " +
+      u.feed(r.feed) +
+      ", delivered dose " +
+      num(r.delivered, 3) +
+      " mg/L.",
+    "Day tank " +
+      u.stock(fill * 10) +
+      " of " +
+      u.stock(1000) +
+      ", " +
+      runtime +
+      ".",
+    !s.flow
+      ? "Zero water flow inhibits both modes. No chemical is added."
+      : !fill
+        ? conditions.empty[1]
+        : !r.speed
+          ? "The command is zero. The selected condition cannot be diagnosed from a stopped pump."
+          : s.mode === "manual" && s.fault === "normal"
+            ? "Manual holds the command as water flow changes. The dose target is for comparison only."
+            : lesson,
+    ...(r.limited
+      ? [
+          "The automatic command is capped at 100%. The calculated feed exceeds capacity.",
+        ]
+      : []),
+    "Explain the simulated readings only. Distinguish applied dose from measured residual and treatment performance. Never recommend real doses, chemical handling, equipment changes or compliance decisions. Defer to approved facility procedures.",
+  ].join("\n");
+}
+
 // Never accept equipment copy, readings or a prompt supplied by the browser.
 export const labInput = z
   .object({
     unit: z.custom<UnitId>(
       v => typeof v === "string" && unitIds.includes(v as UnitId)
     ),
+    dosing: dosingInput.optional(),
     control: z
       .object({
         mode: z.enum(["auto", "manual"]),
@@ -85,10 +202,28 @@ export const labInput = z
     phase: z.union([z.literal(0), z.literal(1), z.literal(2)]).optional(),
     us: z.boolean(),
   })
-  .strict();
+  .strict()
+  .refine(
+    f =>
+      f.dosing === undefined ||
+      (f.unit === "laboratory" &&
+        f.flow === 6000 &&
+        f.control === undefined &&
+        f.pumping === undefined &&
+        f.part === undefined &&
+        f.phase === undefined &&
+        f.mode === undefined &&
+        f.fault === undefined)
+  );
 
 export function labContext(focus: LabFocus) {
   const { unit, flow, phase, fault, part, us } = focus;
+  if (focus.dosing !== undefined) {
+    const parsed = labInput.safeParse(focus);
+    return parsed.success && parsed.data.dosing
+      ? dosingContext(parsed.data.dosing, us)
+      : null;
+  }
   if (focus.control) {
     if (
       unit !== "laboratory" ||

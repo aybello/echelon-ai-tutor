@@ -414,6 +414,7 @@ export const lessonFor = (id: UnitId): Lesson =>
 export const fmt = (value: number) =>
   value.toLocaleString("en-CA", { maximumFractionDigits: 2 });
 export type LabFocus = {
+  dosing?: import("./dosing").Settings & { index?: number };
   control?: Pick<
     import("./levelControl").Loop,
     "mode" | "fault" | "setpoint" | "interlock"

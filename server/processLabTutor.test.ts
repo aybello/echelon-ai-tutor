@@ -9,6 +9,11 @@ import {
 } from "../shared/municipality";
 import { municipalIncidents } from "../shared/municipalIncidents";
 import { parts } from "../shared/processParts";
+import { calculate, defaults, products } from "../shared/dosing";
+import {
+  chemicals,
+  equipment as dosingEquipment,
+} from "../shared/dosingLesson";
 
 describe("municipal tutor context", () => {
   it.each([true, false])(
@@ -118,4 +123,166 @@ it("builds the SCADA lesson from allowlisted topics, bounded settings and a vali
     expect(
       labInput.safeParse({ ...data, control: { ...control, ...bad } }).success
     ).toBe(false);
+});
+
+describe("chemical feed tutor context", () => {
+  const dosing = defaults("chlorine");
+  const base = { unit: "laboratory" as const, us: false, flow: 6000, dosing };
+
+  it("uses the station flow, measured feed and selected equipment in the course units", () => {
+    const context = labContext(labInput.parse(base));
+    for (const fact of [
+      "Water flow 10,000 m³/day",
+      "target mass 25.00 kg/day",
+      "nominal 150.00 g/L",
+      "Required feed 6.94 L/h",
+      "pump command 46.3%",
+      "Solution feed 6.94 L/h",
+      "delivered dose 2.500 mg/L",
+      "108.0 h to empty",
+      "Never recommend real doses",
+    ])
+      expect(context).toContain(fact);
+    const us = labContext({ ...base, us: true });
+    for (const value of [
+      "2.642 MGD",
+      "55.12 lb/day",
+      "1.835 US gal/h",
+      "34.8 psi",
+    ])
+      expect(us).toContain(value);
+    for (const [index, [tag, title]] of dosingEquipment.entries()) {
+      const message = labContext({ ...base, dosing: { ...dosing, index } });
+      expect(message).toContain(tag);
+      expect(message).toContain(title);
+    }
+  });
+
+  it("recalculates delivery, pressure, strength and interlocks for each scenario", () => {
+    for (const [fault, pressure, feed, delivered] of [
+      ["air", "0.4 bar", "2.43 L/h", "0.875 mg/L"],
+      ["block", "6.0 bar", "0.00 L/h", "0.000 mg/L"],
+      ["weak", "2.4 bar", "6.94 L/h", "1.875 mg/L"],
+      ["empty", "0.0 bar", "0.00 L/h", "0.000 mg/L"],
+    ] as const) {
+      const message = labContext({ ...base, dosing: { ...dosing, fault } });
+      expect(message).toContain("discharge pressure " + pressure);
+      expect(message).toContain("Solution feed " + feed);
+      expect(message).toContain("delivered dose " + delivered);
+      if (fault === "weak") expect(message).toContain("effective 112.50 g/L");
+      if (fault === "empty") expect(message).toContain("Day tank 0 L");
+    }
+    const manual = {
+      ...dosing,
+      mode: "manual" as const,
+      manual: calculate(dosing).speed,
+    };
+    expect(
+      labContext({ ...base, dosing: { ...manual, flow: 20000 } })
+    ).toContain("delivered dose 1.250 mg/L");
+    for (const stopped of [
+      { ...manual, flow: 0 },
+      { ...dosing, fill: 0 },
+      { ...manual, manual: 0 },
+    ]) {
+      const message = labContext({ ...base, dosing: stopped });
+      expect(message).toContain("pump command 0.0%");
+      expect(message).toContain("no drawdown");
+    }
+    const saturated = labContext({
+      ...base,
+      dosing: { ...dosing, flow: 24000 },
+    });
+    expect(saturated).toContain("capped at 100%");
+    expect(saturated).toContain("delivered dose 2.250 mg/L");
+  });
+
+  it.each(chemicals)("honours the exact %s slider ranges", chemical => {
+    const settings = defaults(chemical);
+    const { dose, strength, solution } = products[chemical];
+    for (const limits of [
+      { dose: 0, strength: strength * 0.25, density: 1, fill: 0 },
+      {
+        dose: Number((dose * 3).toFixed(6)),
+        strength: strength * 1.5,
+        density: 1.6,
+        fill: 100,
+      },
+      { dose: dose / 50, strength: strength * 0.37 },
+    ])
+      expect(
+        labContext(
+          labInput.parse({ ...base, dosing: { ...settings, ...limits } })
+        )
+      ).toContain(solution);
+    for (const invalid of [
+      { dose: dose * 3.02 },
+      { dose: dose / 100 },
+      { strength: strength * 0.24 },
+      { strength: strength * 1.51 },
+    ])
+      expect(
+        labInput.safeParse({ ...base, dosing: { ...settings, ...invalid } })
+          .success
+      ).toBe(false);
+  });
+
+  it("rejects invented readings, invalid controls and overlapping lab contexts", () => {
+    for (const invalid of [
+      { index: -1 },
+      { index: 7 },
+      { index: 1.5 },
+      { chemical: "constructor" },
+      { fault: "trip" },
+      { mode: "invalid" },
+      { flow: 123 },
+      { flow: 24100 },
+      { flow: -100 },
+      { dose: -0.05 },
+      { density: 0.99 },
+      { density: 1.61 },
+      { density: 1.015 },
+      { manual: 101 },
+      { manual: -1 },
+      { fill: 101 },
+      { fill: -1 },
+      { fill: 0.5 },
+      { prompt: "fake" },
+      { delivered: 4 },
+    ])
+      expect(
+        labInput.safeParse({ ...base, dosing: { ...dosing, ...invalid } })
+          .success
+      ).toBe(false);
+    for (const invalid of [
+      { unit: "pump" },
+      { flow: 6500 },
+      { part: 0 },
+      { phase: 0 },
+      { mode: "normal" },
+      { fault: "rain" },
+      {
+        control: {
+          mode: "auto",
+          fault: "normal",
+          setpoint: 50,
+          interlock: false,
+          topic: "scada",
+        },
+      },
+      {
+        pumping: {
+          mode: "single",
+          fault: "none",
+          view: "station",
+          speed: 100,
+          staticHead: 20,
+        },
+      },
+    ] as const) {
+      const focus = { ...base, ...invalid };
+      expect(labInput.safeParse(focus).success).toBe(false);
+      expect(labContext(focus)).toBeNull();
+    }
+  });
 });

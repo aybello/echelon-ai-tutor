@@ -326,16 +326,16 @@ const STANDALONE_HUBS: StudyUtilityPageMeta[] = [
   },
   {
     path: "/chem-calc",
-    title: "Water Operator Chemical Dosing Calculator | Echelon Institute",
+    title: "Chemical Feed Lab and Dosing Calculators | Echelon Institute",
     description:
-      "Live chemical dosing calculator for chlorine, alum, lime, and fluoride — check your setup and units before the exam.",
-    h1: "Chemical Dosing Calculator",
+      "Explore a simulated chemical feed station, practise calibration and calculate chlorine, alum, lime, fluoride and polymer feed rates.",
+    h1: "Chemical Feed and Dosing Systems",
     changefreq: "monthly",
     priority: "0.6",
     bodyHtml: `
-      <h2>Real-Time Dosing Calculations</h2>
-      <p>Enter flow, target dose, and chemical strength — the calculator returns the required feed rate in real time, with the full formula and unit handling shown step by step so you can practise the setup examiners award marks for.</p>
-      <p>Supports chlorine, alum, lime, and fluoride dosing. <a href="${SITE_URL}/formulas">Review the formula sheet</a> or <a href="${SITE_URL}/math-practice">try calculation-only practice</a>.</p>
+      <h2>How do you check a metering pump?</h2>
+      <p>Practise a timed drawdown in the simulated 3D station. Divide the change in volume in mL by the elapsed seconds and multiply by 3.6 to get L/h. Compare this with the commanded feed rate. A volume test alone cannot verify chemical strength.</p>
+      <p>Practise chlorine, alum, lime, fluoride and polymer calculations. Each simulation represents a separate system for training only. <a href="${SITE_URL}/formulas">Review the formula sheet</a> or <a href="${SITE_URL}/math-practice">try calculation-only practice</a>.</p>
     `,
   },
   {
