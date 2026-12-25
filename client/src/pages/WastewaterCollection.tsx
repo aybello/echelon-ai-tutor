@@ -2,7 +2,8 @@
 // Interactive step-by-step guide to the wastewater collection system
 // Mirrors the structure of Wastewater.tsx (wastewater treatment guide)
 
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
+import { useSearch } from "wouter";
 import { COLL_STEPS, COLL_LABEL_INFO, type CollectionStep } from "@/lib/collectionData";
 import { CollDiagramFor } from "@/components/CollectionDiagrams";
 import CollectionMap from "@/components/CollectionMap";
@@ -15,7 +16,7 @@ function WQCard({ quality, color }: { quality: Record<string, string>; color: st
   return (
     <div style={{ background: "#F8FAFC", borderRadius: 12, padding: "14px 16px", border: "1px solid #E5E7EB" }}>
       <div style={{ fontSize: 10, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.1em", marginBottom: 10 }}>
-        🔩 SYSTEM STATUS AT THIS STAGE
+        🔩 ILLUSTRATIVE READINGS
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
         {Object.entries(quality).map(([k, v]) => (
@@ -25,6 +26,7 @@ function WQCard({ quality, color }: { quality: Record<string, string>; color: st
           </div>
         ))}
       </div>
+      <p style={{ margin: "10px 0 0", fontSize: 12, lineHeight: 1.5, color: "#475569" }}>These values are examples. Follow local requirements and approved site procedures.</p>
     </div>
   );
 }
@@ -77,7 +79,16 @@ function FlowMap({ active, onSelect }: { active: CollectionStep; onSelect: (s: C
   );
 }
 
+const OperatorLab = lazy(() => import("./ProcessLab").then(({ OperatorLab }) => ({ default: OperatorLab })));
 export default function WastewaterCollectionGuide() {
+  const search = useSearch();
+  const params = new URLSearchParams(search);
+  if (params.get("resume") === "1" || params.has("step"))
+    return <StudyNotes key={search} />;
+  return <Suspense fallback={<p role="status">Loading 3D guide…</p>}><OperatorLab initialNetwork="sewer"/></Suspense>;
+}
+
+function StudyNotes() {
   usePageMeta({
     title: "Wastewater Collection",
     description: "Wastewater collection system operator exam prep. Practice questions and study materials.",
@@ -89,7 +100,7 @@ export default function WastewaterCollectionGuide() {
     return COLL_STEPS.find((step) => step.id === resumeId) ?? COLL_STEPS[0];
   });
   const [activeLabel, setActiveLabel] = useState<string | null>(null);
-  const [view, setView] = useState<"learn" | "overview" | "map">(() => shouldResumeGuide() ? "learn" : "map");
+  const [view, setView] = useState<"learn" | "overview" | "map">(() => shouldResumeGuide() || new URLSearchParams(window.location.search).has("step") ? "learn" : "map");
 
   const labelDesc = activeLabel ? (COLL_LABEL_INFO[activeLabel] || null) : null;
 

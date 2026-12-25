@@ -1,3 +1,4 @@
+import { isNetwork } from "./municipality";
 import { describe, expect, it } from "vitest";
 import {
   hydraulics,
@@ -81,8 +82,8 @@ describe("treatment process hydraulics", () => {
 });
 
 describe("operator lab lessons and incidents", () => {
-  it("keeps 18 distinct lessons and 72 individually named component checks", () => {
-    expect(new Set(unitIds).size).toBe(18);
+  it("keeps 32 distinct lessons and 128 individually named component checks", () => {
+    expect(new Set(unitIds).size).toBe(32);
     expect(Object.keys(parts).sort()).toEqual([...unitIds].sort());
     for (const id of unitIds) {
       expect(paths[plantFor(id)]).toContain(id);
@@ -98,22 +99,23 @@ describe("operator lab lessons and incidents", () => {
   });
 
   it("binds all five investigations to the corresponding model and decisions", () => {
-    expect(incidents).toHaveLength(5);
-    expect(Object.fromEntries(incidents.map(i => [i.id, i.unit]))).toEqual({
+    const original = incidents.filter(i => !isNetwork(plantFor(i.unit)));
+    expect(original).toHaveLength(5);
+    expect(Object.fromEntries(original.map(i => [i.id, i.unit]))).toEqual({
       blower: "aeration",
       blanket: "secondary",
       rain: "secondary",
       breakthrough: "filters",
       residual: "contact",
     });
-    const expected = {
+    const expected: Record<string, RegExp[]> = {
       blower: [/second DO reading/i, /backup aeration/i],
       blanket: [/return flow and settling/i, /approved backup path/i],
       rain: [/doubles/i, /flow split.*UV/i],
       breakthrough: [/individual filter trends/i, /return-to-service/i],
       residual: [/independent residual test/i, /verify actual delivery/i],
     };
-    for (const scenario of incidents) {
+    for (const scenario of original) {
       expect(scenario.readings.length).toBeGreaterThanOrEqual(2);
       expect(scenario.signal).not.toContain(scenario.evidence);
       expect(scenario.review.trim()).not.toBe("");

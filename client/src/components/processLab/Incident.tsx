@@ -1,3 +1,4 @@
+import { isNetwork } from "@shared/municipality";
 import { useState } from "react";
 import { ArrowRight, CircleCheck, RotateCcw } from "lucide-react";
 import {
@@ -13,10 +14,12 @@ export function Scenarios({
   open,
   done,
   command,
+  municipal = false,
 }: {
   open: (fault: Fault) => void;
   done: string[];
   command: string;
+  municipal?: boolean;
 }) {
   const t = useT();
   return (
@@ -34,22 +37,30 @@ export function Scenarios({
         )}
       </p>
       <div>
-        {incidents.map(i => (
-          <button lang="en" key={i.id} onClick={() => open(i.id)}>
-            <small>
-              {plantFor(i.unit) === "water" ? "Drinking water" : "Wastewater"}
-            </small>
-            <strong>{i.title}</strong>
-            <span>
-              {lessonFor(i.unit)[0]}{" "}
-              {done.includes(i.id) ? (
-                <CircleCheck aria-label="Reviewed" />
-              ) : (
-                <ArrowRight />
-              )}
-            </span>
-          </button>
-        ))}
+        {incidents
+          .filter(i => isNetwork(plantFor(i.unit)) === municipal)
+          .map(i => (
+            <button lang="en" key={i.id} onClick={() => open(i.id)}>
+              <small>
+                {plantFor(i.unit) === "supply"
+                  ? "Distribution"
+                  : plantFor(i.unit) === "sewer"
+                    ? "Collection"
+                    : plantFor(i.unit) === "water"
+                      ? "Drinking water"
+                      : "Wastewater"}
+              </small>
+              <strong>{i.title}</strong>
+              <span>
+                {lessonFor(i.unit)[0]}{" "}
+                {done.includes(i.id) ? (
+                  <CircleCheck aria-label="Reviewed" />
+                ) : (
+                  <ArrowRight />
+                )}
+              </span>
+            </button>
+          ))}
       </div>
     </section>
   );
@@ -125,7 +136,7 @@ export function Incident({
         <>
           <p>{phase ? incident.evidence : incident.signal}</p>
           <div className="pl-signals">
-            {incidentReadings(incident, us).map(r => (
+            {incidentReadings(incident, us, phase).map(r => (
               <span key={r}>{r}</span>
             ))}
           </div>

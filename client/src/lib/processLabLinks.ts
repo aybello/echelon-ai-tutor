@@ -17,6 +17,20 @@ import {
 import type { GuideId } from "./guideRegistry";
 
 export const guideSteps: Partial<Record<UnitId, [GuideId, string]>> = {
+  highlift: ["water-distribution", "pumping"],
+  transmission: ["water-distribution", "transmission"],
+  reservoir: ["water-distribution", "storage"],
+  zones: ["water-distribution", "pressurezones"],
+  mains: ["water-distribution", "distribution_mains"],
+  backflow: ["water-distribution", "crossconnection"],
+  service: ["water-distribution", "service"],
+  sources: ["wastewater-collection", "sources"],
+  lateral: ["wastewater-collection", "lateral"],
+  gravity: ["wastewater-collection", "gravity_sewer"],
+  manhole: ["wastewater-collection", "manholes"],
+  lift: ["wastewater-collection", "liftstation"],
+  force: ["wastewater-collection", "forcemain"],
+  overflow: ["wastewater-collection", "cso"],
   screens: ["wastewater-treatment", "screening"],
   primary: ["wastewater-treatment", "primary"],
   aeration: ["wastewater-treatment", "biological"],
@@ -37,15 +51,18 @@ export const guideSteps: Partial<Record<UnitId, [GuideId, string]>> = {
 };
 
 export function guideUnit(guide: GuideId, step: string): UnitId {
-  const exact = unitIds.find(
-    unit => guideSteps[unit]?.[0] === guide && guideSteps[unit]?.[1] === step
-  );
+  // A dedicated municipal cutaway takes precedence over the field library example.
+  const exact = [...unitIds]
+    .reverse()
+    .find(
+      unit => guideSteps[unit]?.[0] === guide && guideSteps[unit]?.[1] === step
+    );
   if (exact) return exact;
   switch (guide) {
     case "water-distribution":
-      return step === "storage" ? "tower" : "distribution";
+      return "mains";
     case "wastewater-collection":
-      return step === "forcemain" ? "pump" : "collection";
+      return "gravity";
     case "pumping-systems":
       return "pump";
     case "chemical-feed":
@@ -64,8 +81,18 @@ export function wastewaterUnit(
   stream: "treatment" | "collection",
   area: string
 ): UnitId | undefined {
-  if (stream === "collection")
-    return area === "5" || area === "6" ? "pump" : "collection";
+  if (stream === "collection") {
+    const areas = [
+      "sources",
+      "lateral",
+      "gravity",
+      "overflow",
+      "lift",
+      "force",
+      "manhole",
+    ] as const;
+    return /^[1-7]$/.test(area) ? areas[Number(area) - 1] : undefined;
+  }
   switch (area) {
     case "2":
       return "screens";
@@ -136,14 +163,20 @@ export function labLink(search: string, options: LabOptions = {}): string {
   if (unit) params.set("unit", unit);
   const plant = unit ? plantFor(unit) : (options.plant ?? fallback?.plant);
   if (plant) params.set("plant", plant);
+  if (us && !active && (plant === "sewer" || plant === "supply")) {
+    params.set(
+      "stream",
+      plant === "supply" ? "water-distribution" : "wastewater-collection"
+    );
+  }
   return params.size ? "/process-lab?" + params : "/process-lab";
 }
 
 const tracks: Partial<Record<TrackType, LabOptions>> = {
   "water-treatment": { plant: "water" },
   "wastewater-treatment": { plant: "wastewater" },
-  "wastewater-collection": { unit: "collection" },
-  "water-distribution": { unit: "distribution" },
+  "wastewater-collection": { plant: "sewer" },
+  "water-distribution": { plant: "supply" },
   "water-quality": { unit: "laboratory" },
   oit: { plant: "water" },
 };
@@ -172,12 +205,27 @@ export function practiceLabLink(
   let unit = target.unit;
   if (/\b(laboratory|lab testing|sample analysis)\b/i.test(label))
     unit = "laboratory";
-  else if (
-    track === "wastewater-collection" &&
-    /\b(lift stations?|wet wells?)\b/i.test(label)
-  )
-    unit = "pump";
-  else if (track === "wastewater-treatment") {
+  else if (track === "wastewater-collection") {
+    if (/\b(lift stations?|wet wells?|pump stations?)\b/i.test(label))
+      unit = "lift";
+    else if (/\bforce mains?\b/i.test(label)) unit = "force";
+    else if (/\b(manhole|manholes)\b/i.test(label)) unit = "manhole";
+    else if (/\b(combined sewers?|CSO)\b/i.test(label)) unit = "overflow";
+    else if (/\b(gravity sewer|gravity sewers|blockage)\b/i.test(label))
+      unit = "gravity";
+    else if (/\blaterals?\b/i.test(label)) unit = "lateral";
+    else if (/\b(inflow|infiltration)\b/i.test(label)) unit = "sources";
+  } else if (track === "water-distribution") {
+    if (/\b(backflow|cross.connection)\b/i.test(label)) unit = "backflow";
+    else if (/\b(storage|reservoirs?|towers?)\b/i.test(label))
+      unit = "reservoir";
+    else if (/\b(pressure|PRV)\b/i.test(label)) unit = "zones";
+    else if (/\b(transmission)\b/i.test(label)) unit = "transmission";
+    else if (/\b(service connections?|meters?)\b/i.test(label))
+      unit = "service";
+    else if (/\b(pumping|pumps?)\b/i.test(label)) unit = "highlift";
+    else if (/\b(mains?|hydrants?|isolation)\b/i.test(label)) unit = "mains";
+  } else if (track === "wastewater-treatment") {
     if (/\b(screening|grit removal|headworks)\b/i.test(label)) unit = "screens";
     else if (/\bprimary (clarification|treatment)\b/i.test(label))
       unit = "primary";

@@ -97,7 +97,7 @@ export default function GuideNav({ guideId, currentStepId, currentStepLabel, tot
         </button>
         <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-blue-200 bg-white px-3 py-2 font-semibold text-blue-800 hover:underline"
           href={lab} target="_blank" rel="noopener noreferrer">
-          <Box size={16} aria-hidden /> {t("3D process lab", "Laboratoire 3D (en anglais)")}
+          <Box size={16} aria-hidden /> {guideId==="water-distribution"||guideId==="wastewater-collection"?t("3D municipality","Ville en 3D"):t("3D process lab", "Laboratoire 3D (en anglais)")}
           <span className="sr-only">{t(" (opens in a new tab)", " (nouvel onglet)")}</span>
         </a>
         {check && <button type="button" aria-expanded={checking} aria-controls="guide-check" onClick={() => setChecking(!checking)}>

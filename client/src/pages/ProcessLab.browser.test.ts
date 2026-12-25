@@ -360,3 +360,98 @@ it("merges outfall progress across tabs, including the gap before the storage ev
     ).toBe("true");
   });
 }, 20000);
+
+it("links a two-sided break to a saved distribution unit, real tutor context and the US practice page", async () => {
+  await fixture(390, async page => {
+    await page.goto(
+      "https://echelonpass.com/process-lab?plant=supply&country=US&state=GA"
+    );
+    const trial = page.locator(".town-experiment");
+    await trial.getByRole("button", { name: "Main break" }).click();
+    const meters = trial.locator(".town-meters strong");
+    expect(await meters.nth(2).innerText()).toBe("571 gpm");
+    await trial.getByText("West valve · Open").click();
+    expect(await meters.nth(2).innerText()).toBe("380 gpm");
+    await trial.getByText("East valve · Open").click();
+    expect(await meters.nth(2).innerText()).toBe("0 gpm");
+    await page.getByRole("button", { name: "Trace the network" }).click();
+    await page.getByRole("button", { name: "End tour" }).click();
+    expect(await meters.nth(2).innerText()).toBe("0 gpm");
+    await page.locator(".pl-poster button").nth(4).click();
+    await page.locator(".pl-tabs button").nth(1).click();
+    await page.getByRole("button", { name: "Mark complete" }).click();
+    await page.getByRole("button", { name: "Bookmark unit" }).click();
+    expect(await page.locator(".pl-lesson a").getAttribute("href")).toContain(
+      "step=distribution_mains"
+    );
+    await page.locator(".pl-ask").click();
+    await page.locator(".ai-tutor-composer input").fill("What changed?");
+    await page.locator(".ai-tutor-composer input").press("Enter");
+    await page.getByText("Offline tutor reply.").waitFor();
+    expect(
+      await page.evaluate(
+        () => (window as Window & { lastTurn?: unknown }).lastTurn
+      )
+    ).toMatchObject({
+      processLab: { unit: "mains", part: 1, mode: "isolated", us: true },
+      examType: "us-class1-water-dist",
+    });
+    await page.goto(
+      "https://echelonpass.com/process-lab?plant=supply&country=US&state=GA"
+    );
+    expect(await page.locator(".pl-count").first().innerText()).toContain(
+      "1 / 7"
+    );
+    await page.locator(".town-buttons button").last().click();
+    await page.locator(".town-valves button").first().click();
+    await page.locator(".town-valves button").last().click();
+    await page.getByRole("link", { name: "Practice quiz" }).click();
+    await page.locator(".qs-option").first().waitFor();
+    expect(page.url()).toContain("mode=isolated");
+    expect(page.url()).toContain("plant=supply");
+    expect(page.url()).toContain("state=GA");
+  });
+}, 25000);
+
+it("changes network, simulates heavy rain, and inspects the pumps at phone width", async () => {
+  await fixture(320, async page => {
+    await page.goto("https://guide.test/process-lab?plant=supply");
+    await page.locator(".pl-nav button").last().click();
+    const trial = page.locator(".town-experiment");
+    await trial.getByText("Heavy rain").click();
+    expect(await trial.innerText()).toContain("2.36 m");
+    await trial.getByText("Rain + assist pump").click();
+    expect(await trial.innerText()).toContain("1.58 m");
+    await trial.getByText("Inspect the lift station").click();
+    await page.locator(".pl-poster button").nth(2).click();
+    expect(await page.locator(".pl-info").textContent()).toContain(
+      parts.lift[2][1]
+    );
+    expect(await page.locator(".pl-lesson a").getAttribute("href")).toContain(
+      "/collection-guide?resume=1&step=liftstation"
+    );
+    const fault = incidents.find(i => i.id === "storm")!;
+    await page
+      .locator(".pl-scenarios button")
+      .filter({ hasText: fault.title })
+      .click();
+    expect(await trial.count()).toBe(0);
+    await page
+      .locator(".pl-case fieldset button")
+      .nth(fault.decision.best)
+      .click();
+    await page.getByRole("button", { name: "Reveal evidence" }).click();
+    expect(await page.locator(".pl-signals").innerText()).toContain("56 L/s");
+    await page
+      .locator(".pl-case fieldset button")
+      .nth(fault.response.best)
+      .click();
+    await page.getByRole("button", { name: "Review decisions" }).click();
+    expect(await page.locator(".pl-case").innerText()).toContain("2 of 2");
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth
+      )
+    ).toBe(true);
+  });
+}, 25000);

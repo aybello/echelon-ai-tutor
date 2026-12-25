@@ -275,7 +275,7 @@ function Workspace({ binding, book, deny, learner, profile, treatment, outline, 
       renderVisual={area => <>
         <a className="inline-flex min-h-11 items-center font-semibold text-blue-800 underline"
           href={labLink(labContext, { us: true, course: wastewaterProductKey(path.stream),
-            plant: "wastewater", unit: wastewaterUnit(path.stream, area) })}
+            plant: path.stream === "collection" ? "sewer" : "wastewater", unit: wastewaterUnit(path.stream, area) })}
           target="_blank" rel="noopener noreferrer">
           {t("Explore the 3D process lab", "Explorer le laboratoire 3D (en anglais)")} ↗
         </a>

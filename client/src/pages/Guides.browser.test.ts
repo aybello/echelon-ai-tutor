@@ -9,6 +9,7 @@ let css: string;
 
 beforeAll(async () => {
   const result = await build({
+    external: ["*.ttf", "*.woff", "*.woff2"],
     absWorkingDir: process.cwd(), bundle: true, write: false, format: "esm", jsx: "automatic", splitting: true, outdir: "/guide-fixture",
     define: { "process.env.NODE_ENV": '"production"' },
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
@@ -149,3 +150,22 @@ it("ignores retired and duplicate topic IDs and respects the French interface", 
     expect(await page.getByRole("link", {name:"Reprendre l’étude"}).count()).toBe(0);
   });
 }, 15000);
+
+it("opens both municipal guides, resumes a network topic and preserves the US state through a stream change",async()=>{
+ await fixture(390,async page=>{
+  for(const [route,unit,title] of [["distribution-guide","reservoir","Elevated storage"],["collection-guide","force","Force main"]]){
+   await page.goto("https://guide.test/"+route);
+   await page.locator(".pl-stages button").filter({hasText:title}).click();
+   const link=page.locator(".pl-lesson a");
+   expect(await link.getAttribute("href")).toContain("/"+route+"?resume=1");
+   await page.getByRole("button",{name:"Bookmark unit"}).click();
+   await page.goto("https://guide.test/guides");
+   expect(await page.locator(".guide-library-resume a").getAttribute("href")).toContain("unit="+unit);
+  }
+  await page.goto("https://echelonpass.com/guides?country=US&state=NY&stream=wastewater-treatment&token=ignore");
+  const link=await page.getByRole("link",{name:"Water Distribution",exact:true}).first().getAttribute("href");
+  const query=new URL(link!,"https://echelonpass.com").searchParams;
+  // The US origin has its own local progress and opens at the network overview.
+  expect(Object.fromEntries(query)).toEqual({country:"US",state:"NY",stream:"water-distribution",plant:"supply"});
+ });
+},25000);
