@@ -38,10 +38,22 @@ test("sign out clears both cookies, cached access and other tabs before account 
   const other = await context.newPage();
   await other.goto("/account");
   await other.evaluate(() => sessionStorage.setItem("echelon.mock.v1:other", "private-mock"));
-  await expect(page.getByRole("button", { name: "Sign Out", exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Sign Out", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Sign Out", exact: true })).toHaveCount(0);
-  await expect(other.getByRole("button", { name: "Sign Out", exact: true })).toHaveCount(0);
+  const tabs = [page, other];
+  for (const tab of tabs) {
+    await expect(tab.getByRole("button", { name: "Sign Out", exact: true })).toBeVisible();
+  }
+  // Both tabs replace /account with /account. The old document can lose its
+  // button before replacement, so wait for a fresh document in each tab.
+  await Promise.all([
+    ...tabs.map(tab => tab.waitForEvent("framenavigated", frame =>
+      frame === tab.mainFrame() && new URL(frame.url()).pathname === "/account"
+    )),
+    page.getByRole("button", { name: "Sign Out", exact: true }).click(),
+  ]);
+  for (const tab of tabs) {
+    await expect(tab.locator("#restore-email")).toBeVisible();
+    await expect(tab.getByRole("button", { name: "Sign Out", exact: true })).toHaveCount(0);
+  }
   expect((await context.cookies()).filter(c => ["app_session_id", "echelon_dashboard_session"].includes(c.name))).toEqual([]);
   for (const tab of [page, other]) {
     expect(await tab.evaluate(() => ({ token: localStorage.getItem("echelon_access_token"), bank: localStorage.getItem("echelon_qbank_v1_class4"), drafts: Object.keys(sessionStorage).filter(k => k.startsWith("echelon.mock.")), theme: localStorage.getItem("theme") })))
