@@ -31,9 +31,8 @@ import { Calculators } from "@/components/dosing/Calculators";
 import type { Chemical } from "@shared/dosing";
 const renderCalculator = (chemical: Chemical) =>
   renderToStaticMarkup(createElement(Calculators, { chemical }));
-import Lab from "./Lab";
-const render = (component: typeof Lab) =>
-  renderToStaticMarkup(createElement(component));
+import { LabCalculators } from "./Lab";
+const renderLab = () => renderToStaticMarkup(createElement(LabCalculators));
 beforeEach(() => {
   vi.stubGlobal("React", React);
   state.overrides.clear();
@@ -42,20 +41,41 @@ beforeEach(() => {
 });
 describe("actual public calculator regression", () => {
   it("blank RPD is incomplete, not a failed sample", () => {
-    state.overrides.set("sampling", "calc");
     state.overrides.set("12.5", "");
-    const html = render(Lab);
+    const html = renderLab();
     expect(html).toContain('role="status"');
     expect(html).not.toContain("Re-sample required");
     expect(html).toContain('aria-label="Sample Result"');
     expect(html).toContain("at least one must be greater than zero");
     expect(html).not.toContain("Final DO");
   });
+  it("a large RPD is outside an example limit, without mandatory resampling", () => {
+    state.overrides.set("13.1", "37.5");
+    const html = renderLab();
+    expect(html).toContain("100.0%");
+    expect(html).toContain("Above the example limit");
+    expect(html).not.toMatch(/Re-sample required|PASS|FAIL/);
+    expect(html).toContain('aria-pressed="true"');
+  });
+  it("recovery outside an example range does not diagnose the cause", () => {
+    state.overrides.set("rpd", "recovery");
+    state.overrides.set("14.8", "12.7");
+    const html = renderLab();
+    expect(html).toContain("50.0%");
+    expect(html).toContain("Outside the example range");
+    expect(html).not.toMatch(/indicates matrix interference|PASS|FAIL/);
+  });
+  it("a blank spike addition cannot produce recovery feedback", () => {
+    state.overrides.set("rpd", "recovery");
+    state.overrides.set("5.0", "");
+    const html = renderLab();
+    expect(html).toContain("spike-added value greater than zero");
+    expect(html).not.toMatch(/Within the example range|Outside the example range/);
+  });
   it.each(["", "9"])("invalid BOD does not claim compliance: %s", finalDO => {
-    state.overrides.set("sampling", "calc");
     state.overrides.set("rpd", "bod");
     state.overrides.set("3.2", finalDO);
-    const html = render(Lab);
+    const html = renderLab();
     expect(html).toContain('role="status"');
     expect(html).not.toContain("Low BOD");
     expect(html).not.toContain("meets typical");
@@ -69,11 +89,10 @@ describe("actual public calculator regression", () => {
   ])(
     "BOD arithmetic %s/%s is not an analytical or compliance result",
     (finalDO, factor, expected) => {
-      state.overrides.set("sampling", "calc");
       state.overrides.set("rpd", "bod");
       state.overrides.set("3.2", finalDO);
       state.overrides.set("20", factor);
-      const html = render(Lab);
+      const html = renderLab();
       expect(html).toContain(`${expected} mg/L`);
       expect(html).toContain("Educational BOD₅ arithmetic estimate");
       expect(html).toContain(
@@ -87,10 +106,9 @@ describe("actual public calculator regression", () => {
     }
   );
   it("zero final dilution volume cannot render Infinity", () => {
-    state.overrides.set("sampling", "calc");
     state.overrides.set("rpd", "dilution");
-    state.indexed.set(9, "0");
-    const html = render(Lab);
+    state.indexed.set(8, "0"); // V₂ shares its default value with C₁.
+    const html = renderLab();
     expect(html).not.toContain("Infinity");
     expect(html).toContain('role="status"');
     expect(html).toContain("final volume at least as large as initial volume");

@@ -2,278 +2,506 @@
 // Chain of custody simulator, QA/QC controls, parameter reference, and calculators
 
 import { useState } from "react";
-import { calculateRpd, calculateSpikeRecovery, calculateDilution, calculateBod } from "@/lib/labCalculation";
-import { Link } from "wouter";
-import SiteNav from "@/components/SiteNav";
+import {
+  calculateRpd,
+  calculateSpikeRecovery,
+  calculateDilution,
+  calculateBod,
+  formatLabReading,
+  formatLabPercent,
+} from "@/lib/labCalculation";
+import { Link, useSearch } from "wouter";
+import { ClipboardCheck } from "lucide-react";
+import { lazy, Suspense } from "react";
+import { useT } from "@/lib/siteLanguage";
+import { guideNavigation } from "@/lib/guideNavigation";
+import QuizWorkspacePage from "@/components/QuizWorkspacePage";
+import JarTest, { useJarTrial } from "@/components/jarTest/JarTest";
+import { jarQuestions } from "@/components/jarTest/questions";
+import "@/components/processLab/ProcessLab.css";
+import "@/components/jarTest/JarTest.css";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
-type Tab = "sampling" | "coc" | "qaqc" | "parameters" | "calc";
-
-const TABS: { id: Tab; label: string; icon: string }[] = [
-  { id: "sampling",    label: "Sampling Procedures", icon: "💧" },
-  { id: "coc",         label: "Chain of Custody",    icon: "📋" },
-  { id: "qaqc",        label: "QA/QC Controls",      icon: "✅" },
-  { id: "parameters",  label: "Parameter Reference", icon: "📊" },
-  { id: "calc",        label: "Lab Calculators",     icon: "🧮" },
-];
+const Quiz = lazy(() => import("./USGuideQuiz"));
+const TABS = [
+  ["bench", "Jar test", "Essai en bécher"],
+  ["sampling", "Sampling", "Échantillonnage"],
+  ["coc", "Chain of custody", "Traçabilité"],
+  ["qaqc", "QA/QC", "AQ/CQ"],
+  ["parameters", "Parameters", "Paramètres"],
+  ["calc", "Calculators", "Calculatrices"],
+] as const;
 
 // ── SAMPLING PROCEDURES ──
 const SAMPLING_PROCEDURES = [
   {
-    title: "Microbiological Sampling (Total Coliform / E. coli)",
-    icon: "🦠",
-    color: "#B91C1C",
-    bg: "#FEF2F2",
+    title: "Turbidity",
     steps: [
-      "Use sterile, pre-labelled sample bottles with sodium thiosulfate (Na₂S₂O₃) dechlorinating agent",
-      "Remove aerator/screen from tap — do not sample through filters or softeners",
-      "Flame or disinfect the tap with 70% isopropyl alcohol and allow to dry",
-      "Run cold water for 2–3 minutes to flush the service line",
-      "Fill bottle without touching the inside of cap or bottle neck — do not overfill",
-      "Label immediately: sample ID, location, date, time, collector name",
-      "Keep at 4°C during transport — deliver to lab within 24 hours (6 hours preferred)",
+      "Identify the sampling point. Raw, settled and filtered water answer different questions.",
+      "Compare jar samples at the same depth after the same settling time. Disturbing settled floc can raise a reading.",
+      "Check the instrument verification record and units. Bubbles, scratches and fingerprints can scatter extra light.",
+      "Record the reading, sample ID, time, location and instrument ID.",
     ],
-    regulation: "O. Reg. 170/03 Schedule 10 — sampling frequency and locations",
-    examTip: "Sodium thiosulfate neutralizes residual chlorine to prevent false negatives. Bottles must be pre-dosed by the lab.",
+    examTip:
+      "A lower settled turbidity can mean less particle carryover. Check the trial’s pH and alkalinity constraints before choosing a candidate for further testing.",
   },
   {
-    title: "Chlorine Residual (Free & Total)",
-    icon: "🟡",
-    color: "#B45309",
-    bg: "#FFFBEB",
+    title: "pH",
     steps: [
-      "Measure in the field immediately — chlorine dissipates rapidly after collection",
-      "Use DPD colorimetric method (DPD #1 = free chlorine, DPD #3 = total chlorine)",
-      "Rinse the sample cell 3× with sample water before filling",
-      "Add DPD reagent tablet or powder — do not touch reagent with fingers",
-      "Read within 1 minute of adding reagent — colour fades over time",
-      "Record result, sample location, time, temperature, and operator name",
-      "Calibrate comparator or photometer before each sampling event",
+      "Check that calibration buffers cover the expected sample range. Record the calibration check and sample temperature.",
+      "Use the meter’s stability criterion and report the pH with the sample point and time.",
+      "If readings drift, review electrode condition, storage and calibration records against the instrument instructions.",
     ],
-    regulation: "O. Reg. 170/03 — minimum 0.05 mg/L free chlorine at point of consumption",
-    examTip: "Free chlorine = hypochlorous acid (HOCl) + hypochlorite (OCl⁻). DPD #1 measures free Cl₂ only. DPD #3 measures combined + free (total).",
+    examTip:
+      "Alkalinity measures buffering capacity. Two waters with the same starting pH can respond very differently to the same alum dose.",
   },
   {
-    title: "Turbidity Sampling",
-    icon: "🌊",
-    color: "#1D4ED8",
-    bg: "#EFF6FF",
+    title: "Chlorine residual",
     steps: [
-      "Use a calibrated turbidimeter (NTU or FTU scale)",
-      "Rinse the sample cell 3× with sample water",
-      "Fill cell completely — avoid air bubbles which cause false high readings",
-      "Wipe outside of cell with lint-free cloth before inserting into instrument",
-      "Record NTU value, date, time, location, and instrument ID",
-      "Calibrate with AMCO-AEPA standards (0.1, 1.0, 10, 100 NTU) per manufacturer schedule",
-      "For continuous monitoring, verify against grab sample at least weekly",
+      "Identify whether the question asks for free, combined or total chlorine. Residual is the amount remaining at the stated time and location.",
+      "Review the field reading promptly. Check that the recorded test, reagent sequence, range and reading time match the approved method.",
+      "Record results on the same basis, typically mg/L as Cl₂. Compare only readings taken under matching conditions.",
     ],
-    regulation: "O. Reg. 170/03 — treated water turbidity ≤ 1 NTU (target ≤ 0.3 NTU for GUDI sources)",
-    examTip: "Turbidity is measured in NTU (Nephelometric Turbidity Units). High turbidity shields pathogens from disinfection — it must be controlled BEFORE chlorination.",
+    examTip:
+      "Total minus free gives the estimated combined residual. A negative difference calls for a review of the measurements.",
   },
   {
-    title: "pH Sampling",
-    icon: "⚗️",
-    color: "#7C3AED",
-    bg: "#F5F3FF",
+    title: "Microbiological sampling records",
     steps: [
-      "Calibrate pH meter with 2-point calibration (pH 4.0 and 7.0 buffers, or 7.0 and 10.0)",
-      "Rinse electrode with distilled water and blot dry between calibration and sample",
-      "Allow electrode to stabilize in sample — wait for stable reading (±0.01 pH units)",
-      "Measure temperature simultaneously — pH is temperature-dependent",
-      "Record pH, temperature, date, time, location, and meter ID",
-      "Rinse electrode with distilled water after use and store in storage solution",
-      "Replace electrode if slope is outside 95–105% range during calibration",
+      "Match the sample identifier and collection point to the monitoring plan.",
+      "Check the record against the receiving laboratory’s acceptance requirements, including collection and receipt times.",
+      "Flag missing information for review. Follow the local reporting procedure for an adverse result.",
     ],
-    regulation: "O. Reg. 169/03 — aesthetic objective pH 6.5–8.5 for drinking water",
-    examTip: "pH affects chlorine effectiveness: at pH 6.5, ~90% of chlorine is HOCl (effective). At pH 8.5, ~10% is HOCl. Lower pH = better disinfection but more corrosive.",
+    examTip:
+      "A presence or absence report and a count per 100 mL express different kinds of results. Keep the method and reporting basis with the result.",
   },
 ];
 
 // ── CHAIN OF CUSTODY ──
-interface CoCEntry {
-  id: string;
-  parameter: string;
-  location: string;
-  date: string;
-  time: string;
-  collector: string;
-  bottleType: string;
-  preservation: string;
-  holdTime: string;
-  temp: string;
-}
+const custodyFields = [
+  ["parameter", "Parameter", "text", "Turbidity"],
+  ["location", "Sample location", "text", "Settling basin A"],
+  ["collector", "Collector code", "text", "Operator 01"],
+  ["date", "Collection date", "date", ""],
+  ["time", "Collection time", "time", ""],
+  ["temp", "Temperature (°C)", "number", "12.4"],
+  ["bottleType", "Container", "text", "Bottle A"],
+  ["preservation", "Preservation", "text", "Training method A"],
+  ["holdTime", "Maximum hold time (hours)", "number", "Per practice worksheet"],
+  ["receiver", "Received by (code)", "text", "Analyst 02"],
+  ["receivedDate", "Receipt date", "date", ""],
+  ["receivedTime", "Receipt time", "time", ""],
+] as const;
+type CoCField = (typeof custodyFields)[number][0];
+type CoCEntry = { id: number } & Partial<Record<CoCField, string>>;
+const sampleCode = (id: number) => "S" + String(id).padStart(3, "0");
 
 function ChainOfCustody() {
-  const [entries, setEntries] = useState<CoCEntry[]>([
-    { id: "S001", parameter: "Total Coliform / E. coli", location: "", date: new Date().toISOString().split("T")[0], time: "", collector: "", bottleType: "100 mL sterile (Na₂S₂O₃)", preservation: "4°C", holdTime: "24 hours", temp: "" },
-  ]);
-  const [submitted, setSubmitted] = useState(false);
+  const [entries, setEntries] = useState<CoCEntry[]>([{ id: 1 }]);
+  const [nextId, setNextId] = useState(2);
+  const [review, setReview] = useState(false);
+  const [invalidReceipt, setInvalidReceipt] = useState<number | null>(null);
+  const focus = (id: string) =>
+    requestAnimationFrame(() => document.getElementById(id)?.focus());
 
-  const addEntry = () => {
-    setEntries(prev => [...prev, {
-      id: `S${String(prev.length + 1).padStart(3, "0")}`,
-      parameter: "", location: "", date: new Date().toISOString().split("T")[0],
-      time: "", collector: "", bottleType: "", preservation: "4°C", holdTime: "", temp: "",
-    }]);
-  };
-
-  const updateEntry = (idx: number, field: keyof CoCEntry, value: string) => {
-    setEntries(prev => prev.map((e, i) => i === idx ? { ...e, [field]: value } : e));
-  };
-
-  const removeEntry = (idx: number) => {
-    setEntries(prev => prev.filter((_, i) => i !== idx));
-  };
-
-  if (submitted) {
+  if (review) {
     return (
-      <div style={{ textAlign: "center", padding: "40px 20px" }}>
-        <div style={{ fontSize: 48, marginBottom: 16 }}>✅</div>
-        <div style={{ fontSize: 20, fontWeight: 800, color: "#0F172A", marginBottom: 8 }}>Chain of Custody Submitted</div>
-        <div style={{ fontSize: 13, color: "#5B6B82", marginBottom: 24 }}>{entries.length} sample(s) recorded · {new Date().toLocaleString()}</div>
-        <div style={{ background: "#F0FDF4", borderRadius: 16, padding: "20px", border: "1px solid #BBF7D0", marginBottom: 24, textAlign: "left" }}>
-          <div style={{ fontSize: 12, fontWeight: 700, color: "#15803D", marginBottom: 12 }}>📋 Submitted Samples</div>
-          {entries.map((e, i) => (
-            <div key={i} style={{ fontSize: 11, color: "#374151", padding: "8px 0", borderBottom: i < entries.length - 1 ? "1px solid #D1FAE5" : "none" }}>
-              <strong>{e.id}</strong> — {e.parameter} @ {e.location} · {e.date} {e.time} · Collector: {e.collector || "—"}
-            </div>
-          ))}
+      <section aria-labelledby="custody-review" className="grid gap-4">
+        <h2
+          id="custody-review"
+          tabIndex={-1}
+          className="text-xl font-semibold text-slate-900"
+        >
+          Practice handoff review
+        </h2>
+        <p role="status">
+          This exercise checked required fields and time order. Nothing was sent
+          to a laboratory or saved as a record.
+        </p>
+        <p>
+          Compare each sample code, transfer time and handling requirement with
+          your practice worksheet. This check cannot establish sample
+          acceptance.
+        </p>
+        {entries.map(entry => (
+          <section
+            key={entry.id}
+            className="min-w-0 rounded-xl border border-blue-100 bg-blue-50/50 p-4"
+          >
+            <h3 className="mb-3 font-semibold text-blue-900">
+              Sample {sampleCode(entry.id)}
+            </h3>
+            <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {custodyFields.map(([field, label]) => (
+                <div key={field} className="min-w-0">
+                  <dt className="text-sm text-slate-600">{label}</dt>
+                  <dd className="font-semibold text-slate-900 [overflow-wrap:anywhere]">
+                    {entry[field]}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        ))}
+        <div className="flex flex-wrap gap-3">
+          <button
+            type="button"
+            className="pl-text"
+            onClick={() => {
+              setReview(false);
+              focus("custody-" + entries[0].id + "-parameter");
+            }}
+          >
+            Edit samples
+          </button>
+          <button
+            type="button"
+            className="pl-primary"
+            onClick={() => {
+              setEntries([{ id: 1 }]);
+              setNextId(2);
+              setReview(false);
+              focus("custody-1-parameter");
+            }}
+          >
+            Start a new form
+          </button>
         </div>
-        <button onClick={() => setSubmitted(false)} style={{ padding: "12px 28px", borderRadius: 12, border: "none", background: "#1D4ED8", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
-          ← New CoC Form
-        </button>
-      </div>
+      </section>
     );
   }
 
   return (
-    <div>
-      <div style={{ background: "#EFF6FF", borderRadius: 12, padding: "14px 18px", marginBottom: 20, border: "1px solid #BFDBFE" }}>
-        <div style={{ fontSize: 12, fontWeight: 700, color: "#1D4ED8", marginBottom: 4 }}>📋 Chain of Custody (CoC) Form</div>
-        <div style={{ fontSize: 11, color: "#1E3A5F", lineHeight: 1.7 }}>
-          A CoC form documents the collection, handling, and transfer of samples. It is a legal document — every sample must have a completed CoC to be accepted by an accredited lab.
-        </div>
-      </div>
-
-      <div style={{ display: "flex", flexDirection: "column", gap: 16, marginBottom: 20 }}>
-        {entries.map((entry, idx) => (
-          <div key={entry.id} style={{ background: "#F8FAFC", borderRadius: 14, padding: "20px", border: "1px solid #E2E8F0" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
-              <span style={{ fontSize: 12, fontWeight: 800, color: "#1D4ED8", background: "#DBEAFE", padding: "4px 10px", borderRadius: 20 }}>Sample {entry.id}</span>
-              {entries.length > 1 && (
-                <button onClick={() => removeEntry(idx)} style={{ padding: "4px 10px", borderRadius: 20, border: "1px solid #FCA5A5", background: "#FEF2F2", color: "#B91C1C", fontSize: 10, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>Remove</button>
-              )}
-            </div>
-            <div className="lab-grid-3" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12 }}>
-              {[
-                { label: "Parameter", field: "parameter" as keyof CoCEntry, placeholder: "e.g. Total Coliform" },
-                { label: "Sample Location", field: "location" as keyof CoCEntry, placeholder: "e.g. 123 Main St tap" },
-                { label: "Collector Name", field: "collector" as keyof CoCEntry, placeholder: "Full name" },
-                { label: "Date", field: "date" as keyof CoCEntry, placeholder: "YYYY-MM-DD", type: "date" },
-                { label: "Time", field: "time" as keyof CoCEntry, placeholder: "HH:MM", type: "time" },
-                { label: "Sample Temp (°C)", field: "temp" as keyof CoCEntry, placeholder: "e.g. 4.2" },
-              ].map(({ label, field, placeholder, type }) => (
-                <div key={field}>
-                  <label style={{ fontSize: 10, fontWeight: 700, color: "#5B6B82", display: "block", marginBottom: 4 }}>{label}</label>
-                  <input
-                    type={type || "text"}
-                    value={entry[field]}
-                    onChange={e => updateEntry(idx, field, e.target.value)}
-                    placeholder={placeholder}
-                    style={{ width: "100%", padding: "8px 12px", borderRadius: 8, border: "1px solid #E2E8F0", fontSize: 12, color: "#0F172A", fontFamily: "inherit", outline: "none", boxSizing: "border-box" }}
-                  />
-                </div>
-              ))}
-            </div>
-            <div className="lab-grid-3" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12, marginTop: 12 }}>
-              {[
-                { label: "Bottle Type", field: "bottleType" as keyof CoCEntry },
-                { label: "Preservation", field: "preservation" as keyof CoCEntry },
-                { label: "Hold Time", field: "holdTime" as keyof CoCEntry },
-              ].map(({ label, field }) => (
-                <div key={field}>
-                  <label style={{ fontSize: 10, fontWeight: 700, color: "#5B6B82", display: "block", marginBottom: 4 }}>{label}</label>
-                  <input
-                    value={entry[field]}
-                    onChange={e => updateEntry(idx, field, e.target.value)}
-                    style={{ width: "100%", padding: "8px 12px", borderRadius: 8, border: "1px solid #E2E8F0", fontSize: 12, color: "#0F172A", fontFamily: "inherit", outline: "none", boxSizing: "border-box" }}
-                  />
-                </div>
-              ))}
-            </div>
+    <form
+      className="grid gap-4"
+      autoComplete="off"
+      aria-labelledby="custody-title"
+      onSubmit={event => {
+        event.preventDefault();
+        for (const row of entries) {
+          // Native inputs use consistent local calendar dates and clock times.
+          if (
+            `${row.receivedDate}T${row.receivedTime}` <
+            `${row.date}T${row.time}`
+          ) {
+            setInvalidReceipt(row.id);
+            focus("custody-" + row.id + "-receivedDate");
+            return;
+          }
+        }
+        setInvalidReceipt(null);
+        setReview(true);
+        focus("custody-review");
+      }}
+    >
+      <h2 id="custody-title" className="text-xl font-semibold text-slate-900">
+        Chain of custody practice
+      </h2>
+      <p>
+        Trace a fictional sample from collection to receipt. Use invented
+        locations and staff codes. Complete all fields using the same local time
+        zone.
+      </p>
+      <p className="text-sm text-slate-600">
+        Entries stay in this exercise while it is open. Switching topics or
+        reloading clears them. Use your laboratory’s official forms for real
+        samples.
+      </p>
+      {entries.map((entry, index) => (
+        <fieldset
+          key={entry.id}
+          className="min-w-0 rounded-xl border border-slate-200 p-4"
+        >
+          <legend className="px-1 font-semibold text-blue-900">
+            Sample {sampleCode(entry.id)}
+          </legend>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {custodyFields.map(([field, label, type, placeholder]) => (
+              <label
+                className="grid min-w-0 gap-2 text-sm font-semibold text-slate-700"
+                key={field}
+              >
+                {label}
+                <input
+                  id={"custody-" + entry.id + "-" + field}
+                  type={type}
+                  required
+                  autoComplete="off"
+                  placeholder={placeholder}
+                  pattern={type === "text" ? ".*\\S.*" : undefined}
+                  title={
+                    type === "text"
+                      ? "Include at least one visible character."
+                      : undefined
+                  }
+                  step={type === "number" ? "any" : undefined}
+                  min={field === "holdTime" ? 0 : undefined}
+                  max={type === "date" ? "9999-12-31" : undefined}
+                  maxLength={type === "text" ? 100 : undefined}
+                  aria-invalid={
+                    (invalidReceipt === entry.id && field === "receivedDate") ||
+                    undefined
+                  }
+                  aria-describedby={
+                    invalidReceipt === entry.id && field === "receivedDate"
+                      ? "receipt-error"
+                      : undefined
+                  }
+                  value={entry[field] ?? ""}
+                  onChange={e => {
+                    const value = e.target.value;
+                    if (invalidReceipt === entry.id) setInvalidReceipt(null);
+                    setEntries(rows =>
+                      rows.map(row =>
+                        row.id === entry.id ? { ...row, [field]: value } : row
+                      )
+                    );
+                  }}
+                  className="min-h-11 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-base font-normal text-slate-900 focus-visible:outline-2 focus-visible:outline-blue-600"
+                />
+              </label>
+            ))}
           </div>
-        ))}
-      </div>
-
-      <div style={{ display: "flex", gap: 10 }}>
-        <button onClick={addEntry} style={{ flex: 1, padding: "12px", borderRadius: 12, border: "2px dashed #CBD5E1", background: "#F8FAFC", color: "#5B6B82", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
-          + Add Sample
+          {invalidReceipt === entry.id && (
+            <p
+              role="alert"
+              id="receipt-error"
+              className="mt-3 font-semibold text-red-800"
+            >
+              Sample {sampleCode(entry.id)} was received before collection.
+              Check both dates and times.
+            </p>
+          )}
+          {entries.length > 1 && (
+            <button
+              type="button"
+              className="mt-3 min-h-11 text-sm font-semibold text-red-800"
+              onClick={() => {
+                const remaining = entries.filter(row => row.id !== entry.id);
+                setEntries(remaining);
+                if (invalidReceipt === entry.id) setInvalidReceipt(null);
+                focus(
+                  "custody-" +
+                    (remaining[index] ?? remaining[index - 1]).id +
+                    "-parameter"
+                );
+              }}
+            >
+              Remove sample {sampleCode(entry.id)}
+            </button>
+          )}
+        </fieldset>
+      ))}
+      <div className="flex flex-wrap gap-3">
+        <button
+          type="button"
+          className="pl-text"
+          onClick={() => {
+            setEntries(rows => [...rows, { id: nextId }]);
+            setNextId(n => n + 1);
+            focus("custody-" + nextId + "-parameter");
+          }}
+        >
+          Add sample
         </button>
-        <button onClick={() => setSubmitted(true)} style={{ flex: 2, padding: "12px", borderRadius: 12, border: "none", background: "linear-gradient(135deg, #1D4ED8, #1757B8)", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
-          Submit Chain of Custody ✓
+        <button type="submit" className="pl-primary">
+          Review handoff
         </button>
       </div>
-    </div>
+    </form>
   );
 }
 
 // ── QA/QC CONTROLS ──
 const QAQC_CONTROLS = [
-  { name: "Field Blank", icon: "⬜", color: "#5B6B82", purpose: "Detects contamination introduced during sampling/transport", how: "Fill a clean sample bottle with distilled water in the field, process identically to samples", frequency: "1 per 10 samples or per sampling event", passFailCriteria: "Result must be below detection limit (BDL) for all target analytes" },
-  { name: "Equipment Blank", icon: "🔧", color: "#1D4ED8", purpose: "Detects contamination from sampling equipment (pumps, tubing, bailers)", how: "Rinse equipment with distilled water, collect rinse water as a sample", frequency: "1 per sampling event when reusable equipment is used", passFailCriteria: "Result must be BDL — if not, equipment must be re-cleaned" },
-  { name: "Field Duplicate", icon: "🔄", color: "#059669", purpose: "Measures sampling precision (reproducibility)", how: "Collect two separate samples from the same location at the same time", frequency: "1 per 10 samples (10% duplicate rate)", passFailCriteria: "Relative Percent Difference (RPD) ≤ 20% for most parameters" },
-  { name: "Matrix Spike", icon: "💉", color: "#B45309", purpose: "Measures method accuracy in the specific sample matrix", how: "Add a known amount of target analyte to a sample aliquot, compare to unspiked result", frequency: "1 per 20 samples or per batch", passFailCriteria: "Spike recovery: 70–130% for most parameters" },
-  { name: "Method Blank", icon: "🧪", color: "#7C3AED", purpose: "Detects contamination introduced during lab analysis", how: "Process distilled water through the entire analytical method alongside samples", frequency: "1 per analytical batch", passFailCriteria: "Result must be BDL — if not, the entire batch may be invalid" },
-  { name: "Calibration Verification", icon: "📏", color: "#B91C1C", purpose: "Confirms instrument calibration is accurate throughout the run", how: "Analyze a certified reference standard (CRS) at mid-range of calibration curve", frequency: "Every 10 samples and at end of run", passFailCriteria: "CRS result within ±10% of certified value" },
-];
+  [
+    "Field blank",
+    "Could field handling or transport have introduced contamination?",
+    "Compare the blank result with the method’s acceptance criterion. Trace shared handling and transport before assigning a cause.",
+  ],
+  [
+    "Equipment blank",
+    "Could reusable equipment contribute to the result?",
+    "Review which samples shared equipment and whether its blank met the project criterion.",
+  ],
+  [
+    "Field duplicate",
+    "How closely do independently collected results agree?",
+    "Compare like units. Relative percent difference can become misleading near the reporting limit.",
+  ],
+  [
+    "Matrix spike",
+    "How much of a known addition does the method recover in this sample?",
+    "Compare recovery with the laboratory’s method limits and other batch controls. A single result cannot identify the cause of a discrepancy.",
+  ],
+  [
+    "Method blank",
+    "Could laboratory processing introduce a signal?",
+    "Review affected batches against method criteria. Distinguish this check from a field blank.",
+  ],
+  [
+    "Calibration verification",
+    "Does the instrument still return the expected value for a check standard?",
+    "Review the reference value, allowed tolerance and timing. Verification checks the existing calibration.",
+  ],
+] as const;
 
 // ── PARAMETER REFERENCE ──
 const PARAMETERS = [
-  { name: "Free Chlorine Residual", unit: "mg/L", mac: "—", ao: "—", ontario: "Min 0.05 mg/L at tap", method: "DPD colorimetric (field)", holdTime: "Measure immediately", preservation: "None", container: "Any clean bottle", examNote: "Must be measured in the field — cannot be sent to lab" },
-  { name: "Total Coliform", unit: "CFU/100 mL", mac: "0 (treated)", ao: "—", ontario: "0 in treated water", method: "Membrane filtration or P-A test", holdTime: "24 hours (6 hr preferred)", preservation: "4°C, Na₂S₂O₃", container: "100 mL sterile", examNote: "Any detection in treated water = AWQI under O. Reg. 170/03" },
-  { name: "E. coli", unit: "CFU/100 mL", mac: "0", ao: "—", ontario: "0 in treated water", method: "Membrane filtration", holdTime: "24 hours", preservation: "4°C, Na₂S₂O₃", container: "100 mL sterile", examNote: "E. coli = fecal contamination indicator. Immediate AWQI notification required." },
-  { name: "Turbidity", unit: "NTU", mac: "—", ao: "1 NTU", ontario: "≤1 NTU treated; ≤0.3 NTU target", method: "Nephelometry", holdTime: "24 hours", preservation: "4°C, dark", container: "Plastic or glass", examNote: "High turbidity shields pathogens from disinfection — must be controlled before chlorination" },
-  { name: "pH", unit: "pH units", mac: "—", ao: "6.5–8.5", ontario: "AO: 6.5–8.5", method: "Electrometric (pH meter)", holdTime: "Measure immediately", preservation: "None", container: "Any", examNote: "pH affects chlorine speciation: low pH = more HOCl (effective). Measure in field." },
-  { name: "Nitrate (as N)", unit: "mg/L", mac: "10", ao: "—", ontario: "MAC: 10 mg/L", method: "Ion chromatography or colorimetric", holdTime: "48 hours", preservation: "4°C, H₂SO₄ to pH<2", container: "Plastic", examNote: "Causes methemoglobinemia in infants (blue baby syndrome) above 10 mg/L" },
-  { name: "Lead", unit: "µg/L", mac: "5", ao: "—", ontario: "MAC: 5 µg/L (2019)", method: "ICP-MS", holdTime: "6 months", preservation: "HNO₃ to pH<2", container: "Plastic (acid-washed)", examNote: "Sample after 30-min stagnation (first-draw). Lead from service lines and solder." },
-  { name: "Fluoride", unit: "mg/L", mac: "1.5", ao: "1.0", ontario: "Target: 0.7 mg/L", method: "Ion-selective electrode or IC", holdTime: "28 days", preservation: "4°C", container: "Plastic", examNote: "Ontario target is 0.7 mg/L for dental health. MAC is 1.5 mg/L." },
-  { name: "Total Hardness", unit: "mg/L as CaCO₃", mac: "—", ao: "80–100 (soft)", ontario: "AO: 80–100 mg/L", method: "EDTA titration or ICP", holdTime: "6 months", preservation: "HNO₃ to pH<2", container: "Plastic or glass", examNote: "Hard water (>200 mg/L) causes scale. Soft water (<80 mg/L) is more corrosive." },
-  { name: "BOD₅", unit: "mg/L", mac: "—", ao: "—", ontario: "Effluent: ≤25 mg/L (O. Reg. 129/04)", method: "5-day incubation at 20°C", holdTime: "48 hours", preservation: "4°C", container: "Glass BOD bottle", examNote: "BOD₅ = oxygen demand over 5 days at 20°C. Key wastewater treatment performance indicator." },
-  { name: "Total Suspended Solids (TSS)", unit: "mg/L", mac: "—", ao: "—", ontario: "Effluent: ≤25 mg/L (O. Reg. 129/04)", method: "Gravimetric (filter + dry)", holdTime: "7 days", preservation: "4°C", container: "Plastic or glass", examNote: "TSS measured by filtering sample through 0.45 µm filter and weighing residue." },
-];
+  [
+    "Turbidity",
+    "NTU for the example instrument",
+    "Nephelometry",
+    "Settled and filtered readings refer to different treatment stages. Record the instrument method and units.",
+  ],
+  [
+    "pH",
+    "pH units",
+    "Electrode",
+    "Compare temperature, calibration and time of reading. A one-unit change represents a tenfold change in hydrogen ion activity.",
+  ],
+  [
+    "Alkalinity",
+    "mg/L as CaCO₃",
+    "Titration",
+    "A measure of acid-neutralizing capacity. A loss of buffering can change the pH response to alum.",
+  ],
+  [
+    "Free chlorine residual",
+    "mg/L as Cl₂",
+    "DPD colorimetry",
+    "Distinguish applied dose from residual at a known time and location. Free and total readings use different method steps.",
+  ],
+  [
+    "Total coliform",
+    "Presence/absence or count per 100 mL",
+    "Laboratory indicator report",
+    "Check the sample location, report type and applicable notification rules.",
+  ],
+  [
+    "E. coli",
+    "Presence/absence or count per 100 mL",
+    "Laboratory indicator report",
+    "An indicator of fecal contamination. Follow the applicable immediate reporting and response requirements.",
+  ],
+  [
+    "Nitrate",
+    "mg/L as N",
+    "Ion chromatography",
+    "Check whether the report expresses nitrate as nitrogen or as the entire nitrate ion before comparing values.",
+  ],
+  [
+    "Lead",
+    "µg/L",
+    "Trace metal analysis",
+    "The collection protocol and sampling location affect interpretation. Check the applicable monitoring plan.",
+  ],
+  [
+    "Fluoride",
+    "mg/L as F⁻",
+    "Ion-selective electrode",
+    "Compare the total in the water with the increase attributable to dosing. Confirm the chemical basis.",
+  ],
+  [
+    "Total hardness",
+    "mg/L as CaCO₃",
+    "EDTA titration",
+    "Mainly reflects calcium and magnesium. Hardness and alkalinity can share reporting units while measuring different properties.",
+  ],
+  [
+    "BOD₅",
+    "mg/L as O₂",
+    "Biochemical oxygen demand",
+    "Compare only results that meet the approved method’s quality checks. Check whether the permit specifies BOD₅ or carbonaceous BOD₅.",
+  ],
+  [
+    "Total suspended solids (TSS)",
+    "mg/L",
+    "Gravimetry",
+    "The approved method defines the filter and weighing procedure. Turbidity cannot directly substitute for a TSS result.",
+  ],
+] as const;
 
 // ── LAB CALCULATORS ──
-function LabCalculators() {
-  const [calcType, setCalcType] = useState<"rpd" | "recovery" | "dilution" | "bod">("rpd");
+function CalculationFields({
+  fields,
+}: {
+  fields: [
+    label: string,
+    value: string,
+    onChange: (value: string) => void,
+    min?: number,
+  ][];
+}) {
+  return (
+    <div
+      className={
+        fields.length === 2
+          ? "grid gap-4 sm:grid-cols-2"
+          : "grid gap-4 md:grid-cols-3"
+      }
+    >
+      {fields.map(([label, value, onChange, min = 0]) => (
+        <label
+          key={label}
+          className="grid min-w-0 content-end gap-2 text-sm font-semibold text-slate-700"
+        >
+          {label}
+          <input
+            aria-label={label}
+            type="number"
+            min={min}
+            step="any"
+            required
+            value={value}
+            onChange={e => onChange(e.target.value)}
+            className="min-h-11 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 focus-visible:outline-2 focus-visible:outline-blue-600"
+          />
+        </label>
+      ))}
+    </div>
+  );
+}
+
+export function LabCalculators() {
+  const [calcType, setCalcType] = useState<
+    "rpd" | "recovery" | "dilution" | "bod"
+  >("rpd");
 
   // RPD
   const [rpd1, setRpd1] = useState("12.5");
   const [rpd2, setRpd2] = useState("13.1");
   const rpdResult = calculateRpd({ sample: rpd1, duplicate: rpd2 });
-  const rpdVal = rpdResult?.percent ?? 0;
-  const rpdPass = rpdResult?.passes ?? false;
 
   // Spike Recovery
   const [spikeUnspiked, setSpikeUnspiked] = useState("10.2");
   const [spikeSpiked, setSpikeSpiked] = useState("14.8");
   const [spikeAdded, setSpikeAdded] = useState("5.0");
-  const recoveryResult = calculateSpikeRecovery({ unspiked: spikeUnspiked, spiked: spikeSpiked, added: spikeAdded });
-  const recovery = recoveryResult?.percent ?? 0;
-  const recoveryPass = recoveryResult?.passes ?? false;
+  const recoveryResult = calculateSpikeRecovery({
+    unspiked: spikeUnspiked,
+    spiked: spikeSpiked,
+    added: spikeAdded,
+  });
 
   // Dilution
   const [c1, setC1] = useState("100");
   const [v1, setV1] = useState("10");
   const [v2, setV2] = useState("100");
-  const dilutionResult = calculateDilution({ initialConcentration: c1, initialVolume: v1, finalVolume: v2 });
-  const c2 = dilutionResult?.finalConcentration ?? 0;
+  const dilutionResult = calculateDilution({
+    initialConcentration: c1,
+    initialVolume: v1,
+    finalVolume: v2,
+  });
 
   // BOD Calculation
   const [initialDO, setInitialDO] = useState("8.5");
   const [finalDO, setFinalDO] = useState("3.2");
   const [dilutionFactor, setDilutionFactor] = useState("20");
-  const bodResult = calculateBod({ initialDo: initialDO, finalDo: finalDO, dilutionFactor });
-  const bod = bodResult?.mgL ?? 0;
+  const bodResult = calculateBod({
+    initialDo: initialDO,
+    finalDo: finalDO,
+    dilutionFactor,
+  });
 
   const calcTabs = [
     { id: "rpd", label: "RPD" },
@@ -283,277 +511,426 @@ function LabCalculators() {
   ] as const;
 
   return (
-    <div>
-      <div style={{ display: "flex", gap: 8, marginBottom: 20, flexWrap: "wrap" }}>
+    <section
+      className="grid min-w-0 gap-4 text-slate-700"
+      aria-labelledby="lab-calculators-title"
+    >
+      <h2
+        id="lab-calculators-title"
+        className="text-xl font-semibold text-slate-900"
+      >
+        Lab calculators
+      </h2>
+      <div
+        role="group"
+        aria-label="Choose a calculation"
+        className="flex flex-wrap gap-2"
+      >
         {calcTabs.map(({ id, label }) => (
-          <button key={id} onClick={() => setCalcType(id)}
-            style={{ padding: "8px 16px", borderRadius: 20, border: `2px solid ${calcType === id ? "#1D4ED8" : "#E2E8F0"}`, background: calcType === id ? "#EFF6FF" : "#fff", color: calcType === id ? "#1D4ED8" : "#64748B", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
+          <button
+            key={id}
+            type="button"
+            onClick={() => setCalcType(id)}
+            aria-pressed={calcType === id}
+            className="min-h-11 rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold hover:border-blue-700 focus-visible:outline-2 focus-visible:outline-blue-600 aria-pressed:border-blue-700 aria-pressed:bg-blue-700 aria-pressed:text-white"
+          >
             {label}
           </button>
         ))}
       </div>
 
       {calcType === "rpd" && (
-        <div>
-          <h3 style={{ fontSize: 14, fontWeight: 700, color: "#0F172A", marginBottom: 16 }}>Relative Percent Difference (RPD)</h3>
-          <p style={{ fontSize: 12, color: "#5B6B82", marginBottom: 20 }}>Used to assess precision between field duplicates. RPD ≤ 20% is typically acceptable.</p>
-          <div className="lab-grid-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 20 }}>
-            {[["Sample Result", rpd1, setRpd1], ["Duplicate Result", rpd2, setRpd2]].map(([label, val, set]) => (
-              <div key={label as string}>
-                <label style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", display: "block", marginBottom: 6 }}>{label as string}</label>
-                <input aria-label={label as string} type="number" min="0" step="any" value={val as string} onChange={e => (set as (v: string) => void)(e.target.value)}
-                  style={{ width: "100%", padding: "10px 14px", borderRadius: 10, border: "2px solid #E2E8F0", fontSize: 14, fontWeight: 600, color: "#0F172A", fontFamily: "inherit", outline: "none", boxSizing: "border-box" }} />
-              </div>
-            ))}
+        <>
+          <h3 className="text-lg font-semibold text-slate-900">
+            Relative Percent Difference (RPD)
+          </h3>
+          <p>
+            Compare two duplicate results in the same units. This exercise uses
+            an example limit of 20%. Actual limits depend on the method and
+            project. Use caution near the reporting limit.
+          </p>
+          <CalculationFields
+            fields={[
+              ["Sample Result", rpd1, setRpd1],
+              ["Duplicate Result", rpd2, setRpd2],
+            ]}
+          />
+          <p className="text-sm">RPD = |A − B| ÷ [(A + B) ÷ 2] × 100</p>
+          <div
+            role="status"
+            className="rounded-xl bg-blue-50 p-4 text-blue-950 [overflow-wrap:anywhere]"
+          >
+            {rpdResult ? (
+              <>
+                <strong className="mb-1 block text-2xl">
+                  {formatLabPercent(rpdResult)}%
+                </strong>
+                {rpdResult.passes
+                  ? "Within the example limit."
+                  : "Above the example limit. Review the pair against the quality plan."}
+              </>
+            ) : (
+              "Enter two non-negative results, of which at least one must be greater than zero."
+            )}
           </div>
-          {!rpdResult && <p role="status">Enter finite, non-negative sample and duplicate results; at least one must be greater than zero.</p>}
-          {rpdResult && (
-          <div style={{ background: rpdPass ? "#F0FDF4" : "#FEF2F2", borderRadius: 14, padding: "20px", border: `2px solid ${rpdPass ? "#22C55E" : "#EF4444"}`, textAlign: "center" }}>
-            <div style={{ fontSize: 32, fontWeight: 900, color: rpdPass ? "#059669" : "#DC2626" }}>{isNaN(rpdVal) ? "—" : `${rpdVal.toFixed(1)}%`}</div>
-            <div style={{ fontSize: 13, fontWeight: 700, color: rpdPass ? "#15803D" : "#B91C1C", marginTop: 4 }}>{rpdPass ? "✓ PASS — Acceptable precision" : "✗ FAIL — Re-sample required"}</div>
-            <div style={{ fontSize: 11, color: "#5B6B82", marginTop: 6 }}>RPD = |A − B| / [(A + B) / 2] × 100</div>
-          </div>
-          )}
-        </div>
+        </>
       )}
 
       {calcType === "recovery" && (
-        <div>
-          <h3 style={{ fontSize: 14, fontWeight: 700, color: "#0F172A", marginBottom: 16 }}>Matrix Spike Recovery</h3>
-          <p style={{ fontSize: 12, color: "#5B6B82", marginBottom: 20 }}>Acceptable recovery: 70–130%. Outside this range indicates matrix interference or method error.</p>
-          <div className="lab-grid-3" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16, marginBottom: 20 }}>
-            {[["Unspiked Sample", spikeUnspiked, setSpikeUnspiked], ["Spiked Sample", spikeSpiked, setSpikeSpiked], ["Spike Added", spikeAdded, setSpikeAdded]].map(([label, val, set]) => (
-              <div key={label as string}>
-                <label style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", display: "block", marginBottom: 6 }}>{label as string}</label>
-                <input aria-label={label as string} type="number" min="0" step="any" value={val as string} onChange={e => (set as (v: string) => void)(e.target.value)}
-                  style={{ width: "100%", padding: "10px 14px", borderRadius: 10, border: "2px solid #E2E8F0", fontSize: 14, fontWeight: 600, color: "#0F172A", fontFamily: "inherit", outline: "none", boxSizing: "border-box" }} />
-              </div>
-            ))}
+        <>
+          <h3 className="text-lg font-semibold text-slate-900">
+            Matrix Spike Recovery
+          </h3>
+          <p>
+            Enter all three concentrations in the same units on the same volume
+            basis. Spike Added is the expected increase. The example range of
+            70–130% applies only to this exercise.
+          </p>
+          <CalculationFields
+            fields={[
+              ["Unspiked Sample", spikeUnspiked, setSpikeUnspiked],
+              ["Spiked Sample", spikeSpiked, setSpikeSpiked],
+              ["Spike Added", spikeAdded, setSpikeAdded],
+            ]}
+          />
+          <p className="text-sm">
+            Recovery = (Spiked − Unspiked) ÷ Spike Added × 100
+          </p>
+          <div
+            role="status"
+            className="rounded-xl bg-blue-50 p-4 text-blue-950 [overflow-wrap:anywhere]"
+          >
+            {recoveryResult ? (
+              <>
+                <strong className="mb-1 block text-2xl">
+                  {formatLabPercent(recoveryResult)}%
+                </strong>
+                {recoveryResult.passes
+                  ? "Within the example range."
+                  : "Outside the example range. Review method criteria and other batch controls before drawing conclusions."}
+              </>
+            ) : (
+              "Enter non-negative sample results and a spike-added value greater than zero."
+            )}
           </div>
-          {!recoveryResult && <p role="status">Enter finite, non-negative sample results and a spike-added value greater than zero.</p>}
-          {recoveryResult && (
-          <div style={{ background: recoveryPass ? "#F0FDF4" : "#FEF2F2", borderRadius: 14, padding: "20px", border: `2px solid ${recoveryPass ? "#22C55E" : "#EF4444"}`, textAlign: "center" }}>
-            <div style={{ fontSize: 32, fontWeight: 900, color: recoveryPass ? "#059669" : "#DC2626" }}>{isNaN(recovery) ? "—" : `${recovery.toFixed(1)}%`}</div>
-            <div style={{ fontSize: 13, fontWeight: 700, color: recoveryPass ? "#15803D" : "#B91C1C", marginTop: 4 }}>{recoveryPass ? "✓ PASS — Acceptable recovery (70–130%)" : "✗ FAIL — Outside acceptable range"}</div>
-            <div style={{ fontSize: 11, color: "#5B6B82", marginTop: 6 }}>Recovery = (Spiked − Unspiked) / Spike Added × 100</div>
-          </div>
-          )}
-        </div>
+        </>
       )}
 
       {calcType === "dilution" && (
-        <div>
-          <h3 style={{ fontSize: 14, fontWeight: 700, color: "#0F172A", marginBottom: 16 }}>Dilution Calculator (C₁V₁ = C₂V₂)</h3>
-          <p style={{ fontSize: 12, color: "#5B6B82", marginBottom: 20 }}>Used to prepare standards, dilute concentrated samples, or calculate diluted concentrations.</p>
-          <div className="lab-grid-3" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16, marginBottom: 20 }}>
-            {[["Initial Conc. C₁", c1, setC1], ["Initial Volume V₁ (mL)", v1, setV1], ["Final Volume V₂ (mL)", v2, setV2]].map(([label, val, set]) => (
-              <div key={label as string}>
-                <label style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", display: "block", marginBottom: 6 }}>{label as string}</label>
-                <input aria-label={label as string} type="number" min="0" step="any" value={val as string} onChange={e => (set as (v: string) => void)(e.target.value)}
-                  style={{ width: "100%", padding: "10px 14px", borderRadius: 10, border: "2px solid #E2E8F0", fontSize: 14, fontWeight: 600, color: "#0F172A", fontFamily: "inherit", outline: "none", boxSizing: "border-box" }} />
-              </div>
-            ))}
+        <>
+          <h3 className="text-lg font-semibold text-slate-900">
+            Dilution Calculator (C₁V₁ = C₂V₂)
+          </h3>
+          <p>
+            Assume the amount of solute stays constant. V₂ is the total final
+            volume, including the original V₁.
+          </p>
+          <CalculationFields
+            fields={[
+              ["Initial Conc. C₁ (mg/L)", c1, setC1],
+              ["Initial Volume V₁ (mL)", v1, setV1],
+              ["Final Volume V₂ (mL)", v2, setV2],
+            ]}
+          />
+          <p className="text-sm">Final concentration C₂ = C₁ × V₁ ÷ V₂</p>
+          <div
+            role="status"
+            className="rounded-xl bg-blue-50 p-4 text-blue-950 [overflow-wrap:anywhere]"
+          >
+            {dilutionResult ? (
+              <strong className="text-2xl">
+                {formatLabReading(dilutionResult.finalConcentration, 3)} mg/L
+              </strong>
+            ) : (
+              "Enter a non-negative concentration, a positive initial volume and a final volume at least as large as initial volume."
+            )}
           </div>
-          {!dilutionResult && <p role="status">Enter finite values: non-negative concentration, positive initial volume, and final volume at least as large as initial volume.</p>}
-          {dilutionResult && (
-          <div style={{ background: "#EFF6FF", borderRadius: 14, padding: "20px", border: "2px solid #3B82F6", textAlign: "center" }}>
-            <div style={{ fontSize: 32, fontWeight: 900, color: "#1D4ED8" }}>{isNaN(c2) ? "—" : c2.toFixed(3)}</div>
-            <div style={{ fontSize: 13, fontWeight: 700, color: "#1E3A5F", marginTop: 4 }}>Final Concentration C₂</div>
-            <div style={{ fontSize: 11, color: "#5B6B82", marginTop: 6 }}>C₂ = C₁ × V₁ / V₂ = {c1} × {v1} / {v2}</div>
-          </div>
-          )}
-        </div>
+        </>
       )}
 
       {calcType === "bod" && (
-        <div>
-          <h3 style={{ fontSize: 14, fontWeight: 700, color: "#0F172A", marginBottom: 16 }}>BOD₅ Calculation</h3>
-          <p style={{ fontSize: 12, color: "#5B6B82", marginBottom: 20 }}>Biochemical Oxygen Demand over 5 days at 20°C. Key wastewater treatment performance metric.</p>
-          <div className="lab-grid-3" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16, marginBottom: 20 }}>
-            {[["Initial DO (mg/L)", initialDO, setInitialDO], ["Final DO after 5 days (mg/L)", finalDO, setFinalDO], ["Dilution Factor", dilutionFactor, setDilutionFactor]].map(([label, val, set]) => (
-              <div key={label as string}>
-                <label style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", display: "block", marginBottom: 6 }}>{label as string}</label>
-                <input aria-label={label as string} type="number" min="0" step="any" value={val as string} onChange={e => (set as (v: string) => void)(e.target.value)}
-                  style={{ width: "100%", padding: "10px 14px", borderRadius: 10, border: "2px solid #E2E8F0", fontSize: 14, fontWeight: 600, color: "#0F172A", fontFamily: "inherit", outline: "none", boxSizing: "border-box" }} />
-              </div>
-            ))}
+        <>
+          <h3 className="text-lg font-semibold text-slate-900">
+            BOD₅ Calculation
+          </h3>
+          <p>
+            Estimate biochemical oxygen demand from the change in dissolved
+            oxygen (DO). The dilution factor is the reciprocal of the sample
+            fraction.
+          </p>
+          <CalculationFields
+            fields={[
+              ["Initial DO (mg/L)", initialDO, setInitialDO],
+              ["Final DO after 5 days (mg/L)", finalDO, setFinalDO],
+              ["Dilution Factor", dilutionFactor, setDilutionFactor, 1],
+            ]}
+          />
+          <p className="text-sm">
+            Simplified BOD₅ = (initial DO − final DO) × dilution factor
+          </p>
+          <div
+            role="status"
+            className="rounded-xl bg-blue-50 p-4 text-blue-950 [overflow-wrap:anywhere]"
+          >
+            {bodResult ? (
+              <>
+                <strong className="mb-1 block text-2xl">
+                  {formatLabReading(bodResult.mgL)} mg/L
+                </strong>
+                Educational BOD₅ arithmetic estimate
+              </>
+            ) : (
+              "Enter non-negative DO values with final DO no greater than initial DO, and a dilution factor of at least 1."
+            )}
           </div>
-          {!bodResult && <p role="status">Enter finite, non-negative DO values with final DO no greater than initial DO, and a dilution factor of at least 1.</p>}
-          {bodResult && (
-          <div style={{ background: "#F8FAFC", borderRadius: 14, padding: "20px", border: "2px solid #CBD5E1", textAlign: "center" }}>
-            <div style={{ fontSize: 32, fontWeight: 900, color: "#334155" }}>{isNaN(bod) ? "—" : `${bod.toFixed(1)} mg/L`}</div>
-            <div style={{ fontSize: 13, fontWeight: 700, color: "#334155", marginTop: 4 }}>Educational BOD₅ arithmetic estimate</div>
-            <div style={{ fontSize: 11, color: "#5B6B82", marginTop: 6 }}>BOD₅ = (DO_initial − DO_final) × Dilution Factor</div>
-            <div style={{ fontSize: 11, color: "#374151", marginTop: 8 }}>
-              This arithmetic alone is not a valid analytical BOD₅ result or a compliance determination. Method validity, blank/seed corrections, acceptable DO depletion and residual, and applicable regulatory requirements are not evaluated.
-            </div>
-          </div>
-          )}
-        </div>
+          <p className="text-sm">
+            This arithmetic alone is not a valid analytical BOD₅ result or a
+            compliance determination. It omits method validity checks,
+            blank/seed corrections, acceptable DO depletion and residual, and
+            regulatory requirements.
+          </p>
+        </>
       )}
-    </div>
+    </section>
   );
 }
 
 export default function Lab() {
+  const search = useSearch(),
+    params = new URLSearchParams(search);
+  const t = useT();
+  const { link } = guideNavigation(
+    search,
+    typeof window === "undefined" ? undefined : window.location.hostname
+  );
+  const quiz = params.get("quiz") === "1";
+  const activeTab =
+    TABS.find(([id]) => id === params.get("tab"))?.[0] ?? "bench";
+  const session = useJarTrial(activeTab === "bench" && !quiz);
+  const path = (tab: string, practice = false) => {
+    const p = new URLSearchParams(link("/lab").split("?")[1]);
+    if (tab !== "bench") p.set("tab", tab);
+    if (practice) p.set("quiz", "1");
+    return "/lab" + (p.size ? "?" + p : "");
+  };
   usePageMeta({
-    title: "Virtual Lab",
-    description: "Interactive virtual laboratory for water and wastewater operator training.",
-    noindex: true
+    title: "Lab & sampling | Water operator study guide",
+    description:
+      "Run a virtual six-jar test, compare alum doses and practise sampling, chain of custody, QA/QC and lab calculations.",
+    noindex: quiz,
   });
-
-  const [activeTab, setActiveTab] = useState<Tab>("sampling");
-
+  if (quiz)
+    return (
+      <Suspense fallback={<p role="status">Loading…</p>}>
+        <Quiz
+          title="Jar testing and coagulation"
+          currentPath="/lab"
+          immediateQuick10
+          pool={jarQuestions}
+          returnHref={path("bench")}
+          returnLabel="Back to the jar test"
+        />
+      </Suspense>
+    );
   return (
-    <div className="lab-page learning-redesign" style={{ minHeight: "100vh", background: "#F1F5F9", fontFamily: "'Sora', sans-serif" }}>
-      <style>{`
-        .lab-grid-2 > *, .lab-grid-3 > * { min-width: 0; overflow-wrap: anywhere; }
-        @keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
-        @media (max-width: 640px) {
-          .lab-main { padding: 16px 14px 60px !important; }
-          .lab-grid-2 { grid-template-columns: 1fr !important; }
-          .lab-grid-3 { grid-template-columns: 1fr !important; }
-          .lab-card { padding: 20px 16px !important; }
-          .lab-tab-bar { flex-wrap: wrap !important; gap: 6px !important; }
-          .lab-tab-bar button { font-size: 11px !important; padding: 8px 12px !important; }
-        }
-      `}</style>
-
-      <SiteNav currentPath="/lab" />
-
-      <div className="lab-main" style={{ maxWidth: 900, margin: "0 auto", padding: "28px 20px 80px", animation: "fadeUp 0.3s ease both" }}>
-
-        {/* Hero */}
-        <div className="lab-card" style={{ background: "linear-gradient(135deg, #1757B8, #1D4ED8)", borderRadius: 20, padding: "28px 32px", marginBottom: 24, color: "#fff" }}>
-          <h1 style={{ fontSize: 22, fontWeight: 800, margin: "0 0 6px" }}>🔬 Lab & Sampling Module</h1>
-          <p style={{ fontSize: 13, opacity: 0.9, margin: 0, lineHeight: 1.6 }}>
-            Sampling procedures, chain of custody forms, QA/QC controls, parameter reference table, and lab calculators — everything you need for the lab section of your certification exam.
-          </p>
-        </div>
-
-        {/* Tab bar */}
-        <div className="lab-tab-bar" style={{ display: "flex", gap: 8, marginBottom: 20, flexWrap: "wrap" }}>
-          {TABS.map(({ id, label, icon }) => (
-            <button key={id} onClick={() => setActiveTab(id)}
-              style={{ padding: "10px 18px", borderRadius: 20, border: `2px solid ${activeTab === id ? "#0F766E" : "#E2E8F0"}`, background: activeTab === id ? "#CCFBF1" : "#fff", color: activeTab === id ? "#0F766E" : "#64748B", fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", transition: "all 0.15s" }}>
-              {icon} {label}
-            </button>
-          ))}
-        </div>
-
-        {/* Content */}
-        <div key={activeTab} style={{ animation: "fadeUp 0.25s ease both" }}>
-
-          {/* SAMPLING PROCEDURES */}
-          {activeTab === "sampling" && (
-            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-              {SAMPLING_PROCEDURES.map((proc) => (
-                <div key={proc.title} style={{ background: "#fff", borderRadius: 20, padding: "28px", boxShadow: "0 4px 24px rgba(0,0,0,0.07)" }}>
-                  <div style={{ display: "flex", gap: 12, alignItems: "flex-start", marginBottom: 16 }}>
-                    <div style={{ width: 44, height: 44, borderRadius: 12, background: proc.bg, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, flexShrink: 0 }}>{proc.icon}</div>
-                    <div>
-                      <h3 style={{ fontSize: 15, fontWeight: 800, color: "#0F172A", margin: "0 0 4px" }}>{proc.title}</h3>
-                      <div style={{ fontSize: 11, color: proc.color, fontWeight: 600, background: proc.bg, display: "inline-block", padding: "2px 8px", borderRadius: 20 }}>{proc.regulation}</div>
-                    </div>
-                  </div>
-                  <ol style={{ margin: "0 0 16px", paddingLeft: 20 }}>
-                    {proc.steps.map((step, i) => (
-                      <li key={i} style={{ fontSize: 12, color: "#374151", lineHeight: 1.7, marginBottom: 4 }}>{step}</li>
-                    ))}
-                  </ol>
-                  <div style={{ background: "#EFF6FF", borderRadius: 10, padding: "10px 14px", borderLeft: "3px solid #3B82F6" }}>
-                    <span style={{ fontSize: 10, fontWeight: 700, color: "#1D4ED8" }}>💡 EXAM TIP  </span>
-                    <span style={{ fontSize: 11, color: "#1E3A5F" }}>{proc.examTip}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* CHAIN OF CUSTODY */}
-          {activeTab === "coc" && (
-            <div className="lab-content-panel" style={{ background: "#fff", borderRadius: 20, padding: "32px", boxShadow: "0 4px 24px rgba(0,0,0,0.07)" }}>
-              <ChainOfCustody />
-            </div>
-          )}
-
-          {/* QA/QC */}
-          {activeTab === "qaqc" && (
-            <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-              {QAQC_CONTROLS.map((ctrl) => (
-                <div key={ctrl.name} style={{ background: "#fff", borderRadius: 16, padding: "24px", boxShadow: "0 2px 12px rgba(0,0,0,0.05)" }}>
-                  <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 12 }}>
-                    <span style={{ fontSize: 24 }}>{ctrl.icon}</span>
-                    <div>
-                      <div style={{ fontSize: 14, fontWeight: 800, color: "#0F172A" }}>{ctrl.name}</div>
-                      <div style={{ fontSize: 11, color: ctrl.color, fontWeight: 600 }}>{ctrl.frequency}</div>
-                    </div>
-                  </div>
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-                    <div>
-                      <div style={{ fontSize: 10, fontWeight: 700, color: "#5B6B82", marginBottom: 4 }}>PURPOSE</div>
-                      <div style={{ fontSize: 12, color: "#374151" }}>{ctrl.purpose}</div>
-                    </div>
-                    <div>
-                      <div style={{ fontSize: 10, fontWeight: 700, color: "#5B6B82", marginBottom: 4 }}>HOW TO PREPARE</div>
-                      <div style={{ fontSize: 12, color: "#374151" }}>{ctrl.how}</div>
-                    </div>
-                  </div>
-                  <div style={{ marginTop: 12, background: "#F0FDF4", borderRadius: 8, padding: "8px 12px", border: "1px solid #BBF7D0" }}>
-                    <span style={{ fontSize: 10, fontWeight: 700, color: "#15803D" }}>✓ PASS/FAIL: </span>
-                    <span style={{ fontSize: 11, color: "#374151" }}>{ctrl.passFailCriteria}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* PARAMETER REFERENCE */}
-          {activeTab === "parameters" && (
-            <div className="lab-content-panel" style={{ background: "#fff", borderRadius: 20, padding: "28px", boxShadow: "0 4px 24px rgba(0,0,0,0.07)", overflowX: "auto" }}>
-              <h2 style={{ fontSize: 16, fontWeight: 800, color: "#0F172A", margin: "0 0 20px" }}>📊 Ontario Drinking Water & Wastewater Parameter Reference</h2>
-              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 11, minWidth: 800 }}>
-                <thead>
-                  <tr style={{ background: "#F8FAFC" }}>
-                    {["Parameter", "Unit", "MAC", "AO/Target", "Ontario Standard", "Method", "Hold Time", "Preservation", "Container"].map(h => (
-                      <th key={h} style={{ padding: "10px 10px", textAlign: "left", fontWeight: 700, color: "#5B6B82", borderBottom: "2px solid #E2E8F0", fontSize: 10, whiteSpace: "nowrap" }}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {PARAMETERS.map((p, i) => (
-                    <>
-                      <tr key={p.name} style={{ borderBottom: "1px solid #F1F5F9", background: i % 2 === 0 ? "#fff" : "#FAFAFA" }}>
-                        <td style={{ padding: "10px", fontWeight: 700, color: "#0F172A", whiteSpace: "nowrap" }}>{p.name}</td>
-                        <td style={{ padding: "10px", color: "#374151", fontFamily: "monospace" }}>{p.unit}</td>
-                        <td style={{ padding: "10px", color: p.mac !== "—" ? "#DC2626" : "#94A3B8", fontWeight: p.mac !== "—" ? 700 : 400 }}>{p.mac}</td>
-                        <td style={{ padding: "10px", color: "#374151" }}>{p.ao}</td>
-                        <td style={{ padding: "10px", color: "#1D4ED8", fontWeight: 600 }}>{p.ontario}</td>
-                        <td style={{ padding: "10px", color: "#374151" }}>{p.method}</td>
-                        <td style={{ padding: "10px", color: "#374151", whiteSpace: "nowrap" }}>{p.holdTime}</td>
-                        <td style={{ padding: "10px", color: "#374151" }}>{p.preservation}</td>
-                        <td style={{ padding: "10px", color: "#374151" }}>{p.container}</td>
-                      </tr>
-                      <tr key={`${p.name}-note`} style={{ borderBottom: "2px solid #F1F5F9" }}>
-                        <td colSpan={9} style={{ padding: "4px 10px 10px", fontSize: 10, color: "#5B6B82", fontStyle: "italic" }}>
-                          💡 {p.examNote}
-                        </td>
-                      </tr>
-                    </>
+    <QuizWorkspacePage
+      className="process-lab jt-lab"
+      title={t("Lab & sampling", "Laboratoire et échantillonnage")}
+      subtitle={t(
+        "Study guides / Operator lab",
+        "Guides / Laboratoire en anglais"
+      )}
+      currentPath="/lab"
+      navigation={
+        <nav
+          className="pl-nav"
+          aria-label={t("Lab activities", "Activités de laboratoire")}
+        >
+          <div className="pl-switch">
+            {TABS.map(([id, en, fr]) => (
+              <Link
+                key={id}
+                href={path(id)}
+                data-lab-tab={id}
+                aria-current={activeTab === id ? "page" : undefined}
+              >
+                {t(en, fr)}
+              </Link>
+            ))}
+          </div>
+          <Link className="pl-primary" href={path("bench", true)}>
+            <ClipboardCheck />
+            {t("Practice quiz", "Quiz")}
+          </Link>
+        </nav>
+      }
+    >
+      <div className="pl-body" lang="en">
+        {activeTab === "bench" ? (
+          <JarTest session={session} link={link} />
+        ) : (
+          <div key={activeTab} className="lab-page jt-reference">
+            {/* SAMPLING PROCEDURES */}
+            {activeTab === "sampling" && (
+              <section className="grid gap-4" aria-labelledby="sampling-title">
+                <h2
+                  id="sampling-title"
+                  className="text-xl font-semibold text-slate-900"
+                >
+                  Review a sampling record
+                </h2>
+                <p>
+                  Use these checks to interpret practice records. For actual
+                  work, follow the approved sampling plan, instrument
+                  instructions and receiving laboratory’s method.
+                </p>
+                <div className="grid gap-4 lg:grid-cols-2">
+                  {SAMPLING_PROCEDURES.map(proc => (
+                    <article
+                      key={proc.title}
+                      className="lab-content-panel min-w-0 rounded-2xl border border-slate-200 bg-white p-5"
+                    >
+                      <h3 className="text-lg font-semibold text-slate-900">
+                        {proc.title}
+                      </h3>
+                      <ol className="my-4 list-decimal space-y-2 pl-5 leading-relaxed text-slate-700">
+                        {proc.steps.map(step => (
+                          <li key={step}>{step}</li>
+                        ))}
+                      </ol>
+                      <p className="rounded-lg bg-blue-50 p-3 text-sm leading-relaxed text-blue-950">
+                        <strong>Exam tip. </strong>
+                        {proc.examTip}
+                      </p>
+                    </article>
                   ))}
-                </tbody>
-              </table>
-            </div>
-          )}
+                </div>
+              </section>
+            )}
 
-          {/* LAB CALCULATORS */}
-          {activeTab === "calc" && (
-            <div className="lab-content-panel" style={{ background: "#fff", borderRadius: 20, padding: "32px", boxShadow: "0 4px 24px rgba(0,0,0,0.07)" }}>
-              <LabCalculators />
-            </div>
-          )}
-        </div>
+            {/* CHAIN OF CUSTODY */}
+            {activeTab === "coc" && (
+              <div className="lab-content-panel min-w-0 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
+                <ChainOfCustody />
+              </div>
+            )}
+
+            {/* QA/QC */}
+            {activeTab === "qaqc" && (
+              <section className="grid gap-4" aria-labelledby="controls-title">
+                <h2
+                  id="controls-title"
+                  className="text-xl font-semibold text-slate-900"
+                >
+                  Quality assurance and quality control
+                </h2>
+                <p>
+                  Quality assurance sets the plan and acceptance criteria.
+                  Quality controls help test whether the data meet that plan.
+                  Frequencies, limits and corrective actions depend on the
+                  method and project.
+                </p>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {QAQC_CONTROLS.map(([name, question, explanation]) => (
+                    <article
+                      key={name}
+                      className="lab-content-panel min-w-0 rounded-2xl border border-slate-200 bg-white p-5"
+                    >
+                      <h3 className="text-lg font-semibold text-slate-900">
+                        {name}
+                      </h3>
+                      <p className="my-3 font-semibold text-blue-800">
+                        {question}
+                      </p>
+                      <p className="leading-relaxed text-slate-700">
+                        {explanation}
+                      </p>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* PARAMETER REFERENCE */}
+            {activeTab === "parameters" && (
+              <section className="lab-content-panel min-w-0 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
+                <h2
+                  id="parameters-title"
+                  className="text-xl font-semibold text-slate-900"
+                >
+                  Water and wastewater parameter reference
+                </h2>
+                <p className="my-4">
+                  These examples help you read results. Check the approved
+                  method for containers, preservation and holding times.
+                  Regulatory limits depend on the jurisdiction, sample point,
+                  permit and averaging period.
+                </p>
+                <div
+                  role="region"
+                  aria-labelledby="parameters-title"
+                  tabIndex={0}
+                  className="overflow-x-auto rounded-lg focus-visible:outline-2 focus-visible:outline-blue-600"
+                >
+                  <table className="w-full min-w-[660px] border-collapse text-left text-sm leading-relaxed text-slate-700">
+                    <caption className="sr-only">
+                      Example units, methods and interpretation for twelve
+                      common parameters
+                    </caption>
+                    <thead>
+                      <tr className="bg-blue-50 text-blue-950">
+                        {[
+                          "Parameter",
+                          "Example reporting basis",
+                          "Method or report",
+                          "Interpretation",
+                        ].map(h => (
+                          <th key={h} scope="col" className="p-3 font-semibold">
+                            {h}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {PARAMETERS.map(([name, unit, method, note]) => (
+                        <tr
+                          key={name}
+                          className="border-b border-slate-200 align-top even:bg-slate-50"
+                        >
+                          <th
+                            className="p-3 font-semibold text-slate-900"
+                            scope="row"
+                          >
+                            {name}
+                          </th>
+                          <td className="p-3">{unit}</td>
+                          <td className="p-3">{method}</td>
+                          <td className="w-2/5 p-3">{note}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
+
+            {/* LAB CALCULATORS */}
+            {activeTab === "calc" && (
+              <div
+                className="lab-content-panel"
+                style={{
+                  background: "#fff",
+                  borderRadius: 20,
+                  padding: "32px",
+                  boxShadow: "0 4px 24px rgba(0,0,0,0.07)",
+                }}
+              >
+                <LabCalculators />
+              </div>
+            )}
+          </div>
+        )}
       </div>
-    </div>
+    </QuizWorkspacePage>
   );
 }
