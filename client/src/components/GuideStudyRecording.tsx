@@ -29,8 +29,9 @@ export default function GuideStudyRecording({
     email: string;
     key: string;
   } | null>(null);
-  const courses = access.data?.accessibleCourses ?? [];
-  const email = access.data?.email ?? "";
+  const ready = access.isSuccess && !access.isFetching;
+  const courses = ready ? access.data?.accessibleCourses ?? [] : [];
+  const email = ready ? access.data?.email ?? "" : "";
   const courseKey = chooseStudyCourse(
     courses.map(c => c.courseKey),
     preferredCourse,
@@ -40,11 +41,11 @@ export default function GuideStudyRecording({
     courseKey,
     identityKey: email,
     activityType: "process_guide",
-    enabled: !!email && !!courseKey && !access.isError,
+    enabled: ready && !!email && !!courseKey,
     topic,
     unitsCompleted,
   });
-  if (access.isLoading)
+  if (access.isLoading || access.isFetching)
     return (
       <p role="status" className="p-2 text-sm text-slate-600">
         Checking study-hours access…

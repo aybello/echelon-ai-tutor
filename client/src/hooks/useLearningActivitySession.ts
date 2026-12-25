@@ -1,8 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { createTRPCClient, httpLink } from "@trpc/client";
 import superjson from "superjson";
 import type { AppRouter } from "../../../server/routers";
 import { createStudyRecorder, type StudyStatus } from "@/lib/studyRecorder";
+
+// Optional owner permission survives ordinary route cleanup, but a retired
+// account must never dispatch a queued start or final interval with new cookies.
+export const LearningActivityLifetime = createContext<(() => boolean) | undefined>(undefined);
 
 export type LearningActivityType =
   "quiz" | "mock_exam" | "flashcards" | "process_guide" | "ai_tutor";
@@ -18,17 +22,20 @@ type Options = {
 };
 // A separate non-batched transport keeps each final request small and permits it
 // to finish during a page close. The normal verified cookies remain authoritative.
-const delivery = createTRPCClient<AppRouter>({
+const createDelivery = (isCurrent?: () => boolean) => createTRPCClient<AppRouter>({
   links: [
     httpLink({
       url: "/api/trpc",
       transformer: superjson,
-      fetch: (input, init) =>
-        fetch(input, { ...init, credentials: "include", keepalive: true }),
+      fetch: (input, init) => {
+        if (isCurrent?.() === false) return Promise.reject(new Error("Study owner retired"));
+        return fetch(input, { ...init, credentials: "include", keepalive: true });
+      },
     }),
   ],
 });
 export function useLearningActivitySession(options: Options) {
+  const isCurrent = useContext(LearningActivityLifetime);
   const [state, setState] = useState<{
     status: StudyStatus;
     unsavedSeconds: number;
@@ -42,8 +49,10 @@ export function useLearningActivitySession(options: Options) {
       return;
     }
     let disposed = false;
+    const delivery = createDelivery(isCurrent);
     const recorder = createStudyRecorder({
       key: () => crypto.randomUUID(),
+      isCurrent,
       start: (sessionKey, startedAt) =>
         delivery.training.start.mutate({
           sessionKey,
@@ -110,6 +119,7 @@ export function useLearningActivitySession(options: Options) {
     options.activityType,
     options.enabled,
     options.identityKey,
+    isCurrent,
   ]);
   return { ...state, retry: () => retryRef.current() };
 }

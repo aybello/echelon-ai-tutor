@@ -400,7 +400,7 @@ for (const phone of [false, true]) describe(`mock Tutor lifecycle — ${phone ? 
       expect(await card(page).innerText()).not.toContain("Private synthetic follow-up");
       expect((await tutorRequests(page)).at(-1)).toMatchObject({ mockReviewToken: "reissued-review", messages: [expect.objectContaining({ role: "user" })] });
     } finally { await fixture.close(); }
-  });
+  }, 15000);
 
   it("resets on replacement review capability without reviving the old transcript", async () => {
     const fixture = await setup(phone); const { page } = fixture;

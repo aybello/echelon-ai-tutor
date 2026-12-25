@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import QuizWorkspacePage from "@/components/QuizWorkspacePage";
 import GuideStudyRecording from "@/components/GuideStudyRecording";
+import { LabIdentityBoundary } from "@/components/processLab/LabIdentityBoundary";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useGuideProgress, useGuideOverview } from "@/hooks/useGuideProgress";
 import { useT } from "@/lib/siteLanguage";
@@ -109,9 +110,11 @@ export default function ProcessLab() {
 function Lab({ search }: { search: string }) {
   const t = useT(),
     params = new URLSearchParams(search);
+  // The link policy validates the explicit course before applying host defaults.
+  // Do not let a US hostname replace a Canadian originating pass.
+  const context = labLink(search, { course: params.get("course") ?? undefined });
   const { isUS: us, link } = guideNavigation(
-    search,
-    typeof window === "undefined" ? undefined : window.location.hostname
+    context.split("?")[1] ?? ""
   );
   const start = unitIds.find(id => id === params.get("unit"));
   const [plant, setPlant] = useState<PathKey>(
@@ -626,13 +629,31 @@ function Lab({ search }: { search: string }) {
               </a>
             )}
           </div>
-          <GuideStudyRecording
-            topic={
-              active?.title ?? (unit ? name : "Operator lab · " + labels[plant])
-            }
-            preferredCourse={course}
-            unitsCompleted={completed}
-          />
+          <LabIdentityBoundary onRetire={() => ask(false)}>
+            <GuideStudyRecording
+              topic={active?.title ?? (unit ? name : "Operator lab · " + labels[plant])}
+              preferredCourse={course}
+              unitsCompleted={completed}
+            />
+            {tutor && focus && (
+              <Suspense fallback={loading}>
+                <Tutor
+                  question={null}
+                  userAnswer={null}
+                  history={[]}
+                  patternMode={false}
+                  examType={course}
+                  onClose={() => ask(false)}
+                  lab={{
+                    focus,
+                    title: active?.title ?? name,
+                    label: part?.[0] ?? name,
+                    introduction: part?.[1] ?? active?.signal ?? what,
+                  }}
+                />
+              </Suspense>
+            )}
+          </LabIdentityBoundary>
           <p>
             {temporary || sessionOnly
               ? t(
@@ -650,24 +671,6 @@ function Lab({ search }: { search: string }) {
           </p>
         </div>
       </div>
-      {tutor && focus && (
-        <Suspense fallback={loading}>
-          <Tutor
-            question={null}
-            userAnswer={null}
-            history={[]}
-            patternMode={false}
-            examType={course}
-            onClose={() => ask(false)}
-            lab={{
-              focus,
-              title: active?.title ?? name,
-              label: part?.[0] ?? name,
-              introduction: part?.[1] ?? active?.signal ?? what,
-            }}
-          />
-        </Suspense>
-      )}
     </QuizWorkspacePage>
   );
 }

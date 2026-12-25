@@ -24,6 +24,8 @@ type Dependencies = {
   status: (status: StudyStatus, unsaved: number) => void;
   now?: () => number;
   key: () => string;
+  // Captured owner permission, not a mutable replacement account's props.
+  isCurrent?: () => boolean;
 };
 /** One serialized queue. Payload and sequence never change until acknowledged. */
 export function createStudyRecorder(deps: Dependencies) {
@@ -40,17 +42,22 @@ export function createStudyRecorder(deps: Dependencies) {
   let pending: { payload: StudyWrite; complete: boolean } | null = null;
   let interrupted = false,
     blocked = false;
+  const current = () => {
+    if (deps.isCurrent?.() === false) closed = true;
+    return !closed;
+  };
   const report = (status: StudyStatus) =>
     deps.status(
       interrupted ? "interrupted" : status,
       seconds + (pending?.payload.activeSeconds ?? 0)
     );
   async function flush() {
-    if (busy || closed || blocked || !startedAt) return;
+    if (!current() || busy || blocked || !startedAt) return;
     busy = true;
     try {
       if (!started) {
         await deps.start(sessionKey, startedAt, closing);
+        if (!current()) return;
         started = true;
       }
       do {
@@ -69,11 +76,13 @@ export function createStudyRecorder(deps: Dependencies) {
           };
         }
         report("saving");
+        if (!current()) return;
         const result = await deps.write(
           pending.payload,
           pending.complete,
           closing
         );
+        if (!current()) return;
         if (
           result.reason &&
           result.reason !== "duplicate" &&
@@ -88,6 +97,7 @@ export function createStudyRecorder(deps: Dependencies) {
       } while (closing && !closed);
       report(closed ? "ready" : "recording");
     } catch (error) {
+      if (!current()) return;
       const code = (error as { data?: { code?: string } }).data?.code;
       if (["UNAUTHORIZED", "FORBIDDEN", "CONFLICT"].includes(code ?? "")) {
         blocked = true;
@@ -110,7 +120,7 @@ export function createStudyRecorder(deps: Dependencies) {
   }
   return {
     interact() {
-      if (closing || blocked) return;
+      if (!current() || closing || blocked) return;
       lastInteraction = now();
       if (!startedAt) {
         startedAt = now();
@@ -118,7 +128,7 @@ export function createStudyRecorder(deps: Dependencies) {
       }
     },
     tick(visible: boolean) {
-      if (closing || blocked || !startedAt) return;
+      if (!current() || closing || blocked || !startedAt) return;
       if (visible && now() - lastInteraction <= 60000) {
         if (seconds < 300) seconds++;
         else interrupted = true;
@@ -130,7 +140,7 @@ export function createStudyRecorder(deps: Dependencies) {
       return flush();
     },
     get finished() {
-      return closed || blocked;
+      return !current() || blocked;
     },
   };
 }

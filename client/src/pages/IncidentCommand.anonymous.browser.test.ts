@@ -419,7 +419,9 @@ it("keeps the current choice order and allows a written decision to continue off
     expect(order).toHaveLength(3);
     const clock = page.getByRole("timer");
     const before = await clock.innerText();
-    await expect.poll(() => clock.innerText()).not.toBe(before);
+    // The clock ticks once per second; a one-second polling budget races its
+    // first tick on a busy CI worker. Still require a real mounted clock update.
+    await expect.poll(() => clock.innerText(), { timeout: 3500 }).not.toBe(before);
     expect(await options.allTextContents()).toEqual(order);
     for (let i = 0; i < 3; i++) {
       await options.first().click();

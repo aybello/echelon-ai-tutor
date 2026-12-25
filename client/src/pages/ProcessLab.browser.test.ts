@@ -13,6 +13,7 @@ const scripts = new Map<string, string>();
 // storage local to each test and prevent all service or provider calls.
 const fixtures: Record<string, string> = {
   useAuth: "export const useAuth = () => ({user:null,isAuthenticated:false})",
+  LabIdentityBoundary: "export const LabIdentityBoundary = ({children}) => children",
   webglSupport: "export const supportsWebGL2 = () => false",
   useLearningActivitySession:
     'export const useLearningActivitySession = (options) => { if(options.activityType==="ai_tutor"&&options.enabled) throw Error("Double recording"); return {status:"ready",unsavedSeconds:0,retry(){}} }',
@@ -70,7 +71,7 @@ beforeAll(async () => {
           b.onResolve(
             {
               filter:
-                /\/(trpc|useAuth|useLearningActivitySession|webglSupport)$/,
+                /\/(trpc|useAuth|useLearningActivitySession|webglSupport|LabIdentityBoundary)$/,
             },
             args => ({
               path: args.path.split("/").pop()!,
