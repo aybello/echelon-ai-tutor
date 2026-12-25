@@ -1,4 +1,5 @@
 import { Link, useLocation } from "wouter";
+import { useUSExamSchedule } from "@/hooks/useUSExamSchedule";
 import { getStateByCode, US_STREAMS, usCatalogueCourses, usCourseChoiceLabel, usCourseHref } from "@shared/usExamRouting";
 import { US_STATE_NAMES } from "@shared/usStateNames";
 import { getUsFormulaCategories } from "@shared/usFormulaSheets";
@@ -37,6 +38,7 @@ export default function USFormulaPicker({ context }: { context: string }) {
     navigate("/us/formulas" + (next.size ? "?" + next : ""), { replace: true });
   }
   const state = getStateByCode(code);
+  useUSExamSchedule(state?.code);
   const sheets = matchingFormulaSheets(code, stream);
   const reference = state ? "/us/states/" + state.slug + (stream ? "?stream=" + stream : "") + "#exam-details" : "/us/states";
   return <section aria-labelledby="sheet-finder" className="us-sheet-finder">

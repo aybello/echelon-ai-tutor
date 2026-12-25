@@ -1,6 +1,7 @@
 import { listedEdition } from "@/lib/wastewaterOffer";
 import { wastewaterPassHref } from "@shared/wastewaterPaths";
 import { FinderInventory } from "@/hooks/useOperatorInventory";
+import { useUSExamSchedule } from "@/hooks/useUSExamSchedule";
 import { alaskaPondHref, localStudyLesson } from "@/lib/usWastewaterLesson";
 import { wastewaterStudy } from "@/lib/wastewaterStudy";
 import { NOVA_SCOTIA_EXAM_GUIDANCE_URL, NOVA_SCOTIA_PREPARATION_NOTE } from "@shared/novaScotiaPreparation";
@@ -37,6 +38,7 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
   const params = new URLSearchParams(search);
   const isUS = country === "us";
   const state = getStateByCode(params.get("state"));
+  useUSExamSchedule(isUS ? state?.code : undefined);
   // Quebec is a finder province of its own; it is not a WPI/Ontario funnel province.
   const province = (params.get("province")?.toUpperCase() === "QC" ? "qc" : undefined)
     ?? funnelProvince(params.get("province"))?.toLowerCase()

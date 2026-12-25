@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { writeFile } from "node:fs/promises";
 import { z } from "zod";
-import { operatorInventory } from "../shared/operatorInventory";
+import { validatedOperatorCounts } from "./lib/operatorInventoryRefresh";
 import snapshot from "../shared/operatorQuestionCounts.json";
 
 const mode = process.argv[2];
@@ -12,7 +12,6 @@ assert(process.argv.length === 3 && (mode === "--check" || mode === "--write"), 
 const ca = "https://echeloninstitute.ca/api/trpc/";
 const us = "https://echelonpass.com/api/trpc/";
 const positiveCount = z.number().int().positive();
-const product = z.object({ key: z.string().min(1), questionCount: positiveCount });
 const course = z.object({
   courseKey: z.string(),
   totalQuestions: positiveCount,
@@ -28,15 +27,7 @@ async function query(url: string) {
 
 async function availability(base: string) {
   const response = await query(base + "stripe.getCommercialAvailability");
-  const products = z.array(product).nonempty().parse(response.result.data.json.products);
-  const inventory = operatorInventory(products);
-  assert(inventory.live && inventory.banks === products.length, `Unknown or duplicate operator bank at ${base}`);
-  products.sort((a, b) => a.key.localeCompare(b.key));
-  const counts = Object.fromEntries(products.map(p => [p.key, p.questionCount] as const));
-  for (const key of Object.keys(snapshot.counts)) {
-    assert(Object.hasOwn(counts, key), `Missing bank ${key} at ${base}`);
-  }
-  return counts;
+  return validatedOperatorCounts(response.result.data.json.products, snapshot.counts, base);
 }
 
 const [counts, usCounts] = await Promise.all([availability(ca), availability(us)]);

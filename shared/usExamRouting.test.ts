@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { getAllCourses, getCourseByKey } from "./courseRegistry";
 import { classifyAppRoute } from "./appRoutes";
 import { US_STATE_NAMES } from "./usStateNames";
-import { combinedUSWaterPracticeScope, getStateBySlug, getUSProgramCoverage, isSharedProgram, matchedUSCourses, sharedUSCourses, usCatalogueCourses, usCourseHref, type USProgramEvidence, type USStateConfig } from "./usExamRouting";
+import { combinedUSWaterPracticeScope, getStateBySlug, getUSProgramCoverage, isSharedProgram, resolveUSProgram, matchedUSCourses, sharedUSCourses, usCatalogueCourses, usCourseHref, type USProgramEvidence, type USStateConfig } from "./usExamRouting";
 
 const program = (overrides: Partial<USProgramEvidence> = {}): USProgramEvidence => ({
   stream: "water-treatment", examSystem: "wpi-standardized", authorityName: "Synthetic authority", authorityUrl: "https://authority.example.test", localLevels: "Local Grade II corresponds to WPI I", verifiedSharedLevels: [1], note: "Synthetic routing fixture", sources: [{url:"https://authority.example.test/exams",title:"Official exam route",evidence:"Standardized exam and local mapping explicitly confirmed"}], ...overrides,
@@ -284,10 +284,10 @@ describe("follow-up on 41 state exam systems", () => {
     ["kansas", "water-distribution", "wpi-unspecified", "KWEA"],
     ["kansas", "wastewater-collection", "wpi-unspecified", "KWEA"],
     ["iowa", "wastewater-collection", "wpi-unspecified", "IAWEA"],
-    ["arkansas", "wastewater-treatment", "unverified", "recommend"],
+    ["arkansas", "wastewater-treatment", "mixed", "recommend"],
     ["virginia", "water-distribution", "no-separate-state-class", "without a separate distribution class"],
     ["virginia", "wastewater-collection", "no-separate-state-class", "without a separate collection class"],
-    ["maryland", "wastewater-collection", "unverified", "test change"],
+    ["maryland", "wastewater-collection", "state-specific", "test change"],
   ] as const)("does not grant an exam match from limited evidence in %s %s", (slug, stream, system, distinction) => {
     const program = getStateBySlug(slug)!.programs.find(p => p.stream === stream)!;
     expect(program.examSystem).toBe(system);
@@ -334,5 +334,83 @@ describe("State licensing scope and exam providers", () => {
     expect(evidence.note).toContain("ABC Testing");
     expect(getUSProgramCoverage(evidence).hasSharedCourse).toBe(false);
     expect(matchedUSCourses(idaho, stream)).toEqual([]);
+  });
+});
+
+describe("scope of the 28 December 25 exam reviews", () => {
+  const date = new Date("2026-12-25T12:00:00Z");
+  const treatment = "wastewater-treatment";
+  const collection = "wastewater-collection";
+  const cases = [
+    [treatment, "state-specific", "CA FL MD MO NJ NC ND OK TX WV"],
+    [collection, "state-specific", "MD NJ NC ND OK TX WV"],
+    ["water-treatment", "state-specific", "WV"],
+    ["water-distribution", "state-specific", "WV"],
+    [collection, "association-specific", "AR FL MO WA"],
+    [treatment, "mixed", "AR"],
+    ["water-treatment", "unverified", "NY"],
+    ["water-distribution", "unverified", "NY"],
+    [treatment, "unverified", "VT WA"],
+  ] as const;
+  const reviewed = US_STATE_NAMES.flatMap(({ code, slug }) => getStateBySlug(slug)!.programs
+    .filter(p => p.systemReview?.checkedAt === "2026-12-25").map(p => ({ code, p })));
+
+  it("ties all 28 findings to the correct program and primary source without granting shared access", () => {
+    expect(reviewed).toHaveLength(28);
+    for (const [stream, system, states] of cases) {
+      for (const state of states.split(" ")) {
+        const id = state + "/" + stream;
+        const item = reviewed.find(({ code, p }) => code === state && p.stream === stream);
+        expect(item?.p.examSystem, id).toBe(system);
+        const p = item!.p;
+        const review = p.systemReview!;
+        expect(p.sources.some(s => s.url === review.source && s.evidence && s.title), id).toBe(true);
+        expect(review.basis.trim(), id).toBeTruthy();
+        expect(review.unresolved.trim(), id).toBeTruthy();
+        expect(p.verifiedSharedLevels, id).toEqual([]);
+        expect(isSharedProgram(p, date), id).toBe(false);
+        expect(getUSProgramCoverage(p, date).hasSharedCourse, id).toBe(false);
+      }
+    }
+  });
+
+  it("distinguishes licensing requirements from exam forms for the four open programs", () => {
+    const open = reviewed.filter(({ p }) => p.examSystem === "unverified");
+    expect(open).toHaveLength(4);
+    const find = (state: string, stream: string) =>
+      open.find(({ code, p }) => code === state && p.stream === stream)!.p;
+    const ny = find("NY", "water-treatment");
+    expect(ny.note).toContain("six months");
+    expect(ny.note).toContain("Grade D alongside");
+    expect(ny.note).not.toContain("70%");
+    const distribution = find("NY", "water-distribution");
+    expect(distribution.note).toContain("above 1,000");
+    expect(distribution.note).toContain("exactly 1,000 can count");
+    expect(distribution.systemReview?.unresolved).toContain("whether the same form");
+    const vt = find("VT", treatment);
+    expect(vt.note).toContain("under oath");
+    expect(vt.sources.some(s => s.url.endsWith("/03/005/00123"))).toBe(true);
+    expect(vt.sources.some(s => s.url.includes("04-030-012-X"))).toBe(false);
+    const wa = find("WA", treatment);
+    expect(wa.note).toContain("only for Group I OIT");
+    expect(wa.note).toContain("one group above");
+    expect(wa.note).toContain("at least 70%");
+    for (const { p } of open) {
+      const resolved = resolveUSProgram(p, new Date("2027-01-01T06:00:00Z"));
+      expect(resolved.examSystem).toBe("unverified");
+      expect(resolved.verifiedSharedLevels).toEqual([]);
+    }
+  });
+
+  it("retires only the superseded Missouri finding when the treatment exam changes", () => {
+    const mo = getStateBySlug("missouri")!;
+    const before = new Date("2027-01-01T05:59:59Z");
+    const after = new Date("2027-01-01T06:00:00Z");
+    const wastewater = mo.programs.find(p => p.stream === treatment)!;
+    const sewers = mo.programs.find(p => p.stream === collection)!;
+    expect(resolveUSProgram(wastewater, before).systemReview?.basis).toContain("through December 2026");
+    expect(resolveUSProgram(wastewater, after).systemReview).toBeUndefined();
+    expect(resolveUSProgram(wastewater, after).examSystem).toBe("wpi-standardized");
+    expect(resolveUSProgram(sewers, after).systemReview?.basis).toContain("MWEA");
   });
 });

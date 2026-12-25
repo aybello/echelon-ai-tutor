@@ -16,6 +16,7 @@ import LearnerReviews from "@/components/LearnerReviews";
 import { ManagerDashboardExample } from "@/components/HomepageTeams";
 import USProductDemo from "@/components/USProductDemo";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { useUSExamSchedule } from "@/hooks/useUSExamSchedule";
 import { US_STREAMS, sharedUSCourses, usCourseHref, getStateByCode, matchedUSCourses, usCatalogueCourses, selectedUSCatalogueCourse } from "@shared/usExamRouting";
 import { usCataloguePassHref, usCatalogueProduct } from "@/lib/usCoursePass";
 import { formatProductPrice } from "@shared/products";
@@ -40,6 +41,7 @@ export default function USLanding() {
   const search = useSearch();
   const query = new URLSearchParams(search);
   const stateCode = usStateIdentity(query.get("state"))?.code ?? "";
+  useUSExamSchedule(stateCode);
   const streamKey = US_STREAMS.find(item => item.key === query.get("stream"))?.key ?? "";
   const state = US_STATE_NAMES.find(item => item.code === stateCode);
   const catalogueHref = (stream: string) => {

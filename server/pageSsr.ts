@@ -95,6 +95,7 @@ export interface PageMeta {
   hostname?: string;
   usOnly?: boolean;
   requestPath?: string;
+  noStore?: boolean;
   title: string;
   description: string;
   h1: string;
@@ -862,25 +863,45 @@ function buildCoursePageMeta(course: CourseSeoPage, usOffer?: EchelonProduct): P
 
 function buildUSStatePageMeta(state: USStateConfig): PageMeta {
   const { focus, ...meta } = usStateSeo(state);
+  const page = { path: `/us/states/${state.slug}`, ...meta, changefreq: "monthly", priority: "0.6" };
+  const scheduled = state.programs.filter(program => program.scheduledChange);
+  if (!scheduled.length) return { ...page, bodyHtml: buildUSStatePageBody(state, focus) };
+
+  // regionalPageMeta snapshots these getters on each request. Never let a CDN
+  // serve the old grades through the effective instant, even during revalidation.
+  return {
+    ...page,
+    get noStore() {
+      return scheduled.some(program => resolveUSProgram(program).scheduledChange);
+    },
+    get bodyHtml() {
+      return buildUSStatePageBody(state, focus);
+    },
+  };
+}
+
+function buildUSStatePageBody(state: USStateConfig, focus: string): string {
+  const now = new Date();
   const detailsLink = (courseKey: string, displayName: string) => {
     const href = usCourseDetailHref(courseKey, state);
     return href ? `<a href="${escapeHtml(href)}" aria-label="Course details for ${escapeHtml(displayName)}">Course details</a> | ` : "";
   };
   const body = US_STREAMS.map(stream => {
-    const program = resolveUSProgram(state.programs.find(item => item.stream === stream.key)!);
-    const coverage = getUSProgramCoverage(program);
-    const courses = matchedUSCourses(state, stream.key).filter(course => course.courseKey !== "us-texas-class-d-water");
+    const evidence = state.programs.find(item => item.stream === stream.key)!;
+    const program = resolveUSProgram(evidence, now);
+    const coverage = getUSProgramCoverage(program, now);
+    const courses = matchedUSCourses(state, stream.key, now).filter(course => course.courseKey !== "us-texas-class-d-water");
     const independent = independentUSPracticeCourses(state, stream.key)
       .filter(course => !courses.some(match => match.courseKey === course.courseKey));
     // Every listed course uses the same line, whoever writes its exam.
     const choices = [...courses, ...independent].map(course => {
-      const grade = usLocalExamLabel(state, course);
+      const grade = usLocalExamLabel(state, course, now);
       return `<li>${grade ? `<strong>${escapeHtml(grade)}</strong> · ` : ""}${escapeHtml(course.displayName)}: ${detailsLink(course.courseKey, course.displayName)}<a href="${escapeHtml(usCourseHref(course, "practice", state.code)!)}">Practice</a> | <a href="${escapeHtml(usCourseHref(course, "mock", state.code)!)}">Mock exam</a> | <a href="${escapeHtml(usCourseHref(course, "flashcards", state.code)!)}">Flashcards</a></li>`;
     });
     const texasWater = state.code === "TX" && (stream.key === "water-treatment" || stream.key === "water-distribution");
     return `<section><h2>${escapeHtml(stream.label)}</h2>
       <p><strong>Program authority:</strong> ${escapeHtml(program.authorityName || "Not confirmed")}</p>
-      <p><strong>Local levels:</strong> ${escapeHtml(usLocalLevels(program))}</p><p>${escapeHtml(usProgramSummary(state, state.programs.find(item => item.stream === stream.key)!))}</p>
+      <p><strong>Local levels:</strong> ${escapeHtml(usLocalLevels(program))}</p><p>${escapeHtml(usProgramSummary(state, evidence, now))}</p>
       ${coverage.kind === "exam-not-offered" ? `<p>${escapeHtml(coverage.label)}. ${escapeHtml(coverage.note)}</p>` : ""}
       ${program.authorityUrl ? `<p><a href="${escapeHtml(program.authorityUrl)}">Official program information</a></p>` : ""}
       ${choices.length ? `<ul>${choices.join("")}</ul>` : ""}
@@ -890,12 +911,9 @@ function buildUSStatePageMeta(state: USStateConfig): PageMeta {
   const texasClassD = state.code === "TX"
     ? `<section><h2>Texas Class D Water</h2><p>Covers Texas water treatment and water distribution in one combined state-specific course.</p><p>${detailsLink("us-texas-class-d-water", "Texas Class D Water")}<a href="${SITE_URL}/us-texas-class-d-water?country=US&amp;state=TX">Practice</a> | <a href="${SITE_URL}/us-texas-class-d-water-mock?country=US&amp;state=TX">Mock exam</a> | <a href="${SITE_URL}/us-texas-class-d-water-flashcards?country=US&amp;state=TX">Flashcards</a></p></section>`
     : "";
-  return {
-    path: `/us/states/${state.slug}`, ...meta, changefreq: "monthly", priority: "0.6",
-    bodyHtml: `<p>${escapeHtml(focus)}</p><p>Source check: ${US_RESEARCH_CHECKED_DATE}. Echelon Institute is an independent preparation provider and is not affiliated with or endorsed by WPI, ABC, or any state certifying authority. Local grades may not equal WPI class numbers. Your authority's current documents control.</p>${body}${texasClassD}
+  return `<p>${escapeHtml(focus)}</p><p>Source check: ${US_RESEARCH_CHECKED_DATE}. Echelon Institute is an independent preparation provider and is not affiliated with or endorsed by WPI, ABC, or any state certifying authority. Local grades may not equal WPI class numbers. Your authority's current documents control.</p>${body}${texasClassD}
       <h2>Before you register</h2><p>${escapeHtml(usRegistrationCheck(state))}</p>
-      <p><a href="/us/courses?state=${state.code}">View courses and practice</a> or <a href="/us/states">view all states</a>.</p>`,
-  };
+      <p><a href="/us/courses?state=${state.code}">View courses and practice</a> or <a href="/us/states">view all states</a>.</p>`;
 }
 
 /**
@@ -1438,7 +1456,7 @@ export function registerPageSsrRoutes(
             .status(200)
             .set({
               "Content-Type": "text/html; charset=utf-8",
-              "Cache-Control": isDev || blogUnavailable || !hostnameFromAuthority(req.headers.host) ? "no-store" : PUBLIC_SSR_CACHE_CONTROL,
+              "Cache-Control": isDev || blogUnavailable || renderMeta.noStore || !hostnameFromAuthority(req.headers.host) ? "no-store" : PUBLIC_SSR_CACHE_CONTROL,
             })
             .end(html);
         } catch (err) {
