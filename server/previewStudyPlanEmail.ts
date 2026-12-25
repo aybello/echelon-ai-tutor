@@ -1,3 +1,4 @@
+import { leadEmailSite } from "./leadCourse";
 import { MAILING_ADDRESS, renderEchelonEmail } from "./emailDesign";
 import nodemailer, { type Transporter } from "nodemailer";
 import { ENV } from "./_core/env";
@@ -124,6 +125,7 @@ export async function sendPreviewStudyPlanEmail(
   const safeCourse = escapeHtml(courseLabel);
   const inPreview = stage === "in_preview";
   const practiceCta = courseUrl ? "Keep practising" : "View course access";
+  const site = leadEmailSite(offerUrl);
   const practiceUrl = courseUrl ?? offerUrl;
   const resultLabel = inPreview ? "YOUR RESULT SO FAR" : "YOUR PREVIEW RESULT";
   const subheading = inPreview
@@ -150,7 +152,7 @@ export async function sendPreviewStudyPlanEmail(
     `This preview is a study diagnostic, not a prediction of your official exam result.`,
     ``,
     `Echelon Institute`,
-    `https://echeloninstitute.ca`,
+    site.origin,
     MAILING_ADDRESS,
   ].join("\n");
 
@@ -161,6 +163,7 @@ export async function sendPreviewStudyPlanEmail(
     subject: `Your ${courseLabel} study plan`,
     text: textBody,
     html: renderEchelonEmail({
+      lang: site.lang,
       headingHtml: `Your ${safeCourse} study plan`,
       beforeHeadingHtml: `
 
@@ -189,7 +192,7 @@ export async function sendPreviewStudyPlanEmail(
 `,
       footerHtml: `<p style="margin:0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
             This preview is a study diagnostic, not a prediction of your official exam result.<br style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"/>
-            Echelon Institute · <a href="https://echeloninstitute.ca" style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">echeloninstitute.ca</a>
+            Echelon Institute · <a href="${site.origin}" style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">${site.hostname}</a>
 </p>
 
 `,

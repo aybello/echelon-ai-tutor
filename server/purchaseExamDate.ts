@@ -1,7 +1,8 @@
-import { and, eq } from "drizzle-orm";
-import { examDates, purchaseReadColumns, purchases } from "../drizzle/schema";
+import { examDates } from "../drizzle/schema";
+import { activeCheckoutForBuyer } from "./stripe/checkoutIdentity";
+import type { TrpcContext } from "./_core/context";
 import { isSyntheticCustomerEmail } from "../shared/revenueReporting";
-import { normalizeExamDateKey, parseExamCalendarDate, upsertExamDate } from "./examDateRecords";
+import { normalizeExamDateKey, parseExamCalendarDate } from "./examDateRecords";
 import type { Database } from "./stripe/eventLedger";
 
 /**
@@ -12,10 +13,8 @@ import type { Database } from "./stripe/eventLedger";
  * the only way to set one was to find the tracker inside the dashboard, so
  * 20 of 26 recent paying learners had no date and never received a reminder.
  *
- * The buyer's Stripe checkout session id is a secret only they hold (it lives
- * in their own success page URL), the same trust the referral question on that
- * page already relies on. It is enough to prove which purchase this is, so the
- * learner does not need to be signed in yet.
+ * The session ID locates a purchase. The verified buyer identity authorizes
+ * the change, including when a guest signs in with the checkout email.
  *
  * An existing date is never overwritten from here. Changing a date that is
  * already on file requires the verified sign-in path in the dashboard.
@@ -26,7 +25,7 @@ export const MAX_EXAM_DATE_DAYS_AHEAD = 730;
 
 export type PurchaseExamDateResult =
   | { status: "saved"; examDate: string; productKey: string }
-  | { status: "already_set"; examDate: string }
+  | { status: "already_set" }
   | { status: "invalid_date"; reason: string }
   | { status: "purchase_not_found" };
 
@@ -60,20 +59,14 @@ export function validateNewExamDate(
 
 export async function savePurchaseExamDate(
   db: Database,
-  input: { sessionId: string; examDate: string },
+  input: { sessionId: string; examDate: string; identity: Pick<TrpcContext, "user" | "studentEmail"> },
   now: Date = new Date()
 ): Promise<PurchaseExamDateResult> {
   const checked = validateNewExamDate(input.examDate, now);
   if (!checked.ok) return { status: "invalid_date", reason: checked.reason };
 
-  const rows = await db
-    .select(purchaseReadColumns)
-    .from(purchases)
-    .where(eq(purchases.stripeSessionId, input.sessionId))
-    .limit(1);
-  const purchase = rows[0];
-  // Only a real, active purchase may create a reminder record.
-  if (!purchase || purchase.status !== "active" || purchase.refundedAt || isSyntheticCustomerEmail(purchase.email)) {
+  const purchase = await activeCheckoutForBuyer(db, input.identity, input.sessionId, now);
+  if (!purchase || isSyntheticCustomerEmail(purchase.email)) {
     return { status: "purchase_not_found" };
   }
 
@@ -85,15 +78,18 @@ export async function savePurchaseExamDate(
     return { status: "purchase_not_found" };
   }
 
-  const existing = await db
-    .select()
-    .from(examDates)
-    .where(and(eq(examDates.email, key.email), eq(examDates.productKey, key.productKey)))
-    .limit(1);
-  if (existing.length) {
-    return { status: "already_set", examDate: existing[0].examDate.toISOString().slice(0, 10) };
+  // The email/product unique index also protects an existing dashboard date
+  // when a second tab submits between the purchase lookup and this insert.
+  try {
+    await db.insert(examDates).values({
+      ...key, examDate: parseExamCalendarDate(checked.date), courseKey: key.productKey, remindersSent: "[]",
+    });
+  } catch (error) {
+    const failure = error as { code?: string; cause?: { code?: string } } | null;
+    if (failure?.code === "ER_DUP_ENTRY" || failure?.cause?.code === "ER_DUP_ENTRY") {
+      return { status: "already_set" };
+    }
+    throw error;
   }
-
-  await upsertExamDate(db, { ...key, date: checked.date, orgId: null, organizationMemberId: null });
   return { status: "saved", examDate: checked.date, productKey: key.productKey };
 }

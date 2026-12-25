@@ -106,3 +106,18 @@ describe("manager learner access", () => {
     expect(getManagerLearnerCourses("operator@example.test", members)).toEqual([]);
   });
 });
+
+it("opens only a manager's explicit US learner assignment in the US practice context", () => {
+  const email = "us-manager@example.test";
+  const key = "ca-water-treatment-t2";
+  const member = { email, status: "assigned", courseKey: key, courseKeys: [key] };
+  expect(getManagerLearnerCourses(email, [member], [key], true)).toMatchObject([
+    { courseKey: key, quizPath: "/us/practice/ca-water-treatment-t2?country=US" },
+  ]);
+  expect(getManagerLearnerCourses(email, [member], [key], false)).toEqual([]);
+  expect(getManagerLearnerCourses(email, [member], undefined, true)).toEqual([]);
+  expect(getManagerLearnerCourses(email, [{ ...member, courseKeys: null }], [key], true)).toEqual([]);
+  expect(getManagerLearnerCourses(email, [{ ...member, revokedAt: new Date() }], [key], true)).toEqual([]);
+  expect(getManagerLearnerCourses(email, [member], [], true)).toEqual([]);
+  expect(getManagerLearnerCourses(email, [{ ...member, courseKey: "oit", courseKeys: ["oit"] }], ["oit"], true)).toEqual([]);
+});

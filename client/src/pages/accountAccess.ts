@@ -2,7 +2,7 @@ import { regionalWpiStudySearch } from "@/lib/courseNavigation";
 import { getCourseByKey } from "@shared/courseRegistry";
 import { hostnameFromAuthority, siteForHostname } from "@shared/sitePolicy";
 import { getStateByCode, sharedUSCourses, usCourseHref } from "@shared/usExamRouting";
-import { missouriCheckoutState } from "@shared/funnelNavigation";
+import { sharedWpiCheckoutState } from "@shared/funnelNavigation";
 import { waterPracticeForCourse } from "@shared/usWaterPractice";
 import { withUSStudyContext } from "@shared/usStudyContext";
 
@@ -40,10 +40,10 @@ export function sharedWpiStudyLinks(courseKey: string, authority?: string, searc
   };
 }
 
-/** Only recognized local study paths follow the learner through study setup. */
+/** Only listed regional study paths and active shared WPI grades follow the learner through setup. */
 export function waterStudySearch(courseKey: string, authority?: string, state?: string) {
   if (siteForHostname(hostnameFromAuthority(authority))?.region !== "US") return "";
-  const code = waterPracticeForCourse(state, courseKey)?.state ?? missouriCheckoutState(courseKey, state, authority);
+  const code = waterPracticeForCourse(state, courseKey)?.state ?? sharedWpiCheckoutState(courseKey, state, authority);
   return code ? `?country=US&state=${code}` : "";
 }
 

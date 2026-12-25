@@ -111,7 +111,7 @@ import { assessmentActivityRouter } from "./routers/assessmentActivityRouter";
 import { sendContactEmail } from "./email";
 import { trackEvent } from "./analytics";
 import { resolveCourseKey } from "../shared/courseRegistry";
-import { leadCourseSource, resolveLeadCourse } from "./leadCourse";
+import { leadCourseSource, PA_GENERAL_KEY, resolveLeadCourse } from "./leadCourse";
 import { checkoutOrigin, hostnameFromAuthority, siteForHostname } from "../shared/sitePolicy";
 import { ENV } from "./_core/env";
 import { sendPreviewStudyPlanEmail } from "./previewStudyPlanEmail";
@@ -131,8 +131,8 @@ export const studyPlanCaptureInput = z.object({
   // channel. Optional at the gate: demanding it before any value is delivered
   // would cost more leads than it gains.
   phone: z.string().trim().max(32).optional(),
-  // Course keys are at most 22 characters today; 32 matches the column.
-  productKey: z.string().min(1).max(32),
+  // Longer keys must have a lossless mapping in leadCourseSource.
+  productKey: z.union([z.string().min(1).max(32), z.literal(PA_GENERAL_KEY)]),
   score: z.number().int().min(0).max(100),
   correct: z.number().int().min(0).max(500),
   total: z.number().int().min(1).max(500),

@@ -11,7 +11,7 @@ import { randomInt } from "node:crypto";
 import { purchaseReadCurrency } from "../purchaseCurrencySql";
 import { checkoutOrigin, marketingRegion, siteForHostname } from "../../shared/sitePolicy";
 import { managerEmailForContext, resolveManagedOrganization } from "../teams/resolveManagerOrganization";
-import { checkoutIdentityMatches } from "../stripe/checkoutIdentity";
+import { activeCheckoutForBuyer, checkoutIdentityMatches } from "../stripe/checkoutIdentity";
 import { getOperatorReceipt, listOperatorReceipts } from "../stripe/operatorReceipt";
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
@@ -53,7 +53,7 @@ import { hashAnalyticsAnonymousId, trackEvent } from "../analytics";
 import { savePurchaseExamDate } from "../purchaseExamDate";
 import { buildTeamSubscriptionBillingDocumentOptions } from "../stripe/teamBillingDocuments";
 import { assertLearnerStateAllowed } from "../_core/assessmentOnlySession";
-import { buildPricingHref, funnelProvince, individualCheckoutCancelPath, individualCheckoutState, missouriCheckoutState } from "../../shared/funnelNavigation";
+import { buildPricingHref, funnelProvince, individualCheckoutCancelPath, individualCheckoutState, sharedWpiCheckoutState } from "../../shared/funnelNavigation";
 import { hasNovaScotiaProvince, isNovaScotiaCheckoutAllowed } from "../../shared/novaScotiaPreparation";
 import { isPublicUSCheckoutContext } from "../../shared/usStudyContext";
 import { createHiringCheckout } from "../hiring/service";
@@ -242,7 +242,7 @@ export const stripeRouter = router({
       // The cancel path already strips foreign referrers and private query
       // parameters. Keep only a state that actually lists this course.
       const publicStudyState = (code?: string) => stream ? individualCheckoutState(product.key, code)
-        : waterPracticeForCourse(code, product.key)?.state ?? missouriCheckoutState(product.key, code, site.host);
+        : waterPracticeForCourse(code, product.key)?.state ?? sharedWpiCheckoutState(product.key, code, site.host);
       // A no-referrer hint is advisory; it cannot overwrite conflicting trusted
       // public context. Validate before state-page normalization erases duplicates.
       const hintAllowed = !trustedReferrer || isPublicUSCheckoutContext(trustedReferrer, input.studyState);
@@ -377,7 +377,11 @@ export const stripeRouter = router({
           .from(purchases)
           .where(eq(purchases.stripeSessionId, input.sessionId))
           .limit(1);
-        const fulfilledPurchase = existing[0] ?? null;
+        // A matching session reference alone is insufficient. Avoid exposing a
+        // different buyer's expiry or declaring the wrong product ready.
+        const recorded = existing[0];
+        const fulfilledPurchase = recorded && normalizeEmail(recorded.email) === email &&
+          recorded.productKey === productKey ? recorded : null;
         const fulfillmentPending = !fulfilledPurchase;
         const accessExpiresAt = fulfilledPurchase?.accessExpiresAt ?? null;
 
@@ -385,14 +389,14 @@ export const stripeRouter = router({
         // This purchase may be recorded even when its access has ended.
         // Only a verified buyer sees its standing; anonymous receipts confirm payment.
         const purchaseCurrent = identityMatches && fulfilledPurchase
-          ? fulfilledPurchase.status === "active" && (accessExpiresAt === null || accessExpiresAt > new Date())
+          ? fulfilledPurchase.status === "active" && !fulfilledPurchase.refundedAt &&
+            (accessExpiresAt === null || accessExpiresAt > new Date())
           : null;
         // Stripe's signed paid webhook is the only writer for Individual Exam
         // Passes. Guests prove email ownership separately through OTP.
         return { email: identityMatches ? email : "", productKey, paid: true,
           ...(checkout.amountPaidCents === 0 ? { freeOrder: true } : {}),
-          ...(identityMatches && fulfilledPurchase?.status === "active" && !fulfilledPurchase.refundedAt
-            && normalizeEmail(fulfilledPurchase.email) === email && fulfilledPurchase.productKey === productKey
+          ...(identityMatches && fulfilledPurchase && ["active", "expired"].includes(fulfilledPurchase.status) && !fulfilledPurchase.refundedAt
             && checkout.amountPaidCents > 0
             ? { receiptPurchaseId: fulfilledPurchase.id } : {}),
           requiresSignIn: !identityMatches,
@@ -429,7 +433,7 @@ export const stripeRouter = router({
       const now = new Date();
       const productKeys = rows
         .filter((row) =>
-          row.status === "active" &&
+          row.status === "active" && !row.refundedAt &&
           (row.accessExpiresAt == null || row.accessExpiresAt > now),
         )
         .map(r => r.productKey);
@@ -441,33 +445,33 @@ export const stripeRouter = router({
   /** Save the referral source answer for a completed purchase */
   saveReferralSource: publicProcedure
     .input(z.object({
-      sessionId: z.string(),
-      referralSource: z.string().max(128),
+      sessionId: z.string().min(8).max(128),
+      referralSource: z.string().trim().min(1).max(128),
     }))
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
+      assertLearnerStateAllowed(ctx);
       const db = await getDb();
       if (!db) return { success: false };
+      const purchase = await activeCheckoutForBuyer(db, ctx, input.sessionId);
+      if (!purchase) return { success: false };
       await db.update(purchases)
         .set({ referralSource: input.referralSource })
-        .where(eq(purchases.stripeSessionId, input.sessionId));
+        .where(and(eq(purchases.id, purchase.id), eq(purchases.email, purchase.email),
+          eq(purchases.status, "active"), isNull(purchases.refundedAt)));
       return { success: true };
     }),
 
-  /**
-   * Record the learner's exam date straight from the purchase confirmation
-   * page so the study reminder engine has someone to remind. Proof of the
-   * purchase is the checkout session id, as with the referral question above.
-   * It creates a date only when none exists; it never overwrites one.
-   */
+  /** Save an exam date for the verified buyer, leaving existing dates in place. */
   saveExamDate: publicProcedure
     .input(z.object({
       sessionId: z.string().min(8).max(128),
       examDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     }))
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
+      assertLearnerStateAllowed(ctx);
       const db = await getDb();
       if (!db) return { status: "unavailable" as const };
-      const result = await savePurchaseExamDate(db, input);
+      const result = await savePurchaseExamDate(db, { ...input, identity: ctx });
       if (result.status === "saved") {
         await trackEvent("exam_date_set", {
           productKey: result.productKey,

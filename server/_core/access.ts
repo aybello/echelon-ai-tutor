@@ -180,6 +180,7 @@ export async function resolveEntitlementsByEmail(
     .select({
       productKey: purchases.productKey,
       status: purchases.status,
+      refundedAt: purchases.refundedAt,
       accessExpiresAt: purchases.accessExpiresAt,
     })
     .from(purchases)
@@ -188,7 +189,7 @@ export async function resolveEntitlementsByEmail(
   // Preserve historic behaviour: missing status counts as active
   const activePurchaseKeys = purchaseRows
     .filter((r) =>
-      (!r.status || PURCHASE_ACCESS_STATUSES.has(r.status)) &&
+      !r.refundedAt && (!r.status || PURCHASE_ACCESS_STATUSES.has(r.status)) &&
       (r.accessExpiresAt == null || r.accessExpiresAt > now),
     )
     .map((r) => r.productKey);

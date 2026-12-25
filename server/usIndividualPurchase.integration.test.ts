@@ -6,6 +6,8 @@ import { MySqlDialect } from "drizzle-orm/mysql-core";
 import { purchaseEmailOutbox, purchases, questions, stripeEventLog, type InsertPurchase } from "../drizzle/schema";
 import { getFormulaStudyLinks } from "../client/src/lib/courseNavigation";
 import { otpSuccessDestination, purchasedCourseNavigation } from "../client/src/pages/accountAccess";
+import { auditUSCatalogue } from "../scripts/audit-us-catalogue";
+import { wastewaterVersion } from "../shared/wastewaterPaths";
 import { getCourseByKey } from "../shared/courseRegistry";
 import { buildPricingHref, readPricingSelection } from "../shared/funnelNavigation";
 import { ALL_PRODUCTS, productCurrency, US_SHARED_WPI_PRICES } from "../shared/products";
@@ -175,6 +177,81 @@ afterEach(() => {
 });
 
 describe("Individual passes on echelonpass.com", () => {
+  it.each([
+    ["2026-12-25T00:00:00Z", 314],
+    ["2027-01-01T06:00:00Z", 325],
+  ] as const)("keeps the displayed USD offer and state through every listed checkout at %s", async (date, placements) => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(date));
+    // Simulate the existing release flag only in this isolated fixture.
+    vi.stubEnv("US_WASTEWATER_RELEASE", wastewaterVersion);
+    fixture();
+    const rows = auditUSCatalogue();
+    const seen = new Set<string>();
+    let checked = 0;
+    for (const row of rows) for (const offer of row.products) {
+      const label = row.code + "/" + row.stream + "/" + offer.key;
+      const { params } = await checkout(offer.key, origin, origin + offer.pass, row.code);
+      const formatted = "US$" + params.line_items[0].price_data.unit_amount / 100;
+      expect(formatted, label).toBe(offer.price);
+      expect(params.line_items[0].price_data.currency, label).toBe("usd");
+      expect(params.metadata, label).toMatchObject({ checkout_site: "US", checkout_state: row.code, product_key: offer.key });
+      const cancel = new URL(params.cancel_url);
+      expect(cancel.origin, label).toBe(origin);
+      expect(cancel.searchParams.get("state"), label).toBe(row.code);
+      expect(cancel.searchParams.get("usProduct") ?? cancel.searchParams.get("product"), label).toBe(offer.key);
+      const success = new URL(params.success_url);
+      expect(success.origin, label).toBe(origin);
+      const course = getCourseByKey(offer.key)!;
+      if (course.examFamily === "us-wpi" || course.examFamily === "western" || offer.key.startsWith("us-ww-")) {
+        expect(success.searchParams.get("studyState"), label).toBe(row.code);
+        // Repeat without Referer. The validated client selection alone must
+        // preserve the state and can never override the billing region.
+        const hidden = (await checkout(offer.key, origin, undefined, row.code)).params;
+        expect(hidden.metadata.checkout_state, label).toBe(row.code);
+        expect(hidden.line_items[0].price_data.currency, label).toBe("usd");
+        expect(hidden.success_url, label).toBe(params.success_url);
+      }
+      seen.add(offer.key);
+      checked++;
+    }
+    expect(seen.size).toBe(155);
+    expect(checked).toBe(placements);
+  }, 30000);
+
+  it("retains receipt access only for the verified buyer of an expired pass", async () => {
+    const { orders } = fixture(["us-class1-water"]);
+    const { session } = await checkout("us-class1-water");
+    expect(await deliver(session)).toBe(200);
+    Object.assign(orders[0], { id: 145, status: "expired" });
+    const lookup = { sessionId: session.id };
+    expect(await caller(buyer).verifySession(lookup)).toMatchObject({
+      receiptPurchaseId: 145, purchaseCurrent: false, unlockedExamTypes: [],
+    });
+    expect(await caller("other@example.test").verifySession(lookup)).not.toHaveProperty("receiptPurchaseId");
+  });
+
+  it.each(["buyer", "course", "refund"])("withholds current access when the fulfillment record disagrees about the %s", async mismatch => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-07-01T00:00:00Z"));
+    const { orders } = fixture(["us-class1-water"]);
+    const { session } = await checkout("us-class1-water");
+    expect(await deliver(session)).toBe(200);
+    expect(orders).toHaveLength(1);
+    if (mismatch === "buyer") orders[0].email = "different@example.test";
+    if (mismatch === "course") orders[0].productKey = "us-class1-water-dist";
+    if (mismatch === "refund") orders[0].refundedAt = new Date();
+
+    const result = await caller(buyer).verifySession({ sessionId: session.id });
+    expect(result).toMatchObject({ paid: true, unlockedExamTypes: [],
+      fulfillmentPending: mismatch !== "refund", purchaseCurrent: mismatch === "refund" ? false : null });
+    expect(result).not.toHaveProperty("receiptPurchaseId");
+    if (mismatch !== "refund") expect(result.accessExpiresAt).toBeNull();
+    const access = await resolveEntitlementsByEmail(buyer);
+    expect(access.unlockedExamTypes).not.toContain("us-class1-water");
+    expect(orders).toHaveLength(1);
+  });
+
   it("creates every released US and shared WPI cart in USD with course-specific returns", async () => {
     fixture();
     const live = await caller().getCommercialAvailability();

@@ -28,10 +28,10 @@ vi.mock("@/lib/trpc", () => ({
 }));
 import { getCourseByKey } from "@shared/courseRegistry";
 import { US_COMMERCIAL_RELEASE_KEYS } from "@shared/usCommercialRelease";
-import Account from "./Account";
+import { AccountContent as Account } from "./Account";
 const accountSource = readFileSync(new URL("./Account.tsx", import.meta.url), "utf8");
 const teamSource = readFileSync(new URL("./OrgDashboard.tsx", import.meta.url), "utf8");
-const render = () => renderToStaticMarkup(createElement(Account));
+const render = () => renderToStaticMarkup(createElement(Account, { isCurrent: () => true, returning: false }));
 
 beforeEach(() => {
   state.search = "billing=personal"; state.oauth = false; state.otp = "dual-owner@example.test"; state.manager = true;

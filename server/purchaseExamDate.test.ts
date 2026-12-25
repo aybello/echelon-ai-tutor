@@ -1,6 +1,8 @@
+import type { InsertExamDate } from "../drizzle/schema";
 import { describe, expect, it, vi } from "vitest";
 import { MAX_EXAM_DATE_DAYS_AHEAD, savePurchaseExamDate, validateNewExamDate } from "./purchaseExamDate";
 
+const identity = { user: null, studentEmail: "learner@example.com" };
 const NOW = new Date("2026-10-10T15:00:00.000Z");
 
 function dateOffset(days: number): string {
@@ -41,22 +43,18 @@ describe("validateNewExamDate", () => {
   });
 });
 
-/**
- * A small stand-in for the database. select() answers the purchase lookup
- * first and the existing date lookup second, in the order the code asks.
- */
+/** Model the unique email/product index. No duplicate write may replace a date. */
 function fakeDb(opts: { purchase?: Record<string, unknown> | null; existingDate?: Date | null }) {
-  const answers: unknown[][] = [
-    opts.purchase ? [opts.purchase] : [],
-    opts.existingDate ? [{ examDate: opts.existingDate }] : [],
-  ];
-  const execute = vi.fn(async () => undefined);
+  let date = opts.existingDate;
+  const insertDate = vi.fn(async (value: InsertExamDate) => {
+    if (date) throw { cause: { code: "ER_DUP_ENTRY" } };
+    date = value.examDate;
+  });
   const db = {
-    select: () => ({ from: () => ({ where: () => ({ limit: async () => answers.shift() ?? [] }) }) }),
-    execute,
-    delete: vi.fn(),
+    select: () => ({ from: () => ({ where: () => ({ limit: async () => opts.purchase ? [opts.purchase] : [] }) }) }),
+    insert: () => ({ values: insertDate }),
   };
-  return { db: db as any, execute };
+  return { db: db as any, insertDate, savedDate: () => date };
 }
 
 const activePurchase = {
@@ -68,64 +66,100 @@ const activePurchase = {
 
 describe("savePurchaseExamDate", () => {
   it("saves a new date for an active purchase and keys it to the normalised email", async () => {
-    const { db, execute } = fakeDb({ purchase: activePurchase });
-    const result = await savePurchaseExamDate(db, { sessionId: "cs_live_abc12345", examDate: dateOffset(40) }, NOW);
+    const { db, insertDate } = fakeDb({ purchase: activePurchase });
+    const result = await savePurchaseExamDate(db, { identity, sessionId: "cs_live_abc12345", examDate: dateOffset(40) }, NOW);
     expect(result.status).toBe("saved");
-    expect(execute).toHaveBeenCalledTimes(1);
+    expect(insertDate).toHaveBeenCalledWith({
+      email: "learner@example.com", productKey: "oit", courseKey: "oit",
+      examDate: new Date(dateOffset(40) + "T12:00:00Z"), remindersSent: "[]",
+    });
   });
 
   it("returns the productKey it saved against so analytics can attribute it", async () => {
     const { db } = fakeDb({ purchase: activePurchase });
-    const result = await savePurchaseExamDate(db, { sessionId: "cs_live_abc12345", examDate: dateOffset(40) }, NOW);
+    const result = await savePurchaseExamDate(db, { identity, sessionId: "cs_live_abc12345", examDate: dateOffset(40) }, NOW);
     expect(result).toMatchObject({ status: "saved", productKey: "oit" });
   });
 
   it("never overwrites a date already on file", async () => {
-    const { db, execute } = fakeDb({ purchase: activePurchase, existingDate: new Date("2026-12-01T12:00:00.000Z") });
-    const result = await savePurchaseExamDate(db, { sessionId: "cs_live_abc12345", examDate: dateOffset(40) }, NOW);
-    expect(result).toEqual({ status: "already_set", examDate: "2026-12-01" });
-    expect(execute).not.toHaveBeenCalled();
+    const existingDate = new Date("2026-12-01T12:00:00.000Z");
+    const { db, savedDate } = fakeDb({ purchase: activePurchase, existingDate });
+    const result = await savePurchaseExamDate(db, { identity, sessionId: "cs_live_abc12345", examDate: dateOffset(40) }, NOW);
+    expect(result).toEqual({ status: "already_set" });
+    expect(savedDate()).toBe(existingDate);
+  });
+
+  it("creates at most one date when two tabs submit together", async () => {
+    const { db, savedDate } = fakeDb({ purchase: activePurchase });
+    const results = await Promise.all([30, 40].map(days =>
+      savePurchaseExamDate(db, { identity, sessionId: "cs_test_concurrent", examDate: dateOffset(days) }, NOW)));
+    expect(results.map(result => result.status).sort()).toEqual(["already_set", "saved"]);
+    const saved = results.find(result => result.status === "saved");
+    expect(savedDate()?.toISOString().slice(0, 10)).toBe(saved?.examDate);
+  });
+
+  it("does not mistake a storage failure for an existing date", async () => {
+    const { db, insertDate } = fakeDb({ purchase: activePurchase });
+    insertDate.mockRejectedValueOnce(new Error("write unavailable"));
+    await expect(savePurchaseExamDate(db, { identity, sessionId: "cs_test_failed", examDate: dateOffset(40) }, NOW))
+      .rejects.toThrow("write unavailable");
   });
 
   it("rejects an invalid date before touching the database", async () => {
-    const { db, execute } = fakeDb({ purchase: activePurchase });
-    const result = await savePurchaseExamDate(db, { sessionId: "cs_live_abc12345", examDate: dateOffset(-30) }, NOW);
+    const { db, insertDate } = fakeDb({ purchase: activePurchase });
+    const result = await savePurchaseExamDate(db, { identity, sessionId: "cs_live_abc12345", examDate: dateOffset(-30) }, NOW);
     expect(result.status).toBe("invalid_date");
-    expect(execute).not.toHaveBeenCalled();
+    expect(insertDate).not.toHaveBeenCalled();
   });
 
   it("does nothing when the session id matches no purchase", async () => {
-    const { db, execute } = fakeDb({ purchase: null });
-    const result = await savePurchaseExamDate(db, { sessionId: "cs_live_unknown1", examDate: dateOffset(40) }, NOW);
+    const { db, insertDate } = fakeDb({ purchase: null });
+    const result = await savePurchaseExamDate(db, { identity, sessionId: "cs_live_unknown1", examDate: dateOffset(40) }, NOW);
     expect(result.status).toBe("purchase_not_found");
-    expect(execute).not.toHaveBeenCalled();
+    expect(insertDate).not.toHaveBeenCalled();
+  });
+
+  it.each([null, "other@example.com"])("hides existing dates from a non-owner (%s)", async studentEmail => {
+    const { db, insertDate } = fakeDb({ purchase: activePurchase, existingDate: NOW });
+    const result = await savePurchaseExamDate(db, {
+      identity: { user: null, studentEmail }, sessionId: "cs_test_purchase", examDate: dateOffset(5),
+    }, NOW);
+    expect(result).toEqual({ status: "purchase_not_found" });
+    expect(insertDate).not.toHaveBeenCalled();
+  });
+
+  it("refuses an elapsed purchase even while the status still says active", async () => {
+    const { db, insertDate } = fakeDb({ purchase: { ...activePurchase, accessExpiresAt: NOW } });
+    const result = await savePurchaseExamDate(db, { identity, sessionId: "cs_test_purchase", examDate: dateOffset(5) }, NOW);
+    expect(result.status).toBe("purchase_not_found");
+    expect(insertDate).not.toHaveBeenCalled();
   });
 
   it("refuses a refunded purchase", async () => {
-    const { db, execute } = fakeDb({ purchase: { ...activePurchase, refundedAt: new Date("2026-10-09T00:00:00Z") } });
-    const result = await savePurchaseExamDate(db, { sessionId: "cs_live_abc12345", examDate: dateOffset(40) }, NOW);
+    const { db, insertDate } = fakeDb({ purchase: { ...activePurchase, refundedAt: new Date("2026-10-09T00:00:00Z") } });
+    const result = await savePurchaseExamDate(db, { identity, sessionId: "cs_live_abc12345", examDate: dateOffset(40) }, NOW);
     expect(result.status).toBe("purchase_not_found");
-    expect(execute).not.toHaveBeenCalled();
+    expect(insertDate).not.toHaveBeenCalled();
   });
 
   it("refuses a purchase that is not active", async () => {
-    const { db, execute } = fakeDb({ purchase: { ...activePurchase, status: "disputed" } });
-    const result = await savePurchaseExamDate(db, { sessionId: "cs_live_abc12345", examDate: dateOffset(40) }, NOW);
+    const { db, insertDate } = fakeDb({ purchase: { ...activePurchase, status: "disputed" } });
+    const result = await savePurchaseExamDate(db, { identity, sessionId: "cs_live_abc12345", examDate: dateOffset(40) }, NOW);
     expect(result.status).toBe("purchase_not_found");
-    expect(execute).not.toHaveBeenCalled();
+    expect(insertDate).not.toHaveBeenCalled();
   });
 
   it("refuses automated test purchases so synthetic rows never create reminders", async () => {
-    const { db, execute } = fakeDb({ purchase: { ...activePurchase, email: "reliability-1@echelon.test" } });
-    const result = await savePurchaseExamDate(db, { sessionId: "cs_live_abc12345", examDate: dateOffset(40) }, NOW);
+    const { db, insertDate } = fakeDb({ purchase: { ...activePurchase, email: "reliability-1@echelon.test" } });
+    const result = await savePurchaseExamDate(db, { identity: { user: null, studentEmail: "reliability-1@echelon.test" }, sessionId: "cs_live_abc12345", examDate: dateOffset(40) }, NOW);
     expect(result.status).toBe("purchase_not_found");
-    expect(execute).not.toHaveBeenCalled();
+    expect(insertDate).not.toHaveBeenCalled();
   });
 
   it("does nothing for a product with no exam course", async () => {
-    const { db, execute } = fakeDb({ purchase: { ...activePurchase, productKey: "not-a-real-course" } });
-    const result = await savePurchaseExamDate(db, { sessionId: "cs_live_abc12345", examDate: dateOffset(40) }, NOW);
+    const { db, insertDate } = fakeDb({ purchase: { ...activePurchase, productKey: "not-a-real-course" } });
+    const result = await savePurchaseExamDate(db, { identity, sessionId: "cs_live_abc12345", examDate: dateOffset(40) }, NOW);
     expect(result.status).toBe("purchase_not_found");
-    expect(execute).not.toHaveBeenCalled();
+    expect(insertDate).not.toHaveBeenCalled();
   });
 });

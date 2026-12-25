@@ -79,9 +79,11 @@ vi.mock("@/lib/trpc", () => ({
   }) }) }),
 }));
 
-import Account from "./Account";
+import { AccountContent } from "./Account";
+const Account = () => AccountContent({ isCurrent: () => true, returning: false });
 import OtpLogin from "./OtpLogin";
-import PurchaseSuccess from "./PurchaseSuccess";
+import { PurchaseConfirmation } from "./PurchaseSuccess";
+const PurchaseSuccess = () => PurchaseConfirmation({ isCurrent: () => true, returning: false });
 import { clearIdentityCookies } from "../../../server/_core/logout";
 import { COOKIE_NAME } from "@shared/const";
 
@@ -359,6 +361,22 @@ describe("canonical purchased-course destinations", () => {
       }
     },
   );
+
+  it("keeps Alaska timing on guest checkout, authenticated return and setup for a shared WPI pass", () => {
+    const productKey = "wpi-class2-water-coll";
+    const course = getCourseByKey(productKey)!;
+    window.location.host = "echelonpass.com";
+    window.location.search = "?session_id=cs_fixture&studyState=AK";
+    const guest = verifiedPurchase({ productKey, requiresSignIn: true, email: "" });
+    for (const path of [course.quizPath, course.mockExamPath]) {
+      expect(guest).toContain(encodeURIComponent(path + "?country=US&state=AK"));
+    }
+    expect(guest).toContain(`href="/activate/${productKey}?country=US&amp;state=AK"`);
+    window.location.search = "?session_id=cs_fixture&studyState=TX";
+    expect(verifiedPurchase({ productKey, requiresSignIn: true, email: "" })).not.toContain("state%3DTX");
+    expect(verifiedPurchase({ productKey, requiresSignIn: false, purchaseCurrent: true, checkoutState: "AK" }))
+      .toContain(course.mockExamPath + "?country=US&amp;state=AK");
+  });
 
   it("drops early, duplicate, off-site and mismatched Missouri return hints", () => {
     const host = "echelonpass.com";

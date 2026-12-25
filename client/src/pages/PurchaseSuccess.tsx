@@ -7,20 +7,28 @@ import { useT } from "@/lib/siteLanguage";
 import { ManagerDraft } from "@/components/adoption/ManagerDraft";
 import { EmployerProfile } from "@/components/adoption/EmployerProfile";
 import { SessionBoundary } from "@/components/adoption/SessionBoundary";
+import { PersonalBillingSession, type BillingLifetime } from "@/components/PersonalBillingSession";
 import { ReceiptDownload } from "@/components/OperatorReceipts";
 import { useEffect, useState } from "react";
-import { Link } from "wouter";
+import { Link, useSearch } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import LandingNav from "@/components/LandingNav";
 import PurchaseExamDatePrompt from "@/components/PurchaseExamDatePrompt";
 import { adsMeasurement } from "@/lib/googleAds";
-import { missouriCheckoutState } from "@shared/funnelNavigation";
+import { sharedWpiCheckoutState } from "@shared/funnelNavigation";
 import { waterPracticeForCourse } from "@shared/usWaterPractice";
 import { purchasedCourseNavigation } from "./accountAccess";
 import { wastewaterEdition, wastewaterPassName, wastewaterStreamForProduct } from "@shared/wastewaterPaths";
 
 export default function PurchaseSuccess() {
+  const search = useSearch();
+  return <PersonalBillingSession key={search}>
+    {session => <PurchaseConfirmation {...session} />}
+  </PersonalBillingSession>;
+}
+
+export function PurchaseConfirmation({ isCurrent }: BillingLifetime) {
   const tr = useT();
   usePageMeta({
     title: tr("Purchase Successful", "Achat réussi"),
@@ -29,7 +37,8 @@ export default function PurchaseSuccess() {
   });
 
   const params = new URLSearchParams(window.location.search);
-  const sessionId = params.get("session_id") ?? "";
+  const sessions = params.getAll("session_id");
+  const sessionId = sessions.length === 1 ? sessions[0] : "";
 
   const [email, setEmail] = useState<string>("");
   const [requiresSignIn, setRequiresSignIn] = useState(true);
@@ -54,6 +63,7 @@ export default function PurchaseSuccess() {
   // Verify the session while Stripe's signed webhook records the purchase.
   const verifySession = trpc.stripe.verifySession.useMutation({
     onSuccess: (data) => {
+      if (!isCurrent()) return;
       // A transient server/Stripe failure must not erase a payment already
       // confirmed on this page or imply that the customer should pay again.
       if (!data.paid) {
@@ -62,8 +72,8 @@ export default function PurchaseSuccess() {
         return;
       }
       setVerificationFailed(false);
-      if (data.paid && data.email) {
-        setEmail(data.email);
+      setEmail(data.requiresSignIn ? "" : data.email);
+      if (!data.requiresSignIn && data.email) {
         try {
           localStorage.setItem("echelon_trial_email", data.email);
         } catch {
@@ -75,7 +85,7 @@ export default function PurchaseSuccess() {
       const hints = params.getAll("studyState");
       const hint = data.requiresSignIn && hints.length === 1 ? hints[0] : undefined;
       const guestState = stream ? wastewaterEdition(stream, hint)?.code : waterPracticeForCourse(hint, data.productKey)?.state
-        ?? missouriCheckoutState(data.productKey, hint, window.location.host);
+        ?? sharedWpiCheckoutState(data.productKey, hint, window.location.host);
       setCheckoutState(data.checkoutState ?? guestState);
       setVerified(data.paid);
       setRequiresSignIn(data.requiresSignIn);
@@ -89,6 +99,7 @@ export default function PurchaseSuccess() {
       if (!data.fulfillmentPending) adsMeasurement()?.recordPurchase(data.adsConversion);
     },
     onError: () => {
+      if (!isCurrent()) return;
       setVerificationFailed(true);
       setVerifying(false);
     },
@@ -288,12 +299,12 @@ export default function PurchaseSuccess() {
             {/* Exam date: lets the reminder engine reach this learner. Only
                 shown once the purchase is recorded, because the date is
                 attached to that record. */}
-            {!wastewater && !fulfillmentPending && (requiresSignIn || showCurrent) && stripeSessionId && <PurchaseExamDatePrompt sessionId={stripeSessionId} />}
+            {!wastewater && !fulfillmentPending && showCurrent && stripeSessionId && <PurchaseExamDatePrompt sessionId={stripeSessionId} />}
 
             {showCurrent && email && !fulfillmentPending && <div className="my-4 text-left"><EmployerProfile key={email} compact /></div>}
 
             {/* How did you hear about us */}
-            {!referralSubmitted ? (
+            {showCurrent && !fulfillmentPending && stripeSessionId && (!referralSubmitted ? (
               <div style={{ background: "#F8FAFC", border: "1px solid #E2E8F0", borderRadius: 12, padding: "16px", marginBottom: 16, textAlign: "left" }}>
                 <div style={{ fontSize: 12, fontWeight: 700, color: "#475569", marginBottom: 10, textTransform: "uppercase", letterSpacing: "0.06em" }}>
                   {tr("Quick question", "Petite question")}
@@ -305,12 +316,12 @@ export default function PurchaseSuccess() {
                   {["Instagram", "Facebook", "Google Search", "My employer", "Word of mouth / colleague", "LinkedIn", "Other"].map(option => (
                     <button
                       key={option}
+                      disabled={saveReferral.isPending}
                       onClick={() => {
                         setReferralSource(option);
-                        setReferralSubmitted(true);
-                        if (stripeSessionId) {
-                          saveReferral.mutate({ sessionId: stripeSessionId, referralSource: option });
-                        }
+                        saveReferral.mutate({ sessionId: stripeSessionId, referralSource: option }, {
+                          onSuccess: data => setReferralSubmitted(data.success),
+                        });
                       }}
                       style={{
                         padding: "8px 12px",
@@ -329,13 +340,16 @@ export default function PurchaseSuccess() {
                       {({ "Google Search": tr("Google Search", "Recherche Google"), "My employer": tr("My employer", "Mon employeur"), "Word of mouth / colleague": tr("Word of mouth / colleague", "Bouche-à-oreille / collègue"), "Other": tr("Other", "Autre") } as Record<string, string>)[option] ?? option}
                     </button>
                   ))}
+                  {(saveReferral.isError || saveReferral.data?.success === false) && <p role="alert">
+                    {tr("We couldn’t save your answer. Please try again.", "Nous n’avons pas pu enregistrer votre réponse. Veuillez réessayer.")}
+                  </p>}
                 </div>
               </div>
             ) : (
               <div style={{ fontSize: 13, color: "#16A34A", fontWeight: 600, marginBottom: 16 }}>
                 {tr("✓ Thanks for letting us know!", "✓ Merci de nous l’avoir indiqué!")}
               </div>
-            )}
+            ))}
 
             <div style={{ fontSize: 12, color: "#475569", lineHeight: 1.6 }}>
               {tr("Questions? Email", "Des questions ? Écrivez à")}{" "}

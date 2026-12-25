@@ -59,7 +59,8 @@ beforeAll(async () => {
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import {createRoot} from "react-dom/client";
       import {QueryClient,QueryClientProvider} from "@tanstack/react-query";
-      import Account from "./client/src/pages/Account";
+      import {AccountContent} from "./client/src/pages/Account";
+      const Account = () => <AccountContent isCurrent={() => true} returning={false} />;
       import OtpLogin from "./client/src/pages/OtpLogin";
       import StudentDashboard from "./client/src/pages/StudentDashboard";
       const Page = location.pathname === "/account" ? Account : location.pathname === "/login/otp" ? OtpLogin : StudentDashboard;

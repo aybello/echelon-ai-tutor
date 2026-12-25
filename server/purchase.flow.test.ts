@@ -82,6 +82,7 @@ function setSession(overrides: Record<string, unknown>) {
 // ── In-memory DB mock ─────────────────────────────────────────────────────────
 
 type PurchaseRow = {
+  status?: string;
   id: number;
   userId: number | null;
   email: string;
@@ -593,14 +594,29 @@ describe("stripe.checkAccess", () => {
   });
 });
 
-describe("stripe.saveReferralSource", () => {
-  it("saves the referral source without error", async () => {
-    const caller = appRouter.createCaller(makeCtx());
-    const result = await caller.stripe.saveReferralSource({
-      sessionId: "cs_test_ref",
-      referralSource: "Reddit",
+describe("post-checkout learner changes", () => {
+  const sessionId = "cs_test_ref";
+  const buyer = "buyer@example.com";
+  beforeEach(() => {
+    mockPurchases.push({
+      id: 4, userId: null, email: buyer, productKey: "us-class1-water", productName: "US Class I",
+      amountCAD: 12900, stripeSessionId: sessionId, stripePaymentIntentId: "pi_test",
+      status: "active", phone: null, referralSource: null, accessExpiresAt: null, createdAt: new Date(),
     });
-    expect(result.success).toBe(true);
+  });
+
+  it("lets the verified buyer answer the referral question", async () => {
+    const caller = appRouter.createCaller({ ...makeCtx("usd"), studentEmail: buyer });
+    expect(await caller.stripe.saveReferralSource({ sessionId, referralSource: "Reddit" })).toEqual({ success: true });
+    expect(mockReceiptWrite).toHaveBeenCalledWith("update", { referralSource: "Reddit" });
+  });
+
+  it.each([null, "other@example.com"])("does not let a receipt URL authorize writes for %s", async studentEmail => {
+    const caller = appRouter.createCaller({ ...makeCtx("usd"), studentEmail });
+    expect(await caller.stripe.saveReferralSource({ sessionId, referralSource: "Reddit" })).toEqual({ success: false });
+    const examDate = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+    expect(await caller.stripe.saveExamDate({ sessionId, examDate })).toEqual({ status: "purchase_not_found" });
+    expect(mockReceiptWrite).not.toHaveBeenCalled();
   });
 });
 

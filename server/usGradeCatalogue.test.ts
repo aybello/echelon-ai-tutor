@@ -1,4 +1,5 @@
 import { afterEach, expect, it, vi } from "vitest";
+import { signInHref } from "../shared/funnelNavigation";
 import { auditUSMockGrades } from "../scripts/audit-us-mock-grades";
 
 afterEach(() => vi.useRealTimers());
@@ -62,6 +63,16 @@ it.each(["2026-12-24T12:00:00Z", "2027-01-01T06:00:00Z"])("shows only the issued
     for (const course of courses) {
       expect(new Set(course.choices.map(c => c.label)).size).toBe(course.choices.length);
       expect(course.name.trim()).not.toBe("");
+      // A signed-out learner must land back on exactly the chosen form.
+      // URLs can change parameter order, but cannot change the selection.
+      for (const { href } of course.choices) {
+        const login = new URL(signInHref(href + "&token=discard"), "https://echelonpass.com");
+        const returned = new URL(login.searchParams.get("next")!, login);
+        const original = new URL(href, login);
+        original.searchParams.sort();
+        returned.searchParams.sort();
+        expect(returned.href, href).toBe(original.href);
+      }
     }
   }
 }, 30000);

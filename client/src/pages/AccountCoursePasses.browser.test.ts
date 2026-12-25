@@ -39,7 +39,8 @@ beforeAll(async () => {
     stdin:{resolveDir:process.cwd(),loader:"tsx",contents:`
       import {createRoot} from "react-dom/client";
       import {QueryClient,QueryClientProvider} from "@tanstack/react-query";
-      import Account from "./client/src/pages/Account";
+      import {AccountContent} from "./client/src/pages/Account";
+      const Account = () => <AccountContent isCurrent={() => true} returning={false} />;
       const client=new QueryClient({defaultOptions:{queries:{retry:false}}});
       if(sessionStorage.cached) client.setQueryData(["teamFlex.myLicences",undefined],JSON.parse(sessionStorage.cached));
       createRoot(document.getElementById("root")).render(<QueryClientProvider client={client}><Account/></QueryClientProvider>);
