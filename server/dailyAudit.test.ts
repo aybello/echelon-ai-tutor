@@ -87,6 +87,24 @@ describe("daily audit test isolation and full JSON evidence", () => {
     expect(() => ciDeterministicExcludes(yaml.replace(guarded, `${guarded} || true`))).toThrow();
     expect(() => ciDeterministicExcludes(yaml.replace("--exclude '**/*.integration.test.ts'", ""))).toThrow();
   });
+  it("requires the complete shard matrix and refuses other workflow expressions", async () => {
+    const yaml = await readFile(".github/workflows/quality.yml", "utf8");
+    const flag = "--shard=${{ matrix.shard }}";
+    const matrix = '["1/4", "2/4", "3/4", "4/4"]';
+    expect(yaml).toContain(matrix);
+    for (const change of [
+      yaml.replace(matrix, '["1/4", "2/4", "3/4"]'),
+      yaml.replace(matrix, '["1/4", "2/4", "3/4", "3/4"]'),
+      yaml.replace(matrix, matrix + "\n        exclude: [{shard: '1/4'}]"),
+      yaml.replace("fail-fast: false", "fail-fast: true"),
+      yaml.replace("    strategy:", "    continue-on-error: true\n    strategy:"),
+      ...["if: false", "continue-on-error: true", "shell: python"].map(key =>
+        yaml.replace("          SMTP_PASS: test-only-placeholder", "$&\n        " + key)),
+      yaml.replace(flag, ""), yaml.replace(flag, "--shard=1/4"),
+      yaml.replace(flag, "--shard=${{ env.SHARD }}"),
+      yaml.replace(flag, flag + " || true"), yaml.replace(flag, flag + "\n          " + flag),
+    ]) expect(() => ciDeterministicExcludes(change)).toThrow();
+  });
   it("fails closed on blank or comment continuations and parses equals exclusions", async () => {
     const yaml = await readFile(".github/workflows/quality.yml", "utf8");
     const line = "          --exclude server/emailOtp.test.ts";

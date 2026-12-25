@@ -3,18 +3,56 @@ import { describe, expect, it } from "vitest";
 
 const workflow = readFileSync(new URL("../.github/workflows/quality.yml", import.meta.url), "utf8");
 
+const jobs = workflow.slice(workflow.indexOf("\njobs:\n")).split(/\n(?=  [\w-]+:\n)/).slice(1);
+function job(name: string) {
+  const found = jobs.filter(section => section.startsWith("  " + name + ":\n"));
+  expect(found).toHaveLength(1);
+  return found[0];
+}
+
+describe("Quality Gate dependencies", () => {
+  it("requires success from every independent job, including the entire unit matrix", () => {
+    const dependencies = jobs.map(section => section.split(":")[0].trim()).filter(name => name !== "validate");
+    expect(dependencies.sort()).toEqual(["browser", "checks", "database", "engine", "preview", "unit"]);
+    const gate = job("validate");
+    expect(gate.match(/^    needs: \[(.*)\]$/m)?.[1].split(", ").sort()).toEqual(dependencies);
+    expect(gate).toContain("    if: always()");
+    expect(gate).toContain("RESULTS: ${{ toJSON(needs) }}");
+    expect(gate).toContain('length == ' + dependencies.length + ' and all(.[]; .result == "success")');
+    expect(workflow).not.toMatch(/^\s*continue-on-error:/m);
+    for (const name of dependencies) expect(job(name)).not.toMatch(/^    (?:if|needs):/m);
+  });
+
+  it("starts independent MySQL services and loads a fresh baseline before dependent tests", () => {
+    expect(job("checks")).toContain("mysql: &mysql");
+    for (const name of ["database", "browser"]) {
+      expect(job(name)).toContain("mysql: *mysql");
+      expect(job(name)).toContain("env: *database-env");
+    }
+    expect(job("database")).toMatch(/- &baseline[\s\S]*?db:verify-schema --strict[\s\S]*?db:reset-forward-rehearsal/);
+    expect(job("browser")).toMatch(/mailpit:[\s\S]*?- \*baseline[\s\S]*?Seed the Teams Course Pass browser journey/);
+  });
+});
+
 describe("CI browser runtime prerequisites", () => {
-  it("installs the pinned Chromium runtime before browser-backed unit tests", () => {
-    const install = workflow.indexOf("run: pnpm exec playwright install --with-deps chromium");
-    const tests = workflow.indexOf("- name: Deterministic unit and acceptance tests");
-    expect(install).toBeGreaterThan(0);
-    expect(tests).toBeGreaterThan(install);
-    expect(workflow.match(/run: pnpm exec playwright install --with-deps chromium/g)).toHaveLength(1);
+  it("installs pinned Chromium in every runner that uses it", () => {
+    const install = "run: pnpm exec playwright install --with-deps chromium";
+    expect(workflow.split(install)).toHaveLength(2);
+    expect(job("unit")).toMatch(/- &chromium\n        name: .+\n        run: pnpm exec playwright install --with-deps chromium\n      - name: Deterministic unit and acceptance tests/);
+    expect(job("browser")).toMatch(/- \*chromium[\s\S]*?- &build[\s\S]*?Browser-test public Jobs/);
+    expect(job("preview")).toMatch(/- \*chromium[\s\S]*?- \*build[\s\S]*?Verify offline audit safety[\s\S]*?Browser-test the approved workspaces/);
+  });
+
+  it("keeps failure evidence on both isolated browser runners", () => {
+    for (const [name, artifact] of [["browser", "teams-course-pass-browser-evidence"], ["preview", "ui-preview-browser-evidence"]]) {
+      const upload = job(name).split("        if: always()\n        uses: actions/upload-artifact@")[1];
+      expect(upload).toContain("name: " + artifact);
+      expect(upload).toContain("test-results");
+    }
   });
 
   it("does not bypass the recovery browser test to make CI green", () => {
-    const phase = workflow.slice(workflow.indexOf("- name: Deterministic unit and acceptance tests"),
-      workflow.indexOf("- name: Database-backed access, OTP and Stripe lifecycle tests"));
+    const phase = job("unit");
     expect(phase).toMatch(/run: >-\s+node --require \.\/scripts\/test-safety\.cjs \.\/node_modules\/vitest\/vitest\.mjs run(?:\s|$)/);
     expect(phase).not.toContain("--exclude client/src/lib/practiceSaveRecovery.browser.test.ts");
     expect(phase).not.toContain("continue-on-error");
@@ -32,8 +70,7 @@ describe("CI browser runtime prerequisites", () => {
   });
 
   it("runs practice topic recovery with the configured learner browser journeys", () => {
-    const phase = workflow.slice(workflow.indexOf("- name: Browser-test Teams access, purchase confirmation, Equipment Lab and learner journeys"),
-      workflow.indexOf("- name: Browser-test the approved workspaces and offline review"));
+    const phase = job("browser").split("- name: Browser-test Teams access, purchase confirmation, Equipment Lab and learner journeys")[1];
     const command = phase.match(/run: (node --require \.\/scripts\/test-safety\.cjs \.\/node_modules\/@playwright\/test\/cli\.js test[^\n]*)/)?.[1];
     expect(command).toBeDefined();
     expect(command?.split(/\s+/)).toContain("e2e/practice-topic-recovery.spec.ts");
