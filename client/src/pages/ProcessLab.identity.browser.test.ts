@@ -28,7 +28,7 @@ beforeAll(async () => {
     define: { "process.env.NODE_ENV": '"development"' },
     alias: { "@": process.cwd() + "/client/src", "@shared": process.cwd() + "/shared" },
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
-      import {StrictMode,Fragment} from 'react';
+      import {StrictMode,Fragment,useLayoutEffect} from 'react';
       import {createRoot} from 'react-dom/client';
       import {QueryClient,QueryClientProvider,focusManager} from '@tanstack/react-query';
       import {Route,Switch} from 'wouter';
@@ -46,8 +46,9 @@ beforeAll(async () => {
       const root=createRoot(document.getElementById('root'));
       window.unmountLab=()=>root.unmount();
       window.refreshAccess=()=>{focusManager.setFocused(false);focusManager.setFocused(true);};
-      const Mode=new URLSearchParams(location.search).has('strict')?StrictMode:Fragment;
-      root.render(<Mode><trpc.Provider client={client} queryClient={cache}><QueryClientProvider client={cache}><SiteLanguageProvider><Switch><Route path="/process" component={Process}/><Route path="/guides" component={Guides}/><Route path="/command" component={Command}/><Route path="/process-lab" component={Page}/></Switch></SiteLanguageProvider></QueryClientProvider></trpc.Provider></Mode>);
+      const Mode=window.labFixture.strict?StrictMode:Fragment;
+      function ReplayWitness(){useLayoutEffect(()=>{window.labFixture.replaySetups++;return()=>{window.labFixture.replayCleanups++;};},[]);return null;}
+      root.render(<Mode><ReplayWitness/><trpc.Provider client={client} queryClient={cache}><QueryClientProvider client={cache}><SiteLanguageProvider><Switch><Route path="/process" component={Process}/><Route path="/guides" component={Guides}/><Route path="/command" component={Command}/><Route path="/process-lab" component={Page}/></Switch></SiteLanguageProvider></QueryClientProvider></trpc.Provider></Mode>);
     ` },
     plugins: [{ name: "lab-identity-fixture", setup(builder) {
       builder.onResolve({ filter: /^(?:@\/|\.\/SiteNav$)/ }, args => Object.hasOwn(modules, args.path)
@@ -70,13 +71,13 @@ async function fixture(scenario: Scenario, search: string, run: (page: Page) => 
   context.on("page", page => page.on("pageerror", error => errors.push(error.message)));
   const page = await context.newPage();
   try {
-    await context.addInitScript(scenario => {
+    await context.addInitScript(({scenario, strict}) => {
       // New tabs briefly execute init scripts in an opaque about:blank document.
       // Install this origin-bound cookie fixture only for the actual test page.
       if (location.origin !== "https://echelonpass.com") return;
       const w = window as any;
       if (!document.cookie.includes("synthetic_lab_owner=")) document.cookie = "synthetic_lab_owner=A; Path=/; Secure";
-      const state: any = w.labFixture = { calls: [], held: [], timers: new Map(), failStarts: scenario === "failed-start" };
+      const state: any = w.labFixture = { calls: [], held: [], timers: new Map(), failStarts: scenario === "failed-start", strict, replaySetups: 0, replayCleanups: 0 };
       Object.defineProperty(state, "owner", {
         get: () => document.cookie.match(/(?:^|;\s*)synthetic_lab_owner=([^;]+)/)?.[1] ?? "guest",
         set: (owner: string) => { document.cookie = `synthetic_lab_owner=${owner}; Path=/; Secure`; },
@@ -134,7 +135,7 @@ async function fixture(scenario: Scenario, search: string, run: (page: Page) => 
         }));
         return new Response(JSON.stringify(batch ? responses : responses[0]), {headers:{"content-type":"application/json"}});
       };
-    }, scenario);
+    }, {scenario, strict: new URLSearchParams(search).has("strict")});
     // Context routing also intercepts the first request of GuideNav's real new tab.
     await context.route("**/*", route => route.request().isNavigationRequest()
       ? route.fulfill({ body: html, contentType: "text/html" }) : route.abort());
@@ -527,6 +528,7 @@ for (const surface of ["lab", "standalone guide"] as const) {
     await fixture("normal", "unit=tower&course=class3-water-dist&strict=1", async page => {
       await page.getByRole("combobox", {name:"Study-hours course"}).waitFor();
       if (surface === "standalone guide") await openStudyGuide(page);
+      expect(await page.evaluate(() => ({strict:(window as any).labFixture.strict,setups:(window as any).labFixture.replaySetups,cleanups:(window as any).labFixture.replayCleanups}))).toEqual({strict:true,setups:2,cleanups:1});
       await page.evaluate(() => (window as any).labFixture.expireDrains());
       await page.getByRole("combobox", {name:"Study-hours course"}).waitFor();
       if (surface === "lab") await page.getByRole("button", {name:"Select part",exact:true}).click();
