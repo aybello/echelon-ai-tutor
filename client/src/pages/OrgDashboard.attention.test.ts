@@ -1,6 +1,7 @@
 import * as React from "react";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
@@ -65,6 +66,7 @@ vi.mock("@/lib/trpc", () => ({
       get: (_target, namespace) => {
         if (namespace === "useUtils")
           return () => ({
+            client: { certificates: new Proxy({}, { get: () => ({ mutate: vi.fn(async () => ({})) }) }) },
             org: {
               getOrgOverview: { invalidate: vi.fn() },
               listMembers: { invalidate: vi.fn() },
@@ -117,7 +119,8 @@ vi.mock("@/lib/trpc", () => ({
 
 import OrgDashboard from "./OrgDashboard";
 
-const render = () => renderToStaticMarkup(createElement(OrgDashboard));
+const render = () => renderToStaticMarkup(createElement(QueryClientProvider,
+  { client: new QueryClient() }, createElement(OrgDashboard)));
 
 beforeEach(() => {
   state.attention = {

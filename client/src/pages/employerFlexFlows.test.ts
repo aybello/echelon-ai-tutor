@@ -1,6 +1,7 @@
 import * as React from "react";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getTeamCourseOptions } from "../../../shared/courseRegistry";
@@ -43,7 +44,11 @@ vi.mock("@/components/ui/dialog", () => {
 });
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), warning: vi.fn(), error: vi.fn() } }));
 vi.mock("@/lib/trpc", () => ({ trpc: new Proxy({}, { get: (_target, namespace) => {
-  if (namespace === "useUtils") return () => ({});
+  if (namespace === "useUtils") return () => ({
+    client: { certificates: new Proxy({}, { get: (_target, procedure) => ({
+      mutate: async (input: unknown) => { state.mutations.push({ namespace: "certificates", procedure, input }); return {}; },
+    }) }) },
+  });
   return new Proxy({}, { get: (_target, procedure) => ({
     useQuery: (input: unknown, options: unknown) => {
       state.queries.push({ namespace, procedure, input, options });
@@ -71,7 +76,8 @@ const assigned = (id = 11, status = "assigned") => ({
   accessEndsAt: null, activatedAt: null, reportingEndsAt: null, mockExamPath: "/class1-water/mock-exam",
 });
 const renderClaim = () => renderToStaticMarkup(createElement(CoursePassClaim));
-const renderManager = () => renderToStaticMarkup(createElement(OrgDashboard));
+const renderManager = () => renderToStaticMarkup(createElement(QueryClientProvider,
+  { client: new QueryClient() }, createElement(OrgDashboard)));
 const button = (label: string) => state.buttons.find(item => item.children === label);
 const source = (file: string) => readFileSync(new URL(file, import.meta.url), "utf8");
 
