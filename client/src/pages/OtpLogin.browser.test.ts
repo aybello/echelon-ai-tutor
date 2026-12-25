@@ -134,7 +134,9 @@ describe("OTP browser session-kind isolation", () => {
       await page.getByText("Study probe mounted").waitFor();
       expect(await page.evaluate(() => (window as any).__questionInputs.at(-1))).toEqual({bankKey:"class1-water"});
     }, shared);
-  });
+  // Keep the five-second per-action limit. Allow time for a cold Chromium
+  // page, six separate inputs, the follow-up probe and teardown on CI.
+  }, 15_000);
 
   it("proves the real question hook forwarded B's stored token before applicant login and no token after", async () => {
     await fixture(applicant(), async page => {
