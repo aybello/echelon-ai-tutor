@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import inventory from "../content/ny-grade-practice/inventory.json";
+import { getCourseSeoContent } from "../shared/courseSeoContent";
+import { COURSE_SEO_PAGES } from "../shared/seoCatalog";
 import { nyExamProfile } from "../shared/nyExamPrep";
 import { nyGradePaths } from "../shared/nyGradePractice";
 import { calculate } from "./nyGrade/arithmetic";
@@ -27,6 +29,20 @@ beforeAll(() => {
     }
   }
 }, 30_000);
+
+it("keeps public course examples and FAQs distinct from private grade questions", () => {
+  const privateQuestions = new Set([...stems.values()].flatMap(group => [...group]));
+  const overlaps: string[] = [];
+  for (const { courseKey } of COURSE_SEO_PAGES) {
+    const example = getCourseSeoContent(courseKey);
+    if (!example) continue;
+    for (const field of ["question", "faqQuestion"] as const) {
+      if (privateQuestions.has(normalized(example[field]))) overlaps.push(courseKey + "/" + field);
+    }
+  }
+  // Report public locations only. Never print a private prompt in CI.
+  expect(overlaps).toEqual([]);
+});
 
 it("binds the revision to all grade payloads and keeps nearby grades meaningfully distinct", () => {
   expect(inventory.revision).toBe("ny-" + digest(JSON.stringify(inventory.byGrade)).slice(0, 16));

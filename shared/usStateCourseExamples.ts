@@ -185,8 +185,8 @@ export const US_STATE_COURSE_EXAMPLES: Readonly<Record<string, CourseSeoContent>
     focus: "Study the path from the intake to the clearwell: coagulation, settling, filtration and disinfection. Practice choosing which reading to check first when turbidity rises.",
     question: "A filter bed is 20 ft by 15 ft and treats 900 gpm. What is the filtration rate?",
     explanation: "The bed covers 300 square feet. Divide 900 by 300 to get 3 gpm per square foot.",
-    faqQuestion: "What is turbidity breakthrough?",
-    faqAnswer: "Particles the filter had been holding start to pass through. Rising filtered turbidity can tell you the filter needs a backwash.",
+    faqQuestion: "How does backwashing one of three equal filters affect the other two?",
+    faqAnswer: "If total flow stays the same and the two filters share it evenly, each takes half the flow instead of one third. That raises the filtration rate by 50%. Check the allowed loading rate and watch each filter’s effluent turbidity.",
   },
   "tx-water-b-groundwater": {
     focus: "Combine well performance, chemical feed and corrosion control. Practice working backward from a lab result to the process step that caused it.",
@@ -220,8 +220,8 @@ export const US_STATE_COURSE_EXAMPLES: Readonly<Record<string, CourseSeoContent>
     focus: "Practice connecting a change in source water to a plant adjustment. Start with the reading that changed, then trace it through coagulation and filtration.",
     question: "Flow rises from 3.0 to 3.6 MGD and the alum dose stays at 20 mg/L. How much more alum is fed each day?",
     explanation: "The extra flow is 0.6 MGD. Multiply 20 × 0.6 × 8.34 to get about 100 lb/day.",
-    faqQuestion: "What does flow-paced chemical feed do?",
-    faqAnswer: "The feed rate follows plant flow, so the dose in mg/L stays steady. An operator still changes the dose when raw water quality changes.",
+    faqQuestion: "If plant flow rises by 20%, should the alum dose also rise by 20%?",
+    faqAnswer: "At the same target dose in mg/L, a 20% flow increase calls for 20% more alum per hour. Adjust the target dose only after checking water quality and treatment performance.",
   },
   "de-water-treatment": {
     focus: "Review chemical feed, filtration and corrosion control. Then study the treatment processes named on your endorsement.",
@@ -311,8 +311,8 @@ export const US_STATE_COURSE_EXAMPLES: Readonly<Record<string, CourseSeoContent>
     focus: "Study coagulation, disinfection and color removal for river and groundwater supplies. Compare free and combined chlorine and when each one is used.",
     question: "Total chlorine is 2.6 mg/L and free chlorine is 0.4 mg/L. What is the combined chlorine?",
     explanation: "Subtract free from total. The combined chlorine is 2.2 mg/L.",
-    faqQuestion: "What is breakpoint chlorination?",
-    faqAnswer: "Enough chlorine is added to use up ammonia and other demand. After that point, added chlorine stays as a free residual.",
+    faqQuestion: "Can two samples with the same total chlorine have different free chlorine residuals?",
+    faqAnswer: "Yes. With 2.6 mg/L total chlorine, a sample with 2.2 mg/L combined chlorine has 0.4 mg/L free. If the combined fraction falls to 1.6 mg/L at the same total, the free residual is 1.0 mg/L. Measure both free and total chlorine to tell them apart.",
   },
   "nd-water-treatment": {
     focus: "Study lime softening, filtration and cold weather operation. Practice turning a lab result into a feed change.",
