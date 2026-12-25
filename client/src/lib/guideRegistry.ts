@@ -113,7 +113,7 @@ export const GUIDE_REGISTRY: GuideDefinition[] = [
     title: "Process Control & Instrumentation",
     shortTitle: "Instrumentation",
     eyebrow: "Interactive system",
-    description: "Connect instruments, PID control and SCADA into one practical control-system model.",
+    description: "Run a 3D tank station, adjust a PID controller and diagnose sensor faults on a simulated SCADA panel.",
     route: "/instrumentation",
     stream: "water-treatment",
     accent: "#4338CA",
