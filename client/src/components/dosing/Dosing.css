@@ -1,0 +1,295 @@
+.dose-strip {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.dose-presets,
+.feed-row,
+.feed-output,
+.feed-state,
+.feed-row b,
+.feed-row h2,
+.dose-panel .pl-text {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.dose-presets {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.dose-presets button {
+  background: white;
+  border-radius: 10px;
+  border: 1px solid #cfddf0;
+  color: #304969;
+  font-weight: 600;
+  padding: 7px 16px;
+  font-size: 15px;
+  min-height: 38px;
+}
+.dose-presets button:hover {
+  background: #edf5ff;
+}
+.dose-presets button[aria-pressed="true"] {
+  background: #123361;
+  color: white;
+  border-color: #123361;
+}
+.dose-strip .ic-rate button {
+  padding: 0 10px;
+}
+.dose-strip button.pl-icon {
+  width: auto;
+  padding: 0 12px;
+  gap: 6px;
+}
+.dose-panel {
+  overflow: hidden;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  font-variant-numeric: tabular-nums;
+}
+.feed-display {
+  background:
+    radial-gradient(ellipse at top right, #194675 0, transparent 75%), #0b2649;
+  color: #fff;
+  padding: 17px 21px;
+  font-size: 13px;
+}
+.feed-row,
+.feed-output {
+  justify-content: space-between;
+}
+.feed-row svg {
+  width: 17px;
+  height: 17px;
+}
+.feed-row b {
+  font-weight: 600;
+}
+.feed-output {
+  align-items: baseline;
+  margin: 16px 0;
+}
+.feed-display small,
+.feed-display > .feed-row > span:not(.feed-state) {
+  color: #cae2ff;
+  font-size: 13px;
+}
+.feed-output strong,
+.feed-output b {
+  display: block;
+  font-size: clamp(22px, 2.3vw, 36px);
+  line-height: 1.24;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.feed-output b,
+.feed-output strong span {
+  font-size: 16px;
+  letter-spacing: 0;
+}
+.feed-output > div + div {
+  text-align: right;
+}
+.feed-state {
+  font-weight: 600;
+  background: #825326;
+  color: #ffedcd;
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+.feed-state.ok {
+  background: #174e5d;
+  color: #92ffdc;
+}
+.feed-meter {
+  background: #ffffff30;
+  height: 5px;
+  border-radius: 25px;
+  margin: 0 0 8px;
+}
+.feed-meter i {
+  display: block;
+  background: #5fc8fc;
+  height: 100%;
+  border-radius: inherit;
+}
+.feed-inputs {
+  padding: 16px 19px 11px;
+  display: grid;
+  gap: 12px;
+  flex: 1;
+}
+.feed-range,
+.feed-select {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #183959;
+}
+.feed-range input {
+  appearance: auto;
+  width: 100%;
+  display: block;
+  accent-color: #1566d0;
+  cursor: pointer;
+  margin: 5px 0 0;
+  min-height: 22px;
+}
+.feed-range b {
+  color: #0c5bb8;
+  font-variant-numeric: tabular-nums;
+}
+.feed-select span {
+  display: block;
+  position: relative;
+  margin-top: 7px;
+}
+.feed-select select {
+  appearance: none;
+  width: 100%;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 9px;
+  padding: 8px 30px 8px 12px;
+  background: white;
+  border: 1px solid #c6d7eb;
+}
+.feed-select svg {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 18px;
+  pointer-events: none;
+}
+.dose-panel .pl-text {
+  justify-content: center;
+}
+.dose-lab .pl-body .dose-basis {
+  padding: 20px 22px;
+  display: grid;
+  gap: 13px;
+}
+.dose-basis .feed-row {
+  flex-wrap: wrap;
+}
+.dose-basis h2 {
+  font-size: 19px;
+}
+.dose-basis h2 svg {
+  color: #1465cb;
+  flex-shrink: 0;
+}
+.dose-basis p,
+.dose-math span {
+  font-size: 15px;
+  color: #425c7c;
+  line-height: 1.48;
+}
+.dose-math,
+.dose-stock {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.dose-stock {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 14px 0;
+}
+.dose-stock p {
+  grid-column: 1/-1;
+}
+.dose-math > div {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 15px;
+  background: #f2f7fe;
+  border-radius: 12px;
+}
+.dose-math small {
+  color: #1c5aa7;
+  font-weight: 600;
+  font-size: 14px;
+}
+.dose-math b {
+  font-size: 21px;
+  color: #153253;
+  overflow-wrap: anywhere;
+}
+.dose-math span {
+  font-size: 13px;
+}
+.feed-tip {
+  border-left: 3px solid #1c6ddd;
+  padding-left: 12px;
+}
+.dose-lab .ic-meters strong {
+  font-size: clamp(14px, 1.38vw, 22px);
+  white-space: normal;
+}
+.dose-lab .ic-meters button {
+  padding: 1px clamp(10px, 1.25vw, 20px);
+}
+@media (max-width: 920px) {
+  .dose-math {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dose-presets button {
+    padding: 7px 11px;
+  }
+}
+@media (max-width: 650px) {
+  .dose-stock {
+    grid-template-columns: 1fr;
+  }
+  .dose-presets {
+    width: 100%;
+    gap: 3px;
+  }
+  .dose-presets button {
+    font-size: 13px;
+    padding: 5px 3px;
+    flex: auto;
+  }
+  .dose-strip .ic-sim-buttons {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .dose-basis .feed-row {
+    gap: 5px;
+  }
+  .dose-lab .pl-body .dose-basis {
+    padding: 16px;
+  }
+  .dose-math > div {
+    padding: 10px;
+  }
+  .dose-math b {
+    font-size: 18px;
+  }
+  .dose-math small,
+  .dose-math span {
+    font-size: 12px;
+  }
+  .feed-output strong {
+    font-size: 27px;
+  }
+}
+@media (max-width: 359px) {
+  .dose-presets button {
+    font-size: 12px;
+  }
+  .dose-math {
+    grid-template-columns: 1fr;
+  }
+  .feed-display {
+    padding: 15px;
+  }
+  .feed-output b {
+    font-size: 14px;
+  }
+}

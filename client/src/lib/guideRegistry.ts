@@ -125,10 +125,10 @@ export const GUIDE_REGISTRY: GuideDefinition[] = [
   },
   {
     id: "chemical-feed",
-    title: "Chemical Feed",
+    title: "Chemical Feed & Dosing Systems",
     shortTitle: "Chemical Feed",
-    eyebrow: "Calculation lab",
-    description: "Calculate feed rates for chlorine, alum, lime, fluoride and polymers with live units.",
+    eyebrow: "Operator lab",
+    description: "Inspect a 3D dosing station, compare feed rates, run a calibration test and diagnose four faults across five chemicals.",
     route: "/chem-calc",
     stream: "water-treatment",
     accent: "#B45309",
