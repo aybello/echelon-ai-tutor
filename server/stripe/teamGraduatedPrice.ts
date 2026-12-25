@@ -6,9 +6,9 @@
  * All Streams Stripe product merely because the numeric price matches.
  */
 
-import type Stripe from "stripe";
+import Stripe from "stripe";
 import { createHash } from "node:crypto";
-import { CATALOGUE_VERSION, TEAMS_SIX_MONTH_ALL_ACCESS_CENTS, getGraduatedStripeTiers, type GraduatedBand } from "../../shared/pricingCatalogue";
+import { CATALOGUE_VERSION, TEAMS_ALL_ACCESS_PRICE_CENTS, TEAMS_SIX_MONTH_ALL_ACCESS_CENTS, getGraduatedStripeTiers, type GraduatedBand } from "../../shared/pricingCatalogue";
 import { getUsTeamBasePriceUsdCents, US_TEAM_VOLUME_BANDS, type TeamStreamTier, type TeamTermMonths, TEAM_STREAM_TIER_LABELS } from "../../shared/teamPricing";
 
 export function buildLookupKey(
@@ -44,14 +44,20 @@ export function resetTeamPriceCache(): void {
   cachedPriceIds.clear();
 }
 
+/** Stripe SDK responses use Decimal, while stored wire payloads can contain strings.
+ * Reject fractional cents without rounding them through an IEEE-754 number. */
+function decimalMatches(value: Stripe.Decimal | string | null | undefined, amount: number): boolean {
+  if (value == null) return true;
+  if (typeof value === "string") return /^\d+(?:\.0+)?$/.test(value) && Number(value) === amount;
+  return typeof value.eq === "function" && value.eq(Stripe.Decimal.from(amount));
+}
+
 /** Stripe returns the unbounded tier as null, rather than the create value "inf". */
 function matchesGraduatedTiers(price: Stripe.Price, expected: ReturnType<typeof buildGraduatedTiers>): boolean {
   if (price.transform_quantity != null || !Array.isArray(price.tiers) || price.tiers.length !== expected.length) return false;
   return price.tiers.every((tier, index) => {
     const wanted = expected[index];
     const upper = wanted.up_to === "inf" ? null : wanted.up_to;
-    const decimalMatches = (value: unknown, amount: number) => value == null ||
-      (typeof value === "string" && /^\d+(?:\.\d+)?$/.test(value) && Number(value) === amount);
     return tier.up_to === upper && tier.unit_amount === wanted.unit_amount &&
       decimalMatches(tier.unit_amount_decimal, wanted.unit_amount) &&
       (tier.flat_amount == null || tier.flat_amount === 0) && decimalMatches(tier.flat_amount_decimal, 0);
@@ -60,17 +66,23 @@ function matchesGraduatedTiers(price: Stripe.Price, expected: ReturnType<typeof 
 
 /** Check actual graduated rates as well as the human-readable Stripe labels. */
 export function assertUsTeamPrice(price: Stripe.Price, tier: TeamStreamTier, version: string = CATALOGUE_VERSION): void {
-  const cents = getUsTeamBasePriceUsdCents(tier);
-  const key = buildLookupKey(tier, cents, version, "usd", US_TEAM_VOLUME_BANDS);
-  if (!price.id || price.currency !== "usd" || price.lookup_key !== key ||
+  assertAnnualPrice(price, tier, version, "usd", getUsTeamBasePriceUsdCents(tier), US_TEAM_VOLUME_BANDS);
+}
+
+function assertAnnualPrice(
+  price: Stripe.Price, tier: TeamStreamTier, version: string,
+  currency: "cad" | "usd", cents: number, bands?: readonly GraduatedBand[],
+): void {
+  const key = buildLookupKey(tier, cents, version, currency, bands);
+  if (!price.id || price.currency !== currency || price.lookup_key !== key ||
       price.recurring?.interval !== "year" || price.recurring.interval_count !== 1 ||
       price.recurring.usage_type !== "licensed" || price.tax_behavior !== "exclusive" ||
       price.billing_scheme !== "tiered" || price.tiers_mode !== "graduated" ||
       price.metadata?.list_price_cents !== String(cents) || price.metadata?.stream_tier !== tier ||
       price.metadata?.catalogue_version !== version || price.metadata?.term_months !== "12" ||
       price.metadata?.discount_model !== "graduated" ||
-      !matchesGraduatedTiers(price, buildGraduatedTiers(cents, US_TEAM_VOLUME_BANDS))) {
-    throw new Error("US Teams annual price does not match the offer");
+      !matchesGraduatedTiers(price, buildGraduatedTiers(cents, bands))) {
+    throw new Error(currency === "usd" ? "US Teams annual price does not match the offer" : "Canadian Teams annual price does not match the offer");
   }
 }
 
@@ -93,12 +105,19 @@ export async function getOrCreateTeamPrice(
   if (termMonths === 6 && lookupKey !== buildLookupKey("all-access", TEAMS_SIX_MONTH_ALL_ACCESS_CENTS, CATALOGUE_VERSION, "cad", undefined, 6)) {
     throw new RangeError("Six-month pricing requires the Canadian graduated bands.");
   }
+  // New checkout only. Never replace or transfer the lookup key of an
+  // existing subscription. Stripe renews it on the original Price.
+  const canadianAnnualAll = termMonths === 12 && currency === "cad" && tier === "all-access";
+  if (canadianAnnualAll && lookupKey !== buildLookupKey("all-access", TEAMS_ALL_ACCESS_PRICE_CENTS)) {
+    throw new RangeError("New Canadian annual All Streams purchases require the current price and graduated bands.");
+  }
   const cached = cachedPriceIds.get(lookupKey);
   if (cached) return cached;
 
   const { stripe } = await import("./stripe");
   const reuse = (price: Stripe.Price) => {
     if (currency === "usd") assertUsTeamPrice(price, tier);
+    if (canadianAnnualAll) assertAnnualPrice(price, tier, CATALOGUE_VERSION, "cad", TEAMS_ALL_ACCESS_PRICE_CENTS);
     if (termMonths === 6 && (price.recurring?.interval !== "month" || price.recurring.interval_count !== 6 ||
         price.currency !== "cad" || price.billing_scheme !== "tiered" || price.tiers_mode !== "graduated" ||
         price.tax_behavior !== "exclusive" || price.lookup_key !== lookupKey ||
@@ -111,10 +130,10 @@ export async function getOrCreateTeamPrice(
     cachedPriceIds.set(lookupKey, price.id);
     return price.id;
   };
-  // Keep the historical Canadian annual request unchanged.
+  const verifyAnnual = currency === "usd" || canadianAnnualAll;
   const listParams: Stripe.PriceListParams = {
     lookup_keys: [lookupKey], active: true, limit: 1,
-    ...(termMonths === 6 || currency === "usd" ? { expand: ["data.tiers"] } : {}),
+    ...(termMonths === 6 || verifyAnnual ? { expand: ["data.tiers"] } : {}),
   };
   const existing = await stripe.prices.list(listParams);
   if (existing.data.length > 0) {
@@ -125,7 +144,7 @@ export async function getOrCreateTeamPrice(
   try {
     const price = await stripe.prices.create({
       currency,
-      ...(currency === "usd" ? { expand: ["tiers"] } : {}),
+      ...(verifyAnnual ? { expand: ["tiers"] } : {}),
       recurring: termMonths === 6 ? { interval: "month", interval_count: 6 } : { interval: "year" },
       tax_behavior: "exclusive",
       billing_scheme: "tiered",
@@ -143,7 +162,7 @@ export async function getOrCreateTeamPrice(
         discount_model: "graduated",
       },
     });
-    if (currency === "usd") return reuse(price);
+    if (verifyAnnual) return reuse(price);
     cachedPriceIds.set(lookupKey, price.id);
     return price.id;
   } catch (error) {

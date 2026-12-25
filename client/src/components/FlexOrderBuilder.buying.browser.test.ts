@@ -29,7 +29,9 @@ beforeAll(async () => {
         const run=async()=>{
           window.__calls.push({path:op.path,input:op.input,type:op.type});
           if(f.fail===op.path)throw TRPCClientError.from({error:{message:'Synthetic read failed',code:-32603,data:{code:'INTERNAL_SERVER_ERROR'}}});
-          if(op.type==='mutation'){window.__writes.push({path:op.path,input:op.input});if(op.path==='teamFlex.createOrder'&&f.deferOrder)await new Promise(resolve=>{window.__releaseOrder=()=>resolve();});if(op.path==='teamFlex.createOrder'&&f.lostOrderResponse){window.__completedOrders=(window.__completedOrders||0)+1;throw TRPCClientError.from(new Error('Synthetic response connection lost'));}if(op.path==='teamFlex.createOrder'&&f.unavailableOrder)throw TRPCClientError.from({error:{message:'Unknown or unavailable course: class1-water',code:-32600,data:{code:'BAD_REQUEST'}}});if(op.path==='teamFlex.createOrder'&&f.rejectOrder)throw TRPCClientError.from({error:{message:'Annual coverage has changed. Review coverage before checkout.',code:-32012,data:{code:'PRECONDITION_FAILED'}}});if(op.path==='municipal.request'&&f.deferInquiry)await new Promise(resolve=>{window.__releaseInquiry=()=>resolve();});return op.path==='municipal.request'?{receiptId:91,annualTotalBeforeTaxCents:274500}:{url:f.orderUrl||null,orderId:91};}
+          if(op.type==='mutation'){window.__writes.push({path:op.path,input:op.input});
+            if(op.path==='stripe.createTeamCheckout'&&f.staleTeamPrice)throw TRPCClientError.from({error:{message:'Stale quote',code:-32009,data:{code:'CONFLICT'}}});
+            if(op.path==='teamFlex.createOrder'&&f.deferOrder)await new Promise(resolve=>{window.__releaseOrder=()=>resolve();});if(op.path==='teamFlex.createOrder'&&f.lostOrderResponse){window.__completedOrders=(window.__completedOrders||0)+1;throw TRPCClientError.from(new Error('Synthetic response connection lost'));}if(op.path==='teamFlex.createOrder'&&f.unavailableOrder)throw TRPCClientError.from({error:{message:'Unknown or unavailable course: class1-water',code:-32600,data:{code:'BAD_REQUEST'}}});if(op.path==='teamFlex.createOrder'&&f.rejectOrder)throw TRPCClientError.from({error:{message:'Annual coverage has changed. Review coverage before checkout.',code:-32012,data:{code:'PRECONDITION_FAILED'}}});if(op.path==='municipal.request'&&f.deferInquiry)await new Promise(resolve=>{window.__releaseInquiry=()=>resolve();});return op.path==='municipal.request'?{receiptId:91,annualTotalBeforeTaxCents:299500}:{url:f.orderUrl||null,orderId:91};}
           if(op.path==='teamFlex.checkoutIdentity'){if(f.deferIdentity)await new Promise(resolve=>{window.__releaseIdentity=()=>resolve();});return{managerEmail:f.signed?(f.email||'manager@echelon.test'):null};}
           if(op.path==='org.listManagedOrganizations')return f.dashboardOrganizations||f.organizations|| (f.signed?[{id:7,name:'Synthetic utility',status:'active'}]:[]);
           if(op.path==='teamFlex.checkoutOrganizations'){if(op.input?.expectedManagerEmail&&op.input.expectedManagerEmail!==(f.signed?(f.email||'manager@echelon.test'):''))throw TRPCClientError.from({error:{message:'Checkout identity changed',code:-32001,data:{code:'UNAUTHORIZED'}}});const rows=f.organizations||(f.signed?[{id:7,name:'Synthetic utility',status:'active'}]:[]);if(f.deferOwners)await new Promise(resolve=>{window.__releaseOwners=()=>resolve();});return rows;}
@@ -57,7 +59,8 @@ async function journey(fixture: Record<string, unknown>, width: number, run: (p:
     await page.addStyleTag({ content: readFileSync("client/src/styles/TeamsRedesign.css", "utf8") });
     await page.addScriptTag({ content: script });
     if (fixture.language === "fr" && !fixture.teams) await page.getByLabel("Nom de l'organisation", { exact: true }).waitFor();
-    else await page.getByText(fixture.teams ? "Train your crew. Track every operator." : "Build a Teams Flex order", { exact: true }).waitFor();
+    else if (fixture.teams) await page.getByText(fixture.language === "fr" ? "Formez votre équipe. Suivez chaque opérateur." : "Train your crew. Track every operator.", { exact: true }).waitFor();
+    else await page.getByText("Build a Teams Flex order", { exact: true }).waitFor();
     await run(page); expect(errors).toEqual([]);
   } catch (error) {
     console.error("Teams browser fixture diagnostics", errors, await page.locator("body").innerText(), await page.evaluate(() => (window as any).__calls));
@@ -87,8 +90,8 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
       await count.fill("10");
       await p.getByText("CA$3,257.10", { exact: true }).waitFor();
       await p.getByText("Renews every 6 months until cancelled.", { exact: true }).waitFor();
-      await p.getByRole("button", { name: /Switch to annual and save CA\$1,079.10/ }).click();
-      await p.getByText("CA$5,435.10", { exact: true }).waitFor();
+      await p.getByRole("button", { name: /Switch to annual and save CA\$584\.10/ }).click();
+      await p.getByText("CA$5,930.10", { exact: true }).waitFor();
       await p.getByRole("button", { name: /^Teams 6-Month/ }).click();
       await p.getByLabel("Organization name", { exact: true }).fill("Synthetic utility");
       await p.getByLabel("Manager email", { exact: true }).fill("manager@echelon.test");
@@ -96,8 +99,30 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
       await p.waitForFunction(() => (window as any).__writes.length > 0);
       expect(await writes(p)).toEqual([{
         path: "stripe.createTeamCheckout",
-        input: expect.objectContaining({ seats: 10, termMonths: 6, tier: "all-access" }),
+        input: expect.objectContaining({ seats: 10, termMonths: 6, tier: "all-access", expectedTotalBeforeTaxCents: 325710 }),
       }]);
+    });
+  });
+
+  it.each(["en", "fr"])("blocks a stale annual quote and asks the buyer to review the price in %s", async language => {
+    await journey({ teams: true, noDialog: true, language, staleTeamPrice: true }, 390, async p => {
+      const fr = language === "fr";
+      const submit = p.locator(".teams-checkout-button");
+      await p.getByText(fr ? /conservent leur tarif au renouvellement/ : /keep their current rate at renewal/).waitFor();
+      await p.locator("#annual-operator-licences").fill("10");
+      expect((await p.locator(".teams-bill-total strong").innerText()).replace(/\s/g, " ")).toBe(fr ? "5 930,10 $ CA" : "CA$5,930.10");
+      expect((await p.locator(".teams-comparison").innerText()).replace(/\s/g, " ")).toContain(fr ? "584,10 $ CA" : "CA$584.10");
+      await p.locator("#annual-organization-name").fill("Synthetic utility");
+      await p.locator("#annual-manager-email").fill("manager@echelon.test");
+      await submit.click();
+      await p.getByRole("alert").filter({ hasText: fr ? "Actualisez la page" : "Refresh the page" }).waitFor();
+      expect(await submit.isDisabled()).toBe(true);
+      expect(await writes(p)).toEqual([{
+        path: "stripe.createTeamCheckout",
+        input: expect.objectContaining({ seats: 10, termMonths: 12, tier: "all-access", expectedTotalBeforeTaxCents: 593010 }),
+      }]);
+      await p.getByRole("button", { name: fr ? /^Équipes 6 mois/ : /^Teams 6-Month/ }).click();
+      expect(await submit.isEnabled()).toBe(true);
     });
   });
 
@@ -332,6 +357,7 @@ describe("Teams buying: real React and tRPC, synthetic transport, no production 
       await dialog.getByText("Organization: Submitted synthetic utility", { exact: true }).waitFor();
       expect(await dialog.getByText(/Unsubmitted changed draft/).count()).toBe(0);
       expect(await dialog.getByText("Named annual operator licences: 5", { exact: true }).count()).toBe(1);
+      expect(await dialog.getByText("Annual amount before applicable taxes: $2,995", { exact: true }).count()).toBe(1);
       expect(await writes(p)).toHaveLength(1);
     });
   });

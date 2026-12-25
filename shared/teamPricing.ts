@@ -8,7 +8,7 @@
  * National pricing:
  * - All streams: CA$329 per named operator every six months
  * - One stream: CA$449 per named operator, per year
- * - All streams: CA$549 per named operator, per year
+ * - All streams: CA$599 per named operator, per year
  *
  * Volume discounts are graduated, not retroactive. Each licence keeps the
  * price for its own band, so crossing a threshold never lowers the price of

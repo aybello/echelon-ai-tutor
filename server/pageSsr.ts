@@ -388,7 +388,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <p>All four streams cost ${formatCad(TEAMS_SIX_MONTH_ALL_ACCESS_CENTS)} per operator for six months. This subscription requires at least ${TEAMS_ALL_ACCESS_MIN_SEATS} operators and renews every six months until cancelled.</p>
 
       <h3>Teams Annual</h3>
-      <p>Give each named operator one annual stream plan from CA$449 per year, or All Streams for ${formatCad(TEAMS_ALL_ACCESS_PRICE_CENTS)} per operator per year. Annual plans require at least ${TEAMS_ALL_ACCESS_MIN_SEATS} operators and renew yearly until cancelled. <a href="${SITE_URL}/teams">Review Echelon Teams</a> or contact <a href="mailto:abello@echeloninstitute.ca">abello@echeloninstitute.ca</a>.</p>
+      <p>New annual plans start at CA$449 per operator for one stream, or All Streams for ${formatCad(TEAMS_ALL_ACCESS_PRICE_CENTS)} per operator per year. Annual plans require at least ${TEAMS_ALL_ACCESS_MIN_SEATS} operators and renew yearly until cancelled. Existing annual subscribers keep their contracted price. <a href="${SITE_URL}/teams">Review Echelon Teams</a> or contact <a href="mailto:abello@echeloninstitute.ca">abello@echeloninstitute.ca</a>.</p>
 
       <h3>Graduated Volume Discounts</h3>
       <p>Seats 1–9 are list price; seats 10–24 receive 10% off; seats 25–49 receive 15% off; and seats 50 or more receive 20% off. Discounts apply by seat band rather than retroactively to every seat.</p>
@@ -1053,7 +1053,7 @@ export const STATIC_PAGE_META: PageMeta[] = [
       <h2>Certification Preparation for Utilities and Municipalities</h2>
       <p>Echelon Teams lets managers assign course access, monitor learner activity, and support operators preparing for water and wastewater certification exams.</p>
       <h2>Team subscriptions</h2>
-      <p>Teams 6-Month renews every six months at ${formatCad(TEAMS_SIX_MONTH_ALL_ACCESS_CENTS)} per operator for All Streams. Teams Annual renews yearly at CA$449 per operator for one stream or ${formatCad(TEAMS_ALL_ACCESS_PRICE_CENTS)} for All Streams. Both have a five-seat minimum and graduated discounts. Prices exclude tax.</p>
+      <p>Teams 6-Month renews every six months at ${formatCad(TEAMS_SIX_MONTH_ALL_ACCESS_CENTS)} per operator for All Streams. New Teams Annual subscriptions renew yearly at CA$449 per operator for one stream or ${formatCad(TEAMS_ALL_ACCESS_PRICE_CENTS)} for All Streams. Both have a five-seat minimum and graduated discounts. Existing annual subscribers keep their contracted price. Prices exclude tax.</p>
       <h2>Flexible Team Access</h2>
       <p>Teams Flex gives each named operator 6 months of access to one course from activation. Combine courses in one order. Payment records include downloadable receipts and invoices.</p>
       <h2>Independent Training Platform</h2>

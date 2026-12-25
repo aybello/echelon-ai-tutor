@@ -11,7 +11,6 @@ import {
   getTeamStreamDescription,
   getTeamStreamLabel,
   TEAM_VOLUME_TIERS,
-  formatTeamPriceCAD,
   getTeamBasePriceCents,
   getTeamEffectiveDiscountPct,
   getTeamEffectiveSeatPriceCents,
@@ -36,7 +35,8 @@ import { MUNICIPAL_CALLBACK_NOTICE } from "@shared/municipalCallback";
 import TeamsHero from "@/components/TeamsHero";
 import { TeamsHiring } from "@/components/TeamsHiring";
 import TrustedOrganizations from "@/components/TrustedOrganizations";
-import { useT, tr, currentSiteLanguage } from "@/lib/siteLanguage";
+import { useT, tr } from "@/lib/siteLanguage";
+import { teamAmount as money, teamCad as cad } from "@/lib/teamCad";
 import { frLabel } from "@/lib/frenchLabels";
 
 type Plan = "annual" | "six-month" | "flex";
@@ -48,13 +48,6 @@ const ANNUAL_TIERS: TeamStreamTier[] = [
   "stream-wastewater-coll",
   "all-access",
 ];
-
-/** Whole-dollar CAD amount in the site language (449 $ in French, $449 in English; cents only when present). */
-function money(cents: number): string {
-  if (currentSiteLanguage() !== "fr") return formatTeamPriceCAD(cents);
-  const digits = cents % 100 !== 0 ? 2 : 0;
-  return new Intl.NumberFormat("fr-CA", { style: "currency", currency: "CAD", minimumFractionDigits: digits, maximumFractionDigits: digits }).format(cents / 100);
-}
 
 // Built while rendering so the wording follows the site language.
 const features = () => [
@@ -177,9 +170,13 @@ export default function Teams() {
 
   const createTeamCheckout = trpc.stripe.createTeamCheckout.useMutation({
     onSuccess: (result) => { if (result.url) window.location.href = result.url; },
-    onError: (error) => toast.error(error.message),
+    onError: (error) => {
+      if (error.data?.code !== "CONFLICT") toast.error(error.message);
+    },
   });
 
+  const stalePrice = createTeamCheckout.error?.data?.code === "CONFLICT" &&
+    createTeamCheckout.variables?.tier === tier && createTeamCheckout.variables.termMonths === termMonths;
   const planSwitchDisabled = flexCheckoutBusy || createTeamCheckout.isPending;
   const volumeTier = useMemo(() => getTeamVolumeTier(seats), [seats]);
   const basePrice = getTeamBasePriceCents(region, tier, termMonths);
@@ -194,7 +191,6 @@ export default function Teams() {
   const renewal = sixMonth
     ? t("Renews every 6 months until cancelled.", "Renouvellement tous les 6 mois jusqu’à l’annulation.")
     : t("Renews yearly until cancelled.", "Renouvellement annuel jusqu’à l’annulation.");
-  const cad = (cents: number) => t(`CA${money(cents)}`, `${money(cents)} CA`);
   const showOrder = (plan: Plan) => {
     if (planSwitchDisabled) return;
     setPlanType(plan);
@@ -205,7 +201,7 @@ export default function Teams() {
   };
 
   const startCheckout = () => {
-    if (!validSeats || planSwitchDisabled || planType === "flex") return;
+    if (!validSeats || planSwitchDisabled || stalePrice || planType === "flex") return;
     if (organizationName.trim().length < 2) return toast.error(tr("Enter your organization name.", "Entrez le nom de votre organisation."));
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(managerEmail.trim())) return toast.error(tr("Enter a valid manager email.", "Entrez un courriel de gestionnaire valide."));
     createTeamCheckout.mutate({
@@ -214,6 +210,7 @@ export default function Teams() {
       tier,
       termMonths,
       seats,
+      expectedTotalBeforeTaxCents: total,
       managerEmail: managerEmail.trim().toLowerCase(),
       analyticsContext: {
         ...getMarketingAttribution("/teams"),
@@ -242,7 +239,7 @@ export default function Teams() {
         <section aria-labelledby="team-plans-title">
           <div className="teams-product-intro">
             <h2 id="team-plans-title">{t("Choose a plan for your crew", "Choisissez un forfait pour votre équipe")}</h2>
-            <p>{t("Prices in CAD per operator, before tax.", "Prix en dollars canadiens par opérateur, avant taxes.")}</p>
+            <p>{t("Prices for new plans in CAD per operator, before tax.", "Prix des nouveaux forfaits en dollars canadiens par opérateur, avant taxes.")}</p>
           </div>
           <div className="teams-plan-grid">
             <button type="button" disabled={planSwitchDisabled} aria-pressed={planType === "flex"} onClick={() => showOrder("flex")} className="teams-plan-card">
@@ -340,6 +337,10 @@ export default function Teams() {
               </> : <p>{t("Enter a valid operator count to see your total.", "Entrez un nombre valide pour voir le total.")}</p>}
             </div>
             <div className="teams-renewal"><RotateCw size={16} aria-hidden="true"/>{renewal}</div>
+            {!sixMonth && tier === "all-access" && <small className="mt-2 block leading-relaxed">
+              {t("This price applies to new subscriptions. Existing subscribers keep their current rate at renewal.",
+                "Ce tarif s’applique aux nouveaux abonnements. Les abonnés actuels conservent leur tarif au renouvellement.")}
+            </small>}
             {validSeats && tier === "all-access" && <div className="teams-comparison">
               {sixMonth ? <button type="button" disabled={planSwitchDisabled} onClick={() => {setAnnualTier("all-access"); setPlanType("annual");}}>
                 {t(`Switch to annual and save ${cad(annualSaving)} over 12 months`, `Passez au forfait annuel et économisez ${cad(annualSaving)} sur 12 mois`)} <ArrowRight size={16} aria-hidden="true"/>
@@ -351,7 +352,11 @@ export default function Teams() {
               <Label htmlFor="annual-manager-email">{t("Manager email", "Courriel du gestionnaire")}</Label>
               <Input id="annual-manager-email" type="email" autoComplete="email" maxLength={320} disabled={planSwitchDisabled} value={managerEmail} onChange={event=>setManagerEmail(event.target.value)} placeholder={t("Work email", "Courriel professionnel")} />
             </div>
-            <Button onClick={startCheckout} disabled={!validSeats || planSwitchDisabled} className="teams-checkout-button">
+            {stalePrice && <p role="alert" className="rounded-lg bg-amber-50 p-3 text-sm text-amber-950">
+              {t("The price has changed. Refresh the page and review the new total before checking out.",
+                "Le prix a changé. Actualisez la page et vérifiez le nouveau total avant de payer.")}
+            </p>}
+            <Button onClick={startCheckout} disabled={!validSeats || planSwitchDisabled || stalePrice} className="teams-checkout-button">
               {createTeamCheckout.isPending ? t("Opening secure checkout…","Ouverture du paiement sécurisé…") : validSeats ? t(`Start ${seats}-seat ${sixMonth ? "6-month" : "annual"} plan`, `Commencer le forfait de ${cadence} pour ${seats} opérateurs`) : t("Continue to checkout", "Passer au paiement")} <ArrowRight size={18} aria-hidden="true"/>
             </Button>
             <small className="teams-secure"><LockKeyhole size={13} aria-hidden="true"/>{t("Stripe checkout and paid invoice", "Paiement Stripe et facture acquittée")}</small>

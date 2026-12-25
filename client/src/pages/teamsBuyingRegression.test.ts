@@ -40,6 +40,7 @@ vi.mock("@/lib/trpc", () => ({ trpc: new Proxy({}, { get: (_t, namespace) => new
 }) }) }) }));
 
 import Teams from "./Teams";
+import { teamPriceSummary } from "@/components/HomepageTeams";
 import { FlexOrderBuilder } from "@/components/FlexOrderBuilder";
 function all(tree: any): any[] {
   if (Array.isArray(tree)) return tree.flatMap(all);
@@ -107,7 +108,12 @@ describe("Teams buying regressions", () => {
   it("qualifies both starting prices without changing the default annual scope", () => {
     const t = render("teams"); const copy = text(t);
     expect(copy).toMatch(/single.stream[^]*449/i);
-    expect(copy).toContain("CA$549");
+    expect(copy).toContain("CA$599");
+    expect(copy).toContain("CA$2,995");
+    expect(copy).toContain("You save CA$295 compared with two six-month terms.");
+    expect(teamPriceSummary()).toMatchObject({
+      annualAll: "CA$599", annualFrom: "CA$449", sixMonth: "CA$329", flexFrom: "CA$49",
+    });
     const flex = text(button(t, "Teams Flex"));
     expect(flex).toContain("CA$49");
     expect(flex).toContain("Ontario OIT");
@@ -115,5 +121,15 @@ describe("Teams buying regressions", () => {
     expect(button(t, "Teams Annual").props["aria-pressed"]).toBe(true);
     expect(text(button(t, "Teams 6-Month"))).toContain("CA$329");
     expect(copy).not.toContain("Historical customer recovery");
+  });
+  it("recalculates a prefilled ten-seat annual plan when switching to a single stream", () => {
+    vi.stubGlobal("window", { location: { search: "?plan=annual&seats=10" }, localStorage: { getItem: () => null } });
+    const t = render("teams");
+    expect(text(t)).toContain("CA$5,930.10");
+    expect(text(t)).toContain("You save CA$584.10 compared with two six-month terms.");
+    all(t).find(e => e.type === "button" && text(e).startsWith("Single stream")).props.onClick();
+    const single = text(render("teams"));
+    expect(single).toContain("CA$4,445.10");
+    expect(single).not.toContain("compared with two six-month terms");
   });
 });

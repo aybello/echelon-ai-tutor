@@ -13,7 +13,7 @@ A utility may need several different exams on a single order. Another may need o
 | Individual Exam Pass | One selected course, 12 calendar months from successful payment | One payment in the storefront currency. No automatic renewal. |
 | Canadian Teams Flex | One named operator and one eligible course per pass. Different courses can share an order. Six months from activation. | One payment. Price varies by course. No automatic renewal. |
 | Canadian Teams, six months | All Streams | CA$329 per seat every six months until cancelled. |
-| Canadian Teams, annual | One stream or All Streams | CA$449 or CA$549 per seat respectively, renewing annually until cancelled. |
+| Canadian Teams, annual | One stream or All Streams | New subscriptions cost CA$449 or CA$599 per seat respectively and renew annually. Existing subscribers keep their contracted rate, including CA$549 All Streams. |
 
 Canadian subscription prices above are list prices before tax and volume discounts. The self-service subscription selector allows 5–500 seats. Volume discounts apply progressively to the seats in each band. Use the shared calculation for mixed Flex orders. Let checkout calculate applicable taxes for the transaction. Preserve historical terms, including retired three-month Flex purchases.
 

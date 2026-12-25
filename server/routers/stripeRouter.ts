@@ -764,6 +764,7 @@ export const stripeRouter = router({
       // minimum, enforced in the handler below.
       seats: z.number().int().min(2).max(500),
       managerEmail: z.string().email(),
+      expectedTotalBeforeTaxCents: z.number().int().positive().optional(),
       managerProof: z.string().max(2048).optional(),
       analyticsContext: z.object({
         ...dimensions,
@@ -817,7 +818,22 @@ export const stripeRouter = router({
       if (!supportsTeamTerm(input.province, input.tier, input.termMonths)) {
         throw new TRPCError({ code: "BAD_REQUEST", message: "Six-month subscriptions require All Streams in Canada." });
       }
-      // Preserve the existing Canadian subscription flow.
+      const expectedTotalCents = getTeamTotalPriceCents(
+        input.province,
+        input.tier,
+        input.seats,
+        input.termMonths,
+      );
+
+      // A tab opened before the price change still displays the old quote and
+      // sends no total. Ask the buyer to review the new total before contacting Stripe.
+      if (input.tier === "all-access" && input.termMonths === 12 &&
+          input.expectedTotalBeforeTaxCents !== expectedTotalCents) {
+        throw new TRPCError({
+          code: "CONFLICT",
+          message: "Annual All Streams pricing has changed. Refresh the page and review your total before checking out.",
+        });
+      }
       const teamCurrency = teamRegionCurrency(input.province);
       // Graduated volume pricing: Stripe applies the band arithmetic itself
       const priceId = await getOrCreateTeamPrice(
@@ -825,13 +841,6 @@ export const stripeRouter = router({
         getTeamBasePriceCents(input.province, input.tier, input.termMonths),
         teamCurrency,
         teamBandsForRegion(input.province),
-        input.termMonths,
-      );
-
-      const expectedTotalCents = getTeamTotalPriceCents(
-        input.province,
-        input.tier,
-        input.seats,
         input.termMonths,
       );
 
@@ -962,6 +971,8 @@ export const stripeRouter = router({
       if (resolveTeamSeatChange(input.seats, locked.seatsTotal, item.quantity ?? 0, licencesUsedThisTerm) === "unchanged") {
         return { success: true, seats: input.seats, unchanged: true };
       }
+      // Quantity only. Keep the existing item and its contracted Stripe Price,
+      // including grandfathered annual All Streams rates.
       await stripe.subscriptions.update(org.stripeSubscriptionId!, {
         items: [
           {

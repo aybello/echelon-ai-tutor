@@ -1,3 +1,4 @@
+import { canadianAnnualPrice } from "./canadianAnnualPrice.fixture";
 import { randomUUID } from "node:crypto";
 import type { Request, Response } from "express";
 import Stripe from "stripe";
@@ -136,17 +137,17 @@ describe.skipIf(!enabled)("US employer signed checkout to actual course access",
     eventIds.add(small.metadata.us_team_order);
     const trial = caller(small.input.managerEmail);
     resetTeamPriceCache();
-    adapter.priceList.mockResolvedValueOnce({ data: [small.price] }).mockResolvedValueOnce({ data: [{ id: "price_cad" }] });
+    adapter.priceList.mockResolvedValueOnce({ data: [small.price] }).mockResolvedValueOnce({ data: [canadianAnnualPrice()] });
     adapter.checkout.mockResolvedValueOnce(small.session).mockResolvedValueOnce({ url: "https://checkout.example.invalid/ca" });
     await trial.createTeamCheckout(small.input);
     expect(adapter.checkout.mock.calls[0][0]).toMatchObject({
       currency: "usd", line_items: [{ price: small.price.id, quantity: 2 }], metadata: { expected_total_cents: "149800" },
     });
     await caller(small.input.managerEmail, "echeloninstitute.ca").createTeamCheckout({
-      ...small.input, province: "ontario", seats: 5,
+      ...small.input, province: "ontario", seats: 5, expectedTotalBeforeTaxCents: 299500,
     });
     expect(adapter.checkout.mock.calls[1][0]).toMatchObject({
-      line_items: [{ price: "price_cad", quantity: 5 }], metadata: { expected_total_cents: "274500" },
+      line_items: [{ price: "price_cad_599", quantity: 5 }], metadata: { expected_total_cents: "299500" },
     });
     adapter.checkout.mockClear();
   });

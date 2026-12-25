@@ -1,3 +1,5 @@
+import Stripe from "stripe";
+import { canadianAnnualPrice } from "./canadianAnnualPrice.fixture";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 process.env.STRIPE_SECRET_KEY ??= "sk_test_placeholder";
@@ -26,27 +28,29 @@ function stripeGraduatedCharge(tiers: Array<{ up_to: number | "inf"; unit_amount
 }
 
 describe("Stripe annual Team pricing", () => {
-  it("builds graduated tiers for All Streams at CA$549", () => {
-    expect(buildGraduatedTiers(54_900)).toEqual([
-      { up_to: 9, unit_amount: 54_900 },
-      { up_to: 24, unit_amount: 49_410 },
-      { up_to: 49, unit_amount: 46_665 },
-      { up_to: "inf", unit_amount: 43_920 },
+  it("builds graduated tiers for All Streams at CA$599", () => {
+    expect(buildGraduatedTiers(59_900)).toEqual([
+      { up_to: 9, unit_amount: 59_900 },
+      { up_to: 24, unit_amount: 53_910 },
+      { up_to: 49, unit_amount: 50_915 },
+      { up_to: "inf", unit_amount: 47_920 },
     ]);
   });
 
   it("matches Team quote arithmetic for every All Streams seat count", () => {
     const tiers = buildGraduatedTiers(getTeamBasePriceCents("ontario", "all-access"));
     for (let seats = 1; seats <= 500; seats++) {
-      expect(stripeGraduatedCharge(tiers, seats)).toBe(getTeamTotalPriceCents("ontario", "all-access", seats));
-      expect(stripeGraduatedCharge(tiers, seats)).toBe(calculateGraduatedTotal(54_900, seats).totalCents);
+      for (const region of ["ontario", "western", "nova-scotia"] as const) {
+        expect(stripeGraduatedCharge(tiers, seats)).toBe(getTeamTotalPriceCents(region, "all-access", seats));
+      }
+      expect(stripeGraduatedCharge(tiers, seats)).toBe(calculateGraduatedTotal(59_900, seats).totalCents);
     }
   });
 
   it("keeps one-stream pricing at CA$449", () => {
     expect(getTeamBasePriceCents("ontario", "stream-water")).toBe(44_900);
     expect(getTeamBasePriceCents("western", "stream-wastewater-coll")).toBe(44_900);
-    expect(getTeamBasePriceCents("ontario", "all-access")).toBe(54_900);
+    expect(getTeamBasePriceCents("ontario", "all-access")).toBe(59_900);
   });
 });
 
@@ -65,27 +69,67 @@ describe("Annual Stripe Price resolution", () => {
 
   it("creates a stream-specific graduated annual Price", async () => {
     pricesList.mockResolvedValue({ data: [] });
-    pricesCreate.mockResolvedValue({ id: "price_new" });
-    await expect(getOrCreateTeamAnnualPrice("all-access", 54_900)).resolves.toBe("price_new");
+    pricesCreate.mockResolvedValue({ ...canadianAnnualPrice(), id: "price_new" });
+    await expect(getOrCreateTeamAnnualPrice("all-access", 59_900)).resolves.toBe("price_new");
     const params = pricesCreate.mock.calls[0][0];
+    expect(params.lookup_key).toBe(canadianAnnualPrice().lookup_key);
+    expect(params.expand).toEqual(["tiers"]);
+    expect(params).not.toHaveProperty("transfer_lookup_key");
     expect(params.billing_scheme).toBe("tiered");
     expect(params.tiers_mode).toBe("graduated");
     expect(params.currency).toBe("cad");
     expect(params.recurring).toEqual({ interval: "year" });
-    expect(params.tiers).toEqual(buildGraduatedTiers(54_900));
+    expect(params.tiers).toEqual(buildGraduatedTiers(59_900));
     expect(params.metadata).toMatchObject({ stream_tier: "all-access", discount_model: "graduated" });
   });
 
   it("does not share an annual Price between a stream and All Streams", () => {
-    expect(buildLookupKey("stream-water", 44_900)).not.toBe(buildLookupKey("all-access", 54_900));
-    expect(buildLookupKey("all-access", 54_900)).toContain(CATALOGUE_VERSION.replace(/-/g, ""));
+    expect(buildLookupKey("stream-water", 44_900)).not.toBe(buildLookupKey("all-access", 59_900));
+    expect(buildLookupKey("all-access", 59_900)).toContain(CATALOGUE_VERSION.replace(/-/g, ""));
+  });
+
+  it("keeps the grandfathered price distinct and out of new orders", async () => {
+    const previous = buildLookupKey("all-access", 54_900);
+    expect(previous).toBe("echelon_teams_annual_all-access_54900_20260921");
+    expect(buildLookupKey("all-access", 59_900)).not.toBe(previous);
+    await expect(getOrCreateTeamAnnualPrice("all-access", 54_900)).rejects.toThrow(/current price/);
+    expect(pricesList).not.toHaveBeenCalled();
+    expect(pricesCreate).not.toHaveBeenCalled();
+  });
+
+  it("rejects a stale or misconfigured saved price before caching it", async () => {
+    const oldRate = canadianAnnualPrice();
+    oldRate.tiers[0].unit_amount = 54_900;
+    for (const wrong of [
+      oldRate,
+      { ...canadianAnnualPrice(), tiers: canadianAnnualPrice().tiers.map(tier => ({
+        ...tier, unit_amount_decimal: Stripe.Decimal.from(tier.unit_amount + ".000000000001"),
+      })) },
+      { ...canadianAnnualPrice(), tiers: canadianAnnualPrice().tiers.map(tier => ({
+        ...tier, unit_amount_decimal: tier.unit_amount + ".000000000001",
+      })) },
+      { ...canadianAnnualPrice(), tiers: canadianAnnualPrice().tiers.map(tier => ({
+        ...tier, flat_amount_decimal: Stripe.Decimal.from("0.01"),
+      })) },
+      { ...canadianAnnualPrice(), lookup_key: buildLookupKey("all-access", 54_900) },
+      { ...canadianAnnualPrice(), currency: "usd" },
+      { ...canadianAnnualPrice(), recurring: { interval: "month", interval_count: 6 } },
+      { ...canadianAnnualPrice(), metadata: { ...canadianAnnualPrice().metadata, list_price_cents: "54900" } },
+    ]) {
+      pricesList.mockResolvedValueOnce({ data: [wrong] });
+      await expect(getOrCreateTeamAnnualPrice("all-access", 59_900)).rejects.toThrow(/Canadian Teams annual/);
+    }
+    pricesList.mockResolvedValueOnce({ data: [canadianAnnualPrice()] });
+    await expect(getOrCreateTeamAnnualPrice("all-access", 59_900)).resolves.toBe("price_cad_599");
+    expect(pricesCreate).not.toHaveBeenCalled();
   });
 
   it("memoises only the exact stream and price combination", async () => {
-    pricesList.mockResolvedValue({ data: [{ id: "price_cached" }] });
+    pricesList.mockResolvedValueOnce({ data: [{ id: "price_cached" }] })
+      .mockResolvedValueOnce({ data: [canadianAnnualPrice()] });
     await getOrCreateTeamAnnualPrice("stream-water", 44_900);
     await getOrCreateTeamAnnualPrice("stream-water", 44_900);
-    await getOrCreateTeamAnnualPrice("all-access", 54_900);
+    await getOrCreateTeamAnnualPrice("all-access", 59_900);
     expect(pricesList).toHaveBeenCalledTimes(2);
   });
 });
@@ -244,18 +288,18 @@ describe("saved six-month graduated price identity", () => {
     expect(pricesCreate).not.toHaveBeenCalled();
   });
 
-  it("preserves the historical annual list request exactly, including race retries", async () => {
-    pricesList.mockResolvedValueOnce({ data: [] }).mockResolvedValueOnce({ data: [{ id: "price_annual_winner" }] });
+  it("verifies the current annual price again after a concurrent creation", async () => {
+    pricesList.mockResolvedValueOnce({ data: [] }).mockResolvedValueOnce({ data: [{ ...canadianAnnualPrice(), id: "price_annual_winner" }] });
     pricesCreate.mockRejectedValue(new Error("lookup key already exists"));
-    await expect(getOrCreateTeamAnnualPrice("all-access", 54900)).resolves.toBe("price_annual_winner");
-    const params = { lookup_keys: [buildLookupKey("all-access", 54900)], active: true, limit: 1 };
+    await expect(getOrCreateTeamAnnualPrice("all-access", 59900)).resolves.toBe("price_annual_winner");
+    const params = { lookup_keys: [buildLookupKey("all-access", 59900)], active: true, limit: 1, expand: ["data.tiers"] };
     expect(pricesList.mock.calls.map(call => call[0])).toEqual([params, params]);
     expect(pricesCreate.mock.calls[0][0]).toMatchObject({
       currency: "cad", recurring: { interval: "year" }, tax_behavior: "exclusive",
-      billing_scheme: "tiered", tiers_mode: "graduated", tiers: buildGraduatedTiers(54900),
-      lookup_key: buildLookupKey("all-access", 54900),
+      billing_scheme: "tiered", tiers_mode: "graduated", tiers: buildGraduatedTiers(59900),
+      lookup_key: buildLookupKey("all-access", 59900),
       product_data: { name: "Echelon for Teams — All Streams (annual, per operator)" },
-      metadata: { catalogue_version: CATALOGUE_VERSION, stream_tier: "all-access", term_months: "12", list_price_cents: "54900", discount_model: "graduated" },
+      metadata: { catalogue_version: CATALOGUE_VERSION, stream_tier: "all-access", term_months: "12", list_price_cents: "59900", discount_model: "graduated" },
     });
   });
 });

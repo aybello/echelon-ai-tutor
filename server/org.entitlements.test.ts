@@ -100,11 +100,11 @@ describe("Teams Audit — Annual Licence Tests (9-14)", () => {
   });
 
  // Test 11: current approved national annual pricing
-  it("11. exact national prices: streams $449 and all streams $549", () => {
+  it("11. exact national prices: streams $449 and all streams $599", () => {
     expect(TEAM_BASE_PRICE.ontario["stream-water"]).toBe(44900);
     expect(TEAM_BASE_PRICE.western["stream-water"]).toBe(44900);
-    expect(TEAM_BASE_PRICE.ontario["all-access"]).toBe(54900);
-    expect(TEAM_BASE_PRICE.western["all-access"]).toBe(54900);
+    expect(TEAM_BASE_PRICE.ontario["all-access"]).toBe(59900);
+    expect(TEAM_BASE_PRICE.western["all-access"]).toBe(59900);
   });
 
   // Test 12: Volume discount tiers are correctly ordered
