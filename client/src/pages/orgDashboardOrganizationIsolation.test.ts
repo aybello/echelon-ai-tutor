@@ -19,6 +19,14 @@ vi.mock("react", async original => ({
       store[index] = typeof value === "function" ? value(store[index]) : value;
     }];
   },
+  useReducer: (reducer: (state: any, action: any) => any, initial: any, init?: (arg: any) => any) => {
+    const store = harness.active;
+    const index = harness.cursor++;
+    if (!(index in store)) store[index] = init ? init(initial) : initial;
+    return [store[index], (action: any) => {
+      store[index] = reducer(store[index], action);
+    }];
+  },
   useRef: (initial: any) => {
     const index = harness.cursor++;
     return harness.active[index] ??= { current: initial };
