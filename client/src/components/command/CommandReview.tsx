@@ -48,6 +48,7 @@ interface ReviewProps {
   guestId: string;
   isAuthenticated: boolean;
   checkingIdentity: boolean;
+  isCurrent: () => boolean;
   drillQueued: boolean;
   queuePending: boolean;
   queueError: boolean;
@@ -101,7 +102,7 @@ function DecisionTimeline({ scenario, decisions }: Pick<ReviewProps, "scenario" 
 
 export default function CommandReview({
   scenario, decisions, debrief, totalElapsed, guestId,
-  isAuthenticated, checkingIdentity, drillQueued, queuePending, queueError,
+  isAuthenticated, checkingIdentity, isCurrent, drillQueued, queuePending, queueError,
   onQueue, onReplay, onScenarios,
 }: ReviewProps) {
   const { commandScore, optimalCalls, totalSteps, verification } = debrief;
@@ -177,8 +178,8 @@ export default function CommandReview({
 
       <DecisionTimeline scenario={scenario} decisions={decisions} />
       <div className="ec-review-extras">
-        <FeedbackPanel scenarioId={scenario.id} guestId={guestId} />
-        <EmailCapturePanel scenarioId={scenario.id} guestId={guestId} />
+        <FeedbackPanel scenarioId={scenario.id} guestId={guestId} isCurrent={isCurrent} />
+        <EmailCapturePanel scenarioId={scenario.id} guestId={guestId} isCurrent={isCurrent} />
       </div>
     </div>
   );

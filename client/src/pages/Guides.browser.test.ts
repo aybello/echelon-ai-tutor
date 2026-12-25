@@ -27,6 +27,10 @@ beforeAll(async () => {
       </Switch></SiteLanguageProvider>);` },
     alias: { "@": process.cwd() + "/client/src", "@shared": process.cwd() + "/shared" },
     plugins: [{ name: "offline", setup(builder) {
+      // Private recorder dispatch is covered by the real identity fixture. This
+      // visual fixture has no tRPC provider and must not construct a real client.
+      builder.onResolve({ filter: /\/LabIdentityBoundary$/ }, args => ({ path: args.path, namespace: "boundary" }));
+      builder.onLoad({ filter: /.*/, namespace: "boundary" }, () => ({ loader: "js", contents: "export const LabIdentityBoundary=({children})=>children;" }));
       builder.onResolve({ filter: /(?:lib\/trpc|_core\/hooks\/useAuth|lib\/webglSupport)$/ }, args => ({ path: args.path, namespace: "fixture" }));
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, args => ({ loader: "js", contents:
         args.path.endsWith("useAuth") ? "export const useAuth=()=>({user:null,isAuthenticated:false});"

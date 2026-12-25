@@ -110,9 +110,10 @@ export default function ProcessLab() {
 function Lab({ search }: { search: string }) {
   const t = useT(),
     params = new URLSearchParams(search);
-  // The link policy validates the explicit course before applying host defaults.
-  // Do not let a US hostname replace a Canadian originating pass.
-  const context = labLink(search, { course: params.get("course") ?? undefined });
+  // Resolve one unambiguous active course for every attribution and return link.
+  // Do not collapse repeated hints or let the host replace a Canadian pass.
+  const entry = guideNavigation(search).originCourse?.courseKey;
+  const context = labLink(search, { course: entry });
   const { isUS: us, link } = guideNavigation(
     context.split("?")[1] ?? ""
   );
@@ -208,7 +209,6 @@ function Lab({ search }: { search: string }) {
     ? progress.isCurrentBookmarked
     : local.includes("saved-outfall");
   const completed = units.filter(done).length;
-  const entry = params.get("course");
   const course = lessonCourse(plant, unit, us, entry);
   const command = link("/command");
   const fromCommand = params.get("fromCommand") === "1";

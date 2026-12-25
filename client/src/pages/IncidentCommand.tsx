@@ -34,8 +34,9 @@ const reviewLessons: Record<string, [GuideId, string]> = {
 function ProcessLabLink({scenario}: {scenario?: ScenarioMeta}) {
   const t = useT();
   const search = useSearch();
+  const { isUS, originCourse } = guideNavigation(search, typeof window === "undefined" ? undefined : window.location.hostname);
   const lesson = scenario && reviewLessons[scenario.id];
-  const href = labLink(search, { plant: "water", unit: lesson && guideUnit(...lesson), fromCommand: true });
+  const href = labLink(search, { plant: "water", unit: lesson && guideUnit(...lesson), fromCommand: true, us: isUS, course: originCourse?.courseKey });
   return <div className="ec-perf">
     <a lang={t("en","fr")} className="ec-button" href={href} target="_blank" rel="noopener noreferrer">
       <Box size={17} aria-hidden />{t("Explore the 3D process lab", "Explorer le laboratoire 3D (en anglais)")}
@@ -64,7 +65,7 @@ export default function IncidentCommand() {
   // Keep the public scenario, decisions and clock outside the account lifetime.
   // Only private reads/actions remount when another tab changes the session.
   const simulation = useCommandSimulation();
-  return <PersonalBillingSession>{session =>
+  return <PersonalBillingSession guardTransport>{session =>
     <CommandContent {...session} simulation={simulation} />
   }</PersonalBillingSession>;
 }
@@ -374,6 +375,7 @@ function CommandContent({ isCurrent, simulation }: BillingLifetime & {
           guestId={guestId}
           isAuthenticated={isAuthenticated}
           checkingIdentity={checkingIdentity}
+          isCurrent={isCurrent}
           drillQueued={drillQueued}
           queuePending={queueDrillMutation.isPending}
           queueError={queueDrillMutation.isError}

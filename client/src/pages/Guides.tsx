@@ -21,7 +21,7 @@ export default function Guides() {
     description: t("Explore water and wastewater processes. Save your place, check your understanding and find related exam practice.", "Explorez les procédés de traitement de l’eau, enregistrez votre progression et exercez-vous. Les guides sont en anglais."),
   });
   const context = useSearch();
-  const { link, isUS } = guideNavigation(context, typeof window === "undefined" ? undefined : window.location.hostname);
+  const { link, isUS, originCourse } = guideNavigation(context, typeof window === "undefined" ? undefined : window.location.hostname);
   const { guides, sessionOnly } = useGuideOverview();
   const [search, setSearch] = useState("");
   const [saved, setSaved] = useState(false);
@@ -59,7 +59,7 @@ export default function Guides() {
       <div className="guide-library-model">
         <TeamsWaterworks />
         <div>
-          <Link href={labLink(context, { us: isUS })}>
+          <Link href={labLink(context, { us: isUS, course: originCourse?.courseKey })}>
             <Box size={18} aria-hidden />{t("Explore the 3D process lab", "Explorer le laboratoire 3D (en anglais)")}
           </Link>
         </div>

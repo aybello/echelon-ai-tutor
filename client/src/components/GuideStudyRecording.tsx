@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { trpc } from "@/lib/trpc";
-import { useLearningActivitySession } from "@/hooks/useLearningActivitySession";
+import { LearningActivityLifetime, useLearningActivitySession } from "@/hooks/useLearningActivitySession";
+import { LabIdentityBoundary } from "@/components/processLab/LabIdentityBoundary";
 
 export function chooseStudyCourse(
   keys: readonly string[],
@@ -11,15 +12,24 @@ export function chooseStudyCourse(
   if (keys.length === 1) return keys[0];
   return preferred && keys.includes(preferred) ? preferred : "";
 }
-export default function GuideStudyRecording({
-  preferredCourse,
-  topic,
-  unitsCompleted = 0,
-}: {
+type GuideStudyRecordingProps = {
   preferredCourse?: string;
   topic: string;
   unitsCompleted?: number;
-}) {
+};
+const onRetire = () => {};
+
+export default function GuideStudyRecording(props: GuideStudyRecordingProps) {
+  const lifetime = useContext(LearningActivityLifetime);
+  // Lab already owns its recorder's private lifetime. Standalone guides need
+  // the same owner-scoped cache and dispatch fence, not a second implementation.
+  // Only this private subtree remounts; public guide progress stays outside.
+  return lifetime !== undefined ? <Recording {...props} /> : (
+    <LabIdentityBoundary onRetire={onRetire}><Recording {...props} /></LabIdentityBoundary>
+  );
+}
+
+function Recording({ preferredCourse, topic, unitsCompleted = 0 }: GuideStudyRecordingProps) {
   const access = trpc.access.auditMyEntitlements.useQuery(undefined, {
     staleTime: 0,
     refetchOnWindowFocus: true,

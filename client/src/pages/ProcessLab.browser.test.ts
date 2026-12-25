@@ -16,7 +16,7 @@ const fixtures: Record<string, string> = {
   LabIdentityBoundary: "export const LabIdentityBoundary = ({children}) => children",
   webglSupport: "export const supportsWebGL2 = () => false",
   useLearningActivitySession:
-    'export const useLearningActivitySession = (options) => { if(options.activityType==="ai_tutor"&&options.enabled) throw Error("Double recording"); return {status:"ready",unsavedSeconds:0,retry(){}} }',
+    'import {createContext} from "react"; export const LearningActivityLifetime=createContext(undefined); export const useLearningActivitySession = (options) => { if(options.activityType==="ai_tutor"&&options.enabled) throw Error("Double recording"); return {status:"ready",unsavedSeconds:0,retry(){}} }',
   trpc: `
     const unexpected = () => { throw Error("Unexpected mutation") };
     const rpc = (service, method) => ({
@@ -81,6 +81,7 @@ beforeAll(async () => {
           b.onLoad({ filter: /.*/, namespace: "fixture" }, args => ({
             contents: fixtures[args.path],
             loader: "js",
+            resolveDir: process.cwd(),
           }));
         },
       },

@@ -1,15 +1,24 @@
+import { existsSync } from "node:fs";
 import { chromium, type Browser, type Page } from "@playwright/test";
 import { build } from "esbuild";
 import { afterAll, beforeAll, expect, it } from "vitest";
 
-// Real page, identity boundary, tutor drawer, query client, recorder hook and
-// tRPC transports. Only rendering widgets and all network responses are local.
+// Real Lab/Process/Guides/Command pages, course navigation, GuideNav, identity
+// boundaries, tutor, recorder and tRPC transports. Only rendering/layout widgets
+// and unrelated panels are stubbed; every HTTP response is synthetic and local.
 let browser: Browser;
 let html: string;
 const modules: Record<string, string> = {
   "@/hooks/usePageMeta": "export const usePageMeta=()=>{};",
   "./SiteNav": "export default ()=>null;",
   "@/components/SiteNav": "export default ()=>null;",
+  "@/components/LandingNav": "export default ()=>null;",
+  "@/components/SiteFooter": "export default ()=>null;",
+  "@/components/TeamsWaterworks": "export default ()=>null;",
+  "@/components/USPageLayout": "export default ({children})=><>{children}</>;",
+  "@/components/QuizWorkspacePage": "export default ({title,navigation,children})=><main><h1 id='course-page-heading' tabIndex={-1}>{title}</h1>{navigation}{children}</main>;",
+  "@/components/CommandFeedback": "export const EmailCapturePanel=()=>null; export const FeedbackPanel=()=>null;",
+  "@/lib/anonymousAnalytics": "export const getAnonymousAnalyticsId=()=> 'synthetic-lab-command-guest';",
   "@/components/processLab/Scene": 'export default ({selected,onPin})=><div><button onClick={()=>onPin(1)}>Select part</button><span>Selected part {selected}</span></div>;',
   "@/components/TutorAssistantMessage": 'export const preloadTutorMarkdown=async()=>{}; export const TutorAssistantMessage=({content})=><span>{content}</span>;',
 };
@@ -20,7 +29,7 @@ beforeAll(async () => {
     alias: { "@": process.cwd() + "/client/src", "@shared": process.cwd() + "/shared" },
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import {createRoot} from 'react-dom/client';
-      import {QueryClient,QueryClientProvider} from '@tanstack/react-query';
+      import {QueryClient,QueryClientProvider,focusManager} from '@tanstack/react-query';
       import {Route,Switch} from 'wouter';
       import {getQueryKey} from '@trpc/react-query';
       import {trpc} from '@/lib/trpc';
@@ -28,12 +37,15 @@ beforeAll(async () => {
       import {SiteLanguageProvider} from '@/lib/siteLanguage';
       import Page from '@/pages/ProcessLab';
       import Process from '@/pages/Process';
+      import Guides from '@/pages/Guides';
+      import Command from '@/pages/IncidentCommand';
       const cache=new QueryClient({defaultOptions:{queries:{retry:false,staleTime:Infinity}}});
       cache.setQueryData(getQueryKey(trpc.access.auditMyEntitlements),{identityType:'otp',email:'stale@example.test',accessibleCourses:[{courseKey:'class1-water',displayName:'Stale private course'}]});
       const client=trpc.createClient({links:createAppTrpcLinks()});
       const root=createRoot(document.getElementById('root'));
       window.unmountLab=()=>root.unmount();
-      root.render(<trpc.Provider client={client} queryClient={cache}><QueryClientProvider client={cache}><SiteLanguageProvider><Switch><Route path="/process" component={Process}/><Route path="/process-lab" component={Page}/></Switch></SiteLanguageProvider></QueryClientProvider></trpc.Provider>);
+      window.refreshAccess=()=>{focusManager.setFocused(false);focusManager.setFocused(true);};
+      root.render(<trpc.Provider client={client} queryClient={cache}><QueryClientProvider client={cache}><SiteLanguageProvider><Switch><Route path="/process" component={Process}/><Route path="/guides" component={Guides}/><Route path="/command" component={Command}/><Route path="/process-lab" component={Page}/></Switch></SiteLanguageProvider></QueryClientProvider></trpc.Provider>);
     ` },
     plugins: [{ name: "lab-identity-fixture", setup(builder) {
       builder.onResolve({ filter: /^(?:@\/|\.\/SiteNav$)/ }, args => Object.hasOwn(modules, args.path)
@@ -43,7 +55,8 @@ beforeAll(async () => {
   });
   const js = bundle.outputFiles.find(file => file.path.endsWith(".js"))!.text;
   html = `<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><div id="root"></div><script>${js.replace(/<\/script/gi, "<\\/script")}</script>`;
-  browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || process.env.UI_TEST_CHROMIUM_PATH || chromium.executablePath(), args: ["--no-sandbox"] });
+  const systemChromium = existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined;
+  browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || process.env.UI_TEST_CHROMIUM_PATH || systemChromium || chromium.executablePath(), args: ["--no-sandbox"] });
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
@@ -56,8 +69,19 @@ async function fixture(scenario: Scenario, search: string, run: (page: Page) => 
   const page = await context.newPage();
   try {
     await context.addInitScript(scenario => {
+      // New tabs briefly execute init scripts in an opaque about:blank document.
+      // Install this origin-bound cookie fixture only for the actual test page.
+      if (location.origin !== "https://echelonpass.com") return;
       const w = window as any;
-      const state: any = w.labFixture = { owner: "A", calls: [], held: [], timers: new Map() };
+      if (!document.cookie.includes("synthetic_lab_owner=")) document.cookie = "synthetic_lab_owner=A; Path=/; Secure";
+      const state: any = w.labFixture = { calls: [], held: [], timers: new Map(), failStarts: scenario === "failed-start" };
+      Object.defineProperty(state, "owner", {
+        get: () => document.cookie.match(/(?:^|;\s*)synthetic_lab_owner=([^;]+)/)?.[1] ?? "guest",
+        set: (owner: string) => { document.cookie = `synthetic_lab_owner=${owner}; Path=/; Secure`; },
+      });
+      // The isolated network namespace has loopback only; local synthetic HTTP
+      // is available regardless of Chromium's real network detection.
+      Object.defineProperty(navigator, "onLine", { configurable: true, get: () => true });
       const interval = window.setInterval.bind(window);
       const clear = window.clearInterval.bind(window);
       window.setInterval = ((callback: () => void, ms: number) => {
@@ -82,13 +106,17 @@ async function fixture(scenario: Scenario, search: string, run: (page: Page) => 
             (scenario === "delayed-start" && path === "training.start"))) {
             await new Promise(resolve => state.held.push(resolve));
           }
-          if (owner === "A" && scenario === "failed-start" && path === "training.start") throw new Error("Synthetic offline start");
-          const json = path === "dashboardAuth.me" ? { email: owner.toLowerCase() + "@example.test" } :
+          if (owner === "A" && state.failStarts && path === "training.start") throw new Error("Synthetic offline start");
+          const json = path === "auth.me" ? null :
+            path === "dashboardAuth.me" ? { email: owner.toLowerCase() + "@example.test" } :
             path === "access.auditMyEntitlements" ? { identityType: "otp", email: owner.toLowerCase() + "@example.test", accessibleCourses: [
               {courseKey:"class3-water-dist",displayName:owner+" distribution course"},
               {courseKey:"qc-opa",displayName:owner+" Quebec course"},
               {courseKey:"class1-ww",displayName:owner+" wastewater course"},
             ] } : path === "tutor.chat" ? { reply: owner + " private delayed reply" } :
+            path === "incidentCommand.getMyHistory" || path === "incidentCommand.getLeaderboard" ? [] :
+            path === "incidentCommand.getQueuedDrill" ? null :
+            path === "quiz.getBankMeta" ? {bankKey:payload?.bankKey,modules:[]} :
             path === "training.complete" ? {completed:true} : {recorded:true};
           return {result:{data:{json}}};
         }));
@@ -117,7 +145,7 @@ async function switchOwner(page: Page, persisted = false) {
     w.labFixture.pulse();
     return document.body.innerText;
   }, persisted);
-  expect(immediate).not.toMatch(/A distribution course|A wastewater course|A private|Explain what I’m looking at/);
+  expect(immediate).not.toMatch(/A distribution course|A Quebec course|A wastewater course|A private|Explain what I’m looking at/);
 }
 async function calls(page: Page) { return page.evaluate(() => (window as any).labFixture.calls) as Promise<any[]>; }
 async function startChat(page: Page, question = "Private question from A") {
@@ -125,6 +153,15 @@ async function startChat(page: Page, question = "Private question from A") {
   const input = page.locator(".ai-tutor-composer input");
   await input.fill(question);
   await input.press("Enter");
+}
+async function openStudyGuide(page: Page) {
+  await page.getByRole("combobox", {name:"Study-hours course"}).waitFor();
+  await Promise.all([
+    page.waitForURL(url => url.pathname === "/process"),
+    page.getByRole("link", {name:"Study guide",exact:true}).click(),
+  ]);
+  await page.getByRole("region", {name:"Process guides navigation"}).waitFor();
+  await expect.poll(() => page.getByRole("combobox", {name:"Study-hours course"}).inputValue()).toBe("class3-water-dist");
 }
 
 for (const persisted of [false, true]) {
@@ -299,6 +336,176 @@ for (const { course, unit, step, label } of [
           examType:course, processLab:{unit, us:false},
         });
       }
+    });
+  }, 20000);
+}
+
+for (const persisted of [false, true]) {
+  it(`retires the real guide's failed A start before online/access refresh/cleanup drains (${persisted ? "persisted restore" : "identity hint"})`, async () => {
+    await fixture("failed-start", "unit=tower&course=class3-water-dist", async page => {
+      await openStudyGuide(page);
+      // A synthetic start fails immediately on pointerdown and changes the
+      // recorder's height. Activate the real bookmark with the keyboard so
+      // setup is not a pointer-layout race before the identity assertion.
+      await page.getByRole("button", {name:"Bookmark this topic",exact:true}).focus();
+      await page.getByRole("button", {name:"Bookmark this topic",exact:true}).press("Enter");
+      expect(await page.locator(".guide-nav__progress strong").innerText()).toBe("Distribution");
+      expect(await page.evaluate(() => JSON.parse(localStorage.getItem("echelon_process_guides_v1")!).guides["drinking-water"].bookmarkedStepIds)).toContain("distribution");
+      await page.getByRole("button", {name:"Mark complete",exact:true}).click();
+      await page.getByRole("button", {name:"Retry saving",exact:true}).waitFor();
+      const original = (await calls(page)).find(c => c.path === "training.start").input.sessionKey;
+      expect((await calls(page)).filter(c => c.path === "training.start")).toHaveLength(1);
+      const beforeProgress = await page.evaluate(() => JSON.parse(localStorage.getItem("echelon_process_guides_v1")!));
+      expect(beforeProgress.guides["drinking-water"].bookmarkedStepIds).toContain("distribution");
+      expect(beforeProgress.guides["drinking-water"].completedStepIds).toContain("distribution");
+
+      await switchOwner(page, persisted);
+      await page.getByRole("option", {name:"B distribution course",exact:true}).waitFor({state:"attached"});
+      const audits = (await calls(page)).filter(c => c.path === "access.auditMyEntitlements" && c.owner === "B").length;
+      await page.evaluate(() => (window as any).refreshAccess());
+      await expect.poll(async () => (await calls(page)).filter(c => c.path === "access.auditMyEntitlements" && c.owner === "B").length).toBeGreaterThan(audits);
+      await page.getByRole("option", {name:"B distribution course",exact:true}).waitFor({state:"attached"});
+      await page.evaluate(() => {
+        window.dispatchEvent(new Event("online"));
+        for (let i=0;i<15;i++) (window as any).labFixture.pulse();
+      });
+      await page.waitForTimeout(50);
+      expect((await calls(page)).filter(c => c.path.startsWith("training.") && c.input.sessionKey === original)).toHaveLength(1);
+      // Retirement replaces only the private recorder, not public guide state.
+      expect(await page.evaluate(() => JSON.parse(localStorage.getItem("echelon_process_guides_v1")!).guides["drinking-water"])).toEqual(beforeProgress.guides["drinking-water"]);
+      expect(await page.getByRole("button", {name:"Remove bookmark",exact:true}).getAttribute("aria-pressed")).toBe("true");
+      expect(await page.getByRole("button", {name:"Completed",exact:true}).getAttribute("aria-pressed")).toBe("true");
+      expect(await page.locator(".guide-nav__progress strong").innerText()).toBe("Distribution");
+
+      await page.getByRole("button", {name:"Completed",exact:true}).click();
+      await expect.poll(async () => (await calls(page)).filter(c => c.path === "training.start" && c.owner === "B").length).toBe(1);
+      const fresh = (await calls(page)).find(c => c.path === "training.start" && c.owner === "B");
+      expect(fresh.input).toMatchObject({courseKey:"class3-water-dist",activityType:"process_guide"});
+      expect(fresh.input.sessionKey).not.toBe(original);
+      await page.getByRole("link", {name:"All guides",exact:true}).click();
+      await page.waitForURL(url => url.pathname === "/guides");
+      await page.evaluate(() => {
+        window.dispatchEvent(new Event("online"));
+        for (let i=0;i<15;i++) (window as any).labFixture.pulse();
+      });
+      await expect.poll(async () => (await calls(page)).filter(c => c.path === "training.complete" && c.input.sessionKey === fresh.input.sessionKey).length).toBe(1);
+      expect((await calls(page)).filter(c => c.path.startsWith("training.") && c.input.sessionKey === original)).toHaveLength(1);
+      expect((await calls(page)).filter(c => c.path.startsWith("training.") && c.input.sessionKey === original && c.owner === "B")).toEqual([]);
+    });
+  }, 20000);
+}
+
+it("keeps a failed standalone-guide cleanup drain retired after the guide has navigated away", async () => {
+  await fixture("failed-start", "unit=tower&course=class3-water-dist", async page => {
+    await openStudyGuide(page);
+    await page.getByRole("button", {name:"Mark complete",exact:true}).click();
+    await page.getByRole("button", {name:"Retry saving",exact:true}).waitFor();
+    const original = (await calls(page)).find(c => c.path === "training.start").input.sessionKey;
+    await page.getByRole("link", {name:"All guides",exact:true}).click();
+    await page.waitForURL(url => url.pathname === "/guides");
+    await page.waitForTimeout(50);
+    const before = (await calls(page)).filter(c => c.path.startsWith("training.") && c.input.sessionKey === original).length;
+    await switchOwner(page);
+    await page.evaluate(() => { for (let i=0;i<15;i++) (window as any).labFixture.pulse(); });
+    await page.waitForTimeout(50);
+    expect((await calls(page)).filter(c => c.path.startsWith("training.") && c.input.sessionKey === original)).toHaveLength(before);
+    expect((await calls(page)).filter(c => c.path.startsWith("training.") && c.owner === "B")).toEqual([]);
+  });
+}, 20000);
+
+for (const cleanup of ["navigation", "unmount"] as const) {
+  it(`allows the same owner's failed guide start to recover during ${cleanup} final drain`, async () => {
+    await fixture("failed-start", "unit=tower&course=class3-water-dist", async page => {
+      await openStudyGuide(page);
+      await page.getByRole("button", {name:"Mark complete",exact:true}).click();
+      await page.getByRole("button", {name:"Retry saving",exact:true}).waitFor();
+      const original = (await calls(page)).find(c => c.path === "training.start").input.sessionKey;
+      await page.evaluate(() => { (window as any).labFixture.failStarts = false; });
+      if (cleanup === "navigation") {
+        await page.getByRole("link", {name:"All guides",exact:true}).click();
+        await page.waitForURL(url => url.pathname === "/guides");
+      } else await page.evaluate(() => (window as any).unmountLab());
+      await page.evaluate(() => (window as any).labFixture.pulse());
+      await expect.poll(async () => (await calls(page)).filter(c => c.path === "training.complete").length).toBe(1);
+      const training = (await calls(page)).filter(c => c.path.startsWith("training."));
+      expect(training.filter(c => c.path === "training.start")).toHaveLength(2);
+      expect(training.every(c => c.owner === "A" && c.input.sessionKey === original)).toBe(true);
+      expect(training.find(c => c.path === "training.start").input.courseKey).toBe("class3-water-dist");
+    });
+  }, 20000);
+}
+
+for (const course of ["class3-water-dist", "qc-opa"]) {
+  for (const detour of ["hub", "Command"] as const) {
+    it(`keeps ${course} attribution through the real lab → ${detour} → ${detour === "Command" ? "new-tab " : ""}lab journey`, async () => {
+      await fixture("normal", `unit=contact&course=${course}&country=US&state=NY&session=private-session&return=%2Faccount`, async page => {
+        await expect.poll(() => page.getByRole("combobox", {name:"Study-hours course"}).inputValue()).toBe(course);
+        const destination = detour === "hub" ? "/guides" : "/command";
+        await Promise.all([
+          page.waitForURL(url => url.pathname === destination),
+          page.getByRole("link", {name:detour === "hub" ? "All study guides" : "Echelon Command",exact:true}).click(),
+        ]);
+        expect(Object.fromEntries(new URL(page.url()).searchParams)).toEqual({course});
+        const link = page.getByRole("link", {name:/^Explore the 3D process lab/});
+        const href = await link.getAttribute("href");
+        expect(href).toContain(`course=${course}`);
+        expect(href).not.toMatch(/country=US|state=NY|us-class1|private-session|return=/);
+        let returned: Page;
+        if (detour === "Command") {
+          expect(await link.getAttribute("target")).toBe("_blank");
+          [returned] = await Promise.all([page.waitForEvent("popup"), link.click()]);
+          await returned.waitForLoadState("domcontentloaded");
+        } else {
+          await link.click();
+          returned = page;
+          await returned.waitForURL(url => url.pathname === "/process-lab");
+        }
+        const url = new URL(returned.url());
+        expect(url.origin).toBe("https://echelonpass.com");
+        expect(url.pathname).toBe("/process-lab");
+        expect(url.searchParams.get("course")).toBe(course);
+        expect(url.searchParams.has("country")).toBe(false);
+        expect(url.searchParams.has("state")).toBe(false);
+        expect(url.searchParams.has("fromCommand")).toBe(detour === "Command");
+        await expect.poll(() => returned.getByRole("combobox", {name:"Study-hours course"}).inputValue()).toBe(course);
+        // Introductory Command and Quebec hub CTAs open an overview. Select an
+        // actual unit so tutor eligibility and training attribution are tested.
+        if (!await returned.getByRole("link", {name:"Study guide",exact:true}).count()) {
+          await returned.locator(".pl-stages").getByRole("button", {name:/Chlorine contact/}).click();
+        }
+        await returned.getByRole("button", {name:"Select part",exact:true}).click();
+        await expect.poll(async () => (await calls(returned)).filter(c => c.path === "training.start").length).toBe(1);
+        expect((await calls(returned)).find(c => c.path === "training.start").input).toMatchObject({courseKey:course,activityType:"process_guide"});
+        if (course === "qc-opa") {
+          expect(await returned.getByRole("button", {name:"Ask AI Tutor",exact:true}).count()).toBe(0);
+          expect(await returned.getByText("Use your course for French tutoring.", {exact:true}).count()).toBe(1);
+          expect((await calls(returned)).filter(c => c.path.startsWith("tutor."))).toEqual([]);
+        } else {
+          await startChat(returned, "Explain this unit after the detour");
+          await returned.getByText("A private delayed reply", {exact:true}).waitFor();
+          expect((await calls(returned)).find(c => c.path === "tutor.chat").input).toMatchObject({examType:course,processLab:{us:false}});
+        }
+      });
+    }, 20000);
+  }
+}
+
+for (const courses of ["course=qc-opa&course=class3-water-dist", "course=class3-water-dist&course=qc-opa"]) {
+  it(`rejects duplicate originating-course inputs at the actual Lab page (${courses})`, async () => {
+    await fixture("normal", `unit=contact&${courses}&country=US&state=NY`, async page => {
+      const selection = page.getByRole("combobox", {name:"Study-hours course"});
+      await selection.waitFor();
+      expect(await selection.inputValue()).toBe("");
+      for (const label of ["Study guide", "All study guides", "Echelon Command", "Practice quiz"]) {
+        const href = await page.getByRole("link", {name:label,exact:true}).getAttribute("href");
+        expect(href).not.toMatch(/course=qc-opa|course=class3-water-dist/);
+      }
+      await page.getByRole("button", {name:"Select part",exact:true}).click();
+      expect((await calls(page)).filter(c => c.path.startsWith("training."))).toEqual([]);
+      expect(await page.getByText("Use your course for French tutoring.", {exact:true}).count()).toBe(0);
+      await startChat(page, "Explain the unambiguous host-default course");
+      await page.getByText("A private delayed reply", {exact:true}).waitFor();
+      expect((await calls(page)).find(c => c.path === "tutor.chat").input).toMatchObject({examType:"us-class1-water",processLab:{unit:"contact",us:true}});
     });
   }, 20000);
 }

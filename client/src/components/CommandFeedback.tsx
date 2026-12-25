@@ -6,9 +6,10 @@ import { GOOGLE_REVIEW_URL, markAsReviewed, markReviewPromptShown } from "@/lib/
 interface PanelProps {
   scenarioId: string;
   guestId: string;
+  isCurrent?: () => boolean;
 }
 
-export function FeedbackPanel({ scenarioId, guestId }: PanelProps) {
+export function FeedbackPanel({ scenarioId, guestId, isCurrent }: PanelProps) {
   const id = useId();
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState("");
@@ -25,7 +26,7 @@ export function FeedbackPanel({ scenarioId, guestId }: PanelProps) {
       ) : (
         <form onSubmit={event => {
           event.preventDefault();
-          if (!rating || feedback.isPending) return;
+          if (isCurrent?.() === false || !rating || feedback.isPending) return;
           feedback.mutate({ scenarioId, rating, comment: comment.trim() || undefined, guestId });
         }}>
           <fieldset disabled={feedback.isPending}>
@@ -60,7 +61,7 @@ export function FeedbackPanel({ scenarioId, guestId }: PanelProps) {
 
 const subscriptionKey = "echelon_command_subscribed";
 
-export function EmailCapturePanel({ scenarioId, guestId }: PanelProps) {
+export function EmailCapturePanel({ scenarioId, guestId, isCurrent }: PanelProps) {
   const id = useId();
   const [email, setEmail] = useState("");
   const [alreadySubscribed] = useState(() => {
@@ -69,6 +70,7 @@ export function EmailCapturePanel({ scenarioId, guestId }: PanelProps) {
   });
   const capture = trpc.incidentCommand.captureEmail.useMutation({
     onSuccess: () => {
+      if (isCurrent?.() === false) return;
       try { localStorage.setItem(subscriptionKey, "true"); }
       catch { /* Stored by the server even if this browser blocks storage. */ }
     },
@@ -85,7 +87,7 @@ export function EmailCapturePanel({ scenarioId, guestId }: PanelProps) {
       ) : (
         <form onSubmit={event => {
           event.preventDefault();
-          if (!email.trim() || capture.isPending) return;
+          if (isCurrent?.() === false || !email.trim() || capture.isPending) return;
           capture.mutate({ email: email.trim(), scenarioId, guestId });
         }}>
           <p>Get an email when Echelon adds a new incident to practise.</p>
