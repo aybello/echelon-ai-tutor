@@ -80,7 +80,11 @@ test("a listed selection can hide a missing grade, a short mock pool or count dr
   assert.equal(compareInventory(catalogue, inventory).listed, 165);
 });
 
-test("counts each short practice bank once even when every selection has a full mock", () => {
+test("counts each short practice bank once even when every selection has a full mock", t => {
+  t.mock.timers.enable({
+    apis: ["Date"],
+    now: Date.parse("2027-01-01T05:59:59.999Z"),
+  });
   const catalogue = sourceCatalogue();
   const counts = new Map([...catalogue.products.values()].map(p => [p.key, p.expected]));
   const original = [
@@ -100,7 +104,20 @@ test("counts each short practice bank once even when every selection has a full 
   );
   assert(report.affectedSelections.includes("TX/water-treatment"));
   assert(report.affectedSelections.includes("PA/wastewater-treatment"));
+  assert.equal(report.affectedSelections.length, 47);
+  assert(!report.affectedSelections.includes("MO/water-treatment"));
+
+  // Missouri adds the shared Class I treatment bank for Drinking Water D.
+  // One more selection depends on it, but the same 50 additions cover it.
+  t.mock.timers.tick(1);
+  const january = sourceCatalogue();
+  const after = compareInventory(january, counts);
+  assert.deepEqual(after.affectedSelections.slice().sort(),
+    [...report.affectedSelections, "MO/water-treatment"].sort());
+  assert.equal(after.practiceShortfall, 360);
+
   for (const [key] of original) counts.set(key, 250);
+  assert.deepEqual(compareInventory(january, counts).affectedSelections, []);
   const complete = compareInventory(catalogue, counts);
   assert.equal(complete.practiceShortfall, 0);
   assert.deepEqual(complete.affectedSelections, []);

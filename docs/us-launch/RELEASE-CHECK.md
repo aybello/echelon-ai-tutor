@@ -1,8 +1,16 @@
 # US individual course release check
 
-Use this after integrating both the catalogue (#424, #426, #428) and exam (#425, #427, #429) changes. The course branch alone lacks the reviewed mock settings and New Mexico plan. Only the review against the course branch can defer the combined CI step while waiting on those mock settings. It is mandatory when targeting main. A skipped check on a partial branch cannot clear the release. On December 21, 2026 at 08:32 UTC, the public US host matched the source through PR #423. All 200 state and subject selections had a listed offer, including the two wastewater products absent from the [December 20 inventory](US-CATALOGUE-AUDIT.md). Both feeds and course availability can change. Run these checks against the actual integrated revision before making a launch decision.
+Run these checks against the integrated revision before making a launch decision. Include the full US journeys change (#464) followed by the exam review and its follow-up commits (#465). The first exam-review commit alone omits the inventory reconciliation, scheduled transition, employer plan selection and public FAQ corrections. Rebuild from the integrated revision. Results from a branch or a cancelled run cannot clear production.
 
-The [state review](US-STATE-REVIEW.md) describes what each course can claim. Its H entries are the 35 state editions behind those two passes. Keep independent preparation, local credentials and exam equivalence distinct. US Teams remains inquiry-only.
+The [state review](US-STATE-REVIEW.md) describes what each course can claim. Its H entries are the 35 state editions behind those two passes. Keep independent preparation, local credentials and exam equivalence distinct. The public US Teams offer returned no tiers on December 25. Check the approved offer separately from individual course readiness.
+
+## January 1 transition
+
+- At 02:47 UTC on December 25, the catalogue, metadata and inventory endpoints agreed on four practice shortages. Texas Class D water had 120 questions, Class I water treatment had 200, Class I distribution had 198 and Pennsylvania wastewater Part I had 122. All 200 selections listed at least one product. The [reviewed package](../../content/us-practice-250/README.md) adds 360 questions once across four banks. Collect fresh production evidence before any content decision.
+- Those four banks served 47 state and subject selections in 25 states. If the same shortfalls persist at midnight Central, Missouri Drinking Water D adds a 48th selection. The total needed stays 360. Collection has no change. Confirm all 11 new options use 100 scored and 10 unscored items. Existing independent practice and saved attempts should stay intact.
+- If the old Missouri page is still cached at deployment, refresh that page and check the origin and the edge. A pre-transition response from this revision uses `no-store`. Check an open tab across the transition and a resumed tab. The mock finder should keep its current choice and show the added grades.
+- Verify `/us/formulas` on the deployed US host. It returned 404 during the December 25 check. The 50 state guides, courses, states directory, resources, Teams, jobs and blog returned 200.
+- The [four unresolved programs](US-28-EXAM-SYSTEMS.md#evidence-still-needed) remain independent practice. Treat the timer, item count and target as practice settings unless the current grade-specific source verifies them.
 
 See the [grade alignment register](GRADE-ALIGNMENT.md) for the latest practice forms, source limits, release order and checks for previous attempts.
 
@@ -55,7 +63,10 @@ Run the following application tests with local browser fixtures. They cover simu
   server/californiaGradePool.test.ts server/ws3Pool.test.ts server/mississippiMockTiming.test.ts \
   server/delawareMockScoring.test.ts server/michiganWrittenRouter.test.ts server/municipalGradePool.test.ts \
   client/src/components/MockExamShell.usWastewater.browser.test.ts \
-  client/src/pages/USCourses.coverage.test.ts shared/usExamRouting.test.ts
+  client/src/pages/USCourses.coverage.test.ts shared/usExamRouting.test.ts \
+  shared/operatorInventory.test.ts shared/courseSeoContent.test.ts server/siteRegion.test.ts \
+  client/src/hooks/useUSExamSchedule.test.ts client/src/components/USTeamOrder.test.ts \
+  client/src/pages/USAlignment.browser.test.ts
 
 # Router initialization requires the synthetic CI placeholders allowed by the preload.
 env -i PATH="$PATH" HOME=/tmp NODE_ENV=test JWT_SECRET=test-only-not-for-production \
