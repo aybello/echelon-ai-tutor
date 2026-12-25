@@ -35,7 +35,7 @@ export default function Guides() {
   const last = recent && guides[recent.id]?.lastStepId;
   function destinationFor(guide: typeof GUIDE_REGISTRY[number], step?:string){
     if(guide.id!=="water-distribution" && guide.id!=="wastewater-collection")return link(guide.route,!!step,step);
-    return labLink(context,{us:isUS,plant:guide.id==="water-distribution"?"supply":"sewer",unit:step?guideUnit(guide.id,step):undefined});
+    return labLink(context,{us:isUS,course:originCourse?.courseKey,plant:guide.id==="water-distribution"?"supply":"sewer",unit:step?guideUnit(guide.id,step):undefined});
   }
   const results = GUIDE_REGISTRY.flatMap(guide => {
     const record = guides[guide.id];

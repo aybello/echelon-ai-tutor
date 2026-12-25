@@ -579,3 +579,51 @@ for (const surface of ["lab", "standalone guide"] as const) {
     });
   }, 20000);
 }
+
+for (const course of ["class3-water-dist", "qc-opa", "us-class1-water-dist"]) {
+  for (const entry of ["card", "topic", "resume"] as const) {
+    it(`retains ${course} through the municipal hub ${entry} destination on the US host`, async () => {
+      await fixture("normal", `unit=highlift&course=${course}&country=US&state=NY`, async page => {
+        await page.getByRole("link", {name:"All study guides",exact:true}).click();
+        await page.waitForURL(url => url.pathname === "/guides");
+        const hub = page.url();
+        const card = page.locator(".guide-library-card").filter({has:page.getByRole("heading", {name:"Water Distribution",exact:true})});
+        const topic = card.locator('details a[href*="unit=reservoir"]');
+        const target = entry === "card" ? card.getByRole("link", {name:"Water Distribution",exact:true}) : topic;
+        const checkContext = (url: URL) => {
+          expect(url.searchParams.getAll("course")).toEqual([course]);
+          expect(url.searchParams.get("plant")).toBe("supply");
+          expect(url.searchParams.get("country")).toBe(course.startsWith("us-") ? "US" : null);
+          expect(url.searchParams.get("state")).toBe(course.startsWith("us-") ? "NY" : null);
+        };
+        if (entry !== "card") await card.locator("summary").click();
+        checkContext(new URL(await target.getAttribute("href") ?? "", page.url()));
+        await target.click();
+        await page.waitForURL(url => url.pathname === "/process-lab");
+        checkContext(new URL(page.url()));
+        if (entry === "resume") {
+          await page.getByRole("button", {name:"Bookmark unit",exact:true}).click();
+          await page.goto(hub);
+          const resume = page.getByRole("link", {name:"Continue learning",exact:true});
+          const url = new URL(await resume.getAttribute("href") ?? "", page.url());
+          checkContext(url);
+          expect(url.searchParams.get("unit")).toBe("reservoir");
+          await resume.click();
+          await page.waitForURL(url => url.pathname === "/process-lab");
+          checkContext(new URL(page.url()));
+        }
+        const selection = page.getByRole("combobox", {name:"Study-hours course"});
+        await selection.waitFor();
+        if (!course.startsWith("us-")) await expect.poll(() => selection.inputValue()).toBe(course);
+        if (course === "qc-opa") {
+          expect(await page.getByRole("button", {name:"Ask AI Tutor",exact:true}).count()).toBe(0);
+          await page.getByText("Use your course for French tutoring.", {exact:true}).waitFor();
+        } else {
+          await startChat(page, "Explain the municipal destination");
+          await page.getByText("A private delayed reply", {exact:true}).waitFor();
+          expect((await calls(page)).find(c => c.path === "tutor.chat").input).toMatchObject({examType:course,processLab:{us:course.startsWith("us-")}});
+        }
+      });
+    }, 25000);
+  }
+}
