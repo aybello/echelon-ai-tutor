@@ -79,7 +79,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Link, useLocation, useSearch } from "wouter";
+import { Link, useLocation, useSearch, type RouteComponentProps } from "wouter";
 import { hostnameFromAuthority, siteForHostname } from "@shared/sitePolicy";
 import { teamStateOptions } from "@/lib/usTeamCoverage";
 import { US_STATE_NAMES } from "@shared/usStateNames";
@@ -219,13 +219,18 @@ function UsTeamReturnGeneration({ sessionId, isCurrent, context }: {
 }) {
   const [queryClient] = useState(() => new QueryClient());
   const [order, setOrder] = useState<UsOrder>();
-  useLayoutEffect(() => () => queryClient.clear(), [queryClient]);
+  const lifetime = useRef(false);
+  const canComplete = useCallback(() => lifetime.current && isCurrent(), [isCurrent]);
+  useLayoutEffect(() => {
+    lifetime.current = true;
+    return () => { lifetime.current = false; queryClient.clear(); };
+  }, [queryClient]);
   // Retain the actual application transport and SSR context. Only this return's
   // private cache is replaced; no old-owner query can join or seed the new one.
   return <trpc.Provider client={context.client} queryClient={queryClient}
     ssrContext={context.ssrContext} ssrState={context.ssrState} abortOnUnmount>
     <QueryClientProvider client={queryClient}>
-      {order ? <OrgDashboard usOrder={order} /> : <UsTeamCheckoutReturn sessionId={sessionId} isCurrent={isCurrent}
+      {order ? <OrgDashboard usOrder={order} isCurrentUsGeneration={canComplete} /> : <UsTeamCheckoutReturn sessionId={sessionId} isCurrent={isCurrent}
         onReady={orgId => { if (isCurrent()) setOrder({ sessionId, orgId }); }} />}
     </QueryClientProvider>
   </trpc.Provider>;
@@ -317,11 +322,14 @@ function UsTeamCheckoutReturn({ sessionId, onReady, isCurrent }: {
 
 // ── Main component ────────────────────────────────────────────────────────────
 
-export default function OrgDashboardRoute() {
-  return <OrgDashboard />;
-}
-
-function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
+export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial<RouteComponentProps> & {
+  usOrder?: UsOrder; isCurrentUsGeneration?: () => boolean;
+} = {}) {
+  // Query cache clearing cannot cancel an already-dispatched mutation. Retired
+  // US generations must lose permission to navigate, disclose or export results.
+  // Ordinary Canadian and Flex completion behavior is unchanged.
+  const canComplete = () => !usOrder || isCurrentUsGeneration?.() === true;
+  const mutationError = (err: { message: string }) => { if (canComplete()) toast.error(err.message); };
   const [, navigate] = useLocation();
   const search = useSearch();
   const flexReturn = flexCheckoutReturn(search);
@@ -459,6 +467,7 @@ function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
   // Mutations
   const assignSeat = trpc.org.assignSeat.useMutation({
     onSuccess: (data) => {
+      if (!canComplete()) return;
       if (data.enrollment.status === "failed") toast.warning(`Seat assigned to ${data.email}, but enrollment email failed. Use Resend enrollment in the operator actions.`);
       else toast.success(`Seat assigned to ${data.email}${data.enrollment.status === "sent" ? "; enrollment email sent" : "; use Resend enrollment to send another email"}`);
       utils.org.getOrgOverview.invalidate();
@@ -469,27 +478,31 @@ function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
       setAssignName("");
       setAssignCourseKeys([]);
     },
-    onError: (err) => toast.error(err.message),
+    onError: mutationError,
   });
 
   const resendEnrollment = trpc.org.resendEnrollment.useMutation({
-    onSuccess: data => data.enrollment.status === "sent"
-      ? toast.success(`Enrollment email sent to ${data.email}`)
-      : toast.warning(`Enrollment email failed for ${data.email}. Seat remains assigned; please retry.`),
-    onError: err => toast.error(err.message),
+    onSuccess: data => {
+      if (!canComplete()) return;
+      if (data.enrollment.status === "sent") toast.success(`Enrollment email sent to ${data.email}`);
+      else toast.warning(`Enrollment email failed for ${data.email}. Seat remains assigned; please retry.`);
+    },
+    onError: mutationError,
   });
 
   const updateSeatCourse = trpc.org.updateSeatCourse.useMutation({
     onSuccess: () => {
+      if (!canComplete()) return;
       toast.success("Course updated");
       utils.org.listMembers.invalidate();
       utils.org.getAttention.invalidate();
     },
-    onError: (err) => toast.error(err.message),
+    onError: mutationError,
   });
 
   const assignSeats = trpc.org.assignSeats.useMutation({
     onSuccess: (data) => {
+      if (!canComplete()) return;
       const ok = data.results.filter(r => r.success).length;
       const mailFailed = data.results.filter(r => r.enrollment.status === "failed").length;
       const mailSent = data.results.filter(r => r.enrollment.status === "sent").length;
@@ -501,41 +514,45 @@ function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
       setAssignOpen(false);
       setBulkEmails("");
     },
-    onError: (err) => toast.error(err.message),
+    onError: mutationError,
   });
 
   const recordExamOutcome = trpc.org.recordExamOutcome.useMutation({
     onSuccess: () => {
+      if (!canComplete()) return;
       toast.success("Exam result recorded");
       setOutcomeTarget(null);
       passRateQuery.refetch();
       utils.orgIntel.getExamOutcomeSummary.invalidate();
     },
-    onError: (err) => toast.error(err.message),
+    onError: mutationError,
   });
 
   const revokeSeat = trpc.org.revokeSeat.useMutation({
     onSuccess: (data) => {
+      if (!canComplete()) return;
       toast.success(`Seat revoked for ${data.email}`);
       utils.org.getOrgOverview.invalidate();
       utils.org.listMembers.invalidate();
       utils.org.getAttention.invalidate();
       setRevokeTarget(null);
     },
-    onError: (err) => toast.error(err.message),
+    onError: mutationError,
   });
 
   const updateSeats = trpc.stripe.updateTeamSeats.useMutation({
     onSuccess: (data) => {
+      if (!canComplete()) return;
       toast.success(`Seat count updated to ${data.seats}`);
       utils.org.getOrgOverview.invalidate();
       setManageSeatsOpen(false);
     },
-    onError: (err) => toast.error(err.message),
+    onError: mutationError,
   });
 
   const billingPortal = trpc.stripe.createBillingPortalSession.useMutation({
     onSuccess: (data) => {
+      if (!canComplete()) return;
       if (data?.url) {
         // Open in same tab to avoid popup blockers
         window.location.href = data.url;
@@ -544,6 +561,7 @@ function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
       }
     },
     onError: (err) => {
+      if (!canComplete()) return;
       const msg = err.message?.includes("invoice") || err.message?.includes("billing")
         ? "Your organization uses invoice billing. Contact abello@echeloninstitute.ca to manage your subscription."
         : "Could not open billing portal. Please try again or contact abello@echeloninstitute.ca.";
@@ -567,23 +585,25 @@ function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
 
   const sendReminder = trpc.orgIntel.sendOperatorReminder.useMutation({
     onSuccess: (data) => {
+      if (!canComplete()) return;
       toast.success(`Reminder sent to ${data.email}`);
       setReminderSent(prev => { const next = new Set(prev); next.add(data.email); return next; });
     },
-    onError: (err) => toast.error(err.message),
+    onError: mutationError,
   });
 
   const sendBulkReminders = trpc.orgIntel.sendBulkReminders.useMutation({
     onSuccess: (data) => {
+      if (!canComplete()) return;
       toast.success(`Reminders sent to ${data.sent} inactive operator${data.sent === 1 ? "" : "s"}`);
       setReminderSent(prev => { const next = new Set(prev); data.emails.forEach(e => next.add(e)); return next; });
     },
-    onError: (err) => toast.error(err.message),
+    onError: mutationError,
   });
 
   function handleExportCSV() {
     exportCSVQuery.refetch().then(result => {
-      if (!result.data) return;
+      if (!canComplete() || !result.data) return;
       const blob = new Blob([result.data.csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -1036,6 +1056,7 @@ function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
           onEvent={event => { if (deskAvailable && event.announcementId === "training-desk-v1") void announcementEvent.mutateAsync(
             { orgId: overview.orgId, announcementId: "training-desk-v1", event: event.type, source: event.source },
           ).catch(error => {
+            if (!canComplete()) return;
             if (isDeskAuthorizationDenial(error) && deskUse.current.key === deskIdentity) {
               deskUse.current.meaningful = false;
               flushSync(() => setDeskDeniedIdentity(deskIdentity));
@@ -1062,6 +1083,7 @@ function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
               retry={() => {
                 void overviewQuery.refetch();
                 void deskStatus.refetch().then(result => {
+                  if (!canComplete()) return;
                   if (result.isSuccess && result.data?.available && result.data.orgId === overview.orgId
                     && result.data.actorEmail === overview.managerEmail && deskUse.current.key === deskIdentity) setDeskDeniedIdentity("");
                 });
