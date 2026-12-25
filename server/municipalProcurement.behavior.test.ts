@@ -48,13 +48,13 @@ describe("municipal public request through real router and persistence validatio
     expect(await caller.request(order)).toEqual(six);
     const annual = await caller.request({ ...order, termMonths: 12 });
     expect(annual.receiptId).not.toBe(six.receiptId);
-    expect(annual.annualTotalBeforeTaxCents).toBe(543510);
+    expect(annual.annualTotalBeforeTaxCents).toBe(593010);
     await expect(caller.request({ ...order, tier: "stream-water" })).rejects.toMatchObject({ code: "BAD_REQUEST" });
     expect(rows.size).toBe(2);
   });
   it("produces a persistence-compatible UUID and one durable receipt on retry", async () => {
     const first = await caller.request(input);
-    expect(first.annualTotalBeforeTaxCents).toBe(274500);
+    expect(first.annualTotalBeforeTaxCents).toBe(299500);
     expect(await caller.request(input)).toEqual(first);
     expect(rows.size).toBe(1);
     expect([...rows.keys()][0]).toMatch(/^[a-f\d]{8}-[a-f\d]{4}-5[a-f\d]{3}-[89ab][a-f\d]{3}-[a-f\d]{12}$/);

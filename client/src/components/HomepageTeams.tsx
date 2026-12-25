@@ -1,12 +1,11 @@
 import { Link } from "wouter";
 import { ArrowRight, Briefcase, ChevronDown, FileSignature, Gauge, UserX } from "lucide-react";
 import { useT } from "@/lib/siteLanguage";
+import { teamCad as cad } from "@/lib/teamCad";
 import { customers } from "@/lib/trustedOrganizations";
 import { TEAM_FLEX_FROM_CENTS, TEAMS_ALL_ACCESS_MIN_SEATS, VOLUME_BANDS } from "@shared/pricingCatalogue";
 import { getTeamBasePriceCents } from "@shared/teamPricing";
 import "./HomepageTeams.css";
-
-const cad = (cents: number) => `CA$${(cents / 100).toLocaleString("en-CA", { maximumFractionDigits: 2 })}`;
 
 /** Starting prices use the shared catalogue; course and term limits stay visible below. */
 export function teamPriceSummary() {

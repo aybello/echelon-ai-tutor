@@ -1,3 +1,5 @@
+import { canadianAnnualPrice } from "./stripe/canadianAnnualPrice.fixture";
+import { resetTeamPriceCache } from "./stripe/teamGraduatedPrice";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { stripeRouter } from "./routers/stripeRouter";
 import { teamFlexRouter } from "./routers/teamFlexRouter";
@@ -371,6 +373,31 @@ it.each(["us-class1-water", "us-class1-water-dist", "us-texas-class-d-water"])("
 
 describe("Canadian Teams subscription checkout", () => {
   const order = { orgName: "Synthetic utility", managerEmail: "manager@example.test", province: "ontario", seats: 10 } as const;
+  beforeEach(() => resetTeamPriceCache());
+
+  it.each(["ontario", "western", "nova-scotia"] as const)("charges the reviewed annual All Streams total in %s", async province => {
+    mocks.priceList.mockResolvedValue({ data: [canadianAnnualPrice()] });
+    await caller().createTeamCheckout({ ...order, province, expectedTotalBeforeTaxCents: 593010 });
+    expect(mocks.priceList).toHaveBeenCalledWith({
+      lookup_keys: ["echelon_teams_annual_all-access_59900_20260921"], active: true, limit: 1, expand: ["data.tiers"],
+    });
+    expect(mocks.create.mock.calls[0][0]).toMatchObject({
+      mode: "subscription", line_items: [{ price: "price_cad_599", quantity: 10 }],
+      metadata: { term_months: "12", expected_total_cents: "593010" },
+      automatic_tax: { enabled: true },
+      subscription_data: { metadata: { term_months: "12", subscription_tier: "all-access", subscription_province: province } },
+    });
+    expect(mocks.priceCreate).not.toHaveBeenCalled();
+  });
+
+  it.each([undefined, 543510, 593011])("blocks missing or outdated annual quotes (%s) before contacting Stripe", async expectedTotalBeforeTaxCents => {
+    await expect(caller().createTeamCheckout({ ...order, expectedTotalBeforeTaxCents }))
+      .rejects.toMatchObject({ code: "CONFLICT" });
+    expect(mocks.priceList).not.toHaveBeenCalled();
+    expect(mocks.priceCreate).not.toHaveBeenCalled();
+    expect(mocks.create).not.toHaveBeenCalled();
+  });
+
   it("uses graduated six-month recurring billing and restores the selection on cancellation", async () => {
     mocks.priceList.mockResolvedValue({ data: [] });
     mocks.priceCreate.mockResolvedValue({ id: "price_six" });

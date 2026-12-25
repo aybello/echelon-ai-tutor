@@ -30,12 +30,12 @@ describe("Echelon pricing catalogue", () => {
     expect(isValidCoursePassTerm(12)).toBe(false);
   });
 
-  it("keeps the All Streams legacy helper aligned at CA$549", () => {
-    expect(TEAMS_ALL_ACCESS_PRICE_CENTS).toBe(54_900);
+  it("keeps the All Streams legacy helper aligned at CA$599", () => {
+    expect(TEAMS_ALL_ACCESS_PRICE_CENTS).toBe(59_900);
     expect(TEAMS_ALL_ACCESS_MIN_SEATS).toBe(5);
     expect(validateAllAccessQuantity(4).valid).toBe(false);
     expect(validateAllAccessQuantity(5).valid).toBe(true);
-    expect(calculateAllAccessTotal(10).totalCents).toBe(543_510);
+    expect(calculateAllAccessTotal(10).totalCents).toBe(593_010);
   });
 
   it("uses graduated volume arithmetic for annual and Flex calculations", () => {

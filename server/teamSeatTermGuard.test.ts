@@ -150,6 +150,18 @@ describe("updateTeamSeats Annual term guard", () => {
     expect(lockedOrg.seatsTotal).toBe(10);
   });
 
+  it("increases the existing CA$549 annual subscription without replacing its Price", async () => {
+    mocks.retrieve.mockResolvedValue({ items: { data: [{
+      id: "si_grandfathered", quantity: 10,
+      price: { id: "price_prior", lookup_key: "echelon_teams_annual_all-access_54900_20260921" },
+    }] } });
+    await caller().updateTeamSeats({ orgId: 7, seats: 12 });
+    expect(mocks.update).toHaveBeenCalledTimes(1);
+    expect(mocks.update).toHaveBeenCalledWith("sub_synthetic", {
+      items: [{ id: "si_grandfathered", quantity: 12 }], proration_behavior: "create_prorations",
+    });
+  });
+
   it("preserves the five-seat minimum", async () => {
     await expect(caller().updateTeamSeats({ seats: 4 })).rejects.toMatchObject({ code: "BAD_REQUEST" });
     expect(db.transaction).not.toHaveBeenCalled();

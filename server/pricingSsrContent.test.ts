@@ -33,6 +33,15 @@ describe("crawlable pricing", () => {
     expect(body).not.toMatch(/3 or 6 months|CA\$39\b/i);
   });
 
+  it.each(["/pricing", "/teams"])("shows new annual pricing and protects existing renewals on %s", path => {
+    const html = bodyFor(path);
+    expect(html).toContain("CA$599");
+    expect(html).toContain("CA$449");
+    expect(html).toContain("CA$329");
+    expect(html).not.toContain("CA$549");
+    expect(html).toContain("Existing annual subscribers keep their contracted price.");
+  });
+
   it("states the graduated discounts and exact refund limits", () => {
     expect(body).toMatch(/10% off/);
     expect(body).toMatch(/15% off/);

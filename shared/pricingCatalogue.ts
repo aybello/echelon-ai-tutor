@@ -6,7 +6,7 @@
  *   1. Individual Exam Pass (12 months, per-course, one learner)
  *   2. Teams Flex Course Pass (6-month, per-course, named operator)
  *   3. Teams 6-Month (All Streams CA$329/operator every six months)
- *   4. Teams Annual (one stream CA$449/operator/year or All Streams CA$549/operator/year)
+ *   4. Teams Annual (one stream CA$449/operator/year or All Streams CA$599/operator/year)
  *
  * Volume discounts (graduated seat-band, NOT retroactive):
  *   Seats 1–9:   list price
@@ -104,7 +104,8 @@ export const TEAM_FLEX_FROM_CENTS = Math.min(
 // ── Teams All-Access ────────────────────────────────────────────────────────
 
 export const TEAMS_SIX_MONTH_ALL_ACCESS_CENTS = 32900; // CA$329 per operator every six months
-export const TEAMS_ALL_ACCESS_PRICE_CENTS = 54900; // CA$549 per operator per year
+// New Canadian annual orders only. Existing subscriptions keep the Stripe Price on their item.
+export const TEAMS_ALL_ACCESS_PRICE_CENTS = 59_900;
 export const TEAMS_ALL_ACCESS_MIN_SEATS = 5;
 
 // ── Volume Discount Bands (graduated, NOT retroactive) ──────────────────────

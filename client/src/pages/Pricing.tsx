@@ -23,6 +23,7 @@ import LandingNav from "@/components/LandingNav";
 import { TutorGuideMark } from "@/components/TutorGuideMark";
 import { operatorInventory } from "@shared/operatorInventory";
 import { TEAM_FLEX_FROM_CENTS } from "@shared/pricingCatalogue";
+import { teamCad } from "@/lib/teamCad";
 import { ALL_PRODUCTS as SHARED_PRODUCTS, PRODUCT_STUDY_PATHS, formatProductPrice, usPricedProduct } from "@shared/products";
 import { availablePricingSelection, buildPricingHref, courseProvinceHref, readPricingSelection, requestedPricingKey } from "@shared/funnelNavigation";
 import { isNovaScotiaCourseSupported, NOVA_SCOTIA_EXAM_GUIDANCE_URL, NOVA_SCOTIA_PREPARATION_NOTE } from "@shared/novaScotiaPreparation";
@@ -1159,7 +1160,9 @@ function TeamSeatCalculator() {
   const perSeatAvg = getTeamEffectiveSeatPriceCents("ontario", "all-access", seats, term);
   const effectiveDiscountPct = getTeamEffectiveDiscountPct("ontario", "all-access", seats, term);
   const savings = getTeamSavingsCents("ontario", "all-access", seats, term);
-  const fmt = (c: number) => `CA$${(c / 100).toLocaleString("en-CA", { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 })}`;
+  const annualSingle = teamCad(getTeamBasePriceCents("ontario", "stream-water"));
+  const annualAll = teamCad(getTeamBasePriceCents("ontario", "all-access"));
+  const sixMonth = teamCad(getTeamBasePriceCents("ontario", "all-access", 6));
 
   return (
     <section style={{ maxWidth: 860, margin: "0 auto 52px", padding: 28, borderRadius: 18, background: "linear-gradient(135deg, #0F172A 0%, #1E3A5F 100%)", color: "#fff" }}>
@@ -1180,13 +1183,13 @@ function TeamSeatCalculator() {
         <div style={{ padding: 18, borderRadius: 14, background: "rgba(56,189,248,0.12)", border: "1px solid rgba(125,211,252,0.4)" }}>
           <div style={{ color: "#BAE6FD", fontSize: 12, fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.08em" }}>{tr("Teams 6-Month", "Équipes 6 mois")}</div>
           <div style={{ marginTop: 7, fontSize: 18, fontWeight: 850 }}>{tr("All four streams", "Les quatre volets")}</div>
-          <p style={{ color: "#CBD5E1", fontSize: 13, lineHeight: 1.55, margin: "8px 0 0" }}>{tr(`${fmt(getTeamBasePriceCents("ontario","all-access",6))} per operator for six months. Five-seat minimum. Renews every six months until cancelled.`, `${fmt(getTeamBasePriceCents("ontario","all-access",6))} par opérateur pour six mois. Cinq licences minimum. Renouvellement tous les six mois jusqu’à l’annulation.`)}</p>
+          <p style={{ color: "#CBD5E1", fontSize: 13, lineHeight: 1.55, margin: "8px 0 0" }}>{tr(`${sixMonth} per operator for six months. Five-seat minimum. Renews every six months until cancelled.`, `${sixMonth} par opérateur pour six mois. Cinq licences minimum. Renouvellement tous les six mois jusqu’à l’annulation.`)}</p>
           <div style={{ color: "#BAE6FD", fontSize: 12, fontWeight: 750, marginTop: 10 }}>{tr("For operators preparing for multiple exams.", "Pour les opérateurs qui préparent plusieurs examens.")}</div>
         </div>
         <div style={{ padding: 18, borderRadius: 14, background: "rgba(59,130,246,0.14)", border: "1px solid rgba(96,165,250,0.4)" }}>
-          <div style={{ color: "#93C5FD", fontSize: 12, fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.08em" }}>Teams Annual</div>
-          <div style={{ marginTop: 7, fontSize: 18, fontWeight: 850 }}>{tr("One operator · one stream or all streams", "Un opérateur · une filière ou toutes les filières")}</div>
-          <p style={{ color: "#CBD5E1", fontSize: 13, lineHeight: 1.55, margin: "8px 0 0" }}>{tr("Twelve months of stream-wide access from CA$449, or All Streams for CA$549 per operator per year. Five-seat minimum. Renews annually until cancelled.", "Douze mois d’accès à toute une filière à partir de CA$449, ou à toutes les filières pour CA$549 par opérateur par année. Minimum de cinq places. Renouvellement annuel jusqu’à l’annulation.")}</p>
+          <div style={{ color: "#93C5FD", fontSize: 12, fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.08em" }}>{tr("Teams Annual", "Équipes annuel")}</div>
+          <div style={{ marginTop: 7, fontSize: 18, fontWeight: 850 }}>{tr("One operator · one stream or all streams", "Un opérateur · un volet ou tous les volets")}</div>
+          <p style={{ color: "#CBD5E1", fontSize: 13, lineHeight: 1.55, margin: "8px 0 0" }}>{tr(`New plans cost ${annualSingle} for one stream or ${annualAll} for All Streams per operator per year. Five-seat minimum. Renews annually until cancelled.`, `Pour les nouveaux forfaits, comptez ${annualSingle} pour un volet ou ${annualAll} pour tous les volets par opérateur et par année. Minimum de cinq licences. Renouvellement annuel jusqu’à l’annulation.`)}</p>
           <div style={{ color: "#BFDBFE", fontSize: 12, fontWeight: 750, marginTop: 10 }}>{tr("Best for ongoing workforce development.", "Idéal pour le perfectionnement continu du personnel.")}</div>
         </div>
       </div>
@@ -1224,18 +1227,18 @@ function TeamSeatCalculator() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 12, maxWidth: 520, margin: "0 auto 20px" }}>
         <div style={{ padding: "14px 16px", borderRadius: 12, background: "rgba(255,255,255,0.06)", textAlign: "center" }}>
           <div style={{ fontSize: 11, color: "#5B6B82", fontWeight: 700, marginBottom: 4 }}>{tr("Average Per Operator", "Moyenne par opérateur")}</div>
-          <div style={{ fontSize: 22, fontWeight: 900, color: "#fff" }}>{fmt(perSeatAvg)}</div>
+          <div style={{ fontSize: 22, fontWeight: 900, color: "#fff" }}>{teamCad(perSeatAvg)}</div>
           <div style={{ fontSize: 11, color: "#5B6B82" }}>{period}</div>
         </div>
         <div style={{ padding: "14px 16px", borderRadius: 12, background: "rgba(255,255,255,0.06)", textAlign: "center" }}>
           <div style={{ fontSize: 11, color: "#5B6B82", fontWeight: 700, marginBottom: 4 }}>Total</div>
-          <div style={{ fontSize: 22, fontWeight: 900, color: "#fff" }}>{fmt(totalCents)}</div>
+          <div style={{ fontSize: 22, fontWeight: 900, color: "#fff" }}>{teamCad(totalCents)}</div>
           <div style={{ fontSize: 11, color: "#5B6B82" }}>{period}</div>
         </div>
         {savings > 0 && (
           <div style={{ padding: "14px 16px", borderRadius: 12, background: "rgba(34,197,94,0.12)", textAlign: "center" }}>
             <div style={{ fontSize: 11, color: "#4ADE80", fontWeight: 700, marginBottom: 4 }}>{tr("You Save", "Vous économisez")}</div>
-            <div style={{ fontSize: 22, fontWeight: 900, color: "#4ADE80" }}>{fmt(savings)}</div>
+            <div style={{ fontSize: 22, fontWeight: 900, color: "#4ADE80" }}>{teamCad(savings)}</div>
             <div style={{ fontSize: 11, color: "#5B6B82" }}>{tr("vs. list price", "par rapport au prix courant")}</div>
           </div>
         )}

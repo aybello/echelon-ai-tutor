@@ -830,6 +830,41 @@ describeWithDatabase("Stripe webhook integration", () => {
     expect(callArgs.billingReason).toBe("subscription_create");
   });
 
+  it("renews a grandfathered Canadian All Streams team and receipts the original paid amount", async () => {
+    const key = "annual-549";
+    const existing = makeInput(key, { tier: "all-access", termMonths: 12, seats: 5 });
+    createdEventIds.push(existing.stripeEventId);
+    const org = await provisionOrgFromWebhook(db!, existing, makeDeps());
+    if (org.state !== "completed") throw new Error("Could not provision the previous annual plan");
+    createdOrgIds.push(org.orgId);
+
+    const nextEnd = new Date(TERM_END);
+    nextEnd.setUTCFullYear(nextEnd.getUTCFullYear() + 1);
+    const deps = makeInvoiceDeps({
+      retrieveSubscription: async id => ({
+        id, status: "active", metadata: { type: "org", term_months: "12", subscription_tier: "all-access" },
+        items: { data: [{
+          id: "si_existing", quantity: 5,
+          current_period_start: TERM_END.getTime() / 1000, current_period_end: nextEnd.getTime() / 1000,
+          price: { id: "price_grandfathered", currency: "cad", recurring: { interval: "year", interval_count: 1 },
+            lookup_key: "echelon_teams_annual_all-access_54900_20260921" },
+        }] },
+      }),
+    });
+    const invoice = makeInvoiceInput(org.orgId, key, { currency: "cad", amountPaid: 274_500, termMonths: 12 });
+    invoice.organization.tier = "all-access";
+    createdEventIds.push(invoice.stripeEventId);
+    expect(await processOrgInvoice(db!, invoice, deps)).toEqual({ state: "completed" });
+    expect(deps.sendPaymentEmail).toHaveBeenCalledWith(expect.objectContaining({
+      billingReason: "subscription_cycle", amountFormatted: "CA$2745.00",
+    }));
+    const [updated] = await db!.select().from(organizations).where(eq(organizations.id, org.orgId));
+    expect(updated).toMatchObject({
+      stripeSubscriptionId: existing.stripeSubscriptionId, tier: "all-access", seatsTotal: 5,
+      status: "active", termStart: TERM_END, termEnd: nextEnd,
+    });
+  });
+
   // 9. Renewal invoice sends renewal language
   it("9. Renewal invoice sends renewal language (billing_reason=subscription_cycle)", async () => {
     const deps = makeDeps();

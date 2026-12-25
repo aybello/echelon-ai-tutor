@@ -9,21 +9,21 @@ import {
 } from "./teamPricing";
 
 describe("Teams Annual pricing", () => {
-  it("prices each one-stream annual plan at CA$449 and All Streams at CA$549", () => {
-    for (const region of ["ontario", "western"] as const) {
+  it("prices each one-stream annual plan at CA$449 and All Streams at CA$599", () => {
+    for (const region of ["ontario", "western", "nova-scotia"] as const) {
       expect(TEAM_BASE_PRICE[region]["stream-water"]).toBe(44_900);
       expect(TEAM_BASE_PRICE[region]["stream-wastewater"]).toBe(44_900);
       expect(TEAM_BASE_PRICE[region]["stream-water-dist"]).toBe(44_900);
       expect(TEAM_BASE_PRICE[region]["stream-wastewater-coll"]).toBe(44_900);
-      expect(TEAM_BASE_PRICE[region]["all-access"]).toBe(54_900);
+      expect(TEAM_BASE_PRICE[region]["all-access"]).toBe(59_900);
     }
   });
 
   it("uses graduated, not retroactive, pricing", () => {
     const nine = getTeamTotalPriceCents("ontario", "all-access", 9);
     const ten = getTeamTotalPriceCents("ontario", "all-access", 10);
-    expect(nine).toBe(494_100);
-    expect(ten).toBe(543_510);
+    expect(nine).toBe(539_100);
+    expect(ten).toBe(593_010);
     expect(ten).toBeGreaterThan(nine);
     expect(getTeamEffectiveDiscountPct("ontario", "all-access", 10)).toBeCloseTo(1);
   });
@@ -37,7 +37,7 @@ describe("Teams Annual pricing", () => {
 
   it("formats CAD values for customers", () => {
     expect(formatTeamPriceCAD(44_900)).toContain("449");
-    expect(formatTeamPriceCAD(54_900)).toContain("549");
+    expect(formatTeamPriceCAD(59_900)).toContain("599");
   });
 
   it("keeps the annual catalogue national", () => {
