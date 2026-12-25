@@ -233,7 +233,7 @@ describe("US landing copy and shared presentation", () => {
     expect(pageFor("/us").bodyHtml).toContain("not a guarantee of an exam result");
     expect(pageFor("/us/courses").bodyHtml).toContain("No course replaces state-specific regulations or authority study material");
     // The redesign centralizes visible independence and state-rule copy in the shared footer.
-    expect(landing).toContain("<USPageLayout>");
+    expect(landing).toMatch(/<USPageLayout\b[^>]*\binventory=\{inventory\}[^>]*>/);
     expect(layout).toContain("<SiteFooter");
     expect(footer).toContain("Not affiliated with or endorsed by WPI, ABC or a state certification authority");
     expect(footer).toContain("State rules, exam versions and local grade names can differ");
@@ -255,7 +255,9 @@ describe("US landing copy and shared presentation", () => {
   it("keeps the shared finder, honest study scope and source pricing instead of retired statistics", () => {
     // The landing is course-first: state caveats sit beside the finder rather than leading the hero.
     expect(landing).toContain("Exam providers and local grades differ by state");
-    expect(landing).toContain("Start free: 15 practice questions per course, no account needed.");
+    expect(landing).toContain("Try a 15-question quiz preview or a free study guide without an account.");
+    expect(landing).toContain("Multi-state wastewater passes have free study guides");
+    expect(landing).not.toMatch(/15 (?:free |practice )?questions per course/i);
     expect(landing).toContain("US customary units");
     expect(landing).toContain("Classes I–IV across the four streams");
     expect(landing).not.toMatch(/132400|10700|58,260|US Operators Employed|Annual Job Openings|Median Annual Salary/);
@@ -277,7 +279,7 @@ describe("US landing copy and shared presentation", () => {
   });
 
   it("preserves shared branding, the approved light design, accessible controls and unnested links", () => {
-    expect(layout).toContain('<LandingNav currentPath={path} />');
+    expect(layout).toMatch(/<LandingNav\b[^>]*\bcurrentPath=\{path\}[^>]*\/>/);
     expect(footer).toContain('src={ECHELON_LOGO_URL}');
     expect(footer).toContain("<strong>Echelon Institute</strong>");
     expect(nav).toContain("echelon-icon-v2_5c9ed3a7.webp");

@@ -1,3 +1,4 @@
+import type { OperatorInventory } from "@shared/operatorInventory";
 import type { ReactNode } from "react";
 import { Link, useSearch } from "wouter";
 import { ArrowRight, ExternalLink, MapPin } from "lucide-react";
@@ -9,15 +10,15 @@ import { usFooterLinks } from "@/lib/usFooterLinks";
  * The one design for a province, a state and their course lists. Canadian and
  * US pages both render these parts, so a change here changes both countries.
  */
-export function CataloguePage({ path, us, children }: { path: string; us?: boolean; children: ReactNode }) {
+export function CataloguePage({ path, us, children, inventory }: { path: string; us?: boolean; children: ReactNode; inventory?: OperatorInventory }) {
   const search = useSearch();
   return <>
     {/* The app already wraps every page in <main>. */}
     <div className="public-redesign public-redesign-seo min-h-screen bg-slate-50 text-slate-900">
-      <SiteNav currentPath={path} variant="marketing" />
+      <SiteNav currentPath={path} variant="marketing" inventory={inventory} />
       {children}
     </div>
-    <SiteFooter currentPath={path} search={search} us={us ? usFooterLinks(path, search) : undefined} />
+    <SiteFooter currentPath={path} search={search} us={us ? usFooterLinks(path, search, inventory) : undefined} />
   </>;
 }
 

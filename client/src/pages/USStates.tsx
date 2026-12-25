@@ -16,7 +16,7 @@ export default function USStates() {
   const [filter, setFilter] = useState("all");
   usePageMeta(US_STATE_DIRECTORY_META);
   if (streamKeys.length > 1 || (streamKeys.length === 1 && !stream)) {
-    return <USPageLayout>
+    return <USPageLayout inventory={inventory}>
       <USHero title={US_STATE_DIRECTORY_META.h1}>
         <p role="alert">We couldn’t identify the certification stream in this link.</p>
       </USHero>
@@ -33,7 +33,7 @@ export default function USStates() {
     const matchesSearch = !needle || [state.name, state.code, ...programs.map(program => program.authorityName)].some(value => value.toLowerCase().includes(needle));
     return matchesSearch && (filter === "all" || (filter === "shared" && hasShared) || (filter === "dedicated" && hasDedicated));
   });
-  return <USPageLayout>
+  return <USPageLayout inventory={inventory}>
     <USHero title={US_STATE_DIRECTORY_META.h1}>
       <span className="us-badge">Exam guides for all 50 states</span>
       <p>Select your state to see its courses, prices and exam requirements.</p>

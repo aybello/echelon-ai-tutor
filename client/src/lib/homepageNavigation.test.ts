@@ -114,10 +114,10 @@ describe("shared Canadian navigation", () => {
     state.search = "state=NY&stream=water-treatment&unrelated=ignored";
     const html = render("/us/states/texas");
     for (const links of [desktop(html), mobile(html)]) {
-      for (const route of ["teams", "jobs", "resources"]) {
+      for (const route of ["teams", "jobs", "resources", "blog"]) {
         expect(links).toContain(`href="/us/${route}?state=TX&amp;stream=water-treatment"`);
       }
-      expect(links).toContain('href="/us/blog"');
+      expect(links).not.toContain("unrelated=ignored");
     }
     state.search = "state=ZZ&stream=unknown";
     const invalid = desktop(render("/us"));

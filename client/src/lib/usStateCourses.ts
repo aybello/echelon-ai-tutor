@@ -105,7 +105,7 @@ export function usStateCards(state: USStateConfig, inventory: OperatorInventory,
         href: withNYGrade(wastewaterPassHref(edition.stream, state.code), product.key, ny), linkLabel: "View study pass",
       });
     }
-    const guide = wastewaterStudy(state.code, stream.key, courses.length > 0);
+    const guide = wastewaterStudy(state.code, stream.key, courses.length > 0, !!edition);
     if (guide) found.push({
       key: `${stream.key}-guide`, trackLabel: stream.label, ...FREE,
       displayName: guide.kind === "regional" ? "NEWEA Collection Practice" : `${state.name} ${stream.label} Guide`,

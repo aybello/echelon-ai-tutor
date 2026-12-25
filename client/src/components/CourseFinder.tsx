@@ -106,7 +106,7 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
     : null;
   const ownState = course?.courseKey === "us-texas-class-d-water" || (state && course && statePracticeBank(course.courseKey)?.stateCode === state.code);
   const independent = isUS && state && course && !matchedUSCourses(state, track).some(item => item.courseKey === course.courseKey);
-  const study = isUS ? wastewaterStudy(state?.code, track, courses.length > 0) : undefined;
+  const study = isUS ? wastewaterStudy(state?.code, track, courses.length > 0, !!edition) : undefined;
   const lesson = isUS ? localStudyLesson(state, course) : undefined;
   const freeGuide = study?.kind === "ny";
   const neweaPractice = study?.kind === "regional" ? study.href : undefined;
@@ -176,7 +176,7 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
       {edition && <a className="workspace-text-link" href={wastewaterPassHref(edition.stream, edition.code)}>
         {t("View the full study pass", "Voir le parcours d’étude complet")}
       </a>}
-      {freeGuide && <a className="workspace-primary" href={`/us/courses?state=NY&stream=${track}`}>
+      {freeGuide && <a className="workspace-primary" href={study.href}>
         {t("Open the free grade guide", "Voir le guide gratuit par niveau")} <ArrowRight size={17} />
       </a>}
       {neweaPractice && <a className={practiceOnly ? "workspace-primary" : "workspace-text-link"} href={neweaPractice}>

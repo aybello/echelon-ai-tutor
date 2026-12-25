@@ -10,10 +10,10 @@ import { useOperatorInventory } from "@/hooks/useOperatorInventory";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useStructuredData } from "@/hooks/useStructuredData";
 import { hasNeweaPractice, neweaGrade, neweaHref } from "@/lib/newea";
-import { hasNYGuide } from "@/lib/nyWastewaterGuide";
 import { getStateBySlug, getUSProgramCoverage, resolveUSProgram, US_RESEARCH_CHECKED_DATE, US_STREAMS } from "@/lib/stateConfig";
 import { usStateCards } from "@/lib/usStateCourses";
 import { wastewaterStudy } from "@/lib/wastewaterStudy";
+import { wastewaterProductKey } from "@shared/wastewaterPaths";
 import { listedEdition } from "@/lib/wastewaterOffer";
 import { nyPracticeHref } from "@shared/nyGradePractice";
 import { nyStudyChoice } from "@/lib/usGradeLinks";
@@ -95,21 +95,24 @@ export default function USStatePage() {
   const returnQuery = new URLSearchParams({ state: state.code });
   if (selected && available) returnQuery.set("stream", selected.key);
   if (chosen) returnQuery.set("usProduct", chosen.courseKey);
-  const study = wastewaterStudy(state.code, selected?.key, available);
-  const guide = !available && selected && hasNYGuide(state.code, selected.key) ? selected.key : undefined;
+  const edition = selected && listedEdition(inventory, state.code, selected.key);
+  const study = wastewaterStudy(state.code, selected?.key, available, !!edition);
+  const pass = edition && wastewaterProductKey(edition.stream);
   // A wastewater grade guide stays free even when sales for its pass pause.
   // Link to its price anchor only if the live inventory can render that offer.
   const prices = new URLSearchParams({ state: state.code });
-  if (selected && (available || (guide && listedEdition(inventory, state.code, guide)))) {
+  if (selected && (available || edition)) {
     prices.set("stream", selected.key);
-    if (ny) prices.set("grade", ny.grade);
   }
+  if (chosen) prices.set("usProduct", chosen.courseKey);
+  else if (pass && query.getAll("usProduct").length === 1 && query.get("usProduct") === pass) prices.set("usProduct", pass);
+  if (ny && prices.has("stream")) prices.set("grade", ny.grade);
   const regionalAction = { label: regionalGrade ? `Return to Grade ${regionalGrade} NEWEA practice` : "Try free NEWEA practice", href: neweaHref(state.code, regionalGrade) };
 
   const main: HeroAction = study?.kind === "local" ? { label: "Open guide and practice", href: study.href }
     : regional && !available ? regionalAction
     : ny ? { label: `Return to Grade ${ny.grade} study guide`, href: nyPracticeHref(ny, "guide") }
-    : guide ? { label: "Open the free grade guide", href: `/us/courses?state=NY&stream=${guide}` }
+    : study?.kind === "ny" ? { label: "Open the free grade guide", href: study.href }
     : chosen ? { label: `Return to ${chosen.displayName}`, href: `/us/courses?${returnQuery}` }
     : { label: "Browse courses", href: "#courses" };
   const actions = [
@@ -120,7 +123,7 @@ export default function USStatePage() {
   ];
   const programs = selected ? [selected, ...US_STREAMS.filter(item => item !== selected)] : US_STREAMS;
 
-  return <CataloguePage path={path} us>
+  return <CataloguePage path={path} us inventory={inventory}>
     <RegionHero
       crumbs={[{ label: "Home", href: "/" }, { label: "States", href: "/us/states" }, { label: state.name }]}
       name={state.name}
@@ -135,7 +138,7 @@ export default function USStatePage() {
     <OfficialRequirements note={usRegistrationCheck(state)} authorities={authorities(state)} independentOf={INDEPENDENT_OF} />
     <section id="courses" className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-16">
       <CatalogueHeading title="Choose the stream and level on your exam">
-        Try 15 questions free in any course. Each pass covers one course and is a one-time payment.
+        Start with a free quiz preview or study guide. Each pass covers one course and is a one-time payment.
       </CatalogueHeading>
       <USMockFinder key={[state.code, selected?.key, chosen?.courseKey, ny?.grade].join(":")} state={state} initialStream={selected?.key}
         product={chosen?.courseKey} grade={ny?.grade} />

@@ -1,3 +1,4 @@
+import type { OperatorInventory } from "@shared/operatorInventory";
 import type { ReactNode } from "react";
 import { useLocation, useSearch } from "wouter";
 import LandingNav from "./LandingNav";
@@ -12,14 +13,14 @@ import "./USCourseCatalogue.css";
  * `.us-page` so its older header and footer rules cannot restyle them and the
  * US pages keep the same frame as every other page.
  */
-export default function USPageLayout({ children }: { children: ReactNode }) {
+export default function USPageLayout({ children, inventory }: { children: ReactNode; inventory?: OperatorInventory }) {
   const [location] = useLocation();
   const search = useSearch();
   const path = location.split(/[?#]/)[0].replace(/\/$/, "") || "/";
   return <>
-    <LandingNav currentPath={path} />
+    <LandingNav currentPath={path} inventory={inventory} />
     <div className="us-page">{children}</div>
-    <SiteFooter currentPath={path} search={search} us={usFooterLinks(path, search)} />
+    <SiteFooter currentPath={path} search={search} us={usFooterLinks(path, search, inventory)} />
   </>;
 }
 

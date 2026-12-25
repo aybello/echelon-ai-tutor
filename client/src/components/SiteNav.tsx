@@ -1,3 +1,6 @@
+import type { OperatorInventory } from "@shared/operatorInventory";
+import { wastewaterProductKey } from "@shared/wastewaterPaths";
+import { listedEdition } from "@/lib/wastewaterOffer";
 import { nyStudyChoice, withNYGrade } from "@/lib/usGradeLinks";
 import { waterPracticeFromQuery } from "@shared/usWaterPractice";
 import { usPracticeNavigation } from "@/lib/usPracticeNavigation";
@@ -112,6 +115,7 @@ const tabIcons = {
 };
 
 interface SiteNavProps {
+  inventory?: OperatorInventory;
   currentPath: string;
   brandName?: string;
   rightSlot?: ReactNode;
@@ -122,11 +126,13 @@ interface SiteNavProps {
 }
 
 /** US discovery links only; existing course workspaces keep their own context. */
-function usCatalogueDestination(currentPath: string, search: string, hostname = typeof window === "undefined" ? undefined : hostnameFromAuthority(window.location.host)) {
+function usCatalogueDestination(currentPath: string, search: string,
+    hostname = typeof window === "undefined" ? undefined : hostnameFromAuthority(window.location.host),
+    inventory?: OperatorInventory) {
   const [pathname, pathSearch] = currentPath.split("#")[0].split("?");
   const path = pathname.replace(/\/$/, "") || "/";
   const statePath = /^\/us\/states\/[^/]+$/.test(path);
-  const discovery = statePath || ["/", "/us", "/us/states", "/us/courses", "/us/resources", "/us/jobs", "/us/blog"].includes(path);
+  const discovery = statePath || ["/", "/us", "/us/states", "/us/courses", "/us/resources", "/us/jobs", "/us/formulas", "/us/blog"].includes(path) || path.startsWith("/us/blog/");
   if ((!discovery || marketingRegion(hostname, path) !== "US") && siteForHostname(hostname)?.region !== "US") return undefined;
   const source = new URLSearchParams(search || pathSearch);
   const context = new URLSearchParams(regionalDiscoverySearch(currentPath, search || pathSearch));
@@ -148,7 +154,10 @@ function usCatalogueDestination(currentPath: string, search: string, hostname = 
       return { href: withNYGrade(href, detail.courseKey, nyStudyChoice(detailState?.code, source)), guideOnly: false };
     }
   }
-  const guideOnly = !!choices && choices.length === 0 && (stream === "wastewater-treatment" || stream === "wastewater-collection");
+  // The 35 wastewater editions have a separate inventory-backed offer.
+  // A cached count or a course key in the URL cannot establish availability.
+  const edition = inventory && listedEdition(inventory, state?.code, stream);
+  const guideOnly = !edition && !!choices && choices.length === 0 && (stream === "wastewater-treatment" || stream === "wastewater-collection");
   // Carry only a single valid selection. A course key must belong to this exact catalogue.
   if (state && choices && (statePath || path === "/us/courses" || path === "/us" || path === "/")
       && (statePath || source.getAll("state").length === 1) && source.getAll("stream").length === 1) {
@@ -159,6 +168,8 @@ function usCatalogueDestination(currentPath: string, search: string, hostname = 
     const product = selectedUSCatalogueCourse(choices, productKey);
     const rawGrade = source.getAll("grade").length === 1 ? source.get("grade") : null;
     if (product) context.set("usProduct", product.courseKey);
+    else if (edition && productKey === wastewaterProductKey(edition.stream) && !source.has("lesson"))
+      context.set("usProduct", productKey);
     const ny = nyStudyChoice(state.code, source);
     if (ny) context.set("grade", ny.grade);
     else if (!product && rawGrade && hasNeweaPractice(state.code, stream)) {
@@ -169,8 +180,8 @@ function usCatalogueDestination(currentPath: string, search: string, hostname = 
   return { href: `/us/courses${context.size ? `?${context}` : ""}`, guideOnly };
 }
 
-export function usMarketingCatalogueHref(currentPath: string, search: string, hostname?: string) {
-  return usCatalogueDestination(currentPath, search, hostname)?.href;
+export function usMarketingCatalogueHref(currentPath: string, search: string, hostname?: string, inventory?: OperatorInventory) {
+  return usCatalogueDestination(currentPath, search, hostname, inventory)?.href;
 }
 
 function isPathActive(currentPath: string, href: string): boolean {
@@ -255,7 +266,7 @@ function ResourcesMenu({ currentPath, onNavigate, links = RESOURCE_LINKS, label 
 }
 
 export default function SiteNav({
-  currentPath,
+  currentPath, inventory,
   brandName = "Echelon Institute",
   rightSlot,
   variant = "auto",
@@ -302,7 +313,7 @@ export default function SiteNav({
   // and US routes have their own eligibility and catalogue destinations.
   const standardMenu = !regionalUS && !isEmployerRoute;
   const onUSHost = siteForHostname(hostname)?.region === "US";
-  const catalogue = usCatalogueDestination(currentPath, search, hostname);
+  const catalogue = usCatalogueDestination(currentPath, search, hostname, inventory);
   const regionalCoursesHref = catalogue?.href ?? (regionalUS ? usCatalogueHref(usContext.state?.code) : undefined);
   // US visitors choose a course with the finder on the US homepage, so the
   // US menu has no Courses entry. Quebec courses keep their own list.
@@ -310,7 +321,7 @@ export default function SiteNav({
   const resourcesHref = `/us/resources${discoveryContext}`;
   const usCommunity = [
     { label: "Jobs", href: `/us/jobs${discoveryContext}` },
-    { label: "Blog", href: "/us/blog" },
+    { label: "Blog", href: `/us/blog${discoveryContext}` },
   ];
   const primaryLinks = regionalUS ? [
     { label: "Teams", href: teamsHref },
@@ -323,7 +334,13 @@ export default function SiteNav({
     : regionalCoursesHref ? NAV_LINKS.map(item => item.href === "/#courses" ? { ...item, href: regionalCoursesHref } : item) : NAV_LINKS;
   const resourceLinks = regionalUS ? [
     { label: "US study resources", href: resourcesHref, description: "Guides, formulas and exam references" },
-    ...RESOURCE_LINKS.filter(item => !["/career"].includes(item.href)).map(item => item.href === "/continuing-education" ? { ...item, label: "Noncredit learning", description: "Lessons without state CEU approval" } : item),
+    ...RESOURCE_LINKS.filter(item => item.href !== "/career").map(item => {
+      if (item.href === "/continuing-education") return { ...item, label: "Noncredit learning", description: "Lessons without state CEU approval" };
+      if (item.href === "/about" && onUSHost) return { ...item, href: `/about${discoveryContext}` };
+      if (item.href === "/formulas") return { ...item, href: `/us/formulas${discoveryContext}` };
+      if (item.href === "/guides") return { ...item, href: `/guides?country=US${discoveryContext.replace("?", "&")}` };
+      return item;
+    }),
   ] : standardMenu ? PUBLIC_RESOURCE_LINKS : [MUNICIPAL_LINK, ...RESOURCE_LINKS];
   const isSignedIn = authenticatedOverride ?? (isAuthenticated || !!dashboardMe.data?.email);
   const destinationPath = currentPath.split(/[?#]/)[0];

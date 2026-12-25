@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link } from "wouter";
+import { Link, useSearch } from "wouter";
+import { regionalDiscoverySearch, siteForHostname } from "@shared/sitePolicy";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, BookOpenCheck, Calculator, Flag,
   Droplets, GraduationCap, History, Mail, Users, Wrench,
@@ -12,15 +13,15 @@ import { useT } from "@/lib/siteLanguage";
 import ClarifierExample from "@/components/about/ClarifierExample";
 import "@/styles/About.css";
 
-function OverflowExample() {
+function OverflowExample({ us }: { us: boolean }) {
   const t = useT();
-  const [flow, setFlow] = useState(6280);
+  const [flow, setFlow] = useState(us ? 628000 : 6280);
   const number = (n: number, digits: number) => n.toLocaleString(t("en-CA", "fr-CA"), {
     minimumFractionDigits: digits, maximumFractionDigits: digits,
   });
-  const area = Math.PI * 10 ** 2;
-  const unit = t("m³/day", "m³/j");
-  const rateUnit = t("m³/(m²·day)", "m³/(m²·j)");
+  const area = Math.PI * (us ? 20 : 10) ** 2;
+  const unit = us ? "gal/day" : t("m³/day", "m³/j");
+  const rateUnit = us ? "gal/(ft²·day)" : t("m³/(m²·day)", "m³/(m²·j)");
   return (
     <div className="about-worked">
       <p className="about-label">{t("Worked example", "Exemple de calcul")}</p>
@@ -33,18 +34,18 @@ function OverflowExample() {
           <path d="M27 32L66 66M33 26L72 60M33 26L35 39L46 37L47 50L58 49L59 60" stroke="#8cd8ea" fill="none" />
           <circle cx="70" cy="70" r="11" fill="#164568" stroke="#93eafa" strokeWidth="2" />
           <path d="M11 70H129M17 66L11 70L17 74M123 66L129 70L123 74" fill="none" stroke="#fff" strokeWidth="1.6" />
-          <text x="70" y="98" fill="#fff" fontSize="14" textAnchor="middle">20 m</text>
+          <text x="70" y="98" fill="#fff" fontSize="14" textAnchor="middle">{us ? "40 ft" : "20 m"}</text>
         </svg>
         <div>
-          <p>{t("A tank 20 m across has a radius of 10 m.", "Un décanteur de 20 m de diamètre a un rayon de 10 m.")}</p>
-          <strong>π × (10 m)² ≈ 314 m²</strong>
+          <p>{us ? "A tank 40 ft across has a radius of 20 ft." : t("A tank 20 m across has a radius of 10 m.", "Un décanteur de 20 m de diamètre a un rayon de 10 m.")}</p>
+          <strong>{us ? "π × (20 ft)² ≈ 1,257 ft²" : "π × (10 m)² ≈ 314 m²"}</strong>
         </div>
       </div>
       <label htmlFor="about-flow">
         {t("Daily flow", "Débit journalier")}
         <strong>{number(flow, 0)} {unit}</strong>
       </label>
-      <input type="range" id="about-flow" min="3140" max="12560" step="314"
+      <input type="range" id="about-flow" min={us ? 314000 : 3140} max={us ? 1256000 : 12560} step={us ? 31400 : 314}
         value={flow} aria-valuetext={number(flow, 0) + " " + unit}
         onChange={event => setFlow(event.currentTarget.valueAsNumber)} />
       <div className="about-result">
@@ -57,7 +58,7 @@ function OverflowExample() {
   );
 }
 
-function AcademicQuality() {
+function AcademicQuality({ us, context }: { us: boolean; context: string }) {
   const t = useT();
   return (
     <section className="about-quality" aria-labelledby="quality-title">
@@ -69,12 +70,13 @@ function AcademicQuality() {
             <BookOpenCheck aria-hidden="true" />
             <div>
               <h3>{t("Start with the exam outline", "Consulter le plan d’examen")}</h3>
+              {us ? <p>We use published topic lists to write practice questions. Check the <Link href={"/us/states" + context}>exam information for your state</Link> to see which agency, grade and references apply.</p> :
               <p>{t("We use published topic lists to write practice questions. For example, ", "Nous rédigeons les exercices à partir des sujets publiés. Par exemple, ")}
                 <a href="https://owwco.ca/preparing-for-your-exam/" target="_blank" rel="noopener noreferrer">
                   {t("Ontario’s exam guide", "le guide d’examen de l’Ontario")}
                 </a>
                 {t(" points operators to the criteria for their certification level.", " oriente les opérateurs vers les critères de leur niveau de certification.")}
-              </p>
+              </p>}
             </div>
           </div>
           <div className="about-standard">
@@ -94,15 +96,36 @@ function AcademicQuality() {
             </div>
           </div>
         </div>
-        <OverflowExample />
+        <OverflowExample us={us} />
       </div>
     </section>
   );
 }
 
-function LearningPaths() {
+function LearningPaths({ us, context }: { us: boolean; context: string }) {
   const t = useT();
-  const paths = [
+  const paths = us ? [
+    {
+      icon: Droplets, title: "Water and wastewater",
+      description: "Choose a state, certification stream and grade. Check the exam details before you start practicing.",
+      links: [["/us/states" + context, "Find your state"], ["/us/courses" + context, "US courses"]],
+    },
+    {
+      icon: Calculator, title: "Operator math and equipment",
+      description: "Work through a calculation in US customary units or see how a treatment process works.",
+      links: [["/us/formulas" + context, "Formula library"], ["/us/resources" + context, "Study resources"]],
+    },
+    {
+      icon: GraduationCap, title: "Operator careers",
+      description: "Review job requirements, find openings and read practical advice for your first shift.",
+      links: [["/us/jobs" + context, "Operator jobs"], ["/us/blog" + context, "US operator journal"]],
+    },
+    {
+      icon: Users, title: "Teams and utilities",
+      description: "Find training for your operators and see how a manager can follow their progress.",
+      links: [["/us/teams" + context, "Team training"], ["/team/login", "Manager sign-in"]],
+    },
+  ] : [
     {
       icon: Droplets,
       title: t("Water and wastewater", "Eau potable et eaux usées"),
@@ -154,7 +177,7 @@ function LearningPaths() {
             <p className="about-label">{t("Our future", "Notre avenir")}</p>
             <h2 id="about-paths-title">{t("From water to the skilled trades", "De l’eau aux métiers spécialisés")}</h2>
           </div>
-          <p>{t("Water is where we started. We’re bringing the same practical approach to electricians and machinists in Ontario, with more trades in mind.",
+          <p>{us ? "Find the preparation that fits your role, from your first operator exam to training a utility team." : t("Water is where we started. We’re bringing the same practical approach to electricians and machinists in Ontario, with more trades in mind.",
             "Nous avons fait nos débuts dans le secteur de l’eau. Nous appliquons la même approche pratique à l’électricité et à l’usinage en Ontario, et comptons l’étendre à d’autres métiers.")}</p>
         </div>
         <div className="about-audiences">
@@ -181,6 +204,8 @@ function LearningPaths() {
 }
 
 export default function About() {
+  const us = siteForHostname(globalThis.window?.location?.hostname)?.region === "US";
+  const context = regionalDiscoverySearch("/about", useSearch());
   const t = useT();
   usePageMeta({
     title: t("About — Echelon Institute", "À propos — Echelon Institute"),
@@ -202,7 +227,7 @@ export default function About() {
             <p>{t("We help water and wastewater operators in Canada and the United States prepare for certification and practise the skills they use on shift.",
               "Nous aidons les opérateurs en eau potable et en eaux usées du Canada et des États-Unis à préparer leurs examens et à exercer les compétences du métier.")}</p>
             <div className="about-actions">
-              <Link className="about-primary" href={t("/#find-course", "/quebec#qc-certificats")}>
+              <Link className="about-primary" href={us ? "/us/states" + context : t("/#find-course", "/quebec#qc-certificats")}>
                 {t("Find your course", "Trouver mon cours")}<ArrowRight aria-hidden="true" />
               </Link>
               <a href="#our-story">{t("Our story", "Notre histoire")}<ArrowDown aria-hidden="true" /></a>
@@ -237,18 +262,18 @@ export default function About() {
           </div>
         </section>
 
-        <AcademicQuality />
-        <LearningPaths />
+        <AcademicQuality us={us} context={context} />
+        <LearningPaths us={us} context={context} />
 
         <section className="about-invite" aria-labelledby="about-invite-title">
           <div className="about-wrap">
             <div>
               <h2 id="about-invite-title">{t("Try a practice session", "Essayez un exercice")}</h2>
-              <p>{t("The free Ontario Water OIT preview includes 15 practice questions and 10 AI Tutor messages. You can start without an account.",
+              <p>{us ? "Choose your state and exam to find a free practice preview or study guide. Review explanations as you go." : t("The free Ontario Water OIT preview includes 15 practice questions and 10 AI Tutor messages. You can start without an account.",
                 "L’aperçu gratuit du cours d’eau potable OIT de l’Ontario comprend 15 questions et 10 messages au tuteur IA. Vous pouvez commencer sans compte.")}</p>
             </div>
-            <Link className="about-primary" href="/quiz">
-              {t("Try Water OIT free", "Essayer le cours OIT en anglais")}<ArrowRight aria-hidden="true" />
+            <Link className="about-primary" href={us ? "/us/courses" + context : "/quiz"}>
+              {us ? "Try US practice questions" : t("Try Water OIT free", "Essayer le cours OIT en anglais")}<ArrowRight aria-hidden="true" />
             </Link>
           </div>
         </section>

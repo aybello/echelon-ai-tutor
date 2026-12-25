@@ -535,6 +535,7 @@ function Router() {
         <Route path={"/us/blog/:slug"} component={USBlogPost} />
         <Route path={"/us/blog"} component={USBlog} />
         <Route path={"/us/jobs"} component={USJobs} />
+        <Route path={"/us/formulas"} component={Formulas} />
         <Route path={"/us/resources"} component={USResources} />
         <Route path={"/us/teams"} component={USTeams} />
         <Route path={"/us"} component={USLanding} />

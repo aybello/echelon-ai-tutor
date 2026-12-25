@@ -18,7 +18,7 @@ describe("blue redesign purchase and accessibility safeguards", () => {
     const catalogue = read("client/src/pages/USCourses.tsx");
     const nav = read("client/src/components/SiteNav.tsx");
     const css = read("client/src/components/USPageLayout.css");
-    expect(page).toContain("<USPageLayout>");
+    expect(page).toMatch(/<USPageLayout\b[^>]*>/);
     expect(page).toContain('href="/us/courses"');
     expect(page).not.toContain('href="/pricing?country=US"');
     expect(catalogue).toContain('id="course-prices"');

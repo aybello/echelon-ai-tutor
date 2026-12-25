@@ -655,6 +655,9 @@
       "path": "/canada/:regionSlug"
     },
     {
+      "path": "/us/formulas"
+    },
+    {
       "path": "/us/resources"
     },
     {

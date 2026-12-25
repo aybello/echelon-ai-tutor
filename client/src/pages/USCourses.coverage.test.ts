@@ -293,6 +293,7 @@ it("preserves just one listed course through exam details and back", () => {
   const filters = `stream=water-distribution&usProduct=${course}`;
   expect(renderCourses(`state=TX&${filters}`)).toContain(`href="/us/states/texas?stream=water-distribution&amp;usProduct=${course}"`);
   expect(renderDetails("texas", filters)).toContain(`href="/us/courses?state=TX&amp;stream=water-distribution&amp;usProduct=${course}"`);
+  expect(renderDetails("texas", filters)).toContain(`href="/us/courses?state=TX&amp;stream=water-distribution&amp;usProduct=${course}#course-prices"`);
   for (const query of [`${filters}&usProduct=${course}`, `stream=wastewater-treatment&usProduct=${course}`]) {
     expect(renderCourses(`state=TX&${query}`)).not.toContain("data-selected-course");
     expect(renderDetails("texas", query)).not.toContain("usProduct=");
@@ -354,7 +355,14 @@ describe("Independent wastewater pass discovery", () => {
     expect(html).not.toContain("/admin/course-review");
     expect(renderCourses(selection + "&usProduct=" + key)).toContain(`data-us-purchase="${key}"`);
     const state = US_STATE_CONFIGS[path.code];
-    expect(renderDetails(state.slug, "stream=wastewater-" + path.stream)).toContain(url.replaceAll("&", "&amp;"));
+    const details = renderDetails(state.slug, "stream=wastewater-" + path.stream);
+    expect(details).toContain(url.replaceAll("&", "&amp;"));
+    expect(details).toContain(`href="/us/courses?state=${path.code}&amp;stream=wastewater-${path.stream}#course-prices"`);
+    const passQuery = `stream=wastewater-${path.stream}&usProduct=${key}`;
+    expect(renderCourses("state=" + path.code + "&" + passQuery))
+      .toContain(`href="/us/states/${state.slug}?${passQuery.replaceAll("&", "&amp;")}"`);
+    expect(renderDetails(state.slug, passQuery).split("data-region-hero")[1].split("</section>")[0])
+      .toContain(url.replaceAll("&", "&amp;"));
     if (path.stream === "collection" && ["DE", "HI", "MT", "VA"].includes(path.code))
       expect(html).toContain("separate state collection exam has not been confirmed");
     if (path.stream === "collection" && path.code === "NE") {
