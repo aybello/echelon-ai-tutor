@@ -3,6 +3,7 @@ import { observePaidCourse } from "./paidCourseActivation";
 import { employerAdoptionRouter } from "./routers/employerAdoptionRouter";
 import { studyCrewRouter } from "./routers/studyCrewRouter";
 import { referralRouter } from "./routers/referralRouter";
+import { labContext, labInput } from "./processLabTutor";
 import { equipmentContext } from "../shared/equipmentContext";
 import { equipmentCourse } from "../shared/equipmentStudy";
 import { resolveAttemptAttribution, validateIssuedAttribution } from "./teams/attemptAttribution";
@@ -1240,6 +1241,7 @@ export const appRouter = router({
           examType: z.string().min(1).max(64),
           // Learner-facing question identifiers are the per-bank questionNum,
           // never the questions table's internal auto-increment primary key.
+          processLab: labInput.optional(),
           equipment: z.object({
             slug: z.string().min(1).max(64),
             partId: z.string().min(1).max(64),
@@ -1269,6 +1271,16 @@ export const appRouter = router({
         const course = resolveCourseKey(input.examType);
         if (!course?.isActive) {
           throw new TRPCError({ code: "BAD_REQUEST", message: "Unknown or inactive course." });
+        }
+        const usContext = resolveUSStudyContext(course.courseKey, input.usState ?? null, input.usCountry);
+        const lab = input.processLab && labContext({
+          ...input.processLab,
+          us: course.examFamily === "us-wpi" || course.examFamily === "us-state" || !!usContext,
+        });
+        if (input.processLab && (!lab || !equipmentCourse(course.courseKey) || input.equipment ||
+          input.questionNum || input.selectedIndex != null || input.patternMode ||
+          input.mockSessionToken || input.mockReviewToken || input.recentPerformance.length)) {
+          throw new TRPCError({ code: "BAD_REQUEST", message: "Invalid process lab context." });
         }
         const equipment = input.equipment && equipmentContext(input.equipment);
         if (input.equipment && (!equipment || !equipmentCourse(course.courseKey) ||
@@ -1483,14 +1495,14 @@ export const appRouter = router({
           examFamily: course.examFamily,
           // Re-resolved server-side. An unrecognized or spoofed state becomes
           // null rather than reaching the model as free text.
-          usContext: resolveUSStudyContext(course.courseKey, input.usState ?? null, input.usCountry),
+          usContext,
           subject: isElectrician309A ? "construction_electrician" : "water_operator",
           question: questionContext,
           selectedIndex: input.selectedIndex ?? null,
           patternMode: input.patternMode,
           recentPerformance: input.recentPerformance,
           studentMemory,
-        }) + (equipment ? [
+        }) + (lab ?? "") + (equipment ? [
           "", "The learner is exploring an educational Equipment Lab model.",
           equipment.title + " / " + equipment.part.label,
           equipment.part.function, equipment.part.operatorLens, equipment.part.examConnection,

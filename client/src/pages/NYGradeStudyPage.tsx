@@ -1,3 +1,6 @@
+import { useT } from "@/lib/siteLanguage";
+import { nyStreamPass } from "@/lib/usGradeLinks";
+import { labLink, wastewaterUnit } from "@/lib/processLabLinks";
 import { lazy, Suspense } from "react";
 import { Link, useSearch } from "wouter";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -19,10 +22,14 @@ const diagrams = {
 const titles = { plan: "Study plan", case: "Worked case", equipment: "Equipment" };
 
 export default function NYGradeStudyPage({ selection, activity }: NYStudyPage) {
+  const t = useT();
   const query = new URLSearchParams(useSearch());
   const from = query.get("from") === "course" ? "course" : undefined;
   const { stream, grade } = selection;
   const profile = nyExamProfile(stream, grade);
+  const labUnit = profile && activity === "equipment"
+    ? wastewaterUnit(profile.track === "collection" ? "collection" : "treatment", diagrams[profile.track][profile.level - 1])
+    : stream === "water-distribution" ? "distribution" : stream === "wastewater-collection" ? "collection" : undefined;
   const title = titles[activity];
   const subtitle = "New York · " + nyStreamTitles[stream] + " · Grade " + grade;
   usePageMeta({ title: title + " · " + subtitle + " | Echelon", description: title + " for " + subtitle, noindex: true });
@@ -82,6 +89,12 @@ export default function NYGradeStudyPage({ selection, activity }: NYStudyPage) {
             </Link>
           </div>
         </>}
+        <a className="us-text-link" target="_blank" rel="noopener noreferrer"
+          href={labLink(query.toString(), { us: true, course: nyStreamPass(selection),
+            plant: stream === "wastewater-treatment" ? "wastewater" : "water",
+            unit: labUnit })}>
+          {t("Explore the 3D process lab", "Explorer le laboratoire 3D (en anglais)")} ↗
+        </a>
         <GuideSources guide={guide} />
       </section>;
     }}</GradeReader>

@@ -35,6 +35,28 @@ export function lazyRoutes(app: string): Map<string, string> {
   return routes;
 }
 
+// A dynamic page with shared exports can be emitted without a Rollup
+// facade ID. Match its source module in the dynamic chunk, never a chunk
+// name guessed from a URL. Exclude shared vendors and ordinary imports.
+export function pageFiles(chunks: readonly {
+  facadeModuleId: string | null;
+  fileName: string;
+  isDynamicEntry: boolean;
+  moduleIds: readonly string[];
+}[]) {
+  const pages = new Map<string, string>();
+  const normalize = (id: string) => id.replaceAll("\\", "/").replace(/\.tsx?$/, "");
+  for (const chunk of chunks) {
+    if (chunk.facadeModuleId) pages.set(normalize(chunk.facadeModuleId), chunk.fileName);
+  }
+  for (const chunk of chunks) {
+    if (!chunk.isDynamicEntry || chunk.facadeModuleId) continue;
+    const candidates = chunk.moduleIds.map(normalize).filter(id => id.includes("/src/pages/"));
+    if (candidates.length === 1 && !pages.has(candidates[0])) pages.set(candidates[0], chunk.fileName);
+  }
+  return pages;
+}
+
 export function routePreloadManifest(): Plugin {
   let root = "";
   return {
@@ -60,8 +82,7 @@ export function routePreloadManifest(): Plugin {
           return seen;
         };
         const shell = graph(chunks.filter(chunk => chunk.isEntry).map(chunk => chunk.fileName));
-        const pages = new Map(chunks.filter(chunk => chunk.facadeModuleId)
-          .map(chunk => [chunk.facadeModuleId!.replaceAll("\\", "/").replace(/\.tsx?$/, ""), chunk.fileName]));
+        const pages = pageFiles(chunks);
         const src = path.join(root, "src").replaceAll("\\", "/");
         const manifest: RoutePreloads = {};
         for (const [route, module] of lazyRoutes(readFileSync(path.join(root, "src/App.tsx"), "utf8"))) {

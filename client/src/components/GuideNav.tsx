@@ -1,4 +1,4 @@
-import { ArrowRight, Bookmark, Check, CircleHelp, LayoutGrid } from "lucide-react";
+import { ArrowRight, Bookmark, Box, Check, CircleHelp, LayoutGrid } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearch } from "wouter";
 import GuideIcon from "@/components/GuideIcon";
@@ -7,6 +7,7 @@ import {
   type GuideId, type GuideJurisdiction, type GuideLevel,
 } from "@/lib/guideRegistry";
 import { useGuideProgress } from "@/hooks/useGuideProgress";
+import { guideUnit, labLink } from "@/lib/processLabLinks";
 import { guideNavigation } from "@/lib/guideNavigation";
 import { GUIDE_CHECKS } from "@/lib/guideChecks";
 import GuideStudyRecording from "@/components/GuideStudyRecording";
@@ -37,7 +38,8 @@ export default function GuideNav({ guideId, currentStepId, currentStepLabel, tot
   const guide = GUIDE_BY_ID[guideId];
   const progress = useGuideProgress(guideId, totalSteps, currentStepId);
   const { jurisdiction, level } = progress.preferences;
-  const { isUS, state, link } = guideNavigation(useSearch(), typeof window === "undefined" ? undefined : window.location.hostname);
+  const search = useSearch();
+  const { isUS, state, link } = guideNavigation(search, typeof window === "undefined" ? undefined : window.location.hostname);
   const [selection, setSelection] = useState("");
   const [checking, setChecking] = useState(false);
   const rail = useRef<HTMLDivElement>(null);
@@ -51,6 +53,9 @@ export default function GuideNav({ guideId, currentStepId, currentStepLabel, tot
   // A state credential is never inferred from a remembered Ontario or WPI class.
   const course = isUS ? candidates.find(c => c.courseKey === selection)
     : getAllCourses().find(c => c.isActive && c.quizPath === getPracticePath(guide.stream, jurisdiction, level));
+  const labContext = new URLSearchParams(search);
+  if (isUS) labContext.set("stream", guide.stream);
+  const lab = labLink(labContext.toString(), { unit: guideUnit(guideId, currentStepId), course: course?.courseKey, us: isUS });
   const path = course && (isUS ? usCourseHref(course, "practice", state?.code) : course.quizPath);
   const inventory = trpc.quiz.getBankMeta.useQuery(
     { bankKey: course?.questionBankKey ?? "" }, { enabled: !!path, staleTime: 60_000, retry: 1 },
@@ -87,6 +92,11 @@ export default function GuideNav({ guideId, currentStepId, currentStepLabel, tot
         <button type="button" aria-pressed={progress.isCurrentComplete} onClick={() => progress.toggleComplete(currentStepId)}>
           <Check size={16} aria-hidden /> {progress.isCurrentComplete ? t("Completed", "Terminé") : t("Mark complete", "Marquer comme terminé")}
         </button>
+        <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-blue-200 bg-white px-3 py-2 font-semibold text-blue-800 hover:underline"
+          href={lab} target="_blank" rel="noopener noreferrer">
+          <Box size={16} aria-hidden /> {t("3D process lab", "Laboratoire 3D (en anglais)")}
+          <span className="sr-only">{t(" (opens in a new tab)", " (nouvel onglet)")}</span>
+        </a>
         {check && <button type="button" aria-expanded={checking} aria-controls="guide-check" onClick={() => setChecking(!checking)}>
           <CircleHelp size={16} aria-hidden /> {checking ? t("Close question", "Fermer la question") : t("Practise this topic", "S’exercer sur ce sujet")}
         </button>}

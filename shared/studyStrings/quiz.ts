@@ -44,6 +44,7 @@ export const QUIZ_STRINGS = {
   "preview.unlock": { en: "Unlock all questions", fr: "Débloquer toutes les questions" },
   "bookmark.action": { en: "📑 Bookmark", fr: "📑 Mettre en signet" },
   "guide.process": { en: "Explore the process guide", fr: "Consulter le guide du procédé" },
+  "guide.processLab": { en: "Explore the 3D process lab", fr: "Explorer le laboratoire 3D (en anglais)" },
   "guide.equipment": { en: "Explore equipment", fr: "Explorer les équipements" },
   // Timer
   "timer.timeUp": { en: "⏱️ Time's up!", fr: "⏱️ Temps écoulé!" },

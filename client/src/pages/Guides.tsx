@@ -1,4 +1,4 @@
-import { ArrowRight, Bookmark, Building2, CheckCircle2, ChevronDown, Clock3, Search } from "lucide-react";
+import { ArrowRight, Bookmark, Box, Building2, CheckCircle2, ChevronDown, Clock3, Search } from "lucide-react";
 import { useState } from "react";
 import { Link, useSearch } from "wouter";
 import SiteFooter from "@/components/SiteFooter";
@@ -8,6 +8,7 @@ import TeamsWaterworks from "@/components/TeamsWaterworks";
 import USPageLayout from "@/components/USPageLayout";
 import { useGuideOverview } from "@/hooks/useGuideProgress";
 import { GUIDE_BY_ID, GUIDE_REGISTRY, GUIDE_STEPS } from "@/lib/guideRegistry";
+import { labLink } from "@/lib/processLabLinks";
 import { guideNavigation } from "@/lib/guideNavigation";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useT } from "@/lib/siteLanguage";
@@ -19,7 +20,8 @@ export default function Guides() {
     title: t("Interactive Process Guides for Water Operators", "Guides interactifs des procédés pour opérateurs"),
     description: t("Explore water and wastewater processes. Save your place, check your understanding and find related exam practice.", "Explorez les procédés de traitement de l’eau, enregistrez votre progression et exercez-vous. Les guides sont en anglais."),
   });
-  const { link, isUS } = guideNavigation(useSearch(), typeof window === "undefined" ? undefined : window.location.hostname);
+  const context = useSearch();
+  const { link, isUS } = guideNavigation(context, typeof window === "undefined" ? undefined : window.location.hostname);
   const { guides, sessionOnly } = useGuideOverview();
   const [search, setSearch] = useState("");
   const [saved, setSaved] = useState(false);
@@ -56,6 +58,11 @@ export default function Guides() {
       </div>
       <div className="guide-library-model">
         <TeamsWaterworks />
+        <div>
+          <Link href={labLink(context, { us: isUS })}>
+            <Box size={18} aria-hidden />{t("Explore the 3D process lab", "Explorer le laboratoire 3D (en anglais)")}
+          </Link>
+        </div>
         <Link href={link(GUIDE_BY_ID["wastewater-treatment"].route, true, "secondary")}>
           {t("How does a clarifier separate solids?", "Comment un clarificateur sépare-t-il les solides ?")} <ArrowRight size={16} aria-hidden />
         </Link>

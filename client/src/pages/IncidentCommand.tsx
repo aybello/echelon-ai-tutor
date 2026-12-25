@@ -1,6 +1,8 @@
+import { useT } from "@/lib/siteLanguage";
+import { guideUnit, labLink } from "@/lib/processLabLinks";
 import { useState, useMemo, useEffect, useRef } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { BookOpen, Clock3, X } from "lucide-react";
+import { BookOpen, Box, Clock3, X } from "lucide-react";
 import QuizWorkspacePage from "@/components/QuizWorkspacePage";
 import CommandLibrary from "@/components/command/CommandLibrary";
 import CommandExercise from "@/components/command/CommandExercise";
@@ -28,6 +30,19 @@ const reviewLessons: Record<string, [GuideId, string]> = {
   "riverside-main-break": ["water-distribution", "transmission"],
   "lakeview-boil-water": ["drinking-water", "disinfection"],
 };
+
+function ProcessLabLink({scenario}: {scenario?: ScenarioMeta}) {
+  const t = useT();
+  const search = useSearch();
+  const lesson = scenario && reviewLessons[scenario.id];
+  const href = labLink(search, { plant: "water", unit: lesson && guideUnit(...lesson), fromCommand: true });
+  return <div className="ec-perf">
+    <a lang={t("en","fr")} className="ec-button" href={href} target="_blank" rel="noopener noreferrer">
+      <Box size={17} aria-hidden />{t("Explore the 3D process lab", "Explorer le laboratoire 3D (en anglais)")}
+      <span className="sr-only">{t(" (opens in a new tab)", " (nouvel onglet)")}</span>
+    </a>
+  </div>;
+}
 
 function StudyLink({scenario}: {scenario?: ScenarioMeta}) {
   const {link} = guideNavigation(useSearch(), window.location.hostname);
@@ -370,6 +385,7 @@ function CommandContent({ isCurrent, simulation }: BillingLifetime & {
           onReplay={() => begin()}
           onScenarios={() => setMode("intro")}
         />}
+        {!inExercise && <ProcessLabLink scenario={mode === "debrief" ? selectedScenario : undefined} />}
         <p className="ec-training">Training simulation only. During real incidents, follow your facility’s approved procedures, emergency plan and governing requirements.</p>
       </div>
     </QuizWorkspacePage>

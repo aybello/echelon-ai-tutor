@@ -220,9 +220,9 @@ function bridgeShadow() {
   return shadow;
 }
 
-export function buildClarifier(scene: THREE.Group): (seconds: number) => void {
+export function buildClarifier(scene: THREE.Group, offset: [number, number, number] = [-5.15, 0, 2.5]): (seconds: number) => void {
   const root = new THREE.Group();
-  root.position.set(-5.15, 0, 2.5);
+  root.position.set(...offset);
   scene.add(root);
   buildTank(root);
   const bridge = new THREE.Group(),

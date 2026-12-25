@@ -236,6 +236,20 @@ const STANDALONE_HUBS: StudyUtilityPageMeta[] = [
     `,
   },
   {
+    path: "/process-lab",
+    title: "3D Water and Wastewater Treatment Lab | Echelon Institute",
+    description: "Follow water through two treatment plants, explore 18 interactive cutaways and investigate five scenarios with simulated readings.",
+    h1: "Treatment processes",
+    changefreq: "monthly",
+    priority: "0.7",
+    bodyHtml: `
+      <h2>Follow a drop through a treatment plant</h2>
+      <p>Explore screening, settling, aeration and disinfection in the wastewater plant. Switch to drinking water to compare coagulation, flocculation, filtration and chlorine contact. Open individual units to identify their working parts.</p>
+      <p>Compare the effects of changing flow, investigate five simulated operating incidents and check your understanding with free practice questions. The examples use illustrative readings and do not prescribe operating limits.</p>
+      <p><a href="${SITE_URL}/guides">Study guides</a> · <a href="${SITE_URL}/command">Echelon Command</a></p>
+    `,
+  },
+  {
     path: "/process",
     title: "Water Treatment Process Guide | Echelon Institute",
     description:

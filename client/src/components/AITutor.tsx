@@ -14,6 +14,7 @@ import { readTutorStudyLocale } from "@shared/usStudyContext";
 import { TutorGuideMark } from "@/components/TutorGuideMark";
 import { localeForCourse, studyText, type StudyLocale, type StudyStringKey } from "@shared/studyLocale";
 import { resolveCourseKey } from "@shared/courseRegistry";
+import type { LabFocus } from "@shared/processLab";
 import { useStudyLocale } from "@/lib/studyLocale";
 
 type Send = (input: { messages: TutorHistoryMessage[] }, signal: AbortSignal) => Promise<{ reply: string }>;
@@ -28,6 +29,7 @@ interface Props {
   onClose: () => void;
   examType: string;
   adapter?: TutorAdapter;
+  lab?: { focus: LabFocus; title: string; label: string; introduction: string };
   equipment?: { slug: string; partId: string; label: string; title: string; introduction: string };
 }
 function normalizeHistory(history: HistoryEntry[]) {
@@ -52,6 +54,7 @@ function AccountTutor(props: Props) {
     messages, examType, ...readTutorStudyLocale(examType, typeof window === 'undefined' ? '' : window.location.search),
     questionNum: question?.id && question.id > 0 ? question.id : undefined,
     selectedIndex: userAnswer, patternMode,
+    ...(props.lab && { processLab: props.lab.focus }),
     ...(props.equipment && { equipment: {slug: props.equipment.slug, partId: props.equipment.partId} }),
     recentPerformance: normalizeHistory(history).slice(-6).map(entry => ({ module: entry.module, correct: entry.correct === true, confidence: typeof entry.confidence === 'number' ? entry.confidence : null })),
     accessToken,
@@ -61,9 +64,9 @@ function AccountTutor(props: Props) {
   };
   return <TutorDrawer {...props} send={send} save={save} />;
 }
-function TutorDrawer({ question, userAnswer, history, patternMode, onClose, examType, adapter, equipment, send, save }: Props & { send: Send; save?: (messages: TutorDisplayMessage[]) => void }) {
+function TutorDrawer({ question, userAnswer, history, patternMode, onClose, examType, adapter, equipment, lab, send, save }: Props & { send: Send; save?: (messages: TutorDisplayMessage[]) => void }) {
   const placement = useContext(TutorPanelPlacement);
-  const covering = !!(adapter || equipment) && placement !== 'workspace';
+  const covering = !!(adapter || equipment || lab) && placement !== 'workspace';
   const panelRef = useRef<HTMLElement>(null);
   useEffect(() => { void preloadTutorMarkdown(); }, []);
   const contextLocale = useStudyLocale();
@@ -72,8 +75,9 @@ function TutorDrawer({ question, userAnswer, history, patternMode, onClose, exam
   const t = useCallback((key: StudyStringKey, params?: Record<string, string | number>) => studyText(locale, key, params), [locale]);
   const correctIdx: number | undefined = (question as any)?.correctIndex ?? (question as any)?.correctAnswer ?? (question as any)?.correct ?? undefined;
   const [messages, setMessages] = useState<TutorDisplayMessage[]>(() => adapter ? [{ role: 'assistant', content: adapter.introduction }] : []);
-  useLearningActivitySession({ courseKey: examType, activityType: 'ai_tutor', enabled: !adapter,
-    topic: equipment?.title ?? (question as any)?.module ?? (question as any)?.topic ?? null, unitsCompleted: messages.filter(message => message.role === 'user').length });
+  // The process lab already records this activity through GuideStudyRecording.
+  useLearningActivitySession({ courseKey: examType, activityType: 'ai_tutor', enabled: !adapter && !lab,
+    topic: lab?.title ?? equipment?.title ?? (question as any)?.module ?? (question as any)?.topic ?? null, unitsCompleted: messages.filter(message => message.role === 'user').length });
   const [input, setInput] = useState('');
   const [draftError, setDraftError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -121,7 +125,9 @@ function TutorDrawer({ question, userAnswer, history, patternMode, onClose, exam
   useEffect(() => {
     if (adapter) return;
     let initMsg: string;
-    if (equipment) {
+    if (lab) {
+      initMsg = (lab.title === lab.label ? lab.title : lab.title + " · " + lab.label) + "\n\n" + lab.introduction;
+    } else if (equipment) {
       initMsg = equipment.title + " · " + equipment.label + "\n\n" + equipment.introduction;
     } else if (patternMode) {
       const byModule: Record<string, { wrong: number; total: number }> = {};
@@ -174,7 +180,11 @@ function TutorDrawer({ question, userAnswer, history, patternMode, onClose, exam
     }
   };
 
-  const QUICK = equipment ? [
+  const QUICK = lab ? [
+    "Explain what I’m looking at.",
+    lab.focus.fault ? "What evidence should I compare?" : "How could this affect the next step?",
+    "Give me a practice question.",
+  ] : equipment ? [
     equipment.slug === "centrifugal-pump" && equipment.partId === "suction"
       ? "Why can low inlet pressure cause cavitation?"
       : "How does this part affect the next step?",

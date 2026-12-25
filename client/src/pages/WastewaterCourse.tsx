@@ -1,3 +1,5 @@
+import { useT } from "@/lib/siteLanguage";
+import { labLink, wastewaterUnit } from "@/lib/processLabLinks";
 import NewHampshireWritten from "@/components/NewHampshireWritten";
 import { editionMockGuidance } from "@/lib/usMockGuidance";
 import NYPracticeLink from "@/components/NYPracticeLink";
@@ -208,6 +210,7 @@ function Workspace({ binding, book, deny, learner, profile, treatment, outline, 
   binding: BoundCourseSuite<SignedAuthority, SignedSession>;
   book: Book; deny: () => void;
 }) {
+  const t = useT();
   const { course } = binding;
   const path = wastewaterPaths.find(p => p.key === course.key)!;
   const { saved, session, save, warning } = base;
@@ -235,6 +238,7 @@ function Workspace({ binding, book, deny, learner, profile, treatment, outline, 
     }
   }
   const stream = `wastewater-${path.stream}` as const;
+  const labContext = new URLSearchParams({ state: path.code, stream }).toString();
   const ny = path.code === "NY" && book.nyMockVersion === nyMockVersion;
   const [topic, setTopic] = useState("all");
   const topics = profile && book.nyPractice?.[profile.track];
@@ -268,7 +272,14 @@ function Workspace({ binding, book, deny, learner, profile, treatment, outline, 
   const mockGuidance = page === "mock" && editionMockGuidance(path.code, path.stream);
   const renderTools = (current: SignedSession, gradeWarning?: string) =>
     <CourseSuiteHost binding={binding} mockFormat={mockFormat} session={{ ...current, practiceFocus, practiceArea }} page={page} onPage={changePage}
-      renderVisual={area => area === "1"
+      renderVisual={area => <>
+        <a className="inline-flex min-h-11 items-center font-semibold text-blue-800 underline"
+          href={labLink(labContext, { us: true, course: wastewaterProductKey(path.stream),
+            plant: "wastewater", unit: wastewaterUnit(path.stream, area) })}
+          target="_blank" rel="noopener noreferrer">
+          {t("Explore the 3D process lab", "Explorer le laboratoire 3D (en anglais)")} ↗
+        </a>
+        {area === "1"
         ? <aside className="ww-benchmark" aria-label="Local guidance">
             <strong>Independent exam guidance and field practice</strong>
             <p>Check the current credential and exam requirements before applying. The issuing authority’s published requirements always take priority.</p>
@@ -279,6 +290,7 @@ function Workspace({ binding, book, deny, learner, profile, treatment, outline, 
             <CollectionStudyCases path={path} book={book} onPractice={practiceSection} />
           </aside>
         : <WastewaterLessonDiagram key={area} area={area} stream={path.stream} />}
+      </>}
       answered={saved.seen.length} toolPrefix="ww-course" persistProgress={learner}
       flashcards={saved.flashcards} game={saved.game} onFlashcards={flashcards => save({ flashcards })}
       onGame={game => save({ game })} onPracticeSection={practiceSection}
