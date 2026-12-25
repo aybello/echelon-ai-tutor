@@ -23,6 +23,10 @@ describe("manager account routing", () => {
     expect(managerAccountDestination("next=" + encodeURIComponent(path))).toBe("/team");
   });
 
+  it("returns managers to the license register and ignores ambiguous return targets", () => {
+    expect(managerAccountDestination("?next=%2Fteam%23certificates")).toBe("/team#certificates");
+    expect(managerAccountDestination("?next=%2Fteam%23certificates&next=%2Fteam")).toBe("/team");
+  });
   it("preserves a team training-hours destination", () => {
     expect(managerAccountDestination("?next=%2Fteam%2Ftraining-hours"))
       .toBe("/team/training-hours");

@@ -24,6 +24,7 @@ vi.mock("react", async original => ({
     return harness.active[index] ??= { current: initial };
   },
   useEffect: vi.fn(),
+  useLayoutEffect: vi.fn(),
   useMemo: (factory: any) => factory(),
 }));
 vi.mock("wouter", () => ({ Link: "fixture-link", useLocation: () => ["/team", vi.fn()], useSearch: () => "" }));
@@ -80,7 +81,7 @@ vi.mock("@/lib/trpc", () => ({ trpc: new Proxy({}, { get: (_target, namespace) =
   }) });
 } }) }));
 
-import OrgDashboard from "./OrgDashboard";
+import { OrgDashboard } from "./OrgDashboard";
 import { FlexLicencePanel } from "@/components/FlexLicencePanel";
 import { ManagedTrainingDesk } from "@/components/ManagedTrainingDesk";
 import FeatureAnnouncements from "@/components/FeatureAnnouncements";

@@ -1,4 +1,5 @@
 import { US_STATE_NAMES, usStateIdentity } from "@shared/usStateNames";
+import { USTeamCredentialNotes } from "@/components/USTeamCredentialNotes";
 import { teamStateOptions } from "@/lib/usTeamCoverage";
 import { getMarketingAttribution } from "@/lib/marketingAnalytics";
 import { getAnonymousAnalyticsId } from "@/lib/anonymousAnalytics";
@@ -103,6 +104,7 @@ export function USTeamOrder({ offer }: { offer: { tiers: TeamStreamTier[]; manag
         <p>Filtering only changes this preview. Shared practice material can cover several states. Confirm your exam and grade before purchase.</p>
         <ul>{courses.map(key => <li key={key}>{local?.get(key) ?? getCourseByKey(key)?.displayName}</li>)}</ul>
         {!courses.length && <p role="status">Contact us to confirm course coverage for this state.</p>}
+        <USTeamCredentialNotes code={codeFilter} tier={tier} />
       </details>
       <p>Manager access is included. Assign up to 10 courses per operator. A seat stays with the same person for the full year, even if access is revoked.</p>
     </div>
