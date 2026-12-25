@@ -42,7 +42,7 @@ beforeAll(async () => {
         : `const utils = {client:{nyGrade:{}}};
           export const trpc = new Proxy({}, {get:(_, key)=>key === 'useUtils' ? () => utils :
           key === "usTeam" && location.hostname === "offer.example.test" ? {
-            offer:{useQuery:()=>({data:{tiers:["stream-water","stream-wastewater","all-access"],manager:null}})},
+            offer:{useQuery:()=>({data:{tiers:["stream-water","stream-wastewater","stream-wastewater-coll","all-access"],manager:null}})},
             requestCode:{useMutation:()=>({mutateAsync:async()=>({sent:true})})},
             verifyCode:{useMutation:()=>({mutateAsync:async()=>({proof:"fixture"})})},
           } : new Proxy({}, {get:()=>({
@@ -66,13 +66,14 @@ beforeAll(async () => {
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
-async function fixture(path: string, width: number, check: (page: Page) => Promise<void>, host = "us-alignment.echelon.test") {
+async function fixture(path: string, width: number, check: (page: Page) => Promise<void>, host = "us-alignment.echelon.test", initialTime?: Date) {
   // Exercise the selectable fallback in navigation tests. Even a paused
   // software renderer can block scroll and selection during initialization.
   // HomepagePump.browser.test.ts separately exercises WebGL and active rotation.
   const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: "block", reducedMotion: "reduce" });
   const page = await context.newPage();
   page.setDefaultTimeout(3000);
+  if (initialTime) await page.clock.install({ time: initialTime });
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
   await context.route("**/*", route => {
@@ -397,6 +398,51 @@ it.each([
     expect(new URL(page.url()).searchParams.get("stream")).toBe("water-distribution");
   }, "echelonpass.com");
 });
+it("keeps the Missouri finder open and preserves its course at the January transition", async () => {
+  await fixture("/us/states/missouri?stream=water-distribution", 390, async page => {
+    const finder = page.locator("#mock-exams");
+    await finder.getByRole("button", { name: /Find a mock exam/ }).click();
+    const course = finder.getByRole("combobox", { name: "Course", exact: true });
+    const options = course.locator("option");
+    const action = finder.locator(".usmf-action");
+    expect(await options.count()).toBe(1);
+    expect(await course.inputValue()).toBe("mo-water-distribution");
+    const originalHref = await action.getAttribute("href");
+    await page.clock.fastForward(61_000);
+    await course.locator('option[value="wpi-class2-water-dist"]').waitFor({ state: "attached" });
+    expect(await options.count()).toBe(4);
+    expect(await course.inputValue()).toBe("mo-water-distribution");
+    expect(await action.getAttribute("href")).toBe(originalHref);
+    await course.selectOption("wpi-class2-water-dist");
+    expect(await finder.locator(".usmf-preview").innerText()).toContain("100 scored · 10 unscored");
+    expect(await action.getAttribute("href")).toContain("state=MO");
+  }, "echelonpass.com", new Date("2027-01-01T05:59:00.000Z"));
+});
+
+it("honors a US Teams stream link and keeps a manager’s subsequent choice", async () => {
+  await fixture("/us/teams?state=TX&stream=wastewater-collection", 390, async page => {
+    const order = page.locator("#team-order");
+    const selected = order.locator('input[name="stream"]:checked');
+    expect(await selected.inputValue()).toBe("stream-wastewater-coll");
+    await order.getByRole("radio", { name: /All Streams/ }).check();
+    await page.getByLabel("Named operators", { exact: true }).fill("10");
+    expect(await selected.inputValue()).toBe("all-access");
+    expect(await order.innerText()).toContain("US$7,415.10");
+  }, "offer.example.test");
+});
+
+it("requires a manager's choice when the linked US Teams tier is unavailable", async () => {
+  await fixture("/us/teams?state=TX&stream=water-distribution", 390, async page => {
+    const order = page.locator("#team-order");
+    expect(await order.innerText()).toContain("Choose an available plan to continue.");
+    expect(await order.locator('input[name="stream"]:checked').count()).toBe(0);
+    const submit = order.locator('button[type="submit"]');
+    expect(await submit.isDisabled()).toBe(true);
+    await order.getByRole("radio", { name: /All Streams/ }).check();
+    expect(await submit.isEnabled()).toBe(true);
+  }, "offer.example.test");
+});
+
 for (const width of [320, 390, 1440]) it(`shows only employer terms and verifies the manager at ${width}px`, async () => {
   await fixture("/us/teams", width, async page => {
     expect(await page.locator("a[href*='/pricing'], a[href*='/us/courses'], a[href*='/course-pass']").count()).toBe(0);
@@ -960,3 +1006,20 @@ it("keeps Canadian formulas and the Ontario About trial on the Canadian host", a
     expect(await page.locator(".about-page output").innerText()).toContain("m³");
   }, "echeloninstitute.ca");
 }, 30000);
+
+it("shows the local certification evidence and pending exam details only for the selected state and stream", async () => {
+  await fixture("/us/states/washington?stream=wastewater-treatment", 320, async page => {
+    const treatment = page.locator('details[data-program="wastewater-treatment"]');
+    await treatment.getByText("Sources and exam scope", { exact: true }).click();
+    const citation = treatment.getByRole("link", { name: "View supporting source" });
+    await citation.waitFor();
+    expect(await citation.getAttribute("href")).toContain("ecology.wa.gov/");
+    expect(await treatment.innerText()).toContain("retest after 14 days");
+    expect(await treatment.innerText()).toContain("do not demonstrate local adoption");
+    await page.evaluate(() => history.pushState({}, "", "/us/states/texas?stream=wastewater-treatment"));
+    await treatment.getByText("Sources and exam scope", { exact: true }).click();
+    await citation.waitFor();
+    expect(await citation.getAttribute("href")).toContain("legis.texas.gov/");
+    expect(await treatment.innerText()).not.toContain("Ecology approves");
+  });
+});

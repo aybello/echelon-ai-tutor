@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useUSExamSchedule } from "@/hooks/useUSExamSchedule";
 import { ArrowRight, ChartNoAxesCombined, BookOpenCheck, UsersRound } from "lucide-react";
 import { US_STREAMS } from "@shared/usExamRouting";
 import { US_STATE_NAMES, usStateIdentity } from "@shared/usStateNames";
@@ -26,6 +27,7 @@ export function USTeamPlanner() {
   const [stream, setStream] = useState(US_STREAMS.find(item => item.key === query.get("stream")) ?? US_STREAMS[0]);
   const [quantity, setQuantity] = useState("");
   const state = usStateIdentity(code);
+  useUSExamSchedule(state?.code);
   const courses = teamCoverage(code, stream.key);
   const summary = [
     "I'd like to discuss US operator training.",

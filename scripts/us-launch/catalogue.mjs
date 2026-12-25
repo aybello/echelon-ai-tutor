@@ -24,6 +24,11 @@ import {
   selectCommercialAvailability,
 } from "../../server/commercialAvailability.ts";
 
+import { loadPackage } from "../us-practice-250.mjs";
+
+// A full-length mock can fit in a pool that is still short of the practice
+// commitment. This release check never controls course visibility or access.
+const practiceTarget = 250;
 const transition = Date.parse("2027-01-01T06:00:00Z");
 
 export function sourceCatalogue() {
@@ -31,12 +36,10 @@ export function sourceCatalogue() {
   const { counts, asOf } = JSON.parse(
     readFileSync("shared/operatorQuestionCounts.json", "utf8")
   );
-  // Banks added after the dated live snapshot use the count their import pins.
-  for (const release of ["california-grades", "florida-classes"])
-    for (const { key, count } of JSON.parse(
-      readFileSync(`content/${release}-20261224.json`, "utf8")
-    ).banks)
-      counts[key] ??= count;
+  // Keep the public snapshot truthful before and after the reviewed release.
+  // Use the reconstructed package only to project the required end state.
+  const practice = loadPackage();
+  const targets = new Map(practice.banks.map(bank => [bank.key, bank]));
   const reviews = JSON.parse(
     readFileSync("docs/us-launch/us-format-review-2026-12.json", "utf8")
   );
@@ -109,10 +112,13 @@ export function sourceCatalogue() {
         longer?.count ?? 0,
         ...variants.map(v => v.count)
       );
-      const expected =
+      const observed =
         wastewaterInventory.get(bank) ?? counts[bank] ?? counts[key];
-      assert(Number.isSafeInteger(expected) && expected >= minimum);
-      snapshot.set(bank, expected);
+      assert(Number.isSafeInteger(observed) && observed >= minimum, key);
+      snapshot.set(bank, observed);
+      const planned = targets.get(key);
+      const expected = planned && observed === planned.live ? planned.total : observed;
+      assert(expected >= practiceTarget, `No reviewed practice plan for ${key}`);
       if (!products.has(key)) currencies[currency]++;
       products.set(key, {
         key,
@@ -125,6 +131,7 @@ export function sourceCatalogue() {
   assert.equal(links, 314 + moGrades);
   assert.equal(routes.size, 310 + moGrades);
   assert.equal(products.size, 155);
+  for (const key of targets.keys()) assert(products.has(key), key);
   assert.deepEqual(currencies, { usd: 155, cad: 0 });
   assert.equal(
     selectCommercialAvailability(
@@ -150,6 +157,8 @@ export function sourceCatalogue() {
       uniqueProducts: products.size,
       currencies,
       countsAsOf: asOf,
+      practiceTarget,
+      practicePackageSha256: practice.packageSha256,
       distinctMockLinks: routes.size,
       reviewedMockLinks: reviews.length,
       optionalExtended: extended.size,
@@ -164,16 +173,24 @@ export function sourceCatalogue() {
 export function compareInventory(catalogue, inventory) {
   const missing = [],
     insufficient = [],
+    belowPracticeTarget = [],
     countDrift = [];
   for (const { key, minimum, expected } of catalogue.products.values()) {
     const actual = inventory.get(key);
-    if (!actual) missing.push(key);
-    else if (actual < minimum) insufficient.push({ key, actual, minimum });
+    if (!actual) {
+      missing.push(key);
+      continue;
+    }
+    if (actual < practiceTarget) {
+      belowPracticeTarget.push({ key, actual, shortfall: practiceTarget - actual });
+    }
+    if (actual < minimum) insufficient.push({ key, actual, minimum });
     else if (actual !== expected) countDrift.push({ key, actual, expected });
   }
   const affected = new Set([
     ...missing,
     ...insufficient.map(p => p.key),
+    ...belowPracticeTarget.map(p => p.key),
     ...countDrift.map(p => p.key),
   ]);
   const affectedSelections = catalogue.rows
@@ -182,5 +199,13 @@ export function compareInventory(catalogue, inventory) {
   const listed = catalogue.rows.filter(r =>
     r.products.some(p => inventory.has(p.key))
   ).length;
-  return { listed, missing, insufficient, countDrift, affectedSelections };
+  return {
+    listed,
+    missing,
+    insufficient,
+    belowPracticeTarget,
+    practiceShortfall: belowPracticeTarget.reduce((sum, p) => sum + p.shortfall, 0),
+    countDrift,
+    affectedSelections,
+  };
 }

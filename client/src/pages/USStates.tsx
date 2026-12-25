@@ -1,4 +1,5 @@
 import { useOperatorInventory } from "@/hooks/useOperatorInventory";
+import { useUSExamSchedule } from "@/hooks/useUSExamSchedule";
 import { listedStreams } from "@/lib/wastewaterOffer";
 import { wastewaterStudy } from "@/lib/wastewaterStudy";
 import { useState } from "react";
@@ -9,6 +10,7 @@ import USPageLayout, { USHero } from "@/components/USPageLayout";
 import { US_STATE_CONFIGS, US_STREAMS, isSharedProgram, resolveUSProgram, usCatalogueCourses } from "@shared/usExamRouting";
 
 export default function USStates() {
+  useUSExamSchedule("*");
   const inventory = useOperatorInventory();
   const streamKeys = new URLSearchParams(useSearch()).getAll("stream");
   const stream = US_STREAMS.find(item => item.key === streamKeys[0]);
@@ -28,10 +30,14 @@ export default function USStates() {
   const needle = search.trim().toLowerCase();
   const states = Object.values(US_STATE_CONFIGS).filter(state => {
     const programs = state.programs.filter(program => !stream || program.stream === stream.key);
-    const hasShared = programs.some(program => isSharedProgram(program));
-    const hasDedicated = programs.some(program => ["wpi-customized", "state-specific", "mixed"].includes(resolveUSProgram(program).examSystem));
+    const matchesFilter = filter === "all" || programs.some(program => {
+      const current = resolveUSProgram(program);
+      if (filter === "shared") return isSharedProgram(current);
+      if (filter === "association") return current.examSystem === "association-specific";
+      return filter === "dedicated" && ["wpi-customized", "state-specific", "mixed"].includes(current.examSystem);
+    });
     const matchesSearch = !needle || [state.name, state.code, ...programs.map(program => program.authorityName)].some(value => value.toLowerCase().includes(needle));
-    return matchesSearch && (filter === "all" || (filter === "shared" && hasShared) || (filter === "dedicated" && hasDedicated));
+    return matchesSearch && matchesFilter;
   });
   return <USPageLayout inventory={inventory}>
     <USHero title={US_STATE_DIRECTORY_META.h1}>
@@ -40,7 +46,10 @@ export default function USStates() {
       <div className="us-filters">
         <label>Search states or authorities<input type="search" placeholder="State name, abbreviation or authority" value={search} onChange={event => setSearch(event.target.value)} /></label>
         <label>Show states<select value={filter} onChange={event => setFilter(event.target.value)}>
-          <option value="all">All states</option><option value="shared">States that use shared WPI exams</option><option value="dedicated">States with their own exams</option>
+          <option value="all">All states</option>
+          <option value="shared">States that use shared WPI exams</option>
+          <option value="dedicated">State-specific exam requirements</option>
+          <option value="association">Association certifications</option>
         </select></label>
       </div>
     </USHero>

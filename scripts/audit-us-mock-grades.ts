@@ -65,7 +65,7 @@ export function auditUSMockGrades() {
       const track = wastewaterStreamForProduct(key);
       const local = usLocalExamLabel(state, course);
       const identity = { state: row.code, subject: row.stream, key, title: product.title, route: path,
-        program: program.localLevels, provider: program.examSystem, mapped: product.matched };
+        program: program.localLevels, provider: program.examSystem, systemReview: program.systemReview, mapped: product.matched };
       if (track) {
         const edition = wastewaterEdition(track, row.code)!;
         const general = banks[edition.key].metadata.exam;

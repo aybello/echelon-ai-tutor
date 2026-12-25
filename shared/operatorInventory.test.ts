@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { validatedOperatorCounts } from "../scripts/lib/operatorInventoryRefresh";
 import { resolveCourseKey } from "./courseRegistry";
 import {
   inventoryDate,
@@ -10,6 +11,35 @@ import {
 } from "./operatorInventory";
 import snapshot from "./operatorQuestionCounts.json";
 import { formatQuestionBankCount } from "./questionBankDisplay";
+
+describe("operator inventory refresh", () => {
+  const retired = "fl-wastewater-treatment";
+  const previous = { [retired]: 250, oit: 100 };
+  const replacements = ["d", "c", "b", "a"].map(level => ({ key: `${retired}-${level}`, questionCount: 500 }));
+  const current = [...replacements, { key: "oit", questionCount: 110 }];
+  const validate = (feed: unknown) => validatedOperatorCounts(feed, previous, "fixture");
+
+  it("replaces the combined Florida bank with all four classes without carrying over its count", () => {
+    const counts = validate(current);
+    expect(counts).toEqual(Object.fromEntries(current.map(p => [p.key, p.questionCount])));
+    expect(() => validatedOperatorCounts([...current, { key: retired, questionCount: 250 }], counts, "fixture"))
+      .toThrow(`Retired bank ${retired}`);
+  });
+
+  it.each(current)("rejects a missing $key even when the other banks are present", ({ key }) => {
+    expect(() => validate(current.filter(p => p.key !== key))).toThrow(`Missing bank ${key}`);
+  });
+
+  it("rejects invalid counts and duplicate replacement banks", () => {
+    expect(() => validate([{ ...current[0], questionCount: 0 }, ...current.slice(1)])).toThrow();
+    expect(() => validate([...current, current[0]])).toThrow("duplicate operator bank");
+  });
+
+  it("keeps the dated snapshot consistent with the release list", () => {
+    const products = Object.entries(snapshot.counts).map(([key, questionCount]) => ({ key, questionCount }));
+    expect(validatedOperatorCounts(products, snapshot.counts, "snapshot")).toEqual(snapshot.counts);
+  });
+});
 
 describe("operator question totals", () => {
   it("counts each active operator bank once and assigns it to one region", () => {

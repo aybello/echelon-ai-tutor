@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, ChevronDown, Clock3, ListChecks } from "lucide-react";
 import { getUSProgramCoverage, resolveUSProgram, US_STREAMS, type USStateConfig, type USStreamKey } from "@shared/usExamRouting";
 import { mockCourses, type MockChoice } from "@/lib/usMockFinder";
@@ -40,18 +40,25 @@ type Props = {
   initialStream?: USStreamKey;
   product?: string;
   grade?: string;
+  nextChange?: number;
 };
 
 // Keep selections local. Visiting the state reference must never create an
 // attempt, disturb a saved draft, or propagate unrelated search parameters.
-export default function USMockFinder({ state, initialStream, product, grade }: Props) {
+export default function USMockFinder({ state, initialStream, product, grade, nextChange }: Props) {
   const [open, setOpen] = useState(false);
   const [subject, setSubject] = useState<USStreamKey | undefined>(initialStream);
   const [courseKey, setCourseKey] = useState(product);
   const [format, setFormat] = useState<string>();
   const [prefill, setPrefill] = useState(true);
-  const courses = useMemo(() => open && subject ? mockCourses(state, subject) : [], [open, state, subject]);
-  const selected = courseKey ? courses.find(c => c.key === courseKey) : courses.length === 1 ? courses[0] : undefined;
+  const courses = useMemo(() => open && subject ? mockCourses(state, subject) : [], [open, state, subject, nextChange]);
+  const onlyCourse = courses.length === 1 ? courses[0].key : undefined;
+  // Keep the currently displayed course when new choices become available.
+  useEffect(() => {
+    if (nextChange !== undefined && !courseKey && onlyCourse) setCourseKey(onlyCourse);
+  }, [courseKey, onlyCourse, nextChange]);
+  const selectedKey = courseKey ?? (prefill ? product : undefined) ?? onlyCourse;
+  const selected = courses.find(c => c.key === selectedKey);
   const choices = selected?.choices ?? [];
   const requested = prefill && grade ? choices.find(c =>
     new URLSearchParams(c.href.split("?")[1]).get("grade") === grade) : undefined;

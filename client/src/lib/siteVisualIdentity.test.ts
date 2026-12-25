@@ -104,8 +104,8 @@ describe("Echelon technical visual identity", () => {
 
   it("dates the verified catalogue snapshot when live inventory is unavailable or inconsistent", () => {
     const snapshot = operatorInventory(undefined);
-    expect(snapshot).toMatchObject({ questions: 66898, canada: 36956, us: 29942, banks: 157, live: false });
-    expect(inventoryDate("en")).toBe("December 18, 2026");
+    expect(snapshot).toMatchObject({ questions: 79537, canada: 36956, us: 42581, banks: 181, live: false });
+    expect(inventoryDate("en")).toBe("December 25, 2026");
     expect(read("client/src/pages/Partnerships.tsx")).toContain("inventoryDate(");
     expect(operatorInventory([])).toEqual(snapshot);
     expect(operatorInventory([{ key: "oit", questionCount: -1 }])).toEqual(snapshot);

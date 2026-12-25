@@ -74,3 +74,26 @@ it.each(["stream=unknown", "stream=", "stream=water-treatment&stream=wastewater-
     expect(await page.locator(".us-state-card").count()).toBe(50);
   },
 );
+
+it("distinguishes association credentials, local exams and verified WPI matches for the selected stream", async () => {
+  await page.goto(`${directory}?stream=wastewater-collection`);
+  const filter = page.getByRole("combobox", { name: "Show states" });
+  const states = async () => page.locator(".us-state-card .us-code").allTextContents();
+  const associations = ["AR", "FL", "MO", "WA"];
+  await filter.selectOption({ label: "Association certifications" });
+  expect(await states()).toEqual(expect.arrayContaining(associations));
+  expect(await states()).not.toContain("TX");
+  const washington = page.locator(".us-state-card", { hasText: "Washington" });
+  expect(await washington.getAttribute("href")).toBe("/us/states/washington?stream=wastewater-collection");
+  await filter.selectOption("dedicated");
+  expect(await states()).toEqual(expect.arrayContaining(["TX", "NC", "MD", "NJ"]));
+  for (const code of associations) expect(await states()).not.toContain(code);
+  await filter.selectOption("shared");
+  for (const code of [...associations, "TX", "NC", "MD", "NJ"]) expect(await states()).not.toContain(code);
+  await page.goto(`${directory}?stream=wastewater-treatment`);
+  await filter.selectOption("dedicated");
+  expect(await states()).toContain("AR");
+  expect(await states()).not.toContain("WA");
+  await filter.selectOption("shared");
+  expect(await states()).not.toContain("AR");
+});

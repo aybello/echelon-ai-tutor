@@ -14,6 +14,7 @@ import { trpc } from "@/lib/trpc";
 import { getAnonymousAnalyticsId } from "@/lib/anonymousAnalytics";
 import { getMarketingAttribution } from "@/lib/marketingAnalytics";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { useUSExamSchedule } from "@/hooks/useUSExamSchedule";
 import { INDIVIDUAL_REFUND_SUMMARY, REFUND_CONTACT_EMAIL, TEAM_REFUND_SUMMARY } from "@shared/refundPolicy";
 import { useAuth } from "@/_core/hooks/useAuth";
 import CheckoutContactModal from "@/components/CheckoutContactModal";
@@ -1292,6 +1293,7 @@ export default function Pricing() {
   const usStudyContext = readUSStudyContext(searchString);
   const isUSPreparation = usStudyContext.isUS && isWpi && selectedProvince !== "NS";
   const pricingState = isUSPreparation && getStateByCode(usStudyContext.state?.code);
+  useUSExamSchedule(pricingState ? pricingState.code : undefined);
   const localGrade = (key: string) => pricingState && usLocalExamLabel(pricingState, resolveCourseKey(key));
   const invalidUSState = isUSPreparation && new URLSearchParams(searchString).has("state") && !usStudyContext.state;
   // BC is a legacy WPI routing default, not a US learner's certifying authority.

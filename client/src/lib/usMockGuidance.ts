@@ -13,8 +13,9 @@ export function bankMockGuidance(key: string, state?: string) {
     case "mo-wastewater-treatment":
       return "This general exam uses the earlier 100-question format. For exams from January 1, 2027, use the Missouri grade options with 10 additional unscored items.";
     case "ny-water-treatment":
+      return "New York may also assess oral or practical skills. Check your grade’s exam instructions. Your training course average and exam score are separate.";
     case "ny-water-distribution":
-      return "New York may also assess oral or practical skills. Check the instructions for your drinking water grade.";
+      return "Check whether your Grade C or D exam includes oral or practical skills. The required course hours describe training time only.";
     case "nc-wastewater-treatment":
       return "This is biological treatment practice for WW1–WW4. The 50-question Physical-Chemical I and Surface Irrigation outlines cover different exams.";
     case "nc-wastewater-collection":
@@ -35,7 +36,7 @@ export function bankMockGuidance(key: string, state?: string) {
     case "vt-water-treatment":
       return "General practice for Vermont Classes 2, 3, 4A, 4B and 4C. Classes 1A and 1B require registration only.";
     case "vt-wastewater-treatment":
-      return "This practice covers Domestic Grades I–V. Vermont licenses industrial operators separately.";
+      return "This practice covers Domestic Grades I–V. Check your OPR approval. Paper, dairy and metal facilities have separate industrial grades.";
     case "wv-water-treatment":
       return "Use this for Classes I–IV. West Virginia has a separate Water Distribution System exam.";
     case "wv-water-distribution":
@@ -58,7 +59,7 @@ export function editionMockGuidance(code: string, stream: "collection" | "treatm
   } else {
     switch (code) {
       case "NJ": return "Use this for public treatment (S) topics. Industrial treatment (N) has separate requirements. State rules also allow oral questions.";
-      case "WA": return "Check your group and operator-in-training instructions with Ecology. The question count, timer and target here are for practice.";
+      case "WA": return "Match the group and full or in-training credential on your Ecology approval. The question count, timer and target here are for practice.";
     }
   }
 }

@@ -24,6 +24,7 @@ export function routingResearch(): USStateResearch[] {
     limits: [],
     streams: state.streams.map(program => ({
       ...program,
+      systemReview: undefined, // Audit evidence belongs to the full record.
       note: program.formatReviewedAt || US_LEARNER_NOTE_PROGRAMS.has(`${state.code}:${program.stream}`) ? program.note : "",
       // Routing asks only whether a program is cited at all.
       sources: program.sources.length ? [{ url: "", title: "", evidence: "" }] : [],

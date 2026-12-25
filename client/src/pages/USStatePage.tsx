@@ -7,6 +7,7 @@ import { CoursePracticeCount } from "@/components/CoursePracticeCount";
 import USMockFinder from "@/components/USMockFinder";
 import USProgramSources from "@/components/USProgramSources";
 import { useOperatorInventory } from "@/hooks/useOperatorInventory";
+import { useUSExamSchedule } from "@/hooks/useUSExamSchedule";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useStructuredData } from "@/hooks/useStructuredData";
 import { hasNeweaPractice, neweaGrade, neweaHref } from "@/lib/newea";
@@ -49,6 +50,7 @@ export default function USStatePage() {
   const inventory = useOperatorInventory();
   const params = useParams<{ slug: string }>();
   const state = getStateBySlug(params.slug ?? "");
+  const nextChange = useUSExamSchedule(state?.code);
   const query = new URLSearchParams(useSearch());
   const selected = US_STREAMS.find(item => item.key === query.get("stream"));
   const meta = state && usStateSeo(state);
@@ -62,7 +64,7 @@ export default function USStatePage() {
   const regionalGrade = (regional && neweaGrade(requestedGrade)) || undefined;
   const cards = useMemo(
     () => state ? usStateCards(state, inventory, selected?.key, regionalGrade && neweaHref(state.code, regionalGrade), ny) : [],
-    [state, inventory, selected, regionalGrade, ny],
+    [state, inventory, selected, regionalGrade, ny, nextChange],
   );
   const path = `/us/states/${params.slug}`;
   useStructuredData(state ? [{
@@ -91,7 +93,8 @@ export default function USStatePage() {
     return <Message path={path} heading={meta.h1} text="We couldn’t identify the certification stream in this link." action={{ label: "Show all streams", href: path }} />;
   }
 
-  const chosen = query.getAll("usProduct").length === 1 ? selectedUSCatalogueCourse(catalogue, query.get("usProduct")) : undefined;
+  const requestedCourse = query.getAll("usProduct").length === 1 ? query.get("usProduct") : undefined;
+  const chosen = selectedUSCatalogueCourse(catalogue, requestedCourse);
   const returnQuery = new URLSearchParams({ state: state.code });
   if (selected && available) returnQuery.set("stream", selected.key);
   if (chosen) returnQuery.set("usProduct", chosen.courseKey);
@@ -140,8 +143,8 @@ export default function USStatePage() {
       <CatalogueHeading title="Choose the stream and level on your exam">
         Start with a free quiz preview or study guide. Each pass covers one course and is a one-time payment.
       </CatalogueHeading>
-      <USMockFinder key={[state.code, selected?.key, chosen?.courseKey, ny?.grade].join(":")} state={state} initialStream={selected?.key}
-        product={chosen?.courseKey} grade={ny?.grade} />
+      <USMockFinder key={[state.code, selected?.key, requestedCourse, ny?.grade].join(":")} state={state} initialStream={selected?.key}
+        product={chosen?.courseKey} grade={ny?.grade} nextChange={nextChange} />
       <CourseGrid>
         {cards.map(card => (
           <CourseCard
@@ -171,7 +174,7 @@ export default function USStatePage() {
           const evidence = state.programs.find(item => item.stream === stream.key)!;
           const program = resolveUSProgram(evidence);
           const coverage = getUSProgramCoverage(program);
-          return <details key={stream.key} data-program={stream.key} open={stream === selected || undefined} className="rounded-2xl border border-slate-200 bg-white px-6 py-2">
+          return <details key={state.code + stream.key} data-program={stream.key} open={stream === selected || undefined} className="rounded-2xl border border-slate-200 bg-white px-6 py-2">
             <summary className="min-h-11 cursor-pointer py-3 text-lg font-bold text-slate-950">{stream.label}</summary>
             <div className="grid gap-3 border-t border-slate-200 py-4 leading-7 text-slate-700">
               {program.authorityName && <p><strong className="text-slate-950">{program.formatReviewedAt ? "Program contact" : "Certified by"}:</strong> {program.authorityName.replace(/\s{2,}-\s+/g, ", ")}</p>}

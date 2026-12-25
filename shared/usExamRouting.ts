@@ -17,6 +17,10 @@ export type USExamSystem = "wpi-standardized" | "wpi-customized" | "state-specif
 export interface USProgramEvidence {
   stream: USStreamKey;
   examSystem: USExamSystem;
+  /** Evidence for this particular exam system. State control of a form or
+   * outline does not imply in-house authorship, a supplier or a WPI mapping.
+   * A dated change invalidates these findings for the previous form. */
+  systemReview?: { checkedAt: string; basis: string; unresolved: string; source: string };
   /** Date the public exam note and supporting sources were checked for this stream.
    * A review can confirm timing or scoring without identifying the exam author. */
   formatReviewedAt?: string;
@@ -71,7 +75,7 @@ export function resolveUSProgram(program: USProgramEvidence, now: Date = new Dat
   if (!change) return program;
   const from = Date.parse(change.effectiveFrom);
   if (!Number.isFinite(from) || now.getTime() < from) return program;
-  const { scheduledChange: _applied, ...rest } = program;
+  const { scheduledChange: _applied, systemReview: _priorReview, ...rest } = program;
   return { ...rest, examSystem: change.examSystem, verifiedSharedLevels: change.verifiedSharedLevels, localLabelsByWpiClass: change.localLabelsByWpiClass, note: change.note };
 }
 export const US_STATE_CONFIGS = Object.fromEntries(US_STATE_NAMES.map(identity => {
