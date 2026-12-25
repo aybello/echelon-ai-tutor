@@ -1,6 +1,6 @@
 import * as React from "react";
 import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import { certificateRenderClient, renderDashboardMarkup } from "./orgDashboardRender.fixture";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
@@ -65,6 +65,7 @@ vi.mock("@/lib/trpc", () => ({
       get: (_target, namespace) => {
         if (namespace === "useUtils")
           return () => ({
+            client: certificateRenderClient(),
             org: {
               getOrgOverview: { invalidate: vi.fn() },
               listMembers: { invalidate: vi.fn() },
@@ -117,7 +118,7 @@ vi.mock("@/lib/trpc", () => ({
 
 import OrgDashboard from "./OrgDashboard";
 
-const render = () => renderToStaticMarkup(createElement(OrgDashboard));
+const render = () => renderDashboardMarkup(createElement(OrgDashboard));
 
 beforeEach(() => {
   state.attention = {

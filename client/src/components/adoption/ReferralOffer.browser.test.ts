@@ -80,13 +80,13 @@ const link = "#ref=" + code;
 const standard = {productKey:"us-ww-treatment",studyState:"NY",utmSource:"us-course-catalogue"};
 
 describe("referral handoff", {timeout: 20_000}, () => {
-  it("takes the discount from the US tier of a shared course and sends only its key and code", async () => {
+  it("applies the shared course’s US discount and carries the selected state into referral checkout", async () => {
     const key = "wpi-class3-water-coll";
     const page = await mount("/us/courses?country=US&state=OR&usProduct=" + key + link, "available");
     try {
       await page.getByRole("button", {name:"Buy course pass · US$169"}).click();
       expect(await page.locator("body").innerText()).not.toContain("CA$");
-      expect(await events(page)).toContainEqual(["checkout", { productKey: key, referralCode: code, utmSource: "us-course-catalogue" }]);
+      expect(await events(page)).toContainEqual(["checkout", { productKey: key, studyState: "OR", referralCode: code, utmSource: "us-course-catalogue" }]);
     } finally { await page.close(); }
   });
 

@@ -2,7 +2,8 @@ import { useState } from "react";
 import { ArrowRight, ChartNoAxesCombined, BookOpenCheck, UsersRound } from "lucide-react";
 import { US_STREAMS } from "@shared/usExamRouting";
 import { US_STATE_NAMES, usStateIdentity } from "@shared/usStateNames";
-import { teamCoverage } from "@/lib/usTeamCoverage";
+import { USTeamCredentialNotes } from "@/components/USTeamCredentialNotes";
+import { teamCoverage, teamTierForStream } from "@/lib/usTeamCoverage";
 import "./USTeamPlanner.css";
 
 const benefits = [
@@ -61,6 +62,7 @@ export function USTeamPlanner() {
           <ul>{courses.map(item => <li key={item.key}>{item.label}</li>)}</ul>
           <p>These study options may include shared WPI material or independent practice. Confirm the local exam and grade with your certification authority.</p>
         </> : <p>{state ? "Contact us to check course availability for this stream." : "Select a state to see course names. If your team works across state lines, include the locations in your request."}</p>}
+        <USTeamCredentialNotes code={code} tier={teamTierForStream[stream.key]} />
       </div>
       <div id="contact">
         <label>Number of operators (optional)

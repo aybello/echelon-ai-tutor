@@ -10,7 +10,7 @@ import { lazy, Suspense, useEffect } from "react";
 import { alaskaPondHref } from "@/lib/usWastewaterLesson";
 import { trpc } from "@/lib/trpc";
 import WastewaterOffer, { WastewaterPassLink } from "@/components/WastewaterOffer";
-import { listedStreams } from "@/lib/wastewaterOffer";
+import { listedEdition, listedStreams } from "@/lib/wastewaterOffer";
 import { wastewaterPaths, wastewaterProductKey } from "@shared/wastewaterPaths";
 import { wastewaterGuide } from "@/lib/wastewaterGuides";
 import { wastewaterStudy } from "@/lib/wastewaterStudy";
@@ -98,7 +98,8 @@ function CourseCatalogue() {
   const guideStream = !invalidFilter && !choices.length && stream && hasNYGuide(state?.code, stream.key) ? stream.key : undefined;
   const localGuide = !invalidFilter && !choices.length && state && stream ? wastewaterGuide(state.code, stream.key) : undefined;
   const guideLinks = !invalidFilter && state && !stream ? US_STREAMS.flatMap(item => {
-    const study = wastewaterStudy(state.code, item.key, usCatalogueCourses(state, item.key).length > 0);
+    const study = wastewaterStudy(state.code, item.key, usCatalogueCourses(state, item.key).length > 0,
+      !!listedEdition(inventory, state.code, item.key));
     return study ? [{ label: item.label, href: study.href }] : [];
   }) : [];
   const waterGuide = !invalidFilter && state?.code === "NY"
@@ -117,8 +118,9 @@ function CourseCatalogue() {
     : showPractice ? neweaGrade(requestedGrade ?? "I") : undefined;
   const details = new URLSearchParams();
   if (stream) details.set("stream", stream.key);
-  if (grade) details.set("grade", grade);
+  if (grade && requestedGrade) details.set("grade", grade);
   if (selected) details.set("usProduct", selected.courseKey);
+  else if (chosenPass) details.set("usProduct", wastewaterProductKey(chosenPass));
   // Without a state, list the shared and multi-state courses and link to each
   // state's own page instead of printing every state course on one page.
   const listed = choices.filter(course => course.courseKey !== selected?.courseKey
@@ -152,7 +154,7 @@ function CourseCatalogue() {
     if (key !== "usProduct" && !(key === "grade" && state?.code === "NY" && (selected || chosenPass))) next.delete("usProduct");
     navigate(`/us/courses${next.size ? `?${next}` : ""}`);
   };
-  return <USPageLayout>
+  return <USPageLayout inventory={inventory}>
     <USHero title={US_COURSES_META.h1}>
       {localGuide ? <p>Check the certification path for {state?.name} and try a short practice set. No account or payment is needed.</p>
         : guideStream && stream ? <p>New York {stream.label.toLowerCase()} has a free study guide. Select your grade for a study plan, a worked case and a practice quiz.</p>

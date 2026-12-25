@@ -23,10 +23,9 @@ import { useLogout } from "@/_core/hooks/useLogout";
  *   5. Manage Billing button calls createBillingPortalSession
  */
 
-import { useState, useEffect, useLayoutEffect, useCallback, useRef, type ComponentType, type SVGProps } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, type ComponentType, type SVGProps } from "react";
 import { flushSync } from "react-dom";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { watchIdentityChanges } from "@shared/identityChange";
+import { PrivateTeamWorkspace } from "@/components/PrivateTeamWorkspace";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -79,8 +78,9 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Link, useLocation, useSearch, type RouteComponentProps } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
 import { hostnameFromAuthority, siteForHostname } from "@shared/sitePolicy";
+import { USTeamCredentialNotes } from "@/components/USTeamCredentialNotes";
 import { teamStateOptions } from "@/lib/usTeamCoverage";
 import { US_STATE_NAMES } from "@shared/usStateNames";
 import { getTeamCourseOptions, courseKeyToLabel } from "@shared/courseRegistry";
@@ -184,56 +184,17 @@ function MetricCard({
 
 type UsOrder = { sessionId: string; orgId: number };
 
-/** Only the US checkout return gets a disposable private working set. */
 function UsTeamReturnBoundary({ sessionId }: { sessionId: string }) {
-  const context = trpc.useUtils();
-  const [generation, setGeneration] = useState(0);
-  const revision = useRef(0);
-  const mounted = useRef(false);
-  const isCurrent = useCallback(() => mounted.current && revision.current === generation, [generation]);
-  useLayoutEffect(() => {
-    mounted.current = true;
-    const retire = () => {
-      if (!mounted.current) return;
-      // Invalidate completion permission before synchronously removing every
-      // private panel, draft, selected org, confirmation and scoped query cache.
-      const next = ++revision.current;
-      flushSync(() => setGeneration(next));
-    };
-    const pageshow = (event: PageTransitionEvent) => { if (event.persisted) retire(); };
-    const stop = watchIdentityChanges(retire);
-    window.addEventListener("pageshow", pageshow);
-    return () => {
-      mounted.current = false;
-      stop();
-      window.removeEventListener("pageshow", pageshow);
-    };
-  }, []);
-  return <UsTeamReturnGeneration key={generation} sessionId={sessionId} isCurrent={isCurrent} context={context} />;
+  return <PrivateTeamWorkspace>{isCurrent =>
+    <UsTeamReturnGeneration sessionId={sessionId} isCurrent={isCurrent} />
+  }</PrivateTeamWorkspace>;
 }
 
-function UsTeamReturnGeneration({ sessionId, isCurrent, context }: {
-  sessionId: string;
-  isCurrent: () => boolean;
-  context: ReturnType<typeof trpc.useUtils>;
-}) {
-  const [queryClient] = useState(() => new QueryClient());
+function UsTeamReturnGeneration({ sessionId, isCurrent }: { sessionId: string; isCurrent: () => boolean }) {
   const [order, setOrder] = useState<UsOrder>();
-  const lifetime = useRef(false);
-  const canComplete = useCallback(() => lifetime.current && isCurrent(), [isCurrent]);
-  useLayoutEffect(() => {
-    lifetime.current = true;
-    return () => { lifetime.current = false; queryClient.clear(); };
-  }, [queryClient]);
-  // Retain the actual application transport and SSR context. Only this return's
-  // private cache is replaced; no old-owner query can join or seed the new one.
-  return <trpc.Provider client={context.client} queryClient={queryClient}
-    ssrContext={context.ssrContext} ssrState={context.ssrState} abortOnUnmount>
-    <QueryClientProvider client={queryClient}>
-      {order ? <OrgDashboard usOrder={order} isCurrentUsGeneration={canComplete} /> : <UsTeamCheckoutReturn sessionId={sessionId} isCurrent={isCurrent}
-        onReady={orgId => { if (isCurrent()) setOrder({ sessionId, orgId }); }} />}
-    </QueryClientProvider>
-  </trpc.Provider>;
+  if (!sessionId || order) return <OrgDashboard usOrder={order} />;
+  return <UsTeamCheckoutReturn sessionId={sessionId} isCurrent={isCurrent}
+    onReady={orgId => { if (isCurrent()) setOrder({ sessionId, orgId }); }} />;
 }
 
 /** Checkout-only email verification does not create a signed-in manager session. */
@@ -322,20 +283,26 @@ function UsTeamCheckoutReturn({ sessionId, onReady, isCurrent }: {
 
 // ── Main component ────────────────────────────────────────────────────────────
 
-export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial<RouteComponentProps> & {
-  usOrder?: UsOrder; isCurrentUsGeneration?: () => boolean;
-} = {}) {
-  // Query cache clearing cannot cancel an already-dispatched mutation. Retired
-  // US generations must lose permission to navigate, disclose or export results.
-  // Ordinary Canadian and Flex completion behavior is unchanged.
-  const canComplete = () => !usOrder || isCurrentUsGeneration?.() === true;
-  const mutationError = (err: { message: string }) => { if (canComplete()) toast.error(err.message); };
+function usTeamSite() {
+  return typeof window !== "undefined" &&
+    siteForHostname(hostnameFromAuthority(window.location.host))?.region === "US";
+}
+
+export default function OrgDashboardRoute() {
+  const search = useSearch();
+  const session = new URLSearchParams(search).get("session_id") ?? "";
+  if (usTeamSite() && (flexCheckoutReturn(search) || !/^cs_[A-Za-z0-9_-]{1,125}$/.test(session))) {
+    return <UsTeamReturnBoundary sessionId="" />;
+  }
+  return <OrgDashboard />;
+}
+
+export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
   const [, navigate] = useLocation();
   const search = useSearch();
   const flexReturn = flexCheckoutReturn(search);
   const sessionId = new URLSearchParams(search).get("session_id") ?? "";
-  const usReturn = !flexReturn && /^cs_[A-Za-z0-9_-]{1,125}$/.test(sessionId) && typeof window !== "undefined" &&
-    siteForHostname(hostnameFromAuthority(window.location.host))?.region === "US";
+  const usReturn = !flexReturn && /^cs_[A-Za-z0-9_-]{1,125}$/.test(sessionId) && usTeamSite();
   const checkingUsOrder = usReturn && usOrder?.sessionId !== sessionId;
   const [confirmedFlexOrder, setConfirmedFlexOrder] = useState<{ orderId: number; sessionId: string; orgId: number }>();
   const confirmedFlexOrgId = flexReturn && confirmedFlexOrder?.orderId === flexReturn.orderId && confirmedFlexOrder.sessionId === flexReturn.sessionId
@@ -387,6 +354,9 @@ export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial
     // Discard the old organization's drafts in the same update as the chooser.
     // A shared operator email must never carry a pending action into another org.
     setShowWelcomeBanner(false);
+    setRosterSearch("");
+    setRosterStage("all");
+    setIntelFilter("all");
     setAssignOpen(false);
     setAssignEmail("");
     setAssignName("");
@@ -464,10 +434,23 @@ export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial
     }
   }, [search, usReturn]);
 
-  // Mutations
-  const assignSeat = trpc.org.assignSeat.useMutation({
-    onSuccess: (data) => {
-      if (!canComplete()) return;
+  // A mutation can settle after the query cache has been cleared. Bind
+  // callbacks to the originating visit and team, even after switching A→B→A.
+  const actionScope = useRef<AbortSignal | undefined>(undefined);
+  useLayoutEffect(() => {
+    const lifetime = new AbortController();
+    actionScope.current = lifetime.signal;
+    return () => lifetime.abort();
+  }, [deskIdentity, orgInput.orgId]);
+  const beginAction = () => actionScope.current;
+  const actionError = (err: { message: string }, _input: unknown, scope?: AbortSignal) => {
+    if (scope && !scope.aborted) toast.error(err.message);
+  };
+
+  const assignSeat = trpc.org.assignSeat.useMutation<AbortSignal | undefined>({
+    onMutate: beginAction,
+    onSuccess: (data, _input, scope) => {
+      if (!scope || scope.aborted) return;
       if (data.enrollment.status === "failed") toast.warning(`Seat assigned to ${data.email}, but enrollment email failed. Use Resend enrollment in the operator actions.`);
       else toast.success(`Seat assigned to ${data.email}${data.enrollment.status === "sent" ? "; enrollment email sent" : "; use Resend enrollment to send another email"}`);
       utils.org.getOrgOverview.invalidate();
@@ -478,31 +461,34 @@ export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial
       setAssignName("");
       setAssignCourseKeys([]);
     },
-    onError: mutationError,
+    onError: actionError,
   });
 
-  const resendEnrollment = trpc.org.resendEnrollment.useMutation({
-    onSuccess: data => {
-      if (!canComplete()) return;
+  const resendEnrollment = trpc.org.resendEnrollment.useMutation<AbortSignal | undefined>({
+    onMutate: beginAction,
+    onSuccess: (data, _input, scope) => {
+      if (!scope || scope.aborted) return;
       if (data.enrollment.status === "sent") toast.success(`Enrollment email sent to ${data.email}`);
       else toast.warning(`Enrollment email failed for ${data.email}. Seat remains assigned; please retry.`);
     },
-    onError: mutationError,
+    onError: actionError,
   });
 
-  const updateSeatCourse = trpc.org.updateSeatCourse.useMutation({
-    onSuccess: () => {
-      if (!canComplete()) return;
+  const updateSeatCourse = trpc.org.updateSeatCourse.useMutation<AbortSignal | undefined>({
+    onMutate: beginAction,
+    onSuccess: (_data, _input, scope) => {
+      if (!scope || scope.aborted) return;
       toast.success("Course updated");
       utils.org.listMembers.invalidate();
       utils.org.getAttention.invalidate();
     },
-    onError: mutationError,
+    onError: actionError,
   });
 
-  const assignSeats = trpc.org.assignSeats.useMutation({
-    onSuccess: (data) => {
-      if (!canComplete()) return;
+  const assignSeats = trpc.org.assignSeats.useMutation<AbortSignal | undefined>({
+    onMutate: beginAction,
+    onSuccess: (data, _input, scope) => {
+      if (!scope || scope.aborted) return;
       const ok = data.results.filter(r => r.success).length;
       const mailFailed = data.results.filter(r => r.enrollment.status === "failed").length;
       const mailSent = data.results.filter(r => r.enrollment.status === "sent").length;
@@ -514,45 +500,49 @@ export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial
       setAssignOpen(false);
       setBulkEmails("");
     },
-    onError: mutationError,
+    onError: actionError,
   });
 
-  const recordExamOutcome = trpc.org.recordExamOutcome.useMutation({
-    onSuccess: () => {
-      if (!canComplete()) return;
+  const recordExamOutcome = trpc.org.recordExamOutcome.useMutation<AbortSignal | undefined>({
+    onMutate: beginAction,
+    onSuccess: (_data, _input, scope) => {
+      if (!scope || scope.aborted) return;
       toast.success("Exam result recorded");
       setOutcomeTarget(null);
       passRateQuery.refetch();
       utils.orgIntel.getExamOutcomeSummary.invalidate();
     },
-    onError: mutationError,
+    onError: actionError,
   });
 
-  const revokeSeat = trpc.org.revokeSeat.useMutation({
-    onSuccess: (data) => {
-      if (!canComplete()) return;
+  const revokeSeat = trpc.org.revokeSeat.useMutation<AbortSignal | undefined>({
+    onMutate: beginAction,
+    onSuccess: (data, _input, scope) => {
+      if (!scope || scope.aborted) return;
       toast.success(`Seat revoked for ${data.email}`);
       utils.org.getOrgOverview.invalidate();
       utils.org.listMembers.invalidate();
       utils.org.getAttention.invalidate();
       setRevokeTarget(null);
     },
-    onError: mutationError,
+    onError: actionError,
   });
 
-  const updateSeats = trpc.stripe.updateTeamSeats.useMutation({
-    onSuccess: (data) => {
-      if (!canComplete()) return;
+  const updateSeats = trpc.stripe.updateTeamSeats.useMutation<AbortSignal | undefined>({
+    onMutate: beginAction,
+    onSuccess: (data, _input, scope) => {
+      if (!scope || scope.aborted) return;
       toast.success(`Seat count updated to ${data.seats}`);
       utils.org.getOrgOverview.invalidate();
       setManageSeatsOpen(false);
     },
-    onError: mutationError,
+    onError: actionError,
   });
 
-  const billingPortal = trpc.stripe.createBillingPortalSession.useMutation({
-    onSuccess: (data) => {
-      if (!canComplete()) return;
+  const billingPortal = trpc.stripe.createBillingPortalSession.useMutation<AbortSignal | undefined>({
+    onMutate: beginAction,
+    onSuccess: (data, _input, scope) => {
+      if (!scope || scope.aborted) return;
       if (data?.url) {
         // Open in same tab to avoid popup blockers
         window.location.href = data.url;
@@ -560,8 +550,8 @@ export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial
         toast.error("Billing portal is not available for your account type. Contact abello@echeloninstitute.ca.");
       }
     },
-    onError: (err) => {
-      if (!canComplete()) return;
+    onError: (err, _input, scope) => {
+      if (!scope || scope.aborted) return;
       const msg = err.message?.includes("invoice") || err.message?.includes("billing")
         ? "Your organization uses invoice billing. Contact abello@echeloninstitute.ca to manage your subscription."
         : "Could not open billing portal. Please try again or contact abello@echeloninstitute.ca.";
@@ -576,34 +566,43 @@ export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial
   const weakTopicsQuery = trpc.orgIntel.getTeamWeakTopics.useQuery(orgInput, { retry: false, enabled: isManager });
   const operatorReadinessQuery = trpc.orgIntel.getOperatorReadiness.useQuery(orgInput, { retry: false, enabled: isManager });
   const exportCSVQuery = trpc.orgIntel.exportTeamCSV.useQuery(orgInput, { enabled: false });
-  const commandCohortQuery = trpc.orgIntel.getCommandCohortSummary.useQuery(orgInput, { retry: false, enabled: isManager });
+  const commandCohortQuery = trpc.orgIntel.getCommandCohortSummary.useQuery(orgInput, { retry: false, enabled: isManager && managerView === "reports" });
 
   const [intelSortKey, setIntelSortKey] = useState<"readinessScore" | "accuracy" | "totalAttempts" | "lastActive">("readinessScore");
   const [intelSortDir, setIntelSortDir] = useState<"asc" | "desc">("desc");
   const [intelFilter, setIntelFilter] = useState<"all" | "at_risk" | "not_started" | "exam_ready">("all");
   const [reminderSent, setReminderSent] = useState<Set<string>>(new Set());
+  const reminderKey = (email: string) => deskIdentity + ":" + email.trim().toLowerCase();
 
-  const sendReminder = trpc.orgIntel.sendOperatorReminder.useMutation({
-    onSuccess: (data) => {
-      if (!canComplete()) return;
+  const sendReminder = trpc.orgIntel.sendOperatorReminder.useMutation<AbortSignal | undefined>({
+    onMutate: beginAction,
+    onSuccess: (data, _input, scope) => {
+      if (!scope || scope.aborted) return;
       toast.success(`Reminder sent to ${data.email}`);
-      setReminderSent(prev => { const next = new Set(prev); next.add(data.email); return next; });
+      setReminderSent(prev => { const next = new Set(prev); next.add(reminderKey(data.email)); return next; });
     },
-    onError: mutationError,
+    onError: actionError,
   });
 
-  const sendBulkReminders = trpc.orgIntel.sendBulkReminders.useMutation({
-    onSuccess: (data) => {
-      if (!canComplete()) return;
+  const sendBulkReminders = trpc.orgIntel.sendBulkReminders.useMutation<AbortSignal | undefined>({
+    onMutate: beginAction,
+    onSuccess: (data, _input, scope) => {
+      if (!scope || scope.aborted) return;
       toast.success(`Reminders sent to ${data.sent} inactive operator${data.sent === 1 ? "" : "s"}`);
-      setReminderSent(prev => { const next = new Set(prev); data.emails.forEach(e => next.add(e)); return next; });
+      setReminderSent(prev => { const next = new Set(prev); data.emails.forEach(e => next.add(reminderKey(e))); return next; });
     },
-    onError: mutationError,
+    onError: actionError,
   });
 
+  const remindersBusy = sendReminder.isPending || sendBulkReminders.isPending;
   function handleExportCSV() {
+    const scope = beginAction();
     exportCSVQuery.refetch().then(result => {
-      if (!canComplete() || !result.data) return;
+      if (!scope || scope.aborted) return;
+      if (result.isError || !result.data) {
+        toast.error("Could not export your team report. Please try again.");
+        return;
+      }
       const blob = new Blob([result.data.csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -684,6 +683,7 @@ export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial
   }
 
   if (overviewQuery.error) {
+    const register = typeof window !== "undefined" && window.location.hash === "#certificates";
     const msg = overviewQuery.error.message;
     const isUnauth = msg.includes("sign in") || msg.includes("manager account");
     // P2b: if we arrived post-purchase and still can't load after retries, show a
@@ -704,10 +704,10 @@ export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial
             : msg}
         </p>
         {orgChooser}
-        {!isUnauth && billingOrgId && organizationQuery.data?.find(row => row.id === billingOrgId)?.province !== "united-states" && <div className="w-full max-w-3xl text-left"><HiringManagerPanel key={billingOrgId} orgId={billingOrgId} /></div>}
+        {!isUnauth && billingOrgId && organizationQuery.data?.some(row => row.id === billingOrgId && row.province !== "united-states") && <div className="w-full max-w-3xl text-left"><HiringManagerPanel key={billingOrgId} orgId={billingOrgId} /></div>}
         {!isUnauth && <Button className="bg-blue-600 text-white" onClick={() => billingPortal.mutate({ ...orgInput, scope: "team" })} disabled={billingPortal.isPending}>Manage team billing</Button>}
         {!isUnauth && <a href="mailto:abello@echeloninstitute.ca" className="text-sm text-blue-700 underline">Contact team support</a>}
-        <Link href={`/account?next=${encodeURIComponent(`/team${search ? `?${search}` : ""}`)}`}>
+        <Link href={`/account?next=${encodeURIComponent(register ? "/team#certificates" : `/team${search ? `?${search}` : ""}`)}`}>
           <Button className="bg-blue-600 hover:bg-blue-700 text-white">
             Sign In
             <ChevronRight className="w-4 h-4 ml-1" />
@@ -715,7 +715,7 @@ export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial
         </Link>
         <p className="text-slate-500 text-sm">
           Don't have a team plan?{" "}
-          <Link href="/teams">
+          <Link href={usTeamSite() ? "/us/teams" : "/teams"}>
             <span className="text-blue-600 hover:text-blue-700 cursor-pointer">Get started</span>
           </Link>
         </p>
@@ -727,6 +727,7 @@ export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial
   const members = membersQuery.data ?? [];
   const attention = attentionQuery.data ?? { atRisk: [], stalled: [] };
   const usTeam = overview.province === "united-states";
+  const trainingPath = "/team/training-hours?orgId=" + overview.orgId;
   const availableOptions = getTeamCourseOptions(overview.province).filter(opt =>
     usTeam ? overview.allowedCourseKeys?.includes(opt.key) : !overview.allowedCourseKeys?.length || overview.allowedCourseKeys.includes(opt.key)
   );
@@ -734,7 +735,7 @@ export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial
   const optionsFor = (search: string) => availableOptions.filter(option =>
     !usTeam || ((!localOptions || localOptions.has(option.key)) &&
       [option.label, option.key, localOptions?.get(option.key)].join(" ").toLowerCase().includes(search.trim().toLowerCase())));
-  const stateFilter = usTeam && <label className="grid gap-2 text-sm text-slate-700">
+  const stateFilter = usTeam && <><label className="grid gap-2 text-sm text-slate-700">
     Filter courses by state
     <select className="w-full rounded-md border border-slate-300 bg-white p-2" value={courseState}
       onChange={event => setCourseState(event.target.value)}>
@@ -742,7 +743,7 @@ export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial
       {US_STATE_NAMES.map(state => <option key={state.code} value={state.code}>{state.name}</option>)}
     </select>
     <small>Filtering keeps your selections. Choose up to 10 courses per operator.</small>
-  </label>;
+  </label><USTeamCredentialNotes code={courseState} tier={overview.tier} /></>;
   const hasAnnualContract = overview.tier !== "course-pass" && overview.billingType !== "course-pass";
   const hasActiveAnnualLearnerAccess = hasAnnualContract
     && (usTeam ? overview.status === "active" && overview.billingType === "stripe-us-12m" &&
@@ -756,6 +757,9 @@ export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial
   const licencesAvailableThisTerm = Math.max(0, overview.seatsTotal - licencesUsedThisTerm);
   // Active seat availability is separate from full-term licence consumption.
   const seatsAvailable = overview.seatsTotal - overview.seatsAssigned;
+  const usAccessPaused = usTeam && !hasActiveAnnualLearnerAccess;
+  const extraSeatRequest = <a href="mailto:abello@echeloninstitute.ca?subject=US%20team%20seat%20request"
+    className="text-blue-700 underline underline-offset-2">Request additional seats</a>;
   const termDays = daysUntil(overview.termEnd);
   const sixMonthPlan = overview.billingType === "stripe-6m";
   const termLabel = sixMonthPlan ? "Six-month" : "Annual";
@@ -797,7 +801,11 @@ export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial
         toast.error("Please enter a valid email address.");
         return;
       }
-      assignSeat.mutate({ ...orgInput, email: assignEmail.trim().toLowerCase(), name: assignName.trim() || undefined, courseKeys: assignCourseKeys.length > 0 ? assignCourseKeys : undefined });
+      if (assignCourseKeys.length === 0) {
+        toast.error("Select at least one course before assigning this operator.");
+        return;
+      }
+      assignSeat.mutate({ ...orgInput, email: assignEmail.trim().toLowerCase(), name: assignName.trim() || undefined, courseKeys: assignCourseKeys });
     }
   };
 
@@ -807,7 +815,7 @@ export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial
   const displayedMembers = filterRosterMembers(activeMembers, rosterSearch, rosterStage);
   const revokedMembers = members.filter(m => m.status === "revoked");
   const selfStudyCourses = hasActiveAnnualLearnerAccess
-    ? getManagerLearnerCourses(overview.managerEmail, activeMembers, overview.allowedCourseKeys)
+    ? getManagerLearnerCourses(overview.managerEmail, activeMembers, overview.allowedCourseKeys, usTeam)
     : [];
   const needsFocusMembers = activeMembers.filter(m =>
     m.operatorStatus === "needs_focus" || m.operatorStatus === "behind"
@@ -940,8 +948,8 @@ export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial
               <Building2 className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h1 className="text-base font-semibold text-slate-900 leading-tight">{overview.orgName}</h1>
-              <div className="flex items-center gap-2 text-xs text-slate-500">
+              <h1 className="text-base font-semibold text-slate-900 leading-tight [overflow-wrap:anywhere]">{overview.orgName}</h1>
+              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
                 <span>Manager Dashboard</span>
                 <span>·</span>
                 <span>{isTeamRegion(overview.province) ? TEAM_REGION_LABELS[overview.province] : overview.province}</span>
@@ -999,12 +1007,16 @@ export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial
                 {billingPortal.isPending ? "Opening..." : "Manage Billing"}
               </Button>
             )}
+            {usTeam && <Button size="sm" variant="outline" onClick={() => {
+              flushSync(() => setManagerView("operators"));
+              document.getElementById("certificates")?.scrollIntoView({ block: "start" });
+            }}>License renewals</Button>}
             <a href="mailto:abello@echeloninstitute.ca" className="text-xs font-medium text-blue-700 underline px-2 py-2">Team support</a>
             <Button
               variant="outline"
               size="sm"
               className="text-blue-700 border-blue-200 hover:bg-blue-50 hidden sm:flex"
-              onClick={() => navigate("/team/training-hours")}
+              onClick={() => navigate(trainingPath)}
             >
               <ClipboardList className="w-4 h-4 mr-1.5" />
               Training Hours
@@ -1053,15 +1065,19 @@ export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial
             setManagerView("desk");
             navigate("/team?view=desk#desk-feedback");
           }}
-          onEvent={event => { if (deskAvailable && event.announcementId === "training-desk-v1") void announcementEvent.mutateAsync(
-            { orgId: overview.orgId, announcementId: "training-desk-v1", event: event.type, source: event.source },
-          ).catch(error => {
-            if (!canComplete()) return;
-            if (isDeskAuthorizationDenial(error) && deskUse.current.key === deskIdentity) {
-              deskUse.current.meaningful = false;
-              flushSync(() => setDeskDeniedIdentity(deskIdentity));
-            }
-          }); }} />
+          onEvent={event => {
+            if (!deskAvailable || event.announcementId !== "training-desk-v1") return;
+            const scope = beginAction();
+            void announcementEvent.mutateAsync(
+              { orgId: overview.orgId, announcementId: "training-desk-v1", event: event.type, source: event.source },
+            ).catch(error => {
+              if (!scope || scope.aborted) return;
+              if (isDeskAuthorizationDenial(error) && deskUse.current.key === deskIdentity) {
+                deskUse.current.meaningful = false;
+                flushSync(() => setDeskDeniedIdentity(deskIdentity));
+              }
+            });
+          }} />
 
         {/* Metric cards */}
         {managerView !== "desk" && annualMetricGrid}
@@ -1081,9 +1097,10 @@ export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial
               feedbackRequest={deskFeedbackRequest.key === deskIdentity ? deskFeedbackRequest.count : 0} />
           : <DeskLoadState loading={deskStatus.isLoading} error={deskStatus.error?.message}
               retry={() => {
+                const scope = beginAction();
                 void overviewQuery.refetch();
                 void deskStatus.refetch().then(result => {
-                  if (!canComplete()) return;
+                  if (!scope || scope.aborted) return;
                   if (result.isSuccess && result.data?.available && result.data.orgId === overview.orgId
                     && result.data.actorEmail === overview.managerEmail && deskUse.current.key === deskIdentity) setDeskDeniedIdentity("");
                 });
@@ -1198,13 +1215,16 @@ export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial
           </div>
         )}
 
+        {usAccessPaused && <p role="status" className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
+          Course assignment and study reminders are unavailable. Check the paid term and course availability with team support.
+        </p>}
         {/* Roster */}
         <div>
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div><h2 className="text-lg font-semibold text-slate-900">Your operators</h2><p className="text-sm text-slate-500 mt-1">Assigned access and recorded study activity in one place.</p></div>
             <Button
               onClick={() => setAssignOpen(true)}
-              disabled={seatsAvailable === 0}
+              disabled={seatsAvailable <= 0 || usAccessPaused}
               className="bg-blue-600 hover:bg-blue-700 text-white"
               size="sm"
             >
@@ -1230,7 +1250,7 @@ export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial
               </p>
               <Button
                 onClick={() => setAssignOpen(true)}
-                disabled={seatsAvailable === 0}
+                disabled={seatsAvailable <= 0 || usAccessPaused}
                 className="bg-blue-600 hover:bg-blue-700 text-white"
                 size="sm"
               >
@@ -1239,7 +1259,7 @@ export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial
               </Button>
               {seatsAvailable === 0 && (
                 <p className="text-xs text-amber-600 mt-3">
-                  All seats are in use. <Link href="/teams"><span className="underline cursor-pointer">Add more seats</span></Link> to continue.
+                  All seats are in use. {usTeam ? extraSeatRequest : <Link href="/teams"><span className="underline cursor-pointer">Add more seats</span></Link>}
                 </p>
               )}
             </div>
@@ -1412,7 +1432,7 @@ export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial
                                 <p>Focus topic: {intel.weakestTopic ?? "Not enough evidence yet"}</p>
                                 <p>Recent mocks: {intel.recentMockScores?.length ? intel.recentMockScores.map(score => score.total ? `${Math.round(score.score / score.total * 100)}%` : "Not scored").join(", ") : "None recorded"}</p>
                                 <p>Exam date: {intel.examDate ? formatDate(intel.examDate) : "Not set"}</p>
-                                <button type="button" className="manager-reminder" disabled={sendReminder.isPending || reminderSent.has(m.email)} onClick={() => sendReminder.mutate({ ...orgInput, email: m.email })}>{reminderSent.has(m.email) ? "Reminder sent" : "Send study reminder"}</button>
+                                <button type="button" className="manager-reminder" disabled={remindersBusy || usAccessPaused || reminderSent.has(reminderKey(m.email))} onClick={() => sendReminder.mutate({ ...orgInput, email: m.email })}>{reminderSent.has(reminderKey(m.email)) ? "Reminder sent" : "Send study reminder"}</button>
                               </> : <p>No additional study details are available yet.</p>}
                             </div>
                           </details>
@@ -1492,7 +1512,7 @@ export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial
         {!usTeam && overview.orgId && <FlexLicencePanel key={`flex-${overview.orgId}`} orgId={overview.orgId} />}
 
         {/* ── Licence Expiry Tracking ────────────────────────────────── */}
-        {overview.orgId && <div id="certificates"><CertificatesPanel key={overview.orgId} orgId={overview.orgId} /></div>}
+        {overview.orgId && <div id="certificates"><CertificatesPanel key={overview.orgId} orgId={overview.orgId} organization={overview.orgName} region={usTeam ? "US" : "CA"} /></div>}
 
         </section>}
 
@@ -1552,14 +1572,14 @@ export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial
                 <Button size="sm" variant="outline" className="text-xs gap-1.5 flex-1 sm:flex-none whitespace-nowrap" onClick={handleSupervisorActionExport} disabled={!operatorReadinessQuery.data}>
                   <ClipboardList className="w-3.5 h-3.5" /> Action Plan CSV
                 </Button>
-                <Link href="/team/training-hours" className="inline-flex items-center justify-center rounded-md border border-slate-200 px-3 py-2 text-xs font-semibold text-blue-800 hover:bg-blue-50">
+                <Link href={trainingPath} className="inline-flex items-center justify-center rounded-md border border-slate-200 px-3 py-2 text-xs font-semibold text-blue-800 hover:bg-blue-50">
                   Training hours &amp; signed records
                 </Link>
                 <Button
                   size="sm" variant="outline"
                   className="text-xs gap-1.5 text-amber-700 border-amber-200 hover:bg-amber-50 flex-1 sm:flex-none whitespace-nowrap"
                   onClick={() => sendBulkReminders.mutate(orgInput)}
-                  disabled={sendBulkReminders.isPending}
+                  disabled={remindersBusy || usAccessPaused}
                 >
                   <BellRing className="w-3.5 h-3.5" />
                   {sendBulkReminders.isPending ? "Sending…" : "Remind Inactive"}
@@ -1814,14 +1834,14 @@ export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial
                             {op.memberStatus === "assigned" && (
                               <button
                                 onClick={() => sendReminder.mutate({ ...orgInput, email: op.email })}
-                                disabled={sendReminder.isPending || reminderSent.has(op.email)}
+                                disabled={remindersBusy || usAccessPaused || reminderSent.has(reminderKey(op.email))}
                                 className={`text-xs px-2.5 py-1 rounded-lg border transition-colors flex items-center gap-1 ${
-                                  reminderSent.has(op.email)
+                                  reminderSent.has(reminderKey(op.email))
                                     ? "border-green-200 text-green-600 bg-green-50 cursor-default"
                                     : "border-slate-200 text-slate-600 hover:bg-slate-50"
                                 }`}
                               >
-                                {reminderSent.has(op.email) ? <><CheckCircle2 className="w-3 h-3" />Sent</> : <><Bell className="w-3 h-3" />Remind</>}
+                                {reminderSent.has(reminderKey(op.email)) ? <><CheckCircle2 className="w-3 h-3" />Sent</> : <><Bell className="w-3 h-3" />Remind</>}
                               </button>
                             )}
                           </td>
@@ -1907,118 +1927,20 @@ export default function OrgDashboard({ usOrder, isCurrentUsGeneration }: Partial
         </>}
         </section>
 
-        {/* ── Command Centre Cohort Intelligence ─────────────────────────── */}
-        {commandCohortQuery.data && commandCohortQuery.data.totalRuns > 0 && (
-          <div className="mt-8">
-            <h2 className="text-base font-semibold text-slate-800 flex items-center gap-2 mb-4">
-              <Shield className="w-4 h-4 text-indigo-500" />
-              Command Centre — Team Performance
-            </h2>
-
-            {/* Summary metrics */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-              <div className="bg-indigo-50 border border-indigo-100 rounded-lg p-3 text-center">
-                <div className="text-xl font-bold text-indigo-700">{commandCohortQuery.data.totalRuns}</div>
-                <div className="text-xs text-indigo-600">Total Runs</div>
-              </div>
-              <div className="bg-indigo-50 border border-indigo-100 rounded-lg p-3 text-center">
-                <div className="text-xl font-bold text-indigo-700">{commandCohortQuery.data.scenarios.length}</div>
-                <div className="text-xs text-indigo-600">Scenarios Attempted</div>
-              </div>
-              <div className="bg-indigo-50 border border-indigo-100 rounded-lg p-3 text-center">
-                <div className="text-xl font-bold text-indigo-700">{commandCohortQuery.data.operatorScores.length}</div>
-                <div className="text-xs text-indigo-600">Operators Active</div>
-              </div>
-              <div className="bg-indigo-50 border border-indigo-100 rounded-lg p-3 text-center">
-                <div className="text-xl font-bold text-indigo-700">
-                  {commandCohortQuery.data.operatorScores.length > 0
-                    ? Math.round(commandCohortQuery.data.operatorScores.reduce((sum, o) => sum + o.avgScore, 0) / commandCohortQuery.data.operatorScores.length)
-                    : 0}%
-                </div>
-                <div className="text-xs text-indigo-600">Avg Score</div>
-              </div>
-            </div>
-
-            {/* Most-Missed Steps — the money table */}
-            {commandCohortQuery.data.mostMissedSteps.length > 0 && (
-              <div className="bg-white border border-slate-200 rounded-xl p-4 mb-4">
-                <h3 className="text-sm font-medium text-slate-700 mb-3 flex items-center gap-2">
-                  <ShieldAlert className="w-4 h-4 text-red-500" />
-                  Most-Missed Steps (Toolbox Talk Targets)
-                </h3>
-                <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
-                    <thead>
-                      <tr className="border-b border-slate-100">
-                        <th className="text-left px-3 py-2 text-slate-500 font-medium">Scenario</th>
-                        <th className="text-left px-3 py-2 text-slate-500 font-medium">Step</th>
-                        <th className="text-left px-3 py-2 text-slate-500 font-medium">Fail Rate</th>
-                        <th className="text-left px-3 py-2 text-slate-500 font-medium">Appearances</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {commandCohortQuery.data.mostMissedSteps.map((step, i) => (
-                        <tr key={i} className="border-b border-slate-50 hover:bg-slate-50">
-                          <td className="px-3 py-2 text-slate-700">{step.scenarioId.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}</td>
-                          <td className="px-3 py-2 text-slate-600">{step.stepId.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}</td>
-                          <td className="px-3 py-2">
-                            <span className={`font-medium ${step.failRate >= 60 ? 'text-red-600' : step.failRate >= 40 ? 'text-amber-600' : 'text-green-600'}`}>
-                              {step.failRate}%
-                            </span>
-                          </td>
-                          <td className="px-3 py-2 text-slate-500">{step.totalAppearances}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
-
-            {/* Per-Operator Command Scores */}
-            <div className="bg-white border border-slate-200 rounded-xl p-4">
-              <h3 className="text-sm font-medium text-slate-700 mb-3 flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-green-500" />
-                Operator Command Scores
-              </h3>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="border-b border-slate-100">
-                      <th className="text-left px-3 py-2 text-slate-500 font-medium">Operator</th>
-                      <th className="text-left px-3 py-2 text-slate-500 font-medium">Runs</th>
-                      <th className="text-left px-3 py-2 text-slate-500 font-medium">Avg Score</th>
-                      <th className="text-left px-3 py-2 text-slate-500 font-medium">Best Score</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {commandCohortQuery.data.operatorScores.map((op, i) => (
-                      <tr key={i} className="border-b border-slate-50 hover:bg-slate-50">
-                        <td className="px-3 py-2 text-slate-700 font-medium">{op.name}</td>
-                        <td className="px-3 py-2 text-slate-500">{op.totalRuns}</td>
-                        <td className="px-3 py-2">
-                          <span className={`font-medium ${op.avgScore >= 80 ? 'text-green-600' : op.avgScore >= 50 ? 'text-amber-600' : 'text-red-600'}`}>
-                            {op.avgScore}%
-                          </span>
-                        </td>
-                        <td className="px-3 py-2 text-slate-600">{op.bestScore}%</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
+        {managerView === "reports" && commandCohortQuery.data?.reason === "unattributed_runs" && (
+          <p className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
+            Command Centre team scores are unavailable. Runs have no team identifier, so we can’t tell which ones belong to this organization.
+          </p>
         )}
 
         {/* Footer links */}
         <div className="flex items-center gap-4 text-xs text-slate-500 pt-4 border-t border-slate-200">
-          <Link href="/teams">
+          {usTeam ? extraSeatRequest : <Link href="/teams">
             <span className="hover:text-slate-600 cursor-pointer flex items-center gap-1">
               <ExternalLink className="w-3 h-3" />
               {hasAnnualContract ? "Add more seats" : "Buy more Course Passes"}
             </span>
-          </Link>
+          </Link>}
           <span>·</span>
           <span>{hasAnnualContract ? `${termLabel} term ends ${formatDate(overview.termEnd)}` : "Course Pass dates are shown per licence"}</span>
         </div>

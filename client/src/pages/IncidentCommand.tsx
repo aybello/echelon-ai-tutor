@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, useRef } from "react";
+import { useMutation } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import {
   Activity,
@@ -20,6 +21,7 @@ import {
   Zap,
 } from "lucide-react";
 import SiteNav from "@/components/SiteNav";
+import { PersonalBillingSession, type BillingLifetime } from "@/components/PersonalBillingSession";
 import { EmailCapturePanel, FeedbackPanel } from "@/components/CommandFeedback";
 import { trpc } from "@/lib/trpc";
 import { getAnonymousAnalyticsId } from "@/lib/anonymousAnalytics";
@@ -131,15 +133,18 @@ function ScenarioCard({ scenario, onSelect }: { scenario: ScenarioMeta; onSelect
 }
 
 function HistoryPanel({ authenticated }: { authenticated: boolean }) {
-  const { data: history, isLoading } = trpc.incidentCommand.getMyHistory.useQuery(undefined, { retry: false });
-  const { data: leaderboard } = trpc.incidentCommand.getLeaderboard.useQuery(undefined, { retry: false });
   const [tab, setTab] = useState<"history" | "leaderboard">("history");
+  const { data: history, isLoading } = trpc.incidentCommand.getMyHistory.useQuery(undefined, { enabled: authenticated, retry: false });
+  const board = trpc.incidentCommand.getLeaderboard.useQuery(undefined, {
+    enabled: authenticated && tab === "leaderboard",
+    retry: false,
+  });
 
   if (!authenticated) {
     return (
       <div className="rounded-2xl border border-slate-700 bg-slate-800/60 p-5 text-center">
         <Trophy className="mx-auto mb-3 h-8 w-8 text-slate-500" />
-        <p className="text-sm text-slate-400">Sign in to track your scores and appear on the leaderboard.</p>
+        <p className="text-sm text-slate-400">Sign in to track your scores and compare your best run on the anonymous leaderboard.</p>
       </div>
     );
   }
@@ -182,16 +187,21 @@ function HistoryPanel({ authenticated }: { authenticated: boolean }) {
 
       {tab === "leaderboard" && (
         <div className="divide-y divide-slate-800">
-          {!leaderboard || leaderboard.length === 0 ? (
+          <p className="px-5 py-3 text-xs text-slate-400">Top 20 personal bests. Names are kept private.</p>
+          {board.isLoading ? (
+            <div className="p-5 text-center text-xs text-slate-400">Loading rankings…</div>
+          ) : board.isError ? (
+            <button className="w-full p-5 text-xs text-teal-300" onClick={() => void board.refetch()}>Rankings unavailable. Try again</button>
+          ) : !board.data?.length ? (
             <div className="p-5 text-center text-xs text-slate-400">No runs recorded yet. Be the first on the board.</div>
           ) : (
-            leaderboard.map(entry => (
-              <div key={entry.userId} className="flex items-center gap-3 px-5 py-3">
+            board.data.map(entry => (
+              <div key={entry.rank} className="flex items-center gap-3 px-5 py-3">
                 <div className={`w-7 shrink-0 text-center text-xs font-black ${entry.rank === 1 ? "text-amber-300" : entry.rank === 2 ? "text-slate-300" : entry.rank === 3 ? "text-amber-600" : "text-slate-500"}`}>
                   {entry.rank === 1 ? "🥇" : entry.rank === 2 ? "🥈" : entry.rank === 3 ? "🥉" : `#${entry.rank}`}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-xs font-bold text-white">{entry.displayName}</div>
+                  <div className="truncate text-xs font-bold text-white">Rank {entry.rank}</div>
                   <div className="mt-0.5 text-[10px] text-slate-400">{entry.totalRuns} run{entry.totalRuns !== 1 ? "s" : ""}</div>
                 </div>
                 <div className={`shrink-0 text-lg font-black ${entry.bestScore >= 80 ? "text-teal-300" : entry.bestScore >= 60 ? "text-blue-300" : "text-amber-300"}`}>
@@ -213,7 +223,15 @@ export default function IncidentCommand() {
     noindex: true,
   });
 
-  const [location] = useLocation();
+  // Keep the public scenario, decisions and clock outside the account lifetime.
+  // Only private reads/actions remount when another tab changes the session.
+  const simulation = useCommandSimulation();
+  return <PersonalBillingSession>{session =>
+    <CommandContent {...session} simulation={simulation} />
+  }</PersonalBillingSession>;
+}
+
+function useCommandSimulation() {
   const [mode, setMode] = useState<"intro" | "live" | "debrief">("intro");
   const [selectedScenario, setSelectedScenario] = useState<ScenarioMeta>(ALL_SCENARIOS[0]);
   const [stepIndex, setStepIndex] = useState(0);
@@ -222,26 +240,11 @@ export default function IncidentCommand() {
   const [debrief, setDebrief] = useState<Debrief | null>(null);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [totalElapsed, setTotalElapsed] = useState(0);
-  const [drillQueued, setDrillQueued] = useState(false);
   const [judgmentResponse, setJudgmentResponse] = useState("");
   const [judgmentDegraded, setJudgmentDegraded] = useState(false);
   const clockRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const startTimeRef = useRef<number>(0);
   const guestId = useMemo(() => getAnonymousAnalyticsId(), []);
-
-  const { data: me } = trpc.auth.me.useQuery(undefined, { retry: false });
-  const { data: accessIdentity } = trpc.access.auditMyEntitlements.useQuery(undefined, { retry: false });
-  const isAuthenticated = Boolean(me || (accessIdentity && accessIdentity.identityType !== "anonymous"));
-  const debriefMutation = trpc.incidentCommand.debrief.useMutation();
-  const judgmentMutation = trpc.incidentCommand.evaluateJudgment.useMutation();
-  const journeyMutation = trpc.incidentCommand.trackJourney.useMutation();
-  const queueDrillMutation = trpc.incidentCommand.queueDrill.useMutation({
-    onSuccess: () => { setDrillQueued(true); },
-  });
-  const { data: queuedDrillData } = trpc.incidentCommand.getQueuedDrill.useQuery(undefined, {
-    retry: false,
-  });
-  const utils = trpc.useUtils();
 
   const step = getScenarioStepAtIndex(selectedScenario, stepIndex, decisions.map(decision => decision.choiceId))!;
   const commandScore = useMemo(() => {
@@ -287,6 +290,61 @@ export default function IncidentCommand() {
     return `${h}:${m}:${s}`;
   }, [elapsedSeconds]);
 
+  return {
+    mode, setMode, selectedScenario, setSelectedScenario, stepIndex, setStepIndex,
+    selectedChoice, setSelectedChoice, decisions, setDecisions, debrief, setDebrief,
+    setElapsedSeconds, totalElapsed, setTotalElapsed, judgmentResponse, setJudgmentResponse,
+    judgmentDegraded, setJudgmentDegraded, startTimeRef, guestId, step, commandScore,
+    plantState, clockDisplay,
+  };
+}
+
+function CommandContent({ isCurrent, simulation }: BillingLifetime & {
+  simulation: ReturnType<typeof useCommandSimulation>;
+}) {
+  const [location] = useLocation();
+  const {
+    mode, setMode, selectedScenario, setSelectedScenario, stepIndex, setStepIndex,
+    selectedChoice, setSelectedChoice, decisions, setDecisions, debrief, setDebrief,
+    setElapsedSeconds, totalElapsed, setTotalElapsed, judgmentResponse, setJudgmentResponse,
+    judgmentDegraded, setJudgmentDegraded, startTimeRef, guestId, step, commandScore,
+    plantState, clockDisplay,
+  } = simulation;
+  const [drillQueued, setDrillQueued] = useState(false);
+  // This server-verified resolver covers both OTP and OAuth. Shared auth hints
+  // cannot authorize personal reads, and the enclosing cache is fresh per visit.
+  const identity = trpc.access.auditMyEntitlements.useQuery(undefined, {
+    retry: false, refetchOnWindowFocus: false,
+  });
+  const checkingIdentity = identity.isPending || identity.isFetching;
+  const isAuthenticated = identity.isSuccess && !checkingIdentity &&
+    identity.data.identityType !== "anonymous";
+  const utils = trpc.useUtils();
+  const debriefMutation = trpc.incidentCommand.debrief.useMutation();
+  const judgmentMutation = trpc.incidentCommand.evaluateJudgment.useMutation();
+  const journeyMutation = trpc.incidentCommand.trackJourney.useMutation();
+  const queueDrillMutation = useMutation({
+    // Do not retain a paused account write for automatic reconnect dispatch.
+    // Use the same tRPC client/links, checking permission at the actual call.
+    networkMode: "always",
+    retry: false,
+    mutationFn: (input: { drillName: string }) => {
+      if (!isCurrent() || !isAuthenticated || !navigator.onLine) {
+        throw new Error("Verify your account and reconnect before queuing a drill.");
+      }
+      return utils.client.incidentCommand.queueDrill.mutate(input);
+    },
+    onSuccess: () => {
+      if (!isCurrent()) return;
+      setDrillQueued(true);
+      void utils.incidentCommand.getQueuedDrill.invalidate();
+    },
+  });
+  const queuedDrill = trpc.incidentCommand.getQueuedDrill.useQuery(undefined, {
+    enabled: isAuthenticated, retry: false,
+  });
+  const queuedDrillData = isAuthenticated ? queuedDrill.data : undefined;
+
   const begin = (scenario?: ScenarioMeta) => {
     const s = scenario ?? selectedScenario;
     setSelectedScenario(s);
@@ -322,14 +380,15 @@ export default function IncidentCommand() {
   };
 
   const submitJudgment = async () => {
-    if (!step.judgment || selectedChoice || judgmentMutation.isPending) return;
+    if (!isCurrent() || !step.judgment || selectedChoice || judgmentMutation.isPending) return;
     const response = judgmentResponse.trim();
     if (response.length < step.judgment.minCharacters) return;
     const result = await judgmentMutation.mutateAsync({
       scenarioId: selectedScenario.id,
       stepId: step.id,
       response,
-    });
+    }).catch(() => null);
+    if (!isCurrent() || !result) return;
     if (result.mode === "degraded") {
       setJudgmentDegraded(true);
       return;
@@ -351,7 +410,7 @@ export default function IncidentCommand() {
   };
 
   const continueScenario = async () => {
-    if (!selectedChoice) return;
+    if (!isCurrent() || !selectedChoice) return;
     journeyMutation.mutate({
       event: "command_step_completed",
       scenarioId: selectedScenario.id,
@@ -378,7 +437,8 @@ export default function IncidentCommand() {
       scenarioId: selectedScenario.id,
       elapsedSeconds: elapsed,
       guestId,
-    });
+    }).catch(() => null);
+    if (!isCurrent() || !result) return;
     setDebrief(result);
     setMode("debrief");
     if (result.runSaved) {
@@ -436,7 +496,11 @@ export default function IncidentCommand() {
               {/* Score history / leaderboard */}
               <section className="space-y-3">
                 <div className="text-xs font-black uppercase tracking-[.16em] text-slate-400">Operator performance</div>
-                <HistoryPanel authenticated={isAuthenticated} />
+                {checkingIdentity ? (
+                  <p role="status" className="p-5 text-sm text-slate-400">Checking your Command account…</p>
+                ) : identity.isError ? (
+                  <button className="p-5 text-sm text-teal-300" onClick={() => void identity.refetch()}>Account unavailable. Try again</button>
+                ) : <HistoryPanel authenticated={isAuthenticated} />}
               </section>
             </div>
 
@@ -504,9 +568,9 @@ export default function IncidentCommand() {
               <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-700 bg-slate-800 p-6 sm:flex-row sm:items-center">
                 <div><div className="text-xs font-black uppercase tracking-[.16em] text-slate-300">Recommended next drill</div><div className="mt-2 text-lg font-bold text-white">{debrief.nextDrill}</div></div>
                 <button
-                  onClick={() => { if (isAuthenticated) queueDrillMutation.mutate({ drillName: debrief.nextDrill }); }}
+                  onClick={() => { if (isCurrent() && isAuthenticated && !queueDrillMutation.isPending) queueDrillMutation.mutate({ drillName: debrief.nextDrill }); }}
                   className={`inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-black transition ${drillQueued ? "bg-teal-600 text-white cursor-default" : isAuthenticated ? "bg-blue-600 text-white hover:bg-blue-500" : "cursor-not-allowed bg-slate-700 text-slate-400"}`}
-                  disabled={drillQueued || !isAuthenticated}
+                  disabled={drillQueued || !isAuthenticated || queueDrillMutation.isPending}
                 >
                   {drillQueued ? <><CheckCircle2 className="h-4 w-4" /> Drill queued</> : isAuthenticated ? <>Queue simulation <ChevronRight className="h-4 w-4" /></> : <>Sign in to queue</>}
                 </button>

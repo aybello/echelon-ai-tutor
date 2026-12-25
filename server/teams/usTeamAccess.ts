@@ -21,7 +21,22 @@ export function paidUsTeam(org: Contract, now: Date): boolean {
     org.termEnd instanceof Date && org.termEnd > now;
 }
 
-export async function usSeatKeys(db: InventoryDb, org: Contract, seat: Seat, verifiedEmail: string, now: Date) {
+/** Reuse one inventory read for a batch, never across requests or tiers.
+ * The membership, identity and paid term still have to qualify on every call. */
+export function usSeatReader(db: InventoryDb) {
+  const inventory = new Map<string, ReturnType<typeof currentUsTeamKeys>>();
+  return (org: Contract, seat: Seat, verifiedEmail: string, now: Date) =>
+    readUsSeatKeys(db, org, seat, verifiedEmail, now, inventory);
+}
+
+export function usSeatKeys(db: InventoryDb, org: Contract, seat: Seat, verifiedEmail: string, now: Date) {
+  return usSeatReader(db)(org, seat, verifiedEmail, now);
+}
+
+async function readUsSeatKeys(
+  db: InventoryDb, org: Contract, seat: Seat, verifiedEmail: string, now: Date,
+  inventory: Map<string, ReturnType<typeof currentUsTeamKeys>>,
+) {
   if (!verifiedEmail || seat.email !== verifiedEmail || !paidUsTeam(org, now) ||
       seat.role !== "operator" || seat.status !== "assigned" || seat.revokedAt !== null) return [];
   // A US membership always has an explicit list. Never expand a tier or fall
@@ -30,7 +45,9 @@ export async function usSeatKeys(db: InventoryDb, org: Contract, seat: Seat, ver
   try { parsed = JSON.parse(seat.courseKeys ?? "null"); } catch { return []; }
   if (!Array.isArray(parsed) || !parsed.length || parsed.length > 10 ||
       parsed[0] !== seat.courseKey || !parsed.every(key => typeof key === "string")) return [];
-  const allowed = await currentUsTeamKeys(org.tier!, db);
+  const tier = org.tier!;
+  if (!inventory.has(tier)) inventory.set(tier, currentUsTeamKeys(tier, db));
+  const allowed = await inventory.get(tier)!;
   const assigned = allowed.filter(key => parsed.includes(key));
 
   // The combined Florida course is retired from sale when Classes A–D

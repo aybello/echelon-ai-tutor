@@ -1,3 +1,4 @@
+import { leadEmailSite } from "./leadCourse";
 import { MAILING_ADDRESS } from "./emailDesign";
 import nodemailer, { type Transporter } from "nodemailer";
 import { ENV } from "./_core/env";
@@ -92,10 +93,11 @@ export function buildLeadFollowUpCopy(payload: {
 
 /** The approved email layout, rendered without SMTP or database effects. */
 export function buildLeadFollowUpHtml(payload: Omit<LeadFollowUpEmailPayload, "email">): string {
+  const site = leadEmailSite(payload.offerUrl);
   const copy = buildLeadFollowUpCopy(payload);
   const ctaUrl = payload.stage === 1 ? payload.courseUrl ?? payload.offerUrl : payload.offerUrl;
   return `<!DOCTYPE html>
-<html lang="en-CA">
+<html lang="${site.lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -153,7 +155,7 @@ export function buildLeadFollowUpHtml(payload: Omit<LeadFollowUpEmailPayload, "e
           <tr>
             <td class="inset" align="left" bgcolor="#F8FAFC" style="padding:20px 6.25% 22px;border-top:1px solid #E2E8F0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;">
               <div style="margin:0 0 4px;color:#475569;font-size:14px;line-height:24px;">${escapeHtml(payload.courseLabel)} practice at Echelon Institute</div>
-              <a href="https://echeloninstitute.ca" style="display:inline-block;margin-right:18px;background-color:#F8FAFC;color:#475569;font-size:14px;line-height:26px;text-decoration:underline;text-underline-offset:2px;">echeloninstitute.ca</a>
+              <a href="${site.origin}" style="display:inline-block;margin-right:18px;background-color:#F8FAFC;color:#475569;font-size:14px;line-height:26px;text-decoration:underline;text-underline-offset:2px;">${site.hostname}</a>
               <a href="${escapeHtml(payload.unsubscribeUrl)}" style="display:inline-block;background-color:#F8FAFC;color:#475569;font-size:14px;line-height:26px;text-decoration:underline;text-underline-offset:2px;">Unsubscribe from these emails</a>
               <div style="margin:10px 0 0;color:#475569;font-size:14px;line-height:24px;">${MAILING_ADDRESS}</div>
             </td>
@@ -189,7 +191,7 @@ export async function sendLeadFollowUpEmail(
     `${copy.cta}: ${ctaUrl}`,
     ``,
     `Echelon Institute`,
-    `https://echeloninstitute.ca`,
+    leadEmailSite(offerUrl).origin,
     MAILING_ADDRESS,
     ``,
     `No longer want these emails? Unsubscribe: ${unsubscribeUrl}`,

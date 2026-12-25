@@ -1,7 +1,7 @@
 /**
  * Licence expiry tracking — tRPC surface.
  *
- * Manager procedures are scoped by resolveOrgManager (the same resolution
+ * Manager procedures are scoped by resolveManagedOrganization (the same resolution
  * the rest of the manager dashboard uses): a manager only ever sees and
  * changes their own organization's certificate register. The operator
  * procedure returns only the signed-in operator's own certificates.
@@ -11,6 +11,7 @@ import { z } from "zod";
 import {
   CERTIFICATE_CSV_LIMITS,
   isCertificateTypeKey,
+  parseUsLicense,
   parseCertificateDate,
 } from "../../shared/certificates";
 import { identityEmail, resolveVerifiedIdentity } from "../_core/accessService";
@@ -34,21 +35,31 @@ import {
   updateCertificate,
 } from "../certificates/certificateService";
 import { getDb } from "../db";
-import { resolveOrgManager } from "./orgRouter";
+import { resolveManagedOrganization } from "../teams/resolveManagerOrganization";
+import { paidUsTeam } from "../teams/usTeamAccess";
 
 // Mirrors teamProcedure in orgRouter.ts: organization selection is
 // request-scoped input, never an identity or membership grant.
 const managerProcedure = publicProcedure
   .input(z.object({ orgId: z.number().int().positive().optional() }).optional())
-  .use(({ ctx, input, next }) =>
-    next({ ctx: { ...ctx, selectedOrganizationId: input?.orgId } })
-  );
-
-const certificateTypeInput = z
-  .string()
-  .refine(value => isCertificateTypeKey(value), {
-    message: "Unknown certificate type.",
+  .use(async ({ ctx, input, next }) => {
+    const org = await resolveManagedOrganization(ctx, { orgId: input?.orgId });
+    if (!org) throw new TRPCError({ code: "FORBIDDEN" });
+    const us = org.province === "united-states" || org.billingType === "stripe-us-12m";
+    if (us && !paidUsTeam(org, new Date()))
+      throw new TRPCError({ code: "FORBIDDEN", message: "This team has no current paid US term." });
+    const registerRegion: "US" | "CA" = us ? "US" : "CA";
+    return next({ ctx: { ...ctx, orgId: org.id, registerRegion } });
   });
+
+function checkType(region: "US" | "CA", type: string) {
+  if (region === "US" ? !parseUsLicense(type) : !isCertificateTypeKey(type)) {
+    throw new TRPCError({ code: "BAD_REQUEST",
+      message: region === "US" ? "Enter a valid US issuing state and license title." : "Unknown certificate type." });
+  }
+}
+
+const certificateTypeInput = z.string().max(64);
 
 const dateInput = z.union([z.date(), z.string()]).transform((value, ctx) => {
   const parsed = value instanceof Date ? value : parseCertificateDate(value);
@@ -66,13 +77,13 @@ const expectedVersionInput = z.number().int().positive();
 export const certificatesRouter = router({
   /** Roster for the manager dashboard, sorted by soonest expiry. */
   list: managerProcedure.query(async ({ ctx }) => {
-    const { orgId } = await resolveOrgManager(ctx);
-    return listCertificatesForOrg(orgId);
+    const { orgId } = ctx;
+    return listCertificatesForOrg(orgId, new Date(), ctx.registerRegion);
   }),
 
   /** Summary counts for the dashboard header: operators tracked, expiring in 90/30 days, expired. */
   summary: managerProcedure.query(async ({ ctx }) => {
-    const { orgId } = await resolveOrgManager(ctx);
+    const { orgId } = ctx;
     return getCertificateSummaryForOrg(orgId);
   }),
 
@@ -88,7 +99,8 @@ export const certificatesRouter = router({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { orgId } = await resolveOrgManager(ctx);
+      const { orgId } = ctx;
+      checkType(ctx.registerRegion, input.certificateType);
       return createCertificate(orgId, ctx.user?.id ?? null, {
         operatorName: input.operatorName,
         operatorEmail: input.operatorEmail,
@@ -104,6 +116,8 @@ export const certificatesRouter = router({
       z.object({
         id: z.number().int().positive(),
         operatorName: z.string().trim().min(1).max(200).optional(),
+        operatorEmail: z.string().email().optional(),
+        confirmSameHolder: z.boolean().optional(),
         certificateType: certificateTypeInput.optional(),
         certificateNumber: z.string().trim().min(1).max(100).optional(),
         issuedAt: dateInput.nullable().optional(),
@@ -112,10 +126,11 @@ export const certificatesRouter = router({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { orgId } = await resolveOrgManager(ctx);
-      const { id, ...patch } = input;
+      const { orgId } = ctx;
+      if (input.certificateType !== undefined) checkType(ctx.registerRegion, input.certificateType);
+      const { id, orgId: _selected, ...patch } = input;
       try {
-        const updated = await updateCertificate(orgId, id, patch, ctx.user?.id ?? null);
+        const updated = await updateCertificate(orgId, id, patch, ctx.user?.id ?? null, ctx.registerRegion);
         if (!updated)
           throw new TRPCError({
             code: "NOT_FOUND",
@@ -134,7 +149,7 @@ export const certificatesRouter = router({
           });
         if (
           error instanceof Error &&
-          /Issue date|Renewal expiry/.test(error.message)
+          /Issue date|Renewal expiry|roster link|same license holder/.test(error.message)
         )
           throw new TRPCError({ code: "BAD_REQUEST", message: error.message });
         throw error;
@@ -149,7 +164,7 @@ export const certificatesRouter = router({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { orgId } = await resolveOrgManager(ctx);
+      const { orgId } = ctx;
       const removed = await deleteCertificate(
         orgId,
         input.id,
@@ -182,12 +197,12 @@ export const certificatesRouter = router({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { orgId } = await resolveOrgManager(ctx);
+      const { orgId } = ctx;
       const renewed = await renewCertificate(orgId, input.id, {
         expiresAt: input.expiresAt,
         ...(input.issuedAt !== undefined ? { issuedAt: input.issuedAt } : {}),
         expectedVersion: input.expectedVersion,
-      }, ctx.user?.id ?? null);
+      }, ctx.user?.id ?? null, ctx.registerRegion);
       if (!renewed)
         throw new TRPCError({
           code: "NOT_FOUND",
@@ -207,6 +222,7 @@ export const certificatesRouter = router({
         mapping: z.object({
           operatorName: z.number().int().min(0),
           certificateType: z.number().int().min(0),
+          state: z.number().int().min(0).optional(),
           certificateNumber: z.number().int().min(0),
           expiresAt: z.number().int().min(0),
           issuedAt: z.number().int().min(0).optional(),
@@ -214,22 +230,23 @@ export const certificatesRouter = router({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const { orgId } = await resolveOrgManager(ctx);
+      const { orgId } = ctx;
       return importCertificates(
         orgId,
         ctx.user?.id ?? null,
         input.csvText,
-        input.mapping
+        input.mapping,
+        ctx.registerRegion
       );
     }),
 
   audit: managerProcedure.input(z.object({ id: z.number().int().positive() })).query(async ({ ctx, input }) => {
-    const { orgId } = await resolveOrgManager(ctx);
+    const { orgId } = ctx;
     return listCertificateAudit(orgId, input.id);
   }),
 
   evidence: managerProcedure.input(z.object({ id: z.number().int().positive() })).query(async ({ ctx, input }) => {
-    const { orgId } = await resolveOrgManager(ctx);
+    const { orgId } = ctx;
     return listCertificateEvidence(orgId, input.id);
   }),
 
@@ -240,8 +257,8 @@ export const certificatesRouter = router({
     followUpStatus: z.enum(["open", "in_progress", "resolved"]).optional(),
     rosterReviewStatus: z.enum(["not_needed", "needs_review", "reviewed_unmatched"]).optional(),
   })).mutation(async ({ ctx, input }) => {
-    const { orgId } = await resolveOrgManager(ctx);
-    const { id, ...workflow } = input;
+    const { orgId } = ctx;
+    const { id, orgId: _selected, ...workflow } = input;
     try {
       const updated = await setCertificateWorkflow(orgId, id, ctx.user?.id ?? null, workflow);
       if (!updated) throw new TRPCError({ code: "NOT_FOUND", message: "Certificate not found in your organization." });
@@ -260,7 +277,7 @@ export const certificatesRouter = router({
     contentType: z.enum(["application/pdf", "image/jpeg", "image/png"]),
     dataBase64: z.string().min(1).max(7_000_000),
   })).mutation(async ({ ctx, input }) => {
-    const { orgId } = await resolveOrgManager(ctx);
+    const { orgId } = ctx;
     try {
       const result = await addCertificateEvidence(orgId, input.id, ctx.user?.id ?? null, input);
       if (!result) throw new TRPCError({ code: "NOT_FOUND", message: "Certificate not found in your organization." });
@@ -272,20 +289,20 @@ export const certificatesRouter = router({
   }),
 
   openEvidence: managerProcedure.input(z.object({ orgId: z.number().int().positive(), evidenceId: z.number().int().positive() })).query(async ({ ctx, input }) => {
-    const { orgId } = await resolveOrgManager(ctx);
+    const { orgId } = ctx;
     const result = await getCertificateEvidenceUrl(orgId, input.evidenceId);
     if (!result) throw new TRPCError({ code: "NOT_FOUND", message: "Evidence not found in your organization." });
     return result;
   }),
 
   deleteEvidence: managerProcedure.input(z.object({ evidenceId: z.number().int().positive() })).mutation(async ({ ctx, input }) => {
-    const { orgId } = await resolveOrgManager(ctx);
+    const { orgId } = ctx;
     if (!(await deleteCertificateEvidence(orgId, input.evidenceId, ctx.user?.id ?? null))) throw new TRPCError({ code: "NOT_FOUND", message: "Evidence not found in your organization." });
     return { success: true as const };
   }),
 
   reviewEvidence: managerProcedure.input(z.object({ evidenceId: z.number().int().positive() })).mutation(async ({ ctx, input }) => {
-    const { orgId } = await resolveOrgManager(ctx);
+    const { orgId } = ctx;
     const result = await reviewCertificateEvidence(orgId, input.evidenceId, ctx.user?.id ?? null);
     if (!result) throw new TRPCError({ code: "NOT_FOUND", message: "Evidence not found in your organization." });
     return result;

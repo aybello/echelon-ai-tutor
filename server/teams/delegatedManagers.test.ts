@@ -142,6 +142,12 @@ describe("delegated discovery and login (fully mocked)", () => {
     expect((await resolveEntitlementsByEmail(delegate)).isManager).toBe(false);
     await expect(resolveManagedOrganization(ctx(delegate), { orgId: 1 })).rejects.toMatchObject({ code: "FORBIDDEN" });
   });
+  it("denies a revoked manager even when their membership status still says assigned", async () => {
+    member(delegate, { revokedAt: NOW });
+    expect(await listManagedOrganizations(ctx(delegate))).toEqual([]);
+    expect((await resolveEntitlementsByEmail(delegate)).isManager).toBe(false);
+    await expect(resolveManagedOrganization(ctx(delegate), { orgId: 1 })).rejects.toMatchObject({ code: "FORBIDDEN" });
+  });
   it.each(["revoked", "pending", "cancelled", "expired"])("denies a %s delegate on live checks", async status => {
     member(delegate, { status });
     expect((await resolveEntitlementsByEmail(delegate)).isManager).toBe(false);

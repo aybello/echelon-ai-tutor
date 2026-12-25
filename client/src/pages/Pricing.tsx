@@ -27,7 +27,7 @@ import { availablePricingSelection, buildPricingHref, courseProvinceHref, readPr
 import { isNovaScotiaCourseSupported, NOVA_SCOTIA_EXAM_GUIDANCE_URL, NOVA_SCOTIA_PREPARATION_NOTE } from "@shared/novaScotiaPreparation";
 import { readUSStudyContext } from "@shared/usStudyContext";
 import { getStateByCode, usLocalExamLabel } from "@shared/usExamRouting";
-import { missouriCheckoutSelection, readIndividualCheckoutContext } from "@/lib/checkoutJurisdiction";
+import { sharedWpiCheckoutSelection, readIndividualCheckoutContext } from "@/lib/checkoutJurisdiction";
 import USCourseFit from "@/components/USCourseFit";
 import { usCatalogueProduct } from "@/lib/usCoursePass";
 import { resolveCourseKey } from "@shared/courseRegistry";
@@ -808,7 +808,7 @@ function CheckoutButton({
     createSession.mutate({
       productKey,
       ...referral.payload,
-      ...missouriCheckoutSelection(productKey, usPricingSearch),
+      ...sharedWpiCheckoutSelection(productKey, usPricingSearch),
       locale: currentSiteLanguage(),
       province: jurisdiction,
       visitorId: getAnonymousAnalyticsId(),

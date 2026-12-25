@@ -13,7 +13,8 @@ beforeAll(async () => {
       import { createRoot } from 'react-dom/client';
       import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
       import { SiteLanguageProvider, LanguageSwitch, useT } from './client/src/lib/siteLanguage';
-      import Account from './client/src/pages/Account';
+      import {AccountContent} from './client/src/pages/Account';
+      const Account = () => <AccountContent isCurrent={() => true} returning={false} />;
       import OtpLogin from './client/src/pages/OtpLogin';
       function PracticeState() {
         const t = useT();

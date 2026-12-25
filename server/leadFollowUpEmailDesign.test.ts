@@ -8,6 +8,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock("nodemailer", () => ({ default: { createTransport: vi.fn(() => ({ sendMail: mocks.sendMail })) } }));
 vi.mock("./_core/env", () => ({ ENV: mocks.env }));
 
+import { sendPreviewStudyPlanEmail } from "./previewStudyPlanEmail";
 import { MAILING_ADDRESS } from "./emailDesign";
 import { buildLeadFollowUpCopy, buildLeadFollowUpHtml, sendLeadFollowUpEmail, type LeadFollowUpEmailPayload } from "./leadFollowUpEmail";
 
@@ -27,6 +28,22 @@ beforeEach(() => {
 });
 
 describe("approved lead email presentation", () => {
+  it("keeps the US storefront in study-plan and follow-up footers", async () => {
+    const us = { ...payload, offerUrl: "https://echelonpass.com/us/courses?state=PA",
+      courseUrl: "https://echelonpass.com/us/practice/pa-wastewater-treatment-part1-general",
+      courseLabel: "Pennsylvania Part I General", priceLabel: "US$79" };
+    await sendPreviewStudyPlanEmail({ ...us, stage: "in_preview", correct: 4, score: 80, total: 5, weakTopics: [] });
+    for (const stage of [1, 2] as const) await sendLeadFollowUpEmail({ ...us, stage });
+    expect(mocks.sendMail).toHaveBeenCalledTimes(3);
+    for (const [message] of mocks.sendMail.mock.calls) {
+      expect(message.html).toContain('<html lang="en-US">');
+      expect(message.html).toContain('href="https://echelonpass.com"');
+      expect(message.html).toContain('>echelonpass.com</a>');
+      expect(message.text).toContain("\nhttps://echelonpass.com\n");
+      expect(message.text).not.toContain("\nhttps://echeloninstitute.ca\n");
+    }
+  });
+
   it("matches the approved Astra HTML exactly apart from the published unchanged logo URL", () => {
     const approved = readFileSync(new URL("./fixtures/leadFollowUpApproved.html", import.meta.url), "utf8");
     expect(buildLeadFollowUpHtml(payload).trim()).toBe(approved.trim());

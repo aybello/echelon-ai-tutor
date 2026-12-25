@@ -1049,7 +1049,13 @@ export const STATIC_PAGE_META: PageMeta[] = [
 
 /** Build a map for O(1) lookup */
 STATIC_PAGE_META.push(
-  { path: "/us/resources", ...US_DOCUMENTS.resources, h1: "Build your understanding.", bodyHtml: `<h2>Study a process</h2><p><a href="/guides">Technical guides</a> and <a href="/equipment-lab">Equipment Lab</a> explain treatment processes and equipment. Training walkthroughs use Canadian facilities as learning examples, not US plant guidance.</p><h2>Check a calculation</h2><p>Explore the <a href="/formulas">formula library</a> and confirm permitted references on your <a href="/us/states">state exam page</a>.</p><h2>Keep learning</h2><p><a href="/continuing-education">Noncredit lessons</a> offer completion certificates, not state CEU approval or contact hours.</p>` },
+  {
+    path: "/us/formulas", ...US_DOCUMENTS.formulas, usOnly: true, h1: "US operator formula library",
+    bodyHtml: `<h2>Find your course sheet</h2><p>Choose your state and certification stream to find available course sheets. Check your <a href="/us/states">state exam references</a> for the units and constants your exam allows.</p>
+      <h2>How do I calculate pounds per day?</h2><p>Multiply flow in million gallons per day by concentration in mg/L and 8.34. A flow of 2 MGD at 5 mg/L carries 83.4 lb/day.</p>
+      <h2>What can I practice?</h2><p>Review detention time, pressure and head, clarifier loading, activated sludge and lift stations. <a href="/us/courses">Find US practice questions</a>.</p>`,
+  },
+  { path: "/us/resources", ...US_DOCUMENTS.resources, h1: "Build your understanding.", bodyHtml: `<h2>Study a process</h2><p><a href="/guides">Technical guides</a> and <a href="/equipment-lab">Equipment Lab</a> explain treatment processes and equipment. Training walkthroughs use Canadian facilities as learning examples, not US plant guidance.</p><h2>Check a calculation</h2><p>Explore the <a href="/us/formulas">formula library</a> and confirm permitted references on your <a href="/us/states">state exam page</a>.</p><h2>Keep learning</h2><p><a href="/continuing-education">Noncredit lessons</a> offer completion certificates, not state CEU approval or contact hours.</p>` },
   {
     path: "/us/teams", ...US_DOCUMENTS.teams, h1: "Training built around your team.",
     bodyHtml: `<h2>Plan training by state</h2><p>Check course coverage for water treatment, distribution, wastewater treatment and collection. Share your operators’ grades and team size to confirm the right fit.</p>
@@ -1269,6 +1275,7 @@ An Individual Exam Pass provides one named learner with one selected course and 
 - [US courses, independent practice and prices](${origin}/us/courses)
 - [US teams](${origin}/us/teams)
 - [US study resources](${origin}/us/resources)
+- [US operator formulas](${origin}/us/formulas)
 - [US operator jobs](${origin}/us/jobs)
 - [US operator blog](${origin}/us/blog)
 ${full ? usJournal.map(post => `- [${post.title}](${origin}/us/blog/${post.slug})`).join("\n") : ""}

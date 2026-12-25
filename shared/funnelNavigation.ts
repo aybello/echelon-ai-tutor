@@ -8,7 +8,7 @@ import { sdGeneral, sdMockProfile } from "./sdWastewaterMock";
 import { waterPracticeForCourse, waterPracticeFromQuery, waterPracticeHref } from "./usWaterPractice";
 import { wastewaterEdition, wastewaterPassHref, wastewaterStreamForProduct, wastewaterStudyHref, wastewaterStreams } from "./wastewaterPaths";
 import { hasNovaScotiaProvince, isNovaScotiaCourseSupported } from "./novaScotiaPreparation";
-import { resolveCourseKey } from "./courseRegistry";
+import { getCoursesForFamily, resolveCourseKey } from "./courseRegistry";
 import { getActiveIndividualProductByKey } from "./products";
 import { quebecBank } from "./quebecBanks";
 import { hostnameFromAuthority, marketingRegion, siteForHostname } from "./sitePolicy";
@@ -170,22 +170,22 @@ export function individualCheckoutState(productKey: string, code?: string | null
     ? state.code : undefined;
 }
 
-/** Public return hint only. The dated catalogue determines which Missouri
- * grades are active. Independent state banks do not inherit a WPI format. */
-export function missouriCheckoutState(productKey: string, code?: string | null, authority?: string) {
-  if (code !== "MO" || siteForHostname(hostnameFromAuthority(authority))?.region !== "US") return;
+/** Only carry a public state through guest checkout if the dated catalogue
+ * lists this specific shared grade. Independent banks use their own formats. */
+export function sharedWpiCheckoutState(productKey: string, code?: string | null, authority?: string) {
+  if (!code || siteForHostname(hostnameFromAuthority(authority))?.region !== "US") return;
   const course = resolveCourseKey(productKey);
   if (!course?.isActive || course.productKey !== productKey || course.courseKey !== productKey
     || (course.examFamily !== "us-wpi" && course.examFamily !== "western")) return;
-  return individualCheckoutState(productKey, code) === "MO" ? "MO" : undefined;
+  return individualCheckoutState(productKey, code);
 }
 
 /** BC is also the legacy pricing picker's WPI tab. It cannot select
- * Missouri on a study route or override another provincial selection. */
-export function validMissouriCheckoutQuery(query: URLSearchParams, pathname?: string) {
+ * a US state on a study route or override another provincial selection. */
+export function validSharedWpiCheckoutQuery(query: URLSearchParams, pathname?: string) {
   if (query.has("province") && (pathname !== "/pricing" || query.getAll("province").length !== 1
     || query.get("province") !== "BC")) return false;
-  return query.getAll("state").length === 1 && query.get("state") === "MO"
+  return query.getAll("state").length === 1 && /^[A-Z]{2}$/.test(query.get("state") ?? "")
     && query.getAll("country").length === 1 && query.get("country") === "US";
 }
 
@@ -212,7 +212,7 @@ export function individualCheckoutCancelPath(productKey: string, referrer: strin
         if (siteForHostname(app.hostname)?.region === "US" && context.get("state")?.toUpperCase() === "MO"
           && sharedUSCourses().some(course => course.productKey === productKey)) {
           if (!context.has("country") && !context.has("province")) context.set("country", "US");
-          if (!validMissouriCheckoutQuery(context, url.pathname) || !individualCheckoutState(productKey, "MO")) context.delete("state");
+          if (!validSharedWpiCheckoutQuery(context, url.pathname) || !individualCheckoutState(productKey, "MO")) context.delete("state");
         }
         studySearch = url.search;
       }
@@ -316,9 +316,11 @@ export function safeCurrentDestination(destination: string): string {
       }
     }
   }
-  const dedicatedMock = /^\/us\/mock\/([a-z0-9-]+)$/.exec(url.pathname);
-  if (dedicatedMock) {
-    const grade = municipalSelection(dedicatedMock[1], url.searchParams);
+  // Resolve the registered route, including dedicated mock pages outside
+  // /us/mock/:courseKey. A grade never carries over to a quiz or a different form.
+  if (url.searchParams.has("grade") && !url.searchParams.getAll("mode").includes("extended")) {
+    const mock = getCoursesForFamily("us-state").find(course => course.mockExamPath === url.pathname);
+    const grade = mock && municipalSelection(mock.courseKey, url.searchParams);
     if (grade && grade !== "invalid") params.set("grade", grade);
   }
   if (url.pathname === "/dashboard" && params.has("course")) {

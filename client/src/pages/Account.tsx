@@ -1,4 +1,5 @@
 import { useT } from "@/lib/siteLanguage";
+import { PersonalBillingSession, type BillingLifetime } from "@/components/PersonalBillingSession";
 import { OperatorReceipts } from "@/components/OperatorReceipts";
 import { getAllCourses } from "@shared/courseRegistry";
 import { wastewaterStreamForProduct } from "@shared/wastewaterPaths";
@@ -9,6 +10,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { Link, useSearch } from "wouter";
 import GamesPassButton from "@/components/GamesPassButton";
 import { trpc } from "@/lib/trpc";
+import { normalizeLearnerEmail } from "@/lib/managerLearnerAccess";
 import { managerAccountDestination } from "@/lib/managerAccountRoute";
 import { getAllUnlockedExamTypes } from "@shared/products";
 // Pure catalogue mapping; this module has no Stripe SDK or server dependencies.
@@ -134,6 +136,10 @@ function OtpAccessSection({ email }: { email: string }) {
 }
 
 export default function Account() {
+  return <PersonalBillingSession>{session => <AccountContent {...session} />}</PersonalBillingSession>;
+}
+
+export function AccountContent({ isCurrent, returning }: BillingLifetime) {
   const tr = useT();
   const EXAM_META = accountExamMeta(tr);
   usePageMeta({
@@ -144,6 +150,7 @@ export default function Account() {
   });
 
   const [email, setEmail] = useState(() => {
+    if (returning) return "";
     try {
       return localStorage.getItem("echelon_subscription_email") ?? localStorage.getItem("echelon_trial_email") ?? "";
     } catch { return ""; }
@@ -155,21 +162,28 @@ export default function Account() {
   const search = useSearch();
   const managerDestination = managerAccountDestination(search);
   const isPersonalBilling = managerDestination === null;
-  const { user, isAuthenticated, logout } = useAuth();
+  const { user, isAuthenticated, logout, loading, error: authError } = useAuth();
 
   // FIX 3: Detect verified email session (OTP/magic-link users who are not OAuth-authenticated)
   const emailSessionQuery = trpc.dashboardAuth.me.useQuery(undefined, { retry: false });
   const emailSession: string | null = emailSessionQuery.data?.email ?? null;
   const submittedEmail = isAuthenticated ? user?.email ?? null : emailSession;
   // Combined auth: either OAuth or email session
-  const isAnyAuthenticated = isAuthenticated || !!emailSession;
+  const checkingIdentity = loading || emailSessionQuery.isLoading;
+  const differentAccounts = !!(emailSession && isAuthenticated && user?.email &&
+    normalizeLearnerEmail(user.email) !== normalizeLearnerEmail(emailSession));
+  const identityUnavailable = (!isAuthenticated && !emailSession && !!authError) || emailSessionQuery.isError || differentAccounts;
+  const isAnyAuthenticated = !checkingIdentity && !identityUnavailable && (isAuthenticated || !!emailSession);
 
   // FIX 4: Use live entitlements as primary data source for course display
   const entitlementsQuery = trpc.access.auditMyEntitlements.useQuery(
     undefined,
     { enabled: isAnyAuthenticated, retry: false, staleTime: 60_000 }
   );
-  const isManager = entitlementsQuery.data?.isManager ?? false;
+  const ownerMismatch = entitlementsQuery.data?.email !== undefined && isAnyAuthenticated &&
+    normalizeLearnerEmail(entitlementsQuery.data.email) !== normalizeLearnerEmail(submittedEmail);
+  const isManager = isAnyAuthenticated && !ownerMismatch && !entitlementsQuery.isError &&
+    (entitlementsQuery.data?.isManager ?? false);
 
   // Municipal managers own a team licence pool, not an individual practice
   // pass. Sending them through the individual empty state incorrectly says
@@ -206,9 +220,10 @@ export default function Account() {
 
   const createBillingPortal = trpc.stripe.createBillingPortalSession.useMutation({
     onSuccess: (data) => {
-      if (data?.url) window.open(data.url, "_blank");
+      if (isCurrent() && data?.url) window.open(data.url, "_blank", "noopener,noreferrer");
     },
     onError: (err) => {
+      if (!isCurrent()) return;
       toast.error(tr("Could not open billing portal", "Impossible d’ouvrir le portail de facturation"), { description: err.message });
     },
   });
@@ -251,10 +266,10 @@ export default function Account() {
   // may populate the legacy course shortcuts on this device.
   useEffect(() => {
     const keys = entitlementsQuery.data?.purchasedProductKeys;
-    if (submittedEmail && keys?.length && !entitlementsQuery.isFetching && !entitlementsQuery.isError) {
+    if (isAnyAuthenticated && !ownerMismatch && submittedEmail && keys?.length && !entitlementsQuery.isFetching && !entitlementsQuery.isError) {
       restoreLocalStorage(submittedEmail, keys);
     }
-  }, [submittedEmail, entitlementsQuery.data, entitlementsQuery.isFetching, entitlementsQuery.isError]);
+  }, [submittedEmail, isAnyAuthenticated, ownerMismatch, entitlementsQuery.data, entitlementsQuery.isFetching, entitlementsQuery.isError]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -270,6 +285,30 @@ export default function Account() {
     setOtpRedirecting(true);
     window.location.href = `/login/otp?email=${encodeURIComponent(trimmed)}${safeNext ? `&next=${encodeURIComponent(safeNext)}` : ""}`;
   };
+
+  const checkingAccess = isAnyAuthenticated && (entitlementsQuery.isLoading ||
+    getPurchases.isLoading || getSubscriptions.isLoading || getEmailSubscriptions.isLoading);
+  const accessUnavailable = isAnyAuthenticated && (ownerMismatch || entitlementsQuery.isError ||
+    getPurchases.isError || getSubscriptions.isError || getEmailSubscriptions.isError);
+  if (checkingIdentity || checkingAccess) {
+    return <main className="mx-auto max-w-xl p-8" role="status">
+      {tr("Checking your account and course access…", "Vérification de votre compte et de vos accès…")}
+    </main>;
+  }
+  if (identityUnavailable || accessUnavailable) {
+    return <main className="mx-auto max-w-xl space-y-5 p-8 text-slate-900">
+      <h1 className="text-2xl font-bold">{tr("Check your account again", "Vérifiez votre compte de nouveau")}</h1>
+      <p role="alert">{differentAccounts || ownerMismatch
+        ? tr("Your sign-in changed. Sign out and use the email from your receipt.", "Votre connexion a changé. Déconnectez-vous et utilisez l’adresse courriel de votre reçu.")
+        : tr("We couldn’t confirm your passes. Try again before making another purchase.", "Nous n’avons pas pu confirmer vos accès. Réessayez avant d’effectuer un autre achat.")}</p>
+      <button type="button" onClick={() => window.location.reload()} className="min-h-11 rounded-lg bg-blue-700 px-5 text-white">
+        {tr("Check again", "Réessayer")}
+      </button>
+      <button type="button" className="block min-h-11 text-blue-700 underline" onClick={handleSwitchEmail}>
+        {tr("Sign out and use a different email", "Se déconnecter et utiliser une autre adresse courriel")}
+      </button>
+    </main>;
+  }
 
   if (isManager && !isPersonalBilling) {
     return (

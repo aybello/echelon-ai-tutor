@@ -3,6 +3,8 @@ import { studyText } from "../shared/studyLocale";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildStudyPlanSteps } from "./previewStudyPlanEmail";
+import { leadCourseSource, resolveLeadCourse } from "./leadCourse";
+import { US_STATE_USD_PRICE_CENTS } from "../shared/usStatePricing";
 import { studyPlanCaptureInput } from "./routers";
 import { buildPreviewDiagnostic } from "../shared/previewDiagnostic";
 
@@ -23,6 +25,33 @@ const read = (relativePath: string) =>
   readFileSync(join(root, relativePath), "utf8");
 
 describe("preview study plan keeps unconverted learners reachable", () => {
+  it("round trips every US state bank through the 32-character lead storage field", () => {
+    const sources = new Set<string>();
+    const plan = { email: "learner@example.test", score: 80, correct: 4, total: 5, weakTopics: [] };
+    for (const productKey of Object.keys(US_STATE_USD_PRICE_CENTS)) {
+      const input = studyPlanCaptureInput.parse({ ...plan, productKey });
+      const source = leadCourseSource(input.productKey, true);
+      expect(source.length).toBeLessThanOrEqual(32);
+      expect(sources.has(source), source).toBe(false);
+      sources.add(source);
+      expect(resolveLeadCourse(source)).toEqual(resolveLeadCourse(productKey));
+    }
+    expect(studyPlanCaptureInput.safeParse({ ...plan, productKey: "x".repeat(33) }).success).toBe(false);
+  });
+
+  it("returns Pennsylvania Part I learners to the US offer from canonical and legacy leads", () => {
+    const key = "pa-wastewater-treatment-part1-general";
+    for (const source of [key, leadCourseSource(key, true), key.slice(0, 32)]) {
+      const { courseUrl, offerUrl, priceLabel } = resolveLeadCourse(source);
+      expect(courseUrl).toBe("https://echelonpass.com/us/practice/" + key);
+      const offer = new URL(offerUrl);
+      expect(offer.origin).toBe("https://echelonpass.com");
+      expect(offer.searchParams.get("usProduct")).toBe(key);
+      expect(offer.searchParams.get("state")).toBe("PA");
+      expect(priceLabel).toBe("US$79");
+    }
+  });
+
   it("names the learner's weakest topic first", () => {
     const steps = buildStudyPlanSteps({
       score: 60,

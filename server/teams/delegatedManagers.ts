@@ -27,6 +27,7 @@ export async function listCurrentDelegatedOrganizations(db: Database, email: str
       eq(organizationMembers.email, email),
       eq(organizationMembers.role, DELEGATED_MANAGER_ROLE),
       eq(organizationMembers.status, "assigned"),
+      isNull(organizationMembers.revokedAt),
       isNull(organizationMembers.courseKey),
       isNull(organizationMembers.courseKeys),
       inArray(organizations.status, ["active", "past_due"]),
@@ -78,7 +79,7 @@ export async function changeDelegatedManager(
     if (usage || subscription) {
       throw new TRPCError({ code: "CONFLICT", message: "This email has paid operator history in this team and cannot be converted to a manager-only membership." });
     }
-    if (existing?.status === "assigned") return { success: true, email };
+    if (existing?.status === "assigned" && !existing.revokedAt) return { success: true, email };
     if (existing) {
       await tx.update(organizationMembers).set({ status: "assigned", revokedAt: null, assignedAt: new Date() })
         .where(and(eq(organizationMembers.id, existing.id), eq(organizationMembers.orgId, orgId), eq(organizationMembers.role, DELEGATED_MANAGER_ROLE)));

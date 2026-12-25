@@ -11,14 +11,37 @@ import { flexAccessActive, ownsFlexLicence } from "../teams/flexEligibility";
 import { flexAccessColumns, flexOwnership } from "../teams/flexOwnership";
 import { getDb } from "../db";
 import { trackEvent } from "../analytics";
-import { resolveOrgManager } from "./orgRouter";
+import { managerEmailForContext, resolveManagedOrganization, type ManagerContext } from "../teams/resolveManagerOrganization";
 import { ACTIVITY_LABELS, assignedAnnualCourseKeys, canReadImmutableRecord, canonicalSnapshotDigest, parseVerifiedTrainingSnapshot, requireCompleteSessionSet, sessionsToCsv, summarizeTrainingSessions, trainingSnapshotSchema } from "../trainingRecords";
 import { publicProcedure, router } from "../_core/trpc";
 
 const activityType = z.enum(["quiz", "mock_exam", "flashcards", "process_guide", "ai_tutor"]);
 const signerAuthority = z.enum(["oro", "oro_authorized_designate", "oro_manager_or_supervisor", "oro_authorized_training_coordinator", "manager_acknowledgement"]);
 const SESSION_EXPIRY_MS = 5 * 60 * 1000;
+const organizationInput = z.number().int().positive().optional();
 const periodInput = z.object({ from: z.coerce.date().optional(), to: z.coerce.date().optional(), courseKey: z.string().max(64).optional() }).optional();
+
+const managerPeriodInput = periodInput.unwrap().extend({ orgId: organizationInput }).optional();
+const operatorReportInput = z.object({
+  orgId: organizationInput, operatorEmail: z.string().email(), courseKey: z.string().max(64),
+  from: z.coerce.date(), to: z.coerce.date(),
+});
+
+// A selected ID narrows the authenticated manager's own organizations. It
+// never grants permission. Read the regulatory context from that team.
+async function trainingTeam(ctx: ManagerContext, orgId?: number) {
+  const team = await resolveManagedOrganization(ctx, { orgId });
+  if (!team) throw new TRPCError({ code: "FORBIDDEN" });
+  const usTeam = team.province === "united-states" || team.billingType === "stripe-us-12m";
+  return { orgId: team.id, orgName: team.name, usTeam, managerEmail: managerEmailForContext(ctx) };
+}
+
+function teamTrainingSummary(sessions: Parameters<typeof summarizeTrainingSessions>[0], usTeam: boolean) {
+  const summary = summarizeTrainingSessions(sessions);
+  // A US acknowledgment records actual platform activity only. Never label
+  // time adjusted under Ontario's OJT rules as US training credit.
+  return { ...summary, supervisorReview: usTeam ? null : summary.supervisorReview };
+}
 
 function affectedRows(result: unknown): number {
   const candidate = result as { affectedRows?: number } | [{ affectedRows?: number }];
@@ -149,8 +172,8 @@ export const trainingRouter = router({
     await trackEvent("training_hours_exported", { email, examType: courseKey ?? null, extra: { audience: "operator", sessionCount: sessions.length } });
     return { csv: sessionsToCsv(sessions), filename: `echelon-training-hours-${from.toISOString().slice(0, 10)}-${to.toISOString().slice(0, 10)}.csv` };
   }),
-  managerSummary: publicProcedure.input(periodInput).query(async ({ ctx, input }) => {
-    const { orgId } = await resolveOrgManager(ctx); const db = await getDb(); if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" }); const { from, to } = periodBounds(input);
+  managerSummary: publicProcedure.input(managerPeriodInput).query(async ({ ctx, input }) => {
+    const { orgId, orgName, usTeam } = await trainingTeam(ctx, input?.orgId); const db = await getDb(); if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" }); const { from, to } = periodBounds(input);
     const grouped = await db.select({ operatorEmail: learningActivitySessions.studentEmail, courseKey: learningActivitySessions.courseKey, activeSeconds: sql<number>`COALESCE(SUM(${learningActivitySessions.activeSeconds}), 0)`, sessionCount: sql<number>`COUNT(*)`, latestAt: sql<Date>`MAX(${learningActivitySessions.startedAt})` }).from(learningActivitySessions).where(and(eq(learningActivitySessions.orgId, orgId), gt(learningActivitySessions.activeSeconds, 0), gte(learningActivitySessions.startedAt, from), lte(learningActivitySessions.startedAt, to))).groupBy(learningActivitySessions.studentEmail, learningActivitySessions.courseKey);
     type ManagerOperatorRow = { operatorEmail: string; courseKey: string; courseName: string; activeSeconds: number; sessionCount: number; latestAt: Date | null; hasActivity: boolean };
     const operatorMap = new Map<string, ManagerOperatorRow>(grouped.map((row) => [`${normalizeEmail(row.operatorEmail)}\u0000${row.courseKey}`, { operatorEmail: normalizeEmail(row.operatorEmail), courseKey: row.courseKey, courseName: courseKeyToLabel(row.courseKey), activeSeconds: Number(row.activeSeconds), sessionCount: Number(row.sessionCount), latestAt: row.latestAt ? new Date(row.latestAt) : null, hasActivity: true }]));
@@ -178,31 +201,37 @@ export const trainingRouter = router({
     }
     const activity = await db.select({ activityType: learningActivitySessions.activityType, activeSeconds: sql<number>`COALESCE(SUM(${learningActivitySessions.activeSeconds}), 0)`, sessionCount: sql<number>`COUNT(*)` }).from(learningActivitySessions).where(and(eq(learningActivitySessions.orgId, orgId), gt(learningActivitySessions.activeSeconds, 0), gte(learningActivitySessions.startedAt, from), lte(learningActivitySessions.startedAt, to))).groupBy(learningActivitySessions.activityType);
     const operators = [...operatorMap.values()].sort((a, b) => (b.latestAt?.getTime() ?? 0) - (a.latestAt?.getTime() ?? 0) || a.operatorEmail.localeCompare(b.operatorEmail));
-    return { from, to, operators, unassignedOperatorCount, activeSeconds: operators.reduce((total, item) => total + item.activeSeconds, 0), sessionCount: operators.reduce((total, item) => total + item.sessionCount, 0), byActivity: activity.map((item) => ({ activityType: item.activityType, label: ACTIVITY_LABELS[item.activityType], activeSeconds: Number(item.activeSeconds), sessionCount: Number(item.sessionCount) })) };
+    return { orgId, orgName, usTeam, from, to, operators, unassignedOperatorCount, activeSeconds: operators.reduce((total, item) => total + item.activeSeconds, 0), sessionCount: operators.reduce((total, item) => total + item.sessionCount, 0), byActivity: activity.map((item) => ({ activityType: item.activityType, label: ACTIVITY_LABELS[item.activityType], activeSeconds: Number(item.activeSeconds), sessionCount: Number(item.sessionCount) })) };
   }),
-  managerOperatorReport: publicProcedure.input(z.object({ operatorEmail: z.string().email(), courseKey: z.string().max(64), from: z.coerce.date(), to: z.coerce.date() })).query(async ({ ctx, input }) => {
-    const { orgId } = await resolveOrgManager(ctx); const db = await getDb(); if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" }); const { from, to } = periodBounds(input); const email = normalizeEmail(input.operatorEmail); const courseKey = canonicalCourseKey(input.courseKey);
+  managerOperatorReport: publicProcedure.input(operatorReportInput).query(async ({ ctx, input }) => {
+    const { orgId, usTeam } = await trainingTeam(ctx, input.orgId); const db = await getDb(); if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" }); const { from, to } = periodBounds(input); const email = normalizeEmail(input.operatorEmail); const courseKey = canonicalCourseKey(input.courseKey);
     const sessions = await sessionsFor(db, email, from, to, courseKey, orgId); const [member] = await db.select({ name: organizationMembers.name }).from(organizationMembers).where(and(eq(organizationMembers.orgId, orgId), eq(organizationMembers.email, email))).limit(1);
     const attestations = await db.select().from(trainingAttestations).where(and(eq(trainingAttestations.orgId, orgId), eq(trainingAttestations.operatorEmail, email), eq(trainingAttestations.courseKey, courseKey))).orderBy(desc(trainingAttestations.signedAt)).limit(20);
-    return { operatorEmail: email, operatorName: member?.name ?? null, courseKey, from, to, ...summarizeTrainingSessions(sessions), sessions, attestations };
+    return { orgId, usTeam, operatorEmail: email, operatorName: member?.name ?? null, courseKey, from, to, ...teamTrainingSummary(sessions, usTeam), sessions, attestations };
   }),
-  managerCsv: publicProcedure.input(z.object({ operatorEmail: z.string().email(), courseKey: z.string().max(64), from: z.coerce.date(), to: z.coerce.date() })).query(async ({ ctx, input }) => {
-    const { orgId, managerEmail } = await resolveOrgManager(ctx); const db = await getDb(); if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" }); const { from, to } = periodBounds(input); const email = normalizeEmail(input.operatorEmail); const courseKey = canonicalCourseKey(input.courseKey); const sessions = await sessionsFor(db, email, from, to, courseKey, orgId);
+  managerCsv: publicProcedure.input(operatorReportInput).query(async ({ ctx, input }) => {
+    const { orgId, managerEmail } = await trainingTeam(ctx, input.orgId); const db = await getDb(); if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" }); const { from, to } = periodBounds(input); const email = normalizeEmail(input.operatorEmail); const courseKey = canonicalCourseKey(input.courseKey); const sessions = await sessionsFor(db, email, from, to, courseKey, orgId);
     await trackEvent("training_hours_exported", { email: managerEmail, examType: courseKey, orgId, extra: { audience: "manager", sessionCount: sessions.length } });
     return { csv: sessionsToCsv(sessions), filename: `${email.replace(/[^a-z0-9]+/gi, "-")}-training-hours.csv` };
   }),
-  attest: publicProcedure.input(z.object({ operatorEmail: z.string().email(), courseKey: z.string().max(64), from: z.coerce.date(), to: z.coerce.date(), providerName: z.string().trim().min(2).max(200).default("Echelon Institute"), instructorName: z.string().trim().min(2).max(200), instructorContact: z.string().trim().min(3).max(320), learningObjectives: z.string().trim().min(10).max(2000), signedByName: z.string().trim().min(2).max(200), signedRole: z.string().trim().min(2).max(100), signerAuthority, structuredAndJobRelatedConfirmed: z.literal(true), confirmed: z.literal(true) })).mutation(async ({ ctx, input }) => {
-    const { orgId, managerEmail } = await resolveOrgManager(ctx); const db = await getDb(); if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" }); const { from, to } = periodBounds(input); const email = normalizeEmail(input.operatorEmail); const courseKey = canonicalCourseKey(input.courseKey); const sessions = (await sessionsFor(db, email, from, to, courseKey, orgId)).reverse();
-    if (!sessions.length) throw new TRPCError({ code: "BAD_REQUEST", message: "There is no platform-recorded study activity in this period." }); const [member] = await db.select({ id: organizationMembers.id, name: organizationMembers.name }).from(organizationMembers).where(and(eq(organizationMembers.orgId, orgId), eq(organizationMembers.email, email))).limit(1); const summary = summarizeTrainingSessions(sessions); const reportId = randomUUID(); const signedAt = new Date(); const attestationKind = input.signerAuthority === "manager_acknowledgement" ? "manager_acknowledgement" : "ojt_attestation"; const statement = attestationKind === "ojt_attestation" ? "The signer confirms this structured, job-related training record was reviewed under the stated authority. Echelon reports platform activity; final acceptance remains with the employer and regulator." : "The signer acknowledges reviewing this platform-recorded study activity. This acknowledgement is not an OJT attestation or regulatory approval.";
+  attest: publicProcedure.input(operatorReportInput.extend({ providerName: z.string().trim().min(2).max(200).default("Echelon Institute"), instructorName: z.string().trim().min(2).max(200), instructorContact: z.string().trim().min(3).max(320), learningObjectives: z.string().trim().min(10).max(2000), signedByName: z.string().trim().min(2).max(200), signedRole: z.string().trim().min(2).max(100), signerAuthority, structuredAndJobRelatedConfirmed: z.literal(true), confirmed: z.literal(true) })).mutation(async ({ ctx, input }) => {
+    const { orgId, usTeam, managerEmail } = await trainingTeam(ctx, input.orgId);
+    if (usTeam && input.signerAuthority !== "manager_acknowledgement") {
+      throw new TRPCError({ code: "BAD_REQUEST", message: "US records support a manager acknowledgment of study activity only." });
+    }
+    const db = await getDb(); if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" }); const { from, to } = periodBounds(input); const email = normalizeEmail(input.operatorEmail); const courseKey = canonicalCourseKey(input.courseKey); const sessions = (await sessionsFor(db, email, from, to, courseKey, orgId)).reverse();
+    if (!sessions.length) throw new TRPCError({ code: "BAD_REQUEST", message: "There is no platform-recorded study activity in this period." }); const [member] = await db.select({ id: organizationMembers.id, name: organizationMembers.name }).from(organizationMembers).where(and(eq(organizationMembers.orgId, orgId), eq(organizationMembers.email, email))).limit(1); const summary = teamTrainingSummary(sessions, usTeam); const reportId = randomUUID(); const signedAt = new Date(); const attestationKind = input.signerAuthority === "manager_acknowledgement" ? "manager_acknowledgement" : "ojt_attestation"; const statement = attestationKind === "ojt_attestation" ? "The signer confirms this structured, job-related training record was reviewed under the stated authority. Echelon reports platform activity; final acceptance remains with the employer and regulator." : "The signer acknowledges reviewing this platform-recorded study activity. This acknowledgement is not an OJT attestation or regulatory approval.";
     const snapshot = trainingSnapshotSchema.parse({ version: 1, reportId, orgId, operatorEmail: email, operatorName: member?.name ?? null, courseKey, courseName: courseKeyToLabel(courseKey), periodStart: from.toISOString(), periodEnd: to.toISOString(), summary, signedAt: signedAt.toISOString(), sessions: sessions.map((row) => ({ sessionKey: row.sessionKey, startedAt: row.startedAt.toISOString(), activeSeconds: row.activeSeconds, activityType: row.activityType, topic: row.topic, unitsCompleted: row.unitsCompleted, score: row.score, total: row.total })), providerName: input.providerName, instructorName: input.instructorName, instructorContact: input.instructorContact, learningObjectives: input.learningObjectives, signedByName: input.signedByName, signedByEmail: managerEmail, signedRole: input.signedRole, signerAuthority: input.signerAuthority, attestationKind, statement });
-    const snapshotJson = JSON.stringify(snapshot); const digestSha256 = canonicalSnapshotDigest(snapshotJson); await db.insert(trainingAttestations).values({ reportId, orgId, organizationMemberId: member?.id ?? null, teamFlexLicenceId: sessions.find((row) => row.teamFlexLicenceId != null)?.teamFlexLicenceId ?? null, operatorUserId: sessions.find((row) => row.userId != null)?.userId ?? null, operatorEmail: email, operatorName: member?.name ?? null, courseKey, periodStart: from, periodEnd: to, platformRecordedSeconds: summary.activeSeconds, supervisorReviewSeconds: summary.supervisorReview.supervisorReviewSeconds, studySessionCount: summary.sessionCount, providerName: input.providerName, instructorName: input.instructorName, instructorContact: input.instructorContact, learningObjectives: input.learningObjectives, subjectSummary: summary.byActivity.map((item) => item.label).join(", "), signedByName: input.signedByName, signedByEmail: managerEmail, signedRole: input.signedRole, signerAuthority: input.signerAuthority, attestationKind, signedAt, digestSha256, snapshotJson });
+    // The legacy aggregate column is non-nullable. No Ontario credit is
+    // recorded on a US acknowledgment. The signed snapshot preserves null.
+    const snapshotJson = JSON.stringify(snapshot); const digestSha256 = canonicalSnapshotDigest(snapshotJson); await db.insert(trainingAttestations).values({ reportId, orgId, organizationMemberId: member?.id ?? null, teamFlexLicenceId: sessions.find((row) => row.teamFlexLicenceId != null)?.teamFlexLicenceId ?? null, operatorUserId: sessions.find((row) => row.userId != null)?.userId ?? null, operatorEmail: email, operatorName: member?.name ?? null, courseKey, periodStart: from, periodEnd: to, platformRecordedSeconds: summary.activeSeconds, supervisorReviewSeconds: summary.supervisorReview?.supervisorReviewSeconds ?? 0, studySessionCount: summary.sessionCount, providerName: input.providerName, instructorName: input.instructorName, instructorContact: input.instructorContact, learningObjectives: input.learningObjectives, subjectSummary: summary.byActivity.map((item) => item.label).join(", "), signedByName: input.signedByName, signedByEmail: managerEmail, signedRole: input.signedRole, signerAuthority: input.signerAuthority, attestationKind, signedAt, digestSha256, snapshotJson });
     await trackEvent("training_record_attested", { email: managerEmail, examType: courseKey, orgId, extra: { attestationKind, sessionCount: summary.sessionCount, platformRecordedSeconds: summary.activeSeconds } });
-    return { reportId, digestSha256, platformRecordedSeconds: summary.activeSeconds, supervisorReviewSeconds: summary.supervisorReview.supervisorReviewSeconds, studySessionCount: summary.sessionCount, attestationKind };
+    return { reportId, digestSha256, platformRecordedSeconds: summary.activeSeconds, supervisorReviewSeconds: summary.supervisorReview?.supervisorReviewSeconds ?? null, studySessionCount: summary.sessionCount, attestationKind };
   }),
   attestedReport: publicProcedure.input(z.object({ reportId: z.string().uuid() })).query(async ({ ctx, input }) => {
     const { email } = requireIdentity(ctx); const db = await getDb(); if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" }); const [record] = await db.select().from(trainingAttestations).where(eq(trainingAttestations.reportId, input.reportId)).limit(1); if (!record) throw new TRPCError({ code: "NOT_FOUND", message: "Signed training record not found." });
     let managerOrgId: number | null = null;
-    if (normalizeEmail(record.operatorEmail) !== email) { try { managerOrgId = (await resolveOrgManager(ctx)).orgId; } catch { /* deny non-manager users below */ } }
+    if (normalizeEmail(record.operatorEmail) !== email) { try { managerOrgId = (await trainingTeam(ctx, record.orgId)).orgId; } catch { /* deny non-manager users below */ } }
     if (!canReadImmutableRecord(email, record.operatorEmail, record.orgId, managerOrgId)) throw new TRPCError({ code: "FORBIDDEN", message: "You do not have access to this signed training record." });
     try { return { snapshot: parseVerifiedTrainingSnapshot(record.snapshotJson, record.digestSha256), digestSha256: record.digestSha256 }; } catch { throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "This signed record failed its integrity check. Contact Echelon support." }); }
   }),

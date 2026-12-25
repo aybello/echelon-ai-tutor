@@ -117,6 +117,10 @@ export const US_DOCUMENTS = {
     title: "US Water & Wastewater Operator Exam Prep | Echelon Institute",
     description: "Find water and wastewater operator preparation by state and stream. Explore US courses, shared WPI preparation and independent state practice banks.",
   },
+  formulas: {
+    title: "US Water & Wastewater Operator Formulas | Echelon Institute",
+    description: "Find your course formula sheet by state and stream. Review US customary units, worked examples and calculations for water and wastewater operators.",
+  },
   resources: {
     title: "US Operator Study Resources | Echelon Institute",
     description: "Explore operator process guides, equipment walkthroughs, formula references and state exam information. Check the requirements for your own exam.",

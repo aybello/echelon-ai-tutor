@@ -1,9 +1,11 @@
+import { US_STATE_NAMES, usStateIdentity } from "./usStateNames";
+
 /**
  * Operator licence (certificate) expiry tracking — shared contracts and pure
  * logic used by the manager dashboard, the operator view, the CSV importer,
  * and the daily threshold alert job.
  *
- * A "certificate" here is the operator's provincial regulatory credential
+ * A "certificate" here is the operator's provincial or state regulatory credential
  * (for example an Ontario Class 2 Water Treatment certificate issued under
  * O. Reg. 128/04). It is NOT an Echelon Course Pass: team_flex_licences track
  * Echelon seat access windows and are a separate system.
@@ -80,8 +82,39 @@ export function courseKeyForCertificateType(key: string): string | null {
   return TYPE_BY_KEY.get(key)?.courseKey ?? null;
 }
 
+// The existing 64-character type column holds a state code and the exact
+// printed credential title. A course name cannot establish a US license grade.
+export const US_LICENSE_TITLE_LIMIT = 58;
+export function usLicenseType(state: string, title: string): string | null {
+  const code = usStateIdentity(state.trim())?.code ??
+    US_STATE_NAMES.find(item => item.name.toLowerCase() === state.trim().toLowerCase())?.code;
+  if (!code || /[\p{Cc}\p{Cf}]/u.test(title)) return null;
+  const name = title.trim().replace(/ +/g, " ");
+  if (!name || name.length > US_LICENSE_TITLE_LIMIT ||
+      !/^[\p{L}\p{N}][\p{L}\p{N} .,'’&()+/#:–-]*$/u.test(name)) return null;
+  return `us:${code}:${name}`;
+}
+
+export function parseUsLicense(key: string) {
+  const match = /^us:([A-Z]{2}):(.+)$/.exec(key);
+  if (!match || usLicenseType(match[1], match[2]) !== key) return null;
+  return { state: match[1], title: match[2] };
+}
+
+type LicenseHolderFields = { operatorName: string; certificateNumber: string; certificateType: string };
+export function changingLinkedLicense(
+  current: LicenseHolderFields & { operatorMemberId: number | null; operatorUserId?: number | null },
+  next: Partial<LicenseHolderFields>,
+): boolean {
+  if (current.operatorMemberId == null && current.operatorUserId == null) return false;
+  return (next.operatorName !== undefined && next.operatorName.trim() !== current.operatorName)
+    || (next.certificateNumber !== undefined && next.certificateNumber.trim() !== current.certificateNumber)
+    || (next.certificateType !== undefined && next.certificateType !== current.certificateType);
+}
+
 export function certificateTypeLabel(key: string): string {
-  return TYPE_BY_KEY.get(key)?.label ?? key;
+  const license = parseUsLicense(key);
+  return license ? `${license.state} · ${license.title}` : TYPE_BY_KEY.get(key)?.label ?? key;
 }
 
 function normalizeTypeText(raw: string): string {
@@ -225,6 +258,8 @@ export interface CertificateCsvMapping {
   certificateType: number;
   certificateNumber: number;
   expiresAt: number;
+  /** Required for US registers only. */
+  state?: number;
   /** Optional issue-date column. */
   issuedAt?: number;
 }
@@ -381,7 +416,8 @@ export function parseCertificateDate(raw: string): Date | null {
  */
 export function validateCertificateCsv(
   csvText: string,
-  mapping: CertificateCsvMapping
+  mapping: CertificateCsvMapping,
+  region: "CA" | "US" = "CA"
 ): CertificateCsvValidation {
   if (csvText.length > CERTIFICATE_CSV_LIMITS.maxChars)
     throw new Error("CSV is too large.");
@@ -403,6 +439,13 @@ export function validateCertificateCsv(
     mapping.certificateNumber,
     mapping.expiresAt,
   ];
+  if (region === "US") {
+    if (mapping.state == null || mapping.state < 0) throw new Error("Choose the issuing state column.");
+    requiredIndexes.push(mapping.state);
+    if (mapping.issuedAt != null) requiredIndexes.push(mapping.issuedAt);
+    if (new Set(requiredIndexes).size !== requiredIndexes.length)
+      throw new Error("Choose a different column for each field.");
+  }
   if (
     requiredIndexes.some(
       index => !Number.isInteger(index) || index < 0 || index >= header.length
@@ -438,12 +481,16 @@ export function validateCertificateCsv(
       return;
     }
     const typeRaw = cellAt(row, mapping.certificateType);
-    const certificateType = resolveCertificateType(typeRaw);
+    const certificateType = region === "US"
+      ? usLicenseType(cellAt(row, mapping.state), typeRaw)
+      : resolveCertificateType(typeRaw);
     if (!certificateType) {
       failures.push({
         rowNumber,
         raw: row,
-        reason: `Unrecognized certificate type "${typeRaw}".`,
+        reason: region === "US"
+          ? `Provide a valid US state and a printed license title of up to ${US_LICENSE_TITLE_LIMIT} characters.`
+          : `Unrecognized certificate type "${typeRaw}".`,
       });
       return;
     }
@@ -517,6 +564,7 @@ export function validateCertificateCsv(
  */
 export function guessCertificateCsvMapping(headerRow: string[]): {
   operatorName: number | null;
+  state?: number;
   certificateType: number | null;
   certificateNumber: number | null;
   expiresAt: number | null;
@@ -529,11 +577,13 @@ export function guessCertificateCsvMapping(headerRow: string[]): {
     }
     return null;
   };
+  const state = find([/^(issuing )?state( code)?$/]);
   return {
+    ...(state != null ? { state } : {}),
     operatorName: find([/operator/, /name/, /employee/]),
-    certificateType: find([/type/, /class/, /certificate/, /licen[cs]e/]),
+    certificateType: find([/type/, /class/, /title/, /credential/]) ?? find([/certificate/, /licen[cs]e/]),
     certificateNumber: find([/number/, /no\.?$/, /#/]),
     expiresAt: find([/expir/, /renewal/]),
-    issuedAt: find([/issue/, /issued/]),
+    issuedAt: find([/issue(?!ing)/, /issued/]),
   };
 }

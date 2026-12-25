@@ -3,7 +3,7 @@
  * tracking (see shared/certificates.ts for the domain contracts).
  *
  * Scoping rule: every manager-side operation takes the caller's organization
- * id (resolved by resolveOrgManager in the router) and filters on it, so a
+ * id (resolved by resolveManagedOrganization in the router) and filters on it, so a
  * manager can only ever see or change their own organization's records.
  */
 import { and, asc, eq, isNull, lte, or } from "drizzle-orm";
@@ -20,6 +20,8 @@ import {
 } from "../../drizzle/schema";
 import {
   certificateTypeLabel,
+  parseUsLicense,
+  changingLinkedLicense,
   courseKeyForCertificateType,
   daysUntilExpiry,
   statusBandForDays,
@@ -33,6 +35,8 @@ import {
 import { getCourseByKey } from "../../shared/courseRegistry";
 import { normalizeEmail } from "../_core/access";
 import { getDb } from "../db";
+import { paidUsTeam } from "../teams/usTeamAccess";
+import { DELEGATED_MANAGER_ROLE } from "../teams/delegatedManagers";
 import { storageGet, storagePut } from "../storage";
 
 type Db = NonNullable<Awaited<ReturnType<typeof getDb>>>;
@@ -54,7 +58,7 @@ async function findActiveOperatorMemberByEmail(
         eq(organizationMembers.status, "assigned")
       )
     );
-  return rows.length === 1 ? rows[0] : null;
+  return rows.length === 1 && !rows[0].revokedAt ? rows[0] : null;
 }
 
 export interface CertificateView extends Certificate {
@@ -74,10 +78,11 @@ export type OperatorCertificateView = Omit<
 
 export function toCertificateView(
   cert: Certificate,
-  now: Date
+  now: Date,
+  region: "CA" | "US" = "CA"
 ): CertificateView {
   const days = daysUntilExpiry(cert.expiresAt, now);
-  const courseKey = courseKeyForCertificateType(cert.certificateType);
+  const courseKey = region === "US" ? null : courseKeyForCertificateType(cert.certificateType);
   return {
     ...cert,
     certificateLabel: certificateTypeLabel(cert.certificateType),
@@ -150,7 +155,7 @@ export async function resolveOperatorEmail(
         )
       )
       .limit(1);
-    return member ? normalizeEmail(member.email) : null;
+    return member && !member.revokedAt ? normalizeEmail(member.email) : null;
   }
   if (cert.operatorUserId == null) return null;
   const [user] = await db
@@ -180,7 +185,8 @@ export async function resolveOperatorEmail(
 
 export async function listCertificatesForOrg(
   orgId: number,
-  now = new Date()
+  now = new Date(),
+  region: "CA" | "US" = "CA"
 ): Promise<CertificateView[]> {
   const db = await requireDb();
   const rows = await db
@@ -188,7 +194,7 @@ export async function listCertificatesForOrg(
     .from(certificates)
     .where(eq(certificates.organizationId, orgId))
     .orderBy(asc(certificates.expiresAt));
-  return rows.map(row => toCertificateView(row, now));
+  return rows.map(row => toCertificateView(row, now, region));
 }
 
 export async function getCertificateSummaryForOrg(
@@ -295,6 +301,8 @@ export async function getCertificateForOrg(
 }
 
 export interface UpdateCertificateInput {
+  confirmSameHolder?: boolean;
+  operatorEmail?: string;
   operatorName?: string;
   certificateType?: string;
   certificateNumber?: string;
@@ -307,7 +315,8 @@ export async function updateCertificate(
   orgId: number,
   certificateId: number,
   patch: UpdateCertificateInput,
-  actorUserId: number | null = null
+  actorUserId: number | null = null,
+  region: "CA" | "US" = "CA"
 ): Promise<CertificateView | null> {
   const db = await requireDb();
   const existing = await getCertificateForOrg(orgId, certificateId);
@@ -326,13 +335,27 @@ export async function updateCertificate(
       : canonicalUtcDay(existing.expiresAt);
   if (nextIssuedAt && nextIssuedAt.getTime() > nextExpiresAt.getTime())
     throw new Error("Issue date must be on or before expiry date.");
+  if (region === "US" && changingLinkedLicense(existing, patch) && !patch.confirmSameHolder) {
+    throw new Error("Confirm the same license holder before changing a linked record.");
+  }
+  // Managers explicitly link imported records. Never infer an operator
+  // from a matching US name or transfer an existing record to someone else.
+  let link: { operatorMemberId: number; operatorUserId: number | null } | undefined;
+  if (patch.operatorEmail) {
+    const member = region === "US" && existing.operatorMemberId == null && existing.operatorUserId == null
+      ? await findActiveOperatorMemberByEmail(db, orgId, patch.operatorEmail) : null;
+    if (!member) throw new Error("A roster link requires an unmatched license and an active operator on this team.");
+    link = { operatorMemberId: member.id, operatorUserId: await findUserIdByEmail(db, member.email) };
+  }
   const changes = Object.fromEntries(
-    Object.entries(patch).filter(([key]) => key !== "expectedVersion")
+    Object.entries(patch).filter(([key]) => key !== "expectedVersion" && key !== "operatorEmail" && key !== "confirmSameHolder")
   );
+  if (link) changes.operatorMemberId = link.operatorMemberId;
   await db.transaction(async tx => {
     const result = await tx
       .update(certificates)
       .set({
+        ...link,
         ...(patch.operatorName !== undefined ? { operatorName: patch.operatorName.trim() } : {}),
         ...(patch.certificateType !== undefined ? { certificateType: patch.certificateType } : {}),
         ...(patch.certificateNumber !== undefined ? { certificateNumber: patch.certificateNumber.trim() } : {}),
@@ -354,7 +377,7 @@ export async function updateCertificate(
     }
   });
   const updated = await getCertificateForOrg(orgId, certificateId);
-  return updated ? toCertificateView(updated, new Date()) : null;
+  return updated ? toCertificateView(updated, new Date(), region) : null;
 }
 
 export async function deleteCertificate(
@@ -489,7 +512,8 @@ export async function renewCertificate(
   orgId: number,
   certificateId: number,
   input: { expiresAt: Date; issuedAt?: Date | null; expectedVersion: number },
-  actorUserId: number | null = null
+  actorUserId: number | null = null,
+  region: "CA" | "US" = "CA"
 ): Promise<CertificateView | null> {
   const existing = await getCertificateForOrg(orgId, certificateId);
   if (!existing) return null;
@@ -500,7 +524,7 @@ export async function renewCertificate(
     expiresAt,
     ...(input.issuedAt !== undefined ? { issuedAt: input.issuedAt } : {}),
     expectedVersion: input.expectedVersion,
-  }, actorUserId);
+  }, actorUserId, region);
 }
 
 export interface ImportCertificatesResult {
@@ -517,10 +541,11 @@ export async function importCertificates(
   orgId: number,
   createdByUserId: number | null,
   csvText: string,
-  mapping: CertificateCsvMapping
+  mapping: CertificateCsvMapping,
+  region: "CA" | "US" = "CA"
 ): Promise<ImportCertificatesResult> {
   const db = await requireDb();
-  const { validRows, failures } = validateCertificateCsv(csvText, mapping);
+  const { validRows, failures } = validateCertificateCsv(csvText, mapping, region);
   // Roster name -> email, used to link imported operators to their accounts.
   const members = await db
     .select({
@@ -552,7 +577,7 @@ export async function importCertificates(
   const existingKeys = new Set(
     existing.map(
       row =>
-        `${row.certificateType}:${row.certificateNumber.trim().toLowerCase()}`
+        `${row.certificateType.toLowerCase()}:${row.certificateNumber.trim().toLowerCase()}`
     )
   );
   const seen = new Set<string>();
@@ -560,7 +585,7 @@ export async function importCertificates(
     (typeof validRows)[number] & { member: (typeof members)[number] | null }
   >;
   for (const row of validRows) {
-    const dedupeKey = `${row.certificateType}:${row.certificateNumber.toLowerCase()}`;
+    const dedupeKey = `${row.certificateType.toLowerCase()}:${row.certificateNumber.toLowerCase()}`;
     if (existingKeys.has(dedupeKey)) {
       failures.push({
         rowNumber: row.rowNumber,
@@ -580,7 +605,8 @@ export async function importCertificates(
     seen.add(dedupeKey);
     rowsToInsert.push({
       ...row,
-      member: memberByName.get(row.operatorName.trim().toLowerCase()) ?? null,
+      // A name from a spreadsheet is insufficient proof of a US license holder.
+      member: region === "US" ? null : memberByName.get(row.operatorName.trim().toLowerCase()) ?? null,
     });
   }
   let imported = 0;
@@ -638,14 +664,21 @@ export async function listCertificatesForOperator(
     );
   const byId = new Map<number, Certificate>();
   for (const membership of memberships) {
+    if (membership.revokedAt) continue;
+    const [org] = await db.select().from(organizations).where(eq(organizations.id, membership.orgId)).limit(1);
+    if (!org) continue;
+    const us = org.province === "united-states" || org.billingType === "stripe-us-12m";
+    if (us && !paidUsTeam(org, now)) continue;
     const orgRows = await db
       .select()
       .from(certificates)
       .where(eq(certificates.organizationId, membership.orgId));
     for (const row of orgRows) {
-      const explicitMatch = row.operatorMemberId === membership.id;
+      if (us !== !!parseUsLicense(row.certificateType)) continue;
+      const explicitMatch = row.operatorMemberId === membership.id &&
+        (!us || row.operatorUserId == null || row.operatorUserId === userId);
       const legacyAccountMatch =
-        row.operatorMemberId == null && row.operatorUserId === userId;
+        !us && row.operatorMemberId == null && row.operatorUserId === userId;
       if (explicitMatch || legacyAccountMatch) byId.set(row.id, row);
     }
   }
@@ -672,32 +705,30 @@ export async function getAlertRecipients(
   db: Db,
   cert: Certificate
 ): Promise<AlertRecipients> {
-  const [org] = await db
-    .select({
-      name: organizations.name,
-      managerEmail: organizations.managerEmail,
-    })
-    .from(organizations)
-    .where(eq(organizations.id, cert.organizationId))
-    .limit(1);
-  const managerMembers = await db
-    .select({ email: organizationMembers.email })
-    .from(organizationMembers)
-    .where(
-      and(
-        eq(organizationMembers.orgId, cert.organizationId),
-        eq(organizationMembers.role, "manager"),
-        eq(organizationMembers.status, "assigned")
-      )
-    );
+  const [org] = await db.select().from(organizations)
+    .where(eq(organizations.id, cert.organizationId)).limit(1);
+  const us = org?.province === "united-states" || org?.billingType === "stripe-us-12m";
+  if (!org || us !== !!parseUsLicense(cert.certificateType) || (us && !paidUsTeam(org, new Date()))) {
+    return { orgName: "", managerEmails: [], operatorEmail: null };
+  }
+  const managerMembers = await db.select().from(organizationMembers)
+    .where(and(
+      eq(organizationMembers.orgId, cert.organizationId),
+      eq(organizationMembers.role, us ? DELEGATED_MANAGER_ROLE : "manager"),
+      eq(organizationMembers.status, "assigned")
+    ));
   const managerEmails = new Set<string>();
-  if (org?.managerEmail) managerEmails.add(normalizeEmail(org.managerEmail));
-  for (const member of managerMembers)
+  if (org.managerEmail) managerEmails.add(normalizeEmail(org.managerEmail));
+  for (const member of managerMembers) {
+    if (member.revokedAt || (us && (member.courseKey != null || member.courseKeys != null))) continue;
     managerEmails.add(normalizeEmail(member.email));
+  }
+  const operatorEmail = us && cert.operatorMemberId == null ? null : await resolveOperatorEmail(db, cert);
   return {
-    orgName: org?.name ?? "Your organization",
+    orgName: org.name,
     managerEmails: [...managerEmails],
-    operatorEmail: await resolveOperatorEmail(db, cert),
+    operatorEmail: us && operatorEmail && cert.operatorUserId != null &&
+      await findUserIdByEmail(db, operatorEmail) !== cert.operatorUserId ? null : operatorEmail,
   };
 }
 

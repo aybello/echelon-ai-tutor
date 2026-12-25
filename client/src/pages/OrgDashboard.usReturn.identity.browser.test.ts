@@ -14,6 +14,8 @@ const billingPath = "stripe.createBillingPortalSession";
 const assignmentPath = "org.assignSeat";
 const portalHref = (owner: string) => href + "#synthetic-billing-" + owner;
 const modules: Record<string, string> = {
+  "@/hooks/usePageMeta": "export const usePageMeta=()=>{};",
+  "@/components/SiteNav": "export default ()=>null;",
   "@/_core/hooks/useLogout": "export const useLogout=()=>({logout:()=>{},isPending:false});",
   "@/components/ManagerAccess": "export const ManagerAccess=()=>null;",
   "@/components/WorkforceBrief": "export const WorkforceBrief=()=>null;",
@@ -40,6 +42,10 @@ beforeAll(async () => {
       import {createAppTrpcLinks} from '@/lib/trpcLinks';
       import OrgDashboard from '@/pages/OrgDashboard';
       import {Toaster,toast} from 'sonner';
+      import TeamTrainingHours from '@/pages/TeamTrainingHours';
+      import TrainingHours from '@/pages/TrainingHours';
+      const Screen = location.pathname === '/team/training-hours' ? TeamTrainingHours :
+        location.pathname === '/training-hours' ? TrainingHours : OrgDashboard;
       const queryClient=new QueryClient({defaultOptions:{queries:{retry:false}}});
       // Simulate unchanged ordinary auth hints and both old/current org caches.
       queryClient.setQueryData(getQueryKey(trpc.auth.me),{id:1,email:'cached-a@example.test'});
@@ -57,7 +63,7 @@ beforeAll(async () => {
       let root;
       const mountReturn=()=>{
         root=createRoot(document.getElementById('root'));
-        root.render(<trpc.Provider client={client} queryClient={queryClient}><QueryClientProvider client={queryClient}><OrgDashboard/></QueryClientProvider></trpc.Provider>);
+        root.render(<trpc.Provider client={client} queryClient={queryClient}><QueryClientProvider client={queryClient}><Screen/></QueryClientProvider></trpc.Provider>);
       };
       window.unmountReturn=()=>root.unmount();
       window.mountReturn=mountReturn;
@@ -77,7 +83,7 @@ beforeAll(async () => {
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
-async function fixture(run: (page: Page) => Promise<void>) {
+async function fixture(run: (page: Page) => Promise<void>, target = href) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
   page.setDefaultTimeout(5000);
   const errors: string[] = [];
@@ -91,7 +97,7 @@ async function fixture(run: (page: Page) => Promise<void>) {
           return { orgId, orgName: owner + " owned organization", managerEmail: owner.toLowerCase() + "@example.test",
             province: "united-states", tier: "all-access", billingType: "stripe-us-12m", isPrimaryOwner: true,
             status: "active", seatsTotal: 10, seatsAssigned: 1, seatsUsedThisTerm: 1, activeThisWeek: 0,
-            avgReadiness: 0, onTrackCount: 0, allowedCourseKeys: [],
+            avgReadiness: 0, onTrackCount: 0, allowedCourseKeys: ["ca-water-treatment-t2"],
             termStart: "2026-01-01T00:00:00Z", termEnd: "2030-01-01T00:00:00Z" };
         },
         member(owner: string) {
@@ -101,9 +107,30 @@ async function fixture(run: (page: Page) => Promise<void>) {
         data(path: string, input: any, owner: string) {
           const orgId = owner === "B" ? 8 : 7;
           if (path === "usTeam.checkoutStatus") return { state: "ready", orgId };
-          if (path === "org.getOrgOverview") return state.overview(owner, input.orgId);
+          if (path === "org.getOrgOverview") return state.overview(owner, input?.orgId ?? orgId);
+          if (path === "training.managerSummary") return {
+            orgId: input.orgId, usTeam: input.orgId !== 9, orgName: "Utility " + input.orgId,
+            operators: ["one", "two"].map(n => ({ operatorEmail: n + "@example.test", courseKey: "ca-water-treatment-t2",
+              courseName: "Water Treatment Grade T2", hasActivity: true, sessionCount: 1, activeSeconds: 2110 })),
+          };
+          if (path === "training.managerOperatorReport" || path === "training.mySummary") return {
+            ...input, operatorName: owner + " reviewed operator", activeSeconds: 2110, sessionCount: 1,
+            supervisorReview: input.orgId === 7 ? null : { supervisorReviewSeconds: 1800 },
+            byActivity: [{ label: "Quiz", activityType: "quiz", activeSeconds: 2110, sessionCount: 1 }],
+            attestations: [], sessions: [], byCourse: [],
+          };
           if (path === "org.listManagedOrganizations") return [{ id: orgId, name: owner + " owned organization", status: "active" }];
-          if (path === "org.listMembers") return [state.member(owner)];
+          if (path === "org.listMembers") return [state.member(owner), {
+            ...state.member(owner), name: "Manager as operator", id: 99, email: owner.toLowerCase() + "@example.test",
+            courseKey: "ca-water-treatment-t2", courseKeys: ["ca-water-treatment-t2"], revokedAt: null,
+          }];
+          if (path === "orgIntel.getTeamReadinessSummary") return { totalQuestions: 0, topWeakTopics: [] };
+          if (path === "orgIntel.getOperatorReadiness") return { operators: [{
+            ...state.member(owner), name: owner + " reporting operator", memberStatus: "assigned", readinessScore: 0, totalAttempts: 0,
+            examRisk: "none", daysUntilExam: null,
+            recentMockScores: [], weakestTopic: null,
+          }] };
+          if (path === "orgIntel.getCommandCohortSummary") return { available: false, reason: "unattributed_runs" };
           if (path === "org.getAttention") return { atRisk: [], stalled: [] };
           if (path === "managedDesk.status") return { available: false };
           return null;
@@ -127,7 +154,7 @@ async function fixture(run: (page: Page) => Promise<void>) {
     });
     await page.route("**/*", route => route.request().isNavigationRequest() && route.request().url().startsWith(origin + "/")
       ? route.fulfill({ contentType: "text/html", body: html }) : route.abort());
-    await page.goto(href);
+    await page.goto(target);
     await run(page);
     expect(errors).toEqual([]);
   } finally { await page.close(); }
@@ -231,6 +258,7 @@ async function dispatchAssignment(page: Page, owner: string) {
   await page.getByRole("button", { name: "Assign Seat", exact: true }).click();
   await page.getByPlaceholder("Operator work email").fill(owner.toLowerCase() + "-late-assignment@example.test");
   await page.getByPlaceholder("e.g. Sample Learner 3").fill(owner + " dispatched operator");
+  await page.locator("#assign-course-ca-water-treatment-t2").click();
   await page.getByRole("button", { name: "Add Operator", exact: true }).click();
 }
 
@@ -342,6 +370,120 @@ it("preserves sign-in return and read-only retry for a pending historical paid o
   });
 }, 20000);
 
+it.each([false, true])("isolates a regular US team visit across identity and history changes (persisted=%s)", async persisted => {
+  await fixture(async page => {
+    await page.getByText("A private operator", { exact: true }).waitFor();
+    const study = page.getByRole("link", { name: "Study CA T2 Treatment" });
+    expect(await study.getAttribute("href")).toBe("/us/practice/ca-water-treatment-t2?country=US");
+    expect(await page.locator('a[href="/teams"]').count()).toBe(0);
+    expect(await page.getByRole("link", { name: "Request additional seats" }).getAttribute("href")).toContain("mailto:");
+    await page.getByRole("button", { name: "Assign Seat", exact: true }).click();
+    await page.getByPlaceholder("e.g. Sample Learner 3").fill("A unsent draft");
+    const immediate = await page.evaluate(persisted => {
+      const state = (window as any).returnFixture;
+      state.owner = "B";
+      state.holds.add("org.getOrgOverview");
+      if (persisted) window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+      else window.dispatchEvent(new StorageEvent("storage", { key: "echelon.identity-change.event", newValue: "1".repeat(32) }));
+      return document.body.innerText;
+    }, persisted);
+    expect(immediate).not.toContain("A private operator");
+    expect(await page.getByPlaceholder("e.g. Sample Learner 3").count()).toBe(0);
+    await calls(page, "org.getOrgOverview", 2);
+    await settle(page, "org.getOrgOverview", 1);
+    await page.getByText("B private operator", { exact: true }).waitFor();
+    await calls(page, "usTeam.checkoutStatus", 0);
+    expect(await page.locator("#root").innerText()).not.toContain("A private operator");
+  }, origin + "/team");
+}, 20000);
+
+it.each([7, 9])("preserves the selected team and local training context for organization %i", async orgId => {
+  await fixture(async page => {
+    await page.getByText("A reviewed operator", { exact: true }).waitFor();
+    expect(await page.getByText("Utility " + orgId, { exact: true }).count()).toBe(1);
+    const record = page.locator(".report-card");
+    expect(await record.innerText()).toContain("0.59 h");
+    if (orgId === 7) {
+      expect(await record.innerText()).not.toMatch(/Ontario|Supervisor-review|ORO/);
+      expect(await page.getByRole("combobox").count()).toBe(0);
+    } else {
+      expect(await record.innerText()).toContain("Ontario");
+      expect(await page.getByRole("combobox").count()).toBe(1);
+    }
+    await page.getByRole("checkbox").check();
+    await page.getByRole("button", { name: /two@example.test/ }).click();
+    await calls(page, "training.managerOperatorReport", 2);
+    await page.getByText("A reviewed operator", { exact: true }).waitFor();
+    expect(await page.getByRole("checkbox").isChecked()).toBe(false);
+    const inputs = await page.evaluate(() => (window as any).returnFixture.calls
+      .filter((c: any) => c.path.startsWith("training.")).map((c: any) => c.input));
+    expect(inputs).toHaveLength(3);
+    for (const input of inputs) expect(input.orgId).toBe(orgId);
+    expect(inputs[2].operatorEmail).toBe("two@example.test");
+  }, origin + "/team/training-hours?orgId=" + orgId);
+}, 18000);
+
+it("keeps Ontario-specific review time out of the US operator's personal study record", async () => {
+  await fixture(async page => {
+    await page.getByRole("heading", { name: "My Training Hours" }).waitFor();
+    const text = await page.locator("main").innerText();
+    expect(text).toContain("0.59 h");
+    expect(text).not.toMatch(/Ontario|Supervisor-review|quarter-hour floor/);
+    expect(text).toContain("state’s rules");
+  }, origin + "/training-hours");
+});
+
+it("blocks stale portal redirects and exports when the signed-in manager changes", async () => {
+  await fixture(async page => {
+    await page.getByText("A private operator", { exact: true }).waitFor();
+    const billing = "stripe.createBillingPortalSession";
+    const csv = "orgIntel.exportTeamCSV";
+    await page.evaluate(({ billing, csv }) => {
+      const state = (window as any).returnFixture;
+      state.holds.add(billing);
+      state.holds.add(csv);
+      state.downloads = [];
+      HTMLAnchorElement.prototype.click = function () { state.downloads.push(this.download); };
+    }, { billing, csv });
+    await page.getByRole("button", { name: "Manage Billing" }).click();
+    await calls(page, billing, 1);
+    await page.getByRole("button", { name: "Reports and outcomes" }).click();
+    await page.getByText(/Command Centre team scores are unavailable/).waitFor();
+    await page.getByRole("button", { name: "Export CSV", exact: true }).click();
+    await calls(page, csv, 1);
+    await page.evaluate(() => {
+      (window as any).returnFixture.owner = "B";
+      window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+    });
+    await page.getByText("B private operator", { exact: true }).waitFor();
+    await settle(page, csv, 0, false, { csv: "private", orgName: "Manager A" });
+    await settle(page, billing, 0, false, { url: "#private-portal-a" });
+    expect(page.url()).toBe(origin + "/team");
+    expect(await page.evaluate(() => (window as any).returnFixture.downloads)).toEqual([]);
+    await page.getByRole("button", { name: "Manage Billing" }).click();
+    await calls(page, billing, 2);
+    await settle(page, billing, 1, false, { url: "#private-portal-b" });
+    expect(page.url()).toBe(origin + "/team#private-portal-b");
+  }, origin + "/team");
+}, 18000);
+
+it("shares the reminder lock and sent state between the roster and reports", async () => {
+  await fixture(async page => {
+    const method = "orgIntel.sendOperatorReminder";
+    await page.getByText("A private operator", { exact: true }).waitFor();
+    await page.evaluate(path => (window as any).returnFixture.holds.add(path), method);
+    await page.getByText("Study details", { exact: true }).first().click();
+    await page.getByRole("button", { name: "Send study reminder" }).click();
+    await calls(page, method, 1);
+    await page.getByRole("button", { name: "Reports and outcomes" }).click();
+    expect(await page.getByRole("button", { name: "Remind Inactive" }).isDisabled()).toBe(true);
+    await settle(page, method, 0, false, { email: "a-operator@example.test" });
+    await page.getByRole("button", { name: "Operators and access" }).click();
+    await page.getByText("Study details", { exact: true }).first().click();
+    expect(await page.getByRole("button", { name: "Reminder sent" }).isDisabled()).toBe(true);
+  }, origin + "/team");
+}, 18000);
+
 it.each(retirements.flatMap(retirement => [false, true].map(reject => ({ retirement, reject }))))(
   "suppresses dispatched A billing completion after $retirement with fresh B already mounted (reject=$reject)", async ({ retirement, reject }) => {
     await fixture(async page => {
@@ -398,7 +540,7 @@ it.each([false, true])("old A assignment completion cannot disclose through inde
     const requests = navigationRequests(page);
     await dispatchAssignment(page, "A");
     const evidence = await mutationEvidence(page, assignmentPath, 1);
-    expect(evidence[0]).toMatchObject({ owner: "A", input: { orgId: 7, email: "a-late-assignment@example.test", name: "A dispatched operator" } });
+    expect(evidence[0]).toMatchObject({ owner: "A", input: { orgId: 7, email: "a-late-assignment@example.test", name: "A dispatched operator", courseKeys: ["ca-water-treatment-t2"] } });
     await page.getByRole("button", { name: "Adding...", exact: true }).waitFor();
     await freshB(page, "persisted-pageshow");
     expect(await page.getByRole("dialog").count()).toBe(0);
@@ -422,3 +564,15 @@ it.each([false, true])("old A assignment completion cannot disclose through inde
     expect(await page.getByRole("dialog").count()).toBe(0);
   });
 }, 24000);
+
+it("keeps an incomplete single-seat assignment in the form without dispatching it", async () => {
+  await fixture(async page => {
+    await confirmA(page);
+    await page.getByRole("button", { name: "Assign Seat", exact: true }).click();
+    await page.getByPlaceholder("Operator work email").fill("no-course@example.test");
+    await page.getByRole("button", { name: "Add Operator", exact: true }).click();
+    await page.locator("#notifications").getByText("Select at least one course before assigning this operator.").waitFor();
+    expect(await page.getByPlaceholder("Operator work email").inputValue()).toBe("no-course@example.test");
+    await calls(page, assignmentPath, 0);
+  });
+}, 16000);

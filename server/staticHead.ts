@@ -26,11 +26,11 @@ export function brandedShell(body: string, hostname?: string, path = "/"): strin
   const context = regionalDiscoverySearch(path);
   const catalogue = `/us/courses${context}`;
   const community = us
-    ? `<a href="${escapeHtml(`/us/jobs${context}`)}">Jobs</a><a href="/us/blog">Blog</a>`
+    ? `<a href="${escapeHtml(`/us/jobs${context}`)}">Jobs</a><a href="${escapeHtml(`/us/blog${context}`)}">Blog</a>`
     : '<a href="/blog">Blog</a>';
   const links = employer
     ? `<a href="${us ? "/us/teams" : "/teams"}">Team training</a><a href="/team/login">Manager sign-in</a>`
-    : us ? `<a href="${escapeHtml(catalogue)}">US courses</a><a href="/us/states">Find your state</a><a href="${escapeHtml(`/us/resources${context}`)}">Resources</a><a href="/us/teams">Team training</a><a href="${escapeHtml(catalogue)}#course-prices">Pricing</a>`
+    : us ? `<a href="${escapeHtml(catalogue)}">US courses</a><a href="${escapeHtml(`/us/states${context}`)}">Find your state</a><a href="${escapeHtml(`/us/resources${context}`)}">Resources</a><a href="${escapeHtml(`/us/teams${context}`)}">Team training</a><a href="${escapeHtml(catalogue)}#course-prices">Pricing</a>`
     : `<a href="/oit">Ontario OIT</a><a href="/canada/ontario">Ontario courses</a><a href="/wpi">WPI-aligned courses</a><a href="/electrician-309a">Free Ontario 309A prep</a><a href="/pricing">Pricing</a>`;
   return `<div data-ssr-fallback="true" id="ssr-page-shell">
     <header class="ssr-brand"><a href="${employer ? us ? "/us/teams" : "/teams" : "/"}">Echelon Institute</a><span>Exam prep for water and wastewater operators</span></header>

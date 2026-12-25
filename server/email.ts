@@ -1018,33 +1018,34 @@ export async function sendOperatorStudyReminderEmail(
   const mail: SendMailOptions = {
     from: `"Echelon Institute" <${ENV.smtpUser ?? "noreply@echeloninstitute.ca"}>`,
     to: email,
-    subject: `📚 Study reminder from ${orgName} — keep up the great work`,
+    subject: `📚 Study reminder from ${safeEmailHeader(orgName)} — keep up the great work`,
     text: `Hi,\n\n${urgencyLine}\n\nYour organization (${orgName}) has enrolled you in ${courseLabel} through Echelon Institute. Log in to continue your practice:\n\n${loginUrl}\n\nIf you have questions, contact your manager at ${managerEmail}.\n\n${unsubscribeUrl ? `To stop receiving these reminders: ${unsubscribeUrl}` : ""}`,
     html: renderEchelonEmail({
+      lang: loginUrl === SITE_ORIGINS.US + "/login" ? "en-US" : "en-CA",
       headingHtml: `📚 Time to study`,
       beforeHeadingHtml: `
 `,
       bodyHtml: `
 <div style="margin-top:6px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Echelon Institute — Exam Prep Reminder</div>
 
-<p style="margin:0 0 16px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${urgencyLine}</p>
+<p style="margin:0 0 16px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${escapeEmailHtml(urgencyLine)}</p>
 <p style="margin:0 0 16px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
-<strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${orgName}</strong> has enrolled you in <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${courseLabel}</strong> through Echelon Institute.
+<strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${escapeEmailHtml(orgName)}</strong> has enrolled you in <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${escapeEmailHtml(courseLabel)}</strong> through Echelon Institute.
             Log in to pick up where you left off — your progress is saved.
           </p>
 <div style="margin:28px 0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
-<a href="${loginUrl}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+<a href="${safeEmailUrl(loginUrl)}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
               Continue Studying →
             </a>
 </div>
 <p style="margin:0;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
-            Questions? Contact your manager at <a href="mailto:${managerEmail}" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">${managerEmail}</a>.
+            Questions? Contact your manager at <a href="mailto:${escapeEmailHtml(managerEmail)}" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">${escapeEmailHtml(managerEmail)}</a>.
           </p>
 
 `,
       footerHtml: `<p style="margin:0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
             Echelon Institute · Water &amp; Wastewater Operator Exam Prep
-            ${unsubscribeUrl ? `<br style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"/><a href="${unsubscribeUrl}" style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">Unsubscribe from reminders</a>` : ""}
+            ${unsubscribeUrl ? `<br style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"/><a href="${safeEmailUrl(unsubscribeUrl)}" style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">Unsubscribe from reminders</a>` : ""}
           </p>
 `,
       titleHtml: `Study Reminder`

@@ -18,6 +18,8 @@ beforeAll(async () => {
       import {Route, Switch} from 'wouter';
       import SiteNav from './client/src/components/SiteNav';
       import USResources from './client/src/pages/USResources';
+      import Formulas from './client/src/pages/Formulas';
+      import About from './client/src/pages/About';
       import USTeams from './client/src/pages/USTeams';
       import USLanding from './client/src/pages/USLanding';
       import USStates from './client/src/pages/USStates';
@@ -25,6 +27,9 @@ beforeAll(async () => {
       import USCourses from './client/src/pages/USCourses';
       import SeoLandingPage from './client/src/pages/SeoLandingPage';
       createRoot(document.getElementById('root')).render(<Switch>
+        <Route path='/about' component={About}/>
+        <Route path='/formulas' component={Formulas}/>
+        <Route path='/us/formulas' component={Formulas}/>
         <Route path='/dashboard'>{()=><div className='us-page'><SiteNav currentPath='/dashboard'/></div>}</Route><Route path='/' component={USLanding}/><Route path='/us/resources' component={USResources}/><Route path='/us/teams' component={USTeams}/><Route path='/teams' component={USTeams}/><Route path='/us' component={USLanding}/><Route path='/us/states' component={USStates}/>
         <Route path='/us/states/:slug' component={USStatePage}/><Route path='/us/courses' component={USCourses}/>
         <Route path='/courses/:courseKey' component={SeoLandingPage}/>
@@ -41,7 +46,8 @@ beforeAll(async () => {
             requestCode:{useMutation:()=>({mutateAsync:async()=>({sent:true})})},
             verifyCode:{useMutation:()=>({mutateAsync:async()=>({proof:"fixture"})})},
           } : new Proxy({}, {get:()=>({
-          useQuery:()=>({data:{products:[],email:null},isLoading:false,isError:false}),
+          useQuery:()=>({data:{products:location.hostname === "listed.example.test"
+            ? [{ key:"us-ww-collection", questionCount:250 }] : [],email:null},isLoading:false,isError:false}),
           useMutation:()=>({mutate:()=>{throw new Error('Unexpected write in read-only UI test')},isPending:false})
         })})});` }));
     } }],
@@ -81,7 +87,7 @@ async function fixture(path: string, width: number, check: (page: Page) => Promi
   });
   try {
     await page.goto(`https://${host}${path}`);
-    await page.locator(".us-page, [data-region-hero], .public-redesign-seo").first().waitFor();
+    await page.locator(".us-page, [data-region-hero], .public-redesign-seo, .formulas-page, .about-page").first().waitFor();
     await check(page);
     expect(errors).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
@@ -262,7 +268,7 @@ it("keeps the mobile global menu in the US course path and supports dismissal", 
     await page.getByRole("button", { name: "Open navigation menu" }).click();
     expect(await page.locator(".echelon-mobile-links a").allTextContents()).toEqual(["Teams", "Resources", "Jobs", "Blog"]);
     expect(await page.locator(".echelon-mobile-links a").evaluateAll(links => links.map(a => a.getAttribute("href")))).toEqual([
-      "/us/teams?state=TX", "/us/resources?state=TX", "/us/jobs?state=TX", "/us/blog",
+      "/us/teams?state=TX", "/us/resources?state=TX", "/us/jobs?state=TX", "/us/blog?state=TX",
     ]);
     expect(await page.locator(".echelon-mobile-menu").getByText("Course options").count()).toBe(0);
     expect(await page.locator(".echelon-mobile-pricing-link").getAttribute("href")).toBe("/us/courses?state=TX#course-prices");
@@ -428,7 +434,7 @@ it("plans team coverage for local and shared courses without offering held check
     expect(href).not.toContain("redacted");
     expect(await page.locator("#team-order").count()).toBe(0);
     expect(await page.locator(".echelon-desktop-links a[href^='/us/jobs']").getAttribute("href")).toBe("/us/jobs?state=NY&stream=wastewater-treatment");
-    expect(await page.locator(".echelon-desktop-links a[href='/us/blog']").count()).toBe(1);
+    expect(await page.locator(".echelon-desktop-links a[href^='/us/blog']").getAttribute("href")).toBe("/us/blog?state=NY&stream=wastewater-treatment");
   }, "echelonpass.com");
 });
 
@@ -807,3 +813,150 @@ it("shows the Nevada grade and links only confirmed wastewater treatment course 
       `https://echelonpass.com/courses/wpi-class${level}-wastewater?country=US&state=NV&stream=wastewater-treatment`));
   }, "echeloninstitute.ca");
 });
+
+for (const width of [320, 1280]) it(`chooses a mock by grade without changing the course or starting a session at ${width}px`, async () => {
+  await fixture("/us/states/california?stream=water-treatment&usProduct=ca-water-treatment-t5&session_id=omit", width, async page => {
+    const finder = page.locator("#mock-exams");
+    const expand = finder.getByRole("button", { name: /Find a mock exam/ });
+    await expand.focus();
+    await page.keyboard.press("Enter");
+    expect(await expand.getAttribute("aria-expanded")).toBe("true");
+    const select = finder.getByLabel("Grade or format");
+    expect(await finder.getByRole("combobox", {name: "Course", exact: true}).inputValue()).toBe("ca-water-treatment-t5");
+    expect(await finder.locator(".usmf-action").count()).toBe(0);
+    await select.selectOption({ label: "T5 · Oral rehearsal" });
+    const preview = finder.locator(".usmf-preview");
+    expect(await preview.innerText()).toMatch(/6[\s\S]*30 min[\s\S]*Self-assessment/);
+    expect(await finder.locator(".usmf-action").getAttribute("href")).toBe("/us/mock/ca-water-treatment-t5?country=US&state=CA&grade=T5");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await finder.getByLabel("Certification stream").selectOption("water-distribution");
+    expect(await finder.locator(".usmf-action").count()).toBe(0);
+    expect(await select.isDisabled()).toBe(true);
+    expect(page.url()).toContain("usProduct=ca-water-treatment-t5");
+  }, "echelonpass.com");
+}, 30000);
+
+it.each([
+  ["new-york", "wastewater-collection", "Grade 4", "100 scored · 10 unscored", "/us/wastewater/collection?state=NY&tab=mock&grade=4"],
+  ["south-dakota", "wastewater-collection", "All classes · Full practice", "100 scored · 10 unscored", "/us/wastewater/collection?state=SD&tab=mock&grade=all"],
+  ["south-dakota", "wastewater-collection", "General practice", "General practice covers", "/us/wastewater/collection?state=SD&tab=mock&grade=general"],
+  ["michigan", "wastewater-treatment", "Class A · Written", "Part 2", "/us/mock/mi-wastewater-treatment?country=US&state=MI&grade=A"],
+  ["new-york", "water-treatment", "Standard practice", "combines grades", "/us/mock/ny-water-treatment?country=US&state=NY"],
+  ["texas", "water-treatment&usProduct=us-texas-class-d-water", "Include multiple-response questions", "Three of the 60", "/us-texas-class-d-water-mock?country=US&state=TX&grade=TX-MIX"],
+  ["pennsylvania", "water-treatment", "General practice", "Open 100-question practice", "/us/mock/pa-water-treatment?country=US&state=PA"],
+  ["pennsylvania", "water-treatment", "Pennsylvania sitting", "share one four-hour clock", "/us/mock/pa-water-treatment?country=US&state=PA"],
+])("keeps the correct exam setup and clock for %s", async (state, stream, choice, description, href) => {
+  await fixture("/us/states/" + state + "?stream=" + stream, 390, async page => {
+    const finder = page.locator("#mock-exams");
+    await finder.getByRole("button", { name: /Find a mock exam/ }).click();
+    await finder.getByLabel("Grade or format").selectOption({ label: choice });
+    expect(await finder.locator(".usmf-preview").innerText()).toContain(description);
+    expect(await finder.locator(".usmf-action").getAttribute("href")).toBe(href);
+    expect(await finder.locator(".usmf-action").count()).toBe(1);
+  }, "echelonpass.com");
+}, 30000);
+
+it.each([
+  ["michigan", "wastewater-collection", "voluntary CWEA"],
+  ["delaware", "wastewater-collection", "No separate class"],
+  ["hawaii", "wastewater-collection", "No separate class"],
+  ["montana", "wastewater-collection", "No separate class"],
+  ["virginia", "wastewater-collection", "No separate class"],
+  ["virginia", "water-distribution", "No separate class"],
+])("shows credential limits before opening %s %s practice", async (state, stream, scope) => {
+  await fixture("/us/states/" + state + "?stream=" + stream, 390, async page => {
+    const finder = page.locator("#mock-exams");
+    await finder.getByRole("button", { name: /Find a mock exam/ }).click();
+    expect(await finder.locator(".usmf-scope").innerText()).toContain(scope);
+    await finder.getByLabel("Certification stream").selectOption("water-treatment");
+    expect(await finder.locator(".usmf-scope").count()).toBe(0);
+  }, "echelonpass.com");
+}, 30000);
+
+for (const width of [390, 1280]) it(`keeps listed wastewater pricing through the finder, state and catalogue at ${width}px`, async () => {
+  const selection = "state=SD&stream=wastewater-collection";
+  const product = "us-ww-collection";
+  await fixture("/us?" + selection, width, async page => {
+    const price = async (query: string) => {
+      const catalogue = "/us/courses?" + query;
+      expect(await page.locator("footer").getByRole("link", { name: "US courses", exact: true }).getAttribute("href")).toBe(catalogue);
+      if (width < 1000) await page.getByRole("button", { name: "Open navigation menu" }).click();
+      const pricing = page.locator(width < 1000 ? ".echelon-mobile-pricing-link" : ".echelon-pricing-link");
+      expect(await pricing.innerText()).toBe("Pricing");
+      expect(await pricing.getAttribute("href")).toBe(catalogue + "#course-prices");
+      if (width < 1000) await page.getByRole("button", { name: "Close navigation menu", exact: true }).first().click();
+    };
+    expect(await page.locator('.us-stream-tile[href*="stream=wastewater-collection"]').innerText()).toContain("1 course");
+    await price(selection);
+    const freeGuide = page.getByRole("link", { name: "Open guide and practice", exact: true });
+    expect(await freeGuide.getAttribute("href")).toBe("/us/courses?" + selection + "#free-study");
+    await page.getByRole("link", { name: "View South Dakota exam details", exact: true }).click();
+    await price(selection);
+    expect(await freeGuide.getAttribute("href")).toBe("/us/courses?" + selection + "#free-study");
+    await page.getByRole("link", { name: "View pricing", exact: true }).click();
+    await page.locator('[data-wastewater-offer="' + product + '"]').waitFor();
+    await page.waitForFunction(() => document.activeElement?.id === "us-ww-collection-title");
+    expect(await page.locator("#free-study").count()).toBe(1);
+    await page.goto("https://listed.example.test/us/courses?" + selection + "#free-study");
+    await page.waitForFunction(() => document.activeElement?.id === "free-study");
+    await page.goto("https://listed.example.test/us/states/south-dakota?stream=wastewater-collection&usProduct=" + product + "&session_id=omit");
+    await price(selection + "&usProduct=" + product);
+    expect(await page.getByRole("link", { name: "View pricing", exact: true }).getAttribute("href")).toBe("/us/courses?" + selection + "&usProduct=" + product + "#course-prices");
+    await page.goto("https://listed.example.test/us/states/south-dakota?stream=wastewater-treatment");
+    if (width < 1000) await page.getByRole("button", { name: "Open navigation menu" }).click();
+    expect(await page.locator(width < 1000 ? ".echelon-mobile-pricing-link" : ".echelon-pricing-link").innerText()).toBe("Free guide");
+  }, "listed.example.test");
+}, 30000);
+
+for (const width of [320, 1366]) {
+  it(`keeps About on US units and regional practice routes at ${width}px`, async () => {
+    await fixture("/about?state=TX&stream=water-treatment&session_id=omit", width, async page => {
+      const about = page.locator(".about-page");
+      expect(await about.locator("a[href^='/quiz'], a[href^='/#find-course']").count()).toBe(0);
+      expect(await about.getByRole("link", { name: "Find your course" }).getAttribute("href")).toBe("/us/states?state=TX&stream=water-treatment");
+      expect(await about.getByRole("link", { name: "Try US practice questions" }).getAttribute("href")).toBe("/us/courses?state=TX&stream=water-treatment");
+      expect(await about.locator("output").innerText()).toContain("gal/(ft²·day)");
+      await about.getByRole("slider", { name: /Daily flow/ }).press("Home");
+      expect(await about.locator("output").innerText()).toContain("249.9");
+      expect(await about.locator("a[href*='omit']").count()).toBe(0);
+    }, "echelonpass.com");
+  }, 30000);
+  it(`connects the US resource page to real state sheets and US examples at ${width}px`, async () => {
+    const context = "?state=TX&stream=water-treatment";
+    await fixture("/us/resources" + context + "&token=omit", width, async page => {
+      expect(await page.locator("footer").getByRole("link", { name: "US blog" }).getAttribute("href")).toBe("/us/blog" + context);
+      await page.locator("main").getByRole("link", { name: "Formula library" }).click();
+      expect(new URL(page.url()).search).toBe(context);
+      const picker = page.getByRole("region", { name: "Find your course sheet" });
+      const state = picker.getByLabel("State");
+      expect(await state.inputValue()).toBe("TX");
+      expect(await picker.getByLabel("Certification stream").inputValue()).toBe("water-treatment");
+      expect(await picker.locator("a[href^='/formulas-us-texas-class-d-water?']").getAttribute("href")).toContain("country=US&state=TX&course=us-texas-class-d-water");
+      await state.selectOption("CA");
+      expect(await picker.locator("a[href*='texas']").count()).toBe(0);
+      expect(await picker.getByRole("link", {name: "Check exam references"}).getAttribute("href")).toBe("/us/states/california?stream=water-treatment#exam-details");
+      const search = page.getByRole("searchbox", { name: "Search formulas" });
+      await search.fill("Pounds Formula");
+      await page.getByRole("button", { name: "More about Pounds Formula" }).click();
+      expect(await page.locator(".formulas-content").innerText()).toContain("lb/day");
+      expect(await page.locator(".formula-practice-link").getAttribute("href")).toBe("/us/courses?state=CA&stream=water-treatment");
+      expect(await page.locator("footer").getByRole("link", { name: "US blog" }).getAttribute("href")).toBe("/us/blog?state=CA&stream=water-treatment");
+      await page.getByRole("button", { name: "Star Pounds Formula" }).click();
+      await search.fill("");
+      expect(await page.locator("body").innerText()).not.toContain("Ontario Regulations");
+      expect(await page.locator('a[href^="/math-practice"]').count()).toBe(0);
+      expect(await page.locator('head link[rel="canonical"]').getAttribute("href")).toBe("https://echelonpass.com/us/formulas");
+    }, "echelonpass.com");
+  }, 30000);
+}
+
+it("keeps Canadian formulas and the Ontario About trial on the Canadian host", async () => {
+  await fixture("/formulas", 1280, async page => {
+    expect(await page.locator(".formulas-content").innerText()).toContain("Ontario Regulations");
+    expect(await page.locator(".us-sheet-finder").count()).toBe(0);
+  }, "echeloninstitute.ca");
+  await fixture("/about", 1280, async page => {
+    expect(await page.locator(".about-invite a").getAttribute("href")).toBe("/quiz");
+    expect(await page.locator(".about-page output").innerText()).toContain("m³");
+  }, "echeloninstitute.ca");
+}, 30000);

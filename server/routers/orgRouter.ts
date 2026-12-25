@@ -17,7 +17,7 @@
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { annualAssessmentScope, learnerAssessmentDetailInput, readAssessmentDetails, readAssessmentSessions } from "../assessmentActivityRead";
-import { and, count, desc, eq, gte, inArray, lt, sql } from "drizzle-orm";
+import { and, count, desc, eq, gte, inArray, isNull, lt, sql } from "drizzle-orm";
 import { randomBytes } from "crypto";
 import { publicProcedure, router } from "../_core/trpc";
 import { getDb } from "../db";
@@ -30,8 +30,6 @@ import {
   subscriptions,
   questionAttempts,
   examDates,
-  commandRunHistory,
-  users,
   examOutcomes,
   examResults,
   learnerOnboarding,
@@ -39,7 +37,8 @@ import {
 } from "../../drizzle/schema";
 import { organizationTermUsage } from "../../drizzle/schema";
 import type { Organization } from "../../drizzle/schema";
-import { paidUsTeam } from "../teams/usTeamAccess";
+import { paidUsTeam, usSeatReader } from "../teams/usTeamAccess";
+import { SITE_ORIGINS } from "../../shared/sitePolicy";
 import { currentUsTeamKeys } from "../commercialAvailability";
 import { normalizeEmail } from "../_core/access";
 import { sendTeamEnrollmentEmail, sendOperatorStudyReminderEmail, type TeamEnrollmentEmailPayload } from "../email";
@@ -180,6 +179,57 @@ async function checkUsCourses(db: Parameters<typeof currentUsTeamKeys>[1], tier:
   const available = await currentUsTeamKeys(tier, db);
   if (!keys.length || keys.length > 10 || new Set(keys).size !== keys.length || keys.some(key => !available.includes(key))) {
     throw new TRPCError({ code: "BAD_REQUEST", message: "Choose available courses included in this plan." });
+  }
+}
+
+function requireReminderAccess(org: Organization) {
+  if (org.province === "united-states" || org.billingType === "stripe-us-12m") requireCurrentAnnualTerm(org);
+}
+
+async function reminderDetails(
+  org: Organization, member: typeof organizationMembers.$inferSelect,
+  readSeat: ReturnType<typeof usSeatReader>,
+) {
+  const us = org.province === "united-states";
+  const origin = us ? SITE_ORIGINS.US : SITE_ORIGINS.CA;
+  const keys = us ? await readSeat(org, member, member.email, new Date()) : [];
+  if (us && !keys.length) return null;
+  const courseName = us ? keys.map(key => courseKeyToLabel(key, org.province)).join(" & ")
+    : member.courseKey ? courseKeyToLabel(member.courseKey, org.province) : "All Courses";
+  const unsubscribeToken = member.unsubscribeToken ?? randomBytes(24).toString("hex");
+  const unsubscribeUrl = origin + "/api/unsubscribe-reminder?token=" + encodeURIComponent(unsubscribeToken);
+  return { unsubscribeToken, message: { courseName, loginUrl: origin + "/login", unsubscribeUrl } };
+}
+
+// Claim the exact membership snapshot atomically. A concurrent individual or
+// batch request must lose this update before it can send a second message or
+// replace the winning unsubscribe token. Never hold a transaction over SMTP.
+async function deliverStudyReminder(
+  db: NonNullable<Awaited<ReturnType<typeof getDb>>>,
+  member: typeof organizationMembers.$inferSelect,
+  details: NonNullable<Awaited<ReturnType<typeof reminderDetails>>>,
+  orgName: string, managerEmail: string,
+) {
+  const m = organizationMembers;
+  const { unsubscribeToken, message } = details;
+  const reservedAt = new Date(Math.floor(Date.now() / 1000) * 1000);
+  const identity = and(eq(m.id, member.id), eq(m.orgId, member.orgId), eq(m.email, member.email));
+  const [claim] = await db.update(m).set({ lastRemindedAt: reservedAt, unsubscribeToken }).where(and(
+    identity, eq(m.role, "operator"), eq(m.status, "assigned"), isNull(m.revokedAt), eq(m.reminderOptOut, false),
+    member.courseKey === null ? isNull(m.courseKey) : eq(m.courseKey, member.courseKey),
+    member.courseKeys === null ? isNull(m.courseKeys) : eq(m.courseKeys, member.courseKeys),
+    member.lastRemindedAt === null ? isNull(m.lastRemindedAt) : eq(m.lastRemindedAt, member.lastRemindedAt),
+    member.unsubscribeToken === null ? isNull(m.unsubscribeToken) : eq(m.unsubscribeToken, member.unsubscribeToken),
+  ));
+  if (claim.affectedRows !== 1) return false;
+  try {
+    await sendOperatorStudyReminderEmail({ email: member.email, orgName, managerEmail, ...message });
+    return true;
+  } catch (error) {
+    // Restore only our claim, never another delivery or a changed opt-out flag.
+    await db.update(m).set({ lastRemindedAt: member.lastRemindedAt, unsubscribeToken: member.unsubscribeToken })
+      .where(and(identity, eq(m.lastRemindedAt, reservedAt), eq(m.unsubscribeToken, unsubscribeToken)));
+    throw error;
   }
 }
 
@@ -2012,19 +2062,12 @@ export const orgIntelRouter = router({
       const org = await db.select().from(organizations).where(eq(organizations.id, orgId)).limit(1).then(r => r[0]);
       if (!org) throw new TRPCError({ code: "NOT_FOUND", message: "Organization not found" });
 
-      // FIX 4: Generate or reuse unsubscribe token
-      const unsubscribeToken = member.unsubscribeToken ?? randomBytes(24).toString("hex");
-      const unsubscribeUrl = `https://echeloninstitute.ca/api/unsubscribe-reminder?token=${unsubscribeToken}`;
-
-      const courseLabel = member.courseKey ? courseKeyToLabel(member.courseKey, org.province) : "All Courses";
-      // FIX 13: Use dedicated reminder email instead of reusing enrollment email
-      await sendOperatorStudyReminderEmail({ email, orgName: org.name, managerEmail, loginUrl: org.province === "united-states" ? "https://echelonpass.com/login" : "https://echeloninstitute.ca/login", courseName: courseLabel, unsubscribeUrl });
-
-      // FIX 4: Stamp lastRemindedAt and persist unsubscribeToken
-      await db.update(organizationMembers)
-        .set({ lastRemindedAt: new Date(), unsubscribeToken })
-        .where(eq(organizationMembers.id, member.id));
-
+      requireReminderAccess(org);
+      const details = await reminderDetails(org, member, usSeatReader(db));
+      if (!details) throw new TRPCError({ code: "FORBIDDEN", message: "A current, assigned course is required for a study reminder." });
+      if (!await deliverStudyReminder(db, member, details, org.name, managerEmail)) {
+        throw new TRPCError({ code: "CONFLICT", message: "This seat or reminder changed. Refresh your roster before trying again." });
+      }
       return { success: true, email };
     }),
 
@@ -2037,10 +2080,11 @@ export const orgIntelRouter = router({
     if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
     const org = await db.select().from(organizations).where(eq(organizations.id, orgId)).limit(1).then(r => r[0]);
     if (!org) throw new TRPCError({ code: "NOT_FOUND", message: "Organization not found" });
+    requireReminderAccess(org);
+    const readSeat = usSeatReader(db);
     const members = await db.select().from(organizationMembers)
       .where(and(eq(organizationMembers.orgId, orgId), eq(organizationMembers.role, "operator"), eq(organizationMembers.status, "assigned")));
     if (members.length === 0) return { sent: 0, emails: [] };
-    const memberEmails = members.map(m => m.email);
     const twoWeeksAgo = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000);
     const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
     const recentRows = await db.select({ email: questionAttempts.studentEmail }).from(questionAttempts)
@@ -2054,118 +2098,34 @@ export const orgIntelRouter = router({
       (!m.lastRemindedAt || m.lastRemindedAt < sevenDaysAgo)
     );
     const sentEmails: string[] = [];
-    for (const m of eligibleMembers) {
+    for (const candidate of eligibleMembers) {
       try {
-        // FIX 4: Generate or reuse unsubscribe token per operator
-        const unsubscribeToken = m.unsubscribeToken ?? randomBytes(24).toString("hex");
-        const unsubscribeUrl = `https://echeloninstitute.ca/api/unsubscribe-reminder?token=${unsubscribeToken}`;
-        const courseLabel = m.courseKey ? courseKeyToLabel(m.courseKey, org.province) : "All Courses";
-        // FIX 13: Use dedicated reminder email instead of reusing enrollment email
-        await sendOperatorStudyReminderEmail({ email: m.email, orgName: org.name, managerEmail, loginUrl: org.province === "united-states" ? "https://echelonpass.com/login" : "https://echeloninstitute.ca/login", courseName: courseLabel, unsubscribeUrl });
-        // FIX 4: Stamp lastRemindedAt and persist unsubscribeToken
-        await db.update(organizationMembers)
-          .set({ lastRemindedAt: new Date(), unsubscribeToken })
-          .where(eq(organizationMembers.id, m.id));
-        sentEmails.push(m.email);
-      } catch (err) { console.error(`[sendBulkReminders] Failed to send to ${m.email}:`, err); }
+        // A long batch can span a revocation, opt-out or expired term.
+        let m = candidate;
+        let currentOrg = org;
+        if (org.province === "united-states") {
+          const [fresh] = await db.select({ seat: organizationMembers, team: organizations })
+            .from(organizationMembers).innerJoin(organizations, eq(organizationMembers.orgId, organizations.id))
+            .where(and(eq(organizations.id, orgId), eq(organizationMembers.id, candidate.id),
+              eq(organizationMembers.email, candidate.email))).limit(1);
+          if (!fresh || !paidUsTeam(fresh.team, new Date()) || fresh.seat.reminderOptOut ||
+              (fresh.seat.lastRemindedAt && fresh.seat.lastRemindedAt >= sevenDaysAgo)) continue;
+          m = fresh.seat;
+          currentOrg = fresh.team;
+        }
+        const details = await reminderDetails(currentOrg, m, readSeat);
+        if (!details) continue;
+        if (await deliverStudyReminder(db, m, details, currentOrg.name, managerEmail)) sentEmails.push(m.email);
+      } catch { console.error("[sendBulkReminders] Could not deliver a study reminder."); }
     }
     return { sent: sentEmails.length, emails: sentEmails };
   }),
 
-  /**
-   * getCommandCohortSummary — aggregate Command Centre performance across org operators.
-   * Returns: per-scenario completion counts, average scores, and most-missed steps.
-   */
+  // Command runs have a personal userId but no organization or assignment
+  // attribution. An email match cannot establish which team owns a run.
   getCommandCohortSummary: teamProcedure.query(async ({ ctx }) => {
-    const { orgId } = await resolveOrgManager(ctx);
-    const db = await getDb();
-    if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
-
-    // Get all active operator members
-    const activeMembers = await db
-      .select({ email: organizationMembers.email })
-      .from(organizationMembers)
-      .where(and(eq(organizationMembers.orgId, orgId), eq(organizationMembers.role, "operator"), eq(organizationMembers.status, "assigned")));
-    if (activeMembers.length === 0) return { totalRuns: 0, scenarios: [], mostMissedSteps: [], operatorScores: [] };
-
-    // Find user IDs for these org members
-    const memberEmails = activeMembers.map(m => m.email);
-    const userRows = await db.select({ id: users.id, email: users.email, name: users.name })
-      .from(users)
-      .where(inArray(users.email, memberEmails));
-    if (userRows.length === 0) return { totalRuns: 0, scenarios: [], mostMissedSteps: [], operatorScores: [] };
-    const userIds = userRows.map(u => u.id);
-    const userNameById = new Map(userRows.map(u => [u.id, u.name ?? u.email]));
-
-    // Fetch all command runs for these users
-    const runs = await db.select()
-      .from(commandRunHistory)
-      .where(inArray(commandRunHistory.userId, userIds))
-      .orderBy(desc(commandRunHistory.completedAt));
-
-    if (runs.length === 0) return { totalRuns: 0, scenarios: [], mostMissedSteps: [], operatorScores: [] };
-
-    // Aggregate per-scenario stats
-    const scenarioMap = new Map<string, { title: string; runs: number; totalScore: number; bestScore: number }>();
-    for (const run of runs) {
-      const existing = scenarioMap.get(run.scenarioId) ?? { title: run.scenarioTitle, runs: 0, totalScore: 0, bestScore: 0 };
-      existing.runs++;
-      existing.totalScore += run.commandScore;
-      if (run.commandScore > existing.bestScore) existing.bestScore = run.commandScore;
-      scenarioMap.set(run.scenarioId, existing);
-    }
-    const scenarios = Array.from(scenarioMap.entries()).map(([id, s]) => ({
-      scenarioId: id,
-      scenarioTitle: s.title,
-      totalRuns: s.runs,
-      avgScore: Math.round(s.totalScore / s.runs),
-      bestScore: s.bestScore,
-    })).sort((a, b) => a.avgScore - b.avgScore);
-
-    // Aggregate most-missed steps from decisionsJson
-    const stepFailures = new Map<string, { scenarioId: string; stepId: string; failCount: number; totalAppearances: number }>();
-    for (const run of runs) {
-      if (!run.decisionsJson) continue;
-      try {
-        const decisions: Array<{ stepId: string; choiceId: string; points: number }> = JSON.parse(run.decisionsJson);
-        for (const d of decisions) {
-          const key = `${run.scenarioId}::${d.stepId}`;
-          const existing = stepFailures.get(key) ?? { scenarioId: run.scenarioId, stepId: d.stepId, failCount: 0, totalAppearances: 0 };
-          existing.totalAppearances++;
-          if (d.points < 20) existing.failCount++; // Non-optimal = failed
-          stepFailures.set(key, existing);
-        }
-      } catch { /* skip malformed JSON */ }
-    }
-    const mostMissedSteps = Array.from(stepFailures.values())
-      .filter(s => s.totalAppearances >= 2) // Only show steps with enough data
-      .map(s => ({
-        scenarioId: s.scenarioId,
-        stepId: s.stepId,
-        failRate: Math.round((s.failCount / s.totalAppearances) * 100),
-        totalAppearances: s.totalAppearances,
-      }))
-      .sort((a, b) => b.failRate - a.failRate)
-      .slice(0, 10);
-
-    // Per-operator score summary
-    const operatorMap = new Map<number, { runs: number; totalScore: number; bestScore: number }>();
-    for (const run of runs) {
-      if (!run.userId) continue;
-      const existing = operatorMap.get(run.userId) ?? { runs: 0, totalScore: 0, bestScore: 0 };
-      existing.runs++;
-      existing.totalScore += run.commandScore;
-      if (run.commandScore > existing.bestScore) existing.bestScore = run.commandScore;
-      operatorMap.set(run.userId, existing);
-    }
-    const operatorScores = Array.from(operatorMap.entries()).map(([userId, s]) => ({
-      name: userNameById.get(userId) ?? "Unknown",
-      totalRuns: s.runs,
-      avgScore: Math.round(s.totalScore / s.runs),
-      bestScore: s.bestScore,
-    })).sort((a, b) => b.avgScore - a.avgScore);
-
-    return { totalRuns: runs.length, scenarios, mostMissedSteps, operatorScores };
+    await resolveOrgManager(ctx);
+    return { available: false, reason: "unattributed_runs" } as const;
   }),
 });
 

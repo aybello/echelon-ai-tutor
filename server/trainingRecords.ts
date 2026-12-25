@@ -145,13 +145,15 @@ export const trainingSnapshotSchema = z.object({
     activeSeconds: z.number().int().nonnegative(), sessionCount: z.number().int().nonnegative(),
     byCourse: z.array(z.object({ courseKey: z.string(), courseName: z.string(), activeSeconds: z.number().int().nonnegative(), sessionCount: z.number().int().nonnegative() })),
     byActivity: z.array(z.object({ activityType: z.string(), label: z.string(), activeSeconds: z.number().int().nonnegative(), sessionCount: z.number().int().nonnegative() })),
-    supervisorReview: z.object({ supervisorReviewSeconds: z.number().int().nonnegative(), days: z.array(z.object({ date: z.string(), platformRecordedSeconds: z.number().int().nonnegative(), cappedSeconds: z.number().int().nonnegative(), supervisorReviewSeconds: z.number().int().nonnegative() })), timeZone: z.literal("America/Toronto"), dailyCapSeconds: z.number().int().positive(), roundingSeconds: z.number().int().positive() }),
+    supervisorReview: z.object({ supervisorReviewSeconds: z.number().int().nonnegative(), days: z.array(z.object({ date: z.string(), platformRecordedSeconds: z.number().int().nonnegative(), cappedSeconds: z.number().int().nonnegative(), supervisorReviewSeconds: z.number().int().nonnegative() })), timeZone: z.literal("America/Toronto"), dailyCapSeconds: z.number().int().positive(), roundingSeconds: z.number().int().positive() }).nullable(),
   }),
   sessions: z.array(snapshotSessionSchema), providerName: z.string(), instructorName: z.string(), instructorContact: z.string(), learningObjectives: z.string(),
   signedByName: z.string(), signedByEmail: z.string().email(), signedRole: z.string(),
   signerAuthority: z.enum(["oro", "oro_authorized_designate", "oro_manager_or_supervisor", "oro_authorized_training_coordinator", "manager_acknowledgement"]),
   attestationKind: z.enum(["ojt_attestation", "manager_acknowledgement"]), statement: z.string(),
-});
+}).refine(snapshot => snapshot.summary.supervisorReview !== null ||
+  (snapshot.attestationKind === "manager_acknowledgement" && snapshot.signerAuthority === "manager_acknowledgement"),
+  "Regulatory attestations must retain the supervisor review calculation.");
 
 export type TrainingSnapshot = z.infer<typeof trainingSnapshotSchema>;
 export function canonicalSnapshotDigest(snapshotJson: string): string { return createHash("sha256").update(snapshotJson, "utf8").digest("hex"); }

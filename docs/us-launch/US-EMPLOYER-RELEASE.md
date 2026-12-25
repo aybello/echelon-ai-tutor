@@ -35,6 +35,17 @@ Missing, unknown or stale values keep new purchases closed. Neither setting conf
 5. The paid-invoice handler checks the current subscription, checkout, manager, customer, annual price, seat count, tax, invoice lines, period, invoice payment, succeeded intent and captured charge. It binds the payment to its term and writes the organization and manager in a transaction. A return URL, open session, subscription update or unverified invoice cannot create learner access. A subsequent paid term uses the existing renewal ledger. Cancellation, failed payment with delinquent subscription, refund and dispute are tested separately. Ambiguous or reversed payments need private review.
 6. A checkout code verifies the buyer without creating a manager login. On return, sign in with the purchasing email and confirm the dashboard opens the exact organization from the paid order. A delayed webhook or another account must never open the wrong organization. Verify the manager’s email-code login, assigned and revoked seats, payment confirmation, hosted invoice, progress attribution, USD amounts and dates. US assignments write named memberships and annual usage only. Enrollment mail follows commit. A verified learner must have an assigned operator membership for the requested course, the correct stream, live inventory and a current paid term. The wastewater adapter also checks the exact grant source. A separate personal purchase stays independent.
 
+## License register acceptance checks
+
+Use isolated fixtures for a US manager, an operator, a former member and a manager with access to two organizations. The organization and its current paid term determine access. The register records credentials reported by the team. It does not verify a license with a regulator.
+
+1. From **License renewals**, add an issuing state, the printed title and grade (up to 58 characters), number and expiry date. Reopen the record and check the state link. Verify a Canadian organization still has the existing Canadian options.
+2. Preview and import a spreadsheet. Confirm that matching a name alone does not give an operator access. Link a current team member explicitly. Check the operator view, then revoke the member and check again.
+3. Filter the register. Check CSV and Print / PDF output for the selected organization. Switch organizations and confirm the previous drafts and entries are gone.
+4. Using a fake delivery adapter, check that reminders go only to authorized recipients on the scheduled day. The US manager link opens the register, the operator link opens the account and neither suggests an Ontario course. Check duplicate runs and the end of the paid term. Simulate a failed delivery and verify the next daily run retries only that recipient with the updated countdown.
+
+The automated checks include `server/certificates/usCertificates.test.ts` and `client/src/components/CertificatesPanel.browser.test.ts`. They exercise simulated data and delivery. Production delivery and payment activation remain separate release checks.
+
 ## Rehearsal and rollback
 
 Follow [test isolation](../test-safety.md). Use a disposable local CI database with the application schema, the safety preload first and synthetic Stripe and mail adapters. Exercise `server/stripe/usTeamBilling.integration.test.ts`, `server/teams/usTeamAccess.integration.test.ts` and `server/webhook.integration.test.ts` serially. Include the US offer, contract, attribution and pricing tests and the US alignment browser suite. The synthetic activation exists only in tests.

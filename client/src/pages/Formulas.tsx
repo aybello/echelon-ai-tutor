@@ -4,10 +4,16 @@ import FormulaSourceNotes from "@/components/FormulaSourceNotes";
 // Design: Professional SaaS — Clean Dark-Accent (Sora, blue/teal brand)
 
 import { useEffect, useState } from "react";
-import { Link } from "wouter";
+import { Link, useSearch, useLocation } from "wouter";
+import USFormulaPicker, { usLibraryCategories } from "@/components/USFormulaPicker";
+import "@/components/USFormulaPicker.css";
+import { regionalDiscoverySearch, siteForHostname, US_DOCUMENTS } from "@shared/sitePolicy";
+import { readUSStudyContext } from "@shared/usStudyContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useT } from "@/lib/siteLanguage";
 import SiteNav from "@/components/SiteNav";
+import SiteFooter from "@/components/SiteFooter";
+import { usFooterLinks } from "@/lib/usFooterLinks";
 import { getAllCourses } from "@shared/courseRegistry";
 
 // ── TYPES ────────────────────────────────────────────────────────────────────
@@ -590,11 +596,24 @@ function formulaSheetsFor(families: string[]) {
 }
 
 // ── MAIN PAGE ────────────────────────────────────────────────────────────────
+const US_CATEGORIES = usLibraryCategories();
+
 export default function Formulas() {
+  const search = useSearch();
+  const [path] = useLocation();
+  const standalone = path.replace(/\/$/, "") === "/us/formulas";
+  const us = standalone || siteForHostname(globalThis.window?.location?.hostname)?.region === "US" || readUSStudyContext(search).isUS;
+  // Keep saved formulas and open cards independent when changing regions.
+  return <Library key={us ? "US" : "CA"} us={us} standalone={standalone} context={us ? regionalDiscoverySearch("/formulas", search) : ""} />;
+}
+
+function Library({ us, standalone, context }: { us: boolean; standalone: boolean; context: string }) {
+  const categories = us ? US_CATEGORIES : CATEGORIES;
+  const storageKey = us ? STARRED_KEY + "_US" : STARRED_KEY;
   const t = useT();
-  usePageMeta({
-    title: t("Operator Exam Formula Library", "Formules pour les examens d'opérateur"),
-    description: `${CATEGORIES.reduce((sum, c) => sum + c.formulas.length, 0)} core water and wastewater operator exam formulas (metric units) with worked examples and exam tips, plus links to the Ontario, western Canada and US formula sheets.`,
+  usePageMeta(standalone ? { ...US_DOCUMENTS.formulas, path: "/us/formulas" } : {
+    title: us ? "US Operator Exam Formula Library" : t("Operator Exam Formula Library", "Formules pour les examens d'opérateur"),
+    description: us ? "US customary formulas and worked examples for water treatment, distribution, wastewater and collection operators." : `${CATEGORIES.reduce((sum, c) => sum + c.formulas.length, 0)} core water and wastewater operator exam formulas (metric units) with worked examples and exam tips, plus links to the Ontario, western Canada and US formula sheets.`,
     path: "/formulas",
     noindex: true
   });
@@ -603,14 +622,14 @@ export default function Formulas() {
   const [expandAll, setExpandAll] = useState(false);
   const [onlyStarred, setOnlyStarred] = useState(false);
   const [starred, setStarred] = useState<string[]>(() => {
-    try { const raw = JSON.parse(localStorage.getItem(STARRED_KEY) ?? "[]"); return Array.isArray(raw) ? raw.filter((x): x is string => typeof x === "string") : []; } catch { return []; }
+    try { const raw = JSON.parse(localStorage.getItem(storageKey) ?? "[]"); return Array.isArray(raw) ? raw.filter((x): x is string => typeof x === "string") : []; } catch { return []; }
   });
   useEffect(() => {
-    try { localStorage.setItem(STARRED_KEY, JSON.stringify(starred)); } catch { /* storage unavailable: stars last for this visit only */ }
-  }, [starred]);
+    try { localStorage.setItem(storageKey, JSON.stringify(starred)); } catch { /* storage unavailable: stars last for this visit only */ }
+  }, [starred, storageKey]);
   const toggleStar = (name: string) => setStarred(prev => prev.includes(name) ? prev.filter(n => n !== name) : [...prev, name]);
 
-  const filteredCategories = CATEGORIES.map(cat => ({
+  const filteredCategories = categories.map(cat => ({
     ...cat,
     formulas: cat.formulas.filter(f => {
       if (onlyStarred && !starred.includes(f.name)) return false;
@@ -630,7 +649,7 @@ export default function Formulas() {
     return cat.formulas.length > 0;
   });
 
-  const totalFormulas = CATEGORIES.reduce((sum, c) => sum + c.formulas.length, 0);
+  const totalFormulas = categories.reduce((sum, c) => sum + c.formulas.length, 0);
 
   return (
     <div className="formulas-page learning-redesign legacy-formula-page" style={{ minHeight: "100vh", background: "#F1F5F9", fontFamily: "'Sora', sans-serif" }}>
@@ -651,16 +670,17 @@ export default function Formulas() {
         }
       `}</style>
 
-      <SiteNav currentPath="/formulas" />
+      <SiteNav currentPath={standalone ? "/us/formulas" : "/formulas"} />
 
       {/* ── COMPACT HEADER ── */}
       <header className="formulas-intro" style={{ background: "#fff", borderBottom: "1px solid #E5E7EB", padding: "20px 24px 14px" }}>
         <div style={{ maxWidth: 960, margin: "0 auto" }}>
-          <p style={{ margin: 0, fontSize: 13, fontWeight: 700, color: "#1757B8", letterSpacing: "0.06em", textTransform: "uppercase" }}>{t("Canada and the United States", "Canada et États-Unis")}</p>
-          <h1 style={{ fontSize: "clamp(24px, 4vw, 32px)", fontWeight: 800, color: "#000", margin: "4px 0 6px" }}>{t("Formula library", "Formules")}</h1>
+          <p style={{ margin: 0, fontSize: 13, fontWeight: 700, color: "#1757B8", letterSpacing: "0.06em", textTransform: "uppercase" }}>{us ? "United States" : t("Canada and the United States", "Canada et États-Unis")}</p>
+          <h1 style={{ fontSize: "clamp(24px, 4vw, 32px)", fontWeight: 800, color: "#000", margin: "4px 0 6px" }}>{us ? "US operator formula library" : t("Formula library", "Formules")}</h1>
           <p style={{ margin: 0, fontSize: 15, color: "#000", lineHeight: 1.5 }}>
-            {t("Find the formula sheet for your exam below. The core formulas on this page use metric units and come with worked examples.", "Trouvez ci-dessous la feuille de formules de votre examen. Les formules de cette page sont en unités métriques, avec des exemples résolus, et sont présentées en anglais. Les cours du Québec comprennent leurs propres questions de calcul, en français.")}
+            {us ? "Use US customary units for the examples below. Check your exam notice for the units, constants and references you may use." : t("Find the formula sheet for your exam below. The core formulas on this page use metric units and come with worked examples.", "Trouvez ci-dessous la feuille de formules de votre examen. Les formules de cette page sont en unités métriques, avec des exemples résolus, et sont présentées en anglais. Les cours du Québec comprennent leurs propres questions de calcul, en français.")}
           </p>
+          {us ? <USFormulaPicker context={context} /> : <>
           <details className="formula-sheet-picker" style={{ marginTop: 12 }}>
             <summary style={{ cursor: "pointer", fontWeight: 700, fontSize: 15, color: "#1757B8", minHeight: 44, display: "flex", alignItems: "center" }}>{t("Find the formula sheet for your exam", "Trouver la feuille de formules de votre examen")}</summary>
             <div style={{ display: "grid", gap: 14, padding: "6px 0 10px" }}>
@@ -679,11 +699,12 @@ export default function Formulas() {
           <p style={{ margin: "6px 0 0", fontSize: 15 }}>
             <Link href="/math-practice" style={{ color: "#1757B8", fontWeight: 700 }}>{t("Practise calculation questions →", "Pratiquer les questions de calcul (en anglais) →")}</Link>
           </p>
+          </>}
           <div style={{ marginTop: 18, padding: "16px 18px", borderRadius: 14, background: "#F8FAFC", border: "1px solid #E2E8F0" }}>
             <div style={{ fontSize: 12, fontWeight: 800, color: "#0F172A", letterSpacing: "0.06em", textTransform: "uppercase" }}>{t("Start with the common calculations", "Commencez par les calculs courants")}</div>
             <p style={{ margin: "5px 0 12px", color: "#475569", fontSize: 13, lineHeight: 1.5 }}>{t("Search by a formula name, variable, category, or the wording of an exam question.", "Cherchez par nom de formule, variable, catégorie ou formulation d'une question d'examen (en anglais).")}</p>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              {["CT Value", "Flow Rate", "Detention Time", "SVI", "Pump Power"].map(term => (
+              {(us ? ["Pounds Formula", "Pressure", "Detention Time", "SVI", "Pump Capacity"] : ["CT Value", "Flow Rate", "Detention Time", "SVI", "Pump Power"]).map(term => (
                 <button key={term} type="button" onClick={() => { setSearchQuery(term); setActiveCategory(null); window.scrollTo({ top: 230, behavior: "smooth" }); }} style={{ minHeight: 38, padding: "0 12px", borderRadius: 999, border: "1px solid #CBD5E1", background: "#fff", color: "#1757B8", fontSize: 13, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
                   {term}
                 </button>
@@ -706,7 +727,7 @@ export default function Formulas() {
               className="search-input"
               type="search"
               aria-label={t("Search formulas", "Chercher une formule")}
-              placeholder={t("Search formulas, e.g. 'CT value', 'SVI', 'flow rate'", "Chercher, p. ex. « CT value », « SVI », « flow rate »")}
+              placeholder={us ? "Search formulas, units or examples" : t("Search formulas, e.g. 'CT value', 'SVI', 'flow rate'", "Chercher, p. ex. « CT value », « SVI », « flow rate »")}
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               style={{ flex: "1 1 240px", minHeight: 44, padding: "8px 14px", borderRadius: 10, border: "1.5px solid #CBD5E1", background: "#fff", color: "#000", fontSize: 15, fontFamily: "inherit", boxSizing: "border-box" }}
@@ -729,7 +750,7 @@ export default function Formulas() {
               style={{ minHeight: 40, padding: "0 14px", borderRadius: 20, border: `1.5px solid ${!activeCategory ? "#1757B8" : "#CBD5E1"}`, background: !activeCategory ? "#EFF6FF" : "#fff", color: !activeCategory ? "#1757B8" : "#000", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", flexShrink: 0 }}>
               All ({totalFormulas})
             </button>
-            {CATEGORIES.map(cat => (
+            {categories.map(cat => (
               <button key={cat.id} className="cat-chip" onClick={() => setActiveCategory(activeCategory === cat.id ? null : cat.id)}
                 style={{ minHeight: 40, padding: "0 14px", borderRadius: 20, border: `1.5px solid ${activeCategory === cat.id ? cat.color : "#CBD5E1"}`, background: activeCategory === cat.id ? cat.bg : "#fff", color: activeCategory === cat.id ? cat.color : "#000", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", flexShrink: 0, display: "flex", alignItems: "center", gap: 6, whiteSpace: "nowrap" }}>
                 <span>{cat.icon}</span><span>{cat.label}</span><span style={{ color: "#475569", fontWeight: 600 }}>{cat.formulas.length}</span>
@@ -768,7 +789,7 @@ export default function Formulas() {
         ) : (
           filteredCategories.map(cat => (
             <div key={cat.id} style={{ marginBottom: 36, animation: "fadeUp 0.3s ease both" }}>
-              {cat.id === "disinfection" && <FormulaSourceNotes />}
+              {!us && cat.id === "disinfection" && <FormulaSourceNotes />}
               {/* Category header */}
               <div style={{
                 display: "flex", alignItems: "center", gap: 10,
@@ -793,7 +814,8 @@ export default function Formulas() {
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 {cat.formulas.map((f, i) => (
                   <FormulaCardWrapper
-                    key={i}
+                    key={f.name}
+                    practiceHref={us ? "/us/courses" + context : undefined}
                     formula={f}
                     color={cat.color}
                     bg={cat.bg}
@@ -808,7 +830,7 @@ export default function Formulas() {
         )}
 
         {/* Quick reference cheat sheet */}
-        {!searchQuery && !activeCategory && (
+        {!us && !searchQuery && !activeCategory && (
           <div style={{
             background: "linear-gradient(135deg, #0F172A, #1E3A5F)",
             borderRadius: 20, padding: "28px 28px",
@@ -854,14 +876,16 @@ export default function Formulas() {
           </div>
         )}
       </div>
+      {us && <SiteFooter us={usFooterLinks("/us/formulas", context)} currentPath="/us/formulas" search={context} />}
     </div>
   );
 }
 
 // Wrapper to support forceExpand
 function FormulaCardWrapper({
-  formula, color, bg, forceExpand, starred, onToggleStar,
+  formula, color, bg, forceExpand, starred, onToggleStar, practiceHref,
 }: {
+  practiceHref?: string;
   formula: Formula; color: string; bg: string; forceExpand: boolean; starred: boolean; onToggleStar: () => void;
 }) {
   const [localExpand, setLocalExpand] = useState(false);
@@ -1043,8 +1067,8 @@ function FormulaCardWrapper({
             </div>
           )}
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 14 }}>
-            <Link href="/math-practice" className="formula-practice-link" style={{ display: "inline-flex", alignItems: "center", minHeight: 42, padding: "0 14px", borderRadius: 10, background: color, color: "#fff", fontSize: 13, fontWeight: 800, textDecoration: "none" }}>
-              Practise this formula →
+            <Link href={practiceHref ?? "/math-practice"} className="formula-practice-link" style={{ display: "inline-flex", alignItems: "center", minHeight: 42, padding: "0 14px", borderRadius: 10, background: color, color: "#fff", fontSize: 13, fontWeight: 800, textDecoration: "none" }}>
+              {practiceHref ? "Find US practice questions →" : "Practise this formula →"}
             </Link>
             <button type="button" onClick={onToggleStar} aria-pressed={starred} style={{ minHeight: 42, padding: "0 14px", borderRadius: 10, border: `1.5px solid ${color}`, background: "#fff", color, fontSize: 13, fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>
               {starred ? "★ Saved for review" : "☆ Save for review"}

@@ -26,6 +26,17 @@ describe("canonical individual funnel context", () => {
       expect(safeCurrentDestination(root + "?" + query)).not.toContain("grade=");
     }
   });
+  it("retains the Texas Class D multiple-response form only on its own mock route", () => {
+    const root = "/us-texas-class-d-water-mock";
+    const valid = root + "?country=US&state=TX&grade=TX-MIX";
+    expect(signInHref(valid + "&token=discard")).toBe("/account?next=" + encodeURIComponent(valid));
+    for (const query of ["state=WA&grade=TX-MIX", "country=CA&grade=TX-MIX", "grade=TX-MIX&grade=TX-MIX",
+      "province=BC&grade=TX-MIX", "grade=TX-MIX&mode=extended", "grade=D"]) {
+      expect(safeCurrentDestination(root + "?" + query)).not.toContain("grade=");
+    }
+    expect(safeCurrentDestination("/us-texas-class-d-water?country=US&state=TX&grade=TX-MIX"))
+      .toBe("/us-texas-class-d-water?country=US&state=TX");
+  });
   it("keeps state bank study tabs in their own state and drops conflicting selections", () => {
     const path = "/us/formula/tx-wastewater-d";
     expect(courseProvinceHref(path, "tx-wastewater-d", null, "country=US&state=TX")).toBe(path + "?country=US&state=TX");

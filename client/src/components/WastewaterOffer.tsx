@@ -29,7 +29,8 @@ export default function WastewaterOffer({ stream, state, selected }: {
   const edition = editions.find(path => path.code === state);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    if (selected && heading.current) {
+    // Live availability can arrive after the browser's initial fragment jump.
+    if ((selected || window.location.hash === "#course-prices") && heading.current) {
       heading.current.focus({ preventScroll: true });
       heading.current.scrollIntoView({ block: "start" });
     }

@@ -1,7 +1,7 @@
 import { nyStudyChoice, withNYGrade } from "@/lib/usGradeLinks";
 import { paidCheckoutContext } from "@/lib/marketingAnalytics";
 import { wastewaterStreamForProduct, type WastewaterStream } from "@shared/wastewaterPaths";
-import { missouriCheckoutState } from "@shared/funnelNavigation";
+import { sharedWpiCheckoutState } from "@shared/funnelNavigation";
 import { waterPracticeForCourse } from "@shared/usWaterPractice";
 import { isPublicUSCheckoutContext } from "@shared/usStudyContext";
 import { useRef, useState } from "react";
@@ -146,7 +146,7 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
         setError("");
         const campaign = wastewater && stateCode === "NY" ? launchCampaign(wastewater) : undefined;
         const candidateState = wastewater ? stateCode : waterPracticeForCourse(stateCode, courseKey)?.state
-          ?? missouriCheckoutState(courseKey, stateCode, window.location.host);
+          ?? sharedWpiCheckoutState(courseKey, stateCode, window.location.host);
         // A state prop can survive a picker change or an ambiguous public URL.
         // Recheck at the tap, including when the browser suppresses Referer.
         const studyState = candidateState && isPublicUSCheckoutContext(new URL(window.location.href), candidateState)

@@ -55,7 +55,7 @@ describe("live visual-audit remediation", () => {
     expect(us).toContain("Dedicated US Class I courses cover water treatment and water distribution in US customary units");
     expect(us).toContain("Match the course to your state approval.");
     expect(us).toContain("Study tools vary by course");
-    expect(us).toContain("<USPageLayout>");
+    expect(us).toMatch(/<USPageLayout\b[^>]*>/);
     expect(usLayout).toContain("Not affiliated with or endorsed by WPI, ABC or a state certification authority");
     expect(usLayout).toContain("State rules, exam versions and local grade names can differ");
     expect(usLayout).toContain("Confirm your exam before choosing a course");

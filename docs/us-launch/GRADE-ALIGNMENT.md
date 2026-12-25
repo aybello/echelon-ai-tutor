@@ -16,6 +16,19 @@ Reviewed December 24, 2026. The [catalogue audit](../../scripts/audit-us-mock-gr
 
 The [earlier review](US-FORMAT-REVIEW.md) examined a subset of 179 default links. Its recorded numeric totals, scored counts and times agree with the defaults where supplied. A blank is an unresolved field in that review. Never infer the value from a practice setting. The [30-program provider review](US-30-MOCK-AUDIT.md) considers a different question. A shared provider alone cannot establish a particular class match.
 
+## State page mock finder
+
+Open **Find a mock exam** on a US state page. Select a stream, course and format. Inspect the duration, question count, scoring and any credential limitations before opening setup. Only the existing course route checks access and starts an attempt. A practice target describes how Echelon scores the exercise. It cannot establish eligibility or an official passing score.
+
+The finder reads the public profiles. `server/usGradeCatalogue.test.ts` compares the displayed parts, routes, clocks and targets with the grade audit for every state and stream before and after Missouri’s effective date. `client/src/pages/USAlignment.browser.test.ts` checks selections and credential warnings on the rendered page.
+
+Include these cases when checking a release.
+
+- Start from a saved South Dakota 100-question draft. Choosing full practice explicitly selects `grade=all`. General practice selects `grade=general`. Confirm the saved draft remains available.
+- Confirm Michigan’s written parts are grouped and Pennsylvania’s sections have a shared four-hour sitting. Pennsylvania’s standalone practice opens from the same session builder.
+- Check Texas Class D multiple responses and California T5 oral rehearsal. New York wastewater grades have individual links. New York drinking water practice combines grades.
+- Verify the state credential notices for Michigan, Delaware, Hawaii, Montana and Virginia collection and for Virginia distribution.
+
 ## How to check a state
 
 The first number in each cell counts distinct default links in that state and subject. The second counts practice entries including the default, other grades, lengths, response modes and sections. For example, a single course with a default and four grade choices reads **1 / 5**. A pair of identical numbers can mean four dedicated courses or a single general course. Use the grade sources and local caveats below to interpret these counts.

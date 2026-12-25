@@ -164,6 +164,11 @@ describe("regional initial HTML", () => {
       expect(html).not.toContain("Individual Exam Pass");
     }
     const resources = await get("echelonpass.com", "/us/resources");
+    expect(resources.html).toContain('href="/us/formulas"');
+    const formulas = await get("echelonpass.com", "/us/formulas");
+    expect(formulas.status).toBe(200);
+    expect(formulas.html).toContain('rel="canonical" href="https://echelonpass.com/us/formulas"');
+    expect(formulas.html).toContain("83.4 lb/day");
     expect(resources.status).toBe(200); expect(resources.html).toContain("Noncredit lessons"); expect(resources.html).toContain('href="/equipment-lab"');
     expect((await get("echeloninstitute.ca", "/teams")).html).toContain('rel="canonical" href="https://echeloninstitute.ca/teams"');
   });
@@ -216,7 +221,7 @@ describe("regional initial HTML", () => {
     expect(us).toContain("<loc>https://echelonpass.com/</loc>"); expect(us).toContain("<loc>https://echelonpass.com/us/resources</loc>");
     expect(us).not.toMatch(/echeloninstitute\.ca|<loc>https:\/\/echelonpass\.com\/(jobs|blog)<|<loc>https:\/\/echelonpass.com\/us<\/loc>/);
     expect(us.match(/<loc>https:\/\/echelonpass.com\/<\/loc>/g)).toHaveLength(1);
-    for (const path of ["/us/jobs", "/us/blog", ...usJournal.map(post => `/us/blog/${post.slug}`)]) {
+    for (const path of ["/us/jobs", "/us/blog", "/us/formulas", ...usJournal.map(post => `/us/blog/${post.slug}`)]) {
       expect(us).toContain(`<loc>https://echelonpass.com${path}</loc>`);
       expect(ca).not.toContain(`<loc>https://echeloninstitute.ca${path}</loc>`);
     }
@@ -280,3 +285,37 @@ describe("regional AI reference documents", () => {
     expect(us.html).not.toContain("https://echelonpass.com/courses/wpi-class1-water)");
   });
 });
+
+it("serves every US sitemap entry with a unique title and a valid initial navigation path", async () => {
+  const host = "echelonpass.com";
+  const origin = "https://" + host;
+  const get = await setup();
+  const sitemap = await buildDynamicSitemap(host);
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]));
+  expect(urls.filter(url => url.pathname.startsWith("/us/states/"))).toHaveLength(50);
+  const titles = new Map<string, string>();
+  const destinations = new Map<string, string>();
+  const problems: string[] = [];
+  for (let index = 0; index < urls.length; index += 8) {
+    await Promise.all(urls.slice(index, index + 8).map(async url => {
+      const path = url.pathname;
+      const { html, status } = await get(host, path);
+      if (status !== 200 || url.origin !== origin) problems.push(path + " response " + status);
+      const canonicals = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)];
+      if (canonicals.length !== 1 || canonicals[0][1] !== url.href) problems.push(path + " canonical");
+      const title = /<title>([^<]*)<\/title>/i.exec(html)?.[1]?.trim();
+      if (!title || titles.has(title)) problems.push(path + " title " + (titles.get(title ?? "") ?? "missing"));
+      else titles.set(title, path);
+      if (!/<h1\b[^>]*>[^<\s]/i.test(html) || /name="robots" content="[^"]*noindex/i.test(html)) problems.push(path + " heading or indexing");
+      for (const link of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)) {
+        const target = new URL(link[1].replaceAll("&amp;", "&"), url);
+        if (target.origin === origin) destinations.set(target.pathname, path);
+      }
+    }));
+  }
+  const { classifyAppRoute } = await import("../shared/appRoutes");
+  for (const [path, from] of destinations) {
+    if (classifyAppRoute(path).kind === "not-found") problems.push(from + " links to unknown route " + path);
+  }
+  expect(problems).toEqual([]);
+}, 60000);
