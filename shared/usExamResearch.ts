@@ -7228,7 +7228,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://ecology.wa.gov/regulations-permits/permits-certifications/wastewater-operator-certification/certification-information",
         "examSystem": "unverified",
         "localLevels": "Group I, Group II, Group III, Group IV; optional Operator in Training (OIT) Group I, Group II, Group III, Group IV.",
-        "note": "Washington generally requires a written exam for both full and operator-in-training (OIT) credentials. Without full certification you may apply only for Group I OIT. With full certification, apply one group above your current level for OIT. After Ecology approves you, schedule with PSI. You need at least 70% and normally have one year to pass. If you fail, you can retest after 14 days. Budget for a separate exam fee each time.",
+        "note": "Washington generally requires a written exam for both full and operator-in-training (OIT) credentials. Without full certification you may apply only for Group I OIT. With full certification, apply one group above your current level for OIT. After Ecology approves you, schedule with PSI. You need at least 70% and normally have one year to pass. If you fail, you can retest after 14 days. PSI sends registration and payment instructions; associated exam costs may apply, but the current amount and whether every retest carries a separate fee are not confirmed here.",
         "sources": [
           {
             "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=173-230&full=true",

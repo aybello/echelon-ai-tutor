@@ -402,6 +402,18 @@ describe("scope of the 28 December 25 exam reviews", () => {
     }
   });
 
+  it("keeps Washington retest fees explicitly unconfirmed", () => {
+    const wa = getStateBySlug("washington")!.programs.find(p => p.stream === treatment)!;
+    expect(wa.note).not.toContain("Budget for a separate exam fee each time");
+    expect(wa.note).toContain("PSI sends registration and payment instructions");
+    expect(wa.note).toContain("whether every retest carries a separate fee are not confirmed here");
+    expect(wa.note).toContain("at least 70%");
+    expect(wa.note).toContain("one year to pass");
+    expect(wa.note).toContain("retest after 14 days");
+    expect(wa.examSystem).toBe("unverified");
+    expect(wa.verifiedSharedLevels).toEqual([]);
+  });
+
   it("retires only the superseded Missouri finding when the treatment exam changes", () => {
     const mo = getStateBySlug("missouri")!;
     const before = new Date("2027-01-01T05:59:59Z");
