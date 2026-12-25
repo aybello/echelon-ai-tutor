@@ -1,475 +1,543 @@
-/**
- * PumpingSystems.tsx
- * Design: Professional SaaS — Clean Dark-Accent
- * Echelon Pumping Systems Module:
- * - Tab navigation: Cutaway | Pump Curves | Series/Parallel | Exam Tips
- * - Global controls: Running toggle, Cavitation toggle, System static head slider
- * - Series/Parallel configuration with combined curve visualisation
- * - Affinity Laws calculator
- * - Key exam points and Ontario regulation callouts
- */
-
-import { useState } from "react";
-import PumpCutaway from "@/components/PumpCutaway";
-import PumpCurveChart, { PumpMode } from "@/components/PumpCurveChart";
-import SiteNav from "@/components/SiteNav";
-import GuideNav from "@/components/GuideNav";
-import { getGuideResumeStep } from "@/hooks/useGuideProgress";
+import { lazy, Suspense, useRef, useState } from "react";
+import { Link, useSearch } from "wouter";
+import {
+  Activity,
+  ArrowLeft,
+  ArrowRight,
+  Bookmark,
+  Box,
+  Calculator,
+  ChartSpline,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  ClipboardCheck,
+  GitFork,
+  Sparkles,
+  X,
+} from "lucide-react";
+import QuizWorkspacePage from "@/components/QuizWorkspacePage";
+import GuideStudyRecording from "@/components/GuideStudyRecording";
+import { useGuideCourse } from "@/components/GuideNav";
+import {
+  getGuideResumeStep,
+  useGuideProgress,
+  useGuideOverview,
+} from "@/hooks/useGuideProgress";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { useT } from "@/lib/siteLanguage";
+import { LabIdentityBoundary } from "@/components/processLab/LabIdentityBoundary";
+import { GUIDE_CHECKS } from "@/lib/guideChecks";
+import { GUIDE_STEPS } from "@/lib/guideRegistry";
+import { solve, type Settings } from "@shared/pumpHydraulics";
+import {
+  views,
+  details,
+  briefs,
+  viewNames,
+  type View,
+} from "@shared/pumpLessons";
+import Scene from "@/components/processLab/Scene";
+import { Compare, Controls, Readings } from "@/components/pumping/Controls";
+import Curve from "@/components/pumping/Curve";
+import Diagnostics from "@/components/pumping/Diagnostics";
+import { Affinity, MathNotes, notes } from "@/components/pumping/Study";
+import {
+  steps,
+  readTrial,
+  trialLink,
+  type Step,
+  type Trial,
+} from "@/components/pumping/practice";
+import { pins } from "@/components/pumping/pins";
+import "@/components/processLab/ProcessLab.css";
+import "@/components/pumping/Pumping.css";
 
-const TABS = [
-  { id: "cutaway", label: "Pump Anatomy", icon: "🔩" },
-  { id: "curves", label: "Pump Curves", icon: "📈" },
-  { id: "config", label: "Series / Parallel", icon: "⚙️" },
-  { id: "tips", label: "Exam Tips", icon: "🎯" },
-];
-
-const EXAM_TIPS = [
-  {
-    category: "Affinity Laws",
-    color: "blue",
-    tips: [
-      { q: "Flow changes proportionally to speed ratio", formula: "Q₂/Q₁ = N₂/N₁" },
-      { q: "Head changes as the square of speed ratio", formula: "H₂/H₁ = (N₂/N₁)²" },
-      { q: "Power changes as the cube of speed ratio", formula: "P₂/P₁ = (N₂/N₁)³" },
-    ],
-  },
-  {
-    category: "Series Pumps",
-    color: "amber",
-    tips: [
-      { q: "Add heads at the same flow rate", formula: "H_total = H₁ + H₂" },
-      { q: "Use when system has high static head", formula: "Same Q, double H" },
-      { q: "Both pumps must be identical for best results", formula: "H₂ = 2 × H_single" },
-    ],
-  },
-  {
-    category: "Parallel Pumps",
-    color: "emerald",
-    tips: [
-      { q: "Add flows at the same head", formula: "Q_total = Q₁ + Q₂" },
-      { q: "Use when system has high friction losses", formula: "Same H, double Q" },
-      { q: "Operating point shifts right on system curve", formula: "Q₂ = 2 × Q_single" },
-    ],
-  },
-  {
-    category: "Cavitation",
-    color: "red",
-    tips: [
-      { q: "Occurs when NPSHa < NPSHr", formula: "NPSHa > NPSHr + safety margin" },
-      { q: "NPSHa = Hatm + Hz - Hvp - Hf", formula: "Must exceed NPSHr by ≥1m" },
-      { q: "Signs: noise, vibration, pitting, flow loss", formula: "Reduce suction lift to fix" },
-    ],
-  },
-  {
-    category: "TDH Calculation",
-    color: "purple",
-    tips: [
-      { q: "Total Dynamic Head = all head components", formula: "TDH = Hs + Hf + Hv + Hm" },
-      { q: "Hs = static head (elevation difference)", formula: "Hf = friction head loss" },
-      { q: "Hv = velocity head, Hm = minor losses", formula: "Select pump where TDH = pump head" },
-    ],
-  },
-];
-
-const colorMap: Record<string, { bg: string; border: string; text: string; badge: string }> = {
-  blue:    { bg: "bg-blue-50",    border: "border-blue-200",    text: "text-blue-700",    badge: "bg-blue-100 text-blue-700" },
-  amber:   { bg: "bg-amber-50",   border: "border-amber-200",   text: "text-amber-700",   badge: "bg-amber-100 text-amber-700" },
-  emerald: { bg: "bg-emerald-50", border: "border-emerald-200", text: "text-emerald-700", badge: "bg-emerald-100 text-emerald-700" },
-  red:     { bg: "bg-red-50",     border: "border-red-200",     text: "text-red-700",     badge: "bg-red-100 text-red-700" },
-  purple:  { bg: "bg-purple-50",  border: "border-purple-200",  text: "text-purple-700",  badge: "bg-purple-100 text-purple-700" },
-};
-
+const StudyQuestions = lazy(() => import("@/components/StudyQuestions"));
+const Tutor = lazy(() => import("@/components/AITutor"));
+const Quiz = lazy(() => import("@/components/pumping/Quiz"));
+const noop = () => {};
+const guide = "pumping-systems";
+const fallback = (
+  <p role="status" className="p-6">
+    Loading…
+  </p>
+);
 export default function PumpingSystems() {
+  const search = useSearch(),
+    params = new URLSearchParams(search);
+  const host =
+    typeof window === "undefined" ? undefined : window.location.hostname;
+  const trial = readTrial(search, getGuideResumeStep(guide, [...steps]));
   usePageMeta({
-    title: "Pumping Systems",
-    description: "Pumping systems training for water and wastewater operators. Learn pump curves, head loss, and system design.",
-    noindex: true
+    title: "Pumping Systems | Operator lab",
+    description:
+      "Explore a 3D pump station and compare flow, head, suction margin and power. Investigate simulated faults and practise exam questions.",
+    noindex: true,
   });
+  if (params.get("quiz") === "1")
+    return (
+      <Suspense fallback={fallback}>
+        <Quiz key={search} search={search} trial={trial} host={host} />
+      </Suspense>
+    );
+  return <Lab key={search} first={trial} search={search} host={host} />;
+}
 
-  const [activeTab, setActiveTab] = useState(() => (
-    getGuideResumeStep("pumping-systems", TABS.map((tab) => tab.id)) ?? "cutaway"
-  ));
-  const [isRunning, setIsRunning] = useState(false);
-  const [cavitationMode, setCavitationMode] = useState(false);
-  const [pumpMode, setPumpMode] = useState<PumpMode>("single");
-  const [staticHead, setStaticHead] = useState(20);
-
-  // Affinity Laws calculator state
-  const [n1, setN1] = useState(1450);
-  const [n2, setN2] = useState(1750);
-  const [q1, setQ1] = useState(80);
-  const [h1, setH1] = useState(30);
-  const ratio = n2 / n1;
-  const q2 = (q1 * ratio).toFixed(1);
-  const h2 = (h1 * ratio * ratio).toFixed(1);
-  const p2Ratio = (ratio * ratio * ratio).toFixed(2);
-
+function Lab({
+  first,
+  search,
+  host,
+}: {
+  first: Trial;
+  search: string;
+  host?: string;
+}) {
+  const t = useT();
+  const [step, setStep] = useState<Step>(first.step);
+  const [view, setView] = useState<View>(first.view);
+  const [part, pick] = useState<number | null>(first.part);
+  const [s, update] = useState<Settings>(first.s);
+  const [cut, setCut] = useState(true);
+  const [paused, pause] = useState(
+    () =>
+      typeof matchMedia !== "undefined" &&
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+  const [hover, highlight] = useState<number | null>(null);
+  const [tutor, ask] = useState(false);
+  const [checking, check] = useState(false);
+  const top = useRef<HTMLDivElement>(null),
+    article = useRef<HTMLDivElement>(null);
+  const progress = useGuideProgress(guide, steps.length, step);
+  const { sessionOnly } = useGuideOverview();
+  const {
+    isUS: us,
+    link,
+    course,
+    practice,
+    originCourse,
+  } = useGuideCourse(guide, step, progress);
+  const tutorCourse = originCourse ?? course;
+  const v = solve(s);
+  const info = part == null ? null : details[view][part];
+  const [name, description] = briefs[view];
+  const tab = steps.indexOf(step);
+  const checkpoint = GUIDE_STEPS[guide][step].label;
+  const quiz = trialLink(
+    search,
+    { s, step, view, part },
+    true,
+    host,
+    us ? course?.courseKey : undefined
+  );
+  const state = { s, us, update };
+  const tabs = [
+    [t("Station", "Station"), Box],
+    [t("Curves", "Courbes"), ChartSpline],
+    [t("Compare", "Comparer"), GitFork],
+    [t("Exam prep", "Révision"), Calculator],
+  ] as const;
+  const labels = [
+    t("Station", "Station"),
+    t("Pump", "Pompe"),
+    t("Drive", "Moteur"),
+    t("Discharge", "Refoulement"),
+  ];
+  function bring(el: typeof top) {
+    requestAnimationFrame(() => {
+      el.current?.focus({ preventScroll: true });
+      el.current?.scrollIntoView({ block: "start" });
+    });
+  }
+  function chooseStep(id: Step, scroll = false) {
+    setStep(id);
+    pick(null);
+    highlight(null);
+    setCut(true);
+    check(false);
+    if (id === "config") setView("station");
+    if (scroll) bring(top);
+  }
+  function openView(id: View, index: number | null = null) {
+    setView(id);
+    pick(index);
+    highlight(null);
+    setCut(true);
+  }
+  function inspect(index: number) {
+    setCut(true);
+    pick(index);
+    if (window.innerWidth <= 880) bring(article);
+  }
+  function nextPart() {
+    if (
+      part != null &&
+      part === details[view].length - 1 &&
+      step === "cutaway"
+    ) {
+      const next = views[(views.indexOf(view) + 1) % views.length];
+      openView(next, 0);
+      if (window.innerWidth <= 880) bring(top);
+    } else inspect(part == null ? 0 : (part + 1) % details[view].length);
+  }
+  function apply(settings: Settings, id: View, index: number) {
+    update(settings);
+    setStep("cutaway");
+    check(false);
+    openView(id, index);
+    bring(top);
+  }
+  const status = (
+    <div className="pl-row rig-progress">
+      <span className="pl-count">
+        {tab + 1} / 4 · {checkpoint}
+      </span>
+      <button
+        className="pl-icon"
+        aria-label={t("Bookmark topic", "Enregistrer le sujet")}
+        aria-pressed={progress.isCurrentBookmarked}
+        onClick={() => progress.toggleBookmark(step)}
+      >
+        <Bookmark
+          fill={progress.isCurrentBookmarked ? "currentColor" : "none"}
+        />
+      </button>
+    </div>
+  );
+  const tutorLink =
+    tutorCourse?.examFamily === "qc-state" ? null : (
+      <button className="pl-text pl-ask" onClick={() => ask(true)}>
+        <Sparkles />
+        {t("Ask AI Tutor", "Demander au tuteur IA")}
+      </button>
+    );
+  const lesson = (
+    <section className="pl-card rig-lesson" lang="en">
+      {status}
+      <h2>{info?.[0] ?? name}</h2>
+      <p>{info?.[1] ?? description}</p>
+      {info && (
+        <div className="pl-note">
+          <b>
+            <Activity />
+            Operator check
+          </b>
+          {info[2]}
+        </div>
+      )}
+      <div className="pl-row">
+        {tutorLink}
+        <button className="pl-text" onClick={nextPart}>
+          {part == null
+            ? "Inspect parts"
+            : part === details[view].length - 1 && step === "cutaway"
+              ? "Next assembly"
+              : "Next part"}
+          <ChevronRight />
+        </button>
+      </div>
+    </section>
+  );
+  const controls = <Controls {...state} />;
+  const chart = (
+    <div className="pl-card rig-chart">
+      {step === "curves" && (
+        <div className="pl-row rig-chart-head">
+          <h2>Performance curves</h2>
+          <span className="pl-count">{us ? "US units" : "SI units"}</span>
+        </div>
+      )}
+      <Curve s={s} us={us} />
+    </div>
+  );
   return (
-    <div className="min-h-screen text-slate-900" style={{ background: "#F1F5F9", fontFamily: "'Sora', sans-serif" }}>
-      <SiteNav currentPath="/pumping" />
-      <GuideNav
-        guideId="pumping-systems"
-        currentStepId={activeTab}
-        currentStepLabel={TABS.find((tab) => tab.id === activeTab)?.label ?? "Pump Anatomy"}
-        totalSteps={TABS.length}
-      />
-
-      <main className="max-w-7xl mx-auto px-4 py-8">
-        {/* ── Hero ── */}
-        <div className="mb-8">
-          <div className="flex items-start justify-between gap-4 flex-wrap">
-            <div>
-              <div className="flex items-center gap-3 mb-2">
-                <span className="text-3xl">⚙️</span>
-                <h1 className="text-3xl font-black text-slate-900 tracking-tight">Pumping Systems</h1>
-              </div>
-              <p className="text-slate-500 text-base max-w-2xl">
-                Interactive centrifugal pump module — explore anatomy, performance curves, cavitation behaviour, and series/parallel configurations used in Ontario water and wastewater facilities.
-              </p>
-            </div>
-            {/* Content authority */}
-            <div className="rounded-xl px-4 py-3 text-sm flex-shrink-0" style={{ background: "#EFF6FF", border: "1px solid #BFDBFE" }}>
-              <p className="text-blue-600 text-xs font-semibold uppercase tracking-wide mb-1">Exam guidance</p>
-              <p className="text-blue-800 font-medium">Pumping systems</p>
-              <p className="text-blue-700 text-xs mt-0.5">Confirm local design and operating requirements</p>
-            </div>
-          </div>
-
-          {/* Stats row */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
-            {[
-              { label: "Pump Type", value: "Centrifugal", sub: "Most common in water/WW" },
-              { label: "Typical Efficiency", value: "70–85%", sub: "At best efficiency point" },
-              { label: "Impeller Speed", value: "1,450–3,500 rpm", sub: "50/60 Hz motor" },
-              { label: "TDH Range", value: "5–100 m", sub: "Depends on system" },
-            ].map(s => (
-              <div key={s.label} className="rounded-xl p-3" style={{ background: "#fff", border: "1px solid #E5E7EB" }}>
-                <p className="text-slate-500 text-xs mb-1">{s.label}</p>
-                <p className="text-slate-900 font-bold text-sm">{s.value}</p>
-                <p className="text-slate-500 text-xs">{s.sub}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ── Global Controls ── */}
-        <div className="rounded-2xl p-4 mb-6" style={{ background: "#fff", border: "1px solid #E5E7EB" }}>
-          <p className="text-slate-500 text-xs font-semibold uppercase tracking-wide mb-3">Simulation Controls</p>
-          <div className="flex flex-wrap gap-4 items-center">
-            {/* Running toggle */}
-            <button
-              onClick={() => setIsRunning(r => !r)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm transition-all ${
-                isRunning
-                  ? "bg-emerald-600 hover:bg-emerald-700 text-white"
-                  : "bg-slate-100 hover:bg-slate-200 text-slate-600"
-              }`}
-            >
-              <span className={`w-2 h-2 rounded-full ${isRunning ? "bg-white animate-pulse" : "bg-slate-400"}`} />
-              {isRunning ? "Pump Running" : "Pump Stopped"}
-            </button>
-
-            {/* Cavitation toggle */}
-            <button
-              onClick={() => setCavitationMode(c => !c)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm transition-all ${
-                cavitationMode
-                  ? "bg-red-700 hover:bg-red-800 text-white"
-                  : "bg-slate-100 hover:bg-slate-200 text-slate-600"
-              }`}
-            >
-              <span className="text-base">💧</span>
-              {cavitationMode ? "Cavitation ON" : "Cavitation OFF"}
-            </button>
-
-            {/* Static head slider */}
-            <div className="flex items-center gap-3 flex-1 min-w-48">
-              <label className="text-slate-500 text-xs font-medium whitespace-nowrap">
-                Static Head: <span className="text-slate-900 font-bold">{staticHead} m</span>
-              </label>
-              <input
-                type="range"
-                aria-label="Static head in metres"
-                min={5}
-                max={40}
-                value={staticHead}
-                onChange={e => setStaticHead(Number(e.target.value))}
-                className="flex-1 accent-blue-500"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* ── Tab Navigation ── */}
-        <div className="flex gap-1 mb-6 rounded-xl p-1 w-fit flex-wrap" style={{ background: "#fff", border: "1px solid #E5E7EB" }}>
-          {TABS.map(tab => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
-                activeTab === tab.id
-                  ? "bg-blue-600 text-white shadow"
-                  : "text-slate-500 hover:text-slate-900 hover:bg-slate-100"
-              }`}
-            >
-              <span>{tab.icon}</span>
-              <span>{tab.label}</span>
-            </button>
-          ))}
-        </div>
-
-        {/* ── Tab Content ── */}
-
-        {/* CUTAWAY TAB */}
-        {activeTab === "cutaway" && (
-          <div className="space-y-6">
-            <PumpCutaway isRunning={isRunning} cavitationMode={cavitationMode} />
-
-            {/* How it works */}
-            <div className="rounded-2xl p-6" style={{ background: "#fff", border: "1px solid #E5E7EB", boxShadow: "0 2px 12px rgba(0,0,0,0.05)" }}>
-              <h3 className="text-slate-900 font-bold text-lg mb-4">How a Centrifugal Pump Works</h3>
-              <div className="grid sm:grid-cols-3 gap-4">
-                {[
-                  { step: "1", title: "Fluid Enters", desc: "Liquid enters the pump eye (centre of impeller) along the shaft axis at low pressure from the suction pipe.", color: "#06B6D4" },
-                  { step: "2", title: "Impeller Accelerates", desc: "The rotating impeller vanes impart kinetic energy to the fluid, flinging it outward by centrifugal force at high velocity.", color: "#3B82F6" },
-                  { step: "3", title: "Volute Converts", desc: "The expanding volute casing slows the fluid, converting velocity head (kinetic energy) into pressure head.", color: "#8B5CF6" },
-                ].map(s => (
-                  <div key={s.step} className="flex gap-3">
-                    <span
-                      className="w-8 h-8 rounded-full flex items-center justify-center text-white font-black text-sm flex-shrink-0 mt-0.5"
-                      style={{ backgroundColor: s.color }}
-                    >
-                      {s.step}
-                    </span>
-                    <div>
-                      <p className="text-slate-900 font-semibold text-sm mb-1">{s.title}</p>
-                      <p className="text-slate-500 text-xs leading-relaxed">{s.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* PUMP CURVES TAB */}
-        {activeTab === "curves" && (
-          <div className="space-y-6">
-            <div className="rounded-2xl p-5" style={{ background: "#fff", border: "1px solid #E5E7EB", boxShadow: "0 2px 12px rgba(0,0,0,0.05)" }}>
-              <div className="flex items-center justify-between mb-4 flex-wrap gap-3">
-                <div>
-                  <h3 className="text-slate-900 font-bold text-lg">Live Performance Curves</h3>
-                  <p className="text-slate-500 text-sm">Adjust static head to see operating point shift in real time</p>
-                </div>
-              </div>
-              <PumpCurveChart mode="single" cavitationMode={cavitationMode} systemStaticHead={staticHead} />
-            </div>
-
-            {/* Reading the curves */}
-            <div className="grid sm:grid-cols-2 gap-4">
-              <div className="rounded-2xl p-5" style={{ background: "#fff", border: "1px solid #E5E7EB" }}>
-                <h4 className="text-slate-900 font-bold mb-3">Reading the H-Q Curve</h4>
-                <ul className="space-y-2 text-sm text-slate-600">
-                  <li className="flex gap-2"><span className="text-blue-400 font-bold">→</span> Shutoff head: maximum head at zero flow</li>
-                  <li className="flex gap-2"><span className="text-blue-400 font-bold">→</span> Free delivery: maximum flow at zero head</li>
-                  <li className="flex gap-2"><span className="text-orange-400 font-bold">→</span> Operating point: intersection with system curve</li>
-                  <li className="flex gap-2"><span className="text-indigo-400 font-bold">→</span> BEP: Best Efficiency Point — ideal operating zone</li>
-                </ul>
-              </div>
-              <div className="rounded-2xl p-5" style={{ background: "#fff", border: "1px solid #E5E7EB" }}>
-                <h4 className="text-slate-900 font-bold mb-3">System Curve Shape</h4>
-                <ul className="space-y-2 text-sm text-slate-600">
-                  <li className="flex gap-2"><span className="text-orange-400 font-bold">→</span> Starts at static head (elevation difference)</li>
-                  <li className="flex gap-2"><span className="text-orange-400 font-bold">→</span> Rises parabolically due to friction losses</li>
-                  <li className="flex gap-2"><span className="text-orange-400 font-bold">→</span> Higher static head shifts curve up</li>
-                  <li className="flex gap-2"><span className="text-orange-400 font-bold">→</span> Larger pipe diameter flattens the curve</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* SERIES/PARALLEL TAB */}
-        {activeTab === "config" && (
-          <div className="space-y-6">
-            {/* Mode selector */}
-            <div className="grid grid-cols-3 gap-3">
-              {([
-                { id: "single", label: "Single Pump", icon: "⚙️", desc: "Baseline performance", color: "blue" },
-                { id: "series", label: "2 Pumps in Series", icon: "⬆️", desc: "Double the head", color: "amber" },
-                { id: "parallel", label: "2 Pumps in Parallel", icon: "➡️", desc: "Double the flow", color: "emerald" },
-              ] as const).map(m => (
+    <QuizWorkspacePage
+      currentPath="/pumping"
+      className="process-lab pump-lab"
+      title={t("Pumping systems", "Systèmes de pompage")}
+      subtitle={t(
+        "Study guides  /  Operator lab",
+        "Guides  /  Laboratoire en anglais"
+      )}
+      navigation={
+        <nav
+          className="pl-nav"
+          aria-label={t("Pumping topics", "Sujets de pompage")}
+        >
+          <div className="pl-switch">
+            {steps.map((id, i) => {
+              const [label, Icon] = tabs[i];
+              return (
                 <button
-                  key={m.id}
-                  onClick={() => setPumpMode(m.id)}
-                  className={`p-4 rounded-2xl border-2 text-left transition-all ${
-                    pumpMode === m.id
-                      ? m.color === "blue" ? "border-blue-500 bg-blue-50" : m.color === "amber" ? "border-amber-500 bg-amber-50" : "border-emerald-500 bg-emerald-50"
-                      : "border-slate-200 hover:border-slate-300"
-                  }`}
-                  style={pumpMode !== m.id ? { background: "#fff" } : {}}
+                  key={id}
+                  aria-pressed={id === step}
+                  onClick={() => chooseStep(id)}
                 >
-                  <div className="text-2xl mb-2">{m.icon}</div>
-                  <p className="text-slate-900 font-bold text-sm">{m.label}</p>
-                  <p className="text-slate-500 text-xs mt-1">{m.desc}</p>
+                  <Icon />
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+          <Link className="pl-primary" href={quiz}>
+            <ClipboardCheck />
+            {t("Practice quiz", "Quiz")}
+          </Link>
+        </nav>
+      }
+    >
+      <div className="pl-body">
+        <div ref={top} tabIndex={-1} className="rig-top">
+          {step === "cutaway" && (
+            <div
+              className="rig-views"
+              role="group"
+              aria-label="Equipment views"
+            >
+              {views.map((id, i) => (
+                <button
+                  key={id}
+                  aria-pressed={id === view}
+                  onClick={() => openView(id)}
+                >
+                  <img alt="" src={"/process-lab/rig" + id + ".webp"} />
+                  <span>{labels[i]}</span>
                 </button>
               ))}
             </div>
-
-            {/* Visual schematic */}
-            <div className="rounded-2xl p-5" style={{ background: "#fff", border: "1px solid #E5E7EB" }}>
-              <p className="text-slate-500 text-xs font-semibold uppercase tracking-wide mb-4">Piping Schematic</p>
-              {pumpMode === "single" && (
-                <div className="flex items-center justify-center gap-2 py-4">
-                  <div className="text-slate-500 text-sm">Suction →</div>
-                  <div className="bg-blue-600 border-2 border-blue-400 rounded-xl px-6 py-3 text-white font-bold text-sm">Pump 1</div>
-                  <div className="text-slate-500 text-sm">→ Discharge</div>
-                </div>
-              )}
-              {pumpMode === "series" && (
-                <div className="flex items-center justify-center gap-2 py-4 flex-wrap">
-                  <div className="text-slate-500 text-sm">Suction →</div>
-                  <div className="bg-amber-500 border-2 border-amber-400 rounded-xl px-5 py-3 text-white font-bold text-sm">Pump 1</div>
-                  <div className="text-amber-500 font-bold text-lg">→</div>
-                  <div className="bg-amber-500 border-2 border-amber-400 rounded-xl px-5 py-3 text-white font-bold text-sm">Pump 2</div>
-                  <div className="text-slate-500 text-sm">→ Discharge</div>
-                  <div className="w-full text-center mt-3">
-                    <span className="bg-amber-50 border border-amber-200 text-amber-700 text-xs px-3 py-1 rounded-full">
-                      Outlet of Pump 1 feeds directly into inlet of Pump 2 — heads add together
-                    </span>
-                  </div>
-                </div>
-              )}
-              {pumpMode === "parallel" && (
-                <div className="flex flex-col items-center py-4 gap-2">
-                  <div className="flex items-center gap-2">
-                    <div className="text-slate-500 text-sm">Suction →</div>
-                    <div className="flex flex-col gap-2">
-                      <div className="bg-emerald-600 border-2 border-emerald-400 rounded-xl px-5 py-2 text-white font-bold text-sm">Pump 1</div>
-                      <div className="bg-emerald-600 border-2 border-emerald-400 rounded-xl px-5 py-2 text-white font-bold text-sm">Pump 2</div>
-                    </div>
-                    <div className="text-slate-500 text-sm">→ Common Discharge Header</div>
-                  </div>
-                  <span className="bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs px-3 py-1 rounded-full mt-2">
-                    Both pumps draw from same suction header — flows add together at same head
-                  </span>
-                </div>
-              )}
-            </div>
-
-            {/* Combined curves */}
-            <div className="rounded-2xl p-5" style={{ background: "#fff", border: "1px solid #E5E7EB", boxShadow: "0 2px 12px rgba(0,0,0,0.05)" }}>
-              <h3 className="text-slate-900 font-bold text-lg mb-4">Combined Performance Curves</h3>
-              <PumpCurveChart mode={pumpMode} cavitationMode={cavitationMode} systemStaticHead={staticHead} />
-            </div>
-
-            {/* Affinity Laws Calculator */}
-            <div className="rounded-2xl p-5" style={{ background: "#fff", border: "1px solid #E5E7EB", boxShadow: "0 2px 12px rgba(0,0,0,0.05)" }}>
-              <h3 className="text-slate-900 font-bold text-lg mb-1">Affinity Laws Calculator</h3>
-              <p className="text-slate-500 text-sm mb-5">Predict pump performance after a speed change (e.g., VFD adjustment)</p>
-              <div className="grid sm:grid-cols-2 gap-6">
-                <div className="space-y-4">
-                  <h4 className="text-slate-700 font-semibold text-sm">Known Conditions (Speed N₁)</h4>
-                  <div className="space-y-3">
-                    <div>
-                      <label className="text-slate-500 text-xs block mb-1">Speed N₁ (rpm): <span className="text-slate-900 font-bold">{n1}</span></label>
-                      <input type="range" min={800} max={3600} step={50} value={n1} onChange={e => setN1(Number(e.target.value))} className="w-full accent-blue-500" />
-                    </div>
-                    <div>
-                      <label className="text-slate-500 text-xs block mb-1">Flow Q₁ (L/s): <span className="text-slate-900 font-bold">{q1}</span></label>
-                      <input type="range" min={10} max={140} step={5} value={q1} onChange={e => setQ1(Number(e.target.value))} className="w-full accent-blue-500" />
-                    </div>
-                    <div>
-                      <label className="text-slate-500 text-xs block mb-1">Head H₁ (m): <span className="text-slate-900 font-bold">{h1}</span></label>
-                      <input type="range" min={5} max={60} step={1} value={h1} onChange={e => setH1(Number(e.target.value))} className="w-full accent-blue-500" />
-                    </div>
-                    <div>
-                      <label className="text-slate-500 text-xs block mb-1">New Speed N₂ (rpm): <span className="text-slate-900 font-bold">{n2}</span></label>
-                      <input type="range" min={800} max={3600} step={50} value={n2} onChange={e => setN2(Number(e.target.value))} className="w-full accent-purple-500" />
-                    </div>
-                  </div>
-                </div>
-                <div className="rounded-xl p-5 space-y-4" style={{ background: "#F8FAFC", border: "1px solid #E5E7EB" }}>
-                  <h4 className="text-slate-700 font-semibold text-sm">Predicted Conditions (Speed N₂ = {n2} rpm)</h4>
-                  <div className="space-y-3">
-                    {[
-                      { label: "New Flow Q₂", value: `${q2} L/s`, formula: `Q₁ × (N₂/N₁) = ${q1} × ${ratio.toFixed(2)}`, color: "#3B82F6" },
-                      { label: "New Head H₂", value: `${h2} m`, formula: `H₁ × (N₂/N₁)² = ${h1} × ${ratio.toFixed(2)}²`, color: "#A78BFA" },
-                      { label: "Power Ratio P₂/P₁", value: `${p2Ratio}×`, formula: `(N₂/N₁)³ = ${ratio.toFixed(2)}³`, color: "#F59E0B" },
-                    ].map(r => (
-                      <div key={r.label} className="rounded-lg p-3" style={{ background: "#fff", border: "1px solid #E5E7EB" }}>
-                        <div className="flex justify-between items-start">
-                          <span className="text-slate-500 text-xs">{r.label}</span>
-                          <span className="font-black text-lg" style={{ color: r.color }}>{r.value}</span>
-                        </div>
-                        <p className="text-slate-500 text-xs mt-1 font-mono">{r.formula}</p>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="rounded-lg p-3" style={{ background: "#EFF6FF", border: "1px solid #BFDBFE" }}>
-                    <p className="text-blue-600 text-xs font-semibold mb-1">Speed Ratio</p>
-                    <p className="text-blue-900 font-bold text-lg">{ratio.toFixed(3)}</p>
-                    <p className="text-blue-700 text-xs">N₂/N₁ = {n2}/{n1}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* EXAM TIPS TAB */}
-        {activeTab === "tips" && (
-          <div className="space-y-5">
-            <div className="rounded-2xl p-5 mb-2" style={{ background: "#EFF6FF", border: "1px solid #BFDBFE", borderLeft: "4px solid #1D4ED8" }}>
-              <p className="text-blue-700 text-sm leading-relaxed">
-                <span className="font-bold text-blue-800">Pumping systems</span> are heavily tested across all Ontario certification levels. Class 1–2 exams focus on TDH calculations and pump selection; Class 3–4 exams add VFD operation, pump troubleshooting, and system curve analysis. The Affinity Laws appear on virtually every Class 2+ exam.
-              </p>
-            </div>
-            {EXAM_TIPS.map(section => {
-              const c = colorMap[section.color];
-              return (
-                <div key={section.category} className={`${c.bg} border ${c.border} rounded-2xl p-5`}>
-                  <h3 className={`font-bold text-lg mb-4 ${c.text}`}>{section.category}</h3>
-                  <div className="space-y-3">
-                    {section.tips.map((tip, i) => (
-                      <div key={i} className="flex gap-3 items-start">
-                        <span className={`text-xs font-bold px-2 py-0.5 rounded ${c.badge} flex-shrink-0 mt-0.5`}>
-                          {i + 1}
-                        </span>
-                        <div className="flex-1">
-                          <p className={`text-sm ${c.text}`}>{tip.q}</p>
-                          <code className="text-xs text-slate-500 font-mono mt-1 block">{tip.formula}</code>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-
-            {/* Ontario context box */}
-            <div className="rounded-2xl p-5" style={{ background: "#fff", border: "1px solid #E5E7EB", boxShadow: "0 2px 12px rgba(0,0,0,0.05)" }}>
-              <div className="text-blue-600 text-xs font-semibold uppercase tracking-wide mb-1">Exam guidance · Ontario context</div>
-              <h3 className="text-slate-900 font-bold text-lg mb-4">Common pumping-system references</h3>
-              <div className="grid sm:grid-cols-2 gap-4">
-                {[
-                  { reg: "Standby power", desc: "Review the applicable requirements and the facility's redundancy design basis." },
-                  { reg: "Alarms and overflow response", desc: "Know the local wet-well alarm, escalation and emergency-response procedures." },
-                  { reg: "Peak-flow capacity", desc: "Compare duty-point capacity with the current approved design and operating criteria." },
-                  { reg: "Installation standards", desc: "Use the standards named in the current design documents and equipment manuals." },
-                ].map(r => (
-                  <div key={r.reg} className="rounded-xl p-4" style={{ background: "#F8FAFC", border: "1px solid #E5E7EB" }}>
-                    <p className="text-blue-600 text-xs font-semibold mb-1">{r.reg}</p>
-                    <p className="text-slate-600 text-sm">{r.desc}</p>
-                  </div>
+          )}
+          {step === "tips" ? (
+            <>
+              <Affinity us={us} />
+              <div className="rig-notes">
+                {notes.map(([n, label, detail]) => (
+                  <article className="pl-card" key={n}>
+                    <span className="pl-tag">Exam point {n}</span>
+                    <h3>{label}</h3>
+                    <p>{detail}</p>
+                  </article>
                 ))}
               </div>
-              <p className="text-slate-500 text-xs mt-4">Confirm current requirements against official legislation, design standards and your facility procedures.</p>
-            </div>
+            </>
+          ) : (
+            <>
+              <div className="pl-grid">
+                {step === "curves" ? (
+                  chart
+                ) : (
+                  <Scene
+                    key={view}
+                    plant="field"
+                    unit="pump"
+                    rig={{
+                      view,
+                      name: viewNames[view],
+                      labels: details[view].map(i => i[0]),
+                      anchors: pins[view],
+                    }}
+                    selected={part}
+                    frame={{
+                      cut,
+                      paused,
+                      layer: 0,
+                      drop: -1,
+                      flow: 6000,
+                      rigState: {
+                        ...s,
+                        flow: v.flow,
+                        head: v.head,
+                        suctionLoss: v.suctionLoss,
+                        cavitating: v.cavitating,
+                      },
+                    }}
+                    onPin={inspect}
+                    onLayer={noop}
+                    onPause={() => pause(!paused)}
+                    onCut={c => {
+                      setCut(c);
+                      if (!c) pick(null);
+                    }}
+                    home={noop}
+                    onMarkers={noop}
+                    highlight={hover}
+                    onHighlight={highlight}
+                  />
+                )}
+                <div className="rig-side" ref={article} tabIndex={-1}>
+                  {info && step !== "curves" ? (
+                    <>
+                      <button
+                        className="pl-text rig-back"
+                        onClick={() => {
+                          pick(null);
+                          if (window.innerWidth <= 880) bring(top);
+                        }}
+                      >
+                        <ArrowLeft />
+                        Station controls
+                        <X />
+                      </button>
+                      {lesson}
+                    </>
+                  ) : (
+                    controls
+                  )}
+                </div>
+              </div>
+              <Readings s={s} us={us} />
+              {step === "config" && <Compare {...state} />}
+              {step === "curves" ? (
+                <div className="pl-card rig-study">
+                  <MathNotes s={s} us={us} />
+                  <Affinity us={us} />
+                </div>
+              ) : (
+                <div className="rig-lower">
+                  {info ? (
+                    controls
+                  ) : step === "config" ? (
+                    <div className="pl-card">
+                      <MathNotes s={s} us={us} />
+                    </div>
+                  ) : (
+                    lesson
+                  )}
+                  {chart}
+                </div>
+              )}
+            </>
+          )}
+        </div>
+        <div className="pl-card rig-track">
+          <div className="pl-row">
+            {(step === "tips" ||
+              step === "curves" ||
+              (step === "config" && !info)) &&
+              status}
+            <span>
+              {progress.record.completedStepIds.length} / 4{" "}
+              {t("complete", "terminés")}
+            </span>
+            {step === "curves" && tutorLink}
+            <button
+              className="pl-text"
+              aria-expanded={checking}
+              aria-controls="pump-check"
+              onClick={() => check(!checking)}
+            >
+              {checking
+                ? t("Close question", "Fermer la question")
+                : t("Practise this topic", "Exercice ciblé")}
+            </button>
+            <button
+              className="pl-text"
+              aria-pressed={progress.isCurrentComplete}
+              onClick={() => progress.toggleComplete(step)}
+            >
+              <CheckCircle2 />
+              {progress.isCurrentComplete
+                ? t("Completed", "Terminé")
+                : t("Mark complete", "Marquer comme terminé")}
+            </button>
           </div>
-        )}
-      </main>
-    </div>
+          <div className="pl-row">
+            {tab > 0 && (
+              <button
+                className="pl-icon"
+                aria-label="Previous topic"
+                onClick={() => chooseStep(steps[tab - 1], true)}
+              >
+                <ChevronLeft />
+              </button>
+            )}
+            {tab < 3 ? (
+              <button
+                className="pl-primary"
+                onClick={() => chooseStep(steps[tab + 1], true)}
+              >
+                {tabs[tab + 1][0]}
+                <ArrowRight />
+              </button>
+            ) : (
+              <Link className="pl-primary" href={quiz}>
+                Start quiz
+                <ArrowRight />
+              </Link>
+            )}
+          </div>
+        </div>
+        <div id="pump-check" hidden={!checking}>
+          {checking && (
+            <div className="pl-card rig-question" lang="en">
+              <Suspense fallback={fallback}>
+                <StudyQuestions
+                  key={step}
+                  pool={[GUIDE_CHECKS[guide][step]]}
+                  topics={[checkpoint]}
+                  title={checkpoint}
+                  retry="Try again"
+                />
+              </Suspense>
+            </div>
+          )}
+        </div>
+        <Diagnostics us={us} apply={apply} />
+        <section className="pl-card rig-links">
+          <div className="pl-row">
+            <a href={link("/guides")}>
+              <ArrowLeft /> {t("All study guides", "Tous les guides")}
+            </a>
+            <a href={link("/distribution-guide")}>Water distribution</a>
+            <a href={link("/collection-guide")}>Wastewater collection</a>
+            <a href={link("/process-lab")}>
+              Treatment lab
+              <ArrowRight />
+            </a>
+          </div>
+          {practice}
+          <LabIdentityBoundary onRetire={() => ask(false)}>
+            <GuideStudyRecording
+              preferredCourse={tutorCourse?.courseKey}
+              topic={"Pumping systems · " + checkpoint}
+              unitsCompleted={progress.record.completedStepIds.length}
+            />
+            {tutor && (
+              <Suspense fallback={fallback}>
+                <Tutor
+                  question={null}
+                  userAnswer={null}
+                  history={[]}
+                  patternMode={false}
+                  examType={
+                    tutorCourse?.courseKey ??
+                    (us ? "us-class1-water" : "class1-water")
+                  }
+                  onClose={() => ask(false)}
+                  lab={{
+                    focus: {
+                      unit: "pump",
+                      flow: 6000,
+                      us,
+                      pumping: { ...s, view, index: part ?? undefined },
+                    },
+                    title: "Pumping systems",
+                    label: info?.[0] ?? viewNames[view],
+                    introduction: info?.[1] ?? description,
+                  }}
+                />
+              </Suspense>
+            )}
+          </LabIdentityBoundary>
+        </section>
+        <p className="rig-disclaimer">
+          {sessionOnly ? "Progress is saved for this session only. " : ""}
+          Simulated water station ·{" "}
+          {us ? "US units. The instrument face reads L/s." : "SI units."} Speed
+          and travel are slowed for study. Curves show nominal performance
+          without cavitation losses. Always follow approved site procedures.
+        </p>
+      </div>
+    </QuizWorkspacePage>
   );
 }

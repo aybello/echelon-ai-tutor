@@ -26,6 +26,12 @@ import { posterPins } from "./posters";
 import type { Frame, mount } from "./renderer";
 
 type Props = {
+  rig?: {
+    view: import("@shared/pumpLessons").View;
+    name: string;
+    labels: string[];
+    anchors: [number, number][];
+  };
   camera?: { current: { az: number; el: number; zoom: number } | null };
   plant: PathKey;
   unit?: UnitId;
@@ -42,6 +48,7 @@ type Props = {
 };
 export default function Scene({
   plant,
+  rig,
   camera,
   unit,
   selected,
@@ -63,9 +70,11 @@ export default function Scene({
   const [large, expand] = useState(false);
   const full = useRef<HTMLButtonElement>(null);
   const latest = useRef(frame);
-  const labels = unit
-    ? parts[unit].map(row => row[0])
-    : paths[plant].map(id => lessonFor(id)[0]);
+  const labels = rig
+    ? rig.labels
+    : unit
+      ? parts[unit].map(row => row[0])
+      : paths[plant].map(id => lessonFor(id)[0]);
   const live = status === "live";
   const still = unit ?? (plant === "field" ? undefined : plant);
   useLayoutEffect(() => {
@@ -87,10 +96,21 @@ export default function Scene({
       return;
     }
     cv.addEventListener("webglcontextlost", fallback);
-    import("./renderer")
-      .then(({ mount }) => {
+    const view = rig?.view;
+    Promise.all([
+      import("./renderer"),
+      view ? import("../pumping/models") : null,
+    ])
+      .then(([{ mount }, assembly]) => {
         if (cancelled) return;
-        const scene = mount(cv, plant, unit, latest.current, camera);
+        const scene = mount(
+          cv,
+          plant,
+          unit,
+          latest.current,
+          camera,
+          view && assembly ? assembly.models[view]() : undefined
+        );
         api.current = scene;
         if (scene.markers) onMarkers(scene.markers);
         setStatus("live");
@@ -102,7 +122,7 @@ export default function Scene({
       api.current?.destroy();
       api.current = null;
     };
-  }, [unit, plant, onMarkers, camera]);
+  }, [unit, plant, onMarkers, camera, rig?.view]);
   useEffect(() => {
     if (!large) return;
     const el = panel.current!,
@@ -170,7 +190,12 @@ export default function Scene({
         aria-label={large ? zoomText : undefined}
       >
         <div className="pl-top">
-          {unit ? (
+          {rig ? (
+            <b>
+              <Box />
+              {rig.name}
+            </b>
+          ) : unit ? (
             <button className="pl-icon" onClick={home}>
               <ArrowLeft />
               {plant === "field"
@@ -220,21 +245,27 @@ export default function Scene({
         <div className="pl-view">
           {!live && (
             <img
-              src={"/process-lab/" + (unit ?? plant) + ".webp"}
+              src={
+                "/process-lab/" +
+                (rig ? "rig" + rig.view : (unit ?? plant)) +
+                ".webp"
+              }
               alt={
-                unit
-                  ? lessonFor(unit)[0]
-                  : municipal
-                    ? networkTitle
-                    : plant === "water"
-                      ? "Drinking water plant"
-                      : "Wastewater plant"
+                rig
+                  ? rig.name
+                  : unit
+                    ? lessonFor(unit)[0]
+                    : municipal
+                      ? networkTitle
+                      : plant === "water"
+                        ? "Drinking water plant"
+                        : "Wastewater plant"
               }
             />
           )}
           {status === "still" && still && !tracing && (
             <div className="pl-poster">
-              {posterPins[still].map(([x, y], i) => (
+              {(rig?.anchors ?? posterPins[still]).map(([x, y], i) => (
                 <button
                   key={i}
                   className={
@@ -302,7 +333,7 @@ export default function Scene({
               </>
             ) : status === "loading" ? (
               t("Loading 3D…", "Chargement…")
-            ) : municipal ? (
+            ) : municipal || rig ? (
               t("Reference view · normal conditions", "Vue fixe · état normal")
             ) : (
               t("Still view · select a part", "Vue fixe · choisissez un repère")

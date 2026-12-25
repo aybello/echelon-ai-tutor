@@ -370,13 +370,13 @@ const STANDALONE_HUBS: StudyUtilityPageMeta[] = [
     path: "/pumping",
     title: "Water & Wastewater Pumping Systems Guide | Echelon Institute",
     description:
-      "Interactive centrifugal pump guide — anatomy, performance curves, cavitation, series/parallel operation — with topic-linked practice questions.",
+      "Explore a 3D pump station, compare single, parallel and series operation, investigate faults and practise pump calculations.",
     h1: "Interactive Pumping Systems Guide",
     changefreq: "monthly",
     priority: "0.7",
     bodyHtml: `
       <h2>Centrifugal Pumps, End to End</h2>
-      <p>Explore centrifugal pump anatomy, performance curves, cavitation behaviour, NPSH, and series/parallel configurations used in Ontario and WPI-aligned water and wastewater facilities using interactive diagrams and topic-linked practice.</p>
+      <p>Trace a pump station, inspect the impeller, drive and discharge line, and change the speed and static lift. Compare head, efficiency and net positive suction head on interactive curves before working through four fault investigations and an exam-style practice quiz.</p>
       <p><a href="${SITE_URL}/distribution-guide">Continue to distribution</a> or <a href="${SITE_URL}/collection-guide">explore lift stations in the collection guide</a>.</p>
     `,
   },
