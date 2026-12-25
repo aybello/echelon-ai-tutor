@@ -1,16 +1,26 @@
 import { regionalDiscoverySearch, siteForHostname } from "@shared/sitePolicy";
+import { resolveCourseKey } from "@shared/courseRegistry";
 import { readUSStudyContext } from "@shared/usStudyContext";
 
-/** Preserve just the public US finder context, never arbitrary link parameters. */
+/** Preserve allowlisted course/region context, never arbitrary link parameters. */
 export function guideNavigation(search: string, hostname?: string) {
-  const isUS = readUSStudyContext(search).isUS || siteForHostname(hostname)?.region === "US";
+  const source = new URLSearchParams(search);
+  const courseHints = source.getAll("course");
+  const candidate = courseHints.length === 1 ? resolveCourseKey(courseHints[0]) : undefined;
+  const originCourse = candidate?.isActive && candidate.track !== "construction-electrician"
+    ? candidate : undefined;
+  const hostOrHintUS = readUSStudyContext(search).isUS || siteForHostname(hostname)?.region === "US";
+  const isUS = originCourse && originCourse.examFamily !== "western"
+    ? originCourse.provinceOrRegion === "united-states"
+    : hostOrHintUS;
   const context = new URLSearchParams(isUS ? regionalDiscoverySearch("/guides", search) : "");
   if (isUS) context.set("country", "US");
+  if (originCourse) context.set("course", originCourse.courseKey);
   const link = (route: string, resume = false, step?: string) => {
     const query = new URLSearchParams(context);
     if (resume || step) query.set("resume", "1");
     if (step) query.set("step", step);
     return query.size ? route + "?" + query : route;
   };
-  return { isUS, link, state: readUSStudyContext(context.toString()).state };
+  return { isUS, link, state: readUSStudyContext(context.toString()).state, originCourse };
 }

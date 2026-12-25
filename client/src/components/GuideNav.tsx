@@ -39,7 +39,7 @@ export default function GuideNav({ guideId, currentStepId, currentStepLabel, tot
   const progress = useGuideProgress(guideId, totalSteps, currentStepId);
   const { jurisdiction, level } = progress.preferences;
   const search = useSearch();
-  const { isUS, state, link } = guideNavigation(search, typeof window === "undefined" ? undefined : window.location.hostname);
+  const { isUS, state, link, originCourse } = guideNavigation(search, typeof window === "undefined" ? undefined : window.location.hostname);
   const [selection, setSelection] = useState("");
   const [checking, setChecking] = useState(false);
   const rail = useRef<HTMLDivElement>(null);
@@ -55,7 +55,10 @@ export default function GuideNav({ guideId, currentStepId, currentStepLabel, tot
     : getAllCourses().find(c => c.isActive && c.quizPath === getPracticePath(guide.stream, jurisdiction, level));
   const labContext = new URLSearchParams(search);
   if (isUS) labContext.set("stream", guide.stream);
-  const lab = labLink(labContext.toString(), { unit: guideUnit(guideId, currentStepId), course: course?.courseKey, us: isUS });
+  // The guide's practice picker is independent of the pass that opened the lab.
+  // Keep that originating pass across a related-unit guide and its return link.
+  const labCourse = originCourse ?? course;
+  const lab = labLink(labContext.toString(), { unit: guideUnit(guideId, currentStepId), course: labCourse?.courseKey, us: isUS });
   const path = course && (isUS ? usCourseHref(course, "practice", state?.code) : course.quizPath);
   const inventory = trpc.quiz.getBankMeta.useQuery(
     { bankKey: course?.questionBankKey ?? "" }, { enabled: !!path, staleTime: 60_000, retry: 1 },
@@ -68,7 +71,7 @@ export default function GuideNav({ guideId, currentStepId, currentStepLabel, tot
   const bookmark = progress.isCurrentBookmarked ? t("Remove bookmark", "Retirer le signet") : t("Bookmark this topic", "Enregistrer ce sujet");
 
   return <section className="guide-nav learning-redesign" aria-label={t("Process guides navigation", "Navigation des guides")}>
-    <GuideStudyRecording preferredCourse={course?.courseKey} topic={currentStepLabel} unitsCompleted={progress.record.completedStepIds.length} />
+    <GuideStudyRecording preferredCourse={labCourse?.courseKey} topic={currentStepLabel} unitsCompleted={progress.record.completedStepIds.length} />
     <div className="guide-nav__top">
       <Link href={link("/guides")} className="guide-nav__hub-label"><LayoutGrid size={17} aria-hidden />{t("All guides", "Tous les guides")}</Link>
       <div className="guide-nav__rail" lang="en" ref={rail}>

@@ -9,6 +9,7 @@ let html: string;
 const modules: Record<string, string> = {
   "@/hooks/usePageMeta": "export const usePageMeta=()=>{};",
   "./SiteNav": "export default ()=>null;",
+  "@/components/SiteNav": "export default ()=>null;",
   "@/components/processLab/Scene": 'export default ({selected,onPin})=><div><button onClick={()=>onPin(1)}>Select part</button><span>Selected part {selected}</span></div>;',
   "@/components/TutorAssistantMessage": 'export const preloadTutorMarkdown=async()=>{}; export const TutorAssistantMessage=({content})=><span>{content}</span>;',
 };
@@ -20,17 +21,19 @@ beforeAll(async () => {
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import {createRoot} from 'react-dom/client';
       import {QueryClient,QueryClientProvider} from '@tanstack/react-query';
+      import {Route,Switch} from 'wouter';
       import {getQueryKey} from '@trpc/react-query';
       import {trpc} from '@/lib/trpc';
       import {createAppTrpcLinks} from '@/lib/trpcLinks';
       import {SiteLanguageProvider} from '@/lib/siteLanguage';
       import Page from '@/pages/ProcessLab';
+      import Process from '@/pages/Process';
       const cache=new QueryClient({defaultOptions:{queries:{retry:false,staleTime:Infinity}}});
       cache.setQueryData(getQueryKey(trpc.access.auditMyEntitlements),{identityType:'otp',email:'stale@example.test',accessibleCourses:[{courseKey:'class1-water',displayName:'Stale private course'}]});
       const client=trpc.createClient({links:createAppTrpcLinks()});
       const root=createRoot(document.getElementById('root'));
       window.unmountLab=()=>root.unmount();
-      root.render(<trpc.Provider client={client} queryClient={cache}><QueryClientProvider client={cache}><SiteLanguageProvider><Page/></SiteLanguageProvider></QueryClientProvider></trpc.Provider>);
+      root.render(<trpc.Provider client={client} queryClient={cache}><QueryClientProvider client={cache}><SiteLanguageProvider><Switch><Route path="/process" component={Process}/><Route path="/process-lab" component={Page}/></Switch></SiteLanguageProvider></QueryClientProvider></trpc.Provider>);
     ` },
     plugins: [{ name: "lab-identity-fixture", setup(builder) {
       builder.onResolve({ filter: /^(?:@\/|\.\/SiteNav$)/ }, args => Object.hasOwn(modules, args.path)
@@ -46,12 +49,13 @@ afterAll(async () => { await browser?.close(); });
 
 type Scenario = "normal" | "access" | "chat" | "failed-start" | "delayed-start";
 async function fixture(scenario: Scenario, search: string, run: (page: Page) => Promise<void>) {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, serviceWorkers: "block", reducedMotion: "reduce" });
-  page.setDefaultTimeout(6000);
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block", reducedMotion: "reduce" });
+  context.setDefaultTimeout(6000);
   const errors: string[] = [];
-  page.on("pageerror", error => errors.push(error.message));
+  context.on("page", page => page.on("pageerror", error => errors.push(error.message)));
+  const page = await context.newPage();
   try {
-    await page.addInitScript(scenario => {
+    await context.addInitScript(scenario => {
       const w = window as any;
       const state: any = w.labFixture = { owner: "A", calls: [], held: [], timers: new Map() };
       const interval = window.setInterval.bind(window);
@@ -91,12 +95,13 @@ async function fixture(scenario: Scenario, search: string, run: (page: Page) => 
         return new Response(JSON.stringify(batch ? responses : responses[0]), {headers:{"content-type":"application/json"}});
       };
     }, scenario);
-    await page.route("**/*", route => route.request().isNavigationRequest()
+    // Context routing also intercepts the first request of GuideNav's real new tab.
+    await context.route("**/*", route => route.request().isNavigationRequest()
       ? route.fulfill({ body: html, contentType: "text/html" }) : route.abort());
     await page.goto("https://echelonpass.com/process-lab?" + search);
     await run(page);
   } finally {
-    await page.close();
+    await context.close();
     expect(errors).toEqual([]);
   }
 }
@@ -250,3 +255,50 @@ it("keeps Quebec origin, preferred course and return links on the US host withou
     expect((await calls(page)).filter(c => c.path.startsWith("tutor."))).toEqual([]);
   });
 }, 20000);
+
+for (const { course, unit, step, label } of [
+  { course: "class3-water-dist", unit: "tower", step: "distribution", label: "Distribution" },
+  { course: "qc-opa", unit: "contact", step: "disinfection", label: "Disinfection" },
+]) {
+  it(`preserves ${course} study preference and tutor eligibility through the real Study guide and new-tab lab return on the US host`, async () => {
+    await fixture("normal", `unit=${unit}&course=${course}&country=US&state=NY&session=private-session&return=%2Faccount`, async page => {
+      await expect.poll(() => page.getByRole("combobox", {name:"Study-hours course"}).inputValue()).toBe(course);
+      await Promise.all([
+        page.waitForURL(url => url.pathname === "/process"),
+        page.getByRole("link", {name:"Study guide",exact:true}).click(),
+      ]);
+      const guideURL = new URL(page.url());
+      expect(Object.fromEntries(guideURL.searchParams)).toEqual({course, resume:"1", step});
+      await page.getByRole("region", {name:"Process guides navigation"}).waitFor();
+      expect(await page.locator(".guide-nav__progress strong").innerText()).toBe(label);
+      await expect.poll(() => page.getByRole("combobox", {name:"Study-hours course"}).inputValue()).toBe(course);
+      // Origin attribution is separate from the guide's ordinary practice picker.
+      expect(await page.getByRole("combobox", {name:"Exam jurisdiction",exact:true}).count()).toBe(1);
+      expect(await page.getByRole("combobox", {name:"Practice course",exact:true}).count()).toBe(0);
+
+      const returnLink = page.getByRole("link", {name:/^3D process lab/});
+      expect(await returnLink.getAttribute("target")).toBe("_blank");
+      const [returned] = await Promise.all([page.waitForEvent("popup"), returnLink.click()]);
+      await returned.waitForLoadState("domcontentloaded");
+      const returnURL = new URL(returned.url());
+      expect(returnURL.origin).toBe("https://echelonpass.com");
+      expect(returnURL.pathname).toBe("/process-lab");
+      expect(Object.fromEntries(returnURL.searchParams)).toEqual({course, unit, plant:"water"});
+      await expect.poll(() => returned.getByRole("combobox", {name:"Study-hours course"}).inputValue()).toBe(course);
+      await returned.getByRole("button", {name:"Select part"}).click();
+      await expect.poll(async () => (await calls(returned)).filter(c => c.path === "training.start").length).toBe(1);
+      expect((await calls(returned)).find(c => c.path === "training.start").input.courseKey).toBe(course);
+      if (course === "qc-opa") {
+        expect(await returned.getByRole("button", {name:"Ask AI Tutor",exact:true}).count()).toBe(0);
+        expect(await returned.getByText("Use your course for French tutoring.", {exact:true}).count()).toBe(1);
+        expect((await calls(returned)).filter(c => c.path.startsWith("tutor."))).toEqual([]);
+      } else {
+        await startChat(returned, "Explain the tower after returning from the guide");
+        await returned.getByText("A private delayed reply", {exact:true}).waitFor();
+        expect((await calls(returned)).find(c => c.path === "tutor.chat").input).toMatchObject({
+          examType:course, processLab:{unit, us:false},
+        });
+      }
+    });
+  }, 20000);
+}
