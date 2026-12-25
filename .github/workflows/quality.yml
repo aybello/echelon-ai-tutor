@@ -9,15 +9,17 @@ on:
 permissions:
   contents: read
 
+env:
+  DOTENV_CONFIG_PATH: /dev/null
+
 jobs:
-  validate:
+  checks:
     runs-on: ubuntu-latest
     timeout-minutes: 65
-    env:
-      DOTENV_CONFIG_PATH: /dev/null
+    env: &database-env
       ECHELON_TEST_DATABASE: I_UNDERSTAND_THIS_IS_A_DISPOSABLE_LOCAL_DATABASE
     services:
-      mysql:
+      mysql: &mysql
         image: mysql:8.4
         env:
           MYSQL_ROOT_PASSWORD: root
@@ -29,25 +31,20 @@ jobs:
           --health-interval=10s
           --health-timeout=5s
           --health-retries=12
-      mailpit:
-        image: axllent/mailpit:v1.31.0
-        env:
-          MP_SMTP_AUTH_ACCEPT_ANY: "1"
-          MP_SMTP_AUTH_ALLOW_INSECURE: "1"
-          MP_DISABLE_VERSION_CHECK: "1"
-        ports:
-          - 1025:1025
-          - 8025:8025
     steps:
-      - uses: actions/checkout@v7
+      - &checkout
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
+      - &pnpm
+        uses: pnpm/action-setup@v6
+      - &node
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - &dependencies
+        run: pnpm install --frozen-lockfile
       - name: Exercise test safety boundary without inherited credentials
         run: env -i PATH="$PATH" HOME="$HOME" node --test scripts/test-safety.test.mjs
       - name: Verify enforced dependency guardrails
@@ -151,12 +148,118 @@ jobs:
           pnpm 309a:validate:full
           pnpm 309a:validate-package
           pnpm 309a:import:dry-run
-      - run: pnpm db:verify-migrations
-      - name: Verify clean baseline and forward-only upgrade path
-        shell: bash
+      - &clean
+        name: Verify tests left tracked sources unchanged
+        run: test -z "$(git status --porcelain --untracked-files=no)"
+
+  # Keep the memory-intensive engine isolated from the general Vitest pool.
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - *checkout
+      - *pnpm
+      - *node
+      - *dependencies
+      # Overlay receipt validation materializes the growing committed corpus.
+      # Size the Node CLI heap, not NODE_OPTIONS (reserved by test-safety), and
+      # bound this group to one worker instead of multiplying peak engine RSS.
+      - name: Engine and interactive router tests (one bounded worker)
+        run: >-
+          node --max-old-space-size=8192 --require ./scripts/test-safety.cjs ./node_modules/vitest/vitest.mjs run --maxWorkers 1 --minWorkers 1
+          server/interactiveContent/engine
+          server/interactiveRouter.test.ts
+          server/interactiveProgress.router.test.ts
         env:
-          MIGRATION_APPROVED: APPLY_FORWARD_MIGRATIONS
-          MIGRATION_BACKUP_CONFIRMED: BACKUP_VERIFIED
+          NODE_ENV: test
+          TSX_DISABLE_CACHE: "1"
+          JWT_SECRET: test-only-not-for-production
+      - name: US wastewater bank and regional draw checks
+        run: env -i PATH="$PATH" HOME=/tmp NODE_ENV=test node --require ./scripts/test-safety.cjs --import tsx --test scripts/audit-us-wastewater.test.mjs
+      # The course PR can be reviewed before the companion mock formats land.
+      # Always require the combined checks on main and on manual release runs.
+      - name: US catalogue, release inventory and private review checks
+        if: github.base_ref != 'codex/us-operator-release-checks' || hashFiles('docs/us-launch/us-format-review-2026-12.json') != ''
+        run: env -i PATH="$PATH" HOME=/tmp NODE_ENV=test node --require ./scripts/test-safety.cjs --import tsx --test scripts/us-launch/*.test.mjs
+      - *clean
+
+  # Each runner discovers the same suite. Vitest partitions files before scheduling workers.
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ["1/4", "2/4", "3/4", "4/4"]
+    steps:
+      - *checkout
+      - *pnpm
+      - *node
+      - *dependencies
+      - &chromium
+        name: Install the browser-test runtime for Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Deterministic unit and acceptance tests
+        run: >-
+          node --require ./scripts/test-safety.cjs ./node_modules/vitest/vitest.mjs run --maxWorkers 2 --minWorkers 1
+          --shard=${{ matrix.shard }}
+          --exclude '**/*.integration.test.ts'
+          --exclude '**/*.mysql.test.ts'
+          --exclude '**/mysql.test.ts'
+          --exclude 'server/interactiveContent/engine/**'
+          --exclude server/interactiveRouter.test.ts
+          --exclude server/interactiveProgress.router.test.ts
+          --exclude server/_core/access.test.ts
+          --exclude server/accessService.test.ts
+          --exclude server/emailOtp.test.ts
+          --exclude server/ki001.otp.test.ts
+          --exclude server/purchase.flow.test.ts
+          --exclude server/subscription.flow.test.ts
+          --exclude server/org.teams.test.ts
+          --exclude server/quiz.serverScoring.test.ts
+          --exclude server/exam.submitMock.test.ts
+          --exclude server/stripe/individualExamPass.test.ts
+          --exclude server/stripe/validateOneTimeCheckout.test.ts
+          --exclude server/stripe/webhook.handler.test.ts
+          --exclude server/webhook.integration.test.ts
+          --exclude server/flashcardReliability.integration.test.ts
+          --exclude server/trainingRouter.integration.test.ts
+          --exclude server/learnerReliability.integration.test.ts
+          --exclude server/wpiBlueprintRelease.integration.test.ts
+          --exclude server/courseReporting.integration.test.ts
+          --exclude server/practicePaging.integration.test.ts
+          --exclude server/learnerBankModules.integration.test.ts
+          --exclude server/billingJobs.integration.test.ts
+          --exclude server/examDateRecords.integration.test.ts
+          --exclude server/ceuLearning.integration.test.ts
+          --exclude server/blogWorkflow.integration.test.ts
+          --exclude server/jobBoardReliability.integration.test.ts
+        env:
+          NODE_ENV: test
+          JWT_SECRET: test-only-not-for-production
+          STRIPE_SECRET_KEY: sk_test_ci_placeholder
+          SMTP_HOST: 127.0.0.1
+          SMTP_PORT: "587"
+          SMTP_USER: test@example.com
+          SMTP_PASS: test-only-placeholder
+      - *clean
+
+  # Keep the upgrade rehearsals and all tests that reset this schema in order.
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    env: *database-env
+    services:
+      mysql: *mysql
+    steps:
+      - *checkout
+      - *pnpm
+      - *node
+      - *dependencies
+      - run: pnpm db:verify-migrations
+      - &baseline
+        name: Initialize and verify the disposable database
+        shell: bash
         run: |
           pnpm exec drizzle-kit export --dialect mysql --schema ./drizzle/schema.ts \
             | sed '/^Reading schema files:/d; /^\/.*schema.ts$/d' \
@@ -166,7 +269,12 @@ jobs:
 
           DATABASE_URL=mysql://root:root@127.0.0.1:3306/echelon_ci \
             pnpm db:verify-schema --strict
-
+      - name: Verify clean baseline and forward-only upgrade path
+        shell: bash
+        env:
+          MIGRATION_APPROVED: APPLY_FORWARD_MIGRATIONS
+          MIGRATION_BACKUP_CONFIRMED: BACKUP_VERIFIED
+        run: |
           mysql --protocol=tcp -h 127.0.0.1 -P 3306 -uroot -proot \
             -e "CREATE DATABASE echelon_upgrade_ci"
           mysql --protocol=tcp -h 127.0.0.1 -P 3306 -uroot -proot echelon_upgrade_ci \
@@ -222,70 +330,6 @@ jobs:
             | grep -Ex "^0066_exam_dates_unique[[:space:]]+applied$"
           DATABASE_URL=mysql://root:root@127.0.0.1:3306/echelon_standalone_ci \
             pnpm db:migrate:status
-      - name: Install the browser-test runtime before browser-backed unit tests
-        run: pnpm exec playwright install --with-deps chromium
-      # Overlay receipt validation materializes the growing committed corpus.
-      # Size the Node CLI heap, not NODE_OPTIONS (reserved by test-safety), and
-      # bound this group to one worker instead of multiplying peak engine RSS.
-      - name: Engine and interactive router tests (one bounded worker)
-        run: >-
-          node --max-old-space-size=8192 --require ./scripts/test-safety.cjs ./node_modules/vitest/vitest.mjs run --maxWorkers 1 --minWorkers 1
-          server/interactiveContent/engine
-          server/interactiveRouter.test.ts
-          server/interactiveProgress.router.test.ts
-        env:
-          NODE_ENV: test
-          TSX_DISABLE_CACHE: "1"
-          JWT_SECRET: test-only-not-for-production
-      - name: US wastewater bank and regional draw checks
-        run: env -i PATH="$PATH" HOME=/tmp NODE_ENV=test node --require ./scripts/test-safety.cjs --import tsx --test scripts/audit-us-wastewater.test.mjs
-      # The course PR can be reviewed before the companion mock formats land.
-      # Always require the combined checks on main and on manual release runs.
-      - name: US catalogue, release inventory and private review checks
-        if: github.base_ref != 'codex/us-operator-release-checks' || hashFiles('docs/us-launch/us-format-review-2026-12.json') != ''
-        run: env -i PATH="$PATH" HOME=/tmp NODE_ENV=test node --require ./scripts/test-safety.cjs --import tsx --test scripts/us-launch/*.test.mjs
-      - name: Deterministic unit and acceptance tests
-        run: >-
-          node --require ./scripts/test-safety.cjs ./node_modules/vitest/vitest.mjs run --maxWorkers 2 --minWorkers 1
-          --exclude '**/*.integration.test.ts'
-          --exclude '**/*.mysql.test.ts'
-          --exclude '**/mysql.test.ts'
-          --exclude 'server/interactiveContent/engine/**'
-          --exclude server/interactiveRouter.test.ts
-          --exclude server/interactiveProgress.router.test.ts
-          --exclude server/_core/access.test.ts
-          --exclude server/accessService.test.ts
-          --exclude server/emailOtp.test.ts
-          --exclude server/ki001.otp.test.ts
-          --exclude server/purchase.flow.test.ts
-          --exclude server/subscription.flow.test.ts
-          --exclude server/org.teams.test.ts
-          --exclude server/quiz.serverScoring.test.ts
-          --exclude server/exam.submitMock.test.ts
-          --exclude server/stripe/individualExamPass.test.ts
-          --exclude server/stripe/validateOneTimeCheckout.test.ts
-          --exclude server/stripe/webhook.handler.test.ts
-          --exclude server/webhook.integration.test.ts
-          --exclude server/flashcardReliability.integration.test.ts
-          --exclude server/trainingRouter.integration.test.ts
-          --exclude server/learnerReliability.integration.test.ts
-          --exclude server/wpiBlueprintRelease.integration.test.ts
-          --exclude server/courseReporting.integration.test.ts
-          --exclude server/practicePaging.integration.test.ts
-          --exclude server/learnerBankModules.integration.test.ts
-          --exclude server/billingJobs.integration.test.ts
-          --exclude server/examDateRecords.integration.test.ts
-          --exclude server/ceuLearning.integration.test.ts
-          --exclude server/blogWorkflow.integration.test.ts
-          --exclude server/jobBoardReliability.integration.test.ts
-        env:
-          NODE_ENV: test
-          JWT_SECRET: test-only-not-for-production
-          STRIPE_SECRET_KEY: sk_test_ci_placeholder
-          SMTP_HOST: 127.0.0.1
-          SMTP_PORT: "587"
-          SMTP_USER: test@example.com
-          SMTP_PASS: test-only-placeholder
       - name: Isolated restricted-account Desk, recruitment and Hiring MySQL tests
         shell: bash
         run: |
@@ -481,7 +525,33 @@ jobs:
           CI: "1"
           LEARNER_INTEGRATION_TEST_DB: "1"
           STRIPE_SECRET_KEY: sk_test_ci_placeholder
-      - name: Verify clean tracked release and exported source archive identity
+      - *clean
+
+  # Build from the same revision and seed an independent schema for browser journeys.
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    env: *database-env
+    services:
+      mysql: *mysql
+      mailpit:
+        image: axllent/mailpit:v1.31.0
+        env:
+          MP_SMTP_AUTH_ACCEPT_ANY: "1"
+          MP_SMTP_AUTH_ALLOW_INSECURE: "1"
+          MP_DISABLE_VERSION_CHECK: "1"
+        ports:
+          - 1025:1025
+          - 8025:8025
+    steps:
+      - *checkout
+      - *pnpm
+      - *node
+      - *dependencies
+      - *chromium
+      - *baseline
+      - &identity
+        name: Verify clean tracked release and exported source archive identity
         shell: bash
         run: |
           set -euo pipefail
@@ -496,7 +566,8 @@ jobs:
           # Managed publishing receives committed source only, with no .git or
           # out-of-band release.json. Do not manufacture evidence absent there.
           "$GITHUB_WORKSPACE/node_modules/.bin/tsx" -e 'import(process.env.RELEASE_VERIFIER).then(({buildReleaseIdentity}) => { const identity = buildReleaseIdentity(); if (identity.releaseKind !== "source-sha256" || identity.release !== process.env.EXPECTED_SOURCE) throw Error("Managed archive functional source identity mismatch"); })'
-      - name: Build the exact clean tracked checkout (not a labelled development artifact)
+      - &build
+        name: Build the exact clean tracked checkout (not a labelled development artifact)
         run: pnpm build
         env:
           NODE_ENV: development
@@ -505,35 +576,6 @@ jobs:
           VITE_OAUTH_PORTAL_URL: https://oauth.echelon.test
           VITE_ANALYTICS_ENDPOINT: https://analytics.example.test
           VITE_ANALYTICS_WEBSITE_ID: 11111111-1111-4111-8111-111111111111
-      - name: Select the exact offline audit Python runtime
-        uses: actions/setup-python@v6
-        with:
-          python-version: '3.12.16'
-      - name: Verify offline audit safety transport and browser evidence
-        shell: bash
-        run: |
-          set -euo pipefail
-          home="$RUNNER_TEMP/audit-harness-home"
-          venv="$RUNNER_TEMP/audit-harness-venv"
-          mkdir -p "$home"
-          env -i PATH="$PATH" HOME="$home" TMPDIR="$home" \
-            python3 -m venv "$venv"
-          env -i PATH="$PATH" HOME="$home" TMPDIR="$home" \
-            "$venv/bin/python" -m pip install --disable-pip-version-check --no-cache-dir playwright==1.64.1
-          chromium="$(env -i PATH="$PATH" HOME="$home" NODE_ENV=test \
-            PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-$HOME/.cache/ms-playwright}" \
-            node --require ./scripts/test-safety.cjs -e 'process.stdout.write(require("@playwright/test").chromium.executablePath())')"
-          for suite in scripts/product-journeys.test.py scripts/product-journeys.browser.test.py; do
-            env -i PATH="$PATH" HOME="$home" TMPDIR="$home" \
-              NODE_ENV=test DOTENV_CONFIG_PATH=/dev/null PYTHONDONTWRITEBYTECODE=1 \
-              NODE_OPTIONS="--require=\"$PWD/scripts/test-safety.cjs\"" \
-              PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH="$chromium" \
-              "$venv/bin/python" -B "$suite"
-          done
-          env -i PATH="$PATH" HOME="$home" TMPDIR="$home" NODE_ENV=test \
-            DOTENV_CONFIG_PATH=/dev/null PYTHONDONTWRITEBYTECODE=1 \
-            PYTHON_EXECUTABLE="$venv/bin/python" \
-            node --require ./scripts/test-safety.cjs --test scripts/product-journeys.serializer.test.mjs
       - name: Seed the Teams Course Pass browser journey
         run: node scripts/e2e/seedTeamsCoursePass.mjs
         env:
@@ -571,6 +613,57 @@ jobs:
           SMTP_PORT: "1025"
           SMTP_USER: e2e@echelon.test
           SMTP_PASS: test-only-placeholder
+      - name: Upload Teams browser-test evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: teams-course-pass-browser-evidence
+          path: |
+            playwright-report
+            test-results
+          if-no-files-found: ignore
+
+  # Rebuild locally so offline and preview tests never share writable files with the app tests.
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - *checkout
+      - *pnpm
+      - *node
+      - *dependencies
+      - *chromium
+      - *identity
+      - *build
+      - name: Select the exact offline audit Python runtime
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.16'
+      - name: Verify offline audit safety transport and browser evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          home="$RUNNER_TEMP/audit-harness-home"
+          venv="$RUNNER_TEMP/audit-harness-venv"
+          mkdir -p "$home"
+          env -i PATH="$PATH" HOME="$home" TMPDIR="$home" \
+            python3 -m venv "$venv"
+          env -i PATH="$PATH" HOME="$home" TMPDIR="$home" \
+            "$venv/bin/python" -m pip install --disable-pip-version-check --no-cache-dir playwright==1.64.1
+          chromium="$(env -i PATH="$PATH" HOME="$home" NODE_ENV=test \
+            PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-$HOME/.cache/ms-playwright}" \
+            node --require ./scripts/test-safety.cjs -e 'process.stdout.write(require("@playwright/test").chromium.executablePath())')"
+          for suite in scripts/product-journeys.test.py scripts/product-journeys.browser.test.py; do
+            env -i PATH="$PATH" HOME="$home" TMPDIR="$home" \
+              NODE_ENV=test DOTENV_CONFIG_PATH=/dev/null PYTHONDONTWRITEBYTECODE=1 \
+              NODE_OPTIONS="--require=\"$PWD/scripts/test-safety.cjs\"" \
+              PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH="$chromium" \
+              "$venv/bin/python" -B "$suite"
+          done
+          env -i PATH="$PATH" HOME="$home" TMPDIR="$home" NODE_ENV=test \
+            DOTENV_CONFIG_PATH=/dev/null PYTHONDONTWRITEBYTECODE=1 \
+            PYTHON_EXECUTABLE="$venv/bin/python" \
+            node --require ./scripts/test-safety.cjs --test scripts/product-journeys.serializer.test.mjs
       - name: Browser-test the approved workspaces and offline review
         run: |
           git fetch --no-tags --depth=1 origin 7f6045098c044aea234b3788dd2df8c73f591172
@@ -582,12 +675,26 @@ jobs:
           CI: "1"
           UI_PREVIEW_HTML: /tmp/echelon-ui-preview.html
           UI_PREVIEW_MEDIA_MANIFEST: /tmp/echelon-preview-media/assets.json
-      - name: Upload Teams browser-test evidence
+      - name: Upload preview browser-test evidence
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: teams-course-pass-browser-evidence
+          name: ui-preview-browser-evidence
           path: |
             playwright-report
             test-results
           if-no-files-found: ignore
+
+  # Preserve the required check name. A skipped or cancelled dependency must also block the gate.
+  validate:
+    if: always()
+    needs: [checks, engine, unit, database, browser, preview]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every job and every unit shard to pass
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          jq -r 'to_entries[] | "\(.key) = \(.value.result)"' <<< "$RESULTS"
+          jq -e 'length == 6 and all(.[]; .result == "success")' <<< "$RESULTS"

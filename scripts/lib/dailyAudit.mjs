@@ -169,11 +169,35 @@ export function ciEngineTestSelectors(yaml) {
   return [...ENGINE_SELECTORS];
 }
 
+const UNIT_STEP = "Deterministic unit and acceptance tests";
+
+/** The daily audit runs the union. Only remove the one fixed CI flag after
+ * proving every shard runs, without accepting arbitrary shell expansions. */
+function unshardedUnitWorkflow(yaml) {
+  const jobs = yaml.split(/\n(?=  [\w-]+:\n)/).filter(job => job.startsWith("  unit:\n"));
+  if (jobs.length !== 1) throw new Error("Missing or ambiguous CI unit job");
+  const [config, steps] = jobs[0].split("\n    steps:\n");
+  const matrix = config.match(/^  unit:\n    runs-on: ubuntu-latest\n    timeout-minutes: \d+\n    strategy:\n      fail-fast: false\n      matrix:\n        shard: (\["[\d/", ]+\])$/);
+  if (!matrix || !steps?.includes("      - name: " + UNIT_STEP + "\n")) throw new Error("Invalid CI shard matrix");
+  const shards = JSON.parse(matrix[1]);
+  if (shards.length < 2 || shards.some((value, i) => value !== (i + 1) + "/" + shards.length)) {
+    throw new Error("Incomplete CI shard matrix");
+  }
+  const flag = "          --shard=${{ matrix.shard }}\n";
+  const unit = steps.split("      - name: " + UNIT_STEP + "\n")[1];
+  if (!unit.startsWith("        run: >-\n") || unit.split("\n")[2] + "\n" !== flag) {
+    throw new Error("Missing or unexpected CI shard flag");
+  }
+  return yaml.replace(jobs[0], jobs[0].replace(flag, ""));
+}
+
 /** Read the exact generic CI exclusions only after proving the moved group runs. */
 export function ciDeterministicExcludes(yaml) {
   ciEngineTestSelectors(yaml);
-  const { words } = ciVitestCommand(yaml, "Deterministic unit and acceptance tests");
+  const { words, lines, runIndex } = ciVitestCommand(unshardedUnitWorkflow(yaml), UNIT_STEP);
   const fail = () => { throw new Error("Cannot safely parse CI deterministic Vitest command"); };
+  const keys = lines.filter(line => /^ {8}\S/.test(line));
+  if (runIndex !== 1 || keys.length !== 2 || keys[1] !== "        env:") fail();
   const guarded = ["node", "--require", "./scripts/test-safety.cjs", "./node_modules/vitest/vitest.mjs", "run"];
   const legacy = ["pnpm", "exec", "vitest", "run"];
   const prefix = [guarded, legacy].find(parts => parts.every((part, i) => words[i] === part));
