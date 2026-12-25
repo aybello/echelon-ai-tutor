@@ -102,7 +102,8 @@ function active(token: string, deadline: number) {
 }
 
 export const dedicatedWaterOralRouter = router({
-  access: publicProcedure.input(credentials.strict()).query(async ({ ctx, input }) => ({
+  // The bearer credential must remain in the POST body, never a query URL.
+  access: publicProcedure.input(credentials.strict()).mutation(async ({ ctx, input }) => ({
     owner: (await authorize(ctx, input.accessToken)).owner,
   })),
   start: publicProcedure.input(credentials.strict()).mutation(async ({ ctx, input }) => {
