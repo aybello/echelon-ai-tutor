@@ -801,7 +801,11 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
         toast.error("Please enter a valid email address.");
         return;
       }
-      assignSeat.mutate({ ...orgInput, email: assignEmail.trim().toLowerCase(), name: assignName.trim() || undefined, courseKeys: assignCourseKeys.length > 0 ? assignCourseKeys : undefined });
+      if (assignCourseKeys.length === 0) {
+        toast.error("Select at least one course before assigning this operator.");
+        return;
+      }
+      assignSeat.mutate({ ...orgInput, email: assignEmail.trim().toLowerCase(), name: assignName.trim() || undefined, courseKeys: assignCourseKeys });
     }
   };
 
@@ -1061,14 +1065,19 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
             setManagerView("desk");
             navigate("/team?view=desk#desk-feedback");
           }}
-          onEvent={event => { if (deskAvailable && event.announcementId === "training-desk-v1") void announcementEvent.mutateAsync(
-            { orgId: overview.orgId, announcementId: "training-desk-v1", event: event.type, source: event.source },
-          ).catch(error => {
-            if (isDeskAuthorizationDenial(error) && deskUse.current.key === deskIdentity) {
-              deskUse.current.meaningful = false;
-              flushSync(() => setDeskDeniedIdentity(deskIdentity));
-            }
-          }); }} />
+          onEvent={event => {
+            if (!deskAvailable || event.announcementId !== "training-desk-v1") return;
+            const scope = beginAction();
+            void announcementEvent.mutateAsync(
+              { orgId: overview.orgId, announcementId: "training-desk-v1", event: event.type, source: event.source },
+            ).catch(error => {
+              if (!scope || scope.aborted) return;
+              if (isDeskAuthorizationDenial(error) && deskUse.current.key === deskIdentity) {
+                deskUse.current.meaningful = false;
+                flushSync(() => setDeskDeniedIdentity(deskIdentity));
+              }
+            });
+          }} />
 
         {/* Metric cards */}
         {managerView !== "desk" && annualMetricGrid}
@@ -1088,8 +1097,10 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
               feedbackRequest={deskFeedbackRequest.key === deskIdentity ? deskFeedbackRequest.count : 0} />
           : <DeskLoadState loading={deskStatus.isLoading} error={deskStatus.error?.message}
               retry={() => {
+                const scope = beginAction();
                 void overviewQuery.refetch();
                 void deskStatus.refetch().then(result => {
+                  if (!scope || scope.aborted) return;
                   if (result.isSuccess && result.data?.available && result.data.orgId === overview.orgId
                     && result.data.actorEmail === overview.managerEmail && deskUse.current.key === deskIdentity) setDeskDeniedIdentity("");
                 });

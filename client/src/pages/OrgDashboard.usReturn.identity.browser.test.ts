@@ -10,6 +10,9 @@ let browser: Browser;
 let html: string;
 const origin = "https://echelonpass.com";
 const href = origin + "/team?session_id=cs_live_Synthetic";
+const billingPath = "stripe.createBillingPortalSession";
+const assignmentPath = "org.assignSeat";
+const portalHref = (owner: string) => href + "#synthetic-billing-" + owner;
 const modules: Record<string, string> = {
   "@/hooks/usePageMeta": "export const usePageMeta=()=>{};",
   "@/components/SiteNav": "export default ()=>null;",
@@ -38,6 +41,7 @@ beforeAll(async () => {
       import {trpc} from '@/lib/trpc';
       import {createAppTrpcLinks} from '@/lib/trpcLinks';
       import OrgDashboard from '@/pages/OrgDashboard';
+      import {Toaster,toast} from 'sonner';
       import TeamTrainingHours from '@/pages/TeamTrainingHours';
       import TrainingHours from '@/pages/TrainingHours';
       const Screen = location.pathname === '/team/training-hours' ? TeamTrainingHours :
@@ -53,9 +57,17 @@ beforeAll(async () => {
       queryClient.setQueryData(getQueryKey(trpc.org.listManagedOrganizations,undefined,'query'),[{id:7,name:'Cached A organization',status:'active'}]);
       window.sharedReturnCache=queryClient;
       const client=trpc.createClient({links:createAppTrpcLinks()});
-      const root=createRoot(document.getElementById('root'));
+      // The real global notification sink must survive complete route unmount.
+      createRoot(document.getElementById('notifications')).render(<><span data-testid="notifications-mounted">Independent notifications</span><Toaster duration={Infinity}/></>);
+      window.returnToastHistory=()=>toast.getHistory().map(item=>({title:item.title,type:item.type}));
+      let root;
+      const mountReturn=()=>{
+        root=createRoot(document.getElementById('root'));
+        root.render(<trpc.Provider client={client} queryClient={queryClient}><QueryClientProvider client={queryClient}><Screen/></QueryClientProvider></trpc.Provider>);
+      };
       window.unmountReturn=()=>root.unmount();
-      root.render(<trpc.Provider client={client} queryClient={queryClient}><QueryClientProvider client={queryClient}><Screen/></QueryClientProvider></trpc.Provider>);` },
+      window.mountReturn=mountReturn;
+      mountReturn();` },
     alias: { "@": process.cwd() + "/client/src", "@shared": process.cwd() + "/shared" },
     plugins: [{ name: "us-return-fixture", setup(builder) {
       builder.onResolve({ filter: /^@\// }, args => args.path in modules ? { path: args.path, namespace: "fixture" } : undefined);
@@ -64,7 +76,7 @@ beforeAll(async () => {
   });
   const js = bundle.outputFiles.find(file => file.path.endsWith(".js"))!.text;
   const css = bundle.outputFiles.find(file => file.path.endsWith(".css"))?.text ?? "";
-  html = `<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style><div id="root"></div><script>${js.replace(/<\/script/gi, "<\\/script")}</script>`;
+  html = `<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style><div id="root"></div><div id="notifications"></div><script>${js.replace(/<\/script/gi, "<\\/script")}</script>`;
   const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || process.env.UI_TEST_CHROMIUM_PATH ||
     (existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined);
   browser = await chromium.launch({ executablePath, headless: true, args: ["--no-sandbox"] });
@@ -180,6 +192,74 @@ async function transportEvidence(page: Page, count: number) {
     expect(call.url).not.toContain("cs_live_Synthetic");
     expect(call.url).not.toContain("input=");
   }
+}
+
+type Retirement = "identity-hint" | "persisted-pageshow" | "complete-unmount";
+const retirements: Retirement[] = ["identity-hint", "persisted-pageshow", "complete-unmount"];
+async function confirmA(page: Page) {
+  await calls(page, "usTeam.checkoutStatus", 1);
+  await settle(page, "usTeam.checkoutStatus", 0);
+  await page.getByRole("heading", { name: "A owned organization", exact: true }).waitFor();
+  await page.getByText("A private operator", { exact: true }).waitFor();
+  await page.getByTestId("notifications-mounted").waitFor();
+}
+async function freshB(page: Page, retirement: Retirement) {
+  if (retirement === "complete-unmount") {
+    await page.evaluate(() => {
+      (window as any).returnFixture.owner = "B";
+      (window as any).unmountReturn();
+    });
+    expect(await page.locator("#root").innerText()).toBe("");
+    expect(await page.getByTestId("notifications-mounted").count()).toBe(1);
+    expect(await page.evaluate(() => (window as any).returnToastHistory())).toEqual([]);
+    await page.evaluate(() => (window as any).mountReturn());
+  } else {
+    await retire(page, retirement === "persisted-pageshow");
+  }
+  await calls(page, "usTeam.checkoutStatus", 2);
+  expect(await page.locator("#root").innerText()).toContain("Checking your team order");
+  await settle(page, "usTeam.checkoutStatus", 1);
+  await page.getByRole("heading", { name: "B owned organization", exact: true }).waitFor();
+  await page.getByText("B private operator", { exact: true }).waitFor();
+  expect(await page.locator("#root").innerText()).not.toContain("A private operator");
+  expect(await page.locator("#root").innerText()).not.toContain("Cached A");
+  await transportEvidence(page, 2);
+}
+async function mutationEvidence(page: Page, path: string, count: number) {
+  await calls(page, path, count);
+  const evidence = await page.evaluate(path => (window as any).returnFixture.calls.filter((call: any) => call.path === path)
+    .map((call: any) => ({ owner: call.owner, input: call.input, method: call.method, credentials: call.credentials })), path);
+  expect(evidence).toHaveLength(count);
+  for (const call of evidence) {
+    expect(call.method).toBe("POST");
+    expect(call.credentials).toBe("include");
+  }
+  return evidence;
+}
+function navigationRequests(page: Page) {
+  const requests: string[] = [];
+  page.on("request", request => {
+    if (request.isNavigationRequest() && request.frame() === page.mainFrame()) requests.push(request.url());
+  });
+  return requests;
+}
+async function noGlobalDisclosure(page: Page, requests: string[], expectedToasts: unknown[] = []) {
+  // History catches a toast even if it was immediately dismissed or rendered
+  // outside the retired dashboard. The mounted independent Toaster is also real.
+  expect(await page.evaluate(() => (window as any).returnToastHistory())).toEqual(expectedToasts);
+  expect(await page.getByTestId("notifications-mounted").count()).toBe(1);
+  expect(await page.locator('#notifications section[aria-live="polite"]').count()).toBe(1);
+  expect(await page.locator("#notifications").textContent()).not.toContain("a-late-assignment@example.test");
+  expect(await page.locator("body").textContent()).not.toContain("A private operator");
+  expect(page.url()).toBe(href);
+  expect(requests).toEqual([]);
+}
+async function dispatchAssignment(page: Page, owner: string) {
+  await page.getByRole("button", { name: "Assign Seat", exact: true }).click();
+  await page.getByPlaceholder("Operator work email").fill(owner.toLowerCase() + "-late-assignment@example.test");
+  await page.getByPlaceholder("e.g. Sample Learner 3").fill(owner + " dispatched operator");
+  await page.locator("#assign-course-ca-water-treatment-t2").click();
+  await page.getByRole("button", { name: "Add Operator", exact: true }).click();
 }
 
 it.each([false, true].flatMap(reject => [false, true].map(persisted => ({ reject, persisted }))))(
@@ -403,3 +483,96 @@ it("shares the reminder lock and sent state between the roster and reports", asy
     expect(await page.getByRole("button", { name: "Reminder sent" }).isDisabled()).toBe(true);
   }, origin + "/team");
 }, 18000);
+
+it.each(retirements.flatMap(retirement => [false, true].map(reject => ({ retirement, reject }))))(
+  "suppresses dispatched A billing completion after $retirement with fresh B already mounted (reject=$reject)", async ({ retirement, reject }) => {
+    await fixture(async page => {
+      await confirmA(page);
+      await page.evaluate(path => (window as any).returnFixture.holds.add(path), billingPath);
+      const requests = navigationRequests(page);
+      await page.getByRole("button", { name: "Manage Billing", exact: true }).click();
+      expect(await mutationEvidence(page, billingPath, 1)).toEqual([
+        { owner: "A", input: { scope: "team", orgId: 7 }, method: "POST", credentials: "include" },
+      ]);
+      await page.getByRole("button", { name: "Opening...", exact: true }).waitFor();
+      // Resolve only after B has passed its own status and private roster reads.
+      await freshB(page, retirement);
+      await noGlobalDisclosure(page, requests);
+      // The synthetic fetch ignores abort and retains the dispatched mutation.
+      await settle(page, billingPath, 0, reject, { url: portalHref("A") });
+      await noGlobalDisclosure(page, requests);
+      await page.getByRole("heading", { name: "B owned organization", exact: true }).waitFor();
+      await page.getByText("B private operator", { exact: true }).waitFor();
+      await page.getByRole("button", { name: "Manage Billing", exact: true }).waitFor();
+      expect(await mutationEvidence(page, billingPath, 1)).toEqual([
+        { owner: "A", input: { scope: "team", orgId: 7 }, method: "POST", credentials: "include" },
+      ]);
+    });
+  }, 24000);
+
+it("current B billing success still navigates to its safe same-origin synthetic portal", async () => {
+  await fixture(async page => {
+    await confirmA(page);
+    await freshB(page, "identity-hint");
+    await page.evaluate(path => (window as any).returnFixture.holds.add(path), billingPath);
+    const requests = navigationRequests(page);
+    await page.getByRole("button", { name: "Manage Billing", exact: true }).click();
+    expect(await mutationEvidence(page, billingPath, 1)).toEqual([
+      { owner: "B", input: { scope: "team", orgId: 8 }, method: "POST", credentials: "include" },
+    ]);
+    // Actual location assignment changes the fragment without a document reload,
+    // external portal request, or a replacement for the browser navigation sink.
+    await page.evaluate(({ path, url }) => {
+      (window as any).returnFixture.calls.find((call: any) => call.path === path).resolve({ url });
+    }, { path: billingPath, url: portalHref("B") });
+    await page.waitForURL(portalHref("B"));
+    expect(page.url()).toBe(portalHref("B"));
+    await page.getByRole("heading", { name: "B owned organization", exact: true }).waitFor();
+    expect(await page.evaluate(() => (window as any).returnToastHistory())).toEqual([]);
+    expect(requests).toEqual([]);
+  });
+}, 20000);
+
+it.each([false, true])("old A assignment completion cannot disclose through independent real Sonner after fresh B (reject=%s)", async reject => {
+  await fixture(async page => {
+    await confirmA(page);
+    await page.evaluate(path => (window as any).returnFixture.holds.add(path), assignmentPath);
+    const requests = navigationRequests(page);
+    await dispatchAssignment(page, "A");
+    const evidence = await mutationEvidence(page, assignmentPath, 1);
+    expect(evidence[0]).toMatchObject({ owner: "A", input: { orgId: 7, email: "a-late-assignment@example.test", name: "A dispatched operator", courseKeys: ["ca-water-treatment-t2"] } });
+    await page.getByRole("button", { name: "Adding...", exact: true }).waitFor();
+    await freshB(page, "persisted-pageshow");
+    expect(await page.getByRole("dialog").count()).toBe(0);
+    await noGlobalDisclosure(page, requests);
+    const callsBefore = await page.evaluate(() => (window as any).returnFixture.calls.length);
+    await settle(page, assignmentPath, 0, reject, { email: "a-late-assignment@example.test", enrollment: { status: "sent" } });
+    await noGlobalDisclosure(page, requests);
+    expect(await page.evaluate(() => (window as any).returnFixture.calls.length)).toBe(callsBefore);
+    await page.getByRole("heading", { name: "B owned organization", exact: true }).waitFor();
+    await page.getByText("B private operator", { exact: true }).waitFor();
+
+    // A fresh B mutation proves the actual hook and global notification sink
+    // still complete normally; suppressing all toasts cannot satisfy this case.
+    await dispatchAssignment(page, "B");
+    const currentEvidence = await mutationEvidence(page, assignmentPath, 2);
+    expect(currentEvidence[1]).toMatchObject({ owner: "B", input: { orgId: 8, email: "b-late-assignment@example.test" } });
+    await settle(page, assignmentPath, 1, false, { email: "b-late-assignment@example.test", enrollment: { status: "sent" } });
+    await page.locator("#notifications").getByText("Seat assigned to b-late-assignment@example.test; enrollment email sent", { exact: true }).waitFor();
+    const currentToast = [{ type: "success", title: "Seat assigned to b-late-assignment@example.test; enrollment email sent" }];
+    await noGlobalDisclosure(page, requests, currentToast);
+    expect(await page.getByRole("dialog").count()).toBe(0);
+  });
+}, 24000);
+
+it("keeps an incomplete single-seat assignment in the form without dispatching it", async () => {
+  await fixture(async page => {
+    await confirmA(page);
+    await page.getByRole("button", { name: "Assign Seat", exact: true }).click();
+    await page.getByPlaceholder("Operator work email").fill("no-course@example.test");
+    await page.getByRole("button", { name: "Add Operator", exact: true }).click();
+    await page.locator("#notifications").getByText("Select at least one course before assigning this operator.").waitFor();
+    expect(await page.getByPlaceholder("Operator work email").inputValue()).toBe("no-course@example.test");
+    await calls(page, assignmentPath, 0);
+  });
+}, 16000);
