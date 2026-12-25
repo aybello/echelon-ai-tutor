@@ -406,26 +406,6 @@
 .learning-redesign .guide-card:hover { transform: translateY(-2px) !important; box-shadow: 0 16px 30px rgba(16,37,63,.1) !important; }
 .learning-redesign .guides-loop { box-shadow: 0 12px 28px rgba(16,37,63,.08) !important; }
 
-/* Incident Command: intentionally high-attention deep-navy workspace ------- */
-.learning-redesign.command-page {
-  background: var(--lr-deep) !important;
-  color: #f7fbfc;
-  font-family: "Source Sans 3", system-ui, sans-serif !important;
-}
-.learning-redesign.command-page :is(h1, h2, h3) { font-family: Manrope, system-ui, sans-serif !important; color: #fff !important; }
-.learning-redesign.command-page .rounded-2xl { border-radius: 8px !important; }
-.learning-redesign.command-page .rounded-xl { border-radius: 6px !important; }
-.learning-redesign.command-page .bg-slate-800,
-.learning-redesign.command-page .bg-slate-800\/70,
-.learning-redesign.command-page .bg-slate-800\/60,
-.learning-redesign.command-page .bg-slate-800\/50 { background-color: #10253f !important; }
-.learning-redesign.command-page .border-slate-700 { border-color: rgba(191,211,214,.2) !important; }
-.learning-redesign.command-page .bg-teal-400 { background-color: var(--lr-teal) !important; }
-.learning-redesign.command-page .text-teal-300 { color: #a9ceff !important; }
-.learning-redesign.command-page .text-rose-300 { color: #ffb0ab !important; }
-.learning-redesign.command-page .font-mono { font-family: "IBM Plex Mono", ui-monospace, monospace !important; }
-.learning-redesign.command-page :is(button, textarea):focus-visible { outline: 3px solid #a9ceff !important; outline-offset: 3px !important; }
-
 @media (max-width: 720px) {
   .learning-redesign .practice-content { padding-inline: 10px; }
   .learning-redesign .qs-question-card { border-radius: 6px !important; }

@@ -43,6 +43,8 @@ Free guides use the same question cards as course practice. Keep numeric entry f
 
 Use [course navigation](../../client/src/lib/courseNavigation.ts) for game links. Preserve the learner’s course, state or province on return. Only offer games with a supported route and suitable content. Check touch and keyboard play, restarts and the empty state.
 
+[Echelon Command](../../client/src/pages/IncidentCommand.tsx) uses the same learner workspace for scenario selection, incident decisions and review. Keep the Institute navigation and the current regional study context. Shuffle the displayed actions once per run and use their original IDs for branching and scoring. Keep simulated readings separate from estimates of plant state. The review links to a relevant process lesson without closing the operator’s results.
+
 ## Equipment is part of the teaching
 
 When motion explains the equipment, prefer a working, controllable model. When a static section, chart or labelled diagram communicates the idea more clearly, use it. Choose visuals for the misconception or process they explain.

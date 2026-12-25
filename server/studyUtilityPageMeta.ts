@@ -340,15 +340,15 @@ const STANDALONE_HUBS: StudyUtilityPageMeta[] = [
   },
   {
     path: "/command",
-    title: "Water Operator Incident Command Training | Echelon Institute",
+    title: "Echelon Command · Drinking Water Incident Practice | Echelon Institute",
     description:
-      "Incident command tabletop scenarios for water and wastewater operators — outages, contamination, boil-water advisories, and reporting.",
-    h1: "Incident Command Training for Operators",
+      "Practise four drinking water incidents in Echelon Command. Read simulated plant data, make five decisions per scenario and review the consequences.",
+    h1: "Echelon Command",
     changefreq: "monthly",
     priority: "0.6",
     bodyHtml: `
-      <h2>Tabletop Scenarios for Operators</h2>
-      <p>Work through realistic incident command scenarios — power outages, chlorine loss, main breaks, adverse water quality events, and reporting to the ministry — with decision points, response checklists, and links back to the underlying regulations.</p>
+      <h2>Drinking water incident practice</h2>
+      <p>Choose a scenario involving storm-related turbidity, a chemical dosing failure, a water main break or a boil water advisory. Use simulated readings to make five decisions, then review your score and the consequences of each choice.</p>
       <p><a href="${SITE_URL}/lab">Review lab and sampling procedures</a> or <a href="${SITE_URL}/process">study the treatment process</a>.</p>
     `,
   },

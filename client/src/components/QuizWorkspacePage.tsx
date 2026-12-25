@@ -7,10 +7,11 @@ import "./QuizPage.css";
 import "./FocusedPractice.css";
 import "./QuizWorkspacePage.css";
 
-/** Reading and equipment tabs belong to the same workspace as practice.
- * Only a question page owns a timer, a score, or a submission handler. */
-export default function QuizWorkspacePage({ title, subtitle, navigation, children }: {
+/** Course tabs and stand-alone exercises share the learner workspace.
+ * The exercise owns any timer, score or submission handler. */
+export default function QuizWorkspacePage({ title, subtitle, navigation, children, currentPath = "/us/courses", className = "" }: {
   title: string; subtitle: string; navigation?: ReactNode; children: ReactNode;
+  currentPath?: string; className?: string;
 }) {
   const search = useSearch();
   const main = useRef<HTMLElement>(null);
@@ -25,8 +26,8 @@ export default function QuizWorkspacePage({ title, subtitle, navigation, childre
       window.scrollTo(0, 0);
     }
   }, [search]);
-  return <div className="practice-page practice-screen focused-practice learning-redesign quiz-reading-page">
-    <SiteNav currentPath="/us/courses" />
+  return <div className={`practice-page practice-screen focused-practice learning-redesign quiz-reading-page ${className}`}>
+    <SiteNav currentPath={currentPath} />
     <div className="practice-screen-main">
       <header className="practice-header">
         <div className="practice-header-inner">

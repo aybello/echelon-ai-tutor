@@ -14,7 +14,8 @@ const drillPath = "incidentCommand.getQueuedDrill";
 const queuePath = "incidentCommand.queueDrill";
 const modules: Record<string, string> = {
   "@/hooks/usePageMeta": "export const usePageMeta=()=>{};",
-  "@/components/SiteNav": "export default ()=>null;",
+  "@/components/TeamsWaterworks": "export default ()=>null;",
+  "./SiteNav": "export default ()=>null;",
   "@/components/CommandFeedback": "export const EmailCapturePanel=()=>null; export const FeedbackPanel=()=>null;",
   "@/lib/anonymousAnalytics": "export const getAnonymousAnalyticsId=()=> 'synthetic-command-guest';",
   "@/lib/learnerActivityPreference": "export const learnerActivityPreference=()=> 'denied';",
@@ -55,7 +56,7 @@ beforeAll(async () => {
         </trpc.Provider>);` },
     alias: { "@": process.cwd() + "/client/src", "@shared": process.cwd() + "/shared" },
     plugins: [{ name: "command-identity-fixture", setup(builder) {
-      builder.onResolve({ filter: /^@\// }, args => Object.hasOwn(modules, args.path)
+      builder.onResolve({ filter: /^(?:@\/|\.\/SiteNav$)/ }, args => Object.hasOwn(modules, args.path)
         ? { path: args.path, namespace: "fixture" } : undefined);
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, args => ({
         loader: "tsx", contents: modules[args.path], resolveDir: process.cwd(),
