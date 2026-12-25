@@ -2,6 +2,7 @@ import { getCourseSeoContent } from "@shared/courseSeoContent";
 import { courseDiscovery } from "@shared/courseDiscovery";
 import { CoursePracticeCount } from "@/components/CoursePracticeCount";
 import { useOperatorInventory } from "@/hooks/useOperatorInventory";
+import { useUSExamSchedule } from "@/hooks/useUSExamSchedule";
 import type { OperatorInventory } from "@shared/operatorInventory";
 import { Link, Redirect, useRoute, useSearch } from "wouter";
 import {
@@ -167,6 +168,7 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
   // the province is confirmed before checkout.
   const buysHere = us && !otherSite && hasReleasedUSPass(course.courseKey);
   const visitorState = readUSStudyContext(search).state?.code ?? homeState(course)?.code;
+  useUSExamSchedule(us ? visitorState : undefined);
   // A shared course can be opened from a state that does not use it. It stays
   // on sale, with a note about that state, but is not recorded as a match.
   const buyingState = visitorState && getStateByCode(individualCheckoutState(course.courseKey, visitorState))?.code;

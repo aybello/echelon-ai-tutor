@@ -9,7 +9,7 @@ import { registerSearchDiscovery } from "./searchDiscovery";
 import { publicDocumentHost } from "./publicDocumentHost";
 import { COURSE_SEO_PAGES } from "../shared/seoCatalog";
 import { getCourseSeoContent } from "../shared/courseSeoContent";
-import { registerPageSsrRoutes } from "./pageSsr";
+import { PUBLIC_SSR_CACHE_CONTROL, registerPageSsrRoutes } from "./pageSsr";
 import { prepareAppFallback } from "./staticHead";
 import { buildDynamicSitemap } from "./blogSsr";
 import { regionalRobots } from "../shared/sitePolicy";
@@ -19,21 +19,48 @@ import { getStateByCode, usCatalogueCourses } from "../shared/usExamRouting";
 const template = readFileSync("client/index.html", "utf8");
 const servers: Server[] = [];
 afterAll(async () => { for (const server of servers) await new Promise<void>(resolve => server.close(() => resolve())); });
-async function setup() {
-  const app = express(); app.set("trust proxy", 1); registerPageSsrRoutes(app, true, undefined, async () => []);
+async function setup(isDev = true) {
+  const app = express(); app.set("trust proxy", 1); registerPageSsrRoutes(app, isDev, undefined, async () => []);
   registerSearchDiscovery(app);
   app.use((req, res) => { const result = prepareAppFallback(template, req.originalUrl, publicDocumentHost(req)); res.status(result.status).send(result.html); });
   const server = app.listen(0, "127.0.0.1"); servers.push(server);
   await new Promise<void>(resolve => server.once("listening", resolve));
   const port = (server.address() as { port: number }).port;
-  return (host: string, path: string, forwardedHost?: string, originalHost?: string) => new Promise<{status: number; html: string; location?: string}>((resolve, reject) => {
+  return (host: string, path: string, forwardedHost?: string, originalHost?: string) => new Promise<{status: number; html: string; location?: string; cacheControl?: string}>((resolve, reject) => {
     const req = request({ host: "127.0.0.1", port, path, headers: { host, ...(forwardedHost ? { "x-forwarded-host": forwardedHost } : {}), ...(originalHost !== undefined ? { "x-original-host": originalHost } : {}) } }, res => {
-      let html = ""; res.on("data", chunk => html += chunk); res.on("end", () => resolve({ status: res.statusCode!, html, location: res.headers.location }));
+      let html = ""; res.on("data", chunk => html += chunk); res.on("end", () => resolve({ status: res.statusCode!, html, location: res.headers.location, cacheControl: res.headers["cache-control"] }));
     }); req.on("error", reject); req.end();
   });
 }
 
 describe("regional initial HTML", () => {
+  it("switches the Missouri guide and its course links at midnight Central without restarting SSR", async () => {
+    const get = await setup(false);
+    const guide = () => get("echelonpass.com", "/us/states/missouri");
+    const details = (html: string) => html.match(/aria-label="Course details for /g) ?? [];
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      vi.setSystemTime(new Date("2027-01-01T05:59:59.999Z"));
+      const before = await guide();
+      expect(before.status).toBe(200);
+      expect(before.cacheControl).toBe("no-store");
+      expect(before.html).not.toContain("<strong>Distribution System 1</strong>");
+      expect(details(before.html)).toHaveLength(4);
+      expect((await get("echelonpass.com", "/us/states/ohio")).cacheControl).toBe(PUBLIC_SSR_CACHE_CONTROL);
+
+      vi.setSystemTime(new Date("2027-01-01T06:00:00.000Z"));
+      const after = await guide();
+      expect(after.status).toBe(200);
+      expect(after.cacheControl).toBe(PUBLIC_SSR_CACHE_CONTROL);
+      expect(after.html).toContain("<strong>Distribution System 1</strong>");
+      expect(after.html).toContain("choose WPI Water Distribution Class II for System 1");
+      expect(after.html).not.toContain("Use the Missouri DNR outline for your distribution exam until");
+      expect(details(after.html)).toHaveLength(15);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("keeps Canadian and US roots independent across interleaved host requests", async () => {
     const get = await setup();
     for (const host of ["echeloninstitute.ca", "echelonpass.com", "www.echeloninstitute.ca", "www.echelonpass.com", "echeloninstitute.ca"]) {

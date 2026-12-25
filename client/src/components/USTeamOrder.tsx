@@ -1,6 +1,8 @@
 import { US_STATE_NAMES, usStateIdentity } from "@shared/usStateNames";
+import { useUSExamSchedule } from "@/hooks/useUSExamSchedule";
 import { USTeamCredentialNotes } from "@/components/USTeamCredentialNotes";
-import { teamStateOptions } from "@/lib/usTeamCoverage";
+import { teamStateOptions, teamTierForStream } from "@/lib/usTeamCoverage";
+import { US_STREAMS } from "@shared/usExamRouting";
 import { getMarketingAttribution } from "@/lib/marketingAnalytics";
 import { getAnonymousAnalyticsId } from "@/lib/anonymousAnalytics";
 import { learnerActivityPreference } from "@/lib/learnerActivityPreference";
@@ -16,8 +18,15 @@ const usd = (cents: number) => "US$" + (cents / 100).toLocaleString("en-US", {
 });
 
 export function USTeamOrder({ offer }: { offer: { tiers: TeamStreamTier[]; manager: string | null } }) {
-  const [selected, select] = useState(offer.tiers[0]);
-  const tier = offer.tiers.includes(selected) ? selected : offer.tiers[0];
+  // The link seeds the initial choice only. If the offer changes, never
+  // substitute a different purchase for the manager's requested plan.
+  const [selected, select] = useState<TeamStreamTier | undefined>(() => {
+    const streams = new URLSearchParams(window.location.search).getAll("stream");
+    if (!streams.length) return offer.tiers[0];
+    const stream = streams.length === 1 && US_STREAMS.find(item => item.key === streams[0]);
+    return stream ? teamTierForStream[stream.key] : undefined;
+  });
+  const tier = selected && offer.tiers.includes(selected) ? selected : undefined;
   const [quantity, setQuantity] = useState("2");
   const [name, setName] = useState("");
   const [email, setEmail] = useState(offer.manager ?? "");
@@ -31,14 +40,16 @@ export function USTeamOrder({ offer }: { offer: { tiers: TeamStreamTier[]; manag
   const busy = send.isPending || verify.isPending || checkout.isPending;
   const seats = Number(quantity);
   const valid = Number.isInteger(seats) && seats >= 2 && seats <= 500;
-  const total = valid ? getUsTeamTotalPriceUsdCents(tier, seats) : 0;
-  const base = getUsTeamBasePriceUsdCents(tier);
+  const total = valid && tier ? getUsTeamTotalPriceUsdCents(tier, seats) : 0;
+  const base = tier ? getUsTeamBasePriceUsdCents(tier) : 0;
   const verified = Boolean(offer.manager || proof);
   const [codeFilter, setCodeFilter] = useState<string>(() => usStateIdentity(new URLSearchParams(window.location.search).get("state"))?.code ?? "");
-  const local = codeFilter ? teamStateOptions(codeFilter, tier) : null;
-  const courses = US_TEAM_LIBRARY[tier].filter(key => !local || local.has(key));
+  useUSExamSchedule(codeFilter);
+  const local = codeFilter && tier ? teamStateOptions(codeFilter, tier) : null;
+  const courses = tier ? US_TEAM_LIBRARY[tier].filter(key => !local || local.has(key)) : [];
 
   async function requestCode() {
+    if (!tier || busy) return;
     setError("");
     setCode("");
     try {
@@ -49,7 +60,7 @@ export function USTeamOrder({ offer }: { offer: { tiers: TeamStreamTier[]; manag
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    if (busy || !valid) return;
+    if (busy || !valid || !tier) return;
     setError("");
     if (name.trim().length < 2 || /[<>\x00-\x1f]/.test(name)) {
       setError("Enter an organization name of at least two characters without < or >.");
@@ -94,7 +105,7 @@ export function USTeamOrder({ offer }: { offer: { tiers: TeamStreamTier[]; manag
           <span>{TEAM_STREAM_TIER_LABELS[key]}</span><strong>{usd(getUsTeamBasePriceUsdCents(key))}</strong>
         </label>)}
       </fieldset>
-      <details><summary>View {US_TEAM_LIBRARY[tier].length} included courses</summary>
+      {tier && <details><summary>View {US_TEAM_LIBRARY[tier].length} included courses</summary>
         <label className="us-order-filter">Filter courses by state
           <select value={codeFilter} onChange={event => setCodeFilter(event.target.value)}>
             <option value="">All states</option>
@@ -105,14 +116,17 @@ export function USTeamOrder({ offer }: { offer: { tiers: TeamStreamTier[]; manag
         <ul>{courses.map(key => <li key={key}>{local?.get(key) ?? getCourseByKey(key)?.displayName}</li>)}</ul>
         {!courses.length && <p role="status">Contact us to confirm course coverage for this state.</p>}
         <USTeamCredentialNotes code={codeFilter} tier={tier} />
-      </details>
+      </details>}
       <p>Manager access is included. Assign up to 10 courses per operator. A seat stays with the same person for the full year, even if access is revoked.</p>
     </div>
     <section aria-labelledby="us-order-heading">
       <h2 id="us-order-heading">Your annual plan</h2>
       <label>Named operators<input type="number" min="2" max="500" required value={quantity} disabled={busy}
         onChange={e => setQuantity(e.target.value)} /></label>
-      <div aria-live="polite" className="us-order-price">{valid ? <>
+      <div aria-live="polite" className="us-order-price">{!tier ? <>
+        {selected && <span>{TEAM_STREAM_TIER_LABELS[selected]} is currently unavailable.</span>}
+        <span>Choose an available plan to continue.</span>
+      </> : valid ? <>
         <span>{seats} operators · {TEAM_STREAM_TIER_LABELS[tier]}</span>
         <strong>{usd(total)} per year</strong>
         {seats >= 10 && <span>Includes {usd(base * seats - total)} in volume savings</span>}
@@ -122,10 +136,10 @@ export function USTeamOrder({ offer }: { offer: { tiers: TeamStreamTier[]; manag
       <label>Manager email<input required maxLength={320} type="email" autoComplete="email" readOnly={!!offer.manager} disabled={busy} value={email}
         onChange={e => { setEmail(e.target.value); setProof(undefined); setSent(false); setError(""); setCode(""); }} /></label>
       {!verified && sent && <><label>Six-digit email code<input required inputMode="numeric" pattern="[0-9]{6}" autoComplete="one-time-code" disabled={busy} value={code} onChange={e => setCode(e.target.value.replace(/[\s-]/g, ""))} /></label>
-        <button className="us-text-link" type="button" disabled={busy} onClick={requestCode}>Send another code</button></>}
+        <button className="us-text-link" type="button" disabled={!tier || busy} onClick={requestCode}>Send another code</button></>}
       <p aria-live="polite">{verified ? "Manager email verified. Assign courses after payment." : sent ? "Your code is valid for 10 minutes." : "Verify the manager’s email before checkout."}</p>
       {error && <p role="alert">{error}</p>}
-      <button type="submit" className="us-action" disabled={!valid || busy}>
+      <button type="submit" className="us-action" disabled={!tier || !valid || busy}>
         {busy ? "Please wait…" : verified ? "Continue to secure checkout" : sent ? "Verify email" : "Email me a code"}
       </button>
     </section>

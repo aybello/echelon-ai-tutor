@@ -82,6 +82,7 @@ import { Link, useLocation, useSearch } from "wouter";
 import { hostnameFromAuthority, siteForHostname } from "@shared/sitePolicy";
 import { USTeamCredentialNotes } from "@/components/USTeamCredentialNotes";
 import { teamStateOptions } from "@/lib/usTeamCoverage";
+import { useUSExamSchedule } from "@/hooks/useUSExamSchedule";
 import { US_STATE_NAMES } from "@shared/usStateNames";
 import { getTeamCourseOptions, courseKeyToLabel } from "@shared/courseRegistry";
 import { isTeamRegion, TEAM_REGION_LABELS } from "@shared/teamPricing";
@@ -385,6 +386,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
   const [courseSearch, setCourseSearch] = useState("");
   const [editSearch, setEditSearch] = useState("");
   const [courseState, setCourseState] = useState("");
+  useUSExamSchedule(courseState);
   useEffect(() => { setCourseState(""); setCourseSearch(""); setEditSearch(""); }, [assignOpen, editCourseTarget, selectedOrgId]);
 
   // Queries

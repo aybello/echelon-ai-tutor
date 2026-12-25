@@ -16,6 +16,7 @@ import { wastewaterGuide } from "@/lib/wastewaterGuides";
 import { wastewaterStudy } from "@/lib/wastewaterStudy";
 import WastewaterGuide from "@/components/WastewaterGuide";
 import { useOperatorInventory } from "@/hooks/useOperatorInventory";
+import { useUSExamSchedule } from "@/hooks/useUSExamSchedule";
 import NeweaPractice from "@/components/NeweaPractice";
 import { hasNeweaPractice, neweaGrade, neweaHref } from "@/lib/newea";
 import NYWastewaterGuide from "@/components/NYWastewaterGuide";
@@ -70,6 +71,7 @@ function CourseCatalogue() {
   const query = new URLSearchParams(search);
   const requestedState = query.get("state");
   const state = getStateByCode(requestedState);
+  useUSExamSchedule(state?.code);
   const requestedStream = query.get("stream");
   const stream = US_STREAMS.find(item => item.key === requestedStream);
   const invalidState = query.getAll("state").length > 1 || (query.has("state") && !state);

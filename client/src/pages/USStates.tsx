@@ -1,4 +1,5 @@
 import { useOperatorInventory } from "@/hooks/useOperatorInventory";
+import { useUSExamSchedule } from "@/hooks/useUSExamSchedule";
 import { listedStreams } from "@/lib/wastewaterOffer";
 import { wastewaterStudy } from "@/lib/wastewaterStudy";
 import { useState } from "react";
@@ -9,6 +10,7 @@ import USPageLayout, { USHero } from "@/components/USPageLayout";
 import { US_STATE_CONFIGS, US_STREAMS, isSharedProgram, resolveUSProgram, usCatalogueCourses } from "@shared/usExamRouting";
 
 export default function USStates() {
+  useUSExamSchedule("*");
   const inventory = useOperatorInventory();
   const streamKeys = new URLSearchParams(useSearch()).getAll("stream");
   const stream = US_STREAMS.find(item => item.key === streamKeys[0]);
