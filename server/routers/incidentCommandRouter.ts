@@ -273,24 +273,22 @@ export const incidentCommandRouter = router({
     }));
   }),
 
-  getLeaderboard: publicProcedure.query(async () => {
+  getLeaderboard: publicProcedure.query(async ({ ctx }) => {
+    // Both verified OTP and OAuth operators can view the rankings. Group by
+    // internal ID in SQL only, so names and account IDs never leave the server.
+    if (resolveVerifiedIdentity(ctx).type === "anonymous") return [];
     const db = await getDb();
     if (!db) return [];
     const rows = await db.select({
-      userId: commandRunHistory.userId,
       bestScore: sql<number>`MAX(${commandRunHistory.commandScore})`,
       totalRuns: sql<number>`COUNT(*)`,
-      userName: users.name,
     }).from(commandRunHistory)
-      .leftJoin(users, eq(commandRunHistory.userId, users.id))
       .where(sql`${commandRunHistory.userId} IS NOT NULL`)
-      .groupBy(commandRunHistory.userId, users.name)
-      .orderBy(desc(sql`MAX(${commandRunHistory.commandScore})`))
+      .groupBy(commandRunHistory.userId)
+      .orderBy(desc(sql`MAX(${commandRunHistory.commandScore})`), commandRunHistory.userId)
       .limit(20);
     return rows.map((row, index) => ({
       rank: index + 1,
-      userId: row.userId,
-      displayName: row.userName ?? `Operator #${row.userId}`,
       bestScore: Number(row.bestScore),
       totalRuns: Number(row.totalRuns),
     }));

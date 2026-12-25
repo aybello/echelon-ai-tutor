@@ -131,15 +131,18 @@ function ScenarioCard({ scenario, onSelect }: { scenario: ScenarioMeta; onSelect
 }
 
 function HistoryPanel({ authenticated }: { authenticated: boolean }) {
-  const { data: history, isLoading } = trpc.incidentCommand.getMyHistory.useQuery(undefined, { retry: false });
-  const { data: leaderboard } = trpc.incidentCommand.getLeaderboard.useQuery(undefined, { retry: false });
   const [tab, setTab] = useState<"history" | "leaderboard">("history");
+  const { data: history, isLoading } = trpc.incidentCommand.getMyHistory.useQuery(undefined, { enabled: authenticated, retry: false });
+  const board = trpc.incidentCommand.getLeaderboard.useQuery(undefined, {
+    enabled: authenticated && tab === "leaderboard",
+    retry: false,
+  });
 
   if (!authenticated) {
     return (
       <div className="rounded-2xl border border-slate-700 bg-slate-800/60 p-5 text-center">
         <Trophy className="mx-auto mb-3 h-8 w-8 text-slate-500" />
-        <p className="text-sm text-slate-400">Sign in to track your scores and appear on the leaderboard.</p>
+        <p className="text-sm text-slate-400">Sign in to track your scores and compare your best run on the anonymous leaderboard.</p>
       </div>
     );
   }
@@ -182,16 +185,21 @@ function HistoryPanel({ authenticated }: { authenticated: boolean }) {
 
       {tab === "leaderboard" && (
         <div className="divide-y divide-slate-800">
-          {!leaderboard || leaderboard.length === 0 ? (
+          <p className="px-5 py-3 text-xs text-slate-400">Top 20 personal bests. Names are kept private.</p>
+          {board.isLoading ? (
+            <div className="p-5 text-center text-xs text-slate-400">Loading rankings…</div>
+          ) : board.isError ? (
+            <button className="w-full p-5 text-xs text-teal-300" onClick={() => void board.refetch()}>Rankings unavailable. Try again</button>
+          ) : !board.data?.length ? (
             <div className="p-5 text-center text-xs text-slate-400">No runs recorded yet. Be the first on the board.</div>
           ) : (
-            leaderboard.map(entry => (
-              <div key={entry.userId} className="flex items-center gap-3 px-5 py-3">
+            board.data.map(entry => (
+              <div key={entry.rank} className="flex items-center gap-3 px-5 py-3">
                 <div className={`w-7 shrink-0 text-center text-xs font-black ${entry.rank === 1 ? "text-amber-300" : entry.rank === 2 ? "text-slate-300" : entry.rank === 3 ? "text-amber-600" : "text-slate-500"}`}>
                   {entry.rank === 1 ? "🥇" : entry.rank === 2 ? "🥈" : entry.rank === 3 ? "🥉" : `#${entry.rank}`}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-xs font-bold text-white">{entry.displayName}</div>
+                  <div className="truncate text-xs font-bold text-white">Rank {entry.rank}</div>
                   <div className="mt-0.5 text-[10px] text-slate-400">{entry.totalRuns} run{entry.totalRuns !== 1 ? "s" : ""}</div>
                 </div>
                 <div className={`shrink-0 text-lg font-black ${entry.bestScore >= 80 ? "text-teal-300" : entry.bestScore >= 60 ? "text-blue-300" : "text-amber-300"}`}>
