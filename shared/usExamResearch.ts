@@ -4706,7 +4706,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://www.ny.gov/services/water-treatment-plant-or-distribution-system-operator-certificate",
         "examSystem": "unverified",
         "localLevels": "Grade C covers qualifying small systems with basic treatment. Grades IIB, IB, IIA and IA depend on treatment processes and design capacity.",
-        "note": "New York’s grade-specific exam may include written, oral or practical testing. Treatment operators and assistants must demonstrate skills such as measuring chlorine residual and turbidity. Grade IIA normally requires filtration experience and a 60-hour Grade A course. After a lapse of more than a year, the experience, training and exam requirements apply again.",
+        "note": "New York may assess written, oral or practical skills. The usual Grade C route includes six months at a Grade C or higher treatment plant and at least 18 hours of training. Grade IIA normally requires filtration experience and a 60-hour Grade A course. If you also operate distribution for more than 1,000 people, you need Grade D alongside your A or B treatment credential.",
         "sources": [
           {
             "url": "https://www.law.cornell.edu/regulations/new-york/10-NYCRR-5-4.5",
@@ -4721,7 +4721,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           {
             "url": "https://www.law.cornell.edu/regulations/new-york/10-NYCRR-5-4.3",
             "title": "New York 10 NYCRR §5-4.3 — Operator qualifications (Cornell LII)",
-            "evidence": "Table 5-4.3 sets out a validated exam and minimum training and experience for each grade. C calls for an 18-hour course. IIA and IIB have different process experience rules. The Grade D route lists a 15-hour course and one year of operating and maintenance experience on a system serving at least 1,000. Applicants for treatment and assistant operator certification must demonstrate necessary tests, including chlorine residual, color, pH, turbidity, bacteriological sampling and fluoride testing where applicable."
+            "evidence": "Table 5-4.3 sets out a validated exam and minimum training and experience for each grade. C calls for an 18-hour course. IIA and IIB have different process experience rules. The Grade D route lists a 15-hour course and one year of operating and maintenance experience on a system serving at least 1,000. Applicants for treatment and assistant operator certification must demonstrate necessary tests, including chlorine residual, color, pH, turbidity, bacteriological sampling and fluoride testing where applicable. The single Grade C row calls for six months of operating experience at a Grade C or higher treatment plant, at least 18 hours of coursework and a validated Grade C exam, subject to §5-4.4."
           },
           {
             "url": "https://www.law.cornell.edu/regulations/new-york/10-NYCRR-5-4.4",
@@ -4731,7 +4731,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           {
             "title": "New York 10 NYCRR §5-4.8 — Renewal and recertification (Cornell LII)",
             "url": "https://www.law.cornell.edu/regulations/new-york/10-NYCRR-5-4.8",
-            "evidence": "Subsection (a)(4) permits validated testing at renewal. Subsection (b) ends authority to operate upon lapse and requires repetition of the applicable experience, training and validated examination if the lapse exceeds one year."
+            "evidence": "Subsection (a)(4) permits validated testing at renewal. Subsection (b) ends authority to operate upon lapse and requires repetition of the applicable experience, training and validated examination if the lapse exceeds one year. Under (a)(5), dual certification requires the renewal credits for the highest grade held."
           },
           {
             "title": "SUNY Ulster · Water and wastewater operator training",
@@ -4747,6 +4747,16 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "title": "New York · 10 NYCRR 5-4.1(w), validated examinations",
             "url": "https://www.law.cornell.edu/regulations/new-york/10-NYCRR-5-4.1",
             "evidence": "Independent subject matter experts review the exam against a job analysis for the applicable system classification. The definition does not name a test publisher."
+          },
+          {
+            "title": "US EPA · New York certification summary, p. 66 (2016)",
+            "url": "https://www.epa.gov/system/files/documents/2025-01/summary_of_state_operator_certification_programs.pdf",
+            "evidence": "The state summary describes holding Grade D alongside an A or B treatment credential when operating both the plant and distribution for more than 1,000 people. See the current distribution rule in §5-4.2(a)(5)."
+          },
+          {
+            "title": "Dutchess County · Grade C training manual, p. 1",
+            "url": "https://www.dutchessny.gov/Departments/DBCH/Docs/Water-System-Operator-Certification.pdf",
+            "evidence": "The county combines homework (10%), a quiz (10%) and a final (80%) for its 70% course grade. This does not establish the statewide examination pass mark."
           }
         ],
         "stream": "water-treatment",
@@ -4755,7 +4765,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "systemReview": {
           "checkedAt": "2026-12-25",
           "basis": "New York requires validated assessments for C, IIB, IB, IIA and IA. The regulation requires expert review against a job analysis and allows written, oral or practical testing.",
-          "unresolved": "The state specifies validation but the reviewed sources do not establish the current form or publisher for each treatment grade.",
+          "unresolved": "Check the current publisher, exam components and passing rule for your grade. A Grade C course average cannot establish the statewide exam cutoff.",
           "source": "https://www.law.cornell.edu/regulations/new-york/10-NYCRR-5-4.3"
         }
       },
@@ -4764,7 +4774,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://www.ny.gov/services/water-treatment-plant-or-distribution-system-operator-certificate",
         "examSystem": "unverified",
         "localLevels": "Grade C covers qualifying small systems. Grade D applies to distribution serving over 1,000 people and to qualifying purchasing systems responsible for distribution only.",
-        "note": "New York requires a validated exam for your distribution grade. Confirm whether it includes written, oral or practical work. Grade D generally applies to systems serving more than 1,000 people and to qualifying distribution-only purchasing systems. For the usual experience requirement, a system serving exactly 1,000 can count. The standard route includes one year of operations and maintenance and a 15-hour course. A lapse of more than a year requires meeting the requirements again.",
+        "note": "New York requires a validated exam for Grade C or D. Grade D applies above 1,000 people and to purchasing systems responsible only for distribution. For Grade D experience, a system serving exactly 1,000 can count. The usual route includes one year of distribution operations and maintenance and at least 15 hours of training. If you hold two grades, base your renewal credits on the higher one.",
         "sources": [
           {
             "url": "https://www.law.cornell.edu/regulations/new-york/10-NYCRR-5-4.5",
@@ -4784,7 +4794,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           {
             "url": "https://www.law.cornell.edu/regulations/new-york/10-NYCRR-5-4.3",
             "title": "New York 10 NYCRR §5-4.3 — Operator qualifications (Cornell LII)",
-            "evidence": "Table 5-4.3 sets out a validated exam and minimum training and experience for each grade. C calls for an 18-hour course. IIA and IIB have different process experience rules. The Grade D route lists a 15-hour course and one year of operating and maintenance experience on a system serving at least 1,000. Table 5-4.3 accepts one year of operation and maintenance experience in a distribution system serving 1,000 people or more. This is the standard experience threshold, separate from the system classification threshold."
+            "evidence": "Table 5-4.3 sets out a validated exam and minimum training and experience for each grade. C calls for an 18-hour course. IIA and IIB have different process experience rules. The Grade D route lists a 15-hour course and one year of operating and maintenance experience on a system serving at least 1,000. Table 5-4.3 accepts one year of operation and maintenance experience in a distribution system serving 1,000 people or more. This is the standard experience threshold, separate from the system classification threshold. The single Grade C row calls for six months of operating experience at a Grade C or higher treatment plant, at least 18 hours of coursework and a validated Grade C exam, subject to §5-4.4."
           },
           {
             "url": "https://www.law.cornell.edu/regulations/new-york/10-NYCRR-5-4.4",
@@ -4794,7 +4804,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           {
             "title": "New York 10 NYCRR §5-4.8 — Renewal and recertification (Cornell LII)",
             "url": "https://www.law.cornell.edu/regulations/new-york/10-NYCRR-5-4.8",
-            "evidence": "Subsection (a)(4) permits validated testing at renewal. Subsection (b) ends authority to operate upon lapse and requires repetition of the applicable experience, training and validated examination if the lapse exceeds one year."
+            "evidence": "Subsection (a)(4) permits validated testing at renewal. Subsection (b) ends authority to operate upon lapse and requires repetition of the applicable experience, training and validated examination if the lapse exceeds one year. Under (a)(5), dual certification requires the renewal credits for the highest grade held."
           },
           {
             "title": "SUNY Ulster · Water and wastewater operator training",
@@ -4805,6 +4815,16 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "title": "New York State · Drinking water operator certification",
             "url": "https://www.ny.gov/services/water-treatment-plant-or-distribution-system-operator-certificate",
             "evidence": "The Department of Health certificate covers drinking water treatment and distribution system operation. The state directs applicants to Subpart 5-4."
+          },
+          {
+            "title": "US EPA · New York certification summary, p. 66 (2016)",
+            "url": "https://www.epa.gov/system/files/documents/2025-01/summary_of_state_operator_certification_programs.pdf",
+            "evidence": "The state summary describes holding Grade D alongside an A or B treatment credential when operating both the plant and distribution for more than 1,000 people. See the current distribution rule in §5-4.2(a)(5)."
+          },
+          {
+            "title": "Dutchess County · Grade C training manual, p. 1",
+            "url": "https://www.dutchessny.gov/Departments/DBCH/Docs/Water-System-Operator-Certification.pdf",
+            "evidence": "The county combines homework (10%), a quiz (10%) and a final (80%) for its 70% course grade. This does not establish the statewide examination pass mark."
           }
         ],
         "stream": "water-distribution",
@@ -4813,7 +4833,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "systemReview": {
           "checkedAt": "2026-12-25",
           "basis": "New York requires a validated examination at the applicable C or D grade. Population and purchasing-system responsibilities affect placement.",
-          "unresolved": "Confirm the form, assessment method and provider for each distribution grade. Course hours do not determine testing time.",
+          "unresolved": "The state lists one Grade C exam requirement. Confirm the publisher and whether the same form is used for both duties. Course hours do not determine testing time.",
           "source": "https://www.law.cornell.edu/regulations/new-york/10-NYCRR-5-4.3"
         }
       },
@@ -6823,7 +6843,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://sos.vermont.gov/pollution-abatement-facility-operators/",
         "examSystem": "unverified",
         "localLevels": "Domestic I, II, III, IV, V; Industrial Paper I, II, IV; Industrial Dairy I, II, IV; Industrial Metal I, II, IV (14 license grades total).",
-        "note": "Vermont’s licensing office administers or approves exams by grade. Check the operator role specified in your facility permit. Match your grade and specialty to your Vermont OPR approval before scheduling with PSI/AMP. Confirm the time limit and passing mark. A qualifying out-of-state credential may support an exam waiver.",
+        "note": "Check the operator role in your facility permit. On Vermont’s license application, report your education and experience under oath and include the required fee. Match your grade and specialty to your OPR approval before scheduling with PSI/AMP. Confirm the time limit and passing mark. A qualifying out-of-state credential may support an exam waiver.",
         "sources": [
           {
             "url": "https://legislature.vermont.gov/statutes/section/26/099/05111",
@@ -6861,9 +6881,19 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "evidence": "The facility permit identifies roles requiring particular credentials, including operator, assistant chief operator and chief operator. The statutory scope does not specify an exam provider."
           },
           {
-            "title": "Vermont OPR · Pollution abatement facility operator rules",
-            "url": "https://www.law.cornell.edu/regulations/vermont/04-012-Code-Vt-R-04-030-012-X",
-            "evidence": "Rule 4-2 distinguishes domestic grades and industrial specialties. Eligibility for one specialty does not identify the supplier of its exam."
+            "title": "Vermont · 3 V.S.A. § 122(47), regulated professions",
+            "url": "https://legislature.vermont.gov/statutes/section/03/005/00122",
+            "evidence": "Pollution abatement facility operators fall under the Office of Professional Regulation (OPR)."
+          },
+          {
+            "title": "Vermont · 3 V.S.A. § 123(c), examination services",
+            "url": "https://legislature.vermont.gov/statutes/section/03/005/00123",
+            "evidence": "The Director may purchase examination materials and contract for exam administration. The statute names no supplier."
+          },
+          {
+            "title": "Vermont · 26 V.S.A. § 5123, applications",
+            "url": "https://legislature.vermont.gov/statutes/section/26/099/05123",
+            "evidence": "A license application or renewal requires the Director’s form, a statement under oath covering education, experience and other pertinent details, and the required fee."
           }
         ],
         "stream": "wastewater-treatment",
@@ -6871,9 +6901,9 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "formatReviewedAt": "2026-12-24",
         "systemReview": {
           "checkedAt": "2026-12-25",
-          "basis": "OPR administers or approves domestic and industrial grade exams. A qualifying out-of-state credential can support a waiver.",
+          "basis": "Vermont’s Office of Professional Regulation (OPR) administers or approves exams by license. The Director may buy exam materials and contract for exam administration.",
           "unresolved": "Confirm the current exam publisher and form with OPR. PSI scheduling and an individual interstate decision cannot identify the form.",
-          "source": "https://legislature.vermont.gov/statutes/section/26/099/05111"
+          "source": "https://legislature.vermont.gov/statutes/section/03/005/00123"
         }
       },
       {
@@ -7198,7 +7228,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://ecology.wa.gov/regulations-permits/permits-certifications/wastewater-operator-certification/certification-information",
         "examSystem": "unverified",
         "localLevels": "Group I, Group II, Group III, Group IV; optional Operator in Training (OIT) Group I, Group II, Group III, Group IV.",
-        "note": "Washington generally requires a written exam for wastewater certification. Groups I–IV also require an exam for the operator-in-training credential. After Ecology approves you, schedule your computer-based exam with PSI. You need at least 70% and normally have one year to pass. If you fail, you can retest after 14 days. Confirm the time limit for your group.",
+        "note": "Washington generally requires a written exam for both full and operator-in-training (OIT) credentials. Without full certification you may apply only for Group I OIT. With full certification, apply one group above your current level for OIT. After Ecology approves you, schedule with PSI. You need at least 70% and normally have one year to pass. If you fail, you can retest after 14 days. Budget for a separate exam fee each time.",
         "sources": [
           {
             "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=173-230&full=true",
@@ -7213,7 +7243,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
           {
             "title": "Washington WAC 173-230-260 — Operator-in-training certifications",
             "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=173-230-260",
-            "evidence": "Subsections (2) and (3) require an exam for Groups I–IV OIT. Upgrading requires an application and supervised experience. The two-exam-cycle limit applies to OIT certificates in Groups II–IV."
+            "evidence": "Subsections (2) and (3) require an exam for Groups I–IV OIT. Upgrading requires an application and supervised experience. The two-exam-cycle limit applies to OIT certificates in Groups II–IV. Subsection (1) limits an applicant without full certification to Group I OIT. A fully certified operator may apply one group above their current full level."
           },
           {
             "title": "Washington RCW 70A.212.080 — Certificates without examination",
@@ -7244,6 +7274,16 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "title": "Washington Ecology · 2026–27 fee schedule and response to comments",
             "url": "https://apps.ecology.wa.gov/publications/documents/2510027.pdf",
             "evidence": "Page 7 lists maintaining and administering exams among program duties. It does not identify the author of each exam."
+          },
+          {
+            "title": "Ecology · Wastewater operator application, pp. 2–3",
+            "url": "https://apps.ecology.wa.gov/publications/documents/ecy0402131.pdf",
+            "evidence": "The application distinguishes Groups I–IV and I–IV in training. The Ecology application fee is separate from exam registration."
+          },
+          {
+            "title": "Ecology · Final regulatory analyses (2019), pp. 13 and 25",
+            "url": "https://apps.ecology.wa.gov/publications/documents/1910023.pdf",
+            "evidence": "The analysis distinguishes the application fee from exam fees for each attempt. Its reference to a 2018 ABC-WA submission form is historical."
           }
         ],
         "stream": "wastewater-treatment",
@@ -7252,7 +7292,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "systemReview": {
           "checkedAt": "2026-12-25",
           "basis": "Ecology approves applicants and requires 70%. PSI administers computer-based exams. Washington permits another organization to prepare them.",
-          "unresolved": "Confirm the current Group I–IV exam forms. WPI study materials and reciprocity rules do not demonstrate local adoption.",
+          "unresolved": "Confirm the current form and time limit for your group and credential. Historical ABC forms and WPI study materials do not demonstrate local adoption.",
           "source": "https://ecology.wa.gov/regulations-permits/permits-certifications/wastewater-operator-certification/certification-information"
         }
       },

@@ -28,6 +28,13 @@ Keep the 125-question Maryland count limited to the combined 5A guide. Earlier c
 
 For each program, request a public bulletin, current outline or written program confirmation showing the publisher, version, scored and unscored totals, time allowed, question types and pass rule by grade. Never request actual exam items. Record any adoption date separately from the review date.
 
+## December 25 follow-up on the four open programs
+
+- **New York drinking water.** [Table 5-4.3](https://www.law.cornell.edu/regulations/new-york/10-NYCRR-5-4.3) has one Grade C requirement. It does not say that the two duties use the same form. [Dutchess County’s Grade C manual](https://www.dutchessny.gov/Departments/DBCH/Docs/Water-System-Operator-Certification.pdf) weights homework, quiz and final. Its 70% is a course grade. [Section 5-4.2(a)(5)](https://www.law.cornell.edu/regulations/new-york/10-NYCRR-5-4.2) places distribution serving exactly 1,000 in Grade C unless the purchasing rule applies. Work at that population can still count toward Grade D experience.
+- **Vermont wastewater.** [3 V.S.A. § 122(47)](https://legislature.vermont.gov/statutes/section/03/005/00122) places the profession under OPR. [§ 123(c)](https://legislature.vermont.gov/statutes/section/03/005/00123) permits OPR to purchase exam materials and contract for administration. Neither section names the current supplier. The public rules outline alone cannot substantiate the grade table. Recheck OPR’s actual rules or obtain a current bulletin before revising that table.
+- **Washington wastewater.** [WAC 173-230-260(1)](https://app.leg.wa.gov/WAC/default.aspx?cite=173-230-260) restricts the in-training route to Group I without full certification or one group above the full credential held. Ecology’s [2019 regulatory analysis](https://apps.ecology.wa.gov/publications/documents/1910023.pdf) cites an older ABC-WA form on p. 25. It cannot confirm the series in use today.
+- **Both wastewater programs.** The [ABC equivalency chart](https://gowpi.org/wp-content/uploads/2022/04/WastewaterTestingServiceExamEquivalencyChart0709.pdf) concerns reciprocity effective July 2009. [WPI allows customized exams](https://gowpi.org/services/abc-testing/information-for-examinees/). No shared grade match follows from that chart.
+
 ## Recheck
 
 Run these read-only audits in a development checkout with dependencies installed. They use the program effective at runtime.

@@ -374,6 +374,34 @@ describe("scope of the 28 December 25 exam reviews", () => {
     }
   });
 
+  it("distinguishes licensing requirements from exam forms for the four open programs", () => {
+    const open = reviewed.filter(({ p }) => p.examSystem === "unverified");
+    expect(open).toHaveLength(4);
+    const find = (state: string, stream: string) =>
+      open.find(({ code, p }) => code === state && p.stream === stream)!.p;
+    const ny = find("NY", "water-treatment");
+    expect(ny.note).toContain("six months");
+    expect(ny.note).toContain("Grade D alongside");
+    expect(ny.note).not.toContain("70%");
+    const distribution = find("NY", "water-distribution");
+    expect(distribution.note).toContain("above 1,000");
+    expect(distribution.note).toContain("exactly 1,000 can count");
+    expect(distribution.systemReview?.unresolved).toContain("whether the same form");
+    const vt = find("VT", treatment);
+    expect(vt.note).toContain("under oath");
+    expect(vt.sources.some(s => s.url.endsWith("/03/005/00123"))).toBe(true);
+    expect(vt.sources.some(s => s.url.includes("04-030-012-X"))).toBe(false);
+    const wa = find("WA", treatment);
+    expect(wa.note).toContain("only for Group I OIT");
+    expect(wa.note).toContain("one group above");
+    expect(wa.note).toContain("at least 70%");
+    for (const { p } of open) {
+      const resolved = resolveUSProgram(p, new Date("2027-01-01T06:00:00Z"));
+      expect(resolved.examSystem).toBe("unverified");
+      expect(resolved.verifiedSharedLevels).toEqual([]);
+    }
+  });
+
   it("retires only the superseded Missouri finding when the treatment exam changes", () => {
     const mo = getStateBySlug("missouri")!;
     const before = new Date("2027-01-01T05:59:59Z");
