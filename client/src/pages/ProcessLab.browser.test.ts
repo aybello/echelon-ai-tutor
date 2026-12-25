@@ -427,9 +427,14 @@ it("changes network, simulates heavy rain, and inspects the pumps at phone width
     expect(await page.locator(".pl-info").textContent()).toContain(
       parts.lift[2][1]
     );
-    expect(await page.locator(".pl-lesson a").getAttribute("href")).toContain(
-      "/collection-guide?resume=1&step=liftstation"
-    );
+    expect(
+      await page.locator('.pl-lesson a[href^="/pumping"]').getAttribute("href")
+    ).toBe("/pumping?resume=1&step=cutaway&course=class1-wastewater-coll");
+    expect(
+      await page
+        .locator('.pl-lesson a[href^="/collection-guide"]')
+        .getAttribute("href")
+    ).toContain("/collection-guide?resume=1&step=liftstation");
     const fault = incidents.find(i => i.id === "storm")!;
     await page
       .locator(".pl-scenarios button")

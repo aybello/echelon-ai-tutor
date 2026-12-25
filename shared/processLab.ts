@@ -414,6 +414,10 @@ export const lessonFor = (id: UnitId): Lesson =>
 export const fmt = (value: number) =>
   value.toLocaleString("en-CA", { maximumFractionDigits: 2 });
 export type LabFocus = {
+  pumping?: import("./pumpHydraulics").Settings & {
+    view: import("./pumpLessons").View;
+    index?: number;
+  };
   unit: UnitId;
   part?: number;
   flow: number;

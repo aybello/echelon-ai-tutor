@@ -1,0 +1,28 @@
+.pump-diagnostics .pl-scenarios > div:last-child {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.pump-diagnostics .pl-case {
+  margin-top: 20px;
+}
+.pump-diagnostics .pl-case .pl-primary {
+  align-self: flex-start;
+}
+.pump-diagnostics .pl-case fieldset button {
+  min-height: 46px;
+}
+.pump-diagnostics h2 {
+  scroll-margin-top: 110px;
+}
+@media (max-width: 950px) {
+  .pump-diagnostics .pl-scenarios > div:last-child {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .pump-diagnostics .pl-scenarios > div:last-child {
+    grid-template-columns: 1fr;
+  }
+  .pump-diagnostics .pl-case .pl-primary {
+    width: 100%;
+  }
+}

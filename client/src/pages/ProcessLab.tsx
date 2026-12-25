@@ -532,6 +532,19 @@ function Lab({
               {insight}
               <div className="pl-row">
                 {tutorButton}
+                {(unit === "pump" ||
+                  unit === "lift" ||
+                  unit === "highlift") && (
+                  <a
+                    href={
+                      link("/pumping", true, "cutaway") +
+                      (entry ? "" : "&course=" + encodeURIComponent(course))
+                    }
+                  >
+                    <Gauge />
+                    {t("Pump station", "Station de pompage")}
+                  </a>
+                )}
                 {mapped && (
                   <a href={link(GUIDE_BY_ID[guide].route, true, mapped[1])}>
                     <BookOpen />

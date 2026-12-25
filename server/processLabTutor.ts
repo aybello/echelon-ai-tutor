@@ -1,4 +1,11 @@
 import {
+  briefs,
+  details,
+  describeTrial,
+  viewNames,
+  views,
+} from "../shared/pumpLessons";
+import {
   isNetwork,
   waterModes,
   sewerModes,
@@ -29,6 +36,17 @@ export const labInput = z
     unit: z.custom<UnitId>(
       v => typeof v === "string" && unitIds.includes(v as UnitId)
     ),
+    pumping: z
+      .object({
+        mode: z.enum(["single", "parallel", "series"]),
+        fault: z.enum(["none", "suction", "throttle", "trip"]),
+        view: z.enum(views),
+        speed: z.number().int().min(60).max(110),
+        staticHead: z.number().int().min(0).max(40),
+        index: z.number().int().min(0).max(5).optional(),
+      })
+      .strict()
+      .optional(),
     part: z.number().int().min(0).max(3).optional(),
     flow: z.number().refine(validFlow),
     mode: z.enum([...waterModes, ...sewerModes]).optional(),
@@ -49,6 +67,26 @@ export const labInput = z
 
 export function labContext(focus: LabFocus) {
   const { unit, flow, phase, fault, part, us } = focus;
+  if (focus.pumping) {
+    const s = focus.pumping;
+    if (
+      unit !== "pump" ||
+      flow !== 6000 ||
+      part !== undefined ||
+      phase !== undefined ||
+      fault !== undefined ||
+      focus.mode !== undefined
+    )
+      return null;
+    const item = s.index == null ? briefs[s.view] : details[s.view][s.index];
+    if (!item) return null;
+    return [
+      "Pumping systems · " + viewNames[s.view],
+      ...item,
+      describeTrial(s, us),
+      "Explain the visible example. No field instructions. Defer to approved procedures.",
+    ].join("\n");
+  }
   const path = plantFor(unit);
   if (isNetwork(path)) {
     if (

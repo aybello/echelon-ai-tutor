@@ -52,3 +52,40 @@ describe("municipal tutor context", () => {
     );
   });
 });
+
+describe("pumping tutor context", () => {
+  const base = {
+    unit: "pump" as const,
+    flow: 6000,
+    us: false,
+    pumping: {
+      view: "station" as const,
+      mode: "parallel" as const,
+      staticHead: 20,
+      speed: 100,
+      fault: "none" as const,
+      index: 5,
+    },
+  };
+  it("recomputes readings from the station trial and validates the selected assembly", () => {
+    const msg = labContext(labInput.parse(base));
+    expect(msg).toContain("Delivery header");
+    expect(msg).toContain("91.3 L/s");
+    expect(labContext({ ...base, us: true })).toContain("gpm");
+    expect(labContext({ ...base, unit: "lift" })).toBeNull();
+    expect(labContext({ ...base, part: 0 })).toBeNull();
+    expect(
+      labContext({ ...base, pumping: { ...base.pumping, view: "drive" } })
+    ).toBeNull();
+    expect(
+      labInput.safeParse({ ...base, pumping: { ...base.pumping, speed: 111 } })
+        .success
+    ).toBe(false);
+    expect(
+      labInput.safeParse({
+        ...base,
+        pumping: { ...base.pumping, pressure: "invented" },
+      }).success
+    ).toBe(false);
+  });
+});

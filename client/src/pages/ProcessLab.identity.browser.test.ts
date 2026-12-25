@@ -37,6 +37,7 @@ beforeAll(async () => {
       import {createAppTrpcLinks} from '@/lib/trpcLinks';
       import {SiteLanguageProvider} from '@/lib/siteLanguage';
       import Page from '@/pages/ProcessLab';
+      import Pumping from '@/pages/PumpingSystems';
       import Process from '@/pages/Process';
       import Guides from '@/pages/Guides';
       import Command from '@/pages/IncidentCommand';
@@ -47,7 +48,7 @@ beforeAll(async () => {
       window.unmountLab=()=>root.unmount();
       window.refreshAccess=()=>{focusManager.setFocused(false);focusManager.setFocused(true);};
       const Mode=new URLSearchParams(location.search).has('strict')?StrictMode:Fragment;
-      root.render(<Mode><trpc.Provider client={client} queryClient={cache}><QueryClientProvider client={cache}><SiteLanguageProvider><Switch><Route path="/process" component={Process}/><Route path="/guides" component={Guides}/><Route path="/command" component={Command}/><Route path="/process-lab" component={Page}/></Switch></SiteLanguageProvider></QueryClientProvider></trpc.Provider></Mode>);
+      root.render(<Mode><trpc.Provider client={client} queryClient={cache}><QueryClientProvider client={cache}><SiteLanguageProvider><Switch><Route path="/pumping" component={Pumping}/><Route path="/process" component={Process}/><Route path="/guides" component={Guides}/><Route path="/command" component={Command}/><Route path="/process-lab" component={Page}/></Switch></SiteLanguageProvider></QueryClientProvider></trpc.Provider></Mode>);
     ` },
     plugins: [{ name: "lab-identity-fixture", setup(builder) {
       builder.onResolve({ filter: /^(?:@\/|\.\/SiteNav$)/ }, args => Object.hasOwn(modules, args.path)
@@ -523,6 +524,28 @@ for (const courses of ["course=qc-opa&course=class3-water-dist", "course=class3-
     });
   }, 20000);
 }
+
+it("keeps the distribution pass across a pump visit and retires private lab services on an account change", async () => {
+  await fixture("chat", "unit=highlift&course=class3-water-dist&country=US&state=NY", async page => {
+    const link = page.locator('.pl-lesson a[href^="/pumping"]');
+    const href = new URL(await link.getAttribute("href") ?? "", page.url());
+    expect(href.searchParams.getAll("course")).toEqual(["class3-water-dist"]);
+    expect(href.searchParams.has("state")).toBe(false);
+    await link.click();
+    await page.locator(".rig-meters").waitFor();
+    const study = page.getByRole("combobox", {name:"Study-hours course"});
+    await expect.poll(() => study.inputValue()).toBe("class3-water-dist");
+    await page.locator(".rig-modes button").nth(1).click();
+    await startChat(page);
+    await page.waitForFunction(() => (window as any).labFixture.calls.some((c: any) => c.path === "tutor.chat"));
+    await switchOwner(page);
+    await page.getByRole("option", {name:"B distribution course",exact:true}).waitFor({state:"attached"});
+    await page.evaluate(() => (window as any).labFixture.release());
+    expect(await page.locator(".ai-tutor-panel").count()).toBe(0);
+    expect(await page.locator(".rig-meters").innerText()).toContain("91.3 L/s");
+    expect((await calls(page)).filter(c => c.path === "tutor.saveSession")).toEqual([]);
+  });
+}, 20000);
 
 for (const surface of ["lab", "standalone guide"] as const) {
   it(`keeps the mounted ${surface} owner alive after StrictMode replay cleanup expires`, async () => {

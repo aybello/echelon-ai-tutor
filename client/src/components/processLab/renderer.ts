@@ -1,3 +1,4 @@
+import type { Rig, RigState } from "../pumping/rigState";
 import { city } from "../municipality/city";
 import { supply } from "../municipality/supply";
 import { sewer } from "../municipality/sewer";
@@ -24,6 +25,7 @@ export type Frame = {
   paused: boolean;
   drop: number;
   mode?: Mode;
+  rigState?: RigState;
 };
 export function assemble(id: UnitId): Section {
   const part =
@@ -64,17 +66,20 @@ export function mount(
   group: PathKey,
   unit: UnitId | undefined,
   initial: Frame,
-  camera?: { current: { az: number; el: number; zoom: number } | null }
+  camera?: { current: { az: number; el: number; zoom: number } | null },
+  rig?: Rig
 ) {
   const scene = new T.Scene();
   const clock = { value: 1.3 };
   const network = isNetwork(group);
-  const plant = unit
-    ? null
-    : network
-      ? city(group)
-      : buildSite(group === "water", clock);
-  const section = unit ? assemble(unit) : null;
+  const plant =
+    unit || rig
+      ? null
+      : network
+        ? city(group)
+        : buildSite(group === "water", clock);
+  const section = unit && !rig ? assemble(unit) : null;
+  const model = rig ?? section;
   const round =
     unit === "secondary" || unit === "primary" || unit === "settling";
   const gl = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
@@ -105,8 +110,8 @@ export function mount(
   rim.position.set(9, 7, -11);
   scene.add(key, rim, new T.HemisphereLight(0xe7f7ff, 0xc9dadd, 1.66));
   if (plant) scene.add(plant.site);
-  if (section) {
-    scene.add(section.root);
+  if (model) {
+    scene.add(model.root);
     const floor = new T.Mesh(
       new T.PlaneGeometry(40, 38),
       new T.ShadowMaterial({ opacity: 0.14 })
@@ -187,6 +192,7 @@ export function mount(
       plant.follow(state.drop);
       plant.tick(clock.value, phase, state.layer, state.mode);
     }
+    if (rig && state.rigState) rig.tick(clock.value, state.rigState, state.cut);
     section?.tick(
       clock.value,
       group === "supply"
@@ -205,15 +211,15 @@ export function mount(
     );
     gl.shadowMap.needsUpdate = dirty;
     gl.render(scene, cam);
-    if (!dirty && !section) return;
+    if (!dirty && !model) return;
     for (const [i, button] of pins.entries()) {
       if (plant) point.copy(plant.stations[i].pin);
-      else if (section) point.set(...section.pins[i]);
+      else if (model) point.set(...model.pins[i]);
       point.project(cam);
       const x = ((1 + point.x) * w) / 2,
         y = ((1 - point.y) * h) / 2;
       button.hidden =
-        (!!section && (!state.cut || Math.cos(az) < 0.4)) ||
+        (!!model && (!state.cut || Math.cos(az) < 0.4)) ||
         x < 10 ||
         x > w - 10 ||
         y < 0 ||
@@ -326,6 +332,7 @@ export function mount(
     update(next: Frame) {
       if (
         next.mode !== state.mode ||
+        next.rigState !== state.rigState ||
         next.cut !== state.cut ||
         next.fault !== state.fault ||
         next.layer !== state.layer ||
