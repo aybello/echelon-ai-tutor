@@ -80,6 +80,36 @@ test("a listed selection can hide a missing grade, a short mock pool or count dr
   assert.equal(compareInventory(catalogue, inventory).listed, 165);
 });
 
+test("counts each short practice bank once even when every selection has a full mock", () => {
+  const catalogue = sourceCatalogue();
+  const counts = new Map([...catalogue.products.values()].map(p => [p.key, p.expected]));
+  const original = [
+    ["us-texas-class-d-water", 120],
+    ["us-class1-water", 200],
+    ["us-class1-water-dist", 198],
+    ["pa-wastewater-treatment-part1-general", 122],
+  ];
+  for (const [key, count] of original) counts.set(key, count);
+  const report = compareInventory(catalogue, counts);
+  assert.equal(report.listed, 200);
+  assert.deepEqual(report.insufficient, []);
+  assert.equal(report.practiceShortfall, 360);
+  assert.deepEqual(
+    new Map(report.belowPracticeTarget.map(p => [p.key, p.shortfall])),
+    new Map(original.map(([key, count]) => [key, 250 - count]))
+  );
+  assert(report.affectedSelections.includes("TX/water-treatment"));
+  assert(report.affectedSelections.includes("PA/wastewater-treatment"));
+  for (const [key] of original) counts.set(key, 250);
+  const complete = compareInventory(catalogue, counts);
+  assert.equal(complete.practiceShortfall, 0);
+  assert.deepEqual(complete.affectedSelections, []);
+  counts.set("us-class1-water", 251);
+  assert.deepEqual(compareInventory(catalogue, counts).countDrift, [
+    { key: "us-class1-water", actual: 251, expected: 250 },
+  ]);
+});
+
 test("deployment identity requires a recent healthy response with the matching source digest", () => {
   const now = Date.parse("2027-02-01T00:00:00Z");
   const digest = "a".repeat(64);
