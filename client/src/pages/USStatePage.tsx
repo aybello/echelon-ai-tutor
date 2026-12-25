@@ -171,7 +171,7 @@ export default function USStatePage() {
           const evidence = state.programs.find(item => item.stream === stream.key)!;
           const program = resolveUSProgram(evidence);
           const coverage = getUSProgramCoverage(program);
-          return <details key={stream.key} data-program={stream.key} open={stream === selected || undefined} className="rounded-2xl border border-slate-200 bg-white px-6 py-2">
+          return <details key={state.code + stream.key} data-program={stream.key} open={stream === selected || undefined} className="rounded-2xl border border-slate-200 bg-white px-6 py-2">
             <summary className="min-h-11 cursor-pointer py-3 text-lg font-bold text-slate-950">{stream.label}</summary>
             <div className="grid gap-3 border-t border-slate-200 py-4 leading-7 text-slate-700">
               {program.authorityName && <p><strong className="text-slate-950">{program.formatReviewedAt ? "Program contact" : "Certified by"}:</strong> {program.authorityName.replace(/\s{2,}-\s+/g, ", ")}</p>}

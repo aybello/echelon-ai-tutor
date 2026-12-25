@@ -35,6 +35,7 @@ describe("browser copies of the large records", () => {
     for (const state of routingResearch()) {
       expect([...state.limits, ...state.dedicatedCourseNeeds]).toEqual([]);
       for (const program of state.streams) {
+        expect(program.systemReview).toBeUndefined();
         expect(program.sources.every(source => !source.evidence && !source.title && !source.url)).toBe(true);
         expect(program.note).not.toMatch(/do not advertise|shared routing/i);
       }

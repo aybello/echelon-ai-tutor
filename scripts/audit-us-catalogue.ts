@@ -72,7 +72,7 @@ export function auditUSCatalogue(inventory?: ReadonlyMap<string, number>) {
       code, state: state.name, stream: key, label, coverage,
       listed: inventory ? products.some(p => p.count) : null, products,
       authority: program.authorityName, url: program.authorityUrl, levels: program.localLevels,
-      system: program.examSystem, evidence: program.sources.length, note: program.note,
+      system: program.examSystem, systemReview: program.systemReview, evidence: program.sources.length, note: program.note,
       catalogue: `/us/courses?state=${code}&stream=${key}`,
     };
   }));

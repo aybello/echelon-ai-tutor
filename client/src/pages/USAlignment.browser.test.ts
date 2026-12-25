@@ -960,3 +960,20 @@ it("keeps Canadian formulas and the Ontario About trial on the Canadian host", a
     expect(await page.locator(".about-page output").innerText()).toContain("m³");
   }, "echeloninstitute.ca");
 }, 30000);
+
+it("shows the local certification evidence and pending exam details only for the selected state and stream", async () => {
+  await fixture("/us/states/washington?stream=wastewater-treatment", 320, async page => {
+    const treatment = page.locator('details[data-program="wastewater-treatment"]');
+    await treatment.getByText("Sources and exam scope", { exact: true }).click();
+    const citation = treatment.getByRole("link", { name: "View supporting source" });
+    await citation.waitFor();
+    expect(await citation.getAttribute("href")).toContain("ecology.wa.gov/");
+    expect(await treatment.innerText()).toContain("retest after 14 days");
+    expect(await treatment.innerText()).toContain("do not demonstrate local adoption");
+    await page.evaluate(() => history.pushState({}, "", "/us/states/texas?stream=wastewater-treatment"));
+    await treatment.getByText("Sources and exam scope", { exact: true }).click();
+    await citation.waitFor();
+    expect(await citation.getAttribute("href")).toContain("legis.texas.gov/");
+    expect(await treatment.innerText()).not.toContain("Ecology approves");
+  });
+});

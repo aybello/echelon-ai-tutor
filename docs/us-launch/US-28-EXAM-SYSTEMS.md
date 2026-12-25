@@ -1,0 +1,40 @@
+# Review of 28 US operator exam systems
+
+Reviewed December 25, 2026. The [previous audit](US-30-MOCK-AUDIT.md) identified 28 state and subject pairs after resolving the two Virginia records. Those 28 pairs cover 14 states and 52 practice options on 39 default links. The two Virginia options account for the difference from the earlier 54.
+
+The [program records](../../shared/usExamResearch.ts) now include a dated finding, a supporting source and the limits of the evidence for each pair. On a state page, open a subject and then **Sources and exam scope**. The full source inventory loads on demand.
+
+## Findings
+
+| Finding | Programs | Basis |
+| --- | ---: | --- |
+| State-specific examination requirements | 19 | California, Florida and Missouri treatment. Maryland, New Jersey, North Carolina, North Dakota, Oklahoma and Texas treatment and collection. All four West Virginia subjects. Except in West Virginia, these subjects are wastewater. |
+| Association certification | 4 | Arkansas AWEA, Florida FW&PCOA, Missouri MWEA and Washington WWCPA collection programs. Check the credential required by the employer. |
+| Mixed evidence by grade | 1 | Arkansas municipal wastewater. Committee records identify a state bank for I–III and ABC forms for IV. A proposed change to IV lacks a confirmed effective date. |
+| Current form unverified | 4 | New York water treatment and distribution, Vermont wastewater treatment and Washington wastewater treatment. |
+
+A state-specific finding requires affirmative evidence of local exam content, a named state exam or control over exam preparation and form. It does not identify the current writer of every item. The association classifications identify the credential program. Neither a testing center, a study guide, a scheduling code nor an individual reciprocity decision establishes a WPI form. **No new shared level or course match was granted.**
+
+Keep the 125-question Maryland count limited to the combined 5A guide. Earlier contracts do not identify the current supplier. The Oklahoma guide’s 50-item technician description uses an earlier grade name. Missouri’s separate treatment change applies at midnight Central on January 1, 2027. The resolver retires the old review then. Collection stays independent.
+
+## Evidence still needed
+
+| Program | Verified | Obtain before claiming a specific exam form |
+| --- | --- | --- |
+| [New York water treatment](https://www.ny.gov/services/water-treatment-plant-or-distribution-system-operator-certificate) | New York requires a validated examination by grade. Written, oral and practical components are permitted. | Ask DOH which forms and components apply to C, IIB, IB, IIA and IA, who supplies them and when each version took effect. |
+| [New York distribution](https://www.law.cornell.edu/regulations/new-york/10-NYCRR-5-4.3) | The relevant exam is C or D. Population and purchasing-system duties matter. | Obtain the active form and delivery requirements for each grade, including whether the C assessment is common to treatment. |
+| [Vermont wastewater treatment](https://legislature.vermont.gov/statutes/section/26/099/05111) | OPR administers or approves exams for the applicable license. | Obtain the OPR bulletin or adoption notice covering domestic I–V and the paper, dairy and metal specialties. Ask which grades share a test. |
+| [Washington wastewater treatment](https://ecology.wa.gov/regulations-permits/permits-certifications/wastewater-operator-certification/certification-information) | PSI delivers computer tests. Ecology requires at least 70%, normally within a year, and allows retesting after 14 days. | Obtain Ecology’s current provider, exam series and class mapping for full and in-training Groups I–IV. Ask whether WPI study materials apply to the actual forms. |
+
+For each program, request a public bulletin, current outline or written program confirmation showing the publisher, version, scored and unscored totals, time allowed, question types and pass rule by grade. Never request actual exam items. Record any adoption date separately from the review date.
+
+## Recheck
+
+Run these read-only audits in a development checkout with dependencies installed. They use the program effective at runtime.
+
+```sh
+node --import tsx scripts/audit-us-catalogue.ts
+node --import tsx scripts/audit-us-mock-grades.ts
+```
+
+Use the catalogue’s `system` and the grade audit’s historical `provider` field as program classifications. Inspect `systemReview.basis`, `systemReview.source` and `systemReview.unresolved` for the limits. The [routing tests](../../shared/usExamRouting.test.ts) pin the 28 decisions and the dated Missouri transition. The [grade audit tests](../../server/usGradeCatalogue.test.ts) compare the learner’s choices with the server settings. Question publication is a [separate operation](../../content/us-practice-250/README.md).

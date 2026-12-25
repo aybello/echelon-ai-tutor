@@ -1,5 +1,7 @@
 # What the 30 exam records measure
 
+**December 25 follow-up** — [Review of the 28 remaining exam systems](US-28-EXAM-SYSTEMS.md) records 24 classifications and four open form questions. The table below preserves the earlier findings.
+
 On December 24, 2026 we checked each [remaining program](US-35-FOLLOWUP.md) against the local catalog, application routes and published evidence. The list covered 15 states. The 41 routes had 44 options including the California II and III and Maryland 5A selections. California I, IV and V brought the total to 47 options. The [grade review](GRADE-ALIGNMENT.md) adds seven optional Texas wastewater sessions, bringing this group to 54 options. Each has a working local configuration. This review cannot establish live deployment, release receipts, paid entitlement or official exam equivalence.
 
 The original query counted `examSystem === "unverified"` in [program research](../../shared/usExamResearch.ts). It measures supplier or credential scope. It does not measure how many courses need work. Virginia lists no separate state class for two of these streams. The other 28 records still have a question about the current provider or form. Do not allocate extra items from a testing session window, a ceiling on experimental items or a provider’s name. Leave shared WPI routing closed without a grade crosswalk. Missouri’s existing dated transition remains in force.
