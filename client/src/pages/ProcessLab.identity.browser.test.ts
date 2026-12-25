@@ -40,7 +40,7 @@ beforeAll(async () => {
   });
   const js = bundle.outputFiles.find(file => file.path.endsWith(".js"))!.text;
   html = `<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><div id="root"></div><script>${js.replace(/<\/script/gi, "<\\/script")}</script>`;
-  browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || process.env.UI_TEST_CHROMIUM_PATH || "/usr/bin/chromium", args: ["--no-sandbox"] });
+  browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || process.env.UI_TEST_CHROMIUM_PATH || chromium.executablePath(), args: ["--no-sandbox"] });
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
