@@ -83,7 +83,7 @@ async function fixture(run: (page: Page) => Promise<void>, anonymous = false) {
         scenarioTitle: owner + " private saved run", commandScore: owner === "A" ? 91 : 82,
         optimalCalls: 4, totalSteps: 5, elapsedSeconds: 120, completedAt: "2026-12-24T12:00:00Z" }];
       const state: any = w.commandFixture = {
-        calls: [], holds: new Set(), history: { A: history("A"), B: history("B") },
+        calls: [], holds: new Set(), online: true, history: { A: history("A"), B: history("B") },
         data(path: string, owner: string) {
           if (path === "access.auditMyEntitlements") return {
             identityType: owner === "guest" ? "anonymous" : "otp", email: owner === "guest" ? null : owner.toLowerCase() + "@example.test",
@@ -103,6 +103,10 @@ async function fixture(run: (page: Page) => Promise<void>, anonymous = false) {
           return { tracked: true };
         },
       };
+      // The mandatory network namespace has only loopback, so Chromium reports
+      // offline even though this synthetic transport is available. Model the
+      // caller's connection explicitly, including the offline regression below.
+      Object.defineProperty(navigator, "onLine", { configurable: true, get: () => state.online });
       w.fetch = (url: string, init: RequestInit = {}) => {
         const parsed = new URL(String(url), location.href);
         const paths = decodeURIComponent(parsed.pathname.split("/").pop()!).split(",");
@@ -253,6 +257,28 @@ it.each([false, true].flatMap(persisted => [false, true].map(reject => ({ persis
     });
   }, 20000
 );
+
+it("does not retain an offline queue action for reconnect, while a fresh online action works", async () => {
+  await fixture(async page => {
+    await page.getByText("A private saved run", { exact: true }).waitFor();
+    await finishScenario(page);
+    await page.evaluate(() => { (window as any).commandFixture.online = false; });
+    await page.getByRole("button", { name: /Queue simulation/ }).click();
+    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+    await calls(page, queuePath, 0);
+    expect(await page.getByRole("button", { name: /Drill queued/ }).count()).toBe(0);
+    await page.evaluate(() => {
+      (window as any).commandFixture.online = true;
+      window.dispatchEvent(new Event("online"));
+    });
+    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+    await calls(page, queuePath, 0);
+    await page.getByRole("button", { name: /Queue simulation/ }).click();
+    await calls(page, queuePath, 1);
+    await page.getByRole("button", { name: /Drill queued/ }).waitFor();
+    expect(await page.evaluate(() => (window as any).commandFixture.calls.find((call: any) => call.path === "incidentCommand.queueDrill").owner)).toBe("A");
+  });
+}, 20000);
 
 it.each([false, true].flatMap(persisted => [false, true].map(reject => ({ persisted, reject }))))(
   "does not apply A's delayed review or refetch after retirement, while B can finish the preserved scenario (persisted=$persisted, reject=$reject)",

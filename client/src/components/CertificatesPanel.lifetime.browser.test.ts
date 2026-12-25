@@ -22,10 +22,10 @@ beforeAll(async () => {
     define: { "process.env.NODE_ENV": '"production"' },
     alias: { "@": process.cwd() + "/client/src", "@shared": process.cwd() + "/shared" },
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
-      import {useState} from 'react';
+      import {useLayoutEffect,useState} from 'react';
       import {createRoot} from 'react-dom/client';
       import {flushSync} from 'react-dom';
-      import {QueryClient,QueryClientProvider,MutationCache} from '@tanstack/react-query';
+      import {QueryClient,QueryClientProvider,MutationCache,onlineManager,useQueryClient} from '@tanstack/react-query';
       import {navigate} from 'wouter/use-browser-location';
       import {trpc} from '@/lib/trpc';
       import {createAppTrpcLinks} from '@/lib/trpcLinks';
@@ -38,7 +38,10 @@ beforeAll(async () => {
       // workspace too; a held rejected CSV must not spawn automatic retries.
       const defaultQueries=QueryClient.prototype.defaultQueryOptions;
       QueryClient.prototype.defaultQueryOptions=function(options){
-        return defaultQueries.call(this,{retry:false,...options});
+        // Offline regressions retain real, fresh A/B cache entries. Reconnect
+        // must not add unrelated automatic reads to the privacy observations.
+        return defaultQueries.call(this,{retry:false,...(state.offlineRegression?
+          {staleTime:Infinity,refetchOnReconnect:false}:{}),...options});
       };
       const invalidate=QueryClient.prototype.invalidateQueries;
       QueryClient.prototype.invalidateQueries=function(...args){
@@ -63,6 +66,25 @@ beforeAll(async () => {
       createRoot(document.getElementById('notifications')).render(
         <><span data-testid="notifications-mounted">Independent notifications</span><Toaster duration={Infinity}/></>);
       window.lifetimeToastHistory=()=>toast.getHistory().map(item=>({title:item.title,type:item.type}));
+      window.dismissLifetimeToasts=()=>toast.dismiss();
+      window.setLifetimeOnline=online=>{
+        state.online=online;
+        onlineManager.setOnline(online);
+      };
+      window.lifetimeConnection=()=>({navigator:navigator.onLine,tanstack:onlineManager.isOnline()});
+      window.setLifetimeOnline(true);
+      function WorkspaceCacheProbe(){
+        const cache=useQueryClient();
+        window.lifetimeWorkspaceCache=cache;
+        useLayoutEffect(()=>{
+          // A real cache-level asynchronous preflight exposes the interval
+          // between mutate() and the actual mutationFn invocation.
+          cache.getMutationCache().config.onMutate=()=>{
+            if(state.holdMutationPreflight) return new Promise(resolve=>state.mutationPreflights.push({resolve}));
+          };
+        },[cache]);
+        return null;
+      }
       function Screen(){
         const [orgId,setOrgId]=useState(7);
         window.chooseLifetimeOrg=id=>flushSync(()=>{
@@ -70,7 +92,7 @@ beforeAll(async () => {
           setOrgId(id);
         });
         return state.training ? <TeamTrainingHours/> : <PrivateTeamWorkspace>{()=>
-          <CertificatesPanel key={state.unkeyed?undefined:orgId} orgId={orgId} region="US" organization={'Utility '+orgId}/>
+          <><WorkspaceCacheProbe/><CertificatesPanel key={state.unkeyed?undefined:orgId} orgId={orgId} region="US" organization={'Utility '+orgId}/></>
         }</PrivateTeamWorkspace>;
       }
       let root;
@@ -97,17 +119,17 @@ beforeAll(async () => {
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
-async function fixture(run: (page: Page) => Promise<void>, training = false, unkeyed = false) {
+async function fixture(run: (page: Page) => Promise<void>, training = false, unkeyed = false, offlineRegression = false) {
   const page = await browser.newPage({ viewport: { width: 1100, height: 900 }, serviceWorkers: "block" });
   page.setDefaultTimeout(5000);
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
   try {
-    await page.addInitScript(({ training, unkeyed, csvText }) => {
+    await page.addInitScript(({ training, unkeyed, csvText, offlineRegression }) => {
       const w = window as any;
       const state: any = w.lifetimeFixture = {
-        training, unkeyed, owner: "A", calls: [], completed: [], invalidations: [], downloads: [],
-        holdReads: false, reads: [],
+        training, unkeyed, offlineRegression, online: true, owner: "A", calls: [], completed: [], invalidations: [], downloads: [],
+        holdReads: false, reads: [], holdMutationPreflight: false, mutationPreflights: [],
         data(path: string, input: any, owner: string) {
           const orgId = input?.orgId ?? 7;
           if (path === "certificates.list") return [{
@@ -137,6 +159,10 @@ async function fixture(run: (page: Page) => Promise<void>, training = false, unk
           return {};
         },
       };
+      // Chromium's mandatory isolated network namespace can report offline
+      // even with this synthetic transport. Make navigator genuinely mutable
+      // and normally online; tests verify both it and TanStack's online state.
+      Object.defineProperty(navigator, "onLine", { configurable: true, get: () => state.online });
       const mutations = new Set(["create", "update", "remove", "renew", "importCsv", "setWorkflow", "uploadEvidence", "reviewEvidence", "deleteEvidence"]
         .map(name => "certificates." + name).concat("training.attest"));
       w.fetch = (url: string, init: RequestInit = {}) => {
@@ -168,7 +194,7 @@ async function fixture(run: (page: Page) => Promise<void>, training = false, unk
           }));
         };
       }
-    }, { training, unkeyed, csvText });
+    }, { training, unkeyed, csvText, offlineRegression });
     await page.route("**/*", route => route.request().isNavigationRequest() && route.request().url().startsWith(origin + "/")
       ? route.fulfill({ contentType: "text/html", body: html }) : route.abort());
     await page.goto(origin + (training ? "/team/training-hours" : "/certificate-lifetime") + "?orgId=7");
@@ -268,7 +294,7 @@ async function dispatchCertificate(page: Page, name: string) {
     else await page.getByRole("button", { name: /Edit license for/ }).click();
     const dialog = page.getByRole("dialog");
     await dialog.getByLabel("Operator name", { exact: false }).fill("Synthetic operator");
-    await dialog.getByLabel("Issuing state", { exact: true }).selectOption("TX");
+    await dialog.getByLabel("Issuing state", { exact: false }).selectOption("TX");
     await dialog.getByLabel("License title and grade", { exact: true }).fill("Class D");
     await dialog.getByLabel("License number", { exact: true }).fill("TX-112");
     await dialog.getByLabel("Expiry date", { exact: true }).fill("2030-01-02");
@@ -290,6 +316,181 @@ async function dispatchCertificate(page: Page, name: string) {
     else await page.getByRole("dialog").getByRole("button", { name: name === "setWorkflow" ? "Save follow-up" : name === "reviewEvidence" ? "Mark reviewed" : "Delete", exact: true }).click();
   }
 }
+
+async function connection(page: Page, online: boolean) {
+  await page.evaluate(online => (window as any).setLifetimeOnline(online), online);
+  expect(await page.evaluate(() => (window as any).lifetimeConnection())).toEqual({ navigator: online, tanstack: online });
+}
+async function preloadFollowUp(page: Page, count: number) {
+  await page.getByRole("button", { name: "Follow-up", exact: true }).click();
+  await callCount(page, "certificates.audit", count);
+  await callCount(page, "certificates.evidence", count);
+  await page.getByText("A evidence.pdf", { exact: false }).waitFor();
+  await page.keyboard.press("Escape");
+  await page.getByRole("dialog").waitFor({ state: "hidden" });
+}
+async function preloadOrganizations(page: Page) {
+  await connection(page, true);
+  await preloadFollowUp(page, 1);
+  await page.evaluate(() => {
+    const w = window as any;
+    w.originalLifetimeWorkspaceCache = w.lifetimeWorkspaceCache;
+    w.chooseLifetimeOrg(8);
+  });
+  await ready(page, false, "A", 8);
+  await preloadFollowUp(page, 2);
+  await page.evaluate(() => (window as any).chooseLifetimeOrg(7));
+  await ready(page, false, "A", 7);
+  expect(await page.evaluate(() => {
+    const w = window as any;
+    const rows = w.lifetimeWorkspaceCache.getQueryCache().getAll().filter((query: any) =>
+      JSON.stringify(query.queryKey[0]) === JSON.stringify(["certificates", "list"]));
+    return { sameCache: w.originalLifetimeWorkspaceCache === w.lifetimeWorkspaceCache,
+      orgIds: rows.filter((query: any) => query.state.status === "success").map((query: any) => query.queryKey[1].input.orgId).sort() };
+  })).toEqual({ sameCache: true, orgIds: [7, 8] });
+}
+async function retireOfflineOrganization(page: Page, roundtrip: boolean) {
+  await page.evaluate(() => (window as any).chooseLifetimeOrg(8));
+  await ready(page, false, "A", 8);
+  if (roundtrip) {
+    await page.evaluate(() => (window as any).chooseLifetimeOrg(7));
+    await ready(page, false, "A", 7);
+  }
+  expect(await page.evaluate(() => {
+    const w = window as any;
+    return w.originalLifetimeWorkspaceCache === w.lifetimeWorkspaceCache;
+  })).toBe(true);
+}
+async function noNewDisclosure(page: Page, before: Awaited<ReturnType<typeof snapshot>>, history: unknown[]) {
+  expect(await snapshot(page)).toEqual(before);
+  const after = await page.evaluate(() => (window as any).lifetimeToastHistory());
+  expect(after.slice(0, history.length)).toEqual(history);
+  expect(after.slice(history.length)).toEqual([]);
+  expect(await page.getByTestId("notifications-mounted").count()).toBe(1);
+  expect(await page.locator('#notifications section[aria-live="polite"]').count()).toBe(1);
+}
+async function currentFileAction(page: Page, evidence: boolean, orgId: number, history: unknown[], completed: number) {
+  if (await page.getByRole("dialog").count()) {
+    await page.keyboard.press("Escape");
+    await page.getByRole("dialog").waitFor({ state: "hidden" });
+  }
+  const before = await snapshot(page);
+  const path = evidence ? "certificates.uploadEvidence" : "certificates.importCsv";
+  await dispatchCertificate(page, evidence ? "uploadEvidence" : "importCsv");
+  await callCount(page, path, 1);
+  const payload = await page.evaluate(path => {
+    const call = (window as any).lifetimeFixture.calls.find((call: any) => call.path === path);
+    return { input: call.input, method: call.method, credentials: call.credentials };
+  }, path);
+  expect(payload).toMatchObject({ input: { orgId }, method: "POST", credentials: "include" });
+  expect(payload.input).not.toHaveProperty("scope");
+  expect(payload.input).not.toHaveProperty("input");
+  if (evidence) expect(payload.input).toMatchObject({ id: orgId * 10, fileName: "synthetic.pdf", dataBase64: "JVBERg==" });
+  else expect(payload.input.csvText).toBe(csvText);
+  await settle(page, path, 0, false, completed);
+  await expect.poll(() => page.evaluate(length => (window as any).lifetimeToastHistory().slice(length), history.length))
+    .toEqual([{ title: evidence ? mutationCases[6].title : "Imported 1. 1 row failed: Row 3: A private invalid date", type: evidence ? "success" : "warning" }]);
+  const after = await snapshot(page);
+  if (evidence) expect(after.calls).toBeGreaterThan(before.calls + 1);
+  else {
+    expect(after.invalidations).toBe(before.invalidations + 2);
+    expect(await page.getByText("Match your spreadsheet columns, then import.", { exact: false }).count()).toBe(0);
+  }
+}
+
+it.each([false, true].flatMap(evidence => [false, true].map(roundtrip => ({ evidence, roundtrip }))))(
+  "rejects a fully read offline file action locally, with no reconnect dispatch after org retirement (evidence=$evidence, roundtrip=$roundtrip)",
+  async ({ evidence, roundtrip }) => {
+    await fixture(async page => {
+      await preloadOrganizations(page);
+      await connection(page, false);
+      const offlineBefore = await snapshot(page);
+      await dispatchCertificate(page, evidence ? "uploadEvidence" : "importCsv");
+      await expect.poll(() => page.evaluate(() => (window as any).lifetimeFixture.completed)).toEqual(["error"]);
+      expect(await snapshot(page)).toEqual(offlineBefore);
+      await callCount(page, evidence ? "certificates.uploadEvidence" : "certificates.importCsv", 0);
+      await expectedToast(page, "Reconnect before saving certificate changes.", "error");
+      expect(await page.evaluate(() => (window as any).lifetimeWorkspaceCache.getMutationCache().getAll()
+        .map((mutation: any) => ({ status: mutation.state.status, paused: mutation.state.isPaused })))).toEqual([{ status: "error", paused: false }]);
+      // This is real current-account feedback, not a suppressed toast. Dismiss
+      // it through Sonner; history is retained, so compare only later additions.
+      await page.evaluate(() => (window as any).dismissLifetimeToasts());
+      const history = await page.evaluate(() => (window as any).lifetimeToastHistory());
+      expect(history).toEqual([{ title: "Reconnect before saving certificate changes.", type: "error" }]);
+      await retireOfflineOrganization(page, roundtrip);
+      const before = await snapshot(page);
+      await connection(page, true);
+      await frames(page);
+      await noNewDisclosure(page, before, history);
+      await callCount(page, evidence ? "certificates.uploadEvidence" : "certificates.importCsv", 0);
+      await currentFileAction(page, evidence, roundtrip ? 7 : 8, history, 2);
+    }, false, false, true);
+  }, 20000,
+);
+
+it.each([false, true].flatMap(evidence => [false, true].map(roundtrip => ({ evidence, roundtrip }))))(
+  "retires a held offline file read before completion, then reconnects without old work (evidence=$evidence, roundtrip=$roundtrip)",
+  async ({ evidence, roundtrip }) => {
+    await fixture(async page => {
+      await preloadOrganizations(page);
+      await connection(page, false);
+      await page.evaluate(() => { (window as any).lifetimeFixture.holdReads = true; });
+      const offlineBefore = await snapshot(page);
+      await chooseFile(page, evidence);
+      await expect.poll(() => page.evaluate(() => (window as any).lifetimeFixture.reads.length)).toBe(1);
+      expect(await snapshot(page)).toEqual(offlineBefore);
+      await callCount(page, evidence ? "certificates.uploadEvidence" : "certificates.importCsv", 0);
+      await retireOfflineOrganization(page, roundtrip);
+      const before = await snapshot(page);
+      await page.evaluate(() => (window as any).lifetimeFixture.reads[0].resolve());
+      await frames(page);
+      await noDisclosure(page, before);
+      await connection(page, true);
+      await frames(page);
+      await noDisclosure(page, before);
+      expect(await page.getByText("Match your spreadsheet columns, then import.", { exact: false }).count()).toBe(0);
+      await page.evaluate(() => { (window as any).lifetimeFixture.holdReads = false; });
+      await currentFileAction(page, evidence, roundtrip ? 7 : 8, [], 1);
+    }, false, false, true);
+  }, 20000,
+);
+
+it.each([false, true].flatMap(evidence => [false, true].map(unkeyed => ({ evidence, unkeyed }))))(
+  "checks the original immutable scope at actual mutation invocation after offline A-B-A preflight (evidence=$evidence, unkeyed=$unkeyed)",
+  async ({ evidence, unkeyed }) => {
+    await fixture(async page => {
+      await preloadOrganizations(page);
+      await connection(page, false);
+      await page.evaluate(() => { (window as any).lifetimeFixture.holdMutationPreflight = true; });
+      const offlineBefore = await snapshot(page);
+      await dispatchCertificate(page, evidence ? "uploadEvidence" : "importCsv");
+      await expect.poll(() => page.evaluate(() => (window as any).lifetimeFixture.mutationPreflights.length)).toBe(1);
+      expect(await snapshot(page)).toEqual(offlineBefore);
+      await callCount(page, evidence ? "certificates.uploadEvidence" : "certificates.importCsv", 0);
+      if (evidence && unkeyed) {
+        // A retained dialog would deliberately keep row 70 while org 8 is
+        // selected, adding unrelated uncached audit/evidence read keys. Close
+        // only the dialog; the real pending mutation remains in the same cache.
+        await page.keyboard.press("Escape");
+        await page.getByRole("dialog").waitFor({ state: "hidden" });
+      }
+      await retireOfflineOrganization(page, true);
+      const before = await snapshot(page);
+      // Reconnect before releasing the real cache preflight: online checks and
+      // a newly sampled A signal would now pass, but original A is retired.
+      await connection(page, true);
+      await page.evaluate(() => {
+        const state = (window as any).lifetimeFixture;
+        state.holdMutationPreflight = false;
+        state.mutationPreflights[0].resolve();
+      });
+      await expect.poll(() => page.evaluate(() => (window as any).lifetimeFixture.completed)).toEqual(["error"]);
+      await noDisclosure(page, before);
+      await callCount(page, evidence ? "certificates.uploadEvidence" : "certificates.importCsv", 0);
+      await currentFileAction(page, evidence, 7, [], 2);
+    }, false, unkeyed, true);
+  }, 20000,
+);
 
 // Every hook-level success and error path is exercised; the selected retirement
 // also covers a retained component with A→B→A props (not just keyed remounts).

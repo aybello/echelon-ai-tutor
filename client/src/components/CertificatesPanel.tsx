@@ -1,5 +1,6 @@
 import { createPortal, flushSync } from "react-dom";
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { onlineManager, useMutation } from "@tanstack/react-query";
 import { Link } from "wouter";
 import { Download, FileText, Pencil, Plus, RotateCw, Search, Trash2, Upload } from "lucide-react";
 import { trpc } from "@/lib/trpc";
@@ -131,13 +132,56 @@ function StateDirectoryLink({ type }: { type: string }) {
   </Link> : <span className="text-amber-800">Edit to add the state</span>;
 }
 
+type ScopedMutationCallbacks<TInput, TOutput> = {
+  onSuccess?: (result: TOutput, input: TInput, scope: AbortSignal | undefined) => unknown;
+  onError?: (error: Error, input: TInput, scope: AbortSignal | undefined) => unknown;
+};
+
+function useScopedCertificateMutation<TInput, TOutput>(
+  request: (input: TInput) => Promise<TOutput>,
+  beginAction: () => AbortSignal | undefined,
+  callbacks: ScopedMutationCallbacks<TInput, TOutput>,
+) {
+  // Variables belong to this invocation, not to an input-object identity or a
+  // later render's scope. The signal stays internal and never enters tRPC input.
+  type Variables = Readonly<{ input: TInput; scope: AbortSignal | undefined }>;
+  const mutation = useMutation<TOutput, Error, Variables>({
+    // Offline attempts must settle locally, not survive in a reconnect queue.
+    networkMode: "always",
+    retry: false,
+    mutationFn: ({ input, scope }) => {
+      if (!scope || scope.aborted) throw new Error("This organization is no longer active.");
+      if (!navigator.onLine || !onlineManager.isOnline()) {
+        throw new Error("Reconnect before saving certificate changes.");
+      }
+      // Check at actual invocation, after any asynchronous mutation preflight.
+      // Do not abort or undo a request that has already reached the server.
+      return request(input);
+    },
+    onSuccess: (result, { input, scope }) => callbacks.onSuccess?.(result, input, scope),
+    onError: (error, { input, scope }) => callbacks.onError?.(error, input, scope),
+  });
+  return {
+    isPending: mutation.isPending,
+    mutate(input: TInput, options?: ScopedMutationCallbacks<TInput, TOutput>) {
+      const variables: Variables = Object.freeze({ input, scope: beginAction() });
+      mutation.mutate(variables, {
+        // Keep TanStack's observer-bound per-call completion semantics (import
+        // uses them), but expose the real input and the original permission.
+        onSuccess: (result, { input, scope }) => options?.onSuccess?.(result, input, scope),
+        onError: (error, { input, scope }) => options?.onError?.(error, input, scope),
+      });
+    },
+  };
+}
+
 export function CertificatesPanel({ orgId, organization, region = "CA" }: CertificatesPanelProps) {
   const us = region === "US";
   const formId = useId();
   const emptyForm = us ? { ...EMPTY_FORM, certificateType: "" } : EMPTY_FORM;
   const noun = us ? "license" : "certificate";
   const utils = trpc.useUtils();
-  // Capture an immutable completion permission per operation. Inspecting only
+  // Capture immutable dispatch/completion permission per operation. Inspecting only
   // the current org/ref would revive A's work after an A → B → A transition.
   const actionScope = useRef<AbortSignal | undefined>(undefined);
   useLayoutEffect(() => {
@@ -231,8 +275,7 @@ export function CertificatesPanel({ orgId, organization, region = "CA" }: Certif
     void utils.certificates.summary.invalidate({ orgId });
   };
 
-  const createMutation = trpc.certificates.create.useMutation<AbortSignal | undefined>({
-    onMutate: beginAction,
+  const createMutation = useScopedCertificateMutation(utils.client.certificates.create.mutate, beginAction, {
     onSuccess: (_result, _input, scope) => {
       if (!canComplete(scope)) return;
       toast.success(us ? "License added." : "Certificate added.");
@@ -243,8 +286,7 @@ export function CertificatesPanel({ orgId, organization, region = "CA" }: Certif
     onError: actionError,
   });
 
-  const updateMutation = trpc.certificates.update.useMutation<AbortSignal | undefined>({
-    onMutate: beginAction,
+  const updateMutation = useScopedCertificateMutation(utils.client.certificates.update.mutate, beginAction, {
     onSuccess: (_result, _input, scope) => {
       if (!canComplete(scope)) return;
       toast.success(us ? "License updated." : "Certificate updated.");
@@ -254,8 +296,7 @@ export function CertificatesPanel({ orgId, organization, region = "CA" }: Certif
     onError: actionError,
   });
 
-  const removeMutation = trpc.certificates.remove.useMutation<AbortSignal | undefined>({
-    onMutate: beginAction,
+  const removeMutation = useScopedCertificateMutation(utils.client.certificates.remove.mutate, beginAction, {
     onSuccess: (_result, _input, scope) => {
       if (!canComplete(scope)) return;
       toast.success(us ? "License removed." : "Certificate removed.");
@@ -265,8 +306,7 @@ export function CertificatesPanel({ orgId, organization, region = "CA" }: Certif
     onError: actionError,
   });
 
-  const renewMutation = trpc.certificates.renew.useMutation<AbortSignal | undefined>({
-    onMutate: beginAction,
+  const renewMutation = useScopedCertificateMutation(utils.client.certificates.renew.mutate, beginAction, {
     onSuccess: (result, _input, scope) => {
       if (!canComplete(scope)) return;
       toast.success(
@@ -280,8 +320,7 @@ export function CertificatesPanel({ orgId, organization, region = "CA" }: Certif
     onError: actionError,
   });
 
-  const importMutation = trpc.certificates.importCsv.useMutation<AbortSignal | undefined>({
-    onMutate: beginAction,
+  const importMutation = useScopedCertificateMutation(utils.client.certificates.importCsv.mutate, beginAction, {
     onSuccess: (result, _input, scope) => {
       if (!canComplete(scope)) return;
       if (result.failures.length === 0) {
@@ -306,8 +345,7 @@ export function CertificatesPanel({ orgId, organization, region = "CA" }: Certif
     onError: actionError,
   });
 
-  const workflowMutation = trpc.certificates.setWorkflow.useMutation<AbortSignal | undefined>({
-    onMutate: beginAction,
+  const workflowMutation = useScopedCertificateMutation(utils.client.certificates.setWorkflow.mutate, beginAction, {
     onSuccess: (_result, _input, scope) => {
       if (!canComplete(scope)) return;
       toast.success("Manager follow-up saved."); setWorkflowRow(null); invalidate();
@@ -326,24 +364,21 @@ export function CertificatesPanel({ orgId, organization, region = "CA" }: Certif
     { orgId, evidenceId: openingEvidenceId ?? 0 },
     { enabled: openingEvidenceId !== null, retry: false }
   );
-  const uploadEvidenceMutation = trpc.certificates.uploadEvidence.useMutation<AbortSignal | undefined>({
-    onMutate: beginAction,
+  const uploadEvidenceMutation = useScopedCertificateMutation(utils.client.certificates.uploadEvidence.mutate, beginAction, {
     onSuccess: (_result, _input, scope) => {
       if (!canComplete(scope)) return;
       toast.success("Evidence uploaded. It remains unverified until a manager reviews it."); void evidenceQuery.refetch(); void auditQuery.refetch();
     },
     onError: actionError,
   });
-  const reviewEvidenceMutation = trpc.certificates.reviewEvidence.useMutation<AbortSignal | undefined>({
-    onMutate: beginAction,
+  const reviewEvidenceMutation = useScopedCertificateMutation(utils.client.certificates.reviewEvidence.mutate, beginAction, {
     onSuccess: (_result, _input, scope) => {
       if (!canComplete(scope)) return;
       toast.success("Evidence marked manager-reviewed."); void evidenceQuery.refetch(); void auditQuery.refetch();
     },
     onError: actionError,
   });
-  const deleteEvidenceMutation = trpc.certificates.deleteEvidence.useMutation<AbortSignal | undefined>({
-    onMutate: beginAction,
+  const deleteEvidenceMutation = useScopedCertificateMutation(utils.client.certificates.deleteEvidence.mutate, beginAction, {
     onSuccess: (_result, _input, scope) => {
       if (!canComplete(scope)) return;
       toast.success("Evidence deleted."); setOpeningEvidenceId(null); void evidenceQuery.refetch(); void auditQuery.refetch();
