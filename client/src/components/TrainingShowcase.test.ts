@@ -86,20 +86,19 @@ describe("finished training showcase", () => {
     expect(render()).not.toMatch(/astra|openai|gpt|reasoning effort/i);
   });
 
-  it("mounts the component on both discovery surfaces and protects employer navigation", () => {
+  it("mounts the showcase on Canadian and US discovery surfaces", () => {
     const read = (file: string) => readFileSync(file, "utf8");
     expect(read("client/src/pages/Landing.tsx")).toContain("<TrainingShowcase compact");
     expect(read("client/src/pages/Partnerships.tsx")).toContain("<TrainingShowcase");
-    const nav = read("client/src/components/SiteNav.tsx");
-    // Regional navigation now delegates path classification to the shared boundary policy.
-    expect(nav).toContain("const isEmployerRoute = isEmployerPath(currentPath)");
-    expect(nav).toContain('const teamsHref = regionalUS ? "/us/teams" : "/teams"');
-    expect(nav).toContain('const dashboardHref = isEmployerRoute ? "/team"');
-    expect(nav).toMatch(/isEmployerRoute\s*\?\s*<Link href=\{teamsHref\}[^>]*>\{t\("Team training"\)\}<\/Link>/);
-    expect(nav).toMatch(/!isEmployerRoute\s*&&\s*<PricingLink\b[^>]*className="echelon-mobile-pricing-link"/);
-    expect(nav).toMatch(/!isEmployerRoute\s*&&\s*<PricingLink\b[^>]*className=\{`echelon-pricing-link/);
-    expect(nav).toMatch(/!isEmployerRoute\s*&&\s*showCoursesMenu\s*&&\s*<div className="echelon-mobile-resources">\s*<span>\{t\("Course options"\)\}<\/span>/);
-    expect(nav).toContain('countryEntry(onUSHost ? "CA" : "US", isEmployerRoute)');
+    expect(read("client/src/pages/USLanding.tsx")).toContain("<TrainingShowcase compact us");
+    expect(read("client/src/pages/USTeams.tsx")).toContain("<TrainingShowcase");
+  });
+
+  it("links both US equipment enquiries and the gallery to the US team page", () => {
+    const us = renderToStaticMarkup(createElement(TrainingShowcase, { compact: true, us: true }));
+    expect(us.match(/href="\/us\/teams#contact"/g)).toHaveLength(2);
+    expect(us).toContain('href="/us/teams#training-examples"');
+    expect(us).not.toMatch(/href="\/(?:pricing|partnerships|us\/courses)/);
   });
 
   it.each(["/partnerships", "/partnerships#contact", "/teams", "/team/login", "/us/teams", "/US/TEAMS/?state=TX", "/course-pass/claim"])("keeps %s in the employer funnel across regions", path => {

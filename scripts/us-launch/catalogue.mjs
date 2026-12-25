@@ -123,6 +123,7 @@ export function sourceCatalogue() {
   }
   assert.equal(moGrades, Date.now() >= transition ? 11 : 0);
   assert.equal(links, 314 + moGrades);
+  assert.equal(routes.size, 310 + moGrades);
   assert.equal(products.size, 155);
   assert.deepEqual(currencies, { usd: 155, cad: 0 });
   assert.equal(
@@ -135,7 +136,7 @@ export function sourceCatalogue() {
   );
   assert.equal(new Set(reviews.map(row => row.path)).size, 179);
   assert.equal(reviews.length, 179);
-  assert.equal(extended.size, 54);
+  assert.equal(extended.size, 73);
   for (const row of reviews) {
     assert(routes.has(row.path));
     assert.equal(extended.has(row.path), row.extended);

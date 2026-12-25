@@ -13,14 +13,24 @@ import { partnershipInquirySchema } from "../shared/partnershipInquiry";
 import { normalizeExamDateKey, parseExamCalendarDate, upsertExamDate, removeExamDate } from "./examDateRecords";
 import { REGIONAL_WASTEWATER_STATES } from "../shared/usWastewaterRegionalOutline";
 import { usWastewaterMock } from "../shared/usWastewaterMock";
-import { wastewaterTopicDraw } from "./usWastewaterPracticeDraw";
+import { wpiWaterMock } from "../shared/wpiWaterMock";
+import { wpiOutlineDraw } from "./wpiOutlineDraw";
 import { regionalWaterPool, compactWaterPool, compactClassifiedPool } from "./regionalWaterMock";
 import { missouriWaterTargets } from "../shared/missouriWaterMock";
-import { californiaRule, michiganPoints, mockItemPoints, municipalGrades } from "../shared/municipalMock";
+import { californiaRule, michiganPoints, mockItemPoints, municipalGrades, technicianPoints } from "../shared/municipalMock";
 import { selectOhioMock } from "./ohioMockPool";
 import { selectCaliforniaGradeQuestions } from "./californiaGradePool";
 import { selectWs3Questions } from "./ws3Pool";
 import { extendedStates } from "../shared/extendedMock";
+import { dedicatedWaterOralRouter } from "./dedicatedWaterOralRouter";
+import { mixTexasResponses } from "./texasMixedMock";
+import { maxAnswerIndex } from "../shared/texasPractice";
+import { selectVermontCollection } from "./neweaVermont";
+import { neweaGradeOneDraw } from "./neweaGradeOne";
+import { dedicatedWaterDraw } from "./dedicatedWaterMock";
+import { selectUtahTreatmentQuestions } from "./dedicatedWaterUtah";
+import { selectIllinoisMock } from "./illinoisMock";
+import { selectDelawareMock, selectOklahomaTechnician } from "./stateMixedMock";
 import { michiganWrittenRouter } from "./routers/michiganWrittenRouter";
 import { pennsylvaniaSessionRouter } from "./routers/pennsylvaniaSessionRouter";
 import { reviewedExamRow } from "./examFormatClarifications";
@@ -157,6 +167,7 @@ function usesOwnerMockRecovery(key: string) {
 
 export const appRouter = router({
   michiganWritten: michiganWrittenRouter,
+  dedicatedWaterOral: dedicatedWaterOralRouter,
   pennsylvaniaSession: pennsylvaniaSessionRouter,
   featureRequests: featureRequestsRouter,
   productPulse: productPulseRouter,
@@ -607,9 +618,9 @@ export const appRouter = router({
         }
         const missouriWater = spec.pretestState === "MO" ? missouriWaterTargets(spec.courseKey) : undefined;
         if (missouriWater) targets = missouriWater;
-        const regionalWater = (spec.pretestState === "AZ" || spec.pretestState === "MO" || spec.pretestState === "OH" || !!spec.extendedState)
-          && !blueprint && /^wpi-class[234]-water(-dist)?$/.test(spec.courseKey);
-        if (regionalWater) pool = regionalWaterPool(spec.courseKey, pool, targets, spec.count);
+        const regionalWater = preview || blueprint ? undefined : wpiWaterMock(spec.courseKey, input.studyState);
+        const regionalProfile = preview || blueprint ? undefined : regionalWater ?? usWastewaterMock(spec.courseKey, input.studyState);
+        if (regionalWater) pool = regionalWaterPool(spec.courseKey, pool, regionalWater.targets, spec.count);
         if (spec.pretestState === "MO") {
           // Unrelated module labels would give away the unscored questions.
           // Require a full topic mix before selecting either part of this form.
@@ -633,6 +644,7 @@ export const appRouter = router({
         const drawForm = () => {
           let selected: typeof pool;
           let generalPractice = false;
+          let pretestPool = pool;
           const grade = spec.municipalGrade;
           let ohioPretest: typeof pool | undefined;
           if (grade?.startsWith("OH-")) {
@@ -643,11 +655,21 @@ export const appRouter = router({
             ohioPretest = form.slice(count);
           } else if (grade && californiaRule(spec.courseKey, grade)) {
             selected = selectCaliforniaGradeQuestions(spec.courseKey, grade, pool);
+          } else if (grade && spec.courseKey === "ut-water-treatment") {
+            selected = selectUtahTreatmentQuestions(grade, pool);
+          } else if (grade && spec.courseKey === "vt-wastewater-collection") {
+            selected = selectVermontCollection(grade, pool);
+          } else if (grade && spec.courseKey === "il-wastewater-treatment") {
+            selected = selectIllinoisMock(grade, pool);
+          } else if (spec.courseKey === "de-wastewater-treatment") {
+            selected = selectDelawareMock(pool, grade);
+          } else if (spec.courseKey === "ok-water-distribution" || spec.courseKey === "ok-wastewater-collection") {
+            selected = selectOklahomaTechnician(spec.courseKey, pool);
           } else if (grade === "WS3") {
             selected = selectWs3Questions(pool);
           } else if (spec.municipalGrade && (spec.courseKey === "mi-wastewater-treatment" || spec.courseKey === "nc-water-treatment" || spec.municipalGrade.startsWith("IN-"))) {
             selected = selectStateGradeQuestions(spec.courseKey, spec.municipalGrade, pool);
-          } else if (spec.municipalGrade) {
+          } else if (spec.municipalGrade && grade !== "TX-MIX") {
             selected = selectMunicipalGradeQuestions(spec.courseKey, spec.municipalGrade, pool);
           } else if (wastewaterProfile) {
             try {
@@ -662,17 +684,30 @@ export const appRouter = router({
               throw new TRPCError({ code: "PRECONDITION_FAILED", message: "A balanced mock exam is temporarily unavailable. Practice questions remain available while we restore exam coverage." });
             }
           } else {
-            const regional = preview ? undefined : wastewaterTopicDraw(spec.courseKey, input.studyState, pool, count);
-            // Keep an existing paid practice mock usable when the local target
-            // mix cannot be drawn and explicitly disclose that to the learner.
-            generalPractice = regional?.selected === null;
-            selected = regional?.selected ?? selectMockQuestions(pool, preview ? {} : targets, count);
+            const regional = preview ? undefined : dedicatedWaterDraw(spec.courseKey, pool, count)
+              ?? neweaGradeOneDraw(spec.courseKey, pool, count)
+              ?? (regionalProfile && wpiOutlineDraw(spec.courseKey, regionalProfile, pool, count));
+            // Never make an unrelated module a tell for a hidden trial item.
+            // A general fallback must draw both parts from the same full pool.
+            if (regionalProfile && regional?.selected && spec.count > count)
+              pretestPool = pool.filter(item => regionalProfile.topicFor(item));
+            generalPractice = regional?.selected === null || (!!regionalProfile && pretestPool.length < spec.count);
+            if (generalPractice && regionalProfile && spec.count > count) {
+              pretestPool = pool;
+              // Older banks can still supply the full metadata mix. Use it
+              // when every trial candidate is also in a scored subject.
+              const allInScope = pool.every(item => Object.hasOwn(targets, item.module) && targets[item.module] > 0);
+              selected = selectMockQuestions(pool, allInScope ? targets : {}, count);
+            } else {
+              selected = regional?.selected ?? selectMockQuestions(pool, preview ? {} : targets, count);
+            }
           }
           if (selected.length !== count) {
             throw new TRPCError({ code: "PRECONDITION_FAILED", message: "A complete question set is temporarily unavailable. Please try again shortly." });
           }
+          if (grade === "TX-MIX") selected = mixTexasResponses(spec.courseKey, selected);
           const selectedIds = new Set(selected.map(q => q.id));
-          const pretest = ohioPretest ?? selectMockQuestions(pool.filter(q => !selectedIds.has(q.id)), {}, preview ? 0 : spec.count - spec.scoredCount);
+          const pretest = ohioPretest ?? selectMockQuestions(pretestPool.filter(q => !selectedIds.has(q.id)), {}, preview ? 0 : spec.count - spec.scoredCount);
           if (selected.length + pretest.length !== (preview ? 30 : spec.count)) {
             throw new TRPCError({ code: "PRECONDITION_FAILED", message: "A complete question set is temporarily unavailable." });
           }
@@ -714,7 +749,7 @@ export const appRouter = router({
           form = drawForm();
         } catch (error) {
           if (!(spec.pretestState || spec.extendedState || spec.municipalGrade === "WS3" || spec.municipalGrade?.startsWith("OH-") || spec.municipalGrade?.startsWith("IN-")) || !(error instanceof MockReviewTooLargeError)) throw error;
-          if (regionalWater) pool = compactWaterPool(pool, targets, spec.count);
+          if (regionalWater) pool = compactWaterPool(pool, { ...targets, ...regionalWater.targets }, spec.count);
           if ((spec.pretestState === "HI" || spec.extendedState) && blueprint)
             pool = compactClassifiedPool(pool, selectBlueprintQuestions(pool, blueprint, count), spec.count);
           form = drawForm();
@@ -803,7 +838,7 @@ export const appRouter = router({
         calcOnly: z.boolean().optional(),
         answers: z.array(z.object({
           questionNum: z.number().int().positive(),
-          selectedIndex: z.number().int().min(0).max(3).nullable(),
+          selectedIndex: z.number().int().min(0).max(maxAnswerIndex).nullable(),
         })).min(1).max(200),
       }))
       .mutation(async ({ input, ctx }) => {
@@ -933,7 +968,8 @@ export const appRouter = router({
         const math = new Set(california ? manifest.questionNums.slice(-california.mathCount) : []);
         let mathCorrect = 0;
         // The signed order determines the value even when the request is reordered.
-        const weights = new Map(manifest.questionNums.map((id, index) => [id, mockItemPoints(manifest.courseKey, manifest.municipalGrade, index)]));
+        const twoPoints = technicianPoints(manifest.courseKey, manifest.questionNums);
+        const weights = new Map(manifest.questionNums.map((id, index) => [id, twoPoints ? 2 : mockItemPoints(manifest.courseKey, manifest.municipalGrade, index)]));
         let total = 0;
         const attempts = scoredAnswers.map(answer => {
           const q = availableQuestionNums.has(answer.questionNum) ? questionMap.get(answer.questionNum) : undefined;
@@ -1209,7 +1245,7 @@ export const appRouter = router({
             partId: z.string().min(1).max(64),
           }).strict().optional(),
           questionNum: z.number().int().positive().optional(),
-          selectedIndex: z.number().int().min(0).max(3).nullable().optional(),
+          selectedIndex: z.number().int().min(0).max(maxAnswerIndex).nullable().optional(),
           patternMode: z.boolean().default(false),
           recentPerformance: z.array(z.object({
             module: z.string().min(1).max(128),
@@ -1412,6 +1448,9 @@ export const appRouter = router({
           }
         }
 
+        if (input.selectedIndex != null && input.selectedIndex >= (questionContext?.options.length ?? 4)) {
+          throw new TRPCError({ code: "BAD_REQUEST", message: "The selected response is unavailable." });
+        }
         let studentMemory = "";
         try {
           const profile = ctx.user?.id || resolvedEmail

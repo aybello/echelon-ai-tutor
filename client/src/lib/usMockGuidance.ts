@@ -32,6 +32,8 @@ export function bankMockGuidance(key: string, state?: string) {
     case "tx-wastewater-collection-ii":
     case "tx-wastewater-collection-iii":
       return "Choose one answer per practice question. During TCEQ testing, follow any prompts to select multiple answers.";
+    case "vt-water-treatment":
+      return "General practice for Vermont Classes 2, 3, 4A, 4B and 4C. Classes 1A and 1B require registration only.";
     case "vt-wastewater-treatment":
       return "This practice covers Domestic Grades I–V. Vermont licenses industrial operators separately.";
     case "wv-water-treatment":

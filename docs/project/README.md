@@ -4,6 +4,7 @@ Use this guide when you start work in a new chat, return to a branch or prepare 
 
 | If you need to know… | Read |
 | --- | --- |
+| How to divide work, review independently and verify a release | [Delivery playbook](DELIVERY.md) |
 | Who we serve and where Echelon is going | [Vision](VISION.md) |
 | What to work on next, what is in review and where branches overlap | [Roadmap](ROADMAP.md) |
 | What an Echelon page, quiz or interactive model should feel like | [Design](DESIGN.md) |
@@ -12,9 +13,11 @@ Use this guide when you start work in a new chat, return to a branch or prepare 
 
 ## Start another chat
 
-For a tool that does not automatically read repository instructions, copy this and add the task.
+[AGENTS.md](../../AGENTS.md) sets the working defaults. [Claude Code](../../CLAUDE.md) imports them and the playbook. [GitHub Copilot](../../.github/copilot-instructions.md) has a repository entry point too. Keep the full process in [the playbook](DELIVERY.md) so tools share one source.
 
-> Work in `aybello/echelon-ai-tutor`. Read `AGENTS.md` and `docs/project/ROADMAP.md` on the latest shared branch. Check related open PRs before editing. Use the linked design and decision guides for the parts you touch. Tell me which branch you used, what you verified and what remains.
+If a tool does not load repository instructions automatically, use this starting message.
+
+> Work in `aybello/echelon-ai-tutor`. Read `AGENTS.md`, `docs/project/DELIVERY.md` and `docs/project/ROADMAP.md` on the latest shared branch. Check related open PRs before editing. Use the linked design and decision guides for the parts you touch. Tell me which branch you used, what you verified and what remains.
 
 ## Where updates belong
 

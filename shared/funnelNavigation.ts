@@ -3,6 +3,7 @@ import { readGuidePractice, guidePracticeHref } from "./usGuidePractice";
 import { nyPracticeHref, nyPracticeQuery } from "./nyGradePractice";
 import { nyExamProfile, nyWaterGrade, nyWaterQuizGrade } from "./nyExamPrep";
 import { treatmentMockProfile } from "./treatmentGradeMock";
+import { outlineMockProfile } from "./outlineGradeMock";
 import { sdGeneral, sdMockProfile } from "./sdWastewaterMock";
 import { waterPracticeForCourse, waterPracticeFromQuery, waterPracticeHref } from "./usWaterPractice";
 import { wastewaterEdition, wastewaterPassHref, wastewaterStreamForProduct, wastewaterStudyHref, wastewaterStreams } from "./wastewaterPaths";
@@ -249,7 +250,7 @@ export function safeCurrentDestination(destination: string): string {
       const requested = query.get("grade");
       const grade = edition.code === "NY" ? nyExamProfile("wastewater-" + wastewater, requested)?.grade
         : edition.code === "SD" ? (sdGeneral(edition.key, requested) ? "general" : sdMockProfile(edition.key, requested)?.grade)
-        : treatmentMockProfile(edition.key, requested)?.grade;
+        : treatmentMockProfile(edition.key, requested)?.grade ?? outlineMockProfile(edition.key, requested)?.grade;
       if (grade) params.set("grade", grade);
     }
     return url.pathname + (params.size ? "?" + params : "");

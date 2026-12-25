@@ -1,3 +1,5 @@
+import { canadianJournal, canadianJournalArticle } from "../../../server/canadianJournal";
+import { usJournal } from "../../../shared/operatorJournal";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { chromium, type Browser } from "@playwright/test";
 import { build } from "esbuild";
@@ -29,18 +31,26 @@ beforeAll(async () => {
       import {SiteLanguageProvider} from "./client/src/lib/siteLanguage";
       import Blog from "./client/src/pages/Blog";
       import BlogPost from "./client/src/pages/BlogPost";
+      import USBlog from "./client/src/pages/USBlog";
+      import USBlogPost from "./client/src/pages/USBlogPost";
       createRoot(document.getElementById("root")).render(<SiteLanguageProvider>
-        <Switch><Route path="/blog" component={Blog} /><Route path="/blog/:slug" component={BlogPost} /></Switch>
+        <Switch>
+          <Route path="/us/blog" component={USBlog} />
+          <Route path="/us/blog/:slug" component={USBlogPost} />
+          <Route path="/blog" component={Blog} /><Route path="/blog/:slug" component={BlogPost} /></Switch>
       </SiteLanguageProvider>);` },
     alias: { "@": process.cwd() + "/client/src", "@shared": process.cwd() + "/shared" },
     plugins: [{ name: "offline-blog", setup(builder) {
+      builder.onResolve({ filter: /\/(?:LandingNav|SiteFooter)$/ }, args => ({ path: args.path, namespace: "shell" }));
+      builder.onLoad({ filter: /.*/, namespace: "shell" }, () => ({ loader: "js", contents: "export default function Shell(){ return null; }" }));
       builder.onResolve({ filter: /(?:lib\/trpc|_core\/hooks\/useAuth)$/ }, args => ({ path: args.path, namespace: "fixture" }));
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, args => ({ loader: "js", contents: args.path.endsWith("useAuth")
         ? "export const useAuth=()=>({user:null,isAuthenticated:false});"
         : `const posts=${JSON.stringify(fixtures)};
+          const edition = ${JSON.stringify({ en: canadianJournal, fr: canadianJournal.map(post => canadianJournalArticle(post.slug, "fr")) })};
           export const trpc = {dashboardAuth:{me:{useQuery:()=>({data:null})}}, blog:{
-            listPosts:{useQuery:()=>({data:posts})},
-            getPostBySlug:{useQuery:({slug})=>({data:[...posts, ${JSON.stringify(studyGuide)}].find(p=>p.slug===slug)})},
+            listPosts:{useQuery:({language})=>({data:[...posts, ...edition[language]]})},
+            getPostBySlug:{useQuery:({slug, language})=>({data:[...posts, ...edition[language], ${JSON.stringify(studyGuide)}].find(p=>p.slug===slug)})},
             getRelatedPosts:{useQuery:()=>({data:[]})},
           }};` }));
     } }],
@@ -52,13 +62,7 @@ beforeAll(async () => {
 
 afterAll(async () => { await browser?.close(); });
 
-it.each([
-  ["echelonpass.com", "en-US", 1440],
-  ["echelonpass.com", "en-US", 390],
-  ["echeloninstitute.ca", "fr-CA", 320],
-  ["echeloninstitute.ca", "en-CA", 768],
-] as const)("keeps %s in the right course catalogue in %s at %d px", async (host, locale, width) => {
-  const us = host === "echelonpass.com";
+async function journalPage(locale: string, width: number) {
   const context = await browser.newContext({ locale, viewport: { width, height: width > 800 ? 1000 : 844 }, serviceWorkers: "block" });
   const page = await context.newPage();
   const errors: string[] = [];
@@ -72,6 +76,17 @@ it.each([
     if (file === "/images/about-clarifier.webp") return route.fulfill({ path: "client/public/images/about-clarifier.webp" });
     return route.abort();
   });
+  return { context, page, errors };
+}
+
+it.each([
+  ["echelonpass.com", "en-US", 1440],
+  ["echelonpass.com", "en-US", 390],
+  ["echeloninstitute.ca", "fr-CA", 320],
+  ["echeloninstitute.ca", "en-CA", 768],
+] as const)("keeps %s in the right course catalogue in %s at %d px", async (host, locale, width) => {
+  const us = host === "echelonpass.com";
+  const { context, page, errors } = await journalPage(locale, width);
   try {
     await page.goto(`https://${host}/blog?state=TX&next=private`);
     const articles = page.locator(".journal-story");
@@ -86,7 +101,7 @@ it.each([
     expect(await articles.count()).toBe(3);
     await page.getByRole("searchbox").fill("no-matching-term");
     await page.locator(".journal-clear").click();
-    expect(await articles.count()).toBe(4);
+    expect(await articles.count()).toBe(fixtures.length + canadianJournal.length);
     await page.getByRole("searchbox").fill("Georgia Class");
     expect(await articles.count()).toBe(1);
     await articles.click();
@@ -112,6 +127,62 @@ it.each([
       ? ["/us/courses?state=TX", "/courses/wpi-class1-wastewater"]
       : ["/courses/class1-ww", "/courses/wpi-class1-wastewater"]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    if (!us) {
+      const language = locale === "fr-CA" ? "fr" : "en";
+      const guide = canadianJournalArticle("ontario-oit-module-choice", language)!;
+      await page.goto(`https://${host}/blog`);
+      await page.getByRole("searchbox").fill(language === "fr" ? "eaux usees" : "Ontario OIT modules");
+      expect(await articles.first().locator("h2").textContent()).toBe(guide.title);
+      await articles.first().click();
+      await page.locator(".journal-reading").waitFor();
+      expect(await page.locator(".journal-reading").getAttribute("lang")).toBe(language);
+      expect(await page.locator(".journal-resources").getAttribute("lang")).toBe(language);
+      expect(await page.locator(".journal-next a").first().getAttribute("href")).toBe("/courses/oit");
+      expect(JSON.parse((await articleSchema.textContent())!).inLanguage).toBe(locale);
+      expect(await page.locator(".journal-reading").textContent()).toContain(language === "fr" ? "questions générales" : "general questions");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    }
+    expect(errors).toEqual([]);
+  } finally { await context.close(); }
+}, 20000);
+
+it.each([360, 1440])("keeps US articles, sources, jobs and study routes together at %d px", async width => {
+  const { context, page, errors } = await journalPage("en-US", width);
+  try {
+    const url = "https://echelonpass.com/us/blog";
+    const query = "?state=TX&stream=wastewater-treatment";
+    await page.goto(url + query + "&next=secret");
+    const cards = page.locator(".journal-story");
+    await cards.first().waitFor();
+    expect(await cards.count()).toBe(usJournal.length);
+    expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toBe(url);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await page.getByRole("button", { name: "Operator math" }).click();
+    expect(await cards.count()).toBe(1);
+    await page.getByRole("searchbox").fill("missing-state-example");
+    await page.getByRole("button", { name: "Clear filters" }).click();
+    expect(await cards.count()).toBe(usJournal.length);
+    await page.getByRole("searchbox").fill("Texas collection");
+    expect(await cards.count()).toBe(1);
+    const texas = usJournal.find(post => post.tags.includes("Texas"))!;
+    expect(await cards.getAttribute("href")).toBe(`/us/blog/${texas.slug}${query}`);
+    await cards.click();
+    await page.locator(".journal-reading").waitFor();
+    expect(await page.locator("h1").textContent()).toBe(texas.title);
+    expect(await page.locator(".journal-reading a").first().getAttribute("href")).toBe("/us/states/texas");
+    expect(await page.locator(".journal-reading a[href^='https://www.tceq.texas.gov/']").count()).toBe(2);
+    expect(await page.locator("a[href*='secret']").count()).toBe(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    const schema = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+    expect(schema).toMatchObject({ "@type": "BlogPosting", url: `${url}/${texas.slug}` });
+    await page.getByRole("link", { name: "US operator journal" }).click();
+    await page.getByRole("button", { name: "Careers" }).click();
+    await cards.click();
+    expect(await page.locator(".journal-reading a").first().getAttribute("href")).toBe(`/us/jobs${query}`);
+    await page.goto(url + "/unknown-journal-fixture");
+    await page.getByText("Article not found").waitFor();
+    expect(await page.locator('meta[name="robots"]').getAttribute("content")).toContain("noindex");
+    expect(await page.locator('script[type="application/ld+json"]').count()).toBe(0);
     expect(errors).toEqual([]);
   } finally { await context.close(); }
 }, 20000);

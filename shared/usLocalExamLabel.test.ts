@@ -23,7 +23,9 @@ it("uses the local name for the exact stream and WPI course, including descendin
   expect(matchedUSCourses(US_STATE_CONFIGS.MS, "wastewater-treatment").map(course =>
     usLocalExamLabel(US_STATE_CONFIGS.MS, course))).toEqual(["Class I", "Class II", "Class III", "Class IV"]);
   expect(matchedUSCourses(US_STATE_CONFIGS.MS, "wastewater-collection")).toEqual([]);
-  expect(label("OH", "wpi-class2-water-dist")).toBeUndefined();
+  expect(label("OH", "us-class1-water-dist")).toBe("Water Distribution Class I");
+  expect(label("OH", "wpi-class2-water-dist")).toBe("Water Distribution Class II");
+  expect(label("OH", "wpi-class3-water-dist")).toBeUndefined();
   expect(label("VA", "wpi-class1-water")).toBeUndefined();
   expect(label("VA", "tx-wastewater-b")).toBeUndefined();
   expect(label("CA", "ca-water-treatment-t1")).toBeUndefined();
@@ -34,10 +36,12 @@ it("only attaches grade labels to verified WPI classes, including at the Missour
     for (const evidence of state.programs) {
       const program = resolveUSProgram(evidence, now);
       const levels = Object.keys(program.localLabelsByWpiClass ?? {}).map(Number);
-      // Ohio EPA directs distribution candidates to their assigned exam. Do not
-      // assume that its two published outlines correspond by number.
-      if (state.code === "OH" && program.stream === "water-distribution") expect(levels).toEqual([]);
-      else expect(levels, state.code + " " + program.stream).toEqual(program.verifiedSharedLevels);
+      expect(levels, state.code + " " + program.stream).toEqual(program.verifiedSharedLevels);
+      if (state.code === "OH" && program.stream === "water-distribution") {
+        expect(levels).toEqual([1, 2]);
+        expect(program.sources.some(source => source.url.endsWith("/ABC-EEC.pdf") &&
+          source.evidence.includes("Water Distribution Class I"))).toBe(true);
+      }
       if (levels.length) expect(program.sources.length).toBeGreaterThan(0);
     }
   }

@@ -661,6 +661,15 @@
       "path": "/us/teams"
     },
     {
+      "path": "/us/blog"
+    },
+    {
+      "path": "/us/blog/:slug"
+    },
+    {
+      "path": "/us/jobs"
+    },
+    {
       "path": "/us"
     },
     {

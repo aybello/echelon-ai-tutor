@@ -18,6 +18,10 @@ async function fixture() {
   const t = initTRPC.create({ transformer: superjson });
   const router = t.router({
     teamFlex: t.router({ checkoutOrganizations: t.procedure.input((input: unknown) => input).query(({ input }) => ({ input, rows: [] })) }),
+    usTeam: t.router({
+      offer: t.procedure.query(() => ({ tiers: [] })),
+      checkoutStatus: t.procedure.input((input: unknown) => input).query(() => ({ state: "pending" })),
+    }),
     ordinary: t.procedure.query(() => "ordinary result"),
     save: t.procedure.mutation(() => "saved result"),
   });
@@ -51,6 +55,20 @@ describe("application tRPC owner-read transport privacy", () => {
     expect(requests[0].body).toContain(input.expectedManagerEmail);
     expect(requests[0].credentials).toBe("include");
     expect(requests[0].activity).toBeTruthy();
+  });
+
+  it("keeps the US checkout reference out of API URLs and uses individual POST reads", async () => {
+    const { client, requests } = await fixture();
+    const sessionId = "cs_test_123";
+    const [offer, result] = await Promise.all([
+      client.query("usTeam.offer"),
+      client.query("usTeam.checkoutStatus", { sessionId }),
+    ]);
+    expect(offer).toEqual({ tiers: [] });
+    expect(result).toEqual({ state: "pending" });
+    expect(requests.map(r => r.method)).toEqual(["POST", "POST"]);
+    expect(requests.every(r => !r.url.includes(sessionId))).toBe(true);
+    expect(requests.find(r => r.url.includes("checkoutStatus"))?.body).toContain(sessionId);
   });
 
   it("preserves ordinary query and mutation methods and does not enable POST for unrelated reads", async () => {

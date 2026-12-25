@@ -1,3 +1,4 @@
+import { readUSOpenings } from "../usOperatorJobs";
 import { z } from "zod";
 import { router, publicProcedure, protectedProcedure } from "../_core/trpc";
 import { getDb } from "../db";
@@ -14,6 +15,7 @@ const ProvinceEnum = z.enum(["ON", "BC", "AB", "SK", "MB", "other"]);
 const JobTypeEnum = z.enum(["full-time", "part-time", "contract"]);
 
 export const jobsRouter = router({
+  usOpenings: publicProcedure.query(() => readUSOpenings()),
   listJobs: publicProcedure
     .input(
       z.object({

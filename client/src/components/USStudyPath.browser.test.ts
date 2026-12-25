@@ -194,8 +194,8 @@ it.each([
 
 it.each([
   ["nm-water-treatment", "ws3", 4, "&grade=WS3", "120 questions", "84 of 120"],
-  ["ok-water-distribution", "technician", 5, "", "50 questions", "water distribution only"],
-  ["ok-wastewater-collection", "technician", 4, "", "50 questions", "wastewater collection only"],
+  ["ok-water-distribution", "technician", 5, "", "50 questions", "Combined distribution and collection"],
+  ["ok-wastewater-collection", "technician", 4, "", "50 questions", "Combined distribution and collection"],
 ] as const)("keeps %s timed practice attached to the right course", async (key, id, last, grade, count, detail) => fixture(async page => {
   await page.goto(base + pathHref(key, id, last));
   const link = page.locator('a[href*="/us/mock/"]');

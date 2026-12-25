@@ -27,7 +27,7 @@ describe("US annual Teams payment proof", () => {
     f.invoice.lines.data = [{ ...f.line, amount: 44900 * 9, quantity: 9 }, { ...f.line, amount: 40410, quantity: 1 }];
     f.invoice.total_taxes = [];
     f.invoice.amount_paid = f.invoice.amount_due = f.invoice.total = f.subtotal;
-    f.payments.data[0].amount_paid = f.intent.amount_received = f.charge.amount = f.charge.amount_captured = f.subtotal;
+    f.payments.data[0].amount_paid = f.intent.amount = f.intent.amount_received = f.charge.amount = f.charge.amount_captured = f.subtotal;
     expect(verify(f, f.start * 1000).tax).toBe(0);
     expect(() => verify(f, f.start * 1000 - 1)).toThrow();
     expect(() => verify(f, f.end * 1000)).toThrow();
@@ -59,6 +59,10 @@ describe("US annual Teams payment proof", () => {
     "partial allocation": f => { f.payments.data[0].amount_paid--; },
     "ambiguous payment": f => { f.payments.has_more = true; },
     "wrong invoice": f => { f.payments.data[0].invoice = "in_other"; },
+    "mixed price environment": f => { f.price.livemode = true; },
+    "mixed payment environment": f => { f.payments.data[0].livemode = true; },
+    "mixed intent environment": f => { f.intent.livemode = true; },
+    "wrong intent amount": f => { f.intent.amount++; },
     "failed intent": f => { f.intent.status = "requires_payment_method"; },
     "disputed charge": f => { f.charge.disputed = true; },
     "refunded charge": f => { f.charge.amount_refunded = 100; },

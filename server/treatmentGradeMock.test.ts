@@ -2,6 +2,8 @@ import { createHash } from "node:crypto";
 import { decodeJwt } from "jose";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { treatmentMockProfile, treatmentMockProfiles, treatmentMockVersion } from "../shared/treatmentGradeMock";
+import { outlineMockProfiles, outlineMockProfile, outlineMockVersion } from "../shared/outlineGradeMock";
+import { outlineGradePool, selectOutlineGrade } from "./wastewaterCourses/outlineGradeMock";
 import { nyMockVersion } from "../shared/nyExamPrep";
 import type { TrpcContext } from "./_core/context";
 import { wastewaterCourseRouter } from "./routers/wastewaterCourseRouter";
@@ -12,10 +14,14 @@ import { selectScoredByTopic, treatmentGradePool } from "./wastewaterCourses/tre
 
 vi.mock("./tutorTurn", () => ({ executeTutorTurn: vi.fn(async () => ({ reply: "Teaching example" })) }));
 
-const ma = "us-ww-ma-treatment", md = "us-ww-md-treatment";
+const ma = "us-ww-ma-treatment", md = "us-ww-md-treatment", tn = "us-ww-tn-treatment";
+const wy = "us-ww-wy-treatment", sewer = "us-ww-wy-collection";
 const general = (key: string) => ({ owner: "4", key, version: VERSION } as const);
 const graded = (key: string, grade: string) => ({
   ...general(key), treatmentMock: { grade, version: treatmentMockVersion },
+} as const);
+const outlined = (key: string, grade: string) => ({
+  ...general(key), outlineMock: { grade, version: outlineMockVersion },
 } as const);
 const formats = [
   { key: ma, grade: "1", questions: 50, percent: 66, required: 33, reserve: 86 },
@@ -114,6 +120,115 @@ describe("Massachusetts and Maryland treatment outlines", () => {
       }
       expect(hash.digest("hex"), key).toBe(expected);
     }
+  });
+});
+
+describe("Independent wastewater outlines", () => {
+  it("pins the grade order and reserved source identities for each edition", () => {
+    expect(outlineMockVersion).toBe("ww-outlines-2026-12-v1");
+    const regional = ["ct", "ma", "me", "ri"].map(code => "us-ww-" + code + "-collection");
+    expect(Object.keys(banks).filter(key => outlineMockProfiles(key).length).sort()).toEqual([...regional, tn, sewer, wy]);
+    for (const [key, expected] of [
+      [tn, "7bf572ed036afc2abf1a76415d2dd74406341c69ca0c4cd2393a3910d9db9c35"],
+      [wy, "e545675dadfe17081584f29d6daba4dc7dfa86372854b9c8b80a798428533832"],
+      [sewer, "ba607ff9a45f49e5da5bc60f40b55db86199b2056d1853fe50683e422e11fb22"],
+      ["us-ww-ct-collection", "c5671bb28326854e015e5dc065fb35cac8f2ed62e2f74c086d4e8e612e1705e9"],
+      ["us-ww-ma-collection", "82191c00f269ce7bd4f657b18b072481613ab8e9dbd743e1022ce98e6fb2c943"],
+      ["us-ww-me-collection", "51bf564da4cd2a33381fb59ddacbad09bf0f3be92d0e8a569b4fe7c9bfea8a28"],
+      ["us-ww-ri-collection", "f765c745638e504280bfc785f3629b98b91d3c709f9de955122818f967cd3ad2"],
+    ] as const) {
+      const hash = createHash("sha256");
+      for (const profile of outlineMockProfiles(key))
+        hash.update(JSON.stringify([profile, outlineGradePool(banks[key]!, profile)]));
+      expect(hash.digest("hex"), key).toBe(expected);
+    }
+  });
+
+  it.each(["ct", "ma", "me", "ri"])("uses only the voluntary NEWEA collection weights in %s", async state => {
+    const key = "us-ww-" + state + "-collection";
+    const rpc = reviewer();
+    const profiles = outlineMockProfiles(key);
+    expect(profiles.map(p => p.grade)).toEqual(["I", "II", "III", "IV"]);
+    expect(profiles.map(p => p.topics.map(t => t.count))).toEqual([
+      [28, 20, 14, 19, 19], [21, 22, 15, 26, 16], [23, 18, 15, 23, 20], [19, 21, 18, 16, 26],
+    ]);
+    for (const profile of profiles) {
+      const scope = outlined(key, profile.grade);
+      const pool = outlineGradePool(banks[key]!, profile);
+      validateWastewaterGrades({ ...banks[key]!, mock: pool });
+      const byId = new Map(pool.map(q => [q.id, q]));
+      for (const n of [69, 70]) {
+        const attempt = await rpc.start(scope);
+        expect(attempt.items).toHaveLength(100);
+        const report = await rpc.finish({ ...scope, ticket: attempt.ticket,
+          answers: attempt.items.map((q, i) => i < n ? byId.get(q.id)!.key : null) });
+        if (report.status !== "submitted") throw new Error("Expected a submitted report");
+        expect(report).toMatchObject({ correct: n, total: 100, passed: n >= 70 });
+        expect(report.items.some(q => q.unscored)).toBe(false);
+        const delta = report.breakdown.map((t, i) => t.total - profile.topics[i]!.count);
+        expect(delta.sort()).toEqual([0, 0, 0, 0, profile.grade === "III" ? 1 : 0]);
+      }
+    }
+  });
+
+  it.each([
+    { key: tn, grade: "I", counts: [39, 38, 10, 13], math: [0, 9, 1, 0] },
+    { key: tn, grade: "II", counts: [37, 40, 10, 13], math: [2, 6, 3, 1] },
+    { key: tn, grade: "III", counts: [30, 40, 15, 15], math: [4, 5, 4, 1] },
+    { key: tn, grade: "IV", counts: [28, 42, 15, 15], math: [7, 4, 0, 5] },
+    { key: wy, grade: "1", counts: [10, 25, 25, 30, 10], math: 10 },
+    { key: wy, grade: "2", counts: [15, 20, 25, 30, 10], math: 12 },
+    { key: wy, grade: "3", counts: [15, 20, 25, 30, 10], math: 15 },
+    { key: wy, grade: "4", counts: [20, 15, 20, 35, 10], math: 18 },
+    { key: sewer, grade: "1", counts: [28, 20, 18, 18, 16], math: 8 },
+    { key: sewer, grade: "2", counts: [23, 23, 15, 15, 24], math: 10 },
+  ])("honors $key $grade scored quotas and calculations", async ({ key, grade, counts, math }) => {
+    const profile = outlineMockProfile(key, grade)!;
+    const bank = banks[key]!;
+    const pool = outlineGradePool(bank, profile);
+    expect(pool).toHaveLength(key === tn ? 188 : key === wy ? 189 : 157);
+    validateWastewaterGrades({ ...bank, mock: pool });
+    expect(pool.some(row => /\.local\.|\bny\.|us-ww-ny-/.test(row.id))).toBe(false);
+    const byId = new Map(pool.map(row => [row.id, row]));
+    const rpc = reviewer();
+    const scope = outlined(key, grade);
+    expect((await rpc.open(general(key))).outlineMockVersion).toBe(outlineMockVersion);
+    const form = await rpc.start(scope);
+    expect(form.items).toHaveLength(110);
+    expect(form.deadline - form.issuedAt).toBe(180 * 60_000);
+    expect(form.items).toEqual(form.items.map(item => prompt(byId.get(item.id)!)));
+    expect(await rpc.resume({ ...scope, ticket: form.ticket })).toEqual(form);
+    const report = await rpc.finish({ ...scope, ticket: form.ticket, answers: form.items.map(q => byId.get(q.id)!.key) });
+    if (report.status !== "submitted") throw new Error("Expected a submitted report");
+    expect(report).toMatchObject({ total: 100, correct: 100, passed: true });
+    expect(report.breakdown.map(t => t.total)).toEqual(counts);
+    expect(report.items.filter(q => q.unscored)).toHaveLength(10);
+    const split = report.breakdown.map(({ area }) => report.items.filter(q =>
+      !q.unscored && q.area === area && byId.get(q.id)!.calculation).length);
+    expect(typeof math === "number" ? split.reduce((a, b) => a + b, 0) : split).toEqual(math);
+    for (const offset of [0, 32, 97, 121, 151]) {
+      const indices = selectOutlineGrade(profile, pool, pool.map((_, i) => (i + offset) % pool.length));
+      expect(indices.filter(i => pool[i]!.calculation)).toHaveLength(profile.math!);
+      expect(profile.topics.map(t => indices.filter(i => pool[i]!.area === t.area).length)).toEqual(counts);
+    }
+    expect(await rpc.review({ ...scope, ticket: report.ticket })).toEqual(report);
+    const wrong = outlined(key, grade === "I" ? "II" : grade === "1" ? "2" : key === tn ? "I" : "1");
+    await expect(rpc.review({ ...wrong, ticket: report.ticket })).rejects.toMatchObject(badRequest);
+  });
+
+  it("rejects unsupported grades, mismatched reserves and short calculation pools", async () => {
+    const rpc = reviewer();
+    expect((await rpc.start(general(tn))).items).toHaveLength(100);
+    for (const grade of ["BNS", "1A", "I-SP", "5A", "V"]) {
+      await expect(rpc.start(outlined(tn, grade))).rejects.toMatchObject(badRequest);
+    }
+    await expect(rpc.start(outlined(sewer, "3"))).rejects.toMatchObject(badRequest);
+    await expect(rpc.start(outlined(wy, "I"))).rejects.toMatchObject(badRequest);
+    await expect(rpc.start({ ...outlined(tn, "II"), ...graded(tn, "II") })).rejects.toMatchObject(badRequest);
+    const profile = outlineMockProfile(tn, "IV")!;
+    expect(() => outlineGradePool(banks[ma]!, profile)).toThrow();
+    const pool = outlineGradePool(banks[tn]!, profile).filter(q => q.area !== "Equipment" || !q.calculation);
+    expect(() => selectOutlineGrade(profile, pool, pool.map((_, i) => i))).toThrow(/Incomplete/);
   });
 });
 

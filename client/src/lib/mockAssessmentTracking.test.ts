@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import ts from "typescript";
 import { describe, expect, it, vi } from "vitest";
+import { toggleTexasAnswer } from "../../../shared/texasPractice";
 
 // Execute the actual TSX handler bodies with isolated bindings. No DOM, API,
 // credentials, fake correctness, or parallel agent files are required.
@@ -19,12 +20,13 @@ function handler(predicate: (text: string) => boolean, bindings: Record<string, 
   return new Function(...Object.keys(bindings), compiled)(...Object.values(bindings));
 }
 
-function selection(selected: number | null, isSelected = false) {
+function selection(selected: number | null, isSelected = false, overrides: Record<string, unknown> = {}) {
   const observeActivity = vi.fn();
   const setAnswers = vi.fn();
-  const callback = handler(text => text.startsWith("() =>") && text.includes("if (isSelected || showPreviewGate)"), {
+  const callback = handler(text => text.startsWith("() =>") && text.includes("toggleTexasAnswer(selection, i)"), {
     isSelected, showPreviewGate: false, observeActivity, activityItemId: () => "class1-water:17", currentQ: { id: 17 },
-    answers: [{ selected }], currentIdx: 0, i: 3, setAnswers,
+    answers: [{ selected }], selection: selected, multiple: false, toggleTexasAnswer,
+    currentIdx: 0, i: 3, setAnswers, ...overrides,
   });
   callback();
   return { observeActivity, setAnswers };
@@ -60,6 +62,29 @@ describe("mock client observed handlers", () => {
     const { observeActivity, setAnswers } = selection(3, true);
     expect(observeActivity).not.toHaveBeenCalled();
     expect(setAnswers).not.toHaveBeenCalled();
+  });
+  it("blocks preview-gated selection without recording or changing an answer", () => {
+    const { observeActivity, setAnswers } = selection(null, false, { showPreviewGate: true });
+    expect(observeActivity).not.toHaveBeenCalled();
+    expect(setAnswers).not.toHaveBeenCalled();
+  });
+  it("allows removing the final multiple-response option and records a skip without invented correctness", () => {
+    const { observeActivity, setAnswers } = selection(3, true, { multiple: true });
+    expect(observeActivity).toHaveBeenCalledOnce();
+    expect(observeActivity).toHaveBeenCalledWith({ action: "item_skipped", itemId: "class1-water:17" });
+    expect(setAnswers.mock.calls[0][0]([{ questionIndex: 0, selected: 3 }])).toEqual([
+      { questionIndex: 0, selected: null, previouslySelected: true },
+    ]);
+  });
+  it("records reselecting a cleared multiple-response answer as a revision", () => {
+    const { observeActivity, setAnswers } = selection(null, false, {
+      multiple: true, answers: [{ selected: null, previouslySelected: true }],
+    });
+    expect(observeActivity).toHaveBeenCalledOnce();
+    expect(observeActivity).toHaveBeenCalledWith({ action: "selection_changed", itemId: "class1-water:17", chosenAnswer: "3" });
+    expect(setAnswers.mock.calls[0][0]([{ questionIndex: 0, selected: null, previouslySelected: true }])).toEqual([
+      { questionIndex: 0, selected: 3, previouslySelected: true },
+    ]);
   });
   it("finishes only on a genuine final acknowledgement, including a local guest result", () => {
     const { observeActivity, setSaveStatus, setActivityCompleted } = acknowledgement();

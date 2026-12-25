@@ -1,3 +1,5 @@
+import { answerMasks, maxAnswerIndex, texasReserved, texasAnswers } from "../shared/texasPractice";
+import { isDelawareStatement } from "./stateMockReserve";
 import { OIT_MOCK } from "../shared/ontarioOit";
 import { createHmac, randomUUID, timingSafeEqual, createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
 import { brotliCompressSync, brotliDecompressSync, constants as zlibConstants } from "node:zlib";
@@ -42,8 +44,8 @@ const issuedMockQuestionSchema = z.object({
   topic: z.string().max(128).nullable(),
   difficulty: z.string().max(16).nullable(),
   question: z.string().min(1).max(20_000),
-  options: z.array(z.string().min(1).max(20_000)).min(2).max(4),
-  correctIndex: z.number().int().min(0).max(3),
+  options: z.array(z.string().min(1).max(20_000)).min(2).max(answerMasks.length),
+  correctIndex: z.number().int().min(0).max(maxAnswerIndex),
   explanation: z.string().max(30_000).nullable(),
   steps: z.array(z.object({ l: z.string().max(1_000), c: z.string().max(20_000) })).max(50).nullable(),
   tip: z.string().max(10_000).nullable(),
@@ -67,8 +69,13 @@ function matchesSlot(manifest: MockManifest, q: IssuedMockQuestion, index: numbe
   const rule = californiaRule(manifest.courseKey, manifest.municipalGrade);
   if (q.questionNum !== manifest.questionNums[index] || q.correctIndex >= q.options.length) return false;
   if (rule && q.isCalc !== (index >= rule.count - rule.mathCount)) return false;
-  if (rule && index < rule.statements)
+  if ((rule && index < rule.statements) || (manifest.courseKey === "de-wastewater-treatment" && isDelawareStatement(q.questionNum)))
     return q.options.length === 2 && q.options[0] === "True" && q.options[1] === "False";
+  if (manifest.municipalGrade === "TX-MIX" && texasReserved(manifest.courseKey, q.questionNum)) {
+    const first = q.options.slice(0, 4);
+    return q.options.length === answerMasks.length && new Set(first).size === 4 && q.correctIndex >= 4
+      && texasAnswers(first).every((option, i) => option === q.options[i]);
+  }
   return q.options.length === 4;
 }
 const MAX_MOCK_SESSION_TOKEN_LENGTH = 64_000;
@@ -201,6 +208,10 @@ export function issueMockSession(input: Omit<MockManifest, "version" | "sessionI
   // Set this from the resolved course even if a caller omitted the marker.
   if (spec.delawareThreshold) manifest.delawareThreshold = spec.delawareThreshold;
   if (spec.wisconsinThreshold) manifest.wisconsinThreshold = spec.wisconsinThreshold;
+  if (manifest.municipalGrade === "TX-MIX" && (!issuedQuestions || manifest.preview ||
+    manifest.questionNums.filter(id => texasReserved(manifest.courseKey, id)).length !== 3)) {
+    throw new TRPCError({ code: "BAD_REQUEST", message: "Incomplete mixed practice form." });
+  }
   const required = manifest.preview ? 30 : spec.count;
   if (manifest.pretestState !== spec.pretestState || manifest.timerState !== spec.timerState
     || manifest.delawareThreshold !== spec.delawareThreshold
@@ -329,9 +340,14 @@ export function validateMockSubmission(manifest: MockManifest, input: {
     throw new TRPCError({ code: "BAD_REQUEST", message: "The submission does not match the issued exam." });
   }
   const ids = input.answers.map(a => a.questionNum);
+  if (input.answers.some(a => a.selectedIndex != null && (!Number.isInteger(a.selectedIndex) || a.selectedIndex < 0 ||
+    a.selectedIndex > (manifest.municipalGrade === "TX-MIX" && texasReserved(manifest.courseKey, a.questionNum) ? maxAnswerIndex : 3)))) {
+    throw new TRPCError({ code: "BAD_REQUEST", message: "Choose an available response for each item." });
+  }
   const rule = californiaRule(manifest.courseKey, manifest.municipalGrade);
-  if (rule) {
-    const binary = new Set(manifest.questionNums.slice(0, rule.statements));
+  if (rule || manifest.courseKey === "de-wastewater-treatment") {
+    const binary = new Set(rule ? manifest.questionNums.slice(0, rule.statements)
+      : manifest.questionNums.filter(isDelawareStatement));
     if (input.answers.some(a => binary.has(a.questionNum) && (a.selectedIndex ?? 0) > 1))
       throw new TRPCError({ code: "BAD_REQUEST", message: "Choose true or false for each statement." });
   }

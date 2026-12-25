@@ -184,3 +184,17 @@
   .journal-grid { grid-template-columns: 1fr; gap: 14px; }
   .journal-story, .journal-next { padding: 18px; }
 }
+
+.journal-column {
+  width: min(736px, calc(100% - 40px));
+  margin-inline: auto;
+  padding-block: clamp(26px, 4vw, 44px);
+  overflow-wrap: anywhere;
+}
+.journal-column .journal-reading { font-size: 18px; line-height: 1.72; color: #2d4564; }
+.journal-column .journal-reading h2 { margin: 1.5em 0 .6em; font-size: 1.4em; font-weight: 800; line-height: 1.26; }
+.journal-column .journal-reading p, .journal-column .journal-reading ul { margin-block: 0 1.15em; }
+.journal-column .journal-reading ul { padding-inline-start: 1.25em; list-style: disc; }
+.journal-column .journal-reading li + li { margin-block-start: .65em; }
+.journal-column .journal-reading strong { color: #172536; }
+.journal-column .journal-reading a { color: var(--public-teal); font-weight: 600; }

@@ -3,7 +3,7 @@ import { getCourseByKey } from "../../shared/courseRegistry";
 import { US_TEAM_LIBRARY } from "../../shared/usTeamLibrary";
 import { wastewaterVersion } from "../../shared/wastewaterPaths";
 import { currentUsTeamKeys, MINIMUM_LIVE_QUESTION_COUNT } from "../commercialAvailability";
-import { usTeamRouter } from "../routers/usTeamRouter";
+import { usTeamRouter, usTeamSite } from "../routers/usTeamRouter";
 import type { TrpcContext } from "../_core/context";
 
 const database = vi.hoisted(() => ({ rows: vi.fn() }));
@@ -41,4 +41,19 @@ describe("US employer inventory", () => {
     expect((await buyer.offer())?.tiers).toEqual(["stream-water-dist"]);
     expect(await currentUsTeamKeys("class1", db)).toEqual([]);
   });
+});
+
+
+it("uses a verified US origin for Teams behind the production gateway", () => {
+  const deployment = "https://echeloninstitute.ca";
+  const origin = "https://echelonpass.com";
+  const host = "internal-service:3000";
+  expect(usTeamSite({ host, origin }, deployment)).toBe(true);
+  expect(usTeamSite({ host: "echelonpass.com" })).toBe(true);
+  expect(usTeamSite({ host, origin })).toBe(false);
+  expect(usTeamSite({ host, origin }, "https://preview.example.test")).toBe(false);
+  expect(usTeamSite({ host }, deployment)).toBe(false);
+  expect(usTeamSite({ host, origin: deployment }, deployment)).toBe(false);
+  expect(usTeamSite({ host: "echeloninstitute.ca", origin }, deployment)).toBe(false);
+  expect(usTeamSite({ host: "echelonpass.com", origin: deployment }, deployment)).toBe(false);
 });

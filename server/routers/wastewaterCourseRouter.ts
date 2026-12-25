@@ -1,4 +1,7 @@
+import { nhWritten } from "../wastewaterCourses/newHampshireWritten";
 import { observePaidCourse } from "../paidCourseActivation";
+import { outlineMockProfile, outlineMockProfiles, outlineMockVersion, type OutlineGradeProfile } from "../../shared/outlineGradeMock";
+import { outlineGradePool, selectOutlineGrade } from "../wastewaterCourses/outlineGradeMock";
 import { treatmentMockProfile, treatmentMockProfiles, treatmentMockVersion, type TreatmentMockProfile } from "../../shared/treatmentGradeMock";
 import { treatmentGradePool, selectScoredByTopic } from "../wastewaterCourses/treatmentGradeMock";
 import { sdMockProfile, sdMockProfiles, sdMockVersion, type SDMockProfile } from "../../shared/sdWastewaterMock";
@@ -25,6 +28,7 @@ const legacyVersion = "ny-outline-2026-12-v1";
 const nyVersions = z.enum([nyMockVersion, legacyVersion]);
 
 type GradePlan = { kind: "ny"; profile: NYExamProfile; version: z.infer<typeof nyVersions> }
+  | { kind: "outline"; profile: OutlineGradeProfile; version: typeof outlineMockVersion }
   | { kind: "sd"; profile: SDMockProfile; version: typeof sdMockVersion }
   | { kind: "treatment"; profile: TreatmentMockProfile; version: typeof treatmentMockVersion };
 
@@ -38,6 +42,7 @@ function authority(key: string, bank: WastewaterBank, plan?: GradePlan) {
   const ny = plan?.kind === "ny" ? plan.profile : undefined;
   const format = plan?.version === nyMockVersion ? ny : undefined;
   const pool = plan?.kind === "sd" ? sdGradePool(bank, plan.profile)
+    : plan?.kind === "outline" ? outlineGradePool(bank, plan.profile)
     : plan?.kind === "treatment" ? treatmentGradePool(bank, plan.profile)
     : ny ? nyMockPool(bank, ny) : bank.mock;
   const gradeLabel = regional?.label ?? (ny ? "Grade " + ny.grade : undefined);
@@ -45,12 +50,13 @@ function authority(key: string, bank: WastewaterBank, plan?: GradePlan) {
   const mock = createSignedMock({ handoff,
     version: VERSION, issuer, type: "echelon-wastewater+jwt", poolSize: pool.length,
     questions: regional?.questions ?? format?.questions ?? exam.questions,
-    unscored: plan?.kind === "sd" ? plan.profile.unscored : format?.unscored,
+    unscored: plan?.kind === "outline" || plan?.kind === "sd" ? plan.profile.unscored : format?.unscored,
     guaranteed: profile ? 0 : 4, seconds: (regional?.durationMinutes ?? exam.durationMinutes) * 60,
     passPercent: regional?.passPercent ?? exam.passPercent,
     areas: profile ? profile.topics.map(t => t.area) : bank.lessons.map(l => l.area),
     data: () => ({ mock: pool }), prompt,
-    selectFromShuffled: regional ? order => selectScoredByTopic(regional, pool, order)
+    selectFromShuffled: plan?.kind === "outline" ? order => selectOutlineGrade(plan.profile, pool, order)
+      : regional ? order => selectScoredByTopic(regional, pool, order)
       : ny ? order => selectNYMock(ny, pool, order) : undefined,
     portablePractice: owner => owner.startsWith(learnerPrefix),
   });
@@ -93,7 +99,11 @@ function gradeAuthority(key: string, bank: WastewaterBank, { grade, version }: {
   const cached = gradeAuthorities.get(id);
   if (cached) return cached;
   let plan: GradePlan;
-  if (version === sdMockVersion) {
+  if (version === outlineMockVersion) {
+    const profile = outlineMockProfile(key, grade);
+    if (!profile) throw new TRPCError({ code: "BAD_REQUEST", message: "Invalid grade for this wastewater outline." });
+    plan = { kind: "outline", profile, version };
+  } else if (version === sdMockVersion) {
     const profile = sdMockProfile(key, grade);
     if (!profile) throw new TRPCError({ code: "BAD_REQUEST", message: "Invalid South Dakota grade for this course." });
     plan = { kind: "sd", profile, version };
@@ -135,6 +145,7 @@ const authenticated = publicProcedure.use(({ ctx, next }) => {
 const scoped = authenticated.input(z.object({
   sdMock: z.object({ grade: z.string().min(1).max(3), version: z.literal(sdMockVersion) }).strict().optional(),
   treatmentMock: z.object({ grade: z.string().min(1).max(2), version: z.literal(treatmentMockVersion) }).strict().optional(),
+  outlineMock: z.object({ grade: z.string().min(1).max(3), version: z.literal(outlineMockVersion) }).strict().optional(),
   nyMock: z.object({ grade: z.string().max(2), version: nyVersions }).strict().optional(),
   key: z.string().min(1).max(64), owner: z.string().min(1).max(128), version: z.literal(VERSION),
 })).use(async ({ ctx, input, next }) => {
@@ -148,9 +159,9 @@ const scoped = authenticated.input(z.object({
     void observePaidCourse(ctx, course.productKey, "paid_course_denied");
     throw new TRPCError({ code: "FORBIDDEN", message: "An active Exam Pass for this stream is required." });
   }
-  if ([input.nyMock, input.treatmentMock, input.sdMock].filter(Boolean).length > 1)
+  if ([input.nyMock, input.treatmentMock, input.sdMock, input.outlineMock].filter(Boolean).length > 1)
     throw new TRPCError({ code: "BAD_REQUEST", message: "Select one mock format." });
-  const format = input.sdMock ?? input.treatmentMock ?? input.nyMock;
+  const format = input.outlineMock ?? input.sdMock ?? input.treatmentMock ?? input.nyMock;
   const selected = format ? gradeAuthority(input.key, course.bank, format) : course;
   return next({ ctx: { course: selected } });
 });
@@ -163,7 +174,9 @@ export const wastewaterCourseRouter = router({
     const ny = metadata.key === "us-ww-ny-treatment" || metadata.key === "us-ww-ny-collection";
     const treatment = treatmentMockProfiles(metadata.key).length > 0;
     return { owner: ctx.owner, version: VERSION, ...(!ctx.reviewer && await ctx.course.handoff.available() ? { transferEnabled: true } : {}), ...(treatment ? { treatmentMockVersion } : {}),
+      ...(metadata.key === "us-ww-nh-treatment" ? { nhWritten } : {}),
       ...(sdMockProfiles(metadata.key).length ? { sdMockVersion } : {}),
+      ...(outlineMockProfiles(metadata.key).length ? { outlineMockVersion } : {}),
       ...(ny ? { nyMockVersion, nyPractice: nyPracticeTopics(ctx.course.bank) } : {}), suite: metadata, practice: practice.map(prompt), cards, lessons, references };
   }),
   practiceAnswer: scoped.input(z.object({ id: z.string().min(1).max(128), choice: z.number().int().min(0).max(3) }))

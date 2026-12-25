@@ -30,3 +30,5 @@
   .us-page .us-order { grid-template-columns: minmax(0, 1fr); }
   .us-order-options label { padding: 14px 10px; gap: 8px; font-size: 15px; }
 }
+.us-order-filter { display: grid; gap: 8px; margin-top: 10px; font-weight: 650; }
+.us-order-filter select { background: white; border: 1px solid #96b3cc; padding: 12px; border-radius: 10px; font-weight: 400; }

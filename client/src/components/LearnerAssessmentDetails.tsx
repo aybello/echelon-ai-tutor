@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { getCourseByKey } from "@shared/courseRegistry";
+import { texasResponseList } from "@shared/texasPractice";
 import { parseNumericAlias } from "@shared/deepGameNumeric";
 import { LEARNER_ASSESSMENT_COVERAGE, type LearnerAssessmentTarget, type LearnerAssessmentFeed, type LearnerAssessmentDetail } from "@shared/learnerActivity";
 
@@ -21,6 +22,8 @@ function AssessmentPage({ target, sessionId, days }: { target: LearnerAssessment
       <ol aria-label="Recorded assessment actions" className="space-y-4">
         {data.events.map(event => {
           const item = data.items?.find(value => value.id === event.itemId);
+          const choices = item && texasResponseList(item.options.map(option => option.text))
+            ? item.options.slice(0, 4) : item?.options;
           const step = item?.steps.find(value => value.id === event.stepId);
           const answer = (step?.options ?? item?.options)?.find(value => value.id === event.chosenAnswer);
           const numeric = step?.response?.kind === "numeric" ? parseNumericAlias(event.chosenAnswer) : null;
@@ -30,7 +33,7 @@ function AssessmentPage({ target, sessionId, days }: { target: LearnerAssessment
             <div><strong>{event.action.replaceAll("_", " ")}</strong>{event.firstRecordedAnswer && " · First recorded submitted answer"} · <time dateTime={event.occurredAt}>{new Date(event.occurredAt).toLocaleString()}</time></div>
             <div className="text-xs text-slate-500">Source: observed · Sequence {event.sequence}</div>
             {item && <div className="mt-2 whitespace-pre-wrap break-words"><strong>Issued question:</strong> {item.prompt}{item.topic && <div className="text-xs text-slate-500">Topic: {item.topic}</div>}
-              {!!item.options.length && <ul className="list-disc pl-5">{item.options.map(option => <li key={option.id}>{option.id}: {option.text}</li>)}</ul>}
+              {!!choices?.length && <ul className="list-disc pl-5">{choices.map(option => <li key={option.id}>{option.id}: {option.text}</li>)}</ul>}
             </div>}
             {step && <div>Issued step: {step.label}<ul className="list-disc pl-5">{step.options.map(option => <li key={option.id}>{option.id}: {option.text}</li>)}</ul></div>}
             {event.chosenAnswer !== null && <div>Recorded response: {responseText ?? "Issued response text unavailable"} <span className="text-xs text-slate-500">(alias {event.chosenAnswer})</span></div>}
