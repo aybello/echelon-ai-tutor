@@ -108,8 +108,8 @@ export function useGuideCourse(
   const { jurisdiction, level } = progress.preferences;
   const search = useSearch();
   const { isUS, state, link, originCourse } = guideNavigation(search, typeof window === "undefined" ? undefined : window.location.hostname);
-  // The pump station is shared by the treatment, distribution and collection labs.
-  const origin = guideId === "pumping-systems" ? originCourse : undefined;
+  // Both operator stations are shared by the treatment, distribution and collection labs.
+  const origin = guideId === "pumping-systems" || guideId === "instrumentation" ? originCourse : undefined;
   const stream = origin?.track === "water-distribution" || origin?.track === "wastewater-collection"
     || origin?.track === "wastewater-treatment" ? origin.track : guide.stream;
   const [selection, setSelection] = useState(origin?.courseKey ?? "");

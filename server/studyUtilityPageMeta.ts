@@ -384,13 +384,13 @@ const STANDALONE_HUBS: StudyUtilityPageMeta[] = [
     path: "/instrumentation",
     title: "Water Operator Instrumentation & Process Control | Echelon Institute",
     description:
-      "Interactive instrumentation and process control guide — SCADA, PLCs, sensors, feedback loops — with topic-linked practice questions.",
+      "Explore a simulated SCADA panel. Tune the level controller, test a 4–20 mA transmitter, interpret alarms and practise exam questions.",
     h1: "Instrumentation and Process Control Guide",
     changefreq: "monthly",
     priority: "0.7",
     bodyHtml: `
       <h2>SCADA, PLCs, and Feedback Control</h2>
-      <p>Walk through SCADA architecture, PLCs, HMIs, common sensors (pressure, level, flow, chlorine residual, turbidity), and feedback loops used in water and wastewater plants, with topic-linked practice questions from the Class 2–4 courses.</p>
+      <p>Use a virtual tank station to compare a sensor reading with actual water level. Adjust the pump command, tune a PID loop and see how an independent switch responds. Review 11 types of instruments, trend data and alarm scenarios before testing your knowledge.</p>
       <p><a href="${SITE_URL}/pumping">Continue to pumping systems</a> or <a href="${SITE_URL}/process">return to the treatment process guide</a>.</p>
     `,
   },

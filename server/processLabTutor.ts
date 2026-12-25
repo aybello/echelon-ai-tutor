@@ -1,4 +1,10 @@
 import {
+  equipment,
+  lessonTopics,
+  operatingCases,
+  topics,
+} from "../shared/controlLesson";
+import {
   briefs,
   details,
   describeTrial,
@@ -36,6 +42,22 @@ export const labInput = z
     unit: z.custom<UnitId>(
       v => typeof v === "string" && unitIds.includes(v as UnitId)
     ),
+    control: z
+      .object({
+        mode: z.enum(["auto", "manual"]),
+        fault: z.enum(["normal", "demand", "bias", "signal", "trip"]),
+        index: z
+          .number()
+          .int()
+          .min(0)
+          .max(equipment.length - 1)
+          .optional(),
+        setpoint: z.number().int().min(0).max(100),
+        interlock: z.boolean(),
+        topic: z.enum(topics),
+      })
+      .strict()
+      .optional(),
     pumping: z
       .object({
         mode: z.enum(["single", "parallel", "series"]),
@@ -67,6 +89,44 @@ export const labInput = z
 
 export function labContext(focus: LabFocus) {
   const { unit, flow, phase, fault, part, us } = focus;
+  if (focus.control) {
+    if (
+      unit !== "laboratory" ||
+      flow !== 6000 ||
+      part !== undefined ||
+      phase !== undefined ||
+      fault !== undefined ||
+      focus.mode !== undefined ||
+      focus.pumping !== undefined
+    )
+      return null;
+    const c = focus.control;
+    const device = c.index === undefined ? [] : equipment[c.index];
+    if (
+      !device ||
+      !Object.hasOwn(lessonTopics, c.topic) ||
+      !Object.hasOwn(operatingCases, c.fault)
+    )
+      return null;
+    return [
+      "Process control and instrumentation · simulated training station",
+      lessonTopics[c.topic],
+      ...device,
+      "Inlet pump model. LT-101 scales 0–10 m to 4–20 mA. Physical high-high latch at 90%, reset below 85%.",
+      "Selected simulation: " +
+        operatingCases[c.fault] +
+        ", " +
+        c.mode +
+        ", target " +
+        c.setpoint +
+        "%, latch " +
+        (c.interlock ? "engaged" : "clear") +
+        ".",
+      "Use " +
+        (us ? "US units (ft and US gpm)" : "SI units") +
+        " for examples. No live readings are provided. Discuss this teaching model only. Never direct real equipment changes.",
+    ].join("\n");
+  }
   if (focus.pumping) {
     const s = focus.pumping;
     if (

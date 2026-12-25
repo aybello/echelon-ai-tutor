@@ -1,3 +1,4 @@
+import type { twin, TwinState } from "../instrumentation/twin";
 import type { Rig, RigState } from "../pumping/rigState";
 import { city } from "../municipality/city";
 import { supply } from "../municipality/supply";
@@ -26,6 +27,7 @@ export type Frame = {
   drop: number;
   mode?: Mode;
   rigState?: RigState;
+  twinState?: TwinState;
 };
 export function assemble(id: UnitId): Section {
   const part =
@@ -67,19 +69,20 @@ export function mount(
   unit: UnitId | undefined,
   initial: Frame,
   camera?: { current: { az: number; el: number; zoom: number } | null },
-  rig?: Rig
+  rig?: Rig,
+  station?: ReturnType<typeof twin>
 ) {
   const scene = new T.Scene();
   const clock = { value: 1.3 };
   const network = isNetwork(group);
   const plant =
-    unit || rig
+    unit || rig || station
       ? null
       : network
         ? city(group)
         : buildSite(group === "water", clock);
-  const section = unit && !rig ? assemble(unit) : null;
-  const model = rig ?? section;
+  const section = unit && !rig && !station ? assemble(unit) : null;
+  const model = station ?? rig ?? section;
   const round =
     unit === "secondary" || unit === "primary" || unit === "settling";
   const gl = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
@@ -192,6 +195,8 @@ export function mount(
       plant.follow(state.drop);
       plant.tick(clock.value, phase, state.layer, state.mode);
     }
+    if (station && state.twinState)
+      station.tick(clock.value, state.twinState, state.cut);
     if (rig && state.rigState) rig.tick(clock.value, state.rigState, state.cut);
     section?.tick(
       clock.value,
@@ -214,7 +219,7 @@ export function mount(
     if (!dirty && !model) return;
     for (const [i, button] of pins.entries()) {
       if (plant) point.copy(plant.stations[i].pin);
-      else if (model) point.set(...model.pins[i]);
+      else if (model) point.fromArray(model.pins[i]);
       point.project(cam);
       const x = ((1 + point.x) * w) / 2,
         y = ((1 - point.y) * h) / 2;
@@ -333,6 +338,7 @@ export function mount(
       if (
         next.mode !== state.mode ||
         next.rigState !== state.rigState ||
+        next.twinState !== state.twinState ||
         next.cut !== state.cut ||
         next.fault !== state.fault ||
         next.layer !== state.layer ||

@@ -27,7 +27,7 @@ import type { Frame, mount } from "./renderer";
 
 type Props = {
   rig?: {
-    view: import("@shared/pumpLessons").View;
+    view: import("@shared/pumpLessons").View | "twin";
     name: string;
     labels: string[];
     anchors: [number, number][];
@@ -99,9 +99,10 @@ export default function Scene({
     const view = rig?.view;
     Promise.all([
       import("./renderer"),
-      view ? import("../pumping/models") : null,
+      view && view !== "twin" ? import("../pumping/models") : null,
+      view === "twin" ? import("../instrumentation/twin") : null,
     ])
-      .then(([{ mount }, assembly]) => {
+      .then(([{ mount }, assembly, simulation]) => {
         if (cancelled) return;
         const scene = mount(
           cv,
@@ -109,7 +110,10 @@ export default function Scene({
           unit,
           latest.current,
           camera,
-          view && assembly ? assembly.models[view]() : undefined
+          view && view !== "twin" && assembly
+            ? assembly.models[view]()
+            : undefined,
+          simulation?.twin()
         );
         api.current = scene;
         if (scene.markers) onMarkers(scene.markers);

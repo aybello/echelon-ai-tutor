@@ -1,740 +1,618 @@
-/**
- * ProcessControl.tsx
- * Design: Professional SaaS — Clean Light (matches Process.tsx)
- * Echelon Process Control & Instrumentation Guide:
- * - Tab navigation: Instruments | PID Control | SCADA | Exam Tips
- * - Interactive instrument explorer with clickable instrument cards
- * - PID controller interactive diagram with tuning guide
- * - SCADA system overview with component explorer
- * - Exam tips organised by topic with Ontario regulation callouts
- */
-import { useState } from "react";
-import SiteNav from "@/components/SiteNav";
-import GuideNav from "@/components/GuideNav";
-import { getGuideResumeStep } from "@/hooks/useGuideProgress";
+import {
+  lazy,
+  memo,
+  Suspense,
+  useEffect,
+  useReducer,
+  useRef,
+  useState,
+} from "react";
+import { Link, useSearch } from "wouter";
+import {
+  Activity,
+  ArrowLeft,
+  ArrowRight,
+  Bookmark,
+  BookOpen,
+  Check,
+  ChevronRight,
+  CircleHelp,
+  ClipboardCheck,
+  FastForward,
+  Gauge,
+  Monitor,
+  Pause,
+  Play,
+  RotateCcw,
+  SlidersHorizontal,
+  Sparkles,
+} from "lucide-react";
+import QuizWorkspacePage from "@/components/QuizWorkspacePage";
+import { useGuideCourse } from "@/components/GuideNav";
+import GuideStudyRecording from "@/components/GuideStudyRecording";
+import { LabIdentityBoundary } from "@/components/processLab/LabIdentityBoundary";
+import Scene from "@/components/processLab/Scene";
+import {
+  getGuideResumeStep,
+  useGuideProgress,
+  useGuideOverview,
+} from "@/hooks/useGuideProgress";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { useT } from "@/lib/siteLanguage";
+import { GUIDE_STEPS } from "@/lib/guideRegistry";
+import { GUIDE_CHECKS } from "@/lib/guideChecks";
+import {
+  equipment,
+  lessonTopics,
+  topics,
+  type Topic,
+} from "@shared/controlLesson";
+import { alarms, type Fault } from "@shared/levelControl";
+import {
+  current,
+  reduce,
+  startup,
+  clock,
+} from "@/components/instrumentation/console";
+import {
+  Faceplate,
+  Meters,
+  EquipmentNote,
+  AlarmPanel,
+  Tuning,
+  Calibration,
+} from "@/components/instrumentation/Faceplate";
+import Historian from "@/components/instrumentation/Historian";
+import { pins } from "@/components/instrumentation/pins";
+import {
+  ExamNotes,
+  InstrumentLibrary as Library,
+  SignalPath as PathDiagram,
+} from "@/components/instrumentation/Reference";
+import Exercises from "@/components/instrumentation/Exercises";
+import "@/components/processLab/ProcessLab.css";
+import "@/components/instrumentation/Control.css";
 
-const TABS = [
-  { id: "instruments", label: "Instruments", icon: "🔬" },
-  { id: "pid",         label: "PID Control",  icon: "🎛️" },
-  { id: "scada",       label: "SCADA",         icon: "🖥️" },
-  { id: "tips",        label: "Exam Tips",     icon: "🎯" },
-];
-
-// ── Instrument data ──────────────────────────────────────────────────────────
-const INSTRUMENT_CATEGORIES = [
-  {
-    id: "flow",
-    label: "Flow Meters",
-    icon: "💧",
-    color: "blue",
-    instruments: [
-      {
-        name: "Magnetic Flow Meter (Mag Meter)",
-        principle: "Faraday's Law of electromagnetic induction — a magnetic field is applied across the pipe and the voltage induced by the conductive fluid is proportional to velocity.",
-        measures: "Volumetric flow rate of conductive liquids",
-        range: "0.1–10 m/s fluid velocity",
-        accuracy: "±0.5% of reading",
-        advantages: ["No moving parts — minimal maintenance", "No pressure drop across the meter", "Works with dirty/slurry flows", "Bidirectional measurement"],
-        limitations: ["Only works with conductive fluids (min ~5 µS/cm)", "Requires full pipe (no air pockets)", "More expensive than mechanical meters"],
-        failureModes: ["Air entrainment causes erratic readings", "Low conductivity fluid (e.g. deionised water) gives no signal", "Electrode fouling from scale or grease", "Empty pipe alarm if pipe runs dry"],
-        examTip: "Mag meters are the most common flow meter in Ontario water/WW plants. Key exam point: they require electrically conductive fluid and a full pipe.",
-        regulation: "Required for accurate flow reporting under O. Reg. 170/03 Schedule 7",
-      },
-      {
-        name: "Ultrasonic Flow Meter",
-        principle: "Transit-time method: two transducers send ultrasonic pulses upstream and downstream. The difference in travel time is proportional to flow velocity.",
-        measures: "Volumetric flow rate (clamp-on or inline)",
-        range: "0–12 m/s",
-        accuracy: "±1–2% (clamp-on), ±0.5% (inline)",
-        advantages: ["Clamp-on version requires no pipe cutting", "Works with non-conductive fluids", "No pressure drop", "Good for large-diameter pipes"],
-        limitations: ["Sensitive to air bubbles and suspended solids", "Clamp-on accuracy affected by pipe wall condition", "Requires straight pipe run (10D upstream, 5D downstream)"],
-        failureModes: ["Air bubbles scatter signal — erratic readings", "Heavy suspended solids attenuate signal", "Pipe scaling reduces signal transmission", "Incorrect pipe diameter entry causes calibration error"],
-        examTip: "Ultrasonic meters are used where mag meters can't be installed (non-conductive fluids, large pipes, retrofits). Clamp-on versions are non-invasive.",
-        regulation: "Used for bulk water metering and leak detection programs",
-      },
-      {
-        name: "Venturi Meter",
-        principle: "Differential pressure measurement — flow is calculated from the pressure difference between the inlet and the throat using Bernoulli's equation.",
-        measures: "Volumetric flow rate via differential pressure",
-        range: "Depends on pipe size and throat ratio",
-        accuracy: "±0.5–1%",
-        advantages: ["No moving parts", "Very low permanent pressure loss (~10% of differential)", "Handles high-solids flows", "Long service life"],
-        limitations: ["Requires accurate differential pressure transmitter", "Fixed range — cannot be easily re-ranged", "Requires straight pipe upstream/downstream"],
-        failureModes: ["Plugged pressure taps from solids or scale", "Differential pressure transmitter drift", "Cavitation at high velocities in throat", "Air pockets in pressure lines give false readings"],
-        examTip: "Venturi meters use Bernoulli's principle. The throat creates a pressure drop — higher flow = larger pressure difference. Formula: Q = Cd × A × √(2ΔP/ρ)",
-        regulation: "Common in raw water intake and chemical feed metering",
-      },
-      {
-        name: "Rotameter (Variable Area Meter)",
-        principle: "A float rises in a tapered tube until the upward drag force equals gravity. Float position indicates flow rate.",
-        measures: "Volumetric flow rate (typically low flows)",
-        range: "Low flow — typically mL/min to L/min",
-        accuracy: "±2–5%",
-        advantages: ["Simple, low cost", "No power required (direct-reading)", "Good for chemical feed verification"],
-        limitations: ["Must be installed vertically", "Limited to clean, low-viscosity fluids", "Float can stick if fluid is dirty"],
-        failureModes: ["Float sticking from scale or debris", "Incorrect reading if installed at angle", "Float damage from water hammer"],
-        examTip: "Rotameters are commonly used to verify chemical dosing rates (chlorine, alum, fluoride). They require vertical installation.",
-        regulation: "Used for chemical feed verification in treatment plants",
-      },
-    ],
-  },
-  {
-    id: "level",
-    label: "Level Sensors",
-    icon: "📏",
-    color: "teal",
-    instruments: [
-      {
-        name: "Ultrasonic Level Sensor",
-        principle: "Emits ultrasonic pulses toward the liquid surface and measures the time for the echo to return. Distance = (speed of sound × time) / 2.",
-        measures: "Liquid level in tanks, wet wells, reservoirs",
-        range: "0.3–15 m typical",
-        accuracy: "±3–5 mm",
-        advantages: ["Non-contact — no wetted parts", "Works with corrosive liquids", "Easy installation", "Self-cleaning (no fouling)"],
-        limitations: ["Foam or turbulence can scatter signal", "Temperature affects speed of sound (compensation required)", "Vapours can attenuate signal"],
-        failureModes: ["Foam on surface gives false low reading", "Condensation on transducer face", "Temperature gradient in tank causes refraction", "Rogue echoes from tank walls (false targets)"],
-        examTip: "Non-contact level measurement — ideal for wet wells and chemical tanks. Key: foam causes false low readings. Temperature compensation is built into modern units.",
-        regulation: "Used for wet well level control and reservoir monitoring under O. Reg. 170/03",
-      },
-      {
-        name: "Pressure Transducer (Submersible)",
-        principle: "A pressure sensor submerged at the tank bottom measures hydrostatic pressure. Level = pressure / (ρ × g).",
-        measures: "Liquid level via hydrostatic pressure",
-        range: "0–10 m typical (higher ranges available)",
-        accuracy: "±0.1% full scale",
-        advantages: ["Highly accurate", "Works in foamy or turbulent conditions", "Simple installation (drop-in)"],
-        limitations: ["Wetted parts — requires compatible materials", "Vent tube can block or freeze", "Density changes (temperature) affect reading"],
-        failureModes: ["Blocked vent tube causes drift", "Sediment burial changes zero point", "Cable damage in wet well", "Density change from temperature shift"],
-        examTip: "Submersible pressure transducers are the most common wet well level sensor in Ontario. Vent tube blockage is the most common failure mode on exams.",
-        regulation: "Required for wet well level control and pump station automation",
-      },
-      {
-        name: "Float Switch",
-        principle: "A buoyant float rises and falls with liquid level, mechanically actuating a switch at set points.",
-        measures: "Discrete level (on/off) — not continuous",
-        range: "Fixed set points",
-        accuracy: "N/A (on/off only)",
-        advantages: ["Very simple and reliable", "Low cost", "No power required for basic versions", "Widely used for pump start/stop"],
-        limitations: ["Only provides discrete level, not continuous measurement", "Float can stick or tangle in wet wells", "Not suitable for precise level control"],
-        failureModes: ["Float tangled in debris or rags", "Cable fouling in wet well", "Float puncture causes sinking", "Grease coating prevents float from rising"],
-        examTip: "Float switches are used for pump start/stop control in wet wells. They provide on/off signals only — not continuous level data. Rags and grease are common failure causes.",
-        regulation: "Used as backup level controls and high-level alarms",
-      },
-    ],
-  },
-  {
-    id: "quality",
-    label: "Water Quality Sensors",
-    icon: "🧪",
-    color: "purple",
-    instruments: [
-      {
-        name: "Turbidimeter (Nephelometer)",
-        principle: "Measures scattered light at 90° to the beam source. Turbidity is reported in NTU (Nephelometric Turbidity Units).",
-        measures: "Turbidity (suspended particles) in NTU",
-        range: "0–100 NTU (online), 0–4000 NTU (portable)",
-        accuracy: "±2% or 0.01 NTU (whichever is greater)",
-        advantages: ["Continuous online monitoring", "Early warning of filter breakthrough", "Regulatory compliance monitoring"],
-        limitations: ["Bubble interference causes false high readings", "Colour interference in some waters", "Requires regular calibration with formazin standards"],
-        failureModes: ["Air bubbles give false high NTU readings", "Fouled optical window from biofilm or scale", "Calibration drift from standard degradation", "Stray light from scratched flow cell"],
-        examTip: "Turbidity is the primary indicator of filter performance. O. Reg. 170/03 requires turbidity ≤1 NTU at all times and ≤0.3 NTU in 95% of samples. Bubbles are the most common source of false high readings.",
-        regulation: "O. Reg. 170/03: ≤1 NTU at all times, ≤0.3 NTU in 95% of measurements after filtration",
-      },
-      {
-        name: "Chlorine Analyser (Amperometric)",
-        principle: "Measures the electrical current generated when free chlorine oxidises at a gold or platinum electrode. Current is proportional to chlorine concentration.",
-        measures: "Free chlorine residual (mg/L)",
-        range: "0–5 mg/L typical",
-        accuracy: "±0.05 mg/L or ±5%",
-        advantages: ["Continuous online monitoring", "Fast response time", "Regulatory compliance monitoring at entry points"],
-        limitations: ["Temperature and pH affect reading (compensation required)", "Requires regular membrane replacement", "Manganese and other oxidants can interfere"],
-        failureModes: ["Fouled membrane reduces sensitivity", "Air bubbles in sample stream", "Incorrect pH compensation", "Manganese interference causes false high reading"],
-        examTip: "Chlorine analysers must be calibrated against grab sample DPD tests. O. Reg. 170/03 requires minimum 0.2 mg/L free chlorine residual at all points in the distribution system.",
-        regulation: "O. Reg. 170/03: minimum 0.2 mg/L free chlorine at all times in distribution system",
-      },
-      {
-        name: "pH Sensor (Glass Electrode)",
-        principle: "A glass membrane develops a voltage proportional to the hydrogen ion activity in solution. Measured against a reference electrode.",
-        measures: "pH (0–14 scale)",
-        range: "0–14 pH",
-        accuracy: "±0.02 pH",
-        advantages: ["Continuous online monitoring", "Fast response", "Critical for coagulation and disinfection optimisation"],
-        limitations: ["Glass electrode is fragile", "Requires regular calibration (2-point minimum)", "Junction potential drift in reference electrode"],
-        failureModes: ["Cracked or coated glass membrane", "Clogged reference junction", "Temperature compensation failure", "Protein or oil coating on electrode"],
-        examTip: "Optimal coagulation pH is 6.5–7.5. Optimal chloramine formation requires pH control. pH affects chlorine speciation: below pH 7.5, HOCl dominates (more effective disinfectant).",
-        regulation: "Drinking water pH target: 7.0–10.5 (ODWQS). Optimal for disinfection: 6.5–8.0",
-      },
-      {
-        name: "Dissolved Oxygen (DO) Sensor",
-        principle: "Optical (luminescent) sensors measure the quenching of fluorescent dye by oxygen molecules. Electrochemical sensors measure oxygen reduction current.",
-        measures: "Dissolved oxygen concentration (mg/L or % saturation)",
-        range: "0–20 mg/L",
-        accuracy: "±0.1 mg/L",
-        advantages: ["Optical sensors require minimal maintenance", "Critical for biological treatment control", "No reagents required (optical type)"],
-        limitations: ["Electrochemical sensors require membrane replacement", "Fouling from biofilm in wastewater applications", "Salinity and temperature affect saturation"],
-        failureModes: ["Biofilm fouling on membrane/optical window", "Salinity interference (lower DO saturation in saline water)", "Temperature compensation failure", "Membrane puncture on electrochemical type"],
-        examTip: "DO control in activated sludge: target 1.5–2.5 mg/L in aeration basin. Below 1 mg/L causes filamentous bulking. Above 3 mg/L wastes energy.",
-        regulation: "Effluent DO requirements vary by receiving water — typically ≥4 mg/L in effluent",
-      },
-    ],
-  },
-];
-
-// ── PID data ─────────────────────────────────────────────────────────────────
-const PID_PARAMS = [
-  {
-    id: "P",
-    name: "Proportional (P)",
-    color: "#3B82F6",
-    description: "Output is proportional to the current error. Higher gain = faster response but can cause oscillation.",
-    formula: "Output = Kp × Error",
-    tooLow: "Slow response, large steady-state offset",
-    tooHigh: "Oscillation, instability, overshoot",
-    typical: "Kp = 0.5–5 (process dependent)",
-    examTip: "Proportional control alone always has offset (steady-state error). Adding integral eliminates offset.",
-  },
-  {
-    id: "I",
-    name: "Integral (I)",
-    color: "#10B981",
-    description: "Output is proportional to the accumulated error over time. Eliminates steady-state offset but can cause windup.",
-    formula: "Output = Ki × ∫Error dt",
-    tooLow: "Slow elimination of offset, sluggish response",
-    tooHigh: "Integral windup, overshoot, oscillation",
-    typical: "Ti = 1–10 minutes (reset time)",
-    examTip: "Integral windup occurs when the controller output saturates (e.g. valve fully open) but error persists — the integral term keeps accumulating. Anti-windup circuits prevent this.",
-  },
-  {
-    id: "D",
-    name: "Derivative (D)",
-    color: "#F59E0B",
-    description: "Output is proportional to the rate of change of error. Anticipates future error and dampens overshoot.",
-    formula: "Output = Kd × dError/dt",
-    tooLow: "No damping benefit, overshoot persists",
-    tooHigh: "Amplifies noise, erratic output",
-    typical: "Td = 0.1–1 minutes (rate time)",
-    examTip: "Derivative action is sensitive to measurement noise. It is often disabled or set low in noisy processes (e.g. turbidity control). Most water/WW loops use PI only.",
-  },
-];
-
-const CONTROL_MODES = [
-  { id: "manual", label: "Manual", desc: "Operator sets output directly. Used during commissioning, maintenance, or emergency.", color: "#5B6B82" },
-  { id: "auto", label: "Automatic", desc: "PID controller adjusts output based on setpoint vs. measured value. Normal operating mode.", color: "#3B82F6" },
-  { id: "cascade", label: "Cascade", desc: "Output of master controller is setpoint for slave controller. Used for flow-controlled chemical dosing.", color: "#8B5CF6" },
-  { id: "ratio", label: "Ratio", desc: "Output tracks a ratio to another process variable. Used for chlorine dosing proportional to flow.", color: "#10B981" },
-];
-
-// ── SCADA data ───────────────────────────────────────────────────────────────
-const SCADA_COMPONENTS = [
-  {
-    id: "field",
-    label: "Field Instruments",
-    icon: "🔬",
-    color: "#06B6D4",
-    desc: "Sensors and actuators at the process level — flow meters, level sensors, analysers, pumps, valves.",
-    details: ["Transmit 4–20 mA or digital signals to PLCs", "Receive control signals from PLCs (valve position, pump speed)", "HART protocol allows digital communication over 4–20 mA wiring", "Foundation Fieldbus and Profibus used in newer installations"],
-  },
-  {
-    id: "plc",
-    label: "PLC / RTU",
-    icon: "⚙️",
-    color: "#3B82F6",
-    desc: "Programmable Logic Controllers execute control logic locally. RTUs (Remote Terminal Units) are used at remote sites.",
-    details: ["Scan inputs, execute ladder logic, update outputs every 10–100 ms", "Store setpoints, alarms, and control parameters", "Communicate with SCADA via Modbus, DNP3, or Ethernet/IP", "Fail-safe logic maintains safe state on communication loss"],
-  },
-  {
-    id: "network",
-    label: "Communication Network",
-    icon: "🌐",
-    color: "#8B5CF6",
-    desc: "Industrial network connecting PLCs/RTUs to the SCADA server — fibre, Ethernet, cellular, or radio.",
-    details: ["Fibre optic: high bandwidth, immune to EMI — preferred for plant floor", "Cellular (4G/LTE): used for remote pump stations and reservoirs", "Radio (licensed): used where fibre is not feasible", "Cybersecurity: network segmentation, VPN, firewall between OT and IT networks"],
-  },
-  {
-    id: "scada_server",
-    label: "SCADA Server",
-    icon: "🖥️",
-    color: "#10B981",
-    desc: "Central server that collects, stores, and displays process data. Runs historian, alarm management, and HMI software.",
-    details: ["Historian stores time-series data for trending and reporting", "Alarm management: priority levels, acknowledgement, suppression", "Redundant servers prevent single point of failure", "OPC-UA standard for data exchange between systems"],
-  },
-  {
-    id: "hmi",
-    label: "HMI / Operator Console",
-    icon: "📊",
-    color: "#F59E0B",
-    desc: "Human-Machine Interface — graphical displays where operators monitor and control the process.",
-    details: ["Mimics (P&ID-style graphics) show real-time process state", "Trend displays show historical data", "Alarm lists with priority, time, and acknowledgement status", "Setpoint changes and manual overrides logged with operator ID"],
-  },
-];
-
-// ── Exam Tips ────────────────────────────────────────────────────────────────
-const EXAM_TIPS_DATA = [
-  {
-    category: "Flow Measurement",
-    color: "blue",
-    tips: [
-      { q: "Mag meter requires conductive fluid", formula: "Min conductivity ~5 µS/cm" },
-      { q: "Venturi uses differential pressure", formula: "Q ∝ √ΔP (Bernoulli)" },
-      { q: "Ultrasonic needs straight pipe run", formula: "10D upstream, 5D downstream" },
-      { q: "Rotameter must be vertical", formula: "Float position ∝ flow rate" },
-    ],
-  },
-  {
-    category: "Level Measurement",
-    color: "teal",
-    tips: [
-      { q: "Ultrasonic: foam causes false LOW reading", formula: "Level = (speed of sound × time) / 2" },
-      { q: "Pressure transducer: blocked vent = drift", formula: "Level = Pressure / (ρg)" },
-      { q: "Float switch: rags cause failure in wet wells", formula: "On/off control only" },
-      { q: "Hydrostatic: density changes affect reading", formula: "Compensate for temperature" },
-    ],
-  },
-  {
-    category: "Water Quality",
-    color: "purple",
-    tips: [
-      { q: "Turbidity ≤1 NTU at all times (O. Reg. 170/03)", formula: "≤0.3 NTU in 95% of samples" },
-      { q: "Free chlorine ≥0.2 mg/L in distribution", formula: "CT = concentration × contact time" },
-      { q: "pH affects chlorine speciation", formula: "pH <7.5 → HOCl dominates (more effective)" },
-      { q: "DO target in aeration basin: 1.5–2.5 mg/L", formula: "Below 1 mg/L → filamentous bulking" },
-    ],
-  },
-  {
-    category: "PID Control",
-    color: "amber",
-    tips: [
-      { q: "P-only control always has steady-state offset", formula: "Add I to eliminate offset" },
-      { q: "Integral windup: output saturates, I keeps accumulating", formula: "Anti-windup circuit prevents" },
-      { q: "Derivative amplifies noise — often disabled", formula: "Most water/WW loops use PI only" },
-      { q: "Cascade control: master sets slave setpoint", formula: "Used for flow-controlled dosing" },
-    ],
-  },
-  {
-    category: "SCADA & Alarms",
-    color: "green",
-    tips: [
-      { q: "4–20 mA: 4 mA = 0%, 20 mA = 100%", formula: "< 3.8 mA = broken wire alarm" },
-      { q: "Fail-safe: loss of signal → safe state", formula: "Valve fails open or closed (design choice)" },
-      { q: "Alarm rationalisation: priority 1 = immediate action", formula: "P1 > P2 > P3 > informational" },
-      { q: "Historian stores all process data with timestamp", formula: "Required for regulatory reporting" },
-    ],
-  },
-];
-
-const colorMap: Record<string, { bg: string; border: string; text: string; badge: string }> = {
-  blue:   { bg: "bg-blue-50",   border: "border-blue-200",   text: "text-blue-700",   badge: "bg-blue-100 text-blue-700" },
-  teal:   { bg: "bg-teal-50",   border: "border-teal-200",   text: "text-teal-700",   badge: "bg-teal-100 text-teal-700" },
-  purple: { bg: "bg-purple-50", border: "border-purple-200", text: "text-purple-700", badge: "bg-purple-100 text-purple-700" },
-  amber:  { bg: "bg-amber-50",  border: "border-amber-200",  text: "text-amber-700",  badge: "bg-amber-100 text-amber-700" },
-  green:  { bg: "bg-emerald-50",border: "border-emerald-200",text: "text-emerald-700",badge: "bg-emerald-100 text-emerald-700" },
-};
-
-// ── Component ────────────────────────────────────────────────────────────────
+const InstrumentLibrary = memo(Library);
+const SignalPath = memo(PathDiagram);
+const Quiz = lazy(() => import("@/components/instrumentation/Quiz"));
+const Tutor = lazy(() => import("@/components/AITutor"));
+const StudyQuestions = lazy(() => import("@/components/StudyQuestions"));
+const noop = () => {};
+const labels = equipment.map(row => row[1]);
+const fallback = (
+  <p className="p-6" role="status">
+    Loading…
+  </p>
+);
+const guide = "instrumentation";
+const description =
+  "Run a simulated SCADA panel, inspect a 3D tank station, tune a level controller, diagnose alarms and practise transmitter calibration.";
+function readPart(p: URLSearchParams) {
+  const id = p.get("part") ?? "";
+  return p.getAll("part").length === 1 && /^[0-6]$/.test(id)
+    ? Number(id)
+    : null;
+}
 export default function ProcessControl() {
+  const t = useT(),
+    search = useSearch(),
+    params = new URLSearchParams(search);
+  const quiz = params.get("quiz") === "1";
+  const requested = topics.find(k => k === params.get("step"));
+  const [topic, setTopic] = useState<Topic>(
+    () =>
+      requested ??
+      (params.get("resume") === "1"
+        ? (getGuideResumeStep(guide, [...topics]) as Topic)
+        : null) ??
+      "scada"
+  );
+  const [part, selectPart] = useState<number | null>(() => readPart(params));
+  const [run, dispatch] = useReducer(reduce, undefined, startup);
+  const [paused, pause] = useState(
+    () =>
+      typeof matchMedia !== "undefined" &&
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+  const [rate, setRate] = useState(1);
+  const [cut, setCut] = useState(true);
+  const [hover, highlight] = useState<number | null>(null);
+  const [checking, check] = useState(false);
+  const [asking, ask] = useState(false);
+  const [revision, bump] = useState(0);
+  const [showLog, setShowLog] = useState(false);
+  const [calibrated, setCalibrated] = useState(false);
+  const [visible, setVisible] = useState(
+    () => typeof document === "undefined" || !document.hidden
+  );
+  const top = useRef<HTMLDivElement>(null),
+    note = useRef<HTMLDivElement>(null),
+    controls = useRef<HTMLDivElement>(null),
+    alarm = useRef<HTMLDivElement>(null);
+  const progress = useGuideProgress(guide, 4, topic);
+  const { sessionOnly } = useGuideOverview();
+  const {
+    link,
+    course,
+    practice,
+    isUS: us,
+    originCourse,
+  } = useGuideCourse(guide, topic, progress);
+  const preferred = originCourse ?? course;
+  const onPanel = topic !== "tips",
+    s = current(run);
+  const [entry, setEntry] = useState(search);
+  if (entry !== search) {
+    setEntry(search);
+    if (requested) setTopic(requested);
+    selectPart(readPart(params));
+    ask(false);
+    check(false);
+    highlight(null);
+  }
   usePageMeta({
-    title: "Process Control",
-    description: "Process control concepts for water and wastewater treatment operators.",
-    noindex: true
+    title: "Process Control & Instrumentation | SCADA Lab",
+    description,
+    noindex: quiz,
   });
-
-  const [activeTab, setActiveTab]           = useState(() => (
-    getGuideResumeStep("instrumentation", TABS.map((tab) => tab.id)) ?? "instruments"
-  ));
-  const [activeCat, setActiveCat]           = useState("flow");
-  const [activeInstrument, setActiveInstrument] = useState<number>(0);
-  const [activePID, setActivePID]           = useState("P");
-  const [activeSCADA, setActiveSCADA]       = useState("field");
-  const [pidSetpoint, setPidSetpoint]       = useState(50);
-  const [pidMeasured, setPidMeasured]       = useState(42);
-
-  const currentCat = INSTRUMENT_CATEGORIES.find(c => c.id === activeCat)!;
-  const currentInstrument = currentCat.instruments[activeInstrument];
-  const currentPID = PID_PARAMS.find(p => p.id === activePID)!;
-  const currentSCADA = SCADA_COMPONENTS.find(c => c.id === activeSCADA)!;
-  const pidError = pidSetpoint - pidMeasured;
-
+  useEffect(() => {
+    const onChange = () => setVisible(!document.hidden);
+    document.addEventListener("visibilitychange", onChange);
+    return () => document.removeEventListener("visibilitychange", onChange);
+  }, []);
+  const running = onPanel && visible && !paused && !quiz;
+  useEffect(() => {
+    if (!running) return;
+    const timer = window.setInterval(
+      () => dispatch({ type: "tick", count: 1 }),
+      1000 / rate
+    );
+    return () => window.clearInterval(timer);
+  }, [running, rate]);
+  function href(
+    test: boolean,
+    step: Topic = topic,
+    index: number | null = part
+  ) {
+    const p = new URLSearchParams(
+      link("/instrumentation", true, step).split("?")[1]
+    );
+    if (preferred && us && !p.has("course"))
+      p.set("course", preferred.courseKey);
+    if (index !== null) p.set("part", String(index));
+    if (test) p.set("quiz", "1");
+    return "/instrumentation?" + p;
+  }
+  if (quiz)
+    return (
+      <Suspense fallback={fallback}>
+        <Quiz href={href} />
+      </Suspense>
+    );
+  const tabs = [
+    [t("SCADA", "SCADA"), Monitor],
+    [t("Instruments", "Instruments"), Gauge],
+    [t("PID control", "Régulation PID"), SlidersHorizontal],
+    [t("Exam prep", "Révision"), BookOpen],
+  ] as const;
+  const stepIndex = topics.indexOf(topic),
+    stepLabel = GUIDE_STEPS[guide][topic].label;
+  const active = alarms(s),
+    missing = active.filter(a => !run.acknowledged.includes(a.id));
+  const panel = {
+    s,
+    us,
+    send: (action: Parameters<typeof reduce>[1]) => {
+      if (action.type === "calibrate") setCalibrated(true);
+      if (action.type === "set" && action.patch.fault) setCalibrated(false);
+      dispatch(action);
+    },
+  };
+  const focus = (ref: typeof top, block: ScrollLogicalPosition = "start") =>
+    requestAnimationFrame(() => {
+      ref.current?.focus({ preventScroll: true });
+      ref.current?.scrollIntoView({ block });
+    });
+  function change(next: Topic, scroll = false) {
+    setTopic(next);
+    ask(false);
+    check(false);
+    highlight(null);
+    selectPart(null);
+    if (scroll) focus(top);
+  }
+  function inspect(index: number | null) {
+    setCut(true);
+    selectPart(index);
+    highlight(null);
+    ask(false);
+    if (index !== null) focus(note, "nearest");
+  }
+  function restart(fault: Fault = "normal") {
+    dispatch({ type: "start", fault });
+    bump(n => n + 1);
+    setShowLog(false);
+    setCalibrated(false);
+    ask(false);
+    selectPart(null);
+    setCut(true);
+  }
+  function load(fault: Fault) {
+    restart(fault);
+    change("scada", true);
+    setRate(1);
+    pause(true);
+  }
+  const tip = part === null ? null : equipment[part];
+  const health = s.interlock
+    ? "High-high trip"
+    : s.measured === null
+      ? "Signal lost"
+      : s.fault === "trip"
+        ? "Drive tripped"
+        : active.length
+          ? "Check readings"
+          : s.speed < 0.05
+            ? "Pump stopped"
+            : "Pump running";
+  const tutor =
+    preferred?.examFamily === "qc-state" ? null : (
+      <button className="pl-text pl-ask" onClick={() => ask(true)}>
+        <Sparkles />
+        {t("Ask AI Tutor", "Demander au tuteur IA")}
+      </button>
+    );
   return (
-    <div className="min-h-screen text-slate-900" style={{ background: "#F1F5F9", fontFamily: "'Sora', sans-serif" }}>
-      <SiteNav currentPath="/instrumentation" />
-      <GuideNav
-        guideId="instrumentation"
-        currentStepId={activeTab}
-        currentStepLabel={TABS.find((tab) => tab.id === activeTab)?.label ?? "Instruments"}
-        totalSteps={TABS.length}
-      />
-
-      <main className="max-w-6xl mx-auto px-4 py-8">
-
-        {/* ── Hero ── */}
-        <div className="mb-8">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-xl">🎛️</div>
-          <div>
-            <div className="text-xs text-blue-600 font-semibold uppercase tracking-wider mb-0.5">Class 3–4 · Ontario & WPI</div>
-            <h1 className="text-2xl font-bold text-slate-900">Process Control & Instrumentation</h1>
+    <QuizWorkspacePage
+      className="process-lab inst-lab"
+      currentPath="/instrumentation"
+      title={t(
+        "Process control & instrumentation",
+        "Contrôle des procédés et instrumentation"
+      )}
+      subtitle={t(
+        "Study guides  /  Operator lab",
+        "Guides  /  Laboratoire en anglais"
+      )}
+      navigation={
+        <nav className="pl-nav" aria-label="Control topics">
+          <div className="pl-switch">
+            {topics.map((k, i) => {
+              const [label, Icon] = tabs[i];
+              return (
+                <button
+                  key={k}
+                  aria-pressed={k === topic}
+                  onClick={() => change(k)}
+                >
+                  <Icon />
+                  {label}
+                </button>
+              );
+            })}
           </div>
-          </div>
-          <p className="text-slate-500 text-base max-w-2xl">
-            Interactive guide to instrumentation, PID control, and SCADA systems used in Ontario water and wastewater facilities. Covers flow meters, level sensors, analysers, control loops, and alarm management.
-          </p>
-          <div className="flex flex-wrap gap-3 mt-4">
-            {[
-              { label: "Flow Meters", value: "4 types" },
-              { label: "Level Sensors", value: "3 types" },
-              { label: "Quality Sensors", value: "4 types" },
-              { label: "PID Modes", value: "4 modes" },
-              { label: "SCADA Components", value: "5 layers" },
-            ].map(s => (
-              <div key={s.label} style={{ background: "#fff", border: "1px solid #E5E7EB" }} className="rounded-xl px-3 py-2">
-                <p className="text-slate-500 text-xs mb-0.5">{s.label}</p>
-                <p className="text-slate-900 font-bold text-sm">{s.value}</p>
+          <Link className="pl-primary" href={href(true)}>
+            <ClipboardCheck />
+            {t("Practice quiz", "Quiz")}
+          </Link>
+        </nav>
+      }
+    >
+      <div className="pl-body" ref={top} tabIndex={-1} lang="en">
+        {onPanel ? (
+          <>
+            <div className="ic-strip">
+              <div className="ic-flex">
+                <span className={"ic-on" + (running ? "" : " paused")}>
+                  <i />
+                  {running ? "Simulating" : "Paused"}
+                </span>
+                <time>{clock(s.seconds)}</time>
+                <span className="ic-strip-name">Millbrook · Tank 101</span>
+                <button
+                  className="pl-text ic-jump"
+                  onClick={() => focus(controls)}
+                >
+                  Controls ↓
+                </button>
               </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ── Tab bar ── */}
-        <div style={{ background: "#fff", border: "1px solid #E5E7EB" }} className="flex gap-1 rounded-xl p-1 mb-6 overflow-x-auto">
-          {TABS.map(tab => (
+              <div className="ic-sim-buttons">
+                <button
+                  className="pl-icon ic-toggle"
+                  onClick={() => pause(!paused)}
+                >
+                  {running ? <Pause /> : <Play />}
+                  {running ? "Pause" : "Run"}
+                </button>
+                <button
+                  className="pl-icon"
+                  aria-label="Advance ten seconds"
+                  title="Advance ten seconds"
+                  onClick={() => {
+                    dispatch({ type: "tick", count: 10 });
+                    pause(true);
+                  }}
+                >
+                  <FastForward />
+                  +10 s
+                </button>
+                <div
+                  className="ic-rate"
+                  role="group"
+                  aria-label="Simulation speed"
+                >
+                  {[1, 4, 10].map(n => (
+                    <button
+                      key={n}
+                      aria-pressed={rate === n}
+                      onClick={() => setRate(n)}
+                    >
+                      {n}×
+                    </button>
+                  ))}
+                </div>
+                <button
+                  className="pl-icon"
+                  title="Reset station"
+                  aria-label="Reset station"
+                  onClick={() => {
+                    restart();
+                    setRate(1);
+                  }}
+                >
+                  <RotateCcw />
+                </button>
+              </div>
+            </div>
+            {topic === "instruments" && (
+              <div className="ic-layout ic-tools">
+                <InstrumentLibrary us={us} />
+                <Calibration
+                  key={revision + "-" + s.fault}
+                  {...panel}
+                  corrected={calibrated}
+                />
+              </div>
+            )}
+            {topic === "pid" && (
+              <div className="ic-layout ic-tools">
+                <Historian samples={run.samples} us={us} key={revision} />
+                <Tuning {...panel} />
+              </div>
+            )}
+            <div className="ic-layout">
+              <div className="ic-stage">
+                <Scene
+                  plant="field"
+                  unit="laboratory"
+                  rig={{
+                    view: "twin",
+                    name: "Tank level station",
+                    labels,
+                    anchors: pins.twin,
+                  }}
+                  selected={part}
+                  frame={{
+                    paused: !running,
+                    cut,
+                    layer: 0,
+                    drop: -1,
+                    flow: 6000,
+                    twinState: s,
+                  }}
+                  onPin={inspect}
+                  onLayer={noop}
+                  onPause={() => pause(!paused)}
+                  onCut={v => {
+                    setCut(v);
+                    if (!v) selectPart(null);
+                  }}
+                  home={noop}
+                  highlight={hover}
+                  onHighlight={highlight}
+                  onMarkers={noop}
+                />
+                <Meters s={s} us={us} pick={inspect} />
+              </div>
+              <div ref={controls} tabIndex={-1} className="ic-side ic-anchor">
+                <Faceplate {...panel} />
+                <button
+                  className={"ic-status" + (active.length ? " warn" : "")}
+                  onClick={() => {
+                    setShowLog(false);
+                    focus(alarm);
+                  }}
+                >
+                  <Activity />
+                  {health}
+                  <span>
+                    {missing.length
+                      ? missing.length + " unacknowledged"
+                      : active.length
+                        ? "Acknowledged"
+                        : "Alarms"}
+                    <ChevronRight />
+                  </span>
+                </button>
+              </div>
+            </div>
+            {part !== null && (
+              <div ref={note} tabIndex={-1} className="ic-anchor">
+                <EquipmentNote part={part} setPart={inspect} s={s} us={us} />
+              </div>
+            )}
+            <div className="ic-layout ic-analysis">
+              {topic === "pid" ? (
+                <section className="pl-card ic-notes">
+                  {" "}
+                  <h2>How the loop responds</h2>
+                  <p>
+                    <b>P</b> reacts to the current error. A larger gain drives a
+                    stronger response and can increase overshoot.
+                  </p>
+                  <p>
+                    <b>I</b> accumulates error in time to correct persistent
+                    offset. This model limits accumulation at command
+                    saturation.
+                  </p>
+                  <p>
+                    <b>D</b> resists rapid changes in measurement. Filtering
+                    helps reduce sensitivity to noise.
+                  </p>
+                  <p>
+                    Test one gain at a time. Compare settling time, offset and
+                    overshoot on the trend.
+                  </p>
+                </section>
+              ) : (
+                <Historian samples={run.samples} us={us} key={revision} />
+              )}
+              <div className="ic-anchor" ref={alarm} tabIndex={-1}>
+                <AlarmPanel
+                  log={showLog}
+                  show={setShowLog}
+                  run={run}
+                  send={panel.send}
+                  calibration={() => {
+                    change("instruments");
+                    requestAnimationFrame(() =>
+                      document
+                        .querySelector(".ic-cal")
+                        ?.scrollIntoView({ block: "center" })
+                    );
+                  }}
+                />
+              </div>
+            </div>
+            {topic === "scada" && <SignalPath />}
+            <Exercises load={load} us={us} />
+          </>
+        ) : (
+          <ExamNotes us={us} />
+        )}
+        <section className="pl-card ic-study">
+          <div className="ic-flex">
+            <div className="ic-flex">
+              <span className="ic-code">
+                {progress.record.completedStepIds.length}/4 complete ·{" "}
+                {stepLabel}
+              </span>
+              <button
+                className="pl-icon"
+                aria-pressed={progress.isCurrentBookmarked}
+                aria-label="Bookmark topic"
+                onClick={() => progress.toggleBookmark(topic)}
+              >
+                <Bookmark
+                  fill={progress.isCurrentBookmarked ? "currentColor" : "none"}
+                />
+              </button>
+            </div>
+            {tutor}
             <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap ${
-                activeTab === tab.id
-                  ? "bg-blue-600 text-white shadow"
-                  : "text-slate-500 hover:text-slate-900 hover:bg-slate-100"
-              }`}
+              className="pl-text"
+              aria-expanded={checking}
+              onClick={() => check(!checking)}
             >
-              <span>{tab.icon}</span>
-              <span>{tab.label}</span>
+              <CircleHelp />
+              {checking ? "Close question" : "Practise this topic"}
             </button>
-          ))}
-        </div>
-
-        {/* ══════════════════════════════════════════════════════════════════ */}
-        {/* INSTRUMENTS TAB                                                   */}
-        {/* ══════════════════════════════════════════════════════════════════ */}
-        {activeTab === "instruments" && (
-          <div>
-            {/* Category selector */}
-            <div className="flex gap-2 mb-6 flex-wrap">
-              {INSTRUMENT_CATEGORIES.map(cat => (
-                <button
-                  key={cat.id}
-                  onClick={() => { setActiveCat(cat.id); setActiveInstrument(0); }}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border transition-all ${
-                    activeCat === cat.id
-                      ? "bg-blue-600 border-blue-500 text-white"
-                      : "border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300 hover:bg-white"
-                  }`}
-                  style={activeCat !== cat.id ? { background: "#fff" } : {}}
-                >
-                  <span>{cat.icon}</span>
-                  <span>{cat.label}</span>
-                  <span className="text-xs">({cat.instruments.length})</span>
-                </button>
-              ))}
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              {/* Instrument list */}
-              <div className="flex flex-col gap-2">
-                {currentCat.instruments.map((inst, i) => (
-                  <button
-                    key={inst.name}
-                    onClick={() => setActiveInstrument(i)}
-                    className={`text-left p-4 rounded-xl border transition-all ${
-                      activeInstrument === i
-                        ? "border-blue-500 text-slate-900"
-                        : "border-slate-200 text-slate-700 hover:border-slate-300"
-                    }`}
-                    style={{ background: activeInstrument === i ? "#EFF6FF" : "#fff" }}
-                  >
-                    <p className="font-semibold text-sm leading-snug text-slate-900">{inst.name}</p>
-                    <p className="text-xs text-slate-500 mt-1">{inst.measures}</p>
-                  </button>
-                ))}
-              </div>
-
-              {/* Instrument detail */}
-              <div className="lg:col-span-2 rounded-2xl p-6" style={{ background: "#fff", border: "1px solid #E5E7EB", boxShadow: "0 2px 12px rgba(0,0,0,0.05)" }}>
-                <h2 className="text-xl font-bold text-slate-900 mb-1">{currentInstrument.name}</h2>
-                <p className="text-blue-600 text-sm font-medium mb-4">{currentInstrument.measures}</p>
-
-                <div className="grid grid-cols-2 gap-3 mb-5">
-                  {[
-                    { label: "Range", value: currentInstrument.range },
-                    { label: "Accuracy", value: currentInstrument.accuracy },
-                  ].map(s => (
-                    <div key={s.label} className="rounded-xl p-3" style={{ background: "#F8FAFC", border: "1px solid #E5E7EB" }}>
-                      <p className="text-slate-500 text-xs mb-1">{s.label}</p>
-                      <p className="text-slate-900 font-semibold text-sm">{s.value}</p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mb-4">
-                  <p className="text-slate-500 text-xs font-semibold uppercase tracking-wider mb-2">Operating Principle</p>
-                  <p className="text-slate-600 text-sm leading-relaxed">{currentInstrument.principle}</p>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                  <div>
-                    <p className="text-emerald-700 text-xs font-semibold uppercase tracking-wider mb-2">✓ Advantages</p>
-                    <ul className="space-y-1">
-                      {currentInstrument.advantages.map(a => (
-                        <li key={a} className="text-slate-600 text-xs flex gap-2"><span className="text-emerald-500 mt-0.5">•</span>{a}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <p className="text-red-700 text-xs font-semibold uppercase tracking-wider mb-2">✗ Limitations</p>
-                    <ul className="space-y-1">
-                      {currentInstrument.limitations.map(l => (
-                        <li key={l} className="text-slate-600 text-xs flex gap-2"><span className="text-red-400 mt-0.5">•</span>{l}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                <div className="mb-4">
-                  <p className="text-amber-800 text-xs font-semibold uppercase tracking-wider mb-2">⚠ Common Failure Modes</p>
-                  <ul className="space-y-1">
-                    {currentInstrument.failureModes.map(f => (
-                      <li key={f} className="text-slate-600 text-xs flex gap-2"><span className="text-amber-500 mt-0.5">→</span>{f}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="rounded-xl p-4 mb-3" style={{ background: "#EFF6FF", border: "1px solid #BFDBFE", borderLeft: "4px solid #1D4ED8" }}>
-                  <p className="text-blue-700 text-xs font-semibold uppercase tracking-wider mb-1">🎯 Exam Tip</p>
-                  <p className="text-blue-800 text-sm">{currentInstrument.examTip}</p>
-                </div>
-
-                {currentInstrument.regulation && (
-                  <div className="rounded-xl p-3" style={{ background: "#F5F3FF", border: "1px solid #DDD6FE", borderLeft: "4px solid #7C3AED" }}>
-                    <p className="text-purple-700 text-xs font-semibold uppercase tracking-wider mb-1">Exam guidance · Ontario context</p>
-                    <p className="text-purple-800 text-xs">{currentInstrument.regulation}</p>
-                    <p className="text-slate-500 text-xs mt-2">Confirm current requirements against official legislation and facility procedures.</p>
-                  </div>
-                )}
-              </div>
-            </div>
+            <button
+              className="pl-text"
+              onClick={() => progress.toggleComplete(topic)}
+              aria-pressed={progress.isCurrentComplete}
+            >
+              <Check />
+              {progress.isCurrentComplete ? "Completed" : "Mark complete"}
+            </button>
+            {stepIndex < 3 ? (
+              <button
+                className="pl-primary"
+                onClick={() => change(topics[stepIndex + 1], true)}
+              >
+                {tabs[stepIndex + 1][0]}
+                <ArrowRight />
+              </button>
+            ) : (
+              <Link className="pl-primary" href={href(true)}>
+                Start quiz <ArrowRight />
+              </Link>
+            )}
           </div>
-        )}
-
-        {/* ══════════════════════════════════════════════════════════════════ */}
-        {/* PID CONTROL TAB                                                   */}
-        {/* ══════════════════════════════════════════════════════════════════ */}
-        {activeTab === "pid" && (
-          <div>
-            {/* Live PID error visualiser */}
-            <div className="rounded-2xl p-6 mb-6" style={{ background: "#fff", border: "1px solid #E5E7EB", boxShadow: "0 2px 12px rgba(0,0,0,0.05)" }}>
-              <h2 className="text-slate-900 font-bold text-lg mb-1">Live Control Loop Visualiser</h2>
-              <p className="text-slate-500 text-sm mb-5">Adjust setpoint and measured value to see how error drives PID output.</p>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div>
-                  <label className="text-slate-500 text-xs block mb-1">Setpoint (SP): <span className="text-slate-900 font-bold">{pidSetpoint}%</span></label>
-                  <input type="range" min={0} max={100} value={pidSetpoint} onChange={e => setPidSetpoint(+e.target.value)} className="w-full accent-blue-500" />
-                </div>
-                <div>
-                  <label className="text-slate-500 text-xs block mb-1">Measured Value (PV): <span className="text-slate-900 font-bold">{pidMeasured}%</span></label>
-                  <input type="range" min={0} max={100} value={pidMeasured} onChange={e => setPidMeasured(+e.target.value)} className="w-full accent-emerald-500" />
-                </div>
-                <div className="flex flex-col gap-2">
-                  {[
-                    { label: "Error (SP − PV)", value: `${pidError > 0 ? "+" : ""}${pidError}%`, color: pidError === 0 ? "#10B981" : pidError > 0 ? "#F59E0B" : "#EF4444" },
-                    { label: "P Action", value: `${(pidError * 2).toFixed(1)}% output`, color: "#3B82F6" },
-                    { label: "Direction", value: pidError > 0 ? "Increase output ↑" : pidError < 0 ? "Decrease output ↓" : "No action ✓", color: pidError === 0 ? "#10B981" : "#F59E0B" },
-                  ].map(r => (
-                    <div key={r.label} className="rounded-xl p-3 flex justify-between items-center" style={{ background: "#F8FAFC", border: "1px solid #E5E7EB" }}>
-                      <span className="text-slate-500 text-xs">{r.label}</span>
-                      <span className="font-bold text-sm" style={{ color: r.color }}>{r.value}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* PID parameter cards */}
-            <div className="flex gap-2 mb-4 flex-wrap">
-              {PID_PARAMS.map(p => (
-                <button
-                  key={p.id}
-                  onClick={() => setActivePID(p.id)}
-                  className={`px-5 py-2 rounded-xl text-sm font-bold border transition-all ${
-                    activePID === p.id ? "text-white border-transparent" : "border-slate-200 text-slate-600 hover:text-slate-900"
-                  }`}
-                  style={activePID === p.id ? { background: p.color, borderColor: p.color } : { background: "#fff" }}
-                >
-                  {p.name}
-                </button>
-              ))}
-            </div>
-
-            <div className="rounded-2xl p-6 mb-6" style={{ background: "#fff", border: "1px solid #E5E7EB", boxShadow: "0 2px 12px rgba(0,0,0,0.05)" }}>
-              <h3 className="text-xl font-bold text-slate-900 mb-1">{currentPID.name}</h3>
-              <p className="text-slate-500 text-sm mb-4">{currentPID.description}</p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                <div className="rounded-xl p-4" style={{ background: "#F8FAFC", border: "1px solid #E5E7EB" }}>
-                  <p className="text-slate-500 text-xs mb-1">Formula</p>
-                  <p className="text-slate-900 font-mono font-bold">{currentPID.formula}</p>
-                </div>
-                <div className="rounded-xl p-4" style={{ background: "#F8FAFC", border: "1px solid #E5E7EB" }}>
-                  <p className="text-slate-500 text-xs mb-1">Typical Setting</p>
-                  <p className="text-slate-900 font-semibold text-sm">{currentPID.typical}</p>
-                </div>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                <div className="rounded-xl p-4" style={{ background: "#FEF2F2", border: "1px solid #FECACA" }}>
-                  <p className="text-red-600 text-xs font-semibold mb-1">Too Low →</p>
-                  <p className="text-red-700 text-sm">{currentPID.tooLow}</p>
-                </div>
-                <div className="rounded-xl p-4" style={{ background: "#FFF7ED", border: "1px solid #FED7AA" }}>
-                  <p className="text-orange-600 text-xs font-semibold mb-1">Too High →</p>
-                  <p className="text-orange-700 text-sm">{currentPID.tooHigh}</p>
-                </div>
-              </div>
-              <div className="rounded-xl p-4" style={{ background: "#EFF6FF", border: "1px solid #BFDBFE", borderLeft: "4px solid #1D4ED8" }}>
-                <p className="text-blue-700 text-xs font-semibold uppercase tracking-wider mb-1">🎯 Exam Tip</p>
-                <p className="text-blue-800 text-sm">{currentPID.examTip}</p>
-              </div>
-            </div>
-
-            {/* Control modes */}
-            <h3 className="text-slate-900 font-bold text-lg mb-3">Control Modes</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {CONTROL_MODES.map(m => (
-                <div key={m.id} className="rounded-xl p-4" style={{ background: "#fff", border: "1px solid #E5E7EB" }}>
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="w-2 h-2 rounded-full" style={{ background: m.color }} />
-                    <p className="text-slate-900 font-bold text-sm">{m.label}</p>
-                  </div>
-                  <p className="text-slate-600 text-sm">{m.desc}</p>
-                </div>
-              ))}
-            </div>
+          {checking && (
+            <Suspense fallback={fallback}>
+              <StudyQuestions
+                key={topic}
+                title={stepLabel}
+                topics={[stepLabel]}
+                retry="Try again"
+                pool={[GUIDE_CHECKS[guide][topic]]}
+              />
+            </Suspense>
+          )}
+        </section>
+        <section className="pl-card ic-study">
+          <div className="ic-flex">
+            <a href={link("/guides")}>
+              <ArrowLeft />
+              All study guides
+            </a>
+            <a href={link("/pumping", true, "cutaway")}>Pumping systems</a>
+            <a href={link("/process-lab")}>Treatment lab</a>
+            <a href={link("/chem-calc")}>
+              Chemical feed <ArrowRight />
+            </a>
           </div>
-        )}
-
-        {/* ══════════════════════════════════════════════════════════════════ */}
-        {/* SCADA TAB                                                         */}
-        {/* ══════════════════════════════════════════════════════════════════ */}
-        {activeTab === "scada" && (
-          <div>
-            <div className="rounded-2xl p-6 mb-6" style={{ background: "#fff", border: "1px solid #E5E7EB", boxShadow: "0 2px 12px rgba(0,0,0,0.05)" }}>
-              <h2 className="text-slate-900 font-bold text-lg mb-1">SCADA System Architecture</h2>
-              <p className="text-slate-500 text-sm mb-5">
-                SCADA (Supervisory Control and Data Acquisition) systems monitor and control water and wastewater infrastructure across multiple sites. Click each layer to explore its role.
-              </p>
-
-              {/* Architecture diagram */}
-              <div className="flex flex-col gap-2 mb-6">
-                {SCADA_COMPONENTS.map((comp, i) => (
-                  <button
-                    key={comp.id}
-                    onClick={() => setActiveSCADA(comp.id)}
-                    className={`flex items-center gap-4 p-4 rounded-xl border text-left transition-all ${
-                      activeSCADA === comp.id
-                        ? "border-opacity-100"
-                        : "border-slate-200 hover:bg-slate-50"
-                    }`}
-                    style={{ background: activeSCADA === comp.id ? "#F0F9FF" : "#fff", borderColor: activeSCADA === comp.id ? comp.color : undefined }}
-                  >
-                    <div className="w-10 h-10 rounded-xl flex items-center justify-center text-xl flex-shrink-0" style={{ background: `${comp.color}20` }}>
-                      {comp.icon}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 mb-0.5">
-                        <span className="text-xs font-bold uppercase tracking-wider" style={{ color: comp.color }}>Layer {i + 1}</span>
-                      </div>
-                      <p className="text-slate-900 font-semibold text-sm">{comp.label}</p>
-                      <p className="text-slate-500 text-xs truncate">{comp.desc}</p>
-                    </div>
-                    <span className="text-slate-500 text-xs flex-shrink-0">{activeSCADA === comp.id ? "▼" : "▶"}</span>
-                  </button>
-                ))}
-              </div>
-
-              {/* Detail panel */}
-              <div className="rounded-xl p-5" style={{ background: "#F8FAFC", border: "1px solid #E5E7EB" }}>
-                <div className="flex items-center gap-3 mb-3">
-                  <span className="text-2xl">{currentSCADA.icon}</span>
-                  <div>
-                    <p className="text-slate-900 font-bold">{currentSCADA.label}</p>
-                    <p className="text-slate-500 text-sm">{currentSCADA.desc}</p>
-                  </div>
-                </div>
-                <ul className="space-y-2">
-                  {currentSCADA.details.map(d => (
-                    <li key={d} className="flex gap-2 text-slate-600 text-sm">
-                      <span style={{ color: currentSCADA.color }} className="mt-0.5 flex-shrink-0">→</span>
-                      {d}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            {/* 4-20mA reference */}
-            <div className="rounded-2xl p-6" style={{ background: "#fff", border: "1px solid #E5E7EB", boxShadow: "0 2px 12px rgba(0,0,0,0.05)" }}>
-              <h3 className="text-slate-900 font-bold text-lg mb-4">4–20 mA Signal Standard</h3>
-              <p className="text-slate-500 text-sm mb-4">The 4–20 mA current loop is the universal standard for transmitting process measurements in industrial facilities.</p>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
-                {[
-                  { ma: "4 mA",    meaning: "0% (minimum range)",     color: "#3B82F6" },
-                  { ma: "12 mA",   meaning: "50% (mid-range)",        color: "#10B981" },
-                  { ma: "20 mA",   meaning: "100% (maximum range)",   color: "#F59E0B" },
-                  { ma: "<3.8 mA", meaning: "Broken wire / fault",    color: "#EF4444" },
-                ].map(s => (
-                  <div key={s.ma} className="rounded-xl p-3 text-center" style={{ background: "#F8FAFC", border: "1px solid #E5E7EB" }}>
-                    <p className="font-bold text-lg mb-1" style={{ color: s.color }}>{s.ma}</p>
-                    <p className="text-slate-600 text-xs">{s.meaning}</p>
-                  </div>
-                ))}
-              </div>
-              <div className="rounded-xl p-4" style={{ background: "#FFFBEB", border: "1px solid #FDE68A", borderLeft: "4px solid #D97706" }}>
-                <p className="text-amber-700 text-xs font-semibold uppercase tracking-wider mb-1">⚠ Exam Tip</p>
-                <p className="text-amber-800 text-sm">The 4 mA live zero (not 0 mA) allows the system to detect a broken wire — if the signal drops below ~3.8 mA, an alarm is triggered. This is a key advantage over 0–10V voltage signals.</p>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* ══════════════════════════════════════════════════════════════════ */}
-        {/* EXAM TIPS TAB                                                     */}
-        {/* ══════════════════════════════════════════════════════════════════ */}
-        {activeTab === "tips" && (
-          <div>
-            <div className="rounded-xl p-4 mb-6" style={{ background: "#fff", border: "1px solid #E5E7EB" }}>
-              <p className="text-slate-600 text-sm">
-                <span className="font-bold text-slate-900">Process control and instrumentation</span> is tested at Class 3 and 4 levels in both Ontario and WPI streams. Questions focus on instrument selection, failure modes, PID tuning, and SCADA alarm management. These topics rarely appear at Class 1–2 but are heavily weighted at senior levels.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {EXAM_TIPS_DATA.map(section => {
-                const c = colorMap[section.color];
-                return (
-                  <div key={section.category} className={`${c.bg} border ${c.border} rounded-2xl p-5`}>
-                    <h3 className={`font-bold text-lg mb-4 ${c.text}`}>{section.category}</h3>
-                    <div className="space-y-3">
-                      {section.tips.map((tip, i) => (
-                        <div key={i} className="rounded-xl p-3" style={{ background: "#fff" }}>
-                          <p className="text-slate-900 text-sm font-medium mb-1">{tip.q}</p>
-                          <p className={`text-xs font-mono ${c.text}`}>{tip.formula}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-      </main>
-    </div>
+          {practice}
+          <LabIdentityBoundary onRetire={() => ask(false)}>
+            <GuideStudyRecording
+              preferredCourse={preferred?.courseKey}
+              topic={"Instrumentation · " + stepLabel}
+              unitsCompleted={progress.record.completedStepIds.length}
+            />
+            {asking && (
+              <Suspense fallback={fallback}>
+                <Tutor
+                  question={null}
+                  userAnswer={null}
+                  history={[]}
+                  patternMode={false}
+                  examType={
+                    preferred?.courseKey ??
+                    (us ? "us-class1-water" : "class1-water")
+                  }
+                  onClose={() => ask(false)}
+                  lab={{
+                    focus: {
+                      unit: "laboratory",
+                      flow: 6000,
+                      us,
+                      control: {
+                        topic,
+                        index: part ?? undefined,
+                        mode: s.mode,
+                        fault: s.fault,
+                        setpoint: s.setpoint,
+                        interlock: s.interlock,
+                      },
+                    },
+                    title: "Process control · " + stepLabel,
+                    label: tip?.[1] ?? stepLabel,
+                    introduction: tip?.[2] ?? lessonTopics[topic],
+                  }}
+                />
+              </Suspense>
+            )}
+          </LabIdentityBoundary>
+        </section>
+        <p className="ic-foot">
+          {sessionOnly ? "Progress is saved for this session only. " : ""}
+          Training simulation only. No connection to operating equipment. The
+          opening trend shows a simulated 50% to 60% setpoint change. Reset
+          starts a steady 60% run. Follow site procedures at your plant.
+        </p>
+      </div>
+    </QuizWorkspacePage>
   );
 }

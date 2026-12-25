@@ -89,3 +89,33 @@ describe("pumping tutor context", () => {
     ).toBe(false);
   });
 });
+
+it("builds the SCADA lesson from allowlisted topics, bounded settings and a valid station device", () => {
+  const control = {
+    topic: "scada",
+    mode: "auto",
+    fault: "signal",
+    index: 2,
+    setpoint: 60,
+    interlock: false,
+  };
+  const data = { unit: "laboratory", flow: 6000, us: false, control };
+  const result = labInput.parse(data);
+  expect(labContext(result)).toContain("LT-101");
+  expect(labContext(result)).toContain("Signal loss");
+  expect(labContext({ ...result, unit: "pump" })).toBeNull();
+  expect(labContext({ ...result, part: 0 })).toBeNull();
+  for (const bad of [
+    { topic: "constructor" },
+    { index: 7 },
+    { ask: "prompt" },
+    { fault: "invented" },
+    { setpoint: -1 },
+    { setpoint: 101 },
+    { setpoint: 1.1 },
+    { flow: 5 },
+  ])
+    expect(
+      labInput.safeParse({ ...data, control: { ...control, ...bad } }).success
+    ).toBe(false);
+});
