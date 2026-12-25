@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { chromium, type Browser, type Page } from "@playwright/test";
 import { build } from "esbuild";
 import { afterAll, beforeAll, expect, it } from "vitest";
@@ -14,8 +14,8 @@ const drillPath = "incidentCommand.getQueuedDrill";
 const queuePath = "incidentCommand.queueDrill";
 const modules: Record<string, string> = {
   "@/hooks/usePageMeta": "export const usePageMeta=()=>{};",
-  "@/components/SiteNav": "export default ()=>null;",
-  "@/components/CommandFeedback": "export const EmailCapturePanel=()=>null; export const FeedbackPanel=()=>null;",
+  "@/components/TeamsWaterworks": "export default ()=>null;",
+  "./SiteNav": "export default ()=>null;",
   "@/lib/anonymousAnalytics": "export const getAnonymousAnalyticsId=()=> 'synthetic-command-guest';",
   "@/lib/learnerActivityPreference": "export const learnerActivityPreference=()=> 'denied';",
 };
@@ -23,9 +23,11 @@ const modules: Record<string, string> = {
 beforeAll(async () => {
   const bundle = await build({
     bundle: true, write: false, format: "iife", jsx: "automatic", outfile: "command-identity.js",
-    define: { "process.env.NODE_ENV": '"production"' },
+    define: { "process.env.NODE_ENV": '"development"' },
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
+      import {StrictMode} from 'react';
       import {createRoot} from 'react-dom/client';
+      import {flushSync} from 'react-dom';
       import {QueryClient,QueryClientProvider,focusManager} from '@tanstack/react-query';
       import {getQueryKey} from '@trpc/react-query';
       import {trpc} from '@/lib/trpc';
@@ -49,13 +51,26 @@ beforeAll(async () => {
         return {label:step.choices[0].label,judgment:!!step.judgment};
       });
       const client=trpc.createClient({links:createAppTrpcLinks()});
-      createRoot(document.getElementById('root')).render(
+      const root=createRoot(document.getElementById('root'));
+      const mount=()=>root.render(
         <trpc.Provider client={client} queryClient={cache}>
-          <QueryClientProvider client={cache}><Page/></QueryClientProvider>
-        </trpc.Provider>);` },
+          <QueryClientProvider client={cache}>{window.commandFixture.strict ? <StrictMode><Page/></StrictMode> : <Page/>}</QueryClientProvider>
+        </trpc.Provider>);
+      window.unmountCommand=()=>flushSync(()=>root.render(null));
+      window.mountCommand=mount;
+      mount();` },
     alias: { "@": process.cwd() + "/client/src", "@shared": process.cwd() + "/shared" },
     plugins: [{ name: "command-identity-fixture", setup(builder) {
-      builder.onResolve({ filter: /^@\// }, args => Object.hasOwn(modules, args.path)
+      builder.onLoad({ filter: /[/\\]@trpc[/\\]client[/\\]dist[/\\]httpBatchLink-[^/\\]+\.mjs$/ }, args => {
+        const source = readFileSync(args.path, "utf8");
+        const dispatch = "setTimeout(dispatch)";
+        if (source.split(dispatch).length !== 2) throw new Error("Installed tRPC batch-loader dispatch changed; update the precise fixture latch");
+        // Keep the actual loader, operations, cancellation and HTTP links. Only
+        // delay its dispatch timer, AFTER pendingItems.push and BEFORE fetch.
+        return { loader: "js", contents: source.replace(dispatch,
+          "window.commandFixture.scheduleBatch(dispatch, pendingItems)") };
+      });
+      builder.onResolve({ filter: /^(?:@\/|\.\/SiteNav$)/ }, args => Object.hasOwn(modules, args.path)
         ? { path: args.path, namespace: "fixture" } : undefined);
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, args => ({
         loader: "tsx", contents: modules[args.path], resolveDir: process.cwd(),
@@ -70,20 +85,29 @@ beforeAll(async () => {
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
-async function fixture(run: (page: Page) => Promise<void>, anonymous = false) {
+async function fixture(run: (page: Page) => Promise<void>, anonymous = false, strict = false) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
   page.setDefaultTimeout(5000);
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
   try {
-    await page.addInitScript(anonymous => {
+    await page.addInitScript(({ anonymous, strict }) => {
       const w = window as any;
       document.cookie = `synthetic_command_owner=${anonymous ? "guest" : "A"}; Path=/; Secure`;
       const history = (owner: string) => [{ id: owner === "A" ? 1 : 2, scenarioId: "cedar-ridge-storm",
         scenarioTitle: owner + " private saved run", commandScore: owner === "A" ? 91 : 82,
         optimalCalls: 4, totalSteps: 5, elapsedSeconds: 120, completedAt: "2026-12-24T12:00:00Z" }];
       const state: any = w.commandFixture = {
-        calls: [], holds: new Set(), online: true, history: { A: history("A"), B: history("B") },
+        calls: [], holds: new Set(), batchHolds: new Set(), batches: [], strict,
+        online: true, history: { A: history("A"), B: history("B") },
+        scheduleBatch(dispatch: () => void, items: any[]) {
+          return setTimeout(() => {
+            if (!items.some(item => state.batchHolds.has(item.key.path))) return dispatch();
+            const batch = { operations: items.map(item => ({ path: item.key.path, input: item.key.input })), released: false,
+              release() { batch.released = true; dispatch(); } };
+            state.batches.push(batch);
+          }, 0);
+        },
         data(path: string, owner: string) {
           if (path === "access.auditMyEntitlements") return {
             identityType: owner === "guest" ? "anonymous" : "otp", email: owner === "guest" ? null : owner.toLowerCase() + "@example.test",
@@ -124,7 +148,7 @@ async function fixture(run: (page: Page) => Promise<void>, anonymous = false) {
           if (!state.holds.has(path)) call.resolve();
         }))).then(results => new Response(JSON.stringify(results), { headers: { "content-type": "application/json" } }));
       };
-    }, anonymous);
+    }, { anonymous, strict });
     await page.route("**/*", route => route.request().isNavigationRequest() && route.request().url().startsWith(origin + "/")
       ? route.fulfill({ contentType: "text/html", body: html }) : route.abort());
     await page.goto(origin + "/command");
@@ -135,6 +159,37 @@ async function fixture(run: (page: Page) => Promise<void>, anonymous = false) {
 
 async function calls(page: Page, path: string, count: number) {
   await expect.poll(() => page.evaluate(path => (window as any).commandFixture.calls.filter((call: any) => call.path === path).length, path)).toBe(count);
+}
+async function holdBatch(page: Page, path: string) {
+  await page.evaluate(path => (window as any).commandFixture.batchHolds.add(path), path);
+}
+async function queuedBatch(page: Page, path: string) {
+  await expect.poll(() => page.evaluate(path => (window as any).commandFixture.batches.filter((batch: any) =>
+    !batch.released && batch.operations.some((op: any) => op.path === path)).length, path)).toBe(1);
+  return page.evaluate(path => (window as any).commandFixture.batches.find((batch: any) =>
+    !batch.released && batch.operations.some((op: any) => op.path === path)).operations, path);
+}
+async function releaseBatch(page: Page, path: string) {
+  await page.evaluate(path => {
+    const state = (window as any).commandFixture;
+    state.batchHolds.delete(path);
+    const batch = state.batches.find((batch: any) => !batch.released && batch.operations.some((op: any) => op.path === path));
+    if (!batch) throw new Error(`Missing queued batch for ${path}`);
+    batch.release();
+  }, path);
+  await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+}
+async function submitPrivatePanel(page: Page, kind: "feedback" | "email", owner: string) {
+  if (kind === "feedback") {
+    await page.getByText("Rate this scenario", { exact: true }).click();
+    await page.getByRole("radio", { name: "5 stars", exact: true }).check();
+    await page.getByLabel("Comment (optional)").fill(`${owner} private feedback marker`);
+    await page.getByRole("button", { name: "Send private feedback", exact: true }).click();
+  } else {
+    await page.getByText("New scenario alerts", { exact: true }).click();
+    await page.getByLabel("Email address", { exact: true }).fill(`${owner.toLowerCase()}-private@example.test`);
+    await page.getByRole("button", { name: "Notify me", exact: true }).click();
+  }
 }
 async function settle(page: Page, path: string, owner: string, reject = false) {
   await page.evaluate(({ path, owner, reject }) => {
@@ -326,3 +381,77 @@ it.each([false, true])("keeps an anonymous in-progress scenario and decision on 
       ["incidentCommand.getMyHistory", "incidentCommand.getQueuedDrill"].includes(call.path)))).toBe(false);
   }, true);
 }, 20000);
+
+for (const persisted of [false, true]) {
+  for (const action of ["queueDrill", "debrief", "submitFeedback", "captureEmail"] as const) {
+    it(`blocks retired ${action} after the actual batch loader queues it but before HTTP dispatch (persisted=${persisted})`, async () => {
+      await fixture(async page => {
+        await page.getByText("A private saved run", { exact: true }).waitFor();
+        const path = "incidentCommand." + action;
+        if (action === "debrief") {
+          await holdBatch(page, path);
+          await finishScenario(page, false);
+        } else {
+          await finishScenario(page);
+          await holdBatch(page, path);
+          if (action === "queueDrill") await page.getByRole("button", { name: /Queue simulation/ }).click();
+          else await submitPrivatePanel(page, action === "submitFeedback" ? "feedback" : "email", "A");
+        }
+        const queued = await queuedBatch(page, path);
+        expect(queued.some((operation: any) => operation.path === path)).toBe(true);
+        await calls(page, path, 0);
+        await retire(page, persisted);
+        await releaseBatch(page, path);
+        await calls(page, path, 0);
+        await expect.poll(() => page.evaluate(() => (window as any).commandFixture.calls.filter((call: any) =>
+          call.path === "access.auditMyEntitlements" && call.owner === "B").length)).toBe(1);
+        if (action === "debrief") {
+          await page.getByRole("button", { name: /Generate after-action review/ }).click();
+          await page.getByRole("heading", { name: "After-action review", exact: true }).waitFor();
+        } else if (action === "queueDrill") {
+          await page.getByRole("button", { name: /Queue simulation/ }).click();
+          await page.getByRole("button", { name: /Drill queued/ }).waitFor();
+        } else {
+          await submitPrivatePanel(page, action === "submitFeedback" ? "feedback" : "email", "B");
+        }
+        await calls(page, path, 1);
+        const evidence = await page.evaluate(path => (window as any).commandFixture.calls.filter((call: any) => call.path === path)
+          .map((call: any) => ({ owner: call.owner, input: call.input })), path);
+        expect(evidence[0].owner).toBe("B");
+        expect(JSON.stringify(evidence)).not.toMatch(/A private feedback marker|a-private@example\.test/);
+      });
+    }, 30000);
+  }
+}
+
+it("does not mark a replacement browser session subscribed when A's already-dispatched email result completes", async () => {
+  await fixture(async page => {
+    await page.getByText("A private saved run", { exact: true }).waitFor();
+    await finishScenario(page);
+    await page.evaluate(() => (window as any).commandFixture.holds.add("incidentCommand.captureEmail"));
+    await submitPrivatePanel(page, "email", "A");
+    await calls(page, "incidentCommand.captureEmail", 1);
+    await retire(page, false);
+    await settle(page, "incidentCommand.captureEmail", "A");
+    expect(await page.evaluate(() => localStorage.getItem("echelon_command_subscribed"))).toBeNull();
+    await submitPrivatePanel(page, "email", "B");
+    await calls(page, "incidentCommand.captureEmail", 2);
+    await settle(page, "incidentCommand.captureEmail", "B");
+    await expect.poll(() => page.evaluate(() => localStorage.getItem("echelon_command_subscribed"))).toBe("true");
+  });
+}, 30000);
+
+it("establishes a fresh guarded client under StrictMode and permanently retires queued work on ordinary unmount", async () => {
+  await fixture(async page => {
+    await page.getByText("A private saved run", { exact: true }).waitFor();
+    await finishScenario(page);
+    await holdBatch(page, queuePath);
+    await page.getByRole("button", { name: /Queue simulation/ }).click();
+    await queuedBatch(page, queuePath);
+    await page.evaluate(() => (window as any).unmountCommand());
+    await releaseBatch(page, queuePath);
+    await calls(page, queuePath, 0);
+    await page.evaluate(() => (window as any).mountCommand());
+    await page.getByText("A private saved run", { exact: true }).waitFor();
+  }, false, true);
+}, 30000);

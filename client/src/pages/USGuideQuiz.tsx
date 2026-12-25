@@ -9,6 +9,8 @@ type Props = {
   title: string;
   pool: readonly StudyQuestion[];
   topics?: readonly string[];
+  currentPath?: string;
+  immediateQuick10?: boolean;
   returnHref?: string;
   challengeLocale?: 'en' | 'fr';
   returnLabel?: string;
@@ -23,7 +25,7 @@ type Answer = {
 
 // A guide owns no paid question IDs. It uses Ontario's question page and
 // report, with a short in-memory session and no database writes.
-export default function USGuideQuiz({ title, pool, topics, returnHref, returnLabel, review, challengeLocale }: Props) {
+export default function USGuideQuiz({ title, pool, topics, returnHref, returnLabel, review, challengeLocale, currentPath, immediateQuick10 }: Props) {
   const search = useSearch();
   const back = returnHref ?? backToGuideHref(search);
   const label = returnLabel ?? "Study guide";
@@ -57,19 +59,20 @@ export default function USGuideQuiz({ title, pool, topics, returnHref, returnLab
     setHistory([]);
     move(0);
   }
-  function confirm() {
-    if (selected === null || !current || previous) return;
+  function confirm(answer = selected) {
+    if (answer === null || !current || previous) return;
     setHistory([...history, { questionId: current.id, questionObj: current, module: current.module,
-      selectedOption: selected, correct: selected === current.correctIndex, confidence }]);
+      selectedOption: answer, correct: answer === current.correctIndex, confidence }]);
   }
   if (!pool.length) return backLink;
-  return <QuizShell currentPath={challengeLocale ? "/crew-challenge" : "/us/courses"} courseTitle={title} courseSubtitle={title + (french ? " · Pratique gratuite" : " · Free practice")}
+  return <QuizShell currentPath={currentPath ?? (challengeLocale ? "/crew-challenge" : "/us/courses")} courseTitle={title} courseSubtitle={title + (french ? " · Pratique gratuite" : " · Free practice")}
     courseLabel={title} history={history} correctCount={history.length - missed.length}
     wrongCount={missed.length} sessionSize={ids.length} modules={modules} selectedModule={module}
     onModuleChange={name => begin(name)} hasCalcOnly={false} calcOnly={false} onCalcOnlyToggle={() => {}}
     current={current} selected={previous ? previous.selectedOption : selected} confirmed={!!previous}
     confidence={previous ? previous.confidence : confidence} onConfidenceChange={rate}
-    onSelect={select} onConfirm={confirm} onNext={() => move(position + 1)} onGoBack={() => move(position - 1)}
+    onSelect={immediateQuick10 && mode === "quick10" ? index => confirm(index) : select}
+    onConfirm={() => confirm()} onNext={() => move(position + 1)} onGoBack={() => move(position - 1)}
     onModeChange={quick ? mode => begin(module, mode) : undefined}
     headerExtra={quick && <QuizModeBar examType="" currentMode={mode} standardDescription="Practice the questions in guide order"
       onModeChange={mode => begin(module, mode)} missedCount={missed.length} />}

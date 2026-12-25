@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { getAllCourses } from "../shared/courseRegistry";
-import { lazyRoutes, preloadTags } from "./routePreloads";
+import { lazyRoutes, pageFiles, preloadTags } from "./routePreloads";
 
 const app = readFileSync("client/src/App.tsx", "utf8");
 
@@ -39,4 +39,19 @@ describe("page file preloads", () => {
     expect(preloadTags(manifest, "/faq")).toContain("assets/ca.js");
     expect(preloadTags(manifest, "/pricing", true)).toContain("assets/p.js");
   });
+});
+
+it("preloads the lab and US courses even when Rollup omits their facade ID", () => {
+  const route = lazyRoutes(app).get("/process-lab");
+  expect(route).toBe("pages/ProcessLab");
+  const base = { isDynamicEntry: true, facadeModuleId: null, fileName: "lab.js" };
+  const files = pageFiles([
+    { ...base, moduleIds: ["/src/components/Scene.tsx", "/src/pages/ProcessLab.tsx"] },
+    { ...base, fileName: "courses.js", moduleIds: ["/src/pages/USCourses.tsx"] },
+    { ...base, fileName: "vendor.js", moduleIds: ["/src/pages/Common.tsx"], isDynamicEntry: false },
+    { ...base, fileName: "shared.js", moduleIds: ["/src/pages/A.tsx", "/src/pages/B.tsx"] },
+  ]);
+  expect(files.get("/src/" + route)).toBe("lab.js");
+  expect(files.get("/src/pages/USCourses")).toBe("courses.js");
+  expect(files.size).toBe(2);
 });

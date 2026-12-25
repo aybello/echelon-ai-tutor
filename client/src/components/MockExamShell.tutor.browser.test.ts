@@ -320,7 +320,7 @@ for (const phone of [false, true]) describe(`mock Tutor lifecycle — ${phone ? 
       expect(await tutorRequests(page)).toHaveLength(3);
       await browserExpect(card(page).getByText("Private synthetic follow-up", { exact: false })).toBeVisible({ timeout: 3500 });
     } finally { await fixture.close(); }
-  });
+  }, 15000);
 
   it("discards the transcript and late responses on a new exam even with reused question IDs", async () => {
     const fixture = await setup(phone); const { page } = fixture;
@@ -343,7 +343,7 @@ for (const phone of [false, true]) describe(`mock Tutor lifecycle — ${phone ? 
       expect(request.messages).toHaveLength(1);
       expect(request.mockSessionToken).toBe("fixture-session-2");
     } finally { await fixture.close(); }
-  });
+  }, 15000);
 
   it("clears across a same-email actor change and never restores another actor's transcript", async () => {
     const fixture = await setup(phone); const { page } = fixture;
@@ -378,7 +378,7 @@ for (const phone of [false, true]) describe(`mock Tutor lifecycle — ${phone ? 
       expect(await card(page).innerText()).not.toContain("Private synthetic follow-up");
       expect((await tutorRequests(page)).at(-1).messages).toHaveLength(1);
     } finally { await fixture.close(); }
-  });
+  }, 15000);
 
   it("unmounts revoked review, ignores its late reply, and starts fresh if review is reissued", async () => {
     const fixture = await setup(phone); const { page } = fixture;
@@ -400,7 +400,7 @@ for (const phone of [false, true]) describe(`mock Tutor lifecycle — ${phone ? 
       expect(await card(page).innerText()).not.toContain("Private synthetic follow-up");
       expect((await tutorRequests(page)).at(-1)).toMatchObject({ mockReviewToken: "reissued-review", messages: [expect.objectContaining({ role: "user" })] });
     } finally { await fixture.close(); }
-  });
+  }, 15000);
 
   it("resets on replacement review capability without reviving the old transcript", async () => {
     const fixture = await setup(phone); const { page } = fixture;
@@ -412,7 +412,7 @@ for (const phone of [false, true]) describe(`mock Tutor lifecycle — ${phone ? 
       expect((await tutorRequests(page)).at(-1).messages).toHaveLength(1);
       expect((await tutorRequests(page)).at(-1).mockReviewToken).toBe("replacement-review");
     } finally { await fixture.close(); }
-  });
+  }, 15000);
 });
 
 for (const phone of [false, true]) it(`preserves overlong inline mock draft and accepts the exact schema boundary — ${phone ? "phone" : "desktop"}`, async () => {

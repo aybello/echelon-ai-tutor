@@ -3,7 +3,7 @@ import { createStudyRecorder, type StudyWrite } from "./studyRecorder";
 async function settle() {
   for (let i = 0; i < 10; i++) await Promise.resolve();
 }
-function fixture() {
+function fixture(isCurrent?: () => boolean) {
   let now = 1000,
     total = 0,
     lastSequence = 0;
@@ -20,6 +20,7 @@ function fixture() {
     start,
     write,
     status,
+    isCurrent,
     key: () => "session",
     now: () => now,
     values: () => ({ unitsCompleted: 0 }),
@@ -75,6 +76,36 @@ describe("study recording delivery", () => {
     await f.recorder.flush();
     expect(f.start.mock.calls[0]).toEqual(f.start.mock.calls[1]);
     expect(f.total()).toBe(30);
+  });
+  it("never retries an unstarted retired owner from online flush or cleanup stop/drain", async () => {
+    let current = true;
+    const f = fixture(() => current);
+    f.start.mockRejectedValueOnce(new Error("offline"));
+    f.recorder.interact();
+    await settle();
+    f.tick(10);
+    current = false;
+    await f.recorder.flush();
+    await f.recorder.stop();
+    await f.recorder.stop();
+    expect(f.start).toHaveBeenCalledTimes(1);
+    expect(f.write).not.toHaveBeenCalled();
+    expect(f.recorder.finished).toBe(true);
+  });
+  it("checks the captured owner again after a delayed start before writing", async () => {
+    let current = true;
+    let acknowledge!: () => void;
+    const f = fixture(() => current);
+    f.start.mockImplementationOnce(() => new Promise(resolve => { acknowledge = () => resolve({}); }));
+    f.recorder.interact();
+    f.tick(10);
+    await f.recorder.stop();
+    current = false;
+    acknowledge();
+    await settle();
+    await f.recorder.stop();
+    expect(f.write).not.toHaveBeenCalled();
+    expect(f.recorder.finished).toBe(true);
   });
   it("retries a lost acknowledgement without double counting or changing its sequence", async () => {
     const f = fixture();

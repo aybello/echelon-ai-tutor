@@ -26,6 +26,7 @@ const Home = lazy(() => import("./pages/Home"));
 const Guides = lazy(() => import("./pages/Guides"));
 
 // Tool pages
+const ProcessLab = lazy(() => import("./pages/ProcessLab"));
 const Process = lazy(() => import("./pages/Process"));
 const Wastewater = lazy(() => import("./pages/Wastewater"));
 const PlantTourWatch = lazy(() => import("./pages/PlantTourWatch"));
@@ -304,6 +305,7 @@ function Router() {
         <Route path={"/oit"} component={OitHub} />
         <Route path={"/interactive-learning"} component={InteractiveLearning} />
         <Route path={"/guides"} component={Guides} />
+        <Route path={"/process-lab"} component={ProcessLab} />
         <Route path={"/process"} component={Process} />
         <Route path={"/wastewater"} component={Wastewater} />
         <Route path={"/plant-tours"} component={PlantTours} />

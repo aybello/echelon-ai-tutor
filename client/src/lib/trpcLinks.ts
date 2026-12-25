@@ -4,12 +4,17 @@ import superjson from "superjson";
 import type { AppRouter } from "../../../server/routers";
 import { learnerActivityPreference } from "./learnerActivityPreference";
 
-export function createAppTrpcLinks(): TRPCLink<AppRouter>[] {
+export function createAppTrpcLinks(isCurrent?: () => boolean): TRPCLink<AppRouter>[] {
   const options = {
     url: "/api/trpc",
     transformer: superjson,
     headers: () => ({ "x-echelon-activity": learnerActivityPreference() }),
     fetch(input, init) {
+      // httpBatchLink queues operations and awaits headers before reaching here.
+      // Capture one lifetime per client; never substitute the latest generation.
+      if (isCurrent && !isCurrent()) {
+        throw new DOMException("This account session has retired.", "AbortError");
+      }
       return globalThis.fetch(input, { ...(init ?? {}), credentials: "include" });
     },
   } satisfies Parameters<typeof httpBatchLink<AppRouter>>[0];

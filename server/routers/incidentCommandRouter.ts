@@ -83,27 +83,34 @@ export function evaluateCanonicalDecisions(
 }
 
 export function fallbackDebrief(evaluation: Evaluation) {
-  const strongest = [...evaluation.decisions].sort((a, b) => b.points - a.points)[0];
-  const weakest = [...evaluation.decisions].sort((a, b) => a.points - b.points)[0];
-  const level = evaluation.commandScore >= 85
-    ? "incident-command ready"
-    : evaluation.commandScore >= 65
-      ? "developing operator"
-      : "operator in remediation";
+  const { decisions, scenarioTitle, optimalCalls, totalSteps } = evaluation;
+  const strengths = decisions.filter(d => d.points === 20).slice(0, 2).map(d => d.consequence);
+  const missed = decisions.filter(d => d.points < 20).sort((a, b) => a.points - b.points)[0];
+  const focus = missed ?? decisions.at(-1);
+  // A decision can change the next step. Only coach from the branch the learner saw.
+  const scenario = getScenarioById(evaluation.scenarioId);
+  const step = scenario && focus
+    ? getScenarioStepAtIndex(scenario, decisions.indexOf(focus), decisions.map(d => d.choiceId))
+    : undefined;
+  const modelAction = step?.choices.find(choice => choice.points === 20);
+  const improvements = missed
+    ? [
+        `Review the outcome of “${missed.stepTitle}”. ${missed.consequence}`,
+        modelAction
+          ? `Compare your choice with the full-credit response in this scenario. “${modelAction.label}”`
+          : "Replay this decision and compare the outcomes of the available responses.",
+      ]
+    : [
+        "Replay the scenario and explain which readings support each decision before you select it.",
+        "Use the timeline to write a short handover covering the incident, your actions and the remaining checks.",
+      ];
 
   return {
-    summary: `You finished as a ${level} in the ${evaluation.scenarioTitle} scenario. Your strongest decision was "${strongest?.choiceLabel ?? "the initial response"}." Your greatest improvement opportunity came during ${weakest?.stepTitle ?? "the response sequence"}.`,
-    strengths: [
-      strongest?.consequence ?? "You selected a defensible control action.",
-      "You completed the full incident sequence and produced an auditable decision record.",
-    ],
-    improvements: [
-      weakest?.consequence ?? "Verify critical readings before escalating treatment changes.",
-      "State the verification sample, escalation path and documentation step together.",
-    ],
-    nextDrill: evaluation.commandScore >= 85
-      ? "Distribution pressure-loss and contamination response"
-      : "Coagulation, filter breakthrough and CT verification",
+    summary: `In ${scenarioTitle}, you earned full credit on ${optimalCalls} of ${totalSteps} decisions.` +
+      (missed ? ` Start your review with “${missed.stepTitle}”.` : ""),
+    strengths,
+    improvements,
+    nextDrill: focus ? `${scenarioTitle} · ${focus.stepTitle}` : scenarioTitle,
     generatedBy: "rules-engine" as const,
     verification: {
       verified: true as const,

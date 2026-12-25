@@ -236,6 +236,20 @@ const STANDALONE_HUBS: StudyUtilityPageMeta[] = [
     `,
   },
   {
+    path: "/process-lab",
+    title: "3D Water and Wastewater Treatment Lab | Echelon Institute",
+    description: "Follow water through two treatment plants, explore 18 interactive cutaways and investigate five scenarios with simulated readings.",
+    h1: "Treatment processes",
+    changefreq: "monthly",
+    priority: "0.7",
+    bodyHtml: `
+      <h2>Follow a drop through a treatment plant</h2>
+      <p>Explore screening, settling, aeration and disinfection in the wastewater plant. Switch to drinking water to compare coagulation, flocculation, filtration and chlorine contact. Open individual units to identify their working parts.</p>
+      <p>Compare the effects of changing flow, investigate five simulated operating incidents and check your understanding with free practice questions. The examples use illustrative readings and do not prescribe operating limits.</p>
+      <p><a href="${SITE_URL}/guides">Study guides</a> · <a href="${SITE_URL}/command">Echelon Command</a></p>
+    `,
+  },
+  {
     path: "/process",
     title: "Water Treatment Process Guide | Echelon Institute",
     description:
@@ -340,15 +354,15 @@ const STANDALONE_HUBS: StudyUtilityPageMeta[] = [
   },
   {
     path: "/command",
-    title: "Water Operator Incident Command Training | Echelon Institute",
+    title: "Echelon Command · Drinking Water Incident Practice | Echelon Institute",
     description:
-      "Incident command tabletop scenarios for water and wastewater operators — outages, contamination, boil-water advisories, and reporting.",
-    h1: "Incident Command Training for Operators",
+      "Practise four drinking water incidents in Echelon Command. Read simulated plant data, make five decisions per scenario and review the consequences.",
+    h1: "Echelon Command",
     changefreq: "monthly",
     priority: "0.6",
     bodyHtml: `
-      <h2>Tabletop Scenarios for Operators</h2>
-      <p>Work through realistic incident command scenarios — power outages, chlorine loss, main breaks, adverse water quality events, and reporting to the ministry — with decision points, response checklists, and links back to the underlying regulations.</p>
+      <h2>Drinking water incident practice</h2>
+      <p>Choose a scenario involving storm-related turbidity, a chemical dosing failure, a water main break or a boil water advisory. Use simulated readings to make five decisions, then review your score and the consequences of each choice.</p>
       <p><a href="${SITE_URL}/lab">Review lab and sampling procedures</a> or <a href="${SITE_URL}/process">study the treatment process</a>.</p>
     `,
   },

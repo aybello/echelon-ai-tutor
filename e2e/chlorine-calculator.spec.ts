@@ -54,8 +54,10 @@ for (const width of [1440, 390]) {
     await expect(page.getByText(/1.2 kg\/L × 0.125/)).toBeVisible();
     await form.selectOption("granular");
     await expect(purity).toHaveValue("30");
+    // The study recorder can announce its own access status on this page.
+    const chlorineWarning = page.getByRole("status").filter({ hasText: "available Cl₂ purity" });
     await purity.fill("");
-    await expect(page.getByRole("status")).toContainText("finite positive");
+    await expect(chlorineWarning).toContainText("finite positive");
     await expect(page.getByText("83.33 kg/day", { exact: true })).toHaveCount(0);
     await form.selectOption("liquid");
     await expect(page.getByText("166.67 L/day", { exact: true })).toBeVisible();
@@ -66,7 +68,7 @@ for (const width of [1440, 390]) {
     for (const [field, restore] of [[flow, "10000"], [dose, "2.5"]] as const) {
       for (const invalid of ["", "0", "-1"]) {
         await field.fill(invalid);
-        await expect(page.getByRole("status")).toContainText("finite positive");
+        await expect(chlorineWarning).toContainText("finite positive");
         await expect(page.getByText("25.13 kg/day", { exact: true })).toHaveCount(0);
       }
       await field.fill(restore);
@@ -74,7 +76,7 @@ for (const width of [1440, 390]) {
     await form.selectOption("granular");
     for (const invalid of ["0", "-1", "101"]) {
       await purity.fill(invalid);
-      await expect(page.getByRole("status")).toContainText("at most 100%");
+      await expect(chlorineWarning).toContainText("at most 100%");
     }
     await purity.fill("65");
     await expect(page.getByText("26.71 g/min", { exact: true })).toBeVisible();

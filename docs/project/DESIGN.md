@@ -43,6 +43,8 @@ Free guides use the same question cards as course practice. Keep numeric entry f
 
 Use [course navigation](../../client/src/lib/courseNavigation.ts) for game links. Preserve the learner’s course, state or province on return. Only offer games with a supported route and suitable content. Check touch and keyboard play, restarts and the empty state.
 
+[Echelon Command](../../client/src/pages/IncidentCommand.tsx) uses the same learner workspace for scenario selection, incident decisions and review. Keep the Institute navigation and the current regional study context. Shuffle the displayed actions once per run and use their original IDs for branching and scoring. Keep simulated readings separate from estimates of plant state. The review links to a relevant process lesson without closing the operator’s results.
+
 ## Equipment is part of the teaching
 
 When motion explains the equipment, prefer a working, controllable model. When a static section, chart or labelled diagram communicates the idea more clearly, use it. Choose visuals for the misconception or process they explain.
@@ -54,6 +56,7 @@ When motion explains the equipment, prefer a working, controllable model. When a
 | [Teams waterworks](../../client/src/components/TeamsWaterworks.tsx) | Give a manager a calm overview with a moving clarifier bridge, pause and manual rotation. Inspect the site from every angle for misplaced landscaping or intersecting geometry. |
 | [Municipal town](../../client/src/components/municipal/MunicipalTown.tsx) | Connect the scene to concrete municipal workflows. Keep the service examples and inquiry accessible without touching the model. |
 | [Partnerships plant in #394](https://github.com/aybello/echelon-ai-tutor/tree/5615c76b40452cd39a2f789e025c0794b4fdd478/client/src/components/partnerships) | Let a visitor move from the whole facility to a clarifier, filter beds and an exposed impeller. This example was in review at the time of writing. |
+| [Operator lab](../../client/src/pages/ProcessLab.tsx) | Use the same [part descriptions](../../shared/processParts.ts) in the cutaway, accessible controls and tutor. Keep [still image anchors](../../client/src/components/processLab/posters.ts) aligned with the 884 × 514 fallback images. Check both plants with and without WebGL, including return from the shared quiz. |
 | [Practice visual guide](../../client/src/components/PracticeVisualGuide.tsx) | Reuse a clear diagram across equivalent concepts. Confirm that a hint or illustration cannot reveal the correct choice before the learner answers. |
 
 For 3D scenes, lazy-load the renderer, provide a useful still image when WebGL is unavailable, and preserve the page layout while loading. Include named controls for touch and keyboard, a way to pause, and reduced-motion behaviour. Stop rendering offscreen and release resources on unmount. See [WebGL support](../../client/src/lib/webglSupport.ts) and [orbit controls](../../client/src/components/utilityOrbit.ts).

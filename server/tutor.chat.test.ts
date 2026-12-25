@@ -1,4 +1,7 @@
 import { readFileSync } from "node:fs";
+import { TRPCError } from "@trpc/server";
+import { incidents, type LabFocus } from "../shared/processLab";
+import { parts } from "../shared/processParts";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { MySqlDialect } from "drizzle-orm/mysql-core";
 import type { TrpcContext } from "./_core/context";
@@ -142,6 +145,156 @@ describe("tutor.chat", () => {
     })).rejects.toMatchObject({code:"BAD_REQUEST"});
     expect(mocks.enforceAiTutorDailyQuota).not.toHaveBeenCalled();
     expect(mocks.invokeLLM).not.toHaveBeenCalled();
+  });
+
+  describe("process lab", () => {
+    const focus: LabFocus = { unit: "secondary", flow: 6000, us: false };
+    const messages = [{ role: "user" as const, content: "What should I compare?" }];
+
+    it("resolves the selected component and metric readings against the paid course", async () => {
+      await appRouter.createCaller(createPaidContext()).tutor.chat({
+        examType: "class1-wastewater",
+        processLab: { ...focus, part: 1, flow: 8000, us: true },
+        selectedIndex: null,
+        messages,
+      });
+      const prompt = mocks.invokeLLM.mock.calls[0][0].messages[0].content;
+      expect(prompt).toContain('"courseKey":"class1-ww"');
+      expect(prompt).toContain("Secondary clarification");
+      expect(prompt).toContain("Sludge blanket");
+      for (const detail of parts.secondary[1]) expect(prompt).toContain(detail);
+      expect(prompt).not.toContain(parts.secondary[2][1]);
+      expect(prompt).toContain("20 m/day");
+      expect(prompt).toContain("4.5 h");
+      expect(prompt).not.toContain("gal/day");
+      expect(prompt).not.toContain(canonicalQuestion.question);
+      expect(mocks.resolveAccessForRequest).toHaveBeenCalledWith(
+        expect.anything(), "class1-ww", { accessToken: undefined },
+      );
+      expect(mocks.enforceAiTutorDailyQuota).toHaveBeenCalledWith(
+        expect.anything(), { usage: expect.objectContaining({ examType: "class1-ww" }) },
+      );
+      expect(mocks.recordAiTutorUsage).toHaveBeenCalledOnce();
+    });
+
+    it("uses US units even with a stale metric browser flag and keeps the free allowance tied to the course", async () => {
+      mocks.resolveAccessForRequest.mockResolvedValueOnce(false);
+      await appRouter.createCaller(createPaidContext()).tutor.chat({
+        examType: "us-class1-water",
+        processLab: { unit: "contact", flow: 12000, us: false },
+        messages,
+      });
+      const prompt = mocks.invokeLLM.mock.calls[0][0].messages[0].content;
+      expect(prompt).toContain('"studyJurisdiction":"united-states"');
+      expect(prompt).toContain("736.27 gal/day/ft²");
+      expect(prompt).toContain("30 min");
+      expect(prompt).not.toContain("m³/day");
+      expect(mocks.enforceAiTutorDailyQuota).toHaveBeenCalledWith(
+        expect.anything(),
+        expect.objectContaining({
+          limit: 10, window: "lifetime", scopeExamType: "us-class1-water",
+          usage: expect.objectContaining({ examType: "us-class1-water" }),
+        }),
+      );
+    });
+
+    it.each(["US", "CA"] as const)("keeps the shared WPI allowance and uses the %s blanket depth", async country => {
+      await appRouter.createCaller(createPaidContext()).tutor.chat({
+        examType: "wpi-class1-wastewater",
+        usCountry: country,
+        processLab: { ...focus, fault: "blanket", phase: 1, us: country !== "US" },
+        messages,
+      });
+      const prompt = mocks.invokeLLM.mock.calls[0][0].messages[0].content;
+      expect(prompt).toContain(country === "US" ? "6.9 ft" : "2.1 m");
+      expect(prompt).not.toContain(country === "US" ? "2.1 m" : "6.9 ft");
+      expect(mocks.enforceAiTutorDailyQuota).toHaveBeenCalledWith(
+        expect.anything(), { usage: expect.objectContaining({ examType: "wpi-class1-wastewater" }) },
+      );
+    });
+
+    it("keeps treatment basin hydraulics out of instrument lessons", async () => {
+      await appRouter.createCaller(createPaidContext()).tutor.chat({
+        examType: "class1-water",
+        processLab: { ...focus, unit: "laboratory", part: 3 },
+        messages,
+      });
+      const prompt = mocks.invokeLLM.mock.calls[0][0].messages[0].content;
+      expect(prompt).toContain("Chlorine colorimeter");
+      expect(prompt).toContain("DPD reagent");
+      expect(prompt).not.toContain("Illustrative forward flow");
+      expect(prompt).not.toContain("overflow rate");
+    });
+
+    it.each([0, 1, 2] as const)("only includes storm evidence available at phase %i", async phase => {
+      const storm = incidents.find(incident => incident.id === "rain")!;
+      await appRouter.createCaller(createPaidContext()).tutor.chat({
+        examType: "class1-ww",
+        processLab: { ...focus, flow: 12000, fault: "rain", phase },
+        messages,
+      });
+      const prompt = mocks.invokeLLM.mock.calls[0][0].messages[0].content;
+      expect(prompt).toContain(storm.title);
+      expect(prompt).toContain(storm.signal);
+      expect(prompt).toContain([storm.decision.question, storm.response.question, storm.review][phase]);
+      if (phase === 0) {
+        expect(prompt).not.toContain(storm.evidence);
+        expect(prompt).not.toContain(storm.response.question);
+        expect(prompt).not.toContain("30 m/day");
+      } else {
+        expect(prompt).toContain(storm.evidence);
+      }
+      if (phase !== 2) {
+        expect(prompt).not.toContain(storm.review);
+        expect(prompt).not.toContain(storm.decision.options[storm.decision.best]);
+        expect(prompt).not.toContain(storm.response.options[storm.response.best]);
+      }
+    });
+
+    it("does not invoke a provider after a process tutor allowance denial", async () => {
+      mocks.resolveAccessForRequest.mockResolvedValueOnce(false);
+      mocks.enforceAiTutorDailyQuota.mockRejectedValueOnce(new TRPCError({ code: "TOO_MANY_REQUESTS" }));
+      await expect(appRouter.createCaller(createPaidContext()).tutor.chat({
+        examType: "class1-ww", processLab: focus, messages,
+      })).rejects.toMatchObject({ code: "TOO_MANY_REQUESTS" });
+      expect(mocks.invokeLLM).not.toHaveBeenCalled();
+      expect(mocks.recordAiTutorUsage).not.toHaveBeenCalled();
+      expect(mocks.releaseAiTutorReservation).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      { processLab: { ...focus, unit: "fake-cell" } },
+      { processLab: { ...focus, flow: 6750 } },
+      { processLab: { ...focus, flow: 12500 } },
+      { processLab: { ...focus, part: -1 } },
+      { processLab: { ...focus, part: 4 } },
+      { processLab: { ...focus, part: 1.5 } },
+      { processLab: { ...focus, readings: ["forged reading"] } },
+      { processLab: { ...focus, fault: "blower", phase: 0 } },
+      { processLab: { ...focus, fault: "rain", phase: 1 } },
+      { processLab: { ...focus, fault: "blanket", flow: 12000, phase: 0 } },
+      { processLab: { ...focus, fault: "blanket" } },
+      { processLab: { ...focus, phase: 0 } },
+      { processLab: { ...focus, fault: "blanket", phase: 3 } },
+      { equipment: { slug: "centrifugal-pump", partId: "suction" } },
+      { examType: "electrician-309a" },
+      { examType: "qc-opa" },
+      { selectedIndex: 0 },
+      { questionNum: 42 },
+      { patternMode: true },
+      { recentPerformance: [{ module: "test", correct: true, confidence: 42 }] },
+      { mockSessionToken: "token" },
+      { mockReviewToken: "token" },
+    ])("rejects invalid and mixed lab contexts before any allowance work (case %#)", async invalid => {
+      const chat = appRouter.createCaller(createPaidContext()).tutor.chat;
+      const input = { examType: "class1-ww", processLab: focus, messages, ...invalid };
+      // Deliberately exercise untyped wire inputs through the actual router.
+      await expect(chat(input as Parameters<typeof chat>[0])).rejects.toMatchObject({ code: "BAD_REQUEST" });
+      expect(mocks.resolveAccessForRequest).not.toHaveBeenCalled();
+      expect(mocks.getDb).not.toHaveBeenCalled();
+      expect(mocks.enforceAiTutorDailyQuota).not.toHaveBeenCalled();
+      expect(mocks.invokeLLM).not.toHaveBeenCalled();
+    });
   });
 
   it("grounds the regular tutor in the same revised vault question as practice", async () => {

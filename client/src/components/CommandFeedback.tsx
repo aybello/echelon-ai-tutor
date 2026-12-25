@@ -1,216 +1,105 @@
-import { useState } from "react";
+import { useId, useState } from "react";
+import { CheckCircle2, ChevronDown, ExternalLink, Mail, MessageSquare, Star } from "lucide-react";
 import { trpc } from "@/lib/trpc";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
-import { Input } from "@/components/ui/input";
-import { Star, Mail, CheckCircle2, X, ExternalLink } from "lucide-react";
-import { isHappyRating, openGoogleReview, markReviewPromptShown, markAsReviewed } from "@/lib/reviewFunnel";
+import { GOOGLE_REVIEW_URL, markAsReviewed, markReviewPromptShown } from "@/lib/reviewFunnel";
 
-// --- Feedback Panel (Google review funnel) ---
-
-interface FeedbackPanelProps {
+interface PanelProps {
   scenarioId: string;
   guestId: string;
+  isCurrent?: () => boolean;
 }
 
-export function FeedbackPanel({ scenarioId, guestId }: FeedbackPanelProps) {
+export function FeedbackPanel({ scenarioId, guestId, isCurrent }: PanelProps) {
+  const id = useId();
   const [rating, setRating] = useState(0);
-  const [hovered, setHovered] = useState(0);
   const [comment, setComment] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-  const [redirectedToGoogle, setRedirectedToGoogle] = useState(false);
-  const [dismissed, setDismissed] = useState(false);
-  const [saveError, setSaveError] = useState("");
+  const feedback = trpc.incidentCommand.submitFeedback.useMutation();
 
-  const submitMutation = trpc.incidentCommand.submitFeedback.useMutation({
-    onSuccess: () => {
-      setSaveError("");
-      setSubmitted(true);
-    },
-    onError: () => setSaveError("We couldn't save that feedback. Please try again."),
-  });
-
-  function handleStarClick(star: number) {
-    setRating(star);
-
-    if (isHappyRating(star)) {
-      // Record internally then redirect to Google — permanently suppress future prompts
-      markReviewPromptShown();
-      markAsReviewed();
-      submitMutation.mutate({
-        scenarioId,
-        rating: star,
-        comment: "[Redirected to Google Review]",
-        guestId,
-      });
-      openGoogleReview();
-      setRedirectedToGoogle(true);
-    }
-  }
-
-  if (dismissed) return null;
-
-  if (redirectedToGoogle) {
-    return (
-      <div className="flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-700">
-        <ExternalLink className="h-4 w-4 shrink-0" />
-        <span>Thanks! A Google Review tab opened — your review helps other operators.</span>
-      </div>
-    );
-  }
-
-  if (submitted) {
-    return (
-      <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
-        <CheckCircle2 className="h-4 w-4 shrink-0" />
-        <span>Thanks for the feedback!</span>
-      </div>
-    );
-  }
-
+  // Like the quiz feedback form, keep rating, private submission and a public review separate.
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-4 space-y-3 shadow-sm">
-      <div className="flex items-center justify-between">
-        <p className="text-sm font-medium text-slate-700">How was this scenario?</p>
-        <button
-          onClick={() => setDismissed(true)}
-          className="text-slate-400 hover:text-slate-600 transition-colors"
-        >
-          <X className="h-4 w-4" />
-        </button>
-      </div>
-
-      {/* Star rating */}
-      <div className="flex gap-1">
-        {[1, 2, 3, 4, 5].map((star) => (
-          <button
-            key={star}
-            onMouseEnter={() => setHovered(star)}
-            onMouseLeave={() => setHovered(0)}
-            onClick={() => handleStarClick(star)}
-            className="transition-transform active:scale-90"
-          >
-            <Star
-              className={`h-7 w-7 transition-colors ${
-                star <= (hovered || rating)
-                  ? "fill-amber-400 text-amber-400"
-                  : "text-slate-300"
-              }`}
-            />
+    <details className="ec-card ec-review-panel">
+      <summary>
+        <MessageSquare size={18} aria-hidden />Rate this scenario<ChevronDown size={17} aria-hidden />
+      </summary>
+      {feedback.isSuccess ? (
+        <p role="status"><CheckCircle2 size={18} aria-hidden />Thank you. Your feedback was saved privately.</p>
+      ) : (
+        <form onSubmit={event => {
+          event.preventDefault();
+          if (isCurrent?.() === false || !rating || feedback.isPending) return;
+          feedback.mutate({ scenarioId, rating, comment: comment.trim() || undefined, guestId });
+        }}>
+          <fieldset disabled={feedback.isPending}>
+            <legend>How helpful was this scenario?</legend>
+            <div className="ec-review-stars">
+              {[1, 2, 3, 4, 5].map(star => (
+                <label key={star}>
+                  <input type="radio" name={id} value={star} checked={rating === star}
+                    onChange={() => setRating(star)} aria-label={`${star} star${star === 1 ? "" : "s"}`} />
+                  <Star aria-hidden size={25} fill={star <= rating ? "currentColor" : "none"} />
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <label htmlFor={id}>Comment (optional)</label>
+          <textarea id={id} rows={3} maxLength={2000} value={comment}
+            disabled={feedback.isPending} onChange={event => setComment(event.target.value)} />
+          {feedback.isError && <p role="alert">We couldn’t save your feedback. Please try again.</p>}
+          <button type="submit" className="ec-button" disabled={!rating || feedback.isPending}>
+            {feedback.isPending ? "Sending…" : "Send private feedback"}
           </button>
-        ))}
-      </div>
-
-      {/* Comment form — only for 1-3 stars (unhappy path) */}
-      {rating > 0 && !isHappyRating(rating) && (
-        <div className="space-y-2 animate-in fade-in slide-in-from-top-1 duration-200">
-          <p className="text-xs text-slate-500">We're sorry to hear that. What could we do better?</p>
-          <Textarea
-            placeholder="Tell us what went wrong..."
-            value={comment}
-            onChange={(e) => setComment(e.target.value)}
-            className="bg-slate-50 border-slate-200 text-slate-900 placeholder:text-slate-400 resize-none h-16 text-sm"
-          />
-          <Button
-            size="sm"
-            onClick={() =>
-              submitMutation.mutate({
-                scenarioId,
-                rating,
-                comment: comment.trim() || undefined,
-                guestId,
-              })
-            }
-            disabled={submitMutation.isPending}
-            className="bg-blue-600 hover:bg-blue-500 text-white"
-          >
-            {submitMutation.isPending ? "Sending..." : "Submit"}
-          </Button>
-          {saveError && <p role="alert" className="text-xs text-red-600">{saveError}</p>}
-        </div>
+        </form>
       )}
-    </div>
+      <a className="ec-review-link" href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer"
+        onClick={() => { markReviewPromptShown(); markAsReviewed(); }}>
+        Write a public Google review <ExternalLink size={15} aria-hidden />
+        <span className="sr-only">(opens in a new tab)</span>
+      </a>
+    </details>
   );
 }
 
-// --- Email Capture CTA ---
+const subscriptionKey = "echelon_command_subscribed";
 
-interface EmailCapturePanelProps {
-  scenarioId: string;
-  guestId: string;
-}
-
-export function EmailCapturePanel({ scenarioId, guestId }: EmailCapturePanelProps) {
+export function EmailCapturePanel({ scenarioId, guestId, isCurrent }: PanelProps) {
+  const id = useId();
   const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-  const [dismissed, setDismissed] = useState(false);
-  const [saveError, setSaveError] = useState("");
-
-  const captureMutation = trpc.incidentCommand.captureEmail.useMutation({
+  const [alreadySubscribed] = useState(() => {
+    try { return localStorage.getItem(subscriptionKey) === "true"; }
+    catch { return false; }
+  });
+  const capture = trpc.incidentCommand.captureEmail.useMutation({
     onSuccess: () => {
-      setSaveError("");
-      setSubmitted(true);
+      if (isCurrent?.() === false) return;
+      try { localStorage.setItem(subscriptionKey, "true"); }
+      catch { /* Stored by the server even if this browser blocks storage. */ }
     },
-    onError: () => setSaveError("We couldn't save your email. Please try again."),
   });
 
-  const alreadySubscribed = typeof window !== "undefined" && localStorage.getItem("echelon_command_subscribed") === "true";
-
-  if (dismissed || alreadySubscribed) return null;
-  if (submitted) {
-    if (typeof window !== "undefined") {
-      localStorage.setItem("echelon_command_subscribed", "true");
-    }
-    return (
-      <div className="flex items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-700">
-        <Mail className="h-4 w-4 shrink-0" />
-        <span>You're on the list. We'll let you know when new scenarios drop.</span>
-      </div>
-    );
-  }
-
+  if (alreadySubscribed) return null;
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-4 space-y-3 shadow-sm">
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="text-sm font-medium text-slate-700">New scenarios coming soon</p>
-          <p className="text-xs text-slate-500">Get notified when we add more drills.</p>
-        </div>
-        <button
-          onClick={() => setDismissed(true)}
-          className="text-slate-400 hover:text-slate-600 transition-colors"
-        >
-          <X className="h-4 w-4" />
-        </button>
-      </div>
-
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (email.trim()) {
-            captureMutation.mutate({ email: email.trim(), scenarioId, guestId });
-          }
-        }}
-        className="flex gap-2"
-      >
-        <Input
-          type="email"
-          placeholder="you@example.com"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className="bg-slate-50 border-slate-200 text-slate-900 placeholder:text-slate-400 text-sm flex-1"
-          required
-        />
-        <Button
-          type="submit"
-          size="sm"
-          disabled={captureMutation.isPending || !email.trim()}
-          className="bg-blue-600 hover:bg-blue-500 text-white shrink-0"
-        >
-          {captureMutation.isPending ? "..." : "Notify me"}
-        </Button>
-      </form>
-      {saveError && <p role="alert" className="text-xs text-red-600">{saveError}</p>}
-    </div>
+    <details className="ec-card ec-review-panel">
+      <summary>
+        <Mail size={18} aria-hidden />New scenario alerts<ChevronDown size={17} aria-hidden />
+      </summary>
+      {capture.isSuccess ? (
+        <p role="status"><CheckCircle2 size={18} aria-hidden />You’re on the list for new scenarios.</p>
+      ) : (
+        <form onSubmit={event => {
+          event.preventDefault();
+          if (isCurrent?.() === false || !email.trim() || capture.isPending) return;
+          capture.mutate({ email: email.trim(), scenarioId, guestId });
+        }}>
+          <p>Get an email when Echelon adds a new incident to practise.</p>
+          <label htmlFor={id}>Email address</label>
+          <input id={id} type="email" autoComplete="email" value={email} required
+            disabled={capture.isPending} onChange={event => setEmail(event.target.value)} />
+          {capture.isError && <p role="alert">We couldn’t save your email. Please try again.</p>}
+          <button type="submit" className="ec-button" disabled={capture.isPending || !email.trim()}>
+            {capture.isPending ? "Saving…" : "Notify me"}
+          </button>
+        </form>
+      )}
+    </details>
   );
 }

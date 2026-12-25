@@ -1,3 +1,5 @@
+import { useT } from "@/lib/siteLanguage";
+import { labLink } from "@/lib/processLabLinks";
 import WaterModel from "@/components/WaterStudyModel";
 import { Link, useSearch } from "wouter";
 import USGuideQuiz from "./USGuideQuiz";
@@ -12,6 +14,7 @@ import { waterPracticeHref, type WaterPracticeRoute } from "@shared/usWaterPract
 import "./USWaterStudy.css";
 
 export default function USWaterStudy({ route }: { route: WaterPracticeRoute }) {
+  const t = useT();
   const lesson = waterLesson(route);
   const state = US_STATE_CONFIGS[route.state];
   const course = selectedUSCatalogueCourse(usCatalogueCourses(state, route.stream), route.courseKey);
@@ -32,6 +35,11 @@ export default function USWaterStudy({ route }: { route: WaterPracticeRoute }) {
         <p className="water-note">{lesson.boundary}</p>
         <div className="us-actions">
           <a href="#water-lessons" className="us-action">Start studying</a>
+          <a className="us-text-link" target="_blank" rel="noopener noreferrer"
+            href={labLink(search, { us: true, course: route.courseKey, plant: "water",
+              unit: route.stream === "water-distribution" ? "distribution" : undefined })}>
+            {t("Explore the 3D process lab", "Explorer le laboratoire 3D (en anglais)")} ↗
+          </a>
           <a href="#water-criteria" className="us-text-link">Check requirements</a>
         </div>
       </div>

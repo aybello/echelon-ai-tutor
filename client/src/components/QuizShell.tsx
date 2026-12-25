@@ -17,6 +17,7 @@ import ProductPulse from "@/components/ProductPulse";
 import { shouldShowReviewPrompt, GOOGLE_REVIEW_URL, markReviewPromptShown, markAsReviewed } from "@/lib/reviewFunnel";
 import { Link, useSearch } from "wouter";
 import PracticeSessionRail from "@/components/PracticeSessionRail";
+import { practiceLabLink } from "../lib/processLabLinks";
 import { practiceVisual } from "../lib/practiceVisual";
 import { revisionConcept } from "@shared/revisionConcepts";
 import GuidedCalculation from "./GuidedCalculation";
@@ -722,6 +723,9 @@ export default function QuizShell({
   const visual = confirmed && !gate && isCalculation && locale === "en" && !renderQuestionSupplement
     ? practiceVisual(current, correctIdx) : null;
 
+  const processLab = confirmed && !gate && practiceLabLink(search, canonicalCourse, currentPath,
+    typeof current.topic === "string" ? current.topic : current.module);
+
   // Formula link for current question
   const formulaLink = questionFormulaHref(
     current.formulaLink ?? (formulaLinks && current.module ? formulaLinks[current.module] : undefined),
@@ -935,6 +939,7 @@ export default function QuizShell({
                 {moduleOverviews && <button type="button" onClick={() => openStudyNotes(current.module ?? null)}>{t("quiz.readTopicNotes")}</button>}
                 {formulaLink && <a href={formulaLink} target="_blank" rel="noopener noreferrer">{t("practice.formulaSheet")}</a>}
                 {getPracticeGuidePath(currentPath) && <a href={getPracticeGuidePath(currentPath)!}>{t("guide.process")}</a>}
+                {processLab && <a href={processLab} target="_blank" rel="noopener noreferrer">{t("guide.processLab")} <span aria-hidden>↗</span></a>}
                 {relatedLesson && <a href={relatedLesson.href}>{t("guide.equipment")}</a>}
               </div>
             </PracticeFeedback>

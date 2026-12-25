@@ -1,3 +1,6 @@
+import { useT } from "@/lib/siteLanguage";
+import { equipmentCourse } from "@shared/equipmentStudy";
+import { labLink } from "@/lib/processLabLinks";
 import EquipmentLesson, { LessonStart, useEquipmentLesson } from "@/components/EquipmentLesson";
 import { CLARIFIER_PARTS } from "@/lib/clarifierLab";
 import GuideStudyRecording from "@/components/GuideStudyRecording";
@@ -20,8 +23,11 @@ import { createLazyClarifierThreeLab } from "@/components/LazyClarifierThreeLab"
 const ClarifierThreeLab = createLazyClarifierThreeLab("equipment");
 
 export default function EquipmentLab() {
+  const t = useT();
   const [, navigate] = useLocation();
   const lesson = useEquipmentLesson("circular-clarifier", "/class1-ww", CLARIFIER_PARTS);
+  const origins = new URLSearchParams(lesson.search).getAll("course");
+  const origin = origins.length === 1 ? equipmentCourse(origins[0]) : undefined;
   const [selected, select] = useState(lesson.initialPart.id);
   const part = CLARIFIER_PARTS.find(item => item.id === selected) ?? CLARIFIER_PARTS[0];
   const selection = { partId: part.id, onSelectPart: select };
@@ -90,6 +96,12 @@ export default function EquipmentLab() {
             <p className="mt-1 text-sm text-slate-600">Move from this conceptual model to the wastewater process guide and related practice.</p>
           </div>
           <div className="flex flex-wrap gap-3">
+            <a href={labLink(lesson.search, { unit: origin?.track === "water-treatment" ? "settling" : "secondary",
+              course: origin?.courseKey })}
+              className="inline-flex min-h-10 items-center gap-2 rounded-md border border-slate-300 bg-white px-4 text-sm font-semibold text-blue-800 hover:underline"
+              target="_blank" rel="noopener noreferrer">
+              <Box size={16} aria-hidden />{t("3D process lab", "Laboratoire 3D (en anglais)")} ↗
+            </a>
             <button onClick={() => navigate("/wastewater")} className="min-h-10 rounded-md bg-slate-900 px-4 text-sm font-semibold text-white transition-colors hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">Study wastewater</button>
             <button onClick={() => navigate(lesson.practice)} className="min-h-10 rounded-md border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">Course practice</button>
           </div>
