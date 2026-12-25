@@ -15,8 +15,13 @@ export function LabIdentityBoundary({ children, onRetire }: { children: ReactNod
   const [epoch, setEpoch] = useState(0);
   const revision = useRef(0);
   const close = useRef(onRetire);
+  const pendingDrainCleanup = useRef<(() => void) | undefined>(undefined);
   close.current = onRetire;
   useLayoutEffect(() => {
+    // StrictMode replays setup after cleanup without unmounting this owner.
+    // Discard that setup's pending watcher cleanup before installing its replacement.
+    pendingDrainCleanup.current?.();
+    pendingDrainCleanup.current = undefined;
     let mounted = true;
     const retire = () => {
       const next = ++revision.current;
@@ -29,11 +34,19 @@ export function LabIdentityBoundary({ children, onRetire }: { children: ReactNod
       mounted = false;
       // Ordinary navigation may finish the same owner's final interval. Keep
       // retirement signals alive for exactly the recorder's bounded drain.
-      window.setTimeout(() => {
+      const release = () => {
         stop();
         window.removeEventListener("pageshow", restore);
+      };
+      const timer = window.setTimeout(() => {
+        release();
+        pendingDrainCleanup.current = undefined;
         ++revision.current;
       }, 60000);
+      pendingDrainCleanup.current = () => {
+        window.clearTimeout(timer);
+        release();
+      };
     };
   }, []);
   return <Generation key={epoch} current={() => revision.current === epoch}>{children}</Generation>;

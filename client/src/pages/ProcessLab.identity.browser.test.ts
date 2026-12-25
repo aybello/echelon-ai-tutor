@@ -25,9 +25,10 @@ const modules: Record<string, string> = {
 beforeAll(async () => {
   const bundle = await build({
     bundle: true, write: false, format: "iife", jsx: "automatic", outfile: "lab-identity.js",
-    define: { "process.env.NODE_ENV": '"production"' },
+    define: { "process.env.NODE_ENV": '"development"' },
     alias: { "@": process.cwd() + "/client/src", "@shared": process.cwd() + "/shared" },
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
+      import {StrictMode,Fragment} from 'react';
       import {createRoot} from 'react-dom/client';
       import {QueryClient,QueryClientProvider,focusManager} from '@tanstack/react-query';
       import {Route,Switch} from 'wouter';
@@ -45,7 +46,8 @@ beforeAll(async () => {
       const root=createRoot(document.getElementById('root'));
       window.unmountLab=()=>root.unmount();
       window.refreshAccess=()=>{focusManager.setFocused(false);focusManager.setFocused(true);};
-      root.render(<trpc.Provider client={client} queryClient={cache}><QueryClientProvider client={cache}><SiteLanguageProvider><Switch><Route path="/process" component={Process}/><Route path="/guides" component={Guides}/><Route path="/command" component={Command}/><Route path="/process-lab" component={Page}/></Switch></SiteLanguageProvider></QueryClientProvider></trpc.Provider>);
+      const Mode=new URLSearchParams(location.search).has('strict')?StrictMode:Fragment;
+      root.render(<Mode><trpc.Provider client={client} queryClient={cache}><QueryClientProvider client={cache}><SiteLanguageProvider><Switch><Route path="/process" component={Process}/><Route path="/guides" component={Guides}/><Route path="/command" component={Command}/><Route path="/process-lab" component={Page}/></Switch></SiteLanguageProvider></QueryClientProvider></trpc.Provider></Mode>);
     ` },
     plugins: [{ name: "lab-identity-fixture", setup(builder) {
       builder.onResolve({ filter: /^(?:@\/|\.\/SiteNav$)/ }, args => Object.hasOwn(modules, args.path)
@@ -84,6 +86,16 @@ async function fixture(scenario: Scenario, search: string, run: (page: Page) => 
       Object.defineProperty(navigator, "onLine", { configurable: true, get: () => true });
       const interval = window.setInterval.bind(window);
       const clear = window.clearInterval.bind(window);
+      const timeout = window.setTimeout.bind(window);
+      const clearTimeout = window.clearTimeout.bind(window);
+      state.drainTimeouts = new Map();
+      window.setTimeout = ((callback: () => void, ms: number, ...args: any[]) => {
+        const id = timeout(callback, ms, ...args);
+        if (ms === 60000) state.drainTimeouts.set(id, callback);
+        return id;
+      }) as any;
+      window.clearTimeout = ((id: number | undefined) => { state.drainTimeouts.delete(id); clearTimeout(id); }) as typeof window.clearTimeout;
+      state.expireDrains = () => { for (const [id, callback] of [...state.drainTimeouts.entries()]) { window.clearTimeout(id); callback(); } };
       window.setInterval = ((callback: () => void, ms: number) => {
         const id = interval(callback, ms);
         if (ms === 1000 || ms === 5000) state.timers.set(id, callback);
@@ -506,6 +518,37 @@ for (const courses of ["course=qc-opa&course=class3-water-dist", "course=class3-
       await startChat(page, "Explain the unambiguous host-default course");
       await page.getByText("A private delayed reply", {exact:true}).waitFor();
       expect((await calls(page)).find(c => c.path === "tutor.chat").input).toMatchObject({examType:"us-class1-water",processLab:{unit:"contact",us:true}});
+    });
+  }, 20000);
+}
+
+for (const surface of ["lab", "standalone guide"] as const) {
+  it(`keeps the mounted ${surface} owner alive after StrictMode replay cleanup expires`, async () => {
+    await fixture("normal", "unit=tower&course=class3-water-dist&strict=1", async page => {
+      await page.getByRole("combobox", {name:"Study-hours course"}).waitFor();
+      if (surface === "standalone guide") await openStudyGuide(page);
+      await page.evaluate(() => (window as any).labFixture.expireDrains());
+      await page.getByRole("combobox", {name:"Study-hours course"}).waitFor();
+      if (surface === "lab") await page.getByRole("button", {name:"Select part",exact:true}).click();
+      else await page.getByRole("button", {name:"Mark complete",exact:true}).click();
+      await expect.poll(async () => (await calls(page)).filter(c => c.path === "training.start").length).toBeGreaterThan(0);
+      await page.evaluate(() => { (window as any).labFixture.pulse(); window.dispatchEvent(new Event("online")); });
+      await expect.poll(async () => (await calls(page)).filter(c => c.path === "training.heartbeat").length).toBeGreaterThan(0);
+      expect((await calls(page)).filter(c => c.path.startsWith("training.")).every(c => c.owner === "A")).toBe(true);
+      if (surface === "lab") {
+        await startChat(page, "Explain after replay cleanup");
+        await page.getByText("A private delayed reply", {exact:true}).waitFor();
+        expect((await calls(page)).filter(c => c.path === "tutor.chat")).toHaveLength(1);
+      }
+      const oldKeys = (await calls(page)).filter(c => c.path.startsWith("training.")).map(c => c.input.sessionKey);
+      await switchOwner(page);
+      await expect.poll(() => page.getByRole("combobox", {name:"Study-hours course"}).locator("option").allTextContents()).toContain("B distribution course");
+      await page.evaluate(() => { (window as any).labFixture.expireDrains(); (window as any).labFixture.pulse(); window.dispatchEvent(new Event("online")); });
+      expect((await calls(page)).filter(c => c.path.startsWith("training.") && c.owner === "B").every(c => !oldKeys.includes(c.input.sessionKey))).toBe(true);
+      if (surface === "lab") await page.getByRole("button", {name:"Select part",exact:true}).click();
+      else await page.getByRole("button", {name:"Completed",exact:true}).click();
+      await expect.poll(async () => (await calls(page)).filter(c => c.path === "training.start" && c.owner === "B").length).toBe(1);
+      expect((await calls(page)).filter(c => c.path.startsWith("training.") && c.owner === "B").every(c => !oldKeys.includes(c.input.sessionKey))).toBe(true);
     });
   }, 20000);
 }
