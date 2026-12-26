@@ -488,6 +488,7 @@ jobs:
           node --require ./scripts/test-safety.cjs ./node_modules/vitest/vitest.mjs run
           --maxWorkers 1 --minWorkers 1 --no-file-parallelism
           server/stripe/usTeamBilling.integration.test.ts server/teams/usTeamAccess.integration.test.ts
+          server/stripe/usFlex.integration.test.ts
       - name: Rehearse guarded pinned corrections on synthetic temporary tables
         run: >-
           env -i PATH="$PATH" HOME=/tmp CI=1 NODE_ENV=test

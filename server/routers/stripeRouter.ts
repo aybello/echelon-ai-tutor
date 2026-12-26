@@ -1,3 +1,4 @@
+import { isUsTeamOrganization } from "../../shared/usTeamBilling";
 import { asPaymentMetadata, checkoutDimensions, checkoutHash, dimensions } from "../marketingDimensions";
 import { observePaidCourse } from "../paidCourseActivation";
 import type Stripe from "stripe";
@@ -62,6 +63,7 @@ import {
   ORGANIZATION_COMMERCE_ENABLED,
   ORGANIZATION_COMMERCE_HOLD_MESSAGE,
   US_TEAM_COMMERCE_ENABLED,
+  US_TEAM_SIX_MONTH_ENABLED,
   US_TEAM_TAX_POLICY,
   canSellUsTeamTier,
   US_TEAM_COMMERCE_HOLD_MESSAGE,
@@ -81,7 +83,7 @@ function requestCheckoutOrigin(req: { hostname?: string; headers: { host?: strin
 function assertUSNotEmployerCheckout(req: { headers: { host?: string; origin?: string } }) {
   const origin = requestCheckoutOrigin(req);
   if (new URL(origin).hostname.endsWith("echelonpass.com")) {
-    throw new TRPCError({ code: "PRECONDITION_FAILED", message: "US team training is available by enquiry. Contact abello@echeloninstitute.ca." });
+    throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Check available US plans at echelonpass.com/us/teams or contact abello@echeloninstitute.ca." });
   }
   return origin;
 }
@@ -601,7 +603,7 @@ export const stripeRouter = router({
       });
       let stripeCustomerId: string | null | undefined;
       if (managerOrg) {
-        if ((managerOrg.province === "united-states" || managerOrg.billingType === "stripe-us-12m") &&
+        if (isUsTeamOrganization(managerOrg) &&
             (siteForHostname(new URL(appBaseUrl).hostname)?.region !== "US" ||
              !checkoutIdentityMatches(ctx, managerOrg.managerEmail))) {
           throw new TRPCError({ code: "FORBIDDEN", message: "Use the US team owner's account on echelonpass.com." });
@@ -786,8 +788,20 @@ export const stripeRouter = router({
       if (usTeam) {
         if (!US_TEAM_COMMERCE_ENABLED || US_TEAM_TAX_POLICY !== "stripe-automatic" ||
             siteForHostname(new URL(appBaseUrl).hostname)?.region !== "US" ||
-            ctx.req.headers.origin !== appBaseUrl || input.termMonths !== 12) {
+            ctx.req.headers.origin !== appBaseUrl || (input.termMonths === 6 && !US_TEAM_SIX_MONTH_ENABLED)) {
           throw new TRPCError({ code: "PRECONDITION_FAILED", message: US_TEAM_COMMERCE_HOLD_MESSAGE });
+        }
+        if (!supportsTeamTerm(input.province, input.tier, input.termMonths)) {
+          throw new TRPCError({ code: "BAD_REQUEST", message: "Six-month subscriptions require All Streams." });
+        }
+        // Existing annual clients can still omit a quote. Six-month orders must
+        // match the exact graduated subtotal the buyer reviewed, before tax.
+        if ((input.termMonths === 6 || input.expectedTotalBeforeTaxCents !== undefined) &&
+            input.expectedTotalBeforeTaxCents !== getTeamTotalPriceCents(input.province, input.tier, input.seats, input.termMonths)) {
+          throw new TRPCError({
+            code: "CONFLICT",
+            message: "Refresh the page and review your US team total before checking out.",
+          });
         }
         const { verifiedUsTeamBuyer } = await import("../teams/usTeamBuyer");
         const managerEmail = normalizeEmail(input.managerEmail);
@@ -802,10 +816,10 @@ export const stripeRouter = router({
           throw new TRPCError({ code: "PRECONDITION_FAILED", message: US_TEAM_COMMERCE_HOLD_MESSAGE });
         }
         const priceId = await getOrCreateTeamPrice(input.tier,
-          getTeamBasePriceCents(input.province, input.tier, 12), "usd", teamBandsForRegion(input.province), 12);
+          getTeamBasePriceCents(input.province, input.tier, input.termMonths), "usd", teamBandsForRegion(input.province), input.termMonths);
         const { createUsTeamCheckout } = await import("../stripe/usTeamCheckout");
         return createUsTeamCheckout(db, {
-          managerEmail, orgName: input.orgName, seats: input.seats, tier: input.tier, priceId,
+          managerEmail, orgName: input.orgName, seats: input.seats, tier: input.tier, termMonths: input.termMonths, priceId,
         }, stripe.checkout.sessions);
       }
       // Canadian regions keep the 5-seat minimum; only US micro-teams go to 2.
@@ -920,10 +934,10 @@ export const stripeRouter = router({
 
       const org = await resolveManagedOrganization(ctx, { orgId: input.orgId, ownerOnly: true });
 
-      // US seats are fixed for the paid annual term. An unpaid proration
+      // US seats are fixed for the paid term. An unpaid proration
       // must never increase a US team's capacity.
-      if (org?.province === "united-states" || org?.billingType === "stripe-us-12m") {
-        throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Contact support to change your annual US team order." });
+      if (isUsTeamOrganization(org)) {
+        throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Contact support to change your US team order." });
       }
 
       // Paid Flex reporting can admit a manager after the subscription term ends.

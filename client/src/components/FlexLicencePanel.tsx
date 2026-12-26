@@ -21,6 +21,7 @@ import { safeSupervisorCsvCell } from "@shared/supervisorActionPlan";
 
 interface FlexLicencePanelProps {
   orgId: number;
+  usFlex?: boolean;
 }
 
 interface BulkRow {
@@ -94,7 +95,7 @@ function csvCell(value: unknown): string {
   return safeSupervisorCsvCell(value == null ? "" : String(value));
 }
 
-export function FlexLicencePanel({ orgId }: FlexLicencePanelProps) {
+export function FlexLicencePanel({ orgId, usFlex = false }: FlexLicencePanelProps) {
   const [inviteEmail, setInviteEmail] = useState<Record<number, string>>({});
   const [invitingId, setInvitingId] = useState<number | null>(null);
   const [singleInvitePreview, setSingleInvitePreview] = useState<SingleInvitePreview | null>(null);
@@ -142,7 +143,6 @@ export function FlexLicencePanel({ orgId }: FlexLicencePanelProps) {
   });
 
   const licences = licencesQuery.data ?? [];
-  const unusedCount = licences.filter(licence => licence.status === "unused").length;
   const now = Date.now();
   const withinDays = (value: Date | string | null, days: number) => {
     if (!value) return false;
@@ -154,6 +154,7 @@ export function FlexLicencePanel({ orgId }: FlexLicencePanelProps) {
     const remaining = new Date(value).getTime() - now;
     return Number.isFinite(remaining) && remaining < 0;
   };
+  const unusedCount = licences.filter(licence => licence.status === "unused" && !isOverdue(licence.activationDeadline)).length;
   const expiringAccessCount = licences.filter(licence =>
     licence.status === "active" && withinDays(licence.accessEndsAt, 30)
   ).length;
@@ -182,7 +183,15 @@ export function FlexLicencePanel({ orgId }: FlexLicencePanelProps) {
     return Array.from(options.entries()).map(([key, label]) => ({ key, label })).sort((a, b) => a.label.localeCompare(b.label));
   }, [licences]);
 
-  if (licences.length === 0) return null;
+  if (licencesQuery.isError) return <p role="alert" className="mt-4 text-sm text-amber-900">
+    Could not load Course Passes. <button type="button" className="workspace-text-link" onClick={() => { void licencesQuery.refetch(); }}>Retry inventory</button>
+  </p>;
+  if (licences.length === 0) return usFlex ? (
+    <p role="status" className="mt-4 text-sm text-slate-600">
+      {licencesQuery.isLoading ? "Loading Course Passes…" : "No Course Passes are visible for this organization. If you’ve paid, contact team support with your order reference before buying again."}
+    </p>
+  ) : null;
+  const exampleRows = [0, 1].map(i => `operator${i + 1}@example.org,${courseOptions[i]?.key ?? courseOptions[0]?.key ?? ""}`).join("\n");
 
   const resetValidation = () => {
     previewMutation.reset();
@@ -290,7 +299,8 @@ export function FlexLicencePanel({ orgId }: FlexLicencePanelProps) {
                     {licence.reportingEndsAt && <div>Reporting ends {new Date(licence.reportingEndsAt).toLocaleDateString()}</div>}
                   </td>
                   <td className="py-2">
-                    {licence.status === "unused" && (invitingId === licence.id ? (
+                    {licence.status === "unused" && isOverdue(licence.activationDeadline) && <span className="text-xs text-amber-800">Activation deadline passed</span>}
+                    {licence.status === "unused" && !isOverdue(licence.activationDeadline) && (invitingId === licence.id ? (
                       <div className="flex items-center gap-1">
                         <Input type="email" placeholder="Operator work email" className="h-7 w-44 text-xs" value={inviteEmail[licence.id] ?? ""} onChange={(event) => setInviteEmail((current) => ({ ...current, [licence.id]: event.target.value }))} />
                         <Button size="sm" className="h-7 text-xs" disabled={!inviteEmail[licence.id] || inviteMutation.isPending} onClick={() => reviewSingleInvitation(licence.id, courseKeyToLabel(licence.courseKey), licence.termMonths)}>Review</Button>
@@ -337,7 +347,7 @@ export function FlexLicencePanel({ orgId }: FlexLicencePanelProps) {
 
           <div className="space-y-5 py-2">
             <div className="grid gap-3 lg:grid-cols-[1fr_auto]">
-              <Textarea value={bulkText} onChange={(event) => setBulkText(event.target.value)} placeholder={"operator1@example.org,wpi-class1-water-coll\noperator2@example.org,wpi-class2-water-coll"} rows={4} className="min-w-0 resize-none" />
+              <Textarea value={bulkText} onChange={(event) => setBulkText(event.target.value)} placeholder={exampleRows} rows={4} className="min-w-0 resize-none" />
               <div className="flex flex-wrap content-start gap-2 lg:w-52 lg:flex-col">
                 <Button variant="outline" onClick={() => importText(bulkText)} disabled={!bulkText.trim()}><Plus className="mr-1.5 h-4 w-4" />Import pasted rows</Button>
                 <Button variant="outline" onClick={() => fileInputRef.current?.click()}><Upload className="mr-1.5 h-4 w-4" />Upload CSV</Button>

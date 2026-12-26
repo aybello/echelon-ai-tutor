@@ -29,7 +29,7 @@ const ctx = { user: null, studentEmail: null, req: { headers: {}, cookies: {} },
 beforeEach(() => { vi.clearAllMocks(); access.status = "active"; ENV.cookieSecret = "synthetic-mock-access-only"; });
 
 function fixture(courseKey: string) {
-  const blueprintVersion = courseKey === "us-texas-class-d-water" ? 1 : 2025;
+  const blueprintVersion = courseKey === "us-texas-class-d-water" || waterPractice.includes(courseKey) ? 1 : 2025;
   const blueprint = mockBlueprintForBank(courseKey, blueprintVersion);
   const rows = blueprint
     ? blueprint.flatMap((area, index) => Array.from({ length: 60 }, (_, i) => ({
@@ -58,12 +58,13 @@ function fixture(courseKey: string) {
   vi.mocked(getDb).mockResolvedValue(db);
   return { results, attempts, exam: appRouter.createCaller(ctx).exam };
 }
-const courses = ["mi-wastewater-treatment", "nc-water-treatment", "us-texas-class-d-water", "us-class1-water"];
+const waterPractice = ["mn-water-supply", "abc-water-distribution", "il-water-supply", "ks-water-supply"];
+const courses = [...waterPractice, "mi-wastewater-treatment", "nc-water-treatment", "us-texas-class-d-water", "us-class1-water"];
 async function start(courseKey: string) {
   const f = fixture(courseKey);
   const accessToken = await issueSubscriptionToken({ email, examTypes: [courseKey] });
   const choice = courseKey === "us-class1-water" ? { studyState: "HI" as const }
-    : courseKey === "us-texas-class-d-water" ? {}
+    : courseKey === "us-texas-class-d-water" || waterPractice.includes(courseKey) ? {}
     : { municipalGrade: courseKey === "mi-wastewater-treatment" ? "C" as const : "D-Well" as const };
   const active = await f.exam.startMock({ courseKey, accessToken, ...choice });
   return { ...f, input: { sessionId: active.sessionId, sessionToken: active.token, bankKey: courseKey,
@@ -79,6 +80,27 @@ describe("direct RPC token-only submission authorization", () => {
     else access.status = reason;
     await expect(f.exam.submitMock(f.input)).rejects.toMatchObject({ code: "FORBIDDEN" });
     expect(f.results).toHaveLength(0); expect(f.attempts).toHaveLength(0);
+  });
+  it.each(waterPractice)("recovers the signed %s attempt for the same verified learner only", async courseKey => {
+    const { input, exam, results, attempts } = await start(courseKey);
+    const request = { courseKey, accessToken: input.accessToken, sessionToken: input.sessionToken };
+    const recovered = await exam.recoverMock(request);
+    expect(recovered).toMatchObject({ mode: "owned", sessionId: input.sessionId, preview: false });
+    if (recovered.mode !== "owned") throw new Error("Expected an owned receipt");
+    expect(recovered.questionNums).toHaveLength(100);
+    expect(recovered.questions).toHaveLength(100);
+    for (const item of recovered.questions ?? []) {
+      expect(item).not.toHaveProperty("correctIndex");
+      expect(item).not.toHaveProperty("explanation");
+      expect(item).not.toHaveProperty("steps");
+    }
+    const otp = appRouter.createCaller({ ...ctx, studentEmail: email });
+    expect(await otp.exam.recoverMock({ courseKey, sessionToken: input.sessionToken })).toEqual(recovered);
+    const other = await issueSubscriptionToken({ email: "other@example.test", examTypes: [courseKey] });
+    await expect(exam.recoverMock({ ...request, accessToken: other })).rejects.toThrow();
+    access.status = "revoked";
+    await expect(exam.recoverMock(request)).rejects.toMatchObject({ code: "FORBIDDEN" });
+    expect([results.length, attempts.length]).toEqual([0, 0]);
   });
   it.each(courses)("replays committed %s only with current access and never adds writes", async course => {
     const f = await start(course);
@@ -115,7 +137,7 @@ describe("server-verified recovery, never typed-email migration", () => {
       await expect(appRouter.createCaller({ ...ctx, user: { id: 8, email: "other@example.test" } }).exam.recoverMock(input)).rejects.toThrow();
       await expect(appRouter.createCaller(ctx).exam.recoverMock(input)).rejects.toMatchObject({ code: "FORBIDDEN" });
     });
-  it.each(["mi-wastewater-treatment", "nc-water-treatment", "us-texas-class-d-water", "us-class1-water", "pa-water-treatment", "fl-wastewater-treatment", "in-wastewater-treatment"])(
+  it.each([...waterPractice, "mi-wastewater-treatment", "nc-water-treatment", "us-texas-class-d-water", "us-class1-water", "pa-water-treatment", "fl-wastewater-treatment", "in-wastewater-treatment"])(
     "preserves the pre-upgrade generic %s receipt without assigning guest work to buyer", async courseKey => {
       const f = fixture("mi-wastewater-treatment");
       const issued = receipt(courseKey, null);

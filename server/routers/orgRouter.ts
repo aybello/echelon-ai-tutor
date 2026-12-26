@@ -37,6 +37,7 @@ import {
 } from "../../drizzle/schema";
 import { organizationTermUsage } from "../../drizzle/schema";
 import type { Organization } from "../../drizzle/schema";
+import { isUsTeamOrganization } from "../../shared/usTeamBilling";
 import { paidUsTeam, usSeatReader } from "../teams/usTeamAccess";
 import { SITE_ORIGINS } from "../../shared/sitePolicy";
 import { currentUsTeamKeys } from "../commercialAvailability";
@@ -167,7 +168,7 @@ const teamProcedure = publicProcedure
 
 /** Dashboard/reporting eligibility must never authorize Annual learner writes. */
 function requireCurrentAnnualTerm(org: Partial<Organization> & { status: string; termEnd: Date | null }) {
-  if ((org.province === "united-states" || org.billingType === "stripe-us-12m") && !paidUsTeam(org, new Date())) {
+  if (isUsTeamOrganization(org) && !paidUsTeam(org, new Date())) {
     throw new TRPCError({ code: "FORBIDDEN", message: "A paid, current US term is required." });
   }
   if (!["active", "past_due"].includes(org.status) || !org.termEnd || org.termEnd <= new Date()) {
@@ -183,7 +184,7 @@ async function checkUsCourses(db: Parameters<typeof currentUsTeamKeys>[1], tier:
 }
 
 function requireReminderAccess(org: Organization) {
-  if (org.province === "united-states" || org.billingType === "stripe-us-12m") requireCurrentAnnualTerm(org);
+  if (isUsTeamOrganization(org)) requireCurrentAnnualTerm(org);
 }
 
 async function reminderDetails(
@@ -536,6 +537,7 @@ export const orgRouter = router({
   listManagedOrganizations: publicProcedure.query(async ({ ctx }) =>
     (await listManagedOrganizations(ctx)).map(org => ({
       id: org.id, name: org.name, status: org.status, termEnd: org.termEnd, province: org.province,
+      ...(org.province === "united-states" ? { billingType: org.billingType } : {}),
     }))),
   listDelegatedManagers: teamProcedure.query(async ({ ctx }) => {
     const org = await resolveManagedOrganization(ctx, { orgId: ctx.selectedOrganizationId, ownerOnly: true });

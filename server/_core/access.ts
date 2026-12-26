@@ -1,3 +1,4 @@
+import { isUsTeamBilling } from "../../shared/usTeamBilling";
 import { getDb } from "../db";
 import { purchases, subscriptions, organizations, organizationMembers, teamFlexLicences } from "../../drizzle/schema";
 import type { User } from "../../drizzle/schema";
@@ -305,7 +306,7 @@ export async function resolveEntitlementsByEmail(
       // Even malformed manager-only rows must never provide learner entitlements.
       if (seat.memberRole === DELEGATED_MANAGER_ROLE) continue;
       if (!ORG_ACCESS_STATUSES.has(seat.orgStatus ?? "active")) continue;
-      if (seat.orgProvince === "united-states" || seat.billingType === "stripe-us-12m") {
+      if (seat.orgProvince === "united-states" || isUsTeamBilling(seat.billingType)) {
         const keys = await usSeatKeys(db, {
           ...seat, province: seat.orgProvince, tier: seat.orgTier, termEnd: seat.orgTermEnd, status: seat.orgStatus,
         }, {
@@ -362,6 +363,9 @@ export async function resolveEntitlementsByEmail(
     );
     hasFlexIdentity = flexState.identityEligible;
     flexExamTypes = getAllUnlockedExamTypes(flexState.activeCourseKeys);
+    // Dedicated wastewater chapters also check the purchased product itself.
+    for (const key of flexState.activeCourseKeys)
+      if (key === "us-ww-treatment" || key === "us-ww-collection") usTeamProductKeys.add(key);
     if (flexExamTypes.length > 0) sources.push("team_flex");
   } catch (err) {
     console.warn("[resolveEntitlements] Team Flex check error:", err);

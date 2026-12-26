@@ -1,3 +1,4 @@
+import illinoisWater from "../content/us-il-ks-500/legacy-edits.json";
 import california from "../content/ca-mock-review-2026-12/edits.json";
 import texasMath from "../content/us-practice-250/texas-math.json";
 import { createHash } from "node:crypto";
@@ -21,7 +22,7 @@ type Item = {
 };
 
 const courses = new Map<string, { questions: Map<number, Change>; chapters: Chapter[] }>();
-for (const [key, bank] of Object.entries({ ...review, ...additional, ...paKyLa, ...nmOkUt, ...deNeWv, ...remaining, ...texasMath, ...california })) {
+for (const [key, bank] of Object.entries({ ...review, ...additional, ...paKyLa, ...nmOkUt, ...deNeWv, ...remaining, ...texasMath, ...illinoisWater, ...california })) {
   courses.set(key, {
     questions: new Map(bank.questions.map(edit => [edit.questionNum, edit])),
     chapters: bank.chapters,

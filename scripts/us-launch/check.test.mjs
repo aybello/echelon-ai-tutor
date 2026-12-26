@@ -121,11 +121,39 @@ test("counts each short practice bank once even when every selection has a full 
     "pa-wastewater-treatment-part1-general": 500,
     "us-class1-water": 500,
     "us-class1-water-dist": 500,
+    "il-water-supply": 500,
+    "ks-water-supply": 500,
+    "mn-water-supply": 500,
+    "abc-water-distribution": 500,
   });
   assert.equal(
     catalogue.summary.practicePackageSha256,
     "440a02579e88225ddd619ea6f6f8ef554daebd93c396744f326c38b3c637e900"
   );
+  assert.equal(catalogue.summary.ilKsCandidatePackageSha256,
+    "785f6679008c282e58bf4e3f6987239d2a5ac7a05df6f2680a9a8c871b7e4300");
+  assert.equal(Object.hasOwn(catalogue.summary, "ilKsPackageSha256"), false);
+  const waiting = new Map(counts);
+  waiting.set("il-water-supply", 250);
+  waiting.set("ks-water-supply", 250);
+  const independent = compareInventory(catalogue, waiting);
+  assert.equal(independent.practiceShortfall, 500);
+  assert.deepEqual(independent.affectedSelections.sort(), [
+    "IL/water-distribution", "IL/water-treatment",
+    "KS/water-distribution", "KS/water-treatment",
+  ]);
+  assert.equal(catalogue.summary.mnAbcDistributionCandidatePackageSha256,
+    "6491d2289eb60b7404d52d38dc17331481a8cea58fd1b057d6414cffe0177cc9");
+  assert.equal(Object.hasOwn(catalogue.summary, "mnAbcDistributionPackageSha256"), false);
+  const partial = new Map(counts);
+  partial.set("mn-water-supply", 250);
+  partial.set("abc-water-distribution", 250);
+  const pending = compareInventory(catalogue, partial);
+  assert.equal(pending.practiceShortfall, 500);
+  assert.deepEqual(pending.affectedSelections.sort(), [
+    "MN/water-distribution", "MN/water-treatment",
+    "NH/water-distribution", "VA/water-distribution",
+  ]);
   assert.match(catalogue.summary.texasPaPackageSha256, /^[a-f0-9]{64}$/);
   assert.match(catalogue.summary.class1PackageSha256, /^[a-f0-9]{64}$/);
   for (const [key, count, target] of original) {

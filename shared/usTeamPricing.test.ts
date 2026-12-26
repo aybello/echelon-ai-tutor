@@ -1,6 +1,8 @@
 import { describe, it, expect } from "vitest";
 import {
   US_TEAM_BASE_PRICE_USD,
+  US_TEAM_SIX_MONTH_ALL_ACCESS_CENTS,
+  supportsTeamTerm,
   US_TEAM_VOLUME_BANDS,
   getUsTeamBasePriceUsdCents,
   getUsTeamTotalPriceUsdCents,
@@ -25,6 +27,24 @@ describe("US team pricing (USD)", () => {
     expect(getUsTeamBasePriceUsdCents("stream-water-dist")).toBe(44900);
     expect(getUsTeamBasePriceUsdCents("stream-wastewater-coll")).toBe(44900);
     expect(getUsTeamBasePriceUsdCents("all-access")).toBe(74900);
+  });
+
+  it("offers six months only for All Streams at the US graduated rates", () => {
+    expect(US_TEAM_SIX_MONTH_ALL_ACCESS_CENTS).toBe(42_900);
+    expect(getUsTeamBasePriceUsdCents("all-access", 6)).toBe(42_900);
+    expect(getTeamBasePriceCents("ontario", "all-access", 6)).toBe(32_900);
+    for (const tier of ["stream-water", "stream-wastewater", "stream-water-dist", "stream-wastewater-coll"] as const) {
+      expect(supportsTeamTerm("united-states", tier, 6)).toBe(false);
+      expect(() => getUsTeamTotalPriceUsdCents(tier, 2, 6)).toThrow(/All Streams/);
+    }
+    // Every marginal seat is discounted in its own band only.
+    let total = 0;
+    for (let seats = 1; seats <= 500; seats++) {
+      total += seats < 10 ? 42_900 : seats < 25 ? 38_610 : seats < 50 ? 36_465 :
+        seats < 100 ? 34_320 : seats < 250 ? 32_175 : 30_030;
+      expect(getUsTeamTotalPriceUsdCents("all-access", seats, 6)).toBe(total);
+      expect(getUsTeamEffectiveSeatPriceUsdCents("all-access", seats, 6)).toBe(Math.round(total / seats));
+    }
   });
 
   it("applies deeper enterprise volume bands (25% marginal at 100+, 30% at 250+)", () => {

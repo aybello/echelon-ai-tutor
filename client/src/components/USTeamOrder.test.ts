@@ -7,7 +7,7 @@ import { USTeamOrder } from "./USTeamOrder";
 vi.mock("@/lib/trpc", () => {
   const mutation = { useMutation: () => ({ isPending: false }) };
   return { trpc: {
-    usTeam: { requestCode: mutation, verifyCode: mutation },
+    usTeam: { flexCheckout: mutation, requestCode: mutation, verifyCode: mutation },
     stripe: { createTeamCheckout: mutation },
   } };
 });

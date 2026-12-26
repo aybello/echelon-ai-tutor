@@ -1,3 +1,4 @@
+import { isUsTeamOrganization } from "../../shared/usTeamBilling";
 /**
  * Federated Team Access Resolution
  * Checks both Flex licences and Annual memberships to determine if an operator
@@ -125,7 +126,7 @@ export async function resolveTeamAccess(
         .limit(1);
 
       if (org && ["active", "past_due"].includes(org.status) && org.termEnd && org.termEnd > now) {
-        if (org.province === "united-states" || org.billingType === "stripe-us-12m") {
+        if (isUsTeamOrganization(org)) {
           const keys = await usSeatKeys(db, org, member, emailNormalized, now);
           if (!keys.includes(requestedCourseKey)) continue;
         }

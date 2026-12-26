@@ -1,6 +1,7 @@
+import { isUsTeamOrganization } from "../../shared/usTeamBilling";
 import { randomUUID } from "crypto";
 import { TRPCError } from "@trpc/server";
-import { and, desc, eq, gt, gte, lte, or, sql } from "drizzle-orm";
+import { and, desc, eq, gt, gte, inArray, isNull, lte, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import { learningActivitySessions, organizationMembers, organizations, teamFlexLicences, trainingAttestations } from "../../drizzle/schema";
 import { courseKeyToLabel, getCourseByKey, resolveCourseKey } from "../../shared/courseRegistry";
@@ -9,6 +10,7 @@ import { assertAccess, identityEmail, resolveVerifiedIdentity } from "../_core/a
 import { resolveAttemptAttribution } from "../teams/attemptAttribution";
 import { flexAccessActive, ownsFlexLicence } from "../teams/flexEligibility";
 import { flexAccessColumns, flexOwnership } from "../teams/flexOwnership";
+import { flexLicenceIsVisibleInManagerReport } from "../teams/flexReporting";
 import { getDb } from "../db";
 import { trackEvent } from "../analytics";
 import { managerEmailForContext, resolveManagedOrganization, type ManagerContext } from "../teams/resolveManagerOrganization";
@@ -32,8 +34,25 @@ const operatorReportInput = z.object({
 async function trainingTeam(ctx: ManagerContext, orgId?: number) {
   const team = await resolveManagedOrganization(ctx, { orgId });
   if (!team) throw new TRPCError({ code: "FORBIDDEN" });
-  const usTeam = team.province === "united-states" || team.billingType === "stripe-us-12m";
-  return { orgId: team.id, orgName: team.name, usTeam, managerEmail: managerEmailForContext(ctx) };
+  const usTeam = isUsTeamOrganization(team);
+  // One current pass cannot extend another operator’s reporting window. Only
+  // a recurring or Canadian organization may use the historical unfiltered view.
+  let reportPassIds: number[] | undefined;
+  if (usTeam && (team.billingType === "course-pass" || team.tier === "course-pass")) {
+    const db = await getDb();
+    if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
+    const now = new Date();
+    const passes = await db.select({
+      id: teamFlexLicences.id, status: teamFlexLicences.status,
+      accessEndsAt: teamFlexLicences.accessEndsAt, reportingEndsAt: teamFlexLicences.reportingEndsAt,
+    }).from(teamFlexLicences).where(and(
+      eq(teamFlexLicences.organizationId, team.id), inArray(teamFlexLicences.status, ["active", "expired"]),
+      isNull(teamFlexLicences.revokedAt), isNull(teamFlexLicences.suspendedAt),
+      lte(teamFlexLicences.activatedAt, now), lte(teamFlexLicences.startsAt, now),
+    ));
+    reportPassIds = passes.filter(pass => flexLicenceIsVisibleInManagerReport(pass, now)).map(pass => pass.id);
+  }
+  return { orgId: team.id, orgName: team.name, usTeam, reportPassIds, managerEmail: managerEmailForContext(ctx) };
 }
 
 function teamTrainingSummary(sessions: Parameters<typeof summarizeTrainingSessions>[0], usTeam: boolean) {
@@ -79,21 +98,24 @@ async function resolveTrainingOwnership(email: string, userId: number | null, co
     province: organizations.province, billingType: organizations.billingType,
   })
     .from(organizationMembers).innerJoin(organizations, eq(organizations.id, organizationMembers.orgId))
-    .where(and(eq(organizationMembers.email, email), eq(organizationMembers.role, "operator"), eq(organizationMembers.status, "assigned"), or(eq(organizations.status, "active"), eq(organizations.status, "past_due")), gt(organizations.termEnd, now))).limit(10);
-  // A separate purchase can authorize study while the team is on hold.
-  // Attribute US training only to a single, currently eligible employer.
-  if (annualRows.some(row => row.province === "united-states" || row.billingType === "stripe-us-12m")) {
+    .where(and(eq(organizationMembers.email, email), eq(organizationMembers.role, "operator"), eq(organizationMembers.status, "assigned"), or(eq(organizations.status, "active"), eq(organizations.status, "past_due")), gt(organizations.termEnd, now)));
+  const operator = { userId, email };
+  const flexRows = await db.select({ id: teamFlexLicences.id, organizationId: teamFlexLicences.organizationId,
+    province: organizations.province, ...flexAccessColumns() })
+    .from(teamFlexLicences).innerJoin(organizations, eq(organizations.id, teamFlexLicences.organizationId))
+    .where(and(eq(teamFlexLicences.status, "active"), flexOwnership(operator)));
+  const matchingPasses = flexRows.filter(row => ownsFlexLicence(row, operator) && flexAccessActive(row, now) &&
+    resolveCourseKey(row.courseKey)?.courseKey === courseKey);
+  // Resolve shared WPI overlaps before the Canadian legacy assignment fallback.
+  // A separate purchase, subscription or second employer makes attribution private.
+  if (annualRows.some(isUsTeamOrganization) || matchingPasses.some(isUsTeamOrganization)) {
     const owner = await resolveAttemptAttribution({ userId, studentEmail: email }, courseKey, now, db);
     return { orgId: owner.orgId, organizationMemberId: owner.organizationMemberId, teamFlexLicenceId: owner.flexLicenceId };
   }
   for (const row of annualRows) {
     if (assignedAnnualCourseKeys(row.courseKey, row.courseKeys).includes(courseKey)) return { orgId: row.orgId, organizationMemberId: row.memberId, teamFlexLicenceId: null };
   }
-  const operator = { userId, email };
-  const flexRows = await db.select({ id: teamFlexLicences.id, organizationId: teamFlexLicences.organizationId, ...flexAccessColumns() })
-    .from(teamFlexLicences).where(and(eq(teamFlexLicences.status, "active"), flexOwnership(operator)));
-  const flex = flexRows.find(row => ownsFlexLicence(row, operator) && flexAccessActive(row, now) &&
-    resolveCourseKey(row.courseKey)?.courseKey === courseKey);
+  const [flex] = matchingPasses;
   return flex ? { orgId: flex.organizationId, organizationMemberId: null, teamFlexLicenceId: flex.id } : { orgId: null, organizationMemberId: null, teamFlexLicenceId: null };
 }
 
@@ -107,9 +129,10 @@ async function ownedSession(sessionKey: string, email: string) {
 
 const heartbeatInput = z.object({ sessionKey: z.string().uuid(), sequence: z.number().int().positive().max(1_000_000), activeSeconds: z.number().int().min(0).max(45), unitsCompleted: z.number().int().min(0).max(1_000_000).default(0), topic: z.string().trim().max(128).optional(), score: z.number().int().min(0).max(1_000_000).optional(), total: z.number().int().positive().max(1_000_000).optional() });
 
-async function sessionsFor(db: NonNullable<Awaited<ReturnType<typeof getDb>>>, email: string, from: Date, to: Date, courseKey?: string, orgId?: number) {
+async function sessionsFor(db: NonNullable<Awaited<ReturnType<typeof getDb>>>, email: string, from: Date, to: Date, courseKey?: string, orgId?: number, reportPassIds?: number[]) {
   const rows = await db.select().from(learningActivitySessions).where(and(
     eq(learningActivitySessions.studentEmail, email), gt(learningActivitySessions.activeSeconds, 0), gte(learningActivitySessions.startedAt, from), lte(learningActivitySessions.startedAt, to),
+    reportPassIds && inArray(learningActivitySessions.teamFlexLicenceId, reportPassIds),
     ...(courseKey ? [eq(learningActivitySessions.courseKey, courseKey)] : []), ...(orgId != null ? [eq(learningActivitySessions.orgId, orgId)] : []),
   )).orderBy(desc(learningActivitySessions.startedAt)).limit(10_001);
   try { return requireCompleteSessionSet(rows); } catch (error) { throw new TRPCError({ code: "PAYLOAD_TOO_LARGE", message: error instanceof Error ? error.message : "Choose a shorter reporting period." }); }
@@ -173,11 +196,16 @@ export const trainingRouter = router({
     return { csv: sessionsToCsv(sessions), filename: `echelon-training-hours-${from.toISOString().slice(0, 10)}-${to.toISOString().slice(0, 10)}.csv` };
   }),
   managerSummary: publicProcedure.input(managerPeriodInput).query(async ({ ctx, input }) => {
-    const { orgId, orgName, usTeam } = await trainingTeam(ctx, input?.orgId); const db = await getDb(); if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" }); const { from, to } = periodBounds(input);
-    const grouped = await db.select({ operatorEmail: learningActivitySessions.studentEmail, courseKey: learningActivitySessions.courseKey, activeSeconds: sql<number>`COALESCE(SUM(${learningActivitySessions.activeSeconds}), 0)`, sessionCount: sql<number>`COUNT(*)`, latestAt: sql<Date>`MAX(${learningActivitySessions.startedAt})` }).from(learningActivitySessions).where(and(eq(learningActivitySessions.orgId, orgId), gt(learningActivitySessions.activeSeconds, 0), gte(learningActivitySessions.startedAt, from), lte(learningActivitySessions.startedAt, to))).groupBy(learningActivitySessions.studentEmail, learningActivitySessions.courseKey);
+    const { orgId, orgName, usTeam, reportPassIds } = await trainingTeam(ctx, input?.orgId); const db = await getDb(); if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" }); const { from, to } = periodBounds(input);
+    const sessionScope = and(
+      eq(learningActivitySessions.orgId, orgId), gt(learningActivitySessions.activeSeconds, 0),
+      gte(learningActivitySessions.startedAt, from), lte(learningActivitySessions.startedAt, to),
+      reportPassIds && inArray(learningActivitySessions.teamFlexLicenceId, reportPassIds),
+    );
+    const grouped = await db.select({ operatorEmail: learningActivitySessions.studentEmail, courseKey: learningActivitySessions.courseKey, activeSeconds: sql<number>`COALESCE(SUM(${learningActivitySessions.activeSeconds}), 0)`, sessionCount: sql<number>`COUNT(*)`, latestAt: sql<Date>`MAX(${learningActivitySessions.startedAt})` }).from(learningActivitySessions).where(sessionScope).groupBy(learningActivitySessions.studentEmail, learningActivitySessions.courseKey);
     type ManagerOperatorRow = { operatorEmail: string; courseKey: string; courseName: string; activeSeconds: number; sessionCount: number; latestAt: Date | null; hasActivity: boolean };
     const operatorMap = new Map<string, ManagerOperatorRow>(grouped.map((row) => [`${normalizeEmail(row.operatorEmail)}\u0000${row.courseKey}`, { operatorEmail: normalizeEmail(row.operatorEmail), courseKey: row.courseKey, courseName: courseKeyToLabel(row.courseKey), activeSeconds: Number(row.activeSeconds), sessionCount: Number(row.sessionCount), latestAt: row.latestAt ? new Date(row.latestAt) : null, hasActivity: true }]));
-    const annual = await db.select({ email: organizationMembers.email, courseKey: organizationMembers.courseKey, courseKeys: organizationMembers.courseKeys }).from(organizationMembers).where(and(eq(organizationMembers.orgId, orgId), eq(organizationMembers.role, "operator"), eq(organizationMembers.status, "assigned")));
+    const annual = reportPassIds ? [] : await db.select({ email: organizationMembers.email, courseKey: organizationMembers.courseKey, courseKeys: organizationMembers.courseKeys }).from(organizationMembers).where(and(eq(organizationMembers.orgId, orgId), eq(organizationMembers.role, "operator"), eq(organizationMembers.status, "assigned")));
     let unassignedOperatorCount = 0;
     for (const member of annual) {
       const assignments = assignedAnnualCourseKeys(member.courseKey, member.courseKeys);
@@ -187,6 +215,7 @@ export const trainingRouter = router({
     const now = new Date();
     const coursePassOperators = await db.select({ email: teamFlexLicences.invitedEmail, courseKey: teamFlexLicences.courseKey }).from(teamFlexLicences).where(and(
       eq(teamFlexLicences.organizationId, orgId),
+      reportPassIds && inArray(teamFlexLicences.id, reportPassIds),
       eq(teamFlexLicences.status, "active"),
       lte(teamFlexLicences.startsAt, now),
       or(gte(teamFlexLicences.reportingEndsAt, now), gte(teamFlexLicences.accessEndsAt, now)),
@@ -199,27 +228,30 @@ export const trainingRouter = router({
       const key = `${operatorEmail}\u0000${courseKey}`;
       if (!operatorMap.has(key)) operatorMap.set(key, { operatorEmail, courseKey, courseName: courseKeyToLabel(courseKey), activeSeconds: 0, sessionCount: 0, latestAt: null, hasActivity: false });
     }
-    const activity = await db.select({ activityType: learningActivitySessions.activityType, activeSeconds: sql<number>`COALESCE(SUM(${learningActivitySessions.activeSeconds}), 0)`, sessionCount: sql<number>`COUNT(*)` }).from(learningActivitySessions).where(and(eq(learningActivitySessions.orgId, orgId), gt(learningActivitySessions.activeSeconds, 0), gte(learningActivitySessions.startedAt, from), lte(learningActivitySessions.startedAt, to))).groupBy(learningActivitySessions.activityType);
+    const activity = await db.select({ activityType: learningActivitySessions.activityType, activeSeconds: sql<number>`COALESCE(SUM(${learningActivitySessions.activeSeconds}), 0)`, sessionCount: sql<number>`COUNT(*)` }).from(learningActivitySessions).where(sessionScope).groupBy(learningActivitySessions.activityType);
     const operators = [...operatorMap.values()].sort((a, b) => (b.latestAt?.getTime() ?? 0) - (a.latestAt?.getTime() ?? 0) || a.operatorEmail.localeCompare(b.operatorEmail));
     return { orgId, orgName, usTeam, from, to, operators, unassignedOperatorCount, activeSeconds: operators.reduce((total, item) => total + item.activeSeconds, 0), sessionCount: operators.reduce((total, item) => total + item.sessionCount, 0), byActivity: activity.map((item) => ({ activityType: item.activityType, label: ACTIVITY_LABELS[item.activityType], activeSeconds: Number(item.activeSeconds), sessionCount: Number(item.sessionCount) })) };
   }),
   managerOperatorReport: publicProcedure.input(operatorReportInput).query(async ({ ctx, input }) => {
-    const { orgId, usTeam } = await trainingTeam(ctx, input.orgId); const db = await getDb(); if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" }); const { from, to } = periodBounds(input); const email = normalizeEmail(input.operatorEmail); const courseKey = canonicalCourseKey(input.courseKey);
-    const sessions = await sessionsFor(db, email, from, to, courseKey, orgId); const [member] = await db.select({ name: organizationMembers.name }).from(organizationMembers).where(and(eq(organizationMembers.orgId, orgId), eq(organizationMembers.email, email))).limit(1);
-    const attestations = await db.select().from(trainingAttestations).where(and(eq(trainingAttestations.orgId, orgId), eq(trainingAttestations.operatorEmail, email), eq(trainingAttestations.courseKey, courseKey))).orderBy(desc(trainingAttestations.signedAt)).limit(20);
+    const { orgId, usTeam, reportPassIds } = await trainingTeam(ctx, input.orgId); const db = await getDb(); if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" }); const { from, to } = periodBounds(input); const email = normalizeEmail(input.operatorEmail); const courseKey = canonicalCourseKey(input.courseKey);
+    const sessions = await sessionsFor(db, email, from, to, courseKey, orgId, reportPassIds); const [member] = await db.select({ name: organizationMembers.name }).from(organizationMembers).where(and(eq(organizationMembers.orgId, orgId), eq(organizationMembers.email, email))).limit(1);
+    const attestations = await db.select().from(trainingAttestations).where(and(eq(trainingAttestations.orgId, orgId), reportPassIds && inArray(trainingAttestations.teamFlexLicenceId, reportPassIds), eq(trainingAttestations.operatorEmail, email), eq(trainingAttestations.courseKey, courseKey))).orderBy(desc(trainingAttestations.signedAt)).limit(20);
     return { orgId, usTeam, operatorEmail: email, operatorName: member?.name ?? null, courseKey, from, to, ...teamTrainingSummary(sessions, usTeam), sessions, attestations };
   }),
   managerCsv: publicProcedure.input(operatorReportInput).query(async ({ ctx, input }) => {
-    const { orgId, managerEmail } = await trainingTeam(ctx, input.orgId); const db = await getDb(); if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" }); const { from, to } = periodBounds(input); const email = normalizeEmail(input.operatorEmail); const courseKey = canonicalCourseKey(input.courseKey); const sessions = await sessionsFor(db, email, from, to, courseKey, orgId);
+    const { orgId, managerEmail, reportPassIds } = await trainingTeam(ctx, input.orgId); const db = await getDb(); if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" }); const { from, to } = periodBounds(input); const email = normalizeEmail(input.operatorEmail); const courseKey = canonicalCourseKey(input.courseKey); const sessions = await sessionsFor(db, email, from, to, courseKey, orgId, reportPassIds);
     await trackEvent("training_hours_exported", { email: managerEmail, examType: courseKey, orgId, extra: { audience: "manager", sessionCount: sessions.length } });
     return { csv: sessionsToCsv(sessions), filename: `${email.replace(/[^a-z0-9]+/gi, "-")}-training-hours.csv` };
   }),
   attest: publicProcedure.input(operatorReportInput.extend({ providerName: z.string().trim().min(2).max(200).default("Echelon Institute"), instructorName: z.string().trim().min(2).max(200), instructorContact: z.string().trim().min(3).max(320), learningObjectives: z.string().trim().min(10).max(2000), signedByName: z.string().trim().min(2).max(200), signedRole: z.string().trim().min(2).max(100), signerAuthority, structuredAndJobRelatedConfirmed: z.literal(true), confirmed: z.literal(true) })).mutation(async ({ ctx, input }) => {
-    const { orgId, usTeam, managerEmail } = await trainingTeam(ctx, input.orgId);
+    const { orgId, usTeam, managerEmail, reportPassIds } = await trainingTeam(ctx, input.orgId);
     if (usTeam && input.signerAuthority !== "manager_acknowledgement") {
       throw new TRPCError({ code: "BAD_REQUEST", message: "US records support a manager acknowledgment of study activity only." });
     }
-    const db = await getDb(); if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" }); const { from, to } = periodBounds(input); const email = normalizeEmail(input.operatorEmail); const courseKey = canonicalCourseKey(input.courseKey); const sessions = (await sessionsFor(db, email, from, to, courseKey, orgId)).reverse();
+    const db = await getDb(); if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" }); const { from, to } = periodBounds(input); const email = normalizeEmail(input.operatorEmail); const courseKey = canonicalCourseKey(input.courseKey); const sessions = (await sessionsFor(db, email, from, to, courseKey, orgId, reportPassIds)).reverse();
+    if (reportPassIds && new Set(sessions.map(row => row.teamFlexLicenceId)).size > 1) {
+      throw new TRPCError({ code: "BAD_REQUEST", message: "Choose dates within one Course Pass for each signed acknowledgment." });
+    }
     if (!sessions.length) throw new TRPCError({ code: "BAD_REQUEST", message: "There is no platform-recorded study activity in this period." }); const [member] = await db.select({ id: organizationMembers.id, name: organizationMembers.name }).from(organizationMembers).where(and(eq(organizationMembers.orgId, orgId), eq(organizationMembers.email, email))).limit(1); const summary = teamTrainingSummary(sessions, usTeam); const reportId = randomUUID(); const signedAt = new Date(); const attestationKind = input.signerAuthority === "manager_acknowledgement" ? "manager_acknowledgement" : "ojt_attestation"; const statement = attestationKind === "ojt_attestation" ? "The signer confirms this structured, job-related training record was reviewed under the stated authority. Echelon reports platform activity; final acceptance remains with the employer and regulator." : "The signer acknowledges reviewing this platform-recorded study activity. This acknowledgement is not an OJT attestation or regulatory approval.";
     const snapshot = trainingSnapshotSchema.parse({ version: 1, reportId, orgId, operatorEmail: email, operatorName: member?.name ?? null, courseKey, courseName: courseKeyToLabel(courseKey), periodStart: from.toISOString(), periodEnd: to.toISOString(), summary, signedAt: signedAt.toISOString(), sessions: sessions.map((row) => ({ sessionKey: row.sessionKey, startedAt: row.startedAt.toISOString(), activeSeconds: row.activeSeconds, activityType: row.activityType, topic: row.topic, unitsCompleted: row.unitsCompleted, score: row.score, total: row.total })), providerName: input.providerName, instructorName: input.instructorName, instructorContact: input.instructorContact, learningObjectives: input.learningObjectives, signedByName: input.signedByName, signedByEmail: managerEmail, signedRole: input.signedRole, signerAuthority: input.signerAuthority, attestationKind, statement });
     // The legacy aggregate column is non-nullable. No Ontario credit is
@@ -231,7 +263,14 @@ export const trainingRouter = router({
   attestedReport: publicProcedure.input(z.object({ reportId: z.string().uuid() })).query(async ({ ctx, input }) => {
     const { email } = requireIdentity(ctx); const db = await getDb(); if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" }); const [record] = await db.select().from(trainingAttestations).where(eq(trainingAttestations.reportId, input.reportId)).limit(1); if (!record) throw new TRPCError({ code: "NOT_FOUND", message: "Signed training record not found." });
     let managerOrgId: number | null = null;
-    if (normalizeEmail(record.operatorEmail) !== email) { try { managerOrgId = (await trainingTeam(ctx, record.orgId)).orgId; } catch { /* deny non-manager users below */ } }
+    if (normalizeEmail(record.operatorEmail) !== email) {
+      try {
+        const team = await trainingTeam(ctx, record.orgId);
+        if (!team.reportPassIds || (record.teamFlexLicenceId !== null && team.reportPassIds.includes(record.teamFlexLicenceId))) {
+          managerOrgId = team.orgId;
+        }
+      } catch { /* deny non-manager users below */ }
+    }
     if (!canReadImmutableRecord(email, record.operatorEmail, record.orgId, managerOrgId)) throw new TRPCError({ code: "FORBIDDEN", message: "You do not have access to this signed training record." });
     try { return { snapshot: parseVerifiedTrainingSnapshot(record.snapshotJson, record.digestSha256), digestSha256: record.digestSha256 }; } catch { throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "This signed record failed its integrity check. Contact Echelon support." }); }
   }),

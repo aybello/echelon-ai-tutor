@@ -17,7 +17,10 @@ afterEach(async () => {
 async function fixture() {
   const t = initTRPC.create({ transformer: superjson });
   const router = t.router({
-    teamFlex: t.router({ checkoutOrganizations: t.procedure.input((input: unknown) => input).query(({ input }) => ({ input, rows: [] })) }),
+    teamFlex: t.router({
+      checkoutOrganizations: t.procedure.input((input: unknown) => input).query(({ input }) => ({ input, rows: [] })),
+      checkoutStatus: t.procedure.input((input: unknown) => input).query(({ input }) => ({ input, state: "processing" })),
+    }),
     usTeam: t.router({
       offer: t.procedure.query(() => ({ tiers: [] })),
       checkoutStatus: t.procedure.input((input: unknown) => input).query(() => ({ state: "pending" })),
@@ -69,6 +72,20 @@ describe("application tRPC owner-read transport privacy", () => {
     expect(requests.map(r => r.method)).toEqual(["POST", "POST"]);
     expect(requests.every(r => !r.url.includes(sessionId))).toBe(true);
     expect(requests.find(r => r.url.includes("checkoutStatus"))?.body).toContain(sessionId);
+  });
+
+  it("isolates each Course Pass checkout reference in an authenticated POST body for both sites", async () => {
+    const { client, requests } = await fixture();
+    const orders = [{ orderId: 8517, sessionId: "cs_test_FlexUS" }, { orderId: 7941, sessionId: "cs_test_FlexCA" }];
+    const results = await Promise.all(orders.map(order => client.query("teamFlex.checkoutStatus", order)));
+    expect(results).toEqual(orders.map(input => ({ input, state: "processing" })));
+    expect(requests).toHaveLength(2);
+    for (const order of orders) {
+      const request = requests.find(r => r.body?.includes(order.sessionId))!;
+      expect(request).toMatchObject({ method: "POST", credentials: "include" });
+      expect(request.body).toContain(String(order.orderId));
+      expect(request.url).not.toMatch(/input=|cs_test|orderId|sessionId/);
+    }
   });
 
   it("preserves ordinary query and mutation methods and does not enable POST for unrelated reads", async () => {

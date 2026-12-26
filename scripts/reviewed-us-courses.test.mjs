@@ -42,8 +42,18 @@ for (const key of Object.keys(review)) {
         assert.match(row.question, /8-inch.*3 ft\/s/);
         assert.equal(correctAnswer, Math.round(0.785 * (8 / 12) ** 2 * 3 * 7.48 * 60) + ' gpm');
       }
-      const calculation = flow ? { calculationExpression: '0.785*(8/12)*(8/12)*3*7.48*60',
-        unit: 'gpm', decimalPlaces: 0, formula: JSON.parse(row.steps)[0].c } : {};
+      // These corrected cases have new inputs. Recalculate from the actual
+      // worked steps, including where the original answer happened to match.
+      const revised = key === 'abc-water-distribution' && [207, 210, 229, 235].includes(raw.questionNum)
+        || key === 'mn-water-supply' && [230, 231, 236, 241, 245].includes(raw.questionNum);
+      const calculation = {};
+      if (flow || revised) {
+        const [formula, expression] = JSON.parse(row.steps);
+        const [, decimals = '', unit] = /^[0-9,]+(?:\.(\d+))? (.+)$/.exec(correctAnswer);
+        calculation.calculationExpression = flow ? '0.785*(8/12)*(8/12)*3*7.48*60'
+          : expression.c.replaceAll('×', '*').replaceAll('÷', '/');
+        Object.assign(calculation, { unit, decimalPlaces: decimals.length, formula: formula.c });
+      }
       return { ...row, ...calculation, options, correctAnswer, optionA: options[0], optionB: options[1],
         optionC: options[2], optionD: options[3] };
     });

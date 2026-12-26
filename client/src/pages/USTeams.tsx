@@ -15,7 +15,7 @@ import "@/components/USTeamPlanner.css";
 export default function USTeams() {
   usePageMeta({ ...US_DOCUMENTS.teams, path: "/us/teams" });
   const query = trpc.usTeam.offer.useQuery(undefined, { retry: false, refetchOnWindowFocus: false });
-  const offer = !query.isError && query.data?.tiers?.length ? query.data : null;
+  const offer = !query.isError && (query.data?.tiers?.length || query.data?.flex?.length) ? query.data : null;
 
   // Preserve old links even if the available buying path has changed.
   useEffect(() => {

@@ -25,6 +25,8 @@ import {
 } from "../../server/commercialAvailability.ts";
 
 import { loadPackage } from "../us-practice-250.mjs";
+import { loadPackage as loadDistributionPackage } from "../us-mn-abc-dist-500.mjs";
+import { loadPackage as loadPlainsPackage } from "../us-il-ks-500.mjs";
 import { loadPackage as loadStatePackage } from "../us-texas-pa-500.mjs";
 import { loadPackage as loadClass1Package } from "../us-class1-500.mjs";
 
@@ -65,6 +67,13 @@ export function sourceCatalogue() {
     const stages = targets.get(bank.key);
     assert.equal(stages?.at(-1).total, bank.live, bank.key);
     stages.push(bank);
+  }
+  const plains = loadPlainsPackage();
+  const distribution = loadDistributionPackage();
+  const independent = [...plains.banks, ...distribution.banks];
+  for (const bank of independent) {
+    assert(!targets.has(bank.key));
+    targets.set(bank.key, [bank]);
   }
   const reviews = JSON.parse(
     readFileSync("docs/us-launch/us-format-review-2026-12.json", "utf8")
@@ -187,8 +196,12 @@ export function sourceCatalogue() {
       practicePackageSha256: practice.packageSha256,
       class1PackageSha256: expansion.packageSha256,
       texasPaPackageSha256: states.packageSha256,
+      // Superseded insertion candidates, not the installed extension receipts.
+      // Count targets below are independent of installed-release provenance.
+      ilKsCandidatePackageSha256: plains.packageSha256,
+      mnAbcDistributionCandidatePackageSha256: distribution.packageSha256,
       practiceTargetOverrides: Object.fromEntries(
-        additions.map(bank => [bank.key, bank.total])
+        [...additions, ...independent].map(bank => [bank.key, bank.total])
       ),
       distinctMockLinks: routes.size,
       reviewedMockLinks: reviews.length,

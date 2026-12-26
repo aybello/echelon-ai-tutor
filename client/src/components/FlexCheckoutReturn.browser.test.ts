@@ -38,9 +38,7 @@ beforeAll(async () => {
   script = result.outputFiles[0].text;
   browser = await chromium.launch({
     headless: true,
-    ...(process.env.TEAMS_TEST_CHROMIUM
-      ? { executablePath: process.env.TEAMS_TEST_CHROMIUM }
-      : {}),
+    executablePath: process.env.TEAMS_TEST_CHROMIUM || process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
   });
 }, 30000);
 afterAll(async () => {
@@ -110,6 +108,18 @@ describe("Flex checkout return in a real browser", () => {
       });
     }
   );
+  it("keeps manual retries behind manager verification", async () => {
+    await journey({}, 390, async p => {
+      await p.getByText(/Sign in with the purchasing manager email to verify/).waitFor();
+      await p.getByRole("button", { name: "Check again" }).click();
+      await p.waitForFunction(() => (window as any).__calls.filter((call: any) => call.path === "teamFlex.checkoutIdentity").length > 1);
+      expect(await p.evaluate(() => (window as any).__calls.some((call: any) => call.path === "teamFlex.checkoutStatus"))).toBe(false);
+      await p.evaluate(() => Object.assign((window as any).__fixture, { email: "manager@echelon.test", state: "ready" }));
+      await p.getByRole("button", { name: "Check again" }).click();
+      await expect.poll(() => p.evaluate(() => (window as any).__ready)).toEqual([41]);
+    });
+  });
+
   it("distinguishes paid-but-processing setup and never invites a second purchase", async () => {
     await journey(
       { email: "manager@echelon.test", state: "processing" },

@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Activity, Clock, Target, TrendingUp, UserCheck, Mail } from "lucide-react";
 import { trpc } from "@/lib/trpc";
+import { courseKeyToLabel } from "@shared/courseRegistry";
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; icon: typeof Activity }> = {
   active: { label: "Activated", color: "bg-emerald-100 text-emerald-800", icon: Activity },
@@ -45,7 +46,7 @@ function formatCourseKey(key: string): string {
     .replace("Ww", "WW");
 }
 
-export function FlexProgressDashboard({ orgId }: { orgId: number }) {
+export function FlexProgressDashboard({ orgId, usFlex = false }: { orgId: number; usFlex?: boolean }) {
   const progressQuery = trpc.teamFlex.getFlexProgress.useQuery({ orgId }, {
     retry: false,
     refetchInterval: 60_000, // Refresh every minute
@@ -62,7 +63,10 @@ export function FlexProgressDashboard({ orgId }: { orgId: number }) {
   }
 
   if (data.length === 0) {
-    return null; // No Flex licences to show progress for
+    return usFlex ? <p role="status" className="mt-6 rounded-xl border border-slate-200 bg-white p-5 text-sm text-slate-700">
+      {progressQuery.isLoading ? "Loading Course Pass progress…" :
+        "No Course Pass activity is available to report. Check invitations and reporting dates under Operators and access."}
+    </p> : null;
   }
 
   const now = new Date();
@@ -145,7 +149,7 @@ export function FlexProgressDashboard({ orgId }: { orgId: number }) {
                       </div>
                     </td>
                     <td className="py-3 pr-4 font-medium text-slate-800">
-                      {formatCourseKey(row.courseKey)}
+                      {usFlex ? courseKeyToLabel(row.courseKey) : formatCourseKey(row.courseKey)}
                     </td>
                     <td className="py-3 pr-4">
                       <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium ${config.color}`}>

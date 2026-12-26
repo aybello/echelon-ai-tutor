@@ -23,7 +23,7 @@ const adapter = vi.hoisted(() => ({
 }));
 vi.mock("../commercialAvailability", async importOriginal => ({
   ...await importOriginal<typeof import("../commercialAvailability")>(),
-  US_TEAM_COMMERCE_ENABLED: true, US_TEAM_TAX_POLICY: "stripe-automatic", canSellUsTeamTier: adapter.offer,
+  US_TEAM_COMMERCE_ENABLED: true, US_TEAM_SIX_MONTH_ENABLED: true, US_TEAM_TAX_POLICY: "stripe-automatic", canSellUsTeamTier: adapter.offer,
 }));
 vi.mock("../email", async importOriginal => ({
   ...await importOriginal<typeof import("../email")>(),
@@ -55,14 +55,15 @@ let handler: (req: Request, res: Response) => Promise<unknown>;
 let db: NonNullable<Awaited<ReturnType<typeof getDb>>>;
 const eventIds = new Set<string>();
 const fixture = usTeamFixture();
+const six = usTeamFixture("all-access", 10, 6);
 const { input, session, metadata, price } = fixture;
 const caller = (email: string | null, host = "echelonpass.com") => stripeRouter.createCaller({
   user: null, studentEmail: email, req: { headers: { host, origin: "https://" + host } }, res: {},
 } as TrpcContext);
 const owner = caller(input.managerEmail);
-const status = (studentEmail: string | null) => usTeamRouter.createCaller({
+const status = (studentEmail: string | null, sessionId = session.id) => usTeamRouter.createCaller({
   user: null, studentEmail, req: { headers: { host: "echelonpass.com" } }, res: { setHeader: vi.fn() },
-} as unknown as TrpcContext).checkoutStatus({ sessionId: session.id });
+} as unknown as TrpcContext).checkoutStatus({ sessionId });
 const eventId = () => "evt_" + randomUUID();
 
 async function deliver(type: string, object: unknown, id = eventId(), valid = true) {
@@ -73,7 +74,7 @@ async function deliver(type: string, object: unknown, id = eventId(), valid = tr
   await handler({ body: Buffer.from(payload), headers: { "stripe-signature": signature } } as unknown as Request, res);
   return res.statusCode;
 }
-const orgRows = () => db.select().from(organizations).where(eq(organizations.stripeSubscriptionId, fixture.sub.id));
+const orgRows = (subscriptionId = fixture.sub.id) => db.select().from(organizations).where(eq(organizations.stripeSubscriptionId, subscriptionId));
 function live(term: ReturnType<typeof fixture.term>) {
   adapter.sub.mockResolvedValue(term.sub);
   adapter.invoice.mockResolvedValue(term.invoice);
@@ -102,13 +103,13 @@ describe.skipIf(!enabled)("US employer signed checkout to actual course access",
     vi.useRealTimers();
     vi.unstubAllEnvs();
     if (!db) return;
-    for (const org of await orgRows()) {
+    for (const org of [...await orgRows(), ...await orgRows(six.sub.id)]) {
       await db.delete(organizationMembers).where(eq(organizationMembers.orgId, org.id));
       await db.delete(organizationTermUsage).where(eq(organizationTermUsage.orgId, org.id));
       await db.delete(stripeEventLog).where(eq(stripeEventLog.orgId, org.id));
       await db.delete(organizations).where(eq(organizations.id, org.id));
     }
-    await db.delete(stripeEventLog).where(inArray(stripeEventLog.stripeEventId, [...eventIds, metadata.us_team_order]));
+    await db.delete(stripeEventLog).where(inArray(stripeEventLog.stripeEventId, [...eventIds, metadata.us_team_order, six.metadata.us_team_order]));
   });
 
   it("enforces region, sign-in, inventory and term before Stripe", async () => {
@@ -262,5 +263,69 @@ describe.skipIf(!enabled)("US employer signed checkout to actual course access",
     expect(await deliver(paid, renewal.invoice)).toBe(200);
     expect((await orgRows())[0].status).toBe("cancelled");
     expect((await db.select().from(organizationMembers).where(eq(organizationMembers.orgId, org.id)))[0].status).toBe("revoked");
+  }, 30000);
+
+  it("grants and renews US All Streams on six-month invoices and suspends the reversed term", async () => {
+    vi.useRealTimers();
+    resetTeamPriceCache();
+    const buyer = caller(six.input.managerEmail);
+    const order = { ...six.input, expectedTotalBeforeTaxCents: 424710 };
+    const read = () => orgRows(six.sub.id);
+    adapter.priceList.mockResolvedValue({ data: [six.price] });
+    adapter.price.mockResolvedValue(six.price);
+    adapter.checkout.mockResolvedValue(six.session);
+    adapter.session.mockResolvedValue(six.session);
+    adapter.sessions.mockResolvedValue({ data: [six.session], has_more: false });
+    live(six);
+    await expect(buyer.createTeamCheckout(six.input)).rejects.toMatchObject({ code: "CONFLICT" });
+    await expect(buyer.createTeamCheckout(order)).resolves.toEqual({ url: six.session.url });
+    expect(adapter.checkout.mock.lastCall![0]).toMatchObject({
+      currency: "usd", automatic_tax: { enabled: true }, line_items: [{ price: six.price.id, quantity: 10 }],
+      metadata: six.metadata, subscription_data: { metadata: six.metadata },
+    });
+    six.session.status = "complete";
+    six.session.payment_status = "paid";
+    expect(await deliver("checkout.session.completed", six.session)).toBe(200);
+    expect(await deliver("customer.subscription.created", six.sub)).toBe(200);
+    expect(await read()).toHaveLength(0);
+    const paid = "invoice.payment_succeeded";
+    six.line.parent.subscription_item_details.proration = true;
+    expect(await deliver(paid, six.invoice)).toBe(503);
+    expect(await read()).toHaveLength(0);
+    six.line.parent.subscription_item_details.proration = false;
+    const id = eventId();
+    expect(await deliver(paid, six.invoice, id)).toBe(200);
+    expect(await deliver(paid, six.invoice, id)).toBe(200);
+    const rows = await read();
+    expect(rows).toHaveLength(1);
+    const org = rows[0];
+    expect(org).toMatchObject({ province: "united-states", tier: "all-access", billingType: "stripe-us-6m",
+      seatsTotal: 10, status: "active", termStart: new Date(six.start * 1000), termEnd: new Date(six.end * 1000) });
+    expect(await status(six.input.managerEmail, six.session.id)).toEqual({ state: "ready", orgId: org.id });
+    expect(adapter.receipt).toHaveBeenLastCalledWith(expect.objectContaining({
+      amountFormatted: "US$4501.93", tierLabel: expect.stringContaining("every six months"),
+    }));
+    await expect(buyer.updateTeamSeats({ orgId: org.id, seats: 11 })).rejects.toThrow();
+    await runUsTeamLearnerChecks(db, org);
+
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime((six.end + 60) * 1000);
+    const renewal = six.term(six.end, false);
+    live(renewal);
+    renewal.sub.status = "past_due";
+    expect(await deliver("invoice.payment_failed", renewal.invoice)).toBe(200);
+    expect((await read())[0]).toMatchObject({ status: "past_due", termEnd: org.termEnd });
+    renewal.sub.status = "active";
+    expect(await deliver(paid, renewal.invoice)).toBe(200);
+    expect((await read())[0]).toMatchObject({ status: "active", billingType: "stripe-us-6m",
+      termStart: org.termEnd, termEnd: new Date(renewal.end * 1000) });
+    renewal.charge.refunded = true;
+    renewal.charge.amount_refunded = six.total;
+    expect(await deliver("charge.refunded", renewal.charge)).toBe(200);
+    expect((await read())[0].status).toBe("past_due");
+    expect(await deliver(paid, renewal.invoice)).toBe(503);
+    renewal.sub.status = "canceled";
+    expect(await deliver("customer.subscription.deleted", renewal.sub)).toBe(200);
+    expect((await read())[0].status).toBe("cancelled");
   }, 30000);
 });

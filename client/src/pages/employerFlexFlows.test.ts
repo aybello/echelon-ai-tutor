@@ -193,6 +193,54 @@ describe("manager product terms and existing server contracts", () => {
     const renderedKeys = [...html.matchAll(/id="assign-course-([^"]+)"/g)].map(match => match[1]);
     expect(renderedKeys).toEqual(allowedCourseKeys.filter(key => key === "wpi-class1-water" || key === "wpi-class4-water"));
   });
+  it.each(["stripe-us-12m", "stripe-us-6m"])("keeps %s seat assignment and owner billing separate from US Flex", billingType => {
+    state.overview = { ...state.overview, province: "united-states", billingType, isPrimaryOwner: true, allowedCourseKeys: ["us-texas-class-d-water"] };
+    state.renderDialogs = true;
+    const html = renderManager();
+    expect(html).toContain(billingType === "stripe-us-6m" ? "billed every 6 months" : "Annual access");
+    expect(html).toContain("Current term ends");
+    expect(html).toContain('id="assign-course-us-texas-class-d-water"');
+    expect(html).toContain("Manage Billing");
+    expect(html).toContain("Request additional seats");
+    expect(html).not.toContain("Add Seats");
+    expect(html).not.toContain("Flex study report");
+    expect(html).not.toContain("Course assignment and study reminders are unavailable");
+    expect(state.queries.some(q => q.procedure === "listLicences")).toBe(false);
+    if (billingType === "stripe-us-6m") expect(html).not.toContain("Annual");
+    state.overview.isPrimaryOwner = false;
+    state.overview.stripeSubscriptionId = null;
+    expect(renderManager()).not.toContain("Manage Billing");
+  });
+  it("disables US six-month assignments for an expired term or unsupported stream", () => {
+    state.overview = { ...state.overview, province: "united-states", billingType: "stripe-us-6m", tier: "stream-water" };
+    expect(renderManager()).toContain("Course assignment and study reminders are unavailable");
+    state.overview.tier = "all-access";
+    state.overview.termEnd = new Date("2026-10-01");
+    const expired = renderManager();
+    expect(expired).toContain("Course assignment and study reminders are unavailable");
+    expect(expired).toContain("Term ended");
+    expect(expired).not.toContain("ends in -");
+  });
+  it("shows US Flex inventory, invitations, reports and top-up without subscription controls", () => {
+    state.overview = { ...state.overview, province: "united-states", tier: "course-pass",
+      billingType: "course-pass", seatsTotal: 0, isPrimaryOwner: true, stripeSubscriptionId: null };
+    state.licences = [{ ...assigned(73, "unused"), courseKey: "us-texas-class-d-water" }];
+    state.renderDialogs = true;
+    const html = renderManager();
+    expect(html).toContain("Texas Class D Water");
+    expect(html).toContain("Bulk onboard");
+    expect(html).toContain("Invite");
+    expect(html).toContain("Flex study report");
+    expect(html).toContain("Buy more Course Passes");
+    expect(html).toContain('href="/us/teams?plan=flex#team-plans"');
+    for (const text of ["Annual access", "Assign Seat", "Manage Billing", "Request additional seats", "Renews", "Add Seats", "License renewals", "wpi-class1-water-coll"]) {
+      expect(html).not.toContain(text);
+    }
+    expect(state.queries).toContainEqual(expect.objectContaining({ namespace: "teamFlex", procedure: "listLicences", input: { orgId: 7 } }));
+    for (const q of state.queries.filter(q => q.procedure === "listMembers" || q.namespace === "orgIntel")) {
+      expect(q.options.enabled).toBe(false);
+    }
+  });
   it("shows six-month billing to a manager with All Streams and Flex", () => {
     state.overview = { ...state.overview, billingType: "stripe-6m" };
     state.licences = [assigned()];

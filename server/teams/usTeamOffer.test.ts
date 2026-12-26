@@ -15,6 +15,8 @@ vi.mock("../db", () => ({
 vi.mock("../commercialAvailability", async original => ({
   ...await original<typeof import("../commercialAvailability")>(),
   US_TEAM_COMMERCE_ENABLED: true,
+  US_TEAM_FLEX_ENABLED: true,
+  US_TEAM_SIX_MONTH_ENABLED: true,
   US_TEAM_TAX_POLICY: "stripe-automatic",
 }));
 
@@ -30,13 +32,20 @@ describe("US employer inventory", () => {
     const ctx = { user: null, studentEmail: null, req: { headers: { host: "echelonpass.com" } },
       res: { setHeader: vi.fn() } } as unknown as TrpcContext;
     const buyer = usTeamRouter.createCaller(ctx);
-    expect((await buyer.offer())?.tiers).toEqual(Object.keys(US_TEAM_LIBRARY));
+    const complete = await buyer.offer();
+    expect(complete?.tiers).toEqual(Object.keys(US_TEAM_LIBRARY));
+    expect(complete?.sixMonth).toBe(true);
+    expect(complete?.flex).toHaveLength(155);
     const db = (await (await import("../db")).getDb())!;
     const ny = "ny-water-treatment";
     expect(await currentUsTeamKeys("stream-water", db)).toContain(ny);
     counts.find(c => c.bankKey === getCourseByKey(ny)!.questionBankKey)!.questionCount--;
     expect(await currentUsTeamKeys("stream-water", db)).not.toContain(ny);
-    expect((await buyer.offer())?.tiers).toEqual(["stream-wastewater", "stream-water-dist", "stream-wastewater-coll"]);
+    const partial = await buyer.offer();
+    expect(partial?.tiers).toEqual(["stream-wastewater", "stream-water-dist", "stream-wastewater-coll"]);
+    expect(partial?.sixMonth).toBe(false);
+    expect(partial?.flex).toHaveLength(154);
+    expect(partial?.flex.map(line => line.courseKey)).not.toContain(ny);
     vi.stubEnv("US_WASTEWATER_RELEASE", "unapproved");
     expect((await buyer.offer())?.tiers).toEqual(["stream-water-dist"]);
     expect(await currentUsTeamKeys("class1", db)).toEqual([]);
