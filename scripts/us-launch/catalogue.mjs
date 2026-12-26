@@ -25,11 +25,25 @@ import {
 } from "../../server/commercialAvailability.ts";
 
 import { loadPackage } from "../us-practice-250.mjs";
+import { loadPackage as loadClass1Package } from "../us-class1-500.mjs";
 
 // A full-length mock can fit in a pool that is still short of the practice
 // commitment. This release check never controls course visibility or access.
 const practiceTarget = 250;
 const transition = Date.parse("2027-01-01T06:00:00Z");
+
+// A snapshot can precede both releases, include the first, or already
+// contain the full expansion. Never fill an unexplained gap by assumption.
+export function projectPracticeCount(key, observed, stages = []) {
+  assert(Number.isSafeInteger(observed) && observed > 0, key);
+  let expected = observed;
+  for (const { live, total } of stages) {
+    if (expected === live) expected = total;
+    assert(expected >= total, `Unrecognized practice baseline for ${key}`);
+  }
+  assert(expected >= practiceTarget, `No reviewed practice plan for ${key}`);
+  return expected;
+}
 
 export function sourceCatalogue() {
   const rows = auditUSCatalogue();
@@ -39,7 +53,14 @@ export function sourceCatalogue() {
   // Keep the public snapshot truthful before and after the reviewed release.
   // Use the reconstructed package only to project the required end state.
   const practice = loadPackage();
-  const targets = new Map(practice.banks.map(bank => [bank.key, bank]));
+  const expansion = loadClass1Package();
+  assert.equal(expansion.previousPackageSha256, practice.packageSha256);
+  const targets = new Map(practice.banks.map(bank => [bank.key, [bank]]));
+  for (const bank of expansion.banks) {
+    const stages = targets.get(bank.key);
+    assert.equal(stages?.at(-1).total, bank.live, bank.key);
+    stages.push(bank);
+  }
   const reviews = JSON.parse(
     readFileSync("docs/us-launch/us-format-review-2026-12.json", "utf8")
   );
@@ -116,13 +137,13 @@ export function sourceCatalogue() {
         wastewaterInventory.get(bank) ?? counts[bank] ?? counts[key];
       assert(Number.isSafeInteger(observed) && observed >= minimum, key);
       snapshot.set(bank, observed);
-      const planned = targets.get(key);
-      const expected = planned && observed === planned.live ? planned.total : observed;
-      assert(expected >= practiceTarget, `No reviewed practice plan for ${key}`);
+      const stages = targets.get(key);
+      const expected = projectPracticeCount(key, observed, stages);
       if (!products.has(key)) currencies[currency]++;
       products.set(key, {
         key,
         expected,
+        target: stages?.at(-1).total ?? practiceTarget,
         minimum: Math.max(minimum, products.get(key)?.minimum ?? 0),
       });
     }
@@ -159,6 +180,10 @@ export function sourceCatalogue() {
       countsAsOf: asOf,
       practiceTarget,
       practicePackageSha256: practice.packageSha256,
+      class1PackageSha256: expansion.packageSha256,
+      practiceTargetOverrides: Object.fromEntries(
+        expansion.banks.map(bank => [bank.key, bank.total])
+      ),
       distinctMockLinks: routes.size,
       reviewedMockLinks: reviews.length,
       optionalExtended: extended.size,
@@ -175,14 +200,15 @@ export function compareInventory(catalogue, inventory) {
     insufficient = [],
     belowPracticeTarget = [],
     countDrift = [];
-  for (const { key, minimum, expected } of catalogue.products.values()) {
-    const actual = inventory.get(key);
-    if (!actual) {
+  for (const { key, minimum, expected, target } of catalogue.products.values()) {
+    if (!inventory.has(key)) {
       missing.push(key);
       continue;
     }
-    if (actual < practiceTarget) {
-      belowPracticeTarget.push({ key, actual, shortfall: practiceTarget - actual });
+    const actual = inventory.get(key);
+    assert(Number.isSafeInteger(actual) && actual > 0, `Invalid inventory for ${key}`);
+    if (actual < target) {
+      belowPracticeTarget.push({ key, actual, shortfall: target - actual });
     }
     if (actual < minimum) insufficient.push({ key, actual, minimum });
     else if (actual !== expected) countDrift.push({ key, actual, expected });

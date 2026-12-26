@@ -1,7 +1,7 @@
 /**
  * Adds reviewed questions from content/us-banks-addenda to US banks that are already live.
  * Insert only: no question that is already in the database is changed or deleted, and no customer table is read.
- * The only update is question_bank_meta.totalQuestions and contentVersion for the banks in the release record.
+ * Only counts and content versions change, except when the package explicitly pins a blueprint upgrade.
  * Used by the texas, california and florida expansion-release scripts.
  */
 import { readFileSync } from 'node:fs';
@@ -46,7 +46,7 @@ export function addendaRelease({ state, RELEASE_KEY, ACTOR, BANK_COUNT }) {
  * pinned local sources. Their loader is responsible for validating the package. */
 export function insertOnlyRelease({
   state, RELEASE_KEY, ACTOR, loadPackage, validateBaseline,
-  verifyReceipts = false, requireExactModules = false,
+  verifyReceipts = false, requireExactModules = false, previousReleaseKey,
 }) {
   const NAME = state.toUpperCase();
   const assert = (ok, message) => { if (!ok) throw new Error(`${state} expansion blocked: ${message}`); };
@@ -77,7 +77,11 @@ export function insertOnlyRelease({
     const [meta] = await connection.execute(`SELECT * FROM question_bank_meta WHERE bankKey IN (${slots(keys)}) ORDER BY bankKey${suffix}`, keys);
     const details = verifyReceipts ? ',releaseKey,sourceContentVersion,payload' : '';
     const [receipts] = await connection.execute(`SELECT questionId,bankKey,questionNum,contentHash${details} FROM question_content_snapshots WHERE releaseKey = ? ORDER BY bankKey,questionNum${suffix}`, [RELEASE_KEY]);
-    return { questions, meta, receipts };
+    if (!previousReleaseKey) return { questions, meta, receipts };
+    const [previousReceipts] = await connection.execute(
+      `SELECT questionId,bankKey,questionNum,contentHash,releaseKey,sourceContentVersion,payload FROM question_content_snapshots WHERE releaseKey = ? AND bankKey IN (${slots(keys)}) ORDER BY bankKey,questionNum${suffix}`,
+      [previousReleaseKey, ...keys]);
+    return { questions, meta, receipts, previousReceipts };
   }
   async function outside(connection, keys) {
     const [rows] = await connection.execute(`SELECT bankKey,reviewStatus,COUNT(*) AS n,MAX(id) AS lastId FROM questions WHERE bankKey NOT IN (${slots(keys)}) GROUP BY bankKey,reviewStatus ORDER BY bankKey,reviewStatus`, keys);
@@ -85,7 +89,7 @@ export function insertOnlyRelease({
   }
 
   /** Decide from the live rows whether the banks are ready, already done, or need a person to look. */
-  function plan(pkg, { questions, meta, receipts }) {
+  function plan(pkg, { questions, meta, receipts, previousReceipts = [] }) {
     const problems = [], banks = [];
     if (receipts.length && receipts.length !== pkg.total) problems.push(`found ${receipts.length} receipts of ${pkg.total}; an earlier run needs to be reconciled`);
     if (verifyReceipts && new Set(receipts.map(r => r.questionId)).size !== receipts.length)
@@ -96,7 +100,7 @@ export function insertOnlyRelease({
       banks.push({ bank: bank.key, live: rows.length, add: bank.added, after: bank.total });
       if (byNumber.size !== rows.length) problems.push(`${bank.key}: duplicate question numbers`);
       if (!info) { problems.push(`${bank.key}: no question_bank_meta row`); continue; }
-      if (validateBaseline) problems.push(...validateBaseline(bank, rows, info, receipts));
+      if (validateBaseline) problems.push(...validateBaseline(bank, rows, info, receipts, previousReceipts));
       // Some addenda cover only a subset of an existing course. Check exact
       // membership in both directions only when a complete list is pinned.
       if (requireExactModules) {
@@ -163,7 +167,9 @@ export function insertOnlyRelease({
         });
         await connection.execute(`INSERT INTO question_content_snapshots (releaseKey,bankKey,questionId,questionNum,sourceContentVersion,contentHash,payload) VALUES ${stored.map(() => '(?,?,?,?,?,?,?)').join(',')}`, receipts);
         const visible = bank.added + before.questions.filter(row => row.bankKey === bank.key && VISIBLE.includes(row.reviewStatus)).length;
-        const [update] = await connection.execute('UPDATE question_bank_meta SET totalQuestions = ?, contentVersion = contentVersion + 1 WHERE bankKey = ?', [visible, bank.key]);
+        const [update] = bank.blueprintVersion === undefined
+          ? await connection.execute('UPDATE question_bank_meta SET totalQuestions = ?, contentVersion = contentVersion + 1 WHERE bankKey = ?', [visible, bank.key])
+          : await connection.execute('UPDATE question_bank_meta SET totalQuestions = ?, contentVersion = contentVersion + 1, blueprintVersion = ? WHERE bankKey = ?', [visible, bank.blueprintVersion, bank.key]);
         assert(update.affectedRows === 1, `${bank.key}: total not updated`);
       }
       const after = await read(connection, keys, true), done = plan(pkg, after);
@@ -172,7 +178,9 @@ export function insertOnlyRelease({
       assert(after.questions.length === before.questions.length + pkg.total && before.questions.every(row => byId.has(row.id) && digest(stable(row)) === digest(stable(byId.get(row.id)))), 'an existing question changed');
       for (const row of before.meta) {
         const next = after.meta.find(item => item.bankKey === row.bankKey);
-        assert(JSON.stringify(metaIdentity(row)) === JSON.stringify(metaIdentity(next)) && Number(next.contentVersion) === Number(row.contentVersion) + 1, `${row.bankKey}: bank settings changed`);
+        const version = pkg.banks.find(bank => bank.key === row.bankKey).blueprintVersion;
+        const expected = version === undefined ? row : { ...row, blueprintVersion: version };
+        assert(JSON.stringify(metaIdentity(expected)) === JSON.stringify(metaIdentity(next)) && Number(next.contentVersion) === Number(row.contentVersion) + 1, `${row.bankKey}: bank settings changed`);
       }
       assert(await outside(connection, keys) === outsideBefore, 'a bank outside this release changed');
       await connection.commit(); open = false;
@@ -206,5 +214,5 @@ export function insertOnlyRelease({
     } finally { await connection.end(); }
   }
 
-  return { loadPackage, plan, publish, main };
+  return { loadPackage, plan, publish, main, receiptMatches };
 }
