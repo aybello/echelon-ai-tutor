@@ -21,12 +21,27 @@ export default function Guides() {
     description: t("Explore water and wastewater processes. Save your place, check your understanding and find related exam practice.", "Explorez les procédés de traitement de l’eau, enregistrez votre progression et exercez-vous. Les guides sont en anglais."),
   });
   const context = useSearch();
-  const { link, isUS, originCourse } = guideNavigation(context, typeof window === "undefined" ? undefined : window.location.hostname);
+  const { link, turbidityLab, isUS, originCourse } = guideNavigation(context, typeof window === "undefined" ? undefined : window.location.hostname);
   const { guides, sessionOnly } = useGuideOverview();
   const [search, setSearch] = useState("");
   const [saved, setSaved] = useState(false);
   const query = search.trim().toLowerCase();
   const filtered = saved || !!query;
+  const activities = [
+    {
+      label: t("Run a jar test", "Lancer un essai en bécher"),
+      href: link("/lab"),
+      description: t("Compare alum doses in six jars.", "Comparez les doses d’alun dans six béchers."),
+      topics: "water coagulation flocculation six-jar test alum dose turbidity alun turbidité béchers",
+    },
+    {
+      label: t("Check turbidity", "Vérifier la turbidité"),
+      href: turbidityLab,
+      description: t("Check a meter, compare two vials and interpret filter trends.", "Vérifiez le turbidimètre et comparez les échantillons de filtration."),
+      topics: "nephelometer néphélomètre turbidity filter duplicate rpd ntu quality control turbidité turbidimètre",
+    },
+  ].filter(({ label, description, topics }) => !saved &&
+    `lab sampling laboratoire échantillonnage ${label} ${description} ${topics}`.toLowerCase().includes(query));
   const total = GUIDE_REGISTRY.reduce((sum, g) => sum + g.stepCount, 0);
   const complete = GUIDE_REGISTRY.reduce((sum, g) => sum + (guides[g.id]?.completedStepIds.length ?? 0), 0);
   const bookmarks = GUIDE_REGISTRY.reduce((sum, g) => sum + (guides[g.id]?.bookmarkedStepIds.length ?? 0), 0);
@@ -86,8 +101,11 @@ export default function Guides() {
       </div>
       <div role="status" className="guide-library-status">
         {filtered && t(`Showing ${results.length} of ${GUIDE_REGISTRY.length} guides`, `${results.length} guides sur ${GUIDE_REGISTRY.length}`)}
+        {filtered && activities.length > 0 && (activities.length === 1
+          ? t(" · 1 lab activity", " · 1 activité de laboratoire")
+          : t(` · ${activities.length} lab activities`, ` · ${activities.length} activités de laboratoire`))}
         {filtered && <button type="button" onClick={() => { setSearch(""); setSaved(false); }}>{t("Show all", "Tout afficher")}</button>}
-        {!results.length && <p>{saved && !bookmarks
+        {!results.length && !activities.length && <p>{saved && !bookmarks
           ? t("Use the bookmark button in a guide to save a topic here.", "Utilisez le signet dans un guide pour enregistrer un sujet ici.")
           : t("Try another topic, such as filtration or SCADA.", "Essayez un autre sujet, comme filtration ou SCADA.")}</p>}
       </div>
@@ -120,12 +138,14 @@ export default function Guides() {
           </article>;
         })}
       </div>
-      <aside className="guide-library-team">
+      {activities.length > 0 && <aside className="guide-library-team">
         <FlaskConical size={28} aria-hidden />
         <div><h2>{t("Lab & sampling", "Laboratoire et échantillonnage")}</h2>
-          <p>{t("Run a six-jar test, compare alum doses and check your sampling technique.", "Comparez les doses d’alun dans six béchers et révisez vos techniques d’échantillonnage en anglais.")}</p></div>
-        <Link href={link("/lab")}>{t("Run a jar test", "Lancer un essai")} <ArrowRight size={16} aria-hidden /></Link>
-      </aside>
+          <p>{activities.map(activity => activity.description).join(" ")}{t("", " Exercices en anglais.")}</p></div>
+        <div className="grid justify-items-start">
+          {activities.map(({ href, label }) => <Link key={href} href={href}>{label} <ArrowRight size={16} aria-hidden /></Link>)}
+        </div>
+      </aside>}
       <aside className="guide-library-team">
         <Building2 size={28} aria-hidden />
         <div><h2>{t("Training your crew?", "Vous formez votre équipe ?")}</h2>

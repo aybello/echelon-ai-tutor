@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import * as courseRegistry from "@shared/courseRegistry";
 import { guideNavigation } from "./guideNavigation";
+import { labLink } from "./processLabLinks";
 
 function query(href: string) {
   return Object.fromEntries(new URL(href, "https://guide.fixture.invalid").searchParams);
@@ -9,6 +10,24 @@ function query(href: string) {
 afterEach(() => vi.restoreAllMocks());
 
 describe("guide navigation originating course", () => {
+  it("carries a US water learner to the turbidity meter and back to the filter", () => {
+    const host = "echelonpass.com";
+    const context = { country: "US", state: "GA", stream: "water-treatment", course: "us-class1-water" };
+    const source = new URLSearchParams({ ...context, unit: "filters", plant: "water", part: "2", tab: "calc", quiz: "1", token: "ignore" });
+    const { turbidityLab } = guideNavigation(source.toString(), host);
+    expect(turbidityLab.split("?")[0]).toBe("/lab");
+    expect(query(turbidityLab)).toEqual({ tab: "turbidity", ...context });
+    const search = new URL(turbidityLab, "https://" + host).search;
+    const { originCourse, isUS } = guideNavigation(search, host);
+    const back = labLink(search, { unit: "filters", course: originCourse?.courseKey, us: isUS });
+    expect(back.split("?")[0]).toBe("/process-lab");
+    expect(query(back)).toEqual({ ...context, unit: "filters", plant: "water" });
+  });
+
+  it("opens the bench without inventing a default course", () => {
+    expect(guideNavigation("", "echeloninstitute.ca").turbidityLab).toBe("/lab?tab=turbidity");
+  });
+
   it.each(["class3-water-dist", "qc-opa"])("keeps %s above conflicting US host and regional hints", course => {
     const navigation = guideNavigation(`course=${course}&country=US&state=NY&stream=water-treatment`, "echelonpass.com");
     expect(navigation.originCourse?.courseKey).toBe(course);
@@ -73,6 +92,7 @@ describe("guide navigation originating course", () => {
     const navigation = guideNavigation(`${publicContext}&${privateQuery}`, "echelonpass.com");
     const expected = publicContext.startsWith("course=") ? {course:"qc-opa"} : {country:"US", state:"NY", stream:"water-treatment"};
     expect(query(navigation.link("/guides"))).toEqual(expected);
+    expect(query(navigation.turbidityLab)).toEqual({...expected, tab:"turbidity"});
     expect(query(navigation.link("/process", true, "disinfection"))).toEqual({...expected, resume:"1", step:"disinfection"});
   });
 });

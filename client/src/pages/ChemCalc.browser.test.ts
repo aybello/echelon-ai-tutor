@@ -467,3 +467,80 @@ it("can reject all jars and return a water quality learner to their own course",
     ).toMatch(/^\/wqa(\?|$)/);
   });
 }, 30000);
+
+const turbidityUrl =
+  "https://echelonpass.com/lab?country=US&course=us-class1-water&tab=turbidity&state=GA&token=ignore";
+it("reveals suspect and repeat measurements and keeps the result after a quiz on mobile", async () => {
+  await fixture(320, async p => {
+    await p.goto(turbidityUrl);
+    await p.locator(".tb-diagram").waitFor();
+    await button(p, "Marked vial").click();
+    await button(p, "Sample A").click();
+    expect(await button(p, "Read sample A").count()).toBe(0);
+    await button(p, "Select standard").click();
+    await button(p, "Verify meter").click();
+    await button(p, "Select sample A").click();
+    await button(p, "Inspect vial").click();
+    await button(p, "Read sample A").click();
+    await button(p, "Clean vial").click();
+    await button(p, "Read again").click();
+    await button(p, "Select duplicate B").click();
+    await button(p, "Read duplicate B").click();
+    expect(await p.locator(".tb-log li b").allTextContents()).toEqual([
+      "1.00 NTU",
+      "0.48 NTU",
+      "0.12 NTU",
+      "0.13 NTU",
+    ]);
+    expect(await p.locator(".tb-qc").innerText()).toContain("8.0% RPD");
+    await p.locator(".tb-choice").last().click();
+    expect(await p.locator(".tb-note").innerText()).toContain("Try again");
+    await p.locator(".tb-choice").first().click();
+    expect(await p.locator(".tb-note").innerText()).toContain("Correct");
+    await fits(p);
+    await p.locator(".pl-nav .pl-primary").click();
+    await p.locator(".qs-option").first().waitFor();
+    await p.getByText("Back to turbidity", { exact: false }).first().click();
+    expect(await p.locator(".tb-note").innerText()).toContain("Correct");
+    expect(await p.locator(".tb-log li").count()).toBe(4);
+    const href = await p
+      .getByText("Inspect the filter", { exact: true })
+      .getAttribute("href");
+    const params = new URL(href!, p.url()).searchParams;
+    expect(params.get("course")).toBe("us-class1-water");
+    expect(params.get("unit")).toBe("filters");
+    expect(params.get("state")).toBe("GA");
+    expect(params.has("token")).toBe(false);
+    await fits(p);
+  });
+}, 30000);
+
+it("guards failed meter checks and flags poor precision on a different pair", async () => {
+  await fixture(1280, async p => {
+    await p.goto(turbidityUrl);
+    const time = p.getByLabel("Trend time");
+    await time.press("Home");
+    expect(await p.locator(".tb-values strong").nth(1).innerText()).toBe(
+      "0.12"
+    );
+    expect(
+      (await p.locator(".tb-trends>svg").boundingBox())!.width
+    ).toBeGreaterThan(240);
+    await button(p, "Meter check").click();
+    await button(p, "Verify meter").click();
+    await button(p, "Sample A").click();
+    expect(await p.locator(".tb-qc").innerText()).toContain("Hold samples");
+    expect(await button(p, "Read sample A").count()).toBe(0);
+    await p.locator(".tb-choice").last().click();
+    expect(await p.locator(".tb-note").innerText()).toContain("Correct");
+    await button(p, "Split results").click();
+    await button(p, "Verify meter").click();
+    await button(p, "Duplicate B").click();
+    await button(p, "Read duplicate B").click();
+    await button(p, "Sample A").click();
+    await button(p, "Read sample A").click();
+    expect(await p.locator(".tb-qc").innerText()).toContain("25.0% RPD");
+    expect(await p.locator(".tb-note").count()).toBe(0);
+    await fits(p);
+  });
+}, 30000);
