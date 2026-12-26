@@ -17,6 +17,20 @@ The guard rejects nonempty database URLs unless the exact opt-in is present and 
 
 The guard cannot comprehensively control non-Node executables, browser networking, native addons, UDP, alternate client protocols or drivers on other loopback ports, custom runner configs, dynamically loaded secrets, a subprocess that deliberately strips Node options after launch, or hostile test code. In particular, loopback HTTP may be forwarded to an external service and browsers can make requests outside Node's socket guard. Use an OS/container-level network and credential boundary (including browser/child processes) for a strong guarantee; do not run unreviewed or broad tests on a production-connected host. CI, browser, and database-backed jobs require independent validation in such an isolated environment. No real database connection is made by the safety regression tests.
 
+## Offline checks outside the default Vitest run
+
+Run the game candidate and screening tests with the TypeScript loader after the safety preload. The shared registry imports TypeScript modules without file extensions.
+
+```sh
+env -i PATH="$PATH" HOME=/tmp NODE_ENV=test DOTENV_CONFIG_PATH=/dev/null \
+  node --require ./scripts/test-safety.cjs --import tsx --test \
+    scripts/assemble-echelonsix-candidate.test.mjs scripts/echelonsix-legal-screen.test.mjs
+```
+
+For `scripts/product-journeys.serializer.test.mjs`, set `PYTHON_EXECUTABLE` to the Python interpreter with Playwright installed, as in the Quality Gate. The serializer checks the payload in both languages.
+
+Report missing evidence explicitly. The candidate tests need the archived release candidate for three cases. The [private pilot import](content-engine.md) checks the 128 original drafts, source records and cost ledger. Keep those files outside the repository. A synthetic run cannot verify the historical counts or source hashes.
+
 ## Optional local database tests
 
 Only after verifying a dedicated, disposable MySQL server as described above, start a clean environment with `CI=1`, `NODE_ENV=test`, the exact `ECHELON_TEST_DATABASE` opt-in, and the safety preload first. Never supply production credentials or use a forwarded port.
