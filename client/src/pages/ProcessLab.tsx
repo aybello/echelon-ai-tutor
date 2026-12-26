@@ -162,6 +162,8 @@ function Lab({
   const {
     isUS: us,
     link: originalLink,
+    lab,
+    settlingLab,
     turbidityLab,
     originCourse,
   } = guideNavigation(
@@ -538,6 +540,30 @@ function Lab({
                   <Link href={turbidityLab}>
                     <FlaskConical aria-hidden />
                     {t("Check turbidity", "Vérifier la turbidité")}
+                  </Link>
+                )}
+                {unit === "secondary" && (
+                  <Link href={settlingLab}>
+                    <FlaskConical aria-hidden />
+                    {t("Test sludge settling", "Observer la décantation des boues")}
+                  </Link>
+                )}
+                {unit === "contact" && (
+                  <Link href={lab("residual")}>
+                    <FlaskConical aria-hidden />
+                    {t("Check chlorine residual", "Mesurer le chlore résiduel")}
+                  </Link>
+                )}
+                {unit === "aeration" && (
+                  <Link href={lab("oxygen")}>
+                    <FlaskConical aria-hidden />
+                    {t("Review DO and BOD₅", "Examiner l’OD et la DBO₅")}
+                  </Link>
+                )}
+                {unit === "laboratory" && (
+                  <Link href={lab("probes")}>
+                    <FlaskConical aria-hidden />
+                    {t("Check pH and conductivity", "Mesurer le pH et la conductivité")}
                   </Link>
                 )}
                 {(unit === "pump" ||

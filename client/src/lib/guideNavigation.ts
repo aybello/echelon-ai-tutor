@@ -22,6 +22,10 @@ export function guideNavigation(search: string, hostname?: string) {
     if (step) query.set("step", step);
     return query.size ? route + "?" + query : route;
   };
-  const turbidityLab = "/lab?tab=turbidity" + (context.size ? "&" + context : "");
-  return { isUS, link, turbidityLab, state: readUSStudyContext(context.toString()).state, originCourse };
+  const lab = (tab: "turbidity" | "settling" | "residual" | "oxygen" | "probes") =>
+    "/lab?tab=" + tab + (context.size ? "&" + context : "");
+  return {
+    isUS, link, lab, originCourse, state: readUSStudyContext(context.toString()).state,
+    turbidityLab: lab("turbidity"), settlingLab: lab("settling"),
+  };
 }

@@ -13,7 +13,8 @@ const scripts = new Map<string, string>();
 // storage local to each test and prevent all service or provider calls.
 const fixtures: Record<string, string> = {
   useAuth: "export const useAuth = () => ({user:null,isAuthenticated:false})",
-  LabIdentityBoundary: "export const LabIdentityBoundary = ({children}) => children",
+  LabIdentityBoundary:
+    "export const LabIdentityBoundary = ({children}) => children",
   webglSupport: "export const supportsWebGL2 = () => false",
   useLearningActivitySession:
     'import {createContext} from "react"; export const LearningActivityLifetime=createContext(undefined); export const useLearningActivitySession = (options) => { if(options.activityType==="ai_tutor"&&options.enabled) throw Error("Double recording"); return {status:"ready",unsavedSeconds:0,retry(){}} }',
@@ -73,12 +74,12 @@ beforeAll(async () => {
               filter:
                 /\/(trpc|useAuth|useLearningActivitySession|webglSupport|LabIdentityBoundary)$/,
             },
-            args => ({
+            (args) => ({
               path: args.path.split("/").pop()!,
               namespace: "fixture",
-            })
+            }),
           );
-          b.onLoad({ filter: /.*/, namespace: "fixture" }, args => ({
+          b.onLoad({ filter: /.*/, namespace: "fixture" }, (args) => ({
             contents: fixtures[args.path],
             loader: "js",
             resolveDir: process.cwd(),
@@ -91,8 +92,8 @@ beforeAll(async () => {
     if (file.path.endsWith(".js"))
       scripts.set("/" + file.path.split("/").pop(), file.text);
   }
-  const css = bundle.outputFiles.find(file =>
-    file.path.endsWith("/stdin.css")
+  const css = bundle.outputFiles.find((file) =>
+    file.path.endsWith("/stdin.css"),
   )!.text;
   html = `<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">
     <style>*{box-sizing:border-box}body{margin:0}${css}</style>
@@ -118,8 +119,8 @@ async function fixture(width: number, run: (page: Page) => Promise<void>) {
   const page = await context.newPage();
   page.setDefaultTimeout(7000);
   const errors: string[] = [];
-  page.on("pageerror", e => errors.push(e.message));
-  await page.context().route("**/*", route => {
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.context().route("**/*", (route) => {
     const req = route.request();
     const path = new URL(req.url()).pathname;
     const script = scripts.get(path);
@@ -145,16 +146,21 @@ async function fixture(width: number, run: (page: Page) => Promise<void>) {
 }
 
 it("opens a wastewater cutaway from the phone list and shares saved progress with the guide", async () => {
-  await fixture(390, async page => {
+  await fixture(390, async (page) => {
     await page.goto("https://guide.test/process-lab");
     await page
       .locator(".pl-stages button")
       .filter({ hasText: "Secondary clarification" })
       .press("Enter");
     await page.getByText("Still view · select a part").waitFor();
+    expect(
+      await page
+        .getByRole("link", { name: "Test sludge settling" })
+        .getAttribute("href"),
+    ).toBe("/lab?tab=settling");
     const poster = page.locator(".pl-view img");
     expect(await poster.getAttribute("src")).toBe(
-      "/process-lab/secondary.webp"
+      "/process-lab/secondary.webp",
     );
     await poster.evaluate((img: HTMLImageElement) => img.decode());
     const target = page.locator(".pl-poster button").nth(2);
@@ -164,23 +170,23 @@ it("opens a wastewater cutaway from the phone list and shares saved progress wit
     const pressed = await target.boundingBox();
     await page.mouse.up();
     expect(
-      Math.abs(pressed!.x + pressed!.width / 2 - start!.x - start!.width / 2)
+      Math.abs(pressed!.x + pressed!.width / 2 - start!.x - start!.width / 2),
     ).toBeLessThan(1);
     expect(await page.locator(".pl-info h2").innerText()).toBe(
-      parts.secondary[2][0]
+      parts.secondary[2][0],
     );
     const pin = page.locator(".pl-tabs button").nth(1);
     await pin.press("Space");
     expect(await pin.getAttribute("aria-pressed")).toBe("true");
     expect(await page.locator(".pl-lesson").textContent()).toContain(
-      parts.secondary[1][1]
+      parts.secondary[1][1],
     );
     await page.getByRole("button", { name: /bookmark/i }).press("Enter");
     await page.getByRole("button", { name: /mark complete/i }).click();
     expect(
       await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth
-      )
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
     ).toBe(true);
     await page.reload();
     await page.locator(".pl-lesson").waitFor();
@@ -188,7 +194,7 @@ it("opens a wastewater cutaway from the phone list and shares saved progress wit
       () =>
         JSON.parse(localStorage.getItem("echelon_process_guides_v1")!).guides[
           "wastewater-treatment"
-        ]
+        ],
     );
     expect(saved).toMatchObject({
       completedStepIds: ["secondary"],
@@ -197,31 +203,46 @@ it("opens a wastewater cutaway from the phone list and shares saved progress wit
     });
     expect(
       await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth
-      )
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
     ).toBe(true);
   });
 }, 20000);
 
-it("links only the filters to the turbidity meter with the originating course", async () => {
-  await fixture(390, async page => {
-    await page.goto("https://guide.test/process-lab?unit=filters&course=us-class1-water&state=GA&token=ignore");
-    const meter = page.getByRole("link", { name: "Check turbidity" });
-    expect(await meter.getAttribute("href")).toBe("/lab?tab=turbidity&state=GA&country=US&course=us-class1-water");
+it("links the secondary clarifier to the settling bench with the originating course", async () => {
+  await fixture(390, async (page) => {
+    await page.goto(
+      "https://echelonpass.com/process-lab?unit=secondary&state=GA&stream=wastewater-treatment&course=wpi-class1-wastewater&part=1&token=ignore",
+    );
+    const settling = page.getByRole("link", { name: "Test sludge settling" });
+    expect(await settling.getAttribute("href")).toBe(
+      "/lab?tab=settling&state=GA&stream=wastewater-treatment&country=US&course=wpi-class1-wastewater",
+    );
+    await page.goto(
+      "https://guide.test/process-lab?unit=filters&course=us-class1-water&state=GA&token=ignore",
+    );
+    expect(
+      await page
+        .getByRole("link", { name: "Check turbidity" })
+        .getAttribute("href"),
+    ).toBe("/lab?tab=turbidity&state=GA&country=US&course=us-class1-water");
     await page.goto("https://guide.test/process-lab?unit=settling");
     await page.locator(".pl-lesson").waitFor();
-    expect(await meter.count()).toBe(0);
+    expect(await settling.count()).toBe(0);
+    expect(
+      await page.getByRole("link", { name: "Check turbidity" }).count(),
+    ).toBe(0);
   });
 }, 15000);
 
 it("preserves US context and the selected component through a flow change and the tutor drawer", async () => {
-  await fixture(1440, async page => {
+  await fixture(1440, async (page) => {
     await page.goto(
-      "https://echelonpass.com/process-lab?plant=water&unit=filters&country=US&state=NY&part=1"
+      "https://echelonpass.com/process-lab?plant=water&unit=filters&country=US&state=NY&part=1",
     );
     await page.locator(".pl-tabs button[aria-pressed=true]").waitFor();
     expect(await page.locator(".pl-lesson").textContent()).toContain(
-      parts.filters[1][1]
+      parts.filters[1][1],
     );
     const experiment = page.locator(".pl-experiment");
     expect(await experiment.textContent()).toContain("60 min");
@@ -235,8 +256,8 @@ it("preserves US context and the selected component through a flow change and th
     await page.getByText("Offline tutor reply.").waitFor();
     expect(
       await page.evaluate(
-        () => (window as Window & { lastTurn?: unknown }).lastTurn
-      )
+        () => (window as Window & { lastTurn?: unknown }).lastTurn,
+      ),
     ).toMatchObject({
       processLab: { unit: "filters", part: 1, flow: 12000, us: true },
       examType: "us-class1-water",
@@ -250,8 +271,8 @@ it("preserves US context and the selected component through a flow change and th
 }, 20000);
 
 it("reveals evidence in stages and resets both decisions after reviewing a storm", async () => {
-  await fixture(320, async page => {
-    const rain = incidents.find(i => i.id === "rain")!;
+  await fixture(320, async (page) => {
+    const rain = incidents.find((i) => i.id === "rain")!;
     await page.goto("https://guide.test/process-lab");
     await page
       .locator(".pl-scenarios > div:last-child button")
@@ -274,12 +295,12 @@ it("reveals evidence in stages and resets both decisions after reviewing a storm
     expect(
       await exercise
         .getByRole("link", { name: "Echelon Command" })
-        .getAttribute("href")
+        .getAttribute("href"),
     ).toBe("/command");
     expect(
       await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth
-      )
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
     ).toBe(true);
     await exercise.getByRole("button", { name: "Try again" }).click();
     expect(await options.first().isEnabled()).toBe(true);
@@ -288,9 +309,9 @@ it("reveals evidence in stages and resets both decisions after reviewing a storm
 }, 20000);
 
 it("runs a field question in the shared quiz and returns to the selected lab instrument", async () => {
-  await fixture(1280, async page => {
+  await fixture(1280, async (page) => {
     await page.goto(
-      "https://guide.test/process-lab?plant=field&country=US&state=NY"
+      "https://guide.test/process-lab?plant=field&country=US&state=NY",
     );
     await page
       .locator(".pl-field button")
@@ -307,7 +328,7 @@ it("runs a field question in the shared quiz and returns to the selected lab ins
     await page.getByRole("link", { name: /Back to operator lab/ }).click();
     await page.locator(".pl-tabs button[aria-pressed=true]").waitFor();
     expect(await page.locator(".pl-lesson").textContent()).toContain(
-      parts.laboratory[2][1]
+      parts.laboratory[2][1],
     );
     expect(Object.fromEntries(new URL(page.url()).searchParams)).toMatchObject({
       country: "US",
@@ -319,9 +340,9 @@ it("runs a field question in the shared quiz and returns to the selected lab ins
 }, 20000);
 
 it("retains the originating distribution pass at the storage tank and keeps Quebec out of Ontario tutor usage", async () => {
-  await fixture(1280, async page => {
+  await fixture(1280, async (page) => {
     await page.goto(
-      "https://guide.test/process-lab?unit=tower&course=class3-water-dist"
+      "https://guide.test/process-lab?unit=tower&course=class3-water-dist",
     );
     await page.getByRole("button", { name: "Ask AI Tutor" }).click();
     const input = page.locator(".ai-tutor-composer input");
@@ -330,35 +351,35 @@ it("retains the originating distribution pass at the storage tank and keeps Queb
     await page.getByText("Offline tutor reply.").waitFor();
     expect(
       await page.evaluate(
-        () => (window as Window & { lastTurn?: unknown }).lastTurn
-      )
+        () => (window as Window & { lastTurn?: unknown }).lastTurn,
+      ),
     ).toMatchObject({
       examType: "class3-water-dist",
       processLab: { unit: "tower", us: false },
     });
     await page.goto(
-      "https://guide.test/process-lab?unit=contact&course=qc-opa"
+      "https://guide.test/process-lab?unit=contact&course=qc-opa",
     );
     await page.locator(".pl-tabs").waitFor();
     expect(await page.locator(".pl-ask").count()).toBe(0);
     expect(await page.locator(".pl-nav a").getAttribute("href")).toContain(
-      "course=qc-opa"
+      "course=qc-opa",
     );
   });
 }, 20000);
 
 it("merges outfall progress across tabs, including the gap before the storage event arrives", async () => {
-  await fixture(390, async page => {
+  await fixture(390, async (page) => {
     await page.goto("https://guide.test/process-lab?unit=outfall");
     await page.locator(".pl-tabs").waitFor();
     await page.evaluate(() =>
-      localStorage.setItem("echelon_process_lab_v1", JSON.stringify(["rain"]))
+      localStorage.setItem("echelon_process_lab_v1", JSON.stringify(["rain"])),
     );
     await page.getByRole("button", { name: /bookmark/i }).click();
     expect(
       await page.evaluate(() =>
-        JSON.parse(localStorage.getItem("echelon_process_lab_v1")!)
-      )
+        JSON.parse(localStorage.getItem("echelon_process_lab_v1")!),
+      ),
     ).toEqual(["rain", "saved-outfall"]);
     const tab = await page.context().newPage();
     await tab.goto("https://guide.test/process-lab?unit=outfall");
@@ -367,15 +388,15 @@ it("merges outfall progress across tabs, including the gap before the storage ev
     expect(
       await page
         .getByRole("button", { name: /bookmark/i })
-        .getAttribute("aria-pressed")
+        .getAttribute("aria-pressed"),
     ).toBe("true");
   });
 }, 20000);
 
 it("links a two-sided break to a saved distribution unit, real tutor context and the US practice page", async () => {
-  await fixture(390, async page => {
+  await fixture(390, async (page) => {
     await page.goto(
-      "https://echelonpass.com/process-lab?plant=supply&country=US&state=GA"
+      "https://echelonpass.com/process-lab?plant=supply&country=US&state=GA",
     );
     const trial = page.locator(".town-experiment");
     await trial.getByRole("button", { name: "Main break" }).click();
@@ -393,7 +414,7 @@ it("links a two-sided break to a saved distribution unit, real tutor context and
     await page.getByRole("button", { name: "Mark complete" }).click();
     await page.getByRole("button", { name: "Bookmark unit" }).click();
     expect(await page.locator(".pl-lesson a").getAttribute("href")).toContain(
-      "step=distribution_mains"
+      "step=distribution_mains",
     );
     await page.locator(".pl-ask").click();
     await page.locator(".ai-tutor-composer input").fill("What changed?");
@@ -401,17 +422,17 @@ it("links a two-sided break to a saved distribution unit, real tutor context and
     await page.getByText("Offline tutor reply.").waitFor();
     expect(
       await page.evaluate(
-        () => (window as Window & { lastTurn?: unknown }).lastTurn
-      )
+        () => (window as Window & { lastTurn?: unknown }).lastTurn,
+      ),
     ).toMatchObject({
       processLab: { unit: "mains", part: 1, mode: "isolated", us: true },
       examType: "us-class1-water-dist",
     });
     await page.goto(
-      "https://echelonpass.com/process-lab?plant=supply&country=US&state=GA"
+      "https://echelonpass.com/process-lab?plant=supply&country=US&state=GA",
     );
     expect(await page.locator(".pl-count").first().innerText()).toContain(
-      "1 / 7"
+      "1 / 7",
     );
     await page.locator(".town-buttons button").last().click();
     await page.locator(".town-valves button").first().click();
@@ -425,7 +446,7 @@ it("links a two-sided break to a saved distribution unit, real tutor context and
 }, 25000);
 
 it("changes network, simulates heavy rain, and inspects the pumps at phone width", async () => {
-  await fixture(320, async page => {
+  await fixture(320, async (page) => {
     await page.goto("https://guide.test/process-lab?plant=supply");
     await page.locator(".pl-nav button").last().click();
     const trial = page.locator(".town-experiment");
@@ -436,17 +457,17 @@ it("changes network, simulates heavy rain, and inspects the pumps at phone width
     await trial.getByText("Inspect the lift station").click();
     await page.locator(".pl-poster button").nth(2).click();
     expect(await page.locator(".pl-info").textContent()).toContain(
-      parts.lift[2][1]
+      parts.lift[2][1],
     );
     expect(
-      await page.locator('.pl-lesson a[href^="/pumping"]').getAttribute("href")
+      await page.locator('.pl-lesson a[href^="/pumping"]').getAttribute("href"),
     ).toBe("/pumping?resume=1&step=cutaway&course=class1-wastewater-coll");
     expect(
       await page
         .locator('.pl-lesson a[href^="/collection-guide"]')
-        .getAttribute("href")
+        .getAttribute("href"),
     ).toContain("/collection-guide?resume=1&step=liftstation");
-    const fault = incidents.find(i => i.id === "storm")!;
+    const fault = incidents.find((i) => i.id === "storm")!;
     await page
       .locator(".pl-scenarios button")
       .filter({ hasText: fault.title })
@@ -466,8 +487,26 @@ it("changes network, simulates heavy rain, and inspects the pumps at phone width
     expect(await page.locator(".pl-case").innerText()).toContain("2 of 2");
     expect(
       await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth
-      )
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
     ).toBe(true);
   });
 }, 25000);
+
+it("links plant instruments to the corresponding lab and only passes the public course context", async () => {
+  await fixture(390, async (page) => {
+    for (const [unit, tab, name] of [
+      ["contact", "residual", "Check chlorine residual"],
+      ["aeration", "oxygen", "Review DO and BOD₅"],
+      ["laboratory", "probes", "Check pH and conductivity"],
+    ]) {
+      await page.goto(
+        "https://echelonpass.com/process-lab?state=GA&course=us-class1-water&token=ignore&unit=" +
+          unit,
+      );
+      expect(await page.getByRole("link", { name }).getAttribute("href")).toBe(
+        "/lab?tab=" + tab + "&state=GA&country=US&course=us-class1-water",
+      );
+    }
+  });
+}, 20000);

@@ -1,7 +1,7 @@
 // ECHELON — Lab & Sampling Module
 // Chain of custody simulator, QA/QC controls, parameter reference, and calculators
 
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import {
   calculateRpd,
   calculateSpikeRecovery,
@@ -10,17 +10,24 @@ import {
   formatLabReading,
   formatLabPercent,
 } from "@/lib/labCalculation";
-import { Link, useSearch } from "wouter";
-import { ClipboardCheck } from "lucide-react";
-import { lazy, Suspense } from "react";
+import { Link, useSearch, useLocation } from "wouter";
+import { BookOpen, ChevronDown, ClipboardCheck } from "lucide-react";
 import { useT } from "@/lib/siteLanguage";
 import { guideNavigation } from "@/lib/guideNavigation";
 import QuizWorkspacePage from "@/components/QuizWorkspacePage";
 import JarTest, { useJarTrial } from "@/components/jarTest/JarTest";
+import SettlingLab, { useSettling } from "@/components/settling/SettlingLab";
+import { settlingQuestions } from "@/components/settling/questions";
 import TurbidityLab, {
   useTurbidity,
 } from "@/components/turbidity/TurbidityLab";
 import { turbidityQuestions } from "@/components/turbidity/questions";
+import ResidualLab, { useResidual } from "@/components/residual/ResidualLab";
+import OxygenLab, { useOxygen } from "@/components/oxygen/OxygenLab";
+import ProbesLab, { useProbes } from "@/components/probes/ProbesLab";
+import { residualQuestions } from "@/components/residual/questions";
+import { oxygenQuestions } from "@/components/oxygen/questions";
+import { probesQuestions } from "@/components/probes/questions";
 import { labLink } from "@/lib/processLabLinks";
 import { jarQuestions } from "@/components/jarTest/questions";
 import "@/components/processLab/ProcessLab.css";
@@ -28,20 +35,89 @@ import "@/components/jarTest/JarTest.css";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
 const Quiz = lazy(() => import("./USGuideQuiz"));
-const TABS = [
-  ["bench", "Jar test", "Essai en bécher"],
-  ["turbidity", "Turbidity", "Turbidité"],
+// One entry owns the activity, its practice set and the return destination.
+// Bench sessions stay mounted here while a learner reads the reference or takes a quiz.
+const BENCHES = [
+  {
+    id: "bench",
+    en: "Jar test",
+    fr: "Essai en bécher",
+    title: "Jar testing and coagulation",
+    description:
+      "Run a virtual six-jar test and compare alum doses with the settled water quality.",
+    pool: jarQuestions,
+    back: "Back to the jar test",
+  },
+  {
+    id: "turbidity",
+    en: "Turbidity",
+    fr: "Turbidité",
+    title: "Turbidity and filter sampling",
+    description:
+      "Verify a simulated turbidimeter, compare field duplicates and investigate individual filter readings.",
+    pool: turbidityQuestions,
+    back: "Back to turbidity",
+  },
+  {
+    id: "residual",
+    en: "Chlorine",
+    fr: "Chlore",
+    title: "Chlorine residual",
+    description:
+      "Use a simulated DPD colorimeter to compare free, total and combined chlorine with an online reading.",
+    pool: residualQuestions,
+    back: "Back to chlorine residual",
+  },
+  {
+    id: "settling",
+    en: "Sludge settling",
+    fr: "Décantation des boues",
+    title: "Activated sludge and settling",
+    description:
+      "Compare simulated settling patterns, calculate sludge volume index and interpret secondary clarifier observations.",
+    pool: settlingQuestions,
+    back: "Back to sludge settling",
+  },
+  {
+    id: "oxygen",
+    en: "DO & BOD₅",
+    fr: "OD et DBO₅",
+    title: "Dissolved oxygen and BOD₅",
+    description:
+      "Read archived dissolved oxygen results, check data quality and interpret five-day oxygen demand.",
+    pool: oxygenQuestions,
+    back: "Back to DO and BOD₅",
+  },
+  {
+    id: "probes",
+    en: "pH & conductivity",
+    fr: "pH et conductivité",
+    title: "pH and conductivity",
+    description:
+      "Check a simulated meter against independent standards and compare readings at different temperatures.",
+    pool: probesQuestions,
+    back: "Back to pH and conductivity",
+  },
+] as const;
+
+const REFERENCES = [
   ["sampling", "Sampling", "Échantillonnage"],
   ["coc", "Chain of custody", "Traçabilité"],
   ["qaqc", "QA/QC", "AQ/CQ"],
   ["parameters", "Parameters", "Paramètres"],
   ["calc", "Calculators", "Calculatrices"],
 ] as const;
+const REFERENCE_IDS = new Set<string>(REFERENCES.map(([id]) => id));
+type LabTab = (typeof BENCHES)[number]["id"] | (typeof REFERENCES)[number][0];
 
 // ── SAMPLING PROCEDURES ──
 const SAMPLING_PROCEDURES = [
   {
     title: "Turbidity",
+    activity: {
+      tab: "turbidity" as const,
+      label: "Check turbidity on the bench",
+    },
     steps: [
       "Identify the sampling point. Raw, settled and filtered water answer different questions.",
       "Compare jar samples at the same depth after the same settling time. Disturbing settled floc can raise a reading.",
@@ -53,6 +129,7 @@ const SAMPLING_PROCEDURES = [
   },
   {
     title: "pH",
+    activity: { tab: "probes" as const, label: "Check pH and conductivity" },
     steps: [
       "Check that calibration buffers cover the expected sample range. Record the calibration check and sample temperature.",
       "Use the meter’s stability criterion and report the pH with the sample point and time.",
@@ -63,6 +140,7 @@ const SAMPLING_PROCEDURES = [
   },
   {
     title: "Chlorine residual",
+    activity: { tab: "residual" as const, label: "Check chlorine residual" },
     steps: [
       "Identify whether the question asks for free, combined or total chlorine. Residual is the amount remaining at the stated time and location.",
       "Review the field reading promptly. Check that the recorded test, reagent sequence, range and reading time match the approved method.",
@@ -129,7 +207,7 @@ function ChainOfCustody() {
           your practice worksheet. This check cannot establish sample
           acceptance.
         </p>
-        {entries.map(entry => (
+        {entries.map((entry) => (
           <section
             key={entry.id}
             className="min-w-0 rounded-xl border border-blue-100 bg-blue-50/50 p-4"
@@ -182,7 +260,7 @@ function ChainOfCustody() {
       className="grid gap-4"
       autoComplete="off"
       aria-labelledby="custody-title"
-      onSubmit={event => {
+      onSubmit={(event) => {
         event.preventDefault();
         for (const row of entries) {
           // Native inputs use consistent local calendar dates and clock times.
@@ -254,13 +332,13 @@ function ChainOfCustody() {
                       : undefined
                   }
                   value={entry[field] ?? ""}
-                  onChange={e => {
+                  onChange={(e) => {
                     const value = e.target.value;
                     if (invalidReceipt === entry.id) setInvalidReceipt(null);
-                    setEntries(rows =>
-                      rows.map(row =>
-                        row.id === entry.id ? { ...row, [field]: value } : row
-                      )
+                    setEntries((rows) =>
+                      rows.map((row) =>
+                        row.id === entry.id ? { ...row, [field]: value } : row,
+                      ),
                     );
                   }}
                   className="min-h-11 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-base font-normal text-slate-900 focus-visible:outline-2 focus-visible:outline-blue-600"
@@ -283,13 +361,13 @@ function ChainOfCustody() {
               type="button"
               className="mt-3 min-h-11 text-sm font-semibold text-red-800"
               onClick={() => {
-                const remaining = entries.filter(row => row.id !== entry.id);
+                const remaining = entries.filter((row) => row.id !== entry.id);
                 setEntries(remaining);
                 if (invalidReceipt === entry.id) setInvalidReceipt(null);
                 focus(
                   "custody-" +
                     (remaining[index] ?? remaining[index - 1]).id +
-                    "-parameter"
+                    "-parameter",
                 );
               }}
             >
@@ -303,8 +381,8 @@ function ChainOfCustody() {
           type="button"
           className="pl-text"
           onClick={() => {
-            setEntries(rows => [...rows, { id: nextId }]);
-            setNextId(n => n + 1);
+            setEntries((rows) => [...rows, { id: nextId }]);
+            setNextId((n) => n + 1);
             focus("custody-" + nextId + "-parameter");
           }}
         >
@@ -460,7 +538,7 @@ function CalculationFields({
             step="any"
             required
             value={value}
-            onChange={e => onChange(e.target.value)}
+            onChange={(e) => onChange(e.target.value)}
             className="min-h-11 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 focus-visible:outline-2 focus-visible:outline-blue-600"
           />
         </label>
@@ -707,53 +785,55 @@ export default function Lab() {
   const t = useT();
   const { link, isUS, originCourse } = guideNavigation(
     search,
-    typeof window === "undefined" ? undefined : window.location.hostname
+    typeof window === "undefined" ? undefined : window.location.hostname,
   );
+  const [, navigate] = useLocation();
+  const requested = params.get("tab");
+  const reference = REFERENCES.find(([id]) => id === requested);
+  const bench =
+    BENCHES.find(
+      (b) => b.id === (reference ? params.get("from") : requested),
+    ) ?? BENCHES[0];
+  const activeTab = reference?.[0] ?? bench.id;
   const quiz = params.get("quiz") === "1";
-  const activeTab =
-    TABS.find(([id]) => id === params.get("tab"))?.[0] ?? "bench";
   const session = useJarTrial(activeTab === "bench" && !quiz);
-  const turbidity = activeTab === "turbidity";
   const meter = useTurbidity();
-  const path = (tab: string, practice = false) => {
+  const comparison = useSettling(activeTab === "settling" && !quiz);
+  const chlorine = useResidual(activeTab === "residual" && !quiz);
+  const oxygen = useOxygen(activeTab === "oxygen" && !quiz);
+  const probes = useProbes(activeTab === "probes" && !quiz);
+  const path = (tab: LabTab, practice = false) => {
     const p = new URLSearchParams(link("/lab").split("?")[1]);
     if (tab !== "bench") p.set("tab", tab);
+    if (REFERENCE_IDS.has(tab) && bench.id !== "bench") p.set("from", bench.id);
     if (practice) p.set("quiz", "1");
     return "/lab" + (p.size ? "?" + p : "");
   };
+  const tools = t("Lab tools", "Outils");
   usePageMeta({
-    title: turbidity
-      ? "Turbidity and filter sampling | Operator lab"
-      : "Lab & sampling | Water operator study guide",
-    description: turbidity
-      ? "Verify a simulated turbidimeter, compare field duplicates and investigate individual filter readings."
-      : "Run a virtual six-jar test, compare alum doses and practise sampling, chain of custody, QA/QC and lab calculations.",
+    title:
+      reference && !quiz
+        ? reference[1] + " | Lab & sampling"
+        : bench.id === "bench"
+          ? "Lab & sampling | Water operator study guide"
+          : bench.title + " | Operator lab",
+    description:
+      reference && !quiz
+        ? "Review sampling records, chain of custody, quality controls and operator calculations."
+        : bench.description,
     noindex: quiz,
   });
-  const practice = turbidity
-    ? {
-        tab: "turbidity",
-        title: "Turbidity and filter sampling",
-        pool: turbidityQuestions,
-        back: "Back to turbidity",
-      }
-    : {
-        tab: "bench",
-        title: "Jar testing and coagulation",
-        pool: jarQuestions,
-        back: "Back to the jar test",
-      };
   if (quiz)
     return (
       <Suspense fallback={<p role="status">Loading…</p>}>
         <Quiz
-          key={practice.tab}
-          title={practice.title}
+          key={bench.id}
+          title={bench.title}
           currentPath="/lab"
           immediateQuick10
-          pool={practice.pool}
-          returnHref={path(practice.tab)}
-          returnLabel={practice.back}
+          pool={bench.pool}
+          returnHref={path(bench.id)}
+          returnLabel={bench.back}
         />
       </Suspense>
     );
@@ -763,7 +843,7 @@ export default function Lab() {
       title={t("Lab & sampling", "Laboratoire et échantillonnage")}
       subtitle={t(
         "Study guides / Operator lab",
-        "Guides / Laboratoire en anglais"
+        "Guides / Laboratoire en anglais",
       )}
       currentPath="/lab"
       navigation={
@@ -772,7 +852,7 @@ export default function Lab() {
           aria-label={t("Lab activities", "Activités de laboratoire")}
         >
           <div className="pl-switch">
-            {TABS.map(([id, en, fr]) => (
+            {BENCHES.map(({ id, en, fr }) => (
               <Link
                 key={id}
                 href={path(id)}
@@ -783,7 +863,33 @@ export default function Lab() {
               </Link>
             ))}
           </div>
-          <Link className="pl-primary" href={path(practice.tab, true)}>
+          <label className="lab-tools" data-selected={!!reference}>
+            <BookOpen aria-hidden />
+            <span>{reference ? t(reference[1], reference[2]) : tools}</span>
+            <ChevronDown aria-hidden />
+            <select
+              value={reference?.[0] ?? ""}
+              aria-label={tools}
+              onChange={(event) => {
+                const next = REFERENCES.find(
+                  ([id]) => id === event.target.value,
+                );
+                navigate(path(next?.[0] ?? bench.id));
+              }}
+            >
+              <option value="">
+                {reference
+                  ? t("Back to ", "Retour à ") + t(bench.en, bench.fr)
+                  : tools}
+              </option>
+              {REFERENCES.map(([id, en, fr]) => (
+                <option key={id} value={id}>
+                  {t(en, fr)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <Link className="pl-primary" href={path(bench.id, true)}>
             <ClipboardCheck />
             {t("Practice quiz", "Quiz")}
           </Link>
@@ -793,7 +899,7 @@ export default function Lab() {
       <div className="pl-body" lang="en">
         {activeTab === "bench" ? (
           <JarTest session={session} link={link} />
-        ) : turbidity ? (
+        ) : activeTab === "turbidity" ? (
           <TurbidityLab
             session={meter}
             quiz={path("turbidity", true)}
@@ -803,8 +909,39 @@ export default function Lab() {
               us: isUS,
             })}
           />
+        ) : activeTab === "settling" ? (
+          <SettlingLab
+            session={comparison}
+            quiz={path("settling", true)}
+            clarifier={labLink(search, {
+              unit: "secondary",
+              course: originCourse?.courseKey,
+              us: isUS,
+            })}
+          />
+        ) : activeTab === "residual" ? (
+          <ResidualLab
+            session={chlorine}
+            quiz={path("residual", true)}
+            related={link("/chem-calc", true, "chlorine")}
+          />
+        ) : activeTab === "oxygen" ? (
+          <OxygenLab
+            session={oxygen}
+            quiz={path("oxygen", true)}
+            related={path("settling")}
+          />
+        ) : activeTab === "probes" ? (
+          <ProbesLab
+            session={probes}
+            quiz={path("probes", true)}
+            related={link("/instrumentation", true, "instruments")}
+          />
         ) : (
           <div key={activeTab} className="lab-page jt-reference">
+            <Link className="pl-text lab-reference-back" href={path(bench.id)}>
+              ← {bench.back}
+            </Link>
             {/* SAMPLING PROCEDURES */}
             {activeTab === "sampling" && (
               <section className="grid gap-4" aria-labelledby="sampling-title">
@@ -819,11 +956,8 @@ export default function Lab() {
                   work, follow the approved sampling plan, instrument
                   instructions and receiving laboratory’s method.
                 </p>
-                <Link className="pl-text" href={path("turbidity")}>
-                  Check turbidity on the bench →
-                </Link>
                 <div className="grid gap-4 lg:grid-cols-2">
-                  {SAMPLING_PROCEDURES.map(proc => (
+                  {SAMPLING_PROCEDURES.map((proc) => (
                     <article
                       key={proc.title}
                       className="lab-content-panel min-w-0 rounded-2xl border border-slate-200 bg-white p-5"
@@ -832,7 +966,7 @@ export default function Lab() {
                         {proc.title}
                       </h3>
                       <ol className="my-4 list-decimal space-y-2 pl-5 leading-relaxed text-slate-700">
-                        {proc.steps.map(step => (
+                        {proc.steps.map((step) => (
                           <li key={step}>{step}</li>
                         ))}
                       </ol>
@@ -840,6 +974,14 @@ export default function Lab() {
                         <strong>Exam tip. </strong>
                         {proc.examTip}
                       </p>
+                      {proc.activity && (
+                        <Link
+                          className="pl-text"
+                          href={path(proc.activity.tab)}
+                        >
+                          {proc.activity.label} →
+                        </Link>
+                      )}
                     </article>
                   ))}
                 </div>
@@ -922,7 +1064,7 @@ export default function Lab() {
                           "Example reporting basis",
                           "Method or report",
                           "Interpretation",
-                        ].map(h => (
+                        ].map((h) => (
                           <th key={h} scope="col" className="p-3 font-semibold">
                             {h}
                           </th>
@@ -964,6 +1106,9 @@ export default function Lab() {
                 }}
               >
                 <LabCalculators />
+                <Link className="pl-text" href={path("oxygen")}>
+                  Interpret a BOD₅ record →
+                </Link>
               </div>
             )}
           </div>

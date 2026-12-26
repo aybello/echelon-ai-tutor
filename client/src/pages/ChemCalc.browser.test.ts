@@ -75,12 +75,12 @@ beforeAll(async () => {
               filter:
                 /\/(trpc|useAuth|useLearningActivitySession|webglSupport|LabIdentityBoundary)$/,
             },
-            args => ({
+            (args) => ({
               path: args.path.split("/").pop()!,
               namespace: "fixture",
-            })
+            }),
           );
-          b.onLoad({ filter: /.*/, namespace: "fixture" }, args => ({
+          b.onLoad({ filter: /.*/, namespace: "fixture" }, (args) => ({
             contents: fixtures[args.path],
             resolveDir: process.cwd(),
             loader: "js",
@@ -93,8 +93,8 @@ beforeAll(async () => {
     if (file.path.endsWith(".js"))
       scripts.set("/" + file.path.split("/").pop(), file.text);
   }
-  const css = bundle.outputFiles.find(file =>
-    file.path.endsWith("/stdin.css")
+  const css = bundle.outputFiles.find((file) =>
+    file.path.endsWith("/stdin.css"),
   )!.text;
   html = `<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">
     <style>*{box-sizing:border-box}body{margin:0}${css}</style>
@@ -120,8 +120,8 @@ async function fixture(width: number, run: (page: Page) => Promise<void>) {
   const page = await context.newPage();
   page.setDefaultTimeout(7000);
   const errors: string[] = [];
-  page.on("pageerror", e => errors.push(e.message));
-  await page.context().route("**/*", route => {
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.context().route("**/*", (route) => {
     const req = route.request();
     const path = new URL(req.url()).pathname;
     const script = scripts.get(path);
@@ -152,12 +152,12 @@ function button(p: Page, name: string) {
 }
 async function fits(p: Page) {
   expect(
-    await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)
+    await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
   ).toBe(true);
 }
 
 it("keeps every dosing component inspectable by keyboard without WebGL", async () => {
-  await fixture(1280, async p => {
+  await fixture(1280, async (p) => {
     await p.goto(station);
     const image = p.locator(".pl-view img");
     await image.evaluate((node: HTMLImageElement) => node.decode());
@@ -171,24 +171,24 @@ it("keeps every dosing component inspectable by keyboard without WebGL", async (
       await pin.press("Enter");
       expect(await pin.getAttribute("aria-pressed")).toBe("true");
       expect(await p.locator('.pl-poster [aria-pressed="true"]').count()).toBe(
-        1
+        1,
       );
       expect(await p.locator(".ic-note h2").textContent()).toBe(name);
       expect(await p.locator(".ic-note .ic-code").textContent()).toContain(
-        code
+        code,
       );
     }
     await button(p, "Bookmark topic").click();
     await button(p, "Mark complete").click();
     await p.goto(station + "?resume=1");
     expect(await button(p, "Bookmark topic").getAttribute("aria-pressed")).toBe(
-      "true"
+      "true",
     );
     expect(await button(p, "Completed").getAttribute("aria-pressed")).toBe(
-      "true"
+      "true",
     );
     expect(await p.locator(".ic-study .ic-code").textContent()).toContain(
-      "1/5 complete"
+      "1/5 complete",
     );
     await fits(p);
   });
@@ -199,12 +199,12 @@ async function readStation(p: Page, state: string, feed: string, dose: string) {
   expect(await panel.locator(".feed-state").textContent()).toBe(state);
   expect(await panel.locator(".feed-output b").textContent()).toBe(feed);
   expect(await panel.locator(".feed-output strong").textContent()).toContain(
-    dose
+    dose,
   );
 }
 
 it("separates pump output, dose, capacity and interlocks in both modes", async () => {
-  await fixture(1280, async p => {
+  await fixture(1280, async (p) => {
     await p.goto(station);
     const fault = p.getByLabel("Simulate a condition");
     const flow = p.getByRole("slider", { name: "Water flow" });
@@ -244,7 +244,7 @@ it("separates pump output, dose, capacity and interlocks in both modes", async (
 }, 30000);
 
 it("grades a measured drawdown, rejects invalid input and accepts zero only on a stalled run", async () => {
-  await fixture(390, async p => {
+  await fixture(390, async (p) => {
     await p.goto(station);
     await button(p, "Check pump calibration").click();
     const panel = p.locator(".dose-cal");
@@ -264,14 +264,14 @@ it("grades a measured drawdown, rejects invalid input and accepts zero only on a
     await answer.fill("0");
     await answer.press("Enter");
     expect(await panel.locator(".dc-error").textContent()).toContain(
-      "Try again"
+      "Try again",
     );
     await answer.fill("6,94");
     await answer.press("Enter");
     const feedback = panel.locator(".dc-feedback");
     expect(await feedback.textContent()).toContain("Correct");
     expect(await feedback.textContent()).toContain(
-      "Drawdown matches the command"
+      "Drawdown matches the command",
     );
     await fits(p);
     await button(p, "Reset calibration").click();
@@ -286,7 +286,7 @@ it("grades a measured drawdown, rejects invalid input and accepts zero only on a
     await answer.press("Enter");
     expect(await feedback.textContent()).toContain("Correct");
     expect(await feedback.textContent()).toContain(
-      "No drawdown despite a positive command"
+      "No drawdown despite a positive command",
     );
     await button(p, "Back to controls").click();
     await readStation(p, "High pressure", "0.00 L/h", "0.00");
@@ -294,7 +294,7 @@ it("grades a measured drawdown, rejects invalid input and accepts zero only on a
 }, 30000);
 
 it("keeps standalone product calculations independent of the station and hides stale results", async () => {
-  await fixture(390, async p => {
+  await fixture(390, async (p) => {
     await p.goto(station);
     const flow = p.getByRole("slider", { name: "Water flow" });
     await flow.press("End");
@@ -329,14 +329,14 @@ it("keeps standalone product calculations independent of the station and hides s
         .click();
       await button(p, "Calculators").click();
       expect(await p.locator(".dose-calc h2").textContent()).toContain(
-        name + " calculator"
+        name + " calculator",
       );
       const input = p.locator("#" + name.toLowerCase() + "-flow");
       await input.fill("");
       expect(await input.inputValue()).toBe("");
       await p.locator("#dose-calc-hint").waitFor({ state: "visible" });
       expect(
-        await input.evaluate(field => document.activeElement === field)
+        await input.evaluate((field) => document.activeElement === field),
       ).toBe(true);
       expect(await results.count()).toBe(0);
       await button(p, "Reset calculator").click();
@@ -347,7 +347,7 @@ it("keeps standalone product calculations independent of the station and hides s
 }, 30000);
 
 it("replays the recorded air fault after both decisions, replacing earlier station edits", async () => {
-  await fixture(390, async p => {
+  await fixture(390, async (p) => {
     await p.goto(station);
     await p.getByRole("slider", { name: "Water flow" }).press("Home");
     await button(p, "Scenarios").click();
@@ -359,7 +359,7 @@ it("replays the recorded air fault after both decisions, replacing earlier stati
     const answers = cases.locator("fieldset button");
     await answers.first().click();
     expect(await cases.locator(".pl-note").textContent()).toContain(
-      "Best answer"
+      "Best answer",
     );
     expect(await answers.nth(1).isDisabled()).toBe(true);
     await button(p, "Next reading").click();
@@ -374,9 +374,9 @@ it("replays the recorded air fault after both decisions, replacing earlier stati
 }, 30000);
 
 it("round trips through the shared quiz with US course, product and component context", async () => {
-  await fixture(390, async p => {
+  await fixture(390, async (p) => {
     await p.goto(
-      "https://echelonpass.com/chem-calc?country=US&state=GA&step=alum&token=ignore"
+      "https://echelonpass.com/chem-calc?country=US&state=GA&step=alum&token=ignore",
     );
     expect(await p.locator(".dose-panel").textContent()).toContain("US gal/h");
     const selector = p.getByRole("combobox", { name: "Practice course" });
@@ -398,7 +398,7 @@ it("round trips through the shared quiz with US course, product and component co
     expect(await pump.getAttribute("aria-pressed")).toBe("true");
     expect(await selector.inputValue()).toBe(chosen);
     expect(await p.locator(".feed-output strong").textContent()).toContain(
-      "30.00"
+      "30.00",
     );
     await fits(p);
     await p.locator(".pl-ask").click();
@@ -408,8 +408,8 @@ it("round trips through the shared quiz with US course, product and component co
     await p.getByText("Offline tutor reply.").waitFor();
     expect(
       await p.evaluate(
-        () => (window as Window & { lastTurn?: unknown }).lastTurn
-      )
+        () => (window as Window & { lastTurn?: unknown }).lastTurn,
+      ),
     ).toMatchObject({
       examType: chosen,
       processLab: {
@@ -422,9 +422,9 @@ it("round trips through the shared quiz with US course, product and component co
 }, 30000);
 
 it("compares jars, resumes after a shared quiz and transfers only the dry dose to the US station", async () => {
-  await fixture(390, async p => {
+  await fixture(390, async (p) => {
     await p.goto(
-      "https://echelonpass.com/lab?country=US&state=GA&token=discard"
+      "https://echelonpass.com/lab?country=US&state=GA&token=discard",
     );
     await p.locator(".jt-diagram").waitFor();
     await button(p, "Save for comparison").click();
@@ -434,7 +434,7 @@ it("compares jars, resumes after a shared quiz and transfers only the dry dose t
     await p.locator(".jt-reads button").nth(4).click();
     await p.locator(".jt-choice .pl-primary").click();
     expect(await p.locator(".jt-feedback").textContent()).toContain(
-      "Try again"
+      "Try again",
     );
     await p.locator(".jt-reads button").nth(3).press("Enter");
     await p.locator(".jt-choice .pl-primary").click();
@@ -453,7 +453,7 @@ it("compares jars, resumes after a shared quiz and transfers only the dry dose t
 }, 30000);
 
 it("can reject all jars and return a water quality learner to their own course", async () => {
-  await fixture(320, async p => {
+  await fixture(320, async (p) => {
     await p.goto("https://guide.test/lab?course=wqa");
     await p.getByLabel("Slow mix").press("End");
     await button(p, "See results").click();
@@ -463,15 +463,104 @@ it("can reject all jars and return a water quality learner to their own course",
     await fits(p);
     await p.getByText("Alum feed station").click();
     expect(
-      await p.locator(".guide-nav__course a").getAttribute("href")
+      await p.locator(".guide-nav__course a").getAttribute("href"),
     ).toMatch(/^\/wqa(\?|$)/);
+  });
+}, 30000);
+
+const settlingBench =
+  "https://guide.test/lab?tab=settling&country=US&state=GA&stream=wastewater-treatment&course=wpi-class1-wastewater&token=discard";
+it("keeps the settling exercise and course context through the standard practice quiz", async () => {
+  await fixture(1280, async (p) => {
+    await p.goto(settlingBench);
+    await p.locator(".sl-elevation").waitFor();
+    const scores = p.locator(".sl-indices strong");
+    expect(await scores.allTextContents()).toEqual(["100 mL/g", "200 mL/g"]);
+    await button(p, "Try equal settled volumes").click();
+    expect(await p.getByLabel("Sample B MLSS").inputValue()).toBe("1500");
+    expect(await p.locator(".sl-num").allTextContents()).toEqual([
+      "300 mL/L",
+      "300 mL/L",
+    ]);
+    expect(await scores.allTextContents()).toEqual(["? mL/g", "? mL/g"]);
+    const input = p.getByLabel("Your answer in mL/g");
+    await input.fill("100");
+    await input.press("Enter");
+    const result = p.locator(".sl-solve .sl-feedback");
+    expect(await result.innerText()).toContain("Try again");
+    await input.fill("200");
+    await button(p, "Check").click();
+    expect(await result.innerText()).toContain("Correct");
+    await button(p, "Show answers").click();
+    expect(await scores.allTextContents()).toEqual(["100 mL/g", "200 mL/g"]);
+    await p.locator(".sl-options button").first().click();
+    expect(await p.locator(".sl-case .sl-feedback").innerText()).toContain(
+      "Take another look",
+    );
+    await p.locator(".sl-options button").last().click();
+    expect(await p.locator(".sl-case .sl-feedback").innerText()).toContain(
+      "Correct",
+    );
+    await p.locator(".pl-nav .pl-primary").click();
+    await p.locator(".qs-option").first().waitFor();
+    await p
+      .getByText("Back to sludge settling", { exact: false })
+      .first()
+      .click();
+    expect(await input.inputValue()).toBe("200");
+    expect(await result.innerText()).toContain("Correct");
+    const href = await p
+      .getByText("Inspect the clarifier")
+      .getAttribute("href");
+    const search = new URL(href!, p.url()).searchParams;
+    expect(search.get("unit")).toBe("secondary");
+    expect(search.get("state")).toBe("GA");
+    expect(search.get("course")).toBe("wpi-class1-wastewater");
+    expect(search.has("token")).toBe(false);
+    await fits(p);
+  });
+}, 30000);
+
+it("keeps SV30 distinct from later floating solids on a small screen", async () => {
+  await fixture(320, async (p) => {
+    await p.goto(settlingBench);
+    await button(p, "Rising sludge").click();
+    await button(p, "Inspect B").click();
+    expect(await p.locator(".sl-num").last().innerText()).toContain("185");
+    expect(await p.locator(".sl-pair").innerText()).toContain("78 mL/L afloat");
+    const index = p.locator(".sl-indices strong").last();
+    expect(await index.textContent()).toBe("100 mL/g");
+    await fits(p);
+    await button(p, "Both").click();
+    const time = p.getByLabel("Elapsed minutes");
+    await time.press("Home");
+    expect(await index.textContent()).toBe("– mL/g");
+    await button(p, "Run test").click();
+    await button(p, "Pause").click();
+    await button(p, "Show the 30-minute reading").click();
+    expect(await index.textContent()).toBe("100 mL/g");
+    expect(await p.locator(".sl-pair").innerText()).not.toContain("afloat");
+    await p.locator(".sl-marks").getByText("45 min", { exact: true }).click();
+    await button(p, "Resume").click();
+    await button(p, "Pause").click();
+    expect(Number(await time.inputValue())).toBeGreaterThanOrEqual(45);
+    await button(p, "Pin floc").click();
+    await button(p, "Use B as reference").click();
+    await button(p, "Steady settling").click();
+    expect(await p.locator(".sl-ref").innerText()).toContain("Pin floc");
+    await button(p, "Restore A").click();
+    await p.getByLabel("Sample B MLSS").press("End");
+    expect(await p.getByLabel("Sample B MLSS").inputValue()).toBe("4500");
+    await button(p, "Reset lab").click();
+    expect(await index.textContent()).toBe("200 mL/g");
+    await fits(p);
   });
 }, 30000);
 
 const turbidityUrl =
   "https://echelonpass.com/lab?country=US&course=us-class1-water&tab=turbidity&state=GA&token=ignore";
 it("reveals suspect and repeat measurements and keeps the result after a quiz on mobile", async () => {
-  await fixture(320, async p => {
+  await fixture(320, async (p) => {
     await p.goto(turbidityUrl);
     await p.locator(".tb-diagram").waitFor();
     await button(p, "Marked vial").click();
@@ -516,15 +605,15 @@ it("reveals suspect and repeat measurements and keeps the result after a quiz on
 }, 30000);
 
 it("guards failed meter checks and flags poor precision on a different pair", async () => {
-  await fixture(1280, async p => {
+  await fixture(1280, async (p) => {
     await p.goto(turbidityUrl);
     const time = p.getByLabel("Trend time");
     await time.press("Home");
     expect(await p.locator(".tb-values strong").nth(1).innerText()).toBe(
-      "0.12"
+      "0.12",
     );
     expect(
-      (await p.locator(".tb-trends>svg").boundingBox())!.width
+      (await p.locator(".tb-trends>svg").boundingBox())!.width,
     ).toBeGreaterThan(240);
     await button(p, "Meter check").click();
     await button(p, "Verify meter").click();
@@ -541,6 +630,137 @@ it("guards failed meter checks and flags poor precision on a different pair", as
     await button(p, "Read sample A").click();
     expect(await p.locator(".tb-qc").innerText()).toContain("25.0% RPD");
     expect(await p.locator(".tb-note").count()).toBe(0);
+    await fits(p);
+  });
+}, 30000);
+
+const instrumentUrl = (tab: string) =>
+  "https://echelonpass.com/lab?state=GA&course=us-class1-water&token=ignore&tab=" +
+  tab;
+
+async function quizRoundTrip(p: Page, label: string) {
+  await p.locator(".pl-nav .pl-primary").click();
+  await p.locator(".qs-option").first().waitFor();
+  const query = new URL(p.url()).searchParams;
+  expect(query.get("course")).toBe("us-class1-water");
+  expect(query.has("token")).toBe(false);
+  await p.getByText(label, { exact: false }).first().click();
+  await fits(p);
+}
+
+it("retains matched chlorine readings through the calculator and quiz, and holds a reversed pair", async () => {
+  await fixture(320, async (p) => {
+    await p.goto(instrumentUrl("residual"));
+    await p.locator('.cl-visual[data-view="diagram"]').waitFor();
+    const measure = async () => {
+      await button(p, "Zero meter").click();
+      await button(p, "Read free chlorine").click();
+      await button(p, "Read total chlorine").click();
+    };
+    await measure();
+    await p.getByLabel(/Combined residual/).fill("0.18");
+    await button(p, "Check difference").click();
+    await p
+      .getByRole("button", {
+        name: /Verify the sample line and repeat the matched check/,
+      })
+      .click();
+    const decision = p.locator(".cl-decision [role=status]");
+    expect(await decision.innerText()).toContain("Correct");
+    await p.getByRole("combobox", { name: "Lab tools" }).selectOption("calc");
+    const back = p.locator(".lab-reference-back");
+    expect(await back.getAttribute("href")).toBe(
+      "/lab?state=GA&country=US&course=us-class1-water&tab=residual",
+    );
+    await back.click();
+    await quizRoundTrip(p, "Back to chlorine residual");
+    expect(await decision.innerText()).toContain("Correct");
+    expect(await p.locator(".cl-log dd").allTextContents()).toEqual([
+      "1.04",
+      "0.86",
+      "0.18",
+    ]);
+    expect(
+      await p
+        .getByRole("link", { name: "Chemical feed", exact: true })
+        .getAttribute("href"),
+    ).toBe(
+      "/chem-calc?state=GA&country=US&course=us-class1-water&resume=1&step=chlorine",
+    );
+    await button(p, "Reversed pair").click();
+    await measure();
+    expect(await p.locator(".cl-log dd").last().innerText()).toBe("Hold");
+    expect(await p.getByLabel(/Combined residual/).count()).toBe(0);
+    await fits(p);
+  });
+}, 30000);
+
+it("keeps the reviewed BOD record on a round trip to settling and practice", async () => {
+  await fixture(390, async (p) => {
+    await p.goto(instrumentUrl("oxygen"));
+    await p.locator('.ox-visual[data-view="diagram"]').waitFor();
+    await button(p, "Review day 0").click();
+    await button(p, "Review day 5").click();
+    await p
+      .getByRole("button", {
+        name: /Record 21.0 mg\/L with the archived readings/,
+      })
+      .click();
+    expect(await p.locator(".ox-note").innerText()).toContain("Correct");
+    await p.getByRole("link", { name: "Explore settling" }).click();
+    await p.locator(".sl-visual").waitFor();
+    expect(new URL(p.url()).searchParams.get("course")).toBe("us-class1-water");
+    await p.locator('[data-lab-tab="oxygen"]').click();
+    await quizRoundTrip(p, "Back to DO and BOD₅");
+    expect(await p.locator(".ox-note").innerText()).toContain("Correct");
+  });
+}, 30000);
+
+it("preserves the calibrated meter on quiz return and compares conductivity at its reference temperature", async () => {
+  await fixture(320, async (p) => {
+    await p.goto(instrumentUrl("probes"));
+    await p.locator('.pb-visual[data-view="diagram"]').waitFor();
+    for (const step of [
+      "Set zero point",
+      "Calibrate slope",
+      "Verify pH",
+      "Read sample",
+    ])
+      await button(p, step).click();
+    expect(await p.locator(".pb-result").innerText()).toContain("7.62");
+    await p.locator('[data-probe-choice="1"]').click();
+    await quizRoundTrip(p, "Back to pH and conductivity");
+    expect(await p.locator(".pb-qc[role=status]").innerText()).toContain(
+      "Correct",
+    );
+    expect(
+      await p
+        .getByRole("link", { name: "Open instrumentation" })
+        .getAttribute("href"),
+    ).toBe(
+      "/instrumentation?state=GA&country=US&course=us-class1-water&resume=1&step=instruments",
+    );
+    for (const step of [
+      "Warm sample",
+      "Calibrate cell",
+      "Verify cell",
+      "Read sample",
+    ])
+      await button(p, step).click();
+    const reading = await p.locator(".pb-result").textContent();
+    expect(reading).toContain("852");
+    expect(reading).toContain("710 µS/cm at 25 °C");
+    await button(p, "Weak slope").click();
+    const slider = p.getByRole("slider", { name: "Signal drop in millivolts" });
+    expect(await slider.inputValue()).toBe("144");
+    await slider.press("End");
+    expect(await slider.inputValue()).toBe("195");
+    await button(p, "Set zero point").click();
+    await button(p, "Calibrate slope").click();
+    await button(p, "Replace electrode").click();
+    expect(await slider.inputValue()).toBe("174");
+    await button(p, "Restart case").click();
+    expect(await slider.inputValue()).toBe("144");
     await fits(p);
   });
 }, 30000);

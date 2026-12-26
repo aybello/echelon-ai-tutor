@@ -140,6 +140,9 @@ export default function ProcessControl() {
     originCourse,
   } = useGuideCourse(guide, topic, progress);
   const preferred = originCourse ?? course;
+  const labQuery = new URLSearchParams(link("/lab").split("?")[1]);
+  if (preferred && us && !labQuery.has("course")) labQuery.set("course", preferred.courseKey);
+  labQuery.set("tab", "probes");
   const onPanel = topic !== "tips",
     s = current(run);
   const [entry, setEntry] = useState(search);
@@ -560,6 +563,7 @@ export default function ProcessControl() {
             </a>
             <a href={link("/pumping", true, "cutaway")}>Pumping systems</a>
             <a href={link("/process-lab")}>Treatment lab</a>
+            <a href={"/lab?" + labQuery}>pH and conductivity</a>
             <a href={link("/chem-calc")}>
               Chemical feed <ArrowRight />
             </a>

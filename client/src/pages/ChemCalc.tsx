@@ -123,6 +123,8 @@ export default function ChemCalc() {
   if (preferred && isUS && !labQuery.has("course"))
     labQuery.set("course", preferred.courseKey);
   const jarLab = labQuery.size ? "/lab?" + labQuery : "/lab";
+  labQuery.set("tab", "residual");
+  const residualLab = "/lab?" + labQuery;
   const us = display ?? isUS;
   const [entry, setEntry] = useState(search);
   if (entry !== search) {
@@ -542,6 +544,7 @@ export default function ChemCalc() {
             </a>
             <a href={link("/pumping", true, "cutaway")}>Pumping systems</a>
             <Link href={jarLab}>Jar test</Link>
+            <Link href={residualLab}>Chlorine residual</Link>
             <a href={link("/process-lab")}>Treatment lab</a>
             <a href={link("/instrumentation")}>
               Process control <ArrowRight />
