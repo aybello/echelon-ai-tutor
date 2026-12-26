@@ -81,7 +81,8 @@ describe("answer choice review", () => {
     const updated = source.map(q => reviewedExamRow(WPI_COLLECTION_BANK, q.id, q));
     const original = projectCollection(source);
     const reviewed = projectCollection(updated);
-    expect(original.review.matched).toBe(21);
+    expect(source.length).toBeGreaterThan(0);
+    expect(original.review.matched).toBe(source.length);
     expect(reviewed.review).toEqual(original.review);
     expect(reviewed.projected.map(q => [q.id, q.module, q.cognitiveLevel]))
       .toEqual(original.projected.map(q => [q.id, q.module, q.cognitiveLevel]));
