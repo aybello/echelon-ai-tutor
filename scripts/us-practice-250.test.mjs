@@ -8,13 +8,15 @@ import { insertOnlyRelease } from './lib/addendaRelease.mjs';
 import { assemble, loadPackage, plan, publish } from './us-practice-250.mjs';
 import { assemble as assemble500, loadPackage as load500, plan as plan500, publish as publish500 } from './us-class1-500.mjs';
 import { assemble as assemblePair, loadPackage as loadPair, plan as planPair, publish as publishPair } from './us-texas-pa-500.mjs';
-import { loadPackage as loadPlains, originalRows, plan as planPlains, publish as publishPlains } from './us-il-ks-500.mjs';
+import * as plains from './us-il-ks-500.mjs';
+import * as north from './us-mn-abc-dist-500.mjs';
+import { pattern } from './lib/usPracticeExpansion.mjs';
 import { verifyPublic } from './verify-us-practice-250.mjs';
 
 const pkg = loadPackage();
 const expansion = load500();
 const statePair = loadPair();
-const plains = loadPlains();
+const independent = [plains, north].map(api => ({ ...api, release: api.loadPackage() }));
 const { usMockBlueprintForBank } = await tsImport('../server/usMockBlueprint.ts', import.meta.url);
 const read = name => JSON.parse(readFileSync(new URL('../content/' + name, import.meta.url), 'utf8'));
 const local = {
@@ -202,44 +204,103 @@ test('all 64 worked additions match their keyed answer at the stated precision',
   }
 });
 
-test('Illinois and Kansas require the reviewed originals and matching mock profiles', () => {
-  const seed = () => ({
-    questions: plains.banks.flatMap(bank => originalRows(bank.key)).map((row, i) =>
-      ({ ...row, id: i + 1, reviewStatus: 'approved' })),
-    meta: plains.banks.map(bank => ({
-      bankKey: bank.key, modules: JSON.stringify(bank.modules), totalQuestions: 250,
-      moduleTargets: null, blueprintVersion: 1, contentVersion: 1,
-    })),
-    receipts: [],
-  });
-  const ready = planPlains(plains, seed());
-  assert.deepEqual(ready.problems, []);
-  assert.equal(ready.state, 'ready');
-  for (const bank of plains.banks) {
-    const keys = [0, 1, 2, 3].map(index => bank.rows.filter(q => q.correctIndex === index).length);
-    assert.deepEqual(keys.sort((a,b) => a-b), [62,62,63,63]);
-    assert.equal(bank.rows.length, 250);
-    assert.equal(bank.rows.filter(q => q.isCalc === 'yes').length, 92);
-  }
-  for (const alter of [
-    s => { s.questions[7].explanation += ' revised'; },
-    s => { s.questions[257].reviewStatus = 'rejected'; },
-    s => { s.questions[0].difficulty = 'invalid'; },
-    s => { s.meta[0].moduleTargets = '{}'; },
-    s => { s.meta[1].blueprintVersion++; },
-    s => { s.questions.pop(); },
-    s => { s.receipts.push({ questionId: 123 }); },
-  ]) {
-    const state = seed();
-    alter(state);
-    assert.equal(planPlains(plains, state).state, 'blocked');
+test('water expansions use fresh draft IDs and distinct prompts across all practice packages', () => {
+  const ids = new Set(), prompts = new Set();
+  for (const release of [pkg, expansion, statePair, ...independent.map(entry => entry.release)]) {
+    for (const bank of release.banks) {
+      for (const [index, row] of bank.rows.entries()) {
+        const id = bank.itemIds[index], stem = pattern(row.question);
+        assert.ok(!ids.has(id) && !prompts.has(stem), id);
+        ids.add(id);
+        prompts.add(stem);
+      }
+    }
   }
 });
 
-async function rehearsePlains(db, read, parseLearnerQuestions) {
+test('multi-state distribution requires the corrected originals before inserting', () => {
+  const key = 'abc-water-distribution';
+  const raw = JSON.parse(readFileSync(new URL('../content/us-banks/' + key + '/questions/bank-250.json', import.meta.url)));
+  const corrected = north.originalRows(key);
+  const { release, plan } = independent[1];
+  const state = {
+    questions: release.banks.flatMap(b => north.originalRows(b.key)).map((r, i) =>
+      ({ ...r, id: i + 1, reviewStatus: 'approved' })),
+    meta: release.banks.map(b => ({ bankKey: b.key, modules: JSON.stringify(b.modules),
+      totalQuestions: 250, moduleTargets: null, blueprintVersion: 1, contentVersion: 2 })),
+    receipts: [],
+  };
+  const before = raw.map(q => mapRow({ ...q, steps: Array.isArray(q.steps) ? JSON.stringify(q.steps) : q.steps }));
+  assert.equal(plan(release, state).state, 'ready');
+  const originals = state.questions.filter(q => q.bankKey === key);
+  for (const i of [242, corrected.findIndex((q, n) => q.question !== before[n].question)]) {
+    Object.assign(originals[i], before[i]);
+    assert.equal(plan(release, state).state, 'blocked');
+    Object.assign(originals[i], corrected[i]);
+  }
+});
+
+for (const { release, originalRows, plan } of independent) {
+  test(release.releaseKey + ' requires reviewed originals and matching mocks', () => {
+    const seed = () => ({
+      questions: release.banks.flatMap(bank => originalRows(bank.key)).map((row, i) =>
+        ({ ...row, id: i + 1, reviewStatus: 'approved' })),
+      meta: release.banks.map(bank => ({
+        bankKey: bank.key, modules: JSON.stringify(bank.modules), totalQuestions: 250,
+        moduleTargets: null, blueprintVersion: 1, contentVersion: 1,
+      })),
+      receipts: [],
+    });
+    const ready = plan(release, seed());
+    assert.deepEqual(ready.problems, []);
+    assert.equal(ready.state, 'ready');
+    for (const bank of release.banks) {
+      const keys = [0, 1, 2, 3].map(index => bank.rows.filter(q => q.correctIndex === index).length);
+      assert.deepEqual(keys.sort((a,b) => a-b), bank.key === 'mn-water-supply' ? [59,61,63,67] : [62,62,63,63]);
+      assert.equal(bank.rows.length, 250);
+      assert.equal(bank.rows.filter(q => q.isCalc === 'yes').length, bank.key === 'abc-water-distribution' ? 100 : 92);
+    }
+    for (const alter of [
+      s => { s.questions[7].explanation += ' revised'; },
+      s => { s.questions[257].reviewStatus = 'rejected'; },
+      s => { s.questions[0].difficulty = 'invalid'; },
+      s => { s.meta[0].moduleTargets = '{}'; },
+      s => { s.meta[1].blueprintVersion++; },
+      s => { s.meta[0].minCalcPerMock = 25; },
+      s => { s.meta[1].recallTargetPct = 30; },
+      s => { s.questions.pop(); },
+      s => { s.receipts.push({ questionId: 123 }); },
+    ]) {
+      const state = seed();
+      alter(state);
+      assert.equal(plan(release, state).state, 'blocked');
+    }
+  });
+
+  test(release.releaseKey + ' detects stale public counts and profiles', async () => {
+    const products = release.banks.map(b => ({ key: b.key, questionCount: 500 }));
+    let stale = false;
+    const read = async (route, input) => {
+      if (!input) return { products };
+      const { key, modules, calculations } = release.banks.find(b => b.key === (input.courseKey ?? input.bankKey));
+      if (route === 'quiz.getBankMeta') return {bankKey: key, modules, totalQuestions: 500, blueprintVersion: stale ? 2025 : 1, minCalcPerMock: stale ? 80 : null};
+      if (route === 'quiz.getModuleOverviews') return Object.fromEntries(modules.map(title => [title, { title }]));
+      const math = stale ? calculations - 1 : calculations;
+      return { courseKey: key, totalQuestions: 500, calculationQuestions: math, conceptualCards: 500 - math,
+        mockQuestions: 100 };
+    };
+    assert.equal((await verifyPublic(read, release)).ok, true);
+    stale = true;
+    const report = await verifyPublic(read, release);
+    assert.equal(report.ok, false);
+    for (const r of report.results) assert.deepEqual(r.problems, ['mock blueprint version', 'unexpected mock constraints', 'calculation count']);
+  });
+}
+
+async function rehearseIndependent(db, read, parseLearnerQuestions, { release, originalRows, publish }) {
   const { mockSpecification, selectMockQuestions } = await tsImport('../server/mockExamSession.ts', import.meta.url);
   const { reviewedExamRow } = await tsImport('../server/examFormatClarifications.ts', import.meta.url);
-  for (const bank of plains.banks) {
+  for (const bank of release.banks) {
     await db.query('INSERT INTO questions (' + COLUMNS.map(c => '`' + c + '`').join(',') + ',reviewStatus) VALUES ?',
       [originalRows(bank.key).map(row => [...COLUMNS.map(c => row[c]), 'approved'])]);
     await db.execute('INSERT INTO question_bank_meta (bankKey,modules,totalQuestions) VALUES (?,?,?)',
@@ -249,19 +310,19 @@ async function rehearsePlains(db, read, parseLearnerQuestions) {
   const execute = db.execute.bind(db);
   let updates = 0;
   db.execute = (sql, args) => {
-    if (sql.startsWith('UPDATE question_bank_meta') && ++updates === 2) throw new Error('Kansas metadata failure');
+    if (sql.startsWith('UPDATE question_bank_meta') && ++updates === 2) throw new Error('second bank metadata failure');
     return execute(sql, args);
   };
   try {
-    await assert.rejects(publishPlains(db, plains), /Kansas metadata failure/);
+    await assert.rejects(publish(db, release), /second bank metadata failure/);
   } finally { db.execute = execute; }
   assert.deepEqual(await read(), before);
-  assert.equal((await publishPlains(db, plains)).inserted, 500);
+  assert.equal((await publish(db, release)).inserted, 500);
   const after = await read();
   assert.deepEqual(after.questions.slice(0, before.questions.length), before.questions);
   assert.deepEqual(after.receipts.slice(0, before.receipts.length), before.receipts);
   assert.equal(after.receipts.length, before.receipts.length + 500);
-  for (const { key } of plains.banks) {
+  for (const { key } of release.banks) {
     const rows = after.questions.filter(q => q.bankKey === key);
     let pool = parseLearnerQuestions(rows);
     assert.deepEqual(pool.map(q => q.id), Array.from({ length: 500 }, (_, i) => i + 1));
@@ -275,7 +336,10 @@ async function rehearsePlains(db, read, parseLearnerQuestions) {
       assert.equal(parsed.explanation, expected.explanation);
       assert.equal(parsed.correctIndex, expected.correctIndex);
     }
-    assert.equal(edits, key === 'il-water-supply' ? 11 : 80);
+    assert.equal(edits, {
+      'il-water-supply': 11, 'ks-water-supply': 80,
+      'mn-water-supply': 81, 'abc-water-distribution': 78,
+    }[key]);
     const spec = mockSpecification(key);
     assert.equal(spec.count, 100);
     for (let n = 0; n < 5; n++) {
@@ -286,11 +350,11 @@ async function rehearsePlains(db, read, parseLearnerQuestions) {
     }
     assert.equal(pool.length, 0);
   }
-  assert.equal((await publishPlains(db, plains)).inserted, 0);
+  assert.equal((await publish(db, release)).inserted, 0);
   assert.deepEqual(await read(), after);
   await db.execute("UPDATE question_content_snapshots SET payload = '{}' WHERE releaseKey = ? AND bankKey = ? AND questionNum = 500",
-    [plains.releaseKey, plains.banks[1].key]);
-  await assert.rejects(publishPlains(db, plains), /mismatched insert receipt/);
+    [release.releaseKey, release.banks[1].key]);
+  await assert.rejects(publish(db, release), /mismatched insert receipt/);
 }
 
 async function rehearseStatePair(db, read, before, parseLearnerQuestions) {
@@ -482,7 +546,7 @@ test('rehearses the 250 and both 500 imports atomically and issues the original 
     await db.execute("UPDATE question_content_snapshots SET payload = '{}' WHERE releaseKey = ? AND bankKey = ? AND questionNum = 250",
       [pkg.releaseKey, expansion.banks[0].key]);
     await assert.rejects(publish500(db, expansion), /original insert receipts/);
-    await rehearsePlains(db, read, parseLearnerQuestions);
+    for (const entry of independent) await rehearseIndependent(db, read, parseLearnerQuestions, entry);
   } finally {
     await db.end();
   }
@@ -649,7 +713,12 @@ test('Texas and Pennsylvania read-back checks the unchanged default mocks and ac
   const read = async (route, input) => {
     if (!input) return { products };
     const { key, modules, calculations } = statePair.banks.find(b => b.key === (input.courseKey ?? input.bankKey));
-    if (route === 'quiz.getBankMeta') return {bankKey: key, modules, totalQuestions: 500, blueprintVersion: stale ? 2025 : 1};
+    if (route === 'quiz.getBankMeta') return {
+      bankKey: key, modules, totalQuestions: 500, blueprintVersion: stale ? 2025 : 1,
+      ...(key === 'us-texas-class-d-water' && {
+        moduleTargets: Object.fromEntries(modules.map(title => [title, 15])), minCalcPerMock: 8, recallTargetPct: 27,
+      }),
+    };
     if (route === 'quiz.getModuleOverviews') return Object.fromEntries(modules.map(title => [title, { title }]));
     const math = stale ? calculations - 1 : calculations;
     return { courseKey: key, totalQuestions: 500, calculationQuestions: math, conceptualCards: 500 - math,

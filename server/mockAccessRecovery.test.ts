@@ -58,7 +58,7 @@ function fixture(courseKey: string) {
   vi.mocked(getDb).mockResolvedValue(db);
   return { results, attempts, exam: appRouter.createCaller(ctx).exam };
 }
-const waterPractice = ["il-water-supply", "ks-water-supply"];
+const waterPractice = ["mn-water-supply", "abc-water-distribution", "il-water-supply", "ks-water-supply"];
 const courses = [...waterPractice, "mi-wastewater-treatment", "nc-water-treatment", "us-texas-class-d-water", "us-class1-water"];
 async function start(courseKey: string) {
   const f = fixture(courseKey);

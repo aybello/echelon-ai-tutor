@@ -66,6 +66,8 @@ describe("Verified-owner paid mock draft recovery", { timeout: 15000 }, () => {
   it.each([
     ["us-class1-water", "HI"],
     ["us-texas-class-d-water", "TX"],
+    ["mn-water-supply", "MN"],
+    ["abc-water-distribution", "NH"],
     ["il-water-supply", "IL"],
     ["ks-water-supply", "KS"],
   ])("keeps a restored %s pass separate from anonymous drafts and other owners", async (course, state) => {

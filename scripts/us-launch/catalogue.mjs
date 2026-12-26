@@ -25,6 +25,7 @@ import {
 } from "../../server/commercialAvailability.ts";
 
 import { loadPackage } from "../us-practice-250.mjs";
+import { loadPackage as loadDistributionPackage } from "../us-mn-abc-dist-500.mjs";
 import { loadPackage as loadPlainsPackage } from "../us-il-ks-500.mjs";
 import { loadPackage as loadStatePackage } from "../us-texas-pa-500.mjs";
 import { loadPackage as loadClass1Package } from "../us-class1-500.mjs";
@@ -68,7 +69,9 @@ export function sourceCatalogue() {
     stages.push(bank);
   }
   const plains = loadPlainsPackage();
-  for (const bank of plains.banks) {
+  const distribution = loadDistributionPackage();
+  const independent = [...plains.banks, ...distribution.banks];
+  for (const bank of independent) {
     assert(!targets.has(bank.key));
     targets.set(bank.key, [bank]);
   }
@@ -194,8 +197,9 @@ export function sourceCatalogue() {
       class1PackageSha256: expansion.packageSha256,
       texasPaPackageSha256: states.packageSha256,
       ilKsPackageSha256: plains.packageSha256,
+      mnAbcDistributionPackageSha256: distribution.packageSha256,
       practiceTargetOverrides: Object.fromEntries(
-        [...additions, ...plains.banks].map(bank => [bank.key, bank.total])
+        [...additions, ...independent].map(bank => [bank.key, bank.total])
       ),
       distinctMockLinks: routes.size,
       reviewedMockLinks: reviews.length,
