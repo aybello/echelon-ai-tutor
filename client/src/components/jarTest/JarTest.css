@@ -202,7 +202,10 @@
 .jt-play progress::-moz-progress-bar {
   background: #138d92;
 }
-.jt-lab .pl-body :is(.jt-play, .jt-choice, .jt-graph, .jt-guide, .jt-compare) p {
+.jt-lab
+  .pl-body
+  :is(.jt-play, .jt-choice, .jt-graph, .jt-guide, .jt-compare)
+  p {
   margin: 10px 0 0;
   line-height: 1.55;
   color: #364f6b;
@@ -453,13 +456,22 @@
 @media (max-width: 680px) {
   .jt-lab .pl-switch {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     width: 100%;
   }
   .jt-lab .pl-switch [data-lab-tab] {
+    grid-column: span 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
     font-size: 12px;
     line-height: 1.18;
-    padding: 4px;
+    padding: 4px 2px;
+  }
+  .jt-lab
+    .pl-switch
+    [data-lab-tab]:is(:nth-child(-n + 2), :nth-last-child(-n + 2)) {
+    grid-column: span 3;
   }
   .jt-lab .pl-nav a.pl-primary {
     width: 100%;

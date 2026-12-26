@@ -22,5 +22,6 @@ export function guideNavigation(search: string, hostname?: string) {
     if (step) query.set("step", step);
     return query.size ? route + "?" + query : route;
   };
-  return { isUS, link, state: readUSStudyContext(context.toString()).state, originCourse };
+  const turbidityLab = "/lab?tab=turbidity" + (context.size ? "&" + context : "");
+  return { isUS, link, turbidityLab, state: readUSStudyContext(context.toString()).state, originCourse };
 }

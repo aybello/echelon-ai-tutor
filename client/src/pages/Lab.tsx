@@ -17,6 +17,11 @@ import { useT } from "@/lib/siteLanguage";
 import { guideNavigation } from "@/lib/guideNavigation";
 import QuizWorkspacePage from "@/components/QuizWorkspacePage";
 import JarTest, { useJarTrial } from "@/components/jarTest/JarTest";
+import TurbidityLab, {
+  useTurbidity,
+} from "@/components/turbidity/TurbidityLab";
+import { turbidityQuestions } from "@/components/turbidity/questions";
+import { labLink } from "@/lib/processLabLinks";
 import { jarQuestions } from "@/components/jarTest/questions";
 import "@/components/processLab/ProcessLab.css";
 import "@/components/jarTest/JarTest.css";
@@ -25,6 +30,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 const Quiz = lazy(() => import("./USGuideQuiz"));
 const TABS = [
   ["bench", "Jar test", "Essai en bécher"],
+  ["turbidity", "Turbidity", "Turbidité"],
   ["sampling", "Sampling", "Échantillonnage"],
   ["coc", "Chain of custody", "Traçabilité"],
   ["qaqc", "QA/QC", "AQ/CQ"],
@@ -699,7 +705,7 @@ export default function Lab() {
   const search = useSearch(),
     params = new URLSearchParams(search);
   const t = useT();
-  const { link } = guideNavigation(
+  const { link, isUS, originCourse } = guideNavigation(
     search,
     typeof window === "undefined" ? undefined : window.location.hostname
   );
@@ -707,6 +713,8 @@ export default function Lab() {
   const activeTab =
     TABS.find(([id]) => id === params.get("tab"))?.[0] ?? "bench";
   const session = useJarTrial(activeTab === "bench" && !quiz);
+  const turbidity = activeTab === "turbidity";
+  const meter = useTurbidity();
   const path = (tab: string, practice = false) => {
     const p = new URLSearchParams(link("/lab").split("?")[1]);
     if (tab !== "bench") p.set("tab", tab);
@@ -714,21 +722,38 @@ export default function Lab() {
     return "/lab" + (p.size ? "?" + p : "");
   };
   usePageMeta({
-    title: "Lab & sampling | Water operator study guide",
-    description:
-      "Run a virtual six-jar test, compare alum doses and practise sampling, chain of custody, QA/QC and lab calculations.",
+    title: turbidity
+      ? "Turbidity and filter sampling | Operator lab"
+      : "Lab & sampling | Water operator study guide",
+    description: turbidity
+      ? "Verify a simulated turbidimeter, compare field duplicates and investigate individual filter readings."
+      : "Run a virtual six-jar test, compare alum doses and practise sampling, chain of custody, QA/QC and lab calculations.",
     noindex: quiz,
   });
+  const practice = turbidity
+    ? {
+        tab: "turbidity",
+        title: "Turbidity and filter sampling",
+        pool: turbidityQuestions,
+        back: "Back to turbidity",
+      }
+    : {
+        tab: "bench",
+        title: "Jar testing and coagulation",
+        pool: jarQuestions,
+        back: "Back to the jar test",
+      };
   if (quiz)
     return (
       <Suspense fallback={<p role="status">Loading…</p>}>
         <Quiz
-          title="Jar testing and coagulation"
+          key={practice.tab}
+          title={practice.title}
           currentPath="/lab"
           immediateQuick10
-          pool={jarQuestions}
-          returnHref={path("bench")}
-          returnLabel="Back to the jar test"
+          pool={practice.pool}
+          returnHref={path(practice.tab)}
+          returnLabel={practice.back}
         />
       </Suspense>
     );
@@ -758,7 +783,7 @@ export default function Lab() {
               </Link>
             ))}
           </div>
-          <Link className="pl-primary" href={path("bench", true)}>
+          <Link className="pl-primary" href={path(practice.tab, true)}>
             <ClipboardCheck />
             {t("Practice quiz", "Quiz")}
           </Link>
@@ -768,6 +793,16 @@ export default function Lab() {
       <div className="pl-body" lang="en">
         {activeTab === "bench" ? (
           <JarTest session={session} link={link} />
+        ) : turbidity ? (
+          <TurbidityLab
+            session={meter}
+            quiz={path("turbidity", true)}
+            filterLink={labLink(search, {
+              unit: "filters",
+              course: originCourse?.courseKey,
+              us: isUS,
+            })}
+          />
         ) : (
           <div key={activeTab} className="lab-page jt-reference">
             {/* SAMPLING PROCEDURES */}
@@ -784,6 +819,9 @@ export default function Lab() {
                   work, follow the approved sampling plan, instrument
                   instructions and receiving laboratory’s method.
                 </p>
+                <Link className="pl-text" href={path("turbidity")}>
+                  Check turbidity on the bench →
+                </Link>
                 <div className="grid gap-4 lg:grid-cols-2">
                   {SAMPLING_PROCEDURES.map(proc => (
                     <article

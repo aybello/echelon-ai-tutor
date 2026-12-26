@@ -203,6 +203,17 @@ it("opens a wastewater cutaway from the phone list and shares saved progress wit
   });
 }, 20000);
 
+it("links only the filters to the turbidity meter with the originating course", async () => {
+  await fixture(390, async page => {
+    await page.goto("https://guide.test/process-lab?unit=filters&course=us-class1-water&state=GA&token=ignore");
+    const meter = page.getByRole("link", { name: "Check turbidity" });
+    expect(await meter.getAttribute("href")).toBe("/lab?tab=turbidity&state=GA&country=US&course=us-class1-water");
+    await page.goto("https://guide.test/process-lab?unit=settling");
+    await page.locator(".pl-lesson").waitFor();
+    expect(await meter.count()).toBe(0);
+  });
+}, 15000);
+
 it("preserves US context and the selected component through a flow change and the tutor drawer", async () => {
   await fixture(1440, async page => {
     await page.goto(

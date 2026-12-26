@@ -10,6 +10,7 @@ import {
   CircleCheck,
   ClipboardCheck,
   Droplets,
+  FlaskConical,
   Gauge,
   Pause,
   Play,
@@ -161,6 +162,7 @@ function Lab({
   const {
     isUS: us,
     link: originalLink,
+    turbidityLab,
     originCourse,
   } = guideNavigation(
     search,
@@ -532,6 +534,12 @@ function Lab({
               {insight}
               <div className="pl-row">
                 {tutorButton}
+                {unit === "filters" && (
+                  <Link href={turbidityLab}>
+                    <FlaskConical aria-hidden />
+                    {t("Check turbidity", "Vérifier la turbidité")}
+                  </Link>
+                )}
                 {(unit === "pump" ||
                   unit === "lift" ||
                   unit === "highlift") && (

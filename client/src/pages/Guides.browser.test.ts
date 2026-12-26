@@ -95,6 +95,23 @@ it("opens a searched topic with the keyboard and returns to the last saved step"
   });
 }, 20000);
 
+it("finds each lab activity on a phone without forwarding private search fields", async () => {
+  await fixture(390, async page => {
+    await page.goto("https://echelonpass.com/guides?state=GA&course=us-class1-water&token=ignore&tab=calc");
+    const search = page.getByRole("searchbox");
+    const jar = page.getByRole("link", {name:"Run a jar test"});
+    const meter = page.getByRole("link", {name:"Check turbidity"});
+    await search.fill("nephelometer");
+    expect(await meter.getAttribute("href")).toBe("/lab?tab=turbidity&state=GA&country=US&course=us-class1-water");
+    expect(await jar.count()).toBe(0);
+    expect(await page.locator(".guide-library-status").innerText()).toContain("1 lab activity");
+    expect(await page.locator(".guide-library-status").innerText()).not.toContain("Try another topic");
+    await search.fill("alum");
+    expect(await jar.getAttribute("href")).toBe("/lab?state=GA&country=US&course=us-class1-water");
+    expect(await meter.count()).toBe(0);
+  });
+}, 15000);
+
 it("keeps US practice in the chosen state and ignores Canadian class preferences", async () => {
   await fixture(1440, async page => {
     await page.goto("https://echelonpass.com/guides?country=US&state=GA&token=ignore");
@@ -148,6 +165,8 @@ it("ignores retired and duplicate topic IDs and respects the French interface", 
     expect(await page.locator(".guide-library-progress").textContent()).toContain("1 sujet terminé sur 41");
     expect(await page.getByRole("button", {name:"Enregistrés (0)"}).isVisible()).toBe(true);
     expect(await page.getByRole("link", {name:"Reprendre l’étude"}).count()).toBe(0);
+    await page.getByRole("searchbox").fill("néphélomètre");
+    expect(await page.getByRole("link", {name:"Vérifier la turbidité"}).getAttribute("href")).toBe("/lab?tab=turbidity");
   });
 }, 15000);
 
