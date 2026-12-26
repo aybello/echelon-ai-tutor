@@ -86,6 +86,21 @@ async function setup(width:number, fixture="quiz", noCourses=false, failFirstAns
   await page.addScriptTag({content:script});return page;
 }
 describe('Quick 10 synthetic browser interactions',()=>{
+  it("refreshes the shared WPI round on a market switch without changing the course", async () => {
+    const page = await setup(390, "quiz", false, false, "?course=wpi-class3-water&country=US&state=WA");
+    try {
+      const starts = () => page.evaluate(() => (window as any).starts);
+      await page.getByText("Synthetic question 1", { exact: true }).waitFor();
+      expect((await starts()).at(-1)).toMatchObject({ courseKey: "wpi-class3-water", usPractice: true });
+      await page.evaluate(() => {
+        history.pushState({}, "", "?course=wpi-class3-water&province=BC");
+        dispatchEvent(new Event("popstate"));
+      });
+      await expect.poll(async () => (await starts()).length).toBe(2);
+      expect((await starts()).at(-1)).not.toHaveProperty("usPractice");
+    } finally { await page.close(); }
+  });
+
   for(const width of [390,1440]) it(`chooses a course, saves ten answers and follows the next step at ${width}px`,async()=>{
     const page=await setup(width);
     try{

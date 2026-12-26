@@ -25,6 +25,7 @@ import { readAccessToken } from "@/lib/readAccessToken";
 import { trpc } from "@/lib/trpc";
 import type { Question } from "@/lib/questionTypes";
 import { withUSStudyContext } from "@shared/usStudyContext";
+import { usPracticeScope } from "@/lib/usPracticeScope";
 import { getCourseByKey } from "@shared/courseRegistry";
 
 type Phase = "loading" | "asking" | "checking" | "revealed" | "done" | "empty" | "error";
@@ -53,6 +54,7 @@ export default function Quick10() {
   const [, navigate] = useLocation();
   const params = new URLSearchParams(search);
   const requestedCourse = params.get("course") ?? undefined;
+  const usPractice = usPracticeScope(requestedCourse, search);
   const firstAttemptsOnly = params.get("questions") === "new";
   const tr = useT();
   const sessionLength = params.get("questions") === "1" ? 1 : 10;
@@ -92,7 +94,7 @@ export default function Quick10() {
     setPendingAnswer(null); pendingRef.current = null; busy.current = false;
     sessionId.current = crypto.randomUUID();
     try {
-      const result = await start.mutateAsync({ courseKey: requestedCourse, questionCount: sessionLength, ...(firstAttemptsOnly && { firstAttemptsOnly }), accessToken: readAccessToken() });
+      const result = await start.mutateAsync({ courseKey: requestedCourse, questionCount: sessionLength, ...(usPractice && { usPractice }), ...(firstAttemptsOnly && { firstAttemptsOnly }), accessToken: readAccessToken() });
       if (generation.current !== requestGeneration || activeActor.current !== requestActor) return;
       if (!result.questions.length) { setPhase("empty"); return; }
       setSession(result);
@@ -103,15 +105,15 @@ export default function Quick10() {
       setPhase("error");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [requestedCourse, firstAttemptsOnly, sessionLength, actorKey]);
+  }, [requestedCourse, usPractice, firstAttemptsOnly, sessionLength, actorKey]);
 
   useEffect(() => {
-    const key = `${requestedCourse ?? ""}|${firstAttemptsOnly}|${sessionLength}|${round}|${actorKey}`;
+    const key = `${requestedCourse ?? ""}|${usPractice ?? ""}|${firstAttemptsOnly}|${sessionLength}|${round}|${actorKey}`;
     if (startedKey.current === key) return;
     startedKey.current = key;
     void begin();
     return () => { generation.current++; startedKey.current = ""; };
-  }, [begin, requestedCourse, firstAttemptsOnly, sessionLength, round, actorKey]);
+  }, [begin, requestedCourse, usPractice, firstAttemptsOnly, sessionLength, round, actorKey]);
   useEffect(() => { if (phase === "revealed") nextButton.current?.focus(); }, [phase]);
   useEffect(() => {
     // A keyboard user should land back on the prompt when the Next button disappears.
@@ -122,7 +124,7 @@ export default function Quick10() {
   // Include the request scope so a course/actor transition hides the old panel
   // immediately, even before the replacement session effect starts.
   const tutorContextKey = session && current && ["asking", "checking", "revealed"].includes(phase)
-    ? JSON.stringify([requestedCourse, firstAttemptsOnly, sessionLength, round, actorKey, sessionId.current, session.courseKey, current.id])
+    ? JSON.stringify([requestedCourse, usPractice, firstAttemptsOnly, sessionLength, round, actorKey, sessionId.current, session.courseKey, current.id])
     : null;
   const tutorOpen = tutorContextKey !== null && tutorContext === tutorContextKey;
   const dismissTutor = useCallback(() => {

@@ -1,3 +1,4 @@
+import { withWorkedSteps } from "../wastewaterCourses/workedCalculations";
 import { nhWritten } from "../wastewaterCourses/newHampshireWritten";
 import { observePaidCourse } from "../paidCourseActivation";
 import { outlineMockProfile, outlineMockProfiles, outlineMockVersion, type OutlineGradeProfile } from "../../shared/outlineGradeMock";
@@ -64,7 +65,7 @@ function authority(key: string, bank: WastewaterBank, plan?: GradePlan) {
   function practice(id: string) {
     const item = bank.practice.find(q => q.id === id);
     if (!item) throw new TRPCError({ code: "NOT_FOUND", message: "Unknown practice question." });
-    return item;
+    return withWorkedSteps(item);
   }
   const tutor: CourseTutorAuthority = {
     courseKey: key, version: VERSION, courseName: gradeLabel ? path.title + " · " + gradeLabel + " practice" : path.title, examFamily: "us-state", subject: "water_operator",
@@ -75,7 +76,7 @@ function authority(key: string, bank: WastewaterBank, plan?: GradePlan) {
         : await mock.readReview(owner, ref.receipt).then(report => {
           const row = report.items.find(q => q.id === ref.id);
           if (!row) throw new TRPCError({ code: "NOT_FOUND", message: "Question not in this report." });
-          return { row, selectedIndex: row.selected };
+          return { row: withWorkedSteps(row), selectedIndex: row.selected };
         });
       const { row, selectedIndex } = context;
       return { selectedIndex, question: {
@@ -202,13 +203,19 @@ export const wastewaterCourseRouter = router({
   }),
   resume: scoped.input(z.object({ ticket, device: device.optional() })).mutation(({ ctx, input }) => ctx.course.mock.resumeMock(ctx.owner, input.ticket, input.device)),
   // The verified course authority checks the exact length for this grade.
-  finish: scoped.input(z.object({ ticket, answers, device: device.optional() }))
+  // Existing clients and receipts retain the exact original response by
+  // default. New clients can request working after the signed grade is read.
+  finish: scoped.input(z.object({ ticket, answers, device: device.optional(), workedReview: z.boolean().optional() }))
     .mutation(async ({ ctx, input }) => {
       const report = await ctx.course.mock.finishMock(ctx.owner, input.ticket, input.answers, input.device);
       if (input.answers.some(answer => answer !== null)) void observePaidCourse(ctx, ctx.course.productKey, "paid_course_answered");
-      return report;
+      return input.workedReview && report.status === "submitted"
+        ? { ...report, items: report.items.map(withWorkedSteps) } : report;
     }),
-  review: scoped.input(z.object({ ticket })).mutation(({ ctx, input }) => ctx.course.mock.readReview(ctx.owner, input.ticket)),
+  review: scoped.input(z.object({ ticket, workedReview: z.boolean().optional() })).mutation(async ({ ctx, input }) => {
+    const report = await ctx.course.mock.readReview(ctx.owner, input.ticket);
+    return input.workedReview ? { ...report, items: report.items.map(withWorkedSteps) } : report;
+  }),
   tutor: scoped.input(z.object(courseTutorInput.shape))
     .mutation(({ ctx, input, signal }) => runCourseTutor(ctx.course.tutor, ctx.owner, { ctx, input, signal },
       ctx.reviewer ? null : ctx.course.productKey)),

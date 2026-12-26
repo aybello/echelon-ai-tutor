@@ -1,6 +1,7 @@
 import type { NYExamProfile, NYTrack } from "../../shared/nyExamPrep";
 import type { Item } from "./module";
 import { makeRow, type WastewaterBank } from "./banks";
+import { withWorkedSteps } from "./workedCalculations";
 import { nyDomain } from "./nyDomains";
 import { nyTreatmentExtra } from "./nyTreatmentExtra";
 import { nyCollectionExtra } from "./nyCollectionExtra";
@@ -27,7 +28,7 @@ export function nyPracticeTopics(bank: WastewaterBank) {
   for (const track of tracks) {
     topics[track] = bank.practice.flatMap(q => {
       const section = nyDomain(track, q.id);
-      return section === undefined ? [] : [{ id: q.id, section, math: Boolean(q.calculation) }];
+      return section === undefined ? [] : [{ id: q.id, section, math: withWorkedSteps(q).steps.length > 0 }];
     });
   }
   return topics;

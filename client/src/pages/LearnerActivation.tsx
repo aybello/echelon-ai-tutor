@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, Redirect, useRoute } from "wouter";
+import { Link, Redirect, useRoute, useSearch } from "wouter";
 import { wastewaterStreamForProduct, wastewaterStudyHref } from "@shared/wastewaterPaths";
 import { waterStudySearch } from "./accountAccess";
 import { readUSStudyContext, withUSStudyContext } from "@shared/usStudyContext";
+import { usPracticeScope } from "@/lib/usPracticeScope";
 import { safeCurrentDestination, signInHref } from "@shared/funnelNavigation";
 import {
   ArrowRight,
@@ -48,6 +49,7 @@ function topicEvidenceLabel(topic: string, breakdown?: Record<string, { correct:
 
 export default function LearnerActivation() {
   const [, params] = useRoute("/activate/:courseKey");
+  const usPractice = usPracticeScope(decodeURIComponent(params?.courseKey ?? ""), useSearch());
   const auth = trpc.dashboardAuth.me.useQuery(undefined, { retry: false });
   const oauth = useAuth();
   // Older receipt links may point to setup. These passes open directly in
@@ -58,10 +60,12 @@ export default function LearnerActivation() {
     const href = safeCurrentDestination(wastewaterStudyHref(pass) + window.location.search);
     return <Redirect replace to={auth.data?.email || oauth.isAuthenticated ? href : signInHref(href)} />;
   }
-  return <ActivationFlow key={`${params?.courseKey}:${resolveDiagnosticDraftIdentity(oauth.user?.id, auth.data?.email) ?? "anonymous"}`} auth={auth} oauth={oauth} />;
+  return <ActivationFlow key={`${params?.courseKey}:${usPractice ?? ""}:${resolveDiagnosticDraftIdentity(oauth.user?.id, auth.data?.email) ?? "anonymous"}`}
+    auth={auth} oauth={oauth} usPractice={usPractice} />;
 }
 
-function ActivationFlow({ auth, oauth }: {
+function ActivationFlow({ auth, oauth, usPractice }: {
+  usPractice?: true;
   auth: { data: { email: string | null } | undefined; isLoading: boolean };
   oauth: ReturnType<typeof useAuth>;
 }) {
@@ -101,7 +105,7 @@ function ActivationFlow({ auth, oauth }: {
   const resumeObservedRef = useRef<string | null>(null);
 
   const questions = trpc.activation.diagnosticQuestions.useQuery(
-    { courseKey, deliveryId: diagnosticDeliveryId },
+    { courseKey, deliveryId: diagnosticDeliveryId, ...(usPractice && { usPractice }) },
     { enabled: step === "diagnostic" && !!courseKey, retry: false, staleTime: Infinity, refetchOnWindowFocus: false, refetchOnReconnect: false },
   );
   const activity = useAssessmentActivity(
@@ -150,15 +154,18 @@ function ActivationFlow({ auth, oauth }: {
     else setStep("profile");
   }, [status.data]);
 
+  // Keep the original storage slot for unfiltered drafts. The server
+  // always receives the canonical course key, never this storage suffix.
+  const draftCourseKey = usPractice ? `${courseKey}:us` : courseKey;
   const diagnosticDraftScope = useMemo(() => createDiagnosticDraftScope(
     resolveDiagnosticDraftIdentity(oauth.user?.id, auth.data?.email),
-    courseKey,
-  ), [auth.data?.email, courseKey, oauth.user?.id]);
+    draftCourseKey,
+  ), [auth.data?.email, draftCourseKey, oauth.user?.id]);
   const verifiedLegacyScope = useMemo(() => resolveVerifiedLegacyDiagnosticScope(
     oauth.isAuthenticated ? oauth.user?.id : null,
     oauth.isAuthenticated ? oauth.user?.email : null,
-    courseKey,
-  ), [oauth.isAuthenticated, oauth.user?.id, oauth.user?.email, courseKey]);
+    draftCourseKey,
+  ), [oauth.isAuthenticated, oauth.user?.id, oauth.user?.email, draftCourseKey]);
   const diagnosticCompleted = !!submitDiagnostic.data || !!status.data?.diagnostic || status.data?.status === "completed";
   const diagnosticQuestionIds = useMemo(() => questions.data?.questions.map(question => question.id) ?? [], [questions.data?.questions]);
   const diagnosticDraftKey = diagnosticDraftScope && diagnosticQuestionIds.length === 15
@@ -252,6 +259,7 @@ function ActivationFlow({ auth, oauth }: {
     }
     submitDiagnostic.mutate({
       courseKey,
+      ...(usPractice && { usPractice }),
       sessionId: diagnosticSessionId,
       answers: diagnosticQuestions.map(question => ({ questionId: question.id, selectedIndex: answers[question.id] })),
     });

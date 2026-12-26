@@ -1,0 +1,30 @@
+# U.S. question review and release checks
+
+The December 26 review covered 155 products. The offline screen used 84,796 practice positions, including the distinct practice inventory of two file-backed wastewater products across 35 editions. The New York grade packages have a separate inventory. A matching count alone cannot establish which question versions are live.
+
+## What changes for learners
+
+- Fresh reads apply the existing course edits first, then [the reviewed changes](../../content/us-question-review-2026-12/edits.json). The 1,578 entries cover 120 database banks. Changes include 1,281 choice sets and 155 items reclassified from calculations to concepts or lookups. The check covers the exact stem, ordered choices, keyed position, explanation and structured working. The answer position and question number stay fixed even when the correct text changes. Source drift skips that edit. Existing signed mock snapshots keep their original content.
+- The [safety references](../../content/us-question-review-2026-12/safety-sources.json) link the standards review to affected items. Examples include distinguishing an operator's initial chlorine response from emergency response, the NIOSH 100 ppm hydrogen sulfide IDLH, rescue readiness, safe entry, and the EPA enhanced coagulation table. The 100 ppm value is an emergency threshold. It does not establish safe entry or an allowable routine exposure.
+- U.S. practice checks the 14 shared WPI banks for Canadian regulatory context. The same selection applies to quizzes, flashcards, Quick 10, diagnostics and new mocks. The rule checks wording, including feedback, and is a screen. A qualified review is still needed for state-specific claims. The collection overlap list keeps one copy of repeated prompts across Classes II–IV and checks the prompt hash before excluding another. On the reviewed candidate 12,674 of 14,107 WPI rows remain, with 701 to 1,072 per bank. Full inventory counts include all shared material. The free sample is fixed before filtering, so the U.S. sample may be shorter. Canadian selection remains unfiltered. Shared factual and classification corrections apply in both markets.
+- The two file-backed wastewater products have 16 worked examples across 58 placements. The [New York release](NY-OPERATOR-PREP.md) revises 10 sources in 14 placements across its 19 grade sets. Keep grade files private.
+
+## Release checks for Manus
+
+1. Run the full quality gate, including TypeScript and the isolated MySQL paging suite. Run the private wastewater snapshot suite with its authorized offline fixture. Check fresh and resumed mocks, locked previews, diagnostics and math-only practice in both markets. Measure shared WPI paging latency because the U.S. filter evaluates the bank before paging. Confirm ordinary, technical and calculation counts on the release build.
+2. Reconcile the actual release and question versions read-only. No import, database rewrite, permissions change or access grant is needed by this patch. Preserve the installed releases documented in the [Illinois and Kansas](../../content/us-il-ks-500/README.md) and [Minnesota and multi-state distribution](../../content/us-mn-abc-dist-500/README.md) notes.
+3. Inside the private environment, pipe one JSON object per current learner-visible database row to the offline checker. Use storage bank keys and only bankKey, questionNum, question, options, correctIndex, explanation, steps, topic, tip and isCalc. Use the stored values before display projection. Exclude all customer, subscription and attempt records. The checker has no database connection and reports counts and item references. Keep question text and answer keys private.
+
+   ```sh
+   node --require ./scripts/test-safety.cjs --import tsx scripts/audit-practice-revisions.mjs < questions.ndjson
+   ```
+
+   Compare matched plus alreadyReviewed against 1,578. Review any malformed, missing or changedSource results before release. A changed source may already contain a correction. Never force an overlay on the basis of its number. The six known replacements in Illinois water supply 11–15 and ABC distribution 11 have separate reviewed fingerprints. The rowsOutsideReview count includes banks without edits. Reconcile the full catalog and both file-backed products separately.
+4. Build the matching private New York package with the server. Follow [the deployment instructions](NY-OPERATOR-PREP.md) to coordinate the release flag `NY_GRADE_PRACTICE_RELEASE=ny-a2d9b9d991aaad7c` with its verified private inventory. Preserve the existing wastewater release. Roll the server, private package and flag back together if verification fails.
+5. After deployment check both hosts and the private release inventory. Report deployed revision, time, coverage, mismatches and outstanding checks without raw content. A branch or merged PR alone does not verify the live application.
+
+## Outstanding editorial work
+
+[The per-course results](us-option-cues.csv) measure whether a model can predict a keyed answer from option text alone. The comparison fixes the original 61,727 concept items and their order across all 155 products, before region filtering and reclassification. The weighted rate fell from 63.31% to 62.84%. All 42 banks initially at or above 70% received edits. Forty remain above that screening threshold. The highest rates are in advanced WPI courses and California collection. High predictability calls for reviewing plausible distractors, length, specificity and wording. It does not establish that a particular answer is wrong. The candidate IDs prioritize review.
+
+Use [the offline check](../../scripts/audit-option-cues.py) on consistently ordered, authorized learner-facing content. Its self-test uses synthetic data. Documented optional dependencies are for offline analysis only. Compare like-for-like cohorts, then create a fresh baseline when membership changes. For shared wastewater products, the revisions column counts database edits only. Their file-based examples are tracked separately.

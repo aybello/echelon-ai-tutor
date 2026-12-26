@@ -8,7 +8,8 @@ import { nyActivatedExtra } from "./wastewaterCourses/nyActivatedExtra";
 import { nyNonactivatedExtra } from "./wastewaterCourses/nyNonactivatedExtra";
 import { nyCollectionExtra } from "./wastewaterCourses/nyCollectionExtra";
 import { describe, expect, it } from "vitest";
-import { curricula } from "./wastewaterCourses/banks";
+import { banks, curricula } from "./wastewaterCourses/banks";
+import { withWorkedSteps } from "./wastewaterCourses/workedCalculations";
 
 // Walk authored modules once, before the shared core is copied to each state.
 const rows = Object.entries(curricula).flatMap(([stream, { core, local }]) =>
@@ -52,6 +53,25 @@ describe("US wastewater assessment authorship", () => {
       expect.soft(calculate(expression, decimals.length), label + " · " + expression + " → " + answer).toBe(expected);
     }
     expect(covered).toEqual(new Set(["collection.practice", "collection.mock", "treatment.practice", "treatment.mock"]));
+  });
+
+  it("binds supplemental working to the authored keys without changing score inputs", () => {
+    const ids = new Set<string>();
+    for (const { practice, mock } of Object.values(banks)) {
+      for (const row of [...practice, ...mock]) {
+        const graded = withWorkedSteps(row);
+        if (graded === row) continue;
+        ids.add(graded.id);
+        expect(row.steps).toEqual([]);
+        expect(graded.steps.length).toBeGreaterThan(0);
+        expect({ ...graded, steps: [] }).toEqual(row);
+        expect(withWorkedSteps(graded)).toBe(graded);
+      }
+    }
+    // Two shared collection items in 22 editions, plus 14 state-specific items.
+    expect(ids.size).toBe(2 * 22 + 14);
+    const moved = { ...banks["us-ww-hi-collection"]!.practice[5], options: ["x", "y", "z", "w"] };
+    expect(withWorkedSteps(moved)).toBe(moved);
   });
 
   it("keeps practice and reserved prompts distinct, including across state editions", () => {

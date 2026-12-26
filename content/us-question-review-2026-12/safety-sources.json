@@ -1,0 +1,333 @@
+{
+  "Worked example using only the stated assumptions. 1.5 mg/L divided by 0.10 mg/L per hour is 15 hours. No regulatory threshold claimed.": [
+    "wpi-class2-water-dist:345"
+  ],
+  "https://gowpi.org/certification/opcert-program-contacts/": [
+    "abc-water-distribution:252"
+  ],
+  "https://gowpi.org/services/abc-testing/information-for-examinees/": [
+    "abc-water-distribution:252",
+    "abc-water-treatment:253"
+  ],
+  "https://rules.sos.ri.gov/regulations/Part/250-150-10-5": [
+    "ri-wastewater-treatment:253"
+  ],
+  "https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/chlorine.html": [
+    "ca-wastewater-treatment:404",
+    "ca-water-distribution-d1:371",
+    "ca-water-treatment-t4:334",
+    "ca-water-treatment-t5:327",
+    "co-water-treatment:401",
+    "fl-water-treatment-d:164",
+    "ia-water-treatment:401",
+    "mi-wastewater-treatment:404",
+    "mn-wastewater-treatment:405",
+    "mo-water-treatment:402",
+    "ms-water-treatment:401",
+    "nc-wastewater-treatment:405",
+    "nd-wastewater-treatment:401",
+    "ne-wastewater-treatment:410",
+    "nm-wastewater-treatment:406",
+    "oh-wastewater-treatment:401",
+    "ok-wastewater-treatment:401",
+    "tx-water-b-distribution:255",
+    "tx-water-c-distribution:255",
+    "tx-water-c:418",
+    "vt-water-treatment:401"
+  ],
+  "https://www.cdc.gov/niosh/idlh/7783064.html": [
+    "wpi-class1-wastewater-coll:127",
+    "wpi-class1-wastewater-coll:195",
+    "wpi-class1-wastewater-coll:196",
+    "wpi-class1-wastewater-coll:78",
+    "wpi-class1-wastewater:96",
+    "wpi-class2-wastewater:106",
+    "wpi-class2-wastewater:107",
+    "wpi-class3-wastewater:242",
+    "wpi-class3-wastewater:320"
+  ],
+  "https://www.cdc.gov/niosh/npg/npgd0337.html": [
+    "co-wastewater-treatment:331",
+    "ia-wastewater-treatment:329",
+    "mo-wastewater-treatment:328",
+    "ms-wastewater-treatment:328",
+    "tx-wastewater-collection-ii:257",
+    "vt-wastewater-treatment:329",
+    "wpi-class1-wastewater-coll:127",
+    "wpi-class1-wastewater-coll:195",
+    "wpi-class1-wastewater-coll:196",
+    "wpi-class1-wastewater-coll:78",
+    "wpi-class1-wastewater:96",
+    "wpi-class2-wastewater:106",
+    "wpi-class2-wastewater:107",
+    "wpi-class3-wastewater:242",
+    "wpi-class3-wastewater:320"
+  ],
+  "https://www.cdc.gov/water-emergency/about/drinking-water-advisories-an-overview.html": [
+    "wpi-class4-water:56"
+  ],
+  "https://www.dir.ca.gov/title8/5144.html": [
+    "ca-wastewater-treatment:404",
+    "ca-water-distribution-d1:371",
+    "ca-water-treatment-t4:334",
+    "ca-water-treatment-t5:327",
+    "co-water-treatment:401",
+    "fl-water-treatment-d:164",
+    "ia-water-treatment:401",
+    "mo-water-treatment:402",
+    "ms-water-treatment:401",
+    "tx-water-b-distribution:255",
+    "tx-water-c-distribution:255",
+    "tx-water-c:418",
+    "vt-water-treatment:401"
+  ],
+  "https://www.dir.ca.gov/title8/5157.html": [
+    "ca-wastewater-collection-csm2:118",
+    "ca-wastewater-collection-csm2:119",
+    "ca-wastewater-collection-csm2:124",
+    "ca-wastewater-collection-csm2:298",
+    "ca-wastewater-collection-csm2:343",
+    "ca-wastewater-collection-csm3:114",
+    "ca-wastewater-collection-csm3:117",
+    "ca-wastewater-collection-csm3:288",
+    "ca-wastewater-treatment-i:196",
+    "ca-wastewater-treatment-iv:189",
+    "ca-wastewater-treatment:274",
+    "ca-wastewater-treatment:402",
+    "ca-water-distribution-d1:148",
+    "ca-water-distribution-d2:165",
+    "ca-water-distribution-d4:214",
+    "ca-water-treatment-t5:162",
+    "fl-wastewater-treatment-a:67",
+    "fl-wastewater-treatment-d:247",
+    "fl-wastewater-treatment-d:281",
+    "fl-water-distribution-l1:272",
+    "fl-water-distribution-l2:325",
+    "fl-water-treatment-a:261",
+    "tx-wastewater-collection-ii:260",
+    "tx-wastewater-collection-iii:414",
+    "wi-wastewater-ss-basic:314"
+  ],
+  "https://www.dir.ca.gov/title8/5192.html": [
+    "ca-wastewater-treatment:404",
+    "ca-water-distribution-d1:371",
+    "ca-water-treatment-t4:334",
+    "ca-water-treatment-t5:327",
+    "co-water-treatment:401",
+    "fl-water-treatment-d:164",
+    "ia-water-treatment:401",
+    "mo-water-treatment:402",
+    "ms-water-treatment:401",
+    "tx-water-b-distribution:255",
+    "tx-water-c-distribution:255",
+    "tx-water-c:418",
+    "vt-water-treatment:401"
+  ],
+  "https://www.ecfr.gov/current/title-40/section-141.720": [
+    "wpi-class4-water:614"
+  ],
+  "https://www.ecfr.gov/current/title-40/section-141.858": [
+    "wpi-class2-water-dist:390"
+  ],
+  "https://www.epa.gov/dwcapacity/about-operator-certification": [
+    "wpi-class3-water:232",
+    "wpi-class4-water:17"
+  ],
+  "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations": [
+    "co-water-treatment:306",
+    "co-water-treatment:87",
+    "fl-water-treatment-a:26",
+    "ia-water-treatment:305",
+    "ia-water-treatment:85",
+    "mo-water-treatment:303",
+    "mo-water-treatment:83",
+    "ms-water-treatment:303",
+    "ms-water-treatment:84",
+    "tx-water-a:280",
+    "vt-water-treatment:303",
+    "vt-water-treatment:84",
+    "wpi-class4-water:634"
+  ],
+  "https://www.epa.gov/ground-water-and-drinking-water/summary-cyanotoxins-treatment-drinking-water": [
+    "wpi-class4-water:535"
+  ],
+  "https://www.epa.gov/npdes/npdes-permit-basics": [
+    "wpi-class1-wastewater:95"
+  ],
+  "https://www.epa.gov/npdes/sanitary-sewer-overflows-ssos": [
+    "wpi-class1-wastewater-coll:379",
+    "wpi-class2-wastewater-coll:121",
+    "wpi-class4-wastewater-coll:211"
+  ],
+  "https://www.epa.gov/toxics-release-inventory-tri-program/reporting-tri-facilities": [
+    "wpi-class4-wastewater:435"
+  ],
+  "https://www.epa.gov/waterresilience": [
+    "wpi-class4-wastewater:298",
+    "wpi-class4-water-dist:618",
+    "wpi-class4-water:58"
+  ],
+  "https://www.gowpi.org/": [
+    "wpi-class3-water:232",
+    "wpi-class4-water:17"
+  ],
+  "https://www.law.cornell.edu/cfr/text/40/141.135": [
+    "wpi-class4-water:598"
+  ],
+  "https://www.law.cornell.edu/cfr/text/40/141.72": [
+    "co-water-treatment:342",
+    "ia-water-treatment:342",
+    "mo-water-treatment:342",
+    "ne-water-operator-grade-iv:338",
+    "ny-water-distribution:329",
+    "tx-water-b-distribution:309",
+    "tx-water-c-distribution:335",
+    "ut-water-distribution-d1:294"
+  ],
+  "https://www.law.cornell.edu/cfr/text/40/141.75": [
+    "co-water-treatment:342",
+    "ia-water-treatment:342",
+    "mo-water-treatment:342",
+    "ne-water-operator-grade-iv:338",
+    "ny-water-distribution:329",
+    "tx-water-b-distribution:309",
+    "tx-water-c-distribution:335",
+    "ut-water-distribution-d1:294"
+  ],
+  "https://www.law.cornell.edu/regulations/california/22-CCR-64654": [
+    "ca-water-treatment-t5:292"
+  ],
+  "https://www.law.cornell.edu/regulations/california/22-CCR-64663": [
+    "ca-water-treatment-t5:292"
+  ],
+  "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-555-350": [
+    "fl-water-distribution-l1:75",
+    "fl-water-distribution-l1:81",
+    "fl-water-distribution-l3:163",
+    "fl-water-distribution-l3:168"
+  ],
+  "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-62-600-440": [
+    "fl-wastewater-treatment-a:321",
+    "fl-wastewater-treatment-b:19",
+    "fl-wastewater-treatment-b:30",
+    "fl-wastewater-treatment-c:253",
+    "fl-wastewater-treatment-c:258",
+    "fl-wastewater-treatment-d:336"
+  ],
+  "https://www.law.cornell.edu/regulations/texas/30-Tex-Admin-Code-SS-290-110": [
+    "tx-water-b-groundwater:393",
+    "tx-water-b-surface:328",
+    "tx-water-c-distribution:347",
+    "tx-water-c-surface:423"
+  ],
+  "https://www.osha.gov/hydrogen-sulfide/evaluating-controlling-exposure": [
+    "co-wastewater-treatment:331",
+    "ia-wastewater-treatment:329",
+    "mo-wastewater-treatment:328",
+    "ms-wastewater-treatment:328",
+    "tx-wastewater-collection-ii:257",
+    "vt-wastewater-treatment:329"
+  ],
+  "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.120": [
+    "ca-wastewater-treatment:404",
+    "ca-water-distribution-d1:371",
+    "ca-water-treatment-t4:334",
+    "ca-water-treatment-t5:327",
+    "co-water-treatment:401",
+    "fl-water-treatment-d:164",
+    "ia-water-treatment:401",
+    "mi-wastewater-treatment:404",
+    "mn-wastewater-treatment:405",
+    "mo-water-treatment:402",
+    "ms-water-treatment:401",
+    "nc-wastewater-treatment:405",
+    "nd-wastewater-treatment:401",
+    "ne-wastewater-treatment:410",
+    "nm-wastewater-treatment:406",
+    "oh-wastewater-treatment:401",
+    "ok-wastewater-treatment:401",
+    "tx-water-b-distribution:255",
+    "tx-water-c-distribution:255",
+    "tx-water-c:418",
+    "vt-water-treatment:401"
+  ],
+  "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.134": [
+    "ca-wastewater-treatment:404",
+    "ca-water-distribution-d1:371",
+    "ca-water-treatment-t4:334",
+    "ca-water-treatment-t5:327",
+    "co-water-treatment:401",
+    "fl-water-treatment-d:164",
+    "ia-water-treatment:401",
+    "mi-wastewater-treatment:404",
+    "mn-wastewater-treatment:405",
+    "mo-water-treatment:402",
+    "ms-water-treatment:401",
+    "nc-wastewater-treatment:405",
+    "nd-wastewater-treatment:401",
+    "ne-wastewater-treatment:410",
+    "nm-wastewater-treatment:406",
+    "oh-wastewater-treatment:401",
+    "ok-wastewater-treatment:401",
+    "tx-water-b-distribution:255",
+    "tx-water-c-distribution:255",
+    "tx-water-c:418",
+    "vt-water-treatment:401",
+    "wpi-class2-wastewater-coll:253",
+    "wpi-class3-wastewater-coll:253",
+    "wpi-class4-wastewater-coll:253"
+  ],
+  "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.146": [
+    "ca-wastewater-collection-csm2:119",
+    "ca-wastewater-collection-csm2:124",
+    "ca-wastewater-collection-csm2:298",
+    "ca-wastewater-collection-csm2:343",
+    "ca-wastewater-collection-csm3:114",
+    "ca-wastewater-collection-csm3:117",
+    "ca-wastewater-collection-csm3:288",
+    "ca-wastewater-treatment-i:196",
+    "ca-wastewater-treatment:274",
+    "ca-wastewater-treatment:402",
+    "ca-water-distribution-d1:148",
+    "ca-water-distribution-d2:165",
+    "ca-water-distribution-d4:214",
+    "ca-water-treatment-t5:162",
+    "fl-wastewater-treatment-a:67",
+    "fl-wastewater-treatment-d:247",
+    "fl-wastewater-treatment-d:281",
+    "fl-water-distribution-l1:272",
+    "fl-water-distribution-l2:325",
+    "fl-water-treatment-a:261",
+    "tx-wastewater-collection-ii:257",
+    "tx-wastewater-collection-ii:260",
+    "tx-wastewater-collection-iii:414",
+    "wi-wastewater-ss-basic:314",
+    "wpi-class1-wastewater-coll:77",
+    "wpi-class1-wastewater-coll:92",
+    "wpi-class1-wastewater:116",
+    "wpi-class1-wastewater:20",
+    "wpi-class1-wastewater:341",
+    "wpi-class1-wastewater:342",
+    "wpi-class1-wastewater:89",
+    "wpi-class2-wastewater-coll:241",
+    "wpi-class2-wastewater-coll:244",
+    "wpi-class2-water-dist:123",
+    "wpi-class2-water:233",
+    "wpi-class3-wastewater-coll:241",
+    "wpi-class3-wastewater-coll:244",
+    "wpi-class3-wastewater:422",
+    "wpi-class4-wastewater-coll:241",
+    "wpi-class4-wastewater-coll:244"
+  ],
+  "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.146AppB": [
+    "ca-wastewater-collection-csm2:118",
+    "wpi-class2-wastewater-coll:241",
+    "wpi-class3-wastewater-coll:241",
+    "wpi-class4-wastewater-coll:241"
+  ],
+  "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.38": [
+    "wpi-class4-wastewater:298",
+    "wpi-class4-water-dist:618",
+    "wpi-class4-water:58"
+  ]
+}

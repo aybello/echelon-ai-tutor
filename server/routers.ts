@@ -1,3 +1,4 @@
+import { usStudyRows } from "./usSharedPractice";
 import { canTransferMock, closeTransfer, moveMock, transferForm, transferInput } from "./mockHandoff";
 import { observePaidCourse } from "./paidCourseActivation";
 import { employerAdoptionRouter } from "./routers/employerAdoptionRouter";
@@ -34,7 +35,7 @@ import { selectIllinoisMock } from "./illinoisMock";
 import { selectDelawareMock, selectOklahomaTechnician } from "./stateMixedMock";
 import { michiganWrittenRouter } from "./routers/michiganWrittenRouter";
 import { pennsylvaniaSessionRouter } from "./routers/pennsylvaniaSessionRouter";
-import { reviewedExamRow } from "./examFormatClarifications";
+import { reviewedExamRow } from "./practiceRevision";
 import { selectStateGradeQuestions } from "./stateGradePool";
 import { supplementalReviewStatus } from "./stateGradeAvailability";
 import { selectMunicipalGradeQuestions } from "./municipalGradePool";
@@ -553,6 +554,7 @@ export const appRouter = router({
       .input(z.object({
         courseKey: z.string().min(1).max(64), accessToken: z.string().optional(),
         studyState: z.enum(["AZ", "SD", "HI", "MO", "OH", ...REGIONAL_WASTEWATER_STATES, ...extendedStates]).optional(),
+        usPractice: z.literal(true).optional(),
         extendedPractice: z.literal(true).optional(),
         municipalGrade: z.enum(municipalGrades).optional(),
       }))
@@ -602,8 +604,9 @@ export const appRouter = router({
                 reviewStatus: byNumber.get(question.id)?.reviewStatus,
               }));
             } else {
-              pool = parseLearnerQuestions(await db.select(learnerQuestionColumns).from(questions)
-                .where(and(eq(questions.bankKey, spec.bankKey), learnerVisibleQuestionFilter())));
+              const rows = await db.select(learnerQuestionColumns).from(questions)
+                .where(and(eq(questions.bankKey, spec.bankKey), learnerVisibleQuestionFilter()));
+              pool = parseLearnerQuestions(usStudyRows(rows, spec.bankKey, !!input.studyState || input.usPractice));
             }
           }
           const metadata = await caller.getBankMeta({ bankKey: spec.bankKey });

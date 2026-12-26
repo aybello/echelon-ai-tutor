@@ -32,7 +32,13 @@ export function preferUSCourseView(search: string, usHost: boolean): boolean {
   return readUSStudyContext(search).isUS || (usHost && !query.has("province") && !query.has("country"));
 }
 
-/** Context affects labels and links, never purchases, banks, currency or entitlements. */
+// Match storage IDs, not product aliases. U.S.-only banks and Canadian
+// curricula are outside this shared practice selection.
+export function isSharedUSBank(bank: string) {
+  return /^wpi-class(?:[1-4]-wastewater(?:-coll)?|[2-4]-water(?:-dist)?)$/.test(bank);
+}
+
+/** This link helper carries study context without changing checkout or entitlements. */
 export function withUSStudyContext(path: string, productKey: string | null | undefined, search: string): string {
   // Shared WPI courses carry US context when a US learner is studying with
   // them. Dedicated US courses are US courses by definition, so they carry it

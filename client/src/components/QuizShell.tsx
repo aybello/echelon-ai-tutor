@@ -29,6 +29,7 @@ import { buildPricingHref, funnelProvince, usCoursePassHref } from "@shared/funn
 import UsQuizOffer from "@/components/UsQuizOffer";
 import { equipmentCourse, lessonLink, planLink } from "@shared/equipmentStudy";
 import { readUSStudyContext, withUSStudyContext } from "@shared/usStudyContext";
+import { usPracticeScope } from "@/lib/usPracticeScope";
 import { getStateByCode } from "@shared/usExamRouting";
 import { localStudyLesson } from "@/lib/usWastewaterLesson";
 import { resolveCourseKey } from "@shared/courseRegistry";
@@ -309,6 +310,7 @@ export default function QuizShell({
   const search = useSearch();
   const usContext = readUSStudyContext(search);
   const canonicalCourse = resolveCourseKey(examType ?? currentPath.slice(1));
+  const usPractice = usPracticeScope(canonicalCourse?.courseKey ?? "", search);
   // The study screens follow the course's own language: a Quebec course is in
   // French because its exam is. Never the browser locale, so an Ontario course
   // cannot be flipped into French and a Quebec course cannot quietly appear in
@@ -340,8 +342,8 @@ export default function QuizShell({
     : canonicalCourse?.examFamily === "us-wpi"
     ? `${usContext.state?.name ?? "United States"} · US Class I preparation · Confirm your local exam requirements`
     : localStudy?.kind === "wpi"
-      ? `${localStudy.title} · Shared WPI preparation. For local requirements, use your state’s rules. Some questions use Canadian examples.`
-    : canonicalCourse?.examFamily === "western" && usContext.isUS
+      ? `${localStudy.title} · Shared WPI preparation. For local requirements, use your state’s rules.`
+    : usPractice
       ? `${usContext.state?.name ?? "US"} · Shared WPI preparation · Confirm your local exam requirements`
       : courseSubtitle;
   const clearedUnavailableModuleRef = useRef<string | null>(null);
@@ -821,7 +823,9 @@ export default function QuizShell({
       {studySession?.navigation}
       {labPlan && <Link href={labPlan} className="inline-flex min-h-11 items-center px-4 text-sm font-semibold text-teal-800 underline">← Back to my study plan</Link>}
       <PracticeHeader position={position} total={sessionTotal} answered={history.length} correctCount={correctCount}
-        subtitle={displaySubtitle} options={
+        subtitle={usPractice
+          ? `${displaySubtitle} · U.S. practice uses a filtered selection from the full WPI bank.`
+          : displaySubtitle} options={
           <PracticeOptions modules={modules} selectedModule={selectedModule} onModuleChange={onModuleChange}
             hasCalcOnly={hasCalcOnly} calcOnly={calcOnly} onCalcOnlyToggle={onCalcOnlyToggle}>
             <div className="practice-title-row"><strong>{courseTitle}</strong></div>

@@ -1,4 +1,5 @@
-import { hasReviewedItems, reviewedExamRow } from "../examFormatClarifications";
+import { isSharedUSBank, usStudyRows } from "../usSharedPractice";
+import { hasReviewedItems, reviewedExamRow } from "../practiceRevision";
 import { observePaidCourse } from "../paidCourseActivation";
 import { parseExamCalendarDate, upsertExamDate, removeExamDate } from "../examDateRecords";
 import { createHash } from "node:crypto";
@@ -77,17 +78,17 @@ async function resolveCourseForRequest(ctx: Parameters<typeof resolveVerifiedIde
 
 // Only reviewed banks need a private version check. Strip the key and
 // solution before diagnostic selection, activity tracking and serialization.
-async function diagnosticPool(db: NonNullable<Awaited<ReturnType<typeof getDb>>>, bank: string) {
+async function diagnosticPool(db: NonNullable<Awaited<ReturnType<typeof getDb>>>, bank: string, usPractice = false) {
   const fields = {
     questionNum: questions.questionNum, module: questions.module, difficulty: questions.difficulty,
     question: questions.question, options: questions.options,
   };
   const visible = and(eq(questions.bankKey, bank), learnerVisibleQuestionFilter());
-  if (!hasReviewedItems(bank)) return db.select(fields).from(questions).where(visible);
+  if (!hasReviewedItems(bank) && !(usPractice && isSharedUSBank(bank))) return db.select(fields).from(questions).where(visible);
   const stored = await db.select({
-    ...fields, correctIndex: questions.correctIndex, explanation: questions.explanation, steps: questions.steps,
+    ...fields, tip: questions.tip, topic: questions.topic, correctIndex: questions.correctIndex, explanation: questions.explanation, steps: questions.steps,
   }).from(questions).where(visible);
-  return stored.map(row => {
+  return usStudyRows(stored, bank, usPractice).map(row => {
     const { questionNum, module, difficulty, question, options } = reviewedExamRow(bank, row.questionNum, row);
     return { questionNum, module, difficulty, question, options };
   });
@@ -193,7 +194,7 @@ export const activationRouter = router({
 
   diagnosticQuestions: publicProcedure
     // An opaque delivery key separates query caches/restarts, not actor or attempt authority.
-    .input(z.object({ courseKey: z.string().min(1).max(64), deliveryId: z.string().uuid().optional() }))
+    .input(z.object({ usPractice: z.literal(true).optional(), courseKey: z.string().min(1).max(64), deliveryId: z.string().uuid().optional() }))
     .query(async ({ ctx, input }) => {
       const course = await resolveCourseForRequest(ctx, input.courseKey);
       const identity = await resolveLearningIdentity(ctx, course.courseKey);
@@ -205,7 +206,7 @@ export const activationRouter = router({
       if (!onboarding) {
         throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Complete your study setup before starting the diagnostic." });
       }
-      const rows = await diagnosticPool(db, course.questionBankKey);
+      const rows = await diagnosticPool(db, course.questionBankKey, input.usPractice);
       if (rows.length < DIAGNOSTIC_QUESTION_COUNT) {
         throw new TRPCError({ code: "PRECONDITION_FAILED", message: "This course does not have enough diagnostic questions yet." });
       }
@@ -258,6 +259,7 @@ export const activationRouter = router({
 
   submitDiagnostic: publicProcedure
     .input(z.object({
+      usPractice: z.literal(true).optional(),
       courseKey: z.string().min(1).max(64),
       sessionId: z.string().uuid(),
       answers: z.array(z.object({ questionId: z.number().int().positive(), selectedIndex: z.number().int().min(0).max(9) }))
@@ -300,7 +302,9 @@ export const activationRouter = router({
         eq(questions.bankKey, course.questionBankKey),
         learnerVisibleQuestionFilter(),
       ));
-      const expectedQuestionIds = selectDiagnosticQuestionNumbers(rows, diagnosticSeed(identity, course.courseKey));
+      const membership = input.usPractice && isSharedUSBank(course.questionBankKey)
+        ? await diagnosticPool(db, course.questionBankKey, true) : rows;
+      const expectedQuestionIds = selectDiagnosticQuestionNumbers(membership, diagnosticSeed(identity, course.courseKey));
       const submittedQuestionIds = input.answers.map(answer => answer.questionId);
       if (
         expectedQuestionIds.length !== DIAGNOSTIC_QUESTION_COUNT

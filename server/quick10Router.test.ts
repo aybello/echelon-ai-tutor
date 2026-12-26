@@ -76,6 +76,22 @@ describe("quick10.start", () => {
     for (const q of result.questions) expect(Object.keys(q).sort()).toEqual(["cognitiveLevel", "difficulty", "id", "isCalc", "module", "options", "question", "topic"]);
   });
 
+  it("applies US scope inside the fixed shared preview and keeps Canadian delivery intact", async () => {
+    const courseKey = "wpi-class2-water";
+    const rows = bankRows.map(r => ({ ...r, bankKey: courseKey }));
+    const fixed = buildPreviewSample(rows, FREE_TRIAL_LIMIT, "practice", 0);
+    for (const q of fixed.slice(0, 7)) q.explanation = "Ontario regulations";
+    vi.mocked(resolveAccessForRequest).mockResolvedValue(false);
+    vi.mocked(getDb).mockResolvedValue(fakeDb(new Map<unknown, unknown[]>([[questions, rows], [questionAttempts, []]])) as never);
+    const us = await caller().start({ courseKey, usPractice: true });
+    expect(us.locked).toBe(true);
+    expect(us.questions.map(q => q.id).sort()).toEqual(fixed.slice(7).map(r => r.questionNum).sort());
+    expect(JSON.stringify(us)).not.toMatch(/correctIndex|explanation|SECRET/i);
+    const ca = await caller().start({ courseKey });
+    expect(ca.questions).toHaveLength(10);
+    expect(ca.questions.every(q => fixed.some(r => r.questionNum === q.id))).toBe(true);
+  });
+
   it("puts questions the learner has never attempted first", async () => {
     // Questions 1 to 50 have been answered correctly. Only 51 to 60 are new.
     const attempts = Array.from({ length: 50 }, (_, i) => attemptRow(i + 1, "yes", 100 + i));

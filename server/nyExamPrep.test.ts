@@ -87,7 +87,13 @@ describe("New York study paths", () => {
     expect(pool.length).toBeGreaterThanOrEqual(questions);
     const practice = nyPracticeTopics(bank)[profile.track]!;
     expect(practice).toHaveLength(profile.track === "nonactivated" ? 434 : 494);
-    expect(practice.every(q => bank.practice.some(x => x.id === q.id && Boolean(x.calculation) === q.math))).toBe(true);
+    const arithmetic = bank.practice.filter(q => q.calculation).map(q => q.id);
+    if (profile.track === "collection") {
+      arithmetic.push("us-ww-ny-collection.wetweather.practice.19", "us-ww-ny-collection.inspection.practice.19");
+    }
+    expect(practice.filter(q => q.math).map(q => q.id).sort()).toEqual(
+      arithmetic.filter(id => practice.some(q => q.id === id)).sort(),
+    );
     expect(profile.topics.every((_, i) => practice.some(q => q.section === i))).toBe(true);
     const practiceIds = new Set(practice.map(x => x.id));
     expect(pool.every(q => !practiceIds.has(q.id) && q.explanation && q.options[q.key] && new Set(q.options).size === 4)).toBe(true);

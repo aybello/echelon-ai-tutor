@@ -1,5 +1,7 @@
 /** Server-authorized, bounded study data. Paid questions are never bundled or persisted here. */
 import { useState } from "react";
+import { useSearch } from "wouter";
+import { usPracticeScope } from "@/lib/usPracticeScope";
 import { trpc } from "@/lib/trpc";
 import type { QcStudyScope } from "@/hooks/useQcAccess";
 import { resolveQuestionBankTotal } from "@shared/questionBankDisplay";
@@ -69,11 +71,12 @@ export function useQuestionBank(
   previewSurface?: QuestionBankPreviewSurface,
   qcScope?: QcStudyScope,
 ) {
+  const usPractice = usPracticeScope(bankKey, useSearch());
   const [storedAccessToken] = useState<string | undefined>(() => {
     try { return localStorage.getItem("echelon_access_token") ?? undefined; } catch { return undefined; }
   });
   const fullQuery = trpc.quiz.getQuestions.useQuery(
-    { bankKey, accessToken: qcScope ? qcScope.accessToken : storedAccessToken, previewSurface },
+    { bankKey, accessToken: qcScope ? qcScope.accessToken : storedAccessToken, previewSurface, ...(usPractice && { usPractice }) },
     { enabled: mode === "full", staleTime: 0, gcTime: 0, refetchOnMount: "always", retry: 2, retryDelay: 1500,
       ...(qcScope && {
         // Cookie buyers can have identical RPC inputs. Partition the actual query

@@ -27,13 +27,13 @@ The totals follow [NYWEA’s March 2025 certification manual, printed page 6](ht
 
 The [two cores](../../server/wastewaterCourses/banks.ts) contribute 494 practice and 100 reserved items each. Each state chapter's six practice questions and four reserved items stay outside the weighted pool. This keeps eligibility examples and regional administration separate from technical subject weights.
 
-The practice totals reflect revision 5. Each entry below follows the stated domain order. Numbers in parentheses are the calculations already included. The two treatment rows overlap.
+The practice totals reflect revision 5 with the December 26 worked feedback. The collection calculation filter now includes a time interval and a distance range. The reserved pools and scored quotas are unchanged. Each entry below follows the stated domain order. Numbers in parentheses are the calculations already included. The two treatment rows overlap.
 
 | Route | Domain order | Technical practice | Technical reserve |
 | --- | --- | --- | --- |
 | Treatment 1–4 | Upkeep, operation, process, lab, safety and administration | 54, 108, 142, 71, 59 (4, 37, 43, 20, 10) | 18, 22, 25, 14, 12 (2, 9, 10, 4, 3) |
 | Treatment 1A–4A | Equipment, process, lab, safety and administration | 165, 186, 84, 59 (42, 52, 26, 10) | 40, 33, 15, 12 (11, 12, 4, 3) |
-| Collection 1–4 | Equipment, sewer operation and repair, lift stations, monitoring, safety and administration | 96, 114, 65, 114, 105 (11, 22, 19, 36, 15) | 17, 21, 15, 22, 25 (5, 6, 5, 6, 8) |
+| Collection 1–4 | Equipment, sewer operation and repair, lift stations, monitoring, safety and administration | 96, 114, 65, 114, 105 (12, 22, 19, 37, 15) | 17, 21, 15, 22, 25 (5, 6, 5, 6, 8) |
 
 The mapping uses the task tested in each prompt. Evaluating a drifting flow instrument counts as equipment upkeep. Interpreting a combined-stream load belongs to process control. Sample handling belongs to laboratory analysis. A pump-curve question can assess equipment knowledge while a wet-well cycle tests station operation. Every item receives at most one domain per track.
 

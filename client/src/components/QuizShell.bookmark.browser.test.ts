@@ -54,7 +54,7 @@ beforeAll(async () => {
           if (args.path === "@/lib/usWastewaterLesson" || args.path === "@shared/usMockFormat") return;
           // Navigation stays real, including its pure eligibility dependency.
           if (["@/components/NextStepCard", "@/lib/nextStepHref", "@/lib/readAccessToken", "@/lib/courseNavigation", "@shared/funnelNavigation", "@shared/equipmentStudy", "@shared/interactiveEligibility", "@shared/courseRegistry", "@shared/usStudyContext", "@shared/pennsylvaniaBanks",
-            "@shared/usExamRouting",
+            "@/lib/usPracticeScope", "@shared/sitePolicy", "@shared/usExamRouting",
             "@shared/usWaterPractice",
             // The locale catalogue is pure and has no runtime dependency, so the
             // real one runs here and this test checks the real English wording.
@@ -149,6 +149,19 @@ async function expectBookmarkText(page: Page, text: string) {
 }
 
 describe("QuizShell saved bookmark state in an isolated browser", () => {
+  it("describes the U.S. subset on a shared WPI quiz only", async () => {
+    const page = await setup();
+    try {
+      await page.evaluate(() => {
+        history.replaceState({}, "", "?country=US");
+        (window as any).showCourse("wpi-class3-water");
+      });
+      await expect.poll(() => page.locator("body").innerText()).toContain("U.S. practice uses a filtered selection");
+      await page.evaluate(() => (window as any).showCourse("us-class1-water"));
+      await expect.poll(() => page.locator("body").innerText()).not.toContain("U.S. practice uses a filtered selection");
+    } finally { await page.close(); }
+  });
+
   for (const action of [{ type: "missed-questions" }, { type: "topic-practice", module: "Pumps & Motors / Drives" }] as const) {
     it(`starts ${action.type} from a completed quiz with a fresh document`, async () => {
       const page = await setup({ completedAction: action });
