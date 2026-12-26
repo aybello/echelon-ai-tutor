@@ -1,3 +1,12 @@
+import {
+  incidentMode,
+  networks,
+  isNetwork,
+  networkReadings,
+  type NetworkFault,
+} from "./municipality";
+import { municipalLessons } from "./municipalLessons";
+import { municipalIncidents } from "./municipalIncidents";
 // Only public, authored training data belongs here. Neither a site nor a licence
 // class can be inferred from these readings.
 export const paths = {
@@ -12,6 +21,7 @@ export const paths = {
   ],
   water: ["intake", "rapid", "floc", "settling", "filters", "contact", "tower"],
   field: ["pump", "collection", "distribution", "laboratory"],
+  ...networks,
 } as const;
 export type PathKey = keyof typeof paths;
 export type UnitId = (typeof paths)[PathKey][number];
@@ -24,7 +34,7 @@ export function plantFor(id: UnitId): PathKey {
 export const validFlow = (q: number) =>
   Number.isInteger(q) && q >= 6000 && q <= 12000 && q % 500 === 0;
 export function hydraulics(plant: PathKey, flow: number, us: boolean) {
-  if (plant === "field" || !validFlow(flow))
+  if (isNetwork(plant) || plant === "field" || !validFlow(flow))
     throw new RangeError("Outside the training example");
   const gallons = 264.172052358;
   const area = us ? 400 * 10.763910417 : 400;
@@ -44,14 +54,15 @@ export function hydraulics(plant: PathKey, flow: number, us: boolean) {
     volumeUnit: us ? "gal" : "m³",
   };
 }
-export type Fault = "blower" | "blanket" | "rain" | "breakthrough" | "residual";
+export type Fault =
+  "blower" | "blanket" | "rain" | "breakthrough" | "residual" | NetworkFault;
 type Decision = {
   question: string;
   options: [string, string, string];
   best: 0 | 1 | 2;
   feedback: [string, string, string];
 };
-type Incident = {
+export type Incident = {
   id: Fault;
   unit: UnitId;
   title: string;
@@ -276,6 +287,7 @@ export const incidents: Incident[] = [
     review:
       "Confirm residual and effective contact time, evaluate affected water, and follow applicable notification and release procedures.",
   },
+  ...municipalIncidents,
 ];
 
 const ww = [
@@ -395,19 +407,47 @@ const facilities = [
 ] as const;
 export type Lesson = readonly [string, string, string, string];
 const allLessons: readonly Lesson[] = [...ww, ...dw, ...facilities];
-export const lessonFor = (id: UnitId) => allLessons[unitIds.indexOf(id)];
+export const lessonFor = (id: UnitId): Lesson =>
+  Object.hasOwn(municipalLessons, id)
+    ? municipalLessons[id as keyof typeof municipalLessons]
+    : allLessons[unitIds.indexOf(id)];
 export const fmt = (value: number) =>
   value.toLocaleString("en-CA", { maximumFractionDigits: 2 });
 export type LabFocus = {
+  dosing?: import("./dosing").Settings & { index?: number };
+  control?: Pick<
+    import("./levelControl").Loop,
+    "mode" | "fault" | "setpoint" | "interlock"
+  > & { topic: import("./controlLesson").Topic; index?: number };
+  pumping?: import("./pumpHydraulics").Settings & {
+    view: import("./pumpLessons").View;
+    index?: number;
+  };
   unit: UnitId;
   part?: number;
   flow: number;
   fault?: Fault;
   phase?: 0 | 1 | 2;
   us: boolean;
+  mode?: import("./municipality").Mode;
 };
 
-export function incidentReadings(incident: Incident, us: boolean) {
+export function incidentReadings(incident: Incident, us: boolean, phase = 0) {
+  if (municipalIncidents.includes(incident)) {
+    const trial = incidentMode(incident.id as NetworkFault, phase);
+    const readings = networkReadings(trial, us).filter(
+      ([k]) =>
+        phase !== 0 ||
+        (k !== "Leak flow" && k !== "Held upstream" && k !== "Level at 10 min")
+    );
+    const status =
+      trial === "west"
+        ? ["West · closed", "East · open"]
+        : trial === "assist"
+          ? ["Duty · running", "Assist · running"]
+          : incident.readings;
+    return [...status, ...readings.map(([k, v]) => k + " · " + v)];
+  }
   return incident.readings.map(line =>
     us && line === "Blanket · 0.7 → 2.1 m" ? "Blanket · 2.3 → 6.9 ft" : line
   );

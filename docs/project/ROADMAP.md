@@ -4,6 +4,20 @@
 
 **Snapshot · 18 December 2026** · Reviewed against [main at 84dd8338f](https://github.com/aybello/echelon-ai-tutor/commit/84dd8338fc132db7ca45dbb1547603408164fda1). Recheck GitHub before taking a task. Production status requires separate [release evidence](../build-release-verification.md).
 
+## Study guides and release checks · 25 December 2026
+
+Track the seven core guides in the [guide registry](../../client/src/lib/guideRegistry.ts). A working preview, an open change and a published release are different milestones.
+
+| Guide upgrade | Review path | What to verify |
+| --- | --- | --- |
+| Drinking water and wastewater treatment | [#468](https://github.com/aybello/echelon-ai-tutor/pull/468) · `/process-lab` | Inspect equipment and preserve the originating pass across guide visits and account changes. |
+| Water distribution and wastewater collection | [#469](https://github.com/aybello/echelon-ai-tutor/pull/469) · `/distribution-guide` and `/collection-guide` | Integrate the updated treatment lab first. Confirm both networks still share one municipality, including on a phone and without WebGL. |
+| Pumping systems | [#470](https://github.com/aybello/echelon-ai-tutor/pull/470) · `/pumping` | Follow a high-lift or lift station link, compare duty points, investigate a fault, take the quiz and return to the same part. |
+| Process control and instrumentation | [#472](https://github.com/aybello/echelon-ai-tutor/pull/472) · `/instrumentation` | Run the simulated tank, trace a signal, tune LIC-101, diagnose a fault, verify both calibration endpoints and return from quiz review to the instrument. |
+| Chemical feed and dosing | Local preview · `/chem-calc` | Compare five dedicated feed systems, measure drawdown, replay a fault and return from quiz review to the relevant component. Keep the exam calculators independent of station settings. |
+
+**US release follow-through.** The public check at 20:42 UTC on 25 December found products for all 200 state and stream selections. Of 155 products, 151 reached 250 questions. The [360-question package](../../content/us-practice-250/README.md) covers the gaps in Texas Class D water (130), Class I water treatment (50), Class I distribution (52) and Pennsylvania wastewater Part I (128). Reconcile inventory before applying the package once. Verify counts, access and the [January 1 transition](../us-launch/RELEASE-CHECK.md#january-1-transition) after release. The formulas route responded with HTTP 200. The public US Teams offer had no tiers. Check the approved configuration and checkout separately. Keep the [four programs lacking format evidence](../us-launch/US-28-EXAM-SYSTEMS.md#evidence-still-needed) labelled as independent practice.
+
 ## Operator journey · 23 December 2026
 
 The [operator journey release guide](../operator-journey-release.md) covers admin reporting, revision, release checks, Teams and hiring, job qualifications, mock transfers and the offline workbook. Verify the integrated regional and operator trust changes first. Confirm proposed migrations 0093–0095 separately. Keep mock workers compatible during rollout and verify the live build before announcing availability.

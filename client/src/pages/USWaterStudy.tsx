@@ -36,8 +36,7 @@ export default function USWaterStudy({ route }: { route: WaterPracticeRoute }) {
         <div className="us-actions">
           <a href="#water-lessons" className="us-action">Start studying</a>
           <a className="us-text-link" target="_blank" rel="noopener noreferrer"
-            href={labLink(search, { us: true, course: route.courseKey, plant: "water",
-              unit: route.stream === "water-distribution" ? "distribution" : undefined })}>
+            href={labLink(search, { us: true, course: route.courseKey, plant: route.stream === "water-distribution" ? "supply" : "water" })}>
             {t("Explore the 3D process lab", "Explorer le laboratoire 3D (en anglais)")} ↗
           </a>
           <a href="#water-criteria" className="us-text-link">Check requirements</a>

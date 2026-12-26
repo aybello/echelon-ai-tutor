@@ -8,7 +8,7 @@ import TeamsWaterworks from "@/components/TeamsWaterworks";
 import USPageLayout from "@/components/USPageLayout";
 import { useGuideOverview } from "@/hooks/useGuideProgress";
 import { GUIDE_BY_ID, GUIDE_REGISTRY, GUIDE_STEPS } from "@/lib/guideRegistry";
-import { labLink } from "@/lib/processLabLinks";
+import { guideUnit, labLink } from "@/lib/processLabLinks";
 import { guideNavigation } from "@/lib/guideNavigation";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useT } from "@/lib/siteLanguage";
@@ -33,6 +33,10 @@ export default function Guides() {
   const recent = GUIDE_REGISTRY.filter(g => guides[g.id]?.lastStepId)
     .sort((a, b) => (guides[b.id]?.lastVisitedAt ?? "").localeCompare(guides[a.id]?.lastVisitedAt ?? ""))[0];
   const last = recent && guides[recent.id]?.lastStepId;
+  function destinationFor(guide: typeof GUIDE_REGISTRY[number], step?:string){
+    if(guide.id!=="water-distribution" && guide.id!=="wastewater-collection")return link(guide.route,!!step,step);
+    return labLink(context,{us:isUS,course:originCourse?.courseKey,plant:guide.id==="water-distribution"?"supply":"sewer",unit:step?guideUnit(guide.id,step):undefined});
+  }
   const results = GUIDE_REGISTRY.flatMap(guide => {
     const record = guides[guide.id];
     const available = Object.entries(GUIDE_STEPS[guide.id]).filter(([id]) => !saved || record?.bookmarkedStepIds.includes(id));
@@ -48,7 +52,7 @@ export default function Guides() {
         <h1>{t("Follow the flow.", "Suivez le parcours de l’eau.")} <span>{t("Learn the process.", "Comprenez le procédé.")}</span></h1>
         <p>{t("Trace water through the plant, inspect the equipment and test your understanding one step at a time.", "Explorez l’usine et son équipement, puis vérifiez vos connaissances à chaque étape. Les guides sont en anglais.")}</p>
         {recent && last ? <div className="guide-library-resume">
-          <Link href={link(recent.route, true)} className="guide-library-cta">{t("Continue learning", "Reprendre l’étude")} <ArrowRight size={17} aria-hidden /></Link>
+          <Link href={recent.id==="water-distribution"||recent.id==="wastewater-collection"?destinationFor(recent,last):link(recent.route,true)} className="guide-library-cta">{t("Continue learning", "Reprendre l’étude")} <ArrowRight size={17} aria-hidden /></Link>
           <div lang="en"><strong>{recent.title}</strong><span>{GUIDE_STEPS[recent.id][last].label}</span></div>
         </div> : <a className="guide-library-cta" href="#guide-catalogue">{t("Explore all guides", "Explorer les guides")} <ArrowRight size={17} aria-hidden /></a>}
         <div className="guide-library-progress">
@@ -90,18 +94,20 @@ export default function Guides() {
       <div className="guide-library-grid">
         {results.map(({ guide, record, steps }) => {
           const count = record?.completedStepIds.length ?? 0;
-          const destination = link(guide.route, !!record?.lastStepId);
+          const municipal=guide.id==="water-distribution"||guide.id==="wastewater-collection";
+          const destination = municipal?destinationFor(guide,record?.lastStepId??undefined):link(guide.route, !!record?.lastStepId);
           return <article key={guide.id} className="guide-library-card">
             <div className="guide-library-meta">
               <span style={{ background: guide.softAccent, color: guide.accent }}><GuideIcon guideId={guide.id} size={23} /></span>
               {count > 0 && <span><CheckCircle2 size={15} aria-hidden /> {count}/{guide.stepCount}</span>}
+              {municipal&&<span><Box size={15} aria-hidden/>3D</span>}
               <span><Clock3 size={15} aria-hidden /> {guide.estimatedMinutes} min</span>
             </div>
             <h3 lang="en"><Link href={destination}>{guide.title}</Link></h3>
             <p lang="en">{guide.description}</p>
             <details key={query + saved} open={filtered || undefined}>
               <summary>{t(`Topics (${steps.length})`, `Sujets (${steps.length})`)} <ChevronDown size={16} aria-hidden /></summary>
-              {steps.map(([id, step]) => <Link href={link(guide.route, true, id)} key={id}>
+              {steps.map(([id, step]) => <Link href={destinationFor(guide,id)} key={id}>
                 <span lang="en">{step.label}</span>
                 {record?.completedStepIds.includes(id) && <CheckCircle2 size={16} aria-label={t("Completed", "Terminé")} />}
                 {record?.bookmarkedStepIds.includes(id) && <Bookmark size={15} fill="currentColor" aria-label={t("Saved", "Enregistré")} />}

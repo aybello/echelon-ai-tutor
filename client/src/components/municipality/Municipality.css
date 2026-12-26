@@ -1,0 +1,326 @@
+.municipal-lab {
+  --town: #0e5cba;
+  --town-pale: #eaf3ff;
+}
+.municipal-lab.town-sewer {
+  --town: #076f69;
+  --town-pale: #def6f0;
+}
+.municipal-lab .pl-view button.pl-pin,
+.municipal-lab .pl-stages b {
+  background: var(--town);
+  color: #fff;
+}
+.municipal-lab .pl-view button.pl-pin:is(.lit, :hover, [aria-pressed="true"]) {
+  background: #092e58;
+  box-shadow:
+    0 0 0 6px #1b7ce344,
+    0 3px 7px #16477666;
+}
+.municipal-lab .pl-stages button:is(.lit, :hover),
+.municipal-lab .pl-nav .pl-switch button[aria-pressed="true"],
+.municipal-lab .pl-trace button[aria-pressed="true"] {
+  color: var(--town);
+  background: var(--town-pale);
+}
+.municipal-lab .pl-tag {
+  color: var(--town);
+}
+.municipal-lab .pl-visual .pl-trace {
+  gap: 3px;
+}
+.municipal-lab .pl-trace .town-key {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+.municipal-lab .pl-trace .town-key span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+}
+.municipal-lab .pl-trace .town-key i {
+  height: 4px;
+  width: 16px;
+}
+.municipal-lab .pl-trace button {
+  padding-inline: 8px;
+}
+.municipal-lab .pl-body .town-experiment {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.87fr) minmax(0, 1.13fr);
+  padding: 0;
+  overflow: hidden;
+}
+.town-actions,
+.town-data {
+  padding: 20px 24px;
+  min-width: 0;
+}
+.town-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.town-actions h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.town-actions .pl-row h2 {
+  font-size: 19px;
+}
+.town-actions .pl-row h2 svg {
+  color: var(--town);
+}
+.town-actions .pl-row .pl-text {
+  min-height: 30px;
+  font-size: 12px;
+}
+.town-buttons,
+.town-valves,
+.town-valves button,
+.town-caption,
+.town-gauge,
+.town-data summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.town-buttons,
+.town-valves {
+  flex-wrap: wrap;
+}
+.town-buttons button,
+.town-valves button {
+  padding: 9px 12px;
+  border: 1px solid #d2dfed;
+  color: #284767;
+  min-height: 40px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.16s;
+}
+.town-buttons button:hover,
+.town-valves button:hover {
+  background: var(--town-pale);
+}
+.town-buttons button[aria-pressed="true"] {
+  background: var(--town);
+  border-color: var(--town);
+  color: white;
+}
+.town-valves button i {
+  width: 10px;
+  height: 10px;
+  background: #18836a;
+  border-radius: 100%;
+}
+.town-valves button i.closed {
+  background: #c24c1d;
+}
+.town-valves button[aria-pressed="true"] {
+  background: #fff4e9;
+  border-color: #f3c68d;
+  color: #93410c;
+}
+.town-data {
+  background: linear-gradient(118deg, #f5faff, #f1f7ff);
+  border-left: 1px solid var(--line);
+}
+.town-sewer .town-data {
+  background: linear-gradient(120deg, #f5fcfa, #edf9f7);
+}
+.town-caption {
+  color: var(--town);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-weight: 700;
+}
+.town-caption span {
+  margin-left: auto;
+  font:
+    600 12px "IBM Plex Mono",
+    monospace;
+}
+.town-meters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 15px 0 17px;
+}
+.town-meters > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.town-meters span {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #385571;
+}
+.town-meters strong {
+  font-size: clamp(17px, 1.45vw, 23px);
+  line-height: 1.3;
+  letter-spacing: -0.04em;
+  color: #092e58;
+  font-weight: 700;
+}
+.town-meters small,
+.town-gauge {
+  color: #4c647c;
+  font-size: 11.5px;
+}
+.town-gauge {
+  gap: 12px;
+  font-weight: 600;
+}
+.town-gauge > div {
+  flex: 1;
+  background: #d4e3f1;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.town-gauge i {
+  display: block;
+  background: var(--town);
+  border-radius: 4px;
+  height: 7px;
+  transition: width 0.38s;
+}
+.town-data summary {
+  font-size: 13px;
+  color: var(--town);
+  font-weight: 600;
+  list-style: none;
+  min-height: 38px;
+}
+.town-data summary::-webkit-details-marker {
+  display: none;
+}
+.town-data details {
+  margin-top: 6px;
+}
+.town-data details[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.municipal-lab .town-experiment p {
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.municipal-lab .pl-footer .pl-row {
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.municipal-lab .pl-footer .pl-row a:last-child {
+  margin-left: auto;
+}
+.municipal-lab .pl-lesson .pl-stages button {
+  min-height: 45px;
+}
+.municipal-lab .pl-lesson .pl-tag {
+  min-width: 0;
+}
+.municipal-lab .pl-top b {
+  font-size: 12px;
+}
+.municipal-lab .pl-body .pl-scene .pl-top .pl-icon {
+  max-width: 156px;
+}
+@media (max-width: 1100px) {
+  .town-actions,
+  .town-data {
+    padding: 16px;
+  }
+  .town-buttons button,
+  .town-valves button {
+    padding: 8px 10px;
+  }
+  .municipal-lab .pl-trace .town-key {
+    margin: auto;
+  }
+  .municipal-lab .pl-trace {
+    justify-content: center;
+  }
+  .town-meters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 880px) {
+  .municipal-lab .pl-body .town-experiment {
+    grid-template-columns: 1fr;
+  }
+  .town-data {
+    border-top: 1px solid var(--line);
+    border-left: none;
+  }
+  .town-meters {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .municipal-lab .pl-trace .town-key {
+    margin: 0;
+    justify-content: center;
+  }
+}
+@media (max-width: 680px) {
+  .municipal-lab .pl-trace .town-key {
+    width: 100%;
+    margin-top: 7px;
+  }
+  .municipal-lab .pl-trace button {
+    font-size: 12px;
+    min-height: 38px;
+  }
+  .municipal-lab .pl-body .pl-scene:not(.is-expanded):has(.pl-top > b) {
+    min-height: clamp(271px, 68vw, 408px);
+  }
+  .municipal-lab .pl-top > b {
+    max-width: calc(100% - 128px);
+  }
+  .municipal-lab .pl-top > b svg {
+    display: none;
+  }
+  .municipal-lab .pl-body .pl-view .pl-pin {
+    height: 27px;
+    width: 27px;
+    font-size: 11px;
+    box-shadow: 0 1px 5px #3957766b;
+  }
+  .municipal-lab .pl-body .pl-nav button {
+    padding-inline: 4px;
+  }
+  .town-meters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 13px;
+  }
+  .town-meters strong {
+    font-size: 20px;
+  }
+  .town-buttons button,
+  .town-valves button {
+    flex: auto;
+    justify-content: center;
+    min-height: 42px;
+  }
+  .town-actions .pl-row h2 {
+    font-size: 17px;
+  }
+  .town-actions .pl-row h2 svg {
+    display: none;
+  }
+  .municipal-lab .pl-body .town-experiment :is(.town-data, .town-actions) {
+    padding: 16px 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .town-buttons button,
+  .town-gauge i {
+    transition: none;
+  }
+}

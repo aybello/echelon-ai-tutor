@@ -26,10 +26,15 @@ describe("3D lab handoffs", () => {
       const pair = guideSteps[unit];
       if (!pair) continue;
       expect(GUIDE_STEPS[pair[0]][pair[1]]).toBeDefined();
-      expect(guideUnit(...pair)).toBe(unit);
+      const dedicated = {
+        pump: "lift",
+        collection: "gravity",
+        distribution: "mains",
+      } as Record<string, string>;
+      expect(guideUnit(...pair)).toBe(dedicated[unit] ?? unit);
     }
-    expect(guideUnit("water-distribution", "storage")).toBe("tower");
-    expect(guideUnit("wastewater-collection", "forcemain")).toBe("pump");
+    expect(guideUnit("water-distribution", "storage")).toBe("reservoir");
+    expect(guideUnit("wastewater-collection", "forcemain")).toBe("force");
     expect(guideUnit("chemical-feed", "chlorine")).toBe("contact");
   });
 
@@ -52,8 +57,7 @@ describe("3D lab handoffs", () => {
       country: "US",
       state: "NH",
       stream: "water-distribution",
-      unit: "distribution",
-      plant: "field",
+      plant: "supply",
     });
     expect(
       params(
@@ -114,13 +118,13 @@ describe("3D lab handoffs", () => {
       "primary",
     ]);
     expect(chapters.map(area => wastewaterUnit("collection", area))).toEqual([
-      "collection",
-      "collection",
-      "collection",
-      "collection",
-      "pump",
-      "pump",
-      "collection",
+      "sources",
+      "lateral",
+      "gravity",
+      "overflow",
+      "lift",
+      "force",
+      "manhole",
     ]);
   });
 
@@ -132,7 +136,9 @@ describe("3D lab handoffs", () => {
       else
         expect(params(url)).toMatchObject({
           course: course.courseKey,
-          plant: expect.stringMatching(/^(water|wastewater|field)$/),
+          plant: expect.stringMatching(
+            /^(water|wastewater|field|sewer|supply)$/
+          ),
         });
     }
     for (const path of ["/crew-challenge", "/process-lab", "/unrelated"]) {
@@ -160,8 +166,8 @@ describe("3D lab handoffs", () => {
       country: "US",
       state: "NY",
       stream: "wastewater-collection",
-      unit: "pump",
-      plant: "field",
+      unit: "lift",
+      plant: "sewer",
     });
     expect(
       params(

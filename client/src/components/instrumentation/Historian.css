@@ -1,0 +1,207 @@
+.inst-history {
+  --ih-muted: #486483;
+  --ih-line: #dee9f5;
+  container: historian / inline-size;
+  padding: 13px clamp(12px, 1.6vw, 21px) 9px;
+  color: #143963;
+  font-variant-numeric: tabular-nums;
+}
+.inst-history .ih-head,
+.inst-history .ih-head h2,
+.inst-history .ih-tabs,
+.inst-history .ih-footer,
+.inst-history .ih-legend,
+.inst-history .ih-footer button,
+.inst-history .ih-legend button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.inst-history .ih-head {
+  justify-content: space-between;
+}
+.inst-history .ih-head h2 {
+  font-size: 18px;
+}
+.inst-history .ih-head h2 svg {
+  color: #1e63cf;
+}
+.inst-history .ih-tabs {
+  background: #edf4fc;
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+.inst-history .ih-tabs button {
+  border: 1px solid transparent;
+  background: none;
+  color: var(--ih-muted);
+  border-radius: 8px;
+  padding: 5px 15px;
+  min-height: 31px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.inst-history .ih-tabs button[aria-pressed="true"] {
+  background: white;
+  border-color: #cedff4;
+  color: #1059b9;
+  box-shadow: 0 2px 4px #10345810;
+}
+.inst-history .ih-legend {
+  margin: 10px 0 18px;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.inst-history .ih-legend button {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--ih-muted);
+  background: #f6f9fd;
+  padding: 6px 9px;
+  border: 1px solid #e2edf9;
+  border-radius: 9px;
+  gap: 6px;
+  min-height: 35px;
+}
+.inst-history .ih-legend button:enabled:hover,
+.inst-history .ih-tabs button:hover,
+.inst-history .ih-footer button:hover {
+  color: #1059b9;
+  border-color: #9bbfec;
+  background: #eef5ff;
+}
+.inst-history .ih-legend button[aria-pressed="false"] {
+  background: white;
+}
+.inst-history .ih-legend button[aria-pressed="false"] span {
+  opacity: 0.25;
+}
+.inst-history .ih-legend button strong {
+  margin-left: auto;
+  color: #16375d;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.inst-history .ih-legend button span {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+}
+.inst-history .ih-area {
+  height: 140px;
+  margin: 0 7px 25px 38px;
+  position: relative;
+  touch-action: pan-y;
+  background: linear-gradient(#fbfdff, #f4f9ff);
+  cursor: crosshair;
+  user-select: none;
+}
+.inst-history .ih-area > * {
+  position: absolute;
+  pointer-events: none;
+}
+.inst-history.pl-card .ih-area svg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.inst-history .ih-y {
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--ih-line);
+}
+.inst-history .ih-x {
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed var(--ih-line);
+}
+.inst-history .ih-area span {
+  position: absolute;
+  font-size: 11px;
+  white-space: nowrap;
+  color: var(--ih-muted);
+}
+.inst-history .ih-y span {
+  right: calc(100% + 7px);
+  transform: translateY(-50%);
+}
+.inst-history .ih-x span {
+  top: calc(100% + 4px);
+}
+.inst-history .ih-cursor {
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid #7896bc;
+}
+.inst-history .ih-area i {
+  width: 9px;
+  height: 9px;
+  transform: translate(-50%, -50%);
+  border: 1.5px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #0a2a511a;
+}
+.inst-history .ih-footer {
+  min-height: 36px;
+  font-size: 12px;
+  color: var(--ih-muted);
+  line-height: 1.35;
+  gap: 6px;
+}
+.inst-history .ih-footer b {
+  color: #16375d;
+}
+.inst-history .ih-footer > span:last-child {
+  text-align: right;
+  margin-left: auto;
+}
+.inst-history .ih-footer button {
+  border-radius: 8px;
+  background: #f5f9ff;
+  color: #1059b9;
+  border: 1px solid #d0e2f6;
+  min-height: 33px;
+  padding: 4px 8px;
+  gap: 4px;
+  font-weight: 600;
+}
+.inst-history.pl-card .ih-footer button svg {
+  width: 13px;
+  height: 13px;
+}
+@container historian (max-width:570px) {
+  .inst-history .ih-legend button {
+    flex-basis: calc(50% - 3px);
+  }
+  .inst-history .ih-area {
+    height: 114px;
+  }
+}
+@container historian (max-width:340px) {
+  .inst-history .ih-head h2 {
+    font-size: 16px;
+    gap: 4px;
+  }
+  .inst-history .ih-tabs button {
+    padding: 4px 9px;
+  }
+  .inst-history .ih-legend button {
+    gap: 3px;
+    padding: 5px;
+    font-size: 11px;
+  }
+  .inst-history .ih-legend button strong {
+    font-size: 11px;
+  }
+  .inst-history .ih-legend button span {
+    width: 6px;
+    height: 6px;
+  }
+  .inst-history .ih-footer {
+    font-size: 11px;
+  }
+}

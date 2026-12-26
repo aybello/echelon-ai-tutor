@@ -238,14 +238,14 @@ const STANDALONE_HUBS: StudyUtilityPageMeta[] = [
   {
     path: "/process-lab",
     title: "3D Water and Wastewater Treatment Lab | Echelon Institute",
-    description: "Follow water through two treatment plants, explore 18 interactive cutaways and investigate five scenarios with simulated readings.",
+    description: "Explore two treatment plants and a 3D town. Inspect 32 cutaways and investigate ten simulated water and wastewater incidents.",
     h1: "Treatment processes",
     changefreq: "monthly",
     priority: "0.7",
     bodyHtml: `
       <h2>Follow a drop through a treatment plant</h2>
       <p>Explore screening, settling, aeration and disinfection in the wastewater plant. Switch to drinking water to compare coagulation, flocculation, filtration and chlorine contact. Open individual units to identify their working parts.</p>
-      <p>Compare the effects of changing flow, investigate five simulated operating incidents and check your understanding with free practice questions. The examples use illustrative readings and do not prescribe operating limits.</p>
+      <p>Compare the effects of changing flow and check your understanding with free practice questions. Visit the <a href="${SITE_URL}/distribution-guide">water distribution guide</a> or the <a href="${SITE_URL}/collection-guide">wastewater collection guide</a> for five additional investigations. The examples use illustrative readings and do not prescribe operating limits.</p>
       <p><a href="${SITE_URL}/guides">Study guides</a> · <a href="${SITE_URL}/command">Echelon Command</a></p>
     `,
   },
@@ -285,7 +285,7 @@ const STANDALONE_HUBS: StudyUtilityPageMeta[] = [
     path: "/distribution-guide",
     title: "Water Distribution System Guide | Echelon Institute",
     description:
-      "Interactive water distribution system guide — mains, storage, pumping, cross-connection control, disinfection residual — with topic-linked practice questions.",
+      "Trace drinking water across a 3D town, inspect seven cutaways and simulate a main break. Study pumps, storage and pressure with practice questions.",
     h1: "Interactive Water Distribution System Guide",
     changefreq: "monthly",
     priority: "0.7",
@@ -299,7 +299,7 @@ const STANDALONE_HUBS: StudyUtilityPageMeta[] = [
     path: "/collection-guide",
     title: "Wastewater Collection System Guide | Echelon Institute",
     description:
-      "Interactive wastewater collection system guide — gravity sewers, lift stations, manholes, inflow and infiltration — with topic-linked practice questions.",
+      "Explore sewers under a 3D town, inspect seven cutaways and compare lift station levels in dry weather, heavy rain and pump failure.",
     h1: "Interactive Wastewater Collection System Guide",
     changefreq: "monthly",
     priority: "0.7",
@@ -326,16 +326,16 @@ const STANDALONE_HUBS: StudyUtilityPageMeta[] = [
   },
   {
     path: "/chem-calc",
-    title: "Water Operator Chemical Dosing Calculator | Echelon Institute",
+    title: "Chemical Feed Lab and Dosing Calculators | Echelon Institute",
     description:
-      "Live chemical dosing calculator for chlorine, alum, lime, and fluoride — check your setup and units before the exam.",
-    h1: "Chemical Dosing Calculator",
+      "Explore a simulated chemical feed station, practise calibration and calculate chlorine, alum, lime, fluoride and polymer feed rates.",
+    h1: "Chemical Feed and Dosing Systems",
     changefreq: "monthly",
     priority: "0.6",
     bodyHtml: `
-      <h2>Real-Time Dosing Calculations</h2>
-      <p>Enter flow, target dose, and chemical strength — the calculator returns the required feed rate in real time, with the full formula and unit handling shown step by step so you can practise the setup examiners award marks for.</p>
-      <p>Supports chlorine, alum, lime, and fluoride dosing. <a href="${SITE_URL}/formulas">Review the formula sheet</a> or <a href="${SITE_URL}/math-practice">try calculation-only practice</a>.</p>
+      <h2>How do you check a metering pump?</h2>
+      <p>Practise a timed drawdown in the simulated 3D station. Divide the change in volume in mL by the elapsed seconds and multiply by 3.6 to get L/h. Compare this with the commanded feed rate. A volume test alone cannot verify chemical strength.</p>
+      <p>Practise chlorine, alum, lime, fluoride and polymer calculations. Each simulation represents a separate system for training only. <a href="${SITE_URL}/formulas">Review the formula sheet</a> or <a href="${SITE_URL}/math-practice">try calculation-only practice</a>.</p>
     `,
   },
   {
@@ -370,13 +370,13 @@ const STANDALONE_HUBS: StudyUtilityPageMeta[] = [
     path: "/pumping",
     title: "Water & Wastewater Pumping Systems Guide | Echelon Institute",
     description:
-      "Interactive centrifugal pump guide — anatomy, performance curves, cavitation, series/parallel operation — with topic-linked practice questions.",
+      "Explore a 3D pump station, compare single, parallel and series operation, investigate faults and practise pump calculations.",
     h1: "Interactive Pumping Systems Guide",
     changefreq: "monthly",
     priority: "0.7",
     bodyHtml: `
       <h2>Centrifugal Pumps, End to End</h2>
-      <p>Explore centrifugal pump anatomy, performance curves, cavitation behaviour, NPSH, and series/parallel configurations used in Ontario and WPI-aligned water and wastewater facilities using interactive diagrams and topic-linked practice.</p>
+      <p>Trace a pump station, inspect the impeller, drive and discharge line, and change the speed and static lift. Compare head, efficiency and net positive suction head on interactive curves before working through four fault investigations and an exam-style practice quiz.</p>
       <p><a href="${SITE_URL}/distribution-guide">Continue to distribution</a> or <a href="${SITE_URL}/collection-guide">explore lift stations in the collection guide</a>.</p>
     `,
   },
@@ -384,13 +384,13 @@ const STANDALONE_HUBS: StudyUtilityPageMeta[] = [
     path: "/instrumentation",
     title: "Water Operator Instrumentation & Process Control | Echelon Institute",
     description:
-      "Interactive instrumentation and process control guide — SCADA, PLCs, sensors, feedback loops — with topic-linked practice questions.",
+      "Explore a simulated SCADA panel. Tune the level controller, test a 4–20 mA transmitter, interpret alarms and practise exam questions.",
     h1: "Instrumentation and Process Control Guide",
     changefreq: "monthly",
     priority: "0.7",
     bodyHtml: `
       <h2>SCADA, PLCs, and Feedback Control</h2>
-      <p>Walk through SCADA architecture, PLCs, HMIs, common sensors (pressure, level, flow, chlorine residual, turbidity), and feedback loops used in water and wastewater plants, with topic-linked practice questions from the Class 2–4 courses.</p>
+      <p>Use a virtual tank station to compare a sensor reading with actual water level. Adjust the pump command, tune a PID loop and see how an independent switch responds. Review 11 types of instruments, trend data and alarm scenarios before testing your knowledge.</p>
       <p><a href="${SITE_URL}/pumping">Continue to pumping systems</a> or <a href="${SITE_URL}/process">return to the treatment process guide</a>.</p>
     `,
   },

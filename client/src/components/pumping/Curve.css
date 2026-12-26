@@ -1,0 +1,249 @@
+.rig-curve {
+  color: #12355d;
+  width: 100%;
+  min-width: 0;
+  padding: 13px 18px 7px;
+  container: pump-curves / inline-size;
+  font-variant-numeric: tabular-nums;
+}
+.rig-curve .rig-curve-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  background: #eff5fc;
+  border-radius: 11px;
+  padding: 3px;
+}
+.rig-curve .rig-curve-tabs button {
+  color: #405c7c;
+  border: 1px solid transparent;
+  min-height: 34px;
+  font-size: 12px;
+  border-radius: 9px;
+  font-weight: 600;
+  background: transparent;
+  padding: 3px;
+}
+.rig-curve .rig-curve-tabs button[aria-pressed="true"] {
+  color: #1059b9;
+  background: white;
+  border-color: #c7d9f2;
+  box-shadow: 0 2px 5px #1136570b;
+}
+.rig-curve .rig-curve-tabs button:hover {
+  color: #074eba;
+  background: #ffffffab;
+}
+.rig-curve .rig-curve-key,
+.rig-curve .rig-curve-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: #405b7b;
+  flex-wrap: wrap;
+  line-height: 1.4;
+}
+.rig-curve .rig-curve-key {
+  font-weight: 600;
+  padding: 10px 0 9px;
+}
+.rig-curve .rig-curve-key span {
+  margin-right: auto;
+}
+.rig-curve .rig-curve-key b,
+.rig-curve .rig-curve-key em {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-style: normal;
+  font-weight: 600;
+}
+.rig-curve .rig-curve-key b::before {
+  content: "";
+  width: 16px;
+  border-top: 2px solid #125fc9;
+}
+.rig-curve .rig-curve-key b.rig-curve-alt::before {
+  border-top: 2px dashed #087e72;
+}
+.rig-curve .rig-curve-key em::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  background: #d58107;
+}
+.rig-curve .rig-curve-plot {
+  position: relative;
+  height: clamp(96px, 24cqw, 114px);
+  margin: 4px 15px 18px 31px;
+  font-size: 10px;
+  color: #476180;
+}
+.rig-curve .rig-curve-plot svg.rig-curve-lines {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke-width: 1;
+}
+.rig-curve .rig-curve-plot .rig-curve-x,
+.rig-curve .rig-curve-plot .rig-curve-y {
+  white-space: nowrap;
+  position: absolute;
+  line-height: 1;
+  font-weight: 500;
+}
+.rig-curve .rig-curve-x {
+  top: calc(100% + 6px);
+  transform: translateX(-50%);
+}
+.rig-curve .rig-curve-y {
+  right: calc(100% + 7px);
+  transform: translateY(50%);
+}
+.rig-curve .rig-curve-horizontal {
+  text-align: center;
+  font-size: 10px;
+  color: #405b7b;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.rig-curve .rig-curve-mark,
+.rig-curve .rig-curve-probe,
+.rig-curve .rig-curve-best {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  transform: translate(-50%, -50%);
+  background: #105ccd;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 0 0 3px #1267ca22;
+  pointer-events: none;
+}
+.rig-curve .rig-curve-probe {
+  width: 9px;
+  height: 9px;
+  border-color: #125fc9;
+  background: white;
+  box-shadow: none;
+}
+.rig-curve .rig-curve-best {
+  width: 11px;
+  height: 11px;
+  background: #d58107;
+  border-radius: 1px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  box-shadow: none;
+}
+.rig-curve .rig-curve-mark.is-secondary {
+  background: #087e72;
+  box-shadow: 0 0 0 3px #087e7222;
+}
+.rig-curve .rig-curve-probe.is-secondary {
+  border-color: #087e72;
+}
+.rig-curve .rig-curve-plot input[type="range"] {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  cursor: crosshair;
+  opacity: 0;
+  touch-action: pan-y;
+  appearance: none;
+}
+.rig-curve .rig-curve-plot input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 2px;
+  height: 20px;
+}
+.rig-curve .rig-curve-plot input::-moz-range-thumb {
+  width: 2px;
+}
+.rig-curve .rig-curve-plot:has(:focus-visible) {
+  outline: 3px solid #2763c5;
+  outline-offset: 4px;
+}
+.rig-curve .rig-curve-readings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  font-size: 11px;
+  line-height: 1.45;
+  margin-top: 6px;
+}
+.rig-curve .rig-curve-readings span {
+  color: #476180;
+}
+.rig-curve .rig-curve-readings strong {
+  display: block;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+}
+.rig-curve .rig-curve-readings div:nth-child(2) strong {
+  color: #0d5cbd;
+}
+.rig-curve .rig-curve-readings div:nth-child(3) strong {
+  color: #08736a;
+}
+.rig-curve .rig-curve-hint {
+  min-height: 28px;
+  margin-top: 3px;
+}
+.rig-curve .rig-curve-hint button {
+  color: #065ac7;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: inherit;
+  min-height: 28px;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-weight: 600;
+}
+.rig-curve .rig-curve-off {
+  display: grid;
+  gap: 8px;
+  align-content: center;
+  min-height: 206px;
+  color: #476180;
+  font-size: 13px;
+  padding: 12px 2px;
+}
+.rig-curve .rig-curve-off strong {
+  color: #143860;
+  font-size: 15px;
+}
+@container pump-curves (max-width:335px) {
+  .rig-curve .rig-curve-key {
+    font-size: 10px;
+    gap: 7px;
+  }
+  .rig-curve .rig-curve-key b::before {
+    width: 12px;
+  }
+  .rig-curve .rig-curve-tabs button {
+    font-size: 11px;
+  }
+  .rig-curve .rig-curve-readings {
+    gap: 4px;
+    font-size: 10px;
+  }
+  .rig-curve .rig-curve-readings strong {
+    font-size: 12px;
+  }
+  .rig-curve .rig-curve-hint {
+    gap: 5px;
+    font-size: 10.5px;
+  }
+}
+@media (max-width: 420px) {
+  .rig-curve {
+    padding: 12px 12px 9px;
+  }
+}

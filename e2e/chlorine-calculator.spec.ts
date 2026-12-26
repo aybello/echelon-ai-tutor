@@ -28,6 +28,7 @@ for (const width of [1440, 390]) {
       return route.continue();
     });
     await page.goto("/chem-calc");
+    await page.getByRole("button", { name: "Calculators", exact: true }).click();
     const form = page.getByLabel("Chemical Form", { exact: true });
     // This first assertion is deliberately independent of the new labels so it
     // fails numerically (38.46 vs 25.13), not structurally, on the old component.

@@ -35,12 +35,9 @@ const LEVELS = ["oit", "1", "2", "3", "4"] as const;
 
 export default function GuideNav({ guideId, currentStepId, currentStepLabel, totalSteps }: GuideNavProps) {
   const t = useT();
-  const guide = GUIDE_BY_ID[guideId];
   const progress = useGuideProgress(guideId, totalSteps, currentStepId);
-  const { jurisdiction, level } = progress.preferences;
+  const { isUS, link, course, practice, originCourse } = useGuideCourse(guideId, currentStepId, progress);
   const search = useSearch();
-  const { isUS, state, link, originCourse } = guideNavigation(search, typeof window === "undefined" ? undefined : window.location.hostname);
-  const [selection, setSelection] = useState("");
   const [checking, setChecking] = useState(false);
   const rail = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -48,25 +45,12 @@ export default function GuideNav({ guideId, currentStepId, currentStepLabel, tot
     const active = row?.querySelector<HTMLAnchorElement>('[aria-current="page"]');
     if (row && active) row.scrollLeft = active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2;
   }, [guideId]);
-  const stateConfig = getStateByCode(state?.code);
-  const candidates = !isUS ? [] : stateConfig ? usCatalogueCourses(stateConfig, guide.stream) : sharedUSCourses(guide.stream);
-  // A state credential is never inferred from a remembered Ontario or WPI class.
-  const course = isUS ? candidates.find(c => c.courseKey === selection)
-    : getAllCourses().find(c => c.isActive && c.quizPath === getPracticePath(guide.stream, jurisdiction, level));
   const labContext = new URLSearchParams(search);
-  if (isUS) labContext.set("stream", guide.stream);
-  // The guide's practice picker is independent of the pass that opened the lab.
-  // Keep that originating pass across a related-unit guide and its return link.
+  if (isUS) labContext.set("stream", GUIDE_BY_ID[guideId].stream);
+  // A related unit may use a different practice picker. Attribute study and
+  // the return link to the original pass when the learner arrived with one.
   const labCourse = originCourse ?? course;
   const lab = labLink(labContext.toString(), { unit: guideUnit(guideId, currentStepId), course: labCourse?.courseKey, us: isUS });
-  const path = course && (isUS ? usCourseHref(course, "practice", state?.code) : course.quizPath);
-  const inventory = trpc.quiz.getBankMeta.useQuery(
-    { bankKey: course?.questionBankKey ?? "" }, { enabled: !!path, staleTime: 60_000, retry: 1 },
-  );
-  const modules = inventory.data?.bankKey === course?.questionBankKey ? inventory.data?.modules : undefined;
-  const href = path && getPracticeHref(guideId, currentStepId, path, modules ?? []);
-  const chapter = href && new URLSearchParams(href.split("?")[1]).get("module");
-  const finder = `/us/courses?${state ? "state=" + state.code + "&" : ""}stream=${guide.stream}`;
   const check = GUIDE_CHECKS[guideId][currentStepId];
   const bookmark = progress.isCurrentBookmarked ? t("Remove bookmark", "Retirer le signet") : t("Bookmark this topic", "Enregistrer ce sujet");
 
@@ -97,7 +81,7 @@ export default function GuideNav({ guideId, currentStepId, currentStepLabel, tot
         </button>
         <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-blue-200 bg-white px-3 py-2 font-semibold text-blue-800 hover:underline"
           href={lab} target="_blank" rel="noopener noreferrer">
-          <Box size={16} aria-hidden /> {t("3D process lab", "Laboratoire 3D (en anglais)")}
+          <Box size={16} aria-hidden /> {guideId==="water-distribution"||guideId==="wastewater-collection"?t("3D municipality","Ville en 3D"):t("3D process lab", "Laboratoire 3D (en anglais)")}
           <span className="sr-only">{t(" (opens in a new tab)", " (nouvel onglet)")}</span>
         </a>
         {check && <button type="button" aria-expanded={checking} aria-controls="guide-check" onClick={() => setChecking(!checking)}>
@@ -108,6 +92,41 @@ export default function GuideNav({ guideId, currentStepId, currentStepLabel, tot
         {checking && check && <StudyQuestions key={currentStepId} pool={[check]} topics={[currentStepLabel]}
           title={currentStepLabel} retry="Try again" />}
       </div>
+      {practice}
+    </div>
+  </section>;
+}
+
+
+// The operator labs share the same course selection and entitlement-aware practice
+// links as the reading guides, without mounting a second progress tracker.
+export function useGuideCourse(
+  guideId: GuideId, currentStepId: string, progress: ReturnType<typeof useGuideProgress>,
+) {
+  const t = useT();
+  const guide = GUIDE_BY_ID[guideId];
+  const { jurisdiction, level } = progress.preferences;
+  const search = useSearch();
+  const { isUS, state, link, originCourse } = guideNavigation(search, typeof window === "undefined" ? undefined : window.location.hostname);
+  // Operator stations are shared by the treatment, distribution and collection labs.
+  const origin = guideId === "pumping-systems" || guideId === "instrumentation" || guideId === "chemical-feed" ? originCourse : undefined;
+  const stream = origin?.track === "water-distribution" || origin?.track === "wastewater-collection"
+    || origin?.track === "wastewater-treatment" ? origin.track : guide.stream;
+  const [selection, setSelection] = useState(origin?.courseKey ?? "");
+  const stateConfig = getStateByCode(state?.code);
+  const candidates = !isUS ? [] : stateConfig ? usCatalogueCourses(stateConfig, stream) : sharedUSCourses(stream);
+  // A state credential is never inferred from a remembered Ontario or WPI class.
+  const course = isUS ? candidates.find(c => c.courseKey === selection)
+    : getAllCourses().find(c => c.isActive && c.quizPath === getPracticePath(stream, jurisdiction, level));
+  const path = course && (isUS ? usCourseHref(course, "practice", state?.code) : course.quizPath);
+  const inventory = trpc.quiz.getBankMeta.useQuery(
+    { bankKey: course?.questionBankKey ?? "" }, { enabled: !!path, staleTime: 60_000, retry: 1 },
+  );
+  const modules = inventory.data?.bankKey === course?.questionBankKey ? inventory.data?.modules : undefined;
+  const href = path && getPracticeHref(guideId, currentStepId, path, modules ?? []);
+  const chapter = href && new URLSearchParams(href.split("?")[1]).get("module");
+  const finder = `/us/courses?${state ? "state=" + state.code + "&" : ""}stream=${stream}`;
+  const practice = (
       <div className="guide-nav__course">
         {isUS ? <>
           {candidates.length > 0 && <select aria-label="Practice course" value={course?.courseKey ?? ""} onChange={event => setSelection(event.target.value)}>
@@ -132,6 +151,6 @@ export default function GuideNav({ guideId, currentStepId, currentStepLabel, tot
           ? <><strong lang="en">{chapter}</strong> · {t("Free previews may include other chapters.", "L’aperçu gratuit peut inclure d’autres chapitres.")}</>
           : inventory.isLoading ? t("Checking chapters…", "Vérification des chapitres…") : t("General practice for this course", "Exercices généraux de ce cours")}</small>}
       </div>
-    </div>
-  </section>;
+  );
+  return { isUS, link, course, practice, originCourse };
 }

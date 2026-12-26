@@ -1,0 +1,40 @@
+.dose-cases {
+  container-type: inline-size;
+  min-width: 0;
+}
+.dose-cases .pl-scenarios > div:last-child {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.dose-cases h2 {
+  scroll-margin-top: 140px;
+}
+.dose-cases .pl-case .pl-primary {
+  align-self: flex-start;
+}
+.dose-cases .pl-case button {
+  min-height: 44px;
+  scroll-margin-block: 16px;
+}
+.dose-cases .pl-signals {
+  font-variant-numeric: tabular-nums;
+}
+.dose-cases .pl-case .dose-case-reset {
+  font-size: 13px;
+  color: #506988;
+}
+.dose-cases .pl-case fieldset button:disabled {
+  opacity: 1;
+}
+@container (max-width: 850px) {
+  .dose-cases .pl-scenarios > div:last-child {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width: 470px) {
+  .dose-cases .pl-scenarios > div:last-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dose-cases .pl-case .pl-primary {
+    width: 100%;
+  }
+}

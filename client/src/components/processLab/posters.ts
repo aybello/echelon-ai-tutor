@@ -1,3 +1,4 @@
+import { unitPins } from "../municipality/unitPins";
 import type { UnitId, PathKey } from "@shared/processLab";
 
 // Projections of the renderer anchors at the poster camera (884 × 514).
@@ -6,6 +7,25 @@ export const posterPins: Record<
   UnitId | Exclude<PathKey, "field">,
   [number, number][]
 > = {
+  ...unitPins,
+  supply: [
+    [186.2, 89.7],
+    [268, 181.9],
+    [340.7, 50.7],
+    [439.1, 198.4],
+    [484, 312.6],
+    [585.9, 247.9],
+    [709.5, 381.7],
+  ],
+  sewer: [
+    [712.5, 408.6],
+    [639.9, 341.9],
+    [537.5, 328.2],
+    [431.4, 304.8],
+    [119.2, 286.8],
+    [183.8, 209.1],
+    [672.8, 195.9],
+  ],
   screens: [
     [261.5, 265.8],
     [371.1, 192.3],

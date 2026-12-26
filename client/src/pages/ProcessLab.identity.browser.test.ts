@@ -37,6 +37,7 @@ beforeAll(async () => {
       import {createAppTrpcLinks} from '@/lib/trpcLinks';
       import {SiteLanguageProvider} from '@/lib/siteLanguage';
       import Page from '@/pages/ProcessLab';
+      import Pumping from '@/pages/PumpingSystems';
       import Process from '@/pages/Process';
       import Guides from '@/pages/Guides';
       import Command from '@/pages/IncidentCommand';
@@ -48,7 +49,7 @@ beforeAll(async () => {
       window.refreshAccess=()=>{focusManager.setFocused(false);focusManager.setFocused(true);};
       const Mode=window.labFixture.strict?StrictMode:Fragment;
       function ReplayWitness(){useLayoutEffect(()=>{window.labFixture.replaySetups++;return()=>{window.labFixture.replayCleanups++;};},[]);return null;}
-      root.render(<Mode><ReplayWitness/><trpc.Provider client={client} queryClient={cache}><QueryClientProvider client={cache}><SiteLanguageProvider><Switch><Route path="/process" component={Process}/><Route path="/guides" component={Guides}/><Route path="/command" component={Command}/><Route path="/process-lab" component={Page}/></Switch></SiteLanguageProvider></QueryClientProvider></trpc.Provider></Mode>);
+      root.render(<Mode><ReplayWitness/><trpc.Provider client={client} queryClient={cache}><QueryClientProvider client={cache}><SiteLanguageProvider><Switch><Route path="/pumping" component={Pumping}/><Route path="/process" component={Process}/><Route path="/guides" component={Guides}/><Route path="/command" component={Command}/><Route path="/process-lab" component={Page}/></Switch></SiteLanguageProvider></QueryClientProvider></trpc.Provider></Mode>);
     ` },
     plugins: [{ name: "lab-identity-fixture", setup(builder) {
       builder.onResolve({ filter: /^(?:@\/|\.\/SiteNav$)/ }, args => Object.hasOwn(modules, args.path)
@@ -481,10 +482,12 @@ for (const course of ["class3-water-dist", "qc-opa"]) {
         expect(url.searchParams.has("state")).toBe(false);
         expect(url.searchParams.has("fromCommand")).toBe(detour === "Command");
         await expect.poll(() => returned.getByRole("combobox", {name:"Study-hours course"}).inputValue()).toBe(course);
-        // Introductory Command and Quebec hub CTAs open an overview. Select an
-        // actual unit so tutor eligibility and training attribution are tested.
+        // Both passes are distribution courses. The hub opens the town,
+        // while Command can take a learner straight to the incident.
+        if (detour === "hub") expect(url.searchParams.get("plant")).toBe("supply");
         if (!await returned.getByRole("link", {name:"Study guide",exact:true}).count()) {
-          await returned.locator(".pl-stages").getByRole("button", {name:/Chlorine contact/}).click();
+          const unit = detour === "hub" ? /High-lift pumping/ : /Chlorine contact/;
+          await returned.locator(".pl-stages").getByRole("button", {name:unit}).click();
         }
         await returned.getByRole("button", {name:"Select part",exact:true}).click();
         await expect.poll(async () => (await calls(returned)).filter(c => c.path === "training.start").length).toBe(1);
@@ -523,6 +526,28 @@ for (const courses of ["course=qc-opa&course=class3-water-dist", "course=class3-
   }, 20000);
 }
 
+it("keeps the distribution pass across a pump visit and retires private lab services on an account change", async () => {
+  await fixture("chat", "unit=highlift&course=class3-water-dist&country=US&state=NY", async page => {
+    const link = page.locator('.pl-lesson a[href^="/pumping"]');
+    const href = new URL(await link.getAttribute("href") ?? "", page.url());
+    expect(href.searchParams.getAll("course")).toEqual(["class3-water-dist"]);
+    expect(href.searchParams.has("state")).toBe(false);
+    await link.click();
+    await page.locator(".rig-meters").waitFor();
+    const study = page.getByRole("combobox", {name:"Study-hours course"});
+    await expect.poll(() => study.inputValue()).toBe("class3-water-dist");
+    await page.locator(".rig-modes button").nth(1).click();
+    await startChat(page);
+    await page.waitForFunction(() => (window as any).labFixture.calls.some((c: any) => c.path === "tutor.chat"));
+    await switchOwner(page);
+    await page.getByRole("option", {name:"B distribution course",exact:true}).waitFor({state:"attached"});
+    await page.evaluate(() => (window as any).labFixture.release());
+    expect(await page.locator(".ai-tutor-panel").count()).toBe(0);
+    expect(await page.locator(".rig-meters").innerText()).toContain("91.3 L/s");
+    expect((await calls(page)).filter(c => c.path === "tutor.saveSession")).toEqual([]);
+  });
+}, 20000);
+
 for (const surface of ["lab", "standalone guide"] as const) {
   it(`keeps the mounted ${surface} owner alive after StrictMode replay cleanup expires`, async () => {
     await fixture("normal", "unit=tower&course=class3-water-dist&strict=1", async page => {
@@ -553,4 +578,52 @@ for (const surface of ["lab", "standalone guide"] as const) {
       expect((await calls(page)).filter(c => c.path.startsWith("training.") && c.owner === "B").every(c => !oldKeys.includes(c.input.sessionKey))).toBe(true);
     });
   }, 20000);
+}
+
+for (const course of ["class3-water-dist", "qc-opa", "us-class1-water-dist"]) {
+  for (const entry of ["card", "topic", "resume"] as const) {
+    it(`retains ${course} through the municipal hub ${entry} destination on the US host`, async () => {
+      await fixture("normal", `unit=highlift&course=${course}&country=US&state=NY`, async page => {
+        await page.getByRole("link", {name:"All study guides",exact:true}).click();
+        await page.waitForURL(url => url.pathname === "/guides");
+        const hub = page.url();
+        const card = page.locator(".guide-library-card").filter({has:page.getByRole("heading", {name:"Water Distribution",exact:true})});
+        const topic = card.locator('details a[href*="unit=reservoir"]');
+        const target = entry === "card" ? card.getByRole("link", {name:"Water Distribution",exact:true}) : topic;
+        const checkContext = (url: URL) => {
+          expect(url.searchParams.getAll("course")).toEqual([course]);
+          expect(url.searchParams.get("plant")).toBe("supply");
+          expect(url.searchParams.get("country")).toBe(course.startsWith("us-") ? "US" : null);
+          expect(url.searchParams.get("state")).toBe(course.startsWith("us-") ? "NY" : null);
+        };
+        if (entry !== "card") await card.locator("summary").click();
+        checkContext(new URL(await target.getAttribute("href") ?? "", page.url()));
+        await target.click();
+        await page.waitForURL(url => url.pathname === "/process-lab");
+        checkContext(new URL(page.url()));
+        if (entry === "resume") {
+          await page.getByRole("button", {name:"Bookmark unit",exact:true}).click();
+          await page.goto(hub);
+          const resume = page.getByRole("link", {name:"Continue learning",exact:true});
+          const url = new URL(await resume.getAttribute("href") ?? "", page.url());
+          checkContext(url);
+          expect(url.searchParams.get("unit")).toBe("reservoir");
+          await resume.click();
+          await page.waitForURL(url => url.pathname === "/process-lab");
+          checkContext(new URL(page.url()));
+        }
+        const selection = page.getByRole("combobox", {name:"Study-hours course"});
+        await selection.waitFor();
+        if (!course.startsWith("us-")) await expect.poll(() => selection.inputValue()).toBe(course);
+        if (course === "qc-opa") {
+          expect(await page.getByRole("button", {name:"Ask AI Tutor",exact:true}).count()).toBe(0);
+          await page.getByText("Use your course for French tutoring.", {exact:true}).waitFor();
+        } else {
+          await startChat(page, "Explain the municipal destination");
+          await page.getByText("A private delayed reply", {exact:true}).waitFor();
+          expect((await calls(page)).find(c => c.path === "tutor.chat").input).toMatchObject({examType:course,processLab:{us:course.startsWith("us-")}});
+        }
+      });
+    }, 25000);
+  }
 }
