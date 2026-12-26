@@ -7,6 +7,7 @@ for (const width of [390, 1440]) {
     { entry: "/", country: "United States", region: "CA", track: "water-treatment", courseKey: "ca-water-treatment-t1", search: "?country=US&state=CA" },
     { entry: "/", country: "United States", region: "TX", track: "water-treatment", courseKey: "tx-water-c", search: "?country=US&state=TX" },
     { entry: "/us", country: "United States", region: "CA", track: "water-treatment", courseKey: "ca-water-treatment-t1", search: "?country=US&state=CA" },
+    { entry: "/us", country: "United States", region: "DE", track: "water-treatment", courseKey: "de-water-treatment", search: "?country=US&state=DE" },
   ]) {
     test(`${selection.country} (${selection.region}) from ${selection.entry} uses the same homepage-to-quiz flow at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 1000 });
@@ -47,12 +48,19 @@ for (const width of [390, 1440]) {
       await finder.getByRole("tab", { name: selection.country, exact: true }).click();
       await finder.getByLabel(selection.country === "Canada" ? "1. Province" : "1. State").selectOption(selection.region);
       await finder.getByLabel("2. System").selectOption(selection.track);
-      // California has a single eligible level. Ontario and Texas require a choice.
-      const fixedLevel = selection.region === "CA";
+      // Delaware auto-selects its only course. California must offer T1–T5.
+      const fixedLevel = selection.region === "DE";
       const level = finder.getByLabel("3. Level");
       if (!fixedLevel) await level.selectOption(selection.courseKey);
       const expectSelectedLevel = async () => {
         await expect(finder.getByRole("combobox")).toHaveCount(fixedLevel ? 2 : 3);
+        if (selection.region === "CA") {
+          const grades = ["t1", "t2", "t3", "t4", "t5"].map(grade => `ca-water-treatment-${grade}`);
+          await expect(level.locator("option")).toHaveCount(grades.length + 1);
+          for (const key of grades) {
+            await expect(level.locator(`option[value="${key}"]`)).toHaveText(getCourseByKey(key)!.displayName);
+          }
+        }
         if (fixedLevel) {
           await expect(finder.locator("[data-finder-single-level]")).toHaveText(course.displayName);
         } else {
