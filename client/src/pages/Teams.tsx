@@ -32,6 +32,7 @@ import SiteNav from "@/components/SiteNav";
 import { TEAM_FLEX_FROM_CENTS } from "@shared/pricingCatalogue";
 import { FlexOrderBuilder } from "@/components/FlexOrderBuilder";
 import { MUNICIPAL_CALLBACK_NOTICE } from "@shared/municipalCallback";
+import { TeamPlanCard, TeamQuantityPresets } from "@/components/TeamPlanCard";
 import TeamsHero from "@/components/TeamsHero";
 import { TeamsHiring } from "@/components/TeamsHiring";
 import TrustedOrganizations from "@/components/TrustedOrganizations";
@@ -242,23 +243,23 @@ export default function Teams() {
             <p>{t("Prices for new plans in CAD per operator, before tax.", "Prix des nouveaux forfaits en dollars canadiens par opérateur, avant taxes.")}</p>
           </div>
           <div className="teams-plan-grid">
-            <button type="button" disabled={planSwitchDisabled} aria-pressed={planType === "flex"} onClick={() => showOrder("flex")} className="teams-plan-card">
+            <TeamPlanCard disabled={planSwitchDisabled} aria-pressed={planType === "flex"} onClick={() => showOrder("flex")}>
               <span className="teams-plan-title"><BookOpen aria-hidden="true" />{t("Teams Flex", "Équipes Flex")}</span>
               <span className="teams-plan-price">{t("From", "Dès")} <strong>{cad(TEAM_FLEX_FROM_CENTS)}</strong> {t("/ course", "/ cours")}</span>
               <span className="teams-plan-description">{t("Each operator gets 6 months of access to one course. Combine courses in one order.", "Chaque opérateur a accès à un cours pendant 6 mois. Regroupez plusieurs cours dans une même commande.")}</span>
               <span className="teams-plan-detail">{t("Ontario OIT · 1+ operators · Other prices vary", "OIT en Ontario · Dès 1 opérateur · Tarif variable")}</span>
               <span className="teams-plan-renewal">{t("Pay once · 6 months from activation", "Paiement unique · 6 mois dès l’activation")}</span>
               <span className="teams-plan-action">{t("Explore Flex", "Voir Flex")} <ArrowRight aria-hidden="true" /></span>
-            </button>
-            <button type="button" disabled={planSwitchDisabled} aria-pressed={sixMonth} onClick={() => showOrder("six-month")} className="teams-plan-card">
+            </TeamPlanCard>
+            <TeamPlanCard disabled={planSwitchDisabled} aria-pressed={sixMonth} onClick={() => showOrder("six-month")}>
               <span className="teams-plan-title"><CalendarClock aria-hidden="true" />{t("Teams 6-Month", "Équipes 6 mois")}</span>
               <span className="teams-plan-price"><strong>{cad(getTeamBasePriceCents(region, "all-access", 6))}</strong> {t("/ 6 months", "/ 6 mois")}</span>
               <span className="teams-plan-description">{t("Assign courses across all four streams to operators preparing for multiple exams.", "Donnez accès aux quatre volets. Attribuez plusieurs examens selon les objectifs de chaque opérateur.")}</span>
               <span className="teams-plan-detail">{t("All Streams · 5+ operators", "Tous les volets · 5 opérateurs ou plus")}</span>
               <span className="teams-plan-renewal">{t("Renews every 6 months until cancelled", "Renouvellement tous les 6 mois jusqu’à l’annulation")}</span>
               <span className="teams-plan-action">{t("Explore 6 months", "Voir le forfait de 6 mois")} <ArrowRight aria-hidden="true" /></span>
-            </button>
-            <button type="button" disabled={planSwitchDisabled} aria-pressed={planType === "annual"} onClick={() => showOrder("annual")} className="teams-plan-card">
+            </TeamPlanCard>
+            <TeamPlanCard disabled={planSwitchDisabled} aria-pressed={planType === "annual"} onClick={() => showOrder("annual")}>
               <span className="teams-plan-title"><Layers3 aria-hidden="true" />{t("Teams Annual", "Équipes Annuel")}</span>
               <span className="teams-plan-price teams-annual-prices">
                 <span>{t("Single stream", "Un volet")}<strong>{cad(getTeamBasePriceCents(region, "stream-water"))}</strong></span>
@@ -268,7 +269,7 @@ export default function Teams() {
               <span className="teams-plan-detail">{t("12 months · 5+ operators", "12 mois · 5 opérateurs ou plus")}</span>
               <span className="teams-plan-renewal">{t("Renews yearly until cancelled", "Renouvellement annuel jusqu’à l’annulation")}</span>
               <span className="teams-plan-action">{t("Explore annual", "Voir l'annuel")} <ArrowRight aria-hidden="true" /></span>
-            </button>
+            </TeamPlanCard>
           </div>
         </section>
         <div className="teams-workspace" ref={workspace} tabIndex={-1} id="team-order">
@@ -305,9 +306,9 @@ export default function Teams() {
                 <Label htmlFor="annual-operator-licences">{t("Number of operators", "Nombre d’opérateurs")}</Label>
                 <div className="teams-quantities">
                   <Input id="annual-operator-licences" type="number" min={5} max={500} step={1} required disabled={planSwitchDisabled} aria-invalid={!validSeats} aria-describedby="licence-hint" value={seatInput} onChange={e=>setSeatInput(e.target.value)} />
-                  <div role="group" aria-label={t("Preset licence quantities", "Quantités de licences suggérées")}>
-                    {[5, 10, 25, 50, 100].map(n => <button key={n} type="button" disabled={planSwitchDisabled} aria-pressed={validSeats && seats === n} onClick={() => setSeatInput(String(n))}>{n}</button>)}
-                  </div>
+                  <TeamQuantityPresets label={t("Preset licence quantities", "Quantités de licences suggérées")}
+                    values={[5, 10, 25, 50, 100]} selected={validSeats ? seats : undefined}
+                    disabled={planSwitchDisabled} onChange={setSeatInput} />
                 </div>
                 <small role={validSeats ? undefined : "alert"} id="licence-hint">{t("Enter 5 to 500 operators. Volume discounts start with the 10th licence.", "Entrez de 5 à 500 opérateurs. Les rabais commencent à la 10ᵉ licence.")}</small>
               </div>

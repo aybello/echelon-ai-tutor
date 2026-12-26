@@ -16,6 +16,8 @@ beforeAll(async () => {
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import React from 'react'; import {createRoot} from 'react-dom/client';
       import {Route, Switch} from 'wouter';
+      // CSS @imports in the raw index stylesheet are blocked by this fixture.
+      import './client/src/styles/TeamsRedesign.css';
       import SiteNav from './client/src/components/SiteNav';
       import USResources from './client/src/pages/USResources';
       import Formulas from './client/src/pages/Formulas';
@@ -41,8 +43,10 @@ beforeAll(async () => {
         ? "export const useAuth=()=>({user:null,isAuthenticated:false});"
         : `const utils = {client:{nyGrade:{}}};
           export const trpc = new Proxy({}, {get:(_, key)=>key === 'useUtils' ? () => utils :
-          key === "usTeam" && location.hostname === "offer.example.test" ? {
-            offer:{useQuery:()=>({data:{tiers:["stream-water","stream-wastewater","stream-wastewater-coll","all-access"],manager:null}})},
+          key === "usTeam" ? {
+            offer:{useQuery:()=>({isLoading:false,isError:location.hostname === "unavailable.example.test",data:["offer.example.test","unavailable.example.test"].includes(location.hostname)
+              ? {tiers:["stream-water","stream-wastewater","stream-wastewater-coll","all-access"],manager:null}
+              : null})},
             requestCode:{useMutation:()=>({mutateAsync:async()=>({sent:true})})},
             verifyCode:{useMutation:()=>({mutateAsync:async()=>({proof:"fixture"})})},
           } : new Proxy({}, {get:()=>({
@@ -419,6 +423,107 @@ it("keeps the Missouri finder open and preserves its course at the January trans
   }, "echelonpass.com", new Date("2027-01-01T05:59:00.000Z"));
 });
 
+async function checkTeamLayout(page: Page, width: number) {
+  const plans = page.locator(".teams-plan-grid");
+  const single = plans.getByRole("button", { name: /Single stream/i });
+  const all = plans.getByRole("button", { name: /All Streams/i });
+  const workspace = page.locator(".teams-workspace");
+  const config = workspace.locator(".teams-config-panel");
+  const invoice = workspace.locator(".teams-invoice");
+  expect(await single.getAttribute("aria-pressed")).toBe("true");
+  expect(await all.getAttribute("aria-pressed")).toBe("false");
+  expect(await page.locator(".teams-features").isVisible()).toBe(true);
+  // Check actual geometry in both modes. Missing CSS can leave matching
+  // class names on a page with two full-width stacked panels on desktop.
+  for (const [first, second] of [[single, all], [config, invoice]]) {
+    const a = await first.boundingBox();
+    const b = await second.boundingBox();
+    if (!a || !b) throw new Error("Expected both US Teams panels to be visible");
+    if (width === 320) {
+      expect(b.y).toBeGreaterThanOrEqual(a.y + a.height - 1);
+    } else {
+      expect(b.x).toBeGreaterThanOrEqual(a.x + a.width - 1);
+    }
+  }
+  return { single, all, workspace };
+}
+
+for (const width of [320, 1440]) {
+  it(`preselects US Teams seats and updates annual prices from plan cards at ${width}px`, async () => {
+    await fixture("/us/teams?state=CA&stream=water-treatment&seats=7", width, async page => {
+      const { all, single, workspace } = await checkTeamLayout(page, width);
+      const seats = page.getByLabel("Named operators", { exact: true });
+      const selected = workspace.locator('input[name="stream"]:checked');
+      const quote = workspace.locator(".us-order-price");
+      expect(await seats.inputValue()).toBe("7");
+      expect(await selected.inputValue()).toBe("stream-water");
+      expect(await quote.innerText()).toContain("US$3,143");
+      expect(await page.getByLabel("Filter courses by state").inputValue()).toBe("CA");
+      await all.click();
+      expect(await all.getAttribute("aria-pressed")).toBe("true");
+      expect(await single.getAttribute("aria-pressed")).toBe("false");
+      expect(await selected.inputValue()).toBe("all-access");
+      expect(await seats.inputValue()).toBe("7");
+      expect(await quote.innerText()).toContain("US$5,243");
+      await seats.fill("10");
+      expect(await quote.innerText()).toContain("US$7,415.10");
+      await seats.fill("1");
+      expect(await workspace.locator('button[type="submit"]').isDisabled()).toBe(true);
+      expect(await quote.innerText()).not.toContain("US$7,415.10");
+      await seats.fill("2");
+      expect(await workspace.locator('button[type="submit"]').isEnabled()).toBe(true);
+      expect(await quote.innerText()).toContain("US$1,498");
+      await single.click();
+      expect(await selected.inputValue()).toBe("stream-water");
+      await workspace.getByRole("radio", {name: /Wastewater Treatment/}).check();
+      await all.click();
+      await single.click();
+      expect(await selected.inputValue()).toBe("stream-wastewater");
+      expect(await page.getByLabel("Filter courses by state").inputValue()).toBe("CA");
+    }, "offer.example.test");
+  }, 30000);
+
+  it(`keeps US Teams coverage and plan cards usable without selling a held offer at ${width}px`, async () => {
+    await fixture("/us/teams?state=CA&stream=water-treatment&seats=7", width, async page => {
+      const { all, single } = await checkTeamLayout(page, width);
+      const match = page.locator(".ust-match");
+      const checkHeld = async () => {
+        expect(await page.locator("#team-order, .us-order-price, .teams-checkout-button, a[href*='checkout.stripe.com']").count()).toBe(0);
+        expect(await page.locator("main").innerText()).not.toMatch(/(?:US|CA)?\$\s*\d|\b(?:USD|CAD)\b/);
+        expect(await page.getByRole("link", { name: "Request a team plan" }).getAttribute("href")).toMatch(/^mailto:/);
+      };
+      await checkHeld();
+      expect(await page.getByLabel("Training state").inputValue()).toBe("CA");
+      expect(await page.getByLabel("Number of operators").inputValue()).toBe("7");
+      expect(await match.locator("li").count()).toBe(5);
+      await all.click();
+      expect(await all.getAttribute("aria-pressed")).toBe("true");
+      expect(await single.getAttribute("aria-pressed")).toBe("false");
+      expect(await match.locator("li").count()).toBeGreaterThan(5);
+      const groups = await match.innerText();
+      for (const label of ["Water Treatment", "Water Distribution", "Wastewater Treatment", "Wastewater Collection"]) {
+        expect(groups).toContain(label);
+      }
+      expect(await match.locator('a[href="/us/states/california#exam-details"]').count()).toBe(1);
+      await checkHeld();
+      const seats = page.getByLabel("Number of operators");
+      await seats.fill("0");
+      expect(await page.locator(".us-team-primary").getAttribute("href")).toBeNull();
+      await seats.fill("");
+      await checkHeld();
+    }, "echelonpass.com");
+  }, 30000);
+}
+
+it("uses the US Teams planner instead of a stale offer when fetching fails", async () => {
+  await fixture("/us/teams?state=CA", 390, async page => {
+    expect(await page.getByRole("button", { name: "Check again", exact: true }).isVisible()).toBe(true);
+    expect(await page.locator("#team-order").count()).toBe(0);
+    expect(await page.locator("main").innerText()).not.toContain("US$");
+    expect(await page.getByLabel("Training state").inputValue()).toBe("CA");
+  }, "unavailable.example.test");
+});
+
 it("honors a US Teams stream link and keeps a manager’s subsequent choice", async () => {
   await fixture("/us/teams?state=TX&stream=wastewater-collection", 390, async page => {
     const order = page.locator("#team-order");
@@ -431,11 +536,18 @@ it("honors a US Teams stream link and keeps a manager’s subsequent choice", as
   }, "offer.example.test");
 });
 
-it("requires a manager's choice when the linked US Teams tier is unavailable", async () => {
-  await fixture("/us/teams?state=TX&stream=water-distribution", 390, async page => {
+it.each([
+  "water-distribution",
+  "unknown",
+  "",
+  "water-treatment&stream=water-treatment",
+  "water-treatment&stream=wastewater-treatment",
+])("requires a manager's choice for unavailable or invalid US Teams links with stream=%s", async stream => {
+  await fixture("/us/teams?state=TX&stream=" + stream, 390, async page => {
     const order = page.locator("#team-order");
     expect(await order.innerText()).toContain("Choose an available plan to continue.");
     expect(await order.locator('input[name="stream"]:checked').count()).toBe(0);
+    expect(await page.locator('.teams-plan-grid button[aria-pressed="true"]').count()).toBe(0);
     const submit = order.locator('button[type="submit"]');
     expect(await submit.isDisabled()).toBe(true);
     await order.getByRole("radio", { name: /All Streams/ }).check();
@@ -447,7 +559,7 @@ for (const width of [320, 390, 1440]) it(`shows only employer terms and verifies
   await fixture("/us/teams", width, async page => {
     expect(await page.locator("a[href*='/pricing'], a[href*='/us/courses'], a[href*='/course-pass']").count()).toBe(0);
     expect(await page.locator("#team-order").innerText()).toContain("US$898 per year");
-    await page.locator("#team-order summary").click();
+    await page.locator("#team-order details:has(ul) > summary").click();
     await page.getByLabel("Filter courses by state").selectOption("CA");
     expect(await page.locator("#team-order li").count()).toBe(5);
     await page.getByRole("radio", { name: /All Streams/ }).check();
