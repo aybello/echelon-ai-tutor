@@ -3,6 +3,7 @@ import { questions } from "../../drizzle/schema";
 import { getCourseByKey } from "../../shared/courseRegistry";
 import { learnerVisibleQuestionFilter } from "../questionGovernance";
 import type { Organization, OrganizationMember } from "../../drizzle/schema";
+import { US_TEAM_BILLING, US_TEAM_SIX_MONTH_BILLING } from "../../shared/usTeamBilling";
 import { US_TEAM_LIBRARY } from "../../shared/usTeamLibrary";
 import { currentUsTeamKeys, MINIMUM_LIVE_QUESTION_COUNT } from "../commercialAvailability";
 
@@ -10,10 +11,11 @@ type Contract = Partial<Pick<Organization, "province" | "billingType" | "tier" |
 type Seat = Pick<OrganizationMember, "role" | "status" | "revokedAt" | "email" | "courseKey" | "courseKeys">;
 type InventoryDb = Parameters<typeof currentUsTeamKeys>[1];
 
-// This billing type is issued exclusively by the verified paid-invoice handler.
+// These billing types are issued exclusively by the verified paid-invoice handler.
 // Neither an open checkout nor a subscription update establishes a paid term.
 export function paidUsTeam(org: Contract, now: Date): boolean {
-  return org.province === "united-states" && org.billingType === "stripe-us-12m" &&
+  return org.province === "united-states" &&
+    (org.billingType === US_TEAM_BILLING || (org.billingType === US_TEAM_SIX_MONTH_BILLING && org.tier === "all-access")) &&
     org.status === "active" && !!org.tier && Object.hasOwn(US_TEAM_LIBRARY, org.tier) &&
     !!org.stripeCustomerId && !!org.stripeSubscriptionId &&
     Number.isSafeInteger(org.seatsTotal) && org.seatsTotal! >= 2 && org.seatsTotal! <= 500 &&

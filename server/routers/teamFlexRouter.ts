@@ -328,7 +328,7 @@ export const teamFlexRouter = router({
       if (!baseUrl) throw new TRPCError({ code: "BAD_REQUEST", message: "Unsupported request origin." });
       // Region follows the accepted public origin, which also covers requests forwarded under an internal host.
       if (siteForHostname(new URL(baseUrl).hostname)?.region === "US") {
-        throw new TRPCError({ code: "PRECONDITION_FAILED", message: "US team training is available by enquiry. Contact abello@echeloninstitute.ca." });
+        throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Check available US plans at echelonpass.com/us/teams or contact abello@echeloninstitute.ca." });
       }
       if (!ORGANIZATION_COMMERCE_ENABLED) {
         throw new TRPCError({

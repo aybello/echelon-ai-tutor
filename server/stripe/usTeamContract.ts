@@ -1,8 +1,8 @@
 import type Stripe from "stripe";
-import { getUsTeamTotalPriceUsdCents, TEAM_STREAM_TIER_LABELS, type TeamStreamTier } from "../../shared/teamPricing";
+import { getUsTeamTotalPriceUsdCents, TEAM_STREAM_TIER_LABELS, type TeamStreamTier, type TeamTermMonths } from "../../shared/teamPricing";
 import { invoiceSubscriptionId } from "./subscriptionPeriod";
 import { assertUsTeamPrice } from "./teamGraduatedPrice";
-import { US_TEAM_BILLING, US_TEAM_POLICY, usTeamOrderId, type UsTeamOrder } from "./usTeamCheckout";
+import { usTeamPolicy, usTeamOrderId, type UsTeamOrder } from "./usTeamCheckout";
 
 export function stripeObjectId(value: string | { id?: string } | null | undefined) {
   return typeof value === "string" ? value : value?.id;
@@ -15,15 +15,32 @@ export function isUsTeamSubscription(sub: Stripe.Subscription) {
     (meta?.type === "org" && (sub.currency === "usd" || sub.items?.data?.some(item => item.price?.currency === "usd")));
 }
 
-export function isUsTeamOrganization(org?: { province?: string; billingType?: string }) {
-  return org?.province === "united-states" || org?.billingType === US_TEAM_BILLING;
+export { isUsTeamOrganization } from "../../shared/usTeamBilling";
+
+// Stripe retains the original billing day after a short month. For example,
+// a 31 August subscription renews in February and then on 31 August again.
+function periodBoundary(anchor: Date, months: number) {
+  const boundary = new Date(anchor);
+  boundary.setUTCMonth(boundary.getUTCMonth() + months, 1);
+  const last = new Date(boundary);
+  last.setUTCMonth(last.getUTCMonth() + 1, 0);
+  boundary.setUTCDate(Math.min(anchor.getUTCDate(), last.getUTCDate()));
+  return boundary.getTime();
+}
+
+function exactTerm(start: Date, end: Date, termMonths: TeamTermMonths, anchorSeconds?: number) {
+  // Some historical subscriptions lack an anchor on the retrieved object.
+  const anchor = anchorSeconds == null ? start : new Date(anchorSeconds * 1000);
+  const offset = (start.getUTCFullYear() - anchor.getUTCFullYear()) * 12 + start.getUTCMonth() - anchor.getUTCMonth();
+  return offset >= 0 && offset % termMonths === 0 && periodBoundary(anchor, offset) === start.getTime() &&
+    periodBoundary(anchor, offset + termMonths) === end.getTime();
 }
 
 function requireProof(value: unknown, reason: string): asserts value {
   if (!value) throw new Error("US Teams payment cannot be verified: " + reason);
 }
 
-/** Only this versioned annual contract may grant a US organization a paid term. */
+/** A verified, versioned paid invoice grants exactly one US team term. */
 export function verifyUsTeamPayment(
   sub: Stripe.Subscription, invoice: Stripe.Invoice, price: Stripe.Price,
   payments: Stripe.ApiList<Stripe.InvoicePayment>, now = Date.now(),
@@ -33,8 +50,10 @@ export function verifyUsTeamPayment(
   const item = sub.items?.data?.[0];
   const seats = item?.quantity;
   const customerId = stripeObjectId(sub.customer);
-  requireProof(meta?.type === "org" && meta.us_team_policy === US_TEAM_POLICY &&
-    meta.term_months === "12" && meta.subscription_province === "united-states" &&
+  const termMonths = meta?.term_months === "6" ? 6 : 12;
+  requireProof(meta?.type === "org" && meta.us_team_policy === usTeamPolicy(termMonths) &&
+    meta.term_months === String(termMonths) && (termMonths !== 6 || tier === "all-access") &&
+    meta.subscription_province === "united-states" &&
     meta.catalogue_version && meta.pricing_model === "graduated" &&
     Object.hasOwn(TEAM_STREAM_TIER_LABELS, tier) && meta.org_name && meta.manager_email,
   "unknown order");
@@ -47,22 +66,19 @@ export function verifyUsTeamPayment(
     meta.seats === String(seats) && item.price?.id === price.id && item.price.currency === "usd",
   "subscription or capacity");
   // The order fingerprint pins its catalogue generation. A later Canadian
-  // catalogue revision cannot silently invalidate an existing annual term.
-  assertUsTeamPrice(price, tier, meta.catalogue_version);
+  // catalogue revision cannot silently invalidate an existing subscription.
+  assertUsTeamPrice(price, tier, meta.catalogue_version, termMonths);
   const order: UsTeamOrder = {
-    seats, tier, orgName: meta.org_name, managerEmail: meta.manager_email, priceId: price.id,
+    seats, tier, termMonths, orgName: meta.org_name, managerEmail: meta.manager_email, priceId: price.id,
   };
-  const subtotal = getUsTeamTotalPriceUsdCents(tier, seats);
+  const subtotal = getUsTeamTotalPriceUsdCents(tier, seats, termMonths);
   requireProof(meta.expected_total_cents === String(subtotal) && meta.us_team_order === usTeamOrderId(order),
     "order or amount mismatch");
 
   const start = item.current_period_start, end = item.current_period_end;
   const termStart = new Date(start * 1000), termEnd = new Date(end * 1000);
-  const anniversary = new Date(termStart);
-  anniversary.setUTCFullYear(anniversary.getUTCFullYear() + 1);
-  if (anniversary.getUTCMonth() !== termStart.getUTCMonth()) anniversary.setUTCDate(0);
   requireProof(Number.isSafeInteger(start) && Number.isSafeInteger(end) && termStart.getTime() <= now &&
-    now < termEnd.getTime() && anniversary.getTime() === termEnd.getTime(), "annual item term");
+    now < termEnd.getTime() && exactTerm(termStart, termEnd, termMonths, sub.billing_cycle_anchor), "subscription item term");
 
   requireProof(invoice.id && stripeObjectId(sub.latest_invoice) === invoice.id &&
     invoiceSubscriptionId(invoice) === sub.id && stripeObjectId(invoice.customer) === customerId &&

@@ -303,3 +303,72 @@ describe("saved six-month graduated price identity", () => {
     });
   });
 });
+
+describe("US six-month Stripe price", () => {
+  beforeEach(() => {
+    resetTeamPriceCache();
+    pricesList.mockReset();
+    pricesCreate.mockReset();
+  });
+
+  it("provisions and reuses only the US graduated licensed six-month price", async () => {
+    const { usTeamFixture } = await import("./usTeamBilling.fixture");
+    const { US_TEAM_VOLUME_BANDS } = await import("../../shared/teamPricing");
+    const { price } = usTeamFixture("all-access", 2, 6);
+    pricesList.mockResolvedValue({ data: [] });
+    pricesCreate.mockResolvedValue(price);
+    const request = () => getOrCreateTeamPrice("all-access", 42900, "usd", US_TEAM_VOLUME_BANDS, 6);
+    await expect(request()).resolves.toBe(price.id);
+    await expect(request()).resolves.toBe(price.id);
+    expect(pricesCreate).toHaveBeenCalledTimes(1);
+    expect(pricesCreate.mock.calls[0][0]).toMatchObject({
+      recurring: { interval: "month", interval_count: 6 }, currency: "usd", tax_behavior: "exclusive",
+      lookup_key: price.lookup_key, expand: ["tiers"], metadata: price.metadata,
+    });
+    expect(price.lookup_key).toContain("echelon_teams_6mo_all-access_42900_usd_b");
+    const tiers = pricesCreate.mock.calls[0][0].tiers;
+    expect(tiers).toEqual([
+      { up_to: 9, unit_amount: 42900 }, { up_to: 24, unit_amount: 38610 },
+      { up_to: 49, unit_amount: 36465 }, { up_to: 99, unit_amount: 34320 },
+      { up_to: 249, unit_amount: 32175 }, { up_to: "inf", unit_amount: 30030 },
+    ]);
+    for (let seats = 2; seats <= 500; seats++) {
+      expect(stripeGraduatedCharge(tiers, seats)).toBe(getTeamTotalPriceCents("united-states", "all-access", seats, 6));
+    }
+    resetTeamPriceCache();
+    pricesList.mockResolvedValueOnce({ data: [] }).mockResolvedValueOnce({ data: [price] });
+    pricesCreate.mockRejectedValueOnce(new Error("lookup already exists"));
+    await expect(request()).resolves.toBe(price.id);
+  });
+
+  it("prevents unsupported amounts, bands, streams and mixed currency before a Stripe request", async () => {
+    const { US_TEAM_VOLUME_BANDS } = await import("../../shared/teamPricing");
+    await expect(getOrCreateTeamPrice("stream-water", 42900, "usd", US_TEAM_VOLUME_BANDS, 6)).rejects.toThrow();
+    await expect(getOrCreateTeamPrice("all-access", 42900, "usd", undefined, 6)).rejects.toThrow();
+    await expect(getOrCreateTeamPrice("all-access", 32900, "usd", US_TEAM_VOLUME_BANDS, 6)).rejects.toThrow();
+    await expect(getOrCreateTeamPrice("all-access", 42900, "cad", undefined, 6)).rejects.toThrow();
+    expect(pricesList).not.toHaveBeenCalled();
+    expect(pricesCreate).not.toHaveBeenCalled();
+  });
+
+  it("rejects a malformed created price and inconsistent cached Stripe records", async () => {
+    const { usTeamFixture } = await import("./usTeamBilling.fixture");
+    const { US_TEAM_VOLUME_BANDS } = await import("../../shared/teamPricing");
+    const { price } = usTeamFixture("all-access", 2, 6);
+    const request = () => getOrCreateTeamPrice("all-access", 42900, "usd", US_TEAM_VOLUME_BANDS, 6);
+    pricesList.mockResolvedValue({ data: [] });
+    pricesCreate.mockResolvedValue({ ...price, recurring: { ...price.recurring, usage_type: "metered" } });
+    await expect(request()).rejects.toThrow(/six-month/);
+    for (const bad of [
+      { recurring: { ...price.recurring, interval_count: 12 } },
+      { metadata: { ...price.metadata, term_months: "12" } },
+      { metadata: { ...price.metadata, catalogue_version: "older" } },
+      { tax_behavior: "inclusive" },
+      { tiers: price.tiers.map(t => ({ ...t, flat_amount: 1 })) },
+      { tiers: price.tiers.map(t => ({ ...t, unit_amount_decimal: String(t.unit_amount) + ".1" })) },
+    ]) {
+      pricesList.mockResolvedValueOnce({ data: [{ ...price, ...bad }] });
+      await expect(request()).rejects.toThrow(/six-month/);
+    }
+  });
+});

@@ -1,13 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { verifyUsTeamPayment } from "./usTeamContract";
 import { usTeamFixture } from "./usTeamBilling.fixture";
+import { US_TEAM_POLICY } from "./usTeamCheckout";
 import { formatTeamPayment } from "./teamBillingDocuments";
 
 type Fixture = ReturnType<typeof usTeamFixture>;
 function verify(f: Fixture, now?: number) {
   return verifyUsTeamPayment(f.sub as any, f.invoice as any, f.price as any, f.payments as any, now);
 }
-describe("US annual Teams payment proof", () => {
+describe("US Teams payment proof", () => {
   it("uses the server's exact USD annual graduated tiers and amount including tax", () => {
     const f = usTeamFixture();
     expect(f.price.tiers.map(t => [t.up_to, t.unit_amount])).toEqual([
@@ -35,13 +36,13 @@ describe("US annual Teams payment proof", () => {
   const mutations: Record<string, (f: Fixture) => void> = {
     "unpaid subscription": f => { f.sub.status = "incomplete"; },
     "Canadian order": f => { f.metadata.subscription_province = "ontario"; },
-    "unexpected term": f => { f.metadata.term_months = "6"; },
+    "unexpected term": f => { f.metadata.term_months = f.input.termMonths === 6 ? "12" : "6"; },
     "different tier": f => { f.metadata.subscription_tier = "stream-water-dist"; },
     "unknown policy": f => { f.metadata.us_team_policy = ""; },
     "wrong seat count": f => { f.item.quantity++; },
     "tier price changed": f => { f.price.tiers[1].unit_amount--; },
     "Canadian currency": f => { f.price.currency = "cad"; },
-    "monthly price": f => { f.price.recurring.interval = "month"; },
+    "monthly price": f => { f.price.recurring.interval = "month"; f.price.recurring.interval_count = 1; },
     "expired invoice": f => { f.sub.latest_invoice = "in_other"; },
     "wrong customer": f => { f.invoice.customer = "cus_other"; },
     "unpaid invoice": f => { f.invoice.status = "open"; },
@@ -51,7 +52,7 @@ describe("US annual Teams payment proof", () => {
     "missing tax": f => { f.invoice.total_taxes = []; },
     "incomplete tax": f => { f.invoice.automatic_tax.status = "failed"; },
     "inclusive tax": f => { f.invoice.total_taxes[0].tax_behavior = "inclusive"; },
-    "non-annual term": f => { f.item.current_period_end--; f.line.period.end--; },
+    "incorrect paid term": f => { f.item.current_period_end--; f.line.period.end--; },
     "unrelated item": f => { f.line.parent.subscription_item_details.subscription_item = "si_other"; },
     "proration": f => { f.line.parent.subscription_item_details.proration = true; },
     "truncated invoice lines": f => { f.invoice.lines.has_more = true; },
@@ -69,8 +70,45 @@ describe("US annual Teams payment proof", () => {
     "uncaptured charge": f => { f.charge.captured = false; },
   };
   it.each(Object.entries(mutations))("rejects %s", (_, mutate) => {
-    const f = usTeamFixture();
-    mutate(f);
+    for (const f of [usTeamFixture(), usTeamFixture("all-access", 10, 6)]) {
+      mutate(f);
+      expect(() => verify(f)).toThrow();
+    }
+  });
+});
+
+describe("US six-month automatic tax contract", () => {
+  it("verifies the paid six-month interval at the exact graduated subtotal", () => {
+    const f = usTeamFixture("all-access", 10, 6);
+    expect(verify(f)).toMatchObject({ order: { tier: "all-access", termMonths: 6 }, subtotal: 424710, tax: 25483 });
+    expect(verify(usTeamFixture("all-access", 2, 6)).subtotal).toBe(85800);
+    expect(() => verify(f, f.end * 1000)).toThrow();
+  });
+
+  it("preserves Stripe's original day through a short month on successive paid invoices", () => {
+    const f = usTeamFixture("all-access", 10, 6);
+    const boundary = (month: number, day: number) => Date.UTC(2027, month, day, 18, 20, 30) / 1000;
+    const anchor = boundary(7, 31);
+    const first = f.term(anchor);
+    const renewal = f.term(first.end, false);
+    expect(first.end).toBe(boundary(13, 29));
+    expect(verify({ ...f, ...first }, anchor * 1000).termEnd.getTime()).toBe(first.end * 1000);
+    Object.assign(renewal.sub, { billing_cycle_anchor: anchor });
+    expect(() => verify({ ...f, ...renewal }, first.end * 1000)).toThrow(/term/);
+    renewal.item.current_period_end = renewal.line.period.end = boundary(19, 31);
+    expect(verify({ ...f, ...renewal }, first.end * 1000).termEnd.getTime()).toBe(boundary(19, 31) * 1000);
+  });
+
+  it("rejects crossed policy, tier and annual price identities", () => {
+    const f = usTeamFixture("all-access", 10, 6);
+    f.metadata.us_team_policy = US_TEAM_POLICY;
     expect(() => verify(f)).toThrow();
+    const other = usTeamFixture("all-access", 10, 6);
+    other.metadata.subscription_tier = "stream-water";
+    expect(() => verify(other)).toThrow();
+    const annual = usTeamFixture("all-access", 10);
+    annual.price.id = other.price.id;
+    other.metadata.subscription_tier = "all-access";
+    expect(() => verify({ ...other, price: annual.price })).toThrow();
   });
 });

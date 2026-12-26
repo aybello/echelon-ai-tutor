@@ -1,3 +1,4 @@
+import { isUsTeamOrganization } from "../../shared/usTeamBilling";
 /**
  * Certificate service — all database access for operator licence expiry
  * tracking (see shared/certificates.ts for the domain contracts).
@@ -667,7 +668,7 @@ export async function listCertificatesForOperator(
     if (membership.revokedAt) continue;
     const [org] = await db.select().from(organizations).where(eq(organizations.id, membership.orgId)).limit(1);
     if (!org) continue;
-    const us = org.province === "united-states" || org.billingType === "stripe-us-12m";
+    const us = isUsTeamOrganization(org);
     if (us && !paidUsTeam(org, now)) continue;
     const orgRows = await db
       .select()
@@ -707,7 +708,7 @@ export async function getAlertRecipients(
 ): Promise<AlertRecipients> {
   const [org] = await db.select().from(organizations)
     .where(eq(organizations.id, cert.organizationId)).limit(1);
-  const us = org?.province === "united-states" || org?.billingType === "stripe-us-12m";
+  const us = isUsTeamOrganization(org);
   if (!org || us !== !!parseUsLicense(cert.certificateType) || (us && !paidUsTeam(org, new Date()))) {
     return { orgName: "", managerEmails: [], operatorEmail: null };
   }

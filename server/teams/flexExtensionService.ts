@@ -3,7 +3,7 @@ import { TRPCError } from "@trpc/server";
 import { ownsFlexLicence, type FlexOperatorIdentity } from "./flexEligibility";
 import { flexOwnership } from "./flexOwnership";
 import { getDb } from "../db";
-import { teamFlexExtensions, teamFlexLicences } from "../../drizzle/schema";
+import { organizations, teamFlexExtensions, teamFlexLicences } from "../../drizzle/schema";
 import { getCourseKeyPricingBand, getRetakeExtensionPrice } from "./teamFlexPricing";
 import { stripe } from "../stripe/stripe";
 import { ENV } from "../_core/env";
@@ -89,6 +89,10 @@ export async function checkExtensionEligibility(
     return { eligible: false, reason: "A Retake Extension checkout is already in progress for this Course Pass.", priceCents: 0, licenceId, courseKey: licence.courseKey };
   }
 
+  const [org] = await db.select({ province: organizations.province }).from(organizations)
+    .where(eq(organizations.id, licence.organizationId)).limit(1);
+  if (!org || org.province === "united-states")
+    return { eligible: false, reason: "Retake extensions are available for Canadian passes only.", priceCents: 0, licenceId, courseKey: licence.courseKey };
   const window = deriveExtensionWindow(licence, new Date());
   if (!window.eligible) return { eligible: false, reason: window.reason, priceCents: 0, licenceId, courseKey: licence.courseKey };
   return {
@@ -117,6 +121,9 @@ export async function createRetakeExtensionCheckout(
     const [licence] = await tx.select().from(teamFlexLicences).where(eq(teamFlexLicences.id, licenceId)).limit(1);
     if (!licence || !ownsFlexLicence(licence, identity)) throw new TRPCError({ code: "FORBIDDEN", message: "This Course Pass is not assigned to your verified email." });
 
+    const [org] = await tx.select({ province: organizations.province }).from(organizations)
+      .where(eq(organizations.id, licence.organizationId)).limit(1);
+    if (!org || org.province === "united-states") throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Retake extensions are available for Canadian passes only." });
     const [existing] = await tx.select().from(teamFlexExtensions)
       .where(eq(teamFlexExtensions.licenceId, licenceId)).limit(1);
     if (licence.extensionApplied || existing?.status === "applied") {

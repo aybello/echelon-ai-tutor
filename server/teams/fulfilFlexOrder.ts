@@ -8,6 +8,8 @@
  * - Reconciled: Stripe's currency and pre-tax subtotal must match the order.
  * - Auditable: collected tax and total are stored separately from expected amounts.
  */
+import { SITE_ORIGINS } from "../../shared/sitePolicy";
+import { organizationMembers } from "../../drizzle/schema";
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { getDb } from "../db";
 import {
@@ -45,6 +47,7 @@ export async function fulfilFlexOrder(
     currency: string;
     customer: string | null;
     payment_status: string;
+    livemode?: boolean;
   },
   teamFlexOrderId: number,
 ): Promise<FulfilFlexResult> {
@@ -78,6 +81,11 @@ export async function fulfilFlexOrder(
     };
   }
 
+  if (order.currency === "usd" && (order.stripeCheckoutSessionId !== stripeSession.id ||
+      stripeSession.payment_status !== "paid" || !stripeSession.payment_intent ||
+      (order.status === "paid" && order.stripePaymentIntentId !== stripeSession.payment_intent))) {
+    throw Error("US Flex checkout does not match the stored payment");
+  }
   const sessionCurrency = (stripeSession.currency || "").toLowerCase();
   if (sessionCurrency !== order.currency) {
     await db.update(teamFlexOrders)
@@ -146,6 +154,13 @@ export async function fulfilFlexOrder(
       throw new Error(`Flex order #${teamFlexOrderId} has no valid organization`);
     }
 
+    if (lockedOrder.currency === "usd" || organization.province === "united-states") {
+      if (lockedOrder.currency !== "usd" || stripeSession.currency !== "usd") throw Error("Incorrect US Flex currency");
+      const { readUsFlexPayment, verifyUsFlexPayment } = await import("../stripe/usFlexPayment");
+      const live = await readUsFlexPayment(stripeSession.id);
+      verifyUsFlexPayment(lockedOrder, items, organization, live, stripeSession);
+    }
+
     // A guest checkout creates a provisional Course Pass organization with no
     // membership or access. Payment is the authority that activates it.
     if (isProvisionalCoursePassOrganization(organization)) {
@@ -157,7 +172,19 @@ export async function fulfilFlexOrder(
         .where(eq(organizations.id, organization.id));
     }
 
-    await grantSeat(
+    if (lockedOrder.currency === "usd") {
+      // A paid Flex manager receives dashboard membership only. Never
+      // weaken the subscription role, seat or current-term checks.
+      const [member] = await tx.select().from(organizationMembers).where(and(
+        eq(organizationMembers.orgId, organization.id), eq(organizationMembers.email, lockedOrder.managerEmail)
+      )).limit(1).for("update");
+      if (member && (member.role !== "manager" || member.status !== "assigned" ||
+          member.revokedAt || member.courseKey || member.courseKeys)) throw Error("Invalid US Flex manager");
+      if (!member) await tx.insert(organizationMembers).values({
+        orgId: organization.id, email: lockedOrder.managerEmail, status: "assigned", role: "manager",
+        courseKey: null, courseKeys: null,
+      });
+    } else await grantSeat(
       tx as any,
       {
         id: organization.id,
@@ -224,7 +251,7 @@ export async function fulfilFlexOrder(
       orgName: fulfilledOrganization.name,
       seats: order.totalLicences,
       tierLabel: "Course Passes",
-      dashboardUrl: `${ENV.appBaseUrl}/account?next=/team`,
+      dashboardUrl: `${order.currency === "usd" ? SITE_ORIGINS.US : ENV.appBaseUrl}/account?next=/team`,
     });
     await db.update(organizations)
       .set({ onboardingEmailSentAt: new Date() })

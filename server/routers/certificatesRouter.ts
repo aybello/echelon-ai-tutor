@@ -1,3 +1,4 @@
+import { isUsTeamOrganization } from "../../shared/usTeamBilling";
 /**
  * Licence expiry tracking — tRPC surface.
  *
@@ -45,7 +46,7 @@ const managerProcedure = publicProcedure
   .use(async ({ ctx, input, next }) => {
     const org = await resolveManagedOrganization(ctx, { orgId: input?.orgId });
     if (!org) throw new TRPCError({ code: "FORBIDDEN" });
-    const us = org.province === "united-states" || org.billingType === "stripe-us-12m";
+    const us = isUsTeamOrganization(org);
     if (us && !paidUsTeam(org, new Date()))
       throw new TRPCError({ code: "FORBIDDEN", message: "This team has no current paid US term." });
     const registerRegion: "US" | "CA" = us ? "US" : "CA";

@@ -1,3 +1,4 @@
+import { isUsTeamOrganization } from "../../shared/usTeamBilling";
 import { and, eq, gt, inArray, isNull, or } from "drizzle-orm";
 import { organizationMembers, organizations, purchases, subscriptions, teamFlexLicences } from "../../drizzle/schema";
 import { resolveCourseKey } from "../../shared/courseRegistry";
@@ -41,7 +42,7 @@ export async function resolveAttemptAttribution(identity: Identity, key: string,
       .innerJoin(organizations, eq(organizationMembers.orgId, organizations.id))
       .where(and(eq(organizationMembers.email, email), eq(organizationMembers.role, "operator"), eq(organizationMembers.status, "assigned"), inArray(organizations.status, ["active", "past_due"]), gt(organizations.termEnd, now)));
     for (const { member, organization } of annual) {
-      const us = organization.province === "united-states" || organization.billingType === "stripe-us-12m";
+      const us = isUsTeamOrganization(organization);
       if (!us && !course.teamAssignable) continue;
       const keys = us
         ? await usSeatKeys(db, organization, member, email, now)
@@ -50,9 +51,7 @@ export async function resolveAttemptAttribution(identity: Identity, key: string,
     }
   }
   const operator = { email, userId: identity.userId };
-  const flex = course.teamAssignable
-    ? await db.select().from(teamFlexLicences).where(and(eq(teamFlexLicences.status, "active"), flexOwnership(operator)))
-    : [];
+  const flex = await db.select().from(teamFlexLicences).where(and(eq(teamFlexLicences.status, "active"), flexOwnership(operator)));
   for (const licence of flex) {
     if (resolveCourseKey(licence.courseKey)?.courseKey !== course.courseKey || !licence.activatedAt ||
         !ownsFlexLicence(licence, operator) || !flexAccessActive(licence, now)) continue;

@@ -10,6 +10,10 @@
  * - One stream: CA$449 per named operator, per year
  * - All streams: CA$599 per named operator, per year
  *
+ * United States pricing in USD per named operator
+ * - All streams every six months $429
+ * - Annual one stream $449 or All Streams $749
+ *
  * Volume discounts are graduated, not retroactive. Each licence keeps the
  * price for its own band, so crossing a threshold never lowers the price of
  * licences already counted in the order.
@@ -39,12 +43,7 @@ export function isTeamRegion(value: unknown): value is TeamRegion {
   return typeof value === "string" && (TEAM_REGION_VALUES as readonly string[]).includes(value);
 }
 
-/**
- * The Canadian team regions. The United States is a valid team region for
- * pricing, validation and (held) checkout, but is not offered in the public
- * team UI yet — client region selectors and state use this narrower set so a
- * US option never surfaces while US team commerce is held.
- */
+/** Canadian team regions use their own pricing, catalogue and checkout. */
 export type CanadianTeamRegion = Exclude<TeamRegion, "united-states">;
 
 export const CANADIAN_TEAM_REGION_VALUES = ["ontario", "western", "nova-scotia"] as const;
@@ -163,18 +162,18 @@ export const TEAM_BASE_PRICE: Record<TeamRegion, Record<TeamStreamTier, number>>
   "united-states": { ...US_TEAM_BASE_PRICE_USD },
 };
 
-export function getUsTeamBasePriceUsdCents(tier: TeamStreamTier): number {
-  return US_TEAM_BASE_PRICE_USD[tier];
+export const US_TEAM_SIX_MONTH_ALL_ACCESS_CENTS = 42_900;
+
+export function getUsTeamBasePriceUsdCents(tier: TeamStreamTier, termMonths: TeamTermMonths = 12): number {
+  return getTeamBasePriceCents("united-states", tier, termMonths);
 }
 
-export function getUsTeamTotalPriceUsdCents(tier: TeamStreamTier, seats: number): number {
-  getTeamVolumeTier(seats);
-  return calculateGraduatedTotal(getUsTeamBasePriceUsdCents(tier), seats, US_TEAM_VOLUME_BANDS).totalCents;
+export function getUsTeamTotalPriceUsdCents(tier: TeamStreamTier, seats: number, termMonths: TeamTermMonths = 12): number {
+  return getTeamTotalPriceCents("united-states", tier, seats, termMonths);
 }
 
-export function getUsTeamEffectiveSeatPriceUsdCents(tier: TeamStreamTier, seats: number): number {
-  if (seats <= 0) return getUsTeamBasePriceUsdCents(tier);
-  return Math.round(getUsTeamTotalPriceUsdCents(tier, seats) / seats);
+export function getUsTeamEffectiveSeatPriceUsdCents(tier: TeamStreamTier, seats: number, termMonths: TeamTermMonths = 12): number {
+  return getTeamEffectiveSeatPriceCents("united-states", tier, seats, termMonths);
 }
 
 /** Currency-aware price label for a team amount in cents. */
@@ -210,14 +209,14 @@ export function getTeamVolumeTier(seats: number): TeamVolumeTier {
 export type TeamTermMonths = 6 | 12;
 
 export function supportsTeamTerm(region: TeamRegion, tier: TeamStreamTier, termMonths: TeamTermMonths): boolean {
-  return termMonths === 12 || (termMonths === 6 && isCanadianTeamRegion(region) && tier === "all-access");
+  return termMonths === 12 || (termMonths === 6 && isTeamRegion(region) && tier === "all-access");
 }
 
 export function getTeamBasePriceCents(region: TeamRegion, tier: TeamStreamTier, termMonths: TeamTermMonths = 12): number {
   if (!supportsTeamTerm(region, tier, termMonths)) {
-    throw new RangeError("Six-month team subscriptions require All Streams in Canada.");
+    throw new RangeError("Six-month team subscriptions require All Streams.");
   }
-  if (termMonths === 6) return TEAMS_SIX_MONTH_ALL_ACCESS_CENTS;
+  if (termMonths === 6) return region === "united-states" ? US_TEAM_SIX_MONTH_ALL_ACCESS_CENTS : TEAMS_SIX_MONTH_ALL_ACCESS_CENTS;
   return TEAM_BASE_PRICE[region][tier];
 }
 

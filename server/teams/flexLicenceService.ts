@@ -10,7 +10,7 @@ import { organizations, teamFlexLicences } from "../../drizzle/schema";
 import { TRPCError } from "@trpc/server";
 import { trackEvent } from "../analytics";
 import crypto from "crypto";
-import { ENV } from "../_core/env";
+import { flexInvitationUrl } from "./flexInvitationUrl";
 import { sendCoursePassInvitationEmail } from "../email";
 import { resolveCourseKey } from "../../shared/courseRegistry";
 import { isNovaScotiaCourseSupported } from "../../shared/novaScotiaPreparation";
@@ -84,12 +84,12 @@ export async function inviteOperatorToLicence(
   }
 
   const [org] = await db
-    .select({ name: organizations.name })
+    .select({ name: organizations.name, province: organizations.province })
     .from(organizations)
     .where(eq(organizations.id, orgId))
     .limit(1);
   const course = resolveCourseKey(licence.courseKey);
-  const claimUrl = `${ENV.appBaseUrl}/course-pass/claim?token=${encodeURIComponent(invitationToken)}`;
+  const claimUrl = flexInvitationUrl(org?.province, invitationToken);
 
   try {
     await sendCoursePassInvitationEmail({
@@ -162,7 +162,7 @@ export async function resendFlexInvitation(
     throw new TRPCError({ code: "CONFLICT", message: "This invitation changed in another request. Refresh and try again." });
   }
 
-  const [org] = await db.select({ name: organizations.name }).from(organizations).where(eq(organizations.id, orgId)).limit(1);
+  const [org] = await db.select({ name: organizations.name, province: organizations.province }).from(organizations).where(eq(organizations.id, orgId)).limit(1);
   const course = resolveCourseKey(licence.courseKey);
   try {
     await sendCoursePassInvitationEmail({
@@ -170,7 +170,7 @@ export async function resendFlexInvitation(
       orgName: org?.name ?? "Your organization",
       courseName: course?.displayName ?? licence.courseKey,
       termMonths: licence.termMonths,
-      claimUrl: `${ENV.appBaseUrl}/course-pass/claim?token=${encodeURIComponent(rawToken)}`,
+      claimUrl: flexInvitationUrl(org?.province, rawToken),
       activationDeadline: licence.activationDeadline,
     });
   } catch (error) {
@@ -387,6 +387,17 @@ export async function changeFlexLicenceCourse(
     throw new TRPCError({ code: "BAD_REQUEST", message: `Cannot change course in '${licence.status}' status` });
   }
 
+  // A shared exam key can also exist in Canada. Check the actual buyer's
+  // region before using the Canadian course exchange policy.
+  const [org] = await db.select({ province: organizations.province })
+    .from(organizations).where(eq(organizations.id, orgId)).limit(1);
+  if (!org) {
+    throw new TRPCError({ code: "NOT_FOUND", message: "Organization not found" });
+  }
+  if (org.province === "united-states") {
+    throw new TRPCError({ code: "BAD_REQUEST", message: "Contact team support for US Flex course changes." });
+  }
+
   // Same-band validation: import pricing helper
   const canonicalCurrentCourse = resolveCourseKey(licence.courseKey)?.courseKey;
   const newCourse = resolveCourseKey(newCourseKey);
@@ -405,11 +416,6 @@ export async function changeFlexLicenceCourse(
     });
   }
 
-  const [org] = await db.select({ province: organizations.province })
-    .from(organizations).where(eq(organizations.id, orgId)).limit(1);
-  if (!org) {
-    throw new TRPCError({ code: "NOT_FOUND", message: "Organization not found" });
-  }
   // Use the checkout region boundary, not the Annual stream tier: Flex is
   // separately purchased, but NS still excludes Class IV distribution/collection.
   if (!isTeamRegion(org.province)
