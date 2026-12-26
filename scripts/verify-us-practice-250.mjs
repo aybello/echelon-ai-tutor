@@ -17,7 +17,7 @@ async function readPublic(route, input) {
 export async function verifyPublic(read = readPublic, pkg = loadPackage()) {
   const { products } = await read('stripe.getCommercialAvailability');
   const results = [];
-  for (const { key, total, modules, blueprintVersion, calculations, moduleTargets } of pkg.banks) {
+  for (const { key, total, modules, expectedBlueprintVersion, blueprintVersion = expectedBlueprintVersion, calculations, moduleTargets } of pkg.banks) {
     const [meta, inventory, notes] = await Promise.all([
       read('quiz.getBankMeta', { bankKey: key }),
       read('quiz.getCourseInventory', { courseKey: key }),

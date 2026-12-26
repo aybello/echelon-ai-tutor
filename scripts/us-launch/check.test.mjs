@@ -110,13 +110,15 @@ test("counts each short practice bank once even when every selection has a full 
   const catalogue = sourceCatalogue();
   const counts = new Map([...catalogue.products.values()].map(p => [p.key, p.expected]));
   const original = [
-    ["us-texas-class-d-water", 120, 250],
+    ["us-texas-class-d-water", 120, 500],
     ["us-class1-water", 200, 500],
     ["us-class1-water-dist", 198, 500],
-    ["pa-wastewater-treatment-part1-general", 122, 250],
+    ["pa-wastewater-treatment-part1-general", 122, 500],
   ];
   assert.equal(catalogue.summary.practiceTarget, 250);
   assert.deepEqual(catalogue.summary.practiceTargetOverrides, {
+    "us-texas-class-d-water": 500,
+    "pa-wastewater-treatment-part1-general": 500,
     "us-class1-water": 500,
     "us-class1-water-dist": 500,
   });
@@ -124,6 +126,7 @@ test("counts each short practice bank once even when every selection has a full 
     catalogue.summary.practicePackageSha256,
     "440a02579e88225ddd619ea6f6f8ef554daebd93c396744f326c38b3c637e900"
   );
+  assert.match(catalogue.summary.texasPaPackageSha256, /^[a-f0-9]{64}$/);
   assert.match(catalogue.summary.class1PackageSha256, /^[a-f0-9]{64}$/);
   for (const [key, count, target] of original) {
     assert.equal(catalogue.products.get(key).target, target);
@@ -133,7 +136,7 @@ test("counts each short practice bank once even when every selection has a full 
   const report = compareInventory(catalogue, counts);
   assert.equal(report.listed, 200);
   assert.deepEqual(report.insufficient, []);
-  assert.equal(report.practiceShortfall, 860);
+  assert.equal(report.practiceShortfall, 1360);
   assert.deepEqual(
     new Map(report.belowPracticeTarget.map(p => [p.key, p.shortfall])),
     new Map(original.map(([key, count, target]) => [key, target - count]))
@@ -150,24 +153,30 @@ test("counts each short practice bank once even when every selection has a full 
   const after = compareInventory(january, counts);
   assert.deepEqual(after.affectedSelections.slice().sort(),
     [...report.affectedSelections, "MO/water-treatment"].sort());
-  assert.equal(after.practiceShortfall, 860);
+  assert.equal(after.practiceShortfall, 1360);
 
-  // The four-bank package stands on its own. Its 360 inserts leave exactly
-  // the two new Class I additions pending, regardless of state overlap.
+  // All four banks share a 250 stage. The two independent pairs can then
+  // be imported in either order, without crediting work on the other pair.
   for (const [key] of original) counts.set(key, 250);
   const intermediate = compareInventory(january, counts);
-  assert.equal(intermediate.practiceShortfall, 500);
-  assert.deepEqual(
-    new Map(intermediate.belowPracticeTarget.map(p => [p.key, p.shortfall])),
-    new Map([["us-class1-water", 250], ["us-class1-water-dist", 250]])
-  );
+  assert.equal(intermediate.practiceShortfall, 1000);
+  assert.deepEqual(new Map(intermediate.belowPracticeTarget.map(p => [p.key, p.shortfall])),
+    new Map(original.map(([key]) => [key, 250])));
   assert(intermediate.affectedSelections.includes("MO/water-treatment"));
-  assert(!intermediate.affectedSelections.includes("TX/water-treatment"));
-  assert(!intermediate.affectedSelections.includes("PA/wastewater-treatment"));
-  counts.set("us-class1-water", 500);
-  counts.set("us-class1-water-dist", 499);
-  assert.equal(compareInventory(january, counts).practiceShortfall, 1);
-  counts.set("us-class1-water-dist", 500);
+  for (const classFirst of [true, false]) {
+    for (const [key] of original) counts.set(key, key.startsWith("us-class1-") === classFirst ? 500 : 250);
+    const half = compareInventory(january, counts);
+    assert.equal(half.practiceShortfall, 500);
+    assert.equal(half.affectedSelections.includes("MO/water-treatment"), !classFirst);
+    assert.equal(half.affectedSelections.includes("TX/water-treatment"), classFirst);
+    assert.equal(half.affectedSelections.includes("PA/wastewater-treatment"), classFirst);
+  }
+  for (const [key] of original) counts.set(key, 500);
+  for (const [key] of original) {
+    counts.set(key, 499);
+    assert.equal(compareInventory(january, counts).practiceShortfall, 1);
+    counts.set(key, 500);
+  }
   for (const snapshot of [catalogue, january]) {
     const complete = compareInventory(snapshot, counts);
     assert.equal(complete.practiceShortfall, 0);

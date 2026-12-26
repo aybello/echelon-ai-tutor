@@ -25,6 +25,7 @@ import {
 } from "../../server/commercialAvailability.ts";
 
 import { loadPackage } from "../us-practice-250.mjs";
+import { loadPackage as loadStatePackage } from "../us-texas-pa-500.mjs";
 import { loadPackage as loadClass1Package } from "../us-class1-500.mjs";
 
 // A full-length mock can fit in a pool that is still short of the practice
@@ -54,9 +55,13 @@ export function sourceCatalogue() {
   // Use the reconstructed package only to project the required end state.
   const practice = loadPackage();
   const expansion = loadClass1Package();
-  assert.equal(expansion.previousPackageSha256, practice.packageSha256);
+  const states = loadStatePackage();
+  const expansions = [expansion, states];
+  for (const release of expansions)
+    assert.equal(release.previousPackageSha256, practice.packageSha256);
+  const additions = expansions.flatMap(release => release.banks);
   const targets = new Map(practice.banks.map(bank => [bank.key, [bank]]));
-  for (const bank of expansion.banks) {
+  for (const bank of additions) {
     const stages = targets.get(bank.key);
     assert.equal(stages?.at(-1).total, bank.live, bank.key);
     stages.push(bank);
@@ -181,8 +186,9 @@ export function sourceCatalogue() {
       practiceTarget,
       practicePackageSha256: practice.packageSha256,
       class1PackageSha256: expansion.packageSha256,
+      texasPaPackageSha256: states.packageSha256,
       practiceTargetOverrides: Object.fromEntries(
-        expansion.banks.map(bank => [bank.key, bank.total])
+        additions.map(bank => [bank.key, bank.total])
       ),
       distinctMockLinks: routes.size,
       reviewedMockLinks: reviews.length,
