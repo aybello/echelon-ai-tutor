@@ -1,45 +1,92 @@
-.us-page .ust-benefits, .us-page .ust-planner {
+/* Use the Canadian Teams layout and breakpoints for both US purchase paths. */
+.us-teams .us-team-tour {
+  display: inline-block;
+  margin-top: 12px;
+  padding-block: 5px;
+  color: #104eaa;
+  font-size: .9rem;
+  font-weight: 650;
+}
+.us-teams .us-team-tour:hover, .us-teams .us-team-status button { text-decoration: underline; text-underline-offset: 4px; }
+.us-teams .us-team-status { padding: 12px 16px; margin-bottom: 24px; background: white; border-left: 3px solid var(--order-blue); }
+.us-teams .us-team-status button { color: var(--order-blue); min-height: 44px; }
+.us-teams .us-team-plan, .us-teams #contact { scroll-margin-top: 96px; }
+.us-teams .teams-plan-card:only-child { grid-column: 1/-1; }
+.us-teams .teams-plan-title + .teams-plan-description { margin-top: 14px; }
+.us-teams .teams-plan-card:disabled { cursor: wait; }
+.us-teams .teams-workspace, .us-teams .teams-plan-card { overflow-wrap: anywhere; }
+.us-teams .teams-workspace > *, .us-teams .teams-quantities > div { min-width: 0; }
+.us-teams .teams-config-row :is(select, input) {
+  box-sizing: border-box;
+  border: 1px solid #c5d5e4;
+  background: white;
+  width: 100%;
+  padding: 9px 12px;
+  min-height: 44px;
+  font-size: 1rem;
+}
+.us-teams .teams-config-row .teams-quantities input { width: 91px; }
+.us-teams .teams-config-row input[aria-invalid="true"] { border-color: var(--teams-danger); }
+.us-teams .us-team-streams {
+  min-width: 0;
   display: grid;
-  color: #123457;
-  gap: clamp(24px, 4vw, 70px);
-  padding-block: clamp(32px, 4.5vw, 68px);
+  gap: 7px;
+  margin: 20px 0 0;
+  padding: 0;
+  border: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.us-page .ust-benefits { grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--us-line); }
-.ust-benefits svg { color: var(--us-blue); margin-bottom: 15px; }
-.us-page .ust-benefits h2 { font: 800 20px/1.3 var(--us-display); margin: 0 0 7px; }
-.us-page .ust-benefits p, .ust-planner p { margin: 0; color: var(--us-muted); font: 400 17px/1.55 'Source Sans 3', sans-serif; }
-.us-page .ust-planner { grid-template-columns: repeat(2, minmax(0, 1fr)); scroll-margin-top: 72px; }
-.ust-planner span { font: 800 12px/1.3 var(--us-display); color: var(--us-blue); text-transform: uppercase; letter-spacing: .13em; }
-.us-page .ust-intro h2 { font: 800 clamp(30px, 3vw, 43px)/1.12 var(--us-display); letter-spacing: -.04em; margin: 12px 0 16px; }
-.ust-planner label, .ust-planner legend { display: block; color: #123457; font-weight: 650; }
-.ust-planner select, .ust-planner input[type=number] {
-  display: block; font: inherit; font-weight: 400; background: white; padding: 12px; width: 100%; margin-top: 8px;
-  min-height: 46px; border: 1px solid #b9cce2; border-radius: 10px; color: #123457;
+.us-team-streams legend { padding: 0 0 9px; font-size: .92rem; font-weight: 650; }
+.us-teams .us-team-streams label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 12px;
+  color: var(--order-ink);
+  border: 1px solid #ccdbea;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: .92rem;
+  font-weight: 600;
+  line-height: 1.3;
 }
-.ust-planner fieldset, .ust-intro > label { margin: 24px 0 0; padding: 0; min-width: 0; }
-.ust-planner fieldset { border: 0; }
-.ust-planner legend { padding-bottom: 9px; }
-.ust-planner fieldset label {
-  display: flex; gap: 12px; align-items: center; padding: 12px 16px; min-height: 48px;
-  border: 1px solid var(--us-line); border-radius: 12px; cursor: pointer; background: white;
+.us-team-streams label:hover { border-color: var(--order-blue); }
+.us-teams .us-team-streams label:has(:checked) {
+  color: #104f9a;
+  background: #edf5ff;
+  border-color: var(--order-blue);
+  box-shadow: inset 0 0 0 .5px var(--order-blue);
 }
-.ust-planner fieldset label + label { margin-top: 8px; }
-.ust-planner fieldset input { accent-color: var(--us-blue); width: 17px; height: 17px; }
-.ust-planner fieldset label:has(:checked) { background: var(--us-pale); border-color: var(--us-blue); }
-.ust-match {
-  display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
-  background: white; border-radius: 22px; border: 1px solid var(--us-line); padding: clamp(20px, 3vw, 40px);
-  box-shadow: 0 18px 48px -28px #1439664d;
+.us-team-streams input { accent-color: var(--order-blue); margin: 0; width: 16px; height: 16px; flex: none; }
+.us-teams .ust-match { font-size: .9rem; line-height: 1.55; padding-top: 18px; margin-top: 20px; border-top: 1px solid var(--teams-line); }
+.us-teams .ust-match h3 { font-size: 1.1rem; }
+.us-teams .ust-match h4 { font-size: .92rem; margin-top: 14px; }
+.us-teams :is(.ust-match,.us-team-courses) ul { list-style: disc; padding-left: 20px; margin: 9px 0; }
+.us-teams :is(.ust-match,.us-team-courses) li { margin-bottom: 4px; }
+.us-teams :is(.ust-match,.teams-invoice) > p, .us-teams .us-team-courses p { color: var(--order-body); font-size: .91rem; line-height: 1.55; }
+.us-teams .teams-invoice > p { margin-top: 18px; }
+.us-teams .teams-invoice > p[role="alert"] { color: var(--teams-danger); }
+.us-teams .teams-invoice > small { display: block; margin-top: 12px; }
+.us-teams .us-team-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 20px;
+  padding: 12px;
+  min-height: 48px;
+  color: white;
+  background: var(--order-blue);
+  text-decoration: none;
+  font-weight: 650;
+  border-radius: 7px;
 }
-.ust-match h3 { font: 800 25px/1.22 var(--us-display); margin: 10px 0 16px; }
-.ust-match ul { padding-left: 20px; list-style: disc; margin-bottom: 14px; }
-.ust-match li { margin: 5px 0; }
-.ust-match li::marker { color: #09847c; }
-.ust-match #contact { padding-top: 20px; border-top: 1px solid var(--us-line); scroll-margin-top: 92px; }
-.ust-match .us-action { width: 100%; justify-content: center; margin: 16px 0 10px; }
-.ust-match small { display: block; color: var(--us-muted); font-size: 14px; overflow-wrap: anywhere; }
-@media (max-width: 780px) {
-  .us-page .ust-benefits, .us-page .ust-planner { grid-template-columns: minmax(0, 1fr); }
-  .ust-benefits > div { position: relative; padding-left: 44px; }
-  .ust-benefits svg { position: absolute; left: 0; }
+.us-teams .us-team-primary:hover { background: var(--teams-teal-dark); }
+.us-teams :is(.us-team-primary[aria-disabled], .teams-checkout-button:disabled) { opacity: .65; cursor: not-allowed; }
+@media (min-width: 781px) {
+  .us-teams .teams-plan-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 1000px) and (min-width: 781px), (max-width: 560px) {
+  .us-teams .us-team-streams { grid-template-columns: minmax(0,1fr); }
 }

@@ -1,0 +1,567 @@
+.jt-lab .pl-nav,
+.jt-lab .pl-switch,
+.jt-samples,
+.jt-samples > div,
+.jt-toolbar,
+.jt-toolbar > div,
+.jt-toolbar > span,
+.jt-actions,
+.jt-actions > div,
+.jt-stages,
+.jt-stages button,
+.jt-reads,
+.jt-source > div,
+.jt-source > span,
+.jt-lab .pl-body h2,
+.jt-inspect,
+.jt-setting > span,
+.jt-target,
+.jt-plot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.jt-lab .pl-nav,
+.jt-lab .pl-switch,
+.jt-samples,
+.jt-samples > div,
+.jt-actions,
+.jt-actions > div {
+  flex-wrap: wrap;
+}
+.jt-lab .pl-switch {
+  gap: 1px;
+}
+.jt-lab .pl-switch [data-lab-tab] {
+  color: #415773;
+  min-height: 38px;
+  padding: 6px 11px;
+}
+.jt-lab .pl-switch [aria-current],
+.jt-lab .pl-switch a:hover {
+  color: #0c53ac;
+  background: #e7f0ff;
+}
+.jt-lab .pl-body h2 {
+  font:
+    750 17px/1.32 Manrope,
+    sans-serif;
+  letter-spacing: -0.03em;
+  margin: 0;
+  color: #102948;
+}
+.jt-samples,
+.jt-toolbar,
+.jt-actions,
+.jt-setting > span,
+.jt-inspect,
+.jt-target {
+  justify-content: space-between;
+}
+.jt-lab .jt-samples {
+  margin-bottom: 16px;
+}
+.jt-samples > div button,
+.jt-reads button,
+.jt-stages button {
+  border: 1px solid #d1e0f1;
+  background: #fff;
+  color: #334c6d;
+  border-radius: 10px;
+  font-weight: 650;
+  min-height: 40px;
+  padding: 7px 15px;
+}
+.jt-samples > div button:is(:hover, [aria-pressed="true"]) {
+  background: #123666;
+  color: #fff;
+  border-color: #0a3468;
+}
+.jt-lab .jt-grid,
+.jt-lab .jt-results {
+  grid-template-columns: minmax(0, 1fr) minmax(325px, 30%);
+  align-items: stretch;
+}
+.jt-work,
+.jt-panel {
+  display: flex;
+  flex-direction: column;
+}
+.jt-visual {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(ellipse at 50% 58%, #fff9, #f1f8fff2 72%, #e8f3ff),
+    radial-gradient(#95afca 0.8px, transparent 1px) 2px 3px/16px 16px;
+  border-radius: 17px 17px 0 0;
+  border-bottom: 1px solid #d6e2f1;
+}
+.jt-toolbar {
+  padding: 13px 16px 0;
+  min-height: 49px;
+  color: #21436c;
+  font-weight: 650;
+  font-size: 13px;
+}
+.jt-toolbar svg,
+.jt-lab h2 svg {
+  color: #1463c6;
+}
+.jt-visual .jt-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2.28;
+  min-height: 142px;
+}
+.jt-lab .pl-body .jt-stage :is(canvas, svg) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  stroke-width: 1;
+}
+.jt-stage canvas {
+  cursor: grab;
+  filter: drop-shadow(1px 8px 7px #24456833);
+}
+.jt-stage canvas:active {
+  cursor: grabbing;
+}
+.jt-hint {
+  margin: 2px 0 12px;
+  text-align: center;
+  color: #476080;
+  font-size: 12px;
+}
+.jt-play,
+.jt-reads,
+.jt-adjust,
+.jt-source,
+.jt-graph,
+.jt-choice,
+.jt-guide,
+.jt-compare {
+  padding: 20px 22px;
+}
+.jt-reads {
+  gap: 7px;
+  padding-top: 0;
+}
+.jt-stages button,
+.jt-reads button {
+  flex: 1;
+  min-width: 0;
+  justify-content: center;
+  font-size: 13px;
+  padding: 8px 3px;
+}
+.jt-stages button span {
+  display: grid;
+  place-items: center;
+  font:
+    600 12px IBM Plex Mono,
+    monospace;
+  width: 21px;
+  height: 21px;
+  color: #3b5575;
+  border-radius: 50%;
+  background: #e8eff6;
+}
+.jt-stages button:is([aria-pressed="true"], :hover),
+.jt-reads button:is([aria-pressed="true"], :hover) {
+  border-color: #236fd1;
+  background: #eff6ff;
+  color: #124ba1;
+}
+.jt-stages button[aria-pressed="true"] span {
+  background: #1757b8;
+  color: #fff;
+}
+.jt-play progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 4px;
+  border: 0;
+  border-radius: 5px;
+  background: #e2eefa;
+  accent-color: #138d92;
+  margin: 12px 0 16px;
+}
+.jt-play progress::-webkit-progress-bar {
+  background: #e2eefa;
+}
+.jt-play progress::-webkit-progress-value {
+  background: #138d92;
+}
+.jt-play progress::-moz-progress-bar {
+  background: #138d92;
+}
+.jt-lab
+  .pl-body
+  :is(.jt-play, .jt-choice, .jt-graph, .jt-guide, .jt-compare)
+  p {
+  margin: 10px 0 0;
+  line-height: 1.55;
+  color: #364f6b;
+}
+.jt-play p {
+  min-height: 3.1em;
+}
+.jt-actions > span {
+  font-size: 12px;
+  color: #536686;
+}
+.jt-reads button {
+  display: grid;
+  line-height: 1.5;
+  gap: 3px;
+  padding-block: 10px;
+  font-weight: 500;
+}
+.jt-reads strong {
+  font-size: 16px;
+}
+.jt-reads small {
+  font-weight: 500;
+  font-size: 11px;
+}
+.jt-reads button span:first-child {
+  font-weight: 700;
+  color: #304d73;
+}
+.jt-source {
+  background: linear-gradient(108deg, #0b254b, #154576);
+  color: #fff;
+  border-radius: 17px 17px 0 0;
+}
+.jt-source > span {
+  font-weight: 600;
+}
+.jt-source > div {
+  justify-content: space-between;
+  font:
+    700 25px/1.25 Manrope,
+    sans-serif;
+  letter-spacing: -0.035em;
+  margin: 14px 0 7px;
+}
+.jt-source small {
+  font-size: 16px;
+}
+.jt-lab .jt-source p {
+  font-size: 14px;
+  color: #e0ecff;
+  line-height: 1.5;
+  margin: 0;
+}
+.jt-adjust {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  flex: 1;
+  justify-content: space-between;
+}
+.jt-inspect,
+.jt-setting,
+.jt-target {
+  font-weight: 600;
+  color: #213857;
+}
+.jt-inspect select {
+  background: #fff;
+  color: #103b76;
+  border: 1px solid #cddced;
+  border-radius: 8px;
+  font: inherit;
+  padding: 8px 10px;
+  min-height: 40px;
+  min-width: 0;
+}
+.jt-setting {
+  display: block;
+}
+.jt-setting b {
+  color: #0a55bf;
+  font-variant-numeric: tabular-nums;
+}
+.jt-setting input[type="range"] {
+  display: block;
+  height: 26px;
+  width: 100%;
+  margin: 3px 0 0;
+  accent-color: #155ec4;
+  cursor: pointer;
+}
+.jt-lab .jt-stock {
+  color: #445b77;
+  font-size: 13px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #dae3ef;
+  margin: -12px 0 0;
+}
+.jt-target {
+  padding: 13px 14px;
+  background: #edf7f8;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  border-radius: 10px;
+  color: #12555b;
+}
+.jt-target span {
+  font-weight: 500;
+}
+.jt-results,
+.jt-guide,
+.jt-compare {
+  margin-top: 18px;
+}
+.jt-plot {
+  align-items: flex-end;
+  margin: 14px 0;
+  gap: 3px;
+}
+.jt-plot button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  color: #345374;
+  font-size: 13px;
+}
+.jt-plot i {
+  display: block;
+  width: clamp(15px, 58%, 54px);
+  background: #60a8bd;
+  border-radius: 5px 5px 0 0;
+  min-height: 2px;
+}
+.jt-plot button:is(:hover, [aria-pressed="true"]) i {
+  background: #145dc4;
+}
+.jt-plot button[aria-pressed="true"] {
+  font-weight: 700;
+  color: #134693;
+}
+.jt-choice button {
+  width: 100%;
+}
+.jt-choice button.pl-primary {
+  margin-top: 12px;
+}
+.jt-choice .jt-feedback {
+  padding: 12px;
+  border-radius: 10px;
+  color: #743e0a;
+  background: #fff3e4;
+}
+.jt-choice .jt-feedback[data-pass="true"] {
+  color: #0a6652;
+  background: #e4f7f0;
+}
+.jt-lab .jt-feedback a {
+  margin-top: 14px;
+  text-align: left;
+  font-weight: 700;
+  justify-content: flex-start;
+}
+.jt-compare > div {
+  display: grid;
+  grid-template-columns: 130px auto;
+  border-bottom: 1px solid #d9e3ef;
+  padding: 12px 0;
+}
+.jt-compare > div p {
+  margin: 2px 0;
+}
+.jt-guide details {
+  margin-top: 14px;
+  border-bottom: 1px solid #d9e3ef;
+  padding-bottom: 12px;
+}
+.jt-guide summary {
+  color: #164784;
+  font-weight: 650;
+}
+.jt-guide .pl-row {
+  margin-top: 14px;
+}
+.jt-lab .jt-reference {
+  max-width: 980px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.jt-lab .jt-reference :is(input, select) {
+  min-width: 0;
+  max-width: 100%;
+}
+.jt-lab .jt-reference p {
+  line-height: 1.55;
+}
+@media (max-width: 1130px) {
+  .jt-lab.practice-screen.learning-redesign.focused-practice.process-lab
+    .practice-header-inner {
+    grid-template-columns: 1fr;
+  }
+  .jt-lab .pl-nav {
+    justify-content: space-between;
+    gap: 7px;
+  }
+  .jt-lab .pl-switch [data-lab-tab] {
+    padding: 5px 9px;
+  }
+  .jt-play,
+  .jt-reads,
+  .jt-adjust,
+  .jt-source,
+  .jt-graph,
+  .jt-choice,
+  .jt-guide,
+  .jt-compare {
+    padding-inline: 14px;
+  }
+  .jt-stages button {
+    gap: 4px;
+  }
+}
+@media (max-width: 960px) {
+  .jt-lab .jt-grid,
+  .jt-lab .jt-results {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .jt-adjust {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 14px;
+  }
+  .jt-adjust h2,
+  .jt-inspect,
+  .jt-target,
+  .jt-stock,
+  .jt-setting:nth-child(3),
+  .jt-control {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 680px) {
+  .jt-lab .pl-switch {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    width: 100%;
+  }
+  .jt-lab .pl-switch [data-lab-tab] {
+    grid-column: span 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.18;
+    padding: 4px 2px;
+  }
+  .jt-lab
+    .pl-switch
+    [data-lab-tab]:is(:nth-child(-n + 2), :nth-last-child(-n + 2)) {
+    grid-column: span 3;
+  }
+  .jt-lab .pl-nav a.pl-primary {
+    width: 100%;
+    min-height: 37px;
+    padding: 6px;
+  }
+  .jt-lab .jt-samples,
+  .jt-lab .jt-samples > div {
+    gap: 5px;
+  }
+  .jt-samples > div {
+    flex: 1 1 100%;
+  }
+  .jt-samples > div button {
+    font-size: 12px;
+    flex: 1;
+    padding: 6px 2px;
+  }
+  .jt-lab .jt-samples {
+    margin-bottom: 8px;
+  }
+  .jt-lab .jt-samples .pl-text {
+    margin-left: auto;
+    min-height: 32px;
+  }
+  .jt-reads,
+  .jt-stages {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .jt-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .jt-adjust {
+    display: flex;
+    align-items: stretch;
+  }
+  .jt-stage {
+    margin-top: 12px;
+  }
+  .jt-toolbar {
+    padding: 9px 10px 0;
+    font-size: 12px;
+  }
+  .jt-toolbar > div {
+    gap: 5px;
+  }
+  .jt-visual .jt-toolbar .pl-icon {
+    padding: 3px;
+    min-width: 32px;
+    height: 34px;
+  }
+  .jt-play {
+    padding: 12px;
+  }
+  .jt-play p {
+    min-height: 0;
+  }
+  .jt-reads button {
+    padding: 7px 2px;
+    font-size: 12px;
+  }
+  .jt-plot button {
+    font-size: 11px;
+  }
+  .jt-lab .jt-choice .pl-primary {
+    padding-inline: 4px;
+  }
+  .jt-compare > div {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+}
+.jt-lab .pl-body button.jt-jump {
+  display: none;
+}
+.jt-panel,
+.jt-work {
+  scroll-margin-top: 82px;
+}
+@media (max-width: 960px) {
+  .jt-lab .pl-body button.jt-jump {
+    display: inline-flex;
+    grid-column: 1/-1;
+  }
+  .jt-samples .jt-jump {
+    margin-right: auto;
+  }
+  .jt-lab .jt-samples .pl-text.jt-jump {
+    margin-left: 0;
+  }
+}

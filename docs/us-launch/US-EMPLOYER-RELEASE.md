@@ -1,10 +1,10 @@
 # US employer release review
 
-Individual US course checkout stays open. This candidate leaves employer checkout closed. No migration, licence backfill or sales activation is included. Managers can explore courses by state and stream, prepare an email request and sign in even when an offer is unavailable. The planner opens a draft in the manager’s own email app. It never sends a message automatically.
+Individual US course checkout stays open. The employer page follows the offer returned by the running US server. A code merge alone does not enable new orders. No migration, licence backfill or sales activation is included. Managers can explore courses by state and stream, prepare an email request and sign in even when an offer is unavailable. The planner opens a draft in the manager’s own email app. It never sends a message automatically.
 
-## Decisions before opening
+## Staged terms and release settings
 
-The owner must confirm the entire annual USD offer first. A named operator has one stream for US$449 or All Streams for US$749. The manager does not consume a seat. The minimum is two, the maximum is 500. Revoking a seat does not free a place for another person that year. All plans renew annually until canceled. There is no US six-month, Flex or hiring offer.
+The current release authorizes the US Teams layout only and preserves the US employer sales hold. It does not authorize Manus AI to set either release value or activate Stripe automatic tax. The staged annual offer is US$449 for one stream or US$749 for All Streams per named operator. The manager does not consume a seat. The minimum is two, the maximum is 500. Revoking a seat does not free a place for another person that year. All plans renew annually until canceled. There is no US six-month, Flex or hiring offer.
 
 | Seat numbers | Discount on those seats |
 | --- | ---: |
@@ -17,14 +17,21 @@ The owner must confirm the entire annual USD offer first. A named operator has o
 
 Two single-stream seats total US$898 before tax. Ten All Streams seats total US$7,415.10 before tax. Canadian offers retain their five-seat minimum and existing terms.
 
-The proposed integration uses Stripe automatic tax on tax-exclusive USD amounts. This is a pending policy choice. Confirm the applicable product tax code, tax registrations, seller location, address collection and Stripe Tax settings with the responsible owner before any activation. Do not infer a tax obligation or exemption from local tests. A different policy needs another reviewed change. [Commercial availability](../../server/commercialAvailability.ts) requires two explicit, server-only values. Leave both unset on merge. Record both approvals before setting them in a separate release.
+The staged integration uses Stripe automatic tax on tax-exclusive USD amounts. A separate explicit owner authorization is required before activation. Confirm the applicable product tax code, tax registrations, seller location, address collection and Stripe Tax settings before that future activation. Do not infer a tax obligation or exemption from local tests. A different policy needs another reviewed change. [Commercial availability](../../server/commercialAvailability.ts) requires two explicit, server-only values. Do not add or change these production settings during the layout release. Keep the values out of client code.
 
 | Setting | Required value | Meaning |
 | --- | --- | --- |
 | `US_TEAM_OFFER_RELEASE` | `usd-annual-449-749-v1` | Approves the annual prices, progressive discounts, limits and renewal terms above. |
 | `US_TEAM_TAX_POLICY` | `stripe-automatic` | Approves the reviewed Stripe Tax setup for the US employer offer. |
 
-Missing, unknown or stale values keep new purchases closed. Neither setting configures the Stripe account. After a server restart, check the offer on `echelonpass.com/us/teams` and `/teams`. Confirm a Canadian visitor still receives Canadian terms. If inventory is incomplete, the affected stream and All Streams must stay closed. Never relax the inventory check to display the price.
+Missing, unknown or stale values keep new purchases closed. Neither setting configures the Stripe account. For this layout release, leave both values unchanged and expect a null offer with the inquiry-only planner on `echelonpass.com/us/teams` and `/teams`. Confirm a Canadian visitor still receives Canadian terms. If inventory is incomplete, the affected stream and All Streams must stay closed even after a future authorized activation. Never relax the inventory check to display the price.
+
+## Verifying the current sales hold
+
+1. Check both US routes in a signed-out browser. A successful same-origin `usTeam.offer` response with a null offer is the expected held outcome. Confirm the inquiry-only planner, email draft link and shared home/footer navigation, with no prices, verification-code action or checkout. A failed request also falls back to the planner, with an explicit retry, but is not proof of a successful offer read.
+2. Verify the running revision. Do not add or change either release setting, restart to activate sales, or treat the null offer as a defect during this layout release. Complete inventory alone does not authorize sales.
+3. Verify Canadian pricing separately. These checks need no customer code, order, email or charge.
+4. Only after a separate explicit owner authorization for activation, verify the two exact settings on every instance and the applicable Stripe setup. These values are read at server startup. Then check the public US browser Origin, current inventory and available tiers, prices and staged examples above. A plain GET behind an internal gateway can be misleading. The 250-question quality target remains distinct from the commercial threshold. Never change settings merely to satisfy this future checklist.
 
 ## Payment and access checks
 

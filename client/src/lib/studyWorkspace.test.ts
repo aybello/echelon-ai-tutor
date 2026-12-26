@@ -27,6 +27,7 @@ describe("course finder preserves the requested examination system", () => {
 describe("practice resource links", () => {
   it("uses the course's actual system and accepts study query strings", () => {
     expect(getPracticeGuidePath("/class1-water?mode=quick10")).toBe("/process");
+    expect(getPracticeGuidePath("/wqa")).toBe("/lab?course=wqa");
     expect(getPracticeGuidePath("/class1-ww")).toBe("/wastewater");
     expect(getPracticeGuidePath("/wpi-class4-water-coll")).toBe("/collection-guide");
   });
