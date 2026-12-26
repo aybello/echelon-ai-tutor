@@ -74,19 +74,35 @@ afterEach(() => {
 });
 
 describe("US independent wastewater courses", () => {
+  it("preserves the IDs, choices, keys and explanations of every revision 4 practice question", () => {
+    // Digest of the full practice arrays on revision 4, in sorted edition order.
+    const prior = createHash("sha256");
+    for (const key of Object.keys(banks).sort()) {
+      const { practice } = banks[key]!;
+      // Keep all six local questions and omit each technical chapter's 25 additions.
+      const previous = banks[key]!.lessons.flatMap(({ area }) => {
+        const chapter = practice.filter(q => q.area === area);
+        return area === "1" ? chapter : chapter.slice(0, -25);
+      });
+      expect(previous, key).toHaveLength(250);
+      prior.update(JSON.stringify([key, previous]));
+    }
+    expect(prior.digest("hex")).toBe("91ebd9413a2ba56ef5f2fee69bc99a5f2b41782a68fbdf8d609014131a326bb0");
+  });
+
   it("expands practice without changing any published mock bytes or the approved sales gate", async () => {
     expect(VERSION).toBe(originalMocks.version);
     expect(wastewaterVersion).toBe("ww-2026-12-v3");
-    expect(PRACTICE_CONTENT_REVISION).toBe("ww-2026-12-v4");
+    expect(PRACTICE_CONTENT_REVISION).toBe("ww-2026-12-v5");
     expect(Object.keys(banks).sort()).toEqual(Object.keys(originalMocks.hashes).sort());
     for (const [key, expected] of Object.entries(originalMocks.hashes)) {
       expect(createHash("sha256").update(JSON.stringify(banks[key]!.mock)).digest("hex"), key).toBe(expected);
-      expect(banks[key]!.practice).toHaveLength(250);
+      expect(banks[key]!.practice).toHaveLength(500);
     }
     vi.stubEnv("US_WASTEWATER_RELEASE", "ww-2026-12-v3");
     const select = vi.fn(() => { throw new Error("File-backed sales must not read a SQL bank"); });
     expect(await getCommercialAvailability({ select }, [{ key: "us-ww-treatment" }, { key: "us-ww-collection" }]))
-      .toEqual([{ key: "us-ww-treatment", questionCount: 322 }, { key: "us-ww-collection", questionCount: 367 }]);
+      .toEqual([{ key: "us-ww-treatment", questionCount: 572 }, { key: "us-ww-collection", questionCount: 617 }]);
     expect(select).not.toHaveBeenCalled();
   });
 
@@ -141,7 +157,7 @@ describe("US independent wastewater courses", () => {
       expect(book.suite).toMatchObject({ key, version: VERSION, exam: course.exam });
       expect(book.references.map(r => r.area)).toEqual(course.sections);
       expect(book.lessons).toHaveLength(11);
-      expect(book.practice).toHaveLength(250);
+      expect(book.practice).toHaveLength(500);
       expect(study.deck).toHaveLength(86);
       expect(study.rounds.flatMap(round => round.pairs)).toHaveLength(86);
       expect("mock" in book).toBe(false);
@@ -151,7 +167,7 @@ describe("US independent wastewater courses", () => {
       expect(packet.items.filter(q => q.area === "1")).toHaveLength(4);
       expect(new Set(packet.items.map(q => q.area)).size).toBe(11);
       const combined = [...packet.items, ...book.practice];
-      expect(new Set(combined.map(q => q.stem)).size).toBe(350);
+      expect(new Set(combined.map(q => q.stem)).size).toBe(600);
       expect(combined.every(q => Object.keys(q).sort().join() === "area,id,options,stem,topic")).toBe(true);
       const { mock } = banks[key]!;
       const keys = new Map(mock.map(q => [q.id, q.key]));

@@ -38,7 +38,7 @@ beforeAll(async () => {
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, () => ({ contents: `
         const empty = {useQuery: () => ({data: null})};
         const products = ["ny-water-treatment", "ny-water-distribution"].map(key => ({ key, questionCount: 250 }));
-        if (window.listWastewater) products.push({ key: 'us-ww-treatment', questionCount: 370 }, { key: 'us-ww-collection', questionCount: 354 });
+        if (window.listWastewater) products.push({ key: 'us-ww-treatment', questionCount: 572 }, { key: 'us-ww-collection', questionCount: 617 });
         export const useAuth = () => ({user: null, isAuthenticated: false});
         export const usePageMeta = () => {};
         const utils = { client: { nyGrade: {} } };

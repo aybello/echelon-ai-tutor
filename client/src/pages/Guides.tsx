@@ -1,4 +1,4 @@
-import { ArrowRight, Bookmark, Box, FlaskConical, Building2, CheckCircle2, ChevronDown, Clock3, Search } from "lucide-react";
+import { ArrowRight, Bookmark, Box, Beaker, Waves, FlaskConical, TestTubes, Activity, Gauge, Building2, CheckCircle2, ChevronDown, Clock3, Search } from "lucide-react";
 import { useState } from "react";
 import { Link, useSearch } from "wouter";
 import SiteFooter from "@/components/SiteFooter";
@@ -21,7 +21,7 @@ export default function Guides() {
     description: t("Explore water and wastewater processes. Save your place, check your understanding and find related exam practice.", "Explorez les procédés de traitement de l’eau, enregistrez votre progression et exercez-vous. Les guides sont en anglais."),
   });
   const context = useSearch();
-  const { link, turbidityLab, isUS, originCourse } = guideNavigation(context, typeof window === "undefined" ? undefined : window.location.hostname);
+  const { link, lab, settlingLab, turbidityLab, isUS, originCourse } = guideNavigation(context, typeof window === "undefined" ? undefined : window.location.hostname);
   const { guides, sessionOnly } = useGuideOverview();
   const [search, setSearch] = useState("");
   const [saved, setSaved] = useState(false);
@@ -30,15 +30,39 @@ export default function Guides() {
   const activities = [
     {
       label: t("Run a jar test", "Lancer un essai en bécher"),
-      href: link("/lab"),
+      href: link("/lab"), icon: FlaskConical,
       description: t("Compare alum doses in six jars.", "Comparez les doses d’alun dans six béchers."),
       topics: "water coagulation flocculation six-jar test alum dose turbidity alun turbidité béchers",
     },
     {
+      label: t("Test sludge settling", "Observer la décantation des boues"),
+      href: settlingLab, icon: Beaker,
+      description: t("Watch activated sludge settle and calculate the sludge volume index (SVI).", "Observez la décantation des boues activées et calculez l’indice de boues."),
+      topics: "wastewater activated sludge settling test settleability secondary clarifier sludge volume index svi sv30 mlss eaux usées boues activées indice de boues ivb",
+    },
+    {
       label: t("Check turbidity", "Vérifier la turbidité"),
-      href: turbidityLab,
+      href: turbidityLab, icon: Waves,
       description: t("Check a meter, compare two vials and interpret filter trends.", "Vérifiez le turbidimètre et comparez les échantillons de filtration."),
       topics: "nephelometer néphélomètre turbidity filter duplicate rpd ntu quality control turbidité turbidimètre",
+    },
+    {
+      label: t("Check chlorine residual", "Mesurer le chlore résiduel"),
+      href: lab("residual"), icon: TestTubes,
+      description: t("Measure free and total chlorine, then investigate a mismatch with SCADA.", "Comparez le chlore libre et total aux valeurs du système SCADA."),
+      topics: "DPD colorimeter colour free combined total chlorine residual demand chloramine chlore combiné colorimètre",
+    },
+    {
+      label: t("Review DO and BOD₅", "Examiner l’OD et la DBO₅"),
+      href: lab("oxygen"), icon: Activity,
+      description: t("Compare oxygen readings and decide whether a BOD₅ result can be reported.", "Comparez les mesures d’oxygène et évaluez la validité du résultat de DBO₅."),
+      topics: "dissolved oxygen biochemical oxygen demand BOD5 BOD 5 dilution DO wastewater aeration oxygène dissous demande biochimique DBO5",
+    },
+    {
+      label: t("Check pH and conductivity", "Mesurer le pH et la conductivité"),
+      href: lab("probes"), icon: Gauge,
+      description: t("Calibrate a meter, check its response and compare readings at the same temperature.", "Étalonnez un appareil, vérifiez sa réponse et comparez les mesures à la même température."),
+      topics: "electrode buffer pH calibration specific conductance EC µS/cm probe cell sonde conductimètre conductivité étalonnage tampon électrode",
     },
   ].filter(({ label, description, topics }) => !saved &&
     `lab sampling laboratoire échantillonnage ${label} ${description} ${topics}`.toLowerCase().includes(query));
@@ -138,14 +162,19 @@ export default function Guides() {
           </article>;
         })}
       </div>
-      {activities.length > 0 && <aside className="guide-library-team">
-        <FlaskConical size={28} aria-hidden />
-        <div><h2>{t("Lab & sampling", "Laboratoire et échantillonnage")}</h2>
-          <p>{activities.map(activity => activity.description).join(" ")}{t("", " Exercices en anglais.")}</p></div>
-        <div className="grid justify-items-start">
-          {activities.map(({ href, label }) => <Link key={href} href={href}>{label} <ArrowRight size={16} aria-hidden /></Link>)}
+      {activities.length > 0 && <section className="guide-labs" aria-labelledby="guide-lab-heading">
+        <h2 id="guide-lab-heading">{t("Lab & sampling", "Laboratoire et échantillonnage")}</h2>
+        <p>{t("Choose a bench to practise a measurement, interpret the results and take the quiz.", "Choisissez un poste pour mesurer, interpréter les résultats et répondre au quiz. Exercices en anglais.")}</p>
+        <div className="guide-labs-grid">
+          {activities.map(({href, label, icon: Icon, description}) => (
+            <article key={href}>
+              <span><Icon size={21} aria-hidden /></span>
+              <h3><Link href={href}>{label} <ArrowRight size={16} aria-hidden /></Link></h3>
+              <p>{description}</p>
+            </article>
+          ))}
         </div>
-      </aside>}
+      </section>}
       <aside className="guide-library-team">
         <Building2 size={28} aria-hidden />
         <div><h2>{t("Training your crew?", "Vous formez votre équipe ?")}</h2>

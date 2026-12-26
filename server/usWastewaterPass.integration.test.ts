@@ -110,8 +110,8 @@ async function deliver(session: { id: string; [key: string]: unknown }, signingS
 
 describe.skipIf(!enabled)("US wastewater individual study passes", () => {
   it.each([
-    { stream: "treatment", count: 13, other: "collection", distinct: 322 },
-    { stream: "collection", count: 22, other: "treatment", distinct: 367 },
+    { stream: "treatment", count: 13, other: "collection", distinct: 572 },
+    { stream: "collection", count: 22, other: "treatment", distinct: 617 },
   ] as const)("takes a New York $stream learner from checkout to all $count editions and expiry", async ({ stream, count, other, distinct }) => {
     const productKey = "us-ww-" + stream;
     const buyer = productKey + "@example.test";

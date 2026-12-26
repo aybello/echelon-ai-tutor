@@ -406,7 +406,28 @@
 .jt-lab .jt-reference p {
   line-height: 1.55;
 }
-@media (max-width: 1130px) {
+.jt-lab .pl-nav { gap: 8px; }
+.jt-lab .lab-tools {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  background: #fff;
+  color: #284668;
+  padding: 8px 11px;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 650;
+  min-height: 45px;
+  border: 1px solid #d2e1f5;
+  border-radius: 10px;
+}
+.jt-lab .lab-tools:is(:hover, [data-selected="true"]) { background: #e7f0ff; color: #1353a3; }
+.jt-lab .lab-tools select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.jt-lab .lab-tools:focus-within { outline: 3px solid #2763c5; outline-offset: 2px; }
+.jt-lab .lab-reference-back { margin-bottom: 10px; }
+@media (max-width: 1210px) {
   .jt-lab.practice-screen.learning-redesign.focused-practice.process-lab
     .practice-header-inner {
     grid-template-columns: 1fr;
@@ -453,14 +474,18 @@
     grid-column: 1/-1;
   }
 }
+@media (max-width: 970px) {
+  .jt-lab .pl-switch { flex-basis: 100%; }
+  .jt-lab .pl-switch a { flex: 1 1 auto; }
+  .jt-lab .lab-tools, .jt-lab .pl-nav a.pl-primary { flex: 1 1 0; }
+}
 @media (max-width: 680px) {
   .jt-lab .pl-switch {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     width: 100%;
   }
   .jt-lab .pl-switch [data-lab-tab] {
-    grid-column: span 2;
     white-space: normal;
     overflow-wrap: anywhere;
     text-align: center;
@@ -468,15 +493,11 @@
     line-height: 1.18;
     padding: 4px 2px;
   }
-  .jt-lab
-    .pl-switch
-    [data-lab-tab]:is(:nth-child(-n + 2), :nth-last-child(-n + 2)) {
-    grid-column: span 3;
-  }
-  .jt-lab .pl-nav a.pl-primary {
-    width: 100%;
-    min-height: 37px;
+  .jt-lab .pl-nav a.pl-primary, .jt-lab .pl-nav .lab-tools {
+    min-height: 42px;
+    font-size: 13px;
     padding: 6px;
+    gap: 4px;
   }
   .jt-lab .jt-samples,
   .jt-lab .jt-samples > div {

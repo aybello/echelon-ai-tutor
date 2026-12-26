@@ -163,7 +163,7 @@ const CATEGORIES: FormulaCategory[] = [
           solution: "F/M = (3,000 × 200) ÷ (1,500 × 2,000) = 600,000 ÷ 3,000,000",
           answer: "0.2 kg BOD/kg MLVSS·d",
         },
-        tip: "Conventional activated sludge F/M: 0.2–0.4. Extended aeration: 0.05–0.15. High F/M → filamentous bulking risk.",
+        tip: "Conventional activated sludge F/M: 0.2–0.4. Extended aeration: 0.05–0.15. F/M alone cannot identify filamentous bulking.",
       },
       {
         name: "Sludge Volume Index (SVI)",
@@ -178,7 +178,7 @@ const CATEGORIES: FormulaCategory[] = [
           solution: "SVI = (320 × 1,000) ÷ 2,500 = 320,000 ÷ 2,500",
           answer: "128 mL/g",
         },
-        tip: "Good settling: SVI 80–150 mL/g. Bulking: SVI > 200 mL/g. Pin floc: SVI < 50 mL/g.",
+        tip: "A rising SVI at similar MLSS can indicate poorer compaction. Even a low SVI can accompany cloudy water if fine flocs remain suspended. Compare the curve and clarity with the plant’s usual results.",
       },
       {
         name: "Hydraulic Retention Time (HRT)",
@@ -203,11 +203,11 @@ const CATEGORIES: FormulaCategory[] = [
           { sym: "SV₃₀", desc: "Settled sludge volume after 30 min (mL/L)" },
         ],
         example: {
-          problem: "SV₃₀ = 250 mL/L. What RAS rate is required?",
+          problem: "SV₃₀ = 250 mL/L. What RAS percentage does the settled-volume approximation give, to the nearest whole percent?",
           solution: "RAS = [250 ÷ (1,000 − 250)] × 100 = (250 ÷ 750) × 100",
           answer: "33%",
         },
-        tip: "Typical RAS rate: 25–75% of influent flow. Higher SVI requires higher RAS to maintain MLSS.",
+        tip: "This estimate assumes the returned sludge has the concentration of the settled layer. Actual RAS needs depend on the clarifier solids balance and blanket trend. SVI alone cannot set the return flow.",
       },
       {
         name: "Oxygen Demand (Theoretical)",

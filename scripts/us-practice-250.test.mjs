@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import { tsImport } from 'tsx/esm/api';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { COLUMNS, mapRow } from './lib/pennsylvaniaRelease.mjs';
+import { COLUMNS, digest, mapRow } from './lib/pennsylvaniaRelease.mjs';
+import { insertOnlyRelease } from './lib/addendaRelease.mjs';
 import { assemble, loadPackage, plan, publish } from './us-practice-250.mjs';
 import { verifyPublic } from './verify-us-practice-250.mjs';
 
@@ -81,22 +82,100 @@ test('incomplete, hidden, overlapping and renumbered bases never authorize an in
   }
 });
 
-test('read-back requires the appended rows and their matching receipts', () => {
+// Reproduce the original December release format independently of the writer.
+function published() {
   const state = baseline();
   for (const bank of pkg.banks) {
     state.meta.find(m => m.bankKey === bank.key).totalQuestions = 250;
-    for (const row of bank.rows) {
+    for (const [index, row] of bank.rows.entries()) {
       const id = state.questions.length + 1;
-      state.questions.push({ ...row, id, reviewStatus: 'approved' });
-      state.receipts.push({ bankKey: bank.key, questionNum: row.questionNum, questionId: id });
+      const reviewedAt = new Date('2026-12-24T16:32:44.000Z');
+      const inserted = { id, ...row, reviewStatus: 'approved', reviewedBy: 'echelon-ai-content-review:2026-12-24', reviewedAt };
+      const payload = { kind: 'additive-insert', before: null, packageSha256: pkg.packageSha256,
+        sourceItemId: bank.itemIds[index], inserted };
+      state.questions.push(inserted);
+      state.receipts.push({
+        releaseKey: pkg.releaseKey, bankKey: bank.key, questionNum: row.questionNum,
+        questionId: id, sourceContentVersion: 0, contentHash: digest(payload), payload: JSON.stringify(payload),
+      });
     }
   }
+  return state;
+}
+
+test('read-back requires the appended rows and their matching receipts', () => {
+  const state = published();
+  state.receipts.reverse();
   assert.equal(plan(pkg, state).state, 'already-published');
   state.receipts[0].questionId++;
   assert.equal(plan(pkg, state).state, 'blocked');
   state.receipts[0].questionId--;
   state.questions.at(-1).question = 'Unexpected edit';
   assert.equal(plan(pkg, state).state, 'blocked');
+});
+
+test('both preflight and verification require exactly the reviewed modules, regardless of order', () => {
+  for (const state of [baseline(), published()]) {
+    const first = state.meta[0], modules = JSON.parse(first.modules);
+    first.modules = JSON.stringify([...modules].reverse());
+    assert.deepEqual(plan(pkg, state).problems, []);
+    for (const invalid of [
+      '[]', 'null', 'invalid JSON', JSON.stringify({ modules }),
+      JSON.stringify([...modules, 'Retired module']), JSON.stringify([modules[1], ...modules.slice(1)]),
+      JSON.stringify([...modules, modules[0]]),
+    ]) {
+      first.modules = invalid;
+      assert.match(plan(pkg, state).problems.join(), /exact reviewed module list/);
+    }
+    first.modules = JSON.stringify(modules);
+    state.meta.push({ ...first });
+    assert.equal(plan(pkg, state).state, 'blocked');
+  }
+});
+
+test('verification rejects damaged, swapped and wrongly attributed receipts, even with internally consistent hashes', () => {
+  const original = published();
+  for (const corrupt of [
+    ([a]) => { delete a.contentHash; },
+    ([a]) => { a.contentHash = '0'.repeat(64); },
+    ([a, b]) => { [a.contentHash, b.contentHash] = [b.contentHash, a.contentHash]; },
+    ([a]) => { a.payload = 'invalid JSON'; },
+    ([a, b]) => { a.payload = b.payload; a.contentHash = b.contentHash; },
+    ([a]) => { a.sourceContentVersion = 1; },
+    ([a]) => { a.releaseKey = 'another-release'; },
+    ([a, b]) => { Object.assign(a, b); },
+    ...[
+      p => { p.sourceItemId = 'another-source'; },
+      p => { p.packageSha256 = '0'.repeat(64); },
+      p => { p.inserted.reviewedBy = 'different-reviewer'; },
+      p => { p.inserted.reviewedAt = '2026-12-24T16:32:45.000Z'; },
+      p => { p.inserted.correctIndex = (p.inserted.correctIndex + 1) % 4; },
+    ].map(change => ([a]) => {
+      const payload = JSON.parse(a.payload);
+      change(payload);
+      a.payload = JSON.stringify(payload);
+      a.contentHash = digest(payload);
+    }),
+  ]) {
+    const receipts = original.receipts.map(r => ({ ...r }));
+    corrupt(receipts);
+    const result = plan(pkg, { ...original, receipts });
+    assert.equal(result.state, 'blocked');
+    assert.match(result.problems.join(), /receipt/);
+  }
+  original.questions.at(-1).reviewedAt = null;
+  assert.equal(plan(pkg, original).state, 'blocked');
+});
+
+test('the other insert-only importers can still target a subset of live modules', () => {
+  const other = insertOnlyRelease({ state: 'fixture', RELEASE_KEY: 'fixture', ACTOR: 'fixture' });
+  const state = baseline();
+  state.meta[0].modules = JSON.stringify([...pkg.banks[0].modules, 'Other existing module']);
+  assert.equal(other.plan(pkg, state).state, 'ready');
+  const existing = published();
+  existing.receipts = existing.receipts.map(({ bankKey, questionId, questionNum, contentHash }) =>
+    ({ bankKey, questionId, questionNum, contentHash }));
+  assert.equal(other.plan(pkg, existing).state, 'already-published');
 });
 
 test('all 64 worked additions match their keyed answer at the stated precision', async () => {
@@ -126,7 +205,9 @@ test('publishes 250 usable items per course atomically and issues the original m
   const { selectBlueprintQuestions } = await tsImport('../server/mockBlueprint.ts', import.meta.url);
   const { mockSpecification, selectMockQuestions } = await tsImport('../server/mockExamSession.ts', import.meta.url);
   const { usMockBlueprintForBank } = await tsImport('../server/usMockBlueprint.ts', import.meta.url);
-  const db = await mysql.createConnection(database);
+  // Match the release client. The server session is UTC, but mysql2 binds
+  // dates in the host's local time unless its own time zone is explicit.
+  const db = await mysql.createConnection({ uri: database, timezone: 'Z', multipleStatements: false });
   try {
     await db.query("SET SESSION time_zone = '+00:00'");
     await db.query("CREATE TEMPORARY TABLE questions (id INT AUTO_INCREMENT PRIMARY KEY, bankKey VARCHAR(64) NOT NULL, questionNum INT NOT NULL, module VARCHAR(128) NOT NULL, difficulty VARCHAR(16), question TEXT NOT NULL, options TEXT NOT NULL, correctIndex INT NOT NULL, explanation TEXT NOT NULL, steps TEXT, tip TEXT, isCalc ENUM('yes','no') NOT NULL DEFAULT 'no', topic VARCHAR(128), cognitiveLevel ENUM('recall','application'), sourceTitle VARCHAR(255), sourceReference VARCHAR(512), sourceUrl VARCHAR(1024), blueprintObjective VARCHAR(255), reviewStatus ENUM('unreviewed','in_review','approved','rejected') NOT NULL DEFAULT 'unreviewed', reviewedBy VARCHAR(320), reviewedAt TIMESTAMP NULL, UNIQUE KEY (bankKey, questionNum))");
@@ -173,8 +254,10 @@ test('publishes 250 usable items per course atomically and issues the original m
     db.execute = execute;
     assert.deepEqual(await read(), before);
 
-    assert.equal((await publish(db, pkg)).inserted, 360);
+    const reviewedAt = new Date('2026-12-24T16:32:44.000Z');
+    assert.equal((await publish(db, pkg, reviewedAt)).inserted, 360);
     const after = await read();
+    assert.ok(after.questions.slice(640).every(row => row.reviewedAt.getTime() === reviewedAt.getTime()));
     assert.equal(plan(pkg, after).state, 'already-published');
     assert.deepEqual(after.questions.slice(0, 640), before.questions);
     assert.equal(after.receipts.length, 360);

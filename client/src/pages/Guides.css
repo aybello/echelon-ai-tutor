@@ -79,3 +79,14 @@
   .guide-library-card p { min-height: 0; }
   .guide-library-controls button { padding: 0 10px; }
 }
+
+.guide-labs { margin-block: 36px; }
+.guide-labs > p { color: #48617c; margin: 6px 0 18px; }
+.guide-labs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(305px, 100%), 1fr)); gap: 14px; }
+.guide-labs-grid article { position: relative; border: 1px solid var(--line); background: white; border-radius: 16px; padding: 18px; display: grid; align-content: start; grid-template-columns: auto 1fr; gap: 4px 14px; }
+.guide-labs-grid article:is(:hover, :focus-within) { border-color: #88b8f5; box-shadow: 0 4px 20px #1745780e; }
+.guide-labs-grid article > span { display: grid; place-items: center; color: #006a63; background: #e1f5f2; border-radius: 12px; width: 42px; height: 42px; grid-row: span 2; }
+.guide-labs-grid h3 { font-size: 1.04rem; letter-spacing: -.02em; }
+.guide-labs-grid h3 a { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.guide-labs-grid a::after { position: absolute; content: ""; inset: 0; border-radius: 16px; }
+.guide-labs-grid article p { color: #425872; font-size: .95rem; line-height: 1.45; }

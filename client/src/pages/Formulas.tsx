@@ -379,7 +379,7 @@ const CATEGORIES: FormulaCategory[] = [
           solution: "SVI = (250 × 1000) ÷ 2,500 = 100 mL/g",
           answer: "100 mL/g",
         },
-        tip: "Good settling: SVI 80–150 mL/g. Bulking sludge: SVI > 200 mL/g. Poor settling: SVI < 50 mL/g (pin floc).",
+        tip: "SVI measures settled volume per gram of suspended solids. Compare the result with the plant’s usual range at similar MLSS. The index alone cannot identify bulking or pin floc.",
       },
       {
         name: "Solids Retention Time (SRT / MCRT)",
@@ -415,7 +415,7 @@ const CATEGORIES: FormulaCategory[] = [
           solution: "F:M = (200 × 10,000) ÷ (4,000 × 2,000)\n= 2,000,000 ÷ 8,000,000 = 0.25 kg BOD/kg MLVSS·d",
           answer: "0.25 kg BOD/kg MLVSS·d",
         },
-        tip: "Conventional activated sludge F:M: 0.2–0.5. Extended aeration: 0.05–0.15. High F:M = dispersed growth, poor settling.",
+        tip: "Conventional activated sludge F:M: 0.2–0.5. Extended aeration: 0.05–0.15. The ratio alone cannot explain poor settling.",
       },
       {
         name: "BOD Removal Efficiency",

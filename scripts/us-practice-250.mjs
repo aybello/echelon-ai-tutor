@@ -111,17 +111,12 @@ function validateBaseline(bank, rows, info, receipts) {
   const stems = new Set(rows.map(row => normalize(row.question)));
   if (stems.size !== rows.length || (!receipts.length && bank.rows.some(row => stems.has(normalize(row.question)))))
     problems.push(bank.key + ': duplicate practice prompt');
-  if (receipts.length) {
-    const byNumber = new Map(rows.map(row => [row.questionNum, row.id]));
-    const logged = new Map(receipts.filter(r => r.bankKey === bank.key).map(r => [r.questionNum, r.questionId]));
-    if (bank.rows.some(r => !logged.has(r.questionNum) || logged.get(r.questionNum) !== byNumber.get(r.questionNum)))
-      problems.push(bank.key + ': missing or mismatched insert receipts');
-  }
   return problems;
 }
 
 export const { plan, publish, main } = insertOnlyRelease({
   state: 'US_PRACTICE_250', RELEASE_KEY, ACTOR: 'echelon-ai-content-review:2026-12-24', loadPackage, validateBaseline,
+  verifyReceipts: true, requireExactModules: true,
 });
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url))
   main().catch(error => { console.error(error.message); process.exitCode = 1; });

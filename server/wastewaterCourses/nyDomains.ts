@@ -12,31 +12,31 @@ type Assignments = Record<string, [practice: string, mock: string]>;
 // M = maintenance, O = equipment operation, P = process control, L = lab,
 // S = safety and administration. Lowercase means activated-sludge track only.
 const treatment: Assignments = {
-  inlet:          ["OMMOO MMPPO PPPPP OPPOM PPPPL", "OPPOP PLPMO"],
-  biological:     ["PpLOO POMPO OPOMP pllMp OMPPP", "POlMO pPOPp"],
-  control:        ["PppPl mplMp pOpPM ppppl llppp", "ppPLp ppPpM"],
-  nutrients:      ["PPLLP LPPPP POPLP pPpPP ppPPL", "LPPMP OPPPL"],
-  residuals:      ["POOPP POOPP POOPP OOOPP LPOP", "POOOP PPLOM"],
-  hydraulics:     ["MPPPO PPOOO MPPOO OOOMM OOOO", "MOOMP MOMOO"],
-  monitoring:     ["LLLLL LLLLL LLLLL LLLLL LLML", "LLSPL LMLLL"],
-  disinfection:   ["MPOPL LPMPP LLOLP PLPLP MPLP", "POOLP SPOML"],
-  equipment:      ["MMMOO MOOMM OOMMM SOMMS OOMM", "OOMMM MOMMM"],
-  stewardship:    ["SSSSS SSSSS SSSSS SSSSS SSSS", "SSSSS SSSSS"],
+  inlet:          ["OMMOO MMPPO PPPPP OPPOM PPPPL PPOOP OOPMP MPPOM MPPPP PPppM", "OPPOP PLPMO"],
+  biological:     ["PpLOO POMPO OPOMP pllMp OMPPP OPMOP OOOPP PPPPP OPMPP POPPP", "POlMO pPOPp"],
+  control:        ["PppPl mplMp pOpPM ppppl llppp lppmp Plppp plpol lpPPP pPpPP", "ppPLp ppPpM"],
+  nutrients:      ["PPLLP LPPPP POPLP pPpPP ppPPL ppppL PpPPp PPPpP OOPpp PSpPP", "LPPMP OPPPL"],
+  residuals:      ["POOPP POOPP POOPP OOOPP LPOP PPPPO OpPPP PPLPS PSPSO SLPSO", "POOOP PPLOM"],
+  hydraulics:     ["MPPPO PPOOO MPPOO OOOMM OOOO OOOMO OOOOO OOOOO OPOOO OMOMO", "MOOMP MOMOO"],
+  monitoring:     ["LLLLL LLLLL LLLLL LLLLL LLML LLLlL LLLLL LLLLL LLLLL LLLLL", "LLSPL LMLLL"],
+  disinfection:   ["MPOPL LPMPP LLOLP PLPLP MPLP PLPPM OPPPM LSOOP PLPPS OOLOL", "POOLP SPOML"],
+  equipment:      ["MMMOO MOOMM OOMMM SOMMS OOMM OOOOO OOOMM MMMMM OMOMM OOOOS", "OOMMM MOMMM"],
+  stewardship:    ["SSSSS SSSSS SSSSS SSSSS SSSS SSSSS SSSSS SSSSS SSSSS SSPSS", "SSSSS SSSSS"],
 };
 
 // E = equipment, R = sewer operation and repair, L = lift stations,
 // M = monitoring, S = safety and administration.
 const collection: Assignments = {
-  conveyance:     ["RRRRR MRRRR RRREM RRRRM RRRRR", "MRRRR RRRSR"],
-  gravity:        ["RRMMM MRRRM MRRMM RMMRM MRMMR", "RMRMR MRMMM"],
-  wetweather:     ["MMMMM MMEMM MMMMM MMMMM MMEMM", "MMMMM MMMEM"],
-  lift:           ["LLLLL LLLLL LLLLL LLLLL LLLLL", "LLLLL LLLLL"],
-  pumping:        ["ELLEE EELSL LEEEL LLELL ELES", "LLELE ELELE"],
-  inspection:     ["REEEE EEEEE MEMME MEEEE MMME", "REEES EEEES"],
-  cleaning:       ["ERRRR EEMSM EEEMR REMSM EMSE", "REEMR MEEMS"],
-  rehabilitation: ["RRRMR RRSMS RRRMM RRLMM RMRS", "RMMSR SRRMR"],
-  safety:         ["SSSSS SSSSS SSSSS SSSSS SSSS", "SSSSS SSSSS"],
-  management:     ["SRSSS SSSMR SSSSS SMSSR SSSS", "SSSSS SRSSS"],
+  conveyance:     ["RRRRR MRRRR RRREM RRRRM RRRRR RRRRR MRRRR RLRRS RERRE RERRM", "MRRRR RRRSR"],
+  gravity:        ["RRMMM MRRRM MRRMM RMMRM MRMMR RMMEM MMRMM RRRRR MMMRM MEEMR", "RMRMR MRMMM"],
+  wetweather:     ["MMMMM MMEMM MMMMM MMMMM MMEMM MRLMM MMMMM MMRMM MMMMM MMRMM", "MMMMM MMMEM"],
+  lift:           ["LLLLL LLLLL LLLLL LLLLL LLLLL LLLLL LLLLL LLLLL LLLLL LLLLL", "LLLLL LLLLL"],
+  pumping:        ["ELLEE EELSL LEEEL LLELL ELES RRERE EEEEE MEEEE LEEEE REEEE", "LLELE ELELE"],
+  inspection:     ["REEEE EEEEE MEMME MEEEE MMME MEMMM MSMMM EEEEE EEMEE MMSME", "REEES EEEES"],
+  cleaning:       ["ERRRR EEMSM EEEMR REMSM EMSE EEERR SEERE EEEEE EESEE SRERE", "REEMR MEEMS"],
+  rehabilitation: ["RRRMR RRSMS RRRMM RRLMM RMRS RRRRM RMRER ERRRE RRRRR ERRRR", "RMMSR SRRMR"],
+  safety:         ["SSSSS SSSSS SSSSS SSSSS SSSS SSSSS SSSSS SSSSS SSSSS SSSSS", "SSSSS SSSSS"],
+  management:     ["SRSSS SSSMR SSSSS SMSSR SSSS SSSSS SSSSS SSSSM SSSSR SSSSS", "SSSSS SRSSS"],
 };
 
 // Bind each position to the complete authored tuples. Changing a prompt,
@@ -62,9 +62,9 @@ function indexCore(
 }
 
 const plant = indexCore("treatment", curricula.treatment.core, treatment,
-  "d587ac18d9381eeeb58359d20db46a1cae86f075d6f58936e986603a862bd739");
+  "e1ffac45df5240ebabab11a9eff20094d55a4094355769ff304fa7c969d49f8b");
 const sewer = indexCore("collection", curricula.collection.core, collection,
-  "7c7dffb50707563d264df00d822a0404555a0d83d2d6edf0a20aff61a01886a8");
+  "75f00337070a524b77330a2c04652cd6d0853ea855c0143bea05627afe944285");
 
 // TN combines equipment domains. WY separates them, lists laboratory first
 // and includes activated sludge. Neither edition uses local licensing items.
