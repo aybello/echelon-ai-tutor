@@ -7,6 +7,6 @@ export function getPracticeGuidePath(path: string): string | null {
   if (course.courseKey === "oit-ww" || course.track === "wastewater-treatment") return "/wastewater";
   if (course.track === "wastewater-collection") return "/collection-guide";
   if (course.track === "water-distribution") return "/distribution-guide";
-  if (course.track === "water-quality") return "/lab";
+  if (course.track === "water-quality") return "/lab?course=" + encodeURIComponent(course.courseKey);
   return "/process";
 }

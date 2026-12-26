@@ -43,6 +43,7 @@ import {
   type Fault,
 } from "@shared/dosing";
 import { units, inventory, num } from "@shared/dosingUnits";
+import { jarDose, stationStart } from "@/components/jarTest/handoff";
 import { pins } from "@/components/dosing/pins";
 import { Panel, Basis } from "@/components/dosing/Panel";
 import Cases from "@/components/dosing/Cases";
@@ -78,10 +79,11 @@ export default function ChemCalc() {
   const requested = topics.find(k => k === params.get("step"));
 
   const [s, set] = useState(() =>
-    defaults(
+    stationStart(
       requested ??
         (getGuideResumeStep(guide, [...topics]) as Topic | null) ??
-        "chlorine"
+        "chlorine",
+      params
     )
   );
   const topic = s.chemical;
@@ -117,13 +119,17 @@ export default function ChemCalc() {
     progress
   );
   const preferred = originCourse ?? course;
+  const labQuery = new URLSearchParams(link("/lab").split("?")[1]);
+  if (preferred && isUS && !labQuery.has("course"))
+    labQuery.set("course", preferred.courseKey);
+  const jarLab = labQuery.size ? "/lab?" + labQuery : "/lab";
   const us = display ?? isUS;
   const [entry, setEntry] = useState(search);
   if (entry !== search) {
     setEntry(search);
     if (quiz && run) update(elapsed, false);
-    if (requested && requested !== topic) {
-      set(defaults(requested));
+    if (requested && (requested !== topic || jarDose(params) !== null)) {
+      set(stationStart(requested, params));
       test(false);
       update(0, false);
     }
@@ -303,6 +309,13 @@ export default function ChemCalc() {
       }
     >
       <div className="pl-body" ref={top} tabIndex={-1} lang="en">
+        {topic === "alum" && jarDose(params) === s.dose && (
+          <p className="pl-card p-3 mb-3">
+            Jar test · {s.dose} mg/L as dry alum. This simulator uses liquid
+            stock and a separate pump. Confirm the delivered dose and check pump
+            capacity. <Link href={jarLab}>Jar test</Link>
+          </p>
+        )}
         <div className="ic-strip dose-strip">
           <div className="dose-presets" role="group" aria-label="Chemical">
             {topics.map(k => (
@@ -528,6 +541,7 @@ export default function ChemCalc() {
               All study guides
             </a>
             <a href={link("/pumping", true, "cutaway")}>Pumping systems</a>
+            <Link href={jarLab}>Jar test</Link>
             <a href={link("/process-lab")}>Treatment lab</a>
             <a href={link("/instrumentation")}>
               Process control <ArrowRight />

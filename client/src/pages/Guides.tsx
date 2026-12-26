@@ -1,4 +1,4 @@
-import { ArrowRight, Bookmark, Box, Building2, CheckCircle2, ChevronDown, Clock3, Search } from "lucide-react";
+import { ArrowRight, Bookmark, Box, FlaskConical, Building2, CheckCircle2, ChevronDown, Clock3, Search } from "lucide-react";
 import { useState } from "react";
 import { Link, useSearch } from "wouter";
 import SiteFooter from "@/components/SiteFooter";
@@ -120,6 +120,12 @@ export default function Guides() {
           </article>;
         })}
       </div>
+      <aside className="guide-library-team">
+        <FlaskConical size={28} aria-hidden />
+        <div><h2>{t("Lab & sampling", "Laboratoire et échantillonnage")}</h2>
+          <p>{t("Run a six-jar test, compare alum doses and check your sampling technique.", "Comparez les doses d’alun dans six béchers et révisez vos techniques d’échantillonnage en anglais.")}</p></div>
+        <Link href={link("/lab")}>{t("Run a jar test", "Lancer un essai")} <ArrowRight size={16} aria-hidden /></Link>
+      </aside>
       <aside className="guide-library-team">
         <Building2 size={28} aria-hidden />
         <div><h2>{t("Training your crew?", "Vous formez votre équipe ?")}</h2>

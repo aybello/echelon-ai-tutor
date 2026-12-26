@@ -60,8 +60,10 @@ beforeAll(async () => {
         import "@/styles/TeamsRedesign.css";
         import "@/styles/LearningRedesign.css";
         import Page from "@/pages/ChemCalc";
+        import Laboratory from "@/pages/Lab";
+        import {Route,Switch} from "wouter";
         createRoot(document.getElementById("root")).render(
-          <SiteLanguageProvider><Page/></SiteLanguageProvider>
+          <SiteLanguageProvider><Switch><Route path="/lab" component={Laboratory}/><Route><Page/></Route></Switch></SiteLanguageProvider>
         );`,
     },
     plugins: [
@@ -416,5 +418,52 @@ it("round trips through the shared quiz with US course, product and component co
         dosing: { chemical: "alum", index: 2, mode: "auto", dose: 30 },
       },
     });
+  });
+}, 30000);
+
+it("compares jars, resumes after a shared quiz and transfers only the dry dose to the US station", async () => {
+  await fixture(390, async p => {
+    await p.goto(
+      "https://echelonpass.com/lab?country=US&state=GA&token=discard"
+    );
+    await p.locator(".jt-diagram").waitFor();
+    await button(p, "Save for comparison").click();
+    await button(p, "Storm runoff").click();
+    await button(p, "See results").click();
+    expect(await p.locator(".jt-compare").innerText()).toContain("51 mg/L");
+    await p.locator(".jt-reads button").nth(4).click();
+    await p.locator(".jt-choice .pl-primary").click();
+    expect(await p.locator(".jt-feedback").textContent()).toContain(
+      "Try again"
+    );
+    await p.locator(".jt-reads button").nth(3).press("Enter");
+    await p.locator(".jt-choice .pl-primary").click();
+    await p.locator(".pl-nav .pl-primary").click();
+    await p.locator(".qs-option").first().waitFor();
+    await p.getByText("Back to the jar test", { exact: false }).first().click();
+    expect(await p.locator(".jt-compare").innerText()).toContain("51 mg/L");
+    await p.locator(".jt-feedback a").click();
+    expect(await p.getByLabel("Dose target").inputValue()).toBe("51");
+    expect(await p.locator(".dose-panel").innerText()).toContain("US gal/h");
+    const query = new URL(p.url()).searchParams;
+    expect(query.get("state")).toBe("GA");
+    expect(query.has("token")).toBe(false);
+    await fits(p);
+  });
+}, 30000);
+
+it("can reject all jars and return a water quality learner to their own course", async () => {
+  await fixture(320, async p => {
+    await p.goto("https://guide.test/lab?course=wqa");
+    await p.getByLabel("Slow mix").press("End");
+    await button(p, "See results").click();
+    await button(p, "No jar meets both targets").click();
+    expect(await p.locator(".jt-feedback").textContent()).toContain("Correct");
+    expect(await p.locator(".jt-feedback a").count()).toBe(0);
+    await fits(p);
+    await p.getByText("Alum feed station").click();
+    expect(
+      await p.locator(".guide-nav__course a").getAttribute("href")
+    ).toMatch(/^\/wqa(\?|$)/);
   });
 }, 30000);

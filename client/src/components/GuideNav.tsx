@@ -117,7 +117,7 @@ export function useGuideCourse(
   const candidates = !isUS ? [] : stateConfig ? usCatalogueCourses(stateConfig, stream) : sharedUSCourses(stream);
   // A state credential is never inferred from a remembered Ontario or WPI class.
   const course = isUS ? candidates.find(c => c.courseKey === selection)
-    : getAllCourses().find(c => c.isActive && c.quizPath === getPracticePath(stream, jurisdiction, level));
+    : origin?.track === "water-quality" ? origin : getAllCourses().find(c => c.isActive && c.quizPath === getPracticePath(stream, jurisdiction, level));
   const path = course && (isUS ? usCourseHref(course, "practice", state?.code) : course.quizPath);
   const inventory = trpc.quiz.getBankMeta.useQuery(
     { bankKey: course?.questionBankKey ?? "" }, { enabled: !!path, staleTime: 60_000, retry: 1 },
@@ -133,7 +133,7 @@ export function useGuideCourse(
             <option value="">Choose a course{state ? " · " + state.name : ""}</option>
             {candidates.map(item => <option key={item.courseKey} value={item.courseKey}>{usCourseChoiceLabel(stateConfig, item)}</option>)}
           </select>}
-        </> : <>
+        </> : origin?.track === "water-quality" ? <span>{t("Water Quality Analyst", "Analyste de la qualité de l’eau")}</span> : <>
           <select aria-label={t("Exam jurisdiction", "Territoire d’examen")} value={jurisdiction}
             onChange={event => progress.setJurisdiction(event.target.value as GuideJurisdiction)}>
             <option value="ontario">Ontario</option><option value="wpi">WPI / ABC</option>
