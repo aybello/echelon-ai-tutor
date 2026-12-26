@@ -2356,13 +2356,13 @@
         "questionNum": 11,
         "expect": "c5af2c78a12ff7888a9c275a4440952d1b6d21bbd1085066fa9a57e9f4e8d378",
         "set": {
-          "explanation": "In the Class I outline the calculation count is part of the scored total. Adding it again would overstate the length of the exam. Pretest items are a separate consideration.",
-          "question": "The WPI Class I distribution outline shows 100 scored questions, including nine calculations. Before pretest questions, how many scored questions should a candidate budget time for?",
+          "explanation": "The outline assigns calculations within the component and field work totals. These are applied tasks within the relevant areas, not a fifth content area or a separate set of scored items.",
+          "question": "A study plan originally included only conceptual drills for the four areas of the 2025 WPI Class I Water Distribution outline. How should its calculation practice be organized to reflect the outline?",
           "options": [
-            "109 scored questions",
-            "91 scored questions",
-            "100 scored questions",
-            "110 scored questions"
+            "As a separate fifth content area outside the four allocations",
+            "As additional work beyond the listed scored allocation",
+            "Within the content areas where calculations are specified",
+            "In place of every recall question on the study plan"
           ]
         },
         "reason": "Apply the current standardized outline and keep local decisions separate."
@@ -3214,6 +3214,34 @@
         "reason": "Identify the intermediate quantity and its units before rounding."
       },
       {
+        "questionNum": 207,
+        "expect": "0a1e111b06721630ec5e147d40418e24bac2cdf8b8a1aa21b2bb6e954fe5c454",
+        "set": {
+          "question": "A crew can supply 4,200 gal for filling a new main. The fittings and appurtenances require 300 gal. A pipe data sheet lists a capacity of 2.6 gal per foot of pipe. How many feet can be filled with the remaining water?",
+          "options": [
+            "1,250 ft",
+            "1,380 ft",
+            "1,500 ft",
+            "1,615 ft"
+          ],
+          "explanation": "Reserve 300 gallons for the fittings and appurtenances. The pipe can receive 3,900 gallons, which fills 1,500 ft at 2.6 gallons per foot.",
+          "steps": [
+            {
+              "l": "Relationship",
+              "c": "Water available for pipe divided by capacity per foot"
+            },
+            {
+              "l": "Substitute stated values",
+              "c": "(4200 - 300) ÷ 2.6"
+            },
+            {
+              "l": "Final answer",
+              "c": "1,500 ft"
+            }
+          ]
+        }
+      },
+      {
         "questionNum": 208,
         "expect": "e934919722316c11086efb4677c5735e7ad0c52300cbc28386b36385bf51b8bf",
         "set": {
@@ -3241,6 +3269,34 @@
           ]
         },
         "reason": "Apply the existing reviewed US reference correction to an unmodified import."
+      },
+      {
+        "questionNum": 210,
+        "expect": "342a98aac251d5b4e1115b781a97895c77532347a45bc569174ac7f585fa7b76",
+        "set": {
+          "question": "A proposed main drops 12 ft in elevation over a 1,200 ft run. During design flow its downstream pressure head is 4 ft less than at the inlet. Assume equal velocities and no pumps or turbines. What is the average loss in feet of head per 100 ft of pipe?",
+          "options": [
+            "0.33 ft/100 ft",
+            "0.67 ft/100 ft",
+            "1.00 ft/100 ft",
+            "1.33 ft/100 ft"
+          ],
+          "explanation": "The hydraulic grade drops 16 feet because both elevation and pressure head decline. The alignment has twelve 100-foot sections, giving an average of 1.33 ft/100 ft.",
+          "steps": [
+            {
+              "l": "Relationship",
+              "c": "Elevation drop plus pressure head drop, divided by the number of 100-foot sections"
+            },
+            {
+              "l": "Substitute stated values",
+              "c": "(12 + 4) ÷ (1200 ÷ 100)"
+            },
+            {
+              "l": "Final answer",
+              "c": "1.33 ft/100 ft"
+            }
+          ]
+        }
       },
       {
         "questionNum": 214,
@@ -3484,7 +3540,28 @@
         "questionNum": 229,
         "expect": "15e1e61a6e2921cb4b8cb79d10566da0ce4ce86662199db1d47fa069db1af2c7",
         "set": {
-          "explanation": "The rise takes 138.6 ÷ 2.31 = 60 psi and friction takes a further 5 psi. At the stated flow, 80 − 60 − 5 leaves 15 psi. Check operating requirements separately."
+          "explanation": "The lower route needs 54 + 6 = 60 psi at the station. The higher route needs 42 + 24 = 66 psi. The larger requirement governs because the paths are in parallel.",
+          "question": "A booster discharges through two pressure zones. The lower zone requires 54 psi at its inlet and loses 6 psi from the station to that point. The higher zone requires 42 psi plus 24 psi for combined lift and losses. What minimum station pressure meets both inlet requirements before any local regulation?",
+          "options": [
+            "54 psi",
+            "60 psi",
+            "63 psi",
+            "66 psi"
+          ],
+          "steps": [
+            {
+              "l": "Relationship",
+              "c": "Identify the more demanding path, then add its required inlet pressure and path losses"
+            },
+            {
+              "l": "Substitute stated values",
+              "c": "42 + 24"
+            },
+            {
+              "l": "Final answer",
+              "c": "66 psi"
+            }
+          ]
         },
         "reason": "Identify the intermediate quantity and its units before rounding."
       },
@@ -3496,6 +3573,34 @@
           "question": "A dedicated meter for just the pump and drive shows 30.0 kW of electrical input while a pump delivers 990 gpm at 100 ft of total dynamic head. Use 3,960 as the water horsepower conversion divisor and 0.746 kW per horsepower. What is the wire-to-water efficiency?"
         },
         "reason": "Identify the intermediate quantity and its units before rounding."
+      },
+      {
+        "questionNum": 235,
+        "expect": "066788614fd1cd28a372e63bf23e77f104954eb253ac26c0143e33e973a561c1",
+        "set": {
+          "question": "A station must deliver 96,000 gallons during an 8-hour shift. To limit starts, the operator plans four equal pumping periods at 500 gpm, with no delivery between runs. How long must each run last?",
+          "options": [
+            "24 min",
+            "32 min",
+            "48 min",
+            "60 min"
+          ],
+          "explanation": "Each run must provide 24,000 gallons. Dividing by 500 gpm gives 48 min per run, or 192 total pumping minutes within the 8-hour shift.",
+          "steps": [
+            {
+              "l": "Relationship",
+              "c": "Total shift volume divided by number of runs and pump rate"
+            },
+            {
+              "l": "Substitute stated values",
+              "c": "96000 ÷ 4 ÷ 500"
+            },
+            {
+              "l": "Final answer",
+              "c": "48 min"
+            }
+          ]
+        }
       },
       {
         "questionNum": 241,
@@ -11164,7 +11269,22 @@
         "questionNum": 230,
         "expect": "aa3d5725fb8f56c32f265a3e457ed03f390beb50fd9d9af130f4a28b28334b8e",
         "set": {
-          "explanation": "Subtract the elevation rise and friction loss from upstream pressure head, then convert the remaining head to psi. Substituting gives (74 × 2.31-69.3-11.55) ÷ 2.31 = 39 psi."
+          "explanation": "Work back from the pressure required at the lower service. Add friction loss but subtract the pressure provided by the downhill run. Substituting gives 44 + (11.55 - 23.1) ÷ 2.31 = 39 psi.",
+          "question": "A service lies 23.1 ft below a pressure regulator. The service must receive 44 psi while flow consumes 11.55 ft of friction head. With no other head changes, what minimum regulator outlet pressure supplies the service? Use 2.31 ft per psi.",
+          "steps": [
+            {
+              "l": "Approach",
+              "c": "Work back from the pressure required at the lower service. Add friction loss but subtract the pressure provided by the downhill run."
+            },
+            {
+              "l": "Substitution",
+              "c": "44 + (11.55 - 23.1) ÷ 2.31"
+            },
+            {
+              "l": "Result",
+              "c": "39 psi"
+            }
+          ]
         },
         "reason": "Remove the extra period before the calculation and simplify the rounding note."
       },
@@ -11172,7 +11292,22 @@
         "questionNum": 231,
         "expect": "6f6892ea328a83f6463ba88d3ac262af2904ea3f47f23b62b7d4cd010e93cd1a",
         "set": {
-          "explanation": "Convert inside diameter to feet, multiply the circular area by pipe length, and convert cubic feet to gallons. Substituting gives 0.785 × (12 ÷ 12) × (12 ÷ 12) × 850 × 7.48 = 4,991 gal."
+          "explanation": "The diameters are 2 ft and 1 ft. Compute each section volume at its own area, add the cubic feet, then convert the total to gallons. Substituting gives 0.785 × (2 × 2 × 50 + 1 × 1 × 650) × 7.48 = 4,991 gal.",
+          "question": "A full header consists of 50 ft of 24-inch pipe followed by 650 ft of 12-inch pipe. Use actual inside diameters, 12 inches per foot, 7.48 gallons per cubic foot and circular area = 0.785 × diameter squared. What combined volume must be drained to empty both sections, to the nearest gallon?",
+          "steps": [
+            {
+              "l": "Approach",
+              "c": "The diameters are 2 ft and 1 ft. Compute each section volume at its own area, add the cubic feet, then convert the total to gallons."
+            },
+            {
+              "l": "Substitution",
+              "c": "0.785 × (2 × 2 × 50 + 1 × 1 × 650) × 7.48"
+            },
+            {
+              "l": "Result",
+              "c": "4,991 gal"
+            }
+          ]
         },
         "reason": "Remove the extra period before the calculation and simplify the rounding note."
       },
@@ -11231,7 +11366,22 @@
         "questionNum": 236,
         "expect": "16f98a1013cd75235082a950a7741fd254cab597208edb07766672d532dff01f",
         "set": {
-          "explanation": "Convert flow to cubic feet per second and divide by the pipe cross-sectional area in square feet. Substituting gives (320 ÷ 7.48 ÷ 60) ÷ (0.785 × (8 ÷ 12) × (8 ÷ 12)) = 2.04 ft/s."
+          "explanation": "The branch removes part of the header flow. Convert the remaining flow to cubic feet per second and divide by the cross-sectional area in square feet. Substituting gives ((440 - 120) ÷ 7.48 ÷ 60) ÷ (0.785 × (8 ÷ 12) × (8 ÷ 12)) = 2.04 ft/s.",
+          "question": "A common header supplies 440 gpm. A branch draws 120 gpm before the remaining water enters an 8-inch main. Find the average velocity in that full main in ft/s. Use actual inside diameter, 12 inches per foot, 7.48 gallons per cubic foot, 60 seconds per minute and circular area = 0.785 × diameter squared.",
+          "steps": [
+            {
+              "l": "Approach",
+              "c": "The branch removes part of the header flow. Convert the remaining flow to cubic feet per second and divide by the cross-sectional area in square feet."
+            },
+            {
+              "l": "Substitution",
+              "c": "((440 - 120) ÷ 7.48 ÷ 60) ÷ (0.785 × (8 ÷ 12) × (8 ÷ 12))"
+            },
+            {
+              "l": "Result",
+              "c": "2.04 ft/s"
+            }
+          ]
         },
         "reason": "Remove the extra period before the calculation and simplify the rounding note."
       },
@@ -11266,6 +11416,50 @@
           "explanation": "Calculate each drawdown and specific capacity, then divide the capacity decrease by the earlier capacity and multiply by one hundred. ((600 ÷ (70-40))-(540 ÷ (80-44))) ÷ (600 ÷ (70-40)) × 100 = 25.0 %. The earlier well produced 20 gpm per foot of drawdown. The new result is 15 gpm per foot. Compare the decline with the original 20."
         },
         "reason": "Explain intermediate units or the operational interpretation."
+      },
+      {
+        "questionNum": 241,
+        "expect": "ad6da9679b3eb3797874951d29bb011349566b41777c2fbe1b59bb6305bb9e4f",
+        "set": {
+          "question": "A Minnesota plant maintains a 27 mg/L dry alum dose on the combined flow from two sources. One provides 1.8 MGD throughout the day. The second contributes 1.2 MGD for 12 hours and is then shut down for 12 hours. Use 8.34 as the pounds-per-day conversion factor. What is the total dry alum use for the day?",
+          "explanation": "The second source contributes 0.6 million gallons over the day. Add that to the continuous production before applying the dose and conversion factor. Substituting gives (1.8 + 1.2 × 12 ÷ 24) × 27 × 8.34 = 540.4 lb/day.",
+          "steps": [
+            {
+              "l": "Approach",
+              "c": "The second source contributes 0.6 million gallons over the day. Add that to the continuous production before applying the dose and conversion factor."
+            },
+            {
+              "l": "Substitution",
+              "c": "(1.8 + 1.2 × 12 ÷ 24) × 27 × 8.34"
+            },
+            {
+              "l": "Result",
+              "c": "540.4 lb/day"
+            }
+          ]
+        }
+      },
+      {
+        "questionNum": 245,
+        "expect": "3302a7443674a56fe3323d58191b2f624d882ae828b6247293a30c192c946021",
+        "set": {
+          "question": "A mixing system has three identical parallel cells. Two are in service and split 1,280 gpm equally. Each active cell is 12 ft long and 8 ft wide, with water 5 ft deep. What is the theoretical detention time through one active path? Use 7.48 gal per cubic foot.",
+          "explanation": "Divide total flow between the two operating cells, excluding the spare. Divide the working volume of one cell by its share of the flow. Substituting gives 12 × 8 × 5 × 7.48 ÷ (1280 ÷ 2) = 5.61 min.",
+          "steps": [
+            {
+              "l": "Approach",
+              "c": "Divide total flow between the two operating cells, excluding the spare. Divide the working volume of one cell by its share of the flow."
+            },
+            {
+              "l": "Substitution",
+              "c": "12 × 8 × 5 × 7.48 ÷ (1280 ÷ 2)"
+            },
+            {
+              "l": "Result",
+              "c": "5.61 min"
+            }
+          ]
+        }
       },
       {
         "questionNum": 247,

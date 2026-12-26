@@ -40,6 +40,10 @@ export async function verifyPublic(read = readPublic, pkg = loadPackage()) {
         modules.some(m => !meta.modules.includes(m))) problems.push('module list');
     if (blueprintVersion !== undefined && meta?.blueprintVersion !== blueprintVersion)
       problems.push('mock blueprint version');
+    // Texas uses version 1 too, but retains its own valid weights.
+    if (['il-water-supply', 'ks-water-supply', 'mn-water-supply', 'abc-water-distribution'].includes(key) &&
+        (meta?.moduleTargets != null || meta?.minCalcPerMock != null || meta?.recallTargetPct != null))
+      problems.push('unexpected mock constraints');
     if (moduleTargets && (!meta?.moduleTargets || Object.keys(meta.moduleTargets).length !== modules.length ||
         modules.some(m => moduleTargets[m] !== meta.moduleTargets[m])))
       problems.push('mock module weights');
