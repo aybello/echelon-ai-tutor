@@ -169,6 +169,9 @@ it("makes all seven station instruments keyboard inspectable offline and saves S
       const pin = pins.nth(i);
       expect(await pin.getAttribute("aria-label")).toBe(name);
       await pin.press("Enter");
+      // Each selection moves focus to the detail panel on the next frame.
+      // Wait for that handoff before moving the keyboard to the next pin.
+      await p.locator(".ic-anchor:focus > .ic-note").waitFor();
       expect(await p.locator(".ic-note h2").innerText()).toBe(name);
       expect(await p.locator(".ic-note .ic-code").innerText()).toContain(code);
       expect(await pin.getAttribute("aria-pressed")).toBe("true");
