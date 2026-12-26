@@ -33,12 +33,15 @@ samples and common terminology can raise the score. Inspect suggestions with
 the stem and explanation. Do not infer exam pass rates, correctness or readiness.
 Baseline mode rejects different bank sets, concept IDs/order or model versions.
 --max-rise checks for regression. --fail-at checks the absolute option-only
-rate and rejects unscored banks. Either failed check exits 1.
+rate and rejects unscored banks. Add --resplit for ten additional five-fold
+runs with different partitions. The mean across those ten must also pass both
+checks. Run the baseline with the same setting. Either failed check exits 1.
 Input and baseline errors exit 2. No bank with <20 concepts is scored.
 """
 import argparse
 import hashlib
 import json
+import random
 import re
 import sys
 from collections import Counter, defaultdict
@@ -160,7 +163,21 @@ def score(items, top):
     }
 
 
-def audit(banks, top=5):
+def resplit_rates(items):
+    # Reorder whole questions, never individual choices. Use identical assignments
+    # in the before/after runs even when their training vocabulary has changed.
+    rates = []
+    for i in range(10):
+        sample = list(items)
+        random.Random(7891 + 83 * i).shuffle(sample)
+        rates.append(score(sample, 0)["optionOnlyRate"])
+    return {
+        "resplitMean": round(sum(rates) / len(rates), 6),
+        "resplitRates": rates,
+    }
+
+
+def audit(banks, top=5, resplit=False):
     results = {}
     with threadpool_limits(limits=1):
         for bank in sorted(banks):
@@ -169,12 +186,14 @@ def audit(banks, top=5):
             result = {"concepts": len(items), "idOrder": hashlib.sha256(order).hexdigest()}
             if len(items) >= MIN_CONCEPTS:
                 result.update(score(items, top))
+                if resplit:
+                    result.update(resplit_rates(items))
             else:
                 result.update(optionOnlyRate=None, status="too_few_concepts")
             results[bank] = result
     scored = [row for row in results.values() if row["optionOnlyRate"] is not None]
     return {
-        "method": METHOD,
+        "method": METHOD + ("/resplit-v1" if resplit else ""),
         "scoredBanks": len(scored),
         "unscoredBanks": len(results) - len(scored),
         "scoredConcepts": sum(row["concepts"] for row in scored),
@@ -192,12 +211,15 @@ def compare(report, previous, limit):
             raise ValueError("Different concept membership or input order.")
         if row["optionOnlyRate"] is None:
             continue
-        prior = old["optionOnlyRate"]
-        if type(prior) not in (float, int) or not 0 <= prior <= 1:
-            raise ValueError("Invalid baseline rate.")
-        change = round(row["optionOnlyRate"] - prior, 6)
-        row["change"] = change
-        if limit is not None and change > limit:
+        measures = {"optionOnlyRate": "change"}
+        if "resplitMean" in row:
+            measures["resplitMean"] = "resplitChange"
+        for field, delta in measures.items():
+            prior = old[field]
+            if type(prior) not in (float, int) or not 0 <= prior <= 1:
+                raise ValueError("Invalid baseline rate.")
+            row[delta] = round(row[field] - prior, 6)
+        if limit is not None and any(row[delta] > limit for delta in measures.values()):
             row["aboveLimit"] = True
             regressions += 1
     return regressions
@@ -205,7 +227,8 @@ def compare(report, previous, limit):
 
 def check_threshold(report, threshold):
     flagged = [name for name, row in report["banks"].items()
-               if row["optionOnlyRate"] is None or row["optionOnlyRate"] >= threshold]
+               if row["optionOnlyRate"] is None or row["optionOnlyRate"] >= threshold
+               or row.get("resplitMean", 0) >= threshold]
     report["threshold"] = threshold
     report["flaggedBanks"] = flagged
     return len(flagged)
@@ -227,6 +250,21 @@ def self_test():
                                   correctIndex=0, options='["a","b","c","d"]')) for n in range(1, 41)]
     control = audit(parse(no_features))
     assert control["banks"]["demo"]["optionOnlyRate"] == 0.25
+    repeated = audit(parse(no_features), resplit=True)
+    assert repeated["banks"]["demo"]["resplitRates"] == [0.25] * 10
+    assert check_threshold(repeated, 0.70) == 0
+    assert compare(repeated, repeated, 0.0) == 0
+    try:
+        compare(repeated, control, 0.0)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Incompatible split settings must be rejected")
+    higher = audit(parse(no_features), resplit=True)
+    higher["banks"]["demo"]["resplitMean"] = 0.70
+    assert check_threshold(higher, 0.70) == 1
+    assert compare(higher, repeated, 0.0) == 1
+    assert check_threshold(audit(parse(lines[:10]), resplit=True), 0.70) == 1
     assert check_threshold(baseline, 0.70) == 1
     assert check_threshold(control, 0.25) == 1  # equality also fails
     assert check_threshold(control, 0.70) == 0
@@ -256,6 +294,7 @@ def main():
     parser.add_argument("--top", type=int, default=5, help="IDs per bank for manual review, 0 to 25")
     parser.add_argument("--baseline", type=Path, help="JSON report for the same concept IDs and input order")
     parser.add_argument("--max-rise", type=float, help="Fail if any absolute rate increase exceeds this fraction")
+    parser.add_argument("--resplit", action="store_true", help="Also check the mean across ten additional five-fold runs")
     parser.add_argument("--fail-at", type=float, help="Flag banks at or above this option-only rate or with insufficient data")
     args = parser.parse_args()
     if args.fail_at is not None and not 0 < args.fail_at <= 1:
@@ -271,7 +310,7 @@ def main():
         banks = parse(sys.stdin.buffer)
     except ValueError as exc:
         parser.error(str(exc))
-    report = audit(banks, args.top)
+    report = audit(banks, args.top, resplit=args.resplit)
     failures = 0
     if args.baseline:
         try:
