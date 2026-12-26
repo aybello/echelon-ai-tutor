@@ -154,41 +154,63 @@ export default function MeterBench({ onPick, ...props }: Props) {
   } | null>(null);
   const view = { ...props, yaw, pitch, inspect: !props.progress && inspect };
   const current = useRef<View>(view);
+  const dispatch = useRef<() => boolean>(() => false);
   useEffect(() => {
     current.current = view;
-    model.current?.render(view);
+    dispatch.current();
   });
   useEffect(() => {
     const canvas = ref.current!;
+    let alive = true;
+    let stopped = false;
+    let observer: ResizeObserver | undefined;
+    function fallback() {
+      if (stopped) return;
+      stopped = true;
+      // Retire the renderer before disposal, which can itself lose context.
+      const mounted = model.current;
+      model.current = null;
+      dispatch.current = () => false;
+      canvas.removeEventListener("webglcontextlost", fallback);
+      try {
+        observer?.disconnect();
+      } catch {
+        // A failed observer must not prevent renderer disposal or the diagram.
+      }
+      try {
+        mounted?.dispose();
+      } catch {
+        // Cleanup is best-effort; the labelled diagram remains usable.
+      } finally {
+        if (alive) setMode("diagram");
+      }
+    }
+    dispatch.current = () => {
+      if (!alive || stopped || !model.current) return false;
+      try {
+        model.current.render(current.current);
+        return true;
+      } catch {
+        fallback();
+        return false;
+      }
+    };
     if (!supportsWebGL2()) {
-      setMode("diagram");
+      fallback();
       return;
     }
-    let alive = true,
-      lost = false;
-    const observer = new ResizeObserver(() =>
-      model.current?.render(current.current)
-    );
-    function fallback() {
-      lost = true;
-      observer.disconnect();
-      model.current?.dispose();
-      model.current = null;
-      if (alive) setMode("diagram");
-    }
+    observer = new ResizeObserver(() => dispatch.current());
     canvas.addEventListener("webglcontextlost", fallback);
     import("./meter")
       .then(({ mountMeter }) => {
-        if (!alive || lost) return;
+        if (!alive || stopped) return;
         model.current = mountMeter(canvas);
-        observer.observe(canvas);
-        model.current.render(current.current);
-        setMode("3D");
+        observer!.observe(canvas);
+        if (dispatch.current()) setMode("3D");
       })
       .catch(fallback);
     return () => {
       alive = false;
-      canvas.removeEventListener("webglcontextlost", fallback);
       fallback();
     };
   }, []);

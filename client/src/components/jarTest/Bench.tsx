@@ -32,43 +32,65 @@ export default function Bench({
   const picker = useRef(choose);
   const view = { settings, time, selected, yaw, elevation };
   const current = useRef(view);
+  const dispatch = useRef<() => boolean>(() => false);
   useEffect(() => {
     picker.current = choose;
     current.current = view;
-    engine.current?.render(view);
+    dispatch.current();
   });
   useEffect(() => {
     const canvas = ref.current!;
     let alive = true;
-    const fail = () => {
-      engine.current?.dispose();
+    let stopped = false;
+    let observer: ResizeObserver | undefined;
+    function fallback() {
+      if (stopped) return;
+      stopped = true;
+      // Retire the renderer before disposal, which can itself lose context.
+      const mounted = engine.current;
       engine.current = null;
-      if (alive) setMode("diagram");
+      dispatch.current = () => false;
+      canvas.removeEventListener("webglcontextlost", fallback);
+      try {
+        observer?.disconnect();
+      } catch {
+        // A failed observer must not prevent renderer disposal or the diagram.
+      }
+      try {
+        mounted?.dispose();
+      } catch {
+        // Cleanup is best-effort; the labelled diagram remains usable.
+      } finally {
+        if (alive) setMode("diagram");
+      }
+    }
+    dispatch.current = () => {
+      if (!alive || stopped || !engine.current) return false;
+      try {
+        engine.current.render(current.current);
+        return true;
+      } catch {
+        fallback();
+        return false;
+      }
     };
     if (!supportsWebGL2()) {
-      fail();
+      fallback();
       return;
     }
-    const observer = new ResizeObserver(() =>
-      engine.current?.render(current.current)
-    );
-    canvas.addEventListener("webglcontextlost", fail);
+    observer = new ResizeObserver(() => dispatch.current());
+    canvas.addEventListener("webglcontextlost", fallback);
     import("./bench3d")
       .then(({ mountBench }) => {
-        if (!alive) return;
+        if (!alive || stopped) return;
         engine.current = mountBench(canvas, n => picker.current(n));
-        observer.observe(canvas);
-        engine.current.render(current.current);
-        setMode("3D");
+        observer!.observe(canvas);
+        if (dispatch.current()) setMode("3D");
       })
-      .catch(() => {
-        if (alive) fail();
-      });
+      .catch(fallback);
     return () => {
       alive = false;
-      canvas.removeEventListener("webglcontextlost", fail);
-      observer.disconnect();
-      fail();
+      fallback();
     };
   }, []);
   const limit = (v: number) => Math.max(-1.05, Math.min(1.05, v));
