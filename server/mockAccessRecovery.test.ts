@@ -29,9 +29,10 @@ const ctx = { user: null, studentEmail: null, req: { headers: {}, cookies: {} },
 beforeEach(() => { vi.clearAllMocks(); access.status = "active"; ENV.cookieSecret = "synthetic-mock-access-only"; });
 
 function fixture(courseKey: string) {
-  const blueprint = mockBlueprintForBank(courseKey, 2025);
-  const rows = courseKey.startsWith("us-class1-")
-    ? blueprint!.flatMap((area, index) => Array.from({ length: 60 }, (_, i) => ({
+  const blueprintVersion = courseKey === "us-texas-class-d-water" ? 1 : 2025;
+  const blueprint = mockBlueprintForBank(courseKey, blueprintVersion);
+  const rows = blueprint
+    ? blueprint.flatMap((area, index) => Array.from({ length: 60 }, (_, i) => ({
       questionNum: 1000 + index * 60 + i, bankKey: courseKey, module: area.module, topic: "Synthetic topic",
       difficulty: "medium", question: "Synthetic question " + i, options: JSON.stringify(["A", "B", "C", "D"]),
       correctIndex: 0, explanation: "Synthetic explanation", cognitiveLevel: i < 16 ? "recall" : "application",
@@ -44,7 +45,7 @@ function fixture(courseKey: string) {
     select: () => ({ from: (table: unknown) => ({ where: () => {
       if (table === examResults) return { limit: async () => results };
       if (table === questions) return rows;
-      if (table === questionBankMeta) return { limit: async () => [{ bankKey: courseKey, modules: "[]", moduleTargets: null, blueprintVersion: 2025 }] };
+      if (table === questionBankMeta) return { limit: async () => [{ bankKey: courseKey, modules: "[]", moduleTargets: null, blueprintVersion }] };
       throw new Error("Unexpected synthetic read");
     } }) }),
     insert: (table: unknown) => ({ values: async (values: any) => {
@@ -57,11 +58,12 @@ function fixture(courseKey: string) {
   vi.mocked(getDb).mockResolvedValue(db);
   return { results, attempts, exam: appRouter.createCaller(ctx).exam };
 }
-const courses = ["mi-wastewater-treatment", "nc-water-treatment", "us-class1-water"];
+const courses = ["mi-wastewater-treatment", "nc-water-treatment", "us-texas-class-d-water", "us-class1-water"];
 async function start(courseKey: string) {
   const f = fixture(courseKey);
   const accessToken = await issueSubscriptionToken({ email, examTypes: [courseKey] });
   const choice = courseKey === "us-class1-water" ? { studyState: "HI" as const }
+    : courseKey === "us-texas-class-d-water" ? {}
     : { municipalGrade: courseKey === "mi-wastewater-treatment" ? "C" as const : "D-Well" as const };
   const active = await f.exam.startMock({ courseKey, accessToken, ...choice });
   return { ...f, input: { sessionId: active.sessionId, sessionToken: active.token, bankKey: courseKey,
@@ -113,7 +115,7 @@ describe("server-verified recovery, never typed-email migration", () => {
       await expect(appRouter.createCaller({ ...ctx, user: { id: 8, email: "other@example.test" } }).exam.recoverMock(input)).rejects.toThrow();
       await expect(appRouter.createCaller(ctx).exam.recoverMock(input)).rejects.toMatchObject({ code: "FORBIDDEN" });
     });
-  it.each(["mi-wastewater-treatment", "nc-water-treatment", "us-class1-water", "pa-water-treatment", "fl-wastewater-treatment", "in-wastewater-treatment"])(
+  it.each(["mi-wastewater-treatment", "nc-water-treatment", "us-texas-class-d-water", "us-class1-water", "pa-water-treatment", "fl-wastewater-treatment", "in-wastewater-treatment"])(
     "preserves the pre-upgrade generic %s receipt without assigning guest work to buyer", async courseKey => {
       const f = fixture("mi-wastewater-treatment");
       const issued = receipt(courseKey, null);

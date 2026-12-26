@@ -1,3 +1,4 @@
+import { resultExamType } from "../examResultType";
 import { observePaidCourse } from "../paidCourseActivation";
 import { createHash, randomUUID } from "node:crypto";
 import { TRPCError } from "@trpc/server";
@@ -189,8 +190,7 @@ export const pennsylvaniaSessionRouter = router({
             organizationMemberId, sessionId: id, courseKey: course, bankKey: course };
           await tx.insert(examResults).values({
             ...base, score, total: count, passed: passed ? "yes" : "no",
-            // Legacy examType is 32 characters. History uses courseKey first.
-            examType: course.length > 32 ? "pa-ww-part1" : course,
+            examType: resultExamType(course),
             stream: course.includes("wastewater") ? "wastewater" : "water",
             // Avoid reporting a full shared sitting against each individual test.
             timeTakenSeconds: sections.length === 1 ? Math.floor((duration - Math.max(0, deadline - receivedAt)) / 1000) : null,

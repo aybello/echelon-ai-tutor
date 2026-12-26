@@ -22,7 +22,7 @@ const modules: Record<string, string> = {
     export const trpc={useUtils:()=>({client:{exam:{recoverMock:{query:async input=>{
       if(input.sessionToken!=='signed-'+input.accessToken)throw Error('Wrong owner');
       const saved=JSON.parse(sessionStorage.getItem(Object.keys(sessionStorage).find(key=>key.startsWith('echelon.mock.v1:'))));
-      return {mode:'owned',sessionId:saved.sessionId,examType:window.course,courseKey:window.course,region:'HI',extended:false,
+      return {mode:'owned',sessionId:saved.sessionId,examType:window.course,courseKey:window.course,region:window.course==='us-texas-class-d-water'?undefined:'HI',extended:false,
         deadline:saved.deadline,preview:false,questionNums:[71],questions:null};
     }}},stripe:{checkAccess:{query:async input=>{const token=input.accessToken;const allowed=token==='restore-a'||token==='restore-b';window.accessCalls.push({input});return {hasAccess:allowed,recoveryOwner:allowed?(token==='restore-a'?'a'.repeat(64):'b'.repeat(64)):undefined};}}}}}),stripe:{checkAccess:{useQuery:(input,options)=>{
       const token=input.accessToken;const allowed=options.enabled&&(token==='restore-a'||token==='restore-b');
@@ -63,13 +63,17 @@ async function start(page: Page) {
   await page.getByText("Question privée restore-a", { exact: true }).waitFor();
 }
 describe("Verified-owner paid mock draft recovery", { timeout: 15000 }, () => {
-  it("keeps a restored Hawaii pass separate from both anonymous and other pass owners", async () => {
-    const { page, errors } = await mount("us-class1-water");
+  it.each([
+    ["us-class1-water", "HI"],
+    ["us-texas-class-d-water", "TX"],
+  ])("keeps a restored %s pass separate from anonymous drafts and other owners", async (course, state) => {
+    const { page, errors } = await mount(course);
     try {
-      await page.goto("https://mock-owner.echelon.test/us-class1-water-mock?country=US&state=HI");
+      await page.goto(`https://mock-owner.echelon.test/${course}-mock?country=US&state=${state}`);
       await page.addScriptTag({ content: script });
       await start(page);
-      await page.waitForFunction(() => !!sessionStorage.getItem("echelon.mock.v1:us-class1-water:HI:" + "a".repeat(64)));
+      const prefix = state === "HI" ? "us-class1-water:HI:" : "us-texas-class-d-water:";
+      await page.waitForFunction(key => !!sessionStorage.getItem(key), "echelon.mock.v1:" + prefix + "a".repeat(64));
       expect(await page.evaluate(() => Object.keys(sessionStorage).some(key => key.endsWith(":guest")))).toBe(false);
       await page.reload();
       await page.addScriptTag({ content: script });
