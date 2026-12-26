@@ -1,6 +1,9 @@
 import { createHmac, randomUUID } from "node:crypto";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { examResults } from "../drizzle/schema";
+import { examResults, type InsertExamResult } from "../drizzle/schema";
+import { getAllActiveCourseKeys } from "../shared/courseRegistry";
+import { resultExamType } from "./examResultType";
+import { resolveAccessForRequest } from "./_core/accessService";
 import type { TrpcContext } from "./_core/context";
 import { ENV } from "./_core/env";
 import { getDb } from "./db";
@@ -10,6 +13,10 @@ import { appRouter } from "./routers";
 const { identity, attribution } = vi.hoisted(() => ({
   identity: { userId: 5, studentEmail: "score@example.invalid", orgId: null, organizationMemberId: null },
   attribution: { orgId: null, organizationMemberId: null, flexLicenceId: null },
+}));
+vi.mock("./_core/accessService", async original => ({
+  ...await original<typeof import("./_core/accessService")>(),
+  resolveAccessForRequest: vi.fn().mockResolvedValue(false),
 }));
 vi.mock("./db", () => ({ getDb: vi.fn() }));
 vi.mock("./_core/learningIdentity", () => ({ resolveLearningIdentity: vi.fn().mockResolvedValue(identity) }));
@@ -30,12 +37,12 @@ function questionRows(count: number) {
   }));
 }
 
-function makeDb(rows: ReturnType<typeof questionRows>) {
+function makeDb(rows: ReturnType<typeof questionRows>, saved: InsertExamResult[] = []) {
   const insertValues = vi.fn().mockResolvedValue([]);
   // Only the DB boundary is fake: signing, validation and scoring remain real.
   const db: any = {
     select: vi.fn().mockReturnValue({ from: (table: unknown) => ({
-      where: () => table === examResults ? { limit: async () => [] } : Promise.resolve(rows),
+      where: () => table === examResults ? { limit: async () => saved } : Promise.resolve(rows),
     }) }),
     insert: vi.fn().mockReturnValue({ values: insertValues }),
     transaction: vi.fn(async (work: (tx: any) => Promise<void>) => work(db)),
@@ -82,6 +89,44 @@ beforeEach(() => {
 afterAll(() => { ENV.cookieSecret = originalSecret; });
 
 describe("real server mock scoring and denominator", () => {
+  it("keeps every active course within the result field without code collisions", () => {
+    const keys = getAllActiveCourseKeys().map(resultExamType);
+    expect(keys.every(k => k.length <= 32)).toBe(true);
+    expect(new Set(keys).size).toBe(keys.length);
+  });
+
+  it("saves PA Part I practice once while preserving the signed course, attempts and owner checks", async () => {
+    const courseKey = "pa-wastewater-treatment-part1-general";
+    const { rows, data } = fixture(100, 76, { courseKey });
+    const saved: InsertExamResult[] = [];
+    const { insertValues } = makeDb(rows, saved);
+    const submit = () => caller.exam.submitMock(data);
+    const access = vi.mocked(resolveAccessForRequest);
+    access.mockResolvedValue(true);
+    try {
+      expect(await submit()).toMatchObject({ score: 76, total: 100, persisted: true });
+      expect(data.examType).toBe(courseKey);
+      const result = insertValues.mock.calls[0][0] as InsertExamResult;
+      expect(result).toMatchObject({ examType: "pa-ww-part1", courseKey, bankKey: courseKey });
+      expect(insertValues.mock.calls[1][0][0]).toMatchObject({ examType: courseKey, courseKey, bankKey: courseKey });
+      for (const examType of [result.examType, courseKey, courseKey.slice(0, 32)]) {
+        saved[0] = { ...result, examType };
+        expect(await submit()).toMatchObject({ score: 76, total: 100, persisted: true });
+      }
+      for (const change of [{ examType: "pa-water-treatment" }, { bankKey: "pa-water-treatment" },
+        { userId: 121, studentEmail: null }]) {
+        saved[0] = { ...result, ...change };
+        await expect(submit()).rejects.toMatchObject({ code: "CONFLICT" });
+      }
+      saved[0] = result;
+      access.mockResolvedValue(false);
+      await expect(submit()).rejects.toMatchObject({ code: "FORBIDDEN" });
+      expect(insertValues).toHaveBeenCalledTimes(2);
+    } finally {
+      access.mockResolvedValue(false);
+    }
+  });
+
   it("scores and saves a perfect full 100-question exam", async () => {
     const { rows, data } = fixture(100, 100);
     const { insertValues } = makeDb(rows);

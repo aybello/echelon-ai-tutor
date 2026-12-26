@@ -42,6 +42,7 @@ import { statePracticeBank } from "../shared/pennsylvaniaBanks";
 import { selectBlueprintQuestions, mockBlueprintForBank, WPI_COLLECTION_BLUEPRINT } from "./mockBlueprint";
 import { collectionMockPool } from "./collectionMockPool";
 import { UNAVAILABLE_MOCK_MODULE } from "../shared/mockResult";
+import { matchesResultExamType, resultExamType } from "./examResultType";
 import { examCourseFilter } from "./courseActivityScope";
 import { MockReviewTooLargeError, scoredMockQuestionNums, activeMockQuestion, issueMockSession, issuedMockQuestions, issueMockReviewToken, mockOwner, mockSpecification, verifyMockReviewContext, verifyMockSession, validateMockSubmission, selectMockQuestions, shortenMockTargets, MOCK_SUBMISSION_GRACE_MS } from "./mockExamSession";
 import { ontarioWastewaterMockProfile } from "../shared/ontarioWastewaterMock";
@@ -877,7 +878,7 @@ export const appRouter = router({
           if (!existing) return null;
           const owned = (identity.userId && existing.userId === identity.userId)
             || (identity.studentEmail && existing.studentEmail?.toLowerCase() === identity.studentEmail.toLowerCase());
-          if (!owned || existing.examType !== manifest.examType || existing.bankKey !== storageBankKey) {
+          if (!owned || existing.bankKey !== storageBankKey || !matchesResultExamType(existing.examType, manifest.examType)) {
             throw new TRPCError({ code: "CONFLICT", message: "This exam session is already in use." });
           }
           return existing;
@@ -1003,7 +1004,7 @@ export const appRouter = router({
               // loses this insert and cannot write duplicate analytics.
               await tx.insert(examResults).values({
                 sessionId: input.sessionId, userId: identity.userId, studentEmail: identity.studentEmail,
-                examType: input.examType, stream: /ww|wastewater|water-coll/.test(manifest.courseKey) ? "wastewater" : "water", score: correct, total,
+                examType: resultExamType(manifest.examType), stream: /ww|wastewater|water-coll/.test(manifest.courseKey) ? "wastewater" : "water", score: correct, total,
                 passed: passed ? "yes" : "no", timeTakenSeconds: Math.floor((Math.min(Date.now(), manifest.deadline) - manifest.startedAt) / 1000),
                 moduleBreakdown: JSON.stringify(moduleBreakdown), calcOnly: input.calcOnly ? "yes" : "no",
                 bankKey: storageBankKey, courseKey: manifest.courseKey,

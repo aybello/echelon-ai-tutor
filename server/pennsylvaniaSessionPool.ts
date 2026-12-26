@@ -1,5 +1,5 @@
 import { TRPCError } from "@trpc/server";
-import { paForms, type PaTest } from "../shared/pennsylvaniaSession";
+import { paForms, paWastewaterBankTargets, type PaTest } from "../shared/pennsylvaniaSession";
 import { selectMappedMockQuestions } from "./mockExamSession";
 import type { parseLearnerQuestions } from "./routers/quizRouter";
 
@@ -32,11 +32,7 @@ const targets: Record<PaTest, Record<string, number>> = {
     [program]: 4, [safety]: 4, "Network components": 12, "Hydraulics": 11,
     "Storage": 8, "Water quality and monitoring": 10,
   },
-  wastewater: {
-    [program]: 4, [safety]: 4, "Treatment fundamentals": 14, "Disinfection and chlorination": 11,
-    "Solids handling and disposal": 9, "Chemical feed systems": 4, "Pumps, hydraulics and maintenance": 7,
-    "Flow measurement": 4, "Laboratory and administration": 6, "General chemistry for wastewater": 3, "Basic math": 16,
-  },
+  wastewater: { [program]: 4, [safety]: 4, ...paWastewaterBankTargets },
   collection: {
     [program]: 4, "Collection systems": 24, "Pumping stations": 11,
     "Industrial pretreatment": 6, "Work hazards": 14, "Flow, hydraulics and math": 19,

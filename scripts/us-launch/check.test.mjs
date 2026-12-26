@@ -7,7 +7,11 @@ import {
   planCorrections,
 } from "../apply-notes-corrections.mjs";
 import { releasePlans } from "./plans.mjs";
-import { compareInventory, sourceCatalogue } from "./catalogue.mjs";
+import {
+  compareInventory,
+  projectPracticeCount,
+  sourceCatalogue,
+} from "./catalogue.mjs";
 import { compareExports, readOnlyRequest } from "./content.mjs";
 import { healthMatches } from "./check.mjs";
 import {
@@ -80,6 +84,24 @@ test("a listed selection can hide a missing grade, a short mock pool or count dr
   assert.equal(compareInventory(catalogue, inventory).listed, 165);
 });
 
+test("only project Class I from reviewed stages and preserve higher snapshots", () => {
+  const key = "us-class1-water-dist";
+  const stages = [
+    { live: 198, total: 250 },
+    { live: 250, total: 500 },
+  ];
+  for (const observed of [198, 250, 500]) {
+    assert.equal(projectPracticeCount(key, observed, stages), 500);
+  }
+  assert.equal(projectPracticeCount(key, 750, stages), 750);
+  assert.equal(projectPracticeCount(key, 198, stages.slice(0, 1)), 250);
+  assert.equal(projectPracticeCount("other", 390), 390);
+  assert.throws(() => projectPracticeCount(key, 198, stages.slice(1)));
+  for (const n of [undefined, null, "250", 197, 199, 249, 251, 499, 500.1, NaN]) {
+    assert.throws(() => projectPracticeCount(key, n, stages));
+  }
+});
+
 test("counts each short practice bank once even when every selection has a full mock", t => {
   t.mock.timers.enable({
     apis: ["Date"],
@@ -88,19 +110,36 @@ test("counts each short practice bank once even when every selection has a full 
   const catalogue = sourceCatalogue();
   const counts = new Map([...catalogue.products.values()].map(p => [p.key, p.expected]));
   const original = [
-    ["us-texas-class-d-water", 120],
-    ["us-class1-water", 200],
-    ["us-class1-water-dist", 198],
-    ["pa-wastewater-treatment-part1-general", 122],
+    ["us-texas-class-d-water", 120, 500],
+    ["us-class1-water", 200, 500],
+    ["us-class1-water-dist", 198, 500],
+    ["pa-wastewater-treatment-part1-general", 122, 500],
   ];
-  for (const [key, count] of original) counts.set(key, count);
+  assert.equal(catalogue.summary.practiceTarget, 250);
+  assert.deepEqual(catalogue.summary.practiceTargetOverrides, {
+    "us-texas-class-d-water": 500,
+    "pa-wastewater-treatment-part1-general": 500,
+    "us-class1-water": 500,
+    "us-class1-water-dist": 500,
+  });
+  assert.equal(
+    catalogue.summary.practicePackageSha256,
+    "440a02579e88225ddd619ea6f6f8ef554daebd93c396744f326c38b3c637e900"
+  );
+  assert.match(catalogue.summary.texasPaPackageSha256, /^[a-f0-9]{64}$/);
+  assert.match(catalogue.summary.class1PackageSha256, /^[a-f0-9]{64}$/);
+  for (const [key, count, target] of original) {
+    assert.equal(catalogue.products.get(key).target, target);
+    assert.equal(catalogue.products.get(key).expected, target);
+    counts.set(key, count);
+  }
   const report = compareInventory(catalogue, counts);
   assert.equal(report.listed, 200);
   assert.deepEqual(report.insufficient, []);
-  assert.equal(report.practiceShortfall, 360);
+  assert.equal(report.practiceShortfall, 1360);
   assert.deepEqual(
     new Map(report.belowPracticeTarget.map(p => [p.key, p.shortfall])),
-    new Map(original.map(([key, count]) => [key, 250 - count]))
+    new Map(original.map(([key, count, target]) => [key, target - count]))
   );
   assert(report.affectedSelections.includes("TX/water-treatment"));
   assert(report.affectedSelections.includes("PA/wastewater-treatment"));
@@ -108,23 +147,56 @@ test("counts each short practice bank once even when every selection has a full 
   assert(!report.affectedSelections.includes("MO/water-treatment"));
 
   // Missouri adds the shared Class I treatment bank for Drinking Water D.
-  // One more selection depends on it, but the same 50 additions cover it.
+  // One more selection depends on it, but the same 300 additions cover it.
   t.mock.timers.tick(1);
   const january = sourceCatalogue();
   const after = compareInventory(january, counts);
   assert.deepEqual(after.affectedSelections.slice().sort(),
     [...report.affectedSelections, "MO/water-treatment"].sort());
-  assert.equal(after.practiceShortfall, 360);
+  assert.equal(after.practiceShortfall, 1360);
 
+  // All four banks share a 250 stage. The two independent pairs can then
+  // be imported in either order, without crediting work on the other pair.
   for (const [key] of original) counts.set(key, 250);
-  assert.deepEqual(compareInventory(january, counts).affectedSelections, []);
-  const complete = compareInventory(catalogue, counts);
-  assert.equal(complete.practiceShortfall, 0);
-  assert.deepEqual(complete.affectedSelections, []);
-  counts.set("us-class1-water", 251);
-  assert.deepEqual(compareInventory(catalogue, counts).countDrift, [
-    { key: "us-class1-water", actual: 251, expected: 250 },
+  const intermediate = compareInventory(january, counts);
+  assert.equal(intermediate.practiceShortfall, 1000);
+  assert.deepEqual(new Map(intermediate.belowPracticeTarget.map(p => [p.key, p.shortfall])),
+    new Map(original.map(([key]) => [key, 250])));
+  assert(intermediate.affectedSelections.includes("MO/water-treatment"));
+  for (const classFirst of [true, false]) {
+    for (const [key] of original) counts.set(key, key.startsWith("us-class1-") === classFirst ? 500 : 250);
+    const half = compareInventory(january, counts);
+    assert.equal(half.practiceShortfall, 500);
+    assert.equal(half.affectedSelections.includes("MO/water-treatment"), !classFirst);
+    assert.equal(half.affectedSelections.includes("TX/water-treatment"), classFirst);
+    assert.equal(half.affectedSelections.includes("PA/wastewater-treatment"), classFirst);
+  }
+  for (const [key] of original) counts.set(key, 500);
+  for (const [key] of original) {
+    counts.set(key, 499);
+    assert.equal(compareInventory(january, counts).practiceShortfall, 1);
+    counts.set(key, 500);
+  }
+  for (const snapshot of [catalogue, january]) {
+    const complete = compareInventory(snapshot, counts);
+    assert.equal(complete.practiceShortfall, 0);
+    assert.deepEqual(complete.affectedSelections, []);
+  }
+  counts.set("us-class1-water", 501);
+  const extra = compareInventory(catalogue, counts);
+  assert.equal(extra.practiceShortfall, 0);
+  assert.deepEqual(extra.countDrift, [
+    { key: "us-class1-water", actual: 501, expected: 500 },
   ]);
+  counts.delete("us-class1-water");
+  const missing = compareInventory(january, counts);
+  assert.deepEqual(missing.missing, ["us-class1-water"]);
+  assert.equal(missing.practiceShortfall, 0);
+  assert(missing.affectedSelections.includes("MO/water-treatment"));
+  for (const invalid of [undefined, null, "500", 0, -1, NaN, 500.1]) {
+    counts.set("us-class1-water", invalid);
+    assert.throws(() => compareInventory(january, counts), /Invalid inventory/);
+  }
 });
 
 test("deployment identity requires a recent healthy response with the matching source digest", () => {
