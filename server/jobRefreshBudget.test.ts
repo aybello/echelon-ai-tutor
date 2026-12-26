@@ -1,6 +1,8 @@
 import { assertAuditIntegrationDatabaseTarget } from "./auditIntegrationGuard";
 import mysql from "mysql2/promise";
 import { createHash } from "node:crypto";
+import { readFileSync, realpathSync, statSync } from "node:fs";
+import { dirname } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fetchAndIngest, JOB_REFRESH_BUDGET } from "./scripts/fetchJobs.mjs";
 import { ingestRss } from "./scripts/fetchJobsRss.mjs";
@@ -21,6 +23,28 @@ function memoryDatabase() {
   const connections: any[] = [];
   return { execute, states, createConnection: async () => { const conn = { execute, end: vi.fn() }; connections.push(conn); return conn; }, connections };
 }
+// Pin all four connections before creating the lock fixture. A fresh runner
+// must own the actual MySQL data directory and match its generated server ID.
+function closeoutFixture(directory: string | undefined) {
+  if (directory === undefined) {
+    return { datadir: "/home/ubuntu/jobs/job_H2KyvZao/mysql/", db: "echelon_ci" };
+  }
+  if (!/^\/(?:dev\/shm|tmp)\/echdb-(?:[A-Za-z0-9-]+\.)?[A-Za-z0-9]{6}\/data\/?$/.test(directory)) {
+    throw new Error("Expected a private disposable MySQL fixture directory");
+  }
+  const datadir = realpathSync(directory) + "/";
+  if (datadir !== directory && datadir !== directory + "/") throw new Error("Refusing a redirected MySQL fixture");
+  const owner = statSync(dirname(datadir));
+  if (owner.uid !== process.getuid?.() || (owner.mode & 0o077) !== 0) {
+    throw new Error("Expected a private disposable MySQL fixture directory");
+  }
+  const config = datadir + "auto.cnf";
+  if (realpathSync(config) !== config) throw new Error("Refusing a redirected MySQL identity");
+  const uuid = readFileSync(config, "utf8").match(/^server-uuid=([a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/m)?.[1];
+  if (!uuid) throw new Error("Missing disposable MySQL server ID");
+  return { datadir, db: "echelon_ci", uuid };
+}
+
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.useRealTimers(); });
 describe("Jobs callback budget and durable fairness", () => {
   it("finishes a national sweep before re-verifying earlier destinations", async () => {
@@ -224,12 +248,18 @@ describe("Jobs callback budget and durable fairness", () => {
     expect(execute).toHaveBeenCalledWith(expect.objectContaining({ timeout: 500 }), expect.any(Array));
     expect(vi.getTimerCount()).toBe(0);
   });
+  it("rejects arbitrary closeout directories before reading any server identity", () => {
+    for (const path of ["", "/var/lib/mysql", "/tmp/echdb-abc123/../data", "/tmp/other/data"]) {
+      expect(() => closeoutFixture(path)).toThrow("private disposable MySQL fixture");
+    }
+  });
   it.runIf(process.env.JOBS_SQL_CLOSEOUT_DB === "1")("bounds real mysql2 Prepare waiting for a disposable metadata lock", async () => {
     // The safety preload forbids standalone password variables. Require the
     // same pinned disposable CI URL as the board tests and verify the lock
     // fixture's data directory below before creating any tables.
     const target = assertAuditIntegrationDatabaseTarget(process.env.DATABASE_URL, () => false);
     expect(target.hostname).toBe("127.0.0.1");
+    const expectedIdentity = closeoutFixture(process.env.JOBS_SQL_CLOSEOUT_DATADIR);
     const config = { host: "127.0.0.1", port: 3306, user: "root", password: target.password, database: "echelon_ci", connectTimeout: 1000 };
     const connections: any[] = [];
     const table = `sql_closeout_${process.pid}_${Date.now()}`;
@@ -240,8 +270,8 @@ describe("Jobs callback budget and durable fairness", () => {
       for (let i = 0; i < 4; i++) {
         const conn = await mysql.createConnection(config);
         connections.push(conn);
-        const [[identity]]: any = await conn.query("SELECT @@datadir AS datadir, DATABASE() AS db");
-        expect(identity).toMatchObject({ datadir: "/home/ubuntu/jobs/job_H2KyvZao/mysql/", db: "echelon_ci" });
+        const [[identity]]: any = await conn.query("SELECT @@datadir AS datadir, DATABASE() AS db, @@server_uuid AS uuid");
+        expect(identity).toMatchObject(expectedIdentity);
       }
       const [holder, alter, control, victim] = connections;
       await holder.query(`CREATE TABLE ${table} (id INT)`); created = true;
