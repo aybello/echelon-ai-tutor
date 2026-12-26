@@ -121,11 +121,23 @@ test("counts each short practice bank once even when every selection has a full 
     "pa-wastewater-treatment-part1-general": 500,
     "us-class1-water": 500,
     "us-class1-water-dist": 500,
+    "il-water-supply": 500,
+    "ks-water-supply": 500,
   });
   assert.equal(
     catalogue.summary.practicePackageSha256,
     "440a02579e88225ddd619ea6f6f8ef554daebd93c396744f326c38b3c637e900"
   );
+  assert.match(catalogue.summary.ilKsPackageSha256, /^[a-f0-9]{64}$/);
+  const waiting = new Map(counts);
+  waiting.set("il-water-supply", 250);
+  waiting.set("ks-water-supply", 250);
+  const independent = compareInventory(catalogue, waiting);
+  assert.equal(independent.practiceShortfall, 500);
+  assert.deepEqual(independent.affectedSelections.sort(), [
+    "IL/water-distribution", "IL/water-treatment",
+    "KS/water-distribution", "KS/water-treatment",
+  ]);
   assert.match(catalogue.summary.texasPaPackageSha256, /^[a-f0-9]{64}$/);
   assert.match(catalogue.summary.class1PackageSha256, /^[a-f0-9]{64}$/);
   for (const [key, count, target] of original) {

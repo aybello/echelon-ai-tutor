@@ -8,11 +8,13 @@ import { insertOnlyRelease } from './lib/addendaRelease.mjs';
 import { assemble, loadPackage, plan, publish } from './us-practice-250.mjs';
 import { assemble as assemble500, loadPackage as load500, plan as plan500, publish as publish500 } from './us-class1-500.mjs';
 import { assemble as assemblePair, loadPackage as loadPair, plan as planPair, publish as publishPair } from './us-texas-pa-500.mjs';
+import { loadPackage as loadPlains, originalRows, plan as planPlains, publish as publishPlains } from './us-il-ks-500.mjs';
 import { verifyPublic } from './verify-us-practice-250.mjs';
 
 const pkg = loadPackage();
 const expansion = load500();
 const statePair = loadPair();
+const plains = loadPlains();
 const { usMockBlueprintForBank } = await tsImport('../server/usMockBlueprint.ts', import.meta.url);
 const read = name => JSON.parse(readFileSync(new URL('../content/' + name, import.meta.url), 'utf8'));
 const local = {
@@ -199,6 +201,97 @@ test('all 64 worked additions match their keyed answer at the stated precision',
     assert.equal(calculate(expression, decimal.length), BigInt(whole.replaceAll(',', '') + decimal), row.bankKey + ' ' + row.questionNum);
   }
 });
+
+test('Illinois and Kansas require the reviewed originals and matching mock profiles', () => {
+  const seed = () => ({
+    questions: plains.banks.flatMap(bank => originalRows(bank.key)).map((row, i) =>
+      ({ ...row, id: i + 1, reviewStatus: 'approved' })),
+    meta: plains.banks.map(bank => ({
+      bankKey: bank.key, modules: JSON.stringify(bank.modules), totalQuestions: 250,
+      moduleTargets: null, blueprintVersion: 1, contentVersion: 1,
+    })),
+    receipts: [],
+  });
+  const ready = planPlains(plains, seed());
+  assert.deepEqual(ready.problems, []);
+  assert.equal(ready.state, 'ready');
+  for (const bank of plains.banks) {
+    const keys = [0, 1, 2, 3].map(index => bank.rows.filter(q => q.correctIndex === index).length);
+    assert.deepEqual(keys.sort((a,b) => a-b), [62,62,63,63]);
+    assert.equal(bank.rows.length, 250);
+    assert.equal(bank.rows.filter(q => q.isCalc === 'yes').length, 92);
+  }
+  for (const alter of [
+    s => { s.questions[7].explanation += ' revised'; },
+    s => { s.questions[257].reviewStatus = 'rejected'; },
+    s => { s.questions[0].difficulty = 'invalid'; },
+    s => { s.meta[0].moduleTargets = '{}'; },
+    s => { s.meta[1].blueprintVersion++; },
+    s => { s.questions.pop(); },
+    s => { s.receipts.push({ questionId: 123 }); },
+  ]) {
+    const state = seed();
+    alter(state);
+    assert.equal(planPlains(plains, state).state, 'blocked');
+  }
+});
+
+async function rehearsePlains(db, read, parseLearnerQuestions) {
+  const { mockSpecification, selectMockQuestions } = await tsImport('../server/mockExamSession.ts', import.meta.url);
+  const { reviewedExamRow } = await tsImport('../server/examFormatClarifications.ts', import.meta.url);
+  for (const bank of plains.banks) {
+    await db.query('INSERT INTO questions (' + COLUMNS.map(c => '`' + c + '`').join(',') + ',reviewStatus) VALUES ?',
+      [originalRows(bank.key).map(row => [...COLUMNS.map(c => row[c]), 'approved'])]);
+    await db.execute('INSERT INTO question_bank_meta (bankKey,modules,totalQuestions) VALUES (?,?,?)',
+      [bank.key, JSON.stringify(bank.modules), bank.live]);
+  }
+  const before = await read();
+  const execute = db.execute.bind(db);
+  let updates = 0;
+  db.execute = (sql, args) => {
+    if (sql.startsWith('UPDATE question_bank_meta') && ++updates === 2) throw new Error('Kansas metadata failure');
+    return execute(sql, args);
+  };
+  try {
+    await assert.rejects(publishPlains(db, plains), /Kansas metadata failure/);
+  } finally { db.execute = execute; }
+  assert.deepEqual(await read(), before);
+  assert.equal((await publishPlains(db, plains)).inserted, 500);
+  const after = await read();
+  assert.deepEqual(after.questions.slice(0, before.questions.length), before.questions);
+  assert.deepEqual(after.receipts.slice(0, before.receipts.length), before.receipts);
+  assert.equal(after.receipts.length, before.receipts.length + 500);
+  for (const { key } of plains.banks) {
+    const rows = after.questions.filter(q => q.bankKey === key);
+    let pool = parseLearnerQuestions(rows);
+    assert.deepEqual(pool.map(q => q.id), Array.from({ length: 500 }, (_, i) => i + 1));
+    assert.equal(pool.filter(q => q.isCalc).length, 150);
+    let edits = 0;
+    for (const row of rows) {
+      const expected = reviewedExamRow(key, row.questionNum, row);
+      if (expected !== row) edits++;
+      const parsed = pool[row.questionNum - 1];
+      assert.equal(parsed.question, expected.question);
+      assert.equal(parsed.explanation, expected.explanation);
+      assert.equal(parsed.correctIndex, expected.correctIndex);
+    }
+    assert.equal(edits, key === 'il-water-supply' ? 11 : 80);
+    const spec = mockSpecification(key);
+    assert.equal(spec.count, 100);
+    for (let n = 0; n < 5; n++) {
+      const form = selectMockQuestions(pool, {}, spec.count, () => 0.5);
+      const used = new Set(form.map(q => q.id));
+      assert.equal(used.size, 100);
+      pool = pool.filter(q => !used.has(q.id));
+    }
+    assert.equal(pool.length, 0);
+  }
+  assert.equal((await publishPlains(db, plains)).inserted, 0);
+  assert.deepEqual(await read(), after);
+  await db.execute("UPDATE question_content_snapshots SET payload = '{}' WHERE releaseKey = ? AND bankKey = ? AND questionNum = 500",
+    [plains.releaseKey, plains.banks[1].key]);
+  await assert.rejects(publishPlains(db, plains), /mismatched insert receipt/);
+}
 
 async function rehearseStatePair(db, read, before, parseLearnerQuestions) {
   const { selectBlueprintQuestions, mockBlueprintForBank } = await tsImport('../server/mockBlueprint.ts', import.meta.url);
@@ -389,6 +482,7 @@ test('rehearses the 250 and both 500 imports atomically and issues the original 
     await db.execute("UPDATE question_content_snapshots SET payload = '{}' WHERE releaseKey = ? AND bankKey = ? AND questionNum = 250",
       [pkg.releaseKey, expansion.banks[0].key]);
     await assert.rejects(publish500(db, expansion), /original insert receipts/);
+    await rehearsePlains(db, read, parseLearnerQuestions);
   } finally {
     await db.end();
   }

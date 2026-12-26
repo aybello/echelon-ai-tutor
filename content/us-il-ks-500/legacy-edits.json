@@ -1,0 +1,133 @@
+{
+  "il-water-supply": {
+    "questions": [
+      {
+        "questionNum": 8,
+        "expect": "d45514e93be44c6ba8273aae6014ef3cf0486f080daec17f02b6905717c3af0e",
+        "set": {
+          "question": "Two Illinois community supplies serve similar populations. One plans to add ion exchange. What should its manager review with Illinois EPA to determine whether the facility class changes?",
+          "options": [
+            "The number of staff employed at the two plants",
+            "The treatment processes in the proposed water system",
+            "The historic water rates for both service areas",
+            "The most recent test scores of the operators"
+          ],
+          "explanation": "Illinois EPA describes facility categories by the operations and processes involved. Adding ion exchange can change the applicable class even when the population is unchanged."
+        }
+      },
+      {
+        "questionNum": 11,
+        "expect": "8f5351b76155d706e8a75e3eeff36b2e896d67a66dbde63a221ede171499f7e7",
+        "set": {
+          "question": "A certified Illinois drinking water operator has a list of completed renewal courses and wants to discard the supporting records after renewal. How long does Illinois EPA require the operator to maintain proof of training?",
+          "options": [
+            "One year",
+            "Three years",
+            "Six years",
+            "Nine years"
+          ],
+          "explanation": "Illinois EPA requires certified water supply operators to maintain their own proof of training for six years. The agency may audit those records."
+        }
+      },
+      {
+        "questionNum": 12,
+        "expect": "a3d13613445828a59bfa62e46bd60e354c97b4e515b1883786cbf08c0402f4b4",
+        "set": {
+          "question": "An Illinois operator has a renewal training receipt showing the date and cost of a class. Which information helps the state match that class to its approved training record?",
+          "options": [
+            "The Illinois EPA course identification number",
+            "The instructor's employee payroll number",
+            "The utility's public water supply identifier",
+            "The transaction number for the tuition payment"
+          ],
+          "explanation": "The course identification number is part of the proof of training. A receipt for payment alone does not document the approved course or the hours earned."
+        }
+      },
+      {
+        "questionNum": 13,
+        "expect": "cdf46a560baf7cd683435aa56df31a61b1902929830d063b7cea1ce49aad7567",
+        "set": {
+          "question": "A provider advertises an online treatment course for Illinois drinking water renewal hours. What should an operator check before counting the class toward renewal?",
+          "options": [
+            "The number of times the provider has offered the course",
+            "The availability of a printed version of the course slides",
+            "The number of utility employees who plan to attend",
+            "Illinois EPA approval of the course for renewal credit"
+          ],
+          "explanation": "Illinois EPA requires preapproval of training courses. Online delivery alone neither qualifies nor disqualifies a course for credit."
+        }
+      },
+      {
+        "questionNum": 14,
+        "expect": "9cd879a6aa89b43eeb70979f0defb080d3d89985c4e38762692a996c007636a9",
+        "set": {
+          "question": "A candidate is documenting hands-on experience for a full Illinois drinking water certificate. What verification should accompany the three references in the application?",
+          "options": [
+            "A verification letter prepared by a water supply official",
+            "A purchase receipt for each training manual used",
+            "A list of systems serving neighboring communities",
+            "A map of every service line in the water system"
+          ],
+          "explanation": "Illinois EPA asks for a verification letter from a water supply official in addition to references who can verify the applicant's character and experience."
+        }
+      },
+      {
+        "questionNum": 15,
+        "expect": "2db31e88b9d0c8af8a89ca303780bbc42cc82a33a30d9061f5e98f7fe950786d",
+        "set": {
+          "question": "An Illinois drinking water operator attended an approved class. Which portion of the day should be excluded from the renewal training hours?",
+          "options": [
+            "Time spent in the approved technical lecture",
+            "Time spent driving to and from the class",
+            "Time in a credited hands-on workshop",
+            "Instruction on approved water quality topics"
+          ],
+          "explanation": "Travel time is outside the instructional portion of a class. Report the actual approved training hours received."
+        }
+      },
+      {
+        "questionNum": 16,
+        "expect": "bdc013b1d64e67d892f25001d0e7ad1b9d87260e6a3e06adb58d09772007f7d7",
+        "set": {
+          "question": "A trainee sees a facility class on the water system record and an Operator in Training designation on a coworker's file. Which statement explains the difference?",
+          "options": [
+            "The facility class records the highest exam score earned by the utility's operator staff.",
+            "The trainee's designation changes to match any water system where the person is assigned.",
+            "The facility class describes the supply, while the designation records an individual's status.",
+            "The trainee's designation determines the treatment processes allowed at the facility."
+          ],
+          "explanation": "A facility classification relates to the water system's operations. An individual's training or certification record describes that person's qualification."
+        }
+      },
+      {
+        "questionNum": 17,
+        "expect": "91eea002d729b21fce742bef0dca0668cbfab69d21e9c24d54e275345284c0a3",
+        "set": {
+          "question": "An Illinois drinking water operator's certificate expired before the required renewal training was completed. The person plans to finish within the restoration period. What is the status in the meantime?",
+          "options": [
+            "The certificate remains expired until Illinois EPA restores it.",
+            "The certificate remains active if training is already scheduled.",
+            "The certificate converts automatically to an active lower class.",
+            "The certificate remains valid at the original employer's plant."
+          ],
+          "explanation": "The opportunity to complete outstanding training and apply for restoration does not extend an expired certificate. Verify restoration before relying on it for certified duties."
+        }
+      },
+      {
+        "questionNum": 18,
+        "expect": "998220c215620e385b9efe4f6a982331b79d909803b6d4708306726de9875de4",
+        "set": {
+          "question": "An Illinois Class D drinking water operator has enough technical hours for renewal but only 12 approved hours in total. What still needs to be resolved?",
+          "options": [
+            "The operator must instead document 30 hours for Class D.",
+            "The total falls short of the 15 hours required for Class D.",
+            "The technical portion alone satisfies the total requirement.",
+            "The utility can count routine hours at work for the difference."
+          ],
+          "explanation": "Class D requires 15 approved renewal training hours. Meeting the minimum technical portion alone does not meet the total, and ordinary on-the-job work does not count."
+        }
+      }
+    ],
+    "chapters": []
+  }
+}

@@ -40,7 +40,8 @@ export function clarifyExamFormat(bankKey: string, questionNum: number, row: Exa
 
 /** Keep the common path allocation-free and leave the original database row intact. */
 export function reviewedExamRow<T extends ExamItem>(bankKey: string, questionNum: number, row: T): T {
-  if (!reviewedBanks.has(bankKey)) return reviewedCentralItem(bankKey, questionNum, row);
+  if (!reviewedBanks.has(bankKey) || (hasCentralReview(bankKey) && !edits.has(bankKey + ":" + questionNum)))
+    return reviewedCentralItem(bankKey, questionNum, row);
   const text = clarifyExamFormat(bankKey, questionNum, row);
   return text.question === row.question && text.explanation === row.explanation ? row : { ...row, ...text };
 }
