@@ -26,10 +26,7 @@ function memoryDatabase() {
 // Pin all four connections before creating the lock fixture. A fresh runner
 // must own the actual MySQL data directory and match its generated server ID.
 function closeoutFixture(directory: string | undefined) {
-  if (directory === undefined) {
-    return { datadir: "/home/ubuntu/jobs/job_H2KyvZao/mysql/", db: "echelon_ci" };
-  }
-  if (!/^\/(?:dev\/shm|tmp)\/echdb-(?:[A-Za-z0-9-]+\.)?[A-Za-z0-9]{6}\/data\/?$/.test(directory)) {
+  if (!directory || !/^\/(?:dev\/shm|tmp)\/echdb-(?:[A-Za-z0-9-]+\.)?[A-Za-z0-9]{6}\/data\/?$/.test(directory)) {
     throw new Error("Expected a private disposable MySQL fixture directory");
   }
   const datadir = realpathSync(directory) + "/";
@@ -249,7 +246,7 @@ describe("Jobs callback budget and durable fairness", () => {
     expect(vi.getTimerCount()).toBe(0);
   });
   it("rejects arbitrary closeout directories before reading any server identity", () => {
-    for (const path of ["", "/var/lib/mysql", "/tmp/echdb-abc123/../data", "/tmp/other/data"]) {
+    for (const path of [undefined, "", "/var/lib/mysql", "/tmp/echdb-abc123/../data", "/tmp/other/data"]) {
       expect(() => closeoutFixture(path)).toThrow("private disposable MySQL fixture");
     }
   });
