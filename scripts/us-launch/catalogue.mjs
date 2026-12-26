@@ -196,8 +196,10 @@ export function sourceCatalogue() {
       practicePackageSha256: practice.packageSha256,
       class1PackageSha256: expansion.packageSha256,
       texasPaPackageSha256: states.packageSha256,
-      ilKsPackageSha256: plains.packageSha256,
-      mnAbcDistributionPackageSha256: distribution.packageSha256,
+      // Superseded insertion candidates, not the installed extension receipts.
+      // Count targets below are independent of installed-release provenance.
+      ilKsCandidatePackageSha256: plains.packageSha256,
+      mnAbcDistributionCandidatePackageSha256: distribution.packageSha256,
       practiceTargetOverrides: Object.fromEntries(
         [...additions, ...independent].map(bank => [bank.key, bank.total])
       ),

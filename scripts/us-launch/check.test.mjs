@@ -130,7 +130,9 @@ test("counts each short practice bank once even when every selection has a full 
     catalogue.summary.practicePackageSha256,
     "440a02579e88225ddd619ea6f6f8ef554daebd93c396744f326c38b3c637e900"
   );
-  assert.match(catalogue.summary.ilKsPackageSha256, /^[a-f0-9]{64}$/);
+  assert.equal(catalogue.summary.ilKsCandidatePackageSha256,
+    "785f6679008c282e58bf4e3f6987239d2a5ac7a05df6f2680a9a8c871b7e4300");
+  assert.equal(Object.hasOwn(catalogue.summary, "ilKsPackageSha256"), false);
   const waiting = new Map(counts);
   waiting.set("il-water-supply", 250);
   waiting.set("ks-water-supply", 250);
@@ -140,7 +142,9 @@ test("counts each short practice bank once even when every selection has a full 
     "IL/water-distribution", "IL/water-treatment",
     "KS/water-distribution", "KS/water-treatment",
   ]);
-  assert.match(catalogue.summary.mnAbcDistributionPackageSha256, /^[a-f0-9]{64}$/);
+  assert.equal(catalogue.summary.mnAbcDistributionCandidatePackageSha256,
+    "6491d2289eb60b7404d52d38dc17331481a8cea58fd1b057d6414cffe0177cc9");
+  assert.equal(Object.hasOwn(catalogue.summary, "mnAbcDistributionPackageSha256"), false);
   const partial = new Map(counts);
   partial.set("mn-water-supply", 250);
   partial.set("abc-water-distribution", 250);

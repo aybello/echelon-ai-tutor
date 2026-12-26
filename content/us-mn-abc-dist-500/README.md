@@ -1,18 +1,31 @@
 # Minnesota water supply and multi-state distribution
 
-This independent practice package adds questions 251–500 to two existing banks. The Minnesota treatment and distribution links share one pool. The New Hampshire and Virginia distribution links share the other. These are two products across four listings. No official exam questions, regulator endorsement or separate 500-question bank per grade is implied.
+## Superseded insertion candidate for the current live target
+
+Both banks already contain 500 questions from completed extension releases. Do not run this candidate's preflight, publish or verify database modes against the current target. Preserve all current rows, numbering, metadata and receipt histories. No question inserts are needed for this release.
+
+| Bank | Installed release key (saved execution evidence) | Installed package SHA-256 |
+| --- | --- | --- |
+| `mn-water-supply` | `us-practice-mn-20261224` | `dca7110e96c4af44ab42807bfe5c9200ebccbd533046cdf084e6f218149cfc6e` |
+| `abc-water-distribution` | `us-practice-us-water-remainder-20261226` | `b1092e81de57e50bedd2c6c8d63c1d67298c85fb51cc3659af49e26a4e629f2f` |
+
+Candidate release key `us-mn-abc-dist-500-20261226` and digest `6491d2289eb60b7404d52d38dc17331481a8cea58fd1b057d6414cffe0177cc9` identify archived authored selections only, not installed provenance. ABC's installed identity is the narrowed water-only remainder release, not the full US bundle digest `6e4029e739f54fc5f62e9ae1fbade6dc8d38bb069124629177cbf70daee10c2a`.
+
+The December 26 reconciliation review records saved execution evidence in `us500-live-import-20261226`: `remaining-{mn,us}-publish-result.json`, `remaining-{mn,us}-repeat-verification.json`, `inventory-final.json`, `public-final.json` and `preservation-final.json`. These are not a fresh production inspection. Public counts alone do not verify package payloads or receipts.
+
+The retained candidate was designed to add questions 251–500 to a 250-row baseline. Those slots are occupied by a different completed cohort. The Minnesota treatment and distribution links share one pool. The New Hampshire and Virginia distribution links share the other. These are two products across four listings. No official exam questions, regulator endorsement or separate 500-question bank per grade is implied. All addition counts and projected topic tables below describe the unused candidate, not the installed cohort.
 
 | Course | Modules | Original concepts + math | New concepts + math | Combined concepts + math |
 | --- | ---: | ---: | ---: | ---: |
 | Minnesota water supply | 12 | 192 + 58 | 158 + 92 | 350 + 150 |
 | Multi-state distribution | 10 | 200 + 50 | 150 + 100 | 350 + 150 |
 
-## Release checks for Manus
+## Retained offline checks and code-only release
 
-1. Rebuild offline with `node scripts/us-mn-abc-dist-500.mjs`. Confirm the 500 additions and digest `6491d2289eb60b7404d52d38dc17331481a8cea58fd1b057d6414cffe0177cc9`. The source selections, original questions and learner-facing corrections are pinned. Keep the independent Illinois and Kansas package and the older extension scripts separate. Do not apply another expansion to the same slots.
-2. Before an authorized release, verify the deployed revision, active database target, verified TLS, backup and rollback plan. Confirm the [reference corrections](../../docs/us-launch/US-REFERENCE-BANK-REVIEW.md), including the final distribution clarification at 243. The insert script never applies those corrections. Run `node scripts/us-mn-abc-dist-500.mjs --mode=preflight`. Reconcile any differences in approved originals, modules, mock profiles or receipts. Do not relax the guard to fit different content. An already published package goes straight to verification.
-3. Only after separate approval, use the exact preflight digests in `CONFIRM_US_MN_ABC_DIST_500_PACKAGE` and `CONFIRM_US_MN_ABC_DIST_500_TARGET`. Run `node scripts/us-mn-abc-dist-500.mjs --mode=publish` once. Both banks and the insert receipts commit together. Reconcile transaction state before retrying after any interruption.
-4. Run `node scripts/us-mn-abc-dist-500.mjs --mode=verify` and confirm all 500 receipts. After cache refresh run `node scripts/verify-us-mn-abc-dist-500.mjs`. Confirm both totals, topic notes, 150 calculations per course and the unchanged 100-question independent practice mocks. Smoke-test the four paths including resumed attempts with a verified pass. Never reimport to repair a stale count.
+1. Keep authored selections and offline tools. `node scripts/us-mn-abc-dist-500.mjs` without a database mode rebuilds the candidate offline. Its pinned digest validates candidate assembly only. The guarded local MySQL rehearsal remains for disposable obsolete-baseline fixtures.
+2. Retain the [reference corrections](../../docs/us-launch/US-REFERENCE-BANK-REVIEW.md), including distribution clarification 243. Keep exact-version fresh-read corrections and verified-owner recovery independent of insertion. Preserve issued mock snapshots, scoring, attempts and existing mock profiles.
+3. Keep the 500-question targets. Check learner totals, topic notes, 150 calculations per bank and unchanged 100-question practice mocks against the completed banks. Preserve resumed attempts with a verified pass. Any separately authorized receipt reconciliation must use the installed identities above, not candidate verification.
+4. Any future use of candidate questions requires a separate release reviewed against the complete current bank. Review duplicate prompts and concept overlap before choosing fresh numbering or exact-before-image corrections. Never overwrite 251–500, renumber the whole proposal, manufacture receipts or weaken guards.
 
 The application applies ten targeted display revisions to the existing rows in [central review](../final-us-review-2026-12/edits.json) when their expected fingerprints match. The first 250 database rows and question numbers are preserved. Release tests exercise rejected originals, rollback, receipt tampering, repeat runs, learner parsing and five disjoint mock draws per pool. Disjoint draws test capacity. Actual random sessions can overlap.
 
@@ -54,7 +67,7 @@ The proposed 250 additions bring the shared ABC distribution bank to 500 indepen
 - The app uses 100 scored practice questions in 180 minutes at a 70% study target on these routes. It does not apply the separate Class I four-area selector to this multi-grade bank.
 - The [WPI 2025 criteria](https://gowpi.org/services/2025-need-to-know-criteria/) and the [Class I distribution table](https://gowpi.org/wp-content/uploads/2026/04/WaterDistribution-%E2%80%93-Class-1_mh-fin.pdf) support the program-specific questions. The Class I areas have 35, 30, 15 and 20 scored items. Six component calculations and three field or equipment calculations are included. Standardized forms allow up to ten additional unidentified pretest items. These facts apply to the specified standardized outlines. They do not establish the format or passing score of a local exam.
 - Reviewed the state boundaries in `docs/us-launch/US-REFERENCE-BANK-REVIEW.md`, `docs/us-launch/ABC-OPERATIONS.md`, `docs/us-launch/us-format-review-2026-12.json`, `shared/usWaterPractice.ts` and the Class I table in `server/usMockBlueprint.ts`. State references include [New Hampshire Env-Dw 500](https://gc.nh.gov/rules/state_agencies/env-dw500.html) and [Virginia 18VAC160-30](https://law.lis.virginia.gov/admincodefull/title18/agency160/chapter30/). No new state-specific licensing facts or operating requirements were introduced.
-- Each addition has a new prompt, choices, rationale, topic and difficulty review. All 302 ABC distribution source IDs reserved by the prior 250 and Class I releases are excluded. The new mapping uses 149 ABC distribution slots and 101 unused Ohio distribution v2 slots. Those 101 have equivalent operational modules, answer positions, calculation flags and general WPI or EPA references. They are from the Ohio original sequence, outside its future extension. The new questions contain no Ohio-specific legal requirements. The draft identifiers preserve provenance. Do not stack the older offline US practice extension on this release.
+- Each candidate addition has a rewritten prompt, choices, rationale, topic and difficulty review. The mapping excludes 302 ABC distribution source IDs reserved by the prior 250 and Class I candidates, but omits the completed extension cohort. It uses 149 ABC distribution slots and 101 Ohio distribution v2 slots. Reconciliation found 91 ABC donor IDs already assigned in the completed destination. The Ohio selections have equivalent operational modules, answer positions, calculation flags and general WPI or EPA references. The candidate questions contain no Ohio-specific legal requirements. Draft identifiers preserve donor provenance; donor reuse and rewritten content are separate checks. Preserve the completed extension rather than stacking either proposal into occupied slots.
 
 | Module | Prior | New concepts | New calculations | Projected |
 | --- | ---: | ---: | ---: | ---: |
