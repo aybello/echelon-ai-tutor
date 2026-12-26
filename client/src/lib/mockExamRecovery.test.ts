@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import ts from "typescript";
 import { describe, expect, it, vi } from "vitest";
+import { usPracticeScope } from "./usPracticeScope";
 import { studyText } from "@shared/studyLocale";
 import { extendedStateFor } from "@shared/extendedMock";
 import { usMockFormat } from "@shared/usMockFormat";
@@ -187,6 +188,7 @@ describe("mock exam terminal results recovery action", () => {
     const callback = startHandler({
       ...setters, startingRef, startMock: { mutateAsync }, productKey, storedAccessTokenForAccess: undefined,
       pendingDevice, setMoving,
+      usPractice: usPracticeScope(productKey, stateCode ? "country=US&state=" + stateCode : "", "echeloninstitute.ca"),
       // These are lexical dependencies of the real component callback, not handler logic.
       extended, extendedChoice, EXAM_QUESTIONS: 110, EXAM_DURATION: 10800, usMockFormat,
       region, municipalGrade: undefined, localPractice, governedClassIV, t: (key: Parameters<typeof studyText>[1]) => studyText("en", key),
@@ -199,6 +201,7 @@ describe("mock exam terminal results recovery action", () => {
     expect(mutateAsync).toHaveBeenCalledTimes(1);
     expect(mutateAsync).toHaveBeenCalledWith({
       courseKey: productKey, accessToken: undefined,
+      ...(productKey.startsWith("wpi-class") && { usPractice: true }),
       ...(extended ? { studyState: "AL", extendedPractice: true } : region || localPractice ? { studyState: region ?? localPractice?.stateCode } : {}),
     });
     expect(startingRef.current).toBe(true);
@@ -258,7 +261,7 @@ describe("mock exam terminal results recovery action", () => {
     const setMoving = vi.fn();
     const callback = startHandler({
       ...setters, startingRef, startMock: { mutateAsync }, productKey, storedAccessTokenForAccess: undefined,
-      pendingDevice, setMoving,
+      pendingDevice, setMoving, usPractice: undefined,
       extended: false, extendedChoice: undefined, usMockFormat,
       municipalGrade, EXAM_QUESTIONS: 50, EXAM_DURATION: 7200,
       region: undefined, localPractice: undefined, governedClassIV: false, t: (key: Parameters<typeof studyText>[1]) => studyText("en", key),
