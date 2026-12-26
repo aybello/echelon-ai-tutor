@@ -1,8 +1,8 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Box, RotateCcw, RotateCw, ScanSearch } from "lucide-react";
-import { supportsWebGL2 } from "@/lib/webglSupport";
+import { useBenchRenderer } from "../useBenchRenderer";
 import { cells, cellNames, marks, type Cell } from "@shared/residual";
-import type { ResidualView, mountColorimeter } from "./colorimeter";
+import type { ResidualView } from "./colorimeter";
 
 function Diagram({ view: v }: { view: ResidualView }) {
   const id = useId();
@@ -209,10 +209,11 @@ type Props = Pick<
   ResidualView,
   "selected" | "reading" | "colours" | "progress"
 > & { onPick: (cell: Cell) => void };
+async function loadScene() {
+  return (await import("./colorimeter")).mountColorimeter;
+}
+
 export default function ResidualBench({ onPick, ...state }: Props) {
-  const canvas = useRef<HTMLCanvasElement>(null),
-    model = useRef<ReturnType<typeof mountColorimeter> | null>(null);
-  const [mode, setMode] = useState<"3D" | "diagram" | "loading">("loading");
   const [inspect, focus] = useState(false),
     [yaw, rotate] = useState(-0.16),
     [pitch, tilt] = useState(0.36);
@@ -223,46 +224,7 @@ export default function ResidualBench({ onPick, ...state }: Props) {
     pitch: number;
   } | null>(null);
   const view = { ...state, yaw, pitch, inspect: inspect && !state.progress };
-  const current = useRef(view);
-  useEffect(() => {
-    current.current = view;
-    model.current?.render(view);
-  });
-  useEffect(() => {
-    const el = canvas.current!;
-    if (!supportsWebGL2()) {
-      setMode("diagram");
-      return;
-    }
-    let alive = true;
-    const resize = new ResizeObserver(() =>
-      model.current?.render(current.current),
-    );
-    function stop() {
-      alive = false;
-      resize.disconnect();
-      model.current?.dispose();
-      model.current = null;
-      el.removeEventListener("webglcontextlost", fallback);
-    }
-    function fallback() {
-      if (alive) {
-        stop();
-        setMode("diagram");
-      }
-    }
-    el.addEventListener("webglcontextlost", fallback);
-    import("./colorimeter")
-      .then(({ mountColorimeter }) => {
-        if (!alive) return;
-        model.current = mountColorimeter(el);
-        resize.observe(el);
-        model.current.render(current.current);
-        setMode("3D");
-      })
-      .catch(fallback);
-    return stop;
-  }, []);
+  const { canvas, mode, hitTest } = useBenchRenderer(view, loadScene);
   const zoom = (on: boolean) => {
     focus(on);
     rotate(on ? 0 : -0.16);
@@ -315,6 +277,7 @@ export default function ResidualBench({ onPick, ...state }: Props) {
         {mode !== "3D" && <Diagram view={view} />}
         <canvas
           ref={canvas}
+          aria-hidden={mode !== "3D"}
           tabIndex={mode === "3D" ? 0 : -1}
           aria-label="Chlorine colorimeter. Rotate with the arrow keys or select a cell below."
           style={{ visibility: mode === "3D" ? "visible" : "hidden" }}
@@ -352,7 +315,7 @@ export default function ResidualBench({ onPick, ...state }: Props) {
               Math.hypot(p.x - e.clientX, p.y - e.clientY) > 5
             )
               return;
-            const cell = model.current?.pick(e.clientX, e.clientY);
+            const cell = hitTest(e.clientX, e.clientY);
             if (cell) {
               if (cell === state.selected) zoom(!inspect);
               else onPick(cell);

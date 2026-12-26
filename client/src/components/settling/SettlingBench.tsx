@@ -1,8 +1,8 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { Box, RotateCcw, RotateCw, ScanLine } from "lucide-react";
-import { supportsWebGL2 } from "@/lib/webglSupport";
+import { useBenchRenderer } from "../useBenchRenderer";
 import { reading } from "@shared/settling";
-import type { mountVessels, View } from "./vessels";
+import type { View } from "./vessels";
 
 type Props = Pick<View, "samples" | "minute">;
 function Elevation({
@@ -156,10 +156,11 @@ function Elevation({
   );
 }
 
+async function loadScene() {
+  return (await import("./vessels")).mountVessels;
+}
+
 export default function SettlingBench({ samples, minute }: Props) {
-  const ref = useRef<HTMLCanvasElement>(null),
-    engine = useRef<ReturnType<typeof mountVessels> | null>(null);
-  const [mode, setMode] = useState<"load" | "3D" | "diagram">("load");
   const [yaw, turn] = useState(0.105),
     [elevation, tilt] = useState(0.222);
   const [focus, inspect] = useState<number | null>(null);
@@ -169,43 +170,7 @@ export default function SettlingBench({ samples, minute }: Props) {
     yaw: number;
     elevation: number;
   } | null>(null);
-  const current = useRef<View>({ samples, minute, yaw, elevation, focus });
-  useEffect(() => {
-    current.current = { samples, minute, yaw, elevation, focus };
-    engine.current?.render(current.current);
-  }, [samples, minute, yaw, elevation, focus]);
-  useEffect(() => {
-    const canvas = ref.current!;
-    if (!supportsWebGL2()) {
-      setMode("diagram");
-      return;
-    }
-    let alive = true;
-    const observer = new ResizeObserver(() =>
-      engine.current?.render(current.current)
-    );
-    function release() {
-      observer.disconnect();
-      engine.current?.dispose();
-      engine.current = null;
-      if (alive) setMode("diagram");
-    }
-    canvas.addEventListener("webglcontextlost", release);
-    import("./vessels")
-      .then(({ mountVessels }) => {
-        if (!alive) return;
-        engine.current = mountVessels(canvas);
-        observer.observe(canvas);
-        engine.current.render(current.current);
-        setMode("3D");
-      })
-      .catch(release);
-    return () => {
-      alive = false;
-      canvas.removeEventListener("webglcontextlost", release);
-      release();
-    };
-  }, []);
+  const { canvas, mode, hitTest } = useBenchRenderer({ samples, minute, yaw, elevation, focus }, loadScene);
   const limit = (x: number) => Math.max(-0.75, Math.min(0.75, x));
   const pitch = (x: number) => Math.max(0, Math.min(0.58, x));
   function zoom(i: number | null) {
@@ -254,7 +219,8 @@ export default function SettlingBench({ samples, minute }: Props) {
           <Elevation samples={samples} minute={minute} focus={focus} />
         )}
         <canvas
-          ref={ref}
+          ref={canvas}
+          aria-hidden={mode !== "3D"}
           aria-label="3D settling bench. Use arrow keys to rotate and inspect a cylinder below."
           tabIndex={mode === "3D" ? 0 : -1}
           style={{ visibility: mode === "3D" ? "visible" : "hidden" }}
@@ -275,7 +241,7 @@ export default function SettlingBench({ samples, minute }: Props) {
             if (!s || !e.isPrimary) return;
             drag.current = null;
             if (Math.hypot(e.clientX - s.x, e.clientY - s.y) < 5) {
-              const pick = engine.current?.pick(e.clientX, e.clientY);
+              const pick = hitTest(e.clientX, e.clientY);
               if (pick != null) zoom(focus === pick ? null : pick);
             }
           }}

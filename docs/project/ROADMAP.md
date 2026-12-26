@@ -24,7 +24,7 @@ Track the seven core guides in the [guide registry](../../client/src/lib/guideRe
 
 **Turbidity and filter sampling.** The [meter bench](../../client/src/components/turbidity/TurbidityLab.tsx) opens at `/lab?tab=turbidity`. In Marked vial, inspect the glass and compare the reading before and after cleaning. In Filter spike, check both field samples and compare the individual and combined outlet traces. Verify a failed standard stops sample reporting, a quiz round trip keeps the log, and the filter link preserves the selected course. The limits are for the simulation only.
 
-**Operator lab series.** Integrate the jar test ([#475](https://github.com/aybello/echelon-ai-tutor/pull/475)) and turbidity ([#477](https://github.com/aybello/echelon-ai-tutor/pull/477)) before the four new activities. Settling and the three instruments below each add four simulated cases and 20 guide questions. Keep those 80 questions separate from the paid exam bank counts. Verify keyboard access, diagram mode and a phone-width quiz round trip with course context. Switching benches or opening Lab tools should preserve work within the current lab visit.
+**Operator lab series.** Build on the jar test and turbidity work integrated in [#479](https://github.com/aybello/echelon-ai-tutor/pull/479). Settling and the three instruments below each add four simulated cases and 20 guide questions. Keep those 80 questions separate from the paid exam bank counts. Verify keyboard access, diagram mode and a phone-width quiz round trip with course context. Switching benches or opening Lab tools should preserve work within the current lab visit.
 
 | Bench | Check in the exercise |
 | --- | --- |

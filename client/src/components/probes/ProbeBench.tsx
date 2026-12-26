@@ -1,8 +1,8 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Box, RotateCcw, RotateCw, ScanSearch } from "lucide-react";
 import { cases, step, vessels, type Vessel } from "@shared/probes";
-import { supportsWebGL2 } from "@/lib/webglSupport";
-import type { Reading, View, mountProbeBench } from "./bench";
+import { useBenchRenderer } from "../useBenchRenderer";
+import type { Reading, View } from "./bench";
 
 function Drawing({ view: v }: { view: View }) {
   const id = useId(),
@@ -186,13 +186,15 @@ function Drawing({ view: v }: { view: View }) {
     </svg>
   );
 }
+async function loadScene() {
+  const { mountProbeBench } = await import("./bench");
+  return (canvas: HTMLCanvasElement, view: View) => mountProbeBench(canvas, view.id);
+}
+
 export default function ProbeBench({
   onPick,
   ...reading
 }: Reading & { onPick: (v: Vessel) => void }) {
-  const canvas = useRef<HTMLCanvasElement>(null),
-    model = useRef<ReturnType<typeof mountProbeBench> | null>(null);
-  const [mode, setMode] = useState<"loading" | "3D" | "diagram">("loading");
   const [inspect, zoom] = useState(false),
     [yaw, turn] = useState(-0.12),
     [pitch, tilt] = useState(0.22);
@@ -245,46 +247,7 @@ export default function ProbeBench({
     pitch,
     yaw,
   };
-  const current = useRef<View>(view);
-  useEffect(() => {
-    current.current = view;
-    model.current?.render(view);
-  });
-  useEffect(() => {
-    const c = canvas.current!;
-    if (!supportsWebGL2()) {
-      setMode("diagram");
-      return;
-    }
-    let alive = true;
-    const watcher = new ResizeObserver(() =>
-      model.current?.render(current.current),
-    );
-    function release() {
-      watcher.disconnect();
-      model.current?.dispose();
-      model.current = null;
-      c.removeEventListener("webglcontextlost", lost);
-      alive = false;
-    }
-    function lost() {
-      if (alive) {
-        release();
-        setMode("diagram");
-      }
-    }
-    c.addEventListener("webglcontextlost", lost);
-    import("./bench")
-      .then(({ mountProbeBench }) => {
-        if (!alive) return;
-        model.current = mountProbeBench(c, reading.id);
-        model.current.render(current.current);
-        watcher.observe(c);
-        setMode("3D");
-      })
-      .catch(lost);
-    return release;
-  }, [reading.id]);
+  const { canvas, mode, hitTest } = useBenchRenderer(view, loadScene);
   function focus() {
     zoom(!inspect);
     turn(inspect ? -0.12 : 0);
@@ -356,6 +319,7 @@ export default function ProbeBench({
         )}
         <canvas
           ref={canvas}
+          aria-hidden={mode !== "3D"}
           style={{ visibility: mode === "3D" ? "visible" : "hidden" }}
           tabIndex={mode === "3D" ? 0 : -1}
           aria-label="Probe bench. Use left and right arrows to rotate."
@@ -390,7 +354,7 @@ export default function ProbeBench({
               !reading.progress &&
               Math.hypot(d.x - e.clientX, d.y - e.clientY) < 5
             ) {
-              const part = model.current?.pick(e.clientX, e.clientY);
+              const part = hitTest(e.clientX, e.clientY);
               if (view.inspect || part === "probe") focus();
               else if (part) onPick(part);
             }

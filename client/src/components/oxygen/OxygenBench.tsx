@@ -1,8 +1,8 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { Box, RotateCcw, RotateCw, ScanSearch } from "lucide-react";
-import { supportsWebGL2 } from "@/lib/webglSupport";
+import { useBenchRenderer } from "../useBenchRenderer";
 import type { Day } from "@shared/oxygen";
-import type { mountOxygen, View } from "./bench";
+import type { View } from "./bench";
 
 function Diagram({ day, value, progress, inspect }: View) {
   const id = useId();
@@ -173,10 +173,11 @@ function Diagram({ day, value, progress, inspect }: View) {
 type Props = Pick<View, "day" | "value" | "progress"> & {
   select: (d: Day) => void;
 };
+async function loadScene() {
+  return (await import("./bench")).mountOxygen;
+}
+
 export default function OxygenBench({ select, ...props }: Props) {
-  const canvas = useRef<HTMLCanvasElement>(null),
-    scene = useRef<ReturnType<typeof mountOxygen> | null>(null);
-  const [live, setLive] = useState(false);
   const [inspect, setInspect] = useState(false);
   const [angle, setAngle] = useState({ yaw: -0.14, pitch: 0.23 });
   const drag = useRef<{
@@ -186,45 +187,8 @@ export default function OxygenBench({ select, ...props }: Props) {
     pitch: number;
   } | null>(null);
   const model = { ...props, ...angle, inspect: inspect && !props.progress };
-  const current = useRef<View>(model);
-  useEffect(() => {
-    current.current = model;
-    scene.current?.render(model);
-  });
-  useEffect(() => {
-    const element = canvas.current!;
-    if (!supportsWebGL2()) return;
-    let stopped = false;
-    const observer = new ResizeObserver(() =>
-      scene.current?.render(current.current)
-    );
-    function stop() {
-      stopped = true;
-      observer.disconnect();
-      scene.current?.dispose();
-      scene.current = null;
-    }
-    function lost() {
-      stop();
-      setLive(false);
-    }
-    element.addEventListener("webglcontextlost", lost);
-    import("./bench")
-      .then(({ mountOxygen }) => {
-        if (stopped) return;
-        scene.current = mountOxygen(element);
-        observer.observe(element);
-        scene.current.render(current.current);
-        setLive(true);
-      })
-      .catch(() => {
-        if (!stopped) lost();
-      });
-    return () => {
-      element.removeEventListener("webglcontextlost", lost);
-      stop();
-    };
-  }, []);
+  const { canvas, mode, hitTest } = useBenchRenderer(model, loadScene);
+  const live = mode === "3D";
   const turn = (yaw: number, pitch = angle.pitch) =>
     setAngle({
       yaw: Math.max(-0.85, Math.min(0.85, yaw)),
@@ -235,7 +199,7 @@ export default function OxygenBench({ select, ...props }: Props) {
     setInspect(!inspect);
   }
   return (
-    <div className="jt-visual ox-visual" data-view={live ? "3D" : "diagram"}>
+    <div className="jt-visual ox-visual" data-view={mode}>
       <div className="jt-toolbar">
         <span>
           <Box />
@@ -275,6 +239,7 @@ export default function OxygenBench({ select, ...props }: Props) {
         {!live && <Diagram {...model} />}
         <canvas
           ref={canvas}
+          aria-hidden={mode !== "3D"}
           style={{ visibility: live ? "visible" : "hidden" }}
           tabIndex={live ? 0 : -1}
           aria-label="Oxygen meter. Use arrow keys to rotate. Select a record below."
@@ -305,7 +270,7 @@ export default function OxygenBench({ select, ...props }: Props) {
               !props.progress &&
               Math.hypot(e.clientX - d.x, e.clientY - d.y) < 5
             ) {
-              const day = scene.current?.pick(e.clientX, e.clientY);
+              const day = hitTest(e.clientX, e.clientY);
               if (day !== undefined) select(day);
             }
           }}
