@@ -195,8 +195,24 @@ suite("partnership receipts with real isolated MySQL and Drizzle", () => {
 
   it("never acknowledges or notifies when MySQL rejects saving, and succeeds with the same key after storage recovers", async () => {
     const input = fixture("save-failure");
-    await connection.query("CREATE TRIGGER funnel_synthetic_receipt_reject BEFORE INSERT ON contact_submissions FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Synthetic receipt save rejected'");
+    // The municipal callback suite writes to the same table in a parallel
+    // worker. Only this fixture should experience the simulated storage error.
+    await connection.query(
+      `CREATE TRIGGER funnel_synthetic_receipt_reject BEFORE INSERT ON contact_submissions
+       FOR EACH ROW BEGIN
+         IF NEW.requestKey = ? THEN
+           SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Synthetic receipt save rejected';
+         END IF;
+       END`,
+      [input.requestKey],
+    );
     try {
+      const other = fixture("unaffected-write");
+      await db.insert(contactSubmissions).values({
+        name: other.name, email: other.email, subject: "Independent receipt",
+        message: other.message, requestKey: other.requestKey,
+      });
+      expect(await rowsFor(other.requestKey)).toHaveLength(1);
       await expect(caller().contact.partnership(input)).rejects.toMatchObject({ code: "SERVICE_UNAVAILABLE" });
       expect(await rowsFor(input.requestKey)).toHaveLength(0);
       expect(sendContactEmail).not.toHaveBeenCalled();
