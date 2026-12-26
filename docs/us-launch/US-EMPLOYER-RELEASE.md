@@ -1,10 +1,10 @@
 # US employer release review
 
-Individual US course checkout stays open. This candidate leaves employer checkout closed. No migration, licence backfill or sales activation is included. Managers can explore courses by state and stream, prepare an email request and sign in even when an offer is unavailable. The planner opens a draft in the manager’s own email app. It never sends a message automatically.
+Individual US course checkout stays open. The employer page follows the offer returned by the running US server. A code merge alone does not enable new orders. No migration, licence backfill or sales activation is included. Managers can explore courses by state and stream, prepare an email request and sign in even when an offer is unavailable. The planner opens a draft in the manager’s own email app. It never sends a message automatically.
 
-## Decisions before opening
+## Approved terms and release settings
 
-The owner must confirm the entire annual USD offer first. A named operator has one stream for US$449 or All Streams for US$749. The manager does not consume a seat. The minimum is two, the maximum is 500. Revoking a seat does not free a place for another person that year. All plans renew annually until canceled. There is no US six-month, Flex or hiring offer.
+The owner approved the annual USD offer and Stripe automatic tax for Manus to activate. A named operator has one stream for US$449 or All Streams for US$749. The manager does not consume a seat. The minimum is two, the maximum is 500. Revoking a seat does not free a place for another person that year. All plans renew annually until canceled. There is no US six-month, Flex or hiring offer.
 
 | Seat numbers | Discount on those seats |
 | --- | ---: |
@@ -17,7 +17,7 @@ The owner must confirm the entire annual USD offer first. A named operator has o
 
 Two single-stream seats total US$898 before tax. Ten All Streams seats total US$7,415.10 before tax. Canadian offers retain their five-seat minimum and existing terms.
 
-The proposed integration uses Stripe automatic tax on tax-exclusive USD amounts. This is a pending policy choice. Confirm the applicable product tax code, tax registrations, seller location, address collection and Stripe Tax settings with the responsible owner before any activation. Do not infer a tax obligation or exemption from local tests. A different policy needs another reviewed change. [Commercial availability](../../server/commercialAvailability.ts) requires two explicit, server-only values. Leave both unset on merge. Record both approvals before setting them in a separate release.
+The integration uses Stripe automatic tax on tax-exclusive USD amounts. Confirm the applicable product tax code, tax registrations, seller location, address collection and Stripe Tax settings with the responsible owner before any activation. Do not infer a tax obligation or exemption from local tests. A different policy needs another reviewed change. [Commercial availability](../../server/commercialAvailability.ts) requires two explicit, server-only values. Manus manages these on each production server. Keep the values out of client code.
 
 | Setting | Required value | Meaning |
 | --- | --- | --- |
@@ -25,6 +25,13 @@ The proposed integration uses Stripe automatic tax on tax-exclusive USD amounts.
 | `US_TEAM_TAX_POLICY` | `stripe-automatic` | Approves the reviewed Stripe Tax setup for the US employer offer. |
 
 Missing, unknown or stale values keep new purchases closed. Neither setting configures the Stripe account. After a server restart, check the offer on `echelonpass.com/us/teams` and `/teams`. Confirm a Canadian visitor still receives Canadian terms. If inventory is incomplete, the affected stream and All Streams must stay closed. Never relax the inventory check to display the price.
+
+## Diagnosing a missing offer
+
+1. Check the US page in a signed-out browser. Inspect the same-origin `usTeam.offer` query. A successful HTTP response with a null offer means the server is withholding checkout. A failed request also falls back to the planner, with an explicit retry. Neither path requests payment.
+2. Verify the running revision and both exact values above on every instance. These settings are read at server startup. Restart after a configuration change. A successful deploy alone does not prove activation.
+3. Check that the public US origin reaches the server. The app uses a single POST query with the browser Origin for this read. A plain GET behind an internal gateway can give a misleading result. Check database availability and compare the current catalog against the full library below. The 250-question quality target is distinct from the commercial release threshold.
+4. Recheck both US routes while signed out. With complete inventory, expect the four single streams and All Streams, US dollar pricing, and the two-seat and ten-seat examples above. Verify Canadian pricing separately. This read-only check needs no customer code, order or charge.
 
 ## Payment and access checks
 
