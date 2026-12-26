@@ -14,11 +14,10 @@ async function readPublic(route, input) {
   return body.result.data.json;
 }
 
-export async function verifyPublic(read = readPublic) {
-  const pkg = loadPackage();
+export async function verifyPublic(read = readPublic, pkg = loadPackage()) {
   const { products } = await read('stripe.getCommercialAvailability');
   const results = [];
-  for (const { key, total, modules } of pkg.banks) {
+  for (const { key, total, modules, blueprintVersion, calculations, moduleTargets } of pkg.banks) {
     const [meta, inventory, notes] = await Promise.all([
       read('quiz.getBankMeta', { bankKey: key }),
       read('quiz.getCourseInventory', { courseKey: key }),
@@ -39,6 +38,13 @@ export async function verifyPublic(read = readPublic) {
       problems.push('default mock length');
     if (!Array.isArray(meta?.modules) || meta.modules.length !== modules.length ||
         modules.some(m => !meta.modules.includes(m))) problems.push('module list');
+    if (blueprintVersion !== undefined && meta?.blueprintVersion !== blueprintVersion)
+      problems.push('mock blueprint version');
+    if (moduleTargets && (!meta?.moduleTargets || Object.keys(meta.moduleTargets).length !== modules.length ||
+        modules.some(m => moduleTargets[m] !== meta.moduleTargets[m])))
+      problems.push('mock module weights');
+    if (calculations !== undefined && inventory?.calculationQuestions !== calculations)
+      problems.push('calculation count');
     if (missingNotes.length) problems.push('missing topic notes');
     results.push({ key, catalog: counts[0], bank: counts[1], inventory: counts[2],
       mock: inventory?.mockQuestions, missingNotes: missingNotes.length, problems });

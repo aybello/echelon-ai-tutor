@@ -16,7 +16,7 @@ const live = {
 const read = name => JSON.parse(readFileSync(new URL('../content/' + name, import.meta.url), 'utf8'));
 const normalize = str => str.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
-export function assemble(selection) {
+export function assembleBanks(selection, live, target, extraFields = []) {
   assert.deepEqual(Object.keys(selection).sort(), Object.keys(live).sort());
   const cache = new Map();
   const banks = Object.entries(live).map(([key, count]) => {
@@ -27,7 +27,7 @@ export function assemble(selection) {
       if (!cache.has(bank)) cache.set(bank, read(`us-banks-v2/${bank}/questions/bank-500.json`));
       const src = cache.get(bank).find(r => r.questionNum === num);
       assert.ok(src && src.bankKey === bank && src.options[src.correctIndex] === src.correctAnswer, bank + ' #' + num);
-      assert.ok(Object.keys(changes).every(k => ['options','question','explanation','steps'].includes(k)));
+      assert.ok(Object.keys(changes).every(k => ['options','question','explanation','steps', ...extraFields].includes(k)));
       const itemId = bank + ':' + num;
       assert.ok(!ids.has(itemId), itemId);
       ids.add(itemId);
@@ -59,9 +59,14 @@ export function assemble(selection) {
       }
       return mapRow(row);
     });
-    assert.equal(rows.length + count, 250, key);
-    return { key, live: count, added: rows.length, total: 250, itemIds: [...ids], rows, modules: [...new Set(rows.map(row => row.module))] };
+    assert.equal(rows.length + count, target, key);
+    return { key, live: count, added: rows.length, total: target, itemIds: [...ids], rows, modules: [...new Set(rows.map(row => row.module))] };
   });
+  return banks;
+}
+
+export function assemble(selection) {
+  const banks = assembleBanks(selection, live, 250);
   const body = { releaseKey: RELEASE_KEY, total: banks.reduce((n, b) => n + b.added, 0), banks };
   return { ...body, packageSha256: digest(body) };
 }
@@ -92,7 +97,7 @@ export function usablePracticeRow(row) {
   }
 }
 
-function validateBaseline(bank, rows, info, receipts) {
+export function validateBaseline(bank, rows, info, receipts) {
   const problems = [];
   const finalRows = receipts.length ? rows : rows.concat(bank.rows);
   const invalid = finalRows.filter(row => !usablePracticeRow(row) || !bank.modules.includes(row.module));
@@ -100,8 +105,8 @@ function validateBaseline(bank, rows, info, receipts) {
     const positions = invalid.slice(0, 10).map(row => row.questionNum).join(', ');
     problems.push(bank.key + ': invalid practice items or modules at ' + positions);
   }
-  if (finalRows.length !== 250 || new Set(finalRows.map(row => row.questionNum)).size !== 250)
-    problems.push(bank.key + ': the final bank must contain 250 distinct positions');
+  if (finalRows.length !== bank.total || new Set(finalRows.map(row => row.questionNum)).size !== bank.total)
+    problems.push(bank.key + ': the final bank must contain ' + bank.total + ' distinct positions');
   const expected = receipts.length ? bank.total : bank.live;
   const numbers = new Set(rows.map(row => row.questionNum));
   if (Number(info.totalQuestions) !== expected || !Array.from({ length: expected }, (_, i) => numbers.has(i + 1)).every(Boolean))
@@ -114,7 +119,7 @@ function validateBaseline(bank, rows, info, receipts) {
   return problems;
 }
 
-export const { plan, publish, main } = insertOnlyRelease({
+export const { plan, publish, main, receiptMatches } = insertOnlyRelease({
   state: 'US_PRACTICE_250', RELEASE_KEY, ACTOR: 'echelon-ai-content-review:2026-12-24', loadPackage, validateBaseline,
   verifyReceipts: true, requireExactModules: true,
 });

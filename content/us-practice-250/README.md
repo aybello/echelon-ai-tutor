@@ -1,6 +1,8 @@
 # US practice minimum of 250 questions
 
-Prepared December 24, 2026 and revised December 25. The current selection passed a disposable MySQL rehearsal with synthetic Class I baselines and the original Texas and Pennsylvania files. Repeat the checks if the package changes. Live verification is separate. The goal applies to what a learner can practice in one course or state edition. Shared items count once per destination. Reserved mocks, public guides and grade-topic filters do not increase that number. Preserve larger banks. The [500-question wastewater editions](../../docs/us-launch/WASTEWATER-COURSES.md) use a separate file-backed bank.
+Prepared December 24, 2026 and revised December 25. The current selection passed a disposable MySQL rehearsal with historical Class I baselines and the original Texas and Pennsylvania files. Repeat the checks if the package changes. Live verification is separate. The goal applies to what a learner can practice in one course or state edition. Shared items count once per destination. Reserved mocks, public guides and grade-topic filters do not increase that number. Preserve larger banks. The [500-question wastewater editions](../../docs/us-launch/WASTEWATER-COURSES.md) use a separate file-backed bank.
+
+Complete this step before the [Class I 500 release](../us-class1-500/README.md). The exact 250 checks below apply to the intermediate state. Use the 500 verification after the subsequent expansion.
 
 ## Four database banks
 
@@ -25,7 +27,7 @@ The December 25 review compared the additions with the available Texas and Penns
 
 The December 24 review covered all 360 additions, including the 64 calculations. Texas 126 explains CT, 165 separates mixing from oxygen use, 196 specifies filter-to-waste and 225 explains early tracer arrival. US water treatment 209 keeps chemical feed under safe control during verification. Pennsylvania 238 labels both mass rates as dry solids. The answer indices and mock specifications are unchanged.
 
-The guarded MySQL test uses temporary tables on the disposable CI connection. It loads the original Texas and Pennsylvania files and synthetic Class I baselines. It checks that a failure during the fourth update rolls back the entire operation. On a clean run it checks 360 inserts, 360 receipts, all 640 earlier positions, 250 questions accepted by the quiz parser in each bank, unchanged mock lengths and a second run with zero inserts. This cannot certify the private Class I originals.
+The guarded MySQL test uses temporary tables on the disposable CI connection. It loads the original Texas and Pennsylvania files and both approved Class I exports from November 16. It checks that a failure during the fourth update rolls back the entire operation. On a clean run it checks 360 inserts, 360 receipts, all 640 earlier positions, 250 questions accepted by the quiz parser in each bank, unchanged mock lengths and a second run with zero inserts. Before testing from a shallow checkout, fetch commit `d118897a0b63abe0ca4e3a0bf1539c233323787c` as described in the [Class I checks](../us-class1-500/README.md#local-verification). Verify that the destination still matches the reviewed content.
 
 ## Safe handoff
 

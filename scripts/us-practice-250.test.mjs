@@ -1,37 +1,45 @@
 import { test } from 'node:test';
+import { execFileSync } from 'node:child_process';
 import { tsImport } from 'tsx/esm/api';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { COLUMNS, digest, mapRow } from './lib/pennsylvaniaRelease.mjs';
 import { insertOnlyRelease } from './lib/addendaRelease.mjs';
 import { assemble, loadPackage, plan, publish } from './us-practice-250.mjs';
+import { assemble as assemble500, loadPackage as load500, plan as plan500, publish as publish500 } from './us-class1-500.mjs';
 import { verifyPublic } from './verify-us-practice-250.mjs';
 
 const pkg = loadPackage();
+const expansion = load500();
+const { usMockBlueprintForBank } = await tsImport('../server/usMockBlueprint.ts', import.meta.url);
 const read = name => JSON.parse(readFileSync(new URL('../content/' + name, import.meta.url), 'utf8'));
 const local = {
   'us-texas-class-d-water': read('us-texas-class-d-water/texas-class-d-reviewed-package.json').questions,
   'pa-wastewater-treatment-part1-general': read('us-banks/pa-wastewater-treatment-part1-general/questions/bank-122.json'),
 };
 
+// The exam-review CI job fetches this exact object. Parse the two approved
+// exports in memory and never write question text to test fixtures or logs.
+const exportCommit = 'd118897a0b63abe0ca4e3a0bf1539c233323787c';
+for (const { key } of expansion.banks) {
+  const path = 'docs/exam-bank-export/2026-11-16/bank-' + key + '.json';
+  const rows = JSON.parse(execFileSync('git', ['show', exportCommit + ':' + path], {encoding: 'utf8'}));
+  local[key] = rows.map(row => ({ ...row, options: JSON.parse(row.options) }));
+}
+
 function baseline() {
-  // The original Class I banks are external. A synthetic baseline exercises
-  // numbering and readiness checks without representing a live comparison.
   const questions = [], meta = [];
   for (const bank of pkg.banks) {
     const original = local[bank.key];
-    const modules = original ? [...new Set(original.map(q => q.module))] : bank.modules;
-    for (let i = 0; i < bank.live; i++) {
-      const source = original?.[i] ?? {
-        bankKey: bank.key, questionNum: i + 1, module: modules[i % modules.length],
-        question: 'Fixture ' + i, options: ['A', 'B', 'C', 'D'], correctIndex: i % 4,
-        isCalc: i < (bank.key === 'us-class1-water' ? 20 : 18) ? 'yes' : 'no',
-        explanation: 'Disposable Class I rehearsal item.',
-      };
+    assert.equal(original.length, bank.live);
+    const modules = [...new Set(original.map(q => q.module))];
+    for (const source of original) {
       const steps = Array.isArray(source.steps) ? JSON.stringify(source.steps) : source.steps;
       questions.push({ id: questions.length + 1, ...mapRow({ ...source, steps }), reviewStatus: 'approved' });
     }
-    meta.push({ bankKey: bank.key, modules: JSON.stringify(modules), totalQuestions: bank.live });
+    const profile = usMockBlueprintForBank(bank.key, 2025);
+    const moduleTargets = profile && JSON.stringify(Object.fromEntries(profile.map(a => [a.module, a.total])));
+    meta.push({ bankKey: bank.key, blueprintVersion: 1, moduleTargets, modules: JSON.stringify(modules), totalQuestions: bank.live });
   }
   return { meta, questions, receipts: [] };
 }
@@ -195,7 +203,7 @@ test('all 64 worked additions match their keyed answer at the stated precision',
 // and disappear on close. No application data is used as a test fixture.
 const database = process.env.ECHELON_TEST_DATABASE === 'I_UNDERSTAND_THIS_IS_A_DISPOSABLE_LOCAL_DATABASE'
   && process.env.DATABASE_URL;
-test('publishes 250 usable items per course atomically and issues the original mock forms', {
+test('rehearses the 250 and Class I 500 imports atomically and issues the original and extended mock forms', {
   skip: !database && 'requires a guarded local MySQL fixture',
 }, async () => {
   const { assertPreloaded } = await import('./test-safety.cjs');
@@ -204,7 +212,6 @@ test('publishes 250 usable items per course atomically and issues the original m
   const { parseLearnerQuestions } = await tsImport('../server/routers/quizRouter.ts', import.meta.url);
   const { selectBlueprintQuestions } = await tsImport('../server/mockBlueprint.ts', import.meta.url);
   const { mockSpecification, selectMockQuestions } = await tsImport('../server/mockExamSession.ts', import.meta.url);
-  const { usMockBlueprintForBank } = await tsImport('../server/usMockBlueprint.ts', import.meta.url);
   // Match the release client. The server session is UTC, but mysql2 binds
   // dates in the host's local time unless its own time zone is explicit.
   const db = await mysql.createConnection({ uri: database, timezone: 'Z', multipleStatements: false });
@@ -216,25 +223,10 @@ test('publishes 250 usable items per course atomically and issues the original m
     const seed = baseline();
     for (const bank of pkg.banks) {
       const rows = seed.questions.filter(q => q.bankKey === bank.key);
-      // Model the original Class I pools at twice each mock quota, minus
-      // two spare distribution questions. These originals are private.
-      if (bank.key.startsWith('us-class1-')) {
-        let i = 0;
-        for (const area of usMockBlueprintForBank(bank.key, 2025)) {
-          for (let n = 0; n < 2 * area.total && i < rows.length; n++) {
-            Object.assign(rows[i++], {
-              module: area.module,
-              isCalc: n < 2 * area.calculations ? 'yes' : 'no',
-              cognitiveLevel: n >= 2 * area.calculations && n < 2 * (area.calculations + area.recall)
-                ? 'recall' : 'application',
-            });
-          }
-        }
-      }
       await db.query(`INSERT INTO questions (${COLUMNS.map(c => '`' + c + '`').join(',')},reviewStatus) VALUES ?`,
         [rows.map(row => [...COLUMNS.map(c => row[c]), 'approved'])]);
-      await db.execute('INSERT INTO question_bank_meta (bankKey,modules,totalQuestions) VALUES (?,?,?)',
-        [bank.key, JSON.stringify(bank.modules), bank.live]);
+      await db.execute('INSERT INTO question_bank_meta (bankKey,modules,totalQuestions,moduleTargets) VALUES (?,?,?,?)',
+        [bank.key, JSON.stringify(bank.modules), bank.live, seed.meta.find(m => m.bankKey === bank.key).moduleTargets]);
     }
     const read = async () => ({
       questions: (await db.query('SELECT * FROM questions ORDER BY id'))[0],
@@ -277,6 +269,46 @@ test('publishes 250 usable items per course atomically and issues the original m
     }
     assert.equal((await publish(db, pkg)).inserted, 0);
     assert.deepEqual(await read(), after);
+
+    // Exercise both releases on one connection, including a late failure
+    // after all 500 inserts but before the second settings update.
+    updates = 0;
+    db.execute = (sql, args) => {
+      if (sql.startsWith('UPDATE question_bank_meta') && ++updates === 2) throw Error('distribution failure');
+      return execute(sql, args);
+    };
+    await assert.rejects(publish500(db, expansion), /distribution failure/);
+    db.execute = execute;
+    assert.deepEqual(await read(), after);
+    assert.equal((await publish500(db, expansion)).inserted, 500);
+    const complete = await read();
+    assert.deepEqual(complete.questions.slice(0, 1000), after.questions);
+    assert.deepEqual(complete.receipts.slice(0, 360), after.receipts);
+    assert.equal(complete.receipts.length, 860);
+    assert.equal(complete.questions.length, 1500);
+    for (const meta of complete.meta) {
+      const bank = expansion.banks.find(b => b.key === meta.bankKey);
+      const earlier = after.meta.find(m => m.bankKey === meta.bankKey);
+      if (!bank) { assert.deepEqual(meta, earlier); continue; }
+      assert.deepEqual(meta, { ...earlier, totalQuestions: 500, blueprintVersion: 2025, contentVersion: 3 });
+      const pool = parseLearnerQuestions(complete.questions.filter(q => q.bankKey === meta.bankKey));
+      assert.equal(pool.length, 500);
+      assert.equal(pool.filter(q => q.isCalc).length, bank.calculations);
+      const blueprint = usMockBlueprintForBank(meta.bankKey, meta.blueprintVersion);
+      for (const state of [undefined, 'HI']) {
+        const spec = mockSpecification(meta.bankKey, state);
+        const scored = selectBlueprintQuestions(pool, blueprint, spec.scoredCount, () => 0.25);
+        const rest = pool.filter(q => !scored.includes(q));
+        const extra = selectMockQuestions(rest, {}, spec.count - spec.scoredCount, () => 0.25);
+        assert.equal(scored.length, 100);
+        assert.equal(new Set([...scored, ...extra].map(q => q.id)).size, state ? 110 : 100);
+      }
+    }
+    assert.equal((await publish500(db, expansion)).inserted, 0);
+    assert.deepEqual(await read(), complete);
+    await db.execute("UPDATE question_content_snapshots SET payload = '{}' WHERE releaseKey = ? AND bankKey = ? AND questionNum = 250",
+      [pkg.releaseKey, expansion.banks[0].key]);
+    await assert.rejects(publish500(db, expansion), /original insert receipts/);
   } finally {
     await db.end();
   }
@@ -303,4 +335,92 @@ test('the public check distinguishes a full release from stale catalog, bank, mo
   assert.deepEqual(report.results.map(r => r.problems.length), [2, 1, 1, 1]);
   assert.equal(report.results[3].missingNotes, 9);
   await assert.rejects(verifyPublic(async () => { throw Error('offline'); }), /offline/);
+});
+
+function at250() {
+  const { questions, meta, receipts } = published();
+  return { questions, meta, previousReceipts: receipts, receipts: [] };
+}
+
+test('Class I adds 250 distinct questions per course and keeps the predecessor pin', () => {
+  assert.equal(expansion.previousPackageSha256, pkg.packageSha256);
+  assert.equal(expansion.total, 500);
+  assert.deepEqual(expansion.banks.map(b => [b.key, b.calculations, b.blueprintVersion]),
+    [['us-class1-water', 52, 2025], ['us-class1-water-dist', 45, 2025]]);
+  const previousIds = new Set(pkg.banks.flatMap(b => b.itemIds));
+  for (const bank of expansion.banks) {
+    assert.equal(bank.added, 250);
+    assert.ok(bank.itemIds.every(id => !previousIds.has(id)));
+    assert.deepEqual(bank.rows.map(q => q.questionNum), Array.from({length: 250}, (_, i) => i + 251));
+    const counts = [0, 1, 2, 3].map(i => bank.rows.filter(q => q.correctIndex === i).length);
+    assert.deepEqual(counts.sort(), [62, 62, 63, 63]);
+    for (const module of bank.modules) {
+      assert.deepEqual(new Set(bank.rows.filter(q => q.module === module).map(q => q.difficulty)),
+        new Set(['easy', 'medium', 'hard']));
+    }
+  }
+  assert.deepEqual(plan500(expansion, at250()).problems, []);
+});
+
+test('Class I rejects recycled sources, number-only variants and incorrect arithmetic', () => {
+  const key = 'us-class1-water';
+  const { selection } = read('us-class1-500/selection.json');
+  const change = fn => {
+    const draft = structuredClone(selection);
+    fn(draft[key]);
+    return () => assemble500(draft);
+  };
+  assert.throws(change(items => { items[0] = read('us-practice-250/selection.json').selection[key][0]; }), /repeated source/);
+  assert.throws(change(items => {
+    const stem = expansion.banks[0].rows.find(r => r.isCalc === 'yes').question;
+    items[0][3] = { ...items[0][3], question: stem.replace(/\d/g, '8') };
+  }), /numerical variant/);
+  assert.throws(change(items => {
+    const index = expansion.banks[0].rows.findIndex(r => r.isCalc === 'yes');
+    const steps = JSON.parse(expansion.banks[0].rows[index].steps);
+    steps[1].c = '1 + 99999999';
+    items[index][3] = { ...items[index][3], steps };
+  }), /abc-water-treatment/);
+});
+
+test('Class I cannot skip the verified 250 release, count damaged rows or downgrade another blueprint', () => {
+  assert.equal(plan500(expansion, baseline()).state, 'blocked');
+  const key = expansion.banks[0].key;
+  for (const damage of [
+    s => { s.previousReceipts = []; },
+    s => { s.previousReceipts.find(r => r.bankKey === key).contentHash = 'changed'; },
+    (s, q) => { q[249].explanation = 'changed'; },
+    (s, q) => { q[0].correctIndex = (q[0].correctIndex + 1) % 4; },
+    (s, q) => { q.find(r => r.isCalc === 'yes').steps = null; },
+    s => { s.meta.find(m => m.bankKey === key).moduleTargets = '{}'; },
+    (s, q) => { q[0].cognitiveLevel = null; },
+    (s, q) => { q[0].steps = '[{}]'; },
+    (s, q) => { q[0].question = expansion.banks[0].rows[0].question; },
+    (s, q) => { q[0].reviewStatus = 'in_review'; },
+    (s, q) => { q.slice(0, 200).forEach(r => { r.cognitiveLevel = 'recall'; }); },
+    s => { s.meta.find(m => m.bankKey === key).blueprintVersion = 2027; },
+    s => { s.receipts.push({}); },
+  ]) {
+    const state = at250();
+    damage(state, state.questions.filter(q => q.bankKey === key));
+    assert.equal(plan500(expansion, state).state, 'blocked');
+  }
+});
+
+test('the Class I public check detects stale blueprint and wrong calculation mix even at 500', async () => {
+  const products = expansion.banks.map(b => ({key: b.key, questionCount: 500}));
+  let stale = false;
+  const read = async (route, input) => {
+    if (!input) return { products };
+    const { key, modules, calculations, moduleTargets } = expansion.banks.find(b => b.key === (input.courseKey ?? input.bankKey));
+    if (route === 'quiz.getBankMeta') return {bankKey: key, modules, moduleTargets: stale ? {} : moduleTargets, totalQuestions: 500, blueprintVersion: stale ? 1 : 2025};
+    if (route === 'quiz.getModuleOverviews') return Object.fromEntries(modules.map(title => [title, { title }]));
+    const math = stale ? calculations - 1 : calculations;
+    return { courseKey: key, totalQuestions: 500, calculationQuestions: math, conceptualCards: 500 - math, mockQuestions: 100 };
+  };
+  assert.equal((await verifyPublic(read, expansion)).ok, true);
+  stale = true;
+  const report = await verifyPublic(read, expansion);
+  assert.equal(report.ok, false);
+  for (const r of report.results) assert.deepEqual(r.problems, ['mock blueprint version', 'mock module weights', 'calculation count']);
 });
