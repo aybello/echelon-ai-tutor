@@ -235,6 +235,28 @@ describe("OTP browser session-kind isolation", () => {
 
 
 describe("OTP email request consistency", () => {
+  it("fits all six named code fields on a narrow screen and announces rejection", async () => {
+    await fixture({valid:false, reason:"wrong_code", attemptsRemaining:4}, async page => {
+      await page.setViewportSize({width:320, height:720});
+      await page.addStyleTag({content:"*{box-sizing:border-box} body{margin:0}"});
+      await page.getByRole("button", {name:"Send Code"}).click();
+      await page.getByRole("heading", {name:"Check Your Email"}).waitFor();
+      const fields = page.getByRole("textbox", {name:/^Sign-in code, digit [1-6] of 6$/});
+      expect(await fields.count()).toBe(6);
+      expect(await fields.evaluateAll(nodes => nodes.every(node => {
+        const {left, right, width} = node.getBoundingClientRect();
+        return left >= 0 && right <= window.innerWidth && width >= 24;
+      }))).toBe(true);
+      for (let i=0;i<6;i++) {
+        const field = page.getByRole("textbox", {name:`Sign-in code, digit ${i+1} of 6`});
+        expect(await field.evaluate(el => el === document.activeElement)).toBe(true);
+        await field.fill("314159"[i]);
+      }
+      expect(await page.getByRole("alert").textContent()).toContain("Incorrect code");
+      expect((await snapshot(page)).verifications).toHaveLength(1);
+    });
+  });
+
   it.each(["auto", "paste", "manual"])("uses the requested normalized email for %s verification", async mode => {
     await fixture({valid:false,reason:"wrong_code",attemptsRemaining:4}, async page => {
       await page.getByRole("button", {name:"Send Code"}).click();

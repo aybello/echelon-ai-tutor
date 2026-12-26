@@ -1076,6 +1076,25 @@ describe("regional water and wastewater mock issuance and submission", () => {
     expect(issue).toHaveBeenCalledTimes(1);
   });
 
+  it("keeps Canadian regulator feedback out of both scored and unscored U.S. mock items", async () => {
+    const courseKey = "wpi-class3-wastewater";
+    const { exam, rows } = fixture(courseKey);
+    // Force every row onto the form. A Canadian reference occurs only in the
+    // explanation, so checking active prompts alone would miss the defect.
+    rows.length = 110;
+    const request = { courseKey, studyState: "OR" } as const;
+    const row = rows[0];
+    row.explanation = "Submit through ECCC’s online reporting portal.";
+    await expect(exam.startMock(request)).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
+
+    row.explanation = "Submit through the permit authority’s online reporting portal.";
+    const active = await exam.startMock(request);
+    const owner = mockOwner({ userId: null, studentEmail });
+    const issued = session.issuedMockQuestions(verifyMockSession(active.token, owner))!;
+    expect(issued).toHaveLength(110);
+    expect(issued.find(item => item.questionNum === row.questionNum)?.explanation).toBe(row.explanation);
+  });
+
   it("checks the pass before reading the bank and never shortens an incomplete form", async () => {
     const courseKey = "ut-wastewater-collection";
     const { exam, rows, results } = fixture(courseKey);

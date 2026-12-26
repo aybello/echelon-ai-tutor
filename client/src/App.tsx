@@ -3,6 +3,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Route, Switch, Redirect, useLocation, useSearch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
+import RouteLandmark from "./components/RouteLandmark";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { SiteLanguageProvider } from "@/lib/siteLanguage";
 import { trpc } from "@/lib/trpc";
@@ -279,9 +280,11 @@ const Class4WastewaterCollFlashcards = lazy(() => import("./pages/Class4Wastewat
 // ── Page loading fallback ─────────────────────────────────────────────────────
 function PageLoader() {
   return (
-    <div className="app-loading" role="status" aria-label="Loading page">
-      <span className="app-loading-spinner" aria-hidden="true" />
-    </div>
+    <main>
+      <div className="app-loading" role="status" aria-label="Loading page">
+        <span className="app-loading-spinner" aria-hidden="true" />
+      </div>
+    </main>
   );
 }
 
@@ -608,10 +611,9 @@ function App() {
           <Toaster position="top-center" />
           <GoogleAdsMeasurement />
           <div className="echelon-system-shell page-enter">
-            {/* <main> landmark for accessibility — required by WCAG 2.1 */}
-            <main>
+            <RouteLandmark>
               <ReferralOffer><NovaScotiaCourseGuard /></ReferralOffer>
-            </main>
+            </RouteLandmark>
           </div>
           <PhoneGate />
         </TooltipProvider>

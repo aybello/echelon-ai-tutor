@@ -130,13 +130,17 @@ export function OperatorLab({ initialNetwork }: { initialNetwork?: Network }) {
         : "wastewater");
   const city = isNetwork(first);
   usePageMeta({
-    title: city
+    title: initialNetwork === "supply"
+      ? "Water Distribution | Operator lab | Echelon Institute"
+      : initialNetwork === "sewer"
+      ? "Wastewater Collection | Operator lab | Echelon Institute"
+      : city
       ? "Municipal networks | Operator lab | Echelon Institute"
       : "Treatment processes | Operator lab | Echelon Institute",
     description: city
       ? "Explore water distribution and wastewater collection in one interactive 3D town. Inspect pipes, follow flow and investigate five simulated incidents."
       : "Explore water and wastewater treatment in 3D. Follow the flow, inspect equipment and investigate five simulated plant faults.",
-    noindex: params.get("quiz") === "1" || !!initialNetwork,
+    noindex: params.get("quiz") === "1" || (!!initialNetwork && !!search),
   });
   return (
     <Lab

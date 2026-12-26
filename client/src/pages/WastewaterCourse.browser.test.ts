@@ -245,6 +245,8 @@ it("returns OTP learners to their selected NY tool, rejects a different pass and
     await page.getByRole("link", { name: /New York/ }).click();
     const signIn = page.getByRole("link", { name: "Sign in", exact: true });
     expect(await signIn.getAttribute("href")).toBe("/account?next=" + encodeURIComponent(root + "?state=NY&tab=mock"));
+    expect(await page.getByRole("main").count()).toBe(1);
+    expect(await page.locator("main").getByRole("link", { name: "Sign in", exact: true }).count()).toBe(1);
     expect(await page.getByRole("link", { name: "View pass options" }).getAttribute("href"))
       .toBe("/us/courses?state=NY&stream=wastewater-collection&usProduct=us-ww-collection#course-prices");
     expect(state.calls).toEqual(["identity"]);

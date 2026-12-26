@@ -382,7 +382,7 @@ function AccessHelp({ path, reason, retry }: { path: WastewaterPath; reason: Fai
   const inventory = useOperatorInventory();
   const pass = listedWastewater(inventory, path.stream)
     && usCoursePassHref(wastewaterProductKey(path.stream), `country=US&state=${path.code}`);
-  return <section className="ww-directory ww-access">
+  return <main className="ww-directory ww-access">
     <small>Wastewater {path.stream} · {path.state}</small>
     <h1>{reason === "signed-out" ? "Sign in to open your course"
       : reason === "pass" ? "Check your Study Pass" : "We couldn’t open your course"}</h1>
@@ -399,7 +399,7 @@ function AccessHelp({ path, reason, retry }: { path: WastewaterPath; reason: Fai
       <button type="button" onClick={retry}>Try again</button>
       {pass && reason !== "unavailable" && <Link href={pass}>View pass options</Link>}
     </div>
-  </section>;
+  </main>;
 }
 
 function Edition({ path, reviewOwner }: { path: WastewaterPath; reviewOwner?: string }) {

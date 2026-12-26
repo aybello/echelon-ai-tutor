@@ -86,7 +86,8 @@ test("a state page lists only its own courses, then explains each stream", async
     await section.locator("summary").first().click();
     await expect(section.getByText("Levels:")).toBeVisible();
   }
-  await expect(page.locator("main")).not.toContainText(/scope unconfirmed|no shared course|not a confirmed match/i);
+  await expect(page.getByRole("main")).toHaveCount(1);
+  await expect(page.getByRole("main")).not.toContainText(/scope unconfirmed|no shared course|not a confirmed match/i);
 });
 
 test("every Texas course opens a course page with its price and one buy button", async ({page}) => {

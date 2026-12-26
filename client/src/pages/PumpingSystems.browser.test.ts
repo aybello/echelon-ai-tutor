@@ -147,6 +147,8 @@ async function fixture(width: number, run: (page: Page) => Promise<void>) {
 it("opens every inspection point without WebGL, checks the selected context and completes a topic", async () => {
   await fixture(1280, async p => {
     await p.goto("https://guide.test/pumping");
+    expect(await p.locator('meta[name="robots"]').getAttribute("content")).toBe("index, follow");
+    expect(await p.locator('link[rel="canonical"]').getAttribute("href")).toBe("https://echeloninstitute.ca/pumping");
     const meters = p.locator(".rig-meters strong");
     expect(await meters.first().innerText()).toBe("64.5 L/s");
     await p.locator(".rig-modes button").nth(1).click();
@@ -206,6 +208,8 @@ it("keeps the exact point and local region on the standard quiz return", async (
     const [chosen] = await selector.selectOption({ index: 1 });
     await p.locator(".pl-nav a").click();
     await p.locator(".qs-option").first().waitFor();
+    expect(await p.locator('meta[name="robots"]').getAttribute("content")).toBe("noindex, nofollow");
+    expect(await p.locator('link[rel="canonical"]').count()).toBe(0);
     expect(p.url()).toContain("state=GA");
     expect(new URL(p.url()).searchParams.get("course")).toBe(chosen);
     expect(p.url()).not.toContain("token");

@@ -296,7 +296,7 @@ export default function OtpLogin() {
                 }}
               />
               {errorMsg && (
-                <p style={{ color: "#DC2626", fontSize: 13, margin: "0 0 8px" }}>{errorMsg}</p>
+                <p role="alert" style={{ color: "#DC2626", fontSize: 13, margin: "0 0 8px" }}>{errorMsg}</p>
               )}
               <button
                 type="submit"
@@ -341,7 +341,7 @@ export default function OtpLogin() {
               <div
                 style={{
                   display: "flex",
-                  gap: 10,
+                  gap: "clamp(4px, 1.7vw, 10px)",
                   justifyContent: "center",
                   marginBottom: 20,
                 }}
@@ -352,6 +352,7 @@ export default function OtpLogin() {
                     key={i}
                     ref={(el) => { inputRefs.current[i] = el; }}
                     type="text"
+                    aria-label={tr(`Sign-in code, digit ${i + 1} of 6`, `Code de connexion, chiffre ${i + 1} sur 6`)}
                     inputMode="numeric"
                     pattern="[0-9]"
                     maxLength={1}
@@ -360,6 +361,9 @@ export default function OtpLogin() {
                     onKeyDown={(e) => handleCodeKeyDown(i, e)}
                     style={{
                       width: 52,
+                      minWidth: 0,
+                      boxSizing: "border-box",
+                      paddingInline: 0,
                       height: 60,
                       borderRadius: 10,
                       border: `2px solid ${digit ? "#1D4ED8" : "#CBD5E1"}`,
@@ -376,7 +380,7 @@ export default function OtpLogin() {
                 ))}
               </div>
               {errorMsg && (
-                <p style={{ color: "#DC2626", fontSize: 13, margin: "0 0 12px" }}>{errorMsg}</p>
+                <p role="alert" style={{ color: "#DC2626", fontSize: 13, margin: "0 0 12px" }}>{errorMsg}</p>
               )}
               <button
                 type="submit"

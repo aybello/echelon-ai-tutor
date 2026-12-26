@@ -41,7 +41,7 @@ const COURSES = [
 ];
 
 const TIPS = [
-  { icon: "📐", title: "Formula First", desc: "Always write down the formula before plugging in numbers. Examiners award partial marks for correct setup." },
+  { icon: "📐", title: "Formula First", desc: "Write down the formula first. Substitute each value with its units and check that the final units match the question." },
   { icon: "🔢", title: "Unit Conversion", desc: "Convert all units to SI (L, m³, mg/L, kg/d) before calculating. Most errors come from mixed units." },
   { icon: "✅", title: "Sanity Check", desc: "After solving, ask: 'Does this answer make physical sense?' A 10,000 mg/L chlorine dose is a red flag." },
   { icon: "⏱️", title: "Time Management", desc: "On the real exam, skip calc questions you can't solve in 2 minutes and return to them at the end." },
@@ -53,7 +53,6 @@ export default function MathPractice() {
     description: mathInventory,
     path: "/math-practice",
     keywords: "water operator math practice, wastewater calculation questions, OIT exam calculations, ABC water exam math, WPI calculation practice, operator exam formulas",
-    noindex: true
   });
 
   return (

@@ -34,6 +34,7 @@ beforeAll(async () => {
       import {getQueryKey} from '@trpc/react-query';
       import {trpc} from '@/lib/trpc';
       import {createAppTrpcLinks} from '@/lib/trpcLinks';
+      import CoursePassClaim from '@/pages/CoursePassClaim';
       import Account from '@/pages/Account';
       import PurchaseSuccess from '@/pages/PurchaseSuccess';
       const client = trpc.createClient({links:createAppTrpcLinks()});
@@ -42,7 +43,11 @@ beforeAll(async () => {
       cache.setQueryData(getQueryKey(trpc.access.auditMyEntitlements,undefined,'query'),{
         email:'stale@example.test', accessibleCourses:[{courseKey:'class1-water'}],purchasedProductKeys:['class1-water'],
       });
-      const Page = location.pathname === '/account' ? Account : PurchaseSuccess;
+      if (window.seedOldPass) cache.setQueryData(getQueryKey(trpc.teamFlex.myLicences,undefined,'query'),[
+        {id:7,courseName:'Stale course',status:'assigned',termMonths:6},
+      ]);
+      const Page = location.pathname === '/course-pass/claim' ? CoursePassClaim :
+        location.pathname === '/account' ? Account : PurchaseSuccess;
       createRoot(document.getElementById("root")).render(
         <trpc.Provider queryClient={cache} client={client}>
           <QueryClientProvider client={cache}><Page /></QueryClientProvider>
@@ -62,7 +67,7 @@ beforeAll(async () => {
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
-async function fixture(path: string, scenario: "loaded" | "hold" | "offline" | "mismatch", run: (page: Page) => Promise<void>) {
+async function fixture(path: string, scenario: "loaded" | "hold" | "offline" | "mismatch" | "claim", run: (page: Page) => Promise<void>) {
   const page = await browser.newPage({ viewport: { width: 320, height: 844 }, serviceWorkers: "block" });
   page.setDefaultTimeout(5500);
   const errors: string[] = [];
@@ -71,18 +76,34 @@ async function fixture(path: string, scenario: "loaded" | "hold" | "offline" | "
     await page.addInitScript(scenario => {
       const w = window as any;
       w.owner = "a";
+      w.seedOldPass = scenario === "hold";
       w.events = [];
+      w.licenceStatus = scenario === "claim" ? "invited" : "assigned";
       w.fetch = async (url: string) => {
         const paths = decodeURIComponent(new URL(url,location.href).pathname.split("/").pop()!).split(",");
         const owner = w.owner;
         const email = owner + "@example.test";
         const productKey = owner === "a" ? "us-class1-water" : "us-texas-class-d-water";
         const responses = await Promise.all(paths.map(async path => {
+          if (path === "teamFlex.myLicences" && scenario === "hold" && owner === "a") {
+            await new Promise(resolve => { w.release = resolve; });
+          }
           if (path === "access.auditMyEntitlements" && scenario === "offline") throw new Error("offline");
           if (scenario === "hold" && owner === "a" && (path === "access.auditMyEntitlements" || path === "stripe.verifySession")) {
             await new Promise(resolve => { w.release = resolve; });
           }
+          if (path === "teamFlex.claimInvitation" || path === "teamFlex.activateLicence") {
+            w.events.push(path);
+            w.licenceStatus = path === "teamFlex.claimInvitation" ? "assigned" : "active";
+            return {result:{data:{json:{licenceId:1}}}};
+          }
           const json =
+            path === "teamFlex.getInvitation" ? {licenceId:1, courseName:"First operator pass", termMonths:6} :
+            path === "teamFlex.myLicences" ? [{
+              id: owner === "a" ? 1 : 2, courseName: owner === "a" ? "First operator pass" : "Second operator pass",
+              status: w.licenceStatus, courseKey: productKey, mockExamPath: "/" + productKey + "-mock",
+              termMonths: 6, activationDeadline: "2099-01-01T00:00:00Z",
+            }] :
             path === "auth.me" ? null :
             path === "dashboardAuth.me" ? { email } :
             path === "access.auditMyEntitlements" ? {
@@ -119,7 +140,42 @@ async function switchUser(page: Page, persisted: boolean) {
   expect(immediate).not.toMatch(/a@example.test|stale@example.test|Receipt 17|Class I Water Treatment Practice Pass/);
 }
 
+it("claims the invited Course Pass and waits for explicit activation before showing study links", async () => {
+  await fixture("/course-pass/claim?token=" + "a".repeat(64), "claim", async page => {
+    await page.getByRole("button", {name: "Claim Course Pass"}).click();
+    const activate = page.getByRole("button", {name: "Activate Course"});
+    await activate.waitFor();
+    expect(await page.getByRole("link", {name: "Take a Mock Exam"}).count()).toBe(0);
+    expect(await page.evaluate(() => (window as any).events)).toEqual(["teamFlex.claimInvitation"]);
+    await activate.click();
+    const mock = page.getByRole("link", {name: "Take a Mock Exam"});
+    await mock.waitFor();
+    expect(await mock.getAttribute("href")).toBe("/us-class1-water-mock");
+    expect(await page.evaluate(() => (window as any).events)).toEqual(["teamFlex.claimInvitation", "teamFlex.activateLicence"]);
+  });
+}, 20000);
+
 for (const scenario of ["loaded", "hold"] as const) {
+  it(`retires Course Pass details and activation controls across session changes (${scenario})`, async () => {
+    await fixture("/course-pass/claim", scenario, async page => {
+      if (scenario === "hold") {
+        await page.waitForFunction(() => !!(window as any).release || document.body.innerText.includes("Stale course"));
+      } else await page.getByText("First operator pass", { exact:true }).waitFor();
+      expect(await page.locator("body").innerText()).not.toContain("Stale course");
+      const immediate = await page.evaluate(persisted => {
+        (window as any).owner = "b";
+        window.dispatchEvent(persisted ? new PageTransitionEvent("pageshow", {persisted:true}) :
+          new StorageEvent("storage", {key:"echelon.identity-change.event",newValue:"b".repeat(32)}));
+        return document.body.innerText;
+      }, scenario === "hold");
+      expect(immediate).not.toMatch(/First operator pass|Stale course|Activate Course/);
+      await page.getByText("Second operator pass", {exact:true}).waitFor();
+      await page.evaluate(() => (window as any).release?.());
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      await page.getByRole("button", {name:"Activate Course"}).waitFor();
+      expect(await page.locator("body").innerText()).not.toMatch(/First operator pass|Stale course/);
+    });
+  }, 20000);
   it(`rechecks the current US pass before showing account details (${scenario})`, async () => {
     await fixture("/account", scenario, async page => {
       if (scenario === "hold") await page.waitForFunction(() => !!(window as any).release);

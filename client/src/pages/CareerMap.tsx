@@ -346,7 +346,6 @@ export default function CareerMap() {
     title: t("Canadian Operator Career Map — OIT to Class 4", "Parcours des opérateurs au Canada"),
     description: t("Explore water and wastewater certification, salaries, timelines and employers in Ontario, BC, Alberta, Saskatchewan and Manitoba.", "Explorez les certifications, les salaires et les employeurs du secteur de l’eau dans cinq provinces canadiennes."),
     path: "/career",
-    noindex: true,
   });
   const search = useSearch();
   const [preference] = useState(() => readCareerPreference(PROVINCE_STORAGE_KEY));

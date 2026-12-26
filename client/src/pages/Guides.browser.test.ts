@@ -16,6 +16,8 @@ beforeAll(async () => {
       import React from 'react'; import {createRoot} from 'react-dom/client';
       import {Route, Switch} from 'wouter';
       import {SiteLanguageProvider} from './client/src/lib/siteLanguage';
+      import MathPractice from './client/src/pages/MathPractice';
+      import CareerMap from './client/src/pages/CareerMap';
       import Guides from './client/src/pages/Guides';
       import Process from './client/src/pages/Process';
       import Wastewater from './client/src/pages/Wastewater';
@@ -24,6 +26,8 @@ beforeAll(async () => {
       createRoot(document.getElementById('root')).render(<SiteLanguageProvider><Switch>
         <Route path="/process" component={Process}/><Route path="/wastewater" component={Wastewater}/>
         <Route path="/distribution-guide" component={Distribution}/><Route path="/collection-guide" component={Collection}/>
+        <Route path="/career" component={CareerMap}/>
+        <Route path="/math-practice" component={MathPractice}/>
         <Route path="/guides" component={Guides}/>
       </Switch></SiteLanguageProvider>);` },
     alias: { "@": process.cwd() + "/client/src", "@shared": process.cwd() + "/shared" },
@@ -68,6 +72,35 @@ async function fixture(width: number, check: (page: Page) => Promise<void>) {
     expect(errors).toEqual([]);
   } finally { await context.close(); }
 }
+
+it.each(["/math-practice", "/career"])("preserves the public canonical for %s", async path => {
+  await fixture(390, async page => {
+    await page.goto("https://echeloninstitute.ca" + path);
+    expect(await page.locator('meta[name="robots"]').getAttribute("content")).toBe("index, follow");
+    expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toBe("https://echeloninstitute.ca" + path);
+    if (path === "/math-practice") {
+      const tips = await page.locator(".math-tip").allTextContents();
+      expect(tips.join(" ")).toContain("final units");
+      expect(tips.join(" ")).not.toMatch(/examiners award partial marks/i);
+    }
+  });
+});
+
+it.each(["/process", "/wastewater", "/distribution-guide", "/collection-guide"])(
+  "keeps the public %s guide discoverable after React mounts",
+  async path => {
+    await fixture(390, async page => {
+      await page.goto("https://echeloninstitute.ca" + path);
+      const robots = page.locator('meta[name="robots"]');
+      expect(await robots.getAttribute("content")).toBe("index, follow");
+      expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toBe("https://echeloninstitute.ca" + path);
+      expect(await page.getByRole("heading", { level: 1 }).count()).toBe(1);
+      await page.goto("https://echeloninstitute.ca" + path + "?resume=1");
+      expect(await robots.getAttribute("content")).toBe("noindex, nofollow");
+      expect(await page.locator('link[rel="canonical"]').count()).toBe(0);
+    });
+  }
+);
 
 it("opens a searched topic with the keyboard and returns to the last saved step", async () => {
   await fixture(390, async page => {
