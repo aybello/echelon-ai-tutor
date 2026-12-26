@@ -1,10 +1,12 @@
 import { createHash } from "node:crypto";
 import { isSharedUSBank } from "../shared/usStudyContext";
+import revisedOverlap from "../content/us-choice-review-2026-12/collection-overlap.json";
 import overlap from "../content/us-question-review-2026-12/collection-overlap.json";
 import { reviewedExamRow } from "./practiceRevision";
 
 export { isSharedUSBank };
 
+const revisedRepeated: Record<string, Record<string, string>> = revisedOverlap;
 const repeated: Record<string, Record<string, string>> = overlap;
 
 // Use whole terms so, for example, a US state abbreviation such as CA
@@ -26,7 +28,10 @@ export function usStudyRows<T extends Candidate>(rows: T[], bank: string, active
   return rows.filter(raw => {
     const row = reviewedExamRow(bank, raw.questionNum, raw);
     const pin = duplicates?.[row.questionNum];
-    if (pin && createHash("sha256").update(row.question).digest("hex") === pin) return false;
+    if (pin) {
+      const digest = createHash("sha256").update(row.question).digest("hex");
+      if (digest === pin || digest === revisedRepeated[bank]?.[row.questionNum]) return false;
+    }
     return ![row.question, row.options, row.topic, row.explanation, row.steps, row.tip].some(value =>
       value != null && canadianContext.test(typeof value === "string" ? value : JSON.stringify(value)));
   });
