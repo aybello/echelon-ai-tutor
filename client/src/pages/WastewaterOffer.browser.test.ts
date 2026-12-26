@@ -27,7 +27,7 @@ beforeAll(async () => {
         export const usePageMeta = () => {};
         export const trpc = {nyGrade: {status: empty}, dashboardAuth: {me: empty}, auth: {me: empty}, stripe: {
           getCommercialAvailability: {useQuery: () => ({data: {products: params.has("paused") ? [] : [
-            {key: "us-ww-treatment", questionCount: 322}, {key: "us-ww-collection", questionCount: 367}
+            {key: "us-ww-treatment", questionCount: 572}, {key: "us-ww-collection", questionCount: 617}
           ]}})},
           checkAccess: {useQuery: () => ({data: {hasAccess: params.has("owned")}})},
           createCheckoutSession: {useMutation: () => ({mutate: args => window.calls.push(args)})}
@@ -53,7 +53,8 @@ it.each(["treatment", "collection"] as const)("keeps the New York %s offer, free
     const card = page.locator("[data-wastewater-offer]");
     await card.waitFor();
     expect(await card.getAttribute("data-wastewater-offer")).toBe("us-ww-" + stream);
-    expect(await card.innerText()).toContain("250 practice questions");
+    expect(await card.innerText()).toContain("500 practice questions per edition");
+    expect(await card.innerText()).toContain("494 shared practice questions and 6 local questions");
     expect(await card.innerText()).toContain("12 months");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await card.locator("summary").click();
