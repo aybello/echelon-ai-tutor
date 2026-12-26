@@ -11,9 +11,9 @@ export const previous = loadPrevious();
 assert.equal(previous.packageSha256, '440a02579e88225ddd619ea6f6f8ef554daebd93c396744f326c38b3c637e900',
   'Reconcile the predecessor release before adding questions 251–500');
 const countMath = rows => rows.filter(r => r.isCalc === 'yes').length;
-const pattern = q => q.normalize('NFKC').toLowerCase().replace(/\d+(?:[.,]\d+)*/g, '#').replace(/[^a-z#]+/g, ' ').trim();
+export const pattern = q => q.normalize('NFKC').toLowerCase().replace(/\d+(?:[.,]\d+)*/g, '#').replace(/[^a-z#]+/g, ' ').trim();
 
-function checkItem(row, id) {
+export function checkItem(row, id) {
   assert.ok(['easy', 'medium', 'hard'].includes(row.difficulty) && row.topic?.trim(), id);
   assert.ok(['recall', 'application'].includes(row.cognitiveLevel), id);
   assert.ok(row.question.length <= 2000 && row.explanation.length <= 30000 && (row.tip?.length ?? 0) <= 10000, id);
@@ -75,7 +75,7 @@ export function originalDigest(rows) {
   ]));
 }
 
-function fitsMock(r) {
+export function fitsMock(r) {
   const steps = r.steps ? JSON.parse(r.steps) : [];
   return ['recall', 'application'].includes(r.cognitiveLevel) && ['yes', 'no'].includes(r.isCalc) &&
     r.question.length <= 20000 && r.explanation.length <= 30000 && (r.tip?.length ?? 0) <= 10000 &&

@@ -25,6 +25,7 @@ import {
 } from "../../server/commercialAvailability.ts";
 
 import { loadPackage } from "../us-practice-250.mjs";
+import { loadPackage as loadPlainsPackage } from "../us-il-ks-500.mjs";
 import { loadPackage as loadStatePackage } from "../us-texas-pa-500.mjs";
 import { loadPackage as loadClass1Package } from "../us-class1-500.mjs";
 
@@ -65,6 +66,11 @@ export function sourceCatalogue() {
     const stages = targets.get(bank.key);
     assert.equal(stages?.at(-1).total, bank.live, bank.key);
     stages.push(bank);
+  }
+  const plains = loadPlainsPackage();
+  for (const bank of plains.banks) {
+    assert(!targets.has(bank.key));
+    targets.set(bank.key, [bank]);
   }
   const reviews = JSON.parse(
     readFileSync("docs/us-launch/us-format-review-2026-12.json", "utf8")
@@ -187,8 +193,9 @@ export function sourceCatalogue() {
       practicePackageSha256: practice.packageSha256,
       class1PackageSha256: expansion.packageSha256,
       texasPaPackageSha256: states.packageSha256,
+      ilKsPackageSha256: plains.packageSha256,
       practiceTargetOverrides: Object.fromEntries(
-        additions.map(bank => [bank.key, bank.total])
+        [...additions, ...plains.banks].map(bank => [bank.key, bank.total])
       ),
       distinctMockLinks: routes.size,
       reviewedMockLinks: reviews.length,
