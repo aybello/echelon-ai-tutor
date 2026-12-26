@@ -539,12 +539,15 @@ describe("build release provenance", () => {
         "-m",
         "Synthetic managed server build",
       ]);
-      // Real course packages can exceed the subprocess output buffer limit.
-      const archivePath = join(checkout, "source.tar");
-      git(["archive", "--format=tar", `--output=${archivePath}`, "HEAD"]);
-      execFileSync("tar", ["-xf", archivePath, "-C", exported]);
-      rmSync(archivePath);
+      // Keep the full source and its Git export independent. The course banks
+      // are large, so release the checkout before expanding the archive and
+      // building a second copy of the private content.
       const expected = computeSourceFingerprint(checkout);
+      const archivePath = join(exported, "source.tar.gz");
+      git(["archive", "--format=tar.gz", "-1", `--output=${archivePath}`, "HEAD"]);
+      rmSync(checkout, { recursive: true });
+      execFileSync("tar", ["-xzf", archivePath, "-C", exported]);
+      rmSync(archivePath);
       expect(computeSourceFingerprint(exported)).toBe(expected);
       // Model already-installed pinned build dependencies, not source. No install/provider call.
       symlinkSync(
