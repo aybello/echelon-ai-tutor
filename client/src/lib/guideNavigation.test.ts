@@ -92,6 +92,9 @@ describe("guide navigation originating course", () => {
     const navigation = guideNavigation(`${publicContext}&${privateQuery}`, "echelonpass.com");
     const expected = publicContext.startsWith("course=") ? {course:"qc-opa"} : {country:"US", state:"NY", stream:"water-treatment"};
     expect(query(navigation.link("/guides"))).toEqual(expected);
+    for (const tab of ["settling", "residual", "oxygen", "probes", "turbidity"] as const) {
+      expect(query(navigation.lab(tab))).toEqual({...expected, tab});
+    }
     expect(query(navigation.turbidityLab)).toEqual({...expected, tab:"turbidity"});
     expect(query(navigation.link("/process", true, "disinfection"))).toEqual({...expected, resume:"1", step:"disinfection"});
   });

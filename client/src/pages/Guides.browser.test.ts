@@ -101,6 +101,16 @@ it("finds each lab activity on a phone without forwarding private search fields"
     const search = page.getByRole("searchbox");
     const jar = page.getByRole("link", {name:"Run a jar test"});
     const meter = page.getByRole("link", {name:"Check turbidity"});
+    for (const [term,tab,title] of [
+      ["SVI","settling","Test sludge settling"],
+      ["DPD","residual","Check chlorine residual"],
+      ["BOD5","oxygen","Review DO and BOD₅"],
+      ["conductivity","probes","Check pH and conductivity"],
+    ]) {
+      await search.fill(term);
+      expect(await page.getByRole("link",{name:title}).getAttribute("href")).toBe("/lab?tab="+tab+"&state=GA&country=US&course=us-class1-water");
+      expect(await page.locator(".guide-library-status").innerText()).toContain("1 lab activity");
+    }
     await search.fill("nephelometer");
     expect(await meter.getAttribute("href")).toBe("/lab?tab=turbidity&state=GA&country=US&course=us-class1-water");
     expect(await jar.count()).toBe(0);
@@ -165,6 +175,8 @@ it("ignores retired and duplicate topic IDs and respects the French interface", 
     expect(await page.locator(".guide-library-progress").textContent()).toContain("1 sujet terminé sur 41");
     expect(await page.getByRole("button", {name:"Enregistrés (0)"}).isVisible()).toBe(true);
     expect(await page.getByRole("link", {name:"Reprendre l’étude"}).count()).toBe(0);
+    await page.getByRole("searchbox").fill("décantation des boues");
+    expect(await page.getByRole("link", {name:"Observer la décantation des boues"}).getAttribute("href")).toBe("/lab?tab=settling");
     await page.getByRole("searchbox").fill("néphélomètre");
     expect(await page.getByRole("link", {name:"Vérifier la turbidité"}).getAttribute("href")).toBe("/lab?tab=turbidity");
   });

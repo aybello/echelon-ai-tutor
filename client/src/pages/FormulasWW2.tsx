@@ -32,7 +32,7 @@ const CATEGORIES: FormulaCategory[] = [
           solution: "SVI = (280 × 1000) ÷ 2,800 = 100 mL/g",
           answer: "100 mL/g",
         },
-        tip: "Good settling: SVI 80–150 mL/g. Bulking sludge: SVI > 200 mL/g. Pin floc (poor settling): SVI < 50 mL/g. SVI > 150 requires investigation.",
+        tip: "A high SVI relative to the plant’s baseline can support a bulking concern. A low SVI alone cannot identify pin floc. Interpret the curve alongside MLSS, liquid clarity and clarifier performance.",
       },
       {
         name: "Solids Retention Time (SRT / MCRT)",
@@ -68,7 +68,7 @@ const CATEGORIES: FormulaCategory[] = [
           solution: "F:M = (220 × 12,000) ÷ (5,000 × 2,400)\n= 2,640,000 ÷ 12,000,000 = 0.22 kg BOD/kg MLVSS·d",
           answer: "0.22 kg BOD/kg MLVSS·d",
         },
-        tip: "Conventional AS: F:M 0.2–0.5. Extended aeration: 0.05–0.15. High F:M = dispersed growth, poor settling. Low F:M = over-aeration, pin floc.",
+        tip: "Conventional AS: F:M 0.2–0.5. Extended aeration: 0.05–0.15. The ratio alone cannot establish the cause of poor settling or identify pin floc.",
       },
       {
         name: "Mixed Liquor Volatile Suspended Solids (MLVSS)",
@@ -114,11 +114,11 @@ const CATEGORIES: FormulaCategory[] = [
           { sym: "SV₃₀", desc: "Settled sludge volume after 30 min (mL/L)" },
         ],
         example: {
-          problem: "SV₃₀ = 250 mL/L. What is the required RAS ratio?",
+          problem: "SV₃₀ = 250 mL/L. What percentage of influent flow does the settled-volume approximation give for RAS, to the nearest whole percent?",
           solution: "RAS ratio = 250 ÷ (1000 − 250) = 250 ÷ 750 = 0.33 (33%)",
           answer: "33% of influent flow",
         },
-        tip: "Typical RAS: 25–100% of influent flow. Higher SVI requires higher RAS to maintain MLSS. RAS > 100% is unusual and may indicate bulking.",
+        tip: "This simplified balance assumes negligible solids losses and a return sludge concentration equal to that in the settled layer. Actual flows, solids concentrations and blanket trends matter. A high SVI alone does not require a higher RAS rate.",
       },
     ],
   },
