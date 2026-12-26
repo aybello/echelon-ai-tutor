@@ -1112,6 +1112,8 @@ for (const width of [320, 1366]) {
 it("keeps Canadian formulas and the Ontario About trial on the Canadian host", async () => {
   await fixture("/formulas", 1280, async page => {
     expect(await page.locator(".formulas-content").innerText()).toContain("Ontario Regulations");
+    expect(await page.locator('meta[name="robots"]').getAttribute("content")).toBe("index, follow");
+    expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toBe("https://echeloninstitute.ca/formulas");
     expect(await page.locator(".us-sheet-finder").count()).toBe(0);
   }, "echeloninstitute.ca");
   await fixture("/about", 1280, async page => {

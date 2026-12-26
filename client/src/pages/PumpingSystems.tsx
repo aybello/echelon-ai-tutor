@@ -73,7 +73,7 @@ export default function PumpingSystems() {
     title: "Pumping Systems | Operator lab",
     description:
       "Explore a 3D pump station and compare flow, head, suction margin and power. Investigate simulated faults and practise exam questions.",
-    noindex: true,
+    noindex: !!search,
   });
   if (params.get("quiz") === "1")
     return (

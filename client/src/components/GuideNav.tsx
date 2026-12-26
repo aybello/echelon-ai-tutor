@@ -55,6 +55,7 @@ export default function GuideNav({ guideId, currentStepId, currentStepLabel, tot
   const bookmark = progress.isCurrentBookmarked ? t("Remove bookmark", "Retirer le signet") : t("Bookmark this topic", "Enregistrer ce sujet");
 
   return <section className="guide-nav learning-redesign" aria-label={t("Process guides navigation", "Navigation des guides")}>
+    <h1 className="sr-only" lang="en">{GUIDE_BY_ID[guideId].title}</h1>
     <GuideStudyRecording preferredCourse={labCourse?.courseKey} topic={currentStepLabel} unitsCompleted={progress.record.completedStepIds.length} />
     <div className="guide-nav__top">
       <Link href={link("/guides")} className="guide-nav__hub-label"><LayoutGrid size={17} aria-hidden />{t("All guides", "Tous les guides")}</Link>

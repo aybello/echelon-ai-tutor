@@ -3,6 +3,7 @@
 // White cards on #F1F5F9 slate background, semantic color per step
 
 import { useState } from "react";
+import { useSearch } from "wouter";
 import { STEPS, LABEL_INFO, type ProcessStep } from "@/lib/processData";
 import { DiagramFor } from "@/components/ProcessDiagrams";
 import ProcessMap from "@/components/ProcessMap";
@@ -78,10 +79,11 @@ function FlowMap({ active, onSelect }: { active: ProcessStep; onSelect: (s: Proc
 }
 
 export default function Process() {
+  const search = useSearch();
   usePageMeta({
     title: "Process Diagrams",
     description: "Interactive water and wastewater treatment process diagrams and flow charts.",
-    noindex: true
+    noindex: !!search,
   });
 
   const [activeStep, setActiveStep] = useState<ProcessStep>(() => {

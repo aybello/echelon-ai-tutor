@@ -4,7 +4,7 @@ import { useFlashcardPersistence } from "@/hooks/useFlashcardPersistence";
 // Handles all field name variants: question/q/text, correct/correctAnswer/correctIndex
 // Persists mastery state (got it/still learning) per verified learner and course
 
-import { useState, useMemo, useCallback, useEffect, useRef } from "react";
+import { useState, useMemo, useCallback, useEffect, useId } from "react";
 import type { ReactNode } from "react";
 import { Link, useSearch } from "wouter";
 import { withUSStudyContext } from "@shared/usStudyContext";
@@ -139,6 +139,7 @@ export default function FlashcardShell({ questions, examName, examType, backPath
     (key: StudyStringKey, params?: Record<string, string | number>) => studyText(locale, key, params),
     [locale],
   );
+  const faceId = useId();
   const [selectedModule, setSelectedModule] = useState<string | null>(null);
   const [flipped, setFlipped] = useState(false);
   const [previewedIds, setPreviewedIds] = useState<Set<number | string>>(new Set());
@@ -310,9 +311,11 @@ export default function FlashcardShell({ questions, examName, examType, backPath
   };
 
   if (sessionComplete) {
-    const { gotIt: deckKnownCount, stillLearning: standardUnknownCount } = sessionSummary;
-    const unknownCount = reviewing ? 0 : standardUnknownCount;
+    // A completed review has removed every mastered card from the queue.
+    // Its result is the original review size, excluding cards already known.
     const reviewedTotal = reviewing ? reviewStartCount : deck.length;
+    const unknownCount = reviewing ? 0 : sessionSummary.stillLearning;
+    const deckKnownCount = reviewedTotal - unknownCount;
     return (
       <div className="learning-redesign flashcard-page--complete" style={{ minHeight: "100vh", background: "var(--echelon-canvas)" }}>
         <SiteNav currentPath={window.location.pathname} />
@@ -418,7 +421,7 @@ export default function FlashcardShell({ questions, examName, examType, backPath
         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
           <span style={{ color: "#5B6B82", fontSize: "13px" }}>
             <span style={{ color: "#22c55e", fontWeight: 700 }}>{scopeSummary.gotIt}</span> {t("flash.masterySummary", { stillLearning: scopeSummary.stillLearning })}
-            {email && <span style={{ color: "#475569", marginLeft: 6, fontSize: "11px" }}>{t("flash.savedBadge")}</span>}
+            {email && persistence.status === "saved" && <span style={{ color: "#475569", marginLeft: 6, fontSize: "11px" }}>{t("flash.savedBadge")}</span>}
           </span>
         </div>
       </div>
@@ -487,11 +490,12 @@ export default function FlashcardShell({ questions, examName, examType, backPath
               data-testid="flashcard-study-card"
               onClick={handleFlip}
               aria-pressed={flipped}
+              aria-describedby={flipped ? `${faceId}-answer ${faceId}-explanation` : `${faceId}-prompt`}
               aria-label={flipped ? t("flash.hideAnswer") : t("flash.revealAnswer")}
               style={{ background: "none", border: "none", padding: 0, width: "100%", textAlign: "left" }}
             >
               {/* Front */}
-              <div className={"fc-face fc-front" + (projectedContent ? " fc-face-projected" : "")}>
+              <div aria-hidden={flipped} className={"fc-face fc-front" + (projectedContent ? " fc-face-projected" : "")}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "16px" }}>
                   <span style={{ background: "#f1f5f9", color: "#475569", borderRadius: "8px", padding: "4px 10px", fontSize: "12px", fontWeight: 600 }}>
                     {projectedContent?.kicker ?? card.module}
@@ -515,7 +519,7 @@ export default function FlashcardShell({ questions, examName, examType, backPath
                     {frontSupplement}
                   </div>
                 )}
-                <div data-testid="flashcard-prompt" style={{ fontSize: projectedContent ? "15px" : "18px", fontWeight: projectedContent ? 500 : 600, color: "#0f172a", lineHeight: 1.5, flex: 1, display: "flex", alignItems: projectedContent ? "flex-start" : "center" }}>
+                <div id={`${faceId}-prompt`} data-testid="flashcard-prompt" style={{ fontSize: projectedContent ? "15px" : "18px", fontWeight: projectedContent ? 500 : 600, color: "#0f172a", lineHeight: 1.5, flex: 1, display: "flex", alignItems: projectedContent ? "flex-start" : "center" }}>
                   {displayPrompt}
                 </div>
                 <div style={{ marginTop: "12px", color: "#5B6B82", fontSize: "13px", textAlign: "center" }}>
@@ -523,16 +527,16 @@ export default function FlashcardShell({ questions, examName, examType, backPath
                 </div>
               </div>
               {/* Back */}
-              <div className={"fc-face fc-back" + (projectedContent ? " fc-face-projected" : "")}>
+              <div aria-hidden={!flipped} className={"fc-face fc-back" + (projectedContent ? " fc-face-projected" : "")}>
                 <div style={{ marginBottom: "12px" }}>
                   <span style={{ background: "rgba(255,255,255,0.15)", color: "#93c5fd", borderRadius: "8px", padding: "4px 10px", fontSize: "12px", fontWeight: 600 }}>
                     {t("flash.correctAnswer")}
                   </span>
                 </div>
-                <div style={{ fontSize: "20px", fontWeight: 800, color: "#ffffff", marginBottom: "16px", lineHeight: 1.4 }}>
+                <div id={`${faceId}-answer`} style={{ fontSize: "20px", fontWeight: 800, color: "#ffffff", marginBottom: "16px", lineHeight: 1.4 }}>
                   {displayAnswer}
                 </div>
-                <div style={{ fontSize: "14px", color: "#bfdbfe", lineHeight: 1.6 }}>
+                <div id={`${faceId}-explanation`} style={{ fontSize: "14px", color: "#bfdbfe", lineHeight: 1.6 }}>
                   {displayExplanation}
                 </div>
                 {projectedContent?.takeaway && (

@@ -111,6 +111,16 @@ describe("shared U.S. practice selections", () => {
     expect(usStudyRows(rows, "class2-water", true)).toBe(rows);
     expect(usStudyRows(rows, "us-class1-water", true)).toBe(rows);
   });
+  it("filters ECCC reporting directions from fresh U.S. practice without changing Canadian delivery", () => {
+    const shared = "wpi-class3-wastewater";
+    const reference = { ...sample, explanation: "Use ECCC's online reporting portal." };
+    const neutral = { ...sample, questionNum: 2, explanation: "Use the permit authority's reporting portal." };
+    const unrelated = { ...sample, questionNum: 3, topic: "Motor ECCC-12" };
+    const rows = [reference, neutral, unrelated];
+    expect(usStudyRows(rows, shared, true)).toEqual([neutral, unrelated]);
+    expect(usStudyRows(rows, shared, false)).toBe(rows);
+  });
+
   it("retains replacements at numbers previously shared across grades", () => {
     for (const [key, hashes] of Object.entries(overlap)) {
       const replacements = Object.keys(hashes).map(id => ({ ...sample, questionNum: +id }));

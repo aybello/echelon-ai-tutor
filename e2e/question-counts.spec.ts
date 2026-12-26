@@ -29,7 +29,8 @@ test("one new OIT question updates the course, Canada, catalogue, pricing and FA
   await expect(faq).toContainText("66,899 practice questions across 157 operator exam banks");
   for (const path of ["/canada/ontario", "/courses/oit", "/oit"]) {
     await page.goto(path);
-    await expect(page.locator("main").first()).toContainText("1,235 practice questions");
+    await expect(page.getByRole("main")).toHaveCount(1);
+    await expect(page.getByRole("main")).toContainText("1,235 practice questions");
   }
   await page.goto("/pricing?province=ON&product=oit");
   await expect(page.locator(".pricing-page")).toContainText("1,235 verified practice questions");

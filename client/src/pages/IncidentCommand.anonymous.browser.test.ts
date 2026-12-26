@@ -20,7 +20,6 @@ let html: string;
 const modules: Record<string, string> = {
   "@/const": 'export const getLoginUrl = () => "/login/otp";',
   "@/components/TeamsWaterworks": "export default ()=>null;",
-  "@/hooks/usePageMeta": "export const usePageMeta=()=>{};",
   "./SiteNav":
     'export default ({currentPath, brandName = "Echelon Institute"}) => <nav data-path={currentPath}>{brandName}</nav>;',
   "@/lib/anonymousAnalytics":
@@ -253,6 +252,9 @@ it.each(ALL_SCENARIOS.map(scenario => ({ title: scenario.title, scenario })))(
         });
         await page.getByText("Sign in to track").waitFor();
         await expectStudyWorkspace(page);
+        const robots = page.locator('meta[name="robots"]');
+        expect(await robots.getAttribute("content")).toBe("index, follow");
+        expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toBe("https://echeloninstitute.ca/command");
         await activate(scenario.title);
         for (const index of scenario.steps.keys()) {
           const step = getScenarioStepAtIndex(
@@ -266,7 +268,11 @@ it.each(ALL_SCENARIOS.map(scenario => ({ title: scenario.title, scenario })))(
             exact: true,
           });
           await expectFocused(heading);
-          if (index === 0) await expectStudyWorkspace(page);
+          if (index === 0) {
+            await expectStudyWorkspace(page);
+            expect(await robots.getAttribute("content")).toBe("noindex, nofollow");
+            expect(await page.locator('link[rel="canonical"]').count()).toBe(0);
+          }
           await page
             .getByRole("timer", { name: /^Simulation time \d\d:\d\d:\d\d$/ })
             .waitFor();

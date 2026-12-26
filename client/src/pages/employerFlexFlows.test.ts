@@ -10,6 +10,7 @@ import { isEmployerPath } from "../../../shared/sitePolicy";
 const state = vi.hoisted(() => ({
   token: "a".repeat(64), email: "operator@employer.test" as string | null,
   invitation: undefined as any, invitationError: false, licences: [] as any[],
+  licenceError: false, sessionError: false, extension: undefined as { eligible: boolean; reason?: string; priceCents: number } | undefined,
   overview: undefined as any, overviewError: false, summary: undefined as any,
   selectedLicenceId: null as number | null, seatCount: null as number | null,
   renderDialogs: false, buttons: [] as any[], queries: [] as any[], mutations: [] as any[],
@@ -28,6 +29,10 @@ vi.mock("wouter", () => ({
   useLocation: () => ["/team", vi.fn()], useSearch: () => "",
 }));
 vi.mock("@/_core/hooks/useLogout", () => ({ useLogout: () => ({ logout: vi.fn(), isPending: false }) }));
+// The real session boundary and cross-tab transitions run in PersonalBillingSession.browser.test.ts.
+vi.mock("@/components/PersonalBillingSession", () => ({
+  PersonalBillingSession: ({ children }: any) => children({ isCurrent: () => true, returning: false }),
+}));
 vi.mock("@/components/LandingNav", () => ({ default: () => null }));
 vi.mock("@/components/FlexProgressDashboard", () => ({ FlexProgressDashboard: () => createElement("div", null, "Flex study report") }));
 vi.mock("@/components/LearnerAssessmentDetails", () => ({ default: () => null, FlexLearnerDrilldowns: () => null }));
@@ -50,9 +55,11 @@ vi.mock("@/lib/trpc", () => ({ trpc: new Proxy({}, { get: (_target, namespace) =
       state.queries.push({ namespace, procedure, input, options });
       let data: unknown;
       let isError = false;
-      if (namespace === "dashboardAuth") data = { email: state.email };
+      if (namespace === "dashboardAuth") { data = { email: state.email }; isError = state.sessionError; }
       if (namespace === "teamFlex" && procedure === "getInvitation") { data = state.invitation; isError = state.invitationError; }
       if (namespace === "teamFlex" && ["myLicences", "listLicences"].includes(String(procedure))) data = state.licences;
+      if (namespace === "teamFlex" && procedure === "getRetakeExtensionEligibility") data = state.extension;
+      if (namespace === "teamFlex" && procedure === "myLicences") isError = state.licenceError;
       if (namespace === "org" && procedure === "getOrgOverview") { data = state.overview; isError = state.overviewError; }
       if (namespace === "org" && ["listManagedOrganizations", "listMembers"].includes(String(procedure))) data = [];
       if (namespace === "orgIntel" && procedure === "getTeamReadinessSummary") data = state.summary;
@@ -79,6 +86,7 @@ const source = (file: string) => readFileSync(new URL(file, import.meta.url), "u
 beforeEach(() => {
   state.token = "a".repeat(64); state.email = "operator@employer.test";
   state.invitation = { licenceId: 12, courseName: "New invited course", termMonths: 3, activationDeadline: new Date("2027-03-18T12:00:00Z"), maskedEmail: "op***@employer.test" };
+  state.licenceError = false; state.sessionError = false; state.extension = undefined;
   state.invitationError = false; state.licences = []; state.selectedLicenceId = null; state.seatCount = null;
   state.renderDialogs = false; state.buttons = []; state.queries = []; state.mutations = []; state.summary = undefined; state.overviewError = false;
   state.overview = { orgId: 7, orgName: "Example municipality", province: "nova-scotia", status: "active",
@@ -100,6 +108,30 @@ describe("exact employer Course Pass invitation resolution", () => {
     expect(html).not.toContain('id="course-pass-picker"');
     button("Claim Course Pass").onClick();
     expect(state.mutations).toEqual([{ namespace: "teamFlex", procedure: "claimInvitation", input: { token: state.token } }]);
+  });
+  it.each(["signed out", "failed session", "failed licences"])("does not render cached pass details or actions when %s", failure => {
+    vi.stubGlobal("window", { location: { search: "" } });
+    state.invitation = undefined;
+    if (failure === "signed out") state.email = null;
+    if (failure === "failed session") state.sessionError = true;
+    if (failure === "failed licences") state.licenceError = true;
+    for (const status of ["active", "assigned", "expired"]) {
+      state.licences = [assigned(11, status)];
+      const html = renderClaim();
+      expect(html).not.toMatch(/Course for pass 11|Activate Course|Take a Mock Exam|Course Pass has ended/);
+      expect(html).toContain(failure === "signed out" ? "Sign in to view" : "Retry");
+      expect(state.queries.filter(q => q.procedure === "getRetakeExtensionEligibility")
+        .every(q => !q.options.enabled)).toBe(true);
+    }
+  });
+  it("ignores a cached invitation when the server reports the token was consumed", () => {
+    state.invitationError = true;
+    state.licences = [assigned(12)];
+    const html = renderClaim();
+    expect(html).toContain("This invitation is invalid");
+    expect(html).toContain('id="course-pass-picker"');
+    expect(html).not.toContain("Activate Course");
+    expect(html).not.toContain("Claim Course Pass");
   });
   it("keeps Claim available for the exact invited row and uses its purchased term", () => {
     state.licences = [assigned(11, "expired"), assigned(12, "invited")];
@@ -148,6 +180,20 @@ describe("exact employer Course Pass invitation resolution", () => {
     expect(html).toContain("Course for pass 12"); expect(html).not.toContain("Course for pass 11");
     expect(html).not.toContain("Claim Course Pass");
     expect(state.queries.find(item => item.procedure === "getRetakeExtensionEligibility")?.input).toEqual({ licenceId: 12 });
+  });
+  it("describes the expired pass extension only when the server offers it", () => {
+    vi.stubGlobal("window", { location: { search: "" } });
+    state.invitation = undefined;
+    state.licences = [{ ...assigned(12, "expired"), courseKey: "us-class1-water" }];
+    state.extension = { eligible: false, reason: "Retake extensions are available for Canadian passes only.", priceCents: 0 };
+    const us = renderClaim();
+    expect(us).toContain(state.extension.reason);
+    expect(us).not.toMatch(/restore access for 90 days|Buy 90-day|CA\$/);
+    state.licences = [assigned(13, "expired")];
+    state.extension = { eligible: true, priceCents: 1475 };
+    const ca = renderClaim();
+    expect(ca).toContain("restore access for 90 days");
+    expect(ca).toContain("Buy 90-day Retake Extension — CA$14.75");
   });
   it("does not add a picker for a single pass on the no-token inventory route", () => {
     state.invitation = undefined; state.token = ""; state.licences = [assigned()];

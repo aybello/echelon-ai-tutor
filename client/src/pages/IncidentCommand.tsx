@@ -56,15 +56,15 @@ function StudyLink({scenario}: {scenario?: ScenarioMeta}) {
 }
 
 export default function IncidentCommand() {
-  usePageMeta({
-    title: "Echelon Command | Operator practice | Echelon Institute",
-    description: "Practise drinking water incident response. Read the simulated plant readings, make decisions and review their consequences.",
-    noindex: true,
-  });
-
   // Keep the public scenario, decisions and clock outside the account lifetime.
   // Only private reads/actions remount when another tab changes the session.
   const simulation = useCommandSimulation();
+  usePageMeta({
+    title: "Echelon Command | Operator practice | Echelon Institute",
+    description: "Practise drinking water incident response. Read the simulated plant readings, make decisions and review their consequences.",
+    noindex: simulation.mode !== "intro",
+  });
+
   return <PersonalBillingSession guardTransport>{session =>
     <CommandContent {...session} simulation={simulation} />
   }</PersonalBillingSession>;

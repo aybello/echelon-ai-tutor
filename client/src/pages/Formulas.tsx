@@ -615,7 +615,7 @@ function Library({ us, standalone, context }: { us: boolean; standalone: boolean
     title: us ? "US Operator Exam Formula Library" : t("Operator Exam Formula Library", "Formules pour les examens d'opérateur"),
     description: us ? "US customary formulas and worked examples for water treatment, distribution, wastewater and collection operators." : `${CATEGORIES.reduce((sum, c) => sum + c.formulas.length, 0)} core water and wastewater operator exam formulas (metric units) with worked examples and exam tips, plus links to the Ontario, western Canada and US formula sheets.`,
     path: "/formulas",
-    noindex: true
+    noindex: us,
   });
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");

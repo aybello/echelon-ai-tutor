@@ -3,6 +3,7 @@
 // Mirrors the drinking water Process page structure exactly
 
 import { useState } from "react";
+import { useSearch } from "wouter";
 import { WW_STEPS, WW_LABEL_INFO, WW_GUIDANCE_REVIEWED, WW_GUIDANCE_SOURCES, type WastewaterStep } from "@/lib/wastewaterData";
 import { WWDiagramFor } from "@/components/WastewaterDiagrams";
 import WastewaterMap from "@/components/WastewaterMap";
@@ -82,10 +83,11 @@ function FlowMap({ active, onSelect }: { active: WastewaterStep; onSelect: (s: W
 }
 
 export default function Wastewater() {
+  const search = useSearch();
   usePageMeta({
     title: "Wastewater Treatment",
     description: "Wastewater treatment operator exam prep. Practice questions, mock exams, and flashcards for all certification levels.",
-    noindex: true
+    noindex: !!search,
   });
 
   const [activeStep, setActiveStep] = useState<WastewaterStep>(() => {

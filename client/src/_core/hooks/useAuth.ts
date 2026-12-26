@@ -17,7 +17,7 @@ type UseAuthOptions = {
 };
 
 export function useAuth(options?: UseAuthOptions) {
-  const { redirectOnUnauthenticated = false, redirectPath = getLoginUrl(), lazy = false } =
+  const { redirectOnUnauthenticated = false, redirectPath, lazy = false } =
     options ?? {};
   const { logout, isPending, error: logoutError } = useLogout();
 
@@ -57,9 +57,12 @@ export function useAuth(options?: UseAuthOptions) {
     if (meQuery.isLoading || isPending) return;
     if (state.user) return;
     if (typeof window === "undefined") return;
-    if (window.location.pathname === redirectPath) return;
+    // Creating an OAuth URL also writes a short-lived preference cookie.
+    // Only do that when actually leaving for sign-in.
+    const destination = redirectPath ?? getLoginUrl();
+    if (window.location.pathname === destination) return;
 
-    window.location.href = redirectPath
+    window.location.href = destination;
   }, [
     redirectOnUnauthenticated,
     redirectPath,
