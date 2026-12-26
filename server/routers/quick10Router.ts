@@ -1,3 +1,4 @@
+import { usStudyRows } from "../usSharedPractice";
 /**
  * Quick 10: a ten-question practice session that starts with one tap.
  *
@@ -26,7 +27,7 @@ import { usPracticeSolution } from "../usPracticeSolution";
 import { learnerVisibleQuestionFilter } from "../questionGovernance";
 import { issuePracticeReceipt, practiceIdentity } from "../practiceQuestionReceipt";
 import { resolveAttemptAttribution } from "../teams/attemptAttribution";
-import { reviewedExamRow } from "../examFormatClarifications";
+import { reviewedExamRow } from "../practiceRevision";
 import { pickQuick10, type Quick10History } from "../quick10Selection";
 import { issueAssessmentActivity } from "../assessmentActivity";
 import {
@@ -65,6 +66,7 @@ export const quick10Router = router({
   /** POST so an access token never appears in a URL. */
   start: publicProcedure
     .input(z.object({
+      usPractice: z.literal(true).optional(),
       courseKey: z.string().min(1).max(64).optional(),
       accessToken: z.string().max(8192).optional(),
       questionCount: z.union([z.literal(1), z.literal(10)]).default(10),
@@ -100,7 +102,7 @@ export const quick10Router = router({
         "practice",
         resolveCourseKey(course.courseKey)?.track === "oit" ? OIT_PREVIEW_CALC_MINIMUMS.practice : 0,
       );
-      const parsed = parseLearnerQuestions(eligibleRows);
+      const parsed = parseLearnerQuestions(usStudyRows(eligibleRows, course.questionBankKey, input?.usPractice));
 
       // What this learner has done with each question so far (newest attempt per question).
       const actor = await practiceIdentity(ctx, input?.accessToken);

@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const testState = vi.hoisted(() => ({
   courseKey: "oit", values: [] as any[], cursor: 0, effects: [] as (() => unknown)[], observe: vi.fn(),
-  submitOptions: null as any, submit: vi.fn(), refetch: vi.fn(),
+  delivery: vi.fn(), submitOptions: null as any, submit: vi.fn(), refetch: vi.fn(),
   questions: Array.from({ length: 15 }, (_, i) => ({ id: i + 1, module: "Safety", question: `Question ${i + 1}`, options: ["Original A", "Original B"] })),
 }));
 vi.mock("react", async importOriginal => {
@@ -15,7 +15,7 @@ vi.mock("react", async importOriginal => {
     useEffect: (fn: any) => { testState.effects.push(fn); },
   };
 });
-vi.mock("wouter", () => ({ useRoute: () => [true, { courseKey: testState.courseKey }], Link: "a", Redirect: "redirect" }));
+vi.mock("wouter", () => ({ useSearch: () => window.location?.search ?? "", useRoute: () => [true, { courseKey: testState.courseKey }], Link: "a", Redirect: "redirect" }));
 vi.mock("@/_core/hooks/useAuth", () => ({ useAuth: () => ({ user: { id: 7, email: "owner@example.test" }, isAuthenticated: true, loading: false }) }));
 vi.mock("@/hooks/usePageMeta", () => ({ usePageMeta: () => {} }));
 vi.mock("@/components/SiteNav", () => ({ default: () => null }));
@@ -29,7 +29,7 @@ vi.mock("@/lib/trpc", () => ({ trpc: {
         : { status: "diagnostic_started", course: { quizPath: "/quiz" } },
       refetch: testState.refetch, isLoading: false,
     }) },
-    diagnosticQuestions: { useQuery: () => ({ data: { questions: testState.questions, activityTracking: { tracking: true, sessionId: "observed-segment", capability: "signed", nextSequence: 2 } }, isLoading: false }) },
+    diagnosticQuestions: { useQuery: (input: unknown) => { testState.delivery(input); return { data: { questions: testState.questions, activityTracking: { tracking: true, sessionId: "observed-segment", capability: "signed", nextSequence: 2 } }, isLoading: false }; } },
     saveProfile: { useMutation: () => ({ mutate: vi.fn(), isPending: false }) },
     submitDiagnostic: { useMutation: (options: any) => { testState.submitOptions = options; return { mutate: testState.submit, isPending: false }; } },
   },
@@ -99,6 +99,21 @@ describe("real diagnostic UI handlers with offline hook harness", () => {
       if (path === "/dashboard") expect(url.searchParams.get("course")).toBe(testState.courseKey);
       else expect(url.searchParams.get("topic")).toBe("Water quality");
     }
+  });
+  it.each([
+    ["?country=US&state=GA", ":us", { usPractice: true }],
+    ["?province=BC", "", {}],
+  ] as const)("keeps delivery, draft and scoring in one WPI scope (%s)", (search, suffix, scope) => {
+    const courseKey = "wpi-class3-wastewater";
+    testState.courseKey = courseKey;
+    vi.stubGlobal("window", { location: { search, hostname: "echeloninstitute.ca" } });
+    testState.values[5] = 14;
+    testState.values[6] = Object.fromEntries(testState.questions.map(q => [q.id, 0]));
+    testState.values[9] = `user:7:${courseKey}${suffix}:${testState.questions.map(q => q.id).join(",")}`;
+    const tree = renderFlow();
+    expect(testState.delivery).toHaveBeenLastCalledWith({ courseKey, deliveryId: sessionId, ...scope });
+    findHandler(tree, node => node.props?.children?.props?.children?.[0] === "Build My Study Plan ").props.onClick();
+    expect(testState.submit).toHaveBeenCalledWith({ courseKey, sessionId, answers: expect.any(Array), ...scope });
   });
   it("preserves the first selected index and revision values without inventing correctness", () => {
     let tree = renderFlow();

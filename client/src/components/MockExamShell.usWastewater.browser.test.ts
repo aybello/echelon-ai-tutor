@@ -79,10 +79,13 @@ beforeAll(async () => {
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
-type Start = { courseKey: string; studyState?: string; municipalGrade?: string; extendedPractice?: boolean };
+type Start = { courseKey: string; usPractice?: true; studyState?: string; municipalGrade?: string; extendedPractice?: boolean };
 type Submit = { bankKey: string; sessionToken: string; answers: { questionNum: number; selectedIndex: number | null }[] };
 const trials = [1, 7, 17, 29, 38, 55, 70, 82, 99, 110];
 const origin = "https://mock.echelon.test";
+const usBankScope = (key: string) =>
+  key.startsWith("wpi-class") && !["wpi-class1-water", "wpi-class1-water-dist"].includes(key)
+    ? { usPractice: true } : {};
 const standalone = (key: string) => key.startsWith("wpi-") || key.startsWith("us-");
 const url = (key: string, state?: string) => origin + (standalone(key) ? "/" + key + "-mock" : "/us/mock/" + key)
   + (state ? "?country=US&state=" + state : "");
@@ -282,7 +285,7 @@ it.each([
     expect(intro).toContain(expected);
     expect(intro.includes("This mock uses the 2025 WPI outline")).toBe(version === 2025);
     await start(page, format(110));
-    expect(starts).toEqual([{ courseKey: key, studyState: state }]);
+    expect(starts).toEqual([{ courseKey: key, studyState: state, ...usBankScope(key) }]);
     if (strict) await page.getByText(/This Class IV mock uses the 2025 WPI mix/).waitFor();
     else if (version === 2025) await page.getByText(/This mock follows the topic mix/).waitFor();
     else expect(await page.getByText(/This Class IV mock uses the 2025 WPI mix/).count()).toBe(0);
@@ -343,7 +346,7 @@ it.each(formats)("starts %s / %s with %i questions and the matching state contex
   await fixture(() => spec, async (page, starts) => {
     await page.goto(url(key, state));
     await start(page, spec);
-    expect(starts).toEqual([{ courseKey: key, ...(forwarded ? { studyState: forwarded } : {}) }]);
+    expect(starts).toEqual([{ courseKey: key, ...usBankScope(key), ...(forwarded ? { studyState: forwarded } : {}) }]);
   });
 }, 15000);
 
@@ -372,7 +375,7 @@ it.each([
     const topics = await intro.locator("span").filter({ hasText: /: \d+$/ }).allTextContents();
     expect(topics.reduce((sum, label) => sum + Number(label.split(": ").pop()), 0)).toBe(100);
     await start(page, format(110));
-    expect(starts).toEqual([{ courseKey: key, studyState: "MO" }]);
+    expect(starts).toEqual([{ courseKey: key, studyState: "MO", ...usBankScope(key) }]);
   });
 }, 15000);
 
@@ -382,7 +385,7 @@ it.each(["us-class1-water-dist", "wpi-class1-water-coll"])(
       await page.clock.setFixedTime(new Date(missouriSwitch));
       await page.goto(url(key, "MO"));
       await start(page, format(100));
-      expect(starts).toEqual([{ courseKey: key }]);
+      expect(starts).toEqual([{ courseKey: key, ...usBankScope(key) }]);
     });
   }, 15000);
 
@@ -492,7 +495,7 @@ it.each([
     expect(await page.getByRole("button", { name: /Alpha/ }).getAttribute("aria-pressed")).toBe("true");
     expect(await page.locator(".mes-active-header-right").innerText()).toContain((hours - 1) + ":50:00");
     expect(await page.locator(".mes-navigator > div > button").count()).toBe(count);
-    expect(starts).toEqual([{ courseKey: key, studyState: state }, { courseKey: key }]);
+    expect(starts).toEqual([{ courseKey: key, studyState: state, ...usBankScope(key) }, { courseKey: key }]);
   });
 }, 20000);
 
@@ -679,7 +682,7 @@ it.each([
     await page.goto(url(key, state));
     await page.getByRole("button", { name: /Start Exam/ }).click();
     await page.getByText("Practice item 1", { exact: true }).waitFor();
-    expect(starts).toEqual([{ courseKey: key, studyState: state }]);
+    expect(starts).toEqual([{ courseKey: key, studyState: state, ...usBankScope(key) }]);
     expect(await page.evaluate(k => JSON.parse(sessionStorage.getItem(k)!).sessionToken, oldKey)).toBe("original-signed-token");
     expect(await page.evaluate(k => JSON.parse(sessionStorage.getItem(k)!).sessionToken, regionalKey)).toBe("ticket-1");
   });
@@ -719,12 +722,13 @@ it.each([
     await page.getByRole("button", { name: "Save and switch device" }).click();
     await page.getByText("Saved. Open this exam with " + state + " selected", { exact: false }).waitFor();
     const request = await page.evaluate(() => JSON.parse(sessionStorage.getItem("legacy-save-request")!));
+    expect(request).not.toHaveProperty("usPractice");
     expect(request).toMatchObject({ action: "save", courseKey: key, sessionToken: token, studyState: state });
     expect(JSON.stringify([request.courseKey, request.studyState, request.municipalGrade ?? "", request.extendedPractice ?? false])).toBe(transferForm);
     expect(request.progress.currentIdx).toBe(1);
     expect(request.progress.selected[0]).toBe(1);
     expect(await page.evaluate(k => sessionStorage.getItem(k), slot)).toBeNull();
-    expect(starts).toEqual([{ courseKey: key, studyState: state }]);
+    expect(starts).toEqual([{ courseKey: key, studyState: state, ...usBankScope(key) }]);
   });
 }, 20000);
 
@@ -917,7 +921,7 @@ it.each([
     expect(page.url()).toBe(standard);
     await length.selectOption("110");
     await start(page, format(110));
-    expect(starts).toEqual([{ courseKey, studyState: state, extendedPractice: true }]);
+    expect(starts).toEqual([{ courseKey, studyState: state, extendedPractice: true, ...usBankScope(courseKey) }]);
     await page.getByRole("button", { name: /Bravo/ }).click();
     await page.clock.setFixedTime(new Date(instant + 60000));
     await page.getByRole("link", { name: "Switch to 100 questions" }).click();
@@ -958,7 +962,7 @@ it.each([
     expect(await page.getByLabel("Practice length").count()).toBe(0);
     await page.goto(href + "&mode=extended");
     await start(page, standard);
-    expect(starts).toEqual([{ courseKey }]);
+    expect(starts).toEqual([{ courseKey, ...(query.startsWith("country=US") && usBankScope(courseKey)) }]);
   });
 }, 20000);
 

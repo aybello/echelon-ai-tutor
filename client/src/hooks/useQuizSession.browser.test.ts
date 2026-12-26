@@ -38,7 +38,8 @@ beforeAll(async () => {
         flushSync(() => window.session.handleTimeUp());
         flushSync(() => window.session.goBack());
       };
-      root.render(<App/>);
+      window.rerender=()=>root.render(<App/>);
+      window.rerender();
     `,
     },
     plugins: [
@@ -134,6 +135,26 @@ async function action(page: Page, name: string, value?: unknown) {
       )
   );
 }
+it("rebuilds the WPI practice queue and history on a market switch", async () => {
+  const page = await setup("wpi-class2-water-coll", false, "?country=US&state=OR");
+  try {
+    const requests = () => page.evaluate(() => (window as any).requests);
+    expect((await requests())[0]).toMatchObject({ bankKey: "wpi-class2-water-coll", usPractice: true });
+    await action(page, "setSelected", 2);
+    await action(page, "handleTimeUp");
+    expect(await page.evaluate(() => (window as any).session.history)).toHaveLength(1);
+    await page.evaluate(() => {
+      history.replaceState({}, "", "?province=BC");
+      (window as any).rerender();
+    });
+    await expect.poll(async () => (await requests()).at(-1).usPractice).toBeUndefined();
+    expect((await requests()).at(-1).excludeIds).toEqual([]);
+    expect(await page.evaluate(() => (window as any).session.history)).toEqual([]);
+  } finally {
+    await page.context().close();
+  }
+});
+
 const courses = [
   ["class1-water", false],
   ["wpi-class1-water", false],

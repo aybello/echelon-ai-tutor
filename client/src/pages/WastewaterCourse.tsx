@@ -115,8 +115,8 @@ function Study({ api, scope, book, deny, learner, profile, treatment, outline }:
             saveTransfer: progress => api.saveTransfer.mutate({ ...examScope, ...progress }),
             claimTransfer: device => api.claimTransfer.mutate({ ...examScope, device }),
           } satisfies Partial<SignedAuthority> : {}),
-          review: ticket => api.review.mutate({ ...examScope, ticket }),
-          finish: (ticket, answers, device) => api.finish.mutate({ ...examScope, ticket, answers, device }),
+          review: ticket => api.review.mutate({ ...examScope, ticket, workedReview: true }),
+          finish: (ticket, answers, device) => api.finish.mutate({ ...examScope, ticket, answers, device, workedReview: true }),
         },
         tutor: async (reference, messages, signal) => {
           try { return await api.tutor.mutate({ ...(reference.kind === "review" ? examScope : scope), reference, messages }, { signal }); }

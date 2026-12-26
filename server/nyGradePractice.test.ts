@@ -89,6 +89,43 @@ it("uses only the reviewed feedback changes on 21 shared drinking water calculat
   expect(placements).toBe(21);
 });
 
+it("tests separate decisions in similar NY scenarios and preserves answer positions", () => {
+  const answer = (path: string, id: number, position: number) => {
+    const q = assembled.get(path)!.questions[id - 1];
+    expect(q.correctIndex).toBe(position);
+    return q.options[position];
+  };
+  expect(answer("ny-water-treatment-ib", 125, 3)).toMatch(/air.*per gallon/);
+  for (const [grade, id] of [[1, 793], [2, 657]] as const) {
+    expect(answer("ny-wastewater-treatment-" + grade, id, 1)).toContain("per pound of volatile solids fed");
+  }
+  const release = assembled.get("ny-wastewater-collection-1")!.questions[998];
+  expect(release.question).toMatch(/return the pump to service/);
+  expect(release.options[release.correctIndex]).toContain("each worker removes their own lock");
+});
+
+it("distinguishes oxygen limits from entry permission across every revised NY placement", () => {
+  const item = (grade: string, id: number) => assembled.get("ny-" + grade)!.questions[id - 1];
+  for (const [grade, id] of [["2", 961], ["1a", 952]] as const) {
+    const q = item("wastewater-treatment-" + grade, id);
+    expect(q.options[q.correctIndex]).toBe("19.5% through 23.5%");
+    expect(q.explanation).toContain("does not establish safe entry");
+  }
+  const order = item("wastewater-collection-2", 927);
+  expect(order.options[order.correctIndex]).toMatch(/^Oxygen, combustible.*then toxic/);
+  expect(order.explanation).toContain("catalytic-bead");
+  for (const [grade, id] of [
+    ["wastewater-treatment-3", 929], ["wastewater-treatment-3a", 867],
+    ["wastewater-collection-3", 606], ["wastewater-collection-4", 596],
+  ] as const) expect(item(grade, id).question).toMatch(/permit.*ventilation/i);
+  expect(item("water-treatment-c", 739).question).toContain("permit-required");
+  for (const [grade, id] of [["water-treatment-ib", 547], ["wastewater-treatment-1a", 983]] as const) {
+    const q = item(grade, id);
+    expect(q.options[q.correctIndex]).toMatch(/Test the atmosphere and follow the permit/);
+    expect(q.explanation).toMatch(/determines.*ventilation/);
+  }
+});
+
 it("applies every pinned NY wastewater edit and avoids conspicuously long choices", () => {
   const edits = JSON.parse(readFileSync("content/ny-grade-practice/wastewater-distractors.json", "utf8")) as
     Record<string, Parameters<typeof refineNYWastewater>[2]>;

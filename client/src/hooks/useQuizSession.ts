@@ -28,6 +28,7 @@ import { DEFAULT_QUIZ_SETTINGS, type QuizSettings } from "@/components/QuizSetti
 import type { DBQuestion } from "@/hooks/useQuestionBank";
 import type { QcStudyScope } from "@/hooks/useQcAccess";
 import { PracticeQueue } from "@/lib/practiceQueue";
+import { usPracticeScope } from "@/lib/usPracticeScope";
 import { useLearningActivitySession } from "@/hooks/useLearningActivitySession";
 import { useAssessmentActivity, type ActivityObservation } from "@/hooks/useAssessmentActivity";
 import { useStablePracticeActorKey } from "@/components/PracticeSaveStatus";
@@ -283,6 +284,7 @@ export function useQuizSession({
 }: UseQuizSessionConfig): UseQuizSessionReturn {
   // ── URL params ─────────────────────────────────────────────────────────────
   const searchString = useSearch();
+  const usPractice = usPracticeScope(examType, searchString);
   const _urlParams = new URLSearchParams(qcScope?.fixedPreview ? "" : searchString);
   const canAct = useCallback(() => !qcScope || (!qcPaused && qcScope.isCurrent()), [qcScope, qcPaused]);
   const [, navigateTo] = useLocation();
@@ -423,16 +425,17 @@ export function useQuizSession({
       enqueueObservation(page.cap, { action: complete ? "completed" : "abandoned" });
     }
   }, [enqueueObservation, canAct]);
-  const previousActor = useRef(actorKey);
+  const previousScope = useRef({ actorKey, usPractice });
   useEffect(() => {
-    if (qcScope || previousActor.current === actorKey) return; // QC resets at its keyed credential/decision boundary.
-    previousActor.current = actorKey;
+    // Do not carry an old answer or Back target across a market switch.
+    if (qcScope || (previousScope.current.actorKey === actorKey && previousScope.current.usPractice === usPractice)) return;
+    previousScope.current = { actorKey, usPractice };
     setHistory([]);
     setUsedIds(new Set());
     clearForwardNavigation();
     observedPages.current.clear();
     setActivityTracking(null);
-  }, [actorKey, clearForwardNavigation, qcScope]);
+  }, [actorKey, usPractice, clearForwardNavigation, qcScope]);
   const questionTracking = (current as (DBQuestion & { activityTracking?: AssessmentActivityCapability }) | null)?.activityTracking;
   const ownsActivityItem = Boolean(questionTracking?.tracking);
   useEffect(() => { setActivityTracking(questionTracking?.tracking ? questionTracking : null); }, [questionTracking]);
@@ -635,7 +638,7 @@ export function useQuizSession({
   const [questionStatus, setQuestionStatus] = useState<"loading" | "error" | "empty" | undefined>(freeCourse ? undefined : "loading");
   const [questionError, setQuestionError] = useState("");
   const [availableQuestionCount, setAvailableQuestionCount] = useState(allQuestions.length);
-  const visited = useRef(new Set<number>());
+  const visited = useMemo(() => new Set<number>(), [usPractice]);
   // An unfilled QC replacement inherits only evidence of a drain for the
   // same configuration, never the retired queue or its rows.
   const drainedQcGeneration = useRef<number | null>(null);
@@ -643,6 +646,7 @@ export function useQuizSession({
   fetchRef.current = utils.client.quiz.getRandomQuestions.query;
   const queueConfig = useMemo(() => JSON.stringify({
     examType,
+    usPractice,
     selectedModule,
     selectedTopic,
     calcOnly,
@@ -654,7 +658,7 @@ export function useQuizSession({
     actorKey: qcScope ? undefined : actorKey,
     timed: quizSettings.timedMode,
     accessToken: qcScope ? undefined : storedAccessTokenForAccess ?? null,
-  }), [examType, selectedModule, selectedTopic, calcOnly, quizSettings.difficulty, quizSettings.timedMode, quizMode, revisionFocus, revisionSkill, revision, actorKey, storedAccessTokenForAccess, qcScope]);
+  }), [examType, usPractice, selectedModule, selectedTopic, calcOnly, quizSettings.difficulty, quizSettings.timedMode, quizMode, revisionFocus, revisionSkill, revision, actorKey, storedAccessTokenForAccess, qcScope]);
   const practiceQueueScope = qcScope ? JSON.stringify([queueConfig, qcScope.key, qcPaused, actorKey]) : queueConfig;
   const logAttemptFn = useAttemptLogger(examType, quizMode, practiceQueueScope);
   const observeAcknowledgedFinish = useCallback(() => {
@@ -679,7 +683,7 @@ export function useQuizSession({
     practiceQueueGenerationRef.current += 1;
     return practiceQueueGenerationRef.current;
   }, [queueConfig]);
-  const seen = useMemo(() => ["standard", "quick10"].includes(quizMode) ? visited.current : new Set<number>(), [practiceQueueGeneration, quizMode, freeCourse]);
+  const seen = useMemo(() => ["standard", "quick10"].includes(quizMode) ? visited : new Set<number>(), [practiceQueueGeneration, quizMode, freeCourse, visited]);
   const activePracticeQueueGeneration = useRef(practiceQueueGeneration);
   activePracticeQueueGeneration.current = practiceQueueGeneration;
   const [initialMissedTotal, setInitialMissedTotal] = useState<{ generation: number; total: number } | null>(null);
@@ -691,7 +695,7 @@ export function useQuizSession({
   const queue = useMemo(() => freeCourse || qcPaused ? null : new PracticeQueue<DBQuestion>(async excludeIds => {
     if (qcScope && !qcScope.isCurrent()) throw new Error("L’accès au cours a changé.");
     const page = await withPracticeQuestionTimeout(fetchRef.current({ bankKey: examType, module: selectedModule ?? undefined, topic: selectedTopic ?? undefined, calcOnly,
-      difficulty: quizSettings.difficulty, reviewMode: quizMode === "quick10" ? "standard" : quizMode,
+      ...(usPractice && { usPractice }), difficulty: quizSettings.difficulty, reviewMode: quizMode === "quick10" ? "standard" : quizMode,
       revision: revisionFocus, skill: revisionSkill,
       excludeIds, limit: revisionFocus === "fresh" ? 1 : Math.min(configuredSessionSize, 50), activityTimed: quizSettings.timedMode, accessToken: storedAccessTokenForAccess }));
     const active = shouldApplyPracticePageResult(practiceQueueGeneration, activePracticeQueueGeneration.current);
@@ -734,7 +738,7 @@ export function useQuizSession({
     }
     return page;
   }, seen),
-    [freeCourse, examType, selectedModule, selectedTopic, calcOnly, quizSettings.difficulty, quizMode, revisionFocus, revisionSkill, revision, storedAccessTokenForAccess, practiceQueueGeneration, registerQuestions, qcScope, qcPaused, seen]);
+    [freeCourse, examType, usPractice, selectedModule, selectedTopic, calcOnly, quizSettings.difficulty, quizMode, revisionFocus, revisionSkill, revision, storedAccessTokenForAccess, practiceQueueGeneration, registerQuestions, qcScope, qcPaused, seen]);
   const activeQueue = useRef(queue);
   activeQueue.current = queue;
   const retireActivity = useCallback(() => {
@@ -1000,7 +1004,7 @@ export function useQuizSession({
     clearUI();
     if (queue) {
       if ((queue.exhausted && queue.size === 0) ||
-          (qcScope && drainedQcGeneration.current === practiceQueueGeneration)) visited.current.clear();
+          (qcScope && drainedQcGeneration.current === practiceQueueGeneration)) visited.clear();
       setRevision(v => v + 1);
       return;
     }
@@ -1015,7 +1019,7 @@ export function useQuizSession({
     }
     setRevision(v => v + 1);
     setCurrent(pickRandom(newPool.length > 0 ? newPool : allQuestions));
-  }, [allQuestions, selectedModule, calcOnly, quizSettings.difficulty, clearUI, resetAnalyticsTracking, queue, clearForwardNavigation, retireActivity, qcScope, practiceQueueGeneration]);
+  }, [allQuestions, selectedModule, calcOnly, quizSettings.difficulty, clearUI, resetAnalyticsTracking, queue, clearForwardNavigation, retireActivity, qcScope, practiceQueueGeneration, visited]);
 
   // ── Mode change ────────────────────────────────────────────────────────────
   const handleModeChange = useCallback(

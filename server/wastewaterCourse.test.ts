@@ -192,6 +192,33 @@ describe("US independent wastewater courses", () => {
     await expect(rpc.finish({ ...scope, ticket: packet.ticket, answers: blank().slice(1) })).rejects.toMatchObject({ code: "BAD_REQUEST" });
   });
 
+  it("adds clock, interval and comparison working only to authorized feedback", async () => {
+    const { rpc } = caller();
+    const ny = { ...scope, key: "us-ww-ny-collection" };
+    const book = await rpc.open(ny);
+    for (const [suffix, result] of [["wetweather", "09:45"], ["inspection", "215 ft"]] as const) {
+      const id = ny.key + "." + suffix + ".practice.19";
+      expect(book.nyPractice?.collection?.find(q => q.id === id)?.math).toBe(true);
+      expect(book.practice.find(q => q.id === id)).not.toHaveProperty("steps");
+      const feedback = await rpc.practiceAnswer({ ...ny, id, choice: 0 });
+      expect(feedback.steps.join(" ")).toContain(result);
+    }
+    const id = scope.key + ".local.practice.6";
+    const feedback = await rpc.practiceAnswer({ ...scope, id, choice: 0 });
+    expect(feedback.steps.at(-1)).toContain("200 lb more in B");
+    const exam = await rpc.start(scope);
+    const mockId = scope.key + ".local.mock.4";
+    expect(exam.items.find(q => q.id === mockId)).not.toHaveProperty("steps");
+    const report = await rpc.finish({ ...scope, ticket: exam.ticket, answers: blank(), workedReview: true });
+    if (report.status !== "submitted") throw new Error("Expected a submitted review");
+    expect(report.items.find(q => q.id === mockId)?.steps.at(-1)).toContain("10,000 lb/day");
+    expect(await rpc.review({ ...scope, ticket: report.ticket, workedReview: true })).toEqual(report);
+    const legacy = await rpc.review({ ...scope, ticket: report.ticket });
+    expect(legacy.items.find(q => q.id === mockId)?.steps).toEqual([]);
+    expect(legacy.correct).toBe(report.correct);
+    expect(legacy.items.map(q => q.id)).toEqual(report.items.map(q => q.id));
+  });
+
   it("binds tutor feedback to the server choice, edition, owner and proof lifetime", async () => {
     const { rpc } = caller();
     const { practice } = await rpc.open(scope);

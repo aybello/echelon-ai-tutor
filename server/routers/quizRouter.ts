@@ -1,3 +1,4 @@
+import { isSharedUSBank, usStudyRows } from "../usSharedPractice";
 import { observePaidCourse } from "../paidCourseActivation";
 import { readCourseLearnerProfile, readOverallLearnerActivity } from "../courseLearnerProfile";
 import { issueAssessmentActivity } from "../assessmentActivity";
@@ -32,7 +33,7 @@ import { learnerVisibleQuestionFilter } from "../questionGovernance";
 import { reconcileLearnerBankModules } from "../../shared/learnerBankModules";
 import { ontarioWastewaterMockProfile } from "../../shared/ontarioWastewaterMock";
 import { reviewedCentralChapters } from "../centralCourseReview";
-import { reviewedExamRow } from "../examFormatClarifications";
+import { conceptCandidates, reviewedExamRow } from "../practiceRevision";
 import { mockSpecification } from "../mockExamSession";
 import { waterStudyNotes } from "../usWaterStudyNotes";
 
@@ -238,7 +239,20 @@ export function parseLearnerQuestions(rows: (typeof questions.$inferSelect | Pic
   });
 }
 
+// A previous import can reuse an ID. Resolve only the small set of potential
+// reclassifications against the current content before applying SQL filters.
+async function correctedConcepts(db: NonNullable<Awaited<ReturnType<typeof getDb>>>, bank: string) {
+  const ids = conceptCandidates(bank);
+  if (!ids.length) return [];
+  const rows = await db.select(learnerQuestionColumns).from(questions).where(and(
+    eq(questions.bankKey, bank), learnerVisibleQuestionFilter(), eq(questions.isCalc, "yes"),
+    inArray(questions.questionNum, [...ids]),
+  ));
+  return rows.filter(q => reviewedExamRow(bank, q.questionNum, q).isCalc === "no").map(q => q.questionNum);
+}
+
 const questionWorkingSetInput = z.object({
+  usPractice: z.literal(true).optional(),
   bankKey: z.string().min(1).max(64),
   accessToken: z.string().optional(),
   previewSurface: z.enum(["practice", "flashcards", "mock"]).optional(),
@@ -285,7 +299,7 @@ async function questionWorkingSet({ input, ctx }: {
   // instead of just taking the first N (which would all be from one module).
   let visible;
   if (hasAccess) {
-    visible = buildFullAccessSample(rows);
+    visible = buildFullAccessSample(usStudyRows(rows, course.questionBankKey, input.usPractice));
   } else {
     const surface = input.previewSurface ?? "practice";
     const minimumCalculations = resolveCourseKey(examType)?.track === "oit"
@@ -303,7 +317,7 @@ async function questionWorkingSet({ input, ctx }: {
   }
 
   // Validate within the selected membership; never refill a fixed practice preview.
-  const parsed = parseLearnerQuestions(visible);
+  const parsed = parseLearnerQuestions(hasAccess ? visible : usStudyRows(visible, course.questionBankKey, input.usPractice));
 
   const actor = await practiceIdentity(ctx, input.accessToken);
   if (!privilegedInteractiveAccess) void observePaidCourse(actor.context, course.courseKey, hasAccess ? "paid_course_granted" : "paid_course_denied");
@@ -336,6 +350,7 @@ export const quizRouter = router({
   /** Bounded pages from the requested slice, including identity-scoped review. */
   getRandomQuestions: publicProcedure
     .input(z.object({
+      usPractice: z.literal(true).optional(),
       bankKey: z.string().min(1).max(64),
       limit: z.number().int().min(1).max(50).default(50),
       excludeIds: z.array(z.number().int().positive()).max(10000).default([]),
@@ -368,11 +383,18 @@ export const quizRouter = router({
       const filters = [eq(questions.bankKey, course.questionBankKey), learnerVisibleQuestionFilter()];
       // A preview is fixed BEFORE applying filters/exclusions. Paging must never
       // turn the free preview into a way to enumerate the paid bank.
-      if (!hasAccess) {
+      if (hasAccess && input.usPractice && isSharedUSBank(course.questionBankKey)) {
+        // Apply the same membership before counts, topic filters and paging.
+        const rows = await db.select(learnerQuestionColumns).from(questions).where(and(...filters));
+        const eligible = new Set(usStudyRows(rows, course.questionBankKey, true));
+        const omitted = rows.filter(row => !eligible.has(row)).map(row => row.questionNum);
+        if (omitted.length) filters.push(notInArray(questions.questionNum, omitted));
+      } else if (!hasAccess) {
         const rows = await db.select(learnerQuestionColumns).from(questions)
           .where(and(...filters)).orderBy(questions.questionNum);
-        const sampled = buildPreviewSample(previewRowsForBank(rows, course.questionBankKey),
+        const preview = buildPreviewSample(previewRowsForBank(rows, course.questionBankKey),
           FREE_TRIAL_LIMIT, "practice", course.track === "oit" ? OIT_PREVIEW_CALC_MINIMUMS.practice : 0);
+        const sampled = usStudyRows(preview, course.questionBankKey, input.usPractice);
         if (!sampled.length) return { questions: [], locked: true, total: 0, hasMore: false };
         filters.push(inArray(questions.questionNum, sampled.map(q => q.questionNum)));
       }
@@ -383,7 +405,11 @@ export const quizRouter = router({
       // topic falls back to its module, matching diagnostic scoring exactly.
       if (input.topic) filters.push(sql`COALESCE(${questions.topic}, ${questions.module}) = ${input.topic}`);
       if (input.topic && input.skill) filters.push(sql`${bankRevisionConcept()} = ${input.skill}`);
-      if (input.calcOnly) filters.push(eq(questions.isCalc, "yes"));
+      if (input.calcOnly) {
+        filters.push(eq(questions.isCalc, "yes"));
+        const concepts = await correctedConcepts(db, course.questionBankKey);
+        if (concepts.length) filters.push(notInArray(questions.questionNum, concepts));
+      }
       if (input.difficulty !== "all") filters.push(eq(questions.difficulty, input.difficulty));
       let priority = sql`0`;
       if (identified) {
@@ -568,7 +594,8 @@ export const quizRouter = router({
           learnerVisibleQuestionFilter(),
         ));
       const total = Number(row?.totalQuestions ?? 0);
-      const calculations = Number(row?.calculationQuestions ?? 0);
+      const corrections = await correctedConcepts(db, course.questionBankKey);
+      const calculations = Math.max(0, Number(row?.calculationQuestions ?? 0) - corrections.length);
       return {
         courseKey: course.courseKey,
         totalQuestions: total,

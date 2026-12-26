@@ -14,6 +14,8 @@ The [grade inventory](../../content/ny-grade-practice/inventory.json) has **19 s
 | Drinking water treatment C, IIB, IB, IIA, IA | 5 | [Treatment](NY-1000-TREATMENT.md) |
 | Drinking water distribution C, D | 2 | [Distribution](NY-1000-DISTRIBUTION.md) |
 
+The December 26 candidate `ny-a2d9b9d991aaad7c` revises ten source questions in 14 placements. Three revisions distinguish air stripping performance from gas transfer, measure digester gas yield relative to feed and clarify lockout release. Seven revisions cover permit-space safety in ten placements. They distinguish the oxygen thresholds from permission to enter, specify which monitoring technology can understate a combustible hazard, and tie ventilation to the applicable entry plan. See [OSHA 29 CFR 1910.146](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.146) and [Appendix B](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.146AppB). The [NY concept revisions](../../server/nyGrade/conceptRevisions.ts) apply after spelling and distractor checks. Answer positions and topic assignments stay the same. The previous release setting will not open this new package. Coordinate the matching private build and approved setting before cutover.
+
 The December 22 candidate `ny-93ea1a67630a4f07` supersedes `ny-940dcdf3042abed1`. It includes the New York drinking water clarifications where selected. The [wastewater edits](../../content/ny-grade-practice/wastewater-distractors.json) revise one distractor each for 299 source questions across 391 placements. Eight source prompts also clarify operating conditions, wording or jurisdiction. New York discharge reporting now refers to SPDES. All 19,000 answer texts at the keyed position, key positions and module assignments are unchanged from the previous candidate.
 
 These edits apply only to the private grade package. The assembler checks each source digest before editing. Compilation and offline release verification flag any conceptual wastewater question whose longest choice exceeds the next longest by 20 characters or more, regardless of which choice is correct. This check catches a visible clue. It cannot establish whether every distractor is credible. To roll back, disable grade practice and restore the previous server with its matching private package. Only enable an independently reviewed revision.
@@ -32,11 +34,11 @@ The course finder opens the standard quiz at `/us/courses?state=NY&stream=wastew
 
 | Selection | Free study plan | Practice after access verification | Reference |
 | --- | --- | --- | --- |
-| Wastewater treatment 1–4 | 5 topics per grade | 140 technical prompts, including 42 calculations. Each timed form draws 100 from 180 eligible reserved items. | [Non-activated sludge](NY-NONACTIVATED-PREP.md) |
-| Wastewater treatment 1A–4A | 4 topics per grade | 150 technical prompts, including 46 calculations. Grades 1A–3A draw 110 questions and Grade 4A draws 100 from a reserve of 188. | [Activated sludge](NY-ACTIVATED-PREP.md) |
-| Voluntary wastewater collection 1–4 | 5 topics per grade | 150 technical prompts, including 47 calculations. Each timed form draws 110 from 157 eligible reserved items. | [NYWEA collection](NY-COLLECTION-PREP.md) |
-| Drinking water treatment C, IIB, IB, IIA, IA | 4 topics per grade | Existing stream-wide practice bank, 250 questions in the local release input | [Treatment](NY-WATER-TREATMENT-PREP.md) |
-| Drinking water distribution C, D | 4 topics per grade | Existing stream-wide practice bank, 250 questions in the local release input | [Distribution](NY-DISTRIBUTION-PREP.md) |
+| Wastewater treatment 1–4 | 5 topics per grade | 434 technical prompts, including 114 calculations. Each timed form draws 100 from 180 eligible reserved items. | [Non-activated sludge](NY-NONACTIVATED-PREP.md) |
+| Wastewater treatment 1A–4A | 4 topics per grade | 494 technical prompts, including 130 calculations. Grades 1A–3A draw 110 questions and Grade 4A draws 100 from a reserve of 188. | [Activated sludge](NY-ACTIVATED-PREP.md) |
+| Voluntary wastewater collection 1–4 | 5 topics per grade | 494 technical prompts, including 105 calculations. Each timed form draws 110 from 157 eligible reserved items. | [NYWEA collection](NY-COLLECTION-PREP.md) |
+| Drinking water treatment C, IIB, IB, IIA, IA | 4 topics per grade | Existing stream-wide practice bank, 500 questions in the current local projection | [Treatment](NY-WATER-TREATMENT-PREP.md) |
+| Drinking water distribution C, D | 4 topics per grade | Existing stream-wide practice bank, 500 questions in the current local projection | [Distribution](NY-DISTRIBUTION-PREP.md) |
 
 Each of the 19 paths includes a worked case, an interactive diagram or water calculation, and 12 original questions. Grade C has two study paths for the same credential. On completion, learners see their topic scores, a suggested review topic if they missed questions and a retry covering just their mistakes. The suggestion uses the missed fraction and, for wastewater, the linked outline weights. The suggestion helps learners choose their next topic. It cannot predict whether they will pass.
 

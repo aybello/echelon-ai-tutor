@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { TRPCError } from "@trpc/server";
 import { illinoisGrades, illinoisTargets, type IllinoisGrade } from "../shared/illinoisMock";
+import correctedVersions from "../content/us-question-review-2026-12/illinois.json";
 import { illinoisItemVersions } from "./illinoisItemVersions";
 import { illinoisTechnical } from "./illinoisTechnical";
 import { illinoisOperations } from "./illinoisOperations";
@@ -8,6 +9,7 @@ import { illinoisProcess } from "./illinoisProcess";
 import { canSnapshotMockSteps, selectMappedMockQuestions } from "./mockExamSession";
 import { isStateMockReserve, reserve, type ReserveRow } from "./stateMockReserve";
 
+const revised: Readonly<Record<number, string>> = correctedVersions;
 const supplement = reserve([...illinoisTechnical, ...illinoisOperations, ...illinoisProcess]);
 export const isCurrentIllinois = supplement.isCurrent;
 type Candidate = {
@@ -62,7 +64,7 @@ export function selectIllinoisMock<T extends Candidate>(requested: string, pool:
     for (const q of pool) {
       if (isStateMockReserve("il-wastewater-treatment", q.id)) throw new Error("Reserved Illinois number");
       const version = createHash("sha256").update(JSON.stringify([q.question, q.options, q.correctIndex, q.isCalc])).digest("hex");
-      if (version === illinoisItemVersions[q.id] && canSnapshotMockSteps(q.steps)) reviewed.push(q);
+      if ((version === illinoisItemVersions[q.id] || version === revised[q.id]) && canSnapshotMockSteps(q.steps)) reviewed.push(q);
     }
     reviewed.push(...supplement.questions());
     const selected = selectMappedMockQuestions(reviewed, { ...topics, primary: 6, related: Mathematics - 6 }, 100, q => {

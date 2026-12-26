@@ -42,6 +42,7 @@ import { wpiWaterMock } from "@shared/wpiWaterMock";
 import { missouriWaterTargets } from "@shared/missouriWaterMock";
 import { issuedPracticeThreshold, missouriMockGrade, mockStudyState, regionalMockState, usMockFormat } from "@shared/usMockFormat";
 import { readTutorStudyLocale, withUSStudyContext } from "@shared/usStudyContext";
+import { usPracticeScope } from "@/lib/usPracticeScope";
 import { funnelProvince } from "@shared/funnelNavigation";
 import { getCourseWorkspaceTabs } from "@/lib/courseNavigation";
 import { useAssessmentActivity } from "@/hooks/useAssessmentActivity";
@@ -461,7 +462,8 @@ export default function MockExamShell(config: MockExamConfig) {
   const region = regionalMockState(config.productKey, state, now);
   const localState = (usWastewaterMock(config.productKey, state, now) ?? wpiWaterMock(config.productKey, state, now))?.stateCode;
   const grade = region === "MO" ? missouriMockGrade(config.productKey, search, now) : undefined;
-  return <MockExamWorkspace key={config.productKey + ":" + (extended ? "extended-" + extendedChoice : region ?? municipalGrade ?? localState ?? "")}
+  const practiceMarket = usPracticeScope(config.productKey, search) ? "us:" : "";
+  return <MockExamWorkspace key={config.productKey + ":" + practiceMarket + (extended ? "extended-" + extendedChoice : region ?? municipalGrade ?? localState ?? "")}
     {...config} municipalGrade={municipalGrade} extendedChoice={extendedChoice} extended={extended}
     title={grade ? `Missouri ${grade} Mock Exam` : region === "HI"
       ? `Hawaii ${config.productKey.endsWith("-dist") ? "DSO" : "WTPO"} Grade 1 Mock Exam` : config.title}
@@ -587,6 +589,7 @@ function MockExamWorkspace({
 
   // Resolve active config: selected stream overrides top-level props
   const productKey     = selectedStream?.productKey     ?? productKeyProp;
+  const usPractice = usPracticeScope(productKey, search);
   const productName    = selectedStream?.productName    ?? productNameProp;
   const price          = selectedStream?.price          ?? priceProp;
   const localPractice = useMemo(() => {
@@ -772,7 +775,7 @@ function MockExamWorkspace({
         ...form, action:"resume", device: pendingDevice.current!,
       }) : null;
       if (moved && moved.action !== "resumed") return;
-      const issued = moved ? {...moved, preview:false, transferable:true} : await startMock.mutateAsync(form);
+      const issued = moved ? {...moved, preview:false, transferable:true} : await startMock.mutateAsync({ ...form, ...(usPractice && { usPractice }) });
       if (currentActorRef.current !== activityActorKey) return;
       if (extended && (issued.questions.length !== EXAM_QUESTIONS || issued.duration !== EXAM_DURATION || issued.preview))
         throw new Error("The extended practice exam is unavailable. Return to the standard practice exam or try again.");
@@ -838,7 +841,7 @@ function MockExamWorkspace({
         toast.error(!french && error instanceof Error ? error.message : t("mock.intro.startFailed"));
       }
     } finally { startingRef.current = false; setMoving(undefined); }
-  }, [transferClaimKey, rpcClient, locale, productKey, region, municipalGrade, extended, extendedChoice, EXAM_QUESTIONS, EXAM_DURATION, localPractice, governedClassIV, storedAccessTokenForAccess, showProvinceSelector, selectedProvince, startMock.mutateAsync, activityActorKey, currentActorRef, startingRef, t]);
+  }, [transferClaimKey, rpcClient, locale, productKey, usPractice, region, municipalGrade, extended, extendedChoice, EXAM_QUESTIONS, EXAM_DURATION, localPractice, governedClassIV, storedAccessTokenForAccess, showProvinceSelector, selectedProvince, startMock.mutateAsync, activityActorKey, currentActorRef, startingRef, t]);
 
   // Earlier WPI wastewater drafts shared a generic storage slot even when
   // issued for a state. Use the receipt only as a transfer routing hint.

@@ -1,5 +1,6 @@
 import { beforeEach, expect, it, vi } from "vitest";
-const queries = vi.hoisted(() => ({ questions: vi.fn(), meta: vi.fn(), notes: vi.fn() }));
+const queries = vi.hoisted(() => ({ questions: vi.fn(), meta: vi.fn(), notes: vi.fn(), search: "" }));
+vi.mock("wouter", () => ({ useSearch: () => queries.search }));
 vi.mock("react", () => ({ useState: (initial: () => unknown) => [initial()] }));
 vi.mock("@/lib/trpc", () => ({ trpc: { quiz: {
   getQuestions: { useQuery: queries.questions }, getBankMeta: { useQuery: queries.meta },
@@ -8,9 +9,20 @@ vi.mock("@/lib/trpc", () => ({ trpc: { quiz: {
 import { useMockExamMetadata, useQuestionBank } from "./useQuestionBank";
 beforeEach(() => {
   vi.clearAllMocks();
+  queries.search = "";
   queries.questions.mockReturnValue({ data: { questions: [{ id: 1, question: "Authorized server question" }] }, isSuccess: true });
   queries.meta.mockReturnValue({ data: { modules: ["Treatment"], totalQuestions: 500 }, isSuccess: true });
   queries.notes.mockReturnValue({ data: { Treatment: { title: "Current notes" } } });
+});
+it("scopes shared flashcards without relabeling the full metadata count or changing Canadian requests", () => {
+  const bankKey = "wpi-class2-wastewater-coll";
+  queries.search = "country=US&state=OR";
+  expect(useQuestionBank(bankKey).totalQuestions).toBe(500);
+  expect(queries.questions.mock.calls[0][0]).toMatchObject({ bankKey, usPractice: true });
+  expect(queries.meta.mock.calls[0][0]).toEqual({ bankKey });
+  queries.search = "province=BC";
+  useQuestionBank(bankKey);
+  expect(queries.questions.mock.calls[1][0]).not.toHaveProperty("usPractice");
 });
 it("refreshes notes on return independently of question loading", () => {
   const result = useQuestionBank("class1-water", "lazy");

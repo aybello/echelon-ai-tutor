@@ -4,6 +4,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { nyExamProfile } from "../../shared/nyExamPrep";
 import { nyGradePaths, type NYSelection } from "../../shared/nyGradePractice";
+import { reviseNYConcept } from "./conceptRevisions";
 import { calculate } from "./arithmetic";
 import { usOverview, usSpelling } from "./usSpelling";
 import { digest, normalized, type GradeBank, type GradeItem, type Overview } from "./contract";
@@ -152,7 +153,7 @@ export function nyAssembler() {
       const sourceItem = { id: i + 1, module, topic: module, question, difficulty: q.difficulty,
         isCalc, options, correctIndex: q.correctIndex, explanation: usSpelling(q.explanation), steps };
       const choice = profile && choices.get(key);
-      const item = choice ? refineNYWastewater(sourceItem, key, choice) : sourceItem;
+      const item = reviseNYConcept(key, choice ? refineNYWastewater(sourceItem, key, choice) : sourceItem);
       const stem = normalized(item.question);
       if (!stem || seen.has(stem)) throw new Error("Duplicate NY prompt pattern in " + path.id + " at " + key);
       seen.add(stem);
