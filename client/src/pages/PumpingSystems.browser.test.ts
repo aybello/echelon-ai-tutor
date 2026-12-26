@@ -159,6 +159,8 @@ it("opens every inspection point without WebGL, checks the selected context and 
         "/process-lab/rig" + v + ".webp"
       );
       const buttons = p.locator(".pl-poster button");
+      // The image can decode before React mounts the no-WebGL controls.
+      await buttons.first().waitFor({ state: "visible" });
       expect(await buttons.count()).toBe(details[v].length);
       for (const [i, line] of details[v].entries()) {
         await buttons.nth(i).press("Enter");
