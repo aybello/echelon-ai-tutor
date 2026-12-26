@@ -51,7 +51,7 @@ beforeAll(async () => {
             verifyCode:{useMutation:()=>({mutateAsync:async()=>({proof:"fixture"})})},
           } : new Proxy({}, {get:()=>({
           useQuery:()=>({data:{products:location.hostname === "listed.example.test"
-            ? [{ key:"us-ww-collection", questionCount:250 }] : [],email:null},isLoading:false,isError:false}),
+            ? [{ key:"us-ww-collection", questionCount:617 }] : [],email:null},isLoading:false,isError:false}),
           useMutation:()=>({mutate:()=>{throw new Error('Unexpected write in read-only UI test')},isPending:false})
         })})});` }));
     } }],

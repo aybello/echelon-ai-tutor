@@ -4,6 +4,9 @@ import { usStateIdentity, type USStateCode } from "./usStateNames";
 
 // Compatible practice additions must not retire paid offers or saved mock slots.
 export const wastewaterVersion = "ww-2026-12-v3";
+// Per edition. The inventory across all states counts common prompts only once.
+export const wastewaterPractice = { technical: 494, local: 6 } as const;
+export const wastewaterPracticeCount = wastewaterPractice.technical + wastewaterPractice.local;
 export const wastewaterReviewRoot = "/admin/course-review/wastewater";
 
 // A path describes a curriculum, never an entitlement or an official exam

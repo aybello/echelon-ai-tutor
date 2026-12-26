@@ -1,6 +1,6 @@
 # US practice minimum of 250 questions
 
-Prepared December 24, 2026. The revised package has passed a disposable MySQL rehearsal. Live verification is separate. The goal applies to what a learner can practice in one course or state edition. Shared items count once per destination. Reserved mocks, public guides and grade-topic filters do not increase that number. Preserve larger banks. Future targets of 500 and 750 are separate projects.
+Prepared December 24, 2026 and revised December 25. The current selection passed a disposable MySQL rehearsal with synthetic Class I baselines and the original Texas and Pennsylvania files. Repeat the checks if the package changes. Live verification is separate. The goal applies to what a learner can practice in one course or state edition. Shared items count once per destination. Reserved mocks, public guides and grade-topic filters do not increase that number. Preserve larger banks. The [500-question wastewater editions](../../docs/us-launch/WASTEWATER-COURSES.md) use a separate file-backed bank.
 
 ## Four database banks
 
@@ -19,9 +19,11 @@ Texas draws from general skills in the Class C draft, within the existing [Class
 
 ## Release verification
 
-Use the latest selection from the follow-up to PR #456. The reviewed package digest is `b32a04eaebae269480f179abb3b9cf3c4b47ba85ccb0ad851298dbe5d6aa9766`. A previous selection has the same release key and different wording. If earlier rows have been published, stop for reconciliation. Never run a second insert on those positions.
+Use the selection pinned to `440a02579e88225ddd619ea6f6f8ef554daebd93c396744f326c38b3c637e900`. Earlier selections share the release key and use different content. The [previous selection](https://github.com/aybello/echelon-ai-tutor/blob/e089483acafebf6c2fc8ab879988d6cfef6876dd/content/us-practice-250/selection.json) has digest `b32a04eaebae269480f179abb3b9cf3c4b47ba85ccb0ad851298dbe5d6aa9766`. If any earlier rows have been published, stop for reconciliation. Never run a second insert on those positions.
 
-The second review covered all 360 additions, including the 64 calculations. Texas 126 explains CT, 165 separates mixing from oxygen use, 196 specifies filter-to-waste and 225 explains early tracer arrival. US water treatment 209 keeps chemical feed under safe control during verification. Pennsylvania 238 labels both mass rates as dry solids. The answer indices and mock specifications are unchanged.
+The December 25 review compared the additions with the available Texas and Pennsylvania originals, including the versioned display revisions. Ten Texas questions now test different decisions from earlier items. Positions 145 and 150 cover a changed excavation and escalation responsibilities. Position 163 uses a reservoir depth profile. Positions 186–188 cover dual media, air binding and log reduction. Positions 203 and 210 use storage and district flow evidence. Positions 218 and 219 distinguish a breakpoint curve from a mixing issue. Pennsylvania 134 clarifies the SVI denominator, 165 asks about evidence of stabilization, 212 uses a stated notification deadline and 231 distinguishes pump efficiency from overall efficiency. These revisions preserve all 360 answer positions, destination modules and calculation flags. The two Class I banks still require comparison with their destination originals.
+
+The December 24 review covered all 360 additions, including the 64 calculations. Texas 126 explains CT, 165 separates mixing from oxygen use, 196 specifies filter-to-waste and 225 explains early tracer arrival. US water treatment 209 keeps chemical feed under safe control during verification. Pennsylvania 238 labels both mass rates as dry solids. The answer indices and mock specifications are unchanged.
 
 The guarded MySQL test uses temporary tables on the disposable CI connection. It loads the original Texas and Pennsylvania files and synthetic Class I baselines. It checks that a failure during the fourth update rolls back the entire operation. On a clean run it checks 360 inserts, 360 receipts, all 640 earlier positions, 250 questions accepted by the quiz parser in each bank, unchanged mock lengths and a second run with zero inserts. This cannot certify the private Class I originals.
 
@@ -31,7 +33,7 @@ The guarded MySQL test uses temporary tables on the disposable CI connection. It
 2. Coordinate with Manus. In particular, **do not run the original Pennsylvania 500-question extension after this import**. Both begin at 123. If the larger bank is already present, stop and reconcile. To expand later, retain the new 250 and rebuild only the remaining portion using fresh comparisons and hashes.
 3. With read-only destination access, run the release script with `--mode=preflight`. Resolve every conflict before a separate approval to publish. The existing [insert-only release process](../../scripts/lib/addendaRelease.mjs) requires explicit package and destination confirmations and a transaction. A missing, hidden, repeated or renumbered row blocks this package. No direct edits to prior questions, commercial settings or learner records are included.
 4. After an approved release, run the same script with `--mode=verify` and confirm the public inventory and full learner banks each show 250. Verify module filters, formulas, practice, saved attempts, flashcards and a new mock. Refresh the dated fallback inventory only after live confirmation. An import failure rolls back the transaction. Preserve receipts for any subsequent investigation.
-5. The [35 wastewater editions](../../docs/us-launch/WASTEWATER-COURSES.md) are file-backed and require their own versioned rollout. Verify 250 per state edition. The totals on passes combine multiple editions and cannot establish that by themselves.
+5. The [35 wastewater editions](../../docs/us-launch/WASTEWATER-COURSES.md) are file-backed and require their own versioned rollout. Verify 500 per state edition on revision 5. The totals on passes combine multiple editions and cannot establish that by themselves.
 
 ```sh
 node scripts/us-practice-250.mjs
@@ -47,7 +49,7 @@ Merging updates the software and the package. The four banks require a separate 
 node scripts/us-practice-250.mjs --mode=preflight
 ```
 
-On a ready preflight, verify all four starting inventories, compare the originals for equivalent wording and confirm the intended destination and package digest. For an approved publication set `CONFIRM_US_PRACTICE_250_PACKAGE` and `CONFIRM_US_PRACTICE_250_TARGET` to the checked preflight values. If the release is already present, move directly to verification.
+Inspect the JSON state even on a nonzero exit. An `already-published` result on preflight requires verification only. A `blocked` result or a failed check requires reconciliation. On a ready preflight, verify all four starting inventories, compare the originals for equivalent wording and confirm the intended destination and package digest. For an approved publication set `CONFIRM_US_PRACTICE_250_PACKAGE` and `CONFIRM_US_PRACTICE_250_TARGET` to the checked preflight values. If the release is already present, move directly to verification.
 
 ```sh
 node scripts/us-practice-250.mjs --mode=publish

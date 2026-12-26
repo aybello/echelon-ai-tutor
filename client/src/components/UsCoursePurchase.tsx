@@ -1,6 +1,6 @@
 import { nyStudyChoice, withNYGrade } from "@/lib/usGradeLinks";
 import { paidCheckoutContext } from "@/lib/marketingAnalytics";
-import { wastewaterStreamForProduct, type WastewaterStream } from "@shared/wastewaterPaths";
+import { wastewaterPracticeCount, wastewaterStreamForProduct, type WastewaterStream } from "@shared/wastewaterPaths";
 import { sharedWpiCheckoutState } from "@shared/funnelNavigation";
 import { waterPracticeForCourse } from "@shared/usWaterPractice";
 import { isPublicUSCheckoutContext } from "@shared/usStudyContext";
@@ -116,7 +116,7 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
   // Inclusions come from this course's own registry entry, so they are true for
   // the course on sale rather than copied from another.
   const inclusions = wastewater ? [
-    "250 practice questions per edition",
+    `${wastewaterPracticeCount} practice questions per edition`,
     stateCode === "NY" ? "Three-hour grade mocks scored out of 100" : "100-question timed mock from a separate pool of 104",
     "86 flashcards, matching games and AI Tutor",
   ] : [

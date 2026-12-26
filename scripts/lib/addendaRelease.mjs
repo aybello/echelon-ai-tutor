@@ -44,17 +44,39 @@ export function addendaRelease({ state, RELEASE_KEY, ACTOR, BANK_COUNT }) {
 
 /** Share the existing transaction, read-back and confirmation gates with other
  * pinned local sources. Their loader is responsible for validating the package. */
-export function insertOnlyRelease({ state, RELEASE_KEY, ACTOR, loadPackage, validateBaseline }) {
+export function insertOnlyRelease({
+  state, RELEASE_KEY, ACTOR, loadPackage, validateBaseline,
+  verifyReceipts = false, requireExactModules = false,
+}) {
   const NAME = state.toUpperCase();
   const assert = (ok, message) => { if (!ok) throw new Error(`${state} expansion blocked: ${message}`); };
   const stable = row => ({ ...projectStored(row), id: row.id, reviewStatus: row.reviewStatus, reviewedBy: row.reviewedBy ?? null, reviewedAt: row.reviewedAt ? new Date(row.reviewedAt).toISOString() : null });
   const metaIdentity = ({ totalQuestions, contentVersion, ...rest }) => rest;
+  // Keep the serialized insert format identical to earlier releases.
+  const insertReceipt = (packageSha256, bank, index, id, reviewedAt) => ({
+    kind: 'additive-insert', before: null, packageSha256, sourceItemId: bank.itemIds[index],
+    inserted: { id, ...bank.rows[index], reviewStatus: 'approved', reviewedBy: ACTOR, reviewedAt: reviewedAt.toISOString() },
+  });
+
+  function receiptMatches(receipt, row, pkg, bank, index) {
+    if (!receipt || receipt.releaseKey !== RELEASE_KEY || receipt.sourceContentVersion !== 0 ||
+        !Number.isSafeInteger(row.id) || row.id <= 0 || receipt.questionId !== row.id ||
+        row.reviewedBy !== ACTOR || !row.reviewedAt) return false;
+    // Use the absolute timestamp on reads even if the server's session time
+    // zone differs from the UTC session used for insertion.
+    const date = row.reviewedEpoch === undefined ? new Date(row.reviewedAt) : new Date(Number(row.reviewedEpoch) * 1000);
+    if (!Number.isFinite(date.getTime()) || date.getTime() <= 0 || date.getMilliseconds() !== 0) return false;
+    const expected = insertReceipt(pkg.packageSha256, bank, index, row.id, date);
+    return receipt.contentHash === digest(expected) && receipt.payload === JSON.stringify(expected);
+  }
 
   async function read(connection, keys, lock) {
     const suffix = lock ? ' FOR UPDATE' : '';
-    const [questions] = await connection.execute(`SELECT id,${COLUMNS.map(c => `\`${c}\``).join(',')},reviewStatus,reviewedBy,reviewedAt FROM questions WHERE bankKey IN (${slots(keys)}) ORDER BY bankKey,questionNum${suffix}`, keys);
+    const epoch = verifyReceipts ? ',UNIX_TIMESTAMP(reviewedAt) AS reviewedEpoch' : '';
+    const [questions] = await connection.execute(`SELECT id,${COLUMNS.map(c => `\`${c}\``).join(',')},reviewStatus,reviewedBy,reviewedAt${epoch} FROM questions WHERE bankKey IN (${slots(keys)}) ORDER BY bankKey,questionNum${suffix}`, keys);
     const [meta] = await connection.execute(`SELECT * FROM question_bank_meta WHERE bankKey IN (${slots(keys)}) ORDER BY bankKey${suffix}`, keys);
-    const [receipts] = await connection.execute(`SELECT questionId,bankKey,questionNum,contentHash FROM question_content_snapshots WHERE releaseKey = ? ORDER BY bankKey,questionNum${suffix}`, [RELEASE_KEY]);
+    const details = verifyReceipts ? ',releaseKey,sourceContentVersion,payload' : '';
+    const [receipts] = await connection.execute(`SELECT questionId,bankKey,questionNum,contentHash${details} FROM question_content_snapshots WHERE releaseKey = ? ORDER BY bankKey,questionNum${suffix}`, [RELEASE_KEY]);
     return { questions, meta, receipts };
   }
   async function outside(connection, keys) {
@@ -66,6 +88,8 @@ export function insertOnlyRelease({ state, RELEASE_KEY, ACTOR, loadPackage, vali
   function plan(pkg, { questions, meta, receipts }) {
     const problems = [], banks = [];
     if (receipts.length && receipts.length !== pkg.total) problems.push(`found ${receipts.length} receipts of ${pkg.total}; an earlier run needs to be reconciled`);
+    if (verifyReceipts && new Set(receipts.map(r => r.questionId)).size !== receipts.length)
+      problems.push('duplicate question IDs in insert receipts');
     for (const bank of pkg.banks) {
       const rows = questions.filter(row => row.bankKey === bank.key), info = meta.find(row => row.bankKey === bank.key);
       const byNumber = new Map(rows.map(row => [row.questionNum, row]));
@@ -73,10 +97,25 @@ export function insertOnlyRelease({ state, RELEASE_KEY, ACTOR, loadPackage, vali
       if (byNumber.size !== rows.length) problems.push(`${bank.key}: duplicate question numbers`);
       if (!info) { problems.push(`${bank.key}: no question_bank_meta row`); continue; }
       if (validateBaseline) problems.push(...validateBaseline(bank, rows, info, receipts));
+      // Some addenda cover only a subset of an existing course. Check exact
+      // membership in both directions only when a complete list is pinned.
+      if (requireExactModules) {
+        let modules;
+        try { modules = JSON.parse(info.modules); } catch { modules = null; }
+        if (meta.filter(m => m.bankKey === bank.key).length !== 1 ||
+            !Array.isArray(modules) || modules.length !== bank.modules.length ||
+            !bank.modules.every(module => modules.includes(module)))
+          problems.push(`${bank.key}: expected one bank record with the exact reviewed module list`);
+      }
       if (receipts.length === pkg.total) {
-        for (const item of bank.rows) {
+        const logged = verifyReceipts && new Map(receipts.filter(r => r.bankKey === bank.key).map(r => [r.questionNum, r]));
+        for (const [index, item] of bank.rows.entries()) {
           const row = byNumber.get(item.questionNum);
           if (!row || digest(projectStored(row)) !== digest(item) || row.reviewStatus !== 'approved') { problems.push(`${bank.key} #${item.questionNum}: published row differs`); break; }
+          if (logged && !receiptMatches(logged.get(item.questionNum), row, pkg, bank, index)) {
+            problems.push(`${bank.key} #${item.questionNum}: missing or mismatched insert receipt`);
+            break;
+          }
         }
         if (rows.length !== bank.total) problems.push(`${bank.key}: expected ${bank.total} questions, found ${rows.length}`);
         if (Number(info.totalQuestions) !== rows.filter(row => VISIBLE.includes(row.reviewStatus)).length) problems.push(`${bank.key}: stored total is wrong`);
@@ -84,8 +123,10 @@ export function insertOnlyRelease({ state, RELEASE_KEY, ACTOR, loadPackage, vali
       }
       if (rows.length !== bank.live) problems.push(`${bank.key}: expected ${bank.live} live questions, found ${rows.length}`);
       if (rows.some(row => row.questionNum > bank.live)) problems.push(`${bank.key}: a new question number is already used`);
-      const modules = JSON.stringify(JSON.parse(info.modules));
-      for (const module of bank.modules) if (!modules.includes(JSON.stringify(module))) problems.push(`${bank.key}: section "${module}" is not in the live bank`);
+      if (!requireExactModules) {
+        const modules = JSON.stringify(JSON.parse(info.modules));
+        for (const module of bank.modules) if (!modules.includes(JSON.stringify(module))) problems.push(`${bank.key}: section "${module}" is not in the live bank`);
+      }
       const stems = new Set(rows.map(row => normalise(row.question)));
       for (const item of bank.rows) if (stems.has(normalise(item.question))) problems.push(`${bank.key} #${item.questionNum}: question text is already live`);
     }
@@ -117,7 +158,7 @@ export function insertOnlyRelease({ state, RELEASE_KEY, ACTOR, loadPackage, vali
         const receipts = stored.flatMap((row, i) => {
           const item = bank.rows[i];
           assert(row.questionNum === item.questionNum, `${bank.key}: stored order mismatch`);
-          const payload = { kind: 'additive-insert', before: null, packageSha256, sourceItemId: bank.itemIds[i], inserted: { id: row.id, ...item, reviewStatus: 'approved', reviewedBy: ACTOR, reviewedAt: reviewedAt.toISOString() } };
+          const payload = insertReceipt(packageSha256, bank, i, row.id, reviewedAt);
           return [RELEASE_KEY, bank.key, row.id, row.questionNum, 0, digest(payload), JSON.stringify(payload)];
         });
         await connection.execute(`INSERT INTO question_content_snapshots (releaseKey,bankKey,questionId,questionNum,sourceContentVersion,contentHash,payload) VALUES ${stored.map(() => '(?,?,?,?,?,?,?)').join(',')}`, receipts);

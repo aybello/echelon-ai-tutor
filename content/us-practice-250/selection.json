@@ -1,5 +1,5 @@
 {
-  "packageSha256": "b32a04eaebae269480f179abb3b9cf3c4b47ba85ccb0ad851298dbe5d6aa9766",
+  "packageSha256": "440a02579e88225ddd619ea6f6f8ef554daebd93c396744f326c38b3c637e900",
   "selection": {
     "us-texas-class-d-water": [
       [
@@ -160,8 +160,18 @@
       ],
       [
         "tx-water-c",
-        36,
-        "Safety and operator responsibilities"
+        199,
+        "Safety and operator responsibilities",
+        {
+          "question": "A trench passed its morning inspection. After heavy rain, fresh soil has fallen from one wall. What is needed before anyone reenters?",
+          "options": [
+            "A new inspection by the competent person",
+            "A check that the earlier inspection covered that wall",
+            "A review of the crew’s original excavation plan",
+            "A check that the access ladder is still secure"
+          ],
+          "explanation": "Rain and soil movement can change the stability of an excavation. The earlier inspection no longer describes the conditions. Entry must wait for a competent person to reassess the trench and for hazards to be addressed."
+        }
       ],
       [
         "tx-water-c",
@@ -195,8 +205,18 @@
       ],
       [
         "tx-water-c",
-        41,
-        "Safety and operator responsibilities"
+        201,
+        "Safety and operator responsibilities",
+        {
+          "question": "Two shifts record the same abnormal reading. One calls the supervisor immediately and the other waits until shift change. Which detail in the written response plan would prevent this difference?",
+          "options": [
+            "The usual range of readings on each shift",
+            "The date and time of the last instrument check",
+            "The name of the operator who records the reading",
+            "The action threshold and who to notify when it is crossed"
+          ],
+          "explanation": "A response plan ties a specific condition to a required action and a notification chain. A typical range alone leaves the timing and responsibility for a call unclear."
+        }
       ],
       [
         "tx-water-c",
@@ -260,8 +280,18 @@
       ],
       [
         "tx-water-c",
-        64,
-        "Source water and general water quality"
+        228,
+        "Source water and general water quality",
+        {
+          "question": "In late summer, dissolved oxygen near a reservoir bottom falls and dissolved manganese rises there. Manganese near the surface remains low. Which explanation best fits the depth pattern?",
+          "options": [
+            "Manganese dissolved throughout the water settles by gravity",
+            "Evaporation concentrates manganese at the water surface",
+            "Low oxygen allows manganese to dissolve from the sediment",
+            "Strong mixing distributes manganese throughout the reservoir"
+          ],
+          "explanation": "As oxygen is depleted near the bottom, manganese in the sediment can change into a more soluble form. Water near the sediment can then contain more dissolved manganese than surface water."
+        }
       ],
       [
         "tx-water-c",
@@ -399,18 +429,48 @@
       ],
       [
         "tx-water-c",
-        102,
-        "Surface water treatment"
+        281,
+        "Surface water treatment",
+        {
+          "question": "Water flows down through coarse anthracite and then finer sand in a dual-media filter. What is the benefit of putting the coarser layer first?",
+          "options": [
+            "It concentrates particle capture at the surface of the bed",
+            "It keeps the head loss constant throughout the filter run",
+            "It lets the filter store particles through more of its depth",
+            "It keeps suspended particles from reaching the sand layer"
+          ],
+          "explanation": "Larger particles can collect in the open spaces of the upper layer. Finer particles can travel deeper and be captured by the sand, so more of the bed is available to hold solids."
+        }
       ],
       [
         "tx-water-c",
-        103,
-        "Surface water treatment"
+        274,
+        "Surface water treatment",
+        {
+          "question": "Late in a gravity filter run, pressure within the bed falls below atmospheric pressure. Bubbles appear between the grains and head loss becomes erratic. Which condition best explains all three observations?",
+          "options": [
+            "Mudballs have accumulated in the media",
+            "Dissolved air has come out of solution",
+            "Fine sediment has sealed the bed surface",
+            "Support gravel has moved into the sand"
+          ],
+          "explanation": "At low pressure, dissolved air can form bubbles that block some of the spaces between grains. This restriction, called air binding, can make the head loss fluctuate."
+        }
       ],
       [
         "tx-water-c",
-        104,
-        "Surface water treatment"
+        107,
+        "Surface water treatment",
+        {
+          "question": "A surface water treatment report describes a 3-log reduction across several treatment stages. What percentage reduction does that represent?",
+          "options": [
+            "99.9%",
+            "99.99%",
+            "90%",
+            "99%"
+          ],
+          "explanation": "Each log reduces the remaining amount by a factor of ten. After a 3-log reduction, one part in a thousand remains. That is 0.1% remaining and 99.9% removed or inactivated."
+        }
       ],
       [
         "tx-water-c",
@@ -505,8 +565,18 @@
       ],
       [
         "tx-water-c",
-        129,
-        "Storage and distribution"
+        150,
+        "Storage and distribution",
+        {
+          "question": "An elevated tank’s remote level display jumps upward. The inlet meter shows zero flow, the outlet meter shows a steady withdrawal, and a separate local gauge shows a gradual fall in level. Which fault best fits the evidence?",
+          "options": [
+            "A fault in the remote level signal",
+            "A leak through the closed inlet valve",
+            "An outlet meter reading lower than actual flow",
+            "A new leak in the tank below the waterline"
+          ],
+          "explanation": "The flow balance and the independent gauge both indicate falling storage. A leak or a larger withdrawal would accelerate that fall. The remote signal is the only indication of a rise."
+        }
       ],
       [
         "tx-water-c",
@@ -540,8 +610,18 @@
       ],
       [
         "tx-water-c",
-        137,
-        "Storage and distribution"
+        293,
+        "Storage and distribution",
+        {
+          "question": "A district’s minimum overnight flow has risen for a week. Storage levels and known night uses are unchanged. Which comparison would best narrow the search for a possible leak?",
+          "options": [
+            "Overnight flows in each metered subarea against its own baseline",
+            "Total daily pump output against the previous year’s average",
+            "Morning district pressure against peak afternoon pressure",
+            "Monthly billed volume against total district inflow"
+          ],
+          "explanation": "An increase confined to one metered subarea helps locate the unexplained demand. The district total alone cannot identify the affected neighborhood, and a higher flow by itself does not prove a leak."
+        }
       ],
       [
         "tx-water-c",
@@ -583,13 +663,33 @@
       ],
       [
         "tx-water-c",
-        152,
-        "Disinfection"
+        320,
+        "Disinfection",
+        {
+          "question": "A report plots chlorine residual against increasing dose for water containing ammonia. Combined chlorine rises and then falls. Beyond a minimum in total residual, free chlorine begins to rise steadily. What does that last part of the curve indicate?",
+          "options": [
+            "The first chloramines are beginning to form",
+            "Most of the added chlorine is forming combined residual",
+            "The water has passed the chlorination breakpoint",
+            "Free chlorine demand is consuming the entire dose"
+          ],
+          "explanation": "The early rise in combined residual reflects chloramine formation. As those compounds break down, the residual drops. Beyond the breakpoint, further chlorine appears mainly as free residual."
+        }
       ],
       [
         "tx-water-c",
-        153,
-        "Disinfection"
+        317,
+        "Disinfection",
+        {
+          "question": "After an injection point is replaced, free chlorine readings are consistently higher on one side of the channel than on the other just downstream. The incoming water is uniform and the instruments agree on a common sample. What best explains this pattern?",
+          "options": [
+            "The incoming water has a higher chlorine demand",
+            "The chlorine is mixing unevenly across the channel",
+            "The feed solution has lost strength in storage",
+            "The entire flow has a shorter contact time"
+          ],
+          "explanation": "A repeatable difference across the channel points to uneven distribution near the injection point. A change in feed strength or overall demand would usually affect both sides in the same direction."
+        }
       ],
       [
         "tx-water-c",
@@ -1564,14 +1664,14 @@
         180,
         "Treatment fundamentals",
         {
-          "question": "For comparable samples with valid test results, the sludge volume index rises from 95 to 250 mL/g. What can be concluded from this measurement alone?",
+          "question": "Two comparable mixed liquor samples have sludge volume indices of 95 and 250 mL/g. What does the higher index establish?",
           "options": [
-            "Grit carryover is the cause",
-            "The sludge now compacts more tightly",
-            "Filamentous organisms have been confirmed",
-            "Each gram of settled solids occupies more volume"
+            "More solids escaped in the final effluent",
+            "The second sample had a higher MLSS concentration",
+            "Filamentous growth caused the change in settling",
+            "Settled volume per gram of MLSS was greater"
           ],
-          "explanation": "A higher SVI indicates poorer compaction under the test conditions. Check settling curves, solids concentration and microscopy before diagnosing filamentous bulking."
+          "explanation": "SVI expresses the 30-minute settled volume per gram of suspended solids in the original mixed liquor. The higher value means the solids occupied more volume per gram under the test conditions. The index alone cannot identify a cause or measure effluent quality."
         }
       ],
       [
@@ -1870,12 +1970,14 @@
         170,
         "Solids handling and disposal",
         {
+          "question": "A plant sends sludge to an aerobic digester before dewatering. Which result best indicates that digestion is achieving its main purpose?",
           "options": [
-            "Raise the solids to a dry cake",
-            "Reduce volatile solids and stabilize sludge",
-            "Float grease to a skimmed layer",
-            "Screen rags out of the stream"
-          ]
+            "A higher percentage of water in the sludge",
+            "A reduction in the mass of volatile solids",
+            "A greater volume of biogas rich in methane",
+            "A higher concentration of grit in the sludge"
+          ],
+          "explanation": "Aerobic digestion stabilizes sludge as organic material is oxidized. A reduction in volatile solids mass reflects that stabilization. Methane-rich gas is associated with anaerobic digestion."
         }
       ],
       [
@@ -2380,14 +2482,14 @@
         331,
         "Laboratory and administration",
         {
-          "question": "An operator verifies an effluent exceedance. What should be done with the result?",
+          "question": "A plant learns of a verified effluent exceedance at 10 a.m. Friday. The permit requires an initial call within 24 hours of learning of this type of event. The investigation will continue through Monday. When is the call due at the latest?",
           "options": [
-            "Replace it with a passing repeat sample",
-            "Wait until the next inspection to disclose it",
-            "Report only the monthly average",
-            "Keep the result and follow the required reporting procedure"
+            "By 10 a.m. on Monday",
+            "At the end of the next business day",
+            "Within 24 hours of finding the cause",
+            "By 10 a.m. on Saturday"
           ],
-          "explanation": "Preserve the original data, escalate promptly and follow permit-specific notification and reporting deadlines. Evaluate whether immediate action or accelerated reporting is required."
+          "explanation": "Under the stated permit, the clock starts when the plant learns of the exceedance. The weekend and the ongoing investigation do not extend the initial notice period. A separate written report may also be required."
         }
       ],
       [
@@ -2587,7 +2689,28 @@
         403,
         "Basic math",
         {
-          "explanation": "Multiply the flow by the head and specific gravity, then divide by the horsepower conversion constant times the pump efficiency fraction. Substituting gives 120 × 44 × 1.00 ÷ (3960 × 0.65) = 2.05 hp."
+          "question": "A sludge pump delivers 180 gpm against 55 ft of total dynamic head. The sludge has a specific gravity of 1.04. The directly coupled motor is 80% efficient and draws electrical power equivalent to 5.0 hp. What is the efficiency of the pump alone? Use 3,960 as the horsepower conversion constant.",
+          "options": [
+            "52.0 percent",
+            "65.0 percent",
+            "62.5 percent",
+            "41.6 percent"
+          ],
+          "explanation": "Hydraulic output is 180 × 55 × 1.04 ÷ 3960 = 2.60 hp. The motor delivers 5.0 × 0.80 = 4.00 hp to the pump shaft. Pump efficiency is 2.60 ÷ 4.00 × 100 = 65.0 percent. Dividing by the electrical input instead gives 52.0 percent for the combined motor and pump.",
+          "steps": [
+            {
+              "l": "Relationship",
+              "c": "Pump efficiency (%) = hydraulic output power ÷ shaft input power × 100"
+            },
+            {
+              "l": "Substitute stated values",
+              "c": "(180 × 55 × 1.04 ÷ 3960) ÷ (5.0 × 0.80) × 100"
+            },
+            {
+              "l": "Final answer",
+              "c": "65.0 percent"
+            }
+          ]
         }
       ],
       [

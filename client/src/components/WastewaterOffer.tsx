@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { Link } from "wouter";
 import { ArrowRight, BookOpen, MapPin } from "lucide-react";
 import { formatProductPrice, US_WASTEWATER_PRODUCTS } from "@shared/products";
-import { wastewaterPassHref, wastewaterPaths, wastewaterProductKey, type WastewaterPath, type WastewaterStream } from "@shared/wastewaterPaths";
+import { wastewaterPractice, wastewaterPassHref, wastewaterPaths, wastewaterProductKey, type WastewaterPath, type WastewaterStream } from "@shared/wastewaterPaths";
 import { wastewaterGuide } from "@/lib/wastewaterGuides";
 import UsCoursePurchase from "./UsCoursePurchase";
 import "./WastewaterOffer.css";
@@ -47,7 +47,7 @@ export default function WastewaterOffer({ stream, state, selected }: {
       {edition && <p>{localScope(edition)}</p>}
       <p>{stream === "treatment" ? "Follow the flow from headworks through disinfection. Interpret process data and adjust treatment."
         : "Trace flow through the network. Work through pump faults, sewer inspections and overflow response."}</p>
-      <p><strong>One pass covers {editions.length} states.</strong> Each edition adds one local chapter to the same ten technical chapters and 250 shared questions. Switch states at no extra charge.</p>
+      <p><strong>One pass covers {editions.length} states.</strong> Each edition includes ten technical chapters and one local chapter. You get {wastewaterPractice.technical} shared practice questions and {wastewaterPractice.local} local questions. Switch states at no extra charge.</p>
       {edition ? <>
         <details><summary>See all {editions.length} included states</summary>{picker}</details>
         <a className="us-text-link" href="#free-study"><BookOpen size={17} aria-hidden /> Try the free guide first</a>

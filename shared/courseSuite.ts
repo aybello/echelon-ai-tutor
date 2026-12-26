@@ -1,4 +1,4 @@
-import { wastewaterPaths, wastewaterVersion } from './wastewaterPaths';
+import { wastewaterPaths, wastewaterPracticeCount, wastewaterVersion } from './wastewaterPaths';
 import { z } from 'zod';
 
 // Publication metadata, not a product registry. None of these fields authorize a request.
@@ -69,7 +69,7 @@ const wastewaterSuites = wastewaterPaths.map(({ key, title, route }) => defineCo
   family: 'signed-split', access: { authority: 'wastewaterCourse', label: 'Independent study' },
   sources: { practice: key + '.practice', mock: key + '.reserved', lessons: key + '.lessons', cards: key + '.cards' },
   sections: Array.from({ length: 11 }, (_, i) => String(i + 1)),
-  practiceCount: 250,
+  practiceCount: wastewaterPracticeCount,
   // Echelon study targets, independent of regulatory exam settings.
   exam: { questions: 100, poolSize: 104, durationMinutes: 180, passPercent: 70, pool: 'reserved' },
 }));

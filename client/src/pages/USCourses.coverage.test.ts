@@ -30,7 +30,7 @@ vi.mock("wouter", () => ({
 vi.mock("@/lib/trpc", () => ({
   trpc: { auth: { me: { useQuery: () => ({ data: reviewRole ? { role: reviewRole } : null }) } }, stripe: { getCommercialAvailability: { useQuery: () => ({
     data: { products: signedPasses ? [
-      { key: "us-ww-treatment", questionCount: 322 }, { key: "us-ww-collection", questionCount: 367 },
+      { key: "us-ww-treatment", questionCount: 572 }, { key: "us-ww-collection", questionCount: 617 },
     ] : [{ key: "us-texas-class-d-water", questionCount: 135 }] },
   }) } } },
 }));
@@ -349,7 +349,7 @@ describe("Independent wastewater pass discovery", () => {
     expect(html).toContain(`data-wastewater-offer="${key}"`);
     expect(html).toContain(`data-us-purchase="${key}"`);
     expect(html.match(/data-us-purchase=/g)).toHaveLength(1);
-    expect(html).toContain("250 shared questions");
+    expect(html).toContain("494 shared practice questions and 6 local questions");
     expect(html).toContain("Switch states at no extra charge");
     expect(html).not.toContain("available yet");
     expect(html).not.toContain("/admin/course-review");
