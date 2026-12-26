@@ -280,9 +280,11 @@ const Class4WastewaterCollFlashcards = lazy(() => import("./pages/Class4Wastewat
 // ── Page loading fallback ─────────────────────────────────────────────────────
 function PageLoader() {
   return (
-    <div className="app-loading" role="status" aria-label="Loading page">
-      <span className="app-loading-spinner" aria-hidden="true" />
-    </div>
+    <main>
+      <div className="app-loading" role="status" aria-label="Loading page">
+        <span className="app-loading-spinner" aria-hidden="true" />
+      </div>
+    </main>
   );
 }
 
