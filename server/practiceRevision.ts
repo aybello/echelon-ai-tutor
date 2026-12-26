@@ -1,6 +1,7 @@
 import { hasReviewedItems as hasPriorReview, reviewedExamRow as priorExamRow } from "./examFormatClarifications";
 import { createHash } from "node:crypto";
 import changes from "../content/us-question-review-2026-12/edits.json";
+import choices from "../content/us-choice-review-2026-12/edits.json";
 import { usPracticeSolution } from "./usPracticeSolution";
 
 type Step = { l: string; c: string };
@@ -26,8 +27,17 @@ for (const change of changes) {
   byBank.set(change.bankKey, bank);
 }
 
+// Choice edits are pinned to the reviewed text, including any earlier repair.
+// Keep the input and output versions separate so neither can match by ID alone.
+const choicesByBank = new Map<string, Map<number, Revision>>();
+for (const change of choices) {
+  const bank = choicesByBank.get(change.bankKey) ?? new Map<number, Revision>();
+  bank.set(change.questionNum, change);
+  choicesByBank.set(change.bankKey, bank);
+}
+
 export const conceptCandidates = (bank: string): readonly number[] => concepts.get(bank) ?? [];
-export const hasPracticeRevisions = (bank: string) => byBank.has(bank);
+export const hasPracticeRevisions = (bank: string) => byBank.has(bank) || choicesByBank.has(bank);
 
 // A source ID is not enough. Older and newer expansions can occupy the same
 // slots. Compare the question, ordered choices, scoring index, explanation and steps.
@@ -39,7 +49,14 @@ export function practiceFingerprint(question: string, options: unknown, index: n
 }
 
 export function applyPracticeRevision<T extends Source>(bank: string, number: number, row: T): T {
-  const edit = byBank.get(bank)?.get(number);
+  return revise(bank, number, row, byBank.get(bank)?.get(number));
+}
+
+export function applyChoiceRevision<T extends Source>(bank: string, number: number, row: T): T {
+  return revise(bank, number, row, choicesByBank.get(bank)?.get(number));
+}
+
+function revise<T extends Source>(bank: string, number: number, row: T, edit?: Revision): T {
   if (!edit) return row;
   const serialized = typeof row.options === "string";
   let options: unknown, steps: Step[] | undefined;
@@ -75,5 +92,6 @@ export function hasReviewedItems(bank: string) {
 }
 
 export function reviewedExamRow<T extends Source>(bank: string, number: number, row: T): T {
-  return applyPracticeRevision(bank, number, priorExamRow(bank, number, row));
+  const reviewed = applyPracticeRevision(bank, number, priorExamRow(bank, number, row));
+  return applyChoiceRevision(bank, number, reviewed);
 }

@@ -3,6 +3,7 @@ import { TRPCError } from "@trpc/server";
 import { canSnapshotMockSteps, selectMappedMockQuestions, selectMockQuestions } from "./mockExamSession";
 import { isStateMockReserve, type ReserveRow } from "./stateMockReserve";
 import { californiaMockSupplement } from "./californiaMockSupplement";
+import choiceVersions from "../content/us-choice-review-2026-12/california.json";
 import correctedVersions from "../content/us-question-review-2026-12/california.json";
 import { californiaVersions } from "./californiaQuestionVersions";
 import { dedicatedCaliforniaPools } from "./californiaDedicatedPools";
@@ -105,6 +106,7 @@ const math: Record<"II" | "III", Section> = {
   },
 };
 
+const revisedChoices: Readonly<Record<string, Record<number, string>>> = choiceVersions;
 const revised: Readonly<Record<string, Record<number, string>>> = correctedVersions;
 
 function reviewed<T extends Candidate>(courseKey: string, pool: readonly T[], versions: Readonly<Record<number, string>>) {
@@ -119,7 +121,7 @@ function reviewed<T extends Candidate>(courseKey: string, pool: readonly T[], ve
     const digest = createHash("sha256").update(JSON.stringify([
       row.id, row.module, row.question, row.options, row.correctIndex, row.isCalc === true,
     ]), "utf8").digest("hex");
-    return expected === digest || revised[courseKey]?.[row.id] === digest;
+    return expected === digest || revised[courseKey]?.[row.id] === digest || revisedChoices[courseKey]?.[row.id] === digest;
   });
 }
 

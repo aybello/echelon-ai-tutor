@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import changes from "../content/us-question-review-2026-12/edits.json";
 import overlap from "../content/us-question-review-2026-12/collection-overlap.json";
+import finalCalifornia from "../content/us-choice-review-2026-12/california.json";
+import { reviewedExamRow as priorExamRow } from "./examFormatClarifications";
 import california from "../content/us-question-review-2026-12/california.json";
 import illinois from "../content/us-question-review-2026-12/illinois.json";
 import { applyPracticeRevision, practiceFingerprint, reviewedExamRow } from "./practiceRevision";
@@ -72,11 +74,17 @@ describe("learner question revisions", () => {
   });
 
   it("keeps revised California and Illinois versions available to pinned mocks", () => {
+    const choicePins: Record<string, Record<string, string>> = finalCalifornia;
     for (const [bank, versions] of Object.entries(california)) {
       const rows = read(bank);
       for (const [id, hash] of Object.entries(versions)) {
-        const q = reviewedExamRow(bank, +id, rows[+id - 1]);
-        expect(digest([+id, q.module, q.question, q.options, q.correctIndex, q.isCalc === "yes"])).toBe(hash);
+        const source = rows[+id - 1];
+        const first = applyPracticeRevision(bank, +id, priorExamRow(bank, +id, source));
+        expect(digest([+id, first.module, first.question, first.options, first.correctIndex, first.isCalc === "yes"])).toBe(hash);
+        const q = reviewedExamRow(bank, +id, source);
+        expect(q.correctIndex).toBe(first.correctIndex);
+        expect(digest([+id, q.module, q.question, q.options, q.correctIndex, q.isCalc === "yes"]))
+          .toBe(choicePins[bank]?.[id] ?? hash);
       }
     }
     const bank = "il-wastewater-treatment";

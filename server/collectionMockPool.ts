@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import choiceVersions from "../content/us-choice-review-2026-12/collection-mock.json";
 import reviewed from "./collectionMockReview.json";
 import {
   WPI_COLLECTION_BLUEPRINT,
@@ -31,24 +32,27 @@ export const collectionReviewDigest = createHash("sha256")
   .update(JSON.stringify(reviewed))
   .digest("hex");
 
+// A wording revision can keep an existing classification only when the
+// complete revised row also matches its independently reviewed fingerprint.
+const revised: Readonly<Record<number, string>> = choiceVersions;
+
 function matches(q: Item, hash: string) {
-  return (
-    createHash("sha256")
-      .update(
-        JSON.stringify([
-          q.id,
-          q.module,
-          q.question,
-          q.options,
-          q.correctIndex,
-          q.explanation,
-          q.steps ?? null,
-          q.topic ?? null,
-          q.isCalc,
-        ])
-      )
-      .digest("hex") === hash
-  );
+  const digest = createHash("sha256")
+    .update(
+      JSON.stringify([
+        q.id,
+        q.module,
+        q.question,
+        q.options,
+        q.correctIndex,
+        q.explanation,
+        q.steps ?? null,
+        q.topic ?? null,
+        q.isCalc,
+      ])
+    )
+    .digest("hex");
+  return digest === hash || digest === revised[q.id];
 }
 
 export function projectCollection<T extends Item>(pool: T[]) {
