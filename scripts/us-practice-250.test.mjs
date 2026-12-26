@@ -7,10 +7,12 @@ import { COLUMNS, digest, mapRow } from './lib/pennsylvaniaRelease.mjs';
 import { insertOnlyRelease } from './lib/addendaRelease.mjs';
 import { assemble, loadPackage, plan, publish } from './us-practice-250.mjs';
 import { assemble as assemble500, loadPackage as load500, plan as plan500, publish as publish500 } from './us-class1-500.mjs';
+import { assemble as assemblePair, loadPackage as loadPair, plan as planPair, publish as publishPair } from './us-texas-pa-500.mjs';
 import { verifyPublic } from './verify-us-practice-250.mjs';
 
 const pkg = loadPackage();
 const expansion = load500();
+const statePair = loadPair();
 const { usMockBlueprintForBank } = await tsImport('../server/usMockBlueprint.ts', import.meta.url);
 const read = name => JSON.parse(readFileSync(new URL('../content/' + name, import.meta.url), 'utf8'));
 const local = {
@@ -198,12 +200,89 @@ test('all 64 worked additions match their keyed answer at the stated precision',
   }
 });
 
+async function rehearseStatePair(db, read, before, parseLearnerQuestions) {
+  const { selectBlueprintQuestions, mockBlueprintForBank } = await tsImport('../server/mockBlueprint.ts', import.meta.url);
+  const { mixTexasResponses } = await tsImport('../server/texasMixedMock.ts', import.meta.url);
+  const { texasReserved } = await tsImport('../shared/texasPractice.ts', import.meta.url);
+  const { paPool, drawPaForm, paSupplementFloor } = await tsImport('../server/pennsylvaniaSessionPool.ts', import.meta.url);
+  const { mockSpecification, selectMockQuestions } = await tsImport('../server/mockExamSession.ts', import.meta.url);
+  const execute = db.execute.bind(db);
+  let updates = 0;
+  db.execute = (sql, args) => {
+    if (sql.startsWith('UPDATE question_bank_meta') && ++updates === 2) throw Error('Part I failure');
+    return execute(sql, args);
+  };
+  try {
+    await assert.rejects(publishPair(db, statePair), /Part I failure/);
+  } finally { db.execute = execute; }
+  assert.deepEqual(await read(), before);
+  assert.equal((await publishPair(db, statePair)).inserted, 500);
+  const after = await read();
+  assert.deepEqual(after.questions.slice(0, 1500), before.questions);
+  assert.deepEqual(after.receipts.slice(0, 860), before.receipts);
+  assert.equal(after.receipts.length, 1360);
+  assert.equal(after.questions.length, 2000);
+  const distinct = new Set();
+  const random = () => 0.5;
+  for (const meta of after.meta) {
+    const key = meta.bankKey;
+    const prior = before.meta.find(m => m.bankKey === key);
+    const bank = statePair.banks.find(b => b.key === key);
+    let pool = parseLearnerQuestions(after.questions.filter(q => q.bankKey === key));
+    assert.equal(pool.length, 500);
+    for (const item of pool) {
+      const pattern = item.question.normalize('NFKC').toLowerCase().replace(/\d+(?:[.,]\d+)*/g, '#').replace(/[^a-z#]+/g, ' ').trim();
+      assert(!distinct.has(pattern), key + ' question ' + item.id);
+      distinct.add(pattern);
+    }
+    if (!bank) { assert.deepEqual(meta, prior); continue; }
+    assert.deepEqual(meta, { ...prior, totalQuestions: 500, contentVersion: 3 });
+    assert.deepEqual(pool.map(q => q.id), Array.from({ length: 500 }, (_, i) => i + 1));
+    assert.equal(pool.filter(q => q.isCalc).length, bank.calculations);
+    const spec = mockSpecification(key);
+    if (key === 'us-texas-class-d-water') {
+      const blueprint = mockBlueprintForBank(key, meta.blueprintVersion);
+      assert.equal(spec.count, 60);
+      for (let n = 0; n < 8; n++) {
+        const form = selectBlueprintQuestions(pool, blueprint, spec.count, random);
+        const mixed = mixTexasResponses(key, form, random);
+        assert.equal(mixed.filter(q => texasReserved(key, q.id)).length, 3);
+        for (const items of [form, mixed]) {
+          assert.equal(new Set(items.map(q => q.id)).size, 60);
+          assert.equal(items.filter(q => q.isCalc).length, 8);
+          assert.equal(items.filter(q => q.cognitiveLevel === 'recall').length, 16);
+        }
+        const used = new Set(form.map(q => q.id));
+        pool = pool.filter(q => !used.has(q.id));
+      }
+      assert.equal(pool.length, 20);
+    } else {
+      assert.equal(spec.count, 100);
+      assert.equal(selectMockQuestions(pool, {}, spec.count, random).length, 100);
+      for (let n = 0; n < 6; n++) {
+        const form = drawPaForm('wastewater', paPool('wastewater', pool), random);
+        const used = new Set(form.map(q => q.id));
+        assert.equal(used.size, 82);
+        assert.equal(form.filter(q => q.id >= paSupplementFloor).length, 8);
+        pool = pool.filter(q => !used.has(q.id));
+      }
+      assert.equal(pool.length, 56);
+    }
+  }
+  assert.equal(distinct.size, 2000);
+  assert.equal((await publishPair(db, statePair)).inserted, 0);
+  assert.deepEqual(await read(), after);
+  await db.execute("UPDATE question_content_snapshots SET payload = '{}' WHERE releaseKey = ? AND bankKey = ? AND questionNum = 250",
+    [pkg.releaseKey, statePair.banks[1].key]);
+  await assert.rejects(publishPair(db, statePair), /original insert receipts/);
+}
+
 // The safety preload only permits an explicitly disposable, loopback CI
 // connection. Temporary tables shadow persistent tables on this connection
 // and disappear on close. No application data is used as a test fixture.
 const database = process.env.ECHELON_TEST_DATABASE === 'I_UNDERSTAND_THIS_IS_A_DISPOSABLE_LOCAL_DATABASE'
   && process.env.DATABASE_URL;
-test('rehearses the 250 and Class I 500 imports atomically and issues the original and extended mock forms', {
+test('rehearses the 250 and both 500 imports atomically and issues the original and extended mock forms', {
   skip: !database && 'requires a guarded local MySQL fixture',
 }, async () => {
   const { assertPreloaded } = await import('./test-safety.cjs');
@@ -306,6 +385,7 @@ test('rehearses the 250 and Class I 500 imports atomically and issues the origin
     }
     assert.equal((await publish500(db, expansion)).inserted, 0);
     assert.deepEqual(await read(), complete);
+    await rehearseStatePair(db, read, complete, parseLearnerQuestions);
     await db.execute("UPDATE question_content_snapshots SET payload = '{}' WHERE releaseKey = ? AND bankKey = ? AND questionNum = 250",
       [pkg.releaseKey, expansion.banks[0].key]);
     await assert.rejects(publish500(db, expansion), /original insert receipts/);
@@ -423,4 +503,67 @@ test('the Class I public check detects stale blueprint and wrong calculation mix
   const report = await verifyPublic(read, expansion);
   assert.equal(report.ok, false);
   for (const r of report.results) assert.deepEqual(r.problems, ['mock blueprint version', 'mock module weights', 'calculation count']);
+});
+
+test('Texas and Pennsylvania add 250 per bank without changing either exam blueprint', () => {
+  assert.equal(statePair.previousPackageSha256, pkg.packageSha256);
+  assert.equal(statePair.total, 500);
+  assert.deepEqual(statePair.banks.map(b => [b.key, b.added, b.calculations, b.expectedBlueprintVersion]),
+    [['us-texas-class-d-water', 250, 67, 1], ['pa-wastewater-treatment-part1-general', 250, 121, 1]]);
+  const state = at250();
+  // The other pair is independent, so only these two receipt sets are needed.
+  const keys = new Set(statePair.banks.map(b => b.key));
+  state.previousReceipts = state.previousReceipts.filter(r => keys.has(r.bankKey));
+  assert.equal(state.previousReceipts.length, 258);
+  assert.deepEqual(planPair(statePair, state).problems, []);
+  const ids = new Set([...pkg.banks, ...expansion.banks].flatMap(b => b.itemIds));
+  for (const bank of statePair.banks) {
+    assert.equal(bank.blueprintVersion, undefined);
+    assert.ok(bank.itemIds.every(id => !ids.has(id)));
+    assert.deepEqual(bank.rows.map(q => q.questionNum), Array.from({length: 250}, (_, i) => i + 251));
+    assert.deepEqual([0, 1, 2, 3].map(i => bank.rows.filter(q => q.correctIndex === i).length).sort(), [62, 62, 63, 63]);
+    for (const module of bank.modules) {
+      assert.deepEqual(new Set(bank.rows.filter(q => q.module === module).map(q => q.difficulty)),
+        new Set(['easy', 'medium', 'hard']));
+    }
+  }
+});
+
+test('Texas and Pennsylvania require reviewed sources, matching originals and both 250 receipt sets', () => {
+  assert.equal(planPair(statePair, baseline()).state, 'blocked');
+  for (const {key} of statePair.banks) {
+    const { selection } = read('us-texas-pa-500/selection.json');
+    selection[key][0] = read('us-practice-250/selection.json').selection[key][0];
+    assert.throws(() => assemblePair(selection));
+    for (const damage of [
+      s => { s.previousReceipts = s.previousReceipts.filter(r => r.bankKey !== key); },
+      s => { s.meta.find(m => m.bankKey === key).blueprintVersion = 2025; },
+      (s, q) => { q[0].reviewStatus = 'in_review'; },
+      (s, q) => { q[0].correctIndex = (q[0].correctIndex + 1) % 4; },
+      (s, q) => { q[249].explanation = 'changed'; },
+    ]) {
+      const state = at250();
+      damage(state, state.questions.filter(q => q.bankKey === key));
+      assert.equal(planPair(statePair, state).state, 'blocked');
+    }
+  }
+});
+
+test('Texas and Pennsylvania read-back checks the unchanged default mocks and actual calculation mix', async () => {
+  const products = statePair.banks.map(b => ({ key: b.key, questionCount: 500 }));
+  let stale = false;
+  const read = async (route, input) => {
+    if (!input) return { products };
+    const { key, modules, calculations } = statePair.banks.find(b => b.key === (input.courseKey ?? input.bankKey));
+    if (route === 'quiz.getBankMeta') return {bankKey: key, modules, totalQuestions: 500, blueprintVersion: stale ? 2025 : 1};
+    if (route === 'quiz.getModuleOverviews') return Object.fromEntries(modules.map(title => [title, { title }]));
+    const math = stale ? calculations - 1 : calculations;
+    return { courseKey: key, totalQuestions: 500, calculationQuestions: math, conceptualCards: 500 - math,
+      mockQuestions: key === 'us-texas-class-d-water' ? 60 : 100 };
+  };
+  assert.equal((await verifyPublic(read, statePair)).ok, true);
+  stale = true;
+  const report = await verifyPublic(read, statePair);
+  assert.equal(report.ok, false);
+  for (const r of report.results) assert.deepEqual(r.problems, ['mock blueprint version', 'calculation count']);
 });

@@ -3,6 +3,21 @@
 // current exam notice for changes. Timing belongs to the entire sitting.
 export const paSessionMinutes = 240;
 export const paSessionLimit = 8;
+
+// The remaining eight Part I questions come from the session-only safety
+// and certification pools. These practice weights also gate bank releases.
+export const paWastewaterBankTargets = {
+  "Treatment fundamentals": 14,
+  "Disinfection and chlorination": 11,
+  "Solids handling and disposal": 9,
+  "Chemical feed systems": 4,
+  "Pumps, hydraulics and maintenance": 7,
+  "Flow measurement": 4,
+  "Laboratory and administration": 6,
+  "General chemistry for wastewater": 3,
+  "Basic math": 16,
+} as const;
+
 export const paCourses = [
   "pa-water-treatment", "pa-class-e-water-distribution",
   "pa-wastewater-treatment-part1-general", "pa-wastewater-collection-e4",

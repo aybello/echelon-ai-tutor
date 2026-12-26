@@ -3,6 +3,7 @@
  * Used on the results screen of Class1MockExam and WQAMockExam.
  */
 import { trpc } from "@/lib/trpc";
+import { isPaCourse } from "@shared/pennsylvaniaSession";
 
 interface ScoreHistoryProps {
   sessionId: string;
@@ -111,9 +112,9 @@ export default function ScoreHistory({ sessionId, examType, stream, calcOnly }: 
         ))}
       </div>
 
-      {/* 70% pass line label */}
+      {/* Pennsylvania history may mix the general practice mock and state sessions. */}
       <div style={{ fontSize: 10, color: "#5B6B82", marginBottom: 12, textAlign: "right" }}>
-        Pass mark: 70% &nbsp;|&nbsp; Last {history.length} attempt{history.length !== 1 ? "s" : ""}
+        {isPaCourse(examType) ? "Pass mark varies by test" : "Pass mark: 70%"} &nbsp;|&nbsp; Last {history.length} attempt{history.length !== 1 ? "s" : ""}
       </div>
 
       {/* Attempt rows */}
