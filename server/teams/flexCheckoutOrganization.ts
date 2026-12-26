@@ -9,7 +9,7 @@ export interface ProvisionalCoursePassOrganizationInput {
    * distribution and collection classes, so it must not be folded into
    * "western" here.
    */
-  province: "ontario" | "western" | "nova-scotia";
+  province: "ontario" | "western" | "nova-scotia" | "united-states";
   now?: Date;
 }
 

@@ -86,6 +86,7 @@ import { useUSExamSchedule } from "@/hooks/useUSExamSchedule";
 import { US_STATE_NAMES } from "@shared/usStateNames";
 import { getTeamCourseOptions, courseKeyToLabel } from "@shared/courseRegistry";
 import { isTeamRegion, TEAM_REGION_LABELS } from "@shared/teamPricing";
+import { isUsTeamBilling, US_TEAM_BILLING, US_TEAM_SIX_MONTH_BILLING } from "@shared/usTeamBilling";
 import { getManagerLearnerCourses } from "@/lib/managerLearnerAccess";
 import { ProductEmptyState, ProductErrorState, ProductLoadingState } from "@/components/ProductState";
 import { FlexLicencePanel } from "@/components/FlexLicencePanel";
@@ -100,6 +101,7 @@ import RecruitmentPanel, { HiringManagerPanel } from "@/components/RecruitmentPa
 import { DeskLoadState, ManagedTrainingDesk } from "@/components/ManagedTrainingDesk";
 import { isDeskAuthorizationDenial } from "@/components/managedDeskHelpers";
 import FeatureAnnouncements, { FeatureAnnouncementNewLabel } from "@/components/FeatureAnnouncements";
+import { finishUsFlexOrder } from "@/components/usFlexAttempt";
 import { FlexCheckoutReturn, flexCheckoutReturn } from "@/components/FlexCheckoutReturn";
 // ── Helpers ───────────────────────────────────────────────────────────────────
 function formatDate(d: Date | null | undefined): string {
@@ -284,6 +286,14 @@ function UsTeamCheckoutReturn({ sessionId, onReady, isCurrent }: {
 
 // ── Main component ────────────────────────────────────────────────────────────
 
+function managerPlanLabel(org: { province: string; billingType?: string | null }) {
+  if (org.province !== "united-states") return "";
+  if (org.billingType === "course-pass") return " · Teams Flex";
+  if (org.billingType === US_TEAM_SIX_MONTH_BILLING) return " · Six-month All Streams";
+  if (org.billingType === US_TEAM_BILLING) return " · Annual";
+  return "";
+}
+
 function usTeamSite() {
   return typeof window !== "undefined" &&
     siteForHostname(hostnameFromAuthority(window.location.host))?.region === "US";
@@ -308,6 +318,8 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
   const [confirmedFlexOrder, setConfirmedFlexOrder] = useState<{ orderId: number; sessionId: string; orgId: number }>();
   const confirmedFlexOrgId = flexReturn && confirmedFlexOrder?.orderId === flexReturn.orderId && confirmedFlexOrder.sessionId === flexReturn.sessionId
     ? confirmedFlexOrder.orgId : undefined;
+  // Keep organization reads and private inventory behind the exact checkout return.
+  const verifyingCheckout = checkingUsOrder || (!!flexReturn && !confirmedFlexOrgId);
   const [managerView, setManagerView] = useState<"operators" | "reports" | "recruitment" | "desk" | "managers">(() =>
     new URLSearchParams(search).get("view") === "desk" ? "desk" : new URLSearchParams(search).get("view") === "hiring" ? "recruitment" : "operators"
   );
@@ -347,7 +359,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
 
   const [selectedOrgId, setSelectedOrgId] = useState<number | undefined>(usOrder?.orgId);
   const [assessmentMember, setAssessmentMember] = useState<{ orgId: number; memberId: number; label: string } | null>(null);
-  const organizationQuery = trpc.org.listManagedOrganizations.useQuery(undefined, { retry: false, enabled: !checkingUsOrder });
+  const organizationQuery = trpc.org.listManagedOrganizations.useQuery(undefined, { retry: false, enabled: !verifyingCheckout });
   const orgInput = { orgId: selectedOrgId ?? confirmedFlexOrgId };
   function handleOrganizationChange(value: string) {
     const nextOrgId = Number(value);
@@ -379,7 +391,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
   const orgChooser = organizationQuery.data && organizationQuery.data.length > 1 ? (
     <div className="space-y-2"><Label>Organization</Label><Select value={selectedOrgId ? String(selectedOrgId) : undefined} onValueChange={handleOrganizationChange}>
       <SelectTrigger className="min-w-[220px]"><SelectValue placeholder="Choose an organization" /></SelectTrigger>
-      <SelectContent>{organizationQuery.data.map(org => <SelectItem key={org.id} value={String(org.id)}>{org.name} ({org.status})</SelectItem>)}</SelectContent>
+      <SelectContent>{organizationQuery.data.map(org => <SelectItem key={org.id} value={String(org.id)}>{org.name}{managerPlanLabel(org)} ({org.status})</SelectItem>)}</SelectContent>
     </Select></div>
   ) : null;
 
@@ -393,17 +405,18 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
   // P2b fix: when arriving post-purchase, retry up to 6 times (every 3s = 18s window)
   // to give the Stripe webhook time to provision the org before showing an error.
   const overviewQuery = trpc.org.getOrgOverview.useQuery(orgInput, {
-    enabled: !checkingUsOrder,
+    enabled: !verifyingCheckout,
     retry: (failureCount, error) => {
       if (isPostPurchase && failureCount < 6) return true;
       return false;
     },
     retryDelay: 3000,
   });
-  const isManager = !checkingUsOrder && !!overviewQuery.data;
-  const membersQuery = trpc.org.listMembers.useQuery(orgInput, { retry: false, enabled: isManager });
-  const attentionQuery = trpc.org.getAttention.useQuery(orgInput, { retry: false, enabled: isManager });
-  const passRateQuery = trpc.org.getPassRateSummary.useQuery(orgInput, { retry: false, enabled: isManager });
+  const isManager = !verifyingCheckout && !!overviewQuery.data;
+  const hasSeatContract = isManager && overviewQuery.data?.tier !== "course-pass" && overviewQuery.data?.billingType !== "course-pass";
+  const membersQuery = trpc.org.listMembers.useQuery(orgInput, { retry: false, enabled: hasSeatContract });
+  const attentionQuery = trpc.org.getAttention.useQuery(orgInput, { retry: false, enabled: hasSeatContract });
+  const passRateQuery = trpc.org.getPassRateSummary.useQuery(orgInput, { retry: false, enabled: hasSeatContract });
   const deskStatus = trpc.managedDesk.status.useQuery({ orgId: overviewQuery.data?.orgId ?? 0 }, {
     enabled: isManager && overviewQuery.isSuccess, retry: false, refetchOnMount: "always", staleTime: 0, gcTime: 0,
     queryKeyHashFn: key => JSON.stringify([overviewQuery.data?.managerEmail, key]),
@@ -564,11 +577,11 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
   const { logout, isPending: logoutPending } = useLogout();
 
   // ── Phase 5: Teams Manager Intelligence ──────────────────────────────────────
-  const readinessSummaryQuery = trpc.orgIntel.getTeamReadinessSummary.useQuery(orgInput, { retry: false, enabled: isManager });
-  const weakTopicsQuery = trpc.orgIntel.getTeamWeakTopics.useQuery(orgInput, { retry: false, enabled: isManager });
-  const operatorReadinessQuery = trpc.orgIntel.getOperatorReadiness.useQuery(orgInput, { retry: false, enabled: isManager });
+  const readinessSummaryQuery = trpc.orgIntel.getTeamReadinessSummary.useQuery(orgInput, { retry: false, enabled: hasSeatContract });
+  const weakTopicsQuery = trpc.orgIntel.getTeamWeakTopics.useQuery(orgInput, { retry: false, enabled: hasSeatContract });
+  const operatorReadinessQuery = trpc.orgIntel.getOperatorReadiness.useQuery(orgInput, { retry: false, enabled: hasSeatContract });
   const exportCSVQuery = trpc.orgIntel.exportTeamCSV.useQuery(orgInput, { enabled: false });
-  const commandCohortQuery = trpc.orgIntel.getCommandCohortSummary.useQuery(orgInput, { retry: false, enabled: isManager && managerView === "reports" });
+  const commandCohortQuery = trpc.orgIntel.getCommandCohortSummary.useQuery(orgInput, { retry: false, enabled: hasSeatContract && managerView === "reports" });
 
   const [intelSortKey, setIntelSortKey] = useState<"readinessScore" | "accuracy" | "totalAttempts" | "lastActive">("readinessScore");
   const [intelSortDir, setIntelSortDir] = useState<"asc" | "desc">("desc");
@@ -654,8 +667,10 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
 
   if (flexReturn && !confirmedFlexOrgId) {
     return <div className="min-h-screen bg-slate-50 px-6 py-10"><FlexCheckoutReturn key={`${flexReturn.orderId}:${flexReturn.sessionId}`} order={flexReturn} onReady={orgId => {
+      if (usTeamSite()) finishUsFlexOrder(flexReturn.orderId);
       setConfirmedFlexOrder({ ...flexReturn, orgId });
       setSelectedOrgId(orgId);
+      if (usTeamSite()) setShowWelcomeBanner(true);
     }} /></div>;
   }
 
@@ -694,6 +709,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
     // Owned lapsed organizations remain discoverable for billing-only recovery.
     const billingOrgId = selectedOrgId ??
       (organizationQuery.data?.length === 1 ? organizationQuery.data[0].id : undefined);
+    const recoveryOrg = organizationQuery.data?.find(org => org.id === billingOrgId);
     return (
       <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center gap-4 px-6 text-center">
         <Building2 className="w-12 h-12 text-slate-500" />
@@ -707,7 +723,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
         </p>
         {orgChooser}
         {!isUnauth && billingOrgId && organizationQuery.data?.some(row => row.id === billingOrgId && row.province !== "united-states") && <div className="w-full max-w-3xl text-left"><HiringManagerPanel key={billingOrgId} orgId={billingOrgId} /></div>}
-        {!isUnauth && <Button className="bg-blue-600 text-white" onClick={() => billingPortal.mutate({ ...orgInput, scope: "team" })} disabled={billingPortal.isPending}>Manage team billing</Button>}
+        {!isUnauth && recoveryOrg?.billingType !== "course-pass" && <Button className="bg-blue-600 text-white" onClick={() => billingPortal.mutate({ ...orgInput, scope: "team" })} disabled={billingPortal.isPending}>Manage team billing</Button>}
         {!isUnauth && <a href="mailto:abello@echeloninstitute.ca" className="text-sm text-blue-700 underline">Contact team support</a>}
         <Link href={`/account?next=${encodeURIComponent(register ? "/team#certificates" : `/team${search ? `?${search}` : ""}`)}`}>
           <Button className="bg-blue-600 hover:bg-blue-700 text-white">
@@ -746,9 +762,13 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
     </select>
     <small>Filtering keeps your selections. Choose up to 10 courses per operator.</small>
   </label><USTeamCredentialNotes code={courseState} tier={overview.tier} /></>;
-  const hasAnnualContract = overview.tier !== "course-pass" && overview.billingType !== "course-pass";
-  const hasActiveAnnualLearnerAccess = hasAnnualContract
-    && (usTeam ? overview.status === "active" && overview.billingType === "stripe-us-12m" &&
+  // US Flex has its own organization. Canadian subscriptions can also hold passes.
+  const usFlex = usTeam && overview.tier === "course-pass" && overview.billingType === "course-pass";
+  const showFlex = !usTeam || usFlex;
+  const usSubscription = usTeam && hasSeatContract && isUsTeamBilling(overview.billingType);
+  const hasActiveSeatAccess = hasSeatContract
+    && (usTeam ? overview.status === "active" && usSubscription &&
+        (overview.billingType !== US_TEAM_SIX_MONTH_BILLING || overview.tier === "all-access") &&
         !!overview.termStart && !!overview.allowedCourseKeys?.length : overview.status === "active" || overview.status === "past_due")
     && (!overview.termStart || new Date(overview.termStart).getTime() <= Date.now())
     && !!overview.termEnd
@@ -759,13 +779,15 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
   const licencesAvailableThisTerm = Math.max(0, overview.seatsTotal - licencesUsedThisTerm);
   // Active seat availability is separate from full-term licence consumption.
   const seatsAvailable = overview.seatsTotal - overview.seatsAssigned;
-  const usAccessPaused = usTeam && !hasActiveAnnualLearnerAccess;
+  const usAccessPaused = usTeam && !hasActiveSeatAccess;
   const extraSeatRequest = <a href="mailto:abello@echeloninstitute.ca?subject=US%20team%20seat%20request"
     className="text-blue-700 underline underline-offset-2">Request additional seats</a>;
   const termDays = daysUntil(overview.termEnd);
-  const sixMonthPlan = overview.billingType === "stripe-6m";
+  const sixMonthPlan = overview.billingType === "stripe-6m" || overview.billingType === US_TEAM_SIX_MONTH_BILLING;
+  const termEndLabel = termDays !== null && termDays <= 0 ? "Term ended" : usTeam || sixMonthPlan ? "Current term ends" : "Renews";
   const termLabel = sixMonthPlan ? "Six-month" : "Annual";
-  const hasStripe = overview.isPrimaryOwner && hasAnnualContract && (overview.billingType === "stripe" || sixMonthPlan) && !!overview.stripeSubscriptionId;
+  const hasCanadianStripe = !usTeam && overview.isPrimaryOwner && hasSeatContract &&
+    (overview.billingType === "stripe" || overview.billingType === "stripe-6m") && !!overview.stripeSubscriptionId;
   const minimumSeatIncrease = Math.max(5, overview.seatsTotal + 1, licencesUsedThisTerm);
   const canIncreaseSeats = Number.isInteger(newSeatCount) && newSeatCount >= minimumSeatIncrease && newSeatCount <= 500;
 
@@ -784,6 +806,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
   // ── Assign handler ─────────────────────────────────────────────────────────
 
   const handleAssign = () => {
+    if (!hasSeatContract || usAccessPaused) return;
     if (bulkMode) {
       const emails = bulkEmails
         .split(/[\n,;]+/)
@@ -816,14 +839,14 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
   const activeMembers = members.filter(m => m.status === "assigned");
   const displayedMembers = filterRosterMembers(activeMembers, rosterSearch, rosterStage);
   const revokedMembers = members.filter(m => m.status === "revoked");
-  const selfStudyCourses = hasActiveAnnualLearnerAccess
+  const selfStudyCourses = hasActiveSeatAccess
     ? getManagerLearnerCourses(overview.managerEmail, activeMembers, overview.allowedCourseKeys, usTeam)
     : [];
   const needsFocusMembers = activeMembers.filter(m =>
     m.operatorStatus === "needs_focus" || m.operatorStatus === "behind"
   );
 
-  const annualMetricGrid = hasAnnualContract && <div className="manager-summary-grid grid grid-cols-2 md:grid-cols-4 gap-4">
+  const seatMetricGrid = hasSeatContract && <div className="manager-summary-grid grid grid-cols-2 md:grid-cols-4 gap-4">
     <MetricCard
       icon={Users}
       label="Licences Used This Term"
@@ -871,10 +894,10 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
               <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0" />
               <div>
                 <p className="text-sm font-semibold text-green-800">
-                  {hasAnnualContract ? "Team plan activated! Welcome to Echelon for Teams." : "Course Pass order received! Welcome to Echelon for Teams."}
+                  {hasSeatContract ? "Team plan activated! Welcome to Echelon for Teams." : "Course Pass order received! Welcome to Echelon for Teams."}
                 </p>
                 <p className="text-xs text-green-600 mt-0.5">
-                  {hasAnnualContract ? "Your organization is ready. Start assigning seats to your operators below." : "Review your Course Pass inventory and invite operators below."}
+                  {hasSeatContract ? "Your organization is ready. Start assigning seats to your operators below." : "Review your Course Pass inventory and invite operators below."}
                 </p>
               </div>
             </div>
@@ -890,7 +913,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
       )}
 
       {/* Term progress bar — full-width strip below welcome banner, above header */}
-      {managerView !== "desk" && hasAnnualContract && termRemainingPct !== null && overview.termEnd && (
+      {managerView !== "desk" && hasSeatContract && termRemainingPct !== null && overview.termEnd && (
         <div className="teams-redesign__term-strip bg-white border-b border-slate-100 px-6 py-3">
           <div className="max-w-6xl mx-auto">
             <div className="flex items-center justify-between mb-1.5">
@@ -918,7 +941,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
                     : "Expired"}
                 </span>
                 <span className="text-slate-500">·</span>
-                <span className="text-slate-500">{sixMonthPlan ? "Current term ends" : "Renews"} {formatDate(overview.termEnd)}</span>
+                <span className="text-slate-500">{termEndLabel} {formatDate(overview.termEnd)}</span>
               </div>
             </div>
             <Progress
@@ -955,12 +978,12 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
                 <span>Manager Dashboard</span>
                 <span>·</span>
                 <span>{isTeamRegion(overview.province) ? TEAM_REGION_LABELS[overview.province] : overview.province}</span>
-                {!hasAnnualContract && <><span>·</span><span>Teams Flex · one-time Course Passes</span></>}
-                {hasAnnualContract && termDays !== null && (
+                {!hasSeatContract && <><span>·</span><span>Teams Flex · one-time Course Passes</span></>}
+                {hasSeatContract && termDays !== null && (
                   <>
                     <span>·</span>
                     <span className={termDays < 30 ? "text-amber-600 font-medium" : ""}>
-                      {sixMonthPlan ? "Current term ends in" : "Renews in"} {termDays} day{termDays === 1 ? "" : "s"}
+                      {termDays <= 0 ? "Term ended" : `${termEndLabel} in ${termDays} day${termDays === 1 ? "" : "s"}`}
                     </span>
                   </>
                 )}
@@ -981,7 +1004,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
             </Badge>
             {orgChooser}
             {/* Bug fix: Manage Seats button wired to updateTeamSeats */}
-            {hasStripe && (
+            {hasCanadianStripe && (
               <Button
                 variant="outline"
                 size="sm"
@@ -997,7 +1020,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
               </Button>
             )}
             {/* Bug fix: Manage Billing button calls createBillingPortalSession */}
-            {overview.isPrimaryOwner && (hasStripe || overview.billingType === "stripe-us-12m") && (
+            {overview.isPrimaryOwner && (hasCanadianStripe || usSubscription) && (
               <Button
                 variant="outline"
                 size="sm"
@@ -1009,7 +1032,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
                 {billingPortal.isPending ? "Opening..." : "Manage Billing"}
               </Button>
             )}
-            {usTeam && <Button size="sm" variant="outline" onClick={() => {
+            {usSubscription && <Button size="sm" variant="outline" onClick={() => {
               flushSync(() => setManagerView("operators"));
               document.getElementById("certificates")?.scrollIntoView({ block: "start" });
             }}>License renewals</Button>}
@@ -1082,7 +1105,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
           }} />
 
         {/* Metric cards */}
-        {managerView !== "desk" && annualMetricGrid}
+        {managerView !== "desk" && seatMetricGrid}
 
         <nav className={`workspace-view-tabs${managerView === "desk" ? " workspace-view-tabs--desk" : ""}`} aria-label="Manager dashboard views" style={managerView === "desk" ? { marginBottom: 0 } : undefined}>
           <button type="button" aria-pressed={managerView === "operators"} onClick={() => setManagerView("operators")}>Operators and access</button>
@@ -1107,23 +1130,23 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
                     && result.data.actorEmail === overview.managerEmail && deskUse.current.key === deskIdentity) setDeskDeniedIdentity("");
                 });
               }} />)}
-        {managerView === "desk" && hasAnnualContract && (
+        {managerView === "desk" && hasSeatContract && (
           <details className="min-w-0 rounded-xl border border-slate-200 bg-white p-4">
             <summary className="min-h-11 cursor-pointer content-center text-sm font-semibold text-slate-800">Team access summary</summary>
             <div className="mt-3 space-y-4">
               <p className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-500">
                 <span>{sixMonthPlan ? "All Streams · billed every 6 months" : "Annual access"}</span>
                 {overview.termStart && <span>Started {formatDate(overview.termStart)}</span>}
-                {overview.termEnd && <span>{sixMonthPlan ? "Current term ends" : "Renews"} {formatDate(overview.termEnd)}</span>}
+                {overview.termEnd && <span>{termEndLabel} {formatDate(overview.termEnd)}</span>}
                 {termRemainingPct !== null && <span>{termRemainingPct}% remaining</span>}
               </p>
-              {annualMetricGrid}
+              {seatMetricGrid}
             </div>
           </details>
         )}
-        {!usTeam && managerView === "recruitment" && (hasAnnualContract ? <RecruitmentPanel key={overview.orgId} orgId={overview.orgId} /> : <section className="rounded-xl border border-slate-200 bg-white p-6"><h2 className="text-lg font-semibold text-slate-900">Recruitment assessments</h2><p className="mt-2 text-sm text-slate-600">This first version uses existing Annual team seats. Flex-only recruitment assessments are not available yet. Your current team access is unchanged.</p><a className="mt-3 inline-block text-sm font-semibold text-blue-700 underline" href="mailto:abello@echeloninstitute.ca">Contact team support</a></section>)}
+        {!usTeam && managerView === "recruitment" && (hasSeatContract ? <RecruitmentPanel key={overview.orgId} orgId={overview.orgId} /> : <section className="rounded-xl border border-slate-200 bg-white p-6"><h2 className="text-lg font-semibold text-slate-900">Recruitment assessments</h2><p className="mt-2 text-sm text-slate-600">This first version uses existing Annual team seats. Flex-only recruitment assessments are not available yet. Your current team access is unchanged.</p><a className="mt-3 inline-block text-sm font-semibold text-blue-700 underline" href="mailto:abello@echeloninstitute.ca">Contact team support</a></section>)}
         {managerView === "operators" && <section aria-label="Operator management" className="manager-operators">
-        {hasAnnualContract && <>
+        {hasSeatContract && <>
         {/* Pass rate summary: same definition as the Exam results panel on the Reports tab */}
         {passRateQuery.data && passRateQuery.data.total > 0 && (
           <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 flex items-center justify-between">
@@ -1322,7 +1345,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
                                 <Button
                                   size="sm"
                                   className="h-6 text-xs px-2"
-                                  disabled={editCourseKeys.length === 0}
+                                  disabled={usAccessPaused || editCourseKeys.length === 0}
                                   title={editCourseKeys.length === 0 ? "Select at least one course" : undefined}
                                   onClick={() => {
                                     if (editCourseKeys.length === 0) {
@@ -1352,7 +1375,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
                                 setEditCourseTarget(m.email);
                                 setEditCourseKeys(m.courseKeys ?? (m.courseKey ? [m.courseKey] : []));
                               }}
-                              title="Edit assigned courses" aria-label={`Edit courses for ${m.name ?? m.email}`}
+                              disabled={usAccessPaused} title="Edit assigned courses" aria-label={`Edit courses for ${m.name ?? m.email}`}
                             >
                               {(m.courseKeys && m.courseKeys.length > 0 ? m.courseKeys : m.courseKey ? [m.courseKey] : []).map(ck => (
                                 <span key={ck} className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100 whitespace-nowrap">
@@ -1510,19 +1533,19 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
         </>}
 
         {/* ── Flex Licences ─────────────────────────────────────────── */}
-        {!hasAnnualContract && <p className="text-sm text-slate-600">Teams Flex Course Passes are a one-time purchase. Each licence has its own activate-by date, study term and reporting window, shown below.</p>}
-        {!usTeam && overview.orgId && <FlexLicencePanel key={`flex-${overview.orgId}`} orgId={overview.orgId} />}
+        {!hasSeatContract && <p className="text-sm text-slate-600">Teams Flex Course Passes are a one-time purchase. Each licence has its own activate-by date, study term and reporting window, shown below.</p>}
+        {showFlex && overview.orgId && <FlexLicencePanel key={`flex-${overview.orgId}`} orgId={overview.orgId} usFlex={usFlex} />}
 
         {/* ── Licence Expiry Tracking ────────────────────────────────── */}
-        {overview.orgId && <div id="certificates"><CertificatesPanel key={overview.orgId} orgId={overview.orgId} organization={overview.orgName} region={usTeam ? "US" : "CA"} /></div>}
+        {(!usTeam || usSubscription) && overview.orgId && <div id="certificates"><CertificatesPanel key={overview.orgId} orgId={overview.orgId} organization={overview.orgName} region={usTeam ? "US" : "CA"} /></div>}
 
         </section>}
 
         {/* ── Phase 5: Team Intelligence Sections ─────────────────────────── */}
 
         <section className="team-outcomes-report" data-view-active={managerView === "reports"}>
-        {!usTeam && overview.orgId && <FlexProgressDashboard orgId={overview.orgId} />}
-        {!usTeam && overview.orgId && <FlexLearnerDrilldowns key={overview.orgId} orgId={overview.orgId} />}
+        {showFlex && overview.orgId && <FlexProgressDashboard key={`progress-${overview.orgId}`} orgId={overview.orgId} usFlex={usFlex} />}
+        {showFlex && overview.orgId && <FlexLearnerDrilldowns key={overview.orgId} orgId={overview.orgId} />}
         {assessmentMember?.orgId === overview.orgId && <div className="mt-4">
           <h3 className="font-semibold text-slate-800">Recorded learner activity · {assessmentMember.label}</h3>
           <button type="button" className="workspace-text-link text-sm" onClick={() => setAssessmentMember(null)}>Close learner details</button>
@@ -1532,15 +1555,15 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
           <div className="text-xs font-semibold uppercase tracking-[0.14em] text-blue-700">Echelon Institute</div>
           <h1 className="text-2xl font-bold text-slate-900 mt-1">{overview.orgName} — Learning Outcomes Report</h1>
           <div className="text-xs text-slate-500 mt-1">
-            Generated {formatDate(new Date())} · {hasAnnualContract ? `${termLabel} licence term ${formatDate(overview.termStart)} to ${formatDate(overview.termEnd)}` : "Course Pass reporting · individual licence dates apply"}
+            Generated {formatDate(new Date())} · {hasSeatContract ? `${termLabel} licence term ${formatDate(overview.termStart)} to ${formatDate(overview.termEnd)}` : "Course Pass reporting · individual licence dates apply"}
           </div>
           <p className="text-xs text-slate-600 mt-3 max-w-3xl">
             Aggregate activation, practice, and readiness indicators for municipal training review. Study estimates are coaching signals, not official exam scores or pass guarantees.
           </p>
         </div>
 
-        {(readinessSummaryQuery.isError || operatorReadinessQuery.isError) && <p role="alert" className="text-sm text-amber-800">Part of the report could not load. <button type="button" className="workspace-text-link" onClick={() => { void readinessSummaryQuery.refetch(); void operatorReadinessQuery.refetch(); }}>Retry report</button></p>}
-        {hasAnnualContract && <>
+        {hasSeatContract && (readinessSummaryQuery.isError || operatorReadinessQuery.isError) && <p role="alert" className="text-sm text-amber-800">Part of the report could not load. <button type="button" className="workspace-text-link" onClick={() => { void readinessSummaryQuery.refetch(); void operatorReadinessQuery.refetch(); }}>Retry report</button></p>}
+        {hasSeatContract && <>
         {managerView === "reports" && operatorReadinessQuery.isSuccess && attentionQuery.isSuccess &&
           <WorkforceBrief key={deskIdentity} orgId={overview.orgId} orgName={overview.orgName} region={overview.province}
             operators={operatorReadinessQuery.data.operators} risks={attentionQuery.data.atRisk} />}
@@ -1937,19 +1960,19 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
 
         {/* Footer links */}
         <div className="flex items-center gap-4 text-xs text-slate-500 pt-4 border-t border-slate-200">
-          {usTeam ? extraSeatRequest : <Link href="/teams">
+          {usTeam && !usFlex ? extraSeatRequest : <Link href={usFlex ? "/us/teams?plan=flex#team-plans" : "/teams"}>
             <span className="hover:text-slate-600 cursor-pointer flex items-center gap-1">
               <ExternalLink className="w-3 h-3" />
-              {hasAnnualContract ? "Add more seats" : "Buy more Course Passes"}
+              {hasSeatContract ? "Add more seats" : "Buy more Course Passes"}
             </span>
           </Link>}
           <span>·</span>
-          <span>{hasAnnualContract ? `${termLabel} term ends ${formatDate(overview.termEnd)}` : "Course Pass dates are shown per licence"}</span>
+          <span>{hasSeatContract ? `${termLabel} term ends ${formatDate(overview.termEnd)}` : "Course Pass dates are shown per licence"}</span>
         </div>
       </main>
 
       {/* Assign Seat modal */}
-      <Dialog open={assignOpen} onOpenChange={(open) => {
+      {hasSeatContract && <Dialog open={assignOpen} onOpenChange={(open) => {
         setAssignOpen(open);
         if (!open) {
           setAssignEmail("");
@@ -2064,17 +2087,17 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
             </Button>
             <Button
               onClick={handleAssign}
-              disabled={assignSeat.isPending || assignSeats.isPending}
+              disabled={usAccessPaused || assignSeat.isPending || assignSeats.isPending}
               className="bg-blue-600 hover:bg-blue-700 text-white"
             >
               {assignSeat.isPending || assignSeats.isPending ? "Adding..." : "Add Operator"}
             </Button>
           </DialogFooter>
         </DialogContent>
-      </Dialog>
+      </Dialog>}
 
       {/* Manage Seats modal — wires updateTeamSeats mutation */}
-      <Dialog open={manageSeatsOpen} onOpenChange={setManageSeatsOpen}>
+      {!usTeam && hasSeatContract && <Dialog open={manageSeatsOpen} onOpenChange={setManageSeatsOpen}>
         <DialogContent className="bg-white border-slate-200 max-w-sm">
           <DialogHeader>
             <DialogTitle className="text-slate-900">{sixMonthPlan ? "Add six-month seats" : "Add Annual Seats"}</DialogTitle>
@@ -2119,7 +2142,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
             </Button>
           </DialogFooter>
         </DialogContent>
-      </Dialog>
+      </Dialog>}
 
       {/* Revoke confirmation modal */}
       <Dialog open={!!revokeTarget} onOpenChange={() => setRevokeTarget(null)}>
@@ -2132,7 +2155,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
               Remove access for <span className="text-slate-900 font-medium">{revokeTarget}</span>?
             </p>
             <p className="text-slate-500 text-xs">
-              They will immediately lose access to all Echelon content.
+              They will lose the courses provided by this seat. Separate purchases and Course Passes are unaffected.
               You can reactivate them later without using a new licence (their slot is already counted this term).
               Assigning a different operator to their slot will use a new licence.
             </p>

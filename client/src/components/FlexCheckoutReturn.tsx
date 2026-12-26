@@ -43,52 +43,35 @@ export function FlexCheckoutReturn({
       }),
     [identity.refetch]
   );
+  const verifiedManager = !identityBlocked && identity.isSuccess &&
+    !identity.isFetching && Boolean(identity.data.managerEmail);
   const status = trpc.teamFlex.checkoutStatus.useQuery(order, {
-    enabled:
-      !identityBlocked &&
-      identity.isSuccess &&
-      Boolean(identity.data.managerEmail) &&
-      !identity.isFetching,
+    enabled: verifiedManager,
     retry: false,
     staleTime: 0,
     gcTime: 0,
     refetchOnMount: "always",
     queryKeyHashFn: key => JSON.stringify([identity.data?.managerEmail, key]),
   });
+  // A failed refetch may retain the previous data. Never use stale status
+  // to confirm a payment, especially while switching manager accounts.
+  const result = verifiedManager && status.isSuccess && !status.isFetching &&
+    status.data.orderId === order.orderId ? status.data : undefined;
   useEffect(() => {
-    if (
-      !identityBlocked &&
-      status.data?.state === "ready" &&
-      !status.isFetching &&
-      identity.isSuccess &&
-      !identity.isFetching
-    )
-      onReady(status.data.orgId);
-  }, [
-    status.data,
-    status.isFetching,
-    identity.isSuccess,
-    identity.isFetching,
-    identityBlocked,
-    onReady,
-  ]);
+    if (result?.state === "ready") onReady(result.orgId);
+  }, [result, onReady]);
   useEffect(() => {
-    if (status.data?.state !== "processing" || attempts >= 20) return;
+    if (result?.state !== "processing" || attempts >= 20) return;
     const timer = setTimeout(() => {
       setAttempts(n => n + 1);
       void status.refetch();
     }, 3000);
     return () => clearTimeout(timer);
-  }, [status.data, attempts]);
+  }, [result, attempts, status.refetch]);
   const returnPath = `/team?flex_order_id=${order.orderId}&session_id=${encodeURIComponent(order.sessionId)}`;
   const signIn = `/account?next=${encodeURIComponent(returnPath)}`;
-  const state =
-    identityBlocked ||
-    !identity.isSuccess ||
-    identity.isFetching ||
-    status.isFetching
-      ? "checking"
-      : status.data?.state;
+  const state = identityBlocked || identity.isFetching || (verifiedManager && status.isFetching)
+    ? "checking" : result?.state;
   const messages = {
     checking:
       "Checking your order. This page does not confirm a payment until the server verifies it.",
@@ -115,7 +98,7 @@ export function FlexCheckoutReturn({
           ? messages[state]
           : "Sign in with the purchasing manager email to verify this order. No payment details are shown to an unverified account."}
       </p>
-      {status.error && (
+      {(identity.isError || (verifiedManager && status.isError)) && (
         <p className="mt-2 text-sm">
           Order status could not be verified for this account. Sign in as the
           purchasing manager or contact team support.
@@ -129,8 +112,9 @@ export function FlexCheckoutReturn({
           className="text-blue-700 underline"
           onClick={() => {
             setAttempts(0);
-            void identity.refetch();
-            void status.refetch();
+            // Re-enable the order read only after a fresh manager identity.
+            setIdentityBlocked(true);
+            void identity.refetch().then(() => setIdentityBlocked(false));
           }}
         >
           Check again

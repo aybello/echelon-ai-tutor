@@ -5,18 +5,24 @@ import { eq } from "drizzle-orm";
 import { stripeEventLog } from "../../drizzle/schema";
 import { CATALOGUE_VERSION } from "../../shared/pricingCatalogue";
 import { SITE_ORIGINS } from "../../shared/sitePolicy";
-import { getUsTeamTotalPriceUsdCents, type TeamStreamTier } from "../../shared/teamPricing";
+import { getUsTeamTotalPriceUsdCents, type TeamStreamTier, type TeamTermMonths } from "../../shared/teamPricing";
 import type { Database } from "./eventLedger";
 import { buildTeamSubscriptionBillingDocumentOptions } from "./teamBillingDocuments";
 
 export const US_TEAM_READ_OPTIONS = { timeout: 5000, maxNetworkRetries: 0 };
 export const US_TEAM_POLICY = "us-annual-automatic-tax-v1";
 export const US_TEAM_ORDER = "teams.us.checkout";
-export const US_TEAM_BILLING = "stripe-us-12m";
+export { US_TEAM_BILLING } from "../../shared/usTeamBilling";
+export const US_TEAM_SIX_MONTH_POLICY = "us-six-month-automatic-tax-v1";
+export function usTeamPolicy(termMonths: TeamTermMonths = 12) {
+  return termMonths === 6 ? US_TEAM_SIX_MONTH_POLICY : US_TEAM_POLICY;
+}
+
 export interface UsTeamOrder {
   managerEmail: string;
   orgName: string;
   tier: TeamStreamTier;
+  termMonths?: TeamTermMonths;
   seats: number;
   priceId: string;
 }
@@ -31,18 +37,20 @@ export function usTeamOrderId({ managerEmail, orgName }: Pick<UsTeamOrder, "mana
 }
 
 export function usTeamOrderFingerprint(order: UsTeamOrder, catalogueVersion: string = CATALOGUE_VERSION) {
-  return digest([US_TEAM_POLICY, catalogueVersion, order.managerEmail, order.orgName, order.tier,
-    order.seats, order.priceId, getUsTeamTotalPriceUsdCents(order.tier, order.seats)]);
+  // Keep the exact legacy annual fingerprint for payable checkouts and
+  // renewals. A separate policy binds the six-month cadence to the order.
+  return digest([usTeamPolicy(order.termMonths), catalogueVersion, order.managerEmail, order.orgName, order.tier,
+    order.seats, order.priceId, getUsTeamTotalPriceUsdCents(order.tier, order.seats, order.termMonths)]);
 }
 
 function orderMetadata(order: UsTeamOrder, attempt: number, catalogueVersion: string) {
-  const { managerEmail, orgName, tier, seats } = order;
+  const { managerEmail, orgName, tier, seats, termMonths = 12 } = order;
   return {
     type: "org", subscription_province: "united-states", subscription_tier: tier,
-    term_months: "12", org_name: orgName, manager_email: managerEmail, seats: String(seats),
+    term_months: String(termMonths), org_name: orgName, manager_email: managerEmail, seats: String(seats),
     pricing_model: "graduated", catalogue_version: catalogueVersion,
-    expected_total_cents: String(getUsTeamTotalPriceUsdCents(tier, seats)),
-    us_team_policy: US_TEAM_POLICY, us_team_order: usTeamOrderId(order), us_team_attempt: String(attempt),
+    expected_total_cents: String(getUsTeamTotalPriceUsdCents(tier, seats, termMonths)),
+    us_team_policy: usTeamPolicy(termMonths), us_team_order: usTeamOrderId(order), us_team_attempt: String(attempt),
   };
 }
 
@@ -115,7 +123,8 @@ export async function createUsTeamCheckout(db: Database, order: UsTeamOrder, ses
     adaptive_pricing: { enabled: false }, allow_promotion_codes: false,
     automatic_tax: { enabled: true }, metadata, subscription_data: { metadata },
     success_url: SITE_ORIGINS.US + "/team?session_id={CHECKOUT_SESSION_ID}",
-    cancel_url: SITE_ORIGINS.US + "/us/teams",
+    cancel_url: SITE_ORIGINS.US + (order.termMonths === 6
+      ? "/us/teams?plan=six-month&seats=" + seats + "#team-plans" : "/us/teams"),
   }, { idempotencyKey: id + "." + attempt.number });
   if (!session.id || !session.url || session.status !== "open" || session.payment_status !== "unpaid" ||
       !matchesUsTeamCheckout(session, order, attempt.number)) conflict();

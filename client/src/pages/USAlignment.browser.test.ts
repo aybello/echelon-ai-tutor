@@ -47,6 +47,7 @@ beforeAll(async () => {
             offer:{useQuery:()=>({isLoading:false,isError:location.hostname === "unavailable.example.test",data:["offer.example.test","unavailable.example.test"].includes(location.hostname)
               ? {tiers:["stream-water","stream-wastewater","stream-wastewater-coll","all-access"],manager:null}
               : null})},
+            flexCheckout:{useMutation:()=>({mutateAsync:async()=>{throw new Error("Unexpected Flex checkout")},isPending:false})},
             requestCode:{useMutation:()=>({mutateAsync:async()=>({sent:true})})},
             verifyCode:{useMutation:()=>({mutateAsync:async()=>({proof:"fixture"})})},
           } : new Proxy({}, {get:()=>({

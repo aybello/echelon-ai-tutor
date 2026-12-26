@@ -11,12 +11,13 @@ import { normalizeEmail } from "../_core/access";
 import type { TrpcContext } from "../_core/context";
 import { publicProcedure, router } from "../_core/trpc";
 import { verifyAndConsumeOtp } from "../auth/atomicVerification";
-import { currentUsTeamKeys, ORGANIZATION_COMMERCE_ENABLED, US_TEAM_COMMERCE_ENABLED, US_TEAM_TAX_POLICY } from "../commercialAvailability";
+import { usFlexPrice, US_FLEX_MAX_LINES, US_FLEX_MAX_PER_COURSE } from "../../shared/usFlex";
+import { currentUsTeamKeys, US_TEAM_FLEX_ENABLED, US_TEAM_SIX_MONTH_ENABLED, ORGANIZATION_COMMERCE_ENABLED, US_TEAM_COMMERCE_ENABLED, US_TEAM_TAX_POLICY } from "../commercialAvailability";
 import { getDb } from "../db";
 import { sendOtpEmail } from "../email";
 import { US_TEAM_ORDER } from "../stripe/usTeamCheckout";
 import { paidUsTeam } from "../teams/usTeamAccess";
-import { issueUsTeamProof, signedUsTeamBuyer } from "../teams/usTeamBuyer";
+import { issueUsTeamProof, signedUsTeamBuyer, verifiedUsTeamBuyer } from "../teams/usTeamBuyer";
 
 const email = z.string().trim().email().max(320).transform(normalizeEmail);
 const digest = (value: string) => createHash("sha256").update("us-team-checkout:" + value).digest("hex");
@@ -58,8 +59,30 @@ export const usTeamRouter = router({
     const tiers = (Object.keys(US_TEAM_LIBRARY) as TeamStreamTier[]).filter(tier =>
       US_TEAM_LIBRARY[tier].length > 0 && US_TEAM_LIBRARY[tier].every(key => keys.has(key)));
     const manager = signedUsTeamBuyer(ctx);
-    if (!tiers.length || ((ctx.user || ctx.studentEmail) && !manager)) return null;
-    return { tiers, manager };
+    const flex = US_TEAM_FLEX_ENABLED ? [...keys].flatMap(key => {
+      const price = usFlexPrice(key);
+      return price ? [price] : [];
+    }) : [];
+    if ((!tiers.length && !flex.length) || ((ctx.user || ctx.studentEmail) && !manager)) return null;
+    return { tiers, manager, sixMonth: US_TEAM_SIX_MONTH_ENABLED && tiers.includes("all-access"), flex };
+  }),
+  flexCheckout: publicProcedure.input(z.object({
+    requestId: z.string().uuid(), managerEmail: email, managerProof: z.string().max(4096).optional(),
+    organizationName: z.string().trim().min(2).max(200).regex(/^[^<>\x00-\x1f]+$/),
+    expectedTotalBeforeTaxCents: z.number().int().positive(),
+    items: z.array(z.object({ courseKey: z.string().min(1).max(64),
+      quantity: z.number().int().min(1).max(US_FLEX_MAX_PER_COURSE) }).strict()).min(1).max(US_FLEX_MAX_LINES),
+  }).strict()).mutation(async ({ ctx, input }) => {
+    if (!enabled(ctx) || !US_TEAM_FLEX_ENABLED || !ctx.req.headers.origin)
+      throw new TRPCError({ code: "PRECONDITION_FAILED", message: "US Flex is not available." });
+    if (!await verifiedUsTeamBuyer(ctx, input.managerEmail, input.managerProof))
+      throw new TRPCError({ code: "UNAUTHORIZED" });
+    const db = await getDb();
+    if (!db) throw new TRPCError({ code: "SERVICE_UNAVAILABLE" });
+    const { openUsFlex } = await import("../stripe/usFlexCheckout");
+    const { stripe } = await import("../stripe/stripe");
+    return openUsFlex(db, { name: input.organizationName, manager: input.managerEmail, requestId: input.requestId,
+      items: input.items, expectedTotalBeforeTaxCents: input.expectedTotalBeforeTaxCents }, stripe.checkout.sessions);
   }),
   // A return URL can only locate a paid order for the signed-in owner. Never
   // mint a session, provision a team or disclose another manager's order.

@@ -9,7 +9,8 @@ import { initializeOrganizationRenewalTerm } from "./renewalTerm";
 import { stripe } from "./stripe";
 import { getOrganizationTierLabel } from "./subscriptionProducts";
 import { formatTeamPayment } from "./teamBillingDocuments";
-import { US_TEAM_BILLING, US_TEAM_ORDER, US_TEAM_READ_OPTIONS, matchesUsTeamCheckout, usTeamOrderFingerprint, type UsTeamOrder } from "./usTeamCheckout";
+import { isUsTeamBilling, usTeamBillingType } from "../../shared/usTeamBilling";
+import { US_TEAM_ORDER, US_TEAM_READ_OPTIONS, matchesUsTeamCheckout, usTeamOrderFingerprint, type UsTeamOrder } from "./usTeamCheckout";
 import { assertUsTeamCharge, stripeObjectId, verifyUsTeamPayment } from "./usTeamContract";
 
 /** Bind even a checkout whose response was lost to the only paid Stripe session. */
@@ -88,7 +89,7 @@ export async function processPaidUsTeamInvoice(
       let orgId: number;
       if (existing) {
         if (guard.status !== "us_paid" || guard.orgId !== existing.id ||
-            existing.province !== "united-states" || existing.billingType !== US_TEAM_BILLING ||
+            existing.province !== "united-states" || existing.billingType !== usTeamBillingType(order.termMonths) ||
             existing.stripeCustomerId !== customerId || existing.managerEmail !== order.managerEmail ||
             existing.tier !== order.tier || existing.seatsTotal !== order.seats || !existing.termStart) {
           throw new Error("US Teams renewal ownership mismatch");
@@ -112,7 +113,7 @@ export async function processPaidUsTeamInvoice(
         const [insert] = await tx.insert(organizations).values({
           name: order.orgName, province: "united-states", tier: order.tier, seatsTotal: order.seats,
           managerEmail: order.managerEmail, stripeSubscriptionId: subscriptionId, stripeCustomerId: customerId,
-          termStart, termEnd, billingType: US_TEAM_BILLING, status: "active",
+          termStart, termEnd, billingType: usTeamBillingType(order.termMonths), status: "active",
         });
         orgId = Number(insert.insertId);
         const [created] = await tx.select().from(organizations).where(eq(organizations.id, orgId)).limit(1);
@@ -132,7 +133,8 @@ export async function processPaidUsTeamInvoice(
     if (result) {
       const { orgId, order, invoice, termEnd } = result;
       const details = { managerEmail: order.managerEmail, orgName: order.orgName, seats: order.seats,
-        tierLabel: getOrganizationTierLabel(order.tier, "united-states") + " · billed annually" };
+        tierLabel: getOrganizationTierLabel(order.tier, "united-states") +
+          (order.termMonths === 6 ? " · billed every six months" : " · billed annually") };
       if (result.onboarding) {
         await sendManagerOnboardingEmail({ ...details, dashboardUrl: SITE_ORIGINS.US + "/account?next=/team" });
         await db.update(organizations).set({ onboardingEmailSentAt: new Date() }).where(eq(organizations.id, orgId));
@@ -165,7 +167,7 @@ export async function syncUsTeamStatus(
     const [org] = await tx.select().from(organizations)
       .where(eq(organizations.stripeSubscriptionId, subscriptionId)).limit(1).for("update");
     if (!org || org.status === "cancelled") return;
-    if (org.billingType !== US_TEAM_BILLING || org.province !== "united-states") {
+    if (!isUsTeamBilling(org.billingType) || org.province !== "united-states") {
       throw new Error("US Teams status ownership mismatch");
     }
     const live = await stripe.subscriptions.retrieve(subscriptionId, {}, US_TEAM_READ_OPTIONS);
@@ -204,7 +206,7 @@ export async function holdUsTeamPayment(db: Database, paymentIntentId: string, c
     }
     const [org] = await tx.select().from(organizations)
       .where(eq(organizations.id, binding.orgId)).limit(1).for("update");
-    if (!org || org.province !== "united-states" || org.billingType !== US_TEAM_BILLING) {
+    if (!org || org.province !== "united-states" || !isUsTeamBilling(org.billingType)) {
       throw new Error("US Teams reversal owner mismatch");
     }
     await tx.update(stripeEventLog).set({ status: "us_hold" }).where(eq(stripeEventLog.id, binding.id));

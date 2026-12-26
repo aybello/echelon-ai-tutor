@@ -3,7 +3,7 @@ import { and, asc, eq, sql } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import { organizations, teamFlexLicences, type TeamFlexLicence } from "../../drizzle/schema";
 import { resolveCourseKey } from "../../shared/courseRegistry";
-import { ENV } from "../_core/env";
+import { flexInvitationUrl } from "./flexInvitationUrl";
 import { getDb } from "../db";
 import { sendCoursePassInvitationEmail } from "../email";
 
@@ -204,18 +204,18 @@ export async function previewFlexBulkOnboarding(
 }
 
 async function sendReservedInvitation(
-  orgName: string,
+  org: { name: string; province: string } | undefined,
   reservation: ReservedAssignment,
 ): Promise<FlexBulkSendResult> {
   const db = await getDb();
   if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
   const course = resolveCourseKey(reservation.row.courseKey);
-  const claimUrl = `${ENV.appBaseUrl}/course-pass/claim?token=${encodeURIComponent(reservation.rawToken)}`;
+  const claimUrl = flexInvitationUrl(org?.province, reservation.rawToken);
 
   try {
     await sendCoursePassInvitationEmail({
       email: reservation.row.operatorEmail,
-      orgName,
+      orgName: org?.name ?? "Your organization",
       courseName: course?.displayName ?? reservation.row.courseKey,
       termMonths: reservation.licence.termMonths,
       claimUrl,
@@ -293,14 +293,14 @@ export async function bulkInviteFlexOperators(
   if (!transactionResult.preview.valid) return { preview: transactionResult.preview, results: [] };
 
   const [org] = await db
-    .select({ name: organizations.name })
+    .select({ name: organizations.name, province: organizations.province })
     .from(organizations)
     .where(eq(organizations.id, orgId))
     .limit(1);
   const results: FlexBulkSendResult[] = [];
   for (let index = 0; index < transactionResult.reservations.length; index += 4) {
     const chunk = transactionResult.reservations.slice(index, index + 4);
-    results.push(...await Promise.all(chunk.map((reservation) => sendReservedInvitation(org?.name ?? "Your organization", reservation))));
+    results.push(...await Promise.all(chunk.map((reservation) => sendReservedInvitation(org, reservation))));
   }
   return { preview: transactionResult.preview, results };
 }

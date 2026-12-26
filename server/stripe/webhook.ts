@@ -173,6 +173,7 @@ export function registerStripeWebhook(app: Express) {
             try {
               const result = await fulfilFlexOrder({
               id: session.id,
+              ...(session.currency === "usd" ? { livemode: session.livemode } : {}),
               payment_intent: session.payment_intent ?? null,
               amount_total: session.amount_total ?? 0,
               amount_subtotal: session.amount_subtotal ?? 0,

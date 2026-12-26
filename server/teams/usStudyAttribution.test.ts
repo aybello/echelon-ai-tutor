@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { learningActivitySessions, organizationMembers, purchases } from "../../drizzle/schema";
+import { learningActivitySessions, organizationMembers, purchases, subscriptions, teamFlexLicences } from "../../drizzle/schema";
 import { US_TEAM_LIBRARY } from "../../shared/usTeamLibrary";
 import type { TrpcContext } from "../_core/context";
 import { getDb } from "../db";
@@ -35,26 +35,39 @@ const fixture = () => ({
   },
 });
 let seats: ReturnType<typeof fixture>[];
+const pass = (id = 57, organizationId = 9, courseKey = key) => ({
+  id, organizationId, courseKey, province: "united-states", status: "active",
+  operatorUserId: null, invitedEmail: email, revokedAt: null, suspendedAt: null,
+  activatedAt: new Date(now.getTime() - 86400000), startsAt: new Date(now.getTime() - 86400000),
+  accessEndsAt: new Date(now.getTime() + 86400000),
+});
+let passes: ReturnType<typeof pass>[];
+let personalSubscription: boolean;
 let personal: boolean;
 let stored: Record<string, unknown>;
 
 beforeEach(() => {
   seats = [fixture()];
   personal = false;
+  personalSubscription = false;
+  passes = [];
   inventory.mockReset().mockImplementation(async (tier: keyof typeof US_TEAM_LIBRARY) => US_TEAM_LIBRARY[tier]);
   vi.mocked(getDb).mockResolvedValue({
-    select: () => ({ from: (table: unknown) => ({
+    select: (fields?: { member?: unknown }) => ({ from: (table: unknown) => ({
       where: () => {
         if (table === learningActivitySessions) return { limit: async () => [{ ...stored, status: "active" }] };
+        if (table === teamFlexLicences) return passes;
+        if (table === subscriptions && personalSubscription) return [{ province: "western", tier: "class2" }];
         if (table === purchases && personal) return [{ productKey: key, status: "active" }];
         return [];
       },
       innerJoin: () => ({ where: () => {
+        if (table === teamFlexLicences) return passes;
         expect(table).toBe(organizationMembers);
-        return Object.assign([...seats], { limit: async () => seats.map(({ member, organization }) => ({
+        return fields?.member ? seats : seats.map(({ member, organization }) => ({
           ...member, memberId: member.id, orgId: organization.id, province: organization.province,
           billingType: organization.billingType,
-        })) });
+        }));
       } }),
     }) }),
     insert: (table: unknown) => ({ values: (row: Record<string, unknown>) => {
@@ -65,19 +78,53 @@ beforeEach(() => {
   } as unknown as NonNullable<Awaited<ReturnType<typeof getDb>>>);
 });
 
-async function checkOwnership(owner: typeof PERSONAL_ATTRIBUTION, courseKey = key) {
+async function checkOwnership(owner: typeof PERSONAL_ATTRIBUTION, courseKey = key,
+  receipt: typeof PERSONAL_ATTRIBUTION = issued) {
   expect(await resolveAttemptAttribution(identity, courseKey, now)).toEqual(owner);
-  expect(await validateIssuedAttribution(identity, courseKey, issued)).toEqual(owner);
+  expect(await validateIssuedAttribution(identity, courseKey, receipt)).toEqual(owner);
   const api = trainingRouter.createCaller({ user: null, studentEmail: email } as TrpcContext);
   await api.start({ sessionKey: randomUUID(), activityType: "quiz", courseKey });
   expect(stored).toMatchObject({
-    orgId: owner.orgId, organizationMemberId: owner.organizationMemberId, teamFlexLicenceId: null,
+    orgId: owner.orgId, organizationMemberId: owner.organizationMemberId, teamFlexLicenceId: owner.flexLicenceId,
   });
 }
 
 describe("US employer study attribution", () => {
   it("records a released, active US assignment even for a US-only course", async () => {
     await checkOwnership(issued);
+  });
+  it("attributes only an unambiguous US Flex pass, never a second employer or personal purchase", async () => {
+    const receipt = { orgId: 9, organizationMemberId: null, flexLicenceId: 57 };
+    passes = [pass()];
+    await checkOwnership(PERSONAL_ATTRIBUTION, key, receipt);
+    seats = [];
+    await checkOwnership(receipt, key, receipt);
+    personal = true;
+    await checkOwnership(PERSONAL_ATTRIBUTION, key, receipt);
+    personal = false;
+    passes.push(pass(91, 18));
+    await checkOwnership(PERSONAL_ATTRIBUTION, key, receipt);
+    passes[1].accessEndsAt = now;
+    await checkOwnership(receipt, key, receipt);
+  });
+  it("resolves cross-border WPI overlap before attributing Canadian seats or US passes", async () => {
+    const courseKey = "wpi-class2-water";
+    const receipt = { orgId: 9, organizationMemberId: null, flexLicenceId: 57 };
+    Object.assign(seats[0].organization, { province: "western", billingType: "stripe" });
+    Object.assign(seats[0].member, { courseKey, courseKeys: JSON.stringify([courseKey]) });
+    passes = [pass(57, 9, courseKey)];
+    await checkOwnership(PERSONAL_ATTRIBUTION, courseKey, receipt);
+    seats = [];
+    personalSubscription = true;
+    await checkOwnership(PERSONAL_ATTRIBUTION, courseKey, receipt);
+    personalSubscription = false;
+    await checkOwnership(receipt, courseKey, receipt);
+  });
+  it("records six-month All Streams work only during its paid term", async () => {
+    Object.assign(seats[0].organization, { billingType: "stripe-us-6m", tier: "all-access" });
+    await checkOwnership(issued);
+    seats[0].organization.termEnd = now;
+    await checkOwnership(PERSONAL_ATTRIBUTION);
   });
   it("keeps a separately owned course and overlapping employers private", async () => {
     personal = true;
@@ -94,6 +141,8 @@ describe("US employer study attribution", () => {
     ["expired", { termEnd: now }],
     ["not started", { termStart: new Date(now.getTime() + 86400000) }],
     ["wrong stream", { tier: "stream-wastewater" }],
+    ["invalid six-month tier", { billingType: "stripe-us-6m" }],
+    ["wrong region for a US price", { billingType: "stripe-us-6m", tier: "all-access", province: "western" }],
     ["missing proof", { billingType: "stripe" }],
   ] as const)("keeps %s team records private", async (_, change) => {
     Object.assign(seats[0].organization, change);

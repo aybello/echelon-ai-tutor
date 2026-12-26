@@ -91,6 +91,7 @@ export async function recoverAbandonedTeamOrders(
     .where(
       and(
         eq(teamFlexOrders.status, "pending"),
+        eq(teamFlexOrders.currency, "cad"), // Canadian recovery prices and links only.
         isNull(teamFlexOrders.paidAt),
         gte(teamFlexOrders.createdAt, notBefore),
         lte(teamFlexOrders.createdAt, notAfter)

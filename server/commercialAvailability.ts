@@ -93,6 +93,19 @@ export function usTeamRelease(terms?: string, tax?: string) {
 const usTeams = usTeamRelease(process.env.US_TEAM_OFFER_RELEASE, process.env.US_TEAM_TAX_POLICY);
 export const US_TEAM_COMMERCE_ENABLED = usTeams.enabled;
 export const US_TEAM_TAX_POLICY = usTeams.policy;
+// Enable each new offer only for its reviewed price. These switches gate
+// new purchases, never a paid licence or an existing subscription renewal.
+export function usTeamAdditionalOffers(baseEnabled: boolean, sixMonth?: string, flex?: string) {
+  return {
+    sixMonth: baseEnabled && sixMonth === "usd-six-month-429-v1",
+    flex: baseEnabled && flex === "usd-flex-80-v1",
+  };
+}
+
+const additional = usTeamAdditionalOffers(US_TEAM_COMMERCE_ENABLED,
+  process.env.US_TEAM_SIX_MONTH_RELEASE, process.env.US_TEAM_FLEX_RELEASE);
+export const US_TEAM_SIX_MONTH_ENABLED = additional.sixMonth;
+export const US_TEAM_FLEX_ENABLED = additional.flex;
 
 export async function currentUsTeamKeys(tier: string, db: Parameters<typeof getCommercialAvailability>[0]) {
   if (!Object.hasOwn(US_TEAM_LIBRARY, tier)) return [];

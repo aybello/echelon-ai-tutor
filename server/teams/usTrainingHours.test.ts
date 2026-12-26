@@ -1,6 +1,7 @@
+import { eq } from "drizzle-orm";
 import { randomUUID } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { learningActivitySessions, organizationMembers, organizations, trainingAttestations } from "../../drizzle/schema";
+import { learningActivitySessions, organizationMembers, organizations, teamFlexLicences, trainingAttestations } from "../../drizzle/schema";
 import { createAuditSqlDatabase } from "./auditSqlHarness";
 import { trainingRouter } from "../routers/trainingRouter";
 import type { TrpcContext } from "../_core/context";
@@ -61,6 +62,45 @@ describe("training hours remain scoped to the selected employer", () => {
       summary: { activeSeconds: 1000, supervisorReview: null } });
     expect(JSON.stringify(snapshot)).not.toContain("America/Toronto");
     await expect(caller("other@example.test").attestedReport({ reportId: record.reportId })).rejects.toMatchObject({ code: "FORBIDDEN" });
+  });
+  it("applies each US pass reporting window to summary, exports, history and signed records", async () => {
+    const api = caller();
+    const orgId = 4;
+    const input = { ...scope, orgId };
+    const db = fixture.db;
+    await db.insert(organizations).values({
+      id: orgId, name: "Flex Utility", managerEmail: manager, province: "united-states", billingType: "course-pass",
+      tier: "course-pass", status: "active", seatsTotal: 0, termStart: dates.from, termEnd: dates.to,
+    });
+    for (const id of [71, 72, 73]) {
+      await db.insert(teamFlexLicences).values({
+        id, organizationId: orgId, orderItemId: id, termMonths: 6, invitedEmail: operatorEmail,
+        courseKey: scope.courseKey, status: id === 71 ? "active" : "expired", activationDeadline: dates.from,
+        activatedAt: dates.from, startsAt: dates.from, accessEndsAt: id === 71 ? dates.to : new Date(Date.now() - 60000),
+        reportingEndsAt: id === 73 ? dates.from : dates.to,
+      });
+      await db.insert(learningActivitySessions).values({
+        sessionKey: randomUUID(), studentEmail: operatorEmail, orgId, courseKey: scope.courseKey,
+        teamFlexLicenceId: id, activityType: "quiz", topic: "Flex " + id, activeSeconds: id,
+        status: "completed", startedAt: new Date(Date.now() - (id === 71 ? 10000 : 120000)),
+      });
+    }
+    expect(await api.managerSummary(input)).toMatchObject({ activeSeconds: 143, sessionCount: 2,
+      byActivity: [{ activeSeconds: 143, sessionCount: 2 }] });
+    expect(await api.managerOperatorReport(input)).toMatchObject({ activeSeconds: 143, sessionCount: 2 });
+    expect((await api.managerCsv(input)).csv).not.toContain("Flex 73");
+    await expect(api.attest({ ...signed, orgId })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+    const record = await api.attest({ ...signed, orgId, to: new Date(Date.now() - 60000) });
+    expect(record.platformRecordedSeconds).toBe(72);
+    expect((await api.attestedReport({ reportId: record.reportId })).snapshot.orgId).toBe(orgId);
+    await db.update(teamFlexLicences).set({ reportingEndsAt: dates.from }).where(eq(teamFlexLicences.id, 72));
+    expect(await api.managerOperatorReport(input)).toMatchObject({ activeSeconds: 71, sessionCount: 1, attestations: [] });
+    await expect(api.attestedReport({ reportId: record.reportId })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    // The operator retains their immutable personal record.
+    expect((await caller(operatorEmail).attestedReport({ reportId: record.reportId })).snapshot.orgId).toBe(orgId);
+    await db.update(teamFlexLicences).set({ suspendedAt: new Date() }).where(eq(teamFlexLicences.id, 71));
+    expect(await api.managerSummary(input)).toMatchObject({ activeSeconds: 0, sessionCount: 0, operators: [] });
+    expect((await api.managerCsv(input)).csv).not.toContain("Flex 71");
   });
   it("rejects Ontario authority selections for US teams and keeps existing Canadian calculations", async () => {
     const api = caller();

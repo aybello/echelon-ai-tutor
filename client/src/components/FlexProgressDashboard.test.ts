@@ -27,6 +27,15 @@ describe("Flex readiness display", () => {
   beforeAll(() => vi.stubGlobal("React", React));
   afterAll(() => vi.unstubAllGlobals());
 
+  it("uses US course names and explains a new US Flex report without activity", () => {
+    const dashboard = () => renderToStaticMarkup(createElement(FlexProgressDashboard, { orgId: 1, usFlex: true }));
+    query.rows = [];
+    expect(dashboard()).toContain("No Course Pass activity");
+    query.rows = [{ ...base, courseKey: "us-texas-class-d-water" }];
+    expect(dashboard()).toContain("Texas Class D Water");
+    expect(dashboard()).not.toContain("Us Texas Class D Water");
+  });
+
   it("shows insufficient recent data for historical attempts and no available average", () => {
     const html = render([base]);
     expect(html).toContain("Not enough recent data");
