@@ -27,6 +27,7 @@ import { questionAttempts, studentProfiles, questions, certificationQuestions, c
 import { and, eq, desc, sql, gte, inArray, notInArray, or } from "drizzle-orm";
 import { z } from "zod";
 import { resolveCourseKey } from "../../shared/courseRegistry";
+import { wastewaterStreamForProduct, wastewaterVersion } from "../../shared/wastewaterPaths";
 import { attemptCourseFilter, attemptIdentityFilter, courseActivityScope } from "../courseActivityScope";
 import { usPracticeSolution } from "../usPracticeSolution";
 import { learnerVisibleQuestionFilter } from "../questionGovernance";
@@ -578,6 +579,20 @@ export const quizRouter = router({
       // would disclose that it exists and imply content is ready.
       if (!course?.isActive) {
         throw new TRPCError({ code: "NOT_FOUND", message: "Course not found." });
+      }
+      // A wastewater pass covers multiple file-backed editions. As in commerce,
+      // SQL rows with a matching product key are never a source for this count.
+      if (wastewaterStreamForProduct(course.courseKey)) {
+        const inventory = process.env.US_WASTEWATER_RELEASE === wastewaterVersion
+          ? (await import("../wastewaterCourses/inventory")).wastewaterPracticeInventory.get(course.questionBankKey)
+          : undefined;
+        if (!inventory) throw new TRPCError({ code: "NOT_FOUND", message: "Course not found." });
+        return {
+          courseKey: course.courseKey,
+          ...inventory,
+          conceptualCards: inventory.totalQuestions - inventory.calculationQuestions,
+          mockQuestions: mockSpecification(course.courseKey).count,
+        };
       }
       const db = await getDb();
       if (!db) {
