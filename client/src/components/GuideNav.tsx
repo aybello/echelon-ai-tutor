@@ -12,7 +12,7 @@ import { guideNavigation, practiceGuideContext, supplyGuideContext } from "@/lib
 import { GUIDE_CHECKS } from "@/lib/guideChecks";
 import GuideStudyRecording from "@/components/GuideStudyRecording";
 import StudyQuestions from "@/components/StudyQuestions";
-import { getAllCourses } from "@shared/courseRegistry";
+import { getAllCourses, wastewaterStreamForProduct } from "@shared/courseRegistry";
 import { getStateByCode, usCatalogueCourses, sharedUSCourses, usCourseChoiceLabel, usCourseHref } from "@shared/usExamRouting";
 import { trpc } from "@/lib/trpc";
 import { useT } from "@/lib/siteLanguage";
@@ -116,8 +116,12 @@ export function useGuideCourse(
   const stream = originTrack === "water-distribution" || originTrack === "wastewater-collection"
     || originTrack === "wastewater-treatment" ? originTrack : guide.stream;
   const [selection, setSelection] = useState<string>();
-  const requested = selection ?? origin?.courseKey ?? supply?.course
-    ?? practiceGuideContext(originCourse, search, stream)?.course;
+  const context = practiceGuideContext(originCourse, search, stream);
+  const requested = selection ?? origin?.courseKey ?? supply?.course ?? context?.course;
+  // Signed editions are not ordinary quiz banks. Return only an explicit
+  // origin to its private workspace, which checks access even when sales pause.
+  const edition = selection === undefined && context && originCourse && wastewaterStreamForProduct(context.course)
+    ? usCourseHref(originCourse, "practice", context.state) : undefined;
   const stateConfig = getStateByCode(state?.code);
   const candidates = !isUS ? [] : stateConfig ? usCatalogueCourses(stateConfig, stream) : sharedUSCourses(stream);
   // A state credential is never inferred from a remembered Ontario or WPI class.
@@ -150,7 +154,9 @@ export function useGuideCourse(
               <option key={n} value={n}>{n === "oit" ? "OIT" : t("Class ", "Classe ") + n}</option>)}
           </select>
         </>}
-        {href ? <a href={href}>
+        {edition ? <a href={edition}>
+          {t("Return to practice", "Retour aux exercices")} · {state?.name} <ArrowRight size={15} aria-hidden />
+        </a> : href ? <a href={href}>
           {chapter ? t("Practise chapter", "Exercices du chapitre") : t("Course practice", "Exercices du cours")} <ArrowRight size={15} aria-hidden />
         </a> : isUS && <Link href={finder}>Find your exam <ArrowRight size={15} aria-hidden /></Link>}
         {href && <small aria-live="polite">{chapter
