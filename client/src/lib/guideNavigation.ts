@@ -1,3 +1,5 @@
+import { combinedUSWaterPracticeScope } from "@shared/usExamRouting";
+import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 import { regionalDiscoverySearch, siteForHostname } from "@shared/sitePolicy";
 import { resolveCourseKey } from "@shared/courseRegistry";
 import { readUSStudyContext } from "@shared/usStudyContext";
@@ -28,4 +30,18 @@ export function guideNavigation(search: string, hostname?: string) {
     isUS, link, lab, originCourse, state: readUSStudyContext(context.toString()).state,
     turbidityLab: lab("turbidity"), settlingLab: lab("settling"),
   };
+}
+
+/** A combined supply bank serves two guides. Only trust the stream when
+ * the course and explicit US state agree. Treatment is its default. */
+export function supplyGuideContext(courseKey: string | undefined, search: string) {
+  if (!courseKey || !combinedUSWaterPracticeScope(courseKey)) return;
+  const query = new URLSearchParams(search);
+  if (query.has("province") || query.getAll("country").length !== 1 || query.getAll("state").length !== 1
+    || query.getAll("stream").length > 1) return;
+  const { state } = readUSStudyContext(search);
+  const stream = query.get("stream") ?? "water-treatment";
+  if (!state || state.code !== statePracticeBank(courseKey)?.stateCode
+    || (stream !== "water-treatment" && stream !== "water-distribution")) return;
+  return { course: courseKey, country: "US", state: state.code, stream } as const;
 }

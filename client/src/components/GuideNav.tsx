@@ -8,7 +8,7 @@ import {
 } from "@/lib/guideRegistry";
 import { useGuideProgress } from "@/hooks/useGuideProgress";
 import { guideUnit, labLink } from "@/lib/processLabLinks";
-import { guideNavigation } from "@/lib/guideNavigation";
+import { guideNavigation, supplyGuideContext } from "@/lib/guideNavigation";
 import { GUIDE_CHECKS } from "@/lib/guideChecks";
 import GuideStudyRecording from "@/components/GuideStudyRecording";
 import StudyQuestions from "@/components/StudyQuestions";
@@ -46,7 +46,7 @@ export default function GuideNav({ guideId, currentStepId, currentStepLabel, tot
     if (row && active) row.scrollLeft = active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2;
   }, [guideId]);
   const labContext = new URLSearchParams(search);
-  if (isUS) labContext.set("stream", GUIDE_BY_ID[guideId].stream);
+  if (isUS && !supplyGuideContext(originCourse?.courseKey, search)) labContext.set("stream", GUIDE_BY_ID[guideId].stream);
   // A related unit may use a different practice picker. Attribute study and
   // the return link to the original pass when the learner arrived with one.
   const labCourse = originCourse ?? course;
@@ -111,15 +111,19 @@ export function useGuideCourse(
   const { isUS, state, link, originCourse } = guideNavigation(search, typeof window === "undefined" ? undefined : window.location.hostname);
   // Operator stations are shared by the treatment, distribution and collection labs.
   const origin = guideId === "pumping-systems" || guideId === "instrumentation" || guideId === "chemical-feed" ? originCourse : undefined;
-  const stream = origin?.track === "water-distribution" || origin?.track === "wastewater-collection"
-    || origin?.track === "wastewater-treatment" ? origin.track : guide.stream;
-  const [selection, setSelection] = useState(origin?.courseKey ?? "");
+  const supply = supplyGuideContext(originCourse?.courseKey, search);
+  const originTrack = origin && (supply?.stream ?? origin.track);
+  const stream = originTrack === "water-distribution" || originTrack === "wastewater-collection"
+    || originTrack === "wastewater-treatment" ? originTrack : guide.stream;
+  const [selection, setSelection] = useState<string>();
+  const requested = selection ?? origin?.courseKey ?? supply?.course;
   const stateConfig = getStateByCode(state?.code);
   const candidates = !isUS ? [] : stateConfig ? usCatalogueCourses(stateConfig, stream) : sharedUSCourses(stream);
   // A state credential is never inferred from a remembered Ontario or WPI class.
-  const course = isUS ? candidates.find(c => c.courseKey === selection)
+  const course = isUS ? candidates.find(c => c.courseKey === requested)
     : origin?.track === "water-quality" ? origin : getAllCourses().find(c => c.isActive && c.quizPath === getPracticePath(stream, jurisdiction, level));
-  const path = course && (isUS ? usCourseHref(course, "practice", state?.code) : course.quizPath);
+  const returnStream = supply && course?.courseKey === supply.course ? supply.stream : stream;
+  const path = course && (isUS ? usCourseHref(course, "practice", state?.code, returnStream) : course.quizPath);
   const inventory = trpc.quiz.getBankMeta.useQuery(
     { bankKey: course?.questionBankKey ?? "" }, { enabled: !!path, staleTime: 60_000, retry: 1 },
   );

@@ -39,6 +39,7 @@ beforeAll(async () => {
       import Page from '@/pages/ProcessLab';
       import Pumping from '@/pages/PumpingSystems';
       import Process from '@/pages/Process';
+      import Distribution from '@/pages/WaterDistribution';
       import Guides from '@/pages/Guides';
       import Command from '@/pages/IncidentCommand';
       const cache=new QueryClient({defaultOptions:{queries:{retry:false,staleTime:Infinity}}});
@@ -49,7 +50,7 @@ beforeAll(async () => {
       window.refreshAccess=()=>{focusManager.setFocused(false);focusManager.setFocused(true);};
       const Mode=window.labFixture.strict?StrictMode:Fragment;
       function ReplayWitness(){useLayoutEffect(()=>{window.labFixture.replaySetups++;return()=>{window.labFixture.replayCleanups++;};},[]);return null;}
-      root.render(<Mode><ReplayWitness/><trpc.Provider client={client} queryClient={cache}><QueryClientProvider client={cache}><SiteLanguageProvider><Switch><Route path="/pumping" component={Pumping}/><Route path="/process" component={Process}/><Route path="/guides" component={Guides}/><Route path="/command" component={Command}/><Route path="/process-lab" component={Page}/></Switch></SiteLanguageProvider></QueryClientProvider></trpc.Provider></Mode>);
+      root.render(<Mode><ReplayWitness/><trpc.Provider client={client} queryClient={cache}><QueryClientProvider client={cache}><SiteLanguageProvider><Switch><Route path="/pumping" component={Pumping}/><Route path="/process" component={Process}/><Route path="/distribution-guide" component={Distribution}/><Route path="/guides" component={Guides}/><Route path="/command" component={Command}/><Route path="/process-lab" component={Page}/></Switch></SiteLanguageProvider></QueryClientProvider></trpc.Provider></Mode>);
     ` },
     plugins: [{ name: "lab-identity-fixture", setup(builder) {
       builder.onResolve({ filter: /^(?:@\/|\.\/SiteNav$)/ }, args => Object.hasOwn(modules, args.path)
@@ -627,3 +628,32 @@ for (const course of ["class3-water-dist", "qc-opa", "us-class1-water-dist"]) {
     }, 25000);
   }
 }
+
+it.each(["IL", "KS", "MN"])("returns to the %s supply course and selected stream from the process guide", async code => {
+  const key = code.toLowerCase() + "-water-supply";
+  await fixture("normal", `country=US&state=${code}&stream=water-distribution&course=${key}&unit=backflow`, async page => {
+    for (const stream of ["water-distribution", "water-treatment"]) {
+      const route = stream === "water-distribution" ? "/distribution-guide" : "/process";
+      await page.goto(`https://echelonpass.com${route}?country=US&state=${code}&stream=${stream}&course=${key}&resume=1&token=private`);
+      expect(await page.getByRole("combobox", { name: "Practice course" }).inputValue()).toBe(key);
+      const practice = page.locator(".guide-nav__course a");
+      const suffix = stream === "water-distribution" ? "&stream=water-distribution" : "";
+      expect(await practice.getAttribute("href")).toBe(`/us/practice/${key}?country=US&state=${code}${suffix}&source=process-guides`);
+    }
+  });
+});
+
+it.each([
+  ["water-treatment", "backflow", "Study notes", ""],
+  ["water-distribution", "filters", "Study guide", "&stream=water-distribution"],
+  ["water-distribution", "highlift", "Pump station", "&stream=water-distribution"],
+])("returns from a related lab to the original %s practice", async (stream, unit, action, suffix) => {
+  const key = "ks-water-supply";
+  await fixture("normal", `country=US&state=KS&stream=${stream}&course=${key}&unit=${unit}`, async page => {
+    await page.getByRole("link", { name: action, exact: true }).click();
+    const picker = page.getByRole("combobox", { name: "Practice course" });
+    expect(await picker.inputValue()).toBe(key);
+    expect(await page.locator(".guide-nav__course a").getAttribute("href"))
+      .toBe(`/us/practice/${key}?country=US&state=KS${suffix}&source=process-guides`);
+  });
+});

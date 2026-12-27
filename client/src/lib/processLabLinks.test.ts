@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getAllCourses, resolveCourseKey } from "@shared/courseRegistry";
 import { plantFor, unitIds } from "@shared/processLab";
+import { getPracticeGuidePath } from "./practiceResources";
 import { GUIDE_STEPS } from "./guideRegistry";
 import {
   guideSteps,
@@ -197,5 +198,39 @@ describe("3D lab handoffs", () => {
       unit: "filters",
       plant: "water",
     });
+  });
+});
+
+describe("combined water supply feedback", () => {
+  it.each(["IL", "KS", "MN"])("keeps the %s guide and lab on the selected stream and topic", code => {
+    const key = code.toLowerCase() + "-water-supply";
+    const course = resolveCourseKey(key)!;
+    const state = `country=US&state=${code}`;
+    const distribution = state + "&stream=water-distribution";
+    for (const [context, stream, path, label, plant, unit] of [
+      [distribution, "water-distribution", "/distribution-guide", "Backflow", "supply", "backflow"],
+      [distribution, "water-distribution", "/distribution-guide", "Pressure zones", "supply", "zones"],
+      [state, "water-treatment", "/process", "Filtration", "water", "filters"],
+      [distribution, "water-distribution", "/distribution-guide", "Filtration", "water", "filters"],
+      [state, "water-treatment", "/process", "Backflow", "supply", "backflow"],
+    ]) {
+      const search = context + "&token=private&grade=invalid&next=%2Faccount";
+      const guide = new URL(getPracticeGuidePath(course.quizPath, search)!, "https://example.test");
+      const selection = { country: "US", state: code, stream, course: key };
+      expect(guide.pathname).toBe(path);
+      expect(Object.fromEntries(guide.searchParams)).toEqual(stream === "water-distribution" ? { ...selection, resume: "1" } : selection);
+      expect(params(practiceLabLink(search, course, course.quizPath, label))).toEqual({ ...selection, plant, unit });
+    }
+  });
+
+  it("ignores conflicting filters and unrelated banks", () => {
+    const course = resolveCourseKey("ks-water-supply")!;
+    const query = "country=US&state=KS&stream=water-distribution";
+    for (const search of [query + "&province=ON", query + "&state=IL", query + "&country=CA",
+      query + "&stream=water-treatment", "country=US&state=IL&stream=water-distribution"]) {
+      expect(getPracticeGuidePath(course.quizPath, search)).toBe("/process");
+      expect(params(practiceLabLink(search, course, course.quizPath, "Backflow")).stream).toBe("water-treatment");
+    }
+    expect(getPracticeGuidePath("/class1-water", query)).toBe("/process");
   });
 });

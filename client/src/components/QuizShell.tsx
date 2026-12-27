@@ -725,6 +725,7 @@ export default function QuizShell({
   const visual = confirmed && !gate && isCalculation && locale === "en" && !renderQuestionSupplement
     ? practiceVisual(current, correctIdx) : null;
 
+  const guidePath = confirmed && !gate && getPracticeGuidePath(currentPath, search);
   const processLab = confirmed && !gate && practiceLabLink(search, canonicalCourse, currentPath,
     typeof current.topic === "string" ? current.topic : current.module);
 
@@ -942,7 +943,7 @@ export default function QuizShell({
               <div className="practice-resource-actions">
                 {moduleOverviews && <button type="button" onClick={() => openStudyNotes(current.module ?? null)}>{t("quiz.readTopicNotes")}</button>}
                 {formulaLink && <a href={formulaLink} target="_blank" rel="noopener noreferrer">{t("practice.formulaSheet")}</a>}
-                {getPracticeGuidePath(currentPath) && <a href={getPracticeGuidePath(currentPath)!}>{t("guide.process")}</a>}
+                {guidePath && <a href={guidePath}>{t("guide.process")}</a>}
                 {processLab && <a href={processLab} target="_blank" rel="noopener noreferrer">{t("guide.processLab")} <span aria-hidden>↗</span></a>}
                 {relatedLesson && <a href={relatedLesson.href}>{t("guide.equipment")}</a>}
               </div>
