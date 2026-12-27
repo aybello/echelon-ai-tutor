@@ -286,3 +286,39 @@ it("keeps the Canadian pool when a learner opens a recommended equipment lesson"
   expect(html).toContain('href="/equipment-lab?course=wpi-class1-wastewater&amp;country=CA#clarifier"');
   expect(html).not.toContain("token=private");
 });
+
+describe("shared course study actions on the opposite market's host", () => {
+  it.each([
+    ["country=US&state=AK", "echeloninstitute.ca", "country=US&state=AK", true],
+    ["country=CA&province=AB", "echelonpass.com", "province=AB", undefined],
+  ] as const)("opens every recommended practice mode in the dashboard's pool for %s", (market, host, context, expected) => {
+    vi.stubGlobal("window", { location: { hostname: host, host } });
+    try {
+      const key = "wpi-class1-wastewater";
+      state.search = "course=" + key + "&" + market + "&token=ignore";
+      state.view = "study";
+      const filters = ["topic=Pumps+%26+flow", "mode=bookmarked", "mode=low-confidence", "mode=missed"];
+      state.plan = {
+        examType: key, hasData: true, totalMissed: 1, totalBookmarked: 1, totalLowConf: 1,
+        recommendations: ["weak_topic", "bookmarked", "low_confidence", "missed_review"].map((type, i) => ({
+          type, title: type, action: "Study", actionHref: "/" + key + "?" + filters[i],
+        })),
+      };
+      const study = render();
+      state.view = "progress";
+      const html = study + render();
+      expect(state.planQuery).toHaveBeenLastCalledWith({ examType: key, usPractice: expected });
+      expect(html).toContain(`href="/${key}?${context.replaceAll("&", "&amp;")}"`);
+      const links = [...html.matchAll(/href="(\/wpi-class1-wastewater\?[^"]+)"/g)]
+        .map(([, href]) => href.split("?")[1].replaceAll("&amp;", "&"));
+      for (const filter of filters) {
+        const paths = links.filter(query => query.startsWith(filter));
+        expect.soft(paths.length, filter).toBeGreaterThan(0);
+        for (const path of paths) {
+          expect.soft(path).toBe(filter + "&" + context);
+          expect.soft(usPracticeScope(key, path, host)).toBe(expected);
+        }
+      }
+    } finally { vi.unstubAllGlobals(); }
+  });
+});

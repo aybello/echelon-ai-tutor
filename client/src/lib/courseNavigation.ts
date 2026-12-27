@@ -32,8 +32,10 @@ export function dashboardStudyHref(
     // Review queries use the explicitly selected practice pool on either
     // host. The host restriction below still applies to account links.
     const review = new URL(path, "https://echelon.invalid").searchParams;
-    if ((review.get("mode") === "missed" || (review.get("topic")?.trim() && review.get("skill")))
-      && individualCheckoutState(course.productKey, mockStudyState(search))) {
+    const mode = review.get("mode");
+    const studyAction = mode === "missed" || mode === "bookmarked" || mode === "low-confidence"
+      || mode === "standard" || review.get("topic")?.trim() || !review.size;
+    if (studyAction && individualCheckoutState(course.productKey, mockStudyState(search))) {
       return withUSStudyContext(path, course.courseKey, search);
     }
     if (!query.has("state") && !query.has("province") && query.getAll("country").length === 1

@@ -5,7 +5,7 @@ import { appRouter } from "./routers";
 import { getDb } from "./db";
 import { signedHandoff } from "./signedMockHandoff";
 import { readRevisionPlan } from "./revisionPlan";
-import { mockHandoffs, examResults, questionAttempts, productAnalyticsEvents, questions, purchases, purchaseEmailOutbox } from "../drizzle/schema";
+import { bookmarks, mockHandoffs, examResults, questionAttempts, productAnalyticsEvents, questions, purchases, purchaseEmailOutbox } from "../drizzle/schema";
 import { recordPurchaseWithConfirmation, deliverPurchaseEmails } from "./purchaseEmailOutbox";
 import type { TrpcContext } from "./_core/context";
 import { hashAnalyticsEmail } from "./analytics";
@@ -119,14 +119,16 @@ suite("learner reliability with a real database", () => {
   it.each([true, undefined] as const)("only recommends drawable review items after a shared pass expires (US: %s)", async usPractice => {
     const courseKey = "wpi-class1-wastewater";
     const topic = "Synthetic fixed practice";
+    const weak = "Synthetic advanced treatment";
     const learner = `preview-${randomUUID()}@echelon.test`;
     const session = `cs_preview_${randomUUID()}`;
     const numbers = Array.from({ length: 16 }, (_, i) => 990501 + i);
     const account = appRouter.createCaller({ ...ctx, studentEmail: learner });
     const input = { examType: courseKey, usPractice };
-    const record = (questionId: number) => db.insert(questionAttempts).values({
-      examType: courseKey, courseKey, studentEmail: learner, topic, questionId, correct: "no", confidence: "low",
-    });
+    const record = (questionId: number, count = 1) => db.insert(questionAttempts).values(Array.from({ length: count }, () => ({
+      examType: courseKey, courseKey, studentEmail: learner, topic: questionId === numbers[15] ? weak : topic,
+      questionId, correct: "no" as const, confidence: "low" as const,
+    })));
     const check = async (expected: number[], locked: boolean) => {
       for (const reviewMode of ["missed", "low-confidence"] as const) {
         const draw = await account.quiz.getRandomQuestions({ bankKey: courseKey, usPractice, reviewMode });
@@ -134,20 +136,35 @@ suite("learner reliability with a real database", () => {
         expect(draw.total).toBe(expected.length);
         expect(draw.questions.map(q => q.id).sort()).toEqual([...expected].sort());
       }
-      expect.soft(await account.dashboard.studyPlan(input)).toMatchObject({
+      const plan = await account.dashboard.studyPlan(input);
+      expect.soft(plan).toMatchObject({
         totalMissed: expected.length, totalLowConf: expected.length,
       });
+      const saved = await account.quiz.getRandomQuestions({ bankKey: courseKey, usPractice, reviewMode: "bookmarked" });
+      expect(saved.total).toBe((locked ? 1 : 2) + (usPractice ? 0 : 1));
+      expect.soft(plan?.totalBookmarked).toBe(saved.total);
+      const focused = await account.quiz.getRandomQuestions({ bankKey: courseKey, usPractice, topic: weak });
+      expect(focused.total).toBe(locked ? 0 : 1);
+      expect.soft(plan?.recommendations.find(item => item.type === "weak_topic")?.actionHref)
+        .toBe(focused.total ? `/${courseKey}?topic=${encodeURIComponent(weak)}` : undefined);
+      expect.soft(plan?.recommendations.some(item => item.type === "mock_exam")).toBe(false);
       expect.soft(await account.quiz.getMissedQuestions(input)).toEqual({ questionIds: expected, total: expected.length });
     };
     try {
       await db.insert(purchases).values({ email: learner, productKey: courseKey, productName: "Preview fixture",
         amountCAD: 12900, stripeSessionId: session, accessExpiresAt: new Date(Date.now() + 86400000) });
       await db.insert(questions).values(numbers.map(questionNum => ({
-        bankKey: courseKey, questionNum, module: "Practice", topic, question: questionNum === numbers[0] ? "Ontario rules" : `Synthetic item ${questionNum}`,
+        bankKey: courseKey, questionNum, module: "Practice", topic: questionNum === numbers[15] ? weak : topic,
+        question: questionNum === numbers[0] ? "Ontario rules" : `Synthetic item ${questionNum}`,
         options: '["One","Two","Three","Four"]', correctIndex: 0, explanation: "Fixture",
         reviewStatus: "approved" as const,
       })));
-      await record(numbers[15]);
+      // Include unattempted bookmarks, a Canadian-only slot and an off-preview weak topic.
+      await db.insert(bookmarks).values([numbers[0], numbers[1], numbers[15]].map(questionId => ({
+        bankKey: courseKey, questionId, studentEmail: learner,
+      })));
+      // Crossing the mock threshold must not turn an inaccessible weakness into readiness.
+      await record(numbers[15], 50);
       await check([numbers[15]], false);
       await db.update(purchases).set({ accessExpiresAt: new Date(Date.now() - 86400000) })
         .where(eq(purchases.stripeSessionId, session));
@@ -161,6 +178,7 @@ suite("learner reliability with a real database", () => {
         .where(eq(purchases.stripeSessionId, session));
       await check(usPractice ? [numbers[1], numbers[15]] : [numbers[1], numbers[0], numbers[15]], false);
     } finally {
+      await db.delete(bookmarks).where(eq(bookmarks.studentEmail, learner));
       await db.delete(questionAttempts).where(eq(questionAttempts.studentEmail, learner));
       await db.delete(purchases).where(eq(purchases.stripeSessionId, session));
       await db.delete(productAnalyticsEvents).where(eq(productAnalyticsEvents.emailHash, hashAnalyticsEmail(learner)));
