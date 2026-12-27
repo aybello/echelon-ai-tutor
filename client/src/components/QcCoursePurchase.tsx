@@ -5,7 +5,7 @@ import { useReferralCheckout } from "@/components/adoption/ReferralCheckout";
 import { trpc } from "@/lib/trpc";
 import { getActiveIndividualProductByKey, formatProductPrice } from "@shared/products";
 import { getCourseByKey } from "@shared/courseRegistry";
-import { quebecBank } from "@shared/quebecBanks";
+import { quebecBank, quebecPracticeNote } from "@shared/quebecBanks";
 
 /**
  * Quebec keeps its own course identity and never supplies an Ontario province.
@@ -51,7 +51,9 @@ export default function QcCoursePurchase({ courseKey, source = "quebec-catalogue
     : availability.data?.products.some(item => item.key === product.key) === true ? "available" : "unavailable";
   const pending = checkout.isPending || inFlight.current;
   const price = referral.price ?? formatProductPrice(product);
+  const note = quebecPracticeNote(courseKey);
   return <div className="qc-purchase mt-5" data-qc-purchase={courseKey} data-purchase-status={status}>
+    {note && <p lang="fr" className="mb-3 text-sm text-slate-700">{note}</p>}
     <p><strong>{price}</strong> · Paiement unique · Accès de 12 mois à ce cours</p>
     {status === "available" && referral.notice}
     <button type="button" className={`${buttonClass} mt-3`} disabled={status !== "available" || pending || referral.disabled} aria-busy={pending}

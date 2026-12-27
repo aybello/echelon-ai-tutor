@@ -387,7 +387,13 @@ describe("credential boundaries on the registered Quebec workspaces", { timeout:
       await setToken(page, "a"); await screen(page, "Carte TEST-a").waitFor();
       expect(await page.locator("body").textContent()).not.toMatch(/Carte TEST-[bcd]/);
       const reads = rpc.calls.filter(x => x.path === "quiz.getQuestions");
-      expect(reads.every(x => x.input.bankKey === ord.questionBankKey && x.input.previewSurface === "flashcards")).toBe(true);
+      expect(reads.length).toBeGreaterThan(0);
+      expect(reads.every(x => x.input.bankKey === ord.courseKey && x.input.previewSurface === "flashcards")).toBe(true);
+      for (const path of ["quiz.getBankMeta", "quiz.getModuleOverviews"]) {
+        const lookups = rpc.calls.filter(c => c.path === path);
+        expect(lookups.length).toBeGreaterThan(0);
+        expect(lookups.every(c => c.input.bankKey === ord.questionBankKey)).toBe(true);
+      }
       expect(reads.filter(x => x.tag === "c" || x.tag === "d").every(x => x.input.accessToken === undefined)).toBe(true);
     });
   });

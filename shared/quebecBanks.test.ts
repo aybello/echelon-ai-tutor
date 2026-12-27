@@ -35,9 +35,9 @@ describe("Quebec practice banks", () => {
       .toEqual(QUEBEC_PRACTICE_BANKS.map(bank => bank.courseKey).sort());
   });
 
-  it("activates only OPA and ORD, without enabling team assignment", () => {
+  it("activates the ten authorized certificates, without enabling team assignment", () => {
     const courses = getAllCourses().filter(c => c.examFamily === "qc-state");
-    expect(courses.filter(c => c.isActive).map(c => c.courseKey).sort()).toEqual(["qc-opa", "qc-ord"]);
+    expect(courses.filter(c => c.isActive).map(c => c.courseKey).sort()).toEqual(["qc-ocare", "qc-ocare-uv", "qc-odci", "qc-opa", "qc-ord", "qc-oschv", "qc-ost", "qc-otufd", "qc-otund", "qc-ouca"]);
     for (const course of courses) expect(course.teamAssignable).toBe(false);
   });
 
@@ -71,9 +71,14 @@ describe("Quebec practice banks", () => {
   it("keeps Echelon practice settings separate from the official exam facts", () => {
     for (const bank of QUEBEC_PRACTICE_BANKS) {
       const official = QUEBEC_OFFICIAL_EXAM[bank.courseKey];
+      if (!official) {
+        expect(["qc-oschv", "qc-ouca", "qc-odci"]).toContain(bank.courseKey);
+        continue;
+      }
       expect(official.maxQuestions).toBeGreaterThan(official.minQuestions);
       expect(official.passMark).toBe(0.6);
-      expect(QC_PRACTICE_MOCK.count).toBeGreaterThan(official.maxQuestions);
+      expect(official.durationHours).toBe(3);
+      expect(QC_PRACTICE_MOCK).toEqual({ count: 50, duration: 10800, passThreshold: 0.6 });
     }
   });
 

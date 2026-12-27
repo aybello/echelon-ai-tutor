@@ -235,7 +235,7 @@ describe("stripe.createCheckoutSession", () => {
     }));
     const params = mockCreateCheckoutSession.mock.calls[0][0];
     expect(params.payment_intent_data).toEqual({ description: params.line_items[0].price_data.product_data.name });
-    if (currency === "usd" || key === "qc-opa" || key === "qc-ord") expect(params.after_expiration).toBeUndefined();
+    if (currency === "usd" || key.startsWith("qc-")) expect(params.after_expiration).toBeUndefined();
     else expect(params.after_expiration).toEqual({ recovery: { enabled: true, allow_promotion_codes: true } });
   });
 
@@ -250,7 +250,7 @@ describe("stripe.createCheckoutSession", () => {
     expect(mockCreateCheckoutSession).toHaveBeenCalledTimes(1);
   });
 
-  it.each(["qc-opa", "qc-ord"] as const)("rechecks availability on every new checkout for %s instead of supplying an unguarded recovery link", async productKey => {
+  it.each(["qc-opa", "qc-ord", "qc-ost", "qc-otufd", "qc-otund", "qc-oschv", "qc-ouca", "qc-odci", "qc-ocare", "qc-ocare-uv"] as const)("rechecks availability on every new checkout for %s instead of supplying an unguarded recovery link", async productKey => {
     mockGetCommercialAvailability.mockResolvedValueOnce([{ key: productKey, questionCount: 250 }]);
     await appRouter.createCaller(makeCtx()).stripe.createCheckoutSession({ productKey });
     expect(mockCreateCheckoutSession.mock.calls[0][0].after_expiration).toBeUndefined();

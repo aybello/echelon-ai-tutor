@@ -177,9 +177,9 @@ function levelLabel(course: CourseEntry): string {
     : `Class ${course.classLevel}`;
 }
 
-/** /quebec is the marketing page for these two certificates. */
+/** The French landing page can list any released Québec certificate. */
 export function isQuebecLandingActive(): boolean {
-  return getCourseByKey("qc-opa")?.isActive === true && getCourseByKey("qc-ord")?.isActive === true;
+  return getAllCourses().some(course => course.examFamily === "qc-state" && course.isActive);
 }
 
 /** State courses are sold from the released US list, everything else from the shared one. */

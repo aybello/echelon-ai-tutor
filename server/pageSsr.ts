@@ -1,3 +1,4 @@
+import { QUEBEC_PRACTICE_BANKS, quebecBank, quebecPracticeNote } from "../shared/quebecBanks";
 import { publicFaq, publicFaqSchema } from "../shared/publicFaq";
 import { OIT_FORMAT, oitPracticeSummary, OWWCO_OIT_URL } from "../shared/ontarioOit";
 import { preferUSCourseView } from "../shared/usStudyContext";
@@ -187,7 +188,7 @@ function buildOrganizationJsonLd(): string {
 
 function buildPricingJsonLd(): string {
   const prices = Object.entries(INDIVIDUAL_PRICES_CAD)
-    .filter(([key]) => key !== "qc-opa" && key !== "qc-ord")
+    .filter(([key]) => !quebecBank(key))
     .map(([, price]) => price);
   return JSON.stringify([
     {
@@ -242,7 +243,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <p>Echelon covers Ontario OIT and Class 1–4 Water Treatment, Water Distribution and Supply, Wastewater Treatment, and Wastewater Collection. WPI-aligned Class I–IV preparation is also available for Western Canadian candidates and supported US jurisdictions. Ontario <a href="${SITE_URL}/electrician-309a">309A Construction Electrician preparation</a> is also available. Certifying authorities control eligibility, exam content, and certification requirements.</p>
 
       <ul>${REGION_SEO_PAGES.map(region => `<li><a href="${region.path}">${escapeHtml(region.name)} operator exam prep</a></li>`).join("")}
-        ${isQuebecLandingActive() ? '<li><a href="/quebec" lang="fr-CA">Québec – préparation aux examens OPA et ORD</a></li>' : ""}
+        ${isQuebecLandingActive() ? '<li><a href="/quebec" lang="fr-CA">Québec – préparation en eau potable</a></li>' : ""}
       </ul>
       <h2>Free to Start</h2>
       <p>Paid operator courses include 15 free practice questions and 10 AI Tutor messages. OIT learners can also try 50 flashcards and 30 mock-exam questions — no account or credit card required. Full access to paid operator courses requires an Individual Exam Pass for 12 months from successful payment or an assigned team licence. Ontario 309A practice and mock exams are free.</p>
@@ -1253,11 +1254,16 @@ export function injectQuebecPreparationIntoTemplate(template: string, hostname?:
     path: "/quebec",
     hostname,
     title: "Préparation aux examens des opérateurs en eau potable du Québec | Echelon Institute",
-    description: "Questions de pratique en français pour les certificats de qualification des opérateurs en eau potable du Québec : préposé à l'aqueduc (OPA) et réseau de distribution (ORD).",
+    description: "Préparez votre qualification en eau potable au Québec. Questions de pratique en français sur le captage, le traitement et la distribution. Essayez 15 questions par cours.",
     h1: "Préparez l'examen de qualification des opérateurs en eau potable",
     bodyHtml: (active
-      ? `<h2 id="qc-certificats">Choisissez votre certificat</h2><ul><li><a href="${PRODUCT_STUDY_PATHS["qc-opa"].quizPath}">Préposé à l’aqueduc (OPA)</a> — ${INDIVIDUAL_PRICES_CAD["qc-opa"] / 100} $ CA${bankSize("qc-opa", "fr")}</li><li><a href="${PRODUCT_STUDY_PATHS["qc-ord"].quizPath}">Réseau de distribution d’eau potable (ORD)</a> — ${INDIVIDUAL_PRICES_CAD["qc-ord"] / 100} $ CA${bankSize("qc-ord", "fr")}</li></ul><p>Essayez gratuitement 15 questions de pratique par cours. Un paiement unique donne accès au seul cours choisi pendant 12 mois, pour une personne. Chaque cours propose des questions de pratique et un examen blanc en français.</p>`
-      : "<p>En préparation. La mise en ligne des deux parcours de pratique OPA et ORD n’est pas terminée.</p>")
+      ? `<h2 id="qc-certificats">Choisissez votre certificat</h2><ul>${QUEBEC_PRACTICE_BANKS
+        .filter(bank => getCourseByKey(bank.courseKey)?.isActive)
+        .map(({ courseKey, label }) => `<li><a href="${PRODUCT_STUDY_PATHS[courseKey].quizPath}">${escapeHtml(label.replace(/'/g, "’"))}</a> · ${INDIVIDUAL_PRICES_CAD[courseKey] / 100} $ CA${bankSize(courseKey, "fr")}</li>`).join("")}</ul>
+        <p>Essayez gratuitement 15 questions de pratique par cours. Un paiement unique donne accès au seul cours choisi pendant 12 mois, pour une personne.</p>
+        <p>${escapeHtml(quebecPracticeNote("qc-ocare")!)}</p>
+        <p>Les examens blancs sont des exercices indépendants. Leur format peut différer de celui du Ministère.</p>`
+      : "<p>En préparation. Les cours ne sont pas encore accessibles.</p>")
       + "<p>Préparation indépendante. Échelon Institute n’est pas affilié au Ministère.</p>",
   })
     .replace(/<html\b([^>]*)\blang="[^"]*"/, '<html$1lang="fr-CA"')

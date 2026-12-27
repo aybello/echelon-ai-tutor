@@ -78,6 +78,14 @@ const EXPECTED_PRICES: Record<string, number> = {
   // Quebec
   "qc-opa":                  9900,
   "qc-ord":                  9900,
+  "qc-ost": 9900,
+  "qc-otufd": 9900,
+  "qc-otund": 9900,
+  "qc-oschv": 9900,
+  "qc-ouca": 9900,
+  "qc-odci": 9900,
+  "qc-ocare": 9900,
+  "qc-ocare-uv": 9900,
   // United States — now sold natively in USD at $129 (priceCAD mirrors the USD
   // amount; the sale currency is USD via the product's `currency` field).
   "us-class1-water":        12900,

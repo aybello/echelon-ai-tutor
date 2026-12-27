@@ -49,7 +49,7 @@ describe("course-specific interactive navigation", () => {
         expect(getCourseInteractiveHref(course.courseKey, "")).toBeUndefined();
         continue;
       }
-      if (course.courseKey === "qc-opa" || course.courseKey === "qc-ord") {
+      if (course.examFamily === "qc-state") {
         expect(quebecBank(course.courseKey)?.courseKey).toBe(course.courseKey);
         expect(course.quizPath).toBe(`/quebec/pratique/${course.courseKey}`);
         expect(app).toContain('<Route path={"/quebec/pratique/:courseKey"}>{() => <QcBankStudyRoute tool="practice" />}</Route>');

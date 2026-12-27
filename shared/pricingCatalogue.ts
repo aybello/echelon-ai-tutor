@@ -79,6 +79,14 @@ export const INDIVIDUAL_PRICES_CAD: Record<string, number> = {
   ...FLEX_ELIGIBLE_ANNUAL_PRICES_CAD,
   "qc-opa": 9900,
   "qc-ord": 9900,
+  "qc-ost": 9900,
+  "qc-otufd": 9900,
+  "qc-otund": 9900,
+  "qc-oschv": 9900,
+  "qc-ouca": 9900,
+  "qc-odci": 9900,
+  "qc-ocare": 9900,
+  "qc-ocare-uv": 9900,
 };
 
 // ── Teams Flex Course Pass Prices (per pricing band) ─────────────────────────

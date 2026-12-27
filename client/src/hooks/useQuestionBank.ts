@@ -70,18 +70,21 @@ export function useQuestionBank(
   mode: "full" | "lazy" = "full",
   previewSurface?: QuestionBankPreviewSurface,
   qcScope?: QcStudyScope,
+  // Full questions resolve a study course for access. Metadata and notes use
+  // the underlying bank. Québec keeps these two identifiers separate.
+  studyCourseKey: string = bankKey,
 ) {
   const usPractice = usPracticeScope(bankKey, useSearch());
   const [storedAccessToken] = useState<string | undefined>(() => {
     try { return localStorage.getItem("echelon_access_token") ?? undefined; } catch { return undefined; }
   });
   const fullQuery = trpc.quiz.getQuestions.useQuery(
-    { bankKey, accessToken: qcScope ? qcScope.accessToken : storedAccessToken, previewSurface, ...(usPractice && { usPractice }) },
+    { bankKey: studyCourseKey, accessToken: qcScope ? qcScope.accessToken : storedAccessToken, previewSurface, ...(usPractice && { usPractice }) },
     { enabled: mode === "full", staleTime: 0, gcTime: 0, refetchOnMount: "always", retry: 2, retryDelay: 1500,
       ...(qcScope && {
         // Cookie buyers can have identical RPC inputs. Partition the actual query
         // (including its in-flight promise), without adding scope fields on the wire.
-        queryKeyHashFn: () => JSON.stringify(["qc.fullBank", bankKey, previewSurface, qcScope.key]),
+        queryKeyHashFn: () => JSON.stringify(["qc.fullBank", studyCourseKey, bankKey, previewSurface, qcScope.key]),
         placeholderData: undefined, trpc: { abortOnUnmount: true },
       }),
     },

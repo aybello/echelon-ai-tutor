@@ -1,3 +1,4 @@
+import { QUEBEC_PRACTICE_BANKS } from "./quebecBanks";
 /**
  * Echelon Institute — Canonical Course Registry
  *
@@ -3217,44 +3218,25 @@ const REGISTRY: CourseEntry[] = [
   ...operatorCourses("MS", "Mississippi"),
   ...operatorCourses("MO", "Missouri"),
   ...operatorCourses("VT", "Vermont"),
-  {
-      "courseKey": "qc-opa",
-      "displayName": "Préposé à l'aqueduc (OPA), qualification du Québec",
-      "shortName": "QC OPA Aqueduc",
-      "provinceOrRegion": "quebec",
-      "examFamily": "qc-state",
-      "track": "water-distribution",
-      "classLevel": 0,
-      "quizPath": "/quebec/pratique/qc-opa",
-      "mockExamPath": "/quebec/examen/qc-opa",
-      "flashcardPath": "/quebec/cartes/qc-opa",
-      "formulaPath": null,
-      "productKey": "qc-opa",
-      "subscriptionTier": "all-access",
-      "questionBankKey": "qc-opa-aqueduc",
-      "teamAssignable": false,
-      "aliases": [],
-      "isActive": true
-  },
-  {
-      "courseKey": "qc-ord",
-      "displayName": "Réseau de distribution d'eau potable (ORD), qualification du Québec",
-      "shortName": "QC ORD Distribution",
-      "provinceOrRegion": "quebec",
-      "examFamily": "qc-state",
-      "track": "water-distribution",
-      "classLevel": 0,
-      "quizPath": "/quebec/pratique/qc-ord",
-      "mockExamPath": "/quebec/examen/qc-ord",
-      "flashcardPath": "/quebec/cartes/qc-ord",
-      "formulaPath": null,
-      "productKey": "qc-ord",
-      "subscriptionTier": "all-access",
-      "questionBankKey": "qc-ord-distribution",
-      "teamAssignable": false,
-      "aliases": [],
-      "isActive": true
-  },
+  ...QUEBEC_PRACTICE_BANKS.map(({ courseKey, label, certificate, bankKey, track }): CourseEntry => ({
+    courseKey,
+    displayName: `${label}, qualification du Québec`,
+    shortName: certificate === "OPA" ? "QC OPA Aqueduc" : certificate === "ORD" ? "QC ORD Distribution" : `QC ${certificate}`,
+    provinceOrRegion: "quebec",
+    examFamily: "qc-state",
+    track,
+    classLevel: 0,
+    quizPath: `/quebec/pratique/${courseKey}`,
+    mockExamPath: `/quebec/examen/${courseKey}`,
+    flashcardPath: `/quebec/cartes/${courseKey}`,
+    formulaPath: null,
+    productKey: courseKey,
+    subscriptionTier: "all-access",
+    questionBankKey: bankKey,
+    teamAssignable: false,
+    aliases: [],
+    isActive: true,
+  })),
 ];
 
 // ---------------------------------------------------------------------------

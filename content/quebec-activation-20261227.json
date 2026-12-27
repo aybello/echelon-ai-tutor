@@ -1,0 +1,111 @@
+{
+  "releaseKey": "quebec-activation-20261227",
+  "sourceCommit": "51a7a1513569e22328b3f0c293db15d891347e76",
+  "reviewAttribution": "owner-authorized-ai-reviewed:2026-12-27",
+  "packages": [
+    {
+      "id": "ost",
+      "bankKey": "qc-ost-eau-surface",
+      "files": {
+        "config.json": "34b417bf42faf461048376e6867eab7bcefbe6344e741408ad4c7da4c620aaa6",
+        "manifest.json": "1246ba8c3890ae4ac0508121026318069e27668eac04194371cd47a0acba8af4",
+        "REVIEW-RESULT.md": "cd4c97cf98e9fd46c435c4c0ccb0689d898ddb328711a174ee112b8d3f981acc",
+        "source/conceptual.txt": "35685bba4b9b7103066a2a61f1a2bac332ed56e64132add20bcf12ca59ac16cd",
+        "source/calculations.txt": "13480cbb5516606e2bd16d33a8d8c455c93d9f197c12e0796470bb788562a570",
+        "questions/bank-250.json": "7e7e7d93d5c9c1a1629724cb932f3bcd9fe1e2e9c21e07e01ef4e1f34cfc1e96",
+        "overviews.json": "d9daf082661a26749c0cca26223562fbe81b2cf24ede2efe73b953339ef2a197"
+      }
+    },
+    {
+      "id": "otufd",
+      "bankKey": "qc-otufd-souterraine-filtration",
+      "files": {
+        "config.json": "6af80a8e404d31f0bb3caa3e5747fbcc078b66a7f8d6f3687d089eb69d2687e1",
+        "manifest.json": "ecdb018c75c373c4fd980925f3c86edb8cc9a3455e2a31f300f6cefc5d2caf8b",
+        "REVIEW-RESULT.md": "77fadca06fcf46d2057e1a88b1cb1c6cc23c96147c2937eba8aad35e9a12ff95",
+        "source/conceptual.txt": "d1d3e50ace7e3a7c93bdc4beeb6c0b34596a1227b2fbdb0095b75cbe29d6a948",
+        "source/calculations.txt": "69b422c8fcbfd06bcd068484e07fdbf25b8612e446d96713077d26dc4428637b",
+        "questions/bank-250.json": "fce37fb52303a7d7e347a2e34ff779eea780c8fa19ea59f8369e4d2d6788c25c",
+        "overviews.json": "8dce7f88c334090bd58a23ac59274cb21ac60e0281238c509d11845a9d670055"
+      }
+    },
+    {
+      "id": "otund",
+      "bankKey": "qc-otund-souterraine-sans-filtration",
+      "files": {
+        "config.json": "36f64a0e033deb1c069b115f268426cca9b130e7a3e82dd20d380f6c3737b5de",
+        "manifest.json": "29267820accd09499620ff0913fcd12cec9f2c8ed3b7f21658713c39ce3a2144",
+        "REVIEW-RESULT.md": "b92aac8fbfdf242cc800fb8ae56b6cd0d34d5abde359219abf65d19d456c4f64",
+        "source/conceptual.txt": "3023e29f7d597391d1eea31d65287bd0dcabb6c949bdb59427a646d7518136cf",
+        "source/calculations.txt": "1f23736707d08ffd26188d063ee4bdb1c5f89b921ae098a1d55209c96eddb0de",
+        "questions/bank-250.json": "5fae1dd1ddaffbd34a9ecf7d3f5dc7f799dc99afa8a8e0c34f55cc05e89c11ee",
+        "overviews.json": "f130e7596dc041c9ca42f4861608fab281710592a5c8d4344038e877b0077354"
+      }
+    },
+    {
+      "id": "oschv",
+      "bankKey": "qc-oschv-surface-chlore-uv",
+      "files": {
+        "config.json": "c6688680472747ebc41438c5d7a10ca3d4f917ca144c732fce77f1231dd11d97",
+        "manifest.json": "1672ec59ec276dd9ea78092a21f5c60222af87024153a6432414cfaff911fd15",
+        "REVIEW-RESULT.md": "1c847fef90e27fc2e35b8de50176a9d4ed23abf6ffbbe2305d9b4ba83b16b369",
+        "source/conceptual.txt": "cb13c122d22565fa08ce7b5d81b3bc83cd39ef1cb84268b0f14648cc06c5e411",
+        "source/calculations.txt": "9860eb0b53bb9676845ac9ffad8111d14a49e4bbd3c907951868ff7ccbb03872",
+        "questions/bank-250.json": "0736d0ecd4c33c8ce72cb7572ece85ea998ccdd24efbae328fb586928e48ccd7",
+        "overviews.json": "fcba75781d5875a5e07388bf162494fe04fda9ec32eb0564fbe92b5e01d85484"
+      }
+    },
+    {
+      "id": "ouca",
+      "bankKey": "qc-ouca-captage-souterraine",
+      "files": {
+        "config.json": "40e826694f0621c9eeb62cd2840adb184e4dd8b216b3f57ee690717182723019",
+        "manifest.json": "9cf23d0f3ab8a07881a3044c492b9f74b7737c863143d11191821aeeb7c85128",
+        "REVIEW-RESULT.md": "6e8637f56b16c38966598fffea34c396820745690bdd671f937f3452051f32f3",
+        "source/conceptual.txt": "1844828c4a219b0bb23ad40930af2a4d36b0a647f52fa40e3599d078222f5e13",
+        "source/calculations.txt": "538b3eba65e5828fb19243cca6f32e3b58e8f8fd1522d8ea70a2e33423b7d47c",
+        "questions/bank-250.json": "dbbc9b52d118dfd813671322746d43f8379658d8adb49952510e0800495b8133",
+        "overviews.json": "7e9f05968abd8158a6b27a8349d251fa877d30dee5ed12c9ca32504c12ba5535"
+      }
+    },
+    {
+      "id": "odci",
+      "bankKey": "qc-odci-vehicule-citerne",
+      "files": {
+        "config.json": "7aa94679933da872c6ab74448f9f71f86e7f05fd6439758e5f5d69be6621ec81",
+        "manifest.json": "85a9aa77b3164d6bc0f02e10ddff9eccd5c0cc61f25fe7ba0c2c8e9e334cd7de",
+        "REVIEW-RESULT.md": "02b2ae4ad9f6a4d01a3e20ad88255eb4f35442144ad11211a7d2a9d5406e8f3d",
+        "source/conceptual.txt": "5e1d13b3caba533b028dc61f1f2fcf81bb52f6af3ca996eac143317174865345",
+        "source/calculations.txt": "9f4c0250f61d762eb056016fb0562b017054d00b9b54583373b26051a34da3bb",
+        "questions/bank-250.json": "d771d24b13db296fdc9dfaa08604c2ea620439c2893ec2860fa1842f0ecbb555",
+        "overviews.json": "52cc166c51be26f10069aeeb0dd6e3cec47608983f3389a9d9ed28d6778855f6"
+      }
+    },
+    {
+      "id": "ocare",
+      "bankKey": "qc-ocare-captage-reseau-elementaires",
+      "files": {
+        "config.json": "f985aa7dc910fd21fe5128a97fbc2221f82f0f95b2272f36eea1d82fa36ae70d",
+        "manifest.json": "745f8cad33d84ffa83c9a4861d4f4a283211a8b409d2b525b1f6241661bd9e0e",
+        "REVIEW-RESULT.md": "9a7900517e16ab514232e922fca3aea954b0824d44f72a54e0388647c06b8191",
+        "source/conceptual.txt": "91e7517c0a20c667b9fded7f835cea6f675a725bfa9746af117495aae3a80b74",
+        "source/calculations.txt": "a35a4c34a475ac9f50ed2c0b69134009aaab58b7dd65be7257e7721964a31a37",
+        "questions/bank-250.json": "bfc65090267734860ef0ed726ee3e946bc6393aecf7b75f687142fc9a6dceb9d",
+        "overviews.json": "896a2d32d6ef9f0e392d963494ec1add215f16ca4e4b3db8fb624f1dea1490de"
+      }
+    },
+    {
+      "id": "ocare-uv",
+      "bankKey": "qc-ocare-uv-captage-reseau-elementaires-uv",
+      "files": {
+        "config.json": "4b287852d1a69755d82033d6f9aede6d01c7d26b4343e26742bb0ffd572bd4c9",
+        "manifest.json": "ca8ab23d59a090ddf0b695a17bc08c4bf41911997ba8372bf1e258913f555689",
+        "REVIEW-RESULT.md": "5f10cedc1888030b316d4902b7d875e549b2740b6386d4231587ba43a8085b3a",
+        "source/conceptual.txt": "5bded9dbe635012440a518c68f8c6a761dcbbf3a7c9b831cb2806594367f5947",
+        "source/calculations.txt": "809c216cdf76cb9aa03062faa23c8f74e0b1b868be052589be653f3ff3b1868f",
+        "questions/bank-250.json": "1975d6dad681a9144e9802edf385add3ffd09312ac2a376acdcf2830cbb03c0e",
+        "overviews.json": "7da8b80bb9d0858493f78e96580a12b05fa6dd8ea8a7f7ba6c85636050aa2aed"
+      }
+    }
+  ]
+}

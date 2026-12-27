@@ -3,7 +3,7 @@
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { constants, lstatSync, openSync, writeFileSync, fsyncSync, closeSync, realpathSync } from 'node:fs';
-import { ROOT, RELEASE_KEY, ACTOR, COLUMNS, assert, digest, loadPackage, verifyStored, projectStored } from './lib/quebecActivation.mjs';
+import { ROOT, RELEASE_KEY, EXPANSION_KEY, releaseActor, COLUMNS, assert, digest, loadPackage, verifyStored, projectStored } from './lib/quebecActivation.mjs';
 const sqlColumns=COLUMNS.map(k=>'`'+k+'`').join(',');
 export function privateDirectory(directory) {
   assert(realpathSync(directory)===resolve(directory),'Evidence directory must not contain symlinks');
@@ -31,8 +31,13 @@ async function cohort(connection,key,lock=false) {
 async function metadata(connection,keys,lock=false) {
   const [rows]=await connection.execute(`SELECT * FROM question_bank_meta WHERE bankKey IN (${slots(keys)}) ORDER BY bankKey${lock?' FOR UPDATE':''}`,keys);return rows;
 }
-async function snapshots(connection,keys,lock=false) {
-  const [rows]=await connection.execute(`SELECT questionId,releaseKey,bankKey,questionNum,sourceContentVersion,contentHash,payload FROM question_content_snapshots WHERE releaseKey = ? OR bankKey IN (${slots(keys)}) ORDER BY questionId${lock?' FOR UPDATE':''}`,[RELEASE_KEY,...keys]);return rows;
+async function notesForRelease(connection, pkg, keys, lock=false) {
+  if (pkg.releaseKey !== EXPANSION_KEY) return [];
+  const [rows] = await connection.execute(`SELECT bankKey, overviewsJson FROM module_overviews WHERE bankKey IN (${slots(keys)}) ORDER BY bankKey${lock ? ' FOR UPDATE' : ''}`, keys);
+  return rows;
+}
+async function snapshots(connection,keys,releaseKey,lock=false) {
+  const [rows]=await connection.execute(`SELECT questionId,releaseKey,bankKey,questionNum,sourceContentVersion,contentHash,payload FROM question_content_snapshots WHERE releaseKey = ? OR bankKey IN (${slots(keys)}) ORDER BY questionId${lock?' FOR UPDATE':''}`,[releaseKey,...keys]);return rows;
 }
 async function outside(connection,keys) {
   // REPEATABLE READ snapshot plus this transaction's own changes. Concurrent
@@ -46,9 +51,10 @@ async function outside(connection,keys) {
 export async function preflight(connection,pkg) {
   const counts=[];
   for (const bank of pkg.banks) counts.push({bankKey:bank.key,questions:(await cohort(connection,bank.key)).length});
-  const keys=pkg.banks.map(b=>b.key),meta=await metadata(connection,keys),receipts=await snapshots(connection,keys);
-  const empty=counts.every(b=>b.questions===0)&&meta.length===0&&receipts.length===0;
-  return {mode:'read-only-preflight',empty,packageSha256:pkg.packageSha256,counts,metadataCount:meta.length,snapshotCount:receipts.length};
+  const keys=pkg.banks.map(b=>b.key),meta=await metadata(connection,keys),receipts=await snapshots(connection,keys,pkg.releaseKey);
+  const notes = await notesForRelease(connection, pkg, keys);
+  const empty=counts.every(b=>b.questions===0)&&meta.length===0&&receipts.length===0&&notes.length===0;
+  return {mode:'read-only-preflight',empty,packageSha256:pkg.packageSha256,counts,metadataCount:meta.length,snapshotCount:receipts.length,notesCount:notes.length};
 }
 function verifyMeta(pkg,rows) {
   assert(rows.length===pkg.banks.length,'Metadata count mismatch');
@@ -62,20 +68,26 @@ function verifySnapshots(pkg,stored,receipts) {
   const byId=new Map(receipts.map(r=>[r.questionId,r]));
   for (const bank of pkg.banks) for (const row of stored.get(bank.key)) {
     const receipt=byId.get(row.id),source=bank.crosswalk.find(s=>s.questionNum===row.questionNum);
-    assert(receipt && receipt.releaseKey===RELEASE_KEY && receipt.bankKey===bank.key && receipt.questionNum===row.questionNum && Number(receipt.sourceContentVersion)===0,'Snapshot source mismatch');
+    assert(receipt && receipt.releaseKey===pkg.releaseKey && receipt.bankKey===bank.key && receipt.questionNum===row.questionNum && Number(receipt.sourceContentVersion)===0,'Snapshot source mismatch');
     const payload=JSON.parse(receipt.payload);
-    const expected={kind:'additive-insert',before:null,packageSha256:pkg.packageSha256,sourceItemId:source.itemId,inserted:{id:row.id,...projectStored(row),reviewStatus:'approved',reviewedBy:ACTOR,reviewedAt:payload.inserted.reviewedAt}};
+    const expected={kind:'additive-insert',before:null,packageSha256:pkg.packageSha256,sourceItemId:source.itemId,inserted:{id:row.id,...projectStored(row),reviewStatus:'approved',reviewedBy:pkg.reviewAttribution,reviewedAt:payload.inserted.reviewedAt}};
     assert(receipt.contentHash===digest(payload) && digest(payload)===digest(expected) && new Date(row.reviewedAt).toISOString()===payload.inserted.reviewedAt,'Snapshot exact payload mismatch');
   }
 }
 /** Testable low-level transaction. CLI reloads and pins all source bytes before entry. */
 export async function transact(connection,pkg,{beforeCommit}={}) {
   assert(typeof beforeCommit==='function','Durable private receipt callback required');
-  assert(pkg.releaseKey===RELEASE_KEY && pkg.reviewAttribution===ACTOR && pkg.total===pkg.banks.reduce((n,b)=>n+b.count,0),'Invalid package envelope');
+  const {releaseKey} = pkg;
+  const actor = releaseActor(releaseKey);
+  if (releaseKey === EXPANSION_KEY) {
+    // Never allow a caller to substitute a smaller or modified expansion.
+    assert(loadPackage(releaseKey).packageSha256 === pkg.packageSha256, 'Unpinned Québec expansion');
+  }
+  assert(pkg.reviewAttribution===actor && pkg.total===pkg.banks.reduce((n,b)=>n+b.count,0),'Invalid package envelope');
   const {packageSha256,...payload}=pkg; assert(digest(payload)===packageSha256,'Package mutated after validation');
   for (const bank of pkg.banks) assert(bank.rows.length===bank.count && digest(bank.rows)===bank.payloadSha256 && bank.crosswalk.length===bank.count,'Invalid package rows');
   const keys=pkg.banks.map(b=>b.key);assert(new Set(keys).size===keys.length,'Duplicate bank keys');
-  const [locks]=await connection.execute('SELECT GET_LOCK(?, 10) AS acquired',[RELEASE_KEY]);assert(Number(locks[0]?.acquired)===1,'Release lock unavailable');
+  const [locks]=await connection.execute('SELECT GET_LOCK(?, 10) AS acquired',[releaseKey]);assert(Number(locks[0]?.acquired)===1,'Release lock unavailable');
   let started=false,commitAttempted=false,committed=false,result,error;
   const cleanupErrors=[];
   try {
@@ -87,54 +99,67 @@ export async function transact(connection,pkg,{beforeCommit}={}) {
     await connection.beginTransaction();started=true;
     const baseline=await outside(connection,keys),stored=new Map();
     for (const bank of pkg.banks) assert((await cohort(connection,bank.key,true)).length===0,'Target questions already exist; reconcile, never overwrite');
-    assert((await metadata(connection,keys,true)).length===0 && (await snapshots(connection,keys,true)).length===0,'Target metadata/snapshots already exist; reconcile, never overwrite');
+    assert((await metadata(connection,keys,true)).length===0 && (await snapshots(connection,keys,releaseKey,true)).length===0,'Target metadata/snapshots already exist; reconcile, never overwrite');
+    assert((await notesForRelease(connection,pkg,keys,true)).length===0, 'Target notes already exist; reconcile, never overwrite');
     await beforeCommit({phase:'empty-target-baseline',packageSha256,banks:keys,questions:[],metadata:[],outside:baseline});
     // Whole-second precision and an explicit UTC session round-trip TIMESTAMP.
     const reviewedAt=new Date(Math.floor(Date.now()/1000)*1000);
     for (const bank of pkg.banks) {
       const fields=[...COLUMNS,'reviewStatus','reviewedBy','reviewedAt'];
-      const values=bank.rows.flatMap(row=>[...COLUMNS.map(k=>row[k]),'approved',ACTOR,reviewedAt]);
+      const values=bank.rows.flatMap(row=>[...COLUMNS.map(k=>row[k]),'approved',actor,reviewedAt]);
       const [insert]=await connection.execute(`INSERT INTO questions (${fields.map(k=>'`'+k+'`').join(',')}) VALUES ${bank.rows.map(()=>`(${slots(fields)})`).join(',')}`,values);
       assert(insert.affectedRows===bank.count,'Question insert count mismatch');
       const rows=verifyStored(bank,await cohort(connection,bank.key,true),'approved');
-      assert(rows.every(row=>row.reviewedBy===ACTOR && Number(row.reviewedEpoch)===reviewedAt.getTime()/1000 && new Date(row.reviewedAt).getTime()===reviewedAt.getTime()),'Review attribution/UTC epoch mismatch');stored.set(bank.key,rows);
+      assert(rows.every(row=>row.reviewedBy===actor && Number(row.reviewedEpoch)===reviewedAt.getTime()/1000 && new Date(row.reviewedAt).getTime()===reviewedAt.getTime()),'Review attribution/UTC epoch mismatch');stored.set(bank.key,rows);
       const snapshotValues=rows.flatMap(row=>{
         const source=bank.crosswalk.find(s=>s.questionNum===row.questionNum);
         assert(source && source.payloadSha256===digest(projectStored(row)),'Source crosswalk mismatch');
-        const payload={kind:'additive-insert',before:null,packageSha256,sourceItemId:source.itemId,inserted:{id:row.id,...projectStored(row),reviewStatus:'approved',reviewedBy:ACTOR,reviewedAt:reviewedAt.toISOString()}};
-        return [RELEASE_KEY,bank.key,row.id,row.questionNum,0,digest(payload),JSON.stringify(payload)];
+        const payload={kind:'additive-insert',before:null,packageSha256,sourceItemId:source.itemId,inserted:{id:row.id,...projectStored(row),reviewStatus:'approved',reviewedBy:pkg.reviewAttribution,reviewedAt:reviewedAt.toISOString()}};
+        return [releaseKey,bank.key,row.id,row.questionNum,0,digest(payload),JSON.stringify(payload)];
       });
       const [snap]=await connection.execute(`INSERT INTO question_content_snapshots (releaseKey,bankKey,questionId,questionNum,sourceContentVersion,contentHash,payload) VALUES ${rows.map(()=>'(?,?,?,?,?,?,?)').join(',')}`,snapshotValues);assert(snap.affectedRows===bank.count,'Snapshot insert count mismatch');
       const [meta]=await connection.execute('INSERT INTO question_bank_meta (bankKey,modules,moduleTargets,formulaLinks,totalQuestions,contentVersion,blueprintVersion,minCalcPerMock,recallTargetPct) VALUES (?,?,NULL,NULL,?,1,1,NULL,NULL)',[bank.key,JSON.stringify(bank.modules),bank.count]);assert(meta.affectedRows===1,'Metadata insert count mismatch');
+      if (releaseKey === EXPANSION_KEY) {
+        const [note] = await connection.execute('INSERT INTO module_overviews (bankKey, overviewsJson) VALUES (?, ?)', [bank.key,bank.overviewsJson]);
+        assert(note.affectedRows===1, 'Notes insert count mismatch');
+      }
+    }
+    if (releaseKey === EXPANSION_KEY) {
+      const storedNotes = await notesForRelease(connection, pkg, keys, true);
+      assert(storedNotes.length === keys.length && pkg.banks.every(b =>
+        storedNotes.find(n => n.bankKey === b.key)?.overviewsJson === b.overviewsJson), 'Study notes readback mismatch');
     }
     for (const bank of pkg.banks) {
       const finalRows=verifyStored(bank,await cohort(connection,bank.key,true),'approved');
-      assert(finalRows.every((row,i)=>row.id===stored.get(bank.key)[i]?.id && row.reviewedBy===ACTOR && Number(row.reviewedEpoch)===reviewedAt.getTime()/1000 && new Date(row.reviewedAt).getTime()===reviewedAt.getTime()),'Final identity/attribution/UTC epoch mismatch');
+      assert(finalRows.every((row,i)=>row.id===stored.get(bank.key)[i]?.id && row.reviewedBy===actor && Number(row.reviewedEpoch)===reviewedAt.getTime()/1000 && new Date(row.reviewedAt).getTime()===reviewedAt.getTime()),'Final identity/attribution/UTC epoch mismatch');
       stored.set(bank.key,finalRows);
     }
-    verifyMeta(pkg,await metadata(connection,keys,true));verifySnapshots(pkg,stored,await snapshots(connection,keys,true));
+    verifyMeta(pkg,await metadata(connection,keys,true));verifySnapshots(pkg,stored,await snapshots(connection,keys,releaseKey,true));
     assert(digest(await outside(connection,keys))===digest(baseline),'Outside-bank inventory changed within transaction snapshot');
     const crosswalk=pkg.banks.flatMap(bank=>bank.crosswalk.map(item=>({...item,bankKey:bank.key,databaseId:stored.get(bank.key).find(row=>row.questionNum===item.questionNum).id})));
-    result={mode:'publish',packageSha256,rows:pkg.total,banks:keys.length,reviewAttribution:ACTOR,reviewedAt:reviewedAt.toISOString(),reviewedEpoch:reviewedAt.getTime()/1000,outside:baseline,crosswalk};
+    result={mode:'publish',packageSha256,rows:pkg.total,banks:keys.length,reviewAttribution:actor,reviewedAt:reviewedAt.toISOString(),reviewedEpoch:reviewedAt.getTime()/1000,outside:baseline,crosswalk};
     await beforeCommit({phase:'verified-before-commit',...result});
     commitAttempted=true;await connection.commit();committed=true;
   } catch(cause) {
     error=cause;
     // Never call rollback or infer failure after an unacknowledged COMMIT.
     if(started&&!commitAttempted)try {await connection.rollback();}catch(cleanup){cleanupErrors.push('rollback: '+cleanup.message);}
-  } finally {try {await connection.execute('SELECT RELEASE_LOCK(?) AS released',[RELEASE_KEY]);}catch(cleanup){cleanupErrors.push('unlock: '+cleanup.message);}}
+  } finally {try {await connection.execute('SELECT RELEASE_LOCK(?) AS released',[releaseKey]);}catch(cleanup){cleanupErrors.push('unlock: '+cleanup.message);}}
   if(error){error.commitOutcome=commitAttempted?'unknown':'not-attempted';error.cleanupErrors=cleanupErrors;throw error;}
   return {...result,commitOutcome:committed?'acknowledged':'not-attempted',cleanupErrors};
 }
 export async function main(argv=process.argv.slice(2)) {
   const args=new Map();for(const arg of argv){const i=arg.indexOf('=');assert(i>0,'Arguments require --name=value');const name=arg.slice(0,i);assert(!args.has(name),'Duplicate argument');args.set(name,arg.slice(i+1));}
-  assert([...args.keys()].every(k=>['--mode','--out','--confirm','--target-sha256'].includes(k)),'Unknown argument');
+  assert([...args.keys()].every(k=>['--mode','--out','--confirm','--target-sha256','--release'].includes(k)),'Unknown argument');
   const mode=args.get('--mode')??'dry-run';assert(['dry-run','preflight','publish'].includes(mode),'Unknown mode');
-  const pkg=loadPackage(),out=resolve(args.get('--out')??'/home/ubuntu/reviews/quebec-activation-2026-12-15/import');
+  const selected = args.get('--release') ?? RELEASE_KEY;
+  const pkg=loadPackage(selected);
+  const defaultOut = selected === RELEASE_KEY ? '/home/ubuntu/reviews/quebec-activation-2026-12-15/import' : '/home/ubuntu/reviews/quebec-activation-2026-12-27/import';
+  const out=resolve(args.get('--out')??defaultOut);
   privateDirectory(out);const realOut=realpathSync(out),realRoot=realpathSync(ROOT);
   assert(realOut!==realRoot&&!realOut.startsWith(realRoot+'/'),'Private artifacts must be outside repository');
   const operation=`${Date.now()}-${process.pid}`;
-  if(mode==='dry-run') {const result={mode,packageSha256:pkg.packageSha256,rows:pkg.total,banks:pkg.banks.map(({rows,crosswalk,...b})=>b),dbConnected:false};privateWrite(resolve(out,`${operation}-dry-run.json`),result);console.log(JSON.stringify({mode,packageSha256:pkg.packageSha256,rows:pkg.total,dbConnected:false}));return;}
+  if(mode==='dry-run') {const result={mode,packageSha256:pkg.packageSha256,rows:pkg.total,banks:pkg.banks.map(({rows,crosswalk,overviewsJson,...b})=>b),dbConnected:false};privateWrite(resolve(out,`${operation}-dry-run.json`),result);console.log(JSON.stringify({mode,packageSha256:pkg.packageSha256,rows:pkg.total,dbConnected:false}));return;}
   const {activeScriptConnection}=await import('./lib/activeScriptConnection.mjs');const target=activeScriptConnection();
   assert(target.external && target.options.ssl?.rejectUnauthorized===true && target.options.ssl?.verifyIdentity===true,'Authoritative verified-TLS target required');
   const identity={host:target.options.host,port:target.options.port,database:target.options.database},targetSha256=digest(identity);

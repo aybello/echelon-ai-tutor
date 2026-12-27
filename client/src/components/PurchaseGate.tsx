@@ -1,3 +1,4 @@
+import { quebecPracticeNote } from "@shared/quebecBanks";
 import { currentSiteLanguage } from "@/lib/siteLanguage";
 // PurchaseGate — checks if the user has purchased a specific exam type
 // If not purchased, shows a paywall overlay with a Stripe checkout CTA
@@ -158,6 +159,7 @@ export default function PurchaseGate({
     { bankKey: bankKey ?? "unknown-course" },
     { enabled: Boolean(bankKey), staleTime: 60_000, retry: 1 },
   );
+  const certificateNote = quebecPracticeNote(productKey ?? "");
   const referral = useReferralCheckout(otherSite ? undefined : productKey, isQuebec || undefined, us);
   const createCheckout = trpc.stripe.createCheckoutSession.useMutation({
     onError: error => referral.onError(error),
@@ -422,6 +424,7 @@ export default function PurchaseGate({
             </a>
           ) : offer.available ? (
             <>
+            {certificateNote && <p lang="fr" className="mb-3 text-sm">{certificateNote}</p>}
             {referral.notice}
             <button
               onClick={handleCheckout}

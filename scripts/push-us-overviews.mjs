@@ -14,7 +14,18 @@ const parse = value => typeof value === "string" ? JSON.parse(value) : value;
 const same = (a, b) => digest(a) === digest(b);
 
 // Quebec banks keep their source under content/qc-banks/<certificate>; notes there are written in French.
-export const QUEBEC_SOURCE_DIRS = Object.freeze({ "qc-opa-aqueduc": "opa", "qc-ord-distribution": "ord" });
+export const QUEBEC_SOURCE_DIRS = Object.freeze({
+  "qc-opa-aqueduc": "opa",
+  "qc-ord-distribution": "ord",
+  "qc-ost-eau-surface": "ost",
+  "qc-otufd-souterraine-filtration": "otufd",
+  "qc-otund-souterraine-sans-filtration": "otund",
+  "qc-oschv-surface-chlore-uv": "oschv",
+  "qc-ouca-captage-souterraine": "ouca",
+  "qc-odci-vehicule-citerne": "odci",
+  "qc-ocare-captage-reseau-elementaires": "ocare",
+  "qc-ocare-uv-captage-reseau-elementaires-uv": "ocare-uv",
+});
 // Ontario banks built with the same tooling keep their source under content/on-banks/<bankKey>.
 export const ONTARIO_SOURCE_KEYS = Object.freeze(["limited-surface-water"]);
 

@@ -11,7 +11,7 @@ import { injectQuebecPreparationIntoTemplate } from "./pageSsr";
 import { getAllUnlockedExamTypes } from "./stripe/products";
 import { prepareAppFallback } from "./staticHead";
 
-const keys = ["qc-opa", "qc-ord"] as const;
+const keys = ["qc-opa", "qc-ord", "qc-ost", "qc-otufd", "qc-otund", "qc-oschv", "qc-ouca", "qc-odci", "qc-ocare", "qc-ocare-uv"] as const;
 const origin = "https://echeloninstitute.ca";
 
 describe.each(keys)("%s individual release", key => {

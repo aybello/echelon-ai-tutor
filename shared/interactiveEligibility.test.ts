@@ -1,10 +1,11 @@
+import { QUEBEC_PRACTICE_BANKS } from "./quebecBanks";
 import { describe, expect, it } from "vitest";
 import { getAllCourses } from "./courseRegistry";
 import { statePracticeBank, US_STATE_PRACTICE_BANKS } from "./pennsylvaniaBanks";
 import { eligibleInteractiveCourseKeys, isInteractiveCourseEligible } from "./interactiveEligibility";
 
 describe("trusted interactive course eligibility", () => {
-  const standaloneKeys = ["qc-opa", "qc-ord", "us-ww-treatment", "us-ww-collection"];
+  const standaloneKeys = [...QUEBEC_PRACTICE_BANKS.map(bank => bank.courseKey), "us-ww-treatment", "us-ww-collection"];
 
   it.each(standaloneKeys)("keeps %s active for practice but ineligible for interactive games", courseKey => {
     expect(isInteractiveCourseEligible(courseKey)).toBe(false);

@@ -1,9 +1,10 @@
+import './qc-expansion-content.test.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, mkdtempSync, mkdirSync, statSync, rmSync, chmodSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ACTOR, ROOT, RELEASE_KEY, COLUMNS, digest, loadPackage, validateRows } from './lib/quebecActivation.mjs';
+import { ACTOR, ROOT, RELEASE_KEY, EXPANSION_KEY, EXPANSION_ACTOR, COLUMNS, digest, loadPackage, validateRows } from './lib/quebecActivation.mjs';
 import { preflight, privateDirectory, privateWrite, transact } from './quebec-activation-release.mjs';
 function sample() {
   const rows=[1,2].map(questionNum=>Object.fromEntries(COLUMNS.map(k=>[k,k==='bankKey'?'test-bank':k==='questionNum'?questionNum:k==='correctIndex'?0:k==='options'?'["A","B","C","D"]':k==='steps'?null:`value-${k}-${questionNum}`])));
@@ -11,10 +12,10 @@ function sample() {
   const payload={releaseKey:RELEASE_KEY,reviewAttribution:ACTOR,total:2,banks:[bank]};return {...payload,packageSha256:digest(payload)};
 }
 class FakeDb {
-  rows=[];meta=[];snapshots=[];sql=[];committed=false;rolledBack=false;outsideChanges=false;corrupt=false;locked=true;failSnapshot=false;failCommit=false;failUnlock=false;failRollback=false;
+  notes=[];rows=[];meta=[];snapshots=[];sql=[];committed=false;rolledBack=false;outsideChanges=false;corrupt=false;locked=true;failSnapshot=false;failCommit=false;failUnlock=false;failRollback=false;
   async beginTransaction(){this.sql.push('BEGIN');}
   async commit(){this.sql.push('COMMIT');this.committed=true;if(this.failCommit)throw new Error('commit reply lost');}
-  async rollback(){this.sql.push('ROLLBACK');if(this.failRollback)throw new Error('rollback failed');this.rows=[];this.meta=[];this.snapshots=[];this.rolledBack=true;}
+  async rollback(){this.sql.push('ROLLBACK');if(this.failRollback)throw new Error('rollback failed');this.notes=[];this.rows=[];this.meta=[];this.snapshots=[];this.rolledBack=true;}
   async execute(sql,args=[]){
     this.sql.push(sql);
     if(sql.includes('GET_LOCK'))return [[{acquired:this.locked?1:0}]];
@@ -22,6 +23,10 @@ class FakeDb {
     if(sql.startsWith('SET SESSION'))return [{affectedRows:0}];
     if(sql.includes('@@session.time_zone'))return [[{timeZone:'+00:00',isolationLevel:'REPEATABLE-READ'}]];
     if(sql.includes('NOT IN'))return [sql.includes('FROM questions')?[{id:1,bankKey:'other',reviewStatus:'approved'},...(this.outsideChanges&&this.rows.length?[{id:2,bankKey:'other',reviewStatus:'approved'}]:[])]:[{bankKey:'other',totalQuestions:1}]];
+    if(sql.startsWith('SELECT bankKey, overviewsJson'))return [this.notes.map(n=>this.corruptNote?{...n,overviewsJson:'{}'}:n)];
+    if(sql.startsWith('INSERT INTO module_overviews ')){
+      this.notes.push({bankKey:args[0],overviewsJson:args[1]});return [{affectedRows:1}];
+    }
     if(sql.startsWith('SELECT id,'))return [this.rows.filter(r=>r.bankKey===args[0]).map(r=>({...r,reviewedEpoch:r.reviewedAt?.getTime()/1000,...(this.corrupt?{question:'corrupted'}:{})}))];
     if(sql.startsWith('SELECT * FROM question_bank_meta'))return [this.meta];
     if(sql.startsWith('SELECT questionId'))return [this.snapshots.filter(r=>r.releaseKey===args[0]||args.slice(1).includes(r.bankKey))];
@@ -117,4 +122,39 @@ test('late target mutation after metadata insert is caught by final cohort resel
   db.execute=async(sql,args)=>{const result=await execute(sql,args);if(sql.startsWith('INSERT INTO question_bank_meta'))db.rows[0].question='late mutation';return result;};
   await assert.rejects(transact(db,sample(),{beforeCommit:()=>{}}));
   assert.equal(db.committed,false);assert.equal(db.rolledBack,true);
+});
+
+test('the expansion has eight isolated banks and 60 French modules', () => {
+  const pkg=loadPackage(EXPANSION_KEY);
+  assert.throws(()=>loadPackage('arbitrary'),/Unknown/);
+  assert.equal(pkg.total,2000);
+  assert.equal(pkg.reviewAttribution,EXPANSION_ACTOR);
+  assert.equal(pkg.banks.reduce((n,b)=>n+Object.keys(JSON.parse(b.overviewsJson)).length,0),60);
+  assert.equal(pkg.banks.flatMap(b=>b.rows.filter(row=>row.isCalc==='yes')).length,550);
+  const existing=new Set(loadPackage().banks.map(b=>b.key));
+  assert.equal(pkg.banks.length,8);
+  for(const b of pkg.banks) {
+    assert(!existing.has(b.key));
+    assert.equal(b.rows.length,250);
+    assert.deepEqual(Object.keys(JSON.parse(b.overviewsJson)).sort(),[...b.modules].sort());
+  }
+});
+test('expansion commits questions, snapshots, metadata and notes together and rejects repeats',async()=>{
+  const db=new FakeDb(),p=loadPackage(EXPANSION_KEY);
+  const result=await transact(db,p,{beforeCommit:async()=>{}});
+  assert.equal(result.commitOutcome,'acknowledged');
+  assert.deepEqual([db.rows.length, db.snapshots.length, db.meta.length, db.notes.length],[2000,2000,8,8]);
+  assert(db.snapshots.every(row=>row.releaseKey===EXPANSION_KEY));
+  assert(db.rows.every(row=>row.reviewedBy===EXPANSION_ACTOR));
+  assert.equal((await preflight(db,p)).empty,false);
+  const dirty=new FakeDb();dirty.notes.push({bankKey:p.banks[0].key,overviewsJson:'{}'});
+  assert.equal((await preflight(dirty,p)).empty,false);
+  await assert.rejects(transact(dirty,p,{beforeCommit:async()=>{}}),/notes already exist/);
+  assert(!dirty.sql.some(q=>q.startsWith('INSERT')));
+});
+test('any loss of study notes during write rolls back all eight courses',async()=>{
+  const db=new FakeDb();db.corruptNote=true;
+  await assert.rejects(transact(db,loadPackage(EXPANSION_KEY),{beforeCommit:async()=>{}}),/notes readback/);
+  assert(db.rolledBack && !db.committed);
+  assert.deepEqual([db.rows.length,db.meta.length,db.notes.length,db.snapshots.length],[0,0,0,0]);
 });
