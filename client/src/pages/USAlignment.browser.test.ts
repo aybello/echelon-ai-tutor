@@ -403,24 +403,37 @@ it.each([
     expect(new URL(page.url()).searchParams.get("stream")).toBe("water-distribution");
   }, "echelonpass.com");
 });
-it("keeps the Missouri finder open and preserves its course at the January transition", async () => {
-  await fixture("/us/states/missouri?stream=water-distribution", 390, async page => {
+it.each([
+  ["water-distribution", 390, "wpi-class2-water-dist", 4],
+  ["water-treatment", 1280, "us-class1-water", 5],
+  ["wastewater-treatment", 390, "wpi-class1-wastewater", 5],
+] as const)("keeps the Missouri finder open and preserves its %s course at the January transition", async (stream, width, grade, count) => {
+  await fixture("/us/states/missouri?stream=" + stream, width, async page => {
     const finder = page.locator("#mock-exams");
     await finder.getByRole("button", { name: /Find a mock exam/ }).click();
     const course = finder.getByRole("combobox", { name: "Course", exact: true });
     const options = course.locator("option");
     const action = finder.locator(".usmf-action");
     expect(await options.count()).toBe(1);
-    expect(await course.inputValue()).toBe("mo-water-distribution");
+    expect(await course.inputValue()).toBe("mo-" + stream);
     const originalHref = await action.getAttribute("href");
+    const preview = finder.locator(".usmf-preview");
+    expect(await preview.innerText()).toContain("100 scored questions and 10 unscored questions");
+    expect(await preview.locator(".usmf-part dd").first().innerText()).toBe("100");
     await page.clock.fastForward(61_000);
-    await course.locator('option[value="wpi-class2-water-dist"]').waitFor({ state: "attached" });
-    expect(await options.count()).toBe(4);
-    expect(await course.inputValue()).toBe("mo-water-distribution");
+    await course.locator('option[value="' + grade + '"]').waitFor({ state: "attached" });
+    expect(await options.count()).toBe(count);
+    expect(await course.inputValue()).toBe("mo-" + stream);
     expect(await action.getAttribute("href")).toBe(originalHref);
-    await course.selectOption("wpi-class2-water-dist");
+    expect(await finder.locator(".usmf-preview").innerText()).toContain("100 scored questions and 10 unscored questions");
+    await course.selectOption(grade);
+    expect(await preview.innerText()).not.toMatch(/general practice/i);
     expect(await finder.locator(".usmf-preview").innerText()).toContain("100 scored · 10 unscored");
     expect(await action.getAttribute("href")).toContain("state=MO");
+    await course.selectOption("mo-" + stream);
+    expect(await action.getAttribute("href")).toBe(originalHref);
+    expect(await preview.locator(".usmf-part dd").first().innerText()).toBe("100");
+    expect(await preview.innerText()).toContain("100 scored questions and 10 unscored questions");
   }, "echelonpass.com", new Date("2027-01-01T05:59:00.000Z"));
 });
 
@@ -1000,7 +1013,6 @@ it.each([
   ["south-dakota", "wastewater-collection", "All classes · Full practice", "100 scored · 10 unscored", "/us/wastewater/collection?state=SD&tab=mock&grade=all"],
   ["south-dakota", "wastewater-collection", "General practice", "General practice covers", "/us/wastewater/collection?state=SD&tab=mock&grade=general"],
   ["michigan", "wastewater-treatment", "Class A · Written", "Part 2", "/us/mock/mi-wastewater-treatment?country=US&state=MI&grade=A"],
-  ["new-york", "water-treatment", "Standard practice", "combines grades", "/us/mock/ny-water-treatment?country=US&state=NY"],
   ["texas", "water-treatment&usProduct=us-texas-class-d-water", "Include multiple-response questions", "Three of the 60", "/us-texas-class-d-water-mock?country=US&state=TX&grade=TX-MIX"],
   ["pennsylvania", "water-treatment", "General practice", "Open 100-question practice", "/us/mock/pa-water-treatment?country=US&state=PA"],
   ["pennsylvania", "water-treatment", "Pennsylvania sitting", "share one four-hour clock", "/us/mock/pa-water-treatment?country=US&state=PA"],
@@ -1012,6 +1024,24 @@ it.each([
     expect(await finder.locator(".usmf-preview").innerText()).toContain(description);
     expect(await finder.locator(".usmf-action").getAttribute("href")).toBe(href);
     expect(await finder.locator(".usmf-action").count()).toBe(1);
+  }, "echelonpass.com");
+}, 30000);
+
+it.each([
+  ["new-york", "water-treatment", "Standard practice", "combines grades", "/us/mock/ny-water-treatment?country=US&state=NY"],
+  ["new-york", "water-distribution", "Standard practice", "combines grades", "/us/mock/ny-water-distribution?country=US&state=NY"],
+  ["vermont", "wastewater-treatment", "Standard practice", "Domestic Grades I–V", "/us/mock/vt-wastewater-treatment?country=US&state=VT"],
+  ["washington", "wastewater-treatment", "General practice", "Ecology approval", "/us/wastewater/treatment?state=WA&tab=mock"],
+])("marks the unverified %s %s exam as independent practice", async (state, stream, label, detail, href) => {
+  await fixture("/us/states/" + state + "?stream=" + stream, 390, async page => {
+    const finder = page.locator("#mock-exams");
+    await finder.getByRole("button", { name: /Find a mock exam/ }).click();
+    expect(await finder.locator(".usmf-scope").innerText()).toContain("Independent practice");
+    expect(await finder.getByLabel("Grade or format").inputValue()).toBe(label);
+    expect(await finder.locator(".usmf-preview").innerText()).toContain(detail);
+    expect(await finder.locator(".usmf-action").getAttribute("href")).toBe(href);
+    await finder.getByLabel("Certification stream").selectOption("wastewater-collection");
+    expect(await finder.getByText("Independent practice.", { exact: true }).count()).toBe(0);
   }, "echelonpass.com");
 }, 30000);
 

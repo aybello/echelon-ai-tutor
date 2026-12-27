@@ -1,3 +1,4 @@
+import { useUSExamSchedule } from "@/hooks/useUSExamSchedule";
 import { bankMockGuidance } from "@/lib/usMockGuidance";
 import { californiaPracticeScoring } from "@/lib/usWastewaterScope";
 import { usesStateMockAccess } from "@shared/stateMockAccess";
@@ -425,7 +426,12 @@ const MichiganWrittenMock = lazy(() => import("./MichiganWrittenMock"));
 export default function MockExamShell(config: MockExamConfig) {
   const search = useSearch();
   const state = mockStudyState(search);
-  const now = new Date();
+  // Keep an issued mock on its original form across midnight, including
+  // parent re-renders. Only an idle setup or an explicit new start can switch.
+  const [revision, setRevision] = useState(0);
+  const refreshForm = useCallback(() => setRevision(value => value + 1), []);
+  const selectedAt = useMemo(() => new Date(), [config.productKey, state, revision]);
+  const now = state === "MO" ? selectedAt : new Date();
   const practicePath = withUSStudyContext(config.practicePath, config.productKey, search);
   const params = new URLSearchParams(search);
   const municipalGrade = municipalSelection(config.productKey, params);
@@ -473,10 +479,12 @@ export default function MockExamShell(config: MockExamConfig) {
     examDuration={format?.duration ?? config.examDuration}
     passThreshold={format?.passThreshold ?? config.passThreshold}
     practicePath={practicePath}
-    region={region} />;
+    region={region} formDate={state === "MO" ? selectedAt : undefined} refreshForm={refreshForm} />;
 }
 
 function MockExamWorkspace({
+  formDate,
+  refreshForm,
   title,
   badge,
   metaDescription,
@@ -514,7 +522,7 @@ function MockExamWorkspace({
   scoreExamType: scoreExamTypeProp,
   streamOptions,
   renderQuestionSupplement,
-}: MockExamConfig & { scoredQuestions: number; region?: ReturnType<typeof regionalMockState>; municipalGrade?: MunicipalGrade;
+}: MockExamConfig & { formDate?: Date; refreshForm: () => void; scoredQuestions: number; region?: ReturnType<typeof regionalMockState>; municipalGrade?: MunicipalGrade;
   extendedChoice?: ExtendedState; extended: boolean }) {
   const search = useSearch();
   // The study screens follow the course's own language: a Quebec course is in
@@ -594,8 +602,10 @@ function MockExamWorkspace({
   const price          = selectedStream?.price          ?? priceProp;
   const localPractice = useMemo(() => {
     const state = mockStudyState(search);
-    return usWastewaterMock(productKey, state) ?? wpiWaterMock(productKey, state);
-  }, [productKey, search]);
+    // Never let a query-only navigation move a running draft to a new
+    // regional storage key. Use the same date as the issued form above.
+    return usWastewaterMock(productKey, state, formDate) ?? wpiWaterMock(productKey, state, formDate);
+  }, [productKey, search, formDate]);
   const governedClassIV = blueprintVersion === 2025 && localPractice?.classFourOverride &&
     (productKey === "wpi-class4-wastewater" || productKey === "wpi-class4-water-coll");
   const moduleTargets = governedClassIV ? moduleTargetsProp
@@ -754,8 +764,27 @@ function MockExamWorkspace({
     !hasPaidAccess &&
     answered >= freeQuestionLimit;
 
+  const pendingMissouri = !region && !!formDate;
+  // An OTP refresh briefly masks an in-progress mock as an intro. Wait for
+  // recovery to finish for this exact identity before changing the setup.
+  const [checkedDraft, setCheckedDraft] = useState<string | null>(null);
+  const checkingForm = !!formDate && (!identityRecoveryKey || checkedDraft !== identityRecoveryKey);
+  const idleSetup = pendingMissouri && draftExamState === "intro" && !authLoading && !checkingForm;
+  const nextChange = useUSExamSchedule(idleSetup ? "MO" : undefined);
+  const needsNewForm = useCallback(() => pendingMissouri &&
+    regionalMockState(productKeyProp, "MO") === "MO", [pendingMissouri, productKeyProp]);
+  useEffect(() => {
+    if (idleSetup && !startingRef.current && !nextChange && needsNewForm()) refreshForm();
+  }, [idleSetup, nextChange, needsNewForm, refreshForm, startingRef]);
+
   const startExam = useCallback(async (resume = false) => {
     if (startingRef.current || !currentActorRef.current || !activityActorKey) return;
+    // A background tab can miss its timer. Confirm the updated settings
+    // before issuing a fresh attempt, including a retake from old results.
+    if (needsNewForm()) {
+      refreshForm();
+      return;
+    }
     startingRef.current = true;
     try {
       const form = {
@@ -841,7 +870,7 @@ function MockExamWorkspace({
         toast.error(!french && error instanceof Error ? error.message : t("mock.intro.startFailed"));
       }
     } finally { startingRef.current = false; setMoving(undefined); }
-  }, [transferClaimKey, rpcClient, locale, productKey, usPractice, region, municipalGrade, extended, extendedChoice, EXAM_QUESTIONS, EXAM_DURATION, localPractice, governedClassIV, storedAccessTokenForAccess, showProvinceSelector, selectedProvince, startMock.mutateAsync, activityActorKey, currentActorRef, startingRef, t]);
+  }, [needsNewForm, refreshForm, transferClaimKey, rpcClient, locale, productKey, usPractice, region, municipalGrade, extended, extendedChoice, EXAM_QUESTIONS, EXAM_DURATION, localPractice, governedClassIV, storedAccessTokenForAccess, showProvinceSelector, selectedProvince, startMock.mutateAsync, activityActorKey, currentActorRef, startingRef, t]);
 
   // Earlier WPI wastewater drafts shared a generic storage slot even when
   // issued for a state. Use the receipt only as a transfer routing hint.
@@ -1106,7 +1135,9 @@ function MockExamWorkspace({
       setSaveStatus(legacy ? "guest" : "idle");
       toast.info(legacy ? t("mock.recovery.legacy") : t("mock.recovery.restored"));
     } catch { /* Storage may be unavailable or an old draft invalid. */ } };
-    void restore();
+    void restore().then(() => {
+      if (!cancelled) setCheckedDraft(identityRecoveryKey);
+    });
     return () => { cancelled = true; };
   }, [recoveryKey, identityRecoveryKey, streamOptions, authLoading, activityActorKey, productKeyProp, verifiedRecovery, qc.tokenVersion, qc.denied, currentActorRef, EXAM_DURATION, EXAM_QUESTIONS, municipalGrade, extended, region, localState, user?.email, storedEmailForAccess, selectedAnonymousKey]);
 
@@ -1467,7 +1498,7 @@ function MockExamWorkspace({
 
               {previousAttemptHref && <div style={{ marginBottom: 20, padding: 14, border: "1px solid #CBD5E1", borderRadius: 12, textAlign: "left" }}>
                 <p style={{ margin: "0 0 8px", fontSize: 13, color: "#475569" }}>
-                  A previous attempt is saved in this tab. Its state was not recorded.
+                  A previous attempt is saved separately in this tab.
                   Recover it with its original questions and timer, or start a separate new state attempt below.
                 </p>
                 <Link href={previousAttemptHref} style={{ color: resolvedAccent, fontSize: 14, fontWeight: 700 }}>
@@ -1483,12 +1514,12 @@ function MockExamWorkspace({
               </div>}
               {productKey !== "electrician-309a" && (user || qc.proof || accessData?.hasAccess || storedEmailForAccess || initialAccessToken || transferNotice) && <div className="mb-4">
                 {transferNotice && <p role="status" className="mb-2 text-sm text-slate-700">{transferNotice}</p>}
-                <button className="rounded-xl border border-slate-300 w-full px-3 py-3 text-sm font-semibold text-blue-800" disabled={!!moving || startMock.isPending || !activityActorKey}
+                <button className="rounded-xl border border-slate-300 w-full px-3 py-3 text-sm font-semibold text-blue-800" disabled={checkingForm || !!moving || startMock.isPending || !activityActorKey}
                   onClick={() => void startExam(true)}>{locale === "fr" ? "Reprendre un examen transféré" : "Resume a transferred exam"}</button>
               </div>}
               <button
                 className="mes-start-button"
-                disabled={!!moving || startMock.isPending || !activityActorKey}
+                disabled={checkingForm || !!moving || startMock.isPending || !activityActorKey}
                 onClick={() => startExam()}
                 style={{ width: "100%", padding: "14px 24px", borderRadius: 14, background: `linear-gradient(135deg, ${resolvedAccent}, ${resolvedAccent2})`, color: "#fff", fontWeight: 800, fontSize: 16, border: "none", cursor: "pointer", fontFamily: "inherit" }}
               >

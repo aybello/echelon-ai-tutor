@@ -28,6 +28,7 @@ import { StudyLocaleProvider } from "@/lib/studyLocale";
 import { buildPricingHref, funnelProvince, usCoursePassHref } from "@shared/funnelNavigation";
 import UsQuizOffer from "@/components/UsQuizOffer";
 import { equipmentCourse, lessonLink, planLink } from "@shared/equipmentStudy";
+import { useUSExamSchedule } from "@/hooks/useUSExamSchedule";
 import { readUSStudyContext, withUSStudyContext } from "@shared/usStudyContext";
 import { usPracticeScope } from "@/lib/usPracticeScope";
 import { getStateByCode } from "@shared/usExamRouting";
@@ -329,14 +330,15 @@ export default function QuizShell({
     ? withUSStudyContext(`/dashboard?course=${encodeURIComponent(canonicalCourse.courseKey)}`, canonicalCourse.courseKey, search)
     : undefined;
   const interactiveHref = getCourseInteractiveHref(canonicalCourse?.courseKey, search);
+  const nextExamChange = useUSExamSchedule(usContext.state?.code);
   const localStudy = React.useMemo(() => usContext.state
     ? localStudyLesson(getStateByCode(usContext.state.code), canonicalCourse) : undefined,
-    [canonicalCourse, usContext.state]);
+    [canonicalCourse, usContext.state, nextExamChange]);
   // A dedicated US course carries its own US question bank, so it is named as
   // such. A shared WPI course is only labelled US preparation when the learner
   // actually carries US study context, and stays honest about being shared.
   const missouriGrade = React.useMemo(() => usContext.state?.code === "MO" && canonicalCourse
-    ? missouriMockGrade(canonicalCourse.courseKey, search) : undefined, [canonicalCourse, search, usContext.state?.code]);
+    ? missouriMockGrade(canonicalCourse.courseKey, search) : undefined, [canonicalCourse, search, usContext.state?.code, nextExamChange]);
   const displaySubtitle = missouriGrade
     ? `Missouri ${missouriGrade} · ${canonicalCourse?.examFamily === "us-wpi" ? "US Class I" : "Shared WPI"} preparation · 110-question mock`
     : canonicalCourse?.examFamily === "us-wpi"
