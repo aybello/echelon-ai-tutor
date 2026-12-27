@@ -1,3 +1,4 @@
+import safety from './test-safety.cjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import mysql from 'mysql2/promise';
@@ -7,22 +8,33 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {ACTOR,RELEASE_KEY,COLUMNS,digest} from './lib/allBanksActivation.mjs';
 
-// Explicit opt-in, socket-only, synthetic fixture. Never read a service DSN.
-const socketPath=process.env.LOCAL_MYSQL_SOCKET;
+// Dedicated, pre-provisioned fixture only. Never share a DSN, admin or
+// schema with another suite. The test acquires global locks on this instance.
+const schema=process.env.LOCAL_ALL_BANKS_SCHEMA;
+const adminName=process.env.LOCAL_ALL_BANKS_ADMIN;
+const uuid=process.env.LOCAL_ALL_BANKS_UUID;
 test('real MySQL 8.4.11 publication guard and transaction handoff',{
-  skip:!socketPath?'Requires explicit LOCAL_MYSQL_SOCKET for disposable MySQL 8.4.11':false,
+  skip:!schema&&!adminName&&!uuid&&!process.env.LOCAL_MYSQL_SOCKET
+    ?'Requires a dedicated disposable MySQL 8.4.11 fixture':false,
 },async t=>{
-  assert.match(socketPath,/^\/home\/ubuntu\/reviews\/all-banks-20261212\/mysql8411-local\/[^/]+\.sock$/);
-  const schema=`ech_grl_${process.pid}`,user=`ech_grl_${process.pid}`,password='synthetic-local-only-guard';
-  const admin=await mysql.createConnection({socketPath,user:'root'});
+  safety.assertPreloaded();
+  assert.equal(process.env.ECHELON_TEST_DATABASE,safety.OPT_IN);
+  assert(!process.env.LOCAL_MYSQL_SOCKET,'Use the dedicated loopback fixture');
+  assert.match(schema??'',/^exam_dates_test_[0-9a-f]{32}$/);
+  assert.match(adminName??'',/^ech_banks_admin_[0-9]+$/);
+  assert.match(uuid??'',/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/);
+  const endpoint={host:'127.0.0.1',port:3306,database:schema,multipleStatements:false};
+  const user=`ech_grl_${process.pid}`,password='synthetic-local-only-guard';
+  const admin=await mysql.createConnection({...endpoint,user:adminName,password:'synthetic-local-only-admin'});
+  t.after(()=>admin.end());
   const originalPartial=(await admin.query('SELECT @@global.partial_revokes AS enabled'))[0][0].enabled;
   const dir=mkdtempSync(join(tmpdir(),'echelon-guard-mysql-'));
-  let partialChanged=false,created=false,userCreated=false,writer,rawGuard;
+  let partialChanged=false,userCreated=false,writer,rawGuard;
   const rows=[1,2].map(questionNum=>Object.fromEntries(COLUMNS.map(k=>[k,k==='bankKey'?'test-bank':k==='questionNum'?questionNum:k==='correctIndex'?0:k==='options'?'["A","B","C","D"]':k==='steps'?null:`value-${k}-${questionNum}`])));
   const bank={key:'test-bank',count:2,modules:rows.map(r=>r.module),rows,payloadSha256:digest(rows),crosswalk:rows.map(r=>({itemId:`SOURCE-${r.questionNum}`,questionNum:r.questionNum,payloadSha256:digest(r)}))};
   const payload={releaseKey:RELEASE_KEY,reviewAttribution:ACTOR,total:2,banks:[bank]},pkg={...payload,packageSha256:digest(payload)};
   const original=readFileSync(new URL('./all-banks-activation-release.mjs',import.meta.url),'utf8');
-  const options={socketPath,user,password,database:schema,timezone:'Z',multipleStatements:false};
+  const options={...endpoint,user,password,timezone:'Z'};
   let paused=false,afterUnlock,failSnapshot=false,loseGuard=false;
   const events=[];
   async function load(){
@@ -54,8 +66,9 @@ test('real MySQL 8.4.11 publication guard and transaction handoff',{
   async function counts(){return (await admin.query(`SELECT (SELECT COUNT(*) FROM ${schema}.questions) AS questions,(SELECT COUNT(*) FROM ${schema}.question_content_snapshots) AS snapshots,(SELECT COUNT(*) FROM ${schema}.question_bank_meta) AS metadata`))[0][0];}
   try{
     assert.equal((await admin.query('SELECT VERSION() AS version'))[0][0].version,'8.4.11');
+    assert.equal((await admin.query('SELECT @@server_uuid AS uuid'))[0][0].uuid,uuid);
+    assert.deepEqual((await admin.query('SHOW TABLES'))[0],[]);
     await admin.query('SET GLOBAL partial_revokes=ON');partialChanged=true;
-    await admin.query(`CREATE DATABASE ${schema}`);created=true;
     const columns=COLUMNS.map(k=>'`'+k+'` '+(['questionNum','correctIndex'].includes(k)?'INT':'TEXT'));
     await admin.query(`CREATE TABLE ${schema}.questions(id INT PRIMARY KEY AUTO_INCREMENT,${columns.join(',')},reviewStatus TEXT,reviewedBy TEXT,reviewedAt DATETIME) ENGINE=InnoDB`);
     await admin.query(`CREATE TABLE ${schema}.question_bank_meta(id INT PRIMARY KEY AUTO_INCREMENT,bankKey VARCHAR(64),modules TEXT,moduleTargets TEXT,formulaLinks TEXT,totalQuestions INT,contentVersion INT,blueprintVersion INT,minCalcPerMock INT,recallTargetPct INT)ENGINE=InnoDB`);
@@ -89,8 +102,8 @@ test('real MySQL 8.4.11 publication guard and transaction handoff',{
     });
   }finally{
     rawGuard?.destroy();if(writer)writer.destroy();
-    if(created)await admin.query(`DROP DATABASE ${schema}`);if(userCreated)await admin.query(`DROP USER '${user}'@'localhost'`);
+    if(userCreated)await admin.query(`DROP USER '${user}'@'localhost'`);
     if(partialChanged)await admin.query(`SET GLOBAL partial_revokes=${originalPartial?'ON':'OFF'}`);
-    await admin.end();rmSync(dir,{recursive:true,force:true});
+    rmSync(dir,{recursive:true,force:true});
   }
 });

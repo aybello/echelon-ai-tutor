@@ -17,6 +17,16 @@ The guard rejects nonempty database URLs unless the exact opt-in is present and 
 
 The guard cannot comprehensively control non-Node executables, browser networking, native addons, UDP, alternate client protocols or drivers on other loopback ports, custom runner configs, dynamically loaded secrets, a subprocess that deliberately strips Node options after launch, or hostile test code. In particular, loopback HTTP may be forwarded to an external service and browsers can make requests outside Node's socket guard. Use an OS/container-level network and credential boundary (including browser/child processes) for a strong guarantee; do not run unreviewed or broad tests on a production-connected host. The current guard deliberately rejects the optional `PRACTICE_TEST_MYSQL_SOCKET` integration mode; migrate it to a separately sandboxed server before running it. CI, browser, and database-backed jobs require independent validation in such an isolated environment. No real database connection is made by the safety regression tests.
 
+## Disposable all-banks transaction check
+
+Run `scripts/all-banks-activation-release.mysql.test.mjs` only on a dedicated MySQL 8.4.11 instance created for this test. It takes a global read lock, changes the server's partial revoke setting and tests triggers and rollback. A separate schema on a shared server is unsafe. Use the safety preload above and the disposable database opt-in. The legacy socket and root connection are unsupported.
+
+- Bind only to `127.0.0.1:3306`. Verify ownership of the process and data directory independently. Supply its expected server UUID through `LOCAL_ALL_BANKS_UUID`.
+- Pre-provision an empty `LOCAL_ALL_BANKS_SCHEMA` named `exam_dates_test_` followed by 32 random lowercase hexadecimal digits. Use a disposable `LOCAL_ALL_BANKS_ADMIN` named `ech_banks_admin_` followed by digits and the synthetic password in the fixture. Never supply an application DSN.
+- The fixture admin needs DDL privileges on the empty schema, user and system variable management, and permission to grant the test writer SELECT, INSERT, UPDATE, TRIGGER and RELOAD. Restrict these privileges to the isolated service. Discard the instance and data directory after the run, including after failure.
+
+Run `node --require ./scripts/test-safety.cjs --test scripts/all-banks-activation-release.mysql.test.mjs` with the isolated environment. Expect eight passes and zero skips. Missing configuration skips the fixture. Partial configuration, a different server, another MySQL version or a nonempty schema must fail before any writes.
+
 ## Parallel release checks
 
 The [Quality Gate](../.github/workflows/quality.yml) keeps `validate` as the required result. It waits for content and type checks, the single-worker engine suite, all four Vitest shards, database integration tests, app browser tests and offline preview checks. A failed, cancelled or skipped job blocks that result. The independent privacy check still applies.
