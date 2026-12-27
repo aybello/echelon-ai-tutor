@@ -3,6 +3,7 @@ import { getCourseByKey } from "@shared/courseRegistry";
 import { hostnameFromAuthority, siteForHostname } from "@shared/sitePolicy";
 import { getStateByCode, sharedUSCourses, usCourseHref } from "@shared/usExamRouting";
 import { sharedWpiCheckoutState } from "@shared/funnelNavigation";
+import { wastewaterEdition, wastewaterStreamForProduct, wastewaterStudyHref } from "@shared/wastewaterPaths";
 import { waterPracticeForCourse } from "@shared/usWaterPractice";
 import { mockStudyState } from "@shared/usMockFormat";
 import { withUSStudyContext } from "@shared/usStudyContext";
@@ -23,10 +24,19 @@ export function otpSuccessDestination(next: string, isManager: boolean): string 
   return sanitizeAccountNext(next) || (isManager ? "/team" : "/account");
 }
 
+/** Receipt URLs are hints, never evidence of ownership. Dedicated state
+ * banks already have distinct courses and need no extra state parameter. */
+function receiptState(courseKey: string, state: string | undefined, authority?: string) {
+  if (!state || siteForHostname(hostnameFromAuthority(authority))?.region !== "US") return;
+  const stream = wastewaterStreamForProduct(courseKey);
+  if (stream) return wastewaterEdition(stream, state)?.code;
+  return waterPracticeForCourse(state, courseKey)?.state ?? sharedWpiCheckoutState(courseKey, state, authority);
+}
+
 /** Append only the validated course/state pair, never the checkout or sign-in URL. */
 export function billingStudySuffix(courseKey: string | undefined, state: string | undefined, authority?: string) {
   if (!courseKey || !state) return "";
-  const code = sharedWpiCheckoutState(courseKey, state, authority);
+  const code = receiptState(courseKey, state, authority);
   return code ? "&country=US&state=" + code + "&billingCourse=" + encodeURIComponent(courseKey) : "";
 }
 
@@ -54,6 +64,26 @@ export function sharedWpiStudyLinks(courseKey: string, authority?: string, searc
     flashcardPath: course.flashcardPath ? studyPath(course.flashcardPath) : undefined,
     // Distribution and collection share sheets with treatment courses.
     formulaPath: course.formulaPath ? studyPath(`${course.formulaPath}?course=${encodeURIComponent(courseKey)}`) : undefined,
+  };
+}
+
+/** Called only for a pass already present in the signed learner's account. */
+export function editionStudyLinks(courseKey: string, authority: string | undefined, search: string) {
+  const requested = new URLSearchParams(search).getAll("billingCourse");
+  if (requested.length !== 1 || requested[0] !== courseKey) return;
+  const course = getCourseByKey(courseKey);
+  if (!course?.isActive || course.examFamily !== "us-state" || course.productKey !== courseKey) return;
+  const state = getStateByCode(receiptState(courseKey, mockStudyState(search), authority));
+  if (!state) return;
+  const quizPath = usCourseHref(course, "practice", state.code);
+  const mockPath = usCourseHref(course, "mock", state.code);
+  if (!quizPath || !mockPath) return;
+  const stream = wastewaterStreamForProduct(courseKey);
+  return {
+    quizPath, mockPath,
+    flashcardPath: usCourseHref(course, "flashcards", state.code) ?? undefined,
+    formulaPath: usCourseHref(course, "formula", state.code) ?? undefined,
+    edition: stream ? wastewaterStudyHref(stream, state.code) : undefined,
   };
 }
 
