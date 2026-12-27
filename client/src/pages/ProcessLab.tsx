@@ -26,7 +26,7 @@ import { LabIdentityBoundary } from "@/components/processLab/LabIdentityBoundary
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useGuideProgress, useGuideOverview } from "@/hooks/useGuideProgress";
 import { useT } from "@/lib/siteLanguage";
-import { guideNavigation } from "@/lib/guideNavigation";
+import { guideNavigation, supplyGuideContext } from "@/lib/guideNavigation";
 import { GUIDE_BY_ID } from "@/lib/guideRegistry";
 import { guideSteps, labLink } from "@/lib/processLabLinks";
 import { resolveCourseKey } from "@shared/courseRegistry";
@@ -177,7 +177,7 @@ function Lab({
   const [plant, setPlant] = useState<PathKey>(first);
   const city = isNetwork(plant);
   const context = new URLSearchParams(search);
-  if (city && us)
+  if (city && us && !(plant === "supply" && supplyGuideContext(originCourse?.courseKey, search)))
     context.set(
       "stream",
       plant === "supply" ? "water-distribution" : "wastewater-collection"

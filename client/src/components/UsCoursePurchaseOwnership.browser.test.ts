@@ -59,6 +59,20 @@ describe("US ownership check before purchase", () => {
       expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
     } finally { await page.close(); }
   });
+  it.each([
+    ["water-distribution", "&stream=water-distribution"],
+    ["water-treatment", ""],
+    ["wastewater-collection", ""],
+    ["water-distribution&stream=water-treatment", ""],
+  ])("keeps only an unambiguous combined-course distribution selection on Open (%s)", async (stream, suffix) => {
+    const page = await mount({ data: { hasAccess: true } }, "il-water-supply", "IL", `?state=IL&stream=${stream}&token=private`);
+    try {
+      expect(await page.getByRole("link", { name: /^Open / }).getAttribute("href"))
+        .toBe("/us/practice/il-water-supply?country=US&state=IL" + suffix);
+      expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
+    } finally { await page.close(); }
+  });
+
   it("retries an ownership failure before enabling a deliberate server-priced checkout", async () => {
     const page = await mount({ data: undefined, isLoading: false, isError: true });
     try {
@@ -86,6 +100,19 @@ it.each([
   const page = await mount({ data: { hasAccess: true } }, key, "NY", `?state=NY&stream=${stream}&grade=${grade}&usProduct=${key}`);
   try {
     expect(await page.getByRole("link", { name: /^Open / }).getAttribute("href", { timeout: 4000 })).toBe(expected);
+    expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
+  } finally { await page.close(); }
+});
+
+it.each([
+  [undefined, "?state=KS&stream=water-distribution", ""],
+  ["TX", "?country=US&country=CA&state=TX&stream=water-distribution", "&state=TX"],
+  ["TX", "?country=US&state=TX&stream=water-distribution", "&state=TX&stream=water-distribution"],
+] as const)("limits Texas Class D owned links to matching state context %s %s", async (state, search, suffix) => {
+  const page = await mount({ data: { hasAccess: true } }, "us-texas-class-d-water", state, search);
+  try {
+    expect(await page.getByRole("link", { name: /^Open / }).getAttribute("href"))
+      .toBe("/us-texas-class-d-water?country=US" + suffix);
     expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
   } finally { await page.close(); }
 });

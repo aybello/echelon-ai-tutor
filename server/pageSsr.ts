@@ -3,7 +3,7 @@ import { OIT_FORMAT, oitPracticeSummary, OWWCO_OIT_URL } from "../shared/ontario
 import { preferUSCourseView } from "../shared/usStudyContext";
 import { getCourseSeoContent } from "../shared/courseSeoContent";
 import { courseDiscovery } from "../shared/courseDiscovery";
-import { buildPricingHref } from "../shared/funnelNavigation";
+import { buildPricingHref, courseProvinceHref } from "../shared/funnelNavigation";
 import { usJournal } from "../shared/operatorJournal";
 import { blogPosting } from "../shared/blogPosting";
 import { publicDocumentHost } from "./publicDocumentHost";
@@ -41,7 +41,7 @@ import type { Express, Request, Response } from "express";
 import { WPI_PAGE_COPY, WPI_OFFICIAL_SOURCES } from "../shared/wpiContent";
 import { US_STATE_NAMES } from "../shared/usStateNames";
 import { US_COURSES_META, US_STATE_DIRECTORY_META, usCourseDetailHref, usStateSeo } from "../shared/usStateSeo";
-import { US_STATE_CONFIGS, US_STREAMS, US_RESEARCH_CHECKED_DATE, getUSProgramCoverage, matchedUSCourses, usLocalExamLabel, independentUSPracticeCourses, resolveUSProgram, usCourseHref, type USStateConfig } from "../shared/usExamRouting";
+import { dualStreamWaterState, US_STATE_CONFIGS, US_STREAMS, US_RESEARCH_CHECKED_DATE, getUSProgramCoverage, matchedUSCourses, usLocalExamLabel, independentUSPracticeCourses, resolveUSProgram, usCourseHref, type USStateConfig } from "../shared/usExamRouting";
 import { withRoutePreloads } from "./routePreloads";
 import { usLocalLevels, usProgramSummary, usRegistrationCheck } from "../shared/usProgramSummary";
 import { brandedShell } from "./staticHead";
@@ -53,6 +53,7 @@ import {
   REGION_SEO_PAGES,
   formatCad,
   getCoursesForRegion,
+  getCourseSeoPage,
   isQuebecLandingActive,
   type CourseSeoPage,
   type RegionSeoPage,
@@ -796,15 +797,22 @@ function buildRegionPageMeta(page: RegionSeoPage): PageMeta {
   };
 }
 
-function buildCoursePageMeta(course: CourseSeoPage, usOffer?: EchelonProduct): PageMeta {
+function buildCoursePageMeta(course: CourseSeoPage, usOffer?: EchelonProduct, search = ""): PageMeta {
   const cents = usOffer ? productUnitAmountCents(usOffer) : course.priceCAD;
   const currency = usOffer ? "USD" : courseCurrencyCode(course);
   const label = usOffer ? formatProductPrice(usOffer) : formatCoursePrice(course);
   const us = currency === "USD";
   const { title, description, guidance } = courseDiscovery(course, us);
   const example = getCourseSeoContent(course.courseKey);
+  // The combined water bank can represent either stream. Rebuild links from
+  // the validated practice route, never from the incoming query string.
+  const preview = us && search && dualStreamWaterState(course.courseKey)
+    ? courseProvinceHref(course.quizPath, course.courseKey, null, search) : undefined;
+  const practiceSearch = new URLSearchParams(preview?.split("?")[1]);
+  const context = practiceSearch.get("stream") === "water-distribution"
+    ? practiceSearch.toString() : us ? "country=US" : "";
   const pricingLink = (us ? SITE_ORIGINS.US : SITE_URL) + buildPricingHref(
-    course.courseKey, course.regionPath === "/canada/ontario" ? "ON" : null, us ? "country=US" : ""
+    course.courseKey, course.regionPath === "/canada/ontario" ? "ON" : null, context
   );
   const count = inventory.countFor(course.courseKey);
   const fullBank = count
@@ -853,7 +861,7 @@ function buildCoursePageMeta(course: CourseSeoPage, usOffer?: EchelonProduct): P
       <h2>Individual Exam Pass</h2>
       <p>${label} ${currency} for one course with 12 months of access from successful payment through a one-time payment. <a href="${escapeHtml(pricingLink)}">View current pricing</a>.</p>
       <h2>Start the Free Preview</h2>
-      <p><a href="${course.quizPath}${us ? "?country=US" : ""}">Try the first 15 questions</a> with no account or credit card required.</p>
+      <p><a href="${course.quizPath}${context ? "?" + escapeHtml(context) : ""}">Try the first 15 questions</a> with no account or credit card required.</p>
       <h2>Certification Requirements</h2>
       <p>${escapeHtml(guidance.text)} <a href="${escapeHtml(guidance.href)}">${escapeHtml(guidance.label)}</a>.</p>
       <p>Echelon provides independent preparation. Only your certifying authority can issue a certificate.</p>
@@ -882,8 +890,9 @@ function buildUSStatePageMeta(state: USStateConfig): PageMeta {
 
 function buildUSStatePageBody(state: USStateConfig, focus: string): string {
   const now = new Date();
-  const detailsLink = (courseKey: string, displayName: string) => {
-    const href = usCourseDetailHref(courseKey, state);
+  const detailsLink = (courseKey: string, displayName: string, stream?: string) => {
+    const distribution = stream === "water-distribution" && dualStreamWaterState(courseKey);
+    const href = usCourseDetailHref(courseKey, state, distribution ? "water-distribution" : undefined);
     return href ? `<a href="${escapeHtml(href)}" aria-label="Course details for ${escapeHtml(displayName)}">Course details</a> | ` : "";
   };
   const body = US_STREAMS.map(stream => {
@@ -896,7 +905,7 @@ function buildUSStatePageBody(state: USStateConfig, focus: string): string {
     // Every listed course uses the same line, whoever writes its exam.
     const choices = [...courses, ...independent].map(course => {
       const grade = usLocalExamLabel(state, course, now);
-      return `<li>${grade ? `<strong>${escapeHtml(grade)}</strong> · ` : ""}${escapeHtml(course.displayName)}: ${detailsLink(course.courseKey, course.displayName)}<a href="${escapeHtml(usCourseHref(course, "practice", state.code)!)}">Practice</a> | <a href="${escapeHtml(usCourseHref(course, "mock", state.code)!)}">Mock exam</a> | <a href="${escapeHtml(usCourseHref(course, "flashcards", state.code)!)}">Flashcards</a></li>`;
+      return `<li>${grade ? `<strong>${escapeHtml(grade)}</strong> · ` : ""}${escapeHtml(course.displayName)}: ${detailsLink(course.courseKey, course.displayName, stream.key)}<a href="${escapeHtml(usCourseHref(course, "practice", state.code, stream.key)!)}">Practice</a> | <a href="${escapeHtml(usCourseHref(course, "mock", state.code)!)}">Mock exam</a> | <a href="${escapeHtml(usCourseHref(course, "flashcards", state.code)!)}">Flashcards</a></li>`;
     });
     const texasWater = state.code === "TX" && (stream.key === "water-treatment" || stream.key === "water-distribution");
     return `<section><h2>${escapeHtml(stream.label)}</h2>
@@ -1105,7 +1114,10 @@ STATIC_PAGE_META.push(
 export function regionalPageMeta(meta: PageMeta, hostname?: string, search = ""): PageMeta {
   const usHost = siteForHostname(hostname)?.region === "US";
   const offer = sharedUSOffers.find(({ course }) => course.path === meta.path);
-  if (offer && preferUSCourseView(search, usHost)) {
+  const course = search && meta.path.startsWith("/courses/") ? getCourseSeoPage(meta.path.slice("/courses/".length)) : undefined;
+  if (course && dualStreamWaterState(course.courseKey)) {
+    meta = buildCoursePageMeta(course, undefined, search);
+  } else if (offer && preferUSCourseView(search, usHost)) {
     meta = buildCoursePageMeta(offer.course, offer.product);
   } else if (usHost && !offer && (meta.path === "/pricing" || meta.path === "/wpi" || meta.path.startsWith("/courses/wpi-"))) {
     // US pricing, WPI discovery and Canadian-only WPI links open the US catalogue.

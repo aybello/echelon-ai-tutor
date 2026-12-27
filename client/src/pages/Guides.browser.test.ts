@@ -1,3 +1,4 @@
+import { getPracticeGuidePath } from "../lib/practiceResources";
 import { chromium, type Browser, type Page } from "@playwright/test";
 import { build } from "esbuild";
 import { afterAll, beforeAll, expect, it } from "vitest";
@@ -233,3 +234,30 @@ it("opens both municipal guides, resumes a network topic and preserves the US st
   expect(Object.fromEntries(query)).toEqual({country:"US",state:"NY",stream:"water-distribution",plant:"supply"});
  });
 },25000);
+
+it.each([
+  ["AK", "wpi-class1-wastewater", "/wpi-class1-wastewater"],
+  ["TX", "tx-wastewater-treatment-c", "/us/practice/tx-wastewater-treatment-c"],
+])("returns from the reading guide to %s %s until the learner changes course", async (state, key, path) => {
+  await fixture(390, async page => {
+    const href = getPracticeGuidePath(path, `country=US&state=${state}&token=ignore`);
+    await page.goto("https://echelonpass.com" + href);
+    const picker = page.getByLabel("Practice course");
+    const practice = page.locator(".guide-nav__course a");
+    expect(await picker.inputValue()).toBe(key);
+    expect(await practice.getAttribute("href")).toBe(`${path}?country=US&state=${state}&source=process-guides&module=Treatment+Process`);
+    await picker.selectOption("");
+    expect(await practice.getAttribute("href")).toBe(`/us/courses?state=${state}&stream=wastewater-treatment`);
+  });
+}, 15000);
+
+it("keeps a fresh US guide choice empty when course hints disagree", async () => {
+  await fixture(1440, async page => {
+    const search = "country=US&state=AK&course=wpi-class1-wastewater";
+    for (const extra of ["", "&state=TX&stream=wastewater-treatment", "&stream=water-treatment",
+      "&stream=wastewater-treatment&course=wpi-class2-wastewater", "&stream=wastewater-treatment&province=BC"]) {
+      await page.goto("https://echelonpass.com/wastewater?" + search + extra);
+      expect(await page.getByLabel("Practice course").inputValue()).toBe("");
+    }
+  });
+}, 15000);

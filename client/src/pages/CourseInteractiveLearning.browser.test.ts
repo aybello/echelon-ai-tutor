@@ -12,6 +12,10 @@ let script: string;
 beforeAll(async () => {
   const result = await build({
     bundle: true,
+    // Each isolated page receives the bundle again. Keep React's development
+    // checks while reducing the script transferred over the browser protocol.
+    minify: true,
+    define: { "process.env.NODE_ENV": '"development"' },
     write: false,
     format: "iife",
     jsx: "automatic",
@@ -145,8 +149,8 @@ async function withCourse(
   const sockets: string[] = [];
   page.on("request", request => requests.push(request.url()));
   page.on("websocket", socket => sockets.push(socket.url()));
-  await page.route("**/*", route => route.abort("blockedbyclient"));
   try {
+    await page.route("**/*", route => route.abort("blockedbyclient"));
     await page.setContent('<!doctype html><html><body><div id="root"></div></body></html>');
     await page.evaluate(({ course, search, responses, startOffline, contentResponses, contentMode, useHttpTransport, initialToken, rejectedCourses }) => {
       const state = window as any;
@@ -643,6 +647,18 @@ describe("CourseInteractiveLearning isolated browser", () => {
       }
       expect(await page.getByText("Synthetic Other question?", { exact: false }).count()).toBe(0);
       expect(await page.getByText(/free preview/i).count()).toBe(0);
+    });
+  });
+
+  it("keeps the shared practice market on the return from games", async () => {
+    const key = "wpi-class1-wastewater";
+    await withCourse(key, { [key]: response("Regional") }, async page => {
+      const back = page.getByRole("link", { name: /back to course practice/i });
+      await back.waitFor();
+      for (const search of ["country=CA", "province=AB", "country=US&state=AK"]) {
+        await page.evaluate(({ key, search }) => (window as any).__setRoute(key, search + "&token=private"), { key, search });
+        await expect.poll(() => back.getAttribute("href")).toBe("/" + key + "?" + search);
+      }
     });
   });
 

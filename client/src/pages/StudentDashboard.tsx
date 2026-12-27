@@ -10,14 +10,15 @@ import { PassedExamShare } from "@/components/adoption/PassedExamShare";
  */
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
+import { usPracticeScope } from "@/lib/usPracticeScope";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { Redirect, useLocation, useSearch } from "wouter";
 import { wastewaterStreamForProduct, wastewaterStudyHref } from "@shared/wastewaterPaths";
 import { dashboardExamResult, safeCurrentDestination, signInHref } from "@shared/funnelNavigation";
 import { notifyIdentityChange } from "@shared/identityChange";
 import SiteNav from "@/components/SiteNav";
-import { withUSStudyContext } from "@shared/usStudyContext";
-import { regionalWpiStudySearch } from "@/lib/courseNavigation";
+import { practiceHref } from "@shared/funnelNavigation";
+import { dashboardStudyHref, regionalWpiStudySearch } from "@/lib/courseNavigation";
 import StudyHomeCard from "@/components/StudyHomeCard";
 import Quick10Button from "@/components/Quick10Button";
 import { isQuick10Eligible, quick10Href } from "@/lib/nextStepHref";
@@ -224,8 +225,9 @@ export default function StudentDashboard() {
     dashboardCourseKey ? { courseKey: dashboardCourseKey, today: studyDay } : undefined,
     { enabled: hasAccess && !!dashboardCourseKey, retry: false },
   );
+  const usPractice = usPracticeScope(dashboardCourseKey ?? undefined, dashboardSearch);
   const revision = trpc.dashboard.revisionPlan.useQuery(
-    { courseKey: dashboardCourseKey ?? "" },
+    { courseKey: dashboardCourseKey ?? "", usPractice },
     { enabled: hasAccess && !!dashboardCourseKey, retry: false, staleTime: 0 },
   );
   const aiSessions = trpc.dashboard.aiSessionHistory.useQuery(undefined, { enabled: hasAccess, retry: false });
@@ -302,7 +304,10 @@ export default function StudentDashboard() {
   }, [requestedResult, selectedCourseKey, authResolved, hasAccess]);
   const openExamResult = (courseKey: string, result: "passed" | "failed") =>
     navigate(`/dashboard?course=${encodeURIComponent(courseKey)}&examResult=${result}`);
-  const studyPlan = trpc.dashboard.studyPlan.useQuery(selectedCourseKey ? { examType: selectedCourseKey } : undefined, { enabled: hasAccess, retry: false });
+  const studyPlan = trpc.dashboard.studyPlan.useQuery(
+    selectedCourseKey || usPractice ? { examType: selectedCourseKey, usPractice } : undefined,
+    { enabled: hasAccess, retry: false },
+  );
   // Unscoped activation chooses the first registered entitlement. A mixed
   // account can have a signed pass there even while studying a normal quiz.
   const activation = trpc.activation.status.useQuery(
@@ -431,12 +436,7 @@ export default function StudentDashboard() {
     ?? (activation.data?.course.courseKey ? resolveCourseKey(activation.data.course.courseKey) : undefined);
   const regionalSearch = regionalWpiStudySearch(focusCourse, dashboardSearch);
   function studyHref(path: string) {
-    if (!regionalSearch || !focusCourse) return path;
-    // Recommendations may point outside this course. Scope only the final
-    // study links, after their mode and topic parameters have been added.
-    const [target] = path.split(/[?#]/, 1);
-    if (target !== focusCourse.quizPath && target !== focusCourse.mockExamPath && target !== "/account") return path;
-    return withUSStudyContext(path, focusCourse.courseKey, regionalSearch);
+    return dashboardStudyHref(path, focusCourse, dashboardSearch, globalThis.window?.location?.host);
   }
   // Topic totals are scoped only by selectedCourseKey, not the primary study
   // focus. Never attach an all-course topic aggregate to one course's quiz.
@@ -545,7 +545,7 @@ export default function StudentDashboard() {
               <h2 className="mt-1 text-lg font-bold text-slate-900">{lesson.title} · {lesson.part}</h2>
               <p className="mt-1 text-sm leading-6 text-slate-600">You answered {lesson.correct} of {lesson.total} correctly in {lesson.topic}. Inspect the highlighted part, try a quick check and practise this topic.</p>
             </div>
-            <a className="inline-flex min-h-11 items-center rounded-lg bg-teal-800 px-4 text-sm font-bold text-white hover:bg-teal-900" href={withUSStudyContext(lesson.href, studyPlan.data?.examType, dashboardSearch)}>Open 3D lesson →</a>
+            <a className="inline-flex min-h-11 items-center rounded-lg bg-teal-800 px-4 text-sm font-bold text-white hover:bg-teal-900" href={practiceHref(lesson.href, studyPlan.data?.examType ?? undefined, dashboardSearch)}>Open 3D lesson →</a>
           </section>
         )}
         <a href="/community" className="mb-5 flex min-h-12 flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-100 bg-blue-50 px-5 py-3 text-blue-900">
@@ -1060,7 +1060,7 @@ export default function StudentDashboard() {
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ color: "#0F172A", fontSize: 12, fontWeight: 700, marginBottom: 2 }}>{rec.title}</div>
                         <div style={{ color: "#5B6B82", fontSize: 11, lineHeight: 1.4 }}>{rec.description}</div>
-                        {rec.lesson && <a className="mt-1 inline-block text-xs font-semibold text-teal-800 underline" href={withUSStudyContext(rec.lesson.href, studyPlan.data?.examType, dashboardSearch)}>Explore {rec.lesson.part} in the lab</a>}
+                        {rec.lesson && <a className="mt-1 inline-block text-xs font-semibold text-teal-800 underline" href={practiceHref(rec.lesson.href, studyPlan.data?.examType ?? undefined, dashboardSearch)}>Explore {rec.lesson.part} in the lab</a>}
                       </div>
                       {rec.actionHref && (
                         <a href={studyHref(rec.actionHref)} style={{ padding: "4px 10px", borderRadius: 6, background: color, color: "#fff", fontSize: 11, fontWeight: 700, textDecoration: "none", flexShrink: 0 }}>{tr("Go", "Aller")}</a>

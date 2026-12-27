@@ -67,7 +67,7 @@ beforeAll(async () => {
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
-async function fixture(path: string, scenario: "loaded" | "hold" | "offline" | "mismatch" | "claim", run: (page: Page) => Promise<void>) {
+async function fixture(path: string, scenario: "loaded" | "hold" | "offline" | "mismatch" | "claim" | "edition", run: (page: Page) => Promise<void>) {
   const page = await browser.newPage({ viewport: { width: 320, height: 844 }, serviceWorkers: "block" });
   page.setDefaultTimeout(5500);
   const errors: string[] = [];
@@ -83,7 +83,7 @@ async function fixture(path: string, scenario: "loaded" | "hold" | "offline" | "
         const paths = decodeURIComponent(new URL(url,location.href).pathname.split("/").pop()!).split(",");
         const owner = w.owner;
         const email = owner + "@example.test";
-        const productKey = owner === "a" ? "us-class1-water" : "us-texas-class-d-water";
+        const productKey = owner === "a" ? (scenario === "edition" ? "abc-water-distribution" : "us-class1-water") : "us-texas-class-d-water";
         const responses = await Promise.all(paths.map(async path => {
           if (path === "teamFlex.myLicences" && scenario === "hold" && owner === "a") {
             await new Promise(resolve => { w.release = resolve; });
@@ -213,3 +213,27 @@ it.each(["offline","mismatch"] as const)("offers recovery instead of an empty ac
     expect(await page.locator("body").innerText()).not.toMatch(/No active passes|Browse Practice Passes|a@example.test|Class I Water Treatment Practice Pass/);
   });
 }, 20000);
+
+it("keeps receipt practice tools inside the card at tablet widths and clears them on account switch", async () => {
+  await fixture("/account?billing=personal&country=US&state=NH&billingCourse=abc-water-distribution", "edition", async page => {
+    const actions = page.locator(".pass-actions");
+    await actions.getByRole("link", { name: /Formulas/ }).waitFor();
+    const links = actions.getByRole("link");
+    expect(await links.count()).toBe(4);
+    for (const href of await links.evaluateAll(items => items.map(item => item.getAttribute("href")))) {
+      expect(href).toContain("abc-water-distribution?country=US&state=NH");
+    }
+    for (const width of [320, 601, 640, 675, 1280]) {
+      await page.setViewportSize({ width, height: 844 });
+      const clipped = await links.evaluateAll(items => items.filter(item => {
+        const card = item.closest(".account-card")!.getBoundingClientRect();
+        const link = item.getBoundingClientRect();
+        return link.right > card.right + 1 || link.left < card.left - 1;
+      }).map(item => item.textContent));
+      expect(clipped, `clipped pass actions at ${width}px`).toEqual([]);
+    }
+    await switchUser(page, false);
+    await page.locator('a[href="/us-texas-class-d-water"]').first().waitFor();
+    expect(await actions.locator('a[href*="state=NH"]').count()).toBe(0);
+  });
+});

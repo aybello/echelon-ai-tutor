@@ -10,6 +10,7 @@ import tailwindcss from "@tailwindcss/vite";
 import superjson from "superjson";
 import { IDENTITY_CHANGE_EVENT_KEY, publishIdentityChange } from "../../../../shared/identityChange";
 import { ceuCourse, publicCeuCourse } from "../../../../server/ceu/catalogue";
+import { newCeuRecord } from "../../../../server/ceu/learningState";
 
 // Real application, router, query cache and Academy views. Only the HTTP RPC peer
 // is synthetic. There is no application server, database, login or customer write.
@@ -38,6 +39,7 @@ const entry = (owner: string, certificate = false) => ({
   ...(certificate ? { certificate: { date: "2026-12-17", score: owner === "a" ? 19 : 17, total: 20 } } : {}),
 });
 class Rpc {
+  records = new Map<string, ReturnType<typeof newCeuRecord>>();
   calls: { path: string; owner: string }[] = [];
   waits = new Map<string, ReturnType<typeof deferred>>();
   hold(path: string, owner: string) {
@@ -52,7 +54,9 @@ class Rpc {
       : path === "ceu.myLearning" ? (owner === "guest" ? [] : [entry(owner), entry(owner, true)])
       : path === "auth.me" || path === "dashboardAuth.me" ? null
       : path === "ceu.course" ? publicCeuCourse(ceuCourse("ceu-basic-safety")!)
-      : path === "ceu.myRecord" ? null
+      : path === "ceu.myRecord" ? this.records.get(owner) ?? null
+      : path === "ceu.save" ? { record: this.records.get(owner) }
+      : path === "ceu.assessment" ? [{ id: "synthetic", prompt: "Synthetic exercise", choices: ["One", "Two", "Three", "Four"] }]
       : path === "stripe.getCommercialAvailability" ? { products: [], courses: [] }
       : path === "stripe.checkAccess" ? { hasAccess: false }
       : path === "commercialAvailability.get" ? { courses: [] } : [];
@@ -136,6 +140,105 @@ it("removes signed-in records when another tab changes to a guest", async () => 
     expect(await page.locator(".academy-record").count()).toBe(0);
     expect(await page.getByRole("button", { name: "Print record", exact: true }).count()).toBe(0);
     expect(rpc.calls.filter(c => c.path === "ceu.myLearning" && c.owner === "guest")).toHaveLength(0);
+  });
+}, 90000);
+
+const player = "/continuing-education/ceu-basic-safety?resume=1";
+const course = ceuCourse("ceu-basic-safety")!;
+function finishedModules() {
+  const record = newCeuRecord(course, "Synthetic Operator", "SYN-001");
+  for (const module of Object.values(record.modules)) module.completedAt = record.updatedAt;
+  return record;
+}
+
+it.each([390, 1280])("hides the printable certificate while the next learner’s draft loads at %ipx", async width => {
+  await fixture("", async (page, other, rpc, context) => {
+    await page.setViewportSize({ width, height: 850 });
+    const graduate = finishedModules();
+    graduate.completion = {
+      id: crypto.randomUUID(), at: graduate.updatedAt, name: graduate.learnerName, operatorNumber: graduate.operatorNumber,
+      courseId: course.key, recordedMinutes: 0, finalScore: 20, finalTotal: 20,
+      statement: "Echelon Institute pilot learning record. No approved CEUs, operator qualification or regulatory recognition awarded.",
+    };
+    rpc.records.set("a", graduate);
+    const draft = finishedModules();
+    draft.learnerName = "Synthetic Candidate";
+    draft.operatorNumber = "SYN-002";
+    draft.assessmentDraft = { attemptId: crypto.randomUUID(), answers: [1], flaggedQuestionIndexes: [0] };
+    rpc.records.set("b", draft);
+
+    // A real certificate read automatically saves a view event. Deliver the old
+    // acknowledgement only after the next learner has resumed the final.
+    const save = rpc.hold("ceu.save", "a");
+    await page.goto(origin + player);
+    await page.locator("#ceu-certificate").waitFor();
+    expect(await page.locator("#ceu-certificate").innerText()).toContain("SYN-001");
+    await save.reached();
+    const identity = rpc.hold("ceu.identity", "b");
+    await switchOwner(other, context, "b");
+    await identity.reached();
+    expect(await page.locator("#ceu-certificate").count()).toBe(0);
+    expect(await page.locator("body").textContent()).not.toContain("SYN-001");
+    const read = rpc.hold("ceu.myRecord", "b");
+    identity.release();
+    await read.reached();
+    expect(await page.locator("#ceu-certificate").count()).toBe(0);
+    read.release();
+    const selected = page.locator('.ceu-exam-question-card input[type="radio"]:checked');
+    await selected.waitFor({ state: "attached" });
+    expect(await page.getByRole("radio", { name: "Two" }).isChecked()).toBe(true);
+    const acknowledgement = page.waitForResponse(response => response.url().includes("/api/trpc/ceu.save"));
+    save.release();
+    expect(await (await acknowledgement).finished()).toBeNull();
+    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+    expect(await page.locator("#ceu-certificate").count()).toBe(0);
+    expect(await page.getByRole("radio", { name: "Two" }).isChecked()).toBe(true);
+    await page.getByRole("button", { name: "Course overview", exact: true }).click();
+    expect(await page.getByRole("button", { name: "Certificate", exact: true }).isDisabled()).toBe(true);
+    expect(rpc.calls.filter(c => c.path === "ceu.save").map(c => c.owner)).toEqual(["a"]);
+  });
+}, 90000);
+
+it("clears a saved exam on persisted history restore without losing the public preview", async () => {
+  await fixture("", async (page, _other, rpc, context) => {
+    const draft = finishedModules();
+    draft.assessmentDraft = { attemptId: crypto.randomUUID(), answers: [1], flaggedQuestionIndexes: [0] };
+    rpc.records.set("a", draft);
+    await page.goto(origin + player);
+    await page.locator('.ceu-exam-question-card input[type="radio"]:checked').waitFor({ state: "attached" });
+    await context.addCookies([{ name: "fixture_academy", value: "guest", url: origin }]);
+    expect(await page.evaluate(() => {
+      window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+      return !document.querySelector(".ceu-exam-question-card");
+    })).toBe(true);
+    await page.getByRole("button", { name: "Open all lessons" }).click();
+    await page.locator(".ceu-lesson-footer").waitFor();
+    expect(rpc.calls.some(c => c.owner === "guest" && c.path === "ceu.identity")).toBe(true);
+    expect(rpc.calls.filter(c => c.owner === "guest" && c.path === "ceu.myRecord")).toHaveLength(0);
+  });
+}, 90000);
+
+it("discards unsaved identifiers and a queued enrolment when the account changes", async () => {
+  await fixture("", async (page, _other, rpc, context) => {
+    await page.goto(origin + player);
+    await page.getByLabel("Your full name").fill("Synthetic Learner");
+    await page.getByLabel("Operator ID").fill("SYN-003");
+    await context.addCookies([{ name: "fixture_academy", value: "b", url: origin }]);
+    const identity = rpc.hold("ceu.identity", "b");
+    const cleared = await page.evaluate(key => {
+      const start = document.querySelector<HTMLButtonElement>(".ceu-enrol-form button");
+      if (!start || start.disabled) throw new Error("Enrolment not ready");
+      start.click();
+      window.dispatchEvent(new StorageEvent("storage", { key, newValue: "b".repeat(32) }));
+      return !document.querySelector(".ceu-enrol-form");
+    }, IDENTITY_CHANGE_EVENT_KEY);
+    expect(cleared).toBe(true);
+    await identity.reached();
+    identity.release();
+    await page.getByLabel("Operator ID").waitFor();
+    expect(await page.getByLabel("Your full name").inputValue()).toBe("");
+    expect(await page.getByLabel("Operator ID").inputValue()).toBe("");
+    expect(rpc.calls.filter(c => c.path === "ceu.start")).toHaveLength(0);
   });
 }, 90000);
 

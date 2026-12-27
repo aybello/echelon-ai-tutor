@@ -7,7 +7,7 @@ const state = vi.hoisted(() => ({
   search: "course=class1-water", tutorError: false, tutorRows: [] as any[],
   revision: [] as unknown[], countdown: null as unknown,
   view: "progress", plan: undefined as unknown,
-  topicQuery: vi.fn(), activationQuery: vi.fn(), focus: "oit", requests: [] as string[],
+  planQuery: vi.fn(), revisionQuery: vi.fn(), topicQuery: vi.fn(), activationQuery: vi.fn(), focus: "oit", requests: [] as string[],
 }));
 vi.mock("react", async importOriginal => {
   const actual = await importOriginal<typeof import("react")>();
@@ -46,8 +46,8 @@ vi.mock("@/lib/trpc", () => ({
             }
             if (namespace === "activation" && options?.enabled !== false) state.activationQuery(input);
             if (procedure === "studyFocus") data = { courseKey: state.focus };
-            if (procedure === "studyPlan") data = state.plan;
-            if (procedure === "revisionPlan") data = state.revision;
+            if (procedure === "studyPlan") { state.planQuery(input); data = state.plan; }
+            if (procedure === "revisionPlan") { state.revisionQuery(input); data = state.revision; }
             if (procedure === "examCountdown") data = state.countdown;
             if (procedure === "aiSessionHistory") data = state.tutorRows;
             if (["dailyActivity", "recentSessions", "courseBreakdown", "difficultyBreakdown"].includes(String(procedure))) data = [];
@@ -61,6 +61,7 @@ vi.mock("@/lib/trpc", () => ({
 }));
 
 import StudentDashboard from "./StudentDashboard";
+import { usPracticeScope } from "@/lib/usPracticeScope";
 const render = () => renderToStaticMarkup(createElement(StudentDashboard));
 
 beforeEach(() => {
@@ -72,6 +73,8 @@ beforeEach(() => {
   state.revision = [];
   state.tutorError = false;
   state.tutorRows = [];
+  state.revisionQuery.mockClear();
+  state.planQuery.mockClear();
   state.topicQuery.mockClear();
   state.activationQuery.mockClear();
   state.requests = [];
@@ -190,6 +193,56 @@ describe("learner dashboard scoped practice and history", () => {
 });
 
 describe("course-specific revision", () => {
+  it("uses distinct US and Canadian revision queries for the same shared bank", () => {
+    const courseKey = "wpi-class1-wastewater";
+    state.search = "course=" + courseKey + "&country=US&state=AK";
+    render();
+    expect(state.revisionQuery).toHaveBeenLastCalledWith({ courseKey, usPractice: true });
+    state.search = "course=" + courseKey + "&province=AB";
+    render();
+    expect(state.revisionQuery).toHaveBeenLastCalledWith({ courseKey, usPractice: undefined });
+  });
+  it.each([
+    ["province=AB", "echelonpass.com", "province=AB", undefined],
+    ["country=CA", "echelonpass.com", "country=CA", undefined],
+    ["country=CA&province=AB", "echelonpass.com", "province=AB", undefined],
+    ["country=US", "echeloninstitute.ca", "country=US", true],
+    ["country=US&state=AK", "echeloninstitute.ca", "country=US&state=AK", true],
+    ["province=NS&country=US&state=AK", "echelonpass.com", "province=NS", undefined],
+  ] as const)("keeps the dashboard and quiz pool aligned for %s on %s", (search, host, hint, usPractice) => {
+    vi.stubGlobal("window", { location: { hostname: host, host } });
+    try {
+      const courseKey = "wpi-class1-wastewater";
+      state.search = "course=" + courseKey + "&" + search;
+      state.revision = [{ topic: "Secondary clarification", concept: "topic", due: true, first: 1, right: 0, mockMisses: 1 }];
+      const html = render();
+      expect(state.revisionQuery).toHaveBeenLastCalledWith({ courseKey, usPractice });
+      expect(state.planQuery).toHaveBeenLastCalledWith({ examType: courseKey, usPractice });
+      const links = [...html.matchAll(/href="(\/wpi-class1-wastewater\?[^"]+revision=[^"]+)"/g)];
+      expect(links.length).toBeGreaterThanOrEqual(3);
+      for (const [, href] of links) {
+        const query = href.split("?")[1].replaceAll("&amp;", "&");
+        expect(query).toContain(hint);
+        expect(usPracticeScope(courseKey, query, host)).toEqual(usPractice);
+      }
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it.each(["AK", "GA"])("keeps the %s catalogue state on the main review action without a custom exam format", code => {
+    vi.stubGlobal("window", { location: { host: "echelonpass.com" } });
+    try {
+      state.search = `course=wpi-class1-wastewater&country=US&state=${code}&token=drop`;
+      state.revision = [{ topic: "Secondary clarification", concept: "topic", due: true, first: 1, right: 0, mockMisses: 0 }];
+      const html = render();
+      expect(html).toContain(`href="/wpi-class1-wastewater?topic=Secondary+clarification&amp;skill=topic&amp;revision=fresh&amp;country=US&amp;state=${code}">Next action`);
+      expect(html).not.toContain("token=drop");
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("links to one fresh calculation with only the valid US context", () => {
     state.search = "course=wpi-class1-wastewater&country=US&state=OR&token=drop";
     state.revision = [{ topic: "Math & flow", concept: "overflow", due: true, first: 5, right: 3, mockMisses: 1 }];
@@ -215,5 +268,57 @@ describe("course-specific revision", () => {
     state.revision = [];
     state.plan = { recommendations: [], totalMissed: 12, latestMock: { score: 100, total: 100 } };
     expect(render()).not.toContain("revision=mock");
+  });
+});
+
+it("keeps the Canadian pool when a learner opens a recommended equipment lesson", () => {
+  const key = "wpi-class1-wastewater";
+  state.search = "course=" + key + "&country=CA&token=private";
+  state.view = "study";
+  state.plan = {
+    examType: key, hasData: true, totalMissed: 1,
+    recommendations: [{
+      type: "weak_topic", title: "Clarification", action: "Practise", actionHref: "/" + key,
+      lesson: { href: "/equipment-lab?course=" + key + "#clarifier", part: "Tank", topic: "Settling", title: "Clarification", correct: 0, total: 1 },
+    }],
+  };
+  const html = render();
+  expect(html).toContain('href="/equipment-lab?course=wpi-class1-wastewater&amp;country=CA#clarifier"');
+  expect(html).not.toContain("token=private");
+});
+
+describe("shared course study actions on the opposite market's host", () => {
+  it.each([
+    ["country=US&state=AK", "echeloninstitute.ca", "country=US&state=AK", true],
+    ["country=CA&province=AB", "echelonpass.com", "province=AB", undefined],
+  ] as const)("opens every recommended practice mode in the dashboard's pool for %s", (market, host, context, expected) => {
+    vi.stubGlobal("window", { location: { hostname: host, host } });
+    try {
+      const key = "wpi-class1-wastewater";
+      state.search = "course=" + key + "&" + market + "&token=ignore";
+      state.view = "study";
+      const filters = ["topic=Pumps+%26+flow", "mode=bookmarked", "mode=low-confidence", "mode=missed"];
+      state.plan = {
+        examType: key, hasData: true, totalMissed: 1, totalBookmarked: 1, totalLowConf: 1,
+        recommendations: ["weak_topic", "bookmarked", "low_confidence", "missed_review"].map((type, i) => ({
+          type, title: type, action: "Study", actionHref: "/" + key + "?" + filters[i],
+        })),
+      };
+      const study = render();
+      state.view = "progress";
+      const html = study + render();
+      expect(state.planQuery).toHaveBeenLastCalledWith({ examType: key, usPractice: expected });
+      expect(html).toContain(`href="/${key}?${context.replaceAll("&", "&amp;")}"`);
+      const links = [...html.matchAll(/href="(\/wpi-class1-wastewater\?[^"]+)"/g)]
+        .map(([, href]) => href.split("?")[1].replaceAll("&amp;", "&"));
+      for (const filter of filters) {
+        const paths = links.filter(query => query.startsWith(filter));
+        expect.soft(paths.length, filter).toBeGreaterThan(0);
+        for (const path of paths) {
+          expect.soft(path).toBe(filter + "&" + context);
+          expect.soft(usPracticeScope(key, path, host)).toBe(expected);
+        }
+      }
+    } finally { vi.unstubAllGlobals(); }
   });
 });

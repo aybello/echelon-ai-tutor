@@ -1,3 +1,4 @@
+import { usCoursePassHref } from "@shared/funnelNavigation";
 import { nyGradePaths } from "@shared/nyGradePractice";
 import { municipalSelection } from "@shared/municipalMock";
 import { wastewaterPaths, wastewaterProductKey, wastewaterPassHref } from "@shared/wastewaterPaths";
@@ -115,6 +116,20 @@ describe("U.S. catalogue by state and stream", () => {
     expect([...html.matchAll(/data-course-key="([^"]+)"/g)].map(match => match[1])).toEqual(
       ["t1", "t2", "t3", "t4", "t5"].map(grade => "ca-water-treatment-" + grade));
     expect(html).not.toContain('class="us-empty"');
+  });
+
+  it.each(["KS", "MN", "IL"])("keeps both %s water supply previews in their selected stream", code => {
+    const key = code.toLowerCase() + "-water-supply";
+    for (const stream of ["water-treatment", "water-distribution"]) {
+      const filters = `state=${code}&stream=${stream}`;
+      const heading = stream === "water-treatment" ? "Water Treatment" : "Water Distribution";
+      expect(renderCourses(filters)).toContain(`class="us-stream-courses"><h2>${heading}</h2>`);
+      const entry = card(renderCourses(`${filters}&usProduct=${key}&token=private`), key);
+      const link = entry.match(/href="([^"]+)"[^>]*>Practice Quiz<\/a>/)?.[1]?.replaceAll("&amp;", "&");
+      const context = `country=US&state=${code}` + (stream === "water-distribution" ? "&stream=water-distribution" : "");
+      expect(link).toBe(`/us/practice/${key}?${context}`);
+      expect(usCoursePassHref(key, link!.split("?")[1])).toBe(`/us/courses?country=US&${filters}&usProduct=${key}#course-prices`);
+    }
   });
 
   it("shows Texas Class D once as a combined course and never under a treatment-only section for distribution", () => {

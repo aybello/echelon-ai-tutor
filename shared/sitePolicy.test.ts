@@ -80,3 +80,13 @@ it("normalizes and allowlists regional discovery context", () => {
   expect(regionalDiscoverySearch("/", "state=TX&stream=water-distribution")).toBe("?state=TX&stream=water-distribution");
   expect(regionalDiscoverySearch("/", "state=bad&stream=bad&next=https://evil.test")).toBe("");
 });
+
+it("keeps independent filters without guessing among duplicate discovery parameters", () => {
+  for (const path of ["/jobs", "/us/jobs", "/blog", "/us/blog"]) {
+    expect(regionalDiscoverySearch(path, "state=TX&state=OR&stream=water-treatment")).toBe("?stream=water-treatment");
+    expect(regionalDiscoverySearch(path, "state=TX&stream=water-treatment&stream=water-distribution")).toBe("?state=TX");
+    expect(regionalDiscoverySearch(path + "?state=TX&state=TX&stream=water-treatment&stream=other")).toBe("");
+  }
+  expect(regionalDiscoverySearch("/us/states/texas", "state=OR&state=NV&stream=water-distribution"))
+    .toBe("?state=TX&stream=water-distribution");
+});

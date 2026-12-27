@@ -82,7 +82,8 @@ async function fixture(result: Result, run: (page: Page) => Promise<void>, share
     return route.abort("blockedbyclient");
   });
   try {
-    await page.goto(`https://otp.fixture.invalid/login/otp?email=${encodeURIComponent(email)}&next=${encodeURIComponent(next)}`);
+    const prefill = email ? `email=${encodeURIComponent(email)}&` : "";
+    await page.goto(`https://otp.fixture.invalid/login/otp?${prefill}next=${encodeURIComponent(next)}`);
     await page.evaluate(({ result, initial }) => {
       const state = window as any;
       for (const [key,value] of Object.entries(initial)) localStorage.setItem(key,String(value));
@@ -116,6 +117,63 @@ async function snapshot(page: Page) {
 }
 
 describe("OTP browser session-kind isolation", () => {
+  it("restores a Flex order after verification on a shared browser without prefilling another email", async () => {
+    const next = "/team?flex_order_id=901&session_id=cs_fixture";
+    const email = "owner@example.test";
+    await fixture({ valid: true, email, isManager: true, examTypes: [], sessionKind: "verified-email" }, async page => {
+      const input = page.locator('input[type="email"]');
+      expect(await input.inputValue()).toBe("");
+      await input.fill(email);
+      const pending = JSON.stringify({ orderId: 901, id: crypto.randomUUID(), fingerprint: "a".repeat(64), expires: Date.now() + 60_000 });
+      await page.evaluate(value => sessionStorage.setItem("echelon.usFlex.attempt", value), pending);
+      await verify(page);
+      await page.getByRole("heading", { name: "You're signed in!" }).waitFor();
+      const state = await snapshot(page);
+      expect(state.requests).toEqual([{ email, locale: "en" }]);
+      expect(state.verifications).toEqual([{ email, code: "314159" }]);
+      expect(state.privateQuery).toBeNull();
+      expect(state.session["echelon.practice.draft"]).toBeUndefined();
+      expect(state.local.echelon_access_token).toBeFalsy();
+      expect(state.local.echelon_subscription_email).toBe(email);
+      expect(JSON.parse(state.session["echelon.usFlex.attempt"])).toEqual(JSON.parse(pending));
+      const destination = page.waitForURL("https://otp.fixture.invalid" + next);
+      await page.evaluate(() => (window as any).__runRedirect());
+      await destination;
+    }, true, next, "");
+  });
+
+  it("preserves a learner’s in-progress mock when renewing the same sign-in", async () => {
+    const email = "learner-b@example.test";
+    const draft = "echelon.mock.v1:class1-water:" + email;
+    await fixture({ valid: true, sessionKind: "verified-email", email, accessToken: "synthetic-new-token", examTypes: ["class1-water"] }, async page => {
+      await page.evaluate(key => {
+        localStorage.setItem("echelon_subscription_email", "stale@example.test");
+        localStorage.setItem("manus-runtime-user-info", JSON.stringify({ email: "  LEARNER-B@example.test " }));
+        sessionStorage.setItem(key, "signed-draft");
+      }, draft);
+      await verify(page);
+      await page.getByRole("heading", { name: "You're signed in!" }).waitFor();
+      const state = await snapshot(page);
+      expect(state.session[draft]).toBe("signed-draft");
+      expect(state.local.echelon_access_token).toBe("synthetic-new-token");
+      expect(state.local.theme).toBe("dark");
+    }, true, "/quiz", email);
+  });
+
+  it("keeps a returning manager on their own Flex order after normal sign-in", async () => {
+    const email = "manager@example.test";
+    const next = "/team?flex_order_id=901&session_id=cs_fixture";
+    await fixture({ valid: true, email, isManager: true, examTypes: [], sessionKind: "verified-email" }, async page => {
+      await verify(page);
+      await page.getByRole("heading", { name: "You're signed in!" }).waitFor();
+      const link = page.getByRole("link", { name: "Go to Team Dashboard" });
+      expect(await link.getAttribute("href")).toBe(next);
+      const destination = page.waitForURL("https://otp.fixture.invalid" + next);
+      await link.click();
+      await destination;
+    }, false, next, email);
+  });
+
   it.each([false,true])("applicant success never writes learner identity or unlock flags (shared browser: %s)", async shared => {
     await fixture(applicant(), async page => {
       await verify(page);
@@ -154,8 +212,17 @@ describe("OTP browser session-kind isolation", () => {
 
   it("replaces a previous learner's token and products for an ordinary learner login", async () => {
     await fixture({valid:true,sessionKind:"verified-email",email:"learner-c@example.test",accessToken:"synthetic-c-token",examTypes:["oit"],isManager:false}, async page => {
+      await page.evaluate(() => {
+        localStorage.removeItem("echelon_subscription_email");
+        localStorage.setItem("manus-runtime-user-info", "unreadable");
+      });
       await verify(page); await page.getByRole("heading", { name: "You're signed in!" }).waitFor();
-      const {local} = await snapshot(page);
+      const {local, session, privateQuery} = await snapshot(page);
+      expect(privateQuery).toBeNull();
+      expect(session["echelon.practice.draft"]).toBeUndefined();
+      expect(local["echelon.question-cache"]).toBeUndefined();
+      expect(local["manus-runtime-user-info"]).toBeUndefined();
+      expect(local.theme).toBe("dark");
       expect(local.echelon_access_token).toBe("synthetic-c-token"); expect(local.echelon_trial_email).toBe("learner-c@example.test");
       expect(local.echelon_subscription_email).toBe("learner-c@example.test"); expect(local.echelon_trial_unlocked).toBe("true");
       expect(JSON.parse(local.echelon_subscription_exam_types)).toEqual(["oit"]); expect(JSON.parse(local.echelon_purchased_products)).toEqual(["oit"]);

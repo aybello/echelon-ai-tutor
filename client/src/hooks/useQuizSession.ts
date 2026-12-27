@@ -515,7 +515,7 @@ export function useQuizSession({
   const [missedIds, setMissedIds] = useState<number[]>([]);
   const { data: missedData, refetch: refetchMissed } =
     trpc.quiz.getMissedQuestions.useQuery(
-      { examType, limit: 50 },
+      { examType, limit: 50, usPractice },
       { ...(qcPaused && { enabled: false }), refetchOnWindowFocus: false },
     );
   const missedCount = missedData?.total ?? 0;

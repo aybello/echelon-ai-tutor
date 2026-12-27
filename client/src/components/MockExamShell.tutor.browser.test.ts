@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { chromium, expect as browserExpect, type Browser, type Page } from "@playwright/test";
+import { chromium, expect as browserExpect, type Browser, type BrowserContext, type Page } from "@playwright/test";
 import { build } from "esbuild";
 import { createRequire } from "node:module";
 import { readFile } from "node:fs/promises";
@@ -7,8 +7,7 @@ import { readFile } from "node:fs/promises";
 // Real React shell + pure helpers/CSS; auth, gates, telemetry and every RPC are
 // in-process synthetic fixtures. No application server, database or model runs.
 let browser: Browser;
-let script: string;
-let css: string;
+let html: string;
 let chatSchema: { parse: (input: unknown) => unknown };
 const mathReply = String.raw`1. **Formula and why**
 
@@ -107,14 +106,15 @@ beforeAll(async () => {
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, args => ({ contents: modules[args.path], loader: "tsx", resolveDir: process.cwd() }));
     } }],
   });
-  script = result.outputFiles.find(file => file.path.endsWith(".js"))!.text;
-  css = result.outputFiles.find(file => file.path.endsWith(".css"))?.text ?? "";
+  const script = result.outputFiles.find(file => file.path.endsWith(".js"))!.text;
+  const bundledCss = result.outputFiles.find(file => file.path.endsWith(".css"))?.text ?? "";
   const require = createRequire(`${process.cwd()}/package.json`);
   const { compile } = createRequire(require.resolve("@tailwindcss/vite"))("@tailwindcss/node");
   const stylesheet = await compile(await readFile("client/src/index.css", "utf8"), {
     base: `${process.cwd()}/client/src`, onDependency() {},
   });
-  css = stylesheet.build(["font-semibold", "list-decimal", "list-inside", "prose", "prose-sm", "whitespace-normal", "max-w-none", "break-words"]) + css;
+  const css = stylesheet.build(["font-semibold", "list-decimal", "list-inside", "prose", "prose-sm", "whitespace-normal", "max-w-none", "break-words"]) + bundledCss;
+  html = `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0}*{box-sizing:border-box}${css}</style></head><body><div id="root"></div><script>window.unexpectedIO=[];window.fetch=()=>{window.unexpectedIO.push('fetch');return Promise.reject(new Error('Network disabled'))};window.WebSocket=class{constructor(){window.unexpectedIO.push('socket');throw new Error('Network disabled')}};window.EventSource=window.WebSocket;</script><script>${script.replace(/<\/script/gi, "<\\/script")}</script></body></html>`;
   const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || process.env.UI_TEST_CHROMIUM_PATH || (process.env.ECHELON_SYSTEM_CHROMIUM ? "/usr/bin/chromium" : undefined);
   browser = await chromium.launch({ ...(executablePath ? { executablePath } : {}), headless: true, args: ["--disable-background-networking", "--disable-component-update", "--no-first-run"] });
 }, 30000);
@@ -122,6 +122,16 @@ afterAll(async () => { await browser?.close(); });
 
 async function setup(phone: boolean, course = "class2-water", search = "") {
   const context = await browser.newContext({ viewport: phone ? { width: 390, height: 844 } : { width: 1440, height: 900 }, isMobile: phone, hasTouch: phone, serviceWorkers: "block" });
+  try {
+    return await openReview(context, course, search);
+  } catch (error) {
+    // A failed setup never hands the caller its fixture.close() callback.
+    await context.close();
+    throw error;
+  }
+}
+
+async function openReview(context: BrowserContext, course: string, search: string) {
   const page = await context.newPage();
   page.setDefaultTimeout(3500);
   const errors: string[] = [];
@@ -134,7 +144,7 @@ async function setup(phone: boolean, course = "class2-water", search = "") {
   await context.route("**/*", route => {
     const request = route.request();
     if (request.url() === url && request.isNavigationRequest() && request.resourceType() === "document") {
-      return route.fulfill({ contentType: "text/html", body: `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0}*{box-sizing:border-box}${css}</style></head><body><div id="root"></div><script>window.unexpectedIO=[];window.fetch=()=>{window.unexpectedIO.push('fetch');return Promise.reject(new Error('Network disabled'))};window.WebSocket=class{constructor(){window.unexpectedIO.push('socket');throw new Error('Network disabled')}};window.EventSource=window.WebSocket;</script><script>${script.replace(/<\/script/gi, "<\\/script")}</script></body></html>` });
+      return route.fulfill({ contentType: "text/html", body: html });
     }
     unexpected.push(request.url());
     return route.abort("blockedbyclient");

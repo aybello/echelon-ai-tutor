@@ -1,9 +1,12 @@
-import { and, eq, sql, type AnyColumn } from "drizzle-orm";
-import { questions, questionAttempts, certificationQuestions, certificationBankVersions } from "../drizzle/schema";
+import { and, desc, eq, inArray, or, sql, type AnyColumn } from "drizzle-orm";
+import { bookmarks, questions, questionAttempts, certificationQuestions, certificationBankVersions } from "../drizzle/schema";
 import { ELECTRICIAN_309A_PROGRAM_KEY } from "../shared/certificationPrograms";
 import { attemptCourseFilter, attemptIdentityFilter, courseActivityScope } from "./courseActivityScope";
 import { learnerVisibleQuestionFilter } from "./questionGovernance";
 import type { getDb } from "./db";
+import { usStudyRows } from "./usSharedPractice";
+import { buildPreviewSample } from "./practicePreview";
+import { FREE_TRIAL_LIMIT } from "./_core/access";
 
 type Identity = { userId: number | null; email: string | null };
 
@@ -16,6 +19,65 @@ export function latestPracticeAttemptValue(
     eq(questionAttempts.questionId, questionNumber));
   return sql`(SELECT ${questionAttempts[field]} FROM ${questionAttempts}
     WHERE ${scope} ORDER BY ${questionAttempts.createdAt} DESC, ${questionAttempts.id} DESC LIMIT 1)`;
+}
+
+/** Shared WPI courses use the same signed history on both sides of the border.
+ * Limit actionable counts to the current draw without deleting past attempts. */
+export async function sharedBankReview(
+  db: NonNullable<Awaited<ReturnType<typeof getDb>>>, identity: Identity, courseKey: string,
+  scope: { hasAccess: boolean; usPractice?: boolean; planTopics?: string[] },
+) {
+  const { course, keys } = courseActivityScope(courseKey);
+  const bank = course.questionBankKey;
+  const email = identity.email?.trim().toLowerCase() || null;
+  const attemptOwner = attemptIdentityFilter(identity.userId, email);
+  // Only the dashboard needs saved items and weak-topic destinations. Match
+  // quiz.getRandomQuestions across identity and course aliases, once per ID.
+  const saved = scope.planTopics === undefined ? [] : await db.select({ id: bookmarks.questionId })
+    .from(bookmarks).where(and(inArray(bookmarks.bankKey, keys), or(
+      identity.userId ? eq(bookmarks.userId, identity.userId) : undefined,
+      email ? eq(bookmarks.studentEmail, email) : undefined,
+    )));
+  const savedIds = new Set(saved.map(row => row.id));
+  const latest = db.select({
+    questionId: questionAttempts.questionId, correct: questionAttempts.correct,
+    confidence: questionAttempts.confidence, createdAt: questionAttempts.createdAt, id: questionAttempts.id,
+    ordinal: sql<number>`ROW_NUMBER() OVER (PARTITION BY ${questionAttempts.questionId}
+      ORDER BY ${questionAttempts.createdAt} DESC, ${questionAttempts.id} DESC)`.as("ordinal"),
+  }).from(questionAttempts).where(and(
+    attemptOwner, attemptCourseFilter(course.courseKey),
+  )).as("latest");
+  // Bookmarks and a reachable alternative on a weak topic can be unattempted.
+  const rows = await db.select({
+    questionNum: questions.questionNum, question: questions.question, topic: questions.topic, module: questions.module,
+    options: questions.options, correctIndex: questions.correctIndex, explanation: questions.explanation,
+    steps: questions.steps, tip: questions.tip, isCalc: questions.isCalc,
+    correct: latest.correct, confidence: latest.confidence,
+  }).from(questions).leftJoin(latest, and(eq(latest.questionId, questions.questionNum), eq(latest.ordinal, 1)))
+    .where(and(eq(questions.bankKey, bank), learnerVisibleQuestionFilter(), practiceRowEligible(),
+      or(eq(latest.correct, "no"), eq(latest.confidence, "low"),
+        savedIds.size ? inArray(questions.questionNum, [...savedIds]) : undefined,
+        scope.planTopics?.length ? inArray(sql`COALESCE(${questions.topic}, ${questions.module})`, scope.planTopics) : undefined,
+      )))
+    .orderBy(desc(latest.createdAt), desc(latest.id));
+  let eligible = usStudyRows(rows, bank, scope.usPractice);
+  if (!scope.hasAccess && eligible.length) {
+    // The shared WPI preview is sampled before region, review and validity
+    // filters, exactly as in getRandomQuestions. Never refill an excluded slot.
+    const candidates = await db.select({
+      questionNum: questions.questionNum, module: questions.module, isCalc: questions.isCalc,
+    }).from(questions).where(and(eq(questions.bankKey, bank), learnerVisibleQuestionFilter()))
+      .orderBy(questions.questionNum);
+    const preview = buildPreviewSample(candidates, FREE_TRIAL_LIMIT, "practice");
+    const membership = new Set(preview.map(row => row.questionNum));
+    eligible = eligible.filter(row => membership.has(row.questionNum));
+  }
+  return {
+    missedIds: eligible.filter(row => row.correct === "no").map(row => row.questionNum),
+    totalLowConf: eligible.filter(row => row.confidence === "low").length,
+    totalBookmarked: eligible.filter(row => savedIds.has(row.questionNum)).length,
+    availableTopics: new Set(eligible.map(row => row.topic ?? row.module)),
+  };
 }
 
 /** Count eligible questions, not historical misses or hidden/removed content. */

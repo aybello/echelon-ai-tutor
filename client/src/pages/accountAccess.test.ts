@@ -2,12 +2,14 @@ import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { wastewaterPaths, wastewaterProductKey } from "@shared/wastewaterPaths";
+import { waterPracticeRoutes } from "@shared/usWaterPractice";
 import { getAllCourses, getCourseByKey } from "@shared/courseRegistry";
 import { matchedUSCourses, sharedUSCourses, US_STATE_CONFIGS } from "@shared/usExamRouting";
 import { readTutorStudyLocale } from "@shared/usStudyContext";
 import { getFormulaStudyLinks } from "@/lib/courseNavigation";
 import { managerAccountDestination } from "@/lib/managerAccountRoute";
-import { otpSuccessDestination, purchasedCourseNavigation, sanitizeAccountNext } from "./accountAccess";
+import { billingStudyReturn, billingStudySuffix, otpSuccessDestination, purchasedCourseNavigation, sanitizeAccountNext, sharedWpiStudyLinks } from "./accountAccess";
 
 const state = vi.hoisted(() => ({
   slots: [] as unknown[], cursor: 0, search: "", oauth: false, otp: null as string | null,
@@ -306,7 +308,8 @@ describe("canonical purchased-course destinations", () => {
   it.each([true, false])("bypasses study setup for a verified multi-state pass (OTP %s)", requiresSignIn => {
     window.location.host = "echelonpass.com";
     window.location.search = "?session_id=cs_fixture&product=oit&state=TX";
-    const markup = verifiedPurchase({ productKey: "us-ww-treatment", requiresSignIn, purchaseCurrent: !requiresSignIn, checkoutState: "NY" });
+    const markup = verifiedPurchase({ productKey: "us-ww-treatment", requiresSignIn, purchaseCurrent: !requiresSignIn, checkoutState: "NY", receiptPurchaseId: requiresSignIn ? undefined : 24 });
+    expect(markup).toContain('href="/account?billing=personal&amp;country=US&amp;state=NY&amp;billingCourse=us-ww-treatment"');
     for (const tab of ["practice", "mock"]) {
       const href = `/us/wastewater/treatment?state=NY&tab=${tab}`;
       expect(markup).toContain(requiresSignIn ? `/login/otp?next=${encodeURIComponent(href)}` : href.replace("&", "&amp;"));
@@ -332,13 +335,14 @@ describe("canonical purchased-course destinations", () => {
     window.location.search = "?session_id=cs_fixture&studyState=" + code;
     const guest = verifiedPurchase({ productKey, requiresSignIn: true, email: "" });
     window.location.search = "?session_id=cs_fixture&studyState=" + (code === "NH" ? "MD" : "NH");
-    const buyer = verifiedPurchase({ productKey, requiresSignIn: false, purchaseCurrent: true, checkoutState: code });
+    const buyer = verifiedPurchase({ productKey, requiresSignIn: false, purchaseCurrent: true, checkoutState: code, receiptPurchaseId: 24 });
     for (const tool of ["practice", "mock"]) {
       const href = `/us/${tool}/${productKey}?country=US&state=${code}`;
       expect(guest).toContain(`href="/login/otp?next=${encodeURIComponent(href)}"`);
       expect(buyer).toContain(`href="${href.replace("&", "&amp;")}"`);
     }
     for (const markup of [guest, buyer]) {
+      expect(markup).toContain(`href="/account?billing=personal&amp;country=US&amp;state=${code}&amp;billingCourse=${productKey}"`);
       expect(markup).toContain(`href="/activate/${productKey}?country=US&amp;state=${code}"`);
     }
   });
@@ -578,5 +582,100 @@ describe("account switching reuses the existing complete logout", () => {
     state.subscriptions = [{ id: 1, orgId: null, tier: "class1", province: "ontario", currentPeriodEnd: new Date("2030-01-01") }];
     expect(html(Account)).toContain("Ontario");
     expect(html(Account)).not.toContain("EOCP");
+  });
+});
+
+describe("personal receipts and state-specific study links", () => {
+  const authority = "echelonpass.com";
+  const key = "wpi-class2-water-coll";
+  const scope = "billing=personal&country=US&state=AZ&billingCourse=" + key;
+
+  it.each(wastewaterPaths)("resumes $code $stream from the receipt after sign-in and still offers the state directory", ({ stream, code }) => {
+    window.location.host = authority;
+    const key = wastewaterProductKey(stream);
+    const suffix = "&country=US&state=" + code + "&billingCourse=" + key;
+    expect(billingStudySuffix(key, code, authority)).toBe(suffix);
+    expect(billingStudyReturn("billing=personal" + suffix + "&session_id=private", authority)).toBe(suffix);
+    state.search = "billing=personal" + suffix;
+    state.otp = "learner@example.test";
+    state.courses = ["us-ww-treatment", "us-ww-collection"];
+    const links = elements(render(Account)).map(item => item.props.href).filter(Boolean);
+    const path = "/us/wastewater/" + stream;
+    expect(links).toContain(path);
+    for (const tab of ["practice", "mock", "flashcards", "notes", "games"]) {
+      expect(links).toContain(path + "?state=" + code + "&tab=" + tab);
+    }
+    const other = stream === "treatment" ? "collection" : "treatment";
+    expect(links.some(link => link.startsWith("/us/wastewater/" + other) && link.includes("state="))).toBe(false);
+    expect(links.some(link => link.includes("private") || link.includes("billingCourse="))).toBe(false);
+  });
+
+  it.each(waterPracticeRoutes)("restores the $state guide only for the purchased $courseKey", ({ courseKey, state: code }) => {
+    const suffix = "&country=US&state=" + code + "&billingCourse=" + courseKey;
+    window.location.host = "www.echelonpass.com";
+    expect(billingStudySuffix(courseKey, code, window.location.host)).toBe(suffix);
+    expect(billingStudyReturn("billing=personal" + suffix, window.location.host)).toBe(suffix);
+    state.search = "billing=personal" + suffix;
+    state.otp = "learner@example.test";
+    state.courses = ["abc-water-treatment", "abc-water-distribution"];
+    const links = elements(render(Account)).map(item => item.props.href).filter(Boolean);
+    const course = getCourseByKey(courseKey)!;
+    for (const path of [course.quizPath, course.mockExamPath, course.flashcardPath].filter(Boolean)) {
+      expect(links).toContain(path + "?country=US&state=" + code);
+    }
+    if (course.formulaPath) expect(links).toContain(course.formulaPath + "?country=US&state=" + code + "&course=" + courseKey);
+    const other = courseKey.endsWith("treatment") ? "abc-water-distribution" : "abc-water-treatment";
+    expect(links).toContain(getCourseByKey(other)!.quizPath);
+  });
+
+  it.each([
+    ["us-ww-treatment", "VA"], ["us-ww-collection", "TX"], ["abc-water-treatment", "VA"],
+    ["abc-water-distribution", "MD"], ["class1-water", "NH"], ["tx-water-a", "TX"],
+  ])("ignores unsupported billing state for %s / %s", (key, code) => {
+    expect(billingStudySuffix(key, code, authority)).toBe("");
+    expect(billingStudyReturn("billing=personal&country=US&state=" + code + "&billingCourse=" + key, authority)).toBe("");
+  });
+
+  it.each(["us-ww-treatment", "abc-water-treatment"])("keeps an ambiguous or non-US receipt for %s unscoped", key => {
+    const search = "billing=personal&country=US&state=MD&billingCourse=" + key;
+    expect(billingStudySuffix(key, "MD", "echeloninstitute.ca")).toBe("");
+    expect(billingStudyReturn(search, "echeloninstitute.ca")).toBe("");
+    window.location.host = authority;
+    state.otp = "learner@example.test";
+    state.courses = [key];
+    for (const extra of ["&province=ON", "&state=MD", "&billingCourse=" + key, "&country=US"]) {
+      state.search = search + extra;
+      expect(billingStudyReturn(state.search, authority)).toBe("");
+      expect(elements(render(Account)).map(item => item.props.href)).toContain(getCourseByKey(key)!.quizPath);
+    }
+  });
+
+  it("retains only validated study context and scopes it to the purchased pass", () => {
+    const suffix = billingStudySuffix(key, "AZ", authority);
+    expect("billing=personal" + suffix).toBe(scope);
+    const search = scope + "&email=private&session_id=secret&next=%2Fteam&token=secret";
+    expect(billingStudyReturn(search, authority)).toBe(suffix);
+    expect(sharedWpiStudyLinks(key, authority, search)?.mockPath).toBe("/wpi-class2-water-coll-mock?country=US&state=AZ");
+    expect(sharedWpiStudyLinks("wpi-class3-water-coll", authority, search)?.mockPath).toBe("/wpi-class3-water-coll-mock?country=US");
+  });
+
+  it("retains Alaska timing for a shared course outside the regional format list", () => {
+    const search = scope.replace("AZ", "AK");
+    expect("billing=personal" + billingStudyReturn(search, authority)).toBe(search);
+    expect(sharedWpiStudyLinks(key, authority, search)?.mockPath).toBe("/wpi-class2-water-coll-mock?country=US&state=AK");
+  });
+
+  it.each([
+    scope + "&billingCourse=" + key, scope + "&state=TX", scope + "&country=US",
+    scope + "&province=BC", scope.replace("AZ", "ZZ"), scope.replace("AZ", "TX"),
+    scope.replace("US", "CA"), scope.replace(key, "tx-water-a"), scope.replace(key, "missing"),
+    "billing=personal&country=US&state=AZ",
+  ])("does not carry an ambiguous or unsupported selection into sign-in (%s)", search => {
+    expect(billingStudyReturn(search, authority)).toBe("");
+  });
+
+  it.each(["echeloninstitute.ca", "example.test", undefined])("leaves billing unchanged on %s", host => {
+    expect(billingStudySuffix(key, "AZ", host)).toBe("");
+    expect(billingStudyReturn(scope, host)).toBe("");
   });
 });

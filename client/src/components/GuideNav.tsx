@@ -8,11 +8,11 @@ import {
 } from "@/lib/guideRegistry";
 import { useGuideProgress } from "@/hooks/useGuideProgress";
 import { guideUnit, labLink } from "@/lib/processLabLinks";
-import { guideNavigation } from "@/lib/guideNavigation";
+import { guideNavigation, practiceGuideContext, supplyGuideContext } from "@/lib/guideNavigation";
 import { GUIDE_CHECKS } from "@/lib/guideChecks";
 import GuideStudyRecording from "@/components/GuideStudyRecording";
 import StudyQuestions from "@/components/StudyQuestions";
-import { getAllCourses } from "@shared/courseRegistry";
+import { getAllCourses, wastewaterStreamForProduct } from "@shared/courseRegistry";
 import { getStateByCode, usCatalogueCourses, sharedUSCourses, usCourseChoiceLabel, usCourseHref } from "@shared/usExamRouting";
 import { trpc } from "@/lib/trpc";
 import { useT } from "@/lib/siteLanguage";
@@ -46,7 +46,7 @@ export default function GuideNav({ guideId, currentStepId, currentStepLabel, tot
     if (row && active) row.scrollLeft = active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2;
   }, [guideId]);
   const labContext = new URLSearchParams(search);
-  if (isUS) labContext.set("stream", GUIDE_BY_ID[guideId].stream);
+  if (isUS && !supplyGuideContext(originCourse?.courseKey, search)) labContext.set("stream", GUIDE_BY_ID[guideId].stream);
   // A related unit may use a different practice picker. Attribute study and
   // the return link to the original pass when the learner arrived with one.
   const labCourse = originCourse ?? course;
@@ -111,15 +111,24 @@ export function useGuideCourse(
   const { isUS, state, link, originCourse } = guideNavigation(search, typeof window === "undefined" ? undefined : window.location.hostname);
   // Operator stations are shared by the treatment, distribution and collection labs.
   const origin = guideId === "pumping-systems" || guideId === "instrumentation" || guideId === "chemical-feed" ? originCourse : undefined;
-  const stream = origin?.track === "water-distribution" || origin?.track === "wastewater-collection"
-    || origin?.track === "wastewater-treatment" ? origin.track : guide.stream;
-  const [selection, setSelection] = useState(origin?.courseKey ?? "");
+  const supply = supplyGuideContext(originCourse?.courseKey, search);
+  const originTrack = origin && (supply?.stream ?? origin.track);
+  const stream = originTrack === "water-distribution" || originTrack === "wastewater-collection"
+    || originTrack === "wastewater-treatment" ? originTrack : guide.stream;
+  const [selection, setSelection] = useState<string>();
+  const context = practiceGuideContext(originCourse, search, stream);
+  const requested = selection ?? origin?.courseKey ?? supply?.course ?? context?.course;
+  // Signed editions are not ordinary quiz banks. Return only an explicit
+  // origin to its private workspace, which checks access even when sales pause.
+  const edition = selection === undefined && context && originCourse && wastewaterStreamForProduct(context.course)
+    ? usCourseHref(originCourse, "practice", context.state) : undefined;
   const stateConfig = getStateByCode(state?.code);
   const candidates = !isUS ? [] : stateConfig ? usCatalogueCourses(stateConfig, stream) : sharedUSCourses(stream);
   // A state credential is never inferred from a remembered Ontario or WPI class.
-  const course = isUS ? candidates.find(c => c.courseKey === selection)
+  const course = isUS ? candidates.find(c => c.courseKey === requested)
     : origin?.track === "water-quality" ? origin : getAllCourses().find(c => c.isActive && c.quizPath === getPracticePath(stream, jurisdiction, level));
-  const path = course && (isUS ? usCourseHref(course, "practice", state?.code) : course.quizPath);
+  const returnStream = supply && course?.courseKey === supply.course ? supply.stream : stream;
+  const path = course && (isUS ? usCourseHref(course, "practice", state?.code, returnStream) : course.quizPath);
   const inventory = trpc.quiz.getBankMeta.useQuery(
     { bankKey: course?.questionBankKey ?? "" }, { enabled: !!path, staleTime: 60_000, retry: 1 },
   );
@@ -145,7 +154,9 @@ export function useGuideCourse(
               <option key={n} value={n}>{n === "oit" ? "OIT" : t("Class ", "Classe ") + n}</option>)}
           </select>
         </>}
-        {href ? <a href={href}>
+        {edition ? <a href={edition}>
+          {t("Return to practice", "Retour aux exercices")} · {state?.name} <ArrowRight size={15} aria-hidden />
+        </a> : href ? <a href={href}>
           {chapter ? t("Practise chapter", "Exercices du chapitre") : t("Course practice", "Exercices du cours")} <ArrowRight size={15} aria-hidden />
         </a> : isUS && <Link href={finder}>Find your exam <ArrowRight size={15} aria-hidden /></Link>}
         {href && <small aria-live="polite">{chapter

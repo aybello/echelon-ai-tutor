@@ -5,7 +5,7 @@ import { issueAssessmentActivity } from "../assessmentActivity";
 import type { AssessmentActivityIssue } from "../../shared/assessmentActivity";
 import { revisionConcepts } from "../../shared/revisionConcepts";
 import { bankRevisionConcept, latestMockFilter } from "../revisionPlan";
-import { MAX_OPTION_CODE_UNITS, practiceRowEligible, latestPracticeAttemptValue } from "../practiceReviewEligibility";
+import { MAX_OPTION_CODE_UNITS, practiceRowEligible, latestPracticeAttemptValue, sharedBankReview } from "../practiceReviewEligibility";
 import { isStateMockReserve } from "../stateMockReserve";
 import { practiceOperationHash, savePracticeAttempt } from "../practiceAttemptStore";
 import { resolveAttemptAttribution, validateIssuedAttribution } from "../teams/attemptAttribution";
@@ -27,6 +27,7 @@ import { questionAttempts, studentProfiles, questions, certificationQuestions, c
 import { and, eq, desc, sql, gte, inArray, notInArray, or } from "drizzle-orm";
 import { z } from "zod";
 import { resolveCourseKey } from "../../shared/courseRegistry";
+import { wastewaterStreamForProduct, wastewaterVersion } from "../../shared/wastewaterPaths";
 import { attemptCourseFilter, attemptIdentityFilter, courseActivityScope } from "../courseActivityScope";
 import { usPracticeSolution } from "../usPracticeSolution";
 import { learnerVisibleQuestionFilter } from "../questionGovernance";
@@ -37,19 +38,11 @@ import { conceptCandidates, reviewedExamRow } from "../practiceRevision";
 import { mockSpecification } from "../mockExamSession";
 import { waterStudyNotes } from "../usWaterStudyNotes";
 
-export const OIT_PREVIEW_LIMITS = {
-  practice: 15,
-  flashcards: 50,
-  mock: 30,
-} as const;
-
-export const OIT_PREVIEW_CALC_MINIMUMS = {
-  practice: 2,
-  flashcards: 0,
-  mock: 4,
-} as const;
-
-export type OitPreviewSurface = keyof typeof OIT_PREVIEW_LIMITS;
+import {
+  buildPreviewSample, OIT_PREVIEW_CALC_MINIMUMS, OIT_PREVIEW_LIMITS, previewRowsForBank,
+  type OitPreviewSurface, type PreviewQuestionRow,
+} from "../practicePreview";
+export { buildPreviewSample, OIT_PREVIEW_CALC_MINIMUMS, OIT_PREVIEW_LIMITS, previewRowsForBank, type OitPreviewSurface };
 
 export function quebecPreviewRows<T extends { module: string; isCalc: string | null }>(rows: T[], surface: OitPreviewSurface = "practice"): T[] {
   const membership = buildPreviewSample(rows, FREE_TRIAL_LIMIT, "practice");
@@ -71,108 +64,6 @@ export function previewLimitForRequest(input: {
   const course = resolveCourseKey(bankKeyToExamType(input.bankKey));
   if (course?.track !== "oit") return FREE_TRIAL_LIMIT;
   return OIT_PREVIEW_LIMITS[input.previewSurface ?? "practice"];
-}
-
-type PreviewQuestionRow = {
-  module: string;
-  isCalc: string | null;
-};
-
-/**
- * The Ontario Water OIT bank retains historical wastewater modules and the
- * approved wastewater expansion mapped to question numbers 1601–1700 by
- * scripts/exam-bank-expansion-release.mjs. Keep those rows for full access,
- * but exclude them from the deliberately labelled Water OIT sales preview.
- */
-export function previewRowsForBank<T extends { module: string; questionNum?: number }>(
-  rows: T[],
-  bankKey: string,
-): T[] {
-  if (bankKey !== "oit") return rows;
-  return rows.filter(row =>
-    !/wastewater|sewage|collection system/i.test(row.module) &&
-    !(row.questionNum !== undefined && row.questionNum >= 1601 && row.questionNum <= 1700));
-}
-
-/**
- * Build a deterministic, module-balanced preview while reserving enough room
- * for calculation questions to demonstrate Echelon's worked-solution support.
- * Flashcards deliberately remain conceptual.
- */
-export function buildPreviewSample<T extends PreviewQuestionRow>(
-  rows: T[],
-  limit: number,
-  surface: OitPreviewSurface,
-  minimumCalculations = 0,
-): T[] {
-  const eligible = surface === "flashcards"
-    ? rows.filter(row => row.isCalc !== "yes")
-    : rows;
-
-  const byModule = new Map<string, T[]>();
-  for (const row of eligible) {
-    const moduleRows = byModule.get(row.module) ?? [];
-    moduleRows.push(row);
-    byModule.set(row.module, moduleRows);
-  }
-
-  const moduleArrays = Array.from(byModule.values());
-  const sampled: T[] = [];
-  let rowIndex = 0;
-  while (sampled.length < limit && sampled.length < eligible.length) {
-    let added = false;
-    for (const moduleRows of moduleArrays) {
-      if (sampled.length >= limit) break;
-      const row = moduleRows[rowIndex];
-      if (row) {
-        sampled.push(row);
-        added = true;
-      }
-    }
-    if (!added) break;
-    rowIndex++;
-  }
-
-  if (minimumCalculations <= 0 || surface === "flashcards") return sampled;
-
-  const target = Math.min(
-    minimumCalculations,
-    limit,
-    eligible.filter(row => row.isCalc === "yes").length,
-  );
-  let calculationCount = sampled.filter(row => row.isCalc === "yes").length;
-  if (calculationCount >= target) return sampled;
-
-  const selected = new Set(sampled);
-  const candidates = eligible.filter(row => row.isCalc === "yes" && !selected.has(row));
-  for (const candidate of candidates) {
-    if (calculationCount >= target) break;
-
-    const moduleCounts = new Map<string, number>();
-    for (const row of sampled) {
-      moduleCounts.set(row.module, (moduleCounts.get(row.module) ?? 0) + 1);
-    }
-
-    let replaceIndex = -1;
-    for (let index = sampled.length - 1; index >= 0; index--) {
-      const row = sampled[index];
-      if (row.isCalc !== "yes" && (moduleCounts.get(row.module) ?? 0) > 1) {
-        replaceIndex = index;
-        break;
-      }
-    }
-    if (replaceIndex < 0) {
-      replaceIndex = sampled.findLastIndex(row => row.isCalc !== "yes");
-    }
-    if (replaceIndex < 0) break;
-
-    selected.delete(sampled[replaceIndex]);
-    sampled[replaceIndex] = candidate;
-    selected.add(candidate);
-    calculationCount++;
-  }
-
-  return sampled;
 }
 
 export function buildFullAccessSample<T extends PreviewQuestionRow>(
@@ -579,6 +470,20 @@ export const quizRouter = router({
       if (!course?.isActive) {
         throw new TRPCError({ code: "NOT_FOUND", message: "Course not found." });
       }
+      // A wastewater pass covers multiple file-backed editions. As in commerce,
+      // SQL rows with a matching product key are never a source for this count.
+      if (wastewaterStreamForProduct(course.courseKey)) {
+        const inventory = process.env.US_WASTEWATER_RELEASE === wastewaterVersion
+          ? (await import("../wastewaterCourses/inventory")).wastewaterPracticeInventory.get(course.questionBankKey)
+          : undefined;
+        if (!inventory) throw new TRPCError({ code: "NOT_FOUND", message: "Course not found." });
+        return {
+          courseKey: course.courseKey,
+          ...inventory,
+          conceptualCards: inventory.totalQuestions - inventory.calculationQuestions,
+          mockQuestions: mockSpecification(course.courseKey).count,
+        };
+      }
       const db = await getDb();
       if (!db) {
         throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable." });
@@ -725,6 +630,7 @@ export const quizRouter = router({
   getMissedQuestions: publicProcedure
     .input(
       z.object({
+        usPractice: z.literal(true).optional(),
         examType: z.string().min(1).max(64),
         limit: z.number().int().min(1).max(50).default(20),
         guestToken: z.string().max(64).optional(),
@@ -743,7 +649,19 @@ export const quizRouter = router({
           return { questionIds: [], total: 0 };
         }
 
-         // Fetch all attempts for this user/exam, ordered newest first
+        const course = resolveCourseKey(input.examType);
+        if (course?.isActive && isSharedUSBank(course.questionBankKey) && (userId || studentEmail)) {
+          // Match the issued review. A signed account supersedes a stale OTP cookie.
+          const identity = await resolveLearningIdentity(ctx);
+          const { missedIds } = await sharedBankReview(db, {
+            userId: identity.userId, email: identity.studentEmail,
+          }, course.courseKey, {
+            usPractice: input.usPractice, hasAccess: await resolveAccessForRequest(ctx, course.courseKey),
+          });
+          return { questionIds: missedIds.slice(0, input.limit), total: missedIds.length };
+        }
+
+        // Fetch all attempts for this user/exam, ordered newest first
         // We need to check the MOST RECENT attempt per question:
         // only include a question if the most recent attempt was wrong.
         const allCondition = userId
@@ -755,7 +673,7 @@ export const quizRouter = router({
           .select({ questionId: questionAttempts.questionId, correct: questionAttempts.correct })
           .from(questionAttempts)
           .where(allCondition)
-          .orderBy(desc(questionAttempts.createdAt))
+          .orderBy(desc(questionAttempts.createdAt), desc(questionAttempts.id))
           .limit(input.limit * 10); // fetch enough to cover all questions
         // For each questionId, keep only the most recent attempt result
         const latestByQuestion = new Map<number, string>(); // questionId → "yes"|"no"

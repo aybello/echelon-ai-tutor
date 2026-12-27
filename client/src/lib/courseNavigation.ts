@@ -1,6 +1,6 @@
 import { getAllCourses, resolveCourseKey, wastewaterStreamForProduct, type CourseEntry } from "@shared/courseRegistry";
-import { courseProvinceHref, funnelProvince } from "@shared/funnelNavigation";
-import { readUSStudyContext, usCatalogueHref, withUSStudyContext } from "@shared/usStudyContext";
+import { canadianPracticeHref, courseProvinceHref, funnelProvince, individualCheckoutState, practiceHref, sharedWpiCheckoutState } from "@shared/funnelNavigation";
+import { isSharedUSBank, readUSStudyContext, usCatalogueHref, withUSStudyContext } from "@shared/usStudyContext";
 import { usCourseHref } from "@shared/usExamRouting";
 import { mockStudyState, regionalMockState } from "@shared/usMockFormat";
 import { isInteractiveCourseEligible } from "@shared/interactiveEligibility";
@@ -14,6 +14,39 @@ export function regionalWpiStudySearch(course: CourseEntry | undefined, search: 
   if (state) return `country=US&state=${state}`;
 }
 
+/** A shared course can have a state catalogue listing without a custom
+ * mock format. Keep that selection on the dashboard's own study links. */
+export function dashboardStudyHref(
+  path: string, course: CourseEntry | undefined, search: string, authority?: string,
+) {
+  if (!course?.isActive) return path;
+  const [target] = path.split(/[?#]/, 1);
+  if (target !== course.quizPath && target !== course.mockExamPath && target !== "/account") return path;
+
+  // A shared bank can run in either market, even on the opposite host.
+  // Carry an explicit pool choice without converting province into a US state.
+  if (target === course.quizPath && isSharedUSBank(course.questionBankKey)) {
+    const query = new URLSearchParams(search);
+    const canadian = canadianPracticeHref(path, course.courseKey, search);
+    if (canadian) return canadian;
+    // Review queries use the explicitly selected practice pool on either
+    // host. The host restriction below still applies to account links.
+    const review = new URL(path, "https://echelon.invalid").searchParams;
+    const mode = review.get("mode");
+    const studyAction = mode === "missed" || mode === "bookmarked" || mode === "low-confidence"
+      || mode === "standard" || review.get("topic")?.trim() || !review.size;
+    if (studyAction && individualCheckoutState(course.productKey, mockStudyState(search))) {
+      return withUSStudyContext(path, course.courseKey, search);
+    }
+    if (!query.has("state") && !query.has("province") && query.getAll("country").length === 1
+      && query.get("country") === "US") return withUSStudyContext(path, course.courseKey, search);
+  }
+  const regional = regionalWpiStudySearch(course, search);
+  if (regional) return withUSStudyContext(path, course.courseKey, regional);
+  const state = sharedWpiCheckoutState(course.courseKey, mockStudyState(search), authority);
+  return state ? withUSStudyContext(path, course.courseKey, `country=US&state=${state}`) : path;
+}
+
 /** Use the quiz's registry key, never a derived label or path, for the activity surface. */
 export function getCourseInteractiveHref(courseKey: string | undefined, search: string): string | undefined {
   const course = resolveCourseKey(courseKey ?? "");
@@ -22,7 +55,28 @@ export function getCourseInteractiveHref(courseKey: string | undefined, search: 
   const query = new URLSearchParams();
   if (province) query.set("province", province);
   const path = `/courses/${encodeURIComponent(course.courseKey)}/interactive${query.size ? `?${query}` : ""}`;
-  return withUSStudyContext(path, course.courseKey, search);
+  return practiceHref(path, course.courseKey, search);
+}
+
+/** One account can list many passes. Only attach a study selection to its own games. */
+export function courseGamesShortcut(courseKey: string | undefined, search: string, authority?: string, focused = false) {
+  const bare = getCourseInteractiveHref(courseKey, "");
+  const course = courseKey && resolveCourseKey(courseKey);
+  if (!bare || !course || !isSharedUSBank(course.questionBankKey)) return bare;
+  const query = new URLSearchParams(search);
+  const selected = [...query.getAll("billingCourse"), ...query.getAll("course")];
+  if (!selected.length && !focused) return bare;
+  if (selected.length > 1 || (selected.length === 1 && selected[0] !== course.courseKey)) return bare;
+  if (query.has("billingCourse")) {
+    const state = sharedWpiCheckoutState(course.courseKey, mockStudyState(search), authority);
+    return state ? withUSStudyContext(bare, course.courseKey, "country=US&state=" + state) : bare;
+  }
+  const canadian = canadianPracticeHref(bare, course.courseKey, search);
+  if (canadian) return canadian;
+  const validState = individualCheckoutState(course.productKey, mockStudyState(search));
+  const countryOnly = !query.has("state") && !query.has("province")
+    && query.getAll("country").length === 1 && query.get("country") === "US";
+  return validState || countryOnly ? withUSStudyContext(bare, course.courseKey, search) : bare;
 }
 
 /** Separate generated bank drills from the published interactive catalogue. */

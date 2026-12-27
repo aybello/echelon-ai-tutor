@@ -421,6 +421,37 @@ it("round trips through the shared quiz with US course, product and component co
   });
 }, 30000);
 
+it("keeps a learner's next keyboard selection when jar feedback is pending", async () => {
+  await fixture(390, async (p) => {
+    await p.goto("https://echelonpass.com/lab?country=US&state=GA");
+    await p.locator(".jt-diagram").waitFor();
+    await button(p, "Storm runoff").click();
+    await button(p, "See results").click();
+    await p.locator(".jt-reads button").nth(4).click();
+    // Move to the next jar within the same frame as the first answer.
+    const keptFocus = await p.evaluate(async () => {
+      const submit = document.querySelector<HTMLButtonElement>(
+        ".jt-choice .pl-primary",
+      )!;
+      const retry = document.querySelectorAll<HTMLButtonElement>(
+        ".jt-reads button",
+      )[3];
+      submit.focus();
+      submit.click();
+      retry.focus();
+      await new Promise<void>((done) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => done())),
+      );
+      return document.activeElement === retry;
+    });
+    expect(keptFocus).toBe(true);
+    await p.keyboard.press("Enter");
+    await p.locator(".jt-choice .pl-primary").click();
+    await p.locator(".jt-feedback[data-pass=true] a").waitFor();
+    await p.locator(".jt-feedback:focus").waitFor();
+  });
+}, 30000);
+
 it("compares jars, resumes after a shared quiz and transfers only the dry dose to the US station", async () => {
   await fixture(390, async (p) => {
     await p.goto(

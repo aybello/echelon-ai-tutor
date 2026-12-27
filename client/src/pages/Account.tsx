@@ -20,7 +20,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import ExamDateTracker from "@/components/ExamDateTracker";
 import { MyCertificates } from "@/components/MyCertificates";
 import { toast } from "sonner";
-import { sanitizeAccountNext, sharedWpiStudyLinks } from "./accountAccess";
+import { billingStudyReturn, editionStudyLinks, sanitizeAccountNext, sharedWpiStudyLinks } from "./accountAccess";
 import { AccountCoursePasses } from "@/components/AccountCoursePasses";
 
 // Resolve labels from the current language on every render, never at module load.
@@ -280,7 +280,8 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
     }
     // Redirect to OTP login with email pre-filled
     // Forward the ?next= param if it is a safe same-application relative path
-    const rawNext = isPersonalBilling ? "/account?billing=personal" : new URLSearchParams(search).get("next") ?? "";
+    const rawNext = isPersonalBilling ? "/account?billing=personal" + billingStudyReturn(search, window.location.host)
+      : new URLSearchParams(search).get("next") ?? "";
     const safeNext = sanitizeAccountNext(rawNext);
     setOtpRedirecting(true);
     window.location.href = `/login/otp?email=${encodeURIComponent(trimmed)}${safeNext ? `&next=${encodeURIComponent(safeNext)}` : ""}`;
@@ -331,11 +332,11 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
         .account-page { max-width: 680px; margin: 0 auto; padding: 48px 24px 120px; }
         .account-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
         .pass-row { display: flex; flex-direction: column; gap: 10px; padding: 16px 20px; border-bottom: 1px solid #F1F5F9; }
-        .pass-row-main { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
+        .pass-row-main { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
         .pass-row-main.multi-state-pass { flex-direction: column; align-items: flex-start; }
         .multi-state-pass .pass-actions { flex-wrap: wrap; width: 100%; }
         .pass-row:last-child { border-bottom: none; }
-        .pass-actions { display: flex; gap: 8px; flex-shrink: 0; }
+        .pass-actions { display: flex; flex-wrap: wrap; max-width: 100%; gap: 8px; flex-shrink: 0; }
         .pass-btn { padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; border: none; cursor: pointer; font-family: inherit; text-decoration: none; display: inline-block; white-space: nowrap; }
         .step-badge { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; flex-shrink: 0; }
         @media (max-width: 600px) {
@@ -692,8 +693,11 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
                       {usPasses.map((examType: string) => {
                         const card = EXAM_META[examType];
                         if (!card) return null;
-                        const meta = { ...card, ...sharedWpiStudyLinks(examType, globalThis.window?.location?.host, search) };
+                        const host = globalThis.window?.location?.host;
+                        const scoped = isPersonalBilling ? editionStudyLinks(examType, host, search) : undefined;
+                        const meta = { ...card, ...(scoped ?? sharedWpiStudyLinks(examType, host, search)) };
                         const pass = wastewaterStreamForProduct(examType);
+                        const tabPrefix = scoped?.edition ? scoped.edition + "&tab=" : card.quizPath + "?tab=";
                         return (
                           <div key={examType} className="pass-row">
                             <div className={pass ? "pass-row-main multi-state-pass" : "pass-row-main"}>
@@ -708,8 +712,13 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
                               </div>
                               <div className="pass-actions">
                                 <Link href={meta.quizPath}>
-                                  <span className="pass-btn" style={{ background: meta.color, color: "#fff" }}>{pass ? tr("Choose state →", "Choisir un État →") : tr("Practice →", "Pratiquer →")}</span>
+                                  <span className="pass-btn" style={{ background: meta.color, color: "#fff" }}>{pass && !scoped?.edition ? tr("Choose state →", "Choisir un État →") : tr("Practice →", "Pratiquer →")}</span>
                                 </Link>
+                                {scoped?.edition && (
+                                  <Link href={card.quizPath}>
+                                    <span className="pass-btn">{tr("Choose state →", "Choisir un État →")}</span>
+                                  </Link>
+                                )}
                                 {meta.mockPath && (
                                   <Link href={meta.mockPath}>
                                     <span className="pass-btn" style={{ background: "#F1F5F9", color: "#475569", border: "1px solid #E2E8F0" }}>{tr("Mock Exam", "Examen blanc")}</span>
@@ -726,8 +735,8 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
                                   </Link>
                                 )}
                                 {pass ? <>
-                                  <Link href={`${meta.quizPath}?tab=notes`}><span className="pass-btn" style={{ background: "#F0FDF4", color: "#15803D" }}>{tr("Notes", "Notes")}</span></Link>
-                                  <Link href={`${meta.quizPath}?tab=games`}><span className="pass-btn" style={{ background: "#FFF7ED", color: "#C2410C" }}>{tr("Play games", "Jouer")}</span></Link>
+                                  <Link href={tabPrefix + "notes"}><span className="pass-btn" style={{ background: "#F0FDF4", color: "#15803D" }}>{tr("Notes", "Notes")}</span></Link>
+                                  <Link href={tabPrefix + "games"}><span className="pass-btn" style={{ background: "#FFF7ED", color: "#C2410C" }}>{tr("Play games", "Jouer")}</span></Link>
                                 </> : <GamesPassButton courseKey={examType} />}
                               </div>
                             </div>

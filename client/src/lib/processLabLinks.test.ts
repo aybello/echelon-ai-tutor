@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { US_STATE_CONFIGS, US_STREAMS, usCatalogueCourses, usCourseHref } from "@shared/usExamRouting";
 import { getAllCourses, resolveCourseKey } from "@shared/courseRegistry";
 import { plantFor, unitIds } from "@shared/processLab";
+import { getPracticeGuidePath } from "./practiceResources";
 import { GUIDE_STEPS } from "./guideRegistry";
 import {
   guideSteps,
@@ -198,4 +200,93 @@ describe("3D lab handoffs", () => {
       plant: "water",
     });
   });
+});
+
+describe("combined water supply feedback", () => {
+  it.each(["IL", "KS", "MN"])("keeps the %s guide and lab on the selected stream and topic", code => {
+    const key = code.toLowerCase() + "-water-supply";
+    const course = resolveCourseKey(key)!;
+    const state = `country=US&state=${code}`;
+    const distribution = state + "&stream=water-distribution";
+    for (const [context, stream, path, label, plant, unit] of [
+      [distribution, "water-distribution", "/distribution-guide", "Backflow", "supply", "backflow"],
+      [distribution, "water-distribution", "/distribution-guide", "Pressure zones", "supply", "zones"],
+      [state, "water-treatment", "/process", "Filtration", "water", "filters"],
+      [distribution, "water-distribution", "/distribution-guide", "Filtration", "water", "filters"],
+      [state, "water-treatment", "/process", "Backflow", "supply", "backflow"],
+    ]) {
+      const search = context + "&token=private&grade=invalid&next=%2Faccount";
+      const guide = new URL(getPracticeGuidePath(course.quizPath, search)!, "https://example.test");
+      const selection = { country: "US", state: code, stream, course: key };
+      expect(guide.pathname).toBe(path);
+      expect(Object.fromEntries(guide.searchParams)).toEqual(stream === "water-distribution" ? { ...selection, resume: "1" } : selection);
+      expect(params(practiceLabLink(search, course, course.quizPath, label))).toEqual({ ...selection, plant, unit });
+    }
+  });
+
+  it("ignores conflicting filters and unrelated banks", () => {
+    const course = resolveCourseKey("ks-water-supply")!;
+    const query = "country=US&state=KS&stream=water-distribution";
+    for (const search of [query + "&province=ON", query + "&state=IL", query + "&country=CA",
+      query + "&stream=water-treatment", "country=US&state=IL&stream=water-distribution"]) {
+      expect(getPracticeGuidePath(course.quizPath, search)).toBe("/process");
+      expect(params(practiceLabLink(search, course, course.quizPath, "Backflow")).stream).toBe("water-treatment");
+    }
+    expect(getPracticeGuidePath("/class1-water", query)).toBe("/process");
+  });
+});
+
+describe("US practice to reading guide", () => {
+  it.each([
+    ["AK", "wpi-class1-wastewater", "/wastewater"],
+    ["AK", "wpi-class4-water-coll", "/collection-guide"],
+    ["AK", "wpi-class2-water", "/process"],
+    ["TX", "tx-water-b-distribution", "/distribution-guide"],
+    ["TX", "tx-wastewater-treatment-c", "/wastewater"],
+  ])("carries only the selected %s %s context", (state, key, route) => {
+    const course = resolveCourseKey(key)!;
+    const href = getPracticeGuidePath(course.quizPath, `country=US&state=${state}&token=ignore&module=old`)!;
+    const guide = new URL(href, "https://example.test");
+    expect(guide.pathname).toBe(route);
+    expect(Object.fromEntries(guide.searchParams)).toEqual({
+      course: key, country: "US", state, stream: course.track,
+      ...(route.endsWith("-guide") ? { resume: "1" } : {}),
+    });
+  });
+
+  it("does not guess an ordinary course from conflicting or missing context", () => {
+    const path = "/wpi-class1-wastewater";
+    const query = "country=US&state=AK";
+    for (const search of ["", "country=CA&state=AK", "country=US", "country=US&state=TX",
+      query + "&province=BC", query + "&state=AK", query + "&country=US",
+      query + "&stream=water-treatment", query + "&course=wpi-class2-wastewater",
+      query + "&usProduct=wpi-class2-wastewater", query + "&grade=2A",
+      query + "&stream=wastewater-treatment&stream=wastewater-treatment"]) {
+      expect(getPracticeGuidePath(path, search)).toBe("/wastewater");
+    }
+    expect(getPracticeGuidePath("/us/practice/tx-wastewater-treatment-c", query)).toBe("/wastewater");
+    expect(getPracticeGuidePath("/class1-ww", query)).toBe("/wastewater");
+  });
+});
+
+it("round-trips every listed US practice stream through its reading guide", () => {
+  const covered = new Set<string>();
+  for (const state of Object.values(US_STATE_CONFIGS)) {
+    for (const { key: stream } of US_STREAMS) {
+      for (const course of usCatalogueCourses(state, stream)) {
+        const route = usCourseHref(course, "practice", state.code, stream);
+        const label = [state.code, stream, course.courseKey].join(" / ");
+        expect(route, label).toBeTruthy();
+        const practice = new URL(route!, "https://example.test");
+        const guide = getPracticeGuidePath(practice.pathname, practice.search);
+        expect(guide, label).toBeTruthy();
+        const query = new URL(guide!, practice).searchParams;
+        expect(query.get("state"), label).toBe(state.code);
+        expect(query.get("course"), label).toBe(course.courseKey);
+        expect(query.get("stream"), label).toBe(stream);
+        covered.add(state.code);
+      }
+    }
+  }
+  expect(covered.size).toBe(50);
 });

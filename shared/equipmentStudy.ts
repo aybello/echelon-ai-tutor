@@ -1,5 +1,5 @@
 import { resolveCourseKey } from "./courseRegistry";
-import { withUSStudyContext } from "./usStudyContext";
+import { practiceHref } from "./funnelNavigation";
 
 export interface EquipmentFocus {
   slug: string;
@@ -133,7 +133,7 @@ export function lessonLink(
     focus.slug === "circular-clarifier"
       ? "/equipment-lab?" + params + "#clarifier"
       : "/equipment-lab/" + focus.slug + "?" + params;
-  return { ...focus, href: withUSStudyContext(path, course.courseKey, search) };
+  return { ...focus, href: practiceHref(path, course.courseKey, search) };
 }
 
 export function studyRoute(
@@ -153,7 +153,7 @@ export function studyRoute(
   return {
     topic,
     course,
-    practice: withUSStudyContext(practice, course?.courseKey, search),
+    practice: practiceHref(practice, course?.courseKey, search),
   };
 }
 
@@ -164,5 +164,5 @@ export function planLink(
 ) {
   const params = new URLSearchParams({ course: courseKey });
   if (topic) params.set("reviewTopic", topic);
-  return withUSStudyContext("/dashboard?" + params, courseKey, search);
+  return practiceHref("/dashboard?" + params, courseKey, search);
 }

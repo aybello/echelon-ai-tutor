@@ -150,7 +150,7 @@ const FormulasWW3 = lazy(() => import("./pages/FormulasWW3"));
 const FormulasWW4 = lazy(() => import("./pages/FormulasWW4"));
 const FormulasWQA = lazy(() => import("./pages/FormulasWQA"));
 const ContinuingEducation = lazy(() => import("./pages/ContinuingEducation"));
-const ContinuingEducationCourse = lazy(() => import("./pages/ContinuingEducationCourse"));
+const ContinuingEducationCourse = lazy(() => import("./pages/AcademyCourse"));
 const CeuOperatorLessonDemo = lazy(() => import("./pages/CeuOperatorLessonDemo"));
 // WPI Class 1
 const WpiClass1WaterQuiz = lazy(() => import("./pages/WpiClass1WaterQuiz"));

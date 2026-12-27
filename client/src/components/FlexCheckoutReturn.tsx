@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useT } from "@/lib/siteLanguage";
 import { trpc } from "@/lib/trpc";
 import { watchIdentityChanges } from "@shared/identityChange";
 import { flushSync } from "react-dom";
@@ -25,6 +26,7 @@ export function FlexCheckoutReturn({
   order: { orderId: number; sessionId: string };
   onReady: (orgId: number) => void;
 }) {
+  const t = useT();
   const [attempts, setAttempts] = useState(0);
   const [identityBlocked, setIdentityBlocked] = useState(false);
   const identity = trpc.teamFlex.checkoutIdentity.useQuery(undefined, {
@@ -37,9 +39,8 @@ export function FlexCheckoutReturn({
     () =>
       watchIdentityChanges(() => {
         flushSync(() => setIdentityBlocked(true));
-        void identity.refetch().then(result => {
-          if (result.isSuccess) setIdentityBlocked(false);
-        });
+        // Failed reads stay unverified, but should offer a retry, not a spinner.
+        void identity.refetch().then(() => setIdentityBlocked(false));
       }),
     [identity.refetch]
   );
@@ -69,21 +70,38 @@ export function FlexCheckoutReturn({
     return () => clearTimeout(timer);
   }, [result, attempts, status.refetch]);
   const returnPath = `/team?flex_order_id=${order.orderId}&session_id=${encodeURIComponent(order.sessionId)}`;
-  const signIn = `/account?next=${encodeURIComponent(returnPath)}`;
+  // /account sends signed-in managers straight back. On rejection let the
+  // purchasing manager verify their registered email and return to this order.
+  const orderRejected = verifiedManager && status.isError;
+  const signIn = `${orderRejected ? "/login/otp" : "/account"}?next=${encodeURIComponent(returnPath)}`;
+  const reference = `${t("Course Pass order", "Commande de laissez-passer")} TF-${order.orderId}`;
   const state = identityBlocked || identity.isFetching || (verifiedManager && status.isFetching)
     ? "checking" : result?.state;
   const messages = {
-    checking:
+    checking: t(
       "Checking your order. This page does not confirm a payment until the server verifies it.",
-    ready: "Payment verified. Your Course Pass licences are ready to assign.",
-    processing:
+      "Vérification de votre commande en cours. Le paiement sera confirmé ici après vérification par le serveur."
+    ),
+    ready: t(
+      "Payment verified. Your Course Pass licences are ready to assign.",
+      "Paiement confirmé. Vous pouvez maintenant attribuer vos laissez-passer."
+    ),
+    processing: t(
       "Payment verified. Your licences are still being prepared. Do not pay again. If this continues, contact team support with the order reference.",
-    payment_pending:
+      "Paiement confirmé. Vos licences sont en préparation. Ne payez pas de nouveau. Si le délai se prolonge, contactez le soutien en indiquant votre numéro de commande."
+    ),
+    payment_pending: t(
       "Payment has not been confirmed for this order. Do not create another order if your bank shows a charge. Contact team support.",
-    expired:
+      "Le paiement de cette commande n’est pas encore confirmé. Si votre banque indique un débit, ne passez pas une autre commande. Contactez le soutien."
+    ),
+    expired: t(
       "This checkout has expired. Contact team support before trying again if your bank shows a charge.",
-    needs_review:
+      "Cette session de paiement a expiré. Si votre banque indique un débit, contactez le soutien avant de réessayer."
+    ),
+    needs_review: t(
       "This order needs team support review. Do not pay again. Keep your order reference.",
+      "Le soutien doit examiner cette commande. Ne payez pas de nouveau. Conservez votre numéro de commande."
+    ),
   };
   return (
     <section
@@ -91,23 +109,27 @@ export function FlexCheckoutReturn({
       aria-live="polite"
     >
       <h1 className="text-lg font-semibold">
-        Course Pass order TF-{order.orderId}
+        {reference}
       </h1>
       <p className="mt-2 text-sm">
         {state
           ? messages[state]
-          : "Sign in with the purchasing manager email to verify this order. No payment details are shown to an unverified account."}
+          : identity.isError || orderRejected
+            ? t(
+                "Order status could not be verified. Check again or sign in with the manager email registered for this order.",
+                "Impossible de vérifier cette commande. Réessayez ou connectez-vous avec l’adresse courriel du gestionnaire inscrite sur la commande."
+              )
+            : t(
+                "Sign in with the purchasing manager email to verify this order. No payment details are shown to an unverified account.",
+                "Pour vérifier cette commande, connectez-vous avec l’adresse courriel du gestionnaire qui a fait l’achat. Les détails du paiement restent masqués tant que le compte n’est pas vérifié."
+              )}
       </p>
-      {(identity.isError || (verifiedManager && status.isError)) && (
-        <p className="mt-2 text-sm">
-          Order status could not be verified for this account. Sign in as the
-          purchasing manager or contact team support.
-        </p>
-      )}
       <div className="mt-3 flex flex-wrap gap-4 text-sm">
-        <a className="font-semibold text-blue-700 underline" href={signIn}>
-          Sign in as manager
-        </a>
+        {!state && (
+          <a className="font-semibold text-blue-700 underline" href={signIn}>
+            {t("Sign in as manager", "Se connecter comme gestionnaire")}
+          </a>
+        )}
         <button
           className="text-blue-700 underline"
           onClick={() => {
@@ -117,13 +139,13 @@ export function FlexCheckoutReturn({
             void identity.refetch().then(() => setIdentityBlocked(false));
           }}
         >
-          Check again
+          {t("Check again", "Vérifier à nouveau")}
         </button>
         <a
           className="text-blue-700 underline"
-          href={`mailto:abello@echeloninstitute.ca?subject=${encodeURIComponent(`Course Pass order TF-${order.orderId}`)}`}
+          href={`mailto:abello@echeloninstitute.ca?subject=${encodeURIComponent(reference)}`}
         >
-          Contact team support
+          {t("Contact team support", "Contacter le soutien")}
         </a>
       </div>
     </section>

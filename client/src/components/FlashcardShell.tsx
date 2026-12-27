@@ -7,7 +7,7 @@ import { useFlashcardPersistence } from "@/hooks/useFlashcardPersistence";
 import { useState, useMemo, useCallback, useEffect, useId } from "react";
 import type { ReactNode } from "react";
 import { Link, useSearch } from "wouter";
-import { withUSStudyContext } from "@shared/usStudyContext";
+import { practiceHref } from "@shared/funnelNavigation";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
 import SiteNav from "@/components/SiteNav";
@@ -126,7 +126,8 @@ function filterConceptual(qs: FlashcardQuestion[]): FlashcardQuestion[] {
 }
 
 export default function FlashcardShell({ questions, examName, examType, backPath: coursePath, modules, freeFlipLimit, productKey, allowMorePreview = true, cardContent, renderFrontSupplement }: FlashcardShellProps) {
-  const backPath = withUSStudyContext(coursePath, productKey ?? examType, useSearch());
+  const search = useSearch();
+  const backPath = practiceHref(coursePath, productKey ?? examType, search);
   // Remove calculation questions once, before any deck operations
   const conceptualQuestions = useMemo(() => filterConceptual(questions), [questions]);
   // The study screens follow the course's own language: a Quebec course is in

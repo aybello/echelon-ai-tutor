@@ -4,7 +4,7 @@ import type { CourseEntry } from "@shared/courseRegistry";
 import { formatProductPrice, US_WASTEWATER_PRODUCTS } from "@shared/products";
 import { stateLevelLabel } from "@shared/seoCatalog";
 import {
-  combinedUSWaterPracticeScope, usCatalogueCourses, usLocalExamLabel, US_STREAMS, type USStateConfig, type USStreamKey,
+  combinedUSWaterPracticeScope, dualStreamWaterState, usCatalogueCourses, usLocalExamLabel, US_STREAMS, type USStateConfig, type USStreamKey,
 } from "@shared/usExamRouting";
 import { usCourseDetailHref } from "@shared/usStateSeo";
 import { wastewaterPassHref, wastewaterProductKey } from "@shared/wastewaterPaths";
@@ -34,10 +34,6 @@ export type StateCard = {
 const FREE = { price: "Free", term: "No account needed", linkLabel: "Open guide" } as const;
 const CLASS_ORDER = ["Class D", "Class C", "Class B", "Class A"];
 
-/** Class D Water and three state courses cover both water streams in one pass. */
-const coversBothWaterStreams = (course: CourseEntry) =>
-  course.courseKey === "us-texas-class-d-water" || Boolean(combinedUSWaterPracticeScope(course.courseKey));
-
 function description(course: CourseEntry, state: USStateConfig, grade: string | undefined): string {
   if (state.code === "MO" && grade) {
     return `Practice all 110 questions for ${grade}. Only 100 count toward your score. Review identifies the 10 unscored questions.${
@@ -63,7 +59,7 @@ export function usCourseCardDetails(course: CourseEntry, state?: USStateConfig, 
   return {
     key: course.courseKey,
     courseKey: course.courseKey,
-    trackLabel: coversBothWaterStreams(course) ? "Water Treatment and Distribution"
+    trackLabel: dualStreamWaterState(course.courseKey) ? "Water Treatment and Distribution"
       : US_STREAMS.find(item => item.key === course.track)!.label,
     displayName: course.displayName,
     levelLabel: grade ?? (course.courseKey === "us-texas-class-d-water" ? "Class D"

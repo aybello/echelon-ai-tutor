@@ -44,12 +44,40 @@ describe("canonical individual funnel context", () => {
     expect(courseProvinceHref(path, "tx-wastewater-d", null, "")).toBe(path);
   });
 
+  it("only carries distribution into the matching combined water supply preview", () => {
+    const path = "/us/practice/ks-water-supply";
+    const context = "country=US&state=KS&stream=water-distribution";
+    const preview = (search: string) => courseProvinceHref(path, "ks-water-supply", null, search);
+    expect(preview(context + "&token=private")).toBe(path + "?" + context);
+    for (const extra of ["&stream=water-treatment", "&province=ON", "&country=CA", "&state=MN"]) {
+      expect(preview(context + extra)).not.toContain("stream=");
+    }
+    expect(preview("country=US&state=MN&stream=water-distribution")).toBe(path + "?country=US");
+    expect(preview("country=US&state=KS&stream=wastewater-collection")).toBe(path + "?country=US&state=KS");
+    expect(courseProvinceHref("/us/practice/ks-wastewater-treatment", "ks-wastewater-treatment", null, context))
+      .toBe("/us/practice/ks-wastewater-treatment?country=US&state=KS");
+  });
+
   it("returns to the same distribution filter when cancelling a combined water pass", () => {
     const origin = "https://echelonpass.com";
     const path = "/us/courses?country=US&state=KS&stream=water-distribution&usProduct=ks-water-supply#course-prices";
     expect(individualCheckoutCancelPath("ks-water-supply", origin + path, origin)).toBe(path);
     expect(usCoursePassHref("ks-water-supply", "stream=wastewater-collection")).toContain("stream=water-treatment");
   });
+  it("retains Texas Class D distribution only on its matching quiz and detail links", () => {
+    const key = "us-texas-class-d-water";
+    const query = "country=US&state=TX&stream=water-distribution";
+    const practice = "/" + key + "?" + query;
+    expect(courseProvinceHref("/" + key, key, null, query + "&next=private")).toBe(practice);
+    for (const path of ["/" + key, "/courses/" + key]) {
+      expect(safeCurrentDestination(path + "?" + query + "&token=private")).toBe(path + "?" + query);
+      for (const invalid of [query.replace("TX", "KS"), query + "&state=TX", query + "&province=ON", query + "&stream=water-treatment"]) {
+        expect(safeCurrentDestination(path + "?" + invalid)).not.toContain("stream=");
+      }
+    }
+    expect(safeCurrentDestination("/" + key + "-mock?" + query)).not.toContain("stream=");
+  });
+
   it.each(CAD_FUNNEL_PRODUCTS)("keeps $key and its CAD price without a duplicate preview mapping", product => {
     // A dedicated US course is identified by its US context, not a province.
     const isUSCourse = product.key.startsWith("us-");
@@ -264,5 +292,57 @@ describe("released US course pass destination", () => {
   it("leaves dedicated US Class I and Canadian pricing on the existing pricing page", () => {
     expect(buildPricingHref("us-class1-water", null, "country=US").startsWith("/pricing?")).toBe(true);
     expect(buildPricingHref("class1-water", "ON")).toBe("/pricing?product=class1-water&province=ON");
+  });
+});
+
+describe("re-authenticating from a scheduled review", () => {
+  const path = "/wpi-class1-wastewater";
+  const fresh = "?topic=Secondary+clarification&skill=topic&revision=fresh";
+  it("reopens the signed learner's course plan without forwarding free text or account details", () => {
+    const url = path + fresh + "&country=US&state=AK&email=private&token=secret&examResult=passed";
+    const destination = "/dashboard?course=wpi-class1-wastewater&country=US&state=AK";
+    expect(signInHref(url)).toBe("/account?next=" + encodeURIComponent(destination));
+    expect(safeCurrentDestination(destination)).toBe(destination);
+    expect(safeCurrentDestination("/class1-ww" + fresh + "&province=ON")).toBe("/dashboard?course=class1-ww&province=ON");
+    expect(safeCurrentDestination(path + fresh + "&course=oit&country=US&state=GA"))
+      .toBe("/dashboard?course=wpi-class1-wastewater&country=US&state=GA");
+  });
+  it("retains an explicit Nova Scotia boundary and never forwards a state without its country", () => {
+    const ns = safeCurrentDestination(path + fresh + "&province=AB&province=NS&country=US&state=AK");
+    expect(ns).toBe("/dashboard?course=wpi-class1-wastewater&province=NS");
+    expect(safeCurrentDestination(ns)).toBe(ns);
+    const ambiguous = safeCurrentDestination(path + fresh + "&country=US&country=CA&state=AK");
+    expect(ambiguous).toBe("/dashboard?course=wpi-class1-wastewater");
+    expect(safeCurrentDestination(ambiguous)).toBe(ambiguous);
+  });
+  it("keeps a Canadian practice selection only on the shared quiz and its signed dashboard", () => {
+    const plan = "/dashboard?course=wpi-class1-wastewater&country=CA";
+    const mock = path + "?mode=missed&revision=mock&country=CA";
+    expect(safeCurrentDestination(path + fresh + "&country=CA&state=AK")).toBe(plan);
+    expect(safeCurrentDestination(plan)).toBe(plan);
+    expect(safeCurrentDestination(mock)).toBe(mock);
+    for (const route of [path + "-flashcards", "/courses/wpi-class1-wastewater/interactive"]) {
+      expect(safeCurrentDestination(route + "?country=CA&token=private")).toBe(route + "?country=CA");
+    }
+    expect(safeCurrentDestination(path + fresh + "&country=CA&province=AB"))
+      .toBe("/dashboard?course=wpi-class1-wastewater&province=AB");
+    expect(safeCurrentDestination("/account?country=CA")).toBe("/dashboard");
+    for (const route of ["/pricing", "/dashboard?course=oit", "/unknown"]) {
+      expect(safeCurrentDestination(route + (route.includes("?") ? "&" : "?") + "country=CA")).toBe(route);
+    }
+  });
+  it("preserves latest-mock review without expanding it to every previous miss", () => {
+    const value = path + "?mode=missed&revision=mock&country=US&state=AK";
+    expect(safeCurrentDestination(value + "&sessionId=private")).toBe(value);
+    expect(safeCurrentDestination("/class1-water?mode=missed&revision=mock")).toBe("/class1-water?mode=missed&revision=mock");
+  });
+  it.each([
+    path + "?mode=missed&revision=mock&mode=missed", path + "?mode=missed&revision=mock&revision=fresh",
+    path + "?revision=mock", path + "?revision=fresh", path + fresh + "&mode=missed",
+    path + fresh + "&topic=other", "/pricing" + fresh, "/class1-water-mock" + fresh,
+    "/dashboard?mode=missed&revision=mock", "/unknown" + fresh,
+  ])("does not adopt ambiguous or out-of-scope review flags on %s", source => {
+    const dest = safeCurrentDestination(source);
+    expect(dest).not.toMatch(/revision=|topic=|skill=|dashboard\?course=/);
   });
 });

@@ -18,7 +18,7 @@ import PurchaseExamDatePrompt from "@/components/PurchaseExamDatePrompt";
 import { adsMeasurement } from "@/lib/googleAds";
 import { sharedWpiCheckoutState } from "@shared/funnelNavigation";
 import { waterPracticeForCourse } from "@shared/usWaterPractice";
-import { purchasedCourseNavigation } from "./accountAccess";
+import { billingStudySuffix, purchasedCourseNavigation } from "./accountAccess";
 import { wastewaterEdition, wastewaterPassName, wastewaterStreamForProduct } from "@shared/wastewaterPaths";
 
 export default function PurchaseSuccess() {
@@ -287,7 +287,7 @@ export function PurchaseConfirmation({ isCurrent }: BillingLifetime) {
               <section className="mt-5 mb-4 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
                 <h3 className="mb-2 font-semibold text-slate-900">{tr("Need a receipt for work?", "Besoin d’un reçu pour votre employeur ?")}</h3>
                 {!requiresSignIn && receiptId && <ReceiptDownload purchaseId={receiptId} />}
-                <Link className="mt-2 inline-block font-medium text-blue-700 underline underline-offset-2" href="/account?billing=personal">
+                <Link className="mt-2 inline-block font-medium text-blue-700 underline underline-offset-2" href={"/account?billing=personal" + billingStudySuffix(purchasedCourse?.courseKey, checkoutState, window.location.host)}>
                   {requiresSignIn
                     ? tr("Sign in with your checkout email to get your receipt", "Connectez-vous avec le courriel utilisé lors du paiement pour obtenir votre reçu")
                     : tr("View receipts in My Account", "Voir les reçus dans Mon compte")}

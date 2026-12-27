@@ -10,12 +10,14 @@ export function bankMockGuidance(key: string, state?: string) {
       return "Use this for municipal treatment. Check your Class IV exam notice or the separate industrial requirements with DEQ.";
     case "mo-wastewater-collection":
       return "Check the format for your voluntary MWEA sitting. Missouri’s January 2027 treatment change applies separately.";
+    case "mo-water-treatment":
+    case "mo-water-distribution":
     case "mo-wastewater-treatment":
-      return "This general exam uses the earlier 100-question format. For exams from January 1, 2027, use the Missouri grade options with 10 additional unscored items.";
+      return "This is general practice. From January 1, 2027, choose your Missouri grade in the mock finder for 100 scored questions and 10 unscored questions.";
     case "ny-water-treatment":
-      return "New York may also assess oral or practical skills. Check your grade’s exam instructions. Your training course average and exam score are separate.";
+      return "This mock combines grades. New York may also assess oral or practical skills. Check your grade’s exam instructions. Your training course average and exam score are separate.";
     case "ny-water-distribution":
-      return "Check whether your Grade C or D exam includes oral or practical skills. The required course hours describe training time only.";
+      return "This mock combines grades. Check whether your Grade C or D exam includes oral or practical skills. The required course hours describe training time only.";
     case "nc-wastewater-treatment":
       return "This is biological treatment practice for WW1–WW4. The 50-question Physical-Chemical I and Surface Irrigation outlines cover different exams.";
     case "nc-wastewater-collection":

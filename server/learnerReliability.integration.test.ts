@@ -5,7 +5,7 @@ import { appRouter } from "./routers";
 import { getDb } from "./db";
 import { signedHandoff } from "./signedMockHandoff";
 import { readRevisionPlan } from "./revisionPlan";
-import { mockHandoffs, examResults, questionAttempts, productAnalyticsEvents, questions, purchases, purchaseEmailOutbox } from "../drizzle/schema";
+import { bookmarks, mockHandoffs, examResults, questionAttempts, productAnalyticsEvents, questions, purchases, purchaseEmailOutbox } from "../drizzle/schema";
 import { recordPurchaseWithConfirmation, deliverPurchaseEmails } from "./purchaseEmailOutbox";
 import type { TrpcContext } from "./_core/context";
 import { hashAnalyticsEmail } from "./analytics";
@@ -39,6 +39,151 @@ suite("learner reliability with a real database", () => {
     await db.delete(questions).where(and(eq(questions.bankKey, databaseBank), inArray(questions.questionNum, ids)));
     if (sessions.length) await db.delete(purchaseEmailOutbox).where(inArray(purchaseEmailOutbox.stripeSessionId, sessions));
     await db.delete(purchases).where(eq(purchases.email, email));
+  });
+  it("matches US follow-up recommendations to the same signed learner's actual fresh draw", async () => {
+    const courseKey = "wpi-class1-wastewater";
+    const topic = "Synthetic regional review";
+    const numbers = [990101, 990102, 990103];
+    const item = (questionNum: number, question: string) => ({
+      bankKey: courseKey, questionNum, module: "Practice", topic, question,
+      options: '["One","Two","Three","Four"]', correctIndex: 0, explanation: "Synthetic fixture",
+      reviewStatus: "approved" as const,
+    });
+    const draw = (usPractice?: true) => caller.quiz.getRandomQuestions({
+      bankKey: courseKey, usPractice, topic, limit: 1, skill: "topic", revision: "fresh",
+    });
+    try {
+      await db.insert(purchases).values({ email, productKey: courseKey, productName: "Review fixture",
+        amountCAD: 12900, stripeSessionId: `cs_review_${randomUUID()}` });
+      await db.insert(questions).values([item(numbers[0], "Neutral previous item"), item(numbers[1], "Ontario rules")]);
+      await db.insert(questionAttempts).values({
+        examType: courseKey, courseKey, topic, studentEmail: email, questionId: numbers[0], correct: "no",
+        createdAt: new Date(Date.now() - 96 * 3600_000),
+      });
+      const usa = () => caller.dashboard.revisionPlan({ courseKey, usPractice: true });
+      expect(await usa()).toMatchObject([{ first: 1, right: 0, due: false, checkAt: null }]);
+      expect((await draw(true)).questions).toHaveLength(0);
+      expect(await caller.dashboard.revisionPlan({ courseKey })).toMatchObject([{ due: true, first: 1 }]);
+      expect((await draw()).questions.map(q => q.id)).toEqual([numbers[1]]);
+      await db.insert(questions).values(item(numbers[2], "Neutral follow-up"));
+      expect(await usa()).toMatchObject([{ first: 1, due: true }]);
+      expect((await draw(true)).questions.map(q => q.id)).toEqual([numbers[2]]);
+
+      const when = new Date();
+      const record = (questionId: number, correct: "yes" | "no", confidence: "low" | "high") =>
+        db.insert(questionAttempts).values({
+          examType: courseKey, courseKey, studentEmail: email, topic, questionId, correct, confidence, createdAt: when,
+        });
+      await record(numbers[2], "no", "low");
+      await record(numbers[1], "no", "low"); // latest, but Canadian-only
+      const otherDevice = appRouter.createCaller({ ...ctx });
+      const check = async (ids: number[], low: number, usPractice?: true) => {
+        const input = { examType: courseKey, usPractice };
+        expect(await otherDevice.dashboard.studyPlan(input)).toMatchObject({ totalMissed: ids.length, totalLowConf: low });
+        expect(await otherDevice.quiz.getMissedQuestions(input)).toEqual({ questionIds: ids, total: ids.length });
+        const review = await otherDevice.quiz.getRandomQuestions({ bankKey: courseKey, usPractice, reviewMode: "missed" });
+        expect(review.locked).toBe(false);
+        expect(review.questions.map(q => q.id).sort()).toEqual([...ids].sort());
+        const lowReview = await otherDevice.quiz.getRandomQuestions({ bankKey: courseKey, usPractice, reviewMode: "low-confidence" });
+        expect(lowReview.total).toBe(low);
+      };
+      await check([numbers[2], numbers[0]], 1, true);
+      // OAuth uses the verified account email even if a stale OTP cookie remains.
+      const accountFor = (id: number, accountEmail: string, staleEmail: string) => appRouter.createCaller({
+        ...ctx, user: { id, email: accountEmail } as TrpcContext["user"], studentEmail: staleEmail,
+      });
+      const account = accountFor(1900007, email, "other-" + email);
+      const shared = { examType: courseKey, usPractice: true } as const;
+      expect(await account.dashboard.studyPlan(shared)).toMatchObject({ totalMissed: 2, totalLowConf: 1 });
+      const retry = await account.quiz.getRandomQuestions({ bankKey: courseKey, usPractice: true, reviewMode: "missed" });
+      expect(retry.questions.map(q => q.id).sort()).toEqual([numbers[0], numbers[2]]);
+      expect(await account.quiz.getMissedQuestions(shared)).toEqual({ questionIds: [numbers[2], numbers[0]], total: 2 });
+      const unrelated = accountFor(1900008, "other-" + email, email);
+      expect(await unrelated.quiz.getMissedQuestions(shared)).toEqual({ questionIds: [], total: 0 });
+      expect(await unrelated.dashboard.studyPlan(shared)).toMatchObject({ totalMissed: 0, totalLowConf: 0 });
+      await check([numbers[1], numbers[2], numbers[0]], 2);
+      expect(await otherDevice.quiz.getMissedQuestions({ examType: courseKey, usPractice: true, limit: 1 }))
+        .toEqual({ questionIds: [numbers[2]], total: 2 });
+      // A correction in the same second supersedes the previous miss in both pools.
+      await record(numbers[2], "yes", "high");
+      await record(numbers[0], "yes", "high");
+      await check([], 0, true);
+      await check([numbers[1]], 1);
+      const stranger = appRouter.createCaller({ ...ctx, studentEmail: "other-" + email });
+      expect(await stranger.quiz.getMissedQuestions({ examType: courseKey, usPractice: true })).toEqual({ questionIds: [], total: 0 });
+      expect((await stranger.quiz.getRandomQuestions({ bankKey: courseKey, usPractice: true, reviewMode: "missed" })).locked).toBe(true);
+    } finally {
+      await db.delete(questions).where(and(eq(questions.bankKey, courseKey), inArray(questions.questionNum, numbers)));
+    }
+  });
+  it.each([true, undefined] as const)("only recommends drawable review items after a shared pass expires (US: %s)", async usPractice => {
+    const courseKey = "wpi-class1-wastewater";
+    const topic = "Synthetic fixed practice";
+    const weak = "Synthetic advanced treatment";
+    const learner = `preview-${randomUUID()}@echelon.test`;
+    const session = `cs_preview_${randomUUID()}`;
+    const numbers = Array.from({ length: 16 }, (_, i) => 990501 + i);
+    const account = appRouter.createCaller({ ...ctx, studentEmail: learner });
+    const input = { examType: courseKey, usPractice };
+    const record = (questionId: number, count = 1) => db.insert(questionAttempts).values(Array.from({ length: count }, () => ({
+      examType: courseKey, courseKey, studentEmail: learner, topic: questionId === numbers[15] ? weak : topic,
+      questionId, correct: "no" as const, confidence: "low" as const,
+    })));
+    const check = async (expected: number[], locked: boolean) => {
+      for (const reviewMode of ["missed", "low-confidence"] as const) {
+        const draw = await account.quiz.getRandomQuestions({ bankKey: courseKey, usPractice, reviewMode });
+        expect(draw.locked).toBe(locked);
+        expect(draw.total).toBe(expected.length);
+        expect(draw.questions.map(q => q.id).sort()).toEqual([...expected].sort());
+      }
+      const plan = await account.dashboard.studyPlan(input);
+      expect.soft(plan).toMatchObject({
+        totalMissed: expected.length, totalLowConf: expected.length,
+      });
+      const saved = await account.quiz.getRandomQuestions({ bankKey: courseKey, usPractice, reviewMode: "bookmarked" });
+      expect(saved.total).toBe((locked ? 1 : 2) + (usPractice ? 0 : 1));
+      expect.soft(plan?.totalBookmarked).toBe(saved.total);
+      const focused = await account.quiz.getRandomQuestions({ bankKey: courseKey, usPractice, topic: weak });
+      expect(focused.total).toBe(locked ? 0 : 1);
+      expect.soft(plan?.recommendations.find(item => item.type === "weak_topic")?.actionHref)
+        .toBe(focused.total ? `/${courseKey}?topic=${encodeURIComponent(weak)}` : undefined);
+      expect.soft(plan?.recommendations.some(item => item.type === "mock_exam")).toBe(false);
+      expect.soft(await account.quiz.getMissedQuestions(input)).toEqual({ questionIds: expected, total: expected.length });
+    };
+    try {
+      await db.insert(purchases).values({ email: learner, productKey: courseKey, productName: "Preview fixture",
+        amountCAD: 12900, stripeSessionId: session, accessExpiresAt: new Date(Date.now() + 86400000) });
+      await db.insert(questions).values(numbers.map(questionNum => ({
+        bankKey: courseKey, questionNum, module: "Practice", topic: questionNum === numbers[15] ? weak : topic,
+        question: questionNum === numbers[0] ? "Ontario rules" : `Synthetic item ${questionNum}`,
+        options: '["One","Two","Three","Four"]', correctIndex: 0, explanation: "Fixture",
+        reviewStatus: "approved" as const,
+      })));
+      // Include unattempted bookmarks, a Canadian-only slot and an off-preview weak topic.
+      await db.insert(bookmarks).values([numbers[0], numbers[1], numbers[15]].map(questionId => ({
+        bankKey: courseKey, questionId, studentEmail: learner,
+      })));
+      // Crossing the mock threshold must not turn an inaccessible weakness into readiness.
+      await record(numbers[15], 50);
+      await check([numbers[15]], false);
+      await db.update(purchases).set({ accessExpiresAt: new Date(Date.now() - 86400000) })
+        .where(eq(purchases.stripeSessionId, session));
+      // A Canadian-only preview slot must not pull #16 into the US sample.
+      await check([], true);
+      await record(numbers[0]);
+      await check(usPractice ? [] : [numbers[0]], true);
+      await record(numbers[1]);
+      await check(usPractice ? [numbers[1]] : [numbers[1], numbers[0]], true);
+      await db.update(purchases).set({ accessExpiresAt: new Date(Date.now() + 86400000) })
+        .where(eq(purchases.stripeSessionId, session));
+      await check(usPractice ? [numbers[1], numbers[15]] : [numbers[1], numbers[0], numbers[15]], false);
+    } finally {
+      await db.delete(bookmarks).where(eq(bookmarks.studentEmail, learner));
+      await db.delete(questionAttempts).where(eq(questionAttempts.studentEmail, learner));
+      await db.delete(purchases).where(eq(purchases.stripeSessionId, session));
+      await db.delete(productAnalyticsEvents).where(eq(productAnalyticsEvents.emailHash, hashAnalyticsEmail(learner)));
+      await db.delete(questions).where(and(eq(questions.bankKey, courseKey), inArray(questions.questionNum, numbers)));
+    }
   });
   it("keeps answer keys server-side until the complete signed mock is finalized", async () => {
     const issued = await caller.exam.startMock({ courseKey: bank });

@@ -56,7 +56,7 @@ Run the following application tests with local browser fixtures. They cover simu
 
 ```sh
 "${safe_node[@]}" ./node_modules/vitest/vitest.mjs run --maxWorkers=1 --minWorkers=1 \
-  server/usIndividualPurchase.integration.test.ts server/usPaidSales.test.ts \
+  server/usIndividualPurchase.test.ts server/usPaidSales.test.ts \
   server/usStudyReadiness.test.ts server/usWastewaterCommerce.test.ts \
   server/wastewaterLearner.test.ts server/nyGradePractice.test.ts server/nyGradeRouter.test.ts \
   server/usFormatReview.test.ts server/regionalWaterMock.test.ts server/wpiGradeAlignment.test.ts \

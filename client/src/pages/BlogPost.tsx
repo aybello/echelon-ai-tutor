@@ -78,8 +78,8 @@ export default function BlogPost() {
   const t = useT();
   const nav = useBlogNavigation(post?.tags);
   const resources = articleResources(slug, nav.usSite, nav.context, post?.language);
-  const content = useMemo(() => post ? renderContent(articleBody(post.content, post.title), nav.courses, nav.teams, nav.us) : "",
-    [post, nav.courses, nav.teams, nav.us]);
+  const content = useMemo(() => post ? renderContent(articleBody(post.content, post.title, post.slug, nav.usSite), nav.courses, nav.teams, nav.us) : "",
+    [post, nav.courses, nav.teams, nav.us, nav.usSite]);
 
   usePageMeta({
     title:

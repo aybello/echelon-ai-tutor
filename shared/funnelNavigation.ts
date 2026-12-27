@@ -8,14 +8,14 @@ import { sdGeneral, sdMockProfile } from "./sdWastewaterMock";
 import { waterPracticeForCourse, waterPracticeFromQuery, waterPracticeHref } from "./usWaterPractice";
 import { wastewaterEdition, wastewaterPassHref, wastewaterStreamForProduct, wastewaterStudyHref, wastewaterStreams } from "./wastewaterPaths";
 import { hasNovaScotiaProvince, isNovaScotiaCourseSupported } from "./novaScotiaPreparation";
-import { getCoursesForFamily, resolveCourseKey } from "./courseRegistry";
+import { getAllCourses, getCoursesForFamily, resolveCourseKey } from "./courseRegistry";
 import { getActiveIndividualProductByKey } from "./products";
 import { quebecBank } from "./quebecBanks";
 import { hostnameFromAuthority, marketingRegion, siteForHostname } from "./sitePolicy";
 import { usStateIdentity } from "./usStateNames";
-import { readUSStudyContext, withUSStudyContext } from "./usStudyContext";
+import { isSharedUSBank, readUSStudyContext, withUSStudyContext } from "./usStudyContext";
 import { REPLACED_US_COURSES, getReleasedUSProduct } from "./usCommercialRelease";
-import { combinedUSWaterPracticeScope, getStateByCode, getStateBySlug, selectedUSCatalogueCourse, sharedUSCourses, US_STREAMS, usCatalogueCourses, type USStateConfig } from "./usExamRouting";
+import { combinedUSWaterPracticeScope, dualStreamWaterState, getStateByCode, getStateBySlug, selectedUSCatalogueCourse, sharedUSCourses, US_STREAMS, usCatalogueCourses, usCourseHref, type USStateConfig } from "./usExamRouting";
 import { statePracticeBank } from "./pennsylvaniaBanks";
 import { municipalSelection } from "./municipalMock";
 
@@ -25,6 +25,30 @@ export type FunnelProvince = typeof FUNNEL_PROVINCES[number];
 export function funnelProvince(value?: string | null): FunnelProvince | undefined {
   const code = value?.toUpperCase();
   return FUNNEL_PROVINCES.find(province => province === code);
+}
+
+/** Keep a deliberate Canadian practice choice on a shared bank when
+ * visiting the US site. Use on internal study links only, never checkout. */
+export function canadianPracticeHref(path: string, courseKey: string | undefined, search: string): string | undefined {
+  const course = courseKey && resolveCourseKey(courseKey);
+  if (!course || !course.isActive || !isSharedUSBank(course.questionBankKey) || !path.startsWith("/")) return;
+  const query = new URLSearchParams(search);
+  const canada = query.getAll("country").length === 1 && query.get("country") === "CA";
+  const province = hasNovaScotiaProvince(query) ? "NS"
+    : (!query.has("country") || canada) && query.getAll("province").length === 1
+      ? funnelProvince(query.get("province")) : undefined;
+  if (!province && !canada) return;
+  const url = new URL(path, "https://echelon.invalid");
+  if (url.origin !== "https://echelon.invalid") return;
+  for (const key of ["province", "country", "state"]) url.searchParams.delete(key);
+  if (province) url.searchParams.set("province", province);
+  else url.searchParams.set("country", "CA");
+  return url.pathname + url.search + url.hash;
+}
+
+/** Carry only the learner's study market on a registered practice link. */
+export function practiceHref(path: string, courseKey: string | undefined, search: string) {
+  return canadianPracticeHref(path, courseKey, search) ?? withUSStudyContext(path, courseKey, search);
 }
 
 function productProvince(productKey: string, province?: string | null): FunnelProvince {
@@ -134,6 +158,22 @@ export function buildPricingHref(productKey?: string | null, province?: string |
   return withUSStudyContext(`/pricing?${params}`, product?.key, context);
 }
 
+// Only carry a stream from an explicit, unambiguous US selection. The
+// destination must separately validate the course against this state.
+function selectedDistribution(query: URLSearchParams) {
+  return query.get("country") === "US" && query.get("stream") === "water-distribution" && !query.has("province")
+    && ["state", "country", "stream"].every(key => query.getAll(key).length === 1);
+}
+
+/** On a US catalogue page the host can supply a missing country. Never
+ * normalise conflicting hints into a new selection on a combined course. */
+export function previewDistributionStream(query: URLSearchParams, state?: string) {
+  if (!state || query.getAll("state").length !== 1 || usStateIdentity(query.get("state"))?.code !== state) return;
+  const source = new URLSearchParams(query);
+  if (!source.has("country")) source.set("country", "US");
+  return selectedDistribution(source) ? "water-distribution" : undefined;
+}
+
 export function courseProvinceHref(path: string, productKey: string, province?: string | null, search = ""): string {
   if (quebecBank(productKey)) return path;
   if (hasNovaScotiaProvince(new URLSearchParams(search))) province = "NS";
@@ -145,13 +185,22 @@ export function courseProvinceHref(path: string, productKey: string, province?: 
     if (state) url.searchParams.set("state", state.code);
     return url.pathname + url.search;
   }
+  const { state } = readUSStudyContext(search);
+  const query = new URLSearchParams(search);
+  if (state && selectedDistribution(query) && dualStreamWaterState(productKey) === state.code) {
+    const course = resolveCourseKey(productKey);
+    if (course?.quizPath === path) return usCourseHref(course, "practice", state.code, "water-distribution") ?? path;
+  }
   if (getReleasedUSProduct(productKey)) {
-    const { state } = readUSStudyContext(search);
     const matches = !state || statePracticeBank(productKey)?.stateCode === state.code
-      || (new URLSearchParams(search).getAll("state").length === 1 && waterPracticeForCourse(state.code, productKey));
+      || (query.getAll("state").length === 1 && waterPracticeForCourse(state.code, productKey));
     return withUSStudyContext(path, productKey, matches ? search : "country=US");
   }
   if (!getActiveIndividualProductByKey(productKey)) return path;
+  if (!province && new URLSearchParams(search).get("country") === "CA") {
+    const canadian = canadianPracticeHref(path, productKey, search);
+    if (canadian) return canadian;
+  }
   const url = new URL(path, "https://echelon.invalid");
   url.searchParams.set("province", productProvince(productKey, province));
   return withUSStudyContext(`${url.pathname}${url.search}${url.hash}`, productKey, search);
@@ -302,12 +351,35 @@ export function safeCurrentDestination(destination: string): string {
     if (key === "panel" && !["notes", "tutor"].includes(value)) continue;
     params.set(key, value);
   }
+  // A review belongs to the signed learner. Never carry free-form topic
+  // text through login. Re-read due work on the registered course dashboard.
+  const query = url.searchParams;
+  const [review] = query.getAll("revision");
+  let resumePlan: string | undefined;
+  if (query.getAll("revision").length === 1 && query.getAll("mode").length <= 1) {
+    const course = getAllCourses().find(item => item.isActive && item.quizPath === url.pathname);
+    if (course && course.track !== "construction-electrician") {
+      if (review === "mock" && query.get("mode") === "missed") params.set("revision", "mock");
+      if (review === "fresh" && (!query.has("mode") || query.get("mode") === "standard")
+        && query.getAll("topic").length === 1 && query.get("topic")?.trim()) {
+        resumePlan = course.courseKey;
+      }
+    }
+  }
   if (hasNovaScotiaProvince(url.searchParams)) {
     params.set("province", "NS");
   } else if (url.searchParams.get("country") === "US") {
     params.set("country", "US");
     const state = usStateIdentity(url.searchParams.get("state"));
     if (state) params.set("state", state.code);
+    if (state && selectedDistribution(url.searchParams)) {
+      // Rebuild the display filter from this state's registered quiz or
+      // detail page. Never use a product hint to identify the current page.
+      const match = getCoursesForFamily("us-state").some(course =>
+        (course.quizPath === url.pathname || `/courses/${course.courseKey}` === url.pathname)
+        && dualStreamWaterState(course.courseKey) === state.code);
+      if (match) params.set("stream", "water-distribution");
+    }
     if (state?.code === "NY") {
       for (const stream of ["water-treatment", "water-distribution"] as const) {
         if (url.pathname !== resolveCourseKey("ny-" + stream)?.quizPath) continue;
@@ -315,6 +387,27 @@ export function safeCurrentDestination(destination: string): string {
         if (grade) params.set("grade", grade);
       }
     }
+  }
+  // A shared quiz defaults to the host market. Retain an explicit Canadian
+  // selection even when no province was given. Do not apply it to checkout.
+  if (!params.has("province") && query.getAll("country").length === 1 && query.get("country") === "CA") {
+    const selected = url.pathname === "/dashboard" && query.getAll("course").length === 1
+      ? resolveCourseKey(params.get("course") ?? "")
+      : getAllCourses().find(item => item.quizPath === url.pathname || item.flashcardPath === url.pathname
+        || "/courses/" + item.courseKey + "/interactive" === url.pathname);
+    if (selected?.isActive && isSharedUSBank(selected.questionBankKey)) params.set("country", "CA");
+  }
+  if (resumePlan) {
+    const plan = new URLSearchParams({ course: resumePlan });
+    if (hasNovaScotiaProvince(query)) plan.set("province", "NS");
+    else if (params.get("country") === "CA") plan.set("country", "CA");
+    else if (params.has("country") && query.getAll("country").length === 1) {
+      plan.set("country", "US");
+      if (query.getAll("state").length === 1 && params.has("state")) plan.set("state", params.get("state")!);
+    } else if (params.has("province") && query.getAll("province").length === 1) {
+      plan.set("province", params.get("province")!);
+    }
+    return "/dashboard?" + plan;
   }
   // Resolve the registered route, including dedicated mock pages outside
   // /us/mock/:courseKey. A grade never carries over to a quiz or a different form.

@@ -28,6 +28,7 @@ import { StudyLocaleProvider } from "@/lib/studyLocale";
 import { buildPricingHref, funnelProvince, usCoursePassHref } from "@shared/funnelNavigation";
 import UsQuizOffer from "@/components/UsQuizOffer";
 import { equipmentCourse, lessonLink, planLink } from "@shared/equipmentStudy";
+import { useUSExamSchedule } from "@/hooks/useUSExamSchedule";
 import { readUSStudyContext, withUSStudyContext } from "@shared/usStudyContext";
 import { usPracticeScope } from "@/lib/usPracticeScope";
 import { getStateByCode } from "@shared/usExamRouting";
@@ -326,17 +327,18 @@ export default function QuizShell({
   const labPlan = labCourse && labParams.has("fromLab") && planLink(labCourse.courseKey, labParams.get("topic"), search);
   const relatedLesson = lessonLink(labCourse?.courseKey, current?.topic ?? current?.module, current?.question, search);
   const revisionReturn = canonicalCourse && !studySession && ["fresh", "mock"].includes(labParams.get("revision") ?? "")
-    ? withUSStudyContext(`/dashboard?course=${encodeURIComponent(canonicalCourse.courseKey)}`, canonicalCourse.courseKey, search)
+    ? planLink(canonicalCourse.courseKey, null, search)
     : undefined;
   const interactiveHref = getCourseInteractiveHref(canonicalCourse?.courseKey, search);
+  const nextExamChange = useUSExamSchedule(usContext.state?.code);
   const localStudy = React.useMemo(() => usContext.state
     ? localStudyLesson(getStateByCode(usContext.state.code), canonicalCourse) : undefined,
-    [canonicalCourse, usContext.state]);
+    [canonicalCourse, usContext.state, nextExamChange]);
   // A dedicated US course carries its own US question bank, so it is named as
   // such. A shared WPI course is only labelled US preparation when the learner
   // actually carries US study context, and stays honest about being shared.
   const missouriGrade = React.useMemo(() => usContext.state?.code === "MO" && canonicalCourse
-    ? missouriMockGrade(canonicalCourse.courseKey, search) : undefined, [canonicalCourse, search, usContext.state?.code]);
+    ? missouriMockGrade(canonicalCourse.courseKey, search) : undefined, [canonicalCourse, search, usContext.state?.code, nextExamChange]);
   const displaySubtitle = missouriGrade
     ? `Missouri ${missouriGrade} · ${canonicalCourse?.examFamily === "us-wpi" ? "US Class I" : "Shared WPI"} preparation · 110-question mock`
     : canonicalCourse?.examFamily === "us-wpi"
@@ -391,7 +393,7 @@ export default function QuizShell({
   const bookmarkUtils = trpc.useUtils();
   // Same query the session hook uses, so it is shared from the cache, not fetched twice.
   const missedForShortcut = trpc.quiz.getMissedQuestions.useQuery(
-    { examType: examType ?? "", limit: 50 },
+    { examType: examType ?? "", limit: 50, usPractice },
     { enabled: Boolean(examType), refetchOnWindowFocus: false },
   );
   const missedCount = studySession?.missed ?? missedForShortcut.data?.total ?? 0;
@@ -725,6 +727,7 @@ export default function QuizShell({
   const visual = confirmed && !gate && isCalculation && locale === "en" && !renderQuestionSupplement
     ? practiceVisual(current, correctIdx) : null;
 
+  const guidePath = confirmed && !gate && getPracticeGuidePath(currentPath, search);
   const processLab = confirmed && !gate && practiceLabLink(search, canonicalCourse, currentPath,
     typeof current.topic === "string" ? current.topic : current.module);
 
@@ -942,7 +945,7 @@ export default function QuizShell({
               <div className="practice-resource-actions">
                 {moduleOverviews && <button type="button" onClick={() => openStudyNotes(current.module ?? null)}>{t("quiz.readTopicNotes")}</button>}
                 {formulaLink && <a href={formulaLink} target="_blank" rel="noopener noreferrer">{t("practice.formulaSheet")}</a>}
-                {getPracticeGuidePath(currentPath) && <a href={getPracticeGuidePath(currentPath)!}>{t("guide.process")}</a>}
+                {guidePath && <a href={guidePath}>{t("guide.process")}</a>}
                 {processLab && <a href={processLab} target="_blank" rel="noopener noreferrer">{t("guide.processLab")} <span aria-hidden>↗</span></a>}
                 {relatedLesson && <a href={relatedLesson.href}>{t("guide.equipment")}</a>}
               </div>

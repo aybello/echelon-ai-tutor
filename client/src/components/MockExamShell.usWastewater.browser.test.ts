@@ -389,6 +389,83 @@ it.each(["us-class1-water-dist", "wpi-class1-water-coll"])(
     });
   }, 15000);
 
+it.each(["focus", "pageshow"])("updates the open Missouri mock setup on %s before issuing a new form", async event => {
+  const key = "us-class1-water";
+  await fixture(input => format(input.studyState === "MO" ? 110 : 100), async (page, starts) => {
+    await page.clock.setFixedTime(new Date(missouriSwitch - 60000));
+    await page.goto(url(key, "MO"));
+    const intro = page.locator(".mes-intro-card");
+    expect(await intro.innerText()).toContain("100 MCQ");
+    await page.clock.setFixedTime(new Date(missouriSwitch));
+    await page.evaluate(name => window.dispatchEvent(new Event(name)), event);
+    await intro.getByRole("heading", { name: /Missouri Drinking Water D/ }).waitFor();
+    expect(starts).toHaveLength(0);
+    await start(page, format(110));
+    expect(starts).toEqual([{ courseKey: key, studyState: "MO" }]);
+  });
+});
+
+it("keeps an OTP learner's active Missouri form during access revalidation", async () => {
+  const key = "us-class1-water";
+  await fixture(input => format(input.studyState === "MO" ? 110 : 100), async (page, starts) => {
+    await page.addInitScript(() => localStorage.setItem("fixture-auth", "otp"));
+    await page.clock.setFixedTime(new Date(missouriSwitch - 60000));
+    await page.goto(url(key, "MO"));
+    await start(page, format(100));
+    await page.getByRole("button", { name: /Alpha/ }).click();
+    await page.clock.setFixedTime(new Date(missouriSwitch));
+    await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+    await page.locator(".mes-active-header-right").getByText(/2:59:00/).first().waitFor({ timeout: 1800 });
+    expect(await page.getByRole("button", { name: /Alpha/ }).getAttribute("aria-pressed")).toBe("true");
+    expect(await page.locator(".mes-navigator > div > button").count()).toBe(100);
+    expect(starts).toEqual([{ courseKey: key }]);
+  });
+});
+
+it("keeps the original Missouri WPI attempt on a same-state query change after midnight", async () => {
+  const key = "wpi-class2-water";
+  await fixture(input => format(input.studyState === "MO" ? 110 : 100), async (page, starts) => {
+    await page.clock.setFixedTime(new Date(missouriSwitch - 60000));
+    await page.goto(url(key, "MO"));
+    await start(page, format(100));
+    await page.getByRole("button", { name: /Alpha/ }).click();
+    await page.clock.setFixedTime(new Date(missouriSwitch));
+    await page.evaluate(() => history.pushState(null, "", location.href + "&ref=study"));
+    await page.locator(".mes-active-header-right").getByText(/2:59:00/).first().waitFor({ timeout: 1800 });
+    expect(await page.getByRole("button", { name: /Alpha/ }).getAttribute("aria-pressed")).toBe("true");
+    expect(await page.locator(".mes-navigator > div > button").count()).toBe(100);
+    expect(starts).toEqual([{ courseKey: key, usPractice: true }]);
+    await page.getByRole("button", { name: /Bravo/ }).click();
+    const keys = await page.evaluate(() => Object.keys(sessionStorage).filter(k => k.startsWith("echelon.mock.v1:")));
+    expect(keys).toHaveLength(1);
+    expect(keys[0]).not.toContain(":MO:");
+  });
+});
+
+it("keeps an active Missouri attempt intact and checks the new format before a retake", async () => {
+  const key = "us-class1-water";
+  await fixture(input => format(input.studyState === "MO" ? 110 : 100), async (page, starts, submits) => {
+    await page.clock.setFixedTime(new Date(missouriSwitch - 60000));
+    await page.goto(url(key, "MO"));
+    await start(page, format(100));
+    await page.getByRole("button", { name: /Alpha/ }).click();
+    await page.clock.setFixedTime(new Date(missouriSwitch));
+    await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+    await page.locator(".mes-active-header-right").getByText(/2:59:00/).first().waitFor();
+    expect(await page.getByRole("button", { name: /Alpha/ }).getAttribute("aria-pressed")).toBe("true");
+    const nav = page.locator(".mes-navigator > div > button");
+    expect(await nav.count()).toBe(100);
+    await page.locator(".mes-active-header-right").getByRole("button", { name: "Submit ✓" }).click();
+    await page.getByRole("button", { name: /Retake Exam/ }).click();
+    expect(submits[0].answers).toHaveLength(100);
+    expect(submits[0].answers[0].selectedIndex).toBe(0);
+    await page.locator(".mes-intro-card").getByRole("heading", { name: /Missouri Drinking Water D/ }).waitFor();
+    expect(starts).toEqual([{ courseKey: key }]);
+    await start(page, format(110));
+    expect(starts[1]).toEqual({ courseKey: key, studyState: "MO" });
+  });
+});
+
 it("keeps the old water draft separate from the Missouri form across midnight", async () => {
   const key = "us-class1-water";
   await fixture(input => format(input.studyState === "MO" ? 110 : 100), async (page, starts) => {
@@ -1214,7 +1291,12 @@ it.each([
   ["TX", "tx-wastewater-a", "select multiple answers"],
   ["TX", "tx-wastewater-collection-ii", "select multiple answers"],
   ["NC", "nc-wastewater-treatment", "WW1–WW4"],
+  ["MO", "mo-water-treatment", "100 scored questions and 10 unscored questions"],
+  ["MO", "mo-water-distribution", "100 scored questions and 10 unscored questions"],
+  ["MO", "mo-wastewater-treatment", "100 scored questions and 10 unscored questions"],
+  ["MO", "mo-wastewater-collection", "voluntary MWEA"],
   ["VT", "vt-wastewater-treatment", "Domestic Grades I–V"],
+  ["NY", "ny-water-treatment", "oral or practical skills"],
   ["VT", "vt-water-treatment", "1A and 1B require registration only"],
   ["NY", "ny-water-distribution", "oral or practical skills"],
   ["VA", "abc-water-distribution", "Waterworks Classes 1–6"],
@@ -1223,6 +1305,7 @@ it.each([
     await page.goto(url(key, state));
     const intro = await page.locator(".mes-intro-card").innerText();
     expect(intro).toContain(note);
+    if (state === "NY") expect(intro).toContain("combines grades");
     expect(intro).toContain("100 questions");
     expect(starts).toHaveLength(0);
     if (state === "VA") {
