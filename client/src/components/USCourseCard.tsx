@@ -10,7 +10,7 @@ import { usCourseHref, type USStateConfig } from "@/lib/stateConfig";
 import { usCataloguePassHref, usCatalogueProduct } from "@/lib/usCoursePass";
 import { usCoursePassHref } from "@shared/funnelNavigation";
 import { usCourseDetailHref } from "@shared/usStateSeo";
-import { combinedUSWaterPracticeScope, usLocalExamLabel, type USStreamKey } from "@shared/usExamRouting";
+import { combinedUSWaterPracticeScope, dualStreamWaterState, usLocalExamLabel, type USStreamKey } from "@shared/usExamRouting";
 import type { CourseEntry } from "@shared/courseRegistry";
 import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 import { formatProductPrice } from "@shared/products";
@@ -74,7 +74,8 @@ export default function USCourseCard(props: CourseCardProps) {
   const studyPlan = pathHref(course.courseKey, "choose", 1, state?.code);
   const flashcards = usCourseHref(course, "flashcards", state?.code);
   const formula = usCourseHref(course, "formula", state?.code);
-  const details = !independent && usCourseDetailHref(course.courseKey, state);
+  const details = !independent && usCourseDetailHref(course.courseKey, state,
+    stream === "water-distribution" && dualStreamWaterState(course.courseKey) ? stream : undefined);
   if (!practice) return null;
   return <article className="us-card us-course-card" data-course-key={course.courseKey} aria-labelledby={titleId}>
     <div className="us-course-summary">

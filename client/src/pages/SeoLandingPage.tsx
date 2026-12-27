@@ -23,7 +23,7 @@ import { readUSStudyContext } from "@shared/usStudyContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useStructuredData } from "@/hooks/useStructuredData";
 import { resolveCourseKey } from "@shared/courseRegistry";
-import { buildPricingHref, courseProvinceHref, individualCheckoutState } from "@shared/funnelNavigation";
+import { buildPricingHref, courseProvinceHref, individualCheckoutState, previewDistributionStream } from "@shared/funnelNavigation";
 import { getStateByCode } from "@shared/usExamRouting";
 import { checkoutMarket } from "@/lib/checkoutMarket";
 import { formatProductPrice, getActiveIndividualProductByKey, productCurrency, productUnitAmountCents, usPricedProduct } from "@shared/products";
@@ -172,6 +172,9 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
   // A shared course can be opened from a state that does not use it. It stays
   // on sale, with a note about that state, but is not recorded as a match.
   const buyingState = visitorState && getStateByCode(individualCheckoutState(course.courseKey, visitorState))?.code;
+  const previewContext = new URLSearchParams(search);
+  if (!previewDistributionStream(previewContext, visitorState)) previewContext.delete("stream");
+  if (us) previewContext.set("country", "US");
   if (us) pricingContext.set("country", "US");
   else pricingContext.delete("country");
   const pricingHref = buildPricingHref(
@@ -286,7 +289,7 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
               </div>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
-                  href={us ? courseProvinceHref(course.quizPath, course.courseKey, null, pricingContext.toString()) : course.quizPath}
+                  href={us ? courseProvinceHref(course.quizPath, course.courseKey, null, previewContext.toString()) : course.quizPath}
                   className="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-5 py-3 font-bold text-white shadow-sm hover:bg-blue-800"
                 >
                   Start the free preview <ArrowRight size={17} />

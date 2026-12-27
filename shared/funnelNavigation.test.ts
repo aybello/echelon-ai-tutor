@@ -64,6 +64,20 @@ describe("canonical individual funnel context", () => {
     expect(individualCheckoutCancelPath("ks-water-supply", origin + path, origin)).toBe(path);
     expect(usCoursePassHref("ks-water-supply", "stream=wastewater-collection")).toContain("stream=water-treatment");
   });
+  it("retains Texas Class D distribution only on its matching quiz and detail links", () => {
+    const key = "us-texas-class-d-water";
+    const query = "country=US&state=TX&stream=water-distribution";
+    const practice = "/" + key + "?" + query;
+    expect(courseProvinceHref("/" + key, key, null, query + "&next=private")).toBe(practice);
+    for (const path of ["/" + key, "/courses/" + key]) {
+      expect(safeCurrentDestination(path + "?" + query + "&token=private")).toBe(path + "?" + query);
+      for (const invalid of [query.replace("TX", "KS"), query + "&state=TX", query + "&province=ON", query + "&stream=water-treatment"]) {
+        expect(safeCurrentDestination(path + "?" + invalid)).not.toContain("stream=");
+      }
+    }
+    expect(safeCurrentDestination("/" + key + "-mock?" + query)).not.toContain("stream=");
+  });
+
   it.each(CAD_FUNNEL_PRODUCTS)("keeps $key and its CAD price without a duplicate preview mapping", product => {
     // A dedicated US course is identified by its US context, not a province.
     const isUSCourse = product.key.startsWith("us-");

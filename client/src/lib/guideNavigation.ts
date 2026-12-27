@@ -1,5 +1,4 @@
-import { combinedUSWaterPracticeScope, getStateByCode, usCatalogueCourses } from "@shared/usExamRouting";
-import { statePracticeBank } from "@shared/pennsylvaniaBanks";
+import { dualStreamWaterState, getStateByCode, usCatalogueCourses } from "@shared/usExamRouting";
 import { regionalDiscoverySearch, siteForHostname } from "@shared/sitePolicy";
 import { resolveCourseKey, type CourseEntry } from "@shared/courseRegistry";
 import { mockStudyState } from "@shared/usMockFormat";
@@ -37,13 +36,13 @@ export function guideNavigation(search: string, hostname?: string) {
 /** A combined supply bank serves two guides. Only trust the stream when
  * the course and explicit US state agree. Treatment is its default. */
 export function supplyGuideContext(courseKey: string | undefined, search: string) {
-  if (!courseKey || !combinedUSWaterPracticeScope(courseKey)) return;
+  if (!courseKey || !dualStreamWaterState(courseKey)) return;
   const query = new URLSearchParams(search);
   if (query.has("province") || query.getAll("country").length !== 1 || query.getAll("state").length !== 1
     || query.getAll("stream").length > 1) return;
   const { state } = readUSStudyContext(search);
   const stream = query.get("stream") ?? "water-treatment";
-  if (!state || state.code !== statePracticeBank(courseKey)?.stateCode
+  if (!state || state.code !== dualStreamWaterState(courseKey)
     || (stream !== "water-treatment" && stream !== "water-distribution")) return;
   return { course: courseKey, country: "US", state: state.code, stream } as const;
 }
@@ -51,7 +50,7 @@ export function supplyGuideContext(courseKey: string | undefined, search: string
 /** Single-stream quizzes know their course from the route. A guide may only
  * restore that choice with an explicit, matching stream and state listing. */
 export function practiceGuideContext(course: CourseEntry | undefined, search: string, guideStream?: GuideStream) {
-  if (!course?.isActive || combinedUSWaterPracticeScope(course.courseKey)) return;
+  if (!course?.isActive || dualStreamWaterState(course.courseKey)) return;
   const state = getStateByCode(mockStudyState(search));
   if (!state) return;
   const query = new URLSearchParams(search);

@@ -1,7 +1,7 @@
 import { nyStudyChoice, withNYGrade } from "@/lib/usGradeLinks";
 import { paidCheckoutContext } from "@/lib/marketingAnalytics";
 import { wastewaterPracticeCount, wastewaterStreamForProduct, type WastewaterStream } from "@shared/wastewaterPaths";
-import { sharedWpiCheckoutState } from "@shared/funnelNavigation";
+import { previewDistributionStream, sharedWpiCheckoutState } from "@shared/funnelNavigation";
 import { waterPracticeForCourse } from "@shared/usWaterPractice";
 import { isPublicUSCheckoutContext } from "@shared/usStudyContext";
 import { useRef, useState } from "react";
@@ -57,8 +57,7 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
   const wastewater = wastewaterStreamForProduct(courseKey);
   const { jurisdiction } = readIndividualCheckoutContext(globalThis.window?.location?.search ?? "", course?.examFamily, courseKey);
   const query = new URLSearchParams(globalThis.window?.location?.search);
-  const streams = query.getAll("stream");
-  const practiceHref = course && usCourseHref(course, "practice", stateCode, streams.length === 1 ? streams[0] : undefined);
+  const practiceHref = course && usCourseHref(course, "practice", stateCode, previewDistributionStream(query, stateCode));
   const product = course && practiceHref ? usCatalogueProduct(course) : undefined;
   const [error, setError] = useState("");
   // React state updates after a render, so two taps in the same frame would

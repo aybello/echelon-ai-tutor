@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { US_STATE_CONFIGS, US_STREAMS, usCatalogueCourses, usCourseHref } from "@shared/usExamRouting";
 import { getAllCourses, resolveCourseKey } from "@shared/courseRegistry";
 import { plantFor, unitIds } from "@shared/processLab";
 import { getPracticeGuidePath } from "./practiceResources";
@@ -266,4 +267,26 @@ describe("US practice to reading guide", () => {
     expect(getPracticeGuidePath("/us/practice/tx-wastewater-treatment-c", query)).toBe("/wastewater");
     expect(getPracticeGuidePath("/class1-ww", query)).toBe("/wastewater");
   });
+});
+
+it("round-trips every listed US practice stream through its reading guide", () => {
+  const covered = new Set<string>();
+  for (const state of Object.values(US_STATE_CONFIGS)) {
+    for (const { key: stream } of US_STREAMS) {
+      for (const course of usCatalogueCourses(state, stream)) {
+        const route = usCourseHref(course, "practice", state.code, stream);
+        const label = [state.code, stream, course.courseKey].join(" / ");
+        expect(route, label).toBeTruthy();
+        const practice = new URL(route!, "https://example.test");
+        const guide = getPracticeGuidePath(practice.pathname, practice.search);
+        expect(guide, label).toBeTruthy();
+        const query = new URL(guide!, practice).searchParams;
+        expect(query.get("state"), label).toBe(state.code);
+        expect(query.get("course"), label).toBe(course.courseKey);
+        expect(query.get("stream"), label).toBe(stream);
+        covered.add(state.code);
+      }
+    }
+  }
+  expect(covered.size).toBe(50);
 });

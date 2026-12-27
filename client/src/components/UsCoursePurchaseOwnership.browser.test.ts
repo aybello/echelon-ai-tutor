@@ -103,3 +103,16 @@ it.each([
     expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
   } finally { await page.close(); }
 });
+
+it.each([
+  [undefined, "?state=KS&stream=water-distribution", ""],
+  ["TX", "?country=US&country=CA&state=TX&stream=water-distribution", "&state=TX"],
+  ["TX", "?country=US&state=TX&stream=water-distribution", "&state=TX&stream=water-distribution"],
+] as const)("limits Texas Class D owned links to matching state context %s %s", async (state, search, suffix) => {
+  const page = await mount({ data: { hasAccess: true } }, "us-texas-class-d-water", state, search);
+  try {
+    expect(await page.getByRole("link", { name: /^Open / }).getAttribute("href"))
+      .toBe("/us-texas-class-d-water?country=US" + suffix);
+    expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
+  } finally { await page.close(); }
+});

@@ -661,6 +661,13 @@ it.each([
     expect(await chosen.getByRole("button", { name: `Buy course pass · ${price}`, exact: true }).isDisabled()).toBe(true);
     expect(await page.locator(`[data-us-purchase="${key}"]`).count()).toBe(1);
     expect(await chosen.getByRole("link", { name: "Practice Quiz", exact: true }).getAttribute("href")).toContain(`?country=US&state=${state}`);
+    if (key === "us-texas-class-d-water") {
+      const context = "country=US&state=TX&stream=water-distribution";
+      expect(await chosen.getByRole("link", { name: "Practice Quiz", exact: true }).getAttribute("href"))
+        .toBe("/us-texas-class-d-water?" + context);
+      expect(await chosen.getByRole("link", { name: /Course details for Texas Class D Water/ }).getAttribute("href"))
+        .toBe("https://echelonpass.com/courses/us-texas-class-d-water?" + context);
+    }
   });
 }, 10000);
 
@@ -1151,4 +1158,13 @@ it("shows the local certification evidence and pending exam details only for the
     expect(await citation.getAttribute("href")).toContain("legis.texas.gov/");
     expect(await treatment.innerText()).not.toContain("Ecology approves");
   });
+});
+
+it("ignores conflicting countries on combined course previews", async () => {
+  await fixture("/courses/us-texas-class-d-water?country=US&country=CA&state=TX&stream=water-distribution",
+    390, async page => {
+      const href = await page.getByRole("link", { name: "Start the free preview" }).getAttribute("href");
+      expect(href).toMatch(/^\/us-texas-class-d-water\?country=US/);
+      expect(href).not.toContain("stream=");
+    }, "echelonpass.com");
 });

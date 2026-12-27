@@ -15,7 +15,7 @@ import { hostnameFromAuthority, marketingRegion, siteForHostname } from "./siteP
 import { usStateIdentity } from "./usStateNames";
 import { readUSStudyContext, withUSStudyContext } from "./usStudyContext";
 import { REPLACED_US_COURSES, getReleasedUSProduct } from "./usCommercialRelease";
-import { combinedUSWaterPracticeScope, getStateByCode, getStateBySlug, selectedUSCatalogueCourse, sharedUSCourses, US_STREAMS, usCatalogueCourses, usCourseHref, type USStateConfig } from "./usExamRouting";
+import { combinedUSWaterPracticeScope, dualStreamWaterState, getStateByCode, getStateBySlug, selectedUSCatalogueCourse, sharedUSCourses, US_STREAMS, usCatalogueCourses, usCourseHref, type USStateConfig } from "./usExamRouting";
 import { statePracticeBank } from "./pennsylvaniaBanks";
 import { municipalSelection } from "./municipalMock";
 
@@ -141,6 +141,15 @@ function selectedDistribution(query: URLSearchParams) {
     && ["state", "country", "stream"].every(key => query.getAll(key).length === 1);
 }
 
+/** On a US catalogue page the host can supply a missing country. Never
+ * normalise conflicting hints into a new selection on a combined course. */
+export function previewDistributionStream(query: URLSearchParams, state?: string) {
+  if (!state || query.getAll("state").length !== 1 || usStateIdentity(query.get("state"))?.code !== state) return;
+  const source = new URLSearchParams(query);
+  if (!source.has("country")) source.set("country", "US");
+  return selectedDistribution(source) ? "water-distribution" : undefined;
+}
+
 export function courseProvinceHref(path: string, productKey: string, province?: string | null, search = ""): string {
   if (quebecBank(productKey)) return path;
   if (hasNovaScotiaProvince(new URLSearchParams(search))) province = "NS";
@@ -152,15 +161,15 @@ export function courseProvinceHref(path: string, productKey: string, province?: 
     if (state) url.searchParams.set("state", state.code);
     return url.pathname + url.search;
   }
+  const { state } = readUSStudyContext(search);
+  const query = new URLSearchParams(search);
+  if (state && selectedDistribution(query) && dualStreamWaterState(productKey) === state.code) {
+    const course = resolveCourseKey(productKey);
+    if (course?.quizPath === path) return usCourseHref(course, "practice", state.code, "water-distribution") ?? path;
+  }
   if (getReleasedUSProduct(productKey)) {
-    const { state } = readUSStudyContext(search);
-    const query = new URLSearchParams(search);
     const matches = !state || statePracticeBank(productKey)?.stateCode === state.code
       || (query.getAll("state").length === 1 && waterPracticeForCourse(state.code, productKey));
-    if (matches && state && selectedDistribution(query) && combinedUSWaterPracticeScope(productKey)) {
-      const course = resolveCourseKey(productKey);
-      if (course?.quizPath === path) return usCourseHref(course, "practice", state.code, "water-distribution") ?? path;
-    }
     return withUSStudyContext(path, productKey, matches ? search : "country=US");
   }
   if (!getActiveIndividualProductByKey(productKey)) return path;
@@ -325,8 +334,7 @@ export function safeCurrentDestination(destination: string): string {
       // detail page. Never use a product hint to identify the current page.
       const match = getCoursesForFamily("us-state").some(course =>
         (course.quizPath === url.pathname || `/courses/${course.courseKey}` === url.pathname)
-        && combinedUSWaterPracticeScope(course.courseKey)
-        && statePracticeBank(course.courseKey)?.stateCode === state.code);
+        && dualStreamWaterState(course.courseKey) === state.code);
       if (match) params.set("stream", "water-distribution");
     }
     if (state?.code === "NY") {
