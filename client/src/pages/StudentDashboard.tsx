@@ -17,7 +17,7 @@ import { wastewaterStreamForProduct, wastewaterStudyHref } from "@shared/wastewa
 import { dashboardExamResult, safeCurrentDestination, signInHref } from "@shared/funnelNavigation";
 import { notifyIdentityChange } from "@shared/identityChange";
 import SiteNav from "@/components/SiteNav";
-import { withUSStudyContext } from "@shared/usStudyContext";
+import { practiceHref } from "@shared/funnelNavigation";
 import { dashboardStudyHref, regionalWpiStudySearch } from "@/lib/courseNavigation";
 import StudyHomeCard from "@/components/StudyHomeCard";
 import Quick10Button from "@/components/Quick10Button";
@@ -541,7 +541,7 @@ export default function StudentDashboard() {
               <h2 className="mt-1 text-lg font-bold text-slate-900">{lesson.title} · {lesson.part}</h2>
               <p className="mt-1 text-sm leading-6 text-slate-600">You answered {lesson.correct} of {lesson.total} correctly in {lesson.topic}. Inspect the highlighted part, try a quick check and practise this topic.</p>
             </div>
-            <a className="inline-flex min-h-11 items-center rounded-lg bg-teal-800 px-4 text-sm font-bold text-white hover:bg-teal-900" href={withUSStudyContext(lesson.href, studyPlan.data?.examType, dashboardSearch)}>Open 3D lesson →</a>
+            <a className="inline-flex min-h-11 items-center rounded-lg bg-teal-800 px-4 text-sm font-bold text-white hover:bg-teal-900" href={practiceHref(lesson.href, studyPlan.data?.examType, dashboardSearch)}>Open 3D lesson →</a>
           </section>
         )}
         <a href="/community" className="mb-5 flex min-h-12 flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-100 bg-blue-50 px-5 py-3 text-blue-900">
@@ -1056,7 +1056,7 @@ export default function StudentDashboard() {
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ color: "#0F172A", fontSize: 12, fontWeight: 700, marginBottom: 2 }}>{rec.title}</div>
                         <div style={{ color: "#5B6B82", fontSize: 11, lineHeight: 1.4 }}>{rec.description}</div>
-                        {rec.lesson && <a className="mt-1 inline-block text-xs font-semibold text-teal-800 underline" href={withUSStudyContext(rec.lesson.href, studyPlan.data?.examType, dashboardSearch)}>Explore {rec.lesson.part} in the lab</a>}
+                        {rec.lesson && <a className="mt-1 inline-block text-xs font-semibold text-teal-800 underline" href={practiceHref(rec.lesson.href, studyPlan.data?.examType, dashboardSearch)}>Explore {rec.lesson.part} in the lab</a>}
                       </div>
                       {rec.actionHref && (
                         <a href={studyHref(rec.actionHref)} style={{ padding: "4px 10px", borderRadius: 6, background: color, color: "#fff", fontSize: 11, fontWeight: 700, textDecoration: "none", flexShrink: 0 }}>{tr("Go", "Aller")}</a>

@@ -1,5 +1,8 @@
 import { Component, type ReactNode } from "react";
 import { Link } from "wouter";
+import { getAllCourses } from "@shared/courseRegistry";
+import { practiceHref } from "@shared/funnelNavigation";
+import { isSharedUSBank } from "@shared/usStudyContext";
 
 interface Props {
   children: ReactNode;
@@ -46,6 +49,11 @@ export default class FlashcardErrorBoundary extends Component<Props, State> {
     }
 
     const { examName = "Flashcards", backPath = "/" } = this.props;
+    const course = getAllCourses().find(entry => entry.isActive && entry.quizPath === backPath && isSharedUSBank(entry.questionBankKey));
+    const search = globalThis.window?.location?.search ?? "";
+    const returnHref = course
+      ? practiceHref(backPath, course.courseKey, search)
+      : backPath;
 
     return (
       <div
@@ -149,7 +157,7 @@ export default class FlashcardErrorBoundary extends Component<Props, State> {
             >
               🔄 Reload
             </button>
-            <Link href={backPath}>
+            <Link href={returnHref}>
               <button
                 style={{
                   background: "transparent",

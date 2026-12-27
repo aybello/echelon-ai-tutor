@@ -326,7 +326,7 @@ export default function QuizShell({
   const labPlan = labCourse && labParams.has("fromLab") && planLink(labCourse.courseKey, labParams.get("topic"), search);
   const relatedLesson = lessonLink(labCourse?.courseKey, current?.topic ?? current?.module, current?.question, search);
   const revisionReturn = canonicalCourse && !studySession && ["fresh", "mock"].includes(labParams.get("revision") ?? "")
-    ? withUSStudyContext(`/dashboard?course=${encodeURIComponent(canonicalCourse.courseKey)}`, canonicalCourse.courseKey, search)
+    ? planLink(canonicalCourse.courseKey, null, search)
     : undefined;
   const interactiveHref = getCourseInteractiveHref(canonicalCourse?.courseKey, search);
   const localStudy = React.useMemo(() => usContext.state

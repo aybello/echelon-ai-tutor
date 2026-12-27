@@ -1,7 +1,8 @@
+import { useSearch } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { interactiveCatalogResponseSchema } from "@shared/interactiveSessions";
 import { trpc } from "@/lib/trpc";
-import { getCourseInteractiveHref } from "@/lib/courseNavigation";
+import { courseGamesShortcut } from "@/lib/courseNavigation";
 import { catalogHasEnoughGames } from "@/lib/courseGames";
 
 function readToken(): string | undefined {
@@ -12,9 +13,9 @@ function readToken(): string | undefined {
 }
 
 /** The link to a course's games, or undefined until we know the course has enough to play. Never shows a broken link. */
-export function useCourseGamesHref(courseKey: string | undefined, enabled = true): string | undefined {
+export function useCourseGamesHref(courseKey: string | undefined, { enabled = true, focused = false }: { enabled?: boolean; focused?: boolean } = {}): string | undefined {
   const { client } = trpc.useUtils();
-  const href = getCourseInteractiveHref(courseKey, "");
+  const href = courseGamesShortcut(courseKey, useSearch(), globalThis.window?.location?.host, focused);
   const query = useQuery({
     queryKey: ["games-available", courseKey],
     enabled: enabled && Boolean(courseKey && href),

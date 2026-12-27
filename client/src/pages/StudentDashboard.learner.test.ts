@@ -268,3 +268,19 @@ describe("course-specific revision", () => {
     expect(render()).not.toContain("revision=mock");
   });
 });
+
+it("keeps the Canadian pool when a learner opens a recommended equipment lesson", () => {
+  const key = "wpi-class1-wastewater";
+  state.search = "course=" + key + "&country=CA&token=private";
+  state.view = "study";
+  state.plan = {
+    examType: key, hasData: true, totalMissed: 1,
+    recommendations: [{
+      type: "weak_topic", title: "Clarification", action: "Practise", actionHref: "/" + key,
+      lesson: { href: "/equipment-lab?course=" + key + "#clarifier", part: "Tank", topic: "Settling", title: "Clarification", correct: 0, total: 1 },
+    }],
+  };
+  const html = render();
+  expect(html).toContain('href="/equipment-lab?course=wpi-class1-wastewater&amp;country=CA#clarifier"');
+  expect(html).not.toContain("token=private");
+});

@@ -646,6 +646,17 @@ describe("CourseInteractiveLearning isolated browser", () => {
     });
   });
 
+  it("keeps the shared practice market on the return from games", async () => {
+    const key = "wpi-class1-wastewater";
+    await withCourse(key, { [key]: response("Regional") }, async page => {
+      for (const search of ["country=CA", "province=AB", "country=US&state=AK"]) {
+        await page.evaluate(({ key, search }) => (window as any).__setRoute(key, search + "&token=private"), { key, search });
+        const back = page.getByRole("link", { name: /back to course practice/i });
+        await expect.poll(() => back.getAttribute("href")).toBe("/" + key + "?" + search);
+      }
+    });
+  });
+
   it("posts the session token in the body and hides paid questions when entitlement expires", async () => {
     await withCourse("oit", { oit: response("Paid") }, async page => {
       await page.getByText("Synthetic Paid question?", { exact: false }).first().waitFor();

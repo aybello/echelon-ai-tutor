@@ -293,6 +293,9 @@ describe("re-authenticating from a scheduled review", () => {
     expect(safeCurrentDestination(path + fresh + "&country=CA&state=AK")).toBe(plan);
     expect(safeCurrentDestination(plan)).toBe(plan);
     expect(safeCurrentDestination(mock)).toBe(mock);
+    for (const route of [path + "-flashcards", "/courses/wpi-class1-wastewater/interactive"]) {
+      expect(safeCurrentDestination(route + "?country=CA&token=private")).toBe(route + "?country=CA");
+    }
     expect(safeCurrentDestination(path + fresh + "&country=CA&province=AB"))
       .toBe("/dashboard?course=wpi-class1-wastewater&province=AB");
     expect(safeCurrentDestination("/account?country=CA")).toBe("/dashboard");

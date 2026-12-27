@@ -1,9 +1,10 @@
+import { courseProvinceHref } from "@shared/funnelNavigation";
 import { expect, it } from "vitest";
 import { getCourseByKey } from "@shared/courseRegistry";
 import { lessonLink, planLink, studyRoute } from "@shared/equipmentStudy";
 import { revisionTopics, type RevisionEvidence } from "@shared/revisionPlan";
 import { revisionAction } from "@/components/RevisionPlan";
-import { dashboardStudyHref } from "./courseNavigation";
+import { courseGamesShortcut, dashboardStudyHref, getCourseInteractiveHref } from "./courseNavigation";
 import { guideNavigation } from "./guideNavigation";
 import { practiceLabLink } from "./processLabLinks";
 
@@ -52,4 +53,36 @@ it("does not copy an unrelated, ambiguous or Canadian selection onto a study lin
   expect(dashboardStudyHref(path, course, search, "echeloninstitute.ca")).toBe(path);
   expect(dashboardStudyHref("/pricing", course, search, "echelonpass.com")).toBe("/pricing");
   expect(dashboardStudyHref(path, undefined, search, "echelonpass.com")).toBe(path);
+});
+
+it.each(["province=AB", "country=CA", "country=US&state=GA&province=NS"])(
+  "keeps shared practice Canadian through the lab and the review plan for %s", search => {
+    const course = getCourseByKey("wpi-class1-wastewater")!;
+    const lesson = lessonLink(course.courseKey, topic, undefined, search + "&token=private")!;
+    const back = studyRoute(lesson.slug, "/class1-water", params(lesson.href).toString());
+    const plan = planLink(course.courseKey, back.topic, params(back.practice).toString());
+    for (const link of [lesson.href, back.practice, plan]) {
+      expect(link).toContain(search.includes("NS") ? "province=NS" : search);
+      expect(link).not.toMatch(/private|state=|country=US/);
+    }
+  },
+);
+
+it("only restores games context for the selected shared pass", () => {
+  const key = "wpi-class1-wastewater";
+  const path = "/courses/" + key + "/interactive";
+  for (const market of ["country=CA", "province=AB", "country=US&state=AK"]) {
+    expect(getCourseInteractiveHref(key, market + "&token=private")).toBe(path + "?" + market);
+    expect(courseProvinceHref(path, key, params("/?" + market).get("province"), market)).toBe(path + "?" + market);
+    expect(courseGamesShortcut(key, "course=" + key + "&" + market + "&token=private", "echelonpass.com")).toBe(path + "?" + market);
+  }
+  expect(courseGamesShortcut(key, "country=CA", "echelonpass.com", true)).toBe(path + "?country=CA");
+  expect(courseGamesShortcut(key, "course=oit&country=CA", "echelonpass.com", true)).toBe(path);
+  const hint = "billingCourse=" + key + "&country=US&state=AK";
+  expect(courseGamesShortcut(key, hint, "echelonpass.com")).toBe(path + "?country=US&state=AK");
+  expect(courseGamesShortcut(key, hint, "echeloninstitute.ca")).toBe(path);
+  for (const search of [hint + "&course=oit", hint + "&state=OR", hint + "&billingCourse=" + key,
+    "course=oit&country=US&state=AK", "country=US&state=AK", "course=" + key + "&country=US&state=NY"]) {
+    expect(courseGamesShortcut(key, search, "echelonpass.com")).toBe(path);
+  }
 });

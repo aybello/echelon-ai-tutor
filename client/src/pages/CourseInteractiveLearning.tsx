@@ -16,7 +16,7 @@ import type { DeepGameMode } from "@shared/deepGames";
 import { LOGOUT_EVENT_KEY } from "@/lib/logout";
 import { trpc } from "@/lib/trpc";
 import { getCourseByKey, type CourseEntry } from "@shared/courseRegistry";
-import { funnelProvince } from "@shared/funnelNavigation";
+import { canadianPracticeHref, funnelProvince } from "@shared/funnelNavigation";
 import { watchIdentityChanges } from "@shared/identityChange";
 import {
   interactiveCatalogResponseSchema,
@@ -38,6 +38,8 @@ const trackedSessionResponseSchema = interactiveSessionResponseSchema.extend({ a
 
 /** Keep only supported study context; never carry arbitrary query parameters. */
 function quizHref(course: CourseEntry, search: string): string {
+  const canadian = canadianPracticeHref(course.quizPath, course.courseKey, search);
+  if (canadian) return canadian;
   const params = new URLSearchParams(search);
   const province = funnelProvince(params.get("province"));
   const isDedicatedUS = course.examFamily === "us-wpi" || course.examFamily === "us-state";

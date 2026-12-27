@@ -27,6 +27,30 @@ export function funnelProvince(value?: string | null): FunnelProvince | undefine
   return FUNNEL_PROVINCES.find(province => province === code);
 }
 
+/** Keep a deliberate Canadian practice choice on a shared bank when
+ * visiting the US site. Use on internal study links only, never checkout. */
+export function canadianPracticeHref(path: string, courseKey: string | undefined, search: string): string | undefined {
+  const course = courseKey && resolveCourseKey(courseKey);
+  if (!course || !course.isActive || !isSharedUSBank(course.questionBankKey) || !path.startsWith("/")) return;
+  const query = new URLSearchParams(search);
+  const canada = query.getAll("country").length === 1 && query.get("country") === "CA";
+  const province = hasNovaScotiaProvince(query) ? "NS"
+    : (!query.has("country") || canada) && query.getAll("province").length === 1
+      ? funnelProvince(query.get("province")) : undefined;
+  if (!province && !canada) return;
+  const url = new URL(path, "https://echelon.invalid");
+  if (url.origin !== "https://echelon.invalid") return;
+  for (const key of ["province", "country", "state"]) url.searchParams.delete(key);
+  if (province) url.searchParams.set("province", province);
+  else url.searchParams.set("country", "CA");
+  return url.pathname + url.search + url.hash;
+}
+
+/** Carry only the learner's study market on a registered practice link. */
+export function practiceHref(path: string, courseKey: string | undefined, search: string) {
+  return canadianPracticeHref(path, courseKey, search) ?? withUSStudyContext(path, courseKey, search);
+}
+
 function productProvince(productKey: string, province?: string | null): FunnelProvince {
   const requested = funnelProvince(province);
   if (requested === "NS") return requested;
@@ -152,6 +176,10 @@ export function courseProvinceHref(path: string, productKey: string, province?: 
     return withUSStudyContext(path, productKey, matches ? search : "country=US");
   }
   if (!getActiveIndividualProductByKey(productKey)) return path;
+  if (!province && new URLSearchParams(search).get("country") === "CA") {
+    const canadian = canadianPracticeHref(path, productKey, search);
+    if (canadian) return canadian;
+  }
   const url = new URL(path, "https://echelon.invalid");
   url.searchParams.set("province", productProvince(productKey, province));
   return withUSStudyContext(`${url.pathname}${url.search}${url.hash}`, productKey, search);
@@ -336,7 +364,8 @@ export function safeCurrentDestination(destination: string): string {
   if (!params.has("province") && query.getAll("country").length === 1 && query.get("country") === "CA") {
     const selected = url.pathname === "/dashboard" && query.getAll("course").length === 1
       ? resolveCourseKey(params.get("course") ?? "")
-      : getAllCourses().find(item => item.quizPath === url.pathname);
+      : getAllCourses().find(item => item.quizPath === url.pathname || item.flashcardPath === url.pathname
+        || "/courses/" + item.courseKey + "/interactive" === url.pathname);
     if (selected?.isActive && isSharedUSBank(selected.questionBankKey)) params.set("country", "CA");
   }
   if (resumePlan) {
