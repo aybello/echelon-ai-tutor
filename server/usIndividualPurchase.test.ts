@@ -141,7 +141,7 @@ function caller(studentEmail: string | null = null, site: string = origin, refer
 }
 
 async function checkout(productKey: string, site: string = origin, referer?: string, studyState?: string) {
-  await caller(null, site, referer).createCheckoutSession({ productKey, studyState });
+  const result = await caller(null, site, referer).createCheckoutSession({ productKey, studyState });
   const params = mocks.create.mock.lastCall![0];
   const { currency, unit_amount } = params.line_items[0].price_data;
   const session = {
@@ -150,7 +150,7 @@ async function checkout(productKey: string, site: string = origin, referer?: str
     amount_subtotal: unit_amount, amount_total: unit_amount, currency, customer_details: { email: buyer.toUpperCase() },
   };
   mocks.retrieve.mockResolvedValue(session);
-  return { session, params };
+  return { session, params, result };
 }
 
 async function deliver(session: object, signingSecret = secret) {
@@ -177,6 +177,90 @@ afterEach(() => {
 });
 
 describe("Individual passes on echelonpass.com", () => {
+  // No live network, payments or sessions. Only the OTP, receipt lookup, and exam
+  // data are synthetic on top of the usual isolated Stripe and database fixtures.
+  it.each([
+    { site: origin, width: 390 },
+    { site: "https://www.echelonpass.com", width: 1280 },
+  ])("keeps an Arizona buyer in the same mock through personal billing on $site ($width px)", async ({site, width}) => {
+    const { runUSBuyer } = await import("./testHelpers/usBuyerBrowser");
+    const key = "wpi-class2-water-coll";
+    const { orders, receipts } = fixture(["wpi-class2-wastewater-coll"]);
+    mocks.intent.mockResolvedValue({ status: "succeeded", latest_charge: { paid: true, created: Math.floor(Date.now()/1000) } });
+    let signedIn = false;
+    let starts = 0;
+    let purchase: Awaited<ReturnType<typeof checkout>> | undefined;
+    await runUSBuyer(site, width, buyer, async (name, input) => {
+      const api = caller(signedIn ? buyer : null, site);
+      switch (name) {
+        case "auth.me": return null;
+        case "dashboardAuth.me": return signedIn ? { email: buyer } : null;
+        case "stripe.getCommercialAvailability": return api.getCommercialAvailability();
+        case "stripe.checkAccess": return api.checkAccess({ examType: String(input.examType) });
+        case "stripe.createCheckoutSession": {
+          expect(input).toMatchObject({ productKey: key, studyState: "AZ" });
+          purchase = await checkout(String(input.productKey), site, undefined, String(input.studyState));
+          expect(purchase.session).toMatchObject({ currency: "usd", amount_subtotal: 12900 });
+          return purchase.result;
+        }
+        case "test.checkout": {
+          if (!purchase) throw new Error("Missing checkout");
+          const { session, params } = purchase;
+          expect(await caller(buyer, site).checkAccess({ examType: key })).toMatchObject({ hasAccess: false });
+          expect(await deliver(session)).toBe(200);
+          expect(await deliver(session)).toBe(200);
+          expect(orders).toHaveLength(1);
+          expect(receipts).toHaveLength(1);
+          Object.assign(orders[0], { id: 41 });
+          return params.success_url.replace("{CHECKOUT_SESSION_ID}", session.id);
+        }
+        case "stripe.verifySession": {
+          const result = await api.verifySession({ sessionId: String(input.sessionId) });
+          expect(result).toMatchObject({ requiresSignIn: true, email: "", unlockedExamTypes: [] });
+          return result;
+        }
+        case "emailOtp.requestOtp":
+          expect(input.email).toBe(buyer);
+          return { success: true };
+        case "emailOtp.verifyOtp":
+          expect(input).toMatchObject({ email: buyer, code: "314159" });
+          signedIn = true;
+          return { valid: true, sessionKind: "verified-email", email: buyer, examTypes: [key], isManager: false };
+        case "access.auditMyEntitlements": {
+          expect(signedIn).toBe(true);
+          const { unlockedExamTypes } = await resolveEntitlementsByEmail(buyer);
+          expect(unlockedExamTypes).toEqual([key]);
+          return { email: buyer, accessibleCourses: unlockedExamTypes.map(courseKey => ({courseKey})), purchasedProductKeys: unlockedExamTypes, isManager: false };
+        }
+        case "teamFlex.myLicences": return [];
+        case "flashcard.getAllProgress": return { progress: {} };
+        case "stripe.getMySubscriptionsForEmailSession": return { subscriptions: [], unlockedExamTypes: [] };
+        case "stripe.operatorReceipts":
+          expect(signedIn).toBe(true);
+          return [{ id: 41, course: "AZ Collection", currency: "usd", amount: orders[0].amountCAD, status: "paid", createdAt: new Date() }];
+        case "stripe.operatorReceipt":
+          expect(signedIn).toBe(true);
+          expect(input.purchaseId).toBe(41);
+          return { id: 41, course: "AZ Collection", paidAt: new Date(), payerName: "Operator", payerEmail: buyer,
+            receiptNumber: "TEST-41", subtotal: orders[0].amountCAD, total: orders[0].amountCAD, tax: 0, discount: 0, currency: "usd" };
+        case "training.start":
+        case "training.heartbeat":
+        case "training.complete": return { success: true };
+        case "quiz.getBankMeta": return { totalQuestions: 500, modules: ["Operations"], moduleTargets: null };
+        case "exam.startMock":
+          expect(input).toMatchObject({ courseKey: key, usPractice: true, studyState: "AZ" });
+          expect(await api.checkAccess({ examType: key })).toMatchObject({ hasAccess: true });
+          starts++;
+          return { sessionId: "mock-1", token: "ticket-1", examType: key, preview: false, duration: 10800,
+            deadline: Date.now() + 10800000, questions: Array.from({ length: 110 }, (_, i) => ({
+              id: 7001 + i, module: "Operations", question: "Practice item " + (i + 1), options: ["Alpha","Bravo","Charlie","Delta"],
+            })) };
+        default: throw new Error("Unexpected request " + name);
+      }
+    });
+    expect(starts).toBe(1);
+  }, 30000);
+
   it.each([
     ["2026-12-25T00:00:00Z", 314],
     ["2027-01-01T06:00:00Z", 325],

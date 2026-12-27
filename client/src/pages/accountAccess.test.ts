@@ -7,7 +7,7 @@ import { matchedUSCourses, sharedUSCourses, US_STATE_CONFIGS } from "@shared/usE
 import { readTutorStudyLocale } from "@shared/usStudyContext";
 import { getFormulaStudyLinks } from "@/lib/courseNavigation";
 import { managerAccountDestination } from "@/lib/managerAccountRoute";
-import { otpSuccessDestination, purchasedCourseNavigation, sanitizeAccountNext } from "./accountAccess";
+import { billingStudyReturn, billingStudySuffix, otpSuccessDestination, purchasedCourseNavigation, sanitizeAccountNext, sharedWpiStudyLinks } from "./accountAccess";
 
 const state = vi.hoisted(() => ({
   slots: [] as unknown[], cursor: 0, search: "", oauth: false, otp: null as string | null,
@@ -578,5 +578,40 @@ describe("account switching reuses the existing complete logout", () => {
     state.subscriptions = [{ id: 1, orgId: null, tier: "class1", province: "ontario", currentPeriodEnd: new Date("2030-01-01") }];
     expect(html(Account)).toContain("Ontario");
     expect(html(Account)).not.toContain("EOCP");
+  });
+});
+
+describe("personal receipts and state-specific study links", () => {
+  const authority = "echelonpass.com";
+  const key = "wpi-class2-water-coll";
+  const scope = "billing=personal&country=US&state=AZ&billingCourse=" + key;
+
+  it("retains only validated study context and scopes it to the purchased pass", () => {
+    const suffix = billingStudySuffix(key, "AZ", authority);
+    expect("billing=personal" + suffix).toBe(scope);
+    const search = scope + "&email=private&session_id=secret&next=%2Fteam&token=secret";
+    expect(billingStudyReturn(search, authority)).toBe(suffix);
+    expect(sharedWpiStudyLinks(key, authority, search)?.mockPath).toBe("/wpi-class2-water-coll-mock?country=US&state=AZ");
+    expect(sharedWpiStudyLinks("wpi-class3-water-coll", authority, search)?.mockPath).toBe("/wpi-class3-water-coll-mock?country=US");
+  });
+
+  it("retains Alaska timing for a shared course outside the regional format list", () => {
+    const search = scope.replace("AZ", "AK");
+    expect("billing=personal" + billingStudyReturn(search, authority)).toBe(search);
+    expect(sharedWpiStudyLinks(key, authority, search)?.mockPath).toBe("/wpi-class2-water-coll-mock?country=US&state=AK");
+  });
+
+  it.each([
+    scope + "&billingCourse=" + key, scope + "&state=TX", scope + "&country=US",
+    scope + "&province=BC", scope.replace("AZ", "ZZ"), scope.replace("AZ", "TX"),
+    scope.replace("US", "CA"), scope.replace(key, "tx-water-a"), scope.replace(key, "missing"),
+    "billing=personal&country=US&state=AZ",
+  ])("does not carry an ambiguous or unsupported selection into sign-in (%s)", search => {
+    expect(billingStudyReturn(search, authority)).toBe("");
+  });
+
+  it.each(["echeloninstitute.ca", "example.test", undefined])("leaves billing unchanged on %s", host => {
+    expect(billingStudySuffix(key, "AZ", host)).toBe("");
+    expect(billingStudyReturn(scope, host)).toBe("");
   });
 });

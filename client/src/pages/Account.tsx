@@ -20,7 +20,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import ExamDateTracker from "@/components/ExamDateTracker";
 import { MyCertificates } from "@/components/MyCertificates";
 import { toast } from "sonner";
-import { sanitizeAccountNext, sharedWpiStudyLinks } from "./accountAccess";
+import { billingStudyReturn, sanitizeAccountNext, sharedWpiStudyLinks } from "./accountAccess";
 import { AccountCoursePasses } from "@/components/AccountCoursePasses";
 
 // Resolve labels from the current language on every render, never at module load.
@@ -280,7 +280,8 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
     }
     // Redirect to OTP login with email pre-filled
     // Forward the ?next= param if it is a safe same-application relative path
-    const rawNext = isPersonalBilling ? "/account?billing=personal" : new URLSearchParams(search).get("next") ?? "";
+    const rawNext = isPersonalBilling ? "/account?billing=personal" + billingStudyReturn(search, window.location.host)
+      : new URLSearchParams(search).get("next") ?? "";
     const safeNext = sanitizeAccountNext(rawNext);
     setOtpRedirecting(true);
     window.location.href = `/login/otp?email=${encodeURIComponent(trimmed)}${safeNext ? `&next=${encodeURIComponent(safeNext)}` : ""}`;

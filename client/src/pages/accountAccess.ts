@@ -4,6 +4,7 @@ import { hostnameFromAuthority, siteForHostname } from "@shared/sitePolicy";
 import { getStateByCode, sharedUSCourses, usCourseHref } from "@shared/usExamRouting";
 import { sharedWpiCheckoutState } from "@shared/funnelNavigation";
 import { waterPracticeForCourse } from "@shared/usWaterPractice";
+import { mockStudyState } from "@shared/usMockFormat";
 import { withUSStudyContext } from "@shared/usStudyContext";
 
 /** Keep sign-in destinations inside this application, including after URL decoding. */
@@ -22,13 +23,29 @@ export function otpSuccessDestination(next: string, isManager: boolean): string 
   return sanitizeAccountNext(next) || (isManager ? "/team" : "/account");
 }
 
+/** Append only the validated course/state pair, never the checkout or sign-in URL. */
+export function billingStudySuffix(courseKey: string | undefined, state: string | undefined, authority?: string) {
+  if (!courseKey || !state) return "";
+  const code = sharedWpiCheckoutState(courseKey, state, authority);
+  return code ? "&country=US&state=" + code + "&billingCourse=" + encodeURIComponent(courseKey) : "";
+}
+
+export function billingStudyReturn(search: string, authority?: string) {
+  const courses = new URLSearchParams(search).getAll("billingCourse");
+  return courses.length === 1 ? billingStudySuffix(courses[0], mockStudyState(search), authority) : "";
+}
+
 /** Restore US study links only for WPI courses listed on the US site. */
 export function sharedWpiStudyLinks(courseKey: string, authority?: string, search = "") {
   if (siteForHostname(hostnameFromAuthority(authority))?.region !== "US") return;
   const course = sharedUSCourses().find(item => item.courseKey === courseKey);
   if (!course) return;
-  // US-only courses keep their existing direct paths when no state applies.
-  const context = regionalWpiStudySearch(course, search) ?? (course.examFamily === "western" ? "country=US" : undefined);
+  // A receipt for one pass must not retarget the other passes in the account.
+  const courses = new URLSearchParams(search).getAll("billingCourse");
+  const state = courses.length === 1 && courses[0] === courseKey
+    ? sharedWpiCheckoutState(courseKey, mockStudyState(search), authority) : undefined;
+  const regional = courses.length ? undefined : regionalWpiStudySearch(course, search);
+  const context = state ? "country=US&state=" + state : regional ?? (course.examFamily === "western" ? "country=US" : undefined);
   if (!context) return;
   const studyPath = (path: string) => withUSStudyContext(path, courseKey, context);
   return {
