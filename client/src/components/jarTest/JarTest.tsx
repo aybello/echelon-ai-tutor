@@ -234,8 +234,11 @@ export default function JarTest({
     play(!playing);
   }
   function decide(index: number) {
+    const origin = document.activeElement;
     update(t => ({ ...t, decision: index }));
     requestAnimationFrame(() => {
+      // The learner may already have moved to another jar before this frame.
+      if (document.activeElement !== origin) return;
       report.current?.focus({ preventScroll: true });
       report.current?.scrollIntoView({ block: "nearest" });
     });
