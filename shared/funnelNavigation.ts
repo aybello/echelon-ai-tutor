@@ -13,7 +13,7 @@ import { getActiveIndividualProductByKey } from "./products";
 import { quebecBank } from "./quebecBanks";
 import { hostnameFromAuthority, marketingRegion, siteForHostname } from "./sitePolicy";
 import { usStateIdentity } from "./usStateNames";
-import { readUSStudyContext, withUSStudyContext } from "./usStudyContext";
+import { isSharedUSBank, readUSStudyContext, withUSStudyContext } from "./usStudyContext";
 import { REPLACED_US_COURSES, getReleasedUSProduct } from "./usCommercialRelease";
 import { combinedUSWaterPracticeScope, getStateByCode, getStateBySlug, selectedUSCatalogueCourse, sharedUSCourses, US_STREAMS, usCatalogueCourses, type USStateConfig } from "./usExamRouting";
 import { statePracticeBank } from "./pennsylvaniaBanks";
@@ -331,9 +331,18 @@ export function safeCurrentDestination(destination: string): string {
       }
     }
   }
+  // A shared quiz defaults to the host market. Retain an explicit Canadian
+  // selection even when no province was given. Do not apply it to checkout.
+  if (!params.has("province") && query.getAll("country").length === 1 && query.get("country") === "CA") {
+    const selected = url.pathname === "/dashboard" && query.getAll("course").length === 1
+      ? resolveCourseKey(params.get("course") ?? "")
+      : getAllCourses().find(item => item.quizPath === url.pathname);
+    if (selected?.isActive && isSharedUSBank(selected.questionBankKey)) params.set("country", "CA");
+  }
   if (resumePlan) {
     const plan = new URLSearchParams({ course: resumePlan });
     if (hasNovaScotiaProvince(query)) plan.set("province", "NS");
+    else if (params.get("country") === "CA") plan.set("country", "CA");
     else if (params.has("country") && query.getAll("country").length === 1) {
       plan.set("country", "US");
       if (query.getAll("state").length === 1 && params.has("state")) plan.set("state", params.get("state")!);

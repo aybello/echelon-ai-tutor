@@ -287,6 +287,19 @@ describe("re-authenticating from a scheduled review", () => {
     expect(ambiguous).toBe("/dashboard?course=wpi-class1-wastewater");
     expect(safeCurrentDestination(ambiguous)).toBe(ambiguous);
   });
+  it("keeps a Canadian practice selection only on the shared quiz and its signed dashboard", () => {
+    const plan = "/dashboard?course=wpi-class1-wastewater&country=CA";
+    const mock = path + "?mode=missed&revision=mock&country=CA";
+    expect(safeCurrentDestination(path + fresh + "&country=CA&state=AK")).toBe(plan);
+    expect(safeCurrentDestination(plan)).toBe(plan);
+    expect(safeCurrentDestination(mock)).toBe(mock);
+    expect(safeCurrentDestination(path + fresh + "&country=CA&province=AB"))
+      .toBe("/dashboard?course=wpi-class1-wastewater&province=AB");
+    expect(safeCurrentDestination("/account?country=CA")).toBe("/dashboard");
+    for (const route of ["/pricing", "/dashboard?course=oit", "/unknown"]) {
+      expect(safeCurrentDestination(route + (route.includes("?") ? "&" : "?") + "country=CA")).toBe(route);
+    }
+  });
   it("preserves latest-mock review without expanding it to every previous miss", () => {
     const value = path + "?mode=missed&revision=mock&country=US&state=AK";
     expect(safeCurrentDestination(value + "&sessionId=private")).toBe(value);

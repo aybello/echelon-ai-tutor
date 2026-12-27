@@ -28,13 +28,16 @@ export function dashboardStudyHref(
   // Carry an explicit pool choice without converting province into a US state.
   if (target === course.quizPath && isSharedUSBank(course.questionBankKey)) {
     const query = new URLSearchParams(search);
+    const canada = query.getAll("country").length === 1 && query.get("country") === "CA";
     const province = hasNovaScotiaProvince(query) ? "NS"
-      : !query.has("country") && query.getAll("province").length === 1 ? funnelProvince(query.get("province")) : undefined;
-    if (province) {
+      : (!query.has("country") || canada) && query.getAll("province").length === 1 ? funnelProvince(query.get("province")) : undefined;
+    if (province || canada) {
       const url = new URL(path, "https://echelon.invalid");
       url.searchParams.delete("country");
       url.searchParams.delete("state");
-      url.searchParams.set("province", province);
+      url.searchParams.delete("province");
+      if (province) url.searchParams.set("province", province);
+      else url.searchParams.set("country", "CA");
       return url.pathname + url.search + url.hash;
     }
     // Review queries use the explicitly selected practice pool on either

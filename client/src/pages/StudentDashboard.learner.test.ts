@@ -203,6 +203,8 @@ describe("course-specific revision", () => {
   });
   it.each([
     ["province=AB", "echelonpass.com", "province=AB", undefined],
+    ["country=CA", "echelonpass.com", "country=CA", undefined],
+    ["country=CA&province=AB", "echelonpass.com", "province=AB", undefined],
     ["country=US", "echeloninstitute.ca", "country=US", true],
     ["country=US&state=AK", "echeloninstitute.ca", "country=US&state=AK", true],
     ["province=NS&country=US&state=AK", "echelonpass.com", "province=NS", undefined],
