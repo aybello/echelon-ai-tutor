@@ -4,6 +4,7 @@ import { build } from "esbuild";
 import type { TrpcContext } from "../../../server/_core/context";
 import { wastewaterCourseRouter } from "../../../server/routers/wastewaterCourseRouter";
 import { banks } from "../../../server/wastewaterCourses/banks";
+import { billingStudyReturn, billingStudySuffix, editionStudyLinks, otpSuccessDestination } from "./accountAccess";
 import { nyExamProfile, nyMockVersion } from "@shared/nyExamPrep";
 import { sdMockProfile, sdMockVersion } from "@shared/sdWastewaterMock";
 import { treatmentMockVersion } from "@shared/treatmentGradeMock";
@@ -167,7 +168,7 @@ type LearnerState = {
   studentEmail: string | null; calls: string[]; offline: boolean;
   attempts: Attempt[]; reports: Report[]; answers?: (number | null)[];
   tutor?: Parameters<Caller["tutor"]>[0];
-  oldRelease?: boolean; missingLessons?: boolean;
+  oldRelease?: boolean; missingLessons?: boolean; resumeAt?: number;
 };
 
 async function learnerFixture(run: (p: Page, open: (url: string) => Promise<void>, state: LearnerState) => Promise<void>) {
@@ -187,6 +188,8 @@ async function learnerFixture(run: (p: Page, open: (url: string) => Promise<void
     }
     if (!["identity", "open", "practiceAnswer", "start", "saveTransfer", "claimTransfer", "resume", "finish", "review"].includes(method)) throw new Error("Unexpected service");
     const rpc = wastewaterCourseRouter.createCaller({ studentEmail: state.studentEmail, res: { setHeader() {} } } as unknown as TrpcContext);
+    const resumeAt = method === "resume" ? state.resumeAt : undefined;
+    if (resumeAt !== undefined) vi.useFakeTimers({ toFake: ["Date"], now: resumeAt });
     try {
       // Keep a test-side record of the real packets crossing the RPC bridge.
       // The page receives only the reply authorized for the current operation.
@@ -199,6 +202,7 @@ async function learnerFixture(run: (p: Page, open: (url: string) => Promise<void
       if (method === "finish" || method === "review") state.reports.push(reply as Report);
       return reply;
     } catch (error) { return { failure: (error as { code?: string }).code }; }
+    finally { if (resumeAt !== undefined) vi.useRealTimers(); }
   });
   const origin = "https://course.example.test";
   await page.route("**/*", r => r.request().isNavigationRequest() && r.request().url().startsWith(origin + "/us/wastewater/")
@@ -790,6 +794,75 @@ it("requires an explicit choice for unsupported, ambiguous or stale treatment gr
     expect(state.calls).not.toContain("start");
   });
 }, 25000);
+
+it("restores a receipt-linked mock only for its learner, pass and state until the original deadline", async () => {
+  await learnerFixture(async (page, open, state) => {
+    const host = "echelonpass.com";
+    const key = "us-ww-treatment";
+    const owner = "operator@example.test";
+    const receipt = "billing=personal" + billingStudySuffix(key, "NY", host) + "&session_id=private";
+    const account = "billing=personal" + billingStudyReturn(receipt, host);
+    const path = editionStudyLinks(key, host, account)!.mockPath;
+    expect(path).toBe(wastewaterStudyHref("treatment", "NY") + "&tab=mock");
+    expect(editionStudyLinks("us-ww-collection", host, account)).toBeUndefined();
+
+    const start = page.getByRole("button", { name: "Start three-hour mock now" });
+    const resume = page.getByRole("button", { name: "Resume existing attempt" });
+    const choices = page.getByRole("radio");
+    state.studentEmail = owner;
+    grants = [key];
+    await open(path);
+    await start.click();
+    const started = await checkActive(page, state, { questions: 100 });
+    await choices.nth(2).check();
+
+    // The pass lapses after the saved draft is displayed but before resume.
+    await open(path);
+    await resume.waitFor();
+    grants = ["us-ww-collection"];
+    await resume.click();
+    await page.getByRole("heading", { name: "Check your Study Pass" }).waitFor();
+    expect(await page.locator(".suite-tools").count()).toBe(0);
+    expect(state.attempts.length).toBe(1);
+
+    async function expectFreshMock(href: string, title: string) {
+      await page.evaluate(url => history.pushState(null, "", url), href);
+      await page.locator(".workspace-eyebrow").filter({ hasText: title }).waitFor();
+      await start.waitFor();
+      expect(await resume.count()).toBe(0);
+      expect(await choices.count()).toBe(0);
+    }
+    await expectFreshMock(wastewaterStudyHref("collection", "NY") + "&tab=mock", "New York · Wastewater Collection");
+    grants = [key];
+    await expectFreshMock(wastewaterStudyHref("treatment", "MD") + "&tab=mock", "Maryland · Wastewater Treatment");
+    state.studentEmail = "other@example.test";
+    await expectFreshMock(path, "New York · Wastewater Treatment");
+
+    state.studentEmail = null;
+    await open(path);
+    const signIn = await page.getByRole("link", { name: "Sign in", exact: true }).getAttribute("href");
+    expect(signIn).toBe("/account?next=" + encodeURIComponent(path));
+    const next = new URL(signIn!, page.url()).searchParams.get("next")!;
+    state.studentEmail = owner;
+    await open(otpSuccessDestination(next, false));
+    await resume.click();
+    const restored = await checkActive(page, state, { questions: 100 }, 1);
+    expect(restored.ticket === started.ticket).toBe(true);
+    expect(restored.deadline).toBe(started.deadline);
+    expect(await choices.nth(2).isChecked()).toBe(true);
+
+    // Advance the RPC clock only. Reopening the receipt never extends the timer.
+    await open(path);
+    await resume.waitFor();
+    state.resumeAt = started.deadline;
+    await resume.click();
+    await page.getByText(/This attempt has no score or review/).waitFor();
+    expect(await choices.count()).toBe(0);
+    expect(await resume.count()).toBe(0);
+    expect(state.calls.filter(method => method === "start" || method === "resume" || method === "finish"))
+      .toEqual(["start", "resume", "resume", "resume"]);
+  });
+}, 30000);
 
 it("keeps the exact New York grade through sign-in and isolates the timed forms and their results", async () => {
   await learnerFixture(async (page, open, state) => {
