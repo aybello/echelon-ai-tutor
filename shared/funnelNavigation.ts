@@ -134,6 +134,13 @@ export function buildPricingHref(productKey?: string | null, province?: string |
   return withUSStudyContext(`/pricing?${params}`, product?.key, context);
 }
 
+// Only carry a stream from an explicit, unambiguous US selection. The
+// destination must separately validate the course against this state.
+function selectedDistribution(query: URLSearchParams) {
+  return query.get("country") === "US" && query.get("stream") === "water-distribution" && !query.has("province")
+    && ["state", "country", "stream"].every(key => query.getAll(key).length === 1);
+}
+
 export function courseProvinceHref(path: string, productKey: string, province?: string | null, search = ""): string {
   if (quebecBank(productKey)) return path;
   if (hasNovaScotiaProvince(new URLSearchParams(search))) province = "NS";
@@ -150,9 +157,7 @@ export function courseProvinceHref(path: string, productKey: string, province?: 
     const query = new URLSearchParams(search);
     const matches = !state || statePracticeBank(productKey)?.stateCode === state.code
       || (query.getAll("state").length === 1 && waterPracticeForCourse(state.code, productKey));
-    if (matches && state && query.get("stream") === "water-distribution" && !query.has("province")
-      && ["state", "country", "stream"].every(key => query.getAll(key).length === 1)
-      && combinedUSWaterPracticeScope(productKey)) {
+    if (matches && state && selectedDistribution(query) && combinedUSWaterPracticeScope(productKey)) {
       const course = resolveCourseKey(productKey);
       if (course?.quizPath === path) return usCourseHref(course, "practice", state.code, "water-distribution") ?? path;
     }
@@ -315,6 +320,15 @@ export function safeCurrentDestination(destination: string): string {
     params.set("country", "US");
     const state = usStateIdentity(url.searchParams.get("state"));
     if (state) params.set("state", state.code);
+    if (state && selectedDistribution(url.searchParams)) {
+      // Rebuild the display filter from this state's registered quiz or
+      // detail page. Never use a product hint to identify the current page.
+      const match = getCoursesForFamily("us-state").some(course =>
+        (course.quizPath === url.pathname || `/courses/${course.courseKey}` === url.pathname)
+        && combinedUSWaterPracticeScope(course.courseKey)
+        && statePracticeBank(course.courseKey)?.stateCode === state.code);
+      if (match) params.set("stream", "water-distribution");
+    }
     if (state?.code === "NY") {
       for (const stream of ["water-treatment", "water-distribution"] as const) {
         if (url.pathname !== resolveCourseKey("ny-" + stream)?.quizPath) continue;

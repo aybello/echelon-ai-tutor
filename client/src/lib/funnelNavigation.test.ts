@@ -4,6 +4,9 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { courseProvinceHref, signInHref, usCoursePassHref } from "@shared/funnelNavigation";
+import { getStateByCode, usCatalogueCourses, usCourseHref } from "@shared/usExamRouting";
+import { usCourseDetailHref } from "@shared/usStateSeo";
 import { ALL_PRODUCTS, PRODUCT_STUDY_PATHS } from "@shared/products";
 
 const state = vi.hoisted(() => ({ search: "", path: "/pricing", isUS: false, ready: true, products: [] as { key: string; questionCount: number }[] }));
@@ -151,6 +154,46 @@ describe("rendered funnel navigation", () => {
     const next = new URL(href!, "https://echelon.example.test").searchParams.get("next")!;
     expect(otpSuccessDestination(sanitizeAccountNext(next), false))
       .toBe("/us/courses?state=TX&stream=water-distribution&usProduct=us-texas-class-d-water#course-prices");
+  });
+
+  it.each(["IL", "KS", "MN"])("returns to the %s combined water preview and its distribution offer after sign-in", code => {
+    const key = code.toLowerCase() + "-water-supply";
+    const region = getStateByCode(code)!;
+    const course = usCatalogueCourses(region, "water-distribution").find(item => item.courseKey === key)!;
+    const resume = (href: string) => {
+      const url = new URL(href, "https://echelonpass.com");
+      state.path = url.pathname;
+      state.search = url.search.slice(1) + "&token=private&next=%2Fdashboard";
+      const html = render(SiteNav, { currentPath: state.path });
+      const link = html.match(/href="(\/account\?next=[^"]+)"/)?.[1];
+      expect(link).toBe(signInHref(state.path + "?" + state.search));
+      const next = new URL(link!, url.origin).searchParams.get("next")!;
+      return otpSuccessDestination(sanitizeAccountNext(next), false);
+    };
+    const practice = usCourseHref(course, "practice", region.code, "water-distribution")!;
+    const returned = resume(practice);
+    expect(returned).toBe(practice);
+    const offer = usCoursePassHref(key, returned.split("?")[1]);
+    expect(offer).toBe(`/us/courses?country=US&state=${code}&stream=water-distribution&usProduct=${key}#course-prices`);
+    const detail = new URL(usCourseDetailHref(key, region, "water-distribution")!);
+    const resumedDetail = resume(detail.href);
+    expect(resumedDetail).toBe(detail.pathname + detail.search);
+    expect(courseProvinceHref(course.quizPath, key, null, resumedDetail.split("?")[1])).toBe(practice);
+  });
+
+  it("does not carry distribution through sign-in on unrelated or ambiguous routes", () => {
+    const path = "/us/practice/ks-water-supply";
+    const context = "?country=US&state=KS&stream=water-distribution";
+    for (const destination of [
+      path + context + "&stream=water-treatment", path + context + "&province=ON",
+      path + context + "&state=IL", path + context + "&country=CA", path + "?state=KS&stream=water-distribution",
+      path + "?country=US&state=MN&stream=water-distribution", path + "?country=US&state=KS&stream=water-treatment",
+      "/us/mock/ks-water-supply" + context, "/us/practice/ks-wastewater-treatment" + context,
+      "/courses/il-water-supply" + context, "/courses/ks-water-supply/interactive" + context,
+      path + "?country=CA&state=KS&stream=water-distribution", "/dashboard" + context + "&course=ks-water-supply",
+    ]) {
+      expect(signInHref(destination), destination).not.toContain("stream%3D");
+    }
   });
 
   it("renders safe sign-in and dashboard destinations from the current course", () => {
