@@ -149,7 +149,13 @@ test("the practice route gives feedback and a working handover with no WebGL",as
     } as typeof getContext;
   });
   await page.goto("/#/continuing-education");
-  await page.locator(".academy-signal").click();
+  // The preview writes the new hash before reloading the document. Wait
+  // for that new document, not just the URL change on the catalogue.
+  await Promise.all([
+    page.waitForEvent("domcontentloaded"),
+    page.locator(".academy-signal").click(),
+  ]);
+  await expect(page).toHaveURL(/\?scenario=filter#\/continuing-education-demo$/);
   await expect(page.getByRole("heading",{name:"Why is turbidity rising?"})).toBeVisible();
   await page.getByRole("button",{name:/Assume the filter/}).click();
   await expect(page.getByRole("status")).toContainText("Reconsider");

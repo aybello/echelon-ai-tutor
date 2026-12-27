@@ -1,3 +1,4 @@
+import safety from './test-safety.cjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import mysql from 'mysql2/promise';
@@ -7,22 +8,28 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {ACTOR,RELEASE_KEY,COLUMNS,digest} from './lib/allBanksActivation.mjs';
 
-// Explicit opt-in, socket-only, synthetic fixture. Never read a service DSN.
-const socketPath=process.env.LOCAL_MYSQL_SOCKET;
+// Explicit opt-in, isolated loopback-only synthetic fixture. Never read a service DSN.
+if (process.env.LOCAL_MYSQL_SOCKET) throw new Error('Custom sockets are forbidden for release tests');
+const fixtureSchema=process.env.LOCAL_MYSQL_SCHEMA;
 test('real MySQL 8.4.11 publication guard and transaction handoff',{
-  skip:!socketPath?'Requires explicit LOCAL_MYSQL_SOCKET for disposable MySQL 8.4.11':false,
+  skip:!fixtureSchema?'Requires explicit LOCAL_MYSQL_SCHEMA for disposable MySQL 8.4.11':false,
 },async t=>{
-  assert.match(socketPath,/^\/home\/ubuntu\/reviews\/all-banks-20261212\/mysql8411-local\/[^/]+\.sock$/);
-  const schema=`ech_grl_${process.pid}`,user=`ech_grl_${process.pid}`,password='synthetic-local-only-guard';
-  const admin=await mysql.createConnection({socketPath,user:'root'});
+  safety.assertPreloaded();
+  assert.equal(process.env.NODE_ENV,'test');
+  assert.ok(['1','true'].includes(process.env.CI));
+  assert.equal(process.env.ECHELON_TEST_DATABASE,safety.OPT_IN);
+  assert.match(fixtureSchema,/^exam_dates_test_[0-9a-f]{32}$/);
+  assert.match(process.env.LOCAL_MYSQL_ADMIN??'',/^ech_pr383_admin_[0-9]+$/);
+  const schema=fixtureSchema,user=`ech_grl_${process.pid}`,password='synthetic-local-only-guard';
+  const admin=await mysql.createConnection({host:'127.0.0.1',port:3306,database:schema,user:process.env.LOCAL_MYSQL_ADMIN,password:'synthetic-local-only-admin'});
   const originalPartial=(await admin.query('SELECT @@global.partial_revokes AS enabled'))[0][0].enabled;
   const dir=mkdtempSync(join(tmpdir(),'echelon-guard-mysql-'));
-  let partialChanged=false,created=false,userCreated=false,writer,rawGuard;
+  let partialChanged=false,created=true,userCreated=false,writer,rawGuard;
   const rows=[1,2].map(questionNum=>Object.fromEntries(COLUMNS.map(k=>[k,k==='bankKey'?'test-bank':k==='questionNum'?questionNum:k==='correctIndex'?0:k==='options'?'["A","B","C","D"]':k==='steps'?null:`value-${k}-${questionNum}`])));
   const bank={key:'test-bank',count:2,modules:rows.map(r=>r.module),rows,payloadSha256:digest(rows),crosswalk:rows.map(r=>({itemId:`SOURCE-${r.questionNum}`,questionNum:r.questionNum,payloadSha256:digest(r)}))};
   const payload={releaseKey:RELEASE_KEY,reviewAttribution:ACTOR,total:2,banks:[bank]},pkg={...payload,packageSha256:digest(payload)};
   const original=readFileSync(new URL('./all-banks-activation-release.mjs',import.meta.url),'utf8');
-  const options={socketPath,user,password,database:schema,timezone:'Z',multipleStatements:false};
+  const options={host:'127.0.0.1',port:3306,user,password,database:schema,timezone:'Z',multipleStatements:false};
   let paused=false,afterUnlock,failSnapshot=false,loseGuard=false;
   const events=[];
   async function load(){
@@ -55,7 +62,6 @@ test('real MySQL 8.4.11 publication guard and transaction handoff',{
   try{
     assert.equal((await admin.query('SELECT VERSION() AS version'))[0][0].version,'8.4.11');
     await admin.query('SET GLOBAL partial_revokes=ON');partialChanged=true;
-    await admin.query(`CREATE DATABASE ${schema}`);created=true;
     const columns=COLUMNS.map(k=>'`'+k+'` '+(['questionNum','correctIndex'].includes(k)?'INT':'TEXT'));
     await admin.query(`CREATE TABLE ${schema}.questions(id INT PRIMARY KEY AUTO_INCREMENT,${columns.join(',')},reviewStatus TEXT,reviewedBy TEXT,reviewedAt DATETIME) ENGINE=InnoDB`);
     await admin.query(`CREATE TABLE ${schema}.question_bank_meta(id INT PRIMARY KEY AUTO_INCREMENT,bankKey VARCHAR(64),modules TEXT,moduleTargets TEXT,formulaLinks TEXT,totalQuestions INT,contentVersion INT,blueprintVersion INT,minCalcPerMock INT,recallTargetPct INT)ENGINE=InnoDB`);

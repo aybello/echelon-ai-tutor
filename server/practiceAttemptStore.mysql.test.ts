@@ -3,18 +3,17 @@ import mysql from "mysql2/promise";
 import { drizzle, type MySql2Database } from "drizzle-orm/mysql2";
 import { readFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
+import { assertAuditIntegrationDatabaseTarget } from "./auditIntegrationGuard";
 import { savePracticeAttempt, practiceOperationHash } from "./practiceAttemptStore";
 import { recordDiagnosticActivity } from "./learnerActivity";
 import { readOverallLearnerActivity } from "./courseLearnerProfile";
 import type { InsertQuestionAttempt } from "../drizzle/schema";
 
-// Opt in only to a freshly provisioned local disposable server. No credentials,
-// DATABASE_URL, hostname or production database are ever consulted by this test.
-const socketPath = process.env.PRACTICE_TEST_MYSQL_SOCKET;
-if (socketPath && !/^\/home\/ubuntu\/jobs\/[^/]+\/practice\.sock$/.test(socketPath)) {
-  throw new Error("Integration tests require a job-local disposable practice.sock");
-}
-const database = `practice_test_${randomUUID().replaceAll("-", "")}`;
+// The suite needs a separate, empty schema for the pre-migration tables.
+// Reuse the guarded random schema namespace used by examDateRecords.
+const enabled = process.env.PRACTICE_MYSQL_TEST_DB === "1";
+const database = `exam_dates_test_${randomUUID().replaceAll("-", "")}`;
+let ownsSchema = false;
 let admin: mysql.Connection, pool: mysql.Pool;
 let db: MySql2Database<Record<string, never>>;
 const input = { examType: "class1-water", bankKey: "class1-water", questionId: 101, selectedIndex: 2, quizMode: "standard", sessionId: randomUUID(), attemptToken: "test-issued-receipt" };
@@ -25,13 +24,17 @@ const row = (operationId: string | null = randomUUID()): InsertQuestionAttempt =
   topic: "Disinfection", correct: "yes", quizMode: "standard", sessionId: input.sessionId,
 });
 
-describe.skipIf(!socketPath)("disposable MySQL practice persistence", () => {
+describe.skipIf(!enabled)("disposable MySQL practice persistence", () => {
   beforeAll(async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-10-17T16:00:00Z"));
-    admin = await mysql.createConnection({ socketPath, user: "root" });
+    const target = assertAuditIntegrationDatabaseTarget(process.env.DATABASE_URL, () => false);
+    expect(target.hostname).toBe("127.0.0.1");
+    admin = await mysql.createConnection(target.href);
     await admin.query(`CREATE DATABASE \`${database}\``);
-    pool = mysql.createPool({ socketPath, user: "root", database, connectionLimit: 12 });
+    ownsSchema = true;
+    target.pathname = "/" + database;
+    pool = mysql.createPool({ uri: target.href, timezone: "Z", connectionLimit: 12 });
     db = drizzle(pool);
     // The legacy shape deliberately lacks operation columns; apply the real
     // additive migration over existing NULL-compatible rows, not a fake index.
@@ -58,8 +61,12 @@ describe.skipIf(!socketPath)("disposable MySQL practice persistence", () => {
   });
   afterAll(async () => {
     vi.useRealTimers();
-    if (pool) await pool.end();
-    if (admin) { await admin.query(`DROP DATABASE \`${database}\``); await admin.end(); }
+    try {
+      await pool?.end();
+      if (ownsSchema) await admin.query(`DROP DATABASE \`${database}\``);
+    } finally {
+      await admin?.end();
+    }
   });
   it("preserves existing rows with NULL operation IDs and a unique nullable column", async () => {
     const [rows] = await pool.query<any[]>("SELECT operationId, operationPayloadHash FROM question_attempts WHERE examType='legacy'");

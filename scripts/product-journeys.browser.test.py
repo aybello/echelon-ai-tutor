@@ -80,6 +80,8 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
                 for proc in procs:
                     if proc in {"auth.me", "dashboardAuth.me"}:
                         value = None
+                    elif proc == "stripe.getCommercialAvailability" and request.method == "GET":
+                        value = {"products": []}
                     elif proc == "stripe.checkAccess":
                         value = {"hasAccess": False, "unlockedExamTypes": []}
                     elif proc == "quiz.getBankMeta":
@@ -597,8 +599,17 @@ class HarnessBrowserTests(unittest.IsolatedAsyncioTestCase):
             with self.subTest(viewport=viewport):
                 page = await self.page(viewport)
                 try:
+                    # A missing catalogue fixture rejects the entire tRPC batch,
+                    # including auth.me and blog.listPosts, even if fallback UI renders.
+                    catalogue_statuses = []
+                    def record_catalogue(response):
+                        if "stripe.getCommercialAvailability" in module.procedures(response.url):
+                            catalogue_statuses.append(response.status)
+                    page.on("response", record_catalogue)
                     result = await self.audit.navigation(page)
                     self.assertEqual(result["selectedCourseState"], "content")
+                    self.assertTrue(catalogue_statuses)
+                    self.assertEqual(set(catalogue_statuses), {200})
                 finally:
                     await page.context.close()
 

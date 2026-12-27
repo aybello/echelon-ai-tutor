@@ -1,32 +1,11 @@
+import { releaseDatabaseEnabled, testInReleaseDatabase } from './lib/releaseTestDatabase.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import mysql from 'mysql2/promise';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { applyQuestionCorrections, loadCorrections, planQuestionCorrections } from './apply-question-corrections.mjs';
 
-// This test never uses DATABASE_URL or the application connection resolver.
-// Supplying an unsafe explicit test URL is a hard failure, never a skip.
-function validatedOptions(raw) {
-  const url = new URL(raw);
-  assert.equal(url.protocol, 'mysql:', 'Test URL must use mysql:');
-  assert.ok(['127.0.0.1', 'localhost'].includes(url.hostname), 'Test URL host must be exactly 127.0.0.1 or localhost');
-  const database = decodeURIComponent(url.pathname.slice(1));
-  assert.match(database, /^q360_test_[A-Za-z0-9_]+$/, 'Test database must start with q360_test_ and contain only safe identifiers');
-  assert.equal(url.search, '', 'Test URL query options are forbidden (no alternate socket or host)');
-  assert.equal(url.hash, '', 'Test URL fragments are forbidden');
-  assert.ok(url.username, 'Test URL must identify a dedicated local account');
-  const port = Number(url.port || 3306);
-  assert.ok(Number.isInteger(port) && port >= 1 && port <= 65535, 'Invalid local MySQL port');
-  return {
-    host: '127.0.0.1', port, database,
-    user: decodeURIComponent(url.username), password: decodeURIComponent(url.password),
-    charset: 'utf8mb4', timezone: 'Z', connectTimeout: 5000,
-  };
-}
-const rawTestUrl = process.env.QUESTION_CORRECTIONS_TEST_DATABASE_URL;
-const options = rawTestUrl === undefined ? undefined : validatedOptions(rawTestUrl);
 const clone = value => structuredClone(value);
 const expected = { question: 'Synthetic raw plus external flow question.', options: ['12 units', '14 units', '16 units'], correctIndex: 0, explanation: 'Synthetic old explanation.' };
 const oldSteps = [{ l: 'Boundary', c: 'Raw plus internal recycle.' }, { l: 'Result', c: '12 units' }];
@@ -49,17 +28,11 @@ test('MySQL test gate rejects nonlocal hosts, non-test schemas, and URL option b
     'mysql://test:password@localhost/q360_test_fixture?socketPath=/tmp/mysql.sock',
     'mysql://test:password@localhost/q360_test_fixture?host=production.example',
     'mysql://test:password@localhost/q360_test_fixture%2Fother',
-  ]) assert.throws(() => validatedOptions(unsafe));
-  assert.equal(validatedOptions('mysql://test:password@localhost/q360_test_fixture').host, '127.0.0.1');
+    'mysql://test:password@localhost/q360_test_fixture',
+  ]) assert.throws(() => releaseDatabaseEnabled({ QUESTION_CORRECTIONS_TEST_DATABASE_URL: unsafe }), /Custom database settings/);
 });
 
-test('explicit local MySQL correction transactions', { skip: options ? false : 'QUESTION_CORRECTIONS_TEST_DATABASE_URL is not set' }, async t => {
-  const conn = await mysql.createConnection(options);
-  let ownsTable = false;
-  t.after(async () => {
-    try { if (ownsTable) await conn.query('DROP TABLE questions'); }
-    finally { await conn.end(); }
-  });
+testInReleaseDatabase('explicit local MySQL correction transactions', async (conn, t, connect) => {
   // Never adopt, erase, or drop a preexisting table, even in an allowed schema.
   const [existing] = await conn.query("SHOW TABLES LIKE 'questions'");
   assert.equal(existing.length, 0, 'Refusing to modify preexisting questions table; use a clean dedicated test schema');
@@ -75,7 +48,6 @@ test('explicit local MySQL correction transactions', { skip: options ? false : '
     metadata TEXT NULL,
     UNIQUE KEY bank_question (bankKey, questionNum)
   ) ENGINE=InnoDB`);
-  ownsTable = true;
   const dir = mkdtempSync(join(tmpdir(), 'q360-mysql-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const fixtureFile = join(dir, 'synthetic-corrections.json');
@@ -96,7 +68,7 @@ test('explicit local MySQL correction transactions', { skip: options ? false : '
   async function readback() {
     // A separate connection proves that results are actually committed, rather
     // than merely visible inside the writer transaction.
-    const reader = await mysql.createConnection(options);
+    const reader = await connect();
     try { const [rows] = await reader.query('SELECT * FROM questions ORDER BY id'); return rows; }
     finally { await reader.end(); }
   }

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { getAllCourses } from '../shared/courseRegistry.ts';
+import { eligibleInteractiveCourseKeys } from '../shared/interactiveEligibility.ts';
 import { interactiveModes, interactivePackageSchema } from '../server/interactiveContent/schema.ts';
 import { loadInteractivePackage, validateInteractivePackage } from '../server/interactiveContent/loader.ts';
 import { releasePackages } from '../server/interactiveContent/release-2026-11-12/registry.ts';
@@ -20,17 +21,21 @@ try { candidatePresent = fs.lstatSync(root).isDirectory(); candidateExists = tru
 const candidateOptions = { skip: !explicit && !candidateExists ? `External candidate not present: ${root}` : false };
 const sha = x => createHash('sha256').update(x).digest('hex');
 const json = file => JSON.parse(fs.readFileSync(file));
-const activeKeys = () => getAllCourses().filter(c => c.isActive && c.track !== 'construction-electrician').map(c => c.courseKey).sort();
 const candidateFile = (key, name) => path.join(root, key, name);
 
-test('registry contains the expected active canonical non-electrician courses', () => {
-  const keys = activeKeys();
+test('the six-game cohort matches the approved 38 courses as the active catalogue grows', () => {
+  const keys = eligibleInteractiveCourseKeys();
+  const active = getAllCourses().filter(c => c.isActive && c.track !== 'construction-electrician');
   assert.equal(keys.length, 38);
+  assert.deepEqual(keys, releaseMetadata.courses.map(c => c.courseKey).sort());
+  assert.deepEqual(active.filter(c => keys.includes(c.courseKey)).map(c => c.courseKey).sort(), keys);
+  assert.ok(active.some(c => c.courseKey === 'limited-surface-water'));
+  assert.ok(!keys.includes('limited-surface-water'));
   assert.ok(keys.every(key => !/309/i.test(key)));
 });
 
 test('integrated release registry and actual loader cover canonical courses independently of the candidate', () => {
-  const keys = activeKeys();
+  const keys = eligibleInteractiveCourseKeys();
   assert.deepEqual(Object.keys(releasePackages).sort(), keys);
   const ids = new Set(), totals = Object.fromEntries(interactiveModes.map(mode => [mode, 0]));
   for (const key of keys) {
@@ -58,9 +63,9 @@ test('integrated release registry and actual loader cover canonical courses inde
   }
 });
 
-test('candidate includes exactly the active canonical non-electrician courses, not aliases or 309', candidateOptions, () => {
+test('candidate includes exactly the eligible six-game courses, excluding aliases and 309', candidateOptions, () => {
   assert.ok(candidatePresent, `Explicit candidate directory missing or not a directory: ${root}`);
-  const keys = activeKeys();
+  const keys = eligibleInteractiveCourseKeys();
   const meta = json(path.join(root, 'server-only-metadata.json'));
   assert.deepEqual(meta.courses.map(x => x.courseKey).sort(), keys);
   assert.equal(meta.counts.examples, 4069);

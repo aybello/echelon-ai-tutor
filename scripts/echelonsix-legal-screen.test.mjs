@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { getAllCourses } from '../shared/courseRegistry.ts';
+import { eligibleInteractiveCourseKeys } from '../shared/interactiveEligibility.ts';
 import { interactiveModes, interactivePackageSchema } from '../server/interactiveContent/schema.ts';
 import { legalScreen, missingAuthorityEvidenceIds } from './echelonsix-legal-screen.mjs';
+import { releaseScreenEvidence } from './import-echelonsix-release.mjs';
 const root = 'server/interactiveContent/release-2026-11-12';
 const json = p => JSON.parse(fs.readFileSync(path.join(root,p)));
 const sort = xs => [...xs].sort();
@@ -20,6 +21,7 @@ const missingEvidenceReason = 'excluded-missing-authority-evidence';
 
 test('authority, numbered rules and source-linked duties are screened without treating must alone as law', () => {
   assert.ok(legalScreen({prompt:'Ontario Regulation 170/03 applies different schedules', sources:[]}).length);
+  assert.deepEqual(legalScreen({instruction:'Ontario Regulation 170/03 applies different schedules'}), ['legal-or-authority-language']);
   assert.ok(legalScreen({prompt:'A competent person must inspect the trench', sources:['https://www.osha.gov/laws-regs/example']}).length);
   assert.deepEqual(legalScreen({prompt:'Flocculation mixing must be gentle enough to preserve floc', sources:['https://www.epa.gov/example']}), []);
   assert.deepEqual(legalScreen({prompt:'A failed hatch can admit contaminants', sources:['https://www.osha.gov/example']}), []);
@@ -34,7 +36,7 @@ test('missing authority evidence exclusion applies to exactly seven explicit IDs
   }
 });
 
-test('all candidate items are screened or retained with exact release counts, provenance and all course/mode coverage', () => {
+test('all candidate items are screened or retained with exact release counts, provenance and all course/mode coverage', async () => {
   const metadata=json('release-metadata.json');
   const exclusions=json('evidence/additional-exclusions.json');
   const manifest=json('evidence/additional-screen-manifest.json');
@@ -55,13 +57,15 @@ test('all candidate items are screened or retained with exact release counts, pr
   assert.deepEqual(target.reasons,['unverified-mandatory-backflow-standard-claim']);
   assert.match(target.original.explanation,/applicable standard/);
   assert.match(target.original.answer,/required backflow/);
-  const courses=sort(getAllCourses().filter(c=>c.isActive && c.track!=='construction-electrician').map(c=>c.courseKey));
+  const courses=eligibleInteractiveCourseKeys();
   assert.equal(courses.length,38);
   assert.deepEqual(sort(metadata.courses.map(x=>x.courseKey)),courses);
   assert.deepEqual(sort(manifest.map(x=>x.courseKey)),courses);
   assert.equal(sha256(fs.readFileSync(path.join(root,'evidence/candidate-metadata.json'))),metadata.candidateMetadataSha256);
   assert.equal(metadata.candidateMetadataSha256,'934304ad19093615fcfa2202e81ad6a7e22a142849dc1fb104a1454ceaa8f97b');
-  assert.equal(fs.readFileSync(path.join(root,'evidence/additional-screen-rules.mjs'),'utf8'),fs.readFileSync('scripts/echelonsix-legal-screen.mjs','utf8'));
+  const evidence=fs.readFileSync(path.join(root,'evidence/additional-screen-rules.mjs'));
+  assert.deepEqual(evidence, releaseScreenEvidence());
+  const { legalScreen: archivedScreen }=await import('../server/interactiveContent/release-2026-11-12/evidence/additional-screen-rules.mjs');
   const candidate=json('evidence/candidate-metadata.json');
   const candidateRows=new Map(candidate.courses.map(x=>[x.courseKey,x]));
   const manifestByCourse=new Map(manifest.map(x=>[x.courseKey,x]));
@@ -91,6 +95,7 @@ test('all candidate items are screened or retained with exact release counts, pr
     const priorKept=[];
     for (const original of originals) {
       const reasons=legalScreen(original);
+      assert.deepEqual(reasons, archivedScreen(original), original.id);
       if (reasons.filter(reason=>reason!==missingEvidenceReason).length) priorExcluded++;
       else { priorRetained++; priorKept.push(original); }
       if (reasons.length) { const x=excluded.get(original.id); assert.ok(x); assert.equal(x.courseKey,row.courseKey); assert.deepEqual(x.original,original); assert.deepEqual(x.reasons,reasons); assert.equal(x.converted.id,original.id); assert.ok(!retained.has(original.id)); }
