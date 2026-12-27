@@ -279,6 +279,14 @@ describe("re-authenticating from a scheduled review", () => {
     expect(safeCurrentDestination(path + fresh + "&course=oit&country=US&state=GA"))
       .toBe("/dashboard?course=wpi-class1-wastewater&country=US&state=GA");
   });
+  it("retains an explicit Nova Scotia boundary and never forwards a state without its country", () => {
+    const ns = safeCurrentDestination(path + fresh + "&province=AB&province=NS&country=US&state=AK");
+    expect(ns).toBe("/dashboard?course=wpi-class1-wastewater&province=NS");
+    expect(safeCurrentDestination(ns)).toBe(ns);
+    const ambiguous = safeCurrentDestination(path + fresh + "&country=US&country=CA&state=AK");
+    expect(ambiguous).toBe("/dashboard?course=wpi-class1-wastewater");
+    expect(safeCurrentDestination(ambiguous)).toBe(ambiguous);
+  });
   it("preserves latest-mock review without expanding it to every previous miss", () => {
     const value = path + "?mode=missed&revision=mock&country=US&state=AK";
     expect(safeCurrentDestination(value + "&sessionId=private")).toBe(value);

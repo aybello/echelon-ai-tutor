@@ -226,7 +226,7 @@ export default function StudentDashboard() {
     { enabled: hasAccess && !!dashboardCourseKey, retry: false },
   );
   const revision = trpc.dashboard.revisionPlan.useQuery(
-    { courseKey: dashboardCourseKey ?? "", usPractice: usPracticeScope(dashboardCourseKey, dashboardSearch) },
+    { courseKey: dashboardCourseKey ?? "", usPractice: usPracticeScope(dashboardCourseKey ?? undefined, dashboardSearch) },
     { enabled: hasAccess && !!dashboardCourseKey, retry: false, staleTime: 0 },
   );
   const aiSessions = trpc.dashboard.aiSessionHistory.useQuery(undefined, { enabled: hasAccess, retry: false });

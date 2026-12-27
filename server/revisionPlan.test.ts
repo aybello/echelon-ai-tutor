@@ -59,7 +59,7 @@ it("only proposes fresh work and mock retries that exist in this learner's regio
       ];
       return [[item(990001, "Neutral prior attempt", true), item(990002, unseen, false),
         item(990003, "Ontario reporting rules", true, "Reporting")]];
-    }});
+    }} as any);
     const result = await readRevisionPlan(db as any, identity, key, usPractice);
     expect(n).toBe(2);
     expect(JSON.stringify(result)).not.toMatch(/99000|explanation|Ontario|Neutral|synthetic-graded/);

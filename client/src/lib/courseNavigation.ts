@@ -1,6 +1,7 @@
 import { getAllCourses, resolveCourseKey, wastewaterStreamForProduct, type CourseEntry } from "@shared/courseRegistry";
-import { courseProvinceHref, funnelProvince, sharedWpiCheckoutState } from "@shared/funnelNavigation";
-import { readUSStudyContext, usCatalogueHref, withUSStudyContext } from "@shared/usStudyContext";
+import { courseProvinceHref, funnelProvince, individualCheckoutState, sharedWpiCheckoutState } from "@shared/funnelNavigation";
+import { hasNovaScotiaProvince } from "@shared/novaScotiaPreparation";
+import { isSharedUSBank, readUSStudyContext, usCatalogueHref, withUSStudyContext } from "@shared/usStudyContext";
 import { usCourseHref } from "@shared/usExamRouting";
 import { mockStudyState, regionalMockState } from "@shared/usMockFormat";
 import { isInteractiveCourseEligible } from "@shared/interactiveEligibility";
@@ -23,6 +24,29 @@ export function dashboardStudyHref(
   const [target] = path.split(/[?#]/, 1);
   if (target !== course.quizPath && target !== course.mockExamPath && target !== "/account") return path;
 
+  // A shared bank can run in either market, even on the opposite host.
+  // Carry an explicit pool choice without converting province into a US state.
+  if (target === course.quizPath && isSharedUSBank(course.questionBankKey)) {
+    const query = new URLSearchParams(search);
+    const province = hasNovaScotiaProvince(query) ? "NS"
+      : !query.has("country") && query.getAll("province").length === 1 ? funnelProvince(query.get("province")) : undefined;
+    if (province) {
+      const url = new URL(path, "https://echelon.invalid");
+      url.searchParams.delete("country");
+      url.searchParams.delete("state");
+      url.searchParams.set("province", province);
+      return url.pathname + url.search + url.hash;
+    }
+    // Review queries use the explicitly selected practice pool on either
+    // host. The host restriction below still applies to account links.
+    const review = new URL(path, "https://echelon.invalid").searchParams;
+    if ((review.get("mode") === "missed" || (review.get("topic")?.trim() && review.get("skill")))
+      && individualCheckoutState(course.productKey, mockStudyState(search))) {
+      return withUSStudyContext(path, course.courseKey, search);
+    }
+    if (!query.has("state") && !query.has("province") && query.getAll("country").length === 1
+      && query.get("country") === "US") return withUSStudyContext(path, course.courseKey, search);
+  }
   const regional = regionalWpiStudySearch(course, search);
   if (regional) return withUSStudyContext(path, course.courseKey, regional);
   const state = sharedWpiCheckoutState(course.courseKey, mockStudyState(search), authority);

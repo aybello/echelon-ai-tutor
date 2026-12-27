@@ -3,7 +3,8 @@ import { revisionConcepts } from "@shared/revisionConcepts";
 import { CalendarDays, Target, ArrowRight } from "lucide-react";
 import { examPreparation, type RevisionTopic } from "@shared/revisionPlan";
 import { lessonLink } from "@shared/equipmentStudy";
-import { withUSStudyContext } from "@shared/usStudyContext";
+import { dashboardStudyHref } from "@/lib/courseNavigation";
+import { isSharedUSBank, withUSStudyContext } from "@shared/usStudyContext";
 import type { CourseEntry } from "@shared/courseRegistry";
 
 type Copy = ReturnType<typeof useT>;
@@ -40,7 +41,9 @@ export function RevisionPlan({ course, search, topics, days, misses, editDate, e
   misses: number; editDate?: () => void; error: boolean; retry: () => void;
 }) {
   const tr = useT();
-  const link = (path: string) => withUSStudyContext(path, course.courseKey, search);
+  const link = (path: string) => isSharedUSBank(course.questionBankKey)
+    ? dashboardStudyHref(path, course, search, globalThis.window?.location?.host)
+    : withUSStudyContext(path, course.courseKey, search);
   const mockMisses = topics.reduce((sum, row) => sum + row.mockMisses, 0);
   const due = topics.filter(row => row.due).length;
   const strong = topics.filter(row => row.strong).length;

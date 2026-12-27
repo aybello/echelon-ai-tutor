@@ -333,9 +333,12 @@ export function safeCurrentDestination(destination: string): string {
   }
   if (resumePlan) {
     const plan = new URLSearchParams({ course: resumePlan });
-    for (const key of ["province", "country", "state"]) {
-      const value = params.get(key);
-      if (value && query.getAll(key).length === 1) plan.set(key, value);
+    if (hasNovaScotiaProvince(query)) plan.set("province", "NS");
+    else if (params.has("country") && query.getAll("country").length === 1) {
+      plan.set("country", "US");
+      if (query.getAll("state").length === 1 && params.has("state")) plan.set("state", params.get("state")!);
+    } else if (params.has("province") && query.getAll("province").length === 1) {
+      plan.set("province", params.get("province")!);
     }
     return "/dashboard?" + plan;
   }
