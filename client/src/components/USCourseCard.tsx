@@ -69,7 +69,7 @@ export default function USCourseCard(props: CourseCardProps) {
   // for every bank. Expand checkout only for a state or a chosen course.
   const expanded = Boolean(state || selected);
   const product = !expanded && usCatalogueProduct(course);
-  const practice = usCourseHref(course, "practice", state?.code);
+  const practice = usCourseHref(course, "practice", state?.code, stream);
   const mock = usCourseHref(course, "mock", state?.code);
   const studyPlan = pathHref(course.courseKey, "choose", 1, state?.code);
   const flashcards = usCourseHref(course, "flashcards", state?.code);

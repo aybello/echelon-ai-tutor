@@ -15,7 +15,7 @@ import { hostnameFromAuthority, marketingRegion, siteForHostname } from "./siteP
 import { usStateIdentity } from "./usStateNames";
 import { readUSStudyContext, withUSStudyContext } from "./usStudyContext";
 import { REPLACED_US_COURSES, getReleasedUSProduct } from "./usCommercialRelease";
-import { combinedUSWaterPracticeScope, getStateByCode, getStateBySlug, selectedUSCatalogueCourse, sharedUSCourses, US_STREAMS, usCatalogueCourses, type USStateConfig } from "./usExamRouting";
+import { combinedUSWaterPracticeScope, getStateByCode, getStateBySlug, selectedUSCatalogueCourse, sharedUSCourses, US_STREAMS, usCatalogueCourses, usCourseHref, type USStateConfig } from "./usExamRouting";
 import { statePracticeBank } from "./pennsylvaniaBanks";
 import { municipalSelection } from "./municipalMock";
 
@@ -147,8 +147,15 @@ export function courseProvinceHref(path: string, productKey: string, province?: 
   }
   if (getReleasedUSProduct(productKey)) {
     const { state } = readUSStudyContext(search);
+    const query = new URLSearchParams(search);
     const matches = !state || statePracticeBank(productKey)?.stateCode === state.code
-      || (new URLSearchParams(search).getAll("state").length === 1 && waterPracticeForCourse(state.code, productKey));
+      || (query.getAll("state").length === 1 && waterPracticeForCourse(state.code, productKey));
+    if (matches && state && query.get("stream") === "water-distribution" && !query.has("province")
+      && ["state", "country", "stream"].every(key => query.getAll(key).length === 1)
+      && combinedUSWaterPracticeScope(productKey)) {
+      const course = resolveCourseKey(productKey);
+      if (course?.quizPath === path) return usCourseHref(course, "practice", state.code, "water-distribution") ?? path;
+    }
     return withUSStudyContext(path, productKey, matches ? search : "country=US");
   }
   if (!getActiveIndividualProductByKey(productKey)) return path;

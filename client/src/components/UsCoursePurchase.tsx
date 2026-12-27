@@ -56,7 +56,9 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
   const course = getCourseByKey(courseKey);
   const wastewater = wastewaterStreamForProduct(courseKey);
   const { jurisdiction } = readIndividualCheckoutContext(globalThis.window?.location?.search ?? "", course?.examFamily, courseKey);
-  const practiceHref = course && usCourseHref(course, "practice", stateCode);
+  const query = new URLSearchParams(globalThis.window?.location?.search);
+  const streams = query.getAll("stream");
+  const practiceHref = course && usCourseHref(course, "practice", stateCode, streams.length === 1 ? streams[0] : undefined);
   const product = course && practiceHref ? usCatalogueProduct(course) : undefined;
   const [error, setError] = useState("");
   // React state updates after a render, so two taps in the same frame would
@@ -71,7 +73,7 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
   const owned = trpc.stripe.checkAccess.useQuery({ examType: courseKey }, { enabled: Boolean(product), retry: false, staleTime: 60_000 });
   const selection = new URLSearchParams({ country: "US" });
   if (stateCode) selection.set("state", stateCode);
-  if (new URLSearchParams(globalThis.window?.location?.search).get("stream") === "water-distribution") {
+  if (query.get("stream") === "water-distribution") {
     selection.set("stream", "water-distribution");
   }
   const { otherSite } = checkoutMarket(courseKey, selection.toString(), true);
@@ -90,7 +92,7 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
   }
 
   if (owned.data?.hasAccess === true) {
-    const ny = nyStudyChoice(stateCode, new URLSearchParams(globalThis.window?.location?.search));
+    const ny = nyStudyChoice(stateCode, query);
     const studyHref = !stateCode && course.examFamily === "us-state" && courseKey !== "us-texas-class-d-water"
       ? course.quizPath : withNYGrade(practiceHref, courseKey, ny);
     return <div data-us-purchase={courseKey} data-purchase-status="owned" style={{ marginTop: 18 }}>

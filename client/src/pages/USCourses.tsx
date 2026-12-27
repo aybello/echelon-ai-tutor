@@ -127,6 +127,9 @@ function CourseCatalogue() {
   // state's own page instead of printing every state course on one page.
   const listed = choices.filter(course => course.courseKey !== selected?.courseKey
     && (state || !statePracticeBank(course.courseKey) || statePracticeBank(course.courseKey)?.stateCode === "US"));
+  // When filtered, courses are already validated against that stream.
+  // A combined supply course can appear under either drinking water heading.
+  const sections = stream ? [stream] : US_STREAMS.filter(item => listed.some(course => course.track === item.key));
   const stateLinks = state ? [] : Object.values(US_STATE_CONFIGS).flatMap(item => {
     const count = usCatalogueCourses(item, stream?.key).filter(course => course.examFamily === "us-state").length;
     return count ? [{ item, count }] : [];
@@ -258,9 +261,9 @@ function CourseCatalogue() {
           </div>}
       </section>}
       {listed.length > 0 && <section className="us-course-section us-catalogue public-redesign public-redesign-seo" aria-label="Courses">
-        {US_STREAMS.filter(item => listed.some(course => course.track === item.key)).map(item => <section key={item.key} className="us-stream-courses">
+        {sections.map(item => <section key={item.key} className="us-stream-courses">
           <h2>{item.label}</h2>
-          <CourseGrid>{inLadderOrder(listed.filter(course => course.track === item.key)).map(course => {
+          <CourseGrid>{inLadderOrder(stream ? listed : listed.filter(course => course.track === item.key)).map(course => {
             const card = usCourseCardDetails(course, state, stream?.key, ny);
             return card && <CourseCard key={card.key} courseKey={card.courseKey} trackLabel={card.trackLabel} displayName={card.displayName}
               levelLabel={card.levelLabel} count={<CoursePracticeCount courseKey={course.courseKey} inventory={inventory} />}

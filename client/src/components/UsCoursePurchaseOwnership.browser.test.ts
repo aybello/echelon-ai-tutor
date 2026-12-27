@@ -59,6 +59,20 @@ describe("US ownership check before purchase", () => {
       expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
     } finally { await page.close(); }
   });
+  it.each([
+    ["water-distribution", "&stream=water-distribution"],
+    ["water-treatment", ""],
+    ["wastewater-collection", ""],
+    ["water-distribution&stream=water-treatment", ""],
+  ])("keeps only an unambiguous combined-course distribution selection on Open (%s)", async (stream, suffix) => {
+    const page = await mount({ data: { hasAccess: true } }, "il-water-supply", "IL", `?state=IL&stream=${stream}&token=private`);
+    try {
+      expect(await page.getByRole("link", { name: /^Open / }).getAttribute("href"))
+        .toBe("/us/practice/il-water-supply?country=US&state=IL" + suffix);
+      expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
+    } finally { await page.close(); }
+  });
+
   it("retries an ownership failure before enabling a deliberate server-priced checkout", async () => {
     const page = await mount({ data: undefined, isLoading: false, isError: true });
     try {

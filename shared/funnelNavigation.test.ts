@@ -44,6 +44,20 @@ describe("canonical individual funnel context", () => {
     expect(courseProvinceHref(path, "tx-wastewater-d", null, "")).toBe(path);
   });
 
+  it("only carries distribution into the matching combined water supply preview", () => {
+    const path = "/us/practice/ks-water-supply";
+    const context = "country=US&state=KS&stream=water-distribution";
+    const preview = (search: string) => courseProvinceHref(path, "ks-water-supply", null, search);
+    expect(preview(context + "&token=private")).toBe(path + "?" + context);
+    for (const extra of ["&stream=water-treatment", "&province=ON", "&country=CA", "&state=MN"]) {
+      expect(preview(context + extra)).not.toContain("stream=");
+    }
+    expect(preview("country=US&state=MN&stream=water-distribution")).toBe(path + "?country=US");
+    expect(preview("country=US&state=KS&stream=wastewater-collection")).toBe(path + "?country=US&state=KS");
+    expect(courseProvinceHref("/us/practice/ks-wastewater-treatment", "ks-wastewater-treatment", null, context))
+      .toBe("/us/practice/ks-wastewater-treatment?country=US&state=KS");
+  });
+
   it("returns to the same distribution filter when cancelling a combined water pass", () => {
     const origin = "https://echelonpass.com";
     const path = "/us/courses?country=US&state=KS&stream=water-distribution&usProduct=ks-water-supply#course-prices";

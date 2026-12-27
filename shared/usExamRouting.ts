@@ -273,7 +273,9 @@ export function selectedUSCatalogueCourse(courses: readonly CourseEntry[], reque
   return courses.find(course => course.courseKey === requested);
 }
 /** Display context only: existing WPI product, bank and paid access identity remain unchanged. */
-export function usCourseHref(course: CourseEntry, tool: "practice" | "mock" | "flashcards" | "formula", state?: USStateCode): string | null {
+export function usCourseHref(
+  course: CourseEntry, tool: "practice" | "mock" | "flashcards" | "formula", state?: USStateCode, stream?: string,
+): string | null {
   if (!["western", "us-wpi", "us-state"].includes(course.examFamily) || !course.isActive) return null;
   const wastewater = wastewaterStreamForProduct(course.courseKey);
   if (wastewater) {
@@ -286,6 +288,11 @@ export function usCourseHref(course: CourseEntry, tool: "practice" | "mock" | "f
   if (!path) return null;
   const query = new URLSearchParams({ country: "US" });
   if (state) query.set("state", state);
+  // Combined supply banks default to treatment. Remember a distribution
+  // selection on the preview so its course details reopen the same filter.
+  if (tool === "practice" && stream === "water-distribution" && combinedWaterPractice.has(course.courseKey)) {
+    query.set("stream", stream);
+  }
   // Treatment and distribution (or collection) can share a formula sheet.
   if (tool === "formula") query.set("course", course.courseKey);
   return `${path}?${query}`;

@@ -803,6 +803,20 @@ it("follows the Virginia exam notice through the finder, catalogue and formula s
   });
 }, 15000);
 
+for (const width of [390, 1280]) it(`keeps the distribution selection through combined water practice links at ${width}px`, async () => {
+  await fixture("/?state=KS&stream=water-distribution", width, async page => {
+    const practice = "/us/practice/ks-water-supply?country=US&state=KS&stream=water-distribution";
+    for (const name of ["Try this course", "Try a practice question"]) {
+      expect(await page.getByRole("link", { name, exact: true }).getAttribute("href")).toBe(practice);
+    }
+    await page.getByRole("link", { name: "View access plans", exact: true }).click();
+    const card = page.locator('[data-selected-course="ks-water-supply"]');
+    expect(await card.getByRole("link", { name: "Practice Quiz" }).getAttribute("href")).toBe(practice);
+    await page.goto("https://echelonpass.com/courses/ks-water-supply?country=US&state=KS&stream=water-distribution");
+    expect(await page.getByRole("link", { name: "Start the free preview" }).getAttribute("href")).toBe(practice);
+  }, "echelonpass.com");
+});
+
 it("preserves distribution when opening a combined water supply pass", async () => {
   await fixture("/us?state=KS&stream=water-distribution", 320, async page => {
     await page.getByRole("link", { name: "View access plans", exact: true }).click();
