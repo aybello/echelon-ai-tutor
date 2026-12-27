@@ -9,6 +9,7 @@ import { classifyAppRoute } from "../shared/appRoutes";
 import { canonicalPage, SITE_ORIGINS } from "../shared/sitePolicy";
 import { getCourseSeoPage } from "../shared/seoCatalog";
 import { injectBlogPostMeta } from "./blogSsr";
+import { canadianJournal } from "./canadianJournal";
 
 const template = readFileSync("client/index.html", "utf8");
 const fixture = {
@@ -64,6 +65,16 @@ describe("published article recommendations", () => {
       }
     }
   );
+
+  it.each(canadianJournal)("keeps $slug body links in Canada on a US-hosted bookmark", post => {
+    const html = injectBlogPostMeta(template, post, "echelonpass.com", "state=TX&next=private");
+    const body = html.split('id="ssr-blog-content"')[1].split('<section class="journal-next">')[0];
+    const links = Array.from(post.content.matchAll(/<a href="(\/[^"]+)">/g), match => match[1]);
+    expect(links.length).toBeGreaterThan(0);
+    for (const href of links) expect(body).toContain(`href="${SITE_ORIGINS.CA}${href}"`);
+    expect(body).not.toContain("next=private");
+    expect(injectBlogPostMeta(template, post, "echeloninstitute.ca")).toContain(post.content);
+  });
 
   it("distinguishes particular exams from jobs, employer guides and unknown topics", () => {
     const links = (slug: string, us = false) =>

@@ -146,6 +146,27 @@ it.each([
   } finally { await context.close(); }
 }, 20000);
 
+it.each([["fr-CA", 360], ["en-CA", 1440]] as const)(
+  "keeps Canadian journal links in Canada on a US-hosted bookmark in %s at %d px",
+  async (locale, width) => {
+    const { context, page, errors } = await journalPage(locale, width);
+    try {
+      for (const { slug } of canadianJournal) {
+        const origin = "https://echeloninstitute.ca";
+        const post = canadianJournalArticle(slug, locale === "fr-CA" ? "fr" : "en")!;
+        await page.goto(`https://echelonpass.com/blog/${slug}?state=TX&next=private`);
+        await page.locator(".journal-reading").waitFor();
+        expect(await page.title()).toBe(post.metaTitle);
+        expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toBe(`${origin}/blog/${slug}`);
+        const links = await page.locator(".journal-reading a").evaluateAll(anchors => anchors.map(a => (a as HTMLAnchorElement).href));
+        expect(links).toEqual(Array.from(post.content.matchAll(/<a href="([^"]+)">/g), match => new URL(match[1], origin).href));
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+      }
+      expect(errors).toEqual([]);
+    } finally { await context.close(); }
+  }, 20000
+);
+
 it.each([360, 1440])("keeps US articles, sources, jobs and study routes together at %d px", async width => {
   const { context, page, errors } = await journalPage("en-US", width);
   try {
