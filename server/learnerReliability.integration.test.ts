@@ -68,6 +68,50 @@ suite("learner reliability with a real database", () => {
       await db.insert(questions).values(item(numbers[2], "Neutral follow-up"));
       expect(await usa()).toMatchObject([{ first: 1, due: true }]);
       expect((await draw(true)).questions.map(q => q.id)).toEqual([numbers[2]]);
+
+      const when = new Date();
+      const record = (questionId: number, correct: "yes" | "no", confidence: "low" | "high") =>
+        db.insert(questionAttempts).values({
+          examType: courseKey, courseKey, studentEmail: email, topic, questionId, correct, confidence, createdAt: when,
+        });
+      await record(numbers[2], "no", "low");
+      await record(numbers[1], "no", "low"); // latest, but Canadian-only
+      const otherDevice = appRouter.createCaller({ ...ctx });
+      const check = async (ids: number[], low: number, usPractice?: true) => {
+        const input = { examType: courseKey, usPractice };
+        expect(await otherDevice.dashboard.studyPlan(input)).toMatchObject({ totalMissed: ids.length, totalLowConf: low });
+        expect(await otherDevice.quiz.getMissedQuestions(input)).toEqual({ questionIds: ids, total: ids.length });
+        const review = await otherDevice.quiz.getRandomQuestions({ bankKey: courseKey, usPractice, reviewMode: "missed" });
+        expect(review.locked).toBe(false);
+        expect(review.questions.map(q => q.id).sort()).toEqual([...ids].sort());
+        const lowReview = await otherDevice.quiz.getRandomQuestions({ bankKey: courseKey, usPractice, reviewMode: "low-confidence" });
+        expect(lowReview.total).toBe(low);
+      };
+      await check([numbers[2], numbers[0]], 1, true);
+      // OAuth uses the verified account email even if a stale OTP cookie remains.
+      const accountFor = (id: number, accountEmail: string, staleEmail: string) => appRouter.createCaller({
+        ...ctx, user: { id, email: accountEmail } as TrpcContext["user"], studentEmail: staleEmail,
+      });
+      const account = accountFor(1900007, email, "other-" + email);
+      const shared = { examType: courseKey, usPractice: true } as const;
+      expect(await account.dashboard.studyPlan(shared)).toMatchObject({ totalMissed: 2, totalLowConf: 1 });
+      const retry = await account.quiz.getRandomQuestions({ bankKey: courseKey, usPractice: true, reviewMode: "missed" });
+      expect(retry.questions.map(q => q.id).sort()).toEqual([numbers[0], numbers[2]]);
+      expect(await account.quiz.getMissedQuestions(shared)).toEqual({ questionIds: [numbers[2], numbers[0]], total: 2 });
+      const unrelated = accountFor(1900008, "other-" + email, email);
+      expect(await unrelated.quiz.getMissedQuestions(shared)).toEqual({ questionIds: [], total: 0 });
+      expect(await unrelated.dashboard.studyPlan(shared)).toMatchObject({ totalMissed: 0, totalLowConf: 0 });
+      await check([numbers[1], numbers[2], numbers[0]], 2);
+      expect(await otherDevice.quiz.getMissedQuestions({ examType: courseKey, usPractice: true, limit: 1 }))
+        .toEqual({ questionIds: [numbers[2]], total: 2 });
+      // A correction in the same second supersedes the previous miss in both pools.
+      await record(numbers[2], "yes", "high");
+      await record(numbers[0], "yes", "high");
+      await check([], 0, true);
+      await check([numbers[1]], 1);
+      const stranger = appRouter.createCaller({ ...ctx, studentEmail: "other-" + email });
+      expect(await stranger.quiz.getMissedQuestions({ examType: courseKey, usPractice: true })).toEqual({ questionIds: [], total: 0 });
+      expect((await stranger.quiz.getRandomQuestions({ bankKey: courseKey, usPractice: true, reviewMode: "missed" })).locked).toBe(true);
     } finally {
       await db.delete(questions).where(and(eq(questions.bankKey, courseKey), inArray(questions.questionNum, numbers)));
     }

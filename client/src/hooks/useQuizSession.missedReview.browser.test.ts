@@ -27,7 +27,7 @@ beforeAll(async () => {
           options:['A','B','C','D'],correctIndex:2,explanation:'Synthetic explanation',isCalc:(i+1)%2===0
         }));
         window.misses=Array.from({length:window.config.missedTotal},(_,i)=>i+1);
-        window.course='oit'; window.actor='fixture:user:101';
+        window.course=window.config.course??'oit'; window.actor='fixture:user:101';
         window.requests=[]; window.responses=[]; window.attempts=[]; window.events=[];
         window.action=(name,value)=>flushSync(()=>window.session[name](value));
         window.answer=()=>{window.action('setSelected',2);window.action('handleConfirm')};
@@ -90,7 +90,7 @@ beforeAll(async () => {
             export const trpc={useUtils:()=>utils,
               stripe:{checkAccess:{useQuery:()=>({data:access})}},
               funnelAnalytics:{track:{useMutation:()=>analytics}},
-              quiz:{getMissedQuestions:{useQuery:()=>({data:{total:window.config.badgeTotal,questionIds:[1]},refetch})}},
+              quiz:{getMissedQuestions:{useQuery:input=>{window.badgeInput=input;return {data:{total:window.config.badgeTotal,questionIds:[1]},refetch}}}},
               dashboard:{bookmarkedQuestions:{useQuery:()=>({data:[]})},lowConfidenceQuestions:{useQuery:()=>({data:[]})}}
             };`,
         };
@@ -111,6 +111,7 @@ beforeAll(async () => {
 afterAll(async () => { await browser?.close(); });
 
 type FixtureConfig = {
+  course?: string;
   mode?: string;
   hasAccess?: boolean;
   missedTotal?: number;
@@ -374,6 +375,18 @@ describe("existing finite session limits", () => {
 });
 
 describe("revision links", () => {
+  it.each([["country=US&state=AK", true], ["province=BC", undefined]] as const)(
+    "requests the same shared course pool for the badge and missed items for %s", async (scope, usPractice) => {
+      const course = "wpi-class1-wastewater";
+      const page = await setup({ course, mode: "missed&" + scope });
+      try {
+        const input = await page.evaluate(() => (window as any).badgeInput);
+        expect(input.examType).toBe(course);
+        expect(input.usPractice).toBe(usPractice);
+        expect((await state(page)).requests[0].usPractice).toBe(usPractice);
+      } finally { await page.context().close(); }
+    },
+  );
   it("passes a mock-only filter until an explicit mode change", async () => {
     const page = await setup({ mode: "missed&revision=mock" });
     try {

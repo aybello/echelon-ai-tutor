@@ -725,7 +725,7 @@ export const dashboardRouter = router({
    * Defaults to the student's Primary Study Focus exam type when no examType is provided.
    */
   studyPlan: publicProcedure
-    .input(z.object({ examType: z.string().optional() }).optional())
+    .input(z.object({ examType: z.string().optional(), usPractice: z.literal(true).optional() }).optional())
     .query(async ({ ctx, input }) => {
     const { userId, email } = resolveDashboardIdentity(ctx);
     const db = await getDb();
@@ -762,7 +762,7 @@ export const dashboardRouter = router({
     // The focused plan and the practice destination share exact eligibility.
     // Without a resolved course there is no unambiguous review destination.
     const { totalMissed, totalLowConf } = focusedCourseKey
-      ? await readPracticeReviewCounts(db, { userId, email }, focusedCourseKey)
+      ? await readPracticeReviewCounts(db, { userId, email }, focusedCourseKey, input?.usPractice)
       : { totalMissed: 0, totalLowConf: 0 };
     // Count bookmarks scoped to the current focus exam type (via bankKey prefix)
     const bmIdentityWhere = userId

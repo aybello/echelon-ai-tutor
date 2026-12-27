@@ -391,7 +391,7 @@ export default function QuizShell({
   const bookmarkUtils = trpc.useUtils();
   // Same query the session hook uses, so it is shared from the cache, not fetched twice.
   const missedForShortcut = trpc.quiz.getMissedQuestions.useQuery(
-    { examType: examType ?? "", limit: 50 },
+    { examType: examType ?? "", limit: 50, usPractice },
     { enabled: Boolean(examType), refetchOnWindowFocus: false },
   );
   const missedCount = studySession?.missed ?? missedForShortcut.data?.total ?? 0;

@@ -7,7 +7,7 @@ const state = vi.hoisted(() => ({
   search: "course=class1-water", tutorError: false, tutorRows: [] as any[],
   revision: [] as unknown[], countdown: null as unknown,
   view: "progress", plan: undefined as unknown,
-  revisionQuery: vi.fn(), topicQuery: vi.fn(), activationQuery: vi.fn(), focus: "oit", requests: [] as string[],
+  planQuery: vi.fn(), revisionQuery: vi.fn(), topicQuery: vi.fn(), activationQuery: vi.fn(), focus: "oit", requests: [] as string[],
 }));
 vi.mock("react", async importOriginal => {
   const actual = await importOriginal<typeof import("react")>();
@@ -46,7 +46,7 @@ vi.mock("@/lib/trpc", () => ({
             }
             if (namespace === "activation" && options?.enabled !== false) state.activationQuery(input);
             if (procedure === "studyFocus") data = { courseKey: state.focus };
-            if (procedure === "studyPlan") data = state.plan;
+            if (procedure === "studyPlan") { state.planQuery(input); data = state.plan; }
             if (procedure === "revisionPlan") { state.revisionQuery(input); data = state.revision; }
             if (procedure === "examCountdown") data = state.countdown;
             if (procedure === "aiSessionHistory") data = state.tutorRows;
@@ -74,6 +74,7 @@ beforeEach(() => {
   state.tutorError = false;
   state.tutorRows = [];
   state.revisionQuery.mockClear();
+  state.planQuery.mockClear();
   state.topicQuery.mockClear();
   state.activationQuery.mockClear();
   state.requests = [];
@@ -216,6 +217,7 @@ describe("course-specific revision", () => {
       state.revision = [{ topic: "Secondary clarification", concept: "topic", due: true, first: 1, right: 0, mockMisses: 1 }];
       const html = render();
       expect(state.revisionQuery).toHaveBeenLastCalledWith({ courseKey, usPractice });
+      expect(state.planQuery).toHaveBeenLastCalledWith({ examType: courseKey, usPractice });
       const links = [...html.matchAll(/href="(\/wpi-class1-wastewater\?[^"]+revision=[^"]+)"/g)];
       expect(links.length).toBeGreaterThanOrEqual(3);
       for (const [, href] of links) {

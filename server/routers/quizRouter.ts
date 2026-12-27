@@ -5,7 +5,7 @@ import { issueAssessmentActivity } from "../assessmentActivity";
 import type { AssessmentActivityIssue } from "../../shared/assessmentActivity";
 import { revisionConcepts } from "../../shared/revisionConcepts";
 import { bankRevisionConcept, latestMockFilter } from "../revisionPlan";
-import { MAX_OPTION_CODE_UNITS, practiceRowEligible, latestPracticeAttemptValue } from "../practiceReviewEligibility";
+import { MAX_OPTION_CODE_UNITS, practiceRowEligible, latestPracticeAttemptValue, usPracticeReview } from "../practiceReviewEligibility";
 import { isStateMockReserve } from "../stateMockReserve";
 import { practiceOperationHash, savePracticeAttempt } from "../practiceAttemptStore";
 import { resolveAttemptAttribution, validateIssuedAttribution } from "../teams/attemptAttribution";
@@ -725,6 +725,7 @@ export const quizRouter = router({
   getMissedQuestions: publicProcedure
     .input(
       z.object({
+        usPractice: z.literal(true).optional(),
         examType: z.string().min(1).max(64),
         limit: z.number().int().min(1).max(50).default(20),
         guestToken: z.string().max(64).optional(),
@@ -743,7 +744,17 @@ export const quizRouter = router({
           return { questionIds: [], total: 0 };
         }
 
-         // Fetch all attempts for this user/exam, ordered newest first
+        const course = input.usPractice && resolveCourseKey(input.examType);
+        if (course?.isActive && isSharedUSBank(course.questionBankKey) && (userId || studentEmail)) {
+          // Match the issued review. A signed account supersedes a stale OTP cookie.
+          const identity = await resolveLearningIdentity(ctx);
+          const { missedIds } = await usPracticeReview(db, {
+            userId: identity.userId, email: identity.studentEmail,
+          }, course.courseKey);
+          return { questionIds: missedIds.slice(0, input.limit), total: missedIds.length };
+        }
+
+        // Fetch all attempts for this user/exam, ordered newest first
         // We need to check the MOST RECENT attempt per question:
         // only include a question if the most recent attempt was wrong.
         const allCondition = userId
@@ -755,7 +766,7 @@ export const quizRouter = router({
           .select({ questionId: questionAttempts.questionId, correct: questionAttempts.correct })
           .from(questionAttempts)
           .where(allCondition)
-          .orderBy(desc(questionAttempts.createdAt))
+          .orderBy(desc(questionAttempts.createdAt), desc(questionAttempts.id))
           .limit(input.limit * 10); // fetch enough to cover all questions
         // For each questionId, keep only the most recent attempt result
         const latestByQuestion = new Map<number, string>(); // questionId → "yes"|"no"

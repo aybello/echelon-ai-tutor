@@ -225,8 +225,9 @@ export default function StudentDashboard() {
     dashboardCourseKey ? { courseKey: dashboardCourseKey, today: studyDay } : undefined,
     { enabled: hasAccess && !!dashboardCourseKey, retry: false },
   );
+  const usPractice = usPracticeScope(dashboardCourseKey ?? undefined, dashboardSearch);
   const revision = trpc.dashboard.revisionPlan.useQuery(
-    { courseKey: dashboardCourseKey ?? "", usPractice: usPracticeScope(dashboardCourseKey ?? undefined, dashboardSearch) },
+    { courseKey: dashboardCourseKey ?? "", usPractice },
     { enabled: hasAccess && !!dashboardCourseKey, retry: false, staleTime: 0 },
   );
   const aiSessions = trpc.dashboard.aiSessionHistory.useQuery(undefined, { enabled: hasAccess, retry: false });
@@ -303,7 +304,10 @@ export default function StudentDashboard() {
   }, [requestedResult, selectedCourseKey, authResolved, hasAccess]);
   const openExamResult = (courseKey: string, result: "passed" | "failed") =>
     navigate(`/dashboard?course=${encodeURIComponent(courseKey)}&examResult=${result}`);
-  const studyPlan = trpc.dashboard.studyPlan.useQuery(selectedCourseKey ? { examType: selectedCourseKey } : undefined, { enabled: hasAccess, retry: false });
+  const studyPlan = trpc.dashboard.studyPlan.useQuery(
+    selectedCourseKey || usPractice ? { examType: selectedCourseKey, usPractice } : undefined,
+    { enabled: hasAccess, retry: false },
+  );
   // Unscoped activation chooses the first registered entitlement. A mixed
   // account can have a signed pass there even while studying a normal quiz.
   const activation = trpc.activation.status.useQuery(
