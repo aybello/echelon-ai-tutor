@@ -8,7 +8,7 @@ import {
 } from "@/lib/guideRegistry";
 import { useGuideProgress } from "@/hooks/useGuideProgress";
 import { guideUnit, labLink } from "@/lib/processLabLinks";
-import { guideNavigation, supplyGuideContext } from "@/lib/guideNavigation";
+import { guideNavigation, practiceGuideContext, supplyGuideContext } from "@/lib/guideNavigation";
 import { GUIDE_CHECKS } from "@/lib/guideChecks";
 import GuideStudyRecording from "@/components/GuideStudyRecording";
 import StudyQuestions from "@/components/StudyQuestions";
@@ -116,7 +116,8 @@ export function useGuideCourse(
   const stream = originTrack === "water-distribution" || originTrack === "wastewater-collection"
     || originTrack === "wastewater-treatment" ? originTrack : guide.stream;
   const [selection, setSelection] = useState<string>();
-  const requested = selection ?? origin?.courseKey ?? supply?.course;
+  const requested = selection ?? origin?.courseKey ?? supply?.course
+    ?? practiceGuideContext(originCourse, search, stream)?.course;
   const stateConfig = getStateByCode(state?.code);
   const candidates = !isUS ? [] : stateConfig ? usCatalogueCourses(stateConfig, stream) : sharedUSCourses(stream);
   // A state credential is never inferred from a remembered Ontario or WPI class.

@@ -1,8 +1,10 @@
-import { combinedUSWaterPracticeScope } from "@shared/usExamRouting";
+import { combinedUSWaterPracticeScope, getStateByCode, usCatalogueCourses } from "@shared/usExamRouting";
 import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 import { regionalDiscoverySearch, siteForHostname } from "@shared/sitePolicy";
-import { resolveCourseKey } from "@shared/courseRegistry";
+import { resolveCourseKey, type CourseEntry } from "@shared/courseRegistry";
+import { mockStudyState } from "@shared/usMockFormat";
 import { readUSStudyContext } from "@shared/usStudyContext";
+import type { GuideStream } from "./guideRegistry";
 
 /** Preserve allowlisted course/region context, never arbitrary link parameters. */
 export function guideNavigation(search: string, hostname?: string) {
@@ -44,4 +46,21 @@ export function supplyGuideContext(courseKey: string | undefined, search: string
   if (!state || state.code !== statePracticeBank(courseKey)?.stateCode
     || (stream !== "water-treatment" && stream !== "water-distribution")) return;
   return { course: courseKey, country: "US", state: state.code, stream } as const;
+}
+
+/** Single-stream quizzes know their course from the route. A guide may only
+ * restore that choice with an explicit, matching stream and state listing. */
+export function practiceGuideContext(course: CourseEntry | undefined, search: string, guideStream?: GuideStream) {
+  if (!course?.isActive || combinedUSWaterPracticeScope(course.courseKey)) return;
+  const state = getStateByCode(mockStudyState(search));
+  if (!state) return;
+  const query = new URLSearchParams(search);
+  const stream = course.track;
+  if (query.has("grade") || (guideStream && query.get("stream") !== guideStream)) return;
+  for (const [key, value] of [["stream", stream], ["course", course.courseKey], ["usProduct", course.courseKey]]) {
+    if (query.has(key) && (query.getAll(key).length !== 1 || query.get(key) !== value)) return;
+  }
+  // On the guide the picker already checks membership in this exact list.
+  if (!guideStream && !usCatalogueCourses(state, stream).some(item => item.courseKey === course.courseKey)) return;
+  return { course: course.courseKey, country: "US", state: state.code, stream } as const;
 }

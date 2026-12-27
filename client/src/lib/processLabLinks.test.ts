@@ -234,3 +234,36 @@ describe("combined water supply feedback", () => {
     expect(getPracticeGuidePath("/class1-water", query)).toBe("/process");
   });
 });
+
+describe("US practice to reading guide", () => {
+  it.each([
+    ["AK", "wpi-class1-wastewater", "/wastewater"],
+    ["AK", "wpi-class4-water-coll", "/collection-guide"],
+    ["AK", "wpi-class2-water", "/process"],
+    ["TX", "tx-water-b-distribution", "/distribution-guide"],
+    ["TX", "tx-wastewater-treatment-c", "/wastewater"],
+  ])("carries only the selected %s %s context", (state, key, route) => {
+    const course = resolveCourseKey(key)!;
+    const href = getPracticeGuidePath(course.quizPath, `country=US&state=${state}&token=ignore&module=old`)!;
+    const guide = new URL(href, "https://example.test");
+    expect(guide.pathname).toBe(route);
+    expect(Object.fromEntries(guide.searchParams)).toEqual({
+      course: key, country: "US", state, stream: course.track,
+      ...(route.endsWith("-guide") ? { resume: "1" } : {}),
+    });
+  });
+
+  it("does not guess an ordinary course from conflicting or missing context", () => {
+    const path = "/wpi-class1-wastewater";
+    const query = "country=US&state=AK";
+    for (const search of ["", "country=CA&state=AK", "country=US", "country=US&state=TX",
+      query + "&province=BC", query + "&state=AK", query + "&country=US",
+      query + "&stream=water-treatment", query + "&course=wpi-class2-wastewater",
+      query + "&usProduct=wpi-class2-wastewater", query + "&grade=2A",
+      query + "&stream=wastewater-treatment&stream=wastewater-treatment"]) {
+      expect(getPracticeGuidePath(path, search)).toBe("/wastewater");
+    }
+    expect(getPracticeGuidePath("/us/practice/tx-wastewater-treatment-c", query)).toBe("/wastewater");
+    expect(getPracticeGuidePath("/class1-ww", query)).toBe("/wastewater");
+  });
+});
