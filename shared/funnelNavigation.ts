@@ -8,7 +8,7 @@ import { sdGeneral, sdMockProfile } from "./sdWastewaterMock";
 import { waterPracticeForCourse, waterPracticeFromQuery, waterPracticeHref } from "./usWaterPractice";
 import { wastewaterEdition, wastewaterPassHref, wastewaterStreamForProduct, wastewaterStudyHref, wastewaterStreams } from "./wastewaterPaths";
 import { hasNovaScotiaProvince, isNovaScotiaCourseSupported } from "./novaScotiaPreparation";
-import { getCoursesForFamily, resolveCourseKey } from "./courseRegistry";
+import { getAllCourses, getCoursesForFamily, resolveCourseKey } from "./courseRegistry";
 import { getActiveIndividualProductByKey } from "./products";
 import { quebecBank } from "./quebecBanks";
 import { hostnameFromAuthority, marketingRegion, siteForHostname } from "./sitePolicy";
@@ -302,6 +302,21 @@ export function safeCurrentDestination(destination: string): string {
     if (key === "panel" && !["notes", "tutor"].includes(value)) continue;
     params.set(key, value);
   }
+  // A review belongs to the signed learner. Never carry free-form topic
+  // text through login. Re-read due work on the registered course dashboard.
+  const query = url.searchParams;
+  const [review] = query.getAll("revision");
+  let resumePlan: string | undefined;
+  if (query.getAll("revision").length === 1 && query.getAll("mode").length <= 1) {
+    const course = getAllCourses().find(item => item.isActive && item.quizPath === url.pathname);
+    if (course && course.track !== "construction-electrician") {
+      if (review === "mock" && query.get("mode") === "missed") params.set("revision", "mock");
+      if (review === "fresh" && (!query.has("mode") || query.get("mode") === "standard")
+        && query.getAll("topic").length === 1 && query.get("topic")?.trim()) {
+        resumePlan = course.courseKey;
+      }
+    }
+  }
   if (hasNovaScotiaProvince(url.searchParams)) {
     params.set("province", "NS");
   } else if (url.searchParams.get("country") === "US") {
@@ -315,6 +330,14 @@ export function safeCurrentDestination(destination: string): string {
         if (grade) params.set("grade", grade);
       }
     }
+  }
+  if (resumePlan) {
+    const plan = new URLSearchParams({ course: resumePlan });
+    for (const key of ["province", "country", "state"]) {
+      const value = params.get(key);
+      if (value && query.getAll(key).length === 1) plan.set(key, value);
+    }
+    return "/dashboard?" + plan;
   }
   // Resolve the registered route, including dedicated mock pages outside
   // /us/mock/:courseKey. A grade never carries over to a quiz or a different form.

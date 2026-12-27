@@ -10,6 +10,7 @@ import { PassedExamShare } from "@/components/adoption/PassedExamShare";
  */
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
+import { usPracticeScope } from "@/lib/usPracticeScope";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { Redirect, useLocation, useSearch } from "wouter";
 import { wastewaterStreamForProduct, wastewaterStudyHref } from "@shared/wastewaterPaths";
@@ -225,7 +226,7 @@ export default function StudentDashboard() {
     { enabled: hasAccess && !!dashboardCourseKey, retry: false },
   );
   const revision = trpc.dashboard.revisionPlan.useQuery(
-    { courseKey: dashboardCourseKey ?? "" },
+    { courseKey: dashboardCourseKey ?? "", usPractice: usPracticeScope(dashboardCourseKey, dashboardSearch) },
     { enabled: hasAccess && !!dashboardCourseKey, retry: false, staleTime: 0 },
   );
   const aiSessions = trpc.dashboard.aiSessionHistory.useQuery(undefined, { enabled: hasAccess, retry: false });

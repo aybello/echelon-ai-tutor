@@ -7,7 +7,7 @@ const state = vi.hoisted(() => ({
   search: "course=class1-water", tutorError: false, tutorRows: [] as any[],
   revision: [] as unknown[], countdown: null as unknown,
   view: "progress", plan: undefined as unknown,
-  topicQuery: vi.fn(), activationQuery: vi.fn(), focus: "oit", requests: [] as string[],
+  revisionQuery: vi.fn(), topicQuery: vi.fn(), activationQuery: vi.fn(), focus: "oit", requests: [] as string[],
 }));
 vi.mock("react", async importOriginal => {
   const actual = await importOriginal<typeof import("react")>();
@@ -47,7 +47,7 @@ vi.mock("@/lib/trpc", () => ({
             if (namespace === "activation" && options?.enabled !== false) state.activationQuery(input);
             if (procedure === "studyFocus") data = { courseKey: state.focus };
             if (procedure === "studyPlan") data = state.plan;
-            if (procedure === "revisionPlan") data = state.revision;
+            if (procedure === "revisionPlan") { state.revisionQuery(input); data = state.revision; }
             if (procedure === "examCountdown") data = state.countdown;
             if (procedure === "aiSessionHistory") data = state.tutorRows;
             if (["dailyActivity", "recentSessions", "courseBreakdown", "difficultyBreakdown"].includes(String(procedure))) data = [];
@@ -72,6 +72,7 @@ beforeEach(() => {
   state.revision = [];
   state.tutorError = false;
   state.tutorRows = [];
+  state.revisionQuery.mockClear();
   state.topicQuery.mockClear();
   state.activationQuery.mockClear();
   state.requests = [];
@@ -190,6 +191,15 @@ describe("learner dashboard scoped practice and history", () => {
 });
 
 describe("course-specific revision", () => {
+  it("uses distinct US and Canadian revision queries for the same shared bank", () => {
+    const courseKey = "wpi-class1-wastewater";
+    state.search = "course=" + courseKey + "&country=US&state=AK";
+    render();
+    expect(state.revisionQuery).toHaveBeenLastCalledWith({ courseKey, usPractice: true });
+    state.search = "course=" + courseKey + "&province=AB";
+    render();
+    expect(state.revisionQuery).toHaveBeenLastCalledWith({ courseKey, usPractice: undefined });
+  });
   it.each(["AK", "GA"])("keeps the %s catalogue state on the main review action without a custom exam format", code => {
     vi.stubGlobal("window", { location: { host: "echelonpass.com" } });
     try {

@@ -266,3 +266,31 @@ describe("released US course pass destination", () => {
     expect(buildPricingHref("class1-water", "ON")).toBe("/pricing?product=class1-water&province=ON");
   });
 });
+
+describe("re-authenticating from a scheduled review", () => {
+  const path = "/wpi-class1-wastewater";
+  const fresh = "?topic=Secondary+clarification&skill=topic&revision=fresh";
+  it("reopens the signed learner's course plan without forwarding free text or account details", () => {
+    const url = path + fresh + "&country=US&state=AK&email=private&token=secret&examResult=passed";
+    const destination = "/dashboard?course=wpi-class1-wastewater&country=US&state=AK";
+    expect(signInHref(url)).toBe("/account?next=" + encodeURIComponent(destination));
+    expect(safeCurrentDestination(destination)).toBe(destination);
+    expect(safeCurrentDestination("/class1-ww" + fresh + "&province=ON")).toBe("/dashboard?course=class1-ww&province=ON");
+    expect(safeCurrentDestination(path + fresh + "&course=oit&country=US&state=GA"))
+      .toBe("/dashboard?course=wpi-class1-wastewater&country=US&state=GA");
+  });
+  it("preserves latest-mock review without expanding it to every previous miss", () => {
+    const value = path + "?mode=missed&revision=mock&country=US&state=AK";
+    expect(safeCurrentDestination(value + "&sessionId=private")).toBe(value);
+    expect(safeCurrentDestination("/class1-water?mode=missed&revision=mock")).toBe("/class1-water?mode=missed&revision=mock");
+  });
+  it.each([
+    path + "?mode=missed&revision=mock&mode=missed", path + "?mode=missed&revision=mock&revision=fresh",
+    path + "?revision=mock", path + "?revision=fresh", path + fresh + "&mode=missed",
+    path + fresh + "&topic=other", "/pricing" + fresh, "/class1-water-mock" + fresh,
+    "/dashboard?mode=missed&revision=mock", "/unknown" + fresh,
+  ])("does not adopt ambiguous or out-of-scope review flags on %s", source => {
+    const dest = safeCurrentDestination(source);
+    expect(dest).not.toMatch(/revision=|topic=|skill=|dashboard\?course=/);
+  });
+});

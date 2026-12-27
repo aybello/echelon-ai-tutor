@@ -40,6 +40,38 @@ suite("learner reliability with a real database", () => {
     if (sessions.length) await db.delete(purchaseEmailOutbox).where(inArray(purchaseEmailOutbox.stripeSessionId, sessions));
     await db.delete(purchases).where(eq(purchases.email, email));
   });
+  it("matches US follow-up recommendations to the same signed learner's actual fresh draw", async () => {
+    const courseKey = "wpi-class1-wastewater";
+    const topic = "Synthetic regional review";
+    const numbers = [990101, 990102, 990103];
+    const item = (questionNum: number, question: string) => ({
+      bankKey: courseKey, questionNum, module: "Practice", topic, question,
+      options: '["One","Two","Three","Four"]', correctIndex: 0, explanation: "Synthetic fixture",
+      reviewStatus: "approved" as const,
+    });
+    const draw = (usPractice?: true) => caller.quiz.getRandomQuestions({
+      bankKey: courseKey, usPractice, topic, limit: 1, skill: "topic", revision: "fresh",
+    });
+    try {
+      await db.insert(purchases).values({ email, productKey: courseKey, productName: "Review fixture",
+        amountCAD: 12900, stripeSessionId: `cs_review_${randomUUID()}` });
+      await db.insert(questions).values([item(numbers[0], "Neutral previous item"), item(numbers[1], "Ontario rules")]);
+      await db.insert(questionAttempts).values({
+        examType: courseKey, courseKey, topic, studentEmail: email, questionId: numbers[0], correct: "no",
+        createdAt: new Date(Date.now() - 96 * 3600_000),
+      });
+      const usa = () => caller.dashboard.revisionPlan({ courseKey, usPractice: true });
+      expect(await usa()).toMatchObject([{ first: 1, right: 0, due: false, checkAt: null }]);
+      expect((await draw(true)).questions).toHaveLength(0);
+      expect(await caller.dashboard.revisionPlan({ courseKey })).toMatchObject([{ due: true, first: 1 }]);
+      expect((await draw()).questions.map(q => q.id)).toEqual([numbers[1]]);
+      await db.insert(questions).values(item(numbers[2], "Neutral follow-up"));
+      expect(await usa()).toMatchObject([{ first: 1, due: true }]);
+      expect((await draw(true)).questions.map(q => q.id)).toEqual([numbers[2]]);
+    } finally {
+      await db.delete(questions).where(and(eq(questions.bankKey, courseKey), inArray(questions.questionNum, numbers)));
+    }
+  });
   it("keeps answer keys server-side until the complete signed mock is finalized", async () => {
     const issued = await caller.exam.startMock({ courseKey: bank });
     expect(issued.questions).toHaveLength(100);

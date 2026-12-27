@@ -708,7 +708,7 @@ export const dashboardRouter = router({
       };
     }),
 
-  revisionPlan: publicProcedure.input(z.object({ courseKey: z.string().min(1).max(64) }))
+  revisionPlan: publicProcedure.input(z.object({ courseKey: z.string().min(1).max(64), usPractice: z.literal(true).optional() }))
     .query(async ({ ctx, input }) => {
       const identity = resolveDashboardIdentity(ctx);
       const course = resolveCourseKey(input.courseKey);
@@ -717,7 +717,7 @@ export const dashboardRouter = router({
           !(await resolveAccessForRequest(ctx, course.courseKey))) return [];
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "Revision history unavailable." });
-      return readRevisionPlan(db, identity, course.courseKey);
+      return readRevisionPlan(db, identity, course.courseKey, input.usPractice);
     }),
 
   /**

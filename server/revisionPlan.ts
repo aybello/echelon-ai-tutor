@@ -4,6 +4,7 @@ import { revisionConcepts, type RevisionConcept } from "../shared/revisionConcep
 import { revisionTopics } from "../shared/revisionPlan";
 import { attemptCourseFilter, attemptIdentityFilter, courseActivityScope, examCourseFilter } from "./courseActivityScope";
 import type { getDb } from "./db";
+import { isSharedUSBank, usStudyRows } from "./usSharedPractice";
 import { practiceRowEligible } from "./practiceReviewEligibility";
 import { learnerVisibleQuestionFilter } from "./questionGovernance";
 
@@ -47,7 +48,7 @@ export async function latestMockFilter(db: Database, identity: Identity, key: st
   )})`;
 }
 
-export async function readRevisionPlan(db: Database, identity: Identity, key: string) {
+export async function readRevisionPlan(db: Database, identity: Identity, key: string, usPractice = false) {
   const { course } = courseActivityScope(key, { requireActive: true });
   const exam = await latestStudyMock(db, identity, key);
   const group = sql`PARTITION BY ${questionAttempts.questionId}`;
@@ -65,15 +66,26 @@ export async function readRevisionPlan(db: Database, identity: Identity, key: st
   )).as("ranked");
   // Resolve historic labels against the current visible bank. Never send its
   // unattempted topics, item numbers, prompts or answers to the dashboard.
-  const rows = await db.select({
+  const evidence = {
     concept: bankRevisionConcept(),
-    topic: sql<string>`COALESCE(${questions.topic}, ${questions.module})`,
+    label: sql<string>`COALESCE(${questions.topic}, ${questions.module})`,
     firstAt: ranked.firstAt, firstRight: ranked.firstRight, lastMiss: ranked.lastMiss,
     inMock: ranked.inMock, latestRight: ranked.latestRight,
-  }).from(questions).leftJoin(ranked, and(eq(ranked.questionId, questions.questionNum), eq(ranked.ordinal, 1)))
-    .where(and(eq(questions.bankKey, course.questionBankKey), learnerVisibleQuestionFilter(), practiceRowEligible()));
+  };
+  const bank = course.questionBankKey;
+  const join = and(eq(ranked.questionId, questions.questionNum), eq(ranked.ordinal, 1));
+  const visible = and(eq(questions.bankKey, bank), learnerVisibleQuestionFilter(), practiceRowEligible());
+  // Match the quiz's reviewed US pool before counting unseen items or
+  // unresolved misses. Other markets need only the small evidence projection.
+  const rows = usPractice && isSharedUSBank(bank)
+    ? usStudyRows(await db.select({
+        ...evidence, questionNum: questions.questionNum, question: questions.question,
+        options: questions.options, correctIndex: questions.correctIndex, explanation: questions.explanation,
+        steps: questions.steps, tip: questions.tip, isCalc: questions.isCalc, topic: questions.topic,
+      }).from(questions).leftJoin(ranked, join).where(visible), bank, true)
+    : await db.select(evidence).from(questions).leftJoin(ranked, join).where(visible);
   return revisionTopics(rows.map(row => ({
-    topic: row.topic, concept: row.concept, firstAt: row.firstAt?.getTime() ?? null, firstRight: row.firstRight === "yes",
+    topic: row.label, concept: row.concept, firstAt: row.firstAt?.getTime() ?? null, firstRight: row.firstRight === "yes",
     lastMissAt: row.lastMiss == null ? null : Number(row.lastMiss) * 1000,
     unresolvedMockMiss: Number(row.inMock) === 1 && row.latestRight === "no",
   })), Date.now());
