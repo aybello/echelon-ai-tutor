@@ -1,5 +1,5 @@
 import { getAllCourses, resolveCourseKey, wastewaterStreamForProduct, type CourseEntry } from "@shared/courseRegistry";
-import { courseProvinceHref, funnelProvince } from "@shared/funnelNavigation";
+import { courseProvinceHref, funnelProvince, sharedWpiCheckoutState } from "@shared/funnelNavigation";
 import { readUSStudyContext, usCatalogueHref, withUSStudyContext } from "@shared/usStudyContext";
 import { usCourseHref } from "@shared/usExamRouting";
 import { mockStudyState, regionalMockState } from "@shared/usMockFormat";
@@ -12,6 +12,21 @@ export function regionalWpiStudySearch(course: CourseEntry | undefined, search: 
   if (!course?.isActive) return;
   const state = regionalMockState(course.courseKey, mockStudyState(search));
   if (state) return `country=US&state=${state}`;
+}
+
+/** A shared course can have a state catalogue listing without a custom
+ * mock format. Keep that selection on the dashboard's own study links. */
+export function dashboardStudyHref(
+  path: string, course: CourseEntry | undefined, search: string, authority?: string,
+) {
+  if (!course?.isActive) return path;
+  const [target] = path.split(/[?#]/, 1);
+  if (target !== course.quizPath && target !== course.mockExamPath && target !== "/account") return path;
+
+  const regional = regionalWpiStudySearch(course, search);
+  if (regional) return withUSStudyContext(path, course.courseKey, regional);
+  const state = sharedWpiCheckoutState(course.courseKey, mockStudyState(search), authority);
+  return state ? withUSStudyContext(path, course.courseKey, `country=US&state=${state}`) : path;
 }
 
 /** Use the quiz's registry key, never a derived label or path, for the activity surface. */

@@ -190,6 +190,19 @@ describe("learner dashboard scoped practice and history", () => {
 });
 
 describe("course-specific revision", () => {
+  it.each(["AK", "GA"])("keeps the %s catalogue state on the main review action without a custom exam format", code => {
+    vi.stubGlobal("window", { location: { host: "echelonpass.com" } });
+    try {
+      state.search = `course=wpi-class1-wastewater&country=US&state=${code}&token=drop`;
+      state.revision = [{ topic: "Secondary clarification", concept: "topic", due: true, first: 1, right: 0, mockMisses: 0 }];
+      const html = render();
+      expect(html).toContain(`href="/wpi-class1-wastewater?topic=Secondary+clarification&amp;skill=topic&amp;revision=fresh&amp;country=US&amp;state=${code}">Next action`);
+      expect(html).not.toContain("token=drop");
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("links to one fresh calculation with only the valid US context", () => {
     state.search = "course=wpi-class1-wastewater&country=US&state=OR&token=drop";
     state.revision = [{ topic: "Math & flow", concept: "overflow", due: true, first: 5, right: 3, mockMisses: 1 }];

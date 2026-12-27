@@ -17,7 +17,7 @@ import { dashboardExamResult, safeCurrentDestination, signInHref } from "@shared
 import { notifyIdentityChange } from "@shared/identityChange";
 import SiteNav from "@/components/SiteNav";
 import { withUSStudyContext } from "@shared/usStudyContext";
-import { regionalWpiStudySearch } from "@/lib/courseNavigation";
+import { dashboardStudyHref, regionalWpiStudySearch } from "@/lib/courseNavigation";
 import StudyHomeCard from "@/components/StudyHomeCard";
 import Quick10Button from "@/components/Quick10Button";
 import { isQuick10Eligible, quick10Href } from "@/lib/nextStepHref";
@@ -431,12 +431,7 @@ export default function StudentDashboard() {
     ?? (activation.data?.course.courseKey ? resolveCourseKey(activation.data.course.courseKey) : undefined);
   const regionalSearch = regionalWpiStudySearch(focusCourse, dashboardSearch);
   function studyHref(path: string) {
-    if (!regionalSearch || !focusCourse) return path;
-    // Recommendations may point outside this course. Scope only the final
-    // study links, after their mode and topic parameters have been added.
-    const [target] = path.split(/[?#]/, 1);
-    if (target !== focusCourse.quizPath && target !== focusCourse.mockExamPath && target !== "/account") return path;
-    return withUSStudyContext(path, focusCourse.courseKey, regionalSearch);
+    return dashboardStudyHref(path, focusCourse, dashboardSearch, globalThis.window?.location?.host);
   }
   // Topic totals are scoped only by selectedCourseKey, not the primary study
   // focus. Never attach an all-course topic aggregate to one course's quiz.
