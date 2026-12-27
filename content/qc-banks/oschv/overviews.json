@@ -1,10 +1,10 @@
 {
  "Échantillonnage selon le Règlement": {"title": "Échantillonnage selon le Règlement", "intro": "Sans filtration, la qualité de l'eau brute et le suivi de la désinfection sont au cœur du contrôle. Ce module couvre les prélèvements, les normes et les mesures en cas de dépassement.",
   "keyPoints": [
-   {"heading": "Bien prélever", "body": "On suit le programme d'échantillonnage, on laisse couler le robinet, on évite les aérateurs et on ne touche ni le goulot ni l'intérieur du bouchon. Les échantillons voyagent au froid sans congélation, avec le formulaire du laboratoire accrédité."},
-   {"heading": "Fréquences", "body": "De 21 à 1 000 personnes : 2 par mois, à au moins 7 jours d'intervalle. 50 % aux extrémités si plusieurs bâtiments. Turbidité : 12 par an au centre du réseau. Plomb et cuivre : entre le 1er juillet et le 1er octobre."},
-   {"heading": "Normes utiles", "body": "Nitrites 1,0 mg/L (en N), nitrates et nitrites 10,0 mg/L, plomb 0,005 mg/L, chlorates 0,8 mg/L, bromates 0,010 mg/L. Moins de 21 échantillons sur 30 jours : un seul positif aux coliformes totaux."},
-   {"heading": "Dépassements", "body": "La reprise se fait sur deux jours espacés de moins de 72 heures; avec une eau désinfectée, on mesure aussi le résiduel. Le retour à la conformité exige deux jours sans coliformes totaux. Les pages publiques ne fixent pas de délai chiffré pour lever un avis d'ébullition."},
+   {"heading": "Bien prélever", "body": "Pour l'analyse microbiologique, retirez l'aérateur. S'il ne s'enlève pas, choisissez un autre robinet sans accessoire au bec. Suivez la méthode de nettoyage et de purge de l'annexe 4 du RQEP. Ne rincez pas le flacon stérile et ne touchez pas l'intérieur du bouchon."},
+   {"heading": "Fréquences", "body": "De 21 à 1 000 personnes : 2 par mois, à au moins 7 jours d'intervalle. Au moins 50 % aux extrémités si plusieurs bâtiments. Turbidité : 12 par an au centre du réseau. Plomb et cuivre : entre le 1er juillet et le 1er octobre."},
+   {"heading": "Normes utiles", "body": "Nitrites 1,0 mg/L (en N), nitrates et nitrites 10,0 mg/L, plomb 0,005 mg/L, chlorates 0,8 mg/L, bromates 0,010 mg/L. Moins de 21 échantillons sur 30 jours : au plus un positif aux coliformes totaux."},
+   {"heading": "Dépassements", "body": "Lors d'une reprise bactériologique, on prélève en général sur deux jours espacés de moins de 72 heures. Les analyses de reprise doivent confirmer l'absence de coliformes totaux et la conformité des autres bactéries analysées. Les exigences supplémentaires de l'article 39 du RQEP s'appliquent selon le réseau."},
    {"heading": "Suivi de la station", "body": "On mesure le pH avec le chlore et la transmittance UV de l'eau brute, avec des méthodes normalisées lorsqu'applicable."}
   ],
   "examTips": ["Nitrites seuls 1,0 mg/L; nitrates + nitrites 10,0 mg/L.", "Turbidité de la source = risque direct pour la désinfection sans filtration."],

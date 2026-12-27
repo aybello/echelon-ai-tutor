@@ -2,7 +2,7 @@
   "id": "ocare",
   "bankKey": "qc-ocare-captage-reseau-elementaires",
   "itemPrefix": "QC-OCARE",
-  "version": "2026-12-17-ocare-v1-250-candidate",
+  "version": "2026-12-27-ocare-v2-250-candidate",
   "province": "QC",
   "certificate": "OCaRE",
   "stream": "water-distribution",

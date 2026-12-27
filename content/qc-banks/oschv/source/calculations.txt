@@ -12,7 +12,7 @@ La production mensuelle a été de 52 700 m³ en 31 jours. Quelle est la product
 Une pompe d'eau brute débite 42 L/s pendant 18 heures. Quel volume a-t-elle pompé?|Volume (m³) = débit (L/s) x heures x 3 600 / 1 000|42*18*3600/1000|m³|0|756, 27216, 151|e
 Une pompe d'eau brute fournit 0,045 m³/s sur une hauteur de 28 m. Quelle puissance hydraulique fournit-elle?|Puissance (kW) = débit x hauteur x 9,81|0.045*28*9.81|kW|1|1.3, 123.6, 1260|m
 Une pompe consomme 18 kW et fournit 12,4 kW à l'eau. Quel est son rendement global?|Rendement (%) = puissance fournie / consommée x 100|12.4/18*100|%|0|145, 31, 5|m
-La pression de refoulement est de 290 kPa et l'aspiration de 15 kPa. Quelle hauteur la pompe fournit-elle?|Hauteur (m) = (refoulement - aspiration) / 9,81|(290-15)/9.81|m|1|31.1, 29.6, 275|m
+La pression de refoulement est de 290 kPa et l'aspiration de 15 kPa. Les prises sont à la même altitude et les vitesses y sont égales. Quelle hauteur la pompe fournit-elle pour l'eau (9,81 kPa/m)?|Hauteur (m) = (refoulement - aspiration) / 9,81|(290-15)/9.81|m|1|31.1, 29.6, 275|m
 @Approvisionnement et pompage de l'eau brute|GUIDEOSCHV|Conduite d'eau brute
 Une conduite d'eau brute de 400 mm transporte 70 L/s. Quelle est la vitesse de l'eau?|Vitesse (m/s) = débit (m³/s) / (3,1416 x rayon²)|0.070/(3.1416*0.2*0.2)|m/s|2|0.14, 1.75, 0.22|m
 Une conduite d'eau brute de 300 mm mesure 1 200 m. Quel volume d'eau contient-elle?|Volume (m³) = 3,1416 x rayon² x longueur|3.1416*0.15*0.15*1200|m³|0|339, 4241, 8.5|h
@@ -22,7 +22,7 @@ La différence de niveau au dégrilleur passe de 4 cm à 22 cm en 6 heures. De c
 @Pompage de l'eau potable dans le réseau|GUIDEOSCHV|Pression et hauteur
 Le niveau d'un réservoir est 46 m au-dessus d'une maison. Quelle pression statique théorique a la maison?|Pression (kPa) = hauteur x 9,81|46*9.81|kPa|0|5, 46, 4513|e
 Un manomètre indique 410 kPa à la sortie du poste. À quelle hauteur d'eau cela correspond-il?|Hauteur (m) = pression / 9,81|410/9.81|m|1|4022, 41, 4.2|e
-La pression de refoulement est de 560 kPa et la pression d'aspiration de 40 kPa. Quelle hauteur la pompe fournit-elle?|Hauteur (m) = (refoulement - aspiration) / 9,81|(560-40)/9.81|m|1|61.2, 57.1, 520|m
+La pression de refoulement est de 560 kPa et la pression d'aspiration de 40 kPa. Les prises sont à la même altitude et les vitesses y sont égales. Quelle hauteur la pompe fournit-elle pour l'eau (9,81 kPa/m)?|Hauteur (m) = (refoulement - aspiration) / 9,81|(560-40)/9.81|m|1|61.2, 57.1, 520|m
 @Pompage de l'eau potable dans le réseau|GUIDEOSCHV|Puissance et lois d'affinité
 Une pompe doit fournir 25 L/s sur 52 m avec un rendement global de 68 %. Quelle puissance électrique faut-il?|Puissance (kW) = débit (m³/s) x hauteur x 9,81 / rendement|0.025*52*9.81/0.68|kW|1|12.8, 8.7, 1300|h
 Une pompe débite 30 L/s à 1 750 tr/min. Quel débit théorique donne-t-elle à 1 550 tr/min?|Nouveau débit = débit x (nouvelle vitesse / vitesse initiale)|30*1550/1750|L/s|1|33.9, 23.5, 30|h
@@ -73,7 +73,7 @@ On a utilisé 54 kg de soude pure pour traiter 9 000 m³. Quelle dose moyenne a 
 Une station traite 38 L/s avec une dose de 4 mg/L. Quelle masse de réactif faut-il par jour?|Masse (kg/j) = dose x débit (L/s) x 86 400 / 1 000 000|4*38*86400/1000000|kg/j|1|152, 0.15, 3.3|h
 @Dosage de réactifs chimiques|GUIDEOSCHV|Solutions mères
 On prépare 300 L de solution à 5 % à partir d'un produit à 25 %. Quel volume de produit concentré faut-il?|Volume concentré = concentration visée x volume / concentration du produit|5*300/25|L|0|1500, 75, 12|m
-Combien d'eau faut-il ajouter au concentré de la question précédente pour obtenir 300 L?|Eau = volume visé - volume concentré|300-5*300/25|L|0|60, 360, 1500|h
+Pour un calcul de dilution, les volumes sont additifs et les concentrations sont exprimées en masse par volume. Combien de litres d'eau faut-il ajouter à une solution à 25 % pour obtenir 300 L de solution à 5 %?|Volume d'eau (L) = volume final - (concentration visée × volume final / concentration initiale)|300-5*300/25|L|0|60, 360, 1500|h
 On dissout 15 kg de produit sec dans de l'eau pour obtenir 500 L de solution. Quelle est la concentration en g/L?|Concentration (g/L) = masse (kg) x 1 000 / volume (L)|15*1000/500|g/L|0|0.03, 33, 7500|m
 Une solution contient 30 g/L de produit. Il faut 2,4 kg/j. Quel volume de solution faut-il injecter chaque jour?|Volume (L/j) = masse (kg/j) x 1 000 / concentration (g/L)|2.4*1000/30|L/j|0|72, 13, 12|m
 Une solution à 30 g/L est injectée à 3,5 L/h dans 110 m³/h. Quelle dose est appliquée?|Dose (mg/L) = débit de solution x concentration / débit d'eau|3.5*30/110|mg/L|2|9.43, 0.01, 105|h

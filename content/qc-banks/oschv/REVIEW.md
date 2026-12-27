@@ -54,11 +54,11 @@ Pourquoi évite-t-on de prélever un échantillon bactériologique à un robinet
 
 **Réponse : C. Parce que l'aérateur peut abriter des bactéries qui faussent le résultat**
 
-Les aérateurs accumulent des dépôts et des bactéries. On les retire ou on choisit un autre robinet pour éviter un faux positif.
+Un aérateur peut retenir des dépôts et fausser le résultat. Pour ce prélèvement, on le retire. S'il est impossible de l'enlever, il faut utiliser un autre robinet sans accessoire au bec.
 
 ### 5 : Programme et prélèvements (easy)
 
-Pourquoi touche-t-on ni l'intérieur du bouchon ni le goulot du flacon stérile?
+Pourquoi évite-t-on de toucher l'intérieur du bouchon ou le goulot du flacon stérile?
 
 - **A.** Pour éviter de contaminer l'échantillon avec ses doigts
 - **B.** Pour éviter d'effacer l'étiquette du laboratoire
@@ -188,7 +188,7 @@ La norme des bromates est de 0,010 mg/L. Certains hypochlorites peuvent contenir
 
 ### 15 : Non-conformité et avis (hard)
 
-Le laboratoire trouve des coliformes totaux, sans E. coli, dans un échantillon du réseau. Quelle démarche suit le responsable?
+Le laboratoire confirme un dépassement de la norme des coliformes totaux, sans E. coli, dans le réseau. Quelle démarche suit le responsable?
 
 - **A.** Il émet sur-le-champ un avis d'ébullition à l'ensemble des usagers du réseau desservi
 - **B.** Il applique la procédure de non-conformité et fait l'échantillonnage de reprise
@@ -240,29 +240,29 @@ Le responsable avise le ministère et la santé publique en indiquant les mesure
 
 ### 19 : Non-conformité et avis (hard)
 
-Le Règlement publie-t-il un délai chiffré pour la levée d'un avis d'ébullition?
+Un avis aux usagers est en vigueur après détection d'E. coli dans un réseau municipal. L'eau n'est pas encore démontrée conforme. À quelle fréquence minimale faut-il renouveler l'avis selon l'article 36 du RQEP?
 
-- **A.** Non, les pages publiques ne décrivent pas de règle de levée
-- **B.** Oui, l'avis est levé après 24 heures sans nouveau résultat
-- **C.** Oui, l'avis est levé après 7 jours, peu importe les résultats
-- **D.** Oui, l'avis est levé dès que le chlore libre est mesurable
+- **A.** Une fois par période de deux semaines
+- **B.** Une fois à la fin de chaque mois
+- **C.** Une fois par période de trois semaines
+- **D.** Une fois par période de deux mois
 
-**Réponse : A. Non, les pages publiques ne décrivent pas de règle de levée**
+**Réponse : A. Une fois par période de deux semaines**
 
-Les pages publiques décrivent le retour à la conformité, mais pas une règle chiffrée de levée de l'avis. La décision suit la démarche avec les autorités.
+Le responsable renouvelle l'avis au moins une fois par période de deux semaines tant que la conformité microbiologique requise n'a pas été démontrée. Ce délai ne fixe pas la durée de l'avis.
 
-### 20 : Non-conformité et avis (medium)
+### 20 : Non-conformité et avis (hard)
 
-Qu'est-ce qui démontre le retour à la conformité bactériologique?
+Quel résultat bactériologique faut-il obtenir dans les échantillons de reprise exigés par l'article 39 du RQEP?
 
-- **A.** Une semaine complète sans nouvelle plainte des usagers du réseau sur le goût ou l'odeur de l'eau
-- **B.** Un chlore libre plus élevé que d'habitude pendant trois jours consécutifs
-- **C.** Une turbidité inférieure à 5 UTN dans le dernier échantillon du mois
-- **D.** L'absence de coliformes totaux sur deux jours d'échantillonnage espacés de moins de 72 heures
+- **A.** Baisse du nombre de coliformes totaux par rapport au premier résultat non conforme
+- **B.** Absence de coliformes fécaux, même si des coliformes totaux persistent dans l'eau
+- **C.** Une seule analyse conforme, quel que soit le résultat des autres prélèvements
+- **D.** Absence de coliformes totaux et respect des autres critères bactériologiques analysés
 
-**Réponse : D. L'absence de coliformes totaux sur deux jours d'échantillonnage espacés de moins de 72 heures**
+**Réponse : D. Absence de coliformes totaux et respect des autres critères bactériologiques analysés**
 
-Il faut deux jours d'échantillonnage sans coliformes totaux, espacés de moins de 72 heures, et la recherche de la cause probable.
+Les analyses de reprise doivent confirmer l'absence de coliformes totaux et la conformité des autres bactéries analysées. Les exigences supplémentaires de l'article 39 du RQEP s'appliquent selon le réseau.
 
 ### 21 : Contrôle du procédé (easy)
 
@@ -2424,7 +2424,7 @@ Rendement (%) = puissance fournie / consommée x 100. On remplace par les valeur
 
 ### 187 : Débits et pompes (medium)
 
-La pression de refoulement est de 290 kPa et l'aspiration de 15 kPa. Quelle hauteur la pompe fournit-elle?
+La pression de refoulement est de 290 kPa et l'aspiration de 15 kPa. Les prises sont à la même altitude et les vitesses y sont égales. Quelle hauteur la pompe fournit-elle pour l'eau (9,81 kPa/m)?
 
 - **A.** 31,1 m
 - **B.** 28,0 m
@@ -2515,7 +2515,7 @@ Hauteur (m) = pression / 9,81. On remplace par les valeurs données : 410 ÷ 9.8
 
 ### 194 : Pression et hauteur (medium)
 
-La pression de refoulement est de 560 kPa et la pression d'aspiration de 40 kPa. Quelle hauteur la pompe fournit-elle?
+La pression de refoulement est de 560 kPa et la pression d'aspiration de 40 kPa. Les prises sont à la même altitude et les vitesses y sont égales. Quelle hauteur la pompe fournit-elle pour l'eau (9,81 kPa/m)?
 
 - **A.** 57,1 m
 - **B.** 53,0 m
@@ -3035,7 +3035,7 @@ Volume concentré = concentration visée x volume / concentration du produit. On
 
 ### 234 : Solutions mères (hard)
 
-Combien d'eau faut-il ajouter au concentré de la question précédente pour obtenir 300 L?
+Pour un calcul de dilution, les volumes sont additifs et les concentrations sont exprimées en masse par volume. Combien de litres d'eau faut-il ajouter à une solution à 25 % pour obtenir 300 L de solution à 5 %?
 
 - **A.** 360 L
 - **B.** 60 L
@@ -3044,7 +3044,7 @@ Combien d'eau faut-il ajouter au concentré de la question précédente pour obt
 
 **Réponse : C. 240 L**
 
-Eau = volume visé - volume concentré. On remplace par les valeurs données : 300-5 × 300 ÷ 25 = 240 L. On arrondit seulement le résultat final à 0 décimale(s). Le résultat suppose les conditions énoncées dans la question.
+Volume d'eau (L) = volume final - (concentration visée × volume final / concentration initiale). On remplace par les valeurs données : 300-5 × 300 ÷ 25 = 240 L. On arrondit seulement le résultat final à 0 décimale(s). Le résultat suppose les conditions énoncées dans la question.
 
 ### 235 : Solutions mères (medium)
 

@@ -2,7 +2,7 @@
   "id": "otund",
   "bankKey": "qc-otund-souterraine-sans-filtration",
   "itemPrefix": "QC-OTUND",
-  "version": "2026-12-17-otund-v1-250-candidate",
+  "version": "2026-12-27-otund-v2-250-candidate",
   "province": "QC",
   "certificate": "OTUND",
   "stream": "water-treatment",

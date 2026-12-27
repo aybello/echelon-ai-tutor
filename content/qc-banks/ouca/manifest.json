@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-17-ouca-v1-250-candidate",
+  "version": "2026-12-27-ouca-v2-250-candidate",
   "status": "validated-local-candidate-not-imported",
   "bankKey": "qc-ouca-captage-souterraine",
   "province": "QC",
@@ -16,7 +16,7 @@
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 75,
-  "sha256": "fb08127507f8c666496bcd12ad919a7c04195973fff51ddb99490469d9e035a7",
+  "sha256": "dbbc9b52d118dfd813671322746d43f8379658d8adb49952510e0800495b8133",
   "modules": {
     "Échantillonnage selon le Règlement": 65,
     "Captage et pompage d'eau souterraine": 90,
@@ -26,8 +26,8 @@
   },
   "difficulty": {
     "easy": 77,
-    "medium": 111,
-    "hard": 62
+    "medium": 110,
+    "hard": 63
   },
   "topics": {
     "Technique de prélèvement": 8,

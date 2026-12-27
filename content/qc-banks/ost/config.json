@@ -2,7 +2,7 @@
   "id": "ost",
   "bankKey": "qc-ost-eau-surface",
   "itemPrefix": "QC-OST",
-  "version": "2026-12-17-ost-v1-250-candidate",
+  "version": "2026-12-27-ost-v2-250-candidate",
   "province": "QC",
   "certificate": "OST",
   "stream": "water-treatment",

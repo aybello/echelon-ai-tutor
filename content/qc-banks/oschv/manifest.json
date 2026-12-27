@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-17-oschv-v1-250-candidate",
+  "version": "2026-12-27-oschv-v2-250-candidate",
   "status": "validated-local-candidate-not-imported",
   "bankKey": "qc-oschv-surface-chlore-uv",
   "province": "QC",
@@ -16,7 +16,7 @@
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 75,
-  "sha256": "031bd568b4cfc6071c1103e18fdf2a14da2eb044346eedff625d5d4a78876e3e",
+  "sha256": "0736d0ecd4c33c8ce72cb7572ece85ea998ccdd24efbae328fb586928e48ccd7",
   "modules": {
     "Échantillonnage selon le Règlement": 30,
     "Contrôle de l'opération de la station": 18,
@@ -29,9 +29,9 @@
     "Dosage de réactifs chimiques": 45
   },
   "difficulty": {
-    "medium": 117,
+    "medium": 116,
     "easy": 73,
-    "hard": 60
+    "hard": 61
   },
   "topics": {
     "Programme et prélèvements": 6,
@@ -106,7 +106,7 @@
     ],
     "answerCues": {
       "conceptualCount": 175,
-      "longestRate": 0.24,
+      "longestRate": 0.24571428571428572,
       "shortestRate": 0.04,
       "longTells": [],
       "shortTells": [],

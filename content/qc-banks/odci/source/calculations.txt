@@ -17,7 +17,7 @@ Une citerne rectangulaire mesure 4 m sur 2 m sur 1,5 m. Quel est son volume en l
 Une citerne contient 9 500 L. Combien de mètres cubes cela représente-t-il?|m³ = L / 1 000|9500/1000|m³|1|950, 0.95, 95|e
 @Préparation de la citerne et de l'équipement|GUIDEODCI|Solutions désinfectantes
 Il faut 20 L de solution à 0,5 % pour désinfecter les raccords, à partir d'un hypochlorite à 12 %. Quel volume d'hypochlorite faut-il?|Volume concentré = concentration visée x volume / concentration du produit|0.5*20/12|L|2|480, 2.4, 1.2|h
-Combien d'eau faut-il ajouter à l'hypochlorite de la question précédente pour obtenir les 20 L?|Eau = volume visé - volume concentré|20-0.5*20/12|L|2|20.83, 0.83, 12|h
+Pour un calcul de dilution, les volumes sont additifs et les concentrations sont exprimées en masse par volume. Combien de litres d'eau faut-il ajouter à une solution à 12 % pour obtenir 20 L de solution à 0,5 %?|Volume d'eau (L) = volume final - (concentration visée × volume final / concentration initiale)|20-0.5*20/12|L|2|20.83, 0.83, 12|h
 Une solution à 0,5 % contient combien de grammes de chlore par litre (1 L pesant 1 kg)?|Concentration (g/L) = pourcentage x 10|0.5*10|g/L|0|50, 0.05, 0.5|m
 Une solution d'hypochlorite à 12 % a perdu 20 % de sa force pendant l'été. Quelle est sa concentration actuelle?|Concentration = concentration initiale x (1 - perte)|12*(1-0.20)|%|1|14.4, 2.4, 11.8|m
 Une solution de 50 g/L doit être diluée pour obtenir 200 mg/L dans 40 L. Quel volume de solution faut-il?|Volume (mL) = concentration visée (mg/L) x volume (L) / concentration (g/L)|200*40/50|mL|0|10000, 0.16, 4|h
@@ -74,7 +74,7 @@ Quel pourcentage du chlore libre initial de 0,9 mg/L reste-t-il quand la mesure 
 Une livraison de 1 800 L contient 0,6 mg/L de chlore libre. Quelle masse de chlore libre est livrée, en grammes?|Masse (g) = concentration x volume (L) / 1 000|0.6*1800/1000|g|2|1080, 3000, 10.8|m
 Un réservoir de 2 000 L reçoit 1 500 L à 0,8 mg/L et contient 500 L à 0,2 mg/L. Quelle concentration théorique a le mélange?|C = (C1 x V1 + C2 x V2) / (V1 + V2)|(0.8*1500+0.2*500)/(1500+500)|mg/L|2|1, 0.5, 0.8|h
 @Service de l'eau potable par citerne|GUIDEODCI|Temps de tournée
-Chaque livraison prend 12 minutes et le déplacement entre deux résidences 6 minutes. Combien de minutes faut-il pour 15 résidences?|Temps = résidences x (livraison + déplacement)|15*(12+6)|min|0|180, 90, 33|m
+Une tournée commence à l'arrivée à la première résidence et se termine à la fin de la dernière livraison. Il y a 15 résidences, 12 minutes de livraison par résidence et 6 minutes entre deux résidences. Quelle est la durée totale en minutes?|Temps (min) = nombre de livraisons × durée par livraison + (nombre de livraisons - 1) × temps par trajet|15*12+(15-1)*6|min|0|180, 270, 276|m
 Une tournée de 4 h 30 min comprend 15 livraisons. Quel est le temps moyen par livraison, en minutes?|Temps moyen = minutes totales / livraisons|270/15|min|0|4050, 0.3, 27|e
 Un préposé fait 3 charges par jour de 13 500 L. Quel volume livre-t-il par jour au maximum?|Volume = charges x capacité|3*13500|L|0|4500, 13503, 135000|e
 Une tournée de 82 km consomme 38 L de carburant aux 100 km. Combien de litres de carburant faut-il?|Carburant (L) = distance x consommation / 100|82*38/100|L|1|3116, 215.8, 0.3|m

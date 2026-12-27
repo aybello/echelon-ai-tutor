@@ -60,14 +60,14 @@ L'eau de surface change avec les saisons, les pluies et la fonte. Le suivi de l'
 
 Un réseau alimenté par une station d'eau de surface dessert 6 500 personnes. Combien d'échantillons bactériologiques faut-il par mois au minimum?
 
-- **A.** 6 échantillons par mois, soit 1 par 1 000 personnes
-- **B.** 2 échantillons par mois, espacés d'au moins 7 jours
-- **C.** 65 échantillons par mois, soit 1 par 100 personnes
-- **D.** 8 échantillons par mois, soit 2 par semaine
+- **A.** 6 échantillons par mois
+- **B.** 2 échantillons par mois
+- **C.** 65 échantillons par mois
+- **D.** 8 échantillons par mois
 
-**Réponse : D. 8 échantillons par mois, soit 2 par semaine**
+**Réponse : D. 8 échantillons par mois**
 
-De 1 001 à 8 000 personnes, le Règlement prescrit 8 échantillons par mois, soit 2 par semaine.
+L'article 11 du RQEP fixe à huit le minimum mensuel pour 1 001 à 8 000 personnes. Il faut les répartir aussi également que possible entre les semaines du mois.
 
 ### 6 : Exigences du réseau (easy)
 
@@ -1241,7 +1241,7 @@ Un démarrage progressif laisse le lit se stabiliser et limite la turbidité à 
 
 ### 96 : Filtration granulaire (hard)
 
-Que signifie une perte de charge négative dans la partie basse d'un filtre?
+Que signifie une pression manométrique négative dans la partie basse d'un filtre?
 
 - **A.** Une pression trop élevée qui comprime le média filtrant contre les buselures du plancher du filtre
 - **B.** Un débit d'eau filtrée plus faible que celui de l'eau de lavage
@@ -1250,7 +1250,7 @@ Que signifie une perte de charge négative dans la partie basse d'un filtre?
 
 **Réponse : C. Une pression sous la pression atmosphérique qui peut libérer de l'air dans le média**
 
-Quand la perte de charge dépasse la hauteur d'eau disponible, une dépression se forme et libère de l'air qui perturbe la filtration.
+La pression manométrique est mesurée par rapport à l'atmosphère. Une pression inférieure à la pression atmosphérique peut libérer de l'air dissous dans le média. La perte de charge n'est pas négative.
 
 ### 97 : Lavage des filtres granulaires (easy)
 
@@ -2294,7 +2294,7 @@ Un réseau dessert 54 000 personnes. Quel est le minimum mensuel d'échantillons
 
 ### 177 : Calculs d'échantillonnage (easy)
 
-Un réseau doit prélever 54 échantillons par mois. Combien doivent au minimum provenir des extrémités?
+Un réseau qui alimente plusieurs bâtiments doit prélever 54 échantillons bactériologiques par mois. Combien doivent au minimum provenir des extrémités?
 
 - **A.** 54 échantillons
 - **B.** 13 échantillons
@@ -2320,16 +2320,16 @@ Total = population / 1 000 x 2 jours. On remplace par les valeurs données : 160
 
 ### 179 : Calculs d'échantillonnage (hard)
 
-Un réseau dessert 120 000 personnes. Quel est le minimum mensuel d'échantillons bactériologiques?
+Un réseau de 120 000 personnes prévoit 96 prélèvements bactériologiques ce mois-ci. Combien doit-il en ajouter pour atteindre le minimum mensuel de l'article 11 du RQEP?
 
-- **A.** 102 échantillons par mois
-- **B.** 150 échantillons par mois
-- **C.** 12 échantillons par mois
-- **D.** 120 échantillons par mois
+- **A.** 6 échantillons
+- **B.** 102 échantillons
+- **C.** 24 échantillons
+- **D.** 4 échantillons
 
-**Réponse : A. 102 échantillons par mois**
+**Réponse : A. 6 échantillons**
 
-Minimum = 100 + (population - 100 000) / 10 000. On remplace par les valeurs données : 100+(120000-100000) ÷ 10000 = 102 échantillons par mois. On arrondit seulement le résultat final à 0 décimale(s). Le résultat suppose les conditions énoncées dans la question.
+Ajout = 100 + (population - 100 000) / 10 000 - nombre prévu. On remplace par les valeurs données : 100+(120000-100000) ÷ 10000-96 = 6 échantillons. On arrondit seulement le résultat final à 0 décimale(s). Le résultat suppose les conditions énoncées dans la question.
 
 ### 180 : Calculs d'échantillonnage (medium)
 
@@ -3191,7 +3191,7 @@ Puissance (kW) = débit (m³/s) x hauteur x 9,81. On remplace par les valeurs do
 
 ### 246 : Calculs de distribution (medium)
 
-La pression de refoulement est de 640 kPa et la pression d'aspiration de 30 kPa. Quelle hauteur la pompe fournit-elle?
+La pression de refoulement est de 640 kPa et la pression d'aspiration de 30 kPa. Les prises sont à la même altitude et les vitesses y sont égales. Quelle hauteur la pompe fournit-elle pour l'eau (9,81 kPa/m)?
 
 - **A.** 610,0 m
 - **B.** 65,2 m

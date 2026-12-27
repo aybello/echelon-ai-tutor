@@ -5,11 +5,11 @@
     "keyPoints": [
       {
         "heading": "Le Règlement et ses normes",
-        "body": "Le Règlement sur la qualité de l'eau potable fixe les normes et les contrôles. Les normes de qualité sont aux annexes 1 et 2. À retenir: aucun E. coli, turbidité 5 UTN, nitrates-nitrites 10,0 mg/L (en azote), plomb 0,005 mg/L, arsenic 0,010 mg/L, manganèse 0,12 mg/L, fluorures 1,50 mg/L, uranium 0,020 mg/L, THM 80 µg/L. Le fer n'est pas normé dans les figures confirmées."
+        "body": "Le Règlement sur la qualité de l'eau potable fixe les normes et les contrôles. L'article 3 renvoie à l'annexe 1 pour les normes de qualité. L'annexe 2 dresse une liste de substances organiques à surveiller. À retenir: aucun E. coli, turbidité 5 UTN, nitrates-nitrites 10,0 mg/L (en azote), plomb 0,005 mg/L, arsenic 0,010 mg/L, manganèse 0,12 mg/L, fluorures 1,50 mg/L, uranium 0,020 mg/L, THM 80 µg/L. La norme de cuivre est de 1,0 mg/L."
       },
       {
         "heading": "Personne reconnue compétente",
-        "body": "Dans une installation qui dessert au moins une résidence, les tâches d'opération et de suivi, y compris les prélèvements et les mesures sur place, sont faites par une personne reconnue compétente, remplaçants compris. Certaines tâches, comme la réparation d'une conduite, peuvent être faites sous sa supervision immédiate. Un plombier peut remplacer une pièce sur un équipement hors service, mais la remise en service revient à la personne compétente."
+        "body": "Dans une installation municipale qui dessert au moins une résidence, les tâches d'opération et de suivi, y compris les prélèvements et les mesures sur place, sont faites par une personne reconnue compétente, remplaçants compris. Certaines tâches, comme la réparation d'une conduite, peuvent être faites sous sa supervision immédiate. Un plombier peut remplacer une pièce sur un équipement hors service, mais la remise en service revient à la personne compétente."
       },
       {
         "heading": "Déclaration et avis",
@@ -17,21 +17,21 @@
       },
       {
         "heading": "L'examen OCaRE-UV",
-        "body": "Certificat délivré par le ministère de l'Emploi et de la Solidarité sociale pour les petites installations de captage et de distribution munies d'un traitement UV. Examen écrit à choix multiple de 30 à 45 questions, 3 heures, note de passage 60 %, après la formation obligatoire. La répartition est la même que pour OCaRE."
+        "body": "Certificat délivré par le ministère de l'Emploi et de la Solidarité sociale pour les petites installations de captage et de distribution munies d'un traitement UV. Examen écrit à choix multiple de 30 à 45 questions, 3 heures, note de passage 60 %, après la formation obligatoire. La répartition est la même que pour OCaRE. Le programme prévoit une formation de trois jours et une journée consacrée aux UV. Le certificat couvre aussi les travaux OCaRE."
       }
     ],
     "examTips": [
-      "Les questions « le Règlement publie-t-il un délai chiffré » attendent souvent « non »: ne choisissez pas un délai inventé.",
+      "En présence d'E. coli, le responsable doit agir dès qu'il est informé. Il n'attend pas les résultats de reprise pour aviser les personnes concernées.",
       "Apprenez les normes avec leur unité: 0,005 mg/L pour le plomb n'est pas 0,05 mg/L."
     ]
   },
   "Prélèvements d'échantillons": {
     "title": "Prélèvements d'échantillons",
-    "intro": "Les prélèvements sont la tâche la plus fréquente de l'opérateur OCaRE et valent environ 20 % de l'examen. Il faut connaître le nombre d'échantillons, l'endroit, la technique, la conservation et le registre.",
+    "intro": "Les prélèvements représentent environ 20 % de l'examen OCaRE-UV. Il faut connaître le nombre d'échantillons, l'endroit, la technique, la conservation et le registre.",
     "keyPoints": [
       {
         "heading": "Combien et où",
-        "body": "On recherche les coliformes totaux et E. coli. Pour 21 à 1 000 personnes: 2 échantillons par mois, au moins 7 jours entre eux. Dans un réseau qui alimente plusieurs bâtiments, au moins 50 % viennent des extrémités; cette règle ne vise pas un système d'un seul bâtiment. Turbidité: 12 par an, un par mois, au centre du réseau. Plomb et cuivre: entre le 1er juillet et le 1er octobre. Pour un réseau non chloré, l'outil du ministère calcule la fréquence."
+        "body": "On recherche les coliformes totaux et E. coli. Pour 21 à 1 000 personnes: 2 échantillons par mois, au moins 7 jours entre eux. Dans un réseau qui alimente plusieurs bâtiments, au moins 50 % viennent des extrémités; cette règle ne vise pas un système d'un seul bâtiment. Turbidité: 12 par an, un par mois, au centre du réseau. Plomb et cuivre: entre le 1er juillet et le 1er octobre. Les huit prélèvements mensuels d'un réseau de 1 001 à 8 000 personnes se répartissent aussi également que possible entre les semaines du mois."
       },
       {
         "heading": "Mesures sur place",
@@ -39,7 +39,7 @@
       },
       {
         "heading": "Technique",
-        "body": "On choisit un robinet représentatif, sans adoucisseur ni filtre, on retire l'aérateur si possible, on laisse couler, on ne rince pas le flacon stérile, on ne touche pas l'intérieur du bouchon et on remplit jusqu'au trait sans déborder. Pour le plomb, c'est au contraire le premier jet qui compte."
+        "body": "Pour l'analyse microbiologique, retirez l'aérateur. S'il ne s'enlève pas, choisissez un autre robinet sans accessoire au bec. Suivez la méthode de nettoyage et de purge de l'annexe 4 du RQEP. Ne rincez pas le flacon stérile et ne touchez pas l'intérieur du bouchon. Pour le plomb et le cuivre, laissez l'aérateur en place. Faites couler l'eau froide à débit modéré pendant au moins 5 minutes, puis laissez l'eau stagner 30 minutes en évitant toute utilisation d'eau dans le bâtiment. Recueillez alors le premier litre."
       },
       {
         "heading": "Conservation et registre",
@@ -51,7 +51,7 @@
       }
     ],
     "examTips": [
-      "Distinguez l'eau de réseau (on laisse couler) et le plomb (premier jet).",
+      "Plomb et cuivre : gardez l'aérateur en place, purgez au moins 5 minutes, attendez 30 minutes sans utilisation d'eau dans le bâtiment, puis prélevez le premier litre.",
       "Si une réponse propose de modifier un résultat ou de le remplacer par une moyenne, elle est fausse: on vérifie et on avise le responsable."
     ],
     "formulaHint": "Nombre d'échantillons aux extrémités = total × 50 %, arrondi vers le haut."
@@ -62,11 +62,11 @@
     "keyPoints": [
       {
         "heading": "E. coli et avis d'ébullition",
-        "body": "Avec E. coli, le responsable demande aux usagers de faire bouillir l'eau au moins une minute pour boire, cuisiner, laver les aliments crus, faire des glaçons et se brosser les dents. Une école affiche l'avis à tous les points d'accès à l'eau dès qu'elle est informée. Les pages publiques ne décrivent pas de règle de levée de l'avis."
+        "body": "Avec E. coli, le responsable demande aux usagers de faire bouillir l'eau au moins une minute pour boire, cuisiner, laver les aliments crus, faire des glaçons et se brosser les dents. Une école affiche l'avis à tous les points d'accès à l'eau dès qu'elle est informée. Lorsque l'analyse de l'eau brute prévue à l'article 39 révèle E. coli, l'avis doit être maintenu tant que les mesures correctives nécessaires n'ont pas été prises."
       },
       {
         "heading": "Échantillonnage de reprise",
-        "body": "Après correction, on reprend selon la taille du réseau (par exemple 1 par jour pour 150 personnes, 2 par jour pour 420 personnes, 4 par jour pour 2 800 personnes), sur deux jours espacés de moins de 72 heures, avec la mesure du désinfectant résiduel si l'eau est désinfectée. Le retour à la conformité se démontre par l'absence de coliformes totaux sur ces deux jours."
+        "body": "Après correction, on reprend en règle générale selon le nombre d'usagers concernés (par exemple 1 par jour pour 150 personnes, 2 par jour pour 420 personnes, 4 par jour pour 2 800 personnes), sur deux jours espacés de moins de 72 heures, avec mesure du chlore résiduel libre pour une eau chlorée, et du libre et du total pour une eau chloraminée. Les analyses de reprise doivent confirmer l'absence de coliformes totaux et la conformité des autres bactéries analysées. Les exigences supplémentaires de l'article 39 du RQEP s'appliquent selon le réseau."
       },
       {
         "heading": "Autres paramètres",

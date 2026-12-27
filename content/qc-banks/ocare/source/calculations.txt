@@ -45,7 +45,7 @@ Une conduite de 100 mm transporte 3 L/s. Quelle est la vitesse de l'eau?|Vitesse
 Pour rincer 6 m³ de conduite trois fois avec un débit de 5 L/s, combien de minutes faut-il?|Temps (min) = volume total x 1 000 / débit / 60|6*3*1000/5/60|min|0|20, 3600, 360|m
 Un robinet de rinçage coule à 4 L/s pendant 25 minutes. Quel volume a été utilisé?|Volume (m³) = débit x minutes x 60 / 1 000|4*25*60/1000|m³|1|100, 0.1, 6000|e
 @Réseau de distribution d'eau potable|FICHEOCARE|Pression
-Une pression de 300 kPa correspond à quelle hauteur d'eau?|Hauteur (m) = pression / 9,81|300/9.81|m|1|2943, 30, 3.1|e
+Un manomètre affiche 300 kPa pour une pression statique visée de 360 kPa. À combien de mètres d'eau correspond l'écart si 1 m d'eau vaut 9,81 kPa?|Hauteur manquante (m) = (pression visée - pression mesurée) / 9,81|(360-300)/9.81|m|1|36.7, 30.6, 588.6|e
 Un réservoir est 28 m au-dessus d'un bâtiment. Quelle pression statique théorique a le bâtiment?|Pression (kPa) = hauteur x 9,81|28*9.81|kPa|0|3, 28, 2747|e
 La pression statique est de 380 kPa et la pression pendant un rinçage de 290 kPa. Quelle est la chute en pourcentage?|Chute (%) = (statique - résiduelle) / statique x 100|(380-290)/380*100|%|1|31, 76.3, 90|m
 Un bâtiment est 9 m plus haut que la pompe. La pression à la pompe est de 340 kPa. Quelle pression statique théorique a le bâtiment?|Pression = pression à la pompe - dénivelé x 9,81|340-9*9.81|kPa|0|428, 331, 35|h

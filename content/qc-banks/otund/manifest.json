@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-17-otund-v1-250-candidate",
+  "version": "2026-12-27-otund-v2-250-candidate",
   "status": "validated-local-candidate-not-imported",
   "bankKey": "qc-otund-souterraine-sans-filtration",
   "province": "QC",
@@ -16,7 +16,7 @@
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 75,
-  "sha256": "4f0f72a4395877502c7083546a2d32bd41e8f1ea0232b79c8926d87348dfb910",
+  "sha256": "5fae1dd1ddaffbd34a9ecf7d3f5dc7f799dc99afa8a8e0c34f55cc05e89c11ee",
   "modules": {
     "Échantillonnage selon le Règlement": 22,
     "Captage et pompage d'eau souterraine": 22,

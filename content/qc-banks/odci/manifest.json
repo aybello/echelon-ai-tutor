@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-17-odci-v1-250-candidate",
+  "version": "2026-12-27-odci-v2-250-candidate",
   "status": "validated-local-candidate-not-imported",
   "bankKey": "qc-odci-vehicule-citerne",
   "province": "QC",
@@ -16,7 +16,7 @@
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 75,
-  "sha256": "d107b7fb27f75343ff1bd05b8e992aba01bfb45a45fac89579a34a9cf961a720",
+  "sha256": "d771d24b13db296fdc9dfaa08604c2ea620439c2893ec2860fa1842f0ecbb555",
   "modules": {
     "Échantillonnage selon le Règlement": 55,
     "Préparation de la citerne et de l'équipement": 55,
@@ -24,8 +24,8 @@
     "Service de l'eau potable par citerne": 75
   },
   "difficulty": {
-    "easy": 110,
-    "medium": 101,
+    "easy": 109,
+    "medium": 102,
     "hard": 39
   },
   "topics": {
@@ -87,7 +87,7 @@
     ],
     "answerCues": {
       "conceptualCount": 175,
-      "longestRate": 0.2914285714285714,
+      "longestRate": 0.29714285714285715,
       "shortestRate": 0.08,
       "longTells": [],
       "shortTells": [],

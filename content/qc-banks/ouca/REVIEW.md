@@ -71,7 +71,7 @@ L'eau qui coule sur l'extérieur du robinet peut entraîner des bactéries dans 
 
 ### 6 : Technique de prélèvement (medium)
 
-Pourquoi enlève-t-on l'aérateur du robinet avant un prélèvement bactériologique, lorsque c'est possible?
+Pourquoi doit-on retirer l'aérateur du robinet avant un prélèvement pour analyse microbiologique?
 
 - **A.** Parce qu'il empêche le flacon de se remplir au volume prévu
 - **B.** Parce qu'il réduit la dureté de l'eau qui passe au robinet
@@ -80,7 +80,7 @@ Pourquoi enlève-t-on l'aérateur du robinet avant un prélèvement bactériolog
 
 **Réponse : D. Parce qu'il peut abriter des bactéries qui contaminent l'échantillon**
 
-Les aérateurs accumulent des dépôts où des bactéries se développent. On les retire ou on choisit un robinet sans aérateur.
+Un aérateur peut retenir des dépôts et fausser le résultat. Pour ce prélèvement, on le retire. S'il est impossible de l'enlever, il faut utiliser un autre robinet sans accessoire au bec.
 
 ### 7 : Technique de prélèvement (hard)
 
@@ -433,18 +433,18 @@ Après un dépassement bactériologique dans un réseau de 150 personnes, combie
 
 Pour 200 personnes ou moins, la reprise compte 1 échantillon par jour, sur deux jours espacés de moins de 72 heures.
 
-### 34 : Non-conformité et avis (medium)
+### 34 : Non-conformité et avis (hard)
 
-Qu'est-ce qui démontre le retour à la conformité après une contamination bactériologique?
+Quel résultat bactériologique faut-il obtenir dans les échantillons de reprise exigés par l'article 39 du RQEP?
 
-- **A.** Un seul échantillon sans E. coli prélevé au puits
-- **B.** L'absence de coliformes totaux sur deux jours espacés de moins de 72 heures
-- **C.** Une semaine complète sans nouvelle plainte de goût ou d'odeur de la part des usagers
-- **D.** Une eau claire au robinet de l'usager le plus éloigné
+- **A.** Absence de coliformes fécaux, même si des coliformes totaux persistent dans l'eau
+- **B.** Absence de coliformes totaux et respect des autres critères bactériologiques analysés
+- **C.** Baisse du nombre de coliformes totaux par rapport au premier résultat non conforme
+- **D.** Une seule analyse conforme, quel que soit le résultat des autres prélèvements
 
-**Réponse : B. L'absence de coliformes totaux sur deux jours espacés de moins de 72 heures**
+**Réponse : B. Absence de coliformes totaux et respect des autres critères bactériologiques analysés**
 
-Il faut deux jours d'échantillonnage sans coliformes totaux et la recherche de l'origine probable de la contamination.
+Les analyses de reprise doivent confirmer l'absence de coliformes totaux et la conformité des autres bactéries analysées. Les exigences supplémentaires de l'article 39 du RQEP s'appliquent selon le réseau.
 
 ### 35 : Non-conformité et avis (hard)
 
@@ -487,16 +487,16 @@ Sans correction de la cause, comme un couvercle mal scellé ou une inondation, l
 
 ### 38 : Compétence et déclaration (medium)
 
-Qui peut prélever les échantillons dans une installation municipale de captage desservant des résidences?
+La municipalité dessert au moins une résidence. Quel membre de son personnel peut assurer le prélèvement réglementaire de routine au captage pendant les vacances de l'opérateur?
 
-- **A.** Tout employé municipal, peu importe sa formation ou son expérience
-- **B.** Le livreur du laboratoire, lors de son passage hebdomadaire
-- **C.** L'usager chez qui l'échantillon est prélevé, en suivant un dépliant fourni par la municipalité
-- **D.** Une personne reconnue compétente ou une personne sous sa supervision immédiate
+- **A.** Un aide non qualifié sous supervision immédiate
+- **B.** Un livreur municipal muni du formulaire d'analyse
+- **C.** Un employé chargé de l'entretien des bâtiments
+- **D.** Une personne reconnue compétente pour ce captage
 
-**Réponse : D. Une personne reconnue compétente ou une personne sous sa supervision immédiate**
+**Réponse : D. Une personne reconnue compétente pour ce captage**
 
-Le prélèvement est une tâche d'opération qui doit être faite par une personne reconnue compétente ou sous sa supervision.
+Pour les prélèvements de routine d'un réseau municipal desservant au moins une résidence, l'employé municipal doit être reconnu compétent. La supervision immédiate prévue pour certains travaux sur une conduite ne suffit pas ici.
 
 ### 39 : Compétence et déclaration (hard)
 
@@ -591,16 +591,16 @@ Une hausse lente des nitrates, du manganèse ou d'autres paramètres peut annonc
 
 ### 46 : Situations particulières (easy)
 
-Pourquoi les résultats du laboratoire sont-ils comparés aux annexes 1 et 2 du Règlement?
+Où l'opérateur vérifie-t-il la norme de qualité à comparer au résultat d'analyse de l'arsenic dans l'eau potable?
 
-- **A.** Parce que ces annexes contiennent les normes et paramètres applicables
-- **B.** Parce que ces annexes donnent la liste des laboratoires accrédités
-- **C.** Parce que ces annexes fixent le salaire des opérateurs qualifiés
-- **D.** Parce que ces annexes indiquent le prix des analyses de laboratoire
+- **A.** À l'annexe 1 du Règlement sur la qualité de l'eau potable
+- **B.** À l'annexe 3 du Règlement sur la qualité de l'eau potable
+- **C.** À l'annexe 4 du Règlement sur la qualité de l'eau potable
+- **D.** À l'annexe 2 du Règlement sur la qualité de l'eau potable
 
-**Réponse : A. Parce que ces annexes contiennent les normes et paramètres applicables**
+**Réponse : A. À l'annexe 1 du Règlement sur la qualité de l'eau potable**
 
-Le guide renvoie aux annexes du Règlement pour comparer les résultats aux références légales.
+L'article 3 du RQEP renvoie à l'annexe 1 pour les normes de qualité. Les substances organiques à surveiller figurant à l'annexe 2 ne constituent pas cette grille de normes.
 
 ### 47 : Situations particulières (hard)
 
@@ -2892,16 +2892,16 @@ Hauteur = profondeur du niveau dynamique + hauteur du réservoir. On remplace pa
 
 ### 223 : Pression et hauteur (easy)
 
-Une pression de 380 kPa correspond à quelle hauteur d'eau?
+Sur une conduite à l'arrêt, la pression au point bas est de 380 kPa et celle au point haut de 282 kPa. Quel dénivelé sépare les deux manomètres si 1 m d'eau correspond à 9,81 kPa?
 
-- **A.** 3,9 m
-- **B.** 3 728,0 m
-- **C.** 38,0 m
-- **D.** 38,7 m
+- **A.** 67,5 m
+- **B.** 38,7 m
+- **C.** 28,7 m
+- **D.** 10,0 m
 
-**Réponse : D. 38,7 m**
+**Réponse : D. 10,0 m**
 
-Hauteur (m) = pression / 9,81. On remplace par les valeurs données : 380 ÷ 9.81 = 38,7 m. On arrondit seulement le résultat final à 1 décimale(s). Le résultat suppose les conditions énoncées dans la question.
+Dénivelé (m) = (pression en bas - pression en haut) / 9,81. On remplace par les valeurs données : (380-282) ÷ 9.81 = 10,0 m. On arrondit seulement le résultat final à 1 décimale(s). Le résultat suppose les conditions énoncées dans la question.
 
 ### 224 : Pression et hauteur (medium)
 
@@ -2918,7 +2918,7 @@ Pression = pression au poste - dénivelé x 9,81. On remplace par les valeurs do
 
 ### 225 : Pression et hauteur (medium)
 
-La pression de refoulement est de 480 kPa et l'aspiration de 20 kPa. Quelle hauteur la pompe fournit-elle?
+La pression de refoulement est de 480 kPa et l'aspiration de 20 kPa. Les prises sont à la même altitude et les vitesses y sont égales. Quelle hauteur la pompe fournit-elle pour l'eau (9,81 kPa/m)?
 
 - **A.** 50,9 m
 - **B.** 46,0 m
