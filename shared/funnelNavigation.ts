@@ -368,6 +368,12 @@ export function safeCurrentDestination(destination: string): string {
   let url: URL;
   try { url = new URL(destination, "https://echelon.invalid"); } catch { return "/dashboard"; }
   if (!/^\/[a-zA-Z0-9/_-]*$/.test(url.pathname) || /\/(?:api|account|login|logout|auth|magic|token|invite|preview|purchase-success|unsubscribe)(?:\/|$)/i.test(url.pathname)) return "/dashboard";
+  // A pass may have a grade or an edition return hint, never both.
+  // Discard both before a specialized route can normalize just one.
+  if (url.searchParams.has("grade") && url.searchParams.has("editionGrade")) {
+    url.searchParams.delete("grade");
+    url.searchParams.delete("editionGrade");
+  }
   const params = new URLSearchParams();
   const wastewater = wastewaterStreams.find(stream => url.pathname === wastewaterStudyHref(stream));
   if (wastewater) {

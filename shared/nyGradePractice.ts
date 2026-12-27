@@ -32,7 +32,7 @@ export function nyPracticeQuery(query: URLSearchParams) {
   const mode = query.get("practice");
   if (!["state", "stream", "grade", "practice"].every(k => query.getAll(k).length === 1)
     || query.get("state") !== "NY" || (mode !== "sample" && mode !== "course")
-    || ["province", "lesson", "usProduct"].some(k => query.has(k))
+    || ["province", "lesson", "usProduct", "editionGrade"].some(k => query.has(k))
     || (query.has("country") && (query.get("country") !== "US" || query.getAll("country").length !== 1))) return;
   const selection = nySelection(query.get("stream"), query.get("grade"));
   if (selection) return { selection, sample: mode === "sample" };

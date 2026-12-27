@@ -127,7 +127,7 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
     const quiz = !stateCode && source === "us-quiz-offer" ? nyPracticeChoice(courseKey, query) : undefined;
     const target = quiz ? usCourseHref(course, "practice", "NY") : undefined;
     const selection = wastewater && editionReturn(query);
-    const regional = query.has("editionGrade") ? undefined : neweaStudyGrade(stateCode, query);
+    const regional = neweaStudyGrade(stateCode, query);
     const studyHref = selection && selection.state === stateCode && selection.stream === wastewater
       ? practiceHref + "&grade=" + selection.grade
       : !stateCode && !target && course.examFamily === "us-state" && courseKey !== "us-texas-class-d-water"

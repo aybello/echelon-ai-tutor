@@ -1,3 +1,7 @@
+import { neweaGuideGrade } from "./neweaStudyGrade";
+import { nyStudyChoice } from "./nyStudyChoice";
+import { readNYStudyPage } from "./nyStudyPages";
+import { nyPracticeQuery } from "./nyGradePractice";
 import { backToGuideHref, guidePracticeHref } from "./usGuidePractice";
 import { describe, expect, it } from "vitest";
 import { getAllCourses, resolveCourseKey } from "./courseRegistry";
@@ -587,3 +591,49 @@ it.each(["course", "sample", "plan", "case", "equipment", "guide-1", "course&pra
       "/us/courses?state=NY&stream=wastewater-treatment&usProduct=us-ww-treatment#course-prices");
   },
 );
+
+describe("ambiguous grade links", () => {
+  it.each([
+    ["ME", "wastewater-collection", "II", "IV"],
+    ["NY", "wastewater-treatment", "1", "1A"],
+    ["NY", "water-distribution", "D", "C"],
+  ])("keeps only an unambiguous %s %s grade after sign-in", (state, stream, grade, other) => {
+    const base = "/us/courses?state=" + state + "&stream=" + stream;
+    const single = base + "&grade=" + grade;
+    expect(safeCurrentDestination(single)).toBe(single);
+    for (const hint of [other, grade, ""]) {
+      expect(safeCurrentDestination(single + "&editionGrade=" + hint)).toBe(base);
+    }
+  });
+
+  it("rejects a second grade field on the way to the shared pass or back to study", () => {
+    const study = "/us/wastewater/collection?state=ME&tab=practice";
+    const query = "state=ME&stream=wastewater-collection&grade=II";
+    expect(usCoursePassHref("us-ww-collection", query)).toContain("&grade=II");
+    expect(safeCurrentDestination(study + "&grade=II")).toBe(study + "&grade=II");
+    for (const hint of ["II", "IV"]) {
+      expect(usCoursePassHref("us-ww-collection", query + "&editionGrade=" + hint))
+        .toBe(usCoursePassHref("us-ww-collection", "state=ME"));
+      expect(safeCurrentDestination(study + "&grade=II&editionGrade=" + hint)).toBe(study);
+    }
+  });
+});
+
+it.each(["plan", "course", "sample", "case", "equipment"])("ignores a conflicting New York grade during %s sign-in", practice => {
+  const start = "/us/courses?state=NY&stream=wastewater-treatment";
+  expect(safeCurrentDestination(start + "&grade=1&editionGrade=2&practice=" + practice)).toBe(start);
+});
+
+it("clears ambiguous grade fields in study links before the learner signs in", () => {
+  const query = "state=NY&stream=wastewater-treatment&grade=1&editionGrade=1A";
+  expect(nyPracticeQuery(new URLSearchParams(query + "&practice=sample"))).toBeUndefined();
+  expect(readNYStudyPage(new URLSearchParams(query + "&practice=plan"))).toBeUndefined();
+  expect(nyStudyChoice("NY", new URLSearchParams(query))).toBeUndefined();
+  const local = "state=ME&stream=wastewater-collection&grade=II&editionGrade=III";
+  expect(neweaGuideGrade("ME", new URLSearchParams(local))).toBeUndefined();
+  for (const link of [guidePracticeHref(local), backToGuideHref(local)]) {
+    const params = new URL(link, "https://example.test").searchParams;
+    expect(params.get("state")).toBe("ME");
+    expect(params.has("grade") || params.has("editionGrade")).toBe(false);
+  }
+});

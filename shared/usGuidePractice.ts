@@ -15,6 +15,7 @@ function context(search: string) {
   const query = new URLSearchParams(search);
   const clean = new URLSearchParams();
   for (const key of ["state", "stream", "lesson", "grade"]) {
+    if (key === "grade" && query.has("editionGrade")) continue;
     const value = query.get(key);
     if (value && query.getAll(key).length === 1) clean.set(key, value);
   }

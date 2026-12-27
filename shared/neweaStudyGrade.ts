@@ -20,7 +20,7 @@ type Source = "catalogue" | "state-page";
 // The state page already has a jurisdiction in its slug.
 export function neweaGuideGrade(state: string | undefined, query: URLSearchParams, source: Source = "catalogue") {
   if (!state || !hasNeweaPractice(state, query.get("stream") ?? undefined)
-      || ["province", "lesson", "course", "product"].some(key => query.has(key))
+      || ["province", "lesson", "course", "product", "editionGrade"].some(key => query.has(key))
       || ["stream", "grade"].some(key => query.getAll(key).length !== 1)
       || ["country", "state", "usProduct"].some(key => query.getAll(key).length > 1)
       || ((source === "catalogue" || query.has("state")) && query.get("state") !== state)

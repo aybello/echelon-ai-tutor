@@ -11,7 +11,7 @@ export function nyStreamPass({ stream }: NYSelection) {
 // entitlement, price or which course gets opened. State pages supply the
 // jurisdiction in their slug, while the catalogue supplies it in the query.
 export function nyStudyChoice(state: string | undefined, query: URLSearchParams) {
-  if (state !== "NY" || query.has("province") || query.has("lesson") ||
+  if (state !== "NY" || query.has("province") || query.has("lesson") || query.has("editionGrade") ||
       ["stream", "grade"].some(k => query.getAll(k).length !== 1) ||
       ["country", "state", "usProduct"].some(k => query.getAll(k).length > 1) ||
       (query.has("country") && query.get("country") !== "US") ||
