@@ -168,7 +168,7 @@ type LearnerState = {
   studentEmail: string | null; calls: string[]; offline: boolean;
   attempts: Attempt[]; reports: Report[]; answers?: (number | null)[];
   tutor?: Parameters<Caller["tutor"]>[0];
-  oldRelease?: boolean; missingLessons?: boolean; resumeAt?: number;
+  oldRelease?: boolean; missingLessons?: boolean; startAt?: number; resumeAt?: number;
 };
 
 async function learnerFixture(run: (p: Page, open: (url: string) => Promise<void>, state: LearnerState) => Promise<void>) {
@@ -188,21 +188,21 @@ async function learnerFixture(run: (p: Page, open: (url: string) => Promise<void
     }
     if (!["identity", "open", "practiceAnswer", "start", "saveTransfer", "claimTransfer", "resume", "finish", "review"].includes(method)) throw new Error("Unexpected service");
     const rpc = wastewaterCourseRouter.createCaller({ studentEmail: state.studentEmail, res: { setHeader() {} } } as unknown as TrpcContext);
-    const resumeAt = method === "resume" ? state.resumeAt : undefined;
-    if (resumeAt !== undefined) vi.useFakeTimers({ toFake: ["Date"], now: resumeAt });
+    const rpcTime = method === "resume" ? state.resumeAt : method === "start" ? state.startAt : undefined;
+    if (rpcTime !== undefined) vi.useFakeTimers({ toFake: ["Date"], now: rpcTime });
     try {
       // Keep a test-side record of the real packets crossing the RPC bridge.
       // The page receives only the reply authorized for the current operation.
       const reply = await (rpc[method as keyof typeof rpc] as (arg: unknown) => Promise<unknown>)(input);
       if (method === "open" && state.missingLessons) return { ...(reply as object), lessons: [] };
-      if (method === "open" && state.oldRelease) return { ...(reply as object), treatmentMockVersion: undefined, sdMockVersion: undefined, outlineMockVersion: undefined };
+      if (method === "open" && state.oldRelease) return { ...(reply as object), treatmentMockVersion: undefined, sdMockVersion: undefined, outlineMockVersion: undefined, nyMockVersion: undefined };
       if (method === "start" || method === "resume") state.attempts.push(reply as Attempt);
       if (method === "claimTransfer") state.attempts.push((reply as { active: Attempt }).active);
       if (method === "finish") state.answers = (input as Parameters<Caller["finish"]>[0]).answers;
       if (method === "finish" || method === "review") state.reports.push(reply as Report);
       return reply;
     } catch (error) { return { failure: (error as { code?: string }).code }; }
-    finally { if (resumeAt !== undefined) vi.useRealTimers(); }
+    finally { if (rpcTime !== undefined) vi.useRealTimers(); }
   });
   const origin = "https://course.example.test";
   await page.route("**/*", r => r.request().isNavigationRequest() && r.request().url().startsWith(origin + "/us/wastewater/")
@@ -657,6 +657,28 @@ it.each(["treatment", "collection"] as const)("checks Wyoming %s grade choices a
   });
 }, 30000);
 
+it.each([390, 1280])("links Massachusetts collection lessons to the selected regional grade at %ipx", async width => {
+  await learnerFixture(async (page, open, state) => {
+    grants = ["us-ww-collection"];
+    state.studentEmail = "operator@example.test";
+    await page.setViewportSize({ width, height: 840 });
+    await open("/us/wastewater/collection?state=MA&tab=mock&grade=III&token=discard");
+    const picker = page.getByRole("combobox", { name: "Massachusetts practice exam" });
+    expect(await picker.inputValue()).toBe("III");
+    const guidance = page.locator("#ww-treatment-guidance");
+    expect(await guidance.innerText()).toContain("voluntary regional collection");
+    expect(await guidance.innerText()).not.toContain("municipal treatment");
+    await page.getByRole("button", { name: "Notes", exact: true }).click();
+    await page.locator(".section-notes-card").nth(4).click();
+    const lab = await page.getByRole("link", { name: /Explore the 3D process lab/ }).getAttribute("href");
+    expect(Object.fromEntries(new URL(lab!, page.url()).searchParams)).toEqual({
+      country: "US", state: "MA", stream: "wastewater-collection", course: "us-ww-collection",
+      editionGrade: "III", unit: "lift", plant: "sewer",
+    });
+    expect(state.attempts).toHaveLength(0);
+  });
+}, 30000);
+
 it("explains the unallocated NEWEA Grade III percentage in collection", async () => {
   await learnerFixture(async (page, open, state) => {
     grants = ["us-ww-collection"];
@@ -695,6 +717,8 @@ it.each(treatmentCases)("opens %s treatment grade %s with the correct scored for
     state.studentEmail = "operator@example.test";
     await button("Try again").click();
     expect(await picker.inputValue()).toBe(grade);
+    expect(await page.locator('.ww-review-links a[href^="/us/courses"]').getAttribute("href"))
+      .toBe(`/us/courses?state=${code}&stream=wastewater-treatment&editionGrade=${grade}#free-study`);
     expect(await picker.locator("option:checked").innerText()).toContain(label);
     expect(await page.locator(".practice-session-stats strong").allInnerTexts())
       .toEqual([String(questions), "3 hr", percent + "%"]);
@@ -980,6 +1004,21 @@ it("filters verified practice by grade, topic and calculations without mixing in
     await focus.selectOption("1");
     expect(await focus.locator("option:checked").textContent()).toContain("Process control");
     await focus.selectOption("math");
+    // Returning from a calculator rechecks paid access and remounts the workspace.
+    await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+    expect(await focus.inputValue()).toBe("math");
+    expect(await grade.inputValue()).toBe("3A");
+    const path = wastewaterStudyHref("treatment", "NY") + "&tab=practice&grade=";
+    expect(await page.getByRole("link", { name: "My account", exact: true }).getAttribute("href"))
+      .toBe("/account?next=" + encodeURIComponent(path + "3A"));
+    await open(path + "3");
+    expect(await focus.inputValue()).toBe("all");
+    state.studentEmail = "other@example.test";
+    await open(path + "3A");
+    expect(await focus.inputValue()).toBe("all");
+    state.studentEmail = "operator@example.test";
+    await open(path + "3A");
+    expect(await focus.inputValue()).toBe("math");
     const pool = banks["us-ww-ny-treatment"]!.practice;
     const calculation = pool.find(q => q.calculation && q.area !== "1")!;
     await page.getByText(calculation.stem, { exact: false }).first().waitFor();
@@ -1092,3 +1131,250 @@ it("keeps New Hampshire matching, math and essays separate from the signed treat
     expect(await toggle.count()).toBe(0);
   });
 }, 30000);
+
+it.each([390, 1280])("keeps New Hampshire responses through calculator switches only for the verified learner at %ipx", async width => {
+  await learnerFixture(async (page, open, state) => {
+    await page.setViewportSize({ width, height: 850 });
+    grants = ["us-ww-treatment"];
+    state.studentEmail = "operator@example.test";
+    await open(wastewaterStudyHref("treatment", "NH") + "&tab=mock");
+    const toggle = page.getByText("New Hampshire · Practise the written questions", { exact: true });
+    const grade = page.getByLabel("Written practice grade");
+    const exercise = page.locator(".ww-written:visible");
+    const match = exercise.locator("select").first();
+    const math = exercise.getByRole("spinbutton");
+    const essay = exercise.getByRole("textbox");
+    const visibility = (hidden: boolean) => page.evaluate(value => {
+      Object.defineProperty(document, "hidden", { configurable: true, value });
+      document.dispatchEvent(new Event("visibilitychange"));
+    }, hidden);
+
+    await toggle.click();
+    await grade.selectOption("2");
+    const [term] = await match.selectOption({ index: 1 });
+    await math.fill("1.234");
+    await essay.fill("Synthetic Grade III draft");
+    await exercise.getByRole("button", { name: "Check written practice" }).click();
+    await grade.selectOption("3");
+    await essay.fill("Synthetic Grade IV draft");
+    const before = state.calls.length;
+    await visibility(true);
+    expect(await toggle.count()).toBe(0);
+    await visibility(false);
+    await grade.waitFor();
+    expect(state.calls.slice(before)).toEqual(["identity", "open"]);
+    expect(await grade.inputValue()).toBe("3");
+    expect(await essay.inputValue()).toBe("Synthetic Grade IV draft");
+    await grade.selectOption("2");
+    expect(await match.inputValue()).toBe(term);
+    expect(await math.inputValue()).toBe("1.234");
+    expect(await essay.inputValue()).toBe("Synthetic Grade III draft");
+    expect(await essay.isEditable()).toBe(false);
+    expect(await page.evaluate(() => JSON.stringify([localStorage, sessionStorage]))).not.toContain("Synthetic Grade");
+    expect(state.attempts).toHaveLength(0);
+    expect(state.reports).toHaveLength(0);
+
+    const refreshProfile = () => page.evaluate(() =>
+      window.dispatchEvent(new StorageEvent("storage", { key: "manus-runtime-user-info", newValue: null })));
+    const calls = state.calls.length;
+    await refreshProfile();
+    await toggle.waitFor();
+    expect(state.calls.slice(calls)).toEqual(["identity", "open"]);
+    expect(await grade.inputValue()).toBe("2");
+    expect(await essay.inputValue()).toBe("Synthetic Grade III draft");
+
+    state.studentEmail = "second@example.test";
+    if (width === 390) await refreshProfile();
+    else {
+      await visibility(true);
+      await visibility(false);
+    }
+    await toggle.click();
+    expect(await grade.inputValue()).toBe("0");
+    await grade.selectOption("2");
+    expect(await match.inputValue()).toBe("");
+    expect(await math.inputValue()).toBe("");
+    expect(await essay.inputValue()).toBe("");
+    await grade.selectOption("3");
+    expect(await essay.inputValue()).toBe("");
+  });
+}, 30000);
+
+it("clears New Hampshire responses after sign-out, failed checks, leaving the tab or starting a mock", async () => {
+  await learnerFixture(async (page, open, state) => {
+    grants = ["us-ww-treatment"];
+    state.studentEmail = "operator@example.test";
+    await open(wastewaterStudyHref("treatment", "NH") + "&tab=mock");
+    const toggle = page.getByText("New Hampshire · Practise the written questions", { exact: true });
+    const grade = page.getByLabel("Written practice grade");
+    const essay = page.locator(".ww-written:visible").getByRole("textbox");
+    const button = (name: string) => page.getByRole("button", { name, exact: true });
+    async function fresh() {
+      await toggle.click();
+      expect(await grade.inputValue()).toBe("0");
+      await grade.selectOption("2");
+      expect(await essay.inputValue()).toBe("");
+      await essay.fill("Temporary draft");
+    }
+    for (const reason of ["Sign in to open your course", "Check your Study Pass", "We couldn’t open your course"]) {
+      await fresh();
+      if (reason.startsWith("Sign")) state.studentEmail = null;
+      else if (reason.startsWith("Check")) grants = [];
+      else state.missingLessons = true;
+      await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+      await page.getByRole("heading", { name: reason }).waitFor();
+      expect(await toggle.count()).toBe(0);
+      state.studentEmail = "operator@example.test";
+      grants = ["us-ww-treatment"];
+      state.missingLessons = false;
+      await button("Try again").click();
+    }
+    await fresh();
+    await button("Notes").click();
+    await button("Mock Exam").click();
+    await fresh();
+    await button("Start three-hour mock now").click();
+    await checkActive(page, state, { questions: 100 });
+    await button("Discard saved mock…").click();
+    await button("Discard from tab").click();
+    await fresh();
+    expect(await page.evaluate(() => JSON.stringify([localStorage, sessionStorage]))).not.toContain("Temporary draft");
+  });
+}, 30000);
+
+it.each(["treatment", "collection"] as const)("recovers the active South Dakota %s full mock after an expired general exam", async stream => {
+  await learnerFixture(async (page, open, state) => {
+    const root = wastewaterStudyHref(stream, "SD") + "&tab=mock";
+    grants = [stream === "treatment" ? "us-ww-treatment" : "us-ww-collection"];
+    state.studentEmail = "operator@example.test";
+    const picker = page.getByRole("combobox", { name: "South Dakota practice exam" });
+    const button = (name: string) => page.getByRole("button", { name, exact: true });
+    await open(root + "&grade=general");
+    await button("Start three-hour mock now").click();
+    const general = await checkActive(page, state, { questions: 100 });
+    await page.getByRole("radio").first().check();
+    await open(root);
+    expect(await picker.inputValue()).toBe("general");
+    await picker.selectOption("all");
+    state.startAt = general.issuedAt + 5 * 60_000;
+    await button("Start three-hour mock now").click();
+    const full = await checkActive(page, state, { questions: 110 });
+    expect(full.deadline - general.deadline).toBe(5 * 60_000);
+    await page.getByRole("radio").nth(2).check();
+    await open(root);
+    expect(await picker.inputValue()).toBe("general");
+    state.resumeAt = general.deadline;
+    await button("Resume existing attempt").click();
+    await page.getByText(/This attempt has no score or review/).waitFor();
+    await open(root);
+    expect(await picker.inputValue()).toBe("all");
+    await button("Resume existing attempt").click();
+    const resumed = await checkActive(page, state, { questions: 110 }, 1);
+    expect(resumed.ticket === full.ticket).toBe(true);
+    expect(resumed.deadline).toBe(full.deadline);
+    expect(await page.getByRole("radio").nth(2).isChecked()).toBe(true);
+    await open(root + "&grade=general");
+    expect(await picker.inputValue()).toBe("general");
+    await page.getByText(/This attempt has no score or review/).waitFor();
+    expect(await button("Resume existing attempt").count()).toBe(0);
+    expect(state.calls.filter(x => x === "start")).toHaveLength(2);
+    expect(state.reports).toHaveLength(0);
+  });
+}, 35000);
+
+it.each([["treatment", "3A"], ["collection", "4"]] as const)(
+  "keeps the New York %s grade on the signed-out study pass link", async (stream, grade) => {
+    await learnerFixture(async (page, open, state) => {
+      await open(wastewaterStudyHref(stream, "NY") + "&tab=practice&grade=" + grade.toLowerCase() + "&token=ignored");
+      const pass = page.getByRole("link", { name: "View pass options" });
+      expect(await pass.getAttribute("href")).toBe("/us/courses?state=NY&stream=wastewater-" + stream
+        + "&usProduct=us-ww-" + stream + "&grade=" + grade + "#course-prices");
+      expect(state.calls).toEqual(["identity"]);
+    });
+  },
+);
+
+it("keeps the Massachusetts collection outline on the signed-out pass link", async () => {
+  await learnerFixture(async (page, open, state) => {
+    await open(wastewaterStudyHref("collection", "MA") + "&tab=mock&grade=III&token=ignored");
+    const pass = page.getByRole("link", { name: "View pass options" });
+    expect(await pass.getAttribute("href")).toBe("/us/courses?state=MA&stream=wastewater-collection&usProduct=us-ww-collection&grade=III#course-prices");
+    expect(state.calls).toEqual(["identity"]);
+  });
+});
+
+it.each(["treatment", "collection"] as const)("waits for a valid New York %s choice before showing a timed mock", async stream => {
+  await learnerFixture(async (page, open, state) => {
+    await page.setViewportSize({ width: stream === "treatment" ? 390 : 1280, height: 840 });
+    const root = wastewaterStudyHref(stream, "NY") + "&tab=mock";
+    const valid = stream === "treatment" ? "3A" : "3";
+    const stale = stream === "treatment" ? "5" : "3A";
+    const picker = page.getByRole("combobox", { name: "New York practice exam" });
+    const stats = page.locator(".practice-session-stats strong");
+    const start = page.getByRole("button", { name: "Start three-hour mock now" });
+    grants = ["us-ww-" + stream];
+    state.studentEmail = "operator@example.test";
+    for (const grade of [stale, valid + "&grade=" + valid, "", valid]) {
+      state.oldRelease = grade === valid;
+      await open(root + "&grade=" + grade);
+      await picker.waitFor();
+      expect(await start.count()).toBe(0);
+      expect(await stats.count()).toBe(0);
+      expect(await picker.inputValue()).toBe("unavailable");
+      expect(await picker.getAttribute("aria-invalid")).toBe("true");
+      expect(await picker.locator('option[value="' + valid + '"]').count()).toBe(state.oldRelease ? 0 : 1);
+      if (!state.oldRelease) {
+        await picker.selectOption(valid);
+        await start.waitFor();
+        expect(await stats.allTextContents()).toEqual(["110", "3 hr", "70%"]);
+      }
+      await picker.selectOption("");
+      await start.waitFor();
+      expect(new URL(page.url()).searchParams.has("grade")).toBe(false);
+      expect(await stats.allTextContents()).toEqual(["100", "3 hr", "70%"]);
+    }
+    expect(state.attempts).toHaveLength(0);
+    grants = [];
+    state.studentEmail = null;
+    await open(root + "&grade=" + stale);
+    await page.getByText(/This grade link is unavailable/).waitFor();
+  });
+}, 25000);
+
+it("distinguishes the length of the general mock from the size of its question pool", async () => {
+  await learnerFixture(async (page, open, state) => {
+    grants = ["us-ww-treatment"];
+    state.studentEmail = "operator@example.test";
+    const root = wastewaterStudyHref("treatment", "NY") + "&tab=notes";
+    const intro = page.locator(".section-notes-intro");
+    await open(root);
+    expect(await intro.innerText()).toContain("draws 100 questions from a separate pool of 104");
+    await open(root + "&grade=2A");
+    expect(await intro.innerText()).toContain("110 questions");
+    await open(root + "&grade=5");
+    expect(await intro.innerText()).toContain("Choose an available exam");
+    expect(state.attempts).toHaveLength(0);
+  });
+}, 20000);
+
+it("reopens a Maryland 5A attempt after returning to practice from the guide", async () => {
+  await learnerFixture(async (page, open, state) => {
+    grants = ["us-ww-treatment"];
+    state.studentEmail = "operator@example.test";
+    const button = (name: string) => page.getByRole("button", { name, exact: true });
+    const root = wastewaterStudyHref("treatment", "MD");
+    await open(root + "&tab=mock&grade=5A");
+    await button("Start three-hour mock now").click();
+    const started = await checkActive(page, state, { questions: 125 });
+    await page.getByRole("radio").nth(1).check();
+    await open(root + "&tab=practice&grade=5A");
+    await button("Mock Exam").click();
+    expect(await page.getByRole("combobox", { name: /practice exam/ }).inputValue()).toBe("5A");
+    await button("Resume existing attempt").click();
+    const resumed = await checkActive(page, state, { questions: 125 }, 1);
+    expect(resumed.ticket).toBe(started.ticket);
+    expect(resumed.deadline).toBe(started.deadline);
+    expect(await page.getByRole("radio").nth(1).isChecked()).toBe(true);
+    expect(state.calls.filter(method => method === "start")).toHaveLength(1);
+  });
+});

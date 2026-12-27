@@ -5,9 +5,9 @@ import { resolve } from "node:path";
 import postcss from "postcss";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const state = vi.hoisted(() => ({ missedCount: 0 }));
+const state = vi.hoisted(() => ({ missedCount: 0, search: "?province=ON" }));
 vi.mock("wouter", () => ({
-  useSearch: () => "?province=ON",
+  useSearch: () => state.search,
   Link: ({ href, children, ...props }: any) => React.createElement("a", { href, ...props }, children),
 }));
 vi.mock("@/lib/trpc", () => ({ trpc: {
@@ -46,7 +46,7 @@ function render(overrides: Partial<QuizShellProps> = {}) {
 }
 const css = (file: string) => postcss.parse(readFileSync(resolve(process.cwd(), `client/src/components/${file}`), "utf8"));
 
-beforeEach(() => { state.missedCount = 0; vi.stubGlobal("React", React); });
+beforeEach(() => { state.search = "?province=ON"; state.missedCount = 0; vi.stubGlobal("React", React); });
 afterEach(() => { vi.unstubAllGlobals(); });
 
 describe("shared desktop quiz layout", () => {
@@ -196,6 +196,22 @@ describe("the practice feedback sequence", () => {
     const rotations: string[] = [];
     styles.walkRules(rule => { if (rule.selector.includes(".practice-misses[open]")) rotations.push(rule.selector); });
     expect(rotations).toEqual([".practice-misses[open] > summary > svg"]);
+  });
+
+  it.each([
+    ["wpi-class2-water-coll", "province=ON", "?province=ON"],
+    ["wpi-class2-water-coll", "province=AB", "?province=AB"],
+    ["wpi-class2-water-dist", "country=CA", "?country=CA"],
+    ["wpi-class2-water-dist", "country=US&state=MO&province=NS", "?province=NS"],
+    ["wpi-class2-water-dist", "country=US&state=MO", "?country=US&amp;state=MO"],
+    ["class1-water", "province=AB", ""],
+  ])("retains only the selected market on the mock link after %s practice for %s", (key, search, expected) => {
+    state.search = "?" + search + "&token=drop&next=/other";
+    const html = render({
+      current: null, currentPath: "/" + key, examType: key, mockExamHref: "/" + key + "-mock",
+      correctCount: 1, history: [{ module: "Pumps", correct: true }],
+    });
+    expect(html).toContain(`href="/${key}-mock${expected}"`);
   });
 
   it("keeps the review, unanswered tally, and feedback action in French", () => {

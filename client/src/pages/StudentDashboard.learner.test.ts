@@ -4,9 +4,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
+  planPending: false, planError: false,
   search: "course=class1-water", tutorError: false, tutorRows: [] as any[],
   revision: [] as unknown[], countdown: null as unknown,
-  view: "progress", plan: undefined as unknown,
+  view: "progress", plan: undefined as unknown, activation: undefined as unknown,
   planQuery: vi.fn(), revisionQuery: vi.fn(), topicQuery: vi.fn(), activationQuery: vi.fn(), focus: "oit", requests: [] as string[],
 }));
 vi.mock("react", async importOriginal => {
@@ -44,13 +45,14 @@ vi.mock("@/lib/trpc", () => ({
               state.topicQuery(input);
               data = { topics: [{ name: "Pumps & Flow / Safety?", status: "weak", accuracy: 25 }], weakTopics: [], strongTopics: [] };
             }
-            if (namespace === "activation" && options?.enabled !== false) state.activationQuery(input);
+            if (namespace === "activation" && options?.enabled !== false) { state.activationQuery(input); data = state.activation; }
             if (procedure === "studyFocus") data = { courseKey: state.focus };
             if (procedure === "studyPlan") { state.planQuery(input); data = state.plan; }
             if (procedure === "revisionPlan") { state.revisionQuery(input); data = state.revision; }
             if (procedure === "examCountdown") data = state.countdown;
             if (procedure === "aiSessionHistory") data = state.tutorRows;
             if (["dailyActivity", "recentSessions", "courseBreakdown", "difficultyBreakdown"].includes(String(procedure))) data = [];
+            if (procedure === "studyPlan") return { data, isLoading: state.planPending, isError: state.planError };
             return { data, isLoading: false, isError: procedure === "aiSessionHistory" && state.tutorError, refetch: vi.fn() };
           },
           useMutation: () => ({ mutate: vi.fn(), mutateAsync: vi.fn(), isPending: false }),
@@ -66,9 +68,12 @@ const render = () => renderToStaticMarkup(createElement(StudentDashboard));
 
 beforeEach(() => {
   vi.stubGlobal("React", React);
+  state.planPending = false;
+  state.planError = false;
   state.search = "course=class1-water";
   state.view = "progress";
   state.plan = undefined;
+  state.activation = undefined;
   state.countdown = null;
   state.revision = [];
   state.tutorError = false;
@@ -107,6 +112,78 @@ describe("learner dashboard scoped practice and history", () => {
       expect(study).not.toContain(`href="/${key}-mock"`);
     },
   );
+
+  it.each([
+    ["MD", "abc-water-treatment"], ["NH", "abc-water-treatment"],
+    ["NH", "abc-water-distribution"], ["VA", "abc-water-distribution"],
+    ["TX", "tx-wastewater-a"], ["TX", "tx-water-b-distribution"],
+    ["NY", "ny-water-treatment"], ["NY", "ny-water-distribution"],
+  ])("keeps the %s selection through %s dashboard recommendations and review", (code, key) => {
+    const course = "/us/practice/" + key;
+    const market = "country=US&amp;state=" + code;
+    state.search = "course=" + key + "&country=US&state=" + code + "&token=drop";
+    state.plan = { examType: key, hasData: true, totalMissed: 1, recommendations: [
+      { type: "missed_review", title: "Missed", action: "Review", actionHref: course + "?mode=missed" },
+    ] };
+    state.view = "study";
+    const study = render();
+    expect(study).toContain('href="' + course + '?mode=missed&amp;' + market + '">Next action');
+    expect(study).toContain('href="/us/mock/' + key + '?' + market + '"');
+    state.view = "progress";
+    expect(render()).toContain('href="' + course + '?topic=Pumps+%26+Flow+%2F+Safety%3F&amp;' + market + '"');
+  });
+
+  it.each(["country=US&state=NY", "country=US&state=TX&state=NY", "country=US&state=TX&province=ON"])(
+    "never carries a conflicting selection into Texas practice or its revision plan for %s", query => {
+      const key = "tx-water-b-distribution";
+      state.search = "course=" + key + "&" + query;
+      state.revision = [{ topic: "Practice", concept: "topic", due: true, first: 1, right: 0, mockMisses: 1 }];
+      state.plan = { examType: key, hasData: true, totalMissed: 1, recommendations: [
+        { type: "missed_review", title: "Missed", action: "Review", actionHref: "/us/practice/" + key + "?mode=missed" },
+      ] };
+      const study = render();
+      expect(study).toContain('href="/us/practice/' + key + '?mode=missed"');
+      expect(study).toContain('href="/us/practice/' + key + '?mode=missed&amp;revision=mock"');
+      expect(study).not.toMatch(/href="\/us\/(?:mock|practice)\/tx-water-b-distribution[^"]*state=/);
+    });
+
+  it.each([
+    "country=US&state=VA", "country=US&state=MD&state=NH",
+    "country=CA&state=MD", "country=US&state=MD&province=NS", "state=MD",
+  ])("does not attach a conflicting state to an ABC treatment recommendation for %s", query => {
+    const key = "abc-water-treatment";
+    state.search = "course=" + key + "&" + query;
+    state.plan = { examType: key, hasData: true, totalMissed: 1, recommendations: [] };
+    state.view = "study";
+    expect(render()).toContain('href="/us/mock/abc-water-treatment"');
+    expect(render()).toContain('href="/us/practice/abc-water-treatment?mode=missed"');
+  });
+
+  it.each([
+    ["us-class1-water", "HI"], ["us-class1-water-dist", "SD"],
+  ])("preserves %s history while restricting actions to the available practice pool", (key, code) => {
+    state.search = `course=${key}&country=US&state=${code}`;
+    const plan = { examType: key, hasData: true, totalMissed: 0, recommendations: [], availableWeakTopics: [] };
+    state.plan = plan;
+    const history = render();
+    expect(history).toContain("Pumps &amp; Flow / Safety?");
+    expect(history).not.toContain("?topic=");
+    expect(history).not.toContain("Open a course dashboard from My Courses");
+    state.view = "study";
+    expect(render()).not.toContain("mode=missed");
+    state.plan = { ...plan, totalMissed: 1, availableWeakTopics: ["Pumps & Flow / Safety?"] };
+    expect(render()).toContain(`href="/${key}?mode=missed&amp;country=US&amp;state=${code}"`);
+    state.view = "progress";
+    expect(render()).toContain(`href="/${key}?topic=Pumps+%26+Flow+%2F+Safety%3F&amp;country=US&amp;state=${code}"`);
+  });
+
+  it.each(["planPending", "planError"] as const)("keeps topic history without advertising a review while %s", phase => {
+    state.search = "course=us-class1-water&country=US&state=HI";
+    state[phase] = true;
+    const history = render();
+    expect(history).toContain("Pumps &amp; Flow / Safety?");
+    expect(history).not.toContain("?topic=");
+  });
 
   it.each(["", "&country=US", "&country=US&state=NV", "&country=US&state=OR&state=NV"])(
     "leaves the ordinary Class I treatment mock unchanged without a matching state (%s)", search => {
@@ -150,6 +227,59 @@ describe("learner dashboard scoped practice and history", () => {
     expect(html).toContain(`href="${route}"`);
     expect(state.requests).toEqual(search ? ["dashboardAuth.me"] : ["dashboardAuth.me", "dashboard.studyFocus"]);
     expect(html).not.toMatch(/quick10|quiz|diagnostic/i);
+  });
+
+  it.each([
+    ["us-class1-water", "country=US&state=HI", "?country=US&amp;state=HI"],
+    ["us-class1-water-dist", "country=US&state=SD", "?country=US&amp;state=SD"],
+    ["wpi-class2-water-dist", "country=US&state=MO", "?country=US&amp;state=MO", "?country=US&amp;state=MO"],
+    ["wpi-class3-wastewater", "country=US&state=MO", "?country=US&amp;state=MO", "?country=US&amp;state=MO"],
+    ["abc-water-treatment", "country=US&state=MD", "?country=US&amp;state=MD"],
+    ["us-class1-water-dist", "country=US&state=MO", ""],
+    ["us-class1-water", "country=US&state=HI&state=MO", ""],
+    ["wpi-class2-water-dist", "province=AB", "?province=AB", "?province=AB"],
+    ["wpi-class2-water-dist", "country=US&state=MO&province=NS", "?province=NS", "?province=NS"],
+    ["class1-water", "country=US&state=MO", ""],
+    ["wpi-class1-water-coll", "country=CA", "?country=CA", "?country=CA"],
+    ["wpi-class2-water-dist", "country=US&state=MO&state=HI", ""],
+    ["wpi-class2-water-dist", "province=AB&province=BC", ""],
+    ["wpi-class2-water-dist", "country=US&state=MO&province=AB", ""],
+    ["us-class1-water", "province=NS", ""],
+  ])("retains only the matching study selection through setup for %s (%s)", (courseKey, query, suffix, canadianSuffix = "") => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2027-01-01T06:00:00Z"));
+    vi.stubGlobal("window", { location: { host: "echelonpass.com", hostname: "echelonpass.com" } });
+    try {
+      state.search = `course=${courseKey}&${query}&token=drop&next=/other`;
+      state.activation = { course: { courseKey }, status: "not_started" };
+      const path = "/activate/" + courseKey;
+      state.plan = { examType: courseKey, hasData: false, totalMissed: 0,
+        recommendations: [{ type: "start_practicing", title: "Diagnostic", actionHref: path }] };
+      state.view = "study";
+      const study = render();
+      expect(study).toContain(`href="${path}${suffix}">Next action`);
+      expect(study).toContain(`href="${path}${suffix}" style=`);
+      state.view = "progress";
+      expect(render()).toContain(`href="${path}${suffix}" style=`);
+      vi.stubGlobal("window", { location: { host: "echeloninstitute.ca", hostname: "echeloninstitute.ca" } });
+      state.view = "study";
+      const canadianPage = render();
+      expect(canadianPage).toContain(`href="${path}${canadianSuffix}">Next action`);
+      expect(canadianPage).toContain(`href="${path}${canadianSuffix}" style=`);
+      state.view = "progress";
+      expect(render()).toContain(`href="${path}${canadianSuffix}" style=`);
+    } finally {
+      vi.useRealTimers();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it.each(["province=AB", "country=CA"])("keeps shared collection mock links Canadian for %s", selection => {
+    const key = "wpi-class2-water-coll";
+    state.search = "course=" + key + "&" + selection + "&token=drop";
+    state.view = "study";
+    state.plan = { examType: key, hasData: true, totalMissed: 0, recommendations: [] };
+    expect(render()).toContain('href="/' + key + '-mock?' + selection + '"');
   });
 
   it("requests activation only for the focused quiz on a mixed account", () => {

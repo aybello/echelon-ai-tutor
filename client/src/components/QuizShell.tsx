@@ -25,7 +25,7 @@ import PracticeVisualGuide from "./PracticeVisualGuide";
 import { PracticeResults } from "./PracticeResults";
 import { localeForCourse, studyText, type StudyStringKey } from "@shared/studyLocale";
 import { StudyLocaleProvider } from "@/lib/studyLocale";
-import { buildPricingHref, funnelProvince, usCoursePassHref } from "@shared/funnelNavigation";
+import { buildPricingHref, funnelProvince, practiceHref, usCoursePassHref } from "@shared/funnelNavigation";
 import UsQuizOffer from "@/components/UsQuizOffer";
 import { equipmentCourse, lessonLink, planLink } from "@shared/equipmentStudy";
 import { useUSExamSchedule } from "@/hooks/useUSExamSchedule";
@@ -667,7 +667,7 @@ export default function QuizShell({
         <PracticeResults history={history} correctCount={correctCount} wrongCount={wrongCount} courseLabel={courseLabel}
           renderQuestionSupplement={renderQuestionSupplement}
           onRestart={onResetSession}
-          mockHref={mockExamHref ? withUSStudyContext(mockExamHref, canonicalCourse?.courseKey, search) : undefined}
+          mockHref={mockExamHref ? practiceHref(mockExamHref, canonicalCourse?.courseKey, search) : undefined}
           onFeedback={examType && history.length >= FEEDBACK_MIN_QUESTIONS ? () => setShowSessionFeedback(true) : undefined}>
             {studySession?.results}
             {revisionReturn && <a className="inline-flex min-h-11 items-center font-semibold text-blue-800 underline" href={revisionReturn}>{locale === "fr" ? "Retour au plan de révision" : "Back to revision plan"}</a>}

@@ -14,7 +14,7 @@ import {
   type PathKey,
   type UnitId,
 } from "../../../shared/processLab";
-import { supplyGuideContext } from "./guideNavigation";
+import { combinedQuizContext, guideEditionGrade, supplyGuideContext } from "./guideNavigation";
 import type { GuideId } from "./guideRegistry";
 
 export const guideSteps: Partial<Record<UnitId, [GuideId, string]>> = {
@@ -155,6 +155,8 @@ export function labLink(search: string, options: LabOptions = {}): string {
       params.set("stream", track);
     }
   }
+  const editionGrade = guideEditionGrade(active?.courseKey, search);
+  if (editionGrade) params.set("editionGrade", editionGrade);
   if (options.fromCommand) params.set("fromCommand", "1");
   const stream =
     active?.courseKey === "oit-ww"
@@ -191,7 +193,7 @@ export function practiceLabLink(
   path: string,
   topic?: string
 ) {
-  const supply = supplyGuideContext(course?.courseKey, search);
+  const supply = combinedQuizContext(course, path, search, typeof window === "undefined" ? undefined : window.location.hostname);
   let track = supply?.stream ?? course?.track;
   const guide = path === "/us/courses";
   if (!track && guide) {
@@ -236,7 +238,7 @@ export function practiceLabLink(
     // for the return link even when the related equipment is in the other lab.
     if (!unit && supply) unit = drinkingWaterUnit(label, !distribution);
   }
-  return labLink(search, {
+  return labLink(supply ? new URLSearchParams(supply).toString() : search, {
     ...target,
     unit,
     course: course?.courseKey,

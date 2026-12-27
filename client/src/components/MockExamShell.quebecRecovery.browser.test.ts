@@ -22,7 +22,7 @@ const modules: Record<string, string> = {
     export const trpc={useUtils:()=>({client:{exam:{recoverMock:{query:async input=>{
       if(input.sessionToken!=='signed-'+input.accessToken)throw Error('Wrong owner');
       const saved=JSON.parse(sessionStorage.getItem(Object.keys(sessionStorage).find(key=>key.startsWith('echelon.mock.v1:'))));
-      return {mode:'owned',sessionId:saved.sessionId,examType:window.course,courseKey:window.course,region:window.course==='us-class1-water'?'HI':undefined,extended:false,
+      return {mode:'owned',sessionId:saved.sessionId,examType:window.course,courseKey:window.course,region:window.course==='us-class1-water'?'HI':window.course==='wpi-class2-water-coll'?'AZ':undefined,extended:false,
         deadline:saved.deadline,preview:false,questionNums:[71],questions:null};
     }}},stripe:{checkAccess:{query:async input=>{const token=input.accessToken;const allowed=token==='restore-a'||token==='restore-b';window.accessCalls.push({input});return {hasAccess:allowed,recoveryOwner:allowed?(token==='restore-a'?'a'.repeat(64):'b'.repeat(64)):undefined};}}}}}),stripe:{checkAccess:{useQuery:(input,options)=>{
       const token=input.accessToken;const allowed=options.enabled&&(token==='restore-a'||token==='restore-b');
@@ -65,18 +65,26 @@ async function start(page: Page) {
 describe("Verified-owner paid mock draft recovery", { timeout: 15000 }, () => {
   it.each([
     ["us-class1-water", "HI"],
+    ["wpi-class2-water-coll", "AZ"],
+    ["wpi-class4-wastewater", "AZ"],
+    ["wpi-class4-wastewater", "OR"],
+    ["wpi-class4-wastewater", "NV"],
+    ["wpi-class2-water", "AB"],
+    ["ny-water-treatment", "NY"],
     ["us-texas-class-d-water", "TX"],
     ["mn-water-supply", "MN"],
+    ["abc-water-treatment", "MD"],
     ["abc-water-distribution", "NH"],
     ["il-water-supply", "IL"],
     ["ks-water-supply", "KS"],
   ])("keeps a restored %s pass separate from anonymous drafts and other owners", async (course, state) => {
     const { page, errors } = await mount(course);
     try {
-      await page.goto(`https://mock-owner.echelon.test/${course}-mock?country=US&state=${state}`);
+      const search = state === "AB" ? "province=AB" : "country=US&state=" + state;
+      await page.goto(`https://mock-owner.echelon.test/${course}-mock?${search}`);
       await page.addScriptTag({ content: script });
       await start(page);
-      const prefix = course + (state === "HI" ? ":HI:" : ":");
+      const prefix = course + (["HI", "AZ", "OR", "NV"].includes(state) ? ":" + state + ":" : ":");
       await page.waitForFunction(key => !!sessionStorage.getItem(key), "echelon.mock.v1:" + prefix + "a".repeat(64));
       expect(await page.evaluate(() => Object.keys(sessionStorage).some(key => key.endsWith(":guest")))).toBe(false);
       await page.reload();

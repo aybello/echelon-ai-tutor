@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { courseProvinceHref, signInHref, usCoursePassHref } from "@shared/funnelNavigation";
+import { buildPricingHref, courseProvinceHref, signInHref, usCoursePassHref } from "@shared/funnelNavigation";
 import { getStateByCode, usCatalogueCourses, usCourseHref } from "@shared/usExamRouting";
 import { usCourseDetailHref } from "@shared/usStateSeo";
 import { ALL_PRODUCTS, PRODUCT_STUDY_PATHS } from "@shared/products";
@@ -19,6 +19,8 @@ vi.mock("@/lib/trpc", () => ({
   trpc: new Proxy({}, { get: (_target, namespace) => namespace === "useUtils" ? () => ({client:{}}) : new Proxy({}, { get: (_target, procedure) => ({
     useQuery: () => namespace === "stripe" && procedure === "getCommercialAvailability"
       ? { data: state.ready ? { products: state.products } : undefined, isLoading: !state.ready, isError: false }
+      : namespace === "stripe" && procedure === "checkAccess" && state.path === "/pricing" && state.isUS
+      ? { data: { hasAccess: false }, isLoading: false, isError: false }
       : { data: undefined, isLoading: false },
     useMutation: () => ({ mutate: vi.fn(), mutateAsync: vi.fn(), isPending: false }),
   }) }) }),
@@ -154,6 +156,27 @@ describe("rendered funnel navigation", () => {
     const next = new URL(href!, "https://echelon.example.test").searchParams.get("next")!;
     expect(otpSuccessDestination(sanitizeAccountNext(next), false))
       .toBe("/us/courses?state=TX&stream=water-distribution&usProduct=us-texas-class-d-water#course-prices");
+  });
+
+  it("returns a Texas Class D distribution learner to the same quiz from the signed-in price", () => {
+    const key = "us-texas-class-d-water";
+    const origin = "https://echelonpass.com";
+    const query = "country=US&state=TX&stream=water-distribution";
+    const link = new URL(buildPricingHref(key, null, query), origin);
+    vi.stubGlobal("window", { location: link });
+    state.path = link.pathname;
+    state.search = link.search.slice(1) + "&token=private";
+    state.isUS = true;
+    const html = render(SiteNav, { currentPath: state.path });
+    const href = html.match(/href="(\/account\?next=[^"]+)"/)?.[1];
+    expect(href).toBeTruthy();
+    const next = new URL(href!, origin).searchParams.get("next")!;
+    const returned = otpSuccessDestination(sanitizeAccountNext(next), false);
+    expect(returned).toBe(`/pricing?product=${key}&${query}`);
+    state.search = returned.split("?")[1];
+    const price = render(Pricing);
+    expect(price).toContain("Buy course pass · US$129");
+    expect(price).toContain(`href="/${key}?${query.replaceAll("&", "&amp;")}"`);
   });
 
   it.each(["IL", "KS", "MN"])("returns to the %s combined water preview and its distribution offer after sign-in", code => {

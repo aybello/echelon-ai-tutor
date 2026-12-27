@@ -85,3 +85,22 @@ it("preserves a New York grade on its own pass, including returns from the publi
     expect(usMarketingCatalogueHref("/courses/" + key, input + suffix, "echelonpass.com")).not.toContain("grade=");
   }
 });
+
+it("keeps one valid regional grade without cleaning a conflicting query into a new selection", () => {
+  const query = "state=MA&stream=wastewater-collection&grade=III";
+  expect(usMarketingCatalogueHref("/us/courses", query)).toBe("/us/courses?" + query);
+  for (const suffix of ["&country=CA", "&province=ON", "&grade=IV", "&usProduct=x&usProduct=x", "&usProduct=us-ww-treatment"]) {
+    expect(usMarketingCatalogueHref("/us/courses", query + suffix)).not.toContain("grade=");
+  }
+  expect(usMarketingCatalogueHref("/us/states/massachusetts", query + "&state=ME")).not.toContain("grade=");
+});
+
+it("keeps the mock hint in the same local guide and out of other state pages", () => {
+  const details = "stream=wastewater-treatment&editionGrade=5A";
+  const selection = "state=MD&" + details;
+  expect(usMarketingCatalogueHref("/us/courses", selection)).toBe("/us/courses?" + selection);
+  expect(usMarketingCatalogueHref("/us/states/maryland", details)).toBe("/us/courses?" + selection);
+  for (const suffix of ["&state=MA", "&stream=wastewater-collection", "&country=CA", "&province=ON", "&grade=5A", "&editionGrade=5A"]) {
+    expect(usMarketingCatalogueHref("/us/states/maryland", details + suffix)).not.toContain("editionGrade=");
+  }
+});

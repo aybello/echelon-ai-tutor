@@ -4,6 +4,7 @@ import { CalendarDays, Target, ArrowRight } from "lucide-react";
 import { examPreparation, type RevisionTopic } from "@shared/revisionPlan";
 import { lessonLink } from "@shared/equipmentStudy";
 import { dashboardStudyHref } from "@/lib/courseNavigation";
+import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 import { isSharedUSBank, withUSStudyContext } from "@shared/usStudyContext";
 import type { CourseEntry } from "@shared/courseRegistry";
 
@@ -41,7 +42,7 @@ export function RevisionPlan({ course, search, topics, days, misses, editDate, e
   misses: number; editDate?: () => void; error: boolean; retry: () => void;
 }) {
   const tr = useT();
-  const link = (path: string) => isSharedUSBank(course.questionBankKey)
+  const link = (path: string) => isSharedUSBank(course.questionBankKey) || statePracticeBank(course.courseKey)
     ? dashboardStudyHref(path, course, search, globalThis.window?.location?.host)
     : withUSStudyContext(path, course.courseKey, search);
   const mockMisses = topics.reduce((sum, row) => sum + row.mockMisses, 0);

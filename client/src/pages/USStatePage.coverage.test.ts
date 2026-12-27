@@ -212,3 +212,12 @@ it.each([
   slug = stateSlug;
   expect(render().split('id="exam-details"')[1]).toContain(guidance);
 });
+
+it("describes both response types on the Delaware wastewater card", () => {
+  slug = "delaware";
+  search = "stream=wastewater-treatment";
+  const scope = card(render(), "de-wastewater-treatment");
+  expect(scope).toContain("Level I, Level II or mixed practice");
+  expect(scope).toContain("Echelon sets the mix of 90 multiple-choice and 10 true or false questions");
+  expect(scope).toContain("Delaware tests each level separately");
+});

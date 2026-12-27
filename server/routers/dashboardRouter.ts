@@ -11,8 +11,7 @@ import { equipmentContext } from "../../shared/equipmentContext";
 import { publicProcedure, router } from "../_core/trpc";
 import { getDb } from "../db";
 import { readCourseLearnerProfile, readOverallLearnerActivity } from "../courseLearnerProfile";
-import { readPracticeReviewCounts, sharedBankReview } from "../practiceReviewEligibility";
-import { isSharedUSBank } from "../usSharedPractice";
+import { readPracticeReviewCounts, sharedBankReview, usesPracticeReviewPool } from "../practiceReviewEligibility";
 import { READINESS_MODEL_VERSION } from "../_core/readiness";
 import { questionAttempts, studentProfiles, aiChatSessions, examDates, questions, bookmarks, examOutcomes, examResults, userFeedback } from "../../drizzle/schema";
 import { and, eq, sql, desc, gte, lt, or, isNull } from "drizzle-orm";
@@ -746,7 +745,8 @@ export const dashboardRouter = router({
     }
     const focusedCourseKey = focusedCourse?.courseKey ?? null;
     let topicAccuracyMap: Record<string, { correct: number; total: number }> = {};
-    let weakTopics: string[] = [];
+    const weakTopics: string[] = [];
+    const reviewTopics: string[] = [];
 
     // Keep course history separated even where older rows use a bank key or legacy Class 1 stream.
     const identityWhere = attemptsWhere(userId, email);
@@ -757,21 +757,28 @@ export const dashboardRouter = router({
     }).from(questionAttempts).where(and(identityWhere, focusedAttemptWhere)).groupBy(questionAttempts.topic);
     for (const row of rows) {
       topicAccuracyMap[row.topic] = { correct: Number(row.correct), total: Number(row.total) };
-      if (Number(row.total) >= 5 && Number(row.correct) / Number(row.total) < 0.65) weakTopics.push(row.topic);
+      // Progress also shows weak topics with fewer than five attempts.
+      // Keep the five-attempt threshold for study recommendations.
+      if (Number(row.total) > 0 && Number(row.correct) / Number(row.total) < 0.65) {
+        reviewTopics.push(row.topic);
+        if (Number(row.total) >= 5) weakTopics.push(row.topic);
+      }
     }
 
     // The focused plan and the practice destination share exact eligibility.
     // Without a resolved course there is no unambiguous review destination.
     let totalMissed = 0, totalLowConf = 0, totalBookmarked = 0;
     let actionableTopics = weakTopics;
-    if (focusedCourse?.isActive && isSharedUSBank(focusedCourse.questionBankKey)) {
+    let availableWeakTopics: string[] | undefined;
+    if (focusedCourse && usesPracticeReviewPool(focusedCourse)) {
       const review = await sharedBankReview(db, { userId, email }, focusedCourse.courseKey, {
-        planTopics: weakTopics, usPractice: input?.usPractice, hasAccess: await resolveAccessForRequest(ctx, focusedCourse.courseKey),
+        planTopics: reviewTopics, usPractice: input?.usPractice, hasAccess: await resolveAccessForRequest(ctx, focusedCourse.courseKey),
       });
       totalMissed = review.missedIds.length;
       totalLowConf = review.totalLowConf;
       totalBookmarked = review.totalBookmarked;
       // Retain historical accuracy, but only link to topics the learner can practise now.
+      availableWeakTopics = reviewTopics.filter(topic => review.availableTopics.has(topic));
       actionableTopics = weakTopics.filter(topic => review.availableTopics.has(topic));
     } else {
       if (focusedCourseKey) {
@@ -844,6 +851,7 @@ export const dashboardRouter = router({
     recommendations.sort((a, b) => a.priority - b.priority);
     return {
       recommendations: recommendations.slice(0, 4), totalMissed, totalLowConf, totalBookmarked,
+      ...(availableWeakTopics && { availableWeakTopics }),
       hasData: totalAttempts > 0, examType: focusedCourseKey ?? examTypeFilter,
       latestMock: latestMock ? { score: latestMock.score, total: latestMock.total, createdAt: latestMock.createdAt } : null,
     };

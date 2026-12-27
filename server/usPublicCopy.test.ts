@@ -295,6 +295,15 @@ describe("US landing copy and shared presentation", () => {
   });
 });
 
+it("distinguishes California Grade I wastewater practice from the general mock", () => {
+  const meta = META_MAP.get("/courses/ca-wastewater-treatment-i")!;
+  const body = regionalPageMeta(meta, "echelonpass.com").bodyHtml!;
+  expect(body).toContain("45 true or false questions, 25 multiple-choice questions and 10 math problems");
+  expect(body).toContain("Choose Grade I to practice that format and the separate math requirement");
+  expect(body).toContain("General practice uses 80 equally weighted multiple-choice questions");
+  expect(body).not.toContain("every question is multiple choice");
+});
+
 it("identifies local grades and links the state course on the initial state page", () => {
   const page = (slug: string) => STATIC_PAGE_META.find(candidate => candidate.path === "/us/states/" + slug)?.bodyHtml;
   expect(page("virginia")).toContain("<strong>Class 1</strong> · WPI Class IV Wastewater Treatment");

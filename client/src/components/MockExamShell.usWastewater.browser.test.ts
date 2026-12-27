@@ -23,7 +23,7 @@ const modules: Record<string, string> = {
   "@/lib/trpc": `
     const reset=()=>{};
     export const trpc={
-      useUtils:()=>({client:{exam:{transferMock:{mutate:input=>window.transfer(input)},recoverMock:{query:input=>window.recover(input)}},stripe:{checkAccess:{query:async()=>({hasAccess:true,recoveryOwner:'a'.repeat(64)})}},pennsylvaniaSession:{available:{mutate:async()=>({owner:'a'.repeat(64),tests:['water','filtration']})}}}}),
+      useUtils:()=>({client:{exam:{transferMock:{mutate:input=>window.transfer(input)},recoverMock:{query:async input=>{await window.pauseRecovery?.();return window.recover(input)}}},stripe:{checkAccess:{query:async()=>({hasAccess:true,recoveryOwner:'a'.repeat(64)})}},pennsylvaniaSession:{available:{mutate:async()=>({owner:'a'.repeat(64),tests:['water','filtration']})}}}}),
       stripe:{checkAccess:{useQuery:()=>({data:{hasAccess:true}})}},
       exam:{
         startMock:{useMutation:()=>({reset,mutateAsync:input=>window.start(input,Date.now())})},
@@ -44,7 +44,10 @@ beforeAll(async () => {
     { page: "UsClass1WaterDistMockExam", path: "/us-class1-water-dist-mock" },
     { page: "UsTexasClassDMockExam", path: "/us-texas-class-d-water-mock" },
   );
+  // Send the production bundle to each fresh browser context without
+  // transferring several extra megabytes before every navigation.
   const bundle = await build({
+    minify: true,
     bundle: true, write: false, format: "iife", jsx: "automatic", outfile: "fixture.js",
     define: { "process.env.NODE_ENV": '"production"' },
     loader: { ".woff": "dataurl", ".woff2": "dataurl", ".ttf": "dataurl" },
@@ -99,6 +102,7 @@ type Format = ReturnType<typeof format> & {
 };
 type RecoveryReceipt = { owner: string | null; sessionId: string; examType: string; courseKey: string;
   municipalGrade?: string; region?: string; extended?: boolean; deadline: number; preview?: boolean;
+  wisconsinThreshold?: 0.75; delawareThreshold?: 0.75;
   questionNums: number[]; questions?: unknown[] | null };
 async function fixture(settings: (input: Start) => Format, run: (p: Page, starts: Start[], submits: Submit[], receipts: Map<string, RecoveryReceipt>, sessions: Map<string, Format>) => Promise<void>) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
@@ -137,6 +141,8 @@ async function fixture(settings: (input: Start) => Format, run: (p: Page, starts
       sessions.set(token, spec);
       receipts.set(token, { owner: await page.evaluate(() => localStorage.getItem("fixture-email") || "learner@example.test"),
         sessionId: "mock-" + id, examType: input.courseKey, courseKey: input.courseKey, municipalGrade: input.municipalGrade,
+        wisconsinThreshold: spec.percent === 75 && input.courseKey.startsWith("wi-") ? 0.75 : undefined,
+        delawareThreshold: spec.percent === 75 && input.courseKey.startsWith("de-") ? 0.75 : undefined,
         region: input.studyState, extended: input.extendedPractice, deadline: now + duration * 1000,
         questionNums: Array.from({ length: spec.count }, (_, i) => questionId(i)) });
       return transferable = { transferable:true, sessionId: "mock-" + id, token, examType: input.courseKey, preview: false, uses2025Blueprint: spec.uses2025Blueprint,
@@ -208,6 +214,28 @@ async function start(page: Page, { count, hours, percent, scored, california }: 
   expect(labels).toEqual(Array.from({ length: count }, (_, i) => "Question " + (i + 1) + ", unanswered"));
   expect(await page.locator("body").innerText()).not.toMatch(/unscored|excluded from|explanation for/i);
 }
+
+it.each([
+  ["province=AB", "province=AB"],
+  ["country=CA", "country=CA"],
+  ["country=US&state=AZ&province=NS", "province=NS"],
+  ["country=US&state=AZ", "country=US&state=AZ"],
+])("retains only the selected market on shared collection mock return links for %s", async (search, expected) => {
+  const key = "wpi-class2-water-coll";
+  const spec = format(expected.includes("state=AZ") ? 110 : 100);
+  await fixture(() => spec, async (page, starts) => {
+    await page.goto(url(key) + "?" + search + "&token=drop");
+    const target = "/" + key + "?" + expected;
+    expect(await page.locator('a[href^="/wpi-class2-water-coll"]').last().getAttribute("href")).toBe(target);
+    await start(page, spec);
+    expect(starts).toEqual([{ courseKey: key, ...(spec.count === 110 && { studyState: "AZ", usPractice: true }) }]);
+    // The fixture bundles the mock routes only. Capture the real outbound
+    // navigation without booting the entire mock bundle on the practice page.
+    await page.route(origin + target, route => route.fulfill({ contentType: "text/html", body: "<main>Practice</main>" }));
+    await page.locator(".mes-active-bar button").first().click();
+    await page.waitForURL(origin + target);
+  });
+});
 
 const wpi = (grade: number, course: string) => "wpi-class" + grade + "-" + course;
 it.each([
@@ -405,6 +433,126 @@ it.each(["focus", "pageshow"])("updates the open Missouri mock setup on %s befor
   });
 });
 
+it("does not issue a second mock while checking a saved Hawaii attempt", async () => {
+  await fixture(() => format(110), async (page, starts) => {
+    await page.goto(url("us-class1-water", "HI"));
+    await start(page, format(110));
+    await page.getByRole("button", { name: /Alpha/ }).click();
+    await page.addInitScript(() => {
+      const win = window as Window & { pauseRecovery?: () => Promise<void>; allowRecovery?: () => void };
+      win.pauseRecovery = () => new Promise<void>(resolve => { win.allowRecovery = resolve; });
+    });
+    await page.reload();
+    await page.waitForFunction(() => "allowRecovery" in window);
+    expect(await page.locator(".mes-start-button").isDisabled()).toBe(true);
+    await page.evaluate(() => {
+      const resume = (window as Window & { allowRecovery?: () => void }).allowRecovery;
+      if (!resume) throw new Error("Recovery did not start");
+      resume();
+    });
+    await page.getByText("Practice item 1", { exact: true }).waitFor();
+    expect(await page.getByRole("button", { name: /Alpha/ }).getAttribute("aria-pressed")).toBe("true");
+    expect(starts).toHaveLength(1);
+  });
+});
+
+it.each([
+  [390, "offline"],
+  [1280, "server"],
+] as const)("protects the original draft at %i px when recovery fails (%s)", async (width, failure) => {
+  await fixture(() => format(110), async (page, starts, submits) => {
+    await page.setViewportSize({ width, height: 844 });
+    const now = Date.now();
+    await page.clock.setFixedTime(new Date(now));
+    await page.goto(url("us-class1-water", "HI"));
+    await start(page, format(110));
+    await page.getByRole("button", { name: /Bravo/ }).click();
+    const draft = () => page.evaluate(() => sessionStorage.getItem(
+      Object.keys(sessionStorage).find(k => k.startsWith("echelon.mock.v1:"))!,
+    ));
+    const original = await draft();
+    expect(original).toBeTruthy();
+    await page.addInitScript(kind => {
+      const win = window as Window & { pauseRecovery?: () => Promise<void> };
+      win.pauseRecovery = async () => {
+        delete win.pauseRecovery;
+        if (kind === "offline") throw new TypeError("Failed to fetch");
+        throw Object.assign(new Error("Temporary service failure"), { data: { code: "INTERNAL_SERVER_ERROR" } });
+      };
+    }, failure);
+    await page.clock.setFixedTime(new Date(now + 60_000));
+    await page.reload();
+    const retry = page.getByRole("button", { name: "Retry recovery" });
+    await page.locator(".mes-start-button:enabled").waitFor();
+    expect(await retry.isVisible()).toBe(true);
+    expect(await page.getByRole("alert").innerText()).toContain("timer");
+    expect(await page.getByText("Practice item 1", { exact: true }).count()).toBe(0);
+    page.removeAllListeners("dialog");
+    const warnings: string[] = [];
+    page.on("dialog", async dialog => { warnings.push(dialog.message()); await dialog.dismiss(); });
+    await page.locator(".mes-start-button").click();
+    await page.getByRole("button", { name: "Resume a transferred exam" }).click();
+    expect(warnings).toHaveLength(2);
+    expect(await draft()).toBe(original);
+    await retry.click();
+    await page.getByText("Practice item 1", { exact: true }).waitFor();
+    expect(await page.getByRole("button", { name: /Bravo/ }).getAttribute("aria-pressed")).toBe("true");
+    expect(await page.locator(".mes-active-header-right").innerText()).toContain("2:59:00");
+    expect(starts).toHaveLength(1);
+    expect(submits).toHaveLength(0);
+  });
+});
+
+it("prevents a recovery retry during a transfer and keeps it available if the transfer fails", async () => {
+  await fixture(() => format(110), async (page, starts) => {
+    await page.goto(url("us-class1-water", "HI"));
+    await start(page, format(110));
+    await page.getByRole("button", { name: /Alpha/ }).click();
+    await page.addInitScript(() => {
+      const win = window as Window & { pauseRecovery?: () => Promise<void>; failMove?: () => void; transfer?: () => Promise<void> };
+      win.pauseRecovery = async () => { delete win.pauseRecovery; throw new TypeError("Failed to fetch"); };
+      win.transfer = () => new Promise<void>((_, reject) => { win.failMove = () => reject(new Error("Transfer unavailable")); });
+    });
+    await page.reload();
+    const retry = page.getByRole("button", { name: "Retry recovery" });
+    await retry.waitFor();
+    await page.getByRole("button", { name: "Resume a transferred exam" }).click();
+    await page.waitForFunction(() => "failMove" in window);
+    expect(await retry.isDisabled()).toBe(true);
+    await page.evaluate(() => (window as Window & { failMove?: () => void }).failMove?.());
+    await page.getByText(/Could not resume/).waitFor();
+    await retry.click();
+    await page.getByText("Practice item 1", { exact: true }).waitFor();
+    expect(await page.getByRole("button", { name: /Alpha/ }).getAttribute("aria-pressed")).toBe("true");
+    expect(starts).toHaveLength(1);
+  });
+});
+
+it("skips an invalid receipt and still verifies the next saved attempt", async () => {
+  await fixture(() => format(110), async (page, starts) => {
+    await page.goto(url("us-class1-water", "HI"));
+    await start(page, format(110));
+    await page.getByRole("button", { name: /Bravo/ }).click();
+    await page.evaluate(() => {
+      const key = Object.keys(sessionStorage).find(k => k.startsWith("echelon.mock.v1:"))!;
+      const saved = sessionStorage.getItem(key)!;
+      sessionStorage.setItem(key.replace("learner@example.test", "guest"), saved);
+      sessionStorage.setItem(key, JSON.stringify({ ...JSON.parse(saved), sessionToken: "invalid" }));
+    });
+    await page.addInitScript(() => {
+      const win = window as Window & { pauseRecovery?: () => Promise<void> };
+      win.pauseRecovery = async () => {
+        delete win.pauseRecovery;
+        throw Object.assign(new Error("Invalid owner"), { data: { code: "BAD_REQUEST" } });
+      };
+    });
+    await page.reload();
+    await page.getByText("Practice item 1", { exact: true }).waitFor();
+    expect(await page.getByRole("button", { name: /Bravo/ }).getAttribute("aria-pressed")).toBe("true");
+    expect(starts).toHaveLength(1);
+  });
+});
+
 it("keeps an OTP learner's active Missouri form during access revalidation", async () => {
   const key = "us-class1-water";
   await fixture(input => format(input.studyState === "MO" ? 110 : 100), async (page, starts) => {
@@ -463,6 +611,110 @@ it("keeps an active Missouri attempt intact and checks the new format before a r
     expect(starts).toEqual([{ courseKey: key }]);
     await start(page, format(110));
     expect(starts[1]).toEqual({ courseKey: key, studyState: "MO" });
+  });
+});
+
+it.each([
+  ["us-class1-water", 100, 390, -30_000],
+  // The old Class IV form also had 110 items. The receipt, not the count,
+  // distinguishes it from the new Missouri form.
+  ["wpi-class4-wastewater", 110, 1280, 30_000],
+] as const)("recovers a transferred %s mock started before the Missouri change at %i items", async (key, count, width, savedAt) => {
+  await fixture(input => format(input.studyState === "MO" ? 110 : count), async (page, starts, submits) => {
+    await page.setViewportSize({ width, height: 844 });
+    const path = url(key, "MO");
+    const original = url(key) + "?country=US";
+    await page.clock.setFixedTime(new Date(missouriSwitch - 60_000));
+    await page.goto(path);
+    await start(page, format(count));
+    await page.getByRole("button", { name: /Bravo/ }).click();
+    await page.getByRole("button", { name: "Next →" }).click();
+    await page.getByRole("button", { name: /Flag/i }).first().click();
+    await page.clock.setFixedTime(new Date(missouriSwitch + savedAt));
+    await page.evaluate(() => {
+      const win = window as Window & { transfer?: (input: { studyState?: string }) => Promise<unknown> };
+      const transfer = win.transfer!;
+      win.transfer = input => {
+        if (input.studyState) throw new Error("The issued generic form must stay generic");
+        return transfer(input);
+      };
+    });
+    await page.getByRole("button", { name: "Save and switch device" }).click();
+    await page.locator(".mes-start-button:enabled").waitFor();
+    await page.evaluate(() => sessionStorage.clear());
+    await page.clock.setFixedTime(new Date(missouriSwitch + 60_000));
+    await page.goto(path);
+    // The real handoff store looks up the exact form. A different state
+    // receives NOT_FOUND even when a generic transfer is waiting.
+    await page.evaluate(() => {
+      const win = window as Window & { transfer?: (input: { studyState?: string }) => Promise<unknown> };
+      const transfer = win.transfer!;
+      win.transfer = async input => {
+        if (input.studyState) throw Object.assign(new Error("No transfer for this form"), { data: { code: "NOT_FOUND" } });
+        return transfer(input);
+      };
+    });
+    const resume = page.getByRole("button", { name: "Resume a transferred exam" });
+    const earlier = page.getByRole("link", { name: /before|earlier|prior|original|previous|pre-2027/i });
+    expect(await earlier.count()).toBe(0);
+    await resume.click();
+    await earlier.waitFor();
+    expect(await earlier.getAttribute("href")).toBe(new URL(original).pathname + "?country=US");
+    expect(page.url()).toBe(path);
+    await earlier.click();
+    await page.waitForURL(original);
+    await resume.waitFor();
+    expect(await page.getByText("Practice item 2", { exact: true }).count()).toBe(0);
+    await resume.click();
+    await page.getByText("Practice item 2", { exact: true }).waitFor();
+    expect(await page.locator(".mes-active-header-right").innerText()).toContain("2:58:00");
+    const nav = page.locator(".mes-navigator > div > button");
+    expect(await nav.count()).toBe(count);
+    expect(await nav.nth(1).getAttribute("aria-label")).toMatch(/flagged/i);
+    if (!await nav.first().isVisible()) await page.locator(".mes-navigator summary").click();
+    await nav.first().click();
+    expect(await page.getByRole("button", { name: /Bravo/ }).getAttribute("aria-pressed")).toBe("true");
+    expect(starts).toHaveLength(1);
+    expect(submits).toHaveLength(0);
+  });
+}, 20000);
+
+it("retires the earlier Missouri transfer link when a suspended tab returns at the cutoff", async () => {
+  await fixture(() => format(110), async (page, starts) => {
+    const cutoff = missouriSwitch + 3 * 60 * 60_000;
+    await page.clock.setFixedTime(new Date(cutoff - 60_000));
+    await page.goto(url("us-class1-water", "MO"));
+    await page.evaluate(() => {
+      const win = window as Window & { transfer?: () => Promise<void> };
+      win.transfer = async () => { throw Object.assign(new Error("Transfer unavailable"), { data: { code: "NOT_FOUND" } }); };
+    });
+    await page.getByRole("button", { name: "Resume a transferred exam" }).click();
+    const earlier = page.getByRole("link", { name: "Open earlier exam form" });
+    await earlier.waitFor();
+    await page.clock.setFixedTime(new Date(cutoff));
+    await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+    await earlier.waitFor({ state: "detached" });
+    expect(starts).toHaveLength(0);
+  });
+});
+
+it.each([
+  ["MO", 60_000, "FORBIDDEN"],
+  ["MO", 60_000, "INTERNAL_SERVER_ERROR"],
+  ["MO", 3 * 60 * 60_000, "NOT_FOUND"],
+  ["AZ", 60_000, "NOT_FOUND"],
+] as const)("keeps the Missouri transfer link off %s at +%i ms after %s", async (state, offset, code) => {
+  await fixture(() => format(110), async (page, starts) => {
+    await page.clock.setFixedTime(new Date(missouriSwitch + offset));
+    await page.goto(url("us-class1-water", state));
+    await page.evaluate(errorCode => {
+      const win = window as Window & { transfer?: () => Promise<void> };
+      win.transfer = async () => { throw Object.assign(new Error("Transfer unavailable"), { data: { code: errorCode } }); };
+    }, code);
+    await page.getByRole("button", { name: "Resume a transferred exam" }).click();
+    await page.getByText(/Could not resume/).waitFor();
+    expect(await page.locator('a[href="/us-class1-water-mock?country=US"]').count()).toBe(0);
+    expect(starts).toHaveLength(0);
   });
 });
 
@@ -809,24 +1061,28 @@ it.each([
   });
 }, 20000);
 
-it.each([
+for (const passOnly of [false, true]) it.each([
   ["wi-wastewater-general", 70],
   ["wi-wastewater-ss-basic", 75],
-] as const)("restores the issued %s target of %i%% on a 35/50 attempt", async (key, issuedPercent) => {
+] as const)("restores the issued %s target of %i%% on a 35/50 attempt" + (passOnly ? " via restored pass" : ""), async (key, issuedPercent) => {
   await fixture(() => format(50, 3, issuedPercent), async (page, starts, submits) => {
+    if (passOnly) await page.addInitScript(() => {
+      localStorage.setItem("fixture-auth", "otp");
+      localStorage.setItem("echelon_access_token", "restored-pass");
+    });
     await page.goto(url(key, "WI"));
     await start(page, format(50, 3, 75));
-    const marker = await page.evaluate(({ key, issuedPercent }) => {
-      const storageKey = "echelon.mock.v1:" + key + ":learner@example.test";
+    const marker = await page.evaluate(({ key, issuedPercent, passOnly }) => {
+      const storageKey = "echelon.mock.v1:" + key + ":" + (passOnly ? "a".repeat(64) : "learner@example.test");
       const saved = JSON.parse(sessionStorage.getItem(storageKey)!);
       const current = saved.wisconsinThreshold;
       // Earlier attempts have the same count and clock but no signed target.
-      if (issuedPercent === 70) delete saved.wisconsinThreshold;
+      if (issuedPercent === 70 || passOnly) delete saved.wisconsinThreshold;
       saved.answers.forEach((answer: { selected: number }, i: number) => { answer.selected = i < 35 ? 0 : 1; });
       saved.currentIdx = 49;
       sessionStorage.setItem(storageKey, JSON.stringify(saved));
       return current;
-    }, { key, issuedPercent });
+    }, { key, issuedPercent, passOnly });
     expect(marker).toBe(0.75);
     await page.reload();
     await page.getByText("Practice item 50", { exact: true }).waitFor();
@@ -840,25 +1096,29 @@ it.each([
   });
 }, 15000);
 
-it.each([
+for (const passOnly of [false, true]) it.each([
   ["de-wastewater-treatment", 70],
   ["de-water-treatment", 75],
   ["de-water-distribution", 75],
-] as const)("restores the issued %s target of %i%% on a 70/100 attempt", async (key, issuedPercent) => {
+] as const)("restores the issued %s target of %i%% on a 70/100 attempt" + (passOnly ? " via restored pass" : ""), async (key, issuedPercent) => {
   await fixture(() => format(100, 3, issuedPercent), async (page, starts, submits) => {
+    if (passOnly) await page.addInitScript(() => {
+      localStorage.setItem("fixture-auth", "otp");
+      localStorage.setItem("echelon_access_token", "restored-pass");
+    });
     await page.goto(url(key, "DE"));
     await start(page, format(100, 3, 75));
-    const marker = await page.evaluate(({ key, issuedPercent }) => {
-      const storageKey = "echelon.mock.v1:" + key + ":learner@example.test";
+    const marker = await page.evaluate(({ key, issuedPercent, passOnly }) => {
+      const storageKey = "echelon.mock.v1:" + key + ":" + (passOnly ? "a".repeat(64) : "learner@example.test");
       const saved = JSON.parse(sessionStorage.getItem(storageKey)!);
       const current = saved.delawareThreshold;
       // Drafts from before the increase have no threshold marker.
-      if (issuedPercent === 70) delete saved.delawareThreshold;
+      if (issuedPercent === 70 || passOnly) delete saved.delawareThreshold;
       saved.answers.forEach((answer: { selected: number }, i: number) => { answer.selected = i < 70 ? 0 : 1; });
       saved.currentIdx = 99;
       sessionStorage.setItem(storageKey, JSON.stringify(saved));
       return current;
-    }, { key, issuedPercent });
+    }, { key, issuedPercent, passOnly });
     expect(marker).toBe(0.75);
     await page.reload();
     await page.getByText("Practice item 100", { exact: true }).waitFor();

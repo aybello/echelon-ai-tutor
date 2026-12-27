@@ -19,6 +19,9 @@ import { notifyIdentityChange } from "@shared/identityChange";
 import SiteNav from "@/components/SiteNav";
 import { practiceHref } from "@shared/funnelNavigation";
 import { dashboardStudyHref, regionalWpiStudySearch } from "@/lib/courseNavigation";
+import { mockStudyState } from "@shared/usMockFormat";
+import { useUSExamSchedule } from "@/hooks/useUSExamSchedule";
+import { activationStudySearch } from "./activationStudySearch";
 import StudyHomeCard from "@/components/StudyHomeCard";
 import Quick10Button from "@/components/Quick10Button";
 import { isQuick10Eligible, quick10Href } from "@/lib/nextStepHref";
@@ -133,6 +136,7 @@ export default function StudentDashboard() {
   const { logout: handleDashboardLogout, isPending: logoutPending } = useLogout();
   const utils = trpc.useUtils();
   const dashboardSearch = useSearch();
+  useUSExamSchedule(mockStudyState(dashboardSearch));
   const dashboardParams = new URLSearchParams(dashboardSearch);
   const requestedCourse = dashboardParams.get("course");
   const requestedResult = dashboardExamResult(dashboardParams);
@@ -436,7 +440,11 @@ export default function StudentDashboard() {
     ?? (activation.data?.course.courseKey ? resolveCourseKey(activation.data.course.courseKey) : undefined);
   const regionalSearch = regionalWpiStudySearch(focusCourse, dashboardSearch);
   function studyHref(path: string) {
-    return dashboardStudyHref(path, focusCourse, dashboardSearch, globalThis.window?.location?.host);
+    const host = globalThis.window?.location?.host;
+    if (focusCourse && path === `/activate/${encodeURIComponent(focusCourse.courseKey)}`) {
+      return path + activationStudySearch(focusCourse.courseKey, dashboardSearch, host);
+    }
+    return dashboardStudyHref(path, focusCourse, dashboardSearch, host);
   }
   // Topic totals are scoped only by selectedCourseKey, not the primary study
   // focus. Never attach an all-course topic aggregate to one course's quiz.
@@ -516,7 +524,9 @@ export default function StudentDashboard() {
           course={focusCourse?.displayName ?? tr("Your courses", "Vos cours")}
           title={setupNeeded ? tr("Build your study plan", "Créez votre plan d’étude") : nextRecommendation?.title ?? (focusCourse ? tr("Pick up your next study session", "Passez à votre prochaine séance d’étude") : tr("Choose your course", "Choisissez votre cours"))}
           description={setupNeeded ? tr("A short diagnostic can help focus your practice. If you want to get started straight away, try a Quick 10.", "Un court test diagnostique peut vous aider à cibler votre pratique. Si vous voulez commencer tout de suite, essayez une série de 10 questions rapides.") : nextRecommendation?.description ?? tr("Practise, review the explanation and keep building your understanding.", "Exercez-vous, revoyez l’explication et continuez d’approfondir vos connaissances.")}
-          href={setupNeeded && focusCourse ? `/activate/${encodeURIComponent(focusCourse.courseKey)}` : studyHref(nextRecommendation?.actionHref ?? focusCourse?.quizPath ?? "/account")}
+          href={studyHref(setupNeeded && focusCourse
+            ? `/activate/${encodeURIComponent(focusCourse.courseKey)}`
+            : nextRecommendation?.actionHref ?? focusCourse?.quizPath ?? "/account")}
           actionLabel={setupNeeded ? (activation.data?.status === "not_started" ? tr("Set up my plan", "Configurer mon plan") : tr("Continue setup", "Poursuivre la configuration")) : nextRecommendation?.action ?? (focusCourse ? tr("Continue studying", "Continuer à étudier") : tr("Choose a course", "Choisir un cours"))}
           secondaryHref={focusCourse && (upcoming?.daysUntil ?? 2) > 1 ? (isQuick10Eligible(focusCourse.courseKey) ? quick10Href(focusCourse.courseKey, dashboardSearch) : studyHref(`${focusCourse.quizPath}?mode=quick10`)) : undefined}
           weeklyGoal={activation.data?.profile?.weeklyQuestionGoal}
@@ -864,15 +874,19 @@ export default function StudentDashboard() {
           </a>
 
           {/* Review Missed Questions */}
-          <a href={studyHref(`${focusCourse?.quizPath ?? "/account"}?mode=missed`)} style={{ textDecoration: "none" }}>
-            <div className="dashboard-action-card" style={{ background: "#fff", borderRadius: 16, padding: "20px 18px", cursor: "pointer", height: "100%", boxSizing: "border-box" }}>
-              <RotateCcw size={27} color="currentColor" style={{ marginBottom: 12 }} aria-hidden="true" />
-              <div style={{ color: "#33465f", fontSize: 15, fontWeight: 800, marginBottom: 4 }}>{tr("Review Missed", "Revoir les questions manquées")}</div>
-              <div style={{ color: "#33465f", fontSize: 12, lineHeight: 1.4 }}>
-                {studyPlan.data?.totalMissed ? `${studyPlan.data.totalMissed} questions to review.` : tr("Practice questions you got wrong.", "Exercez-vous avec les questions auxquelles vous avez mal répondu.")}
+          {focusCourse && studyPlan.data && studyPlan.data.totalMissed > 0 && (
+            <a href={studyHref(`${focusCourse.quizPath}?mode=missed`)} style={{ textDecoration: "none" }}>
+              <div className="dashboard-action-card" style={{ background: "#fff", borderRadius: 16, padding: "20px 18px", height: "100%", boxSizing: "border-box" }}>
+                <RotateCcw size={27} color="currentColor" style={{ marginBottom: 12 }} aria-hidden="true" />
+                <div style={{ color: "#33465f", fontSize: 15, fontWeight: 800, marginBottom: 4 }}>{tr("Review Missed", "Revoir les questions manquées")}</div>
+                <div style={{ color: "#33465f", fontSize: 12, lineHeight: 1.4 }}>
+                  {studyPlan.data.totalMissed === 1
+                    ? tr("1 question to review.", "1 question à revoir.")
+                    : tr(`${studyPlan.data.totalMissed} questions to review.`, `${studyPlan.data.totalMissed} questions à revoir.`)}
+                </div>
               </div>
-            </div>
-          </a>
+            </a>
+          )}
         </div>
 
         </section>}
@@ -947,6 +961,8 @@ export default function StudentDashboard() {
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 10 }}>
                   {weak.map((t: any, i: number) => {
                     const acc = t.accuracy;
+                    const canPractise = !studyPlan.isLoading && !studyPlan.isError
+                      && studyPlan.data?.availableWeakTopics?.includes(t.name) !== false;
                     return (
                       <div key={i} style={{ background: "#FFF7F7", borderRadius: 10, padding: "12px 14px", border: `1px solid ${acc < 40 ? "#EF444433" : "#F59E0B33"}` }}>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
@@ -956,9 +972,9 @@ export default function StudentDashboard() {
                         <div style={{ height: 5, borderRadius: 3, background: "#E2E8F0", overflow: "hidden", marginBottom: 8 }}>
                           <div style={{ height: "100%", width: `${acc}%`, borderRadius: 3, background: acc < 40 ? "#EF4444" : "#F59E0B" }} />
                         </div>
-                        {topicPracticeCourse ? <a href={studyHref(`${topicPracticeCourse.quizPath}?topic=${encodeURIComponent(t.name)}`)} style={{ display: "inline-block", padding: "4px 10px", borderRadius: 6, fontSize: 11, fontWeight: 700, background: acc < 40 ? "#EF444415" : "#F59E0B15", color: acc < 40 ? "#EF4444" : "#F59E0B", textDecoration: "none", border: `1px solid ${acc < 40 ? "#EF444433" : "#F59E0B33"}` }}>
+                        {topicPracticeCourse && canPractise ? <a href={studyHref(`${topicPracticeCourse.quizPath}?topic=${encodeURIComponent(t.name)}`)} style={{ display: "inline-block", padding: "4px 10px", borderRadius: 6, fontSize: 11, fontWeight: 700, background: acc < 40 ? "#EF444415" : "#F59E0B15", color: acc < 40 ? "#EF4444" : "#F59E0B", textDecoration: "none", border: `1px solid ${acc < 40 ? "#EF444433" : "#F59E0B33"}` }}>
                           {tr("Practice →", "Pratiquer →")}
-                        </a> : <span style={{ color: "#5B6B82", fontSize: 11 }}>{tr("Open a course dashboard from My Courses for topic practice.", "Ouvrez le tableau de bord d’un cours à partir de Mes cours pour vous exercer par sujet.")}</span>}
+                        </a> : !topicPracticeCourse && <span style={{ color: "#5B6B82", fontSize: 11 }}>{tr("Open a course dashboard from My Courses for topic practice.", "Ouvrez le tableau de bord d’un cours à partir de Mes cours pour vous exercer par sujet.")}</span>}
                       </div>
                     );
                   })}

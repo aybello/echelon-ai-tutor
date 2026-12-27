@@ -290,3 +290,49 @@ it("round-trips every listed US practice stream through its reading guide", () =
   }
   expect(covered.size).toBe(50);
 });
+
+describe("Canadian practice to reading guide", () => {
+  it("retains the exact Canadian course in each supported grade without forwarding personal data", () => {
+    const courses = getAllCourses().filter(course => course.isActive
+      && (course.examFamily === "ontario" || course.examFamily === "western")
+      && course.track !== "construction-electrician" && course.track !== "water-quality");
+    const graded = courses.filter(course => course.classLevel > 0 || course.track === "oit");
+    expect(graded).toHaveLength(34);
+    // Limited System Surface Water has no grade in this picker. Do not substitute OIT.
+    expect(getPracticeGuidePath("/limited-surface-water", "", "echeloninstitute.ca")).toBe("/process");
+    for (const course of graded) {
+      const province = course.examFamily === "western" ? "AB" : "ON";
+      const source = "province=" + province + "&token=ignore&email=ignore&next=/admin&module=old";
+      const href = getPracticeGuidePath(course.quizPath, source, "www.echeloninstitute.ca")!;
+      const stream = course.track === "oit"
+        ? course.courseKey === "oit-ww" ? "wastewater-treatment" : "water-treatment" : course.track;
+      expect(Object.fromEntries(new URL(href, "https://echeloninstitute.ca").searchParams), course.courseKey).toEqual({
+        course: course.courseKey, province, stream,
+        ...(stream === "water-distribution" || stream === "wastewater-collection" ? { resume: "1" } : {}),
+      });
+    }
+  });
+
+  it("rejects unrelated, ambiguous or unsupported provincial selections and keeps explicit US study", () => {
+    const path = "/wpi-class4-water-coll";
+    for (const search of ["country=US", "country=CA&country=US", "country=CA&state=AK",
+      "province=BC&province=AB", "province=NS", "province=ON", "province=unknown",
+      "course=class3-ww", "course=wpi-class4-water-coll&course=oit", "stream=water-distribution"]) {
+      expect(getPracticeGuidePath(path, search, "echeloninstitute.ca")).toBe("/collection-guide");
+    }
+    expect(getPracticeGuidePath(path, "", "echelonpass.com")).toBe("/collection-guide");
+    expect(getPracticeGuidePath(path, "country=US&state=AK", "echeloninstitute.ca")).toContain("country=US&state=AK");
+  });
+});
+
+it("does not reconstruct a combined quiz return from contradictory hints or another market", () => {
+  const key = "us-texas-class-d-water";
+  const path = "/" + key;
+  for (const query of ["country=CA", "country=US&country=US", "state=IL", "state=TX", "province=ON",
+    "stream=water-distribution", "course=il-water-supply", "grade=A", "usProduct=oit"]) {
+    expect(getPracticeGuidePath(path, query, "echelonpass.com")).toBe("/process");
+  }
+  expect(getPracticeGuidePath(path, "", "echeloninstitute.ca")).toBe("/process");
+  expect(getPracticeGuidePath(path + "-mock", "", "echelonpass.com")).toBe("/process");
+  expect(getPracticeGuidePath("/class1-water", "", "echelonpass.com")).toBe("/process");
+});

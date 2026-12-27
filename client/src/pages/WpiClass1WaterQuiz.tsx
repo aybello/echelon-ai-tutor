@@ -1,4 +1,5 @@
 // WPI Class 1 Water Practice Quiz — Unified via useQuizSession hook
+import { STANDARD_THREE_HOUR_MOCK_FEATURE } from "@/lib/courseOfferFeatures";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { formatQuestionBankCount } from "@shared/questionBankDisplay";
 import QuizShell, { type ModuleConfig } from "@/components/QuizShell";
@@ -142,7 +143,7 @@ export default function WpiClass1WaterQuiz() {
           productName="WPI Class 1 Water Treatment Practice Pass"
           priceLabel="CA$99"
           paidFeatures={[
-            "Timed mock exam (100 questions, 2 hrs)",
+            STANDARD_THREE_HOUR_MOCK_FEATURE,
             "AI Tutor explanations on every question",
             "Module-by-module performance tracking",
           ]}

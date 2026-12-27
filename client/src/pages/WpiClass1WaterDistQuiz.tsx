@@ -7,6 +7,7 @@ import QuizSettingsDrawer from "@/components/QuizSettingsDrawer";
 import { useQuestionBank } from "@/hooks/useQuestionBank";
 import { useQuizSession } from "@/hooks/useQuizSession";
 import QuizSkeleton from "@/components/QuizSkeleton";
+import { STANDARD_THREE_HOUR_MOCK_FEATURE } from "@/lib/courseOfferFeatures";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { formatQuestionBankCount } from "@shared/questionBankDisplay";
 
@@ -140,7 +141,7 @@ export default function WpiClass1WaterDistQuiz() {
           productName="WPI Class 1 Water Distribution Practice Pass"
           priceLabel="CA$99"
           paidFeatures={[
-            "Timed mock exam (100 questions, 2 hrs)",
+            STANDARD_THREE_HOUR_MOCK_FEATURE,
             "AI Tutor explanations on every question",
             "Module-by-module performance tracking",
           ]}

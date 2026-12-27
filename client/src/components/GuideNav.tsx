@@ -8,13 +8,14 @@ import {
 } from "@/lib/guideRegistry";
 import { useGuideProgress } from "@/hooks/useGuideProgress";
 import { guideUnit, labLink } from "@/lib/processLabLinks";
-import { guideNavigation, practiceGuideContext, supplyGuideContext } from "@/lib/guideNavigation";
+import { canadianGuideSelection, guideEditionGrade, guideNavigation, practiceGuideContext, supplyGuideContext } from "@/lib/guideNavigation";
 import { GUIDE_CHECKS } from "@/lib/guideChecks";
 import GuideStudyRecording from "@/components/GuideStudyRecording";
 import StudyQuestions from "@/components/StudyQuestions";
 import { getAllCourses, wastewaterStreamForProduct } from "@shared/courseRegistry";
 import { getStateByCode, usCatalogueCourses, sharedUSCourses, usCourseChoiceLabel, usCourseHref } from "@shared/usExamRouting";
 import { trpc } from "@/lib/trpc";
+import { useUSExamSchedule } from "@/hooks/useUSExamSchedule";
 import { useT } from "@/lib/siteLanguage";
 // Load the same files as USPageLayout, in the same order. Importing only the
 // first one made the build ship it separately and apply it last, over its own
@@ -46,7 +47,10 @@ export default function GuideNav({ guideId, currentStepId, currentStepLabel, tot
     if (row && active) row.scrollLeft = active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2;
   }, [guideId]);
   const labContext = new URLSearchParams(search);
-  if (isUS && !supplyGuideContext(originCourse?.courseKey, search)) labContext.set("stream", GUIDE_BY_ID[guideId].stream);
+  if (isUS && !supplyGuideContext(originCourse?.courseKey, search)
+    && !(originCourse && wastewaterStreamForProduct(originCourse.courseKey))) {
+    labContext.set("stream", GUIDE_BY_ID[guideId].stream);
+  }
   // A related unit may use a different practice picker. Attribute study and
   // the return link to the original pass when the learner arrived with one.
   const labCourse = originCourse ?? course;
@@ -106,15 +110,22 @@ export function useGuideCourse(
 ) {
   const t = useT();
   const guide = GUIDE_BY_ID[guideId];
-  const { jurisdiction, level } = progress.preferences;
   const search = useSearch();
-  const { isUS, state, link, originCourse } = guideNavigation(search, typeof window === "undefined" ? undefined : window.location.hostname);
+  const hostname = typeof window === "undefined" ? undefined : window.location.hostname;
+  const { isUS, state, link, originCourse } = guideNavigation(search, hostname);
   // Operator stations are shared by the treatment, distribution and collection labs.
   const origin = guideId === "pumping-systems" || guideId === "instrumentation" || guideId === "chemical-feed" ? originCourse : undefined;
   const supply = supplyGuideContext(originCourse?.courseKey, search);
   const originTrack = origin && (supply?.stream ?? origin.track);
   const stream = originTrack === "water-distribution" || originTrack === "wastewater-collection"
     || originTrack === "wastewater-treatment" ? originTrack : guide.stream;
+  // Entering from feedback should not rewrite the learner's saved guide
+  // preference. Manual changes still override the origin for this visit.
+  const arrival = canadianGuideSelection(originCourse, search, hostname);
+  const initial = !isUS && arrival?.stream === stream ? arrival : undefined;
+  const [manual, setManual] = useState<{ search: string; jurisdiction: GuideJurisdiction; level: GuideLevel }>();
+  const override = manual?.search === search ? manual : undefined;
+  const { jurisdiction, level } = initial ? override ?? initial : progress.preferences;
   const [selection, setSelection] = useState<string>();
   const context = practiceGuideContext(originCourse, search, stream);
   const requested = selection ?? origin?.courseKey ?? supply?.course ?? context?.course;
@@ -122,13 +133,17 @@ export function useGuideCourse(
   // origin to its private workspace, which checks access even when sales pause.
   const edition = selection === undefined && context && originCourse && wastewaterStreamForProduct(context.course)
     ? usCourseHref(originCourse, "practice", context.state) : undefined;
+  const editionGrade = edition && guideEditionGrade(context?.course, search);
   const stateConfig = getStateByCode(state?.code);
+  useUSExamSchedule(isUS ? stateConfig?.code : undefined);
   const candidates = !isUS ? [] : stateConfig ? usCatalogueCourses(stateConfig, stream) : sharedUSCourses(stream);
   // A state credential is never inferred from a remembered Ontario or WPI class.
   const course = isUS ? candidates.find(c => c.courseKey === requested)
     : origin?.track === "water-quality" ? origin : getAllCourses().find(c => c.isActive && c.quizPath === getPracticePath(stream, jurisdiction, level));
   const returnStream = supply && course?.courseKey === supply.course ? supply.stream : stream;
-  const path = course && (isUS ? usCourseHref(course, "practice", state?.code, returnStream) : course.quizPath);
+  const path = course && (isUS ? usCourseHref(course, "practice", state?.code, returnStream)
+    : initial?.province && course.courseKey === originCourse?.courseKey
+      ? course.quizPath + "?province=" + initial.province : course.quizPath);
   const inventory = trpc.quiz.getBankMeta.useQuery(
     { bankKey: course?.questionBankKey ?? "" }, { enabled: !!path, staleTime: 60_000, retry: 1 },
   );
@@ -145,16 +160,24 @@ export function useGuideCourse(
           </select>}
         </> : origin?.track === "water-quality" ? <span>{t("Water Quality Analyst", "Analyste de la qualité de l’eau")}</span> : <>
           <select aria-label={t("Exam jurisdiction", "Territoire d’examen")} value={jurisdiction}
-            onChange={event => progress.setJurisdiction(event.target.value as GuideJurisdiction)}>
+            onChange={event => {
+              const next = event.target.value as GuideJurisdiction;
+              if (initial) setManual({ search, jurisdiction: next, level: next === "wpi" && level === "oit" ? "1" : level });
+              else progress.setJurisdiction(next);
+            }}>
             <option value="ontario">Ontario</option><option value="wpi">WPI / ABC</option>
           </select>
           <select aria-label={t("Certification level", "Niveau de certification")} value={jurisdiction === "wpi" && level === "oit" ? "1" : level}
-            onChange={event => progress.setLevel(event.target.value as GuideLevel)}>
+            onChange={event => {
+              const next = event.target.value as GuideLevel;
+              if (initial) setManual({ search, jurisdiction, level: next });
+              else progress.setLevel(next);
+            }}>
             {LEVELS.filter(n => jurisdiction !== "wpi" || n !== "oit").map(n =>
               <option key={n} value={n}>{n === "oit" ? "OIT" : t("Class ", "Classe ") + n}</option>)}
           </select>
         </>}
-        {edition ? <a href={edition}>
+        {edition ? <a href={editionGrade ? edition + "&grade=" + editionGrade : edition}>
           {t("Return to practice", "Retour aux exercices")} · {state?.name} <ArrowRight size={15} aria-hidden />
         </a> : href ? <a href={href}>
           {chapter ? t("Practise chapter", "Exercices du chapitre") : t("Course practice", "Exercices du cours")} <ArrowRight size={15} aria-hidden />

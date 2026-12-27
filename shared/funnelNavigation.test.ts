@@ -1,5 +1,7 @@
+import { backToGuideHref, guidePracticeHref } from "./usGuidePractice";
 import { describe, expect, it } from "vitest";
 import { getAllCourses, resolveCourseKey } from "./courseRegistry";
+import { waterPracticeHref, waterPracticeRoutes } from "./usWaterPractice";
 import { quebecBank } from "./quebecBanks";
 import { US_COMMERCIAL_RELEASE_KEYS, getReleasedUSProduct } from "./usCommercialRelease";
 import { getStateByCode, usCatalogueCourses, selectedUSCatalogueCourse } from "./usExamRouting";
@@ -64,6 +66,35 @@ describe("canonical individual funnel context", () => {
     expect(individualCheckoutCancelPath("ks-water-supply", origin + path, origin)).toBe(path);
     expect(usCoursePassHref("ks-water-supply", "stream=wastewater-collection")).toContain("stream=water-treatment");
   });
+  it("keeps the Texas Class D distribution selected through pricing and sign-in", () => {
+    const key = "us-texas-class-d-water";
+    const query = "country=US&state=TX&stream=water-distribution";
+    const href = `/pricing?product=${key}&${query}`;
+    expect(buildPricingHref(key, null, query + "&token=private&next=/account")).toBe(href);
+    expect(safeCurrentDestination(href + "&token=private&next=/account")).toBe(href);
+    expect(availablePricingSelection(href.split("?")[1], live).selectedProductKey).toBe(key);
+    expect(availablePricingSelection(href.split("?")[1], new Set()).selectedProductKey).toBe("");
+    expect(individualCheckoutCancelPath(key, "https://echelonpass.com" + href, "https://echelonpass.com")).toBe(href);
+  });
+
+  it("does not carry distribution into unrelated or ambiguous pricing selections", () => {
+    const key = "us-texas-class-d-water";
+    const query = "country=US&state=TX&stream=water-distribution";
+    for (const invalid of [
+      query.replace("TX", "KS"), query.replace("US", "CA"), query.replace("water-distribution", "water-treatment"),
+      query + "&state=TX", query + "&country=CA", query + "&province=ON", query + "&stream=water-treatment",
+      query + "&product=us-class1-water", query + "&course=class1-water", query + "&usProduct=tx-water-a",
+    ]) {
+      expect(buildPricingHref(key, null, invalid)).not.toContain("stream=");
+      expect(safeCurrentDestination(`/pricing?product=${key}&${invalid}`)).not.toContain("stream=");
+    }
+    expect(buildPricingHref("us-class1-water", null, query)).not.toContain("stream=");
+    for (const path of ["/pricing?", "/pricing?product=us-class1-water&", "/dashboard?product=" + key + "&",
+      `/pricing?product=${key}&product=${key}&`]) {
+      expect(safeCurrentDestination(path + query)).not.toContain("stream=");
+    }
+  });
+
   it("retains Texas Class D distribution only on its matching quiz and detail links", () => {
     const key = "us-texas-class-d-water";
     const query = "country=US&state=TX&stream=water-distribution";
@@ -151,6 +182,66 @@ describe("canonical individual funnel context", () => {
 });
 
 describe("safe sign-in continuation", () => {
+  it.each(["MA", "ME", "CT", "RI", "NH", "VT"])("resumes only the regional five-question quiz in %s", state => {
+    const root = `/us/courses?state=${state}&stream=wastewater-collection&grade=III`;
+    const quiz = root + "&practice=guide-1";
+    expect(safeCurrentDestination(quiz + "&token=ignored")).toBe(quiz);
+    for (const suffix of ["&practice=guide-1", "&stream=x", "&lesson=x", "&country=CA", "&usProduct=us-ww-collection"]) {
+      expect(safeCurrentDestination(quiz + suffix)).not.toContain("practice=");
+    }
+    expect(safeCurrentDestination(root + "&practice=guide-2")).not.toContain("practice=");
+  });
+
+  it.each(["CT", "MA", "ME", "RI"])("reopens the default %s five-question guide without selecting a paid grade", state => {
+    const root = `/us/courses?state=${state}&stream=wastewater-collection`;
+    const quiz = root + "&practice=guide-1";
+    expect(signInHref(quiz + "&country=US&token=ignored")).toBe("/account?next=" + encodeURIComponent(quiz));
+    expect(safeCurrentDestination(root)).toBe(root);
+    for (const suffix of ["&state=MA", "&stream=wastewater-treatment", "&grade=", "&grade=V", "&grade=I&grade=II",
+      "&practice=guide-1", "&country=CA", "&country=US&country=US", "&province=ON", "&lesson=wwsp",
+      "&course=us-ww-collection", "&product=us-ww-collection", "&usProduct=us-ww-collection"]) {
+      expect(safeCurrentDestination(quiz + suffix)).not.toContain("practice=");
+    }
+    expect(safeCurrentDestination(root + "&practice=guide-2")).not.toContain("practice=");
+  });
+
+  it("does not infer regional practice on a course list or a different stream", () => {
+    for (const query of ["state=NH&stream=wastewater-collection", "state=VT&stream=wastewater-collection",
+      "state=NY&stream=wastewater-collection", "state=MA&stream=water-treatment", "state=CT&stream=water-distribution"]) {
+      expect(safeCurrentDestination(`/us/courses?${query}&practice=guide-1`)).not.toContain("practice=");
+    }
+  });
+
+  it("keeps the regional grade on the way from study to the matching pass", () => {
+    const base = "/us/courses?state=MA&stream=wastewater-collection&usProduct=us-ww-collection";
+    const query = "state=MA&tab=mock&grade=IV";
+    expect(buildPricingHref("us-ww-collection", null, query + "&token=ignored")).toBe(base + "&grade=IV#course-prices");
+    for (const suffix of ["&grade=I", "&stream=wastewater-treatment", "&province=ON", "&country=CA", "&usProduct=us-ww-treatment"]) {
+      expect(usCoursePassHref("us-ww-collection", query + suffix)).toBe(base + "#course-prices");
+    }
+    expect(usCoursePassHref("us-ww-treatment", query)).not.toContain("grade=");
+  });
+
+  it.each(["CT", "MA", "ME", "RI"])("retains the selected New England collection outline through sign-in in %s", state => {
+    for (const grade of ["I", "II", "III", "IV"]) {
+      for (const pass of ["", "&usProduct=us-ww-collection"]) {
+        const destination = `/us/courses?state=${state}&stream=wastewater-collection${pass}&grade=${grade}#course-prices`;
+        expect(new URLSearchParams(signInHref(destination).split("?")[1]).get("next")).toBe(destination);
+      }
+    }
+  });
+
+  it.each([
+    "state=NH", "state=VT", "state=MA&grade=I", "state=ME&state=ME", "state=CT&country=CA",
+    "state=MA&province=ON", "state=MA&lesson=first", "state=RI&usProduct=us-ww-treatment",
+    "state=MA&stream=water-treatment", "state=MA&product=class1-water",
+  ])("drops ambiguous or unrelated guide grades at sign-in for %s", hints => {
+    const next = signInHref(`/us/courses?${hints}&stream=wastewater-collection&grade=IV`);
+    const destination = new URLSearchParams(next.split("?")[1]).get("next");
+    expect(destination).toMatch(/^\/us\/courses\?/);
+    expect(destination).not.toContain("grade=");
+  });
+
   it.each([
     "/us/courses?state=CA",
     "/us/courses?usProduct=wpi-class3-water#course-prices",
@@ -180,6 +271,33 @@ describe("safe sign-in continuation", () => {
     const query = "?state=TX&stream=water-treatment&usProduct=tx-water-c-surface#course-prices";
     expect(safeCurrentDestination("/pricing" + query)).toBe("/pricing");
     expect(safeCurrentDestination("/us/states/texas" + query)).toBe("/us/states/texas");
+  });
+
+  it.each(waterPracticeRoutes)("retains the selected $state $stream lesson unit through sign-in", route => {
+    const lesson = waterPracticeHref(route);
+    for (const unit of [1, 2, 3, 4]) {
+      const anchor = "#water-unit-" + unit;
+      const href = signInHref(lesson + "&country=US&token=private&next=/account" + anchor);
+      expect(href).toBe("/account?next=" + encodeURIComponent(lesson + anchor));
+    }
+    const practice = lesson + "&practice=guide-2";
+    expect(safeCurrentDestination(practice + "#water-unit-3")).toBe(practice);
+    expect(safeCurrentDestination(lesson + "&practice=invalid#water-unit-3")).toBe(lesson);
+    for (const fragment of ["#water-unit-0", "#water-unit-5", "#water-unit-11", "#water-unit-2?secret", "#water-unit-3#token", "#unknown"]) {
+      expect(safeCurrentDestination(lesson + fragment)).toBe(lesson);
+    }
+  });
+
+  it("never restores a unit for a different state, stream or course", () => {
+    for (const href of [
+      "/us/courses?state=VA&stream=water-treatment&lesson=abc-water-treatment",
+      "/us/courses?state=MD&stream=water-distribution&lesson=abc-water-treatment",
+      "/us/courses?state=MD&stream=water-treatment&lesson=abc-water-treatment&state=MD",
+      "/us/courses?state=MD&stream=water-treatment&usProduct=abc-water-treatment",
+      "/us/practice/abc-water-treatment?country=US&state=MD",
+    ]) {
+      expect(safeCurrentDestination(href + "#water-unit-2")).not.toContain("#water-unit-");
+    }
   });
 
   it("retains the full allowed dashboard course query and pricing selection", () => {
@@ -346,3 +464,126 @@ describe("re-authenticating from a scheduled review", () => {
     expect(dest).not.toMatch(/revision=|topic=|skill=|dashboard\?course=/);
   });
 });
+
+it("carries only a valid local mock selection through pricing, free practice and sign-in", () => {
+  const context = "state=MD&stream=wastewater-treatment&editionGrade=5A";
+  const guide = "/us/courses?" + context;
+  const pricing = "/us/courses?state=MD&stream=wastewater-treatment&usProduct=us-ww-treatment&editionGrade=5A#course-prices";
+  const quiz = guide + "&practice=guide-1";
+  const fromStudy = "state=MD&tab=mock&grade=5A";
+  expect(usCoursePassHref("us-ww-treatment", fromStudy + "&token=discard")).toBe(pricing);
+  expect(usCoursePassHref("us-ww-treatment", fromStudy.replace("MD", "md"))).toBe(pricing);
+  expect(backToGuideHref(context.replace("MD", "md") + "&practice=guide-1")).toBe(guide + "#free-study");
+  expect(safeCurrentDestination(pricing)).toBe(pricing);
+  expect(guidePracticeHref(context)).toBe(quiz);
+  expect(safeCurrentDestination(quiz + "&token=discard")).toBe(quiz);
+  expect(backToGuideHref(context + "&practice=guide-1")).toBe(guide + "#free-study");
+  for (const suffix of ["&state=MD", "&stream=wastewater-collection", "&province=ON", "&country=CA",
+    "&course=us-ww-treatment", "&lesson=wwsp", "&product=us-ww-treatment", "&grade=5A", "&editionGrade=5A",
+    "&usProduct=us-ww-collection", "&usProduct=us-ww-treatment&usProduct=us-ww-treatment"]) {
+    expect(guidePracticeHref(context + suffix)).not.toContain("editionGrade=");
+    expect(safeCurrentDestination(guide + suffix)).not.toContain("editionGrade=");
+    expect(usCoursePassHref("us-ww-treatment", fromStudy + suffix)).not.toContain("editionGrade=");
+  }
+  for (const bad of ["MD&stream=wastewater-collection", "MA&stream=wastewater-treatment",
+    "NY&stream=wastewater-treatment", "MD&stream=water-treatment"]) {
+    expect(guidePracticeHref("state=" + bad + "&editionGrade=5A")).not.toContain("editionGrade=");
+  }
+  expect(guidePracticeHref("state=ME&stream=wastewater-collection&editionGrade=II")).not.toContain("editionGrade=");
+});
+
+it("restores only the local grade, stream and matching pass on sign-in from state details", () => {
+  const state = "/us/states/maryland?stream=wastewater-treatment&editionGrade=5A";
+  for (const target of [state, state + "&usProduct=us-ww-treatment"]) {
+    expect(signInHref(target + "&token=discard")).toBe("/account?next=" + encodeURIComponent(target));
+    expect(safeCurrentDestination(safeCurrentDestination(target))).toBe(target);
+  }
+  for (const changed of [state.replace("maryland", "wyoming"), state.replace("maryland", "unknown"), state + "&country=CA",
+    state + "&state=MA", state + "&grade=5A", state + "&usProduct=us-ww-collection"]) {
+    expect(safeCurrentDestination(changed)).not.toContain("editionGrade");
+  }
+});
+
+it("keeps a validated catalogue return hint only on the same pass", () => {
+  const origin = "https://echelonpass.com";
+  const product = "us-ww-treatment";
+  const details = "stream=wastewater-treatment&editionGrade=5A";
+  const target = "/us/courses?state=MD&stream=wastewater-treatment&usProduct=us-ww-treatment&editionGrade=5A#course-prices";
+  const query = "state=MD&" + details;
+  expect(buildPricingHref(product, undefined, query)).toBe(target);
+  expect(individualCheckoutCancelPath(product, origin + target, origin)).toBe(target);
+  const state = origin + "/us/states/maryland?" + details;
+  expect(individualCheckoutCancelPath(product, state, origin)).toBe(target);
+  for (const from of [state + "&state=MA", state + "&state=MD&state=MD", state + "&grade=5A",
+    state.replace(origin, "https://other.example.test")]) {
+    expect(individualCheckoutCancelPath(product, from, origin)).not.toContain("editionGrade=");
+  }
+  expect(buildPricingHref("us-ww-collection", undefined, query)).not.toContain("editionGrade=");
+});
+
+it("does not turn a plain grade or a private page into a local quiz return hint", () => {
+  const origin = "https://echelonpass.com";
+  for (const path of ["/us/states/wyoming?state=MA&stream=wastewater-treatment&grade=1",
+    "/us/courses?state=MD&stream=wastewater-treatment&grade=5A",
+    "/dashboard?state=MD&country=US&stream=wastewater-treatment&editionGrade=5A"]) {
+    expect(individualCheckoutCancelPath("us-ww-treatment", origin + path, origin)).not.toContain("editionGrade=");
+  }
+});
+
+it("keeps regional collection cancellation distinct from a local return hint", () => {
+  const origin = "https://echelonpass.com";
+  const from = origin + "/us/states/massachusetts?stream=wastewater-collection&grade=III";
+  const back = (source: string) => individualCheckoutCancelPath("us-ww-collection", source, origin);
+  const target = "/us/courses?state=MA&stream=wastewater-collection&usProduct=us-ww-collection";
+  expect(back(from)).toBe(target + "&grade=III#course-prices");
+  expect(back(from + "&editionGrade=II")).toBe(target + "#course-prices");
+});
+
+const guideGradeCases = [
+  ["NY", "new-york", "wastewater-treatment", "us-ww-treatment", "3A"],
+  ["NY", "new-york", "wastewater-collection", "us-ww-collection", "4"],
+  ["NY", "new-york", "water-treatment", "ny-water-treatment", "IIA"],
+  ["NY", "new-york", "water-distribution", "ny-water-distribution", "D"],
+  ...["CT/connecticut", "MA/massachusetts", "ME/maine", "RI/rhode-island"].map(pair =>
+    [...pair.split("/"), "wastewater-collection", "us-ww-collection", "III"]),
+];
+
+it.each(guideGradeCases)("keeps the %s %s %s choice through sign-in from exam details", (state, slug, stream, key, grade) => {
+  const path = "/us/states/" + slug + "?stream=" + stream + "&grade=" + grade;
+  for (const target of [path, path + "&usProduct=" + key]) {
+    expect(signInHref(target + "&token=discard")).toBe("/account?next=" + encodeURIComponent(target));
+    expect(safeCurrentDestination(safeCurrentDestination(target + "&state=" + state))).toBe(target);
+  }
+  for (const extra of ["country=CA", "province=BC", "state=MD", "editionGrade=I", "practice=course",
+    "grade=" + grade, "stream=" + stream, "usProduct=wrong", "usProduct=" + key + "&usProduct=" + key,
+    "lesson=one", "product=" + key, "course=extra"]) {
+    expect(safeCurrentDestination(path + "&" + extra)).not.toContain("grade=");
+  }
+});
+
+it.each(guideGradeCases)("restores the %s guide grade from %s only for its %s pass", (state, slug, stream, key, grade) => {
+  const origin = "https://echelonpass.com";
+  const back = (source: string) => individualCheckoutCancelPath(key, source, origin);
+  const card = buildPricingHref(key, null, "country=US&state=" + state);
+  const expected = card.replace("#course-prices", "&grade=" + grade + "#course-prices");
+  const details = origin + "/us/states/" + slug + "?stream=" + stream + "&grade=" + grade;
+  const catalog = origin + "/us/courses?state=" + state + "&stream=" + stream + "&grade=" + grade;
+  expect(back(details + "&token=drop")).toBe(expected);
+  expect(back(catalog + "&usProduct=" + key)).toBe(expected);
+  for (const suffix of ["&grade=" + grade, "&country=CA", "&usProduct=other", "&stream=" + stream,
+    "&state=ZZ", "&province=ON", "&product=" + key, "&lesson=one", "&editionGrade=I"]) {
+    expect(back(details + suffix)).not.toContain("grade=");
+  }
+  expect(back(catalog.replace(origin, "https://unrelated.example.test"))).not.toContain("grade=");
+  expect(back(catalog.replace("/us/courses?", "/dashboard?country=US&"))).not.toContain("grade=");
+  expect(back(catalog.replace("grade=" + grade, "grade=invalid"))).not.toContain("grade=");
+});
+
+it.each(["course", "sample", "plan", "case", "equipment", "guide-1", "course&practice=sample"])(
+  "does not take a New York cancellation grade from the %s activity", practice => {
+    const origin = "https://echelonpass.com";
+    const source = origin + "/us/courses?state=NY&stream=wastewater-treatment&grade=3A&practice=" + practice;
+    expect(individualCheckoutCancelPath("us-ww-treatment", source, origin)).toBe(
+      "/us/courses?state=NY&stream=wastewater-treatment&usProduct=us-ww-treatment#course-prices");
+  },
+);

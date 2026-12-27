@@ -610,7 +610,37 @@ describe("personal receipts and state-specific study links", () => {
     expect(links.some(link => link.includes("private") || link.includes("billingCourse="))).toBe(false);
   });
 
-  it.each(waterPracticeRoutes)("restores the $state guide only for the purchased $courseKey", ({ courseKey, state: code }) => {
+  it.each(wastewaterPaths)("keeps the $code $stream account return separate from personal billing", ({ stream, code }) => {
+    window.location.host = authority;
+    state.otp = "learner@example.test";
+    state.courses = ["us-ww-treatment", "us-ww-collection"];
+    const path = "/us/wastewater/" + stream;
+    const grade = code === "NY" ? "&grade=" + (stream === "treatment" ? "3A" : "2") : "";
+    state.search = "next=" + encodeURIComponent(path + "?state=" + code + "&tab=practice" + grade);
+    const links = elements(render(Account)).map(item => item.props.href).filter(Boolean);
+    expect(links).toContain(path);
+    for (const tab of ["practice", "mock", "flashcards", "notes", "games"]) {
+      expect(links).toContain(path + "?state=" + code + "&tab=" + tab + grade);
+    }
+    expect(links.some(link => link.includes("state=") && !link.startsWith(path + "?"))).toBe(false);
+  });
+
+  it("rejects ambiguous, unrelated or non-US account returns", () => {
+    state.otp = "learner@example.test";
+    state.courses = ["us-ww-treatment"];
+    const path = "/us/wastewater/treatment?state=NY&tab=practice";
+    const good = "next=" + encodeURIComponent(path + "&grade=3A");
+    for (const search of [good + "&" + good, good + "&province=ON", good + "&billingCourse=us-ww-treatment",
+      "next=" + encodeURIComponent(path + "&state=NY"), "next=" + encodeURIComponent(path + "&grade=5A"),
+      "next=" + encodeURIComponent(path.replace("treatment", "collection")), good]) {
+      window.location.host = search === good ? "echeloninstitute.ca" : authority;
+      state.search = search;
+      const links = elements(render(Account)).map(item => item.props.href).filter(Boolean);
+      expect(links.some(link => link.includes("state="))).toBe(false);
+    }
+  });
+
+  it.each(waterPracticeRoutes)("restores the $state guide only for the purchased $courseKey", ({ courseKey, state: code, stream }) => {
     const suffix = "&country=US&state=" + code + "&billingCourse=" + courseKey;
     window.location.host = "www.echelonpass.com";
     expect(billingStudySuffix(courseKey, code, window.location.host)).toBe(suffix);
@@ -619,6 +649,9 @@ describe("personal receipts and state-specific study links", () => {
     state.otp = "learner@example.test";
     state.courses = ["abc-water-treatment", "abc-water-distribution"];
     const links = elements(render(Account)).map(item => item.props.href).filter(Boolean);
+    expect(links.filter(link => link.includes("lesson="))).toEqual([
+      `/us/courses?state=${code}&stream=${stream}&lesson=${courseKey}`,
+    ]);
     const course = getCourseByKey(courseKey)!;
     for (const path of [course.quizPath, course.mockExamPath, course.flashcardPath].filter(Boolean)) {
       expect(links).toContain(path + "?country=US&state=" + code);
@@ -646,7 +679,9 @@ describe("personal receipts and state-specific study links", () => {
     for (const extra of ["&province=ON", "&state=MD", "&billingCourse=" + key, "&country=US"]) {
       state.search = search + extra;
       expect(billingStudyReturn(state.search, authority)).toBe("");
-      expect(elements(render(Account)).map(item => item.props.href)).toContain(getCourseByKey(key)!.quizPath);
+      const hrefs = elements(render(Account)).map(item => item.props.href);
+      expect(hrefs).toContain(getCourseByKey(key)!.quizPath);
+      expect(hrefs.some(href => href?.includes("lesson="))).toBe(false);
     }
   });
 

@@ -4,7 +4,7 @@ import { sql } from "drizzle-orm";
 import { MySqlDialect } from "drizzle-orm/mysql-core";
 import { ELECTRICIAN_309A_PROGRAM_KEY } from "../shared/certificationPrograms";
 import { resolveCourseKey } from "../shared/courseRegistry";
-import { readPracticeReviewCounts, sharedBankReview } from "./practiceReviewEligibility";
+import { readPracticeReviewCounts, sharedBankReview, usesPracticeReviewPool } from "./practiceReviewEligibility";
 
 const dialect = new MySqlDialect();
 const identity = { userId: 7, email: "learner@example.test" };
@@ -43,6 +43,21 @@ function fixtureDb(attempts: Row[] = [attempt], certRows: Row[] = [question], ba
 }
 
 describe("course-family practice review counts", () => {
+  it.each([
+    "us-class1-water", "us-class1-water-dist", "wpi-class3-water-dist",
+    "us-texas-class-d-water", "co-wastewater-treatment", "ca-wastewater-collection-csm1",
+  ])("uses the delivered practice pool for active %s review actions", key => {
+    const course = resolveCourseKey(key)!;
+    expect(usesPracticeReviewPool(course)).toBe(true);
+    expect(usesPracticeReviewPool({ ...course, isActive: false })).toBe(false);
+  });
+
+  it.each(["us-ww-treatment", "us-ww-collection", "class1-water", "oit", "electrician-309a", "qc-opa"])(
+    "keeps %s on its existing review path", key => {
+      expect(usesPracticeReviewPool(resolveCourseKey(key)!)).toBe(false);
+    },
+  );
+
   it.each([null, "   "])("rejects a missing learner before any shared-bank query (email %j)", async email => {
     const select = vi.fn(() => { throw new Error("Unexpected query"); });
     await expect(sharedBankReview({ select } as any, { userId: null, email }, "wpi-class1-wastewater",

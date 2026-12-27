@@ -77,6 +77,38 @@ function expectLabelsInOrder(html: string, labels: string[]) {
 
 describe("primary navigation hierarchy", () => {
   it.each([
+    ["treatment", "MA", "6C", "mock"], ["collection", "MA", "III", "notes"],
+    ["treatment", "SD", "SP", "practice"], ["collection", "SD", "general", "mock"],
+    ["treatment", "NY", "3A", "flashcards"], ["collection", "WY", "2", "games"],
+  ])("keeps the signed %s edition %s %s on the header account and dashboard links", (stream, state, grade, tab) => {
+    vi.stubGlobal("window", { location: { host: "echelonpass.com", hash: "" } });
+    authState.email = "learner@example.test";
+    const path = "/us/wastewater/" + stream;
+    const search = `state=${state}&tab=${tab}&grade=${grade}`;
+    authState.search = search + "&token=ignored&next=ignored";
+    const html = renderNavigation(path);
+    expect(html).toContain('href="/account?next=' + encodeURIComponent(path + "?" + search) + '"');
+    expect(html).toContain('href="/dashboard?course=us-ww-' + stream + "&amp;" + search.replaceAll("&", "&amp;") + '"');
+    expect(html).not.toContain("ignored");
+  });
+
+  it("keeps unsupported wastewater grades out of the header and requires one U.S. edition", () => {
+    authState.isAuthenticated = true;
+    vi.stubGlobal("window", { location: { host: "echelonpass.com", hash: "" } });
+    const path = "/us/wastewater/collection";
+    authState.search = "state=SD&tab=mock&grade=SP";
+    expect(renderNavigation(path)).toContain('href="/account?next=' + encodeURIComponent(path + "?state=SD&tab=mock") + '"');
+    expect(renderNavigation(path)).not.toContain("grade=SP");
+    for (const search of ["", "state=SD&state=MA", "state=ZZ", "state=MA&country=CA", "state=MA&province=ON"]) {
+      authState.search = search;
+      expect(renderNavigation(path)).toContain('href="/account"');
+    }
+    vi.stubGlobal("window", { location: { host: "echeloninstitute.ca", hash: "" } });
+    authState.search = "state=MA&tab=mock&grade=III";
+    expect(renderNavigation(path)).toContain('href="/account"');
+  });
+
+  it.each([
     ["AZ", "us-class1-water-dist"], ["AZ", "wpi-class2-water"],
     ["AZ", "wpi-class4-wastewater"], ["AZ", "wpi-class3-water-coll"],
     ["SD", "us-class1-water"], ["SD", "us-class1-water-dist"],
@@ -89,8 +121,28 @@ describe("primary navigation hierarchy", () => {
     const html = renderNavigation(`/${key}`, "learning");
     const context = `country=US&amp;state=${code}`;
     expect(html).toContain(`href="/account?${context}"`);
+    expect(desktopLinks(`/${key}`, "learning")).toContain(`href="/account?${context}"`);
     expect(html).toContain(`href="/${key}-mock?${context}"`);
     expect(html).toContain(`href="/dashboard?course=${key}&amp;${context}"`);
+  });
+
+  it("carries only an active Missouri match from My courses on the US site", () => {
+    vi.useFakeTimers();
+    try {
+      vi.stubGlobal("window", { location: { host: "echelonpass.com", hash: "" } });
+      authState.email = "learner@example.test";
+      authState.search = "country=US&state=MO&token=ignored";
+      const courses = () => desktopLinks("/wpi-class2-water-dist-flashcards", "learning");
+      vi.setSystemTime(new Date("2027-01-01T05:59:59Z"));
+      expect(courses()).toContain('href="/account"');
+      vi.setSystemTime(new Date("2027-01-01T06:00:00Z"));
+      expect(courses()).toContain('href="/account?country=US&amp;state=MO"');
+      expect(desktopLinks("/us-class1-water-dist", "learning")).toContain('href="/account"');
+      vi.stubGlobal("window", { location: { host: "echeloninstitute.ca", hash: "" } });
+      expect(courses()).toContain('href="/account"');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("returns signed-in learners to their regional wastewater passes with only the validated state context", () => {

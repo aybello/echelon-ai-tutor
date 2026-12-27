@@ -61,14 +61,18 @@ beforeAll(async () => {
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
-async function offlinePage(stream: string, grade: string, listWastewater = false) {
+function offlinePage(stream: string, grade: string, listWastewater = false) {
+  return offlineRoute(route(stream, grade), listWastewater);
+}
+
+async function offlineRoute(url: string, listWastewater = false) {
   const page = await browser.newPage({ viewport: { width: 360, height: 820 }, reducedMotion: "reduce" });
   if (listWastewater) await page.addInitScript(() => Object.assign(window, { listWastewater: true }));
   page.on("pageerror", e => console.error(e.message));
   page.setDefaultTimeout(5000);
   await page.route("**/*", request => request.request().resourceType() === "document"
     ? request.fulfill({ contentType: "text/html", body: html }) : request.abort());
-  await page.goto(route(stream, grade));
+  await page.goto(url);
   return page;
 }
 
@@ -213,11 +217,58 @@ it("keeps chapter shortcuts inside the stream and outside the water correction s
   }
 });
 
-it("suggests only available water modules and protects the fixed preview", async () => {
-  const page = await offlinePage("water-treatment", "IA");
+const waterPractice = origin + "/us/practice/ny-water-treatment";
+
+it("keeps the active chapter and review while changing grade without forwarding other hints", async () => {
+  const page = await offlineRoute(waterPractice + "?country=US&state=NY&grade=IA&mode=missed&token=ignored&email=discard");
   try {
-    const url = origin + "/us/practice/ny-water-treatment?country=US&state=NY&grade=IA";
-    await page.goto(url);
+    const filtration = page.getByRole("button", { name: "Filtration" });
+    await filtration.click();
+    const grade = page.getByRole("combobox", { name: "New York study grade" });
+    await grade.selectOption("IIA");
+    expect(await filtration.getAttribute("aria-pressed")).toBe("true");
+    expect(new URL(page.url()).searchParams.get("mode")).toBe("missed");
+    expect(new URL(page.url()).searchParams.get("grade")).toBe("IIA");
+    expect(page.url()).not.toMatch(/token|email/);
+    expect(await page.getByRole("link").getAttribute("href")).toBe("/us/courses?state=NY&stream=water-treatment&grade=IIA#free-study");
+  } finally { await page.close(); }
+});
+
+it("keeps the equipment return and topic when changing the New York study grade", async () => {
+  const page = await offlineRoute(waterPractice + "?fromLab=centrifugal-pump&topic=Pumping&country=US&state=NY");
+  try {
+    const grade = page.getByRole("combobox", { name: "New York study grade" });
+    await grade.selectOption("C");
+    const returnLink = new URL(page.url()).searchParams;
+    expect(returnLink.get("fromLab")).toBe("1");
+    expect(returnLink.get("topic")).toBe("Pumping");
+    expect(returnLink.get("grade")).toBe("C");
+  } finally { await page.close(); }
+});
+
+it("drops unknown study options and oversized topics on a grade change", async () => {
+  const page = await offlineRoute(waterPractice + "?country=US&state=NY&panel=invalid&mode=x&revision=x&skill=x&calcOnly=x&preview=x&topic=" + "x".repeat(256));
+  try {
+    const grade = page.getByRole("combobox", { name: "New York study grade" });
+    await grade.selectOption("IIA");
+    expect(page.url()).toBe(waterPractice + "?country=US&state=NY&grade=IIA");
+  } finally { await page.close(); }
+});
+
+it("leaves a Canadian address unchanged when switching the study filter", async () => {
+  const page = await offlineRoute(waterPractice + "?country=CA&province=ON");
+  try {
+    const grade = page.getByRole("combobox", { name: "New York study grade" });
+    await grade.selectOption("C");
+    expect(page.url()).toBe(waterPractice + "?country=CA&province=ON");
+    expect(await grade.inputValue()).toBe("C");
+  } finally { await page.close(); }
+});
+
+it("suggests only available water modules and protects the fixed preview", async () => {
+  const url = waterPractice + "?country=US&state=NY&grade=IA";
+  const page = await offlineRoute(url);
+  try {
     const grade = page.getByRole("combobox", { name: "New York study grade" });
     const filtration = page.getByRole("button", { name: "Filtration" });
     expect(await grade.inputValue()).toBe("IA");
@@ -226,6 +277,13 @@ it("suggests only available water modules and protects the fixed preview", async
     expect(await filtration.getAttribute("aria-pressed")).toBe("true");
     await filtration.click();
     expect(await filtration.getAttribute("aria-pressed")).toBe("false");
+    await grade.selectOption("C");
+    expect(page.url()).toBe(url.replace("grade=IA", "grade=C"));
+    await page.reload();
+    expect(await grade.inputValue()).toBe("C");
+    await grade.selectOption("");
+    expect(new URL(page.url()).searchParams.has("grade")).toBe(false);
+    expect(await grade.inputValue()).toBe("");
     await grade.selectOption("C");
     expect(await filtration.count()).toBe(0);
     await checkWidth(page);

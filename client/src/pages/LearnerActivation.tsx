@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, Redirect, useRoute, useSearch } from "wouter";
 import { wastewaterStreamForProduct, wastewaterStudyHref } from "@shared/wastewaterPaths";
-import { waterStudySearch } from "./accountAccess";
-import { readUSStudyContext, withUSStudyContext } from "@shared/usStudyContext";
+import { mockStudyState } from "@shared/usMockFormat";
+import { useUSExamSchedule } from "@/hooks/useUSExamSchedule";
+import { activationStudySearch } from "./activationStudySearch";
 import { usPracticeScope } from "@/lib/usPracticeScope";
-import { safeCurrentDestination, signInHref } from "@shared/funnelNavigation";
+import { practiceHref, safeCurrentDestination, signInHref } from "@shared/funnelNavigation";
 import {
   ArrowRight,
   CalendarDays,
@@ -49,7 +50,10 @@ function topicEvidenceLabel(topic: string, breakdown?: Record<string, { correct:
 
 export default function LearnerActivation() {
   const [, params] = useRoute("/activate/:courseKey");
-  const usPractice = usPracticeScope(decodeURIComponent(params?.courseKey ?? ""), useSearch());
+  const search = useSearch();
+  // Refresh study links at a scheduled change without replacing the diagnostic draft.
+  useUSExamSchedule(mockStudyState(search));
+  const usPractice = usPracticeScope(decodeURIComponent(params?.courseKey ?? ""), search);
   const auth = trpc.dashboardAuth.me.useQuery(undefined, { retry: false });
   const oauth = useAuth();
   // Older receipt links may point to setup. These passes open directly in
@@ -72,10 +76,7 @@ function ActivationFlow({ auth, oauth, usPractice }: {
   const [, params] = useRoute("/activate/:courseKey");
   const courseKey = decodeURIComponent(params?.courseKey ?? "");
   const location = globalThis.window?.location;
-  const query = new URLSearchParams(location?.search);
-  const studyState = query.getAll("state").length === 1 && query.getAll("country").length === 1
-    ? readUSStudyContext(location.search).state?.code : undefined;
-  const studySearch = waterStudySearch(courseKey, location?.host, studyState);
+  const studySearch = activationStudySearch(courseKey, location?.search ?? "", location?.host);
   usePageMeta({
     title: "Set Up Your Study Plan — Echelon Institute",
     description: "Create your personalized Echelon study plan and starting baseline.",
@@ -229,7 +230,7 @@ function ActivationFlow({ auth, oauth, usPractice }: {
     const quizPath = status.data?.course.quizPath ?? "/dashboard";
     const weakTopic = result?.weakTopics?.[0];
     const destination = weakTopic ? `${quizPath}?topic=${encodeURIComponent(weakTopic)}` : quizPath;
-    return withUSStudyContext(destination, courseKey, studySearch);
+    return practiceHref(destination, courseKey, studySearch);
   }, [result, status.data, courseKey, studySearch]);
 
   const submitProfile = () => {
@@ -473,7 +474,7 @@ function ActivationFlow({ auth, oauth, usPractice }: {
 
             <div className="flex flex-col items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row">
               <p className="text-xs leading-5 text-slate-500">{result.calibrationNote}</p>
-              <Button asChild variant="outline"><Link href={withUSStudyContext(`/dashboard?course=${encodeURIComponent(courseKey)}`, courseKey, studySearch)}>Open My Study Plan</Link></Button>
+              <Button asChild variant="outline"><Link href={practiceHref(`/dashboard?course=${encodeURIComponent(courseKey)}`, courseKey, studySearch)}>Open My Study Plan</Link></Button>
             </div>
           </div>
         )}

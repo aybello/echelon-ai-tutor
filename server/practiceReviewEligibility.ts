@@ -4,7 +4,8 @@ import { ELECTRICIAN_309A_PROGRAM_KEY } from "../shared/certificationPrograms";
 import { attemptCourseFilter, attemptIdentityFilter, courseActivityScope } from "./courseActivityScope";
 import { learnerVisibleQuestionFilter } from "./questionGovernance";
 import type { getDb } from "./db";
-import { usStudyRows } from "./usSharedPractice";
+import { wastewaterStreamForProduct, type CourseEntry } from "../shared/courseRegistry";
+import { isSharedUSBank, usStudyRows } from "./usSharedPractice";
 import { buildPreviewSample } from "./practicePreview";
 import { FREE_TRIAL_LIMIT } from "./_core/access";
 
@@ -21,8 +22,14 @@ export function latestPracticeAttemptValue(
     WHERE ${scope} ORDER BY ${questionAttempts.createdAt} DESC, ${questionAttempts.id} DESC LIMIT 1)`;
 }
 
-/** Shared WPI courses use the same signed history on both sides of the border.
- * Limit actionable counts to the current draw without deleting past attempts. */
+/** Only the shared WPI and dedicated US question banks use this review pool.
+ * The two multi-state wastewater passes serve their own edition workspaces. */
+export function usesPracticeReviewPool(course: CourseEntry) {
+  return course.isActive && (isSharedUSBank(course.questionBankKey) || course.examFamily === "us-wpi"
+    || (course.examFamily === "us-state" && !wastewaterStreamForProduct(course.courseKey)));
+}
+
+/** Limit actions to the current draw without deleting historical attempts. */
 export async function sharedBankReview(
   db: NonNullable<Awaited<ReturnType<typeof getDb>>>, identity: Identity, courseKey: string,
   scope: { hasAccess: boolean; usPractice?: boolean; planTopics?: string[] },
@@ -62,7 +69,7 @@ export async function sharedBankReview(
     .orderBy(desc(latest.createdAt), desc(latest.id));
   let eligible = usStudyRows(rows, bank, scope.usPractice);
   if (!scope.hasAccess && eligible.length) {
-    // The shared WPI preview is sampled before region, review and validity
+    // The fixed preview is sampled before region, review and validity
     // filters, exactly as in getRandomQuestions. Never refill an excluded slot.
     const candidates = await db.select({
       questionNum: questions.questionNum, module: questions.module, isCalc: questions.isCalc,

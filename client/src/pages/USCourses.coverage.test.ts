@@ -491,3 +491,10 @@ describe("State course selection and exam limits", () => {
     expect(card(selected, "wpi-class1-wastewater")).toContain("Grades II–IV, ask ADEM");
   });
 });
+
+it("distinguishes the Delaware mock mix from state requirements on the course card", () => {
+  const scope = card(renderCourses("state=DE&stream=wastewater-treatment"), "de-wastewater-treatment");
+  expect(scope).toContain("Level I, Level II or mixed practice");
+  expect(scope).toContain("Echelon sets the mix of 90 multiple-choice and 10 true or false questions");
+  expect(scope).toContain("Delaware tests each level separately");
+});

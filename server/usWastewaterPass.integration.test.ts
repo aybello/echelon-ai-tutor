@@ -110,6 +110,44 @@ async function deliver(session: { id: string; [key: string]: unknown }, signingS
 
 describe.skipIf(!enabled)("US wastewater individual study passes", () => {
   it.each([
+    ["treatment", "MD", "5A", "maryland", "editionGrade"], ["collection", "WY", "2", "wyoming", "editionGrade"],
+    ["treatment", "NY", "3A", "new-york", "grade"], ["collection", "NY", "4", "new-york", "grade"],
+    ["collection", "MA", "III", "massachusetts", "grade"],
+  ] as const)("retains a validated %s %s %s mock choice only on the same US cancellation link", async (stream, studyState, grade, slug, field) => {
+    vi.stubEnv("US_WASTEWATER_RELEASE", wastewaterVersion);
+    const productKey = "us-ww-" + stream;
+    const pass = origin + wastewaterPassHref(stream, studyState);
+    const open = pass.replace("#course-prices", "&" + field + "=" + grade + "#course-prices");
+    const details = origin + "/us/states/" + slug + "?stream=wastewater-" + stream + "&" + field + "=" + grade;
+    const checkout = async (referer?: string) => {
+      await learner(null, referer).stripe.createCheckoutSession({ productKey, studyState });
+      return mocks.create.mock.lastCall![0];
+    };
+    const other = field === "grade" ? "editionGrade" : "grade";
+    const normal = await checkout();
+    expect(normal.cancel_url).toBe(pass);
+    expect(normal.line_items[0].price_data).toMatchObject({ currency: "usd", unit_amount: 7900 });
+    for (const referrer of [open, details + "&token=discard"]) {
+      const params = await checkout(referrer);
+      expect(params.cancel_url).toBe(open);
+      expect(params.success_url).toBe(normal.success_url);
+      expect(params.metadata).toEqual(normal.metadata);
+      expect(params.line_items).toEqual(normal.line_items);
+    }
+    for (const referrer of [open.replace(origin, "https://other.example.test"), details + "&state=" + (studyState === "MA" ? "NY" : "MA"),
+      details + "&state=" + studyState + "&state=" + studyState, details + "&grade=" + grade,
+      details.replace("&" + field + "=", "&" + other + "="), details + "&editionGrade=" + grade,
+      open.replace("&usProduct=" + productKey, "").replace("#course-prices", "&practice=course"),
+      details.replace("/us/states/" + slug + "?", "/dashboard?country=US&state=" + studyState + "&")]) {
+      const params = await checkout(referrer);
+      expect(params.cancel_url).not.toContain("grade=");
+      expect(params.cancel_url).not.toContain("editionGrade=");
+      expect(params.success_url).not.toContain("editionGrade=");
+      expect(params.success_url).not.toContain("grade=");
+    }
+  });
+
+  it.each([
     { stream: "treatment", count: 13, other: "collection", distinct: 572 },
     { stream: "collection", count: 22, other: "treatment", distinct: 617 },
   ] as const)("takes a New York $stream learner from checkout to all $count editions and expiry", async ({ stream, count, other, distinct }) => {

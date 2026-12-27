@@ -40,6 +40,37 @@ suite("learner reliability with a real database", () => {
     if (sessions.length) await db.delete(purchaseEmailOutbox).where(inArray(purchaseEmailOutbox.stripeSessionId, sessions));
     await db.delete(purchases).where(eq(purchases.email, email));
   });
+  it.each([["mi-wastewater-treatment", 60001], ["nc-water-treatment", 50001],
+    ["in-wastewater-treatment", 61001], ["in-wastewater-treatment", 61999]] as const)(
+    "keeps private %s mock item %i out of signed review even before limiting the draw", async (examType, reserve) => {
+      const learner = `review-${randomUUID()}@example.test`;
+      const { quiz } = appRouter.createCaller({ ...ctx, studentEmail: learner });
+      const item = { bankKey: examType, questionNum: 19, module: "Practice", topic: "Synthetic only",
+        question: "Synthetic practice", options: '["One","Two","Three","Four"]', correctIndex: 0,
+        explanation: "Synthetic review", reviewStatus: "approved" as const };
+      const attempt = (questionId: number, correct: "yes" | "no", courseKey: string = examType) =>
+        db.insert(questionAttempts).values({ examType: courseKey, courseKey, studentEmail: learner,
+          topic: item.topic, questionId, correct });
+      // The reserve exists only in the signed mock. A newer miss there must
+      // never crowd an available practice question out of a short review.
+      await db.insert(questions).values(item);
+      try {
+        await db.insert(purchases).values({ email: learner, productKey: examType, productName: "Mock QA",
+          amountCAD: 12900, stripeSessionId: `cs_review_${randomUUID()}`, accessExpiresAt: new Date(Date.now() + 86400000) });
+        await attempt(19, "no");
+        await attempt(reserve, "no");
+        expect(await quiz.getMissedQuestions({ examType, limit: 1 })).toEqual({ questionIds: [19], total: 1 });
+        expect((await quiz.getRandomQuestions({ bankKey: examType, reviewMode: "missed" })).questions.map(q => q.id)).toEqual([19]);
+        await attempt(19, "yes");
+        expect(await quiz.getMissedQuestions({ examType })).toEqual({ questionIds: [], total: 0 });
+        await attempt(reserve, "no", "other");
+        expect(await quiz.getMissedQuestions({ examType: "other" })).toEqual({ questionIds: [reserve], total: 1 });
+      } finally {
+        await db.delete(questionAttempts).where(eq(questionAttempts.studentEmail, learner));
+        await db.delete(purchases).where(eq(purchases.email, learner));
+        await db.delete(questions).where(and(eq(questions.bankKey, examType), eq(questions.questionNum, item.questionNum)));
+      }
+    });
   it("matches US follow-up recommendations to the same signed learner's actual fresh draw", async () => {
     const courseKey = "wpi-class1-wastewater";
     const topic = "Synthetic regional review";
@@ -116,8 +147,14 @@ suite("learner reliability with a real database", () => {
       await db.delete(questions).where(and(eq(questions.bankKey, courseKey), inArray(questions.questionNum, numbers)));
     }
   });
-  it.each([true, undefined] as const)("only recommends drawable review items after a shared pass expires (US: %s)", async usPractice => {
-    const courseKey = "wpi-class1-wastewater";
+  it.each([
+    ["wpi-class1-wastewater", true, "/wpi-class1-wastewater"],
+    ["wpi-class1-wastewater", undefined, "/wpi-class1-wastewater"],
+    ["us-class1-water", undefined, "/us-class1-water"],
+    ["us-class1-water-dist", undefined, "/us-class1-water-dist"],
+    ["co-wastewater-treatment", undefined, "/us/practice/co-wastewater-treatment"],
+    ["ca-wastewater-collection-csm1", undefined, "/us/practice/ca-wastewater-collection-csm1"],
+  ] as const)("only recommends drawable review items after %s expires (US subset: %s)", async (courseKey, usPractice, path) => {
     const topic = "Synthetic fixed practice";
     const weak = "Synthetic advanced treatment";
     const learner = `preview-${randomUUID()}@echelon.test`;
@@ -129,7 +166,7 @@ suite("learner reliability with a real database", () => {
       examType: courseKey, courseKey, studentEmail: learner, topic: questionId === numbers[15] ? weak : topic,
       questionId, correct: "no" as const, confidence: "low" as const,
     })));
-    const check = async (expected: number[], locked: boolean) => {
+    const check = async (expected: number[], locked: boolean, attemptedPreviewTopic = false) => {
       for (const reviewMode of ["missed", "low-confidence"] as const) {
         const draw = await account.quiz.getRandomQuestions({ bankKey: courseKey, usPractice, reviewMode });
         expect(draw.locked).toBe(locked);
@@ -143,10 +180,16 @@ suite("learner reliability with a real database", () => {
       const saved = await account.quiz.getRandomQuestions({ bankKey: courseKey, usPractice, reviewMode: "bookmarked" });
       expect(saved.total).toBe((locked ? 1 : 2) + (usPractice ? 0 : 1));
       expect.soft(plan?.totalBookmarked).toBe(saved.total);
+      // Progress includes weak topics with a single attempt. Only make
+      // existing learner topics with an available draw actionable.
+      expect.soft(plan?.availableWeakTopics?.sort()).toEqual([
+        ...(!locked ? [weak] : []),
+        ...(attemptedPreviewTopic ? [topic] : []),
+      ].sort());
       const focused = await account.quiz.getRandomQuestions({ bankKey: courseKey, usPractice, topic: weak });
       expect(focused.total).toBe(locked ? 0 : 1);
       expect.soft(plan?.recommendations.find(item => item.type === "weak_topic")?.actionHref)
-        .toBe(focused.total ? `/${courseKey}?topic=${encodeURIComponent(weak)}` : undefined);
+        .toBe(focused.total ? `${path}?topic=${encodeURIComponent(weak)}` : undefined);
       expect.soft(plan?.recommendations.some(item => item.type === "mock_exam")).toBe(false);
       expect.soft(await account.quiz.getMissedQuestions(input)).toEqual({ questionIds: expected, total: expected.length });
     };
@@ -168,15 +211,23 @@ suite("learner reliability with a real database", () => {
       await check([numbers[15]], false);
       await db.update(purchases).set({ accessExpiresAt: new Date(Date.now() - 86400000) })
         .where(eq(purchases.stripeSessionId, session));
-      // A Canadian-only preview slot must not pull #16 into the US sample.
+      // A filtered shared-bank slot must not pull #16 into the preview.
+      // Dedicated banks use their whole approved sample without a WPI filter.
       await check([], true);
+      expect(await account.dashboard.revisionPlan({ courseKey, usPractice })).toEqual([]);
+      expect((await account.dashboard.topicAccuracy({ courseKey })).topics)
+        .toContainEqual(expect.objectContaining({ name: weak, total: 50, accuracy: 0 }));
       await record(numbers[0]);
-      await check(usPractice ? [] : [numbers[0]], true);
+      // The excluded miss contributes to topic history. Other eligible questions
+      // on that topic are still available to a U.S. learner in the shared bank.
+      expect((await account.quiz.getRandomQuestions({ bankKey: courseKey, usPractice, topic })).total)
+        .toBe(usPractice ? 14 : 15);
+      await check(usPractice ? [] : [numbers[0]], true, true);
       await record(numbers[1]);
-      await check(usPractice ? [numbers[1]] : [numbers[1], numbers[0]], true);
+      await check(usPractice ? [numbers[1]] : [numbers[1], numbers[0]], true, true);
       await db.update(purchases).set({ accessExpiresAt: new Date(Date.now() + 86400000) })
         .where(eq(purchases.stripeSessionId, session));
-      await check(usPractice ? [numbers[1], numbers[15]] : [numbers[1], numbers[0], numbers[15]], false);
+      await check(usPractice ? [numbers[1], numbers[15]] : [numbers[1], numbers[0], numbers[15]], false, true);
     } finally {
       await db.delete(bookmarks).where(eq(bookmarks.studentEmail, learner));
       await db.delete(questionAttempts).where(eq(questionAttempts.studentEmail, learner));

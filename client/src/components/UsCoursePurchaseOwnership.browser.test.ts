@@ -116,3 +116,23 @@ it.each([
     expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
   } finally { await page.close(); }
 });
+
+it.each([
+  ["CT", "I", "&grade=I"],
+  ["ME", "II", "&grade=II"],
+  ["MA", "III", "&grade=III"],
+  ["RI", "IV", "&grade=IV"],
+  ["MA", "III&grade=III", ""],
+  ["ME", "II&editionGrade=II", ""],
+  ["CT", "I&state=MA", ""],
+  ["RI", "IV&country=CA", ""],
+])("opens an owned %s collection pass with only its valid regional grade %s", async (state, grade, suffix) => {
+  const key = "us-ww-collection";
+  const query = `?state=${state}&stream=wastewater-collection&grade=${grade}&usProduct=${key}`;
+  const page = await mount({ data: { hasAccess: true } }, key, state, query);
+  try {
+    expect(await page.getByRole("link", { name: /^Open / }).getAttribute("href", { timeout: 4000 }))
+      .toBe(`/us/wastewater/collection?state=${state}&tab=practice${suffix}`);
+    expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
+  } finally { await page.close(); }
+});

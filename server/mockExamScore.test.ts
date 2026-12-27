@@ -233,6 +233,10 @@ describe("real server scoring configurations", () => {
     });
     data.answers.forEach((answer, i) => { answer.selectedIndex = i < correct || i >= 100 ? 0 : null; });
     const { insertValues } = makeDb(rows);
+    // A still-valid signed session alone must not release answers or save a score.
+    await expect(caller.exam.submitMock(data)).rejects.toMatchObject({ code: "FORBIDDEN" });
+    expect(insertValues).not.toHaveBeenCalled();
+    vi.mocked(resolveAccessForRequest).mockResolvedValueOnce(true);
     const result = await caller.exam.submitMock(data);
     expect(result).toMatchObject({ score: correct, total: 100, pct: correct, passed });
     expect(result.review).toHaveLength(110);

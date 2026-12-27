@@ -1,5 +1,8 @@
 import { formatQuestionBankAccessFeature } from "./questionBankInventory";
 
+// Only use for courses with this fixed format. Regional WPI, OIT and Quebec forms differ.
+export const STANDARD_THREE_HOUR_MOCK_FEATURE = "Timed mock exam (100 questions, 3 hours)";
+
 const DEFAULT_OFFER_FEATURES = [
   "Timed mock exam",
   "AI Tutor explanations on every question",

@@ -19,6 +19,7 @@ import { bankKeyToExamType, resolveEntitlementsByEmail } from "./_core/access";
 import type { TrpcContext } from "./_core/context";
 import { formatPurchasePaymentAmount, type PurchaseConfirmationPayload } from "./email";
 import { renderPurchaseConfirmationEmail } from "./purchaseConfirmationTemplate";
+import { issuePracticeReceipt, permitsPracticeAttempt } from "./practiceQuestionReceipt";
 import { stripeRouter } from "./routers/stripeRouter";
 import { registerStripeWebhook } from "./stripe/webhook";
 
@@ -153,11 +154,11 @@ async function checkout(productKey: string, site: string = origin, referer?: str
   return { session, params, result };
 }
 
-async function deliver(session: object, signingSecret = secret) {
+async function deliver(session: object, signingSecret = secret, eventId = "evt_us_fixture") {
   const post = vi.fn();
   registerStripeWebhook({ post } as unknown as Express);
   const handler = post.mock.calls[0][2] as (req: Request, res: Response) => Promise<unknown>;
-  const payload = JSON.stringify({ id: "evt_us_fixture", type: "checkout.session.completed", data: { object: session } });
+  const payload = JSON.stringify({ id: eventId, type: "checkout.session.completed", data: { object: session } });
   const signature = Stripe.webhooks.generateTestHeaderString({ payload, secret: signingSecret });
   const res = { statusCode: 200, status(code: number) { this.statusCode = code; return this; }, json: vi.fn(), send: vi.fn() };
   await handler({ headers: { "stripe-signature": signature }, body: Buffer.from(payload) } as unknown as Request, res as unknown as Response);
@@ -180,17 +181,28 @@ describe("Individual passes on echelonpass.com", () => {
   // No live network, payments or sessions. Only the OTP, receipt lookup, and exam
   // data are synthetic on top of the usual isolated Stripe and database fixtures.
   it.each([
-    { site: origin, width: 390 },
-    { site: "https://www.echelonpass.com", width: 1280 },
-  ])("keeps an Arizona buyer in the same mock through personal billing on $site ($width px)", async ({site, width}) => {
-    const { runUSBuyer } = await import("./testHelpers/usBuyerBrowser");
-    const key = "wpi-class2-water-coll";
-    const { orders, receipts } = fixture(["wpi-class2-wastewater-coll"]);
+    { state: "HI", site: origin, width: 390 },
+    { state: "HI", site: "https://www.echelonpass.com", width: 1280 },
+    { state: "SD", site: origin, width: 390 },
+    { state: "SD", site: "https://www.echelonpass.com", width: 1280 },
+    { state: "AZ", site: origin, width: 390 },
+    { state: "AZ", site: "https://www.echelonpass.com", width: 1280 },
+    { state: "NY", site: origin, width: 390 },
+    { state: "NY", site: "https://www.echelonpass.com", width: 1280 },
+    { state: "MD", site: origin, width: 390 },
+    { state: "MD", site: "https://www.echelonpass.com", width: 1280 },
+    { state: "TX", site: origin, width: 390 },
+    { state: "TX", site: "https://www.echelonpass.com", width: 1280 },
+  ] as const)("keeps a $state buyer in the purchased course through personal billing on $site ($width px)", async ({site, width, state}) => {
+    const { runUSBuyer, buyerJourneys } = await import("./testHelpers/usBuyerBrowser");
+    const { key, cents, course, billing } = buyerJourneys[state];
+    if (state === "NY") vi.stubEnv("US_WASTEWATER_RELEASE", wastewaterVersion);
+    const { orders, receipts } = fixture([state === "AZ" ? "wpi-class2-wastewater-coll" : key]);
     mocks.intent.mockResolvedValue({ status: "succeeded", latest_charge: { paid: true, created: Math.floor(Date.now()/1000) } });
     let signedIn = false;
-    let starts = 0;
+    let studyActions = 0;
     let purchase: Awaited<ReturnType<typeof checkout>> | undefined;
-    await runUSBuyer(site, width, buyer, async (name, input) => {
+    await runUSBuyer(state, site, width, buyer, async (name, input) => {
       const api = caller(signedIn ? buyer : null, site);
       switch (name) {
         case "auth.me": return null;
@@ -198,9 +210,10 @@ describe("Individual passes on echelonpass.com", () => {
         case "stripe.getCommercialAvailability": return api.getCommercialAvailability();
         case "stripe.checkAccess": return api.checkAccess({ examType: String(input.examType) });
         case "stripe.createCheckoutSession": {
-          expect(input).toMatchObject({ productKey: key, studyState: "AZ" });
-          purchase = await checkout(String(input.productKey), site, undefined, String(input.studyState));
-          expect(purchase.session).toMatchObject({ currency: "usd", amount_subtotal: 12900 });
+          expect(input.productKey).toBe(key);
+          expect(input.studyState).toBe(state === "TX" ? undefined : state);
+          purchase = await checkout(key, site, undefined, input.studyState as string | undefined);
+          expect(purchase.session).toMatchObject({ currency: "usd", amount_subtotal: cents });
           return purchase.result;
         }
         case "test.checkout": {
@@ -211,6 +224,21 @@ describe("Individual passes on echelonpass.com", () => {
           expect(await deliver(session)).toBe(200);
           expect(orders).toHaveLength(1);
           expect(receipts).toHaveLength(1);
+          const receipt = renderPurchaseConfirmationEmail(receipts[0], {
+            amountFormatted: formatPurchasePaymentAmount(cents, "usd"), accessLabel: "12 months",
+          });
+          if (state === "MD") {
+            expect(receipt.text).toContain(origin + buyerJourneys.MD.guide);
+            expect(await caller(buyer, site).checkAccess({ examType: "abc-water-distribution" })).toMatchObject({ hasAccess: false });
+          }
+          if (state === "HI" || state === "SD") {
+            const other = state === "HI" ? "us-class1-water-dist" : "us-class1-water";
+            for (const denied of [other, "class1-water", "class1-water-dist"]) {
+              expect(await caller(buyer, site).checkAccess({ examType: denied })).toMatchObject({ hasAccess: false });
+            }
+          }
+          expect(receipt.text).toContain(origin + billing);
+          expect(receipt.html).toContain(`href="${origin}${billing.replaceAll("&", "&amp;")}"`);
           Object.assign(orders[0], { id: 41 });
           return params.success_url.replace("{CHECKOUT_SESSION_ID}", session.id);
         }
@@ -237,20 +265,60 @@ describe("Individual passes on echelonpass.com", () => {
         case "stripe.getMySubscriptionsForEmailSession": return { subscriptions: [], unlockedExamTypes: [] };
         case "stripe.operatorReceipts":
           expect(signedIn).toBe(true);
-          return [{ id: 41, course: "AZ Collection", currency: "usd", amount: orders[0].amountCAD, status: "paid", createdAt: new Date() }];
+          return [{ id: 41, course, currency: "usd", amount: orders[0].amountCAD, status: "paid", createdAt: new Date() }];
         case "stripe.operatorReceipt":
           expect(signedIn).toBe(true);
           expect(input.purchaseId).toBe(41);
-          return { id: 41, course: "AZ Collection", paidAt: new Date(), payerName: "Operator", payerEmail: buyer,
+          return { id: 41, course, paidAt: new Date(), payerName: "Operator", payerEmail: buyer,
             receiptNumber: "TEST-41", subtotal: orders[0].amountCAD, total: orders[0].amountCAD, tax: 0, discount: 0, currency: "usd" };
         case "training.start":
         case "training.heartbeat":
         case "training.complete": return { success: true };
         case "quiz.getBankMeta": return { totalQuestions: 500, modules: ["Operations"], moduleTargets: null };
+        case "nyGrade.status": return { enabled: false };
+        case "wastewaterCourse.identity":
+        case "wastewaterCourse.open":
+        case "wastewaterCourse.practiceAnswer": {
+          expect(state).toBe("NY");
+          expect(signedIn).toBe(true);
+          const { wastewaterCourseRouter } = await import("./routers/wastewaterCourseRouter");
+          const learner = wastewaterCourseRouter.createCaller({ studentEmail: buyer, user: null,
+            res: { setHeader() {} }, req: { headers: { host: "echelonpass.com" } },
+          } as unknown as TrpcContext);
+          if (name === "wastewaterCourse.identity") return learner.identity();
+          expect(input.key).toBe("us-ww-ny-treatment");
+          if (name === "wastewaterCourse.open") return learner.open(input as Parameters<typeof learner.open>[0]);
+          expect(input.choice).toBe(0);
+          studyActions++;
+          return learner.practiceAnswer(input as Parameters<typeof learner.practiceAnswer>[0]);
+        }
+        case "quiz.getRandomQuestions": {
+          expect(["MD", "TX", "HI", "SD"]).toContain(state);
+          expect(input.bankKey).toBe(key);
+          expect(signedIn).toBe(true);
+          expect(await api.checkAccess({ examType: key })).toMatchObject({ hasAccess: true });
+          const questions = Array.from({length: 15}, (_, i) => ({
+            id: i + 1, module: "Operations", topic: "Storage", difficulty: "medium",
+            question: "Synthetic water question " + (i + 1), options: ["Alpha","Bravo","Charlie","Delta"],
+            correctIndex: 0, explanation: "Synthetic water explanation", isCalc: false, attemptToken: "test-" + i,
+          }));
+          return { questions, total: 500, locked: false, hasMore: true };
+        }
+        case "quiz.logAttempt":
+          expect(["MD", "TX", "HI", "SD"]).toContain(state);
+          expect(signedIn).toBe(true);
+          expect(input).toMatchObject({ examType: key, bankKey: key, quizMode: "standard" });
+          studyActions++;
+          return { success: true };
+        case "quiz.getModuleOverviews": return {};
+        case "quiz.getMissedQuestions": return { total: 0, questionIds: [] };
+        case "dashboard.bookmarkedQuestions":
+        case "dashboard.lowConfidenceQuestions": return [];
+        case "funnelAnalytics.track": return { success: true };
         case "exam.startMock":
           expect(input).toMatchObject({ courseKey: key, usPractice: true, studyState: "AZ" });
           expect(await api.checkAccess({ examType: key })).toMatchObject({ hasAccess: true });
-          starts++;
+          studyActions++;
           return { sessionId: "mock-1", token: "ticket-1", examType: key, preview: false, duration: 10800,
             deadline: Date.now() + 10800000, questions: Array.from({ length: 110 }, (_, i) => ({
               id: 7001 + i, module: "Operations", question: "Practice item " + (i + 1), options: ["Alpha","Bravo","Charlie","Delta"],
@@ -258,7 +326,7 @@ describe("Individual passes on echelonpass.com", () => {
         default: throw new Error("Unexpected request " + name);
       }
     });
-    expect(starts).toBe(1);
+    expect(studyActions).toBe(1);
   }, 30000);
 
   it.each([
@@ -302,6 +370,75 @@ describe("Individual passes on echelonpass.com", () => {
     expect(seen.size).toBe(155);
     expect(checked).toBe(placements);
   }, 30000);
+
+  it.each([
+    { key: "us-class1-water", state: "HI", other: "us-class1-water-dist" },
+    { key: "us-class1-water-dist", state: "SD", other: "us-class1-water" },
+  ])("restores only the purchased $state Class I course after expiry and a second payment", async ({ key, state, other }) => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    const { orders, receipts } = fixture([key]);
+    const access = () => caller(buyer).checkAccess({ examType: key });
+    const firstPaid = Date.parse("2026-12-27T14:00:00Z");
+    const expires = Date.parse("2027-12-27T14:00:00Z");
+    const paidAgain = Date.parse("2028-02-29T15:30:00Z");
+    const secondExpiry = Date.parse("2029-02-28T15:30:00Z");
+    const charge = (when: number) => ({ status: "succeeded", latest_charge: { paid: true, created: when / 1000 } });
+    vi.setSystemTime(firstPaid);
+    const { session: first } = await checkout(key, origin, undefined, state);
+    mocks.intent.mockResolvedValue(charge(firstPaid));
+    expect(await deliver(first)).toBe(200);
+    Object.assign(orders[0], { id: 41 });
+    vi.setSystemTime(expires - 1);
+    const active = await access();
+    expect(active).toMatchObject({ hasAccess: true, recoveryOwner: expect.any(String) });
+    // An unexpired practice receipt cannot override a lapsed paid pass.
+    const owner = active.recoveryOwner!;
+    const token = await issuePracticeReceipt(key, [31], owner, false);
+    expect(await permitsPracticeAttempt(token, key, 31, owner, active.hasAccess)).toBe(true);
+    vi.setSystemTime(expires);
+    const lapsed = await access();
+    expect(lapsed.hasAccess).toBe(false);
+    expect(await permitsPracticeAttempt(token, key, 31, owner, lapsed.hasAccess)).toBe(false);
+    expect(await deliver(first)).toBe(200);
+    expect((await access()).hasAccess).toBe(false);
+    expect(orders).toHaveLength(1);
+    expect(receipts).toHaveLength(1);
+
+    vi.setSystemTime(paidAgain);
+    const { session } = await checkout(key, origin, undefined, state);
+    const second = { ...session, id: "cs_test_us_second", payment_intent: "pi_test_second" };
+    mocks.retrieve.mockResolvedValue(second);
+    mocks.intent.mockResolvedValue(charge(paidAgain));
+    expect(await caller(buyer).verifySession({ sessionId: second.id })).toMatchObject({
+      fulfillmentPending: true, unlockedExamTypes: [],
+    });
+    expect((await access()).hasAccess).toBe(false);
+    expect(await deliver(second, secret, "evt_us_second")).toBe(200);
+    expect(await deliver(second, secret, "evt_us_second")).toBe(200);
+    expect(orders).toHaveLength(2);
+    expect(receipts).toHaveLength(2);
+    Object.assign(orders[1], { id: 42 });
+    expect(orders.map(row => row.accessExpiresAt)).toEqual([new Date(expires), new Date(secondExpiry)]);
+    expect(receipts[1]).toMatchObject({ checkoutSite: "US", checkoutState: state, paymentCurrency: "usd", amountCAD: 12900 });
+    expect(await caller(buyer).verifySession({ sessionId: second.id })).toMatchObject({
+      purchaseCurrent: true, receiptPurchaseId: 42, checkoutState: state, unlockedExamTypes: [key],
+    });
+    mocks.retrieve.mockResolvedValue(first);
+    expect(await caller(buyer).verifySession({ sessionId: first.id })).toMatchObject({
+      purchaseCurrent: false, receiptPurchaseId: 41, unlockedExamTypes: [], accessExpiresAt: new Date(expires),
+    });
+    mocks.intent.mockResolvedValue(charge(firstPaid));
+    expect(await deliver(first)).toBe(200);
+    expect(orders).toHaveLength(2);
+    expect(receipts).toHaveLength(2);
+    expect(await access()).toMatchObject({ hasAccess: true, recoveryOwner: active.recoveryOwner });
+    expect((await resolveEntitlementsByEmail(buyer)).unlockedExamTypes).toEqual([key]);
+    for (const examType of [other, "class1-water", "class1-water-dist"]) {
+      expect((await caller(buyer).checkAccess({ examType })).hasAccess).toBe(false);
+    }
+    vi.setSystemTime(secondExpiry);
+    expect((await access()).hasAccess).toBe(false);
+  });
 
   it("retains receipt access only for the verified buyer of an expired pass", async () => {
     const { orders } = fixture(["us-class1-water"]);

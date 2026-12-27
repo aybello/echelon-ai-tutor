@@ -5,7 +5,7 @@ import { issueAssessmentActivity } from "../assessmentActivity";
 import type { AssessmentActivityIssue } from "../../shared/assessmentActivity";
 import { revisionConcepts } from "../../shared/revisionConcepts";
 import { bankRevisionConcept, latestMockFilter } from "../revisionPlan";
-import { MAX_OPTION_CODE_UNITS, practiceRowEligible, latestPracticeAttemptValue, sharedBankReview } from "../practiceReviewEligibility";
+import { MAX_OPTION_CODE_UNITS, practiceRowEligible, latestPracticeAttemptValue, sharedBankReview, usesPracticeReviewPool } from "../practiceReviewEligibility";
 import { isStateMockReserve } from "../stateMockReserve";
 import { practiceOperationHash, savePracticeAttempt } from "../practiceAttemptStore";
 import { resolveAttemptAttribution, validateIssuedAttribution } from "../teams/attemptAttribution";
@@ -650,7 +650,7 @@ export const quizRouter = router({
         }
 
         const course = resolveCourseKey(input.examType);
-        if (course?.isActive && isSharedUSBank(course.questionBankKey) && (userId || studentEmail)) {
+        if (course && usesPracticeReviewPool(course) && (userId || studentEmail)) {
           // Match the issued review. A signed account supersedes a stale OTP cookie.
           const identity = await resolveLearningIdentity(ctx);
           const { missedIds } = await sharedBankReview(db, {

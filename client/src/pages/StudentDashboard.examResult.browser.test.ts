@@ -13,6 +13,7 @@ beforeAll(async () => {
   const mocks: Record<string, string> = {
     "@/_core/hooks/useAuth": "export const useAuth=()=>({loading:false,isAuthenticated:false});",
     "@/_core/hooks/useLogout": "export const useLogout=()=>({isPending:false});",
+    "@/hooks/useAssessmentActivity": "export const useAssessmentActivity=()=>({observe(){},retry(){},saveError:false});",
     "@/hooks/usePageMeta": "export const usePageMeta=()=>{};",
     "@/lib/trpc": `
       import {useQuery} from "@tanstack/react-query";
@@ -20,6 +21,8 @@ beforeAll(async () => {
       const queries = {
         "dashboardAuth.me": sessionStorage.verified ? {email} : null,
         "dashboard.studyFocus": {courseKey:"oit"},
+        "dashboard.studyPlan": JSON.parse(sessionStorage.plan || "null"),
+        "activation.status": JSON.parse(sessionStorage.activation || "null"),
         "dashboard.dailyActivity": [], "dashboard.recentSessions": [], "dashboard.aiSessionHistory": [],
         "dashboard.difficultyBreakdown": [], "dashboard.courseBreakdown": [],
         "dashboard.pendingExamResult": JSON.parse(sessionStorage.pending || "null"),
@@ -63,7 +66,10 @@ beforeAll(async () => {
       const Account = () => <AccountContent isCurrent={() => true} returning={false} />;
       import OtpLogin from "./client/src/pages/OtpLogin";
       import StudentDashboard from "./client/src/pages/StudentDashboard";
-      const Page = location.pathname === "/account" ? Account : location.pathname === "/login/otp" ? OtpLogin : StudentDashboard;
+      import LearnerActivation from "./client/src/pages/LearnerActivation";
+      import {Route} from "wouter";
+      const Setup = () => <Route path="/activate/:courseKey" component={LearnerActivation}/>;
+      const Page = location.pathname.startsWith("/activate/") ? Setup : location.pathname === "/account" ? Account : location.pathname === "/login/otp" ? OtpLogin : StudentDashboard;
       createRoot(document.getElementById("root")).render(<QueryClientProvider client={new QueryClient()}><Page/></QueryClientProvider>);
     ` },
     alias: { "@": process.cwd() + "/client/src", "@shared": process.cwd() + "/shared" },
@@ -77,12 +83,12 @@ beforeAll(async () => {
 }, 30_000);
 afterAll(async () => { await browser?.close(); });
 
-async function fixture(run: (page: Page) => Promise<void>) {
+async function fixture(run: (page: Page) => Promise<void>, site = origin) {
   const page = await browser.newPage({ viewport:{width:390, height:844}, serviceWorkers:"block" });
   page.setDefaultTimeout(5000);
   await page.route("**/*", route => {
     const url = new URL(route.request().url());
-    if (url.origin !== origin) return route.abort();
+    if (url.origin !== site) return route.abort();
     if (url.pathname === "/fixture.js") return route.fulfill({ contentType:"application/javascript", body:script });
     if (!route.request().isNavigationRequest()) return route.abort();
     return route.fulfill({ contentType:"text/html", body:'<!doctype html><div id="root"></div><script src="/fixture.js"></script>' });
@@ -255,3 +261,88 @@ it("shows first-try accuracy, keeps a retake separate and edits only the selecte
     expect(await saves(page)).toEqual([{ courseKey:"class1-water", result:"failed", examDate:"2025-01-30", editId:1 }]);
   });
 }, 15_000);
+
+it.each(["dashboard", "diagnostic"])("updates open Missouri %s links at midnight Central without reloading", async view => {
+  const usSite = "https://echelonpass.com";
+  await fixture(async page => {
+    const key = "wpi-class2-water-dist";
+    const dashboard = view === "dashboard";
+    await page.addInitScript(({ key, dashboard }) => {
+      sessionStorage.verified = "yes";
+      sessionStorage.plan = JSON.stringify({ examType: key, hasData: false, totalMissed: 0, recommendations: [] });
+      sessionStorage.activation = JSON.stringify({
+        status: dashboard ? "not_started" : "completed",
+        course: { courseKey: key, displayName: "Fixture", quizPath: "/" + key },
+        diagnostic: dashboard ? undefined : {
+          score: 50, label: "Sample", weakTopics: ["Water quality"], strongTopics: ["Safety"], calibrationNote: "Practice only",
+        },
+      });
+    }, { key, dashboard });
+    await page.clock.setFixedTime(new Date("2027-01-01T05:59:59Z"));
+    const source = dashboard ? "/dashboard?course=" + key + "&" : "/activate/" + key + "?";
+    await page.goto(usSite + source + "country=US&state=MO");
+    const links = dashboard ? [
+      page.locator(".study-loop-details a[href^='/activate/']"),
+      page.locator(".study-loop-details a[href^='/wpi-class2-water-dist-mock']"),
+    ] : [
+      page.getByRole("link", { name: "Continue studying" }),
+      page.getByRole("link", { name: "Open My Study Plan" }),
+    ];
+    const paths = async () => Promise.all(links.map(link => link.getAttribute("href")));
+    const before = dashboard ? ["/activate/" + key, "/" + key + "-mock"]
+      : ["/" + key + "?topic=Water%20quality", "/dashboard?course=" + key];
+    expect(await paths()).toEqual(before);
+    const originalDocument = await page.evaluateHandle(() => document);
+    await page.clock.setFixedTime(new Date("2027-01-01T06:00:00Z"));
+    await page.evaluate(() => window.dispatchEvent(new Event("pageshow")));
+    const after = before.map(path => {
+      const url = new URL(path, usSite);
+      url.searchParams.set("country", "US");
+      url.searchParams.set("state", "MO");
+      return url.pathname + url.search;
+    });
+    await expect.poll(paths).toEqual(after);
+    expect(await originalDocument.evaluate(original => original === document)).toBe(true);
+    await originalDocument.dispose();
+  }, usSite);
+});
+
+it.each([
+  ["https://echelonpass.com", "country=CA&province=AB", "province=AB", 390],
+  ["https://echelonpass.com", "country=US&state=MO&province=NS", "province=NS", 1280],
+  ["https://echeloninstitute.ca", "country=US&state=MO", "country=US&state=MO", 390],
+] as const)("keeps the shared practice pool through setup at %s for %s", async (site, search, expected, width) => {
+  await fixture(async page => {
+    const key = "wpi-class2-water-dist";
+    await page.setViewportSize({width, height: 844});
+    await page.clock.setFixedTime(new Date("2027-01-01T06:00:00Z"));
+    await page.addInitScript(key => {
+      const dashboard = location.pathname === "/dashboard";
+      sessionStorage.verified = "yes";
+      sessionStorage.plan = JSON.stringify({ examType: key, hasData: false, totalMissed: 0, recommendations: [] });
+      sessionStorage.activation = JSON.stringify({
+        status: dashboard ? "not_started" : "completed",
+        course: { courseKey: key, displayName: "Fixture", quizPath: "/" + key },
+        diagnostic: dashboard ? undefined : {
+          score: 50, label: "Sample", weakTopics: ["Water quality"], strongTopics: ["Safety"], calibrationNote: "Practice only",
+        },
+      });
+    }, key);
+    await page.goto(site + "/dashboard?course=" + key + "&" + search + "&token=drop&next=/other");
+    const setup = page.locator(".study-loop-details a[href^='/activate/']");
+    const href = await setup.getAttribute("href");
+    expect(href).toBe("/activate/" + key + "?" + expected);
+    await page.goto(site + href);
+    for (const [label, path, field, value] of [
+      ["Continue studying", "/" + key, "topic", "Water quality"],
+      ["Open My Study Plan", "/dashboard", "course", key],
+    ]) {
+      const target = await page.getByRole("link", { name: label }).getAttribute("href");
+      const url = new URL(target!, site);
+      expect(url.origin + url.pathname).toBe(site + path);
+      const params = new URLSearchParams(expected);
+      params.set(field, value);
+      expect([...url.searchParams].sort()).toEqual([...params].sort());
+    }
+  }, site);
+});

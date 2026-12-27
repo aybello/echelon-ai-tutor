@@ -17,6 +17,7 @@ afterEach(async () => {
 async function fixture() {
   const t = initTRPC.create({ transformer: superjson });
   const router = t.router({
+    exam: t.router({ recoverMock: t.procedure.input((input: unknown) => input).query(({ input }) => input) }),
     teamFlex: t.router({
       checkoutOrganizations: t.procedure.input((input: unknown) => input).query(({ input }) => ({ input, rows: [] })),
       checkoutStatus: t.procedure.input((input: unknown) => input).query(({ input }) => ({ input, state: "processing" })),
@@ -85,6 +86,25 @@ describe("application tRPC owner-read transport privacy", () => {
       expect(request).toMatchObject({ method: "POST", credentials: "include" });
       expect(request.body).toContain(String(order.orderId));
       expect(request.url).not.toMatch(/input=|cs_test|orderId|sessionId/);
+    }
+  });
+
+  it("recovers full exam receipts without putting the signed form or pass in a URL", async () => {
+    const { client, requests } = await fixture();
+    const inputs = ["abc-water-treatment", "us-class1-water"].map(courseKey => ({
+      courseKey, sessionToken: "fixture-signed-form-".padEnd(64_000, "x"), accessToken: "fixture-pass",
+    }));
+    const recovered = await Promise.all(inputs.map(input => client.query("exam.recoverMock", input)));
+    expect(recovered).toEqual(inputs);
+    expect(requests).toHaveLength(2);
+    for (const input of inputs) {
+      const request = requests.find(item => item.body?.includes(input.courseKey))!;
+      expect(request).toMatchObject({ method: "POST", credentials: "include" });
+      expect(new URL(request.url).pathname).toBe("/api/trpc/exam.recoverMock");
+      expect(request.url).not.toMatch(/input=|fixture-|sessionToken|accessToken/);
+      expect(request.body).toContain(input.sessionToken);
+      expect(request.body).toContain(input.accessToken);
+      expect(request.activity).toBeTruthy();
     }
   });
 

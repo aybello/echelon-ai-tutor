@@ -114,6 +114,8 @@ it.each(waterPracticeRoutes)("opens $state $stream practice and returns to the s
       expect(await guideTab.getAttribute("aria-current")).toBe("page");
       expect(await practiceTab.getAttribute("href")).toBe(practiceHref);
       expect(await section.evaluate(el => (el as HTMLDetailsElement).open)).toBe(true);
+      const signIn = await page.locator(".echelon-account-link").getAttribute("href");
+      expect(signIn).toBe("/account?next=" + encodeURIComponent(returnHref));
     }
     const reference = guide.locator("#water-criteria");
     expect(await reference.getByRole("table").isVisible()).toBe(true);

@@ -60,6 +60,38 @@ const renderNav = (currentPath: string) => renderToStaticMarkup(createElement(Si
 const sharedCourses = getAllCourses().filter(course => course.isActive && course.formulaPath &&
   getAllCourses().some(other => other.isActive && other.courseKey !== course.courseKey && other.formulaPath === course.formulaPath));
 
+describe("New York study grades", () => {
+  it.each(nyGradePaths)("retains the $id study grade on its pass card without changing mock format", selection => {
+    const wastewater = selection.stream.startsWith("wastewater-");
+    const key = wastewater ? selection.stream.replace("wastewater-", "us-ww-") : "ny-" + selection.stream;
+    const course = resolveCourseKey(key)!;
+    const context = wastewater ? "state=NY" : "country=US&state=NY";
+    state.signedIn = true;
+    state.search = context + "&grade=" + selection.grade.toLowerCase() + "&token=ignored";
+    const nav = renderNav(course.quizPath).replaceAll("&amp;", "&");
+    expect(nav).toContain('href="/us/courses?' + context + "&stream=" + selection.stream
+      + "&usProduct=" + key + "&grade=" + selection.grade + '#course-prices"');
+    expect(nav).not.toContain("ignored");
+    if (!wastewater) {
+      for (const panel of ["", "panel=notes&", "panel=tutor&"]) {
+        expect(nav).toContain('href="' + course.quizPath + "?" + panel + context + "&grade=" + selection.grade + '"');
+      }
+      // Both drinking water mocks are general practice. A grade would block the exam.
+      expect(nav).toContain('href="' + course.mockExamPath + "?" + context + '"');
+    }
+  });
+
+  it("drops ambiguous or unrelated New York grades from the study links", () => {
+    for (const suffix of ["&grade=C", "&stream=water-distribution", "&usProduct=ny-water-distribution",
+      "&country=CA", "&state=NY", "&province=ON", "&lesson=abc-water-treatment", "&product=other", "&course=other"]) {
+      state.search = "country=US&state=NY&grade=C" + suffix;
+      const nav = renderNav("/us/practice/ny-water-treatment").replaceAll("&amp;", "&");
+      const links = [...nav.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+      expect(links.filter(link => /^\/us\/(courses|practice)/.test(link) && link.includes("grade=")), suffix).toEqual([]);
+    }
+  });
+});
+
 describe("game access from the study workspace", () => {
   it("resolves every available Games tab back to its exact course and marks it current", () => {
     for (const course of getAllCourses().filter(item => item.isActive)) {

@@ -2,11 +2,13 @@ import { regionalWpiStudySearch } from "@/lib/courseNavigation";
 import { getCourseByKey } from "@shared/courseRegistry";
 import { hostnameFromAuthority, siteForHostname } from "@shared/sitePolicy";
 import { getStateByCode, sharedUSCourses, usCourseHref } from "@shared/usExamRouting";
-import { sharedWpiCheckoutState } from "@shared/funnelNavigation";
-import { wastewaterEdition, wastewaterStreamForProduct, wastewaterStudyHref } from "@shared/wastewaterPaths";
-import { waterPracticeForCourse } from "@shared/usWaterPractice";
+import { billingStudySuffix, receiptState, safeCurrentDestination, sharedWpiCheckoutState } from "@shared/funnelNavigation";
+import { wastewaterStreamForProduct, wastewaterStudyHref } from "@shared/wastewaterPaths";
+import { waterPracticeForCourse, waterPracticeHref } from "@shared/usWaterPractice";
 import { mockStudyState } from "@shared/usMockFormat";
 import { withUSStudyContext } from "@shared/usStudyContext";
+
+export { billingStudySuffix };
 
 /** Keep sign-in destinations inside this application, including after URL decoding. */
 export function sanitizeAccountNext(raw: string): string {
@@ -22,22 +24,6 @@ export function sanitizeAccountNext(raw: string): string {
 
 export function otpSuccessDestination(next: string, isManager: boolean): string {
   return sanitizeAccountNext(next) || (isManager ? "/team" : "/account");
-}
-
-/** Receipt URLs are hints, never evidence of ownership. Dedicated state
- * banks already have distinct courses and need no extra state parameter. */
-function receiptState(courseKey: string, state: string | undefined, authority?: string) {
-  if (!state || siteForHostname(hostnameFromAuthority(authority))?.region !== "US") return;
-  const stream = wastewaterStreamForProduct(courseKey);
-  if (stream) return wastewaterEdition(stream, state)?.code;
-  return waterPracticeForCourse(state, courseKey)?.state ?? sharedWpiCheckoutState(courseKey, state, authority);
-}
-
-/** Append only the validated course/state pair, never the checkout or sign-in URL. */
-export function billingStudySuffix(courseKey: string | undefined, state: string | undefined, authority?: string) {
-  if (!courseKey || !state) return "";
-  const code = receiptState(courseKey, state, authority);
-  return code ? "&country=US&state=" + code + "&billingCourse=" + encodeURIComponent(courseKey) : "";
 }
 
 export function billingStudyReturn(search: string, authority?: string) {
@@ -68,20 +54,41 @@ export function sharedWpiStudyLinks(courseKey: string, authority?: string, searc
 }
 
 /** Called only for a pass already present in the signed learner's account. */
-export function editionStudyLinks(courseKey: string, authority: string | undefined, search: string) {
-  const requested = new URLSearchParams(search).getAll("billingCourse");
-  if (requested.length !== 1 || requested[0] !== courseKey) return;
+export function editionStudyLinks(
+  courseKey: string, authority: string | undefined, search: string, source: "receipt" | "return" = "receipt",
+) {
+  const query = new URLSearchParams(search);
+  const stream = wastewaterStreamForProduct(courseKey);
+  let code: string | undefined;
+  let gradeSuffix = "";
+  if (source === "receipt") {
+    const requested = query.getAll("billingCourse");
+    if (requested.length !== 1 || requested[0] !== courseKey) return;
+    code = mockStudyState(search);
+  } else {
+    // My account must include employer-funded passes. Reuse the same validated
+    // edition and grade as sign-in, without switching into personal billing.
+    const next = query.get("next");
+    if (!stream || !next || query.size !== 1 || !next.startsWith(wastewaterStudyHref(stream) + "?")
+        || safeCurrentDestination(next) !== next) return;
+    const selected = new URLSearchParams(next.slice(next.indexOf("?") + 1));
+    code = selected.get("state") ?? undefined;
+    const grade = selected.get("grade");
+    if (grade) gradeSuffix = "&grade=" + grade;
+  }
   const course = getCourseByKey(courseKey);
   if (!course?.isActive || course.examFamily !== "us-state" || course.productKey !== courseKey) return;
-  const state = getStateByCode(receiptState(courseKey, mockStudyState(search), authority));
+  const state = getStateByCode(receiptState(courseKey, code, authority));
   if (!state) return;
   const quizPath = usCourseHref(course, "practice", state.code);
   const mockPath = usCourseHref(course, "mock", state.code);
   if (!quizPath || !mockPath) return;
-  const stream = wastewaterStreamForProduct(courseKey);
+  const flashcardPath = usCourseHref(course, "flashcards", state.code);
+  const guide = waterPracticeForCourse(state.code, courseKey);
   return {
-    quizPath, mockPath,
-    flashcardPath: usCourseHref(course, "flashcards", state.code) ?? undefined,
+    quizPath: quizPath + gradeSuffix, mockPath: mockPath + gradeSuffix, gradeSuffix,
+    guide: guide && { href: waterPracticeHref(guide), state: state.name },
+    flashcardPath: flashcardPath ? flashcardPath + gradeSuffix : undefined,
     formulaPath: usCourseHref(course, "formula", state.code) ?? undefined,
     edition: stream ? wastewaterStudyHref(stream, state.code) : undefined,
   };

@@ -180,13 +180,13 @@ describe("mock exam terminal results recovery action", () => {
       "setSessionId", "setSessionToken", "setDelawareThreshold", "setWisconsinThreshold", "setSessionExamType", "setActivityTracking", "setTrackingActorKey", "setTrackingBankKey",
       "setActivityRestored", "setActivityCompleted", "setReviewToken", "setPreviewSession", "setLegacyDraft", "setSaveStatus",
       "setLegacyAnonymousSession", "setAnonymousDraftKey",
-      "setTransferable", "setTransferDevice", "setTransferNotice",
+      "setTransferable", "setTransferDevice", "setTransferNotice", "setInterruptedDraft",
       "setSaveError", "setScoredResult", "setQuestions", "setCurrentIdx", "setAnswers", "setTimeLeft", "setFlagged", "setShowReview",
     ].map(name => [name, vi.fn()]));
     const pendingDevice = { current: "previous-device" as string | null };
     const setMoving = vi.fn();
     const callback = startHandler({
-      ...setters, startingRef, startMock: { mutateAsync }, productKey, storedAccessTokenForAccess: undefined,
+      ...setters, startingRef, recoveryInterrupted: false, needsNewForm: () => false, startMock: { mutateAsync }, productKey, storedAccessTokenForAccess: undefined,
       pendingDevice, setMoving,
       usPractice: usPracticeScope(productKey, stateCode ? "country=US&state=" + stateCode : "", "echeloninstitute.ca"),
       // These are lexical dependencies of the real component callback, not handler logic.
@@ -215,6 +215,7 @@ describe("mock exam terminal results recovery action", () => {
     expect(setters.setTransferable).toHaveBeenCalledWith(false);
     expect(setters.setTransferDevice).toHaveBeenCalledWith(undefined);
     expect(setters.setTransferNotice).toHaveBeenCalledWith("");
+    expect(setters.setInterruptedDraft).toHaveBeenCalledWith(null);
     expect(pendingDevice.current).toBeNull();
     expect(setMoving).toHaveBeenCalledWith(undefined);
     expect(startingRef.current).toBe(false);
@@ -224,6 +225,24 @@ describe("mock exam terminal results recovery action", () => {
         "This mock follows the topic mix in your state’s linked study guide.", { duration: 10000 });
     } else expect(info).not.toHaveBeenCalled();
   });
+  it("refreshes a changed Missouri form before starting or resuming an exam", async () => {
+    const refreshForm = vi.fn();
+    const start = vi.fn();
+    const resume = vi.fn();
+    const startingRef = { current: false };
+    const callback = startHandler({
+      currentActorRef: { current: "user:5" }, activityActorKey: "user:5", startingRef,
+      recoveryInterrupted: false, needsNewForm: () => true, refreshForm,
+      startMock: { mutateAsync: start }, rpcClient: { exam: { transferMock: { mutate: resume } } },
+    });
+    await callback();
+    await callback(true);
+    expect(refreshForm).toHaveBeenCalledTimes(2);
+    expect(start).not.toHaveBeenCalled();
+    expect(resume).not.toHaveBeenCalled();
+    expect(startingRef.current).toBe(false);
+  });
+
   it("refreshes the real start callback when Class IV metadata changes", () => {
     const declaration = findNode((node): node is ts.VariableDeclaration => ts.isVariableDeclaration(node)
       && node.name.getText(ast) === "startExam");
@@ -250,7 +269,7 @@ describe("mock exam terminal results recovery action", () => {
     const setters = Object.fromEntries([
       "setSessionId", "setSessionToken", "setDelawareThreshold", "setWisconsinThreshold", "setSessionExamType", "setActivityTracking", "setTrackingActorKey", "setTrackingBankKey",
       "setActivityRestored", "setActivityCompleted", "setReviewToken", "setPreviewSession", "setLegacyDraft", "setSaveStatus",
-      "setTransferable", "setTransferDevice", "setTransferNotice",
+      "setTransferable", "setTransferDevice", "setTransferNotice", "setInterruptedDraft",
       "setSaveError", "setScoredResult", "setQuestions", "setCurrentIdx", "setAnswers", "setTimeLeft", "setFlagged", "setShowReview", "setExamState",
     ].map(name => [name, vi.fn()]));
     const reset = vi.fn();
@@ -260,7 +279,7 @@ describe("mock exam terminal results recovery action", () => {
     const pendingDevice = { current: "preserved-device" as string | null };
     const setMoving = vi.fn();
     const callback = startHandler({
-      ...setters, startingRef, startMock: { mutateAsync }, productKey, storedAccessTokenForAccess: undefined,
+      ...setters, startingRef, recoveryInterrupted: false, needsNewForm: () => false, startMock: { mutateAsync }, productKey, storedAccessTokenForAccess: undefined,
       pendingDevice, setMoving, usPractice: undefined,
       extended: false, extendedChoice: undefined, usMockFormat,
       municipalGrade, EXAM_QUESTIONS: 50, EXAM_DURATION: 7200,

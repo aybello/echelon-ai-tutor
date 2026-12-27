@@ -1,33 +1,50 @@
-import type { CourseEntry } from "@shared/courseRegistry";
+import { getCourseByKey, type CourseEntry } from "@shared/courseRegistry";
+import type { NeweaGrade } from "@shared/neweaStudyGrade";
 import { municipalMock } from "@shared/municipalMock";
-import { nySelection, type NYSelection } from "@shared/nyGradePractice";
+import type { NYSelection } from "@shared/nyGradePractice";
+import { nyStreamPass, nyStudyChoice } from "@shared/nyStudyChoice";
 import { usCourseHref, usLocalExamLabel, type USStateConfig } from "@shared/usExamRouting";
 import { wastewaterProductKey } from "@shared/wastewaterPaths";
 
-export function nyStreamPass({ stream }: NYSelection) {
-  if (stream === "wastewater-collection") return wastewaterProductKey("collection");
-  if (stream === "wastewater-treatment") return wastewaterProductKey("treatment");
-  return "ny-" + stream;
-}
-
-// A grade is a study filter within the selected stream. It never decides
-// entitlement, price or which course gets opened. State pages supply the
-// jurisdiction in their slug, while the catalogue supplies it in the query.
-export function nyStudyChoice(state: string | undefined, query: URLSearchParams) {
-  if (state !== "NY" || query.has("province") || query.has("lesson") ||
-      ["stream", "grade"].some(k => query.getAll(k).length !== 1) ||
-      ["country", "state", "usProduct"].some(k => query.getAll(k).length > 1) ||
-      (query.has("country") && query.get("country") !== "US") ||
-      (query.has("state") && query.get("state") !== state)) return;
-  const selection = nySelection(query.get("stream"), query.get("grade"));
-  if (!selection || (query.has("usProduct") && query.get("usProduct") !== nyStreamPass(selection))) return;
-  return selection;
-}
+export { nyStreamPass, nyStudyChoice };
 
 export function withNYGrade(href: string, key: string, selection?: NYSelection) {
-  if (!selection || nyStreamPass(selection) !== key) return href;
+  return withStudyGrade(href, key, selection);
+}
+
+export function withStudyGrade(href: string, key: string, ny?: NYSelection, regional?: NeweaGrade) {
+  const grade = ny && nyStreamPass(ny) === key ? ny.grade
+    : key === wastewaterProductKey("collection") ? regional : undefined;
+  if (!grade) return href;
   const [base, fragment] = href.split("#");
-  return base + (base.includes("?") ? "&" : "?") + "grade=" + selection.grade + (fragment ? "#" + fragment : "");
+  return base + (base.includes("?") ? "&" : "?") + "grade=" + grade + (fragment ? "#" + fragment : "");
+}
+
+// On a practice page the course supplies the stream. Never infer a grade
+// from a different stream, an ambiguous URL or a payment hint.
+export function nyPracticeChoice(key: string, query: URLSearchParams) {
+  if (query.get("state") !== "NY" || query.has("product") || query.has("course")) return;
+  const course = getCourseByKey(key);
+  if (!course || (course.track.startsWith("water-") && query.get("country") !== "US")) return;
+  const source = new URLSearchParams(query);
+  if (!source.has("stream")) source.set("stream", course.track);
+  const selection = nyStudyChoice("NY", source);
+  if (selection && nyStreamPass(selection) === key) return selection;
+}
+
+// Only the course's own pass card and water quiz accept this filter.
+// The general drinking-water mock deliberately rejects a grade.
+export function nyStudyReturn(href: string, key: string | undefined, search: string) {
+  if (!key || !search.includes("grade=") || !href.startsWith("/") || href.startsWith("//")) return href;
+  const selection = nyPracticeChoice(key, new URLSearchParams(search));
+  if (!selection) return href;
+  const url = new URL(href, "https://echelon.invalid");
+  if (url.origin !== "https://echelon.invalid" || url.searchParams.get("state") !== "NY"
+    || url.searchParams.has("grade")) return href;
+  const pass = url.pathname === "/us/courses" && url.searchParams.get("usProduct") === key
+    && url.searchParams.get("stream") === selection.stream;
+  const quiz = selection.stream.startsWith("water-") && url.pathname === getCourseByKey(key)?.quizPath;
+  return pass || quiz ? withNYGrade(href, key, selection) : href;
 }
 
 // Route only to the existing grade picker. The signed mock engine checks

@@ -24,7 +24,7 @@ export const independentWastewaterScope: Readonly<Record<string, string>> = {
   "ca-wastewater-treatment-v": "Grade V has 70 questions in four hours. Choose the graded mock for a separate check on 16 math problems.",
   "co-wastewater-treatment": "Practice for Classes D through A. Industrial and Small Wastewater System exams have separate requirements.",
   "co-wastewater-collection": "Collection Classes 1 through 4. Check the separate criteria if you operate a small wastewater system.",
-  "de-wastewater-treatment": "Levels I and II wastewater practice. Our mock uses multiple choice. DNREC also lists true or false questions on the state exam.",
+  "de-wastewater-treatment": "Choose Level I, Level II or mixed practice. Echelon sets the mix of 90 multiple-choice and 10 true or false questions. Delaware tests each level separately.",
   "il-wastewater-collection": "Illinois has a voluntary collection certificate. Check your permit for staffing requirements.",
   "ia-wastewater-treatment": "Municipal treatment Grades I through IV. Check your facility classification before choosing a grade.",
   "ia-wastewater-collection": "Voluntary IAWEA collection certification, Grades 1 through 4. Confirm the grade your employer needs.",

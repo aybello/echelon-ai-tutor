@@ -1,8 +1,9 @@
+import { revisionConcepts } from "@shared/revisionConcepts";
 import NYPracticeLink from "./NYPracticeLink";
 import { nySelection } from "@shared/nyGradePractice";
 import { nyWaterGrade, nyWaterGrades, nyWaterQuizGrade } from "@shared/nyExamPrep";
 import { useState } from "react";
-import { Link, useSearch } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
 
 type WaterStream = keyof typeof nyWaterGrades;
 
@@ -28,14 +29,47 @@ export default function NYWaterFocus({ stream, modules, unlocked, current, onMod
   stream: WaterStream; modules: readonly string[]; unlocked: boolean;
   current: string | null; onModuleChange: (name: string | null) => void;
 }) {
-  const query = new URLSearchParams(useSearch());
-  const [choice, setChoice] = useState<string>();
-  const grade = choice === undefined ? nyWaterQuizGrade(stream, query) : nyWaterGrade(stream, choice);
+  const search = useSearch();
+  const query = new URLSearchParams(search);
+  const [path, navigate] = useLocation();
+  const [local, setLocal] = useState<{ search: string; value: string }>();
+  const grade = local?.search === search ? nyWaterGrade(stream, local.value) : nyWaterQuizGrade(stream, query);
+
+  function chooseGrade(value: string) {
+    // A grade is a study filter. Never use the picker to switch markets.
+    if (query.has("province") || ["country", "state"].some(k => query.getAll(k).length > 1)
+      || (query.has("country") && query.get("country") !== "US")
+      || (query.has("state") && query.get("state") !== "NY")
+      || (query.has("stream") && (query.getAll("stream").length !== 1 || query.get("stream") !== stream))) {
+      setLocal({ search, value });
+      return;
+    }
+    setLocal(undefined);
+    const next = new URLSearchParams({ country: "US", state: "NY" });
+    const selected = nyWaterGrade(stream, value);
+    if (selected) next.set("grade", selected);
+    // Replace in place. Preserve the current exercise without carrying
+    // unrelated parameters into a copied or bookmarked study URL.
+    function keep(key: string, valid: (value: string) => boolean) {
+      const values = query.getAll(key);
+      if (values.length === 1 && valid(values[0])) next.set(key, values[0]);
+    }
+    keep("mode", v => ["standard", "missed", "bookmarked", "low-confidence", "quick10"].includes(v));
+    keep("revision", v => v === "fresh" || v === "mock");
+    keep("panel", v => v === "notes" || v === "tutor");
+    keep("calcOnly", v => v === "true");
+    keep("preview", v => v === "true");
+    keep("skill", v => v === "topic" || revisionConcepts.some(c => c.id === v));
+    for (const key of ["module", "topic"]) keep(key, v => !!v.trim() && v.length <= 255);
+    // QuizShell only needs a flag to restore the study-plan link.
+    if (query.getAll("fromLab").length === 1) next.set("fromLab", "1");
+    navigate(path + "?" + next, { replace: true, state: window.history.state });
+  }
   const options: Record<string, readonly string[]> = nyWaterChapters[stream];
   const available = grade ? options[grade].filter(name => modules.includes(name)) : [];
   return <section className="my-4 grid min-w-0 gap-3 rounded-xl bg-blue-50 p-4 text-sm text-slate-900" aria-label="New York water study">
     <label>New York study grade
-      <select value={grade ?? ""} onChange={e => setChoice(e.target.value)}>
+      <select value={grade ?? ""} onChange={e => chooseGrade(e.target.value)}>
         <option value="">Choose your grade</option>
         {nyWaterGrades[stream].map(g => <option value={g} key={g}>Grade {g}</option>)}
       </select>

@@ -1,8 +1,12 @@
+import { waterPracticeRoutes } from "../shared/usWaterPractice";
 import { courseEmailOrigin } from "../shared/sitePolicy";
 import { describe, expect, it } from "vitest";
 import { getAllCourses, resolveCourseKey } from "../shared/courseRegistry";
 import { isInteractiveCourseEligible } from "../shared/interactiveEligibility";
 import { classifyAppRoute } from "../shared/appRoutes";
+import { wastewaterPaths, wastewaterProductKey, wastewaterStudyHref } from "../shared/wastewaterPaths";
+import { managerAccountDestination } from "../client/src/lib/managerAccountRoute";
+import { billingStudyReturn, editionStudyLinks, otpSuccessDestination } from "../client/src/pages/accountAccess";
 import {
   formatPurchasePaymentAmount,
   purchaseAccessLabel,
@@ -54,6 +58,62 @@ function expectLinkParity(result: ReturnType<typeof render>, origin = SITE) {
 }
 
 describe("renderPurchaseConfirmationEmail", () => {
+  it.each(["en", "fr"] as const)("keeps the personal wastewater edition through the %s receipt and sign-in", locale => {
+    for (const { stream, code } of wastewaterPaths) {
+      const productKey = wastewaterProductKey(stream);
+      const result = render({ productKey, checkoutSite: "US", checkoutState: code, paymentCurrency: "usd", locale });
+      const path = `/account?billing=personal&country=US&state=${code}&billingCourse=${productKey}`;
+      const expected = "https://echelonpass.com" + path;
+      const [primary] = hrefs(result.html);
+      expect(primary).toBe(expected);
+      expect(result.html).toContain(`href="${expected.replaceAll("&", "&amp;")}"`);
+      expect(result.text).toContain(expected);
+
+      // An operator may also manage a team. The personal receipt must still
+      // lead to the purchased edition after signing in with that same email.
+      const { search, host } = new URL(primary);
+      expect(managerAccountDestination(search)).toBeNull();
+      const next = "/account?billing=personal" + billingStudyReturn(search, host);
+      expect(otpSuccessDestination(next, true)).toBe(path);
+      expect(editionStudyLinks(productKey, host, search)?.quizPath)
+        .toBe(wastewaterStudyHref(stream, code) + "&tab=practice");
+    }
+  });
+
+  it.each([
+    ...waterPracticeRoutes,
+    { state: "AZ", courseKey: "wpi-class2-water-coll" } as const,
+  ])("keeps the paid $state study route through the primary $courseKey receipt link", ({ state, courseKey }) => {
+    const result = render({ productKey: courseKey, checkoutSite: "US", checkoutState: state, paymentCurrency: "usd" });
+    const expected = `/account?billing=personal&country=US&state=${state}&billingCourse=${courseKey}`;
+    const [primary] = hrefs(result.html);
+    expect(primary).toBe("https://echelonpass.com" + expected);
+    expect(result.text).toContain(primary);
+    const { search, host } = new URL(primary);
+    expect(managerAccountDestination(search)).toBeNull();
+    expect("/account?billing=personal" + billingStudyReturn(search, host)).toBe(expected);
+  });
+
+  it("opens a dedicated US purchase in personal billing without inventing a stream or state", () => {
+    const result = render({ productKey: "us-texas-class-d-water", checkoutSite: "US", paymentCurrency: "usd" });
+    const [primary] = hrefs(result.html);
+    expect(primary).toBe("https://echelonpass.com/account?billing=personal");
+    expect(result.text).toContain(primary);
+    expect(managerAccountDestination(new URL(primary).search)).toBeNull();
+  });
+
+  it("does not infer personal study context from a missing market or a mismatched edition", () => {
+    const productKey = "us-ww-treatment";
+    for (const receipt of [
+      render({ productKey, checkoutState: "NY" }),
+      render({ productKey, checkoutSite: "US" }),
+      render({ productKey, checkoutSite: "US", checkoutState: "VA" }),
+    ]) {
+      expect(hrefs(receipt.html)[0]).toBe("https://echelonpass.com/account");
+      expect(receipt.text).not.toContain("billingCourse=");
+    }
+  });
+
   it("renders OIT's canonical quiz, mock, flashcards, notes and free games without borrowing a formula sheet", () => {
     const result = render({ quizPath: "/class1-water", mockPath: "/class1-water-mock" });
     expect(hrefs(result.html)).toEqual([

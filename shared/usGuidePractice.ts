@@ -1,3 +1,4 @@
+import { editionReturn } from "./wastewaterStudyGrade";
 // The URL selects a unit within a free guide. Resolve the actual state,
 // credentials and lesson against the course catalogue before supplying items.
 export function readGuidePractice(search: string) {
@@ -16,6 +17,11 @@ function context(search: string) {
   for (const key of ["state", "stream", "lesson", "grade"]) {
     const value = query.get(key);
     if (value && query.getAll(key).length === 1) clean.set(key, value);
+  }
+  const selection = editionReturn(query);
+  if (selection) {
+    clean.set("state", selection.state);
+    clean.set("editionGrade", selection.grade);
   }
   return clean;
 }

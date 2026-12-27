@@ -4,6 +4,7 @@ import { isSharedUSBank, readUSStudyContext, usCatalogueHref, withUSStudyContext
 import { usCourseHref } from "@shared/usExamRouting";
 import { mockStudyState, regionalMockState } from "@shared/usMockFormat";
 import { isInteractiveCourseEligible } from "@shared/interactiveEligibility";
+import { waterPracticeContext } from "@shared/usWaterPractice";
 import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 
 /** Only carry an explicit regional mock selection to a matching course.
@@ -23,6 +24,11 @@ export function dashboardStudyHref(
   const [target] = path.split(/[?#]/, 1);
   if (target !== course.quizPath && target !== course.mockExamPath && target !== "/account") return path;
 
+  if (target === course.mockExamPath) {
+    const canadian = canadianPracticeHref(path, course.courseKey, search);
+    if (canadian) return canadian;
+  }
+
   // A shared bank can run in either market, even on the opposite host.
   // Carry an explicit pool choice without converting province into a US state.
   if (target === course.quizPath && isSharedUSBank(course.questionBankKey)) {
@@ -41,6 +47,15 @@ export function dashboardStudyHref(
     if (!query.has("state") && !query.has("province") && query.getAll("country").length === 1
       && query.get("country") === "US") return withUSStudyContext(path, course.courseKey, search);
   }
+  // A dedicated bank has one home state. The ABC courses can also appear
+  // in several validated state guides. Neither changes account routing.
+  if (target !== "/account" && course.examFamily === "us-state") {
+    const bank = statePracticeBank(course.courseKey);
+    const selected = mockStudyState(search);
+    if (bank && selected && (bank.stateCode === selected || waterPracticeContext(search, course.courseKey))) {
+      return withUSStudyContext(path, course.courseKey, search);
+    }
+  }
   const regional = regionalWpiStudySearch(course, search);
   if (regional) return withUSStudyContext(path, course.courseKey, regional);
   const state = sharedWpiCheckoutState(course.courseKey, mockStudyState(search), authority);
@@ -58,17 +73,20 @@ export function getCourseInteractiveHref(courseKey: string | undefined, search: 
   return practiceHref(path, course.courseKey, search);
 }
 
-/** One account can list many passes. Only attach a study selection to its own games. */
+/** Game shortcuts follow the same course and regional limits as the study links beside them. */
 export function courseGamesShortcut(courseKey: string | undefined, search: string, authority?: string, focused = false) {
   const bare = getCourseInteractiveHref(courseKey, "");
   const course = courseKey && resolveCourseKey(courseKey);
-  if (!bare || !course || !isSharedUSBank(course.questionBankKey)) return bare;
+  if (!bare || !course || (course.examFamily !== "us-wpi" && !isSharedUSBank(course.questionBankKey))) return bare;
   const query = new URLSearchParams(search);
   const selected = [...query.getAll("billingCourse"), ...query.getAll("course")];
-  if (!selected.length && !focused) return bare;
   if (selected.length > 1 || (selected.length === 1 && selected[0] !== course.courseKey)) return bare;
-  if (query.has("billingCourse")) {
+  // My courses can supply just the state. Like its Practice link, apply it
+  // only to a pass with that regional mock. A receipt targets one pass.
+  const accountRegion = !selected.length && !focused;
+  if (accountRegion || query.has("billingCourse") || course.examFamily === "us-wpi") {
     const state = sharedWpiCheckoutState(course.courseKey, mockStudyState(search), authority);
+    if (accountRegion && !regionalMockState(course.courseKey, state)) return bare;
     return state ? withUSStudyContext(bare, course.courseKey, "country=US&state=" + state) : bare;
   }
   const canadian = canadianPracticeHref(bare, course.courseKey, search);

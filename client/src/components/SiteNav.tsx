@@ -1,7 +1,8 @@
+import { editionReturn } from "@shared/wastewaterStudyGrade";
 import type { OperatorInventory } from "@shared/operatorInventory";
-import { wastewaterProductKey } from "@shared/wastewaterPaths";
+import { wastewaterProductKey, wastewaterStreamForProduct, wastewaterStudyHref } from "@shared/wastewaterPaths";
 import { listedEdition } from "@/lib/wastewaterOffer";
-import { nyStudyChoice, withNYGrade } from "@/lib/usGradeLinks";
+import { nyStudyChoice, nyStudyReturn, withNYGrade } from "@/lib/usGradeLinks";
 import { waterPracticeFromQuery } from "@shared/usWaterPractice";
 import { usPracticeNavigation } from "@/lib/usPracticeNavigation";
 import { regionalDiscoverySearch, hostnameFromAuthority, countryEntry, isEmployerPath, marketingRegion, siteForHostname } from "@shared/sitePolicy";
@@ -14,15 +15,16 @@ import {
   NotebookTabs, ShieldCheck, Sigma, Sparkles, X, Zap,
 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
+import { useUSExamSchedule } from "@/hooks/useUSExamSchedule";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { getActiveWorkspaceTab, getCourseForPath, getCourseWorkspaceTabs, getMobileWorkspaceTabs, isSharedFormulaPath, regionalWpiStudySearch } from "@/lib/courseNavigation";
-import { buildPricingHref, courseProvinceHref, signInHref } from "@shared/funnelNavigation";
+import { buildPricingHref, courseProvinceHref, safeCurrentDestination, signInHref, waterLessonAnchor } from "@shared/funnelNavigation";
 import { resolveCourseKey } from "@shared/courseRegistry";
 import { frenchCodeList, quebecCourseCodes } from "@shared/quebecCourseCodes";
 import { readUSStudyContext, usCatalogueHref } from "@shared/usStudyContext";
 import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 import { getStateByCode, selectedUSCatalogueCourse, usCatalogueCourses } from "@shared/usExamRouting";
-import { hasNeweaPractice, neweaGrade } from "@/lib/newea";
+import { neweaGuideGrade } from "@shared/neweaStudyGrade";
 import SiteHomeLink from "./SiteHomeLink";
 import { usCataloguePassHref, usCatalogueProduct } from "@/lib/usCoursePass";
 
@@ -166,15 +168,16 @@ function usCatalogueDestination(currentPath: string, search: string,
         && !source.has("grade") && !source.has("province") && source.getAll("country").every(value => value === "US")
         && (stream?.startsWith("wastewater-") || waterPracticeFromQuery(source)) ? source.get("lesson") : null;
     const product = selectedUSCatalogueCourse(choices, productKey);
-    const rawGrade = source.getAll("grade").length === 1 ? source.get("grade") : null;
     if (product) context.set("usProduct", product.courseKey);
     else if (edition && productKey === wastewaterProductKey(edition.stream) && !source.has("lesson"))
       context.set("usProduct", productKey);
     const ny = nyStudyChoice(state.code, source);
     if (ny) context.set("grade", ny.grade);
-    else if (!product && rawGrade && hasNeweaPractice(state.code, stream)) {
-      const grade = neweaGrade(rawGrade);
+    else if (!product) {
+      const grade = neweaGuideGrade(state.code, source, statePath ? "state-page" : "catalogue");
       if (grade) context.set("grade", grade);
+      const selection = editionReturn(source, { slugState: statePath ? state.code : undefined });
+      if (selection?.state === state.code && stream === "wastewater-" + selection.stream) context.set("editionGrade", selection.grade);
     }
   }
   return { href: `/us/courses${context.size ? `?${context}` : ""}`, guideOnly };
@@ -265,6 +268,17 @@ function ResourcesMenu({ currentPath, onNavigate, links = RESOURCE_LINKS, label 
   );
 }
 
+// Only an open state edition can supply context. Rebuild the allowed study
+// fields just as sign-in does, never forwarding billing or authentication data.
+function studyEditionSearch(key: string | undefined, path: string, search: string) {
+  const stream = wastewaterStreamForProduct(key);
+  if (!stream || path !== wastewaterStudyHref(stream)) return;
+  const query = new URLSearchParams(search);
+  if (query.has("province") || (query.has("country") && (query.getAll("country").length !== 1 || query.get("country") !== "US"))) return;
+  const clean = safeCurrentDestination(path + "?" + search).split("?")[1];
+  if (clean?.startsWith("state=")) return clean;
+}
+
 export default function SiteNav({
   currentPath, inventory,
   brandName = "Echelon Institute",
@@ -344,11 +358,16 @@ export default function SiteNav({
   ] : standardMenu ? PUBLIC_RESOURCE_LINKS : [MUNICIPAL_LINK, ...RESOURCE_LINKS];
   const isSignedIn = authenticatedOverride ?? (isAuthenticated || !!dashboardMe.data?.email);
   const destinationPath = currentPath.split(/[?#]/)[0];
-  const priceAnchor = destinationPath === "/us/courses" && typeof window !== "undefined" &&
-    window.location.hash === "#course-prices" ? "#course-prices" : "";
-  const destination = `${destinationPath}${search ? `?${search}` : ""}${priceAnchor}`;
+  const catalogueHash = destinationPath === "/us/courses" && typeof window !== "undefined" ? window.location.hash : "";
+  const anchor = catalogueHash === "#course-prices" ? catalogueHash : waterLessonAnchor(catalogueHash);
+  const destination = `${destinationPath}${search ? `?${search}` : ""}${anchor}`;
+  // Keep both account links current even on a study tab left open at a grade change.
+  useUSExamSchedule(onUSHost && isSignedIn && course ? usContext.state?.code : undefined);
   const accountContext = onUSHost && isSignedIn && regionalWpiStudySearch(course, search);
-  const accountHref = isSignedIn ? (accountContext ? `/account?${accountContext}` : "/account") : signInHref(destination);
+  const editionSearch = onUSHost && isSignedIn && studyEditionSearch(course?.courseKey, destinationPath, search);
+  const coursesHref = editionSearch ? signInHref(destinationPath + "?" + editionSearch)
+    : accountContext ? `/account?${accountContext}` : "/account";
+  const accountHref = isSignedIn ? coursesHref : signInHref(destination);
   const courseProvince = new URLSearchParams(search).get("province");
   const stateBank = course ? statePracticeBank(course.courseKey) : undefined;
   const stateCourseBadge = stateBank
@@ -358,15 +377,20 @@ export default function SiteNav({
     : course?.courseKey === "us-texas-class-d-water"
       ? `Texas / ${course.displayName.replace(/^Texas /, "")}`
       : course?.displayName;
-  const dashboardHref = isEmployerRoute ? "/team" : course ? courseProvinceHref(`/dashboard?course=${encodeURIComponent(course.courseKey)}`, course.courseKey, courseProvince, search) : "/dashboard";
+  const dashboardHref = isEmployerRoute ? "/team"
+    : editionSearch && course ? `/dashboard?course=${encodeURIComponent(course.courseKey)}&${editionSearch}`
+    : course ? courseProvinceHref(`/dashboard?course=${encodeURIComponent(course.courseKey)}`, course.courseKey, courseProvince, search) : "/dashboard";
   const guideOnly = !course && !fr && catalogue?.guideOnly;
   const pricingLabel = guideOnly ? "Free guide" : t("Pricing");
-  const pricingHref = course ? buildPricingHref(course.courseKey, courseProvince, search) : fr ? "/quebec#qc-certificats"
+  const pricingHref = course ? nyStudyReturn(buildPricingHref(course.courseKey, courseProvince, search), course.courseKey, search) : fr ? "/quebec#qc-certificats"
     : guideOnly ? `${regionalCoursesHref}#free-study`
     : regionalCoursesHref ? `${regionalCoursesHref}#course-prices` : "/pricing";
   const courseMenuLinks = fr ? [...QUEBEC_COURSE_LINKS, ...tl(COURSE_LINKS)] : undefined;
   const PricingLink = !course && regionalCoursesHref ? "a" : Link;
-  const workspaceTabs = course ? getCourseWorkspaceTabs(course).map(tab => ({ ...tab, label: t(tab.label), href: courseProvinceHref(tab.href, course.courseKey, courseProvince, search) })) : [];
+  const workspaceTabs = course ? getCourseWorkspaceTabs(course).map(tab => {
+    const href = courseProvinceHref(tab.href, course.courseKey, courseProvince, search);
+    return { ...tab, label: t(tab.label), href: nyStudyReturn(href, course.courseKey, search) };
+  }) : [];
   const tabs = study?.tabs ?? workspaceTabs;
   const tabTitle = study ? study.shortName + " · " + study.subtitle : course?.displayName;
   const { primaryTabs: mobilePrimaryTabs, secondaryTabs: mobileSecondaryTabs } = study
@@ -396,7 +420,7 @@ export default function SiteNav({
         </SiteHomeLink>
 
         <div className="echelon-desktop-links">
-          {isEmployerRoute ? <Link href={teamsHref} className="echelon-nav-link">{t("Team training")}</Link> : learningMode ? <Link href="/account" className="echelon-nav-link">{t("My courses")}</Link> : showCoursesMenu && <CoursesMenu currentPath={currentPath} links={courseMenuLinks} label={t("Courses")} />}
+          {isEmployerRoute ? <Link href={teamsHref} className="echelon-nav-link">{t("Team training")}</Link> : learningMode ? <Link href={coursesHref} className="echelon-nav-link">{t("My courses")}</Link> : showCoursesMenu && <CoursesMenu currentPath={currentPath} links={courseMenuLinks} label={t("Courses")} />}
           {standardMenu && <Link href="/continuing-education" className={`echelon-nav-link${isPathActive(currentPath, "/continuing-education") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/continuing-education") ? "page" : undefined}>{t("Continuing education")}</Link>}
           {!isEmployerRoute && <Link href={teamsHref} className={`echelon-nav-link${isPathActive(currentPath, "/teams") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/teams") ? "page" : undefined}>{t("Teams")}</Link>}
           {regionalUS ? usCommunity.map(item => {

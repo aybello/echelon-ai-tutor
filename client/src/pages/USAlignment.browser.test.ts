@@ -21,6 +21,7 @@ beforeAll(async () => {
       import SiteNav from './client/src/components/SiteNav';
       import USResources from './client/src/pages/USResources';
       import Formulas from './client/src/pages/Formulas';
+      import FormulasUsClass1 from './client/src/pages/FormulasUsClass1';
       import About from './client/src/pages/About';
       import USTeams from './client/src/pages/USTeams';
       import USLanding from './client/src/pages/USLanding';
@@ -32,6 +33,7 @@ beforeAll(async () => {
         <Route path='/about' component={About}/>
         <Route path='/formulas' component={Formulas}/>
         <Route path='/us/formulas' component={Formulas}/>
+        <Route path='/formulas-us-class1' component={FormulasUsClass1}/>
         <Route path='/dashboard'>{()=><div className='us-page'><SiteNav currentPath='/dashboard'/></div>}</Route><Route path='/' component={USLanding}/><Route path='/us/resources' component={USResources}/><Route path='/us/teams' component={USTeams}/><Route path='/teams' component={USTeams}/><Route path='/us' component={USLanding}/><Route path='/us/states' component={USStates}/>
         <Route path='/us/states/:slug' component={USStatePage}/><Route path='/us/courses' component={USCourses}/>
         <Route path='/courses/:courseKey' component={SeoLandingPage}/>
@@ -93,7 +95,7 @@ async function fixture(path: string, width: number, check: (page: Page) => Promi
   });
   try {
     await page.goto(`https://${host}${path}`);
-    await page.locator(".us-page, [data-region-hero], .public-redesign-seo, .formulas-page, .about-page").first().waitFor();
+    await page.locator(".us-page, [data-region-hero], .public-redesign-seo, .formulas-page, .legacy-formula-page, .about-page").first().waitFor();
     await check(page);
     expect(errors).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
@@ -434,6 +436,21 @@ it.each([
     expect(await action.getAttribute("href")).toBe(originalHref);
     expect(await preview.locator(".usmf-part dd").first().innerText()).toBe("100");
     expect(await preview.innerText()).toContain("100 scored questions and 10 unscored questions");
+  }, "echelonpass.com", new Date("2027-01-01T05:59:00.000Z"));
+});
+
+it.each([
+  ["us-class1-water", 390, "&state=MO"],
+  ["us-class1-water-dist", 1280, ""],
+] as const)("updates the Missouri %s formula return links without closing a worked example", async (key, width, state) => {
+  await fixture(`/formulas-us-class1?country=US&state=MO&course=${key}&token=ignore`, width, async page => {
+    const links = page.locator(".formulas-hero-btns a");
+    const hrefs = () => links.evaluateAll(items => items.map(item => item.getAttribute("href")));
+    expect(await hrefs()).toEqual([`/${key}?country=US`, `/${key}-mock?country=US`]);
+    await page.getByRole("button", { name: "Show worked example" }).first().click();
+    await page.clock.fastForward(61_000);
+    await expect.poll(hrefs).toEqual([`/${key}?country=US${state}`, `/${key}-mock?country=US${state}`]);
+    expect(await page.getByRole("button", { name: "Hide worked example" }).isVisible()).toBe(true);
   }, "echelonpass.com", new Date("2027-01-01T05:59:00.000Z"));
 });
 
@@ -911,6 +928,9 @@ for (const width of [320, 1280]) it(`completes a free NEWEA set and clears stale
     expect(await quiz.getByTestId("practice-question").textContent()).toBe(regionalPractice.III[0].prompt);
     await quiz.getByRole("link", { name: "← Study guide" }).click();
     await page.getByRole("link", { name: "View Massachusetts exam details" }).click();
+    const finder = page.locator("#mock-exams");
+    await finder.getByRole("button", { name: /Find a mock exam/ }).click();
+    expect(await finder.locator(".usmf-action").getAttribute("href")).toBe("/us/wastewater/collection?state=MA&tab=mock&grade=III");
     await page.getByRole("link", { name: "Return to Grade III NEWEA practice" }).first().click();
     await panel.locator('[data-newea-grade="III"]').waitFor();
     await page.getByRole("combobox", { name: "State", exact: true }).selectOption("RI");

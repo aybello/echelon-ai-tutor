@@ -3,6 +3,7 @@ import { chromium, type Browser, type Page } from "@playwright/test";
 import { build } from "esbuild";
 import { engineExampleSchema } from "../../../server/interactiveContent/engine/schema";
 import { interactiveDrillExampleSchema } from "../../../shared/interactiveSessions";
+import { courseGamesShortcut } from "../lib/courseNavigation";
 
 let browser: Browser;
 let script: string;
@@ -648,6 +649,15 @@ describe("CourseInteractiveLearning isolated browser", () => {
       expect(await page.getByText("Synthetic Other question?", { exact: false }).count()).toBe(0);
       expect(await page.getByText(/free preview/i).count()).toBe(0);
     });
+  });
+
+  it("takes a Class I learner back to the regional quiz from the dashboard games link", async () => {
+    const key = "us-class1-water-dist";
+    const href = courseGamesShortcut(key, "course=" + key + "&country=US&state=SD&token=ignored", "echelonpass.com", true)!;
+    await withCourse(key, { [key]: response("Regional") }, async page => {
+      const back = page.getByRole("link", { name: /back to course practice/i });
+      expect(await back.getAttribute("href")).toBe("/us-class1-water-dist?country=US&state=SD");
+    }, new URL(href, "https://echelonpass.com").searchParams.toString());
   });
 
   it("keeps the shared practice market on the return from games", async () => {

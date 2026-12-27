@@ -106,3 +106,22 @@ it.each(["treatment", "collection"] as const)("sends only the selected New York 
     expect(await checkout(google)).toEqual([generic]);
   } finally { await page.close(); }
 }, 25000);
+
+it.each([
+  ["treatment", "SD", 320, "50-question stabilization pond mock"],
+  ["collection", "WY", 1280, "110 questions including 10 unscored"],
+  ["treatment", "MD", 390, "Class 5A mock with 125 questions"],
+] as const)("shows the %s mock choices on the %s pass at %i px", async (stream, code, width, detail) => {
+  const page = await browser.newPage({ viewport: { width, height: 840 } });
+  try {
+    await page.route("**/*", route => route.request().resourceType() === "document"
+      ? route.fulfill({ contentType: "text/html", body: html }) : route.abort());
+    await page.goto(origin + wastewaterPassHref(stream, code));
+    const offer = page.locator("[data-us-purchase]");
+    const inclusions = await offer.locator("ul").innerText();
+    expect(inclusions).toContain("100-question general mock");
+    expect(inclusions).toContain(detail);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    expect(await page.evaluate(() => (window as unknown as { calls: unknown[] }).calls)).toEqual([]);
+  } finally { await page.close(); }
+});

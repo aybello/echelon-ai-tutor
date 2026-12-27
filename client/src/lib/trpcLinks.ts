@@ -1,4 +1,4 @@
-import { teamPostQuery } from "../../../shared/teamRequestTransport";
+import { usesPostQuery } from "../../../shared/teamRequestTransport";
 import { httpBatchLink, splitLink, type TRPCLink } from "@trpc/client";
 import superjson from "superjson";
 import type { AppRouter } from "../../../server/routers";
@@ -20,7 +20,7 @@ export function createAppTrpcLinks(isCurrent?: () => boolean): TRPCLink<AppRoute
   } satisfies Parameters<typeof httpBatchLink<AppRouter>>[0];
 
   return [splitLink<AppRouter>({
-    condition: op => op.type === "query" && teamPostQuery(op.path),
+    condition: op => op.type === "query" && usesPostQuery(op.path),
     // Keep concurrent owner reads on the exact path accepted by the server.
     true: httpBatchLink({ ...options, methodOverride: "POST", maxItems: 1 }),
     false: httpBatchLink(options),

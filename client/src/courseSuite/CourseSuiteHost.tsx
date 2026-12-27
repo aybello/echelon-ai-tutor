@@ -55,8 +55,12 @@ export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered
 }) {
   const { course, study, driver: { Practice, Mock } } = binding;
   const exam = mockFormat ? { ...course.exam, ...mockFormat } : course.exam;
-  const mockIntro = mockFormat
-    ? `The selected grade has ${mockFormat.questions} questions in its timed mock (${durationLabel(exam.durationMinutes)}).`
+  const mockIntro = mockFormat === null
+    ? 'Choose an available exam in the Mock Exam tab to see its length and time limit.'
+    : mockFormat
+    ? `The selected grade has ${exam.questions} questions in its timed mock (${durationLabel(exam.durationMinutes)}).`
+    : exam.questions < exam.poolSize
+    ? `The timed mock (${durationLabel(exam.durationMinutes)}) draws ${exam.questions} questions from a ${exam.pool === 'reserved' ? 'separate ' : ''}pool of ${exam.poolSize}.`
     : `The timed mock (${durationLabel(exam.durationMinutes)}) uses ${exam.pool === 'reserved' ? 'a separate set' : 'a pool'} of ${exam.poolSize} questions.`;
   const tabs = courseSuiteTabs(course.locale);
   const selected = tabs.find(t => t.id === page);
