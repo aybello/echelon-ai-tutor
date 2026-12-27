@@ -4,7 +4,9 @@ import { ELECTRICIAN_309A_PROGRAM_KEY } from "../shared/certificationPrograms";
 import { attemptCourseFilter, attemptIdentityFilter, courseActivityScope } from "./courseActivityScope";
 import { learnerVisibleQuestionFilter } from "./questionGovernance";
 import type { getDb } from "./db";
-import { isSharedUSBank, usStudyRows } from "./usSharedPractice";
+import { usStudyRows } from "./usSharedPractice";
+import { buildPreviewSample } from "./practicePreview";
+import { FREE_TRIAL_LIMIT } from "./_core/access";
 
 type Identity = { userId: number | null; email: string | null };
 
@@ -19,11 +21,11 @@ export function latestPracticeAttemptValue(
     WHERE ${scope} ORDER BY ${questionAttempts.createdAt} DESC, ${questionAttempts.id} DESC LIMIT 1)`;
 }
 
-/** An actionable US review on a shared course must lead to a question the
- * quiz can draw. Keep all attempts in history and apply the same reviewed
- * content filter as delivery, before truncating the latest misses for display. */
-export async function usPracticeReview(
+/** Shared WPI courses use the same signed history on both sides of the border.
+ * Limit actionable counts to the current draw without deleting past attempts. */
+export async function sharedBankReview(
   db: NonNullable<Awaited<ReturnType<typeof getDb>>>, identity: Identity, courseKey: string,
+  scope: { hasAccess: boolean; usPractice?: boolean },
 ) {
   const { course } = courseActivityScope(courseKey);
   const bank = course.questionBankKey;
@@ -44,7 +46,18 @@ export async function usPracticeReview(
     .where(and(eq(questions.bankKey, bank), learnerVisibleQuestionFilter(), practiceRowEligible(),
       or(eq(latest.correct, "no"), eq(latest.confidence, "low"))))
     .orderBy(desc(latest.createdAt), desc(latest.id));
-  const eligible = usStudyRows(rows, bank, true);
+  let eligible = usStudyRows(rows, bank, scope.usPractice);
+  if (!scope.hasAccess && eligible.length) {
+    // The shared WPI preview is sampled before region, review and validity
+    // filters, exactly as in getRandomQuestions. Never refill an excluded slot.
+    const candidates = await db.select({
+      questionNum: questions.questionNum, module: questions.module, isCalc: questions.isCalc,
+    }).from(questions).where(and(eq(questions.bankKey, bank), learnerVisibleQuestionFilter()))
+      .orderBy(questions.questionNum);
+    const preview = buildPreviewSample(candidates, FREE_TRIAL_LIMIT, "practice");
+    const membership = new Set(preview.map(row => row.questionNum));
+    eligible = eligible.filter(row => membership.has(row.questionNum));
+  }
   return {
     missedIds: eligible.filter(row => row.correct === "no").map(row => row.questionNum),
     totalLowConf: eligible.filter(row => row.confidence === "low").length,
@@ -53,13 +66,9 @@ export async function usPracticeReview(
 
 /** Count eligible questions, not historical misses or hidden/removed content. */
 export async function readPracticeReviewCounts(
-  db: NonNullable<Awaited<ReturnType<typeof getDb>>>, identity: Identity, courseKey: string, usPractice = false,
+  db: NonNullable<Awaited<ReturnType<typeof getDb>>>, identity: Identity, courseKey: string,
 ) {
   const { course } = courseActivityScope(courseKey);
-  if (usPractice && isSharedUSBank(course.questionBankKey)) {
-    const { missedIds, totalLowConf } = await usPracticeReview(db, identity, courseKey);
-    return { totalMissed: missedIds.length, totalLowConf };
-  }
   const certification = course.courseKey === "electrician-309a";
   // Certification clients receive bankItemNumber, never the database row ID.
   const questionNumber = certification ? certificationQuestions.bankItemNumber : questions.questionNum;

@@ -11,7 +11,8 @@ import { equipmentContext } from "../../shared/equipmentContext";
 import { publicProcedure, router } from "../_core/trpc";
 import { getDb } from "../db";
 import { readCourseLearnerProfile, readOverallLearnerActivity } from "../courseLearnerProfile";
-import { readPracticeReviewCounts } from "../practiceReviewEligibility";
+import { readPracticeReviewCounts, sharedBankReview } from "../practiceReviewEligibility";
+import { isSharedUSBank } from "../usSharedPractice";
 import { READINESS_MODEL_VERSION } from "../_core/readiness";
 import { questionAttempts, studentProfiles, aiChatSessions, examDates, questions, bookmarks, examOutcomes, examResults, userFeedback } from "../../drizzle/schema";
 import { and, eq, sql, desc, gte, lt, or, isNull } from "drizzle-orm";
@@ -761,9 +762,16 @@ export const dashboardRouter = router({
 
     // The focused plan and the practice destination share exact eligibility.
     // Without a resolved course there is no unambiguous review destination.
-    const { totalMissed, totalLowConf } = focusedCourseKey
-      ? await readPracticeReviewCounts(db, { userId, email }, focusedCourseKey, input?.usPractice)
-      : { totalMissed: 0, totalLowConf: 0 };
+    let totalMissed = 0, totalLowConf = 0;
+    if (focusedCourse?.isActive && isSharedUSBank(focusedCourse.questionBankKey)) {
+      const review = await sharedBankReview(db, { userId, email }, focusedCourse.courseKey, {
+        usPractice: input?.usPractice, hasAccess: await resolveAccessForRequest(ctx, focusedCourse.courseKey),
+      });
+      totalMissed = review.missedIds.length;
+      totalLowConf = review.totalLowConf;
+    } else if (focusedCourseKey) {
+      ({ totalMissed, totalLowConf } = await readPracticeReviewCounts(db, { userId, email }, focusedCourseKey));
+    }
     // Count bookmarks scoped to the current focus exam type (via bankKey prefix)
     const bmIdentityWhere = userId
       ? eq(bookmarks.userId, userId)

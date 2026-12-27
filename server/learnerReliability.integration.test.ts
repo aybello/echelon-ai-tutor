@@ -116,6 +116,57 @@ suite("learner reliability with a real database", () => {
       await db.delete(questions).where(and(eq(questions.bankKey, courseKey), inArray(questions.questionNum, numbers)));
     }
   });
+  it.each([true, undefined] as const)("only recommends drawable review items after a shared pass expires (US: %s)", async usPractice => {
+    const courseKey = "wpi-class1-wastewater";
+    const topic = "Synthetic fixed practice";
+    const learner = `preview-${randomUUID()}@echelon.test`;
+    const session = `cs_preview_${randomUUID()}`;
+    const numbers = Array.from({ length: 16 }, (_, i) => 990501 + i);
+    const account = appRouter.createCaller({ ...ctx, studentEmail: learner });
+    const input = { examType: courseKey, usPractice };
+    const record = (questionId: number) => db.insert(questionAttempts).values({
+      examType: courseKey, courseKey, studentEmail: learner, topic, questionId, correct: "no", confidence: "low",
+    });
+    const check = async (expected: number[], locked: boolean) => {
+      for (const reviewMode of ["missed", "low-confidence"] as const) {
+        const draw = await account.quiz.getRandomQuestions({ bankKey: courseKey, usPractice, reviewMode });
+        expect(draw.locked).toBe(locked);
+        expect(draw.total).toBe(expected.length);
+        expect(draw.questions.map(q => q.id).sort()).toEqual([...expected].sort());
+      }
+      expect.soft(await account.dashboard.studyPlan(input)).toMatchObject({
+        totalMissed: expected.length, totalLowConf: expected.length,
+      });
+      expect.soft(await account.quiz.getMissedQuestions(input)).toEqual({ questionIds: expected, total: expected.length });
+    };
+    try {
+      await db.insert(purchases).values({ email: learner, productKey: courseKey, productName: "Preview fixture",
+        amountCAD: 12900, stripeSessionId: session, accessExpiresAt: new Date(Date.now() + 86400000) });
+      await db.insert(questions).values(numbers.map(questionNum => ({
+        bankKey: courseKey, questionNum, module: "Practice", topic, question: questionNum === numbers[0] ? "Ontario rules" : `Synthetic item ${questionNum}`,
+        options: '["One","Two","Three","Four"]', correctIndex: 0, explanation: "Fixture",
+        reviewStatus: "approved" as const,
+      })));
+      await record(numbers[15]);
+      await check([numbers[15]], false);
+      await db.update(purchases).set({ accessExpiresAt: new Date(Date.now() - 86400000) })
+        .where(eq(purchases.stripeSessionId, session));
+      // A Canadian-only preview slot must not pull #16 into the US sample.
+      await check([], true);
+      await record(numbers[0]);
+      await check(usPractice ? [] : [numbers[0]], true);
+      await record(numbers[1]);
+      await check(usPractice ? [numbers[1]] : [numbers[1], numbers[0]], true);
+      await db.update(purchases).set({ accessExpiresAt: new Date(Date.now() + 86400000) })
+        .where(eq(purchases.stripeSessionId, session));
+      await check(usPractice ? [numbers[1], numbers[15]] : [numbers[1], numbers[0], numbers[15]], false);
+    } finally {
+      await db.delete(questionAttempts).where(eq(questionAttempts.studentEmail, learner));
+      await db.delete(purchases).where(eq(purchases.stripeSessionId, session));
+      await db.delete(productAnalyticsEvents).where(eq(productAnalyticsEvents.emailHash, hashAnalyticsEmail(learner)));
+      await db.delete(questions).where(and(eq(questions.bankKey, courseKey), inArray(questions.questionNum, numbers)));
+    }
+  });
   it("keeps answer keys server-side until the complete signed mock is finalized", async () => {
     const issued = await caller.exam.startMock({ courseKey: bank });
     expect(issued.questions).toHaveLength(100);
