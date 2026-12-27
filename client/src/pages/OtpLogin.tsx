@@ -12,12 +12,30 @@ import LandingNav from "@/components/LandingNav";
 import { notifyIdentityChange } from "@shared/identityChange";
 import { otpSuccessDestination, sanitizeAccountNext } from "./accountAccess";
 import { useQueryClient } from "@tanstack/react-query";
+import { pendingFlexRetry } from "@/components/usFlexAttempt";
 import { clearBrowserIdentity } from "@/lib/logout";
 
 const LOGO_URL =
   "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/9KAR7mkGo7x7xavTEeEpiA/echelon-icon-v2_5c9ed3a7.webp";
 
 type Step = "email" | "code" | "success" | "error";
+
+// A stored email is only a cleanup hint, never proof of identity or access.
+// A learner verifying the same email must be able to resume their timed mock.
+function previousAccountDiffers(email: string): boolean {
+  try {
+    // The server and mock recovery both prefer an active OAuth profile.
+    let profile: unknown;
+    try { profile = JSON.parse(localStorage.getItem("manus-runtime-user-info") || "null")?.email; }
+    catch { /* An unreadable profile must not hide the stored learner email. */ }
+    const previous = (typeof profile === "string" && profile.trim())
+      || localStorage.getItem("echelon_subscription_email")?.trim()
+      || localStorage.getItem("echelon_trial_email")?.trim();
+    return Boolean(previous && previous.toLowerCase() !== email.trim().toLowerCase());
+  } catch {
+    return false;
+  }
+}
 
 export default function OtpLogin() {
   const tr = useT();
@@ -88,11 +106,14 @@ export default function OtpLogin() {
     onSuccess: async (data) => {
       if (data.valid) {
         const personalBilling = data.sessionKind === "verified-email" && data.personalBilling === true;
-        if (data.sessionKind === "assessment-only" || personalBilling) {
-          // These sign-ins use their HttpOnly cookie. Clear previous learners'
-          // credentials and drafts without writing a local trial unlock.
+        const cookieOnly = data.sessionKind === "assessment-only" || personalBilling;
+        if (cookieOnly || previousAccountDiffers(data.email)) {
+          // Retire earlier account data before writing the new session.
+          const restoreRetry = !cookieOnly && data.isManager ? pendingFlexRetry(nextParam) : undefined;
           try { await clearBrowserIdentity(queryClient); } catch { /* best effort; server guards remain authoritative */ }
-        } else {
+          restoreRetry?.();
+        }
+        if (!cookieOnly) {
           try {
             if (data.accessToken) {
               localStorage.setItem("echelon_access_token", data.accessToken);
