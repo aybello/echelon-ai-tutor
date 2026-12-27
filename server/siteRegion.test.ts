@@ -215,6 +215,16 @@ describe("regional initial HTML", () => {
       }
     }
   });
+  it.each(["jobs", "blog"])("keeps unambiguous filters on the US %s redirect", async slug => {
+    const get = await setup();
+    const state = await get("echelonpass.com", `/${slug}?state=TX&state=OR&stream=water-treatment&token=private`);
+    expect(state.status).toBe(302);
+    expect(state.location).toBe(`/us/${slug}?stream=water-treatment`);
+    const stream = await get("internal.example", `/${slug}?state=TX&stream=water-treatment&stream=water-distribution`, "echelonpass.com");
+    expect(stream.location).toBe(`/us/${slug}?state=TX`);
+    expect((await get("echeloninstitute.ca", `/${slug}?state=TX&state=OR`)).status).toBe(200);
+  });
+
   it("keeps jobs and editorial content regional and strips unrelated search parameters", async () => {
     const get = await setup();
     for (const slug of ["blog", "jobs"]) {

@@ -50,10 +50,13 @@ export function regionalDiscoverySearch(rawPath: string, search = ""): string {
   const path = raw.replace(/\/+$/, "") || "/";
   const slug = /^\/us\/states\/([^/]+)$/i.exec(path)?.[1];
   const query = new URLSearchParams(search || embeddedSearch);
-  const state = slug ? US_STATE_NAMES.find(item => item.slug === slug.toLowerCase()) : usStateIdentity(query.get("state"));
+  // Match the jobs directory. An ambiguous filter must not override a
+  // single valid selection on the other axis or the state page's slug.
+  const state = slug ? US_STATE_NAMES.find(item => item.slug === slug.toLowerCase())
+    : query.getAll("state").length === 1 ? usStateIdentity(query.get("state")) : undefined;
   const context = new URLSearchParams();
   if (state) context.set("state", state.code);
-  const stream = query.get("stream");
+  const stream = query.getAll("stream").length === 1 ? query.get("stream") : null;
   if (["water-treatment", "water-distribution", "wastewater-treatment", "wastewater-collection"].includes(stream ?? "")) context.set("stream", stream!);
   return context.size ? `?${context}` : "";
 }
