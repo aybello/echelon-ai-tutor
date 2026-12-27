@@ -1,3 +1,4 @@
+import { testInReleaseDatabase } from './lib/releaseTestDatabase.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -33,14 +34,7 @@ test('unexpected live content blocks the release', () => {
   assert.match(plan(pkg, module).problems.join(), /not in the live bank/);
 });
 
-// Opt-in: a disposable local database only, reached by socket. Never a service address.
-const socketPath = process.env.CALIFORNIA_TEST_DB_SOCKET;
-test('publishes once, leaves existing rows alone and rolls back on failure', { skip: !socketPath && 'set CALIFORNIA_TEST_DB_SOCKET for a disposable local database' }, async () => {
-  const { default: mysql } = await import('mysql2/promise');
-  const name = `california_release_${process.pid}`, admin = await mysql.createConnection({ socketPath, user: 'root' });
-  await admin.query(`CREATE DATABASE ${name} CHARACTER SET utf8mb4`);
-  const db = await mysql.createConnection({ socketPath, user: 'root', database: name, timezone: 'Z' });
-  try {
+testInReleaseDatabase('publishes once, leaves existing rows alone and rolls back on failure', async db => {
     await db.query("CREATE TABLE questions (id INT AUTO_INCREMENT PRIMARY KEY, bankKey VARCHAR(64) NOT NULL, questionNum INT NOT NULL, module VARCHAR(128) NOT NULL, difficulty VARCHAR(16), question TEXT NOT NULL, options TEXT NOT NULL, correctIndex INT NOT NULL, explanation TEXT NOT NULL, steps TEXT, tip TEXT, isCalc ENUM('yes','no') NOT NULL DEFAULT 'no', topic VARCHAR(128), cognitiveLevel ENUM('recall','application'), sourceTitle VARCHAR(255), sourceReference VARCHAR(512), sourceUrl VARCHAR(1024), blueprintObjective VARCHAR(255), reviewStatus ENUM('unreviewed','in_review','approved','rejected') NOT NULL DEFAULT 'unreviewed', reviewedBy VARCHAR(320), reviewedAt TIMESTAMP NULL, UNIQUE KEY (bankKey, questionNum))");
     await db.query('CREATE TABLE question_bank_meta (id INT AUTO_INCREMENT PRIMARY KEY, bankKey VARCHAR(64) NOT NULL UNIQUE, modules TEXT NOT NULL, moduleTargets TEXT, formulaLinks TEXT, totalQuestions INT NOT NULL, contentVersion INT NOT NULL DEFAULT 1, blueprintVersion INT NOT NULL DEFAULT 1, minCalcPerMock INT, recallTargetPct INT)');
     await db.query('CREATE TABLE question_content_snapshots (id INT AUTO_INCREMENT PRIMARY KEY, releaseKey VARCHAR(128) NOT NULL, bankKey VARCHAR(64) NOT NULL, questionId INT NOT NULL, questionNum INT NOT NULL, sourceContentVersion INT NOT NULL, contentHash VARCHAR(64) NOT NULL, payload MEDIUMTEXT NOT NULL, capturedAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, UNIQUE KEY (releaseKey, questionId))');
@@ -71,5 +65,4 @@ test('publishes once, leaves existing rows alone and rolls back on failure', { s
     assert.ok(totals.every(row => row.totalQuestions === 500 && row.contentVersion === 2));
     assert.deepEqual((await publish(db, pkg)).state, 'already-published');
     assert.equal(await count('questions'), start + 925);
-  } finally { await db.end(); await admin.query(`DROP DATABASE ${name}`); await admin.end(); }
 });

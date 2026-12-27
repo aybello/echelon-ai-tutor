@@ -71,7 +71,9 @@ async function mockTexasApis(page: Page, options: {
         : name === "dashboardAuth.me" ? null
         : name === "stripe.checkAccess" ? { hasAccess: options.entitled === true }
         : name === "quiz.getQuestions" ? {
-          questions: options.bankState === "empty" ? [] : [apiQuestion(sourceQuestion), apiQuestion(calculation)],
+          questions: options.bankState === "empty" ? [] : options.entitled
+            ? [apiQuestion(sourceQuestion), apiQuestion(calculation)]
+            : [apiQuestion(sourceQuestion)],
           total: reviewed.bank.totalQuestions, locked: !options.entitled, trialLimit: 10,
         }
         : name === "quiz.getBankMeta" ? {
@@ -164,24 +166,45 @@ test("mocked denial restores the Texas gate despite forged local purchase data",
   expect(pageErrors).toEqual([]);
 });
 
-test("existing optimistic preview ends after a delayed mocked access denial", async ({ page }) => {
-  await page.addInitScript(courseKey => {
-    localStorage.setItem("echelon_trial_email", "texas-learner@example.test");
-    localStorage.setItem("echelon_purchased_products", JSON.stringify([courseKey]));
-  }, COURSE_KEY);
-  let release!: () => void;
-  const holdAccess = new Promise<void>(resolve => { release = resolve; });
-  const { pageErrors } = await mockTexasApis(page, { holdAccess });
-  try {
-    await page.goto(FLASHCARD_PATH);
-    // Existing shared-gate behavior, not server entitlement proof: only the
-    // server-bounded preview fixture can render during the optimistic interval.
-    await expect(page.getByTestId("flashcard-prompt")).toHaveText(sourceQuestion.question);
-    await expect(page.locator(".pg-outer")).toHaveCount(0);
-  } finally { release(); }
-  await expect(page.getByRole("heading", { name: `Unlock ${product.name}`, exact: true })).toBeVisible();
-  expect(pageErrors).toEqual([]);
-});
+for (const entitled of [false, true]) {
+  test(`Texas flashcards wait for a delayed server ${entitled ? "approval" : "denial"} despite a local purchase hint`, async ({ page }) => {
+    await page.addInitScript(courseKey => {
+      localStorage.setItem("echelon_trial_email", "texas-learner@example.test");
+      localStorage.setItem("echelon_purchased_products", JSON.stringify([courseKey]));
+    }, COURSE_KEY);
+    let release!: () => void;
+    const holdAccess = new Promise<void>(resolve => { release = resolve; });
+    const { calls, pageErrors } = await mockTexasApis(page, { holdAccess, entitled });
+    const prompt = page.getByTestId("flashcard-prompt");
+    const unlock = page.getByRole("heading", { name: `Unlock ${product.name}`, exact: true });
+    const checking = page.getByText("Checking your course access…", { exact: true });
+    try {
+      const requested = page.waitForRequest(request => decodeURIComponent(new URL(request.url()).pathname).includes("stripe.checkAccess"));
+      await Promise.all([requested, page.goto(FLASHCARD_PATH)]);
+      // Texas requires a fresh grant. A saved product cannot expose a card while access is pending.
+      await expect(checking).toBeVisible();
+      await expect(prompt).toHaveCount(0);
+      await expect(page.getByTestId("flashcard-study-card")).toHaveCount(0);
+      await expect(page.locator(".pg-outer")).toHaveCount(0);
+    } finally { release(); }
+    if (entitled) {
+      await expect(prompt).toHaveText(sourceQuestion.question);
+      await expect(page.getByRole("button", { name: "Reveal answer", exact: true })).toBeVisible();
+      await expect(unlock).toHaveCount(0);
+    } else {
+      await expect(unlock).toBeVisible();
+      await expect.poll(() => calls.find(call => call.name === "quiz.getQuestions")?.input)
+        .toMatchObject({ bankKey: COURSE_KEY, previewSurface: "flashcards" });
+      // PurchaseGate can mount a blurred trial preview. It must remain inert and hidden from assistive technology.
+      await expect(page.locator('[data-testid="flashcard-prompt"]:not([inert][aria-hidden="true"] *)')).toHaveCount(0);
+      expect(calls.some(call => call.name === "flashcard.updateProgress")).toBe(false);
+      await expect(page.getByRole("button", { name: "Reveal answer", exact: true })).toHaveCount(0);
+    }
+    await expect(checking).toHaveCount(0);
+    expect(calls.find(call => call.name === "stripe.checkAccess")!.input.examType).toBe(COURSE_KEY);
+    expect(pageErrors).toEqual([]);
+  });
+}
 
 test("Texas flashcards use the shared loading skeleton while the bank request is pending", async ({ page }) => {
   let release!: () => void;

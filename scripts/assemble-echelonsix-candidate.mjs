@@ -5,7 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
-import { getAllCourses, getCourseByKey } from '../shared/courseRegistry.ts';
+import { getCourseByKey } from '../shared/courseRegistry.ts';
+import { eligibleInteractiveCourseKeys } from '../shared/interactiveEligibility.ts';
 import { interactiveModes, interactivePackageSchema } from '../server/interactiveContent/schema.ts';
 import { validateInteractivePackage } from '../server/interactiveContent/loader.ts';
 import { run as draftBuilder } from './assemble-interactive-draft-package.mjs';
@@ -27,7 +28,8 @@ const write = (p, content) => fs.writeFileSync(p, content, { flag: 'wx', mode: 0
 const emit = (p, text, verify) => verify ? expect(read(p).toString('utf8'), text, `Mismatch: ${p}`) : write(p, text);
 
 function build(verify = false) {
-  const expected = sorted(getAllCourses().filter(c => c.isActive && c.track !== 'construction-electrician').map(c => c.courseKey));
+  // State-specific and standalone banks can be active without a six-game package.
+  const expected = eligibleInteractiveCourseKeys();
   if (expected.length !== 38 || expected.some(k => /309/i.test(k))) fail('Unexpected canonical active-course scope; refusing to infer a different rollout.');
   const files = sorted(fs.readdirSync(inputDir));
   expect(files, sorted(expected.map(k => `${k}.json`)), 'Input names differ from exact canonical active course keys; aliases and extras forbidden.');

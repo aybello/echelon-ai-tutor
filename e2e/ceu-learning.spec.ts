@@ -16,14 +16,18 @@ const short = JSON.parse(
 ) as CeuCurriculum;
 
 const firstSlideCount = ceuModuleSlideCount(short.modules[0]);
-const base = process.env.E2E_BASE_URL ?? "http://127.0.0.1:3000";
+// Use the same local origin as Playwright for every learner, including a
+// fresh context. A hardcoded port can send the second learner to another app.
+function localOrigin(baseURL: string | undefined): string {
+  if (!baseURL || !/^http:\/\/(?:127\.0\.0\.1|localhost):[1-9]\d{0,4}$/.test(baseURL)) {
+    throw Error("CEU browser fixtures are restricted to a disposable loopback server.");
+  }
+  return new URL(baseURL).origin;
+}
 const prefix = `ceu-browser-${randomUUID()}`;
 const emails = [`${prefix}-learner@example.test`, `${prefix}-other@example.test`];
 
-async function loginFixture(context: BrowserContext, email: string) {
-  if (!['127.0.0.1', 'localhost'].includes(new URL(base).hostname)) {
-    throw Error("CEU browser fixtures are restricted to a disposable loopback server.");
-  }
+async function loginFixture(context: BrowserContext, email: string, base: string) {
   if (!process.env.JWT_SECRET) throw Error("Explicit test JWT_SECRET required.");
   const token = await new SignJWT({ email, type: "dashboard" })
     .setProtectedHeader({ alg: "HS256" })
@@ -34,15 +38,16 @@ async function loginFixture(context: BrowserContext, email: string) {
     {
       name: "echelon_dashboard_session",
       value: token,
-      url: base,
+      url: localOrigin(base),
       httpOnly: true,
       sameSite: "Lax",
     },
   ]);
 }
 
-async function connection() {
-  if (!process.env.DATABASE_URL || !['127.0.0.1', 'localhost'].includes(new URL(base).hostname)) {
+async function connection(base: string) {
+  localOrigin(base);
+  if (!process.env.DATABASE_URL) {
     throw Error("Disposable database and local server required for CEU fixtures.");
   }
   // Keep mysql2 on the preloaded test-safety CommonJS hook. Playwright's
@@ -52,8 +57,8 @@ async function connection() {
 }
 
 /** Internal fixture setup only. The learner journey itself completes module one through the UI. */
-async function markRemainingModulesComplete(email: string, course: CeuCurriculum) {
-  const db = await connection();
+async function markRemainingModulesComplete(email: string, course: CeuCurriculum, base: string) {
+  const db = await connection(base);
   try {
     const [rows] = await db.execute<RowDataPacket[]>(
       "SELECT stateJson FROM ceu_learning_records WHERE studentEmail=? AND courseKey=?",
@@ -84,9 +89,10 @@ async function saveClick(page: Page, control: Locator) {
   ]);
 }
 
-test.afterAll(async () => {
-  if (!process.env.DATABASE_URL || !['127.0.0.1', 'localhost'].includes(new URL(base).hostname)) return;
-  const db = await connection();
+test.afterAll(async ({ baseURL }) => {
+  const base = localOrigin(baseURL);
+  if (!process.env.DATABASE_URL) return;
+  const db = await connection(base);
   try {
     await db.execute("DELETE FROM ceu_learning_daily_time WHERE studentEmail IN (?,?)", emails);
     await db.execute("DELETE FROM ceu_learning_records WHERE studentEmail IN (?,?)", emails);
@@ -144,8 +150,10 @@ test("signed-in learner completes a lesson, passes the protected final and recei
   page,
   context,
   browser,
+  baseURL,
 }) => {
-  await loginFixture(context, emails[0]);
+  const base = localOrigin(baseURL);
+  await loginFixture(context, emails[0], base);
   await page.goto(`/continuing-education/${short.key}`);
   await page.getByLabel("Your full name").fill("Example Learner");
   await page.getByLabel("Operator ID").fill("90000064");
@@ -176,7 +184,7 @@ test("signed-in learner completes a lesson, passes the protected final and recei
   await saveClick(page, page.getByRole("button", { name: "Complete module" }));
   await expect(page.getByRole("heading", { name: short.modules[1].title, exact: true })).toBeVisible();
 
-  await markRemainingModulesComplete(emails[0], short);
+  await markRemainingModulesComplete(emails[0], short, base);
   await page.reload();
   await page.getByRole("navigation", { name: "Course workspace navigation" }).getByRole("button", { name: "Final exam", exact: true }).click();
   await expect(page.locator(".ceu-exam-question-card h1")).toBeVisible();
@@ -225,11 +233,11 @@ test("signed-in learner completes a lesson, passes the protected final and recei
   await page.goto("/continuing-education?view=learning");
   await page.getByRole("link", {name:"View certificate"}).click();
   await expect(page.locator("#ceu-certificate")).toContainText("Example Learner");
-  const other = await browser.newContext();
+  const other = await browser.newContext({ baseURL: base });
   try {
-    await loginFixture(other, emails[1]);
+    await loginFixture(other, emails[1], base);
     const otherPage = await other.newPage();
-    await otherPage.goto(base + `/continuing-education/${short.key}`);
+    await otherPage.goto(`/continuing-education/${short.key}`);
     await expect(otherPage.getByLabel("Your full name")).toBeVisible();
   } finally {
     await other.close();

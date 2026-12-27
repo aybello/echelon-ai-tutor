@@ -1,3 +1,4 @@
+import { testInReleaseDatabase } from './lib/releaseTestDatabase.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadPackage, plan, publish } from './florida-classes-release.mjs';
@@ -37,15 +38,7 @@ test('only an empty target is ready, and only an exact copy counts as published'
   assert.equal(plan(pkg, { ...empty(), meta: published().meta }).state, 'blocked');
 });
 
-// Opt-in: a disposable local database only, reached by socket. Never a service address.
-const socketPath = process.env.FLORIDA_TEST_DB_SOCKET;
-test('publishes once, leaves other banks alone and rolls back on failure', { skip: !socketPath && 'set FLORIDA_TEST_DB_SOCKET for a disposable local database' }, async () => {
-  const { default: mysql } = await import('mysql2/promise');
-  const login = { socketPath, user: 'root', password: process.env.FLORIDA_TEST_DB_PASSWORD };
-  const name = `florida_classes_${process.pid}`, admin = await mysql.createConnection(login);
-  await admin.query(`CREATE DATABASE ${name} CHARACTER SET utf8mb4`);
-  const db = await mysql.createConnection({ ...login, database: name, timezone: 'Z' });
-  try {
+testInReleaseDatabase('publishes once, leaves other banks alone and rolls back on failure', async db => {
     await db.query("CREATE TABLE questions (id INT AUTO_INCREMENT PRIMARY KEY, bankKey VARCHAR(64) NOT NULL, questionNum INT NOT NULL, module VARCHAR(128) NOT NULL, difficulty VARCHAR(16), question TEXT NOT NULL, options TEXT NOT NULL, correctIndex INT NOT NULL, explanation TEXT NOT NULL, steps TEXT, tip TEXT, isCalc ENUM('yes','no') NOT NULL DEFAULT 'no', topic VARCHAR(128), cognitiveLevel ENUM('recall','application'), sourceTitle VARCHAR(255), sourceReference VARCHAR(512), sourceUrl VARCHAR(1024), blueprintObjective VARCHAR(255), reviewStatus ENUM('unreviewed','in_review','approved','rejected') NOT NULL DEFAULT 'unreviewed', reviewedBy VARCHAR(320), reviewedAt TIMESTAMP NULL, UNIQUE KEY (bankKey, questionNum)) ENGINE=InnoDB");
     await db.query('CREATE TABLE question_bank_meta (id INT AUTO_INCREMENT PRIMARY KEY, bankKey VARCHAR(64) NOT NULL UNIQUE, modules TEXT NOT NULL, moduleTargets TEXT, formulaLinks TEXT, totalQuestions INT NOT NULL, contentVersion INT NOT NULL DEFAULT 1, blueprintVersion INT NOT NULL DEFAULT 1, minCalcPerMock INT, recallTargetPct INT) ENGINE=InnoDB');
     await db.query('CREATE TABLE module_overviews (id INT AUTO_INCREMENT PRIMARY KEY, bankKey VARCHAR(64) NOT NULL UNIQUE, overviewsJson TEXT NOT NULL) ENGINE=InnoDB');
@@ -68,5 +61,4 @@ test('publishes once, leaves other banks alone and rolls back on failure', { ski
     assert.equal(await count('questions'), 4501);
     await db.query("DELETE FROM module_overviews WHERE bankKey = 'fl-water-treatment-d'");
     await assert.rejects(publish(db, pkg), /study notes are missing/);
-  } finally { await db.end(); await admin.query(`DROP DATABASE ${name}`); await admin.end(); }
 });
