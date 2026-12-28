@@ -1060,7 +1060,19 @@ it.each([
     await finder.getByRole("button", { name: /Find a mock exam/ }).click();
     expect(await finder.locator(".usmf-scope").innerText()).toContain("Independent practice");
     expect(await finder.getByLabel("Grade or format").inputValue()).toBe(label);
-    expect(await finder.locator(".usmf-preview").innerText()).toContain(detail);
+    const preview = await finder.locator(".usmf-preview").innerText();
+    expect(preview).toContain(detail);
+    expect(await finder.locator(".usmf-scope").innerText()).toContain("practice session");
+    if (state === "vermont") {
+      expect(preview).toContain("PSI allows three hours");
+      expect(preview).toContain("Echelon sets the practice question count and target");
+    } else if (state === "washington") {
+      expect(preview).toContain("at least 70%");
+      expect(preview).toContain("Echelon sets the practice question count and timer");
+    } else {
+      expect(preview).toContain("NYSDOH");
+      expect(preview).toContain("oral or practical");
+    }
     expect(await finder.locator(".usmf-action").getAttribute("href")).toBe(href);
     await finder.getByLabel("Certification stream").selectOption("wastewater-collection");
     expect(await finder.getByText("Independent practice.", { exact: true }).count()).toBe(0);

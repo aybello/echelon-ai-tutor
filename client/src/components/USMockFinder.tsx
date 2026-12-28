@@ -106,7 +106,7 @@ export default function USMockFinder({ state, initialStream, product, grade, nex
       </p>}
       {program?.examSystem === "unverified" && choice && <p className="usmf-scope" role="status">
         <strong>Independent practice. </strong>
-        Echelon sets the question count, time limit and target below. Confirm the official format for your grade with the certifying authority.
+        These settings describe your practice session. Check the exam notice for your grade before test day.
       </p>}
       {open && subject && !courses.length && <p role="status">No mock is listed for this stream. Check the exam details below.</p>}
       {choice && selected && <Preview choice={choice} course={selected.name} authority={program?.authorityUrl} />}
