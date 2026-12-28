@@ -57,8 +57,10 @@ test("mobile pricing and account actions keep white text on their dark backgroun
   await expect(pricing).toHaveCSS("color", "rgb(255, 255, 255)");
   await expect(pricing).toHaveCSS("background-color", "rgb(23, 87, 184)");
   await expect(page.locator(".echelon-mobile-actions a").last()).toHaveCSS("color", "rgb(255, 255, 255)");
-  await page.locator(".echelon-menu-button").click();
+  await expect(page.locator(".echelon-global-nav")).toHaveAttribute("inert", "");
+  await page.getByRole("dialog", { name: "Explore Echelon" }).getByRole("button", { name: "Close navigation menu" }).click();
   await expect(pricing).toHaveCount(0);
+  await expect(page.locator(".echelon-menu-button")).toBeFocused();
 });
 
 for (const width of [390, 1440]) {
@@ -104,7 +106,7 @@ test("mobile study and site menus keep keyboard focus on visible controls", asyn
   const lastAction = page.locator(".echelon-mobile-actions a").last();
   await lastAction.focus();
   await page.keyboard.press("Tab");
-  const close = page.getByRole("button", { name: "Close navigation menu" });
+  const close = page.getByRole("dialog", { name: "Explore Echelon" }).getByRole("button", { name: "Close navigation menu" });
   await expect(close).toBeFocused();
   await page.keyboard.press("Shift+Tab");
   await expect(lastAction).toBeFocused();

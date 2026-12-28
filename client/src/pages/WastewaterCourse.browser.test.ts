@@ -892,7 +892,11 @@ it("restores a receipt-linked mock only for its learner, pass and state until th
 
     async function expectFreshMock(href: string, title: string) {
       await page.evaluate(url => history.pushState(null, "", url), href);
-      await page.locator(".workspace-eyebrow").filter({ hasText: title }).waitFor();
+      const identity = page.locator(`.suite-tools .echelon-course-identity[title="${title}"]`);
+      await identity.waitFor();
+      const [region, course] = title.split(" · ");
+      expect(await identity.locator("small").textContent()).toBe(region);
+      expect(await identity.locator(".echelon-course-copy span").textContent()).toBe(course);
       await start.waitFor();
       expect(await resume.count()).toBe(0);
       expect(await choices.count()).toBe(0);
