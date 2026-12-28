@@ -170,14 +170,12 @@ export default function PurchaseGate({
   const referral = useReferralCheckout(otherSite ? undefined : productKey, isQuebec || undefined, us);
   const createCheckout = trpc.stripe.createCheckoutSession.useMutation({
     onError: error => referral.onError(error),
-    onSuccess: data => {
-      if (data.url) window.location.href = data.url;
-    },
   });
 
   function handleCheckout() {
     if (isQuebec && (!qc.denied || !qc.studyScope?.isCurrent())) return;
     if (!offer.available || !referral.ready()) return;
+    const checkoutScope = isQuebec ? qc.studyScope : undefined;
     createCheckout.mutate({
       productKey,
       ...(isQuebec ? { accessToken: qc.studyScope?.accessToken } : {}),
@@ -192,6 +190,11 @@ export default function PurchaseGate({
         ...getMarketingAttribution(window.location.pathname),
         province: (course?.examFamily === "qc-state" || isUSStudy || geoUS) ? "unknown" : jurisdiction === "NS" ? "nova-scotia" : jurisdiction === "ON" ? "ontario" : jurisdiction ? "western" : "unknown",
         surface: "purchase-gate",
+      },
+    }, {
+      onSuccess: data => {
+        if (checkoutScope && !checkoutScope.isCurrent()) return;
+        if (data.url) window.location.href = data.url;
       },
     });
   }

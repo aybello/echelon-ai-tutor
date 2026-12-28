@@ -11,7 +11,7 @@ beforeAll(async () => {
     "@/lib/previewMode": "export const isPreviewModeActive=()=>window.previewMode===true;",
     "@/lib/anonymousAnalytics": "export const getAnonymousAnalyticsId=()=>undefined;",
     "@/lib/marketingAnalytics": "export const getMarketingAttribution=()=>({});",
-    "@/lib/trpc": `export const trpc={useUtils:()=>({client:{stripe:{checkAccess:{query:async input=>{window.calls.push({input,options:{enabled:true}});if(window.pending)return new Promise(()=>{});if(window.incomplete)return {hasAccess:true};return {hasAccess:window.allowed,recoveryOwner:window.allowed?'a'.repeat(64):undefined};}}}}}),quiz:{getBankMeta:{useQuery:()=>({data:{totalQuestions:250}})}},stripe:{createCheckoutSession:{useMutation:()=>({mutate:input=>window.checkouts.push(input),isPending:false})},checkAccess:{useQuery:(input,options)=>{return {data:options.enabled?{hasAccess:window.allowed}:undefined,isLoading:window.pending};}}}};`,
+    "@/lib/trpc": `export const trpc={useUtils:()=>({client:{stripe:{checkAccess:{query:async input=>{window.calls.push({input,options:{enabled:true}});if(window.pending)return new Promise(()=>{});if(window.incomplete)return {hasAccess:true};return {hasAccess:window.allowed,recoveryOwner:window.allowed?'a'.repeat(64):undefined};}}}}}),quiz:{getBankMeta:{useQuery:()=>({data:{totalQuestions:250}})}},stripe:{createCheckoutSession:{useMutation:()=>({mutate:(input,options)=>{window.checkouts.push(input);window.finishCheckout=()=>options?.onSuccess?.({url:'https://checkout.echelon.test/synthetic'});},isPending:false})},checkAccess:{useQuery:(input,options)=>{return {data:options.enabled?{hasAccess:window.allowed}:undefined,isLoading:window.pending};}}}};`,
   };
   const result = await build({ bundle: true, write: false, format: "iife", jsx: "automatic",
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `import React from 'react';import {createRoot} from 'react-dom/client';import {QueryClient,QueryClientProvider} from '@tanstack/react-query';import PurchaseGate from './client/src/components/PurchaseGate';createRoot(document.getElementById('root')).render(<QueryClientProvider client={new QueryClient()}><PurchaseGate examType={window.course} productKey={window.course} freeAccess={window.freeAccess}><p>Contenu payé vérifié</p></PurchaseGate></QueryClientProvider>);` },
@@ -79,6 +79,31 @@ describe("Quebec token-only paid gate", () => {
         Array.from(document.querySelectorAll("button")).find(b => b.textContent?.includes("Acheter le cours"))?.click();
       });
       expect(await page.evaluate(() => (window as any).checkouts)).toHaveLength(1);
+    } finally { await page.close(); }
+  });
+  it.each([false, true])("redirects only while the original checkout identity is current (changed: %s)", async changed => {
+    const page = await browser.newPage();
+    await page.route("**/*", route => route.request().isNavigationRequest()
+      ? route.fulfill({ contentType: "text/html", body: '<!doctype html><div id="root"></div>' }) : route.abort());
+    try {
+      await page.goto("https://paid-gate.echelon.test/quebec/cartes/qc-opa");
+      await page.evaluate(() => {
+        Object.assign(window, { course: "qc-opa", allowed: false, calls: [], checkouts: [] });
+        localStorage.setItem("echelon_access_token", "synthetic-original");
+      });
+      await page.addScriptTag({ content: script });
+      await page.getByRole("button", { name: /Acheter le cours/ }).click();
+      await page.waitForFunction(() => typeof (window as any).finishCheckout === "function");
+      await page.evaluate(changed => {
+        if (changed) localStorage.setItem("echelon_access_token", "synthetic-changed");
+        (window as any).finishCheckout();
+      }, changed);
+      if (changed) {
+        await page.waitForTimeout(400);
+        expect(page.url()).toBe("https://paid-gate.echelon.test/quebec/cartes/qc-opa");
+      } else {
+        await page.waitForURL("https://checkout.echelon.test/synthetic");
+      }
     } finally { await page.close(); }
   });
   for (const course of ["qc-opa", "qc-ord"]) {

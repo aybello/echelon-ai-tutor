@@ -13,9 +13,18 @@ export function quebecStudyBank(key: string) {
   return QUEBEC_STUDY_BANKS.find(bank => bank.courseKey === key);
 }
 
+// Used only to deny data, never to register access or enable a course.
+export const HELD_QC_WASTEWATER_KEYS = Object.freeze(QUEBEC_WASTEWATER_BANKS
+  .filter(bank => !quebecStudyBank(bank.courseKey))
+  .flatMap(bank => [bank.courseKey, bank.bankKey]));
+
 // Both the canonical key and the storage key must stay dark, even if a
 // preparation job has already written metadata for a future release.
-export function isHeldQuebecBank(key: string) {
-  const bank = quebecWastewaterBank(key);
+export function isHeldQuebecBank(key: string | null | undefined) {
+  // Database collations may equate case, accents and trailing spaces even
+  // when the stored spelling differs. This normalization only denies held
+  // banks; it must not make aliases valid study or purchase keys.
+  const normalized = key?.trim().normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
+  const bank = quebecWastewaterBank(normalized);
   return !!bank && !quebecStudyBank(bank.courseKey);
 }

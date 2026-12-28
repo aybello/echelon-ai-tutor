@@ -24,10 +24,10 @@ import { getDb } from "../db";
 import { resolveLearningIdentity } from "../_core/learningIdentity";
 import { ELECTRICIAN_309A_PROGRAM_KEY } from "../../shared/certificationPrograms";
 import { questionAttempts, studentProfiles, questions, certificationQuestions, certificationBankVersions, questionBankMeta, moduleOverviews, bookmarks } from "../../drizzle/schema";
-import { and, eq, desc, sql, gte, inArray, notInArray, or } from "drizzle-orm";
+import { and, eq, desc, sql, gte, inArray, notInArray, or, getTableColumns } from "drizzle-orm";
 import { z } from "zod";
 import { resolveCourseKey } from "../../shared/courseRegistry";
-import { isHeldQuebecBank } from "../../shared/quebecStudyBanks";
+import { HELD_QC_WASTEWATER_KEYS, isHeldQuebecBank } from "../../shared/quebecStudyBanks";
 import { quebecWastewaterBank } from "../../shared/quebecWastewater";
 import { attemptCourseFilter, attemptIdentityFilter, courseActivityScope } from "../courseActivityScope";
 import { usPracticeSolution } from "../usPracticeSolution";
@@ -468,13 +468,14 @@ export const quizRouter = router({
         throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
       }
       const rows = await db
-        .select()
+        .select({ ...getTableColumns(questionBankMeta),
+          heldMatch: HELD_QC_WASTEWATER_KEYS.length ? inArray(questionBankMeta.bankKey, [...HELD_QC_WASTEWATER_KEYS]) : sql`false` })
         .from(questionBankMeta)
         .where(eq(questionBankMeta.bankKey, input.bankKey))
         .limit(1);
       if (rows.length === 0) return null;
       const row = rows[0];
-      if (isHeldQuebecBank(row.bankKey)) return null;
+      if (row.heldMatch || isHeldQuebecBank(row.bankKey)) return null;
       // Per-field safe parse: a malformed JSON field returns null rather than crashing the whole response.
       let modules: string[] = [];
       try { modules = JSON.parse(row.modules) as string[]; }
@@ -557,12 +558,13 @@ export const quizRouter = router({
         throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
       }
       const rows = await db
-        .select()
+        .select({ ...getTableColumns(moduleOverviews),
+          heldMatch: HELD_QC_WASTEWATER_KEYS.length ? inArray(moduleOverviews.bankKey, [...HELD_QC_WASTEWATER_KEYS]) : sql`false` })
         .from(moduleOverviews)
         .where(eq(moduleOverviews.bankKey, input.bankKey))
         .limit(1);
       if (rows.length === 0) return waterStudyNotes(input.bankKey, null);
-      if (isHeldQuebecBank(rows[0].bankKey)) return null;
+      if (rows[0].heldMatch || isHeldQuebecBank(rows[0].bankKey)) return null;
       try {
         const book = reviewedCentralChapters(input.bankKey, JSON.parse(rows[0].overviewsJson));
         return waterStudyNotes(input.bankKey, book);

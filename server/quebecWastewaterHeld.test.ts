@@ -22,12 +22,12 @@ const unavailable = [...heldKeys, "qc-ow3"];
 beforeEach(() => { getDb.mockReset(); });
 
 // The database may return the stored lowercase key for an uppercase request.
-function simulateStoredBank(bankKey: string) {
+function simulateStoredBank(bankKey: string, heldMatch = false) {
   const from = vi.fn((table: unknown) => ({
     where: () => {
       if (table === questions) return [{ module: "Débit" }];
-      if (table === questionBankMeta) return { limit: async () => [{ bankKey, modules: '["Débit"]' }] };
-      if (table === moduleOverviews) return { limit: async () => [{ bankKey, overviewsJson: '{"Débit":"Exemple"}' }] };
+      if (table === questionBankMeta) return { limit: async () => [{ bankKey, heldMatch, modules: '["Débit"]' }] };
+      if (table === moduleOverviews) return { limit: async () => [{ bankKey, heldMatch, overviewsJson: '{"Débit":"Exemple"}' }] };
       throw new Error("Unexpected table");
     },
   }));
@@ -71,6 +71,26 @@ describe("Québec wastewater before release", () => {
     const alias = { bankKey: bankKey.toUpperCase() };
     expect(await quiz.getBankMeta(alias)).toBeNull();
     expect(await quiz.getModuleOverviews(alias)).toBeNull();
+    expect(from).not.toHaveBeenCalledWith(questions);
+  });
+
+  it.each([
+    "QC-OW1-STATION-MECANISEE",
+    " QC-OW1-STATION-MÉCANISÉE ",
+    "QC-OW2-ETANG-AERE",
+    " QC-OW2-ÉTANG-AÉRÉ ",
+  ])("hides held metadata and notes for stored alias %s", async bankKey => {
+    const from = simulateStoredBank(bankKey);
+    expect(await quiz.getBankMeta({ bankKey })).toBeNull();
+    expect(await quiz.getModuleOverviews({ bankKey })).toBeNull();
+    expect(from).not.toHaveBeenCalled();
+  });
+
+  it("uses the stored column's collation to block aliases normalization cannot identify", async () => {
+    const bankKey = "qc-ow1-station-\u200bmecanisee";
+    const from = simulateStoredBank(bankKey, true);
+    expect(await quiz.getBankMeta({ bankKey })).toBeNull();
+    expect(await quiz.getModuleOverviews({ bankKey })).toBeNull();
     expect(from).not.toHaveBeenCalledWith(questions);
   });
 
