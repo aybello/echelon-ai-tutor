@@ -14,6 +14,7 @@ beforeAll(async () => {
     bundle: true, write: false, format: "iife", jsx: "automatic", loader: { ".css": "empty" },
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import {createRoot} from "react-dom/client";
+      import {QueryClient,QueryClientProvider} from "@tanstack/react-query";
       import {captureReferral} from "@/lib/referralOffer";
       import {SiteLanguageProvider} from "@/lib/siteLanguage";
       import {ReferralOffer} from "@/components/adoption/ReferralOffer";
@@ -23,18 +24,22 @@ beforeAll(async () => {
       window.key = query.get("usProduct") ?? "us-ww-treatment";
       captureReferral();
       createRoot(document.getElementById("root")).render(
-        <SiteLanguageProvider initial={window.fr?"fr":"en"}>
+        <QueryClientProvider client={new QueryClient()}><SiteLanguageProvider initial={window.fr?"fr":"en"}>
           <ReferralOffer>
             {window.fr ? <QcCoursePurchase courseKey="qc-opa"/> : <UsCoursePurchase courseKey={window.key} stateCode={query.get("state") ?? "NY"}/>}
           </ReferralOffer>
-        </SiteLanguageProvider>);` },
+        </SiteLanguageProvider></QueryClientProvider>);` },
     alias: { "@": process.cwd() + "/client/src", "@shared": process.cwd() + "/shared" },
     plugins: [{ name: "mock-offer", setup(b) {
+      b.onResolve({filter: /^@\/_core\/hooks\/useAuth$/}, a => ({path:a.path,namespace:"auth-fixture"}));
+      b.onLoad({filter: /.*/,namespace:"auth-fixture"},()=>({loader:"js",contents:'export const useAuth=()=>({user:null,loading:false});'}));
       b.onResolve({filter: /^@\/lib\/trpc$/}, a => ({path:a.path, namespace:"mock"}));
       b.onLoad({filter: /.*/,namespace:"mock"}, () => ({loader:"js", contents: `
         const method = mutate => ({useMutation: () => ({mutate})});
         window.events=[];
+        const client={stripe:{checkAccess:{query:async()=>({hasAccess:false})}}};
         export const trpc = {
+          useUtils:()=>({client}),
           referral: {
             check: method((input,handler) => {window.events.push(['check',input]); handler.onSuccess({status:window.offer});}),
             requestCode: method((input,handler) => {window.events.push(['request',input.locale]);handler.onSuccess({sent:true});}),
