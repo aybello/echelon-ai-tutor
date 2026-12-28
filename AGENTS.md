@@ -10,6 +10,7 @@ Read and apply the [delivery playbook](docs/project/DELIVERY.md) without waiting
 - Split independent work across available agents when useful. Assign clear ownership, use an independent review for consequential changes and have one lead verify the combined result.
 - Continue through the agreed scope without requesting routine batch approvals. Work around blockers where possible and respect explicit stopping points.
 - Trace defects across shared code and affected courses. Add regression coverage and test the actual user journey. For course work, review the content and simulate exam draws as applicable.
+- Test how stateful changes recover from interruptions. Add a regression that stops the action mid-flow, resumes it and verifies the saved outcome, identity and write count. Follow [Interruption and recovery](docs/project/DELIVERY.md#interruption-and-recovery) and run `pnpm test:recovery` for shared recovery changes.
 - Distinguish local tests, pushed work, merged code, deployment and live verification. Leave merging and deployment to Manus unless the owner directs otherwise.
 
 ## Start a task

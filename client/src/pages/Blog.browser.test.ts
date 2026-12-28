@@ -186,3 +186,33 @@ it.each([360, 1440])("keeps US articles, sources, jobs and study routes together
     expect(errors).toEqual([]);
   } finally { await context.close(); }
 }, 20000);
+
+it.each([true, false])("recovery restores the journal search and scroll on Back (US=%s)", async us => {
+  const {context, page, errors} = await journalPage(us ? "en-US" : "en-CA", 390);
+  try {
+    const url = us ? "https://echelonpass.com/us/blog?state=TX" : "https://echeloninstitute.ca/blog";
+    await page.goto(url);
+    const input = page.getByRole("searchbox");
+    const cards = page.locator(".journal-story");
+    await cards.first().waitFor();
+    const query = us ? "Texas collection" : "Georgia Class";
+    await input.fill(query);
+    await expect.poll(() => cards.count()).toBe(1);
+    expect(page.url()).toBe(url);
+    // A keyboard activation does not ask Playwright to scroll the card
+    // a second time between measuring the list position and following it.
+    await cards.focus();
+    const top = await page.evaluate(() => { window.scrollTo(0, 160); return scrollY; });
+    expect(top).toBeGreaterThan(0);
+    await page.keyboard.press("Enter");
+    await page.locator(".journal-reading").waitFor();
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.goBack();
+    await cards.first().waitFor();
+    expect(await input.inputValue()).toBe(query);
+    expect(await cards.count()).toBe(1);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(top);
+    expect(page.url()).toBe(url);
+    expect(errors).toEqual([]);
+  } finally { await context.close(); }
+});

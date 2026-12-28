@@ -9,7 +9,10 @@ import { createPortal } from "react-dom";
 import { TutorPanelPlacement } from "./TutorPanelPlacement";
 import "./AITutor.css";
 import { preloadTutorMarkdown, TutorAssistantMessage } from "@/components/TutorAssistantMessage";
-import { boundTutorHistory, type TutorHistoryMessage } from "@shared/tutorHistory";
+import { newStudySaveId } from "@/lib/studySaveId";
+import { toast } from "sonner";
+import { watchIdentityChanges } from "@shared/identityChange";
+import { boundTutorHistory, boundTutorSession, tutorSessionOwner, type TutorHistoryMessage } from "@shared/tutorHistory";
 import { readTutorStudyLocale } from "@shared/usStudyContext";
 import { TutorGuideMark } from "@/components/TutorGuideMark";
 import { localeForCourse, studyText, type StudyLocale, type StudyStringKey } from "@shared/studyLocale";
@@ -40,18 +43,40 @@ export default function AITutor(props: Props) {
 }
 // These hooks and credentials belong only to the existing product-backed path.
 function AccountTutor(props: Props) {
-  const { question, userAnswer, history, patternMode, examType } = props;
+  const account = trpc.auth.me.useQuery(undefined, { retry: false, staleTime: 0, refetchOnWindowFocus: false });
+  const email = trpc.dashboardAuth.me.useQuery(undefined, { retry: false, staleTime: 0, refetchOnWindowFocus: false });
+  const locale = localeForCourse(resolveCourseKey(props.examType));
+  const close = useRef(props.onClose);
+  close.current = props.onClose;
+  useLayoutEffect(() => watchIdentityChanges(() => close.current()), []);
+  const checking = account.isPending || email.isPending ||
+    (account.isFetching && !account.isFetchedAfterMount) || (email.isFetching && !email.isFetchedAfterMount);
+  if (checking || account.isError || email.isError) {
+    return <aside className="ai-tutor-panel" role="status">
+      {studyText(locale, checking ? "tutor.checkIdentity" : "tutor.identityError")}
+      {!checking && <button type="button" onClick={() => { void account.refetch(); void email.refetch(); }}>
+        {studyText(locale, "tutor.retry")}
+      </button>}
+      <button type="button" onClick={props.onClose}>{studyText(locale, "tutor.close")}</button>
+    </aside>;
+  }
+  const owner = tutorSessionOwner(account.data?.id, email.data?.email);
+  return <AccountSession key={JSON.stringify([props.examType, owner])} {...props} owner={owner} />;
+}
+
+function AccountSession(props: Props & { owner: string }) {
+  const { question, userAnswer, history, patternMode, examType, owner } = props;
   const [sessionStartMs] = useState(() => Date.now());
-  const saveSessionMutation = trpc.tutor.saveSession.useMutation();
-  const emailSessionQuery = trpc.dashboardAuth.me.useQuery(undefined, { retry: false, staleTime: 5 * 60 * 1000 });
-  const hasSession = !!emailSessionQuery.data?.email;
+  const [operationId] = useState(newStudySaveId);
+  const submitted = useRef(false);
+  const saveSessionMutation = trpc.tutor.saveSession.useMutation({ networkMode: "always", retry: false });
   const chatMutation = trpc.tutor.chat.useMutation();
   const accessToken = (() => {
     try { return localStorage.getItem("echelon_access_token") ?? undefined; }
     catch { return undefined; }
   })();
   const send: Send = ({ messages }) => chatMutation.mutateAsync({
-    messages, examType, ...readTutorStudyLocale(examType, typeof window === 'undefined' ? '' : window.location.search),
+    messages, examType, expectedOwner: owner, ...readTutorStudyLocale(examType, typeof window === 'undefined' ? '' : window.location.search),
     questionNum: question?.id && question.id > 0 ? question.id : undefined,
     selectedIndex: userAnswer, patternMode,
     ...(props.lab && { processLab: props.lab.focus }),
@@ -60,7 +85,25 @@ function AccountTutor(props: Props) {
     accessToken,
   });
   const save = (messages: TutorDisplayMessage[]) => {
-    if (hasSession && examType && messages.some(m => m.role === 'user')) saveSessionMutation.mutate({ examType, messages: withoutTutorErrors(messages), sessionStartMs, accessToken });
+    if (submitted.current || owner === "guest" || !examType) return;
+    const savedMessages = boundTutorSession(withoutTutorErrors(messages));
+    if (!savedMessages.some(m => m.role === "user")) return;
+    submitted.current = true;
+    const locale = localeForCourse(resolveCourseKey(examType));
+    const input = { operationId, expectedOwner: owner, examType, messages: savedMessages, sessionStartMs, accessToken };
+    // The global toast survives navigation. Retry only the original payload,
+    // with its original account precondition and receipt. Keep chats off disk.
+    const attempt = async () => {
+      try {
+        const result = await saveSessionMutation.mutateAsync(input);
+        if (result.saved) return;
+      } catch { /* A failed or lost acknowledgment needs the same retry. */ }
+      toast.error(studyText(locale, "tutor.saveFailed"), {
+        duration: Infinity, closeButton: true,
+        action: { label: studyText(locale, "tutor.retrySave"), onClick: () => void attempt() },
+      });
+    };
+    void attempt();
   };
   return <TutorDrawer {...props} send={send} save={save} />;
 }
@@ -93,6 +136,13 @@ function TutorDrawer({ question, userAnswer, history, patternMode, onClose, exam
   const chatRef = useRef<HTMLDivElement>(null);
   useEffect(() => { if (chatRef.current) chatRef.current.scrollTop = chatRef.current.scrollHeight; }, [messages]);
 
+  const latest = useRef({ messages, save });
+  useLayoutEffect(() => { latest.current = { messages, save }; }, [messages, save]);
+  useLayoutEffect(() => () => {
+    const session = latest.current;
+    session.save?.(session.messages);
+  }, []);
+
   const handleClose = useCallback(() => {
     // Only the legacy drawer supports ?panel=tutor and account session saving.
     if (!adapter) {
@@ -100,7 +150,7 @@ function TutorDrawer({ question, userAnswer, history, patternMode, onClose, exam
         const url = new URL(window.location.href);
         if (url.searchParams.get('panel') === 'tutor') {
           url.searchParams.delete('panel');
-          window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+          window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
         }
       } catch { /* The local close action is still safe. */ }
     }

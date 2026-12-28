@@ -166,6 +166,19 @@ const teamProcedure = publicProcedure
   .input(z.object({ orgId: z.number().int().positive().optional() }).optional())
   .use(({ ctx, input, next }) => next({ ctx: { ...ctx, selectedOrganizationId: input?.orgId } }));
 
+// The verified actor and membership remain authoritative. A dashboard draft
+// additionally requires the same actor and an explicit team (including a
+// sole/default team). Older clients omit the expectation altogether.
+const seatProcedure = teamProcedure
+  .input(z.object({ expectedActorEmail: z.string().email().optional() }))
+  .use(({ ctx, input, next }) => {
+    if (input.expectedActorEmail && (!ctx.selectedOrganizationId ||
+        normalizeEmail(input.expectedActorEmail) !== managerEmailForContext(ctx))) {
+      throw new TRPCError({ code: "FORBIDDEN", message: "The manager account or team changed. Reopen the dashboard and review the operator details." });
+    }
+    return next();
+  });
+
 /** Dashboard/reporting eligibility must never authorize Annual learner writes. */
 function requireCurrentAnnualTerm(org: Partial<Organization> & { status: string; termEnd: Date | null }) {
   if (isUsTeamOrganization(org) && !paidUsTeam(org, new Date())) {
@@ -1071,7 +1084,7 @@ export const orgRouter = router({
    * Enforces seat cap: active operators must be < seatsTotal.
    * Supports multiple courses via courseKeys array.
    */
-  assignSeat: teamProcedure
+  assignSeat: seatProcedure
     .input(z.object({
       email: z.string().email(),
       name: z.string().max(200).optional(),
@@ -1115,7 +1128,7 @@ export const orgRouter = router({
    * Replaces all existing org-managed subscriptions for this operator with new ones.
    * Does NOT reset the term expiry — the year started at assignment.
    */
-  updateSeatCourse: teamProcedure
+  updateSeatCourse: seatProcedure
     .input(z.object({
       email: z.string().email(),
       courseKey: z.string().max(64).optional(),
@@ -1269,7 +1282,7 @@ export const orgRouter = router({
    * assignSeats — bulk assign seats to a list of operator emails.
    * Enforces seat cap across the entire batch before assigning any.
    */
-  assignSeats: teamProcedure
+  assignSeats: seatProcedure
     .input(z.object({
       emails: z.array(z.string().email()).min(1).max(100),
       courseKeys: z.array(z.string().max(64)).min(1).max(10),

@@ -19,6 +19,7 @@ const idSchema = z
   .transform(String);
 const courseInput = z.object({
   examType: z.string().min(1).max(64),
+  expectedEmail: z.string().min(1).max(320).optional(),
   cacheScope: z.string().max(320).optional(),
 });
 const updateInput = courseInput.extend({
@@ -36,12 +37,17 @@ function parseIds(raw: string): string[] {
 function identity(ctx: {
   user?: { email: string | null } | null;
   studentEmail?: string | null;
-}) {
+}, expectedEmail?: string) {
   const email = (ctx.user?.email ?? ctx.studentEmail)?.trim().toLowerCase();
   if (!email)
     throw new TRPCError({
       code: "UNAUTHORIZED",
       message: "Sign in to save flashcards.",
+    });
+  if (expectedEmail !== undefined && expectedEmail.trim().toLowerCase() !== email)
+    throw new TRPCError({
+      code: "CONFLICT",
+      message: "Your account changed. Reopen flashcards for this account.",
     });
   return email;
 }
@@ -59,7 +65,7 @@ export const flashcardRouter = router({
     .input(courseInput)
     .query(async ({ input, ctx }) => {
       assertLearnerStateAllowed(ctx);
-      const email = identity(ctx),
+      const email = identity(ctx, input.expectedEmail),
         db = await database();
       const [state] = await db
         .select()
@@ -103,7 +109,7 @@ export const flashcardRouter = router({
     .input(updateInput)
     .mutation(async ({ input, ctx }) => {
       assertLearnerStateAllowed(ctx);
-      const email = identity(ctx),
+      const email = identity(ctx, input.expectedEmail),
         db = await database();
       const payloadHash = createHash("sha256")
         .update(

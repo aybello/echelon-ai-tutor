@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useJournalFilters } from "@/hooks/useJournalFilters";
 import { Link, useSearch } from "wouter";
 import { ArrowRight, ArrowUpRight, BriefcaseBusiness, Calculator, Clock3, GraduationCap, Search } from "lucide-react";
 import USPageLayout from "@/components/USPageLayout";
@@ -19,8 +19,7 @@ const articles = usJournal.map(post => ({
 export default function USBlog() {
   usePageMeta({ ...US_DOCUMENTS.blog, path: "/us/blog", usOnly: true, locale: "en" });
   const context = regionalDiscoverySearch("/us/blog", useSearch());
-  const [topic, setTopic] = useState("All");
-  const [query, setQuery] = useState("");
+  const { category: topic, setCategory: setTopic, query, setQuery } = useJournalFilters(topics);
   const terms = query.trim().toLowerCase().split(/\s+/);
   const results = articles.filter(item => (topic === "All" || item.topic === topic)
     && terms.every(term => item.search.includes(term)));

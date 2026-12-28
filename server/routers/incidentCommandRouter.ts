@@ -6,6 +6,7 @@ import { invokeGPT56 } from "../_core/openaiResponses";
 import { resolveVerifiedIdentity, identityEmail } from "../_core/accessService";
 import type { TrpcContext } from "../_core/context";
 import { getDb } from "../db";
+import { commitStudySave, readStudyReceipt, studyReceipt } from "../studySaveReceipts";
 import { commandDrillQueue, commandRunHistory, users, commandFeedback, commandEmailCapture } from "../../drizzle/schema";
 import { trackEvent } from "../analytics";
 import { eq, desc, sql } from "drizzle-orm";
@@ -211,6 +212,34 @@ async function verifyDebrief(evaluation: Evaluation, review: Awaited<ReturnType<
     grounded: z.boolean(),
     violations: z.array(z.object({ claim: z.string(), reason: z.string() })),
   }).parse(JSON.parse(text));
+}
+
+async function buildReview(evaluation: Evaluation) {
+  try {
+    let review = await generateDebrief(evaluation);
+    let verification = await verifyDebrief(evaluation, review);
+    let attempts = 1;
+    if (!verification.grounded) {
+      const constraints = verification.violations.map(item => `- ${item.claim}: ${item.reason}`).join("\n");
+      review = await generateDebrief(evaluation, `\n\nCORRECTION REQUIRED. Remove or rewrite these unsupported claims:\n${constraints}`);
+      verification = await verifyDebrief(evaluation, review);
+      attempts = 2;
+    }
+    if (!verification.grounded) throw new Error("The generated review remained ungrounded after correction.");
+    return {
+      ...review,
+      generatedBy: "ai" as const,
+      verification: { verified: true as const, label: "Verified against incident record", attempts },
+      commandScore: evaluation.commandScore,
+      optimalCalls: evaluation.optimalCalls,
+      totalSteps: evaluation.totalSteps,
+      decisions: evaluation.decisions,
+      runSaved: false,
+    };
+  } catch (error) {
+    console.warn("[Echelon Command] Grounded GPT-5.6 debrief unavailable; using deterministic fallback.", error);
+    return fallbackDebrief(evaluation);
+  }
 }
 
 export const incidentCommandRouter = router({
@@ -442,6 +471,8 @@ export const incidentCommandRouter = router({
 
   debrief: publicProcedure
     .input(z.object({
+      // Optional for clients already in a run during rollout.
+      runId: z.string().uuid().optional(),
       scenarioId: z.string().min(1).max(60),
       decisions: z.array(submittedDecisionSchema).min(1).max(10),
       elapsedSeconds: z.number().int().min(0).max(86400).default(0),
@@ -449,33 +480,50 @@ export const incidentCommandRouter = router({
     }))
     .mutation(async ({ ctx, input }) => {
       const evaluation = evaluateCanonicalDecisions(input.scenarioId, input.decisions);
-      let runSaved = false;
+      const identity = resolveVerifiedIdentity(ctx);
       const commandUser = await resolveCommandUser(ctx);
       const db = commandUser?.db ?? await getDb();
-      if (db) {
-        try {
-          await db.insert(commandRunHistory).values({
-            userId: commandUser?.userId ?? null,
-            guestId: input.guestId,
-            scenarioId: evaluation.scenarioId,
-            scenarioTitle: evaluation.scenarioTitle,
-            commandScore: evaluation.commandScore,
-            optimalCalls: evaluation.optimalCalls,
-            totalSteps: evaluation.totalSteps,
-            elapsedSeconds: input.elapsedSeconds,
-            decisionsJson: JSON.stringify(evaluation.decisions.map(decision => ({
-              stepId: decision.stepId,
-              choiceId: decision.choiceId,
-              points: decision.points,
-            }))),
-          });
-          runSaved = true;
-        } catch (error) {
-          console.warn("[Echelon Command] Run history persistence failed; continuing debrief.", error);
-        }
+      if (!db || (!commandUser && identity.type !== "anonymous")) return buildReview(evaluation);
+
+      const owner = commandUser ? `user:${commandUser.userId}` : `guest:${input.guestId}`;
+      const receipt = input.runId ? studyReceipt(input.runId, "command", owner, {
+        scenarioId: input.scenarioId, decisions: input.decisions, elapsedSeconds: input.elapsedSeconds,
+      }) : null;
+      const replay = (review: string | null) => {
+        if (!review) throw new TRPCError({ code: "CONFLICT", message: "The saved review is unavailable." });
+        return JSON.parse(review) as Awaited<ReturnType<typeof buildReview>>;
+      };
+      if (receipt) {
+        const previous = await readStudyReceipt(db, receipt);
+        if (previous) return replay(previous.resultJson);
       }
 
-      const identity = resolveVerifiedIdentity(ctx);
+      // Model calls stay outside the transaction. A racing caller may finish
+      // generation too, but only the winning review and history row survive.
+      const review = await buildReview(evaluation);
+      const history = {
+        userId: commandUser?.userId ?? null,
+        guestId: input.guestId,
+        scenarioId: evaluation.scenarioId,
+        scenarioTitle: evaluation.scenarioTitle,
+        commandScore: evaluation.commandScore,
+        optimalCalls: evaluation.optimalCalls,
+        totalSteps: evaluation.totalSteps,
+        elapsedSeconds: input.elapsedSeconds,
+        decisionsJson: JSON.stringify(evaluation.decisions.map(({ stepId, choiceId, points }) => ({
+          stepId, choiceId, points,
+        }))),
+      };
+      const saved = { ...review, runSaved: true };
+      if (receipt) {
+        const result = await commitStudySave(db, receipt, async tx => {
+          await tx.insert(commandRunHistory).values(history);
+        }, JSON.stringify(saved));
+        if (result.replay) return replay(result.resultJson);
+      } else {
+        await db.insert(commandRunHistory).values(history);
+      }
+
       await trackEvent("command_completed", {
         userId: identity.type === "oauth" ? identity.userId.toString() : null,
         email: identityEmail(identity),
@@ -486,34 +534,9 @@ export const incidentCommandRouter = router({
           optimalCalls: evaluation.optimalCalls,
           totalSteps: evaluation.totalSteps,
           elapsedSeconds: input.elapsedSeconds,
-          runSaved,
+          runSaved: true,
         },
       });
-
-      try {
-        let review = await generateDebrief(evaluation);
-        let verification = await verifyDebrief(evaluation, review);
-        let attempts = 1;
-        if (!verification.grounded) {
-          const constraints = verification.violations.map(item => `- ${item.claim}: ${item.reason}`).join("\n");
-          review = await generateDebrief(evaluation, `\n\nCORRECTION REQUIRED. Remove or rewrite these unsupported claims:\n${constraints}`);
-          verification = await verifyDebrief(evaluation, review);
-          attempts = 2;
-        }
-        if (!verification.grounded) throw new Error("The generated review remained ungrounded after correction.");
-        return {
-          ...review,
-          generatedBy: "ai" as const,
-          verification: { verified: true as const, label: "Verified against incident record", attempts },
-          commandScore: evaluation.commandScore,
-          optimalCalls: evaluation.optimalCalls,
-          totalSteps: evaluation.totalSteps,
-          decisions: evaluation.decisions,
-          runSaved,
-        };
-      } catch (error) {
-        console.warn("[Echelon Command] Grounded GPT-5.6 debrief unavailable; using deterministic fallback.", error);
-        return { ...fallbackDebrief(evaluation), runSaved };
-      }
+      return saved;
     }),
 });

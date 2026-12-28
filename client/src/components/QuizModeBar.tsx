@@ -216,7 +216,7 @@ export function useAttemptLogger(examType: string, quizMode: QuizMode = "standar
     /** Confidence self-rating (1=low, 2=medium, 3=high) mapped to enum */
     confidenceLevel?: number | null;
     bookmarked?: boolean;
-  }) {
+  }, onQueued?: (item: PendingPracticeSave) => void) {
     const confidenceMap: Record<number, "low" | "medium" | "high"> = { 1: "low", 2: "medium", 3: "high" };
     const confidence = params.confidenceLevel != null ? (confidenceMap[params.confidenceLevel] ?? null) : null;
 
@@ -232,7 +232,8 @@ export function useAttemptLogger(examType: string, quizMode: QuizMode = "standar
     let durable = false;
     if (item) {
       try { durable = enqueuePracticeSave(window.localStorage, item); } catch { /* private browsing */ }
-      notifyPracticeSave(item.scope, durable ? text("mode.savingAnswer") : text("mode.savingAnswerNoStorage"), item.operationId, !durable);
+      if (durable) onQueued?.(item);
+      notifyPracticeSave(item.scope, durable ? text("mode.savingAnswer") : text("mode.savingAnswerNoStorage"), { operationId, sending: true, unavailable: !durable });
     }
     const request = {
       operationId, accessToken, attemptToken: params.attemptToken, examType,
@@ -244,14 +245,14 @@ export function useAttemptLogger(examType: string, quizMode: QuizMode = "standar
         if (item && result.success) {
           let removed = !durable;
           if (durable) { try { removed = removePendingPracticeSave(window.localStorage, item.operationId); } catch { /* retain warning */ } }
-          notifyPracticeSave(item.scope, removed ? text("mode.answerSaved") : text("mode.answerSavedPendingNotCleared"), item.operationId);
+          notifyPracticeSave(item.scope, removed ? text("mode.answerSaved") : text("mode.answerSavedPendingNotCleared"), { operationId });
         } else if (!result.success) {
-          if (item) notifyPracticeSave(item.scope, durable ? text("mode.saveNotConfirmedRetained") : text("mode.saveNotConfirmedNoStorage"), item.operationId, !durable);
+          if (item) notifyPracticeSave(item.scope, durable ? text("mode.saveNotConfirmedRetained") : text("mode.saveNotConfirmedNoStorage"), { operationId, unavailable: !durable });
           toast.error(text("mode.saveNotConfirmedScore"));
         }
         return result.success === true;
       }).catch(() => {
-        if (item) notifyPracticeSave(item.scope, durable ? text("mode.saveNotConfirmedNoRetryRetained") : text("mode.saveNotConfirmedNoStorage"), item.operationId, !durable);
+        if (item) notifyPracticeSave(item.scope, durable ? text("mode.saveNotConfirmedNoRetryRetained") : text("mode.saveNotConfirmedNoStorage"), { operationId, unavailable: !durable });
         toast.error(text("mode.saveNotConfirmedNoRetry"));
         return false;
       });

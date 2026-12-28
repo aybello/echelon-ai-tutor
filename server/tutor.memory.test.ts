@@ -1,5 +1,10 @@
 /** Regression coverage for paid-access tutor memory and session persistence. */
 import { describe, expect, it, vi } from "vitest";
+import { randomUUID } from "node:crypto";
+import { aiChatSessions, studySaveReceipts } from "../drizzle/schema";
+import { boundTutorSession } from "../shared/tutorHistory";
+import { getDb } from "./db";
+import { invokeLLM } from "./_core/llm";
 import type { TrpcContext } from "./_core/context";
 
 const mocks = vi.hoisted(() => ({
@@ -7,6 +12,7 @@ const mocks = vi.hoisted(() => ({
   enforceAiTutorDailyQuota: vi.fn().mockResolvedValue(undefined),
 }));
 
+vi.mock("./analytics", () => ({ trackEvent: vi.fn() }));
 vi.mock("./db", () => ({ getDb: vi.fn().mockResolvedValue(null) }));
 vi.mock("./_core/llm", () => ({
   invokeLLM: vi.fn().mockResolvedValue({
@@ -120,5 +126,59 @@ describe("authenticated tutor memory reads", () => {
     const caller = appRouter.createCaller(createPublicContext());
     await expect(caller.tutor.getRecentSessions()).rejects.toThrow();
     await expect(caller.tutor.getStudentContext()).rejects.toThrow();
+  });
+});
+
+describe("account tutor recovery", () => {
+  const messages = [
+    { role: "user" as const, content: "What is CT?" },
+    { role: "assistant" as const, content: "Disinfectant concentration multiplied by contact time." },
+  ];
+
+  it("drops the greeting at twenty pairs and keeps full pairs at the prompt character limit", () => {
+    const pairs = Array.from({ length: 20 }, () => messages).flat();
+    expect(boundTutorSession([{ role: "assistant", content: "Welcome" }, ...pairs])).toEqual(pairs);
+    const long = { role: "assistant" as const, content: "x".repeat(15000) };
+    expect(boundTutorSession([messages[0], long, messages[0], long, messages[0], long, messages[0]]))
+      .toEqual([messages[0], long, messages[0], long]);
+  });
+
+  it("refuses another learner’s chat history on both turn and summary endpoints", async () => {
+    const caller = appRouter.createCaller(createAuthContext(12));
+    const context = { examType: "oit", expectedOwner: "user:11" };
+    await expect(caller.tutor.chat({ ...context, messages: [messages[0]] })).rejects.toMatchObject({ code: "CONFLICT" });
+    await expect(caller.tutor.saveSession({
+      ...context, messages, sessionStartMs: 1, operationId: randomUUID(),
+    })).rejects.toMatchObject({ code: "CONFLICT" });
+  });
+
+  it("recovers an acknowledged session once without another provider call or increment", async () => {
+    let receipt: unknown;
+    const writeSession = vi.fn();
+    const incrementProfile = vi.fn(async () => {});
+    const db = {
+      select: () => ({ from: () => ({ where: () => ({ limit: async () => receipt ? [receipt] : [] }) }) }),
+      transaction: async (write: (tx: unknown) => Promise<void>) => write({
+        insert: (table: unknown) => ({
+          values: async (row: unknown) => {
+            if (table === studySaveReceipts) receipt = row;
+            else if (table === aiChatSessions) writeSession(row);
+            else throw new Error("Unexpected insert");
+          },
+        }),
+      }),
+      update: () => ({ set: () => ({ where: incrementProfile }) }),
+    };
+    vi.mocked(invokeLLM).mockClear();
+    vi.mocked(getDb).mockResolvedValueOnce(db as never).mockResolvedValueOnce(db as never).mockResolvedValueOnce(db as never);
+    const player = appRouter.createCaller(createAuthContext(12));
+    const request = { examType: "oit", expectedOwner: "user:12", operationId: randomUUID(), sessionStartMs: 1, messages };
+    expect((await player.tutor.saveSession(request)).saved).toBe(true);
+    expect((await player.tutor.saveSession(request)).saved).toBe(true);
+    await expect(player.tutor.saveSession({ ...request, examType: "class1-water" })).rejects.toMatchObject({ code: "CONFLICT" });
+    expect(writeSession).toHaveBeenCalledTimes(1);
+    expect(incrementProfile).toHaveBeenCalledTimes(1);
+    expect(invokeLLM).toHaveBeenCalledTimes(1);
+    expect(JSON.stringify(receipt)).not.toContain(messages[0].content);
   });
 });

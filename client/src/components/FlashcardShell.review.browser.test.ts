@@ -35,7 +35,16 @@ beforeAll(async () => {
         builder.onResolve({ filter: /^@\/(components\/SiteNav|_core\/hooks\/useAuth|hooks\/useLearningActivitySession|lib\/trpc)$/ },
           args => ({ path: args.path, namespace: "session" }));
         builder.onLoad({ filter: /.*/, namespace: "session" }, () => ({
+          resolveDir: process.cwd(),
           contents: `
+            import { useState } from "react";
+            window.updates = [];
+            const delayed = location.search === "?delayed";
+            function useOtp() {
+              const [ready, setReady] = useState(!delayed);
+              window.finishSignIn = () => setReady(true);
+              return { data: delayed && ready ? {email: "learner@example.invalid"} : null, isPending: !ready };
+            }
             export default function SiteNav() { return null; }
             export function useAuth() {
               return { user: location.search === "?signed" ? { email: "study@example.invalid" } : null };
@@ -43,12 +52,16 @@ beforeAll(async () => {
             export function useLearningActivitySession() {}
             const progress = { knownIds: [] };
             export const trpc = {
-              useUtils: () => ({}),
-              dashboardAuth: { me: { useQuery: () => ({ data: null }) } },
+              useUtils: () => ({flashcard:{getProgress:{cancel(){},setData(){}},getAllProgress:{invalidate(){}}}}),
+              dashboardAuth: { me: { useQuery: useOtp } },
               flashcard: {
                 getProgress: { useQuery: () => ({ data: progress }) },
                 updateProgress: { useMutation: () => ({
-                  mutateAsync: async () => { throw new Error("Offline"); }
+                  mutateAsync: async input => {
+                    if (!delayed) throw new Error("Offline");
+                    window.updates.push(input);
+                    return { success: true, knownIds: [input.changes[0].id] };
+                  }
                 }) }
               }
             };
@@ -144,6 +157,26 @@ it("describes just the visible side when a keyboard user flips a card", async ()
     await browserExpect(card).toHaveAccessibleDescription("Sample Test explanation", { timeout: 1000 });
     await card.press("Enter");
     await browserExpect(card).toHaveAccessibleDescription(/^Question 1[123]$/, { timeout: 1000 });
+  } finally {
+    await page.close();
+  }
+});
+
+it.each(["class1-water", "us-class1-water"])("holds %s ratings for the verified deck", async course => {
+  const page = await openDeck(course + "?delayed", 390);
+  try {
+    await page.getByRole("status").waitFor();
+    expect(await page.getByTestId("flashcard-study-card").count()).toBe(0);
+    await page.evaluate(() => (window as any).finishSignIn());
+    await page.getByTestId("flashcard-study-card").press("Enter");
+    await page.getByRole("button", { name: "Got It!", exact: true }).click();
+    await page.getByText("· saved", { exact: true }).waitFor();
+    await browserExpect(page.locator(".fc-header")).toContainText("1 got it");
+    expect(await page.evaluate(() => (window as any).updates)).toEqual([
+      expect.objectContaining({ expectedEmail: "learner@example.invalid", examType: course }),
+    ]);
+    expect(await page.evaluate(key => localStorage.getItem(key),
+      "echelon_flashcard_progress:guest:" + course)).toBeNull();
   } finally {
     await page.close();
   }

@@ -137,8 +137,8 @@ export const interactiveRouter = router({
     const valid = input.results.filter(result => known.get(result.itemId) === result.mode);
     const now = new Date();
     try {
-      const { saved } = await saveResults(learnerKey, course.courseKey, valid, acceptLocalDate(input.localDate, now), now);
-      return { stored: true, saved, ignored: input.results.length - valid.length };
+      const { saved } = await saveResults(learnerKey, course.courseKey, valid, acceptLocalDate(input.localDate, now), now, input);
+      return { stored: true, saved, ignored: input.results.length - saved };
     } catch {
       // Never lose the game over a storage problem, and never log answers or identity.
       return { stored: false, saved: 0, ignored: input.results.length };

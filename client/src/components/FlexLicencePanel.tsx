@@ -73,7 +73,10 @@ function parseCsvLine(line: string): string[] {
 
 function parseBulkRows(text: string, defaultCourseKey: string): BulkRow[] {
   const lines = text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
-  if (lines.length === 1) {
+  // Match the complete column label. Real addresses can contain "email" on either side of @.
+  if (lines.length && /^(?:operator[ _-]*)?(?:work[ _-]*)?e-?mail(?:[ _-]*address)?$/i.test(parseCsvLine(lines[0])[0])) {
+    lines.shift();
+  } else if (lines.length === 1) {
     const singleLineFields = parseCsvLine(lines[0]);
     const emailList = singleLineFields.length > 1 && singleLineFields.every((field) => field.includes("@"))
       ? singleLineFields
@@ -82,9 +85,8 @@ function parseBulkRows(text: string, defaultCourseKey: string): BulkRow[] {
       clientRowId: createRowId(), operatorEmail, courseKey: defaultCourseKey,
     }));
   }
-  return lines.flatMap((line, index) => {
+  return lines.flatMap(line => {
     const fields = parseCsvLine(line);
-    if (index === 0 && fields[0]?.toLowerCase().includes("email")) return [];
     const operatorEmail = fields[0] ?? "";
     const importedCourse = fields[1] ?? defaultCourseKey;
     const courseKey = resolveCourseKey(importedCourse)?.courseKey ?? importedCourse;
@@ -103,7 +105,9 @@ export function FlexLicencePanel({ orgId, usFlex = false }: FlexLicencePanelProp
   const [bulkOpen, setBulkOpen] = useState(false);
   const [bulkText, setBulkText] = useState("");
   const [bulkRows, setBulkRows] = useState<BulkRow[]>([]);
+  const [sentRows, setSentRows] = useState<BulkRow[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const uploadRevision = useRef(0);
 
   const licencesQuery = trpc.teamFlex.listLicences.useQuery({ orgId });
   const inviteMutation = trpc.teamFlex.inviteLicence.useMutation({
@@ -135,12 +139,25 @@ export function FlexLicencePanel({ orgId, usFlex = false }: FlexLicencePanelProp
         toast.error("Fix the highlighted rows before sending invitations.");
         return;
       }
-      const sent = data.results.filter((result) => result.invitationSent).length;
-      const failed = data.results.length - sent;
-      toast.success(`${sent} invitation${sent === 1 ? "" : "s"} sent${failed ? `; ${failed} failed and can be retried` : ""}.`);
+      // A retry returns only its own rows. Keep confirmed recipients visible,
+      // separate from the editable rows used for validation and future sends.
+      const sent = data.results.filter(result => result.invitationSent);
+      if (sent.length) {
+        const confirmed = new Set(sent.map(row => row.clientRowId));
+        setSentRows(previous => [...previous, ...sent]);
+        setBulkRows(rows => rows.filter(row => !confirmed.has(row.clientRowId)));
+      }
+      const failed = data.results.length - sent.length;
+      const message = `${sent.length} invitation${sent.length === 1 ? "" : "s"} sent.`;
+      if (failed) toast.warning(`${message} ${failed} failed and can be retried.`);
+      else toast.success(message);
       licencesQuery.refetch();
     },
-    onError: (err) => toast.error(err.message),
+    onError: (err) => {
+      toast.error(err.message);
+      // A lost reply does not establish whether the invitations went out.
+      licencesQuery.refetch();
+    },
   });
 
   const licences = licencesQuery.data ?? [];
@@ -197,6 +214,7 @@ export function FlexLicencePanel({ orgId, usFlex = false }: FlexLicencePanelProp
   const exampleRows = [0, 1].map(i => `operator${i + 1}@example.org,${courseOptions[i]?.key ?? courseOptions[0]?.key ?? ""}`).join("\n");
 
   const resetValidation = () => {
+    uploadRevision.current += 1;
     previewMutation.reset();
     sendBulkMutation.reset();
   };
@@ -210,16 +228,28 @@ export function FlexLicencePanel({ orgId, usFlex = false }: FlexLicencePanelProp
   };
   const importText = (text: string) => {
     const parsed = parseBulkRows(text, courseOptions[0]?.key ?? "");
-    if (parsed.length === 0) {
-      toast.error("No operator rows were found.");
-      return;
-    }
-    setBulkRows(parsed);
     resetValidation();
+    setSentRows([]);
+    setBulkRows(parsed);
+    setBulkText("");
+    if (parsed.length === 0) toast.error("No operator rows were found.");
+  };
+  const uploadCsv = async (file: File) => {
+    resetValidation();
+    setSentRows([]);
+    setBulkRows([]);
+    setBulkText("");
+    const revision = uploadRevision.current;
+    try {
+      const source = await file.text();
+      if (revision === uploadRevision.current) importText(source);
+    } catch {
+      if (revision === uploadRevision.current) toast.error("Could not read the file. Choose a CSV or paste your rows.");
+    }
   };
   const openBulk = () => {
     setBulkOpen(true);
-    if (bulkRows.length === 0) setBulkRows([{ clientRowId: createRowId(), operatorEmail: "", courseKey: courseOptions[0]?.key ?? "" }]);
+    if (bulkRows.length === 0 && sentRows.length === 0) setBulkRows([{ clientRowId: createRowId(), operatorEmail: "", courseKey: courseOptions[0]?.key ?? "" }]);
   };
   const exportReport = () => {
     const exportedAt = Date.now();
@@ -240,10 +270,28 @@ export function FlexLicencePanel({ orgId, usFlex = false }: FlexLicencePanelProp
     URL.revokeObjectURL(url);
   };
   const failedRows = sendBulkMutation.data?.results.filter((result) => !result.invitationSent) ?? [];
-  const activePreview = sendBulkMutation.data?.preview ?? previewMutation.data;
+  // Only the exact rows reviewed by the manager can enable invitations.
+  // An older response may arrive after a file upload or an inline edit.
+  const hasDraft = !!bulkText.trim();
+  const allSent = sentRows.length > 0 && bulkRows.length === 0 && !sendBulkMutation.isPending;
+  const previewMatches = !hasDraft && previewMutation.variables?.orgId === orgId &&
+    previewMutation.variables.rows === bulkRows;
+  const rejectedPreview = sendBulkMutation.data?.preview;
+  const activePreview = rejectedPreview && !rejectedPreview.valid
+    ? rejectedPreview : previewMatches ? previewMutation.data : undefined;
+  const validateCohort = () => {
+    sendBulkMutation.reset();
+    previewMutation.mutate({ orgId, rows: bulkRows });
+  };
+  const sendRows = (rows: BulkRow[]) => {
+    // Consume the review even if the response is lost. In that case, require
+    // an inventory check before the manager can attempt another send.
+    previewMutation.reset();
+    sendBulkMutation.mutate({ orgId, rows });
+  };
   const retryFailed = () => {
     const failedIds = new Set(failedRows.map((row) => row.clientRowId));
-    sendBulkMutation.mutate({ orgId, rows: bulkRows.filter((row) => failedIds.has(row.clientRowId)) });
+    sendRows(bulkRows.filter((row) => failedIds.has(row.clientRowId)));
   };
   const reviewSingleInvitation = (licenceId: number, courseName: string, termMonths: number) => {
     const preview = prepareSingleInvitePreview({
@@ -349,22 +397,42 @@ export function FlexLicencePanel({ orgId, usFlex = false }: FlexLicencePanelProp
             <DialogDescription>Paste or upload the cohort, map every operator to a paid course licence, validate inventory, then send invitations as one controlled batch.</DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-5 py-2">
+          <fieldset disabled={sendBulkMutation.isPending} aria-label="Cohort details" className="min-w-0 space-y-5 py-2">
             <div className="grid gap-3 lg:grid-cols-[1fr_auto]">
-              <Textarea value={bulkText} onChange={(event) => setBulkText(event.target.value)} placeholder={exampleRows} rows={4} className="min-w-0 resize-none" />
+              <div>
+                <Textarea value={bulkText} onChange={(event) => {
+                  setBulkText(event.target.value);
+                  resetValidation();
+                }} placeholder={exampleRows} rows={4} className="min-w-0 resize-none" />
+                {hasDraft && <p className="mt-1 text-sm">Import pasted rows or clear the text before validating.</p>}
+              </div>
               <div className="flex flex-wrap content-start gap-2 lg:w-52 lg:flex-col">
                 <Button variant="outline" onClick={() => importText(bulkText)} disabled={!bulkText.trim()}><Plus className="mr-1.5 h-4 w-4" />Import pasted rows</Button>
                 <Button variant="outline" onClick={() => fileInputRef.current?.click()}><Upload className="mr-1.5 h-4 w-4" />Upload CSV</Button>
                 <input ref={fileInputRef} type="file" accept=".csv,text/csv,text/plain" className="hidden" onChange={async (event) => {
                   const file = event.target.files?.[0];
-                  if (file) importText(await file.text());
                   event.target.value = "";
+                  if (file) await uploadCsv(file);
                 }} />
                 <Button variant="ghost" onClick={addBulkRow}><Plus className="mr-1.5 h-4 w-4" />Add blank row</Button>
               </div>
             </div>
 
-            <div className="max-w-full overflow-x-auto rounded-lg border border-slate-200">
+            {(sentRows.length > 0 || failedRows.length > 0) && <div className="rounded-lg border border-slate-200 p-3 text-sm">
+              <p role="status" className="font-semibold">
+                {sentRows.length} invitation{sentRows.length === 1 ? "" : "s"} sent{failedRows.length > 0 && ` · ${failedRows.length} failed`}
+              </p>
+              {sentRows.length > 0 && <details className="mt-2">
+                <summary className="cursor-pointer">View sent invitations</summary>
+                <ul className="mt-2 space-y-1 break-words">
+                  {sentRows.map(row => <li key={row.clientRowId}>{row.operatorEmail} · {courseKeyToLabel(row.courseKey)}</li>)}
+                </ul>
+              </details>}
+            </div>}
+            {sendBulkMutation.isError && <p role="alert" className="text-sm text-amber-900">
+              Delivery unconfirmed. Validate the remaining rows to check for existing invitations before sending again.
+            </p>}
+            {bulkRows.length > 0 && <div className="max-w-full overflow-x-auto rounded-lg border border-slate-200">
               <table className="min-w-[760px] w-full text-sm">
                 <thead className="bg-slate-50 text-left text-slate-500"><tr><th className="p-3">#</th><th className="p-3">Operator email</th><th className="p-3">Course Pass</th><th className="p-3">Validation</th><th className="p-3"><span className="sr-only">Remove</span></th></tr></thead>
                 <tbody>{bulkRows.map((row, index) => {
@@ -381,20 +449,22 @@ export function FlexLicencePanel({ orgId, usFlex = false }: FlexLicencePanelProp
                   </tr>;
                 })}</tbody>
               </table>
-            </div>
+            </div>}
 
             {activePreview && <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm"><span className="font-semibold text-slate-800">Inventory check</span><span className={activePreview.valid ? "text-green-700" : "text-red-600"}>{activePreview.valid ? `${activePreview.requested} rows ready` : "Cohort needs corrections"}</span></div>
               <div className="flex max-w-full gap-2 overflow-x-auto pb-1">{activePreview.inventory.map((item) => <Badge key={item.courseKey} variant="outline" className="shrink-0 bg-white">{item.courseName}: {item.unused} unused / {item.total}</Badge>)}</div>
             </div>}
-          </div>
+          </fieldset>
 
           <DialogFooter className="flex-col gap-2 sm:flex-row sm:justify-between">
             <div>{failedRows.length > 0 && <Button variant="outline" onClick={retryFailed} disabled={sendBulkMutation.isPending}><RotateCw className="mr-1.5 h-4 w-4" />Retry {failedRows.length} failed</Button>}</div>
             <div className="flex flex-wrap justify-end gap-2">
               <Button variant="ghost" onClick={() => setBulkOpen(false)}>Close</Button>
-              <Button variant="outline" disabled={bulkRows.length === 0 || previewMutation.isPending} onClick={() => previewMutation.mutate({ orgId, rows: bulkRows })}>{previewMutation.isPending ? "Validating…" : "Validate cohort"}</Button>
-              <Button disabled={!activePreview?.valid || sendBulkMutation.isPending || !!sendBulkMutation.data} onClick={() => sendBulkMutation.mutate({ orgId, rows: bulkRows })}>{sendBulkMutation.isPending ? "Sending…" : `Send ${bulkRows.length} invitations`}</Button>
+              {!allSent && <>
+                <Button variant="outline" disabled={hasDraft || bulkRows.length === 0 || previewMutation.isPending || sendBulkMutation.isPending} onClick={validateCohort}>{previewMutation.isPending ? "Validating…" : "Validate cohort"}</Button>
+                <Button disabled={!activePreview?.valid || sendBulkMutation.isPending || !!sendBulkMutation.data} onClick={() => sendRows(bulkRows)}>{sendBulkMutation.isPending ? "Sending…" : `Send ${bulkRows.length} invitations`}</Button>
+              </>}
             </div>
           </DialogFooter>
         </DialogContent>

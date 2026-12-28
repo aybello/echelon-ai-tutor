@@ -27,7 +27,7 @@ beforeAll(async () => {
       import {trpc} from './client/src/lib/trpc';
       import ManagedTrainingDesk from './client/src/components/ManagedTrainingDesk';
       import ManagedDeskAdmin from './client/src/components/ManagedDeskAdmin';
-      import OrgDashboard from './client/src/pages/OrgDashboard';
+      import { OrgDashboard } from './client/src/pages/OrgDashboard';
       const now=new Date('2026-11-29T12:00:00Z');
       const f=window.__fixture;
       f.actor ||= 'manager@example.test';

@@ -116,7 +116,7 @@ vi.mock("@/lib/trpc", () => ({
   ),
 }));
 
-import OrgDashboard from "./OrgDashboard";
+import { OrgDashboard } from "./OrgDashboard";
 
 const render = () => renderDashboardMarkup(createElement(OrgDashboard));
 

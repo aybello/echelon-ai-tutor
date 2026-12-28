@@ -1,4 +1,9 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { onlineManager } from "@tanstack/react-query";
+import { PersonalBillingSession } from "@/components/PersonalBillingSession";
+import { useCourseVerification } from "@/components/academy/useCourseVerification";
+import { useExamHistoryGuard } from "@/components/academy/examHistoryGuard";
+import { ExamReview, firstPendingQuestion, type ExamConflict, type ExamDraft } from "@/components/academy/ExamRecovery";
 import { Link, useRoute } from "wouter";
 import { marked } from "marked";
 import DOMPurify from "dompurify";
@@ -121,15 +126,22 @@ function PilotDisclosure() {
 
 export default function ContinuingEducationCourse() {
   const [, params] = useRoute("/continuing-education/:courseKey");
-  return <CourseWorkspace key={params?.courseKey} courseKey={params?.courseKey ?? ""} />;
+  const [visit, setVisit] = useState(0);
+  // Retire the entire working set, including printable records and queued
+  // requests, on account changes, persisted history restores and course exits.
+  return (
+    <PersonalBillingSession key={`${params?.courseKey}:${visit}`} guardTransport>
+      {() => <CourseWorkspace courseKey={params?.courseKey ?? ""} restart={() => setVisit(value => value + 1)} />}
+    </PersonalBillingSession>
+  );
 }
 
-function CourseWorkspace({ courseKey }: { courseKey: string }) {
+function CourseWorkspace({ courseKey, restart }: { courseKey: string; restart: () => void }) {
   const identity = trpc.ceu.identity.useQuery(undefined, { retry: false, staleTime: 0 });
   const courseQuery = trpc.ceu.course.useQuery({ courseKey }, { retry: false });
   const recordQuery = trpc.ceu.myRecord.useQuery(
     { courseKey },
-    { enabled: identity.data?.signedIn === true, retry: false, refetchOnWindowFocus: false }
+    { enabled: identity.data?.signedIn === true, retry: false, refetchOnWindowFocus: false, refetchOnReconnect: false }
   );
   const utils = trpc.useUtils();
   const [view, setView] = useState<CourseView>("overview");
@@ -146,15 +158,18 @@ function CourseWorkspace({ courseKey }: { courseKey: string }) {
   const restoredSavedPosition = useRef(false);
   const [rating, setRating] = useState(0);
   const [courseFeedback, setCourseFeedback] = useState("");
-  const [answers, setAnswers] = useState<Record<string, number>>({});
-  const [flags, setFlags] = useState<number[]>([]);
-  const [examDirty, setExamDirty] = useState(false);
-  const [attemptId, setAttemptId] = useState<string>(() => crypto.randomUUID());
+  const [edit, setEdit] = useState<ExamDraft>();
+  const [conflict, setConflict] = useState<ExamConflict>();
+  const [failedSlide, setFailedSlide] = useState<{ moduleId: string; slideIndex: number }>();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [submittedAttemptId, setSubmittedAttemptId] = useState<string | undefined>();
 
   const course = courseQuery.data;
-  const record = recordQuery.data;
+  const verification = useCourseVerification(courseKey, recordQuery.data, restart);
+  const loading = courseQuery.isLoading || identity.isLoading || (identity.data?.signedIn && recordQuery.isLoading);
+  const record = identity.data?.signedIn && !identity.isError ? recordQuery.data : null;
+  const draft = edit ?? record?.assessmentDraft;
+  const flags = draft?.flaggedQuestionIndexes ?? [];
   const activeModule = course?.modules.find(module => module.id === activeModuleId) ?? course?.modules[0];
   const slides = useMemo(
     () => (activeModule ? ceuModuleSlides(activeModule) : []),
@@ -175,7 +190,7 @@ function CourseWorkspace({ courseKey }: { courseKey: string }) {
 
   const assessment = trpc.ceu.assessment.useQuery(
     { courseKey, attemptId: record?.assessmentDraft?.attemptId },
-    { enabled: view === "exam" && !!record?.assessmentDraft && allModulesComplete && !record.completion, retry: false, refetchOnWindowFocus: false }
+    { enabled: view === "exam" && !!record?.assessmentDraft && allModulesComplete && !record.completion, retry: false, refetchOnWindowFocus: false, refetchOnReconnect: false }
   );
   const finalPreview = trpc.ceu.finalPreview.useQuery(
     { courseKey },
@@ -196,9 +211,13 @@ function CourseWorkspace({ courseKey }: { courseKey: string }) {
     onError: () => setStatus("We could not create your learning record right now. Please try again."),
   });
   const save = trpc.ceu.save.useMutation({
+    // Fail promptly offline. A paused mutation could replay a discarded edit.
+    networkMode: "always",
+    retry: false,
     onSuccess: ({ record: next, feedback }, variables) => {
       cache(next);
       setSaveFailed(false);
+      if (["slideProgress", "resume", "completeModule"].includes(variables.action.type)) setFailedSlide(undefined);
       if (variables.action.type === "resume") {
         const moduleId = variables.action.moduleId;
         setActiveModuleId(moduleId);
@@ -207,9 +226,8 @@ function CourseWorkspace({ courseKey }: { courseKey: string }) {
         setView("lesson");
         setStatus("Progress saved");
       } else if (variables.action.type === "beginExam") {
-        setAttemptId(next.assessmentDraft!.attemptId);
-        setAnswers({});
-        setCurrentQuestionIndex(0);
+        setEdit(undefined);
+        setCurrentQuestionIndex(firstPendingQuestion(next.assessmentDraft));
         utils.ceu.assessment.invalidate({ courseKey });
         setStatus("Final exam ready");
       } else if (variables.action.type === "check" && typeof feedback === "string") {
@@ -231,7 +249,7 @@ function CourseWorkspace({ courseKey }: { courseKey: string }) {
       } else if (variables.action.type === "evaluation") {
         setStatus("Thank you. Your course feedback is saved.");
       } else if (variables.action.type === "examDraft") {
-        setExamDirty(false);
+        setEdit(undefined);
         setStatus("Answers saved");
       } else if (variables.action.type === "exam") {
         setSubmittedAttemptId(variables.action.attemptId);
@@ -242,7 +260,15 @@ function CourseWorkspace({ courseKey }: { courseKey: string }) {
     },
     onError: (error, variables) => {
       setSaveFailed(true);
-      if (error.data?.code === "CONFLICT" && !["exam", "examDraft"].includes(variables.action.type)) recordQuery.refetch();
+      if (variables.action.type === "slideProgress") setFailedSlide(variables.action);
+      if (error.data?.code === "CONFLICT") {
+        if (variables.action.type === "exam" || variables.action.type === "examDraft") {
+          setStatus("This exam changed in another session. Review the saved version.");
+          void checkLatestExam();
+          return;
+        }
+        void recordQuery.refetch();
+      }
       if (variables.action.type === "examDraft") {
         setStatus("Your latest final-exam change did not save. Retry before leaving this page.");
         return;
@@ -252,6 +278,7 @@ function CourseWorkspace({ courseKey }: { courseKey: string }) {
   });
 
   const pending = start.isPending || save.isPending;
+  const examLocked = pending || !!conflict;
   usePageMeta({
     title: course ? `${course.shortTitle} | Echelon Institute` : "Continuing education | Echelon Institute",
     description: "Echelon Institute non-credit pilot course.",
@@ -259,10 +286,10 @@ function CourseWorkspace({ courseKey }: { courseKey: string }) {
   });
 
   useEffect(() => {
-    if (view !== "certificate" || !record?.completion || pending || certificateTracked.current || record.audit.some(a => a.action === "certificateViewed")) return;
+    if (verification.state || view !== "certificate" || !record?.completion || pending || certificateTracked.current || record.audit.some(a => a.action === "certificateViewed")) return;
     certificateTracked.current = true;
     save.mutate({ courseKey, revision: record.revision, action: { type: "certificateViewed" } });
-  }, [view, record, pending, courseKey]);
+  }, [view, record, pending, courseKey, verification.state]);
 
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -272,9 +299,9 @@ function CourseWorkspace({ courseKey }: { courseKey: string }) {
     if (shellRef.current && contextRef.current) {
       return observeCeuShellLayout(shellRef.current, contextRef.current);
     }
-  }, [view, course]);
+  }, [view, course, loading, verification.state]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!course) return;
     const nextModuleId = record?.currentModule ?? course.modules[0]?.id ?? "";
     const module = course.modules.find(item => item.id === nextModuleId) ?? course.modules[0];
@@ -285,30 +312,12 @@ function CourseWorkspace({ courseKey }: { courseKey: string }) {
     }
   }, [course, record, activeModuleId]);
 
-  useEffect(() => {
-    if (!assessment.data || !record?.assessmentDraft) return;
-    setAnswers(
-      Object.fromEntries(
-        assessment.data.flatMap((question, index) => {
-          const answer = record.assessmentDraft?.answers[index];
-          return answer === null || answer === undefined ? [] : [[question.id, answer]];
-        })
-      )
-    );
-    setFlags(record.assessmentDraft.flaggedQuestionIndexes ?? []);
-    setAttemptId(record.assessmentDraft.attemptId);
-    setExamDirty(false);
-  }, [assessment.data, record?.assessmentDraft]);
+  // A save acknowledgement should never jump the learner to another item.
+  useLayoutEffect(() => {
+    if (view === "exam") setCurrentQuestionIndex(firstPendingQuestion(record?.assessmentDraft));
+  }, [view, record?.assessmentDraft?.attemptId]);
 
-  useEffect(() => {
-    if (!examDirty) return;
-    const warnBeforeUnload = (event: BeforeUnloadEvent) => {
-      event.preventDefault();
-      event.returnValue = "";
-    };
-    window.addEventListener("beforeunload", warnBeforeUnload);
-    return () => window.removeEventListener("beforeunload", warnBeforeUnload);
-  }, [examDirty]);
+  useExamHistoryGuard(!!edit, confirmDiscardUnsavedExam);
 
   function chooseModule(moduleId: string) {
     if (!course || pending) return;
@@ -348,43 +357,71 @@ function CourseWorkspace({ courseKey }: { courseKey: string }) {
     });
   }
 
-  function saveExam(nextAnswers: Record<string, number>, nextFlags: number[]) {
-    if (!record || !assessment.data || pending) return;
+  async function checkLatestExam() {
+    setConflict("loading");
+    try {
+      // Do not publish a new version to the working cache until the learner
+      // has compared it to the exact draft they edited.
+      const latest = await utils.client.ceu.myRecord.query({ courseKey });
+      setConflict({ latest });
+    } catch {
+      setConflict("failed");
+    }
+  }
+
+  function saveExam(next: ExamDraft, base = record) {
+    if (pending || !base?.assessmentDraft || base.assessmentDraft.attemptId !== next.attemptId) return;
+    setEdit(next);
+    if (!navigator.onLine || !onlineManager.isOnline()) {
+      setSaveFailed(true);
+      setStatus("Your latest final-exam change did not save. Reconnect and retry before leaving this page.");
+      return;
+    }
     save.mutate({
       courseKey,
-      revision: record.revision,
+      revision: base.revision,
       action: {
         type: "examDraft",
-        attemptId,
-        answers: assessment.data.map(question => nextAnswers[question.id] ?? null),
-        flaggedQuestionIndexes: nextFlags,
+        attemptId: next.attemptId,
+        answers: next.answers,
+        flaggedQuestionIndexes: next.flaggedQuestionIndexes ?? [],
       },
     });
   }
 
-  function answerExam(questionId: string, choice: number) {
-    const nextAnswers = { ...answers, [questionId]: choice };
-    setAnswers(nextAnswers);
-    setExamDirty(true);
-    saveExam(nextAnswers, flags);
+  function answerExam(index: number, choice: number) {
+    if (!draft || examLocked) return;
+    const answers = [...draft.answers];
+    answers[index] = choice;
+    saveExam({ ...draft, answers });
   }
 
   function toggleFlag(questionIndex: number) {
+    if (!draft || examLocked) return;
     const nextFlags = flags.includes(questionIndex)
       ? flags.filter(index => index !== questionIndex)
       : [...flags, questionIndex].sort((a, b) => a - b);
-    setFlags(nextFlags);
-    setExamDirty(true);
-    saveExam(answers, nextFlags);
+    saveExam({ ...draft, flaggedQuestionIndexes: nextFlags });
+  }
+
+  function resolveExam(latest: CeuLearningRecord | null, merged?: ExamDraft) {
+    setConflict(undefined);
+    setEdit(undefined);
+    setSaveFailed(false);
+    setStatus("");
+    cache(latest);
+    if (merged) saveExam(merged, latest);
+    else if (!latest?.assessmentDraft || latest.assessmentDraft.attemptId !== draft?.attemptId ||
+      JSON.stringify(latest.assessmentDraft.manifest) !== JSON.stringify(draft.manifest)) {
+      setView("overview");
+      void utils.ceu.assessment.reset({ courseKey });
+    }
   }
 
   function resetForRetake() {
-    setAnswers({});
-    setFlags([]);
-    setAttemptId(crypto.randomUUID());
+    setEdit(undefined);
     setCurrentQuestionIndex(0);
     setSubmittedAttemptId(undefined);
-    setExamDirty(false);
     setView("exam");
     save.mutate({ courseKey, revision: record!.revision, action: { type: "beginExam" } });
   }
@@ -409,14 +446,34 @@ function CourseWorkspace({ courseKey }: { courseKey: string }) {
   }
 
   function confirmDiscardUnsavedExam() {
-    return !examDirty || window.confirm("Your latest final-exam answer has not saved. Leave and discard it?");
+    if (!edit && !conflict) return true;
+    if (pending || conflict === "loading") return false;
+    if (edit && !window.confirm("Your latest final-exam change has not saved. Leave and discard it?")) return false;
+    if (typeof conflict === "object") cache(conflict.latest);
+    setConflict(undefined);
+    setEdit(undefined);
+    setSaveFailed(false);
+    setStatus("");
+    return true;
   }
 
   function changeView(nextView: CourseView) {
     if (!pending && (nextView === view || confirmDiscardUnsavedExam())) setView(nextView);
   }
 
-  if (courseQuery.isLoading) return <div className="ceu-loading ops-ceu-loading">Loading course…</div>;
+  if (verification.state === "failed") {
+    return <div className="ceu-loading ops-ceu-loading" role="alert">
+      We could not verify your course record. Reconnect to continue.
+      <button type="button" onClick={verification.check}>Retry</button>
+    </div>;
+  }
+  if (verification.state || loading) return <div className="ceu-loading ops-ceu-loading">Loading course…</div>;
+  if (identity.isError && identity.data?.signedIn) {
+    return <div className="ceu-loading ops-ceu-loading" role="alert">
+      We could not verify your sign-in. Reconnect to continue.
+      <button type="button" onClick={() => identity.refetch()}>Retry</button>
+    </div>;
+  }
   if (!course || !activeModule || !activeSlide) {
     return (
       <div className="ceu-loading ops-ceu-loading">
@@ -430,6 +487,10 @@ function CourseWorkspace({ courseKey }: { courseKey: string }) {
   const finalPreviewMode = !record || !allModulesComplete;
   const assessmentQuestions = finalPreviewMode ? (finalPreview.data ?? []) : (assessment.data ?? []);
   const question = assessmentQuestions[currentQuestionIndex];
+  const answers = Object.fromEntries(assessmentQuestions.flatMap((item, index) => {
+    const answer = draft?.answers[index];
+    return answer == null ? [] : [[item.id, answer] as const];
+  }));
   const signedIn = identity.data?.signedIn === true;
   const activeModuleIndex = course.modules.findIndex(module => module.id === activeModule.id);
   const activeModuleRecord = record?.modules[activeModule.id];
@@ -609,6 +670,12 @@ function CourseWorkspace({ courseKey }: { courseKey: string }) {
             <ModuleScope sourceIds={activeModule.sourceIds} />
             <section className="ceu-source-strip"><strong>Sources for this module</strong>{course.sources.filter(source => activeModule.sourceIds.includes(source.id)).map(source => <div key={source.id}>{source.url ? <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} <ArrowRight size={14} /></a> : <strong className="ceu-print-reference">{source.title} <span>Print reference</span></strong>}<p>{source.section}</p><p><strong>Jurisdiction:</strong> {source.jurisdiction}</p></div>)}</section>
             <footer className="ceu-lesson-footer">
+              {failedSlide?.moduleId === activeModule.id && (
+                <div className="ceu-exam-save-warning" role="alert">
+                  Slide progress did not save. You are still on slide {activeSlideIndex + 1}.
+                  <button type="button" disabled={pending} onClick={() => saveSlide(failedSlide.slideIndex)}>Retry</button>
+                </div>
+              )}
               <button type="button" className="ceu-back-button" disabled={pending || activeSlideIndex === 0} onClick={() => saveSlide(Math.max(0, activeSlideIndex - 1))}><ArrowLeft size={18} /> Back</button>
               <div className="ceu-slide-dots" aria-label={`Slide ${activeSlideIndex + 1} of ${slides.length}`}>{slides.map((slide, index) => <span key={slide.id} className={index === activeSlideIndex ? "is-active" : ""} />)}</div>
               {activeSlideIndex === slides.length - 1 ? record ? <button type="button" className="ceu-primary-button" disabled={pending || moduleComplete(record, activeModule.id)} onClick={completeCurrentModule}>{moduleComplete(record, activeModule.id) ? "Module complete" : "Complete module"} <Check size={18} /></button> : nextModule ? <button type="button" className="ceu-primary-button" onClick={() => chooseModule(nextModule.id)}>Next module <ArrowRight size={18} /></button> : <button type="button" className="ceu-primary-button" onClick={openFinal}>Preview sample questions <ArrowRight size={18} /></button> : <button type="button" className="ceu-primary-button" disabled={pending} onClick={() => saveSlide(activeSlideIndex + 1)}>Next <ArrowRight size={18} /></button>}
@@ -632,12 +699,15 @@ function CourseWorkspace({ courseKey }: { courseKey: string }) {
               <footer className="ceu-exam-footer"><button type="button" className="ceu-back-button" disabled={currentQuestionIndex === 0} onClick={() => setCurrentQuestionIndex(index => index - 1)}><ArrowLeft size={18} /> Previous</button>{currentQuestionIndex === assessmentQuestions.length - 1 ? <button type="button" className="ceu-primary-button" onClick={() => setView("overview")}>Return to course</button> : <button type="button" className="ceu-primary-button" onClick={() => setCurrentQuestionIndex(index => index + 1)}>Next question <ArrowRight size={18} /></button>}</footer>
             </> : null : !record?.assessmentDraft ? <section className="ceu-empty-state"><h1>{pending ? "Preparing your final exam…" : "Open your final exam"}</h1><button type="button" disabled={pending} onClick={openFinal}>Open final exam</button></section> : assessment.isLoading ? <section className="ceu-empty-state"><h1>Loading final exam…</h1></section> : assessment.isError ? <section className="ceu-empty-state"><h1>Final exam unavailable</h1><p>The final exam is temporarily unavailable. Your saved learning has not changed.</p><button type="button" onClick={() => assessment.refetch()}>Retry</button></section> : question ? <>
               <article className="ceu-exam-question-card">
-                <div className="ceu-question-top"><span>Choose one answer.</span><button type="button" className={`ceu-flag-button${flags.includes(currentQuestionIndex) ? " is-flagged" : ""}`} disabled={pending} onClick={() => toggleFlag(currentQuestionIndex)}><Flag size={17} /> {flags.includes(currentQuestionIndex) ? "Flagged for review" : "Flag for review"}</button></div>
+                <div className="ceu-question-top"><span>Choose one answer.</span><button type="button" className={`ceu-flag-button${flags.includes(currentQuestionIndex) ? " is-flagged" : ""}`} disabled={examLocked} onClick={() => toggleFlag(currentQuestionIndex)}><Flag size={17} /> {flags.includes(currentQuestionIndex) ? "Flagged for review" : "Flag for review"}</button></div>
                 <h1>{question.prompt}</h1>
-                <ChoiceList question={question} value={answers[question.id]} disabled={pending} onChange={choice => answerExam(question.id, choice)} />
+                <ChoiceList question={question} value={answers[question.id]} disabled={examLocked} onChange={choice => answerExam(currentQuestionIndex, choice)} />
               </article>
-              {examDirty && <p className="ceu-exam-save-warning" role="alert">Your latest change has not saved. <button type="button" onClick={() => saveExam(answers, flags)} disabled={pending}>Retry save</button></p>}
-              <footer className="ceu-exam-footer"><button type="button" className="ceu-back-button" disabled={pending || currentQuestionIndex === 0} onClick={() => setCurrentQuestionIndex(index => index - 1)}><ArrowLeft size={18} /> Previous</button>{currentQuestionIndex === assessmentQuestions.length - 1 ? <button type="button" className="ceu-primary-button" disabled={pending || examDirty || !assessmentQuestions.every(item => answers[item.id] !== undefined)} onClick={() => { if (window.confirm("Submit your final exam? You can review your results after submission.")) save.mutate({ courseKey, revision: record!.revision, action: { type: "exam", attemptId, answers: assessmentQuestions.map(item => answers[item.id]), } }); }}>Submit exam</button> : <button type="button" className="ceu-primary-button" disabled={pending} onClick={() => setCurrentQuestionIndex(index => index + 1)}>Next question <ArrowRight size={18} /></button>}</footer>
+              {conflict ? (
+                <ExamReview conflict={conflict} base={record.assessmentDraft} local={edit}
+                  questions={assessmentQuestions} retry={checkLatestExam} resolve={resolveExam} />
+              ) : edit && <p className="ceu-exam-save-warning" role="alert">Your latest change has not saved. <button type="button" onClick={() => saveExam(edit)} disabled={pending}>Retry save</button></p>}
+              <footer className="ceu-exam-footer"><button type="button" className="ceu-back-button" disabled={pending || currentQuestionIndex === 0} onClick={() => setCurrentQuestionIndex(index => index - 1)}><ArrowLeft size={18} /> Previous</button>{currentQuestionIndex === assessmentQuestions.length - 1 ? <button type="button" className="ceu-primary-button" disabled={examLocked || !!edit || !assessmentQuestions.every(item => answers[item.id] !== undefined)} onClick={() => { if (window.confirm("Submit your final exam? You can review your results after submission.")) save.mutate({ courseKey, revision: record!.revision, action: { type: "exam", attemptId: record.assessmentDraft!.attemptId, answers: assessmentQuestions.map(item => answers[item.id]), } }); }}>Submit exam</button> : <button type="button" className="ceu-primary-button" disabled={pending} onClick={() => setCurrentQuestionIndex(index => index + 1)}>Next question <ArrowRight size={18} /></button>}</footer>
             </> : null}
           </section>
           <aside className="ceu-exam-sidebar">

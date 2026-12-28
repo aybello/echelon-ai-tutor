@@ -443,10 +443,20 @@ export default function QuizShell({
         openStudyNotes(selectedModule);
       }
     }
-    if (panel === "tutor") onTutorOpen();
   // Retry when cached-question pages receive their independent notes payload.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentPath, moduleOverviews, selectedModule]);
+  // A provisional queue can be replaced when access or a checkpoint
+  // resolves. Open the deep link only once the question is actually ready.
+  const readyForTutor = Boolean(current) && !questionStatus;
+  useEffect(() => {
+    if (readyForTutor && !tutorOpen && new URLSearchParams(window.location.search).get("panel") === "tutor") {
+      onTutorOpen();
+    }
+    // The parent creates new callbacks on each render. A manual close clears
+    // the URL, and an ordinary render should never reopen a dismissed panel.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentPath, search, readyForTutor]);
   const toggleBookmarkMutation = trpc.dashboard.toggleBookmark.useMutation({
     onMutate: (variables) => ({
       questionId: variables.questionId,

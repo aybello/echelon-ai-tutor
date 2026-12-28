@@ -7,7 +7,8 @@ import "./Blog.css";
 import { trpc } from "@/lib/trpc";
 import SiteNav from "@/components/SiteNav";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { useMemo, useState } from "react";
+import { useJournalFilters } from "@/hooks/useJournalFilters";
+import { useMemo } from "react";
 import { currentSiteLanguage, useT } from "@/lib/siteLanguage";
 
 function formatDate(d: Date | string) {
@@ -39,8 +40,7 @@ export default function Blog() {
 
   const { data: posts, isPending, isLoading, fetchStatus, isError, isFetching, refetch } = trpc.blog.listPosts.useQuery({ language: currentSiteLanguage() }, { retry: 1 });
   const nav = useBlogNavigation();
-  const [category, setCategory] = useState<Category>("All");
-  const [query, setQuery] = useState("");
+  const { category, setCategory, query, setQuery } = useJournalFilters(categories, !!posts);
   const { results, hasUS } = useMemo(() => {
     const normalize = (value: string) => value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     const terms = normalize(query).trim().split(/\s+/);

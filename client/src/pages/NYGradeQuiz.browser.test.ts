@@ -48,7 +48,7 @@ beforeAll(async () => {
             return response.data;
           }});
           const utils = {client: {nyGrade: {
-            open: endpoint("open"), page: endpoint("page"), answer: endpoint("answer"),
+            open: endpoint("open"), page: endpoint("page"), review: endpoint("review"), answer: endpoint("answer"),
           }}};
           const empty = {useQuery: () => ({data: null})};
           const idle = {useMutation: () => ({isPending: false})};
@@ -75,7 +75,7 @@ type Caller = ReturnType<typeof nyGradeRouter.createCaller>;
 type Book = Awaited<ReturnType<Caller["open"]>>;
 type Batch = Awaited<ReturnType<Caller["page"]>>;
 type Result = Awaited<ReturnType<Caller["answer"]>>;
-type Method = "open" | "page" | "answer";
+type Method = "open" | "page" | "answer" | "review";
 type Request = { [K in Method]: { method: K; input: Parameters<Caller[K]>[0] } }[Method];
 const prompt = (page: Page) => page.getByTestId("practice-question");
 const button = (page: Page, name: string | RegExp) => page.getByRole("button", { name, exact: typeof name === "string" });
@@ -115,6 +115,7 @@ async function course() {
         session.pages.push(data);
         return { data };
       }
+      if (method === "review") return { data: await rpc.review(input) };
       const data = await rpc.answer(input);
       session.results.push(data);
       return { data };
@@ -282,6 +283,76 @@ it("hides feedback synchronously on account changes and fails closed when access
     expect(await page.getByRole("link", { name: "Sign in" }).getAttribute("href"))
       .toBe("/account?next=" + encodeURIComponent(nyPracticeHref(path, "course")));
     expect(await prompt(page).count()).toBe(0);
+    expect(session.errors).toEqual([]);
+  } finally { await page.close(); }
+}, 20000);
+
+it.each(["reload", "hide"])("recovery restores the same hard NY round on %s without replaying answers", async action => {
+  const {page, session} = await course();
+  try {
+    await options(page);
+    await button(page, /Quiz Settings/).click();
+    await button(page, "30 Qs").click();
+    await page.getByRole("dialog").getByRole("button", {name: /Hard/}).click();
+    await button(page, /Apply Settings/).click();
+    await options(page);
+    const before = session.pages.at(-1)!.items;
+    const first = await submit(page, true);
+    await button(page, /Next Question/).click();
+    await expect.poll(() => prompt(page).getAttribute("data-question-id")).toBe(String(before[1].id));
+    const prior = session.books.length;
+    if (action === "reload") await page.reload();
+    else await page.evaluate(() => {
+      Object.defineProperty(document,"hidden",{value:true,configurable:true});
+      document.dispatchEvent(new Event("visibilitychange"));
+      Reflect.deleteProperty(document,"hidden");
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+    await expect.poll(() => session.books.length).toBeGreaterThan(prior);
+    expect(await prompt(page).getAttribute("data-question-id")).toBe(String(before[1].id));
+    expect(session.pages.at(-1)!.items).toEqual(before);
+    await button(page, /Back to previous answer/).click();
+    expect(await prompt(page).getAttribute("data-question-id")).toBe(String(first));
+    expect(await page.locator(".practice-explanation").getAttribute("data-correct")).toBe("true");
+    expect(session.results).toHaveLength(1);
+    expect(await page.evaluate(() => JSON.stringify(sessionStorage))).not.toMatch(/correctIndex|explanation|feedback|options|token/);
+    expect(session.errors).toEqual([]);
+  } finally { await page.close(); }
+}, 20000);
+
+it("removes the stale NY checkpoint and warns before a quota failure can restart the round", async () => {
+  const { page, session } = await course();
+  try {
+    const [book] = session.books;
+    const key = ["ny.round.v1", book.path, book.version, book.owner].join(":");
+    const first = await submit(page, true);
+    const checkpoint = await page.evaluate(target => {
+      const previous = sessionStorage.getItem(target);
+      sessionStorage.setItem("unrelated", "keep");
+      const write = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (key, value) {
+        if (this === sessionStorage && key === target) throw new DOMException("Quota full", "QuotaExceededError");
+        write.call(this, key, value);
+      };
+      return JSON.parse(previous!);
+    }, key);
+    expect(checkpoint).toMatchObject({ pos: 0, marks: [{ id: first }] });
+
+    await button(page, /Next Question/).click();
+    const warning = page.getByRole("alert").filter({ hasText: "may restart this round" });
+    await warning.waitFor();
+    expect(await prompt(page).getAttribute("data-question-id")).toBe(String(checkpoint.ids[1]));
+    expect(await page.evaluate(target => sessionStorage.getItem(target), key)).toBeNull();
+    expect(await page.evaluate(() => sessionStorage.getItem("unrelated"))).toBe("keep");
+
+    await page.reload();
+    await prompt(page).waitFor();
+    expect(await page.locator(".practice-explanation").count()).toBe(0);
+    expect(await warning.count()).toBe(0);
+    expect(await page.evaluate(target => JSON.parse(sessionStorage.getItem(target)!).marks, key)).toEqual([]);
+    await options(page);
+    await page.getByText("1 of 1,000 answered on this browser").waitFor();
+    expect(session.results).toHaveLength(1);
     expect(session.errors).toEqual([]);
   } finally { await page.close(); }
 }, 20000);

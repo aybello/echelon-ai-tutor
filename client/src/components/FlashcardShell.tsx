@@ -4,11 +4,12 @@ import { useFlashcardPersistence } from "@/hooks/useFlashcardPersistence";
 // Handles all field name variants: question/q/text, correct/correctAnswer/correctIndex
 // Persists mastery state (got it/still learning) per verified learner and course
 
-import { useState, useMemo, useCallback, useEffect, useId } from "react";
+import { useState, useMemo, useCallback, useEffect, useId, useRef } from "react";
 import type { ReactNode } from "react";
 import { Link, useSearch } from "wouter";
 import { withUSStudyContext } from "@shared/usStudyContext";
 import { trpc } from "@/lib/trpc";
+import { watchIdentityChanges } from "@shared/identityChange";
 import { useAuth } from "@/_core/hooks/useAuth";
 import SiteNav from "@/components/SiteNav";
 import {
@@ -125,7 +126,39 @@ function filterConceptual(qs: FlashcardQuestion[]): FlashcardQuestion[] {
   return qs.filter(q => !q.isCalc && q.type !== "calculation");
 }
 
-export default function FlashcardShell({ questions, examName, examType, backPath: coursePath, modules, freeFlipLimit, productKey, allowMorePreview = true, cardContent, renderFrontSupplement }: FlashcardShellProps) {
+export default function FlashcardShell(props: FlashcardShellProps) {
+  const auth = useAuth();
+  const session = trpc.dashboardAuth.me.useQuery(undefined, {
+    retry: false, staleTime: 0, refetchOnMount: "always", refetchOnWindowFocus: false,
+  });
+  const [checking, setChecking] = useState(false);
+  const refresh = useRef(() => {});
+  const revision = useRef(0);
+  refresh.current = () => {
+    const check = ++revision.current;
+    setChecking(true);
+    void Promise.allSettled([auth.refresh(), session.refetch()]).then(() => {
+      if (check === revision.current) setChecking(false);
+    });
+  };
+  useEffect(() => watchIdentityChanges(() => refresh.current()), []);
+
+  const locale = localeForCourse(resolveCourseKey(props.examType));
+  if (checking || auth.loading || auth.checkingOnMount || session.isPending || session.isLoading ||
+      (session.isFetching && !session.isFetchedAfterMount)) {
+    return <p role="status">{studyText(locale, "flash.checkingIdentity")}</p>;
+  }
+  if (auth.error || session.isError) {
+    return <p role="alert">{studyText(locale, "flash.identityFailed")}{" "}
+      <button type="button" onClick={() => refresh.current()}>{studyText(locale, "flash.retry")}</button>
+    </p>;
+  }
+
+  const email = (auth.user?.email || session.data?.email || "").trim().toLowerCase();
+  return <FlashcardDeck key={JSON.stringify([props.examType, email])} {...props} email={email} />;
+}
+
+function FlashcardDeck({ email, questions, examName, examType, backPath: coursePath, modules, freeFlipLimit, productKey, allowMorePreview = true, cardContent, renderFrontSupplement }: FlashcardShellProps & { email: string }) {
   const backPath = withUSStudyContext(coursePath, productKey ?? examType, useSearch());
   // Remove calculation questions once, before any deck operations
   const conceptualQuestions = useMemo(() => filterConceptual(questions), [questions]);
@@ -158,19 +191,10 @@ export default function FlashcardShell({ questions, examName, examType, backPath
   const [reviewStartCount, setReviewStartCount] = useState(0);
   const [deck, setDeck] = useState<FlashcardQuestion[]>(() => shuffleArr(conceptualQuestions));
   const [sessionComplete, setSessionComplete] = useState(false);
-  const [progressLoaded, setProgressLoaded] = useState(false);
-
-  // Database progress is attached only to a server-verified OAuth/OTP identity.
-  // Anonymous learners remain fully supported through local storage.
-  const { user } = useAuth();
-  const verifiedEmailSession = trpc.dashboardAuth.me.useQuery(undefined, { retry: false, staleTime: 5 * 60 * 1000 });
-  const email = user?.email || verifiedEmailSession.data?.email || "";
-
   const persistence = useFlashcardPersistence(email, examType, conceptualQuestions.length);
   useEffect(() => {
     if (email) setKnown(persistence.known);
     else setKnown(new Set(loadGuestKnown(examType).map(String)));
-    setProgressLoaded(true);
   }, [email, examType, persistence.known]);
   const persistKnown = useCallback((nextKnown: Set<string>, id: string, value: boolean) => {
     if (email) persistence.change(id, value);

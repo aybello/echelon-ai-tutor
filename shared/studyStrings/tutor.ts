@@ -29,6 +29,17 @@ export const TUTOR_STRINGS = {
   "tutor.closeLabel": { en: "Close AI Tutor", fr: "Fermer le tuteur IA" },
   "tutor.close": { en: "Close ×", fr: "Fermer ×" },
 
+  "tutor.saveFailed": {
+    en: "Your tutor session summary wasn’t saved.",
+    fr: "Le résumé de votre séance de tutorat n’a pas été enregistré.",
+  },
+  "tutor.retrySave": { en: "Retry save", fr: "Réessayer" },
+  "tutor.checkIdentity": { en: "Checking your tutor session…", fr: "Vérification de votre séance de tutorat…" },
+  "tutor.identityError": {
+    en: "We couldn’t verify your tutor session.",
+    fr: "Impossible de vérifier votre séance de tutorat.",
+  },
+
   // Context strip
   "tutor.currentQuestion": { en: "CURRENT QUESTION", fr: "QUESTION EN COURS" },
   "tutor.calcHint": {

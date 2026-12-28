@@ -3,16 +3,18 @@ import { test, expect, type Page, type Locator } from "@playwright/test";
 const explanation = Array.from({ length: 18 }, (_, i) => `Step ${i + 1}: Keep units consistent and verify the calculation.`).join("\n");
 const reply = "## Given\nFlow is 120 L/min.\n\n## Formula and why\nMultiply flow by time.\n\n## Substitute\n$120 \\times 60 = 7200$ L.\n\n## Check\n" + "The units and order of magnitude agree.\n\n".repeat(55);
 
-async function mockStudy(page: Page, waitForBank?: () => Promise<void>) {
+async function mockStudy(page: Page, waitForBank?: () => Promise<void>, paidCourse?: string) {
   await page.route("https://analytics.example.test/**", route => route.fulfill({ body: "" }));
   await page.route("**/api/trpc/**", async route => {
     const url = new URL(route.request().url());
     const paths = decodeURIComponent(url.pathname.split("/api/trpc/")[1]).split(",");
     if (paths.includes("quiz.getBankMeta")) await waitForBank?.();
-    const results = paths.map(path => {
+    const input = JSON.parse(url.searchParams.get("input") ?? "null");
+    const results = paths.map((path, index) => {
       let value: unknown = { success: true };
-      if (path === "auth.me" || path === "dashboardAuth.me") value = null;
-      else if (path === "stripe.checkAccess") value = { hasAccess: true, unlockedExamTypes: ["oit", "wpi-class1-water"] };
+      if (path === "auth.me" || path === "dashboardAuth.me") value = path === "dashboardAuth.me" && paidCourse ? { email: "student@example.test" } : null;
+      else if (path === "dashboard.bookmarkedQuestions") value = [];
+      else if (path === "stripe.checkAccess") value = { hasAccess: true, unlockedExamTypes: ["oit", "wpi-class1-water", ...(paidCourse ? [paidCourse] : [])] };
       else if (path === "quiz.getBankMeta") value = { modules: ["Math & Calculations"], totalQuestions: 20 };
       else if (path === "quiz.getModuleOverviews") value = {};
       else if (path === "quiz.getMissedQuestions") value = { questions: [], total: 0 };
@@ -20,6 +22,13 @@ async function mockStudy(page: Page, waitForBank?: () => Promise<void>) {
         questions: Array.from({ length: 20 }, (_, i) => ({ id: i + 1, module: "Math & Calculations", difficulty: "medium", question: "A pump delivers 120 L/min. How much water does it deliver in one hour?", options: ["7200 L", "120 L", "2 L", "1200 L"], correctIndex: 0, correctAnswer: 0, explanation, isCalc: true })), total: 20, hasMore: false, locked: false,
       };
       else if (path === "tutor.chat") value = { reply };
+      if (path === "quiz.getRandomQuestions" && paidCourse) {
+        const ids: number[] | undefined = (input?.[index] ?? input)?.json?.resumeIds;
+        if (ids) {
+          const bank = value as { questions: { id: number }[] };
+          bank.questions = bank.questions.filter(q => ids.includes(q.id));
+        }
+      }
       return { result: { data: { json: value } } };
     });
     await route.fulfill({ contentType: "application/json", body: JSON.stringify(url.searchParams.has("batch") ? results : results[0]) });
@@ -174,3 +183,39 @@ test("slow quiz startup never flashes a separate study-workspace page", async ({
     releaseBank();
   }
 });
+
+for (const [width, course, region] of [
+  [390, "class1-water", "province=ON"],
+  [1280, "us-texas-class-d-water", "country=US&state=TX"],
+] as const) {
+  test(`practice recovery resumes after reload without replaying attempts on ${course}`, async ({ page }) => {
+    let attempts = 0;
+    page.on("request", request => {
+      const path = decodeURIComponent(new URL(request.url()).pathname);
+      attempts += path.split("/api/trpc/")[1]?.split(",").filter(p => p === "quiz.logAttempt").length ?? 0;
+    });
+    await page.setViewportSize({ width, height: 844 });
+    await mockStudy(page, undefined, course);
+    await page.goto("/" + course + "?" + region);
+    const stats = page.locator(".practice-session-stats");
+    const question = page.getByTestId("practice-question");
+    await expect(question).toBeVisible();
+    const first = await stats.innerText();
+    for (let i = 0; i < 2; i++) {
+      await page.locator(".qs-question-card button[aria-pressed]").first().click();
+      await page.getByRole("button", { name: "Confirm Answer", exact: true }).click();
+      await expect(page.locator(".practice-explanation")).toContainText("Keep units consistent");
+      await page.getByRole("button", { name: /next question/i }).click();
+    }
+    await expect.poll(() => attempts).toBe(2);
+    const third = await stats.innerText();
+    const id = await question.getAttribute("data-question-id");
+    expect(id).toBeTruthy();
+    expect(third).not.toBe(first);
+    await page.reload();
+    await expect(question).toBeVisible();
+    await expect(question).toHaveAttribute("data-question-id", id!);
+    await expect.poll(() => stats.innerText()).toBe(third);
+    expect(attempts).toBe(2);
+  });
+}

@@ -53,6 +53,22 @@ Follow the [safe test setup](../test-safety.md). Use synthetic or approved test 
 
 Run focused checks as you work. Before handoff, compare the integrated result with the baseline across the affected scope. Finish with one concise report covering the outcome, branch or PR, tests, release state and any remaining decision or blocker. Keep durable guidance here and day-to-day evidence on the relevant issue or PR.
 
+## Interruption and recovery
+
+For every change that saves work, resumes a session or depends on browser history, test what happens when the operator leaves and comes back. Write down what should survive, who can recover it and what must be discarded. Include an automated regression with the feature. For a defect, reproduce the original failure before checking the repair.
+
+1. Start a real interaction with synthetic data. Interrupt it before confirmation and after a successful write whose response is lost. Use the relevant triggers such as Back, refresh, suspension, a late response, a failed upload or loss of connectivity.
+2. Return through the same screen. Verify position, score, draft, filters, timers and feedback as applicable. Show a clear retry, discard or restart path if recovery is unavailable. Exercise the affected phone and desktop layouts and both markets for shared flows.
+3. Retry, including concurrent retries for consequential writes. Assert the stored result and count, not just the confirmation message. One confirmed action must produce one durable outcome. Test rollback and a conflicting edit against a disposable database where transactions matter.
+4. Recheck ownership and access before restoring private work. Test a changed learner, team or course, expired access and a stale response after the change. Preserve work for the same authorized person. Never store an answer key or credentials in a browser checkpoint.
+5. Record the interruption, observed recovery, outstanding risks and exact test evidence in the handoff. For schema changes, verify the migration and required tables before allowing a client to rely on them.
+
+### Running the checks
+
+Follow the [test safety guide](../test-safety.md). In an isolated checkout with the pinned Chromium installed, run `env -i PATH="$PATH" HOME=/tmp NODE_ENV=test pnpm test:recovery`. The [journey register](../../scripts/recovery/journeys.json) links stable finding numbers to Vitest files and literal test or suite names. Append new cross-cutting regressions with new numbers. The command checks the actual Vitest results and fails on an absent, failed or skipped registered case. Filtered unrelated tests do not count.
+
+The Quality Gate runs these files in its regular unit shards. Its separate browser job covers reload and attempt counts in Ontario and Texas. Its database job covers saved practice, simultaneous signatures and transactional study retries. Run those jobs with the [disposable fixtures](../test-safety.md) for the affected flows. A successful focused run alone cannot establish database or release readiness.
+
 ## Reuse existing checks
 
 | Task | Starting points |

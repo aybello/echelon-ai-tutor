@@ -7,10 +7,20 @@ import { useStudyText } from "@/lib/studyLocale";
 const listeners = new Set<() => void>();
 const states = new Map<string, string>();
 const volatileWarnings = new Map<string, Map<string, string>>();
+// Keep this tab's active writes out of recovery. The durable record must
+// survive a reload even when the original request never gets an acknowledgement.
+const sending = new Set<string>();
 const key = (scope: PracticeSaveScope) => JSON.stringify(scope);
-export function notifyPracticeSave(scope: PracticeSaveScope, message: string, operationId?: string, unavailable = false) {
+export function notifyPracticeSave(scope: PracticeSaveScope, message: string, operation?: {
+  operationId: string;
+  sending?: boolean;
+  unavailable?: boolean;
+}) {
   states.set(key(scope), message);
-  if (operationId) {
+  if (operation) {
+    const { operationId, unavailable } = operation;
+    if (operation.sending) sending.add(operationId);
+    else sending.delete(operationId);
     const warnings = volatileWarnings.get(key(scope)) ?? new Map<string, string>();
     if (unavailable) warnings.set(operationId, message);
     else warnings.delete(operationId);
@@ -32,15 +42,17 @@ export function useVerifiedPracticeSaveScope(courseKey: string): PracticeSaveSco
  * Initial loading/errors never establish an identity; logout/account changes
  * retire the prior queue as soon as their authoritative result settles.
  */
-export function useStablePracticeActorKey(courseKey: string): string {
+export function useStablePracticeActorKey(courseKey: string, anonymous?: { current: boolean }): string {
   const oauth = trpc.auth.me.useQuery(undefined, { retry: false });
   const email = trpc.dashboardAuth.me.useQuery(undefined, { retry: false });
   const settled = useRef("unverified");
   if (oauth.isError || email.isError || oauth.isLoading || email.isLoading) {
     settled.current = "unverified";
+    if (anonymous) anonymous.current = false;
   } else if (!oauth.isFetching && !email.isFetching) {
     const identity = oauth.data ? `user:${oauth.data.id}` : email.data?.email?.trim().toLowerCase();
     const course = resolveCourseKey(courseKey);
+    if (anonymous) anonymous.current = !!course && oauth.data === null && email.data !== undefined && !identity;
     settled.current = identity && course ? JSON.stringify({ identity, courseKey: course.courseKey }) : "unverified";
   }
   return settled.current;
@@ -67,7 +79,9 @@ export default function PracticeSaveStatus({ courseKey }: { courseKey?: string }
   if (!scope) return <p role="status" className="px-4 py-2 text-xs">{t("save.localOnly")}</p>;
   let pending: PendingPracticeSave[] = [];
   let unavailable = false;
-  try { pending = listPendingPracticeSaves(window.localStorage, scope); } catch { unavailable = true; }
+  try {
+    pending = listPendingPracticeSaves(window.localStorage, scope).filter(item => !sending.has(item.operationId));
+  } catch { unavailable = true; }
   const message = states.get(key(scope));
   const warnings = [...(volatileWarnings.get(key(scope))?.entries() ?? [])];
   async function retry(item: PendingPracticeSave) {

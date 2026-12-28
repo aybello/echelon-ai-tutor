@@ -22,6 +22,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { useT } from "@/lib/siteLanguage";
 import { quick10Href } from "@/lib/nextStepHref";
 import { readAccessToken } from "@/lib/readAccessToken";
+import { practiceResumeScope } from "@/lib/practiceResume";
 import { trpc } from "@/lib/trpc";
 import type { Question } from "@/lib/questionTypes";
 import { withUSStudyContext } from "@shared/usStudyContext";
@@ -30,7 +31,7 @@ import { getCourseByKey } from "@shared/courseRegistry";
 
 type Phase = "loading" | "asking" | "checking" | "revealed" | "done" | "empty" | "error";
 type SessionQuestion = { id: number; module: string; topic?: string; difficulty?: string | null; isCalc: boolean; question: string; options: string[] };
-type Session = { courseKey: string; courseName: string; locked: boolean; attemptToken: string; questions: SessionQuestion[]; activityTracking?: AssessmentActivityCapability | { tracking: false } };
+type Session = { courseKey: string; courseName: string; locked: boolean; attemptToken: string; questions: SessionQuestion[]; progress?: { answered: number; correct: number } | null; activityTracking?: AssessmentActivityCapability | { tracking: false } };
 type Reveal = { correct: boolean; correctIndex: number; picked: number; explanation: string; steps?: { l: string; c: string }[]; tip?: string };
 export type PendingQuick10Answer = {
   courseKey: string; questionId: number; selectedIndex: number; sessionId: string;
@@ -39,6 +40,29 @@ export type PendingQuick10Answer = {
 /** A transport retry cannot rewrite an ambiguous original answer, receipt or operation. */
 export function retainQuick10Answer(pending: PendingQuick10Answer | null, original: PendingQuick10Answer): PendingQuick10Answer {
   return pending ?? Object.freeze({ ...original });
+}
+
+// A tab remembers the order, never the questions, answers, score, learner
+// identifier or receipt. Only a fresh server read can prove saved progress.
+type RoundHint = { sessionId: string; questionIds: number[]; locked: boolean };
+function readRound(key: string): RoundHint | null {
+  try {
+    const value = sessionStorage.getItem(key);
+    if (!value) return null;
+    const { updatedAt, sessionId, questionIds, locked } = JSON.parse(value);
+    if (!Number.isSafeInteger(updatedAt) || updatedAt > Date.now() || Date.now() - updatedAt >= 86400000 ||
+        typeof sessionId !== "string" || !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(sessionId) ||
+        typeof locked !== "boolean" || !Array.isArray(questionIds) || !questionIds.length || questionIds.length > 10 ||
+        !questionIds.every(n => Number.isSafeInteger(n) && n > 0) || new Set(questionIds).size !== questionIds.length) return null;
+    return { sessionId, questionIds, locked };
+  } catch { return null; }
+}
+function rememberRound(key: string, hint?: RoundHint) {
+  try {
+    if (hint) sessionStorage.setItem(key, JSON.stringify({ updatedAt: Date.now(), ...hint }));
+    else sessionStorage.removeItem(key);
+    return true;
+  } catch { return false; }
 }
 
 const LETTERS = ["A", "B", "C", "D"];
@@ -71,6 +95,8 @@ export default function Quick10() {
   const [reveal, setReveal] = useState<Reveal | null>(null);
   const [results, setResults] = useState<boolean[]>([]);
   const [message, setMessage] = useState("");
+  const [roundNotice, setRoundNotice] = useState("");
+  const roundHint = useRef<{ key: string; hint: RoundHint } | null>(null);
   const [round, setRound] = useState(0);
   const [pendingAnswer, setPendingAnswer] = useState<PendingQuick10Answer | null>(null);
   const [tutorContext, setTutorContext] = useState<string | null>(null);
@@ -93,12 +119,40 @@ export default function Quick10() {
     setTutorContext(null);
     setPendingAnswer(null); pendingRef.current = null; busy.current = false;
     sessionId.current = crypto.randomUUID();
+    roundHint.current = null;
+    setRoundNotice("");
     try {
-      const result = await start.mutateAsync({ courseKey: requestedCourse, questionCount: sessionLength, ...(usPractice && { usPractice }), ...(firstAttemptsOnly && { firstAttemptsOnly }), accessToken: readAccessToken() });
+      const scope = actorScope && sessionLength === 10
+        ? await practiceResumeScope(JSON.stringify(["quick10", actorKey, usPractice, firstAttemptsOnly]))
+        : null;
       if (generation.current !== requestGeneration || activeActor.current !== requestActor) return;
-      if (!result.questions.length) { setPhase("empty"); return; }
+      const key = scope ? "echelon:quick10:v1:" + scope : null;
+      const resume = key && readRound(key);
+      const result = await start.mutateAsync({
+        courseKey: requestedCourse, questionCount: sessionLength, ...(usPractice && { usPractice }),
+        ...(firstAttemptsOnly && { firstAttemptsOnly }), ...(resume && { resume }), accessToken: readAccessToken(),
+      });
+      if (generation.current !== requestGeneration || activeActor.current !== requestActor) return;
+      const canRemember = key && result.courseKey === actorScope?.courseKey;
+      const progress = result.progress;
+      if (progress && resume && canRemember) {
+        sessionId.current = resume.sessionId;
+        setRoundNotice(tr("Resumed from your last saved answer.", "Reprise après votre dernière réponse enregistrée."));
+      } else if (resume && key) {
+        rememberRound(key);
+        setRoundNotice(tr("We couldn’t verify the previous round. Your saved answers are still recorded.", "La série précédente n’a pas pu être vérifiée. Vos réponses enregistrées sont conservées."));
+      } else if (sessionLength === 10 && !canRemember) {
+        setRoundNotice(tr("Refreshing starts a new round. Keep this tab open to finish.", "Actualiser lance une nouvelle série. Gardez cet onglet ouvert pour terminer."));
+      }
+      if (!result.questions.length && !progress) { setPhase("empty"); return; }
+      if (canRemember && key) {
+        if (!result.questions.length) rememberRound(key);
+        else roundHint.current = { key, hint: progress && resume ? resume : {
+          sessionId: sessionId.current, questionIds: result.questions.map(q => q.id), locked: result.locked,
+        } };
+      }
       setSession(result);
-      setPhase("asking");
+      setPhase(result.questions.length ? "asking" : "done");
     } catch (error) {
       if (generation.current !== requestGeneration || activeActor.current !== requestActor) return;
       setMessage(errorText((error as { data?: { code?: string } })?.data?.code));
@@ -196,6 +250,10 @@ export default function Quick10() {
       }
       setReveal({ correct: result.correct, correctIndex: result.correctIndex, picked: pending.selectedIndex, explanation: result.explanation, steps: result.steps, tip: result.tip });
       setResults(previous => [...previous, result.correct]);
+      const checkpoint = roundHint.current;
+      if (checkpoint && !rememberRound(checkpoint.key, checkpoint.hint)) {
+        setRoundNotice(tr("Refreshing starts a new round. Keep this tab open to finish.", "Actualiser lance une nouvelle série. Gardez cet onglet ouvert pour terminer."));
+      }
       pendingRef.current = null; setPendingAnswer(null);
       setPhase("revealed");
     } catch {
@@ -214,13 +272,16 @@ export default function Quick10() {
     if (index + 1 >= session.questions.length) {
       // Explicit finish after every canonical answer acknowledgement, never cleanup.
       if (results.length === session.questions.length) observe({ action: "completed" });
+      if (roundHint.current) rememberRound(roundHint.current.key);
       setPhase("done"); return;
     }
     setIndex(index + 1); setPhase("asking");
   }
 
-  const total = session?.questions.length ?? sessionLength;
-  const score = results.filter(Boolean).length;
+  const offset = session?.progress?.answered ?? 0;
+  const position = offset + index + 1;
+  const total = session ? offset + session.questions.length : sessionLength;
+  const score = (session?.progress?.correct ?? 0) + results.filter(Boolean).length;
   const courseList = courses.data?.courses ?? [];
   // SiteNav resolves course tabs from registered study paths, not /quick-10.
   const navigationCourse = course ?? getCourseByKey(requestedCourse ?? courses.data?.currentCourseKey ?? "");
@@ -247,7 +308,7 @@ export default function Quick10() {
       <SiteNav currentPath={navigationCourse?.quizPath ?? "/quick-10"} variant="learning" />
       <main className="practice-screen-main">
         {session && phase !== "done" ? (
-          <PracticeHeader position={index + 1} total={total} answered={results.length} correctCount={score}
+          <PracticeHeader position={position} total={total} answered={offset + results.length} correctCount={score}
             options={courseControls}
             subtitle={firstAttemptsOnly ? tr(`First attempts · ${session.courseName} · Up to 10 unanswered questions`, `Premiers essais · ${session.courseName} · Jusqu’à 10 questions sans réponse`) : `Quick 10 · ${session.courseName} · Answers are checked immediately.`}>
             {session.locked && <div className="practice-preview-banner"><p>You're trying the free preview questions.</p></div>}
@@ -262,6 +323,7 @@ export default function Quick10() {
           </header>
         )}
         <div className="practice-content" tabIndex={0} role="region" aria-label="Practice question and explanation">
+        {roundNotice && phase !== "done" && <p role="status" className="my-2 text-sm text-muted-foreground">{roundNotice}</p>}
         {saveError && <p role="status" className="mt-2 text-sm">Activity observations not saved; your answer score is separate. <button type="button" onClick={() => void retry()} className="underline">Retry activity save</button></p>}
         {phase === "loading" && <p role="status" className="mt-8 text-muted-foreground">Getting your questions…</p>}
         {(phase === "error" || phase === "empty") && (
@@ -275,7 +337,7 @@ export default function Quick10() {
           </div>
         )}
         {session && current && (phase === "asking" || phase === "checking" || phase === "revealed") && (
-          <section aria-label={`Question ${index + 1} of ${total}`} className="quick10-question">
+          <section aria-label={`Question ${position} of ${total}`} className="quick10-question">
             <div className="qs-question-card">
               <PracticeQuestion
                 questionRef={questionRef}
@@ -311,7 +373,7 @@ export default function Quick10() {
               </div>
               {phase === "revealed" && reveal && (
                 <PracticeActions selected={reveal.picked} confirmed nextButtonRef={nextButton}
-                  onNext={next} nextLabel={index + 1 >= total ? "See my result" : "Next question"}
+                  onNext={next} nextLabel={position >= total ? "See my result" : "Next question"}
                   accent="var(--blue)" />
               )}
             </div>
@@ -320,7 +382,7 @@ export default function Quick10() {
         {phase === "done" && session && <section aria-label="Your result" className="quick10-state-card">
           <p className="text-sm text-muted-foreground">{firstAttemptsOnly ? tr("First attempts", "Premiers essais") : "Your result"}</p><p className="mt-1 text-4xl font-extrabold">{score} of {total}</p>
           <p className="mt-2 text-base">{score === total ? "Every answer correct." : score >= Math.ceil(total * 0.7) ? "A solid session." : "Each miss is a chance to learn. Your missed questions will come back."}</p>
-          {session.locked ? course && <QuizGate questionsAnswered={results.length} onUnlocked={() => window.location.reload()} productKey={course.productKey} examType={course.courseKey} diagnosticAvailable={false} previewName="Quick 10 questions" backPath={dashboardHref} />
+          {session.locked ? course && <QuizGate questionsAnswered={offset + results.length} onUnlocked={() => window.location.reload()} productKey={course.productKey} examType={course.courseKey} diagnosticAvailable={false} previewName="Quick 10 questions" backPath={dashboardHref} />
             : <><NextStepCard courseKey={session.courseKey} className="mt-6" /><div className="mt-6 flex flex-wrap gap-3">
               <button type="button" onClick={() => { startedKey.current = ""; setRound(r => r + 1); }} className="min-h-11 rounded-lg border border-border px-4 text-sm font-semibold">{firstAttemptsOnly ? tr("Try more unanswered questions", "Essayer d’autres questions sans réponse") : "Another Quick 10"}</button>
               <Link href={dashboardHref} className="inline-flex min-h-11 items-center rounded-lg border border-border px-4 text-sm font-semibold">Back to dashboard</Link>

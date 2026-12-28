@@ -231,9 +231,13 @@ function CandidateAssessment({ assignmentId }: { assignmentId: string }) {
       }
     });
   }, [assignmentId, queryClient]);
+  const [needsRefresh, setNeedsRefresh] = useState(false);
   const query = trpc.recruitment.candidateGet.useQuery(
     { assignmentId },
     {
+      // Removing a query can cause its observer to recreate it. After a
+      // session change only the explicit, epoch-checked refresh may read.
+      enabled: !needsRefresh,
       retry: false,
       staleTime: Infinity,
       refetchOnWindowFocus: false,
@@ -271,7 +275,6 @@ function CandidateAssessment({ assignmentId }: { assignmentId: string }) {
   const [authRequired, setAuthRequired] = useState(false);
   const [forbidden, setForbidden] = useState(false);
   const [formWithdrawn, setFormWithdrawn] = useState(false);
-  const [needsRefresh, setNeedsRefresh] = useState(false);
   const [renderingConfirmation, setRenderingConfirmation] =
     useState<SubmissionConfirmation | null>(null);
   const confirmationRef = useRef<SubmissionConfirmation | null>(null);
@@ -328,7 +331,8 @@ function CandidateAssessment({ assignmentId }: { assignmentId: string }) {
     clock.current.clear();
     setView(null);
     setAccepted(false);
-    setIndex(0);
+    // Keep only the numeric cursor within this assignment's keyed mount.
+    // An authorized response supplies the questions, choices and deadline.
     setMessage("");
     setSaveState("idle");
     confirmationRef.current = null;
@@ -358,6 +362,7 @@ function CandidateAssessment({ assignmentId }: { assignmentId: string }) {
       entryConsumed.current = true;
       sessionEpoch.current += 1;
       clearCandidate();
+      setIndex(0);
       setNeedsRefresh(true);
       setAuthRequired(code === "UNAUTHORIZED");
       setForbidden(code === "FORBIDDEN");
@@ -582,17 +587,25 @@ function CandidateAssessment({ assignmentId }: { assignmentId: string }) {
     [assignmentId, handleAccessFailure, mergeServerView, utils]
   );
   useEffect(() => {
+    let visibleFallback: ReturnType<typeof setTimeout> | undefined;
     const revalidate = () => {
+      clearTimeout(visibleFallback);
       if (!live.current) return;
       entryConsumed.current = true;
       sessionEpoch.current += 1;
       clearCandidate();
       setNeedsRefresh(true);
-      setSessionRefreshPending(true);
+      setSessionRefreshPending(document.visibilityState !== "hidden");
     };
     const visibility = () => {
-      // Clear even while hidden, before an account-switched tab becomes visible.
-      revalidate();
+      // Evict immediately while hidden. Browsers usually deliver focus just
+      // after visibility returns. Let it start the read, with a fallback for
+      // tabs that become visible without a window focus event.
+      if (document.visibilityState === "hidden") revalidate();
+      else {
+        clearTimeout(visibleFallback);
+        visibleFallback = setTimeout(revalidate, 100);
+      }
     };
     const storage = (event: StorageEvent) => {
       if (event.key === null || event.key === "manus-runtime-user-info")
@@ -612,6 +625,7 @@ function CandidateAssessment({ assignmentId }: { assignmentId: string }) {
     window.addEventListener("storage", storage);
     document.addEventListener("visibilitychange", visibility);
     return () => {
+      clearTimeout(visibleFallback);
       unsubscribe();
       window.removeEventListener("focus", revalidate);
       window.removeEventListener("storage", storage);
