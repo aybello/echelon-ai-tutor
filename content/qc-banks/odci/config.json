@@ -2,7 +2,7 @@
   "id": "odci",
   "bankKey": "qc-odci-vehicule-citerne",
   "itemPrefix": "QC-ODCI",
-  "version": "2026-12-17-odci-v1-250-candidate",
+  "version": "2026-12-27-odci-v2-250-candidate",
   "province": "QC",
   "certificate": "ODCi",
   "stream": "water-distribution",

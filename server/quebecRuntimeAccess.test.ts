@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { QUEBEC_PRACTICE_BANKS } from "../shared/quebecBanks";
 import { questions, questionBankMeta, examResults, mockHandoffs } from "../drizzle/schema";
 import { ENV } from "./_core/env";
 import { mockOwner, verifyMockSession } from "./mockExamSession";
@@ -6,6 +7,7 @@ import { mockOwner, verifyMockSession } from "./mockExamSession";
 import * as accessService from "./_core/accessService";
 
 const m = vi.hoisted(() => ({ getDb: vi.fn(), byEmail: vi.fn(), verify: vi.fn(), mail: vi.fn(), invoke: vi.fn(), quota: vi.fn() }));
+vi.mock("./stripe/stripe", () => ({ stripe: {} }));
 vi.mock("./db", () => ({ getDb: m.getDb }));
 vi.mock("./_core/subscriptionToken", () => ({ verifySubscriptionToken: m.verify }));
 vi.mock("./_core/access", async original => ({ ...await original<typeof import("./_core/access")>(), resolveAccessByEmail: m.byEmail }));
@@ -29,7 +31,7 @@ beforeEach(() => {
   m.byEmail.mockResolvedValue({ hasAccess: true });
   m.verify.mockImplementation(async token => {
     const email = token === "restore-a" ? "a@example.test" : token === "restore-b" ? "b@example.test" : null;
-    return email ? { email, examTypes: ["qc-opa", "qc-ord"] } : null;
+    return email ? { email, examTypes: QUEBEC_PRACTICE_BANKS.map(bank => bank.courseKey) } : null;
   });
   m.mail.mockResolvedValue(undefined); m.quota.mockResolvedValue({ eventId: 1 });
   m.invoke.mockResolvedValue({ choices: [{ message: { content: "Explication de pratique." } }] });
@@ -52,7 +54,7 @@ beforeEach(() => {
 });
 
 describe("Quebec restored learner identity", () => {
-  it.each(["qc-opa", "qc-ord"])("binds %s start, submission and answer review to the restored purchaser", async courseKey => {
+  it.each(QUEBEC_PRACTICE_BANKS.map(bank => bank.courseKey))("binds %s start, submission and answer review to the restored purchaser", async courseKey => {
     const caller = appRouter.createCaller(context());
     const issued = await caller.exam.startMock({ courseKey, accessToken: "restore-a" });
     const manifest = verifyMockSession(issued.token, owner("a@example.test"));
@@ -78,7 +80,7 @@ describe("Quebec restored learner identity", () => {
     } finally { faultyGrant.mockRestore(); }
   });
 
-  it.each(["qc-opa", "qc-ord"])("starts and submits %s without enabling transfer when its additive table is absent", async courseKey => {
+  it.each(QUEBEC_PRACTICE_BANKS.map(bank => bank.courseKey))("starts and submits %s without enabling transfer when its additive table is absent", async courseKey => {
     handoffTableMissing = true;
     const caller = appRouter.createCaller(context());
     const issued = await caller.exam.startMock({ courseKey, accessToken: "restore-a" });
@@ -93,7 +95,7 @@ describe("Quebec restored learner identity", () => {
     expect(inserts.mock.calls[1][0]).toHaveLength(50);
   });
 
-  it.each(["qc-opa", "qc-ord"])("a finalized %s review cannot tutor outside the current preview after access ends", async courseKey => {
+  it.each(QUEBEC_PRACTICE_BANKS.map(bank => bank.courseKey))("a finalized %s review cannot tutor outside the current preview after access ends", async courseKey => {
     const caller = appRouter.createCaller(context("a@example.test"));
     const issued = await caller.exam.startMock({ courseKey });
     const result = await caller.exam.submitMock({
@@ -132,7 +134,7 @@ describe("Quebec restored learner identity", () => {
 });
 
 describe("Quebec study plan offer destination", () => {
-  it.each(["qc-opa", "qc-ord"])("sends %s learners to the French catalogue using a mocked mailer", async productKey => {
+  it.each(QUEBEC_PRACTICE_BANKS.map(bank => bank.courseKey))("sends %s learners to the French catalogue using a mocked mailer", async productKey => {
     await appRouter.createCaller(context()).trial.studyPlan({ email: "lead@example.test", productKey, score: 60, correct: 9, total: 15, weakTopics: ["Sécurité"] });
     expect(m.mail).toHaveBeenCalledWith(expect.objectContaining({ offerUrl: "https://echeloninstitute.ca/quebec#qc-certificats", courseUrl: `https://echeloninstitute.ca/quebec/pratique/${productKey}` }));
   });

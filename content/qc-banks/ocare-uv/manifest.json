@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-17-ocare-uv-v1-250-candidate",
+  "version": "2026-12-27-ocare-uv-v2-250-candidate",
   "status": "validated-local-candidate-not-imported",
   "bankKey": "qc-ocare-uv-captage-reseau-elementaires-uv",
   "province": "QC",
@@ -16,7 +16,7 @@
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 50,
-  "sha256": "cf97874ce7a6e6e599e60c3e232e0fef8aa5fbdc958f52972d45b83894602075",
+  "sha256": "1975d6dad681a9144e9802edf385add3ffd09312ac2a376acdcf2830cbb03c0e",
   "modules": {
     "Aspects réglementaires": 32,
     "Prélèvements d'échantillons": 48,
@@ -26,8 +26,8 @@
     "Réseau de distribution d'eau potable": 59
   },
   "difficulty": {
-    "easy": 89,
-    "medium": 114,
+    "easy": 82,
+    "medium": 121,
     "hard": 47
   },
   "topics": {
@@ -86,8 +86,8 @@
     ],
     "answerCues": {
       "conceptualCount": 200,
-      "longestRate": 0.23,
-      "shortestRate": 0.05,
+      "longestRate": 0.27,
+      "shortestRate": 0.045,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

@@ -1,3 +1,5 @@
+import { quebecBank } from "../../shared/quebecBanks";
+import { PRODUCT_STUDY_PATHS } from "../../shared/products";
 import { and, eq, gt, inArray, isNull, lt } from "drizzle-orm";
 import { randomBytes } from "node:crypto";
 import { getDb } from "../db";
@@ -91,7 +93,9 @@ export function resolveRecoveryTarget(cart: {
       : (offer.priceLabel ?? "the listed price");
   const checkoutUrl =
     cart.recoveryUrl ??
-    `${site}/pricing?course=${encodeURIComponent(cart.productKey)}`;
+    (quebecBank(cart.productKey)
+      ? `${site}${PRODUCT_STUDY_PATHS[cart.productKey].quizPath}`
+      : `${site}/pricing?course=${encodeURIComponent(cart.productKey)}`);
   return { productName, priceLabel, checkoutUrl };
 }
 

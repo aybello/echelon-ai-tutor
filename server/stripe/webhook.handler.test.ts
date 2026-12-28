@@ -964,7 +964,7 @@ describe("checkout profile updates", () => {
 });
 
 describe("Individual Exam Pass fulfillment", () => {
-  it.each(["qc-opa", "qc-ord"].flatMap(key => [
+  it.each(["qc-opa", "qc-ord", "qc-ost", "qc-otufd", "qc-otund", "qc-oschv", "qc-ouca", "qc-odci", "qc-ocare", "qc-ocare-uv"].flatMap(key => [
     { key, currency: "cad", subtotal: 9900, total: 9900, accepted: true },
     { key, currency: "cad", subtotal: 9900, total: 7900, accepted: true },
     { key, currency: "usd", subtotal: 9900, total: 9900, accepted: false },

@@ -19,16 +19,16 @@ Le Règlement sur la qualité de l'eau potable (RQEP) fixe les normes et les exi
 
 ### 2 : Cadre réglementaire (medium)
 
-Dans quelles annexes du Règlement trouve-t-on les normes de qualité?
+À quelle annexe du Règlement sur la qualité de l'eau potable l'article 3 renvoie-t-il pour les normes de qualité?
 
-- **A.** Dans le registre des plaintes de l'exploitant du système
-- **B.** Dans le formulaire de demande d'analyse du laboratoire
-- **C.** Dans le préambule du règlement seulement
-- **D.** Dans les annexes 1 et 2
+- **A.** À l'annexe 4
+- **B.** À l'annexe 3
+- **C.** À l'annexe 2
+- **D.** À l'annexe 1
 
-**Réponse : D. Dans les annexes 1 et 2**
+**Réponse : D. À l'annexe 1**
 
-Les résultats d'analyse se comparent aux normes des annexes du Règlement.
+L'annexe 1 fixe les normes de qualité. L'annexe 2 énumère des substances organiques à surveiller, sans définir leurs limites de qualité.
 
 ### 3 : Cadre réglementaire (medium)
 
@@ -110,7 +110,7 @@ Le guide d'interprétation du Règlement précise que les tâches d'opération e
 
 ### 9 : Compétence et supervision (medium)
 
-Le prélèvement d'échantillons et les mesures sur place sont-ils des tâches qui exigent la compétence reconnue?
+Une municipalité dessert des résidences. Ses employés doivent-ils être reconnus compétents pour les prélèvements de routine et les mesures réglementaires sur place?
 
 - **A.** Non, sauf si l'eau est chlorée au moment du prélèvement
 - **B.** Non, n'importe qui peut prélever sans formation
@@ -119,11 +119,11 @@ Le prélèvement d'échantillons et les mesures sur place sont-ils des tâches q
 
 **Réponse : C. Oui, ce sont des tâches d'opération et de suivi**
 
-Le prélèvement et les mesures sur place font partie des tâches de suivi qui exigent une personne reconnue compétente.
+Pour les prélèvements de routine d'un réseau municipal desservant au moins une résidence, l'employé municipal doit être reconnu compétent. La supervision immédiate prévue pour certains travaux sur une conduite ne suffit pas ici.
 
 ### 10 : Compétence et supervision (medium)
 
-Le remplaçant de vacances d'un opérateur doit-il aussi être reconnu compétent?
+Dans un réseau municipal desservant des résidences, le remplaçant chargé du suivi courant doit-il être reconnu compétent lui aussi?
 
 - **A.** Oui, mais seulement le samedi
 - **B.** Oui, l'exigence s'applique au remplaçant
@@ -173,31 +173,31 @@ Dans quel délai le responsable transmet-il sa déclaration après la mise en se
 
 La déclaration du responsable est transmise dans les 30 jours suivant la mise en service, un changement de propriétaire ou une modification des renseignements.
 
-### 14 : Déclaration et responsabilités (medium)
+### 14 : Déclaration et responsabilités (easy)
 
-Un changement de propriétaire de l'installation oblige-t-il à transmettre une déclaration?
+Quel volet de formation s'ajoute aux trois jours sur le captage et le réseau dans le parcours OCaRE-UV décrit par le Ministère?
 
-- **A.** Oui, dans les 30 jours
-- **B.** Non, sauf si le nom du système change
-- **C.** Oui, dans les 12 mois
-- **D.** Non, la déclaration reste valide
+- **A.** Une journée sur la désinfection de l'eau par UV
+- **B.** Une journée sur le traitement des eaux usées
+- **C.** Trois journées sur la désinfection à l'ozone
+- **D.** Deux journées sur la filtration sur membrane
 
-**Réponse : A. Oui, dans les 30 jours**
+**Réponse : A. Une journée sur la désinfection de l'eau par UV**
 
-Le changement de propriétaire fait partie des situations qui exigent une déclaration dans les 30 jours.
+Le Ministère distingue les trois jours consacrés au captage et au réseau de la journée portant sur le rayonnement ultraviolet.
 
-### 15 : Déclaration et responsabilités (hard)
+### 15 : Déclaration et responsabilités (medium)
 
-La réparation d'une seule conduite oblige-t-elle à une nouvelle déclaration?
+Quel exemple correspond au champ d'application du certificat OCaRE-UV pour des travaux autonomes?
 
-- **A.** Oui, dans les 30 jours
-- **B.** Oui, dans les 7 jours
-- **C.** Oui, avant les travaux
-- **D.** Non, ce n'est pas exigé
+- **A.** Une station complète de filtration d'eau de surface
+- **B.** La livraison d'eau potable par camion-citerne
+- **C.** Le suivi d'une station municipale d'eaux usées
+- **D.** Un petit captage et son réseau avec traitement UV
 
-**Réponse : D. Non, ce n'est pas exigé**
+**Réponse : D. Un petit captage et son réseau avec traitement UV**
 
-Le guide d'interprétation précise que la réparation ou le remplacement d'une seule conduite n'oblige pas à une nouvelle déclaration.
+La fiche OCaRE-UV concerne de petites installations de captage et de distribution d'eau utilisant les UV. Les autres activités relèvent de qualifications différentes.
 
 ### 16 : Déclaration et responsabilités (medium)
 
@@ -240,16 +240,16 @@ Le responsable avise le ministère et la santé publique en indiquant les mesure
 
 ### 19 : Déclaration et responsabilités (hard)
 
-Le Règlement publie-t-il un délai chiffré pour les avis du responsable au ministère après une non-conformité?
+Un laboratoire confirme la présence d'E. coli dans l'eau distribuée. Quand le responsable doit-il aviser le ministre et le directeur de santé publique des mesures prises ou prévues?
 
-- **A.** Oui, 30 jours après la réception du résultat
-- **B.** Non, pas de délai chiffré publié
-- **C.** Oui, 24 heures après la réception du résultat
-- **D.** Oui, 7 jours après la réception du résultat
+- **A.** Lors de son prochain bilan mensuel
+- **B.** Dès qu'il est informé du résultat
+- **C.** À la fin du prochain jour ouvrable
+- **D.** Après réception des analyses de reprise
 
-**Réponse : B. Non, pas de délai chiffré publié**
+**Réponse : B. Dès qu'il est informé du résultat**
 
-Les pages publiques ne donnent pas de délai chiffré pour ces avis. Il ne faut pas en inventer.
+L'article 36 du RQEP exige cet avis dès que le responsable est informé. Il doit aussi avertir immédiatement les usagers concernés et leur indiquer les mesures de protection.
 
 ### 20 : Déclaration et responsabilités (medium)
 
@@ -368,18 +368,18 @@ Quelle est la norme de l'uranium?
 
 La norme de l'uranium est de 0,020 mg/L.
 
-### 29 : Normes principales (hard)
+### 29 : Normes principales (medium)
 
-Le Règlement fixe-t-il une norme pour le fer dans les figures confirmées du ministère?
+Quelle autre qualification figure dans la liste des travaux couverts par le certificat OCaRE-UV?
 
-- **A.** Oui, 3,0 mg/L comme norme de santé
-- **B.** Non, le fer n'y est pas normé
-- **C.** Oui, 0,03 mg/L
-- **D.** Oui, 0,3 mg/L
+- **A.** Le traitement des eaux usées par étang aéré (OW-2)
+- **B.** Le captage et le réseau élémentaires (OCaRE)
+- **C.** Le traitement complet d'eau de surface (OST)
+- **D.** La distribution par véhicule-citerne (ODCi)
 
-**Réponse : B. Non, le fer n'y est pas normé**
+**Réponse : B. Le captage et le réseau élémentaires (OCaRE)**
 
-Les figures confirmées du ministère indiquent que le fer n'est pas normé dans cette liste, contrairement au manganèse.
+La fiche du Ministère inclut les travaux OCaRE dans le champ du certificat OCaRE-UV, en plus des travaux sur les petites installations munies d'un traitement UV.
 
 ### 30 : Normes principales (medium)
 
@@ -511,18 +511,18 @@ Pendant quelle période se font les prélèvements de plomb et de cuivre?
 
 Les prélèvements de plomb et de cuivre se font entre le 1er juillet et le 1er octobre.
 
-### 40 : Exigences de prélèvement (hard)
+### 40 : Exigences de prélèvement (medium)
 
-La fréquence d'échantillonnage d'un réseau non chloré est-elle publiée en tableau sur les pages du ministère?
+Comment répartir dans le mois les huit prélèvements bactériologiques exigés pour un réseau desservant 3 200 personnes?
 
-- **A.** Non, l'outil du ministère la calcule
-- **B.** Oui, 4 échantillons par mois
-- **C.** Oui, 1 échantillon par semaine en tout temps
-- **D.** Oui, 1 échantillon par année
+- **A.** Aussi également que possible entre les semaines
+- **B.** Durant la semaine où le débit est le plus élevé
+- **C.** À parts égales entre le premier et le dernier jour
+- **D.** À deux heures d'intervalle pendant une journée
 
-**Réponse : A. Non, l'outil du ministère la calcule**
+**Réponse : A. Aussi également que possible entre les semaines**
 
-Les figures confirmées précisent que la fréquence pour un réseau non chloré ou chloraminé est calculée par l'outil du ministère et n'est pas publiée en tableau.
+L'article 11 du RQEP demande une répartition aussi uniforme que possible sur les semaines du mois. Une série le même jour ne couvre pas les variations dans le temps.
 
 ### 41 : Technique de prélèvement (easy)
 
@@ -552,16 +552,16 @@ Un appareil de traitement au robinet change la qualité de l'eau. L'échantillon
 
 ### 43 : Technique de prélèvement (medium)
 
-Pourquoi retire-t-on l'aérateur du robinet avant le prélèvement, lorsque c'est possible?
+L'aérateur du robinet retenu pour une analyse microbiologique ne peut pas être retiré. Que doit faire le préleveur?
 
-- **A.** Parce qu'il peut abriter des bactéries
-- **B.** Parce qu'il réchauffe l'eau prélevée
-- **C.** Parce qu'il mesure le débit du robinet
-- **D.** Parce qu'il ajoute du chlore à l'eau
+- **A.** Choisir un autre robinet sans accessoire au bec
+- **B.** Conserver l'aérateur et réduire le débit
+- **C.** Nettoyer seulement l'extérieur de l'aérateur
+- **D.** Garder ce robinet en prolongeant la purge
 
-**Réponse : A. Parce qu'il peut abriter des bactéries**
+**Réponse : A. Choisir un autre robinet sans accessoire au bec**
 
-Les aérateurs accumulent des dépôts où des bactéries se développent, ce qui peut fausser le résultat.
+Un aérateur peut retenir des dépôts et fausser le résultat. Pour ce prélèvement, on le retire. S'il est impossible de l'enlever, il faut utiliser un autre robinet sans accessoire au bec.
 
 ### 44 : Technique de prélèvement (medium)
 
@@ -695,29 +695,29 @@ Le guide du ministère demande d'inscrire le chlore mesuré sur place avec l'éc
 
 ### 54 : Prélèvements particuliers (easy)
 
-Pourquoi prélève-t-on parfois à la tête du puits?
+Le laboratoire veut caractériser l'eau brute d'un puits avant toute correction et tout traitement UV. Quel point du schéma doit-on identifier?
 
-- **A.** Pour mesurer la pression d'eau du réseau
-- **B.** Pour vérifier la peinture du tubage
-- **C.** Pour connaître l'eau captée avant le réseau
-- **D.** Pour calculer la consommation des usagers
+- **A.** Le rejet du lavage du préfiltre de la station
+- **B.** Le dernier robinet du bâtiment alimenté
+- **C.** La conduite du puits avant le premier traitement
+- **D.** La sortie de l'appareil UV avant le réservoir
 
-**Réponse : C. Pour connaître l'eau captée avant le réseau**
+**Réponse : C. La conduite du puits avant le premier traitement**
 
-Un échantillon au puits distingue un problème de l'aquifère d'un problème dans le réseau.
+Le point en amont de toute correction renseigne sur la source. Les points en aval donnent des informations sur l'eau qui a déjà subi un traitement.
 
-### 55 : Prélèvements particuliers (medium)
+### 55 : Prélèvements particuliers (easy)
 
-Pourquoi prélève-t-on à l'entrée et à la sortie d'un appareil de traitement?
+Deux échantillons servent à comparer l'eau à l'entrée et à la sortie d'un appareil UV. Quelle mention du formulaire évite de confondre les résultats?
 
-- **A.** Pour vérifier son efficacité
-- **B.** Pour connaître son prix
-- **C.** Pour calculer sa date d'achat
-- **D.** Pour mesurer son poids
+- **A.** Le repère du point et sa position par rapport aux UV
+- **B.** Le nom de la rue et le secteur de facturation
+- **C.** La puissance de la lampe et son année de pose
+- **D.** Le modèle de la lampe et le volume du réservoir
 
-**Réponse : A. Pour vérifier son efficacité**
+**Réponse : A. Le repère du point et sa position par rapport aux UV**
 
-La comparaison avant et après l'appareil montre s'il retire ce qu'il doit retirer.
+Un résultat ne peut être attribué à l'amont ou à l'aval que si la position réelle du point de prélèvement est consignée.
 
 ### 56 : Prélèvements particuliers (easy)
 
@@ -734,16 +734,16 @@ Une réparation peut introduire des contaminants. Le prélèvement confirme la q
 
 ### 57 : Prélèvements particuliers (hard)
 
-Pourquoi le premier jet d'eau est-il important pour un prélèvement de plomb?
+Pour contrôler le plomb et le cuivre, le préleveur a laissé couler l'eau froide à débit modéré pendant au moins 5 minutes. Que fait-il ensuite selon l'annexe 4 du RQEP?
 
-- **A.** Parce qu'il montre l'eau restée en contact avec la plomberie
-- **B.** Parce qu'il est plus froid que le reste de l'eau
-- **C.** Parce qu'il remplace l'analyse bactériologique
-- **D.** Parce qu'il contient plus de chlore libre que l'eau du réseau
+- **A.** Laisser stagner 30 minutes, puis recueillir le premier litre
+- **B.** Laisser stagner 30 minutes, puis jeter le premier litre
+- **C.** Recueillir un litre dès la fin de la purge initiale
+- **D.** Laisser stagner 5 minutes, puis recueillir le premier litre
 
-**Réponse : A. Parce qu'il montre l'eau restée en contact avec la plomberie**
+**Réponse : A. Laisser stagner 30 minutes, puis recueillir le premier litre**
 
-Le plomb vient surtout de la plomberie. L'eau qui y a stagné révèle l'exposition réelle des usagers.
+Pour le plomb et le cuivre, laissez l'aérateur en place. Faites couler l'eau froide à débit modéré pendant au moins 5 minutes, puis laissez l'eau stagner 30 minutes en évitant toute utilisation d'eau dans le bâtiment. Recueillez alors le premier litre.
 
 ### 58 : Registres et suivi (easy)
 
@@ -760,16 +760,16 @@ Un registre montre les tendances et démontre que les contrôles exigés ont ét
 
 ### 59 : Registres et suivi (medium)
 
-Pourquoi compare-t-on chaque résultat aux résultats antérieurs?
+Un appareil UV émet une alarme la nuit. Quel renseignement permet de relier un prélèvement en aval à cet événement?
 
-- **A.** Pour choisir un autre laboratoire
-- **B.** Pour vérifier l'orthographe du formulaire
-- **C.** Pour connaître le prix des analyses
-- **D.** Pour détecter une dégradation progressive
+- **A.** La consommation annuelle en eau du bâtiment
+- **B.** La date de la dernière commande de lampes du site
+- **C.** La durée moyenne d'une tournée de prélèvements
+- **D.** L'heure du prélèvement et la chronologie des alarmes
 
-**Réponse : D. Pour détecter une dégradation progressive**
+**Réponse : D. L'heure du prélèvement et la chronologie des alarmes**
 
-Une hausse lente des nitrates ou du manganèse peut annoncer un problème avant un dépassement.
+Des horloges synchronisées et un relevé daté permettent d'établir l'ordre des événements. Il faut aussi considérer le temps de transit de l'eau.
 
 ### 60 : Registres et suivi (medium)
 
@@ -797,31 +797,31 @@ Pourquoi le programme d'échantillonnage tient-il compte des points faibles du r
 
 Les culs-de-sac et les extrémités révèlent les problèmes que les points bien alimentés cachent.
 
-### 62 : Registres et suivi (easy)
+### 62 : Registres et suivi (medium)
 
-Pourquoi vérifie-t-on l'analyseur de chlore portatif avec un étalon?
+À l'entrée d'un appareil UV, que représente la transmittance UV d'une eau mesurée sur un trajet optique donné?
 
-- **A.** Pour réduire la consommation de réactif
-- **B.** Pour s'assurer de l'exactitude des mesures
-- **C.** Pour réchauffer l'appareil en hiver
-- **D.** Pour remplacer l'analyse bactériologique du laboratoire
+- **A.** La pression de l'eau à l'entrée de la chambre
+- **B.** La fraction du rayonnement UV qui traverse l'eau
+- **C.** La part du débit que retient le préfiltre
+- **D.** La quantité d'énergie électrique de la lampe
 
-**Réponse : B. Pour s'assurer de l'exactitude des mesures**
+**Réponse : B. La fraction du rayonnement UV qui traverse l'eau**
 
-Un appareil mal étalonné peut donner une mesure rassurante alors que le chlore est insuffisant.
+La transmittance compare le rayonnement transmis au rayonnement incident pour une longueur d'onde et un trajet donnés. Elle se distingue de la puissance de la lampe.
 
-### 63 : Registres et suivi (medium)
+### 63 : Registres et suivi (hard)
 
-Pourquoi utilise-t-on un réactif non périmé pour mesurer le chlore?
+Deux mesures de transmittance UV sont portées au registre. Pour les comparer directement à la même longueur d'onde, que faut-il vérifier?
 
-- **A.** Parce qu'un réactif périmé change la couleur du flacon
-- **B.** Parce qu'un réactif périmé coûte plus cher
-- **C.** Parce qu'un réactif périmé peut fausser la mesure
-- **D.** Parce qu'un réactif périmé ajoute du chlore à l'eau
+- **A.** Le temps de transport du technicien
+- **B.** Le nombre de pompes de relève sur place
+- **C.** La longueur du trajet optique dans l'eau
+- **D.** La longueur de la conduite de refoulement
 
-**Réponse : C. Parce qu'un réactif périmé peut fausser la mesure**
+**Réponse : C. La longueur du trajet optique dans l'eau**
 
-Un réactif dégradé ne réagit plus correctement et donne une lecture fausse.
+L'absorption dépend de l'épaisseur d'eau traversée. Deux valeurs obtenues sur des trajets optiques différents ne sont pas directement comparables.
 
 ### 64 : Registres et suivi (hard)
 
@@ -968,42 +968,42 @@ Pour 501 à 5 000 personnes, la reprise compte 4 échantillons par jour.
 
 ### 75 : Contamination bactériologique (medium)
 
-Lorsque l'eau est désinfectée, quelle analyse ajoute-t-on lors de la reprise?
+Lors d'une reprise bactériologique dans un réseau chloré au chlore libre, quelle mesure supplémentaire faut-il consigner pour chaque échantillon?
 
 - **A.** La radioactivité
 - **B.** La dureté de l'eau
-- **C.** Le désinfectant résiduel
+- **C.** Le chlore résiduel libre
 - **D.** Le plomb au premier jet du robinet
 
-**Réponse : C. Le désinfectant résiduel**
+**Réponse : C. Le chlore résiduel libre**
 
-Si l'eau est désinfectée, on analyse aussi le désinfectant résiduel pendant l'échantillonnage de reprise.
+L'article 39 du RQEP exige de consigner le désinfectant résiduel libre. Si l'on utilise des chloramines, il faut mesurer et inscrire le résiduel libre et le total.
 
-### 76 : Contamination bactériologique (medium)
+### 76 : Contamination bactériologique (hard)
 
-Qu'est-ce qui démontre le retour à la conformité bactériologique?
+Quel résultat bactériologique faut-il obtenir dans les échantillons de reprise exigés par l'article 39 du RQEP?
 
-- **A.** L'absence de coliformes totaux sur deux jours espacés de moins de 72 heures
-- **B.** Un chlore libre élevé pendant trois jours de suite au bout du réseau
-- **C.** Un seul échantillon sans E. coli au robinet du puits
-- **D.** Une semaine sans plainte d'usager sur le goût de l'eau
+- **A.** Absence de coliformes totaux et respect des autres critères bactériologiques analysés
+- **B.** Absence de coliformes fécaux, même si des coliformes totaux persistent dans l'eau
+- **C.** Une seule analyse conforme, quel que soit le résultat des autres prélèvements
+- **D.** Baisse du nombre de coliformes totaux par rapport au premier résultat non conforme
 
-**Réponse : A. L'absence de coliformes totaux sur deux jours espacés de moins de 72 heures**
+**Réponse : A. Absence de coliformes totaux et respect des autres critères bactériologiques analysés**
 
-Il faut deux jours sans coliformes totaux, espacés de moins de 72 heures, et déterminer l'origine probable de la contamination.
+Les analyses de reprise doivent confirmer l'absence de coliformes totaux et la conformité des autres bactéries analysées. Les exigences supplémentaires de l'article 39 du RQEP s'appliquent selon le réseau.
 
 ### 77 : Contamination bactériologique (hard)
 
-Les pages publiques décrivent-elles une règle de levée de l'avis d'ébullition?
+Une analyse de l'eau brute prélevée selon l'article 39 du RQEP révèle la présence d'E. coli. Que faut-il faire avant d'envisager de lever l'avis d'ébullition?
 
-- **A.** Oui, dès que le chlore libre est mesurable
-- **B.** Oui, après 24 heures sans nouvelle plainte des usagers
-- **C.** Non, elles ne décrivent pas de règle de levée
-- **D.** Oui, après un seul échantillon conforme
+- **A.** Confirmer que la couleur de l'eau s'est améliorée
+- **B.** Attendre le prochain relevé mensuel du débit
+- **C.** Mettre en place les mesures correctives nécessaires
+- **D.** Vérifier que les plaintes des usagers ont cessé
 
-**Réponse : C. Non, elles ne décrivent pas de règle de levée**
+**Réponse : C. Mettre en place les mesures correctives nécessaires**
 
-Les pages publiques décrivent le retour à la conformité, mais pas de règle de levée de l'avis. Il ne faut pas en inventer.
+Selon les articles 39 et 39.1, l'avis doit être maintenu tant que les mesures correctives nécessaires n'ont pas été prises. Il faut aussi respecter les exigences de suivi et de retour à la conformité.
 
 ### 78 : Contamination bactériologique (easy)
 
@@ -1148,18 +1148,18 @@ Après une coupure de service, pourquoi conseille-t-on de laisser couler l'eau f
 
 Le retour de l'eau remue les dépôts et chasse l'air. On laisse couler l'eau froide jusqu'à ce qu'elle soit claire.
 
-### 89 : Situations d'exploitation (easy)
+### 89 : Situations d'exploitation (medium)
 
-Un équipement de désinfection tombe en panne dans un système qui en est muni. Quelle est la priorité?
+Le journal de la station montre une perte d'alimentation du réacteur UV. Quelle donnée aide à évaluer si de l'eau a franchi le réacteur pendant la panne?
 
-- **A.** Rétablir la désinfection ou appliquer la procédure prévue
-- **B.** Attendre la prochaine tournée hebdomadaire
-- **C.** Attendre si l'eau semble claire
-- **D.** Augmenter le débit pour diluer l'eau non traitée
+- **A.** Le débit enregistré au réacteur durant l'arrêt
+- **B.** La date de réception de la lampe de relève
+- **C.** Le diamètre extérieur du tubage du puits
+- **D.** La puissance nominale inscrite sur la lampe
 
-**Réponse : A. Rétablir la désinfection ou appliquer la procédure prévue**
+**Réponse : A. Le débit enregistré au réacteur durant l'arrêt**
 
-Une eau non désinfectée peut atteindre les usagers. On rétablit le traitement ou on applique les mesures prévues, puis on informe le responsable.
+Le débit horodaté permet de repérer le passage éventuel d'eau pendant l'arrêt. L'opérateur applique la procédure d'urgence et avise le responsable.
 
 ### 90 : Situations d'exploitation (medium)
 
@@ -1187,18 +1187,18 @@ Un déversement d'hydrocarbures survient près du puits. Que fait l'opérateur?
 
 Un déversement peut contaminer la nappe. Le plan d'urgence prévoit la protection du captage et l'information du responsable.
 
-### 92 : Communication et registres (easy)
+### 92 : Communication et registres (medium)
 
-Pourquoi consigne-t-on chaque situation hors normes et les mesures prises?
+Un faible signal UV apparaît juste après une intervention d'entretien. Quel relevé est le plus utile pour reconstituer la situation?
 
-- **A.** Pour remplacer la déclaration annuelle transmise au ministère
-- **B.** Pour réduire le nombre d'échantillons exigés
-- **C.** Pour démontrer la réponse donnée et suivre les problèmes
-- **D.** Pour calculer la facture d'eau des usagers
+- **A.** Numéros de lot du papier et des étiquettes du registre
+- **B.** Nombre annuel de livraisons et coût des lampes du site
+- **C.** Heures des travaux, débits et intensités avant et après
+- **D.** Consommation électrique moyenne de l'an dernier
 
-**Réponse : C. Pour démontrer la réponse donnée et suivre les problèmes**
+**Réponse : C. Heures des travaux, débits et intensités avant et après**
 
-Un registre complet documente les actions et aide à prévenir les récidives.
+On rapproche les lectures de débit et d'intensité des interventions pour comprendre le changement. Un lien dans le temps ne démontre pas à lui seul la cause.
 
 ### 93 : Communication et registres (hard)
 
@@ -1265,31 +1265,31 @@ Pourquoi l'opérateur ne modifie-t-il pas un résultat d'analyse qui lui semble 
 
 Un résultat douteux se vérifie, par exemple par un nouveau prélèvement. On ne modifie jamais une donnée officielle.
 
-### 98 : Prévention (easy)
+### 98 : Prévention (medium)
 
-Pourquoi inspecte-t-on régulièrement l'installation même sans problème signalé?
+Une inspection trouve une lampe allumée et un signal UV inférieur à la plage prévue. Quelle conclusion l'opérateur peut-il tirer?
 
-- **A.** Pour éviter de remplir le registre de l'installation
-- **B.** Pour déceler les défauts avant qu'ils causent une non-conformité
-- **C.** Pour calculer la consommation électrique de la pompe
-- **D.** Pour réduire le nombre d'échantillons exigés par le Règlement chaque année
+- **A.** L'eau claire rend la mesure d'intensité superflue
+- **B.** La lumière visible ne confirme pas l'intensité UV requise
+- **C.** Le débit mesuré suffit à confirmer la dose UV reçue
+- **D.** Une lampe allumée suffit pour valider le traitement prévu
 
-**Réponse : B. Pour déceler les défauts avant qu'ils causent une non-conformité**
+**Réponse : B. La lumière visible ne confirme pas l'intensité UV requise**
 
-Un couvercle abîmé ou un scellement fissuré peut être corrigé avant de causer une contamination.
+La lumière visible n'est pas une mesure de l'intensité UV utile. Il faut traiter le signal faible selon la procédure de l'installation.
 
 ### 99 : Prévention (easy)
 
-Pourquoi un plan d'urgence est-il préparé à l'avance?
+Quelle information devrait être immédiatement accessible dans le plan d'urgence d'un petit réseau UV?
 
-- **A.** Pour réduire le prix des analyses
-- **B.** Pour éviter d'informer le ministère
-- **C.** Pour agir vite et dans le bon ordre lors d'un incident
-- **D.** Pour remplacer la formation obligatoire de l'opérateur
+- **A.** Les factures de transport du dernier changement de gaine
+- **B.** La moyenne des relevés électriques des trois ans passés
+- **C.** Les consignes prévues lors d'une perte de traitement
+- **D.** Le tarif des pièces du modèle de lampe précédent
 
-**Réponse : C. Pour agir vite et dans le bon ordre lors d'un incident**
+**Réponse : C. Les consignes prévues lors d'une perte de traitement**
 
-Pendant un incident, on n'a pas le temps d'improviser. Le plan prévoit les gestes, les contacts et l'ordre des priorités.
+Le plan précise les consignes applicables à la perte de traitement et les personnes à prévenir. Les interventions ne s'improvisent pas pendant une panne.
 
 ### 100 : Prévention (medium)
 
@@ -1356,18 +1356,18 @@ Un résultat de manganèse dépasse la norme. Quelle démarche s'impose?
 
 Le manganèse a une norme de 0,12 mg/L. Un dépassement exige les avis et la reprise prévus pour les paramètres inorganiques.
 
-### 105 : Prévention (easy)
+### 105 : Prévention (hard)
 
-Pourquoi les situations hors normes représentent-elles 20 % de l'examen OCaRE-UV?
+Un défaut du capteur UV empêche de lire l'intensité. Pourquoi la seule durée de fonctionnement de la lampe ne suffit-elle pas pour interpréter l'incident?
 
-- **A.** Parce qu'elles concernent seulement les grandes villes
-- **B.** Parce qu'elles sont plus fréquentes que l'eau conforme dans les petits réseaux
-- **C.** Parce que l'opérateur doit savoir réagir correctement et rapidement
-- **D.** Parce qu'elles remplacent les prélèvements réguliers
+- **A.** Elle remplace la mesure du débit instantané dans le réacteur
+- **B.** Elle mesure la perte de pression entre l'entrée et la sortie
+- **C.** Elle ne renseigne pas sur la transmission réelle de la lumière
+- **D.** Elle indique la quantité de désinfectant chimique résiduel
 
-**Réponse : C. Parce que l'opérateur doit savoir réagir correctement et rapidement**
+**Réponse : C. Elle ne renseigne pas sur la transmission réelle de la lumière**
 
-La fiche du certificat accorde une part importante aux situations hors normes : une bonne réaction protège directement la santé des usagers.
+Le nombre d'heures de marche n'indique ni l'état optique de la gaine ni la transmittance de l'eau. Il faut appliquer la procédure prévue pour une perte de mesure.
 
 ### 106 : Coliformes totaux (hard)
 
@@ -1748,16 +1748,16 @@ Le sulfure d'hydrogène dissous donne cette odeur caractéristique à certaines 
 
 ### 135 : Qualité de l'eau captée (medium)
 
-Pourquoi les nitrates sont-ils surveillés dans les puits situés en zone agricole?
+La concentration de nitrates augmente au captage. Pourquoi faut-il enquêter même si le traitement UV fonctionne dans sa plage validée?
 
-- **A.** Parce que les nitrates rendent l'eau plus froide
-- **B.** Parce que les nitrates proviennent du chlore ajouté
-- **C.** Parce que les engrais et les fumiers peuvent en apporter
-- **D.** Parce que les nitrates viennent de la corrosion des pompes
+- **A.** La désinfection UV accroît le débit maximal du puits
+- **B.** Les nitrates franchissent le compteur sans être mesurés
+- **C.** La désinfection UV ne retire pas les nitrates dissous
+- **D.** Les nitrates provoquent une panne de la pompe du puits
 
-**Réponse : C. Parce que les engrais et les fumiers peuvent en apporter**
+**Réponse : C. La désinfection UV ne retire pas les nitrates dissous**
 
-L'épandage peut entraîner des nitrates vers la nappe. Leur norme est de 10,0 mg/L en azote.
+Un traitement UV de désinfection n'est pas un procédé d'enlèvement des nitrates. La qualité chimique de la ressource doit être surveillée séparément.
 
 ### 136 : Qualité de l'eau captée (easy)
 
@@ -1772,18 +1772,18 @@ Pourquoi le changement soudain de goût ou d'odeur de l'eau d'un puits doit-il �
 
 Un changement soudain peut être le premier signe d'un problème de l'aquifère ou de l'ouvrage.
 
-### 137 : Entretien et registres (easy)
+### 137 : Entretien et registres (hard)
 
-Que consigne-t-on lors de l'inspection d'un puits?
+Quelle comparaison aide à interpréter une baisse d'intensité UV observée après des pluies au captage?
 
-- **A.** La couleur des véhicules et le nom du conducteur
-- **B.** Le nom des usagers et leur consommation de la veille au soir
-- **C.** La météo du jour et le prix du carburant
-- **D.** Les niveaux, le débit, l'état de l'ouvrage et les anomalies
+- **A.** Les plans de voirie et le nombre annuel d'abonnés
+- **B.** La date de pose des vannes et le diamètre du réservoir
+- **C.** Les factures d'électricité et le coût de l'eau pompée
+- **D.** Les mesures de qualité de l'eau brute et le journal UV
 
-**Réponse : D. Les niveaux, le débit, l'état de l'ouvrage et les anomalies**
+**Réponse : D. Les mesures de qualité de l'eau brute et le journal UV**
 
-Ces données permettent de suivre l'état du puits et de repérer une dégradation.
+Le suivi de la turbidité ou de la transmittance de l'eau brute, mis en relation avec le journal de l'installation, aide à examiner l'influence de la source.
 
 ### 138 : Entretien et registres (easy)
 
@@ -2123,18 +2123,18 @@ Pourquoi ferme-t-on les vannes lentement?
 
 Une fermeture rapide arrête l'eau d'un coup et crée une onde de pression qui peut briser les conduites.
 
-### 164 : Composantes du réseau (easy)
+### 164 : Composantes du réseau (medium)
 
-Pourquoi le plan du réseau doit-il être tenu à jour?
+À quoi sert de distinguer sur le plan les conduites situées en amont et en aval du réacteur UV?
 
-- **A.** Pour choisir la couleur des conduites lors des travaux
-- **B.** Pour calculer le prix de l'eau des usagers
-- **C.** Pour localiser rapidement les vannes et les conduites
-- **D.** Pour réduire le nombre d'échantillons
+- **A.** À déterminer le rendement électrique de la pompe du puits
+- **B.** À calculer la durée de vie de la lampe par tronçon
+- **C.** À repérer le trajet de l'eau entre captage et usagers
+- **D.** À établir la valeur de transmittance à chaque robinet
 
-**Réponse : C. Pour localiser rapidement les vannes et les conduites**
+**Réponse : C. À repérer le trajet de l'eau entre captage et usagers**
 
-Un plan exact permet d'isoler un bris rapidement et de planifier les travaux.
+Le sens de circulation et la position des appareils renseignent sur la provenance de l'eau et les secteurs susceptibles d'être touchés lors d'une anomalie.
 
 ### 165 : Composantes du réseau (medium)
 
@@ -2190,16 +2190,16 @@ Un changement brusque de vitesse ou de sens de l'eau remue les dépôts de fer d
 
 ### 169 : Qualité de l'eau dans le réseau (medium)
 
-Pourquoi le chlore résiduel baisse-t-il aux extrémités d'un réseau chloré?
+Le réseau est alimenté par un appareil UV sans ajout de chlore. Quel risque demeure après une intrusion dans une conduite en aval?
 
-- **A.** Parce qu'il réagit avec les dépôts et la paroi des conduites
-- **B.** Parce que les usagers y ajoutent de l'eau de pluie
-- **C.** Parce que le compteur y mesure mal le débit
-- **D.** Parce que l'eau s'y réchauffe beaucoup en hiver
+- **A.** Une contamination introduite après le traitement
+- **B.** Une fermeture du robinet d'arrêt par la lampe
+- **C.** Une hausse de la dose UV au point d'intrusion
+- **D.** Une augmentation du chlore libre produit par les UV
 
-**Réponse : A. Parce qu'il réagit avec les dépôts et la paroi des conduites**
+**Réponse : A. Une contamination introduite après le traitement**
 
-Le chlore se consomme pendant le séjour de l'eau dans le réseau.
+Les UV n'offrent pas de désinfectant résiduel dans les conduites. L'intégrité des conduites reste essentielle après le traitement UV.
 
 ### 170 : Qualité de l'eau dans le réseau (easy)
 
@@ -2424,16 +2424,16 @@ Raccorder une conduite contaminée répandrait la contamination dans le réseau 
 
 ### 187 : Conduites neuves (hard)
 
-Les figures confirmées du ministère précisent-elles la concentration de chlore exigée pour désinfecter une conduite neuve?
+Sur quel document s'appuie l'équipe pour vérifier les paramètres de désinfection d'une conduite neuve avant les travaux?
 
-- **A.** Oui, 10 mg/L pendant 1 heure
-- **B.** Non, on suit le devis ou la norme applicable
-- **C.** Oui, 0,3 mg/L en tout temps dans la conduite
-- **D.** Oui, 50 mg/L pendant 24 heures
+- **A.** Le tableau des débits de jour et de nuit
+- **B.** Le devis du projet et la procédure applicable
+- **C.** Le rapport annuel de qualité de l'eau
+- **D.** Le relevé de chlore du réseau en service
 
-**Réponse : B. Non, on suit le devis ou la norme applicable**
+**Réponse : B. Le devis du projet et la procédure applicable**
 
-Les pages consultées ne publient pas cette concentration comme exigence. On suit le devis et la procédure de l'exploitant.
+Les paramètres de chantier doivent respecter les prescriptions applicables. Une mesure courante dans le réseau ne précise ni la concentration ni la durée prévues au devis.
 
 ### 188 : Hiver et entretien (easy)
 
@@ -2474,18 +2474,18 @@ Pourquoi analyse-t-on le débit de nuit d'un réseau?
 
 La nuit, la consommation légitime est faible. Un débit nocturne élevé signale souvent des fuites.
 
-### 191 : Hiver et entretien (easy)
+### 191 : Hiver et entretien (medium)
 
-Pourquoi consigne-t-on les bris et les réparations dans un registre?
+Quel historique aide à vérifier si des travaux sur le réseau ont coïncidé avec une alarme UV?
 
-- **A.** Pour repérer les conduites à remplacer
-- **B.** Pour remplacer le plan du réseau
-- **C.** Pour réduire le nombre d'analyses
-- **D.** Pour calculer la facture annuelle des usagers
+- **A.** Heures des manœuvres de vannes, débits et alarmes
+- **B.** Pressions moyennes mesurées l'année précédente
+- **C.** Diamètres des conduites d'un autre bassin de service
+- **D.** Heures d'ouverture du bureau des comptes clients
 
-**Réponse : A. Pour repérer les conduites à remplacer**
+**Réponse : A. Heures des manœuvres de vannes, débits et alarmes**
 
-L'historique des bris aide à planifier le remplacement des conduites qui brisent souvent.
+La chronologie de l'exploitation permet de comparer l'alarme à un changement de débit. Cette corrélation doit être vérifiée avant de conclure.
 
 ### 192 : Réservoir sous pression (easy)
 
@@ -2684,16 +2684,16 @@ Total = 8 par mois x 12 mois. On remplace par les valeurs données : 8 × 12 = 9
 
 ### 207 : Nombres d'échantillons (easy)
 
-Le chlore total mesuré est de 1,4 mg/L et le chlore libre de 0,3 mg/L. Quelle est la concentration de chloramines?
+La transmittance UV d'une eau mesurée dans la même cuve passe de 92 % à 85 %. Quelle est la baisse en points de pourcentage?
 
-- **A.** 1,4 mg/L
-- **B.** 1,7 mg/L
-- **C.** 1,1 mg/L
-- **D.** 0,3 mg/L
+- **A.** 15 points
+- **B.** 6 points
+- **C.** 7 points
+- **D.** 8 points
 
-**Réponse : C. 1,1 mg/L**
+**Réponse : C. 7 points**
 
-Chloramines = total - libre. On remplace par les valeurs données : 1.4-0.3 = 1,1 mg/L. On arrondit seulement le résultat final à 1 décimale(s). Le résultat suppose les conditions énoncées dans la question.
+Écart en points = valeur initiale - valeur finale. On remplace par les valeurs données : 92-85 = 7 points. On arrondit seulement le résultat final à 0 décimale(s). Le résultat suppose les conditions énoncées dans la question.
 
 ### 208 : Nombres d'échantillons (medium)
 
@@ -2734,18 +2734,18 @@ Un résultat de manganèse est de 0,09 mg/L. Quel pourcentage de la norme de 0,1
 
 Pourcentage = résultat / norme x 100. On remplace par les valeurs données : 0.09 ÷ 0.12 × 100 = 75 %. On arrondit seulement le résultat final à 0 décimale(s). Le résultat suppose les conditions énoncées dans la question.
 
-### 211 : Nombres d'échantillons (hard)
+### 211 : Nombres d'échantillons (easy)
 
-Sur 30 jours, 30 échantillons ont été prélevés. Combien au moins doivent être exempts de coliformes totaux?
+Un technicien compare trois mesures de transmittance UV à trajet optique identique, soit 84 %, 87 % et 90 %. Quelle est leur moyenne?
 
-- **A.** 21 échantillons
-- **B.** 3 échantillons
-- **C.** 30 échantillons
-- **D.** 27 échantillons
+- **A.** 90 %
+- **B.** 84 %
+- **C.** 89 %
+- **D.** 87 %
 
-**Réponse : D. 27 échantillons**
+**Réponse : D. 87 %**
 
-Exempts = nombre x 0,90. On remplace par les valeurs données : 30 × 0.90 = 27 échantillons. On arrondit seulement le résultat final à 0 décimale(s). Le résultat suppose les conditions énoncées dans la question.
+Moyenne = somme des mesures / nombre de mesures. On remplace par les valeurs données : (84+87+90) ÷ 3 = 87 %. On arrondit seulement le résultat final à 0 décimale(s). Le résultat suppose les conditions énoncées dans la question.
 
 ### 212 : Nombres d'échantillons (hard)
 
@@ -2814,16 +2814,16 @@ Positifs permis = nombre x 0,10. On remplace par les valeurs données : 40 × 0.
 
 ### 217 : Dépassements (easy)
 
-Un résultat de nitrates et nitrites est de 11,6 mg/L (en N). De combien dépasse-t-il la norme de 10,0 mg/L?
+Une alarme UV est enregistrée de 9 h 45 à 10 h 12 le même jour. Combien de minutes dure l'alarme?
 
-- **A.** 21,6 mg/L
-- **B.** 1,6 mg/L
-- **C.** 1,2 mg/L
-- **D.** 10,0 mg/L
+- **A.** 33 min
+- **B.** 27 min
+- **C.** 67 min
+- **D.** 57 min
 
-**Réponse : B. 1,6 mg/L**
+**Réponse : B. 27 min**
 
-Dépassement = résultat - norme. On remplace par les valeurs données : 11.6-10.0 = 1,6 mg/L. On arrondit seulement le résultat final à 1 décimale(s). Le résultat suppose les conditions énoncées dans la question.
+Durée = heure de fin en minutes - heure de début en minutes. On remplace par les valeurs données : 10 × 60+12-(9 × 60+45) = 27 min. On arrondit seulement le résultat final à 0 décimale(s). Le résultat suppose les conditions énoncées dans la question.
 
 ### 218 : Dépassements (medium)
 
@@ -2929,31 +2929,31 @@ Un puits de 150 mm de diamètre contient 18 m d'eau. Quel volume contient-il, en
 
 Volume (L) = 3,1416 x rayon² x hauteur x 1 000. On remplace par les valeurs données : 3.1416 × 0.075 × 0.075 × 18 × 1000 = 318 L. On arrondit seulement le résultat final à 0 décimale(s). Le résultat suppose les conditions énoncées dans la question.
 
-### 226 : Volumes et débits (easy)
+### 226 : Volumes et débits (medium)
 
-Une pompe débite 2,5 L/s pendant 6 heures. Quel volume produit-elle?
+Une pompe de captage débite 0,8 L/s. Quel débit en litres par minute doit-on comparer à la plage validée du réacteur UV en aval si toute l'eau y passe?
 
-- **A.** 9 m³
-- **B.** 54 m³
-- **C.** 15 m³
-- **D.** 540 m³
+- **A.** 60 L/min
+- **B.** 48 L/min
+- **C.** 8 L/min
+- **D.** 80 L/min
 
-**Réponse : B. 54 m³**
+**Réponse : B. 48 L/min**
 
-Volume (m³) = débit x heures x 3 600 / 1 000. On remplace par les valeurs données : 2.5 × 6 × 3600 ÷ 1000 = 54 m³. On arrondit seulement le résultat final à 0 décimale(s). Le résultat suppose les conditions énoncées dans la question.
+Débit en L/min = débit en L/s × 60. On remplace par les valeurs données : 0.8 × 60 = 48 L/min. On arrondit seulement le résultat final à 0 décimale(s). Le résultat suppose les conditions énoncées dans la question.
 
 ### 227 : Volumes et débits (medium)
 
-Un petit réseau consomme 45 m³ par jour. La pompe débite 2 L/s. Combien d'heures par jour la pompe doit-elle fonctionner?
+Pour un exercice, l'appareil UV peut traiter 40 L/min aux conditions retenues. Quel volume maximal en mètres cubes traverse l'appareil en 5 heures de marche à ce débit?
 
-- **A.** 22,50 h
-- **B.** 0,16 h
-- **C.** 81,00 h
-- **D.** 6,25 h
+- **A.** 0,2 m³
+- **B.** 120,0 m³
+- **C.** 2,4 m³
+- **D.** 12,0 m³
 
-**Réponse : D. 6,25 h**
+**Réponse : D. 12,0 m³**
 
-Heures = volume x 1 000 / débit / 3 600. On remplace par les valeurs données : 45 × 1000 ÷ 2 ÷ 3600 = 6,25 h. On arrondit seulement le résultat final à 2 décimale(s). Le résultat suppose les conditions énoncées dans la question.
+Volume (m³) = débit (L/min) × temps (h) × 60 / 1 000. On remplace par les valeurs données : 40 × 5 × 60 ÷ 1000 = 12,0 m³. On arrondit seulement le résultat final à 1 décimale(s). Le résultat suppose les conditions énoncées dans la question.
 
 ### 228 : Volumes et débits (medium)
 
@@ -3009,7 +3009,7 @@ Jours = heures / 24. On remplace par les valeurs données : 9000 ÷ 24 = 375 j. 
 
 ### 232 : Appareils (medium)
 
-Un appareil UV fournit une intensité de 8 mW/cm² et l'eau y reste exposée 5 s. Quelle dose reçoit-elle?
+Dans un modèle pédagogique à intensité uniforme de 8 mW/cm² pendant 5 secondes, quelle est la dose UV théorique? Ce modèle ne sert pas à valider un appareil réel.
 
 - **A.** 400 mJ/cm²
 - **B.** 13 mJ/cm²
@@ -3018,7 +3018,7 @@ Un appareil UV fournit une intensité de 8 mW/cm² et l'eau y reste exposée 5 s
 
 **Réponse : C. 40 mJ/cm²**
 
-Dose (mJ/cm²) = intensité (mW/cm²) x temps (s). On remplace par les valeurs données : 8 × 5 = 40 mJ/cm². On arrondit seulement le résultat final à 0 décimale(s). Le résultat suppose les conditions énoncées dans la question.
+Dose théorique (mJ/cm²) = intensité (mW/cm²) × durée (s). On remplace par les valeurs données : 8 × 5 = 40 mJ/cm². On arrondit seulement le résultat final à 0 décimale(s). Le résultat suppose les conditions énoncées dans la question.
 
 ### 233 : Volumes et vitesses (medium)
 
@@ -3072,31 +3072,31 @@ Pour rincer 6 m³ de conduite trois fois avec un débit de 5 L/s, combien de min
 
 Temps (min) = volume total x 1 000 / débit / 60. On remplace par les valeurs données : 6 × 3 × 1000 ÷ 5 ÷ 60 = 60 min. On arrondit seulement le résultat final à 0 décimale(s). Le résultat suppose les conditions énoncées dans la question.
 
-### 237 : Volumes et vitesses (easy)
+### 237 : Volumes et vitesses (medium)
 
-Un robinet de rinçage coule à 4 L/s pendant 25 minutes. Quel volume a été utilisé?
+Sur la conduite en aval d'un appareil UV, le débitmètre indique 24 L/min pendant 15 minutes puis 36 L/min pendant 10 minutes. Quel volume total est passé?
 
-- **A.** 100,0 m³
-- **B.** 6,0 m³
-- **C.** 6 000,0 m³
-- **D.** 0,1 m³
+- **A.** 360 L
+- **B.** 720 L
+- **C.** 1 500 L
+- **D.** 750 L
 
-**Réponse : B. 6,0 m³**
+**Réponse : B. 720 L**
 
-Volume (m³) = débit x minutes x 60 / 1 000. On remplace par les valeurs données : 4 × 25 × 60 ÷ 1000 = 6,0 m³. On arrondit seulement le résultat final à 1 décimale(s). Le résultat suppose les conditions énoncées dans la question.
+Volume (L) = débit de la première période × durée + débit de la seconde période × durée. On remplace par les valeurs données : 24 × 15+36 × 10 = 720 L. On arrondit seulement le résultat final à 0 décimale(s). Le résultat suppose les conditions énoncées dans la question.
 
 ### 238 : Pression (easy)
 
-Une pression de 300 kPa correspond à quelle hauteur d'eau?
+Un manomètre affiche 300 kPa pour une pression statique visée de 360 kPa. À combien de mètres d'eau correspond l'écart si 1 m d'eau vaut 9,81 kPa?
 
-- **A.** 30,6 m
-- **B.** 3,1 m
-- **C.** 30,0 m
-- **D.** 2 943,0 m
+- **A.** 6,1 m
+- **B.** 588,6 m
+- **C.** 30,6 m
+- **D.** 36,7 m
 
-**Réponse : A. 30,6 m**
+**Réponse : A. 6,1 m**
 
-Hauteur (m) = pression / 9,81. On remplace par les valeurs données : 300 ÷ 9.81 = 30,6 m. On arrondit seulement le résultat final à 1 décimale(s). Le résultat suppose les conditions énoncées dans la question.
+Hauteur manquante (m) = (pression visée - pression mesurée) / 9,81. On remplace par les valeurs données : (360-300) ÷ 9.81 = 6,1 m. On arrondit seulement le résultat final à 1 décimale(s). Le résultat suppose les conditions énoncées dans la question.
 
 ### 239 : Pression (easy)
 
@@ -3139,16 +3139,16 @@ Pression = pression à la pompe - dénivelé x 9,81. On remplace par les valeurs
 
 ### 242 : Consommation et fuites (easy)
 
-Un réseau dessert 45 résidences qui consomment 0,8 m³ par jour chacune. Quelle production faut-il par jour?
+L'index du compteur en aval du réacteur UV passe de 1 260,8 à 1 279,4 m³ en une journée. Combien de litres ont été distribués?
 
-- **A.** 360 m³/j
-- **B.** 56 m³/j
-- **C.** 36 m³/j
-- **D.** 4 m³/j
+- **A.** 26 000 L
+- **B.** 1 860 L
+- **C.** 18 600 L
+- **D.** 186 000 L
 
-**Réponse : C. 36 m³/j**
+**Réponse : C. 18 600 L**
 
-Production = résidences x consommation. On remplace par les valeurs données : 45 × 0.8 = 36 m³/j. On arrondit seulement le résultat final à 0 décimale(s). Le résultat suppose les conditions énoncées dans la question.
+Volume (L) = différence des index (m³) × 1 000. On remplace par les valeurs données : (1279.4-1260.8) × 1000 = 18 600 L. On arrondit seulement le résultat final à 0 décimale(s). Le résultat suppose les conditions énoncées dans la question.
 
 ### 243 : Consommation et fuites (medium)
 

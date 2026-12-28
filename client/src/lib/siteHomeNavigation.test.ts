@@ -112,6 +112,24 @@ describe("logo home navigation", () => {
     expect(html).toContain(language === "fr" ? 'aria-label="Accueil Echelon Institute"' : 'aria-label="Echelon Institute home"');
   });
 
+  it.each(["/teams", "/municipal-solutions", "/partnerships", "/team/login"])("keeps Canadian employer footer %s away from individual offers", path => {
+    for (const language of ["en", "fr"] as const) {
+      state.language = language;
+      location("echeloninstitute.ca", path);
+      const html = renderToStaticMarkup(createElement(SiteFooter));
+      expect(html).not.toMatch(/href="[^\"]*(?:\/pricing|#find-course|\/quebec|#course-prices)/);
+      expect(html).toContain('href="/teams"');
+      expect(html).toContain('href="/municipal-solutions"');
+    }
+  });
+
+  it("honors explicit employer context without hiding ordinary learner discovery", () => {
+    state.language = "fr";
+    location("echeloninstitute.ca", "/about");
+    expect(renderToStaticMarkup(createElement(SiteFooter, { currentPath: "/teams" }))).not.toContain('/quebec#qc-certificats');
+    expect(renderToStaticMarkup(createElement(SiteFooter))).toContain('/quebec#qc-certificats');
+  });
+
   it.each([
     ["echeloninstitute.ca", "/us/courses", "/us"],
     ["echeloninstitute.ca", "/us/teams", "/us"],

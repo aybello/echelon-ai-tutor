@@ -58,9 +58,9 @@ La consommation monte à 410 L par personne par jour en été pour 850 personnes
 @Captage et pompage d'eau souterraine|GUIDEOUCA|Pression et hauteur
 Le niveau dynamique est à 24 m sous le sol et le réservoir est 9 m au-dessus du sol. Quelle hauteur géométrique la pompe doit-elle vaincre, sans les pertes?|Hauteur = profondeur du niveau dynamique + hauteur du réservoir|24+9|m|0|15, 216, 9|m
 @Pompage de l'eau potable dans le réseau|GUIDEOUCA|Pression et hauteur
-Une pression de 380 kPa correspond à quelle hauteur d'eau?|Hauteur (m) = pression / 9,81|380/9.81|m|1|3728, 38, 3.9|e
+Sur une conduite à l'arrêt, la pression au point bas est de 380 kPa et celle au point haut de 282 kPa. Quel dénivelé sépare les deux manomètres si 1 m d'eau correspond à 9,81 kPa?|Dénivelé (m) = (pression en bas - pression en haut) / 9,81|(380-282)/9.81|m|1|38.7, 28.7, 67.5|e
 Une maison est 14 m plus haut que le poste de pompage. La pression au poste est de 450 kPa. Quelle pression statique théorique a la maison?|Pression = pression au poste - dénivelé x 9,81|450-14*9.81|kPa|0|587, 436, 46|m
-La pression de refoulement est de 480 kPa et l'aspiration de 20 kPa. Quelle hauteur la pompe fournit-elle?|Hauteur (m) = (refoulement - aspiration) / 9,81|(480-20)/9.81|m|1|50.9, 46, 460|m
+La pression de refoulement est de 480 kPa et l'aspiration de 20 kPa. Les prises sont à la même altitude et les vitesses y sont égales. Quelle hauteur la pompe fournit-elle pour l'eau (9,81 kPa/m)?|Hauteur (m) = (refoulement - aspiration) / 9,81|(480-20)/9.81|m|1|50.9, 46, 460|m
 Il faut 280 kPa à une maison située 18 m plus haut que le poste. Quelle pression minimale faut-il au poste, sans les pertes?|Pression au poste = pression voulue + dénivelé x 9,81|280+18*9.81|kPa|0|103, 298, 2747|h
 @Pompage de l'eau potable dans le réseau|GUIDEOUCA|Débits et volumes
 Un compteur de poste indique 315 m³ en 24 heures. Quel est le débit moyen en L/s?|Débit (L/s) = volume x 1 000 / 86 400|315*1000/86400|L/s|2|13.13, 0.36, 315|m

@@ -98,5 +98,5 @@ export function useQcAccess(examType: string, enabled: boolean, accountId: numbe
   }), [studyScope]);
 
   const credentialKey = JSON.stringify([examType, accountId ?? null, scope?.tokenVersion, scope?.hint]);
-  return { proof, actorRef, studyScope, credentialKey, accessToken: scope?.token, tokenVersion: scope?.tokenVersion, denied: settled && !owner };
+  return { retry: check.refetch, isError: check.isError, proof, actorRef, studyScope, credentialKey, accessToken: scope?.token, tokenVersion: scope?.tokenVersion, denied: settled && !owner };
 }

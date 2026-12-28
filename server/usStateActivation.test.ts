@@ -68,14 +68,14 @@ describe("owner-authorized US state practice activation", () => {
     expect(courses.filter(course => signed.includes(course.courseKey))).toHaveLength(2);
     // Original SQL bank cohort, including Ontario Limited System Surface Water.
     expect(courses.filter(course => course.examFamily !== "qc-state" && !signed.includes(course.courseKey))).toHaveLength(179);
-    expect(quebec.map(course => course.courseKey).sort()).toEqual(["qc-opa", "qc-ord"]);
-    expect(new Set(courses.map(course => course.courseKey)).size).toBe(183);
+    expect(quebec.map(course => course.courseKey).sort()).toEqual(["qc-ocare", "qc-ocare-uv", "qc-odci", "qc-opa", "qc-ord", "qc-oschv", "qc-ost", "qc-otufd", "qc-otund", "qc-ouca"]);
+    expect(new Set(courses.map(course => course.courseKey)).size).toBe(191);
     for (const course of quebec) {
       expect(course.isActive).toBe(true);
       expect(activeKeys).toContain(course.courseKey);
     }
-    // Two signed passes and 181 SQL courses.
-    expect(activeKeys).toHaveLength(183);
+    // Two signed passes and 189 SQL courses.
+    expect(activeKeys).toHaveLength(191);
     const previousCohort = activeKeys.filter(key => !signed.includes(key) && !key.startsWith("qc-") && key !== "limited-surface-water");
     expect(previousCohort).toHaveLength(178);
     expect(previousCohort.filter(key => key !== "electrician-309a")).toHaveLength(177);

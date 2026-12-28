@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-17-ocare-v1-250-candidate",
+  "version": "2026-12-27-ocare-v2-250-candidate",
   "status": "validated-local-candidate-not-imported",
   "bankKey": "qc-ocare-captage-reseau-elementaires",
   "province": "QC",
@@ -16,7 +16,7 @@
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 50,
-  "sha256": "6a56149fde45864c4a122534d743897aa0f214c55242ea0c1b342acf60ec0c83",
+  "sha256": "bfc65090267734860ef0ed726ee3e946bc6393aecf7b75f687142fc9a6dceb9d",
   "modules": {
     "Aspects réglementaires": 32,
     "Prélèvements d'échantillons": 48,
@@ -27,8 +27,8 @@
   },
   "difficulty": {
     "easy": 95,
-    "medium": 109,
-    "hard": 46
+    "medium": 110,
+    "hard": 45
   },
   "topics": {
     "Cadre réglementaire": 7,
@@ -86,8 +86,8 @@
     ],
     "answerCues": {
       "conceptualCount": 200,
-      "longestRate": 0.235,
-      "shortestRate": 0.045,
+      "longestRate": 0.255,
+      "shortestRate": 0.04,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

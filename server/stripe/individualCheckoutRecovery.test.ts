@@ -8,7 +8,7 @@ function optionsFor(key: string) {
 }
 
 describe("new individual checkout recovery options", () => {
-  it.each(["qc-opa", "qc-ord", "tx-water-a"])("omits Stripe recovery for %s", key => {
+  it.each(["qc-opa", "qc-ord", "qc-ost", "qc-otufd", "qc-otund", "qc-oschv", "qc-ouca", "qc-odci", "qc-ocare", "qc-ocare-uv", "tx-water-a"])("omits Stripe recovery for %s", key => {
     expect(optionsFor(key)).toStrictEqual({});
   });
 

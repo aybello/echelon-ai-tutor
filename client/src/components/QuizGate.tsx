@@ -1,3 +1,4 @@
+import { quebecPracticeNote } from "@shared/quebecBanks";
 import { waterPracticeContext } from "@shared/usWaterPractice";
 import { currentSiteLanguage } from "@/lib/siteLanguage";
 import { useState, useEffect, useRef, useCallback } from "react";
@@ -147,6 +148,7 @@ export default function QuizGate({
   });
   const diagnostic = diagnosticAvailable ? buildPreviewDiagnostic(history, questionsAnswered, locale) : null;
 
+  const certificateNote = quebecPracticeNote(productKey ?? "");
   const referral = useReferralCheckout(otherSite ? undefined : productKey, locale === "fr", us);
   const createCheckout = trpc.stripe.createCheckoutSession.useMutation({
     onSuccess: data => {
@@ -342,6 +344,7 @@ export default function QuizGate({
                     {t("access.continueWithPass", { price: offer.priceLabel })}
                   </a>
                 ) : <>
+                {certificateNote && <p lang="fr" className="mb-3 text-sm">{certificateNote}</p>}
                 {referral.notice}
                 <button
                     onClick={handleCheckout}

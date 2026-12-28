@@ -188,16 +188,16 @@ La déclaration du responsable doit être mise à jour dans les 30 jours suivant
 
 ### 15 : Programme d'échantillonnage (medium)
 
-Qui doit prélever les échantillons dans une installation municipale de distribution desservant des résidences?
+Une municipalité dessert des résidences. Qui, parmi son personnel, doit effectuer les prélèvements réglementaires de routine dans le réseau?
 
-- **A.** Tout employé municipal disponible, peu importe sa formation
-- **B.** Une personne reconnue compétente ou supervisée par une telle personne
-- **C.** Le livreur du laboratoire accrédité, lors de sa tournée de ramassage
-- **D.** Le citoyen chez qui l'échantillon est prélevé, selon les directives écrites
+- **A.** Un stagiaire non qualifié sous supervision immédiate
+- **B.** Un employé reconnu compétent pour cette installation
+- **C.** Un technicien municipal formé à l'entretien des vannes
+- **D.** Un employé qui conduit les flacons au laboratoire
 
-**Réponse : B. Une personne reconnue compétente ou supervisée par une telle personne**
+**Réponse : B. Un employé reconnu compétent pour cette installation**
 
-Le prélèvement et les mesures sur place sont des tâches d'opération. Ils doivent être faits par une personne reconnue compétente ou sous sa supervision.
+Pour les prélèvements de routine d'un réseau municipal desservant au moins une résidence, l'employé municipal doit être reconnu compétent. La supervision immédiate prévue pour certains travaux sur une conduite ne suffit pas ici.
 
 ### 16 : Programme d'échantillonnage (easy)
 
@@ -2450,7 +2450,7 @@ Volume (m³) = heures x 3 600 x débit (L/s) / 1 000. On remplace par les valeur
 
 ### 189 : Pression et hauteur (medium)
 
-La pression de refoulement d'une pompe est de 590 kPa et la pression d'aspiration de 70 kPa. Quelle hauteur la pompe fournit-elle?
+La pression de refoulement d'une pompe est de 590 kPa et la pression d'aspiration de 70 kPa. Les prises sont à la même altitude et les vitesses y sont égales. Quelle hauteur la pompe fournit-elle pour l'eau (9,81 kPa/m)?
 
 - **A.** 53,0 m
 - **B.** 520,0 m
@@ -2970,7 +2970,7 @@ Volume concentré = concentration visée x volume visé / concentration du produ
 
 ### 229 : Dilution et autonomie (hard)
 
-Combien d'eau faut-il ajouter au produit concentré de la question précédente pour obtenir les 150 L de solution?
+Pour un calcul de dilution, les volumes sont additifs et les concentrations sont exprimées en masse par volume. Combien de litres d'eau faut-il ajouter à une solution à 50 % pour obtenir 150 L de solution à 5 %?
 
 - **A.** 15 L
 - **B.** 135 L
@@ -2979,7 +2979,7 @@ Combien d'eau faut-il ajouter au produit concentré de la question précédente 
 
 **Réponse : B. 135 L**
 
-Eau (L) = volume visé - volume de concentré. On remplace par les valeurs données : 150-5 × 150 ÷ 50 = 135 L. On arrondit seulement le résultat final à 0 décimale(s). Le résultat suppose les conditions énoncées dans la question.
+Volume d'eau (L) = volume final - (concentration visée × volume final / concentration initiale). On remplace par les valeurs données : 150-5 × 150 ÷ 50 = 135 L. On arrondit seulement le résultat final à 0 décimale(s). Le résultat suppose les conditions énoncées dans la question.
 
 ### 230 : Dilution et autonomie (medium)
 

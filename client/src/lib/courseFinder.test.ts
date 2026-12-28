@@ -87,9 +87,11 @@ describe("Québec in the course finder", () => {
   it("lists Québec and only its own active French certificates", () => {
     expect(FINDER_PROVINCES).toContainEqual({ id: "qc", label: "Québec" });
     const courses = getFinderCourses("qc", "water-distribution");
-    expect(courses.map(course => course.courseKey).sort()).toEqual(["qc-opa", "qc-ord"]);
+    expect(courses.map(course => course.courseKey).sort()).toEqual(["qc-ocare", "qc-ocare-uv", "qc-odci", "qc-opa", "qc-ord"]);
     expect(courses.every(course => course.examFamily === "qc-state" && course.isActive)).toBe(true);
-    for (const track of ["water-treatment", "wastewater-treatment", "wastewater-collection", "water-quality"]) expect(getFinderCourses("qc", track)).toEqual([]);
+    expect(getFinderCourses("qc", "water-treatment").map(course => course.courseKey).sort())
+      .toEqual(["qc-oschv", "qc-ost", "qc-otufd", "qc-otund", "qc-ouca"]);
+    for (const track of ["wastewater-treatment", "wastewater-collection", "water-quality"]) expect(getFinderCourses("qc", track)).toEqual([]);
     for (const province of ["on", "bc", "ab", "sk", "mb", "ns"]) expect(getFinderCourses(province, "water-distribution").some(course => course.examFamily === "qc-state")).toBe(false);
   });
 });

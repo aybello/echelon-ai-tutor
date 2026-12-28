@@ -266,16 +266,16 @@ Lorsque l'eau est désinfectée, la reprise inclut le désinfectant résiduel po
 
 ### 21 : Non-conformité (hard)
 
-Qu'est-ce qui démontre le retour à la conformité après une contamination bactériologique?
+Quel résultat bactériologique faut-il obtenir dans les échantillons de reprise exigés par l'article 39 du RQEP?
 
-- **A.** Un chlore libre plus élevé à la livraison suivante
-- **B.** Une semaine sans plainte des usagers livrés par la citerne et une eau claire à chaque livraison
-- **C.** L'absence de coliformes totaux sur deux jours espacés de moins de 72 heures
-- **D.** Un seul échantillon sans E. coli le lendemain matin
+- **A.** Absence de coliformes fécaux, même si des coliformes totaux persistent dans l'eau
+- **B.** Baisse du nombre de coliformes totaux par rapport au premier résultat non conforme
+- **C.** Absence de coliformes totaux et respect des autres critères bactériologiques analysés
+- **D.** Une seule analyse conforme, quel que soit le résultat des autres prélèvements
 
-**Réponse : C. L'absence de coliformes totaux sur deux jours espacés de moins de 72 heures**
+**Réponse : C. Absence de coliformes totaux et respect des autres critères bactériologiques analysés**
 
-Il faut deux jours d'échantillonnage sans coliformes totaux, espacés de moins de 72 heures, et la recherche de la cause probable.
+Les analyses de reprise doivent confirmer l'absence de coliformes totaux et la conformité des autres bactéries analysées. Les exigences supplémentaires de l'article 39 du RQEP s'appliquent selon le réseau.
 
 ### 22 : Chlore résiduel (hard)
 
@@ -342,18 +342,18 @@ Un sachet de réactif est périmé. Que fait le préposé?
 
 Un réactif périmé peut donner une lecture fausse. On utilise un réactif valide et on retire le sachet périmé.
 
-### 27 : Registre et responsabilités (easy)
+### 27 : Registre et responsabilités (medium)
 
-Que doit faire le préposé avec le registre exigé par le Règlement lors d'une livraison?
+Au sud du 55e parallèle, que doit contenir le registre prévu à l'article 28 du RQEP pour le chlore résiduel libre à la sortie d'une citerne?
 
-- **A.** Le laisser dans la citerne pendant la tournée
-- **B.** Le remplir seulement à la fin du mois
-- **C.** Le remettre à l'usager sans le remplir
-- **D.** Le remplir et le faire signer selon la procédure
+- **A.** Date, résultat, heure de retour et nom du responsable de la flotte
+- **B.** Adresse de livraison, horaire, facture et couleur de l'eau livrée
+- **C.** Date, kilométrage du camion, volume et signature du propriétaire
+- **D.** Date, résultat, provenance de l'eau et nom de la personne qui mesure
 
-**Réponse : D. Le remplir et le faire signer selon la procédure**
+**Réponse : D. Date, résultat, provenance de l'eau et nom de la personne qui mesure**
 
-Le guide demande de remplir le registre exigé par le Règlement et de le faire signer lors du service de l'eau.
+L'article 28 exige la traçabilité des mesures de chlore résiduel libre. La date, les résultats, la provenance de l'eau et le nom des personnes ayant effectué les mesures doivent être consignés.
 
 ### 28 : Registre et responsabilités (medium)
 
@@ -375,24 +375,24 @@ Pourquoi le chlore mesuré à la livraison est-il inscrit au registre?
 - **A.** Pour remplacer la signature de l'usager
 - **B.** Pour connaître le kilométrage du véhicule
 - **C.** Pour calculer la consommation d'eau de l'usager et la facturer à la fin du mois suivant la livraison
-- **D.** Pour démontrer que l'eau était désinfectée au moment de la livraison
+- **D.** Pour conserver une trace du résiduel au moment de la mesure
 
-**Réponse : D. Pour démontrer que l'eau était désinfectée au moment de la livraison**
+**Réponse : D. Pour conserver une trace du résiduel au moment de la mesure**
 
-La mesure inscrite prouve la qualité de l'eau livrée et sert à retracer un problème éventuel.
+La mesure consignée aide à repérer les écarts. Elle ne prouve pas, à elle seule, que l'eau respecte toutes les normes de qualité.
 
 ### 30 : Registre et responsabilités (medium)
 
-Qui peut effectuer la livraison d'eau potable par véhicule-citerne?
+Qui peut assurer la livraison d'eau potable avec un véhicule-citerne municipal qui dessert des résidences?
 
 - **A.** Tout chauffeur titulaire d'un permis de conduire
-- **B.** Une personne qualifiée selon le certificat requis ou supervisée selon la règle
+- **B.** Une personne reconnue compétente pour la livraison par citerne
 - **C.** L'usager qui reçoit l'eau, avec son propre camion et son propre boyau, sans certificat de qualification obligatoire
 - **D.** N'importe quel employé de la municipalité
 
-**Réponse : B. Une personne qualifiée selon le certificat requis ou supervisée selon la règle**
+**Réponse : B. Une personne reconnue compétente pour la livraison par citerne**
 
-La distribution d'eau potable par véhicule-citerne est encadrée par un certificat de qualification obligatoire.
+L'article 44 du RQEP exige une personne reconnue compétente pour les livraisons d'une citerne municipale desservant au moins une résidence.
 
 ### 31 : Registre et responsabilités (easy)
 
@@ -1917,7 +1917,7 @@ Le guide prévoit le rangement pour éviter que les pièces se salissent ou se p
 
 ### 148 : Après la livraison (easy)
 
-Que doit-on faire avec le registre exigé par le Règlement à la fin de la livraison?
+La procédure locale exige un bon de livraison signé par l'usager. Que doit faire le préposé à la fin de la livraison?
 
 - **A.** Le remplir le mois suivant
 - **B.** Le jeter après la tournée
@@ -1926,11 +1926,11 @@ Que doit-on faire avec le registre exigé par le Règlement à la fin de la livr
 
 **Réponse : C. Le remplir et le faire signer**
 
-Le guide demande de remplir le registre exigé par le Règlement et de le faire signer.
+Le bon signé atteste la livraison prévue par cette procédure. Il ne remplace pas le registre réglementaire des mesures du chlore.
 
 ### 149 : Après la livraison (medium)
 
-Pourquoi le registre de livraison est-il signé par la personne qui reçoit l'eau?
+Lorsque la procédure locale prévoit une signature, pourquoi la personne qui reçoit l'eau signe-t-elle le bon de livraison?
 
 - **A.** Pour autoriser le préposé à conduire le véhicule de la municipalité
 - **B.** Pour confirmer la livraison et ses renseignements
@@ -2476,7 +2476,7 @@ Volume concentré = concentration visée x volume / concentration du produit. On
 
 ### 191 : Solutions désinfectantes (hard)
 
-Combien d'eau faut-il ajouter à l'hypochlorite de la question précédente pour obtenir les 20 L?
+Pour un calcul de dilution, les volumes sont additifs et les concentrations sont exprimées en masse par volume. Combien de litres d'eau faut-il ajouter à une solution à 12 % pour obtenir 20 L de solution à 0,5 %?
 
 - **A.** 20,83 L
 - **B.** 19,17 L
@@ -2485,7 +2485,7 @@ Combien d'eau faut-il ajouter à l'hypochlorite de la question précédente pour
 
 **Réponse : B. 19,17 L**
 
-Eau = volume visé - volume concentré. On remplace par les valeurs données : 20-0.5 × 20 ÷ 12 = 19,17 L. On arrondit seulement le résultat final à 2 décimale(s). Le résultat suppose les conditions énoncées dans la question.
+Volume d'eau (L) = volume final - (concentration visée × volume final / concentration initiale). On remplace par les valeurs données : 20-0.5 × 20 ÷ 12 = 19,17 L. On arrondit seulement le résultat final à 2 décimale(s). Le résultat suppose les conditions énoncées dans la question.
 
 ### 192 : Solutions désinfectantes (medium)
 
@@ -3087,16 +3087,16 @@ C = (C1 x V1 + C2 x V2) / (V1 + V2). On remplace par les valeurs données : (0.8
 
 ### 238 : Temps de tournée (medium)
 
-Chaque livraison prend 12 minutes et le déplacement entre deux résidences 6 minutes. Combien de minutes faut-il pour 15 résidences?
+Une tournée commence à l'arrivée à la première résidence et se termine à la fin de la dernière livraison. Il y a 15 résidences, 12 minutes de livraison par résidence et 6 minutes entre deux résidences. Quelle est la durée totale en minutes?
 
-- **A.** 33 min
-- **B.** 270 min
+- **A.** 276 min
+- **B.** 264 min
 - **C.** 180 min
-- **D.** 90 min
+- **D.** 270 min
 
-**Réponse : B. 270 min**
+**Réponse : B. 264 min**
 
-Temps = résidences x (livraison + déplacement). On remplace par les valeurs données : 15 × (12+6) = 270 min. On arrondit seulement le résultat final à 0 décimale(s). Le résultat suppose les conditions énoncées dans la question.
+Temps (min) = nombre de livraisons × durée par livraison + (nombre de livraisons - 1) × temps par trajet. On remplace par les valeurs données : 15 × 12+(15-1) × 6 = 264 min. On arrondit seulement le résultat final à 0 décimale(s). Le résultat suppose les conditions énoncées dans la question.
 
 ### 239 : Temps de tournée (easy)
 

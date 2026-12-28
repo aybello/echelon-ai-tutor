@@ -2,13 +2,13 @@
  "Échantillonnage selon le Règlement": {"title": "Échantillonnage selon le Règlement", "intro": "Ce module couvre les prélèvements de la station et du réseau, les paramètres consignés au registre officiel, les normes du Règlement et la conduite à tenir lors d'un dépassement.",
   "keyPoints": [
    {"heading": "À la station", "body": "Les points de prélèvement en continu sont placés dans un écoulement représentatif, avec une ligne courte. Le registre officiel reçoit le chlore résiduel, le pH, la température, le débit d'eau traitée et la turbidité selon la fréquence prévue."},
-   {"heading": "Dans le réseau", "body": "Le minimum mensuel est de 8 échantillons de 1 001 à 8 000 personnes et de 1 par 1 000 personnes de 8 001 à 100 000. Au moins 50 % sont prélevés aux extrémités. Le chlore libre se mesure sur place à chaque prélèvement."},
+   {"heading": "Dans le réseau", "body": "De 1 001 à 8 000 personnes, le minimum mensuel est de 8 échantillons bactériologiques. De 8 001 à 100 000, il est de 1 par 1 000 personnes. Au-delà, on ajoute à 100 échantillons un prélèvement par tranche de 10 000 personnes supplémentaires. Si plusieurs bâtiments sont desservis, au moins 50 % des échantillons prescrits viennent des extrémités. En eau chlorée, on mesure le chlore résiduel libre sur place."},
    {"heading": "Normes", "body": "Turbidité de l'eau distribuée : 5 UTN, à distinguer des critères plus sévères à la sortie des filtres. Trihalométhanes totaux : 80 µg/L. Avec 21 échantillons ou plus sur 30 jours, au moins 90 % doivent être exempts de coliformes totaux."},
    {"heading": "Dépassements", "body": "E. coli ou coliformes fécaux : avis immédiat de faire bouillir l'eau au moins une minute, y compris pour se brosser les dents. Reprise bactériologique selon la population (1 par 1 000 personnes par jour de 5 001 à 20 000). Turbidité : 1 échantillon par jour pendant deux jours. THM et plomb : démontrer au ministère l'efficacité des mesures."},
    {"heading": "Contrôle du procédé", "body": "On suit l'eau brute, l'eau décantée et l'eau filtrée. Après une pluie ou une fonte, on mesure plus souvent et on ajuste la coagulation par essai de jarres."}
   ],
   "examTips": ["5 UTN dans le réseau n'est pas un critère de filtration.", "La température entre dans le calcul de la désinfection : consignez-la."],
-  "formulaHint": "Échantillons (8 001 à 100 000) = population / 1 000 ; extrémités = 50 % ; positifs permis = nombre x 0,10"},
+  "formulaHint": "Échantillons (8 001 à 100 000) = population / 1 000 ; extrémités = 50 % ; pour 21 échantillons ou plus sur 30 jours, au moins 90 % doivent être exempts de coliformes totaux"},
  "Contrôle de l'opération de la station": {"title": "Contrôle de l'opération de la station", "intro": "L'opérateur recueille et interprète les indicateurs de la station pour régler la production, prévenir la dégradation de l'eau et planifier l'entretien.",
   "keyPoints": [
    {"heading": "Régler la production", "body": "On tient compte de la demande prévue, du volume en réserve, de la qualité de l'eau et des saisons. Les changements de débit se font graduellement pour ne pas perturber la décantation et les filtres."},
@@ -45,7 +45,7 @@
   "formulaHint": "Temps de séjour = volume / débit ; charge (m/h) = débit (m³/h) / surface (m²) ; rendement (%) = (entrée - sortie) / entrée x 100"},
  "Filtration et lavage des filtres": {"title": "Filtration et lavage des filtres", "intro": "La filtration retient les flocs fins et une partie des parasites résistants au chlore. Elle peut être granulaire ou membranaire.",
   "keyPoints": [
-   {"heading": "Filtration granulaire", "body": "La turbidité de chaque filtre est l'indicateur principal. On remet un filtre en service graduellement et on peut rejeter le premier filtrat. Une perte de charge négative libère de l'air dans le média."},
+   {"heading": "Filtration granulaire", "body": "La turbidité de chaque filtre est l'indicateur principal. On remet un filtre en service graduellement et on peut rejeter le premier filtrat. Une pression manométrique négative peut libérer de l'air dissous dans le média."},
    {"heading": "Lavage", "body": "Détassage à l'air, puis rinçage à contre-courant avec de l'eau traitée. On vérifie l'expansion : de l'anthracite dans les goulottes signale un débit trop fort. On lave les filtres à tour de rôle."},
    {"heading": "Membranes", "body": "L'ultrafiltration retient les particules à la surface de pores très fins. Une hausse de la pression transmembranaire signale un encrassement; le nettoyage acide ou caustique rétablit la perméabilité. Une préfiltration protège les fibres."},
    {"heading": "Intégrité", "body": "Avec des crédits d'enlèvement, l'intégrité est suivie, par exemple par un essai de maintien de pression : une chute trop rapide signale une brèche."}

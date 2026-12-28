@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-17-ost-v1-250-candidate",
+  "version": "2026-12-27-ost-v2-250-candidate",
   "status": "validated-local-candidate-not-imported",
   "bankKey": "qc-ost-eau-surface",
   "province": "QC",
@@ -16,7 +16,7 @@
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 75,
-  "sha256": "2b029675ccffa0c4d3e46d2f07408864539fbf497fe908be2f0071febe6db922",
+  "sha256": "7e7e7d93d5c9c1a1629724cb932f3bcd9fe1e2e9c21e07e01ef4e1f34cfc1e96",
   "modules": {
     "Échantillonnage selon le Règlement": 25,
     "Contrôle de l'opération de la station": 15,
@@ -113,7 +113,7 @@
     "answerCues": {
       "conceptualCount": 175,
       "longestRate": 0.3485714285714286,
-      "shortestRate": 0.05714285714285714,
+      "shortestRate": 0.05142857142857143,
       "longTells": [],
       "shortTells": [],
       "qualifierTells": []

@@ -4,8 +4,8 @@
    {"heading": "Prélever à la sortie de la citerne", "body": "Au sud, les prélèvements obligatoires se font à la sortie de la citerne, lors de la livraison. On fait couler l'eau, on désinfecte le raccord, on ouvre le flacon stérile au dernier moment et on applique la méthode réglementaire, adaptée à l'équipement."},
    {"heading": "Conserver et transmettre", "body": "Glacière sans congélation, formulaire du laboratoire rempli sur place et tournée planifiée selon l'horaire du laboratoire. Un échantillon hors délai est repris. Au nord, le guide mentionne la méthode Colilert pour les communautés inuites et cries."},
    {"heading": "Chlore libre et total", "body": "On mesure le chlore libre et total chaque fois qu'une nouvelle source est utilisée dans la journée. On vérifie l'analyseur et on utilise le bon réactif, non périmé. La différence entre le total et le libre donne le chlore combiné."},
-   {"heading": "Normes et non-conformité", "body": "Aucun E. coli; au plus 10 coliformes totaux par 100 mL en dénombrement; turbidité 5 UTN; THM 80 µg/L; chloramines 3,0 mg/L. Avec E. coli, les usagers sont avisés de faire bouillir l'eau. La citerne est nettoyée et désinfectée avant de reprendre, et le retour à la conformité exige deux jours sans coliformes totaux."},
-   {"heading": "Registre", "body": "Le registre exigé par le Règlement est rempli et signé à la livraison. Il contient notamment la source, le volume et le chlore mesuré, ce qui permet de retracer chaque livraison."}
+   {"heading": "Normes et non-conformité", "body": "L'eau de la citerne doit conserver en tout temps au moins 0,2 mg/L de chlore résiduel libre (article 27). En présence d'E. coli, le responsable avise immédiatement les usagers concernés de faire bouillir l'eau au moins une minute avant de la consommer. Les analyses de reprise doivent confirmer l'absence de coliformes totaux et la conformité des autres bactéries analysées. Les exigences supplémentaires de l'article 39 du RQEP s'appliquent selon le réseau."},
+   {"heading": "Registre", "body": "Au sud du 55e parallèle, l'article 28 du RQEP impose à la sortie de la citerne au moins une mesure quotidienne du chlore résiduel libre. Consignez la date, le résultat, la provenance de l'eau et le nom de la personne qui mesure. Conservez ces données au moins cinq ans. Un bon de livraison signé selon la procédure locale remplit une autre fonction."}
   ],
   "examTips": ["Prélèvement avant de connecter le boyau au réservoir de l'usager.", "Nouvelle source dans la journée = nouvelle mesure de chlore libre et total."],
   "formulaHint": "Chlore combiné = total - libre ; perte (%) = (départ - arrivée) / départ x 100"},
@@ -28,11 +28,11 @@
   ],
   "examTips": ["Masse (g) = dose (mg/L) x volume (L) / 1 000.", "Hypochlorite affaibli = dose réelle plus faible."],
   "formulaHint": "Masse (g) = mg/L x L / 1 000 ; volume (mL) = g / (g/L) x 1 000 ; temps (min) = L / (L/s) / 60"},
- "Service de l'eau potable par citerne": {"title": "Service de l'eau potable par citerne", "intro": "La livraison est la dernière étape : l'eau doit arriver potable dans le réservoir de l'usager, avec un registre signé qui en témoigne.",
+ "Service de l'eau potable par citerne": {"title": "Service de l'eau potable par citerne", "intro": "La livraison est la dernière étape : l'eau doit arriver potable dans le réservoir de l'usager, avec une trace des contrôles effectués.",
   "keyPoints": [
    {"heading": "Avant de livrer", "body": "On règle les vannes, on mesure le chlore libre et total à la sortie de la citerne, on désinfecte les raccords de la citerne et du réservoir, on prélève à la sortie de la citerne au besoin, puis on connecte le boyau propre."},
    {"heading": "Réservoir récepteur", "body": "Béton, plastique, acier inoxydable ou puits de surface : on vérifie son état et on ne livre pas dans un réservoir souillé, fissuré ou ouvert. Le couvercle est remis en place après la livraison."},
-   {"heading": "Vidange et fin de livraison", "body": "Vidange sanitaire et sans débordement, pompe arrêtée avant de retirer le boyau, raccords et couvercles nettoyés et désinfectés, outils rangés, registre rempli et signé."},
+   {"heading": "Vidange et fin de livraison", "body": "Vidange sanitaire et sans débordement, pompe arrêtée avant de retirer le boyau, raccords et couvercles nettoyés et désinfectés, outils rangés, registre rempli et bon signé si la procédure locale le prévoit."},
    {"heading": "Nord du Québec", "body": "Au nord du 55e parallèle, la citerne remplit les réservoirs individuels de chaque résidence. Le gel complique l'équipement et les livraisons doivent être assez fréquentes pour la capacité des réservoirs."},
    {"heading": "Plaintes et situations particulières", "body": "On consulte le registre et on informe le responsable lors d'une plainte. Un fort goût de chlore suggère un surdosage. Pendant un avis d'ébullition, on remplit à une source conforme."}
   ],

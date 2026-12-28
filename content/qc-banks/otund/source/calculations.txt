@@ -15,7 +15,7 @@ Le réseau a besoin de 980 m³ par jour. Un puits fournit 13 L/s. Combien d'heur
 Deux puits produisent respectivement 9 L/s et 14 L/s. Ils pompent ensemble pendant 12 heures. Quel volume total produisent-ils?|Volume (m³) = (débit 1 + débit 2) x temps (s) / 1 000|(9+14)*12*3600/1000|m³|0|276, 605, 1987|m
 Les heures de marche d'une pompe de puits passent de 18 412 h à 18 630 h en un mois. Elle pompe 12 L/s. Quel volume a-t-elle produit ce mois-là?|Volume (m³) = heures x 3 600 x débit (L/s) / 1 000|(18630-18412)*3600*12/1000|m³|0|2616, 218, 805|h
 @Pompage de l'eau potable dans le réseau|GUIDEOTUND|Pression et hauteur
-La pression de refoulement d'une pompe est de 590 kPa et la pression d'aspiration de 70 kPa. Quelle hauteur la pompe fournit-elle?|Hauteur (m) = (refoulement - aspiration) / 9,81|(590-70)/9.81|m|1|67.3, 60.1, 520|m
+La pression de refoulement d'une pompe est de 590 kPa et la pression d'aspiration de 70 kPa. Les prises sont à la même altitude et les vitesses y sont égales. Quelle hauteur la pompe fournit-elle pour l'eau (9,81 kPa/m)?|Hauteur (m) = (refoulement - aspiration) / 9,81|(590-70)/9.81|m|1|67.3, 60.1, 520|m
 Un réservoir surélevé a son niveau d'eau à 41 m au-dessus d'un usager. Quelle pression statique théorique a l'usager?|Pression (kPa) = hauteur (m) x 9,81|41*9.81|kPa|0|4, 41, 451|e
 Il faut maintenir 350 kPa à un point situé 12 m plus haut que le poste. Quelle pression faut-il au minimum au poste, sans tenir compte des pertes?|Pression au poste = pression voulue + dénivelé (m) x 9,81|350+12*9.81|kPa|0|232, 362, 4410|h
 @Pompage de l'eau potable dans le réseau|GUIDEOTUND|Puissance, rendement et énergie
@@ -67,7 +67,7 @@ Une station traite 35 L/s. Quel volume traite-t-elle par jour?|Volume (m³/j) = 
 Une solution doit fournir 4,5 kg/j de produit actif. Elle contient 150 g/L. Quel volume faut-il injecter par jour?|Volume (L/j) = masse (kg/j) x 1 000 / concentration (g/L)|4.5*1000/150|L/j|0|675, 3, 33|m
 @Dosage de réactifs chimiques|GUIDEOTUND|Dilution et autonomie
 On prépare 150 L de solution à 5 % à partir d'un produit à 50 %. Quel volume de produit concentré faut-il?|Volume concentré = concentration visée x volume visé / concentration du produit|5*150/50|L|0|1500, 30, 10|h
-Combien d'eau faut-il ajouter au produit concentré de la question précédente pour obtenir les 150 L de solution?|Eau (L) = volume visé - volume de concentré|150-5*150/50|L|0|15, 165, 1350|h
+Pour un calcul de dilution, les volumes sont additifs et les concentrations sont exprimées en masse par volume. Combien de litres d'eau faut-il ajouter à une solution à 50 % pour obtenir 150 L de solution à 5 %?|Volume d'eau (L) = volume final - (concentration visée × volume final / concentration initiale)|150-5*150/50|L|0|15, 165, 1350|h
 Un bac contient 320 L de solution. La pompe en consomme 0,9 L/h en marche continue. Combien de jours d'autonomie reste-t-il?|Autonomie (j) = volume (L) / (débit (L/h) x 24)|320/(0.9*24)|j|1|355.6, 288, 6.9|m
 La consommation de produit était de 6,0 kg/j pour 2 000 m³/j. Le débit monte à 2 600 m³/j à dose égale. Quelle masse faut-il par jour?|Nouvelle masse = masse initiale x (nouveau débit / débit initial)|6.0*2600/2000|kg/j|1|4.6, 8.6, 12|m
 @Désinfection et rechloration|GUIDEOTUND|Dose, demande et résiduel

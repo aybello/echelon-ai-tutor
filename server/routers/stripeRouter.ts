@@ -7,6 +7,7 @@ import { createOfferCheckout, verifiedOfferEmail } from "../stripe/referralCheck
 import { waterPracticeForCourse } from "../../shared/usWaterPractice";
 import { wastewaterStreamForProduct } from "../../shared/wastewaterPaths";
 import { hasWastewaterPass } from "../wastewaterCourses/access";
+import { quebecBank } from "../../shared/quebecBanks";
 import { identityEmail, resolveVerifiedIdentity } from "../_core/accessService";
 import { randomInt } from "node:crypto";
 import { purchaseReadCurrency } from "../purchaseCurrencySql";
@@ -142,6 +143,7 @@ export const stripeRouter = router({
   createCheckoutSession: publicProcedure
     .input(z.object({
       productKey: z.string(),
+      accessToken: z.string().max(8192).optional(),
       referralCode: z.string().regex(REFERRAL_CODE_PATTERN).optional(),
       // Optional catalogue context when the browser suppresses Referer.
       studyState: z.string().regex(/^[A-Z]{2}$/).optional(),
@@ -235,6 +237,12 @@ export const stripeRouter = router({
         }
         userEmail = email ?? input.email;
         if (await hasWastewaterPass(identity, product.key)) {
+          throw new TRPCError({ code: "CONFLICT", message: "You already have this study pass. Open your course to continue." });
+        }
+      }
+      if (quebecBank(product.key)) {
+        assertLearnerStateAllowed(ctx);
+        if (await resolveAccessForRequest(ctx, product.key, { accessToken: input.accessToken })) {
           throw new TRPCError({ code: "CONFLICT", message: "You already have this study pass. Open your course to continue." });
         }
       }

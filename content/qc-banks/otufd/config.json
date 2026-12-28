@@ -2,7 +2,7 @@
   "id": "otufd",
   "bankKey": "qc-otufd-souterraine-filtration",
   "itemPrefix": "QC-OTUFD",
-  "version": "2026-12-17-otufd-v1-250-candidate",
+  "version": "2026-12-27-otufd-v2-250-candidate",
   "province": "QC",
   "certificate": "OTUFD",
   "stream": "water-treatment",

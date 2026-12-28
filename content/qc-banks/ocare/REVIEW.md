@@ -19,16 +19,16 @@ Le Règlement sur la qualité de l'eau potable (RQEP) fixe les normes et les exi
 
 ### 2 : Cadre réglementaire (medium)
 
-Dans quelles annexes du Règlement trouve-t-on les normes de qualité?
+À quelle annexe du Règlement sur la qualité de l'eau potable l'article 3 renvoie-t-il pour les normes de qualité?
 
-- **A.** Dans le formulaire de demande d'analyse du laboratoire
-- **B.** Dans les annexes 1 et 2
-- **C.** Dans le préambule du règlement seulement
-- **D.** Dans le registre des plaintes de l'exploitant du système
+- **A.** À l'annexe 3
+- **B.** À l'annexe 1
+- **C.** À l'annexe 2
+- **D.** À l'annexe 4
 
-**Réponse : B. Dans les annexes 1 et 2**
+**Réponse : B. À l'annexe 1**
 
-Les résultats d'analyse se comparent aux normes des annexes du Règlement.
+L'annexe 1 fixe les normes de qualité. L'annexe 2 énumère des substances organiques à surveiller, sans définir leurs limites de qualité.
 
 ### 3 : Cadre réglementaire (medium)
 
@@ -110,7 +110,7 @@ Le guide d'interprétation du Règlement précise que les tâches d'opération e
 
 ### 9 : Compétence et supervision (medium)
 
-Le prélèvement d'échantillons et les mesures sur place sont-ils des tâches qui exigent la compétence reconnue?
+Une municipalité dessert des résidences. Ses employés doivent-ils être reconnus compétents pour les prélèvements de routine et les mesures réglementaires sur place?
 
 - **A.** Oui, mais seulement pendant les mois d'été
 - **B.** Non, n'importe qui peut prélever sans formation
@@ -119,11 +119,11 @@ Le prélèvement d'échantillons et les mesures sur place sont-ils des tâches q
 
 **Réponse : C. Oui, ce sont des tâches d'opération et de suivi**
 
-Le prélèvement et les mesures sur place font partie des tâches de suivi qui exigent une personne reconnue compétente.
+Pour les prélèvements de routine d'un réseau municipal desservant au moins une résidence, l'employé municipal doit être reconnu compétent. La supervision immédiate prévue pour certains travaux sur une conduite ne suffit pas ici.
 
 ### 10 : Compétence et supervision (medium)
 
-Le remplaçant de vacances d'un opérateur doit-il aussi être reconnu compétent?
+Dans un réseau municipal desservant des résidences, le remplaçant chargé du suivi courant doit-il être reconnu compétent lui aussi?
 
 - **A.** Non, s'il est membre de la famille
 - **B.** Oui, l'exigence s'applique au remplaçant
@@ -240,16 +240,16 @@ Le responsable avise le ministère et la santé publique en indiquant les mesure
 
 ### 19 : Déclaration et responsabilités (hard)
 
-Le Règlement publie-t-il un délai chiffré pour les avis du responsable au ministère après une non-conformité?
+Un laboratoire confirme la présence d'E. coli dans l'eau distribuée. Quand le responsable doit-il aviser le ministre et le directeur de santé publique des mesures prises ou prévues?
 
-- **A.** Oui, 24 heures après la réception du résultat
-- **B.** Oui, 30 jours après la réception du résultat
-- **C.** Non, pas de délai chiffré publié
-- **D.** Oui, 7 jours après la réception du résultat
+- **A.** À la fin du prochain jour ouvrable
+- **B.** Lors de son prochain bilan mensuel
+- **C.** Dès qu'il est informé du résultat
+- **D.** Après réception des analyses de reprise
 
-**Réponse : C. Non, pas de délai chiffré publié**
+**Réponse : C. Dès qu'il est informé du résultat**
 
-Les pages publiques ne donnent pas de délai chiffré pour ces avis. Il ne faut pas en inventer.
+L'article 36 du RQEP exige cet avis dès que le responsable est informé. Il doit aussi avertir immédiatement les usagers concernés et leur indiquer les mesures de protection.
 
 ### 20 : Déclaration et responsabilités (medium)
 
@@ -368,18 +368,18 @@ Quelle est la norme de l'uranium?
 
 La norme de l'uranium est de 0,020 mg/L.
 
-### 29 : Normes principales (hard)
+### 29 : Normes principales (medium)
 
-Le Règlement fixe-t-il une norme pour le fer dans les figures confirmées du ministère?
+L'opérateur consulte la liste des substances inorganiques de l'annexe 1 du RQEP. Pour quel paramètre y trouve-t-il une norme de 1,0 mg/L?
 
-- **A.** Oui, 0,03 mg/L
-- **B.** Non, le fer n'y est pas normé
-- **C.** Oui, 0,3 mg/L
-- **D.** Oui, 3,0 mg/L comme norme de santé
+- **A.** L'arsenic
+- **B.** Le cuivre
+- **C.** Le plomb
+- **D.** Le baryum
 
-**Réponse : B. Non, le fer n'y est pas normé**
+**Réponse : B. Le cuivre**
 
-Les figures confirmées du ministère indiquent que le fer n'est pas normé dans cette liste, contrairement au manganèse.
+La norme du cuivre est de 1,0 mg/L. Les valeurs des autres métaux ne s'appliquent pas au cuivre.
 
 ### 30 : Normes principales (medium)
 
@@ -511,18 +511,18 @@ Pendant quelle période se font les prélèvements de plomb et de cuivre?
 
 Les prélèvements de plomb et de cuivre se font entre le 1er juillet et le 1er octobre.
 
-### 40 : Exigences de prélèvement (hard)
+### 40 : Exigences de prélèvement (medium)
 
-La fréquence d'échantillonnage d'un réseau non chloré est-elle publiée en tableau sur les pages du ministère?
+Comment répartir dans le mois les huit prélèvements bactériologiques exigés pour un réseau desservant 3 200 personnes?
 
-- **A.** Oui, 1 échantillon par année
-- **B.** Oui, 4 échantillons par mois
-- **C.** Non, l'outil du ministère la calcule
-- **D.** Oui, 1 échantillon par semaine en tout temps
+- **A.** À deux heures d'intervalle pendant une journée
+- **B.** Durant la semaine où le débit est le plus élevé
+- **C.** Aussi également que possible entre les semaines
+- **D.** À parts égales entre le premier et le dernier jour
 
-**Réponse : C. Non, l'outil du ministère la calcule**
+**Réponse : C. Aussi également que possible entre les semaines**
 
-Les figures confirmées précisent que la fréquence pour un réseau non chloré ou chloraminé est calculée par l'outil du ministère et n'est pas publiée en tableau.
+L'article 11 du RQEP demande une répartition aussi uniforme que possible sur les semaines du mois. Une série le même jour ne couvre pas les variations dans le temps.
 
 ### 41 : Technique de prélèvement (easy)
 
@@ -552,16 +552,16 @@ Un appareil de traitement au robinet change la qualité de l'eau. L'échantillon
 
 ### 43 : Technique de prélèvement (medium)
 
-Pourquoi retire-t-on l'aérateur du robinet avant le prélèvement, lorsque c'est possible?
+L'aérateur du robinet retenu pour une analyse microbiologique ne peut pas être retiré. Que doit faire le préleveur?
 
-- **A.** Parce qu'il réchauffe l'eau prélevée
-- **B.** Parce qu'il peut abriter des bactéries
-- **C.** Parce qu'il mesure le débit du robinet
-- **D.** Parce qu'il ajoute du chlore à l'eau
+- **A.** Conserver l'aérateur et réduire le débit
+- **B.** Choisir un autre robinet sans accessoire au bec
+- **C.** Nettoyer seulement l'extérieur de l'aérateur
+- **D.** Garder ce robinet en prolongeant la purge
 
-**Réponse : B. Parce qu'il peut abriter des bactéries**
+**Réponse : B. Choisir un autre robinet sans accessoire au bec**
 
-Les aérateurs accumulent des dépôts où des bactéries se développent, ce qui peut fausser le résultat.
+Un aérateur peut retenir des dépôts et fausser le résultat. Pour ce prélèvement, on le retire. S'il est impossible de l'enlever, il faut utiliser un autre robinet sans accessoire au bec.
 
 ### 44 : Technique de prélèvement (medium)
 
@@ -734,16 +734,16 @@ Une réparation peut introduire des contaminants. Le prélèvement confirme la q
 
 ### 57 : Prélèvements particuliers (hard)
 
-Pourquoi le premier jet d'eau est-il important pour un prélèvement de plomb?
+Pour contrôler le plomb et le cuivre, le préleveur a laissé couler l'eau froide à débit modéré pendant au moins 5 minutes. Que fait-il ensuite selon l'annexe 4 du RQEP?
 
-- **A.** Parce qu'il remplace l'analyse bactériologique
-- **B.** Parce qu'il montre l'eau restée en contact avec la plomberie
-- **C.** Parce qu'il contient plus de chlore libre que l'eau du réseau
-- **D.** Parce qu'il est plus froid que le reste de l'eau
+- **A.** Recueillir un litre dès la fin de la purge initiale
+- **B.** Laisser stagner 30 minutes, puis recueillir le premier litre
+- **C.** Laisser stagner 5 minutes, puis recueillir le premier litre
+- **D.** Laisser stagner 30 minutes, puis jeter le premier litre
 
-**Réponse : B. Parce qu'il montre l'eau restée en contact avec la plomberie**
+**Réponse : B. Laisser stagner 30 minutes, puis recueillir le premier litre**
 
-Le plomb vient surtout de la plomberie. L'eau qui y a stagné révèle l'exposition réelle des usagers.
+Pour le plomb et le cuivre, laissez l'aérateur en place. Faites couler l'eau froide à débit modéré pendant au moins 5 minutes, puis laissez l'eau stagner 30 minutes en évitant toute utilisation d'eau dans le bâtiment. Recueillez alors le premier litre.
 
 ### 58 : Registres et suivi (easy)
 
@@ -968,42 +968,42 @@ Pour 501 à 5 000 personnes, la reprise compte 4 échantillons par jour.
 
 ### 75 : Contamination bactériologique (medium)
 
-Lorsque l'eau est désinfectée, quelle analyse ajoute-t-on lors de la reprise?
+Lors d'une reprise bactériologique dans un réseau chloré au chlore libre, quelle mesure supplémentaire faut-il consigner pour chaque échantillon?
 
 - **A.** La radioactivité
 - **B.** Le plomb au premier jet du robinet
 - **C.** La dureté de l'eau
-- **D.** Le désinfectant résiduel
+- **D.** Le chlore résiduel libre
 
-**Réponse : D. Le désinfectant résiduel**
+**Réponse : D. Le chlore résiduel libre**
 
-Si l'eau est désinfectée, on analyse aussi le désinfectant résiduel pendant l'échantillonnage de reprise.
+L'article 39 du RQEP exige de consigner le désinfectant résiduel libre. Si l'on utilise des chloramines, il faut mesurer et inscrire le résiduel libre et le total.
 
-### 76 : Contamination bactériologique (medium)
+### 76 : Contamination bactériologique (hard)
 
-Qu'est-ce qui démontre le retour à la conformité bactériologique?
+Quel résultat bactériologique faut-il obtenir dans les échantillons de reprise exigés par l'article 39 du RQEP?
 
-- **A.** L'absence de coliformes totaux sur deux jours espacés de moins de 72 heures
-- **B.** Une semaine sans plainte d'usager sur le goût de l'eau
-- **C.** Un seul échantillon sans E. coli au robinet du puits
-- **D.** Un chlore libre élevé pendant trois jours de suite au bout du réseau
+- **A.** Absence de coliformes totaux et respect des autres critères bactériologiques analysés
+- **B.** Baisse du nombre de coliformes totaux par rapport au premier résultat non conforme
+- **C.** Une seule analyse conforme, quel que soit le résultat des autres prélèvements
+- **D.** Absence de coliformes fécaux, même si des coliformes totaux persistent dans l'eau
 
-**Réponse : A. L'absence de coliformes totaux sur deux jours espacés de moins de 72 heures**
+**Réponse : A. Absence de coliformes totaux et respect des autres critères bactériologiques analysés**
 
-Il faut deux jours sans coliformes totaux, espacés de moins de 72 heures, et déterminer l'origine probable de la contamination.
+Les analyses de reprise doivent confirmer l'absence de coliformes totaux et la conformité des autres bactéries analysées. Les exigences supplémentaires de l'article 39 du RQEP s'appliquent selon le réseau.
 
 ### 77 : Contamination bactériologique (hard)
 
-Les pages publiques décrivent-elles une règle de levée de l'avis d'ébullition?
+Une analyse de l'eau brute prélevée selon l'article 39 du RQEP révèle la présence d'E. coli. Que faut-il faire avant d'envisager de lever l'avis d'ébullition?
 
-- **A.** Oui, après un seul échantillon conforme
-- **B.** Oui, après 24 heures sans nouvelle plainte des usagers
-- **C.** Non, elles ne décrivent pas de règle de levée
-- **D.** Oui, dès que le chlore libre est mesurable
+- **A.** Vérifier que les plaintes des usagers ont cessé
+- **B.** Attendre le prochain relevé mensuel du débit
+- **C.** Mettre en place les mesures correctives nécessaires
+- **D.** Confirmer que la couleur de l'eau s'est améliorée
 
-**Réponse : C. Non, elles ne décrivent pas de règle de levée**
+**Réponse : C. Mettre en place les mesures correctives nécessaires**
 
-Les pages publiques décrivent le retour à la conformité, mais pas de règle de levée de l'avis. Il ne faut pas en inventer.
+Selon les articles 39 et 39.1, l'avis doit être maintenu tant que les mesures correctives nécessaires n'ont pas été prises. Il faut aussi respecter les exigences de suivi et de retour à la conformité.
 
 ### 78 : Contamination bactériologique (easy)
 
@@ -2424,16 +2424,16 @@ Raccorder une conduite contaminée répandrait la contamination dans le réseau 
 
 ### 187 : Conduites neuves (hard)
 
-Les figures confirmées du ministère précisent-elles la concentration de chlore exigée pour désinfecter une conduite neuve?
+Sur quel document s'appuie l'équipe pour vérifier les paramètres de désinfection d'une conduite neuve avant les travaux?
 
-- **A.** Oui, 10 mg/L pendant 1 heure
-- **B.** Non, on suit le devis ou la norme applicable
-- **C.** Oui, 50 mg/L pendant 24 heures
-- **D.** Oui, 0,3 mg/L en tout temps dans la conduite
+- **A.** Le tableau des débits de jour et de nuit
+- **B.** Le devis du projet et la procédure applicable
+- **C.** Le relevé de chlore du réseau en service
+- **D.** Le rapport annuel de qualité de l'eau
 
-**Réponse : B. Non, on suit le devis ou la norme applicable**
+**Réponse : B. Le devis du projet et la procédure applicable**
 
-Les pages consultées ne publient pas cette concentration comme exigence. On suit le devis et la procédure de l'exploitant.
+Les paramètres de chantier doivent respecter les prescriptions applicables. Une mesure courante dans le réseau ne précise ni la concentration ni la durée prévues au devis.
 
 ### 188 : Hiver et entretien (easy)
 
@@ -3087,16 +3087,16 @@ Volume (m³) = débit x minutes x 60 / 1 000. On remplace par les valeurs donné
 
 ### 238 : Pression (easy)
 
-Une pression de 300 kPa correspond à quelle hauteur d'eau?
+Un manomètre affiche 300 kPa pour une pression statique visée de 360 kPa. À combien de mètres d'eau correspond l'écart si 1 m d'eau vaut 9,81 kPa?
 
-- **A.** 30,0 m
-- **B.** 30,6 m
-- **C.** 3,1 m
-- **D.** 2 943,0 m
+- **A.** 30,6 m
+- **B.** 6,1 m
+- **C.** 588,6 m
+- **D.** 36,7 m
 
-**Réponse : B. 30,6 m**
+**Réponse : B. 6,1 m**
 
-Hauteur (m) = pression / 9,81. On remplace par les valeurs données : 300 ÷ 9.81 = 30,6 m. On arrondit seulement le résultat final à 1 décimale(s). Le résultat suppose les conditions énoncées dans la question.
+Hauteur manquante (m) = (pression visée - pression mesurée) / 9,81. On remplace par les valeurs données : (360-300) ÷ 9.81 = 6,1 m. On arrondit seulement le résultat final à 1 décimale(s). Le résultat suppose les conditions énoncées dans la question.
 
 ### 239 : Pression (easy)
 

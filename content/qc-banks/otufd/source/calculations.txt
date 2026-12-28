@@ -26,12 +26,12 @@ Un filtre de 15 m² reçoit de l'eau de lavage à 270 m³/h. Quel est le taux de
 Le lit d'un filtre mesure 0,90 m au repos et 1,17 m pendant le lavage. Quelle est l'expansion du lit?|Expansion (%) = (hauteur en lavage - hauteur au repos) / hauteur au repos x 100|(1.17-0.90)/0.90*100|%|0|23, 77, 130|h
 @Filtration et lavage des filtres|GUIDEOTUFD|Durée de cycle et perte de charge
 Un filtre a été lavé à 6 h 00 et atteint sa perte de charge limite à 21 h 30 le même jour. Quelle est la durée du cycle?|Durée du cycle (h) = heure de fin - heure de début|21.5-6|h|1|27.5, 21.5, 16|e
-La pression mesurée au-dessus du média d'un filtre correspond à 3,1 m d'eau et celle sous le média à 1,4 m d'eau. Quelle est la perte de charge?|Perte de charge (m) = charge en amont - charge en aval|3.1-1.4|m|1|4.5, 3.1, 0.7|e
+En régime permanent, les charges piézométriques mesurées par rapport au même repère sont de 3,1 m en amont et de 1,4 m en aval d'un filtre. Les vitesses sont égales aux deux points. Quelle est la perte de charge dans le filtre?|À vitesses égales, perte de charge (m) = charge piézométrique en amont - charge piézométrique en aval|3.1-1.4|m|1|4.5, 3.1, 0.7|e
 Une perte de charge de 2,2 m d'eau correspond à combien de kilopascals?|Pression (kPa) = hauteur d'eau (m) x 9,81|2.2*9.81|kPa|1|0.2, 4.5, 2.2|m
 @Pompage de l'eau potable dans le réseau|GUIDEOTUFD|Pression et hauteur
 Un manomètre au refoulement d'une pompe indique 480 kPa. À quelle hauteur d'eau cela correspond-il?|Hauteur (m) = pression (kPa) / 9,81|480/9.81|m|1|4708.8, 48, 470.2|e
 Une pompe fournit une hauteur de 62 m. Quelle pression cela représente-t-il?|Pression (kPa) = hauteur (m) x 9,81|62*9.81|kPa|0|6, 632, 72|e
-La pression d'aspiration d'une pompe est de 45 kPa et sa pression de refoulement de 525 kPa. Quelle hauteur la pompe fournit-elle?|Hauteur (m) = (refoulement - aspiration) / 9,81|(525-45)/9.81|m|1|58.1, 53.5, 480|m
+La pression d'aspiration d'une pompe est de 45 kPa et sa pression de refoulement de 525 kPa. Les prises sont à la même altitude et les vitesses y sont égales. Quelle hauteur la pompe fournit-elle pour l'eau (9,81 kPa/m)?|Hauteur (m) = (refoulement - aspiration) / 9,81|(525-45)/9.81|m|1|58.1, 53.5, 480|m
 Un réservoir surélevé a son niveau d'eau 38 m au-dessus d'une borne d'incendie. Quelle pression statique lit-on à cette borne?|Pression (kPa) = hauteur (m) x 9,81|38*9.81|kPa|0|38, 3.9, 400|m
 @Pompage de l'eau potable dans le réseau|GUIDEOTUFD|Puissance et rendement
 Une pompe débite 0,05 m³/s sur une hauteur de 40 m. Quelle est la puissance hydraulique fournie à l'eau?|Puissance (kW) = débit (m³/s) x hauteur (m) x 9,81|0.05*40*9.81|kW|1|2, 196.2, 0.2|m

@@ -28,7 +28,87 @@ export const QUEBEC_PRACTICE_BANKS = [
     count: 250,
     conceptualCount: 175,
   },
+  {
+    courseKey: "qc-ost",
+    certificate: "OST",
+    bankKey: "qc-ost-eau-surface",
+    label: "Traitement complet d'eau de surface (OST)",
+    track: "water-treatment",
+    count: 250,
+    conceptualCount: 175,
+  },
+  {
+    courseKey: "qc-otufd",
+    certificate: "OTUFD",
+    bankKey: "qc-otufd-souterraine-filtration",
+    label: "Traitement d'eau souterraine avec filtration et réseau de distribution (OTUFD)",
+    track: "water-treatment",
+    count: 250,
+    conceptualCount: 175,
+  },
+  {
+    courseKey: "qc-otund",
+    certificate: "OTUND",
+    bankKey: "qc-otund-souterraine-sans-filtration",
+    label: "Traitement d'eau souterraine sans filtration et réseau de distribution (OTUND)",
+    track: "water-treatment",
+    count: 250,
+    conceptualCount: 175,
+  },
+  {
+    courseKey: "qc-oschv",
+    certificate: "OSChV",
+    bankKey: "qc-oschv-surface-chlore-uv",
+    label: "Traitement d'eau de surface avec désinfection au chlore et par rayonnement UV (OSChV)",
+    track: "water-treatment",
+    count: 250,
+    conceptualCount: 175,
+  },
+  {
+    courseKey: "qc-ouca",
+    certificate: "OUCa",
+    bankKey: "qc-ouca-captage-souterraine",
+    label: "Captage d'eau souterraine sans traitement (OUCa)",
+    track: "water-treatment",
+    count: 250,
+    conceptualCount: 175,
+  },
+  {
+    courseKey: "qc-odci",
+    certificate: "ODCi",
+    bankKey: "qc-odci-vehicule-citerne",
+    label: "Distribution d'eau potable par véhicule-citerne (ODCi)",
+    track: "water-distribution",
+    count: 250,
+    conceptualCount: 175,
+  },
+  {
+    courseKey: "qc-ocare",
+    certificate: "OCaRE",
+    bankKey: "qc-ocare-captage-reseau-elementaires",
+    label: "Captage et réseau élémentaires d'eau potable (OCaRE)",
+    track: "water-distribution",
+    count: 250,
+    conceptualCount: 200,
+  },
+  {
+    courseKey: "qc-ocare-uv",
+    certificate: "OCaRE-UV",
+    bankKey: "qc-ocare-uv-captage-reseau-elementaires-uv",
+    label: "Captage et réseau élémentaires d'eau potable avec traitement UV (OCaRE-UV)",
+    track: "water-distribution",
+    count: 250,
+    conceptualCount: 200,
+  },
 ] as const;
+
+// Shared foundation, distinct passes. Disclose overlap before a second purchase.
+export function quebecPracticeNote(key: string): string | undefined {
+  if (key === "qc-ocare" || key === "qc-ocare-uv") {
+    return "La plupart des questions sont communes aux cours OCaRE et OCaRE-UV. Choisissez OCaRE-UV si votre certificat porte sur le traitement par rayonnement UV. Chaque achat donne accès à un seul cours.";
+  }
+  return undefined;
+}
 
 export type QuebecCourseKey = typeof QUEBEC_PRACTICE_BANKS[number]["courseKey"];
 export function quebecBank(key: string) {
@@ -44,7 +124,16 @@ export function quebecBank(key: string) {
 export const QUEBEC_OFFICIAL_EXAM = {
   "qc-opa": { minQuestions: 25, maxQuestions: 35, durationHours: 3, passMark: 0.6 },
   "qc-ord": { minQuestions: 30, maxQuestions: 40, durationHours: 3, passMark: 0.6 },
-} as const satisfies Record<QuebecCourseKey, {
+  "qc-ost": { minQuestions: 45, maxQuestions: 55, durationHours: 3, passMark: 0.6 },
+  "qc-otufd": { minQuestions: 45, maxQuestions: 55, durationHours: 3, passMark: 0.6 },
+  "qc-otund": { minQuestions: 40, maxQuestions: 50, durationHours: 3, passMark: 0.6 },
+  "qc-ocare": { minQuestions: 30, maxQuestions: 40, durationHours: 3, passMark: 0.6 },
+  "qc-ocare-uv": { minQuestions: 30, maxQuestions: 45, durationHours: 3, passMark: 0.6 },
+  // No published format on these three certificate pages as of 2026-12-27.
+  "qc-oschv": null,
+  "qc-ouca": null,
+  "qc-odci": null,
+} as const satisfies Record<QuebecCourseKey, null | {
   minQuestions: number; maxQuestions: number; durationHours: number; passMark: number;
 }>;
 

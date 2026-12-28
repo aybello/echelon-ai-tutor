@@ -2,7 +2,7 @@
   "id": "oschv",
   "bankKey": "qc-oschv-surface-chlore-uv",
   "itemPrefix": "QC-OSCHV",
-  "version": "2026-12-17-oschv-v1-250-candidate",
+  "version": "2026-12-27-oschv-v2-250-candidate",
   "province": "QC",
   "certificate": "OSChV",
   "stream": "water-treatment",

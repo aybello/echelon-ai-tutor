@@ -1,3 +1,4 @@
+import { QUEBEC_PRACTICE_BANKS } from "./quebecBanks";
 /**
  * Echelon Institute — Shared Product Catalog
  *
@@ -375,22 +376,14 @@ export const INDIVIDUAL_PRODUCTS: EchelonProduct[] = [
     priceCAD: 29900,
     examTypes: ["wpi-class4-water-dist"],
   },
-  {
-    key: "qc-opa",
-    shortName: "OPA",
-    name: "Accès individuel — Préposé à l’aqueduc (OPA)",
-    description: "Préparation en français au certificat OPA. Accès au cours OPA pour une personne pendant 12 mois.",
-    priceCAD: INDIVIDUAL_PRICES_CAD["qc-opa"],
-    examTypes: ["qc-opa"],
-  },
-  {
-    key: "qc-ord",
-    shortName: "ORD",
-    name: "Accès individuel — Réseau de distribution d’eau potable (ORD)",
-    description: "Préparation en français au certificat ORD. Accès au cours ORD pour une personne pendant 12 mois.",
-    priceCAD: INDIVIDUAL_PRICES_CAD["qc-ord"],
-    examTypes: ["qc-ord"],
-  },
+  ...QUEBEC_PRACTICE_BANKS.map(({ courseKey, label, certificate }): EchelonProduct => ({
+    key: courseKey,
+    shortName: certificate,
+    name: `Accès individuel — ${label.replace(/'/g, "’")}`,
+    description: `Préparation en français au certificat ${certificate}. Accès au cours ${certificate} pour une personne pendant 12 mois.`,
+    priceCAD: INDIVIDUAL_PRICES_CAD[courseKey],
+    examTypes: [courseKey],
+  })),
 ];
 
 // ── Bundles ───────────────────────────────────────────────────────────────────
@@ -664,8 +657,10 @@ export const PRODUCT_STUDY_PATHS: Record<string, ProductStudyPaths> = {
   "class2-wastewater-coll": { quizPath: "/class2-wastewater-coll",    mockPath: "/class2-wastewater-coll-mock" },
   "class3-wastewater-coll": { quizPath: "/class3-wastewater-coll",    mockPath: "/class3-wastewater-coll-mock" },
   "class4-wastewater-coll": { quizPath: "/class4-wastewater-coll",    mockPath: "/class4-wastewater-coll-mock" },
-  "qc-opa": { quizPath: "/quebec/pratique/qc-opa", mockPath: "/quebec/examen/qc-opa" },
-  "qc-ord": { quizPath: "/quebec/pratique/qc-ord", mockPath: "/quebec/examen/qc-ord" },
+  ...Object.fromEntries(QUEBEC_PRACTICE_BANKS.map(({ courseKey }) => [courseKey, {
+    quizPath: `/quebec/pratique/${courseKey}`,
+    mockPath: `/quebec/examen/${courseKey}`,
+  }])),
 };
 
 /** Given a product key, return all exam types it unlocks */

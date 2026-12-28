@@ -4,10 +4,10 @@ import { describe, expect, it } from "vitest";
 import { META_MAP } from "../../../server/pageSsr";
 import { operatorInventory } from "../../../shared/operatorInventory";
 import { BUNDLES, INDIVIDUAL_PRODUCTS } from "../../../shared/products";
-import { quebecBank } from "../../../shared/quebecBanks";
+import { quebecBank, QUEBEC_PRACTICE_BANKS } from "../../../shared/quebecBanks";
 
 const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
-const qcKeys = ["qc-opa", "qc-ord"];
+const qcKeys: string[] = QUEBEC_PRACTICE_BANKS.map(bank => bank.courseKey);
 const standard = INDIVIDUAL_PRODUCTS.filter(product =>
   !product.key.startsWith("us-") && !qcKeys.includes(product.key) && product.key !== "limited-surface-water",
 );

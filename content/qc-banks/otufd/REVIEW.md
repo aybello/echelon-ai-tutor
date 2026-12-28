@@ -162,16 +162,16 @@ La présence d'E. coli oblige à aviser immédiatement les utilisateurs de faire
 
 ### 13 : Normes et non-conformité (hard)
 
-Après une non-conformité bactériologique, qu'est-ce qui démontre le retour à la conformité?
+Quel résultat bactériologique faut-il obtenir dans les échantillons de reprise exigés par l'article 39 du RQEP?
 
-- **A.** L'absence de coliformes totaux sur deux jours d'échantillonnage espacés de moins de 72 heures
-- **B.** Un chlore résiduel libre mesuré au-dessus de la valeur habituelle pendant une semaine
-- **C.** Une turbidité inférieure à 5 UTN dans tous les échantillons du mois suivant
-- **D.** L'absence de coliformes totaux dans un seul échantillon prélevé 24 heures après la correction
+- **A.** Absence de coliformes totaux et respect des autres critères bactériologiques analysés
+- **B.** Absence de coliformes fécaux, même si des coliformes totaux persistent dans l'eau
+- **C.** Une seule analyse conforme, quel que soit le résultat des autres prélèvements
+- **D.** Baisse du nombre de coliformes totaux par rapport au premier résultat non conforme
 
-**Réponse : A. L'absence de coliformes totaux sur deux jours d'échantillonnage espacés de moins de 72 heures**
+**Réponse : A. Absence de coliformes totaux et respect des autres critères bactériologiques analysés**
 
-Le retour à la conformité exige l'absence de coliformes totaux lors de deux jours d'échantillonnage espacés de moins de 72 heures, et la recherche de l'origine probable de la contamination.
+Les analyses de reprise doivent confirmer l'absence de coliformes totaux et la conformité des autres bactéries analysées. Les exigences supplémentaires de l'article 39 du RQEP s'appliquent selon le réseau.
 
 ### 14 : Normes et non-conformité (hard)
 
@@ -557,11 +557,11 @@ Un média encrassé se contracte et se fissure. L'eau suit alors les fissures et
 - **A.** À mesurer la vitesse de rotation de la pompe d'eau de lavage
 - **B.** À compter les heures de marche du compresseur d'air
 - **C.** À évaluer la quantité de fer dissous dans l'eau brute
-- **D.** À comparer la pression au-dessus et au-dessous du média filtrant
+- **D.** À comparer les charges en amont et en aval du média filtrant
 
-**Réponse : D. À comparer la pression au-dessus et au-dessous du média filtrant**
+**Réponse : D. À comparer les charges en amont et en aval du média filtrant**
 
-La perte de charge correspond à la différence de pression de part et d'autre du média. Elle indique le degré d'encrassement du filtre.
+La perte de charge est une différence de charges totales. À vitesses égales, on compare les charges piézométriques, qui tiennent compte de l'altitude des prises et de la pression. Une hausse à débit constant peut indiquer un encrassement.
 
 ### 44 : Équipement et entretien (medium)
 
@@ -2554,7 +2554,7 @@ Durée du cycle (h) = heure de fin - heure de début. On remplace par les valeur
 
 ### 197 : Durée de cycle et perte de charge (easy)
 
-La pression mesurée au-dessus du média d'un filtre correspond à 3,1 m d'eau et celle sous le média à 1,4 m d'eau. Quelle est la perte de charge?
+En régime permanent, les charges piézométriques mesurées par rapport au même repère sont de 3,1 m en amont et de 1,4 m en aval d'un filtre. Les vitesses sont égales aux deux points. Quelle est la perte de charge dans le filtre?
 
 - **A.** 3,1 m
 - **B.** 1,7 m
@@ -2563,7 +2563,7 @@ La pression mesurée au-dessus du média d'un filtre correspond à 3,1 m d'eau e
 
 **Réponse : B. 1,7 m**
 
-Perte de charge (m) = charge en amont - charge en aval. On remplace par les valeurs données : 3.1-1.4 = 1,7 m. On arrondit seulement le résultat final à 1 décimale(s). Le résultat suppose les conditions énoncées dans la question.
+À vitesses égales, perte de charge (m) = charge piézométrique en amont - charge piézométrique en aval. On remplace par les valeurs données : 3.1-1.4 = 1,7 m. On arrondit seulement le résultat final à 1 décimale(s). Le résultat suppose les conditions énoncées dans la question.
 
 ### 198 : Durée de cycle et perte de charge (medium)
 
@@ -2606,7 +2606,7 @@ Pression (kPa) = hauteur (m) x 9,81. On remplace par les valeurs données : 62 �
 
 ### 201 : Pression et hauteur (medium)
 
-La pression d'aspiration d'une pompe est de 45 kPa et sa pression de refoulement de 525 kPa. Quelle hauteur la pompe fournit-elle?
+La pression d'aspiration d'une pompe est de 45 kPa et sa pression de refoulement de 525 kPa. Les prises sont à la même altitude et les vitesses y sont égales. Quelle hauteur la pompe fournit-elle pour l'eau (9,81 kPa/m)?
 
 - **A.** 58,1 m
 - **B.** 480,0 m

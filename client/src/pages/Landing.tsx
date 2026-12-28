@@ -176,7 +176,7 @@ export default function Landing({ quebec = false }: { quebec?: boolean; params?:
   const t = useT();
   usePageMeta(quebec ? {
     title: "Préparation aux examens des opérateurs en eau potable du Québec",
-    description: "Questions de pratique en français pour les certificats de qualification des opérateurs en eau potable du Québec : préposé à l'aqueduc (OPA) et réseau de distribution (ORD).",
+    description: "Préparez votre qualification en eau potable au Québec. Questions de pratique en français sur le captage, le traitement et la distribution. Essayez 15 questions par cours.",
     path: "/quebec",
     locale: "fr",
   } : {

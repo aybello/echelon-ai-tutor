@@ -1,8 +1,8 @@
 @Échantillonnage selon le Règlement|RQEP|Calculs d'échantillonnage
 Un réseau dessert 54 000 personnes. Quel est le minimum mensuel d'échantillons bactériologiques?|Échantillons par mois = population / 1 000|54000/1000|échantillons par mois|0|8, 540, 27|e
-Un réseau doit prélever 54 échantillons par mois. Combien doivent au minimum provenir des extrémités?|Extrémités = 50 % du nombre mensuel prescrit|54*0.5|échantillons|0|54, 13, 108|e
+Un réseau qui alimente plusieurs bâtiments doit prélever 54 échantillons bactériologiques par mois. Combien doivent au minimum provenir des extrémités?|Extrémités = 50 % du nombre mensuel prescrit|54*0.5|échantillons|0|54, 13, 108|e
 Lors d'une reprise, 16 000 personnes sont desservies. À 1 échantillon par 1 000 personnes par jour, combien faut-il d'échantillons sur les deux jours?|Total = population / 1 000 x 2 jours|16000/1000*2|échantillons|0|16, 20, 64|m
-Un réseau dessert 120 000 personnes. Quel est le minimum mensuel d'échantillons bactériologiques?|Minimum = 100 + (population - 100 000) / 10 000|100+(120000-100000)/10000|échantillons par mois|0|120, 12, 150|h
+Un réseau de 120 000 personnes prévoit 96 prélèvements bactériologiques ce mois-ci. Combien doit-il en ajouter pour atteindre le minimum mensuel de l'article 11 du RQEP?|Ajout = 100 + (population - 100 000) / 10 000 - nombre prévu|100+(120000-100000)/10000-96|échantillons|0|4, 24, 102|h
 Sur 30 jours, un réseau a prélevé 60 échantillons. Combien au plus peuvent contenir des coliformes totaux selon la règle des 90 %?|Positifs permis = nombre prélevé x 0,10|60*0.10|échantillons|0|1, 54, 10|m
 @Contrôle de l'opération de la station|GUIDEOST|Production et réserve
 Une station produit 145 L/s. Quel volume produit-elle par jour?|Volume (m³/j) = débit (L/s) x 86 400 / 1 000|145*86400/1000|m³/j|0|1450, 522, 12528000|e
@@ -90,7 +90,7 @@ Une pompe d'eau brute fournit une hauteur de 24 m. Quelle pression cela représe
 Une pompe d'eau brute débite 0,12 m³/s sur 24 m avec un rendement global de 72 %. Quelle puissance électrique consomme-t-elle?|Puissance (kW) = débit x hauteur x 9,81 / rendement|0.12*24*9.81/0.72|kW|1|20.3, 4, 288|h
 @Pompage de l'eau potable dans le réseau|GUIDEOST|Calculs de distribution
 Une pompe de distribution fournit 0,09 m³/s sur 65 m. Quelle puissance hydraulique fournit-elle?|Puissance (kW) = débit (m³/s) x hauteur x 9,81|0.09*65*9.81|kW|1|5.9, 5739, 662.2|m
-La pression de refoulement est de 640 kPa et la pression d'aspiration de 30 kPa. Quelle hauteur la pompe fournit-elle?|Hauteur (m) = (refoulement - aspiration) / 9,81|(640-30)/9.81|m|1|68.3, 65.2, 610|m
+La pression de refoulement est de 640 kPa et la pression d'aspiration de 30 kPa. Les prises sont à la même altitude et les vitesses y sont égales. Quelle hauteur la pompe fournit-elle pour l'eau (9,81 kPa/m)?|Hauteur (m) = (refoulement - aspiration) / 9,81|(640-30)/9.81|m|1|68.3, 65.2, 610|m
 Un réservoir d'eau traitée de 3 500 m³ contient 60 % de sa capacité. La demande est de 420 m³/h et la production est arrêtée. Combien d'heures avant qu'il soit vide?|Temps (h) = volume x fraction / demande|3500*0.60/420|h|1|8.3, 3.3, 0.2|h
 Une pompe débite 85 L/s à 1 780 tr/min. Quel débit théorique donne-t-elle à 1 450 tr/min?|Nouveau débit = débit x (nouvelle vitesse / vitesse initiale)|85*1450/1780|L/s|1|104.3, 56.4, 85|h
 @Systèmes de service|GUIDEOST|Génératrice

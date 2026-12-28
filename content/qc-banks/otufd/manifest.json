@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-17-otufd-v1-250-candidate",
+  "version": "2026-12-27-otufd-v2-250-candidate",
   "status": "validated-local-candidate-not-imported",
   "bankKey": "qc-otufd-souterraine-filtration",
   "province": "QC",
@@ -16,7 +16,7 @@
   "file": "questions/bank-250.json",
   "count": 250,
   "calculations": 75,
-  "sha256": "b626ed85812fe2bdcbac6008a2c528f5373ef6efe8381fdfaffd7e2c6f35668b",
+  "sha256": "fce37fb52303a7d7e347a2e34ff779eea780c8fa19ea59f8369e4d2d6788c25c",
   "modules": {
     "Échantillonnage selon le Règlement": 20,
     "Captage et pompage d'eau souterraine": 20,

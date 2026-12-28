@@ -1,8 +1,9 @@
+import { QUEBEC_PRACTICE_BANKS } from "@shared/quebecBanks";
 import { IDENTITY_CHANGE_EVENT_KEY, watchIdentityChangeNonces } from "@shared/identityChange";
 
 const TOKEN = "echelon_access_token";
 const MARKER = "echelon.qc-mock.scope.v1";
-const courses = ["qc-opa", "qc-ord"] as const;
+const courses = QUEBEC_PRACTICE_BANKS.map(bank => bank.courseKey);
 
 export function pruneQcMockDrafts(course: string, keep: string | null = null): void {
   if (!courses.some(key => key === course)) return;
@@ -14,7 +15,7 @@ export function pruneQcMockDrafts(course: string, keep: string | null = null): v
     }
   } catch { /* A browser may disable tab storage. */ }
 }
-const pruneBoth = () => { for (const course of courses) pruneQcMockDrafts(course); };
+const pruneQuebecDrafts = () => { for (const course of courses) pruneQcMockDrafts(course); };
 
 type Snapshot = { token: string | null; hint: string | null };
 let previous: Snapshot | undefined;
@@ -29,7 +30,7 @@ export function reconcileQcMockCredential(): Promise<void> {
   if (previous && next.token === previous.token && next.hint === previous.hint) return recording;
   const cold = !previous;
   previous = next;
-  if (!cold) pruneBoth(); // Synchronous, including before a mounted mock's new check.
+  if (!cold) pruneQuebecDrafts(); // Synchronous, including before a mounted mock's new check.
   recording = (async () => {
     try {
       const bytes = new TextEncoder().encode(JSON.stringify([MARKER, next.token, next.hint]));
@@ -37,7 +38,7 @@ export function reconcileQcMockCredential(): Promise<void> {
       if (previous !== next) return; // Never commit an older async comparison.
       const marker = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
       const saved = sessionStorage.getItem(MARKER);
-      if (cold && saved !== null && marker !== saved) pruneBoth();
+      if (cold && saved !== null && marker !== saved) pruneQuebecDrafts();
       sessionStorage.setItem(MARKER, marker);
     } catch { /* Live comparison and verified-owner pruning still apply. */ }
   })();
@@ -52,8 +53,8 @@ export function startQcMockDraftWatcher(): () => void {
   const unwatch = watchIdentityChangeNonces(nonce => {
     // If publication to storage failed, a channel-only cookie-change hint
     // still invalidates drafts. Otherwise the snapshot deduplicates with polling.
-    try { if (localStorage.getItem(IDENTITY_CHANGE_EVENT_KEY) !== nonce) pruneBoth(); }
-    catch { pruneBoth(); }
+    try { if (localStorage.getItem(IDENTITY_CHANGE_EVENT_KEY) !== nonce) pruneQuebecDrafts(); }
+    catch { pruneQuebecDrafts(); }
     sync();
   });
   sync();

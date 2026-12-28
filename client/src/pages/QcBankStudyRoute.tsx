@@ -256,7 +256,7 @@ function QcBankFlashcards({ courseKey }: { courseKey: QuebecCourseKey }) {
 function QcFlashcardReader({ courseKey, scope }: { courseKey: QuebecCourseKey; scope: QcStudyScope }) {
   const course = getCourseByKey(courseKey)!;
   const bank = quebecBank(courseKey)!;
-  const { questions, modules, isLoading, dbUnavailable } = useQuestionBank(course.questionBankKey, "full", "flashcards", scope);
+  const { questions, modules, isLoading, dbUnavailable } = useQuestionBank(course.questionBankKey, "full", "flashcards", scope, courseKey);
   if (isLoading) return <QuizSkeleton locale="fr" />;
   if (dbUnavailable) return <QuizSkeleton dbUnavailable locale="fr" />;
   return <FlashcardShell questions={questions.filter(q => !q.isCalc) as unknown as FlashcardQuestion[]}

@@ -19,6 +19,11 @@ vi.mock("./db", () => ({ getDb: getDatabase }));
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
 
+const QUEBEC_KEYS = [
+  "qc-opa", "qc-ord", "qc-ost", "qc-otufd", "qc-otund",
+  "qc-oschv", "qc-ouca", "qc-odci", "qc-ocare", "qc-ocare-uv",
+];
+
 function expiredSession(overrides: Record<string, any> = {}) {
   return {
     id: "cs_test_abc123",
@@ -73,6 +78,18 @@ describe("abandoned checkout extraction", () => {
       metadata: { product_key: "wpi-class1-water", currency: "cad" }, after_expiration: null,
     }));
     expect(record).toMatchObject({ productKey: "wpi-class1-water", currency: "cad", recoveryUrl: null });
+  });
+
+  it.each([
+    { metadata: { product_key: "qc-not-a-course" } },
+    { metadata: { product_key: "qc-opa-aqueduc" } },
+    { currency: "usd", metadata: { product_key: "qc-opa" } },
+    { currency: "eur", metadata: { product_key: "qc-ost" } },
+    { metadata: { product_key: "qc-ord", currency: "usd" } },
+    { metadata: { product_key: "qc-otufd", checkout_site: "US" } },
+    { metadata: { product_key: "qc-otund", checkout_state: "NY" } },
+  ])("keeps invalid or US Quebec carts out of recovery (%j)", cart => {
+    expect(extractAbandonedCheckout(expiredSession(cart))).toBeNull();
   });
 
   it("excludes legacy USD and US-only queue entries before selecting addresses", async () => {
@@ -213,9 +230,9 @@ describe("recovery timing", () => {
 });
 
 describe("recovery target", () => {
-  it("prefers the Stripe link that reopens the same cart", () => {
+  it.each(["class4-water", ...QUEBEC_KEYS])("prefers the Stripe link that reopens the same %s cart", productKey => {
     const target = resolveRecoveryTarget({
-      productKey: "class4-water",
+      productKey,
       productName: "Class 4 Water Treatment Exam Pass",
       amountCents: 29900,
       currency: "cad",
@@ -226,15 +243,39 @@ describe("recovery target", () => {
     expect(target.productName).toBe("Class 4 Water Treatment Exam Pass");
   });
 
-  it("never drops the learner on a generic page when Stripe gave no link", () => {
+  it.each(QUEBEC_KEYS)("recovers %s at its exact Canadian practice page without a Stripe link", productKey => {
+    const record = extractAbandonedCheckout(expiredSession({
+      metadata: { product_key: productKey },
+      amount_total: 9900,
+      after_expiration: null,
+    }));
+    expect(record).toMatchObject({ productKey, currency: "cad", recoveryUrl: null });
+    const target = resolveRecoveryTarget(record!);
+    expect(target.checkoutUrl).toBe(`https://echeloninstitute.ca/quebec/pratique/${productKey}`);
+    expect(target.priceLabel).toBe("CA$99");
+    expect(target.productName).not.toBe("Echelon Exam Pass");
+  });
+
+  it("does not invent a Quebec study route for an unknown key", () => {
     const target = resolveRecoveryTarget({
-      productKey: "class4-water",
+      productKey: "qc-not-a-course",
       productName: null,
       amountCents: 0,
       currency: "cad",
       recoveryUrl: null,
     });
-    expect(target.checkoutUrl).toContain("/pricing?course=class4-water");
+    expect(target.checkoutUrl).toBe("https://echeloninstitute.ca/pricing?course=qc-not-a-course");
+  });
+
+  it.each(["class4-water", "wpi-class1-water"])("preserves the selected %s pricing fallback when Stripe gave no link", productKey => {
+    const target = resolveRecoveryTarget({
+      productKey,
+      productName: null,
+      amountCents: 0,
+      currency: "cad",
+      recoveryUrl: null,
+    });
+    expect(target.checkoutUrl).toBe(`https://echeloninstitute.ca/pricing?course=${productKey}`);
     expect(target.productName).not.toBe("");
   });
 });
