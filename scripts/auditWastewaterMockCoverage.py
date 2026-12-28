@@ -41,7 +41,7 @@ def main():
             handle.write('\n')
         command = [
             'python3', '/home/ubuntu/pr-review/run_audit_safe.py', '--cwd', str(repo), '--',
-            'pnpm', 'exec', 'vitest', 'run',
+            'node', '--require', './scripts/test-safety.cjs', './node_modules/vitest/vitest.mjs', 'run',
             'server/wastewaterMockAreaResolver.test.ts',
             'server/wastewaterMockSnapshot.test.ts',
             'server/ontarioWastewaterMock.test.ts',
