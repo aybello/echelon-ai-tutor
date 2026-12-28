@@ -125,7 +125,7 @@ export function hasAcquisitionSignals(params: URLSearchParams) {
 }
 
 /** Browser-only wrapper. Never persist raw campaign parameters, referrers or click IDs. */
-export function getMarketingAttribution(path?: string): MarketingAttribution {
+export function getMarketingAttribution(path?: string, purpose: "visit" | "checkout" = "visit"): MarketingAttribution {
   if (typeof window === "undefined") {
     return deriveMarketingAttribution({ path: path ?? "/" });
   }
@@ -147,11 +147,14 @@ export function getMarketingAttribution(path?: string): MarketingAttribution {
     // Any tagged arrival replaces the whole previous attribution, including
     // incomplete, organic or conflicting tags. Plain in-tab navigation keeps it.
     const newVisit = hasAcquisitionSignals(params);
+    const prior = newVisit ? null : sessionStorage.getItem("echelon:paid-channel");
+    // An untagged course purchase or referral may have no marketing session.
+    // Looking for paid context must not create one just because a button was tapped.
+    if (purpose === "checkout" && !newVisit && prior !== "meta" && prior !== "google") return attribution;
     const source = newVisit ? attribution.source : resolveSessionMarketingSource(
       attribution.source, sessionStorage.getItem(MARKETING_SOURCE_SESSION_KEY),
     );
     sessionStorage.setItem(MARKETING_SOURCE_SESSION_KEY, source);
-    const prior = newVisit ? null : sessionStorage.getItem("echelon:paid-channel");
     const channel = source === "campaign" && (prior === "google" || prior === "meta")
       ? prior : attribution.channel;
     sessionStorage.setItem("echelon:paid-channel", channel);
@@ -174,6 +177,6 @@ export function getMarketingAttribution(path?: string): MarketingAttribution {
 
 /** Course buttons outside Pricing have no visitor ID. Use only bounded fields. */
 export function paidCheckoutContext() {
-  const attribution = getMarketingAttribution();
+  const attribution = getMarketingAttribution(undefined, "checkout");
   return attribution.channel === "unknown" ? {} : { analyticsContext: { ...attribution, surface: "purchase-gate" as const } };
 }

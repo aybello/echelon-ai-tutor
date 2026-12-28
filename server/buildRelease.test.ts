@@ -517,6 +517,9 @@ describe("build release provenance", () => {
         "server/wastewaterCourses",
         "content/ny-grade-practice",
         "content/ny-operator-review-2026-12",
+        // The shared catalogue loads both practice profiles in the exported build.
+        "content/qc-banks/ow1/practice-profiles.json",
+        "content/qc-banks/ow2/practice-profiles.json",
         "content/question-review-2026-12/corrections.json",
         "content/us-reference-review-2026-12/corrections.json",
         "content/us-banks",

@@ -34,6 +34,18 @@ function setup(search = link(tags[0][1], tags[0][2])) {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("bounded Canadian Meta campaign codes", () => {
+  it("leaves an untagged referral checkout free of marketing storage", () => {
+    const { location, storage } = setup("?country=US&state=NY");
+    location.pathname = "/us/courses";
+    location.origin = "https://echelonpass.com";
+    storage.set("echelon.referral", "synthetic");
+    expect(paidCheckoutContext()).toEqual({});
+    expect([...storage]).toEqual([["echelon.referral", "synthetic"]]);
+    storage.delete("echelon.referral");
+    expect(paidCheckoutContext()).toEqual({});
+    expect(storage.size).toBe(0);
+  });
+
   it.each(tags)("carries %s %s %s through plain navigation and checkout", (market, campaign, creative, id) => {
     const { storage, location } = setup(link(campaign, creative));
     if (market === "ottawa") location.pathname = "/class2-ww";
