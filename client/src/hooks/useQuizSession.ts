@@ -18,6 +18,7 @@
 
 import { useState, useCallback, useMemo, useEffect, useRef } from "react";
 import { useLocation, useSearch } from "wouter";
+import { quebecWastewaterBank } from "@shared/quebecWastewater";
 import { legacyQuick10Redirect } from "@/lib/nextStepHref";
 import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
@@ -858,7 +859,9 @@ export function useQuizSession({
       !trialUnlocked &&
       updatedHistory.length === sessionSize - 2
     ) {
-      if (qcScope) {
+      if (qcScope && quebecWastewaterBank(examType)) {
+        toast("Il reste 2 questions gratuites");
+      } else if (qcScope) {
         toast("Il reste 2 questions gratuites", { description: "Un paiement unique donne accès à ce cours pendant 12 mois." });
       } else {
         toast("2 free questions left", { description: "A one-time payment gives you this course for 12 months." });

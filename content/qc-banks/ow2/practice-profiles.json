@@ -1,0 +1,77 @@
+{
+  "bankKey": "qc-ow2-etang-aere",
+  "status": "unreviewed-local-only",
+  "language": "fr-CA",
+  "durationMinutes": 180,
+  "passPercent": 60,
+  "domains": [
+    {
+      "name": "Réseau",
+      "approximatePercent": 12.5,
+      "modules": [
+        "Exploitation des réseaux d'égout"
+      ]
+    },
+    {
+      "name": "Mesure du débit",
+      "approximatePercent": 12.5,
+      "modules": [
+        "Mesure du débit"
+      ]
+    },
+    {
+      "name": "Échantillonnage des eaux brutes",
+      "approximatePercent": 40,
+      "modules": [
+        "Caractérisation de l'eau brute",
+        "Logistique des prélèvements à l'affluent",
+        "Asservissement de l'échantillonneur au débit",
+        "Interprétation des résultats à l'affluent"
+      ]
+    },
+    {
+      "name": "Exploitation des étangs",
+      "approximatePercent": 35,
+      "modules": [
+        "Hydraulique des étangs",
+        "Aération et transfert d'oxygène",
+        "Rendement et suivi des étangs",
+        "Exploitation saisonnière et boues"
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "id": "initial",
+      "label": "Qualification",
+      "source": "https://www.quebec.ca/emploi/informer-metier-profession/profession-metier-reglemente/connaitre-certificats-qualification-obligatoire/traitement-eaux-usees-etang-aere",
+      "publishedQuestionRange": [
+        35,
+        45
+      ],
+      "practiceCount": 40,
+      "practiceAllocation": [
+        5,
+        5,
+        16,
+        14
+      ]
+    },
+    {
+      "id": "rehaussement",
+      "label": "Rehaussement",
+      "source": "https://www.quebec.ca/emploi/informer-metier-profession/profession-metier-reglemente/connaitre-certificats-qualification-obligatoire/traitement-eaux-usees-station-etang-aere-rehaussement",
+      "publishedQuestionRange": [
+        30,
+        40
+      ],
+      "practiceCount": 32,
+      "practiceAllocation": [
+        4,
+        4,
+        13,
+        11
+      ]
+    }
+  ]
+}

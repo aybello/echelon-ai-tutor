@@ -7,6 +7,7 @@ import { examResults, mockHandoffs } from "../drizzle/schema";
 import { getDb } from "./db";
 import { sweepExpiredHandoffs } from "./mockHandoffRetention";
 import {
+  qcProfileSchema,
   activeMockQuestion,
   issuedMockQuestions,
   verifyMockSession,
@@ -33,6 +34,7 @@ const base = {
     .string()
     .regex(/^[A-Z]{2}$/)
     .optional(),
+  qcProfile: qcProfileSchema.optional(),
   municipalGrade: z.string().max(32).optional(),
   extendedPractice: z.literal(true).optional(),
 };
@@ -72,9 +74,13 @@ export function transferForm(
   courseKey: string,
   studyState?: string,
   grade?: string,
-  extended = false
+  extended = false,
+  qcProfile?: z.infer<typeof qcProfileSchema>
 ) {
-  return JSON.stringify([courseKey, studyState ?? "", grade ?? "", extended]);
+  // Existing receipts and transfer claims must keep their original key.
+  const form = [courseKey, studyState ?? "", grade ?? "", extended];
+  if (qcProfile) form.push(qcProfile);
+  return JSON.stringify(form);
 }
 
 function conflict(): never {
@@ -117,6 +123,7 @@ export function unpackTransfer(
     deadline: manifest.deadline,
     examType: manifest.examType,
     duration: (manifest.deadline - manifest.startedAt) / 1000,
+    qcProfile: manifest.qcProfile,
     municipalGrade: manifest.municipalGrade,
     delawareThreshold: manifest.delawareThreshold,
     wisconsinThreshold: manifest.wisconsinThreshold,
@@ -178,7 +185,8 @@ export async function moveMock(
     input.courseKey,
     input.studyState,
     input.municipalGrade,
-    input.extendedPractice
+    input.extendedPractice,
+    input.qcProfile
   );
   const scope = createHash("sha256")
     .update(JSON.stringify([owner, form]))

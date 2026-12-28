@@ -8,6 +8,7 @@ import { z } from "zod";
 import { ENV } from "./_core/env";
 import type { LearningIdentity } from "./_core/learningIdentity";
 import { statePracticeBank, PA_PRACTICE_MOCK } from "../shared/pennsylvaniaBanks";
+import { quebecWastewaterBank, quebecWastewaterProfile, type QuebecWastewaterProfileId } from "../shared/quebecWastewater";
 import { quebecBank, QC_PRACTICE_MOCK } from "../shared/quebecBanks";
 import { resolveCourseKey } from "../shared/courseRegistry";
 import { issuedPracticeThreshold, usMockFormat } from "../shared/usMockFormat";
@@ -19,7 +20,9 @@ import {
   TEXAS_CLASS_D_WATER_MOCK_QUESTIONS,
 } from "../shared/texasClassD";
 
+export const qcProfileSchema = z.enum(["acces", "initial", "rehaussement"]);
 const manifestSchema = z.object({
+  qcProfile: qcProfileSchema.optional(),
   version: z.union([z.literal(1), z.literal(2), z.literal(3)]), sessionId: z.string().uuid(), owner: z.string(),
   courseKey: z.string(), bankKey: z.string(), examType: z.string(),
   questionNums: z.array(z.number().int().positive()).min(1).max(120),
@@ -110,12 +113,18 @@ function mockRuntimeSettingsForCourseKey(courseKey: string) {
 
 /** Use the canonical course in the signed manifest, including for legacy sessions. */
 export function mockPassThreshold(courseKey: string): number {
+  const qc = quebecWastewaterBank(courseKey);
+  if (qc) return qc.passPercent / 100;
   return usMockFormat(courseKey)?.passThreshold ?? mockRuntimeSettingsForCourseKey(courseKey).passThreshold;
 }
 
-export function mockSpecification(courseKey: string, studyState?: string, now?: Date, grade?: MunicipalGrade, extendedPractice = false) {
+export function mockSpecification(courseKey: string, studyState?: string, now?: Date, grade?: MunicipalGrade, extendedPractice = false, qcProfile?: QuebecWastewaterProfileId) {
   const course = resolveCourseKey(courseKey);
   if (!course?.isActive) throw new TRPCError({ code: "BAD_REQUEST", message: "Unknown mock exam course." });
+  const wastewater = quebecWastewaterBank(course.courseKey);
+  const profile = quebecWastewaterProfile(course.courseKey, qcProfile);
+  if (wastewater ? (!profile || courseKey !== course.courseKey || !!studyState || !!grade || extendedPractice) : !!qcProfile)
+    throw new TRPCError({ code: "BAD_REQUEST", message: "Choisissez le parcours correspondant à votre certificat." });
   const format = usMockFormat(course.courseKey, studyState, now, grade, extendedPractice);
   if (extendedPractice && (!format?.extendedState || course.courseKey !== courseKey))
     throw new TRPCError({ code: "BAD_REQUEST", message: "Extended practice is unavailable for this exam." });
@@ -126,6 +135,10 @@ export function mockSpecification(courseKey: string, studyState?: string, now?: 
     examType: course.courseKey === "class1-water" ? "class1" : course.courseKey,
     ...mockRuntimeSettingsForCourseKey(course.courseKey),
     ...format,
+    ...(wastewater && profile && {
+      qcProfile: profile.id, count: profile.practiceCount, scoredCount: profile.practiceCount,
+      duration: wastewater.durationMinutes * 60, passThreshold: wastewater.passPercent / 100,
+    }),
   };
 }
 
@@ -204,7 +217,9 @@ export function issueMockSession(input: Omit<MockManifest, "version" | "sessionI
   const { duration, unscoredQuestionNums = [], issuedQuestions, ...rest } = input;
   const manifest = manifestSchema.parse({ ...rest, version: issuedQuestions ? 3 : 2, sessionId: randomUUID(), startedAt: now, deadline: now + duration * 1000 });
   const spec = mockSpecification(manifest.courseKey, manifest.extendedState ?? manifest.pretestState ?? manifest.timerState,
-    new Date(now), manifest.municipalGrade, !!manifest.extendedState);
+    new Date(now), manifest.municipalGrade, !!manifest.extendedState, manifest.qcProfile);
+  if (spec.qcProfile && (manifest.preview || !issuedQuestions))
+    throw new TRPCError({ code: "BAD_REQUEST", message: "Cette simulation exige un examen complet." });
   // Set this from the resolved course even if a caller omitted the marker.
   if (spec.delawareThreshold) manifest.delawareThreshold = spec.delawareThreshold;
   if (spec.wisconsinThreshold) manifest.wisconsinThreshold = spec.wisconsinThreshold;
@@ -255,6 +270,20 @@ function scoringKey() {
   return createHash("sha256").update("echelon-mock-scoring-v2:" + signingKey()).digest();
 }
 export function scoredMockQuestionNums(manifest: MockManifest): number[] {
+  const wastewater = quebecWastewaterBank(manifest.courseKey);
+  if (wastewater || manifest.qcProfile) {
+    // The signed profile fixes the original length and timer, including on
+    // recovery. No alternate form, preview or experimental questions apply.
+    const profile = quebecWastewaterProfile(manifest.courseKey, manifest.qcProfile);
+    if (!wastewater || !profile || manifest.version !== 3 || manifest.preview || manifest.scoring ||
+        manifest.courseKey !== wastewater.courseKey || manifest.examType !== wastewater.courseKey ||
+        manifest.bankKey !== wastewater.bankKey || manifest.pretestState || manifest.timerState ||
+        manifest.municipalGrade || manifest.extendedState ||
+        manifest.deadline - manifest.startedAt !== wastewater.durationMinutes * 60_000 ||
+        manifest.questionNums.length !== profile.practiceCount ||
+        new Set(manifest.questionNums).size !== profile.practiceCount) throw new Error("Invalid Québec mock profile");
+    return manifest.questionNums;
+  }
   if (manifest.questionNums.length > 110 && (manifest.courseKey !== "nm-water-treatment"
     || manifest.municipalGrade !== "WS3" || manifest.version === 1)) throw new Error("Invalid exam length");
   if (manifest.version === 1) return manifest.questionNums; // Already issued exams retain their scoring.

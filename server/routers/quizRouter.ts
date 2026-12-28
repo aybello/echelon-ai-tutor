@@ -27,6 +27,8 @@ import { questionAttempts, studentProfiles, questions, certificationQuestions, c
 import { and, eq, desc, sql, gte, inArray, notInArray, or } from "drizzle-orm";
 import { z } from "zod";
 import { resolveCourseKey } from "../../shared/courseRegistry";
+import { isHeldQuebecBank } from "../../shared/quebecStudyBanks";
+import { quebecWastewaterBank } from "../../shared/quebecWastewater";
 import { attemptCourseFilter, attemptIdentityFilter, courseActivityScope } from "../courseActivityScope";
 import { usPracticeSolution } from "../usPracticeSolution";
 import { learnerVisibleQuestionFilter } from "../questionGovernance";
@@ -460,6 +462,7 @@ export const quizRouter = router({
     .input(z.object({ bankKey: z.string().min(1).max(64) }))
     .query(async ({ input, ctx }) => {
       assertLearnerStateAllowed(ctx);
+      if (isHeldQuebecBank(input.bankKey)) return null;
       const db = await getDb();
       if (!db) {
         throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
@@ -471,6 +474,7 @@ export const quizRouter = router({
         .limit(1);
       if (rows.length === 0) return null;
       const row = rows[0];
+      if (isHeldQuebecBank(row.bankKey)) return null;
       // Per-field safe parse: a malformed JSON field returns null rather than crashing the whole response.
       let modules: string[] = [];
       try { modules = JSON.parse(row.modules) as string[]; }
@@ -547,6 +551,7 @@ export const quizRouter = router({
     .input(z.object({ bankKey: z.string().min(1).max(64) }))
     .query(async ({ input, ctx }) => {
       assertLearnerStateAllowed(ctx);
+      if (isHeldQuebecBank(input.bankKey)) return null;
       const db = await getDb();
       if (!db) {
         throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
@@ -557,6 +562,7 @@ export const quizRouter = router({
         .where(eq(moduleOverviews.bankKey, input.bankKey))
         .limit(1);
       if (rows.length === 0) return waterStudyNotes(input.bankKey, null);
+      if (isHeldQuebecBank(rows[0].bankKey)) return null;
       try {
         const book = reviewedCentralChapters(input.bankKey, JSON.parse(rows[0].overviewsJson));
         return waterStudyNotes(input.bankKey, book);
@@ -601,8 +607,9 @@ export const quizRouter = router({
         totalQuestions: total,
         conceptualCards: total - calculations,
         calculationQuestions: calculations,
-        // Inventory describes the default form. Grade and regional choices can differ.
-        mockQuestions: mockSpecification(course.courseKey).count,
+        // OW-1 and OW-2 require an explicit pathway. A single number here
+        // would suggest that every candidate sits the same form.
+        mockQuestions: quebecWastewaterBank(course.courseKey) ? null : mockSpecification(course.courseKey).count,
       };
     }),
 

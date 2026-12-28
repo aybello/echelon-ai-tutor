@@ -1,4 +1,5 @@
-import type { QuebecCourseKey } from "@shared/quebecBanks";
+import type { QuebecWastewaterProfileId } from "@shared/quebecWastewater";
+import type { QuebecStudyKey } from "@shared/quebecStudyBanks";
 import { bankMockGuidance } from "@/lib/usMockGuidance";
 import { californiaPracticeScoring } from "@/lib/usWastewaterScope";
 import { usesStateMockAccess } from "@shared/stateMockAccess";
@@ -296,7 +297,7 @@ export type ExamProductKey =
   | "us-class1-water" | "us-class1-water-dist" | "us-texas-class-d-water"
   | "pa-class-e-water-distribution" | "pa-wastewater-collection-e4" | "fl-water-distribution-l3"
   | "ca-wastewater-collection-csm1" | "ca-water-distribution-d1" | "ca-water-treatment-t1" | "ca-water-treatment-t2" | "ca-water-treatment-t3" | "ca-water-treatment-t4" | "ca-water-treatment-t5" | "ca-water-distribution-d2" | "ca-water-distribution-d3" | "ca-water-distribution-d4" | "ca-water-distribution-d5" | "ca-wastewater-treatment-i" | "ca-wastewater-treatment-iv" | "ca-wastewater-treatment-v" | "ca-wastewater-collection-csm2" | "ca-wastewater-collection-csm3" | "ca-wastewater-collection-csm4" | "fl-water-treatment-c" | "fl-water-treatment-d" | "fl-water-treatment-b" | "fl-water-treatment-a" | "fl-water-distribution-l2" | "fl-water-distribution-l1" | "fl-wastewater-treatment-d" | "fl-wastewater-treatment-c" | "fl-wastewater-treatment-b" | "fl-wastewater-treatment-a" | "nm-cs1-wastewater-collection" | "pa-wastewater-treatment-part1-general" | "tx-wastewater-d" | "tx-wastewater-treatment-c" | "tx-wastewater-b" | "tx-wastewater-a" | "tx-water-c" | "tx-water-b" | "tx-water-a" | "ut-water-distribution-d1" | "la-water-distribution" | "de-wastewater-treatment" | "ky-water-treatment-surface" | "ky-water-treatment-groundwater" | "ne-water-operator-grade-iv" | "nd-water-distribution" | "nm-water-distribution-ds1" | "wi-wastewater-general" | "newea-collection-grade-1" | "tx-water-c-distribution" | "tx-water-c-groundwater" | "tx-water-c-surface" | "tx-water-b-distribution" | "tx-water-b-groundwater" | "tx-water-b-surface" | "tx-wastewater-collection-i" | "tx-wastewater-collection-ii" | "tx-wastewater-collection-iii" | "pa-water-treatment" | "ca-wastewater-treatment" | "wi-water-treatment" | "wi-water-distribution" | "ut-water-treatment" | "ky-water-distribution" | "de-water-treatment" | "de-water-distribution" | "ne-water-treatment" | "nm-water-treatment" | "nm-wastewater-treatment" | "fl-wastewater-treatment" | "ne-wastewater-treatment" | "wi-wastewater-ss-basic" | "ky-wastewater-treatment" | "ky-wastewater-collection" | "ut-wastewater-treatment" | "ut-wastewater-collection" | "oh-water-treatment" | "oh-water-distribution" | "oh-wastewater-treatment" | "oh-wastewater-collection" | "nc-water-treatment" | "nc-water-distribution" | "nc-wastewater-treatment" | "nc-wastewater-collection" | "abc-water-treatment" | "abc-water-distribution" | "abc-wastewater-treatment" | "abc-wastewater-collection" | "il-water-supply" | "il-wastewater-treatment" | "il-wastewater-collection" | "mi-water-treatment" | "mi-water-distribution" | "mi-wastewater-treatment" | "ny-water-treatment" | "ny-water-distribution" | "in-water-treatment" | "in-water-distribution" | "in-wastewater-treatment" | "mn-water-supply" | "mn-wastewater-treatment" | "mn-wastewater-collection" | "ok-water-treatment" | "ok-water-distribution" | "ok-wastewater-treatment" | "ok-wastewater-collection" | "la-water-treatment" | "la-wastewater-treatment" | "la-wastewater-collection" | "nd-water-treatment" | "nd-wastewater-treatment" | "nd-wastewater-collection" | "ks-water-supply" | "ks-wastewater-treatment" | "wv-water-treatment" | "wv-water-distribution" | "wv-wastewater-treatment" | "ri-wastewater-treatment" | "ar-wastewater-treatment" | "co-water-treatment" | "co-water-distribution" | "co-wastewater-treatment" | "co-wastewater-collection" | "ia-water-treatment" | "ia-water-distribution" | "ia-wastewater-treatment" | "ia-wastewater-collection" | "ms-water-treatment" | "ms-water-distribution" | "ms-wastewater-treatment" | "ms-wastewater-collection" | "mo-water-treatment" | "mo-water-distribution" | "mo-wastewater-treatment" | "mo-wastewater-collection" | "vt-water-treatment" | "vt-water-distribution" | "vt-wastewater-treatment" | "vt-wastewater-collection"
-  | QuebecCourseKey
+  | QuebecStudyKey
   | "class1-water-dist" | "limited-surface-water" | "class2-water-dist" | "class3-water-dist" | "class4-water-dist"
   | "class1-wastewater-coll" | "class2-wastewater-coll" | "class3-wastewater-coll" | "class4-wastewater-coll";
 
@@ -362,6 +363,8 @@ export interface MockExamConfig {
   currentPath: string;
   /** Extra info line shown in intro, e.g. "502 questions · BC (EOCP Level I)" */
   infoLine?: string;
+  /** Explicit Québec wastewater exam pathway, separate from US grade/state. */
+  qcProfile?: QuebecWastewaterProfileId;
   /** Number of modules shown in stats grid (defaults to moduleTargets count) */
   moduleCount?: number;
   /** Stream for ScoreHistory ("water" | "wastewater") */
@@ -464,7 +467,7 @@ export default function MockExamShell(config: MockExamConfig) {
   const localState = (usWastewaterMock(config.productKey, state, now) ?? wpiWaterMock(config.productKey, state, now))?.stateCode;
   const grade = region === "MO" ? missouriMockGrade(config.productKey, search, now) : undefined;
   const practiceMarket = usPracticeScope(config.productKey, search) ? "us:" : "";
-  return <MockExamWorkspace key={config.productKey + ":" + practiceMarket + (extended ? "extended-" + extendedChoice : region ?? municipalGrade ?? localState ?? "")}
+  return <MockExamWorkspace key={config.productKey + ":" + (config.qcProfile ?? "") + practiceMarket + (extended ? "extended-" + extendedChoice : region ?? municipalGrade ?? localState ?? "")}
     {...config} municipalGrade={municipalGrade} extendedChoice={extendedChoice} extended={extended}
     title={grade ? `Missouri ${grade} Mock Exam` : region === "HI"
       ? `Hawaii ${config.productKey.endsWith("-dist") ? "DSO" : "WTPO"} Grade 1 Mock Exam` : config.title}
@@ -489,6 +492,7 @@ function MockExamWorkspace({
   extendedChoice,
   extended,
   municipalGrade,
+  qcProfile,
   examDuration: EXAM_DURATION,
   passThreshold,
   blueprintVersion,
@@ -532,7 +536,7 @@ function MockExamWorkspace({
   );
   const { user, loading: authLoading } = useAuth();
   const isQuebec = canonicalCourse?.examFamily === "qc-state";
-  const ownerRecovery = usesStateMockAccess(productKeyProp)
+  const ownerRecovery = !!qcProfile || usesStateMockAccess(productKeyProp)
     || productKeyProp === "fl-wastewater-treatment" || productKeyProp === "in-wastewater-treatment";
   const rpcClient = trpc.useUtils().client;
   const [navigatorOpen, setNavigatorOpen] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 769px)").matches);
@@ -629,7 +633,7 @@ function MockExamWorkspace({
   const [transferNotice, setTransferNotice] = useState("");
   const pendingDevice = useRef<string | null>(null);
   const transferClaimKey = "echelon.mock.claim:" + productKey + ":" + (extended ? "long" : "normal") + ":" +
-    (region ?? localPractice?.stateCode ?? "") + ":" + (municipalGrade ?? "");
+    (region ?? localPractice?.stateCode ?? "") + ":" + (qcProfile ?? municipalGrade ?? "");
   const startingRef = useMemo(() => ({ current: false }), [qc.proof]);
   const finalTimeRef = useRef(EXAM_DURATION);
   const municipal = municipalMock(productKeyProp);
@@ -653,7 +657,7 @@ function MockExamWorkspace({
     {active && <span>Your timer keeps running if you switch exams.</span>}
   </div>;
   const localState = localPractice?.stateCode;
-  const recoveryForm = extended ? "extended-" + extendedChoice : region ?? municipalGrade ?? localState;
+  const recoveryForm = extended ? "extended-" + extendedChoice : qcProfile ?? region ?? municipalGrade ?? localState;
   const recoveryKey = verifiedRecovery
     ? qc.proof ? `echelon.mock.v1:${productKeyProp}:${recoveryForm ? recoveryForm + ":" : ""}${qc.proof.owner}` : null
     : `echelon.mock.v1:${productKeyProp}:${recoveryForm ? recoveryForm + ":" : ""}${user?.email ?? storedEmailForAccess ?? "guest"}`;
@@ -762,6 +766,7 @@ function MockExamWorkspace({
       const form = {
         courseKey: productKey, accessToken: storedAccessTokenForAccess,
         ...(municipalGrade && { municipalGrade }),
+        ...(qcProfile && { qcProfile }),
         ...(extended && extendedChoice ? { studyState: extendedChoice, extendedPractice: true as const }
           : region || localPractice ? { studyState: region ?? localPractice?.stateCode } : {}),
       };
@@ -778,6 +783,10 @@ function MockExamWorkspace({
       if (moved && moved.action !== "resumed") return;
       const issued = moved ? {...moved, preview:false, transferable:true} : await startMock.mutateAsync({ ...form, ...(usPractice && { usPractice }) });
       if (currentActorRef.current !== activityActorKey) return;
+      if (qcProfile && (issued.qcProfile !== qcProfile || issued.examType !== productKey ||
+          issued.questions.length !== EXAM_QUESTIONS || issued.duration !== EXAM_DURATION || issued.preview)) {
+        throw new Error("La simulation reçue ne correspond pas au parcours choisi.");
+      }
       if (extended && (issued.questions.length !== EXAM_QUESTIONS || issued.duration !== EXAM_DURATION || issued.preview))
         throw new Error("The extended practice exam is unavailable. Return to the standard practice exam or try again.");
       if (municipalGrade && (issued.municipalGrade !== municipalGrade || issued.questions.length !== EXAM_QUESTIONS
@@ -842,7 +851,7 @@ function MockExamWorkspace({
         toast.error(!french && error instanceof Error ? error.message : t("mock.intro.startFailed"));
       }
     } finally { startingRef.current = false; setMoving(undefined); }
-  }, [transferClaimKey, rpcClient, locale, productKey, usPractice, region, municipalGrade, extended, extendedChoice, EXAM_QUESTIONS, EXAM_DURATION, localPractice, governedClassIV, storedAccessTokenForAccess, showProvinceSelector, selectedProvince, startMock.mutateAsync, activityActorKey, currentActorRef, startingRef, t]);
+  }, [transferClaimKey, rpcClient, locale, productKey, usPractice, region, municipalGrade, qcProfile, extended, extendedChoice, EXAM_QUESTIONS, EXAM_DURATION, localPractice, governedClassIV, storedAccessTokenForAccess, showProvinceSelector, selectedProvince, startMock.mutateAsync, activityActorKey, currentActorRef, startingRef, t]);
 
   // Earlier WPI wastewater drafts shared a generic storage slot even when
   // issued for a state. Use the receipt only as a transfer routing hint.
@@ -869,7 +878,7 @@ function MockExamWorkspace({
       const previousState = previousTransferState();
       await rpcClient.exam.transferMock.mutate({
         action:"save", courseKey:productKey, sessionToken, device:transferDevice, accessToken:storedAccessTokenForAccess,
-        municipalGrade, ...(extended && extendedChoice ? {studyState:extendedChoice,extendedPractice:true as const}
+        municipalGrade, ...(qcProfile && { qcProfile }), ...(extended && extendedChoice ? {studyState:extendedChoice,extendedPractice:true as const}
           : {studyState:region ?? localPractice?.stateCode ?? previousState}),
         progress: {currentIdx, flagged, selected:answers.map(a=>a.selected)},
       });
@@ -987,6 +996,8 @@ function MockExamWorkspace({
               continue;
             }
             // Receipt, not the URL or saved client metadata, defines the form.
+            if (qcProfile && (result.qcProfile !== qcProfile || result.preview ||
+              result.mode !== "owned" || result.questionNums.length !== EXAM_QUESTIONS || !result.questions)) continue;
             if (result.municipalGrade !== municipalGrade || result.region !== (extended ? extendedChoice : region)
               || result.extended !== extended) {
               if (region && !result.region && !result.municipalGrade) {
@@ -1048,6 +1059,7 @@ function MockExamWorkspace({
         return;
       }
       const saved = JSON.parse(raw);
+      if (qcProfile && !serverVerified) return;
       if (extended && (saved.version !== 2 || saved.questions?.length !== EXAM_QUESTIONS)) return;
       // A generic issued draft keeps its original length. Only a selected grade
       // must match the current graded form; never adopt another grade's draft.
@@ -1109,7 +1121,7 @@ function MockExamWorkspace({
     } catch { /* Storage may be unavailable or an old draft invalid. */ } };
     void restore();
     return () => { cancelled = true; };
-  }, [recoveryKey, identityRecoveryKey, streamOptions, authLoading, activityActorKey, productKeyProp, verifiedRecovery, qc.tokenVersion, qc.denied, currentActorRef, EXAM_DURATION, EXAM_QUESTIONS, municipalGrade, extended, region, localState, user?.email, storedEmailForAccess, selectedAnonymousKey]);
+  }, [recoveryKey, identityRecoveryKey, streamOptions, authLoading, activityActorKey, productKeyProp, verifiedRecovery, qc.tokenVersion, qc.denied, currentActorRef, EXAM_DURATION, EXAM_QUESTIONS, municipalGrade, qcProfile, extended, region, localState, user?.email, storedEmailForAccess, selectedAnonymousKey]);
 
   useEffect(() => {
     if (!recoveryKey || authLoading || recoveryLoaded.current !== identityRecoveryKey
@@ -1366,6 +1378,7 @@ function MockExamWorkspace({
                 {badge}
               </div>
               <h1 style={{ fontSize: 24, fontWeight: 900, color: "#0F172A", margin: "0 0 8px" }}>{title}</h1>
+              {qcProfile && <p className="mb-4 text-sm"><Link className="font-semibold text-blue-800 underline" href={currentPath}>Changer de parcours</Link></p>}
               {municipal ? gradeChoice("intro") : region === "HI" ? <p className="mb-5 text-sm leading-relaxed text-slate-600">
                 Hawaii allows three hours for 110 questions. This practice exam follows the WPI scoring model
                 with ten unscored items and a 70% practice target. Check your registration notice for official scoring.

@@ -1,3 +1,4 @@
+import { quebecWastewaterBank } from "@shared/quebecWastewater";
 import { quebecPracticeNote } from "@shared/quebecBanks";
 import { waterPracticeContext } from "@shared/usWaterPractice";
 import { currentSiteLanguage } from "@/lib/siteLanguage";
@@ -138,8 +139,9 @@ export default function QuizGate({
   );
   const offerFeatures = localeCourse?.examFamily === "qc-state" ? [
     bankMeta.data?.totalQuestions ? `${bankMeta.data.totalQuestions} questions de pratique avec explications` : "Banque de questions de pratique avec explications",
-    "Examen de simulation de 50 questions, 3 heures, seuil de 60 %",
-    "Cartes mémoire et accès de 12 mois à ce cours",
+    ...(quebecWastewaterBank(productKey)
+      ? ["Simulation selon le parcours choisi, 3 heures, seuil de 60 %", "Cartes mémoire"]
+      : ["Examen de simulation de 50 questions, 3 heures, seuil de 60 %", "Cartes mémoire et accès de 12 mois à ce cours"]),
     "Préparation indépendante, pas une certification officielle",
   ] : buildAuthoritativeOfferFeatures({
     courseLabel: course?.displayName ?? offer.productName,

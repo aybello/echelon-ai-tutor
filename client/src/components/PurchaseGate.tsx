@@ -1,3 +1,4 @@
+import { quebecWastewaterBank } from "@shared/quebecWastewater";
 import { quebecPracticeNote } from "@shared/quebecBanks";
 import { currentSiteLanguage } from "@/lib/siteLanguage";
 // PurchaseGate — checks if the user has purchased a specific exam type
@@ -165,6 +166,7 @@ export default function PurchaseGate({
     { enabled: Boolean(bankKey), staleTime: 60_000, retry: 1 },
   );
   const certificateNote = quebecPracticeNote(productKey ?? "");
+  const wastewater = quebecWastewaterBank(productKey);
   const referral = useReferralCheckout(otherSite ? undefined : productKey, isQuebec || undefined, us);
   const createCheckout = trpc.stripe.createCheckoutSession.useMutation({
     onError: error => referral.onError(error),
@@ -254,8 +256,9 @@ export default function PurchaseGate({
 
   const featureList = isQuebec ? [
     bankMeta.data?.totalQuestions ? `${bankMeta.data.totalQuestions} questions de pratique avec explications` : "Banque de questions de pratique avec explications",
-    "Examen de simulation de 50 questions, 3 heures, seuil de 60 %",
-    "Cartes mémoire et accès de 12 mois à ce cours",
+    ...(wastewater
+      ? ["Simulation selon le parcours choisi, 3 heures, seuil de 60 %", "Cartes mémoire"]
+      : ["Examen de simulation de 50 questions, 3 heures, seuil de 60 %", "Cartes mémoire et accès de 12 mois à ce cours"]),
     "Préparation indépendante, pas une certification officielle",
   ] : buildAuthoritativeOfferFeatures({
     courseLabel: course?.displayName ?? offer.productName,
@@ -401,7 +404,7 @@ export default function PurchaseGate({
             letterSpacing: "-0.5px",
           }}
         >
-          {isQuebec ? `Débloquer ${offer.productName}` : `Unlock ${offer.productName}`}
+          {isQuebec ? `Débloquer ${wastewater && !offer.available ? wastewater.label : offer.productName}` : `Unlock ${offer.productName}`}
         </h2>
         <p style={{ color: "#5B6B82", fontSize: 14, lineHeight: 1.6, margin: "0 0 20px" }}>
           {offer.available

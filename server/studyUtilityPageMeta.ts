@@ -20,7 +20,6 @@ import { getAllCourses, type CourseEntry } from "../shared/courseRegistry";
 import { mathInventory } from "../shared/operatorInventory";
 import { MUNICIPAL_SOLUTIONS_META } from "../shared/municipalSolutionsMeta";
 import { statePracticeBank } from "../shared/pennsylvaniaBanks";
-import { quebecBank } from "../shared/quebecBanks";
 
 const SITE_URL = "https://echeloninstitute.ca";
 
@@ -451,7 +450,7 @@ export function getStudyUtilityPageMeta(): StudyUtilityPageMeta[] {
 
   for (const course of getAllCourses()) {
     // Quebec tools and signed wastewater tabs use private, noindex app routes.
-    if (!course.isActive || quebecBank(course.courseKey) || wastewaterStreamForProduct(course.courseKey)) continue;
+    if (!course.isActive || course.examFamily === "qc-state" || wastewaterStreamForProduct(course.courseKey)) continue;
     // Skip the 309A mock/flashcards — those are hand-authored in pageSsr.ts already.
     if (course.courseKey === "electrician-309a") continue;
     push(mockPageMeta(course));

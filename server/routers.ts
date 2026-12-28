@@ -45,7 +45,9 @@ import { collectionMockPool } from "./collectionMockPool";
 import { UNAVAILABLE_MOCK_MODULE } from "../shared/mockResult";
 import { matchesResultExamType, resultExamType } from "./examResultType";
 import { examCourseFilter } from "./courseActivityScope";
-import { MockReviewTooLargeError, scoredMockQuestionNums, activeMockQuestion, issueMockSession, issuedMockQuestions, issueMockReviewToken, mockOwner, mockSpecification, verifyMockReviewContext, verifyMockSession, validateMockSubmission, selectMockQuestions, shortenMockTargets, MOCK_SUBMISSION_GRACE_MS } from "./mockExamSession";
+import { drawQuebecWastewaterMock, quebecWastewaterBank } from "../shared/quebecWastewater";
+import { isHeldQuebecBank } from "../shared/quebecStudyBanks";
+import { qcProfileSchema, MockReviewTooLargeError, scoredMockQuestionNums, activeMockQuestion, issueMockSession, issuedMockQuestions, issueMockReviewToken, mockOwner, mockSpecification, verifyMockReviewContext, verifyMockSession, validateMockSubmission, selectMockQuestions, shortenMockTargets, MOCK_SUBMISSION_GRACE_MS } from "./mockExamSession";
 import { ontarioWastewaterMockProfile } from "../shared/ontarioWastewaterMock";
 import { selectWastewaterMockQuestions } from "./wastewaterMockAreaResolver";
 import { ELECTRICIAN_309A_MODULES } from "../shared/electrician309aBlueprint";
@@ -165,7 +167,8 @@ async function mockLearnerContext(ctx: TrpcContext, key: string, token?: string,
 }
 
 function usesOwnerMockRecovery(key: string) {
-  return usesStateMockAccess(key) || key === "fl-wastewater-treatment" || key === "in-wastewater-treatment";
+  return (!!quebecWastewaterBank(key) && resolveCourseKey(key)?.isActive === true) ||
+    usesStateMockAccess(key) || key === "fl-wastewater-treatment" || key === "in-wastewater-treatment";
 }
 
 export const appRouter = router({
@@ -532,7 +535,7 @@ export const appRouter = router({
         const snapshot = issuedMockQuestions(manifest);
         return { mode: anonymous ? "anonymous" as const : "owned" as const,
           sessionId: manifest.sessionId, examType: manifest.examType, courseKey: manifest.courseKey,
-          municipalGrade: manifest.municipalGrade, region: manifest.extendedState ?? manifest.pretestState ?? manifest.timerState,
+          qcProfile: manifest.qcProfile, municipalGrade: manifest.municipalGrade, region: manifest.extendedState ?? manifest.pretestState ?? manifest.timerState,
           wisconsinThreshold: manifest.wisconsinThreshold,
           extended: !!manifest.extendedState, deadline: manifest.deadline, preview: manifest.preview,
           questionNums: manifest.questionNums, questions: snapshot?.map(q => activeMockQuestion({ ...q, id: q.questionNum })) ?? null };
@@ -556,10 +559,12 @@ export const appRouter = router({
         studyState: z.enum(["AZ", "SD", "HI", "MO", "OH", ...REGIONAL_WASTEWATER_STATES, ...extendedStates]).optional(),
         usPractice: z.literal(true).optional(),
         extendedPractice: z.literal(true).optional(),
+        qcProfile: qcProfileSchema.optional(),
         municipalGrade: z.enum(municipalGrades).optional(),
       }))
       .mutation(async ({ input, ctx }) => {
-        const spec = mockSpecification(input.courseKey, input.studyState, undefined, input.municipalGrade, input.extendedPractice);
+        const spec = mockSpecification(input.courseKey, input.studyState, undefined, input.municipalGrade, input.extendedPractice, input.qcProfile);
+        if (spec.qcProfile && input.usPractice) throw new TRPCError({ code: "BAD_REQUEST" });
         if (input.studyState === "OH" && spec.pretestState !== "OH" && !spec.municipalGrade?.startsWith("OH-")) {
           throw new TRPCError({ code: "BAD_REQUEST", message: "Choose an Ohio exam available for this course." });
         }
@@ -652,7 +657,13 @@ export const appRouter = router({
           let pretestPool = pool;
           const grade = spec.municipalGrade;
           let ohioPretest: typeof pool | undefined;
-          if (grade?.startsWith("OH-")) {
+          if (spec.qcProfile) {
+            try {
+              selected = drawQuebecWastewaterMock(spec.courseKey, spec.qcProfile, pool);
+            } catch {
+              throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Certaines compétences ne comptent pas assez de questions pour cette simulation. La pratique reste accessible." });
+            }
+          } else if (grade?.startsWith("OH-")) {
             // Draw the whole form inside the same class pool so the hidden
             // questions cannot be identified by topic or borrowed from another class.
             const form = selectOhioMock(spec.courseKey, grade, pool);
@@ -726,7 +737,7 @@ export const appRouter = router({
             owner: mockOwner(identity),
             ...(transferable && generalPractice && {generalPractice:true as const}),
             ...(transferable && blueprint && usWastewaterMock(spec.courseKey, input.studyState)?.classFourOverride && {uses2025Blueprint:true as const}),
-            ...(transferable && {transferForm: transferForm(spec.courseKey,input.studyState,input.municipalGrade,input.extendedPractice)}),
+            ...(transferable && {transferForm: transferForm(spec.courseKey,input.studyState,input.municipalGrade,input.extendedPractice,spec.qcProfile)}),
             preview,
             questionNums: selected.map(q => q.id),
             issuedQuestions: selected.map(question => ({
@@ -777,6 +788,7 @@ export const appRouter = router({
           sessionId: issued.manifest.sessionId, token: issued.token,
           deadline: issued.manifest.deadline, duration: spec.duration,
           examType: spec.examType, preview, transferable,
+          ...(spec.qcProfile && { qcProfile: spec.qcProfile }),
           ...(spec.municipalGrade && { municipalGrade: spec.municipalGrade }),
           questions: deliveredQuestions, activityTracking,
           ...(generalPractice ? { generalPractice: true } : {}),
@@ -788,7 +800,7 @@ export const appRouter = router({
     getHistory: publicProcedure
       .input(z.object({
         sessionId: z.string().min(1).max(64),
-        examType: z.enum(["class1", "wqa", "oit", "oit-ww", "class1-water", "class1-ww", "class2-water", "class2-ww", "class3-water", "class3-ww", "class4-water", "class4-ww", "wpi-class1-water", "wpi-class2-water", "wpi-class3-water", "wpi-class4-water", "wpi-class1-wastewater", "wpi-class2-wastewater", "wpi-class3-wastewater", "wpi-class4-wastewater", "wpi-class1-water-dist", "wpi-class2-water-dist", "wpi-class3-water-dist", "wpi-class4-water-dist", "wpi-class1-water-coll", "wpi-class2-water-coll", "wpi-class3-water-coll", "wpi-class4-water-coll", "class1-water-dist", "limited-surface-water", "class2-water-dist", "class3-water-dist", "class4-water-dist", "class1-wastewater-coll", "class2-wastewater-coll", "class3-wastewater-coll", "class4-wastewater-coll", "us-class1-water", "us-class1-water-dist", "us-texas-class-d-water", "pa-class-e-water-distribution", "pa-wastewater-collection-e4", "fl-water-distribution-l3", "ca-wastewater-collection-csm1", "ca-water-distribution-d1", "ca-water-treatment-t1", "ca-water-treatment-t2", "ca-water-treatment-t3", "ca-water-treatment-t4", "ca-water-treatment-t5", "ca-water-distribution-d2", "ca-water-distribution-d3", "ca-water-distribution-d4", "ca-water-distribution-d5", "ca-wastewater-treatment-i", "ca-wastewater-treatment-iv", "ca-wastewater-treatment-v", "ca-wastewater-collection-csm2", "ca-wastewater-collection-csm3", "ca-wastewater-collection-csm4", "fl-water-treatment-c", "fl-water-treatment-d", "fl-water-treatment-b", "fl-water-treatment-a", "fl-water-distribution-l2", "fl-water-distribution-l1", "fl-wastewater-treatment-d", "fl-wastewater-treatment-c", "fl-wastewater-treatment-b", "fl-wastewater-treatment-a", "nm-cs1-wastewater-collection", "pa-wastewater-treatment-part1-general", "tx-wastewater-d", "tx-wastewater-treatment-c", "tx-wastewater-b", "tx-wastewater-a", "tx-water-c", "tx-water-b", "tx-water-a", "ut-water-distribution-d1", "la-water-distribution", "de-wastewater-treatment", "ky-water-treatment-surface", "ky-water-treatment-groundwater", "ne-water-operator-grade-iv", "nd-water-distribution", "nm-water-distribution-ds1", "wi-wastewater-general", "newea-collection-grade-1", "tx-water-c-distribution", "tx-water-c-groundwater", "tx-water-c-surface", "tx-water-b-distribution", "tx-water-b-groundwater", "tx-water-b-surface", "tx-wastewater-collection-i", "tx-wastewater-collection-ii", "tx-wastewater-collection-iii", "pa-water-treatment", "ca-wastewater-treatment", "wi-water-treatment", "wi-water-distribution", "ut-water-treatment", "ky-water-distribution", "de-water-treatment", "de-water-distribution", "ne-water-treatment", "nm-water-treatment", "nm-wastewater-treatment", "fl-wastewater-treatment", "ne-wastewater-treatment", "wi-wastewater-ss-basic", "ky-wastewater-treatment", "ky-wastewater-collection", "ut-wastewater-treatment", "ut-wastewater-collection", "oh-water-treatment", "oh-water-distribution", "oh-wastewater-treatment", "oh-wastewater-collection", "nc-water-treatment", "nc-water-distribution", "nc-wastewater-treatment", "nc-wastewater-collection", "abc-water-treatment", "abc-water-distribution", "abc-wastewater-treatment", "abc-wastewater-collection", "il-water-supply", "il-wastewater-treatment", "il-wastewater-collection", "mi-water-treatment", "mi-water-distribution", "mi-wastewater-treatment", "ny-water-treatment", "ny-water-distribution", "in-water-treatment", "in-water-distribution", "in-wastewater-treatment", "mn-water-supply", "mn-wastewater-treatment", "mn-wastewater-collection", "ok-water-treatment", "ok-water-distribution", "ok-wastewater-treatment", "ok-wastewater-collection", "la-water-treatment", "la-wastewater-treatment", "la-wastewater-collection", "nd-water-treatment", "nd-wastewater-treatment", "nd-wastewater-collection", "ks-water-supply", "ks-wastewater-treatment", "wv-water-treatment", "wv-water-distribution", "wv-wastewater-treatment", "ri-wastewater-treatment", "ar-wastewater-treatment", "co-water-treatment", "co-water-distribution", "co-wastewater-treatment", "co-wastewater-collection", "ia-water-treatment", "ia-water-distribution", "ia-wastewater-treatment", "ia-wastewater-collection", "ms-water-treatment", "ms-water-distribution", "ms-wastewater-treatment", "ms-wastewater-collection", "mo-water-treatment", "mo-water-distribution", "mo-wastewater-treatment", "mo-wastewater-collection", "vt-water-treatment", "vt-water-distribution", "vt-wastewater-treatment", "vt-wastewater-collection", "electrician-309a", "qc-opa", "qc-ord", "qc-ost", "qc-otufd", "qc-otund", "qc-oschv", "qc-ouca", "qc-odci", "qc-ocare", "qc-ocare-uv"]),
+        examType: z.enum(["class1", "wqa", "oit", "oit-ww", "class1-water", "class1-ww", "class2-water", "class2-ww", "class3-water", "class3-ww", "class4-water", "class4-ww", "wpi-class1-water", "wpi-class2-water", "wpi-class3-water", "wpi-class4-water", "wpi-class1-wastewater", "wpi-class2-wastewater", "wpi-class3-wastewater", "wpi-class4-wastewater", "wpi-class1-water-dist", "wpi-class2-water-dist", "wpi-class3-water-dist", "wpi-class4-water-dist", "wpi-class1-water-coll", "wpi-class2-water-coll", "wpi-class3-water-coll", "wpi-class4-water-coll", "class1-water-dist", "limited-surface-water", "class2-water-dist", "class3-water-dist", "class4-water-dist", "class1-wastewater-coll", "class2-wastewater-coll", "class3-wastewater-coll", "class4-wastewater-coll", "us-class1-water", "us-class1-water-dist", "us-texas-class-d-water", "pa-class-e-water-distribution", "pa-wastewater-collection-e4", "fl-water-distribution-l3", "ca-wastewater-collection-csm1", "ca-water-distribution-d1", "ca-water-treatment-t1", "ca-water-treatment-t2", "ca-water-treatment-t3", "ca-water-treatment-t4", "ca-water-treatment-t5", "ca-water-distribution-d2", "ca-water-distribution-d3", "ca-water-distribution-d4", "ca-water-distribution-d5", "ca-wastewater-treatment-i", "ca-wastewater-treatment-iv", "ca-wastewater-treatment-v", "ca-wastewater-collection-csm2", "ca-wastewater-collection-csm3", "ca-wastewater-collection-csm4", "fl-water-treatment-c", "fl-water-treatment-d", "fl-water-treatment-b", "fl-water-treatment-a", "fl-water-distribution-l2", "fl-water-distribution-l1", "fl-wastewater-treatment-d", "fl-wastewater-treatment-c", "fl-wastewater-treatment-b", "fl-wastewater-treatment-a", "nm-cs1-wastewater-collection", "pa-wastewater-treatment-part1-general", "tx-wastewater-d", "tx-wastewater-treatment-c", "tx-wastewater-b", "tx-wastewater-a", "tx-water-c", "tx-water-b", "tx-water-a", "ut-water-distribution-d1", "la-water-distribution", "de-wastewater-treatment", "ky-water-treatment-surface", "ky-water-treatment-groundwater", "ne-water-operator-grade-iv", "nd-water-distribution", "nm-water-distribution-ds1", "wi-wastewater-general", "newea-collection-grade-1", "tx-water-c-distribution", "tx-water-c-groundwater", "tx-water-c-surface", "tx-water-b-distribution", "tx-water-b-groundwater", "tx-water-b-surface", "tx-wastewater-collection-i", "tx-wastewater-collection-ii", "tx-wastewater-collection-iii", "pa-water-treatment", "ca-wastewater-treatment", "wi-water-treatment", "wi-water-distribution", "ut-water-treatment", "ky-water-distribution", "de-water-treatment", "de-water-distribution", "ne-water-treatment", "nm-water-treatment", "nm-wastewater-treatment", "fl-wastewater-treatment", "ne-wastewater-treatment", "wi-wastewater-ss-basic", "ky-wastewater-treatment", "ky-wastewater-collection", "ut-wastewater-treatment", "ut-wastewater-collection", "oh-water-treatment", "oh-water-distribution", "oh-wastewater-treatment", "oh-wastewater-collection", "nc-water-treatment", "nc-water-distribution", "nc-wastewater-treatment", "nc-wastewater-collection", "abc-water-treatment", "abc-water-distribution", "abc-wastewater-treatment", "abc-wastewater-collection", "il-water-supply", "il-wastewater-treatment", "il-wastewater-collection", "mi-water-treatment", "mi-water-distribution", "mi-wastewater-treatment", "ny-water-treatment", "ny-water-distribution", "in-water-treatment", "in-water-distribution", "in-wastewater-treatment", "mn-water-supply", "mn-wastewater-treatment", "mn-wastewater-collection", "ok-water-treatment", "ok-water-distribution", "ok-wastewater-treatment", "ok-wastewater-collection", "la-water-treatment", "la-wastewater-treatment", "la-wastewater-collection", "nd-water-treatment", "nd-wastewater-treatment", "nd-wastewater-collection", "ks-water-supply", "ks-wastewater-treatment", "wv-water-treatment", "wv-water-distribution", "wv-wastewater-treatment", "ri-wastewater-treatment", "ar-wastewater-treatment", "co-water-treatment", "co-water-distribution", "co-wastewater-treatment", "co-wastewater-collection", "ia-water-treatment", "ia-water-distribution", "ia-wastewater-treatment", "ia-wastewater-collection", "ms-water-treatment", "ms-water-distribution", "ms-wastewater-treatment", "ms-wastewater-collection", "mo-water-treatment", "mo-water-distribution", "mo-wastewater-treatment", "mo-wastewater-collection", "vt-water-treatment", "vt-water-distribution", "vt-wastewater-treatment", "vt-wastewater-collection", "electrician-309a", "qc-opa", "qc-ord", "qc-ost", "qc-otufd", "qc-otund", "qc-oschv", "qc-ouca", "qc-odci", "qc-ocare", "qc-ocare-uv", "qc-ow1", "qc-ow2"]).refine(key => !isHeldQuebecBank(key)),
         stream: z.enum(["water", "wastewater"]).optional(),
         calcOnly: z.boolean().optional(), // filter to only Math Practice sessions
       }))
@@ -1007,7 +1019,7 @@ export const appRouter = router({
               // loses this insert and cannot write duplicate analytics.
               await tx.insert(examResults).values({
                 sessionId: input.sessionId, userId: identity.userId, studentEmail: identity.studentEmail,
-                examType: resultExamType(manifest.examType), stream: /ww|wastewater|water-coll/.test(manifest.courseKey) ? "wastewater" : "water", score: correct, total,
+                examType: resultExamType(manifest.examType), stream: manifest.qcProfile || /ww|wastewater|water-coll/.test(manifest.courseKey) ? "wastewater" : "water", score: correct, total,
                 passed: passed ? "yes" : "no", timeTakenSeconds: Math.floor((Math.min(Date.now(), manifest.deadline) - manifest.startedAt) / 1000),
                 moduleBreakdown: JSON.stringify(moduleBreakdown), calcOnly: input.calcOnly ? "yes" : "no",
                 bankKey: storageBankKey, courseKey: manifest.courseKey,

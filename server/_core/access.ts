@@ -1,4 +1,4 @@
-import { QUEBEC_PRACTICE_BANKS } from "../../shared/quebecBanks";
+import { QUEBEC_STUDY_BANKS } from "../../shared/quebecStudyBanks";
 import { isUsTeamBilling } from "../../shared/usTeamBilling";
 import { getDb } from "../db";
 import { purchases, subscriptions, organizations, organizationMembers, teamFlexLicences } from "../../drizzle/schema";
@@ -76,7 +76,7 @@ const BANKKEY_EXAMTYPE_OVERRIDES: Record<string, string> = {
   "wpi-class2-wastewater-coll": "wpi-class2-water-coll",
   "wpi-class3-wastewater-coll": "wpi-class3-water-coll",
   "wpi-class4-wastewater-coll": "wpi-class4-water-coll",
-  ...Object.fromEntries(QUEBEC_PRACTICE_BANKS.map(bank => [bank.bankKey, bank.courseKey])),
+  ...Object.fromEntries(QUEBEC_STUDY_BANKS.map(bank => [bank.bankKey, bank.courseKey])),
 };
 
 export function bankKeyToExamType(bankKey: string): string {

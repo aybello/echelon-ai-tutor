@@ -5,7 +5,7 @@ import { plantTourIds, tourPath } from "./plantTourRoutes";
 import { equipmentRoutes } from "./equipmentRegistry";
 import { US_STATE_NAMES } from "./usStateNames";
 import { statePracticeBank } from "./pennsylvaniaBanks";
-import { quebecBank } from "./quebecBanks";
+import { quebecStudyBank } from "./quebecStudyBanks";
 import { getCourseByKey } from "./courseRegistry";
 import { wastewaterPaths } from "./wastewaterPaths";
 
@@ -36,7 +36,7 @@ export function classifyAppRoute(url: string): AppRoute {
   // Quebec study tools resolve only through Quebec banks, so a US or Ontario key
   // can never reach them, and an unreleased Quebec course stays not-found.
   const qcTool = /^\/quebec\/(?:pratique|examen|cartes)\/([a-z0-9-]+)$/.exec(path);
-  if (qcTool && quebecBank(qcTool[1]) && getCourseByKey(qcTool[1])?.isActive) return { kind: "public", path };
+  if (qcTool && quebecStudyBank(qcTool[1]) && getCourseByKey(qcTool[1])?.isActive) return { kind: "public", path };
   const activityCourse = /^\/courses\/([a-z0-9-]+)\/interactive$/.exec(path);
   if (activityCourse && getCourseByKey(activityCourse[1])?.isActive) return { kind: "public", path };
   return { kind: "not-found", path };

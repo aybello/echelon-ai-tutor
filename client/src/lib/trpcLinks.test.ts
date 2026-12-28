@@ -6,6 +6,9 @@ import type { Server } from "node:http";
 import superjson from "superjson";
 import { createAppTrpcLinks } from "./trpcLinks";
 import { createAppTrpcMiddleware } from "../../../server/_core/trpcMiddleware";
+import { issueMockSession, mockSpecification, verifyMockSession } from "../../../server/mockExamSession";
+
+vi.mock("../../../server/_core/env", () => ({ ENV: { cookieSecret: "offline-mock-transport-test" } }));
 
 let server: Server | undefined;
 afterEach(async () => {
@@ -24,6 +27,13 @@ async function fixture() {
     usTeam: t.router({
       offer: t.procedure.query(() => ({ tiers: [] })),
       checkoutStatus: t.procedure.input((input: unknown) => input).query(() => ({ state: "pending" })),
+    }),
+    exam: t.router({
+      recoverMock: t.procedure.input((input: unknown) => input as { sessionToken: string }).query(({ input }) => {
+        const manifest = verifyMockSession(input.sessionToken, "fixture-owner");
+        return { sessionId: manifest.sessionId, questions: manifest.questionNums.length };
+      }),
+      recoverMockExtra: t.procedure.query(() => "other"),
     }),
     ordinary: t.procedure.query(() => "ordinary result"),
     save: t.procedure.mutation(() => "saved result"),
@@ -86,6 +96,53 @@ describe("application tRPC owner-read transport privacy", () => {
       expect(request.body).toContain(String(order.orderId));
       expect(request.url).not.toMatch(/input=|cs_test|orderId|sessionId/);
     }
+  });
+
+  it("recovers a signed full exam larger than the HTTP header limit in one isolated POST", async () => {
+    const { client, requests } = await fixture();
+    const spec = mockSpecification("mn-water-supply");
+    // Use a real receipt with varied synthetic text so compression cannot shrink
+    // the fixture below the size of an ordinary full exam.
+    let seed = 37;
+    const text = () => Buffer.from(Array.from({ length: 128 }, () => {
+      seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+      return seed >>> 24;
+    })).toString("base64");
+    const issuedQuestions = Array.from({ length: spec.count }, (_, i) => ({
+      questionNum: i + 1, question: text(), module: "Practice", topic: null, difficulty: null,
+      options: ["A", "B", "C", "D"], correctIndex: 0, isCalc: false, explanation: null, steps: null, tip: null,
+    }));
+    const issued = issueMockSession({
+      ...spec, preview: false, owner: "fixture-owner", issuedQuestions,
+      questionNums: issuedQuestions.map(q => q.questionNum),
+    });
+    expect(issued.token.length).toBeGreaterThan(16_384);
+    const input = { courseKey: spec.courseKey, sessionToken: issued.token, accessToken: "fixture-access-token" };
+    const [result, other] = await Promise.all([client.query("exam.recoverMock", input), client.query("ordinary")]);
+    expect(result).toEqual({ sessionId: issued.manifest.sessionId, questions: spec.count });
+    expect(other).toBe("ordinary result");
+    expect(requests).toHaveLength(2);
+    const request = requests.find(r => new URL(r.url).pathname === "/api/trpc/exam.recoverMock")!;
+    expect(request.method).toBe("POST");
+    expect(request.credentials).toBe("include");
+    expect(request.body).toContain(input.sessionToken);
+    expect(request.body).toContain(input.accessToken);
+    expect(request.url).not.toContain("input=");
+    expect(requests.every(r => !/sessionToken|accessToken|fixture-access-token/.test(r.url))).toBe(true);
+    expect(requests.find(r => r.url.includes("ordinary"))?.method).toBe("GET");
+  });
+
+  it("does not allow POST on a similar exam procedure or a mixed batch", async () => {
+    const { origin } = await fixture();
+    const forced = createTRPCUntypedClient({ links: [httpBatchLink({
+      url: `${origin}/api/trpc`, transformer: superjson, methodOverride: "POST",
+    })] });
+    const refused = { data: { code: "METHOD_NOT_SUPPORTED" } };
+    await expect(forced.query("exam.recoverMockExtra")).rejects.toMatchObject(refused);
+    await Promise.all([
+      expect(forced.query("exam.recoverMock", { sessionToken: "unused" })).rejects.toMatchObject(refused),
+      expect(forced.query("ordinary")).rejects.toMatchObject(refused),
+    ]);
   });
 
   it("preserves ordinary query and mutation methods and does not enable POST for unrelated reads", async () => {

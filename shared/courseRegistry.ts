@@ -1,4 +1,4 @@
-import { QUEBEC_PRACTICE_BANKS } from "./quebecBanks";
+import { QUEBEC_STUDY_BANKS } from "./quebecStudyBanks";
 /**
  * Echelon Institute — Canonical Course Registry
  *
@@ -3218,7 +3218,7 @@ const REGISTRY: CourseEntry[] = [
   ...operatorCourses("MS", "Mississippi"),
   ...operatorCourses("MO", "Missouri"),
   ...operatorCourses("VT", "Vermont"),
-  ...QUEBEC_PRACTICE_BANKS.map(({ courseKey, label, certificate, bankKey, track }): CourseEntry => ({
+  ...QUEBEC_STUDY_BANKS.map(({ courseKey, label, certificate, bankKey, track }): CourseEntry => ({
     courseKey,
     displayName: `${label}, qualification du Québec`,
     shortName: certificate === "OPA" ? "QC OPA Aqueduc" : certificate === "ORD" ? "QC ORD Distribution" : `QC ${certificate}`,

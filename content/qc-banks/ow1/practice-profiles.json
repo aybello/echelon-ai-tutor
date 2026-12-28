@@ -1,0 +1,84 @@
+{
+  "bankKey": "qc-ow1-station-mecanisee",
+  "status": "unreviewed-local-only",
+  "language": "fr-CA",
+  "durationMinutes": 180,
+  "passPercent": 60,
+  "domains": [
+    {
+      "name": "Réseau",
+      "approximatePercent": 23,
+      "modules": [
+        "Réseau et arrivée à la station mécanisée",
+        "Pompage et hydraulique"
+      ],
+      "topics": {
+        "Collecte et prétraitement": [
+          "Apports d'eaux parasites",
+          "Diagnostic du réseau",
+          "Configuration des égouts",
+          "Débits du réseau"
+        ]
+      }
+    },
+    {
+      "name": "Mesure du débit",
+      "approximatePercent": 20,
+      "modules": [
+        "Débitmétrie en station mécanisée"
+      ]
+    },
+    {
+      "name": "Échantillonnage et suivi du traitement",
+      "approximatePercent": 57,
+      "modules": [
+        "Désinfection des effluents",
+        "Instrumentation et suivi des procédés",
+        "Caractérisation de l'affluent en station mécanisée",
+        "Traitement biologique en station mécanisée",
+        "Clarification et gestion des boues",
+        "Échantillonnage de l'affluent et de l'effluent",
+        "Entretien, registres et sécurité"
+      ],
+      "topics": {
+        "Collecte et prétraitement": [
+          "Dégrillage",
+          "Dessablage",
+          "Égalisation des débits"
+        ]
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "id": "acces",
+      "label": "Accès",
+      "source": "https://www.quebec.ca/emploi/informer-metier-profession/profession-metier-reglemente/connaitre-certificats-qualification-obligatoire/traitement-eaux-usees-station-mecanisee/ow-1-acces",
+      "publishedQuestionRange": [
+        45,
+        50
+      ],
+      "practiceCount": 50,
+      "practiceAllocation": [
+        12,
+        10,
+        28
+      ]
+    },
+    {
+      "id": "rehaussement",
+      "label": "Rehaussement",
+      "source": "https://www.quebec.ca/emploi/informer-metier-profession/profession-metier-reglemente/connaitre-certificats-qualification-obligatoire/traitement-eaux-usees-station-mecanisee-rehaussement",
+      "publishedQuestionRange": [
+        30,
+        40
+      ],
+      "practiceCount": 35,
+      "practiceAllocation": [
+        8,
+        7,
+        20
+      ]
+    }
+  ]
+}

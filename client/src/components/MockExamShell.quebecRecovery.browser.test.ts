@@ -20,7 +20,20 @@ const modules: Record<string, string> = {
   "@/_core/hooks/useAuth": "export const useAuth=()=>({user:null,loading:false});",
   "@/lib/trpc": `
     import {useState,useCallback} from 'react';
+    function issue(profile, accessToken) {
+      const id = 'exam-'+accessToken+':'+profile;
+      const deadline = Number(sessionStorage.getItem(id)) || Date.now()+10800000;
+      sessionStorage.setItem(id,String(deadline));
+      return {sessionId:id,token:'signed-'+accessToken+':'+profile,examType:window.course,
+        qcProfile:profile,preview:false,duration:10800,deadline,
+        questions:Array.from({length:profile==='acces'?50:35},(_,i)=>({id:i+1,module:'Sécurité',question:'Exercice '+profile+' '+(i+1),options:['Alpha','Bravo','Charlie','Delta']}))};
+    }
     export const trpc={useUtils:()=>({client:{exam:{recoverMock:{query:async input=>{
+      if(window.course==='qc-ow1') {
+        const receipt=issue(input.sessionToken.split(':')[1],input.accessToken);
+        if(receipt.token!==input.sessionToken) throw Error('Wrong owner');
+        return {...receipt,mode:'owned',courseKey:window.course,extended:false,questionNums:receipt.questions.map(q=>q.id)};
+      }
       if(input.sessionToken!=='signed-'+input.accessToken)throw Error('Wrong owner');
       const saved=JSON.parse(sessionStorage.getItem(Object.keys(sessionStorage).find(key=>key.startsWith('echelon.mock.v1:'))));
       return {mode:'owned',sessionId:saved.sessionId,examType:window.course,courseKey:window.course,region:window.course==='us-class1-water'?'HI':undefined,extended:false,
@@ -32,15 +45,16 @@ const modules: Record<string, string> = {
       const token=input.accessToken;const allowed=options.enabled&&(token==='restore-a'||token==='restore-b');
 
       return {data:options.enabled?{hasAccess:allowed,recoveryOwner:allowed?(token==='restore-a'?'a'.repeat(64):'b'.repeat(64)):null}:undefined,isLoading:false,isFetching:false,isSuccess:!!options.enabled,isError:false,refetch:async()=>{}};
-    }}},exam:{startMock:{useMutation:()=>({isPending:false,reset:()=>{},mutateAsync:async input=>{window.startCalls.push(input);return {sessionId:'exam-'+input.accessToken,token:'signed-'+input.accessToken,examType:window.course,preview:false,duration:10800,deadline:Date.now()+10800000,questions:[{id:71,module:'Sécurité',question:'Question privée '+input.accessToken,options:['Alpha','Bravo','Charlie','Delta']}]};}})},
+    }}},exam:{startMock:{useMutation:()=>({isPending:false,reset:()=>{},mutateAsync:async input=>{window.startCalls.push(input);if(input.qcProfile)return issue(input.qcProfile,input.accessToken);return {sessionId:'exam-'+input.accessToken,token:'signed-'+input.accessToken,examType:window.course,preview:false,duration:10800,deadline:Date.now()+10800000,questions:[{id:71,module:'Sécurité',question:'Question privée '+input.accessToken,options:['Alpha','Bravo','Charlie','Delta']}]};}})},
       submitMock:{useMutation:()=>({isPending:false,reset:()=>{},mutate:()=>{}})}},tutor:{chat:{useMutation:()=>({isPending:false,mutate:()=>{}})}}};`,
 };
 beforeAll(async () => {
   const result = await build({ bundle: true, write: false, format: "iife", jsx: "automatic", outfile: "fixture.js",
     loader: { ".woff": "dataurl", ".woff2": "dataurl", ".ttf": "dataurl" },
-    stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `import React from 'react';import {createRoot} from 'react-dom/client';import {QueryClient,QueryClientProvider} from '@tanstack/react-query';import MockExamShell from './client/src/components/MockExamShell';window.accessCalls=[];window.startCalls=[];createRoot(document.getElementById('root')).render(<QueryClientProvider client={new QueryClient()}><MockExamShell title='Simulation Québec' badge='OPA' examQuestions={50} examDuration={10800} passThreshold={0.6} moduleTargets={{}} moduleColors={{}} productKey={window.course} practicePath={'/quebec/pratique/'+window.course} practiceLabel='Pratique' currentPath={'/quebec/examen/'+window.course}/></QueryClientProvider>);` },
+    stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `import React from 'react';import {createRoot} from 'react-dom/client';import {QueryClient,QueryClientProvider} from '@tanstack/react-query';import MockExamShell from './client/src/components/MockExamShell';window.accessCalls=[];window.startCalls=[];const profile=new URLSearchParams(location.search).get("parcours")??undefined;createRoot(document.getElementById('root')).render(<QueryClientProvider client={new QueryClient()}><MockExamShell title='Simulation Québec' badge='OPA' qcProfile={profile} examQuestions={profile==='rehaussement'?35:50} examDuration={10800} passThreshold={0.6} moduleTargets={{}} moduleColors={{}} productKey={window.course} practicePath={'/quebec/pratique/'+window.course} practiceLabel='Pratique' currentPath={'/quebec/examen/'+window.course}/></QueryClientProvider>);` },
     alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
     plugins: [{ name: "isolated-mock-owner", setup(b) {
+      b.onLoad({ filter: /quebecWastewaterRelease\.ts$/ }, () => ({ contents: "export const RELEASED_QC_WASTEWATER=['qc-ow1'];" }));
       b.onResolve({ filter: /^@\// }, a => a.path in modules ? { path: a.path, namespace: "fixture" } : undefined);
       b.onLoad({ filter: /.*/, namespace: "fixture" }, a => ({ loader: "tsx", contents: modules[a.path], resolveDir: process.cwd() }));
     } }],
@@ -167,3 +181,44 @@ describe("Verified-owner paid mock draft recovery", { timeout: 15000 }, () => {
     } finally { await page.close(); }
   });
 });
+
+it("resumes each wastewater pathway with its own answers and original signed deadline", async () => {
+  const {page, errors} = await mount("qc-ow1");
+  const key = (profile: string) => "echelon.mock.v1:qc-ow1:" + profile + ":" + "a".repeat(64);
+  const read = (profile: string) => page.evaluate(k => JSON.parse(sessionStorage.getItem(k) ?? "null"), key(profile));
+  async function open(profile: string, fresh: boolean) {
+    await page.goto("https://mock-owner.echelon.test/quebec/examen/qc-ow1?parcours=" + profile);
+    await page.addScriptTag({content: script});
+    if (fresh) await page.getByRole("button", {name: /Commencer|Démarrer/}).first().click();
+    await page.getByText("Exercice " + profile + " 1", {exact: true}).waitFor();
+    expect(await page.evaluate(() => (window as any).startCalls.length)).toEqual(fresh ? 1 : 0);
+  }
+  try {
+    await open("acces", true);
+    await page.getByRole("button", {name: /Alpha/}).first().click();
+    await expect.poll(async () => (await read("acces"))?.answers[0].selected).toBe(0);
+    const first = await read("acces");
+    expect(first.answers).toHaveLength(50);
+    await open("rehaussement", true);
+    await page.getByRole("button", {name: /Bravo/}).first().click();
+    await expect.poll(async () => (await read("rehaussement"))?.answers[0].selected).toBe(1);
+    const second = await read("rehaussement");
+    expect(second.answers).toHaveLength(35);
+    // The server receipt must override any client-side changes to the clock.
+    await page.evaluate(k => {
+      const draft = JSON.parse(sessionStorage.getItem(k)!);
+      draft.deadline += 900000;
+      sessionStorage.setItem(k, JSON.stringify(draft));
+    },key("acces"));
+    await open("acces", false);
+    await expect.poll(async () => (await read("acces"))?.deadline).toBe(first.deadline);
+    expect((await read("acces")).answers[0].selected).toBe(0);
+    await open("rehaussement", false);
+    expect((await read("rehaussement")).deadline).toBe(second.deadline);
+    expect((await read("rehaussement")).answers[0].selected).toBe(1);
+    await page.evaluate(() => localStorage.setItem("echelon_access_token","restore-b"));
+    await expect.poll(() => read("acces")).toBeNull();
+    await expect.poll(() => read("rehaussement")).toBeNull();
+    expect(errors).toEqual([]);
+  } finally { await page.close(); }
+}, 15000);
