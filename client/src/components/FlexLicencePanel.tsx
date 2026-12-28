@@ -14,6 +14,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { flexDisplayStatus } from "@/lib/flexProgressMetrics";
 import { prepareSingleInvitePreview, type SingleInvitePreview } from "@/lib/singleInvitePreview";
 import { courseKeyToLabel, resolveCourseKey } from "@shared/courseRegistry";
 import { toast } from "sonner";
@@ -144,6 +145,8 @@ export function FlexLicencePanel({ orgId, usFlex = false }: FlexLicencePanelProp
 
   const licences = licencesQuery.data ?? [];
   const now = Date.now();
+  const roster = licences.map(licence => ({ licence, status: flexDisplayStatus(licence, now) }));
+  const active = roster.filter(row => row.status === "active");
   const withinDays = (value: Date | string | null, days: number) => {
     if (!value) return false;
     const remaining = new Date(value).getTime() - now;
@@ -155,8 +158,8 @@ export function FlexLicencePanel({ orgId, usFlex = false }: FlexLicencePanelProp
     return Number.isFinite(remaining) && remaining < 0;
   };
   const unusedCount = licences.filter(licence => licence.status === "unused" && !isOverdue(licence.activationDeadline)).length;
-  const expiringAccessCount = licences.filter(licence =>
-    licence.status === "active" && withinDays(licence.accessEndsAt, 30)
+  const expiringAccessCount = active.filter(({ licence }) =>
+    withinDays(licence.accessEndsAt, 30)
   ).length;
   const invitedNearDeadline = licences.filter(licence =>
     licence.status === "invited" && withinDays(licence.activationDeadline, 14)
@@ -219,10 +222,11 @@ export function FlexLicencePanel({ orgId, usFlex = false }: FlexLicencePanelProp
     if (bulkRows.length === 0) setBulkRows([{ clientRowId: createRowId(), operatorEmail: "", courseKey: courseOptions[0]?.key ?? "" }]);
   };
   const exportReport = () => {
+    const exportedAt = Date.now();
     const headers = ["licence_id", "operator_email", "course", "term_months", "status", "invited_at", "activated_at", "access_ends_at", "activation_deadline"];
     const rows = licences.map((licence) => [
       licence.id, licence.invitedEmail, resolveCourseKey(licence.courseKey)?.courseKey ?? licence.courseKey,
-      licence.termMonths, licence.status, licence.invitedAt ? new Date(licence.invitedAt).toISOString() : "",
+      licence.termMonths, flexDisplayStatus(licence, exportedAt), licence.invitedAt ? new Date(licence.invitedAt).toISOString() : "",
       licence.activatedAt ? new Date(licence.activatedAt).toISOString() : "",
       licence.accessEndsAt ? new Date(licence.accessEndsAt).toISOString() : "",
       new Date(licence.activationDeadline).toISOString(),
@@ -262,7 +266,7 @@ export function FlexLicencePanel({ orgId, usFlex = false }: FlexLicencePanelProp
           <CardTitle className="flex flex-wrap items-center gap-2">
             <span>Course Passes</span>
             <Badge variant="outline" className="text-xs">
-              {licences.filter((licence) => licence.status === "active").length} active / {licences.length} total
+              {active.length} active / {licences.length} total
             </Badge>
           </CardTitle>
           <div className="flex flex-wrap gap-2">
@@ -286,11 +290,11 @@ export function FlexLicencePanel({ orgId, usFlex = false }: FlexLicencePanelProp
                 <th className="pb-2 pr-4">Course</th><th className="pb-2 pr-4">Term</th><th className="pb-2 pr-4">Status</th>
                 <th className="pb-2 pr-4">Operator</th><th className="pb-2 pr-4">Licence dates</th><th className="pb-2">Actions</th>
               </tr></thead>
-              <tbody>{licences.map((licence) => (
+              <tbody>{roster.map(({ licence, status }) => (
                 <tr key={licence.id} className="border-b last:border-0">
                   <td className="py-2 pr-4 font-medium">{courseKeyToLabel(licence.courseKey)}</td>
                   <td className="py-2 pr-4">{licence.termMonths}mo</td>
-                  <td className="py-2 pr-4"><span className={`inline-block rounded px-2 py-0.5 text-xs font-medium ${STATUS_COLORS[licence.status] ?? "bg-gray-100"}`}>{licence.status}</span></td>
+                  <td className="py-2 pr-4"><span className={`inline-block rounded px-2 py-0.5 text-xs font-medium ${STATUS_COLORS[status] ?? "bg-gray-100"}`}>{status}</span></td>
                   <td className="py-2 pr-4 text-muted-foreground">{licence.invitedEmail ?? (licence.operatorUserId ? `User #${licence.operatorUserId}` : "—")}</td>
                   <td className="py-2 pr-4 text-xs text-muted-foreground">
                     {!licence.activatedAt && <div>Activate by {new Date(licence.activationDeadline).toLocaleDateString()}</div>}

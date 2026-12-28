@@ -3,6 +3,7 @@ import { Link, useSearch } from "wouter";
 import { PersonalBillingSession, type BillingLifetime } from "@/components/PersonalBillingSession";
 import { CheckCircle2, Clock3, GraduationCap, ShieldCheck } from "lucide-react";
 import { trpc } from "@/lib/trpc";
+import { flexDisplayStatus } from "@/lib/flexProgressMetrics";
 import LandingNav from "@/components/LandingNav";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -63,6 +64,7 @@ function ClaimContent({ isCurrent }: BillingLifetime) {
   });
 
   const targetLicenceId = claim.data?.licenceId ?? invitation?.licenceId;
+  const now = Date.now();
   const selectablePasses = (licences ?? []).filter((item) =>
     ["invited", "assigned", "active", "expired"].includes(item.status),
   );
@@ -91,7 +93,7 @@ function ClaimContent({ isCurrent }: BillingLifetime) {
 
   const courseName = pass?.courseName ?? invitation?.courseName ?? "your assigned course";
   const termMonths = pass?.termMonths ?? invitation?.termMonths;
-  const hasEnded = !!pass?.accessEndsAt && new Date(pass.accessEndsAt).getTime() <= Date.now();
+  const hasEnded = !!pass?.accessEndsAt && new Date(pass.accessEndsAt).getTime() <= now;
   const isActive = pass?.status === "active" && !hasEnded;
   const isAssigned = pass?.status === "assigned";
   const isExpired = pass?.status === "expired" || (pass?.status === "active" && hasEnded);
@@ -126,7 +128,7 @@ function ClaimContent({ isCurrent }: BillingLifetime) {
                 <label htmlFor="course-pass-picker" className="text-sm font-semibold text-slate-700">Choose a Course Pass</label>
                 <select id="course-pass-picker" className="h-12 w-full rounded-md border border-slate-300 bg-white px-3 text-sm" value={selectedLicenceId ?? ""} onChange={(event) => setSelectedLicenceId(event.target.value ? Number(event.target.value) : null)}>
                   <option value="">Select the pass you want to view</option>
-                  {selectablePasses.map((item) => <option key={item.id} value={item.id}>{item.courseName} · {item.termMonths} months · {item.status} · Pass #{item.id}</option>)}
+                  {selectablePasses.map((item) => <option key={item.id} value={item.id}>{item.courseName} · {item.termMonths} months · {flexDisplayStatus(item, now)} · Pass #{item.id}</option>)}
                 </select>
               </div>
             ) : null}

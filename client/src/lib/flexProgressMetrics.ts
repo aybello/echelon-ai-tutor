@@ -1,4 +1,12 @@
 type ProgressRow = { status: string; operatorKey?: string | null; operatorEmail: string | null; totalAttempts: number; correctAttempts: number; readinessScore: number; readinessAvailable: boolean; activityAvailable: boolean; daysActive30: number; accessEndsAt: Date | string | null };
+
+// The expiry job can lag behind the end of study access. This is a display
+// label only. Reporting grace and eligibility are separate server decisions.
+export function flexDisplayStatus(row: Pick<ProgressRow, "status" | "accessEndsAt">, now: number) {
+  return row.status === "active" && row.accessEndsAt != null && new Date(row.accessEndsAt).getTime() <= now
+    ? "expired" : row.status;
+}
+
 export function flexRowIsStudying(row: Pick<ProgressRow, 'status' | 'daysActive30' | 'accessEndsAt'>, now = new Date()) {
   return row.status === 'active' && !!row.accessEndsAt && new Date(row.accessEndsAt) > now && row.daysActive30 > 0;
 }
