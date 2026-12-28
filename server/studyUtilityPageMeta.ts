@@ -355,14 +355,14 @@ const STANDALONE_HUBS: StudyUtilityPageMeta[] = [
     path: "/command",
     title: "Echelon Command · Drinking Water Incident Practice | Echelon Institute",
     description:
-      "Practise four drinking water incidents in Echelon Command. Read simulated plant data, make five decisions per scenario and review the consequences.",
+      "Practise five drinking water incidents in Echelon Command. Read simulated plant data, make five decisions per scenario and review the consequences.",
     h1: "Echelon Command",
     changefreq: "monthly",
     priority: "0.6",
     bodyHtml: `
       <h2>Drinking water incident practice</h2>
-      <p>Choose a scenario involving storm-related turbidity, a chemical dosing failure, a water main break or a boil water advisory. Use simulated readings to make five decisions, then review your score and the consequences of each choice.</p>
-      <p><a href="${SITE_URL}/lab">Review lab and sampling procedures</a> or <a href="${SITE_URL}/process">study the treatment process</a>.</p>
+      <p>Choose a scenario involving storm-related turbidity, pump cavitation, a chemical dosing failure, a water main break or a boil water advisory. Use simulated readings to make five decisions, then review your score and the consequences of each choice.</p>
+      <p><a href="${SITE_URL}/pumping">Explore pumping systems</a>, <a href="${SITE_URL}/lab">review lab and sampling procedures</a> or <a href="${SITE_URL}/process">study the treatment process</a>.</p>
     `,
   },
   {

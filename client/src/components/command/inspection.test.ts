@@ -4,8 +4,12 @@ import { inspectionFor, hasInspection } from "./inspection";
 import { parts } from "@shared/processParts";
 import { posterPins } from "../processLab/posters";
 
-it("uses the incident snapshot for both 3D runs and every recovery branch", () => {
-  const ids = ["cedar-ridge-storm", "riverside-main-break"];
+it("uses the incident snapshot for all 3D runs and every recovery branch", () => {
+  const ids = [
+    "cedar-ridge-storm",
+    "riverside-main-break",
+    "summit-pump-cavitation",
+  ];
   for (const scenario of ALL_SCENARIOS) {
     expect(hasInspection(scenario.id)).toBe(ids.includes(scenario.id));
     for (const base of scenario.steps) {
@@ -16,6 +20,10 @@ it("uses the incident snapshot for both 3D runs and every recovery branch", () =
           continue;
         }
         expect(step.telemetry).toContain(station!.reading);
+        if (scenario.id === "summit-pump-cavitation") {
+          expect(station?.unit).toBe("pump");
+          expect(station?.pumpIndex).toBe(scenario.steps.indexOf(base));
+        }
         expect(posterPins[station!.unit]).toHaveLength(
           parts[station!.unit].length
         );

@@ -5,6 +5,7 @@ import type { UnitId } from "@shared/processLab";
 // stay in their original exercises.
 type Inspection = {
   unit: UnitId;
+  pumpIndex?: number;
   title: string;
   reading: string;
   check: string;
@@ -24,6 +25,48 @@ const street = {
 } as const;
 
 const stations: Record<string, Record<string, Inspection>> = {
+  "summit-pump-cavitation": {
+    "pump-noise": {
+      pumpIndex: 0,
+      unit: "pump",
+      title: "P-101 alarm",
+      reading: "Vibration",
+      check:
+        "Inspect the eye and compare the rattle with P-102. Does continued flow override the vibration stop limit?",
+    },
+    "suction-evidence": {
+      pumpIndex: 1,
+      unit: "pump",
+      title: "P-101 alarm",
+      reading: "Strainer drop",
+      check:
+        "Compare the pumps at the same speed. Which drops more on P-101, available or required NPSH? What happens to the margin?",
+    },
+    "duty-transfer": {
+      pumpIndex: 2,
+      unit: "pump",
+      title: "P-101 alarm",
+      reading: "Model NPSH margin",
+      check:
+        "Compare P-102 at the same speed. The model assumes an independent inlet. How would you verify that on site?",
+    },
+    "verify-standby": {
+      pumpIndex: 3,
+      unit: "pump",
+      title: "P-102 duty",
+      reading: "Model NPSH margin",
+      check:
+        "Compare the new duty point with the alarm. A positive margin alone cannot establish adequate reserve.",
+    },
+    "maintenance-handover": {
+      pumpIndex: 4,
+      unit: "pump",
+      title: "P-102 duty",
+      reading: "Vibration",
+      check:
+        "Inspect the seal and impeller on the P-101 replay. Which energy sources must be secured before anyone opens the equipment?",
+    },
+  },
   "cedar-ridge-storm": {
     "source-shift": {
       unit: "intake",

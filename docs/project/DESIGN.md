@@ -45,6 +45,8 @@ Use [course navigation](../../client/src/lib/courseNavigation.ts) for game links
 
 [Echelon Command](../../client/src/pages/IncidentCommand.tsx) uses the same learner workspace for scenario selection, incident decisions and review. Keep the Institute navigation and the current regional study context. Shuffle the displayed actions once per run and use their original IDs for branching and scoring. Keep simulated readings separate from estimates of plant state. The review links to a relevant process lesson without closing the operator’s results.
 
+For [equipment troubleshooting](../../client/src/components/command/PumpInspection.tsx), keep the recorded alarm, unscored model trials and current equipment status distinct. Use the guide’s calculations and inspection points. Show the time of the original reading during replay. Optional sound needs a user action and an equivalent visual cue. A change to the model must never clear a stop, authorize work or add points.
+
 ## Equipment is part of the teaching
 
 When motion explains the equipment, prefer a working, controllable model. When a static section, chart or labelled diagram communicates the idea more clearly, use it. Choose visuals for the misconception or process they explain.

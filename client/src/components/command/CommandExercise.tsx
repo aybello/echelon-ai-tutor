@@ -82,15 +82,29 @@ function Reading({item}: {item: Telemetry}) {
   </div>;
 }
 
-function RecordPanel({decisions, scenario, plantState}: Pick<ExerciseProps, "decisions" | "scenario" | "plantState">) {
+function RecordPanel({decisions, scenario, plantState, step}: Pick<ExerciseProps, "decisions" | "scenario" | "plantState" | "step">) {
   const ids = decisions.map(item => item.choiceId);
+  const pump = scenario.id === "summit-pump-cavitation";
+  const stopped = ids.length > 0;
+  const onDuty = ids.includes("changeover") || step.id === "verify-standby" || step.id === "maintenance-handover";
+  const lockedOut = ids.includes("secure-handover");
   return <section className="ec-card ec-record">
+    {pump ? <>
+      <h2><ShieldCheck size={19} aria-hidden />Station status</h2>
+      <dl className="ec-station-status">
+        <div><dt>P-101</dt><dd>{lockedOut ? "Locked out" : stopped ? "Stopped" : "Vibration alarm"}</dd></div>
+        <div><dt>P-102</dt><dd>{onDuty ? "On duty" : "Standby"}</dd></div>
+        <div><dt>Zone supply</dt><dd>{onDuty ? "P-102" : stopped ? "Storage tank" : "P-101"}</dd></div>
+      </dl>
+      <p>Speed trials leave the incident record and score unchanged.</p>
+    </> : <>
     <h2><ShieldCheck size={19} aria-hidden /> Simulated plant state</h2>
     {plantState.map(state => <div className="ec-state" key={state.label}>
       {state.label}<b>{state.value}%</b>
       <div><span style={{width: state.value + '%', backgroundColor: state.value < 50 ? "#b43337" : state.value < 75 ? "#c57b08" : "#07826c"}}/></div>
     </div>)}
     <p>These estimates reflect your choices in this exercise.</p>
+    </>}
     <details><summary><ClipboardList size={17} aria-hidden />Incident log ({decisions.length})</summary>
       <ol><li><time>{scenario.steps[0].time}</time> {scenario.incidentLabel}</li>
         {decisions.map((decision,i) =>
@@ -110,6 +124,11 @@ export default function CommandExercise(props: ExerciseProps) {
   const last = decisions.length === scenario.steps.length;
   const written = step.judgment && !judgmentDegraded && !choice;
   const station = inspectionFor(scenario.id, step);
+  const pumpIndex = station?.pumpIndex;
+  // During diagnosis and standby planning the live clock advances, but
+  // the alarm instruments still show the original P-101 recording.
+  const recordedAt = pumpIndex != null && pumpIndex < 3 ? scenario.steps[0].time : step.time;
+  const showResponse = choice && (pumpIndex === 0 || ["isolate-filter", "isolate-zone", "changeover"].includes(choice.id));
   const [paused, setPaused] = useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const body = useRef<HTMLDivElement>(null);
   function jump(selector: string) {
@@ -164,7 +183,7 @@ export default function CommandExercise(props: ExerciseProps) {
         tabIndex={-1} aria-label="Plant consequence">
         <h3><span>Plant consequence</span><b>{choice.points}/20</b></h3>
         <p>{choice.consequence}</p>
-        {station && (choice.id === "isolate-filter" || choice.id === "isolate-zone") &&
+        {station && showResponse &&
           <button className="ec-jump" onClick={() => jump(".ec-inspection")}>Inspect response in 3D</button>}
         {previous?.judgmentRubric && <>
           <h4>How your response was assessed</h4>
@@ -183,7 +202,7 @@ export default function CommandExercise(props: ExerciseProps) {
     </div>
     <aside className="ec-rail">
     <section className="ec-card ec-instruments" aria-label="Simulated readings">
-      <h2><Activity size={19} aria-hidden />Plant readings <time>{step.time}</time></h2>
+      <h2><Activity size={19} aria-hidden />{station?.pumpIndex != null ? station.title : "Plant readings"} <time>{recordedAt}</time></h2>
       <dl>{step.telemetry.map(item => <Reading key={item.label} item={item} />)}</dl>
     </section>
     <RecordPanel {...props}/>

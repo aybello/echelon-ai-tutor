@@ -8,6 +8,7 @@ import {
   westClosed,
   type WaterMode,
 } from "@shared/municipality";
+import PumpInspection from "./PumpInspection";
 import Scene from "../processLab/Scene";
 import "../processLab/ProcessLab.css";
 import type { inspectionFor } from "./inspection";
@@ -72,6 +73,34 @@ export default function CommandInspection({
     setSeen(last => (last.includes(i) ? last : [...last, i]));
   }
 
+  const controls = {
+    inspected: seen,
+    selected,
+    onPin: inspect,
+    onLayer: noop,
+    onCut: setCut,
+    onPause,
+    home: noop,
+    onMarkers: noop,
+    highlight,
+    onHighlight: setHighlight,
+  };
+
+  if (station.pumpIndex != null) {
+    return (
+      <PumpInspection
+        key={choiceId}
+        index={station.pumpIndex}
+        check={check}
+        choiceId={choiceId}
+        cut={cut}
+        paused={paused}
+        controls={controls}
+        onBack={() => select(null)}
+      />
+    );
+  }
+
   return (
     <div className="process-lab ec-inspection" tabIndex={-1}>
       <div className="pl-body">
@@ -79,7 +108,7 @@ export default function CommandInspection({
           stationLabel={
             choiceId && !offline && !isolated ? title + " · Before" : title
           }
-          inspected={seen}
+          {...controls}
           unit={unit}
           plant={plantFor(unit)}
           frame={{
@@ -91,15 +120,6 @@ export default function CommandInspection({
             mode,
             fault,
           }}
-          selected={selected}
-          onPin={inspect}
-          onLayer={noop}
-          onCut={setCut}
-          onPause={onPause}
-          home={noop}
-          onMarkers={noop}
-          highlight={highlight}
-          onHighlight={setHighlight}
         />
         {valves && !choiceId && (
           <div className="ec-valves">

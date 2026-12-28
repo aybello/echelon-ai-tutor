@@ -1,15 +1,62 @@
 import { useId } from "react";
 
-/** The three branches of a drinking water incident, drawn at card size. */
+/** Cutaway of the high-lift unit, with its seven backward-swept vanes. */
+function HighLiftPump({blue, metal}: {blue: string; metal: string}) {
+  return <>
+    <ellipse cx="180" cy="115" rx="135" ry="11" fill="#254968" opacity=".12"/>
+    <path d="M54 110l17-9h233l-17 9v9H54Z" fill="#345974"/>
+    <path d="M54 110l17-9h233l-17 9Z" fill="#aac4d2"/>
+    <path d="M287 110l17-9v9l-17 9Z" fill="#1e415f"/>
+    <path d="M77 107l9-19h57l9 19ZM210 107l6-18h59l6 18Z" fill="#173b5a"/>
+    {/* Ribbed motor, junction box and yellow coupling guard */}
+    <rect x="261" y="44" width="40" height="49" rx="14" fill={blue}/>
+    <rect x="197" y="38" width="88" height="61" rx="15" fill="#164c73"/>
+    <rect x="204" y="40" width="73" height="57" rx="8" fill={blue}/>
+    {[46,53,60,67,74,81,88,94].map(y=><g key={y}>
+      <path d={`M218 ${y}h55`} stroke="#113e66" strokeWidth="4" strokeLinecap="round"/>
+      <path d={`M218 ${y-1}h55`} stroke="#69b5dd" strokeWidth="2" strokeLinecap="round"/>
+    </g>)}
+    <rect x="226" y="24" width="35" height="17" rx="3" fill="#1c567d"/>
+    <rect x="223" y="23" width="41" height="5" rx="2" fill="#5d94ae"/>
+    <path d="M233 34h19" stroke="#e1eef5" strokeWidth="4"/>
+    <ellipse cx="205" cy="69" rx="12" ry="28" fill="#123855"/>
+    <rect x="154" y="54" width="50" height="31" rx="5" fill="#cd7528"/>
+    <rect x="154" y="54" width="50" height="24" rx="5" fill="#f9b436"/>
+    <path d="M164 58h36" stroke="#ffe9a1" strokeWidth="3"/>
+    <path d="M177 67h19m-19 5h19" stroke="#81471b" strokeWidth="2.5" strokeLinecap="round"/>
+    {/* Tangential discharge and exposed impeller */}
+    <rect x="101" y="27" width="72" height="84" rx="36" fill={blue}/>
+    <path d="M138 17h28v35h-28Z" fill={metal}/>
+    <path d="M134 49h35l4 16h-39Z" fill={blue}/>
+    <path d="M135 17h34v9h-34Z" fill={blue}/>
+    <ellipse cx="152" cy="17" rx="17" ry="5" fill="#467fa2"/>
+    <ellipse cx="152" cy="17" rx="12" ry="3" fill="#123855"/>
+    <g transform="translate(107 69) scale(.93 1)">
+      <circle r="44" fill="#144569"/>
+      <circle r="40" stroke="#4490b8" strokeWidth="5" fill="#123550"/>
+      <circle r="34" fill="#1e93b5" stroke="#c5edff" strokeWidth="2"/>
+      <circle r="29" fill="#9a5125" stroke="#ffd782" strokeWidth="2"/>
+      {Array.from({length: 7}, (_,i)=><g key={i} transform={`rotate(${i*360/7})`}>
+        <path d="M7 0Q24 1 17 23Q19 7 7 5Z" fill="#f6b331" stroke="#ffda7e" strokeWidth="1.5"/>
+        <circle cx="40" r="2.2" fill="#e4f6ff"/>
+      </g>)}
+      <circle r="8" fill="#113e66" stroke="#f8ce71" strokeWidth="2"/>
+      <path d="M-4 0l2-3.5h4L4 0 2 3.5h-4Z" fill={metal}/>
+    </g>
+  </>;
+}
+
+/** Drinking water incidents drawn at card size. */
 export default function IncidentIllustration({id}: {id: string}) {
   const uid = useId();
   const metal = 'url(#' + uid + '-metal)';
   const blue = 'url(#' + uid + '-blue)';
+  const pump = id === "summit-pump-cavitation";
   const chemical = id === "millbrook-chemical-dosing";
   const main = id === "riverside-main-break";
   return (
     <svg className="ec-art" viewBox="0 0 360 134" aria-hidden="true" focusable="false"
-      style={{background: chemical ? '#e4f4f4' : main ? '#e3effe' : '#eaeefa'}}>
+      style={{background: pump ? '#fbf2e2' : chemical ? '#e4f4f4' : main ? '#e3effe' : '#eaeefa'}}>
       <defs>
         <linearGradient id={uid + '-metal'}>
           <stop stopColor="#91adbb"/><stop offset=".26" stopColor="#f8fcfe"/>
@@ -23,7 +70,7 @@ export default function IncidentIllustration({id}: {id: string}) {
       <g fill="none" stroke="#799abb" opacity=".14">
         {[0,1,2,3,4,5,6,7].map(i=><path key={i} d="M-30 96Q50 16 145 65T390 17" transform={'translate(0 '+ (i*10 - 14)+')'}/>)}
       </g>
-      {chemical ? <>
+      {pump ? <HighLiftPump blue={blue} metal={metal}/> : chemical ? <>
         <ellipse cx="178" cy="114" rx="123" ry="12" fill="#346187" opacity=".09"/>
         <path d="M72 94l61-30 152 24-63 35z" fill="#aec8d2"/>
         <path d="M72 88l61-30 152 24-63 35z" fill="#f8fdff"/>

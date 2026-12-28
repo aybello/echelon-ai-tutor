@@ -84,7 +84,7 @@ function DecisionTimeline({ scenario, decisions }: Pick<ReviewProps, "scenario" 
                 <dl>
                   {observation && <>
                     <dt>At the time of the decision</dt>
-                    <dd>{observation.reading.label} · {observation.reading.value} {observation.reading.unit}</dd>
+                    <dd>{observation.pumpIndex != null && observation.title + " · "}{observation.reading.label} · {observation.reading.value} {observation.reading.unit}</dd>
                   </>}
                   <dt>{decision.judgmentRubric
                     ? "Action matched to your response"

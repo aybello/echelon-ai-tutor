@@ -8,6 +8,8 @@ import CommandLibrary from "@/components/command/CommandLibrary";
 import CommandExercise from "@/components/command/CommandExercise";
 import CommandReview, { type DecisionRecord, type Debrief } from "@/components/command/CommandReview";
 import { useSearch } from "wouter";
+import { trialLink } from "@/components/pumping/practice";
+import { pumpSnapshot } from "@shared/commandPump";
 import { guideNavigation } from "@/lib/guideNavigation";
 import { GUIDE_BY_ID, GUIDE_STEPS, type GuideId } from "@/lib/guideRegistry";
 import { shuffle } from "@/lib/utils";
@@ -25,6 +27,7 @@ import {
 
 // Open a matching process lesson with the same public study context as Guides.
 const reviewLessons: Record<string, [GuideId, string]> = {
+  "summit-pump-cavitation": ["pumping-systems", "cutaway"],
   "cedar-ridge-storm": ["drinking-water", "filtration"],
   "millbrook-chemical-dosing": ["drinking-water", "coagulation"],
   "riverside-main-break": ["water-distribution", "distribution_mains"],
@@ -36,7 +39,7 @@ function ProcessLabLink({scenario}: {scenario?: ScenarioMeta}) {
   const search = useSearch();
   const { isUS, originCourse } = guideNavigation(search, typeof window === "undefined" ? undefined : window.location.hostname);
   const lesson = scenario && reviewLessons[scenario.id];
-  const href = labLink(search, { plant: "water", unit: lesson && guideUnit(...lesson), fromCommand: true, us: isUS, course: originCourse?.courseKey });
+  const href = labLink(search, { plant: "water", unit: lesson?.[0] === "pumping-systems" ? "highlift" : lesson && guideUnit(...lesson), fromCommand: true, us: isUS, course: originCourse?.courseKey });
   return <div className="ec-perf">
     <a lang={t("en","fr")} className="ec-button" href={href} target="_blank" rel="noopener noreferrer">
       <Box size={17} aria-hidden />{t("Explore the 3D process lab", "Explorer le laboratoire 3D (en anglais)")}
@@ -46,9 +49,12 @@ function ProcessLabLink({scenario}: {scenario?: ScenarioMeta}) {
 }
 
 function StudyLink({scenario}: {scenario?: ScenarioMeta}) {
-  const {link} = guideNavigation(useSearch(), window.location.hostname);
+  const search = useSearch();
+  const {link} = guideNavigation(search, window.location.hostname);
   const lesson = scenario && reviewLessons[scenario.id];
-  const href = lesson ? link(GUIDE_BY_ID[lesson[0]].route, true, lesson[1]) : link("/guides");
+  const href = lesson?.[0] === "pumping-systems"
+    ? trialLink(search, { s: pumpSnapshot(0), step: "cutaway", view: "impeller", part: 0 }, false, window.location.hostname)
+    : lesson ? link(GUIDE_BY_ID[lesson[0]].route, true, lesson[1]) : link("/guides");
   const label = lesson ? GUIDE_STEPS[lesson[0]][lesson[1]].label + " guide" : "Study guides";
   return <a className="ec-button ec-study" href={href} target={scenario ? "_blank" : undefined} rel="noopener noreferrer">
     <BookOpen size={17} aria-hidden />{label}{scenario && <span className="sr-only"> (opens in a new tab)</span>}

@@ -105,23 +105,26 @@
 .ec-more {margin:30px 0 15px;gap:6px 20px;justify-content:space-between;flex-wrap:wrap;}
 .ec-more h2 {font-size:23px;}
 .ec-more p {color:var(--ec-muted);font-size:14px;}
-.ec-scenarios {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
+.ec-scenarios {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;}
 .ec-scenario {
   display:flex;flex-direction:column;overflow:hidden;
   padding:0;text-align:left;line-height:1.5;color:inherit;
 }
 .ec-art {display:block;width:100%;height:auto;}
+.ec-scenario:focus-visible {outline:3px solid var(--ec-blue);outline-offset:3px;}
 .ec-scenario:hover {border-color:#91b5e6;box-shadow:0 10px 25px -12px #23538a36;}
 .ec-scenario-copy {
   flex:1;display:flex;flex-direction:column;gap:7px;width:100%;
-  padding:18px 20px 17px;color:var(--ec-muted);font-size:14px;
+  padding:16px;color:var(--ec-muted);font-size:14px;
 }
 .ec-scenario-copy strong {
   color:var(--ec-ink);font-size:19px;letter-spacing:-.03em;
   line-height:1.3;font-weight:720;text-wrap:balance;
 }
 .ec-scenario:hover strong {color:var(--ec-blue);}
-.ec-scenario-footer {margin-top:auto;padding-top:11px;justify-content:space-between;gap:5px;}
+.ec-scenario-footer {margin-top:auto;padding-top:8px;justify-content:space-between;align-items:flex-end;gap:5px;}
+/* Keep time and decision counts aligned when the 3D label wraps. */
+.ec-scenario-footer .ec-facts {flex-wrap:wrap-reverse;gap:7px 10px;}
 .ec-scenario-footer > svg {color:var(--ec-blue);}
 .ec-perf {margin-top:20px;}
 .ec-guest, .ec-queued {gap:11px;font-size:14px;color:var(--ec-muted);}
@@ -243,8 +246,7 @@
   .ec-feature-copy {padding:24px 0 24px 24px;}
   .ec-feature {grid-template-columns:1.16fr 1fr;}
   .ec-feature-copy p {font-size:15px;}
-  .ec-scenarios {gap:12px;}
-  .ec-scenario-copy {padding:16px;}
+  .ec-scenarios {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
   .ec-scenario-copy strong {font-size:17px;}
   .ec-facts {gap:9px;font-size:12px;}
   .ec-instruments dl {gap:8px;}
@@ -277,9 +279,6 @@
   .ec-feature .teams-orbit {right:0;bottom:0;}
   .ec-feature-copy h2 {margin:8px 0;}
   .ec-start {margin-top:14px;gap:12px;}
-  .ec-scenarios {grid-template-columns:1fr;}
-  .ec-scenario {display:grid; grid-template-columns:minmax(110px,30%) 1fr; align-items:stretch;}
-  .ec-art {height:100%;}
   .ec-more {margin:22px 0 12px;}
   .ec-more h2 {font-size:20px;}
   .ec-instruments dl {grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px;}
@@ -302,8 +301,7 @@
   .ec-start .ec-button,.ec-outcome .ec-button,.ec-written .ec-button {width:100%;}
   .ec-start .ec-facts {font-size:13px;gap:16px;}
   .ec-feature .ec-landscape {max-width:305px;}
-  .ec-scenario {display:flex;}
-  .ec-art {height:auto;}
+  .ec-scenarios {grid-template-columns:1fr;}
   .ec-scenario-copy {padding:17px 18px;}
   .ec-scenario-copy strong {font-size:18px;}
   .ec-history {padding:12px;}

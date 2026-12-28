@@ -4,6 +4,8 @@
  * Scenarios are referenced by ID in the router and the UI.
  */
 
+import { pumpSnapshot } from "./commandPump";
+
 export type Telemetry = {
   label: string;
   value: string;
@@ -559,8 +561,201 @@ export const LAKEVIEW_BOIL_WATER: ScenarioMeta = {
   ],
 };
 
+// ─── Summit — Pump Cavitation ──────────────────────────────────────────────
+
+// The first three decisions use the same alarm capture, even after shutdown.
+// Only the two simulated field instruments have a recorded trend. The model
+// estimates a nominal duty point and does not predict delivery during cavitation.
+function pumpTelemetry(index: number): Telemetry[] {
+  const { restricted, flow, margin, cavitating } = pumpSnapshot(index);
+  const vibration = restricted ? [1.7, 2, 2.8, 4.1, 5.8, 7.6] : [1.8, 1.7, 1.7, 1.6, 1.7, 1.7];
+  const drop = restricted ? [1, 2, 4, 6, 9, 11] : [1, 1, 1, 1, 1, 1];
+  return [
+    { label: "Vibration", value: String(vibration.at(-1)), unit: "mm/s", status: restricted ? "critical" : "normal", trend: vibration },
+    { label: "Strainer drop", value: String(drop.at(-1)), unit: "kPa", status: restricted ? "warning" : "normal", trend: drop },
+    { label: "Model flow", value: flow.toFixed(1), unit: "L/s", status: restricted ? "warning" : "normal", trend: [] },
+    { label: "Model NPSH margin", value: margin.toFixed(2), unit: "m", status: cavitating ? "critical" : "warning", trend: [] },
+  ];
+}
+
+const pumpAlarm = pumpSnapshot(0);
+
+export const SUMMIT_PUMP_CAVITATION: ScenarioMeta = {
+  id: "summit-pump-cavitation",
+  title: "Summit Pump Cavitation",
+  subtitle: "Trace a gravel-like rattle in a high-lift pump.",
+  badge: "Pumping Systems",
+  durationLabel: "8-minute scenario",
+  facilityName: "Summit High-Lift Station",
+  incidentLabel: "P-101 vibration alarm during the morning peak",
+  processNodes: ["Clearwell", "Suction line", "High-lift pump", "Storage", "Pressure zone"],
+  steps: [
+    {
+      id: "pump-noise",
+      time: "06:42",
+      title: "P-101 sounds like gravel",
+      briefing: "The pump-room microphone picks up a rattle like gravel. At full speed, P-101 crosses this station’s vibration stop limit. The flowmeter still reads 62 L/s and the elevated tank can hold zone pressure briefly.",
+      alarm: "P-101 HIGH VIBRATION · STOP LIMIT EXCEEDED",
+      focusNode: 2,
+      telemetry: pumpTelemetry(0),
+      choices: [
+        {
+          id: "protect-duty",
+          label: "Stop P-101 under the site procedure, alert the shift lead and monitor zone pressure",
+          rationale: "The stop limit applies even while the pump delivers water. Storage can cover the interruption.",
+          points: 20,
+          consequence: "P-101 comes to a controlled stop. The tank holds zone pressure while the shift lead arranges backup supply. The alarm record is available for diagnosis.",
+        },
+        {
+          id: "wait-for-flow",
+          label: "Call maintenance and keep P-101 running until the flowmeter also shows a loss of delivery",
+          rationale: "Flow is near normal, so a second alarm might help confirm a fault.",
+          points: 0,
+          consequence: "Vibration can damage bearings and seals while flow still looks normal. The shift lead intervenes and stops P-101 under the site procedure.",
+        },
+        {
+          id: "throttle-suction",
+          label: "Trim flow with the suction valve and watch for vibration to fall below the stop limit",
+          rationale: "A lower flow could reduce the load on the pump.",
+          points: 0,
+          consequence: "Throttling the inlet adds suction loss and can make cavitation worse. The shift lead calls off the adjustment and stops P-101.",
+        },
+      ],
+    },
+    {
+      id: "suction-evidence",
+      time: "06:45",
+      title: "Trace the pressure loss",
+      briefing: "P-101 is stopped. Review the 06:42 alarm. Water level and temperature held steady. No vortex was visible. Suction pressure fell as the pressure drop across the strainer rose. Which fault best fits?",
+      alarm: "ALARM REPLAY · P-101 SUCTION PRESSURE LOW",
+      focusNode: 1,
+      telemetry: pumpTelemetry(1),
+      choices: [
+        {
+          id: "check-vortex",
+          label: "Suspect air drawn in at the intake and check the recording for intermittent vortices",
+          rationale: "A vortex can draw air into a submerged inlet and disturb delivery.",
+          points: 5,
+          consequence: "Air can cause similar noise. The intake recording shows steady submergence, and air alone fails to explain the rising pressure drop across the strainer.",
+        },
+        {
+          id: "trace-suction",
+          label: "Suspect a suction restriction and compare available and required net positive suction head (NPSH)",
+          rationale: "The extra inlet loss reduces available NPSH. Compare it with the pump requirement at this flow and speed.",
+          points: 20,
+          consequence: `The model gives ${pumpAlarm.npsha.toFixed(2)} m available against ${pumpAlarm.npshr.toFixed(2)} m required. The shortfall supports cavitation risk. Vapour bubbles can form at the impeller eye and collapse as pressure rises, causing noise and pitting.`,
+        },
+        {
+          id: "bearing-only",
+          label: "Attribute the rattle to a worn bearing and limit the investigation to the drive end",
+          rationale: "A damaged bearing can cause vibration and a rumbling sound.",
+          points: 0,
+          consequence: "Bearing damage remains possible, but it cannot account for the extra pressure loss across the strainer. The suction restriction would go unchecked.",
+        },
+      ],
+    },
+    {
+      id: "duty-transfer",
+      time: "06:48",
+      title: "Can P-102 take over?",
+      briefing: "The display still shows P-101 at the 06:42 alarm. The tank level is falling while P-101 is off. Standby pump P-102 shows ready. The shift lead asks what you need before a changeover.",
+      alarm: "P-101 OFFLINE · STORAGE SUPPLYING THE ZONE",
+      focusNode: 3,
+      telemetry: pumpTelemetry(2),
+      choices: [
+        {
+          id: "trust-ready",
+          label: "Start P-102 on its ready signal and check for a shared suction restriction once delivery resumes",
+          rationale: "The ready signal suggests the drive can start and the tank needs replenishing.",
+          points: 0,
+          consequence: "A ready drive cannot prove water reaches the pump. A shared restriction could starve both units. The shift lead holds the start for suction checks.",
+        },
+        {
+          id: "restart-slow",
+          label: "Restart P-101 at a lower speed that gives a positive model margin while the crew checks P-102",
+          rationale: "Lower speed can reduce inlet losses and the pump’s NPSH requirement.",
+          points: 0,
+          consequence: "A model trial cannot clear a vibration stop or rule out damage. The shift lead blocks the restart and keeps P-101 out of service.",
+        },
+        {
+          id: "changeover",
+          label: "Verify P-102’s independent suction supply, prime and valve lineup, then transfer under the site procedure",
+          rationale: "An unrestricted, adequately supplied inlet and verified start conditions protect the standby unit.",
+          points: 20,
+          consequence: "The crew confirms a separate clear suction line, adequate inlet head, prime and start permissions. P-102 takes duty under the approved procedure while P-101 stays off.",
+        },
+      ],
+    },
+    {
+      id: "verify-standby",
+      time: "06:53",
+      title: "Verify the new duty pump",
+      briefing: "The shift lead has verified P-102’s independent suction path and completed the changeover. The rattle is gone. The model shows a small positive NPSH margin. What would confirm recovery?",
+      alarm: "P-102 RUNNING · DELIVERY CHECK DUE",
+      focusNode: 4,
+      telemetry: pumpTelemetry(3),
+      choices: [
+        {
+          id: "verify-duty",
+          label: "Check measured flow, pressures, vibration and suction reserve against site and manufacturer limits",
+          rationale: "Confirm both stable delivery to the zone and acceptable conditions at the new pump.",
+          points: 20,
+          consequence: "The meter settles at 64 L/s. Zone pressure holds and vibration stays low. The crew verifies the actual suction reserve against the pump requirements and continues monitoring.",
+        },
+        {
+          id: "accept-model",
+          label: "Accept the model flow as delivered flow and use the positive margin to clear the suction concern",
+          rationale: "The model predicts a better duty point for P-102 at the same speed.",
+          points: 0,
+          consequence: "Model flow is a nominal estimate. A small positive margin alone cannot establish safe operation. Actual inlet conditions and the required reserve still need verification.",
+        },
+        {
+          id: "pressure-only",
+          label: "Check zone pressure and use a steady reading to confirm P-102 is meeting the morning demand",
+          rationale: "A stable zone pressure is an important service check.",
+          points: 5,
+          consequence: "The elevated tank can hold pressure even with little pump flow. Delivery and the pump’s suction conditions remain unverified.",
+        },
+      ],
+    },
+    {
+      id: "maintenance-handover",
+      time: "07:02",
+      title: "Hand P-101 over for inspection",
+      briefing: "The shift lead confirms stable delivery. The readings are for P-102. Maintenance asks to open P-101’s suction strainer. P-101 is stopped, but the header is pressurized. What goes into the handover?",
+      alarm: "P-101 OUT OF SERVICE · ISOLATION REQUIRED",
+      focusNode: 1,
+      telemetry: pumpTelemetry(4),
+      choices: [
+        {
+          id: "trust-check",
+          label: "Record the stop time and release the strainer for work once the discharge check valve shows closed",
+          rationale: "The stopped motor and closed check valve suggest the flow has stopped.",
+          points: 0,
+          consequence: "The check valve can leak, the suction line can still feed the strainer and the motor could restart. Work must wait for verified isolation and release of stored energy.",
+        },
+        {
+          id: "secure-handover",
+          label: "Keep P-101 off, require verified lockout and depressurization before work, and log the restart conditions",
+          rationale: "Authorized staff must control all energy sources and verify isolation. The next shift needs a clear hold on restart.",
+          points: 20,
+          consequence: "Authorized staff lock out electrical and hydraulic sources, release stored pressure and verify zero energy before opening. The log records alarm trends and P-102 duty. P-101 stays off pending strainer, impeller and seal inspection, repairs and approved restart checks.",
+        },
+        {
+          id: "defer-record",
+          label: "Hold P-101 for verified isolation and inspection, then leave the alarm history and restart criteria for the next shift to assemble",
+          rationale: "The equipment stays out of service while maintenance gathers findings.",
+          points: 8,
+          consequence: "The work stays on hold, but the incoming operator lacks the evidence and release criteria. Record the trends, changeover and restart restrictions now.",
+        },
+      ],
+    },
+  ],
+};
+
 export const ALL_SCENARIOS: ScenarioMeta[] = [
   CEDAR_RIDGE_STORM,
+  SUMMIT_PUMP_CAVITATION,
   MILLBROOK_CHEMICAL_DOSING,
   RIVERSIDE_MAIN_BREAK,
   LAKEVIEW_BOIL_WATER,

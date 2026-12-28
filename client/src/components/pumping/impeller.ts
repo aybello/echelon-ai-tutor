@@ -18,6 +18,104 @@ import {
 } from "../municipality/supplyTools";
 import { Machine, cradle } from "./machineKit";
 
+const vanes = 7;
+const radius = (u: number) => 0.312 + 0.842 * u;
+const sweep = (vane: number, u: number) =>
+  (vane * tau) / vanes + 0.945 * u ** 1.56;
+
+// Local coordinates on the rotating wheel keep the water and vapour between
+// the vanes. Sizes and travel times are enlarged for inspection.
+function passageFlow(m: Machine, wheel: T.Mesh) {
+  const water = new T.InstancedMesh(
+    new T.SphereGeometry(1, 10, 6).scale(0.083, 0.035, 0.035),
+    new T.MeshBasicMaterial({ color: 0xcdffff }),
+    vanes
+  );
+  const perVane = 5;
+  const bubbles = new T.InstancedMesh(
+    new T.SphereGeometry(1, 12, 8),
+    new T.MeshPhongMaterial({
+      color: 0x69dfff,
+      emissive: 0x0c476a,
+      specular: 0xffffff,
+      shininess: 16,
+    }),
+    vanes * perVane
+  );
+  const pulses = new T.InstancedMesh(
+    new T.RingGeometry(0.76, 1, 24),
+    new T.MeshBasicMaterial({
+      color: 0xf0ffff,
+      transparent: true,
+      opacity: 0.8,
+      depthWrite: false,
+    }),
+    vanes * perVane
+  );
+  water.name = "Passage water";
+  bubbles.name = "Vapour bubbles";
+  pulses.name = "Collapse rings";
+  for (const mesh of [water, bubbles, pulses]) {
+    mesh.frustumCulled = false;
+    mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+    mesh.visible = false;
+    wheel.add(mesh);
+  }
+
+  const matrix = new T.Matrix4();
+  m.movements.push(state => {
+    water.visible = m.cut.visible && state.flow > 0 && state.fault !== "trip";
+    bubbles.visible = pulses.visible = water.visible && state.cavitating;
+    if (!water.visible) return;
+    const time = m.waterTime * 0.53;
+    for (let j = 0; j < vanes; j++) {
+      const u = (time + j * 0.371) % 1;
+      const r = radius(u);
+      const a = sweep(j, u) + 0.64;
+      // Align each streak to the tangent of the curved passage.
+      const tangent = a + Math.atan2(r * 0.945 * 1.56 * u ** 0.56, 0.842);
+      matrix
+        .makeRotationZ(tangent)
+        .setPosition(r * Math.cos(a), r * Math.sin(a), 0.22);
+      water.setMatrixAt(j, matrix);
+    }
+    water.instanceMatrix.needsUpdate = true;
+    if (!bubbles.visible) return;
+
+    bubbles.count = pulses.count = 0;
+    for (let j = 0; j < vanes; j++) {
+      for (let k = 0; k < perVane; k++) {
+        const phase = (time + (j * 3) / vanes + k / perVane) % 1;
+        const large = k % 2 === 0;
+        // Grow in the low-pressure eye, then implode as pressure recovers.
+        // Only the larger collapses leave a short expanding pressure ring.
+        const collapse = 0.78;
+        const pulse = phase >= collapse;
+        if (pulse && (!large || phase > 0.91)) continue;
+        const u = Math.min(phase, collapse) * (0.71 + 0.04 * k);
+        const r = radius(u);
+        const a = sweep(j, u) + (large ? 0.37 : 0.49);
+        const scale = pulse
+          ? 0.045 + (phase - collapse) * 0.92
+          : (large ? 0.091 : 0.052) *
+            Math.min(1, phase / 0.24, (collapse - phase) / 0.09);
+        if (scale === 0) continue;
+        matrix
+          .makeScale(scale, scale, scale)
+          .setPosition(
+            r * Math.cos(a),
+            r * Math.sin(a),
+            0.192 + 0.125 * (1 - phase) ** 4
+          );
+        const mesh = pulse ? pulses : bubbles;
+        mesh.setMatrixAt(mesh.count++, matrix);
+      }
+    }
+    bubbles.instanceMatrix.needsUpdate = true;
+    pulses.instanceMatrix.needsUpdate = true;
+  });
+}
+
 export function impeller() {
   const m = new Machine(),
     k = m.fixed,
@@ -95,22 +193,17 @@ export function impeller() {
   const rotor = new Kit();
   rotor.cyl(0, 0, 0, 1.187, 0.109, 0xae6020, 72, q);
   rotor.ring(0, 0, 0.053, 1.155, 0.037, brass);
-  for (let j = 0; j < 7; j++) {
+  for (let j = 0; j < vanes; j++) {
     const at = (r: number, a: number) =>
       new T.Vector2(Math.cos(a) * r, Math.sin(a) * r);
     const blade: T.Vector2[] = [];
     for (let u = 0; u <= 16; u++) {
       const v = u / 16;
-      blade.push(at(0.312 + 0.842 * v, (j * tau) / 7 + 0.945 * v ** 1.56));
+      blade.push(at(radius(v), sweep(j, v)));
     }
     for (let u = 16; u >= 0; u--) {
       const v = u / 16;
-      blade.push(
-        at(
-          0.312 + 0.842 * v,
-          (j * tau) / 7 + 0.945 * v ** 1.56 + 0.06 / (0.312 + 0.842 * v)
-        )
-      );
+      blade.push(at(radius(v), sweep(j, v) + 0.06 / radius(v)));
     }
     rotor.add(
       new T.ExtrudeGeometry(new T.Shape(blade), {
@@ -127,33 +220,7 @@ export function impeller() {
   const wheel = rotor.build(m.cut, true);
   wheel.position.set(x, y, 0.263);
   m.movements.push(() => (wheel.rotation.z = -2.55 * m.rotorTime));
-  // Inject one tracer between each pair of backward-curved blades.
-  const passages = new T.InstancedMesh(
-    new T.SphereGeometry(0.042, 10, 6),
-    new T.MeshBasicMaterial({ color: 0xcdffff }),
-    7
-  );
-  passages.frustumCulled = false;
-  m.cut.add(passages);
-  const centreline = new T.Matrix4();
-  m.movements.push(s => {
-    passages.visible = s.flow > 0 && s.fault !== "trip";
-    if (!passages.visible) return;
-    for (let j = 0; j < 7; j++) {
-      const f = (m.waterTime * 0.53 + j * 0.371) % 1;
-      const a = wheel.rotation.z + ((j + 0.55) * tau) / 7 + 0.945 * f ** 1.56;
-      const r = 0.268 + 0.935 * f;
-      passages.setMatrixAt(
-        j,
-        centreline.makeTranslation(
-          x + r * Math.cos(a),
-          y + r * Math.sin(a),
-          0.496
-        )
-      );
-    }
-    passages.instanceMatrix.needsUpdate = true;
-  });
+  passageFlow(m, wheel);
   const inletZ = 1.91;
   m.bore(-5, -1.69, y, inletZ, 0.516);
   for (const X of [-4.776, -2.07]) m.flange(X, y, inletZ, 0.516);
@@ -192,32 +259,6 @@ export function impeller() {
     10,
     0.069
   );
-  const mist = new T.InstancedMesh(
-    new T.SphereGeometry(1, 8, 6),
-    new T.MeshPhongMaterial({ color: 0xe5ffff, emissive: 0x4079a2 }),
-    44
-  );
-  mist.frustumCulled = false;
-  m.cut.add(mist);
-  const obj = new T.Object3D();
-  m.movements.push(state => {
-    mist.visible = state.cavitating && state.flow > 0 && state.fault !== "trip";
-    if (!mist.visible) return;
-    for (let j = 0; j < 44; j++) {
-      const f = (1.1 * m.rotorTime + j / 44) % 1,
-        a = j * 2.4 - 2.55 * m.rotorTime + f,
-        r = 0.233 + 0.615 * f;
-      obj.position.set(
-        x + Math.cos(a) * r,
-        y + Math.sin(a) * r,
-        0.627 + 0.425 * (1 - f) ** 3
-      );
-      obj.scale.setScalar(0.009 + 0.065 * Math.sin(Math.PI * f) ** 2);
-      obj.updateMatrix();
-      mist.setMatrixAt(j, obj.matrix);
-    }
-    mist.instanceMatrix.needsUpdate = true;
-  });
   // Enlarged shaft seal mounted separately to show the two lapped faces.
   const sx = 3.06,
     sy = 1.52,

@@ -14,6 +14,14 @@ const optimalCedarRun = [
   { stepId: "stabilize-controlled", choiceId: "recovery-gate" },
 ];
 
+const optimalPumpRun = [
+  { stepId: "pump-noise", choiceId: "protect-duty" },
+  { stepId: "suction-evidence", choiceId: "trace-suction" },
+  { stepId: "duty-transfer", choiceId: "changeover" },
+  { stepId: "verify-standby", choiceId: "verify-duty" },
+  { stepId: "maintenance-handover", choiceId: "secure-handover" },
+];
+
 describe("Echelon Command canonical incident evaluation", () => {
   it("computes a perfect score only from server-owned scenario data", () => {
     const result = evaluateCanonicalDecisions("cedar-ridge-storm", optimalCedarRun);
@@ -100,10 +108,36 @@ describe("Echelon Command canonical incident evaluation", () => {
     expect(review.nextDrill).toBe("Cedar Ridge Storm Response · Leadership finds a record gap");
   });
 
-  it("describes only the four available drinking water incidents on the public route", () => {
+  it("scores all five pump decisions and rejects a changeover submitted out of sequence", () => {
+    const id = "summit-pump-cavitation";
+    const result = evaluateCanonicalDecisions(id, optimalPumpRun);
+    expect(result).toMatchObject({ commandScore: 100, optimalCalls: 5, totalSteps: 5 });
+    expect(result.decisions[1].consequence).toMatch(/4\.30 m available.*4\.70 m required/);
+    expect(result.decisions[4].consequence).toContain("verify zero energy");
+    const outOfOrder = [...optimalPumpRun];
+    [outOfOrder[1], outOfOrder[2]] = [outOfOrder[2], outOfOrder[1]];
+    expect(() => evaluateCanonicalDecisions(id, outOfOrder)).toThrow(TRPCError);
+  });
+
+  it("scores the pump response from action IDs even when an unsafe shortcut claims full marks", () => {
+    const submitted = [
+      ...optimalPumpRun.slice(0, 2),
+      { stepId: "duty-transfer", choiceId: "trust-ready", points: 20 },
+      { stepId: "verify-standby", choiceId: "pressure-only", points: 20 },
+      optimalPumpRun[4],
+    ];
+    const result = evaluateCanonicalDecisions("summit-pump-cavitation", submitted);
+    expect(result.decisions.map(d => d.points)).toEqual([20, 20, 0, 5, 20]);
+    const review = fallbackDebrief(result);
+    expect(review).toMatchObject({ commandScore: 65, optimalCalls: 3 });
+    expect(review.improvements[0]).toContain(result.decisions[2].consequence);
+    expect(review.improvements[1]).toContain("independent suction");
+  });
+
+  it("describes the five available drinking water incidents on the public route", () => {
     const page = getStudyUtilityPageMeta().find(page => page.path === "/command")!;
-    expect(page.description).toContain("four drinking water incidents");
-    for (const topic of ["storm-related turbidity", "chemical dosing failure", "water main break", "boil water advisory"]) {
+    expect(page.description).toContain("five drinking water incidents");
+    for (const topic of ["storm-related turbidity", "pump cavitation", "chemical dosing failure", "water main break", "boil water advisory"]) {
       expect(page.bodyHtml).toContain(topic);
     }
     expect(page.description + page.bodyHtml).not.toMatch(/wastewater|outages|checklists|underlying regulations/i);

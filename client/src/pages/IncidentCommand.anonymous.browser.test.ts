@@ -9,6 +9,7 @@ import { build } from "esbuild";
 import {
   ALL_SCENARIOS,
   CEDAR_RIDGE_STORM,
+  SUMMIT_PUMP_CAVITATION,
   getScenarioStepAtIndex,
 } from "@shared/commandScenarios";
 import { afterAll, beforeAll, expect, it } from "vitest";
@@ -256,7 +257,8 @@ it.each(ALL_SCENARIOS.map(scenario => ({ title: scenario.title, scenario })))(
         expect(await robots.getAttribute("content")).toBe("index, follow");
         expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toBe("https://echeloninstitute.ca/command");
         await activate(scenario.title);
-        const mapped = keyboard || scenario.id === "riverside-main-break";
+        const pump = scenario.id === SUMMIT_PUMP_CAVITATION.id;
+        const mapped = keyboard || pump || scenario.id === "riverside-main-break";
         for (const index of scenario.steps.keys()) {
           const step = getScenarioStepAtIndex(
             scenario,
@@ -270,6 +272,32 @@ it.each(ALL_SCENARIOS.map(scenario => ({ title: scenario.title, scenario })))(
           });
           await expectFocused(heading);
           expect(await page.locator(".ec-inspection").count()).toBe(mapped ? 1 : 0);
+          if (pump) {
+            const readings = page.locator(".ec-instruments");
+            const model = page.locator(".ec-pump-metrics");
+            expect(await readings.innerText()).toContain(index < 3 ? "P-101 alarm" : "P-102 duty");
+            expect(await readings.locator("time").textContent()).toBe(
+              index < 3 ? scenario.steps[0].time : step.time
+            );
+            expect(await model.innerText()).toContain(index < 3 ? "-0.40 m" : "+0.46 m");
+            if (index === 0) {
+              const fixed = await readings.innerText();
+              await activate("1. Impeller eye");
+              expect(await page.locator(".ec-observe").innerText()).toContain("vapour pressure");
+              await activate("Back to incident");
+              const speed = page.getByRole("slider", {name: "Simulated speed"});
+              await speed.press("Home");
+              expect(await model.locator("[data-risk]").getAttribute("data-risk")).toBe("false");
+              await speed.press("End");
+              await button("P-102").press("Enter");
+              expect(await model.innerText()).toContain("+0.46 m");
+              expect(await readings.innerText()).toBe(fixed);
+              expect(await page.locator(".ec-score").textContent()).toContain("0/100");
+              await activate("Reset trial");
+              expect(await model.innerText()).toContain("-0.40 m");
+              expect(await speed.inputValue()).toBe("100");
+            }
+          }
           if (step.id === "filter-breakthrough") {
             await activate("3. Underdrain");
             expect(await page.locator(".ec-observe").innerText()).toContain("Underdrain");
@@ -319,6 +347,21 @@ it.each(ALL_SCENARIOS.map(scenario => ({ title: scenario.title, scenario })))(
           expect(await progress.getAttribute("aria-valuenow")).toBe(
             String(index + 1)
           );
+          if (step.id === "pump-noise") {
+            await activate("Inspect response in 3D");
+            expect(await page.locator(".ec-station-status").innerText()).toContain("Storage tank");
+            expect(await page.getByRole("slider").count()).toBe(0);
+            await activate("Replay alarm");
+            expect(await page.locator(".ec-pump-metrics").innerText()).toContain("-0.40 m");
+            await activate("View stop");
+          }
+          if (step.id === "duty-transfer") {
+            expect(await page.locator(".ec-pump-metrics").innerText()).toContain("+0.46 m");
+            expect(await page.locator(".ec-station-status").innerText()).toContain("On duty");
+          }
+          if (step.id === "maintenance-handover") {
+            expect(await page.locator(".ec-station-status").innerText()).toContain("Locked out");
+          }
           decisions.push({ stepId: step.id, choiceId: choice.id });
           const last = index === scenario.steps.length - 1;
           await activate(
@@ -350,10 +393,20 @@ it.each(ALL_SCENARIOS.map(scenario => ({ title: scenario.title, scenario })))(
           const href = await lab.getAttribute("href");
           if (!href) throw new Error("Missing guide lab link");
           const query = new URL(href, "https://echelonpass.com").searchParams;
-          expect(query.get("unit")).toBe(keyboard ? "filters" : "mains");
+          expect(query.get("unit")).toBe(keyboard ? "filters" : pump ? "highlift" : "mains");
           expect(query.get("country")).toBe("US");
           expect(query.get("fromCommand")).toBe("1");
           expect(await lab.getAttribute("target")).toBe("_blank");
+        }
+        if (pump) {
+          const guide = await page.locator('a[href^="/pumping?"]').getAttribute("href");
+          const query = new URL(guide!, "https://echelonpass.com").searchParams;
+          expect(Object.fromEntries(query)).toMatchObject({
+            country: "US", step: "cutaway", view: "impeller", fault: "suction", part: "0", speed: "100",
+          });
+          const timeline = await page.locator(".ec-review-log").textContent();
+          expect(timeline).toContain("P-101 alarm · Model NPSH margin · -0.40 m");
+          expect(timeline).toContain("P-102 duty · Model NPSH margin · 0.46 m");
         }
         if (keyboard) {
           expect(await page.locator(".ec-review-log").textContent()).toContain("Filtered turbidity · 0.17 NTU");
@@ -522,5 +575,43 @@ it("keeps diagram pins, readings and answers usable without WebGL", async () => 
     expect(await page.locator(".qs-option:enabled").count()).toBe(3);
     expect(await page.locator(".ec-instruments").innerText()).toContain("28.4");
     expect(await page.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("0");
+  });
+});
+
+it("keeps a missed stop and premature changeover safe on a phone without WebGL or audio", async () => {
+  await withCommandPage({width: 320}, async (page, calls) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {value: () => null});
+      Object.defineProperty(window, "AudioContext", {value: undefined});
+    });
+    await page.reload();
+    const enter = (name: string | RegExp) => page.getByRole("button", {name}).press("Enter");
+    const state = page.locator(".ec-station-status dd");
+    await enter(SUMMIT_PUMP_CAVITATION.title);
+    const pins = page.locator(".pl-poster button");
+    await pins.first().waitFor();
+    expect(await pins.count()).toBe(5);
+    expect(await page.locator(".pl-view img").getAttribute("src")).toBe("/process-lab/rigimpeller.webp");
+    expect(await page.locator(".ec-pump-sound").count()).toBe(0);
+    await pins.nth(3).press("Enter");
+    expect(await page.locator(".ec-observe strong").innerText()).toBe("Mechanical seal");
+    await enter("P-102");
+    expect(await page.locator(".ec-pump-metrics").innerText()).toContain("+0.46 m");
+    expect(await state.allTextContents()).toEqual(["Vibration alarm", "Standby", "P-101"]);
+    expect(await page.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("0");
+    await enter(/Call maintenance and keep/);
+    expect(await state.allTextContents()).toEqual(["Stopped", "Standby", "Storage tank"]);
+    expect(await page.locator(".ec-outcome").innerText()).toContain("0/20");
+    await enter("Advance incident");
+    await enter(/Suspect a suction restriction/);
+    await enter("Advance incident");
+    await enter(/Start P-102 on its ready signal/);
+    expect(await state.allTextContents()).toEqual(["Stopped", "Standby", "Storage tank"]);
+    expect(await page.locator(".ec-outcome").innerText()).toContain("holds the start");
+    await enter("Advance incident");
+    expect(await state.allTextContents()).toEqual(["Stopped", "On duty", "P-102"]);
+    expect(await page.locator(".ec-score").textContent()).toContain("20/100");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    expect(calls.some(call => call.path === reviewPath || call.path === judgmentPath)).toBe(false);
   });
 });

@@ -75,8 +75,8 @@ export default function CommandLibrary({onBegin, checkingIdentity, identityError
       </div>
       <div className="ec-landscape"><TeamsWaterworks /></div>
     </section>
-    <div className="ec-more"><h2>More scenarios</h2><p>Each run ends with a review of your decisions.</p></div>
-    <div className="ec-scenarios">
+    <div className="ec-more"><h2 id="ec-more-title">More scenarios</h2><p>Each run ends with a review of your decisions.</p></div>
+    <div className="ec-scenarios" role="group" aria-labelledby="ec-more-title">
       {others.map(scenario =>
         <button className="ec-card ec-scenario" key={scenario.id} onClick={() => onBegin(scenario)}>
           <IncidentIllustration id={scenario.id}/>

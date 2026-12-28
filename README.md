@@ -24,7 +24,8 @@ Echelon Command teaches that missing layer: operational judgment.
 
 ## What the simulator demonstrates
 
-The simulator includes four complete scenarios: Cedar Ridge storm response, Millbrook chemical dosing failure, Riverside water-main break and Lakeview boil-water advisory. Cedar Ridge includes the competition's adaptive AI judgment turn. The learner must:
+The five scenarios cover Cedar Ridge storm response, Summit pump cavitation, Millbrook chemical dosing failure, Riverside water-main break and Lakeview boil-water advisory. In Summit, operators inspect the impeller, compare two suction paths and trace a vibration alarm through shutdown, diagnosis, changeover, verification and maintenance handover. Speed trials use the pumping guide’s hydraulic model and leave the recorded incident and score unchanged.
+ Cedar Ridge includes the competition's adaptive AI judgment turn. The learner must:
 
 1. Respond to a rapid source-water change.
 2. Contain a filter breakthrough.
