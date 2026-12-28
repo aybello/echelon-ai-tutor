@@ -25,7 +25,7 @@ import { buildDataExplorerCsv } from "@/lib/dataExplorerCsv";
 import { consentedTrialEmails, isActionableLead, matchesLeadTriageFilter, type LeadTriageFilter } from "@shared/adminLeadTriage";
 import { describePurchaseCheck, formatReviewSteps, parseReviewOptions } from "@/lib/adminReview";
 import { ADMIN_REVENUE_SCOPE_DISCLOSURE } from "@shared/revenueReporting";
-import { formatAdminCurrency, formatAdminPercent, rateFromCounts } from "@/lib/adminDashboard";
+import { flexOrderMoneyColumns, formatAdminAmounts, formatAdminCurrency, formatAdminPercent, formatFlexOrder, rateFromCounts } from "@/lib/adminDashboard";
 import { formatScoreSavedAt, scoreHistoryCsvRow, scoreLearnerIdentity } from "@/lib/adminScoreHistory";
 import {
   Activity,
@@ -639,14 +639,14 @@ function AdminWorkspace() {
       value: stats.data ? `${formatAdminCurrency(stats.data.totalRevenueCAD)} + US$${stats.data.totalRevenueUSD.toFixed(2)}` : "—",
       scope: ADMIN_REVENUE_SCOPE_DISCLOSURE,
       definition: stats.data?.revenueBreakdown
-        ? `${formatAdminCurrency(stats.data.revenueBreakdown.purchasesCAD)} CAD individual purchases plus US$${stats.data.totalRevenueUSD.toFixed(2)} USD individual purchases, ${formatAdminCurrency(stats.data.revenueBreakdown.subscriptionsCAD)} active subscriptions, ${formatAdminCurrency(stats.data.revenueBreakdown.teamFlexAddedCAD)} team orders. Team money is paid in Stripe but stored separately, so it is added here and deduplicated against purchases. Not net of refunds, disputes or fees.`
+        ? `Individual purchases ${formatAdminAmounts(stats.data.revenueBreakdown.purchasesCAD, stats.data.revenueBreakdown.purchasesUSD)}, active subscriptions ${formatAdminCurrency(stats.data.revenueBreakdown.subscriptionsCAD)}, team orders ${formatAdminAmounts(stats.data.revenueBreakdown.teamFlexAddedCAD, stats.data.revenueBreakdown.teamFlexAddedUSD)}. Team money is paid in Stripe but stored separately, so it is added here and deduplicated against purchases. Not net of refunds, disputes or fees.`
         : "Individual purchases, active subscriptions and team orders, deduplicated by Stripe payment. Not net of refunds, disputes or fees.",
       action: "Review purchases",
       tab: "revenue" as Tab,
     },
     {
       label: "Team revenue",
-      value: formatAdminCurrency(stats.data?.revenueBreakdown?.teamFlexGrossCAD),
+      value: formatAdminAmounts(stats.data?.revenueBreakdown?.teamFlexGrossCAD, stats.data?.revenueBreakdown?.teamFlexGrossUSD),
       definition: stats.data?.revenueBreakdown
         ? `${stats.data.revenueBreakdown.paidFlexOrders} paid team orders covering ${stats.data.revenueBreakdown.flexLicencesSold} licences. This money never reaches the purchases table, so any view built on purchases alone reports it as zero.`
         : "Paid team orders. This money is stored outside the purchases table.",
@@ -656,7 +656,7 @@ function AdminWorkspace() {
     {
       label: "Team orders left unpaid",
       value: businessQ.data
-        ? `${businessQ.data.abandonedOrders} · ${formatAdminCurrency(businessQ.data.abandonedValueCAD)}`
+        ? `${businessQ.data.abandonedOrders} · ${formatAdminAmounts(businessQ.data.abandonedValueCAD, businessQ.data.abandonedValueUSD)}`
         : "—",
       definition: "Managers who built a team order and did not complete payment. Our own internal accounts are excluded, so this is real recoverable demand. Quoted at the pre-tax amount, since no payment was captured.",
       action: "Open teams",
@@ -701,7 +701,7 @@ function AdminWorkspace() {
     // Part of the team money sits inside purchases because of the legacy
     // backfill. Removing it from the individual side is what makes team plus
     // individual equal the headline total instead of overstating by $358.
-    { label: "Team vs individual", value: teamIndividualSplit ? `${Math.round(teamIndividualSplit.teamCAD / Math.max(teamIndividualSplit.teamCAD + teamIndividualSplit.individualCAD, 1) * 100)}% team` : "—", note: teamIndividualSplit ? `${formatAdminCurrency(teamIndividualSplit.teamCAD)} team, ${formatAdminCurrency(teamIndividualSplit.individualCAD)} individual` : "Share of money from team orders", period: "All time", tab: "orgs" as Tab },
+    { label: "Team vs individual (CAD)", value: teamIndividualSplit ? `${Math.round(teamIndividualSplit.teamCAD / Math.max(teamIndividualSplit.teamCAD + teamIndividualSplit.individualCAD, 1) * 100)}% team` : "—", note: teamIndividualSplit ? `${formatAdminCurrency(teamIndividualSplit.teamCAD)} team, ${formatAdminCurrency(teamIndividualSplit.individualCAD)} individual` : "Share of money from team orders", period: "All time", tab: "orgs" as Tab },
     { label: "Buyer organizations", value: businessQ.data?.buyerOrganizations ?? "—", note: businessQ.data ? `${businessQ.data.activeTeamPlans} active plans, ${businessQ.data.activeTeamSeats} seats` : "Distinct employers that have ordered", period: "All time", tab: "orgs" as Tab },
     { label: "Purchase records", value: stats.data?.purchaseCount ?? "—", note: "All stored purchase records", period: "All time", tab: "revenue" as Tab },
     { label: "Subscribers", value: stats.data?.subscriptionCount ?? "—", note: "Current stored subscription records", period: "Now", tab: "subscriptions" as Tab },
@@ -928,12 +928,12 @@ function AdminWorkspace() {
                 <div className="admin-operating-metric" style={{ cursor: "default" }}>
                   <span>Paid team orders</span>
                   <strong>{businessQ.isLoading ? "…" : businessQ.data?.paidOrders ?? "—"}</strong>
-                  <small>{businessQ.data ? `${formatAdminCurrency(businessQ.data.paidRevenueCAD)} across ${businessQ.data.licencesSold} licences` : "Completed team payments"}</small>
+                  <small>{businessQ.data ? `${formatAdminAmounts(businessQ.data.paidRevenueCAD, businessQ.data.paidRevenueUSD)} across ${businessQ.data.licencesSold} licences` : "Completed team payments"}</small>
                 </div>
                 <div className="admin-operating-metric" style={{ cursor: "default" }}>
                   <span>Unpaid team orders</span>
                   <strong>{businessQ.isLoading ? "…" : businessQ.data?.abandonedOrders ?? "—"}</strong>
-                  <small>{businessQ.data ? `${formatAdminCurrency(businessQ.data.abandonedValueCAD)} quoted and not captured` : "Built but never paid"}</small>
+                  <small>{businessQ.data ? `${formatAdminAmounts(businessQ.data.abandonedValueCAD, businessQ.data.abandonedValueUSD)} quoted and not captured` : "Built but never paid"}</small>
                 </div>
                 <div className="admin-operating-metric" style={{ cursor: "default" }}>
                   <span>Active team plans</span>
@@ -955,12 +955,11 @@ function AdminWorkspace() {
                     )}
                     {businessQ.data?.orders.map((order) => {
                       const paid = order.status === "paid";
-                      const cents = paid ? order.paidCents : order.beforeTaxCents;
                       return (
                         <tr key={order.id}>
                           <th scope="row">{order.managerEmail}</th>
                           <td className="admin-ledger-value">{order.licences}</td>
-                          <td className="admin-ledger-value">{formatAdminCurrency(Number(cents ?? 0) / 100)}</td>
+                          <td className="admin-ledger-value">{formatFlexOrder(order)}</td>
                           <td>{paid ? "Paid" : "Not completed"}</td>
                           <td>{formatDate((paid ? order.paidAt : order.createdAt) ?? order.createdAt)}</td>
                         </tr>
@@ -1012,7 +1011,7 @@ function AdminWorkspace() {
                       ] },
                       { title: "Teams", hint: "Employer orders and seat use", metrics: [
                         { label: "Team orders closed", value: pct(d.teamPipeline.ordersPaid, d.teamPipeline.ordersStarted), note: `${d.teamPipeline.ordersPaid} paid of ${d.teamPipeline.ordersStarted} started` },
-                        { label: "Team orders awaiting payment", value: d.teamPipeline.ordersAwaitingPayment, note: `CA$${Math.round(d.teamPipeline.valueAwaitingPaymentCAD).toLocaleString()} unpaid · ${d.teamPipeline.ordersFollowedUp} followed up` },
+                        { label: "Team orders awaiting payment", value: d.teamPipeline.ordersAwaitingPayment, note: `${formatAdminAmounts(d.teamPipeline.valueAwaitingPaymentCAD, d.teamPipeline.valueAwaitingPaymentUSD)} unpaid · ${d.teamPipeline.ordersFollowedUp} followed up` },
                         { label: "Team seats in use", value: formatAdminPercent(d.teams.utilizationRate), note: `${d.teams.assignedSeats} of ${d.teams.totalSeats} purchased seats assigned` },
                       ] },
                       { title: "Results and money", hint: "Exam outcomes, refunds and renewals", metrics: [
@@ -1489,18 +1488,18 @@ function AdminWorkspace() {
               {stats.data && (
                 <div className="admin-operating-grid" style={{ marginTop: 12 }}>
                   {[
-                    { label: "Individual purchase payments", amount: stats.data.revenueBreakdown.purchasesCAD },
+                    { label: "Individual purchase payments", amount: stats.data.revenueBreakdown.purchasesCAD, usd: stats.data.revenueBreakdown.purchasesUSD },
                     { label: "Active subscription records", amount: stats.data.revenueBreakdown.subscriptionsCAD },
-                    { label: "Team Flex revenue added", amount: stats.data.revenueBreakdown.teamFlexAddedCAD },
-                    { label: "Team payments already counted", amount: stats.data.revenueBreakdown.teamFlexAlreadyCountedCAD },
+                    { label: "Team Flex revenue added", amount: stats.data.revenueBreakdown.teamFlexAddedCAD, usd: stats.data.revenueBreakdown.teamFlexAddedUSD },
+                    { label: "Team payments already counted", amount: stats.data.revenueBreakdown.teamFlexAlreadyCountedCAD, usd: stats.data.revenueBreakdown.teamFlexAlreadyCountedUSD },
                   ].map(entry => (
                     <div key={entry.label} className="admin-operating-metric" style={{ cursor: "default" }}>
-                      <span>{entry.label}</span><strong style={{ fontSize: 20 }}>{formatAdminCurrency(entry.amount)}</strong>
+                      <span>{entry.label}</span><strong style={{ fontSize: 20 }}>{formatAdminAmounts(entry.amount, entry.usd)}</strong>
                     </div>
                   ))}
                 </div>
               )}
-              <p style={{ color: "#5B6B82", fontSize: 11, marginTop: 12 }}>Native-USD state-bank orders are shown separately and are not converted or added to Canadian dollar totals. The last figure is a duplicate-detection cross-check and is not added again. Do not sum the individual purchase rows or gross team orders below to reproduce total revenue.</p>
+              <p style={{ color: "#5B6B82", fontSize: 11, marginTop: 12 }}>U.S. dollar orders are reported in their original currency. The last figure is a duplicate-detection cross-check and is not added again. Do not sum the individual purchase rows or gross team orders below to reproduce total revenue.</p>
             </section>
             <section aria-label="Team Flex order ledger" style={{ padding: "18px 20px", background: "#FFFFFF", borderBottom: "1px solid #E2E8F0" }}>
               <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
@@ -1514,8 +1513,7 @@ function AdminWorkspace() {
                       organization_id: order.organizationId,
                       licences: order.licences,
                       status: order.status,
-                      paid_cad: order.status === "paid" ? Number(order.paidCents ?? 0) / 100 : "",
-                      quoted_pre_tax_cad: order.status === "pending" ? Number(order.beforeTaxCents ?? 0) / 100 : "",
+                      ...flexOrderMoneyColumns(order),
                       created_at: new Date(order.createdAt).toISOString(),
                     })), "echelon-team-order-ledger.csv")}>Export team orders</button>
                 )}
@@ -1525,8 +1523,8 @@ function AdminWorkspace() {
               {businessQ.data && (
                 <>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 16, margin: "12px 0", fontSize: 12, color: "#334155" }}>
-                    <span><strong>{businessQ.data.paidOrders}</strong> paid orders · {formatAdminCurrency(businessQ.data.paidRevenueCAD)} gross team payments</span>
-                    <span><strong>{businessQ.data.abandonedOrders}</strong> pending orders · {formatAdminCurrency(businessQ.data.abandonedValueCAD)} quoted pre-tax</span>
+                    <span><strong>{businessQ.data.paidOrders}</strong> paid orders · {formatAdminAmounts(businessQ.data.paidRevenueCAD, businessQ.data.paidRevenueUSD)} gross team payments</span>
+                    <span><strong>{businessQ.data.abandonedOrders}</strong> pending orders · {formatAdminAmounts(businessQ.data.abandonedValueCAD, businessQ.data.abandonedValueUSD)} quoted pre-tax</span>
                   </div>
                   {businessQ.data.orders.length === 0 ? <p style={{ fontSize: 12, color: "#5B6B82" }}>No team orders recorded.</p> : (
                     <div role="region" aria-label="Team order history" tabIndex={0} style={{ overflowX: "auto" }}>
@@ -1536,7 +1534,7 @@ function AdminWorkspace() {
                           <tr key={order.id}>
                             <td style={{ overflowWrap: "anywhere" }}>{order.managerEmail}</td>
                             <td>{order.licences}</td>
-                            <td>{order.status === "paid" ? formatAdminCurrency(Number(order.paidCents ?? 0) / 100) : formatAdminCurrency(Number(order.beforeTaxCents ?? 0) / 100)} <small>{order.status === "paid" ? "received" : "quoted pre-tax"}</small></td>
+                            <td>{formatFlexOrder(order)} <small>{order.status === "paid" ? "received" : "quoted pre-tax"}</small></td>
                             <td>{order.status}</td>
                             <td>{formatDate(order.createdAt)}</td>
                           </tr>

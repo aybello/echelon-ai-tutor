@@ -59,6 +59,17 @@ import {
 
 const OWNER_EMAIL = process.env.OWNER_EMAIL?.trim().toLowerCase() ?? "";
 
+// A Flex subtotal is always in the stored order currency. Accumulate cents
+// before formatting, without converting or assigning unknown currencies to CAD.
+function flexCents<T extends { currency: string }>(rows: T[], amount: (row: T) => number | null) {
+  const totals = { cad: 0, usd: 0 };
+  for (const row of rows) {
+    const code = row.currency?.toLowerCase();
+    if (code === "cad" || code === "usd") totals[code] += Number(amount(row) ?? 0);
+  }
+  return totals;
+}
+
 function getStripe() {
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) throw new Error("STRIPE_SECRET_KEY not set");
@@ -350,7 +361,7 @@ export const adminRouter = router({
         id: teamFlexOrders.id,
         status: teamFlexOrders.status,
         subtotalCents: teamFlexOrders.subtotalCents,
-        managerEmail: teamFlexOrders.managerEmail,
+        currency: teamFlexOrders.currency,
         recoveryDelivered: sql<number>`EXISTS (SELECT 1 FROM scheduled_work sw WHERE sw.workKey = CONCAT('team-recovery-order:', ${teamFlexOrders.id}) AND sw.status = 'completed')`,
       })
       .from(teamFlexOrders);
@@ -358,14 +369,14 @@ export const adminRouter = router({
     const unpaidTeamOrders = teamOrderRows.filter(
       row => row.status === "pending" || row.status === "checkout_failed" || row.status === "recovery_sent",
     );
+    const awaiting = flexCents(unpaidTeamOrders, row => row.subtotalCents);
     const teamPipeline = {
       ordersStarted: teamOrderRows.length,
       ordersPaid: teamOrderRows.filter(row => row.status === "paid").length,
       ordersAwaitingPayment: unpaidTeamOrders.length,
       ordersFollowedUp: teamOrderRows.filter(row => row.status === "recovery_sent" || Number(row.recoveryDelivered) === 1).length,
-      valueAwaitingPaymentCAD: Math.round(
-        unpaidTeamOrders.reduce((sum, row) => sum + Number(row.subtotalCents ?? 0), 0) / 100,
-      ),
+      valueAwaitingPaymentCAD: awaiting.cad / 100,
+      valueAwaitingPaymentUSD: awaiting.usd / 100,
     };
 
     return {
@@ -689,6 +700,7 @@ export const adminRouter = router({
       db
         .select({
           amountCents: teamFlexOrders.totalPaidCents,
+          currency: teamFlexOrders.currency,
           stripeId: teamFlexOrders.stripePaymentIntentId,
           managerEmail: teamFlexOrders.managerEmail,
           licences: teamFlexOrders.totalLicences,
@@ -724,13 +736,12 @@ export const adminRouter = router({
       const core = stripePaymentCore(row.stripeId);
       return core === null || !countedPurchaseCores.has(core);
     });
-    const sumCents = (rows: typeof realFlexRows) =>
-      rows.reduce((total, row) => total + Number(row.amountCents ?? 0), 0);
-    const flexGrossCents = sumCents(realFlexRows);
-    const flexAddedCents = sumCents(unmirroredFlexRows);
+    const gross = flexCents(realFlexRows, row => row.amountCents);
+    const added = flexCents(unmirroredFlexRows, row => row.amountCents);
+    const purchaseUsdCents = Number(purchaseRevenueRows[0]?.totalUSD ?? 0);
     const purchaseCents = Number(purchaseRevenueRows[0]?.total ?? 0);
     const subscriptionCents = Number(subscriptionRevenueRows[0]?.total ?? 0);
-    const totalRevenueCents = purchaseCents + subscriptionCents + flexAddedCents;
+    const totalRevenueCents = purchaseCents + subscriptionCents + added.cad;
     const avgRating = Number(ratingRows[0]?.avg ?? 0);
     return {
       trialCount: Number(trialCount),
@@ -740,15 +751,18 @@ export const adminRouter = router({
       purchaseCount: Number(purchaseCount),
       subscriptionCount: Number(subscriptionCount),
       totalRevenueCAD: totalRevenueCents / 100,
-      // Native USD state products are never converted or added to CAD totals.
-      totalRevenueUSD: Number(purchaseRevenueRows[0]?.totalUSD ?? 0) / 100,
+      totalRevenueUSD: (purchaseUsdCents + added.usd) / 100,
       // Breakdown so the headline figure can be explained, not just trusted.
       revenueBreakdown: {
         purchasesCAD: purchaseCents / 100,
+        purchasesUSD: purchaseUsdCents / 100,
         subscriptionsCAD: subscriptionCents / 100,
-        teamFlexGrossCAD: flexGrossCents / 100,
-        teamFlexAddedCAD: flexAddedCents / 100,
-        teamFlexAlreadyCountedCAD: (flexGrossCents - flexAddedCents) / 100,
+        teamFlexGrossCAD: gross.cad / 100,
+        teamFlexGrossUSD: gross.usd / 100,
+        teamFlexAddedCAD: added.cad / 100,
+        teamFlexAddedUSD: added.usd / 100,
+        teamFlexAlreadyCountedCAD: (gross.cad - added.cad) / 100,
+        teamFlexAlreadyCountedUSD: (gross.usd - added.usd) / 100,
         paidFlexOrders: realFlexRows.length,
         flexLicencesSold: realFlexRows.reduce(
           (total, row) => total + Number(row.licences ?? 0),
@@ -779,6 +793,7 @@ export const adminRouter = router({
           managerEmail: teamFlexOrders.managerEmail,
           licences: teamFlexOrders.totalLicences,
           paidCents: teamFlexOrders.totalPaidCents,
+          currency: teamFlexOrders.currency,
           beforeTaxCents: teamFlexOrders.totalBeforeTaxCents,
           status: teamFlexOrders.status,
           paidAt: teamFlexOrders.paidAt,
@@ -809,17 +824,8 @@ export const adminRouter = router({
     );
     const paid = customerOrders.filter(order => order.status === "paid");
     const abandoned = customerOrders.filter(order => order.status === "pending");
-    const centsOf = (value: number | null) => Number(value ?? 0);
-    const paidCents = paid.reduce(
-      (total, order) => total + centsOf(order.paidCents),
-      0
-    );
-    // Abandoned orders never captured payment, so value the opportunity at the
-    // quoted pre-tax amount rather than a paid amount that does not exist.
-    const abandonedCents = abandoned.reduce(
-      (total, order) => total + centsOf(order.beforeTaxCents),
-      0
-    );
+    const receipts = flexCents(paid, row => row.paidCents);
+    const quotes = flexCents(abandoned, row => row.beforeTaxCents);
     // One buyer organisation may appear under several manager addresses.
     const buyerDomains = new Set(
       customerOrders.flatMap(order => {
@@ -829,13 +835,15 @@ export const adminRouter = router({
     );
     return {
       paidOrders: paid.length,
-      paidRevenueCAD: paidCents / 100,
+      paidRevenueCAD: receipts.cad / 100,
+      paidRevenueUSD: receipts.usd / 100,
       licencesSold: paid.reduce(
         (total, order) => total + Number(order.licences ?? 0),
         0
       ),
       abandonedOrders: abandoned.length,
-      abandonedValueCAD: abandonedCents / 100,
+      abandonedValueCAD: quotes.cad / 100,
+      abandonedValueUSD: quotes.usd / 100,
       buyerOrganizations: buyerDomains.size,
       activeTeamPlans: activeOrgs.length,
       activeTeamSeats: activeOrgs.reduce(
