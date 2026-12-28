@@ -37,22 +37,26 @@ describe("released standard-course question copy", () => {
     expect(pricingBlock("limited-surface-water")).not.toContain("500 practice questions");
   });
 
-  it.each(qcKeys)("keeps the separate French %s offer scoped to its 250-question bank", key => {
+  it.each(qcKeys)("keeps the separate French %s offer scoped to its verified 500-question bank", key => {
     const product = INDIVIDUAL_PRODUCTS.find(item => item.key === key);
     expect(product, key).toBeDefined();
     expect(product!.description, key).toContain("Préparation en français");
     expect(product!.description, key).toContain("12 mois");
     expect(product!.description, key).not.toMatch(/\b1[,\s]?000\b/);
+    // The 250 count pins the original authored package; the verified live
+    // inventory includes the separate additive package and is not that pin.
     expect(quebecBank(key)?.count, key).toBe(250);
+    expect(operatorInventory().countFor(key), key).toBe(500);
     // /quebec is the homepage in French; its course finder states each Quebec course's offer.
     const offer = read("client/src/components/CourseFinder.tsx");
     expect(offer).toContain("{countLabel} questions de pratique");
-    expect(offer).toContain("questionCount === bank.count");
+    expect(offer).toContain("const questionCount = inventory.countFor(courseKey)");
+    expect(offer).toContain('questionCount?.toLocaleString(fr ? "fr-CA" : "en-CA")');
     expect(offer).toContain("Aperçu gratuit de 15 questions.");
   });
 
-  it("leaves the separate dedicated US inventories unchanged", () => {
-    for (const [key, count] of [["us-class1-water", 200], ["us-class1-water-dist", 198], ["us-texas-class-d-water", 120]] as const) {
+  it("keeps separate dedicated US inventories aligned with verified live counts", () => {
+    for (const [key, count] of [["us-class1-water", 500], ["us-class1-water-dist", 500], ["us-texas-class-d-water", 500]] as const) {
       expect(operatorInventory().countFor(key)).toBe(count);
       expect(pricingBlock(key)).not.toContain(`${count} original practice questions`);
       expect(pricingBlock(key)).not.toContain("1,000+");
