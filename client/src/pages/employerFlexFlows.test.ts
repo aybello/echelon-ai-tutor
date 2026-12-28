@@ -213,6 +213,57 @@ describe("exact employer Course Pass invitation resolution", () => {
   });
 });
 
+describe("Course Pass expiry before the status update", () => {
+  beforeEach(() => {
+    state.licences = [-1, 0, 1].map((offset, index) => ({
+      ...assigned(11 + index, "active"),
+      activatedAt: new Date("2026-05-19T12:00:00Z"),
+      accessEndsAt: index === 1 ? new Date().toISOString() : new Date(Date.now() + offset),
+      reportingEndsAt: new Date("2026-12-19T12:00:00Z"),
+    }));
+  });
+
+  it.each([true, false])("counts only current passes in the roster and expiry warning (US Flex = %s)", usFlex => {
+    if (usFlex) for (const row of state.licences) row.courseKey = "us-ww-treatment";
+    const html = renderToStaticMarkup(createElement(FlexLicencePanel, { orgId: 7, usFlex }));
+    expect(html).toContain("1 active / 3 total");
+    expect(html.match(/>(expired|active)<\/span>/g)).toEqual([">expired</span>", ">expired</span>", ">active</span>"]);
+    expect(html).toContain("1 active pass</strong> reaching access end");
+    expect(state.licences.map(row => row.status)).toEqual(["active", "active", "active"]);
+  });
+
+  it("uses the export time even when a pass expires after the manager opens the roster", async () => {
+    renderToStaticMarkup(createElement(FlexLicencePanel, { orgId: 7, usFlex: true }));
+    const createObjectURL = vi.fn((_blob: Blob) => "blob:report");
+    vi.stubGlobal("URL", { createObjectURL, revokeObjectURL: vi.fn() });
+    vi.stubGlobal("document", { createElement: () => ({ click: vi.fn() }) });
+    const exportReport = state.buttons.find(item => Array.isArray(item.children) && item.children.includes("Export report"));
+    exportReport.onClick();
+    vi.advanceTimersByTime(1);
+    exportReport.onClick();
+    const statuses = await Promise.all(createObjectURL.mock.calls.map(async ([blob]) =>
+      (await blob.text()).split("\n").slice(1).map(row => row.split(",")[4])));
+    expect(statuses).toEqual([
+      ['"expired"', '"expired"', '"active"'],
+      ['"expired"', '"expired"', '"expired"'],
+    ]);
+  });
+
+  it("keeps the learner picker consistent with the selected pass at the study cutoff", () => {
+    vi.stubGlobal("window", { location: { search: "" } });
+    state.invitation = undefined;
+    state.selectedLicenceId = 12;
+    const html = renderClaim();
+    expect(html).toContain("expired · Pass #11");
+    expect(html).toContain("expired · Pass #12");
+    expect(html).toContain("active · Pass #13");
+    expect(html).toContain("Course Pass has ended");
+    expect(html).not.toContain("Take a Mock Exam");
+    state.selectedLicenceId = 13;
+    expect(renderClaim()).toContain("Take a Mock Exam");
+  });
+});
+
 describe("manager product terms and existing server contracts", () => {
   it("uses Nova Scotia WPI courses without Class IV distribution or collection", () => {
     const keys = getTeamCourseOptions("nova-scotia").map(item => item.key);
