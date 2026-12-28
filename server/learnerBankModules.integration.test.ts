@@ -1,6 +1,7 @@
 import { drizzle } from "drizzle-orm/mysql2";
 import mysql, { type Connection } from "mysql2/promise";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { resolveCourseKey } from "../shared/courseRegistry";
 import { getDb } from "./db";
 import { quizRouter } from "./routers/quizRouter";
 import { assertLearnerIntegrationDatabaseTarget } from "./learnerIntegrationGuard";
@@ -31,8 +32,15 @@ suite("learner bank module metadata", () => {
     await db.execute("DELETE FROM question_bank_meta");
   });
 
-  it("counts the same visible shared WPI rows as U.S. practice and preserves the Canadian bank", async () => {
-    const bankKey = "wpi-class2-water";
+  // Keep the intended 14 courses independent of the runtime eligibility filter.
+  // Collection course keys use "water-coll", whereas storage uses "wastewater-coll".
+  const sharedCourses = [1, 2, 3, 4].flatMap(grade => [
+    `wpi-class${grade}-wastewater`, `wpi-class${grade}-water-coll`,
+    ...(grade === 1 ? [] : [`wpi-class${grade}-water`, `wpi-class${grade}-water-dist`]),
+  ]);
+  it.each(sharedCourses)("counts the same visible shared WPI rows as U.S. practice and preserves the Canadian bank for %s", async courseKey => {
+    const bankKey = courseKey.replace("-water-coll", "-wastewater-coll");
+    expect(resolveCourseKey(courseKey)?.questionBankKey).toBe(bankKey);
     await db.execute(
       "INSERT INTO question_bank_meta (bankKey, modules, totalQuestions, contentVersion) VALUES (?, ?, ?, ?)",
       [bankKey, JSON.stringify(["Filtration", "Local rules", "Held"]), 99, 1],
@@ -56,11 +64,11 @@ suite("learner bank module metadata", () => {
     const us = await caller.getBankMeta({ bankKey, usPractice: true });
     expect(us).toMatchObject({ modules: ["Filtration"], totalQuestions: 2 });
     expect(JSON.stringify(us)).not.toMatch(/Calculate loading|Canadian regulations|permit|explanation|correctIndex|options/);
-    expect(await caller.getCourseInventory({ courseKey: bankKey, usPractice: true }))
+    expect(await caller.getCourseInventory({ courseKey, usPractice: true }))
       .toMatchObject({ totalQuestions: 2, calculationQuestions: 1, conceptualCards: 1 });
     expect(await caller.getBankMeta({ bankKey }))
       .toMatchObject({ modules: ["Filtration", "Local rules"], totalQuestions: 4 });
-    expect(await caller.getCourseInventory({ courseKey: bankKey }))
+    expect(await caller.getCourseInventory({ courseKey }))
       .toMatchObject({ totalQuestions: 4, calculationQuestions: 2, conceptualCards: 2 });
   });
 

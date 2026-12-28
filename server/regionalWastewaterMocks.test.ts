@@ -1125,6 +1125,9 @@ describe("regional water and wastewater mock issuance and submission", () => {
     row.explanation = "Submit through ECCC’s online reporting portal.";
     await expect(exam.startMock(request)).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
 
+    row.explanation = "Check the Québec discharge permit.";
+    await expect(exam.startMock(request)).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
+
     row.explanation = "Submit through the permit authority’s online reporting portal.";
     const active = await exam.startMock(request);
     const owner = mockOwner({ userId: null, studentEmail });

@@ -11,8 +11,9 @@ const repeated: Record<string, Record<string, string>> = overlap;
 
 // Use whole terms so, for example, a US state abbreviation such as CA
 // and words such as "machine" do not trigger a country match.
+// Match Québec with either a precomposed or a combining accent without changing source text.
 const canadianContext = new RegExp(String.raw`\b(?:` + [
-  String.raw`Ontario|Canada|Canadian|provinces?|provincial(?:ly)?|Alberta|Saskatchewan|British Columbia|B\.C|Nova Scotia|Manitoba|Quebec|New Brunswick|Newfoundland|First Nations`,
+  String.raw`Ontario|Canada|Canadian|provinces?|provincial(?:ly)?|Alberta|Saskatchewan|British Columbia|B\.C|Nova Scotia|Manitoba|Qu(?:e\u0301?|é)bec|New Brunswick|Newfoundland|First Nations`,
   String.raw`NPRI|National Pollutant Release Inventory|ECCC(?:['’]s)? (?:online )?reporting portal|RCMP|Environmental Compliance Approval|Certificate of Approval|Permit to Take Water|Overall Responsible Operator|DWQMS|170/03|129/04`,
   String.raw`WHMIS|WSER|CCME|TDG|WorkSafeBC|BC MOE|CDWQ|GCDWQ|Fisheries Act|O\. ?Reg|NSECC|BCWWA|Worker[s’' ]* Compensation Board|OIT (?:certification )?in BC`,
   String.raw`P\.Eng|TULC|AWWOA|Maximum Acceptable Concentration|MACs?|Wastewater Systems Effluent Regulations|CSA (?:Z\d+|standard|approved)|ORO|OG\s?\(operational guideline\)`,

@@ -134,6 +134,17 @@ describe("shared U.S. practice selections", () => {
     expect(usStudyRows(rows, shared, false)).toBe(rows);
   });
 
+  it.each(["Quebec", "Québec", "QUEBEC", "QUÉBEC", "Que\u0301bec"])(
+    "treats %s as the same regional reference only for fresh shared U.S. practice", region => {
+      const local = { ...sample, explanation: `Follow the rules in ${region}.` };
+      const neutral = { ...sample, questionNum: 2, explanation: "Follow the local rules." };
+      const rows = [local, neutral];
+      expect(usStudyRows(rows, bank, true)).toEqual([neutral]);
+      expect(usStudyRows(rows, bank, false)).toBe(rows);
+      expect(usStudyRows(rows, "us-class1-water", true)).toBe(rows);
+    },
+  );
+
   it("retains replacements at numbers previously shared across grades", () => {
     for (const [key, hashes] of Object.entries(overlap)) {
       const replacements = Object.keys(hashes).map(id => ({ ...sample, questionNum: +id }));
