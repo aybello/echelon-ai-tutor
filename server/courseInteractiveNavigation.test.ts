@@ -5,7 +5,7 @@ import { classifyAppRoute } from "../shared/appRoutes";
 import { getAllCourses, resolveCourseKey } from "../shared/courseRegistry";
 import { isNovaScotiaCourseSurface, isNovaScotiaPathSupported } from "../shared/novaScotiaPreparation";
 import { PENNSYLVANIA_BANKS, statePracticeBank } from "../shared/pennsylvaniaBanks";
-import { quebecBank } from "../shared/quebecBanks";
+import { quebecStudyBank } from "../shared/quebecStudyBanks";
 import { waterPracticeContext, waterPracticeRoutes } from "../shared/usWaterPractice";
 import { getStateByCode } from "../shared/usExamRouting";
 
@@ -50,12 +50,16 @@ describe("course-specific interactive navigation", () => {
         continue;
       }
       if (course.examFamily === "qc-state") {
-        expect(quebecBank(course.courseKey)?.courseKey).toBe(course.courseKey);
+        expect(quebecStudyBank(course.courseKey)).toMatchObject({
+          courseKey: course.courseKey,
+          bankKey: course.questionBankKey,
+        });
         expect(course.quizPath).toBe(`/quebec/pratique/${course.courseKey}`);
         expect(app).toContain('<Route path={"/quebec/pratique/:courseKey"}>{() => <QcBankStudyRoute tool="practice" />}</Route>');
         expect(app).toContain('const QcBankStudyRoute = lazy(() => import("./pages/QcBankStudyRoute"))');
         const route = readFileSync("client/src/pages/QcBankStudyRoute.tsx", "utf8");
-        expect(route).toContain("const bank = quebecBank(courseKey);");
+        expect(route).toContain("const bank = quebecStudyBank(courseKey);");
+        expect(route).toContain("if (!bank || !course?.isActive) return <QcCourseNotReleased />;");
         expect(route).toContain('if (tool === "practice") return <QcBankQuiz key={courseKey} courseKey={bank.courseKey} />');
         const shellProps = route.match(/<QuizShell\b([\s\S]*?)\/>/)?.[1];
         expect(shellProps).toContain("examType={courseKey}");
