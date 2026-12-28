@@ -1,0 +1,147 @@
+{
+  "id": "otufd",
+  "questions": [
+    {
+      "questionNum": 2,
+      "expect": "ca694bfe631bfb0d3012e80a3b9ce4012191497725e4472e8ba0d4f8c52519ee",
+      "priority": "precision",
+      "reason": "Distinguish home filters from mandatory individual treatment at every building.",
+      "evidence": "RQEP, Q-2, r. 40, version du 1er octobre 2026, annexe 4, art. 1, al. 1, par. 5° et 8°, art. 9.1.",
+      "set": {
+        "question": "Chez un abonné, hors du cas prévu à l'article 9.1 du RQEP, que vérifie le préposé avant de prélever un échantillon d'eau du réseau?",
+        "explanation": "Un traitement domestique modifie la qualité de l'eau du réseau. Si un traitement individuel est installé à chaque bâtiment conformément à l'article 9.1, le prélèvement doit toutefois se faire en aval de ce traitement."
+      }
+    },
+    {
+      "questionNum": 10,
+      "expect": "40b2fbb67e62a2995cb7a5b9683db7196332d111dc841be740026ed99bd7264e",
+      "priority": "precision",
+      "reason": "Exclude October 1 and acknowledge the seasonal exception.",
+      "evidence": "RQEP, Q-2, r. 40, version du 1er octobre 2026, art. 14.1, tableau et exception 2°.",
+      "set": {
+        "question": "Dans un réseau en service toute l'année, quel trimestre est prévu pour les prélèvements annuels de plomb et de cuivre?",
+        "explanation": "Les prélèvements annuels de plomb et de cuivre ont lieu du 1er juillet au 30 septembre inclusivement. Si le système n'est pas en service durant ce trimestre, ils peuvent se faire à une autre période où il est en service.",
+        "options": [
+          "Du 1er janvier au 31 mars",
+          "Du 1er juillet au 30 septembre",
+          "Du 1er octobre au 31 décembre",
+          "Du 1er avril au 30 juin"
+        ],
+        "correctAnswer": "Du 1er juillet au 30 septembre"
+      }
+    },
+    {
+      "questionNum": 150,
+      "expect": "afdd836560252a59afc8195d3488e8728a535ece048b2a337993484930a06356",
+      "priority": "clarification",
+      "reason": "A blanket dilution rule is unsafe when chemical compatibility and method are unspecified. Limit to the stated SDS.",
+      "evidence": "Guide OTUFD, dosage. Fiche de données de sécurité du produit et procédure du site.",
+      "set": {
+        "question": "La fiche de données de sécurité et la procédure de la station prescrivent une dilution progressive d'un acide concentré dans l'eau. Quel geste respecte cette consigne?",
+        "explanation": "Pour cet acide, la dilution libère de la chaleur. Respecter les instructions du fabricant et la procédure du site, y compris les protections prescrites. Une méthode valable pour un produit ne s'applique pas automatiquement à un autre."
+      }
+    },
+    {
+      "questionNum": 161,
+      "expect": "43620ee054f0fc7773570f7ec3b963b7cc4a3aa4d8db88095abd79213aa0650d",
+      "priority": "required",
+      "reason": "Do not teach a worker to approach a suspected chlorine leak with a wet rag. Test incident recognition.",
+      "evidence": "CCHST, Chlore, déversement accidentel et précautions. Guide OTUFD 10.B.1 et 10.B.2.3.",
+      "set": {
+        "question": "Un employé chargé de la tournée soupçonne une fuite de chlore gazeux à un raccord. Il se trouve à l'extérieur du local et ne fait pas partie de l'équipe d'intervention. Quelle est sa priorité?",
+        "explanation": "Un raccord suspect relève du plan d'urgence. Une pression stable n'exclut pas une fuite. Seule une équipe formée, équipée et autorisée assure l'intervention.",
+        "options": [
+          "Attendre la confirmation du système de télémétrie avant de prévenir la relève",
+          "Rester à l'écart, donner l'alerte et suivre le plan d'urgence du site",
+          "Classer le signal comme un défaut du capteur si la pression affichée reste stable",
+          "Demander une inspection d'entretien ordinaire à la fin de la tournée"
+        ],
+        "correctAnswer": "Rester à l'écart, donner l'alerte et suivre le plan d'urgence du site"
+      }
+    },
+    {
+      "questionNum": 171,
+      "expect": "af97f229de81089230c7a5c63e4741955f08f5b484d808bf636c275ab1389603",
+      "priority": "clarification",
+      "reason": "Tie the operational response to actual failed systems.",
+      "evidence": "RQEP, Q-2, r. 40, version du 1er octobre 2026, art. 35.1, al. 1 et 3.",
+      "set": {
+        "explanation": "L'eau insuffisamment désinfectée risque d'atteindre le réseau. En cas de défaillance du système de désinfection, le responsable doit aviser sans délai le ministre des mesures prises ou envisagées. Si elle risque de compromettre le respect des normes, il doit aussi aviser sans délai les usagers que l'eau est considérée comme impropre à la consommation et en informer le directeur de santé publique."
+      }
+    }
+  ],
+  "notes": [
+    {
+      "module": "Échantillonnage selon le Règlement",
+      "path": [
+        "keyPoints",
+        2,
+        "body"
+      ],
+      "expect": "600c7d3c6df35d8ab0f9e52907e94854411e376827eca627ecfa4f25c14aeea0",
+      "reason": "Clarify the seasonal exception.",
+      "evidence": "RQEP, Q-2, r. 40, version du 1er octobre 2026, art. 14.1, tableau et exception 2°.",
+      "set": "Dans un réseau en service toute l'année, la turbidité se mesure au moins une fois par mois, en un point représentatif au centre de l'installation. La norme de l'eau distribuée est de 5 UTN. Les prélèvements annuels de plomb et de cuivre ont lieu du 1er juillet au 30 septembre inclusivement. Si le système n'est pas en service durant ce trimestre, ils peuvent se faire à une autre période où il est en service."
+    },
+    {
+      "module": "Échantillonnage selon le Règlement",
+      "path": [
+        "keyPoints",
+        1,
+        "body"
+      ],
+      "expect": "ee455aadebd5dbbb67095266c00a065d868cdc0a3ba87944f7939844b4745754",
+      "reason": "Same exception and dual-control tap preparation.",
+      "evidence": "RQEP, Q-2, r. 40, version du 1er octobre 2026, annexe 4, art. 1, al. 1, par. 5° et 8°, art. 9.1.",
+      "set": "Pour un prélèvement bactériologique, choisir un robinet d'eau froide sans traitement domestique, sauf dans le cas de l'article 9.1 du RQEP où il faut prélever en aval du traitement individuel. Laisser couler l'eau froide à débit modéré au moins cinq minutes. Si une même commande règle le chaud et le froid, faire couler au préalable l'eau chaude au moins deux minutes. Pour le suivi de l'article 11, mesurer sur place le chlore résiduel libre en eau chlorée et les résiduels libre et total en eau chloraminée. Consigner les résultats."
+    },
+    {
+      "module": "Systèmes de désinfection",
+      "path": [
+        "keyPoints",
+        4,
+        "body"
+      ],
+      "expect": "e117f1b6f676b201b4950cfe33fc383bbba42868812def137a982290e60f4cc9",
+      "reason": "Link to mandatory response and quarterly THM rule.",
+      "evidence": "RQEP, Q-2, r. 40, version du 1er octobre 2026, art. 35.1, al. 1 et 3. RQEP, Q-2, r. 40, version du 1er octobre 2026, annexe 1.",
+      "set": "Comparer l'analyseur en continu à une mesure manuelle et appliquer la procédure de protection en cas d'anomalie. En cas de défaillance du système de désinfection, le responsable doit aviser sans délai le ministre des mesures prises ou envisagées. Si elle risque de compromettre le respect des normes, il doit aussi aviser sans délai les usagers que l'eau est considérée comme impropre à la consommation et en informer le directeur de santé publique. Les THM totaux se forment notamment par réaction du chlore avec la matière organique. La norme de 80 µg/L s'évalue sur la moyenne des maxima de quatre trimestres consécutifs."
+    },
+    {
+      "module": "Systèmes de désinfection",
+      "path": [
+        "keyPoints",
+        2,
+        "body"
+      ],
+      "expect": "4a8e8a4357bdbdaa69d620d19c56a58010dedbd780ea1d4879e66ef6fa2fc083",
+      "reason": "Remove the improvised field method.",
+      "evidence": "CCHST, Chlore, déversement accidentel et précautions. Guide OTUFD 10.B.1 et 10.B.2.3.",
+      "set": "Les bonbonnes sont attachées et pesées. La vérification de routine des raccords relève du personnel formé et autorisé, selon la procédure de l'installation et du fabricant. En cas de fuite soupçonnée, rester à l'écart ou évacuer selon le plan d'urgence, alerter et ne pas rechercher la fuite soi-même."
+    },
+    {
+      "module": "Systèmes de service",
+      "path": [
+        "keyPoints",
+        3,
+        "body"
+      ],
+      "expect": "fbd5d8b1a3708ac150602bfbef814779a5e015e0330bb1333df7197b38bf6335",
+      "reason": "Include hydraulic energy alongside electrical isolation.",
+      "evidence": "RSST, S-2.1, r. 13, art. 201, par. 2 à 4. CCHST, Cadenassage, vérification.",
+      "set": "Avant d'intervenir sur une pompe, appliquer la procédure de cadenassage et vérifier la maîtrise de toutes les sources d'énergie, y compris la pression résiduelle."
+    },
+    {
+      "module": "Dosage de réactifs chimiques",
+      "path": [
+        "keyPoints",
+        1,
+        "body"
+      ],
+      "expect": "2f46a11219515d74ea46f8ba61948f72d7b4aee85145b93d37203c93604b8140",
+      "reason": "Avoid generic instructions outside the stated product.",
+      "evidence": "Guide OTUFD et fiche de données de sécurité du produit.",
+      "set": "Avant une préparation, consulter la fiche de données de sécurité et suivre la procédure du site pour le produit concerné. Vérifier la compatibilité des matériaux, les protections requises et l'ordre d'ajout prescrit. Ne jamais improviser un mélange de réactifs."
+    }
+  ]
+}

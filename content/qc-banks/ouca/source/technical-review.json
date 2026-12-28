@@ -1,0 +1,136 @@
+{
+  "id": "ouca",
+  "questions": [
+    {
+      "questionNum": 35,
+      "expect": "5c90ab235d142919310e26221916479aa3b1170a5c3bb992a42746d2525b0f00",
+      "priority": "clarification",
+      "reason": "Distinguish the general minimum from exceptions for lead and parameters based on quarterly averages.",
+      "evidence": "RQEP, Q-2, r. 40, 2026-10-01, art. 40",
+      "set": {
+        "explanation": "Pour l'arsenic, il faut au moins un échantillon par jour pendant deux jours séparés de moins de 72 heures. Le plomb est un cas distinct prévu à l'article 40."
+      }
+    },
+    {
+      "questionNum": 39,
+      "expect": "f8c144893b0093af4174236e7611be92a61ec54d53f3982aecf8f5fb93f61eb7",
+      "priority": "clarification",
+      "reason": "Identify the residential municipal scope required by the qualification rule for the replacement operator.",
+      "evidence": "RQEP art. 44 and Ministry interpretation guide, October 2026, pp. 84–85",
+      "set": {
+        "question": "La fin de semaine, une personne remplace l'opérateur d'un captage municipal qui dessert 650 personnes et plusieurs résidences. Doit-elle être reconnue compétente pour assurer l'opération et le suivi ?",
+        "explanation": "Dans cette installation municipale, le remplaçant qui assure les tâches d'opération et de suivi doit lui-même être reconnu compétent, quelle que soit la durée du remplacement."
+      }
+    },
+    {
+      "questionNum": 165,
+      "expect": "0bbf05c9b795ddfe040e65f1ad40b12f1bd00395055d36b0ad7bf995b0c7ba6c",
+      "priority": "required",
+      "reason": "Having a second worker present does not authorize work on energized equipment.",
+      "evidence": "Emploi-Québec OUCa, 01-1133 (06-2018), 4.1.1. RSST, S-2.1, r. 13, 2026-09-01, art. 196, 201, 202",
+      "set": {
+        "question": "Pour remplacer une pièce dans la zone dangereuse d'une pompe, l'équipe propose de laisser le moteur sous tension pendant qu'un collègue surveille. Quelle mesure de prévention faut-il exiger avant la réparation ?",
+        "correctAnswer": "Appliquer et vérifier la procédure de contrôle des énergies",
+        "options": [
+          "Confier la surveillance à un collègue près de la commande",
+          "Placer le sélecteur en mode manuel et afficher un avertissement",
+          "Appliquer et vérifier la procédure de contrôle des énergies",
+          "Appuyer sur l'arrêt local et demander de surveiller le moteur"
+        ],
+        "explanation": "La présence d'un collègue ne maîtrise pas les énergies dangereuses. Le personnel habilité applique la procédure de cadenassage ou une méthode assurant une sécurité équivalente, y compris le contrôle des énergies résiduelles et la vérification de l'isolement."
+      }
+    },
+    {
+      "questionNum": 182,
+      "expect": "0316ac8dad03e13afb72e61049b6571d1ba41f0c6320b0a99efdc8cedf11640f",
+      "priority": "clarification",
+      "reason": "Distinguish microbiological retesting of distributed water from other parameter groups. Count the affected users and distinguish minimum per day from two-day total.",
+      "evidence": "RQEP, Q-2, r. 40, 2026-10-01, art. 39, tableau, alinéas 1 et 3. Voir aussi art. 40.",
+      "set": {
+        "question": "Après une non-conformité microbiologique, la reprise prévue à l'article 39 touche 380 personnes. Le laboratoire accrédité est accessible par route. Au minimum, combien d'échantillons d'eau distribuée faut-il au total sur les deux jours ?"
+      }
+    },
+    {
+      "questionNum": 183,
+      "expect": "f6aa7392cfad164246ed2e8acc638e267d3dbbb6e9f74b852f6f90f12c848404",
+      "priority": "clarification",
+      "reason": "Distinguish microbiological retesting of distributed water from other parameter groups. Count the affected users and distinguish minimum per day from two-day total.",
+      "evidence": "RQEP, Q-2, r. 40, 2026-10-01, art. 39, tableau, alinéas 1 et 3. Voir aussi art. 40.",
+      "set": {
+        "question": "Un réseau compte 12 000 usagers. Une non-conformité microbiologique en touche 3 200. Pour la reprise prévue à l'article 39, combien d'échantillons d'eau distribuée faut-il au minimum en tout si deux journées de prélèvements sont prévues ?"
+      }
+    },
+    {
+      "questionNum": 235,
+      "expect": "191c3a9edd0374039dc6d3ce252e4af92a1e4f1867f21ab9e837330526c71ada",
+      "priority": "clarification",
+      "reason": "State the input power, units, and coverage of the efficiency to avoid misreading shaft power as electric input or using litres per second as cubic metres per second.",
+      "evidence": "Dimensional check against OUCa 212, 214, 233–236 and 250. Theoretical water power in kW = 9.81 × Q (m³/s) × H (m).",
+      "set": {
+        "question": "Un groupe motopompe fournit 3,5 L/s sous 50 m de charge. Son rendement global, du réseau électrique à l'eau, est de 58 %. Quelle puissance électrique faut-il fournir ?"
+      }
+    },
+    {
+      "questionNum": 236,
+      "expect": "f7dc7ea135b585dab9c7316c87b8c7c3afb68e481462efb498879797ee7cbd2a",
+      "priority": "clarification",
+      "reason": "State the input power, units, and coverage of the efficiency to avoid misreading shaft power as electric input or using litres per second as cubic metres per second.",
+      "evidence": "Dimensional check against OUCa 212, 214, 233–236 and 250. Theoretical water power in kW = 9.81 × Q (m³/s) × H (m).",
+      "set": {
+        "question": "Un moteur absorbe une puissance électrique constante de 2,2 kW pendant 9 h par jour. Quelle énergie consomme-t-il en 31 jours ?"
+      }
+    },
+    {
+      "questionNum": 250,
+      "expect": "526abfa6f11f01350379604b3f95505f111e200c8ad09afe19053bcfead57723",
+      "priority": "clarification",
+      "reason": "State the input power, units, and coverage of the efficiency to avoid misreading shaft power as electric input or using litres per second as cubic metres per second.",
+      "evidence": "Dimensional check against OUCa 212, 214, 233–236 and 250. Theoretical water power in kW = 9.81 × Q (m³/s) × H (m).",
+      "set": {
+        "question": "Un moteur triphasé équilibré est alimenté sous 600 V entre phases. Le courant de ligne est de 11,5 A et le facteur de puissance vaut 0,85. Quelle puissance active absorbe-t-il approximativement en kW ?"
+      }
+    },
+    {
+      "questionNum": 251,
+      "expect": "2d9dc7b4b64209d530927dcf2d8d5228a5fc4a10a304f9ddf593ab7f97d8b062",
+      "priority": "clarification",
+      "reason": "Eight per month must be spread as evenly as possible. Two per week assumes four weeks.",
+      "evidence": "RQEP, Q-2, r. 40, 2026-10-01, art. 11, tableau et deuxième alinéa",
+      "set": {
+        "explanation": "Pour 1 001 à 8 000 personnes, le minimum est de huit prélèvements par mois, répartis aussi également que possible entre les semaines du mois."
+      }
+    },
+    {
+      "questionNum": 254,
+      "expect": "96ff4bd7a932b0e69d05d6f2c5a540ff06cc973544ad6cb96a4987cbcff34656",
+      "priority": "clarification",
+      "reason": "Eight per month must be spread as evenly as possible. Two per week assumes four weeks.",
+      "evidence": "RQEP, Q-2, r. 40, 2026-10-01, art. 11, tableau et deuxième alinéa",
+      "set": {
+        "explanation": "Pour 1 001 à 8 000 personnes, le minimum est de huit prélèvements par mois, répartis aussi également que possible entre les semaines du mois. Grouper les huit prélèvements sur deux lundis laisse les autres semaines sans surveillance."
+      }
+    }
+  ],
+  "notes": [
+    {
+      "module": "Pompage de l'eau potable dans le réseau",
+      "path": [
+        "formulaHint"
+      ],
+      "expect": "5194e741c19b14ca579582f637e4e782d93935d1a5d537b76690add3b1ca430a",
+      "reason": "State the input power, units, and coverage of the efficiency to avoid misreading shaft power as electric input or using litres per second as cubic metres per second.",
+      "evidence": "Dimensional check against OUCa 212, 214, 233–236 and 250. Theoretical water power in kW = 9.81 × Q (m³/s) × H (m).",
+      "set": "Pour l'eau, hauteur de pression (m) = pression (kPa) ÷ 9,81. Puissance hydraulique (kW) = 9,81 × débit (m³/s) × hauteur (m). Puissance électrique absorbée (kW) = puissance hydraulique ÷ rendement global exprimé en fraction. Fuite (m³/j) = débit (L/s) × 86,4."
+    },
+    {
+      "module": "Systèmes de service",
+      "path": [
+        "formulaHint"
+      ],
+      "expect": "eff673c3d4c8719c7828eaecb5114e6781c3c0111cf7df960653d9de547caf80",
+      "reason": "State the input power, units, and coverage of the efficiency to avoid misreading shaft power as electric input or using litres per second as cubic metres per second.",
+      "evidence": "Dimensional check against OUCa 212, 214, 233–236 and 250. Theoretical water power in kW = 9.81 × Q (m³/s) × H (m).",
+      "set": "Autonomie (h) = réserve (L) ÷ consommation (L/h). Énergie (kWh) = puissance électrique absorbée (kW) × durée (h). En triphasé équilibré, puissance active (kW) ≈ 1,732 × tension entre phases (V) × courant de ligne (A) × facteur de puissance ÷ 1 000."
+    }
+  ]
+}

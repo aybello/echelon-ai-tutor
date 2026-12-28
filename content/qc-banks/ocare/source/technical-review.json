@@ -1,0 +1,244 @@
+{
+  "id": "ocare",
+  "questions": [
+    {
+      "questionNum": 30,
+      "expect": "a07952b6954b2d1c9360b9b86df45457f83bf80f4b1207591492bedabddc1890",
+      "priority": "clarification",
+      "reason": "Separate the four-quarter THM compliance calculation from the individual-result notification threshold.",
+      "evidence": "RQEP, Q-2, r. 40, 2026-10-01, annexe 1, section 3, note (3) et art. 36 et 40",
+      "set": {
+        "question": "Quelle est la concentration moyenne maximale de trihalométhanes totaux calculée sur quatre trimestres consécutifs ?",
+        "explanation": "La norme de 80 µg/L s'applique à la moyenne des maxima de quatre trimestres consécutifs. Un résultat individuel supérieur à 80 µg/L déclenche aussi les obligations d'avis prévues à l'article 36 du RQEP."
+      }
+    },
+    {
+      "questionNum": 39,
+      "expect": "983e71a10a311f51d588f241a5acaea73b5a5dc3bd6f2eee9308d50b3674769e",
+      "priority": "clarification",
+      "reason": "October 1 starts the next quarter. Include the out-of-service exception.",
+      "evidence": "RQEP, Q-2, r. 40, 2026-10-01, art. 14.1, tableau et deuxième alinéa, 2°",
+      "set": {
+        "question": "Pour un réseau assujetti en service toute l'année, pendant quel trimestre prélève-t-on les échantillons de contrôle du plomb et du cuivre ?",
+        "options": [
+          "Du 1er janvier au 31 mars",
+          "Du 1er juillet au 30 septembre",
+          "Du 1er avril au 30 juin",
+          "Du 1er octobre au 31 décembre"
+        ],
+        "correctAnswer": "Du 1er juillet au 30 septembre",
+        "explanation": "Le trimestre prescrit va du 1er juillet au 30 septembre inclus. Si le système n'est pas en service durant ce trimestre, les prélèvements peuvent se faire à une autre période où il est en service."
+      }
+    },
+    {
+      "questionNum": 71,
+      "expect": "0916e9f01ad9f0f49323a66c45b4ce97ba9d008f20f431618963dab82c3c51c6",
+      "priority": "required",
+      "reason": "Post at each point where water is provided for consumption and stop the affected drinking fountains. Distinguish the second paragraph for prisons and businesses.",
+      "evidence": "RQEP, Q-2, r. 40, 2026-10-01, art. 38, alinéas 1 et 2, et art. 36, alinéa 2",
+      "set": {
+        "question": "Une école reçoit un avis d'ébullition après détection d'E. coli dans l'eau du réseau qui l'alimente. Que doit-elle faire dès qu'elle est informée ?",
+        "correctAnswer": "Afficher l'avis aux points de consommation et couper les fontaines visées",
+        "explanation": "Dès réception de l'avis, l'école l'affiche à chaque endroit où l'eau est offerte pour consommation et interrompt le service des fontaines alimentées par le réseau ou la citerne visés. L'article 38 impose ces deux mesures aux établissements d'enseignement, de santé et de services sociaux ainsi qu'aux établissements touristiques. Pour une entreprise ou un établissement de détention, le deuxième alinéa exige d'informer les usagers dès la prise de connaissance de l'avis.",
+        "options": [
+          "Fermer l'école et renvoyer les élèves jusqu'à la levée de l'avis d'ébullition",
+          "Afficher l'avis seulement dans le bureau de la direction",
+          "Attendre la confirmation écrite du ministère avant d'afficher",
+          "Afficher l'avis aux points de consommation et couper les fontaines visées"
+        ]
+      }
+    },
+    {
+      "questionNum": 73,
+      "expect": "8cf47611bcc0ddf763d21a72eb2a1d90234c4a63715f216ac8f567db98574d08",
+      "priority": "clarification",
+      "reason": "Distinguish microbiological retesting of distributed water from other parameter groups. Count the affected users and distinguish minimum per day from two-day total.",
+      "evidence": "RQEP, Q-2, r. 40, 2026-10-01, art. 39, tableau, alinéas 1 et 3. Voir aussi art. 40.",
+      "set": {
+        "question": "Une non-conformité microbiologique touche 420 usagers. Le laboratoire accrédité est accessible par route. Combien d'échantillons d'eau distribuée faut-il prélever au minimum chaque jour de la reprise prévue à l'article 39 ?",
+        "explanation": "Pour 201 à 500 usagers concernés, le minimum est de deux échantillons par jour pendant deux jours séparés de moins de 72 heures."
+      }
+    },
+    {
+      "questionNum": 74,
+      "expect": "9a9af6a981efa113e8678ecfaec9f96917a69c53baa8af1bfa4099a5004710b6",
+      "priority": "clarification",
+      "reason": "Distinguish microbiological retesting of distributed water from other parameter groups. Count the affected users and distinguish minimum per day from two-day total.",
+      "evidence": "RQEP, Q-2, r. 40, 2026-10-01, art. 39, tableau, alinéas 1 et 3. Voir aussi art. 40.",
+      "set": {
+        "question": "Après une non-conformité microbiologique, le réseau prévoit deux jours de reprise selon l'article 39. Parmi les 7 500 usagers, 2 800 sont concernés. Quel est le nombre minimal d'échantillons d'eau distribuée par jour ?",
+        "explanation": "Le tableau de l'article 39 se fonde sur les usagers concernés. Pour 501 à 5 000 personnes touchées, on prélève au moins quatre échantillons par jour."
+      }
+    },
+    {
+      "questionNum": 80,
+      "expect": "065d862517b1bf516430519a4b47a776f2d48075e75fd88159d6dfdee86221de",
+      "priority": "clarification",
+      "reason": "Distinguish the general minimum from exceptions for lead and parameters based on quarterly averages.",
+      "evidence": "RQEP, Q-2, r. 40, 2026-10-01, art. 40",
+      "set": {
+        "question": "Pour le paramètre nitrates et nitrites, quel minimum de reprise exige l'article 40 du RQEP après un dépassement de la norme ?",
+        "explanation": "Il faut au moins un échantillon par jour pendant deux jours séparés de moins de 72 heures. La reprise diffère pour le plomb et les normes fondées sur une moyenne de prélèvements trimestriels."
+      }
+    },
+    {
+      "questionNum": 81,
+      "expect": "ebc455dd9b04f8754d330b4a082c75f971aec8aaba29c1f14e810dcddea18a3f",
+      "priority": "clarification",
+      "reason": "Separate the four-quarter THM compliance calculation from the individual-result notification threshold.",
+      "evidence": "RQEP, Q-2, r. 40, 2026-10-01, annexe 1, section 3, note (3) et art. 36 et 40",
+      "set": {
+        "explanation": "Pour le plomb, le responsable atteste au ministre l'efficacité des mesures correctives au lieu de procéder à la reprise ordinaire sur deux jours. Les autres obligations applicables, dont le plan d'action si l'article 36.2 le prévoit, demeurent."
+      }
+    },
+    {
+      "questionNum": 82,
+      "expect": "73ddc45572ea9fce3167598e7f12e4706f191996e6866b016c88069b8acff025",
+      "priority": "clarification",
+      "reason": "Separate the four-quarter THM compliance calculation from the individual-result notification threshold.",
+      "evidence": "RQEP, Q-2, r. 40, 2026-10-01, annexe 1, section 3, note (3) et art. 36 et 40",
+      "set": {
+        "question": "La moyenne des maxima trimestriels de trihalométhanes totaux sur quatre trimestres consécutifs dépasse 80 µg/L. Quelle exigence remplace alors la reprise ordinaire sur deux jours ?",
+        "explanation": "Le responsable doit attester au ministre l'efficacité des mesures correctives. Le dépassement de la norme calculée sur quatre trimestres se distingue du seuil d'avis applicable à un résultat individuel."
+      }
+    },
+    {
+      "questionNum": 156,
+      "expect": "36d571e4ae5ab6262ad301d4c678836119ce725d7922f74d3b31d26aeb183256",
+      "priority": "clarification",
+      "reason": "Boiling does not remove nonvolatile nitrate. Solutes are not all nonvolatile.",
+      "evidence": "Mass balance of nonvolatile nitrate during evaporation.",
+      "set": {
+        "correctAnswer": "Parce que les nitrates restent dans l'eau",
+        "explanation": "Une partie de l'eau peut s'évaporer pendant l'ébullition. Les nitrates restent dans l'eau et leur concentration peut donc augmenter.",
+        "options": [
+          "Parce que les nitrates s'évaporent avant l'ébullition",
+          "Parce que l'ébullition ajoute des nitrates",
+          "Parce que les nitrates sont des bactéries résistantes",
+          "Parce que les nitrates restent dans l'eau"
+        ]
+      }
+    },
+    {
+      "questionNum": 190,
+      "expect": "ca61e41e74f5f48247d55ff6640bb963c1329206642c7e26023c0f0edd886761",
+      "priority": "clarification",
+      "reason": "High night flow is a clue, not proof of a leak.",
+      "evidence": "Water balance. Compare with exercise 245 and known uses.",
+      "set": {
+        "correctAnswer": "Pour repérer un débit pouvant signaler une fuite",
+        "explanation": "Un débit de nuit inhabituel peut indiquer une fuite. Vérifiez les usages légitimes, les variations de stockage et les compteurs avant de conclure.",
+        "options": [
+          "Parce que la pression est nulle la nuit",
+          "Parce que la qualité de l'eau change beaucoup la nuit",
+          "Parce que le puits se recharge la nuit",
+          "Pour repérer un débit pouvant signaler une fuite"
+        ]
+      }
+    },
+    {
+      "questionNum": 213,
+      "expect": "2541fe1362f597061a623e2fd4aec7d767afe3fc5d8006d3eb64647c1c90ec6e",
+      "priority": "clarification",
+      "reason": "Distinguish microbiological retesting of distributed water from other parameter groups. Count the affected users and distinguish minimum per day from two-day total.",
+      "evidence": "RQEP, Q-2, r. 40, 2026-10-01, art. 39, tableau, alinéas 1 et 3. Voir aussi art. 40.",
+      "set": {
+        "question": "Une non-conformité microbiologique touche 2 800 usagers. Le laboratoire accrédité est accessible par la route. Selon l'article 39 du RQEP, combien d'échantillons d'eau distribuée faut-il prélever au minimum pour les deux jours de reprise réunis ?"
+      }
+    },
+    {
+      "questionNum": 218,
+      "expect": "f538261dd8e1c297cc5bd6a51136cc590af5d7806ff3158bc0c95ac413b0b357",
+      "priority": "clarification",
+      "reason": "Separate the four-quarter THM compliance calculation from the individual-result notification threshold.",
+      "evidence": "RQEP, Q-2, r. 40, 2026-10-01, annexe 1, section 3, note (3) et art. 36 et 40",
+      "set": {
+        "question": "La moyenne des maxima de trihalométhanes totaux sur quatre trimestres consécutifs atteint 104 µg/L. Quel pourcentage de la norme de 80 µg/L représente-t-elle ?"
+      }
+    },
+    {
+      "questionNum": 259,
+      "expect": "0448f5b140eeb2f1125682fdcf0e3ddbebe5726503a172c56734242b14cade54",
+      "priority": "clarification",
+      "reason": "Eight per month must be spread as evenly as possible. Two per week assumes four weeks.",
+      "evidence": "RQEP, Q-2, r. 40, 2026-10-01, art. 11, tableau et deuxième alinéa",
+      "set": {
+        "question": "Un réseau de 3 600 personnes répartit ses huit prélèvements microbiologiques sur les quatre semaines d'un mois de 28 jours. Quelle cadence assure une répartition égale ?",
+        "explanation": "Pour 1 001 à 8 000 personnes, le minimum est de huit prélèvements par mois, répartis aussi également que possible entre les semaines du mois. Dans ce mois de quatre semaines, on en prévoit deux par semaine."
+      }
+    }
+  ],
+  "notes": [
+    {
+      "module": "Aspects réglementaires",
+      "path": [
+        "keyPoints",
+        0,
+        "body"
+      ],
+      "expect": "ea0750b647c66afe9ce747eecd315d3916ee2b689213fc976dc1062634948043",
+      "reason": "Separate the four-quarter THM compliance calculation from the individual-result notification threshold.",
+      "evidence": "RQEP, Q-2, r. 40, 2026-10-01, annexe 1, section 3, note (3) et art. 36 et 40",
+      "set": "Le Règlement sur la qualité de l'eau potable fixe les normes et les contrôles. L'article 3 renvoie à l'annexe 1 pour les normes de qualité. L'annexe 2 dresse une liste de substances organiques à surveiller. À retenir: aucun E. coli, turbidité 5 UTN, nitrates-nitrites 10,0 mg/L (en azote), plomb 0,005 mg/L, arsenic 0,010 mg/L, manganèse 0,12 mg/L, fluorures 1,50 mg/L, uranium 0,020 mg/L, THM totaux 80 µg/L en moyenne des maxima de quatre trimestres consécutifs. La norme de cuivre est de 1,0 mg/L."
+    },
+    {
+      "module": "Principaux traitements domestiques",
+      "path": [
+        "examTips",
+        1
+      ],
+      "expect": "c8ea3341618b837c67f7b3d37cb4dc240bcad8584bfa36b0145a9f808317d83f",
+      "reason": "Avoid an absolute claim about all dissolved substances.",
+      "evidence": "Mass balance of nonvolatile nitrate during evaporation.",
+      "set": "L'ébullition n'élimine pas les nitrates. Leur concentration peut augmenter quand une partie de l'eau s'évapore."
+    },
+    {
+      "module": "Prélèvements d'échantillons",
+      "path": [
+        "keyPoints",
+        0,
+        "body"
+      ],
+      "expect": "1cafcef79ff5402cb4f67e648338149cccdaf7da7dad5ede3098a3a413db4298",
+      "reason": "October 1 starts the next quarter. Include the out-of-service exception.",
+      "evidence": "RQEP, Q-2, r. 40, 2026-10-01, art. 14.1, tableau et deuxième alinéa, 2°",
+      "set": "On recherche les coliformes totaux et E. coli. Pour 21 à 1 000 personnes: 2 échantillons par mois, au moins 7 jours entre eux. Dans un réseau qui alimente plusieurs bâtiments, au moins 50 % viennent des extrémités; cette règle ne vise pas un système d'un seul bâtiment. Turbidité: 12 par an, un par mois, au centre du réseau. Plomb et cuivre, du 1er juillet au 30 septembre inclus. Si le système est hors service durant ce trimestre, les prélèvements peuvent se faire à une autre période de fonctionnement. Les huit prélèvements mensuels d'un réseau de 1 001 à 8 000 personnes se répartissent aussi également que possible entre les semaines du mois."
+    },
+    {
+      "module": "Réseau de distribution d'eau potable",
+      "path": [
+        "keyPoints",
+        4,
+        "body"
+      ],
+      "expect": "fc372381d10c85e50769642ed66159cffc85462db212f0d744f0b3f4c4814442",
+      "reason": "Avoid treating high flow as proof of leakage.",
+      "evidence": "Water balance and known uses.",
+      "set": "Les conduites passent sous la profondeur de gel. Un débit de nuit anormalement élevé peut signaler des fuites après prise en compte des usages légitimes. Le coussin d'air du réservoir maintient la pression et limite les démarrages; on le vérifie réservoir vide, et une soupape de sûreté protège contre la surpression."
+    },
+    {
+      "module": "Situations hors normes",
+      "path": [
+        "keyPoints",
+        0,
+        "body"
+      ],
+      "expect": "92dee536e0becbdcac6775c73b0ca991e056991abfabf343cb3d97714ccb635e",
+      "reason": "Post at each point where water is provided for consumption and stop the affected drinking fountains. Distinguish the second paragraph for prisons and businesses.",
+      "evidence": "RQEP, Q-2, r. 40, 2026-10-01, art. 38, alinéas 1 et 2, et art. 36, alinéa 2",
+      "set": "Avec E. coli, le responsable demande aux usagers de faire bouillir l'eau au moins une minute pour boire, cuisiner, laver les aliments crus, faire des glaçons et se brosser les dents. Dès réception de l'avis, l'école l'affiche à chaque endroit où l'eau est offerte pour consommation et interrompt le service des fontaines alimentées par le réseau ou la citerne visés. Lorsque l'analyse de l'eau brute prévue à l'article 39 révèle E. coli, l'avis doit être maintenu tant que les mesures correctives nécessaires n'ont pas été prises."
+    },
+    {
+      "module": "Situations hors normes",
+      "path": [
+        "keyPoints",
+        2,
+        "body"
+      ],
+      "expect": "d546fa1804bd18e58f03506f2ad034a0d14a9080d5d8301b4c26ef69157c30b9",
+      "reason": "Separate the four-quarter THM compliance calculation from the individual-result notification threshold.",
+      "evidence": "RQEP, Q-2, r. 40, 2026-10-01, annexe 1, section 3, note (3) et art. 36 et 40",
+      "set": "Pour les nitrates et nitrites, la reprise exige au moins un prélèvement par jour pendant deux jours séparés de moins de 72 heures. Faire bouillir l'eau ne retire pas les nitrates, dangereux pour les nourrissons. Pour le plomb ou une norme fondée sur une moyenne trimestrielle, le responsable atteste au ministre l'efficacité des mesures correctives selon l'article 40. Un résultat individuel de THM supérieur à 80 µg/L doit être signalé selon l'article 36. Un dépassement de manganèse suit la procédure de non-conformité."
+    }
+  ]
+}

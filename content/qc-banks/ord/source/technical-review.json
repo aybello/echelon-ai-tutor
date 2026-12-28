@@ -1,0 +1,35 @@
+{
+  "id": "ord",
+  "questions": [
+    {
+      "questionNum": 22,
+      "expect": "c0bcbeaeab364e1c3c6282b9b55e035c23307111726c2edd524fc40398ed523d",
+      "priority": "required",
+      "reason": "Distinguer le suivi municipal courant des travaux sous supervision immédiate.",
+      "evidence": "RQEP art. 44 et 44.0.2. Guide d'interprétation, octobre 2026, p. 84-85.",
+      "set": {
+        "question": "Un réseau municipal dessert des résidences. Un employé de la municipalité remplace le préleveur pour le suivi de routine, y compris les mesures réglementaires sur place. Quelle condition s'applique hors travaux de réparation ?",
+        "explanation": "La compétence est exigée pour ce suivi courant, même lors d'un remplacement. La supervision immédiate admise pour certains travaux sur l'installation de distribution, y compris les prélèvements liés à ces travaux, ne remplace pas cette exigence.",
+        "options": [
+          "Il peut prélever sur la seule base d'une formation interne au formulaire d'analyse.",
+          "Il doit être salarié du laboratoire qui effectuera les analyses de ces échantillons.",
+          "Il doit être lui-même reconnu compétent pour cette catégorie d'installations.",
+          "Il peut assurer le suivi courant si le chef d'équipe vérifie les résultats en fin de quart."
+        ],
+        "correctAnswer": "Il doit être lui-même reconnu compétent pour cette catégorie d'installations."
+      }
+    },
+    {
+      "questionNum": 266,
+      "expect": "2c8e860745705e0031c7f7893c599da7f9c19413b346cb2f9f35302aa85928ed",
+      "priority": "clarification",
+      "reason": "Préciser le paramètre, la mesure sur chaque échantillon et la consignation.",
+      "evidence": "RQEP art. 39, al. 1 et 2.",
+      "set": {
+        "explanation": "Pour une reprise microbiologique en eau désinfectée, on mesure le désinfectant résiduel libre dans chaque échantillon. Avec les chloramines, on mesure le libre et le total. On inscrit les résultats sur la demande d'analyse.",
+        "question": "Pour une reprise microbiologique en réseau chloré, quel contrôle sur place doit accompagner chaque prélèvement et figurer sur la demande d'analyse ?"
+      }
+    }
+  ],
+  "notes": []
+}

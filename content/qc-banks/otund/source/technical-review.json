@@ -1,0 +1,214 @@
+{
+  "id": "otund",
+  "questions": [
+    {
+      "questionNum": 7,
+      "expect": "53dff0aed213a0d2aae3be9145baf916c878af1078c22052e58ffbf654c090b2",
+      "priority": "precision",
+      "reason": "10% of twelve rounded up and two positives are equivalent distractors. Specify the Article 11 population.",
+      "evidence": "RQEP, Q-2, r. 40, version du 1er octobre 2026, annexe 1, art. 1, al. d.",
+      "set": {
+        "question": "Sur 30 jours consécutifs, un réseau prélève 12 échantillons en application de l'article 11 du RQEP. Combien peuvent contenir des coliformes totaux selon la règle de période?",
+        "options": [
+          "Quatre échantillons au plus",
+          "Un seul échantillon au plus",
+          "Trois échantillons au plus",
+          "Deux échantillons au plus"
+        ]
+      }
+    },
+    {
+      "questionNum": 12,
+      "expect": "397d29bf3fcabf2dae38c84d57ff1ef99a43c5e588241ab38fcd53c02a5f8dd0",
+      "priority": "required",
+      "reason": "The response leaves an affected school fountain running. Distinguish drinking-water points from all taps.",
+      "evidence": "RQEP, Q-2, r. 40, version du 1er octobre 2026, art. 36, al. 2 et art. 38, al. 1 et 2.",
+      "set": {
+        "question": "Une école reçoit un avis d'ébullition visé à l'article 36 du RQEP. Ses fontaines sont raccordées au réseau touché. Que doit faire la direction dès réception?",
+        "explanation": "L'article 38 impose les deux mesures dès que l'établissement est informé. Cette disposition vise les établissements d'enseignement, de santé et de services sociaux ainsi que les établissements touristiques alimentés par le système ou le véhicule-citerne visé.",
+        "options": [
+          "Poser une affiche à l'entrée de l'école et interrompre le service des fontaines du gymnase",
+          "Fermer les fontaines et limiter la diffusion de l'avis à une note envoyée aux parents",
+          "Afficher l'avis à chaque point d'eau destiné à la consommation et mettre hors service les fontaines touchées",
+          "Afficher l'avis à chaque point d'eau destiné à la consommation et garder les fontaines en service sous surveillance"
+        ],
+        "correctAnswer": "Afficher l'avis à chaque point d'eau destiné à la consommation et mettre hors service les fontaines touchées"
+      }
+    },
+    {
+      "questionNum": 13,
+      "expect": "b66fc288646a3e3d7068f631aba6f4dd2ff1a011f7153fbc3abc00758a7fe1ba",
+      "priority": "precision",
+      "reason": "Connection and potential exposure matter, not geographical proximity.",
+      "evidence": "RQEP, Q-2, r. 40, version du 1er octobre 2026, art. 37 et art. 10.1.",
+      "set": {
+        "question": "Lorsqu'une norme de l'annexe 1 n'est pas respectée, quels autres systèmes de distribution le responsable doit-il aviser sans délai selon l'article 37?",
+        "explanation": "Le raccordement et la possibilité d'exposition déterminent les systèmes à aviser. Il faut aussi aviser le responsable d'un véhicule-citerne qui s'alimente en eau destinée à la consommation humaine à même ce système.",
+        "options": [
+          "Le réseau régional le plus proche, peu importe son raccordement",
+          "Tous les réseaux de la province, peu importe leur emplacement",
+          "Les réseaux qui utilisent le même fournisseur de chlore que lui",
+          "Les réseaux raccordés qui risquent de recevoir l'eau non conforme"
+        ],
+        "correctAnswer": "Les réseaux raccordés qui risquent de recevoir l'eau non conforme"
+      }
+    },
+    {
+      "questionNum": 118,
+      "expect": "5ae6b4839c6118231c5def7a22bb65dc073a784735d54804761eca5e6474391b",
+      "priority": "clarification",
+      "reason": "Clear water does not establish potability after outage.",
+      "evidence": "RQEP, Q-2, r. 40, version du 1er octobre 2026, art. 36, 36.1 et 39.",
+      "set": {
+        "question": "Au retour de l'eau après une coupure, le responsable autorise le rinçage et aucun avis ne l'interdit. Comment évacuer les dépôts remis en suspension au robinet?",
+        "explanation": "Suivre les consignes de l'exploitant. Le rinçage peut chasser l'air et les dépôts, mais l'aspect clair ne prouve pas la potabilité. Tout avis en vigueur doit être respecté jusqu'à sa levée."
+      }
+    },
+    {
+      "questionNum": 133,
+      "expect": "3ddaeb838e6d748a51988d3a023aad44a074f8d0d4ae7ae59c1ce7876070556b",
+      "priority": "required",
+      "reason": "A non-start does not demonstrate isolation of other energy sources or trapped pressure.",
+      "evidence": "RSST, S-2.1, r. 13, art. 201, par. 2 à 4. CCHST, Cadenassage, vérification.",
+      "set": {
+        "question": "Avant de travailler sur une pompe cadenassée, le moteur ne démarre pas lors de l'essai prévu. Quelle vérification reste indispensable?",
+        "explanation": "Un essai de démarrage ne démontre pas à lui seul que la pompe est sans pression. Vérifier l'isolement et l'élimination ou la maîtrise des énergies résiduelles selon la fiche de cadenassage avant toute intervention.",
+        "options": [
+          "Se fier à la position arrêt du sélecteur et à l'absence de bruit du moteur",
+          "Vérifier la maîtrise de chaque énergie, y compris la pression emprisonnée",
+          "Se fier à la fermeture indiquée des vannes et au voyant de la commande locale",
+          "Confirmer que le poste central ne demande plus le démarrage de la pompe"
+        ],
+        "correctAnswer": "Vérifier la maîtrise de chaque énergie, y compris la pression emprisonnée"
+      }
+    },
+    {
+      "questionNum": 165,
+      "expect": "e297c150f6e8fcdb89b7feca3064ed97b6f00746ef32d1bf79bdc7a7755a9b63",
+      "priority": "required",
+      "reason": "Differentiate a controlled fitting check from investigation of an actual leak. The official guide requires manufacturer and site procedures.",
+      "evidence": "CCHST, Chlore, déversement accidentel et précautions. Guide OTUND 9.B.2.3.",
+      "set": {
+        "question": "Après un changement de bonbonne, aucune fuite n'est soupçonnée. Comment le personnel autorisé valide-t-il l'étanchéité du raccord avant la remise en service?",
+        "explanation": "Un voyant ou un débit stable ne remplace pas le contrôle prescrit des raccords. En cas de fuite soupçonnée, rester à l'écart ou évacuer selon le plan d'urgence, alerter et ne pas rechercher la fuite soi-même.",
+        "options": [
+          "Il applique la méthode de contrôle prescrite par le fabricant et la procédure du site",
+          "Il se fie au seul voyant de fonctionnement du détecteur permanent du local",
+          "Il conclut à l'étanchéité si le débitmètre revient à la consigne précédente",
+          "Il se fie à la stabilité du poids de la bonbonne pendant la relève"
+        ],
+        "correctAnswer": "Il applique la méthode de contrôle prescrite par le fabricant et la procédure du site"
+      }
+    },
+    {
+      "questionNum": 175,
+      "expect": "f48c78f06ce80e75386179bc6451bf8f2bb12c0213154e01bd58cc7d3a43f900",
+      "priority": "required",
+      "reason": "Notification to the minister is mandatory on system failure. A discretionary review after repair may cause delay.",
+      "evidence": "RQEP, Q-2, r. 40, version du 1er octobre 2026, art. 35.1, al. 1 et 3.",
+      "set": {
+        "question": "Une défaillance du système de désinfection interrompt la chloration. En parallèle des mesures de protection et de réparation, quelle obligation incombe au responsable?",
+        "explanation": "En cas de défaillance du système de désinfection, le responsable doit aviser sans délai le ministre des mesures prises ou envisagées. Si elle risque de compromettre le respect des normes, il doit aussi aviser sans délai les usagers que l'eau est considérée comme impropre à la consommation et en informer le directeur de santé publique.",
+        "options": [
+          "Attendre le prochain résultat bactériologique pour décider si le ministre doit être informé",
+          "Aviser sans délai le ministre et préciser les mesures prises ou envisagées",
+          "Transmettre seulement au fournisseur la durée de la panne et les résultats de la réparation",
+          "Attendre le bilan mensuel si la chloration reprend avant la prochaine tournée"
+        ],
+        "correctAnswer": "Aviser sans délai le ministre et préciser les mesures prises ou envisagées"
+      }
+    },
+    {
+      "questionNum": 177,
+      "expect": "95eb8095e8b165939e830653b0ae9d37316c4a147d2aa3261451df479bf858c3",
+      "priority": "precision",
+      "reason": "Article 12 applies to the prescribed sample count. Eight actual samples may include discretionary samples.",
+      "evidence": "RQEP, Q-2, r. 40, version du 1er octobre 2026, art. 11 et 12.",
+      "set": {
+        "question": "Le minimum mensuel prescrit à l'article 11 est de 8 échantillons pour un réseau qui alimente plusieurs bâtiments. Combien doivent au minimum provenir des extrémités?"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "module": "Échantillonnage selon le Règlement",
+      "path": [
+        "examTips",
+        1
+      ],
+      "expect": "4ded0404056ffca56784f51a47194b4ac56cc0678a8661687294b553fa747976",
+      "reason": "Include the second required action.",
+      "evidence": "RQEP, Q-2, r. 40, version du 1er octobre 2026, art. 36, al. 2 et art. 38, al. 1 et 2.",
+      "set": "Avis visé à l'article 36, alinéa 2. Dans les établissements d'enseignement, de santé et de services sociaux ou touristiques, afficher l'avis à chaque point d'eau destiné à la consommation et interrompre tout service des fontaines alimentées par la source visée."
+    },
+    {
+      "module": "Échantillonnage selon le Règlement",
+      "path": [
+        "keyPoints",
+        3,
+        "body"
+      ],
+      "expect": "0a3bef85547759a3269c118f81087c84b7f76a7862eccc29df3ef4120ed88835",
+      "reason": "Specify connected systems and tankers.",
+      "evidence": "RQEP, Q-2, r. 40, version du 1er octobre 2026, art. 37 et art. 10.1.",
+      "set": "En cas de détection d'E. coli dans l'eau distribuée, le responsable avise immédiatement les usagers concernés de faire bouillir l'eau au moins une minute avant de l'ingérer. Le laboratoire avise notamment le responsable, le ministre, la santé publique et le MAPAQ. Le responsable avertit sans délai les systèmes raccordés susceptibles de recevoir l'eau non conforme et les responsables des véhicules-citernes qui s'y alimentent en eau de consommation. Il communique les changements à sa déclaration dans les 30 jours selon l'article 10.1."
+    },
+    {
+      "module": "Désinfection et rechloration",
+      "path": [
+        "keyPoints",
+        4,
+        "body"
+      ],
+      "expect": "28c459562c9e2ae57de750c6faff15cba3db01651a83d4916e43296daa64b076",
+      "reason": "Do not defer mandatory notification until after repair.",
+      "evidence": "RQEP, Q-2, r. 40, version du 1er octobre 2026, art. 35.1, al. 1 et 3.",
+      "set": "Protéger immédiatement les usagers selon le plan d'urgence. En cas de défaillance du système de désinfection, le responsable doit aviser sans délai le ministre des mesures prises ou envisagées. Si elle risque de compromettre le respect des normes, il doit aussi aviser sans délai les usagers que l'eau est considérée comme impropre à la consommation et en informer le directeur de santé publique."
+    },
+    {
+      "module": "Désinfection et rechloration",
+      "path": [
+        "keyPoints",
+        2,
+        "body"
+      ],
+      "expect": "3213c1de6e38fdb76ec7be7c2bc81f1734db58fd8a15f39368dbda2c8710bea5",
+      "reason": "Clarify the distinction between routine and emergency conditions.",
+      "evidence": "CCHST, Chlore, déversement accidentel et précautions. Guide OTUND 9.B.2.3.",
+      "set": "Comparer la consommation quotidienne de produit au volume traité. Pour le chlore gazeux, le personnel formé et autorisé vérifie l'équipement de sécurité, le détecteur et les raccords selon les procédures du site et du fabricant. En cas de fuite soupçonnée, rester à l'écart ou évacuer selon le plan d'urgence, alerter et ne pas rechercher la fuite soi-même."
+    },
+    {
+      "module": "Systèmes de service",
+      "path": [
+        "keyPoints",
+        3,
+        "body"
+      ],
+      "expect": "5698ad2482d24455f664320c230df4568aef127df139cd4e759aa1f8d440c587",
+      "reason": "Express all-energy verification.",
+      "evidence": "RSST, S-2.1, r. 13, art. 201, par. 2 à 4. CCHST, Cadenassage, vérification.",
+      "set": "Les alarmes doivent atteindre l'opérateur de garde. Rechercher la cause d'une fausse alarme. Chaque travailleur exposé pose son cadenas selon la procédure. Vérifier la maîtrise des énergies, y compris la pression qui peut subsister dans l'équipement. Un essai de démarrage seul ne suffit pas à l'établir."
+    },
+    {
+      "module": "Fonctionnement du réseau d'aqueduc",
+      "path": [
+        "examTips",
+        2
+      ],
+      "expect": "768c84c9b1ce18ea9502046cc6c1b043906cfc00e182908d819133662aa4caab",
+      "reason": "Separate visual clarity and safety.",
+      "evidence": "RQEP, Q-2, r. 40, version du 1er octobre 2026, art. 36, 36.1 et 39.",
+      "set": "Au retour de l'eau, respecter les consignes de l'exploitant et tout avis en vigueur. L'eau claire après un rinçage autorisé n'est pas une preuve de potabilité."
+    },
+    {
+      "module": "Échantillonnage selon le Règlement",
+      "path": [
+        "formulaHint"
+      ],
+      "expect": "898f223fdaa238ca3ff54b524450a24a8f4145d5a7b58a6f3c992742a460bea0",
+      "reason": "Make the threshold and rounding explicit.",
+      "evidence": "RQEP, Q-2, r. 40, version du 1er octobre 2026, art. 11, 12 et annexe 1.",
+      "set": "Au-delà de 100 000 personnes, compter 100 échantillons plus un par tranche de 10 000 personnes excédentaires. Pour plusieurs bâtiments, au moins la moitié des prélèvements prescrits se fait aux extrémités. Sur 30 jours, avec au moins 21 échantillons, multiplier le nombre par 0,90 et arrondir au nombre entier supérieur au besoin pour obtenir le minimum exempt de coliformes totaux. En deçà de 21, un seul positif au plus."
+    }
+  ]
+}

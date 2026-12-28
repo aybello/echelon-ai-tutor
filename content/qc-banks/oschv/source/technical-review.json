@@ -1,0 +1,244 @@
+{
+  "id": "oschv",
+  "questions": [
+    {
+      "questionNum": 11,
+      "expect": "18dc6811d1e59ad1b8a6698d6dfd5c24ee33887856def083d639b5d25773a0b8",
+      "priority": "clarification",
+      "reason": "Éviter de compter le 1er octobre dans le trimestre de prélèvement.",
+      "evidence": "RQEP art. 14.1, tableau et exception pour la fermeture saisonnière.",
+      "set": {
+        "explanation": "La norme du plomb est de 0,005 mg/L. Pour un système en service toute l'année, le trimestre réglementaire va du 1er juillet au 30 septembre. Si le système est hors service pendant ce trimestre, les prélèvements peuvent se faire à une autre période de fonctionnement."
+      }
+    },
+    {
+      "questionNum": 12,
+      "expect": "dda9d86eaab4fdb8267d25866c4bd75384820014e2fafbeba15af5a64fceb6d8",
+      "priority": "clarification",
+      "reason": "Éviter de compter le 1er octobre dans le trimestre de prélèvement.",
+      "evidence": "RQEP art. 14.1, tableau et exception pour la fermeture saisonnière.",
+      "set": {
+        "question": "Dans un réseau en service toute l'année, pourquoi la période du 1er juillet au 30 septembre est-elle utile pour évaluer l'exposition au plomb ?",
+        "explanation": "L'eau plus chaude peut favoriser la dissolution du plomb présent dans la plomberie. Les matériaux, le temps de stagnation et la chimie de l'eau influencent aussi le résultat."
+      }
+    },
+    {
+      "questionNum": 16,
+      "expect": "a92ff2771479cb014741e7bed0c899c6d0c532d9a7d85e64fd1855273e26c914",
+      "priority": "clarification",
+      "reason": "Le nombre de prélèvements dépend de la non-conformité et des utilisateurs concernés.",
+      "evidence": "RQEP art. 39 et 40.",
+      "set": {
+        "question": "Après une non-conformité microbiologique, 180 utilisateurs sont concernés. Le laboratoire accrédité est accessible par la route. Quel minimum quotidien faut-il prélever dans le réseau pour le contrôle de retour à la conformité ?"
+      }
+    },
+    {
+      "questionNum": 17,
+      "expect": "7e1ee124eb983339c8272349300c36cf210aa109421bda0b2d6620b2ff088067",
+      "priority": "clarification",
+      "reason": "Préciser le paramètre, la mesure sur chaque échantillon et la consignation.",
+      "evidence": "RQEP art. 39, al. 1 et 2.",
+      "set": {
+        "explanation": "Pour une reprise microbiologique en eau désinfectée, on mesure le désinfectant résiduel libre dans chaque échantillon. Avec les chloramines, on mesure le libre et le total. On inscrit les résultats sur la demande d'analyse."
+      }
+    },
+    {
+      "questionNum": 30,
+      "expect": "7a649dfe577e45ea3236b9ca798bd90a6b19206afda0b8e8aec2884263114a2b",
+      "priority": "clarification",
+      "reason": "Distinguer les relevés du registre des mesures quotidiennes et du calcul en continu.",
+      "evidence": "RQEP art. 22 et Guide d'interprétation, octobre 2026, p. 48.",
+      "set": {
+        "question": "Une station de surface au chlore et aux UV dessert 8 000 personnes. Quel groupe contient des paramètres du registre de désinfection prévu à l'article 22 du RQEP ?",
+        "explanation": "Par période de quatre heures, consigner le minimum de résiduel libre et les mesures de volume et de débit au moment de ce minimum pour le chlore. Pour les UV, relever le volume et le débit à heures fixes. Relever aussi la turbidité requise à heures fixes. Avec le chlore, inscrire le pH et la température chaque jour. Dater les mesures et identifier les personnes."
+      }
+    },
+    {
+      "questionNum": 37,
+      "expect": "da7017eaaa3773559a743e8c08e97892e854b124654c9855c2b920f7a5ff9545",
+      "priority": "required",
+      "reason": "La mesure ponctuelle ne rétablit pas la surveillance en continu.",
+      "evidence": "RQEP art. 22, al. 1 à 5.",
+      "set": {
+        "question": "L'analyseur de chlore en continu est en panne. Une relève validée est disponible. Que fait l'opérateur pour préserver le suivi du résiduel ?",
+        "explanation": "Signaler la panne et rétablir la mesure en continu et les alarmes. Les mesures manuelles prévues sont complémentaires. Elles ne prouvent pas la conformité du suivi continu. Appliquer les mesures de protection et les avis requis selon le risque.",
+        "options": [
+          "Il alerte le responsable et applique la procédure de relève.",
+          "Il cesse de consigner le chlore au registre jusqu'à la réparation",
+          "Il double la dose de chlore pour compenser l'absence de mesure",
+          "Il arrête la production jusqu'à la livraison d'un appareil neuf"
+        ],
+        "correctAnswer": "Il alerte le responsable et applique la procédure de relève."
+      }
+    },
+    {
+      "questionNum": 50,
+      "expect": "33e9c15e8f4be662c6351f7c6243be48ed2b4badbea9c61f37fcd1afe6ac6f2d",
+      "priority": "required",
+      "reason": "Le contrôle des énergies comprend les énergies emmagasinées et la vérification de l'isolement.",
+      "evidence": "RSST, S-2.1, r. 13, art. 200 et 201.",
+      "set": {
+        "question": "Le personnel autorisé doit entrer dans la zone dangereuse d'un dégrilleur automatique. La procédure prévoit le cadenassage. Quelle mesure est essentielle avant le travail ?",
+        "explanation": "Appliquer la procédure de contrôle de toutes les énergies. Elle prévoit notamment l'arrêt complet, la maîtrise des énergies résiduelles ou emmagasinées, le cadenassage des points requis et la vérification avant le travail.",
+        "options": [
+          "Cadenasser les points de coupure requis et vérifier l'isolement",
+          "Fermer la vanne de sortie du réservoir d'eau traitée",
+          "Augmenter la vitesse du dégrilleur pour finir plus vite",
+          "Mesurer le chlore libre de l'eau brute à la grille"
+        ],
+        "correctAnswer": "Cadenasser les points de coupure requis et vérifier l'isolement"
+      }
+    },
+    {
+      "questionNum": 75,
+      "expect": "c017ebdd25b80d4cf48075c3e3939afc2cc825e8336aa4dc174994667a236b53",
+      "priority": "required",
+      "reason": "Le contrôle des énergies comprend les énergies emmagasinées et la vérification de l'isolement.",
+      "evidence": "RSST, S-2.1, r. 13, art. 200 et 201.",
+      "set": {
+        "question": "Avant le démontage d'une pompe, quelle étape le personnel autorisé doit-il réaliser selon la procédure de cadenassage ?",
+        "explanation": "L'arrêt au pupitre ne suffit pas. Suivre la procédure de contrôle des énergies applicable à la pompe, y compris les apports électriques et hydrauliques, la maîtrise des énergies résiduelles, la dépressurisation et la vérification du cadenassage.",
+        "options": [
+          "Augmenter la dose de chlore et attendre une heure",
+          "Mesurer la turbidité et prévenir le laboratoire accrédité",
+          "Vérifier l'isolement des énergies et l'absence de pression",
+          "Ouvrir les vannes au complet et démarrer la pompe de relève"
+        ],
+        "correctAnswer": "Vérifier l'isolement des énergies et l'absence de pression"
+      }
+    },
+    {
+      "questionNum": 94,
+      "expect": "93adb73c315d091ed213ddd3988f71c0f603b2409f8dc750169c7b6dbcf5220b",
+      "priority": "clarification",
+      "reason": "Distinguer l'exposition théorique de la performance démontrée par validation du réacteur.",
+      "evidence": "Guide d'apprentissage OSChV, suivi de la désinfection UV. RQEP art. 22.",
+      "set": {
+        "question": "Dans un modèle simplifié à intensité uniforme, de quoi dépend la dose UV reçue ?",
+        "explanation": "À intensité constante, la dose théorique est l'intensité multipliée par le temps d'exposition. Pour le réacteur réel, on contrôle les paramètres du domaine validé, dont le débit et les conditions optiques."
+      }
+    },
+    {
+      "questionNum": 116,
+      "expect": "0d524255bab2f7772aa36e5be1d8cf023d07a1f575766e3903acca46e21e3a45",
+      "priority": "required",
+      "reason": "Ne pas présumer que la station peut continuer à distribuer après une panne de désinfection.",
+      "evidence": "RQEP art. 9, 22 et 35.1. Guide d'interprétation, octobre 2026, notes des art. 9 et 35.1.",
+      "set": {
+        "question": "Une station municipale de surface alimente plusieurs bâtiments. Le réacteur UV nécessaire au traitement requis tombe en panne. Quelle priorité guide l'intervention ?",
+        "explanation": "Appliquer le plan d'urgence et alerter le responsable. La relève doit assurer le traitement requis au débit produit. Le responsable signale sans délai au ministre une défaillance visée à l'article 35.1 et précise les correctifs. En cas de risque pour les normes de qualité, il avise sans délai les usagers que l'eau est impropre à la consommation et prévient la santé publique.",
+        "options": [
+          "Continuer la production sans changement, car le chlore libre de la réserve remplace la protection des UV",
+          "Arrêter de mesurer la turbidité jusqu'à la réparation",
+          "Augmenter le débit du réacteur restant au-delà de son débit validé",
+          "Assurer le traitement requis par la relève ou empêcher la distribution d'eau mal désinfectée"
+        ],
+        "correctAnswer": "Assurer le traitement requis par la relève ou empêcher la distribution d'eau mal désinfectée"
+      }
+    },
+    {
+      "questionNum": 117,
+      "expect": "9faf2ddfabf73a18141b6ae269478be9959ffd94185fcfde3f6ccb1747b100b9",
+      "priority": "clarification",
+      "reason": "Ne pas présumer que la station peut continuer à distribuer après une panne de désinfection.",
+      "evidence": "RQEP art. 9, 22 et 35.1. Guide d'interprétation, octobre 2026, notes des art. 9 et 35.1.",
+      "set": {
+        "explanation": "Les données permettent d'évaluer le traitement et de retracer l'eau concernée. La consignation ne remplace pas les mesures de protection ni les avis requis par l'article 35.1 en cas de défaillance."
+      }
+    },
+    {
+      "questionNum": 119,
+      "expect": "182f47896c7d01a151844a631cb5424cc6805ff78addeee7be930004c4c05551",
+      "priority": "clarification",
+      "reason": "Distinguer l'exposition théorique de la performance démontrée par validation du réacteur.",
+      "evidence": "Guide d'apprentissage OSChV, suivi de la désinfection UV. RQEP art. 22.",
+      "set": {
+        "explanation": "Le registre aide à vérifier les conditions d'exploitation et à retracer les écarts. Comparer les mesures et l'état des instruments aux limites de validation du réacteur. Une liste d'interventions ne démontre pas à elle seule la dose délivrée."
+      }
+    },
+    {
+      "questionNum": 178,
+      "expect": "c7c1aa9ab4cceef0f4f99f9c4f7265ce7f3c76e3ebefe89772c7916395945213",
+      "priority": "clarification",
+      "reason": "Le nombre de prélèvements dépend de la non-conformité et des utilisateurs concernés.",
+      "evidence": "RQEP art. 39 et 40.",
+      "set": {
+        "question": "Une non-conformité microbiologique concerne 420 utilisateurs. Le laboratoire accrédité est accessible par la route. Pour la reprise dans le réseau, quel est le nombre minimal total d'échantillons sur les deux jours ?"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "module": "Échantillonnage selon le Règlement",
+      "path": [
+        "keyPoints",
+        1,
+        "body"
+      ],
+      "expect": "789afc0d5859d47903a1bd36c99a9cc282c6bb016820632630a7c6c03138b480",
+      "reason": "Éviter de compter le 1er octobre dans le trimestre de prélèvement.",
+      "evidence": "RQEP art. 14.1, tableau et exception pour la fermeture saisonnière.",
+      "set": "Contrôle bactériologique de 21 à 1 000 personnes : au moins 2 prélèvements par mois. S'il y en a moins de 4, les espacer d'au moins 7 jours. Au moins 50 % aux extrémités si plusieurs bâtiments. Turbidité : au moins un prélèvement mensuel au centre du réseau. Plomb et cuivre : Pour un système en service toute l'année, le trimestre réglementaire va du 1er juillet au 30 septembre. Si le système est hors service pendant ce trimestre, les prélèvements peuvent se faire à une autre période de fonctionnement."
+    },
+    {
+      "module": "Contrôle de l'opération de la station",
+      "path": [
+        "keyPoints",
+        1,
+        "body"
+      ],
+      "expect": "ee44361e2f87d8cc247653aaf20440de7380fe350c6320d77b0af4b7acca886b",
+      "reason": "Distinguer les relevés du registre des mesures quotidiennes et du calcul en continu.",
+      "evidence": "RQEP art. 22 et Guide d'interprétation, octobre 2026, p. 48.",
+      "set": "Pour une station de surface au chlore et aux UV desservant au plus 20 000 personnes, appliquer les exigences du registre de l'article 22. Par période de quatre heures, consigner le minimum de résiduel libre et les mesures de volume et de débit au moment de ce minimum pour le chlore. Pour les UV, relever le volume et le débit à heures fixes. Relever aussi la turbidité requise à heures fixes. Avec le chlore, inscrire le pH et la température chaque jour. Dater les mesures et identifier les personnes. Le responsable signe le registre et le conserve au moins cinq ans après la dernière inscription. Au-delà de 20 000 personnes, vérifier les exigences de calcul en continu et d'alarme. Documenter les lacunes sans inventer de valeurs."
+    },
+    {
+      "module": "Contrôle de l'opération de la station",
+      "path": [
+        "keyPoints",
+        2,
+        "body"
+      ],
+      "expect": "c00fe66baf5036bf91952feffde91eb72e0cffddca95f8ad899ab492f469f4c1",
+      "reason": "La mesure ponctuelle ne rétablit pas la surveillance en continu.",
+      "evidence": "RQEP art. 22, al. 1 à 5.",
+      "set": "En cas de panne, avertir le responsable, appliquer la procédure de relève et rétablir la mesure en continu et les alarmes. Consigner les mesures manuelles complémentaires. Elles ne remplacent pas le suivi continu exigé. Une baisse rapide du réservoir la nuit peut signaler un bris ou une forte consommation."
+    },
+    {
+      "module": "Approvisionnement et pompage de l'eau brute",
+      "path": [
+        "keyPoints",
+        1,
+        "body"
+      ],
+      "expect": "580c30412535f4a977cfbdf0555d0bfb8030b00c8faf92de5c73f7000c120bf3",
+      "reason": "Le contrôle des énergies comprend les énergies emmagasinées et la vérification de l'isolement.",
+      "evidence": "RSST, S-2.1, r. 13, art. 200 et 201.",
+      "set": "Le dégrilleur retient les gros débris et le tamis les débris plus fins. La différence de niveau aide à planifier le nettoyage. Avant un travail en zone dangereuse, le personnel habilité applique la procédure de contrôle des énergies, maîtrise les énergies résiduelles et vérifie l'isolement. Éliminer les débris selon la procédure."
+    },
+    {
+      "module": "Désinfection au chlore et par rayonnement UV",
+      "path": [
+        "keyPoints",
+        4,
+        "body"
+      ],
+      "expect": "5d079f903e4063644fd3e01d290aacad1c0c9c14ef2f3bf8a91ac50d1ed4dc39",
+      "reason": "Ne pas présumer que la station peut continuer à distribuer après une panne de désinfection.",
+      "evidence": "RQEP art. 9, 22 et 35.1. Guide d'interprétation, octobre 2026, notes des art. 9 et 35.1.",
+      "set": "La matière organique peut contribuer à la formation de THM. Optimiser la chloration en maintenant les barrières requises. En cas de panne, appliquer le plan de relève. Empêcher la distribution d'eau insuffisamment désinfectée. Consigner l'événement. En cas de défaillance visée à l'article 35.1, le responsable avise sans délai le ministre et indique les correctifs. Si la défaillance risque de compromettre le respect des normes de qualité, il avise sans délai les usagers que l'eau est impropre à la consommation et en informe la santé publique."
+    },
+    {
+      "module": "Désinfection au chlore et par rayonnement UV",
+      "path": [
+        "keyPoints",
+        2,
+        "body"
+      ],
+      "expect": "de776673e58f4b0458a12631a4ca34c074bebf24ec9f916477348676c4a256e8",
+      "reason": "Distinguer l'exposition théorique de la performance démontrée par validation du réacteur.",
+      "evidence": "Guide d'apprentissage OSChV, suivi de la désinfection UV. RQEP art. 22.",
+      "set": "Pour une exposition uniforme, la dose théorique est l'intensité multipliée par le temps d'exposition. En exploitation, vérifier le domaine validé du réacteur, notamment le débit, l'intensité, la transmittance et les conditions prévues par le fabricant. Surveiller la turbidité et l'état des gaines. Les lampes se réchauffent après une coupure et vieillissent avec les heures."
+    }
+  ]
+}

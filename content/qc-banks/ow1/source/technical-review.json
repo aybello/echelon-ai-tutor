@@ -1,0 +1,190 @@
+{
+  "id": "ow1",
+  "questions": [
+    {
+      "questionNum": 65,
+      "expect": "dec942ac2be062cf3d611c716fb68125d54dc63cef09a4f032888d8dadfc2036",
+      "priority": "precision",
+      "reason": "Deux leurres aboutissent à la même conclusion pour deux conditions qui sont toutes les deux fixées.",
+      "evidence": "GETC 15, désinfection UV. La fluence théorique est le produit de l’intensité uniforme et de la durée.",
+      "set": {
+        "options": [
+          "Elle augmente avec la vitesse de passage",
+          "Elle baisse car le séjour raccourcit",
+          "Elle reste fixe à intensité constante",
+          "Elle augmente avec la hauteur de la lame d'eau"
+        ]
+      }
+    },
+    {
+      "questionNum": 303,
+      "expect": "d2c511a873091502a1b513fe660e97cba7d2fa013342d96a4440319ca335c7ef",
+      "priority": "precision",
+      "reason": "Le bilan additionne des volumes sur une période. Éviter de confondre le débit et son intégrale.",
+      "evidence": "CEAEQ, cahier 7, bilan de pompage. À stockage identique, le volume net refoulé exclut le retour.",
+      "set": {
+        "question": "Sur un cycle qui ramène le puits à son niveau initial, le volume pompé dépasse celui qui arrive de l'égout. Une dérivation renvoie une partie du refoulement au puits. Quel terme faut-il retrancher du volume pompé pour retrouver l'apport net du réseau ?"
+      }
+    },
+    {
+      "questionNum": 305,
+      "expect": "71db88cd10795a02165edae1ad4551dc40116d132f34a644472813c298f51115",
+      "priority": "required",
+      "reason": "Le démarrage d’un poste éloigné ne prouve pas que son débit atteint le puits pendant le rabattement.",
+      "evidence": "CEAEQ, cahier 7, poste non isolé. Le débit entrant de référence doit représenter la phase de pompage. Comparer aussi OW-1 no 256.",
+      "set": {
+        "question": "On utilise le débit entrant mesuré pendant la remontée du puits pour corriger un essai de rabattement. Un rejet du poste amont, absent pendant la remontée, arrive au puits pendant le rabattement. Qu'est-ce qui invalide la correction ?",
+        "explanation": "Ce rejet augmente l'apport pendant la vidange. Le débit entrant estimé pendant la remontée est donc trop faible pour corriger cet essai."
+      }
+    },
+    {
+      "questionNum": 310,
+      "expect": "64dca5bfd54305c9d35f28f2d0e1a0245665f3c432248dfa38defe177188601a",
+      "priority": "precision",
+      "reason": "La construction verbale inverse la protection et le risque.",
+      "evidence": "Relecture française. Le moteur fonctionne alors que l’aspiration est hors de l’eau.",
+      "set": {
+        "question": "La pompe immergée continue de fonctionner alors que son orifice d'aspiration est hors de l'eau. Contre quel risque immédiat la commande de bas niveau devrait-elle protéger la pompe ?"
+      }
+    },
+    {
+      "questionNum": 311,
+      "expect": "3261654b61dd348a3e768e5b9baf78c6b7fae75e70320716c5824c9fa89adf53",
+      "priority": "required",
+      "reason": "Le quartz propre sert à transmettre les UV. La cause de l’atténuation supplémentaire est le dépôt, pas la pièce elle-même.",
+      "evidence": "GETC 15, §15.1.6.1 et facteurs d’encrassement. Voir aussi OW-1 nos 67 et 68.",
+      "set": {
+        "question": "Une couche minérale se dépose sur l'enveloppe transparente qui sépare la lampe UV immergée de l'effluent. Sur quelle pièce se trouve ce dépôt ?",
+        "explanation": "La gaine de quartz isole la lampe tout en laissant passer le rayonnement UV. Le dépôt sur sa face externe atténue ce rayonnement."
+      }
+    },
+    {
+      "questionNum": 317,
+      "expect": "cb84966a1ab05310334dd9bfffc00c3e712d2ac81e9ab8abcbfbebd2612a545d",
+      "priority": "precision",
+      "reason": "Le cas décrit une perte d’immersion de lampes en service. Rappeler la limite entre diagnostic et intervention.",
+      "evidence": "GETC 15, §15.1.6.3. RSST art. 196. Respecter les protections et la procédure locale.",
+      "set": {
+        "explanation": "Le niveau doit respecter les conditions d'immersion et de refroidissement du fabricant. Respectez les protections contre l'exposition aux UV et la procédure de sécurité du site. N'intervenez pas sur des lampes sous tension."
+      }
+    },
+    {
+      "questionNum": 318,
+      "expect": "b60a0f8f4b8fa3ef78ab61b8564fd57920acca7621f133cf32296c9e37d6a858",
+      "priority": "required",
+      "reason": "Un débit total admissible peut être très inférieur à la pointe de calcul. La répartition seule ne démontre alors pas la surcharge.",
+      "evidence": "Bilan hydraulique. À 50 % de la pointe, 80 % de ce débit ne représente que 40 % de la pointe, sous la capacité de 50 %.",
+      "set": {
+        "question": "Le débit total atteint exactement la pointe de calcul. Chaque canal UV peut recevoir au maximum la moitié de cette pointe. Le canal ouest reçoit 80 % du débit total. Quel problème apparaît à l'ouest ?",
+        "explanation": "L'ouest reçoit 80 % de la pointe alors que sa capacité est de 50 %. La capacité inutilisée de l'autre canal ne compense pas cette surcharge locale."
+      }
+    },
+    {
+      "questionNum": 327,
+      "expect": "e37848cc048b40ade0259139017ec1cd2af4e5e4b09a8d328c698c42a59ef32d",
+      "priority": "required",
+      "reason": "Distinguer le flux d’ozone du flux total de gaz porteur. Le bilan doit porter sur une même substance, dans la même unité.",
+      "evidence": "GETC 15, équation 15.16 et définitions de la concentration d’ozone dans le gaz entrant et sortant.",
+      "set": {
+        "question": "En régime stable, on mesure en g/h les débits massiques d'ozone dans les gaz à l'entrée et à la sortie du contacteur. En l'absence d'autre perte d'ozone, que représente la différence entre le débit entrant et le débit sortant ?",
+        "explanation": "Le bilan porte sur l'ozone seul. La masse d'ozone qui entre par heure, moins celle qui ressort par heure avec le gaz résiduel, donne le débit massique transféré à l'eau."
+      }
+    },
+    {
+      "questionNum": 349,
+      "expect": "78b1fb7de1c25350fc10759f67504cc68bf33086c4a73586305c3f5106610417",
+      "priority": "required",
+      "reason": "Une boucle en cascade transmet sa sortie à la boucle interne et non sa propre consigne. Les unités des deux consignes diffèrent.",
+      "evidence": "GETC 18, §18.3.3.1 pour la rétroaction. D. Cooper, The Cascade Control Architecture, SP2 = CO1, https://controlguru.com/the-cascade-control-architecture/.",
+      "set": {
+        "question": "Le régulateur d'oxygène dissous calcule une demande d'air. Sa sortie devient la consigne d'un deuxième régulateur qui ajuste le débit d'air. Comment nomme-t-on cette organisation des deux boucles ?",
+        "explanation": "En cascade, la sortie du régulateur principal devient la consigne du régulateur secondaire. La consigne d'oxygène dissous et celle de débit d'air sont des grandeurs différentes.",
+        "options": [
+          "Une commande en boucle ouverte",
+          "Un réglage en cascade",
+          "Un arrêt de protection",
+          "Une commande alternée"
+        ]
+      }
+    },
+    {
+      "questionNum": 369,
+      "expect": "6d59d0773773007a6e7ea124cf4e6eb8dada27944d17890c117af593a1dc9a0c",
+      "priority": "required",
+      "reason": "Une limite de plage ne précise pas le comportement du système en dépassement. Le système pourrait rejeter les données au lieu de les plafonner.",
+      "evidence": "Vérification logique de la chaîne de mesure. Une entrée hors plage peut donner une lacune ou un palier selon sa configuration.",
+      "set": {
+        "question": "Le compteur local mesure des pointes supérieures à 90 L/s. Pour toute valeur dépassant ce seuil, l'enregistreur externe conserve 90 L/s. Quel effet observe-t-on sur le graphique externe ?"
+      }
+    },
+    {
+      "questionNum": 382,
+      "expect": "bee9408f9277a6f74fb23a01a5514f03f71b0a90936d9ea18d9619c5d243b8c9",
+      "priority": "required",
+      "reason": "La charge massique peut aussi augmenter dans ce scénario. Il faut que le choix vise la nature de l’apport.",
+      "evidence": "Flux massique = débit × concentration. Une forte teneur ajoutée à faible débit accroît aussi la charge.",
+      "set": {
+        "options": [
+          "Un apport d'eau claire",
+          "Une dilution dominante",
+          "Une eau de même DCO que le mélange initial",
+          "Un apport concentré"
+        ]
+      }
+    },
+    {
+      "questionNum": 396,
+      "expect": "43d91061c280f0a9b862a7a0fc72ca0d07ec6adb12a32e643e898fdc545ad592",
+      "priority": "required",
+      "reason": "Le terme générique « filtre biologique » peut aussi désigner un lit bactérien. Distinguer les ouvrages selon l’immersion du support.",
+      "evidence": "GETC 11, §11.6.1 sur les biofiltres et le garnissage. Le lit à ruissellement du cas est non noyé.",
+      "set": {
+        "options": [
+          "Un biofiltre à garnissage noyé",
+          "Un bassin à flocs",
+          "Un lit à ruissellement",
+          "Un lit mobile"
+        ]
+      }
+    },
+    {
+      "questionNum": 422,
+      "expect": "ca030ea81426b410020811249f99891b6575df1bb6ac45185958a6dfb42a8920",
+      "priority": "precision",
+      "reason": "La question demande une fonction alors que les choix décrivent des anomalies.",
+      "evidence": "GETC 13, décanteurs et collecte des boues.",
+      "set": {
+        "question": "Des amas persistent sur le fond du décanteur, exactement dans la bande laissée libre par une lame cassée. Quelle anomalie explique cette répartition ?"
+      }
+    },
+    {
+      "questionNum": 427,
+      "expect": "85f218d142ded805654f29d39da32222807a36592f74bd45a75c8e65c4f3aa45",
+      "priority": "required",
+      "reason": "Un stock ne baisse nécessairement que si les autres entrées et la production de solides sont exclues.",
+      "evidence": "GETC 10, §10.3.1.3 et GETC 13. Les précipités chimiques ou de nouveaux solides biologiques peuvent alimenter un stock.",
+      "set": {
+        "question": "Dans un décanteur sans autre apport que l'affluent, la masse sèche soutirée avec les boues dépasse celle apportée par l'affluent pendant le même quart. Aucune matière sèche n'est produite dans le décanteur. Que révèle le bilan du stock ?",
+        "explanation": "Les sorties excèdent les entrées, même avant de compter les solides qui quittent le décanteur avec l'eau clarifiée. Sans production interne ni autre apport, le stock diminue."
+      }
+    },
+    {
+      "questionNum": 436,
+      "expect": "b49b998c020318be2697f0d08aa1c834be93303fbf8ac62e72905803303ebd8c",
+      "priority": "required",
+      "reason": "Un duplicata peut aussi être une prise ponctuelle. Spécifier la fonction de contrôle plutôt que la durée de prélèvement.",
+      "evidence": "CEAEQ, cahier 1 §4.1 et cahier 2, contrôle de qualité. Le duplicata parallèle est un des modes possibles.",
+      "set": {
+        "question": "Deux prélèvements indépendants sont réalisés en parallèle au même endroit et au même moment afin de comparer la reproductibilité de la collecte et de l'analyse. Quel est le rôle du second dans le programme de contrôle de la qualité ?",
+        "explanation": "Dans ce cas, les prélèvements en parallèle constituent un duplicata de terrain. Leur comparaison tient aussi compte de la variabilité du prélèvement. Le protocole applicable détermine le type de duplicata à utiliser.",
+        "options": [
+          "Un blanc de transport",
+          "Un blanc de lavage",
+          "Un duplicata de terrain",
+          "Un étalon de contrôle"
+        ]
+      }
+    }
+  ],
+  "notes": []
+}

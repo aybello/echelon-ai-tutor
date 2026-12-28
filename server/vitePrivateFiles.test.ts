@@ -66,6 +66,11 @@ it.each(["ow1", "ow2"])("keeps the %s draft and keys private while serving its p
 it.each(readdirSync("content/qc-banks", { withFileTypes: true })
   .filter(entry => entry.isDirectory())
   .map(entry => entry.name))("rejects private %s expansion sources", async id => {
+  const review = resolve("content/qc-banks", id, "source/technical-review.json");
+  expect(statSync(review).isFile()).toBe(true);
+  const denied = await fetch(origin + "/@fs/" + review);
+  await denied.body?.cancel();
+  expect(denied.status, id + "/source/technical-review.json").toBe(403);
   for (const file of ["conceptual.txt", "calculations.txt"]) {
     const path = resolve("content/qc-banks", id, "expansion", file);
     expect(statSync(path).isFile()).toBe(true);

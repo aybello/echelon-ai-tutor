@@ -1,0 +1,79 @@
+{
+  "id": "opa",
+  "questions": [
+    {
+      "questionNum": 4,
+      "expect": "4a796f73808f1fae6529129511e04ac03496810cbb23bada1693b5bf438f0b22",
+      "priority": "precision",
+      "reason": "C and D originally both computed to 111. Keep the correct formula and use a distinct fourth error.",
+      "evidence": "RQEP, Q-2, r. 40, version du 1er octobre 2026, art. 11. Calcul des quatre choix numériques.",
+      "set": {
+        "options": [
+          "110 + (10 000 ÷ 1 000)",
+          "100 + (10 000 ÷ 10 000)",
+          "100 + (110 000 ÷ 10 000)",
+          "100 + (10 000 ÷ 1 000)"
+        ]
+      }
+    },
+    {
+      "questionNum": 18,
+      "expect": "8e611152711efa7b79719311a900433afa9170d51a0209213ec7536f5cae4dc2",
+      "priority": "clarification",
+      "reason": "The RQEP’s dedicated sampling rule needs its nonmunicipal scope. Municipal residential systems remain covered by OTUND 15.",
+      "evidence": "RQEP, Q-2, r. 40, version du 1er octobre 2026, art. 44, al. 1 à 3 et dernier alinéa, art. 44.0.2, al. 2 et 4. D. 845-2026, art. 72 ne vise que l’alinéa 5. Guide d’interprétation du RQEP (octobre 2026), art. 44, pp. 84–85. https://cdn-contenu.quebec.ca/cdn-contenu/environnement/eau-potable/qualite-eau-potable/guide-interpretation-reglement-qualite-eau-potable.pdf#page=86",
+      "set": {
+        "question": "Dans une installation non municipale assujettie au chapitre V, le responsable charge une personne de prélever de l'eau pour analyse, hors travaux de mise en service. Elle n'est pas à l'emploi d'un laboratoire accrédité à des fins de prélèvements. Quelle règle de compétence vise ce mandat?",
+        "explanation": "Dans ce cas non municipal, le prélèvement peut être confié à une personne reconnue compétente ou à une personne sous sa supervision. Dans une installation municipale desservant au moins une résidence, le guide ministériel exige que la personne chargée des prélèvements réglementaires de routine soit elle-même reconnue compétente. La supervision immédiate de certains travaux sur le réseau relève d'un autre cas."
+      }
+    },
+    {
+      "questionNum": 261,
+      "expect": "6d501da7231c695ce325f64318ac1c47e0a032e05af2f6ebf96ab2098b72ba0d",
+      "priority": "precision",
+      "reason": "The February date is not intrinsically prohibited for a seasonal system.",
+      "evidence": "RQEP, Q-2, r. 40, version du 1er octobre 2026, art. 14.1, tableau et exception 2°.",
+      "set": {
+        "question": "Le réseau est en service toute l'année. Le calendrier prévoit les prélèvements réglementaires de plomb et de cuivre en février. Quel volet doit être revu en priorité?",
+        "explanation": "Les prélèvements annuels de plomb et de cuivre ont lieu du 1er juillet au 30 septembre inclusivement. Si le système n'est pas en service durant ce trimestre, ils peuvent se faire à une autre période où il est en service."
+      }
+    }
+  ],
+  "notes": [
+    {
+      "module": "Préparation des travaux sur le réseau",
+      "path": [
+        "keyPoints",
+        3,
+        "body"
+      ],
+      "expect": "eaef3125d130615f680150f79f00192ba204bd0de0c6531db37d81474f94e16f",
+      "reason": "Distinguish municipal operation from repair duties.",
+      "evidence": "RQEP, Q-2, r. 40, version du 1er octobre 2026, art. 44, al. 1 à 3 et dernier alinéa, art. 44.0.2, al. 2 et 4. D. 845-2026, art. 72 ne vise que l’alinéa 5. Guide d’interprétation du RQEP (octobre 2026), art. 44, pp. 84–85. https://cdn-contenu.quebec.ca/cdn-contenu/environnement/eau-potable/qualite-eau-potable/guide-interpretation-reglement-qualite-eau-potable.pdf#page=86",
+      "set": "Dans une installation municipale desservant au moins une résidence, une personne elle-même reconnue compétente pour la catégorie pertinente doit assurer l'exploitation et le suivi du fonctionnement. Pour l'entretien et la réparation d'une installation de distribution ainsi que sa mise en service après réfection ou extension, les travaux peuvent aussi être exécutés sous la supervision immédiate d'une personne reconnue compétente."
+    },
+    {
+      "module": "Préparation des travaux sur le réseau",
+      "path": [
+        "examTips",
+        3
+      ],
+      "expect": "988c0ff07456400a0697836ccbe225b17af1252df8fe19f35922f3dcf52d2b37",
+      "reason": "Avoid a blanket scope rule.",
+      "evidence": "RQEP, Q-2, r. 40, version du 1er octobre 2026, art. 44, al. 1 à 3 et dernier alinéa, art. 44.0.2, al. 2 et 4. D. 845-2026, art. 72 ne vise que l’alinéa 5. Guide d’interprétation du RQEP (octobre 2026), art. 44, pp. 84–85. https://cdn-contenu.quebec.ca/cdn-contenu/environnement/eau-potable/qualite-eau-potable/guide-interpretation-reglement-qualite-eau-potable.pdf#page=86",
+      "set": "La supervision immédiate est permise pour les travaux de distribution visés à l'article 44, alinéa 3. Pour exploiter une installation municipale desservant au moins une résidence, l'opérateur doit être lui-même reconnu compétent."
+    },
+    {
+      "module": "Échantillonnage et prescriptions du Règlement",
+      "path": [
+        "keyPoints",
+        5,
+        "body"
+      ],
+      "expect": "52680a346dcf157eafbb7f0eb02aaad4499b0a10cbbe760b872e68362db5536f",
+      "reason": "Apply the Ministry distinction among dedicated sampling, routine municipal tasks and distribution work.",
+      "evidence": "RQEP, Q-2, r. 40, version du 1er octobre 2026, art. 44, al. 1 à 3 et dernier alinéa, art. 44.0.2, al. 2 et 4. D. 845-2026, art. 72 ne vise que l’alinéa 5. Guide d’interprétation du RQEP (octobre 2026), art. 44, pp. 84–85. https://cdn-contenu.quebec.ca/cdn-contenu/environnement/eau-potable/qualite-eau-potable/guide-interpretation-reglement-qualite-eau-potable.pdf#page=86",
+      "set": "Pour le seul prélèvement dans une installation non municipale, la personne doit être reconnue compétente ou supervisée par une personne qui l'est, sous réserve de l'exception des laboratoires accrédités à des fins de prélèvements. Dans une installation municipale desservant au moins une résidence, le personnel chargé des prélèvements réglementaires de routine et des mesures sur place doit lui-même être reconnu compétent. Pour les travaux visés sur une installation de distribution, notamment une réparation et sa mise en service après réfection, la supervision immédiate est permise."
+    }
+  ]
+}

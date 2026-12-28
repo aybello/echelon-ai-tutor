@@ -1,0 +1,187 @@
+{
+  "id": "odci",
+  "questions": [
+    {
+      "questionNum": 14,
+      "expect": "a4349f1d4c4e80654037d6e72f887a9ecf0a39898ac099dcd2092bce507e566b",
+      "priority": "clarification",
+      "reason": "Separate the four-quarter THM compliance calculation from the individual-result notification threshold.",
+      "evidence": "RQEP, Q-2, r. 40, 2026-10-01, annexe 1, section 3, note (3) et art. 36 et 40",
+      "set": {
+        "question": "Le responsable examine les maxima trimestriels des trihalométhanes totaux. Quelle limite s'applique à la moyenne de ces maxima sur quatre trimestres consécutifs ?",
+        "explanation": "La norme de 80 µg/L s'applique à la moyenne des maxima de quatre trimestres consécutifs. Un résultat individuel supérieur à 80 µg/L déclenche aussi les obligations d'avis prévues à l'article 36 du RQEP."
+      }
+    },
+    {
+      "questionNum": 72,
+      "expect": "4539bc8544fc94a093e706a384271a4b66e9e8ffd737ac070c2cc96e27467389",
+      "priority": "required",
+      "reason": "Neither ventilation nor a prior atmospheric reading alone clears entry into a confined space.",
+      "evidence": "RSST, S-2.1, r. 13, 2026-09-01, art. 298 à 302, 306 à 309",
+      "set": {
+        "explanation": "Une citerne peut contenir une atmosphère dangereuse. La ventilation ne suffit pas pour autoriser l'entrée. Appliquez la procédure d'espace clos avec du personnel habilité, l'évaluation des risques, le contrôle des énergies, les vérifications atmosphériques requises, la surveillance et un plan de sauvetage."
+      }
+    },
+    {
+      "questionNum": 76,
+      "expect": "3a6fa0db8468d912580fd3adbe0d33f5e64846c868345e6609d3e901bd632586",
+      "priority": "required",
+      "reason": "A supervisor cannot waive the prohibition on a tanker that has carried unfit substances. Distinguish eligible prior food use.",
+      "evidence": "RQEP, Q-2, r. 40, 2026-10-01, art. 29",
+      "set": {
+        "question": "Le dossier d'une citerne confirme qu'elle a déjà transporté du carburant. Selon l'article 29 du RQEP, quelle décision faut-il prendre pour le service d'eau potable ?",
+        "correctAnswer": "Écarter cette citerne du service d'eau potable",
+        "options": [
+          "La remettre en service après un lavage certifié",
+          "Écarter cette citerne du service d'eau potable",
+          "L'accepter si le responsable signe une dérogation",
+          "L'autoriser après une analyse conforme de l'eau"
+        ],
+        "explanation": "L'article 29 interdit d'utiliser pour l'eau potable une citerne qui sert ou a servi au transport de substances impropres à la consommation humaine. Si elle a transporté une autre substance propre à la consommation humaine, il faut au préalable nettoyer et désinfecter la citerne, les boyaux, les pompes et les autres équipements de transvasement. Les exigences de conception et de salubrité demeurent."
+      }
+    },
+    {
+      "questionNum": 98,
+      "expect": "339a80410d6fea58174c6a63b9b265a9d47c863b5e8c71b5d750b28d7261fd4a",
+      "priority": "required",
+      "reason": "An unspecified percentage of hypochlorite does not generally convert to grams per litre without a concentration basis. Distinguish applied dose and residual.",
+      "evidence": "Emploi-Québec ODCi, 01-1134 (06-2018), 3.A.1.4. Dimensional analysis, available chlorine mass per volume.",
+      "set": {
+        "question": "La table de dosage est établie pour une teneur connue du produit en chlore actif. Quelles données permettent de déterminer la quantité de produit pour une dose ajoutée donnée ?",
+        "correctAnswer": "Le volume à remplir et la dose à ajouter",
+        "explanation": "La masse de chlore actif à ajouter dépend du volume réel et de la dose ajoutée. Pour la convertir en volume de produit, utilisez sa teneur effective en chlore actif. La dose ajoutée et le résiduel mesuré sont deux grandeurs différentes.",
+        "options": [
+          "La couleur de l'eau de la source et la météo du jour",
+          "Le volume à remplir et la dose à ajouter",
+          "Le nombre d'usagers à livrer et la distance à parcourir",
+          "La température extérieure et le poids du véhicule"
+        ]
+      }
+    },
+    {
+      "questionNum": 183,
+      "expect": "e9f757bde7243a344e49bd6231a92f91b1d4057e98206670085e9b0418b8d283",
+      "priority": "clarification",
+      "reason": "Distinguish microbiological retesting of distributed water from other parameter groups. Count the affected users and distinguish minimum per day from two-day total.",
+      "evidence": "RQEP, Q-2, r. 40, 2026-10-01, art. 39, tableau, alinéas 1 et 3. Voir aussi art. 40.",
+      "set": {
+        "question": "Une non-conformité microbiologique touche les 180 personnes desservies par un véhicule-citerne. Le laboratoire accrédité est accessible par route. Combien d'échantillons faut-il prélever au minimum sur les deux jours de reprise selon l'article 39 ?"
+      }
+    },
+    {
+      "questionNum": 184,
+      "expect": "f770037506048cc2a895d293e99638e11f567dcf08b319b3da3502da53bac1c5",
+      "priority": "clarification",
+      "reason": "Separate the four-quarter THM compliance calculation from the individual-result notification threshold.",
+      "evidence": "RQEP, Q-2, r. 40, 2026-10-01, annexe 1, section 3, note (3) et art. 36 et 40",
+      "set": {
+        "question": "La moyenne des concentrations maximales de THM totaux sur quatre trimestres consécutifs est de 92 µg/L. De combien dépasse-t-elle la norme de 80 µg/L ?"
+      }
+    },
+    {
+      "questionNum": 185,
+      "expect": "1e9c41460e5230c670c83474a473b6eec449be6065ddebdef23520a0e1a18aa8",
+      "priority": "clarification",
+      "reason": "Separate the four-quarter THM compliance calculation from the individual-result notification threshold.",
+      "evidence": "RQEP, Q-2, r. 40, 2026-10-01, annexe 1, section 3, note (3) et art. 36 et 40",
+      "set": {
+        "question": "Pour les THM totaux, la moyenne des maxima trimestriels de quatre trimestres consécutifs atteint 92 µg/L. Combien de fois la norme de 80 µg/L cela représente-t-il ?"
+      }
+    },
+    {
+      "questionNum": 190,
+      "expect": "635c370f07fa04d3227d47c52a40c7ef49d118fab8aafda84d3356a0820bb3e1",
+      "priority": "required",
+      "reason": "An unspecified percentage of hypochlorite does not generally convert to grams per litre without a concentration basis. Distinguish applied dose and residual.",
+      "evidence": "Emploi-Québec ODCi, 01-1134 (06-2018), 3.A.1.4. Dimensional analysis, available chlorine mass per volume.",
+      "set": {
+        "question": "Exercice de dilution. Les deux concentrations sont exprimées en masse de chlore actif par volume de solution. Pour obtenir un volume final de 20 L à 0,5 % (m/V) à partir d'une solution à 12 % (m/V), quel volume de solution concentrée faut-il ?"
+      }
+    },
+    {
+      "questionNum": 273,
+      "expect": "109a44e3879d52c280eb7d6a9669c0548e0e3fdb0da81dc46190b8103ffbb56b",
+      "priority": "clarification",
+      "reason": "Two viable choices if it is unclear whether recollection is allowed.",
+      "evidence": "ODCi 1.A.1, RQEP art. 30 and annexe 4.",
+      "set": {
+        "question": "Une tempête ferme le seul trajet routier vers le laboratoire. Le délai de conservation risque d'être dépassé. Avant d'envisager un nouveau prélèvement, quelle vérification permettrait de sauver les échantillons actuels ?"
+      }
+    },
+    {
+      "questionNum": 276,
+      "expect": "910c01b0adeb4449a36a3f692f8141633387f73d9514870a46a829cb1070059c",
+      "priority": "clarification",
+      "reason": "Avoid offering a second potentially valid recollection alternative.",
+      "evidence": "ODCi 1.A.1, RQEP art. 30 and annexe 4.",
+      "set": {
+        "question": "Le laboratoire signale que le contenant est arrivé gelé malgré une consigne de conservation au froid sans gel. Quelle réponse tient explicitement compte de l'anomalie constatée ?",
+        "options": [
+          "Rectifier l'heure inscrite sur la fiche",
+          "Vérifier le numéro du sceau de transport",
+          "Signaler la congélation et appliquer les consignes de reprise",
+          "Examiner les résultats du blanc de transport et du duplicata"
+        ]
+      }
+    },
+    {
+      "questionNum": 292,
+      "expect": "516925c279a80ee3a439722220a0aa715a5c45580f2a71a0aabc7ab2b64062e3",
+      "priority": "required",
+      "reason": "Post at each point where water is provided for consumption and stop the affected drinking fountains. Distinguish the second paragraph for prisons and businesses.",
+      "evidence": "RQEP, Q-2, r. 40, 2026-10-01, art. 38, alinéas 1 et 2, et art. 36, alinéa 2",
+      "set": {
+        "question": "Une école desservie par citerne a interrompu le service des fontaines touchées dès réception d'un avis d'ébullition pour contamination fécale. L'avis est affiché seulement au secrétariat. Quel point reste à corriger ?",
+        "explanation": "Dès réception de l'avis, l'école l'affiche à chaque endroit où l'eau est offerte pour consommation et interrompt le service des fontaines alimentées par le réseau ou la citerne visés."
+      }
+    }
+  ],
+  "notes": [
+    {
+      "module": "Préparation de la citerne et de l'équipement",
+      "path": [
+        "formulaHint"
+      ],
+      "expect": "c97f64e318c12752231d22e32551a694b1388fdbdc390928dc2596153211d97f",
+      "reason": "An unspecified percentage of hypochlorite does not generally convert to grams per litre without a concentration basis. Distinguish applied dose and residual.",
+      "evidence": "Emploi-Québec ODCi, 01-1134 (06-2018), 3.A.1.4. Dimensional analysis, available chlorine mass per volume.",
+      "set": "Volume d'une citerne cylindrique = 3,1416 × rayon² × longueur. En dilution, C₁V₁ = C₂V₂ avec des concentrations massiques par volume et V₂ le volume final. Pour un titre de x % (m/V), la teneur est de 10 × x g/L. Pour un titre en masse par masse, il faut aussi connaître la masse volumique."
+    },
+    {
+      "module": "Préparation de la citerne et de l'équipement",
+      "path": [
+        "keyPoints",
+        3,
+        "body"
+      ],
+      "expect": "5851c50aa981bb40dd08a597d7b034aa13c609f925b61906912603478f8ed05d",
+      "reason": "Neither ventilation nor a prior atmospheric reading alone clears entry into a confined space.",
+      "evidence": "RSST, S-2.1, r. 13, 2026-09-01, art. 298 à 302, 306 à 309",
+      "set": "Suivez la procédure de nettoyage, de désinfection et de rinçage applicable à la citerne et aux accessoires. Une citerne peut contenir une atmosphère dangereuse. La ventilation ne suffit pas pour autoriser l'entrée. Appliquez la procédure d'espace clos avec du personnel habilité, l'évaluation des risques, le contrôle des énergies, les vérifications atmosphériques requises, la surveillance et un plan de sauvetage."
+    },
+    {
+      "module": "Préparation de la citerne et de l'équipement",
+      "path": [
+        "keyPoints",
+        4,
+        "body"
+      ],
+      "expect": "1d42eec3e5a1a36355ca9ad6629508d23d6ee562d8bef7b1a1917dd924225885",
+      "reason": "A supervisor cannot waive the prohibition on a tanker that has carried unfit substances. Distinguish eligible prior food use.",
+      "evidence": "RQEP, Q-2, r. 40, 2026-10-01, art. 29",
+      "set": "L'article 29 interdit d'utiliser pour l'eau potable une citerne qui sert ou a servi au transport de substances impropres à la consommation humaine. Si elle a transporté une autre substance propre à la consommation humaine, il faut au préalable nettoyer et désinfecter la citerne, les boyaux, les pompes et les autres équipements de transvasement. Les exigences de conception et de salubrité demeurent. Tant que l'historique reste incertain, gardez la citerne hors service. Rangez les boyaux propres et bouchés."
+    },
+    {
+      "module": "Remplissage de la citerne",
+      "path": [
+        "keyPoints",
+        2,
+        "body"
+      ],
+      "expect": "1fbc1212f6a849f8a3d45bfb1b93abc9996561800a05fb39f107d4cead8031ab",
+      "reason": "An unspecified percentage of hypochlorite does not generally convert to grams per litre without a concentration basis. Distinguish applied dose and residual.",
+      "evidence": "Emploi-Québec ODCi, 01-1134 (06-2018), 3.A.1.4. Dimensional analysis, available chlorine mass per volume.",
+      "set": "Employez la table de dosage et la procédure approuvées. Le volume réel à remplir, la dose à ajouter et la teneur effective du produit en chlore actif déterminent le volume de produit. Distinguez la dose ajoutée du résiduel libre mesuré dans la citerne et recalculez en cas de remplissage partiel."
+    }
+  ]
+}

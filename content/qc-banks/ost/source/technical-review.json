@@ -1,0 +1,104 @@
+{
+  "id": "ost",
+  "questions": [
+    {
+      "questionNum": 15,
+      "expect": "2bbe5bcbb0c855547d8d43d7a5eccb700333400a72b25a0efb47aee6a04dcf65",
+      "priority": "clarification",
+      "reason": "Distinguish a single high result from non-compliance with the four-quarter statistic.",
+      "evidence": "RQEP, Q-2, r. 40, version du 1er octobre 2026, art. 35, 36, 40 et annexe 1, note sur les THM et les AHA.",
+      "set": {
+        "question": "La moyenne des maxima de trihalométhanes totaux de quatre trimestres consécutifs dépasse la norme. Quelle démarche remplace les prélèvements habituels de reprise sur deux jours?",
+        "explanation": "Pour les THM totaux, la norme de 80 µg/L s'applique à la moyenne des maxima de quatre trimestres consécutifs. L'article 40 exige d'attester au ministre l'efficacité des correctifs. Un résultat individuel supérieur à 80 µg/L entraîne déjà les avis prévus sans attendre cette moyenne."
+      }
+    },
+    {
+      "questionNum": 40,
+      "expect": "99afa4b91e6dadd96d8a3616e154359cc996378abc490eb76f409557b8812a82",
+      "priority": "clarification",
+      "reason": "Do not imply discretionary sampling once grounds for suspecting noncompliance exist.",
+      "evidence": "RQEP, Q-2, r. 40, version du 1er octobre 2026, art. 42.",
+      "set": {
+        "explanation": "Des cas groupés justifient une évaluation immédiate. Si le responsable a des motifs de soupçonner une non-conformité visée à l'article 42, il doit sans délai prélever les échantillons nécessaires et les faire analyser.",
+        "options": [
+          "Il attend d'avoir trois plaintes écrites avant de prévenir qui que ce soit",
+          "Il augmente la dose de chlore sans en parler au responsable",
+          "Il conseille aux familles de consulter un plombier",
+          "Il transmet les faits sans délai au responsable et applique la procédure prévue"
+        ],
+        "correctAnswer": "Il transmet les faits sans délai au responsable et applique la procédure prévue"
+      }
+    },
+    {
+      "questionNum": 138,
+      "expect": "63a84cf5a92e4c3ea775f8fdcf83c51bc32b574e68923796478a3b139062266d",
+      "priority": "clarification",
+      "reason": "Changing concentration does not increase hydraulic retention time. State the two levers separately, constrained by the approved procedure.",
+      "evidence": "Guide OST, désinfection. CT = C × T. RQEP, Q-2, r. 40, version du 1er octobre 2026, art. 35.1, al. 1 et 3.",
+      "set": {
+        "question": "Dans un réservoir de contact à volume utile constant, quelle mesure prévue à la procédure peut augmenter un CT insuffisant à l'heure de pointe?",
+        "explanation": "Le CT est le produit du résiduel et du temps de contact effectif. Augmenter le résiduel ne rallonge pas le séjour. Réduire le débit peut augmenter le temps de contact. Appliquer la procédure de protection des usagers et vérifier le résultat obtenu.",
+        "options": [
+          "Augmenter le résiduel dans les limites fixées ou réduire le débit",
+          "Augmenter le débit pour que l'eau arrive plus vite chez les usagers",
+          "Augmenter la turbidité de l'eau filtrée pour protéger les micro-organismes du réservoir",
+          "Réduire la dose de chlore pour limiter les sous-produits dans le réseau"
+        ],
+        "correctAnswer": "Augmenter le résiduel dans les limites fixées ou réduire le débit"
+      }
+    },
+    {
+      "questionNum": 183,
+      "expect": "901c861922f19c41b95f64fb22166797dbfb798acc52b54a7dbe882fde8fa536",
+      "priority": "precision",
+      "reason": "Make the 365-day assumption explicit for annual production.",
+      "evidence": "Volume annuel / nombre de jours de production de l'année.",
+      "set": {
+        "question": "Une station a produit 3 120 000 m³ en une année de 365 jours. Quelle est sa production moyenne par jour?"
+      }
+    },
+    {
+      "questionNum": 294,
+      "expect": "c1330dbe6c42dc061c8334644af99c3b899f607c9cdf390035a37bcd070631c4",
+      "priority": "required",
+      "reason": "At constant mass a greater volume also signifies a density change. Make the required direction explicit.",
+      "evidence": "Masse volumique = masse / volume. À fraction massique constante, la concentration massique est proportionnelle à la masse volumique.",
+      "set": {
+        "question": "À fraction massique et débit volumique constants, le débit massique du réactif augmente après une livraison. Quelle observation confirme une hausse de la masse volumique ?",
+        "explanation": "À volume égal, une masse nette supérieure indique une masse volumique plus élevée. À fraction massique constante, chaque litre apporte alors plus de matière active. À masse égale, un volume supérieur indiquerait au contraire une baisse de la masse volumique.",
+        "options": [
+          "Un litre du nouveau lot a la même masse qu'un litre de l'ancien",
+          "La masse du récipient vide a été incluse dans une pesée de poudre",
+          "À masse égale, le nouveau lot occupe un plus grand volume",
+          "À volume égal, la masse nette du nouveau lot est plus élevée"
+        ],
+        "correctAnswer": "À volume égal, la masse nette du nouveau lot est plus élevée"
+      }
+    }
+  ],
+  "notes": [
+    {
+      "module": "Échantillonnage selon le Règlement",
+      "path": [
+        "keyPoints",
+        3,
+        "body"
+      ],
+      "expect": "f47b66de6c54be26a6e2258586e27d975078ccc6ef71154ba391ec4df7441657",
+      "reason": "Distinguish a single test from the standard and specify time bound.",
+      "evidence": "RQEP, Q-2, r. 40, version du 1er octobre 2026, art. 35, 36, 40 et annexe 1, note sur les THM et les AHA. Art. 39.",
+      "set": "Avec E. coli ou des coliformes fécaux dans l'eau distribuée, aviser immédiatement les usagers concernés de faire bouillir l'eau au moins une minute avant ingestion, y compris pour le brossage des dents. La reprise bactériologique dépend du nombre d'usagers concernés. En règle générale, les reprises bactériologiques et de turbidité se font sur deux jours séparés de moins de 72 heures. Pour les THM, la norme porte sur la moyenne des maxima de quatre trimestres consécutifs. Une valeur isolée supérieure à 80 µg/L déclenche déjà les avis prescrits. En cas de non-conformité à la norme des THM ou du plomb, attester au ministre l'efficacité des correctifs."
+    },
+    {
+      "module": "Systèmes de désinfection",
+      "path": [
+        "examTips",
+        0
+      ],
+      "expect": "cfdd2d0a5c14b948256e1948dc2d48af0f84471f9d318408cc82434afdac2b7a",
+      "reason": "Bound adjustment and distinguish the two levers.",
+      "evidence": "Guide OST, désinfection. CT = C × T.",
+      "set": "Si le CT est insuffisant, appliquer la procédure de protection des usagers. Distinguer l'effet d'une variation du résiduel de celui d'une variation du débit sur le temps de contact."
+    }
+  ]
+}

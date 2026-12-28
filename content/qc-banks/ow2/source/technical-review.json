@@ -1,0 +1,115 @@
+{
+  "id": "ow2",
+  "questions": [
+    {
+      "questionNum": 30,
+      "expect": "7da1dd445d39e4ad1144e1d1191eb0b06f4425c42ae50d1b0c937a1da5ce4300",
+      "priority": "precision",
+      "reason": "Le singulier des choix ne concorde pas avec le pluriel de la question.",
+      "evidence": "CEAEQ, cahier 7, annexe de métrologie. Distinguer répétabilité et justesse.",
+      "set": {
+        "question": "À débit stable, un débitmètre indique trois fois la même valeur. L'appareil de référence vérifié indique chaque fois 8 % de moins. Comment qualifier le résultat du débitmètre ?"
+      }
+    },
+    {
+      "questionNum": 253,
+      "expect": "26ee3b9642e634a180a2edf0e6ccf1d46df812780ee9559ff6d2c831dfe06d36",
+      "priority": "precision",
+      "reason": "Les choix indiquent un moment et non un lieu. Préciser la comparaison avant la pluie.",
+      "evidence": "GETC 3, distinction entre captage et infiltration.",
+      "set": {
+        "question": "Les débits de deux égouts sanitaires suivent le même profil par temps sec. Un seul reçoit directement de l'eau de pluie par des tampons en contrebas. À quel moment leurs courbes devraient-elles commencer à diverger lors d'une averse ?"
+      }
+    },
+    {
+      "questionNum": 283,
+      "expect": "fab931b3d7480607b9e9026bdcdeaf735545cb78c45df4fb6b089a67a005392e",
+      "priority": "precision",
+      "reason": "Corriger la préposition et préciser la limite d’un contrôle à un point.",
+      "evidence": "CEAEQ, cahier 7, §6.7.",
+      "set": {
+        "question": "Un technicien vérifie une seule fois un débitmètre, au débit moyen. Quelle information ce seul essai permet-il d'établir ?"
+      }
+    },
+    {
+      "questionNum": 313,
+      "expect": "e3311f80621199e65e6b0272de57d907e7d935b8d0c1e8ce27566c70dbb27045",
+      "priority": "precision",
+      "reason": "Employer le terme exact du cahier 1, cohérent avec OW-2 no 77.",
+      "evidence": "CEAEQ, cahier 1, §5.1, Formulaire de chaîne de possession.",
+      "set": {
+        "question": "Lors d'une campagne à caractère légal, quel document consigne les remises successives des échantillons scellés entre la station et le laboratoire ?",
+        "correctAnswer": "Le formulaire de chaîne de possession",
+        "options": [
+          "La demande d'analyse microbiologique",
+          "Le rapport des résultats du laboratoire",
+          "Le plan de la campagne d'échantillonnage",
+          "Le formulaire de chaîne de possession"
+        ]
+      }
+    },
+    {
+      "questionNum": 335,
+      "expect": "3605b3d9b58da85c37a8ea2436223e6f28cb5a834118e87b8c41fa95dbcc7a3b",
+      "priority": "required",
+      "reason": "Une sous-représentation ne se définit que par rapport au plan de pondération. La part du volume n’est pas la cible d’un composite temporel.",
+      "evidence": "CEAEQ, cahier 2, pp. 12–13. Comparer la prise proportionnelle au temps et la prise proportionnelle au débit.",
+      "set": {
+        "question": "Le plan exige un échantillon composé proportionnel au débit. La période pluvieuse représente 70 % du volume journalier écoulé, mais seulement 40 % du volume recueilli. Quelle vérification met directement en évidence cette sous-représentation ?"
+      }
+    },
+    {
+      "questionNum": 381,
+      "expect": "7a09b5b15da6a4b6bda02e64437265484c275715f33aee144b6c2843074b95dd",
+      "priority": "required",
+      "reason": "La même longueur de crête ne garantit pas les mêmes coefficients ni les mêmes conditions d’approche.",
+      "evidence": "GETC 4, §§4.3.2.1 et 4.3.2.2. Les vitesses à l’approche influent sur la répartition.",
+      "set": {
+        "question": "Deux déversoirs rectangulaires identiques sont alimentés par une même chambre calme et fonctionnent en écoulement libre. La crête du premier est plus basse que celle du second. Le niveau commun dépasse les deux crêtes. Quel partage du débit peut-on prévoir ?"
+      }
+    },
+    {
+      "questionNum": 395,
+      "expect": "96e272abfcae0afc141978697f48ac779065b49364071c54abd8ea3511b76cf7",
+      "priority": "required",
+      "reason": "Séparer l’efficacité rapportée à l’énergie électrique de celle du guide en conditions standard à l’arbre.",
+      "evidence": "GETC 12, §12.2.5, équation 12.17. Voir OW-2 no 237 et sa fiche d’aération.",
+      "set": {
+        "question": "Le wattmètre du moteur affiche 12 kW. Pour évaluer sur place la masse d'oxygène transférée par kWh d'électricité consommée, par quelle grandeur faut-il diviser le transfert mesuré en kg/h sur la même période à régime constant ?",
+        "explanation": "Le calcul demandé utilise la puissance électrique absorbée par le moteur. Il se distingue de l'efficacité standard du guide, calculée avec le transfert standard et la puissance à l'arbre."
+      }
+    },
+    {
+      "questionNum": 399,
+      "expect": "65f9be4a68b9d4dc78c55fba85421b33dc573418a28d7a1fa259f10a0f24bbd1",
+      "priority": "precision",
+      "reason": "Conserver la même base de puissance que dans le calcul d’efficacité standard du cours.",
+      "evidence": "GETC 12, §12.2.5, équation 12.17.",
+      "set": {
+        "explanation": "Un transfert horaire plus élevé peut exiger plus de puissance. Pour comparer les efficacités standard, divisez le transfert standard en kg d'oxygène par heure par la puissance à l'arbre en kW, selon le même protocole."
+      }
+    },
+    {
+      "questionNum": 428,
+      "expect": "4c96ab6d8d09421fdf82eda84211982d521ff0737d25f5ee8cf42d46d4490aa1",
+      "priority": "required",
+      "reason": "Un rendement calculé à partir des seules concentrations ne détermine pas le bilan massique si les volumes diffèrent.",
+      "evidence": "Conservation de la masse. La fiche Rendement et suivi des étangs compare les charges lorsque les débits diffèrent.",
+      "set": {
+        "question": "Sur une courte période, le rendement d'enlèvement des MES calculé à partir des masses entrante et sortante est négatif. La masse entrante est positive. Que peut-on en déduire avant de chercher la cause ?"
+      }
+    },
+    {
+      "questionNum": 444,
+      "expect": "1b8f962b52bf8cc4a3b43092a16b281478581cf9dd5fb428cf7dadcfda4e5b23",
+      "priority": "required",
+      "reason": "Le bilan annuel reconstitue l’accumulation hors curage sur la période totale. Il ne situe pas la production avant l’intervention.",
+      "evidence": "Bilan des stocks, GETC 9, §9.2.6.2. Voir aussi OW-2 no 497.",
+      "set": {
+        "question": "Entre deux relevés annuels, on a retiré une partie des boues d'une cellule. Pour estimer l'accumulation nette de matière sèche sur toute la période en excluant l'effet du curage, que faut-il ajouter à la variation du stock mesuré ?",
+        "explanation": "La variation du stock est la masse sèche finale moins la masse sèche initiale. Ajoutez la masse sèche retirée par curage pour retrouver l'accumulation nette due aux autres phénomènes sur toute la période."
+      }
+    }
+  ],
+  "notes": []
+}
