@@ -87,7 +87,9 @@ afterEach(async () => {
 function learner(studentEmail: string | null, referer?: string, user: { id: number; email: null } | null = null) {
   const ctx = {
     studentEmail, user, res: { setHeader: vi.fn() },
-    req: { headers: { host: new URL(origin).host, origin, referer }, protocol: "https" },
+    // The storefront sends this preference on each RPC, including when the
+    // browser suppresses Referer. The legacy NY tags require allowed activity.
+    req: { headers: { host: new URL(origin).host, origin, referer, "x-echelon-activity": "allowed" }, protocol: "https" },
   } as unknown as TrpcContext;
   return { stripe: stripeRouter.createCaller(ctx), course: wastewaterCourseRouter.createCaller(ctx) };
 }
@@ -144,9 +146,11 @@ describe.skipIf(!enabled)("US wastewater individual study passes", () => {
       metadata: {
         product_key: productKey, checkout_site: "US", checkout_state: "NY",
         utm_source: tags.utmSource, utm_medium: tags.utmMedium, utm_campaign: tags.utmCampaign,
+        analytics_channel: tags.utmSource,
         entitlement_type: "individual_exam_pass", individual_access_policy: "individual-exam-pass-12-month-v1",
       },
     });
+    expect(params.metadata.analytics_meta_ad).toBeUndefined();
     expect(params.success_url).toBe(origin + "/purchase-success?session_id={CHECKOUT_SESSION_ID}&studyState=NY");
     const cancel = new URL(params.cancel_url);
     expect(cancel.origin).toBe(origin);
