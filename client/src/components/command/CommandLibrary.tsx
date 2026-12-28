@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { ArrowRight, Clock3, CloudRain, History, ListChecks, Play, Target, Trophy } from "lucide-react";
+import { hasInspection } from "./inspection";
+import { ArrowRight, Box, Clock3, CloudRain, History, ListChecks, Play, Target, Trophy } from "lucide-react";
 import { ALL_SCENARIOS, CEDAR_RIDGE_STORM, type ScenarioMeta } from "@shared/commandScenarios";
 import { signInHref } from "@shared/funnelNavigation";
 import { trpc } from "@/lib/trpc";
@@ -10,6 +11,7 @@ function ScenarioFacts({scenario}: {scenario: ScenarioMeta}) {
   return <span className="ec-facts">
     <span><Clock3 size={15} aria-hidden />{scenario.durationLabel.replace("-minute scenario", " min")}</span>
     <span><ListChecks size={17} aria-hidden />{scenario.steps.length} decisions</span>
+    {hasInspection(scenario.id) && <span className="ec-3d-label"><Box size={15} aria-hidden />3D inspection</span>}
   </span>;
 }
 
@@ -63,7 +65,7 @@ export default function CommandLibrary({onBegin, checkingIdentity, identityError
       <div className="ec-feature-copy">
         <span className="ec-kicker"><CloudRain size={18} aria-hidden /> Featured scenario</span>
         <h2 id="ec-feature-title">{first.title}</h2>
-        <p>A storm hits the watershed. Raw water turbidity is rising fast. Read the instruments, decide how to respond and see how your choices affect the plant.</p>
+        <p>A storm hits the watershed. Follow the water from intake to clearwell in 3D. Inspect the equipment, check the readings and decide how to respond.</p>
         <div className="ec-start">
           <button className="ec-button ec-button--primary" aria-label={'Start scenario · ' + first.title} onClick={() => onBegin(first)}>
             <Play size={15} fill="currentColor" aria-hidden /> Start scenario

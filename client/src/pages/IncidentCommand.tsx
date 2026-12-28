@@ -27,7 +27,7 @@ import {
 const reviewLessons: Record<string, [GuideId, string]> = {
   "cedar-ridge-storm": ["drinking-water", "filtration"],
   "millbrook-chemical-dosing": ["drinking-water", "coagulation"],
-  "riverside-main-break": ["water-distribution", "transmission"],
+  "riverside-main-break": ["water-distribution", "distribution_mains"],
   "lakeview-boil-water": ["drinking-water", "disinfection"],
 };
 

@@ -40,3 +40,26 @@ it.each(unitIds)(
       sample(3, true, incident.id);
   }
 );
+
+it("closes the outlet and stops filter tracers without changing the default lab model", () => {
+  const {root, tick} = assemble("filters");
+  const valve = root.getObjectByName("Closed filter outlet")!;
+  const positions = () => {
+    const result: number[] = [];
+    root.traverseVisible(obj => {
+      if (obj instanceof InstancedMesh) result.push(...obj.instanceMatrix.array);
+    });
+    return result;
+  };
+  tick(1, 0, true, "breakthrough");
+  expect(valve.visible).toBe(false);
+  tick(2, -1, true, "filter-offline");
+  expect(valve.visible).toBe(true);
+  const offline = positions();
+  expect(offline.length).toBeGreaterThan(0);
+  tick(3, -1, true, "filter-offline");
+  expect(positions()).toEqual(offline);
+  tick(4, 0, true);
+  expect(valve.visible).toBe(false);
+  expect(positions()).not.toEqual(offline);
+});

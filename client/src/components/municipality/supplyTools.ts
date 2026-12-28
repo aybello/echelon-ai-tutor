@@ -150,7 +150,7 @@ export class SupplyModel {
     y: number,
     z: number,
     r: number,
-    angle: (f: State, fill: number, seconds: number) => number
+    angle: (f: State, fill: number, seconds: number) => number | null
   ) {
     const k = this.fixed;
     k.cyl(x, y, z, r, 0.16, ink, 36, q);
@@ -177,10 +177,11 @@ export class SupplyModel {
     const hand = needle.build(this.root, true);
     hand.name = "Dial needle";
     hand.position.set(x, y, z + 0.125);
-    this.motion.push(
-      (s, l, _, f) =>
-        (hand.rotation.z = -angle(f, l, s) + Math.sin(s * 3) * 0.014)
-    );
+    this.motion.push((s, l, _, f) => {
+      const reading = angle(f, l, s);
+      // A stopped register holds its position, including the last fraction of a turn.
+      if (reading !== null) hand.rotation.z = -reading + Math.sin(s * 3) * 0.014;
+    });
   }
 }
 

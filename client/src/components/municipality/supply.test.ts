@@ -69,3 +69,17 @@ it("calibrates both pressure gauges to the model's inlet and outlet", () => {
     expect(down).toBeCloseTo(d.outlet);
   }
 });
+
+it("stops both the register and service tracers during a Command outage", () => {
+  const { root, tick } = supply("service")!;
+  const hand = root.getObjectByName("Dial needle")!;
+  const dots = root.getObjectByName("Service flow")!;
+  tick(1, 0.85, true, "service-offline");
+  const angle = hand.rotation.z;
+  tick(3, 0.85, true, "service-offline");
+  expect(dots.visible).toBe(false);
+  expect(hand.rotation.z).toBe(angle);
+  tick(4, 0.85, true, "normal");
+  expect(dots.visible).toBe(true);
+  expect(hand.rotation.z).not.toBe(angle);
+});

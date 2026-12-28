@@ -26,6 +26,8 @@ import { posterPins } from "./posters";
 import type { Frame, mount } from "./renderer";
 
 type Props = {
+  stationLabel?: string;
+  inspected?: number[];
   rig?: {
     view: import("@shared/pumpLessons").View | "twin" | "skid";
     name: string;
@@ -47,6 +49,8 @@ type Props = {
   onMarkers: (markers: number[]) => void;
 };
 export default function Scene({
+  stationLabel,
+  inspected,
   plant,
   rig,
   camera,
@@ -198,10 +202,10 @@ export default function Scene({
         aria-label={large ? zoomText : undefined}
       >
         <div className="pl-top">
-          {rig ? (
+          {stationLabel || rig ? (
             <b>
               <Box />
-              {rig.name}
+              {stationLabel ?? rig?.name}
             </b>
           ) : unit ? (
             <button className="pl-icon" onClick={home}>
@@ -278,6 +282,7 @@ export default function Scene({
                   key={i}
                   className={
                     "pl-pin" +
+                    (inspected?.includes(i) ? " is-seen" : "") +
                     (!unit && plant === "wastewater" && i === 6
                       ? " solids"
                       : "") +
@@ -317,6 +322,7 @@ export default function Scene({
               aria-pressed={unit ? selected === i : undefined}
               className={
                 "pl-pin" +
+                (inspected?.includes(i) ? " is-seen" : "") +
                 (!unit && plant === "wastewater" && i === 6 ? " solids" : "") +
                 (highlight === i ? " lit" : "")
               }
@@ -341,7 +347,7 @@ export default function Scene({
               </>
             ) : status === "loading" ? (
               t("Loading 3D…", "Chargement…")
-            ) : municipal || rig ? (
+            ) : municipal || rig || stationLabel ? (
               t("Reference view · normal conditions", "Vue fixe · état normal")
             ) : (
               t("Still view · select a part", "Vue fixe · choisissez un repère")

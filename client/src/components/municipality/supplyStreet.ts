@@ -594,7 +594,7 @@ export function service() {
     1.616,
     z + 0.527,
     0.329,
-    (f, level, s) => s * (f === "demand" ? 2.456 : 0.977)
+    (f, level, s) => f === "service-offline" ? null : s * (f === "demand" ? 2.456 : 0.977)
   );
   k.pipe(
     [
@@ -627,8 +627,8 @@ export function service() {
     ],
     16,
     0.042,
-    f => (f === "demand" ? 1.7 : 1)
-  );
+    f => (f === "service-offline" ? 0 : f === "demand" ? 1.7 : 1)
+  ).name = "Service flow";
   return m.finish([
     [-3.313, y + 0.136, z + 0.135],
     [curbx, 1.185, z + 0.194],

@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, useRef, useState } from "react";
 import {
   Activity, ArrowRight, ArrowRightLeft, Check, ChevronRight, CircleGauge, ClipboardList,
   Droplets, Factory, FlaskConical, Filter, Hospital, House, Radar, ShieldCheck, TriangleAlert, Users, Warehouse, Waves,
@@ -7,6 +7,8 @@ import {
   getScenarioStepAtIndex,
   type Choice, type ScenarioMeta, type ScenarioStep, type Telemetry,
 } from "@shared/commandScenarios";
+import CommandInspection from "./CommandInspection";
+import { inspectionFor } from "./inspection";
 import type { DecisionRecord } from "./CommandReview";
 
 type ExerciseProps = {
@@ -107,16 +109,29 @@ export default function CommandExercise(props: ExerciseProps) {
   const previous = decisions.at(-1);
   const last = decisions.length === scenario.steps.length;
   const written = step.judgment && !judgmentDegraded && !choice;
-  return <div className="ec-exercise">
-    <div className="qs-question-card">
+  const station = inspectionFor(scenario.id, step);
+  const [paused, setPaused] = useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const body = useRef<HTMLDivElement>(null);
+  function jump(selector: string) {
+    const el = body.current?.querySelector<HTMLElement>(selector);
+    el?.focus({ preventScroll: true });
+    el?.scrollIntoView({block: "start"});
+  }
+  return <div ref={body} className={station ? "ec-exercise ec-with-model" : "ec-exercise"}>
+    <div className={station ? "ec-incident-body" : "qs-question-card"}>
     <div className="ec-brief">
       <div className="practice-module"><Radar size={18} aria-hidden />{scenario.facilityName}</div>
       <h2 tabIndex={-1} data-decision-heading>{step.title}</h2>
       <p>{step.briefing}</p>
+      {station && <button className="ec-jump" onClick={() => jump(choice ? "[data-consequence]" : ".ec-decision")}>
+        {choice ? "View consequence" : "Go to decision"} <ArrowRight size={15} aria-hidden />
+      </button>}
       <div className="ec-alarm"><TriangleAlert size={18} aria-hidden />{step.alarm}</div>
     </div>
-    <section className="ec-decision" aria-label="Your decision">
-      <ProcessFlow scenario={scenario} step={step} />
+    {station && <CommandInspection key={step.id} station={station} stepId={step.id}
+      choiceId={choice?.id} paused={paused} onPause={() => setPaused(p => !p)} />}
+    <section className={station ? "ec-decision qs-question-card" : "ec-decision"} aria-label="Your decision" tabIndex={-1}>
+      {!station && <ProcessFlow scenario={scenario} step={step} />}
       {written && step.judgment ? <div className="ec-written">
         <label htmlFor="ec-answer">{step.judgment.prompt}</label>
         <textarea id="ec-answer" value={response} onChange={e => onResponse(e.target.value)}
@@ -149,6 +164,8 @@ export default function CommandExercise(props: ExerciseProps) {
         tabIndex={-1} aria-label="Plant consequence">
         <h3><span>Plant consequence</span><b>{choice.points}/20</b></h3>
         <p>{choice.consequence}</p>
+        {station && (choice.id === "isolate-filter" || choice.id === "isolate-zone") &&
+          <button className="ec-jump" onClick={() => jump(".ec-inspection")}>Inspect response in 3D</button>}
         {previous?.judgmentRubric && <>
           <h4>How your response was assessed</h4>
           <p>{previous.evaluationRationale}</p>

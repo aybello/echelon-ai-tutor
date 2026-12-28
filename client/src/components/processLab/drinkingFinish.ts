@@ -1,4 +1,5 @@
 import * as T from "three";
+import { Kit } from "./kit";
 import {
   Vessel,
   feed,
@@ -121,8 +122,20 @@ export function filter() {
     );
     return 0.044 + 0.016 * Math.sin(i);
   });
+  // The Command cutaway shows the outlet shut when the filter is offline.
+  const outlet = new Kit();
+  outlet.cyl(4.86, 0.525, 0.729, 0.24, 0.32, navy, 24, 0, 0, half);
+  outlet.cyl(4.9, 0.89, 0.729, 0.065, 0.34, iron);
+  outlet.ring(4.9, 1.08, 0.729, 0.26, 0.042, yellow, half);
+  for (let j = 0; j < 3; j++) {
+    const a = (j * Math.PI) / 3;
+    outlet.box(4.9, 1.08, 0.729, 0.5, 0.045, 0.042, yellow, 0, a);
+  }
+  const valve = outlet.build(v.root);
+  valve.name = "Closed filter outlet";
   let breakthrough = false;
   v.moving.push((_t, _q, _cut, fault) => {
+    valve.visible = fault === "filter-offline";
     breakthrough = fault === "breakthrough";
   });
   v.particles(

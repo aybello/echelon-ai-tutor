@@ -9,6 +9,7 @@ import {
 } from "@shared/commandScenarios";
 import { signInHref } from "@shared/funnelNavigation";
 import { EmailCapturePanel, FeedbackPanel } from "@/components/CommandFeedback";
+import { inspectionFor } from "./inspection";
 import "./CommandReview.css";
 
 export type DecisionRecord = {
@@ -69,6 +70,7 @@ function DecisionTimeline({ scenario, decisions }: Pick<ReviewProps, "scenario" 
         {decisions.map((decision, index) => {
           // The same step number can represent a different incident after an earlier choice.
           const step = getScenarioStepAtIndex(scenario, index, choiceIds);
+          const observation = step && inspectionFor(scenario.id, step);
           const alternative = decision.points < 20 && step?.choices.find(choice => choice.points === 20);
           return (
             <li key={decision.stepId}>
@@ -80,6 +82,10 @@ function DecisionTimeline({ scenario, decisions }: Pick<ReviewProps, "scenario" 
                   <ChevronDown size={17} aria-hidden />
                 </summary>
                 <dl>
+                  {observation && <>
+                    <dt>At the time of the decision</dt>
+                    <dd>{observation.reading.label} · {observation.reading.value} {observation.reading.unit}</dd>
+                  </>}
                   <dt>{decision.judgmentRubric
                     ? "Action matched to your response"
                     : "Your action"}</dt>

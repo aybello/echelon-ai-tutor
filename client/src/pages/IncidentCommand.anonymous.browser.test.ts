@@ -256,6 +256,7 @@ it.each(ALL_SCENARIOS.map(scenario => ({ title: scenario.title, scenario })))(
         expect(await robots.getAttribute("content")).toBe("index, follow");
         expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toBe("https://echeloninstitute.ca/command");
         await activate(scenario.title);
+        const mapped = keyboard || scenario.id === "riverside-main-break";
         for (const index of scenario.steps.keys()) {
           const step = getScenarioStepAtIndex(
             scenario,
@@ -268,6 +269,13 @@ it.each(ALL_SCENARIOS.map(scenario => ({ title: scenario.title, scenario })))(
             exact: true,
           });
           await expectFocused(heading);
+          expect(await page.locator(".ec-inspection").count()).toBe(mapped ? 1 : 0);
+          if (step.id === "filter-breakthrough") {
+            await activate("3. Underdrain");
+            expect(await page.locator(".ec-observe").innerText()).toContain("Underdrain");
+            await activate("Back to incident");
+            expect(await page.locator(".ec-observe").innerText()).toContain("0.42 NTU");
+          }
           if (index === 0) {
             await expectStudyWorkspace(page);
             expect(await robots.getAttribute("content")).toBe("noindex, nofollow");
@@ -335,6 +343,21 @@ it.each(ALL_SCENARIOS.map(scenario => ({ title: scenario.title, scenario })))(
         await page
           .getByText("Synthetic incident review", { exact: true })
           .waitFor();
+        const observations = page.locator(".ec-review-log dt").filter({hasText:"At the time of the decision"});
+        expect(await observations.count()).toBe(mapped ? 5 : 0);
+        if (mapped) {
+          const lab = page.locator('a[href^="/process-lab"]');
+          const href = await lab.getAttribute("href");
+          if (!href) throw new Error("Missing guide lab link");
+          const query = new URL(href, "https://echelonpass.com").searchParams;
+          expect(query.get("unit")).toBe(keyboard ? "filters" : "mains");
+          expect(query.get("country")).toBe("US");
+          expect(query.get("fromCommand")).toBe("1");
+          expect(await lab.getAttribute("target")).toBe("_blank");
+        }
+        if (keyboard) {
+          expect(await page.locator(".ec-review-log").textContent()).toContain("Filtered turbidity · 0.17 NTU");
+        }
         const attempts = calls.filter(call => call.path === reviewPath);
         expect(attempts).toHaveLength(keyboard ? 2 : 1);
         expect(attempts[0].input).toMatchObject({
@@ -446,3 +469,58 @@ it("keeps the current choice order and allows a written decision to continue off
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   });
 }, 20000);
+
+it("lets a keyboard user compare both sides of the break without committing a response", async () => {
+  await withCommandPage({width: 320}, async (page, calls) => {
+    await page.getByRole("button", {name: /Riverside Water Main Break/}).click();
+    const press = (name: string) => page.getByRole("button", {name, exact: true}).press("Enter");
+    const progress = page.getByRole("progressbar", {name: "Decisions made"});
+    const model = page.locator(".ec-inspection");
+    const readings = page.locator(".ec-instruments");
+    const initial = await readings.innerText();
+    expect(await page.locator(".ec-brief h2").evaluate(el => getComputedStyle(el).color)).not.toBe("rgb(255, 255, 255)");
+    await press("West · Open");
+    expect(await model.innerText()).toContain("east side still feeds");
+    await press("East · Open");
+    expect(await model.innerText()).toContain("Both paths are closed");
+    await press("West · Closed");
+    expect(await model.innerText()).toContain("west side still feeds");
+    expect(await readings.innerText()).toBe(initial);
+    expect(await progress.getAttribute("aria-valuenow")).toBe("0");
+    await press("Go to decision");
+    await expectFocused(page.getByRole("region", {name: "Your decision"}));
+    await page.getByRole("button",{name:/Dispatch a crew/}).press("Enter");
+    await press("Inspect response in 3D");
+    await expectFocused(model);
+    await press("View before");
+    expect(await model.innerText()).toContain("Before response");
+    await press("View response");
+    expect(await model.innerText()).toContain("Break isolated");
+    expect(await progress.getAttribute("aria-valuenow")).toBe("1");
+    await press("Advance incident");
+    expect(await model.innerText()).toContain("Customer connection");
+    expect(await model.innerText()).not.toContain("West ·");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    await page.reload();
+    await page.getByRole("button", {name: /Riverside Water Main Break/}).waitFor();
+    expect(await model.count()).toBe(0);
+    expect(calls.some(call => call.path === reviewPath)).toBe(false);
+  });
+});
+
+it("keeps diagram pins, readings and answers usable without WebGL", async () => {
+  await withCommandPage({width: 390}, async page => {
+    await page.addInitScript(() => {
+      Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {value: () => null});
+    });
+    await page.reload();
+    await page.getByRole("button", {name:/Cedar Ridge Storm Response/}).click();
+    await page.getByText("Reference view · normal conditions").waitFor();
+    await page.locator(".pl-poster button").first().press("Enter");
+    expect(await page.locator(".ec-observe strong").innerText()).toBe("Intake screen");
+    expect(await page.locator(".pl-view img").getAttribute("src")).toBe("/process-lab/intake.webp");
+    expect(await page.locator(".qs-option:enabled").count()).toBe(3);
+    expect(await page.locator(".ec-instruments").innerText()).toContain("28.4");
+    expect(await page.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("0");
+  });
+});
