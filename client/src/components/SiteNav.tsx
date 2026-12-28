@@ -11,13 +11,13 @@ import { Link, useSearch } from "wouter";
 import {
   BookOpen, ChevronDown, CircleUserRound, FileCheck2, FlaskConical, Gamepad2,
   Gauge, GraduationCap, LayoutDashboard, Menu, MessageCircleQuestion,
-  NotebookTabs, ShieldCheck, Sigma, Sparkles, X, Zap,
+  NotebookTabs, ShieldCheck, Sigma, Sparkles, Waves, X, Zap,
 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { getActiveWorkspaceTab, getCourseForPath, getCourseWorkspaceTabs, getMobileWorkspaceTabs, isSharedFormulaPath, regionalWpiStudySearch } from "@/lib/courseNavigation";
 import { buildPricingHref, courseProvinceHref, signInHref } from "@shared/funnelNavigation";
-import { resolveCourseKey } from "@shared/courseRegistry";
+import { resolveCourseKey, type CourseEntry } from "@shared/courseRegistry";
 import { frenchCodeList, quebecCourseCodes } from "@shared/quebecCourseCodes";
 import { readUSStudyContext, usCatalogueHref } from "@shared/usStudyContext";
 import { statePracticeBank } from "@shared/pennsylvaniaBanks";
@@ -78,7 +78,7 @@ const NAV_FR: Record<string, string> = {
   "115 practice questions and a separate 135-question mock": "115 questions de pratique et un examen blanc de 135 questions",
   "Practice": "Pratique", "Mock exam": "Examen blanc", "Mock Exam": "Examen blanc", "Flashcards": "Cartes mémoire",
   "Formulas": "Formules", "Games": "Jeux", "Notes": "Notes", "AI Tutor": "Tuteur IA", "Study notes": "Notes d'étude", "Progress": "Progrès", "More": "Plus",
-  "More study tools": "Autres outils d'étude", "Close navigation menu": "Fermer le menu", "Open navigation menu": "Ouvrir le menu",
+  "More study tools": "Plus d’outils d’étude", "Close navigation menu": "Fermer le menu", "Open navigation menu": "Ouvrir le menu",
   "Explore Echelon": "Explorer Echelon", "Everything you need, in one place.": "Tout ce qu'il vous faut, au même endroit.",
   "Course options": "Cours offerts", "Admin dashboard": "Tableau de bord admin", "Echelon Institute home": "Accueil Echelon Institute",
 };
@@ -113,6 +113,37 @@ const tabIcons = {
   tutor: Sparkles,
   progress: Gauge,
 };
+
+/** Use the bank's own jurisdiction even when discovery left another state in the URL. */
+function stateCourseIdentity(course: CourseEntry, bank: ReturnType<typeof statePracticeBank>) {
+  const label = bank?.label ?? course.displayName;
+  const state = bank?.stateName ?? (course.courseKey === "us-texas-class-d-water" ? "Texas" : undefined);
+  if (!state || !label.startsWith(state + " ")) {
+    return { region: "United States", name: label, title: label };
+  }
+  const program = label.slice(state.length).trim();
+  // Only move a standalone trailing grade. Keep compound qualifications intact.
+  const grade = program.match(/^(.+?),? ((?:Grade|Level|Class) [A-Za-z0-9]+)$/);
+  return {
+    region: grade ? `${state} · ${grade[2]}` : state,
+    name: grade ? grade[1] : program,
+    title: `${state} / ${program}`,
+  };
+}
+
+function CourseMark({ track }: { track?: CourseEntry["track"] }) {
+  if (track === "water-distribution") {
+    return (
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="m5 9 11-5 11 5M7 9h18v5l-4 4H11l-4-4z" />
+        <path d="M8 12h16v2l-3 3H11l-3-3z" fill="currentColor" opacity=".22" stroke="none" />
+        <path d="M11 18 9 28m12-10 2 10m-12-9 11 8m-1-8-11 8M16 4V2M7 28h4m10 0h4" />
+      </svg>
+    );
+  }
+  const Icon = track === "construction-electrician" ? Zap : track?.includes("water") ? Waves : FlaskConical;
+  return <Icon size={22} aria-hidden="true" />;
+}
 
 interface SiteNavProps {
   inventory?: OperatorInventory;
@@ -276,6 +307,8 @@ export default function SiteNav({
   const [menuOpen, setMenuOpen] = useState(false);
   const menuTrigger = useRef<HTMLButtonElement>(null);
   const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
+  const toolsContainer = useRef<HTMLDivElement>(null);
+  const toolsTrigger = useRef<HTMLButtonElement>(null);
   // Resolve the server-backed role on a fresh page load, not only after a
   // learner route has populated the auth cache. Email verification alone
   // does not grant admin access.
@@ -350,14 +383,17 @@ export default function SiteNav({
   const accountContext = onUSHost && isSignedIn && regionalWpiStudySearch(course, search);
   const accountHref = isSignedIn ? (accountContext ? `/account?${accountContext}` : "/account") : signInHref(destination);
   const courseProvince = new URLSearchParams(search).get("province");
-  const stateBank = course ? statePracticeBank(course.courseKey) : undefined;
-  const stateCourseBadge = stateBank
-    ? stateBank.label.startsWith(stateBank.stateName + " ")
-      ? `${stateBank.stateName} / ${stateBank.label.slice(stateBank.stateName.length).trim()}`
-      : stateBank.label
-    : course?.courseKey === "us-texas-class-d-water"
-      ? `Texas / ${course.displayName.replace(/^Texas /, "")}`
-      : course?.displayName;
+  const stateBank = course?.examFamily === "us-state" ? statePracticeBank(course.courseKey) : undefined;
+  const identity = course?.examFamily === "us-state" ? stateCourseIdentity(course, stateBank) : undefined;
+  const courseRegion = study?.subtitle ?? identity?.region ?? (
+    isDedicatedUSCourse ? `${usContext.state?.name ?? "United States"} / US Class I`
+    : isSharedUSCourse ? `${usContext.state?.name ?? "US"} / Shared WPI`
+    : course?.examFamily === "qc-state" ? "Québec"
+    : course?.examFamily === "western" ? "WPI / Western Canada" : "Ontario"
+  );
+  const courseName = study?.shortName ?? identity?.name ?? (
+    course?.examFamily === "qc-state" ? course.shortName.replace(/^QC /, "") : course?.shortName
+  );
   const dashboardHref = isEmployerRoute ? "/team" : course ? courseProvinceHref(`/dashboard?course=${encodeURIComponent(course.courseKey)}`, course.courseKey, courseProvince, search) : "/dashboard";
   const guideOnly = !course && !fr && catalogue?.guideOnly;
   const pricingLabel = guideOnly ? "Free guide" : t("Pricing");
@@ -373,11 +409,25 @@ export default function SiteNav({
     ? { primaryTabs: study.tabs.slice(0, 2), secondaryTabs: study.tabs.slice(2) }
     : getMobileWorkspaceTabs(workspaceTabs);
   const activeTab = course ? getActiveWorkspaceTab(currentPath, course, search) : study?.active;
+  const showBankUnits = stateBank && activeTab === "practice";
 
   useEffect(() => {
     setMenuOpen(false);
     setMobileToolsOpen(false);
   }, [currentPath, search]);
+
+  useEffect(() => {
+    if (!mobileToolsOpen) return;
+    const dismiss = (event: Event) => {
+      if (!toolsContainer.current?.contains(event.target as Node)) setMobileToolsOpen(false);
+    };
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
+  }, [mobileToolsOpen]);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -437,56 +487,60 @@ export default function SiteNav({
       </nav>
 
       {courseTools && (course || study) && (
-        <div className="echelon-course-bar">
-          <div className="echelon-course-identity">
-            {course?.courseKey === "electrician-309a" ? <Zap size={16} aria-hidden="true" /> : <FlaskConical size={16} aria-hidden="true" />}
-            <span>{study?.shortName ?? course?.shortName}</span>
-            <small>{study ? study.subtitle : isDedicatedUSCourse
-              ? course?.examFamily === "us-state" ? stateCourseBadge : `${usContext.state?.name ?? "United States"} / US Class I`
-              : isSharedUSCourse
-                ? `${usContext.state?.name ?? "US"} / Shared WPI`
-                : course?.examFamily === "qc-state" ? "Québec" : course?.examFamily === "western" ? "WPI / Western Canada" : "Ontario"}</small>
+        <div className="echelon-course-bar" inert={menuOpen}>
+          <div className="echelon-course-identity" title={identity?.title ?? tabTitle}>
+            <div className="echelon-course-mark"><CourseMark track={course?.track} /></div>
+            <div className="echelon-course-copy">
+              <small>{courseRegion}{showBankUnits ? " · US units" : ""}</small>
+              <span>{courseName}</span>
+            </div>
           </div>
-          <nav className="echelon-course-tabs echelon-course-tabs-desktop" aria-label={`${tabTitle} study tools`}>
+          <nav className="echelon-course-tabs echelon-course-tabs-desktop" aria-label={fr ? `Outils d’étude · ${tabTitle}` : `${tabTitle} study tools`}>
             {tabs.map((tab) => {
               const Icon = tabIcons[tab.kind];
               return (
-                <a key={tab.kind} href={tab.href} className={`echelon-course-tab${activeTab === tab.kind ? " is-active" : ""}`} aria-current={activeTab === tab.kind ? "page" : undefined}>
-                  <Icon size={15} aria-hidden="true" />
+                <a key={tab.kind} href={tab.href} className={`echelon-course-tab${activeTab === tab.kind ? " is-active" : ""}`} aria-current={activeTab === tab.kind ? "page" : undefined} data-tool={tab.kind}>
+                  <Icon size={18} aria-hidden="true" />
                   <span>{tab.label}</span>
                 </a>
               );
             })}
           </nav>
-          <nav className="echelon-course-tabs-mobile" aria-label={`${tabTitle} mobile study tools`}>
+          <nav className="echelon-course-tabs-mobile" aria-label={fr ? `Outils d’étude · ${tabTitle}` : `${tabTitle} mobile study tools`}>
             {mobilePrimaryTabs.map((tab) => {
               const Icon = tabIcons[tab.kind];
               return (
-                <a key={tab.kind} href={tab.href} className={`echelon-mobile-course-tab${activeTab === tab.kind ? " is-active" : ""}`} aria-current={activeTab === tab.kind ? "page" : undefined}>
-                  <Icon size={13} aria-hidden="true" />
+                <a key={tab.kind} href={tab.href} className={`echelon-mobile-course-tab${activeTab === tab.kind ? " is-active" : ""}`} aria-current={activeTab === tab.kind ? "page" : undefined} data-tool={tab.kind}>
+                  <Icon size={18} aria-hidden="true" />
                   <span>{tab.label}</span>
                 </a>
               );
             })}
             {mobileSecondaryTabs.length > 0 && (
-              <div className="echelon-mobile-tools">
+              <div className="echelon-mobile-tools" ref={toolsContainer} onKeyDown={(event) => {
+                if (event.key === "Escape" && mobileToolsOpen) {
+                  setMobileToolsOpen(false);
+                  toolsTrigger.current?.focus();
+                }
+              }}>
                 <button
                   type="button"
                   className={`echelon-mobile-course-tab echelon-mobile-tools-trigger${mobileSecondaryTabs.some((tab) => tab.kind === activeTab) ? " is-active" : ""}`}
                   onClick={() => setMobileToolsOpen((open) => !open)}
+                  ref={toolsTrigger}
                   aria-expanded={mobileToolsOpen}
                   aria-label={t("More study tools")}
                 >
+                  <ChevronDown size={18} aria-hidden="true" />
                   <span>{t("More")}</span>
-                  <ChevronDown size={13} aria-hidden="true" />
                 </button>
                 {mobileToolsOpen && (
                   <div className="echelon-mobile-tools-menu">
                     {mobileSecondaryTabs.map((tab) => {
                       const Icon = tabIcons[tab.kind];
                       return (
-                        <a key={tab.kind} href={tab.href} className={`echelon-mobile-tool-link${activeTab === tab.kind ? " is-active" : ""}`} aria-current={activeTab === tab.kind ? "page" : undefined}>
-                          <Icon size={15} aria-hidden="true" />
+                        <a key={tab.kind} href={tab.href} className={`echelon-mobile-tool-link${activeTab === tab.kind ? " is-active" : ""}`} aria-current={activeTab === tab.kind ? "page" : undefined} data-tool={tab.kind}>
+                          <Icon size={18} aria-hidden="true" />
                           <span>{tab.label}</span>
                         </a>
                       );
@@ -500,7 +554,7 @@ export default function SiteNav({
       )}
 
       {sharedFormula && (
-        <div className="echelon-course-bar">
+        <div className="echelon-course-bar" inert={menuOpen}>
           <div className="echelon-course-identity echelon-shared-formula-identity">
             <Sigma size={16} aria-hidden="true" />
             <span>Shared formula resource</span>
@@ -511,7 +565,7 @@ export default function SiteNav({
 
       {menuOpen && (
         <>
-          <button type="button" className="echelon-menu-backdrop" onClick={() => setMenuOpen(false)} aria-label={t("Close navigation menu")} />
+          <button type="button" className="echelon-menu-backdrop" tabIndex={-1} onClick={() => { setMenuOpen(false); menuTrigger.current?.focus(); }} aria-label={t("Close navigation menu")} />
           <div className="echelon-mobile-menu" onKeyDown={event => { if (event.key === "Escape") { setMenuOpen(false); menuTrigger.current?.focus(); } }} onClickCapture={(event) => { if ((event.target as Element).closest("a")) setMenuOpen(false); }}>
             <div className="echelon-mobile-menu-heading">
               <div><strong>{t("Explore Echelon")}</strong><span>{t("Everything you need, in one place.")}</span></div>

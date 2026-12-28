@@ -72,7 +72,6 @@ function Practice({ courseKey }: Props) {
       currentPath={course.quizPath}
       courseLabel={course.shortName}
       courseTitle={`${course.displayName} Quiz`}
-      courseSubtitle={`${course.displayName} · US units`}
       headerGradient="linear-gradient(135deg, #0F172A 0%, #1D4ED8 100%)"
       headerIcon="US"
       headerActions={[
