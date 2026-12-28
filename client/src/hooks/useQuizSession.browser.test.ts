@@ -62,7 +62,8 @@ beforeAll(async () => {
               "@/components/QuizSettingsDrawer": `export const DEFAULT_QUIZ_SETTINGS={sessionSize:15,difficulty:'all',timedMode:false,timedSeconds:60};`,
               "@/hooks/useLearningActivitySession": `export const useLearningActivitySession=()=>{};`,
               "@/lib/trpc": `
-            const query=async input=>{window.requests.push(input);let qs=window.bank.filter(q=>!input.excludeIds.includes(q.id));
+            const query=async input=>{window.requests.push(input);let qs=window.bank.filter(q=>!input.excludeIds.includes(q.id) && q.id!==window.withdrawn);
+              if (input.resumeIds) qs=input.resumeIds.map(id=>qs.find(q=>q.id===id)).filter(Boolean);
               if(input.module)qs=qs.filter(q=>q.module===input.module);if(input.topic)qs=qs.filter(q=>q.topic===input.topic);if(input.calcOnly)qs=qs.filter(q=>q.isCalc);
               if(input.reviewMode==='missed')qs=qs.filter(q=>q.id===2);if(input.reviewMode==='bookmarked')qs=qs.filter(q=>q.id===3);
               return {questions:qs,total:qs.length,locked:window.access?.hasAccess!==true,hasMore:false};};
@@ -73,7 +74,7 @@ beforeAll(async () => {
             const anonymousIdentity={useQuery:()=>anonymousQuery};
             const unavailableMutation={mutateAsync:async()=>({tracking:false,recorded:false}),isPending:false};
             const unavailableActivity={useMutation:()=>unavailableMutation};
-            export const trpc={useUtils:()=>utils,auth:{me:anonymousIdentity},dashboardAuth:{me:anonymousIdentity},
+            export const trpc={useUtils:()=>utils,auth:{me:anonymousIdentity},dashboardAuth:{me:{useQuery:()=>window.actor ? {...anonymousQuery,data:{email:window.actor}} : anonymousQuery}},
               assessmentActivity:{record:unavailableActivity,resume:unavailableActivity},stripe:{checkAccess:{useQuery:()=>({data:window.access})}},
               funnelAnalytics:{track:{useMutation:()=>({mutate(){}})}},quiz:{getMissedQuestions:{useQuery:()=>({data:{total:1,questionIds:[2]},refetch:()=>Promise.resolve()})}},
               dashboard:{bookmarkedQuestions:{useQuery:()=>({data:[{questionId:3}]})},lowConfidenceQuestions:{useQuery:()=>({data:[{questionId:4}]})}}};`,
@@ -94,7 +95,7 @@ beforeAll(async () => {
 afterAll(async () => {
   await browser?.close();
 });
-async function setup(course: string, free = false, search = "", hasAccess = true) {
+async function setup(course: string, free = false, search = "", hasAccess = true, actor?: string) {
   const context = await browser.newContext();
   const page = await context.newPage();
   await page.route("**/*", route =>
@@ -107,14 +108,14 @@ async function setup(course: string, free = false, search = "", hasAccess = true
   );
   await page.goto("https://practice.echelon.test/" + search);
   await page.evaluate(
-    ({ course, free, hasAccess }) => {
-      Object.assign(window, { course, free, access: { hasAccess } });
+    ({ course, free, hasAccess, actor }) => {
+      Object.assign(window, { course, free, access: { hasAccess }, actor });
       localStorage.setItem(
         "echelon_subscription_email",
         "practice@echelon.test"
       );
     },
-    { course, free, hasAccess }
+    { course, free, hasAccess, actor }
   );
   await page.addScriptTag({ content: script });
   await expect
@@ -406,3 +407,115 @@ describe("locked finite-preview navigation", () => {
     }
   });
 });
+
+describe("standard practice interruption and resume", () => {
+  it.each(["refresh", "leave and reopen"] as const)(
+    "restores the third question and two answers after %s without submitting them again",
+    async interruption => {
+      const course = "oit-ww";
+      const actor = "first@echelon.test";
+      const page = await setup(course, false, "", true, actor);
+      try {
+        const snapshot = () => page.evaluate(() => {
+          const session = (window as any).session;
+          return {
+            current: session.current?.id ?? null,
+            history: session.history.map((entry: any) => ({
+              id: entry.questionId,
+              selected: entry.selectedOption,
+              correct: entry.correct,
+            })),
+            confirmed: session.confirmed,
+          };
+        });
+        // setup() injects the compiled hook and test services after loading
+        // a blank HTML shell. Repeat that bootstrap on each *new document*.
+        const bootstrap = async () => {
+          await page.evaluate(({ course, actor }) => {
+            Object.assign(window, { course, actor, free: false, access: { hasAccess: true } });
+          }, { course, actor });
+          await page.addScriptTag({ content: script });
+          await expect.poll(async () => (await snapshot()).current).toBeTruthy();
+        };
+        const originalUrl = page.url();
+        for (const answer of [0, 2]) {
+          await action(page, "setSelected", answer);
+          await action(page, "handleConfirm");
+          await action(page, "handleNext");
+        }
+        const prior = await snapshot();
+        expect(prior.history).toHaveLength(2);
+        expect(prior.history.map((entry: { selected: number }) => entry.selected)).toEqual([0, 2]);
+        expect(prior.history.some((entry: { id: number }) => entry.id === prior.current)).toBe(false);
+        expect(await page.evaluate(() => (window as any).attempts.length)).toBe(2);
+
+        if (interruption === "refresh") {
+          await page.reload();
+        } else {
+          await page.goto("https://practice.echelon.test/elsewhere");
+          await page.goto(originalUrl);
+        }
+        await bootstrap();
+        await expect.poll(snapshot).toEqual(prior);
+        expect(await page.evaluate(() => (window as any).attempts.length)).toBe(0);
+
+        await action(page, "setSelected", 1);
+        await action(page, "handleConfirm");
+        expect(await page.evaluate(() => (window as any).attempts.map((a: any) => a.questionId)))
+          .toEqual([prior.current]);
+        await action(page, "handleNext");
+        const next = await snapshot();
+        expect(next.history).toHaveLength(3);
+        expect(next.history.some((entry: { id: number }) => entry.id === next.current)).toBe(false);
+
+        await action(page, "resetSession");
+        await page.reload();
+        await bootstrap();
+        expect((await snapshot()).history).toEqual([]);
+        expect(await page.evaluate(() => (window as any).attempts.length)).toBe(0);
+      } finally {
+        await page.context().close();
+      }
+    },
+  );
+});
+
+it.each(["withdrawn item", "different account"] as const)(
+  "does not revive the former standard practice attempt after %s",
+  async reason => {
+    const course = "oit-ww";
+    const actor = "first@echelon.test";
+    const page = await setup(course, false, "", true, actor);
+    try {
+      await action(page, "setSelected", 2);
+      await action(page, "handleConfirm");
+      await action(page, "handleNext");
+      const withdrawn = await page.evaluate(() => (window as any).session.history[0].questionId);
+      await page.reload();
+      await page.evaluate(({ course, actor, reason, withdrawn }) => {
+        Object.assign(window, { course, free: false, access: { hasAccess: true },
+          actor: reason === "different account" ? "second@echelon.test" : actor,
+          withdrawn: reason === "withdrawn item" ? withdrawn : undefined,
+        });
+      }, { course, reason, actor, withdrawn });
+      await page.addScriptTag({ content: script });
+      await expect.poll(() => page.evaluate(() => (window as any).session.current?.id)).toBeTruthy();
+      const state = await page.evaluate(() => ({
+        history: (window as any).session.history,
+        current: (window as any).session.current.id,
+        attempts: (window as any).attempts,
+        resumeRequests: (window as any).requests.filter((r: any) => r.resumeIds),
+      }));
+      expect(state.history).toEqual([]);
+      expect(state.attempts).toEqual([]);
+      if (reason === "withdrawn item") {
+        expect(state.current).not.toBe(withdrawn);
+        expect(state.resumeRequests).toHaveLength(1);
+        expect(state.resumeRequests[0].resumeIds).toContain(withdrawn);
+      } else {
+        expect(state.resumeRequests).toEqual([]);
+      }
+    } finally { await page.context().close(); }
+  },
+);
+
