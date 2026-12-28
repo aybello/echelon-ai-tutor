@@ -1,5 +1,5 @@
 import type { USStateResearch } from "./usExamRouting";
-/** Program evidence from October 11, 2026 with targeted updates through December 25, 2026. Unresolved claims do not enable state-matched links. Georgia and Tennessee have verified standardized subsets with unresolved specialist exams, recorded as mixed. */
+/** Program evidence from October 11, 2026 with targeted updates through December 28, 2026. Unresolved claims do not enable state-matched links. Georgia and Tennessee have verified standardized subsets with unresolved specialist exams, recorded as mixed. */
 export const US_EXAM_RESEARCH: USStateResearch[] = [
   {
     "code": "AL",
@@ -4757,6 +4757,21 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "title": "Dutchess County · Grade C training manual, p. 1",
             "url": "https://www.dutchessny.gov/Departments/DBCH/Docs/Water-System-Operator-Certification.pdf",
             "evidence": "The county combines homework (10%), a quiz (10%) and a final (80%) for its 70% course grade. This does not establish the statewide examination pass mark."
+          },
+          {
+            "title": "WPI · Regulatory members",
+            "url": "https://gowpi.org/about-us/wpi-members/",
+            "evidence": "WPI lists NYSDOH as a member for distribution and water treatment. Membership alone does not identify a standardized exam or a class match."
+          },
+          {
+            "title": "PSI · New York water and wastewater exam directory",
+            "url": "https://www.psiexams.com/test-takers/?jsf=jet-engine:sd_test-takers&meta=industry:Water%2FWastewater;the_state:New%20York",
+            "evidence": "On December 28, 2026 the directory listed DEC wastewater treatment Grades 1–4 and 1A–4A. These entries do not establish a drinking water exam provider."
+          },
+          {
+            "title": "New York State Civil Service · Entry-level operator and trainee test guide, p. 1",
+            "url": "https://www.cs.ny.gov/testing/test_guides/Water_Wastewater_TestGuide.pdf",
+            "evidence": "The three-hour multiple-choice test is a civil service hiring exam. Its time limit and format do not establish NYSDOH certification requirements."
           }
         ],
         "stream": "water-treatment",
@@ -4765,7 +4780,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "systemReview": {
           "checkedAt": "2026-12-25",
           "basis": "New York requires validated assessments for C, IIB, IB, IIA and IA. The regulation requires expert review against a job analysis and allows written, oral or practical testing.",
-          "unresolved": "Check the current publisher, exam components and passing rule for your grade. A Grade C course average cannot establish the statewide exam cutoff.",
+          "unresolved": "Confirm the publisher, components, scored and unscored counts, time limit and passing rule for each grade. A Grade C course average cannot establish the statewide exam cutoff.",
           "source": "https://www.law.cornell.edu/regulations/new-york/10-NYCRR-5-4.3"
         }
       },
@@ -4825,6 +4840,21 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
             "title": "Dutchess County · Grade C training manual, p. 1",
             "url": "https://www.dutchessny.gov/Departments/DBCH/Docs/Water-System-Operator-Certification.pdf",
             "evidence": "The county combines homework (10%), a quiz (10%) and a final (80%) for its 70% course grade. This does not establish the statewide examination pass mark."
+          },
+          {
+            "title": "WPI · Regulatory members",
+            "url": "https://gowpi.org/about-us/wpi-members/",
+            "evidence": "WPI lists NYSDOH as a member for distribution and water treatment. Membership alone does not identify a standardized exam or a class match."
+          },
+          {
+            "title": "PSI · New York water and wastewater exam directory",
+            "url": "https://www.psiexams.com/test-takers/?jsf=jet-engine:sd_test-takers&meta=industry:Water%2FWastewater;the_state:New%20York",
+            "evidence": "On December 28, 2026 the directory listed DEC wastewater treatment Grades 1–4 and 1A–4A. These entries do not establish a drinking water exam provider."
+          },
+          {
+            "title": "New York State Civil Service · Entry-level operator and trainee test guide, p. 1",
+            "url": "https://www.cs.ny.gov/testing/test_guides/Water_Wastewater_TestGuide.pdf",
+            "evidence": "The three-hour multiple-choice test is a civil service hiring exam. Its time limit and format do not establish NYSDOH certification requirements."
           }
         ],
         "stream": "water-distribution",
@@ -4833,7 +4863,7 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "systemReview": {
           "checkedAt": "2026-12-25",
           "basis": "New York requires a validated examination at the applicable C or D grade. Population and purchasing-system responsibilities affect placement.",
-          "unresolved": "The state lists one Grade C exam requirement. Confirm the publisher and whether the same form is used for both duties. Course hours do not determine testing time.",
+          "unresolved": "Confirm the publisher, components, scored and unscored counts, time limit and passing rule for C and D. The state lists one Grade C exam requirement. Check whether the same form covers both treatment and distribution.",
           "source": "https://www.law.cornell.edu/regulations/new-york/10-NYCRR-5-4.3"
         }
       },
@@ -6843,8 +6873,18 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://sos.vermont.gov/pollution-abatement-facility-operators/",
         "examSystem": "unverified",
         "localLevels": "Domestic I, II, III, IV, V; Industrial Paper I, II, IV; Industrial Dairy I, II, IV; Industrial Metal I, II, IV (14 license grades total).",
-        "note": "Check the operator role in your facility permit. On Vermont’s license application, report your education and experience under oath and include the required fee. Match your grade and specialty to your OPR approval before scheduling with PSI/AMP. Confirm the time limit and passing mark. A qualifying out-of-state credential may support an exam waiver.",
+        "note": "For Domestic Grades I–V, choose the matching Grade 1–5 exam at PSI after OPR approval. Each takes up to three hours. Select one answer (A–D) per question. Paper, dairy and metal facilities have separate industrial exams. Check the operator role on your facility permit, report education and experience under oath and include the required fee. A qualifying out-of-state credential may support an exam waiver.",
         "sources": [
+          {
+            "url": "https://test-takers.psiexams.com/api/content/bulletin/5403",
+            "title": "Vermont OPR · PSI Certification Examination Information, June 1, 2026",
+            "evidence": "Page 2 lists three hours for each Domestic Municipal Grade 1–5 exam. At a test center, the tutorial is outside the timer and score. Choose one answer (A–D), bookmark questions and revise answers while time remains (page 6). A formula sheet is provided at check-in or in the remote testing software (pages 5 and 10)."
+          },
+          {
+            "url": "https://www.psiexams.com/test-takers/?jsf=jet-engine:sd_test-takers&meta=industry:Water%2FWastewater;the_state:Vermont",
+            "title": "PSI · Vermont water and wastewater exam directory",
+            "evidence": "Checked December 28, 2026. PSI lists five separate Domestic Municipal Pollution Abatement exams for OPR. Each links to the same June bulletin. Industrial Dairy, Metal and Paper each have their own Grade 1, 2 and 4 listings."
+          },
           {
             "url": "https://legislature.vermont.gov/statutes/section/26/099/05111",
             "title": "Vermont Statutes 26 V.S.A. § 5111 · Duties of the Director",
@@ -6901,9 +6941,9 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "formatReviewedAt": "2026-12-24",
         "systemReview": {
           "checkedAt": "2026-12-25",
-          "basis": "Vermont’s Office of Professional Regulation (OPR) administers or approves exams by license. The Director may buy exam materials and contract for exam administration.",
-          "unresolved": "Confirm the current exam publisher and form with OPR. PSI scheduling and an individual interstate decision cannot identify the form.",
-          "source": "https://legislature.vermont.gov/statutes/section/03/005/00123"
+          "basis": "PSI offers test centers and live remote proctoring. All five domestic exams allow three hours. The separate two-hour listings are for industrial Grade 1.",
+          "unresolved": "Confirm the exam publisher, scored and unscored question counts and passing mark for your grade with OPR. The ABC formula sheet alone does not establish a standardized WPI exam.",
+          "source": "https://test-takers.psiexams.com/api/content/bulletin/5403"
         }
       },
       {
@@ -7228,8 +7268,58 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "authorityUrl": "https://ecology.wa.gov/regulations-permits/permits-certifications/wastewater-operator-certification/certification-information",
         "examSystem": "unverified",
         "localLevels": "Group I, Group II, Group III, Group IV; optional Operator in Training (OIT) Group I, Group II, Group III, Group IV.",
-        "note": "Washington generally requires a written exam for both full and operator-in-training (OIT) credentials. Without full certification you may apply only for Group I OIT. With full certification, apply one group above your current level for OIT. After Ecology approves you, schedule with PSI. You need at least 70% and normally have one year to pass. If you fail, you can retest after 14 days. PSI sends registration and payment instructions; associated exam costs may apply, but the current amount and whether every retest carries a separate fee are not confirmed here.",
+        "note": "After Ecology approves your application, select the PSI group on your authorization. Groups I–IV use timed, computer-based multiple-choice questions with options A–D. You can bookmark questions and change answers before time runs out. The optional tutorial is outside exam time and scoring. Choose a test center or live online proctoring. You need at least 70% and normally have one year to pass. Ecology and PSI’s online exam instructions allow a retest after 14 days, but PSI’s test center instructions list 30 days and three attempts per year. Confirm eligibility before rebooking. For operator-in-training (OIT) certification, applicants without full certification may apply only for Group I OIT. If fully certified, apply one group above your current level. Confirm your group’s time limit and question count before booking. PSI sends registration and payment instructions. On December 28, 2026, PSI listed US$108 for the exam and US$108 for a retake. Check your fee before booking.",
         "sources": [
+          {
+            "title": "PSI · Washington wastewater treatment exams",
+            "url": "https://test-takers.psiexams.com/abc-waww/test",
+            "evidence": "On December 28, 2026, PSI listed Groups 1–4 with on-site and live online options for each. The directory does not list separate OIT tests."
+          },
+          {
+            "title": "PSI Group I · Washington wastewater treatment test",
+            "url": "https://test-takers.psiexams.com/abc-waww/test/ERGLDDH5",
+            "evidence": "PSI lists this test as WA Wastewater Treatment Plant Operator Group 1. Sponsor authorization is required. On December 28, 2026, the listed exam and retake fees were each US$108."
+          },
+          {
+            "title": "PSI Group I · candidate bulletin",
+            "url": "https://test-takers.psiexams.com/api/content/bulletin/5088",
+            "evidence": "Pages 1 and 5–6 describe testing at a center or online, A–D responses and the option to bookmark questions and change answers before time expires."
+          },
+          {
+            "title": "PSI Group II · Washington wastewater treatment test",
+            "url": "https://test-takers.psiexams.com/abc-waww/test/KGNRTTZG",
+            "evidence": "PSI lists this test as WA Wastewater Treatment Plant Operator Group 2. Sponsor authorization is required. On December 28, 2026, the listed exam and retake fees were each US$108."
+          },
+          {
+            "title": "PSI Group II · candidate bulletin",
+            "url": "https://test-takers.psiexams.com/api/content/bulletin/5089",
+            "evidence": "Pages 4–6 describe the ABC formula table and A–D questions. The practice tutorial takes no exam time and contributes no points."
+          },
+          {
+            "title": "PSI Group III · Washington wastewater treatment test",
+            "url": "https://test-takers.psiexams.com/abc-waww/test/QXGUBBVE",
+            "evidence": "PSI lists this test as WA Wastewater Treatment Plant Operator Group 3. Sponsor authorization is required. On December 28, 2026, the listed exam and retake fees were each US$108."
+          },
+          {
+            "title": "PSI Group III · candidate bulletin",
+            "url": "https://test-takers.psiexams.com/api/content/bulletin/5090",
+            "evidence": "Pages 5–6 describe a timed exam with A–D options, one question per screen and the ability to review unanswered questions."
+          },
+          {
+            "title": "PSI Group IV · Washington wastewater treatment test",
+            "url": "https://test-takers.psiexams.com/abc-waww/test/FMB9668Z",
+            "evidence": "PSI lists this test as WA Wastewater Treatment Plant Operator Group 4. Sponsor authorization is required. On December 28, 2026, the listed exam and retake fees were each US$108."
+          },
+          {
+            "title": "PSI Group IV · candidate bulletin",
+            "url": "https://test-takers.psiexams.com/api/content/bulletin/5091",
+            "evidence": "Pages 5–6 describe timed A–D questions. The test center section on page 6 lists a 30-day wait and three attempts per year. The remote section on page 10 lists 14 calendar days between exam dates with no annual attempt limit."
+          },
+          {
+            "title": "WPI · Information for examinees",
+            "url": "https://gowpi.org/services/abc-testing/information-for-examinees/",
+            "evidence": "ABC Testing clients may use standardized or customized exams. An ABC formula table alone cannot identify which version applies."
+          },
           {
             "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=173-230&full=true",
             "title": "Washington Administrative Code 173-230 · Wastewater treatment plant operators",
@@ -7291,8 +7381,8 @@ export const US_EXAM_RESEARCH: USStateResearch[] = [
         "formatReviewedAt": "2026-12-24",
         "systemReview": {
           "checkedAt": "2026-12-25",
-          "basis": "Ecology approves applicants and requires 70%. PSI administers computer-based exams. Washington permits another organization to prepare them.",
-          "unresolved": "Confirm the current form and time limit for your group and credential. Historical ABC forms and WPI study materials do not demonstrate local adoption.",
+          "basis": "Washington requires a written exam for most full and in-training credentials. PSI lists four group exams, each available at a test center or with live remote proctoring. The Washington bulletins describe four choices per question and an ABC formula table.",
+          "unresolved": "Check your authorization for the assigned exam, especially for OIT. The bulletins omit the duration and scored or unscored item counts. ABC scheduling and WPI study guides do not demonstrate local adoption of a standardized form.",
           "source": "https://ecology.wa.gov/regulations-permits/permits-certifications/wastewater-operator-certification/certification-information"
         }
       },

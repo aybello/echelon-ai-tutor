@@ -402,11 +402,17 @@ describe("scope of the 28 December 25 exam reviews", () => {
     }
   });
 
-  it("keeps Washington retest fees explicitly unconfirmed", () => {
+  it("dates the Washington PSI exam and retake fees and distinguishes conflicting retest rules", () => {
     const wa = getStateBySlug("washington")!.programs.find(p => p.stream === treatment)!;
     expect(wa.note).not.toContain("Budget for a separate exam fee each time");
     expect(wa.note).toContain("PSI sends registration and payment instructions");
-    expect(wa.note).toContain("whether every retest carries a separate fee are not confirmed here");
+    expect(wa.note).toContain("December 28, 2026, PSI listed US$108 for the exam and US$108 for a retake");
+    const listings = wa.sources.filter(s => s.url.includes("/abc-waww/test/"));
+    expect(listings).toHaveLength(4);
+    for (const listing of listings) {
+      expect(listing.evidence).toContain("listed exam and retake fees were each US$108");
+    }
+    expect(wa.note).toContain("test center instructions list 30 days and three attempts per year");
     expect(wa.note).toContain("at least 70%");
     expect(wa.note).toContain("one year to pass");
     expect(wa.note).toContain("retest after 14 days");

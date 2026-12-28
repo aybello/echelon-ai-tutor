@@ -4,10 +4,12 @@ const mississippi = {
   title: "Mississippi DEQ · Wastewater rules 3.1, 3.3 and 3.4",
   url: "https://www.mdeq.ms.gov/wp-content/uploads/2017/06/11-Miss.-Admin.-Code-Pt.-6.-Ch.-3.pdf",
 };
-const vermont = {
-  title: "Vermont OPR · Pollution Abatement Facility Operators",
-  url: "https://sos.vermont.gov/pollution-abatement-facility-operators/",
-};
+function vermontDomestic(grade: 1 | 2 | 3 | 4 | 5, listing: string) {
+  return {
+    title: `PSI · Vermont Domestic Municipal Pollution Abatement Grade ${grade}`,
+    url: `https://test-takers.psiexams.com/abc-vt/test/${listing}`,
+  };
+}
 const northDakota = {
   title: "North Dakota Administrative Code · 33.1-19-01, §§ 03, 09 and 11",
   url: "https://www.legis.nd.gov/information/acdata/pdf/33.1-19-01.pdf",
@@ -125,7 +127,7 @@ export default {
       id: "domestic-i",
       label: "Domestic I",
       scope: "Follow a first shift at a domestic facility. Identify the license office, locate a screen restriction and prepare a safe handoff.",
-      source: vermont,
+      source: vermontDomestic(1, "X65XZNMQ"),
       steps: [
         {
           module: "Vermont operator licensing rules",
@@ -151,7 +153,7 @@ export default {
       id: "domestic-ii",
       label: "Domestic II",
       scope: "Use field and lab evidence to evaluate a snowmelt event without confusing dilution with treatment.",
-      source: vermont,
+      source: vermontDomestic(2, "M8ABXQY5"),
       steps: [
         {
           module: "Wastewater characteristics",
@@ -177,7 +179,7 @@ export default {
       id: "domestic-iii",
       label: "Domestic III",
       scope: "Investigate a secondary clarifier under stress and separate an equipment fault from a change in settling.",
-      source: vermont,
+      source: vermontDomestic(3, "BMY5N7WG"),
       steps: [
         {
           module: "Activated sludge and secondary treatment",
@@ -203,7 +205,7 @@ export default {
       id: "domestic-iv",
       label: "Domestic IV",
       scope: "Reconcile nitrogen, phosphorus and sludge measurements during a change in nutrient removal.",
-      source: vermont,
+      source: vermontDomestic(4, "RZH7TARF"),
       steps: [
         {
           module: "Nutrient removal",
@@ -229,7 +231,7 @@ export default {
       id: "domestic-v",
       label: "Domestic V",
       scope: "Review a senior operator’s licensing plan and evaluate whether a disinfection outage can be managed under a hypothetical permit.",
-      source: vermont,
+      source: vermontDomestic(5, "BMY5N7WU"),
       steps: [
         {
           module: "Vermont operator licensing rules",

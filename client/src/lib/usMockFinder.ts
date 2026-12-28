@@ -3,7 +3,7 @@ import { getCourseByKey } from "@shared/courseRegistry";
 import { extendedStateFor } from "@shared/extendedMock";
 import { californiaRule, municipalMock, type MunicipalGrade } from "@shared/municipalMock";
 import { nyGradePaths } from "@shared/nyGradePractice";
-import { nyExamProfile } from "@shared/nyExamPrep";
+import { nyExamProfile, nyWaterGrades } from "@shared/nyExamPrep";
 import { outlineMockProfiles } from "@shared/outlineGradeMock";
 import { isPaCourse, paForms, paTestsFor, paSessionMinutes } from "@shared/pennsylvaniaSession";
 import { sdMockProfiles } from "@shared/sdWastewaterMock";
@@ -91,9 +91,10 @@ export function mockCourses(state: USStateConfig, stream: USStreamKey): MockCour
       choices.push({ href, label, parts: [{ label, questions, unscored, minutes, target }], note });
     }
 
-    const combinedGrades = key === "ny-water-treatment" || key === "ny-water-distribution";
-    add(profile?.standard ?? "Standard practice", combinedGrades
-      ? "This timed practice combines grades. The grade you choose in the study guide only changes the study material."
+    const nyGrades = key === "ny-water-treatment" ? nyWaterGrades["water-treatment"]
+      : key === "ny-water-distribution" ? nyWaterGrades["water-distribution"] : undefined;
+    add(profile?.standard ?? "Standard practice", nyGrades
+      ? `This practice combines grades ${new Intl.ListFormat("en-US").format(nyGrades)}. Your grade selection only changes the study material. Echelon sets the question count, timer and target score. Check your NYSDOH instructions for written, oral or practical tasks.`
       : profile?.standardDescription ?? bankMockGuidance(key, state.code));
     if (isPaCourse(key)) {
       // The sitting builder and general practice share one entry point.

@@ -38,7 +38,7 @@ export function bankMockGuidance(key: string, state?: string) {
     case "vt-water-treatment":
       return "General practice for Vermont Classes 2, 3, 4A, 4B and 4C. Classes 1A and 1B require registration only.";
     case "vt-wastewater-treatment":
-      return "This practice covers Domestic Grades I–V. Check your OPR approval. Paper, dairy and metal facilities have separate industrial grades.";
+      return "This practice combines Domestic Grades I–V. Check your OPR grade. Industrial exams are separate. PSI allows three hours. Choose one answer (A–D). The tutorial does not count toward exam time or score. Echelon sets the practice question count and target.";
     case "wv-water-treatment":
       return "Use this for Classes I–IV. West Virginia has a separate Water Distribution System exam.";
     case "wv-water-distribution":
@@ -61,7 +61,7 @@ export function editionMockGuidance(code: string, stream: "collection" | "treatm
   } else {
     switch (code) {
       case "NJ": return "Use this for public treatment (S) topics. Industrial treatment (N) has separate requirements. State rules also allow oral questions.";
-      case "WA": return "Match the group and full or in-training credential on your Ecology approval. The question count, timer and target here are for practice.";
+      case "WA": return "Match the group and full or in-training credential on your Ecology approval. Choose one answer (A–D) and score at least 70% to pass. The PSI tutorial does not count toward exam time or score. Echelon sets the practice question count and timer.";
     }
   }
 }
