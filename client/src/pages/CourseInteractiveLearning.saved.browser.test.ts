@@ -114,13 +114,23 @@ describe("course game results are saved only for signed-in learners", () => {
 
   it("batches five answers into one request without waiting", async () => {
     await withPage(signedIn, async page => {
+      await page.locator(".interactive-drill__pill", { hasText: "Ready to save results" }).waitFor();
+      // Exercise the five-answer threshold before either the 900 ms automatic
+      // advance or the four-second timed flush, even on a busy browser worker.
+      const start = Date.UTC(2026, 5, 1, 12);
+      await page.clock.install({ time: start });
+      await page.clock.pauseAt(start + 60_000);
       for (let i = 0; i < 5; i++) {
+        await page.getByText(`Synthetic statement ${i + 1}`, { exact: true }).waitFor();
         await page.getByRole("button", { name: "Yes", exact: true }).click();
         if (i < 4) await page.getByRole("button", { name: /Next activity/ }).click();
       }
       await page.waitForFunction(() => (window as any).__recorded.length === 1);
       const recorded = await page.evaluate(() => (window as any).__recorded);
-      expect(recorded[0].results.map((r: { itemId: string }) => r.itemId)).toEqual(["sw-1", "sw-2", "sw-3", "sw-4", "sw-5"]);
+      expect(recorded).toHaveLength(1);
+      expect(recorded[0].results).toEqual(["sw-1", "sw-2", "sw-3", "sw-4", "sw-5"].map(itemId => ({
+        itemId, mode: "rapid-swipe", correct: true,
+      })));
     });
   });
 

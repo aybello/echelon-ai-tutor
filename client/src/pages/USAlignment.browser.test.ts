@@ -280,7 +280,7 @@ it("keeps the mobile global menu in the US course path and supports dismissal", 
     ]);
     expect(await page.locator(".echelon-mobile-menu").getByText("Course options").count()).toBe(0);
     expect(await page.locator(".echelon-mobile-pricing-link").getAttribute("href")).toBe("/us/courses?state=TX#course-prices");
-    await page.getByRole("button", { name: "Close navigation menu", exact: true }).first().click();
+    await page.getByRole("dialog", { name: "Explore Echelon" }).getByRole("button", { name: "Close navigation menu", exact: true }).click();
     expect(await page.locator(".echelon-mobile-menu").count()).toBe(0);
   });
 });
@@ -363,7 +363,7 @@ for (const width of [390, 1440]) it(`retains state and stream through Resources 
     if (width < 1000) {
       await page.getByRole("button", {name: "Open navigation menu"}).click();
       expect(await page.locator('.echelon-mobile-links a').filter({hasText: "Resources"}).getAttribute("href")).toBe("/us/resources?state=TX&stream=water-distribution");
-      await page.getByRole("button", {name: "Close navigation menu", exact:true}).first().click();
+      await page.getByRole("dialog", { name: "Explore Echelon" }).getByRole("button", { name: "Close navigation menu", exact: true }).click();
     }
     await resources.click();
     await page.waitForURL("**/us/resources?state=TX&stream=water-distribution");
@@ -1114,7 +1114,7 @@ for (const width of [390, 1280]) it(`keeps listed wastewater pricing through the
       const pricing = page.locator(width < 1000 ? ".echelon-mobile-pricing-link" : ".echelon-pricing-link");
       expect(await pricing.innerText()).toBe("Pricing");
       expect(await pricing.getAttribute("href")).toBe(catalogue + "#course-prices");
-      if (width < 1000) await page.getByRole("button", { name: "Close navigation menu", exact: true }).first().click();
+      if (width < 1000) await page.getByRole("dialog", { name: "Explore Echelon" }).getByRole("button", { name: "Close navigation menu", exact: true }).click();
     };
     expect(await page.locator('.us-stream-tile[href*="stream=wastewater-collection"]').innerText()).toContain("1 course");
     await price(selection);
