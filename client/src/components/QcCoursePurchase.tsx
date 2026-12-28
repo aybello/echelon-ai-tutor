@@ -24,7 +24,9 @@ export default function QcCoursePurchase({ courseKey, source = "quebec-catalogue
     enabled: Boolean(product), staleTime: 30_000, retry: 1,
   });
   // A signed-in learner who already has the course is sent to it, not asked to pay again.
-  const owned = trpc.stripe.checkAccess.useQuery({ examType: courseKey }, { enabled: Boolean(product), retry: false, staleTime: 60_000 });
+  const owned = trpc.stripe.checkAccess.useQuery({ examType: courseKey }, {
+    enabled: Boolean(product), retry: false, staleTime: 0, refetchOnMount: "always", placeholderData: undefined,
+  });
   const referral = useReferralCheckout(courseKey, true);
   const checkout = trpc.stripe.createCheckoutSession.useMutation({
     onSuccess: data => {
@@ -47,8 +49,11 @@ export default function QcCoursePurchase({ courseKey, source = "quebec-catalogue
   const { otherSite } = checkoutMarket(courseKey, "", false);
   if (otherSite) return <a className={buttonClass} href={otherSite}>Continuer sur le site canadien →</a>;
 
+  // A cached denial may be stale after a purchase. Wait for the current check.
+  const accessPending = owned.isLoading || owned.isFetching || owned.isPlaceholderData || owned.data?.hasAccess !== false;
   const status = availability.isLoading ? "loading" : availability.isError ? "error"
-    : availability.data?.products.some(item => item.key === product.key) === true ? "available" : "unavailable";
+    : !availability.data?.products.some(item => item.key === product.key) ? "unavailable"
+    : owned.isError ? "access-error" : accessPending ? "checking-access" : "available";
   const pending = checkout.isPending || inFlight.current;
   const price = referral.price ?? formatProductPrice(product);
   return <div className="qc-purchase mt-5" data-qc-purchase={courseKey} data-purchase-status={status}>
@@ -63,6 +68,9 @@ export default function QcCoursePurchase({ courseKey, source = "quebec-catalogue
       }}>
       {pending ? "Ouverture du paiement…" : referral.action ?? `Acheter le cours · ${price}`}
     </button>
+    {status === "checking-access" && <p role="status" className="mt-2 text-sm">Vérification de votre accès…</p>}
+    {status === "access-error" && <p role="alert" className="mt-2 text-sm">Nous n'avons pas pu vérifier votre accès à ce cours.{" "}
+      <button type="button" className="font-semibold text-blue-700 underline" onClick={() => void owned.refetch()}>Réessayer</button></p>}
     {status === "loading" && <p role="status" className="mt-2 text-sm">Vérification de la disponibilité…</p>}
     {status === "unavailable" && <p role="status" className="mt-2 text-sm">Le paiement est temporairement indisponible. Veuillez réessayer sous peu.</p>}
     {status === "error" && <p role="alert" className="mt-2 text-sm">Nous n'avons pas pu vérifier la disponibilité.{" "}

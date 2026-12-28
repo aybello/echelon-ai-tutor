@@ -14,10 +14,15 @@ beforeAll(async () => {
     alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
     plugins: [{ name: "offline-checkout", setup(builder) {
       builder.onResolve({ filter: /^@\/lib\/trpc$/ }, args => ({ path: args.path, namespace: "fixture" }));
-      builder.onLoad({ filter: /.*/, namespace: "fixture" }, () => ({ loader: "js", contents: `
+      builder.onLoad({ filter: /.*/, namespace: "fixture" }, () => ({ loader: "js", resolveDir: process.cwd(), contents: `
+        import {useState} from 'react';
         export const trpc={stripe:{
           getCommercialAvailability:{useQuery:()=>({data:window.__availability,isLoading:window.__loading,isError:window.__error,refetch(){window.__refetches=(window.__refetches||0)+1}})},
-          checkAccess:{useQuery:()=>({data:{hasAccess:Boolean(window.__owned)}})},
+          checkAccess:{useQuery:()=>{
+            const [result,setResult]=useState(window.__ownership ?? {data:{hasAccess:Boolean(window.__owned)}});
+            window.__resolveOwnership=setResult;
+            return {...result,refetch(){window.__retries++;setResult({isFetching:true});}};
+          }},
           createCheckoutSession:{useMutation:(options)=>({isPending:window.__pending,mutate:(input)=>{window.__calls.push(input);options.onError();}})}
         }};` }));
     } }],
@@ -27,13 +32,13 @@ beforeAll(async () => {
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
-async function mount(width: number, key = "qc-opa", availability: unknown = { products: [{ key: "qc-opa" }] }, loading = false, error = false, pending = false) {
+async function mount(width: number, key = "qc-opa", availability: unknown = { products: [{ key: "qc-opa" }] }, loading = false, error = false, pending = false, ownership?: unknown) {
   const page = await browser.newPage({ viewport: { width, height: 844 } });
   page.setDefaultTimeout(2500);
   await page.route("**/*", route => route.request().isNavigationRequest()
     ? route.fulfill({ status: 200, contentType: "text/html", body: '<!doctype html><div id="root"></div>' }) : route.abort());
   await page.goto("https://commerce.echelon.test/quebec");
-  await page.evaluate(({ key, availability, loading, error, pending }) => { Object.assign(window, { __key: key, __availability: availability, __loading: loading, __error: error, __pending: pending, __calls: [] }); }, { key, availability, loading, error, pending });
+  await page.evaluate(({ key, availability, loading, error, pending, ownership }) => { Object.assign(window, { __key: key, __availability: availability, __loading: loading, __error: error, __pending: pending, __calls: [], __ownership: ownership, __retries: 0 }); }, { key, availability, loading, error, pending, ownership });
   await page.addScriptTag({ content: script });
   await page.waitForFunction(() => Boolean((window as any).__rendered));
   return page;
@@ -63,6 +68,49 @@ describe("Quebec French purchase control", { timeout: 20000 }, () => {
     try { const buy = page.getByRole("button", { name: /Acheter le cours/ }); await buy.waitFor(); expect(await buy.isDisabled()).toBe(true); expect(await page.evaluate(() => (window as any).__calls)).toEqual([]); }
     finally { await page.close(); }
   });
+  it.each([
+    { width: 320, ownership: { isLoading: true } },
+    { width: 390, ownership: {} },
+    { width: 1280, ownership: { data: { hasAccess: false }, isFetching: true } },
+  ])("waits for ownership before offering a second pass at $width px", async ({ width, ownership }) => {
+    const page = await mount(width, "qc-ord", { products: [{ key: "qc-ord" }] }, false, false, false, ownership);
+    try {
+      const buy = page.getByRole("button", { name: /Acheter le cours/ });
+      await buy.click({ force: true });
+      expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
+      expect(await buy.isDisabled()).toBe(true);
+      expect(await page.getByRole("status").innerText()).toContain("Vérification de votre accès");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await page.evaluate(() => (window as any).__resolveOwnership({ data: { hasAccess: true } }));
+      expect(await page.getByRole("link", { name: "Ouvrir le cours" }).getAttribute("href")).toBe("/quebec/pratique/qc-ord");
+      expect(await buy.count()).toBe(0);
+    } finally { await page.close(); }
+  });
+
+  it.each([390, 1280])("rechecks failed access separately from inventory and waits for a deliberate purchase at %ipx", async width => {
+    const page = await mount(width, "qc-opa", undefined, false, false, false, {
+      isError: true, data: width === 390 ? undefined : { hasAccess: false },
+    });
+    try {
+      const buy = page.getByRole("button", { name: /Acheter le cours/ });
+      await buy.click({ force: true });
+      expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
+      expect(await buy.isDisabled()).toBe(true);
+      const alert = page.getByRole("alert");
+      expect(await alert.innerText()).toContain("vérifier votre accès");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await alert.getByRole("button", { name: "Réessayer" }).click();
+      await page.getByRole("status").waitFor();
+      expect(await page.evaluate(() => (window as any).__retries)).toBe(1);
+      expect(await buy.isDisabled()).toBe(true);
+      await page.evaluate(() => (window as any).__resolveOwnership({ data: { hasAccess: false } }));
+      await expect.poll(() => buy.isEnabled()).toBe(true);
+      expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
+      await buy.click();
+      expect(await page.evaluate(() => (window as any).__calls)).toEqual([{ productKey: "qc-opa", utmSource: "quebec-catalogue", locale: "fr" }]);
+    } finally { await page.close(); }
+  });
+
   it("disables repeated submission while checkout is pending", async () => {
     const page = await mount(390, "qc-opa", { products: [{ key: "qc-opa" }] }, false, false, true);
     try { const buy = page.getByRole("button", { name: "Ouverture du paiement…" }); await buy.waitFor(); expect(await buy.isDisabled()).toBe(true); expect(await page.evaluate(() => (window as any).__calls)).toEqual([]); }
