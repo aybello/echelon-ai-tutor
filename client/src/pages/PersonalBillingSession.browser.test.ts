@@ -10,7 +10,7 @@ let html: string;
 const modules: Record<string, string> = {
   "@/const": 'export const getLoginUrl = () => "/login/otp";',
   "@/hooks/usePageMeta": "export const usePageMeta=()=>{};",
-  "@/lib/siteLanguage": "export const useT=()=>english=>english;",
+  "@/lib/siteLanguage": "export const useT=()=>english=>english; export const useSiteLanguage=()=>({language:'en'});",
   "@/lib/googleAds": "export const adsMeasurement=()=>({recordPurchase:event=>window.events.push(event)});",
   "@/lib/learnerActivityPreference": 'export const learnerActivityPreference=()=> "off";',
   "@/components/AccountCoursePasses": "export const AccountCoursePasses=({children})=>children;",

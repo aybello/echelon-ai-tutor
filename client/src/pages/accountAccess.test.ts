@@ -10,7 +10,7 @@ import { managerAccountDestination } from "@/lib/managerAccountRoute";
 import { otpSuccessDestination, purchasedCourseNavigation, sanitizeAccountNext } from "./accountAccess";
 
 const state = vi.hoisted(() => ({
-  slots: [] as unknown[], cursor: 0, search: "", oauth: false, otp: null as string | null,
+  french: false, slots: [] as unknown[], cursor: 0, search: "", oauth: false, otp: null as string | null,
   courses: [] as string[], manager: false, subscriptions: [] as any[],
   options: {} as Record<string, any>, serverLogout: vi.fn(), toastError: vi.fn(),
   mutations: {} as Record<string, ReturnType<typeof vi.fn>>,
@@ -31,7 +31,8 @@ vi.mock("react", async importOriginal => ({
 // with the real provider and browser in siteLanguage.browser.test.ts.
 vi.mock("@/lib/siteLanguage", async importOriginal => ({
   ...await importOriginal<typeof import("@/lib/siteLanguage")>(),
-  useT: () => (english: string, _french: string) => english,
+  useSiteLanguage: () => ({ language: state.french ? "fr" : "en" }),
+  useT: () => (english: string, french: string) => state.french ? french : english,
 }));
 vi.mock("wouter", () => ({
   Link: ({ children, ...props }: any) => React.createElement("a", props, children),
@@ -117,6 +118,7 @@ function verifiedPurchase(overrides = {}) {
 
 beforeEach(() => {
   vi.resetAllMocks(); vi.useFakeTimers();
+  state.french = false;
   state.slots = []; state.cursor = 0; state.search = ""; state.oauth = false; state.otp = null;
   state.courses = []; state.manager = false; state.subscriptions = []; state.options = {}; state.mutations = {};
   const local = storage({ echelon_trial_email: "learner@example.test", echelon_access_token: "old", theme: "light" });
@@ -449,6 +451,40 @@ describe("canonical purchased-course destinations", () => {
     expect(html(PurchaseSuccess)).toContain("Payment Successful!");
     expect(html(PurchaseSuccess)).toContain("%2Fclass3-water-dist");
   });
+  it.each([
+    [false, "February 28, 2029 at 12:34:56 UTC"],
+    [true, "28 février 2029 à 12 h 34 min 56 s UTC"],
+  ] as const)("shows the exact pass deadline in the confirmation language (French %s)", (french, deadline) => {
+    state.french = french;
+    const markup = verifiedPurchase({
+      requiresSignIn: false, purchaseCurrent: true, accessExpiresAt: new Date("2029-02-28T12:34:56Z"),
+    });
+    expect(markup).toContain(deadline);
+    if (french) {
+      expect(markup).toContain("exercices illimités");
+      expect(markup).not.toMatch(/Your payment|has been recorded for|unlimited practice/);
+    }
+  });
+
+  it.each([
+    { requiresSignIn: true, email: "", purchaseCurrent: null },
+    { requiresSignIn: false, purchaseCurrent: false },
+    { fulfillmentPending: true, requiresSignIn: true, email: "" },
+  ])("keeps confirmation terms private and localized without current access (%j)", data => {
+    state.french = true;
+    const markup = verifiedPurchase({ ...data, accessExpiresAt: new Date("2029-02-28T12:34:56Z") });
+    expect(markup).toContain("Votre paiement");
+    expect(markup).not.toMatch(/12:34|12 h 34|exercices illimités|Your payment|payment is confirmed/);
+  });
+
+  it("does not promise permanent access or a made-up deadline for an invalid expiry", () => {
+    const markup = verifiedPurchase({
+      requiresSignIn: false, purchaseCurrent: true, accessExpiresAt: new Date("invalid"),
+    });
+    expect(markup).toContain("Check My Account for your access period");
+    expect(markup).not.toMatch(/Invalid Date|permanent-access terms|unlimited practice through/i);
+  });
+
   it.each([
     { expiry: new Date('2030-01-01T00:00:00Z'), terms: 'unlimited practice through' },
     { expiry: null, terms: 'permanent-access terms remain unchanged' },

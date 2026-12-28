@@ -3,7 +3,8 @@
 // Verifies the Stripe session while the signed Stripe webhook records the purchase.
 // Course access remains server-authoritative; browser storage is not an entitlement source.
 
-import { useT } from "@/lib/siteLanguage";
+import { purchaseDeadline } from "@shared/purchaseDeadline";
+import { useSiteLanguage, useT } from "@/lib/siteLanguage";
 import { ManagerDraft } from "@/components/adoption/ManagerDraft";
 import { EmployerProfile } from "@/components/adoption/EmployerProfile";
 import { SessionBoundary } from "@/components/adoption/SessionBoundary";
@@ -30,6 +31,7 @@ export default function PurchaseSuccess() {
 
 export function PurchaseConfirmation({ isCurrent }: BillingLifetime) {
   const tr = useT();
+  const { language } = useSiteLanguage();
   usePageMeta({
     title: tr("Purchase Successful", "Achat réussi"),
     description: tr("Your purchase was successful. Thank you for choosing Echelon Institute.", "Votre achat a été effectué avec succès. Merci d’avoir choisi Echelon Institute."),
@@ -139,6 +141,16 @@ export function PurchaseConfirmation({ isCurrent }: BillingLifetime) {
   const purchasedCourse = verified && (requiresSignIn || showCurrent)
     ? purchasedCourseNavigation(purchasedProductKey, window.location.host, checkoutState) : null;
   const wastewater = wastewaterStreamForProduct(purchasedCourse?.courseKey);
+  const deadline = showCurrent && !fulfillmentPending
+    ? purchaseDeadline(accessExpiresAt, language)
+    : null;
+  const passLabel = wastewater
+    ? tr(`${wastewaterPassName(wastewater)} Study Pass`, wastewater === "treatment"
+      ? "accès à la préparation aux examens de traitement des eaux usées aux États-Unis"
+      : "accès à la préparation aux examens de collecte des eaux usées aux États-Unis")
+    : accessExpiresAt
+      ? tr("Individual Exam Pass", "accès à un seul examen")
+      : tr("grandfathered Practice Pass", "accès permanent aux exercices");
   const courseLinks = purchasedCourse?.links ?? [{ label: tr("View current access in My Account", "Voir vos accès actuels dans Mon compte"), path: "/account" }];
 
   return (
@@ -212,19 +224,24 @@ export function PurchaseConfirmation({ isCurrent }: BillingLifetime) {
             </h1>
             <p role="status" aria-live="polite" style={{ color: "#5B6B82", fontSize: 14, lineHeight: 1.6, margin: "0 0 8px" }}>
               {fulfillmentPending ? (
-                <>Your payment is confirmed. You do not need to purchase again. {verifySession.isPending
+                <>{tr("Your payment is confirmed. You do not need to purchase again.", "Votre paiement est confirmé. Vous n’avez pas à payer de nouveau.")} {verifySession.isPending
                   ? tr("Checking whether your course access is ready…", "Vérification de la disponibilité de votre accès au cours…")
                   : waitingForRetry
                     ? tr("Your course access is not confirmed yet. Automatic checks have paused. Check again below, or contact support if access is still unavailable.", "Votre accès au cours n’est pas encore confirmé. Les vérifications automatiques sont en pause. Relancez la vérification ci-dessous ou contactez le soutien si l’accès est toujours indisponible.")
                     : tr("We are checking for your course access automatically.", "Nous vérifions automatiquement votre accès au cours.")}</>
               ) : showCurrent ? (
                 <>
-                  Your {wastewater ? `${wastewaterPassName(wastewater)} Study Pass` : accessExpiresAt ? tr("Individual Exam Pass", "Accès à un seul examen") : "grandfathered Practice Pass"} has been recorded for <strong>{email}</strong>.
-                  {accessExpiresAt ? ` You have unlimited practice through ${new Date(accessExpiresAt).toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric" })}.` : " Your original permanent-access terms remain unchanged."}
+                  {tr(`Your ${passLabel} has been recorded for`, `Votre ${passLabel} est lié à l’adresse`)} <strong>{email}</strong>.{" "}
+                  {deadline
+                    ? tr(`You have unlimited practice through ${deadline}.`, `Vous avez accès à des exercices illimités jusqu’au ${deadline}.`)
+                    : accessExpiresAt
+                      ? tr("Check My Account for your access period.", "Consultez la durée de votre accès dans Mon compte.")
+                      : tr("Your original permanent-access terms remain unchanged.", "Les conditions de votre accès permanent restent inchangées.")}
                 </>
               ) : (
                 <>
-                  Your payment has been recorded.{!requiresSignIn && purchaseCurrent === false && " This purchase does not provide current access."}
+                  {tr("Your payment has been recorded.", "Votre paiement a été enregistré.")}
+                  {!requiresSignIn && purchaseCurrent === false && tr(" This purchase does not provide current access.", " Cet achat ne donne pas accès au cours actuellement.")}
                 </>
               )}
             </p>

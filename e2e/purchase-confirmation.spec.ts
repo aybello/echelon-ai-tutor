@@ -38,6 +38,27 @@ async function openConfirmation(page: Page, productKey = "oit") {
   await page.clock.runFor(1000);
 }
 
+for (const example of [
+  { locale: "en", width: 1366, expected: "February 28, 2029 at 12:34:56 UTC" },
+  { locale: "fr", width: 390, expected: "28 février 2029 à 12 h 34 min 56 s UTC" },
+]) {
+  test(`a signed buyer sees the recorded UTC deadline in ${example.locale}`, async ({ page }) => {
+    await page.setViewportSize({ width: example.width, height: 844 });
+    await page.addInitScript(locale => localStorage.setItem("echelon-site-language", locale), example.locale);
+    const productKey = "us-class1-water";
+    const calls = await mockConfirmation(page, () => ({
+      ...ready, productKey, email: "buyer@example.test", requiresSignIn: false,
+      purchaseCurrent: true, accessExpiresAt: "2029-02-28T07:34:56-05:00",
+    }));
+    await openConfirmation(page, productKey);
+    const status = page.locator(".learner-purchase-card [role=status]");
+    await expect(status).toContainText(example.expected);
+    if (example.locale === "fr") await expect(status).not.toContainText("has been recorded for");
+    expect(await status.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    expect(calls()).toBe(1);
+  });
+}
+
 const dedicatedUsProducts = [
   { productKey: "us-class1-water", label: "US Class I Water Treatment — Practice Quiz", path: "/us-class1-water" },
   { productKey: "us-class1-water-dist", label: "US Class I Water Distribution — Practice Quiz", path: "/us-class1-water-dist" },

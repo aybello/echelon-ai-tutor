@@ -1,3 +1,4 @@
+import { purchaseDeadline } from "../shared/purchaseDeadline";
 import type { USStateCode } from "../shared/usStateNames";
 import { courseEmailOrigin, SITE_ORIGINS } from "../shared/sitePolicy";
 import { resolveCourseKey } from "../shared/courseRegistry";
@@ -38,19 +39,9 @@ export function purchaseEmailLocale(payload: Pick<PurchaseConfirmationPayload, "
 }
 
 export function purchaseAccessLabel(accessExpiresAt: PurchaseConfirmationPayload["accessExpiresAt"], locale: "en" | "fr" = "en"): string {
-  const unknown = locale === "fr" ? "La durée de votre accès est indiquée dans votre compte" : "Your recorded access term is available in your account";
-  if (!accessExpiresAt) return unknown;
-  const expiry = accessExpiresAt instanceof Date ? accessExpiresAt : new Date(accessExpiresAt);
-  if (Number.isNaN(expiry.getTime())) return unknown;
-  return `${locale === "fr" ? "Accès valide jusqu'au" : "Access expires"} ${new Intl.DateTimeFormat(locale === "fr" ? "fr-CA" : "en-CA", {
-    timeZone: "UTC",
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-  }).format(expiry)} UTC`;
+  const deadline = purchaseDeadline(accessExpiresAt, locale);
+  if (!deadline) return locale === "fr" ? "La durée de votre accès est indiquée dans votre compte" : "Your recorded access term is available in your account";
+  return (locale === "fr" ? "Accès valide jusqu'au " : "Access expires ") + deadline;
 }
 
 export function purchaseAccessSummary(accessExpiresAt: PurchaseConfirmationPayload["accessExpiresAt"]): string {
