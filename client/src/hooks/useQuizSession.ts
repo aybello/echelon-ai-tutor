@@ -405,7 +405,10 @@ export function useQuizSession({
     useState<QuizSettings>(DEFAULT_QUIZ_SETTINGS);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [activityTracking, setActivityTracking] = useState<AssessmentActivityCapability | null>(null);
-  const actorKey = useStablePracticeActorKey(examType);
+  // Use the existing identity observer: a background nav recheck should not
+  // discard the anonymous tab's active question or classify loading as signed out.
+  const settledAnonymous = useRef(false);
+  const actorKey = useStablePracticeActorKey(examType, settledAnonymous);
   const { observeFor: enqueueObservation, retry: retryActivity } = useAssessmentActivity(qcPaused ? null : activityTracking, actorKey);
   // Exact-capability writes use the shared same-actor durable worker, including
   // late canonical acknowledgments and terminal Back/Next review.
@@ -433,18 +436,11 @@ export function useQuizSession({
       enqueueObservation(page.cap, { action: complete ? "completed" : "abandoned" });
     }
   }, [enqueueObservation, canAct]);
-  // "unverified" also includes loading/error. Only use the anonymous tab's
-  // preview once both identity queries explicitly report signed out.
-  const oauthIdentity = trpc.auth.me.useQuery(undefined, { retry: false });
-  const emailIdentity = trpc.dashboardAuth.me.useQuery(undefined, { retry: false });
-  const settledAnonymous = !oauthIdentity.isError && !emailIdentity.isError &&
-    !oauthIdentity.isFetching && !emailIdentity.isFetching &&
-    oauthIdentity.data === null && !emailIdentity.data?.email && emailIdentity.data !== undefined;
   const authorized = qcScope ? !!qcScope.owner : accessData?.hasAccess;
   // Unknown, expired and cross-account grants cannot inherit a paid draft.
   const resumeContext = quizMode === "standard" && !revisionFocus && !revisionSkill && !quizSettings.timedMode && !qcPaused &&
     (freeCourse || typeof authorized === "boolean") &&
-    (actorKey !== "unverified" || (settledAnonymous && (freeCourse || authorized === false))) ?
+    (actorKey !== "unverified" || (settledAnonymous.current && (freeCourse || authorized === false))) ?
     JSON.stringify([examType, actorKey, !!usPractice, freeCourse ? "free" : authorized ? "paid" : "preview",
       selectedModule, selectedTopic, calcOnly, quizSettings.difficulty, quizSettings.sessionSize,
       revisionFocus, revisionSkill, !!qcScope?.fixedPreview]) : null;

@@ -12,6 +12,7 @@ const safeScope = (s: string) => /^[ps]:[a-f0-9]{64}$/.test(s);
 export async function practiceResumeScope(identityAndContext: string, durable = false): Promise<string | null> {
   if (!identityAndContext) return null;
   try {
+    if (typeof sessionStorage === "undefined") return null;
     const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(identityAndContext)));
     return (durable ? "p:" : "s:") + Array.from(digest, x => x.toString(16).padStart(2, "0")).join("");
   } catch { return null; }

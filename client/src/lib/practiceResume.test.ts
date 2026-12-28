@@ -82,3 +82,11 @@ it("invalidates a draft when the answer order, keyed choice or diagram changes",
     { ...question, options: ["red", "blue"] }, { ...question, correctIndex: 0 }, { ...question, diagramId: "revised" },
   ]) expect(practiceItemSignature(changed)).not.toBe(original);
 });
+
+it("skips hashing in environments without tab storage", async () => {
+  const digest = vi.fn();
+  vi.stubGlobal("sessionStorage", undefined);
+  vi.stubGlobal("crypto", { subtle: { digest } });
+  expect(await practiceResumeScope("paid|oit", true)).toBeNull();
+  expect(digest).not.toHaveBeenCalled();
+});
