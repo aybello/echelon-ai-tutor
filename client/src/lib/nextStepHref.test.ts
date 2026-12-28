@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { chooseQuick10Course, isQuick10Eligible, legacyQuick10Redirect, nextStepHref, quick10Href } from "./nextStepHref";
+import { getCourseByKey } from "@shared/courseRegistry";
+import { dualStreamWaterState, sharedUSCourses, usCourseHref } from "@shared/usExamRouting";
+import { getPracticeGuidePath } from "./practiceResources";
+import { usPracticeScope } from "./usPracticeScope";
+import { distributionPracticeHref } from "@shared/funnelNavigation";
+import { dashboardStudyHref } from "./courseNavigation";
 
 const water = { courseKey: "class1-water", quizPath: "/class1-water", mockExamPath: "/class1-water-mock" };
 
@@ -46,6 +52,12 @@ describe("legacyQuick10Redirect", () => {
 });
 
 describe("Quick 10 CTA eligibility", () => {
+  it.each(["us-ww-treatment", "us-ww-collection"])("leaves %s in its edition workspace", key => {
+    expect(isQuick10Eligible(key)).toBe(false);
+    expect(chooseQuick10Course([key], [key, "class1-water"])).toBe("class1-water");
+    expect(chooseQuick10Course([key], [key])).toBeNull();
+    expect(legacyQuick10Redirect("quick10", key)).toBeNull();
+  });
   it("does not let selected 309A override an eligible fallback", () => {
     expect(chooseQuick10Course(["electrician-309a", "class1-water"], ["class1-water"])).toBe("class1-water");
     expect(chooseQuick10Course(["electrician-309a"], ["class1-water"])).toBe("class1-water");
@@ -53,4 +65,65 @@ describe("Quick 10 CTA eligibility", () => {
     expect(isQuick10Eligible("electrician-309a")).toBe(false);
     expect(isQuick10Eligible("no-such-course")).toBe(false);
   });
+});
+
+describe("regional practice round trips", () => {
+  const usHost = "echelonpass.com";
+  const url = (href: string) => new URL(href, "https://" + usHost);
+
+  it.each(["province=BC", "province=NS", "country=CA", "country=US&state=OR"])(
+    "retains the selected pool across all shared courses from %s", search => {
+      const shared = sharedUSCourses().filter(c => c.examFamily === "western");
+      expect(shared).toHaveLength(14);
+      for (const course of shared) {
+        const key = course.courseKey;
+        const source = search + "&accessToken=discard&returnTo=discard";
+        const links = [
+          quick10Href(key, source, "new"),
+          legacyQuick10Redirect("quick10", key, source)!,
+          nextStepHref({ type: "question-of-the-day" }, course, source),
+          nextStepHref({ type: "missed-questions" }, course, source),
+          nextStepHref({ type: "topic-practice", module: "Pumps & motors" }, course, source),
+          nextStepHref({ type: "mock-exam" }, course, source),
+        ];
+        for (const link of links) {
+          expect(link).not.toContain("discard");
+          expect(url(link).search).toContain(search);
+          for (const host of [usHost, "echeloninstitute.ca"]) {
+            expect(usPracticeScope(key, url(link).search, host)).toBe(usPracticeScope(key, search, host));
+          }
+        }
+        expect(url(links[4]).searchParams.get("module")).toBe("Pumps & motors");
+      }
+    },
+  );
+
+  it.each(["us-texas-class-d-water", "il-water-supply", "mn-water-supply", "ks-water-supply"])(
+    "returns %s distribution learners to the same guide", key => {
+      const course = getCourseByKey(key)!;
+      const state = dualStreamWaterState(key);
+      if (!state || state === "US") throw new Error("Expected a dual-stream state");
+      const start = url(usCourseHref(course, "practice", state, "water-distribution")!);
+      const quick = url(quick10Href(key, start.search, 1));
+      expect(quick.searchParams.get("questions")).toBe("1");
+      const links = [
+        nextStepHref({ type: "missed-questions" }, course, quick.search),
+        nextStepHref({ type: "topic-practice", module: "Pumps" }, course, start.search),
+        dashboardStudyHref(course.quizPath, course, quick.search, usHost),
+      ];
+      for (const link of links) {
+        const dest = url(link);
+        expect(getPracticeGuidePath(dest.pathname, dest.search, usHost)).toContain("/distribution-guide?");
+      }
+      for (const suffix of ["&stream=water-treatment", "&country=US", "&province=ON", "&state=OR",
+        "&course=another", "&usProduct=another", "&product=another", "&course=" + key + "&course=" + key]) {
+        expect(url(quick10Href(key, start.search + suffix)).searchParams.has("stream")).toBe(false);
+      }
+      for (const target of ["/account", "/pricing", "/quick-10?course=another", "/dashboard?province=NS",
+        "/dashboard?stream=water-treatment", "//example.com/dashboard", "/dashboard?state=OR"]) {
+        expect(distributionPracticeHref(target, key, start.search)).toBeUndefined();
+      }
+      expect(url(quick10Href("class1-water", start.search)).searchParams.has("stream")).toBe(false);
+    },
+  );
 });

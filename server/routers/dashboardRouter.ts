@@ -1063,6 +1063,7 @@ export const dashboardRouter = router({
    */
   nextStep: publicProcedure
     .input(z.object({
+      usPractice: z.literal(true).optional(),
       courseKey: z.string().min(1).max(64).optional(),
       /** The browser's Date.getTimezoneOffset(), so "today" is the learner's own day. */
       timezoneOffsetMinutes: z.number().int().min(-840).max(840).default(0),
@@ -1082,7 +1083,10 @@ export const dashboardRouter = router({
       await assertAccess(ctx, course.courseKey, { accessToken: input?.accessToken });
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
-      const data = await gatherNextStepInput(db, identity, course.courseKey, { timezoneOffsetMinutes: input?.timezoneOffsetMinutes ?? 0 });
+      const data = await gatherNextStepInput(db, identity, course.courseKey, {
+        timezoneOffsetMinutes: input?.timezoneOffsetMinutes ?? 0,
+        ...(input?.usPractice && { usPractice: true }),
+      });
       return { courseKey: course.courseKey, courseName: course.displayName, step: suggestNextStep(data) };
     }),
 });

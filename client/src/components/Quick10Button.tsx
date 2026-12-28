@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowRight, Zap } from "lucide-react";
-import { Link } from "wouter";
+import { Link, useSearch } from "wouter";
 import { chooseQuick10Course, isQuick10Eligible, quick10Href } from "@/lib/nextStepHref";
 import { trpc } from "@/lib/trpc";
 
@@ -9,6 +9,7 @@ import { trpc } from "@/lib/trpc";
  * learner studied most recently. A learner with more than one course can switch course first.
  */
 export default function Quick10Button({ enabled, preferredCourseKey }: { enabled: boolean; preferredCourseKey?: string }) {
+  const search = useSearch();
   const courses = trpc.quick10.courses.useQuery(undefined, { enabled, retry: false, refetchOnWindowFocus: false });
   const [chosen, setChosen] = useState<string | null>(null);
 
@@ -20,7 +21,7 @@ export default function Quick10Button({ enabled, preferredCourseKey }: { enabled
   return (
     <section aria-label="Quick 10" className="mb-6 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
       <Link
-        href={quick10Href(courseKey)}
+        href={quick10Href(courseKey, search)}
         className="flex min-h-14 w-full items-center justify-between gap-3 rounded-xl bg-primary px-5 py-3 text-primary-foreground hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         <span className="flex items-center gap-3">

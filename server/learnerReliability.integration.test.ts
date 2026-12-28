@@ -71,6 +71,47 @@ suite("learner reliability with a real database", () => {
         await db.delete(questions).where(and(eq(questions.bankKey, examType), eq(questions.questionNum, item.questionNum)));
       }
     });
+  it("recommends missed questions and weak modules only inside the selected practice pool", async () => {
+    const courseKey = "wpi-class2-water";
+    const regional = [990201, 990202, 990203, 990204, 990205];
+    const neutral = [990206, 990207];
+    const numbers = [...regional, ...neutral];
+    const topic = "Regional fixture";
+    const record = (questionId: number, correct: "yes" | "no") => ({
+      examType: courseKey, courseKey, topic, studentEmail: email, questionId, correct,
+    });
+    const next = async (usPractice?: true) => (await caller.dashboard.nextStep({ courseKey, usPractice })).step.rule;
+    try {
+      await db.insert(purchases).values({ email, productKey: courseKey, productName: "Review fixture",
+        amountCAD: 12900, stripeSessionId: `cs_review_${randomUUID()}` });
+      await db.insert(questions).values(numbers.map(questionNum => ({
+        bankKey: courseKey, questionNum, module: "Practice", topic,
+        question: regional.includes(questionNum) ? `British Columbia fixture ${questionNum}` : `Neutral fixture ${questionNum}`,
+        options: '["One","Two","Three","Four"]', correctIndex: 0, explanation: "Synthetic fixture",
+        reviewStatus: "approved" as const,
+      })));
+      await db.insert(questionAttempts).values([...regional, ...regional].map(id => record(id, "no")));
+      expect((await caller.quiz.getMissedQuestions({ examType: courseKey, usPractice: true })).total).toBe(0);
+      expect(await next(true)).toBe("quick-10");
+      expect(await next()).toBe("missed");
+      await db.insert(questionAttempts).values(record(numbers[0], "yes"));
+      expect(await next()).toBe("weak-topic");
+      expect(await next(true)).toBe("quick-10");
+
+      // All ten misses here are on one eligible item. Confident correct
+      // attempts on a separate item must count towards module accuracy.
+      await db.insert(questionAttempts).values(Array.from({ length: 10 }, () => record(neutral[0], "no")));
+      expect(await next(true)).toBe("weak-topic");
+      await db.insert(questionAttempts).values(Array.from({ length: 24 }, () => ({
+        ...record(neutral[1], "yes"), confidence: "high" as const,
+      })));
+      expect(await next(true)).toBe("quick-10");
+      expect(await next()).toBe("missed");
+    } finally {
+      await db.delete(questions).where(and(eq(questions.bankKey, courseKey), inArray(questions.questionNum, numbers)));
+    }
+  });
+
   it("matches US follow-up recommendations to the same signed learner's actual fresh draw", async () => {
     const courseKey = "wpi-class1-wastewater";
     const topic = "Synthetic regional review";

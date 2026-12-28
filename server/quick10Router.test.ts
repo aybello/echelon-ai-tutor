@@ -10,7 +10,7 @@ import { resolveLearningIdentity } from "./_core/learningIdentity";
 import { resolveAttemptAttribution } from "./teams/attemptAttribution";
 import { resolvePrimaryStudyFocus } from "./_core/studyFocus";
 import { getDb } from "./db";
-import { FREE_TRIAL_LIMIT } from "./_core/access";
+import { FREE_TRIAL_LIMIT, resolveEntitlementsByEmail } from "./_core/access";
 import type { TrpcContext } from "./_core/context";
 
 vi.mock("./db", () => ({ getDb: vi.fn() }));
@@ -174,6 +174,23 @@ describe("quick10.start", () => {
     await expect(caller().start({ courseKey: "electrician-309a" })).rejects.toMatchObject({ code: "FORBIDDEN" });
   });
 
+  it.each(["us-ww-treatment", "us-ww-collection"])("does not draw a SQL session for the %s edition pass", async courseKey => {
+    vi.mocked(getDb).mockResolvedValue(fakeDb(new Map()) as never);
+    await expect(caller().start({ courseKey })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    expect(resolveAccessForRequest).not.toHaveBeenCalled();
+    expect(issuePracticeReceipt).not.toHaveBeenCalled();
+  });
+
+  it("chooses the default among supported enrolments before resolving study focus", async () => {
+    vi.mocked(resolveEntitlementsByEmail).mockResolvedValueOnce({
+      unlockedExamTypes: ["us-ww-treatment", "class1-water", "us-ww-collection", "electrician-309a"],
+    } as never);
+    const result = await caller().start();
+    expect(resolvePrimaryStudyFocus).toHaveBeenCalledWith(expect.objectContaining({ unlockedExamTypes: ["class1-water"] }));
+    expect(result.courseKey).toBe("class1-water");
+    expect(result.questions).toHaveLength(10);
+  });
+
   it("reads the learner's history only for the verified identity, never a typed email", async () => {
     await caller().start({ courseKey: "class1-water" });
     expect(resolveLearningIdentity).toHaveBeenCalledTimes(1);
@@ -199,6 +216,19 @@ describe("quick10.courses", () => {
     vi.mocked(resolvePrimaryStudyFocus).mockResolvedValue({ courseKey: null, examType: null, source: "none" } as never);
     expect((await caller().courses()).currentCourseKey).toBe("class1-water");
   });
+  it("offers only bank-backed courses and falls back from a wastewater edition to a supported enrolment", async () => {
+    const supported = "co-wastewater-treatment";
+    const passes = [course("us-ww-treatment"), course("us-ww-collection")];
+    vi.mocked(getAccessibleCoursesForIdentity).mockResolvedValueOnce([...passes, course(supported)] as never)
+      .mockResolvedValueOnce(passes as never);
+    vi.mocked(resolvePrimaryStudyFocus).mockResolvedValue({
+      courseKey: "us-ww-collection", examType: "us-ww-collection", source: "recent_activity",
+    });
+    expect(await caller().courses()).toEqual({ courses: [course(supported)], currentCourseKey: supported });
+    expect(resolvePrimaryStudyFocus).toHaveBeenCalledWith(expect.objectContaining({ unlockedExamTypes: [supported] }));
+    expect(await caller().courses()).toEqual({ courses: [], currentCourseKey: null });
+  });
+
   it("never lists 309A", async () => {
     vi.mocked(getAccessibleCoursesForIdentity).mockResolvedValue([course("electrician-309a"), course("class1-water")] as never);
     vi.mocked(resolvePrimaryStudyFocus).mockResolvedValue({ courseKey: "electrician-309a", examType: "electrician-309a", source: "attempts" } as never);
@@ -291,6 +321,11 @@ describe("quick10.answer", () => {
   it("reveals nothing when the attempt log returns nothing", async () => {
     logAttempt.mockResolvedValue(undefined);
     expect(await caller().answer(payload)).toEqual({ saved: false });
+  });
+
+  it.each(["us-ww-treatment", "us-ww-collection"])("does not log SQL Quick 10 answers against %s", async courseKey => {
+    await expect(caller().answer({ ...payload, courseKey })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    expect(logAttempt).not.toHaveBeenCalled();
   });
 
   it("refuses the 309A course", async () => {

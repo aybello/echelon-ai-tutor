@@ -32,7 +32,7 @@ export function usesPracticeReviewPool(course: CourseEntry) {
 /** Limit actions to the current draw without deleting historical attempts. */
 export async function sharedBankReview(
   db: NonNullable<Awaited<ReturnType<typeof getDb>>>, identity: Identity, courseKey: string,
-  scope: { hasAccess: boolean; usPractice?: boolean; planTopics?: string[] },
+  scope: { hasAccess: boolean; usPractice?: boolean; planTopics?: string[]; includeAttempted?: boolean },
 ) {
   const { course, keys } = courseActivityScope(courseKey);
   const bank = course.questionBankKey;
@@ -62,7 +62,8 @@ export async function sharedBankReview(
     correct: latest.correct, confidence: latest.confidence,
   }).from(questions).leftJoin(latest, and(eq(latest.questionId, questions.questionNum), eq(latest.ordinal, 1)))
     .where(and(eq(questions.bankKey, bank), learnerVisibleQuestionFilter(), practiceRowEligible(),
-      or(eq(latest.correct, "no"), eq(latest.confidence, "low"),
+      // Module accuracy includes correct, confident attempts as well as misses.
+      scope.includeAttempted ? eq(latest.ordinal, 1) : or(eq(latest.correct, "no"), eq(latest.confidence, "low"),
         savedIds.size ? inArray(questions.questionNum, [...savedIds]) : undefined,
         scope.planTopics?.length ? inArray(sql`COALESCE(${questions.topic}, ${questions.module})`, scope.planTopics) : undefined,
       )))
@@ -80,6 +81,7 @@ export async function sharedBankReview(
     eligible = eligible.filter(row => membership.has(row.questionNum));
   }
   return {
+    eligibleAttemptedIds: scope.includeAttempted ? eligible.map(row => row.questionNum) : undefined,
     missedIds: eligible.filter(row => row.correct === "no").map(row => row.questionNum),
     totalLowConf: eligible.filter(row => row.confidence === "low").length,
     totalBookmarked: eligible.filter(row => savedIds.has(row.questionNum)).length,

@@ -48,9 +48,28 @@ export function canadianPracticeHref(path: string, courseKey: string | undefined
   return url.pathname + url.search + url.hash;
 }
 
-/** Carry only the learner's study market on a registered practice link. */
+/** Carry the selected practice pool. A combined course can also have an
+ * explicit distribution choice, independent of its treatment default. */
 export function practiceHref(path: string, courseKey: string | undefined, search: string) {
-  return canadianPracticeHref(path, courseKey, search) ?? withUSStudyContext(path, courseKey, search);
+  return canadianPracticeHref(path, courseKey, search)
+    ?? distributionPracticeHref(path, courseKey, search)
+    ?? withUSStudyContext(path, courseKey, search);
+}
+
+export function distributionPracticeHref(path: string, courseKey: string | undefined, search: string) {
+  const state = courseKey && dualStreamWaterState(courseKey);
+  if (!courseKey || !state || !path.startsWith("/")
+    || !matchesDistributionSelection(courseKey, new URLSearchParams(search))) return;
+  const url = new URL(path, "https://echelon.invalid");
+  const course = resolveCourseKey(courseKey);
+  if (!course?.isActive || url.origin !== "https://echelon.invalid"
+    || ![course.quizPath, course.mockExamPath, "/quick-10", "/dashboard"].includes(url.pathname)
+    || ["stream", "country", "state", "province"].some(key => url.searchParams.has(key))
+    || !matchesCourseSelection(courseKey, url.searchParams)) return;
+  url.searchParams.set("country", "US");
+  url.searchParams.set("state", state);
+  url.searchParams.set("stream", "water-distribution");
+  return url.pathname + url.search + url.hash;
 }
 
 function productProvince(productKey: string, province?: string | null): FunnelProvince {
@@ -181,10 +200,18 @@ function selectedDistribution(query: URLSearchParams) {
 // Texas Class D uses the individual pricing page for both streams. Only
 // preserve the display filter for the same course, never a different purchase.
 function distributionPricingSelection(productKey: string | null | undefined, query: URLSearchParams) {
-  return productKey === "us-texas-class-d-water" && selectedDistribution(query)
+  return productKey === "us-texas-class-d-water" && matchesDistributionSelection(productKey, query);
+}
+
+function matchesDistributionSelection(productKey: string, query: URLSearchParams) {
+  return selectedDistribution(query)
     && usStateIdentity(query.get("state"))?.code === dualStreamWaterState(productKey)
-    && ["product", "course", "usProduct"].every(key =>
-      !query.has(key) || (query.getAll(key).length === 1 && query.get(key) === productKey));
+    && matchesCourseSelection(productKey, query);
+}
+
+function matchesCourseSelection(productKey: string, query: URLSearchParams) {
+  return ["product", "course", "usProduct"].every(key =>
+    !query.has(key) || (query.getAll(key).length === 1 && query.get(key) === productKey));
 }
 
 /** On a US catalogue page the host can supply a missing country. Never

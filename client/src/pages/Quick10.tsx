@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Sparkles } from "lucide-react";
-import { Link, useLocation, useSearch } from "wouter";
+import { Link, Redirect, useLocation, useSearch } from "wouter";
 import AITutor from "@/components/AITutor";
 import NextStepCard from "@/components/NextStepCard";
 import QuizGate from "@/components/QuizGate";
@@ -20,12 +20,13 @@ import { useAssessmentActivity } from "@/hooks/useAssessmentActivity";
 import type { AssessmentActivityCapability } from "@shared/assessmentActivity";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useT } from "@/lib/siteLanguage";
-import { quick10Href } from "@/lib/nextStepHref";
+import { isQuick10Eligible, quick10Href } from "@/lib/nextStepHref";
 import { readAccessToken } from "@/lib/readAccessToken";
 import { trpc } from "@/lib/trpc";
 import type { Question } from "@/lib/questionTypes";
-import { withUSStudyContext } from "@shared/usStudyContext";
+import { practiceHref } from "@shared/funnelNavigation";
 import { usPracticeScope } from "@/lib/usPracticeScope";
+import { wastewaterStreamForProduct, wastewaterStudyHref } from "@shared/wastewaterPaths";
 import { getCourseByKey } from "@shared/courseRegistry";
 
 type Phase = "loading" | "asking" | "checking" | "revealed" | "done" | "empty" | "error";
@@ -51,6 +52,16 @@ function errorText(code: string | undefined): string {
 
 export default function Quick10() {
   const search = useSearch();
+  const params = new URLSearchParams(search);
+  const pass = wastewaterStreamForProduct(params.get("course"));
+  if (pass) {
+    const state = params.getAll("state").length === 1 ? params.get("state") : undefined;
+    return <Redirect to={wastewaterStudyHref(pass, state)} replace />;
+  }
+  return <Quick10Session search={search} />;
+}
+
+function Quick10Session({ search }: { search: string }) {
   const [, navigate] = useLocation();
   const params = new URLSearchParams(search);
   const requestedCourse = params.get("course") ?? undefined;
@@ -221,15 +232,16 @@ export default function Quick10() {
 
   const total = session?.questions.length ?? sessionLength;
   const score = results.filter(Boolean).length;
-  const courseList = courses.data?.courses ?? [];
+  const courseList = (courses.data?.courses ?? []).filter(c => isQuick10Eligible(c.courseKey));
+  const repeatRound = () => setRound(r => r + 1);
   // SiteNav resolves course tabs from registered study paths, not /quick-10.
   const navigationCourse = course ?? getCourseByKey(requestedCourse ?? courses.data?.currentCourseKey ?? "");
   const dashboardHref = navigationCourse
-    ? withUSStudyContext(`/dashboard?course=${encodeURIComponent(navigationCourse.courseKey)}${firstAttemptsOnly ? "&view=progress" : ""}`, navigationCourse.courseKey, search)
+    ? practiceHref(`/dashboard?course=${encodeURIComponent(navigationCourse.courseKey)}${firstAttemptsOnly ? "&view=progress" : ""}`, navigationCourse.courseKey, search)
     : "/dashboard";
   const courseControls = (
     <div className="quick10-header-actions">
-      <Link href="/dashboard">← Dashboard</Link>
+      <Link href={dashboardHref}>← Dashboard</Link>
       {courseList.length > 1 && (
         <label className="quick10-course-select">
           <span className="sr-only">Course</span>
@@ -321,8 +333,11 @@ export default function Quick10() {
           <p className="text-sm text-muted-foreground">{firstAttemptsOnly ? tr("First attempts", "Premiers essais") : "Your result"}</p><p className="mt-1 text-4xl font-extrabold">{score} of {total}</p>
           <p className="mt-2 text-base">{score === total ? "Every answer correct." : score >= Math.ceil(total * 0.7) ? "A solid session." : "Each miss is a chance to learn. Your missed questions will come back."}</p>
           {session.locked ? course && <QuizGate questionsAnswered={results.length} onUnlocked={() => window.location.reload()} productKey={course.productKey} examType={course.courseKey} diagnosticAvailable={false} previewName="Quick 10 questions" backPath={dashboardHref} />
-            : <><NextStepCard courseKey={session.courseKey} className="mt-6" /><div className="mt-6 flex flex-wrap gap-3">
-              <button type="button" onClick={() => { startedKey.current = ""; setRound(r => r + 1); }} className="min-h-11 rounded-lg border border-border px-4 text-sm font-semibold">{firstAttemptsOnly ? tr("Try more unanswered questions", "Essayer d’autres questions sans réponse") : "Another Quick 10"}</button>
+            : <><NextStepCard courseKey={session.courseKey} className="mt-6"
+                repeat={firstAttemptsOnly ? undefined : {
+                  type: sessionLength === 1 ? "question-of-the-day" : "quick-10", start: repeatRound,
+                }} /><div className="mt-6 flex flex-wrap gap-3">
+              <button type="button" onClick={repeatRound} className="min-h-11 rounded-lg border border-border px-4 text-sm font-semibold">{firstAttemptsOnly ? tr("Try more unanswered questions", "Essayer d’autres questions sans réponse") : "Another Quick 10"}</button>
               <Link href={dashboardHref} className="inline-flex min-h-11 items-center rounded-lg border border-border px-4 text-sm font-semibold">Back to dashboard</Link>
             </div></>}
           <div className="mt-5"><ReviewButton examType={session.courseKey} feedbackType="quick10" /></div>

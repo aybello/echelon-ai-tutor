@@ -1,5 +1,5 @@
 import { getAllCourses, resolveCourseKey, wastewaterStreamForProduct, type CourseEntry } from "@shared/courseRegistry";
-import { canadianPracticeHref, courseProvinceHref, funnelProvince, individualCheckoutState, practiceHref, sharedWpiCheckoutState } from "@shared/funnelNavigation";
+import { canadianPracticeHref, courseProvinceHref, distributionPracticeHref, funnelProvince, individualCheckoutState, practiceHref, sharedWpiCheckoutState } from "@shared/funnelNavigation";
 import { isSharedUSBank, readUSStudyContext, usCatalogueHref, withUSStudyContext } from "@shared/usStudyContext";
 import { usCourseHref } from "@shared/usExamRouting";
 import { mockStudyState, regionalMockState } from "@shared/usMockFormat";
@@ -24,6 +24,8 @@ export function dashboardStudyHref(
   const [target] = path.split(/[?#]/, 1);
   if (target !== course.quizPath && target !== course.mockExamPath && target !== "/account") return path;
 
+  const distribution = distributionPracticeHref(path, course.courseKey, search);
+  if (distribution) return distribution;
   if (target === course.mockExamPath) {
     const canadian = canadianPracticeHref(path, course.courseKey, search);
     if (canadian) return canadian;

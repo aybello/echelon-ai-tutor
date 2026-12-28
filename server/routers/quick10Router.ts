@@ -9,7 +9,7 @@ import { usStudyRows } from "../usSharedPractice";
  *                   it return the correct answer and the explanation.
  *
  * Access follows the existing rules. A learner who owns the course draws from the whole bank. Anyone else draws
- * only from the free preview questions. The 309A course keeps its own flow and is refused here.
+ * only from the free preview questions. Only active courses backed by the shared question bank can use this flow.
  */
 import { and, desc, eq } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
@@ -22,6 +22,7 @@ import { resolveEntitlementsByEmail } from "../_core/access";
 import { resolveLearningIdentity } from "../_core/learningIdentity";
 import { resolvePrimaryStudyFocus } from "../_core/studyFocus";
 import { resolveCourseKey } from "../../shared/courseRegistry";
+import { isQuick10Eligible } from "../../shared/quick10Eligibility";
 import { attemptCourseFilter, attemptIdentityFilter, courseActivityScope } from "../courseActivityScope";
 import { usPracticeSolution } from "../usPracticeSolution";
 import { learnerVisibleQuestionFilter } from "../questionGovernance";
@@ -37,9 +38,8 @@ import {
 
 const HISTORY_ROW_LIMIT = 20_000;
 
-function assertNotCertificationCourse(courseKey: string) {
-  // 309A is served by its own beta-controlled flow, not the shared question bank.
-  if (courseKey === "electrician-309a") {
+function assertQuick10Eligible(courseKey: string) {
+  if (!isQuick10Eligible(courseKey)) {
     throw new TRPCError({ code: "FORBIDDEN", message: "Quick 10 is not available for this course." });
   }
 }
@@ -47,16 +47,15 @@ function assertNotCertificationCourse(courseKey: string) {
 export const quick10Router = router({
   /**
    * The courses this learner can open and the one Quick 10 should use by default (the one studied most recently).
-   * Anonymous visitors get an empty list. The 309A course is never listed: it keeps its own flow.
+   * Anonymous visitors and learners with only separate practice workspaces get an empty list.
    */
   courses: publicProcedure.query(async ({ ctx }) => {
     const identity = resolveVerifiedIdentity(ctx);
     if (identity.type === "anonymous") return { courses: [], currentCourseKey: null as string | null };
-    const accessible = (await getAccessibleCoursesForIdentity(identity)).filter(c => c.courseKey !== "electrician-309a");
+    const accessible = (await getAccessibleCoursesForIdentity(identity)).filter(c => isQuick10Eligible(c.courseKey));
     const focus = await resolvePrimaryStudyFocus({ email: identity.email, unlockedExamTypes: accessible.map(c => c.courseKey) });
-    const current = accessible.find(c => c.courseKey === focus.courseKey)?.courseKey
-      ?? (focus.courseKey && resolveCourseKey(focus.courseKey)?.courseKey !== "electrician-309a" ? resolveCourseKey(focus.courseKey)?.courseKey ?? null : null)
-      ?? accessible[0]?.courseKey ?? null;
+    const focusedKey = focus.courseKey && resolveCourseKey(focus.courseKey)?.courseKey;
+    const current = accessible.find(c => c.courseKey === focusedKey)?.courseKey ?? accessible[0]?.courseKey ?? null;
     return {
       courses: accessible.map(c => ({ courseKey: c.courseKey, displayName: c.displayName, shortName: c.shortName })),
       currentCourseKey: current,
@@ -81,13 +80,14 @@ export const quick10Router = router({
       if (!requested) {
         const email = ctx.user ? ctx.user.email : ctx.studentEmail;
         const entitlements = email ? await resolveEntitlementsByEmail(email, ctx.user?.id) : null;
-        requested = (await resolvePrimaryStudyFocus({ email, unlockedExamTypes: entitlements?.unlockedExamTypes ?? [] })).courseKey ?? undefined;
+        const unlockedExamTypes = (entitlements?.unlockedExamTypes ?? []).filter(isQuick10Eligible);
+        requested = (await resolvePrimaryStudyFocus({ email, unlockedExamTypes })).courseKey ?? undefined;
       }
       if (!requested || !resolveCourseKey(requested)) {
         throw new TRPCError({ code: "BAD_REQUEST", message: "Choose a course to practise." });
       }
       const { course } = courseActivityScope(requested, { requireActive: true });
-      assertNotCertificationCourse(course.courseKey);
+      assertQuick10Eligible(course.courseKey);
 
       const hasAccess = await resolveAccessForRequest(ctx, course.courseKey, { accessToken: input?.accessToken });
 
@@ -163,7 +163,7 @@ export const quick10Router = router({
     }))
     .mutation(async ({ ctx, input }) => {
       const { course } = courseActivityScope(input.courseKey, { requireActive: true });
-      assertNotCertificationCourse(course.courseKey);
+      assertQuick10Eligible(course.courseKey);
 
       // The one attempt store. It checks the receipt, the access and the question before it saves.
       const saved = await quizRouter.createCaller(ctx).logAttempt({
