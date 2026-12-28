@@ -16,7 +16,7 @@ const read = (path: string) => JSON.parse(readFileSync("content/" + path, "utf8"
 const hash = (s: string) => createHash("sha256").update(s).digest("hex");
 
 describe("answer choice review", () => {
-  it("limits the review to unique educational edits across the 40 flagged banks", () => {
+  it("limits the review to unique educational edits across the 44 reviewed banks", () => {
     const ids = new Set<string>();
     const banks = new Set<string>();
     for (const { bankKey, questionNum, expect: digest, set } of changes) {
@@ -33,7 +33,59 @@ describe("answer choice review", () => {
       ids.add(id);
       banks.add(bankKey);
     }
-    expect(banks.size).toBe(40);
+    expect(banks.size).toBe(44);
+    expect(ids.size).toBe(9071);
+  });
+
+  it.each([
+    ["co-water-treatment", 43],
+    ["ia-water-treatment", 39],
+    ["ms-water-treatment", 38],
+    ["vt-water-treatment", 38],
+  ] as const)("distinguishes overflow rate from weir loading in %s", (bank, n) => {
+    const source = read("us-banks/" + bank + "/questions/bank-250.json")[n - 1];
+    expect(source.questionNum).toBe(n);
+    const reviewed = reviewedExamRow(bank, n, source);
+    const index = source.options.indexOf("Water depth per hour of detention");
+    expect(index).toBeGreaterThanOrEqual(0);
+    expect(index).not.toBe(source.correctIndex);
+    const expected = [...source.options];
+    expected[index] = "Flow divided by total outlet weir length";
+    expect(reviewed.options).toEqual(expected);
+    expect(reviewed.correctIndex).toBe(source.correctIndex);
+    expect(reviewed.options[reviewed.correctIndex]).toBe("Flow per unit of basin surface area");
+    expect(reviewed.explanation).toBe(source.explanation);
+    const sql = reviewedExamRow(bank, n, { ...source, options: JSON.stringify(source.options) });
+    expect(JSON.parse(sql.options)).toEqual(expected);
+    expect(reviewedExamRow(bank, n, reviewed)).toBe(reviewed);
+  });
+
+  it("leaves the different Iowa item at the same position in the alternate bank unchanged", () => {
+    const bank = "ia-water-treatment";
+    const other = read("us-banks-v2/" + bank + "/questions/bank-500.json")[38];
+    expect(other.questionNum).toBe(39);
+    expect(applyChoiceRevision(bank, 39, other)).toBe(other);
+  });
+
+  it("scopes the shared Class II program to permit-required entry and explains the safeguards", () => {
+    const bank = "wpi-class2-wastewater-coll";
+    const source = read("exam-bank-gap-1000/wpi-class2-water-coll/additions.json")
+      .find((row: { questionNum: number }) => row.questionNum === 2602);
+    expect(source.bankKey).toBe(bank);
+    const reviewed = reviewedExamRow(bank, 2602, source);
+    expect(reviewed.question).toMatch(/permit-required manhole entry/i);
+    expect(reviewed.correctIndex).toBe(source.correctIndex);
+    expect(reviewed.options[reviewed.correctIndex]).toBe("Site assessment, entry controls and a rescue procedure");
+    for (const term of [/hazards/i, /control/i, /rescue/i, /atmospheric testing/i, /monitoring/i, /written procedures/i]) {
+      expect(reviewed.explanation).toMatch(term);
+    }
+    expect(reviewed.explanation).not.toMatch(/continuous testing during entry/i);
+    for (const us of [true, false]) expect(usStudyRows([source], bank, us)).toEqual([source]);
+    const sql = reviewedExamRow(bank, 2602, { ...source, options: JSON.stringify(source.options) });
+    expect(sql.question).toBe(reviewed.question);
+    expect(sql.explanation).toBe(reviewed.explanation);
+    expect(JSON.parse(sql.options)).toEqual(reviewed.options);
+    expect(reviewedExamRow(bank, 2602, reviewed)).toBe(reviewed);
   });
 
   it("applies a pinned revision once to both SQL and parsed choices without changing the key", () => {
