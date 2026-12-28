@@ -38,8 +38,12 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       } else {
         await expect(heading, route).toHaveCSS("color", "rgb(15, 23, 42)");
       }
-      const activeTab = page.locator(viewport.width < 720 ? ".echelon-mobile-course-tab.is-active span" : ".echelon-course-tab.is-active span");
-      if (await activeTab.count()) await expect(activeTab.first(), route).toHaveCSS("color", "rgb(255, 255, 255)");
+      const activeTab = page.locator(viewport.width <= 720 ? ".echelon-mobile-course-tab.is-active" : ".echelon-course-tab.is-active");
+      if (route === "/formulas-water1") await expect(activeTab, route).toBeVisible();
+      if (await activeTab.count()) {
+        await expect(activeTab.locator("span"), route).toHaveCSS("color", "rgb(24, 86, 196)");
+        await expect(activeTab, route).toHaveCSS("background-color", "rgb(233, 241, 255)");
+      }
     }
   });
 }
@@ -74,3 +78,26 @@ for (const width of [390, 1440]) {
     await expect(page.getByRole("button", { name: "Collapse all", exact: true })).toBeVisible();
   });
 }
+
+test("mobile study and site menus keep keyboard focus on visible controls", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/formulas-water1");
+  const more = page.getByRole("button", { name: "More study tools" });
+  await more.press("Enter");
+  const tools = page.locator(".echelon-mobile-tools-menu");
+  await expect(tools.locator('[aria-current="page"]')).toHaveText("Formulas");
+  await page.keyboard.press("Tab");
+  await expect(tools.locator("a").first()).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(tools).toHaveCount(0);
+  await expect(more).toBeFocused();
+  await more.click();
+  const menu = page.locator(".echelon-menu-button");
+  await menu.click();
+  await expect(tools).toHaveCount(0);
+  await page.keyboard.press("Tab");
+  await expect(page.locator(".echelon-mobile-menu a").first()).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeFocused();
+  await expect(page.locator(".echelon-mobile-menu")).toHaveCount(0);
+});
