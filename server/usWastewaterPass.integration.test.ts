@@ -6,6 +6,7 @@ import { eq } from "drizzle-orm";
 import Stripe from "stripe";
 import { otpSuccessDestination, purchasedCourseNavigation } from "../client/src/pages/accountAccess";
 import { productAnalyticsEvents, purchaseEmailOutbox, purchases } from "../drizzle/schema";
+import { getProductByKey } from "../shared/products";
 import { SITE_ORIGINS } from "../shared/sitePolicy";
 import { wastewaterPassHref, wastewaterPaths, wastewaterVersion } from "../shared/wastewaterPaths";
 import type { TrpcContext } from "./_core/context";
@@ -178,6 +179,7 @@ describe.skipIf(!enabled)("US wastewater individual study passes", () => {
     expect(mocks.intent).not.toHaveBeenCalled();
     await expect(course.open(ny)).rejects.toMatchObject({ code: "FORBIDDEN" });
     expect(await db.select().from(purchaseEmailOutbox)).toHaveLength(0);
+    expect(await stripe.operatorReceipts()).toEqual([]);
 
     expect(await deliver(session)).toBe(200);
     expect(await deliver(session)).toBe(200);
@@ -212,7 +214,7 @@ describe.skipIf(!enabled)("US wastewater individual study passes", () => {
     for (const body of [receipt.html, receipt.text]) {
       expect(body).toContain(tax ? "US$85.32" : "US$79.00");
       expect(body).toContain(origin + "/account");
-      expect(body).toContain("2029");
+      expect(body).toContain("February 28, 2029 at 12:34:56 UTC");
       expect(body).not.toContain("/admin/");
     }
     const links = (receipt.text as string).split(/\s+/).filter(part => part.startsWith(origin + expectedPath));
@@ -223,6 +225,49 @@ describe.skipIf(!enabled)("US wastewater individual study passes", () => {
       return link.searchParams.get("tab");
     });
     expect(new Set(receiptTabs)).toEqual(new Set(["practice", "mock", "flashcards", "notes"]));
+
+    // My Account must reconcile the single fulfilled order with the paid charge,
+    // even after the outbox has delivered and the signed webhook was replayed.
+    const orders = await stripe.operatorReceipts();
+    const title = getProductByKey(productKey)!.name;
+    expect(orders).toEqual([{
+      id: expect.any(Number), course: title, createdAt: expect.any(Date),
+      status: "paid", amount: session.amount_total, currency: "usd",
+    }]);
+    const purchaseId = orders[0]!.id;
+    expect(confirmed).toMatchObject({ receiptPurchaseId: purchaseId });
+    const readsBeforeDenial = mocks.session.mock.calls.length;
+    expect(await outsider.stripe.operatorReceipts()).toEqual([]);
+    await expect(outsider.stripe.operatorReceipt({ purchaseId })).rejects.toMatchObject({ code: "NOT_FOUND" });
+    await expect(guest.stripe.operatorReceipt({ purchaseId })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    expect(mocks.session).toHaveBeenCalledTimes(readsBeforeDenial);
+
+    async function expectPaidReceipt() {
+      // Only the receipt download expands the intent and charge. Other reads
+      // continue to return the same unexpanded session used for checkout.
+      const amount = session.amount_total;
+      mocks.session.mockResolvedValueOnce({
+        ...session, status: "complete", livemode: false,
+        payment_intent: {
+          id: session.payment_intent, status: "succeeded", livemode: false,
+          currency: "usd", amount, amount_received: amount,
+          latest_charge: {
+            id: "ch_test_ww_" + stream, payment_intent: session.payment_intent, created: paid / 1000,
+            status: "succeeded", livemode: false, paid: true, captured: true, currency: "usd",
+            amount, amount_captured: amount, refunded: false, amount_refunded: 0, disputed: false,
+            receipt_number: "WW-1234", receipt_url: null,
+          },
+        },
+      });
+      expect(await stripe.operatorReceipt({ purchaseId })).toEqual({
+        id: purchaseId, course: title, payerEmail: buyer, payerName: null, paidAt: new Date(paid),
+        receiptNumber: "WW-1234", stripeReceiptUrl: null,
+        subtotal: 7900, discount: 0, tax, total: 7900 + tax, currency: "usd",
+      });
+      expect(mocks.session).toHaveBeenLastCalledWith(session.id,
+        { expand: ["payment_intent.latest_charge"] }, expect.objectContaining({ maxNetworkRetries: 0 }));
+    }
+    await expectPaidReceipt();
 
     // A paused sale does not revoke an existing purchase. New York opens first.
     vi.stubEnv("US_WASTEWATER_RELEASE", "");
@@ -270,6 +315,10 @@ describe.skipIf(!enabled)("US wastewater individual study passes", () => {
     // A billing hold must block existing receipts and proofs immediately.
     const order = eq(purchases.stripeSessionId, session.id);
     await db.update(purchases).set({ status: "disputed" }).where(order);
+    const readsBeforeHold = mocks.session.mock.calls.length;
+    expect(await stripe.operatorReceipts()).toEqual([{ ...orders[0], status: "disputed" }]);
+    await expect(stripe.operatorReceipt({ purchaseId })).rejects.toMatchObject({ code: "NOT_FOUND" });
+    expect(mocks.session).toHaveBeenCalledTimes(readsBeforeHold);
     await expect(course.review({ ...ny, ticket: report.ticket })).rejects.toMatchObject({ code: "FORBIDDEN" });
     await expect(course.tutor({ ...ny, reference: review, messages })).rejects.toMatchObject({ code: "FORBIDDEN" });
     await expect(course.tutor({ ...ny, reference: practice, messages })).rejects.toMatchObject({ code: "FORBIDDEN" });
@@ -282,6 +331,9 @@ describe.skipIf(!enabled)("US wastewater individual study passes", () => {
     expect(await stripe.verifySession(lookup)).toMatchObject({ purchaseCurrent: false, unlockedExamTypes: [] });
     await expect(course.open(ny)).rejects.toMatchObject({ code: "FORBIDDEN" });
     await expect(course.resume({ ...ny, ticket: packet.ticket })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    // A lapsed course does not invalidate proof of the original payment.
+    expect(await stripe.operatorReceipts()).toEqual(orders);
+    await expectPaidReceipt();
     expect(await db.select().from(purchases)).toMatchObject([{ email: buyer, productKey, amountCAD: session.amount_total, accessExpiresAt: expiry }]);
     expect(await db.select().from(purchaseEmailOutbox)).toMatchObject([{ attempts: 1, status: "sent" }]);
     expect(await deliverPurchaseEmails(db, undefined, available, session.id)).toEqual({ sent: 0 });
