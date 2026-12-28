@@ -355,6 +355,9 @@ export const quizRouter = router({
       usPractice: z.literal(true).optional(),
       bankKey: z.string().min(1).max(64),
       limit: z.number().int().min(1).max(50).default(50),
+      // A resume read is a bounded intersection with today's eligible practice pool.
+      resumeIds: z.array(z.number().int().positive()).min(1).max(50)
+        .refine(ids => new Set(ids).size === ids.length, "Duplicate resume question").optional(),
       excludeIds: z.array(z.number().int().positive()).max(10000).default([]),
       module: z.string().min(1).max(255).optional(),
       topic: z.string().min(1).max(255).optional(),
@@ -381,6 +384,9 @@ export const quizRouter = router({
       if ((input.revision === "mock" && input.reviewMode !== "missed") ||
           (input.revision === "fresh" && (!input.topic || input.reviewMode !== "standard"))) {
         throw new TRPCError({ code: "BAD_REQUEST", message: "Choose a topic check or a mock review." });
+      }
+      if (input.resumeIds && (input.reviewMode !== "standard" || input.revision || input.activityTimed || input.resumeIds.length > input.limit)) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "Resume requires a bounded untimed standard practice session." });
       }
       const filters = [eq(questions.bankKey, course.questionBankKey), learnerVisibleQuestionFilter()];
       // A preview is fixed BEFORE applying filters/exclusions. Paging must never
@@ -433,9 +439,16 @@ export const quizRouter = router({
       filters.push(practiceRowEligible());
       const [counts] = await db.select({ total: sql<number>`COUNT(*)` }).from(questions).where(and(...filters));
       if (input.excludeIds.length) filters.push(notInArray(questions.questionNum, input.excludeIds));
-      const rows = await db.select(learnerQuestionColumns).from(questions).where(and(...filters))
-        .orderBy(...(identified ? [priority, sql`RAND()`] : [sql`RAND()`])).limit(input.limit + 1);
+      if (input.resumeIds) filters.push(inArray(questions.questionNum, input.resumeIds));
+      const selectRows = db.select(learnerQuestionColumns).from(questions).where(and(...filters));
+      const rows = input.resumeIds
+        ? await selectRows.limit(input.resumeIds.length)
+        : await selectRows.orderBy(...(identified ? [priority, sql`RAND()`] : [sql`RAND()`])).limit(input.limit + 1);
       const parsed = parseLearnerQuestions(rows);
+      if (input.resumeIds) {
+        const order = new Map(input.resumeIds.map((id, index) => [id, index]));
+        parsed.sort((a, b) => order.get(a.id)! - order.get(b.id)!);
+      }
       const hasMore = input.revision !== "fresh" && parsed.length > input.limit;
       // The lookahead row is not delivered, receipted or activity-tracked.
       parsed.splice(input.limit);
@@ -942,3 +955,4 @@ export const quizRouter = router({
       }
     }),
 });
+

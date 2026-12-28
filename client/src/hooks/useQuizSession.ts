@@ -28,6 +28,7 @@ import { useAttemptLogger, type QuizMode } from "@/components/QuizModeBar";
 import { DEFAULT_QUIZ_SETTINGS, type QuizSettings } from "@/components/QuizSettingsDrawer";
 import type { DBQuestion } from "@/hooks/useQuestionBank";
 import type { QcStudyScope } from "@/hooks/useQcAccess";
+import { clearPracticeResume, practiceItemSignature, practiceResumeScope, readPracticeResume, writePracticeResume, type PracticeResumeDraft, type ResumeItem } from "@/lib/practiceResume";
 import { PracticeQueue } from "@/lib/practiceQueue";
 import { usPracticeScope } from "@/lib/usPracticeScope";
 import { useLearningActivitySession } from "@/hooks/useLearningActivitySession";
@@ -77,6 +78,12 @@ interface ForwardNavigationSnapshot {
   confirmed: boolean;
   showSteps: boolean;
   tutorOpen: boolean;
+}
+
+// Persist references and choices only. Paid content and attempt tokens must be
+// issued again by the server under the current access decision.
+function checkpointItem(question: DBQuestion, selected: number | null, confidence: number | null, confirmed: boolean): ResumeItem {
+  return { id: question.id, selected, confidence, confirmed, signature: practiceItemSignature(question) };
 }
 
 export type QcPracticeScope = QcStudyScope & { onLocked?: () => void; onUnlocked?: () => void; fixedPreview?: boolean };
@@ -398,7 +405,10 @@ export function useQuizSession({
     useState<QuizSettings>(DEFAULT_QUIZ_SETTINGS);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [activityTracking, setActivityTracking] = useState<AssessmentActivityCapability | null>(null);
-  const actorKey = useStablePracticeActorKey(examType);
+  // Use the existing identity observer: a background nav recheck should not
+  // discard the anonymous tab's active question or classify loading as signed out.
+  const settledAnonymous = useRef(false);
+  const actorKey = useStablePracticeActorKey(examType, settledAnonymous);
   const { observeFor: enqueueObservation, retry: retryActivity } = useAssessmentActivity(qcPaused ? null : activityTracking, actorKey);
   // Exact-capability writes use the shared same-actor durable worker, including
   // late canonical acknowledgments and terminal Back/Next review.
@@ -426,17 +436,43 @@ export function useQuizSession({
       enqueueObservation(page.cap, { action: complete ? "completed" : "abandoned" });
     }
   }, [enqueueObservation, canAct]);
-  const previousScope = useRef({ actorKey, usPractice });
+  const authorized = qcScope ? !!qcScope.owner : accessData?.hasAccess;
+  // Unknown, expired and cross-account grants cannot inherit a paid draft.
+  const resumeContext = quizMode === "standard" && !revisionFocus && !revisionSkill && !quizSettings.timedMode && !qcPaused &&
+    (freeCourse || typeof authorized === "boolean") &&
+    (actorKey !== "unverified" || (settledAnonymous.current && (freeCourse || authorized === false))) ?
+    JSON.stringify([examType, actorKey, !!usPractice, freeCourse ? "free" : authorized ? "paid" : "preview",
+      selectedModule, selectedTopic, calcOnly, quizSettings.difficulty, quizSettings.sessionSize,
+      revisionFocus, revisionSkill, !!qcScope?.fixedPreview]) : null;
+  type ResumeOwner = { key: string; context: string; generation: number; ready: boolean };
+  const resumeOwner = useRef<ResumeOwner | null>(null);
+  const resumeFailed = useRef(false);
+  const forgetDraft = useCallback(() => {
+    if (resumeOwner.current) clearPracticeResume(resumeOwner.current.key);
+    resumeOwner.current = null;
+    resumeFailed.current = false;
+  }, []);
+  const resumeInitialized = useRef(false);
+  const previousScope = useRef({ actorKey, examType, usPractice, authorized });
   useEffect(() => {
     // Do not carry an old answer or Back target across a market switch.
-    if (qcScope || (previousScope.current.actorKey === actorKey && previousScope.current.usPractice === usPractice)) return;
-    previousScope.current = { actorKey, usPractice };
+    if (qcScope || (previousScope.current.actorKey === actorKey && previousScope.current.examType === examType && previousScope.current.usPractice === usPractice && previousScope.current.authorized === authorized)) return;
+    previousScope.current = { actorKey, examType, usPractice, authorized };
+    setCurrent(null);
+    setConfirmed(false);
+    setSelectedState(null);
+    setConfidenceState(null);
+    setTrialDone(false);
+    if (freeCourse) {
+      resumeInitialized.current = false;
+      setInitialized(false);
+    }
     setHistory([]);
     setUsedIds(new Set());
     clearForwardNavigation();
     observedPages.current.clear();
     setActivityTracking(null);
-  }, [actorKey, usPractice, clearForwardNavigation, qcScope]);
+  }, [actorKey, examType, usPractice, authorized, freeCourse, clearForwardNavigation, qcScope]);
   const questionTracking = (current as (DBQuestion & { activityTracking?: AssessmentActivityCapability }) | null)?.activityTracking;
   const ownsActivityItem = Boolean(questionTracking?.tracking);
   useEffect(() => { setActivityTracking(questionTracking?.tracking ? questionTracking : null); }, [questionTracking]);
@@ -639,7 +675,7 @@ export function useQuizSession({
   const [questionStatus, setQuestionStatus] = useState<"loading" | "error" | "empty" | undefined>(freeCourse ? undefined : "loading");
   const [questionError, setQuestionError] = useState("");
   const [availableQuestionCount, setAvailableQuestionCount] = useState(allQuestions.length);
-  const visited = useMemo(() => new Set<number>(), [usPractice]);
+  const visited = useMemo(() => new Set<number>(), [examType, usPractice, actorKey, authorized]);
   // An unfilled QC replacement inherits only evidence of a drain for the
   // same configuration, never the retired queue or its rows.
   const drainedQcGeneration = useRef<number | null>(null);
@@ -657,9 +693,10 @@ export function useQuizSession({
     revisionSkill,
     revision,
     actorKey: qcScope ? undefined : actorKey,
+    effectiveTier: qcScope ? undefined : authorized,
     timed: quizSettings.timedMode,
     accessToken: qcScope ? undefined : storedAccessTokenForAccess ?? null,
-  }), [examType, usPractice, selectedModule, selectedTopic, calcOnly, quizSettings.difficulty, quizSettings.timedMode, quizMode, revisionFocus, revisionSkill, revision, actorKey, storedAccessTokenForAccess, qcScope]);
+  }), [examType, usPractice, selectedModule, selectedTopic, calcOnly, quizSettings.difficulty, quizSettings.timedMode, quizMode, revisionFocus, revisionSkill, revision, actorKey, authorized, storedAccessTokenForAccess, qcScope]);
   const practiceQueueScope = qcScope ? JSON.stringify([queueConfig, qcScope.key, qcPaused, actorKey]) : queueConfig;
   const logAttemptFn = useAttemptLogger(examType, quizMode, practiceQueueScope);
   const observeAcknowledgedFinish = useCallback(() => {
@@ -727,6 +764,8 @@ export function useQuizSession({
     } else if (page.locked === false) {
       setTrialUnlockedState(true);
       setTrialUnlocked();
+    } else if (page.locked === true) {
+      setTrialUnlockedState(false);
     }
     if (shouldClearLockedPreviewFilters({
       pageLocked: page.locked === true,
@@ -743,8 +782,9 @@ export function useQuizSession({
   const activeQueue = useRef(queue);
   activeQueue.current = queue;
   const retireActivity = useCallback(() => {
+    forgetDraft();
     observeAcknowledgedFinish();
-  }, [observeAcknowledgedFinish]);
+  }, [forgetDraft, observeAcknowledgedFinish]);
   // A delayed answer belongs to its original queue and mounted session only.
   useEffect(() => cancelTimedAdvance, [queue, cancelTimedAdvance]);
   const fetching = useRef<PracticeQueue<DBQuestion> | null>(null);
@@ -757,6 +797,7 @@ export function useQuizSession({
       const next = await queue.take(pool => qcScope && (!qcScope.isCurrent() || queue !== activeQueue.current) ? null : getAdaptiveNext(history, pool, trialUnlocked));
       if (!shouldApplyPracticeQueueResult(queue, activeQueue.current) || (qcScope && !qcScope.isCurrent())) return;
       if (qcScope) drainedQcGeneration.current = null; // This live queue now has its own result.
+      if (resumeOwner.current?.generation === practiceQueueGeneration) resumeOwner.current.ready = true;
       setAvailableQuestionCount(queue.total);
       setCurrent(next);
       clearUI();
@@ -766,6 +807,7 @@ export function useQuizSession({
       const completed = !next && request === "advance" && history.length > 0;
       setQuestionStatus(next || completed ? undefined : "empty");
       if (completed) {
+        forgetDraft();
         observeAcknowledgedFinish();
         trackQuizCompleted(history, "pool_exhausted");
       }
@@ -774,39 +816,135 @@ export function useQuizSession({
       setQuestionError(error instanceof Error ? error.message : "Questions could not be loaded.");
       setQuestionStatus("error");
     } finally { if (fetching.current === queue) fetching.current = null; }
-  }, [queue, history, trialUnlocked, clearUI, trackQuizCompleted, clearForwardNavigation, observeAcknowledgedFinish, qcScope]);
+  }, [queue, history, trialUnlocked, clearUI, trackQuizCompleted, clearForwardNavigation, observeAcknowledgedFinish, qcScope, practiceQueueGeneration, forgetDraft]);
   const requestNextRef = useRef(requestNext);
   requestNextRef.current = requestNext;
+  // Rehydrate the visible question, review stack, and answered rows together.
+  // Never invoke handleConfirm/logAttempt: these answers have already been recorded.
+  const restoreView = (draft: PracticeResumeDraft, questions: DBQuestion[]) => {
+    const rows = new Map(questions.map(q => [q.id, q]));
+    const items = [...draft.history, draft.current, ...draft.forward];
+    if (draft.history.length > configuredSessionSize ||
+        !items.every(item => {
+          const q = rows.get(item.id);
+          return q && practiceItemSignature(q) === item.signature &&
+            (item.selected === null || (item.selected >= 0 && item.selected < q.options.length));
+        })) return false;
+    const ids = new Set(draft.history.map(i => i.id));
+    if (ids.size !== draft.history.length || !draft.history.every(i => i.confirmed) ||
+        ![draft.current, ...draft.forward].every(i => i.confirmed === ids.has(i.id)) ||
+        (draft.history.length >= configuredSessionSize && !draft.current.confirmed)) return false;
+    const prior = draft.history.map(i => createHistoryEntry(rows.get(i.id)!, i.selected, i.confidence));
+    const q = draft.current;
+    registerQuestions(questions);
+    for (const item of items) seen.add(item.id);
+    setHistory(prior);
+    setUsedIds(ids);
+    setCurrent(rows.get(q.id)!);
+    setSelectedState(q.selected);
+    setConfidenceState(q.confidence);
+    setConfirmed(q.confirmed);
+    setTrialDone(!freeCourse && authorized === false && prior.length >= configuredSessionSize);
+    setShowSteps(false);
+    setTutorOpenState(false);
+    forwardNavigationRef.current = draft.forward.map(i => ({
+      question: rows.get(i.id)!, selected: i.selected, confidence: i.confidence,
+      confirmed: i.confirmed, showSteps: false, tutorOpen: false,
+    }));
+    analyticsStartedRef.current = true;
+    analyticsCompletedRef.current = prior.length >= configuredSessionSize;
+    setQuestionStatus(undefined);
+    setQuestionError("");
+    return true;
+  };
+  const restoreViewRef = useRef(restoreView);
+  restoreViewRef.current = restoreView;
+  const liveContext = useRef(resumeContext);
+  liveContext.current = resumeContext;
   const lastSetup = useRef<number | null>(null);
   const view = useRef({ hasQuestion: !!current, questionStatus });
   view.current = { hasQuestion: !!current, questionStatus };
   useEffect(() => {
     if (!queue) return;
-    const resume = !!qcScope && lastSetup.current === practiceQueueGeneration;
+    const resume = !!qcScope && lastSetup.current === practiceQueueGeneration &&
+      (!resumeContext || (resumeOwner.current?.ready && resumeOwner.current.context === resumeContext));
     lastSetup.current = practiceQueueGeneration;
     activeQueue.current = queue;
+    let cancelled = false;
+    const currentSetup = () => !cancelled && activeQueue.current === queue && liveContext.current === resumeContext;
     setInitialized(true);
     if (!resume) {
       setActivityTracking(null);
       setCurrent(null);
       clearForwardNavigation();
-      void requestNextRef.current("first");
+      resumeOwner.current = null;
+      resumeFailed.current = false;
+      setQuestionStatus("loading");
+      const start = async () => {
+        if (!resumeContext) { void requestNextRef.current("first"); return; }
+        const key = await practiceResumeScope(resumeContext, actorKey !== "unverified");
+        if (!currentSetup()) return;
+        if (key) {
+          const owner = { key, context: resumeContext, generation: practiceQueueGeneration, ready: false };
+          resumeOwner.current = owner;
+          const draft = readPracticeResume(key);
+          if (draft) {
+            const ids = [...new Set([...draft.history, draft.current, ...draft.forward].map(i => i.id))];
+            const rows: DBQuestion[] = [];
+            let total = 0;
+            try {
+              for (let offset = 0; offset < ids.length; offset += 50) {
+                const batch = ids.slice(offset, offset + 50);
+                const page = await withPracticeQuestionTimeout(fetchRef.current({ bankKey: examType,
+                  module: selectedModule ?? undefined, topic: selectedTopic ?? undefined, calcOnly,
+                  ...(usPractice && { usPractice }), difficulty: quizSettings.difficulty,
+                  reviewMode: "standard", excludeIds: [], resumeIds: batch, limit: batch.length,
+                  accessToken: storedAccessTokenForAccess, activityTimed: false }));
+                if (!currentSetup() || (qcScope && !qcScope.isCurrent())) return;
+                if (page.locked !== !authorized || page.questions.length !== batch.length ||
+                    !page.questions.every((question, i) => question.id === batch[i])) break;
+                rows.push(...page.questions);
+                total = page.total;
+              }
+              if (rows.length === ids.length && restoreViewRef.current(draft, rows)) {
+                setAvailableQuestionCount(total);
+                owner.ready = true;
+                return;
+              }
+              // A withdrawn/changed item or changed access invalidates the whole
+              // draft. Do not replay a stale answer against replacement content.
+              clearPracticeResume(key);
+            } catch {
+              if (!currentSetup()) return;
+              resumeFailed.current = true;
+              setQuestionError("Your practice could not be restored. Retry to keep your place.");
+              setQuestionStatus("error");
+              return;
+            }
+          }
+        }
+        void requestNextRef.current("first");
+      };
+      void start();
     } else if (view.current.questionStatus === "loading") {
       if (view.current.hasQuestion) setQuestionStatus(undefined);
       else void requestNextRef.current("first");
     }
     return () => {
+      cancelled = true;
       // Snapshot the actual queue (including any completed background fill).
       // Another recheck of an untouched replacement must not erase this fact.
       if (qcScope && queue.exhausted && queue.size === 0) drainedQcGeneration.current = practiceQueueGeneration;
       observeAcknowledgedFinish();
       if (activeQueue.current === queue) activeQueue.current = null;
     };
-  }, [queue, clearForwardNavigation, observeAcknowledgedFinish, qcScope, practiceQueueGeneration]);
+  }, [queue, clearForwardNavigation, observeAcknowledgedFinish, qcScope, practiceQueueGeneration, resumeContext, actorKey,
+    authorized, examType, selectedModule, selectedTopic, calcOnly, usPractice, quizSettings.difficulty, storedAccessTokenForAccess]);
 
   // ── Initialize (call once when allQuestions loads) ──────────────────────────
   const initialize = useCallback(() => {
-    if (!freeCourse || initialized || allQuestions.length === 0) return;
+    if (!freeCourse || initialized || allQuestions.length === 0 || resumeInitialized.current) return;
+    resumeInitialized.current = true;
     // Prefer medium/hard for trial phase
     const trialPool = allQuestions.filter(
       (q) => q.difficulty === "medium" || q.difficulty === "hard",
@@ -814,7 +952,35 @@ export function useQuizSession({
     const startPool = trialPool.length >= 15 ? trialPool : allQuestions;
     setCurrent(pickRandom(startPool));
     setInitialized(true);
-  }, [initialized, allQuestions]);
+  }, [freeCourse, initialized, allQuestions]);
+
+  const freeQuestionsRef = useRef(allQuestions);
+  freeQuestionsRef.current = allQuestions;
+  const freeBankReady = freeCourse && initialized && allQuestions.length > 0;
+  useEffect(() => {
+    if (!freeBankReady || !resumeContext) return;
+    let cancelled = false;
+    void (async () => {
+      const key = await practiceResumeScope(resumeContext, actorKey !== "unverified");
+      if (!key || cancelled || liveContext.current !== resumeContext) return;
+      const owner = { key, context: resumeContext, generation: practiceQueueGeneration, ready: true };
+      const draft = readPracticeResume(key);
+      if (draft && !restoreViewRef.current(draft, freeQuestionsRef.current)) clearPracticeResume(key);
+      resumeOwner.current = owner;
+    })();
+    return () => { cancelled = true; };
+  }, [freeBankReady, resumeContext, actorKey, practiceQueueGeneration]);
+
+  useEffect(() => {
+    const owner = resumeOwner.current;
+    if (!owner?.ready || owner.generation !== practiceQueueGeneration || owner.context !== resumeContext ||
+        !current || questionStatus || (!history.length && selected === null && !confirmed)) return;
+    writePracticeResume(owner.key, {
+      history: history.map(h => checkpointItem(h.questionObj, h.selectedOption, h.confidence, true)),
+      current: checkpointItem(current, selected, confidence, confirmed),
+      forward: forwardNavigationRef.current.map(f => checkpointItem(f.question, f.selected, f.confidence, f.confirmed)),
+    });
+  }, [practiceQueueGeneration, resumeContext, current, history, selected, confidence, confirmed, questionStatus]);
 
   useEffect(() => {
     if (!canAct() || !initialized || !current || analyticsStartedRef.current) return;
@@ -938,6 +1104,7 @@ export function useQuizSession({
     if (trialUnlocked && quizMode === "standard" && history.length >= sessionSize) {
       observeAcknowledgedFinish();
       trackQuizCompleted(history, "session_limit");
+      forgetDraft();
       setCurrent(null);
       return;
     }
@@ -960,6 +1127,7 @@ export function useQuizSession({
         // Truly exhausted (very small bank + long session) — end session cleanly
         observeAcknowledgedFinish();
         trackQuizCompleted(history, "pool_exhausted");
+        forgetDraft();
         setCurrent(null);
         return;
       }
@@ -967,7 +1135,7 @@ export function useQuizSession({
     setCurrent(next);
     clearUI();
     clearForwardNavigation();
-  }, [history, pool, allQuestions, selectedModule, calcOnly, trialUnlocked, quizMode, sessionSize, clearUI, trackQuizCompleted, queue, requestNext, cancelTimedAdvance, clearForwardNavigation, observeAcknowledgedFinish, ownsActivityItem, observe]);
+  }, [history, pool, allQuestions, selectedModule, calcOnly, trialUnlocked, quizMode, sessionSize, clearUI, trackQuizCompleted, queue, requestNext, cancelTimedAdvance, clearForwardNavigation, observeAcknowledgedFinish, ownsActivityItem, observe, forgetDraft]);
 
   // ── Back (view an earlier delivered question without changing saved answers) ─
   const goBack = useCallback(() => {
@@ -1234,6 +1402,7 @@ export function useQuizSession({
     missedCount,
     questionStatus, questionError, retryQuestions: guard(() => {
       void retryActivity();
+      if (resumeFailed.current) { setRevision(v => v + 1); return; }
       void requestNext(current && confirmed ? "advance" : "first");
     }),
     availableQuestionCount: freeCourse ? allQuestions.length : availableQuestionCount,
@@ -1268,3 +1437,4 @@ export function useQuizSession({
     examType,
   };
 }
+

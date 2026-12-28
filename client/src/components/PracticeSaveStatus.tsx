@@ -32,15 +32,17 @@ export function useVerifiedPracticeSaveScope(courseKey: string): PracticeSaveSco
  * Initial loading/errors never establish an identity; logout/account changes
  * retire the prior queue as soon as their authoritative result settles.
  */
-export function useStablePracticeActorKey(courseKey: string): string {
+export function useStablePracticeActorKey(courseKey: string, anonymous?: { current: boolean }): string {
   const oauth = trpc.auth.me.useQuery(undefined, { retry: false });
   const email = trpc.dashboardAuth.me.useQuery(undefined, { retry: false });
   const settled = useRef("unverified");
   if (oauth.isError || email.isError || oauth.isLoading || email.isLoading) {
     settled.current = "unverified";
+    if (anonymous) anonymous.current = false;
   } else if (!oauth.isFetching && !email.isFetching) {
     const identity = oauth.data ? `user:${oauth.data.id}` : email.data?.email?.trim().toLowerCase();
     const course = resolveCourseKey(courseKey);
+    if (anonymous) anonymous.current = !!course && oauth.data === null && email.data !== undefined && !identity;
     settled.current = identity && course ? JSON.stringify({ identity, courseKey: course.courseKey }) : "unverified";
   }
   return settled.current;
@@ -105,3 +107,4 @@ export default function PracticeSaveStatus({ courseKey }: { courseKey?: string }
     })}
   </div>;
 }
+
