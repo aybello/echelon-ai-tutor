@@ -69,7 +69,8 @@ function MarketComparison({ currency, markets, days, unmatched, parseSpend, form
       that submitted a course quiz answer. Preview signups count new email addresses saved for a study plan.
       {currency === "usd" && " Free study guide exercises are excluded."}</p>
     <p>Orders include matched individual {code} purchases. New buyers made their first eligible purchase in this period.
-      Each link identifies its target market. Visitors may live elsewhere. Earlier visits, missing tags and opt-outs can leave sales unmatched.
+      The last tagged visit in the same tab determines credit. Each link identifies its target market. Visitors may live elsewhere.
+      Missing tags and opt-outs can leave sales unmatched. Echelon does not send these events to Meta.
       Returns use matched sales only. A dash means the return is unknown.</p>
     <p id={help}>To compare ROAS, enter each market’s total spend for the complete UTC days from {days[0]} through {days.at(-1)}.{" "}
       {currency === "usd" && "Enter spend in USD, converting any CAD charges first. "}

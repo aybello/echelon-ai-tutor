@@ -37,6 +37,44 @@ beforeEach(() => {
   mocks.track.mockResolvedValue(undefined);
 });
 
+it.each([
+  ["echeloninstitute.ca", "ottawa-class2", "class3-water", "cad"],
+  ["echelonpass.com", "us-tx-operators", "wpi-class3-water", "usd"],
+])("keeps signed-in admin checks out of Meta conversions on %s", async (host, metaAd, productKey, currency) => {
+  const client = stripeRouter.createCaller({
+    user: { role: "admin", id: 7, email: "review@example.test" }, studentEmail: null,
+    req: { headers: { host, origin: "https://" + host, "x-echelon-activity": "allowed" }, protocol: "https" },
+    res: {},
+  } as unknown as TrpcContext);
+  await client.createCheckoutSession({
+    productKey, ...(currency === "cad" ? { province: "ON" as const } : { studyState: "TX" }),
+    analyticsContext: { source: "campaign", channel: "meta", device: "mobile", province: "unknown",
+      surface: "pricing", metaAd },
+  });
+  const params = mocks.create.mock.calls[0][0];
+  expect(params.line_items[0].price_data.currency).toBe(currency);
+  expect(params.metadata.analytics_meta_ad).toBeUndefined();
+  expect(params.metadata.analytics_channel).toBe("unknown");
+});
+
+it.each([
+  {}, { "x-echelon-activity": "denied" },
+  { "x-echelon-activity": "allowed", dnt: "1" }, { "x-echelon-activity": "allowed", "sec-gpc": "1" },
+])("respects measurement preferences for legacy Meta links %j", async headers => {
+  const host = "echelonpass.com";
+  const client = stripeRouter.createCaller({
+    user: null, studentEmail: null,
+    req: { headers: { host, origin: "https://" + host, ...headers }, protocol: "https" }, res: {},
+  } as unknown as TrpcContext);
+  await client.createCheckoutSession({
+    productKey: "wpi-class3-water", studyState: "NY",
+    utmSource: "meta", utmMedium: "paid_social", utmCampaign: "ny_ww_treatment",
+  });
+  expect(mocks.create.mock.calls[0][0].metadata).toMatchObject({
+    analytics_channel: "unknown", utm_source: "", utm_medium: "", utm_campaign: "",
+  });
+});
+
 describe("Canadian individual campaign attribution", () => {
   it.each([
     ["allowed", "meta", "ottawa-class2", "ottawa-class2"],
@@ -61,7 +99,8 @@ describe("Canadian individual campaign attribution", () => {
     expect(params.line_items[0].price_data.unit_amount).toBe(ALL_PRODUCTS.find(p => p.key === "class3-water")!.priceCAD);
     expect(params.metadata.analytics_meta_ad).toBe(expected);
     expect(paymentDimensions(params.metadata)).toEqual({
-      market: "CA", region: "CA-ON", channel, ...(expected ? { metaAd: expected } : {}),
+      market: "CA", region: "CA-ON", channel: preference === "allowed" ? channel : "unknown",
+      ...(expected ? { metaAd: expected } : {}),
     });
   });
 });
@@ -92,7 +131,8 @@ describe("US individual campaign attribution", () => {
     expect(params.metadata).toMatchObject({ checkout_site: "US", analytics_market: "US" });
     expect(params.metadata.analytics_meta_ad).toBe(expected);
     expect(paymentDimensions(params.metadata)).toEqual({
-      market: "US", channel, region: "US-TX", ...(expected ? { metaAd: expected } : {}),
+      market: "US", channel: preference === "allowed" ? channel : "unknown", region: "US-TX",
+      ...(expected ? { metaAd: expected } : {}),
     });
   });
 });

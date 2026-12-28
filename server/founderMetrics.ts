@@ -7,7 +7,7 @@ import { ALL_PRODUCTS } from "../shared/products";
 import { getInternalBuyerEmails, isInternalBuyerEmail, isRealRevenueRow } from "../shared/revenueReporting";
 import { hashAnalyticsEmail } from "./analytics";
 import type { getDb } from "./db";
-import { checkoutHash } from "./marketingDimensions";
+import { checkoutHash, savedMetaAttribution } from "./marketingDimensions";
 import { paidCourseColumns, paidCourseStarts, readPaidCourseEvidence } from "./paidCourseActivation";
 import { purchaseReadCurrency } from "./purchaseCurrencySql";
 import { isPersonalCoursePayment } from "./stripe/operatorReceipt";
@@ -17,6 +17,7 @@ type Outcome = typeof examOutcomes.$inferSelect;
 type Review = Pick<typeof examOutcomeReviews.$inferSelect, "decision" | "revision" | "id">;
 type Spend = Pick<typeof acquisitionSpend.$inferSelect, "channel" | "currency" | "day" | "cents" | "version">;
 type Payment = Parameters<typeof paidCourseStarts>[0][number] & {
+  utmSource?: string | null; utmMedium?: string | null; utmCampaign?: string | null;
   currency: "cad" | "usd"; purchaseRank: number | null; referralSource: string | null;
   receiptState: string | null; receiptSite: string | null; province: string | null;
 };
@@ -90,11 +91,15 @@ function checkoutMatcher(events: ReportEvent[], since: Date, now: Date) {
   const completed = new Map<string, { event: ReportEvent; meta: Record<string, unknown> }>();
   const conflicts = new Set<string>();
   for (const event of events) {
-    if (event.eventName !== "checkout_completed" || event.occurredAt < since || event.occurredAt > now ||
-      !event.productKey || !products.has(event.productKey) || (event.emailHash && internal.has(event.emailHash))) continue;
+    if (event.eventName !== "checkout_completed" || event.occurredAt < since || event.occurredAt > now) continue;
     const meta = dimensions(event);
     const hash = meta.checkoutHash;
-    if (typeof hash === "string" && !(meta.subscriptionType === "organization" && meta.paymentStatus === "paid")) {
+    if (typeof hash === "string") {
+      if (!event.productKey || !products.has(event.productKey) || (event.emailHash && internal.has(event.emailHash))
+        || meta.subscriptionType === "organization") {
+        conflicts.add(hash);
+        continue;
+      }
       const prior = completed.get(hash);
       if (prior && (prior.event.emailHash !== event.emailHash || prior.event.productKey !== event.productKey ||
         ["channel","market","region","amountCents","currency"].some(key => prior.meta[key] !== meta[key]))) {
@@ -108,10 +113,17 @@ function checkoutMatcher(events: ReportEvent[], since: Date, now: Date) {
   }
   return (order: Payment): Record<string, unknown> => {
     const hash = checkoutHash(order.stripeSessionId);
-    const match = conflicts.has(hash) ? undefined : completed.get(hash);
-    return match && match.event.emailHash === hashAnalyticsEmail(order.email)
-      && match.event.productKey === order.productKey && match.meta.currency === order.currency
-      && match.meta.amountCents === order.amountCAD ? match.meta : {};
+    if (conflicts.has(hash)) return {};
+    const match = completed.get(hash);
+    const saved = savedMetaAttribution(order);
+    // Only recover missing telemetry. Never override a conflicting completion
+    // or infer a purchase from an earlier visit or checkout start.
+    if (!match) return saved ?? {};
+    if (match.event.emailHash !== hashAnalyticsEmail(order.email) || match.event.productKey !== order.productKey ||
+      match.meta.currency !== order.currency || match.meta.amountCents !== order.amountCAD) return {};
+    if (saved && (match.meta.channel !== saved.channel || match.meta.market !== saved.market)) return {};
+    if (saved && match.meta.metaAd !== saved.metaAd) return { ...match.meta, metaAd: undefined };
+    return match.meta;
   };
 }
 
@@ -273,7 +285,7 @@ export function founderSales(orders: Payment[], evidence: Parameters<typeof paid
   for (const order of orders) {
     const hash = checkoutHash(order.stripeSessionId);
     // A recorded paid order closes an observed checkout even if telemetry was
-    // lost or the order was later refunded. Neither event creates attribution.
+    // lost or the order was later refunded. A checkout start never earns credit.
     if (order.createdAt <= now && order.stripeSessionId.startsWith("cs_live_") && isPersonalCoursePayment(order)) {
       if (isInternalBuyerEmail(order.email)) starts.delete(hash);
       else paid.add(hash);
@@ -370,6 +382,7 @@ export async function readFounderReport(db: Db, days: number, now = new Date()) 
   }).from(examOutcomeReviews).groupBy(examOutcomeReviews.outcomeId).as("mostRecentReview");
   const [orders, evidence, events, spend, outcomes, flex] = await Promise.all([
     db.select({ ...paidCourseColumns, currency: purchaseReadCurrency, purchaseRank: ranked.purchaseRank,
+      utmSource: purchases.utmSource, utmMedium: purchases.utmMedium, utmCampaign: purchases.utmCampaign,
       referralSource: purchases.referralSource, province: purchases.province,
       receiptState: sql<string | null>`CASE WHEN JSON_VALID(${purchaseEmailOutbox.payload}) THEN JSON_UNQUOTE(JSON_EXTRACT(${purchaseEmailOutbox.payload}, '$.checkoutState')) END`,
       receiptSite: sql<string | null>`CASE WHEN JSON_VALID(${purchaseEmailOutbox.payload}) THEN JSON_UNQUOTE(JSON_EXTRACT(${purchaseEmailOutbox.payload}, '$.checkoutSite')) END`,

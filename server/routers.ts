@@ -474,7 +474,7 @@ export const appRouter = router({
             // Records which course earned the lead, so follow-up is targeted.
             source,
           });
-          await recordMetaPreviewSignup(ctx.req, input.metaAd, email);
+          if (ctx.user?.role !== "admin") await recordMetaPreviewSignup(ctx.req, input.metaAd, email);
           await notifyOwner({
             title: "Preview study plan requested",
             content: input.stage === "in_preview"

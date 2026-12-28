@@ -181,14 +181,10 @@ export async function trackEvent(
       ...payload,
       extra: payload.extra ? { ...payload.extra } : undefined,
     };
-    // Browser IDs are never emitted to application logs.
+    // Keep browser identifiers and buyer addresses out of application logs.
     delete payload.anonymousId;
     delete payload.identityHash;
-    // Mask email before logging — applies to every caller without requiring
-    // each call site to remember to redact. Pattern: abc@example.com → abc***@example.com
-    if (payload.email) {
-      payload.email = payload.email.replace(/(^.{3}).+@/, '$1***@');
-    }
+    delete payload.email;
     // Structured log line — parseable by any log aggregator
     console.log(`[analytics] ${JSON.stringify(payload)}`);
     await persistAnalyticsEvent(persistedPayload);

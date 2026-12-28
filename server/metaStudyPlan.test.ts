@@ -24,10 +24,10 @@ const input = {
   email: "learner@example.test", productKey: "oit", stage: "in_preview" as const, metaAd: "ottawa-class2",
   score: 80, correct: 4, total: 5, weakTopics: ["Math"],
 };
-function api(preference = "allowed", host = "echeloninstitute.ca") {
+function api(preference = "allowed", host = "echeloninstitute.ca", admin = false) {
   return appRouter.createCaller({
     req: { headers: { host, "x-echelon-activity": preference } },
-    res: {}, user: null, studentEmail: null,
+    res: {}, user: admin ? { role: "admin", id: 7 } : null, studentEmail: null,
   } as unknown as TrpcContext).trial;
 }
 
@@ -35,6 +35,15 @@ beforeEach(() => {
   vi.clearAllMocks();
   fake.lookup.mockResolvedValue([]);
   for (const effect of [fake.insert, fake.persist, fake.notify, fake.mail]) effect.mockResolvedValue(undefined);
+});
+
+it.each([
+  ["echeloninstitute.ca", "ottawa-class2", "oit"],
+  ["echelonpass.com", "us-tx-operators", "tx-water-c"],
+])("delivers an admin's test plan on %s without claiming a new campaign signup", async (host, metaAd, productKey) => {
+  await api("allowed", host, true).studyPlan({ ...input, metaAd, productKey });
+  expect(fake.mail).toHaveBeenCalledOnce();
+  expect(fake.persist).not.toHaveBeenCalled();
 });
 
 it("records a new preview email only after it is saved and never counts the same lead again", async () => {

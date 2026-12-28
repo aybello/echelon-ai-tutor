@@ -16,6 +16,7 @@ import { isNovaScotiaCheckoutAllowed } from "@shared/novaScotiaPreparation";
 import { readIndividualCheckoutContext } from "@/lib/checkoutJurisdiction";
 import { learnerActivityPreference } from "@/lib/learnerActivityPreference";
 import USCourseFit from "./USCourseFit";
+import { paidChannel } from "@shared/marketingDimensions";
 import "./UsCoursePurchase.css";
 
 // Only the four NY launch links can replace the generic catalogue source.
@@ -28,7 +29,7 @@ function launchCampaign(stream: WastewaterStream) {
   if (exact("utm_source", "google") && exact("utm_medium", "cpc")) {
     return { utmSource: "google", utmMedium: "cpc", utmCampaign };
   }
-  if (exact("utm_source", "meta") && exact("utm_medium", "paid_social")) {
+  if (exact("utm_source", "meta") && exact("utm_medium", "paid_social") && paidChannel(params) === "meta") {
     return { utmSource: "meta", utmMedium: "paid_social", utmCampaign };
   }
 }

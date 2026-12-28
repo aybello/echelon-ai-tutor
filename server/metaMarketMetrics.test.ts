@@ -1,8 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { metaMarkets, usMetaMarkets } from "../shared/metaCampaigns";
+import { metaAdEntry, metaMarkets, usMetaLink, usMetaMarkets } from "../shared/metaCampaigns";
+import { paidChannel } from "../shared/marketingDimensions";
 import { hashAnalyticsAnonymousId, hashAnalyticsEmail } from "./analytics";
 import { founderSales, reportingWindow } from "./founderMetrics";
-import { checkoutHash } from "./marketingDimensions";
+import { asPaymentMetadata, checkoutDimensions, checkoutHash, metaPurchaseFields, paymentDimensions } from "./marketingDimensions";
 
 vi.mock("./db", () => ({ getDb: vi.fn() }));
 afterEach(() => vi.unstubAllEnvs());
@@ -14,6 +15,7 @@ const window = reportingWindow(7, now);
 const email = "learner@example.test";
 const browser = hashAnalyticsAnonymousId("browser-a");
 const tag = { channel: "meta", metaAd: "calgary-levels" };
+const saved = { utmSource: "meta", utmMedium: "paid_social", utmCampaign: "ei.meta.v1:calgary-levels" };
 const zero = { visitors: 0, practiceStarts: 0, signups: 0, orders: 0, revenueCents: 0, newCustomers: 0 };
 
 function activity(eventName: string, metaAd = tag.metaAd, market?: string): Event {
@@ -48,7 +50,60 @@ function report(events: Event[], orders: Order[] = []) {
   return founderSales(orders, [], events, [], window, now);
 }
 
+it.each([
+  ["CA", "https://echeloninstitute.ca/class2-ww?utm_source=meta&utm_medium=paid_social&utm_campaign=ottawa_wwt2&utm_content=ropec_class2", "ottawa"],
+  ["US", usMetaLink("US-NC")!, "US-NC"],
+  ["US", usMetaLink("US")!, "US"],
+] as const)("credits one order from a reviewed %s link with and without completion events (%s)", (market, href, target) => {
+  const url = new URL(href);
+  url.searchParams.set("fbclid", "discard-this");
+  const channel = paidChannel(url.searchParams);
+  const metaAd = metaAdEntry(url.searchParams, url.pathname, market);
+  const metadata = {
+    ...asPaymentMetadata(checkoutDimensions(market, { channel, metaAd })),
+    ...(market === "US" ? { checkout_site: "US" } : {}),
+  };
+  const currency = market === "US" ? "usd" : "cad";
+  const fields = metaPurchaseFields({ id: "cs_live_sample_1", payment_status: "paid", amount_total: 4900, currency, metadata });
+  const row = order(1, {
+    ...fields, currency, receiptSite: market, productKey: market === "US" ? "ca-water-treatment-t1" : "oit",
+  });
+  const event = completed(row, paymentDimensions(metadata));
+  for (const events of [[], [event], [event, event]]) {
+    const result = report(events, [row, row]);
+    const markets = market === "US" ? result.usMetaMarkets : result.metaMarkets;
+    expect(markets.find(value => value.id === target)).toMatchObject({ orders: 1, revenueCents: 4900, newCustomers: 1 });
+    expect(JSON.stringify([metadata, fields, result])).not.toMatch(/fbclid|discard-this|utm_content/);
+  }
+});
+
 describe("Canadian Meta campaign markets", () => {
+  it("uses the paid order when checkout telemetry is lost and never adds it twice", () => {
+    const first = order(1, saved);
+    const second = order(2, saved);
+    const result = report([completed(second), completed(second)], [
+      first, first, second, order(3, { ...saved, refundedAt: now }), order(4, { ...saved, amountCAD: 0 }),
+      order(5, { ...saved, stripeSessionId: "cs_test_example" }), order(6, { ...saved, status: "disputed" }),
+    ]);
+    expect(result.metaMarkets[0]).toEqual({ ...metaMarkets[0], ...zero, orders: 2, revenueCents: 9800, newCustomers: 1 });
+    expect(result.sales.find(row => row.channel === "meta" && row.currency === "cad")).toMatchObject({ orders: 2 });
+    expect(JSON.stringify(result)).not.toMatch(/utmCampaign|ei\.meta|calgary-levels/);
+  });
+
+  it("never treats legacy tags or contradictory payment evidence as a recovery", () => {
+    const rows = [1, 2, 3, 4, 5, 6, 7, 8].map(id => order(id, saved));
+    const result = report([
+      completed(rows[0], { amountCents: 1 }), { ...completed(rows[1]), emailHash: hashAnalyticsEmail("other@example.test") },
+      completed(rows[2], { metaAd: "ottawa-class2" }), completed(rows[3], { metaAd: undefined }),
+      completed(rows[4]), completed(rows[4], { currency: "usd" }), completed(rows[5], { channel: "google" }),
+      { ...completed(rows[6]), productKey: "teams-annual" }, completed(rows[7], { market: "US" }),
+    ], [...rows, order(9, { ...saved, utmCampaign: "calgary-levels" }), order(10, { ...saved, utmSource: "google" }),
+      order(11, { ...saved, utmMedium: "organic" }), order(12, { ...saved, utmCampaign: "ei.meta.v1:us-ny-operators" }),
+      order(13, { ...saved, utmCampaign: "ei.meta.v1:unknown" }), order(14, { ...saved, receiptSite: "US" })]);
+    expect(result.metaMarkets).toEqual(metaMarkets.map(market => ({ ...market, ...zero })));
+    expect(result.usMetaMarkets).toEqual([]);
+  });
+
   it("keeps activity distinct by market and measure across creatives and complete UTC days", () => {
     const toronto = ["meta_landing", "meta_practice_started", "meta_preview_signup"].map(name => activity(name, "toronto-humber"));
     const peel = toronto.map(event => activity(event.eventName, "peel-clarkson"));
@@ -154,6 +209,13 @@ describe("US Meta campaign markets", () => {
       receiptState: "CA", province: null, ...overrides,
     });
   }
+
+  it("keeps the US ad target and USD order separate from Canada when both analytics writes fail", () => {
+    const us = { ...saved, utmCampaign: "ei.meta.v1:us-nc-operators" };
+    const result = report([], [order(1, saved), usOrder(2, us), usOrder(3, saved), usOrder(4, { ...us, receiptSite: "CA" })]);
+    expect(result.metaMarkets[0]).toMatchObject({ orders: 1, revenueCents: 4900 });
+    expect(result.usMetaMarkets).toEqual([{ id: "US-NC", name: "North Carolina", ...zero, orders: 1, revenueCents: 4900 }]);
+  });
 
   it("shows only measured targets and counts national, state and Canadian events separately", () => {
     const events = [

@@ -10,9 +10,14 @@ import { persistAnalyticsEvent } from "./analytics";
 export const metaAdInput = z.string().optional().catch(undefined).transform(knownMetaAd);
 
 type ActivityRequest = Pick<Request, "headers">;
+export function metaActivityAllowed(req: ActivityRequest | undefined) {
+  const h = req?.headers;
+  return h?.["x-echelon-activity"] === "allowed" && h.dnt !== "1" && h["sec-gpc"] !== "1";
+}
+
 export function metaAdForRequest(req: ActivityRequest | undefined, value: unknown) {
   const h = req?.headers;
-  if (h?.["x-echelon-activity"] !== "allowed" || h.dnt === "1" || h["sec-gpc"] === "1") return;
+  if (!h || !metaActivityAllowed(req)) return;
   const origin = checkoutOrigin(hostnameFromAuthority(h.host), h.host, h.origin,
     undefined, ENV.isProduction ? ENV.appBaseUrl : undefined);
   const market = origin && siteForHostname(new URL(origin).hostname)?.region;

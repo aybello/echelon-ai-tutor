@@ -118,6 +118,7 @@ describe("US wastewater pass campaign attribution", () => {
     ["treatment", "", "us-ny-operators"],
     ["collection", "", "us-ny-operators"],
     ["treatment", "&utm_source=meta&utm_medium=paid_social&utm_campaign=ny_ww_treatment", undefined],
+    ["treatment", "&utm_source=meta&utm_medium=paid_social&utm_campaign=ny_ww_treatment&gclid=other", undefined],
     ["collection", "&utm_source=google&utm_medium=cpc&utm_campaign=ny_ww_collection", undefined],
     ["treatment", "&utm_source=meta&utm_medium=paid_social&utm_campaign=unknown", undefined],
   ] as const)("keeps the approved payload for %s %s", async (stream, query, expected) => {
@@ -138,7 +139,8 @@ describe("US wastewater pass campaign attribution", () => {
       expect(calls[0]).toMatchObject({ productKey: key, studyState: "NY" });
       expect(calls[0].analyticsContext?.metaAd).toBe(expected);
       if (!expected) expect(calls[0]).not.toHaveProperty("analyticsContext");
-      if (query.includes("ny_ww_")) expect(calls[0].utmCampaign).toBe("ny_ww_" + stream);
+      if (query.includes("gclid")) expect(calls[0]).not.toHaveProperty("utmCampaign");
+      else if (query.includes("ny_ww_")) expect(calls[0].utmCampaign).toBe("ny_ww_" + stream);
       expect(JSON.stringify(calls)).not.toMatch(/fbclid|never-store|visitorId/);
     } finally { await page.close(); }
   });

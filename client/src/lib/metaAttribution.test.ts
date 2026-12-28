@@ -62,6 +62,33 @@ describe("bounded Canadian Meta campaign codes", () => {
     }
   );
 
+  it.each(["?utm_medium=organic", "?utm_campaign=other", "?fbclid=shared", "?utm_content=unrecognized",
+    "?utm_source=meta&utm_medium=paid_social&gclid=another", "?utm_source=meta&utm_medium=paid_social&wbraid=another"])(
+    "does not give a later checkout stale paid credit after %s", search => {
+      const { location } = setup();
+      expect(getMarketingAttribution().channel).toBe("meta");
+      location.search = search;
+      expect(getMarketingAttribution().channel).toBe("unknown");
+      location.pathname = "/pricing";
+      location.search = "";
+      expect(paidCheckoutContext()).toEqual({});
+    }
+  );
+
+  it("does not revive an old campaign when tab writes fail on the next arrival", () => {
+    const { location, storage } = setup();
+    expect(getMarketingAttribution().metaAd).toBe("calgary-levels");
+    location.search = "?utm_source=other";
+    vi.stubGlobal("sessionStorage", {
+      getItem: storage.get.bind(storage), removeItem: storage.delete.bind(storage),
+      setItem() { throw Error("full"); },
+    });
+    expect(paidCheckoutContext()).toEqual({});
+    location.search = "";
+    sessionStorage.setItem = storage.set.bind(storage);
+    expect(paidCheckoutContext()).toEqual({});
+  });
+
   it("replaces earlier campaigns and rejects mixed, duplicated, unknown and US tags", () => {
     const { location } = setup();
     expect(getMarketingAttribution().metaAd).toBe("calgary-levels");

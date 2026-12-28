@@ -158,14 +158,16 @@ describe("admin founder reporting", () => {
     const sqlite = new DatabaseSync(":memory:");
     const day = reportingWindow(7,new Date()).days[2];
     sqlite.exec(`
-      CREATE TABLE purchases (id INTEGER PRIMARY KEY, email TEXT,productKey TEXT,amountCAD INTEGER, stripeSessionId TEXT, stripePaymentIntentId TEXT, refundedAt TEXT, accessExpiresAt TEXT, createdAt TEXT, status TEXT, province TEXT, referralSource TEXT);
+      CREATE TABLE purchases (id INTEGER PRIMARY KEY, email TEXT,productKey TEXT,amountCAD INTEGER, stripeSessionId TEXT, stripePaymentIntentId TEXT, refundedAt TEXT, accessExpiresAt TEXT, createdAt TEXT, status TEXT, province TEXT, referralSource TEXT,
+        utmSource TEXT, utmMedium TEXT, utmCampaign TEXT);
       CREATE TABLE purchase_email_outbox (stripeSessionId TEXT, payload TEXT);
       CREATE TABLE product_analytics_events (id INTEGER, eventName TEXT, emailHash TEXT, occurredAt TEXT, productKey TEXT, metadata TEXT, anonymousHash TEXT);
       CREATE TABLE acquisition_spend (id INTEGER PRIMARY KEY, day TEXT, currency TEXT, channel TEXT, cents INTEGER,version INTEGER,editedBy INTEGER,editedAt TEXT, UNIQUE(day,channel,currency));
       CREATE TABLE exam_outcomes (id INTEGER PRIMARY KEY, memberEmail TEXT, courseKey TEXT, result TEXT, orgId INTEGER, readinessScoreAtOutcome INTEGER, recordedAt TEXT, examDate TEXT, readinessModelVersion TEXT, recordedBy TEXT);
       CREATE TABLE exam_outcome_reviews (id INTEGER PRIMARY KEY, outcomeId INTEGER, revision TEXT, decision TEXT, reviewedBy INTEGER, reviewedAt TEXT);
       CREATE TABLE team_flex_orders (status TEXT, managerEmail TEXT, createdAt TEXT);
-      INSERT INTO purchases VALUES (1,'OPERATOR@example.test','oit',9900,'cs_live_old',NULL,NULL,NULL,'2020-02-01 00:00:00','expired',NULL,NULL),
+      INSERT INTO purchases (id,email,productKey,amountCAD,stripeSessionId,stripePaymentIntentId,refundedAt,accessExpiresAt,createdAt,status,province,referralSource)
+      VALUES (1,'OPERATOR@example.test','oit',9900,'cs_live_old',NULL,NULL,NULL,'2020-02-01 00:00:00','expired',NULL,NULL),
       (2,'operator@example.test','oit',14000,'cs_live_test',NULL,NULL,NULL,'${day} 12:00:00','active','ON',NULL),
       (5,'state@example.test','ca-water-treatment-t1',8700,'cs_live_state',NULL,NULL,NULL,'${day} 12:00:00','active',NULL,NULL);
       INSERT INTO purchase_email_outbox VALUES ('cs_live_state','{"checkoutSite":"US","checkoutState":"CA","paymentCurrency":"usd"}');
@@ -214,9 +216,21 @@ describe("admin founder reporting", () => {
       expect(report.trend.usd.regions).toEqual([{region:"US-CA",orders:1,previousOrders:0}]);
       expect(report.outcomes.learner.passed).toBe(1);
       expect(report.trend.cad.points[2]).toMatchObject({day,cents:14000,orders:1});
+      // Lose both completion events. The real report query must still return
+      // the same campaign totals, without exposing the internal order markers.
+      sqlite.exec(`
+        UPDATE purchases SET utmSource='meta', utmMedium='paid_social', utmCampaign='ei.meta.v1:calgary-levels' WHERE id=2;
+        UPDATE purchases SET utmSource='meta', utmMedium='paid_social', utmCampaign='ei.meta.v1:us-nc-operators' WHERE id=5;
+        DELETE FROM product_analytics_events WHERE eventName='checkout_completed';
+      `);
+      const recovered = await admin.report({days:7});
+      expect(recovered.metaMarkets).toEqual(report.metaMarkets);
+      expect(recovered.usMetaMarkets).toEqual(report.usMetaMarkets);
+      expect(recovered.sales).toEqual(report.sales);
+      expect(JSON.stringify(recovered)).not.toMatch(/ei\.meta|utmCampaign|us-nc-operators|calgary-levels/);
       // Check the actual SQL lower bound with a fixed synthetic cutoff.
       sqlite.exec(`
-        INSERT INTO purchases VALUES
+        INSERT INTO purchases (id,email,productKey,amountCAD,stripeSessionId,stripePaymentIntentId,refundedAt,accessExpiresAt,createdAt,status,province,referralSource) VALUES
         (3,'prior@example.test','oit',777,'cs_live_prior',NULL,NULL,NULL,'2020-11-01 12:00:00','expired',NULL,NULL),
         (4,'today@example.test','oit',111,'cs_live_today',NULL,NULL,NULL,'2020-11-11 06:00:00','active',NULL,NULL);
       `);

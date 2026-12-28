@@ -115,11 +115,9 @@ export function resolveSessionMarketingSource(
 }
 
 export function clearMarketingAttribution() {
-  try {
-    sessionStorage.removeItem(META_AD_SESSION_KEY);
-    sessionStorage.removeItem("echelon:paid-channel");
-    sessionStorage.removeItem(MARKETING_SOURCE_SESSION_KEY);
-  } catch { /* Storage may be disabled. */ }
+  for (const key of [META_AD_SESSION_KEY, "echelon:paid-channel", MARKETING_SOURCE_SESSION_KEY]) {
+    try { sessionStorage.removeItem(key); } catch { /* Storage may be disabled. */ }
+  }
 }
 
 export function hasAcquisitionSignals(params: URLSearchParams) {
@@ -146,20 +144,17 @@ export function getMarketingAttribution(path?: string): MarketingAttribution {
       return { ...attribution, channel: "unknown" };
     }
     const params = new URLSearchParams(window.location.search);
-    const hasCampaignParameters = attribution.channel !== "unknown" || Boolean(params.get("utm_source")?.trim());
-    const source = resolveSessionMarketingSource(
-      attribution.source,
-      sessionStorage.getItem(MARKETING_SOURCE_SESSION_KEY),
-      hasCampaignParameters,
+    // Any tagged arrival replaces the whole previous attribution, including
+    // incomplete, organic or conflicting tags. Plain in-tab navigation keeps it.
+    const newVisit = hasAcquisitionSignals(params);
+    const source = newVisit ? attribution.source : resolveSessionMarketingSource(
+      attribution.source, sessionStorage.getItem(MARKETING_SOURCE_SESSION_KEY),
     );
     sessionStorage.setItem(MARKETING_SOURCE_SESSION_KEY, source);
-    const prior = sessionStorage.getItem("echelon:paid-channel");
-    const channel = source === "campaign" && !hasCampaignParameters && (prior === "google" || prior === "meta")
+    const prior = newVisit ? null : sessionStorage.getItem("echelon:paid-channel");
+    const channel = source === "campaign" && (prior === "google" || prior === "meta")
       ? prior : attribution.channel;
     sessionStorage.setItem("echelon:paid-channel", channel);
-    // A different tagged visit supersedes the previous ad even if we cannot
-    // recognise it. Plain in-tab navigation keeps the last matching code.
-    const newVisit = hasAcquisitionSignals(params);
     let metaAd: MetaAd | undefined;
     const storefront = siteForHostname(new URL(window.location.origin).hostname)?.region;
     if (channel === "meta" && attribution.market === storefront) {
@@ -171,7 +166,8 @@ export function getMarketingAttribution(path?: string): MarketingAttribution {
     else sessionStorage.removeItem(META_AD_SESSION_KEY);
     return { ...attribution, source, channel, ...(metaAd ? { metaAd } : {}) };
   } catch {
-    // Private browsing storage failures should not affect the buyer path.
+    // A failed update must not restore an earlier campaign on the next page.
+    clearMarketingAttribution();
     return { ...attribution, channel: "unknown" };
   }
 }
