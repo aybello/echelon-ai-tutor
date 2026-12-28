@@ -55,7 +55,7 @@ beforeAll(async () => {
           if (args.path === "@/lib/usWastewaterLesson" || args.path === "@shared/usMockFormat") return;
           // Navigation stays real, including its pure eligibility dependency.
           if (["@/components/NextStepCard", "@/lib/nextStepHref", "@/lib/readAccessToken", "@/lib/courseNavigation", "@shared/funnelNavigation", "@shared/equipmentStudy", "@shared/interactiveEligibility", "@shared/courseRegistry", "@shared/usStudyContext", "@shared/pennsylvaniaBanks",
-            "@/lib/usPracticeScope", "@shared/sitePolicy", "@shared/usExamRouting",
+            "@/lib/usPracticeScope", "@shared/quick10Eligibility", "@shared/sitePolicy", "@shared/usExamRouting",
             "@shared/usWaterPractice", "@shared/usWastewaterLesson", "@shared/wastewaterPaths", "@shared/novaScotiaPreparation",
             // The locale catalogue is pure and has no runtime dependency, so the
             // real one runs here and this test checks the real English wording.
