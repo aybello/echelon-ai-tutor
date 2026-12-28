@@ -70,7 +70,7 @@ beforeAll(async () => {
             const query=async input=>{
               window.requests.push({...input,excludeIds:[...input.excludeIds]});
               let eligible=window.bank;
-              if(!window.config.hasAccess)eligible=eligible.slice(0,15);
+              if(!window.config.hasAccess)eligible=eligible.slice(0,window.config.previewCount??15);
               if(input.reviewMode==='missed')eligible=eligible.filter(q=>window.misses.includes(q.id));
               if(input.module)eligible=eligible.filter(q=>q.module===input.module);
               if(input.topic)eligible=eligible.filter(q=>q.topic===input.topic);
@@ -113,6 +113,7 @@ afterAll(async () => { await browser?.close(); });
 type FixtureConfig = {
   mode?: string;
   hasAccess?: boolean;
+  previewCount?: number;
   missedTotal?: number;
   badgeTotal?: number;
   sessionSize?: number;
@@ -343,6 +344,110 @@ describe("authoritative missed-review session total", () => {
 });
 
 describe("existing finite session limits", () => {
+  it("finishes a filtered standard preview on its last eligible answer", async () => {
+    const page = await setup({ mode: "standard", hasAccess: false, previewCount: 14, sessionSize: 50 });
+    try {
+      expect((await state(page)).total).toBe(14);
+      for (let i = 0; i < 14; i++) {
+        await answer(page);
+        const current = await state(page);
+        expect(current.total).toBe(14);
+        expect(current.done).toBe(i === 13);
+        if (i < 13) await next(page);
+      }
+      const end = await state(page);
+      expect(new Set(end.history).size).toBe(14);
+      expect(end.completed).toEqual([expect.objectContaining({ questionCount: 14, completionReason: "preview_gate" })]);
+      expect(end.requests.every((r: any) => r.limit === 15)).toBe(true);
+      await action(page, "resetSession");
+      await ready(page);
+      expect(await state(page)).toMatchObject({ total: 14, history: [], done: false });
+    } finally { await page.context().close(); }
+  });
+
+  it("includes retained answers when leaving a module link mid-preview", async () => {
+    const page = await setup({ mode: "standard&module=Safety", hasAccess: false, previewCount: 14 });
+    try {
+      expect((await state(page)).total).toBe(12);
+      await answer(page);
+      await action(page, "handleModuleChange", null);
+      await ready(page);
+      const expanded = await state(page);
+      expect(expanded.history).toHaveLength(1);
+      expect(expanded.total).toBe(14);
+      expect(expanded.responses.at(-1).ids).toHaveLength(13);
+    } finally { await page.context().close(); }
+  });
+
+  it("clears the old preview prompt and history when switching WPI markets", async () => {
+    const page = await setup({ mode: "standard&country=US&state=OR", hasAccess: false, previewCount: 2 });
+    try {
+      await page.evaluate(() => {
+        const w = window as any;
+        w.course = "wpi-class2-water-coll";
+        w.rerender();
+      });
+      await ready(page);
+      expect((await state(page)).requests.at(-1).usPractice).toBe(true);
+      await answer(page);
+      await next(page);
+      await answer(page);
+      expect((await state(page)).done).toBe(true);
+      await page.evaluate(() => {
+        const w = window as any;
+        history.replaceState({}, "", "?province=BC");
+        w.config.previewCount = 5;
+        w.rerender();
+      });
+      await ready(page);
+      expect((await state(page)).requests.at(-1).usPractice).toBeUndefined();
+      expect(await state(page)).toMatchObject({ history: [], done: false, total: 5 });
+      for (let i = 0; i < 5; i++) {
+        await answer(page);
+        if (i < 4) await next(page);
+      }
+      expect((await state(page)).completed.map((e: any) => e.questionCount)).toEqual([2, 5]);
+    } finally { await page.context().close(); }
+  });
+
+  it("does not lose a question when identity settles after the first preview draw", async () => {
+    const page = await setup({ mode: "standard", hasAccess: false, previewCount: 14 });
+    try {
+      await page.evaluate(() => {
+        const w = window as any;
+        w.actor = "fixture:user:202";
+        w.rerender();
+      });
+      await ready(page);
+      const settled = await state(page);
+      expect(settled.requests).toHaveLength(2);
+      expect(settled.requests.at(-1).excludeIds).toEqual([]);
+      expect(settled.total).toBe(14);
+      expect(settled.responses.at(-1).ids).toHaveLength(14);
+    } finally { await page.context().close(); }
+  });
+
+  it("counts only drawable preview questions after a partial restart", async () => {
+    const page = await setup({ mode: "standard", hasAccess: false, previewCount: 4 });
+    try {
+      const first = (await state(page)).id;
+      await answer(page);
+      await action(page, "resetSession");
+      await ready(page);
+      const restarted = await state(page);
+      expect(restarted.responses.at(-1)).toMatchObject({ total: 4 });
+      expect(restarted.total).toBe(3);
+      for (let i = 0; i < 3; i++) {
+        await answer(page);
+        if (i < 2) await next(page);
+      }
+      const end = await state(page);
+      expect(end.history).not.toContain(first);
+      expect(end.done).toBe(true);
+      expect(end.completed).toEqual([expect.objectContaining({ questionCount: 3, completionReason: "preview_gate" })]);
+    } finally { await page.context().close(); }
+  });
+
   it.each([
     { mode: "standard", hasAccess: true, count: 15, reason: "session_limit" },
     { mode: "standard", hasAccess: false, count: 15, reason: "preview_gate" },
