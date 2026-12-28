@@ -6,7 +6,9 @@
 // preparation provider and is not endorsed by WPI or any state agency.
 import { useState } from "react";
 import { Link, useSearch } from "wouter";
+import { useUSExamSchedule } from "@/hooks/useUSExamSchedule";
 import { getFormulaStudyLinks } from "@/lib/courseNavigation";
+import { mockStudyState } from "@shared/usMockFormat";
 import { withUSStudyContext } from "@shared/usStudyContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import SiteNav from "@/components/SiteNav";
@@ -393,6 +395,7 @@ const CATEGORIES: FormulaCategory[] = [
 
 export default function FormulasUsClass1() {
   const search = useSearch();
+  useUSExamSchedule(mockStudyState(search));
   const study = getFormulaStudyLinks("/formulas-us-class1", search);
   const stream = study.course?.track === "water-distribution" ? "Distribution" : "Treatment";
   // A direct visit to this shared sheet still offers both courses.

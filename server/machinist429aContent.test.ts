@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import bank from './private/machinist429aBank.json';
 import lessons from './private/machinist429aLessons.json';
-import { answerPractice, catalog } from './machinistReview';
+import { MACHINIST_PRACTICE_VERSION, machinistPracticeDifficulty } from './private/machinist429aPractice';
+import { answerPractice, catalog, validateMachinistGradedSources } from './machinistReview';
 const AREAS=[...'ABCDEFGH'];
 const mock=[13,11,8,9,28,28,11,27];
 const practice=[11,9,7,8,24,24,9,23];
@@ -20,4 +21,33 @@ describe('actual private Machinist course content',()=>{
   const c=catalog('fixture-reviewer');expect(c.practice).toHaveLength(115);for(const q of c.practice){expect('key' in q).toBe(false);expect('explanation' in q).toBe(false);expect('steps' in q).toBe(false);}
   const q=bank.find(x=>x.pool==='mock')!;expect(()=>answerPractice(q.id,0)).toThrow('Practice item not found');
  });
+});
+
+describe('429A practice estimates', () => {
+  const rows = bank.filter(q => q.pool === 'practice');
+  const reserved = bank.filter(q => q.pool === 'mock');
+
+  it('rates each original practice ID and identifies exactly the six reviewed calculations', () => {
+    const book = catalog('fixture-reviewer');
+    expect(book.version).toBe('429a-2026-12-v1');
+    expect(MACHINIST_PRACTICE_VERSION).toBe(book.version);
+    expect(book.practice.map(q => q.id)).toEqual(rows.map(q => q.id));
+    expect(Object.fromEntries(book.practice.map(q => [q.id, q.difficulty]))).toEqual(machinistPracticeDifficulty);
+    const counts = ['easy', 'medium', 'hard'].map(level =>
+      book.practice.filter(q => q.difficulty === level).length);
+    expect(counts).toEqual([20, 70, 25]);
+    const calculations = ['429A-A-P06', '429A-D-P02', '429A-E-P01', '429A-F-P01', '429A-G-P03', '429A-H-P02'];
+    expect(rows.filter(q => q.steps.length).map(q => q.id).sort()).toEqual(calculations);
+    expect(book.practice.every(q => q.isCalculation === calculations.includes(q.id))).toBe(true);
+    expect(book.practice.filter(q => q.isCalculation).every(q => q.difficulty === 'medium')).toBe(true);
+  });
+
+  it('rejects an unrated or misassigned practice ID even at the expected pool size', () => {
+    const first = rows[0]!;
+    for (const patch of [{ id: '429A-A-P99' }, { area: 'B' }]) {
+      expect(() => validateMachinistGradedSources({
+        practice: [{ ...first, ...patch }, ...rows.slice(1)], mock: reserved, lessons,
+      })).toThrow(/Private course content/);
+    }
+  });
 });

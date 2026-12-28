@@ -17,7 +17,7 @@ export default function USWastewaterStudy() {
   const states = new URLSearchParams(search).getAll("state");
   const open = stream && states.length === 1 && wastewaterEdition(stream, states[0]);
   return <>
-    <SiteNav currentPath={path} variant="marketing" courseTools={false} />
+    <SiteNav currentPath={path} variant={open ? "learning" : "marketing"} courseTools={false} />
     <WastewaterCourse />
     {!open && <SiteFooter currentPath={path} search={search} us={usFooterLinks(path, search)} />}
   </>;

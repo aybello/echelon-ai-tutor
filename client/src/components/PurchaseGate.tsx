@@ -18,7 +18,7 @@ import { isPreviewModeActive } from "@/lib/previewMode";
 import { useGeoRegion } from "@/hooks/useGeoRegion";
 import { resolvePurchaseGateOffer } from "@shared/checkoutOffer";
 import { resolveCourseKey } from "@shared/courseRegistry";
-import { usesStateMockAccess } from "@shared/stateMockAccess";
+import { usesFreshPurchaseGate } from "@shared/stateMockAccess";
 import { buildAuthoritativeOfferFeatures } from "@/lib/courseOfferFeatures";
 import { sharedWpiCheckoutSelection, readIndividualCheckoutContext } from "@/lib/checkoutJurisdiction";
 import { getStoredAccessToken, useQcAccess, type QcStudyScope } from "@/hooks/useQcAccess";
@@ -272,7 +272,7 @@ export default function PurchaseGate({
   // Quebec requires current verified owner proof, including token-only buyers.
   // Everyone else is checked too. A signed-in customer is known by an HttpOnly
   // cookie this page cannot see, so a missing saved email proves nothing.
-  const statePass = usesStateMockAccess(examType);
+  const statePass = usesFreshPurchaseGate(examType);
   const { data: accessData, isLoading, isFetching, isError, refetch } = trpc.stripe.checkAccess.useQuery(
     { examType, email: email || undefined, accessToken },
     {

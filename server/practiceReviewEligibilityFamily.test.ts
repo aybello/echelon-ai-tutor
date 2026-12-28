@@ -1,10 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { execFileSync } from "node:child_process";
 import { sql } from "drizzle-orm";
 import { MySqlDialect } from "drizzle-orm/mysql-core";
 import { ELECTRICIAN_309A_PROGRAM_KEY } from "../shared/certificationPrograms";
 import { resolveCourseKey } from "../shared/courseRegistry";
-import { readPracticeReviewCounts } from "./practiceReviewEligibility";
+import { readPracticeReviewCounts, sharedBankReview, usesPracticeReviewPool } from "./practiceReviewEligibility";
 
 const dialect = new MySqlDialect();
 const identity = { userId: 7, email: "learner@example.test" };
@@ -43,6 +43,38 @@ function fixtureDb(attempts: Row[] = [attempt], certRows: Row[] = [question], ba
 }
 
 describe("course-family practice review counts", () => {
+  it.each([
+    "us-class1-water", "us-class1-water-dist", "wpi-class3-water-dist",
+    "us-texas-class-d-water", "co-wastewater-treatment", "ca-wastewater-collection-csm1",
+  ])("uses the delivered practice pool for active %s review actions", key => {
+    const course = resolveCourseKey(key)!;
+    expect(usesPracticeReviewPool(course)).toBe(true);
+    expect(usesPracticeReviewPool({ ...course, isActive: false })).toBe(false);
+  });
+
+  it.each(["us-ww-treatment", "us-ww-collection", "class1-water", "oit", "electrician-309a", "qc-opa"])(
+    "keeps %s on its existing review path", key => {
+      expect(usesPracticeReviewPool(resolveCourseKey(key)!)).toBe(false);
+    },
+  );
+
+  it.each([null, "   "])("rejects a missing learner before any shared-bank query (email %j)", async email => {
+    const select = vi.fn(() => { throw new Error("Unexpected query"); });
+    await expect(sharedBankReview({ select } as any, { userId: null, email }, "wpi-class1-wastewater",
+      { hasAccess: false, planTopics: [] })).rejects.toThrow("A verified learner identity is required");
+    expect(select).not.toHaveBeenCalled();
+  });
+
+  it("only matches bookmarks by account ID when the verified learner has no usable email", async () => {
+    const where = vi.fn((_condition: ReturnType<typeof sql>) => { throw new Error("Captured bookmark filter"); });
+    const db = { select: () => ({ from: () => ({ where }) }) };
+    await expect(sharedBankReview(db as any, { userId: 7, email: "   " }, "wpi-class1-wastewater",
+      { hasAccess: false, planTopics: [] })).rejects.toThrow("Captured bookmark filter");
+    const filter = dialect.sqlToQuery(where.mock.calls[0][0]);
+    expect(filter.params).toContain(7);
+    expect(filter.sql).not.toContain("studentEmail");
+  });
+
   it("counts public beta bank item numbers rather than certification row IDs, including course aliases", async () => {
     for (const key of ["electrician-309a", "electrician-309a-demo"]) {
       expect(await readPracticeReviewCounts(fixtureDb(), identity, key)).toEqual({ totalMissed: 1, totalLowConf: 1 });

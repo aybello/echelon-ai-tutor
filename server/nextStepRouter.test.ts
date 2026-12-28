@@ -49,6 +49,14 @@ describe("dashboard.nextStep", () => {
     expect(gatherNextStepInput).toHaveBeenCalledWith(expect.anything(), { userId: null, email: "learner@example.com" }, "class1-water", { timezoneOffsetMinutes: 300 });
   });
 
+  it("passes the US practice scope through the same course access check", async () => {
+    const courseKey = "wpi-class2-water";
+    await caller().nextStep({ courseKey, usPractice: true });
+    expect(assertAccess).toHaveBeenCalledWith(expect.anything(), courseKey, expect.anything());
+    expect(gatherNextStepInput).toHaveBeenCalledWith(expect.anything(), expect.anything(), courseKey,
+      { timezoneOffsetMinutes: 0, usPractice: true });
+  });
+
   it("uses the course the learner studied most recently when none is given", async () => {
     const result = await caller().nextStep();
     expect(resolvePrimaryStudyFocus).toHaveBeenCalled();

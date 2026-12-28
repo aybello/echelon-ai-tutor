@@ -6,6 +6,7 @@ import QuizModeBar from "@/components/QuizModeBar";
 import QuizSettingsDrawer from "@/components/QuizSettingsDrawer";
 import { useQuestionBank } from "@/hooks/useQuestionBank";
 import { useQuizSession } from "@/hooks/useQuizSession";
+import { STANDARD_THREE_HOUR_MOCK_FEATURE } from "@/lib/courseOfferFeatures";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import type { ModuleConfig } from "@/components/QuizShell";
 
@@ -140,7 +141,7 @@ export default function LimitedSurfaceWaterQuiz() {
           priceLabel="CA$49"
           paidFeatures={[
             `${bankTotal.toLocaleString()} Ontario Limited System Surface Water questions — unlimited attempts`,
-            "Timed mock exam (100 questions, 2 hrs)",
+            STANDARD_THREE_HOUR_MOCK_FEATURE,
             "AI Tutor explanations on every question",
             "Module-by-module performance tracking",
           ]}

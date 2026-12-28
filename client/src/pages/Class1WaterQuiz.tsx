@@ -7,6 +7,7 @@ import QuizSettingsDrawer from "@/components/QuizSettingsDrawer";
 import { useQuestionBank } from "@/hooks/useQuestionBank";
 import { useQuizSession } from "@/hooks/useQuizSession";
 import QuizSkeleton from "@/components/QuizSkeleton";
+import { STANDARD_THREE_HOUR_MOCK_FEATURE } from "@/lib/courseOfferFeatures";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
 const MODULE_CONFIG: ModuleConfig[] = [
@@ -135,7 +136,7 @@ export default function Class1WaterQuiz() {
           priceLabel="CA$99"
           paidFeatures={[
             `${totalQuestions} Class 1 Water questions — unlimited attempts`,
-            "Timed mock exam (100 questions, 2 hrs)",
+            STANDARD_THREE_HOUR_MOCK_FEATURE,
             "AI Tutor explanations on every question",
             "Module-by-module performance tracking",
           ]}

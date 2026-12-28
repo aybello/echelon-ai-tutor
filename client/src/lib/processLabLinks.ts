@@ -14,6 +14,7 @@ import {
   type PathKey,
   type UnitId,
 } from "../../../shared/processLab";
+import { combinedQuizContext, guideEditionGrade, supplyGuideContext } from "./guideNavigation";
 import type { GuideId } from "./guideRegistry";
 
 export const guideSteps: Partial<Record<UnitId, [GuideId, string]>> = {
@@ -139,7 +140,8 @@ export function labLink(search: string, options: LabOptions = {}): string {
     us ? regionalDiscoverySearch("/guides", source.toString()) : ""
   );
   if (us) params.set("country", "US");
-  if (active) {
+  const track = supplyGuideContext(active?.courseKey, search)?.stream ?? active?.track;
+  if (active && track) {
     params.set("course", active.courseKey);
     if (
       us &&
@@ -148,16 +150,18 @@ export function labLink(search: string, options: LabOptions = {}): string {
         "water-distribution",
         "wastewater-treatment",
         "wastewater-collection",
-      ].includes(active.track)
+      ].includes(track)
     ) {
-      params.set("stream", active.track);
+      params.set("stream", track);
     }
   }
+  const editionGrade = guideEditionGrade(active?.courseKey, search);
+  if (editionGrade) params.set("editionGrade", editionGrade);
   if (options.fromCommand) params.set("fromCommand", "1");
   const stream =
     active?.courseKey === "oit-ww"
       ? "wastewater-treatment"
-      : (active?.track ?? (params.get("stream") as TrackType | null));
+      : (track ?? (params.get("stream") as TrackType | null));
   const fallback = stream && !options.plant ? tracks[stream] : undefined;
   const unit = options.unit ?? fallback?.unit;
   if (unit) params.set("unit", unit);
@@ -189,7 +193,8 @@ export function practiceLabLink(
   path: string,
   topic?: string
 ) {
-  let track = course?.track;
+  const supply = combinedQuizContext(course, path, search, typeof window === "undefined" ? undefined : window.location.hostname);
+  let track = supply?.stream ?? course?.track;
   const guide = path === "/us/courses";
   if (!track && guide) {
     if (new URLSearchParams(search).getAll("stream").length !== 1) return;
@@ -215,16 +220,6 @@ export function practiceLabLink(
       unit = "gravity";
     else if (/\blaterals?\b/i.test(label)) unit = "lateral";
     else if (/\b(inflow|infiltration)\b/i.test(label)) unit = "sources";
-  } else if (track === "water-distribution") {
-    if (/\b(backflow|cross.connection)\b/i.test(label)) unit = "backflow";
-    else if (/\b(storage|reservoirs?|towers?)\b/i.test(label))
-      unit = "reservoir";
-    else if (/\b(pressure|PRV)\b/i.test(label)) unit = "zones";
-    else if (/\b(transmission)\b/i.test(label)) unit = "transmission";
-    else if (/\b(service connections?|meters?)\b/i.test(label))
-      unit = "service";
-    else if (/\b(pumping|pumps?)\b/i.test(label)) unit = "highlift";
-    else if (/\b(mains?|hydrants?|isolation)\b/i.test(label)) unit = "mains";
   } else if (track === "wastewater-treatment") {
     if (/\b(screening|grit removal|headworks)\b/i.test(label)) unit = "screens";
     else if (/\bprimary (clarification|treatment)\b/i.test(label))
@@ -236,7 +231,34 @@ export function practiceLabLink(
       unit = "aeration";
     else if (/\b(digestion|biosolids)\b/i.test(label)) unit = "digester";
     else if (/\b(uv|ultraviolet)\b/i.test(label)) unit = "uv";
-  } else if (track === "water-treatment" || track === "oit") {
+  } else if (track === "water-distribution" || track === "water-treatment" || track === "oit") {
+    const distribution = track === "water-distribution";
+    unit = drinkingWaterUnit(label, distribution);
+    // Combined banks may ask about either system. Keep the original stream
+    // for the return link even when the related equipment is in the other lab.
+    if (!unit && supply) unit = drinkingWaterUnit(label, !distribution);
+  }
+  return labLink(supply ? new URLSearchParams(supply).toString() : search, {
+    ...target,
+    unit,
+    course: course?.courseKey,
+    us: guide || undefined,
+  });
+}
+
+function drinkingWaterUnit(label: string, distribution: boolean): UnitId | undefined {
+  let unit: UnitId | undefined;
+  if (distribution) {
+    if (/\b(backflow|cross.connection)\b/i.test(label)) unit = "backflow";
+    else if (/\b(storage|reservoirs?|towers?)\b/i.test(label))
+      unit = "reservoir";
+    else if (/\b(pressure|PRV)\b/i.test(label)) unit = "zones";
+    else if (/\b(transmission)\b/i.test(label)) unit = "transmission";
+    else if (/\b(service connections?|meters?)\b/i.test(label))
+      unit = "service";
+    else if (/\b(pumping|pumps?)\b/i.test(label)) unit = "highlift";
+    else if (/\b(mains?|hydrants?|isolation)\b/i.test(label)) unit = "mains";
+  } else {
     if (/\bcoagulation\b/i.test(label)) unit = "rapid";
     else if (/\bflocculation\b/i.test(label)) unit = "floc";
     else if (/\bsedimentation\b/i.test(label)) unit = "settling";
@@ -244,10 +266,5 @@ export function practiceLabLink(
     else if (/\b(chlorination|chlorine contact)\b/i.test(label))
       unit = "contact";
   }
-  return labLink(search, {
-    ...target,
-    unit,
-    course: course?.courseKey,
-    us: guide || undefined,
-  });
+  return unit;
 }

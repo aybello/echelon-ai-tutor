@@ -1,3 +1,4 @@
+import { bankMockGuidance, editionMockGuidance } from "./usMockGuidance";
 import { getCourseByKey } from "@shared/courseRegistry";
 import { extendedStateFor } from "@shared/extendedMock";
 import { californiaRule, municipalMock, type MunicipalGrade } from "@shared/municipalMock";
@@ -43,7 +44,7 @@ export function mockCourses(state: USStateConfig, stream: USStreamKey): MockCour
       href: path + (sd.length ? "&grade=general" : ""), label: general.label, parts: [general],
       note: state.code === "NH" && edition.stream === "treatment"
         ? "The course also has untimed matching and math practice for Grades I–IV, plus essay checklists for Grades III and IV."
-        : "General practice covers topics across the course.",
+        : editionMockGuidance(state.code, edition.stream) ?? "General practice covers topics across the course.",
     }];
     const treatment = treatmentMockProfiles(edition.key).map(p => ({ ...p, unscored: 0 }));
     for (const p of [...sd, ...treatment, ...outlineMockProfiles(edition.key)]) {
@@ -93,7 +94,7 @@ export function mockCourses(state: USStateConfig, stream: USStreamKey): MockCour
     const combinedGrades = key === "ny-water-treatment" || key === "ny-water-distribution";
     add(profile?.standard ?? "Standard practice", combinedGrades
       ? "This timed practice combines grades. The grade you choose in the study guide only changes the study material."
-      : profile?.standardDescription);
+      : profile?.standardDescription ?? bankMockGuidance(key, state.code));
     if (isPaCourse(key)) {
       // The sitting builder and general practice share one entry point.
       // A section does not get its own four-hour clock.

@@ -5,7 +5,7 @@ import { renderEchelonEmail } from "./emailDesign";
 import { getAllCourses, resolveCourseKey } from "../shared/courseRegistry";
 import { isInteractiveCourseEligible } from "../shared/interactiveEligibility";
 import { PRODUCT_STUDY_PATHS } from "./stripe/products";
-import { individualCheckoutState } from "../shared/funnelNavigation";
+import { billingStudySuffix, individualCheckoutState } from "../shared/funnelNavigation";
 import type { PurchaseConfirmationPayload } from "./email";
 
 export interface PurchaseConfirmationFormatting {
@@ -77,7 +77,14 @@ export function renderPurchaseConfirmationEmail(
     else if (notes) url.searchParams.set("panel", "notes");
     return url.href;
   };
-  const ACCOUNT_URL = `${origin}/account`;
+  // Use the same validated study context as the on-screen receipt. Sign-in
+  // and ownership checks still determine which passes the buyer can open.
+  const account = new URL("/account", origin);
+  const suffix = state ? billingStudySuffix(course?.courseKey, state, account.host) : "";
+  // Dedicated state passes have a unique course and need no edition hint.
+  if (suffix || (usStudy && course?.examFamily === "us-state" && !wastewater)) {
+    account.search = "?billing=personal" + suffix;
+  }
   const links: StudyLink[] = [];
   const features: string[] = [];
   let games: StudyLink | undefined;
@@ -151,7 +158,7 @@ export function renderPurchaseConfirmationEmail(
     text: [
       L("Purchase confirmed", "Achat confirmé"), "", fr ? `Votre accès ${payload.productName} est prêt.` : `Your ${payload.productName} is ready.`,
       `${L("Amount paid:", "Montant payé :")} ${formatting.amountFormatted}`, payment, `${formatting.accessLabel}.`, "",
-      L("Open your account: ", "Ouvrir votre compte : ") + ACCOUNT_URL, signIn, `${L("Checkout email:", "Courriel utilisé lors du paiement :")} ${payload.email}`, "",
+      L("Open your account: ", "Ouvrir votre compte : ") + account.href, signIn, `${L("Checkout email:", "Courriel utilisé lors du paiement :")} ${payload.email}`, "",
       ...(features.length ? [L("Your study tools", "Vos outils d'étude"), ...features.map(feature => `- ${feature}`), ""] : [fallback, ""]),
       ...links.map(link => `${link.label}: ${link.url}`),
       ...(games ? ["", `${games.label}: ${games.url}`] : []),
@@ -176,7 +183,7 @@ export function renderPurchaseConfirmationEmail(
 <p style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${signIn}</p>
 <p style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${L("Checkout email:", "Courriel utilisé lors du paiement :")} <strong style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;font-weight:700;">${email}</strong></p>
 <table bgcolor="#FFFFFF" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border-collapse:collapse;"><tr bgcolor="#FFFFFF" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;"><td bgcolor="#0F172A" style="background-color:#0F172A;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border-radius:6px;mso-padding-alt:14px 24px;">
-<a href="${ACCOUNT_URL}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${L("Open your account", "Ouvrir votre compte")}</a>
+<a href="${escapeHtml(account.href)}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">${L("Open your account", "Ouvrir votre compte")}</a>
 </td></tr></table>
           ${featureHtml}
           ${links.length ? `<table bgcolor="#FFFFFF" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;border-collapse:collapse;width:100%;max-width:100%;table-layout:fixed;" width="100%">${linkRows}</table>` : ""}

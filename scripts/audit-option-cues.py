@@ -37,6 +37,8 @@ rate and rejects unscored banks. Add --resplit for ten additional five-fold
 runs with different partitions. The mean across those ten must also pass both
 checks. Run the baseline with the same setting. Use --fail-fresh-at for the
 unseen subset and its resplit mean. An unavailable rate fails that check.
+With --resplit, add --check-peaks to enforce each supplied --fail-at or
+--fail-fresh-at limit on every repeat. Missing or invalid repeats fail.
 Any failed check exits 1.
 Input and baseline errors exit 2. No bank with <20 concepts is scored.
 """
@@ -62,6 +64,7 @@ except ImportError:
 
 METHOD = f"choice-cues-v1/sklearn-{sklearn.__version__}/numpy-{np.__version__}"
 MIN_CONCEPTS = 20
+REPEATS = 10
 
 
 def parse(lines):
@@ -169,7 +172,7 @@ def resplit_rates(items):
     # Reorder whole questions, never individual choices. Use identical assignments
     # in the before/after runs even when their training vocabulary has changed.
     rates, fresh_rates = [], []
-    for i in range(10):
+    for i in range(REPEATS):
         sample = list(items)
         random.Random(7891 + 83 * i).shuffle(sample)
         result = score(sample, 0)
@@ -232,20 +235,36 @@ def compare(report, previous, limit):
     return regressions
 
 
-def check_threshold(report, threshold):
+def repeat_peak(rates):
+    """Require the entire repeat series. Missing observations cannot lower the peak."""
+    if (not isinstance(rates, list) or len(rates) != REPEATS
+            or any(type(rate) not in (int, float) or not 0 <= rate <= 1 for rate in rates)):
+        return None
+    return max(rates)
+
+
+def check_threshold(report, threshold, check_peaks=False):
+    if check_peaks:
+        for row in report["banks"].values():
+            row["resplitPeak"] = repeat_peak(row.get("resplitRates"))
     flagged = [name for name, row in report["banks"].items()
                if row["optionOnlyRate"] is None or row["optionOnlyRate"] >= threshold
-               or row.get("resplitMean", 0) >= threshold]
+               or row.get("resplitMean", 0) >= threshold
+               or (check_peaks and (row["resplitPeak"] is None or row["resplitPeak"] >= threshold))]
     report["threshold"] = threshold
     report["flaggedBanks"] = flagged
     return len(flagged)
 
 
-def check_fresh_threshold(report, threshold):
+def check_fresh_threshold(report, threshold, check_peaks=False):
     # A missing subset in any requested split must never count as a pass.
     fields = ["freshRate"]
     if report["method"].endswith("/resplit-v1"):
         fields.append("resplitFreshMean")
+    if check_peaks:
+        fields.append("resplitFreshPeak")
+        for row in report["banks"].values():
+            row["resplitFreshPeak"] = repeat_peak(row.get("resplitFreshRates"))
     flagged = [name for name, row in report["banks"].items()
                if any(row.get(field) is None or row[field] >= threshold for field in fields)]
     report["freshThreshold"] = threshold
@@ -270,15 +289,38 @@ def self_test():
     control = audit(parse(no_features))
     assert control["banks"]["demo"]["optionOnlyRate"] == 0.25
     repeated = audit(parse(no_features), resplit=True)
-    assert repeated["banks"]["demo"]["resplitRates"] == [0.25] * 10
+    assert repeated["banks"]["demo"]["resplitRates"] == [0.25] * REPEATS
     assert check_threshold(repeated, 0.70) == 0
     assert check_fresh_threshold(repeated, 0.70) == 1
+    assert check_threshold(repeated, 0.70, True) == 0
+    assert check_fresh_threshold(repeated, 0.70, True) == 1
     assert check_fresh_threshold(audit(parse(lines[:10])), 0.70) == 1
     unique = [json.dumps(dict(bankKey="demo", id=n, isCalc=False, correctIndex=n % 4,
                               options=[f"item{n}choice{x}" for x in range(4)])) for n in range(1, 41)]
     fresh = audit(parse(unique), resplit=True)
-    assert fresh["banks"]["demo"]["resplitFreshRates"] == [0.25] * 10
+    assert fresh["banks"]["demo"]["resplitFreshRates"] == [0.25] * REPEATS
     assert check_fresh_threshold(fresh, 0.70) == 0
+    # Both original rates and means pass. A single high run still needs review.
+    for check, field, mean, peak, flagged in [
+        (check_threshold, "resplitRates", "resplitMean", "resplitPeak", "flaggedBanks"),
+        (check_fresh_threshold, "resplitFreshRates", "resplitFreshMean", "resplitFreshPeak", "flaggedFreshBanks"),
+    ]:
+        row = dict(fresh["banks"]["demo"])
+        example_report = {"method": fresh["method"], "banks": {"demo": row}}
+        assert check(example_report, 0.70) == 0 and peak not in row
+        assert check(example_report, 0.70, True) == 0 and row[peak] == 0.25
+        row[field] = [0.25] * (REPEATS - 1) + [0.70]
+        row[mean] = sum(row[field]) / REPEATS
+        assert check(example_report, 0.70) == 0
+        assert check(example_report, 0.70, True) == 1
+        assert row[peak] == 0.70 and example_report[flagged] == ["demo"]
+        for bad in (None, False, -0.1, 1.1, float("nan"), "0.25"):
+            row[field][-1] = bad
+            assert check(example_report, 0.70, True) == 1 and row[peak] is None
+        row[field].pop()
+        assert check(example_report, 0.70, True) == 1
+        del row[field]
+        assert check(example_report, 0.70, True) == 1
     assert check_fresh_threshold(fresh, 0.25) == 1
     fresh["banks"]["demo"]["resplitFreshMean"] = 0.70
     assert check_fresh_threshold(fresh, 0.70) == 1
@@ -325,6 +367,8 @@ def main():
     parser.add_argument("--baseline", type=Path, help="JSON report for the same concept IDs and input order")
     parser.add_argument("--max-rise", type=float, help="Fail if any absolute rate increase exceeds this fraction")
     parser.add_argument("--resplit", action="store_true", help="Also check the mean across ten additional five-fold runs")
+    parser.add_argument("--check-peaks", action="store_true",
+                        help="With --resplit, enforce each supplied rate limit on all ten repeats")
     parser.add_argument("--fail-at", type=float, help="Flag banks at or above this option-only rate or with insufficient data")
     parser.add_argument("--fail-fresh-at", type=float,
                         help="Also flag the subset with all four choices unseen in training, including its "
@@ -334,6 +378,8 @@ def main():
         parser.error("--fail-fresh-at requires a fraction in (0, 1]")
     if args.fail_at is not None and not 0 < args.fail_at <= 1:
         parser.error("--fail-at requires a fraction in (0, 1]")
+    if args.check_peaks and (not args.resplit or (args.fail_at is None and args.fail_fresh_at is None)):
+        parser.error("--check-peaks requires --resplit and --fail-at and/or --fail-fresh-at")
     if args.self_test:
         self_test()
         return 0
@@ -354,9 +400,9 @@ def main():
         except (ValueError, OSError, TypeError, AttributeError, KeyError, RecursionError):
             parser.error("Unreadable or incompatible baseline. Check versions, bank set and concept ID order.")
     if args.fail_at is not None:
-        failures += check_threshold(report, args.fail_at)
+        failures += check_threshold(report, args.fail_at, args.check_peaks)
     if args.fail_fresh_at is not None:
-        failures += check_fresh_threshold(report, args.fail_fresh_at)
+        failures += check_fresh_threshold(report, args.fail_fresh_at, args.check_peaks)
     print(json.dumps(report, indent=2, allow_nan=False))
     return int(failures > 0)
 

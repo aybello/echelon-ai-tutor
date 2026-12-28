@@ -65,6 +65,15 @@ export const MOCK_EXAM_STRINGS = {
   },
 
   // ── Restored sessions ─────────────────────────────────────────────────────
+  "mock.recovery.interrupted": {
+    en: "We couldn't check the saved exam in this tab. The saved answers are unchanged and the original timer keeps running.",
+    fr: "Impossible de vérifier l’examen enregistré dans cet onglet. Les réponses sont conservées et le chronomètre continue de tourner.",
+  },
+  "mock.recovery.retry": { en: "Retry recovery", fr: "Réessayer la récupération" },
+  "mock.recovery.replace": {
+    en: "Opening another exam may replace the answers saved in this tab. Continue?",
+    fr: "Ouvrir un autre examen risque de remplacer les réponses enregistrées dans cet onglet. Continuer?",
+  },
   "mock.recovery.legacy": {
     en: "Your previous answers are available for review. Start a new exam to save a new result.",
     fr: "Vos réponses précédentes peuvent être consultées. Commencez un nouvel examen pour enregistrer un nouveau résultat.",

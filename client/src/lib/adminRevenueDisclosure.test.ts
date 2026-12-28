@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const h = vi.hoisted(() => ({
-  tab: "insights", data: undefined as any, kpis: undefined as any, loading: false, error: null as Error | null,
+  tab: "insights", data: undefined as any, kpis: undefined as any, business: undefined as any, loading: false, error: null as Error | null,
 }));
 vi.mock("react", async original => {
   const actual = await original<typeof import("react")>();
@@ -24,7 +24,7 @@ vi.mock("@/lib/trpc", () => {
   const procedures = new Proxy({}, { get: (_, name) => name === "founder" ? {
     report: { useQuery: () => ({ data: undefined, isLoading: false, isFetching: false, error: null }) },
   } : ({
-    useQuery: () => ({ data: name === "stats" ? h.data : name === "getProductKpis" ? h.kpis : undefined, isLoading: name === "stats" && h.loading,
+    useQuery: () => ({ data: name === "stats" ? h.data : name === "getProductKpis" ? h.kpis : name === "getBusinessRevenue" ? h.business : undefined, isLoading: name === "stats" && h.loading,
       isFetching: false, error: name === "stats" ? h.error : null, refetch: vi.fn() }),
     useMutation: () => ({ mutate: vi.fn() }),
   }) });
@@ -40,7 +40,7 @@ const stats = {
   revenueBreakdown: { purchasesCAD: 100, subscriptionsCAD: 25, teamFlexAddedCAD: 50,
     teamFlexGrossCAD: 60, teamFlexAlreadyCountedCAD: 10, paidFlexOrders: 1, flexLicencesSold: 2 },
 };
-beforeEach(() => { vi.stubGlobal("React", React); h.tab = "insights"; h.data = stats; h.kpis = undefined; h.loading = false; h.error = null; });
+beforeEach(() => { vi.stubGlobal("React", React); h.tab = "insights"; h.data = stats; h.kpis = undefined; h.business = undefined; h.loading = false; h.error = null; });
 afterEach(() => vi.unstubAllGlobals());
 
 for (const tab of ["insights", "revenue"]) {
@@ -106,4 +106,23 @@ describe("Admin paid-course report disclosure", () => {
       expect(report).toContain("Review purchases");
     });
   }
+});
+
+it.each(["insights", "revenue"])("reports US Flex orders in dollars of the original currency on %s", tab => {
+  h.tab = tab;
+  h.kpis = previewResult("admin.getProductKpis", {});
+  h.kpis.teamPipeline = { ...h.kpis.teamPipeline, valueAwaitingPaymentCAD: 100, valueAwaitingPaymentUSD: 246.40 };
+  h.business = { ...previewResult("admin.getBusinessRevenue", {}), paidRevenueCAD: 60, paidRevenueUSD: 89.99,
+    abandonedValueCAD: 100, abandonedValueUSD: 246.40,
+    orders: [{ id: 1, currency: "usd", status: "paid", licences: 2, paidCents: 8999, createdAt: new Date() },
+      { id: 2, currency: "usd", status: "pending", licences: 2, beforeTaxCents: 24640, createdAt: new Date() }] };
+  h.data = { ...stats, totalRevenueUSD: 218.99, revenueBreakdown: { ...stats.revenueBreakdown, purchasesUSD: 129,
+    teamFlexGrossUSD: 89.99, teamFlexAddedUSD: 89.99, teamFlexAlreadyCountedUSD: 0 } };
+  const html = renderToStaticMarkup(React.createElement(Admin));
+  expect(html).toContain("US$218.99");
+  expect(html).toContain("US$129.00");
+  expect(html).toContain("US$89.99");
+  expect(html).toContain("US$246.40");
+  expect(html).not.toContain("CA$89.99");
+  expect(html).not.toContain("CA$246.40");
 });

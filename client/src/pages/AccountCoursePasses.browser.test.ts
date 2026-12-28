@@ -107,6 +107,28 @@ it.each([320,1440])("lets a mixed-pass learner return to Québec practice at %i 
         return rect.width > 0 && rect.left >= bounds.left && rect.right <= Math.min(bounds.right, innerWidth);
       });
     })).toBe(true);
+    expect(await page.locator('a[href="/us/wastewater/collection"]').count()).toBeGreaterThan(0);
+    await section.getByRole("link", { name: /Pratiquer/ }).click();
+    expect(new URL(page.url()).pathname).toBe("/quebec/pratique/qc-ord");
+  }, { width, courses: ["us-ww-collection", "qc-ord"] });
+});
+
+it.each([320,1440])("lets an Ontario and Québec learner return to Québec practice at %i pixels", async width => {
+  await fixture([], async page => {
+    const section = page.getByRole("region", { name: "Cours du Québec" });
+    await section.getByRole("heading", { name: /\(ORD\)/ }).waitFor();
+    expect(await section.getAttribute("lang")).toBe("fr");
+    const tools = section.getByRole("link");
+    expect(await tools.evaluateAll(links => links.map(a => a.getAttribute("href")))).toEqual([
+      "/quebec/pratique/qc-ord", "/quebec/examen/qc-ord", "/quebec/cartes/qc-ord",
+    ]);
+    expect(await section.evaluate(el => {
+      const bounds = el.getBoundingClientRect();
+      return Array.from(el.querySelectorAll("a")).every(a => {
+        const rect = a.getBoundingClientRect();
+        return rect.width > 0 && rect.left >= bounds.left && rect.right <= Math.min(bounds.right, innerWidth);
+      });
+    })).toBe(true);
     expect(await page.locator('a[href="/class1-water"]').count()).toBeGreaterThan(0);
     await section.getByRole("link", { name: /Pratiquer/ }).click();
     expect(new URL(page.url()).pathname).toBe("/quebec/pratique/qc-ord");

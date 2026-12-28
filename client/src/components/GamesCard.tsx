@@ -6,7 +6,7 @@ import { readGamesNewSeen, writeGamesNewSeen } from "@/lib/courseGames";
 
 /** Dashboard card that points learners to the games for their current course. Hidden until the course has enough games. */
 export default function GamesCard({ courseKey, courseName }: { courseKey: string | undefined; courseName?: string }) {
-  const href = useCourseGamesHref(courseKey);
+  const href = useCourseGamesHref(courseKey, { focused: true });
   const [seen, setSeen] = useState(readGamesNewSeen);
   if (!href) return null;
   const open = () => { writeGamesNewSeen(); setSeen(true); };

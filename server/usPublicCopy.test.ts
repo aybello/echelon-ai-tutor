@@ -267,7 +267,7 @@ describe("US landing copy and shared presentation", () => {
     for (const field of ["region", "track", "course"]) {
       expect(finder).toContain('id={`${id}-' + field + '`}');
     }
-    expect(finder).toContain('usCourseHref(course, "practice", state?.code)');
+    expect(finder).toContain('usCourseHref(course, "practice", state?.code, params.getAll("stream").length === 1 ? track : undefined)');
     expect(finder).toContain('href={quizHref}>{t("Try this course", "Essayer ce cours")}');
     expect(landing).toContain('href={catalogueHref(item.key)}');
     expect(landing).toContain('href="/us/courses"');
@@ -295,9 +295,48 @@ describe("US landing copy and shared presentation", () => {
   });
 });
 
+it("distinguishes California Grade I wastewater practice from the general mock", () => {
+  const meta = META_MAP.get("/courses/ca-wastewater-treatment-i")!;
+  const body = regionalPageMeta(meta, "echelonpass.com").bodyHtml!;
+  expect(body).toContain("45 true or false questions, 25 multiple-choice questions and 10 math problems");
+  expect(body).toContain("Choose Grade I to practice that format and the separate math requirement");
+  expect(body).toContain("General practice uses 80 equally weighted multiple-choice questions");
+  expect(body).not.toContain("every question is multiple choice");
+});
+
 it("identifies local grades and links the state course on the initial state page", () => {
   const page = (slug: string) => STATIC_PAGE_META.find(candidate => candidate.path === "/us/states/" + slug)?.bodyHtml;
   expect(page("virginia")).toContain("<strong>Class 1</strong> · WPI Class IV Wastewater Treatment");
   expect(page("kansas")).toContain('href="https://echelonpass.com/courses/ks-water-supply?country=US&amp;state=KS"');
   expect(page("kansas")).not.toContain("Echelon does not offer a course for them yet");
+});
+
+it.each(["IL", "KS", "MN"])("keeps %s distribution selected from the initial state and course HTML", code => {
+  const slug = US_STATE_NAMES.find(state => state.code === code)!.slug;
+  const key = code.toLowerCase() + "-water-supply";
+  const query = `country=US&state=${code}&stream=water-distribution`;
+  const htmlQuery = query.replaceAll("&", "&amp;");
+  const state = META_MAP.get(`/us/states/${slug}`)!.bodyHtml!;
+  const distribution = state.split("<h2>Water Distribution</h2>")[1].split("</section>")[0];
+  const treatment = state.split("<h2>Water Treatment</h2>")[1].split("</section>")[0];
+  expect(distribution).toContain(`href="${US_SITE_URL}/courses/${key}?${htmlQuery}"`);
+  expect(distribution).toContain(`href="/us/practice/${key}?${htmlQuery}"`);
+  expect(treatment).not.toContain("stream=water-distribution");
+  const course = META_MAP.get("/courses/" + key)!;
+  const detail = (search: string) => regionalPageMeta(course, "echelonpass.com", search).bodyHtml!;
+  const html = detail(query + "&next=private");
+  expect(html).toContain(`href="/us/practice/${key}?${htmlQuery}"`);
+  expect(html).toContain(`/us/courses?${htmlQuery}&amp;usProduct=${key}#course-prices`);
+  expect(html).not.toContain("private");
+  for (const invalid of [query + "&state=WA", query + "&stream=water-treatment", query + "&province=ON", query.replace(code, "WA")]) {
+    expect(detail(invalid)).not.toContain("stream=water-distribution");
+  }
+});
+
+it("links a Texas Class D distribution detail view to the same practice stream", () => {
+  const meta = META_MAP.get("/courses/us-texas-class-d-water")!;
+  const query = "country=US&state=TX&stream=water-distribution";
+  const detail = (search: string) => regionalPageMeta(meta, "echelonpass.com", search).bodyHtml!;
+  expect(detail(query)).toContain('href="/us-texas-class-d-water?country=US&amp;state=TX&amp;stream=water-distribution"');
+  expect(detail(query.replace("TX", "KS"))).not.toContain("stream=water-distribution");
 });

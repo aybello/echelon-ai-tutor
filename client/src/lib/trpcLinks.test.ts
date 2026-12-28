@@ -17,7 +17,7 @@ afterEach(async () => {
   server = undefined;
 });
 
-async function fixture() {
+async function fixture(verifyReceipt = false) {
   const t = initTRPC.create({ transformer: superjson });
   const router = t.router({
     teamFlex: t.router({
@@ -30,6 +30,7 @@ async function fixture() {
     }),
     exam: t.router({
       recoverMock: t.procedure.input((input: unknown) => input as { sessionToken: string }).query(({ input }) => {
+        if (!verifyReceipt) return input;
         const manifest = verifyMockSession(input.sessionToken, "fixture-owner");
         return { sessionId: manifest.sessionId, questions: manifest.questionNums.length };
       }),
@@ -99,7 +100,7 @@ describe("application tRPC owner-read transport privacy", () => {
   });
 
   it("recovers a signed full exam larger than the HTTP header limit in one isolated POST", async () => {
-    const { client, requests } = await fixture();
+    const { client, requests } = await fixture(true);
     const spec = mockSpecification("mn-water-supply");
     // Use a real receipt with varied synthetic text so compression cannot shrink
     // the fixture below the size of an ordinary full exam.
@@ -143,6 +144,25 @@ describe("application tRPC owner-read transport privacy", () => {
       expect(forced.query("exam.recoverMock", { sessionToken: "unused" })).rejects.toMatchObject(refused),
       expect(forced.query("ordinary")).rejects.toMatchObject(refused),
     ]);
+  });
+
+  it("recovers full exam receipts without putting the signed form or pass in a URL", async () => {
+    const { client, requests } = await fixture();
+    const inputs = ["abc-water-treatment", "us-class1-water"].map(courseKey => ({
+      courseKey, sessionToken: "fixture-signed-form-".padEnd(64_000, "x"), accessToken: "fixture-pass",
+    }));
+    const recovered = await Promise.all(inputs.map(input => client.query("exam.recoverMock", input)));
+    expect(recovered).toEqual(inputs);
+    expect(requests).toHaveLength(2);
+    for (const input of inputs) {
+      const request = requests.find(item => item.body?.includes(input.courseKey))!;
+      expect(request).toMatchObject({ method: "POST", credentials: "include" });
+      expect(new URL(request.url).pathname).toBe("/api/trpc/exam.recoverMock");
+      expect(request.url).not.toMatch(/input=|fixture-|sessionToken|accessToken/);
+      expect(request.body).toContain(input.sessionToken);
+      expect(request.body).toContain(input.accessToken);
+      expect(request.activity).toBeTruthy();
+    }
   });
 
   it("preserves ordinary query and mutation methods and does not enable POST for unrelated reads", async () => {

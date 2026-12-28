@@ -133,7 +133,7 @@ function QcPracticeSession({ courseKey, scope, paused }: { courseKey: QuebecStud
       currentPath={course.quizPath}
       courseLabel={bank.certificate}
       courseTitle={bank.label}
-      courseSubtitle="Québec - unités métriques - pratique indépendante"
+      courseSubtitle="Québec · Unités métriques"
       headerGradient="linear-gradient(135deg, #0B1D30 0%, #1757B8 100%)"
       headerIcon="QC"
       headerActions={[
@@ -270,7 +270,7 @@ function QcSelectedMock({ courseKey, profile }: {
   if (dbUnavailable) return <QuizSkeleton dbUnavailable locale="fr" />;
   return <MockExamShell
     title={`${bank.label} - ${profile?.label ?? "examen de simulation"}`}
-    badge={`QUÉBEC · ${bank.certificate} · PRATIQUE INDÉPENDANTE`}
+    badge={`QUÉBEC · ${bank.certificate}`}
     noindex
     metaDescription={`Séance de pratique d'Échelon. Ce n'est pas l'examen de qualification du Ministère.`}
     qcProfile={profile?.id}

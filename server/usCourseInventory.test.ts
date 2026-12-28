@@ -1,4 +1,6 @@
-import { expect, it, vi } from "vitest";
+import { expect, it, onTestFinished, vi } from "vitest";
+import { wastewaterPaths, wastewaterVersion } from "../shared/wastewaterPaths";
+import { getCommercialAvailability } from "./commercialAvailability";
 import { getDb } from "./db";
 import { quizRouter } from "./routers/quizRouter";
 import type { TrpcContext } from "./_core/context";
@@ -12,6 +14,54 @@ function caller(rows: unknown[]) {
   vi.mocked(getDb).mockResolvedValue({ select: () => query } as unknown as Awaited<ReturnType<typeof getDb>>);
   return quizRouter.createCaller({ user: null, studentEmail: null, req: { headers: {}, cookies: {} }, res: {} } as TrpcContext);
 }
+
+it.each([
+  ["us-ww-treatment", 572, 148],
+  ["us-ww-collection", 617, 129],
+] as const)("uses the same distinct, released practice pool as commerce for %s", async (courseKey, totalQuestions, calculationQuestions) => {
+  onTestFinished(() => { vi.unstubAllEnvs(); });
+  vi.stubEnv("US_WASTEWATER_RELEASE", wastewaterVersion);
+  const api = caller([{ totalQuestions: 999, calculationQuestions: 12 }]);
+  vi.mocked(getDb).mockClear();
+  const db = { select: vi.fn() };
+  const inventory = await api.getCourseInventory({ courseKey });
+  expect(inventory).toEqual({
+    courseKey, totalQuestions, calculationQuestions, conceptualCards: totalQuestions - calculationQuestions,
+    mockQuestions: 100,
+  });
+  expect(await getCommercialAvailability(db, [{ key: courseKey }])).toEqual([
+    { key: courseKey, questionCount: inventory.totalQuestions },
+  ]);
+  expect(getDb).not.toHaveBeenCalled();
+  expect(db.select).not.toHaveBeenCalled();
+});
+
+it.each([undefined, "ww-2026-12-v2", "ww-2026-12-v5"])(
+  "does not publish inventory when the pass release is absent or mismatched (%s)",
+  async release => {
+    onTestFinished(() => { vi.unstubAllEnvs(); });
+    vi.stubEnv("US_WASTEWATER_RELEASE", release);
+    const api = caller([{ totalQuestions: 999, calculationQuestions: 12 }]);
+    vi.mocked(getDb).mockClear();
+    const db = { select: vi.fn() };
+    const products = [{ key: "us-ww-treatment" }, { key: "us-ww-collection" }];
+    for (const { key: courseKey } of products) {
+      await expect(api.getCourseInventory({ courseKey })).rejects.toMatchObject({ code: "NOT_FOUND" });
+    }
+    expect(await getCommercialAvailability(db, products)).toEqual([]);
+    expect(getDb).not.toHaveBeenCalled();
+    expect(db.select).not.toHaveBeenCalled();
+  },
+);
+
+it.each(wastewaterPaths)("keeps edition $key out of product inventory even on release", async path => {
+  onTestFinished(() => { vi.unstubAllEnvs(); });
+  vi.stubEnv("US_WASTEWATER_RELEASE", wastewaterVersion);
+  const api = caller([]);
+  vi.mocked(getDb).mockClear();
+  await expect(api.getCourseInventory({ courseKey: path.key })).rejects.toMatchObject({ code: "NOT_FOUND" });
+  expect(getDb).not.toHaveBeenCalled();
+});
 
 it.each([
   ["us-texas-class-d-water", 60],

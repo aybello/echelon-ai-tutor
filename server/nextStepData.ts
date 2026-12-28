@@ -3,12 +3,12 @@
  * streaks, answered questions, missed questions, exam dates and mock exam results.
  * It reads only. It writes nothing.
  */
-import { and, desc, eq, gte, or, sql } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, or, sql } from "drizzle-orm";
 import { examDates, examResults, questionAttempts, questions } from "../drizzle/schema";
 import { readOverallLearnerActivity } from "./courseLearnerProfile";
 import { attemptCourseFilter, attemptIdentityFilter, courseActivityScope, examCourseFilter } from "./courseActivityScope";
 import { normalizeWpiClass4Module, WPI_CLASS4_BANK } from "./mockBlueprint";
-import { readPracticeReviewCounts } from "./practiceReviewEligibility";
+import { readPracticeReviewCounts, sharedBankReview, usesPracticeReviewPool } from "./practiceReviewEligibility";
 import type { getDb } from "./db";
 import type { NextStepInput } from "../shared/nextStep";
 
@@ -42,7 +42,7 @@ export function wholeDaysSince(then: Date, now: Date): number {
 
 export async function gatherNextStepInput(
   db: Db, identity: LearnerIdentity, courseKey: string,
-  options: { now?: Date; timezoneOffsetMinutes?: number } = {},
+  options: { now?: Date; timezoneOffsetMinutes?: number; usPractice?: true } = {},
 ): Promise<NextStepInput> {
   const now = options.now ?? new Date();
   const offset = options.timezoneOffsetMinutes ?? 0;
@@ -56,18 +56,28 @@ export async function gatherNextStepInput(
   const practisedToday = Number(today?.total ?? 0) > 0;
 
   // Missed questions: the same eligibility the Missed Questions quiz uses.
-  const { totalMissed } = await readPracticeReviewCounts(db, identity, course.courseKey);
+  // dashboard.nextStep already verified access. Use one eligible set for both
+  // actions, keeping historical attempts from other regions out of this draw.
+  const review = usesPracticeReviewPool(course)
+    ? await sharedBankReview(db, identity, course.courseKey, {
+      hasAccess: true, usPractice: options.usPractice, includeAttempted: true,
+    })
+    : null;
+  const totalMissed = review
+    ? review.missedIds.length
+    : (await readPracticeReviewCounts(db, identity, course.courseKey)).totalMissed;
 
   // Module accuracy for this course. The 309A course keeps its own flow and is not scored here.
   let modules: NextStepInput["modules"] = [];
-  if (course.courseKey !== "electrician-309a") {
+  if (course.courseKey !== "electrician-309a" && review?.eligibleAttemptedIds?.length !== 0) {
     const rows = await db.select({
       module: questions.module,
       attempts: sql<number>`COUNT(*)`,
       correct: sql<number>`SUM(CASE WHEN ${questionAttempts.correct} = 'yes' THEN 1 ELSE 0 END)`,
     }).from(questionAttempts)
       .innerJoin(questions, and(eq(questions.bankKey, course.questionBankKey), eq(questions.questionNum, questionAttempts.questionId)))
-      .where(and(identityWhere, attemptCourseFilter(course.courseKey)))
+      .where(and(identityWhere, attemptCourseFilter(course.courseKey),
+        review?.eligibleAttemptedIds ? inArray(questions.questionNum, review.eligibleAttemptedIds) : undefined))
       .groupBy(questions.module);
     const merged = new Map<string, { attempts: number; correct: number }>();
     for (const r of rows) {

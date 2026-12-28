@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import * as accessService from "./_core/accessService";
 import { appRouter } from "./routers";
 import type { TrpcContext } from "./_core/context";
 import { issueMockSession, mockOwner, mockSpecification } from "./mockExamSession";
@@ -85,8 +86,10 @@ describe("issued mock submission", () => {
       isCalc: false,
     }));
     const issued = issueMockSession({ ...spec, owner: mockOwner(identity), preview: false, questionNums: all.map(q => q.questionNum), unscoredQuestionNums: all.slice(100).map(q => q.questionNum), issuedQuestions: classIvIssuedQuestions });
-    const result = await appRouter.createCaller(ctx).exam.submitMock({ sessionId: issued.manifest.sessionId, sessionToken: issued.token,
+    const request = () => appRouter.createCaller({ ...ctx, studentEmail: identity.studentEmail }).exam.submitMock({ sessionId: issued.manifest.sessionId, sessionToken: issued.token,
       examType: spec.examType, bankKey: spec.courseKey, answers: all.map((q, i) => ({ questionNum: q.questionNum, selectedIndex: i < correct || i >= 100 ? 0 : null })) });
+    const access = vi.spyOn(accessService, "resolveAccessForRequest").mockResolvedValueOnce(true);
+    const result = await request().finally(() => access.mockRestore());
     expect(result).toMatchObject({ score: correct, total: 100, pct: correct, passed: correct >= 70 });
     expect(result.review).toHaveLength(110);
     expect(result.review.filter(q => !q.scored)).toHaveLength(10);

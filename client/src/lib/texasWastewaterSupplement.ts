@@ -1,6 +1,7 @@
 import type { StudyQuestion } from "./wastewaterGuides/types";
+import type { TexasWastewaterGrade } from "@shared/usWastewaterLesson";
 
-export type TexasWastewaterGrade = "D" | "C" | "B" | "A" | "I" | "II" | "III";
+export type { TexasWastewaterGrade };
 
 const charts = "https://www.tceq.texas.gov/downloads/licensing/occupational/requirements/";
 const tac = (section: string, subject: string) => ({

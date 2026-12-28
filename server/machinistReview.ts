@@ -3,6 +3,9 @@ import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 import bankJson from './private/machinist429aBank.json';
 import lessonsJson from './private/machinist429aLessons.json';
+import {
+  MACHINIST_PRACTICE_VERSION, machinistPracticeDifficulty, machinistCalculationIds,
+} from './private/machinist429aPractice';
 
 export const VERSION = '429a-2026-12-v1';
 const AREAS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'] as const;
@@ -62,7 +65,8 @@ export function validateMachinistGradedSources(source: { practice: readonly unkn
   const labeled = (rows: readonly unknown[], pool: Row['pool']) => rows.every(q =>
     typeof q === 'object' && q !== null && 'pool' in q && q.pool === pool);
   if (!labeled(source.practice, 'practice') || !labeled(source.mock, 'mock')) throw badContent();
-  buildIndex([...source.practice, ...source.mock], source.lessons);
+  const { practice } = buildIndex([...source.practice, ...source.mock], source.lessons);
+  practicePrompts(practice);
 }
 let index: ReturnType<typeof buildIndex> | undefined;
 function data() { return index ??= buildIndex(); }
@@ -71,9 +75,22 @@ function data() { return index ??= buildIndex(); }
 function prompt(q: Row) {
   return { id: q.id, area: q.area, task: q.task, topic: q.topic, stem: q.stem, options: [...q.options] };
 }
+
+// buildIndex has checked ID uniqueness. Equal counts and per-ID lookups
+// require an exact match, even when an edition replaces a single question.
+const estimates = new Map(Object.entries(machinistPracticeDifficulty));
+function practicePrompts(practice: readonly Row[]) {
+  if (MACHINIST_PRACTICE_VERSION !== VERSION || estimates.size !== practice.length) throw badContent();
+  return practice.map(q => {
+    const difficulty = estimates.get(q.id);
+    if (!difficulty || !q.id.startsWith(`429A-${q.area}-P`)) throw badContent();
+    return { ...prompt(q), difficulty, isCalculation: machinistCalculationIds.has(q.id) };
+  });
+}
+
 export function catalog(owner: string) {
   const { practice, lessons } = data();
-  return { owner, version: VERSION, suite: MACHINIST_SUITE_METADATA, practice: practice.map(prompt), lessons };
+  return { owner, version: VERSION, suite: MACHINIST_SUITE_METADATA, practice: practicePrompts(practice), lessons };
 }
 function practiceRow(id: string) {
   const q = data().practiceById.get(id);

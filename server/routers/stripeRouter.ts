@@ -41,7 +41,7 @@ import { eq, and, gt, count, isNull } from "drizzle-orm";
 import { ENV } from "../_core/env";
 import { notifyOwner } from "../_core/notification";
 import { resolveAccessForRequest, verifyAccessTokenAndRecheckDb } from "../_core/accessService";
-import { usesStateMockAccess } from "../../shared/stateMockAccess";
+import { usesVerifiedMockPass } from "../../shared/stateMockAccess";
 import { practiceIdentity } from "../practiceQuestionReceipt";
 import { resolveCourseKey } from "../../shared/courseRegistry";
 import { validateOneTimeCheckout } from "../stripe/validateOneTimeCheckout";
@@ -55,7 +55,7 @@ import { hashAnalyticsAnonymousId, trackEvent } from "../analytics";
 import { savePurchaseExamDate } from "../purchaseExamDate";
 import { buildTeamSubscriptionBillingDocumentOptions } from "../stripe/teamBillingDocuments";
 import { assertLearnerStateAllowed } from "../_core/assessmentOnlySession";
-import { buildPricingHref, funnelProvince, individualCheckoutCancelPath, individualCheckoutState, sharedWpiCheckoutState } from "../../shared/funnelNavigation";
+import { buildPricingHref, checkoutEditionReturn, funnelProvince, individualCheckoutCancelPath, individualCheckoutState, sharedWpiCheckoutState } from "../../shared/funnelNavigation";
 import { hasNovaScotiaProvince, isNovaScotiaCheckoutAllowed } from "../../shared/novaScotiaPreparation";
 import { isPublicUSCheckoutContext } from "../../shared/usStudyContext";
 import { createHiringCheckout } from "../hiring/service";
@@ -258,8 +258,13 @@ export const stripeRouter = router({
       const hintAllowed = !trustedReferrer || isPublicUSCheckoutContext(trustedReferrer, input.studyState);
       const studyState = (usSite || stream) && hintAllowed ? publicStudyState(input.studyState) : undefined;
       const selectedPass = studyState ? buildPricingHref(product.key, undefined, `country=US&state=${studyState}`) : null;
-      const cancelUrl = new URL(selectedPass ?? individualCheckoutCancelPath(product.key, ctx.req.headers.referer, appBaseUrl), appBaseUrl);
-      if (trustedReferrer && !isPublicUSCheckoutContext(trustedReferrer)) cancelUrl.searchParams.delete("state");
+      const cancelPath = selectedPass && stream ? checkoutEditionReturn(selectedPass, trustedReferrer)
+        : selectedPass ?? individualCheckoutCancelPath(product.key, ctx.req.headers.referer, appBaseUrl);
+      const cancelUrl = new URL(cancelPath, appBaseUrl);
+      if (trustedReferrer && !isPublicUSCheckoutContext(trustedReferrer)) {
+        cancelUrl.searchParams.delete("state");
+        cancelUrl.searchParams.delete("editionGrade");
+      }
       const checkoutState = usSite ? individualCheckoutState(product.key, cancelUrl.searchParams.get("state")) : undefined;
       const guestState = publicStudyState(checkoutState);
       const channel = input.analyticsContext?.channel ?? (
@@ -677,7 +682,7 @@ export const stripeRouter = router({
       // The legacy email input is not proof of identity. Token access above is
       // resolved from the signed token itself and rechecked against live entitlements.
       if (!isOwner && canonical?.isActive) void observePaidCourse(ctx, canonical.courseKey, hasAccess ? "paid_course_granted" : "paid_course_denied");
-      if (hasAccess && usesStateMockAccess(input.examType)) {
+      if (hasAccess && usesVerifiedMockPass(input.examType)) {
         const { owner, context } = await practiceIdentity(ctx, input.accessToken);
         if (context.user || normalizeEmail(context.studentEmail)) return { hasAccess, isOwner, recoveryOwner: owner };
       }

@@ -1,8 +1,10 @@
+import { nyStudyReturn } from "@/lib/usGradeLinks";
 import { useState } from "react";
 import { Link } from "wouter";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import UsCoursePurchase from "@/components/UsCoursePurchase";
 import { usCoursePassHref } from "@shared/funnelNavigation";
+import { waterPracticeContext } from "@shared/usWaterPractice";
 import { getCourseByKey } from "@shared/courseRegistry";
 
 /**
@@ -24,6 +26,9 @@ export default function UsQuizOffer({ courseKey, search, onOpenChange }: {
   const course = getCourseByKey(courseKey);
   const detailsHref = usCoursePassHref(courseKey, search);
   if (!course || !detailsHref) return null;
+  // A preview quiz can be the first purchase entry. Keep the selected water
+  // guide when the browser omits Referer, using only a listed course/state pair.
+  const selected = waterPracticeContext(search, courseKey);
   const change = (next: boolean) => { setOpen(next); onOpenChange?.(next); };
 
   // The button is the dialog's own trigger, so closing returns focus to it.
@@ -37,13 +42,13 @@ export default function UsQuizOffer({ courseKey, search, onOpenChange }: {
         <DialogDescription>
           Your quiz is paused here. Closing this window takes you straight back to the same question.
         </DialogDescription>
-        <UsCoursePurchase courseKey={courseKey} source="us-quiz-offer" />
+        <UsCoursePurchase courseKey={courseKey} stateCode={selected?.state} source="us-quiz-offer" />
         <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", marginTop: 4 }}>
           <button type="button" onClick={() => change(false)}
             style={{ background: "none", border: "1px solid #CBD5E1", borderRadius: 8, padding: "8px 14px", cursor: "pointer", font: "inherit" }}>
             Back to my free quiz
           </button>
-          <Link href={detailsHref} style={{ color: "#1D4ED8", fontSize: 14 }}>See full course details</Link>
+          <Link href={nyStudyReturn(detailsHref, courseKey, search)} style={{ color: "#1D4ED8", fontSize: 14 }}>See full course details</Link>
         </div>
       </DialogContent>
     </Dialog>

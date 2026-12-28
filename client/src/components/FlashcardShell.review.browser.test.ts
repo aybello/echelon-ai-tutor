@@ -18,21 +18,37 @@ beforeAll(async () => {
       contents: `
         import { createRoot } from "react-dom/client";
         import FlashcardShell from "./client/src/components/FlashcardShell";
+        import WpiCards from "./client/src/pages/WpiClass1WastewaterFlashcards";
+        import { useQuestionBank } from "@/hooks/useQuestionBank";
+        import { Route, Switch } from "wouter";
+        function Practice() {
+          const { questions } = useQuestionBank("wpi-class1-wastewater");
+          return <output data-testid="practice-bank">{questions[0].question}</output>;
+        }
         const exam = location.pathname.slice(1);
         const cards = [11, 12, 13].map(id => ({
           id, module: "Sampling", question: "Question " + id,
           options: ["Sample", "Blank"], correct: 0, explanation: "Test explanation"
         }));
         createRoot(document.getElementById("root")).render(
-          <FlashcardShell questions={cards} modules={["Sampling"]} examName="Study"
-            examType={exam} backPath={"/" + exam} />
+          <Switch>
+          <Route path="/wpi-class1-wastewater-flashcards" component={WpiCards} />
+          <Route path="/wpi-class1-wastewater" component={Practice} />
+          <Route><FlashcardShell questions={cards} modules={["Sampling"]} examName="Study"
+            examType={exam} backPath={"/" + exam} /></Route>
+          </Switch>
         );
       `,
     },
     plugins: [{
       name: "isolated-flashcard-session",
       setup(builder) {
-        builder.onResolve({ filter: /^@\/(components\/SiteNav|_core\/hooks\/useAuth|hooks\/useLearningActivitySession|lib\/trpc)$/ },
+        builder.onResolve({ filter: /^@\/components\/PurchaseGate$/ },
+          args => ({ path: args.path, namespace: "gate" }));
+        builder.onLoad({ filter: /.*/, namespace: "gate" }, () => ({
+          contents: "export default function Purchased({children}) { return children; }",
+        }));
+        builder.onResolve({ filter: /^@\/(components\/SiteNav|hooks\/usePageMeta|_core\/hooks\/useAuth|hooks\/useLearningActivitySession|lib\/trpc)$/ },
           args => ({ path: args.path, namespace: "session" }));
         builder.onLoad({ filter: /.*/, namespace: "session" }, () => ({
           contents: `
@@ -41,10 +57,20 @@ beforeAll(async () => {
               return { user: location.search === "?signed" ? { email: "study@example.invalid" } : null };
             }
             export function useLearningActivitySession() {}
+            export function usePageMeta() {}
             const progress = { knownIds: [] };
             export const trpc = {
               useUtils: () => ({}),
               dashboardAuth: { me: { useQuery: () => ({ data: null }) } },
+              quiz: {
+                getQuestions: { useQuery: ({bankKey, usPractice}) => ({ data: { questions: [{
+                  id: 1, question: bankKey + (usPractice ? " US" : " CA"), module: "Sampling",
+                  options: location.search.includes("malformed=1") ? null : ["Sample", "Blank"],
+                  correctIndex: 0, explanation: "Synthetic explanation",
+                }] } }) },
+                getBankMeta: { useQuery: () => ({ data: { modules: ["Sampling"], totalQuestions: 1 } }) },
+                getModuleOverviews: { useQuery: () => ({ data: {} }) },
+              },
               flashcard: {
                 getProgress: { useQuery: () => ({ data: progress }) },
                 updateProgress: { useMutation: () => ({
@@ -63,9 +89,9 @@ beforeAll(async () => {
 
 afterAll(async () => { await browser?.close(); });
 
-async function openDeck(path: string, width: number) {
+async function openDeck(path: string, width: number, host = "study.example.invalid") {
   const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce", serviceWorkers: "block" });
-  const url = "https://study.example.invalid/" + path;
+  const url = "https://" + host + "/" + path;
   await page.route("**/*", route => route.request().isNavigationRequest() && route.request().url() === url
     ? route.fulfill({ contentType: "text/html", body: `<!doctype html><meta name="viewport" content="width=device-width"><div id="root"></div><script>${script.replace(/<\/script/gi, "<\\/script")}</script>` })
     : route.abort());
@@ -144,6 +170,41 @@ it("describes just the visible side when a keyboard user flips a card", async ()
     await browserExpect(card).toHaveAccessibleDescription("Sample Test explanation", { timeout: 1000 });
     await card.press("Enter");
     await browserExpect(card).toHaveAccessibleDescription(/^Question 1[123]$/, { timeout: 1000 });
+  } finally {
+    await page.close();
+  }
+});
+
+it.each([
+  ["country=CA", "country=CA", "CA", 390],
+  ["country=CA&province=AB", "province=AB", "CA", 1280],
+  ["province=BC", "province=BC", "CA", 390],
+  ["country=US&state=AK", "country=US&state=AK", "US", 1280],
+  ["country=US&state=AK&province=NS", "province=NS", "CA", 390],
+] as const)("returns from the shared WPI deck to the same practice pool for %s", async (search, hint, market, width) => {
+  const page = await openDeck("wpi-class1-wastewater-flashcards?" + search + "&token=discard", width, "echelonpass.com");
+  try {
+    const card = page.getByTestId("flashcard-study-card");
+    const expected = "wpi-class1-wastewater " + market;
+    await browserExpect(card).toHaveAccessibleDescription(expected);
+    const href = await page.getByRole("link", { name: "Back", exact: true }).getAttribute("href");
+    await card.press("Enter");
+    await page.getByRole("button", { name: "Got It!", exact: true }).press("Enter");
+    const back = page.getByRole("link", { name: "Back to WPI Class I Wastewater", exact: true });
+    await back.click();
+    expect(await page.getByTestId("practice-bank").innerText()).toBe(expected);
+    expect(href).toBe("/wpi-class1-wastewater?" + hint);
+    expect(page.url()).toBe("https://echelonpass.com" + href);
+  } finally {
+    await page.close();
+  }
+});
+
+it.each(["country=US&state=AK", "province=AB"])("retains the shared practice selection after a deck error for %s", async search => {
+  const page = await openDeck("wpi-class1-wastewater-flashcards?" + search + "&malformed=1", 390, "echelonpass.com");
+  try {
+    const back = page.getByRole("link", { name: /Back to Quiz/ });
+    expect(await back.getAttribute("href")).toBe("/wpi-class1-wastewater?" + search);
   } finally {
     await page.close();
   }

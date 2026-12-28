@@ -62,7 +62,7 @@ export default function USLanding() {
     ? example?.courseKey : undefined;
   const stateDetailsHref = `${state ? `/us/states/${state.slug}` : "/us/states"}${streamKey ? `?stream=${streamKey}` : ""}${selectedKey ? `&usProduct=${encodeURIComponent(selectedKey)}` : ""}`;
   const formulaHref = example && usCourseHref(example, "formula", stateConfig?.code);
-  const practiceHref = example && usCourseHref(example, "practice", stateConfig?.code);
+  const practiceHref = example && usCourseHref(example, "practice", stateConfig?.code, query.getAll("stream").length === 1 ? streamKey : undefined);
   const mockHref = example && usCourseHref(example, "mock", stateConfig?.code);
   const streamSummary = (stream: string) => {
     if (stateConfig) {

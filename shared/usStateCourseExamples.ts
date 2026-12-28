@@ -74,7 +74,7 @@ export const US_STATE_COURSE_EXAMPLES: Readonly<Record<string, CourseSeoContent>
     question: "A clarifier holds 125,000 gallons and the flow is 1.0 MGD. What is the detention time?",
     explanation: "Multiply 125,000 by 24 and divide by 1,000,000 to get 3 hours.",
     faqQuestion: "What is on the state's Grade I wastewater exam?",
-    faqAnswer: "The state lists 45 true or false questions, 25 multiple-choice questions and 10 math problems in two and a half hours. Our mock exam uses the same total and time, but every question is multiple choice.",
+    faqAnswer: "The state lists 45 true or false questions, 25 multiple-choice questions and 10 math problems in two and a half hours. Choose Grade I to practice that format and the separate math requirement. General practice uses 80 equally weighted multiple-choice questions.",
   },
   "ca-wastewater-treatment-iv": {
     focus: "Work on process control, nutrient removal, digestion, recycled water rules and supervision. The math uses several steps.",

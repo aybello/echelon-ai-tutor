@@ -29,3 +29,23 @@ export function finishUsFlexOrder(orderId: number) {
     if (attempt?.orderId === orderId) sessionStorage.removeItem(storageKey);
   } catch { /* A confirmed order must remain accessible without storage. */ }
 }
+
+// A shared browser can need a fresh manager login after checkout. Preserve
+// only this order's unexpired retry ID, never the previous buyer or cart.
+export function pendingFlexRetry(next: string) {
+  const match = /^\/team\?flex_order_id=([1-9]\d{0,15})&session_id=cs_[A-Za-z0-9_]{1,250}$/.exec(next);
+  if (!match || !Number.isSafeInteger(Number(match[1]))) return;
+  try {
+    const { id, fingerprint, expires, orderId } = JSON.parse(sessionStorage.getItem(storageKey) || "{}");
+    if (orderId !== Number(match[1]) || typeof expires !== "number" || expires <= Date.now() ||
+        typeof id !== "string" || !/^[0-9a-f-]{36}$/.test(id) ||
+        typeof fingerprint !== "string" || !/^[0-9a-f]{64}$/.test(fingerprint)) return;
+    return () => {
+      try {
+        if (sessionStorage.getItem(storageKey) === null) {
+          sessionStorage.setItem(storageKey, JSON.stringify({ orderId, id, fingerprint, expires }));
+        }
+      } catch { /* Server checks remain authoritative. */ }
+    };
+  } catch { return; }
+}

@@ -1,3 +1,4 @@
+import { getPracticeGuidePath } from "../lib/practiceResources";
 import { chromium, type Browser, type Page } from "@playwright/test";
 import { build } from "esbuild";
 import { afterAll, beforeAll, expect, it } from "vitest";
@@ -47,8 +48,11 @@ beforeAll(async () => {
     } }],
   });
   for (const file of result.outputFiles) if (file.path.endsWith(".js")) scripts.set("/" + file.path.split("/").pop(), file.text);
+  // Split builds also emit lab and tutor CSS. Match the /stdin.js entry loaded by the fixture.
+  const entryStyles = result.outputFiles.find(file => file.path.endsWith("/stdin.css"));
+  if (!entryStyles) throw new Error("Missing guide fixture entry stylesheet");
   css = ["FullSiteRedesign", "TeamsRedesign", "LearningRedesign"].map(name => readFileSync("client/src/styles/" + name + ".css", "utf8")).join("\n")
-    + result.outputFiles.find(file => file.path.endsWith(".css"))!.text;
+    + entryStyles.text;
   browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || chromium.executablePath(), args: ["--no-sandbox"] });
 }, 30000);
 afterAll(async () => { await browser?.close(); });
@@ -233,3 +237,120 @@ it("opens both municipal guides, resumes a network topic and preserves the US st
   expect(Object.fromEntries(query)).toEqual({country:"US",state:"NY",stream:"water-distribution",plant:"supply"});
  });
 },25000);
+
+it.each([
+  ["AK", "wpi-class1-wastewater", "/wpi-class1-wastewater"],
+  ["TX", "tx-wastewater-treatment-c", "/us/practice/tx-wastewater-treatment-c"],
+])("returns from the reading guide to %s %s until the learner changes course", async (state, key, path) => {
+  await fixture(390, async page => {
+    const href = getPracticeGuidePath(path, `country=US&state=${state}&token=ignore`);
+    await page.goto("https://echelonpass.com" + href);
+    const picker = page.getByLabel("Practice course");
+    const practice = page.locator(".guide-nav__course a");
+    expect(await picker.inputValue()).toBe(key);
+    expect(await practice.getAttribute("href")).toBe(`${path}?country=US&state=${state}&source=process-guides&module=Treatment+Process`);
+    await picker.selectOption("");
+    expect(await practice.getAttribute("href")).toBe(`/us/courses?state=${state}&stream=wastewater-treatment`);
+  });
+}, 15000);
+
+it("keeps a fresh US guide choice empty when course hints disagree", async () => {
+  await fixture(1440, async page => {
+    const search = "country=US&state=AK&course=wpi-class1-wastewater";
+    for (const extra of ["", "&state=TX&stream=wastewater-treatment", "&stream=water-treatment",
+      "&stream=wastewater-treatment&course=wpi-class2-wastewater", "&stream=wastewater-treatment&province=BC"]) {
+      await page.goto("https://echelonpass.com/wastewater?" + search + extra);
+      expect(await page.getByLabel("Practice course").inputValue()).toBe("");
+    }
+  });
+}, 15000);
+
+it("refreshes an open Missouri guide at midnight Central without resetting the chosen course", async () => {
+  await fixture(390, async page => {
+    const change = Date.parse("2027-01-01T06:00:00Z");
+    await page.clock.install({ time: change - 120_000 });
+    await page.goto("https://echelonpass.com/process?country=US&state=MO");
+    const picker = page.getByLabel("Practice course");
+    await picker.selectOption("mo-water-treatment");
+    const choices = () => picker.locator("option").evaluateAll(options =>
+      options.map(option => (option as HTMLOptionElement).value).filter(Boolean).sort());
+    expect(await choices()).toEqual(["mo-water-treatment"]);
+    await page.clock.fastForward(121_000);
+    expect(await choices()).toEqual([
+      "mo-water-treatment", "us-class1-water", "wpi-class2-water", "wpi-class3-water", "wpi-class4-water",
+    ]);
+    expect(await picker.inputValue()).toBe("mo-water-treatment");
+    await picker.selectOption("us-class1-water");
+    expect(await page.locator(".guide-nav__course a").getAttribute("href"))
+      .toBe("/us-class1-water?country=US&state=MO&source=process-guides");
+  });
+}, 15000);
+
+it.each([
+  [390, "/class3-water", "", "ontario", "3"],
+  [1280, "/oit-ww", "", "ontario", "oit"],
+  [390, "/wpi-class4-water-coll", "province=BC", "wpi", "4"],
+  [1280, "/class2-water-dist", "", "ontario", "2"],
+] as const)("returns Canadian guide feedback at %i px to %s without resetting saved preferences",
+  async (width, path, search, family, grade) => {
+    await fixture(width, async page => {
+      const host = "echeloninstitute.ca";
+      const guide = getPracticeGuidePath(path, search, host)!;
+      await page.goto("https://" + host + guide);
+      const jurisdiction = page.getByLabel("Exam jurisdiction");
+      const level = page.getByLabel("Certification level");
+      const target = async () => new URL((await page.locator(".guide-nav__course a").getAttribute("href"))!, page.url());
+      expect(await jurisdiction.inputValue()).toBe(family);
+      expect(await level.inputValue()).toBe(grade);
+      expect((await target()).pathname).toBe(path);
+      if (search) expect((await target()).searchParams.get("province")).toBe("BC");
+      await page.goto("https://" + host + "/process");
+      expect(await jurisdiction.inputValue()).toBe("ontario");
+      expect(await level.inputValue()).toBe("1");
+      await page.goto("https://" + host + guide);
+      await level.selectOption("1");
+      expect(await jurisdiction.inputValue()).toBe(family);
+      expect(await level.inputValue()).toBe("1");
+      expect((await target()).pathname).not.toBe(path);
+    });
+  });
+
+it.each([
+  ["MN", "/us/practice/mn-water-supply", "mn-water-supply"],
+  ["IL", "/us/practice/il-water-supply", "il-water-supply"],
+])("fits the %s course picker on a phone and returns to the combined water pass", async (state, path, key) => {
+  await fixture(390, async page => {
+    const host = "echelonpass.com";
+    for (const query of ["", `country=US&state=${state}&stream=water-distribution`]) {
+      const guide = getPracticeGuidePath(path, query, host);
+      expect(guide).toBeTruthy();
+      await page.goto("https://" + host + guide);
+      const picker = page.getByLabel("Practice course");
+      await picker.waitFor();
+      expect(await picker.inputValue()).toBe(key);
+      expect(await picker.evaluate(el => {
+        const box = el.getBoundingClientRect();
+        return box.left >= 0 && box.right <= window.innerWidth;
+      })).toBe(true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+      const target = new URL((await page.locator(".guide-nav__course a").getAttribute("href"))!, page.url());
+      expect(target.pathname).toBe(path);
+      expect(target.searchParams.get("state")).toBe(state);
+      expect(target.searchParams.get("stream")).toBe(query ? "water-distribution" : null);
+    }
+  });
+});
+
+it("preserves the original collection grade when opening a related treatment lab", async () => {
+  await fixture(390, async page => {
+    const url = "https://echelonpass.com/wastewater?country=US&state=MA&course=us-ww-collection&stream=wastewater-collection&editionGrade=III";
+    await page.goto(url);
+    const lab = page.locator('.guide-nav a[href^="/process-lab"]');
+    const params = new URL((await lab.getAttribute("href"))!, url).searchParams;
+    expect(params.get("stream")).toBe("wastewater-collection");
+    expect(params.get("editionGrade")).toBe("III");
+    expect(await page.locator('.guide-nav__course a[href^="/us/wastewater/"]').count()).toBe(0);
+    await page.goto(url.replace("/wastewater?", "/collection-guide?resume=1&") + "&stream=wastewater-treatment");
+    expect(await lab.getAttribute("href")).not.toContain("editionGrade=");
+  });
+});

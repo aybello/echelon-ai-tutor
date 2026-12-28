@@ -1,12 +1,13 @@
+import type { ToolbarIdentity } from '@/components/CourseToolbar';
 import type { ComponentType, ReactNode } from 'react';
-import { courseSuiteTabs, durationLabel, prepareCourseStudy, type CourseSuiteDefinition, type CourseSuiteMetadata, type CourseSuiteRegistry, type PreparedCourseStudy, type Flashcard, type StudyLesson, type SuitePage, type SuitePrompt } from '@shared/courseSuite';
+import { MACHINIST_429A_SUITE, courseSuiteTabs, durationLabel, prepareCourseStudy, type CourseSuiteDefinition, type CourseSuiteMetadata, type CourseSuiteRegistry, type PreparedCourseStudy, type Flashcard, type StudyLesson, type SuitePage, type SuitePracticePrompt } from '@shared/courseSuite';
 import { CourseHeading, CourseTabs, type CourseStat } from '@/components/MachinistCoursePresentation';
 import { CourseSuiteTutorProvider, type SuiteTutorSend } from './CourseSuiteTutor';
 import { FlashcardDeck, MatchGame, StudyNotes, type FlashcardProgress, type MatchProgress } from './StudyTools';
 
 /** Grade-specific presentation after the base course metadata has been verified. */
 export type MockFormat = { questions: number; unscored?: number; passPercent?: number; durationMinutes?: number };
-export type AssessmentProps<A, P> = { mockFormat?: MockFormat; onExit?: () => void; authority: A; session: P; course: CourseSuiteDefinition; study: PreparedCourseStudy; inSuite: true; notice?: ReactNode };
+export type AssessmentProps<A, P> = { mockFormat?: MockFormat; onExit?: () => void; authority: A; session: P; course: CourseSuiteDefinition; study: PreparedCourseStudy; inSuite: true; notice?: ReactNode; mockSettings?: ReactNode };
 /** Bind an existing assessment engine once, keeping its own attempt/progress contract. */
 export interface AssessmentDriver<A, P> {
   family: CourseSuiteDefinition['family'];
@@ -18,7 +19,7 @@ export interface BoundCourseSuite<A, P> {
   course: CourseSuiteDefinition; owner: string; authority: A; study: PreparedCourseStudy; tutor: SuiteTutorSend; driver: AssessmentDriver<A, P>;
 }
 type Files<T> = Readonly<Record<string, readonly T[]>>;
-export interface StudySources { practice: Files<SuitePrompt>; lessons: Files<StudyLesson>; cards: Files<Flashcard> }
+export interface StudySources { practice: Files<SuitePracticePrompt>; lessons: Files<StudyLesson>; cards: Files<Flashcard> }
 function read<T>(files: Files<T>, ref: string) {
   if (!files || !Object.prototype.hasOwnProperty.call(files, ref)) throw new Error(`Course suite: missing study source ${ref}`);
   return files[ref]!;
@@ -43,7 +44,9 @@ export function bindCourseSuite<A, P>(registry: CourseSuiteRegistry,
   return { course, owner: adapter.owner, authority: adapter.assessment, tutor: adapter.tutor, study, driver };
 }
 
-export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered, flashcards, game, onFlashcards, onGame, notice, toolPrefix = 'course-suite', onPracticeSection, renderVisual, persistProgress, mockFormat }: {
+export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered, flashcards, game, onFlashcards, onGame, notice, mockSettings, toolPrefix = 'course-suite', onPracticeSection, renderVisual, persistProgress, mockFormat, navigation }: {
+  navigation?: ToolbarIdentity;
+  mockSettings?: ReactNode;
   /** Omitted selects the base exam. Null requires a valid choice before opening a mock. */
   mockFormat?: MockFormat | null;
   persistProgress?: boolean;
@@ -55,8 +58,12 @@ export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered
 }) {
   const { course, study, driver: { Practice, Mock } } = binding;
   const exam = mockFormat ? { ...course.exam, ...mockFormat } : course.exam;
-  const mockIntro = mockFormat
-    ? `The selected grade has ${mockFormat.questions} questions in its timed mock (${durationLabel(exam.durationMinutes)}).`
+  const mockIntro = mockFormat === null
+    ? 'Choose an available exam in the Mock Exam tab to see its length and time limit.'
+    : mockFormat
+    ? `The selected grade has ${exam.questions} questions in its timed mock (${durationLabel(exam.durationMinutes)}).`
+    : exam.questions < exam.poolSize
+    ? `The timed mock (${durationLabel(exam.durationMinutes)}) draws ${exam.questions} questions from a ${exam.pool === 'reserved' ? 'separate ' : ''}pool of ${exam.poolSize}.`
     : `The timed mock (${durationLabel(exam.durationMinutes)}) uses ${exam.pool === 'reserved' ? 'a separate set' : 'a pool'} of ${exam.poolSize} questions.`;
   const tabs = courseSuiteTabs(course.locale);
   const selected = tabs.find(t => t.id === page);
@@ -70,9 +77,8 @@ export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered
   // the selected element mounts; switching tabs cannot start or resume a mock.
   const views: Record<SuitePage, { stats: CourseStat[]; view: ReactNode }> = {
     practice: { stats: [done, sections], view: <Practice {...assessment} notice={notice} /> },
-    mock: mockFormat === null ? { stats: [], view: null } : {
-      stats: [{ value: exam.questions, label: 'questions' }, { value: durationLabel(exam.durationMinutes), label: 'time limit' }, { value: `${exam.passPercent}%`, label: 'to pass' }],
-      view: <Mock {...assessment} mockFormat={mockFormat} onExit={exit} />,
+    mock: {
+      stats: [], view: mockFormat === null ? null : <Mock {...assessment} notice={notice} mockSettings={mockSettings} mockFormat={mockFormat} onExit={exit} />,
     },
     flashcards: { stats: [{ value: study.deck.length, label: 'cards' }, sections], view: <FlashcardDeck persistProgress={persistProgress} deck={study.deck} testId={`${toolPrefix}-flashcards`} initialState={flashcards} onStateChange={onFlashcards} onExit={exit} /> },
     games: { stats: [{ value: study.rounds.length, label: 'rounds' }, sections], view: <MatchGame rounds={study.rounds} testId={`${toolPrefix}-match-game`} initialState={game} onStateChange={onGame} onExit={exit} /> },
@@ -82,13 +88,15 @@ export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered
   };
   const { stats, view } = views[selected.id];
   return <CourseSuiteTutorProvider key={JSON.stringify([course.key, course.version, binding.owner])} binding={binding}>
-    <CourseTabs tabs={tabs} page={page} onChange={onPage} />
+    <CourseTabs identity={navigation ?? (course.key === MACHINIST_429A_SUITE.key ? undefined : {
+      title: course.displayName, name: course.displayName, region: course.access.label, mark: selected.icon,
+    })} tabs={tabs} page={page} onChange={onPage} />
     {page === 'practice' ? <>
       <h1 className="sr-only">{selected.title}</h1>
       {view}
-    </> : <>
-      <CourseHeading eyebrow={`${course.displayName} · ${course.access.label}`} title={selected.title} stats={stats} />
-      <div className="practice-content machinist-body">{notice}{view}</div>
+    </> : page === 'mock' && mockFormat !== null ? view : <>
+      <CourseHeading eyebrow="" title={selected.title} stats={stats} />
+      <div className="practice-content machinist-body">{notice}{page === 'mock' && mockSettings}{view}</div>
     </>}
   </CourseSuiteTutorProvider>;
 }

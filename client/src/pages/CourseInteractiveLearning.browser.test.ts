@@ -3,6 +3,7 @@ import { chromium, type Browser, type Page } from "@playwright/test";
 import { build } from "esbuild";
 import { engineExampleSchema } from "../../../server/interactiveContent/engine/schema";
 import { interactiveDrillExampleSchema } from "../../../shared/interactiveSessions";
+import { courseGamesShortcut } from "../lib/courseNavigation";
 
 let browser: Browser;
 let script: string;
@@ -12,6 +13,10 @@ let script: string;
 beforeAll(async () => {
   const result = await build({
     bundle: true,
+    // Each isolated page receives the bundle again. Keep React's development
+    // checks while reducing the script transferred over the browser protocol.
+    minify: true,
+    define: { "process.env.NODE_ENV": '"development"' },
     write: false,
     format: "iife",
     jsx: "automatic",
@@ -36,7 +41,7 @@ beforeAll(async () => {
     plugins: [{
       name: "isolated-course-practice",
       setup(builder) {
-        builder.onResolve({ filter: /^(wouter|@\/lib\/trpc|@\/hooks\/usePageMeta)$/ }, args => ({ path: args.path, namespace: "mock" }));
+        builder.onResolve({ filter: /^(wouter|@\/lib\/trpc|@\/hooks\/usePageMeta|@\/components\/SiteNav)$/ }, args => ({ path: args.path, namespace: "mock" }));
         builder.onLoad({ filter: /.*/, namespace: "mock" }, args => {
           const modules: Record<string, string> = {
             wouter: `
@@ -50,6 +55,7 @@ beforeAll(async () => {
               export const useSearch = () => useSyncExternalStore(subscribe,snapshot).search;
               export const Link = ({href,children,...props}) => React.createElement('a',{href,...props},children);
             `,
+            "@/components/SiteNav": `export default () => null;`,
             "@/hooks/usePageMeta": `export const usePageMeta = () => {};`,
             "@/lib/trpc": `
               import { useMutation, useQuery } from '@tanstack/react-query';
@@ -145,8 +151,8 @@ async function withCourse(
   const sockets: string[] = [];
   page.on("request", request => requests.push(request.url()));
   page.on("websocket", socket => sockets.push(socket.url()));
-  await page.route("**/*", route => route.abort("blockedbyclient"));
   try {
+    await page.route("**/*", route => route.abort("blockedbyclient"));
     await page.setContent('<!doctype html><html><body><div id="root"></div></body></html>');
     await page.evaluate(({ course, search, responses, startOffline, contentResponses, contentMode, useHttpTransport, initialToken, rejectedCourses }) => {
       const state = window as any;
@@ -634,7 +640,7 @@ describe("CourseInteractiveLearning isolated browser", () => {
     ["us-class1-water", "us-class1-water", "US Class I Water Treatment", "US"],
   ])("requests the canonical course session for %s and renders only its returned content", async (course, bank, title, label) => {
     await withCourse(course, { [bank]: response(label), "class1-water": response("Other") }, async page => {
-      await heading(page, title).waitFor();
+      await heading(page, `Practice games · ${title}`).waitFor();
       await page.getByText(`Synthetic ${label} question?`, { exact: false }).first().waitFor();
       const requested = await calls(page);
       expect(requested.length).toBeGreaterThan(0);
@@ -643,6 +649,27 @@ describe("CourseInteractiveLearning isolated browser", () => {
       }
       expect(await page.getByText("Synthetic Other question?", { exact: false }).count()).toBe(0);
       expect(await page.getByText(/free preview/i).count()).toBe(0);
+    });
+  });
+
+  it("takes a Class I learner back to the regional quiz from the dashboard games link", async () => {
+    const key = "us-class1-water-dist";
+    const href = courseGamesShortcut(key, "course=" + key + "&country=US&state=SD&token=ignored", "echelonpass.com", true)!;
+    await withCourse(key, { [key]: response("Regional") }, async page => {
+      const back = page.getByRole("link", { name: /back to course practice/i });
+      expect(await back.getAttribute("href")).toBe("/us-class1-water-dist?country=US&state=SD");
+    }, new URL(href, "https://echelonpass.com").searchParams.toString());
+  });
+
+  it("keeps the shared practice market on the return from games", async () => {
+    const key = "wpi-class1-wastewater";
+    await withCourse(key, { [key]: response("Regional") }, async page => {
+      const back = page.getByRole("link", { name: /back to course practice/i });
+      await back.waitFor();
+      for (const search of ["country=CA", "province=AB", "country=US&state=AK"]) {
+        await page.evaluate(({ key, search }) => (window as any).__setRoute(key, search + "&token=private"), { key, search });
+        await expect.poll(() => back.getAttribute("href")).toBe("/" + key + "?" + search);
+      }
     });
   });
 
@@ -704,7 +731,7 @@ describe("CourseInteractiveLearning isolated browser", () => {
 
   it("does not query the bank for the 309A beta", async () => {
     await withCourse("electrician-309a", {}, async page => {
-      await heading(page, "Ontario 309A Construction Electrician").waitFor();
+      await heading(page, "Practice games · Ontario 309A Construction Electrician").waitFor();
       await page.getByText(/interactive practice is not available for the 309A beta/i).waitFor();
       expect(await calls(page)).toEqual([]);
       expect(await contentCalls(page)).toEqual([]);

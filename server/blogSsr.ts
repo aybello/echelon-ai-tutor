@@ -128,7 +128,8 @@ export function injectBlogPostMeta(
 
   // Inject the article content into the root div so it's visible without JS
   // React will hydrate over this on load
-  const resources = articleResources(post.slug, siteForHostname(hostname)?.region === "US", search);
+  const usSite = siteForHostname(hostname)?.region === "US";
+  const resources = articleResources(post.slug, usSite, search);
   const next = resources ? `
     <section class="journal-next">
       <h2>${escapeHtml(resources.heading)}</h2>
@@ -139,7 +140,7 @@ export function injectBlogPostMeta(
   const articleHtml = `
     <article id="ssr-blog-content" data-ssr-fallback="true">
       <h1>${escapeHtml(post.title)}</h1>
-      ${articleBody(post.content, post.title)}
+      ${articleBody(post.content, post.title, post.slug, usSite)}
       ${next}
     </article>`;
 

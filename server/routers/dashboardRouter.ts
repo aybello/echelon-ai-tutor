@@ -11,7 +11,7 @@ import { equipmentContext } from "../../shared/equipmentContext";
 import { publicProcedure, router } from "../_core/trpc";
 import { getDb } from "../db";
 import { readCourseLearnerProfile, readOverallLearnerActivity } from "../courseLearnerProfile";
-import { readPracticeReviewCounts } from "../practiceReviewEligibility";
+import { readPracticeReviewCounts, sharedBankReview, usesPracticeReviewPool } from "../practiceReviewEligibility";
 import { READINESS_MODEL_VERSION } from "../_core/readiness";
 import { questionAttempts, studentProfiles, aiChatSessions, examDates, questions, bookmarks, examOutcomes, examResults, userFeedback } from "../../drizzle/schema";
 import { and, eq, sql, desc, gte, lt, or, isNull } from "drizzle-orm";
@@ -708,7 +708,7 @@ export const dashboardRouter = router({
       };
     }),
 
-  revisionPlan: publicProcedure.input(z.object({ courseKey: z.string().min(1).max(64) }))
+  revisionPlan: publicProcedure.input(z.object({ courseKey: z.string().min(1).max(64), usPractice: z.literal(true).optional() }))
     .query(async ({ ctx, input }) => {
       const identity = resolveDashboardIdentity(ctx);
       const course = resolveCourseKey(input.courseKey);
@@ -717,7 +717,7 @@ export const dashboardRouter = router({
           !(await resolveAccessForRequest(ctx, course.courseKey))) return [];
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "Revision history unavailable." });
-      return readRevisionPlan(db, identity, course.courseKey);
+      return readRevisionPlan(db, identity, course.courseKey, input.usPractice);
     }),
 
   /**
@@ -725,7 +725,7 @@ export const dashboardRouter = router({
    * Defaults to the student's Primary Study Focus exam type when no examType is provided.
    */
   studyPlan: publicProcedure
-    .input(z.object({ examType: z.string().optional() }).optional())
+    .input(z.object({ examType: z.string().optional(), usPractice: z.literal(true).optional() }).optional())
     .query(async ({ ctx, input }) => {
     const { userId, email } = resolveDashboardIdentity(ctx);
     const db = await getDb();
@@ -745,7 +745,8 @@ export const dashboardRouter = router({
     }
     const focusedCourseKey = focusedCourse?.courseKey ?? null;
     let topicAccuracyMap: Record<string, { correct: number; total: number }> = {};
-    let weakTopics: string[] = [];
+    const weakTopics: string[] = [];
+    const reviewTopics: string[] = [];
 
     // Keep course history separated even where older rows use a bank key or legacy Class 1 stream.
     const identityWhere = attemptsWhere(userId, email);
@@ -756,26 +757,46 @@ export const dashboardRouter = router({
     }).from(questionAttempts).where(and(identityWhere, focusedAttemptWhere)).groupBy(questionAttempts.topic);
     for (const row of rows) {
       topicAccuracyMap[row.topic] = { correct: Number(row.correct), total: Number(row.total) };
-      if (Number(row.total) >= 5 && Number(row.correct) / Number(row.total) < 0.65) weakTopics.push(row.topic);
+      // Progress also shows weak topics with fewer than five attempts.
+      // Keep the five-attempt threshold for study recommendations.
+      if (Number(row.total) > 0 && Number(row.correct) / Number(row.total) < 0.65) {
+        reviewTopics.push(row.topic);
+        if (Number(row.total) >= 5) weakTopics.push(row.topic);
+      }
     }
 
     // The focused plan and the practice destination share exact eligibility.
     // Without a resolved course there is no unambiguous review destination.
-    const { totalMissed, totalLowConf } = focusedCourseKey
-      ? await readPracticeReviewCounts(db, { userId, email }, focusedCourseKey)
-      : { totalMissed: 0, totalLowConf: 0 };
-    // Count bookmarks scoped to the current focus exam type (via bankKey prefix)
-    const bmIdentityWhere = userId
-      ? eq(bookmarks.userId, userId)
-      : eq(bookmarks.studentEmail, email!);
-    const bmWhere = focusedCourse
-      ? and(bmIdentityWhere, eq(bookmarks.bankKey, focusedCourse.questionBankKey))
-      : bmIdentityWhere;
-    const [bookmarkRow] = await db
-      .select({ count: sql<number>`COUNT(*)` })
-      .from(bookmarks)
-      .where(bmWhere);
-    const totalBookmarked = Number(bookmarkRow?.count ?? 0);
+    let totalMissed = 0, totalLowConf = 0, totalBookmarked = 0;
+    let actionableTopics = weakTopics;
+    let availableWeakTopics: string[] | undefined;
+    if (focusedCourse && usesPracticeReviewPool(focusedCourse)) {
+      const review = await sharedBankReview(db, { userId, email }, focusedCourse.courseKey, {
+        planTopics: reviewTopics, usPractice: input?.usPractice, hasAccess: await resolveAccessForRequest(ctx, focusedCourse.courseKey),
+      });
+      totalMissed = review.missedIds.length;
+      totalLowConf = review.totalLowConf;
+      totalBookmarked = review.totalBookmarked;
+      // Retain historical accuracy, but only link to topics the learner can practise now.
+      availableWeakTopics = reviewTopics.filter(topic => review.availableTopics.has(topic));
+      actionableTopics = weakTopics.filter(topic => review.availableTopics.has(topic));
+    } else {
+      if (focusedCourseKey) {
+        ({ totalMissed, totalLowConf } = await readPracticeReviewCounts(db, { userId, email }, focusedCourseKey));
+      }
+      // Count bookmarks scoped to the current focus exam type (via bankKey prefix)
+      const bmIdentityWhere = userId
+        ? eq(bookmarks.userId, userId)
+        : eq(bookmarks.studentEmail, email!);
+      const bmWhere = focusedCourse
+        ? and(bmIdentityWhere, eq(bookmarks.bankKey, focusedCourse.questionBankKey))
+        : bmIdentityWhere;
+      const [bookmarkRow] = await db
+        .select({ count: sql<number>`COUNT(*)` })
+        .from(bookmarks)
+        .where(bmWhere);
+      totalBookmarked = Number(bookmarkRow?.count ?? 0);
+    }
 
     const totalAttempts = Object.values(topicAccuracyMap).reduce((s, t) => s + t.total, 0);
 
@@ -804,7 +825,7 @@ export const dashboardRouter = router({
       const activationPath = focusedCourseKey ? `/activate/${focusedCourseKey}` : quizBase;
       recommendations.push({ type: "start_practicing", title: "Start with your diagnostic", description: "Set a baseline first, then Echelon can direct your next study block.", action: "Set my baseline", actionHref: activationPath, priority: 1 });
     } else {
-      const weakWithData = weakTopics
+      const weakWithData = actionableTopics
         .map((t) => ({ topic: t, ...(topicAccuracyMap[t] ?? { correct: 0, total: 0 }) }))
         .filter((t) => t.total >= 5)
         .sort((a, b) => (a.correct / a.total) - (b.correct / b.total))
@@ -821,7 +842,8 @@ export const dashboardRouter = router({
       if (totalMissed > 0) recommendations.push({ type: "missed_review", title: "Review Missed Questions", description: `You have ${totalMissed} missed question${totalMissed === 1 ? "" : "s"} to review.`, action: "Review missed", actionHref: `${quizBase}?mode=missed`, priority: 3 });
       if (totalLowConf > 0) recommendations.push({ type: "low_confidence", title: "Review Low-Confidence Questions", description: `You marked ${totalLowConf} question${totalLowConf === 1 ? "" : "s"} as low-confidence.`, action: "Review low-confidence", actionHref: `${quizBase}?mode=low-confidence`, priority: 4 });
       if (totalBookmarked > 0) recommendations.push({ type: "bookmarked", title: "Review Bookmarked Questions", description: `You have ${totalBookmarked} bookmarked question${totalBookmarked === 1 ? "" : "s"}.`, action: "Review bookmarks", actionHref: `${quizBase}?mode=bookmarked`, priority: 5 });
-      if (totalAttempts >= 50 && weakWithData.length === 0 && !latestMock) recommendations.push({ type: "mock_exam", title: "Validate with a Mock Exam", description: "You have enough practice data. Use a full mock to check how your study plan is working.", action: "Start mock exam", actionHref: mockBase, priority: 6 });
+      // A topic outside the current preview still counts against mock readiness.
+      if (totalAttempts >= 50 && weakTopics.length === 0 && !latestMock) recommendations.push({ type: "mock_exam", title: "Validate with a Mock Exam", description: "You have enough practice data. Use a full mock to check how your study plan is working.", action: "Start mock exam", actionHref: mockBase, priority: 6 });
       // The dedicated revision plan links the actual latest scored mock
       // session. Course-wide misses may predate a perfect mock.
     }
@@ -829,6 +851,7 @@ export const dashboardRouter = router({
     recommendations.sort((a, b) => a.priority - b.priority);
     return {
       recommendations: recommendations.slice(0, 4), totalMissed, totalLowConf, totalBookmarked,
+      ...(availableWeakTopics && { availableWeakTopics }),
       hasData: totalAttempts > 0, examType: focusedCourseKey ?? examTypeFilter,
       latestMock: latestMock ? { score: latestMock.score, total: latestMock.total, createdAt: latestMock.createdAt } : null,
     };
@@ -1040,6 +1063,7 @@ export const dashboardRouter = router({
    */
   nextStep: publicProcedure
     .input(z.object({
+      usPractice: z.literal(true).optional(),
       courseKey: z.string().min(1).max(64).optional(),
       /** The browser's Date.getTimezoneOffset(), so "today" is the learner's own day. */
       timezoneOffsetMinutes: z.number().int().min(-840).max(840).default(0),
@@ -1059,7 +1083,10 @@ export const dashboardRouter = router({
       await assertAccess(ctx, course.courseKey, { accessToken: input?.accessToken });
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
-      const data = await gatherNextStepInput(db, identity, course.courseKey, { timezoneOffsetMinutes: input?.timezoneOffsetMinutes ?? 0 });
+      const data = await gatherNextStepInput(db, identity, course.courseKey, {
+        timezoneOffsetMinutes: input?.timezoneOffsetMinutes ?? 0,
+        ...(input?.usPractice && { usPractice: true }),
+      });
       return { courseKey: course.courseKey, courseName: course.displayName, step: suggestNextStep(data) };
     }),
 });

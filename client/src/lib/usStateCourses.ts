@@ -1,10 +1,12 @@
-import { stateExamGuidance, withNYGrade } from "./usGradeLinks";
+import { type EditionReturn, withEditionReturn } from "@shared/wastewaterStudyGrade";
+import type { NeweaGrade } from "@shared/neweaStudyGrade";
+import { stateExamGuidance, withNYGrade, withStudyGrade } from "./usGradeLinks";
 import { nyPracticeHref, type NYSelection } from "@shared/nyGradePractice";
 import type { CourseEntry } from "@shared/courseRegistry";
 import { formatProductPrice, US_WASTEWATER_PRODUCTS } from "@shared/products";
 import { stateLevelLabel } from "@shared/seoCatalog";
 import {
-  combinedUSWaterPracticeScope, usCatalogueCourses, usLocalExamLabel, US_STREAMS, type USStateConfig, type USStreamKey,
+  combinedUSWaterPracticeScope, dualStreamWaterState, usCatalogueCourses, usLocalExamLabel, US_STREAMS, type USStateConfig, type USStreamKey,
 } from "@shared/usExamRouting";
 import { usCourseDetailHref } from "@shared/usStateSeo";
 import { wastewaterPassHref, wastewaterProductKey } from "@shared/wastewaterPaths";
@@ -34,10 +36,6 @@ export type StateCard = {
 const FREE = { price: "Free", term: "No account needed", linkLabel: "Open guide" } as const;
 const CLASS_ORDER = ["Class D", "Class C", "Class B", "Class A"];
 
-/** Class D Water and three state courses cover both water streams in one pass. */
-const coversBothWaterStreams = (course: CourseEntry) =>
-  course.courseKey === "us-texas-class-d-water" || Boolean(combinedUSWaterPracticeScope(course.courseKey));
-
 function description(course: CourseEntry, state: USStateConfig, grade: string | undefined): string {
   if (state.code === "MO" && grade) {
     return `Practice all 110 questions for ${grade}. Only 100 count toward your score. Review identifies the 10 unscored questions.${
@@ -63,7 +61,7 @@ export function usCourseCardDetails(course: CourseEntry, state?: USStateConfig, 
   return {
     key: course.courseKey,
     courseKey: course.courseKey,
-    trackLabel: coversBothWaterStreams(course) ? "Water Treatment and Distribution"
+    trackLabel: dualStreamWaterState(course.courseKey) ? "Water Treatment and Distribution"
       : US_STREAMS.find(item => item.key === course.track)!.label,
     displayName: course.displayName,
     levelLabel: grade ?? (course.courseKey === "us-texas-class-d-water" ? "Class D"
@@ -90,7 +88,8 @@ export function inLadderOrder(courses: CourseEntry[]): CourseEntry[] {
  * Everything a learner can study for one state, one card each: courses, free
  * guides and multi-state passes. A chosen stream comes first.
  */
-export function usStateCards(state: USStateConfig, inventory: OperatorInventory, selected?: USStreamKey, neweaPracticeHref?: string, ny?: NYSelection): StateCard[] {
+export function usStateCards(state: USStateConfig, inventory: OperatorInventory, selected?: USStreamKey,
+  neweaPracticeHref?: string, ny?: NYSelection, signedGrade?: NeweaGrade, selection?: EditionReturn): StateCard[] {
   const streams = [...US_STREAMS].sort((a, b) => Number(b.key === selected) - Number(a.key === selected));
   const cards = streams.flatMap(stream => {
     const courses = usCatalogueCourses(state, stream.key);
@@ -102,7 +101,7 @@ export function usStateCards(state: USStateConfig, inventory: OperatorInventory,
         key: `${stream.key}-pass`, trackLabel: stream.label, displayName: `${state.name} ${stream.label} Study Pass`,
         description: "Technical lessons, a state chapter, practice questions, a timed mock and flashcards.",
         price: formatProductPrice(product), term: COURSE_CARD_TERM,
-        href: withNYGrade(wastewaterPassHref(edition.stream, state.code), product.key, ny), linkLabel: "View study pass",
+        href: withEditionReturn(withStudyGrade(wastewaterPassHref(edition.stream, state.code), product.key, ny, signedGrade), selection), linkLabel: "View study pass",
       });
     }
     const guide = wastewaterStudy(state.code, stream.key, courses.length > 0, !!edition);
@@ -115,7 +114,7 @@ export function usStateCards(state: USStateConfig, inventory: OperatorInventory,
         : guide.kind === "ny" ? "A study plan, a worked case and a practice quiz for each grade."
           : "The certification path for this stream, with three practice questions.",
       href: guide.kind === "regional" ? neweaPracticeHref ?? guide.href
-        : guide.kind === "ny" && ny?.stream === stream.key ? nyPracticeHref(ny, "guide") : guide.href,
+        : guide.kind === "ny" && ny?.stream === stream.key ? nyPracticeHref(ny, "guide") : withEditionReturn(guide.href, selection),
       linkLabel: guide.kind === "regional" ? "Open practice" : FREE.linkLabel,
     });
     if (state.code === "AK" && stream.key === "wastewater-treatment") found.push({

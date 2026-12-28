@@ -40,13 +40,13 @@ export function previewResult(path: string, input: any): any {
     // the revenueBreakdown added when team flex revenue was made visible, so the
     // preview renders the same ledger rows the real dashboard does.
     case "admin.founder.report": return founderFixture(input?.days ?? 30);
-    case "admin.stats": return { totalRevenueCAD:169600, totalRevenueUSD:126745, purchaseCount:2385, subscriptionCount:0, trialCount:12, feedbackCount:8, avgRating:4.8, revenueBreakdown:{ purchasesCAD:169120, purchasesUSD:126745, subscriptionsCAD:180, teamFlexGrossCAD:400, teamFlexAddedCAD:300, teamFlexAlreadyCountedCAD:100, paidFlexOrders:2, flexLicencesSold:5 } };
+    case "admin.stats": return { totalRevenueCAD:169600, totalRevenueUSD:126745, purchaseCount:2385, subscriptionCount:0, trialCount:12, feedbackCount:8, avgRating:4.8, revenueBreakdown:{ purchasesCAD:169120, purchasesUSD:126745, subscriptionsCAD:180, teamFlexGrossCAD:400, teamFlexGrossUSD:0, teamFlexAddedCAD:300, teamFlexAddedUSD:0, teamFlexAlreadyCountedCAD:100, teamFlexAlreadyCountedUSD:0, paidFlexOrders:2, flexLicencesSold:5 } };
     case "admin.getCeuKpis": return { enrollments:0, learningStarted:0, modulesCompleted:0, finalStarted:0, finalSubmitted:0, retries:0, completed:0, certificatesViewed:0, evaluations:0, averageRating:null };
     case "admin.gameActivity": return { players:0, identifiedPlayers:0, anonymousBrowsers:0, roundsStarted:0, roundsCompleted:0, questionsAnswered:0, returningPlayers:0, popularCourses:[], popularModes:[], firstTrackedAt:null };
     case "admin.learnerSearch": return { learners:members.filter(member => `${member.name} ${member.email}`.toLowerCase().includes(input.query.toLowerCase())).map(member => ({key:`user:${member.id}`, selection:{userId:member.id}, name:member.name, email:member.email})), partial:false };
     case "admin.learnerActivity": return { items:[], lastObservedAt:null, recordedStudySeconds:0, partial:false, since:new Date(new Date(now).getTime() - input.days * 86400000), until:new Date(now) };
     // Business revenue and lead inbox. Fictional figures; no customer records.
-    case "admin.getBusinessRevenue": return { paidOrders:2, licencesSold:5, abandonedOrders:1, abandonedValueCAD:179, excludedInternal:0, buyerOrganizations:2, activeTeamPlans:1, activeTeamSeats:5, orders:[] };
+    case "admin.getBusinessRevenue": return { paidOrders:2, paidRevenueCAD:400, paidRevenueUSD:0, licencesSold:5, abandonedOrders:1, abandonedValueCAD:179, abandonedValueUSD:0, excludedInternal:0, buyerOrganizations:2, activeTeamPlans:1, activeTeamSeats:5, orders:[] };
     case "admin.getLeadCapture": return { totalLeads:3, uniquePeople:3, openLeads:2, convertedLeads:1, actionableOpenLeads:1, optedOutPeople:1, newLast7Days:2, newLast30Days:3, withPhone:1, bySource:{ courseTrial:1, abandonedCheckout:1, contactForm:1, examDateBooked:0, waitlist:0 }, people:[] };
     case "admin.getSystemHealth": return { status:"ok", timestamp:now, checks:[], recentPurchases:[] };
     case "admin.getQuestionGovernanceStats": return { pending:0, approved:0, rejected:0 };
@@ -58,7 +58,7 @@ export function previewResult(path: string, input: any): any {
       engagement:{weeklyActiveLearners:12, sevenDayReturnRate:60, sevenDayReturnCohort:10, sevenDayReturners:6, thirtyDayReturnRate:50, thirtyDayReturnCohort:8, thirtyDayReturners:4, recordedStudySessionCompletions:30, recordedStudySessionStarts:35, trainingRecordsAttested:0, trainingHoursExports:0, medianMinutesToFirstQuiz:4, quizImprovementPercentagePoints:5, quizImprovementSampleSize:3},
       commercial:{paidCourses:{paidOrders:12,unobserved:2,denied:paidAccessDenied ? 1 : 0,overdue:paidAccessDenied ? 1 : 2,waiting:0,review:[{purchaseId:19,productKey:"class1-water",reason:paidAccessDenied ? "denied" : "overdue"},{purchaseId:27,productKey:"oit",reason:"overdue"}]}, learningActivationRate:80, learningActivated:8, accessCohortSize:10, quizCompletionRate:80, quizCompleters:8, quizStarterCohortSize:10, pricingToCheckoutRate:20, attributedCheckouts:10, pricingCohortSize:50, refundRate:0, renewals:0, cancellations:0},
       teams:{assignedSeats:2, totalSeats:5, utilizationRate:40, allAccess:{assignedSeats:2,totalSeats:5}, coursePass:{allocatedLicences:0,totalLicences:0,activatedLicences:0}},
-      teamPipeline:{ordersStarted:9, ordersPaid:2, ordersAwaitingPayment:6, ordersFollowedUp:1, valueAwaitingPaymentCAD:1074},
+      teamPipeline:{ordersStarted:9, ordersPaid:2, ordersAwaitingPayment:6, ordersFollowedUp:1, valueAwaitingPaymentCAD:1074, valueAwaitingPaymentUSD:0},
       outcomes:{passRate:null, passed:0, failed:0, averageReadinessPassed:null, averageReadinessFailed:null},
     };
     case "admin.getCustomerRecoveryEvidence": return {items:[], total:0, page:input?.page ?? 1, pageSize:input?.limit ?? 25, totalPages:1};

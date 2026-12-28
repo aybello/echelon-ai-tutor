@@ -7,10 +7,16 @@ let script: string;
 beforeAll(async () => {
   const result = await build({ bundle: true, write: false, format: "iife", jsx: "automatic",
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
-      import React from 'react'; import {createRoot} from 'react-dom/client'; import {QueryClient,QueryClientProvider} from '@tanstack/react-query';
+      import React from 'react'; import {createRoot} from 'react-dom/client'; import {onlineManager,QueryClient,QueryClientProvider} from '@tanstack/react-query';
       import Purchase from './client/src/components/QcCoursePurchase';
       function Harness(){React.useEffect(()=>{window.__rendered=true},[]);return <Purchase courseKey={window.__key} />;}
-      createRoot(document.getElementById('root')).render(<QueryClientProvider client={new QueryClient()}><Harness /></QueryClientProvider>);` },
+      const queryClient = new QueryClient();
+      window.__pauseOwnership = () => {
+        onlineManager.setOnline(false);
+        return queryClient.refetchQueries({ type: "active" });
+      };
+      window.__reconnect = () => onlineManager.setOnline(true);
+      createRoot(document.getElementById('root')).render(<QueryClientProvider client={queryClient}><Harness /></QueryClientProvider>);` },
     alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
     plugins: [{ name: "offline-checkout", setup(builder) {
       builder.onResolve({ filter: /^@\/_core\/hooks\/useAuth$/ }, args => ({path:args.path,namespace:'auth-fixture'}));
@@ -150,6 +156,26 @@ describe("Quebec French purchase control", { timeout: 20000 }, () => {
 });
 
 describe("Québec ownership readiness",()=>{
+  it("blocks checkout while a cached denial is paused and confirms ownership on reconnect", async () => {
+    const page = await mount(360);
+    try {
+      const buy = page.getByRole("button", { name: /Acheter le cours/ });
+      await expect.poll(() => buy.isEnabled()).toBe(true);
+      await page.evaluate(() => (window as any).__pauseOwnership());
+      await expect.poll(() => buy.isDisabled()).toBe(true);
+      await buy.click({ force: true });
+      expect(await page.evaluate(() => (window as any).__accessCalls.length)).toBe(1);
+      await page.evaluate(() => {
+        (window as any).__owned = true;
+        (window as any).__reconnect();
+      });
+      await page.getByRole("link", { name: "Ouvrir le cours" }).waitFor();
+      expect(await buy.count()).toBe(0);
+      expect(await page.evaluate(() => (window as any).__accessCalls.length)).toBe(2);
+      expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
+    } finally { await page.close(); }
+  });
+
   it("blocks pending ownership and restored-token owners",async()=>{
     const page=await mount(390,"qc-ost",{products:[{key:"qc-ost"}]},false,false,false,{__accessPending:true,__token:"fixture-restored",__owned:true});
     try {

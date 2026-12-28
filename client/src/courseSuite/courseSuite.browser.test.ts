@@ -58,7 +58,9 @@ it('runs both assessments, notes, deck, matching and item tutor through the same
   const button = (name: string) => p.getByRole('button', { name, exact: true });
   try {
     await p.setContent('<main id="app"></main>'); await p.addStyleTag({ content: css }); await p.addScriptTag({ content: script });
-    await p.getByText('Reading meters · Fixture', { exact: true }).waitFor();
+    const identity = p.locator('.suite-tools .echelon-course-copy');
+    await identity.getByText('Reading meters', { exact: true }).waitFor();
+    expect(await identity.locator('small').textContent()).toBe('Fixture');
     const rejected: string[] = await p.evaluate(() => (window as any).rejections());
     expect(rejected).toHaveLength(27); expect(rejected.every(e => /Course suite:/.test(e))).toBe(true);
     expect(rejected.slice(-2)).toEqual(['Course suite: exam questions mismatch', 'Course suite: unsupported locale fr; signed-split supports English only']);

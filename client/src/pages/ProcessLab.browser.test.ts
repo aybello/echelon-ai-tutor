@@ -510,3 +510,14 @@ it("links plant instruments to the corresponding lab and only passes the public 
     }
   });
 }, 20000);
+
+it("does not turn a conflicting stream into a valid grade on the sewer lab", async () => {
+  await fixture(390, async (page) => {
+    const url = "https://echelonpass.com/process-lab?unit=lift&country=US&state=MA&course=us-ww-collection&stream=wastewater-collection&editionGrade=III";
+    const notes = page.getByRole("link", { name: "Study notes", exact: true });
+    await page.goto(url);
+    expect(await notes.getAttribute("href")).toContain("editionGrade=III");
+    await page.goto(url + "&stream=wastewater-treatment");
+    expect(await notes.getAttribute("href")).not.toContain("editionGrade=");
+  });
+});

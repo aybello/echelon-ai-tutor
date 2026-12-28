@@ -1,0 +1,52 @@
+/* Both game catalogues use the course identity and tools from SiteNav. */
+.game-workspace {
+  min-height: 100dvh;
+  background: var(--echelon-canvas, #f3f7fc);
+  color: #102745;
+  font-family: "Source Sans 3", sans-serif;
+}
+.game-workspace__content {
+  box-sizing: border-box;
+  max-width: 1288px;
+  margin-inline: auto;
+  padding: 10px 24px 28px;
+  overflow-wrap: anywhere;
+}
+.game-workspace__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  min-height: 44px;
+  margin-bottom: 10px;
+}
+.game-workspace__heading h1 {
+  margin: 0;
+  font: 800 clamp(20px, 2.4vw, 26px)/1.2 Manrope, sans-serif;
+  letter-spacing: -.025em;
+  color: #102745;
+}
+.game-workspace__back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  color: var(--echelon-blue, #1757b8);
+  font-weight: 650;
+  text-decoration: none;
+}
+.game-workspace__back:hover { text-decoration: underline; text-underline-offset: 4px; }
+.game-workspace__back:focus-visible { outline: 2px solid var(--echelon-blue, #1757b8); outline-offset: 2px; }
+.game-workspace .interactive-drill__activity {
+  border-radius: var(--echelon-radius-card, 14px);
+  box-shadow: var(--echelon-shadow-sm);
+}
+.game-workspace :is(.interactive-drill__primary, .interactive-drill__secondary) {
+  border-radius: var(--echelon-radius-control, 10px);
+}
+@media (max-width: 699px) {
+  .game-workspace__content { padding: 0 14px 16px; }
+  .game-workspace__heading { margin-bottom: 4px; }
+  .game-workspace .interactive-drill__round > button { padding-inline: 8px; }
+}

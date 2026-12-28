@@ -249,11 +249,25 @@ export function articleResources(slug: string, usSite: boolean, search = "", lan
   };
 }
 
-/** Some older posts start with an article wrapper and repeat the displayed title. */
-export function articleBody(content: string, title: string) {
-  return content.replace(
+// Authored Canadian links in both languages. A bookmark on the US host
+// otherwise resolves these same paths to US jobs, Teams or the US finder.
+// Match exact anchors only, leaving archive and external links alone.
+const canadianJournalLinks = new Map([
+  ["ontario-oit-module-choice", "/jobs"],
+  ["alberta-operator-experience-record", "/teams"],
+  ["eocp-2027-application-and-booking", "/#find-course"],
+  ["ontario-class-1-study-outline", "/#find-course"],
+]);
+
+export function articleBody(content: string, title: string, slug = "", usSite = false) {
+  // Some older posts start with an article wrapper and repeat the displayed title.
+  const body = content.replace(
     /^(\s*(?:<article\b[^>]*>\s*)?)<h1\b[^>]*>([^<]*)<\/h1>/i,
     (match, prefix: string, heading: string) =>
       heading.trim().replace(/&amp;/g, "&") === title.trim() ? prefix : match
   );
+  const href = usSite && canadianJournalLinks.get(slug);
+  return href
+    ? body.replaceAll(`<a href="${href}">`, `<a href="${SITE_ORIGINS.CA}${href}">`)
+    : body;
 }

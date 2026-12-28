@@ -1,3 +1,4 @@
+import { editionReturn } from "@shared/wastewaterStudyGrade";
 import { readGuidePractice } from "@shared/usGuidePractice";
 import { readNYStudyPage } from "@shared/nyStudyPages";
 import { practice as regionalPractice, topics as regionalTopics } from "@/lib/neweaPractice";
@@ -18,6 +19,7 @@ import WastewaterGuide from "@/components/WastewaterGuide";
 import { useOperatorInventory } from "@/hooks/useOperatorInventory";
 import { useUSExamSchedule } from "@/hooks/useUSExamSchedule";
 import NeweaPractice from "@/components/NeweaPractice";
+import { neweaGuideGrade } from "@shared/neweaStudyGrade";
 import { hasNeweaPractice, neweaGrade, neweaHref } from "@/lib/newea";
 import NYWastewaterGuide from "@/components/NYWastewaterGuide";
 import { hasNYGuide } from "@/lib/nyWastewaterGuide";
@@ -120,13 +122,19 @@ function CourseCatalogue() {
     : showPractice ? neweaGrade(requestedGrade ?? "I") : undefined;
   const details = new URLSearchParams();
   if (stream) details.set("stream", stream.key);
-  if (grade && requestedGrade) details.set("grade", grade);
+  const detailGrade = ny?.grade ?? (showPractice && neweaGuideGrade(state?.code, query));
+  if (detailGrade) details.set("grade", detailGrade);
+  const selection = editionReturn(query);
+  if (selection) details.set("editionGrade", selection.grade);
   if (selected) details.set("usProduct", selected.courseKey);
   else if (chosenPass) details.set("usProduct", wastewaterProductKey(chosenPass));
   // Without a state, list the shared and multi-state courses and link to each
   // state's own page instead of printing every state course on one page.
   const listed = choices.filter(course => course.courseKey !== selected?.courseKey
     && (state || !statePracticeBank(course.courseKey) || statePracticeBank(course.courseKey)?.stateCode === "US"));
+  // When filtered, courses are already validated against that stream.
+  // A combined supply course can appear under either drinking water heading.
+  const sections = stream ? [stream] : US_STREAMS.filter(item => listed.some(course => course.track === item.key));
   const stateLinks = state ? [] : Object.values(US_STATE_CONFIGS).flatMap(item => {
     const count = usCatalogueCourses(item, stream?.key).filter(course => course.examFamily === "us-state").length;
     return count ? [{ item, count }] : [];
@@ -152,6 +160,7 @@ function CourseCatalogue() {
     if (value) next.set(key, value); else next.delete(key);
     // Grade changes stay in one NY pass. Changing state or stream clears
     // the prior grade and selected pass so neither can cross a boundary.
+    next.delete("editionGrade");
     if (key !== "grade") next.delete("grade");
     if (key !== "usProduct" && !(key === "grade" && state?.code === "NY" && (selected || chosenPass))) next.delete("usProduct");
     navigate(`/us/courses${next.size ? `?${next}` : ""}`);
@@ -219,7 +228,7 @@ function CourseCatalogue() {
             {requestedGrade !== null && !grade && <p role="alert">Choose a valid grade for this water system.</p>}
           </div>
         </section>}
-        {localGuide && <WastewaterGuide key={state.code + localGuide.stream} guide={localGuide} stateName={state.name} />}
+        {localGuide && <WastewaterGuide key={state.code + localGuide.stream} guide={localGuide} stateName={state.name} selection={selection} />}
         {showPractice && <NeweaPractice key={state.code} grade={neweaGrade(grade ?? null)} onSelect={value => select("grade", value)} />}
         {guideStream && <NYWastewaterGuide stream={guideStream} requested={requestedGrade === null ? null : ny?.grade ?? ""}
           onSelect={value => select("grade", value)} />}
@@ -258,9 +267,9 @@ function CourseCatalogue() {
           </div>}
       </section>}
       {listed.length > 0 && <section className="us-course-section us-catalogue public-redesign public-redesign-seo" aria-label="Courses">
-        {US_STREAMS.filter(item => listed.some(course => course.track === item.key)).map(item => <section key={item.key} className="us-stream-courses">
+        {sections.map(item => <section key={item.key} className="us-stream-courses">
           <h2>{item.label}</h2>
-          <CourseGrid>{inLadderOrder(listed.filter(course => course.track === item.key)).map(course => {
+          <CourseGrid>{inLadderOrder(stream ? listed : listed.filter(course => course.track === item.key)).map(course => {
             const card = usCourseCardDetails(course, state, stream?.key, ny);
             return card && <CourseCard key={card.key} courseKey={card.courseKey} trackLabel={card.trackLabel} displayName={card.displayName}
               levelLabel={card.levelLabel} count={<CoursePracticeCount courseKey={course.courseKey} inventory={inventory} />}

@@ -1,7 +1,8 @@
+import { editionReturn } from "@shared/wastewaterStudyGrade";
 import type { OperatorInventory } from "@shared/operatorInventory";
-import { wastewaterProductKey } from "@shared/wastewaterPaths";
+import { wastewaterProductKey, wastewaterStreamForProduct, wastewaterStudyHref } from "@shared/wastewaterPaths";
 import { listedEdition } from "@/lib/wastewaterOffer";
-import { nyStudyChoice, withNYGrade } from "@/lib/usGradeLinks";
+import { nyStudyChoice, nyStudyReturn, withNYGrade } from "@/lib/usGradeLinks";
 import { waterPracticeFromQuery } from "@shared/usWaterPractice";
 import { usPracticeNavigation } from "@/lib/usPracticeNavigation";
 import { regionalDiscoverySearch, hostnameFromAuthority, countryEntry, isEmployerPath, marketingRegion, siteForHostname } from "@shared/sitePolicy";
@@ -9,20 +10,21 @@ import { LanguageSwitch, useSiteLanguage } from "@/lib/siteLanguage";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useSearch } from "wouter";
 import {
-  BookOpen, ChevronDown, CircleUserRound, FileCheck2, FlaskConical, Gamepad2,
-  Gauge, GraduationCap, LayoutDashboard, Menu,
-  NotebookTabs, ShieldCheck, Sigma, Sparkles, Waves, X, Zap,
+  ChevronDown, CircleUserRound, FlaskConical, LayoutDashboard, Menu,
+  ShieldCheck, Sigma, Waves, X, Zap,
 } from "lucide-react";
+import { CourseToolbar } from "./CourseToolbar";
 import { trpc } from "@/lib/trpc";
+import { useUSExamSchedule } from "@/hooks/useUSExamSchedule";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { getActiveWorkspaceTab, getCourseForPath, getCourseWorkspaceTabs, getMobileWorkspaceTabs, isSharedFormulaPath, regionalWpiStudySearch } from "@/lib/courseNavigation";
-import { buildPricingHref, courseProvinceHref, signInHref } from "@shared/funnelNavigation";
+import { buildPricingHref, courseProvinceHref, safeCurrentDestination, signInHref, waterLessonAnchor } from "@shared/funnelNavigation";
 import { resolveCourseKey, type CourseEntry } from "@shared/courseRegistry";
 import { frenchCodeList, quebecCourseCodes } from "@shared/quebecCourseCodes";
 import { readUSStudyContext, usCatalogueHref } from "@shared/usStudyContext";
 import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 import { getStateByCode, selectedUSCatalogueCourse, usCatalogueCourses } from "@shared/usExamRouting";
-import { hasNeweaPractice, neweaGrade } from "@/lib/newea";
+import { neweaGuideGrade } from "@shared/neweaStudyGrade";
 import SiteHomeLink from "./SiteHomeLink";
 import { usCataloguePassHref, usCatalogueProduct } from "@/lib/usCoursePass";
 
@@ -99,20 +101,6 @@ const PUBLIC_RESOURCE_LINKS = [
   { label: "Jobs", href: "/jobs", description: "Water and wastewater careers" },
   { label: "Blog", href: "/blog", description: "Operator learning articles and updates" },
 ];
-
-const tabIcons = {
-  practice: BookOpen,
-  plan: NotebookTabs,
-  case: FileCheck2,
-  equipment: Gauge,
-  mock: FileCheck2,
-  flashcards: GraduationCap,
-  games: Gamepad2,
-  notes: NotebookTabs,
-  formulas: Sigma,
-  tutor: Sparkles,
-  progress: Gauge,
-};
 
 /** Use the bank's own jurisdiction even when discovery left another state in the URL. */
 function stateCourseIdentity(course: CourseEntry, bank: ReturnType<typeof statePracticeBank>) {
@@ -197,15 +185,16 @@ function usCatalogueDestination(currentPath: string, search: string,
         && !source.has("grade") && !source.has("province") && source.getAll("country").every(value => value === "US")
         && (stream?.startsWith("wastewater-") || waterPracticeFromQuery(source)) ? source.get("lesson") : null;
     const product = selectedUSCatalogueCourse(choices, productKey);
-    const rawGrade = source.getAll("grade").length === 1 ? source.get("grade") : null;
     if (product) context.set("usProduct", product.courseKey);
     else if (edition && productKey === wastewaterProductKey(edition.stream) && !source.has("lesson"))
       context.set("usProduct", productKey);
     const ny = nyStudyChoice(state.code, source);
     if (ny) context.set("grade", ny.grade);
-    else if (!product && rawGrade && hasNeweaPractice(state.code, stream)) {
-      const grade = neweaGrade(rawGrade);
+    else if (!product) {
+      const grade = neweaGuideGrade(state.code, source, statePath ? "state-page" : "catalogue");
       if (grade) context.set("grade", grade);
+      const selection = editionReturn(source, { slugState: statePath ? state.code : undefined });
+      if (selection?.state === state.code && stream === "wastewater-" + selection.stream) context.set("editionGrade", selection.grade);
     }
   }
   return { href: `/us/courses${context.size ? `?${context}` : ""}`, guideOnly };
@@ -296,6 +285,17 @@ function ResourcesMenu({ currentPath, onNavigate, links = RESOURCE_LINKS, label 
   );
 }
 
+// Only an open state edition can supply context. Rebuild the allowed study
+// fields just as sign-in does, never forwarding billing or authentication data.
+function studyEditionSearch(key: string | undefined, path: string, search: string) {
+  const stream = wastewaterStreamForProduct(key);
+  if (!stream || path !== wastewaterStudyHref(stream)) return;
+  const query = new URLSearchParams(search);
+  if (query.has("province") || (query.has("country") && (query.getAll("country").length !== 1 || query.get("country") !== "US"))) return;
+  const clean = safeCurrentDestination(path + "?" + search).split("?")[1];
+  if (clean?.startsWith("state=")) return clean;
+}
+
 export default function SiteNav({
   currentPath, inventory,
   brandName = "Echelon Institute",
@@ -310,9 +310,6 @@ export default function SiteNav({
   const menuClose = useRef<HTMLButtonElement>(null);
   const globalNav = useRef<HTMLElement>(null);
   const restoreDesktopFocus = useRef(false);
-  const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
-  const toolsContainer = useRef<HTMLDivElement>(null);
-  const toolsTrigger = useRef<HTMLButtonElement>(null);
   // Resolve the server-backed role on a fresh page load, not only after a
   // learner route has populated the auth cache. Email verification alone
   // does not grant admin access.
@@ -381,11 +378,16 @@ export default function SiteNav({
   ] : standardMenu ? PUBLIC_RESOURCE_LINKS : [MUNICIPAL_LINK, ...RESOURCE_LINKS];
   const isSignedIn = authenticatedOverride ?? (isAuthenticated || !!dashboardMe.data?.email);
   const destinationPath = currentPath.split(/[?#]/)[0];
-  const priceAnchor = destinationPath === "/us/courses" && typeof window !== "undefined" &&
-    window.location.hash === "#course-prices" ? "#course-prices" : "";
-  const destination = `${destinationPath}${search ? `?${search}` : ""}${priceAnchor}`;
+  const catalogueHash = destinationPath === "/us/courses" && typeof window !== "undefined" ? window.location.hash : "";
+  const anchor = catalogueHash === "#course-prices" ? catalogueHash : waterLessonAnchor(catalogueHash);
+  const destination = `${destinationPath}${search ? `?${search}` : ""}${anchor}`;
+  // Keep both account links current even on a study tab left open at a grade change.
+  useUSExamSchedule(onUSHost && isSignedIn && course ? usContext.state?.code : undefined);
   const accountContext = onUSHost && isSignedIn && regionalWpiStudySearch(course, search);
-  const accountHref = isSignedIn ? (accountContext ? `/account?${accountContext}` : "/account") : signInHref(destination);
+  const editionSearch = onUSHost && isSignedIn && studyEditionSearch(course?.courseKey, destinationPath, search);
+  const coursesHref = editionSearch ? signInHref(destinationPath + "?" + editionSearch)
+    : accountContext ? `/account?${accountContext}` : "/account";
+  const accountHref = isSignedIn ? coursesHref : signInHref(destination);
   const courseProvince = new URLSearchParams(search).get("province");
   const stateBank = course?.examFamily === "us-state" ? statePracticeBank(course.courseKey) : undefined;
   const identity = course?.examFamily === "us-state" ? stateCourseIdentity(course, stateBank) : undefined;
@@ -398,15 +400,20 @@ export default function SiteNav({
   const courseName = study?.shortName ?? identity?.name ?? (
     course?.examFamily === "qc-state" ? course.shortName.replace(/^QC /, "") : course?.shortName
   );
-  const dashboardHref = isEmployerRoute ? "/team" : course ? courseProvinceHref(`/dashboard?course=${encodeURIComponent(course.courseKey)}`, course.courseKey, courseProvince, search) : "/dashboard";
+  const dashboardHref = isEmployerRoute ? "/team"
+    : editionSearch && course ? `/dashboard?course=${encodeURIComponent(course.courseKey)}&${editionSearch}`
+    : course ? courseProvinceHref(`/dashboard?course=${encodeURIComponent(course.courseKey)}`, course.courseKey, courseProvince, search) : "/dashboard";
   const guideOnly = !course && !fr && catalogue?.guideOnly;
   const pricingLabel = guideOnly ? "Free guide" : t("Pricing");
-  const pricingHref = course ? buildPricingHref(course.courseKey, courseProvince, search) : fr ? "/quebec#qc-certificats"
+  const pricingHref = course ? nyStudyReturn(buildPricingHref(course.courseKey, courseProvince, search), course.courseKey, search) : fr ? "/quebec#qc-certificats"
     : guideOnly ? `${regionalCoursesHref}#free-study`
     : regionalCoursesHref ? `${regionalCoursesHref}#course-prices` : "/pricing";
   const courseMenuLinks = fr ? [...QUEBEC_COURSE_LINKS, ...tl(COURSE_LINKS)] : undefined;
   const PricingLink = !course && regionalCoursesHref ? "a" : Link;
-  const workspaceTabs = course ? getCourseWorkspaceTabs(course).map(tab => ({ ...tab, label: t(tab.label), href: courseProvinceHref(tab.href, course.courseKey, courseProvince, search) })) : [];
+  const workspaceTabs = course ? getCourseWorkspaceTabs(course).map(tab => {
+    const href = courseProvinceHref(tab.href, course.courseKey, courseProvince, search);
+    return { ...tab, label: t(tab.label), href: nyStudyReturn(href, course.courseKey, search) };
+  }) : [];
   const tabs = study?.tabs ?? workspaceTabs;
   const tabTitle = study ? study.shortName + " · " + study.subtitle : course?.displayName;
   const { primaryTabs: mobilePrimaryTabs, secondaryTabs: mobileSecondaryTabs } = study
@@ -417,21 +424,7 @@ export default function SiteNav({
 
   useEffect(() => {
     setMenuOpen(false);
-    setMobileToolsOpen(false);
   }, [currentPath, search]);
-
-  useEffect(() => {
-    if (!mobileToolsOpen) return;
-    const dismiss = (event: Event) => {
-      if (!toolsContainer.current?.contains(event.target as Node)) setMobileToolsOpen(false);
-    };
-    document.addEventListener("pointerdown", dismiss);
-    document.addEventListener("focusin", dismiss);
-    return () => {
-      document.removeEventListener("pointerdown", dismiss);
-      document.removeEventListener("focusin", dismiss);
-    };
-  }, [mobileToolsOpen]);
 
   useEffect(() => {
     if (!menuOpen) {
@@ -508,7 +501,7 @@ export default function SiteNav({
         </SiteHomeLink>
 
         <div className="echelon-desktop-links">
-          {isEmployerRoute ? <Link href={teamsHref} className="echelon-nav-link">{t("Team training")}</Link> : learningMode ? <Link href="/account" className="echelon-nav-link">{t("My courses")}</Link> : showCoursesMenu && <CoursesMenu currentPath={currentPath} links={courseMenuLinks} label={t("Courses")} />}
+          {isEmployerRoute ? <Link href={teamsHref} className="echelon-nav-link">{t("Team training")}</Link> : learningMode ? <Link href={coursesHref} className="echelon-nav-link">{t("My courses")}</Link> : showCoursesMenu && <CoursesMenu currentPath={currentPath} links={courseMenuLinks} label={t("Courses")} />}
           {standardMenu && <Link href="/continuing-education" className={`echelon-nav-link${isPathActive(currentPath, "/continuing-education") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/continuing-education") ? "page" : undefined}>{t("Continuing education")}</Link>}
           {!isEmployerRoute && <Link href={teamsHref} className={`echelon-nav-link${isPathActive(currentPath, "/teams") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/teams") ? "page" : undefined}>{t("Teams")}</Link>}
           {regionalUS ? usCommunity.map(item => {
@@ -549,70 +542,14 @@ export default function SiteNav({
       </nav>
 
       {courseTools && (course || study) && (
-        <div className="echelon-course-bar" inert={menuOpen}>
-          <div className="echelon-course-identity" title={identity?.title ?? tabTitle}>
-            <div className="echelon-course-mark"><CourseMark track={course?.track} /></div>
-            <div className="echelon-course-copy">
-              <small>{courseRegion}{showBankUnits ? " · US units" : ""}</small>
-              <span>{courseName}</span>
-            </div>
-          </div>
-          <nav className="echelon-course-tabs echelon-course-tabs-desktop" aria-label={fr ? `Outils d’étude · ${tabTitle}` : `${tabTitle} study tools`}>
-            {tabs.map((tab) => {
-              const Icon = tabIcons[tab.kind];
-              return (
-                <a key={tab.kind} href={tab.href} className={`echelon-course-tab${activeTab === tab.kind ? " is-active" : ""}`} aria-current={activeTab === tab.kind ? "page" : undefined} data-tool={tab.kind}>
-                  <Icon size={18} aria-hidden="true" />
-                  <span>{tab.label}</span>
-                </a>
-              );
-            })}
-          </nav>
-          <nav className="echelon-course-tabs-mobile" aria-label={fr ? `Outils d’étude · ${tabTitle}` : `${tabTitle} mobile study tools`}>
-            {mobilePrimaryTabs.map((tab) => {
-              const Icon = tabIcons[tab.kind];
-              return (
-                <a key={tab.kind} href={tab.href} className={`echelon-mobile-course-tab${activeTab === tab.kind ? " is-active" : ""}`} aria-current={activeTab === tab.kind ? "page" : undefined} data-tool={tab.kind}>
-                  <Icon size={18} aria-hidden="true" />
-                  <span>{tab.label}</span>
-                </a>
-              );
-            })}
-            {mobileSecondaryTabs.length > 0 && (
-              <div className="echelon-mobile-tools" ref={toolsContainer} onKeyDown={(event) => {
-                if (event.key === "Escape" && mobileToolsOpen) {
-                  setMobileToolsOpen(false);
-                  toolsTrigger.current?.focus();
-                }
-              }}>
-                <button
-                  type="button"
-                  className={`echelon-mobile-course-tab echelon-mobile-tools-trigger${mobileSecondaryTabs.some((tab) => tab.kind === activeTab) ? " is-active" : ""}`}
-                  onClick={() => setMobileToolsOpen((open) => !open)}
-                  ref={toolsTrigger}
-                  aria-expanded={mobileToolsOpen}
-                  aria-label={t("More study tools")}
-                >
-                  <ChevronDown size={18} aria-hidden="true" />
-                  <span>{t("More")}</span>
-                </button>
-                {mobileToolsOpen && (
-                  <div className="echelon-mobile-tools-menu">
-                    {mobileSecondaryTabs.map((tab) => {
-                      const Icon = tabIcons[tab.kind];
-                      return (
-                        <a key={tab.kind} href={tab.href} className={`echelon-mobile-tool-link${activeTab === tab.kind ? " is-active" : ""}`} aria-current={activeTab === tab.kind ? "page" : undefined} data-tool={tab.kind}>
-                          <Icon size={18} aria-hidden="true" />
-                          <span>{tab.label}</span>
-                        </a>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            )}
-          </nav>
-        </div>
+        <CourseToolbar
+          title={identity?.title ?? tabTitle} region={courseRegion + (showBankUnits ? " · US units" : "")}
+          name={courseName} mark={<CourseMark track={course?.track} />} inert={menuOpen}
+          desktopLabel={fr ? `Outils d’étude · ${tabTitle}` : `${tabTitle} study tools`}
+          mobileLabel={fr ? `Outils d’étude · ${tabTitle}` : `${tabTitle} mobile study tools`}
+          moreLabel={t("More")} moreToolsLabel={t("More study tools")}
+          tabs={tabs} primary={mobilePrimaryTabs} secondary={mobileSecondaryTabs} active={activeTab}
+          locationKey={currentPath + "?" + search} />
       )}
 
       {sharedFormula && (

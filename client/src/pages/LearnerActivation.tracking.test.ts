@@ -12,6 +12,7 @@ vi.mock("react", async importOriginal => {
     useState: (initial: any) => { const index = testState.cursor++; if (!(index in testState.values)) testState.values[index] = typeof initial === "function" ? initial() : initial;
       return [testState.values[index], (next: any) => { testState.values[index] = typeof next === "function" ? next(testState.values[index]) : next; }]; },
     useMemo: (fn: any) => fn(), useRef: (value: any) => ({ current: value }),
+    useReducer: (_reducer: unknown, initial: unknown) => [initial, vi.fn()],
     useEffect: (fn: any) => { testState.effects.push(fn); },
   };
 });
@@ -24,8 +25,8 @@ vi.mock("@/lib/trpc", () => ({ trpc: {
   dashboardAuth: { me: { useQuery: () => ({ data: { email: "owner@example.test" }, isLoading: false }) } },
   activation: {
     status: { useQuery: () => ({
-      data: testState.courseKey === "abc-water-treatment"
-        ? { status: "completed", course: { quizPath: "/us/practice/abc-water-treatment" }, diagnostic: { weakTopics: ["Water quality"], strongTopics: [] } }
+      data: ["abc-water-treatment", "wpi-class2-water-dist"].includes(testState.courseKey)
+        ? { status: "completed", course: { quizPath: testState.courseKey === "abc-water-treatment" ? "/us/practice/abc-water-treatment" : "/wpi-class2-water-dist" }, diagnostic: { weakTopics: ["Water quality"], strongTopics: [] } }
         : { status: "diagnostic_started", course: { quizPath: "/quiz" } },
       refetch: testState.refetch, isLoading: false,
     }) },
@@ -99,6 +100,37 @@ describe("real diagnostic UI handlers with offline hook harness", () => {
       if (path === "/dashboard") expect(url.searchParams.get("course")).toBe(testState.courseKey);
       else expect(url.searchParams.get("topic")).toBe("Water quality");
     }
+  });
+  it.each([
+    ["country=US&state=MO", "echelonpass.com", "country=US&state=MO"],
+    ["country=US&state=MO", "echeloninstitute.ca", "country=US&state=MO"],
+    ["country=CA&province=AB", "echelonpass.com", "province=AB"],
+    ["country=US&state=MO&province=NS", "echelonpass.com", "province=NS"],
+  ])("keeps the diagnostic pool on both result links and sign-in for %s (%s)", (search, host, expected) => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2027-01-01T06:00:00Z"));
+    try {
+      testState.courseKey = "wpi-class2-water-dist";
+      const replace = vi.fn();
+      vi.stubGlobal("window", { location: { host, hostname: host, search: "?" + search + "&token=drop", replace } });
+      const root = LearnerActivation() as any;
+      testState.cursor = 0;
+      testState.effects = [];
+      root.type({ ...root.props, auth: { isLoading: false }, oauth: { loading: false, isAuthenticated: false } });
+      testState.effects[0]();
+      const next = "/activate/wpi-class2-water-dist?" + expected;
+      expect(replace).toHaveBeenCalledWith("/account?next=" + encodeURIComponent(next));
+      testState.values[0] = "result";
+      const tree = renderFlow();
+      for (const path of ["/wpi-class2-water-dist", "/dashboard"]) {
+        const link = findHandler(tree, node => node.props?.href?.startsWith(path));
+        const url = new URL(link.props.href, "https://" + host);
+        const params = new URLSearchParams(expected);
+        if (path === "/dashboard") params.set("course", testState.courseKey);
+        else params.set("topic", "Water quality");
+        expect([...url.searchParams].sort()).toEqual([...params].sort());
+      }
+    } finally { vi.useRealTimers(); }
   });
   it.each([
     ["?country=US&state=GA", ":us", { usPractice: true }],

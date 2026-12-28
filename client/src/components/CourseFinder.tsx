@@ -117,7 +117,9 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
   details.delete("state");
   if (track) details.set("stream", track);
   const stateGuideHref = state ? `/us/states/${state.slug}${details.size ? `?${details}` : ""}` : null;
-  const quizHref = course ? isUS ? usCourseHref(course, "practice", state?.code) : courseProvinceHref(course.quizPath, course.courseKey, province) : null;
+  const quizHref = !course ? null : isUS
+    ? usCourseHref(course, "practice", state?.code, params.getAll("stream").length === 1 ? track : undefined)
+    : courseProvinceHref(course.quizPath, course.courseKey, province);
   const regionLabel = isUS ? t("State", "État") : "Province";
   const isQuebecCourse = course?.examFamily === "qc-state";
   return <section className="course-finder" aria-labelledby={`${id}-title`}>

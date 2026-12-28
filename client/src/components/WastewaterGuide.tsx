@@ -1,3 +1,4 @@
+import { type EditionReturn } from "@shared/wastewaterStudyGrade";
 import { useId } from "react";
 import { ExternalLink } from "lucide-react";
 import type { WastewaterGuide as Guide } from "@/lib/wastewaterGuides/types";
@@ -60,7 +61,9 @@ function SettlingBasin() {
   </svg>;
 }
 
-export default function WastewaterGuide({ guide, stateName }: { guide: Guide; stateName: string }) {
+export default function WastewaterGuide({ guide, stateName, selection }: { guide: Guide; stateName: string; selection?: EditionReturn }) {
+  const context = new URLSearchParams({ state: guide.state, stream: guide.stream });
+  if (selection?.state === guide.state && guide.stream === "wastewater-" + selection.stream) context.set("editionGrade", selection.grade);
   const collection = guide.stream === "wastewater-collection";
   const topic = collection ? "Wastewater collection" : "Wastewater treatment";
   return <section className="ww-study" data-study-guide={guide.state} aria-labelledby="ww-guide-title">
@@ -71,7 +74,7 @@ export default function WastewaterGuide({ guide, stateName }: { guide: Guide; st
         <span className="us-kicker">Free practice · {stateName}</span>
         <h3>{topic}</h3>
         <p>Check each answer, review the explanation and retry any questions you missed.</p>
-        <Link className="us-action" href={guidePracticeHref("state=" + guide.state + "&stream=" + guide.stream)}>Practice 3 questions</Link>
+        <Link className="us-action" href={guidePracticeHref(context.toString())}>Practice 3 questions</Link>
       </div>
       <aside className="us-card ww-path" aria-label={`${stateName} certification guidance`}>
         <span className="ww-status">{statusLabels[guide.status]}</span>

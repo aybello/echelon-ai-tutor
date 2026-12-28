@@ -41,12 +41,13 @@ beforeAll(async () => {
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
-async function mount(width: number, key = "tx-water-c-distribution", search = "?state=TX") {
+async function mount(width: number, key = "tx-water-c-distribution", search = "?state=TX",
+  address = "https://commerce.echelon.test/tx-water-c-distribution") {
   const page = await browser.newPage({ viewport: { width, height: 844 } });
   page.setDefaultTimeout(2500);
   await page.route("**/*", route => route.request().isNavigationRequest()
     ? route.fulfill({ status: 200, contentType: "text/html", body: '<!doctype html><div id="root"></div>' }) : route.abort());
-  await page.goto(`https://commerce.echelon.test/tx-water-c-distribution${search}`);
+  await page.goto(address + search);
   await page.evaluate(key => Object.assign(window, { __key: key, __calls: [], __open: [] }), key);
   await page.addScriptTag({ content: script });
   await page.waitForFunction(() => Boolean((window as any).__rendered));
@@ -105,6 +106,57 @@ describe("US in-quiz course offer", { timeout: 20000 }, () => {
       await buy.click();
       expect(await page.evaluate(() => (window as any).__calls)).toEqual([{ productKey: "tx-water-c-distribution", utmSource: "us-quiz-offer" }]);
       expect(await page.getByRole("dialog").getByRole("alert").innerText()).toContain("Please try again");
+    } finally { await page.close(); }
+  });
+
+  it.each([
+    ["MD", "abc-water-treatment", 390],
+    ["NH", "abc-water-treatment", 1280],
+    ["NH", "abc-water-distribution", 390],
+    ["VA", "abc-water-distribution", 1280],
+  ] as const)("retains %s when unlocking the %s quiz without a referrer", async (state, key, width) => {
+    const page = await mount(width, key, "?country=US&state=" + state, "https://echelonpass.com/us/practice/" + key);
+    try {
+      expect(await page.evaluate(() => document.referrer)).toBe("");
+      await page.getByRole("button", { name: "Unlock all questions" }).click();
+      const dialog = page.getByRole("dialog");
+      await dialog.getByRole("button", { name: "Buy course pass · US$129" }).click();
+      expect(await page.evaluate(() => (window as any).__calls)).toEqual([
+        { productKey: key, utmSource: "us-quiz-offer", studyState: state },
+      ]);
+      expect(await dialog.locator("[data-course-fit]").innerText()).not.toContain("Select a state");
+    } finally { await page.close(); }
+  });
+
+  it.each(["?country=US&state=VA", "?country=US&state=MD&state=NH"])(
+    "does not attach a guide for an unrelated or ambiguous treatment route %s", async search => {
+      const key = "abc-water-treatment";
+      const page = await mount(390, key, search, "https://echelonpass.com/us/practice/" + key);
+      try {
+        await page.getByRole("button", { name: "Unlock all questions" }).click();
+        await page.getByRole("dialog").getByRole("button", { name: "Buy course pass · US$129" }).click();
+        expect(await page.evaluate(() => (window as any).__calls)).toEqual([
+          { productKey: key, utmSource: "us-quiz-offer" },
+        ]);
+      } finally { await page.close(); }
+    },
+  );
+
+  it.each([
+    ["ny-water-treatment", "IA", 390],
+    ["ny-water-distribution", "D", 1280],
+  ] as const)("keeps the owned New York %s grade in the quiz dialog", async (key, grade, width) => {
+    const path = "/us/practice/" + key;
+    const page = await mount(width, key, "?country=US&state=NY&grade=" + grade + "&token=ignored", "https://echelonpass.com" + path);
+    try {
+      await page.evaluate(() => Object.assign(window, { __owned: true }));
+      await page.getByRole("button", { name: "Unlock all questions" }).click();
+      const dialog = page.getByRole("dialog");
+      expect(await dialog.getByRole("link", { name: /^Open / }).getAttribute("href"))
+        .toBe(path + "?country=US&state=NY&grade=" + grade);
+      expect(await dialog.getByRole("link", { name: "See full course details" }).getAttribute("href"))
+        .toBe("/us/courses?country=US&state=NY&stream=" + key.slice(3) + "&usProduct=" + key + "&grade=" + grade + "#course-prices");
+      expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
     } finally { await page.close(); }
   });
 

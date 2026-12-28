@@ -43,3 +43,33 @@ it("ranks the complete course by time and row before joining the live practice p
   expect(result[0]).toMatchObject({ topic: "Clarifiers", concept: "overflow", first: 1, right: 0, mockMisses: 1 });
   expect(JSON.stringify(result)).not.toContain(sessionId);
 });
+
+it("only proposes fresh work and mock retries that exist in this learner's regional practice pool", async () => {
+  const key = "wpi-class1-wastewater";
+  async function plan(usPractice: boolean, unseen: string) {
+    let n = 0;
+    const db = drizzle({ query: async (config: { sql: string }) => {
+      if (++n === 1) return [[[sessionId, 18, 20]]];
+      expect(config.sql).toContain("reviewStatus");
+      expect(config.sql).toContain("JSON_VALID");
+      const item = (number: number, question: string, seen: boolean, topic = "Clarifiers") => [
+        "topic", topic, seen ? "2025-01-02 12:00:00" : null, seen ? "no" : null,
+        seen ? 1735819200 : null, seen ? 1 : null, seen ? "no" : null,
+        ...(usPractice ? [number, question, '["A","B","C","D"]', 1, "Synthetic explanation", null, null, "no", topic] : []),
+      ];
+      return [[item(990001, "Neutral prior attempt", true), item(990002, unseen, false),
+        item(990003, "Ontario reporting rules", true, "Reporting")]];
+    }} as any);
+    const result = await readRevisionPlan(db as any, identity, key, usPractice);
+    expect(n).toBe(2);
+    expect(JSON.stringify(result)).not.toMatch(/99000|explanation|Ontario|Neutral|synthetic-graded/);
+    return result;
+  }
+  const filtered = await plan(true, "Ontario requirements");
+  expect(filtered).toHaveLength(1);
+  expect(filtered[0]).toMatchObject({ topic: "Clarifiers", first: 1, right: 0, mockMisses: 1, due: false, checkAt: null });
+  expect((await plan(true, "Neutral unseen item"))[0].due).toBe(true);
+  const canadian = await plan(false, "Ontario requirements");
+  expect(canadian).toHaveLength(2);
+  expect(canadian[0]).toMatchObject({ due: true, first: 1, mockMisses: 1 });
+});

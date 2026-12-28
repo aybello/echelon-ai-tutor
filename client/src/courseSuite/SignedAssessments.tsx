@@ -2,7 +2,7 @@ import BrowserRevision from "@/components/BrowserRevision";
 import { recordAnswer, type BrowserMark } from "@/lib/browserRevision";
 import { revisionConcept } from "@shared/revisionConcepts";
 import GuidedCalculation from "@/components/GuidedCalculation";
-import { useEffect, useId, useLayoutEffect, useRef, useState, type Ref, type ButtonHTMLAttributes } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type Ref, type ButtonHTMLAttributes } from 'react';
 import { SectionQuickNotes } from './SectionNotes';
 import { TRPCClientError } from '@trpc/client';
 import PracticeOptions from '@/components/PracticeOptions';
@@ -12,7 +12,8 @@ import QuizModeBar, { type QuizMode } from '@/components/QuizModeBar';
 import { shuffle } from '@/lib/utils';
 import { PracticeHeader, PracticeQuestion, PracticeFeedback, PracticeActions } from '@/components/PracticeQuiz';
 import { QuestionOptions } from '@/components/MachinistCoursePresentation';
-import { suiteItemId, type CourseSuiteDefinition, type SuitePrompt } from '@shared/courseSuite';
+import { MockIntroCard, MockExamStats } from '@/components/MockIntroCard';
+import { durationLabel, suiteItemId, type CourseSuiteDefinition, type SuitePracticePrompt, type SuitePrompt } from '@shared/courseSuite';
 import type { AssessmentDriver, AssessmentProps, MockFormat } from './CourseSuiteHost';
 import { CourseSuiteTutor } from './CourseSuiteTutor';
 import './SignedPractice.css';
@@ -45,11 +46,14 @@ export type SignedDraft = ({ kind: 'open' | 'sending' } & Selections) | { kind: 
 export type SignedSession = {
   /** An optional course-specific practice filter. The source book and scoring stay unchanged. */
   practiceFocus?: ReadonlySet<string>;
+  practiceFocusLabel?: string;
+  practiceFilters?: ReactNode;
+  practiceLinks?: ReactNode;
   /** Available when a course can map a submitted mock area to a separate practice pool. */
   practiceArea?: (area: string) => void;
-  saved: { receiver?: string; practiceModule: string; pid: string; seen: string[]; grades?: Record<string, boolean>; revision?: Record<string, BrowserMark>; mock: SignedDraft | null; startOperation?: { id: string; pending: boolean } };
+  saved: { receiver?: string; calculationModule?: string; practiceModule: string; pid: string; seen: string[]; grades?: Record<string, boolean>; revision?: Record<string, BrowserMark>; mock: SignedDraft | null; startOperation?: { id: string; pending: boolean } };
   // A refused sending patch must not be followed by a finish POST.
-  save: (patch: { receiver?: string; pid?: string; seen?: string[]; grades?: Record<string, boolean>; revision?: Record<string, BrowserMark>; mock?: SignedDraft | null; page?: 'home' }) => boolean;
+  save: (patch: { receiver?: string; calculationModule?: string; pid?: string; seen?: string[]; grades?: Record<string, boolean>; revision?: Record<string, BrowserMark>; mock?: SignedDraft | null; page?: 'home' }) => boolean;
   beginStart: () => string | null; retainStart: (operation: string, mock: ({ kind: 'open' } & Selections) | null) => boolean;
   changeModule: (value: string | null) => void; retainReceipt: (attempt: string, receipt: string) => void; denied: () => void; startLimitMessage?: string;
 };
@@ -161,7 +165,7 @@ type Mode = Extract<QuizMode, 'standard' | 'quick10' | 'missed'>;
 type Mark = Pick<PracticeFeedback, 'correct' | 'key' | 'explanation'>;
 type Round = {
   mode: Mode;
-  questions: readonly SuitePrompt[];
+  questions: readonly SuitePracticePrompt[];
   cursor: number;
   marks: Map<string, Mark>;
   revision: number;
@@ -174,10 +178,21 @@ function Practice(props: Props) {
   if (!pool.length) return <p role="alert">The saved section is unavailable. Choose another practice section.</p>;
   // A grade or chapter change replaces even a short round that shared its first question.
   const scope = practiceFocus ? ['focus', ...pool.map(q => q.id)] : ['chapter', saved.practiceModule];
-  return <PracticeRound key={JSON.stringify(scope)} {...props} pool={pool} />;
+
+  // A new chapter or grade gets a fresh filter. New York grade topics already
+  // define their own calculation subset in the course's focus selector.
+  const calculations = pool.filter(q => q.isCalculation);
+  const canFilter = !practiceFocus && calculations.length > 0 && calculations.length < pool.length;
+  const calcOnly = canFilter && saved.calculationModule === saved.practiceModule;
+  return <PracticeRound key={JSON.stringify([scope, calcOnly])} {...props} pool={calcOnly ? calculations : pool}
+    hasCalcOnly={canFilter} calcOnly={calcOnly} toggleCalc={() => props.session.save({
+      calculationModule: calcOnly ? undefined : saved.practiceModule,
+    })} />;
 }
 
-function PracticeRound({ pool, study, session: b, authority, course, notice }: Props & { pool: SuitePrompt[] }) {
+function PracticeRound({ pool, study, session: b, authority, course, notice, hasCalcOnly, calcOnly, toggleCalc }: Props & {
+  pool: SuitePracticePrompt[]; hasCalcOnly: boolean; calcOnly: boolean; toggleCalc: () => void;
+}) {
   const { saved: s, save } = b;
   const [round, setRound] = useState<Round>({ mode: 'standard', questions: pool, cursor: 0, marks: new Map(), revision: 0 });
   const { mode, questions, marks, revision } = round;
@@ -222,7 +237,7 @@ function PracticeRound({ pool, study, session: b, authority, course, notice }: P
       questionObj: { question: item.stem, options: item.options, correctIndex: mark.key, explanation: mark.explanation } }] : [];
   });
   const mistakes = questions.filter(item => marks.get(item.id)?.correct === false);
-  const title = course.displayName + ' · ' + course.access.label;
+  const title = course.displayName;
   const subtitle = standard ? title : title + (mode === 'quick10' ? ' · Quick 10' : ' · Retry mistakes');
   if (!q) return <PracticeResults history={history} correctCount={history.length - mistakes.length}
     wrongCount={mistakes.length} courseLabel={subtitle} onRestart={() => begin(mode === 'missed' && !mistakes.length ? 'standard' : mode, mistakes)}>
@@ -241,8 +256,9 @@ function PracticeRound({ pool, study, session: b, authority, course, notice }: P
       ? answered.filter(item => s.grades?.[item.id]).length : undefined
     : history.length - mistakes.length;
   const controls = <PracticeOptions key={revision} modules={b.practiceFocus ? [] : study.lessons.map(l => ({ name: l.area }))}
-    moduleLabels={labels} selectedModule={b.practiceFocus || s.practiceModule === 'all' ? null : s.practiceModule}
-    onModuleChange={b.changeModule} hasCalcOnly={false} calcOnly={false} onCalcOnlyToggle={() => {}}>
+    moduleLabels={labels} focusLabel={b.practiceFocusLabel} selectedModule={b.practiceFocus || s.practiceModule === 'all' ? null : s.practiceModule}
+    onModuleChange={b.changeModule} filters={b.practiceFilters} hasCalcOnly={hasCalcOnly} calcOnly={calcOnly} onCalcOnlyToggle={toggleCalc}>
+    <div className="practice-title-row"><strong>{course.displayName}</strong></div>
     {pool.length >= 10
       ? <QuizModeBar examType={course.key} currentMode={mode} missedCount={missed.length} onModeChange={begin}
           standardDescription="Continue the selected questions in course order" />
@@ -253,8 +269,8 @@ function PracticeRound({ pool, study, session: b, authority, course, notice }: P
   const last = at + 1 === questions.length;
   return <section className={'practice-page practice-screen focused-practice learning-redesign suite-practice' + (history.length ? ' has-session-rail' : '')}>
     <div className="practice-screen-main">
-      <PracticeHeader headingAs="h2" position={at + 1} total={questions.length} answered={answered.length}
-        correctCount={correctCount} options={b.practiceFocus && pool.length < 10 && !missed.length ? undefined : controls} subtitle={subtitle} />
+      <PracticeHeader headingAs="h2" savedProgress={standard} position={at + 1} total={questions.length} answered={answered.length}
+        correctCount={correctCount} options={!b.practiceFilters && b.practiceFocus && pool.length < 10 && !missed.length ? undefined : controls} subtitle={standard ? `${study.practice.length} questions · ${course.displayName.replace(' · ', ' ')}` : mode === 'quick10' ? 'Quick 10' : 'Retry mistakes'} />
       <div className="practice-content" tabIndex={0} role="region" aria-label="Practice question and explanation">
         {notice}
         {standard && course.subject === "water-operations" && <BrowserRevision
@@ -267,6 +283,7 @@ function PracticeRound({ pool, study, session: b, authority, course, notice }: P
           onNext={() => move(at + 1)} nextLabel={last ? standard ? 'Start again' : 'See results' : 'Next Question'} />
         <div className="machinist-lesson"><SectionQuickNotes key={lesson.area} lesson={lesson} /></div>
         <div className="practice-quick-links" role="group" aria-label="Practice shortcuts">
+          {b.practiceLinks}
           {mode !== 'quick10' && pool.length >= 10 && <button type="button" onClick={() => begin('quick10')}>Quick 10</button>}
           {mode !== 'missed' && missed.length > 0 && <button type="button" onClick={() => begin('missed')}>Retry mistakes ({missed.length})</button>}
           {!standard && <button type="button" onClick={() => begin('standard')}>Return to course practice</button>}
@@ -278,7 +295,7 @@ function PracticeRound({ pool, study, session: b, authority, course, notice }: P
 }
 
 export function PracticeItem({ b, authority, q, inSuite = false, module, onNext, onBack, nextLabel, questionRef, onGraded }: {
-  b: SignedSession; authority: SignedAuthority; q: SuitePrompt; inSuite?: boolean; module: string;
+  b: SignedSession; authority: SignedAuthority; q: SuitePracticePrompt; inSuite?: boolean; module: string;
   onNext: () => void; onBack?: () => void; nextLabel: string; questionRef?: Ref<HTMLParagraphElement>; onGraded?: (mark: Mark) => void;
 }) {
   const [confidence, setConfidence] = useState<number | null>(null);
@@ -311,7 +328,7 @@ export function PracticeItem({ b, authority, q, inSuite = false, module, onNext,
   }
   const guided = inSuite && fb && !fb.correct ? revisionConcept(q.stem) : undefined;
   return <div className="qs-question-card">
-    <PracticeQuestion question={q.stem} questionRef={questionRef} options={q.options} radio
+    <PracticeQuestion question={q.stem} difficulty={q.difficulty} isCalculation={q.isCalculation} questionRef={questionRef} options={q.options} radio
       module={module} selected={pick} answerKey={fb?.key} disabled={busy || (inSuite && !!fb)}
       supplement={q.task != null && <p className="mb-3 text-sm text-slate-600">Task {q.task} · {q.topic}</p>}
       onSelect={choice => { setPick(choice); setFeedback(null); }} />
@@ -353,7 +370,7 @@ function durationName(minutes: number) {
   const hours = minutes / 60;
   return Number.isInteger(hours) ? `${['', 'one', 'two', 'three', 'four', 'five', 'six'][hours] ?? hours}-hour` : `${minutes}-minute`;
 }
-export function Mock({ session: b, authority, course, mockFormat, onExit, inSuite = false }: { mockFormat?: MockFormat; onExit?: () => void; session: SignedSession; authority: SignedAuthority; course: CourseSuiteDefinition; inSuite?: boolean }) {
+export function Mock({ session: b, authority, course, mockFormat, onExit, inSuite = false, notice, mockSettings }: { notice?: ReactNode; mockSettings?: ReactNode; mockFormat?: MockFormat; onExit?: () => void; session: SignedSession; authority: SignedAuthority; course: CourseSuiteDefinition; inSuite?: boolean }) {
   const durationMinutes = mockFormat?.durationMinutes ?? course.exam.durationMinutes;
   const passPercent = mockFormat?.passPercent ?? course.exam.passPercent;
   const d = b.saved.mock, duration = durationName(durationMinutes);
@@ -474,20 +491,20 @@ export function Mock({ session: b, authority, course, mockFormat, onExit, inSuit
     if (!live || d?.kind !== 'open' || end === null || performance.now() >= end || busy || confirm) return;
     const answers = [...d.answers]; answers[at] = i; b.save({ mock: { ...d, answers } });
   }
-  return <section className={`${card} ${inSuite ? 'machinist-panel' : ''}`}>
-    <h2 className='text-xl font-semibold'>{result ? 'Submitted mock review' : `${duration[0]!.toUpperCase()}${duration.slice(1)} ${inSuite ? 'mock exam' : 'private mock'}`}</h2>
+  const body = <section className={inSuite ? 'suite-mock-body space-y-4' : card}>
+    <h2 className={inSuite && !result ? 'sr-only' : 'text-xl font-semibold'}>{result ? 'Submitted mock review' : `${duration[0]!.toUpperCase()}${duration.slice(1)} ${inSuite ? 'mock exam' : 'private mock'}`}</h2>
     {unscored > 0 ? <>
       <p className="font-semibold">{N} questions · {scored} scored · {unscored} unscored</p>
       {!result && !live && <p>Answer every question. The review marks the unscored items. Blank scored answers count as incorrect. Leaving won’t pause your timer.</p>}
     </> : mockFormat?.passPercent !== undefined
       ? !result && <p>All {N} questions count toward your score. Unanswered questions count as incorrect.</p>
-      : <p>{N} {course.exam.pool === 'reserved' ? 'reserved questions' : 'questions'}. Pass at {passPercent}% of all {N}. Unanswered items count wrong. Exiting an open attempt does not pause its server deadline.</p>}
+      : !live && !result && <p>Answer all {N} questions. Unanswered questions count as incorrect. Leaving the exam won’t pause the timer.</p>}
     <Notice busy={busy} error={error} />
     {(!d || d.kind === 'expired') && <div className='space-y-2'>
       {d?.kind === 'expired' && <p role='status'>{mockFormat?.passPercent !== undefined ? 'Time ran out.' : 'The server deadline passed.'} This attempt has no score or review. Start a new mock when ready.</p>}
       {moved && <p role="status">Saved for transfer. Sign in on the other device, open this same course and grade and choose “Resume a transferred exam”. The timer keeps running.</p>}
       {!starting && authority.claimTransfer && <div><button type="button" className="min-h-11 rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-blue-800 disabled:opacity-60" disabled={busy} onClick={claim}>Resume a transferred exam</button></div>}
-      {starting ? <p role='status'>Waiting for the mock start. If delivery was interrupted, discard this request before starting again.</p> : <Button disabled={busy} onClick={start}>{d ? `Start a new ${duration} mock` : `Start ${duration} mock now`}</Button>}
+      {starting ? <p role='status'>Waiting for the mock start. If delivery was interrupted, discard this request before starting again.</p> : <Button className={inSuite ? "mes-start-button" : undefined} disabled={busy} onClick={start}>{d ? `Start a new ${duration} mock` : `Start ${duration} mock now`}</Button>}
     </div>}
     {d?.kind === 'sending' && <div className='space-y-2'><p>The final answer set is locked. If delivery was interrupted, retry these same selections before the deadline.</p><Button disabled={busy} onClick={finish}>Retry final submission</Button></div>}
     {d?.kind === 'open' && !live && <Button disabled={busy} onClick={resume}>Resume existing attempt</Button>}
@@ -507,16 +524,10 @@ export function Mock({ session: b, authority, course, mockFormat, onExit, inSuit
       </div>}
     </div>}
     {q && items && !timeout && <>
-      <Jump at={at} disabled={busy || confirm !== null} labels={items.map((x, i) => {
-        const r = result?.items[i];
-        const status = r ? r.selected === null ? 'unanswered' : r.selected === r.key ? 'correct' : 'incorrect'
-          : picks[i] == null ? 'unanswered' : 'answered';
-        return `${r?.unscored ? 'Unscored · ' : ''}${x.area} · ${status}`;
-      })} go={i => { if (d && 'pos' in d) b.save({ mock: { ...d, pos: i } }); }} />
       {detail?.unscored && <p className="rounded-lg border border-slate-300 bg-slate-50 p-3 text-slate-800">
         <strong>Unscored question</strong> · This question did not affect your score.
       </p>}
-      <p>Section {q.area}{q.task != null && <> · Task {q.task}</>}{q.topic && <> · {q.topic}</>}</p>
+      <p className="signed-mock-topic">Section {q.area}{q.task != null && <> · Task {q.task}</>}{q.topic && <> · {q.topic}</>}</p>
       {inSuite ? <QuestionOptions q={q} value={detail ? detail.selected : picks[at] ?? null} answerKey={detail?.key} choose={choose} locked={!live || busy || confirm !== null} /> : <Options q={q} value={detail ? detail.selected : picks[at] ?? null} choose={choose} locked={!live || busy || confirm !== null} />}
       {detail && <div className='space-y-2 rounded-md bg-blue-50 p-3'>
         <p><strong>Your selection: </strong>{detail.selected === null ? 'Unanswered' : q.options[detail.selected]}</p>
@@ -524,6 +535,12 @@ export function Mock({ session: b, authority, course, mockFormat, onExit, inSuit
         {detail.steps.length > 0 && <ol className='list-decimal pl-5'>{detail.steps.map((line, i) => <li key={i}>{line}</li>)}</ol>}
         {inSuite && result && <CourseSuiteTutor reference={{ kind: 'review', id: detail.id, receipt: result.ticket }} />}
       </div>}
+      <Jump at={at} disabled={busy || confirm !== null} labels={items.map((x, i) => {
+        const r = result?.items[i];
+        const status = r ? r.selected === null ? 'unanswered' : r.selected === r.key ? 'correct' : 'incorrect'
+          : picks[i] == null ? 'unanswered' : 'answered';
+        return `${r?.unscored ? 'Unscored · ' : ''}${x.area} · ${status}`;
+      })} go={i => { if (d && 'pos' in d) b.save({ mock: { ...d, pos: i } }); }} />
       {live && confirm !== 'finish' && <div className={row}><Button disabled={busy || !!confirm || picks[at] == null} onClick={() => choose(null)}>Clear selection</Button><Button disabled={busy || !!confirm} onClick={() => setConfirm('finish')}>Finish mock…</Button></div>}
       {live?.transferable && authority.saveTransfer && !confirm && <div className="space-y-2 border-t border-slate-200 pt-3">
         <p className="text-sm">Your exam timer keeps running during a transfer.</p>
@@ -538,6 +555,29 @@ export function Mock({ session: b, authority, course, mockFormat, onExit, inSuit
     </div>
     {confirm === 'discard' && <div className='space-y-2'><p>Remove this tab’s saved attempt or receipt? No new timer will start.</p><div className={row}><Button onClick={() => setConfirm(null)}>Keep saved mock</Button><Button disabled={busy} onClick={discard}>Discard from tab</Button></div></div>}
   </section>;
+  if (!inSuite) return body;
+  return <div className="study-mock-workspace learning-redesign suite-exam">
+    {live || result ? (
+      <div className="practice-content machinist-body">
+        <h1 className="sr-only">Mock Exam</h1>
+        {notice}
+        <div className="mes-question-card machinist-panel">{body}</div>
+        {mockSettings}
+      </div>
+    ) : (
+      <MockIntroCard title="Mock Exam" badge={course.displayName}>
+        {notice}
+        {mockSettings}
+        <MockExamStats items={[
+          { icon: "📝", label: "Questions", value: N },
+          { icon: "⏱️", label: "Time limit", value: durationLabel(durationMinutes) },
+          { icon: "🎯", label: "Practice target", value: passPercent + "%" },
+          { icon: "📊", label: "Scored questions", value: scored },
+        ]} />
+        {body}
+      </MockIntroCard>
+    )}
+  </div>;
 }
 
 export const signedSplitDriver: AssessmentDriver<SignedAuthority, SignedSession> = {

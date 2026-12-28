@@ -1,41 +1,23 @@
 import { waterPracticeForCourse, waterPracticeHref } from "@shared/usWaterPractice";
-import { hasLocalWastewaterStudy, type RegionalWastewaterState } from "@shared/usWastewaterRegionalOutline";
-import type { TexasWastewaterGrade } from "./texasWastewaterSupplement";
+import type { RegionalWastewaterState } from "@shared/usWastewaterRegionalOutline";
 import type { CourseEntry } from "@shared/courseRegistry";
-import {
-  getStateByCode, selectedUSCatalogueCourse, usCatalogueCourses, usLocalExamLabel, type USStateConfig,
-} from "@shared/usExamRouting";
+import type { USStateConfig } from "@shared/usExamRouting";
+import { resolveWastewaterLessonRoute, wastewaterLessonRoute } from "@shared/usWastewaterLesson";
+export { alaskaPondHref } from "@shared/usWastewaterLesson";
 
-const texasClasses = new Map<string, TexasWastewaterGrade>([
-  ["tx-wastewater-d", "D"], ["tx-wastewater-treatment-c", "C"],
-  ["tx-wastewater-b", "B"], ["tx-wastewater-a", "A"],
-  ["tx-wastewater-collection-i", "I"], ["tx-wastewater-collection-ii", "II"], ["tx-wastewater-collection-iii", "III"],
-] as const);
+type Lesson = NonNullable<ReturnType<typeof wastewaterLessonRoute>>;
 
-export const alaskaPondHref = "/us/courses?state=AK&stream=wastewater-treatment&lesson=wwsp";
-
-// A lesson adds local context to an existing catalogue entry. It never creates a
-// match, switches a bank or supplies a checkout price.
-export function wastewaterLesson(state?: USStateConfig, course?: CourseEntry) {
-  if (!state || !course) return;
-  const stream = course.track;
-  if (stream !== "wastewater-treatment" && stream !== "wastewater-collection") return;
-  const href = "/us/courses?" + new URLSearchParams({ state: state.code, stream, lesson: course.courseKey });
-  if (state.code === "TX") {
-    const grade = texasClasses.get(course.courseKey);
-    if (!grade) return;
+function describeLesson(state: USStateConfig, stream: string, route: Lesson) {
+  const { href } = route;
+  if (route.kind === "texas") {
+    const { grade } = route;
     return {
       kind: "texas" as const, grade, href, title: "Texas Class " + grade,
       link: "Class " + grade + " study plan and free practice",
       scope: "Independent practice for the TCEQ Class " + grade + " topics. This pass gives you exam prep only. Texas requires separate training and license approval.",
     };
   }
-  const code = state.code;
-  const regional = hasLocalWastewaterStudy(code);
-  if (!regional && state.code !== "AZ" && state.code !== "AK") return;
-  const label = usLocalExamLabel(state, course);
-  const grade = course.classLevel;
-  if (!label || (grade !== 1 && grade !== 2 && grade !== 3 && grade !== 4)) return;
+  const { grade, region, label } = route;
   const collection = stream === "wastewater-collection";
   const localScope: Record<RegionalWastewaterState, string> = {
     GA: collection ? "Georgia requires a separate, unnumbered collection certificate." : "Georgia uses different biological class numbers. Small systems and industrial exams are separate.",
@@ -46,13 +28,18 @@ export function wastewaterLesson(state?: USStateConfig, course?: CourseEntry) {
     VA: "Virginia Class 4 corresponds to WPI I and Class 1 to WPI IV. Confirm your exam edition with DPOR before buying.",
   };
   return {
-    regional,
+    regional: !!region,
     kind: "wpi" as const, grade, href, title: state.name + " " + label,
-    link: regional ? "Study plan and free local practice" : "Exam outline and US calculation practice",
-    scope: regional
-      ? localScope[code] + " The shared WPI pass is billed in US dollars and includes metric and Canadian examples."
+    link: region ? "Study plan and free local practice" : "Exam outline and US calculation practice",
+    scope: region
+      ? localScope[region] + " The shared WPI pass is billed in US dollars and includes metric and Canadian examples."
       : "This shared WPI bank includes metric calculations and Canadian examples. Try the US unit exercises below. Your pass is billed in US dollars.",
   };
+}
+
+export function wastewaterLesson(state?: USStateConfig, course?: CourseEntry) {
+  const route = wastewaterLessonRoute(state, course);
+  if (state && course && route) return describeLesson(state, course.track, route);
 }
 
 export function localStudyLesson(state?: USStateConfig, course?: CourseEntry) {
@@ -77,17 +64,8 @@ export function localStudyLesson(state?: USStateConfig, course?: CourseEntry) {
 }
 
 export function resolveWastewaterLesson(query: URLSearchParams) {
-  if (["state", "stream", "lesson"].some(key => query.getAll(key).length !== 1)
-    || query.has("usProduct") || query.has("grade") || query.has("province")
-    || query.getAll("country").some(country => country !== "US")) return;
-  const state = getStateByCode(query.get("state"));
-  const stream = query.get("stream");
-  const key = query.get("lesson");
-  if (!state || (stream !== "wastewater-treatment" && stream !== "wastewater-collection")) return;
-  if (key === "wwsp" && state.code === "AK" && stream === "wastewater-treatment") {
-    return { kind: "pond" as const, state };
-  }
-  const course = selectedUSCatalogueCourse(usCatalogueCourses(state, stream), key);
-  const lesson = wastewaterLesson(state, course);
-  if (lesson && course) return { ...lesson, stream, state, course } as const;
+  const route = resolveWastewaterLessonRoute(query);
+  if (!route || route.kind === "pond") return route;
+  const { course, state, stream } = route;
+  return { ...describeLesson(state, stream, route), stream, state, course } as const;
 }

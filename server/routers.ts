@@ -86,7 +86,7 @@ import { stripeRouter } from "./routers/stripeRouter";
 import { flashcardRouter } from "./routers/flashcardRouter";
 import { learnerQuestionColumns, parseLearnerQuestions, quebecPreviewRows, quizRouter } from "./routers/quizRouter";
 import { practiceIdentity } from "./practiceQuestionReceipt";
-import { usesStateMockAccess } from "../shared/stateMockAccess";
+import { usesVerifiedMockPass } from "../shared/stateMockAccess";
 import type { TrpcContext } from "./_core/context";
 import { dashboardRouter } from "./routers/dashboardRouter";
 import { quick10Router } from "./routers/quick10Router";
@@ -154,7 +154,7 @@ export const studyPlanCaptureInput = z.object({
 // to a paying learner, or let a pass replace an OAuth or OTP identity.
 async function mockLearnerContext(ctx: TrpcContext, key: string, token?: string, receipt?: string) {
   if (resolveCourseKey(key)?.examFamily === "qc-state") return (await practiceIdentity(ctx, token)).context;
-  if (!usesStateMockAccess(key) || ctx.user || ctx.studentEmail || !token) return ctx;
+  if (!usesOwnerMockRecovery(key) || ctx.user || ctx.studentEmail || !token) return ctx;
   if (receipt) {
     try {
       verifyMockSession(receipt, mockOwner({ userId: null, studentEmail: null }));
@@ -167,8 +167,9 @@ async function mockLearnerContext(ctx: TrpcContext, key: string, token?: string,
 }
 
 function usesOwnerMockRecovery(key: string) {
-  return (!!quebecWastewaterBank(key) && resolveCourseKey(key)?.isActive === true) ||
-    usesStateMockAccess(key) || key === "fl-wastewater-treatment" || key === "in-wastewater-treatment";
+  if (usesVerifiedMockPass(key)) return true;
+  const course = resolveCourseKey(key);
+  return !!quebecWastewaterBank(key) && course?.isActive === true && course.courseKey === key;
 }
 
 export const appRouter = router({
@@ -535,7 +536,10 @@ export const appRouter = router({
         const snapshot = issuedMockQuestions(manifest);
         return { mode: anonymous ? "anonymous" as const : "owned" as const,
           sessionId: manifest.sessionId, examType: manifest.examType, courseKey: manifest.courseKey,
-          qcProfile: manifest.qcProfile, municipalGrade: manifest.municipalGrade, region: manifest.extendedState ?? manifest.pretestState ?? manifest.timerState,
+          qcProfile: manifest.qcProfile, municipalGrade: manifest.municipalGrade,
+          // Utah is the dedicated bank's own scoring rule, not a regional URL choice.
+          region: manifest.pretestState === "UT" ? undefined : manifest.extendedState ?? manifest.pretestState ?? manifest.timerState,
+          delawareThreshold: manifest.delawareThreshold,
           wisconsinThreshold: manifest.wisconsinThreshold,
           extended: !!manifest.extendedState, deadline: manifest.deadline, preview: manifest.preview,
           questionNums: manifest.questionNums, questions: snapshot?.map(q => activeMockQuestion({ ...q, id: q.questionNum })) ?? null };

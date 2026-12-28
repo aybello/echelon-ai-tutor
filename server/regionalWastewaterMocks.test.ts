@@ -502,6 +502,43 @@ describe("regional water and wastewater mock issuance and submission", () => {
       expect(results[0].studentEmail).toBe(studentEmail);
     });
 
+  it.each([
+    ["wpi-class2-water-coll", "AZ", 110],
+    ["wpi-class2-water-coll", undefined, 100],
+    ["wpi-class2-water", "AZ", 110],
+    ["wpi-class4-wastewater", "AZ", 110],
+  ] as const)("saves a restored shared pass for %s (%s) exactly once, with access still required", async (courseKey, studyState, count) => {
+    const { attempts, results } = fixture(courseKey, undefined, 2025);
+    const exam = appRouter.createCaller({ ...context, studentEmail: null }).exam;
+    const accessToken = await issueSubscriptionToken({ email: studentEmail, examTypes: [courseKey] });
+    const active = await exam.startMock({ courseKey, accessToken, studyState, usPractice: studyState ? true : undefined });
+    expect(active.questions).toHaveLength(count);
+    const receipt = { sessionToken: active.token, accessToken };
+    const submission = { ...receipt, bankKey: courseKey, examType: active.examType, sessionId: active.sessionId,
+      answers: active.questions.map(q => ({ questionNum: q.id, selectedIndex: 0 })) };
+    vi.mocked(resolveAccessForRequest).mockResolvedValue(false);
+    await expect(exam.recoverMock({ courseKey, ...receipt })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    await expect(exam.submitMock(submission)).rejects.toMatchObject({ code: "FORBIDDEN" });
+    expect(results).toHaveLength(0);
+    expect(attempts).toHaveLength(0);
+    vi.mocked(resolveAccessForRequest).mockResolvedValue(true);
+    const recovery = await exam.recoverMock({ courseKey, ...receipt });
+    expect(recovery).toMatchObject({ mode: "owned", sessionId: active.sessionId, deadline: active.deadline,
+      questionNums: active.questions.map(q => q.id) });
+    if (recovery.mode !== "owned") throw new Error("Expected a signed learner");
+    // Class IV treatment already has 110 items with no regional marker.
+    expect(recovery.region).toBe(courseKey === "wpi-class4-wastewater" ? undefined : studyState);
+    const other = await issueSubscriptionToken({ email: "other@example.test", examTypes: [courseKey] });
+    await expect(exam.recoverMock({ courseKey, ...receipt, accessToken: other })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+    await expect(exam.submitMock({ ...submission, accessToken: other })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+    const graded = await exam.submitMock(submission);
+    expect(graded).toMatchObject({ persisted: true, total: 100 });
+    expect(await exam.submitMock(submission)).toEqual(graded);
+    expect(results).toHaveLength(1);
+    expect(results[0].studentEmail).toBe(studentEmail);
+    expect(attempts).toHaveLength(100);
+  });
+
   it("does not attach an older anonymous attempt to a restored pass", async () => {
     const courseKey = "mi-wastewater-treatment";
     const { results } = fixture(courseKey);
@@ -516,15 +553,16 @@ describe("regional water and wastewater mock issuance and submission", () => {
 
   it.each([["mi-wastewater-treatment", 60001], ["nc-water-treatment", 50001],
     ["in-wastewater-treatment", 61001], ["in-wastewater-treatment", 61999]] as const)(
-    "omits private %s mock-only items from the missed practice list", async (examType, questionId) => {
+    "omits private %s mock-only items from guest review", async (examType, questionId) => {
       const rows = [{ questionId, correct: "no" }, { questionId: 19, correct: "no" }];
       const db = { select: () => ({ from: () => ({ where: () => ({ orderBy: () => ({ limit: async () => rows }) }) }) }) };
       vi.mocked(getDb).mockResolvedValue(db as unknown as NonNullable<Awaited<ReturnType<typeof getDb>>>);
-      const { quiz } = appRouter.createCaller(context);
-      expect(await quiz.getMissedQuestions({ examType, limit: 1 })).toEqual({ questionIds: [19], total: 1 });
+      const { quiz } = appRouter.createCaller({ ...context, studentEmail: null });
+      const guestToken = "synthetic-guest-review";
+      expect(await quiz.getMissedQuestions({ guestToken, examType, limit: 1 })).toEqual({ questionIds: [19], total: 1 });
       rows.pop();
-      expect(await quiz.getMissedQuestions({ examType })).toEqual({ questionIds: [], total: 0 });
-      expect(await quiz.getMissedQuestions({ examType: "other" })).toEqual({ questionIds: [questionId], total: 1 });
+      expect(await quiz.getMissedQuestions({ guestToken, examType })).toEqual({ questionIds: [], total: 0 });
+      expect(await quiz.getMissedQuestions({ guestToken, examType: "other" })).toEqual({ questionIds: [questionId], total: 1 });
     });
 
   it("keeps the same unavailable point total when a double-value item retires before submission", async () => {

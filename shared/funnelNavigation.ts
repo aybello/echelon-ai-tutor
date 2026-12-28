@@ -1,21 +1,23 @@
+import { neweaGuideGrade, neweaStudyGrade } from "./neweaStudyGrade";
 import { nyStudyPageHref, readNYStudyPage } from "./nyStudyPages";
 import { readGuidePractice, guidePracticeHref } from "./usGuidePractice";
+import { freeWastewaterDestination } from "./usWastewaterLesson";
+import { nyStreamPass, nyStudyChoice } from "./nyStudyChoice";
 import { nyPracticeHref, nyPracticeQuery } from "./nyGradePractice";
 import { nyExamProfile, nyWaterGrade, nyWaterQuizGrade } from "./nyExamPrep";
-import { treatmentMockProfile } from "./treatmentGradeMock";
-import { outlineMockProfile } from "./outlineGradeMock";
-import { sdGeneral, sdMockProfile } from "./sdWastewaterMock";
+import { editionReturn, wastewaterStudyGrade, withEditionReturn } from "./wastewaterStudyGrade";
+export { wastewaterStudyGrade } from "./wastewaterStudyGrade";
 import { waterPracticeForCourse, waterPracticeFromQuery, waterPracticeHref } from "./usWaterPractice";
-import { wastewaterEdition, wastewaterPassHref, wastewaterStreamForProduct, wastewaterStudyHref, wastewaterStreams } from "./wastewaterPaths";
+import { wastewaterEdition, wastewaterPassHref, wastewaterProductKey, wastewaterStreamForProduct, wastewaterStudyHref, wastewaterStreams } from "./wastewaterPaths";
 import { hasNovaScotiaProvince, isNovaScotiaCourseSupported } from "./novaScotiaPreparation";
-import { getCoursesForFamily, resolveCourseKey } from "./courseRegistry";
+import { getAllCourses, getCoursesForFamily, resolveCourseKey } from "./courseRegistry";
 import { getActiveIndividualProductByKey } from "./products";
 import { quebecBank } from "./quebecBanks";
 import { hostnameFromAuthority, marketingRegion, siteForHostname } from "./sitePolicy";
 import { usStateIdentity } from "./usStateNames";
-import { readUSStudyContext, withUSStudyContext } from "./usStudyContext";
+import { isPublicUSCheckoutContext, isSharedUSBank, readUSStudyContext, withUSStudyContext } from "./usStudyContext";
 import { REPLACED_US_COURSES, getReleasedUSProduct } from "./usCommercialRelease";
-import { combinedUSWaterPracticeScope, getStateByCode, getStateBySlug, selectedUSCatalogueCourse, sharedUSCourses, US_STREAMS, usCatalogueCourses, type USStateConfig } from "./usExamRouting";
+import { combinedUSWaterPracticeScope, dualStreamWaterState, getStateByCode, getStateBySlug, selectedUSCatalogueCourse, sharedUSCourses, US_STREAMS, usCatalogueCourses, usCourseHref, type USStateConfig } from "./usExamRouting";
 import { statePracticeBank } from "./pennsylvaniaBanks";
 import { municipalSelection } from "./municipalMock";
 
@@ -25,6 +27,49 @@ export type FunnelProvince = typeof FUNNEL_PROVINCES[number];
 export function funnelProvince(value?: string | null): FunnelProvince | undefined {
   const code = value?.toUpperCase();
   return FUNNEL_PROVINCES.find(province => province === code);
+}
+
+/** Keep a deliberate Canadian practice choice on a shared bank when
+ * visiting the US site. Use on internal study links only, never checkout. */
+export function canadianPracticeHref(path: string, courseKey: string | undefined, search: string): string | undefined {
+  const course = courseKey && resolveCourseKey(courseKey);
+  if (!course || !course.isActive || !isSharedUSBank(course.questionBankKey) || !path.startsWith("/")) return;
+  const query = new URLSearchParams(search);
+  const canada = query.getAll("country").length === 1 && query.get("country") === "CA";
+  const province = hasNovaScotiaProvince(query) ? "NS"
+    : (!query.has("country") || canada) && query.getAll("province").length === 1
+      ? funnelProvince(query.get("province")) : undefined;
+  if (!province && !canada) return;
+  const url = new URL(path, "https://echelon.invalid");
+  if (url.origin !== "https://echelon.invalid") return;
+  for (const key of ["province", "country", "state"]) url.searchParams.delete(key);
+  if (province) url.searchParams.set("province", province);
+  else url.searchParams.set("country", "CA");
+  return url.pathname + url.search + url.hash;
+}
+
+/** Carry the selected practice pool. A combined course can also have an
+ * explicit distribution choice, independent of its treatment default. */
+export function practiceHref(path: string, courseKey: string | undefined, search: string) {
+  return canadianPracticeHref(path, courseKey, search)
+    ?? distributionPracticeHref(path, courseKey, search)
+    ?? withUSStudyContext(path, courseKey, search);
+}
+
+export function distributionPracticeHref(path: string, courseKey: string | undefined, search: string) {
+  const state = courseKey && dualStreamWaterState(courseKey);
+  if (!courseKey || !state || !path.startsWith("/")
+    || !matchesDistributionSelection(courseKey, new URLSearchParams(search))) return;
+  const url = new URL(path, "https://echelon.invalid");
+  const course = resolveCourseKey(courseKey);
+  if (!course?.isActive || url.origin !== "https://echelon.invalid"
+    || ![course.quizPath, course.mockExamPath, "/quick-10", "/dashboard"].includes(url.pathname)
+    || ["stream", "country", "state", "province"].some(key => url.searchParams.has(key))
+    || !matchesCourseSelection(courseKey, url.searchParams)) return;
+  url.searchParams.set("country", "US");
+  url.searchParams.set("state", state);
+  url.searchParams.set("stream", "water-distribution");
+  return url.pathname + url.search + url.hash;
 }
 
 function productProvince(productKey: string, province?: string | null): FunnelProvince {
@@ -52,7 +97,16 @@ export function usCoursePassHref(productKey: string, search = ""): string | null
   const params = new URLSearchParams(search);
   if (hasNovaScotiaProvince(params)) return null;
   const wastewater = wastewaterStreamForProduct(productKey);
-  if (wastewater) return wastewaterPassHref(wastewater, params.getAll("state").length === 1 ? params.get("state") : undefined);
+  if (wastewater) {
+    const state = params.getAll("state").length === 1 ? params.get("state") ?? undefined : undefined;
+    const selection = params.has("editionGrade") ? editionReturn(params) : editionReturn(params, { study: wastewater });
+    const pass = withEditionReturn(wastewaterPassHref(wastewater, state), selection);
+    if (wastewater !== "collection") return pass;
+    // Study URLs carry the stream in the path. Never replace a conflicting selection.
+    if (!params.has("stream")) params.set("stream", "wastewater-collection");
+    const grade = neweaStudyGrade(state, params);
+    return grade ? pass.replace("#course-prices", "&grade=" + grade + "#course-prices") : pass;
+  }
   if (!getReleasedUSProduct(productKey)) return null;
   const course = resolveCourseKey(productKey);
   if (!course?.isActive) return null;
@@ -131,7 +185,42 @@ export function buildPricingHref(productKey?: string | null, province?: string |
   // A direct link to a dedicated US pass has no query string to inherit.
   // Without country=US the pricing selector rejects the course as Canadian.
   const context = product?.key.startsWith("us-") && !readUSStudyContext(search).isUS ? "country=US" : search;
-  return withUSStudyContext(`/pricing?${params}`, product?.key, context);
+  const href = withUSStudyContext(`/pricing?${params}`, product?.key, context);
+  return distributionPricingSelection(product?.key, new URLSearchParams(search))
+    ? href + "&stream=water-distribution" : href;
+}
+
+// Only carry a stream from an explicit, unambiguous US selection. The
+// destination must separately validate the course against this state.
+function selectedDistribution(query: URLSearchParams) {
+  return query.get("country") === "US" && query.get("stream") === "water-distribution" && !query.has("province")
+    && ["state", "country", "stream"].every(key => query.getAll(key).length === 1);
+}
+
+// Texas Class D uses the individual pricing page for both streams. Only
+// preserve the display filter for the same course, never a different purchase.
+function distributionPricingSelection(productKey: string | null | undefined, query: URLSearchParams) {
+  return productKey === "us-texas-class-d-water" && matchesDistributionSelection(productKey, query);
+}
+
+function matchesDistributionSelection(productKey: string, query: URLSearchParams) {
+  return selectedDistribution(query)
+    && usStateIdentity(query.get("state"))?.code === dualStreamWaterState(productKey)
+    && matchesCourseSelection(productKey, query);
+}
+
+function matchesCourseSelection(productKey: string, query: URLSearchParams) {
+  return ["product", "course", "usProduct"].every(key =>
+    !query.has(key) || (query.getAll(key).length === 1 && query.get(key) === productKey));
+}
+
+/** On a US catalogue page the host can supply a missing country. Never
+ * normalise conflicting hints into a new selection on a combined course. */
+export function previewDistributionStream(query: URLSearchParams, state?: string) {
+  if (!state || query.getAll("state").length !== 1 || usStateIdentity(query.get("state"))?.code !== state) return;
+  const source = new URLSearchParams(query);
+  if (!source.has("country")) source.set("country", "US");
+  return selectedDistribution(source) ? "water-distribution" : undefined;
 }
 
 export function courseProvinceHref(path: string, productKey: string, province?: string | null, search = ""): string {
@@ -145,13 +234,22 @@ export function courseProvinceHref(path: string, productKey: string, province?: 
     if (state) url.searchParams.set("state", state.code);
     return url.pathname + url.search;
   }
+  const { state } = readUSStudyContext(search);
+  const query = new URLSearchParams(search);
+  if (state && selectedDistribution(query) && dualStreamWaterState(productKey) === state.code) {
+    const course = resolveCourseKey(productKey);
+    if (course?.quizPath === path) return usCourseHref(course, "practice", state.code, "water-distribution") ?? path;
+  }
   if (getReleasedUSProduct(productKey)) {
-    const { state } = readUSStudyContext(search);
     const matches = !state || statePracticeBank(productKey)?.stateCode === state.code
-      || (new URLSearchParams(search).getAll("state").length === 1 && waterPracticeForCourse(state.code, productKey));
+      || (query.getAll("state").length === 1 && waterPracticeForCourse(state.code, productKey));
     return withUSStudyContext(path, productKey, matches ? search : "country=US");
   }
   if (!getActiveIndividualProductByKey(productKey)) return path;
+  if (!province && new URLSearchParams(search).get("country") === "CA") {
+    const canadian = canadianPracticeHref(path, productKey, search);
+    if (canadian) return canadian;
+  }
   const url = new URL(path, "https://echelon.invalid");
   url.searchParams.set("province", productProvince(productKey, province));
   return withUSStudyContext(`${url.pathname}${url.search}${url.hash}`, productKey, search);
@@ -180,6 +278,22 @@ export function sharedWpiCheckoutState(productKey: string, code?: string | null,
   return individualCheckoutState(productKey, code);
 }
 
+/** Receipt URLs are hints, never evidence of ownership. Dedicated state
+ * banks already have distinct courses and need no extra state parameter. */
+export function receiptState(courseKey: string, state: string | undefined, authority?: string) {
+  if (!state || siteForHostname(hostnameFromAuthority(authority))?.region !== "US") return;
+  const stream = wastewaterStreamForProduct(courseKey);
+  if (stream) return wastewaterEdition(stream, state)?.code;
+  return waterPracticeForCourse(state, courseKey)?.state ?? sharedWpiCheckoutState(courseKey, state, authority);
+}
+
+/** Append only the validated course/state pair, never the checkout or sign-in URL. */
+export function billingStudySuffix(courseKey: string | undefined, state: string | undefined, authority?: string) {
+  if (!courseKey || !state) return "";
+  const code = receiptState(courseKey, state, authority);
+  return code ? "&country=US&state=" + code + "&billingCourse=" + encodeURIComponent(courseKey) : "";
+}
+
 /** BC is also the legacy pricing picker's WPI tab. It cannot select
  * a US state on a study route or override another provincial selection. */
 export function validSharedWpiCheckoutQuery(query: URLSearchParams, pathname?: string) {
@@ -189,11 +303,44 @@ export function validSharedWpiCheckoutQuery(query: URLSearchParams, pathname?: s
     && query.getAll("country").length === 1 && query.get("country") === "US";
 }
 
+// A public guide selection is a display preference. Resolve the pass from
+// the grade and stream so neither sign-in nor cancellation trusts a raw key.
+function publicGuideChoice(code: string | undefined, query: URLSearchParams, statePage: boolean) {
+  if (["editionGrade", "course", "product", "practice"].some(key => query.has(key))) return;
+  const ny = nyStudyChoice(code, query);
+  if (ny) return { stream: ny.stream, grade: ny.grade, pass: nyStreamPass(ny) };
+  const grade = neweaStudyGrade(code, query, statePage ? "state-page" : "catalogue");
+  if (grade) return { stream: "wastewater-collection", grade, pass: wastewaterProductKey("collection") };
+}
+
+/** The server supplies a same-origin public page. Restore only the validated
+ * display hint on the exact pass selected independently by checkout. */
+export function checkoutEditionReturn(href: string, source: URL | undefined) {
+  if (!source || !isPublicUSCheckoutContext(source) || source.searchParams.has("practice")) return href;
+  const slug = /^\/us\/states\/([a-z-]+)\/?$/.exec(source.pathname)?.[1];
+  const state = slug && getStateBySlug(slug);
+  if (!state && !/^\/us\/courses\/?$/.test(source.pathname)) return href;
+  const query = source.searchParams;
+  if (!query.has("grade")) {
+    return withEditionReturn(href, editionReturn(query, { slugState: state ? state.code : undefined }));
+  }
+  const code = state ? state.code : query.get("state") ?? undefined;
+  const choice = publicGuideChoice(code, query, !!state);
+  if (!choice) return href;
+  const target = new URL(href, "https://echelon.invalid");
+  if (target.origin !== "https://echelon.invalid" || target.pathname !== "/us/courses"
+      || target.searchParams.get("state") !== code || target.searchParams.get("stream") !== choice.stream
+      || target.searchParams.get("usProduct") !== choice.pass) return href;
+  target.searchParams.set("grade", choice.grade);
+  return target.pathname + target.search + target.hash;
+}
+
 /** Same-origin referrer preserves the province without adding an untrusted checkout redirect input. */
 export function individualCheckoutCancelPath(productKey: string, referrer: string | undefined, appBaseUrl: string): string {
   if (quebecBank(productKey)) return resolveCourseKey(productKey)!.quizPath;
   let province: FunnelProvince | undefined;
   let studySearch = "";
+  let editionSource: URL | undefined;
   let usSite = false;
   try {
     const app = new URL(appBaseUrl);
@@ -207,6 +354,11 @@ export function individualCheckoutCancelPath(productKey: string, referrer: strin
         // As on that page, the path wins over a stale query parameter.
         const slug = /^\/us\/states\/([a-z-]+)\/?$/.exec(url.pathname)?.[1];
         const state = slug && getStateBySlug(slug);
+        // Validate guide choices before normalizing the slug. Only a public
+        // catalogue or state page may restore them on the final pass card.
+        editionSource = new URL(url);
+        url.searchParams.delete("editionGrade");
+        url.searchParams.delete("grade");
         if (state) url.searchParams.set("state", state.code);
         const context = url.searchParams;
         if (siteForHostname(app.hostname)?.region === "US" && context.get("state")?.toUpperCase() === "MO"
@@ -229,7 +381,12 @@ export function individualCheckoutCancelPath(productKey: string, referrer: strin
         && !individualCheckoutState(productKey, context.get("state"))) context.delete("state");
     studySearch = context.toString();
   }
-  return buildPricingHref(productKey, province, studySearch);
+  return checkoutEditionReturn(buildPricingHref(productKey, province, studySearch), editionSource);
+}
+
+/** Reading a water lesson uses a fragment. Its practice quiz uses a query instead. */
+export function waterLessonAnchor(hash: string) {
+  return /^#water-unit-[1-4]$/.test(hash) ? hash : "";
 }
 
 /** Do not carry credentials, personal identifiers, nested redirects or auth actions into a sign-in continuation. */
@@ -238,6 +395,12 @@ export function safeCurrentDestination(destination: string): string {
   let url: URL;
   try { url = new URL(destination, "https://echelon.invalid"); } catch { return "/dashboard"; }
   if (!/^\/[a-zA-Z0-9/_-]*$/.test(url.pathname) || /\/(?:api|account|login|logout|auth|magic|token|invite|preview|purchase-success|unsubscribe)(?:\/|$)/i.test(url.pathname)) return "/dashboard";
+  // A pass may have a grade or an edition return hint, never both.
+  // Discard both before a specialized route can normalize just one.
+  if (url.searchParams.has("grade") && url.searchParams.has("editionGrade")) {
+    url.searchParams.delete("grade");
+    url.searchParams.delete("editionGrade");
+  }
   const params = new URLSearchParams();
   const wastewater = wastewaterStreams.find(stream => url.pathname === wastewaterStudyHref(stream));
   if (wastewater) {
@@ -247,13 +410,28 @@ export function safeCurrentDestination(destination: string): string {
     const tab = query.get("tab");
     if (tab && query.getAll("tab").length === 1 && ["practice", "mock", "flashcards", "games", "notes", "home"].includes(tab)) params.set("tab", tab);
     if (edition && query.getAll("grade").length === 1) {
-      const requested = query.get("grade");
-      const grade = edition.code === "NY" ? nyExamProfile("wastewater-" + wastewater, requested)?.grade
-        : edition.code === "SD" ? (sdGeneral(edition.key, requested) ? "general" : sdMockProfile(edition.key, requested)?.grade)
-        : treatmentMockProfile(edition.key, requested)?.grade ?? outlineMockProfile(edition.key, requested)?.grade;
+      const grade = wastewaterStudyGrade(edition, query.get("grade"));
       if (grade) params.set("grade", grade);
     }
     return url.pathname + (params.size ? "?" + params : "");
+  }
+  const slug = /^\/us\/states\/([a-z-]+)\/?$/.exec(url.pathname)?.[1];
+  const statePage = slug && getStateBySlug(slug);
+  if (statePage) {
+    const choice = publicGuideChoice(statePage.code, url.searchParams, true);
+    if (choice) {
+      params.set("stream", choice.stream);
+      params.set("grade", choice.grade);
+      if (url.searchParams.has("usProduct")) params.set("usProduct", choice.pass);
+      return url.pathname + "?" + params;
+    }
+    const selection = editionReturn(url.searchParams, { slugState: statePage.code });
+    if (selection) {
+      params.set("stream", "wastewater-" + selection.stream);
+      params.set("editionGrade", selection.grade);
+      if (url.searchParams.has("usProduct")) params.set("usProduct", wastewaterProductKey(selection.stream));
+      return url.pathname + "?" + params;
+    }
   }
   // The state picker also works without country=US. Rebuild the selection from
   // the same catalogue as the destination page, never an arbitrary product ID.
@@ -270,8 +448,12 @@ export function safeCurrentDestination(destination: string): string {
     const water = waterPracticeFromQuery(query);
     if (water) {
       const unit = readGuidePractice(url.search);
-      return unit ? guidePracticeHref(url.search, unit) : waterPracticeHref(water);
+      if (unit) return guidePracticeHref(url.search, unit);
+      const anchor = query.has("practice") ? "" : waterLessonAnchor(url.hash);
+      return waterPracticeHref(water) + anchor;
     }
+    const wastewaterGuide = freeWastewaterDestination(query);
+    if (wastewaterGuide) return wastewaterGuide;
     const state = getStateByCode(query.get("state"));
     const stream = US_STREAMS.find(item => item.key === query.get("stream"))?.key;
     if (query.get("country") === "US") params.set("country", "US");
@@ -289,7 +471,15 @@ export function safeCurrentDestination(destination: string): string {
         && ["state", "stream", "grade"].every(key => query.getAll(key).length === 1)) {
       const grade = nyExamProfile(stream, query.get("grade"))?.grade ?? nyWaterGrade(stream, query.get("grade"));
       if (grade) params.set("grade", grade);
+    } else {
+      const guide = new URLSearchParams(query);
+      if (state && guide.getAll("state").length === 1) guide.set("state", state.code);
+      const grade = neweaGuideGrade(state?.code, guide);
+      if (grade && readGuidePractice(url.search) === 1) return guidePracticeHref(guide.toString());
+      if (grade && neweaStudyGrade(state?.code, guide)) params.set("grade", grade);
     }
+    const selection = editionReturn(query);
+    if (selection) params.set("editionGrade", selection.grade);
     const hash = url.hash === "#course-prices" || url.hash === "#courses" ? url.hash : "";
     return `${url.pathname}${params.size ? `?${params}` : ""}${hash}`;
   }
@@ -302,12 +492,36 @@ export function safeCurrentDestination(destination: string): string {
     if (key === "panel" && !["notes", "tutor"].includes(value)) continue;
     params.set(key, value);
   }
+  // A review belongs to the signed learner. Never carry free-form topic
+  // text through login. Re-read due work on the registered course dashboard.
+  const query = url.searchParams;
+  const [review] = query.getAll("revision");
+  let resumePlan: string | undefined;
+  if (query.getAll("revision").length === 1 && query.getAll("mode").length <= 1) {
+    const course = getAllCourses().find(item => item.isActive && item.quizPath === url.pathname);
+    if (course && course.track !== "construction-electrician") {
+      if (review === "mock" && query.get("mode") === "missed") params.set("revision", "mock");
+      if (review === "fresh" && (!query.has("mode") || query.get("mode") === "standard")
+        && query.getAll("topic").length === 1 && query.get("topic")?.trim()) {
+        resumePlan = course.courseKey;
+      }
+    }
+  }
   if (hasNovaScotiaProvince(url.searchParams)) {
     params.set("province", "NS");
   } else if (url.searchParams.get("country") === "US") {
     params.set("country", "US");
     const state = usStateIdentity(url.searchParams.get("state"));
     if (state) params.set("state", state.code);
+    if (state && selectedDistribution(url.searchParams)) {
+      // Rebuild the display filter from this state's registered quiz or
+      // detail page. Never use a product hint to identify the current page.
+      const match = getCoursesForFamily("us-state").some(course =>
+        (course.quizPath === url.pathname || `/courses/${course.courseKey}` === url.pathname)
+        && dualStreamWaterState(course.courseKey) === state.code);
+      const pricing = url.pathname === "/pricing" && distributionPricingSelection(params.get("product"), query);
+      if (match || pricing) params.set("stream", "water-distribution");
+    }
     if (state?.code === "NY") {
       for (const stream of ["water-treatment", "water-distribution"] as const) {
         if (url.pathname !== resolveCourseKey("ny-" + stream)?.quizPath) continue;
@@ -315,6 +529,27 @@ export function safeCurrentDestination(destination: string): string {
         if (grade) params.set("grade", grade);
       }
     }
+  }
+  // A shared quiz defaults to the host market. Retain an explicit Canadian
+  // selection even when no province was given. Do not apply it to checkout.
+  if (!params.has("province") && query.getAll("country").length === 1 && query.get("country") === "CA") {
+    const selected = url.pathname === "/dashboard" && query.getAll("course").length === 1
+      ? resolveCourseKey(params.get("course") ?? "")
+      : getAllCourses().find(item => item.quizPath === url.pathname || item.flashcardPath === url.pathname
+        || "/courses/" + item.courseKey + "/interactive" === url.pathname);
+    if (selected?.isActive && isSharedUSBank(selected.questionBankKey)) params.set("country", "CA");
+  }
+  if (resumePlan) {
+    const plan = new URLSearchParams({ course: resumePlan });
+    if (hasNovaScotiaProvince(query)) plan.set("province", "NS");
+    else if (params.get("country") === "CA") plan.set("country", "CA");
+    else if (params.has("country") && query.getAll("country").length === 1) {
+      plan.set("country", "US");
+      if (query.getAll("state").length === 1 && params.has("state")) plan.set("state", params.get("state")!);
+    } else if (params.has("province") && query.getAll("province").length === 1) {
+      plan.set("province", params.get("province")!);
+    }
+    return "/dashboard?" + plan;
   }
   // Resolve the registered route, including dedicated mock pages outside
   // /us/mock/:courseKey. A grade never carries over to a quiz or a different form.

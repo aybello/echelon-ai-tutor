@@ -240,6 +240,13 @@ export function combinedUSWaterPracticeScope(courseKey: string): string | undefi
   return combinedWaterPractice.get(courseKey);
 }
 
+/** Display context only. Texas Class D is a direct state credential, separate
+ * from the three independent supply banks and their scope descriptions. */
+export function dualStreamWaterState(courseKey: string) {
+  if (courseKey === "us-texas-class-d-water") return "TX";
+  return combinedWaterPractice.has(courseKey) ? statePracticeBank(courseKey)?.stateCode : undefined;
+}
+
 /** Independent practice is not a verified state exam match or a commercial grant. */
 export function independentUSPracticeCourses(state?: USStateConfig, stream?: string): CourseEntry[] {
   return statePracticeCourses(state, stream).filter(course => !Object.hasOwn(REPLACED_US_COURSES, course.courseKey));
@@ -273,7 +280,9 @@ export function selectedUSCatalogueCourse(courses: readonly CourseEntry[], reque
   return courses.find(course => course.courseKey === requested);
 }
 /** Display context only: existing WPI product, bank and paid access identity remain unchanged. */
-export function usCourseHref(course: CourseEntry, tool: "practice" | "mock" | "flashcards" | "formula", state?: USStateCode): string | null {
+export function usCourseHref(
+  course: CourseEntry, tool: "practice" | "mock" | "flashcards" | "formula", state?: USStateCode, stream?: string,
+): string | null {
   if (!["western", "us-wpi", "us-state"].includes(course.examFamily) || !course.isActive) return null;
   const wastewater = wastewaterStreamForProduct(course.courseKey);
   if (wastewater) {
@@ -286,6 +295,11 @@ export function usCourseHref(course: CourseEntry, tool: "practice" | "mock" | "f
   if (!path) return null;
   const query = new URLSearchParams({ country: "US" });
   if (state) query.set("state", state);
+  // Combined supply banks default to treatment. Remember a distribution
+  // selection on the preview so its course details reopen the same filter.
+  if (tool === "practice" && stream === "water-distribution" && dualStreamWaterState(course.courseKey)) {
+    query.set("stream", stream);
+  }
   // Treatment and distribution (or collection) can share a formula sheet.
   if (tool === "formula") query.set("course", course.courseKey);
   return `${path}?${query}`;

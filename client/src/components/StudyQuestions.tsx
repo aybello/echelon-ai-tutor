@@ -49,7 +49,7 @@ export default function StudyQuestions({ pool, topics, title, retry, renderRevie
         answered={submitted.length} correctCount={correct} />
       <div className="qs-question-card" key={index}>
         <PracticeQuestion radio questionRef={questionRef} question={question.prompt}
-          module={topics?.[index] ?? "Independent practice"} options={question.choices}
+          module={topics?.[index] ?? title} options={question.choices}
           selected={picked} onSelect={setPicked} answerKey={checked ? question.correct : undefined} disabled={checked} />
         {checked && <PracticeFeedback feedbackRef={feedbackRef} selected={picked} answerKey={question.correct}
           answer={question.choices[question.correct]} explanation={question.explanation} />}

@@ -22,6 +22,7 @@ beforeAll(async () => {
       import NextStepCard from './client/src/components/NextStepCard';
       createRoot(document.getElementById('root')).render(window.fixture==='cta'
         ? <><Quick10Button enabled={true} preferredCourseKey="electrician-309a"/><NextStepCard courseKey="electrician-309a"/></>
+        : window.fixture==='regional' ? <Quick10Button enabled={true} preferredCourseKey={new URLSearchParams(location.search).get("course")}/>
         : <Quick10/>);
     ` },
     plugins: [{ name: "synthetic-quick10", setup(builder) {
@@ -32,6 +33,7 @@ beforeAll(async () => {
         export const Link=({href,children,...props})=><a href={href} {...props} onClick={e=>{e.preventDefault();go(href)}}>{children}</a>;
         export function useSearch(){const [s,set]=useState(location.search);useEffect(()=>{const fn=()=>set(location.search);addEventListener('popstate',fn);return()=>removeEventListener('popstate',fn)},[]);return s}
         export const useLocation=()=>[location.pathname,go];
+        export function Redirect({to}){useEffect(()=>{history.replaceState({},'',to)},[to]);return null}
       ` : args.path==='@/lib/trpc' ? `
         window.saves=[];window.starts=[];window.nextQueries=[];window.tutorRenders=[];window.tutorMounts=0;
         window.feedbackSaves=[];window.suggestionSaves=[];window.pulseSaves=[];
@@ -41,7 +43,7 @@ beforeAll(async () => {
           answer:{useMutation:()=>({mutateAsync:async input=>{window.saves.push(input);if(window.holdAnswer)await new Promise(resolve=>{window.releaseAnswer=resolve});if(window.failFirstAnswer&&window.saves.length===1)throw Error('Synthetic offline');return {saved:!window.unsavedAnswer,correct:input.selectedIndex===0,correctIndex:0,explanation:'Synthetic saved explanation',steps:[{l:'Given',c:'Synthetic worked step'}],tip:'Synthetic saved tip'}}})}},
           feedback:{submit:{useMutation:options=>({isPending:false,mutate:input=>{window.feedbackSaves.push(input);if(window.failFeedback)options.onError();else options.onSuccess({success:true})}})}},
           productPulse:{submit:{useMutation:()=>({isPending:false,error:null,mutateAsync:async input=>{window.pulseSaves.push(input);return {success:true}}})}},
-          dashboard:{nextStep:{useQuery:(input,options)=>{window.nextQueries.push({input,options});return {data:{step:{message:'Continue with missed questions',buttonLabel:'Retry mistakes',action:{type:'missed-questions'}}}}}}}};
+          dashboard:{nextStep:{useQuery:(input,options)=>{window.nextQueries.push({input,options});return {data:{step:window.repeat?{message:'Another round?',buttonLabel:'Start a Quick 10',action:{type:'quick-10'}}:{message:'Continue with missed questions',buttonLabel:'Retry mistakes',action:{type:'missed-questions'}}}}}}}};
       ` : args.path==='@/components/AITutor' ? `
         import React,{useContext,useState} from 'react';
         import {TutorPanelPlacement} from '@/components/TutorPanelPlacement';
@@ -378,4 +380,62 @@ it("keeps first-attempt practice scoped when switching courses", async () => {
   } finally {
     await page.close();
   }
+});
+
+describe("Quick 10 study selection", () => {
+  it.each([["treatment", "NY", "?state=NY"], ["collection", "FL", "?state=FL"], ["collection", "TX", ""]])(
+    "opens the edition workspace for %s in %s without a SQL draw", async (stream, state, expected) => {
+      const page = await setup(390, "quiz", false, false, `?course=us-ww-${stream}&state=${state}&token=drop`);
+      try {
+        await expect.poll(() => new URL(page.url()).pathname).toBe("/us/wastewater/" + stream);
+        expect(new URL(page.url()).search).toBe(expected);
+        expect(await page.evaluate(() => (window as any).starts)).toEqual([]);
+      } finally { await page.close(); }
+    },
+  );
+
+  it("starts a fresh round from a same-course recommendation", async () => {
+    const page = await setup(390, "quiz", false, false, "?course=wpi-class3-water&country=US&state=MO");
+    try {
+      await page.evaluate(() => { (window as any).repeat = true; });
+      for (let i = 1; i <= 10; i++) {
+        await page.getByText("Synthetic question " + i, { exact: true }).waitFor();
+        await page.getByRole("button", { name: /Synthetic correct/ }).click();
+        await page.getByRole("button", { name: i === 10 ? "See my result" : "Next question" }).click();
+      }
+      await page.getByText("Start a Quick 10", { exact: true }).click();
+      await expect.poll(() => page.evaluate(() => (window as any).starts.length)).toBe(2);
+      await page.getByText("Synthetic question 1", { exact: true }).waitFor();
+      expect(await page.evaluate(() => (window as any).starts[1])).toMatchObject({
+        courseKey: "wpi-class3-water", questionCount: 10, usPractice: true,
+      });
+      expect(await page.evaluate(() => (window as any).saves.length)).toBe(10);
+    } finally { await page.close(); }
+  });
+  it.each([
+    [390, "wpi-class3-water", "province=BC"],
+    [1280, "wpi-class3-water", "country=US&state=MO"],
+    [390, "il-water-supply", "country=US&state=IL&stream=water-distribution"],
+  ] as const)("keeps dashboard, results and review in %s px %s %s", async (width, key, context) => {
+    const search = "?course=" + key + "&" + context;
+    const dashboard = await setup(width, "regional", false, false, search);
+    try {
+      const start = dashboard.getByRole("link", { name: /Quick 10/ });
+      expect(await start.getAttribute("href")).toBe("/quick-10" + search);
+    } finally { await dashboard.close(); }
+
+    const page = await setup(width, "quiz", false, false, search + "&questions=1");
+    try {
+      await page.getByText("Synthetic question 1", { exact: true }).waitFor();
+      expect(await page.getByRole("link", { name: "← Dashboard" }).getAttribute("href")).toBe("/dashboard" + search);
+      await page.getByRole("button", { name: /Synthetic correct/ }).click();
+      await page.getByRole("button", { name: "See my result" }).click();
+      const retry = page.getByRole("link", { name: "Retry mistakes" });
+      const href = await retry.getAttribute("href");
+      expect(href).toContain("mode=missed&" + context);
+      const selection = await page.evaluate(() => (window as any).nextQueries.at(-1).input);
+      expect(selection.usPractice).toBe(context.includes("state=MO") ? true : undefined);
+      expect(await page.getByRole("link", { name: "Back to dashboard" }).getAttribute("href")).toBe("/dashboard" + search);
+    } finally { await page.close(); }
+  });
 });

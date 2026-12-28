@@ -6,6 +6,7 @@ import QuizModeBar from "@/components/QuizModeBar";
 import QuizSettingsDrawer from "@/components/QuizSettingsDrawer";
 import { useQuestionBank } from "@/hooks/useQuestionBank";
 import { useQuizSession } from "@/hooks/useQuizSession";
+import { STANDARD_THREE_HOUR_MOCK_FEATURE } from "@/lib/courseOfferFeatures";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { formatQuestionBankCount } from "@shared/questionBankDisplay";
 import type { ModuleConfig } from "@/components/QuizShell";
@@ -135,7 +136,7 @@ export default function Class4WastewaterCollQuiz() {
           productName="Ontario Class 4 Wastewater Collection Practice Pass"
           priceLabel="CA$99"
           paidFeatures={[
-            "Timed mock exam (100 questions, 2 hrs)",
+            STANDARD_THREE_HOUR_MOCK_FEATURE,
             "AI Tutor explanations on every question",
             "Module-by-module performance tracking",
           ]}

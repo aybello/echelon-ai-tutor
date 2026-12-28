@@ -16,6 +16,9 @@ function storageSchema(book: Book, N: number) {
   ]);
   return z.object({ page: z.enum(['home', 'practice', 'mock', 'flashcards', 'games']), area: z.string().refine(id => sections.has(id)),
     practiceModule: z.string().refine(id => id === 'all' || sections.has(id)).default('all'), pid: z.string(), seen: z.array(z.string()).max(book.practice.length), mock: draft.nullable(),
+    // Filters stay in the current tab, scoped to this learner and edition.
+    calculationModule: z.string().refine(id => id === 'all' || sections.has(id)).optional().catch(undefined),
+    practiceTopic: z.object({ grade: z.string().max(12), topic: z.string().max(16) }).optional().catch(undefined),
     revision: z.record(z.string(), browserMark).optional().catch(undefined),
     grades: z.record(z.string(), z.boolean()).optional().catch(undefined),
     receiver: z.string().uuid().optional(),
@@ -175,7 +178,7 @@ export function useSignedSession(slot: string, book: Book, questions: number, de
       const area = value ?? 'all';
       const lesson = book.lessons.find(l => l.area === area);
       if (area !== 'all' && !lesson) return;
-      save({ practiceModule: lesson?.area ?? 'all', pid: book.practice.find(x => area === 'all' || x.area === area)?.id ?? '', ...(lesson ? { area: lesson.area } : {}) });
+      save({ calculationModule: undefined, practiceModule: lesson?.area ?? 'all', pid: book.practice.find(x => area === 'all' || x.area === area)?.id ?? '', ...(lesson ? { area: lesson.area } : {}) });
     },
   };
   return { saved, save, session, warning };

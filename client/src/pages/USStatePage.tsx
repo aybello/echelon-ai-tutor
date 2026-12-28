@@ -1,3 +1,4 @@
+import { editionReturn, withEditionReturn } from "@shared/wastewaterStudyGrade";
 import { useMemo } from "react";
 import { useParams, useSearch } from "wouter";
 import {
@@ -10,10 +11,11 @@ import { useOperatorInventory } from "@/hooks/useOperatorInventory";
 import { useUSExamSchedule } from "@/hooks/useUSExamSchedule";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useStructuredData } from "@/hooks/useStructuredData";
-import { hasNeweaPractice, neweaGrade, neweaHref } from "@/lib/newea";
+import { hasNeweaPractice, neweaHref } from "@/lib/newea";
 import { getStateBySlug, getUSProgramCoverage, resolveUSProgram, US_RESEARCH_CHECKED_DATE, US_STREAMS } from "@/lib/stateConfig";
 import { usStateCards } from "@/lib/usStateCourses";
 import { wastewaterStudy } from "@/lib/wastewaterStudy";
+import { neweaGuideGrade, neweaStudyGrade } from "@shared/neweaStudyGrade";
 import { wastewaterProductKey } from "@shared/wastewaterPaths";
 import { listedEdition } from "@/lib/wastewaterOffer";
 import { nyPracticeHref } from "@shared/nyGradePractice";
@@ -57,14 +59,15 @@ export default function USStatePage() {
   usePageMeta(meta ?? { title: "State Not Found | Echelon Institute", description: "The requested state page does not exist.", noindex: true });
   const catalogue = state ? usCatalogueCourses(state, selected?.key) : [];
   const available = !selected || catalogue.length > 0;
-  const grades = query.getAll("grade");
-  const requestedGrade = grades.length === 1 ? grades[0] : null;
   const ny = nyStudyChoice(state?.code, query);
   const regional = hasNeweaPractice(state?.code, selected?.key);
-  const regionalGrade = (regional && neweaGrade(requestedGrade)) || undefined;
+  const regionalGrade = neweaGuideGrade(state?.code, query, "state-page");
+  const signedGrade = neweaStudyGrade(state?.code, query, "state-page");
+  const selection = editionReturn(query, { slugState: state?.code });
+  const mockGrade = ny?.grade ?? signedGrade ?? selection?.grade;
   const cards = useMemo(
-    () => state ? usStateCards(state, inventory, selected?.key, regionalGrade && neweaHref(state.code, regionalGrade), ny) : [],
-    [state, inventory, selected, regionalGrade, ny, nextChange],
+    () => state ? usStateCards(state, inventory, selected?.key, regionalGrade && neweaHref(state.code, regionalGrade), ny, signedGrade, selection) : [],
+    [state, inventory, selected, regionalGrade, ny, signedGrade, selection, nextChange],
   );
   const path = `/us/states/${params.slug}`;
   useStructuredData(state ? [{
@@ -109,10 +112,10 @@ export default function USStatePage() {
   }
   if (chosen) prices.set("usProduct", chosen.courseKey);
   else if (pass && query.getAll("usProduct").length === 1 && query.get("usProduct") === pass) prices.set("usProduct", pass);
-  if (ny && prices.has("stream")) prices.set("grade", ny.grade);
+  if (mockGrade && prices.has("stream")) prices.set(selection ? "editionGrade" : "grade", mockGrade);
   const regionalAction = { label: regionalGrade ? `Return to Grade ${regionalGrade} NEWEA practice` : "Try free NEWEA practice", href: neweaHref(state.code, regionalGrade) };
 
-  const main: HeroAction = study?.kind === "local" ? { label: "Open guide and practice", href: study.href }
+  const main: HeroAction = study?.kind === "local" ? { label: "Open guide and practice", href: withEditionReturn(study.href, selection) }
     : regional && !available ? regionalAction
     : ny ? { label: `Return to Grade ${ny.grade} study guide`, href: nyPracticeHref(ny, "guide") }
     : study?.kind === "ny" ? { label: "Open the free grade guide", href: study.href }
@@ -143,8 +146,8 @@ export default function USStatePage() {
       <CatalogueHeading title="Choose the stream and level on your exam">
         Start with a free quiz preview or study guide. Each pass covers one course and is a one-time payment.
       </CatalogueHeading>
-      <USMockFinder key={[state.code, selected?.key, requestedCourse, ny?.grade].join(":")} state={state} initialStream={selected?.key}
-        product={chosen?.courseKey} grade={ny?.grade} nextChange={nextChange} />
+      <USMockFinder key={[state.code, selected?.key, requestedCourse, mockGrade].join(":")} state={state} initialStream={selected?.key}
+        product={chosen?.courseKey} grade={mockGrade} nextChange={nextChange} />
       <CourseGrid>
         {cards.map(card => (
           <CourseCard

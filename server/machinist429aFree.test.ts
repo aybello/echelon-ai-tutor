@@ -24,7 +24,9 @@ describe('free machinist public course', () => {
   it('opens anonymously with exact 115 prompts, eight lessons, no keys or mock prompts', async () => {
     const b = await opened(); expect(b.book.practice).toHaveLength(115); expect(b.book.lessons).toHaveLength(8);
     expect(b.book.owner).toMatch(/^guest:/); expect(b.issued.options).toMatchObject({ httpOnly: true, secure: true, sameSite: 'lax', path: '/api/trpc', maxAge: 2592000000 });
-    for (const q of b.book.practice) { expect(q).not.toHaveProperty('key'); expect(q).not.toHaveProperty('explanation'); expect(bank.find(x => x.id === q.id)?.pool).toBe('practice'); }
+    expect(b.book.practice.every(q => Object.keys(q).sort().join() ===
+      'area,difficulty,id,isCalculation,options,stem,task,topic')).toBe(true);
+    expect(b.book.practice.map(q => q.id)).toEqual(bank.filter(x => x.pool === 'practice').map(x => x.id));
     expect((await b.caller.open(b.scope)).owner).toBe(b.book.owner); expect(b.cookies).toHaveLength(0);
     expect(b.headers.get('Cache-Control')).toBe('private, no-store');
   });
@@ -52,6 +54,7 @@ describe('free machinist public course', () => {
   it('starts separate 135-item four-hour mock without keys and restores immutable scoring only for its guest', async () => {
     const a = await opened(), b = await opened(); const packet = await a.caller.start(a.scope);
     expect(packet.items).toHaveLength(135); expect(packet.deadline - packet.issuedAt).toBe(14400000);
+    expect(packet.items.every(q => Object.keys(q).sort().join() === 'area,id,options,stem,task,topic')).toBe(true);
     const answers = packet.items.map(q => { expect(q).not.toHaveProperty('key'); expect(q).not.toHaveProperty('explanation'); const item = bank.find(x => x.id === q.id)!; expect(item.pool).toBe('mock'); return item.key; });
     await expect(b.caller.resume({ ...b.scope, ticket: packet.ticket })).rejects.toMatchObject({ code: 'BAD_REQUEST' });
     const grade = await a.caller.finish({ ...a.scope, ticket: packet.ticket, answers });

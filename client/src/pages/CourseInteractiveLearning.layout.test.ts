@@ -26,11 +26,12 @@ beforeAll(async () => {
       createRoot(document.getElementById('root')).render(<QueryClientProvider client={new QueryClient()}><Course /></QueryClientProvider>);
     ` },
     plugins: [{ name: "isolated-layout", setup(builder) {
-      builder.onResolve({ filter: /^(wouter|@\/lib\/trpc|@\/hooks\/usePageMeta)$/ }, args => ({ path: args.path, namespace: "fixture" }));
+      builder.onResolve({ filter: /^(wouter|@\/lib\/trpc|@\/hooks\/usePageMeta|@\/_core\/hooks\/useAuth)$/ }, args => ({ path: args.path, namespace: "fixture" }));
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, args => ({ loader: "js", resolveDir: process.cwd(), contents: {
         wouter: `import React from 'react';
           export const useLocation=()=>['/courses/oit/interactive',()=>{}];
-          export const useRoute=()=>[true,{courseKey:'oit'}]; export const useSearch=()=>''; export const Link=({children,...props})=>React.createElement('a',props,children);`,
+          export const useRoute=()=>[true,{courseKey:'oit'}]; export const useSearch=()=>'province=ON'; export const Link=({children,...props})=>React.createElement('a',props,children);`,
+        "@/_core/hooks/useAuth": `export const useAuth=()=>({isAuthenticated:false});`,
         "@/hooks/usePageMeta": `export const usePageMeta=()=>{};`,
         "@/lib/trpc": `import {useMutation,useQuery} from '@tanstack/react-query';
           import {getQueryKey} from '@trpc/react-query';
@@ -46,7 +47,10 @@ beforeAll(async () => {
     } }],
   });
   script = result.outputFiles[0].text;
-  css = (await Promise.all(["client/src/pages/InteractiveLearning.css", "client/src/components/InteractiveDrill.css", "client/src/pages/CourseInteractiveLearning.css"].map(path => readFile(path, "utf8")))).join("\n");
+  css = (await Promise.all([
+    "client/src/index.css", "client/src/components/CourseToolbar.css", "client/src/styles/FullSiteRedesign.css", "client/src/mobile-layout-repairs.css", "client/src/components/InteractiveDrill.css",
+    "client/src/components/GameWorkspace.css", "client/src/pages/CourseInteractiveLearning.css",
+  ].map(path => readFile(path, "utf8")))).join("\n").replace(/^@import.*$/gm, "");
   browser = await chromium.launch({ headless: true });
 }, 30000);
 afterAll(async () => { await browser?.close(); });
@@ -60,7 +64,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 768, height: 900 
       page.on("request", request => requests.push(request.url()));
       await page.route("**/*", route => route.abort());
       try {
-        await page.setContent('<!doctype html><html><body style="margin:0"><div id="root"></div></body></html>');
+        await page.setContent('<!doctype html><html><body style="margin:0"><style>*{box-sizing:border-box}button{padding:0}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style><div id="root" class="echelon-system-shell"></div></body></html>');
         await page.evaluate(data => {
           Object.defineProperty(window, "localStorage", { configurable: true, value: { getItem: () => null } });
           (window as any).__content = { courseKey: "oit", available: true, locked: false, version: "synthetic-layout", examples: data };
@@ -68,6 +72,23 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 768, height: 900 
         await page.addStyleTag({ content: css });
         await page.addScriptTag({ content: script });
         await page.locator(".interactive-drill__activity").waitFor();
+        await page.getByRole("navigation", { name: "Global navigation" }).waitFor();
+        if (viewport.width <= 720) {
+          expect(await page.getByRole("button", { name: "Open navigation menu" })
+            .evaluate(el => el.getBoundingClientRect().right <= innerWidth)).toBe(true);
+        }
+        const tools = page.getByRole("navigation", { name: /study tools$/ });
+        expect(await tools.getByRole("link", { name: "Practice", exact: true }).getAttribute("href")).toBe("/quiz?province=ON");
+        const more = tools.getByRole("button", { name: "More study tools" });
+        if (viewport.width <= 720) await more.click();
+        const games = tools.getByRole("link", { name: "Games", exact: true });
+        expect(await games.getAttribute("aria-current")).toBe("page");
+        expect(await games.getAttribute("href")).toBe("/courses/oit/interactive?province=ON");
+        if (viewport.width <= 720) {
+          await games.focus();
+          await page.keyboard.press("Escape");
+          expect(await more.evaluate(button => button === document.activeElement)).toBe(true);
+        }
         const chooser = page.locator(".course-interactive__chooser");
         const summary = chooser.locator("summary");
         const nav = page.getByRole("navigation", { name: "Choose a practice mode" });
@@ -89,6 +110,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 768, height: 900 
         expect(await nav.getByRole("button", { name: /^Exam Escape Room/ }).textContent()).toContain("2 published missions");
         expect(await nav.getByRole("button", { name: /^Rapid Swipe/ }).getAttribute("aria-current")).toBe("true");
         expect(await nav.getByRole("button", { name: /^Rapid Swipe/ }).locator(".course-interactive__count").evaluate(el => getComputedStyle(el).color)).toBe("rgb(0, 0, 0)");
+        expect(await nav.getByRole("button", { name: /^Rapid Swipe/ }).locator("small").evaluate(el => getComputedStyle(el).color)).toBe("rgb(53, 78, 112)");
         const chooserMetrics = await nav.evaluate(el => ({ height: el.getBoundingClientRect().height, scrollHeight: el.scrollHeight, overflow: getComputedStyle(el).overflowY }));
         expect(chooserMetrics.height).toBeLessThanOrEqual(mobile ? viewport.height * 0.64 + 1 : Math.min(760, viewport.height - 116));
         expect(chooserMetrics.overflow).toBe("auto");
@@ -171,7 +193,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 768, height: 900 
         expect(await page.locator(".interactive-drill__activity").evaluate(el => getComputedStyle(el).overflowY)).toBe("visible");
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
         // The real brand asset is intentionally blocked; there are no data requests.
-        expect(requests.every(url => url.endsWith("/echelon-logo.webp"))).toBe(true);
+        const pageLogo = await page.locator(".echelon-brand img").getAttribute("src");
+        expect(requests.every(url => url === pageLogo)).toBe(true);
       } finally { await page.close(); }
     }, 20000);
   });

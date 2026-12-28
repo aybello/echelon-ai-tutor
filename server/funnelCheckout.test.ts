@@ -37,6 +37,25 @@ beforeEach(() => {
 });
 
 describe("individual checkout funnel cancellation", () => {
+  it.each([["water-treatment", "IIB"], ["water-distribution", "D"]])(
+    "keeps the New York %s study grade only on cancellation", async (stream, grade) => {
+      const host = "echelonpass.com";
+      const productKey = "ny-" + stream;
+      const pass = "https://" + host + "/us/courses?country=US&state=NY&stream=" + stream + "&usProduct=" + productKey;
+      const checkout = async (source: string) => {
+        await caller(source, null, host).createCheckoutSession({ productKey });
+        return mocks.create.mock.lastCall![0];
+      };
+      const plain = await checkout(pass);
+      const selected = await checkout(pass + "&grade=" + grade + "&token=discard");
+      expect(selected.cancel_url).toBe(pass + "&grade=" + grade + "#course-prices");
+      expect(selected.success_url).toBe(plain.success_url);
+      expect(selected.line_items).toEqual(plain.line_items);
+      expect(selected.metadata).toEqual(plain.metadata);
+      expect((await checkout(pass + "&grade=" + grade + "&grade=C")).cancel_url).toBe(plain.cancel_url);
+    },
+  );
+
   it("returns every active Missouri WPI buyer to their own course even with no referrer", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     try {

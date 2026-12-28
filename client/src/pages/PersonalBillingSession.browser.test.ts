@@ -67,7 +67,7 @@ beforeAll(async () => {
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
-async function fixture(path: string, scenario: "loaded" | "hold" | "offline" | "mismatch" | "claim", run: (page: Page) => Promise<void>) {
+async function fixture(path: string, scenario: "loaded" | "hold" | "offline" | "mismatch" | "claim" | "edition" | "distribution", run: (page: Page) => Promise<void>, beforeVisit?: (page: Page) => Promise<void>) {
   const page = await browser.newPage({ viewport: { width: 320, height: 844 }, serviceWorkers: "block" });
   page.setDefaultTimeout(5500);
   const errors: string[] = [];
@@ -83,7 +83,8 @@ async function fixture(path: string, scenario: "loaded" | "hold" | "offline" | "
         const paths = decodeURIComponent(new URL(url,location.href).pathname.split("/").pop()!).split(",");
         const owner = w.owner;
         const email = owner + "@example.test";
-        const productKey = owner === "a" ? "us-class1-water" : "us-texas-class-d-water";
+        const productKey = owner !== "a" ? "us-texas-class-d-water" : scenario === "edition" ? "abc-water-distribution"
+          : scenario === "distribution" ? "wpi-class2-water-dist" : "us-class1-water";
         const responses = await Promise.all(paths.map(async path => {
           if (path === "teamFlex.myLicences" && scenario === "hold" && owner === "a") {
             await new Promise(resolve => { w.release = resolve; });
@@ -122,6 +123,7 @@ async function fixture(path: string, scenario: "loaded" | "hold" | "offline" | "
     }, scenario);
     await page.route("**/*", route => route.request().isNavigationRequest()
       ? route.fulfill({body:html,contentType:"text/html"}) : route.abort());
+    await beforeVisit?.(page);
     await page.goto("https://echelonpass.com" + path);
     await run(page);
   } finally {
@@ -213,3 +215,57 @@ it.each(["offline","mismatch"] as const)("offers recovery instead of an empty ac
     expect(await page.locator("body").innerText()).not.toMatch(/No active passes|Browse Practice Passes|a@example.test|Class I Water Treatment Practice Pass/);
   });
 }, 20000);
+
+it("keeps receipt practice tools inside the card at tablet widths and clears them on account switch", async () => {
+  await fixture("/account?billing=personal&country=US&state=NH&billingCourse=abc-water-distribution", "edition", async page => {
+    const actions = page.locator(".pass-actions");
+    await actions.getByRole("link", { name: /Formulas/ }).waitFor();
+    const links = actions.getByRole("link");
+    const guide = "/us/courses?state=NH&stream=water-distribution&lesson=abc-water-distribution";
+    const scope = "abc-water-distribution?country=US&state=NH";
+    const tools = [`/us/practice/${scope}`, `/us/mock/${scope}`, `/us/flashcards/${scope}`,
+      `/us/formula/${scope}&course=abc-water-distribution`];
+    expect(await links.count()).toBe(5);
+    expect(await actions.getByRole("link", { name: "New Hampshire study guide" }).getAttribute("href")).toBe(guide);
+    expect((await links.evaluateAll(items => items.map(item => item.getAttribute("href")))).sort())
+      .toEqual([...tools, guide].sort());
+    for (const width of [320, 601, 640, 675, 1280]) {
+      await page.setViewportSize({ width, height: 844 });
+      const clipped = await links.evaluateAll(items => items.filter(item => {
+        const card = item.closest(".account-card")!.getBoundingClientRect();
+        const link = item.getBoundingClientRect();
+        return link.right > card.right + 1 || link.left < card.left - 1;
+      }).map(item => item.textContent));
+      expect(clipped, `clipped pass actions at ${width}px`).toEqual([]);
+    }
+    await switchUser(page, false);
+    await page.locator('a[href="/us-texas-class-d-water"]').first().waitFor();
+    expect(await actions.locator('a[href*="state=NH"]').count()).toBe(0);
+  });
+});
+
+it.each([
+  { key: "us-class1-water", path: "/account?country=US&state=MO", scenario: "loaded" },
+  { key: "wpi-class2-water-dist", path: "/account?billing=personal&country=US&state=MO&billingCourse=wpi-class2-water-dist", scenario: "distribution" },
+] as const)("refreshes $key study links on the open account at midnight Central", async ({ key, path, scenario }) => {
+  await fixture(path, scenario, async page => {
+    const actions = page.locator(".pass-actions");
+    const links = actions.getByRole("link");
+    const hrefs = () => links.evaluateAll(items => items.map(a => a.getAttribute("href")));
+    await links.first().waitFor();
+    const before = await hrefs();
+    expect(before).toHaveLength(4);
+    expect(before).toContain(`/${key}-mock${scenario === "loaded" ? "" : "?country=US"}`);
+    for (const href of before) expect(href).not.toContain("state=MO");
+    const card = await actions.elementHandle();
+    await page.clock.setFixedTime(new Date("2027-01-01T06:00:00Z"));
+    await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+    const formula = scenario === "loaded" ? "formulas-us-class1" : "formulas-wpi-class2";
+    const expected = [
+      `/${key}?country=US&state=MO`, `/${key}-mock?country=US&state=MO`,
+      `/${key}-flashcards?country=US&state=MO`, `/${formula}?course=${key}&country=US&state=MO`,
+    ];
+    await expect.poll(hrefs).toEqual(expected);
+    expect(await card!.evaluate(node => node.isConnected)).toBe(true);
+  }, page => page.clock.setFixedTime(new Date("2027-01-01T05:59:59Z")));
+});

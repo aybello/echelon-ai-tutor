@@ -1,5 +1,6 @@
 import { quebecWastewaterBank } from "@shared/quebecWastewater";
 import { quebecPracticeNote } from "@shared/quebecBanks";
+import { nyStudyReturn } from "@/lib/usGradeLinks";
 import { waterPracticeContext } from "@shared/usWaterPractice";
 import { currentSiteLanguage } from "@/lib/siteLanguage";
 import { useState, useEffect, useRef, useCallback } from "react";
@@ -93,7 +94,9 @@ export default function QuizGate({
 }: QuizGateProps) {
   const [, navigate] = useLocation();
   const searchString = useSearch();
-  const pricingHref = buildPricingHref(productKey, new URLSearchParams(searchString).get("province"), searchString);
+  const pricingHref = nyStudyReturn(
+    buildPricingHref(productKey, new URLSearchParams(searchString).get("province"), searchString), productKey, searchString,
+  );
   const { isUS: geoUS } = useGeoRegion();
   const [checkoutError, setCheckoutError] = useState("");
   const [mounted, setMounted] = useState(false);

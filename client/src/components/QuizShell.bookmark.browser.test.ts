@@ -7,6 +7,7 @@ let script: string;
 
 type Bookmark = { questionId: number };
 type SetupOptions = {
+  missouriStart?: number;
   scope?: { identity: string; courseKey: string } | null;
   bookmarks?: Bookmark[];
   manualRead?: boolean;
@@ -54,8 +55,8 @@ beforeAll(async () => {
           if (args.path === "@/lib/usWastewaterLesson" || args.path === "@shared/usMockFormat") return;
           // Navigation stays real, including its pure eligibility dependency.
           if (["@/components/NextStepCard", "@/lib/nextStepHref", "@/lib/readAccessToken", "@/lib/courseNavigation", "@shared/funnelNavigation", "@shared/equipmentStudy", "@shared/interactiveEligibility", "@shared/courseRegistry", "@shared/usStudyContext", "@shared/pennsylvaniaBanks",
-            "@/lib/usPracticeScope", "@shared/sitePolicy", "@shared/usExamRouting",
-            "@shared/usWaterPractice",
+            "@/lib/usPracticeScope", "@shared/quick10Eligibility", "@shared/sitePolicy", "@shared/usExamRouting",
+            "@shared/usWaterPractice", "@shared/usWastewaterLesson", "@shared/wastewaterPaths", "@shared/novaScotiaPreparation",
             // The locale catalogue is pure and has no runtime dependency, so the
             // real one runs here and this test checks the real English wording.
             "@/lib/studyLocale", "@shared/studyLocale", "@/lib/practiceOptionText", "@shared/revisionConcepts"].includes(args.path)) return;
@@ -127,7 +128,8 @@ async function setup(options: SetupOptions = {}) {
   await page.route("**/*", route => route.request().url().startsWith("https://practice.echelon.test/")
     ? route.fulfill({ contentType: "text/html", body: '<div id="root"></div>' })
     : route.abort("blockedbyclient"));
-  await page.goto(`https://practice.echelon.test/${options.completedAction ? "class1-water" : ""}`);
+  if (options.missouriStart) await page.clock.setFixedTime(new Date(options.missouriStart));
+  await page.goto(options.missouriStart ? "https://practice.echelon.test/us-class1-water?country=US&state=MO" : `https://practice.echelon.test/${options.completedAction ? "class1-water" : ""}`);
   await page.evaluate(config => { (window as any).auditConfig = config; }, {
     scope: options.scope === undefined ? { identity: "user:7", courseKey: "audit-course" } : options.scope,
     bookmarks: options.bookmarks ?? [{ questionId: 17 }, { questionId: 31 }],
@@ -147,6 +149,22 @@ function bookmarkButton(page: Page) {
 async function expectBookmarkText(page: Page, text: string) {
   await expect.poll(async () => bookmarkButton(page).textContent()).toBe(text);
 }
+
+it("refreshes Missouri exam guidance on the open practice page without losing the question", async () => {
+  const switchTime = Date.parse("2027-01-01T06:00:00Z");
+  const page = await setup({ missouriStart: switchTime - 60000 });
+  try {
+    await page.evaluate(() => (window as any).showCourse("us-class1-water"));
+    const subtitle = page.locator(".practice-exam-context");
+    expect(await subtitle.innerText()).toContain("US Class I preparation");
+    expect(await subtitle.innerText()).not.toContain("110-question mock");
+    await page.clock.setFixedTime(new Date(switchTime));
+    await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+    await subtitle.filter({ hasText: "Missouri Drinking Water D" }).waitFor({ timeout: 3000 });
+    expect(await subtitle.innerText()).toContain("110-question mock");
+    expect(await page.getByText("Saved synthetic question", { exact: true }).isVisible()).toBe(true);
+  } finally { await page.close(); }
+});
 
 describe("QuizShell saved bookmark state in an isolated browser", () => {
   it("describes the U.S. subset on a shared WPI quiz only", async () => {

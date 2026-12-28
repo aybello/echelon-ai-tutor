@@ -168,7 +168,11 @@ describe("US independent wastewater courses", () => {
       expect(new Set(packet.items.map(q => q.area)).size).toBe(11);
       const combined = [...packet.items, ...book.practice];
       expect(new Set(combined.map(q => q.stem)).size).toBe(600);
-      expect(combined.every(q => Object.keys(q).sort().join() === "area,id,options,stem,topic")).toBe(true);
+      expect(packet.items.every(q => Object.keys(q).sort().join() === "area,id,options,stem,topic")).toBe(true);
+      expect(book.practice.every(q => Object.keys(q).sort().join() === "area,difficulty,id,isCalculation,options,stem,topic")).toBe(true);
+      expect(book.practice.map(q => [q.id, q.difficulty, q.isCalculation])).toEqual(
+        banks[key]!.practice.map(q => [q.id, ({ e: "easy", m: "medium", h: "hard" })[q.difficulty], Boolean(q.calculation)])
+      );
       const { mock } = banks[key]!;
       const keys = new Map(mock.map(q => [q.id, q.key]));
       const answers = packet.items.map(q => keys.get(q.id)!);

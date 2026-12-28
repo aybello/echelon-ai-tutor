@@ -10,7 +10,7 @@ export function readNYStudyPage(query: URLSearchParams): NYStudyPage | undefined
   const activity = query.get("practice");
   if (activity !== "plan" && activity !== "case" && activity !== "equipment") return;
   if (!["state", "stream", "grade", "practice"].every(k => query.getAll(k).length === 1)
-    || query.get("state") !== "NY" || ["province", "lesson", "usProduct"].some(k => query.has(k))
+    || query.get("state") !== "NY" || ["province", "lesson", "usProduct", "editionGrade"].some(k => query.has(k))
     || ["country", "section", "from"].some(k => query.getAll(k).length > 1)
     || (query.has("country") && query.get("country") !== "US")
     || (query.has("from") && query.get("from") !== "course")) return;

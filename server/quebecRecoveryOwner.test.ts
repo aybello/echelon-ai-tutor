@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import * as courseRegistry from "../shared/courseRegistry";
+import { US_STATE_PRACTICE_BANKS } from "../shared/pennsylvaniaBanks";
+import { isSharedUSBank } from "../shared/usStudyContext";
 const m = vi.hoisted(() => ({ access: vi.fn(), byEmail: vi.fn(), verify: vi.fn() }));
 vi.mock("./_core/access", async original => ({ ...await original<typeof import("./_core/access")>(), resolveAccess: m.access, resolveAccessByEmail: m.byEmail }));
 vi.mock("./_core/subscriptionToken", () => ({ verifySubscriptionToken: m.verify }));
@@ -25,7 +27,14 @@ beforeEach(() => {
   });
 });
 describe("US mock recovery without a local email hint", () => {
-  it.each(["mi-wastewater-treatment", "nc-water-treatment", "us-class1-water-dist", "pa-water-treatment"])(
+  const courses = new Set([
+    "mi-wastewater-treatment", "nc-water-treatment", "us-class1-water-dist", "pa-water-treatment",
+    "us-class1-water", "us-texas-class-d-water",
+    ...US_STATE_PRACTICE_BANKS.map(bank => bank.courseKey),
+    ...courseRegistry.getAllCourses().filter(course => course.isActive && isSharedUSBank(course.questionBankKey))
+      .map(course => course.courseKey),
+  ]);
+  it.each([...courses])(
     "checks the %s pass before returning an owner for a restored token or verified cookie", async examType => {
       const email = "a@example.test";
       paid.add(email + ":" + examType);

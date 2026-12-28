@@ -1,7 +1,12 @@
-import { nyStudyChoice, withNYGrade } from "@/lib/usGradeLinks";
+import { editionReturn } from "@shared/wastewaterStudyGrade";
+import { nyPracticeChoice, nyStudyChoice, withStudyGrade } from "@/lib/usGradeLinks";
+import { hasNeweaPractice, neweaStudyGrade } from "@shared/neweaStudyGrade";
 import { paidCheckoutContext } from "@/lib/marketingAnalytics";
-import { wastewaterPracticeCount, wastewaterStreamForProduct, type WastewaterStream } from "@shared/wastewaterPaths";
-import { sharedWpiCheckoutState } from "@shared/funnelNavigation";
+import { sdMockProfiles } from "@shared/sdWastewaterMock";
+import { treatmentMockProfiles } from "@shared/treatmentGradeMock";
+import { outlineMockProfiles } from "@shared/outlineGradeMock";
+import { wastewaterEdition, wastewaterPracticeCount, wastewaterStreamForProduct, type WastewaterStream } from "@shared/wastewaterPaths";
+import { previewDistributionStream, sharedWpiCheckoutState } from "@shared/funnelNavigation";
 import { waterPracticeForCourse } from "@shared/usWaterPractice";
 import { isPublicUSCheckoutContext } from "@shared/usStudyContext";
 import { useRef, useState } from "react";
@@ -17,6 +22,34 @@ import { readIndividualCheckoutContext } from "@/lib/checkoutJurisdiction";
 import { learnerActivityPreference } from "@/lib/learnerActivityPreference";
 import USCourseFit from "./USCourseFit";
 import "./UsCoursePurchase.css";
+
+// The reserved general exam is one choice. Grade-specific draws can have
+// different lengths and trial questions within the same edition.
+function wastewaterMockInclusions(stream: WastewaterStream, state?: string) {
+  const edition = wastewaterEdition(stream, state);
+  if (!edition) return ["Timed practice exams"];
+  const details = ["100-question general mock"];
+  if (edition.code === "NY") return [...details, "Three-hour grade mocks scored out of 100"];
+
+  const treatment = treatmentMockProfiles(edition.key);
+  if (treatment.length === 1) {
+    details.push(`${treatment[0].label} mock with ${treatment[0].questions} questions`);
+  } else if (treatment.length) {
+    const counts = [...new Set(treatment.map(form => form.questions))].sort((a, b) => a - b);
+    details.push(counts.join(" or ") + " questions by grade");
+  }
+
+  const sd = sdMockProfiles(edition.key);
+  const full = sd.find(form => form.grade === "all") ?? outlineMockProfiles(edition.key)[0];
+  if (full?.unscored) {
+    details.push(`Timed mocks with ${full.questions} questions including ${full.unscored} unscored`);
+  } else if (full && hasNeweaPractice(edition.code, "wastewater-" + stream)) {
+    details.push(`${full.questions} questions per voluntary NEWEA grade`);
+  }
+  const pond = sd.find(form => form.grade === "SP");
+  if (pond) details.push(`${pond.questions}-question stabilization pond mock`);
+  return details;
+}
 
 // Only the four NY launch links can replace the generic catalogue source.
 // Never copy arbitrary query values, visitor IDs or click IDs to checkout.
@@ -56,7 +89,8 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
   const course = getCourseByKey(courseKey);
   const wastewater = wastewaterStreamForProduct(courseKey);
   const { jurisdiction } = readIndividualCheckoutContext(globalThis.window?.location?.search ?? "", course?.examFamily, courseKey);
-  const practiceHref = course && usCourseHref(course, "practice", stateCode);
+  const query = new URLSearchParams(globalThis.window?.location?.search);
+  const practiceHref = course && usCourseHref(course, "practice", stateCode, previewDistributionStream(query, stateCode));
   const product = course && practiceHref ? usCatalogueProduct(course) : undefined;
   const [error, setError] = useState("");
   // React state updates after a render, so two taps in the same frame would
@@ -71,7 +105,7 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
   const owned = trpc.stripe.checkAccess.useQuery({ examType: courseKey }, { enabled: Boolean(product), retry: false, staleTime: 60_000 });
   const selection = new URLSearchParams({ country: "US" });
   if (stateCode) selection.set("state", stateCode);
-  if (new URLSearchParams(globalThis.window?.location?.search).get("stream") === "water-distribution") {
+  if (query.get("stream") === "water-distribution") {
     selection.set("stream", "water-distribution");
   }
   const { otherSite } = checkoutMarket(courseKey, selection.toString(), true);
@@ -90,9 +124,15 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
   }
 
   if (owned.data?.hasAccess === true) {
-    const ny = nyStudyChoice(stateCode, new URLSearchParams(globalThis.window?.location?.search));
-    const studyHref = !stateCode && course.examFamily === "us-state" && courseKey !== "us-texas-class-d-water"
-      ? course.quizPath : withNYGrade(practiceHref, courseKey, ny);
+    const quiz = !stateCode && source === "us-quiz-offer" ? nyPracticeChoice(courseKey, query) : undefined;
+    const target = quiz ? usCourseHref(course, "practice", "NY") : undefined;
+    const selection = wastewater && editionReturn(query);
+    const regional = neweaStudyGrade(stateCode, query);
+    const studyHref = selection && selection.state === stateCode && selection.stream === wastewater
+      ? practiceHref + "&grade=" + selection.grade
+      : !stateCode && !target && course.examFamily === "us-state" && courseKey !== "us-texas-class-d-water"
+      ? course.quizPath
+      : withStudyGrade(target ?? practiceHref, courseKey, quiz ?? nyStudyChoice(stateCode, query), regional);
     return <div data-us-purchase={courseKey} data-purchase-status="owned" style={{ marginTop: 18 }}>
       <p style={{ margin: "0 0 10px", color: "#334155" }}><strong>You already have this course pass.</strong> No need to buy it again.</p>
       <a className="us-action us-purchase-button" href={studyHref}>Open {course.displayName}</a>
@@ -117,7 +157,7 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
   // the course on sale rather than copied from another.
   const inclusions = wastewater ? [
     `${wastewaterPracticeCount} practice questions per edition`,
-    stateCode === "NY" ? "Three-hour grade mocks scored out of 100" : "100-question timed mock from a separate pool of 104",
+    ...wastewaterMockInclusions(wastewater, stateCode),
     "86 flashcards, matching games and AI Tutor",
   ] : [
     !availability.isError && listed?.questionCount
