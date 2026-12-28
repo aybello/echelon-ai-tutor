@@ -30,6 +30,8 @@ function handler(predicate: (text: string) => boolean, bindings: Record<string, 
   return new Function(...Object.keys(bindings), compile(`return (${node.getText(ast)});`))(...Object.values(bindings));
 }
 function startHandler(bindings: Record<string, unknown>) {
+  // The extracted callback also closes over the optional Québec pathway.
+  bindings = { qcProfile: undefined, ...bindings };
   const declaration = findNode((node): node is ts.VariableDeclaration => ts.isVariableDeclaration(node)
     && node.name.getText(ast) === "startExam");
   if (!declaration.initializer || !ts.isCallExpression(declaration.initializer)) throw new Error("startExam useCallback missing");

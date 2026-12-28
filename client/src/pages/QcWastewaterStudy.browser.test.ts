@@ -33,7 +33,7 @@ const fixtures: Record<string, string> = {
   "@/lib/trpc": `
     import {useQuery} from '@tanstack/react-query';
     const empty=[]; const missed={questions:empty,total:0};
-    const access=location.pathname.includes('/cartes/') && !location.search ? {hasAccess:true,recoveryOwner:'fixture'} : {hasAccess:false};
+    const access=location.pathname.includes('/cartes/') && !location.search ? {hasAccess:true,recoveryOwner:'b'.repeat(64)} : {hasAccess:false};
     const questions=Array.from({length:15},(_,i)=>({id:i+1,module:'Réseau',difficulty:'medium',question:'Question synthétique '+(i+1),options:['Alpha','Bravo','Charlie','Delta'],correctIndex:0,explanation:'Explication synthétique.',isCalc:false}));
     const meta={totalQuestions:250,modules:['Réseau'],moduleTargets:null,formulaLinks:null};
     window.calls={meta:[],full:[],preview:[],access:[]};
@@ -47,7 +47,7 @@ const fixtures: Record<string, string> = {
       return empty;
     }
     const utils={client:{
-      stripe:{checkAccess:{query:async input=>{window.calls.access.push(input.examType);return access;}}},
+      stripe:{checkAccess:{query:async input=>{window.calls.access.push(input.examType);return window.accessResponse ?? access;}}},
       quiz:{getRandomQuestions:{query:async input=>{
         window.calls.preview.push(input.bankKey);
         return {questions:questions.filter(q=>!input.excludeIds.includes(q.id)),locked:true,total:250,hasMore:false};
@@ -171,6 +171,32 @@ describe("Québec wastewater study routes", () => {
       expect(cards.preview).toEqual([]);
     });
   }, 25000);
+
+  it.each([
+    { key: "qc-ow1", tool: "pratique", response: {}, viewport: phone },
+    { key: "qc-ow2", tool: "pratique", response: { hasAccess: false, recoveryOwner: "b".repeat(64) }, viewport: desktop },
+    { key: "qc-ow1", tool: "cartes", response: { hasAccess: true, recoveryOwner: "invalid" }, viewport: phone },
+    { key: "qc-ow2", tool: "cartes", response: { hasAccess: true }, viewport: desktop },
+  ])("waits for a valid ownership retry on $tool/$key", async ({ key, tool, response, viewport }) => {
+    await checkRoutes(viewport, async (page, open) => {
+      await page.addInitScript(value => { (window as any).accessResponse = value; }, response);
+      await open(`${tool}/${key}`);
+      const retry = page.getByRole("button", { name: "Vérifier mon accès" });
+      const unavailable = page.getByText(/Le paiement est temporairement indisponible/);
+      const prompt = page.getByTestId(tool === "cartes" ? "flashcard-prompt" : "practice-question");
+      await retry.or(unavailable).or(prompt).first().waitFor();
+      expect(await retry.isVisible()).toBe(true);
+      expect(await calls(page)).toMatchObject({ full: [], preview: [], access: [key] });
+      expect(await unavailable.count()).toBe(0);
+
+      await page.evaluate(() => { delete (window as any).accessResponse; });
+      await retry.click();
+      await prompt.waitFor();
+      const retried = await calls(page);
+      expect(retried.access).toEqual([key, key]);
+      expect(tool === "cartes" ? retried.preview : retried.full).toEqual([]);
+    });
+  });
 
   it("does not advertise a paid offer on a held SKU after the free preview", async () => {
     await checkRoutes(phone, async (page, open) => {

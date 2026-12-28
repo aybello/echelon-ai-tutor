@@ -1,0 +1,118 @@
+{
+  "id": "ow1",
+  "bankKey": "qc-ow1-station-mecanisee",
+  "itemPrefix": "QC-OW1",
+  "version": "2026-12-27-ow1-v1-250-candidate",
+  "province": "QC",
+  "certificate": "OW-1",
+  "stream": "wastewater-treatment",
+  "locale": "fr-CA",
+  "label": "Traitement des eaux usées par station mécanisée (OW-1) - Qualification obligatoire du Québec",
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 50,
+  "purpose": "Exercices originaux en français pour les parcours du certificat OW-1 comportant un examen. Préparation indépendante, sans affiliation au Ministère. Ne remplace ni la formation prescrite ni la vérification du dossier.",
+  "reviewIntro": "Projet privé de préparation au certificat OW-1. Les 200 questions conceptuelles et les 50 calculs sont à réviser. La taille de la banque ne représente pas la longueur de l'examen. Les profils de pratique sont expliqués dans README.md. Aucune publication ni importation.",
+  "sources": {
+    "X_HYD": [
+      "MELCCFP, Guide pour l'étude des technologies conventionnelles de traitement des eaux usées d'origine domestique, chapitre 4, Hydraulique, 2026",
+      "https://www.environnement.gouv.qc.ca/eau/eaux-usees/domestique/4-hydraulique.pdf"
+    ],
+    "X_DEBIT": [
+      "MELCCFP, Guide pour l'étude des technologies conventionnelles de traitement des eaux usées d'origine domestique, chapitre 3, Débits et charges, 2026",
+      "https://www.environnement.gouv.qc.ca/eau/eaux-usees/domestique/3-debits-charges.pdf"
+    ],
+    "X_CONT": [
+      "MELCCFP, Guide pour l'étude des technologies conventionnelles de traitement des eaux usées d'origine domestique, chapitre 18, Autres éléments d'une station d'épuration (préliminaire, 2023)",
+      "https://www.environnement.gouv.qc.ca/eau/eaux-usees/domestique/18-autres-elements-station-epuration.pdf"
+    ],
+    "A_RESEAU": [
+      "MELCCFP, Guide pour l'étude des technologies conventionnelles de traitement des eaux usées d'origine domestique, chapitre 3, Débits et charges, 2026",
+      "https://www.environnement.gouv.qc.ca/eau/eaux-usees/domestique/3-debits-charges.pdf"
+    ],
+    "A_HYD": [
+      "MELCCFP, Guide pour l'étude des technologies conventionnelles de traitement des eaux usées d'origine domestique, chapitre 4, Hydraulique, 2026",
+      "https://www.environnement.gouv.qc.ca/eau/eaux-usees/domestique/4-hydraulique.pdf"
+    ],
+    "A_GRILLE": [
+      "MELCCFP, Guide pour l'étude des technologies conventionnelles de traitement des eaux usées d'origine domestique, chapitre 5, Prétraitement (préliminaire, 2023)",
+      "https://www.environnement.gouv.qc.ca/eau/eaux-usees/domestique/5-pretraitement.pdf"
+    ],
+    "A_UV": [
+      "MELCCFP, Guide pour l'étude des technologies conventionnelles de traitement des eaux usées d'origine domestique, chapitre 15, Désinfection (préliminaire, 2023)",
+      "https://www.environnement.gouv.qc.ca/eau/eaux-usees/domestique/15-desinfection.pdf"
+    ],
+    "A_INST": [
+      "MELCCFP, Guide pour l'étude des technologies conventionnelles de traitement des eaux usées d'origine domestique, chapitre 18, Autres éléments d'une station d'épuration (préliminaire, 2023)",
+      "https://www.environnement.gouv.qc.ca/eau/eaux-usees/domestique/18-autres-elements-station-epuration.pdf"
+    ],
+    "A_POMPE": [
+      "Ontario, Design Guidelines for Sewage Works, Sewage Pumping Stations (principes techniques généraux)",
+      "https://www.ontario.ca/document/design-guidelines-sewage-works/sewage-pumping-stations"
+    ],
+    "Y7": [
+      "CEAEQ, Cahier 7, Méthodes de mesure du débit, 3e édition, 2019, chapitres 3, 4 et 6 et annexe 1",
+      "https://www.ceaeq.gouv.qc.ca/documents/publications/echantillonnage/debit_conduit_ouvC7.pdf"
+    ],
+    "Z3": [
+      "MELCCFP, Guide pour l'étude des technologies conventionnelles de traitement des eaux usées d'origine domestique, chapitre 3, Débits et charges, section 3.3, 2026",
+      "https://www.environnement.gouv.qc.ca/eau/eaux-usees/domestique/3-debits-charges.pdf"
+    ],
+    "Z13": [
+      "MELCCFP, Guide pour l'étude des technologies conventionnelles de traitement des eaux usées d'origine domestique, chapitre 13, Séparation solide-liquide, section 13.1 (préliminaire, 2023)",
+      "https://www.environnement.gouv.qc.ca/eau/eaux-usees/domestique/13-separation-solide-liquide.pdf"
+    ],
+    "G10": [
+      "MELCCFP, Guide technique, chapitre 10, Procédés biologiques mécanisés à cultures en suspension (préliminaire, 2023)",
+      "https://www.environnement.gouv.qc.ca/eau/eaux-usees/domestique/10-procedes-bio-mecanises-cultures-suspension.pdf"
+    ],
+    "G11": [
+      "MELCCFP, Guide technique, chapitre 11, Procédés biologiques mécanisés à cultures fixées et procédés hybrides (préliminaire, 2023)",
+      "https://www.environnement.gouv.qc.ca/eau/eaux-usees/domestique/11-procedes-bio-mecanises-cultures-fixes.pdf"
+    ],
+    "G12": [
+      "MELCCFP, Guide technique, chapitre 12, Système d'aération (préliminaire, 2023)",
+      "https://www.environnement.gouv.qc.ca/eau/eaux-usees/domestique/12-systeme-aeration.pdf"
+    ],
+    "G14": [
+      "MELCCFP, Guide technique, chapitre 14, Nutriments (préliminaire, 2023)",
+      "https://www.environnement.gouv.qc.ca/eau/eaux-usees/domestique/14-nutriments.pdf"
+    ],
+    "B13": [
+      "MELCCFP, Guide pour l'étude des technologies conventionnelles de traitement des eaux usées d'origine domestique, chapitre 13, Séparation solide-liquide (préliminaire, 2023)",
+      "https://www.environnement.gouv.qc.ca/eau/eaux-usees/domestique/13-separation-solide-liquide.pdf"
+    ],
+    "B18": [
+      "MELCCFP, Guide pour l'étude des technologies conventionnelles de traitement des eaux usées d'origine domestique, chapitre 18, Autres éléments d'une station d'épuration (préliminaire, 2023)",
+      "https://www.environnement.gouv.qc.ca/eau/eaux-usees/domestique/18-autres-elements-station-epuration.pdf"
+    ],
+    "B3": [
+      "MELCCFP, Guide pour l'étude des technologies conventionnelles de traitement des eaux usées d'origine domestique, chapitre 3, Débits et charges, 2026",
+      "https://www.environnement.gouv.qc.ca/eau/eaux-usees/domestique/3-debits-charges.pdf"
+    ],
+    "B2": [
+      "CEAEQ, Guide d'échantillonnage à des fins d'analyses environnementales, cahier 2, Échantillonnage des rejets liquides, révision du 21 juillet 2009",
+      "https://www.ceaeq.gouv.qc.ca/documents/publications/echantillonnage/rejets_liquidesC2.pdf"
+    ],
+    "BRSST": [
+      "LégisQuébec, Règlement sur la santé et la sécurité du travail, S-2.1, r. 13, articles 195 à 202 et 308 à 308.2",
+      "https://www.legisquebec.gouv.qc.ca/fr/document/rc/S-2.1,%20r.%2013"
+    ],
+    "BROM": [
+      "LégisQuébec, Règlement sur les ouvrages municipaux d'assainissement des eaux usées, Q-2, r. 34.1, article 14, registre",
+      "https://www.legisquebec.gouv.qc.ca/fr/document/rc/Q-2,%20r.%2034.1"
+    ],
+    "A_C7": [
+      "CEAEQ, Cahier 7, Méthodes de mesure du débit, 3e édition, 2019, chapitres 9 et 10, bilan de pompage",
+      "https://www.ceaeq.gouv.qc.ca/documents/publications/echantillonnage/debit_conduit_ouvC7.pdf"
+    ],
+    "R9": [
+      "LégisQuébec, Règlement sur les ouvrages municipaux d'assainissement des eaux usées, Q-2, r. 34.1, article 9, suivi des débordements",
+      "https://www.legisquebec.gouv.qc.ca/fr/document/rc/Q-2,%20r.%2034.1"
+    ],
+    "R4": [
+      "LégisQuébec, Règlement sur les ouvrages municipaux d'assainissement des eaux usées, Q-2, r. 34.1, article 4, mesure du débit journalier",
+      "https://www.legisquebec.gouv.qc.ca/fr/document/rc/Q-2,%20r.%2034.1"
+    ]
+  }
+}

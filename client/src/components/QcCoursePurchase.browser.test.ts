@@ -72,6 +72,49 @@ describe("Quebec French purchase control", { timeout: 20000 }, () => {
     try { const buy = page.getByRole("button", { name: /Acheter le cours/ }); await buy.waitFor(); expect(await buy.isDisabled()).toBe(true); expect(await page.evaluate(() => (window as any).__calls)).toEqual([]); }
     finally { await page.close(); }
   });
+  it.each([320, 360, 390, 1280])("waits for ownership before offering a second pass at %ipx", async width => {
+    const page = await mount(width, "qc-ord", { products: [{ key: "qc-ord" }] }, false, false, false, {
+      __accessPending: true, __owned: true,
+    });
+    try {
+      const buy = page.getByRole("button", { name: /Acheter le cours/ });
+      await page.waitForFunction(() => typeof (window as any).__resolveAccess === "function");
+      await buy.click({ force: true });
+      expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
+      expect(await buy.isDisabled()).toBe(true);
+      expect(await page.getByRole("status").innerText()).toContain("Vérification de votre accès");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await page.evaluate(() => { (window as any).__accessPending = false; (window as any).__resolveAccess(); });
+      expect(await page.getByRole("link", { name: "Ouvrir le cours" }).getAttribute("href")).toBe("/quebec/pratique/qc-ord");
+      expect(await buy.count()).toBe(0);
+    } finally { await page.close(); }
+  });
+
+  it.each([390, 1280])("rechecks failed access separately from inventory and waits for a deliberate purchase at %ipx", async width => {
+    const page = await mount(width, "qc-opa", undefined, false, false, false, { __accessError: true });
+    try {
+      const buy = page.getByRole("button", { name: /Acheter le cours/ });
+      const alert = page.getByRole("alert");
+      expect(await alert.innerText()).toContain("vérifier votre accès");
+      await buy.click({ force: true });
+      expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
+      expect(await buy.isDisabled()).toBe(true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await page.evaluate(() => Object.assign(window, { __accessPending: true, __accessError: false }));
+      await alert.getByRole("button", { name: "Vérifier mon accès" }).click();
+      await page.waitForFunction(() => typeof (window as any).__resolveAccess === "function");
+      await page.getByRole("status").waitFor();
+      expect(await page.evaluate(() => (window as any).__accessCalls)).toEqual([{ examType: "qc-opa" }, { examType: "qc-opa" }]);
+      expect(await page.evaluate(() => (window as any).__refetches ?? 0)).toBe(0);
+      expect(await buy.isDisabled()).toBe(true);
+      await page.evaluate(() => { (window as any).__accessPending = false; (window as any).__resolveAccess(); });
+      await expect.poll(() => buy.isEnabled()).toBe(true);
+      expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
+      await buy.click();
+      expect(await page.evaluate(() => (window as any).__calls)).toEqual([{ productKey: "qc-opa", utmSource: "quebec-catalogue", locale: "fr" }]);
+    } finally { await page.close(); }
+  });
+
   it("disables repeated submission while checkout is pending", async () => {
     const page = await mount(390, "qc-opa", { products: [{ key: "qc-opa" }] }, false, false, true);
     try { const buy = page.getByRole("button", { name: "Ouverture du paiement…" }); await buy.waitFor(); expect(await buy.isDisabled()).toBe(true); expect(await page.evaluate(() => (window as any).__calls)).toEqual([]); }

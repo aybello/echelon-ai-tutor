@@ -1,0 +1,272 @@
+{
+  "Exploitation des réseaux d'égout": {
+    "title": "Exploitation des réseaux d'égout",
+    "intro": "Reliez le comportement du réseau par temps sec, en période de pluie et à la fonte des neiges aux observations faites à la station.",
+    "keyPoints": [
+      {
+        "heading": "Température",
+        "body": "L'eau échange de la chaleur avec le sol pendant son trajet. L'arrivée d'eau de fonte dans un égout unitaire peut refroidir rapidement l'affluent."
+      },
+      {
+        "heading": "Première chasse",
+        "body": "Une averse après une longue période sèche peut remettre en suspension les dépôts des conduites. La concentration de matières en suspension peut culminer avant le débit. Pour comparer les charges, il faut aussi connaître les débits correspondants."
+      },
+      {
+        "heading": "Séjour prolongé",
+        "body": "En période chaude, la stagnation et la matière organique favorisent l'épuisement de l'oxygène. Le sulfure d'hydrogène présente un risque toxique et contribue à la corrosion."
+      },
+      {
+        "heading": "Diagnostic",
+        "body": "Comparez pluie locale, état de la nappe et usages nocturnes avant d'attribuer un excédent à l'infiltration ou au captage."
+      },
+      {
+        "heading": "Inspection",
+        "body": "Identifiez les regards, le sens du parcours et les distances réellement couvertes. Distinguez un défaut observé d'une zone non inspectée et un fait d'une estimation."
+      }
+    ],
+    "examTips": [
+      "Un curage peut dégager une conduite sans réparer une fissure.",
+      "Lorsque deux inspections se recoupent, retirez le chevauchement du total pour compter la longueur couverte une seule fois."
+    ],
+    "formulaHint": "Volume capté (m³) = pluie (mm) / 1 000 × surface (m²) × fraction captée."
+  },
+  "Mesure du débit": {
+    "title": "Mesure du débit",
+    "intro": "Du canal au rapport journalier, reliez la grandeur observée au volume qui traverse le point de mesure. Un débit plausible au pupitre peut cacher une erreur de zéro, une mauvaise unité ou une perte de communication.",
+    "keyPoints": [
+      {
+        "heading": "Canal ouvert",
+        "body": "La section mouillée varie avec le niveau. Pour une mesure par vitesse et aire, utilisez la vitesse moyenne de la section et la surface réellement occupée par l'eau."
+      },
+      {
+        "heading": "Ouvrage de mesure",
+        "body": "La relation hauteur-débit suppose un ouvrage et des conditions hydrauliques définis. Un obstacle ou une submersion aval peut changer cette relation."
+      },
+      {
+        "heading": "Totalisateur",
+        "body": "La différence entre deux index mesure le volume écoulé si le compteur est demeuré en service sans remise à zéro ni dépassement de capacité. Divisez ce volume par la durée pour obtenir un débit moyen."
+      },
+      {
+        "heading": "Contrôle indépendant",
+        "body": "Comparez l'indication à une référence sur la même période. Une série très stable peut présenter un biais constant. Documentez la méthode et la date du contrôle."
+      }
+    ],
+    "examTips": [
+      "Distinguez une variation de niveau d'une variation de débit. La relation dépend de l'ouvrage.",
+      "Vérifiez les unités, la base de temps, le zéro et l'état de la communication avant de comparer les valeurs."
+    ],
+    "formulaHint": "Q = aire mouillée × vitesse moyenne. Sur des périodes de débits différents, Q moyen = somme des volumes ÷ durée totale."
+  },
+  "Caractérisation de l'eau brute": {
+    "title": "Caractérisation de l'eau brute",
+    "intro": "Pour comprendre ce qui arrive aux étangs, commencez par délimiter les flux. Une concentration décrit une teneur. La charge indique la masse qui entre pendant une période donnée.",
+    "keyPoints": [
+      {
+        "heading": "Emplacement",
+        "body": "Pour représenter le réseau, recherchez un mélange suffisant des arrivées en amont des retours internes. Un dépôt au fond ou une accumulation flottante peut fausser la représentation du flux."
+      },
+      {
+        "heading": "Effet de la pluie",
+        "body": "Sur deux périodes de même durée, si le débit moyen double et que la teneur pondérée par le débit diminue de moitié, la masse reçue reste identique. Comparez débit et teneur sur le même intervalle avant de conclure à une baisse de charge."
+      },
+      {
+        "heading": "Indicateurs",
+        "body": "Les MES décrivent les solides en suspension. La DCO traduit une demande chimique en oxygène qui peut aussi provenir de matières dissoutes. La DBO₅C renseigne sur la demande biochimique carbonée sur cinq jours."
+      },
+      {
+        "heading": "Unités",
+        "body": "L'unité mg N/L exprime la masse d'azote. L'unité mg NH₄⁺/L inclut aussi la masse des hydrogènes. Vérifiez la forme chimique et l'unité avant de les comparer."
+      }
+    ],
+    "examTips": [
+      "Tracez la frontière du bilan et repérez les dérivations et les retours.",
+      "Additionnez les masses des apports avant de diviser par leur volume total."
+    ],
+    "formulaHint": "Charge (kg/j) = débit (m³/j) × concentration pondérée (mg/L) ÷ 1 000."
+  },
+  "Logistique des prélèvements à l'affluent": {
+    "title": "Logistique des prélèvements à l'affluent",
+    "intro": "À l'arrivée des eaux brutes, la préparation des flacons et la traçabilité du lot conditionnent l'utilité des résultats reçus du laboratoire.",
+    "keyPoints": [
+      {
+        "heading": "Avant la tournée",
+        "body": "Confirmez les analyses, les volumes, les contenants et les exigences de conservation. Prévoyez le trajet et l'heure de réception avec le laboratoire."
+      },
+      {
+        "heading": "Au prélèvement",
+        "body": "Reliez les codes inscrits sur les contenants à la demande d'analyse et aux notes de terrain. Quand plusieurs flacons portent le même numéro, indiquez les paramètres prévus pour chacun."
+      },
+      {
+        "heading": "À la réception",
+        "body": "Rapprochez le bordereau et les flacons reçus. Signalez les écarts de quantité, les bris et les conditions de conservation inhabituelles pour en évaluer les effets."
+      }
+    ],
+    "examTips": [
+      "Si la collecte se poursuit après minuit, notez les dates et heures de début et de fin.",
+      "Si une chaîne de possession est prévue, retracez les remises successives du lot."
+    ],
+    "formulaHint": "Marge avant l'échéance = temps disponible au départ - durée du trajet - durée de la remise. Exprimez les durées dans la même unité."
+  },
+  "Asservissement de l'échantillonneur au débit": {
+    "title": "Asservissement de l'échantillonneur au débit",
+    "intro": "Vérifiez comment le volume d'eau brute mesuré déclenche les prises qui forment l'échantillon composé.",
+    "keyPoints": [
+      {
+        "heading": "Pas volumétrique",
+        "body": "Dans un programme asservi au débit avec des prises de volume fixe, chaque prise correspond à un même volume d'affluent. Quand le débit augmente, les prises se rapprochent."
+      },
+      {
+        "heading": "Impulsions",
+        "body": "Vérifiez les unités du débitmètre et du récepteur. Le nombre d'impulsions par prise et le volume représenté par chaque impulsion déterminent le pas."
+      },
+      {
+        "heading": "Prises réelles",
+        "body": "Rapprochez les impulsions reçues, les commandes envoyées, les prises réussies et le volume recueilli. Une commande enregistrée ne prouve pas que le liquide a atteint le flacon."
+      },
+      {
+        "heading": "Temps de pluie",
+        "body": "Vérifiez si l'appareil peut terminer chaque cycle avant la commande suivante et si le récipient peut contenir les prises prévues jusqu'à la fin de la campagne."
+      },
+      {
+        "heading": "Périodes",
+        "body": "Associez les changements de récipient aux index du totalisateur. Conservez les soldes d'impulsions et les horodatages pour interpréter les écarts aux limites des périodes."
+      }
+    ],
+    "examTips": [
+      "Distinguez les mètres cubes d'affluent des millilitres recueillis.",
+      "À fréquence déjà proportionnelle au débit, doubler la taille des prises en pointe fausserait la pondération."
+    ],
+    "formulaHint": "Pas (m³/prise) = m³ par impulsion × impulsions par prise. Volume recueilli (L) = prises réussies × mL par prise / 1 000."
+  },
+  "Interprétation des résultats à l'affluent": {
+    "title": "Interprétation des résultats à l'affluent",
+    "intro": "Une valeur inhabituelle à l'entrée des étangs peut traduire un événement réel ou une différence de mesure. Vérifiez le contexte avant de conclure.",
+    "keyPoints": [
+      {
+        "heading": "Contexte du rejet",
+        "body": "Rapprochez les résultats des périodes de pluie, de dégel et d'activité industrielle. Une journée atypique peut être utile pour étudier un événement tout en étant mal adaptée à une référence de temps sec."
+      },
+      {
+        "heading": "Comparaison des séries",
+        "body": "Vérifiez les unités, la fraction analysée et les limites de quantification. Une valeur sous la limite de quantification ne prouve pas l'absence du paramètre."
+      },
+      {
+        "heading": "Compte rendu",
+        "body": "Distinguez les observations des hypothèses. Indiquez les données manquantes, les réserves du laboratoire et les changements apportés au programme de suivi."
+      }
+    ],
+    "examTips": [
+      "Placez le résultat à la date du prélèvement sur le graphique.",
+      "Une même mesure reprise dans deux fichiers ne représente qu'une observation."
+    ],
+    "formulaHint": "Couverture utile en % = nombre de résultats utilisables ÷ nombre prévu × 100. Étendue = valeur maximale - valeur minimale."
+  },
+  "Hydraulique des étangs": {
+    "title": "Hydraulique des étangs",
+    "intro": "Deux étangs de même volume peuvent traiter l'eau très différemment. Suivez son trajet et vérifiez quelle part du volume reste disponible.",
+    "keyPoints": [
+      {
+        "heading": "En série ou en parallèle",
+        "body": "En série, à débit constant et en l'absence d'apports ou de pertes intermédiaires, le même débit traverse les cellules et les temps de séjour théoriques s'additionnent. En parallèle, chaque file reçoit une fraction du débit total."
+      },
+      {
+        "heading": "Volume utile",
+        "body": "Pour un bilan hydraulique, soustrayez du volume sous la cote du plan d'eau celui des dépôts et de la partie immergée de la glace. Une pointe de débit peut raccourcir encore le séjour au moment du dégel."
+      },
+      {
+        "heading": "Passage préférentiel",
+        "body": "Une entrée mal répartie, le vent ou un rideau déplacé peuvent diriger une partie de l'eau vers la sortie plus vite que prévu. Comparez la trajectoire observée au plan de la cellule."
+      },
+      {
+        "heading": "Niveaux et transfert",
+        "body": "Si le niveau monte en amont mais demeure bas en aval, vérifiez la capacité de transfert entre les cellules. La revanche se mesure entre le plan d'eau et la crête de la digue."
+      }
+    ],
+    "examTips": [
+      "Repérez le débit qui traverse réellement la cellule étudiée.",
+      "Si le volume fourni est déjà utile, ne soustrayez pas les dépôts une seconde fois."
+    ],
+    "formulaHint": "Temps de rétention hydraulique (j) = volume utile (m³) ÷ débit (m³/j)"
+  },
+  "Aération et transfert d'oxygène": {
+    "title": "Aération et transfert d'oxygène",
+    "intro": "Un débit d'air normal au collecteur peut cacher un manque d'oxygène dans une cellule. Comparez la distribution de l'air, le transfert à l'eau et la demande biologique.",
+    "keyPoints": [
+      {
+        "heading": "Répartition",
+        "body": "La demande carbonée est souvent forte en tête. Les débits d'air par branche et les mesures d'oxygène dissous à plusieurs endroits aident à repérer un secteur mal desservi."
+      },
+      {
+        "heading": "Transfert",
+        "body": "Les caractéristiques des eaux usées, l'immersion des diffuseurs et l'écart entre saturation et teneur réelle influent sur le transfert. Les essais en eau claire servent de point de départ."
+      },
+      {
+        "heading": "Pression",
+        "body": "Le surpresseur doit vaincre la hauteur d'eau au-dessus des diffuseurs ainsi que les pertes de charge dans les conduites, les accessoires et les diffuseurs."
+      },
+      {
+        "heading": "Capacité de réserve",
+        "body": "Pour évaluer la capacité de réserve, comparez la demande de pointe au débit d'air que les autres unités pourraient fournir à la pression requise si la plus grosse était indisponible."
+      }
+    ],
+    "examTips": [
+      "Distinguez les m³ d'air par heure des kg d'oxygène transférés par heure.",
+      "Pour comparer deux rendements, vérifiez que les conditions d'essai sont les mêmes."
+    ],
+    "formulaHint": "Efficacité standard (kg O₂/kWh) = transfert standard (kg O₂/h) ÷ puissance à l'arbre (kW)"
+  },
+  "Rendement et suivi des étangs": {
+    "title": "Rendement et suivi des étangs",
+    "intro": "Un bon enlèvement de la matière carbonée peut coïncider avec une hausse de l'azote ammoniacal. Interprétez chaque indicateur selon le phénomène qu'il mesure.",
+    "keyPoints": [
+      {
+        "heading": "Clarification",
+        "body": "Le mélange partiel laisse décanter une partie des solides. Dans la dernière cellule, la zone calme facilite la séparation des flocs avant le rejet."
+      },
+      {
+        "heading": "Matières en suspension",
+        "body": "Une hausse des MES peut provenir de boues entraînées, d'une décantation insuffisante ou d'algues. Comparez les débits récents, les dépôts et l'aspect de l'effluent."
+      },
+      {
+        "heading": "Nitrification",
+        "body": "La dégradation du carbone consomme de l'oxygène. Pour expliquer une variation de l'azote ammoniacal, examinez aussi la température de l'eau, le séjour, le pH et l'alcalinité."
+      },
+      {
+        "heading": "Suivi microbiologique",
+        "body": "Le séjour et l'ensoleillement contribuent à la réduction des coliformes fécaux. Le lagunage en soi ne constitue pas une méthode de désinfection. Les résultats de la station permettent de vérifier le respect de ses objectifs de rejet."
+      }
+    ],
+    "examTips": [
+      "Comparez des périodes représentatives du passage de l'eau.",
+      "Si les débits diffèrent, comparez les charges massiques. La charge sortante maximale pour un rendement minimal de 90 % correspond à 10 % de la charge entrante."
+    ],
+    "formulaHint": "Rendement (%) = (charge entrante - charge sortante) ÷ charge entrante × 100"
+  },
+  "Exploitation saisonnière et boues": {
+    "title": "Exploitation saisonnière et boues",
+    "intro": "Au dégel, l'activité biologique peut reprendre alors que des dépôts hivernaux se remettent en suspension. Reliez les variations de l'oxygène et des solides à la saison et au mode d'exploitation.",
+    "keyPoints": [
+      {
+        "heading": "Étangs aérés",
+        "body": "Une baisse du brassage en hiver favorise les dépôts. Au printemps, leur remise en suspension peut accroître la demande en oxygène et les matières entraînées vers l'aval."
+      },
+      {
+        "heading": "Suivi des boues",
+        "body": "Les boues réduisent le volume utile et peuvent libérer de l'azote ammoniacal et de la matière organique soluble. Comparez leur niveau à celui de la prise de sortie."
+      },
+      {
+        "heading": "Étangs non aérés",
+        "body": "La glace limite les échanges avec l'air. Prévoyez la réserve nécessaire jusqu'à la période de vidange permise et vérifiez les conditions propres à la station dans son autorisation ou son attestation."
+      },
+      {
+        "heading": "Registre de vidange",
+        "body": "Notez les dates et les niveaux initial et final. La courbe niveau-volume donne la variation de stockage. Tenez compte des apports reçus pendant la vidange pour établir le volume évacué."
+      }
+    ],
+    "examTips": [
+      "Distinguez la vidange du surnageant de l'extraction des boues.",
+      "À talus inclinés, la superficie du plan d'eau varie avec le niveau."
+    ],
+    "formulaHint": "Volume évacué (m³) = volume initial + apports nets pendant la période - volume final"
+  }
+}

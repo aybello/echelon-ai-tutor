@@ -141,6 +141,34 @@ describe("canonical purchased-course destinations", () => {
     expect(result).not.toContain("Return to team dashboard");
     expect(result).not.toContain("learner@example.test");
   });
+  it("opens Québec tools only for owned active courses and keeps other passes separate", () => {
+    state.otp = "learner@example.test";
+    state.courses = ["class2-water", "qc-opa", "legacy-pass", "qc-ow3"];
+    const links = elements(render(Account)).map(item => item.props.href).filter(Boolean);
+    expect(links.filter(href => href.startsWith("/quebec/"))).toEqual([
+      "/quebec/pratique/qc-opa", "/quebec/examen/qc-opa", "/quebec/cartes/qc-opa",
+    ]);
+    expect(links).toContain("/class2-water");
+    const markup = html(Account);
+    expect(markup).toContain("(OPA)");
+    expect(markup).not.toContain(">qc-opa<");
+    expect(markup).toContain(">legacy-pass<");
+  });
+
+  it("uses the active Québec registry for owned courses, including personal billing", () => {
+    state.otp = "learner@example.test";
+    state.search = "billing=personal";
+    const active = getAllCourses().filter(course => course.examFamily === "qc-state" && course.isActive);
+    expect(active.length).toBeGreaterThan(0);
+    state.courses = active.map(course => course.courseKey);
+    const links = elements(render(Account)).map(item => item.props.href).filter(Boolean);
+    for (const course of active) {
+      expect(links).toContain(course.quizPath);
+      expect(links).toContain(course.mockExamPath);
+      if (course.flashcardPath) expect(links).toContain(course.flashcardPath);
+    }
+  });
+
   it("keeps receipts hidden until the buyer signs in", () => {
     state.search = "billing=personal";
     const result = html(Account);

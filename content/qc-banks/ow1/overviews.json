@@ -1,0 +1,337 @@
+{
+  "Réseau et arrivée à la station mécanisée": {
+    "title": "Réseau et arrivée à la station mécanisée",
+    "intro": "Reconstituez ce que le réseau peut livrer, ce que la station peut recevoir et la façon dont les écarts se manifestent en période de pointe ou de panne.",
+    "keyPoints": [
+      {
+        "heading": "Alimentation pompée",
+        "body": "Pour une arrivée directe, examinez le débit livré pendant la marche. Le profil maximal s'appuie sur la capacité étalonnée au niveau du trop-plein pour la combinaison automatique la plus forte."
+      },
+      {
+        "heading": "Pointes simultanées",
+        "body": "Recoupez les périodes de marche des postes. Deux maxima survenus à des heures différentes ne décrivent pas une pointe simultanée à la station."
+      },
+      {
+        "heading": "Emplacement du bilan",
+        "body": "Un retour de lavage peut s'ajouter à l'arrivée du réseau avant un équipement. Deux postes en série transportent une partie de la même eau. Situez les jonctions avant d'additionner les volumes."
+      },
+      {
+        "heading": "Profil hydraulique",
+        "body": "Les cotes doivent utiliser le même repère. Pour une filière gravitaire, partez du niveau imposé à l'émissaire et remontez vers l'arrivée en tenant compte des pertes et des points de contrôle."
+      },
+      {
+        "heading": "Continuité du service",
+        "body": "Un réseau gravitaire ou un poste alimenté séparément peut continuer à livrer de l'eau pendant une panne à l'usine. Le plan local précise les capacités disponibles et les mesures de protection."
+      },
+      {
+        "heading": "Suivi des débordements",
+        "body": "Pour le suivi par appareil, l'article 9 du ROMAEU distingue la fréquence, le moment des débordements et leur durée cumulée quotidienne. Distinguez aussi l'arrivée au poste et le volume réellement refoulé vers la station."
+      }
+    ],
+    "examTips": [
+      "Distinguez une pointe brève au démarrage d'un poste et une surcharge maintenue pendant plusieurs jours.",
+      "Pour comparer deux essais de pompage, relevez le niveau du puits et les pompes réellement en marche."
+    ],
+    "formulaHint": "Débit moyen d'un poste intermittent = débit de marche × fraction du temps en marche. Si l'arrivée dépasse la sortie, durée théorique de remplissage = volume libre / (débit entrant - débit sortant)."
+  },
+  "Collecte et prétraitement": {
+    "title": "Collecte et prétraitement",
+    "intro": "Suivez l'eau depuis les branchements jusqu'aux grilles et au dessableur. Le moment d'une variation aide à localiser son origine.",
+    "keyPoints": [
+      {
+        "heading": "Chemin de l'eau",
+        "body": "Un égout unitaire reçoit les eaux usées et la pluie. Dans un réseau séparatif, vérifiez sur le plan quel collecteur dessert chaque branchement."
+      },
+      {
+        "heading": "Eaux parasites",
+        "body": "Une réaction immédiate à l'averse évoque un captage direct. Un débit de nuit qui reste élevé avec la nappe oriente plutôt vers une infiltration. Un relevé ciblé aide à confirmer l'hypothèse."
+      },
+      {
+        "heading": "Dégrillage",
+        "body": "À débit stable, une différence de niveau croissante entre les deux côtés de la grille suggère une obstruction. Le signal de marche du râteau ne confirme pas le transport des refus."
+      },
+      {
+        "heading": "Dessablage",
+        "body": "Une vitesse excessive entraîne les grains vers l'aval. Une vitesse trop faible peut laisser décanter des matières organiques avec le sable."
+      },
+      {
+        "heading": "Égalisation",
+        "body": "Lorsque l'entrée dépasse la sortie, le bassin se remplit. Un niveau final égal au niveau initial indique un équilibre des volumes sur le cycle en l'absence d'autres échanges."
+      }
+    ],
+    "examTips": [
+      "Ramenez les durées à l'unité du débit avant de faire un bilan.",
+      "Utilisez la section encore libre pour calculer la vitesse de passage à travers une grille."
+    ],
+    "formulaHint": "Volume final = volume initial + (débit entrant - débit sortant) × durée. Vitesse = débit / section libre."
+  },
+  "Pompage et hydraulique": {
+    "title": "Pompage et hydraulique",
+    "intro": "Reliez le niveau du puits, les pertes de charge et la capacité réelle des pompes pour comprendre un cycle de relèvement.",
+    "keyPoints": [
+      {
+        "heading": "Hauteur à fournir",
+        "body": "Entre deux bassins ouverts de grande section, additionnez la dénivellation des plans d'eau et les pertes de charge au débit considéré."
+      },
+      {
+        "heading": "Pertes de charge",
+        "body": "Le frottement le long d'une conduite crée des pertes réparties. Les coudes et les clapets ajoutent des pertes locales."
+      },
+      {
+        "heading": "Pompes en parallèle",
+        "body": "Les débits des pompes se rejoignent dans la conduite commune. Quand le débit augmente, les pertes y augmentent aussi. La capacité du groupe se lit au point de fonctionnement réel."
+      },
+      {
+        "heading": "Cycle du puits",
+        "body": "Pendant la vidange, une partie du débit pompé compense les apports qui continuent d'entrer. Un retour brusque après l'arrêt justifie de vérifier le clapet antiretour."
+      },
+      {
+        "heading": "Suivi énergétique",
+        "body": "Comparez les kilowattheures consommés par mètre cube dans des conditions de hauteur et de marche similaires pour repérer une dérive."
+      }
+    ],
+    "examTips": [
+      "Distinguez le débit net de vidange du débit refoulé.",
+      "Pour évaluer la relève, considérez seulement les pompes disponibles dans le scénario étudié."
+    ],
+    "formulaHint": "Débit pompé moyen = baisse nette du volume du puits ÷ durée de vidange + débit entrant moyen. Énergie spécifique = énergie consommée ÷ volume pompé."
+  },
+  "Désinfection des effluents": {
+    "title": "Désinfection des effluents",
+    "intro": "Distinguez ce que mesure un appareil, ce que reçoit l'eau et ce que confirme le suivi microbiologique.",
+    "keyPoints": [
+      {
+        "heading": "Rayonnement UV",
+        "body": "Les UV entravent la reproduction des microorganismes sensibles. Les particules en suspension peuvent protéger certaines cellules du rayonnement."
+      },
+      {
+        "heading": "Transmittance",
+        "body": "Elle exprime la part du rayonnement qui traverse l'eau pour une longueur d'onde et une distance données. Des substances dissoutes peuvent réduire la transmittance même si l'eau semble claire."
+      },
+      {
+        "heading": "Réacteur",
+        "body": "Le vieillissement des lampes et les dépôts sur le quartz réduisent l'intensité utile. Une répartition inégale entre les canaux peut raccourcir le temps d'exposition dans la file la plus chargée."
+      },
+      {
+        "heading": "Ozonation",
+        "body": "Une partie de l'ozone fourni ressort avec le gaz résiduel. Parmi les molécules transférées à l'eau, certaines participent à d'autres réactions d'oxydation."
+      },
+      {
+        "heading": "Vérification",
+        "body": "Les résultats appariés à l'entrée et à la sortie renseignent sur la réduction de l'indicateur suivi. Une alarme d'ozone ambiant relève du plan d'urgence du site."
+      }
+    ],
+    "examTips": [
+      "Une intensité locale ne donne pas à elle seule la dose reçue sur tous les trajets.",
+      "Un calcul théorique d'exposition ne remplace pas les conditions validées pour le réacteur."
+    ],
+    "formulaHint": "Transmittance (%) = signal transmis / signal incident × 100. À intensité uniforme, fluence (mJ/cm²) = intensité (mW/cm²) × durée (s)."
+  },
+  "Instrumentation et suivi des procédés": {
+    "title": "Instrumentation et suivi des procédés",
+    "intro": "Suivez le trajet du signal, de la sonde à la commande de l'équipement, puis vérifiez que l'action attendue s'est produite.",
+    "keyPoints": [
+      {
+        "heading": "Mesure",
+        "body": "Un interrupteur à flotteur indique le franchissement d'un seuil. Un transmetteur de niveau peut représenter toute une plage par un signal continu."
+      },
+      {
+        "heading": "Conversion",
+        "body": "Pour une échelle linéaire de 4 à 20 mA, le courant utile couvre 16 mA. Le signal de 4 mA correspond à la borne basse de la plage."
+      },
+      {
+        "heading": "Régulation",
+        "body": "La rétroaction corrige l'écart entre mesure et consigne. La prévision utilise une variation mesurée en amont pour anticiper une perturbation."
+      },
+      {
+        "heading": "Commande et retour",
+        "body": "Une demande de marche, une confirmation de marche et un résultat dans le procédé apportent trois renseignements différents."
+      },
+      {
+        "heading": "Qualité des données",
+        "body": "Vérifiez les horodatages et la qualité du signal avant de comparer les tendances. Une valeur figée peut provenir d'une perte de communication."
+      }
+    ],
+    "examTips": [
+      "Une erreur constante évoque un biais de zéro. Une erreur proportionnelle évoque un problème de gain.",
+      "L'acquittement d'une alarme indique sa prise en compte. Vérifiez séparément le retour à la normale."
+    ],
+    "formulaHint": "Mesure = borne basse + (courant en mA - 4) / 16 × (borne haute - borne basse)."
+  },
+  "Débitmétrie en station mécanisée": {
+    "title": "Débitmétrie en station mécanisée",
+    "intro": "Une hauteur mesurée en canal et une vitesse mesurée en conduite pleine peuvent toutes deux servir à calculer un débit. Avant de lire la valeur, repérez la géométrie et le régime d'écoulement.",
+    "keyPoints": [
+      {
+        "heading": "Canal Parshall",
+        "body": "La largeur de la gorge identifie la table de débit. En écoulement libre, la hauteur amont se rapporte au fond horizontal de la partie convergente. Si l'aval influence la mesure, vérifiez le rapport de submersion et la limite du modèle."
+      },
+      {
+        "heading": "Déversoir en mince paroi",
+        "body": "La crête donne le zéro. Le point de mesure en amont doit se trouver hors de la zone où la surface s'abaisse près du seuil. Une fuite autour de la plaque échappe au débit calculé sur la crête."
+      },
+      {
+        "heading": "Choisir le principe",
+        "body": "Un appareil électromagnétique a besoin d'un liquide assez conducteur. Un appareil Doppler exploite les échos de particules en mouvement. Un appareil à temps de parcours compare les durées de propagation vers l'amont et l'aval."
+      },
+      {
+        "heading": "Vérifier le montage",
+        "body": "Les coudes et les vannes peuvent déformer le profil de vitesse. Vérifiez les tronçons rectilignes prescrits pour le modèle et les conditions de la station. Une lecture affichée ne garantit pas la qualité du signal."
+      },
+      {
+        "heading": "Documenter l'exactitude",
+        "body": "Rattachez l'appareil utilisé comme référence à son certificat grâce au numéro de série. Notez les conditions de l'essai et la plage vérifiée pour pouvoir interpréter les écarts."
+      },
+      {
+        "heading": "Vérification sur place",
+        "body": "Le cahier 7 du CEAEQ évalue les écarts essai par essai. Une moyenne favorable peut cacher une erreur importante. Pour la mesure du débit journalier des stations visées, l'article 4 du ROMAEU prévoit entre autres un étalonnage au moins annuel."
+      }
+    ],
+    "examTips": [
+      "Repérez si l'erreur annoncée est un pourcentage de la lecture ou de la pleine échelle.",
+      "Une résolution fine ne garantit pas une mesure juste.",
+      "Pour un canal Parshall, comparez des hauteurs ramenées au même repère. La limite de submersion dépend des dimensions du canal."
+    ],
+    "formulaHint": "Submersion du Parshall (%) = hauteur dans la gorge ÷ hauteur amont × 100. Longueur droite en conduite = nombre de diamètres demandé × diamètre de référence."
+  },
+  "Caractérisation de l'affluent en station mécanisée": {
+    "title": "Caractérisation de l'affluent en station mécanisée",
+    "intro": "Une station retire une grande partie des matières en suspension au primaire, mais la charge carbonée reste élevée. Pour comprendre cet écart, suivez les différentes fractions de la pollution de l'entrée jusqu'au traitement biologique.",
+    "keyPoints": [
+      {
+        "heading": "Origine des variations",
+        "body": "Comparez les jours de production industrielle, les périodes de fonte et les journées sèches. Pour repérer une surcharge prolongée, examinez les moyennes de plusieurs jours consécutifs."
+      },
+      {
+        "heading": "Matières et demande en oxygène",
+        "body": "Les particules décantables peuvent rejoindre les boues primaires. Une partie de la demande en oxygène est liée à des substances qui restent dans l'eau clarifiée. Le seuil de filtration aide à interpréter les résultats."
+      },
+      {
+        "heading": "Formes de l'azote",
+        "body": "L'azote total Kjeldahl réunit l'azote organique et l'azote ammoniacal total. L'ammonification modifie leur répartition. Les nitrates se comptent à part."
+      },
+      {
+        "heading": "Ce qui atteint le traitement biologique",
+        "body": "Un rendement de capture peut concerner la seule fraction particulaire. Retranchez la masse réellement captée de la charge totale. En décantation assistée, tenez aussi compte des précipités dans le bilan des boues."
+      }
+    ],
+    "examTips": [
+      "Vérifiez si les données concernent l'eau brute, l'entrée du primaire ou l'eau clarifiée.",
+      "Exprimez les différentes formes d'azote sur la même base, par exemple en mg N/L."
+    ],
+    "formulaHint": "Facteur de pointe = charge de pointe ÷ charge moyenne, pour des charges exprimées sur la même durée"
+  },
+  "Traitement biologique en station mécanisée": {
+    "title": "Traitement biologique en station mécanisée",
+    "intro": "Suivez séparément le trajet de l'eau et celui des solides dans une filière mécanisée. Ce raisonnement permet de lire les bilans et de distinguer une conversion biologique d'un retrait réel.",
+    "keyPoints": [
+      {
+        "heading": "Boues activées",
+        "body": "La recirculation du décanteur secondaire ramène des solides vers le bassin. La purge et les solides entraînés avec l'effluent sortent du système. L'âge des boues peut donc différer du temps de séjour de l'eau."
+      },
+      {
+        "heading": "Séparation",
+        "body": "Un procédé séquentiel répartit les fonctions dans le temps. Dans un bioréacteur à membranes, la membrane sépare les solides du liquide. Ces descriptions correspondent à des configurations différentes."
+      },
+      {
+        "heading": "Cultures fixées",
+        "body": "Le biofilm se trouve sur un support. Un procédé hybride associe une fraction fixée et une fraction en suspension. La mesure des MES de la liqueur mixte ne décrit pas à elle seule le stock total."
+      },
+      {
+        "heading": "Nutriments",
+        "body": "L'oxydation de l'azote ammoniacal modifie sa forme et consomme de l'alcalinité. Elle ne prouve pas un retrait de l'azote total. Le phosphore accumulé dans les boues sort avec les solides évacués."
+      }
+    ],
+    "examTips": [
+      "Incluez les pertes à l'effluent dans le bilan des solides. Ne comptez pas le retour interne comme une purge.",
+      "Vérifiez si la masse de référence inclut le décanteur et si le procédé comporte aussi un biofilm."
+    ],
+    "formulaHint": "Âge des boues (j) = stock de solides (kg) ÷ pertes de solides (kg/j). Rapport S/M = charge organique reçue par jour ÷ masse de référence des solides volatils."
+  },
+  "Clarification et gestion des boues": {
+    "title": "Clarification et gestion des boues",
+    "intro": "Dans un décanteur, l'eau clarifiée quitte le bassin par les déversoirs. Les matières déposées sont soutirées au fond et les flottants sont recueillis en surface.",
+    "keyPoints": [
+      {
+        "heading": "Répartition du débit",
+        "body": "Comparez les débits et les surfaces en service. Si un bassin reçoit plus d'eau qu'un autre de même taille, sa charge hydraulique superficielle est plus forte."
+      },
+      {
+        "heading": "Sédimentation",
+        "body": "Les particules tombent individuellement en sédimentation discrète. En sédimentation floculée, elles se regroupent. En sédimentation freinée, le voile descend en bloc. La compression traduit l'effet du poids des solides accumulés."
+      },
+      {
+        "heading": "Voile de boues",
+        "body": "Repérez le point de référence de la mesure. Quand le voile monte à niveau d'eau constant, sa hauteur depuis le fond augmente et sa distance sous la surface diminue."
+      },
+      {
+        "heading": "Matière sèche",
+        "body": "La siccité exprime la part de matière sèche dans la masse humide. À masse sèche constante, le passage de 2 % à 4 % de siccité réduit de moitié la masse humide à transporter."
+      }
+    ],
+    "examTips": [
+      "Pour calculer la charge par mètre de déversoir, additionnez les longueurs réellement en service.",
+      "Une indication de marche ne confirme pas le débit de soutirage. Cherchez une mesure du transfert réel."
+    ],
+    "formulaHint": "Charge hydraulique superficielle = débit ÷ surface en service. Masse sèche = masse humide × siccité en % ÷ 100."
+  },
+  "Échantillonnage de l'affluent et de l'effluent": {
+    "title": "Échantillonnage de l'affluent et de l'effluent",
+    "intro": "À l'entrée, le débit et les matières en suspension changent au fil de la journée. À la sortie, le suivi porte sur l'eau traitée. Pour interpréter un résultat, identifiez le point de prélèvement, le paramètre et la période représentée.",
+    "keyPoints": [
+      {
+        "heading": "Objectif du suivi",
+        "body": "Une prise instantanée décrit un moment précis. Un composé regroupe plusieurs prises selon une règle définie dans le plan de suivi."
+      },
+      {
+        "heading": "Eau brute",
+        "body": "Dans un bac de transfert où les particules se déposent, le liquide atteignant la prise peut contenir moins de matières en suspension que l'affluent. Pour une teneur moyenne par volume écoulé, un composé proportionnel au débit donne plus de poids aux périodes de fort débit."
+      },
+      {
+        "heading": "Contrôle de la collecte",
+        "body": "Comparez le programme prévu aux heures et volumes réellement recueillis. Une interruption pendant une pointe peut modifier le portrait de la période."
+      },
+      {
+        "heading": "Portée du résultat",
+        "body": "Notez les écarts observés et leur durée. Vérifiez avec le laboratoire ou le responsable du suivi si le résultat demeure utilisable pour l'objectif visé."
+      },
+      {
+        "heading": "Contrôles de qualité",
+        "body": "Un blanc de lavage aide à déceler une contamination par le matériel. Un duplicata de terrain renseigne sur la variabilité de la chaîne. Signalez une interruption ou une discordance d'horaire avant tout calcul de charge."
+      }
+    ],
+    "examTips": [
+      "Distinguez une mesure ponctuelle d'une moyenne sur une période.",
+      "Avant de rapprocher deux données, vérifiez le point de prélèvement, les unités et l'intervalle couvert.",
+      "Associez l'échantillon composé au volume mesuré au même point et sur la même période."
+    ],
+    "formulaHint": "Volume total du composé = nombre de prises complètes × volume de chaque prise identique."
+  },
+  "Entretien, registres et sécurité": {
+    "title": "Entretien, registres et sécurité",
+    "intro": "Une intervention commence par l'identification de l'équipement et des risques. Elle se termine par la consignation de ce qui a été observé et réalisé.",
+    "keyPoints": [
+      {
+        "heading": "Préparer l'intervention",
+        "body": "Repérez l'appareil visé et vérifiez la procédure applicable. Un historique d'exploitation aide à préparer le travail, mais ne confirme pas l'état sécuritaire de l'équipement."
+      },
+      {
+        "heading": "Respecter les mesures de protection",
+        "body": "Faites intervenir les personnes formées et autorisées pour la tâche. Devant un danger imprévu, interrompez l'intervention et appliquez les consignes de sécurité du site."
+      },
+      {
+        "heading": "Tenir le registre",
+        "body": "Conservez les observations originales et les pièces qui les appuient. Un résumé doit permettre de retrouver l'appareil, la date et les mesures utilisées."
+      },
+      {
+        "heading": "Espace clos",
+        "body": "Le surveillant désigné reste à l'extérieur, près de l'entrée, en communication bidirectionnelle avec le travailleur. En cas de risque imprévu, les articles 308.1 et 308.2 du RSST encadrent l'interdiction d'entrée, l'évacuation et les conditions de reprise."
+      }
+    ],
+    "examTips": [
+      "Distinguez une consigne de commande de l'état réel de la machine.",
+      "Identifiez le document qui confirme le travail effectué, au-delà de la date prévue au calendrier."
+    ],
+    "formulaHint": "Disponibilité (%) = (temps prévu - temps indisponible) ÷ temps prévu × 100. Vérifiez le chevauchement des arrêts."
+  }
+}

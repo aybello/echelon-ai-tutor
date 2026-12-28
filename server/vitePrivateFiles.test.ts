@@ -49,3 +49,16 @@ it("still serves legitimate shared application modules", async () => {
   expect(response.headers.get("content-type")).toContain("javascript");
   expect(await response.text()).toContain("US_STATE_NAMES");
 });
+
+it.each(["ow1", "ow2"])("keeps the %s draft and keys private while serving its practice profile", async id => {
+  const base = origin + "/@fs/" + resolve("content/qc-banks", id);
+  for (const file of ["questions/bank-250.json", "source/conceptual.txt", "source/calculations.txt",
+    "REVIEW.md", "config.json", "manifest.json", "overviews.json"]) {
+    const response = await fetch(base + "/" + file);
+    await response.body?.cancel();
+    expect(response.status, id + "/" + file).toBe(403);
+  }
+  const profile = await fetch(base + "/practice-profiles.json");
+  expect(profile.status).toBe(200);
+  expect((await profile.json()).domains.length).toBeGreaterThan(0);
+});

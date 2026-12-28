@@ -24,7 +24,7 @@ beforeAll(async () => {
             if(sessionStorage.fail === "yes") throw Error("Synthetic read failure");
             return JSON.parse(sessionStorage.rows||"[]");
           }
-          if(path === "access.auditMyEntitlements") return {isManager:false,purchasedProductKeys:[],accessibleCourses:sessionStorage.active === "yes" ? [{courseKey:"class1-water"}] : []};
+          if(path === "access.auditMyEntitlements") return {isManager:false,purchasedProductKeys:[],accessibleCourses:JSON.parse(sessionStorage.courses).map(courseKey=>({courseKey}))};
           if(path.startsWith("stripe.")) return {subscriptions:[],purchases:[],unlockedExamTypes:[]};
           return {};
         }});
@@ -54,7 +54,7 @@ beforeAll(async () => {
 },30000);
 afterAll(async()=>{await browser?.close();});
 
-async function fixture(rows: unknown[], run:(page:Page)=>Promise<void>, options:{width?:number;fail?:boolean;delay?:number;cached?:unknown[];personal?:boolean;active?:boolean}={}) {
+async function fixture(rows: unknown[], run:(page:Page)=>Promise<void>, options:{width?:number;fail?:boolean;delay?:number;cached?:unknown[];personal?:boolean;active?:boolean;courses?:string[]}={}) {
   const page=await browser.newPage({viewport:{width:options.width??390,height:844},serviceWorkers:"block"});
   page.setDefaultTimeout(5000);
   await page.addInitScript(({rows,options})=>{
@@ -62,7 +62,7 @@ async function fixture(rows: unknown[], run:(page:Page)=>Promise<void>, options:
     sessionStorage.fail=options.fail ? "yes" : "no";
     sessionStorage.delay=String(options.delay??0);
     if(options.cached) sessionStorage.cached=JSON.stringify(options.cached);
-    sessionStorage.active=options.active ? "yes" : "no";
+    sessionStorage.courses=JSON.stringify(options.courses ?? (options.active ? ["class1-water"] : []));
   },{rows,options});
   await page.route("**/*",route=>{
     const url=new URL(route.request().url());
@@ -91,6 +91,28 @@ it.each([320,390,1440])("shows the paid invitation and exact next steps at %i pi
     expect(await section.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
   },{width});
 });
+it.each([320,1440])("lets a mixed-pass learner return to Québec practice at %i pixels", async width => {
+  await fixture([], async page => {
+    const section = page.getByRole("region", { name: "Cours du Québec" });
+    await section.getByRole("heading", { name: /\(ORD\)/ }).waitFor();
+    expect(await section.getAttribute("lang")).toBe("fr");
+    const tools = section.getByRole("link");
+    expect(await tools.evaluateAll(links => links.map(a => a.getAttribute("href")))).toEqual([
+      "/quebec/pratique/qc-ord", "/quebec/examen/qc-ord", "/quebec/cartes/qc-ord",
+    ]);
+    expect(await section.evaluate(el => {
+      const bounds = el.getBoundingClientRect();
+      return Array.from(el.querySelectorAll("a")).every(a => {
+        const rect = a.getBoundingClientRect();
+        return rect.width > 0 && rect.left >= bounds.left && rect.right <= Math.min(bounds.right, innerWidth);
+      });
+    })).toBe(true);
+    expect(await page.locator('a[href="/class1-water"]').count()).toBeGreaterThan(0);
+    await section.getByRole("link", { name: /Pratiquer/ }).click();
+    expect(new URL(page.url()).pathname).toBe("/quebec/pratique/qc-ord");
+  }, { width, courses: ["class1-water", "qc-ord"] });
+});
+
 it("links an assigned pass to the existing activation page without invoking a writer",async()=>{
   await fixture([pass("assigned")],async page=>{
     const link=page.getByRole("link",{name:"Continue to activation"});

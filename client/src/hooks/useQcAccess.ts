@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { IDENTITY_CHANGE_EVENT_KEY, watchIdentityChanges } from "@shared/identityChange";
-import { quebecBank } from "@shared/quebecBanks";
+import { quebecStudyBank } from "@shared/quebecStudyBanks";
 import { trpc } from "@/lib/trpc";
 
 const TOKEN_KEY = "echelon_access_token";
@@ -69,7 +69,7 @@ export function useQcAccess(examType: string, enabled: boolean, accountId: numbe
       const result = await client.stripe.checkAccess.query({ examType, accessToken: scope?.token }, { signal });
       // A missing proof is not a denial. Only Québec requires owner proof
       // here, as this hook also handles restored passes for other markets.
-      if (quebecBank(examType)) {
+      if (quebecStudyBank(examType)) {
         // practiceIdentity returns the lowercase hex digest of the verified identity.
         const approved = result?.hasAccess === true && typeof result.recoveryOwner === "string"
           && /^[0-9a-f]{64}$/.test(result.recoveryOwner);

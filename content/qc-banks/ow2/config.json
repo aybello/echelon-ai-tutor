@@ -1,0 +1,66 @@
+{
+  "id": "ow2",
+  "bankKey": "qc-ow2-etang-aere",
+  "itemPrefix": "QC-OW2",
+  "version": "2026-12-27-ow2-v1-250-candidate",
+  "province": "QC",
+  "certificate": "OW-2",
+  "stream": "wastewater-treatment",
+  "locale": "fr-CA",
+  "label": "Traitement des eaux usées par étang aéré (OW-2) - Qualification obligatoire du Québec",
+  "startNumber": 1,
+  "count": 250,
+  "calcCount": 50,
+  "purpose": "Exercices originaux en français pour les parcours du certificat OW-2 comportant un examen. Préparation indépendante, sans affiliation au Ministère. Ne remplace ni la formation prescrite ni la vérification du dossier.",
+  "reviewIntro": "Projet privé de préparation au certificat OW-2. Les 200 questions conceptuelles et les 50 calculs sont à réviser. La taille de la banque ne représente pas la longueur de l'examen. Les profils de pratique sont expliqués dans README.md. Aucune publication ni importation.",
+  "sources": {
+    "N_RESEAU": [
+      "MELCCFP, Guide pour l'étude des technologies conventionnelles de traitement des eaux usées d'origine domestique, chapitre 3, Débits et charges",
+      "https://www.environnement.gouv.qc.ca/eau/eaux-usees/domestique/3-debits-charges.pdf"
+    ],
+    "N_ENTRETIEN": [
+      "U.S. EPA, Collection and Lift Station Maintenance (principes techniques généraux de suivi et d'inspection)",
+      "https://www.epa.gov/compliance/collection-and-lift-station-maintenance-reducing-risk-sanitary-sewer-overflows"
+    ],
+    "C7": [
+      "CEAEQ, Cahier 7, Méthodes de mesure du débit, 3e édition",
+      "https://www.ceaeq.gouv.qc.ca/documents/publications/echantillonnage/debit_conduit_ouvC7.pdf"
+    ],
+    "C2": [
+      "CEAEQ, Cahier 2, Échantillonnage des rejets liquides",
+      "https://www.ceaeq.gouv.qc.ca/documents/publications/echantillonnage/rejets_liquidesC2.pdf"
+    ],
+    "G3": [
+      "MELCCFP, Guide technique, chapitre 3, Débits et charges",
+      "https://www.environnement.gouv.qc.ca/eau/eaux-usees/domestique/3-debits-charges.pdf"
+    ],
+    "BGEN": [
+      "MELCCFP, CEAEQ, Guide d'échantillonnage à des fins d'analyses environnementales, cahier 1, Généralités",
+      "https://www.ceaeq.gouv.qc.ca/documents/publications/echantillonnage/generalitesC1.pdf"
+    ],
+    "BLIQ": [
+      "CEAEQ, Guide d'échantillonnage à des fins d'analyses environnementales, cahier 2, Échantillonnage des rejets liquides",
+      "https://www.ceaeq.gouv.qc.ca/documents/publications/echantillonnage/rejets_liquidesC2.pdf"
+    ],
+    "S_C7": [
+      "CEAEQ, Cahier 7, Méthodes de mesure du débit, 3e édition",
+      "https://www.ceaeq.gouv.qc.ca/documents/publications/echantillonnage/debit_conduit_ouvC7.pdf"
+    ],
+    "S_C2": [
+      "CEAEQ, Cahier 2, Échantillonnage des rejets liquides, sections 4.2 et 7",
+      "https://www.ceaeq.gouv.qc.ca/documents/publications/echantillonnage/rejets_liquidesC2.pdf"
+    ],
+    "R3": [
+      "MELCCFP, Guide pour l'étude des technologies conventionnelles de traitement des eaux usées d'origine domestique, chapitre 3, Débits et charges",
+      "https://www.environnement.gouv.qc.ca/eau/eaux-usees/domestique/3-debits-charges.pdf"
+    ],
+    "LAG9": [
+      "MELCCFP, Guide pour l'étude des technologies conventionnelles de traitement des eaux usées d'origine domestique, chapitre 9, Lagunage (préliminaire, 2023)",
+      "https://www.environnement.gouv.qc.ca/eau/eaux-usees/domestique/9-lagunage.pdf"
+    ],
+    "AIR12": [
+      "MELCCFP, Guide pour l'étude des technologies conventionnelles de traitement des eaux usées d'origine domestique, chapitre 12, Système d'aération (préliminaire, 2023)",
+      "https://www.environnement.gouv.qc.ca/eau/eaux-usees/domestique/12-systeme-aeration.pdf"
+    ]
+  }
+}

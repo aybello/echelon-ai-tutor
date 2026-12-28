@@ -1,7 +1,7 @@
 import { useT } from "@/lib/siteLanguage";
 import { PersonalBillingSession, type BillingLifetime } from "@/components/PersonalBillingSession";
 import { OperatorReceipts } from "@/components/OperatorReceipts";
-import { getAllCourses } from "@shared/courseRegistry";
+import { getAllCourses, getCoursesForFamily } from "@shared/courseRegistry";
 import { wastewaterStreamForProduct } from "@shared/wastewaterPaths";
 // Account.tsx — Restore Access / My Passes
 // Design: Light theme — white cards, #F1F5F9 background, slate text (matches site)
@@ -321,7 +321,9 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
   const ontarioPasses = unlockedExamTypes.filter((t: string) => EXAM_META[t]?.track === "Ontario");
   const wpiPasses = unlockedExamTypes.filter((t: string) => EXAM_META[t]?.track === "WPI");
   const usPasses = unlockedExamTypes.filter((t: string) => EXAM_META[t]?.track === "US");
-  const otherPasses = unlockedExamTypes.filter((t: string) => !EXAM_META[t]);
+  // Use the active Québec registry only for courses already unlocked on this account.
+  const quebecPasses = getCoursesForFamily("qc-state").filter(course => unlockedExamTypes.includes(course.courseKey));
+  const otherPasses = unlockedExamTypes.filter((t: string) => !EXAM_META[t] && !quebecPasses.some(course => course.courseKey === t));
 
   return (
     <div className="learner-redesign learner-account-page" style={{ fontFamily: "'Sora', sans-serif", background: "#F1F5F9", minHeight: "100vh" }}>
@@ -615,6 +617,32 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
                       })}
                     </div>
                   </div>
+                )}
+
+                {quebecPasses.length > 0 && (
+                  <section lang="fr" aria-labelledby="quebec-passes" style={{ marginBottom: 20 }}>
+                    <h2 id="quebec-passes" style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>
+                      Cours du Québec
+                    </h2>
+                    <div className="account-card" style={{ overflow: "hidden" }}>
+                      {quebecPasses.map(course => (
+                        <article key={course.courseKey} className="pass-row" aria-label={course.displayName}>
+                          <div className="pass-row-main">
+                            <h3 style={{ color: "#0F172A", fontWeight: 700, fontSize: 13, margin: 0, minWidth: 0, maxWidth: "100%", overflowWrap: "anywhere" }}>
+                              {course.displayName}
+                            </h3>
+                            <div className="pass-actions">
+                              <Link href={course.quizPath} className="pass-btn" style={{ background: "#1757B8", color: "#fff" }}>Pratiquer →</Link>
+                              <Link href={course.mockExamPath} className="pass-btn" style={{ background: "#F1F5F9", color: "#475569" }}>Examen de simulation</Link>
+                              {course.flashcardPath && (
+                                <Link href={course.flashcardPath} className="pass-btn" style={{ background: "#EFF6FF", color: "#1D4ED8" }}>Cartes mémoire</Link>
+                              )}
+                            </div>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  </section>
                 )}
 
                 {/* WPI passes */}
