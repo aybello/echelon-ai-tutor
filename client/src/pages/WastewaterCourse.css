@@ -14,10 +14,22 @@
 .ww-directory small, .ww-directory .ww-editions span { color: #325277; font-weight: 650; font-size: .78rem; text-transform: uppercase; letter-spacing: .09em; }
 .ww-directory .ww-editions a:is(:hover,:focus-visible) { border-color: #135cbf; background: #edf6ff; }
 .ww-review-links {
-  background: #0b2846; color: #d3e5fc; display: flex; gap: 4px 14px; align-items: center;
-  flex-wrap: wrap; justify-content: space-between; padding: 4px max(5%, calc((100% - 1100px)/2));
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  background: white; color: #425774; font-size: 13px; gap: 12px; padding: 4px 12px;
 }
-.ww-review-links a { color: white; font-weight: 650; }
+.ww-review-links a { color: #1856c4; font-weight: 650; }
+.suite-tools .ww-review-links { padding: 0; font: inherit; font-size: 13px; }
+.suite-tools .ww-review-links a { padding: 0 5px; border-radius: 8px; }
+@media (720px < width < 1160px) {
+  .suite-tools:has(.ww-review-links) { display: grid; grid-template-columns: 1fr auto; gap: 0 6px; align-items: center; }
+  .suite-tools .echelon-course-links { grid-area: 1 / 2; }
+  .suite-tools > nav { grid-column: 1 / -1; }
+}
+.suite-tools .echelon-mobile-tools-menu .ww-review-links {
+  display: grid; justify-content: stretch; gap: 3px; border-top: 1px solid #dbe4f0;
+  margin-top: 3px; padding-top: 5px; font-size: 14px;
+}
+.suite-tools .echelon-mobile-tools-menu .ww-review-links a { padding-inline: 10px; }
 .ww-benchmark { padding: 16px 20px; border-left: 4px solid #135cbf; background: #edf6ff; margin: 0 0 18px; border-radius: 6px; }
 .ww-benchmark summary, .ww-benchmark h3 { font-weight: 700; margin-top: 12px; }
 .ww-benchmark summary { cursor: pointer; }
@@ -36,7 +48,7 @@
 .ww-directory :is(input, a, button):focus-visible, .ww-review-links a:focus-visible {
   outline: 3px solid #437dce; outline-offset: 3px;
 }
-.ww-review-links a:focus-visible { outline-color: white; }
+
 .ww-benchmark p { margin-top: 6px; }
 .ww-field-cases {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
@@ -58,12 +70,12 @@
 }
 .ww-field-cases button:hover { background: #e2f2ff; }
 .ww-field-cases :is(summary, a, button):focus-visible { outline: 3px solid #1757b8; outline-offset: 2px; }
-.ww-intro { margin-bottom: 12px; color: #112943; }
-.ww-intro button {
-  color: var(--echelon-blue, #1757b8); font-weight: 650; text-decoration: underline;
-  text-underline-offset: 3px; min-height: 44px; cursor: pointer;
+.ww-practice-filters {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 14px;
 }
-.ww-intro button:focus-visible { outline: 3px solid #437dce; outline-offset: 3px; }
+.ww-practice-filters p { grid-column: 1 / -1; margin: 0; }
+.suite-practice .practice-options-body, .suite-practice .practice-options-body label,
+.ww-practice-filters, .ww-practice-filters select { min-width: 0; max-width: 100%; }
 @media (max-width: 425px) {
   .ww-review-links { font-size: .9rem; gap: 4px 10px; padding-inline: 3%; }
   .ww-directory { margin-block: 24px; }
@@ -77,16 +89,12 @@
 .ww-mock-settings p { margin: 10px 0 0; }
 .ww-mock-settings ul { padding: 10px 0 0 20px; list-style: disc; }
 .ww-mock-settings label + label { margin-top: 14px; }
-.ww-mock-settings + .machinist-panel .signed-mock-actions {
-  display: flex; flex-wrap: wrap; gap: 12px;
-  margin-top: 14px;
+.suite-exam .mes-intro-card .ww-benchmark {
+  width: 100%; padding: 0; background: transparent; border: 0; text-align: left;
+  color: #475569; font-size: 14px; line-height: 1.55;
 }
-.ww-mock-settings + .machinist-panel .signed-mock-actions .machinist-button:not(:disabled) {
-  border: 1px solid #b8cce4; background: #fff; color: #154c9a;
-}
-.ww-mock-settings + .machinist-panel .signed-mock-actions .machinist-button:hover:not(:disabled) {
-  background: #edf6ff;
-}
+.suite-exam .ww-benchmark label { color: #102745; }
+.suite-exam .ww-benchmark summary { color: #1856c4; }
 
 .ww-written { display: grid; gap: 12px; margin-block: 16px 4px; }
 .ww-written label { font-weight: 500; }

@@ -22,6 +22,7 @@ export const PRACTICE_STRINGS = {
   "practice.sessionAria": { en: "Practice session", fr: "Séance de pratique" },
   "practice.statCorrect": { en: "correct", fr: "bonnes réponses" },
   "practice.statAccuracy": { en: "accuracy", fr: "de réussite" },
+  "practice.setProgressAria": { en: "Saved progress for these questions", fr: "Progression enregistrée pour ces questions" },
   "practice.progressAria": { en: "Session progress", fr: "Progression de la séance" },
   "practice.quickLinksAria": { en: "Quick ways to practise", fr: "Façons rapides de pratiquer" },
   "practice.quick10": { en: "⚡ Quick 10", fr: "⚡ 10 rapides" },

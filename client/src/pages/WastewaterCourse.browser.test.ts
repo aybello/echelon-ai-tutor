@@ -27,6 +27,18 @@ vi.mock("../../../server/_core/accessService", async original => ({
   getEntitlementsForIdentity: async () => ({ purchasedProductKeys: grants, unlockedExamTypes: grants }),
 }));
 
+async function openMoreOnPhone(page: Page) {
+  if (page.viewportSize()!.width <= 720) {
+    const more = page.getByRole("button", { name: "More study tools" });
+    await more.click();
+    expect(await more.getAttribute("aria-expanded")).toBe("true");
+  }
+}
+async function openSecondaryTool(page: Page, name: "Games" | "Notes") {
+  await openMoreOnPhone(page);
+  await page.getByRole("button", { name, exact: true }).click();
+}
+
 // Use real lesson sources and the server grader. The browser gets a synthetic
 // identity and a private RPC bridge, never a copy of the graded question bank.
 beforeAll(async () => {
@@ -93,9 +105,11 @@ for (const [code, stream, width] of [["md", "treatment", 1280], ["ma", "collecti
     try {
       await load();
       await page.getByTestId("ww-course-notes").waitFor();
+      await openMoreOnPhone(page);
       expect(await page.getByRole("link", { name: "Free guide" }).getAttribute("href")).toBe(
         `/us/courses?state=${code.toUpperCase()}&stream=wastewater-${stream}${code === "ma" ? "&grade=III" : ""}`
       );
+      if (width <= 720) await page.keyboard.press("Escape");
       expect(await page.locator(".section-notes-card").count()).toBe(11);
       await page.locator(".section-notes-card").nth(4).click();
       const detail = page.locator(".ww-lesson-detail");
@@ -141,7 +155,7 @@ for (const [code, stream, width] of [["md", "treatment", 1280], ["ma", "collecti
       expect(await practice.locator(".practice-explanation, [data-result]").count()).toBe(0);
       await button("Flashcards").click();
       await button("Reveal answer").click();
-      await button("Games").click();
+      await openSecondaryTool(page, "Games");
       await page.getByTestId("ww-course-match-game").waitFor();
       await button("Mock Exam").click();
       await button("Start three-hour mock now").click();
@@ -153,7 +167,7 @@ for (const [code, stream, width] of [["md", "treatment", 1280], ["ma", "collecti
       await button("Finish mock…").click();
       await button("Submit final answers").click();
       await button("AI Tutor").waitFor();
-      await button("Notes").click();
+      await openSecondaryTool(page, "Notes");
       await page.getByText("1 / 500 practice questions answered.", { exact: true }).waitFor();
       expect(errors).toEqual([]);
     } finally { await page.close(); }
@@ -287,27 +301,38 @@ it("retains only learner study progress across tabs, isolating owners, editions 
     grants = ["us-ww-treatment"];
     state.studentEmail = "operator@example.test";
     await open(ny + "&grade=2a");
+    const bar = page.locator(".suite-tools");
+    expect(await bar.locator(".echelon-course-copy small").innerText()).toMatch(/New York · Grade 2A/i);
+    expect(await bar.locator(".echelon-course-copy span").innerText()).toBe("Wastewater Treatment");
+    expect(await bar.locator('[aria-current="page"]:visible').getAttribute("value")).toBe("practice");
+    expect(await page.locator(".practice-exam-context").textContent()).toBe("500 questions · New York Wastewater Treatment");
+    expect(await page.locator(".practice-level").getAttribute("data-level")).toMatch(/^(easy|medium|hard)$/);
+    expect(await page.locator("body").innerText()).not.toContain("Independent study");
     await button("Explore New York study notes").click();
     await progress(0).waitFor();
     await page.locator(".section-notes-card").first().click();
     const local = page.getByRole("complementary", { name: "Local guidance" });
-    expect(await local.innerText()).toContain("Independent exam guidance and field practice");
+    expect(await local.innerText()).toContain("New York exam requirements");
     expect(await local.innerText()).toContain("published requirements always take priority");
     await local.getByText("Check New York sources").click();
     expect(await local.getByRole("link").count()).toBeGreaterThan(0);
     await button("Practice Quiz").click();
     expect(await page.locator('meta[name="robots"]').getAttribute("content")).toBe("noindex, nofollow");
+    expect(await page.getByRole("link", { name: "Free guide" }).count()).toBe(0);
+    await openMoreOnPhone(page);
     expect(await page.getByRole("link", { name: "Free guide" }).getAttribute("href"))
       .toBe("/us/courses?state=NY&stream=wastewater-treatment&grade=2A#free-study");
+    await page.keyboard.press("Escape");
+    expect(await page.getByRole("button", { name: "More study tools" }).getAttribute("aria-expanded")).toBe("false");
     await page.getByRole("radio").first().check();
     await button("Confirm Answer").click();
     await button("AI Tutor").waitFor();
     await button("Flashcards").click();
     await button("Reveal answer").click();
     await button("Review again").click();
-    await button("Games").click();
+    await openSecondaryTool(page, "Games");
     await page.getByTestId("ww-course-match-game").waitFor();
-    await button("Notes").click();
+    await openSecondaryTool(page, "Notes");
     await progress(1).waitFor();
     await button("Mock Exam").click();
     await button("Start three-hour mock now").click();
@@ -325,7 +350,8 @@ it("retains only learner study progress across tabs, isolating owners, editions 
     await page.getByText(/Marked to review in this browser: 1 of/).waitFor();
     await open(ny + "&tab=games");
     await page.getByTestId("ww-course-match-game").waitFor();
-    await button("Notes").click();
+    await openSecondaryTool(page, "Notes");
+    await openMoreOnPhone(page);
     await page.getByRole("link", { name: "Change state" }).click();
     await page.getByRole("link", { name: /Maryland/ }).click();
     await progress(0).waitFor();
@@ -351,7 +377,10 @@ it("opens the correct paid lesson book and state references on mobile for every 
       grants = ["us-ww-" + edition.stream];
       const url = wastewaterStudyHref(edition.stream, edition.code) + "&tab=notes";
       await page.evaluate(href => history.pushState(null, "", href), url);
-      await page.locator(".workspace-eyebrow").filter({ hasText: edition.title }).waitFor();
+      const identity = page.locator(`.suite-tools .echelon-course-identity[title="${edition.title}"]`);
+      await identity.waitFor();
+      expect(await identity.locator("small").textContent()).toBe(edition.state);
+      expect(await identity.locator(".echelon-course-copy span").textContent()).toBe(edition.title.split(" · ")[1]);
       const lessons = page.getByTestId("ww-course-notes").locator(".section-notes-card");
       expect(await lessons.count(), url).toBe(11);
       await lessons.first().click();
@@ -410,6 +439,16 @@ const jumpTo = (page: Page) => page.getByRole("navigation", { name: "Question na
 async function checkActive(page: Page, state: LearnerState, profile: { questions: number }, answered = 0) {
   const jump = jumpTo(page);
   await jump.waitFor();
+  expect(await page.locator(".mes-intro-card, .practice-level").count()).toBe(0);
+  expect(await page.locator(".mes-question-card").count()).toBe(1);
+  expect(await page.locator(".mes-question-card .mes-option-btn").count()).toBe(4);
+  expect(await page.evaluate(() => {
+    const question = document.querySelector(".mes-question-card")!;
+    const settings = document.querySelector(".ww-mock-settings");
+    const answers = question.querySelector(".machinist-options")!;
+    return (!settings || question.getBoundingClientRect().bottom <= settings.getBoundingClientRect().top)
+      && answers.getBoundingClientRect().bottom <= question.querySelector(".signed-mock-navigation")!.getBoundingClientRect().top;
+  })).toBe(true);
   const active = state.attempts.at(-1)!;
   expect(active.status).toBe("active");
   expect(active.deadline - active.issuedAt).toBe(3 * 60 * 60 * 1000);
@@ -515,7 +554,7 @@ it.each(["treatment", "collection"] as const)("runs the South Dakota %s full exa
     await button("Open submitted review").click();
     expect(await checkReview(page, state, sdMockProfile(key, "all")!, started)).toEqual(report);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
-    await page.getByRole("button", { name: /^Practice / }).filter({ hasNotText: "Practice Quiz" }).first().click();
+    await page.getByRole("button", { name: /^Practice (?!Quiz$)/ }).first().click();
     const module = await page.locator('select[aria-label="Module"]').inputValue();
     const chapter = banks[key]!.practice.filter(q => q.area === module);
     expect([49, 50]).toContain(chapter.length);
@@ -692,8 +731,8 @@ it.each(treatmentCases)("opens %s treatment grade %s with the correct scored for
     await button("Try again").click();
     expect(await picker.inputValue()).toBe(grade);
     expect(await picker.locator("option:checked").innerText()).toContain(label);
-    expect(await page.locator(".practice-session-stats strong").allInnerTexts())
-      .toEqual([String(questions), "3 hr", percent + "%"]);
+    expect(await page.locator(".mes-intro-card .mes-stats-grid > div > div:last-child").allInnerTexts())
+      .toEqual([String(questions), "3 hr", percent + "%", String(questions)]);
     await page.getByText("Pass mark " + percent + "% · At least " + target + " correct out of " + questions).waitFor();
     const start = (await button("Start three-hour mock now").boundingBox())!;
     const exit = (await button("Exit to overview").boundingBox())!;
@@ -782,7 +821,7 @@ it("requires an explicit choice for unsupported, ambiguous or stale treatment gr
       await open(root + "&grade=" + grade);
       await page.getByRole("alert").waitFor();
       expect(await page.getByRole("button", { name: /Start .*mock/ }).count()).toBe(0);
-      expect(await page.locator(".practice-session-stats").count()).toBe(0);
+      expect(await page.locator(".practice-session-stats, .mes-stats-grid, .mes-start-button").count()).toBe(0);
     }
     await page.getByRole("combobox", { name: "Maryland practice exam" }).selectOption("");
     await page.getByRole("button", { name: "Start three-hour mock now" }).waitFor();
@@ -811,6 +850,8 @@ it("keeps the exact New York grade through sign-in and isolates the timed forms 
     await open(root + "&grade=3A");
     expect(await grade.inputValue()).toBe("3A");
     await page.getByText("Grade 3A · 14 calculations in 100 scored questions").waitFor();
+    expect(await page.locator(".mes-stats-grid > div > div:last-child").allInnerTexts()).toEqual(["110", "3 hr", "70%", "100"]);
+    expect(await page.locator(".mes-start-button").count()).toBe(1);
     await page.getByText("110 questions · 100 scored · 10 unscored", { exact: true }).waitFor();
     await button("Start three-hour mock now").click();
     const started = await checkActive(page, state, profile);
@@ -851,6 +892,7 @@ it("keeps the exact New York grade through sign-in and isolates the timed forms 
     expect(receipt).not.toHaveProperty("answers");
     expect(receipt).not.toHaveProperty("items");
     await button("Practice Process control").click();
+    await page.locator(".practice-options summary").click();
     const focus = page.getByRole("combobox", { name: "Practice focus" });
     expect(await focus.locator("option:checked").textContent()).toContain("Process control");
     await button("Mock Exam").click();
@@ -901,26 +943,48 @@ it("filters verified practice by grade, topic and calculations without mixing in
     state.studentEmail = "operator@example.test";
     grants = ["us-ww-treatment"];
     await open(wastewaterStudyHref("treatment", "NY") + "&tab=practice&grade=3A");
+    const settings = page.locator(".practice-options summary");
+    const showSettings = async () => {
+      if (!(await page.locator(".practice-options[open]").count())) await settings.click();
+    };
+    expect(await page.locator(".practice-options[open]").count()).toBe(0);
+    await showSettings();
     const grade = page.getByRole("combobox", { name: "New York practice grade" });
     const focus = page.getByRole("combobox", { name: "Practice focus" });
     expect(await focus.locator("option").first().textContent()).toContain("(494)");
     await focus.selectOption("1");
+    expect(await settings.innerText()).toContain("Process control");
+    await showSettings();
     expect(await focus.locator("option:checked").textContent()).toContain("Process control");
     await focus.selectOption("math");
+    expect(await settings.innerText()).toContain("Calculations only");
+    await open(wastewaterStudyHref("treatment", "NY") + "&tab=practice&grade=3A");
+    await settings.waitFor();
+    expect(await settings.innerText()).toContain("Calculations only");
     const pool = banks["us-ww-ny-treatment"]!.practice;
     const calculation = pool.find(q => q.calculation && q.area !== "1")!;
     await page.getByText(calculation.stem, { exact: false }).first().waitFor();
     await page.getByRole("radio").nth(calculation.key).check();
     await page.getByRole("button", { name: "Confirm Answer" }).click();
     await page.getByRole("button", { name: "AI Tutor" }).waitFor();
+    await showSettings();
     await grade.selectOption("3");
+    await showSettings();
     expect(await focus.inputValue()).toBe("all");
     expect(await focus.locator("option").first().textContent()).toContain("(434)");
     expect(await focus.locator("option").allTextContents()).toContain("Calculations only (114)");
     await focus.selectOption("chapters");
     expect(await page.locator("select[aria-label=Module]").count()).toBe(1);
+    await showSettings();
     await grade.selectOption("");
+    await showSettings();
     expect(await focus.count()).toBe(0);
+    await page.locator(".practice-calculations input").check();
+    await page.getByRole("heading", { name: "Question 1 of " + pool.filter(q => q.calculation).length, exact: true }).waitFor();
+    expect(await page.locator(".practice-module svg.lucide-calculator").count()).toBe(1);
+    await showSettings();
+    await page.locator(".practice-calculations input").uncheck();
+    await page.getByRole("heading", { name: "Question 1 of 500", exact: true }).waitFor();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   });
 }, 20000);

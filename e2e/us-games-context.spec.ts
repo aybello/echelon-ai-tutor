@@ -29,11 +29,18 @@ for (const search of ["?country=US&state=PA", ""] as const) {
       return route.fulfill({ json: url.searchParams.has("batch") ? values : values[0] });
     });
     await page.goto(`/us/games/${course.courseKey}${search}`);
-    const nav = page.getByRole("navigation", { name: "Study navigation", exact: true });
+    const nav = page.getByRole("navigation", { name: /study tools$/ });
+    await expect(page.getByRole("navigation", { name: "Global navigation" })).toBeVisible();
     await expect(nav).toBeVisible();
-    await expect(nav.getByRole("link", { name: "← Practice questions", exact: true })).toHaveAttribute("href", course.quizPath + search);
+    await expect(nav.getByRole("link", { name: "Practice", exact: true })).toHaveAttribute("href", course.quizPath + search);
+    await expect(page.getByRole("link", { name: "← Practice questions", exact: true })).toHaveAttribute("href", course.quizPath + search);
     await expect(nav.getByRole("link", { name: "Flashcards", exact: true })).toHaveAttribute("href", course.flashcardPath! + search);
-    await expect(nav.getByRole("link", { name: "Mock exam", exact: true })).toHaveAttribute("href", course.mockExamPath + search);
+    await expect(nav.getByRole("link", { name: "Mock Exam", exact: true })).toHaveAttribute("href", course.mockExamPath + search);
+    const more = nav.getByRole("button", { name: "More study tools" });
+    if (await more.isVisible()) await more.click();
+    const games = nav.getByRole("link", { name: "Games", exact: true });
+    await expect(games).toHaveAttribute("href", `/us/games/${course.courseKey}${search}`);
+    await expect(games).toHaveAttribute("aria-current", "page");
     expect(errors).toEqual([]);
   });
 }

@@ -5,7 +5,7 @@ import { z } from "zod";
 import { ArrowLeftRight, ArrowUpDown, Calculator, Check, ChevronDown, CircleHelp, DoorOpen, GitBranch, Layers, ListOrdered, Search, SearchCheck, Zap } from "lucide-react";
 import { onlineManager, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getQueryKey } from "@trpc/react-query";
-import { Link, useRoute, useSearch } from "wouter";
+import { Link, useLocation, useRoute, useSearch } from "wouter";
 import { DRILL_MODES, InteractiveDrill, type DrillMode, type DrillResult } from "@/components/InteractiveDrill";
 import { useVerifiedPracticeSaveScope } from "@/components/PracticeSaveStatus";
 import { useAssessmentActivity } from "@/hooks/useAssessmentActivity";
@@ -25,8 +25,8 @@ import {
   type InteractiveDifficulty,
 } from "@shared/interactiveSessions";
 import { withUSStudyContext } from "@shared/usStudyContext";
-import SiteHomeLink from "@/components/SiteHomeLink";
-import "./InteractiveLearning.css";
+import SiteNav from "@/components/SiteNav";
+import "@/components/GameWorkspace.css";
 import "./CourseInteractiveLearning.css";
 
 // Keep the existing strict content wire boundary, recognizing only this additive
@@ -483,7 +483,7 @@ function CoursePractice({ course }: { course: CourseEntry }) {
             : progress.dueCount > 0 && <button type="button" className="interactive-drill__secondary" onClick={() => changeSession(() => setReplay(true))}>Review missed</button>}
         </div>}
         {selection.family === "classic" && catalog?.locked && <p className="course-interactive__preview">You’re practising with the available free preview. Course access determines which activities are available.</p>}
-        {session && <p className="course-interactive__inventory">{session.examples.length} in this round · {session.totalAvailableCount} available with these filters · {replay && progress ? "replaying items due for review · " : ""}{saveNote}</p>}
+        {session && <p className="course-interactive__inventory">{session.examples.length} of {session.totalAvailableCount} available{topicId || difficulty ? " with these filters" : ""} · {replay && progress ? "replaying items due for review · " : ""}{saveNote}</p>}
         {selection.family === "deep" && deep.session && <p className="course-interactive__inventory">{deep.session.tasks.length} {deep.session.mode === "exam-escape-room" ? "stages in this mission" : "activities in this round"}. In-session practice score only; these games do not add to saved six-game progress, streaks or due review. Leaving or refreshing resets this run.</p>}
         {selectedSession?.activityTracking?.tracking && <p className="course-interactive__inventory" role="status">Optional learning activity records choices, retries and explanations shown, not verified scores or reading time. Anonymous play remains unnamed.</p>}
         {selection.family === "deep" && deep.session && !deep.session.activityTracking?.tracking && <p className="course-interactive__inventory" role="status">Learning activity recording is unavailable for this round. You can still practise; your score stays in this session only.</p>}
@@ -518,6 +518,7 @@ function CoursePractice({ course }: { course: CourseEntry }) {
 }
 
 export default function CourseInteractiveLearning() {
+  const [currentPath] = useLocation();
   const [, params] = useRoute("/courses/:courseKey/interactive");
   const search = useSearch();
   const candidate = getCourseByKey(params?.courseKey ?? "");
@@ -528,27 +529,22 @@ export default function CourseInteractiveLearning() {
     noindex: true,
   });
   return (
-    <div className="interactive-learning course-interactive">
-      <nav className="interactive-learning__header" aria-label="Interactive practice navigation">
-        <div className="interactive-learning__header-inner">
-          <SiteHomeLink currentPath={`/courses/${params?.courseKey ?? ""}/interactive`} search={search} className="interactive-learning__brand" aria-label="Echelon Institute home"><img src="/echelon-logo.webp" alt="" width="32" height="32" /><span>Echelon Institute</span></SiteHomeLink>
-          <Link href={course ? quizHref(course, search) : "/"} className="interactive-learning__back">{course ? "← Back to course practice" : "← Home"}</Link>
-        </div>
-      </nav>
-      <main className="interactive-learning__content">
-        <section className="interactive-learning__intro" aria-labelledby="course-interactive-title">
-          <p className="interactive-learning__eyebrow">Interactive practice</p>
-          <h1 id="course-interactive-title">{course ? course.displayName : "Course unavailable"}</h1>
-          {course ? <details className="course-interactive__details">
+    <div className="game-workspace">
+      <SiteNav currentPath={currentPath} />
+      <main className="game-workspace__content course-interactive" aria-labelledby="course-interactive-title">
+        <header className="game-workspace__heading">
+          <h1 id="course-interactive-title">{course ? <>Practice games<span className="sr-only"> · {course.displayName}</span></> : "Course unavailable"}</h1>
+          {course && <details className="course-interactive__details">
             <summary>Practice details</summary>
-            <p className="interactive-learning__description">All published game exercises are free to practise. No account or course purchase is required for these games.</p>
-            <p className="interactive-learning__note">When optional learning activity recording is enabled, choices, retries and explanations shown may be recorded separately from saved game progress; anonymous play remains unnamed. Saved game progress and due review apply only to the original six games when available. New deeper-game scores stay in the current session; optional observed activity is not a saved-run resume. The status below confirms whether game results were saved, and activity-save failures are shown separately. Game results and observed activity do not count toward quiz history or your readiness score. Switching activities or rechecking access resets your current round. Returning to this tab rechecks access and resets your round; this is not a saved-run resume.</p>
+            <p>All published game exercises are free to practise. No account or course purchase is required for these games.</p>
+            <p>When optional learning activity recording is enabled, choices, retries and explanations shown may be recorded separately from saved game progress; anonymous play remains unnamed. Saved game progress and due review apply only to the original six games when available. New deeper-game scores stay in the current session; optional observed activity is not a saved-run resume. The status below confirms whether game results were saved, and activity-save failures are shown separately. Game results and observed activity do not count toward quiz history or your readiness score. Switching activities or rechecking access resets your current round. Returning to this tab rechecks access and resets your round; this is not a saved-run resume.</p>
             <p>Exam practice, not operating instructions or regulatory advice.</p>
-          </details> : <p className="interactive-learning__description">This course could not be found or is not currently active.</p>}
-        </section>
-        {course && <section className="interactive-learning__practice" aria-label={`${course.displayName} activities`}>
+          </details>}
+        </header>
+        {course ? <section aria-label={`${course.displayName} activities`}>
           {course.courseKey === "electrician-309a" ? <p className="course-interactive__status" role="status">Interactive practice is not available for the 309A beta yet. Please use the course practice page instead.</p> : <CoursePractice key={course.courseKey} course={course} />}
-        </section>}
+        </section> : <p>This course could not be found or is not currently active.</p>}
+        <Link href={course ? quizHref(course, search) : "/"} className="game-workspace__back">{course ? "← Back to course practice" : "← Home"}</Link>
       </main>
     </div>
   );

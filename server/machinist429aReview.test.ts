@@ -6,13 +6,19 @@ import { machinistReviewRouter } from './routers/machinistReviewRouter';
 
 // Only the editorial inputs are mocked. Exercise the real router, middleware,
 // projections, attempt verifier, submission lock and scorer without a database.
-vi.mock('./private/machinist429aBank.json', () => ({ default: Array.from({ length: 250 }, (_, i) => {
-  const practice = i < 115;
-  const n = practice ? i : i - 115;
-  return { id: `${practice ? 'p' : 'm'}-${n}`, area: 'ABCDEFGH'[n % 8], pool: practice ? 'practice' : 'mock', task: n + 1,
-    topic: 'Fixture topic', stem: `Fixture item ${n}`, options: ['First', 'Second', 'Third', 'Fourth'],
-    key: n % 4, explanation: 'Fixture explanation', steps: ['Fixture step'] };
-}) }));
+vi.mock('./private/machinist429aBank.json', () => {
+  // Use the edition's practice ID format with synthetic content, including
+  // steps on every row to catch accidental classification by step count.
+  const practice = [11, 9, 7, 8, 24, 24, 9, 23].flatMap((count, i) =>
+    Array.from({ length: count }, (_, j) => `429A-${'ABCDEFGH'[i]}-P${String(j + 1).padStart(2, '0')}`));
+  return { default: Array.from({ length: 250 }, (_, i) => {
+    const id = practice[i];
+    const n = id ? i : i - practice.length;
+    return { id: id ?? `m-${n}`, area: id ? id[5] : 'ABCDEFGH'[n % 8], pool: id ? 'practice' : 'mock', task: n + 1,
+      topic: 'Fixture topic', stem: `Fixture item ${n}`, options: ['First', 'Second', 'Third', 'Fourth'],
+      key: n % 4, explanation: 'Fixture explanation', steps: ['Fixture step'] };
+  }) };
+});
 vi.mock('./private/machinist429aLessons.json', () => ({ default: [...'ABCDEFGH'].map(area => ({ area, title: `Section ${area}`,
   objectives: ['Fixture objective'], lesson: ['Fixture lesson'], workedExample: 'Fixture example', takeaway: 'Fixture takeaway' })) }));
 
@@ -36,7 +42,7 @@ describe('private course boundary', () => {
   it.each([null, 'user'] as const)('denies every procedure via upstream adminProcedure (role %s)', async role => {
     const { rpc, scope } = account(1, role);
     const t = { ...scope, ticket: 'opaque' };
-    for (const call of [() => rpc.open(scope), () => rpc.practiceAnswer({ ...scope, id: 'p-0', choice: 0 }),
+    for (const call of [() => rpc.open(scope), () => rpc.practiceAnswer({ ...scope, id: '429A-A-P01', choice: 0 }),
       () => rpc.start(scope), () => rpc.resume(t), () => rpc.finish({ ...t, answers: gaps() }), () => rpc.review(t)]) {
       await expect(call()).rejects.toMatchObject({ code: 'FORBIDDEN' });
     }
@@ -50,11 +56,13 @@ describe('private course boundary', () => {
     expect(book.version).toBe(VERSION);
     expect(book.lessons.map(l => l.area).join('')).toBe('ABCDEFGH');
     expect(book.practice).toHaveLength(115);
-    expect(book.practice.every(q => projected(q) && q.id.startsWith('p-'))).toBe(true);
+    expect(book.practice.every(q => Object.keys(q).sort().join() ===
+      'area,difficulty,id,isCalculation,options,stem,task,topic' && q.id.startsWith(`429A-${q.area}-P`))).toBe(true);
+    expect(book.practice.filter(q => q.isCalculation)).toHaveLength(6);
     expect(setHeader).toHaveBeenCalledWith('Cache-Control', 'private, no-store');
     await expect(rpc.practiceAnswer({ ...scope, id: 'm-1', choice: 1 })).rejects.toMatchObject({ code: 'NOT_FOUND' });
-    await expect(rpc.practiceAnswer({ ...scope, id: 'p-1', choice: 4 })).rejects.toMatchObject({ code: 'BAD_REQUEST' });
-    expect(await rpc.practiceAnswer({ ...scope, id: 'p-1', choice: 0 })).toEqual({ id: 'p-1', correct: false, key: 1, explanation: 'Fixture explanation', steps: ['Fixture step'] });
+    await expect(rpc.practiceAnswer({ ...scope, id: '429A-A-P02', choice: 4 })).rejects.toMatchObject({ code: 'BAD_REQUEST' });
+    expect(await rpc.practiceAnswer({ ...scope, id: '429A-A-P02', choice: 0 })).toEqual({ id: '429A-A-P02', correct: false, key: 1, explanation: 'Fixture explanation', steps: ['Fixture step'] });
   });
 });
 

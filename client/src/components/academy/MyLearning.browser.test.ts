@@ -10,6 +10,8 @@ import tailwindcss from "@tailwindcss/vite";
 import superjson from "superjson";
 import { IDENTITY_CHANGE_EVENT_KEY, publishIdentityChange } from "../../../../shared/identityChange";
 import { ceuCourse, publicCeuCourse } from "../../../../server/ceu/catalogue";
+import { newCeuRecord } from "../../../../server/ceu/learningState";
+import type { CeuLearningRecord } from "../../../../shared/ceuLearning";
 
 // Real application, router, query cache and Academy views. Only the HTTP RPC peer
 // is synthetic. There is no application server, database, login or customer write.
@@ -38,6 +40,8 @@ const entry = (owner: string, certificate = false) => ({
   ...(certificate ? { certificate: { date: "2026-12-17", score: owner === "a" ? 19 : 17, total: 20 } } : {}),
 });
 class Rpc {
+  course = ceuCourse("ceu-basic-safety")!;
+  record: CeuLearningRecord | null = null;
   calls: { path: string; owner: string }[] = [];
   waits = new Map<string, ReturnType<typeof deferred>>();
   hold(path: string, owner: string) {
@@ -51,8 +55,11 @@ class Rpc {
     const value = path === "ceu.identity" ? { signedIn: owner !== "guest" }
       : path === "ceu.myLearning" ? (owner === "guest" ? [] : [entry(owner), entry(owner, true)])
       : path === "auth.me" || path === "dashboardAuth.me" ? null
-      : path === "ceu.course" ? publicCeuCourse(ceuCourse("ceu-basic-safety")!)
-      : path === "ceu.myRecord" ? null
+      : path === "ceu.course" ? publicCeuCourse(this.course)
+      : path === "ceu.myRecord" ? this.record
+      : path === "ceu.assessment" || path === "ceu.finalPreview"
+        ? publicCeuCourse(this.course).modules.map(module => module.checks[0])
+      : path === "ceu.results" ? { ...this.record?.attempts.at(-1), review: [] }
       : path === "stripe.getCommercialAvailability" ? { products: [], courses: [] }
       : path === "stripe.checkAccess" ? { hasAccess: false }
       : path === "commercialAvailability.get" ? { courses: [] } : [];
@@ -93,6 +100,110 @@ async function switchOwner(other: Page, context: BrowserContext, owner: string) 
   await context.addCookies([{ name: "fixture_academy", value: owner, url: origin }]);
   await other.evaluate(publishIdentityChange, IDENTITY_CHANGE_EVENT_KEY);
 }
+
+it("keeps the course tools visible and the lesson drawer clear of the sticky header", async () => {
+  await fixture("", async (page, _other, rpc) => {
+    rpc.course = ceuCourse("ceu-water-treatment-process-control")!;
+    await page.goto(origin + "/continuing-education/" + rpc.course.key);
+    const header = page.getByRole("region", { name: "Continuing education course workspace" });
+    const nav = header.getByRole("navigation", { name: "Course workspace navigation" });
+    const active = nav.locator('[aria-current="page"]');
+    await nav.waitFor();
+    expect(await active.innerText()).toBe("Overview");
+    expect(await nav.getByRole("button", { name: "Certificate" }).isDisabled()).toBe(true);
+    expect(await header.locator(".echelon-course-identity").getAttribute("href")).toBe("/continuing-education");
+    expect(await header.innerText()).toMatch(/non-credit pilot/i);
+    await nav.getByRole("button", { name: "Lessons" }).press("Enter");
+    await page.locator(".ceu-lesson-stage").waitFor();
+    expect(await active.innerText()).toBe("Lessons");
+    expect(await active.evaluate(el => el.matches(":focus-visible"))).toBe(true);
+    for (const width of [1440, 1160, 900, 760, 720, 390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      expect(await nav.locator(".echelon-course-tab").evaluateAll(buttons => buttons.map(button => {
+        const rect = button.getBoundingClientRect();
+        return rect.left >= 0 && rect.right <= innerWidth && rect.height >= 44 &&
+          button.scrollWidth <= button.clientWidth;
+      }))).toEqual([true, true, true, true]);
+    }
+    const drawer = page.getByRole("complementary", { name: "Course progress" });
+    const modules = page.getByRole("button", { name: "Course modules", exact: true });
+    await modules.press("Tab");
+    expect(await drawer.evaluate(el => el.contains(document.activeElement))).toBe(false);
+    await modules.click();
+    await expect.poll(async () => Math.abs((await drawer.boundingBox())!.y - (await header.boundingBox())!.height)).toBeLessThan(1);
+    await nav.getByRole("button", { name: "Final exam" }).click();
+    await page.getByText("Read-only inspection", { exact: true }).waitFor();
+    expect(await active.innerText()).toBe("Final exam");
+    await page.evaluate(() => scrollTo(0, 360));
+    expect((await header.boundingBox())!.y).toBe(0);
+    await nav.getByRole("button", { name: "Lessons" }).click();
+    expect(await modules.getAttribute("aria-expanded")).toBe("false");
+    await header.getByRole("button", { name: "Course overview" }).press("Enter");
+    await page.getByRole("navigation", { name: "Global navigation" }).waitFor();
+    expect(await active.innerText()).toBe("Overview");
+    expect(await active.evaluate(el => el.matches(":focus-visible"))).toBe(true);
+  });
+}, 90000);
+
+function completedLessons(rpc: Rpc) {
+  const record = newCeuRecord(rpc.course, "Example Learner", "10000001");
+  for (const module of Object.values(record.modules)) module.completedAt = record.startedAt;
+  rpc.record = record;
+  return record;
+}
+
+it("shows failed exam saves on a phone and lets learners cancel leaving the course", async () => {
+  await fixture("", async (page, _other, rpc) => {
+    const record = completedLessons(rpc);
+    record.assessmentDraft = { attemptId: crypto.randomUUID(), answers: rpc.course.modules.map(() => null) };
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.route("**/api/trpc/ceu.save**", route => route.abort("failed"));
+    await page.goto(origin + "/continuing-education/" + rpc.course.key + "?resume=1");
+    const choice = page.getByRole("radio").first();
+    await choice.click();
+    const warning = page.getByRole("status").filter({ hasText: "did not save" });
+    await warning.waitFor();
+    const header = page.getByRole("region", { name: "Continuing education course workspace" });
+    expect(await header.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    for (const action of [header.getByRole("link"), header.getByRole("button", { name: "Lessons" })]) {
+      const dialog = page.waitForEvent("dialog").then(async prompt => {
+        await prompt.dismiss();
+        return prompt.message();
+      });
+      await action.click();
+      expect(await dialog).toContain("Leave and discard");
+      expect(await choice.isChecked()).toBe(true);
+    }
+  });
+}, 90000);
+
+it("marks results under Final exam and keeps course navigation off the printed certificate", async () => {
+  await fixture("", async (page, _other, rpc) => {
+    const record = completedLessons(rpc);
+    const at = record.startedAt;
+    record.attempts.push({ id: crypto.randomUUID(), at, answers: [0], score: 0, total: 1, passed: false });
+    await page.goto(origin + "/continuing-education/" + rpc.course.key + "?resume=1");
+    const nav = page.getByRole("navigation", { name: "Course workspace navigation" });
+    const active = nav.locator('[aria-current="page"]');
+    await page.getByRole("button", { name: "Retake final exam" }).waitFor();
+    expect(await active.innerText()).toBe("Final exam");
+    const certificate = nav.getByRole("button", { name: "Certificate" });
+    expect(await certificate.isDisabled()).toBe(true);
+
+    record.completion = {
+      id: crypto.randomUUID(), at, name: record.learnerName, operatorNumber: record.operatorNumber,
+      courseId: rpc.course.key, recordedMinutes: 0, finalScore: 1, finalTotal: 1, statement: "Non-credit pilot",
+    };
+    record.audit.push({ at, actor: "learner@example.test", action: "certificateViewed" });
+    await page.goto(origin + "/continuing-education/" + rpc.course.key);
+    await certificate.click();
+    await page.getByRole("button", { name: "Print certificate" }).waitFor();
+    expect(await active.innerText()).toBe("Certificate");
+    await page.emulateMedia({ media: "print" });
+    expect(await nav.isVisible()).toBe(false);
+    expect(await page.locator("#ceu-certificate").isVisible()).toBe(true);
+  });
+}, 90000);
 
 for (const view of ["?view=learning", ""]) {
   it(`hides previous learner records and actions during cross-tab reauthorization in ${view || "catalogue"}`, async () => {
@@ -148,7 +259,7 @@ it.each([
   ["/us/courses", ".echelon-brand", "/us"],
   ["/us/teams", ".site-footer-brand", "/us"],
   ["/interactive-learning", ".interactive-learning__brand", "/"],
-  ["/courses/oit/interactive", ".interactive-learning__brand", "/"],
+  ["/courses/oit/interactive", ".echelon-brand", "/"],
   ["/quebec", ".echelon-brand", "/"],
 ])("returns home after clicking %s %s", async (path, selector, expected) => {
   await fixture("", async page => {

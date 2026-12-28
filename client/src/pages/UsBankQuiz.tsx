@@ -47,7 +47,7 @@ function Practice({ courseKey }: Props) {
     noindex: true,
   });
 
-  const { questions: dbQuestions, modules: dbModules, overviews: dbOverviews, formulaLinks, isLoading: bankLoading, dbUnavailable } = useQuestionBank(courseKey, "lazy");
+  const { questions: dbQuestions, modules: dbModules, overviews: dbOverviews, formulaLinks, totalQuestions, isLoading: bankLoading, dbUnavailable } = useQuestionBank(courseKey, "lazy");
   const allQuestions = dbQuestions;
 
   const MODULES: ModuleConfig[] = dbModules.map((m) => ({
@@ -72,7 +72,7 @@ function Practice({ courseKey }: Props) {
       currentPath={course.quizPath}
       courseLabel={course.shortName}
       courseTitle={`${course.displayName} Quiz`}
-      courseSubtitle={`${course.displayName} · US units`}
+      courseSubtitle={totalQuestions > 0 ? `${totalQuestions} questions · ${bank.label}` : bank.label}
       headerGradient="linear-gradient(135deg, #0F172A 0%, #1D4ED8 100%)"
       headerIcon="US"
       headerActions={[

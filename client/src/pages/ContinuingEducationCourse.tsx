@@ -6,16 +6,20 @@ import {
   ArrowLeft,
   ArrowRight,
   Award,
+  BookOpen,
   Check,
   CheckCircle2,
   ChevronRight,
   Circle,
   CircleCheck,
   CircleHelp,
+  ClipboardCheck,
   Clock3,
   FileDown,
   Flag,
   FlagTriangleRight,
+  GraduationCap,
+  LayoutDashboard,
   LockKeyhole,
   Menu,
   RotateCcw,
@@ -49,6 +53,13 @@ export function LessonMarkdown({ text }: { text: string }) {
 }
 
 type CourseView = "overview" | "lesson" | "exam" | "results" | "certificate";
+
+const courseTools = [
+  { view: "overview", label: "Overview", icon: LayoutDashboard },
+  { view: "lesson", label: "Lessons", icon: BookOpen },
+  { view: "exam", label: "Final exam", icon: ClipboardCheck },
+  { view: "certificate", label: "Certificate", icon: Award },
+] as const;
 
 function moduleComplete(record: CeuLearningRecord | null | undefined, moduleId: string) {
   const module = record?.modules[moduleId];
@@ -142,6 +153,7 @@ function CourseWorkspace({ courseKey }: { courseKey: string }) {
   const [saveFailed, setSaveFailed] = useState(false);
   const shellRef = useRef<HTMLDivElement>(null);
   const contextRef = useRef<HTMLElement>(null);
+  const overviewTool = useRef<HTMLButtonElement>(null);
   const certificateTracked = useRef(false);
   const restoredSavedPosition = useRef(false);
   const [rating, setRating] = useState(0);
@@ -265,6 +277,7 @@ function CourseWorkspace({ courseKey }: { courseKey: string }) {
   }, [view, record, pending, courseKey]);
 
   useLayoutEffect(() => {
+    setDrawerOpen(false);
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [view]);
 
@@ -413,7 +426,10 @@ function CourseWorkspace({ courseKey }: { courseKey: string }) {
   }
 
   function changeView(nextView: CourseView) {
-    if (!pending && (nextView === view || confirmDiscardUnsavedExam())) setView(nextView);
+    if (pending || (nextView !== view && !confirmDiscardUnsavedExam())) return;
+    // The Course overview exit disappears when the overview mounts.
+    if (nextView === "overview") overviewTool.current?.focus({ preventScroll: true });
+    setView(nextView);
   }
 
   if (courseQuery.isLoading) return <div className="ceu-loading ops-ceu-loading">Loading course…</div>;
@@ -434,33 +450,66 @@ function CourseWorkspace({ courseKey }: { courseKey: string }) {
   const activeModuleIndex = course.modules.findIndex(module => module.id === activeModule.id);
   const activeModuleRecord = record?.modules[activeModule.id];
   const nextModule = course.modules[activeModuleIndex + 1];
+  const courseRegion = getCeuCourseByKey(course.key)?.regionLabel ??
+    (course.stream === "drinking_water" ? "Drinking water" : "Wastewater");
+  const activeTool = view === "results" ? "exam" : view;
 
   return (
     <div className="ceu-screen ops-ceu-workspace" ref={shellRef} data-site-header={view === "overview" ? "visible" : "hidden"}>
       {view === "overview" && <SiteNav currentPath={`/continuing-education/${courseKey}`} variant="marketing" />}
       <section className="ceu-course-context" ref={contextRef} aria-label="Continuing education course workspace">
-        <div className="ceu-course-context-inner">
-          <div className="ceu-course-context-identity">
-            <Link href="/continuing-education" onClick={event => {
+        <div className="ceu-course-context-inner echelon-course-bar">
+          <Link
+            className="echelon-course-identity"
+            href="/continuing-education"
+            title="Continuing education catalogue"
+            onClick={event => {
               if (!confirmDiscardUnsavedExam()) event.preventDefault();
-            }}>
-              <span>Continuing education</span>
-              <strong>{course.shortTitle}</strong>
-            </Link>
-            <small>{getCeuCourseByKey(course.key)?.regionLabel ?? (course.stream === "drinking_water" ? "Drinking water" : "Wastewater")} · Pilot learning</small>
-          </div>
-          <nav className="ceu-course-context-tabs" aria-label="Course workspace navigation">
-            <button type="button" aria-current={view === "overview" ? "page" : undefined} className={view === "overview" ? "is-active" : ""} onClick={() => changeView("overview")}>Overview</button>
-            <button type="button" aria-current={view === "lesson" ? "page" : undefined} className={view === "lesson" ? "is-active" : ""} onClick={() => changeView("lesson")}>Lessons</button>
-            <button type="button" aria-current={view === "exam" || view === "results" ? "page" : undefined} className={view === "exam" || view === "results" ? "is-active" : ""} onClick={() => {
-              if (confirmDiscardUnsavedExam()) openFinal();
-            }}>Final exam</button>
-            <button type="button" aria-current={view === "certificate" ? "page" : undefined} className={view === "certificate" ? "is-active" : ""} disabled={!record?.completion} onClick={() => changeView("certificate")}>Certificate</button>
+            }}
+          >
+            <span className="sr-only">Continuing education catalogue</span>
+            <span className="echelon-course-mark"><GraduationCap size={22} aria-hidden="true" /></span>
+            <span className="echelon-course-copy">
+              <small>{courseRegion} · Non-credit pilot</small>
+              <span>{course.shortTitle}</span>
+            </span>
+          </Link>
+          <nav className="echelon-course-tabs" aria-label="Course workspace navigation">
+            {courseTools.map(tool => {
+              const current = activeTool === tool.view;
+              const locked = tool.view === "certificate" && !record?.completion;
+              const Icon = locked ? LockKeyhole : tool.icon;
+              return (
+                <button
+                  key={tool.view}
+                  ref={tool.view === "overview" ? overviewTool : undefined}
+                  type="button"
+                  aria-current={current ? "page" : undefined}
+                  className={`echelon-course-tab echelon-mobile-course-tab${current ? " is-active" : ""}`}
+                  disabled={locked}
+                  onClick={() => {
+                    if (tool.view !== "exam") changeView(tool.view);
+                    else if (confirmDiscardUnsavedExam()) openFinal();
+                  }}
+                >
+                  <Icon size={18} aria-hidden="true" />
+                  <span>{tool.label}</span>
+                </button>
+              );
+            })}
           </nav>
-          <div className="ceu-course-context-actions">
-            {(pending || status) && <span className="ceu-save-status" role="status">{saveFailed ? <CircleHelp size={15} aria-hidden="true" /> : null} {pending ? "Saving…" : status}</span>}
-            {view !== "overview" && <button type="button" className="ceu-exit-button" onClick={() => changeView("overview")}>Course overview</button>}
-          </div>
+          {(pending || status) && (
+            <span className="ceu-save-status" role="status" data-failed={saveFailed && !pending}>
+              {saveFailed && !pending && <CircleHelp size={16} aria-hidden="true" />}
+              {pending ? "Saving…" : status}
+            </span>
+          )}
+          {view !== "overview" && (
+            <button type="button" className="ceu-exit-button" aria-label="Course overview" onClick={() => changeView("overview")}>
+              <ArrowLeft size={18} aria-hidden="true" />
+              <span>Course overview</span>
+            </button>
+          )}
         </div>
       </section>
 

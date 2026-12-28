@@ -7,7 +7,7 @@ import ConfidenceMeter from "./ConfidenceMeter";
 import "./FocusedPractice.css";
 
 /** Presentation only. The caller owns progress, permissions and grading. */
-export function PracticeHeader({ position, total, answered, correctCount, options, subtitle, children, headingAs: Heading = "h1" }: {
+export function PracticeHeader({ position, total, answered, correctCount, options, subtitle, children, savedProgress, headingAs: Heading = "h1" }: {
   position: number;
   total: number | null;
   answered: number;
@@ -15,6 +15,7 @@ export function PracticeHeader({ position, total, answered, correctCount, option
   options?: ReactNode;
   subtitle?: ReactNode;
   children?: ReactNode;
+  savedProgress?: boolean;
   headingAs?: "h1" | "h2" | "h3" | "span";
 }) {
   const t = useStudyText();
@@ -32,7 +33,7 @@ export function PracticeHeader({ position, total, answered, correctCount, option
         </div>
         {options}
         {total !== null && total > 0 && (
-          <div className="practice-progress" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={answered} aria-label={t("practice.progressAria")}>
+          <div className="practice-progress" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={answered} aria-label={t(savedProgress ? "practice.setProgressAria" : "practice.progressAria")}>
             <span style={{ width: `${answered / total * 100}%` }} />
           </div>
         )}

@@ -1,5 +1,7 @@
 import { useId, type ReactNode } from 'react';
-import { BookOpen, ClipboardCheck, Files, Gamepad2, Layers } from 'lucide-react';
+import { Cog } from 'lucide-react';
+import { getMobileWorkspaceTabs } from "@/lib/courseNavigation";
+import { CourseToolbar, type ToolbarIdentity } from './CourseToolbar';
 import { courseSuiteTabs, MACHINIST_429A_SUITE, type SuitePage, type SuiteTab } from '@shared/courseSuite';
 import './StudyWorkspace.css';
 import './PracticeWorkspace.css';
@@ -32,7 +34,7 @@ export function CourseHeading({ title = COURSE_NAME, eyebrow = courseSummary, st
     <section className="practice-header" aria-label="Course session">
       <div className="practice-header-inner">
         <div className="practice-title-row">
-          <div><span className="workspace-eyebrow">{eyebrow}</span><h1>{title}</h1></div>
+          <div>{eyebrow && <span className="workspace-eyebrow">{eyebrow}</span>}<h1>{title}</h1></div>
         </div>
         {stats.length > 0 && (
           <div className="practice-session-stats" aria-live="polite">
@@ -46,19 +48,18 @@ export function CourseHeading({ title = COURSE_NAME, eyebrow = courseSummary, st
 }
 
 export const pageTitles = Object.fromEntries(defaultTabs.map(t => [t.id, t.title])) as Record<Page, string>;
-const tabIcons = { practice: BookOpen, mock: ClipboardCheck, flashcards: Layers, games: Gamepad2, home: Files };
-
-export function CourseTabs({ tabs = defaultTabs, page, onChange }: { tabs?: readonly SuiteTab[]; page: Page; onChange: (page: Page) => void }) {
-  return (
-    <nav aria-label="Course sections" className="suite-tools">
-      {tabs.map(({ id, title }) => {
-        const Icon = tabIcons[id];
-        return <button type="button" key={id} value={id} aria-pressed={page === id} onClick={() => onChange(id)}>
-          <Icon size={16} aria-hidden="true" />{title}
-        </button>;
-      })}
-    </nav>
-  );
+export function CourseTabs({ tabs = defaultTabs, page, onChange, identity }: {
+  tabs?: readonly SuiteTab[]; page: Page; onChange: (page: Page) => void; identity?: ToolbarIdentity;
+}) {
+  const tools = tabs.map(({ id, title }) => ({
+    kind: id === 'home' ? 'notes' as const : id, value: id, accessibleName: title,
+    label: title === 'Practice Quiz' ? 'Practice' : title, select: () => onChange(id),
+  }));
+  const { primaryTabs, secondaryTabs } = getMobileWorkspaceTabs(tools);
+  return <CourseToolbar className="suite-tools" desktopLabel="Course sections" mobileLabel="Course sections"
+    {...(identity ?? { title: COURSE_NAME, region: 'Ontario · 429A · Free course', name: 'Red Seal Machinist', mark: <Cog size={22} aria-hidden="true" /> })}
+    tabs={tools} primary={primaryTabs} secondary={secondaryTabs}
+    active={page === 'home' ? 'notes' : page} locationKey={page} />;
 }
 
 export function CourseShell({ children }: { children: ReactNode }) {
@@ -76,9 +77,9 @@ export function QuestionOptions({ q, value, choose, locked = false, answerKey }:
           : answerKey === undefined ? 'selected' : 'wrong';
         const note = state === 'correct' ? 'Correct answer' : selected ? 'Your answer' : null;
         return (
-          <label key={i} className="qs-option" data-state={state}>
+          <label key={i} className="qs-option mes-option-btn" data-state={state}>
             <input type="radio" name={group} value={i} checked={selected} onChange={() => choose(i)} />
-            <span className="qs-option-letter" aria-hidden="true">{String.fromCharCode(65 + i)}</span>
+            <span className="mes-choice-letter" aria-hidden="true">{String.fromCharCode(65 + i)}.</span>
             <span className="qs-option-text">{text}</span>
             {note && <small>{note}</small>}
           </label>

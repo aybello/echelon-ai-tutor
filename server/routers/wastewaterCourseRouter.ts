@@ -167,6 +167,9 @@ const scoped = authenticated.input(z.object({
   return next({ ctx: { course: selected } });
 });
 
+// Only the practice response includes learning aids. Timed attempts use prompt alone.
+const practiceDifficulty = { e: "easy", m: "medium", h: "hard" } as const;
+
 export const wastewaterCourseRouter = router({
   identity: authenticated.input(z.void()).mutation(({ ctx }) => ({ owner: ctx.owner })),
   open: scoped.mutation(async ({ ctx }) => {
@@ -178,7 +181,9 @@ export const wastewaterCourseRouter = router({
       ...(metadata.key === "us-ww-nh-treatment" ? { nhWritten } : {}),
       ...(sdMockProfiles(metadata.key).length ? { sdMockVersion } : {}),
       ...(outlineMockProfiles(metadata.key).length ? { outlineMockVersion } : {}),
-      ...(ny ? { nyMockVersion, nyPractice: nyPracticeTopics(ctx.course.bank) } : {}), suite: metadata, practice: practice.map(prompt), cards, lessons, references };
+      ...(ny ? { nyMockVersion, nyPractice: nyPracticeTopics(ctx.course.bank) } : {}), suite: metadata, practice: practice.map(q => ({
+        ...prompt(q), difficulty: practiceDifficulty[q.difficulty], isCalculation: Boolean(q.calculation),
+      })), cards, lessons, references };
   }),
   practiceAnswer: scoped.input(z.object({ id: z.string().min(1).max(128), choice: z.number().int().min(0).max(3) }))
     .mutation(async ({ ctx, input }) => {

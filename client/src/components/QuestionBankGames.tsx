@@ -1,14 +1,15 @@
 import { useMemo } from "react";
-import { useSearch } from "wouter";
+import { useLocation, useSearch } from "wouter";
 import type { CourseEntry } from "@shared/courseRegistry";
 import { courseProvinceHref, funnelProvince } from "@shared/funnelNavigation";
-import { withUSStudyContext } from "@shared/usStudyContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useQuestionBank } from "@/hooks/useQuestionBank";
 import { adaptCourseQuestionsToInteractiveDrills } from "@/lib/courseInteractiveAdapter";
 import FlashcardErrorBoundary from "./FlashcardErrorBoundary";
 import { InteractiveDrill } from "./InteractiveDrill";
 import PurchaseGate from "./PurchaseGate";
+import SiteNav from "./SiteNav";
+import "./GameWorkspace.css";
 import "./QuestionBankGames.css";
 
 // These drills use only the current course's authorized practice questions.
@@ -30,34 +31,28 @@ function BankActivities({ bankKey }: { bankKey: string }) {
 }
 
 export default function QuestionBankGames({ course }: { course: CourseEntry }) {
+  const [currentPath] = useLocation();
   const search = useSearch();
   const province = funnelProvince(new URLSearchParams(search).get("province"));
-  const studyPath = (path: string) => course.examFamily === "ontario"
-    ? courseProvinceHref(path, course.courseKey, province, search)
-    : withUSStudyContext(path, course.productKey, search);
-  const backPath = studyPath(course.quizPath);
+  const backPath = courseProvinceHref(course.quizPath, course.courseKey, province, search);
   usePageMeta({
     title: `${course.displayName} Interactive Drills`,
     description: `Quick games based on ${course.displayName} practice questions. Independent exam preparation.`,
     noindex: true,
   });
 
-  return <FlashcardErrorBoundary examName={`${course.displayName} games`} backPath={backPath}>
-    <PurchaseGate examType={course.courseKey} productKey={course.productKey} backPath={backPath}>
-      <main className="bank-games">
-        <nav aria-label="Study navigation">
-          <a href={backPath}>← Practice questions</a>
-          {course.flashcardPath && <a href={studyPath(course.flashcardPath)}>Flashcards</a>}
-          <a href={studyPath(course.mockExamPath)}>Mock exam</a>
-        </nav>
-        <div className="bank-games__workspace">
-          <header>
-            <p>Practice games</p>
-            <h1>{course.displayName}</h1>
+  return <div className="game-workspace">
+    <SiteNav currentPath={currentPath} />
+    <FlashcardErrorBoundary examName={`${course.displayName} games`} backPath={backPath}>
+      <PurchaseGate examType={course.courseKey} productKey={course.productKey} backPath={backPath}>
+        <main className="game-workspace__content bank-games" aria-labelledby="bank-games-title">
+          <header className="game-workspace__heading">
+            <h1 id="bank-games-title">Practice games<span className="sr-only"> · {course.displayName}</span></h1>
           </header>
           <BankActivities bankKey={course.questionBankKey} />
-        </div>
-      </main>
-    </PurchaseGate>
-  </FlashcardErrorBoundary>;
+          <a className="game-workspace__back" href={backPath}>← Practice questions</a>
+        </main>
+      </PurchaseGate>
+    </FlashcardErrorBoundary>
+  </div>;
 }

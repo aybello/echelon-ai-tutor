@@ -1,3 +1,4 @@
+import { Waves } from "lucide-react";
 import { useT } from "@/lib/siteLanguage";
 import { labLink, wastewaterUnit } from "@/lib/processLabLinks";
 import NewHampshireWritten from "@/components/NewHampshireWritten";
@@ -57,9 +58,9 @@ function Directory({ stream, invalid = false }: { stream?: WastewaterStream; inv
   return <section className="ww-directory">
     {stream ? <>
       <Link href={catalogue} className="ww-back">← US courses</Link>
-      <small>Wastewater {stream} · Study Pass</small>
+      <small>Wastewater {stream}</small>
       <h1>Choose your state</h1>
-      <p>Your {stream} pass covers all {editions.length} editions below. Each starts with a local credential guide, followed by ten shared technical chapters. Your progress is separate for each state.</p>
+      <p>Choose where you’re taking your exam. Your course includes all {editions.length} states, and your progress is saved separately for each one.</p>
       {invalid && <p role="alert">This link doesn’t match one available state. Choose an edition below or check the <Link href={catalogue}>US course list</Link>.</p>}
     </> : <>
       <small>ECHELON INSTITUTE · COURSE REVIEW</small>
@@ -82,8 +83,8 @@ function isDenied(error: unknown) {
 
 type Scope = { owner: string; key: string; version: typeof wastewaterVersion };
 type Verified = { scope: Scope; book: Book; deny: () => void };
-type GradeSelection = { profile?: NYExamProfile; treatment?: TreatmentMockProfile; sd?: SDMockProfile; outline?: OutlineGradeProfile };
-function Study({ api, scope, book, deny, learner, profile, treatment, outline }: Verified & GradeSelection & {
+type GradeSelection = { links: ReactNode; profile?: NYExamProfile; treatment?: TreatmentMockProfile; sd?: SDMockProfile; outline?: OutlineGradeProfile };
+function Study({ api, scope, book, deny, learner, links, profile, treatment, outline }: Verified & GradeSelection & {
   api: Client; learner: boolean;
 }) {
   const slot = [learner ? "echelon.study" : "echelon:review", scope.key, scope.version, encodeURIComponent(scope.owner)].join(":");
@@ -131,8 +132,8 @@ function Study({ api, scope, book, deny, learner, profile, treatment, outline }:
       });
     } catch { return null; }
   }, [api, scope, book, deny, profile, treatment, outline, sd, learner]);
-  if (!result) return <p role="alert">This edition could not be verified. Reload to check its sources.</p>;
-  return <Workspace profile={profile} treatment={treatment} outline={outline} sd={sd} slot={slot} base={base}
+  if (!result) return <>{links}<p role="alert">This edition could not be verified. Reload to check its sources.</p></>;
+  return <Workspace links={links} profile={profile} treatment={treatment} outline={outline} sd={sd} slot={slot} base={base}
     learner={learner} binding={result} book={book} deny={deny} />;
 }
 
@@ -204,7 +205,7 @@ function RegionalSettings({ path, selected, choose, invalid, ready }: {
   </section>;
 }
 
-function Workspace({ binding, book, deny, learner, profile, treatment, outline, sd, base, slot }: GradeSelection & {
+function Workspace({ binding, book, deny, learner, links, profile, treatment, outline, sd, base, slot }: GradeSelection & {
   learner: boolean;
   slot: string; base: ReturnType<typeof useSignedSession>;
   binding: BoundCourseSuite<SignedAuthority, SignedSession>;
@@ -240,8 +241,17 @@ function Workspace({ binding, book, deny, learner, profile, treatment, outline, 
   const stream = `wastewater-${path.stream}` as const;
   const labContext = new URLSearchParams({ state: path.code, stream }).toString();
   const ny = path.code === "NY" && book.nyMockVersion === nyMockVersion;
-  const [topic, setTopic] = useState("all");
   const topics = profile && book.nyPractice?.[profile.track];
+  const restored = profile && saved.practiceTopic?.grade === profile.grade ? saved.practiceTopic.topic : undefined;
+  const topic = restored && (restored === "chapters" || topics?.some(q =>
+    restored === "math" ? q.math : String(q.section) === restored)) ? restored : "all";
+  const practiceFocusLabel = topic === "math" ? "Calculations only" : profile?.topics[Number(topic)]?.area;
+  function setTopic(next: string) {
+    save({
+      practiceTopic: profile && next !== "all" ? { grade: profile.grade, topic: next } : undefined,
+      calculationModule: undefined,
+    });
+  }
   const focused = topics?.filter(q => topic === "all" || (topic === "math" ? q.math : String(q.section) === topic));
   const practiceFocus = page === "practice" && focused?.length ? new Set(focused.map(q => q.id)) : undefined;
   function chooseGrade(grade: string) {
@@ -270,8 +280,62 @@ function Workspace({ binding, book, deny, learner, profile, treatment, outline, 
     changePage("practice");
   }
   const mockGuidance = page === "mock" && editionMockGuidance(path.code, path.stream);
+  const gradeLabel = profile ? "Grade " + profile.grade : page === "mock" ? (sd ?? treatment ?? outline)?.label : undefined;
+  const gradeSelector = ny && (
+    <label>{page === "mock" ? "New York practice exam" : "New York practice grade"}
+      <select value={profile?.grade ?? ""} onChange={e => chooseGrade(e.target.value)}>
+        <option value="">General {path.stream} practice</option>
+        {nyGradeGroups(stream).map(group => <optgroup key={group.label} label={group.label}>
+          {group.grades.map(g => <option value={g.grade} key={g.grade}>Grade {g.grade} · {group.label}</option>)}
+        </optgroup>)}
+      </select>
+    </label>
+  );
+  const invalidGradeNotice = ny && new URLSearchParams(search).has("grade") && !profile &&
+    <p role="alert">That grade is unavailable. Choose your approved grade{page === "practice" ? " in Practice options" : " above"}.</p>;
+  const practiceFilters = ny && <div className="ww-practice-filters">
+    {gradeSelector}
+    {topics?.length && profile ? <label>Practice focus
+      <select value={topic} onChange={e => setTopic(e.target.value)}>
+        <option value="all">All grade topics ({topics.length})</option>
+        {profile.topics.map(({ area }, i) => <option value={i} key={area}>
+          {area} ({topics.filter(q => q.section === i).length})
+        </option>)}
+        <option value="math">Calculations only ({topics.filter(q => q.math).length})</option>
+        <option value="chapters">Browse all chapters, including New York rules</option>
+      </select>
+    </label> : null}
+    {profile && <NYPracticeLink selection={nySelection(stream, profile.grade)!} />}
+  </div>;
+  const practiceLinks = learner && !saved.seen.length &&
+    <button type="button" onClick={() => changePage("home")}>Explore {path.state} study notes</button>;
+  const courseInfo = (page === "home" || (page === "mock" && !hasGrades && !profile)) && <div className="ww-benchmark">
+    <strong>About this exam</strong>
+    {mockGuidance && <p>{mockGuidance}</p>}
+    <p>Technical chapters are shared across states. The local chapter covers credential scope.{" "}
+      {mockFormat === undefined && "Echelon’s general mock has 100 questions, a three-hour timer and a 70% target. "}
+      Check the issuer’s rules for your exam.</p>
+    {path.code === "WA" && path.stream === "collection" && <p>
+      Washington’s voluntary WWCPA collection program requires at least 70% on each required module.
+      Specialist IV also includes an oral exam. Your combined practice score does not assess those requirements.{" "}
+      <a href="https://www.wastewatercpa.com/application.html" target="_blank" rel="noopener noreferrer">Check the WWCPA requirements ↗</a>
+    </p>}
+    {learner && <p>Practice, cards and game progress stay in this browser until you sign out or clear site data. Keep this tab open for your timed mock and its review.</p>}
+    {page === "home" && <details><summary>Chapter references</summary>
+      {book.references.map(r => <section key={r.area}>
+        <h3>{book.lessons.find(l => l.area === r.area)?.title}</h3>
+        {r.sources.map(s => <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer">{s.title} ↗</a>)}
+      </section>)}</details>}
+  </div>;
   const renderTools = (current: SignedSession, gradeWarning?: string) =>
-    <CourseSuiteHost binding={binding} mockFormat={mockFormat} session={{ ...current, practiceFocus, practiceArea }} page={page} onPage={changePage}
+    <CourseSuiteHost
+      navigation={{
+        title: path.title, region: gradeLabel ? path.state + " · " + gradeLabel : path.state,
+        name: path.stream === "treatment" ? "Wastewater Treatment" : "Wastewater Collection",
+        mark: <Waves size={22} aria-hidden="true" />, links,
+      }}
+      binding={binding} mockFormat={mockFormat} page={page} onPage={changePage}
+      session={{ ...current, practiceFocus, practiceFocusLabel, practiceFilters, practiceLinks, practiceArea }}
       renderVisual={area => <>
         <a className="inline-flex min-h-11 items-center font-semibold text-blue-800 underline"
           href={labLink(labContext, { us: true, course: wastewaterProductKey(path.stream),
@@ -281,7 +345,7 @@ function Workspace({ binding, book, deny, learner, profile, treatment, outline, 
         </a>
         {area === "1"
         ? <aside className="ww-benchmark" aria-label="Local guidance">
-            <strong>Independent exam guidance and field practice</strong>
+            <strong>{path.state} exam requirements</strong>
             <p>Check the current credential and exam requirements before applying. The issuing authority’s published requirements always take priority.</p>
             <details><summary>Check {path.state} sources</summary>
               {book.references.find(r => r.area === area)?.sources.map(s =>
@@ -297,33 +361,20 @@ function Workspace({ binding, book, deny, learner, profile, treatment, outline, 
       notice={<>
         {warning && <p role="status">{warning}</p>}
         {gradeWarning && <p role="status">{gradeWarning}</p>}
-        {page === "mock" && path.code === "NH" && path.stream === "treatment" && !current.saved.mock && book.nhWritten?.length
+        {page === "practice" && invalidGradeNotice}
+        {page === "home" && courseInfo}
+      </>}
+      mockSettings={page === "mock" && <>
+        {courseInfo}
+        {path.code === "NH" && path.stream === "treatment" && !current.saved.mock && book.nhWritten?.length
           ? <NewHampshireWritten sets={book.nhWritten} /> : null}
-        {hasGrades && page === "mock" && <RegionalSettings path={path} selected={sd ?? treatment ?? outline}
+        {hasGrades && <RegionalSettings path={path} selected={sd ?? treatment ?? outline}
           choose={chooseGrade} invalid={invalid} ready={path.code === "SD" ? book.sdMockVersion === sdMockVersion
             : hasOutline ? book.outlineMockVersion === outlineMockVersion : book.treatmentMockVersion === treatmentMockVersion} />}
-        {ny && (page === "mock" || page === "practice") && <section className="ww-benchmark ww-mock-settings" aria-label="New York study settings">
-          <label>{page === "mock" ? "New York practice exam" : "New York practice grade"}
-            <select value={profile?.grade ?? ""} onChange={e => chooseGrade(e.target.value)}>
-              <option value="">General {path.stream} practice</option>
-              {nyGradeGroups(stream).map(group => <optgroup key={group.label} label={group.label}>
-                {group.grades.map(g => <option value={g.grade} key={g.grade}>Grade {g.grade} · {group.label}</option>)}
-              </optgroup>)}
-            </select>
-          </label>
-          {new URLSearchParams(search).has("grade") && !profile && <p role="alert">That grade is unavailable. Choose your approved grade above.</p>}
-          {page === "practice" && profile && <NYPracticeLink selection={nySelection(stream, profile.grade)!} />}
-          {page === "practice" && topics?.length && profile ? <label>Practice focus
-            <select value={topic} onChange={e => setTopic(e.target.value)}>
-              <option value="all">All grade topics ({topics.length})</option>
-              {profile.topics.map(({ area }, i) => <option value={i} key={area}>
-                {area} ({topics.filter(q => q.section === i).length})
-              </option>)}
-              <option value="math">Calculations only ({topics.filter(q => q.math).length})</option>
-              <option value="chapters">Browse all chapters, including New York rules</option>
-            </select>
-          </label> : null}
-          {page === "mock" && profile && <>
+        {ny && <section className="ww-benchmark ww-mock-settings" aria-label="New York study settings">
+          {gradeSelector}
+          {invalidGradeNotice}
+          {profile && <>
             <p><strong>Grade {profile.grade} · {profile.math} calculations in 100 {profile.unscored ? "scored " : ""}questions</strong></p>
             <p>The scored questions follow the topic counts in the WPI study outline linked by NYWEA.
               {path.stream === "collection" ? " Collection certification is voluntary." : " Keep the A suffix for activated sludge."}
@@ -333,30 +384,8 @@ function Workspace({ binding, book, deny, learner, profile, treatment, outline, 
               <a href={nyGrade(stream, profile.grade)?.outline} target="_blank" rel="noopener noreferrer">Read the Grade {profile.grade} reference (PDF)</a>
             </details>
           </>}
-          {page === "mock" && <p>Each grade has a separate attempt in this tab. Switching grades keeps the timer running.</p>}
+          <p>Each grade has a separate attempt in this tab. Switching grades keeps the timer running.</p>
         </section>}
-        {learner && page === "practice" && !saved.seen.length && <p className="ww-intro">
-          Confirm an answer for feedback and AI Tutor.{" "}
-          <button type="button" onClick={() => changePage("home")}>Explore {path.state} study notes</button>
-        </p>}
-        {(page === "home" || (page === "mock" && !hasGrades && !profile)) && <div className="ww-benchmark">
-          <strong>Independent operator preparation</strong>
-          {mockGuidance && <p>{mockGuidance}</p>}
-          <p>Technical chapters are shared across states. The local chapter covers credential scope.{" "}
-            {mockFormat === undefined && "Echelon’s general mock has 100 questions, a three-hour timer and a 70% target. "}
-            Check the issuer’s rules for your exam.</p>
-          {path.code === "WA" && path.stream === "collection" && <p>
-            Washington’s voluntary WWCPA collection program requires at least 70% on each required module.
-            Specialist IV also includes an oral exam. Your combined practice score does not assess those requirements.{" "}
-            <a href="https://www.wastewatercpa.com/application.html" target="_blank" rel="noopener noreferrer">Check the WWCPA requirements ↗</a>
-          </p>}
-          {learner && <p>Practice, cards and game progress stay in this browser until you sign out or clear site data. Keep this tab open for your timed mock and its review.</p>}
-          {page === "home" && <details><summary>Chapter references</summary>
-            {book.references.map(r => <section key={r.area}>
-              <h3>{book.lessons.find(l => l.area === r.area)?.title}</h3>
-              {r.sources.map(s => <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer">{s.title} ↗</a>)}
-            </section>)}</details>}
-        </div>}
       </>}
     />;
   const gradeSlot = mockFormat && page === "mock"
@@ -472,15 +501,16 @@ function Edition({ path, reviewOwner }: { path: WastewaterPath; reviewOwner?: st
       document.removeEventListener("visibilitychange", visibility);
     };
   }, [api, reviewOwner, path, epoch]);
-  return <>
-    <nav className="ww-review-links" aria-label="Course navigation">
+  const links = <nav className="ww-review-links" aria-label="Course navigation">
       {reviewOwner ? <Link href={wastewaterReviewRoot}>← All editions</Link>
-        : <Link href={openHref(path.stream, undefined, studyTab(search))}>← Change state</Link>}
-      <Link href={`/us/courses?${guide}${reviewOwner ? "" : "#free-study"}`}>Free guide ↗</Link>
-      {reviewOwner ? <span>Private review</span> : <Link href="/account">My account</Link>}
-    </nav>
+        : <Link href={openHref(path.stream, undefined, studyTab(search))}>Change state</Link>}
+      <Link href={`/us/courses?${guide}${reviewOwner ? "" : "#free-study"}`}>Free guide</Link>
+      {reviewOwner && <span>Private review</span>}
+    </nav>;
+  return <>
+    {(!access || typeof access === "string") && links}
     {!access ? <p className="ww-directory" role="status">Verifying access to {path.title}…</p>
-      : typeof access !== "string" ? <Study key={access.scope.owner} api={api} learner={!reviewOwner}
+      : typeof access !== "string" ? <Study links={links} key={access.scope.owner} api={api} learner={!reviewOwner}
         profile={access.book.nyMockVersion === nyMockVersion ? profile : undefined}
         outline={access.book.outlineMockVersion === outlineMockVersion ? outline : undefined}
         treatment={access.book.treatmentMockVersion === treatmentMockVersion ? treatment : undefined} {...access} />

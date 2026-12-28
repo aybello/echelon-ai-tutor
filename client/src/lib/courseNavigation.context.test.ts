@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getAllCourses, resolveCourseKey } from "@shared/courseRegistry";
 import * as courseRegistry from "@shared/courseRegistry";
+import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 import { courseProvinceHref } from "@shared/funnelNavigation";
 import { nyGradePaths, nyPracticeHref } from "@shared/nyGradePractice";
 import { nyStudyPageHref } from "@shared/nyStudyPages";
@@ -32,6 +33,8 @@ vi.mock("wouter", () => ({
 }));
 
 import SiteNav from "../components/SiteNav";
+import { CourseTabs } from "../components/MachinistCoursePresentation";
+import { courseSuiteRegistry, courseSuiteTabs } from "@shared/courseSuite";
 import FormulasUsClass1 from "../pages/FormulasUsClass1";
 import FormulasUsTexasClassD from "../pages/FormulasUsTexasClassD";
 import UsFormulaSheet from "../pages/UsFormulaSheet";
@@ -59,6 +62,43 @@ const renderNav = (currentPath: string) => renderToStaticMarkup(createElement(Si
 
 const sharedCourses = getAllCourses().filter(course => course.isActive && course.formulaPath &&
   getAllCourses().some(other => other.isActive && other.courseKey !== course.courseKey && other.formulaPath === course.formulaPath));
+
+describe("shared course toolbar", () => {
+  const tools = ["practice", "mock", "flashcards"];
+  function checkToolbar(html: string, active: string, context: string) {
+    const mobile = html.slice(html.indexOf('class="echelon-course-tabs-mobile"'));
+    expect(html.match(/class="echelon-course-bar(?: |")/g), context).toHaveLength(1);
+    for (const markup of [html.slice(0, html.length - mobile.length), mobile]) {
+      expect([...markup.matchAll(/data-tool="([^"]+)"/g)].slice(0, 3).map(item => item[1]), context).toEqual(tools);
+      expect([...markup.matchAll(/aria-current="page" data-tool="([^"]+)"/g)].map(item => item[1]), context).toEqual([active]);
+    }
+  }
+
+  it("keeps every active routed exam on the same desktop and phone study controls", () => {
+    for (const course of getAllCourses().filter(c => c.isActive && !courseRegistry.wastewaterStreamForProduct(c.courseKey))) {
+      const tabs = getCourseWorkspaceTabs(course).filter(tab => tools.includes(tab.kind));
+      expect(tabs.map(t => t.kind), course.courseKey).toEqual(tools);
+      for (const tab of tabs) {
+        const { pathname, search } = new URL(tab.href, "https://echelon.invalid");
+        state.search = search.slice(1);
+        expect(getCourseForPath(pathname, search)?.courseKey, tab.href).toBe(course.courseKey);
+        checkToolbar(renderNav(pathname), tab.kind, tab.href);
+      }
+    }
+  });
+
+  it("keeps signed wastewater editions and 429A on those same controls", () => {
+    for (const course of courseSuiteRegistry.definitions) {
+      for (const page of ["practice", "mock", "flashcards"] as const) {
+        const html = renderToStaticMarkup(createElement(CourseTabs, {
+          tabs: courseSuiteTabs(course.locale), page, onChange: () => {},
+          identity: { region: course.access.label, name: course.displayName, mark: null },
+        }));
+        checkToolbar(html, page, course.key);
+      }
+    }
+  });
+});
 
 describe("game access from the study workspace", () => {
   it("resolves every available Games tab back to its exact course and marks it current", () => {
@@ -337,20 +377,26 @@ describe("exact state-course badges", () => {
     ["abc-wastewater-treatment", "Multi-State Wastewater Treatment (WPI/ABC)"],
     ["abc-wastewater-collection", "Multi-State Wastewater Collection (WPI/ABC)"],
   ])("keeps the full program name when %s has no state prefix", (key, name) => {
-    expect(renderNav(resolveCourseKey(key)!.quizPath)).toContain(`<small>${name}</small>`);
+    const html = renderNav(resolveCourseKey(key)!.quizPath);
+    expect(html).toContain(`title="${name}"`);
+    expect(html).toContain(`<small>United States · US units</small><span>${name}</span>`);
   });
 
   it.each([
-    ["us-texas-class-d-water", "Texas / Class D Water"],
-    ["fl-water-distribution-l3", "Florida / Water Distribution Level 3"],
-    ["pa-class-e-water-distribution", "Pennsylvania / Class E Water Distribution"],
-    ["pa-wastewater-collection-e4", "Pennsylvania / Wastewater Collection (Class E, Subclass 4)"],
-  ])("labels %s from its own metadata, not a different query state", (key, label) => {
+    ["us-texas-class-d-water", "Texas / Class D Water", "Texas", "Class D Water"],
+    ["fl-water-distribution-l3", "Florida / Water Distribution Level 3", "Florida · Level 3", "Water Distribution"],
+    ["pa-class-e-water-distribution", "Pennsylvania / Class E Water Distribution", "Pennsylvania", "Class E Water Distribution"],
+    ["pa-wastewater-collection-e4", "Pennsylvania / Wastewater Collection (Class E, Subclass 4)", "Pennsylvania", "Wastewater Collection (Class E, Subclass 4)"],
+    ["ca-water-distribution-d1", "California / Water Distribution Grade D1", "California · Grade D1", "Water Distribution"],
+    ["ca-wastewater-treatment-iv", "California / Wastewater Treatment Operator, Grade IV", "California · Grade IV", "Wastewater Treatment Operator"],
+  ])("labels %s from its own metadata, not a different query state", (key, label, region, program) => {
     state.search = "country=US&state=CA";
     const course = resolveCourseKey(key)!;
     for (const path of [course.quizPath, course.mockExamPath, course.flashcardPath!]) {
       const html = renderNav(path);
-      expect(html).toContain(`<small>${label}</small>`);
+      expect(html).toContain(`title="${label}"`);
+      const units = path === course.quizPath && statePracticeBank(key) ? " · US units" : "";
+      expect(html).toContain(`<small>${region}${units}</small><span>${program}</span>`);
       if (key !== "us-texas-class-d-water") expect(html).not.toContain("Texas / Class D Water");
     }
   });

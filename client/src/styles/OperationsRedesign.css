@@ -1144,67 +1144,6 @@
   font-family: "Source Sans 3", "Source Sans Pro", Arial, sans-serif;
 }
 
-.ops-ceu-workspace .ceu-course-context {
-  background: var(--ops-deep-navy);
-  border-bottom-color: rgba(255, 255, 255, 0.14);
-  box-shadow: 0 5px 14px rgba(11, 29, 48, 0.13);
-}
-
-.ops-ceu-workspace .ceu-course-context-inner {
-  min-height: 64px;
-  width: min(1360px, calc(100% - 56px));
-}
-
-.ops-ceu-workspace .ceu-course-context-identity span,
-.ops-ceu-workspace .ceu-course-context-identity small {
-  color: #B4D4FF;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 0.07em;
-}
-
-.ops-ceu-workspace .ceu-course-context-identity strong {
-  font-family: Manrope, Arial, sans-serif;
-  font-size: 13px;
-}
-
-.ops-ceu-workspace .ceu-course-context-tabs {
-  gap: 4px;
-}
-
-.ops-ceu-workspace .ceu-course-context-tabs button {
-  border-radius: var(--ops-radius-tight);
-  color: #B9CBD5;
-  font-family: "Source Sans 3", "Source Sans Pro", Arial, sans-serif;
-  min-height: 36px;
-}
-
-.ops-ceu-workspace .ceu-course-context-tabs button.is-active {
-  background: var(--ops-teal);
-  box-shadow: none;
-}
-
-.ops-ceu-workspace .ceu-course-context-tabs button:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.ops-ceu-workspace .ceu-course-context-actions .ceu-save-status {
-  color: #A6E5DD;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
-  font-size: 10px;
-}
-
-.ops-ceu-workspace .ceu-exit-button {
-  border-color: rgba(176, 223, 217, 0.55);
-  border-radius: var(--ops-radius-tight);
-  color: #E8FAF7;
-}
-
-.ops-ceu-workspace .ceu-exit-button:hover {
-  background: rgba(23, 87, 184, 0.28);
-}
-
 .ops-ceu-workspace .ceu-primary-button,
 .ops-ceu-workspace .ceu-secondary-button,
 .ops-ceu-workspace .ceu-back-button {
@@ -1998,7 +1937,6 @@
     margin-top: 12px;
   }
 
-  .ops-ceu-workspace .ceu-course-context-inner,
   .ops-ceu-workspace .ceu-overview-shell,
   .ops-ceu-workspace .ceu-exam-shell {
     width: min(100% - 36px, 100%);

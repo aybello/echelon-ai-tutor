@@ -139,7 +139,7 @@ export function getCourseWorkspaceTabs(course: CourseEntry): CourseWorkspaceTab[
 }
 
 /** Keep the highest-frequency study actions visible on narrow screens. */
-export function getMobileWorkspaceTabs(tabs: CourseWorkspaceTab[]) {
+export function getMobileWorkspaceTabs<T extends Pick<CourseWorkspaceTab, "kind">>(tabs: readonly T[]) {
   return {
     primaryTabs: tabs.filter((tab) => MOBILE_PRIMARY_TOOL_KINDS.includes(tab.kind)),
     secondaryTabs: tabs.filter((tab) => !MOBILE_PRIMARY_TOOL_KINDS.includes(tab.kind)),

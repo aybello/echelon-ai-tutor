@@ -36,7 +36,7 @@ beforeAll(async () => {
     plugins: [{
       name: "isolated-course-practice",
       setup(builder) {
-        builder.onResolve({ filter: /^(wouter|@\/lib\/trpc|@\/hooks\/usePageMeta)$/ }, args => ({ path: args.path, namespace: "mock" }));
+        builder.onResolve({ filter: /^(wouter|@\/lib\/trpc|@\/hooks\/usePageMeta|@\/components\/SiteNav)$/ }, args => ({ path: args.path, namespace: "mock" }));
         builder.onLoad({ filter: /.*/, namespace: "mock" }, args => {
           const modules: Record<string, string> = {
             wouter: `
@@ -50,6 +50,7 @@ beforeAll(async () => {
               export const useSearch = () => useSyncExternalStore(subscribe,snapshot).search;
               export const Link = ({href,children,...props}) => React.createElement('a',{href,...props},children);
             `,
+            "@/components/SiteNav": `export default () => null;`,
             "@/hooks/usePageMeta": `export const usePageMeta = () => {};`,
             "@/lib/trpc": `
               import { useMutation, useQuery } from '@tanstack/react-query';
@@ -634,7 +635,7 @@ describe("CourseInteractiveLearning isolated browser", () => {
     ["us-class1-water", "us-class1-water", "US Class I Water Treatment", "US"],
   ])("requests the canonical course session for %s and renders only its returned content", async (course, bank, title, label) => {
     await withCourse(course, { [bank]: response(label), "class1-water": response("Other") }, async page => {
-      await heading(page, title).waitFor();
+      await heading(page, `Practice games · ${title}`).waitFor();
       await page.getByText(`Synthetic ${label} question?`, { exact: false }).first().waitFor();
       const requested = await calls(page);
       expect(requested.length).toBeGreaterThan(0);
@@ -704,7 +705,7 @@ describe("CourseInteractiveLearning isolated browser", () => {
 
   it("does not query the bank for the 309A beta", async () => {
     await withCourse("electrician-309a", {}, async page => {
-      await heading(page, "Ontario 309A Construction Electrician").waitFor();
+      await heading(page, "Practice games · Ontario 309A Construction Electrician").waitFor();
       await page.getByText(/interactive practice is not available for the 309A beta/i).waitFor();
       expect(await calls(page)).toEqual([]);
       expect(await contentCalls(page)).toEqual([]);

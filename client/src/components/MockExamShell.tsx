@@ -1,5 +1,6 @@
 import type { QuebecWastewaterProfileId } from "@shared/quebecWastewater";
 import type { QuebecStudyKey } from "@shared/quebecStudyBanks";
+import { MockIntroCard, MockExamStats } from "./MockIntroCard";
 import { bankMockGuidance } from "@/lib/usMockGuidance";
 import { californiaPracticeScoring } from "@/lib/usWastewaterScope";
 import { usesStateMockAccess } from "@shared/stateMockAccess";
@@ -1370,14 +1371,7 @@ function MockExamWorkspace({
       >
         <div className="study-mock-workspace learning-redesign" style={{ minHeight: "100vh" }}>
           <SiteNav currentPath={currentPath} />
-          <div style={{ maxWidth: 600, margin: "0 auto", padding: "48px 20px 80px" }}>
-            <div className="mes-intro-card" style={{ background: "#fff", borderRadius: 20, padding: "40px 36px", boxShadow: "0 4px 24px rgba(0,0,0,0.08)", textAlign: "center" }}>
-              {/* Icon + badge */}
-              <div style={{ width: 72, height: 72, borderRadius: 20, background: `linear-gradient(135deg, ${accentColor}, ${accentColor2})`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 32, margin: "0 auto 16px" }}>📝</div>
-              <div style={{ display: "inline-block", padding: "4px 14px", borderRadius: 20, background: `${accentColor}18`, color: accentColor, fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", marginBottom: 12 }}>
-                {badge}
-              </div>
-              <h1 style={{ fontSize: 24, fontWeight: 900, color: "#0F172A", margin: "0 0 8px" }}>{title}</h1>
+          <MockIntroCard title={title} badge={badge} accentColor={accentColor} accentColor2={accentColor2}>
               {qcProfile && <p className="mb-4 text-sm"><Link className="font-semibold text-blue-800 underline" href={currentPath}>Changer de parcours</Link></p>}
               {municipal ? gradeChoice("intro") : region === "HI" ? <p className="mb-5 text-sm leading-relaxed text-slate-600">
                 Hawaii allows three hours for 110 questions. This practice exam follows the WPI scoring model
@@ -1388,7 +1382,7 @@ function MockExamWorkspace({
                 The topic counts follow the WPI outline for your Missouri grade.
                 Use the three-hour timer and 70% target for practice. Check your exam instructions for official requirements.
               </p> : localPractice ? <p style={{ fontSize: 14, color: "#475569", margin: "0 0 24px", lineHeight: 1.6 }}>
-                {localPractice.name} · Independent practice. {governedClassIV
+                {localPractice.name} · {governedClassIV
                   ? "This mock uses the 2025 WPI outline for 100 scored questions. Your state’s linked study guide uses an earlier outline."
                   : <>The targets below follow the {localPractice.edition} outline for 100 scored questions.
                     {localPractice.combinesEquipment && " Equipment evaluation and operation are grouped together."}
@@ -1449,9 +1443,7 @@ function MockExamWorkspace({
 
               {practiceScoring && <p style={{ fontSize: 14, lineHeight: 1.6, color: "#334155", marginBottom: 16 }}>{practiceScoring}</p>}
 
-              {/* Stats grid */}
-              <div className="mes-stats-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 28 }}>
-                {[
+              <MockExamStats items={[
                   { icon: "📝", label: t("mock.intro.statQuestions"), value: california || municipalGrade === "TX-MIX" || productKeyProp === "de-wastewater-treatment" ? `${EXAM_QUESTIONS} items` : t("mock.intro.statQuestionsValue", { count: EXAM_QUESTIONS }) },
                   { icon: "⏱️", label: t("mock.intro.statTimeLimit"), value: california ? `${Math.floor(EXAM_DURATION / 3600)} h${EXAM_DURATION % 3600 ? " " + EXAM_DURATION % 3600 / 60 + " min" : ""}`
                     : t(EXAM_DURATION >= 7200 ? "mock.intro.statHours" : "mock.intro.statHour", { count: examHours(EXAM_DURATION) }) },
@@ -1460,14 +1452,7 @@ function MockExamWorkspace({
                   locale === "en" && (municipal || (!moduleCount && !Object.keys(moduleTargets).length))
                     ? { icon: "📊", label: "Scored questions", value: scoredQuestions }
                     : { icon: "📊", label: t("mock.intro.statModules"), value: t("mock.intro.statModulesValue", { count: localPractice ? Object.keys(moduleTargets).length : moduleCount ?? Object.keys(moduleTargets).length }) },
-                ].map(({ icon, label, value }) => (
-                  <div key={label} style={{ padding: "14px 16px", borderRadius: 12, background: "#F8FAFC", border: "1px solid #E2E8F0" }}>
-                    <div style={{ fontSize: 20, marginBottom: 4 }}>{icon}</div>
-                    <div style={{ fontSize: 10, color: "#5B6B82", fontWeight: 600, marginBottom: 2 }}>{label}</div>
-                    <div style={{ fontSize: 14, fontWeight: 800, color: "#0F172A" }}>{value}</div>
-                  </div>
-                ))}
-              </div>
+              ]} />
 
               {/* Module distribution */}
               {Object.keys(moduleTargets).length > 0 && <div style={{ background: "#F8FAFC", borderRadius: 12, padding: "14px 16px", marginBottom: 28, textAlign: "left" }}>
@@ -1515,8 +1500,7 @@ function MockExamWorkspace({
                   {t("mock.intro.backTo", { label: practiceLabel })}
                 </Link>
               </div>
-            </div>
-          </div>
+          </MockIntroCard>
         </div>
       </PurchaseGate>
       </>

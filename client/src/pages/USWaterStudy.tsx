@@ -20,7 +20,7 @@ export default function USWaterStudy({ route }: { route: WaterPracticeRoute }) {
   const course = selectedUSCatalogueCourse(usCatalogueCourses(state, route.stream), route.courseKey);
   const product = course && usCatalogueProduct(course);
   const practice = course && usCourseHref(course, "practice", state.code);
-  usePageMeta({ title: lesson.title + " | Independent practice", description: lesson.summary, path: waterPracticeHref(route), noindex: true });
+  usePageMeta({ title: lesson.title + " | Practice", description: lesson.summary, path: waterPracticeHref(route), noindex: true });
   const search = useSearch();
   const index = readGuidePractice(search);
   const selected = index && lesson.units[index - 1];

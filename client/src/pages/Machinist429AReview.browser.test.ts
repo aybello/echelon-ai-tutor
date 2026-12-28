@@ -20,7 +20,10 @@ async function fixture(fn:(p:Page)=>Promise<void>,role='admin',width=390){
   const w=window as any;w.__user=role==='none'?null:{id:1,role};w.__calls=[];
   const question=(id:string,area:string)=>({id,area,task:1,topic:'Synthetic layout check',stem:'Which synthetic reading is within the specified tolerance?',options:['First reading','Second reading','Third reading','Fourth reading']});
   const lessons=[...'ABCDEFGH'].map(area=>({area,title:'Trade lesson '+area,objectives:['Read the drawing'],lesson:['A synthetic lesson paragraph.'],workedExample:'Compare the specified limits.',takeaway:'Check the datum.'}));
-  const practice=Array.from({length:115},(_,i)=>question('p-'+i,'ABCDEFGH'[i%8]));const mock=Array.from({length:135},(_,i)=>question('m-'+i,'ABCDEFGH'[i%8]));let submitted:any=null;
+  const practice=Array.from({length:115},(_,i)=>({
+    ...question('p-'+i,'ABCDEFGH'[i%8]), difficulty:'medium', isCalculation:false,
+  }));
+  const mock=Array.from({length:135},(_,i)=>question('m-'+i,'ABCDEFGH'[i%8]));let submitted:any=null;
   const active=()=>{
     // Use one clock reading. A tick between calls would exceed the four-hour limit.
     const now=Date.now();
@@ -63,7 +66,12 @@ describe('private machinist actual React browser',()=>{
  });});
 
  it('allows administrator practice choices to be revised after grading',async()=>{await fixture(async p=>{
-  await p.getByRole('button',{name:'Open section practice',exact:true}).click();await p.getByRole('radio').first().check();await p.getByRole('button',{name:'Check practice answer',exact:true}).click();await p.getByText('Answer:',{exact:false}).last().waitFor();expect(await p.getByRole('radio').nth(1).isEnabled()).toBe(true);
+  await p.getByRole('button',{name:'Open section practice',exact:true}).click();
+  expect(await p.locator('.practice-level:visible').getAttribute('data-level')).toBe('medium');
+  await p.getByRole('radio').first().check();
+  await p.getByRole('button',{name:'Check practice answer',exact:true}).click();
+  await p.getByText('Answer:',{exact:false}).last().waitFor();
+  expect(await p.getByRole('radio').nth(1).isEnabled()).toBe(true);
  });});
 
 });

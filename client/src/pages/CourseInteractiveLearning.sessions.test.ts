@@ -25,7 +25,7 @@ beforeAll(async () => {
       root.render(<QueryClientProvider client={window.__client}><Course /></QueryClientProvider>);
     ` },
     plugins: [{ name: "synthetic-session-transport", setup(builder) {
-      builder.onResolve({ filter: /^(wouter|@\/lib\/trpc|@\/hooks\/usePageMeta)$/ }, args => ({ path: args.path, namespace: "fixture" }));
+      builder.onResolve({ filter: /^(wouter|@\/lib\/trpc|@\/hooks\/usePageMeta|@\/components\/SiteNav)$/ }, args => ({ path: args.path, namespace: "fixture" }));
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, args => ({ loader: "js", resolveDir: process.cwd(), contents: {
         wouter: `import React,{useSyncExternalStore} from 'react';
           const listeners=new Set();const subscribe=f=>{listeners.add(f);return()=>listeners.delete(f)};const snapshot=()=>window.__route;
@@ -33,6 +33,7 @@ beforeAll(async () => {
           export const useRoute=()=>[true,{courseKey:useSyncExternalStore(subscribe,snapshot).course}];
           export const useLocation=()=>['/courses/'+useSyncExternalStore(subscribe,snapshot).course+'/interactive',()=>{}];
           export const useSearch=()=>'';export const Link=({children,...props})=>React.createElement('a',props,children);`,
+        "@/components/SiteNav": `export default () => null;`,
         "@/hooks/usePageMeta": `export const usePageMeta=()=>{};`,
         "@/lib/trpc": `import {useMutation,useQuery,useQueryClient} from '@tanstack/react-query';
           import {getQueryKey} from '@trpc/react-query';

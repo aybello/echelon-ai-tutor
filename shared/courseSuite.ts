@@ -107,6 +107,7 @@ export function workedExampleSteps(text: string): { problem: string; steps: stri
 }
 export type Flashcard = { id: string; area: string; front: string; back: string };
 // No answer, selection, explanation, ticket or receipt on the prompt contract.
+export type SuitePracticePrompt = SuitePrompt & { difficulty?: "easy" | "medium" | "hard"; isCalculation?: boolean };
 export type SuitePrompt = { id: string; area: string; stem: string; options: readonly string[]; topic?: string; task?: string | number };
 export type MatchPair = { id: string; area: string; prompt: string; answer: string };
 export type MatchRound = { number: number; pairs: MatchPair[] };
@@ -162,7 +163,7 @@ function studyFieldsComplete(l: StudyLesson) {
     && (table === undefined || (nonblank(table.title) && Array.isArray(table.columns) && table.columns.length > 0
       && Array.isArray(table.rows) && table.rows.length > 0 && table.rows.every(r => Array.isArray(r) && r.length === table.columns.length && r.every(nonblank))));
 }
-export function prepareCourseStudy(def: CourseSuiteDefinition, practice: readonly SuitePrompt[], lessons: readonly StudyLesson[], cards: readonly Flashcard[]) {
+export function prepareCourseStudy(def: CourseSuiteDefinition, practice: readonly SuitePracticePrompt[], lessons: readonly StudyLesson[], cards: readonly Flashcard[]) {
   checkPool(def, practice, 'practice');
   requireValue(Array.isArray(lessons) && lessons.length === def.sections.length, 'missing section lessons');
   const sections = new Set(def.sections), linked = new Set<string>();
