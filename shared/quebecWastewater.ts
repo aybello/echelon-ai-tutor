@@ -1,7 +1,7 @@
 /** Draft practice formats only. This module grants neither registration nor access.
  * Keep question content, answer keys and the eventual issued form on the server. */
-import ow1 from "../content/qc-banks/ow1/practice-profiles.json";
-import ow2 from "../content/qc-banks/ow2/practice-profiles.json";
+import ow1 from "../content/qc-banks/ow1/practice-profiles.json" with { type: "json" };
+import ow2 from "../content/qc-banks/ow2/practice-profiles.json" with { type: "json" };
 
 export type QuebecWastewaterProfileId = "acces" | "initial" | "rehaussement";
 
