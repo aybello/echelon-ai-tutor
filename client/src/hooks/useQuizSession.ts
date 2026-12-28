@@ -22,7 +22,7 @@ import { quebecWastewaterBank } from "@shared/quebecWastewater";
 import { legacyQuick10Redirect } from "@/lib/nextStepHref";
 import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
-import { getMarketingAttribution } from "@/lib/marketingAnalytics";
+import { metaPracticeEvent } from "./useMetaPracticeStart";
 import { getAnonymousAnalyticsId } from "@/lib/anonymousAnalytics";
 import { setTrialUnlocked } from "@/components/QuizGate";
 import { useAttemptLogger, type QuizMode } from "@/components/QuizModeBar";
@@ -830,12 +830,8 @@ export function useQuizSession({
   useEffect(() => {
     if (metaPracticeRef.current || history.at(-1)?.selectedOption == null || !canAct()) return;
     metaPracticeRef.current = true;
-    const { metaAd } = getMarketingAttribution();
-    if (!metaAd) return;
-    const visitorId = getAnonymousAnalyticsId();
-    if (visitorId !== "browser-storage-unavailable") {
-      analyticsMutation.mutate({ event: "meta_practice_started", visitorId, metaAd });
-    }
+    const event = metaPracticeEvent();
+    if (event) analyticsMutation.mutate(event);
   }, [analyticsMutation, history, canAct]);
 
   // ── Confirm answer (step 1: lock answer, show explanation) ─────────────────

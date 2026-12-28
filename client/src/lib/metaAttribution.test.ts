@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { matchMetaAd, metaAdMarket } from "../../../shared/metaCampaigns";
+import { matchMetaAd, metaAdCountry, metaAdMarket, usMetaLink, usMetaMarkets } from "../../../shared/metaCampaigns";
+import { US_STATE_NAMES } from "../../../shared/usStateNames";
+import { getStateBySlug } from "../../../shared/usExamRouting";
 import { getMarketingAttribution, paidCheckoutContext } from "./marketingAnalytics";
 
 const tags = [
@@ -94,5 +96,93 @@ describe("bounded Canadian Meta campaign codes", () => {
     setup();
     vi.stubGlobal("sessionStorage", { getItem() { throw Error("disabled"); } });
     expect(paidCheckoutContext()).toEqual({});
+  });
+});
+
+function openUS(target: string) {
+  const url = new URL(usMetaLink(target)!);
+  const browser = setup(url.search);
+  browser.location.pathname = url.pathname;
+  browser.location.origin = url.origin;
+  return browser;
+}
+
+describe("US state and nationwide operator links", () => {
+  it("provides exactly one link for every state and one for nationwide ads", () => {
+    const targets = new Set(usMetaMarkets.map(market => usMetaLink(market.id)));
+    expect(targets.size).toBe(51);
+    expect(targets.has(undefined)).toBe(false);
+    for (const key of ["CA", "US-XX", "US-__proto__", "https://elsewhere.example.test"]) {
+      expect(usMetaLink(key)).toBeUndefined();
+    }
+    expect(usMetaLink("US-NC")).toBe("https://echelonpass.com/us/states/north-carolina?utm_source=meta&utm_medium=paid_social&utm_campaign=us_nc_operators&utm_content=operator_practice");
+  });
+
+  it.each(US_STATE_NAMES)("round trips the reviewed $name state route through checkout", state => {
+    const id = "US-" + state.code;
+    const { location, storage } = openUS(id);
+    expect(location.origin).toBe("https://echelonpass.com");
+    expect(location.pathname).toBe("/us/states/" + state.slug);
+    expect(getStateBySlug(state.slug)?.code).toBe(state.code);
+    location.search += "&fbclid=not-stored";
+    const arrival = getMarketingAttribution();
+    expect(arrival).toMatchObject({ market: "US", region: id, channel: "meta" });
+    expect(metaAdMarket(arrival.metaAd)).toBe(id);
+    expect(metaAdCountry(arrival.metaAd)).toBe("US");
+    location.pathname = "/pricing";
+    location.search = "?country=US&state=TX";
+    expect(paidCheckoutContext()).toMatchObject({
+      analyticsContext: { market: "US", channel: "meta", region: "US-TX", metaAd: arrival.metaAd },
+    });
+    expect(JSON.stringify([...storage])).not.toMatch(/fbclid|not-stored|utm_|echelonpass|operator_practice/);
+  });
+
+  it("keeps nationwide visits distinct from the state selected later", () => {
+    const { location } = openUS("US");
+    expect(location.pathname).toBe("/");
+    expect(getMarketingAttribution().metaAd).toBe("us-national-operators");
+    location.pathname = "/us";
+    expect(getMarketingAttribution().metaAd).toBe("us-national-operators");
+    location.pathname = "/us/states/california";
+    location.search = "";
+    expect(getMarketingAttribution()).toMatchObject({
+      market: "US", region: "US-CA", metaAd: "us-national-operators",
+    });
+  });
+
+  it("does not assign US ads from an ordinary state visit or the wrong public page", () => {
+    const { location } = openUS("US-CA");
+    const valid = { ...location };
+    for (const overrides of [
+      { origin: "https://echeloninstitute.ca" }, { origin: "https://echelonpass.com.example.test" },
+      { pathname: "/account" }, { pathname: "/us/states/new-york" }, { search: "?state=CA" },
+      { search: valid.search.replace("us_ca_operators", "us_zz_operators") },
+      { search: valid.search.replace("paid_social", "organic") },
+      { search: valid.search.replace("operator_practice", "arbitrary") },
+      ...["&utm_source=meta", "&utm_medium=paid_social", "&utm_campaign=us_ca_operators",
+        "&utm_content=operator_practice", "&wbraid=second", "&state=TX", "&state=CA&state=CA",
+        "&province=BC", "&country=CA"].map(suffix => ({ search: valid.search + suffix })),
+    ]) {
+      Object.assign(location, valid, overrides);
+      expect(getMarketingAttribution().metaAd).toBeUndefined();
+    }
+  });
+
+  it("respects opt-outs, replaces the last tagged market and clears it across storefronts", () => {
+    const { location, navigator, storage } = openUS("US-CA");
+    expect(getMarketingAttribution().metaAd).toBe("us-ca-operators");
+    const tx = new URL(usMetaLink("US-TX")!);
+    Object.assign(location, { origin: "https://www.echelonpass.com", pathname: tx.pathname, search: tx.search });
+    expect(getMarketingAttribution().metaAd).toBe("us-tx-operators");
+    location.search = "";
+    navigator.globalPrivacyControl = true;
+    expect(paidCheckoutContext()).toEqual({});
+    expect(storage.size).toBe(0);
+    navigator.globalPrivacyControl = false;
+    expect(getMarketingAttribution().metaAd).toBeUndefined();
+    location.search = tx.search;
+    expect(getMarketingAttribution().metaAd).toBe("us-tx-operators");
+    Object.assign(location, { origin: "https://echeloninstitute.ca", pathname: "/pricing", search: "" });
+    expect(getMarketingAttribution().metaAd).toBeUndefined();
   });
 });

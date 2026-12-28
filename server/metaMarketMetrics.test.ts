@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { metaMarkets } from "../shared/metaCampaigns";
+import { metaMarkets, usMetaMarkets } from "../shared/metaCampaigns";
 import { hashAnalyticsAnonymousId, hashAnalyticsEmail } from "./analytics";
 import { founderSales, reportingWindow } from "./founderMetrics";
 import { checkoutHash } from "./marketingDimensions";
@@ -16,12 +16,12 @@ const browser = hashAnalyticsAnonymousId("browser-a");
 const tag = { channel: "meta", metaAd: "calgary-levels" };
 const zero = { visitors: 0, practiceStarts: 0, signups: 0, orders: 0, revenueCents: 0, newCustomers: 0 };
 
-function activity(eventName: string, metaAd = tag.metaAd): Event {
+function activity(eventName: string, metaAd = tag.metaAd, market?: string): Event {
   return {
     eventName, productKey: null, occurredAt: window.start,
     anonymousHash: eventName === "meta_preview_signup" ? null : browser,
     emailHash: eventName === "meta_preview_signup" ? hashAnalyticsEmail(email) : null,
-    metadata: JSON.stringify({ channel: "meta", metaAd }),
+    metadata: JSON.stringify({ channel: "meta", metaAd, market }),
   };
 }
 
@@ -142,5 +142,70 @@ describe("Canadian Meta campaign markets", () => {
     ], [...orders, usd, foreign]);
     expect(result.metaMarkets).toEqual(metaMarkets.map(market => ({ ...market, ...zero })));
     expect(result.sales.find(row => row.channel === "meta" && row.currency === "usd")).toMatchObject({ orders: 1 });
+  });
+});
+
+describe("US Meta campaign markets", () => {
+  const northCarolina = { market: "US", metaAd: "us-nc-operators" };
+  const national = { market: "US", metaAd: "us-national-operators" };
+  function usOrder(id: number, overrides: Partial<Order> = {}) {
+    return order(id, {
+      currency: "usd", productKey: "ca-water-treatment-t1", receiptSite: "US",
+      receiptState: "CA", province: null, ...overrides,
+    });
+  }
+
+  it("shows only measured targets and counts national, state and Canadian events separately", () => {
+    const events = [
+      activity("meta_landing", national.metaAd, "US"),
+      activity("meta_practice_started", "us-ca-operators", "US"),
+      activity("meta_landing", northCarolina.metaAd, "US"),
+      activity("meta_preview_signup", northCarolina.metaAd, "US"),
+      activity("meta_landing", "calgary-levels", "CA"),
+    ];
+    const result = report([...events, ...events]);
+    expect(result.usMetaMarkets).toEqual([
+      { ...usMetaMarkets[0], ...zero, visitors: 1 },
+      { id: "US-CA", name: "California", ...zero, practiceStarts: 1 },
+      { id: "US-NC", name: "North Carolina", ...zero, visitors: 1, signups: 1 },
+    ]);
+    expect(result.metaMarkets[0]).toEqual({ ...metaMarkets[0], ...zero, visitors: 1 });
+    expect(JSON.stringify(result)).not.toMatch(/[a-f0-9]{64}|us-nc-operators|us-national-operators/);
+  });
+
+  it("attributes a verified USD order to the ad target independently of the study state", () => {
+    const first = usOrder(1);
+    const repeat = usOrder(2, { amountCAD: 5700, status: "expired" });
+    const refund = usOrder(3, { refundedAt: now });
+    const result = report([
+      completed(first, { ...northCarolina, region: "US-CA" }),
+      completed(first, { ...northCarolina, region: "US-CA" }),
+      completed(repeat, national), completed(refund, national),
+    ], [first, { ...first, stripeSessionId: "cs_live_duplicate" }, repeat, refund]);
+    expect(result.usMetaMarkets).toEqual([
+      { ...usMetaMarkets[0], ...zero, orders: 1, revenueCents: 5700 },
+      { id: "US-NC", name: "North Carolina", ...zero, orders: 1, revenueCents: 4900, newCustomers: 1 },
+    ]);
+    expect(result.courses).toMatchObject([{ market: "US", region: "US-CA", currency: "usd", orders: 2 }]);
+    expect(result.metaMarkets).toEqual(metaMarkets.map(market => ({ ...market, ...zero })));
+  });
+
+  it("drops missing, conflicting and cross-country evidence without changing paid channel totals", () => {
+    const usd = [usOrder(1), usOrder(2), usOrder(3), usOrder(4, { receiptSite: "CA" }), usOrder(5)];
+    const cad = [order(6), order(7, { receiptSite: "US" })];
+    const result = report([
+      activity("meta_landing", northCarolina.metaAd), activity("meta_practice_started", national.metaAd, "CA"),
+      activity("meta_preview_signup", tag.metaAd, "US"), activity("meta_landing", "us-zz-operators", "US"),
+      { ...activity("meta_landing", national.metaAd, "US"), occurredAt: window.end },
+      completed(usd[0], { ...northCarolina, market: undefined }),
+      completed(usd[1], { market: "US" }), completed(usd[2], { ...national, market: "CA" }),
+      completed(usd[3], northCarolina), completed(usd[4], national), completed(usd[4], northCarolina),
+      completed(cad[0], { metaAd: national.metaAd }), completed(cad[1], northCarolina),
+    ], [...usd, ...cad]);
+    expect(result.usMetaMarkets).toEqual([]);
+    expect(result.metaMarkets).toEqual(metaMarkets.map(market => ({ ...market, ...zero })));
+    expect(result.sales.filter(row => row.channel === "meta")).toMatchObject([
+      { currency: "cad", orders: 2, sales: 9800 }, { currency: "usd", orders: 5, sales: 24500 },
+    ]);
   });
 });

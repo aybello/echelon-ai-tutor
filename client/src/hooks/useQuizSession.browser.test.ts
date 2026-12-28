@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { chromium, type Browser, type Page } from "@playwright/test";
 import { build } from "esbuild";
+import { usMetaLink } from "../../../shared/metaCampaigns";
 
 let browser: Browser;
 let script: string;
@@ -42,7 +43,7 @@ beforeAll(async () => {
         flushSync(() => window.session.handleTimeUp());
         flushSync(() => window.session.goBack());
       };
-      window.rerender=()=>root.render(<><MarketingPageViewTracker/><App/></>);
+      window.rerender=()=>root.render(<><MarketingPageViewTracker/>{!location.pathname.startsWith("/us/states/") && <App/>}</>);
       window.rerender();
     `,
     },
@@ -98,18 +99,19 @@ beforeAll(async () => {
 afterAll(async () => {
   await browser?.close();
 });
-async function setup(course: string, free = false, search = "", hasAccess = true) {
-  const context = await browser.newContext();
+async function setup(course: string, free = false, search = "", hasAccess = true, origin = "https://practice.echelon.test") {
+  // Exercise the real storefront checks with a synthetic document and no network.
+  const context = await browser.newContext({ offline: true, serviceWorkers: "block" });
   const page = await context.newPage();
   await page.route("**/*", route =>
-    route.request().url().startsWith("https://practice.echelon.test/")
+    route.request().isNavigationRequest() && route.request().url().startsWith(origin + "/")
       ? route.fulfill({
           contentType: "text/html",
           body: '<div id="root"></div>',
         })
       : route.abort("blockedbyclient")
   );
-  await page.goto("https://practice.echelon.test/" + search);
+  await page.goto(origin + "/" + search);
   await page.evaluate(
     ({ course, free, hasAccess }) => {
       Object.assign(window, { course, free, access: { hasAccess } });
@@ -121,6 +123,10 @@ async function setup(course: string, free = false, search = "", hasAccess = true
     { course, free, hasAccess }
   );
   await page.addScriptTag({ content: script });
+  if (search.startsWith("us/states/")) {
+    await expect.poll(() => page.evaluate(() => (window as any).events?.length)).toBeGreaterThan(0);
+    return page;
+  }
   await expect
     .poll(() => page.evaluate(() => (window as any).session.current?.id))
     .toBeTruthy();
@@ -141,7 +147,7 @@ async function action(page: Page, name: string, value?: unknown) {
 }
 it("distinguishes a tagged Ottawa arrival from an answer and carries it to checkout", async () => {
   const page = await setup("class2-ww", false,
-    "class2-ww?province=ON&utm_source=meta&utm_medium=paid_social&utm_campaign=ottawa_wwt2&utm_content=ropec_class2&fbclid=discard", false);
+    "class2-ww?province=ON&utm_source=meta&utm_medium=paid_social&utm_campaign=ottawa_wwt2&utm_content=ropec_class2&fbclid=discard", false, "https://echeloninstitute.ca");
   try {
     const events = () => page.evaluate(() => (window as any).events);
     const landing = (await events()).filter((e: any) => e.event === "meta_landing");
@@ -164,6 +170,36 @@ it("distinguishes a tagged Ottawa arrival from an answer and carries it to check
     });
     expect(checkout.analyticsContext).toMatchObject({ channel: "meta", metaAd: "ottawa-class2" });
     expect(JSON.stringify([checkout, await events()])).not.toContain("discard");
+  } finally { await page.context().close(); }
+});
+
+it("keeps a US state ad through a practice answer and an untagged pricing link", async () => {
+  const url = new URL(usMetaLink("US-NC")!);
+  const page = await setup("nc-water-treatment", false, url.pathname.slice(1) + url.search, false, url.origin);
+  try {
+    const events = () => page.evaluate(() => (window as any).events);
+    const landed = (await events()).filter((e: any) => e.event === "meta_landing");
+    expect(landed).toEqual([{ event: "meta_landing", metaAd: "us-nc-operators", visitorId: expect.any(String) }]);
+    expect(await events()).toContainEqual(expect.objectContaining({
+      event: "marketing_page_viewed", market: "US", region: "US-NC", channel: "meta",
+    }));
+    await page.evaluate(() => {
+      history.pushState({}, "", "/us/practice/nc-water-treatment?country=US&state=NC");
+      (window as any).rerender();
+    });
+    await expect.poll(() => page.evaluate(() => (window as any).session?.current?.id)).toBeTruthy();
+    await action(page, "setSelected", 2);
+    await action(page, "handleConfirm");
+    expect((await events()).filter((e: any) => e.event.startsWith("meta_"))).toEqual([
+      landed[0], { ...landed[0], event: "meta_practice_started" },
+    ]);
+    const checkout = await page.evaluate(() => {
+      history.replaceState({}, "", "/pricing?country=US&state=NC");
+      return (window as any).readCheckout();
+    });
+    expect(checkout.analyticsContext).toMatchObject({
+      channel: "meta", metaAd: "us-nc-operators", market: "US", region: "US-NC",
+    });
   } finally { await page.context().close(); }
 });
 

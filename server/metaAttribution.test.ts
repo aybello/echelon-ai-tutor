@@ -14,7 +14,7 @@ vi.mock("./_core/env", () => ({ ENV: { isProduction: true, appBaseUrl: "https://
 const allowed = { host: "echeloninstitute.ca", origin: "https://echeloninstitute.ca", "x-echelon-activity": "allowed" };
 const visitorId = "synthetic_browser_123456789";
 const metaAd = "vancouver-crew";
-const extra = { channel: "meta", metaAd };
+const extra = { channel: "meta", market: "CA", metaAd };
 function api(headers: Record<string, string>) {
   return funnelAnalyticsRouter.createCaller({
     req: { headers }, res: {}, user: null, studentEmail: "synthetic@example.test",
@@ -72,5 +72,49 @@ describe("campaign measurement", () => {
     for (const invalid of [{ analytics_market: "US" }, { analytics_channel: "google" }, { analytics_meta_ad: "__proto__" }]) {
       expect(paymentDimensions({ ...base, ...invalid })).not.toHaveProperty("metaAd");
     }
+  });
+});
+
+describe("US operator campaigns", () => {
+  const us = { ...allowed, host: "echelonpass.com", origin: "https://echelonpass.com" };
+  const stateAd = "us-ca-operators";
+
+  it("excludes signed-in admin link checks and quiz reviews from both storefronts", async () => {
+    for (const [headers, tag] of [[us, stateAd], [allowed, metaAd]] as const) {
+      const client = funnelAnalyticsRouter.createCaller({
+        req: { headers }, res: {}, user: { id: 7, role: "admin" }, studentEmail: null,
+      } as unknown as TrpcContext);
+      for (const event of ["meta_landing", "meta_practice_started"] as const) {
+        await expect(client.track({ event, visitorId, metaAd: tag })).resolves.toEqual({ success: true });
+      }
+    }
+    expect(trackEvent).not.toHaveBeenCalled();
+  });
+
+  it("keeps California distinct from Canada on a direct or proxied US storefront", async () => {
+    for (const headers of [us, { ...us, host: "proxy.internal:3000" },
+      { ...us, host: "www.echelonpass.com", origin: "https://www.echelonpass.com" }]) {
+      expect(metaAdForRequest({ headers }, stateAd)).toBe(stateAd);
+      await api(headers).track({ event: "meta_landing", visitorId, metaAd: stateAd });
+      expect(trackEvent).toHaveBeenLastCalledWith("meta_landing", {
+        anonymousId: visitorId, extra: { market: "US", channel: "meta", metaAd: stateAd },
+      });
+    }
+    expect(trackEvent).toHaveBeenCalledTimes(3);
+    expect(paymentDimensions({ analytics_market: "US", analytics_channel: "meta", analytics_meta_ad: stateAd }))
+      .toMatchObject({ metaAd: stateAd, market: "US" });
+    expect(paymentDimensions({ analytics_market: "CA", analytics_channel: "meta", analytics_meta_ad: stateAd }))
+      .not.toHaveProperty("metaAd");
+  });
+
+  it("drops US tags on Canadian requests, missing permission, opt-outs and conflicting origins", async () => {
+    for (const headers of [allowed, { ...us, origin: allowed.origin }, { ...us, "sec-gpc": "1" },
+      { ...us, dnt: "1" }, { ...us, "x-echelon-activity": "denied" }, { host: us.host }]) {
+      const req = { headers: headers as Record<string, string> };
+      await api(req.headers).track({ event: "meta_practice_started", visitorId, metaAd: stateAd });
+      await recordMetaPreviewSignup(req, stateAd, "learner@example.test");
+    }
+    expect(trackEvent).not.toHaveBeenCalled();
+    expect(persistAnalyticsEvent).not.toHaveBeenCalled();
   });
 });

@@ -43,6 +43,7 @@ describe("Canadian individual campaign attribution", () => {
     ["denied", "meta", "ottawa-class2", undefined],
     ["allowed", "google", "ottawa-class2", undefined],
     ["allowed", "meta", "arbitrary", undefined],
+    ["allowed", "meta", "us-ca-operators", undefined],
     ["allowed", "meta", 123, undefined],
   ] as const)("keeps pricing independent of %s / %s / %s", async (preference, channel, hint, expected) => {
     const host = "echeloninstitute.ca";
@@ -61,6 +62,37 @@ describe("Canadian individual campaign attribution", () => {
     expect(params.metadata.analytics_meta_ad).toBe(expected);
     expect(paymentDimensions(params.metadata)).toEqual({
       market: "CA", region: "CA-ON", channel, ...(expected ? { metaAd: expected } : {}),
+    });
+  });
+});
+
+describe("US individual campaign attribution", () => {
+  it.each([
+    ["allowed", "meta", "us-nc-operators", "us-nc-operators"],
+    ["allowed", "meta", "us-national-operators", "us-national-operators"],
+    ["allowed", "meta", "us-ca-operators", "us-ca-operators"],
+    ["denied", "meta", "us-ca-operators", undefined],
+    ["allowed", "meta", "ottawa-class2", undefined],
+    ["allowed", "google", "us-ca-operators", undefined],
+    ["allowed", "meta", "us-zz-operators", undefined],
+  ] as const)("validates %s / %s / %s against the actual US checkout", async (preference, channel, hint, expected) => {
+    const host = "echelonpass.com";
+    const client = stripeRouter.createCaller({
+      user: null, studentEmail: null,
+      req: { headers: { host, origin: "https://" + host, "x-echelon-activity": preference }, protocol: "https" },
+      res: {},
+    } as unknown as TrpcContext);
+    await client.createCheckoutSession({
+      productKey: "wpi-class3-water", studyState: "TX",
+      analyticsContext: { source: "campaign", channel, device: "mobile", province: "unknown",
+        surface: "quiz-gate", market: "CA", region: "US-TX", metaAd: hint },
+    });
+    const params = mocks.create.mock.calls[0][0];
+    expect(params.line_items[0].price_data).toMatchObject({ currency: "usd", unit_amount: 17900 });
+    expect(params.metadata).toMatchObject({ checkout_site: "US", analytics_market: "US" });
+    expect(params.metadata.analytics_meta_ad).toBe(expected);
+    expect(paymentDimensions(params.metadata)).toEqual({
+      market: "US", channel, region: "US-TX", ...(expected ? { metaAd: expected } : {}),
     });
   });
 });

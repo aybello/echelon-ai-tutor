@@ -218,6 +218,7 @@ export function founderFixture(days: 7 | 30 | 90 = 30): Report {
     trend,
     days: dates,
     metaMarkets: [],
+    usMetaMarkets: [],
     spend,
     sales,
     referrals,

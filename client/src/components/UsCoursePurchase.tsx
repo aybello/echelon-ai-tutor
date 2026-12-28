@@ -145,6 +145,10 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
         inFlight.current = true;
         setError("");
         const campaign = wastewater && stateCode === "NY" ? launchCampaign(wastewater) : undefined;
+        // Keep the existing NY launch payload intact. Other wastewater visits
+        // carry attribution only when a recognized Meta link was seen in this tab.
+        const paid = paidCheckoutContext();
+        const includePaid = !wastewater || (!campaign && !!paid.analyticsContext?.metaAd);
         const candidateState = wastewater ? stateCode : waterPracticeForCourse(stateCode, courseKey)?.state
           ?? sharedWpiCheckoutState(courseKey, stateCode, window.location.host);
         // A state prop can survive a picker change or an ambiguous public URL.
@@ -153,7 +157,7 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
           ? candidateState : undefined;
         checkout.mutate({
           productKey: courseKey,
-          ...(wastewater ? {} : paidCheckoutContext()),
+          ...(includePaid ? paid : {}),
           ...referral.payload,
           ...(campaign ?? { utmSource: source }),
           ...(studyState ? { studyState } : {}),

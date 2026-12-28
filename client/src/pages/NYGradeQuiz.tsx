@@ -5,6 +5,7 @@ import { flushSync } from "react-dom";
 import { Link } from "wouter";
 import { TRPCClientError } from "@trpc/client";
 import { trpc } from "@/lib/trpc";
+import { useMetaPracticeStart } from "@/hooks/useMetaPracticeStart";
 import { nyStreamPass } from "@/lib/usGradeLinks";
 import { watchIdentityChanges } from "@shared/identityChange";
 import { signInHref } from "@shared/funnelNavigation";
@@ -170,6 +171,7 @@ function Round({ source, selection, api, onDenied, ids, progress, filter, begin,
   ids: number[]; progress: Record<number, Mark>; filter: Filter; storageWarning: boolean;
   begin: (filter: Filter, ids?: number[]) => void; save: (id: number, mark: Mark) => void;
 }) {
+  const recordFirstAnswer = useMetaPracticeStart();
   const { index, book } = source;
   const { grade, stream } = selection;
   const { mode, module, settings, calc } = filter;
@@ -233,6 +235,7 @@ function Round({ source, selection, api, onDenied, ids, progress, filter, begin,
       const result = await api.answer.mutate({ ...bound, id, token: page!.token, choice }, { signal });
       if (signal.aborted) return;
       if (result.id !== id) throw new Error("Wrong question");
+      if (choice !== null) recordFirstAnswer();
       const correct = result.correctIndex === choice;
       const prior = progress[id];
       save(id, { correct, low: confidence === 1,

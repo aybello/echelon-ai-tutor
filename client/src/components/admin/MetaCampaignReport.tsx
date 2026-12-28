@@ -1,10 +1,12 @@
 import { useId, useState } from "react";
+import { usMetaLink, usMetaMarkets } from "@shared/metaCampaigns";
 import type { readFounderReport } from "../../../../server/founderMetrics";
 import "./MetaCampaignReport.css";
 
 type Report = Awaited<ReturnType<typeof readFounderReport>>;
 type Props = {
-  markets: NonNullable<Report["metaMarkets"]>;
+  currency: "cad" | "usd";
+  markets: NonNullable<Report["metaMarkets" | "usMetaMarkets"]>;
   days: Report["days"];
   unmatched: boolean;
   parseSpend: (value: string) => number | null;
@@ -19,21 +21,58 @@ const counts = [
   ["newCustomers", "New buyers"],
 ] as const;
 
-export function MetaCampaignReport({ markets, days, unmatched, parseSpend, formatGross }: Props) {
-  const [spend, setSpend] = useState<Record<string, string>>({});
+function USCampaignLink() {
+  const [target, setTarget] = useState("US");
+  const link = usMetaLink(target);
+  const instructions = useId();
+  return <details className="meta-link-builder">
+    <summary>Prepare a US ad link</summary>
+    <p id={instructions}>Choose the target market, then select and copy the link. Check course availability before running an ad.</p>
+    <div>
+      <label>Target market
+        <select value={target} onChange={event => setTarget(event.currentTarget.value)}>
+          {usMetaMarkets.map(market => <option key={market.id} value={market.id}>{market.name}</option>)}
+        </select>
+      </label>
+      {link ? <label>Tagged US link
+        <textarea readOnly value={link} rows={3} spellCheck={false} aria-describedby={instructions}
+          onFocus={event => event.currentTarget.select()} onClick={event => event.currentTarget.select()} />
+      </label> : <p role="alert">Select a supported market to generate a link.</p>}
+    </div>
+  </details>;
+}
+
+export function MetaCampaignReport(props: Props) {
   const heading = useId();
+  const { currency, markets, days } = props;
+  const us = currency === "usd";
+  return <section className="meta-markets">
+    <h2 id={heading}>Meta ads by {us ? "US" : "Canadian"} market</h2>
+    {us && <>
+      {markets.length === 0 && <p>No tagged US activity for {days[0]} through {days.at(-1)} UTC.
+        Markets appear here once they have recorded activity.</p>}
+      <USCampaignLink />
+    </>}
+    {markets.length > 0 && <MarketComparison key={currency + days.join(",")} {...props} heading={heading} />}
+  </section>;
+}
+
+function MarketComparison({ currency, markets, days, unmatched, parseSpend, formatGross, heading }: Props & { heading: string }) {
+  const [spend, setSpend] = useState<Record<string, string>>({});
+  const code = currency.toUpperCase();
   const help = useId();
   const error = useId();
   const rows = markets.map(market => ({ ...market, cents: parseSpend(spend[market.id] ?? "") }));
 
-  return <section className="meta-markets">
-    <h2 id={heading}>Meta ads by Canadian market</h2>
+  return <>
     <p>Visitors count distinct browsers arriving from tagged links. Practice starts count distinct browsers
-      that submitted an answer. Preview signups count new email addresses saved for a study plan.</p>
-    <p>Orders include matched individual CAD purchases. New buyers made their first eligible purchase in this period.
-      Tags identify the target market. Earlier visits, missing tags and opt-outs can leave sales unmatched.
+      that submitted a course quiz answer. Preview signups count new email addresses saved for a study plan.
+      {currency === "usd" && " Free study guide exercises are excluded."}</p>
+    <p>Orders include matched individual {code} purchases. New buyers made their first eligible purchase in this period.
+      Each link identifies its target market. Visitors may live elsewhere. Earlier visits, missing tags and opt-outs can leave sales unmatched.
       Returns use matched sales only. A dash means the return is unknown.</p>
     <p id={help}>To compare ROAS, enter each market’s total spend for the complete UTC days from {days[0]} through {days.at(-1)}.{" "}
+      {currency === "usd" && "Enter spend in USD, converting any CAD charges first. "}
       <strong>These amounts are optional and never saved.</strong></p>
     <div className="founder-scroll" role="region" aria-labelledby={heading} tabIndex={0}>
       <table aria-labelledby={heading}>
@@ -41,7 +80,7 @@ export function MetaCampaignReport({ markets, days, unmatched, parseSpend, forma
           <th scope="col">Market</th>
           {counts.map(([key, label]) => <th key={key} scope="col">{label}</th>)}
           <th scope="col">Gross</th>
-          <th scope="col">Spend (CAD)</th>
+          <th scope="col">Spend ({code})</th>
           <th scope="col">ROAS</th>
         </tr></thead>
         <tbody>{rows.map(row => {
@@ -53,9 +92,9 @@ export function MetaCampaignReport({ markets, days, unmatched, parseSpend, forma
             </td>)}
             <td><span aria-hidden="true">Gross</span>{formatGross(row.revenueCents)}</td>
             <td>
-              <span aria-hidden="true">Spend (CAD)</span>
+              <span aria-hidden="true">Spend ({code})</span>
               <input inputMode="decimal" autoComplete="off" placeholder="Optional"
-                aria-label={row.name + " spend in CAD"} aria-invalid={invalid}
+                aria-label={row.name + " spend in " + code} aria-invalid={invalid}
                 aria-describedby={invalid ? error : help} value={spend[row.id] ?? ""}
                 onChange={event => setSpend({ ...spend, [row.id]: event.currentTarget.value })} />
             </td>
@@ -72,5 +111,5 @@ export function MetaCampaignReport({ markets, days, unmatched, parseSpend, forma
     {rows.some(row => Number.isNaN(row.cents)) && (
       <p id={error} role="alert">Enter an amount from zero to ten million with up to two decimal places. Leave out commas and currency symbols.</p>
     )}
-  </section>;
+  </>;
 }

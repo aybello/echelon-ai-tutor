@@ -1,5 +1,6 @@
 import { marketingGeography, paidChannel, type Market, type Channel } from "../../../shared/marketingDimensions";
-import { knownMetaAd, matchMetaAd, type MetaAd } from "../../../shared/metaCampaigns";
+import { metaAdEntry, metaAdInMarket, type MetaAd } from "../../../shared/metaCampaigns";
+import { siteForHostname } from "../../../shared/sitePolicy";
 import { learnerActivityPreference } from "./learnerActivityPreference";
 export const MARKETING_SOURCES = [
   "campaign",
@@ -159,10 +160,13 @@ export function getMarketingAttribution(path?: string): MarketingAttribution {
     // A different tagged visit supersedes the previous ad even if we cannot
     // recognise it. Plain in-tab navigation keeps the last matching code.
     const newVisit = hasAcquisitionSignals(params);
-    const entry = window.location.pathname === "/" || window.location.pathname === "/class2-ww";
-    const metaAd = attribution.market === "CA" && channel === "meta"
-      ? newVisit ? (entry ? matchMetaAd(params) : undefined) : knownMetaAd(sessionStorage.getItem(META_AD_SESSION_KEY))
-      : undefined;
+    let metaAd: MetaAd | undefined;
+    const storefront = siteForHostname(new URL(window.location.origin).hostname)?.region;
+    if (channel === "meta" && attribution.market === storefront) {
+      metaAd = newVisit
+        ? metaAdEntry(params, window.location.pathname, storefront)
+        : metaAdInMarket(sessionStorage.getItem(META_AD_SESSION_KEY), storefront);
+    }
     if (metaAd) sessionStorage.setItem(META_AD_SESSION_KEY, metaAd);
     else sessionStorage.removeItem(META_AD_SESSION_KEY);
     return { ...attribution, source, channel, ...(metaAd ? { metaAd } : {}) };

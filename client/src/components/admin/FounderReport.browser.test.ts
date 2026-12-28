@@ -18,11 +18,14 @@ beforeAll(async () => {
       import {trpc} from './client/src/lib/trpc';
       import {FounderPanel} from './client/src/components/admin/FounderReport';
       import {founderFixture} from './prototypes/ui-ux-preview/founderFixture';
-      import {metaMarkets} from './shared/metaCampaigns';
+      import {metaMarkets, usMetaMarkets} from './shared/metaCampaigns';
       const markets=metaMarkets.map(market=>({
         ...market, visitors:42, practiceStarts:19, signups:7,
         orders:market.id==='calgary'?2:0, newCustomers:market.id==='calgary'?1:0,
         revenueCents:market.id==='calgary'?12550:0,
+      }));
+      const states=usMetaMarkets.filter(market=>market.id==='US-NC'||market.id==='US-CA').map(market=>({
+        ...market, visitors:15, practiceStarts:5, signups:3, orders:1, newCustomers:1, revenueCents:7900,
       }));
       const queryClient = new QueryClient({defaultOptions:{queries:{retry:false}}});
       window.__reportReads=0; window.__writes=[];
@@ -45,7 +48,8 @@ beforeAll(async () => {
           <button onClick={()=>setActive(true)}>Return reporting</button>
           <button onClick={()=>setTagged(true)}>Load tagged markets</button>
           <button onClick={()=>setDays(7)}>Change period</button>
-          {active&&report.data&&<FounderPanel data={{...report.data,days:report.data.days.slice(-days),metaMarkets:tagged?markets:undefined}}
+          {active&&report.data&&<FounderPanel data={{...report.data,days:report.data.days.slice(-days),
+            metaMarkets:tagged?markets:undefined,usMetaMarkets:tagged?states:[]}}
             currency={currency} changeCurrency={changeCurrency} onReview={()=>{}}
             region={region} setRegion={setRegion} editor={editor} setEditor={setEditor}/>}</>;
       }
@@ -138,6 +142,69 @@ describe("Canadian Meta markets", () => {
         expect(await table.evaluate(el => el.scrollWidth <= el.clientWidth && el.getBoundingClientRect().right <= innerWidth)).toBe(true);
         expect(await table.getByText("Practice starts", { exact: true }).last().isVisible()).toBe(true);
       }
+    } finally { await page.close(); }
+  });
+});
+
+describe("US Meta markets", () => {
+  it("prepares a selectable nationwide or state link before any US activity without publishing or saving", async () => {
+    const page = await mount();
+    try {
+      const requests: string[] = [];
+      page.on("request", request => requests.push(request.url()));
+      await page.setViewportSize({ width: 320, height: 760 });
+      const summary = page.getByText("Prepare a US ad link", { exact: true });
+      expect(await summary.count()).toBe(0);
+      await page.getByRole("button", { name: "USD", exact: true }).click();
+      expect(await page.getByText(/No tagged US activity/).isVisible()).toBe(true);
+      expect(await page.getByRole("table", { name: "Meta ads by US market" }).count()).toBe(0);
+      const link = page.getByLabel("Tagged US link");
+      expect(await link.isVisible()).toBe(false);
+      await summary.click();
+      const target = page.getByRole("combobox", { name: "Target market", exact: true });
+      expect(await target.locator("option").count()).toBe(51);
+      expect(await target.inputValue()).toBe("US");
+      expect(new URL(await link.inputValue()).pathname).toBe("/");
+      expect(await link.isEditable()).toBe(false);
+      await target.selectOption("US-NC");
+      const url = "https://echelonpass.com/us/states/north-carolina?utm_source=meta&utm_medium=paid_social&utm_campaign=us_nc_operators&utm_content=operator_practice";
+      expect(await link.inputValue()).toBe(url);
+      await target.focus();
+      await page.keyboard.press("Tab");
+      expect(await link.evaluate((el: HTMLTextAreaElement) => el.value.slice(el.selectionStart, el.selectionEnd))).toBe(url);
+      expect(await link.evaluate(el => el.getBoundingClientRect().right <= innerWidth)).toBe(true);
+      await summary.click();
+      expect(await link.isVisible()).toBe(false);
+      expect(requests).toEqual([]);
+      expect(await page.evaluate(() => (window as any).__writes)).toEqual([]);
+    } finally { await page.close(); }
+  });
+
+  it("shows only observed US markets in USD with spend isolated by currency and period", async () => {
+    const page = await mount();
+    try {
+      await page.getByRole("button", { name: "Load tagged markets" }).click();
+      const cad = page.getByRole("button", { name: "CAD", exact: true });
+      const usd = page.getByRole("button", { name: "USD", exact: true });
+      await page.getByLabel("Calgary spend in CAD").fill("20");
+      await usd.click();
+      const table = page.getByRole("table", { name: "Meta ads by US market" });
+      expect(await table.getByRole("rowheader").allTextContents()).toEqual(["California", "North Carolina"]);
+      expect(await table.innerText()).not.toMatch(/CA\$|CAD|Calgary/);
+      expect(await table.getByRole("row", { name: /North Carolina/ }).innerText()).toContain("US$79.00");
+      const spend = table.getByLabel("North Carolina spend in USD");
+      expect(await spend.inputValue()).toBe("");
+      await spend.fill("19.75");
+      expect(await table.getByLabel("North Carolina ROAS").innerText()).toBe("4.00×");
+      await page.getByRole("button", { name: "Change period" }).click();
+      expect(await spend.inputValue()).toBe("");
+      await spend.fill("10");
+      await cad.click();
+      expect(await page.getByLabel("Calgary spend in CAD").inputValue()).toBe("");
+      expect(await page.getByText("Prepare a US ad link").count()).toBe(0);
+      await usd.click();
+      expect(await spend.inputValue()).toBe("");
+      expect(await page.evaluate(() => (window as any).__writes)).toEqual([]);
     } finally { await page.close(); }
   });
 });

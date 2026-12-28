@@ -24,9 +24,9 @@ const input = {
   email: "learner@example.test", productKey: "oit", stage: "in_preview" as const, metaAd: "ottawa-class2",
   score: 80, correct: 4, total: 5, weakTopics: ["Math"],
 };
-function api(preference = "allowed") {
+function api(preference = "allowed", host = "echeloninstitute.ca") {
   return appRouter.createCaller({
-    req: { headers: { host: "echeloninstitute.ca", "x-echelon-activity": preference } },
+    req: { headers: { host, "x-echelon-activity": preference } },
     res: {}, user: null, studentEmail: null,
   } as unknown as TrpcContext).trial;
 }
@@ -47,7 +47,7 @@ it("records a new preview email only after it is saved and never counts the same
   expect(fake.persist.mock.invocationCallOrder[0]).toBeGreaterThan(fake.insert.mock.invocationCallOrder[0]);
   expect(fake.persist).toHaveBeenCalledWith({
     event: "meta_preview_signup", email: input.email, ts: expect.any(String),
-    extra: { channel: "meta", metaAd: input.metaAd },
+    extra: { channel: "meta", market: "CA", metaAd: input.metaAd },
   });
   expect(fake.mail).toHaveBeenCalledTimes(2);
   expect(fake.notify).toHaveBeenCalledTimes(1);
@@ -59,4 +59,17 @@ it("does not count a failed submission or block a plan when measurement is decli
   await expect(api("denied").studyPlan(input)).resolves.toEqual({ success: true });
   expect(fake.persist).not.toHaveBeenCalled();
   expect(fake.mail).toHaveBeenCalledTimes(1);
+});
+
+it("separates a US preview signup from Canadian and declined activity", async () => {
+  const plan = { ...input, metaAd: "us-tx-operators", productKey: "tx-water-c" };
+  await api("allowed", "echelonpass.com").studyPlan(plan);
+  await api("denied", "echelonpass.com").studyPlan(plan);
+  await api("allowed", "echelonpass.com").studyPlan({ ...plan, metaAd: "ottawa-class2" });
+  expect(fake.persist).toHaveBeenCalledTimes(1);
+  expect(fake.persist).toHaveBeenCalledWith({
+    event: "meta_preview_signup", email: plan.email, ts: expect.any(String),
+    extra: { channel: "meta", market: "US", metaAd: plan.metaAd },
+  });
+  expect(fake.mail).toHaveBeenCalledTimes(3);
 });

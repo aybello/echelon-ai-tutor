@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { and, eq, gt, gte, inArray, lt, lte, or, sql } from "drizzle-orm";
 import { acquisitionSpend, examOutcomes, examOutcomeReviews, productAnalyticsEvents, purchaseEmailOutbox, purchases, teamFlexOrders } from "../drizzle/schema";
 import { channels, regionForMarket, type Channel } from "../shared/marketingDimensions";
-import { metaAdMarket, metaMarkets } from "../shared/metaCampaigns";
+import { metaAdCountry, metaAdMarket, metaMarkets, usMetaMarkets } from "../shared/metaCampaigns";
 import { ALL_PRODUCTS } from "../shared/products";
 import { getInternalBuyerEmails, isInternalBuyerEmail, isRealRevenueRow } from "../shared/revenueReporting";
 import { hashAnalyticsEmail } from "./analytics";
@@ -193,19 +193,35 @@ export function founderTrend(orders: Payment[], window: ReturnType<typeof report
   return trend;
 }
 
+function campaignCounts({ id, name }: { id: string; name: string }) {
+  return {
+    id, name, visitors: new Set<string>(), practiceStarts: new Set<string>(), signups: new Set<string>(),
+    orders: 0, revenueCents: 0, newCustomers: 0,
+  };
+}
+
+function campaignSummary(row: ReturnType<typeof campaignCounts>) {
+  return {
+    id: row.id, name: row.name, visitors: row.visitors.size, practiceStarts: row.practiceStarts.size,
+    signups: row.signups.size, orders: row.orders, revenueCents: row.revenueCents, newCustomers: row.newCustomers,
+  };
+}
+
 export function founderSales(orders: Payment[], evidence: Parameters<typeof paidCourseStarts>[1],
   events: ReportEvent[], spend: Spend[], window: ReturnType<typeof reportingWindow>, now: Date,
   metadata = checkoutMatcher(events, window.start, now)) {
   const starts = new Set<string>(), paid = new Set<string>();
   const internal = new Set(getInternalBuyerEmails().map(hashAnalyticsEmail));
-  const markets = metaMarkets.map(({ id, name }) => ({
-    id, name, visitors: new Set<string>(), practiceStarts: new Set<string>(), signups: new Set<string>(),
-    orders: 0, revenueCents: 0, newCustomers: 0,
-  }));
+  const canada = metaMarkets.map(campaignCounts);
+  const us = usMetaMarkets.map(campaignCounts);
+  const markets = new Map([...canada, ...us].map(row => [row.id, row]));
   function taggedMarket(meta: Record<string, unknown>) {
-    if (meta.channel !== "meta" || (meta.market !== undefined && meta.market !== "CA")) return;
+    // Early Canadian browser events had no storefront. US events always require it.
+    const country = metaAdCountry(meta.metaAd);
+    if (meta.channel !== "meta" || !country || country !== (meta.market === undefined ? "CA" : meta.market)) return;
+    if (meta.currency !== undefined && meta.currency !== (country === "US" ? "usd" : "cad")) return;
     const id = metaAdMarket(meta.metaAd);
-    return markets.find(row => row.id === id);
+    return id ? markets.get(id) : undefined;
   }
   const subscriptions = { renewals: 0, cancellations: 0 };
   const team = { invoices: 0, cad: 0, usd: 0, amountUnavailable: 0 };
@@ -274,7 +290,10 @@ export function founderSales(orders: Payment[], evidence: Parameters<typeof paid
     if (order.referralSource === "My employer") referrals.employer++;
     if (order.referralSource === "Word of mouth / colleague") referrals.colleague++;
     const {market, region} = location(order, meta);
-    if (order.currency === "cad" && meta.market === "CA" && market === "CA") {
+    // Check the storefront and currency, but never infer the ad target from a state or province.
+    const storefront = order.currency === "usd" ? "US" : "CA";
+    if (meta.market === storefront && market === storefront &&
+      (order.receiptSite == null || order.receiptSite === storefront)) {
       const row = taggedMarket(meta);
       if (row) {
         row.orders++;
@@ -302,10 +321,8 @@ export function founderSales(orders: Payment[], evidence: Parameters<typeof paid
     };
   }));
   return {
-    metaMarkets: markets.map(row => ({
-      id: row.id, name: row.name, visitors: row.visitors.size, practiceStarts: row.practiceStarts.size,
-      signups: row.signups.size, orders: row.orders, revenueCents: row.revenueCents, newCustomers: row.newCustomers,
-    })),
+    metaMarkets: canada.map(campaignSummary),
+    usMetaMarkets: us.map(campaignSummary).filter(row => row.visitors || row.practiceStarts || row.signups || row.orders),
     courses: [...courses.values()].sort((a, b) => b.orders - a.orders || a.name.localeCompare(b.name)),
     referrals, sales, team, subscriptions, checkout: { matured: starts.size, missingHash, unmatched: [...starts].filter(hash => !paid.has(hash)).length },
   };

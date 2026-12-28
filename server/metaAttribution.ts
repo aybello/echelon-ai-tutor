@@ -1,6 +1,6 @@
 import type { Request } from "express";
 import { z } from "zod";
-import { knownMetaAd } from "../shared/metaCampaigns";
+import { knownMetaAd, metaAdCountry, metaAdInMarket, type MetaAd } from "../shared/metaCampaigns";
 import { isInternalBuyerEmail, isSyntheticCustomerEmail } from "../shared/revenueReporting";
 import { checkoutOrigin, hostnameFromAuthority, siteForHostname } from "../shared/sitePolicy";
 import { ENV } from "./_core/env";
@@ -15,8 +15,12 @@ export function metaAdForRequest(req: ActivityRequest | undefined, value: unknow
   if (h?.["x-echelon-activity"] !== "allowed" || h.dnt === "1" || h["sec-gpc"] === "1") return;
   const origin = checkoutOrigin(hostnameFromAuthority(h.host), h.host, h.origin,
     undefined, ENV.isProduction ? ENV.appBaseUrl : undefined);
-  if (!origin || siteForHostname(new URL(origin).hostname)?.region !== "CA") return;
-  return knownMetaAd(value);
+  const market = origin && siteForHostname(new URL(origin).hostname)?.region;
+  return market ? metaAdInMarket(value, market) : undefined;
+}
+
+export function metaActivityFields(metaAd: MetaAd) {
+  return { channel: "meta", market: metaAdCountry(metaAd), metaAd };
 }
 
 /** Only called after a new trial email was saved. Existing leads and logins do not count. */
@@ -28,6 +32,6 @@ export async function recordMetaPreviewSignup(req: ActivityRequest, value: unkno
     event: "meta_preview_signup",
     ts: new Date().toISOString(),
     email,
-    extra: { channel: "meta", metaAd },
+    extra: metaActivityFields(metaAd),
   }).catch(() => undefined);
 }

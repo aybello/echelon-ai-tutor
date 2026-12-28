@@ -1,4 +1,4 @@
-import { metaAdForRequest, metaAdInput } from "../metaAttribution";
+import { metaAdForRequest, metaAdInput, metaActivityFields } from "../metaAttribution";
 import { dimensions } from "../marketingDimensions";
 import { resolveCourseKey } from "../../shared/courseRegistry";
 import { z } from "zod";
@@ -117,10 +117,12 @@ export const funnelAnalyticsRouter = router({
         return { success: true };
       }
       if (input.event === "meta_landing" || input.event === "meta_practice_started") {
+        // A signed-in admin can check a tagged link and review an unreleased quiz.
+        if (ctx.user?.role === "admin") return { success: true };
         const metaAd = input.visitorId !== "browser-storage-unavailable"
           ? metaAdForRequest(ctx.req, input.metaAd) : undefined;
         if (metaAd) await trackEvent(input.event, {
-          anonymousId: input.visitorId, extra: { channel: "meta", metaAd },
+          anonymousId: input.visitorId, extra: metaActivityFields(metaAd),
         });
         return { success: true };
       }

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { z } from "zod";
-import { knownMetaAd } from "../shared/metaCampaigns";
+import { metaAdInMarket } from "../shared/metaCampaigns";
 import {
   channels,
   regionForMarket,
@@ -30,7 +30,7 @@ export function checkoutDimensions(
   code?: string
 ) {
   const region = regionForMarket(market, market + "-" + code);
-  const metaAd = market === "CA" && context?.channel === "meta" ? knownMetaAd(context.metaAd) : undefined;
+  const metaAd = context?.channel === "meta" ? metaAdInMarket(context.metaAd, market) : undefined;
   return {
     ...(metaAd ? { metaAd } : {}),
     market,

@@ -166,7 +166,9 @@ describe("admin founder reporting", () => {
       CREATE TABLE exam_outcome_reviews (id INTEGER PRIMARY KEY, outcomeId INTEGER, revision TEXT, decision TEXT, reviewedBy INTEGER, reviewedAt TEXT);
       CREATE TABLE team_flex_orders (status TEXT, managerEmail TEXT, createdAt TEXT);
       INSERT INTO purchases VALUES (1,'OPERATOR@example.test','oit',9900,'cs_live_old',NULL,NULL,NULL,'2020-02-01 00:00:00','expired',NULL,NULL),
-      (2,'operator@example.test','oit',14000,'cs_live_test',NULL,NULL,NULL,'${day} 12:00:00','active','ON',NULL);
+      (2,'operator@example.test','oit',14000,'cs_live_test',NULL,NULL,NULL,'${day} 12:00:00','active','ON',NULL),
+      (5,'state@example.test','ca-water-treatment-t1',8700,'cs_live_state',NULL,NULL,NULL,'${day} 12:00:00','active',NULL,NULL);
+      INSERT INTO purchase_email_outbox VALUES ('cs_live_state','{"checkoutSite":"US","checkoutState":"CA","paymentCurrency":"usd"}');
       INSERT INTO exam_outcomes VALUES (1,'operator@example.test','oit','passed',0,NULL,'${day} 12:00:00','${day} 12:00:00',NULL,'learner-self-report');
     `);
     const insertEvent = sqlite.prepare("INSERT INTO product_analytics_events VALUES (?,?,?,?,'oit',?,?)");
@@ -178,6 +180,13 @@ describe("admin founder reporting", () => {
     insertEvent.run(4, "checkout_completed", hashAnalyticsEmail(email), at, JSON.stringify({
       ...tag, checkoutHash:checkoutHash("cs_live_test"), market:"CA", currency:"cad", amountCents:14000,
     }), null);
+    const usTag = {channel:"meta", market:"US", metaAd:"us-nc-operators"};
+    sqlite.prepare("INSERT INTO product_analytics_events VALUES (30001,'meta_landing',NULL,?,NULL,?,?)")
+      .run(at, JSON.stringify(usTag), "a".repeat(64));
+    sqlite.prepare("INSERT INTO product_analytics_events VALUES (30002,'checkout_completed',?,?,'ca-water-treatment-t1',?,NULL)")
+      .run(hashAnalyticsEmail("state@example.test"), at, JSON.stringify({
+        ...usTag, checkoutHash:checkoutHash("cs_live_state"), currency:"usd", amountCents:8700, region:"US-CA",
+      }));
     sqlite.function("JSON_UNQUOTE", value => value);
     const db = drizzle(async (query, params, method) => {
       const statement = query.replace(/ for update$/i, "").replace(/default/gi,"NULL").replace(/LEFT\(([^,]+), 8\)/gi,"substr($1,1,8)");
@@ -199,6 +208,10 @@ describe("admin founder reporting", () => {
       expect(report.metaMarkets.find(row => row.id === "calgary")).toMatchObject({
         visitors:1, practiceStarts:1, signups:1, orders:1, revenueCents:14000, newCustomers:0,
       });
+      expect(report.usMetaMarkets).toEqual([{
+        id:"US-NC", name:"North Carolina", visitors:1, practiceStarts:0, signups:0, orders:1, revenueCents:8700, newCustomers:1,
+      }]);
+      expect(report.trend.usd.regions).toEqual([{region:"US-CA",orders:1,previousOrders:0}]);
       expect(report.outcomes.learner.passed).toBe(1);
       expect(report.trend.cad.points[2]).toMatchObject({day,cents:14000,orders:1});
       // Check the actual SQL lower bound with a fixed synthetic cutoff.
@@ -219,6 +232,7 @@ describe("admin founder reporting", () => {
       `).run(JSON.stringify(tag), "b".repeat(64), "a".repeat(64));
       const historical = await readFounderReport(db as never,7,new Date("2020-11-11T12:00:00Z"));
       expect(historical.metaMarkets.find(row => row.id === "calgary")?.visitors).toBe(2);
+      expect(historical.usMetaMarkets).toEqual([]);
       expect(historical.trend.cad).toMatchObject({today:111,month:888,year:10788});
       expect(historical.trend.cad.points[4]).toMatchObject({previousDay:"2020-11-01",previousCents:777,previousOrders:1});
       expect(historical.sales.every(row => row.orders === 0)).toBe(true);
