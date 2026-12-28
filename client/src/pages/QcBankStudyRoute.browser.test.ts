@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { chromium, type Browser } from "@playwright/test";
 import { build } from "esbuild";
+import { QUEBEC_PRACTICE_BANKS } from "@shared/quebecBanks";
 
 // Real route, bank hook, session, queue, QuizShell and QuizGate. Only RPCs,
 // auth, telemetry and peripheral panels are synthetic. All network is blocked.
@@ -30,7 +31,7 @@ const fixtures: Record<string, string> = {
     const questions=Array.from({length:15},(_,i)=>({id:i+1,module:'Sécurité',difficulty:'medium',question:'Question synthétique '+(i+1),options:['Alpha','Bravo','Charlie','Delta'],correctIndex:0,explanation:'Explication synthétique.',isCalc:false}));
     const meta={totalQuestions:250,modules:['Sécurité'],moduleTargets:null,formulaLinks:null};
     function data(path,input){
-      if(path==='quiz.getBankMeta'){window.metaKeys.push(input.bankKey);return ['qc-opa-aqueduc','qc-ord-distribution'].includes(input.bankKey)?meta:null;}
+      if(path==='quiz.getBankMeta'){window.metaKeys.push(input.bankKey);return input.bankKey===window.expectedBank?meta:null;}
       if(path==='quiz.getModuleOverviews')return null;
       if(path==='quiz.getQuestions')return {questions,locked:true,total:250};
       if(path==='stripe.checkAccess')return access;
@@ -73,7 +74,10 @@ describe("registered Quebec free practice routes", () => {
       ? r.fulfill({ contentType: "text/html", body: '<!doctype html><div id="root"></div>' }) : r.abort());
     try {
       await page.goto("https://route.echelon.test/quebec/pratique/qc-opa");
-      await page.evaluate(() => { (window as any).incomplete = true; });
+      await page.evaluate(() => {
+        (window as any).expectedBank = "qc-opa-aqueduc";
+        (window as any).incomplete = true;
+      });
       await page.addScriptTag({ content: script });
       const retry = page.getByRole("button", { name: "Vérifier mon accès" });
       await retry.waitFor();
@@ -83,7 +87,13 @@ describe("registered Quebec free practice routes", () => {
       await page.getByTestId("practice-question").waitFor();
     } finally { await page.close(); }
   });
-  it.each([["qc-opa", "qc-opa-aqueduc"], ["qc-ord", "qc-ord-distribution"]])("reaches question 1 and the real 15-answer gate for %s", async (key, bankKey) => {
+  const routes = [
+    ["qc-opa", "qc-opa-aqueduc"],
+    ["qc-ord", "qc-ord-distribution"],
+    ...QUEBEC_PRACTICE_BANKS.filter(bank => bank.courseKey !== "qc-opa" && bank.courseKey !== "qc-ord")
+      .map(bank => [bank.courseKey, bank.bankKey]),
+  ];
+  it.each(routes)("reaches question 1 and the real 15-answer gate for %s", async (key, bankKey) => {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     page.setDefaultTimeout(4000);
     const errors: string[] = [];
@@ -91,6 +101,7 @@ describe("registered Quebec free practice routes", () => {
     await page.route("**/*", r => r.request().isNavigationRequest() ? r.fulfill({ contentType: "text/html", body: '<!doctype html><div id="root"></div>' }) : r.abort());
     try {
       await page.goto(`https://route.echelon.test/quebec/pratique/${key}`);
+      await page.evaluate(bank => { (window as any).expectedBank = bank; }, bankKey);
       await page.addScriptTag({ content: script });
       const question = page.locator('[data-testid="practice-question"]');
       await question.waitFor();
