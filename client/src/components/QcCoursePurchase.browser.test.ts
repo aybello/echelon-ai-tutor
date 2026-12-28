@@ -72,6 +72,7 @@ describe("Quebec French purchase control", { timeout: 20000 }, () => {
     { width: 320, ownership: { isLoading: true } },
     { width: 390, ownership: {} },
     { width: 1280, ownership: { data: { hasAccess: false }, isFetching: true } },
+    { width: 360, ownership: { data: { hasAccess: false }, isPaused: true } },
   ])("waits for ownership before offering a second pass at $width px", async ({ width, ownership }) => {
     const page = await mount(width, "qc-ord", { products: [{ key: "qc-ord" }] }, false, false, false, ownership);
     try {

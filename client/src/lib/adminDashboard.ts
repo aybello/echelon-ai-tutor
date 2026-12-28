@@ -11,8 +11,12 @@ export function formatAdminAmounts(cad?: number, usd?: number): string {
 
 type FlexLedgerOrder = { status: string; currency: string; paidCents: number | null; beforeTaxCents: number };
 
+export function isFlexQuote(status: string): boolean {
+  return status === "pending" || status === "checkout_failed" || status === "recovery_sent";
+}
+
 export function formatFlexOrder(order: FlexLedgerOrder): string {
-  const cents = order.status === "paid" ? order.paidCents : order.beforeTaxCents;
+  const cents = order.status === "paid" ? order.paidCents : isFlexQuote(order.status) ? order.beforeTaxCents : null;
   if (cents == null) return "—";
   const currency = order.currency?.toLowerCase();
   return formatAdminAmounts(currency === "cad" ? cents / 100 : undefined, currency === "usd" ? cents / 100 : undefined);
@@ -21,7 +25,7 @@ export function formatFlexOrder(order: FlexLedgerOrder): string {
 export function flexOrderMoneyColumns(order: FlexLedgerOrder) {
   const currency = order.currency?.toLowerCase();
   const paid = order.status === "paid" && order.paidCents != null ? order.paidCents / 100 : "";
-  const quote = order.status === "pending" ? order.beforeTaxCents / 100 : "";
+  const quote = isFlexQuote(order.status) ? order.beforeTaxCents / 100 : "";
   return {
     currency: currency?.toUpperCase() ?? "",
     paid_cad: currency === "cad" ? paid : "",

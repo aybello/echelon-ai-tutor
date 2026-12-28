@@ -50,7 +50,7 @@ export default function QcCoursePurchase({ courseKey, source = "quebec-catalogue
   if (otherSite) return <a className={buttonClass} href={otherSite}>Continuer sur le site canadien →</a>;
 
   // A cached denial may be stale after a purchase. Wait for the current check.
-  const accessPending = owned.isLoading || owned.isFetching || owned.isPlaceholderData || owned.data?.hasAccess !== false;
+  const accessPending = owned.isLoading || owned.isFetching || owned.isPaused || owned.isPlaceholderData || owned.data?.hasAccess !== false;
   const status = availability.isLoading ? "loading" : availability.isError ? "error"
     : !availability.data?.products.some(item => item.key === product.key) ? "unavailable"
     : owned.isError ? "access-error" : accessPending ? "checking-access" : "available";

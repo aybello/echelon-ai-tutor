@@ -24,6 +24,16 @@ describe("Team Flex ledger amounts", () => {
     expect(flexOrderMoneyColumns({ ...paid, currency: "cad" })).toMatchObject({ paid_usd: "", paid_cad: 123.45 });
     expect(flexOrderMoneyColumns({ ...pending, currency: "CAD" })).toMatchObject({ quoted_pre_tax_usd: "", quoted_pre_tax_cad: 100 });
   });
+  it.each(["checkout_failed", "recovery_sent"])("includes %s quotes in the display and export", status => {
+    const order = { ...pending, status };
+    expect(formatFlexOrder(order)).toBe("US$100.00");
+    expect(flexOrderMoneyColumns(order)).toMatchObject({ paid_usd: "", quoted_pre_tax_usd: 100, quoted_pre_tax_cad: "" });
+  });
+  it.each(["refunded", "disputed", "unknown"])("does not show an order marked %s as a payment or quote", status => {
+    const order = { ...paid, status };
+    expect(formatFlexOrder(order)).toBe("—");
+    expect(flexOrderMoneyColumns(order)).toEqual({ currency: "USD", paid_cad: "", paid_usd: "", quoted_pre_tax_cad: "", quoted_pre_tax_usd: "" });
+  });
   it("never assumes an unknown currency or unavailable payment is Canadian", () => {
     expect(formatAdminAmounts(100, 246.4)).toBe("CA$100.00 · US$246.40");
     expect(formatAdminAmounts(100, 0)).toBe("CA$100.00");

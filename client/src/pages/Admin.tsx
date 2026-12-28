@@ -25,7 +25,7 @@ import { buildDataExplorerCsv } from "@/lib/dataExplorerCsv";
 import { consentedTrialEmails, isActionableLead, matchesLeadTriageFilter, type LeadTriageFilter } from "@shared/adminLeadTriage";
 import { describePurchaseCheck, formatReviewSteps, parseReviewOptions } from "@/lib/adminReview";
 import { ADMIN_REVENUE_SCOPE_DISCLOSURE } from "@shared/revenueReporting";
-import { flexOrderMoneyColumns, formatAdminAmounts, formatAdminCurrency, formatAdminPercent, formatFlexOrder, rateFromCounts } from "@/lib/adminDashboard";
+import { flexOrderMoneyColumns, formatAdminAmounts, formatAdminCurrency, formatAdminPercent, formatFlexOrder, isFlexQuote, rateFromCounts } from "@/lib/adminDashboard";
 import { formatScoreSavedAt, scoreHistoryCsvRow, scoreLearnerIdentity } from "@/lib/adminScoreHistory";
 import {
   Activity,
@@ -960,7 +960,7 @@ function AdminWorkspace() {
                           <th scope="row">{order.managerEmail}</th>
                           <td className="admin-ledger-value">{order.licences}</td>
                           <td className="admin-ledger-value">{formatFlexOrder(order)}</td>
-                          <td>{paid ? "Paid" : "Not completed"}</td>
+                          <td>{paid ? "Paid" : order.status.replaceAll("_", " ")}</td>
                           <td>{formatDate((paid ? order.paidAt : order.createdAt) ?? order.createdAt)}</td>
                         </tr>
                       );
@@ -1504,7 +1504,7 @@ function AdminWorkspace() {
             <section aria-label="Team Flex order ledger" style={{ padding: "18px 20px", background: "#FFFFFF", borderBottom: "1px solid #E2E8F0" }}>
               <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
                 <div><h2 style={{ margin: 0, fontWeight: 800, fontSize: 15, color: "#0F172A" }}>Team Flex orders</h2>
-                  <p style={{ margin: "5px 0 0", color: "#5B6B82", fontSize: 11 }}>Latest 50 team orders, paid and pending. Pending orders are not revenue.</p></div>
+                  <p style={{ margin: "5px 0 0", color: "#5B6B82", fontSize: 11 }}>Latest 50 team orders. Only paid orders count as revenue.</p></div>
                 {businessQ.data && businessQ.data.orders.length > 0 && (
                   <button type="button" className="admin-btn" style={{ border: "1px solid #CBD5E1", borderRadius: 8, padding: "7px 12px", background: "#F8FAFC", cursor: "pointer" }}
                     onClick={() => downloadCSV(businessQ.data!.orders.map(order => ({
@@ -1534,7 +1534,7 @@ function AdminWorkspace() {
                           <tr key={order.id}>
                             <td style={{ overflowWrap: "anywhere" }}>{order.managerEmail}</td>
                             <td>{order.licences}</td>
-                            <td>{formatFlexOrder(order)} <small>{order.status === "paid" ? "received" : "quoted pre-tax"}</small></td>
+                            <td>{formatFlexOrder(order)} {(order.status === "paid" || isFlexQuote(order.status)) && <small>{order.status === "paid" ? "received" : "quoted pre-tax"}</small>}</td>
                             <td>{order.status}</td>
                             <td>{formatDate(order.createdAt)}</td>
                           </tr>
