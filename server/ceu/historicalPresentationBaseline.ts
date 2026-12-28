@@ -1,3 +1,6 @@
+import { createHash } from "node:crypto";
+import playerChanges from "./fixtures/academy-player-recovery.json";
+
 /** Test-only projection for the separately reviewed CEU diagrams and academy UI.
  * Only these exact authored additions can be removed. Any edit to an addition
  * or to the pre-existing source still fails the original historical digest.
@@ -5,6 +8,18 @@
 export function historicalCeuPresentationSource(path: string, source: string): string {
   let additions: string[];
   if (path === "client/src/pages/ContinuingEducationCourse.tsx") {
+    // Undo only the player recovery edits against ddd684407. Each current
+    // span must match byte for byte, then the original managed-media digest
+    // continues to protect everything else. Work backwards to retain offsets.
+    const lines = source.split("\n");
+    for (const { line, count, sha256, previous } of [...playerChanges].reverse()) {
+      const span = lines.slice(line - 1, line - 1 + count).join("\n");
+      if (createHash("sha256").update(span).digest("hex") !== sha256) {
+        throw new Error(`Unexpected Academy recovery change on line ${line}`);
+      }
+      lines.splice(line - 1, count, ...previous);
+    }
+    source = lines.join("\n");
     // Reconstruct only the exact previous player labels and button styling.
     // The authored content, server grading and historical hashes stay pinned.
     const academyEdits = [

@@ -37,7 +37,16 @@ beforeAll(async () => {
         window.feedbackSaves=[];window.suggestionSaves=[];window.pulseSaves=[];
         const courses=[{courseKey:'class1-water',shortName:'Water',displayName:'Water'},{courseKey:'class2-water',shortName:'Water II',displayName:'Water II'}];
         export const trpc={auth:{me:{useQuery:()=>({data:null})}},dashboardAuth:{me:{useQuery:()=>({data:{email:'synthetic@example.test'}})}},featureRequests:{submit:{useMutation:options=>({isPending:false,mutate:input=>{window.suggestionSaves.push(input);if(window.failSuggestion)options.onError();else options.onSuccess({success:true})}})}},quick10:{courses:{useQuery:()=>({data:{courses:window.noCourses?[]:courses,currentCourseKey:window.noCourses?'electrician-309a':'class1-water'}})},
-          start:{useMutation:()=>({mutateAsync:async input=>{window.starts.push(input);return {courseKey:input.courseKey||'class1-water',courseName:'Synthetic water',locked:false,attemptToken:'synthetic-receipt',questions:Array.from({length:input.firstAttemptsOnly?1:input.questionCount},(_,i)=>({id:i+1,module:'Safety',difficulty:'medium',isCalc:false,question:'Synthetic question '+(i+1),options:['Synthetic correct','Synthetic wrong']}))}}})},
+          start:{useMutation:()=>({mutateAsync:async input=>{
+            window.starts.push(input);
+            const progress = input.resume && input.resume.sessionId===window.confirmed?.sessionId
+              ? {answered:window.confirmed.count,correct:window.confirmed.score} : null;
+            const ids=progress ? input.resume.questionIds.slice(progress.answered)
+              : Array.from({length:input.firstAttemptsOnly?1:input.questionCount},(_,i)=>i+1);
+            return {courseKey:input.courseKey||'class1-water',courseName:'Synthetic water',locked:false,
+              attemptToken:'synthetic-receipt',progress,questions:ids.map(id=>({id,module:'Safety',
+              difficulty:'medium',isCalc:false,question:'Synthetic question '+id,options:['Synthetic correct','Synthetic wrong']}))}
+          }})},
           answer:{useMutation:()=>({mutateAsync:async input=>{window.saves.push(input);if(window.holdAnswer)await new Promise(resolve=>{window.releaseAnswer=resolve});if(window.failFirstAnswer&&window.saves.length===1)throw Error('Synthetic offline');return {saved:!window.unsavedAnswer,correct:input.selectedIndex===0,correctIndex:0,explanation:'Synthetic saved explanation',steps:[{l:'Given',c:'Synthetic worked step'}],tip:'Synthetic saved tip'}}})}},
           feedback:{submit:{useMutation:options=>({isPending:false,mutate:input=>{window.feedbackSaves.push(input);if(window.failFeedback)options.onError();else options.onSuccess({success:true})}})}},
           productPulse:{submit:{useMutation:()=>({isPending:false,error:null,mutateAsync:async input=>{window.pulseSaves.push(input);return {success:true}}})}},
@@ -379,3 +388,51 @@ it("keeps first-attempt practice scoped when switching courses", async () => {
     await page.close();
   }
 });
+
+for (const width of [390, 1280]) it(`resumes question three and the confirmed score across a reload at ${width}px`, async () => {
+  const page = await setup(width);
+  try {
+    for (const name of [/Synthetic correct/, /Synthetic wrong/]) {
+      await page.getByRole("button", { name }).click();
+      await page.getByRole("button", { name: "Next question" }).click();
+    }
+    await page.getByText("Synthetic question 3", { exact: true }).waitFor();
+    const answers = await page.evaluate(() => (window as any).saves);
+    expect(answers).toHaveLength(2);
+    const storage = await page.evaluate(() => JSON.stringify(sessionStorage));
+    expect(storage).toContain(answers[0].sessionId);
+    expect(storage).not.toMatch(/synthetic-learner|synthetic-receipt|Synthetic question|operationId|accessToken|selectedIndex|correct/i);
+    await page.reload();
+    await page.evaluate(sessionId => { (window as any).confirmed = { sessionId, count: 2, score: 1 }; }, answers[0].sessionId);
+    await page.addScriptTag({ content: script });
+    await page.getByText("Synthetic question 3", { exact: true }).waitFor();
+    expect(await page.locator(".practice-position").innerText()).toBe("Question 3 of 10");
+    expect(await page.evaluate(() => (window as any).saves)).toEqual([]);
+    expect(await page.evaluate(() => (window as any).starts[0].resume.questionIds)).toEqual([1,2,3,4,5,6,7,8,9,10]);
+    for (let i = 3; i <= 10; i++) {
+      await page.getByRole("button", { name: /Synthetic correct/ }).click();
+      await page.getByRole("button", { name: i === 10 ? "See my result" : "Next question" }).click();
+    }
+    await page.getByText("9 of 10", { exact: true }).waitFor();
+    const resumed = await page.evaluate(() => (window as any).saves);
+    expect(resumed.map((row: any) => row.questionId)).toEqual([3,4,5,6,7,8,9,10]);
+    expect(resumed.every((row: any) => row.sessionId === answers[0].sessionId)).toBe(true);
+    expect(await page.evaluate(() => JSON.stringify(sessionStorage))).not.toContain(answers[0].sessionId);
+  } finally { await page.close(); }
+}, 30000);
+
+it("keeps the round hint private to one actor and drops it when the server declines resumption", async () => {
+  const page = await setup(390);
+  try {
+    await page.getByRole("button", { name: /Synthetic correct/ }).click();
+    await page.getByRole("button", { name: "Next question" }).click();
+    await page.evaluate(() => { (window as any).actor = "other"; dispatchEvent(new Event("synthetic-actor")); });
+    await page.getByText("Synthetic question 1", { exact: true }).waitFor();
+    expect(await page.evaluate(() => (window as any).starts.at(-1).resume)).toBeUndefined();
+    await page.evaluate(() => { (window as any).actor = "synthetic-learner"; dispatchEvent(new Event("synthetic-actor")); });
+    await page.getByText(/couldn’t verify the previous round/).waitFor();
+    expect(await page.evaluate(() => (window as any).starts.at(-1).resume)).toBeDefined();
+    expect(await page.evaluate(() => (window as any).saves.length)).toBe(1);
+    expect(await page.evaluate(() => JSON.stringify(sessionStorage))).not.toContain("quick10:v1:");
+  } finally { await page.close(); }
+}, 20000);

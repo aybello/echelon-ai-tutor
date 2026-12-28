@@ -17,7 +17,7 @@ const caller = (studentEmail = manager) => trainingRouter.createCaller({
 } as unknown as TrpcContext);
 const dates = { from: new Date(Date.now() - 86400000), to: new Date(Date.now() + 86400000) };
 const scope = { orgId: 1, ...dates, operatorEmail, courseKey: "ca-water-treatment-t2" };
-const signed = { ...scope, instructorName: "Example Instructor", instructorContact: "trainer@example.test",
+const signed = { ...scope, requestId: randomUUID(), reviewVersion: "0".repeat(64), instructorName: "Example Instructor", instructorContact: "trainer@example.test",
   learningObjectives: "Understand treatment technology", signedByName: "Example Manager", signedRole: "Manager",
   signerAuthority: "manager_acknowledgement", structuredAndJobRelatedConfirmed: true, confirmed: true } as const;
 let close: () => void;
@@ -45,6 +45,26 @@ beforeEach(async () => {
 afterEach(() => close());
 
 describe("training hours remain scoped to the selected employer", () => {
+  it.each([1, 2])("recovery rejects changed activity and returns one immutable receipt for a lost response in team %s", async orgId => {
+    const api = caller();
+    const input = { ...scope, orgId, courseKey: orgId === 1 ? scope.courseKey : "class1-water" };
+    const revise = (activeSeconds: number) => fixture.db.update(learningActivitySessions)
+      .set({ activeSeconds }).where(eq(learningActivitySessions.orgId, orgId));
+    await revise(880);
+    const report = await api.managerOperatorReport(input);
+    const request = { ...signed, ...input, requestId: randomUUID(), reviewVersion: report.reviewVersion };
+    await revise(910);
+    await expect(api.attest(request)).rejects.toMatchObject({ code: "CONFLICT" });
+    expect(await fixture.db.select().from(trainingAttestations)).toHaveLength(0);
+    const updated = await api.managerOperatorReport(input);
+    const confirmed = { ...request, reviewVersion: updated.reviewVersion };
+    const result = await api.attest(confirmed);
+    expect(result).toMatchObject({ platformRecordedSeconds: 910, supervisorReviewSeconds: orgId === 1 ? null : 900 });
+    await revise(1200);
+    expect(await api.attest(confirmed)).toEqual(result);
+    await expect(api.attest({ ...confirmed, signedRole: "Other role" })).rejects.toMatchObject({ code: "CONFLICT" });
+    expect(await fixture.db.select().from(trainingAttestations)).toHaveLength(1);
+  });
   it("binds summary, operator record, CSV and saved snapshot to the same US team", async () => {
     const api = caller();
     expect(await api.managerSummary({ ...dates, orgId: 1 })).toMatchObject({
@@ -56,7 +76,7 @@ describe("training hours remain scoped to the selected employer", () => {
     const csv = (await api.managerCsv(scope)).csv;
     expect(csv).toContain("Topic 1");
     expect(csv).not.toContain("Topic 3");
-    const record = await api.attest(signed);
+    const record = await api.attest({ ...signed, reviewVersion: (await api.managerOperatorReport(scope)).reviewVersion });
     const { snapshot } = await api.attestedReport({ reportId: record.reportId });
     expect(snapshot).toMatchObject({ orgId: 1, attestationKind: "manager_acknowledgement",
       summary: { activeSeconds: 1000, supervisorReview: null } });
@@ -89,8 +109,9 @@ describe("training hours remain scoped to the selected employer", () => {
       byActivity: [{ activeSeconds: 143, sessionCount: 2 }] });
     expect(await api.managerOperatorReport(input)).toMatchObject({ activeSeconds: 143, sessionCount: 2 });
     expect((await api.managerCsv(input)).csv).not.toContain("Flex 73");
-    await expect(api.attest({ ...signed, orgId })).rejects.toMatchObject({ code: "BAD_REQUEST" });
-    const record = await api.attest({ ...signed, orgId, to: new Date(Date.now() - 60000) });
+    await expect(api.attest({ ...signed, orgId, reviewVersion: (await api.managerOperatorReport(input)).reviewVersion })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+    const limited = { ...input, to: new Date(Date.now() - 60000) };
+    const record = await api.attest({ ...signed, ...limited, reviewVersion: (await api.managerOperatorReport(limited)).reviewVersion });
     expect(record.platformRecordedSeconds).toBe(72);
     expect((await api.attestedReport({ reportId: record.reportId })).snapshot.orgId).toBe(orgId);
     await db.update(teamFlexLicences).set({ reportingEndsAt: dates.from }).where(eq(teamFlexLicences.id, 72));
@@ -107,7 +128,7 @@ describe("training hours remain scoped to the selected employer", () => {
     await expect(api.attest({ ...signed, signerAuthority: "oro" })).rejects.toMatchObject({ code: "BAD_REQUEST" });
     expect(await fixture.db.select().from(trainingAttestations)).toHaveLength(0);
     const canadian = { ...signed, orgId: 2, courseKey: "class1-water" };
-    const record = await api.attest({ ...canadian, signerAuthority: "oro" });
+    const record = await api.attest({ ...canadian, reviewVersion: (await api.managerOperatorReport(canadian)).reviewVersion, signerAuthority: "oro" });
     const { snapshot } = await api.attestedReport({ reportId: record.reportId });
     expect(snapshot).toMatchObject({ orgId: 2, attestationKind: "ojt_attestation",
       summary: { activeSeconds: 2000, supervisorReview: { supervisorReviewSeconds: 1800 } } });

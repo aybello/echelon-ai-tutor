@@ -58,6 +58,28 @@ describe("CI browser runtime prerequisites", () => {
     expect(phase).not.toContain("continue-on-error");
   });
 
+  it("keeps the interruption register in the unit, database and browser gates", () => {
+    const read = (file: string) => readFileSync(new URL("../" + file, import.meta.url), "utf8");
+    const journeys: [number, string, string][] = JSON.parse(read("scripts/recovery/journeys.json"));
+    expect(journeys.length).toBeGreaterThanOrEqual(26);
+    expect(journeys.map(([id]) => id)).toEqual(journeys.map((_, i) => i + 1));
+    const unit = job("unit");
+    for (const [, file, title] of journeys) {
+      expect(file).toMatch(/^(client|server|shared)\/.+\.test\.ts$/);
+      expect(file).not.toMatch(/\.(integration|mysql)\.test\.ts$/);
+      expect(unit).not.toContain("--exclude " + file);
+      expect(title.trim().length).toBeGreaterThan(0);
+      expect(read(file)).toContain(title);
+    }
+    expect(JSON.parse(read("package.json")).scripts["test:recovery"]).toBe(
+      "node --require ./scripts/test-safety.cjs scripts/recovery/checkJourneys.mjs"
+    );
+    for (const name of ["practicePaging", "trainingRouter", "learnerReliability"]) {
+      expect(job("database")).toContain("server/" + name + ".integration.test.ts");
+    }
+    expect(read("e2e/quiz-screen-fit.spec.ts")).toContain("practice recovery resumes after reload");
+  });
+
   it("runs standalone blog binding recovery guards without ignoring failures", () => {
     const phases = workflow.split(/\n(?= {6}- )/)
       .filter(phase => phase.startsWith("      - name: Validate blog binding recovery guards\n"));
@@ -73,6 +95,7 @@ describe("CI browser runtime prerequisites", () => {
     const phase = job("browser").split("- name: Browser-test Teams access, purchase confirmation, Equipment Lab and learner journeys")[1];
     const command = phase.match(/run: (node --require \.\/scripts\/test-safety\.cjs \.\/node_modules\/@playwright\/test\/cli\.js test[^\n]*)/)?.[1];
     expect(command).toBeDefined();
+    expect(command?.split(/\s+/)).toContain("e2e/quiz-screen-fit.spec.ts");
     expect(command?.split(/\s+/)).toContain("e2e/practice-topic-recovery.spec.ts");
     expect(command?.split(/\s+/)).toContain("e2e/course-chunk-recovery.spec.ts");
     expect(phase).not.toContain("continue-on-error");

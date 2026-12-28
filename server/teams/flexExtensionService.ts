@@ -3,7 +3,7 @@ import { TRPCError } from "@trpc/server";
 import { ownsFlexLicence, type FlexOperatorIdentity } from "./flexEligibility";
 import { flexOwnership } from "./flexOwnership";
 import { getDb } from "../db";
-import { organizations, teamFlexExtensions, teamFlexLicences } from "../../drizzle/schema";
+import { organizations, teamFlexExtensions, teamFlexLicences, type TeamFlexExtension } from "../../drizzle/schema";
 import { getCourseKeyPricingBand, getRetakeExtensionPrice } from "./teamFlexPricing";
 import { stripe } from "../stripe/stripe";
 import { ENV } from "../_core/env";
@@ -17,6 +17,7 @@ export type { FlexOperatorIdentity } from "./flexEligibility";
 
 export interface ExtensionEligibility {
   eligible: boolean;
+  pendingCheckout?: boolean;
   reason?: string;
   priceCents: number;
   licenceId: number;
@@ -69,10 +70,26 @@ function extensionPrice(courseKey: string): number {
   return getRetakeExtensionPrice(examFamily, pricingBand);
 }
 
+// Stripe requires at least 30 minutes. Allow a minute for dispatch and
+// always use the existing pass cutoff, never the proposed extension's end.
+const checkoutTooLate = "The Retake Extension reporting window is too close to expiry to open a secure checkout.";
+function hasTimeForCheckout(deadline: Date | null): deadline is Date {
+  return !!deadline && deadline.getTime() > Date.now() + 31 * 60 * 1000;
+}
+
 export async function checkExtensionEligibility(
   licenceId: number,
   identity: FlexOperatorIdentity,
 ): Promise<ExtensionEligibility> {
+  // Keep the provider identifier and buyer details out of the query cache.
+  const { pending, paymentDeadline, ...eligibility } = await readExtension(licenceId, identity);
+  return eligibility;
+}
+
+async function readExtension(
+  licenceId: number,
+  identity: FlexOperatorIdentity,
+): Promise<ExtensionEligibility & { pending?: TeamFlexExtension; paymentDeadline?: Date | null }> {
   const db = await getDb();
   if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
   const [licence] = await db.select().from(teamFlexLicences)
@@ -85,9 +102,6 @@ export async function checkExtensionEligibility(
   if (licence.extensionApplied || extension?.status === "applied") {
     return { eligible: false, reason: "The one Retake Extension for this Course Pass has already been used.", priceCents: 0, licenceId, courseKey: licence.courseKey };
   }
-  if (extension?.status === "pending") {
-    return { eligible: false, reason: "A Retake Extension checkout is already in progress for this Course Pass.", priceCents: 0, licenceId, courseKey: licence.courseKey };
-  }
 
   const [org] = await db.select({ province: organizations.province }).from(organizations)
     .where(eq(organizations.id, licence.organizationId)).limit(1);
@@ -95,6 +109,20 @@ export async function checkExtensionEligibility(
     return { eligible: false, reason: "Retake extensions are available for Canadian passes only.", priceCents: 0, licenceId, courseKey: licence.courseKey };
   const window = deriveExtensionWindow(licence, new Date());
   if (!window.eligible) return { eligible: false, reason: window.reason, priceCents: 0, licenceId, courseKey: licence.courseKey };
+  if (extension?.status === "pending") {
+    const checkable = extension.licenceId === licence.id && extension.organizationId === licence.organizationId &&
+      (extension.purchaserUserId === null || extension.purchaserUserId === identity.userId) &&
+      !!extension.stripeCheckoutSessionId && !extension.stripePaymentIntentId;
+    return {
+      eligible: false, pendingCheckout: true, pending: checkable ? extension : undefined,
+      paymentDeadline: licence.reportingEndsAt,
+      reason: "A Retake Extension checkout is already in progress for this Course Pass.",
+      priceCents: 0, licenceId, courseKey: licence.courseKey,
+    };
+  }
+  if (!hasTimeForCheckout(licence.reportingEndsAt)) {
+    return { eligible: false, reason: checkoutTooLate, priceCents: 0, licenceId, courseKey: licence.courseKey };
+  }
   return {
     eligible: true,
     priceCents: extensionPrice(licence.courseKey),
@@ -104,10 +132,56 @@ export async function checkExtensionEligibility(
   };
 }
 
+// This action can only return the original checkout or release an exact,
+// confirmed unpaid expiry. It never creates a checkout or grants access.
+export async function recoverRetakeExtensionCheckout(
+  licenceId: number,
+  identity: FlexOperatorIdentity,
+) {
+  const conflict = () => new TRPCError({
+    code: "CONFLICT",
+    message: "This checkout could not be verified. Refresh your Course Pass or contact support before paying again.",
+  });
+  const { pending, courseKey } = await readExtension(licenceId, identity);
+  if (!pending?.stripeCheckoutSessionId) throw conflict();
+  const session = await stripe.checkout.sessions.retrieve(pending.stripeCheckoutSessionId).catch(() => {
+    throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Stripe could not confirm this checkout. Try again shortly." });
+  });
+  if (session.id !== pending.stripeCheckoutSessionId || session.mode !== "payment" ||
+      session.metadata?.type !== "team_flex_extension" ||
+      session.metadata.teamFlexExtensionId !== String(pending.id) ||
+      session.metadata.licenceId !== String(licenceId) ||
+      !session.customer_email || normalizedEmail(session.customer_email) !== normalizedEmail(identity.email) ||
+      session.currency !== "cad" || session.amount_subtotal !== pending.priceCents) throw conflict();
+
+  // Ownership, access or the pending session can change during the provider read.
+  const current = await readExtension(licenceId, identity);
+  if (current.courseKey !== courseKey || current.pending?.id !== pending.id ||
+      current.pending.stripeCheckoutSessionId !== session.id ||
+      current.pending.priceCents !== pending.priceCents) throw conflict();
+  if (session.payment_status !== "unpaid" || session.status === "complete") {
+    return { state: "processing" as const };
+  }
+  if (session.status === "expired") {
+    if (!(await releaseExpiredRetakeExtensionCheckout(pending.id, session.id)).released) throw conflict();
+    return { state: "expired" as const };
+  }
+  if (session.status !== "open" || !session.url?.startsWith("https://checkout.stripe.com/")) throw conflict();
+  const db = await getDb();
+  if (!db || !(await getCommercialAvailability(db, ALL_PRODUCTS)).some(product => product.key === courseKey)) {
+    throw new TRPCError({ code: "PRECONDITION_FAILED", message: "This course is not currently available for a Retake Extension." });
+  }
+  // Older sessions can remain open past the point at which fulfilment
+  // would refuse a payment. Leave those pending for provider resolution.
+  if (!current.paymentDeadline || !(session.expires_at * 1000 <= current.paymentDeadline.getTime()) ||
+      session.expires_at * 1000 <= Date.now()) throw conflict();
+  return { state: "open" as const, url: session.url, licenceId };
+}
+
 export async function createRetakeExtensionCheckout(
   licenceId: number,
   identity: FlexOperatorIdentity,
-): Promise<{ url: string; extensionId: number }> {
+): Promise<{ url: string; extensionId: number; licenceId: number }> {
   const db = await getDb();
   if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
   const email = normalizedEmail(identity.email);
@@ -148,10 +222,9 @@ export async function createRetakeExtensionCheckout(
       throw new TRPCError({ code: "PRECONDITION_FAILED", message: "This course is not currently available for a Retake Extension." });
     }
 
-    const paymentDeadline = window.reportingEndsAt;
-    const earliestStripeExpiry = Date.now() + 31 * 60 * 1000;
-    if (!paymentDeadline || paymentDeadline.getTime() <= earliestStripeExpiry) {
-      throw new TRPCError({ code: "BAD_REQUEST", message: "The Retake Extension reporting window is too close to expiry to open a secure checkout." });
+    const paymentDeadline = licence.reportingEndsAt;
+    if (!hasTimeForCheckout(paymentDeadline)) {
+      throw new TRPCError({ code: "BAD_REQUEST", message: checkoutTooLate });
     }
     checkoutExpiresAt = Math.floor(Math.min(paymentDeadline.getTime(), Date.now() + 24 * 60 * 60 * 1000) / 1000);
 
@@ -206,8 +279,8 @@ export async function createRetakeExtensionCheckout(
         teamFlexExtensionId: String(extensionId),
         licenceId: String(licenceId),
       },
-      success_url: `${ENV.appBaseUrl}/course-pass/claim?extension_session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${ENV.appBaseUrl}/course-pass/claim`,
+      success_url: `${ENV.appBaseUrl}/course-pass/claim?extension_licence_id=${licenceId}&extension_session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${ENV.appBaseUrl}/course-pass/claim?extension_licence_id=${licenceId}`,
     });
     checkoutSessionId = session.id;
     const updateResult = await db.update(teamFlexExtensions).set({ stripeCheckoutSessionId: session.id })
@@ -216,7 +289,7 @@ export async function createRetakeExtensionCheckout(
       throw new Error("Retake Extension checkout state changed before the Stripe session could be recorded");
     }
     if (!session.url) throw new Error("Stripe did not provide a Checkout URL");
-    return { url: session.url, extensionId };
+    return { url: session.url, extensionId, licenceId };
   } catch (error) {
     let sessionExpired = !checkoutSessionId;
     if (checkoutSessionId) {
@@ -237,8 +310,8 @@ export async function createRetakeExtensionCheckout(
 
 /**
  * Releases an abandoned, unpaid Checkout Session so the licence holder can
- * start a fresh Retake Extension checkout. Stripe calls this only after the
- * session has expired. The exact session ID prevents an older webhook from
+ * start a fresh Retake Extension checkout. Use only after an expiry webhook
+ * or a direct check with Stripe confirms an unpaid expiry. The exact session ID prevents an older webhook from
  * changing a newer attempt.
  */
 export async function releaseExpiredRetakeExtensionCheckout(

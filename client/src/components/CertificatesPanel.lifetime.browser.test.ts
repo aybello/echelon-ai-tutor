@@ -151,7 +151,7 @@ async function fixture(run: (page: Page) => Promise<void>, training = false, unk
               courseName: "Water Treatment Grade T2", hasActivity: true, activeSeconds: 2110, sessionCount: 1 }],
           };
           if (path === "training.managerOperatorReport") return {
-            ...input, operatorName: owner + " reviewed operator " + orgId, activeSeconds: 2110, sessionCount: 1,
+            ...input, reviewVersion: "a".repeat(64), operatorName: owner + " reviewed operator " + orgId, activeSeconds: 2110, sessionCount: 1,
             supervisorReview: null, byActivity: [], attestations: [], sessions: [],
           };
           if (path === "training.attest") return { reportId: owner + "-private-report" };

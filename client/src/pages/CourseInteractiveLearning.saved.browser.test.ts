@@ -15,18 +15,18 @@ beforeAll(async () => {
       import React from 'react';
       import {createRoot} from 'react-dom/client';
       import {QueryClient,QueryClientProvider,onlineManager} from '@tanstack/react-query';
+      import { Route, Switch } from 'wouter';
       import Course from './client/src/pages/CourseInteractiveLearning';
       onlineManager.setOnline(true);
       window.__client = new QueryClient();
-      createRoot(document.getElementById('root')).render(<QueryClientProvider client={window.__client}><Course /></QueryClientProvider>);
+      createRoot(document.getElementById('root')).render(<QueryClientProvider client={window.__client}><Switch>
+        <Route path="/courses/:courseKey/interactive" component={Course} />
+        <Route><p>Practice route</p></Route>
+      </Switch></QueryClientProvider>);
     ` },
     plugins: [{ name: "synthetic-transport", setup(builder) {
-      builder.onResolve({ filter: /^(wouter|@\/lib\/trpc|@\/hooks\/usePageMeta)$/ }, args => ({ path: args.path, namespace: "fixture" }));
+      builder.onResolve({ filter: /^(@\/lib\/trpc|@\/hooks\/usePageMeta)$/ }, args => ({ path: args.path, namespace: "fixture" }));
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, args => ({ loader: "js", resolveDir: process.cwd(), contents: {
-        wouter: `import React from 'react';
-          export const useLocation=()=>['/courses/oit/interactive',()=>{}];
-          export const useRoute=()=>[true,{courseKey:'oit'}];export const useSearch=()=>'';
-          export const Link=({children,...props})=>React.createElement('a',props,children);`,
         "@/hooks/usePageMeta": `export const usePageMeta=()=>{};`,
         "@/lib/trpc": `import {useMutation,useQuery} from '@tanstack/react-query';
           import {getQueryKey} from '@trpc/react-query';
@@ -57,11 +57,10 @@ const signedIn: ProgressShape = { identityToken: "account-a-binding", stored: tr
 
 async function withPage(progress: ProgressShape, run: (page: Page) => Promise<void>, options: { recordFails?: boolean; analytics?: boolean } = {}) {
   const page = await browser.newPage();
-  await page.route("**/*", route => route.request().url() === "http://localhost/game-activity-fixture"
+  await page.route("**/*", route => route.request().url() === "http://localhost/courses/oit/interactive"
     ? route.fulfill({ contentType: "text/html", body: '<!doctype html><html><body><div id="root"></div></body></html>' }) : route.abort());
   try {
-    if (options.analytics) await page.goto("http://localhost/game-activity-fixture");
-    else await page.setContent('<!doctype html><html><body><div id="root"></div></body></html>');
+    await page.goto("http://localhost/courses/oit/interactive");
     await page.evaluate(({ progress, modes, recordFails, analytics }) => {
       const w = window as any;
       w.__sessionInputs = []; w.__recorded = []; w.__activity = [];
@@ -160,11 +159,12 @@ describe("course game results are saved only for signed-in learners", () => {
 });
 
 describe("identity and acknowledgement isolation", () => {
-  it("clears the four-second queue on an account refresh", async () => {
+  it("isolates the four-second queue until the original learner returns", async () => {
     await withPage(signedIn, async page => {
       await page.getByRole("button", { name: "Yes", exact: true }).click();
       await page.evaluate(() => {
         const w = window as any;
+        w.__previous = w.__getProgress;
         w.__getProgress = () => ({ stored: true, identityToken: "account-b-binding", today: { answered: 0, correct: 0, goal: 20 }, streakDays: 0, dueCount: 0, modes: [] });
         window.dispatchEvent(new Event("focus"));
       });
@@ -175,6 +175,18 @@ describe("identity and acknowledgement isolation", () => {
       await hidePage(page);
       await page.waitForFunction(() => (window as any).__recorded.length === 1);
       expect((await page.evaluate(() => (window as any).__recorded))[0].expectedIdentity).toBe("account-b-binding");
+      const retry = page.getByRole("button", { name: "Retry saving results" });
+      expect(await retry.count()).toBe(0);
+      await page.evaluate(() => {
+        Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "visible" });
+        const w = window as any;
+        w.__getProgress = w.__previous;
+        window.dispatchEvent(new Event("focus"));
+      });
+      await retry.click();
+      const writes = await page.evaluate(() => (window as any).__recorded);
+      expect(writes).toHaveLength(2);
+      expect(writes[1].expectedIdentity).toBe("account-a-binding");
     });
   }, 15000);
   it("does not claim success before a delayed ack or after stored false", async () => {
@@ -244,5 +256,119 @@ describe("anonymous course engagement independent of progress", () => {
       await page.getByRole("button", { name: "No", exact: true }).click();
       await page.waitForFunction(() => (window as any).__activity.length === 2);
     }, { analytics: true });
+  });
+});
+
+describe("small game batches survive navigation and revalidation", () => {
+  it.each([1, 2, 3, 4])("sends %i pending answers once on Back to course practice", async count => {
+    await withPage(signedIn, async page => {
+      for (let i = 0; i < count; i++) {
+        if (i) await page.getByRole("button", { name: /Next activity/ }).click();
+        await page.getByRole("button", { name: "Yes", exact: true }).click();
+      }
+      await page.getByRole("link", { name: /Back to course practice/ }).click();
+      await page.getByText("Practice route").waitFor();
+      await hidePage(page);
+      expect(await page.evaluate(() => (window as any).__recorded)).toEqual([
+        expect.objectContaining({
+          expectedIdentity: "account-a-binding", operationId: expect.stringMatching(/^[0-9a-f-]{36}$/),
+          results: Array.from({ length: count }, (_, i) => ({
+            itemId: "sw-" + (i + 1), mode: "rapid-swipe", correct: true,
+          })),
+        }),
+      ]);
+    });
+  }, 10000);
+
+  it("sends the waiting batch once after same-account focus", async () => {
+    await withPage(signedIn, async page => {
+      await page.getByRole("button", { name: "Yes", exact: true }).click();
+      await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+      await page.waitForFunction(() => (window as any).__recorded.length === 1);
+      await hidePage(page);
+      expect(await page.evaluate(() => (window as any).__recorded)).toHaveLength(1);
+    });
+  });
+
+  it("retries a lost acknowledgment with the same operation and payload", async () => {
+    await withPage(signedIn, async page => {
+      await page.getByRole("button", { name: "Yes", exact: true }).click();
+      await hidePage(page);
+      await page.getByRole("button", { name: "Retry saving results" }).click();
+      const sends = await page.evaluate(() => (window as any).__recorded);
+      expect(sends).toHaveLength(2);
+      expect(sends[0]).toEqual(sends[1]);
+    }, { recordFails: true });
+  });
+});
+
+it("offers a failed navigation batch only on the original learner’s return", async () => {
+  await withPage(signedIn, async page => {
+    await page.getByRole("button", { name: "Yes", exact: true }).click();
+    await page.getByRole("link", { name: /Back to course practice/ }).click();
+    await page.getByText("Practice route").waitFor();
+    await page.evaluate(() => {
+      const w = window as any;
+      const progress = w.__getProgress();
+      w.__restoreAccount = () => { w.__getProgress = () => progress; };
+      w.__getProgress = () => ({ ...progress, identityToken: "account-b-binding" });
+    });
+    await page.goBack();
+    await page.locator(".interactive-drill__pill", { hasText: "Ready to save results" }).waitFor();
+    const retry = page.getByRole("button", { name: "Retry saving results" });
+    expect(await retry.count()).toBe(0);
+    await page.evaluate(() => {
+      const w = window as any;
+      w.__restoreAccount();
+      w.__record = () => ({ stored: true, saved: 1, ignored: 0 });
+      window.dispatchEvent(new Event("focus"));
+    });
+    await retry.click();
+    await page.locator(".interactive-drill__pill", { hasText: "Progress saved" }).waitFor();
+    const writes = await page.evaluate(() => (window as any).__recorded);
+    expect(writes).toHaveLength(2);
+    expect(writes[0]).toEqual(writes[1]);
+  }, { recordFails: true });
+}, 15000);
+
+it("holds a batch if the page hides before returning identity is confirmed", async () => {
+  await withPage(signedIn, async page => {
+    await page.locator(".interactive-drill__pill", { hasText: "Ready to save results" }).waitFor();
+    await page.getByRole("button", { name: "Yes", exact: true }).click();
+    await page.evaluate(() => {
+      const w = window as any;
+      const original = w.__getProgress;
+      w.__getProgress = () => new Promise(resolve => {
+        w.__resolveIdentity = () => { w.__getProgress = original; resolve(original()); };
+      });
+      window.dispatchEvent(new Event("focus"));
+    });
+    await page.waitForFunction(() => Boolean((window as any).__resolveIdentity));
+    await hidePage(page);
+    expect(await page.evaluate(() => (window as any).__recorded)).toHaveLength(0);
+    await page.evaluate(() => (window as any).__resolveIdentity());
+    const retry = page.getByRole("button", { name: "Retry saving results" });
+    await retry.waitFor();
+    expect(await page.evaluate(() => (window as any).__recorded)).toHaveLength(0);
+    await retry.click();
+    await page.locator(".interactive-drill__pill", { hasText: "Progress saved" }).waitFor();
+    expect(await page.evaluate(() => (window as any).__recorded)).toHaveLength(1);
+  });
+});
+
+it("reports retired results without offering an endless retry of a committed save", async () => {
+  await withPage(signedIn, async page => {
+    await page.evaluate(() => {
+      (window as any).__record = () => ({ stored: true, saved: 1, ignored: 1 });
+    });
+    await page.getByRole("button", { name: "Yes", exact: true }).click();
+    await page.getByRole("button", { name: /Next activity/ }).click();
+    await page.getByRole("button", { name: "Yes", exact: true }).click();
+    await hidePage(page);
+    await page.getByText("1 result was excluded", { exact: false }).waitFor();
+    expect(await page.getByRole("button", { name: "Retry saving results" }).count()).toBe(0);
+    await page.getByRole("button", { name: "Dismiss", exact: true }).click();
+    await page.locator(".interactive-drill__pill", { hasText: "Ready to save results" }).waitFor();
+    expect(await page.evaluate(() => (window as any).__recorded)).toHaveLength(1);
   });
 });

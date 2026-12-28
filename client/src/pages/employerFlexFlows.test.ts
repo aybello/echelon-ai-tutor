@@ -9,8 +9,8 @@ import { isEmployerPath } from "../../../shared/sitePolicy";
 
 const state = vi.hoisted(() => ({
   token: "a".repeat(64), email: "operator@employer.test" as string | null,
-  invitation: undefined as any, invitationError: false, licences: [] as any[],
-  licenceError: false, sessionError: false, extension: undefined as { eligible: boolean; reason?: string; priceCents: number } | undefined,
+  invitation: undefined as any, invitationError: false, invitationCode: "NOT_FOUND", retryInvitation: vi.fn(), licences: [] as any[],
+  licenceError: false, sessionError: false, extension: undefined as { eligible: boolean; reason?: string; priceCents: number; pendingCheckout?: boolean } | undefined,
   overview: undefined as any, overviewError: false, summary: undefined as any,
   selectedLicenceId: null as number | null, seatCount: null as number | null,
   renderDialogs: false, buttons: [] as any[], queries: [] as any[], mutations: [] as any[],
@@ -63,14 +63,18 @@ vi.mock("@/lib/trpc", () => ({ trpc: new Proxy({}, { get: (_target, namespace) =
       if (namespace === "org" && procedure === "getOrgOverview") { data = state.overview; isError = state.overviewError; }
       if (namespace === "org" && ["listManagedOrganizations", "listMembers"].includes(String(procedure))) data = [];
       if (namespace === "orgIntel" && procedure === "getTeamReadinessSummary") data = state.summary;
-      return { data, isLoading: false, isFetching: false, isError, error: isError ? { message: "Unable to load" } : null, refetch: vi.fn() };
+      return {
+        data, isLoading: false, isFetching: false, isError,
+        error: isError ? { message: "Unable to load", data: { code: procedure === "getInvitation" ? state.invitationCode : undefined } } : null,
+        refetch: procedure === "getInvitation" ? state.retryInvitation : vi.fn(),
+      };
     },
     useMutation: () => ({ mutate: (input: unknown) => state.mutations.push({ namespace, procedure, input }), isPending: false }),
   }) });
 } }) }));
 
 import CoursePassClaim from "./CoursePassClaim";
-import OrgDashboard from "./OrgDashboard";
+import { OrgDashboard } from "./OrgDashboard";
 import { FlexLicencePanel } from "../components/FlexLicencePanel";
 
 const assigned = (id = 11, status = "assigned") => ({
@@ -87,7 +91,7 @@ beforeEach(() => {
   state.token = "a".repeat(64); state.email = "operator@employer.test";
   state.invitation = { licenceId: 12, courseName: "New invited course", termMonths: 3, activationDeadline: new Date("2027-03-18T12:00:00Z"), maskedEmail: "op***@employer.test" };
   state.licenceError = false; state.sessionError = false; state.extension = undefined;
-  state.invitationError = false; state.licences = []; state.selectedLicenceId = null; state.seatCount = null;
+  state.invitationError = false; state.invitationCode = "NOT_FOUND"; state.retryInvitation.mockReset(); state.licences = []; state.selectedLicenceId = null; state.seatCount = null;
   state.renderDialogs = false; state.buttons = []; state.queries = []; state.mutations = []; state.summary = undefined; state.overviewError = false;
   state.overview = { orgId: 7, orgName: "Example municipality", province: "nova-scotia", status: "active",
     tier: "all-access", billingType: "stripe", stripeSubscriptionId: "sub_fixture", seatsTotal: 10,
@@ -123,6 +127,20 @@ describe("exact employer Course Pass invitation resolution", () => {
       expect(state.queries.filter(q => q.procedure === "getRetakeExtensionEligibility")
         .every(q => !q.options.enabled)).toBe(true);
     }
+  });
+  it("retries an unavailable invitation without exposing cached details or switching to an unrelated pass", () => {
+    state.invitationError = true;
+    state.invitationCode = "INTERNAL_SERVER_ERROR";
+    state.licences = [assigned(11)];
+    const html = renderClaim();
+    expect(html).toContain("Retry invitation");
+    expect(html).not.toMatch(/This invitation is invalid|Claim Course Pass|New invited course|Activate Course|course-pass-picker/);
+    button("Retry invitation").onClick();
+    expect(state.retryInvitation).toHaveBeenCalledTimes(1);
+    state.invitationError = false;
+    expect(renderClaim()).toContain("Claim Course Pass");
+    button("Claim Course Pass").onClick();
+    expect(state.mutations).toEqual([{ namespace: "teamFlex", procedure: "claimInvitation", input: { token: state.token } }]);
   });
   it("ignores a cached invitation when the server reports the token was consumed", () => {
     state.invitationError = true;
@@ -180,6 +198,27 @@ describe("exact employer Course Pass invitation resolution", () => {
     expect(html).toContain("Course for pass 12"); expect(html).not.toContain("Course for pass 11");
     expect(html).not.toContain("Claim Course Pass");
     expect(state.queries.find(item => item.procedure === "getRetakeExtensionEligibility")?.input).toEqual({ licenceId: 12 });
+  });
+  it.each(["active", "expired"])("shows an existing %s pass checkout after return without offering another purchase", status => {
+    vi.stubGlobal("window", { location: { search: "?extension_licence_id=12&extension_session_id=cs_untrusted" } });
+    state.licences = [assigned(11, "active"), assigned(12, status)];
+    state.extension = { eligible: false, pendingCheckout: true, reason: "Checkout already in progress", priceCents: 0 };
+    const html = renderClaim();
+    expect(html).toContain("Course for pass 12");
+    expect(html).toContain("Checkout already in progress");
+    expect(html).not.toMatch(/Buy 90-day|Course for pass 11/);
+    button("Check and resume checkout").onClick();
+    expect(state.mutations).toEqual([{ namespace: "teamFlex", procedure: "recoverRetakeExtensionCheckout", input: { licenceId: 12 } }]);
+  });
+  it("preserves the selected pass through sign-in and refuses an unrelated pass on a substituted return", () => {
+    vi.stubGlobal("window", { location: { search: "?extension_licence_id=12" } });
+    state.email = null;
+    expect(renderClaim()).toContain(encodeURIComponent("/course-pass/claim?extension_licence_id=12"));
+    state.email = "other@example.test";
+    state.licences = [assigned(11, "active")];
+    expect(renderClaim()).toContain("unavailable for the signed-in account");
+    expect(renderClaim()).not.toMatch(/Course for pass 11|Buy 90-day|Check and resume checkout/);
+    expect(state.queries.filter(q => q.procedure === "getRetakeExtensionEligibility").every(q => !q.options.enabled)).toBe(true);
   });
   it("describes the expired pass extension only when the server offers it", () => {
     vi.stubGlobal("window", { location: { search: "" } });

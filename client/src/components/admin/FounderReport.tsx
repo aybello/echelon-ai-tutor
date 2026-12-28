@@ -91,6 +91,12 @@ function SpendEditor({data, currency, channel, close}: {
   </form>;
 }
 
+// A transient read failure must not remount a dirty editor. Authorization
+// failures, on the other hand, must hide all cached report data immediately.
+export function reportingAccessLost(error: { data?: { code?: string } | null } | null) {
+  return error?.data?.code === "FORBIDDEN" || error?.data?.code === "UNAUTHORIZED";
+}
+
 export function FounderPanel({data, onReview,currency,changeCurrency,region,setRegion,editor,setEditor}: {
   data: Report; onReview: () => void;currency: Currency;changeCurrency:(code:Currency)=>void;
   region:string;setRegion:(region:string)=>void;editor:Network|null;setEditor:(network:Network|null)=>void;
@@ -137,7 +143,7 @@ export function FounderPanel({data, onReview,currency,changeCurrency,region,setR
         })}</tbody>
       </table>
     </div>
-    {editor && <SpendEditor data={data} currency={currency} channel={editor} close={() => setEditor(null)}/>}
+    {editor && <SpendEditor key={currency + ":" + editor} data={data} currency={currency} channel={editor} close={() => setEditor(null)}/>}
     <p>A dash means there is no reliable denominator or the data is incomplete. Only paid campaign signals matched to the exact checkout count toward Google or Meta. Earlier and untagged orders stay in Other or unknown. CAC divides spend by first-time course buyers. ROAS divides gross sales by spend. Both require every day entered. Cost per start also requires access observations for every new buyer and at least one verified course answer.</p>
     <details id="founder-region-detail">
       <summary>Sales by study region and course</summary>

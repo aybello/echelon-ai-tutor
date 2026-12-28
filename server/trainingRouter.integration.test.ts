@@ -252,7 +252,12 @@ describe("training records database integrity", () => {
       status: "completed",
       completedAt: new Date(),
     });
-    const signed = await appRouter.createCaller(makeCtx(MANAGER_A)).training.attest({
+    const manager = appRouter.createCaller(makeCtx(MANAGER_A)).training;
+    const reviewed = await manager.managerOperatorReport({
+      operatorEmail: OPERATOR, courseKey: "class1-water", from: periodStart, to: periodEnd,
+    });
+    const signature = {
+      requestId: crypto.randomUUID(), reviewVersion: reviewed.reviewVersion,
       operatorEmail: OPERATOR,
       courseKey: "class1-water",
       from: periodStart,
@@ -266,7 +271,9 @@ describe("training records database integrity", () => {
       signerAuthority: "manager_acknowledgement",
       structuredAndJobRelatedConfirmed: true,
       confirmed: true,
-    });
+    } as const;
+    const [signed, retry] = await Promise.all([manager.attest(signature), manager.attest(signature)]);
+    expect(retry).toEqual(signed);
     const [attestationEvent] = await db.select({ eventName: productAnalyticsEvents.eventName })
       .from(productAnalyticsEvents)
       .where(and(

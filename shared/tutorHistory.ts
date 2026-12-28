@@ -26,3 +26,30 @@ export function boundTutorHistory(
   }
   return kept;
 }
+
+// Session summaries have a separate wire limit from individual tutor turns.
+export const AI_TUTOR_MAX_SESSION_MESSAGES = 40;
+
+/** Keep complete exchanges together when trimming. A short session may also
+ * include its introductory greeting or an unanswered learner question. */
+export function boundTutorSession(messages: readonly TutorHistoryMessage[]): TutorHistoryMessage[] {
+  if (messages.length <= AI_TUTOR_MAX_SESSION_MESSAGES &&
+      messages.reduce((size, message) => size + message.content.length, 0) <= AI_TUTOR_MAX_CONVERSATION_CHARS) {
+    return [...messages];
+  }
+  const kept: TutorHistoryMessage[] = [];
+  let chars = 0;
+  for (let i = messages.length - 1; i > 0; i--) {
+    const question = messages[i - 1], answer = messages[i];
+    if (answer.role !== "assistant" || question.role !== "user") continue;
+    chars += question.content.length + answer.content.length;
+    if (chars > AI_TUTOR_MAX_CONVERSATION_CHARS || kept.length + 2 > AI_TUTOR_MAX_SESSION_MESSAGES) break;
+    kept.unshift(question, answer);
+    i--;
+  }
+  return kept;
+}
+
+export function tutorSessionOwner(userId?: number | null, email?: string | null): string {
+  return userId != null ? `user:${userId}` : email ? `email:${email.trim().toLowerCase()}` : "guest";
+}

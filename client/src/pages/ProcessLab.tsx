@@ -117,7 +117,14 @@ export default function ProcessLab() {
 }
 
 export function OperatorLab({ initialNetwork }: { initialNetwork?: Network }) {
-  const search = useSearch();
+  const locationSearch = useSearch();
+  // Wouter observes replaceState too. Keep the live simulation mounted for
+  // our own position updates. External links and quiz history start a visit.
+  const visit = useRef({ latest: locationSearch, initial: locationSearch, revision: 0 });
+  if (visit.current.latest !== locationSearch) {
+    visit.current = { latest: locationSearch, initial: locationSearch, revision: visit.current.revision + 1 };
+  }
+  const search = visit.current.initial;
   const params = new URLSearchParams(search);
   const raw = params.get("plant") ?? "";
   const start = unitIds.find(id => id === params.get("unit"));
@@ -144,7 +151,12 @@ export function OperatorLab({ initialNetwork }: { initialNetwork?: Network }) {
   });
   return (
     <Lab
-      key={first + search}
+      key={first + visit.current.revision}
+      replacePosition={href => {
+        const next = new URL(href, window.location.href);
+        visit.current.latest = next.search.slice(1);
+        window.history.replaceState(window.history.state, "", window.location.pathname + next.search + window.location.hash);
+      }}
       search={search}
       first={first}
       start={start && first === plantFor(start) ? start : undefined}
@@ -152,10 +164,12 @@ export function OperatorLab({ initialNetwork }: { initialNetwork?: Network }) {
   );
 }
 function Lab({
+  replacePosition,
   search,
   first,
   start,
 }: {
+  replacePosition: (href: string) => void;
   search: string;
   first: PathKey;
   start?: UnitId;
@@ -314,6 +328,12 @@ function Lab({
   }
   const back = url(unit, selected ?? undefined);
   const quiz = back + "&quiz=1";
+  const lastPosition = useRef(back);
+  useEffect(() => {
+    if (lastPosition.current === back) return;
+    lastPosition.current = back;
+    replacePosition(back);
+  }, [back, replacePosition]);
   function show(key: PathKey, id?: UnitId, event?: Fault) {
     setPlant(key);
     setUnit(id);

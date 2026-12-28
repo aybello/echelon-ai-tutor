@@ -1,3 +1,5 @@
+import { useLayoutEffect } from "react";
+import { readRound, writeRound, type RoundDraft } from "@/lib/nyPrep/round";
 import BrowserRevision from "@/components/BrowserRevision";
 import { recordAnswer } from "@/lib/browserRevision";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -29,12 +31,34 @@ type Book = Awaited<ReturnType<Client["open"]["mutate"]>>;
 type Page = Awaited<ReturnType<Client["page"]["mutate"]>>;
 type Feedback = Awaited<ReturnType<Client["answer"]["mutate"]>>;
 type Prompt = Page["items"][number];
-type Source = { book: Book; index: Entry[] };
+type Source = { book: Book; index: Entry[]; restored?: RoundDraft & { history: Graded[] } };
 type Props = { selection: NYSelection; sample: boolean };
 type Graded = {
   questionId: number; module: string; selectedOption: number | null;
   correct: boolean; confidence: number | null; questionObj: Prompt & Feedback;
 };
+
+const roundKey = (book: Book) => ["ny.round.v1", book.path, book.version, book.owner].join(":");
+
+async function restoreRound(book: Book, api: Client, signal: AbortSignal): Promise<Source["restored"]> {
+  const draft = readRound(roundKey(book), book.index);
+  if (!draft) return;
+  try {
+    const items = draft.marks.length ? await api.review.mutate({
+      path: book.path, version: book.version, owner: book.owner, marks: draft.marks,
+    }, { signal }) : [];
+    const history = draft.marks.map(({ choice, id, confidence, review }, i) => {
+      const row = items[i];
+      if (row?.id !== id) throw new Error("Wrong review");
+      return { questionId: id, module: row.module, selectedOption: choice,
+        correct: choice === row.correctIndex, confidence, questionObj: { ...row, review } };
+    });
+    return { ...draft, history };
+  } catch (error) {
+    if (error instanceof TRPCClientError && error.data?.code === "BAD_REQUEST") return;
+    throw error;
+  }
+}
 
 function denied(err: unknown) {
   return err instanceof TRPCClientError && ["UNAUTHORIZED", "FORBIDDEN"].includes(err.data?.code);
@@ -98,7 +122,9 @@ function GradeCourse({ selection }: { selection: NYSelection }) {
       try {
         const book = await api.open.mutate({ path: id }, { signal });
         if (book.path !== id || book.index.length !== 1000) throw new Error("Wrong bank");
-        if (!signal.aborted) setLoaded({ book, index: book.index });
+        if (signal.aborted) return;
+        const restored = await restoreRound(book, api, signal);
+        if (!signal.aborted) setLoaded({ book, index: book.index, restored });
       } catch (err) {
         if (!signal.aborted) setLoaded(denied(err) ? "denied" : "error");
       }
@@ -151,7 +177,8 @@ function Practice(props: PracticeProps) {
   const [progress, setProgress] = useState(() => readProgress(slot));
   const [storageWarning, setStorageWarning] = useState(false);
   const [round, setRound] = useState(() => ({
-    filter: defaultFilter, revision: 0, ids: chooseIds(index, progress, defaultFilter),
+    filter: props.source.restored?.filter ?? defaultFilter, revision: 0,
+    ids: props.source.restored?.ids ?? chooseIds(index, progress, defaultFilter),
   }));
   function begin(filter: Filter, ids?: number[]) {
     setRound({ revision: round.revision + 1, filter, ids: ids ?? chooseIds(index, progress, filter) });
@@ -162,12 +189,12 @@ function Practice(props: PracticeProps) {
     try { localStorage.setItem(slot, JSON.stringify(next)); }
     catch { setStorageWarning(true); }
   }
-  return <Round {...props} key={round.revision} ids={round.ids} progress={progress} save={save}
+  return <Round {...props} draft={round.revision === 0 ? props.source.restored : undefined} key={round.revision} ids={round.ids} progress={progress} save={save}
     filter={round.filter} begin={begin} storageWarning={storageWarning} />;
 }
 
-function Round({ source, selection, api, onDenied, ids, progress, filter, begin, save, storageWarning }: PracticeProps & {
-  ids: number[]; progress: Record<number, Mark>; filter: Filter; storageWarning: boolean;
+function Round({ source, draft, selection, api, onDenied, ids, progress, filter, begin, save, storageWarning }: PracticeProps & {
+  draft?: Source["restored"]; ids: number[]; progress: Record<number, Mark>; filter: Filter; storageWarning: boolean;
   begin: (filter: Filter, ids?: number[]) => void; save: (id: number, mark: Mark) => void;
 }) {
   const { index, book } = source;
@@ -179,10 +206,10 @@ function Round({ source, selection, api, onDenied, ids, progress, filter, begin,
   const mock = profile ? wastewaterStudyHref(profile.track === "collection" ? "collection" : "treatment", "NY") + "&tab=mock&grade=" + grade : undefined;
   const bound = useMemo(() => ({ path: book.path, owner: book.owner, version: book.version }), [book]);
   const [page, setPage] = useState<Page>();
-  const [history, setHistory] = useState<Graded[]>([]);
-  const [pos, setPos] = useState(0);
-  const [selected, select] = useState<number | null>(null);
-  const [confidence, rate] = useState<number | null>(null);
+  const [history, setHistory] = useState<Graded[]>(draft?.history ?? []);
+  const [pos, setPos] = useState(draft?.pos ?? 0);
+  const [selected, select] = useState<number | null>(draft?.selected ?? null);
+  const [confidence, rate] = useState<number | null>(draft?.confidence ?? null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [showSteps, setSteps] = useState(false);
   const [tutorOpen, setTutor] = useState(false);
@@ -192,6 +219,15 @@ function Round({ source, selection, api, onDenied, ids, progress, filter, begin,
   const pending = useRef(false);
   const lifetime = useRef<AbortController | undefined>(undefined);
   const id = ids[pos];
+  const [roundWarning, setRoundWarning] = useState(false);
+  useLayoutEffect(() => {
+    const savedRound = writeRound(roundKey(book), {
+      ids, pos, filter, selected, confidence, updated: Date.now(),
+      marks: history.map(row => ({ id: row.questionId, choice: row.selectedOption,
+        confidence: row.confidence, review: row.questionObj.review ?? "" })),
+    });
+    setRoundWarning(!savedRound);
+  }, [book, ids, pos, filter, selected, confidence, history]);
   const previous = history[pos];
   const batch = Math.floor(pos / 20);
   useEffect(() => {
@@ -230,7 +266,7 @@ function Round({ source, selection, api, onDenied, ids, progress, filter, begin,
     pending.current = true;
     setBusy(true);
     try {
-      const result = await api.answer.mutate({ ...bound, id, token: page!.token, choice }, { signal });
+      const result = await api.answer.mutate({ ...bound, id, token: page!.token, choice, includeReview: true }, { signal });
       if (signal.aborted) return;
       if (result.id !== id) throw new Error("Wrong question");
       const correct = result.correctIndex === choice;
@@ -299,7 +335,10 @@ function Round({ source, selection, api, onDenied, ids, progress, filter, begin,
     mockExamHref={mock}
     studySession={{ missed: failed, results, notesKey: "ny-" + stream,
       navigation: <div className="mx-auto flex max-w-[920px] flex-wrap items-center justify-between gap-3 px-4">{studyLink}
-        {storageWarning && <span role="status">Progress is available in this tab only.</span>}</div>,
+        {storageWarning && <span role="status">Progress is available in this tab only.</span>}
+        {roundWarning && <p role="alert" className="w-full rounded-lg bg-amber-50 p-3 text-sm font-semibold text-amber-950">
+          This browser could not save your place. Switching tabs or reloading may restart this round.
+        </p>}</div>,
       utilities: <div className="practice-utilities"><button type="button" aria-pressed={saved}
         onClick={() => save(id, { saved: !saved })}>{saved ? "Remove bookmark" : "Bookmark"}</button></div>,
       nextLabel: pos + 1 === ids.length ? "See results" : undefined }}

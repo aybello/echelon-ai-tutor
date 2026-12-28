@@ -15,7 +15,7 @@ beforeAll(async () => {
       import {QueryClient,QueryClientProvider} from '@tanstack/react-query';
       import {observable} from '@trpc/server/observable';
       import {trpc} from './client/src/lib/trpc';
-      import {FounderPanel} from './client/src/components/admin/FounderReport';
+      import {FounderPanel, reportingAccessLost} from './client/src/components/admin/FounderReport';
       import {founderFixture} from './prototypes/ui-ux-preview/founderFixture';
       const queryClient = new QueryClient({defaultOptions:{queries:{retry:false}}});
       window.__reportReads=0; window.__writes=[];
@@ -23,6 +23,7 @@ beforeAll(async () => {
         const complete=data=>{observer.next({result:{data}});observer.complete();};
         if(op.path==='admin.founder.report') {
           window.__reportReads++;
+          if(window.__fail){observer.error(new Error("Offline"));return;}
           if(window.__delayRefresh && window.__reportReads>1) window.__finishRefresh=()=>complete(founderFixture(30));
           else complete(founderFixture(30));
         } else if(op.path==='admin.founder.saveSpend') {
@@ -35,7 +36,9 @@ beforeAll(async () => {
         const report=trpc.admin.founder.report.useQuery({days:30});
         return <><button onClick={()=>{setActive(false);setEditor(null);}}>Leave reporting</button>
           <button onClick={()=>setActive(true)}>Return reporting</button>
-          {active&&report.data&&<FounderPanel data={report.data} currency='cad' changeCurrency={()=>{}} onReview={()=>{}}
+          <button onClick={()=>report.refetch()}>Refresh</button>
+          {report.error&&<p role="alert">Could not refresh this report</p>}
+          {active&&report.data&&!reportingAccessLost(report.error)&&<FounderPanel data={report.data} currency='cad' changeCurrency={()=>{}} onReview={()=>{}}
             region={region} setRegion={setRegion} editor={editor} setEditor={setEditor}/>}</>;
       }
       createRoot(document.getElementById('root')).render(<trpc.Provider client={client} queryClient={queryClient}>
@@ -108,4 +111,23 @@ describe("Founder spend editor mounted-instance safety", () => {
       expect(await page.evaluate(() => (window as any).__writes.length)).toBe(1);
     } finally { await page.close(); }
   });
+});
+
+it("recovery keeps a scoped spend draft through a failed refresh and retry", async () => {
+  const page = await mount();
+  try {
+    const refresh = page.getByRole("button", { name: "Refresh", exact: true });
+    await page.getByRole("button", { name: "Edit Google spend in CAD" }).click();
+    const field = page.locator(".founder-editor input").first();
+    await field.fill("789.01");
+    await page.evaluate(() => { (window as any).__fail = true; });
+    await refresh.click();
+    await page.getByRole("alert").waitFor();
+    expect(await field.inputValue()).toBe("789.01");
+    await page.evaluate(() => { (window as any).__fail = false; });
+    await refresh.click();
+    await page.getByRole("alert").waitFor({ state: "hidden" });
+    expect(await field.inputValue()).toBe("789.01");
+    expect(await page.evaluate(() => (window as any).__writes.length)).toBe(0);
+  } finally { await page.close(); }
 });

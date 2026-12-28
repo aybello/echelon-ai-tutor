@@ -103,6 +103,7 @@ export const interactiveStartSessionResponseSchema = interactiveSessionResponseS
 const localDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional();
 export const interactiveRecordResultsInputSchema = z.object({
   courseKey,
+  operationId: z.string().uuid().optional(),
   expectedIdentity: z.string().min(1).max(128).optional(),
   results: z.array(z.object({ itemId: interactiveSafeIdSchema, mode: interactiveModeSchema, correct: z.boolean() }).strict()).min(1).max(50),
   localDate,

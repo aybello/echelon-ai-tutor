@@ -1,3 +1,4 @@
+import { newStudySaveId } from "@/lib/studySaveId";
 import { useT } from "@/lib/siteLanguage";
 import { guideUnit, labLink } from "@/lib/processLabLinks";
 import { useState, useMemo, useEffect, useRef } from "react";
@@ -83,6 +84,7 @@ function useCommandSimulation() {
   const [totalElapsed, setTotalElapsed] = useState(0);
   const [judgmentResponse, setJudgmentResponse] = useState("");
   const [judgmentDegraded, setJudgmentDegraded] = useState(false);
+  const runId = useRef<string>("");
   const finishedAt = useRef<number | null>(null);
   const startTimeRef = useRef<number>(0);
   const [stepStartedAt, setStepStartedAt] = useState(0);
@@ -109,7 +111,7 @@ function useCommandSimulation() {
   return {
     mode, setMode, selectedScenario, setSelectedScenario, stepIndex, setStepIndex,
     selectedChoice, setSelectedChoice, decisions, setDecisions, debrief, setDebrief,
-    choiceOrder, setChoiceOrder, finishedAt, totalElapsed, setTotalElapsed, judgmentResponse, setJudgmentResponse,
+    choiceOrder, setChoiceOrder, runId, finishedAt, totalElapsed, setTotalElapsed, judgmentResponse, setJudgmentResponse,
     judgmentDegraded, setJudgmentDegraded, startTimeRef, stepStartedAt, setStepStartedAt, guestId, step, commandScore,
     plantState,
   };
@@ -121,7 +123,7 @@ function CommandContent({ isCurrent, simulation }: BillingLifetime & {
   const {
     mode, setMode, selectedScenario, setSelectedScenario, stepIndex, setStepIndex,
     selectedChoice, setSelectedChoice, decisions, setDecisions, debrief, setDebrief,
-    choiceOrder, setChoiceOrder, finishedAt, totalElapsed, setTotalElapsed, judgmentResponse, setJudgmentResponse,
+    choiceOrder, setChoiceOrder, runId, finishedAt, totalElapsed, setTotalElapsed, judgmentResponse, setJudgmentResponse,
     judgmentDegraded, setJudgmentDegraded, startTimeRef, stepStartedAt, setStepStartedAt, guestId, step, commandScore,
     plantState,
   } = simulation;
@@ -189,6 +191,7 @@ function CommandContent({ isCurrent, simulation }: BillingLifetime & {
     setDebrief(null);
     const steps = s.steps.flatMap(item => [item, ...Object.values(item.branchSteps ?? {})]);
     setChoiceOrder(new Map(steps.map(item => [item.id, shuffle(item.choices)])));
+    runId.current = newStudySaveId();
     finishedAt.current = null;
     queueDrillMutation.reset();
     judgmentMutation.reset();
@@ -276,6 +279,7 @@ function CommandContent({ isCurrent, simulation }: BillingLifetime & {
 
     const finalDecisions = [...decisions];
     const result = await debriefMutation.mutateAsync({
+      runId: runId.current,
       decisions: finalDecisions.map(d => ({
         stepId: d.stepId,
         choiceId: d.choiceId,

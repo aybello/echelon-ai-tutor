@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { newStudySaveId } from "@/lib/studySaveId";
 import { trpc } from "@/lib/trpc";
 
 type Change = { id: string; known: boolean };
@@ -14,8 +15,9 @@ export function useFlashcardPersistence(
   totalCards: number
 ) {
   const utils = trpc.useUtils();
+  const scope = { examType, cacheScope: email, expectedEmail: email };
   const query = trpc.flashcard.getProgress.useQuery(
-    { examType, cacheScope: email },
+    scope,
     { enabled: !!email, staleTime: 0, refetchOnMount: "always", retry: 2 }
   );
   const mutation = trpc.flashcard.updateProgress.useMutation();
@@ -86,7 +88,7 @@ export function useFlashcardPersistence(
           const save = queue[0];
           const result = await refs.current.mutation.mutateAsync({
             ...save,
-            examType,
+            ...scope,
           });
           if (!result.success) throw new Error("Not saved");
           queue.shift();
@@ -97,14 +99,10 @@ export function useFlashcardPersistence(
             /* Retry receipt is safe if storage is unavailable. */
           }
           render();
-          await refs.current.utils.flashcard.getProgress.cancel({
-            examType,
-            cacheScope: email,
-          });
-          refs.current.utils.flashcard.getProgress.setData(
-            { examType, cacheScope: email },
-            result
-          );
+          if (disposed) return;
+          await refs.current.utils.flashcard.getProgress.cancel(scope);
+          if (disposed) return;
+          refs.current.utils.flashcard.getProgress.setData(scope, result);
         }
         if (!disposed) {
           setStatus("saved");
@@ -122,7 +120,7 @@ export function useFlashcardPersistence(
     controller.current = {
       change(c) {
         const save = {
-          operationId: crypto.randomUUID(),
+          operationId: newStudySaveId(),
           changes: [c],
           totalCards: refs.current.totalCards,
           createdAt: Math.max(Date.now(), (queue.at(-1)?.createdAt ?? 0) + 1),

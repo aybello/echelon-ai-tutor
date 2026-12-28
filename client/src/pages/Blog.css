@@ -1,3 +1,7 @@
+/* Journal Back restores an exact saved list offset. Prevent a late header
+   image or font reflow from also adjusting it via browser scroll anchoring. */
+.public-redesign-blog { overflow-anchor: none; }
+
 .journal-shell, .journal-footer {
   width: min(1128px, calc(100% - 40px));
   margin-inline: auto;

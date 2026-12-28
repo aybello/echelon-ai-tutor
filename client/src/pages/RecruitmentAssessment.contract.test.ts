@@ -26,6 +26,7 @@ const h = vi.hoisted(() => ({
   submit: vi.fn(),
   initialQuery: vi.fn(),
   autoQuery: false,
+  observeRenders: false,
   monotonicMs: 0,
   tick: null as null | (() => void),
   listeners: new Map<string, Set<(...args: any[]) => void>>(),
@@ -120,7 +121,16 @@ vi.mock("@/lib/trpc", () => ({
             h.dirty = true;
             return unsubscribe;
           }, []);
-          return h.query;
+          // React Query reattaches the observer on render after cache eviction.
+          const current = h.observeRenders ? observer.current : null;
+          const defaults = current ? {
+            ...current.options, ...options, _optimisticResults: "optimistic",
+          } : null;
+          const result = current?.getOptimisticResult(defaults);
+          React.useEffect(() => {
+            if (current) current.setOptions(defaults);
+          }, [current, defaults]);
+          return result ?? h.query;
         },
       },
       start: { useMutation: () => ({ mutateAsync: h.start }) },
@@ -298,6 +308,7 @@ beforeEach(() => {
   h.mounted = true;
   h.updatesAfterUnmount = 0;
   h.autoQuery = false;
+  h.observeRenders = false;
   h.monotonicMs = 0;
   h.tick = null;
   h.listeners.clear();
@@ -1989,5 +2000,66 @@ describe("candidate recorded recruitment difficulty headers", () => {
     expect(h.start).not.toHaveBeenCalled();
     expect(h.save).not.toHaveBeenCalled();
     expect(h.submit).not.toHaveBeenCalled();
+  });
+});
+
+describe("candidate assessment re-entry", () => {
+  const form = {
+    ...fixture,
+    questionCount: 2,
+    questions: [
+      ...fixture.questions,
+      { ...fixture.questions[0], id: "q2", prompt: "Second question" },
+    ],
+    answers: { q1: 1, q2: 0 },
+  };
+
+  it.each(["focus", "visibility", "both"])("rechecks once on %s, retaining the cursor and original deadline", async mode => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    try {
+      h.observeRenders = true;
+      await freshTimedQuery(form, 0);
+      button(render(), "Next").props.onClick();
+      expect(text(render())).toContain("Second question");
+      h.fetch.mockResolvedValue({ ...form, serverNowMs: form.serverNowMs + 20_000 });
+      if (mode !== "focus") {
+        Object.defineProperty(document, "visibilityState", { configurable: true, value: "hidden" });
+        emit("visibilitychange");
+        await settle();
+        expectPrivateContentCleared();
+        expect(h.fetch).not.toHaveBeenCalled();
+        Object.defineProperty(document, "visibilityState", { value: "visible" });
+        emit("visibilitychange");
+        await settle();
+      }
+      if (mode !== "visibility") emit("focus");
+      vi.advanceTimersByTime(150);
+      await settle();
+      expect(h.initialQuery).toHaveBeenCalledTimes(1);
+      expect(h.fetch).toHaveBeenCalledTimes(1);
+      expect(text(render())).toContain("Second question");
+      expect(nodes(render()).find(n => n.type === "radio-group").props.value).toBe("0");
+      expect(timer()).toContain("04:40");
+      expect(h.save).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("offers an explicit retry if the session refresh fails", async () => {
+    h.observeRenders = true;
+    await freshTimedQuery(form, 0);
+    button(render(), "Next").props.onClick();
+    h.fetch.mockRejectedValueOnce(new Error("Connection interrupted")).mockResolvedValueOnce(form);
+    emit("focus");
+    await settle();
+    expectPrivateContentCleared();
+    const notice = nodes(render()).find(node => node.type?.name === "ErrorNotice");
+    expect(notice.props.message).toContain("Connection interrupted");
+    notice.props.onRetry();
+    await settle();
+    expect(text(render())).toContain("Second question");
+    expect(h.fetch).toHaveBeenCalledTimes(2);
+    expect(h.save).not.toHaveBeenCalled();
   });
 });

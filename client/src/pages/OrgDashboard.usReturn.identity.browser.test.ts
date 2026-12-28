@@ -94,10 +94,11 @@ async function fixture(run: (page: Page) => Promise<void>, target = href) {
       const state: any = w.returnFixture = {
         owner: "A", calls: [], holds: new Set(["usTeam.checkoutStatus"]),
         overview(owner: string, orgId: number) {
+          const canadian = location.hostname === "echeloninstitute.ca";
           return { orgId, orgName: owner + " owned organization", managerEmail: owner.toLowerCase() + "@example.test",
-            province: "united-states", tier: "all-access", billingType: "stripe-us-12m", isPrimaryOwner: true,
+            province: canadian ? "ontario" : "united-states", tier: "all-access", billingType: canadian ? "stripe" : "stripe-us-12m", isPrimaryOwner: true,
             status: "active", seatsTotal: 10, seatsAssigned: 1, seatsUsedThisTerm: 1, activeThisWeek: 0,
-            avgReadiness: 0, onTrackCount: 0, allowedCourseKeys: ["ca-water-treatment-t2"],
+            avgReadiness: 0, onTrackCount: 0, allowedCourseKeys: canadian ? ["class1-water", "class2-water"] : ["ca-water-treatment-t2"],
             termStart: "2026-01-01T00:00:00Z", termEnd: "2030-01-01T00:00:00Z" };
         },
         member(owner: string) {
@@ -114,7 +115,7 @@ async function fixture(run: (page: Page) => Promise<void>, target = href) {
               courseName: "Water Treatment Grade T2", hasActivity: true, sessionCount: 1, activeSeconds: 2110 })),
           };
           if (path === "training.managerOperatorReport" || path === "training.mySummary") return {
-            ...input, operatorName: owner + " reviewed operator", activeSeconds: 2110, sessionCount: 1,
+            ...input, reviewVersion: "b".repeat(64), operatorName: owner + " reviewed operator", activeSeconds: 2110, sessionCount: 1,
             supervisorReview: input.orgId === 7 ? null : { supervisorReviewSeconds: 1800 },
             byActivity: [{ label: "Quiz", activityType: "quiz", activeSeconds: 2110, sessionCount: 1 }],
             attestations: [], sessions: [], byCourse: [],
@@ -152,7 +153,7 @@ async function fixture(run: (page: Page) => Promise<void>, target = href) {
         }))).then(results => new Response(JSON.stringify(results), { status: 200, headers: { "Content-Type": "application/json" } }));
       };
     });
-    await page.route("**/*", route => route.request().isNavigationRequest() && route.request().url().startsWith(origin + "/")
+    await page.route("**/*", route => route.request().isNavigationRequest() && route.request().url().startsWith(new URL(target).origin + "/")
       ? route.fulfill({ contentType: "text/html", body: html }) : route.abort());
     await page.goto(target);
     await run(page);
@@ -576,3 +577,72 @@ it("keeps an incomplete single-seat assignment in the form without dispatching i
     await calls(page, assignmentPath, 0);
   });
 }, 16000);
+
+it("retires a Canadian assignment draft on identity change and binds the next to its verified manager and team", async () => {
+  await fixture(async page => {
+    await page.getByRole("button", { name: "Assign Seat", exact: true }).click();
+    const email = page.getByPlaceholder("Operator work email");
+    await email.fill("first@example.test");
+    await page.locator("#assign-course-class1-water").click();
+    await page.evaluate(() => {
+      (window as any).returnFixture.owner = "B";
+      window.dispatchEvent(new StorageEvent("storage", { key: "echelon.identity-change.event", newValue: "1".repeat(32) }));
+    });
+    await page.getByRole("heading", { name: "B owned organization", exact: true }).waitFor();
+    expect(await page.getByRole("dialog").count()).toBe(0);
+    await page.getByRole("button", { name: "Assign Seat", exact: true }).click();
+    expect(await email.inputValue()).toBe("");
+    expect(await page.locator("#assign-course-class1-water").isChecked()).toBe(false);
+    await email.fill("second@example.test");
+    await page.locator("#assign-course-class2-water").click();
+    await page.evaluate(path => (window as any).returnFixture.holds.add(path), assignmentPath);
+    await page.getByRole("button", { name: "Add Operator", exact: true }).click();
+    const writes = await mutationEvidence(page, assignmentPath, 1);
+    expect(writes[0]).toMatchObject({ owner: "B", input: {
+      orgId: 8, expectedActorEmail: "b@example.test", email: "second@example.test", courseKeys: ["class2-water"],
+    } });
+    await settle(page, assignmentPath, 0, false, { email: "second@example.test", enrollment: { status: "sent" } });
+    await page.getByRole("dialog").waitFor({ state: "detached" });
+  }, "https://echeloninstitute.ca/team");
+}, 20000);
+
+it("keeps an unconfirmed course edit, locks it while saving and retries exactly the selected courses", async () => {
+  await fixture(async page => {
+    const path = "org.updateSeatCourse";
+    await page.evaluate(path => (window as any).returnFixture.holds.add(path), path);
+    const edit = page.getByRole("button", { name: "Edit courses for A private operator" });
+    await edit.click();
+    const save = page.getByRole("button", { name: "Save", exact: true });
+    const checks = page.getByRole("row").filter({ has: save }).getByRole("checkbox");
+    await checks.nth(0).click();
+    await checks.nth(1).click();
+    await save.click();
+    const first = await mutationEvidence(page, path, 1);
+    expect(first[0].input).toMatchObject({ orgId: 7, expectedActorEmail: "a@example.test", courseKeys: ["class1-water", "class2-water"] });
+    expect(await page.getByRole("button", { name: "Saving…" }).isDisabled()).toBe(true);
+    await settle(page, path, 0, true);
+    await save.waitFor();
+    expect(await checks.nth(0).isChecked()).toBe(true);
+    expect(await checks.nth(1).isChecked()).toBe(true);
+    await save.click();
+    const retry = await mutationEvidence(page, path, 2);
+    expect(retry[1].input).toEqual(first[0].input);
+    await settle(page, path, 1, false, { success: true });
+    await edit.waitFor();
+  }, "https://echeloninstitute.ca/team");
+}, 20000);
+
+it.each(["/training-hours", "/team/training-hours?orgId=9"])("recovery keeps invalid dates editable on %s", async path => {
+  await fixture(async page => {
+    const dates = page.locator('input[type="date"]');
+    await dates.last().waitFor();
+    const end = await dates.last().inputValue();
+    await dates.last().fill("2000-01-01");
+    await page.getByText("Choose an end date on or after the start date.").waitFor();
+    expect(await dates.count()).toBe(2);
+    expect(await page.locator("main").innerText()).not.toMatch(/verify your email|manager verification/i);
+    await dates.last().fill(end);
+    await page.getByText("0.59 h", { exact: true }).first().waitFor();
+    expect(await dates.last().inputValue()).toBe(end);
+  }, origin + path);
+}, 18000);

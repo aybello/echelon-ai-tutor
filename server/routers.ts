@@ -4,6 +4,8 @@ import { observePaidCourse } from "./paidCourseActivation";
 import { employerAdoptionRouter } from "./routers/employerAdoptionRouter";
 import { studyCrewRouter } from "./routers/studyCrewRouter";
 import { referralRouter } from "./routers/referralRouter";
+import { commitStudySave, readStudyReceipt, studyReceipt } from "./studySaveReceipts";
+import { AI_TUTOR_MAX_SESSION_MESSAGES, boundTutorSession, tutorSessionOwner } from "../shared/tutorHistory";
 import { labContext, labInput } from "./processLabTutor";
 import { equipmentContext } from "../shared/equipmentContext";
 import { equipmentCourse } from "../shared/equipmentStudy";
@@ -169,6 +171,14 @@ async function mockLearnerContext(ctx: TrpcContext, key: string, token?: string,
 function usesOwnerMockRecovery(key: string) {
   return (!!quebecWastewaterBank(key) && resolveCourseKey(key)?.isActive === true) ||
     usesStateMockAccess(key) || key === "fl-wastewater-treatment" || key === "in-wastewater-treatment";
+}
+
+function checkTutorOwner(ctx: TrpcContext, expectedOwner?: string) {
+  const owner = tutorSessionOwner(ctx.user?.id, ctx.studentEmail);
+  if (expectedOwner !== undefined && expectedOwner !== owner) {
+    throw new TRPCError({ code: "CONFLICT", message: "Your account changed. Reopen the tutor and try again." });
+  }
+  return owner;
 }
 
 export const appRouter = router({
@@ -1246,6 +1256,7 @@ export const appRouter = router({
     chat: publicProcedure
       .input(
         z.object({
+          expectedOwner: z.string().min(1).max(330).optional(),
           // Learner messages stay short; assistant replies may be full worked
           // solutions and must round-trip as history (see aiTutorPolicy).
           messages: z.array(
@@ -1284,6 +1295,7 @@ export const appRouter = router({
       )
       .mutation(async ({ input, ctx }) => {
         assertLearnerStateAllowed(ctx);
+        checkTutorOwner(ctx, input.expectedOwner);
         const course = resolveCourseKey(input.examType);
         if (!course?.isActive) {
           throw new TRPCError({ code: "BAD_REQUEST", message: "Unknown or inactive course." });
@@ -1540,25 +1552,28 @@ export const appRouter = router({
       }),
 
     /**
-     * saveSession — called when the student closes the AI tutor panel.
+     * saveSession — called when the student closes or leaves the AI tutor panel.
      * Generates a summary via LLM and saves the session to ai_chat_sessions.
      */
     saveSession: publicProcedure
       .input(
         z.object({
+          expectedOwner: z.string().min(1).max(330).optional(),
+          operationId: z.string().uuid().optional(),
           examType: z.string().min(1).max(64),
           messages: z.array(
             z.discriminatedUnion("role", [
               z.object({ role: z.literal("user"), content: z.string().min(1).max(AI_TUTOR_MAX_USER_MESSAGE_CHARS) }),
               z.object({ role: z.literal("assistant"), content: z.string().min(1).max(AI_TUTOR_MAX_ASSISTANT_MESSAGE_CHARS) }),
             ])
-          ).min(1).max(40),
+          ).min(1).max(AI_TUTOR_MAX_SESSION_MESSAGES),
           sessionStartMs: z.number().int().positive(), // unix ms when panel was opened
           accessToken: z.string().max(4096).optional(),
         })
       )
       .mutation(async ({ input, ctx }) => {
         assertLearnerStateAllowed(ctx);
+        const owner = checkTutorOwner(ctx, input.expectedOwner);
         const course = resolveCourseKey(input.examType);
         if (!course?.isActive) {
           throw new TRPCError({ code: "BAD_REQUEST", message: "Unknown or inactive course." });
@@ -1580,6 +1595,15 @@ export const appRouter = router({
           const tokenResult = await verifyAccessTokenAndRecheckDb(input.accessToken, course.courseKey);
           resolvedEmail = tokenResult.hasAccess ? tokenResult.email : null;
         }
+        if (input.operationId && (owner === "guest" || !input.expectedOwner)) {
+          throw new TRPCError({ code: "UNAUTHORIZED", message: "Sign in to save this tutor session." });
+        }
+        const receipt = input.operationId ? studyReceipt(input.operationId, "tutor", owner, {
+          examType: input.examType, sessionStartMs: input.sessionStartMs, messages: input.messages,
+        }) : null;
+        const db = await getDb();
+        if (!db) return { saved: false };
+        if (receipt && await readStudyReceipt(db, receipt)) return { saved: true };
         await enforceAiTutorDailyQuota({
           userId: resolvedUserId?.toString() ?? null,
           email: resolvedEmail,
@@ -1591,7 +1615,7 @@ export const appRouter = router({
 
         try {
           // Bound the summary prompt the same way the chat prompt is bounded.
-          const conversationText = boundTutorHistory(input.messages, { maxMessages: 40 })
+          const conversationText = boundTutorSession(input.messages)
             .map((m) => `${m.role === "user" ? "Student" : "Tutor"}: ${m.content}`)
             .join("\n");
 
@@ -1641,10 +1665,8 @@ export const appRouter = router({
             console.warn("[AI Tutor] saveSession: summary was empty/placeholder — skipping DB write to protect tutor memory.");
             return { saved: false };
           }
-          const db = await getDb();
-          if (!db) return { saved: false };
 
-          await db.insert(aiChatSessions).values({
+          const session = {
             userId: resolvedUserId ?? undefined,
             studentEmail: resolvedUserId ? undefined : resolvedEmail ?? undefined,
             examType: input.examType,
@@ -1653,7 +1675,15 @@ export const appRouter = router({
             summary,
             sessionStart: new Date(input.sessionStartMs),
             sessionEnd: new Date(),
-          });
+          };
+          if (receipt) {
+            const result = await commitStudySave(db, receipt, async tx => {
+              await tx.insert(aiChatSessions).values(session);
+            });
+            if (result.replay) return { saved: true };
+          } else {
+            await db.insert(aiChatSessions).values(session);
+          }
 
           // Increment totalSessions on the student profile (OAuth users only — OTP profiles use email)
           if (resolvedUserId) {
@@ -1680,7 +1710,8 @@ export const appRouter = router({
 
           return { saved: true, summary };
         } catch (err) {
-          console.error("[AI Tutor] saveSession error:", err);
+          if (err instanceof TRPCError && err.code === "CONFLICT") throw err;
+          console.warn("[AI Tutor] Session summary could not be saved.");
           return { saved: false };
         }
       }),

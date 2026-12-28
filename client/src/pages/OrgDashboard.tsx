@@ -305,6 +305,9 @@ export default function OrgDashboardRoute() {
   if (usTeamSite() && (flexCheckoutReturn(search) || !/^cs_[A-Za-z0-9_-]{1,125}$/.test(session))) {
     return <UsTeamReturnBoundary sessionId="" />;
   }
+  // An identity hint or a history restore must retire the entire Canadian
+  // workspace too, including its private query cache and pending forms.
+  if (!usTeamSite()) return <PrivateTeamWorkspace>{() => <OrgDashboard />}</PrivateTeamWorkspace>;
   return <OrgDashboard />;
 }
 
@@ -360,12 +363,8 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
   const [selectedOrgId, setSelectedOrgId] = useState<number | undefined>(usOrder?.orgId);
   const [assessmentMember, setAssessmentMember] = useState<{ orgId: number; memberId: number; label: string } | null>(null);
   const organizationQuery = trpc.org.listManagedOrganizations.useQuery(undefined, { retry: false, enabled: !verifyingCheckout });
-  const orgInput = { orgId: selectedOrgId ?? confirmedFlexOrgId };
-  function handleOrganizationChange(value: string) {
-    const nextOrgId = Number(value);
-    if (nextOrgId === selectedOrgId) return;
-    // Discard the old organization's drafts in the same update as the chooser.
-    // A shared operator email must never carry a pending action into another org.
+  const selection = { orgId: selectedOrgId ?? confirmedFlexOrgId };
+  function clearManagerDrafts() {
     setShowWelcomeBanner(false);
     setRosterSearch("");
     setRosterStage("all");
@@ -385,6 +384,14 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
     setManageSeatsOpen(false);
     setNewSeatCount(0);
     setAssessmentMember(null);
+    setCourseState("");
+    setCourseSearch("");
+    setEditSearch("");
+  }
+  function handleOrganizationChange(value: string) {
+    const nextOrgId = Number(value);
+    if (nextOrgId === selectedOrgId) return;
+    clearManagerDrafts();
     setManagerView("operators");
     setSelectedOrgId(nextOrgId);
   }
@@ -404,7 +411,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
   // Queries
   // P2b fix: when arriving post-purchase, retry up to 6 times (every 3s = 18s window)
   // to give the Stripe webhook time to provision the org before showing an error.
-  const overviewQuery = trpc.org.getOrgOverview.useQuery(orgInput, {
+  const overviewQuery = trpc.org.getOrgOverview.useQuery(selection, {
     enabled: !verifyingCheckout,
     retry: (failureCount, error) => {
       if (isPostPurchase && failureCount < 6) return true;
@@ -412,7 +419,10 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
     },
     retryDelay: 3000,
   });
-  const isManager = !verifyingCheckout && !!overviewQuery.data;
+  // Discovery may omit the selection. Bind subsequent reads and actions
+  // explicitly to the organization actually displayed, even for one team.
+  const orgInput = { orgId: overviewQuery.data?.orgId ?? selection.orgId };
+  const isManager = !verifyingCheckout && !!overviewQuery.data && !overviewQuery.isError;
   const hasSeatContract = isManager && overviewQuery.data?.tier !== "course-pass" && overviewQuery.data?.billingType !== "course-pass";
   const membersQuery = trpc.org.listMembers.useQuery(orgInput, { retry: false, enabled: hasSeatContract });
   const attentionQuery = trpc.org.getAttention.useQuery(orgInput, { retry: false, enabled: hasSeatContract });
@@ -423,6 +433,14 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
   });
   const [deskDeniedIdentity, setDeskDeniedIdentity] = useState("");
   const deskIdentity = JSON.stringify([overviewQuery.data?.orgId, overviewQuery.data?.managerEmail]);
+  // A background refresh can change the default organization or the actor
+  // without the chooser ever firing. Discard the previous drafts before paint.
+  const managerScope = isManager ? deskIdentity : null;
+  const draftOwner = useRef(managerScope);
+  useLayoutEffect(() => {
+    if (draftOwner.current && draftOwner.current !== managerScope) clearManagerDrafts();
+    draftOwner.current = managerScope;
+  }, [managerScope]);
   useEffect(() => {
     if (overviewQuery.data?.province === "united-states" && managerView === "recruitment") setManagerView("operators");
   }, [overviewQuery.data?.province, managerView]);
@@ -456,7 +474,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
     const lifetime = new AbortController();
     actionScope.current = lifetime.signal;
     return () => lifetime.abort();
-  }, [deskIdentity, orgInput.orgId]);
+  }, [managerScope, orgInput.orgId]);
   const beginAction = () => actionScope.current;
   const actionError = (err: { message: string }, _input: unknown, scope?: AbortSignal) => {
     if (scope && !scope.aborted) toast.error(err.message);
@@ -493,6 +511,8 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
     onMutate: beginAction,
     onSuccess: (_data, _input, scope) => {
       if (!scope || scope.aborted) return;
+      setEditCourseTarget(null);
+      setEditCourseKeys([]);
       toast.success("Course updated");
       utils.org.listMembers.invalidate();
       utils.org.getAttention.invalidate();
@@ -805,8 +825,10 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
 
   // ── Assign handler ─────────────────────────────────────────────────────────
 
+  const seatScope = { orgId: overview.orgId, expectedActorEmail: overview.managerEmail };
   const handleAssign = () => {
-    if (!hasSeatContract || usAccessPaused) return;
+    if (!hasSeatContract || usAccessPaused || !overview.managerEmail || overviewQuery.isFetching ||
+        assignSeat.isPending || assignSeats.isPending) return;
     if (bulkMode) {
       const emails = bulkEmails
         .split(/[\n,;]+/)
@@ -820,7 +842,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
         toast.error("Select at least one course before bulk-assigning operators.");
         return;
       }
-      assignSeats.mutate({ ...orgInput, emails, courseKeys: assignCourseKeys });
+      assignSeats.mutate({ ...seatScope, emails, courseKeys: assignCourseKeys });
     } else {
       if (!assignEmail.trim() || !assignEmail.includes("@")) {
         toast.error("Please enter a valid email address.");
@@ -830,7 +852,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
         toast.error("Select at least one course before assigning this operator.");
         return;
       }
-      assignSeat.mutate({ ...orgInput, email: assignEmail.trim().toLowerCase(), name: assignName.trim() || undefined, courseKeys: assignCourseKeys });
+      assignSeat.mutate({ ...seatScope, email: assignEmail.trim().toLowerCase(), name: assignName.trim() || undefined, courseKeys: assignCourseKeys });
     }
   };
 
@@ -1330,7 +1352,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
                                   <label key={opt.key} className="flex items-center gap-2 cursor-pointer hover:bg-slate-50 rounded px-1 py-0.5">
                                     <Checkbox
                                       checked={editCourseKeys.includes(opt.key)}
-                      disabled={usTeam && editCourseKeys.length >= 10 && !editCourseKeys.includes(opt.key)}
+                                      disabled={updateSeatCourse.isPending || (usTeam && editCourseKeys.length >= 10 && !editCourseKeys.includes(opt.key))}
                                       onCheckedChange={(checked) => {
                                         setEditCourseKeys(prev =>
                                           checked ? [...prev, opt.key] : prev.filter(k => k !== opt.key)
@@ -1345,23 +1367,24 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
                                 <Button
                                   size="sm"
                                   className="h-6 text-xs px-2"
-                                  disabled={usAccessPaused || editCourseKeys.length === 0}
+                                  disabled={usAccessPaused || !overview.managerEmail || overviewQuery.isFetching || updateSeatCourse.isPending || editCourseKeys.length === 0}
                                   title={editCourseKeys.length === 0 ? "Select at least one course" : undefined}
                                   onClick={() => {
+                                    if (updateSeatCourse.isPending || !overview.managerEmail || overviewQuery.isFetching || usAccessPaused) return;
                                     if (editCourseKeys.length === 0) {
                                       toast.error("Please select at least one course.");
                                       return;
                                     }
-                                    updateSeatCourse.mutate({ ...orgInput, email: m.email, courseKeys: editCourseKeys });
-                                    setEditCourseTarget(null);
+                                    updateSeatCourse.mutate({ ...seatScope, email: m.email, courseKeys: editCourseKeys });
                                   }}
                                 >
-                                  Save
+                                  {updateSeatCourse.isPending ? "Saving…" : "Save"}
                                 </Button>
                                 <Button
                                   size="sm"
                                   variant="ghost"
                                   className="h-6 text-xs px-2"
+                                  disabled={updateSeatCourse.isPending}
                                   onClick={() => setEditCourseTarget(null)}
                                 >
                                   Cancel
@@ -1375,7 +1398,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
                                 setEditCourseTarget(m.email);
                                 setEditCourseKeys(m.courseKeys ?? (m.courseKey ? [m.courseKey] : []));
                               }}
-                              disabled={usAccessPaused} title="Edit assigned courses" aria-label={`Edit courses for ${m.name ?? m.email}`}
+                              disabled={usAccessPaused || updateSeatCourse.isPending} title="Edit assigned courses" aria-label={`Edit courses for ${m.name ?? m.email}`}
                             >
                               {(m.courseKeys && m.courseKeys.length > 0 ? m.courseKeys : m.courseKey ? [m.courseKey] : []).map(ck => (
                                 <span key={ck} className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100 whitespace-nowrap">
@@ -1534,7 +1557,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
 
         {/* ── Flex Licences ─────────────────────────────────────────── */}
         {!hasSeatContract && <p className="text-sm text-slate-600">Teams Flex Course Passes are a one-time purchase. Each licence has its own activate-by date, study term and reporting window, shown below.</p>}
-        {showFlex && overview.orgId && <FlexLicencePanel key={`flex-${overview.orgId}`} orgId={overview.orgId} usFlex={usFlex} />}
+        {showFlex && overview.orgId && <FlexLicencePanel key={`flex-${deskIdentity}`} orgId={overview.orgId} usFlex={usFlex} />}
 
         {/* ── Licence Expiry Tracking ────────────────────────────────── */}
         {(!usTeam || usSubscription) && overview.orgId && <div id="certificates"><CertificatesPanel key={overview.orgId} orgId={overview.orgId} organization={overview.orgName} region={usTeam ? "US" : "CA"} /></div>}
@@ -2087,7 +2110,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
             </Button>
             <Button
               onClick={handleAssign}
-              disabled={usAccessPaused || assignSeat.isPending || assignSeats.isPending}
+              disabled={usAccessPaused || !overview.managerEmail || overviewQuery.isFetching || assignSeat.isPending || assignSeats.isPending}
               className="bg-blue-600 hover:bg-blue-700 text-white"
             >
               {assignSeat.isPending || assignSeats.isPending ? "Adding..." : "Add Operator"}

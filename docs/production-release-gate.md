@@ -10,6 +10,18 @@ Merged, deployed, and production-proven are different states. A release is not c
 - Required production secrets are present: `JWT_SECRET`, `DATABASE_URL`, `CRON_SECRET`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `SMTP_HOST`, `SMTP_USER`, and `SMTP_PASS`.
 - No unsupported testimonials, unqualified coverage claims, or conflicting prices are introduced.
 
+## Interruption and recovery
+
+Follow the [delivery checklist](project/DELIVERY.md#interruption-and-recovery). Require passing recovery evidence for changed stateful workflows. A successful HTTP response does not prove that a retry saved exactly one record.
+
+### Study save rollout
+
+Before enabling clients that send operation IDs for Command, tutor or games, verify the [0096 manifest entry](../drizzle/forward-migrations.json) with `pnpm db:verify-migrations`. Obtain the normal database approval and backup, then rehearse the standalone migration `0096_study_save_receipts` in staging. It adds a receipt table and does not backfill learner data. Ordinary forward application can leave this proposal pending. Verify the migration ledger and run `pnpm db:verify-schema --strict` on the target. A missing receipt table blocks this release even if a non-strict check only warns.
+
+Check the training report ID uniqueness constraint (0060), the practice attempt unique index (0080) and the game progress tables (0082 where enabled). Repeat the approved database checks before production traffic. Update every server worker before serving the new client. With synthetic accounts in staging, interrupt a committed save before its acknowledgement, then retry. Confirm one record, the original response and no transfer between accounts. Verify that changed activity requires a new signature review. Exercise the Ontario and Texas reload checks and New York return from a hidden tab.
+
+On rollback, stop serving the new client first, avoid mixing server versions and retain the additive table and receipts. Do not drop records or replay failed writes manually.
+
 ## Continuous release checks
 
 The existing [quality workflow](../.github/workflows/quality.yml) runs these checks with the safety preload. Use [the isolated test setup](test-safety.md) for local runs.

@@ -330,3 +330,16 @@ describe("owner-only delegation, billing and the shared Annual ledger", () => {
     expect((await resolveTeamAccess(null, owner, "class1-water")).hasAccess).toBe(true);
   });
 });
+
+it("rejects stale dashboard edits even when the new manager also manages that team", async () => {
+  member();
+  const before = snapshot();
+  const input = { orgId: 1, expectedActorEmail: owner, email: "op@example.test", courseKeys: ["class1-water"] };
+  await expect(caller(delegate).assignSeat(input)).rejects.toMatchObject({ code: "FORBIDDEN" });
+  await expect(caller(delegate).assignSeats({ ...input, emails: [input.email] })).rejects.toMatchObject({ code: "FORBIDDEN" });
+  await expect(caller(delegate).updateSeatCourse(input)).rejects.toMatchObject({ code: "FORBIDDEN" });
+  await expect(caller(owner).assignSeat({ ...input, orgId: undefined })).rejects.toMatchObject({ code: "FORBIDDEN" });
+  expect(snapshot()).toEqual(before);
+  expect(state.send).not.toHaveBeenCalled();
+  await expect(caller(owner).assignSeat(input)).resolves.toMatchObject({ success: true });
+});
