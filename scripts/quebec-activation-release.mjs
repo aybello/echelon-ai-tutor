@@ -25,6 +25,22 @@ export function privateWrite(file,payload) {
   const directory=openSync(dirname(file),'r');try {fsyncSync(directory);}finally {closeSync(directory);}
 }
 const slots=values=>values.map(()=>'?').join(',');
+const destinations=['questions','question_bank_meta','module_overviews','question_content_snapshots'];
+export async function verifyDestinations(connection) {
+  // Ordinary transactional reads retain metadata locks without freezing readers.
+  for(const table of destinations) await connection.execute(`SELECT 1 FROM \`${table}\` LIMIT 0`);
+  const [[identity]]=await connection.execute('SELECT DATABASE() AS selectedSchema, CURRENT_ROLE() AS activeRole');
+  assert(identity?.selectedSchema && identity.activeRole==='NONE','Direct trigger visibility without active roles required');
+  const [grants]=await connection.query('SHOW GRANTS');
+  const relevant=g=>g.includes(' ON *.* ')||g.includes(' ON `'+identity.selectedSchema.replaceAll('`','``')+'`.* ');
+  const text=grants.map(row=>String(Object.values(row)[0]));
+  const trigger=g=>/\bTRIGGER\b/.test(g)||g.includes('ALL PRIVILEGES');
+  assert(text.some(g=>g.startsWith('GRANT ')&&relevant(g)&&trigger(g))&&!text.some(g=>g.startsWith('REVOKE ')&&relevant(g)&&trigger(g)),'Direct trigger visibility required');
+  const [tables]=await connection.execute('SELECT TABLE_NAME AS name, ENGINE AS engine, TABLE_TYPE AS type FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE()');
+  assert(destinations.every(t=>tables.some(r=>r.name===t&&r.engine==='InnoDB'&&r.type==='BASE TABLE')),'Destinations must be InnoDB base tables');
+  const [triggers]=await connection.execute('SELECT EVENT_OBJECT_TABLE AS tableName FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA=DATABASE()');
+  assert(!triggers.some(t=>destinations.includes(t.tableName)),'Destination triggers are prohibited');
+}
 async function cohort(connection,key,lock=false) {
   const [rows]=await connection.execute(`SELECT id,${sqlColumns},reviewStatus,reviewedBy,reviewedAt,UNIX_TIMESTAMP(reviewedAt) AS reviewedEpoch FROM questions WHERE bankKey = ? ORDER BY questionNum${lock?' FOR UPDATE':''}`,[key]);return rows;
 }
@@ -97,6 +113,7 @@ export async function transact(connection,pkg,{beforeCommit}={}) {
     const [session]=await connection.execute('SELECT @@session.time_zone AS timeZone, @@session.transaction_isolation AS isolationLevel');
     assert(session[0]?.timeZone==='+00:00' && session[0]?.isolationLevel==='REPEATABLE-READ','Publishing session must be UTC and REPEATABLE READ');
     await connection.beginTransaction();started=true;
+    await verifyDestinations(connection);
     const baseline=await outside(connection,keys),stored=new Map();
     for (const bank of pkg.banks) assert((await cohort(connection,bank.key,true)).length===0,'Target questions already exist; reconcile, never overwrite');
     assert((await metadata(connection,keys,true)).length===0 && (await snapshots(connection,keys,releaseKey,true)).length===0,'Target metadata/snapshots already exist; reconcile, never overwrite');
@@ -144,7 +161,11 @@ export async function transact(connection,pkg,{beforeCommit}={}) {
     error=cause;
     // Never call rollback or infer failure after an unacknowledged COMMIT.
     if(started&&!commitAttempted)try {await connection.rollback();}catch(cleanup){cleanupErrors.push('rollback: '+cleanup.message);}
-  } finally {try {await connection.execute('SELECT RELEASE_LOCK(?) AS released',[releaseKey]);}catch(cleanup){cleanupErrors.push('unlock: '+cleanup.message);}}
+  } finally {
+    if(commitAttempted&&!committed) {
+      try {connection.destroy();}catch(cleanup){cleanupErrors.push('destroy: '+cleanup.message);}
+    } else try {await connection.execute('SELECT RELEASE_LOCK(?) AS released',[releaseKey]);}catch(cleanup){cleanupErrors.push('unlock: '+cleanup.message);}
+  }
   if(error){error.commitOutcome=commitAttempted?'unknown':'not-attempted';error.cleanupErrors=cleanupErrors;throw error;}
   return {...result,commitOutcome:committed?'acknowledged':'not-attempted',cleanupErrors};
 }

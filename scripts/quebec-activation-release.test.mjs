@@ -13,11 +13,18 @@ function sample() {
 }
 class FakeDb {
   notes=[];rows=[];meta=[];snapshots=[];sql=[];committed=false;rolledBack=false;outsideChanges=false;corrupt=false;locked=true;failSnapshot=false;failCommit=false;failUnlock=false;failRollback=false;
+  destroy(){this.destroyed=true;}
+  async query(sql,args){return this.execute(sql,args);}
   async beginTransaction(){this.sql.push('BEGIN');}
   async commit(){this.sql.push('COMMIT');this.committed=true;if(this.failCommit)throw new Error('commit reply lost');}
   async rollback(){this.sql.push('ROLLBACK');if(this.failRollback)throw new Error('rollback failed');this.notes=[];this.rows=[];this.meta=[];this.snapshots=[];this.rolledBack=true;}
   async execute(sql,args=[]){
     this.sql.push(sql);
+    if(sql.startsWith('SELECT 1 FROM'))return [[]];
+    if(sql.includes('CURRENT_ROLE()'))return [[{selectedSchema:'fixture',activeRole:this.activeRole??'NONE'}]];
+    if(sql==='SHOW GRANTS')return [this.noVisibility?[]:[{grant:'GRANT ALL PRIVILEGES ON `fixture`.* TO fixture'}]];
+    if(sql.includes('information_schema.TABLES'))return [['questions','question_bank_meta','module_overviews','question_content_snapshots'].map(name=>({name,engine:this.engine??'InnoDB',type:this.tableType??'BASE TABLE'}))];
+    if(sql.includes('information_schema.TRIGGERS'))return [this.trigger?[{tableName:'questions'}]:[]];
     if(sql.includes('GET_LOCK'))return [[{acquired:this.locked?1:0}]];
     if(sql.includes('RELEASE_LOCK')){if(this.failUnlock)throw new Error('unlock failed');return [[{released:1}]];}
     if(sql.startsWith('SET SESSION'))return [{affectedRows:0}];
@@ -83,8 +90,8 @@ test('nonempty targets, unavailable lock and mutated package refuse publication'
 test('private artifacts are exclusive mode 0600 and cannot overwrite evidence',()=>{const dir=mkdtempSync(join(tmpdir(),'activation-test-'));try{const file=join(dir,'receipt.json');privateWrite(file,{ok:true});assert.equal(statSync(file).mode&0o777,0o600);assert.throws(()=>privateWrite(file,{ok:false}));}finally{rmSync(dir,{recursive:true});}});
 test('unknown commit does not rollback and cleanup cannot mask original error',async()=>{
   const db=new FakeDb();db.failCommit=true;db.failUnlock=true;
-  await assert.rejects(transact(db,sample(),{beforeCommit:()=>{}}),error=>error.message==='commit reply lost'&&error.commitOutcome==='unknown'&&error.cleanupErrors[0]==='unlock: unlock failed');
-  assert.equal(db.committed,true);assert.equal(db.rolledBack,false);assert(!db.sql.includes('ROLLBACK'));
+  await assert.rejects(transact(db,sample(),{beforeCommit:()=>{}}),error=>error.message==='commit reply lost'&&error.commitOutcome==='unknown'&&error.cleanupErrors.length===0&&db.destroyed===true);
+  assert.equal(db.committed,true);assert.equal(db.rolledBack,false);assert(!db.sql.includes('ROLLBACK'));assert(!db.sql.some(s=>s.includes('RELEASE_LOCK')));
 });
 test('acknowledged commit survives unlock failure and retains committed result',async()=>{
   const db=new FakeDb();db.failUnlock=true;const result=await transact(db,sample(),{beforeCommit:()=>{}});
@@ -157,4 +164,15 @@ test('any loss of study notes during write rolls back all eight courses',async()
   await assert.rejects(transact(db,loadPackage(EXPANSION_KEY),{beforeCommit:async()=>{}}),/notes readback/);
   assert(db.rolledBack && !db.committed);
   assert.deepEqual([db.rows.length,db.meta.length,db.notes.length,db.snapshots.length],[0,0,0,0]);
+});
+
+for(const [field,value] of [['engine','MyISAM'],['tableType','VIEW'],['trigger',true],['noVisibility',true],['activeRole','role']]) test(`destination guard rejects ${field} before any write`,async()=>{
+ const db=new FakeDb();db[field]=value;
+ await assert.rejects(transact(db,sample(),{beforeCommit:()=>{}}));
+ assert(db.rolledBack);assert(!db.sql.some(s=>s.startsWith('INSERT')));
+});
+test('all four metadata locks precede engine inspection and insertion',async()=>{
+ const db=new FakeDb();await transact(db,sample(),{beforeCommit:()=>{}});
+ const locks=db.sql.map((s,i)=>s.startsWith('SELECT 1 FROM')?i:-1).filter(i=>i>=0);
+ assert.equal(locks.length,4);assert(locks.every(i=>i>db.sql.indexOf('BEGIN')&&i<db.sql.findIndex(s=>s.includes('information_schema.TABLES'))));
 });

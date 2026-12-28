@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { getAllCourses } from "../shared/courseRegistry";
-import { QC_PRACTICE_MOCK, quebecBank } from "../shared/quebecBanks";
+import { QC_PRACTICE_MOCK, QUEBEC_PRACTICE_BANKS, quebecBank } from "../shared/quebecBanks";
 import { issueMockSession, mockPassThreshold, mockSpecification, scoredMockQuestionNums, validateMockSubmission, verifyMockSession, type MockManifest } from "./mockExamSession";
 
 vi.mock("./_core/env", () => ({ ENV: { cookieSecret: "mock-boundary-test-only" } }));
@@ -8,7 +8,7 @@ vi.mock("./_core/env", () => ({ ENV: { cookieSecret: "mock-boundary-test-only" }
 const owner = "mock-boundary-test-owner";
 
 describe("issued mock scoring", () => {
-  it.each(["qc-opa", "qc-ord"])("uses the Quebec practice settings for %s", key => {
+  it.each(QUEBEC_PRACTICE_BANKS.map(bank => bank.courseKey))("uses the Quebec practice settings for %s", key => {
     const spec = mockSpecification(key);
     expect(spec).toMatchObject({ courseKey: key, examType: key, bankKey: quebecBank(key)!.bankKey, count: 50, scoredCount: 50, duration: 10800, passThreshold: 0.6 });
     expect(spec).toMatchObject(QC_PRACTICE_MOCK);
@@ -26,8 +26,7 @@ describe("issued mock scoring", () => {
   });
 
   it.each([
-    { key: "qc-opa", count: 50, below: 29, passing: 30 },
-    { key: "qc-ord", count: 50, below: 29, passing: 30 },
+    ...QUEBEC_PRACTICE_BANKS.map(bank => ({ key: bank.courseKey, count: 50, below: 29, passing: 30 })),
     { key: "oit", count: 100, below: 69, passing: 70 },
     { key: "wi-water-treatment", count: 80, below: 59, passing: 60 },
     { key: "wi-water-distribution", count: 40, below: 29, passing: 30 },
