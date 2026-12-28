@@ -100,13 +100,15 @@ export function buildBank(config, sourceFiles) {
   // Les positions de réponse sont équilibrées par blocs de quatre, et chaque bloc ne dépend que de son
   // propre numéro. Ajouter des questions à la fin des fichiers source ne déplace donc aucune réponse existante.
   const blockOrder = block => shuffle([0, 1, 2, 3], `${config.bankKey}:block:${block}`);
-  const positions = raw.map((_, i) => blockOrder(Math.floor(i / 4))[i % 4]);
+  // A supplement starts at its actual question number, even in the middle of a block.
+  const offset = config.startNumber - 1;
+  const positions = raw.map((_, i) => blockOrder(Math.floor((offset + i) / 4))[(offset + i) % 4]);
   return raw.map((item, i) => {
     const { wrong, source, level, where, ...content } = item;
-    const options = shuffle(wrong, `${config.bankKey}:${i}:wrong`);
+    const options = shuffle(wrong, `${config.bankKey}:${offset + i}:wrong`);
     options.splice(positions[i], 0, item.correctAnswer);
     return {
-      questionNum: config.startNumber + i, bankKey: config.bankKey, itemId: `${config.itemPrefix}-${String(i + 1).padStart(3, '0')}`,
+      questionNum: config.startNumber + i, bankKey: config.bankKey, itemId: `${config.itemPrefix}-${String(config.startNumber + i).padStart(3, '0')}`,
       ...content, options, ...Object.fromEntries(options.map((value, j) => [`option${'ABCD'[j]}`, value])),
       correctIndex: positions[i], difficulty: LEVELS[level][0], cognitiveLevel: LEVELS[level][1],
       locale: 'fr-CA',

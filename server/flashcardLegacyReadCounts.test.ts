@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { flashcardProgress, flashcardProgressState } from "../drizzle/schema";
+import { flashcardProgress, flashcardProgressState, questions } from "../drizzle/schema";
 import type { TrpcContext } from "./_core/context";
 import { getDb } from "./db";
 import { flashcardRouter } from "./routers/flashcardRouter";
@@ -40,4 +40,21 @@ describe("legacy sampled flashcard reads", () => {
     expect(await caller.getProgress({ examType })).toEqual({ knownIds: [], totalCards: 0 });
     expect(await caller.getAllProgress()).toEqual({ progress: {} });
   });
+});
+
+it("uses all visible Québec concepts for the account badge when a smaller deck was mastered", async () => {
+  const saved = { ...row([1, 7], 2), examType: "qc-opa" };
+  const source = vi.fn();
+  vi.mocked(getDb).mockResolvedValue({ select: () => ({ from(table: unknown) {
+    source(table);
+    if (table === flashcardProgress) return { where: async () => [] };
+    if (table === flashcardProgressState) return { where: async () => [saved, row([3], 12)] };
+    if (table !== questions) throw new Error("Unexpected table");
+    return { where: () => ({ groupBy: async () => [{ bankKey: "qc-opa-aqueduc", totalCards: "350" }] }) };
+  } }) } as unknown as NonNullable<Awaited<ReturnType<typeof getDb>>>);
+  expect((await caller.getAllProgress()).progress).toEqual({
+    "qc-opa": { knownCount: 2, totalCards: 350 },
+    "class1-water": { knownCount: 1, totalCards: 12 },
+  });
+  expect(source).toHaveBeenCalledTimes(3);
 });

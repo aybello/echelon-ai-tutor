@@ -133,7 +133,7 @@ jobs:
             node --require ./scripts/test-safety.cjs --test scripts/apply-notes-corrections.integration.test.mjs
       - name: Validate the French Quebec practice banks and their builder
         run: |
-          node --test scripts/qc-bank.test.mjs
+          env -i PATH="$PATH" HOME=/tmp NODE_ENV=test node --require ./scripts/test-safety.cjs --test scripts/qc-bank.test.mjs scripts/qc-500.test.mjs
           node scripts/qc-bank.mjs check opa
           node scripts/qc-bank.mjs check ord
           env -i PATH="$PATH" HOME=/tmp NODE_ENV=test node --require ./scripts/test-safety.cjs --test scripts/quebec-activation-release.test.mjs

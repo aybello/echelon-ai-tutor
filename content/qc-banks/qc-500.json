@@ -1,0 +1,239 @@
+{
+  "status": "candidate-in-review",
+  "firstAdded": 251,
+  "lastAdded": 500,
+  "courses": [
+    {
+      "id": "opa",
+      "bankKey": "qc-opa-aqueduc",
+      "originalSha256": "9cd5ed69365162e8e96c50144904a2da7207a255a9384cdda4ea632cc952579d",
+      "supplementSha256": "112d3d30c0e480c1581f39314f44864471fbc91bc727ae2b13658a7207b79149",
+      "combinedContentSha256": "68881dfa44b1572d1cf96082abba85a2ac85562623c9dd801aefc7df52943a5f",
+      "total": 500,
+      "calculations": 150,
+      "modules": {
+        "Échantillonnage et prescriptions du Règlement": 50,
+        "Rinçage du réseau d'aqueduc": 50,
+        "Tournée d'inspection et équipement du réseau": 90,
+        "Préparation des travaux sur le réseau": 60,
+        "Entretien et réparation du réseau": 90,
+        "Mise en service et désinfection des conduites": 60,
+        "Hydraulique appliquée au réseau d'aqueduc": 50,
+        "Gestion des stocks": 16,
+        "Traitement des plaintes": 34
+      }
+    },
+    {
+      "id": "ord",
+      "bankKey": "qc-ord-distribution",
+      "originalSha256": "63d6dfefb13231e5e826d59dc0499682b2e6b67e4edd338b170c1e8c155503d7",
+      "supplementSha256": "cf3aa128cd75b3c7f12e5ab3a5bbdab3db1be2c0901fe283344f4a69643c73b3",
+      "combinedContentSha256": "3c61dda145cafdb85265983d290023eae8bd404bf87e31d526face494ff057b2",
+      "total": 500,
+      "calculations": 150,
+      "modules": {
+        "Échantillonnage selon le Règlement": 60,
+        "Système de pompage dans le réseau de distribution": 70,
+        "Réseau d'aqueduc - rinçage et qualité de l'eau": 52,
+        "Réseau d'aqueduc - inspection et équipement": 68,
+        "Réseau d'aqueduc - travaux, entretien et réparation": 66,
+        "Réseau d'aqueduc - mise en service des conduites": 28,
+        "Systemes de service de la station": 40,
+        "Gestion des stocks": 16,
+        "Traitement des plaintes": 16,
+        "Systèmes de désinfection et rechloration": 84
+      }
+    },
+    {
+      "id": "ost",
+      "bankKey": "qc-ost-eau-surface",
+      "originalSha256": "7e7e7d93d5c9c1a1629724cb932f3bcd9fe1e2e9c21e07e01ef4e1f34cfc1e96",
+      "supplementSha256": "8378b58f567efc1e89e046449deee4e2d43feb99204bb107631f95dc476c2ccb",
+      "combinedContentSha256": "39b6b17064440b3422d8553dd94d607ba5eae2ed5b2d8b5c8c8d2fb1f2e6a507",
+      "total": 500,
+      "calculations": 150,
+      "modules": {
+        "Échantillonnage selon le Règlement": 50,
+        "Contrôle de l'opération de la station": 30,
+        "Traitement des plaintes": 20,
+        "Dosage de réactifs chimiques": 70,
+        "Coagulation, floculation et décantation": 80,
+        "Filtration et lavage des filtres": 70,
+        "Systèmes de désinfection": 84,
+        "Gestion des stocks": 16,
+        "Approvisionnement et pompage de l'eau brute": 40,
+        "Pompage de l'eau potable dans le réseau": 20,
+        "Systèmes de service": 20
+      }
+    },
+    {
+      "id": "otufd",
+      "bankKey": "qc-otufd-souterraine-filtration",
+      "originalSha256": "fce37fb52303a7d7e347a2e34ff779eea780c8fa19ea59f8369e4d2d6788c25c",
+      "supplementSha256": "b60c9ddbadb6d0e34230865cc971101776842cedb8159e90282789557548259d",
+      "combinedContentSha256": "d4c4bb7c8b278f41f757e3bfbefceb94066316d684dd964c2a37130c0926018c",
+      "total": 500,
+      "calculations": 150,
+      "modules": {
+        "Échantillonnage selon le Règlement": 40,
+        "Captage et pompage d'eau souterraine": 40,
+        "Filtration et lavage des filtres": 60,
+        "Pompage de l'eau potable dans le réseau": 60,
+        "Fonctionnement du réseau d'aqueduc": 136,
+        "Systèmes de service": 30,
+        "Gestion des stocks": 12,
+        "Traitement des plaintes": 12,
+        "Dosage de réactifs chimiques": 40,
+        "Systèmes de désinfection": 70
+      }
+    },
+    {
+      "id": "otund",
+      "bankKey": "qc-otund-souterraine-sans-filtration",
+      "originalSha256": "5fae1dd1ddaffbd34a9ecf7d3f5dc7f799dc99afa8a8e0c34f55cc05e89c11ee",
+      "supplementSha256": "6e8fa25227d1717062ebe22d449c534ab97d4a00d81672ec168bb6de88cce5b1",
+      "combinedContentSha256": "30742da4b4150b6aadc2796eb2a34b0fe6fbad1bc97e98f0b71939052dfff35e",
+      "total": 500,
+      "calculations": 150,
+      "modules": {
+        "Échantillonnage selon le Règlement": 44,
+        "Captage et pompage d'eau souterraine": 44,
+        "Pompage de l'eau potable dans le réseau": 66,
+        "Fonctionnement du réseau d'aqueduc": 164,
+        "Systèmes de service": 36,
+        "Gestion des stocks": 12,
+        "Traitement des plaintes": 12,
+        "Dosage de réactifs chimiques": 44,
+        "Désinfection et rechloration": 78
+      }
+    },
+    {
+      "id": "oschv",
+      "bankKey": "qc-oschv-surface-chlore-uv",
+      "originalSha256": "0736d0ecd4c33c8ce72cb7572ece85ea998ccdd24efbae328fb586928e48ccd7",
+      "supplementSha256": "87cec4f71f4f988bcc0ea5faa0a683b56cd70854bc8b84af767a4ce66c43636d",
+      "combinedContentSha256": "b1afb740f8cface0e0815ca4033af081f81d4cd01d48d973fffe17abfa46bdd9",
+      "total": 500,
+      "calculations": 150,
+      "modules": {
+        "Échantillonnage selon le Règlement": 60,
+        "Contrôle de l'opération de la station": 36,
+        "Approvisionnement et pompage de l'eau brute": 60,
+        "Pompage de l'eau potable dans le réseau": 50,
+        "Désinfection au chlore et par rayonnement UV": 140,
+        "Systèmes de service": 30,
+        "Gestion des stocks": 16,
+        "Traitement des plaintes": 18,
+        "Dosage de réactifs chimiques": 90
+      }
+    },
+    {
+      "id": "ouca",
+      "bankKey": "qc-ouca-captage-souterraine",
+      "originalSha256": "dbbc9b52d118dfd813671322746d43f8379658d8adb49952510e0800495b8133",
+      "supplementSha256": "61df0030416df607a61bb0e5c249f51d8ee84c0755b8102df1dbe1f98f5f68a2",
+      "combinedContentSha256": "f6f44bebb80db6bf78fce57b63e3516152469396f020fc835a9ebe2c8c7221ce",
+      "total": 500,
+      "calculations": 150,
+      "modules": {
+        "Échantillonnage selon le Règlement": 130,
+        "Captage et pompage d'eau souterraine": 180,
+        "Pompage de l'eau potable dans le réseau": 120,
+        "Systèmes de service": 50,
+        "Gestion des stocks": 20
+      }
+    },
+    {
+      "id": "odci",
+      "bankKey": "qc-odci-vehicule-citerne",
+      "originalSha256": "d771d24b13db296fdc9dfaa08604c2ea620439c2893ec2860fa1842f0ecbb555",
+      "supplementSha256": "bd71edca9dc33ba681bf201b471eec16bd258967c5e2cfe67d8f56dd41b8cbc7",
+      "combinedContentSha256": "7f5a516853ddb93e12fc21f39d4a60de1dee7efbcf3540fe9e8a1ca4bec595b2",
+      "total": 500,
+      "calculations": 150,
+      "modules": {
+        "Échantillonnage selon le Règlement": 110,
+        "Préparation de la citerne et de l'équipement": 110,
+        "Remplissage de la citerne": 130,
+        "Service de l'eau potable par citerne": 150
+      }
+    },
+    {
+      "id": "ocare",
+      "bankKey": "qc-ocare-captage-reseau-elementaires",
+      "originalSha256": "bfc65090267734860ef0ed726ee3e946bc6393aecf7b75f687142fc9a6dceb9d",
+      "supplementSha256": "b8cc3ac3241331ecc7de4b4282eb79ffc5ea5a44ab114b5a4ec5b3ca5c0ab86f",
+      "combinedContentSha256": "fbf11903b2f87eceaf79761255605e7e308b826d7796ef9aebd9ec2c95b5f726",
+      "total": 500,
+      "calculations": 100,
+      "modules": {
+        "Aspects réglementaires": 65,
+        "Prélèvements d'échantillons": 100,
+        "Situations hors normes": 100,
+        "Installations de captage": 85,
+        "Principaux traitements domestiques": 35,
+        "Réseau de distribution d'eau potable": 115
+      }
+    },
+    {
+      "id": "ocare-uv",
+      "bankKey": "qc-ocare-uv-captage-reseau-elementaires-uv",
+      "originalSha256": "1975d6dad681a9144e9802edf385add3ffd09312ac2a376acdcf2830cbb03c0e",
+      "supplementSha256": "4960305e0c6aad63f5e1516c377c8e4f434a3e4ef581b3055c09c53a96ac1e91",
+      "combinedContentSha256": "ee42838779a823d17283c40b2044da0e926ba75a261cad9b0539cdfc5844248b",
+      "total": 500,
+      "calculations": 100,
+      "modules": {
+        "Aspects réglementaires": 65,
+        "Prélèvements d'échantillons": 100,
+        "Situations hors normes": 100,
+        "Installations de captage": 85,
+        "Principaux traitements domestiques": 35,
+        "Réseau de distribution d'eau potable": 115
+      }
+    },
+    {
+      "id": "ow1",
+      "bankKey": "qc-ow1-station-mecanisee",
+      "originalSha256": "7cc0e70e24b5e40578ae219b84ab96c3ddd3e3fb01aebb67bea4d0803a1f1774",
+      "supplementSha256": "0719a81f603e1d0bc3653b2285c5d09289f70300e9a6df684c09e85708050b18",
+      "combinedContentSha256": "fc084a43eadf93fc0318739ad11bbcba4c5713ff3a9800492e914586a5f62ef8",
+      "total": 500,
+      "calculations": 100,
+      "modules": {
+        "Réseau et arrivée à la station mécanisée": 50,
+        "Collecte et prétraitement": 50,
+        "Pompage et hydraulique": 50,
+        "Désinfection des effluents": 50,
+        "Instrumentation et suivi des procédés": 50,
+        "Débitmétrie en station mécanisée": 50,
+        "Caractérisation de l'affluent en station mécanisée": 50,
+        "Traitement biologique en station mécanisée": 50,
+        "Clarification et gestion des boues": 50,
+        "Échantillonnage de l'affluent et de l'effluent": 20,
+        "Entretien, registres et sécurité": 30
+      }
+    },
+    {
+      "id": "ow2",
+      "bankKey": "qc-ow2-etang-aere",
+      "originalSha256": "d7f532959fa814a898ee596d3a571a490af6e86097a797887cc16bb80a187866",
+      "supplementSha256": "1d672ab2949aacd1dd7331d83c0c77b591ec87dde238610ac5861fe729bb3953",
+      "combinedContentSha256": "cecde3003cd5c1259536c0909d39ebd5d1c39c78e3a15fdba8f6544bed416513",
+      "total": 500,
+      "calculations": 100,
+      "modules": {
+        "Exploitation des réseaux d'égout": 50,
+        "Mesure du débit": 50,
+        "Caractérisation de l'eau brute": 50,
+        "Logistique des prélèvements à l'affluent": 50,
+        "Asservissement de l'échantillonneur au débit": 50,
+        "Interprétation des résultats à l'affluent": 50,
+        "Hydraulique des étangs": 50,
+        "Aération et transfert d'oxygène": 50,
+        "Rendement et suivi des étangs": 50,
+        "Exploitation saisonnière et boues": 50
+      }
+    }
+  ]
+}

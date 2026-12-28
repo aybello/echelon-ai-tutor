@@ -1,14 +1,17 @@
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
-import { and, eq, sql } from "drizzle-orm";
+import { and, count, eq, inArray, sql } from "drizzle-orm";
 import { publicProcedure, router } from "../_core/trpc";
 import { assertLearnerStateAllowed } from "../_core/assessmentOnlySession";
 import { getDb } from "../db";
+import { learnerVisibleQuestionFilter } from "../questionGovernance";
+import { QUEBEC_STUDY_BANKS } from "../../shared/quebecStudyBanks";
 import {
   flashcardProgress,
   flashcardProgressState,
   flashcardProgressOperations,
+  questions,
 } from "../../drizzle/schema";
 
 const idSchema = z
@@ -234,6 +237,27 @@ export const flashcardRouter = router({
         knownCount: parseIds(row.knownIds).length,
         totalCards: row.totalCards,
       };
+    // A practice session only samples the bank. Saved deck sizes (including
+    // pre-expansion ones) are not the denominator for whole-course mastery.
+    const started = QUEBEC_STUDY_BANKS.filter(bank => Object.hasOwn(progress, bank.courseKey));
+    if (started.length) {
+      const visible = await db
+        .select({ bankKey: questions.bankKey, totalCards: count() })
+        .from(questions)
+        .where(and(
+          inArray(questions.bankKey, started.map(bank => bank.bankKey)),
+          eq(questions.isCalc, "no"),
+          learnerVisibleQuestionFilter()
+        ))
+        .groupBy(questions.bankKey);
+      const totals = new Map(visible.map(row => [row.bankKey, Number(row.totalCards)]));
+      for (const bank of started) {
+        const saved = progress[bank.courseKey];
+        const total = totals.get(bank.bankKey);
+        // Suppress a stale badge if the visible bank cannot back the saved total.
+        saved.totalCards = total && total >= saved.knownCount ? total : 0;
+      }
+    }
     return { progress };
   }),
 });
