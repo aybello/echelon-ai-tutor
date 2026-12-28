@@ -180,6 +180,7 @@ type Attempt = Awaited<ReturnType<Caller["start"]>>;
 type Report = Awaited<ReturnType<Caller["review"]>>;
 type LearnerState = {
   studentEmail: string | null; calls: string[]; offline: boolean;
+  practiceReply?: Promise<void | "offline">;
   attempts: Attempt[]; reports: Report[]; answers?: (number | null)[];
   tutor?: Parameters<Caller["tutor"]>[0];
   oldRelease?: boolean; missingLessons?: boolean; startAt?: number; resumeAt?: number;
@@ -208,6 +209,7 @@ async function learnerFixture(run: (p: Page, open: (url: string) => Promise<void
       // Keep a test-side record of the real packets crossing the RPC bridge.
       // The page receives only the reply authorized for the current operation.
       const reply = await (rpc[method as keyof typeof rpc] as (arg: unknown) => Promise<unknown>)(input);
+      if (method === "practiceAnswer" && await state.practiceReply === "offline") return { failure: "INTERNAL_SERVER_ERROR" };
       if (method === "open" && state.missingLessons) return { ...(reply as object), lessons: [] };
       if (method === "open" && state.oldRelease) return { ...(reply as object), treatmentMockVersion: undefined, sdMockVersion: undefined, outlineMockVersion: undefined, nyMockVersion: undefined };
       if (method === "start" || method === "resume") state.attempts.push(reply as Attempt);
@@ -1040,6 +1042,75 @@ for (const [stream, grade, count] of [["collection", "4", 110], ["treatment", "4
     });
   }, 20000);
 }
+
+it.each([
+  ["treatment", "3A", "2A"],
+  ["collection", "3", "2"],
+] as const)("ends a Quick 10 when changing NY %s grade within the same practice pool", async (stream, from, to) => {
+  await learnerFixture(async (page, open, state) => {
+    state.studentEmail = "operator@example.test";
+    grants = ["us-ww-" + stream];
+    await open(wastewaterStudyHref(stream, "NY") + "&tab=practice&grade=" + from);
+    const progress = page.locator(".suite-practice").getByRole("progressbar");
+    const total = await progress.getAttribute("aria-valuemax");
+    expect(Number(total)).toBeGreaterThan(10);
+    await page.getByRole("button", { name: "Quick 10", exact: true }).click();
+    expect(await progress.getAttribute("aria-valuemax")).toBe("10");
+    let release!: () => void;
+    state.practiceReply = new Promise<void>(resolve => { release = resolve; });
+    const grade = page.getByRole("combobox", { name: "New York practice grade" });
+    try {
+      await page.getByRole("radio").first().check();
+      await page.getByRole("button", { name: "Confirm Answer" }).click();
+      await page.getByText("Contacting course service…").waitFor();
+      await page.locator(".practice-options summary").click();
+      expect(await grade.isDisabled()).toBe(true);
+      expect(await page.getByRole("combobox", { name: "Practice focus" }).isDisabled()).toBe(true);
+    } finally {
+      release();
+    }
+    await page.getByRole("button", { name: "Next Question" }).waitFor();
+    await grade.selectOption(to);
+    expect(new URL(page.url()).searchParams.get("grade")).toBe(to);
+    // The short round belongs to the original grade, but answered items
+    // still count toward the learner's shared edition progress.
+    expect(await progress.getAttribute("aria-valuemax")).toBe(total);
+    expect(await progress.getAttribute("aria-valuenow")).toBe("1");
+    expect(await page.getByRole("radio", { checked: true }).count()).toBe(0);
+    expect(state.calls.filter(method => method === "practiceAnswer")).toHaveLength(1);
+  });
+});
+
+it("allows a retry in the same NY grade after a delayed grading failure", async () => {
+  await learnerFixture(async (page, open, state) => {
+    state.studentEmail = "operator@example.test";
+    grants = ["us-ww-treatment"];
+    await open(wastewaterStudyHref("treatment", "NY") + "&tab=practice&grade=3A");
+    let fail!: () => void;
+    state.practiceReply = new Promise(resolve => { fail = () => resolve("offline"); });
+    const confirm = page.getByRole("button", { name: "Confirm Answer" });
+    const grade = page.getByRole("combobox", { name: "New York practice grade" });
+    const progress = page.locator(".suite-practice").getByRole("progressbar");
+    try {
+      await page.getByRole("radio").first().check();
+      await confirm.click();
+      await page.getByText("Contacting course service…").waitFor();
+      await page.locator(".practice-options summary").click();
+      expect(await grade.isDisabled()).toBe(true);
+    } finally {
+      fail();
+    }
+    await page.getByText(/Check the connection and retry/).waitFor();
+    expect(await grade.isEnabled()).toBe(true);
+    expect(await grade.inputValue()).toBe("3A");
+    expect(await progress.getAttribute("aria-valuenow")).toBe("0");
+    state.practiceReply = undefined;
+    await confirm.click();
+    await page.getByRole("button", { name: "Next Question" }).waitFor();
+    expect(await progress.getAttribute("aria-valuenow")).toBe("1");
+    expect(state.calls.filter(method => method === "practiceAnswer")).toHaveLength(2);
+  });
+});
 
 it("filters verified practice by grade, topic and calculations without mixing in reserved items", async () => {
   await learnerFixture(async (page, open, state) => {

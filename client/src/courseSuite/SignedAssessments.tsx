@@ -46,6 +46,8 @@ export type SignedDraft = ({ kind: 'open' | 'sending' } & Selections) | { kind: 
 export type SignedSession = {
   /** An optional course-specific practice filter. The source book and scoring stay unchanged. */
   practiceFocus?: ReadonlySet<string>;
+  /** A new grade starts a fresh round even when it shares the same pool. */
+  practiceGrade?: string;
   practiceFocusLabel?: string;
   practiceFilters?: ReactNode;
   practiceLinks?: ReactNode;
@@ -184,7 +186,7 @@ function Practice(props: Props) {
   const calculations = pool.filter(q => q.isCalculation);
   const canFilter = !practiceFocus && calculations.length > 0 && calculations.length < pool.length;
   const calcOnly = canFilter && saved.calculationModule === saved.practiceModule;
-  return <PracticeRound key={JSON.stringify([scope, calcOnly])} {...props} pool={calcOnly ? calculations : pool}
+  return <PracticeRound key={JSON.stringify([props.session.practiceGrade, scope, calcOnly])} {...props} pool={calcOnly ? calculations : pool}
     hasCalcOnly={canFilter} calcOnly={calcOnly} toggleCalc={() => props.session.save({
       calculationModule: calcOnly ? undefined : saved.practiceModule,
     })} />;
@@ -194,6 +196,7 @@ function PracticeRound({ pool, study, session: b, authority, course, notice, has
   pool: SuitePracticePrompt[]; hasCalcOnly: boolean; calcOnly: boolean; toggleCalc: () => void;
 }) {
   const { saved: s, save } = b;
+  const [grading, setGrading] = useState(false);
   const [round, setRound] = useState<Round>({ mode: 'standard', questions: pool, cursor: 0, marks: new Map(), revision: 0 });
   const { mode, questions, marks, revision } = round;
   const standard = mode === 'standard';
@@ -268,7 +271,8 @@ function PracticeRound({ pool, study, session: b, authority, course, notice, has
   </PracticeOptions>;
   const last = at + 1 === questions.length;
   return <section className={'practice-page practice-screen focused-practice learning-redesign suite-practice' + (history.length ? ' has-session-rail' : '')}>
-    <div className="practice-screen-main">
+    {/* Changing the grade, topic or mode unmounts the pending answer before it can be saved. */}
+    <fieldset className="practice-screen-main" style={{ border: 0, padding: 0, margin: 0 }} disabled={grading} aria-label="Practice session">
       <PracticeHeader headingAs="h2" savedProgress={standard} position={at + 1} total={questions.length} answered={answered.length}
         correctCount={correctCount} options={!b.practiceFilters && b.practiceFocus && pool.length < 10 && !missed.length ? undefined : controls} subtitle={standard ? `${study.practice.length} questions · ${course.displayName.replace(' · ', ' ')}` : mode === 'quick10' ? 'Quick 10' : 'Retry mistakes'} />
       <div className="practice-content" tabIndex={0} role="region" aria-label="Practice question and explanation">
@@ -277,7 +281,7 @@ function PracticeRound({ pool, study, session: b, authority, course, notice, has
           items={pool.map(item => ({ id: item.id, topic: labels[item.area] ?? item.area,
             seen: seen.has(item.id), mark: s.revision?.[item.id] }))}
           start={pid => { save({ pid }); begin("standard"); }} />}
-        <PracticeItem key={itemKey} b={b} authority={authority} q={q} inSuite module={lesson.title}
+        <PracticeItem key={itemKey} b={b} authority={authority} q={q} inSuite module={lesson.title} onGrading={setGrading}
           questionRef={questionRef} onBack={at > 0 ? () => move(at - 1) : undefined}
           onGraded={mark => setRound(prev => ({ ...prev, marks: new Map(prev.marks).set(q.id, mark) }))}
           onNext={() => move(at + 1)} nextLabel={last ? standard ? 'Start again' : 'See results' : 'Next Question'} />
@@ -289,12 +293,13 @@ function PracticeRound({ pool, study, session: b, authority, course, notice, has
           {!standard && <button type="button" onClick={() => begin('standard')}>Return to course practice</button>}
         </div>
       </div>
-    </div>
+    </fieldset>
     {history.length > 0 && <PracticeSessionRail history={history} missedCount={mistakes.length} />}
   </section>;
 }
 
-export function PracticeItem({ b, authority, q, inSuite = false, module, onNext, onBack, nextLabel, questionRef, onGraded }: {
+export function PracticeItem({ b, authority, q, inSuite = false, module, onNext, onBack, nextLabel, questionRef, onGraded, onGrading }: {
+  onGrading?: (busy: boolean) => void;
   b: SignedSession; authority: SignedAuthority; q: SuitePracticePrompt; inSuite?: boolean; module: string;
   onNext: () => void; onBack?: () => void; nextLabel: string; questionRef?: Ref<HTMLParagraphElement>; onGraded?: (mark: Mark) => void;
 }) {
@@ -303,6 +308,7 @@ export function PracticeItem({ b, authority, q, inSuite = false, module, onNext,
   const [pick, setPick] = useState<number | null>(null);
   const [fb, setFeedback] = useState<PracticeFeedback | null>(null);
   const { busy, error, run } = useCall(b);
+  useLayoutEffect(() => { onGrading?.(busy); }, [onGrading, busy]);
   const confirmed = fb !== null;
   useEffect(() => {
     if (!confirmed) return;

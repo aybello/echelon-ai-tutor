@@ -360,7 +360,7 @@ function Workspace({ binding, book, written, deny, learner, links, profile, trea
         mark: <Waves size={22} aria-hidden="true" />, links,
       }}
       binding={binding} mockFormat={mockFormat} page={page} onPage={changePage}
-      session={{ ...current, practiceFocus, practiceFocusLabel, practiceFilters, practiceLinks, practiceArea }}
+      session={{ ...current, practiceGrade: profile?.grade, practiceFocus, practiceFocusLabel, practiceFilters, practiceLinks, practiceArea }}
       renderVisual={area => <>
         <a className="inline-flex min-h-11 items-center font-semibold text-blue-800 underline"
           href={labLink(labContext.toString(), { us: true, course: wastewaterProductKey(path.stream),
