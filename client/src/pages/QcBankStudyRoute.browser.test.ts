@@ -38,7 +38,7 @@ const fixtures: Record<string, string> = {
       if(path==='auth.me'||path==='dashboardAuth.me')return null;
       return empty;
     }
-    const utils={client:{stripe:{checkAccess:{query:async()=>access}},quiz:{getRandomQuestions:{query:async input=>{window.questionInputs.push(input);return {questions:questions.filter(q=>!input.excludeIds.includes(q.id)),locked:true,total:250,hasMore:false};}}}},dashboard:{bookmarkedQuestions:{fetch:async()=>empty,invalidate:async()=>{}}}};
+    const utils={client:{stripe:{checkAccess:{query:async()=>window.incomplete?{}:access}},quiz:{getRandomQuestions:{query:async input=>{window.questionInputs.push(input);return {questions:questions.filter(q=>!input.excludeIds.includes(q.id)),locked:true,total:250,hasMore:false};}}}},dashboard:{bookmarkedQuestions:{fetch:async()=>empty,invalidate:async()=>{}}}};
     const proxy=(path='')=>new Proxy(()=>{}, {get:(_,key)=>{
       if(key==='useUtils')return ()=>utils;
       if(key==='useQuery')return input=>({data:data(path,input),isLoading:false,isFetching:false,isError:false,isSuccess:true,refetch:async()=>{}});
@@ -66,6 +66,23 @@ beforeAll(async () => {
 afterAll(async () => { await browser?.close(); });
 
 describe("registered Quebec free practice routes", () => {
+  it("does not start a practice preview until a French retry confirms a denial", async () => {
+    const page = await browser.newPage();
+    page.setDefaultTimeout(4000);
+    await page.route("**/*", r => r.request().isNavigationRequest()
+      ? r.fulfill({ contentType: "text/html", body: '<!doctype html><div id="root"></div>' }) : r.abort());
+    try {
+      await page.goto("https://route.echelon.test/quebec/pratique/qc-opa");
+      await page.evaluate(() => { (window as any).incomplete = true; });
+      await page.addScriptTag({ content: script });
+      const retry = page.getByRole("button", { name: "Vérifier mon accès" });
+      await retry.waitFor();
+      expect(await page.evaluate(() => (window as any).questionInputs)).toEqual([]);
+      await page.evaluate(() => { (window as any).incomplete = false; });
+      await retry.click();
+      await page.getByTestId("practice-question").waitFor();
+    } finally { await page.close(); }
+  });
   it.each([["qc-opa", "qc-opa-aqueduc"], ["qc-ord", "qc-ord-distribution"]])("reaches question 1 and the real 15-answer gate for %s", async (key, bankKey) => {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     page.setDefaultTimeout(4000);

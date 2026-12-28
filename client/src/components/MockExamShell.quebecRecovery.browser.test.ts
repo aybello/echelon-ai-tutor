@@ -6,7 +6,8 @@ let browser: Browser;
 let script: string;
 const modules: Record<string, string> = {
   "@/components/SiteNav": "export default ()=>null;",
-  "@/components/PurchaseGate": "export default ({children})=>children;",
+  "@/hooks/useGeoRegion": "export const useGeoRegion=()=>({isUS:false});",
+  "@/lib/previewMode": "export const isPreviewModeActive=()=>false;",
   "@/components/QuizGate": "export default ()=>null;",
   "@/components/NextStepCard": "export default ()=>null;",
   "@/components/ScoreHistory": "export default ()=>null;",
@@ -24,7 +25,10 @@ const modules: Record<string, string> = {
       const saved=JSON.parse(sessionStorage.getItem(Object.keys(sessionStorage).find(key=>key.startsWith('echelon.mock.v1:'))));
       return {mode:'owned',sessionId:saved.sessionId,examType:window.course,courseKey:window.course,region:window.course==='us-class1-water'?'HI':undefined,extended:false,
         deadline:saved.deadline,preview:false,questionNums:[71],questions:null};
-    }}},stripe:{checkAccess:{query:async input=>{const token=input.accessToken;const allowed=token==='restore-a'||token==='restore-b';window.accessCalls.push({input});return {hasAccess:allowed,recoveryOwner:allowed?(token==='restore-a'?'a'.repeat(64):'b'.repeat(64)):undefined};}}}}}),stripe:{checkAccess:{useQuery:(input,options)=>{
+    }}},stripe:{checkAccess:{query:async input=>{const token=input.accessToken;const allowed=token==='restore-a'||token==='restore-b';window.accessCalls.push({input});
+      if(window.incomplete && window.accessCalls.length===1)return {hasAccess:true};
+      return {hasAccess:allowed,recoveryOwner:allowed?(token==='restore-a'?'a'.repeat(64):'b'.repeat(64)):undefined};}}}}}),quiz:{getBankMeta:{useQuery:()=>({data:{totalQuestions:250}})}},
+      stripe:{createCheckoutSession:{useMutation:()=>({mutate:()=>{throw Error('Unexpected checkout')},isPending:false})},checkAccess:{useQuery:(input,options)=>{
       const token=input.accessToken;const allowed=options.enabled&&(token==='restore-a'||token==='restore-b');
 
       return {data:options.enabled?{hasAccess:allowed,recoveryOwner:allowed?(token==='restore-a'?'a'.repeat(64):'b'.repeat(64)):null}:undefined,isLoading:false,isFetching:false,isSuccess:!!options.enabled,isError:false,refetch:async()=>{}};
@@ -45,12 +49,12 @@ beforeAll(async () => {
   browser = await chromium.launch({ executablePath: existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined, headless: true, args: ["--no-sandbox"] });
 }, 30000);
 afterAll(async () => { await browser?.close(); });
-async function mount(course: string) {
+async function mount(course: string, incomplete = false) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   page.setDefaultTimeout(4500);
   const errors: string[] = [];
   page.on("pageerror", e => errors.push(e.message));
-  await page.addInitScript(course => { (window as any).course = course; }, course);
+  await page.addInitScript(values => { Object.assign(window, values); }, { course, incomplete });
   await page.route("**/*", route => route.request().isNavigationRequest() ? route.fulfill({ contentType: "text/html", body: '<!doctype html><div id="root"></div>' }) : route.abort());
   await page.goto(`https://mock-owner.echelon.test/quebec/examen/${course}`);
   await page.evaluate(() => localStorage.setItem("echelon_access_token", "restore-a"));
@@ -88,6 +92,32 @@ describe("Verified-owner paid mock draft recovery", { timeout: 15000 }, () => {
     } finally { await page.close(); }
   });
 
+  it("shares a single French access retry across the gate, start and recovery", async () => {
+    const { page, errors } = await mount("qc-opa", true);
+    try {
+      const retry = page.getByRole("button", { name: "Vérifier mon accès" });
+      const calls = () => page.evaluate(() => (window as any).accessCalls.length);
+      const retryOnce = async () => {
+        await retry.waitFor();
+        expect(await calls()).toBe(1);
+        expect(await page.getByRole("button", { name: /Acheter le cours/ }).count()).toBe(0);
+        expect(await page.evaluate(() => (window as any).startCalls)).toEqual([]);
+        await retry.click();
+      };
+      await retryOnce();
+      await expect.poll(() => page.getByRole("button", { name: "Reprendre un examen transféré" }).isEnabled()).toBe(true);
+      await start(page);
+      expect(await calls()).toBe(2);
+      await page.waitForFunction(() => Object.keys(sessionStorage).some(k => k.endsWith("a".repeat(64))));
+      await page.reload();
+      await page.addScriptTag({ content: script });
+      await retryOnce();
+      await page.getByText("Question privée restore-a", { exact: true }).waitFor();
+      expect(await calls()).toBe(2);
+      expect(await page.evaluate(() => (window as any).startCalls)).toEqual([]);
+      expect(errors).toEqual([]);
+    } finally { await page.close(); }
+  });
   it.each(["qc-opa", "qc-ord"])("restores %s only for the same verified token owner across refresh", async course => {
     const { page, errors } = await mount(course);
     try {

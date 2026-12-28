@@ -41,6 +41,8 @@ interface PurchaseGateProps {
   /** Optional fallback for legacy non-catalogue offers. Catalogue prices take precedence. */
   price?: number;
   children?: React.ReactNode;
+  /** The mock and its gate must settle on the same course and owner. */
+  qcAccess?: ReturnType<typeof useQcAccess>;
   /** For readers that need the very credential this gate verified. */
   renderVerifiedQc?: (scope: QcStudyScope) => React.ReactNode;
   /** Optional feature bullets shown in the paywall */
@@ -134,6 +136,7 @@ export default function PurchaseGate({
   productName,
   price,
   children,
+  qcAccess,
   renderVerifiedQc,
   features,
   backPath,
@@ -153,7 +156,9 @@ export default function PurchaseGate({
   const { jurisdiction, isUSStudy } = readIndividualCheckoutContext(searchString, course?.examFamily, course?.courseKey);
   const isQuebec = course?.examFamily === "qc-state";
   const bypass = !isQuebec && (isPreviewModeActive() || freeAccess);
-  const qc = useQcAccess(examType, isQuebec, user?.id, authLoading);
+  const shared = isQuebec && qcAccess?.examType === examType && examType === productKey ? qcAccess : undefined;
+  const local = useQcAccess(examType, isQuebec && !shared, user?.id, authLoading);
+  const qc = shared ?? local;
   const bankKey = course?.questionBankKey;
   const bankMeta = trpc.quiz.getBankMeta.useQuery(
     { bankKey: bankKey ?? "unknown-course" },
@@ -169,9 +174,11 @@ export default function PurchaseGate({
   });
 
   function handleCheckout() {
+    if (isQuebec && (!qc.denied || !qc.studyScope?.isCurrent())) return;
     if (!offer.available || !referral.ready()) return;
     createCheckout.mutate({
       productKey,
+      ...(isQuebec ? { accessToken: qc.studyScope?.accessToken } : {}),
       ...referral.payload,
       ...sharedWpiCheckoutSelection(productKey, searchString),
       // Stripe's page and the receipt follow the visitor's language; a Quebec course is always French.
@@ -224,6 +231,13 @@ export default function PurchaseGate({
   }
   if (isQuebec && qc.proof && qc.studyScope) {
     return <Fragment key={qc.studyScope.key}>{renderVerifiedQc ? renderVerifiedQc(qc.studyScope) : children}</Fragment>;
+  }
+  if (isQuebec && !qc.denied) {
+    return qc.isError
+      ? <div className="p-8 text-center" lang="fr" role="alert">Impossible de vérifier votre accès.{" "}
+          <button className="underline" onClick={() => void qc.retry()}>Vérifier mon accès</button>
+        </div>
+      : <div className="p-8 text-center" lang="fr" role="status">Vérification de votre accès…</div>;
   }
   const hasAccess = !isQuebec && accessData?.hasAccess === true;
 

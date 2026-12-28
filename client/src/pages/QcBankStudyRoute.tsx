@@ -66,7 +66,7 @@ function QcCourseNotReleased() {
 
 function QcBankQuiz({ courseKey }: { courseKey: QuebecCourseKey }) {
   const { user, loading } = useAuth();
-  const { studyScope, credentialKey } = useQcAccess(courseKey, true, user?.id, loading);
+  const { studyScope, credentialKey, isError, retry } = useQcAccess(courseKey, true, user?.id, loading);
   const bank = quebecBank(courseKey)!;
   usePageMeta({
     title: `${bank.label} - questions de pratique`,
@@ -74,7 +74,14 @@ function QcBankQuiz({ courseKey }: { courseKey: QuebecCourseKey }) {
     locale: "fr",
     noindex: true,
   });
-  return <QcPracticeBoundary key={credentialKey} courseKey={courseKey} decision={studyScope} />;
+  return <>
+    {isError && <div className="p-8 text-center" lang="fr" role="alert">Impossible de vérifier votre accès.{" "}
+      <button className="underline" onClick={() => void retry()}>Vérifier mon accès</button>
+    </div>}
+    <div hidden={isError}>
+      <QcPracticeBoundary key={credentialKey} courseKey={courseKey} decision={studyScope} />
+    </div>
+  </>;
 }
 
 function QcPracticeBoundary({ courseKey, decision }: { courseKey: QuebecCourseKey; decision: QcStudyScope | undefined }) {

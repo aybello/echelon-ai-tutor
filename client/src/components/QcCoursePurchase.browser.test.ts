@@ -21,7 +21,8 @@ beforeAll(async () => {
           window.__accessCalls=(window.__accessCalls||[]).concat([input]);
           if(window.__accessPending)await new Promise(resolve=>{window.__resolveAccess=resolve});
           if(window.__accessError)throw new Error('offline');
-          return {hasAccess:Boolean(window.__owned),...(window.__owned?{recoveryOwner:'fixture-owner'}:{})};
+          if('__accessResponse' in window) return window.__accessResponse;
+          return {hasAccess:Boolean(window.__owned),...(window.__owned?{recoveryOwner:'a'.repeat(64)}:{})};
         }}}};
         export const trpc={useUtils:()=>({client}),stripe:{
           getCommercialAvailability:{useQuery:()=>({data:window.__availability,isLoading:window.__loading,isError:window.__error,refetch(){window.__refetches=(window.__refetches||0)+1}})},
@@ -125,6 +126,35 @@ describe("Québec ownership readiness",()=>{
       await page.evaluate(()=>{(window as any).__accessError=false;});await retry.click();
       await expect.poll(()=>buy.isEnabled()).toBe(true);
     } finally {await page.close();}
+  });
+  it.each([
+    { response: {}, owned: false },
+    { response: { hasAccess: true }, owned: true },
+    { response: { hasAccess: true, recoveryOwner: " " }, owned: true },
+    { response: { hasAccess: true, recoveryOwner: "a".repeat(63) }, owned: true },
+    { response: { hasAccess: true, recoveryOwner: "G".repeat(64) }, owned: true },
+    { response: { hasAccess: false, recoveryOwner: "a".repeat(64) }, owned: false },
+  ])("requires a clear ownership decision before checkout for $response", async ({ response, owned }) => {
+    const page = await mount(390, "qc-opa", undefined, false, false, false, { __accessResponse: response });
+    try {
+      const buy = page.getByRole("button", { name: /Acheter le cours/ });
+      await page.getByText("Vérification de votre accès…").waitFor({ state: "hidden" });
+      expect(await buy.isDisabled()).toBe(true);
+      expect(await page.getByRole("link", { name: "Ouvrir le cours" }).count()).toBe(0);
+      await page.evaluate(value => {
+        delete (window as any).__accessResponse;
+        (window as any).__owned = value;
+      }, owned);
+      await page.getByRole("button", { name: "Vérifier mon accès" }).click();
+      if (owned) {
+        await page.getByRole("link", { name: "Ouvrir le cours" }).waitFor();
+        expect(await buy.count()).toBe(0);
+      } else {
+        await expect.poll(() => buy.isEnabled()).toBe(true);
+      }
+      expect(await page.evaluate(() => (window as any).__accessCalls.length)).toBeGreaterThan(1);
+      expect(await page.evaluate(() => (window as any).__calls)).toEqual([]);
+    } finally { await page.close(); }
   });
   it("fences a previously denied identity immediately when its token changes",async()=>{
     const page=await mount(390);

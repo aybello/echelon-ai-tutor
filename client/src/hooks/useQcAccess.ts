@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { IDENTITY_CHANGE_EVENT_KEY, watchIdentityChanges } from "@shared/identityChange";
+import { quebecBank } from "@shared/quebecBanks";
 import { trpc } from "@/lib/trpc";
 
 const TOKEN_KEY = "echelon_access_token";
@@ -65,7 +66,17 @@ export function useQcAccess(examType: string, enabled: boolean, accountId: numbe
     queryKey: ["qc.checkAccess", examType, accountId ?? null, scope?.id ?? null],
     queryFn: async ({ signal }) => {
       if (beforeCheck) await beforeCheck();
-      return client.stripe.checkAccess.query({ examType, accessToken: scope?.token }, { signal });
+      const result = await client.stripe.checkAccess.query({ examType, accessToken: scope?.token }, { signal });
+      // A missing proof is not a denial. Only Québec requires owner proof
+      // here, as this hook also handles restored passes for other markets.
+      if (quebecBank(examType)) {
+        // practiceIdentity returns the lowercase hex digest of the verified identity.
+        const approved = result?.hasAccess === true && typeof result.recoveryOwner === "string"
+          && /^[0-9a-f]{64}$/.test(result.recoveryOwner);
+        const denied = result?.hasAccess === false && result.recoveryOwner == null;
+        if (!approved && !denied) throw new Error("Impossible de vérifier votre accès.");
+      }
+      return result;
     },
     enabled: enabled && !!scope && !authLoading,
     staleTime: 0, gcTime: 0, refetchOnMount: "always", refetchOnWindowFocus: false,
@@ -98,5 +109,5 @@ export function useQcAccess(examType: string, enabled: boolean, accountId: numbe
   }), [studyScope]);
 
   const credentialKey = JSON.stringify([examType, accountId ?? null, scope?.tokenVersion, scope?.hint]);
-  return { retry: check.refetch, isError: check.isError, proof, actorRef, studyScope, credentialKey, accessToken: scope?.token, tokenVersion: scope?.tokenVersion, denied: settled && !owner };
+  return { examType, retry: check.refetch, isError: check.isError, proof, actorRef, studyScope, credentialKey, accessToken: scope?.token, tokenVersion: scope?.tokenVersion, denied: settled && !owner };
 }

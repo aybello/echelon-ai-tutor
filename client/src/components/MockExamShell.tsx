@@ -1262,6 +1262,7 @@ function MockExamWorkspace({
         }
       `}</style>
       <PurchaseGate
+        qcAccess={isQuebec ? qc : undefined}
         examType={productKeyProp}
         productKey={productKeyProp}
         productName={productNameProp}
@@ -1346,6 +1347,7 @@ function MockExamWorkspace({
       <>
 
       <PurchaseGate
+        qcAccess={isQuebec ? qc : undefined}
         examType={productKey}
         productKey={productKey}
         productName={productName}
