@@ -44,6 +44,19 @@ async function mount(width: number, key = "tx-water-c-distribution", availabilit
   return page;
 }
 describe("US native purchase control", { timeout: 20000 }, () => {
+  it.each(["wpi-class2-water", "wpi-class3-water-coll", "us-class1-water"])("shows a count only when it applies to US practice for %s", async key => {
+    const page = await mount(390, key, { products: [{ key, questionCount: 1284 }] });
+    try {
+      const text = await page.locator("body").innerText();
+      if (key.startsWith("wpi-")) {
+        expect(text).not.toContain("1,284");
+        expect(text).toContain("US practice questions with worked solutions");
+      } else {
+        expect(text).toContain("1,284 practice questions with worked solutions");
+      }
+      expect(await page.getByRole("button", { name: /Buy course pass/ }).isEnabled()).toBe(true);
+    } finally { await page.close(); }
+  });
   it.each([
     ["https://echelonpass.com/us/courses", true],
     ["https://echelonpass.com/us/courses?country=US&province=NS", false],

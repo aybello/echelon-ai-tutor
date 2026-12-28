@@ -1,3 +1,4 @@
+import { isSharedUSCourse } from "@/lib/usPracticeScope";
 import { getCourseSeoContent } from "@shared/courseSeoContent";
 import { courseDiscovery } from "@shared/courseDiscovery";
 import { CoursePracticeCount } from "@/components/CoursePracticeCount";
@@ -242,7 +243,9 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
   );
 
   const tools = [
-    "A free 15-question preview with no account or credit card",
+    us && isSharedUSCourse(course.courseKey)
+      ? "A free preview of up to 15 questions with no account or credit card"
+      : "A free 15-question preview with no account or credit card",
     "Course-specific practice with explanations and weak-topic tracking",
     "A timed mock exam for a realistic readiness check",
     course.flashcardPath
@@ -285,7 +288,7 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
                 {discovery.description}
               </p>
               <div className="mt-3 text-blue-800">
-                <CoursePracticeCount courseKey={course.courseKey} inventory={inventory} />
+                <CoursePracticeCount us={us} courseKey={course.courseKey} inventory={inventory} />
               </div>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link

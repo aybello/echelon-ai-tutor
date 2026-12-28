@@ -1,3 +1,4 @@
+import { usPracticeScope } from "@/lib/usPracticeScope";
 import { quebecWastewaterBank } from "@shared/quebecWastewater";
 import { quebecPracticeNote } from "@shared/quebecBanks";
 import { nyStudyReturn } from "@/lib/usGradeLinks";
@@ -136,8 +137,9 @@ export default function QuizGate({
     [locale],
   );
   const bankKey = course?.questionBankKey;
+  const usPractice = usPracticeScope(productKey, searchString);
   const bankMeta = trpc.quiz.getBankMeta.useQuery(
-    { bankKey: bankKey ?? "unknown-course" },
+    { bankKey: bankKey ?? "unknown-course", ...(usPractice && { usPractice }) },
     { enabled: Boolean(bankKey), staleTime: 60_000, retry: 1 },
   );
   const offerFeatures = localeCourse?.examFamily === "qc-state" ? [
@@ -148,7 +150,8 @@ export default function QuizGate({
     "Préparation indépendante, pas une certification officielle",
   ] : buildAuthoritativeOfferFeatures({
     courseLabel: course?.displayName ?? offer.productName,
-    totalQuestions: bankMeta.data?.totalQuestions,
+    totalQuestions: usPractice && (bankMeta.isPlaceholderData || bankMeta.isError)
+      ? undefined : bankMeta.data?.totalQuestions,
     suppliedFeatures: paidFeatures,
   });
   const diagnostic = diagnosticAvailable ? buildPreviewDiagnostic(history, questionsAnswered, locale) : null;

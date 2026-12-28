@@ -156,7 +156,7 @@ export default function USStatePage() {
             trackLabel={card.trackLabel}
             displayName={card.displayName}
             levelLabel={card.levelLabel}
-            count={card.courseKey && <CoursePracticeCount courseKey={card.courseKey} inventory={inventory} />}
+            count={card.courseKey && <CoursePracticeCount us courseKey={card.courseKey} inventory={inventory} />}
             description={card.description}
             price={card.price}
             term={card.term}

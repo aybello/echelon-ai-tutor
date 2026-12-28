@@ -41,8 +41,9 @@ export type QuestionBankPreviewSurface = "practice" | "flashcards" | "mock";
  * signed exam is submitted and scored.
  */
 export function useMockExamMetadata(bankKey: string) {
+  const usPractice = usPracticeScope(bankKey, useSearch());
   const metaQuery = trpc.quiz.getBankMeta.useQuery(
-    { bankKey },
+    { bankKey, ...(usPractice && { usPractice }) },
     { staleTime: 60_000, retry: 2, retryDelay: 1500 },
   );
   const isLoading = metaQuery.isLoading;
@@ -89,7 +90,7 @@ export function useQuestionBank(
       }),
     },
   );
-  const metaQuery = trpc.quiz.getBankMeta.useQuery({ bankKey }, { staleTime: 60_000, retry: 2, retryDelay: 1500 });
+  const metaQuery = trpc.quiz.getBankMeta.useQuery({ bankKey, ...(usPractice && { usPractice }) }, { staleTime: 60_000, retry: 2, retryDelay: 1500 });
   const overviewsQuery = trpc.quiz.getModuleOverviews.useQuery({ bankKey }, { staleTime: 0, refetchOnMount: "always", retry: 2, retryDelay: 1500 });
   const questions: DBQuestion[] = mode === "full" && !fullQuery.error && (!qcScope || qcScope.isCurrent()) ? fullQuery.data?.questions ?? [] : [];
   const modules = metaQuery.data?.modules ?? [];

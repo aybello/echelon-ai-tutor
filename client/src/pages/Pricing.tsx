@@ -1,7 +1,9 @@
+import { isSharedUSCourse } from "@/lib/usPracticeScope";
 // Echelon Institute — Pricing Page
 // Shows all individual Practice Passes
 // Stripe Checkout integration via tRPC
 
+import { usPassCredentials, usPassOwnership } from "@/lib/usPassOwnership";
 import { useT, currentSiteLanguage } from "@/lib/siteLanguage";
 import { useState, useEffect, useMemo, useRef } from "react";
 import { BarChart3, BookOpen, Building2, Gift, LibraryBig, Lightbulb, PencilLine, Repeat, Ruler, Smartphone, Target, User } from "lucide-react";
@@ -763,8 +765,10 @@ function CheckoutButton({
   const tr = useT();
   const referral = useReferralCheckout(productKey, undefined, Boolean(usPricingSearch));
   const trackProductSelection = trpc.funnelAnalytics.track.useMutation();
-  const access = trpc.stripe.checkAccess.useQuery({ examType: productKey }, {
-    enabled: Boolean(usCourseHref), retry: 1, staleTime: 30_000,
+  const access = trpc.stripe.checkAccess.useQuery({
+    examType: productKey, ...usPassCredentials(usCourseHref ? productKey : undefined),
+  }, {
+    enabled: Boolean(usCourseHref), retry: 1, staleTime: 0, refetchOnMount: "always",
   });
   const inFlight = useRef(false);
   const [failed, setFailed] = useState(false);
@@ -777,19 +781,24 @@ function CheckoutButton({
       if (data.url) window.location.href = data.url;
       else checkoutFailed();
     },
-    onError: error => { referral.onError(error); checkoutFailed(); },
+    onError: (error, input) => {
+      if (usCourseHref && error?.data?.code === "CONFLICT" && input.productKey === productKey) void access.refetch();
+      referral.onError(error);
+      checkoutFailed();
+    },
   });
 
-  if (usCourseHref && access.data?.hasAccess) {
+  const ownership = usCourseHref ? usPassOwnership(access) : undefined;
+  if (usCourseHref && ownership === "owned") {
     return <Link href={usCourseHref}>{tr("You already have access. Open course →", "Vous avez déjà accès au cours. Ouvrir →")}</Link>;
   }
-  if (usCourseHref && access.isError) {
+  if (ownership === "error") {
     return <div role="alert">
       {tr("We could not verify your access.", "Impossible de vérifier votre accès.")}{" "}
       <button type="button" onClick={() => void access.refetch()}>{tr("Check access again", "Vérifier à nouveau")}</button>
     </div>;
   }
-  if (usCourseHref && (access.isLoading || !access.data)) {
+  if (ownership === "checking") {
     return <p role="status">{tr("Checking existing course access…", "Vérification de votre accès au cours…")}</p>;
   }
 
@@ -809,6 +818,7 @@ function CheckoutButton({
     });
     createSession.mutate({
       productKey,
+      ...usPassCredentials(usCourseHref ? productKey : undefined),
       ...referral.payload,
       ...sharedWpiCheckoutSelection(productKey, usPricingSearch),
       locale: currentSiteLanguage(),
@@ -1384,9 +1394,13 @@ export default function Pricing() {
   const relevantIndividualProducts = liveIndividualProducts.filter(product => offeredInContext(product.key));
   const visibleKeys = new Set(relevantIndividualProducts.map(product => product.key));
   const inventory = operatorInventory(commercialAvailability.isError ? undefined : commercialAvailability.data?.products.filter(product => visibleKeys.has(product.key)));
+  const sharedUSSelection = isUSPreparation && relevantIndividualProducts.some(product => isSharedUSCourse(product.key));
   const liveQuestionTotal = inventory.live ? inventory.questions : 0;
   const liveCourseLabel = commercialAvailability.isLoading
     ? tr("Checking live course availability…", "Vérification en temps réel de la disponibilité des cours…")
+    : sharedUSSelection
+      ? tr(`${relevantIndividualProducts.length} course${relevantIndividualProducts.length === 1 ? "" : "s"} currently available`,
+        `${relevantIndividualProducts.length} cours actuellement offert${relevantIndividualProducts.length === 1 ? "" : "s"}`)
     : liveQuestionTotal > 0
       ? tr(`${liveQuestionTotal.toLocaleString("en-CA")} verified questions across ${relevantIndividualProducts.length} currently available course${relevantIndividualProducts.length === 1 ? "" : "s"}`, `${liveQuestionTotal.toLocaleString("fr-CA")} questions validées dans ${relevantIndividualProducts.length} cours actuellement offert${relevantIndividualProducts.length === 1 ? "" : "s"}`)
       : relevantIndividualProducts.length
@@ -1413,6 +1427,7 @@ export default function Pricing() {
     ? SITE_ORIGINS.CA + buildPricingHref(selectedProductKey, selectedProvince)
     : undefined;
   const selectedQuestionCount = inventory.live && selectedIndividualProduct
+    && !(isUSPreparation && isSharedUSCourse(selectedIndividualProduct.key))
     ? inventory.countFor(selectedIndividualProduct.key) : undefined;
   const currentAnnualTiers = subProvince === "western" ? SUB_TIERS_WPI(tr) : SUB_TIERS_ONTARIO(tr);
   const selectedAnnualSubscription = currentAnnualTiers.find(tier => tier.tier === selectedAnnualTier);
@@ -1439,7 +1454,7 @@ export default function Pricing() {
           borderRadius: 10, padding: "10px 18px", marginTop: 12, marginBottom: 4,
         }}>
           <span style={{ fontSize: 16 }}><Gift size={28} color="#1757B8" aria-hidden="true" /></span>
-          <span style={{ fontSize: 14, fontWeight: 700, color: "#86EFAC" }}>{isUSPreparation ? tr("Try 15 free practice questions before you choose a course.", "Essayez 15 questions de pratique gratuites avant de choisir un cours.") : tr("Every course includes 15 free practice questions and 10 AI Tutor messages. OIT also includes 50 flashcards and 30 mock questions.", "Chaque cours comprend 15 questions de pratique gratuites et 10 messages du Tuteur IA. Le cours OIT comprend aussi 50 cartes mémoire et 30 questions d’examen blanc.")}</span>
+          <span style={{ fontSize: 14, fontWeight: 700, color: "#86EFAC" }}>{isUSPreparation ? tr("Try up to 15 free practice questions before you choose a course.", "Essayez jusqu’à 15 questions de pratique gratuites avant de choisir un cours.") : tr("Every course includes 15 free practice questions and 10 AI Tutor messages. OIT also includes 50 flashcards and 30 mock questions.", "Chaque cours comprend 15 questions de pratique gratuites et 10 messages du Tuteur IA. Le cours OIT comprend aussi 50 cartes mémoire et 30 questions d’examen blanc.")}</span>
         </div>
 
         {isUSPreparation ? (

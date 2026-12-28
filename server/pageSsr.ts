@@ -1,7 +1,7 @@
 import { QUEBEC_PRACTICE_BANKS, quebecBank, quebecPracticeNote } from "../shared/quebecBanks";
 import { publicFaq, publicFaqSchema } from "../shared/publicFaq";
 import { OIT_FORMAT, oitPracticeSummary, OWWCO_OIT_URL } from "../shared/ontarioOit";
-import { preferUSCourseView } from "../shared/usStudyContext";
+import { isSharedUSBank, preferUSCourseView } from "../shared/usStudyContext";
 import { getCourseSeoContent } from "../shared/courseSeoContent";
 import { courseDiscovery } from "../shared/courseDiscovery";
 import { buildPricingHref, courseProvinceHref } from "../shared/funnelNavigation";
@@ -10,6 +10,7 @@ import { blogPosting } from "../shared/blogPosting";
 import { publicDocumentHost } from "./publicDocumentHost";
 import { REPLACED_US_COURSES, US_COMMERCIAL_RELEASE_KEYS, getReleasedUSProduct } from "../shared/usCommercialRelease";
 import { getCourseByKey } from "../shared/courseRegistry";
+import { wastewaterPaths } from "../shared/wastewaterPaths";
 import { inventoryDate, operatorCountAnswer, operatorInventory } from "../shared/operatorInventory";
 import { formatProductPrice, getActiveIndividualProductByKey, productUnitAmountCents, PRODUCT_STUDY_PATHS, usPricedProduct, type EchelonProduct } from "../shared/products";
 import { regionalDiscoverySearch, hostnameFromAuthority, canonicalPage, regionalAlternates, isEmployerPath, marketingRegion, SITE_ORIGINS, siteForHostname, US_DOCUMENTS, US_TEAM_ALIASES } from "../shared/sitePolicy";
@@ -816,9 +817,12 @@ function buildCoursePageMeta(course: CourseSeoPage, usOffer?: EchelonProduct, se
     course.courseKey, course.regionPath === "/canada/ontario" ? "ON" : null, context
   );
   const count = inventory.countFor(course.courseKey);
-  const fullBank = count
-    ? `As of ${inventoryDate("en")}, the full bank included ${count.toLocaleString("en-CA")} practice questions. `
-    : "";
+  // The availability snapshot counts the full storage bank. U.S. study
+  // filters out jurisdiction-specific content and some repeated prompts.
+  const sharedUS = us && isSharedUSBank(getCourseByKey(course.courseKey)?.questionBankKey ?? "");
+  const bankScope = sharedUS
+    ? "U.S. practice draws from the shared WPI question bank. "
+    : count ? `As of ${inventoryDate("en")}, the full bank included ${count.toLocaleString("en-CA")} practice questions. ` : "";
   return {
     path: course.path,
     usOnly: currency === "USD",
@@ -858,11 +862,11 @@ function buildCoursePageMeta(course: CourseSeoPage, usOffer?: EchelonProduct, se
       <h2>${escapeHtml(example.faqQuestion)}</h2>
       <p>${escapeHtml(example.faqAnswer)}</p>` : ""}
       <h2>What Is Included</h2>
-      <p>Start with a free 15-question preview. ${fullBank}Full access includes course-specific practice, explanations, weak-topic tracking, a timed mock exam, study tools, and AI-supported explanations.</p>
+      <p>Start with a ${sharedUS ? "free preview of up to 15 questions" : "free 15-question preview"}. ${bankScope}Full access includes course-specific practice, explanations, weak-topic tracking, a timed mock exam, study tools, and AI-supported explanations.</p>
       <h2>Individual Exam Pass</h2>
       <p>${label} ${currency} for one course with 12 months of access from successful payment through a one-time payment. <a href="${escapeHtml(pricingLink)}">View current pricing</a>.</p>
       <h2>Start the Free Preview</h2>
-      <p><a href="${course.quizPath}${context ? "?" + escapeHtml(context) : ""}">Try the first 15 questions</a> with no account or credit card required.</p>
+      <p><a href="${course.quizPath}${context ? "?" + escapeHtml(context) : ""}">${sharedUS ? "Try the free preview" : "Try the first 15 questions"}</a> with no account or credit card required.</p>
       <h2>Certification Requirements</h2>
       <p>${escapeHtml(guidance.text)} <a href="${escapeHtml(guidance.href)}">${escapeHtml(guidance.label)}</a>.</p>
       <p>Echelon provides independent preparation. Only your certifying authority can issue a certificate.</p>
@@ -908,6 +912,13 @@ function buildUSStatePageBody(state: USStateConfig, focus: string): string {
       const grade = usLocalExamLabel(state, course, now);
       return `<li>${grade ? `<strong>${escapeHtml(grade)}</strong> · ` : ""}${escapeHtml(course.displayName)}: ${detailsLink(course.courseKey, course.displayName, stream.key)}<a href="${escapeHtml(usCourseHref(course, "practice", state.code, stream.key)!)}">Practice</a> | <a href="${escapeHtml(usCourseHref(course, "mock", state.code)!)}">Mock exam</a> | <a href="${escapeHtml(usCourseHref(course, "flashcards", state.code)!)}">Flashcards</a></li>`;
     });
+    // Multi-state practice has a free guide even when its paid offer is paused.
+    // Let the catalogue check live inventory before showing purchase options.
+    const edition = wastewaterPaths.find(item => item.code === state.code && "wastewater-" + item.stream === stream.key);
+    if (edition) {
+      const href = `/us/courses?state=${state.code}&stream=${stream.key}`;
+      choices.push(`<li><a href="${escapeHtml(href)}">Explore the ${escapeHtml(edition.title)} free study guide and course options</a></li>`);
+    }
     const texasWater = state.code === "TX" && (stream.key === "water-treatment" || stream.key === "water-distribution");
     return `<section><h2>${escapeHtml(stream.label)}</h2>
       <p><strong>Program authority:</strong> ${escapeHtml(program.authorityName || "Not confirmed")}</p>

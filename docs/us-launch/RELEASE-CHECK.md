@@ -75,6 +75,16 @@ env -i PATH="$PATH" HOME=/tmp NODE_ENV=test JWT_SECRET=test-only-not-for-product
   --maxWorkers=1 --minWorkers=1 server/regionalWastewaterMocks.test.ts
 ```
 
+### Shared water question versions
+
+Use the secure, pre-display [learner-visible export](US-QUESTION-REPAIRS.md) with the stored bank keys and all ten specified fields. Only include learner-visible records. If supplied, `reviewStatus` must be `approved` or `unreviewed` on target rows. The checker reads from standard input and returns totals only.
+
+```sh
+node --require ./scripts/test-safety.cjs scripts/us-launch/wpi-water-versions.mjs < "$private_dir/questions.ndjson"
+```
+
+The reference contains 31 shared water positions and 29 proposed key changes. The U.S. study filter also omits some rows for local context. Compare all 31 because Canada uses the same storage. Pay particular attention to the Class III spill response at position 2572. Exit 0 means the stored versions match the proposals. Exit 1 means there is a difference or incomplete evidence. Exit 2 means the check could not run. Hold discrepancies for technical review. A match does not establish professional approval. Never apply the entire historical batch or change a live key from this check.
+
 ## 2. Verify the private content in Manus
 
 From the integrated checkout in the authorized Echelon AI Tutor production environment, independently confirm the deployed project and database. In a separate shell with the application's protected production settings, run the [private reader](../../scripts/us-launch/private-audit.mjs). Do not supply secrets on the command line or override the target flags.
@@ -157,7 +167,7 @@ curl --fail --silent --show-error --max-time 30 -H 'Cache-Control: no-cache' \
 
 For a source digest, compare with the independently exported approved source. For a Git identity, run against a clean Git checkout at that commit. The inventory must contain every offer within each selection. Investigate short mock pools and changes from the pinned counts, including benign additions. Reconcile those against reviewed source before changing expected counts. Verify authenticated learner access with an authorized test account after deployment without making a purchase.
 
-The local catalogue checks the 250-question minimum and 500-question targets for [Class I water treatment and distribution](../../content/us-class1-500/README.md), [Texas Class D and Pennsylvania wastewater Part I](../../content/us-texas-pa-500/README.md), [Illinois and Kansas water supply](../../content/us-il-ks-500/README.md) and [Minnesota water supply and multi-state distribution](../../content/us-mn-abc-dist-500/README.md). Targets are count commitments, not installed-release provenance. The deployed report separates an undersized mock pool (`insufficient`) from a listed bank below its practice target (`belowPracticeTarget`). Either holds the release. `practiceShortfall` counts each listed product once and excludes absent products, reported separately in `missing`. The [four-bank plan](../../content/us-practice-250/README.md) and its subsequent expansions apply only to their documented baselines; historical December 25 shortages do not authorize another import.
+The local catalogue requires at least 500 questions for each of the 155 U.S. products. It also checks the historical expansion stages for [Class I water treatment and distribution](../../content/us-class1-500/README.md), [Texas Class D and Pennsylvania wastewater Part I](../../content/us-texas-pa-500/README.md), [Illinois and Kansas water supply](../../content/us-il-ks-500/README.md) and [Minnesota water supply and multi-state distribution](../../content/us-mn-abc-dist-500/README.md). Targets are count commitments, not installed-release provenance. The deployed report separates an undersized mock pool (`insufficient`) from a listed bank below its practice target (`belowPracticeTarget`). Either holds the release. `practiceShortfall` counts each listed product once and excludes absent products, reported separately in `missing`. The [four-bank plan](../../content/us-practice-250/README.md) and its subsequent expansions apply only to their documented baselines; historical December 25 shortages do not authorize another import.
 
 ### December 26 completed-bank reconciliation
 

@@ -54,7 +54,7 @@ test("all 17 individual products pass with matching usable inventory, mock cover
   assert.equal(report.length, 17);
   const independent = report.filter(b => b.courseKey.startsWith("ms-"));
   assert.equal(independent.length, 2);
-  assert.ok(independent.every(b => b.published === 250 && b.regionalDraws.length === 0 && !("usTopicDraw" in b)));
+  assert.ok(independent.every(b => b.published === 500 && b.regionalDraws.length === 0 && !("usTopicDraw" in b)));
   const paths = report.flatMap(b => b.regionalDraws);
   assert.deepEqual(["NV", "SC", "GA", "OR", "VA", "MS"].map(state => paths.filter(d => d.state === state).length), [7, 6, 4, 8, 4, 4]);
   assert.ok(paths.every(d => d.complete));

@@ -51,10 +51,10 @@ beforeAll(async () => {
           },
           stripe:{
             getCommercialAvailability:{useQuery:()=>({data:{products:[{key:window.fr?'qc-opa':window.key}]}})},
-            checkAccess:{useQuery:()=>({data:{hasAccess:false}})},
+            checkAccess:{useQuery:()=>({data:{hasAccess:false},refetch:()=>{window.rechecks=(window.rechecks||0)+1;}})},
             createCheckoutSession:{useMutation: opts=>({isPending:false,mutate:input=>{
               window.events.push(['checkout',input]);
-              if (window.conflict) opts.onError({data:{code:"CONFLICT"}});
+              if (window.conflict) opts.onError({data:{code:"CONFLICT"}},input);
             }})},
           }
         };`}));
@@ -156,6 +156,7 @@ describe("referral handoff", {timeout: 20_000}, () => {
       await page.evaluate(() => { (window as any).conflict = true; });
       await page.getByRole("button", {name:"Buy course pass · US$69"}).click();
       await page.getByText(/checkout is already open/).waitFor();
+      expect(await page.evaluate(() => (window as any).rechecks)).toBe(1);
       expect(await page.getByRole("button", {name:/Buy course pass/}).isDisabled()).toBe(true);
       await page.getByRole("button", {name:"Remove offer"}).click();
       expect((await events(page)).at(-1)).toEqual(["dismiss"]);

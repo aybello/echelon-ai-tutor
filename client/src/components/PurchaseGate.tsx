@@ -1,3 +1,5 @@
+import { usPracticeScope } from "@/lib/usPracticeScope";
+import { usPassCredentials, usPassOwnership } from "@/lib/usPassOwnership";
 import { quebecWastewaterBank } from "@shared/quebecWastewater";
 import { quebecPracticeNote } from "@shared/quebecBanks";
 import { currentSiteLanguage } from "@/lib/siteLanguage";
@@ -156,13 +158,15 @@ export default function PurchaseGate({
   const course = resolveCourseKey(productKey);
   const { jurisdiction, isUSStudy } = readIndividualCheckoutContext(searchString, course?.examFamily, course?.courseKey);
   const isQuebec = course?.examFamily === "qc-state";
+  const usCheckout = us && !otherSite && !isQuebec;
   const bypass = !isQuebec && (isPreviewModeActive() || freeAccess);
   const shared = isQuebec && qcAccess?.examType === examType && examType === productKey ? qcAccess : undefined;
   const local = useQcAccess(examType, isQuebec && !shared, user?.id, authLoading);
   const qc = shared ?? local;
   const bankKey = course?.questionBankKey;
+  const usPractice = usPracticeScope(productKey, searchString);
   const bankMeta = trpc.quiz.getBankMeta.useQuery(
-    { bankKey: bankKey ?? "unknown-course" },
+    { bankKey: bankKey ?? "unknown-course", ...(usPractice && { usPractice }) },
     { enabled: Boolean(bankKey), staleTime: 60_000, retry: 1 },
   );
   const certificateNote = quebecPracticeNote(productKey ?? "");
@@ -204,6 +208,7 @@ export default function PurchaseGate({
       checkoutScope.current = undefined;
       checkoutOffer.current = undefined;
       if (!sameOffer) return;
+      if (usCheckout && error?.data?.code === "CONFLICT") void access.refetch();
       if (current) referral.onError(error);
       setCheckoutError({ offer: committedOffer.current, message: isQuebec ? "Le paiement n'a pas pu s'ouvrir. Veuillez réessayer." : "Checkout could not be opened. Please try again." });
     },
@@ -242,7 +247,7 @@ export default function PurchaseGate({
     setCheckoutError(undefined);
     createCheckout.mutate({
       productKey,
-      ...(isQuebec ? { accessToken: qc.studyScope?.accessToken } : {}),
+      ...(isQuebec ? { accessToken: qc.studyScope?.accessToken } : usPassCredentials(usCheckout ? productKey : undefined)),
       ...referral.payload,
       ...sharedWpiCheckoutSelection(productKey, searchString),
       // Stripe's page and the receipt follow the visitor's language; a Quebec course is always French.
@@ -273,22 +278,27 @@ export default function PurchaseGate({
   // Everyone else is checked too. A signed-in customer is known by an HttpOnly
   // cookie this page cannot see, so a missing saved email proves nothing.
   const statePass = usesFreshPurchaseGate(examType);
-  const { data: accessData, isLoading, isFetching, isError, refetch } = trpc.stripe.checkAccess.useQuery(
-    { examType, email: email || undefined, accessToken },
+  const access = trpc.stripe.checkAccess.useQuery(
+    { examType, email: email || undefined, ...(usCheckout ? usPassCredentials(examType) : { accessToken }) },
     {
       enabled: !isQuebec && !bypass,
-      staleTime: statePass ? 0 : 5 * 60 * 1000,
+      staleTime: statePass || usCheckout ? 0 : 5 * 60 * 1000,
+      refetchOnMount: usCheckout ? "always" : true,
       retry: false,
     }
   );
 
+  const { data: accessData, isLoading, isFetching, isError, refetch } = access;
+  // Keep an active study session mounted during background refresh. The
+  // extra check applies only when we would otherwise display a US paywall.
+  const ownership = usCheckout && accessData?.hasAccess !== true ? usPassOwnership(access) : undefined;
   // Access is granted ONLY if the server confirms it — localStorage cannot bypass this.
   if (bypass) return <>{children}</>;
   const settling = !isQuebec && (statePass ? isLoading || isFetching : isLoading);
-  if (settling && !(localAccess && (email || isAuthenticated) && !statePass)) {
+  if (ownership === "checking" || (settling && !(localAccess && (email || isAuthenticated) && !statePass))) {
     return <div className="p-8 text-center" role="status">Checking your course access…</div>;
   }
-  if (!isQuebec && isError) {
+  if (!isQuebec && (isError || ownership === "error")) {
     return <div className="p-8 text-center" role="alert">We couldn’t verify your course access.{" "}
       <button className="underline" onClick={() => void refetch()}>Try again</button>
     </div>;
@@ -324,7 +334,8 @@ export default function PurchaseGate({
     "Préparation indépendante, pas une certification officielle",
   ] : buildAuthoritativeOfferFeatures({
     courseLabel: course?.displayName ?? offer.productName,
-    totalQuestions: bankMeta.data?.totalQuestions,
+    totalQuestions: usPractice && (bankMeta.isPlaceholderData || bankMeta.isError)
+      ? undefined : bankMeta.data?.totalQuestions,
     suppliedFeatures: features ?? DEFAULT_FEATURES[productKey] ?? FALLBACK_FEATURES,
   });
 

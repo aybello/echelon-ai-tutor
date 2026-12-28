@@ -6,7 +6,8 @@ import { createHash } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { operatorInventory } from "@shared/operatorInventory";
 import { getCourseByKey } from "@shared/courseRegistry";
-import { US_STATE_CONFIGS } from "@shared/usExamRouting";
+import { CoursePracticeCount } from "./CoursePracticeCount";
+import { sharedUSCourses, US_STATE_CONFIGS } from "@shared/usExamRouting";
 
 vi.mock("wouter", () => ({ Link: ({ children, ...props }: any) => createElement("a", props, children) }));
 vi.mock("./UsCoursePurchase", () => ({ default: ({ courseKey, stateCode }: any) => createElement("div", { "data-pass": courseKey, "data-state": stateCode }) }));
@@ -21,6 +22,21 @@ const render = (count: number, selected = false) => renderToStaticMarkup(createE
 }));
 
 describe("combined U.S. catalogue inventory and study context", () => {
+  it("uses only unfiltered market counts for all 14 shared WPI courses and their collection aliases", () => {
+    const shared = sharedUSCourses().filter(item => item.examFamily === "western");
+    expect(shared).toHaveLength(14);
+    for (const course of shared) {
+      const inventory = operatorInventory([{ key: course.courseKey, questionCount: 1543 }]);
+      for (const source of [inventory, operatorInventory()]) {
+        const count = source.countFor(course.courseKey)!.toLocaleString("en-US") + " practice questions";
+        const us = renderToStaticMarkup(createElement(USCourseCard, { course, inventory: source }));
+        expect(us, course.courseKey).not.toContain(count);
+        expect(us, course.courseKey).not.toContain("(as of ");
+        const canadian = renderToStaticMarkup(createElement(CoursePracticeCount, { courseKey: course.courseKey, inventory: source }));
+        expect(canadian, course.courseKey).toContain(count);
+      }
+    }
+  });
   it("shows the current count rather than the old fixed 120-question claim", () => {
     const first = render(135);
     expect(first).toContain("135 practice questions");

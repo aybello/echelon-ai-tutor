@@ -31,6 +31,39 @@ suite("learner bank module metadata", () => {
     await db.execute("DELETE FROM question_bank_meta");
   });
 
+  it("counts the same visible shared WPI rows as U.S. practice and preserves the Canadian bank", async () => {
+    const bankKey = "wpi-class2-water";
+    await db.execute(
+      "INSERT INTO question_bank_meta (bankKey, modules, totalQuestions, contentVersion) VALUES (?, ?, ?, ?)",
+      [bankKey, JSON.stringify(["Filtration", "Local rules", "Held"]), 99, 1],
+    );
+    const rows = [
+      ["Filtration", "Calculate loading", "Calculation", "yes", "approved"],
+      ["Filtration", "Check the filter", "Description", "no", "unreviewed"],
+      ["Local rules", "Read a permit", "Ontario example", "no", "approved"],
+      ["Local rules", "Canadian regulations", "Other example", "yes", "unreviewed"],
+      ["Held", "Review draft", "Unpublished", "yes", "in_review"],
+      ["Held", "Rejected draft", "Unpublished", "no", "rejected"],
+    ];
+    for (const [i, [module, question, explanation, calc, status]] of rows.entries()) {
+      await db.execute(
+        `INSERT INTO questions (bankKey, questionNum, module, question, options, correctIndex, explanation, isCalc, reviewStatus)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [bankKey, 9200 + i, module, question, '["A","B","C","D"]', 0, explanation, calc, status],
+      );
+    }
+    const caller = quizRouter.createCaller({ user: null, req: { headers: {} }, res: {} } as any);
+    const us = await caller.getBankMeta({ bankKey, usPractice: true });
+    expect(us).toMatchObject({ modules: ["Filtration"], totalQuestions: 2 });
+    expect(JSON.stringify(us)).not.toMatch(/Calculate loading|Canadian regulations|permit|explanation|correctIndex|options/);
+    expect(await caller.getCourseInventory({ courseKey: bankKey, usPractice: true }))
+      .toMatchObject({ totalQuestions: 2, calculationQuestions: 1, conceptualCards: 1 });
+    expect(await caller.getBankMeta({ bankKey }))
+      .toMatchObject({ modules: ["Filtration", "Local rules"], totalQuestions: 4 });
+    expect(await caller.getCourseInventory({ courseKey: bankKey }))
+      .toMatchObject({ totalQuestions: 4, calculationQuestions: 2, conceptualCards: 2 });
+  });
+
   it("does not expose stale Class 1 Wastewater module labels or stale question totals", async () => {
     const bankKey = "class1-wastewater";
     const staleMetadata = [

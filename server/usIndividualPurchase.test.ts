@@ -178,6 +178,32 @@ afterEach(() => {
 });
 
 describe("Individual passes on echelonpass.com", () => {
+  it.each(["us-class1-water", "us-class1-water-dist", "us-texas-class-d-water", "tx-wastewater-d"])(
+    "rechecks an active buyer before opening a second checkout for %s", async key => {
+      const { orders } = fixture([key]);
+      const { session } = await checkout(key);
+      mocks.intent.mockResolvedValue({ status: "succeeded", latest_charge: { paid: true, created: Math.floor(Date.now() / 1000) } });
+      expect(await deliver(session)).toBe(200);
+      expect(orders).toHaveLength(1);
+      const learner = caller(buyer);
+      expect(await learner.checkAccess({ examType: key })).toMatchObject({ hasAccess: true });
+      mocks.create.mockClear();
+      await expect(learner.createCheckoutSession({ productKey: key, email: "other@example.test" }))
+        .rejects.toMatchObject({ code: "CONFLICT" });
+      expect(mocks.create).not.toHaveBeenCalled();
+      const { issueSubscriptionToken } = await import("./_core/subscriptionToken");
+      const accessToken = await issueSubscriptionToken({ email: buyer, examTypes: [key] });
+      await expect(caller().createCheckoutSession({ productKey: key, accessToken }))
+        .rejects.toMatchObject({ code: "CONFLICT" });
+      expect(mocks.create).not.toHaveBeenCalled();
+      // An unverified address must never disclose a purchase or block a guest.
+      await expect(caller().createCheckoutSession({ productKey: key, email: buyer }))
+        .resolves.toMatchObject({ url: "https://checkout.example.test/session" });
+      expect(mocks.create).toHaveBeenCalledTimes(1);
+      expect(orders).toHaveLength(1);
+    }
+  );
+
   // No live network, payments or sessions. Only the OTP, receipt lookup, and exam
   // data are synthetic on top of the usual isolated Stripe and database fixtures.
   it.each([

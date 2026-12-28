@@ -3,6 +3,9 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { COURSE_SEO_PAGES, formatCad } from "../shared/seoCatalog";
 import { US_STATE_NAMES } from "../shared/usStateNames";
+import { US_STREAMS } from "../shared/usExamRouting";
+import { operatorInventory } from "../shared/operatorInventory";
+import { wastewaterPaths } from "../shared/wastewaterPaths";
 import { getCourseByKey } from "../shared/courseRegistry";
 import { formatProductPrice } from "../shared/products";
 import { US_COMMERCIAL_RELEASE_KEYS, getReleasedUSProduct } from "../shared/usCommercialRelease";
@@ -128,6 +131,41 @@ describe("US public index copy", () => {
     }
   });
 
+  it("distinguishes the U.S. WPI selection from the full Canadian bank without hiding dedicated counts", () => {
+    const inventory = operatorInventory();
+    const selected = "U.S. practice draws from the shared WPI question bank.";
+    for (const course of sharedCourses) {
+      const meta = META_MAP.get(course.path)!;
+      const count = inventory.countFor(course.courseKey)!.toLocaleString("en-CA") + " practice questions";
+      for (const us of [
+        regionalPageMeta(meta, "echelonpass.com"),
+        regionalPageMeta(meta, "www.echelonpass.com", "country=US&state=WA"),
+        regionalPageMeta(meta, "echeloninstitute.ca", "country=US"),
+      ]) {
+        expect(us.bodyHtml, course.path).toContain(selected);
+        expect(us.description).toContain("Try up to 15 free");
+        expect(us.bodyHtml).toContain("free preview of up to 15 questions");
+        expect(us.bodyHtml).not.toContain("Try the first 15 questions");
+        expect(injectSeoIntoTemplate(template, us)).not.toContain(count);
+      }
+      for (const ca of [
+        regionalPageMeta(meta, "echeloninstitute.ca"),
+        regionalPageMeta(meta, "echelonpass.com", "province=BC"),
+      ]) {
+        expect(ca.bodyHtml, course.path).toContain(count);
+        expect(ca.bodyHtml).toContain("free 15-question preview");
+        expect(ca.bodyHtml).not.toContain(selected);
+      }
+    }
+    for (const key of ["us-class1-water", "us-class1-water-dist", "wpi-class1-water", "wpi-class1-water-dist", "oit"]) {
+      const meta = META_MAP.get("/courses/" + key)!;
+      const host = key.startsWith("us-") ? "echelonpass.com" : "echeloninstitute.ca";
+      const { bodyHtml } = regionalPageMeta(meta, host);
+      expect(bodyHtml, key).toContain(inventory.countFor(key)!.toLocaleString("en-CA") + " practice questions");
+      expect(bodyHtml).not.toContain(selected);
+    }
+  });
+
   it("renders released state-bank prices in their actual native USD currency", () => {
     const body = pageFor("/us/courses").bodyHtml!;
     const released = US_COMMERCIAL_RELEASE_KEYS.flatMap(key => {
@@ -194,6 +232,31 @@ describe("US public index copy", () => {
     expect(alabama).toContain("Alabama uses standardized WPI exams");
     expect(alaska).toContain("Official program information");
     expect(california).toContain("California has its own exam for this stream.");
+  });
+
+  it("links each shared wastewater edition from its own state and stream without assuming live sales", () => {
+    let linked = 0;
+    for (const state of US_STATE_NAMES) {
+      const page = META_MAP.get(`/us/states/${state.slug}`)!;
+      const body = regionalPageMeta(page, "echelonpass.com").bodyHtml!;
+      for (const { key, label } of US_STREAMS) {
+        const scope = `${state.code} ${key}`;
+        const section = body.split(`<section><h2>${label}</h2>`)[1]?.split("</section>")[0];
+        expect(section, scope).toBeDefined();
+        const edition = wastewaterPaths.find(item => item.code === state.code && "wastewater-" + item.stream === key);
+        const links = section!.match(/href="\/us\/courses\?state=[^"]+"/g) ?? [];
+        if (!edition) {
+          expect(links, scope).toEqual([]);
+          continue;
+        }
+        expect(section, scope).not.toContain("No course is listed");
+        expect(links, scope).toEqual([`href="/us/courses?state=${state.code}&amp;stream=${key}"`]);
+        expect(section, scope).toContain("free study guide");
+        expect(section, scope).not.toMatch(/usProduct=|#course-prices|US\$|CAD\$|buy now|\/us\/wastewater\//i);
+        linked++;
+      }
+    }
+    expect(linked).toBe(35);
   });
 
   it("renders Texas as one combined state-specific course without contradictory research copy", () => {

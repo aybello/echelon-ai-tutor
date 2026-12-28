@@ -19,7 +19,9 @@ import { wastewaterStreamForProduct } from "../shared/wastewaterPaths";
 import { getAllCourses, type CourseEntry } from "../shared/courseRegistry";
 import { mathInventory } from "../shared/operatorInventory";
 import { MUNICIPAL_SOLUTIONS_META } from "../shared/municipalSolutionsMeta";
-import { statePracticeBank } from "../shared/pennsylvaniaBanks";
+import { usCourseDetailHref } from "../shared/usStateSeo";
+import { usCoursePassHref } from "../shared/funnelNavigation";
+import { REPLACED_US_COURSES } from "../shared/usCommercialRelease";
 
 const SITE_URL = "https://echeloninstitute.ca";
 
@@ -68,13 +70,23 @@ function buildLearningResourceJsonLd(args: {
   });
 }
 
+// Inventory and buyer eligibility are checked on the course page. Cached study
+// previews must not advertise a sale or declare checkout closed.
+function usPracticeLinks(course: CourseEntry): string {
+  const replacement = REPLACED_US_COURSES[course.courseKey];
+  const href = replacement?.page ?? usCoursePassHref(course.courseKey) ?? usCourseDetailHref(course.courseKey);
+  const label = replacement ? "Compare the new courses by grade" : "Check course details and access options";
+  const options = href ? ` <a href="${escapeHtml(href)}">${label}</a>.` : "";
+  return `<p><a href="${SITE_URL}${course.quizPath}">Try the ${escapeHtml(course.displayName)} practice preview</a>.${options}</p>`;
+}
+
 function mockPageMeta(course: CourseEntry): StudyUtilityPageMeta {
   const path = course.mockExamPath;
   const display = course.displayName;
-  const independent = Boolean(statePracticeBank(course.courseKey));
+  const us = course.examFamily === "us-state" || course.examFamily === "us-wpi";
   const title = `${display} Mock Exam | Echelon Institute`;
   const fullDescription = `Take a full-length ${display} mock exam with a realistic timer, question flags, and module-level scoring. Prepare for the certification exam under real test conditions.`;
-  const description = independent ? `Independent ${display} practice mock. Not an official exam blueprint. Full course-pass sales are not available yet.` : fullDescription.length < 200
+  const description = us ? `Practice for ${display} with a timed mock exam. Review your answers and check course access options.` : fullDescription.length < 200
     ? fullDescription
     : `Prepare for ${display} with a timed mock exam, question flags, and module-level scoring.`;
   return {
@@ -89,13 +101,12 @@ function mockPageMeta(course: CourseEntry): StudyUtilityPageMeta {
       title,
       description,
       learningResourceType: "Mock Exam",
-      isAccessibleForFree: !independent,
+      isAccessibleForFree: !us,
     }),
-    bodyHtml: independent ? `
-      <h2>Independent Practice Mock</h2>
-      <p>${escapeHtml(display)} uses Echelon practice settings, not an official exam blueprint or prediction. Full course-pass sales are not available yet.</p>
-      <h2>Try the Practice Preview</h2>
-      <p><a href="${SITE_URL}${course.quizPath}">Open the ${escapeHtml(display)} practice preview</a>. No other state or Canadian pass unlocks full access to this bank.</p>
+    bodyHtml: us ? `
+      <h2>Timed practice</h2>
+      <p>This ${escapeHtml(display)} mock uses Echelon practice settings. Check your exam notice for the official format and time limit.</p>
+      ${usPracticeLinks(course)}
     ` : `
       <h2>Full-Length Timed Mock Exam</h2>
       <p>The ${escapeHtml(display)} mock exam simulates the real certification test format, with a timer, question flags, review mode, and module-level scoring so you can see exactly where to focus your remaining study time.</p>
@@ -121,10 +132,10 @@ function flashcardPageMeta(course: CourseEntry): StudyUtilityPageMeta | null {
   if (!course.flashcardPath) return null;
   const path = course.flashcardPath;
   const display = course.displayName;
-  const independent = Boolean(statePracticeBank(course.courseKey));
+  const us = course.examFamily === "us-state" || course.examFamily === "us-wpi";
   const title = `${display} Flashcards | Echelon Institute`;
   const fullDescription = `Study ${display} concepts with explanation-backed flashcards organized by exam module. Review definitions, formulas, and process concepts.`;
-  const description = independent ? `Review ${display} concepts with explanation-backed flashcards. Independent practice. Full course-pass sales are not available yet.` : fullDescription.length < 200 ? fullDescription
+  const description = us ? `Review ${display} concepts with flashcards. Try a practice preview and check course access options.` : fullDescription.length < 200 ? fullDescription
     : `Review ${display} with explanation-backed flashcards organized by module.`;
   return {
     path,
@@ -138,12 +149,12 @@ function flashcardPageMeta(course: CourseEntry): StudyUtilityPageMeta | null {
       title,
       description,
       learningResourceType: "Flashcards",
-      isAccessibleForFree: !independent,
+      isAccessibleForFree: !us,
     }),
-    bodyHtml: independent ? `
-      <h2>Independent Concept Review</h2>
-      <p>${escapeHtml(display)} flashcards support independent practice, not an official exam blueprint. Full course-pass sales are not available yet.</p>
-      <p><a href="${SITE_URL}${course.quizPath}">Try the ${escapeHtml(display)} practice preview</a>.</p>
+    bodyHtml: us ? `
+      <h2>Review key concepts</h2>
+      <p>Use ${escapeHtml(display)} flashcards for independent practice. Check your certifying authority’s outline for the topics on your exam.</p>
+      ${usPracticeLinks(course)}
     ` : `
       <h2>Concept Review by Module</h2>
       <p>Review ${escapeHtml(display)} concepts with explanation-backed flashcards organized by module. Each card includes the concept, a plain-language explanation, and links to the underlying practice questions.</p>

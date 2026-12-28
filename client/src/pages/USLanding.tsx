@@ -128,7 +128,7 @@ export default function USLanding() {
                   return <article className="us-card usl-course" key={course.courseKey} data-course-key={course.courseKey}>
                     <span className="us-badge">Dedicated US Class I course</span>
                     <h3>{course.displayName}</h3>
-                    <CoursePracticeCount inventory={inventory} courseKey={course.courseKey} />
+                    <CoursePracticeCount us inventory={inventory} courseKey={course.courseKey} />
                     <p>15 free practice questions, then 12 months of access with a course pass.</p>
                     <div className="us-actions">
                       <Link href={usCourseHref(course, "practice")!} className="us-action">Practice <ArrowRight size={16} aria-hidden="true" /></Link>
@@ -239,7 +239,7 @@ export default function USLanding() {
               <h2 id="us-faq-title">Common questions</h2>
             </div>
             <details><summary>How many practice questions are available?</summary><p>{operatorCountAnswer(inventory, "en")}</p></details>
-            <details><summary>Can I try a course before I buy?</summary><p>Yes. Standard course previews include 15 practice questions. Multi-state wastewater passes have free study guides with sample questions for your state. Neither option requires an account or credit card.</p></details>
+            <details><summary>Can I try a course before I buy?</summary><p>Yes. Standard course previews include up to 15 practice questions. Multi-state wastewater passes have free study guides with sample questions for your state. Neither option requires an account or credit card.</p></details>
             <details><summary>Does a course cover my state’s exam?</summary><p>Choose your state, system and grade in the course finder. Check the exam edition with your certifying authority. Shared WPI courses include metric calculations and Canadian examples. State study plans add local guidance and US unit practice.</p></details>
             <details><summary>How does course access work?</summary><p>An Individual Exam Pass gives 12 months of access to one selected course from successful payment. All passes on the US site are billed in US dollars, including shared WPI courses. If two states use the same WPI course, one pass covers that course in both states.</p></details>
             <details><summary>What is included in a course?</summary><p>Practice questions with explanations, timed mock exams, flashcards, formula references and progress tracking, plus 10 free AI Tutor messages per course and a daily allowance with an active course pass. Open a course to check which tools it includes.</p></details>

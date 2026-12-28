@@ -1,3 +1,4 @@
+import { isSharedUSCourse } from "@/lib/usPracticeScope";
 import { editionReturn } from "@shared/wastewaterStudyGrade";
 import { readGuidePractice } from "@shared/usGuidePractice";
 import { readNYStudyPage } from "@shared/nyStudyPages";
@@ -242,7 +243,7 @@ function CourseCatalogue() {
       {!localGuide && !guideStream && (!regional || choices.length > 0) && <section id={expandedPass ? "other-course-prices" : "course-prices"} className="us-course-section" aria-labelledby="us-prices-title">
           <h2 id="us-prices-title">Course prices and access</h2>
           {!choices.length && <p>Cards offering a course pass show its price and currency. If no courses are listed, change your state or stream filters.</p>}
-          {choices.length > 0 && <p>Try 15 questions free. Each pass covers one course for 12 months. All passes are billed in US dollars (US$). Applicable taxes appear at checkout.</p>}
+          {choices.length > 0 && <p>{choices.some(course => isSharedUSCourse(course.courseKey)) ? "Try up to 15 questions free." : "Try 15 questions free."} Each pass covers one course for 12 months. All passes are billed in US dollars (US$). Applicable taxes appear at checkout.</p>}
           {state?.code === "NV" && !invalidFilter && statePrograms.some(program => program.stream.startsWith("wastewater-")) &&
             <p className="us-coverage-note">
               {stream?.key === "wastewater-collection"
@@ -272,7 +273,7 @@ function CourseCatalogue() {
           <CourseGrid>{inLadderOrder(stream ? listed : listed.filter(course => course.track === item.key)).map(course => {
             const card = usCourseCardDetails(course, state, stream?.key, ny);
             return card && <CourseCard key={card.key} courseKey={card.courseKey} trackLabel={card.trackLabel} displayName={card.displayName}
-              levelLabel={card.levelLabel} count={<CoursePracticeCount courseKey={course.courseKey} inventory={inventory} />}
+              levelLabel={card.levelLabel} count={<CoursePracticeCount us courseKey={course.courseKey} inventory={inventory} />}
               description={card.description} price={card.price} term={card.term} href={card.href}>
               {card.lesson && <a href={card.lesson.href} className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-blue-700 underline">{card.lesson.label}</a>}
             </CourseCard>;

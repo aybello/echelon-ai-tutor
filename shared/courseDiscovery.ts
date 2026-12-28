@@ -19,7 +19,7 @@ export function courseDiscovery(course: CourseSeoPage, us: boolean) {
     us && shared
       ? {
           title: `${course.displayName} Exam Prep for US Operators`,
-          description: `Try 15 free ${course.displayName} practice questions. Check your state’s exam version and grade, then study with worked solutions and a timed mock exam.`,
+          description: `Try up to 15 free ${course.displayName} practice questions. Check your state’s exam version and grade, then study with worked solutions and a timed mock exam.`,
           regionLabel: "US courses",
           regionPath: "/us/courses",
           jurisdictionLabel: "United States",

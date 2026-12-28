@@ -1,6 +1,10 @@
 # Texas wastewater practice banks
 
-The seven course keys match the reviewed packages, the [December 18, 2026 inventory snapshot](../../shared/operatorQuestionCounts.json) and their individual [USD offers](../../shared/usCommercialRelease.ts). Each offer grants a single course. These checks cover repository content. Live question status, checkout and access after payment require separate verification.
+The [December 28, 2026 inventory snapshot](../../shared/operatorQuestionCounts.json) reports **500 questions per course** across seven Texas wastewater courses. Each [USD offer](../../shared/usCommercialRelease.ts) grants a single course. The original packages contain 2,156 questions. The [December 23 expansion](../../content/texas-expansion-20261223.json) adds 1,344 questions to these seven banks, bringing their combined total to **3,500**. Matching counts alone cannot establish the identity of the live questions or confirm access after payment.
+
+## Original packages before expansion
+
+The question counts and review evidence below describe the original packages. The offline check verifies each original count, validates the append-only expansion and compares the sum for each course with the current inventory snapshot.
 
 | Practice level | Bank key | Concepts | Worked calculations | Total | Modules | USD |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -13,7 +17,7 @@ The seven course keys match the reviewed packages, the [December 18, 2026 invent
 | Collection III | `tx-wastewater-collection-iii` | 190 | 60 | 250 | 15 | $179 |
 | **Total** | | **1,617** | **539** | **2,156** | **125** | |
 
-## Review evidence
+### Review evidence for the original packages
 
 - [Treatment](../../content/all-banks-activation-20261212.json) has four independent final AI review decisions with no open blockers in those records. The December 12 package binds the final files. Earlier Class C review notes and the [December 6 handoff](../handoff/TEXAS-OPEN-ITEMS.md) describe prior work. Class D has five reviewed answer-length advisories in the [validator](../../scripts/lib/allBanksActivation.mjs).
 - [Collection](../../content/us-state-activation-20261210.json) has three pinned AI review records from December 10. The reviews cover the 15 topic categories, including awareness of design criteria. They do not establish detailed Chapter 217 coverage.

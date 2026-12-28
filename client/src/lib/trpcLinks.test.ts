@@ -20,6 +20,10 @@ afterEach(async () => {
 async function fixture(verifyReceipt = false) {
   const t = initTRPC.create({ transformer: superjson });
   const router = t.router({
+    stripe: t.router({
+      checkAccess: t.procedure.input((input: unknown) => input).query(({ input }) => ({ input, hasAccess: false })),
+      checkAccessExtra: t.procedure.query(() => "other"),
+    }),
     teamFlex: t.router({
       checkoutOrganizations: t.procedure.input((input: unknown) => input).query(({ input }) => ({ input, rows: [] })),
       checkoutStatus: t.procedure.input((input: unknown) => input).query(({ input }) => ({ input, state: "processing" })),
@@ -69,6 +73,67 @@ describe("application tRPC owner-read transport privacy", () => {
     expect(requests[0].body).toContain(input.expectedManagerEmail);
     expect(requests[0].credentials).toBe("include");
     expect(requests[0].activity).toBeTruthy();
+  });
+
+  it("keeps Canadian and US pass checks, email and signed credentials in isolated POST bodies", async () => {
+    const { client, requests } = await fixture();
+    const inputs = [
+      { examType: "ny-water-treatment", email: "learner@echelon.test", accessToken: "fixture-signed-us" },
+      { examType: "qc-opa", accessToken: "fixture-signed-ca" },
+      { examType: "us-class1-water-dist", email: "learner-us@echelon.test" },
+      { examType: "vt-wastewater-treatment", extra: "unexpected-credential" },
+    ];
+    const [results, other] = await Promise.all([
+      Promise.all(inputs.map(input => client.query("stripe.checkAccess", input))),
+      client.query("ordinary"),
+    ]);
+    expect(results).toEqual(inputs.map(input => ({ input, hasAccess: false })));
+    expect(other).toBe("ordinary result");
+    expect(requests).toHaveLength(inputs.length + 1);
+    for (const input of inputs) {
+      const request = requests.find(item => item.body?.includes(input.examType))!;
+      expect(request).toMatchObject({ method: "POST", credentials: "include" });
+      expect(new URL(request.url).pathname).toBe("/api/trpc/stripe.checkAccess");
+      expect(request.activity).toBeTruthy();
+      for (const value of Object.values(input)) expect(request.body).toContain(value);
+    }
+    expect(requests.every(r => !/examType|accessToken|email|fixture-signed|learner|unexpected-credential/.test(decodeURIComponent(r.url)))).toBe(true);
+    expect(requests.find(r => r.url.includes("ordinary"))?.method).toBe("GET");
+  });
+
+  it("keeps anonymous course checks batched with ordinary reads, apart from a signed check", async () => {
+    const { client, requests } = await fixture();
+    const first = { examType: "us-class1-water-dist" };
+    const second = { examType: "qc-opa", email: undefined, accessToken: undefined };
+    const signed = { examType: "tx-wastewater-d", accessToken: "fixture-private" };
+    const results = await Promise.all([
+      client.query("stripe.checkAccess", first), client.query("ordinary"),
+      client.query("stripe.checkAccess", second), client.query("stripe.checkAccess", signed),
+    ]);
+    expect(results).toEqual([
+      { input: first, hasAccess: false }, "ordinary result",
+      { input: second, hasAccess: false }, { input: signed, hasAccess: false },
+    ]);
+    expect(requests).toHaveLength(2);
+    const get = requests.find(r => r.method === "GET")!;
+    expect(new URL(get.url).pathname).toBe("/api/trpc/stripe.checkAccess,ordinary,stripe.checkAccess");
+    expect(get.url).toContain(first.examType);
+    expect(get.url).toContain(second.examType);
+    expect(requests.every(r => !/fixture-private|tx-wastewater-d/.test(decodeURIComponent(r.url)))).toBe(true);
+    expect(requests.find(r => r.method === "POST")?.body).toContain(signed.accessToken);
+  });
+
+  it("does not extend the pass check POST override to similar paths or mixed batches", async () => {
+    const { origin } = await fixture();
+    const forced = createTRPCUntypedClient({ links: [httpBatchLink({
+      url: `${origin}/api/trpc`, transformer: superjson, methodOverride: "POST",
+    })] });
+    const refused = { data: { code: "METHOD_NOT_SUPPORTED" } };
+    await expect(forced.query("stripe.checkAccessExtra")).rejects.toMatchObject(refused);
+    await Promise.all([
+      expect(forced.query("stripe.checkAccess", { examType: "qc-opa" })).rejects.toMatchObject(refused),
+      expect(forced.query("ordinary")).rejects.toMatchObject(refused),
+    ]);
   });
 
   it("keeps the US checkout reference out of API URLs and uses individual POST reads", async () => {

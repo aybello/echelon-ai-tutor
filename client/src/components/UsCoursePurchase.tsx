@@ -1,3 +1,5 @@
+import { isSharedUSCourse } from "@/lib/usPracticeScope";
+import { usPassCredentials, usPassOwnership } from "@/lib/usPassOwnership";
 import { editionReturn } from "@shared/wastewaterStudyGrade";
 import { nyPracticeChoice, nyStudyChoice, withStudyGrade } from "@/lib/usGradeLinks";
 import { hasNeweaPractice, neweaStudyGrade } from "@shared/neweaStudyGrade";
@@ -100,15 +102,17 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
   const availability = trpc.stripe.getCommercialAvailability.useQuery(undefined, {
     enabled: Boolean(product), staleTime: 30_000, retry: 1,
   });
-  // A signed-in learner who already has this course is sent to it, not asked
-  // to pay again. The server answers "no access" for anyone not signed in.
-  const owned = trpc.stripe.checkAccess.useQuery({ examType: courseKey }, { enabled: Boolean(product), retry: false, staleTime: 60_000 });
   const selection = new URLSearchParams({ country: "US" });
   if (stateCode) selection.set("state", stateCode);
   if (query.get("stream") === "water-distribution") {
     selection.set("stream", "water-distribution");
   }
   const { otherSite } = checkoutMarket(courseKey, selection.toString(), true);
+  // Only this site's server may verify its saved pass or signed-in session.
+  const owned = trpc.stripe.checkAccess.useQuery(
+    { examType: courseKey, ...usPassCredentials(otherSite ? undefined : product?.key) },
+    { enabled: Boolean(product), retry: false, staleTime: 0, refetchOnMount: "always" },
+  );
   const referral = useReferralCheckout(otherSite ? undefined : courseKey, undefined, true);
   const checkout = trpc.stripe.createCheckoutSession.useMutation({
     onSuccess: data => {
@@ -116,14 +120,21 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
       if (data.url) window.location.assign(data.url);
       else { inFlight.current = false; setError("Checkout could not open. Please try again."); }
     },
-    onError: error => { referral.onError(error); inFlight.current = false; setError("Checkout could not open. Please try again."); },
+    onError: (error, input) => {
+      // A referral can also conflict. Only the refreshed check proves ownership.
+      if (error?.data?.code === "CONFLICT" && input.productKey === courseKey && !otherSite) void owned.refetch();
+      referral.onError(error);
+      inFlight.current = false;
+      setError("Checkout could not open. Please try again.");
+    },
   });
   if (!product || !course || !practiceHref) return null;
   if (!isNovaScotiaCheckoutAllowed(courseKey, jurisdiction)) {
     return <p role="status">This course is outside Nova Scotia’s certification scope. <a href="/pricing?province=NS">View Nova Scotia courses</a></p>;
   }
 
-  if (owned.data?.hasAccess === true) {
+  const ownership = usPassOwnership(owned);
+  if (ownership === "owned") {
     const quiz = !stateCode && source === "us-quiz-offer" ? nyPracticeChoice(courseKey, query) : undefined;
     const target = quiz ? usCourseHref(course, "practice", "NY") : undefined;
     const selection = wastewater && editionReturn(query);
@@ -148,9 +159,8 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
   const listed = availability.data?.products.find(item => item.key === courseKey);
   // Inventory can resolve before identity. Do not briefly sell an already-owned
   // pass while that independent access request is still pending or has failed.
-  const accessPending = owned.isLoading || (!owned.data && !owned.isError);
   const status = availability.isLoading ? "loading" : availability.isError ? "error" : !listed ? "unavailable"
-    : owned.isError ? "access-error" : accessPending ? "checking-access" : "available";
+    : ownership === "error" ? "access-error" : ownership === "checking" ? "checking-access" : "available";
   const pending = checkout.isPending || inFlight.current;
   const price = referral.price ?? formatProductPrice(product);
   // Inclusions come from this course's own registry entry, so they are true for
@@ -160,9 +170,10 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
     ...wastewaterMockInclusions(wastewater, stateCode),
     "86 flashcards, matching games and AI Tutor",
   ] : [
-    !availability.isError && listed?.questionCount
-      ? `${listed.questionCount.toLocaleString("en-US")} practice questions with worked solutions`
-      : "Full practice question bank with worked solutions",
+    isSharedUSCourse(courseKey) ? "US practice questions with worked solutions"
+      : !availability.isError && listed?.questionCount
+        ? `${listed.questionCount.toLocaleString("en-US")} practice questions with worked solutions`
+        : "Full practice question bank with worked solutions",
     "Timed mock exam",
     ...(course.flashcardPath ? ["Flashcards"] : []),
     "AI Tutor explanations",
@@ -193,6 +204,7 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
           ? candidateState : undefined;
         checkout.mutate({
           productKey: courseKey,
+          ...usPassCredentials(courseKey),
           ...(wastewater ? {} : paidCheckoutContext()),
           ...referral.payload,
           ...(campaign ?? { utmSource: source }),

@@ -1,3 +1,4 @@
+import { isSharedUSBank } from "@shared/usStudyContext";
 import { ArrowRight, Bookmark, Box, Check, CircleHelp, LayoutGrid } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearch } from "wouter";
@@ -145,7 +146,9 @@ export function useGuideCourse(
     : initial?.province && course.courseKey === originCourse?.courseKey
       ? course.quizPath + "?province=" + initial.province : course.quizPath);
   const inventory = trpc.quiz.getBankMeta.useQuery(
-    { bankKey: course?.questionBankKey ?? "" }, { enabled: !!path, staleTime: 60_000, retry: 1 },
+    { bankKey: course?.questionBankKey ?? "",
+      ...(isUS && course && isSharedUSBank(course.questionBankKey) && { usPractice: true as const }) },
+    { enabled: !!path, staleTime: 60_000, retry: 1 },
   );
   const modules = inventory.data?.bankKey === course?.questionBankKey ? inventory.data?.modules : undefined;
   const href = path && getPracticeHref(guideId, currentStepId, path, modules ?? []);

@@ -240,7 +240,9 @@ export const stripeRouter = router({
           throw new TRPCError({ code: "CONFLICT", message: "You already have this study pass. Open your course to continue." });
         }
       }
-      if (quebecBank(product.key)) {
+      // Revalidate before creating a payable session. The browser may still
+      // show an older denial when a purchase or team grant has just landed.
+      if (quebecBank(product.key) || (usSite && !stream)) {
         assertLearnerStateAllowed(ctx);
         if (await resolveAccessForRequest(ctx, product.key, { accessToken: input.accessToken })) {
           throw new TRPCError({ code: "CONFLICT", message: "You already have this study pass. Open your course to continue." });

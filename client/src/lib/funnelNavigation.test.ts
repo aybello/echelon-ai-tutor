@@ -55,6 +55,15 @@ function selectedPricingArea() {
 }
 
 describe("rendered funnel navigation", () => {
+  it("keeps the unfiltered WPI count out of the US course finder", () => {
+    state.search = "state=NV&stream=wastewater-collection&usProduct=wpi-class1-water-coll";
+    const html = render(CourseFinder, { country: "us" });
+    expect(html).toContain('value="wpi-class1-water-coll" selected=""');
+    expect(html).not.toMatch(/[0-9,]+<\/b> practice questions|[0-9,]+ practice questions/);
+    state.search = "province=BC&track=water-treatment&product=wpi-class3-water";
+    expect(render(CourseFinder)).toMatch(/[0-9,]+ practice questions/);
+  });
+
   it.each(["ON", "BC", "AB", "SK", "MB", "NS"])("restores finder province %s and its exact course link from the URL", province => {
     const product = province === "ON" ? "class3-water" : "wpi-class3-water";
     state.path = "/"; state.search = `province=${province}&track=water-treatment&product=${product}`;

@@ -44,7 +44,7 @@ beforeAll(async () => {
           );
           b.onLoad({ filter: /.*/, namespace: "fixture" }, () => ({
             contents:
-              "export default function Nav(){return null}; export const usMarketingCatalogueHref=()=>undefined; export const useOperatorInventory=()=>({countFor:()=>null})",
+              "export default function Nav(){return null}; export const usMarketingCatalogueHref=()=>undefined; export const useOperatorInventory=()=>({live:true,countFor:()=>1643})",
           }));
         },
       },
@@ -137,6 +137,14 @@ for (const region of ["US", "CA"] as const) {
           .locator("script[data-structured-data]")
           .waitFor({ state: "attached", timeout: 3000 });
         expect(await readPage()).toEqual(initial);
+        const copy = await page.locator(".public-redesign-seo").innerText();
+        if (region === "US") {
+          expect(copy, key).not.toContain("1,643 practice questions");
+          expect(copy, key).toContain("up to 15 questions");
+        } else {
+          expect(copy, key).toContain("1,643 practice questions");
+          expect(copy, key).toContain("15-question preview");
+        }
         expect(await page.locator(".public-redesign-seo").innerText()).toContain(
           region + "$" + price
         );

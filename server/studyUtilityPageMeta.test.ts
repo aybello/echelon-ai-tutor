@@ -7,7 +7,9 @@ import { wastewaterStreamForProduct } from "../shared/wastewaterPaths";
 import { describe, expect, it } from "vitest";
 import { getAllCourses } from "../shared/courseRegistry";
 import { quebecBank } from "../shared/quebecBanks";
-import { STATIC_PAGE_META } from "./pageSsr";
+import { statePracticeBank } from "../shared/pennsylvaniaBanks";
+import { getReleasedUSProduct, REPLACED_US_COURSES } from "../shared/usCommercialRelease";
+import { injectSeoIntoTemplate, regionalPageMeta, STATIC_PAGE_META } from "./pageSsr";
 import { getStudyUtilityPageMeta } from "./studyUtilityPageMeta";
 
 describe("study-utility SSR page metadata", () => {
@@ -57,14 +59,55 @@ describe("study-utility SSR page metadata", () => {
     expect(h1s.size).toBe(utility.length);
   });
 
-  it("keeps independent US mocks and flashcards truthful about scope and availability", () => {
-    for (const path of ["/us/mock/ny-water-treatment", "/us/flashcards/ny-water-treatment"]) {
-      const page = utility.find(item => item.path === path)!;
-      expect(page.description).toContain("Full course-pass sales are not available yet.");
-      expect(page.bodyHtml).not.toContain("weighted to the published blueprint");
-      expect(JSON.parse(page.jsonLd!).isAccessibleForFree).toBe(false);
+  it("keeps state mock and flashcard metadata independent of live checkout and links to the correct course", () => {
+    const courses = getAllCourses().filter(c => c.isActive && statePracticeBank(c.courseKey));
+    expect(courses.map(c => c.courseKey)).toEqual(expect.arrayContaining([
+      "ny-water-treatment", "ny-water-distribution", "vt-wastewater-treatment", "fl-wastewater-treatment",
+    ]));
+    for (const course of courses) {
+      for (const path of [course.mockExamPath, course.flashcardPath]) {
+        if (!path) continue;
+        const page = STATIC_PAGE_META.find(p => p.path === path)!;
+        const rendered = regionalPageMeta(page, "echelonpass.com");
+        const schema = JSON.parse(rendered.jsonLd!);
+        expect(schema.isAccessibleForFree, path).toBe(false);
+        expect(schema.description).toBe(page.description);
+        expect(page.description).toMatch(/practice/i);
+        expect(rendered.bodyHtml).not.toContain("weighted to the published blueprint");
+        expect(rendered.bodyHtml).toContain(`href="${course.quizPath}"`);
+        const html = injectSeoIntoTemplate('<html><head></head><body><div id="root"></div></body></html>', rendered);
+        expect(html, path).not.toMatch(/course-pass sales|not available yet|buy now/i);
+        expect(html).toContain(`rel="canonical" href="https://echelonpass.com${path}"`);
+        if (getReleasedUSProduct(course.courseKey)) {
+          const link = rendered.bodyHtml?.match(/href="(\/us\/courses\?[^"]+)"/)?.[1];
+          expect(link, path).toBeDefined();
+          const url = new URL(link!.replaceAll("&amp;", "&"), "https://echelonpass.com");
+          expect(url.searchParams.get("usProduct")).toBe(course.courseKey);
+          expect(url.searchParams.get("country")).toBe("US");
+          expect(url.hash).toBe("#course-prices");
+        } else {
+          expect(rendered.bodyHtml).not.toContain("usProduct=");
+          const replacement = REPLACED_US_COURSES[course.courseKey];
+          if (replacement) expect(rendered.bodyHtml).toContain(`href="${replacement.page}"`);
+        }
+      }
     }
   });
+
+  it.each(["us-class1-water", "us-class1-water-dist", "us-texas-class-d-water"])(
+    "keeps full %s mocks and decks distinct from the free practice preview",
+    key => {
+      for (const tool of ["mock", "flashcards"]) {
+        const page = STATIC_PAGE_META.find(item => item.path === `/${key}-${tool}`)!;
+        const rendered = regionalPageMeta(page, "echelonpass.com");
+        expect(JSON.parse(rendered.jsonLd!).isAccessibleForFree).toBe(false);
+        expect(rendered.description).not.toContain("real test conditions");
+        expect(rendered.bodyHtml).not.toContain("weighted to the published blueprint");
+        expect(rendered.bodyHtml).toContain(`href="/${key}"`);
+        expect(rendered.bodyHtml).toContain(`href="https://echelonpass.com/courses/${key}"`);
+      }
+    },
+  );
 
   it("covers every standalone hub page that ranks in Google", () => {
     const requiredHubs = [

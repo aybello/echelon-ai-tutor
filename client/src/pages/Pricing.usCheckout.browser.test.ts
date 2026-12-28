@@ -22,20 +22,27 @@ beforeAll(async () => {
       import {useState} from "react";
       const empty={useQuery:()=>({})};
       const mutateNothing={useMutation:()=>({mutate(){}})};
-      export const trpc={funnelAnalytics:{track:mutateNothing},stripe:{
+      export const trpc={funnelAnalytics:{track:{useMutation:()=>({mutate:input=>window.lastTrack=input})}},stripe:{
         getMySubscriptions:empty,getMySubscriptionsForEmailSession:empty,
         createSubscriptionCheckout:mutateNothing,
         getCommercialAvailability:{useQuery:()=>({
           data:{products:["us-class1-water","us-class1-water-dist","us-texas-class-d-water","wpi-class1-water","wpi-class1-water-dist","wpi-class2-water-dist","wpi-class3-water"].map(key=>({key,questionCount:200}))},
           isError:window.statusFlag==="inventory-error"
         })},
-        checkAccess:{useQuery:({examType})=>{
+        checkAccess:{useQuery:({examType,accessToken}, options)=>{
+          if(options.enabled)window.lastCheck={examType,accessToken};
           const [failed,retry]=useState(window.statusFlag==="access-error");
+          const [confirmed,confirm]=useState(window.owned);
+          if(window.statusFlag==="conflict") return {data:{hasAccess:examType===confirmed},refetch:()=>confirm(examType)};
+          if(examType==="us-class1-water" && window.statusFlag==="paused") return {fetchStatus:"paused",data:{hasAccess:false}};
+          if(examType==="us-class1-water" && window.statusFlag==="checking") return {isFetching:true,data:{hasAccess:false}};
+          if(examType==="us-class1-water" && window.statusFlag==="incomplete") return {data:{}};
           return {isError:failed, refetch:()=>retry(false),data:{hasAccess:examType===window.owned}};
         }},
         createCheckoutSession:{useMutation:opts=>({mutate:input=>{
           window.calls.push(input);
           window.fail=()=>opts.onError(new Error("fixture"));
+          if(window.statusFlag==="conflict") opts.onError({data:{code:'CONFLICT'}},input);
         }})}
       }};`,
   };
@@ -191,6 +198,54 @@ describe("US individual pricing checkout", {timeout: 20_000}, () => {
       expect(await calls(page)).toEqual([]);
       await link.click();
       await page.waitForURL(expected);
+    } finally { await page.close(); }
+  });
+
+  it("rechecks US pricing after a conflict and opens a newly owned course", async () => {
+    const page = await browser.newPage();
+    try {
+      await mount(page, "https://echelonpass.com/pricing?product=wpi-class3-water&state=WA", "conflict");
+      const buy = page.getByRole("button", { name: /Buy course pass/ });
+      await buy.click();
+      await page.getByRole("link", { name: /already have access/ }).waitFor();
+      expect(await buy.count()).toBe(0);
+      expect(await calls(page)).toHaveLength(1);
+    } finally { await page.close(); }
+  });
+
+  it.each([true, false])("scopes a saved pass token to US access and checkout (US: %s)", async us => {
+    const page = await browser.newPage();
+    try {
+      await page.addInitScript(() => localStorage.setItem("echelon_access_token", "synthetic-saved"));
+      await mount(page, us
+        ? "https://echelonpass.com/pricing?product=wpi-class3-water&state=WA"
+        : "https://echeloninstitute.ca/pricing?product=wpi-class1-water&province=BC");
+      const buy = page.getByRole("button", { name: us ? /Buy course pass/ : /^Get .*Pass/ }).first();
+      await buy.click();
+      const expected = us ? "synthetic-saved" : undefined;
+      expect(await page.evaluate(() => (window as any).lastCheck?.accessToken)).toBe(expected);
+      const [checkout] = await calls(page);
+      expect(checkout.accessToken).toBe(expected);
+      expect(JSON.stringify(checkout.analyticsContext)).not.toContain("synthetic-saved");
+      expect(JSON.stringify(await page.evaluate(() => (window as any).lastTrack))).not.toContain("synthetic-saved");
+      expect(await page.locator('a[href*="synthetic-saved"]').count()).toBe(0);
+    } finally { await page.close(); }
+  });
+
+  it.each(["paused", "checking", "incomplete"])("holds checkout for %s access and checks the next selection independently", async flag => {
+    const page = await browser.newPage({viewport: {width: 390, height: 844}});
+    try {
+      await mount(page, "https://echelonpass.com/pricing?product=us-class1-water&state=WA", flag);
+      const picker = page.locator("#individual-course-picker");
+      expect(await picker.inputValue()).toBe("us-class1-water");
+      expect(await page.getByRole("button", {name: /Buy course pass/}).count()).toBe(0);
+      await page.getByText(flag === "incomplete" ? /We could not verify your access/ : /Checking existing course access/).waitFor();
+      await picker.selectOption("wpi-class3-water");
+      const buy = page.getByRole("button", { name: "Buy course pass · US$179" });
+      await buy.waitFor();
+      expect(await calls(page)).toEqual([]);
+      await buy.click();
+      expect(await calls(page)).toMatchObject([{productKey: "wpi-class3-water"}]);
     } finally { await page.close(); }
   });
 

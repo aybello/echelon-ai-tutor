@@ -106,6 +106,7 @@ describe("U.S. catalogue by state and stream", () => {
   it("tells learners to check their class and links the state's exam details", () => {
     const html = renderCourses("state=AK&stream=water-treatment");
     expect(html).toContain("Alaska exam details");
+    expect(html).toContain("Try up to 15 questions free");
     expect(html).toContain("Confirm your facility classification, required level and current exam edition with Alaska DEC.");
     expect(html).toContain('href="/us/states/alaska?stream=water-treatment"');
   });

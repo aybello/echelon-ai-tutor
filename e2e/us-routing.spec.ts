@@ -9,6 +9,11 @@ async function mockServices(page: Page) {
     const url = new URL(route.request().url());
     const paths = decodeURIComponent(url.pathname.split("/api/trpc/")[1]).split(",");
     const responses = paths.map(path => {
+      // A signed-out visitor gets a typed denial from the private course router.
+      // A fake success here would render the network failure screen instead.
+      if (path === "wastewaterCourse.identity") return { error: { json: {
+        message: "Sign in to access this course.", code: -32003, data: { code: "FORBIDDEN", httpStatus: 403, path },
+      } } };
       let data: unknown = {success:true};
       if (["auth.me","dashboardAuth.me"].includes(path)) data = null;
       else if (path === "stripe.checkAccess") data = {hasAccess:true,unlockedExamTypes:getAllCourses().map(course=>course.courseKey)};
@@ -114,7 +119,11 @@ test("every kind of US page has the shared header, and the ones that end have th
   // An open course is a study tool. It keeps the header and has no footer.
   await page.goto("/us/wastewater/treatment?state=NY");
   await expect(page.locator(".echelon-site-header")).toHaveCount(1);
-  await expect(page.getByRole("link", {name: "← Change state"})).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Sign in to open your course", exact: true })).toBeVisible();
+  const changeState = page.getByRole("navigation", { name: "Course navigation" })
+    .getByRole("link", { name: "Change state", exact: true });
+  await expect(changeState).toBeVisible();
+  await expect(changeState).toHaveAttribute("href", "/us/wastewater/treatment");
   await expect(page.locator(".site-footer")).toHaveCount(0);
   // The course has its own study tabs, so the header does not repeat them.
   await expect(page.locator(".echelon-course-bar")).toHaveCount(0);

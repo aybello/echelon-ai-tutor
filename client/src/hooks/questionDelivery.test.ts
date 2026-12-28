@@ -14,15 +14,20 @@ beforeEach(() => {
   queries.meta.mockReturnValue({ data: { modules: ["Treatment"], totalQuestions: 500 }, isSuccess: true });
   queries.notes.mockReturnValue({ data: { Treatment: { title: "Current notes" } } });
 });
-it("scopes shared flashcards without relabeling the full metadata count or changing Canadian requests", () => {
+it("scopes shared flashcard and mock metadata without changing Canadian requests", () => {
   const bankKey = "wpi-class2-wastewater-coll";
   queries.search = "country=US&state=OR";
   expect(useQuestionBank(bankKey).totalQuestions).toBe(500);
   expect(queries.questions.mock.calls[0][0]).toMatchObject({ bankKey, usPractice: true });
-  expect(queries.meta.mock.calls[0][0]).toEqual({ bankKey });
+  expect(queries.meta.mock.calls[0][0]).toEqual({ bankKey, usPractice: true });
+  useMockExamMetadata(bankKey);
+  expect(queries.meta.mock.calls[1][0]).toEqual({ bankKey, usPractice: true });
   queries.search = "province=BC";
   useQuestionBank(bankKey);
   expect(queries.questions.mock.calls[1][0]).not.toHaveProperty("usPractice");
+  expect(queries.meta.mock.calls[2][0]).toEqual({ bankKey });
+  useMockExamMetadata(bankKey);
+  expect(queries.meta.mock.calls[3][0]).toEqual({ bankKey });
 });
 it("refreshes notes on return independently of question loading", () => {
   const result = useQuestionBank("class1-water", "lazy");

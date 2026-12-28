@@ -84,6 +84,21 @@ test("a listed selection can hide a missing grade, a short mock pool or count dr
   assert.equal(compareInventory(catalogue, inventory).listed, 165);
 });
 
+test("every current U.S. product has a 500-question release floor even if its mock fits", () => {
+  const catalogue = sourceCatalogue();
+  const inventory = new Map([...catalogue.products.values()].map(p => [p.key, p.expected]));
+  assert.equal(inventory.size, 155);
+  for (const p of catalogue.products.values()) {
+    assert(p.expected >= 500, p.key);
+    assert(p.target >= 500, p.key);
+  }
+  inventory.set("nm-water-treatment", 499);
+  const report = compareInventory(catalogue, inventory);
+  assert.deepEqual(report.insufficient, []);
+  assert.deepEqual(report.belowPracticeTarget, [{ key: "nm-water-treatment", actual: 499, shortfall: 1 }]);
+  assert.equal(report.practiceShortfall, 1);
+});
+
 test("only project Class I from reviewed stages and preserve higher snapshots", () => {
   const key = "us-class1-water-dist";
   const stages = [
@@ -115,7 +130,7 @@ test("counts each short practice bank once even when every selection has a full 
     ["us-class1-water-dist", 198, 500],
     ["pa-wastewater-treatment-part1-general", 122, 500],
   ];
-  assert.equal(catalogue.summary.practiceTarget, 250);
+  assert.equal(catalogue.summary.practiceTarget, 500);
   assert.deepEqual(catalogue.summary.practiceTargetOverrides, {
     "us-texas-class-d-water": 500,
     "pa-wastewater-treatment-part1-general": 500,

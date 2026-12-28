@@ -51,6 +51,22 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("explicit US study context on existing individual pricing", () => {
+  it("keeps the dedicated US count without adding the unfiltered shared bank to the price summary", () => {
+    state.products = [{ key: "wpi-class3-water", questionCount: 1333 }, { key: "us-class1-water", questionCount: 635 }];
+    setSearch("product=us-class1-water&country=US&state=WA");
+    const mixed = render();
+    expect(mixed).toContain("635 verified practice questions");
+    expect(mixed).not.toContain("1,968 verified questions across");
+    expect(mixed).toContain("2 courses currently available");
+    state.products = [{ key: "us-class1-water", questionCount: 635 }];
+    expect(render()).toContain("635 verified questions across 1 currently available course");
+    state.products = [{ key: "wpi-class3-water", questionCount: 1333 }];
+    setSearch("product=wpi-class3-water&province=BC");
+    const canadian = render();
+    expect(canadian).toContain("1,333 verified practice questions");
+    expect(canadian).toContain("1,333 verified questions across 1 currently available course");
+  });
+
   it("puts the alternative beside the selected New York pass without substituting the purchase", () => {
     setSearch("product=wpi-class3-water&country=US&state=NY");
     const html = render();
@@ -212,6 +228,7 @@ describe("explicit US study context on existing individual pricing", () => {
     expect(html).toContain(`<option value="${product.key}" selected="">`);
     const tier = Number(product.key.match(/class([1-4])/)![1]);
     expect(html).toContain(`Buy course pass · US$${[0, 79, 129, 179, 229][tier]}`);
+    expect(html).not.toMatch(/400 verified practice questions|400 practice questions|400 Q|verified questions across/);
     expect(html).not.toContain("CA$");
     expect(html).toContain(`href="${PRODUCT_STUDY_PATHS[product.key].quizPath}?country=US&amp;state=NY"`);
     expect(html).toContain("Study context: New York");

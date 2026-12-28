@@ -133,6 +133,16 @@ suite("learner reliability with a real database", () => {
         createdAt: new Date(Date.now() - 96 * 3600_000),
       });
       const usa = () => caller.dashboard.revisionPlan({ courseKey, usPractice: true });
+      const study = { bankKey: courseKey, usPractice: true, previewSurface: "flashcards" } as const;
+      const signed = await caller.quiz.getQuestions(study);
+      expect(signed).toMatchObject({ locked: false, total: 1 });
+      expect(signed.questions.map(q => q.id)).toEqual([numbers[0]]);
+      const guest = appRouter.createCaller({ ...ctx, studentEmail: null });
+      const sample = await guest.quiz.getQuestions(study);
+      expect(sample).toMatchObject({ locked: true, total: 1 });
+      expect(sample.questions.map(q => q.id)).toEqual([numbers[0]]);
+      expect(await caller.quiz.getQuestions({ bankKey: courseKey, previewSurface: "flashcards" }))
+        .toMatchObject({ locked: false, total: 2 });
       expect(await usa()).toMatchObject([{ first: 1, right: 0, due: false, checkAt: null }]);
       expect((await draw(true)).questions).toHaveLength(0);
       expect(await caller.dashboard.revisionPlan({ courseKey })).toMatchObject([{ due: true, first: 1 }]);

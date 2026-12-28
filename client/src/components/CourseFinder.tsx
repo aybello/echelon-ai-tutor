@@ -1,3 +1,4 @@
+import { isSharedUSCourse } from "@/lib/usPracticeScope";
 import { listedEdition } from "@/lib/wastewaterOffer";
 import { wastewaterPassHref } from "@shared/wastewaterPaths";
 import { FinderInventory } from "@/hooks/useOperatorInventory";
@@ -67,7 +68,7 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
   const trackLabel = tracks.find(item => item.id === track)?.label ?? "";
   const courseKey = course?.courseKey ?? "";
   const inventory = useContext(FinderInventory);
-  const questionCount = inventory.countFor(courseKey);
+  const questionCount = isUS && isSharedUSCourse(courseKey) ? undefined : inventory.countFor(courseKey);
   const edition = isUS && listedEdition(inventory, state?.code, track);
   const countLabel = questionCount?.toLocaleString(fr ? "fr-CA" : "en-CA");
   const choose = (nextRegion: string, nextTrack = "", nextCourse = "") => {

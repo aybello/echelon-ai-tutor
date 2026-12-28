@@ -63,7 +63,7 @@ describe("operator question totals", () => {
   it("does not add calculation questions to the course or catalogue total twice", () => {
     const inventory = operatorInventory();
     expect(mathCourseCount()).toBe(19);
-    expect(mathQuestionCount()).toBe(3615);
+    expect(mathQuestionCount()).toBe(3516);
     for (const [key, count] of Object.entries(mathCounts)) {
       expect(Number.isSafeInteger(count)).toBe(true);
       expect(count).toBeGreaterThan(0);

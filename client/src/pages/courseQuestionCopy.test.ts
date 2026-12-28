@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { META_MAP } from "../../../server/pageSsr";
 import { operatorInventory } from "../../../shared/operatorInventory";
 import { BUNDLES, INDIVIDUAL_PRODUCTS } from "../../../shared/products";
-import { quebecBank, QUEBEC_PRACTICE_BANKS } from "../../../shared/quebecBanks";
+import { quebecBank, quebecCalculationCount, QUEBEC_PRACTICE_BANKS } from "../../../shared/quebecBanks";
 
 const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
 const qcKeys: string[] = QUEBEC_PRACTICE_BANKS.map(bank => bank.courseKey);
@@ -37,23 +37,30 @@ describe("released standard-course question copy", () => {
     expect(pricingBlock("limited-surface-water")).not.toContain("500 practice questions");
   });
 
-  it.each(qcKeys)("keeps the separate French %s offer scoped to its 250-question bank", key => {
+  it.each(qcKeys)("uses only visible counts for the separate French %s offer", key => {
     const product = INDIVIDUAL_PRODUCTS.find(item => item.key === key);
     expect(product, key).toBeDefined();
     expect(product!.description, key).toContain("Préparation en français");
     expect(product!.description, key).toContain("12 mois");
     expect(product!.description, key).not.toMatch(/\b1[,\s]?000\b/);
-    expect(quebecBank(key)?.count, key).toBe(250);
+    const bank = quebecBank(key)!;
+    expect(bank.count, key).toBe(250);
+    expect(operatorInventory().countFor(key), key).toBe(250);
+    expect(quebecCalculationCount(key, 250)).toBe(250 - bank.conceptualCount);
+    expect(quebecCalculationCount(key, 500)).toBe(2 * (250 - bank.conceptualCount));
+    expect(quebecCalculationCount(key, 499)).toBeUndefined();
+    expect(quebecCalculationCount(key, undefined)).toBeUndefined();
     // /quebec is the homepage in French; its course finder states each Quebec course's offer.
     const offer = read("client/src/components/CourseFinder.tsx");
     expect(offer).toContain("{countLabel} questions de pratique");
-    expect(offer).toContain("questionCount === bank.count");
+    expect(offer).toContain("quebecCalculationCount(course.courseKey, questionCount)");
     expect(offer).toContain("Aperçu gratuit de 15 questions.");
   });
 
-  it("leaves the separate dedicated US inventories unchanged", () => {
+  it("uses the expanded dedicated US inventories without static checkout counts", () => {
     for (const [key, count] of [["us-class1-water", 200], ["us-class1-water-dist", 198], ["us-texas-class-d-water", 120]] as const) {
-      expect(operatorInventory().countFor(key)).toBe(count);
+      expect(operatorInventory().countFor(key)).toBe(500);
+      expect(pricingBlock(key)).not.toMatch(/500 (?:original )?practice questions/);
       expect(pricingBlock(key)).not.toContain(`${count} original practice questions`);
       expect(pricingBlock(key)).not.toContain("1,000+");
     }

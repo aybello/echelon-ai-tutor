@@ -132,6 +132,14 @@ export function parseLearnerQuestions(rows: (typeof questions.$inferSelect | Pic
   });
 }
 
+// Count the same reviewed selection as fresh U.S. practice. Only metadata
+// leaves the server. This hint never changes payment or question access.
+async function sharedUSPracticeRows(db: NonNullable<Awaited<ReturnType<typeof getDb>>>, bank: string) {
+  const rows = await db.select(learnerQuestionColumns).from(questions)
+    .where(and(eq(questions.bankKey, bank), learnerVisibleQuestionFilter()));
+  return usStudyRows(rows, bank, true);
+}
+
 // A previous import can reuse an ID. Resolve only the small set of potential
 // reclassifications against the current content before applying SQL filters.
 async function correctedConcepts(db: NonNullable<Awaited<ReturnType<typeof getDb>>>, bank: string) {
@@ -186,13 +194,16 @@ async function questionWorkingSet({ input, ctx }: {
     ))
     .orderBy(questions.questionNum);
 
-  const total = rows.length;
+  // Return the regional practice total, but draw locked previews from the
+  // original fixed membership below so changing market cannot refill a trial.
+  const eligible = usStudyRows(rows, course.questionBankKey, input.usPractice);
+  const total = eligible.length;
   const previewLimit = previewLimitForRequest(input);
   // For trial users, sample questions across all modules for a representative experience
   // instead of just taking the first N (which would all be from one module).
   let visible;
   if (hasAccess) {
-    visible = buildFullAccessSample(usStudyRows(rows, course.questionBankKey, input.usPractice));
+    visible = buildFullAccessSample(eligible);
   } else {
     const surface = input.previewSurface ?? "practice";
     const minimumCalculations = resolveCourseKey(examType)?.track === "oit"
@@ -350,7 +361,7 @@ export const quizRouter = router({
    * getBankMeta — fetch metadata (modules, moduleTargets, formulaLinks) for a bank.
    */
   getBankMeta: publicProcedure
-    .input(z.object({ bankKey: z.string().min(1).max(64) }))
+    .input(z.object({ bankKey: z.string().min(1).max(64), usPractice: z.literal(true).optional() }))
     .query(async ({ input, ctx }) => {
       assertLearnerStateAllowed(ctx);
       if (isHeldQuebecBank(input.bankKey)) return null;
@@ -375,13 +386,10 @@ export const quizRouter = router({
       // Do not advertise a module filter that cannot return a learner-visible
       // question. This prevents stale metadata from creating a blank practice
       // screen after a bank import or content repair.
-      const storedModuleRows = await db
-        .select({ module: questions.module })
-        .from(questions)
-        .where(and(
-          eq(questions.bankKey, row.bankKey),
-          learnerVisibleQuestionFilter(),
-        ));
+      const storedModuleRows = input.usPractice && isSharedUSBank(row.bankKey)
+        ? await sharedUSPracticeRows(db, row.bankKey)
+        : await db.select({ module: questions.module }).from(questions)
+            .where(and(eq(questions.bankKey, row.bankKey), learnerVisibleQuestionFilter()));
       const storedModules = storedModuleRows.map(({ module }) =>
         row.bankKey === WPI_CLASS4_BANK ? normalizeWpiClass4Module(module) : module,
       );
@@ -470,7 +478,7 @@ export const quizRouter = router({
    * Used by course landing pages and quiz shells to show accurate counts.
    */
   getCourseInventory: publicProcedure
-    .input(z.object({ courseKey: z.string().min(1).max(64) }))
+    .input(z.object({ courseKey: z.string().min(1).max(64), usPractice: z.literal(true).optional() }))
     .query(async ({ input }) => {
       const course = resolveCourseKey(input.courseKey);
       // An unreleased course must not report an inventory count. Doing so
@@ -495,6 +503,17 @@ export const quizRouter = router({
       const db = await getDb();
       if (!db) {
         throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable." });
+      }
+      if (input.usPractice && isSharedUSBank(course.questionBankKey)) {
+        const rows = await sharedUSPracticeRows(db, course.questionBankKey);
+        const calculationQuestions = rows.filter(row =>
+          row.isCalc === "yes" && reviewedExamRow(course.questionBankKey, row.questionNum, row).isCalc === "yes"
+        ).length;
+        return {
+          courseKey: course.courseKey, totalQuestions: rows.length, calculationQuestions,
+          conceptualCards: rows.length - calculationQuestions,
+          mockQuestions: mockSpecification(course.courseKey).count,
+        };
       }
       const [row] = await db
         .select({

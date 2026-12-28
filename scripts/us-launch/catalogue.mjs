@@ -32,7 +32,8 @@ import { loadPackage as loadClass1Package } from "../us-class1-500.mjs";
 
 // A full-length mock can fit in a pool that is still short of the practice
 // commitment. This release check never controls course visibility or access.
-const practiceTarget = 250;
+const historicalPracticeFloor = 250;
+const practiceTarget = 500;
 const transition = Date.parse("2027-01-01T06:00:00Z");
 
 // A snapshot can precede both releases, include the first, or already
@@ -44,7 +45,7 @@ export function projectPracticeCount(key, observed, stages = []) {
     if (expected === live) expected = total;
     assert(expected >= total, `Unrecognized practice baseline for ${key}`);
   }
-  assert(expected >= practiceTarget, `No reviewed practice plan for ${key}`);
+  assert(expected >= historicalPracticeFloor, `No reviewed practice plan for ${key}`);
   return expected;
 }
 
@@ -153,11 +154,12 @@ export function sourceCatalogue() {
       snapshot.set(bank, observed);
       const stages = targets.get(key);
       const expected = projectPracticeCount(key, observed, stages);
+      assert(expected >= practiceTarget, "Current practice inventory below 500 for " + key);
       if (!products.has(key)) currencies[currency]++;
       products.set(key, {
         key,
         expected,
-        target: stages?.at(-1).total ?? practiceTarget,
+        target: Math.max(practiceTarget, stages?.at(-1).total ?? 0),
         minimum: Math.max(minimum, products.get(key)?.minimum ?? 0),
       });
     }
