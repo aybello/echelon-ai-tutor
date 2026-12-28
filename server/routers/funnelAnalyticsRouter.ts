@@ -1,3 +1,4 @@
+import { metaAdForRequest, metaAdInput } from "../metaAttribution";
 import { dimensions } from "../marketingDimensions";
 import { resolveCourseKey } from "../../shared/courseRegistry";
 import { z } from "zod";
@@ -7,6 +8,10 @@ import { plantTourIds } from "../../shared/plantTourRoutes";
 import { ALL_PRODUCTS } from "../../shared/products";
 
 const visitorId = z.string().min(16).max(128);
+const metaBrowserEvent = {
+  visitorId: visitorId.regex(/^[a-zA-Z0-9_-]+$/),
+  metaAd: metaAdInput,
+};
 const marketingPage = z.enum([
   "home",
   "pricing",
@@ -61,6 +66,8 @@ export const funnelAnalyticsRouter = router({
         tourId: z.enum(plantTourIds),
         action: z.enum(["viewed", "started", "answer_revealed", "lab_opened"]),
       }).strict(),
+      z.object({ event: z.literal("meta_landing"), ...metaBrowserEvent }).strict(),
+      z.object({ event: z.literal("meta_practice_started"), ...metaBrowserEvent }).strict(),
       z.object({
         event: z.literal("marketing_page_viewed"),
         page: marketingPage,
@@ -107,6 +114,14 @@ export const funnelAnalyticsRouter = router({
       if (input.event === "plant_tour_engagement") {
         // Anonymous counts only. Free tours cannot satisfy paid-course activation.
         await trackEvent(input.event, { extra: { tourId: input.tourId, action: input.action } });
+        return { success: true };
+      }
+      if (input.event === "meta_landing" || input.event === "meta_practice_started") {
+        const metaAd = input.visitorId !== "browser-storage-unavailable"
+          ? metaAdForRequest(ctx.req, input.metaAd) : undefined;
+        if (metaAd) await trackEvent(input.event, {
+          anonymousId: input.visitorId, extra: { channel: "meta", metaAd },
+        });
         return { success: true };
       }
       const identity = {

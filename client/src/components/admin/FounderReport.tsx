@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { trpc } from "@/lib/trpc";
 import type { readFounderReport } from "../../../../server/founderMetrics";
+import { MetaCampaignReport } from "./MetaCampaignReport";
 import "./FounderReport.css";
 
 type Report = Awaited<ReturnType<typeof readFounderReport>>;
@@ -139,6 +140,12 @@ export function FounderPanel({data, onReview,currency,changeCurrency,region,setR
     </div>
     {editor && <SpendEditor data={data} currency={currency} channel={editor} close={() => setEditor(null)}/>}
     <p>A dash means there is no reliable denominator or the data is incomplete. Only paid campaign signals matched to the exact checkout count toward Google or Meta. Earlier and untagged orders stay in Other or unknown. CAC divides spend by first-time course buyers. ROAS divides gross sales by spend. Both require every day entered. Cost per start also requires access observations for every new buyer and at least one verified course answer.</p>
+    {currency === "cad" && !!data.metaMarkets?.length && (
+      <MetaCampaignReport key={data.days.join(",")} markets={data.metaMarkets} days={data.days}
+        unmatched={unknown > 0 || (channels.find(row => row.channel === "meta")?.orders ?? 0) >
+          data.metaMarkets.reduce((sum, row) => sum + row.orders, 0)}
+        parseSpend={spendCents} formatGross={cents => money(cents, "cad")} />
+    )}
     <details id="founder-region-detail">
       <summary>Sales by study region and course</summary>
       <label>Storefront or study region

@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { and, eq, gt, gte, inArray, lt, lte, or, sql } from "drizzle-orm";
 import { acquisitionSpend, examOutcomes, examOutcomeReviews, productAnalyticsEvents, purchaseEmailOutbox, purchases, teamFlexOrders } from "../drizzle/schema";
 import { channels, regionForMarket, type Channel } from "../shared/marketingDimensions";
+import { metaAdMarket, metaMarkets } from "../shared/metaCampaigns";
 import { ALL_PRODUCTS } from "../shared/products";
 import { getInternalBuyerEmails, isInternalBuyerEmail, isRealRevenueRow } from "../shared/revenueReporting";
 import { hashAnalyticsEmail } from "./analytics";
@@ -19,7 +20,9 @@ type Payment = Parameters<typeof paidCourseStarts>[0][number] & {
   currency: "cad" | "usd"; purchaseRank: number | null; referralSource: string | null;
   receiptState: string | null; receiptSite: string | null; province: string | null;
 };
-type Checkout = Pick<typeof productAnalyticsEvents.$inferSelect, "eventName" | "productKey" | "metadata" | "emailHash" | "occurredAt">;
+type ReportEvent = Pick<typeof productAnalyticsEvents.$inferSelect, "eventName" | "productKey" | "metadata" | "emailHash" | "occurredAt">
+  & { anonymousHash?: string | null };
+const marketEvents = ["meta_landing", "meta_practice_started", "meta_preview_signup"];
 const DAY = 86_400_000;
 const products = new Map(ALL_PRODUCTS.map(product => [product.key, product.shortName]));
 
@@ -64,7 +67,7 @@ export function outcomeSources(rows: { outcome: Outcome; review: Review | null }
   return results;
 }
 
-function dimensions(event: Checkout) {
+function dimensions(event: ReportEvent) {
   try {
     const parsed: unknown = JSON.parse(event.metadata ?? "{}");
     return parsed && typeof parsed === "object" ? parsed as Record<string, unknown> : {};
@@ -82,9 +85,9 @@ function location(order: Payment, meta: Record<string, unknown>) {
   return { market, region };
 }
 
-function checkoutMatcher(events: Checkout[], since: Date, now: Date) {
+function checkoutMatcher(events: ReportEvent[], since: Date, now: Date) {
   const internal = new Set(getInternalBuyerEmails().map(hashAnalyticsEmail));
-  const completed = new Map<string, { event: Checkout; meta: Record<string, unknown> }>();
+  const completed = new Map<string, { event: ReportEvent; meta: Record<string, unknown> }>();
   const conflicts = new Set<string>();
   for (const event of events) {
     if (event.eventName !== "checkout_completed" || event.occurredAt < since || event.occurredAt > now ||
@@ -97,6 +100,9 @@ function checkoutMatcher(events: Checkout[], since: Date, now: Date) {
         ["channel","market","region","amountCents","currency"].some(key => prior.meta[key] !== meta[key]))) {
         conflicts.add(hash);
       }
+      // All replays must agree on the ad. A missing or disputed code stays
+      // missing on later replays without discarding verified channel totals.
+      if (prior && prior.meta.metaAd !== meta.metaAd) delete meta.metaAd;
       completed.set(hash, {event, meta});
     }
   }
@@ -188,10 +194,19 @@ export function founderTrend(orders: Payment[], window: ReturnType<typeof report
 }
 
 export function founderSales(orders: Payment[], evidence: Parameters<typeof paidCourseStarts>[1],
-  events: Checkout[], spend: Spend[], window: ReturnType<typeof reportingWindow>, now: Date,
+  events: ReportEvent[], spend: Spend[], window: ReturnType<typeof reportingWindow>, now: Date,
   metadata = checkoutMatcher(events, window.start, now)) {
   const starts = new Set<string>(), paid = new Set<string>();
   const internal = new Set(getInternalBuyerEmails().map(hashAnalyticsEmail));
+  const markets = metaMarkets.map(({ id, name }) => ({
+    id, name, visitors: new Set<string>(), practiceStarts: new Set<string>(), signups: new Set<string>(),
+    orders: 0, revenueCents: 0, newCustomers: 0,
+  }));
+  function taggedMarket(meta: Record<string, unknown>) {
+    if (meta.channel !== "meta" || (meta.market !== undefined && meta.market !== "CA")) return;
+    const id = metaAdMarket(meta.metaAd);
+    return markets.find(row => row.id === id);
+  }
   const subscriptions = { renewals: 0, cancellations: 0 };
   const team = { invoices: 0, cad: 0, usd: 0, amountUnavailable: 0 };
   let missingHash = 0;
@@ -205,6 +220,17 @@ export function founderSales(orders: Payment[], evidence: Parameters<typeof paid
       continue;
     }
     const meta = dimensions(event);
+    if (marketEvents.includes(event.eventName)) {
+      if (event.occurredAt >= window.end) continue;
+      const row = taggedMarket(meta);
+      // Each measure has its own identity. An email never substitutes for a browser.
+      const identity = event.eventName === "meta_preview_signup" ? event.emailHash : event.anonymousHash;
+      if (!row || !identity || !/^[a-f0-9]{64}$/.test(identity)) continue;
+      if (event.eventName === "meta_preview_signup") row.signups.add(identity);
+      else if (event.eventName === "meta_practice_started") row.practiceStarts.add(identity);
+      else row.visitors.add(identity);
+      continue;
+    }
     if (event.eventName === "checkout_completed" && meta.subscriptionType === "organization" &&
       meta.paymentStatus === "paid" && event.occurredAt < window.end) {
       team.invoices++;
@@ -248,6 +274,14 @@ export function founderSales(orders: Payment[], evidence: Parameters<typeof paid
     if (order.referralSource === "My employer") referrals.employer++;
     if (order.referralSource === "Word of mouth / colleague") referrals.colleague++;
     const {market, region} = location(order, meta);
+    if (order.currency === "cad" && meta.market === "CA" && market === "CA") {
+      const row = taggedMarket(meta);
+      if (row) {
+        row.orders++;
+        row.revenueCents += order.amountCAD;
+        if (Number(order.purchaseRank) === 1) row.newCustomers++;
+      }
+    }
     const key = [order.productKey, order.currency, market, region].join("/");
     const course = courses.get(key) ?? { name: products.get(order.productKey)!, product: order.productKey,
       currency: order.currency, market, region, orders: 0, cents: 0 };
@@ -268,9 +302,38 @@ export function founderSales(orders: Payment[], evidence: Parameters<typeof paid
     };
   }));
   return {
+    metaMarkets: markets.map(row => ({
+      id: row.id, name: row.name, visitors: row.visitors.size, practiceStarts: row.practiceStarts.size,
+      signups: row.signups.size, orders: row.orders, revenueCents: row.revenueCents, newCustomers: row.newCustomers,
+    })),
     courses: [...courses.values()].sort((a, b) => b.orders - a.orders || a.name.localeCompare(b.name)),
     referrals, sales, team, subscriptions, checkout: { matured: starts.size, missingHash, unmatched: [...starts].filter(hash => !paid.has(hash)).length },
   };
+}
+
+async function readFounderEvents(db: Db, window: ReturnType<typeof reportingWindow>, comparisonStart: Date, now: Date) {
+  const events = productAnalyticsEvents;
+  const period = or(
+    // A delayed completion can still verify a purchase or close an observed checkout.
+    and(eq(events.eventName, "checkout_completed"), gte(events.occurredAt, comparisonStart), lte(events.occurredAt, now)),
+    and(gte(events.occurredAt, window.start), lt(events.occurredAt, window.end), or(
+      inArray(events.eventName, ["checkout_started", "subscription_renewed", "subscription_cancelled"]),
+      // The parsed tag is validated again in founderSales.
+      inArray(events.eventName, marketEvents),
+    )),
+  );
+  const result: ReportEvent[] = [];
+  const batch = 25_000;
+  let after = 0;
+  while (true) {
+    const page = await db.select({
+      id: events.id, eventName: events.eventName, emailHash: events.emailHash, anonymousHash: events.anonymousHash,
+      occurredAt: events.occurredAt, productKey: events.productKey, metadata: events.metadata,
+    }).from(events).where(and(gt(events.id, after), period)).orderBy(events.id).limit(batch);
+    result.push(...page);
+    if (page.length < batch) return result;
+    after = page[page.length - 1].id;
+  }
 }
 
 export async function readFounderReport(db: Db, days: number, now = new Date()) {
@@ -300,13 +363,7 @@ export async function readFounderReport(db: Db, days: number, now = new Date()) 
       // report data stays scoped to the original acquisition window.
       .where(and(gte(purchases.createdAt, from), lte(purchases.createdAt, now))).orderBy(purchases.id),
     readPaidCourseEvidence(db, window.start),
-    db.select({ eventName: productAnalyticsEvents.eventName, emailHash: productAnalyticsEvents.emailHash,
-      occurredAt: productAnalyticsEvents.occurredAt, productKey: productAnalyticsEvents.productKey,
-      metadata: productAnalyticsEvents.metadata,
-    }).from(productAnalyticsEvents).where(or(
-      and(eq(productAnalyticsEvents.eventName, "checkout_completed"), gte(productAnalyticsEvents.occurredAt, comparisonStart)),
-      and(gte(productAnalyticsEvents.occurredAt, window.start),
-        inArray(productAnalyticsEvents.eventName, ["checkout_started", "subscription_renewed", "subscription_cancelled"])))),
+    readFounderEvents(db, window, comparisonStart, now),
     db.select({ day: acquisitionSpend.day, channel: acquisitionSpend.channel, currency: acquisitionSpend.currency,
       version: acquisitionSpend.version, cents: acquisitionSpend.cents,
     }).from(acquisitionSpend).where(and(gte(acquisitionSpend.day, window.days[0]), lt(acquisitionSpend.day, window.end.toISOString().slice(0, 10)))),

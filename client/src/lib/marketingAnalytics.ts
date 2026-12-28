@@ -1,4 +1,5 @@
 import { marketingGeography, paidChannel, type Market, type Channel } from "../../../shared/marketingDimensions";
+import { knownMetaAd, matchMetaAd, type MetaAd } from "../../../shared/metaCampaigns";
 import { learnerActivityPreference } from "./learnerActivityPreference";
 export const MARKETING_SOURCES = [
   "campaign",
@@ -19,8 +20,10 @@ export interface MarketingAttribution {
   region: string;
   market: Market;
   channel: Channel;
+  metaAd?: MetaAd;
 }
 
+const META_AD_SESSION_KEY = "echelon.meta-ad.v1";
 const MARKETING_SOURCE_SESSION_KEY = "echelon:marketing-source";
 const SEARCH_HOSTS = [
   "google.com",
@@ -110,6 +113,18 @@ export function resolveSessionMarketingSource(
   return hasCampaignParameters ? "campaign" : priorSource ?? derivedSource;
 }
 
+export function clearMarketingAttribution() {
+  try {
+    sessionStorage.removeItem(META_AD_SESSION_KEY);
+    sessionStorage.removeItem("echelon:paid-channel");
+    sessionStorage.removeItem(MARKETING_SOURCE_SESSION_KEY);
+  } catch { /* Storage may be disabled. */ }
+}
+
+export function hasAcquisitionSignals(params: URLSearchParams) {
+  return Array.from(params.keys()).some(key => /^(utm_|fbclid$|gclid$|gbraid$|wbraid$)/i.test(key));
+}
+
 /** Browser-only wrapper. Never persist raw campaign parameters, referrers or click IDs. */
 export function getMarketingAttribution(path?: string): MarketingAttribution {
   if (typeof window === "undefined") {
@@ -126,13 +141,11 @@ export function getMarketingAttribution(path?: string): MarketingAttribution {
 
   try {
     if (learnerActivityPreference() === "denied") {
-      sessionStorage.removeItem("echelon:paid-channel");
-      sessionStorage.removeItem(MARKETING_SOURCE_SESSION_KEY);
+      clearMarketingAttribution();
       return { ...attribution, channel: "unknown" };
     }
-    const hasCampaignParameters = attribution.channel !== "unknown" || Boolean(
-      new URLSearchParams(window.location.search).get("utm_source")?.trim(),
-    );
+    const params = new URLSearchParams(window.location.search);
+    const hasCampaignParameters = attribution.channel !== "unknown" || Boolean(params.get("utm_source")?.trim());
     const source = resolveSessionMarketingSource(
       attribution.source,
       sessionStorage.getItem(MARKETING_SOURCE_SESSION_KEY),
@@ -143,14 +156,23 @@ export function getMarketingAttribution(path?: string): MarketingAttribution {
     const channel = source === "campaign" && !hasCampaignParameters && (prior === "google" || prior === "meta")
       ? prior : attribution.channel;
     sessionStorage.setItem("echelon:paid-channel", channel);
-    return { ...attribution, source, channel };
+    // A different tagged visit supersedes the previous ad even if we cannot
+    // recognise it. Plain in-tab navigation keeps the last matching code.
+    const newVisit = hasAcquisitionSignals(params);
+    const entry = window.location.pathname === "/" || window.location.pathname === "/class2-ww";
+    const metaAd = attribution.market === "CA" && channel === "meta"
+      ? newVisit ? (entry ? matchMetaAd(params) : undefined) : knownMetaAd(sessionStorage.getItem(META_AD_SESSION_KEY))
+      : undefined;
+    if (metaAd) sessionStorage.setItem(META_AD_SESSION_KEY, metaAd);
+    else sessionStorage.removeItem(META_AD_SESSION_KEY);
+    return { ...attribution, source, channel, ...(metaAd ? { metaAd } : {}) };
   } catch {
     // Private browsing storage failures should not affect the buyer path.
     return { ...attribution, channel: "unknown" };
   }
 }
 
-/** Course buttons outside Pricing have no visitor ID. Only send a fixed channel on paid visits. */
+/** Course buttons outside Pricing have no visitor ID. Use only bounded fields. */
 export function paidCheckoutContext() {
   const attribution = getMarketingAttribution();
   return attribution.channel === "unknown" ? {} : { analyticsContext: { ...attribution, surface: "purchase-gate" as const } };

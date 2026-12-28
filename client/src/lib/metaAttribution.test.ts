@@ -1,0 +1,98 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { matchMetaAd, metaAdMarket } from "../../../shared/metaCampaigns";
+import { getMarketingAttribution, paidCheckoutContext } from "./marketingAnalytics";
+
+const tags = [
+  ["calgary", "calgary_wwt_jan2027", "operator_levels_1_4", "calgary-levels"],
+  ["vancouver", "bc_metro_vancouver_7d", "operators_teams_feed", "vancouver-crew"],
+  ["toronto-peel", "on_wwt2_gta_7d", "humber_feed", "toronto-humber"],
+  ["toronto-peel", "on_wwt2_gta_7d", "clarkson_feed", "peel-clarkson"],
+  ["toronto-peel", "on_wwt2_gta_7d", "north_toronto_feed", "toronto-north"],
+  ["toronto-peel", "on_wwt2_gta_7d", "ashbridges_bay_feed", "toronto-ashbridges"],
+  ["toronto-peel", "on_wwt2_gta_7d", "ge_booth_feed", "peel-booth"],
+  ["toronto-peel", "on_wwt2_gta_7d", "highland_creek_feed", "toronto-highland"],
+  ["ottawa", "ottawa_wwt2", "ropec_class2", "ottawa-class2"],
+] as const;
+function link(campaign: string, creative: string) {
+  return "?utm_source=meta&utm_medium=paid_social&utm_campaign=" + campaign +
+    "&utm_content=" + creative + "&fbclid=not-stored&email=private%40example.test";
+}
+function setup(search = link(tags[0][1], tags[0][2])) {
+  const storage = new Map<string, string>();
+  const location = { pathname: "/", origin: "https://echeloninstitute.ca", search };
+  const navigator = { globalPrivacyControl: false, doNotTrack: "0" };
+  const localStorage = { getItem: vi.fn((): string | null => null) };
+  vi.stubGlobal("window", { location, navigator, localStorage, innerWidth: 390 });
+  vi.stubGlobal("document", { referrer: "https://example.test/?private" });
+  vi.stubGlobal("sessionStorage", {
+    getItem: storage.get.bind(storage), setItem: storage.set.bind(storage), removeItem: storage.delete.bind(storage),
+  });
+  return { storage, location, navigator, localStorage };
+}
+afterEach(() => vi.unstubAllGlobals());
+
+describe("bounded Canadian Meta campaign codes", () => {
+  it.each(tags)("carries %s %s %s through plain navigation and checkout", (market, campaign, creative, id) => {
+    const { storage, location } = setup(link(campaign, creative));
+    if (market === "ottawa") location.pathname = "/class2-ww";
+    const entry = getMarketingAttribution();
+    expect(entry.metaAd).toBe(id);
+    expect(metaAdMarket(entry.metaAd)).toBe(market);
+    location.pathname = "/pricing";
+    location.search = "?province=ON&product=class2-ww";
+    const checkout = paidCheckoutContext();
+    expect(checkout).toMatchObject({ analyticsContext: { metaAd: id, channel: "meta", region: "CA-ON" } });
+    const stored = JSON.stringify([checkout, ...storage.entries()]);
+    for (const raw of [campaign, creative, "private", "not-stored", "fbclid", "utm_", "example.test"]) {
+      expect(stored).not.toContain(raw);
+    }
+  });
+
+  it.each(["?utm_source=other", "?utm_campaign=unknown", "?utm_medium=organic",
+    "?fbclid=social-share", "?gclid=another", "?utm_source=meta&utm_medium=paid_social"])(
+    "removes stale ad codes after another entry %s", search => {
+      const { location } = setup();
+      expect(getMarketingAttribution().metaAd).toBe("calgary-levels");
+      location.search = search;
+      expect(getMarketingAttribution().metaAd).toBeUndefined();
+      location.search = "";
+      expect(getMarketingAttribution().metaAd).toBeUndefined();
+    }
+  );
+
+  it("replaces earlier campaigns and rejects mixed, duplicated, unknown and US tags", () => {
+    const { location } = setup();
+    expect(getMarketingAttribution().metaAd).toBe("calgary-levels");
+    location.search = link(tags[1][1], tags[1][2]);
+    expect(getMarketingAttribution().metaAd).toBe("vancouver-crew");
+    for (const suffix of ["&utm_content=operators_teams_feed", "&utm_campaign=two", "&utm_source=meta",
+      "&utm_medium=paid_social", "&gclid=google", "&wbraid=mixed", "&gbraid=other"]) {
+      expect(matchMetaAd(new URLSearchParams(location.search + suffix))).toBeUndefined();
+    }
+    expect(matchMetaAd(new URLSearchParams(link(tags[0][1], tags[1][2])))).toBeUndefined();
+    expect(metaAdMarket("__proto__")).toBeUndefined();
+    location.origin = "https://echelonpass.com";
+    expect(getMarketingAttribution().metaAd).toBeUndefined();
+    location.origin = "https://echeloninstitute.ca";
+    location.pathname = "/account";
+    expect(getMarketingAttribution().metaAd).toBeUndefined();
+  });
+
+  it.each(["gpc", "dnt", "refusal", "disabled"])("forgets the tab attribution on %s", reason => {
+    const { storage, navigator, localStorage, location } = setup();
+    expect(getMarketingAttribution().metaAd).toBeDefined();
+    location.search = "";
+    if (reason === "gpc") navigator.globalPrivacyControl = true;
+    if (reason === "dnt") navigator.doNotTrack = "1";
+    if (reason === "refusal") localStorage.getItem.mockReturnValue("denied");
+    if (reason === "disabled") localStorage.getItem.mockImplementation(() => { throw Error("blocked"); });
+    expect(paidCheckoutContext()).toEqual({});
+    expect(storage.size).toBe(0);
+  });
+
+  it("leaves a purchase available when tab storage fails", () => {
+    setup();
+    vi.stubGlobal("sessionStorage", { getItem() { throw Error("disabled"); } });
+    expect(paidCheckoutContext()).toEqual({});
+  });
+});

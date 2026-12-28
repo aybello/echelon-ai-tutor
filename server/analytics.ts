@@ -20,6 +20,9 @@ export type AnalyticsEventName =
   | "restore_access_completed"
   | "pricing_viewed"
   | "plant_tour_engagement"
+  | "meta_landing"
+  | "meta_practice_started"
+  | "meta_preview_signup"
   | "marketing_page_viewed"
   | "buyer_path_selected"
   /**
@@ -154,8 +157,9 @@ export async function persistAnalyticsEvent(payload: AnalyticsEvent): Promise<vo
       orgId: payload.orgId ?? null,
       metadata: payload.extra ? JSON.stringify(payload.extra) : null,
     });
-  } catch (error) {
-    console.warn("[analytics] persistence failed", error);
+  } catch {
+    // Database errors can include query parameters and identity hashes.
+    console.warn("[analytics] persistence failed");
   }
 }
 

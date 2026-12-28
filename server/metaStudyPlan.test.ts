@@ -1,0 +1,62 @@
+import { beforeEach, expect, it, vi } from "vitest";
+import type { TrpcContext } from "./_core/context";
+import { appRouter } from "./routers";
+
+const fake = vi.hoisted(() => ({
+  lookup: vi.fn(), insert: vi.fn(), persist: vi.fn(), notify: vi.fn(), mail: vi.fn(),
+}));
+vi.mock("./db", async importOriginal => ({
+  ...await importOriginal<typeof import("./db")>(),
+  getDb: async () => ({
+    select: () => ({ from: () => ({ where: () => ({ limit: fake.lookup }) }) }),
+    insert: () => ({ values: fake.insert }),
+  }),
+}));
+vi.mock("./analytics", async importOriginal => ({
+  ...await importOriginal<typeof import("./analytics")>(),
+  trackEvent: vi.fn().mockResolvedValue(undefined),
+  persistAnalyticsEvent: fake.persist,
+}));
+vi.mock("./_core/notification", () => ({ notifyOwner: fake.notify }));
+vi.mock("./previewStudyPlanEmail", () => ({ sendPreviewStudyPlanEmail: fake.mail }));
+
+const input = {
+  email: "learner@example.test", productKey: "oit", stage: "in_preview" as const, metaAd: "ottawa-class2",
+  score: 80, correct: 4, total: 5, weakTopics: ["Math"],
+};
+function api(preference = "allowed") {
+  return appRouter.createCaller({
+    req: { headers: { host: "echeloninstitute.ca", "x-echelon-activity": preference } },
+    res: {}, user: null, studentEmail: null,
+  } as unknown as TrpcContext).trial;
+}
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  fake.lookup.mockResolvedValue([]);
+  for (const effect of [fake.insert, fake.persist, fake.notify, fake.mail]) effect.mockResolvedValue(undefined);
+});
+
+it("records a new preview email only after it is saved and never counts the same lead again", async () => {
+  fake.lookup.mockResolvedValueOnce([]).mockResolvedValueOnce([{ email: input.email }]);
+  const client = api();
+  await client.studyPlan(input);
+  await client.studyPlan({ ...input, stage: "preview_complete" });
+  expect(fake.insert).toHaveBeenCalledTimes(1);
+  expect(fake.persist).toHaveBeenCalledTimes(1);
+  expect(fake.persist.mock.invocationCallOrder[0]).toBeGreaterThan(fake.insert.mock.invocationCallOrder[0]);
+  expect(fake.persist).toHaveBeenCalledWith({
+    event: "meta_preview_signup", email: input.email, ts: expect.any(String),
+    extra: { channel: "meta", metaAd: input.metaAd },
+  });
+  expect(fake.mail).toHaveBeenCalledTimes(2);
+  expect(fake.notify).toHaveBeenCalledTimes(1);
+});
+
+it("does not count a failed submission or block a plan when measurement is declined", async () => {
+  fake.insert.mockRejectedValueOnce(new Error("write failed"));
+  await expect(api().studyPlan(input)).rejects.toThrow();
+  await expect(api("denied").studyPlan(input)).resolves.toEqual({ success: true });
+  expect(fake.persist).not.toHaveBeenCalled();
+  expect(fake.mail).toHaveBeenCalledTimes(1);
+});

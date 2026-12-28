@@ -1,5 +1,6 @@
 import { isUsTeamOrganization } from "../../shared/usTeamBilling";
 import { asPaymentMetadata, checkoutDimensions, checkoutHash, dimensions } from "../marketingDimensions";
+import { metaAdForRequest, metaAdInput } from "../metaAttribution";
 import { observePaidCourse } from "../paidCourseActivation";
 import type Stripe from "stripe";
 import { REFERRAL_CODE_PATTERN, REFERRAL_DISCOUNT_CENTS } from "../../shared/referral";
@@ -160,6 +161,7 @@ export const stripeRouter = router({
       visitorId: z.string().min(16).max(128).optional(),
       analyticsContext: z.object({
         ...dimensions,
+        metaAd: metaAdInput,
         source: z.enum(["campaign", "direct", "organic", "referral", "social"]),
         device: z.enum(["desktop", "mobile", "tablet"]),
         province: z.enum(["ontario", "western", "nova-scotia", "unknown"]),
@@ -266,7 +268,8 @@ export const stripeRouter = router({
         input.utmMedium === "cpc" && input.utmSource === "google" ? "google" :
         input.utmMedium === "paid_social" && input.utmSource === "meta" ? "meta" : "unknown"
       );
-      const analytics = checkoutDimensions(usSite ? "US" : "CA", { ...input.analyticsContext, channel },
+      const metaAd = metaAdForRequest(ctx.req, input.analyticsContext?.metaAd);
+      const analytics = checkoutDimensions(usSite ? "US" : "CA", { ...input.analyticsContext, channel, metaAd },
         usSite ? checkoutState ?? studyState : product.key.startsWith("qc-") ? "QC" : requestedProvince);
 
       if (input.referralCode) userEmail = await verifiedOfferEmail(ctx, input.referralCode, input.email);

@@ -1,6 +1,7 @@
 import { canadianAnnualPrice } from "./stripe/canadianAnnualPrice.fixture";
 import { resetTeamPriceCache } from "./stripe/teamGraduatedPrice";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { paymentDimensions } from "./marketingDimensions";
 import { stripeRouter } from "./routers/stripeRouter";
 import { teamFlexRouter } from "./routers/teamFlexRouter";
 import type { TrpcContext } from "./_core/context";
@@ -34,6 +35,34 @@ beforeEach(() => {
   mocks.availability.mockResolvedValue(ALL_PRODUCTS.map(product => ({ key: product.key, questionCount: 400 })));
   mocks.paymentSchemaReady.mockResolvedValue(undefined);
   mocks.track.mockResolvedValue(undefined);
+});
+
+describe("Canadian individual campaign attribution", () => {
+  it.each([
+    ["allowed", "meta", "ottawa-class2", "ottawa-class2"],
+    ["denied", "meta", "ottawa-class2", undefined],
+    ["allowed", "google", "ottawa-class2", undefined],
+    ["allowed", "meta", "arbitrary", undefined],
+    ["allowed", "meta", 123, undefined],
+  ] as const)("keeps pricing independent of %s / %s / %s", async (preference, channel, hint, expected) => {
+    const host = "echeloninstitute.ca";
+    const client = stripeRouter.createCaller({
+      user: null, studentEmail: null,
+      req: { headers: { host, origin: "https://" + host, "x-echelon-activity": preference }, protocol: "https" },
+      res: {},
+    } as unknown as TrpcContext);
+    await client.createCheckoutSession({
+      productKey: "class3-water", province: "ON",
+      analyticsContext: { source: "campaign", channel, device: "mobile", province: "ontario",
+        surface: "pricing", metaAd: hint as string },
+    });
+    const params = mocks.create.mock.calls[0][0];
+    expect(params.line_items[0].price_data.unit_amount).toBe(ALL_PRODUCTS.find(p => p.key === "class3-water")!.priceCAD);
+    expect(params.metadata.analytics_meta_ad).toBe(expected);
+    expect(paymentDimensions(params.metadata)).toEqual({
+      market: "CA", region: "CA-ON", channel, ...(expected ? { metaAd: expected } : {}),
+    });
+  });
 });
 
 describe("individual checkout funnel cancellation", () => {

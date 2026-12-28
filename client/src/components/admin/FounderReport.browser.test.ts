@@ -5,9 +5,10 @@ import { existsSync } from "node:fs";
 
 let browser: Browser;
 let script: string;
+let styles: string;
 beforeAll(async () => {
   const output = await build({
-    bundle: true, write: false, format: "iife", jsx: "automatic", loader: { ".css": "empty" },
+    bundle: true, write: false, format: "iife", jsx: "automatic", outfile: "founder.js",
     alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import React from 'react';
@@ -17,6 +18,12 @@ beforeAll(async () => {
       import {trpc} from './client/src/lib/trpc';
       import {FounderPanel} from './client/src/components/admin/FounderReport';
       import {founderFixture} from './prototypes/ui-ux-preview/founderFixture';
+      import {metaMarkets} from './shared/metaCampaigns';
+      const markets=metaMarkets.map(market=>({
+        ...market, visitors:42, practiceStarts:19, signups:7,
+        orders:market.id==='calgary'?2:0, newCustomers:market.id==='calgary'?1:0,
+        revenueCents:market.id==='calgary'?12550:0,
+      }));
       const queryClient = new QueryClient({defaultOptions:{queries:{retry:false}}});
       window.__reportReads=0; window.__writes=[];
       const client=trpc.createClient({links:[()=>({op})=>observable(observer=>{
@@ -32,18 +39,24 @@ beforeAll(async () => {
       })]});
       function Harness() {
         const [active,setActive]=React.useState(true),[editor,setEditor]=React.useState(null),[region,setRegion]=React.useState('');
+        const [currency,changeCurrency]=React.useState('cad'),[tagged,setTagged]=React.useState(false),[days,setDays]=React.useState(30);
         const report=trpc.admin.founder.report.useQuery({days:30});
         return <><button onClick={()=>{setActive(false);setEditor(null);}}>Leave reporting</button>
           <button onClick={()=>setActive(true)}>Return reporting</button>
-          {active&&report.data&&<FounderPanel data={report.data} currency='cad' changeCurrency={()=>{}} onReview={()=>{}}
+          <button onClick={()=>setTagged(true)}>Load tagged markets</button>
+          <button onClick={()=>setDays(7)}>Change period</button>
+          {active&&report.data&&<FounderPanel data={{...report.data,days:report.data.days.slice(-days),metaMarkets:tagged?markets:undefined}}
+            currency={currency} changeCurrency={changeCurrency} onReview={()=>{}}
             region={region} setRegion={setRegion} editor={editor} setEditor={setEditor}/>}</>;
       }
       createRoot(document.getElementById('root')).render(<trpc.Provider client={client} queryClient={queryClient}>
         <QueryClientProvider client={queryClient}><Harness/></QueryClientProvider></trpc.Provider>);
     ` },
   });
-  script = output.outputFiles[0].text;
-  browser = await chromium.launch({ headless: true, executablePath: existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined });
+  script = output.outputFiles.find(file => file.path.endsWith(".js"))!.text;
+  styles = output.outputFiles.find(file => file.path.endsWith(".css"))!.text;
+  const executablePath = [chromium.executablePath(), "/usr/bin/chromium"].find(path => existsSync(path));
+  browser = await chromium.launch({ headless: true, executablePath });
 }, 30_000);
 afterAll(async () => { await browser?.close(); });
 
@@ -51,6 +64,7 @@ async function mount(delayRefresh = false): Promise<Page> {
   const page = await browser.newPage();
   await page.route("**/*", route => route.abort());
   await page.setContent('<!doctype html><div id="root"></div>');
+  await page.addStyleTag({ content: styles });
   await page.evaluate(delay => { (window as any).__delayRefresh = delay; }, delayRefresh);
   await page.addScriptTag({ content: script });
   await page.getByRole("button", { name: "Edit Google spend in CAD" }).waitFor();
@@ -68,6 +82,65 @@ async function replaceEditor(page: Page) {
   await page.getByRole("button", { name: "Edit Meta spend in CAD" }).click();
   await page.locator(".founder-editor input").first().fill("678.90");
 }
+
+describe("Canadian Meta markets", () => {
+  it("keeps manual ROAS separate from saved channel costs and resets spend across periods and currencies", async () => {
+    const page = await mount();
+    try {
+      const markets = page.getByRole("table", { name: "Meta ads by Canadian market" });
+      expect(await markets.count()).toBe(0);
+      const channels = page.getByRole("region", { name: "Paid channel performance" });
+      const original = await channels.innerText();
+      await page.getByRole("button", { name: "Load tagged markets" }).click();
+      expect(await markets.getByRole("rowheader").allTextContents()).toEqual([
+        "Calgary", "Metro Vancouver", "Toronto / Peel", "Ottawa",
+      ]);
+      const row = markets.getByRole("row", { name: /Calgary/ });
+      expect((await row.getByRole("cell").allInnerTexts()).slice(0, 6)).toEqual(["42", "19", "7", "2", "1", "CA$125.50"]);
+      const spend = row.getByRole("textbox");
+      const roas = row.getByRole("status", { name: "Calgary ROAS" });
+      expect(await spend.inputValue()).toBe("");
+      expect(await roas.innerText()).toBe("—");
+      await spend.fill("50.20");
+      expect(await roas.innerText()).toBe("2.50×");
+      await markets.getByLabel("Ottawa spend in CAD").fill("4");
+      expect(await markets.getByLabel("Ottawa ROAS").innerText()).toBe("—");
+      expect(await roas.innerText()).toBe("2.50×");
+      expect(await channels.innerText()).toBe(original);
+      for (const amount of ["-1", "1.001", "10000001", "0", ""]) {
+        await spend.fill(amount);
+        expect(await spend.getAttribute("aria-invalid")).toBe(String(!["0", ""].includes(amount)));
+        expect(await roas.innerText()).toBe("—");
+      }
+      await spend.fill("42");
+      await page.getByRole("button", { name: "Change period" }).click();
+      expect(await spend.inputValue()).toBe("");
+      expect(await markets.getByLabel("Ottawa spend in CAD").inputValue()).toBe("");
+      await spend.fill("42");
+      await page.getByRole("button", { name: "USD", exact: true }).click();
+      expect(await markets.count()).toBe(0);
+      await page.getByRole("button", { name: "CAD", exact: true }).click();
+      expect(await spend.inputValue()).toBe("");
+      expect(await page.evaluate(() => (window as any).__writes)).toEqual([]);
+    } finally { await page.close(); }
+  });
+  it("keeps market labels, spend and returns together at phone widths", async () => {
+    const page = await mount();
+    try {
+      await page.getByRole("button", { name: "Load tagged markets" }).click();
+      const table = page.getByRole("table", { name: "Meta ads by Canadian market" });
+      for (const width of [320, 390]) {
+        await page.setViewportSize({ width, height: 760 });
+        const input = table.getByLabel("Metro Vancouver spend in CAD");
+        await input.focus();
+        await page.keyboard.press("Tab");
+        expect(await table.getByLabel("Toronto / Peel spend in CAD").evaluate(el => el === document.activeElement)).toBe(true);
+        expect(await table.evaluate(el => el.scrollWidth <= el.clientWidth && el.getBoundingClientRect().right <= innerWidth)).toBe(true);
+        expect(await table.getByText("Practice starts", { exact: true }).last().isVisible()).toBe(true);
+      }
+    } finally { await page.close(); }
+  });
+});
 
 describe("Founder spend editor mounted-instance safety", () => {
   it("refreshes and closes the same still-mounted editor after a successful save", async () => {

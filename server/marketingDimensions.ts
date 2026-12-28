@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { z } from "zod";
+import { knownMetaAd } from "../shared/metaCampaigns";
 import {
   channels,
   regionForMarket,
@@ -25,11 +26,13 @@ export function checkoutHash(id: string) {
 // The server's checkout market takes precedence. No attribution field is used to price a pass.
 export function checkoutDimensions(
   market: Market,
-  context?: { channel?: string; region?: string },
+  context?: { channel?: string; region?: string; metaAd?: unknown },
   code?: string
 ) {
   const region = regionForMarket(market, market + "-" + code);
+  const metaAd = market === "CA" && context?.channel === "meta" ? knownMetaAd(context.metaAd) : undefined;
   return {
+    ...(metaAd ? { metaAd } : {}),
     market,
     region:
       region === "unknown" ? regionForMarket(market, context?.region) : region,
@@ -45,12 +48,14 @@ export function paymentDimensions(metadata?: Record<string, string> | null) {
   return checkoutDimensions(market, {
     region: metadata?.analytics_region,
     channel: metadata?.analytics_channel,
+    metaAd: metadata?.analytics_meta_ad,
   });
 }
 export function asPaymentMetadata(
   context: ReturnType<typeof checkoutDimensions>
-) {
+): Record<string, string> {
   return {
+    ...(context.metaAd ? { analytics_meta_ad: context.metaAd } : {}),
     analytics_market: context.market,
     analytics_region: context.region,
     analytics_channel: context.channel,

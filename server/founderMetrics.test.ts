@@ -160,7 +160,7 @@ describe("admin founder reporting", () => {
     sqlite.exec(`
       CREATE TABLE purchases (id INTEGER PRIMARY KEY, email TEXT,productKey TEXT,amountCAD INTEGER, stripeSessionId TEXT, stripePaymentIntentId TEXT, refundedAt TEXT, accessExpiresAt TEXT, createdAt TEXT, status TEXT, province TEXT, referralSource TEXT);
       CREATE TABLE purchase_email_outbox (stripeSessionId TEXT, payload TEXT);
-      CREATE TABLE product_analytics_events (id INTEGER, eventName TEXT, emailHash TEXT, occurredAt TEXT, productKey TEXT, metadata TEXT);
+      CREATE TABLE product_analytics_events (id INTEGER, eventName TEXT, emailHash TEXT, occurredAt TEXT, productKey TEXT, metadata TEXT, anonymousHash TEXT);
       CREATE TABLE acquisition_spend (id INTEGER PRIMARY KEY, day TEXT, currency TEXT, channel TEXT, cents INTEGER,version INTEGER,editedBy INTEGER,editedAt TEXT, UNIQUE(day,channel,currency));
       CREATE TABLE exam_outcomes (id INTEGER PRIMARY KEY, memberEmail TEXT, courseKey TEXT, result TEXT, orgId INTEGER, readinessScoreAtOutcome INTEGER, recordedAt TEXT, examDate TEXT, readinessModelVersion TEXT, recordedBy TEXT);
       CREATE TABLE exam_outcome_reviews (id INTEGER PRIMARY KEY, outcomeId INTEGER, revision TEXT, decision TEXT, reviewedBy INTEGER, reviewedAt TEXT);
@@ -169,6 +169,15 @@ describe("admin founder reporting", () => {
       (2,'operator@example.test','oit',14000,'cs_live_test',NULL,NULL,NULL,'${day} 12:00:00','active','ON',NULL);
       INSERT INTO exam_outcomes VALUES (1,'operator@example.test','oit','passed',0,NULL,'${day} 12:00:00','${day} 12:00:00',NULL,'learner-self-report');
     `);
+    const insertEvent = sqlite.prepare("INSERT INTO product_analytics_events VALUES (?,?,?,?,'oit',?,?)");
+    const tag = {channel:"meta", metaAd:"calgary-levels"};
+    const at = day + " 12:00:00";
+    insertEvent.run(1, "meta_landing", null, at, JSON.stringify(tag), "a".repeat(64));
+    insertEvent.run(2, "meta_practice_started", null, at, JSON.stringify(tag), "a".repeat(64));
+    insertEvent.run(3, "meta_preview_signup", hashAnalyticsEmail(email), at, JSON.stringify(tag), null);
+    insertEvent.run(4, "checkout_completed", hashAnalyticsEmail(email), at, JSON.stringify({
+      ...tag, checkoutHash:checkoutHash("cs_live_test"), market:"CA", currency:"cad", amountCents:14000,
+    }), null);
     sqlite.function("JSON_UNQUOTE", value => value);
     const db = drizzle(async (query, params, method) => {
       const statement = query.replace(/ for update$/i, "").replace(/default/gi,"NULL").replace(/LEFT\(([^,]+), 8\)/gi,"substr($1,1,8)");
@@ -187,6 +196,9 @@ describe("admin founder reporting", () => {
     try {
       const report = await admin.report({days:7});
       expect(report.sales.find(row => row.orders)).toMatchObject({currency:"cad",orders:1,sales:14000,newCustomers:0});
+      expect(report.metaMarkets.find(row => row.id === "calgary")).toMatchObject({
+        visitors:1, practiceStarts:1, signups:1, orders:1, revenueCents:14000, newCustomers:0,
+      });
       expect(report.outcomes.learner.passed).toBe(1);
       expect(report.trend.cad.points[2]).toMatchObject({day,cents:14000,orders:1});
       // Check the actual SQL lower bound with a fixed synthetic cutoff.
@@ -195,11 +207,18 @@ describe("admin founder reporting", () => {
         (3,'prior@example.test','oit',777,'cs_live_prior',NULL,NULL,NULL,'2020-11-01 12:00:00','expired',NULL,NULL),
         (4,'today@example.test','oit',111,'cs_live_today',NULL,NULL,NULL,'2020-11-11 06:00:00','active',NULL,NULL);
       `);
-      sqlite.prepare("INSERT INTO product_analytics_events VALUES (5,'checkout_completed',?,'2020-11-01 12:00:01','oit',?)").run(
+      sqlite.prepare("INSERT INTO product_analytics_events VALUES (5,'checkout_completed',?,'2020-11-01 12:00:01','oit',?,NULL)").run(
         hashAnalyticsEmail("prior@example.test"),
         JSON.stringify({checkoutHash:checkoutHash("cs_live_prior"),market:"CA",region:"CA-BC",channel:"google",currency:"cad",amountCents:777}),
       );
+      // A new browser after a full page of repeated visits must still count.
+      sqlite.prepare(`
+        WITH RECURSIVE visits(id) AS (SELECT 6 UNION ALL SELECT id+1 FROM visits WHERE id<25006)
+        INSERT INTO product_analytics_events
+        SELECT id,'meta_landing',NULL,'2020-11-04 00:00:00.000',NULL,?,CASE WHEN id=25006 THEN ? ELSE ? END FROM visits
+      `).run(JSON.stringify(tag), "b".repeat(64), "a".repeat(64));
       const historical = await readFounderReport(db as never,7,new Date("2020-11-11T12:00:00Z"));
+      expect(historical.metaMarkets.find(row => row.id === "calgary")?.visitors).toBe(2);
       expect(historical.trend.cad).toMatchObject({today:111,month:888,year:10788});
       expect(historical.trend.cad.points[4]).toMatchObject({previousDay:"2020-11-01",previousCents:777,previousOrders:1});
       expect(historical.sales.every(row => row.orders === 0)).toBe(true);

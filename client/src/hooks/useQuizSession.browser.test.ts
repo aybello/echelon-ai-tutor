@@ -18,6 +18,10 @@ beforeAll(async () => {
       import { flushSync } from 'react-dom';
       import { createRoot } from 'react-dom/client';
       import { useQuizSession } from './client/src/hooks/useQuizSession';
+      import MarketingPageViewTracker from './client/src/components/MarketingPageViewTracker';
+      import { paidCheckoutContext } from './client/src/lib/marketingAnalytics';
+      window.readCheckout = paidCheckoutContext;
+      window.events=[];
       Math.random=()=>0;
       window.bank = Array.from({length:15}, (_,i)=>({id:i+1,module:i<4?'Safety':'Pumps',topic:i%2?'Topic B':'Topic A',difficulty:'medium',question:'Synthetic '+(i+1),options:['A','B','C','D'],correctIndex:2,explanation:'Synthetic explanation',isCalc:i%2===0}));
       window.attempts=[]; window.requests=[];
@@ -38,7 +42,7 @@ beforeAll(async () => {
         flushSync(() => window.session.handleTimeUp());
         flushSync(() => window.session.goBack());
       };
-      window.rerender=()=>root.render(<App/>);
+      window.rerender=()=>root.render(<><MarketingPageViewTracker/><App/></>);
       window.rerender();
     `,
     },
@@ -75,7 +79,7 @@ beforeAll(async () => {
             const unavailableActivity={useMutation:()=>unavailableMutation};
             export const trpc={useUtils:()=>utils,auth:{me:anonymousIdentity},dashboardAuth:{me:anonymousIdentity},
               assessmentActivity:{record:unavailableActivity,resume:unavailableActivity},stripe:{checkAccess:{useQuery:()=>({data:window.access})}},
-              funnelAnalytics:{track:{useMutation:()=>({mutate(){}})}},quiz:{getMissedQuestions:{useQuery:()=>({data:{total:1,questionIds:[2]},refetch:()=>Promise.resolve()})}},
+              funnelAnalytics:{track:{useMutation:()=>({mutate(input){window.events.push(input)}})}},quiz:{getMissedQuestions:{useQuery:()=>({data:{total:1,questionIds:[2]},refetch:()=>Promise.resolve()})}},
               dashboard:{bookmarkedQuestions:{useQuery:()=>({data:[{questionId:3}]})},lowConfidenceQuestions:{useQuery:()=>({data:[{questionId:4}]})}}};`,
             };
             return { contents: modules[args.path] };
@@ -135,6 +139,34 @@ async function action(page: Page, name: string, value?: unknown) {
       )
   );
 }
+it("distinguishes a tagged Ottawa arrival from an answer and carries it to checkout", async () => {
+  const page = await setup("class2-ww", false,
+    "class2-ww?province=ON&utm_source=meta&utm_medium=paid_social&utm_campaign=ottawa_wwt2&utm_content=ropec_class2&fbclid=discard", false);
+  try {
+    const events = () => page.evaluate(() => (window as any).events);
+    const landing = (await events()).filter((e: any) => e.event === "meta_landing");
+    expect(landing).toEqual([{ event: "meta_landing", metaAd: "ottawa-class2", visitorId: expect.any(String) }]);
+    expect((await events()).some((e: any) => e.event === "marketing_page_viewed" || e.event === "meta_practice_started")).toBe(false);
+    await action(page, "handleTimeUp");
+    expect((await events()).some((e: any) => e.event === "meta_practice_started")).toBe(false);
+    await action(page, "handleNext");
+    await action(page, "setSelected", 0);
+    await action(page, "handleConfirm");
+    await action(page, "handleNext");
+    await action(page, "setSelected", 2);
+    await action(page, "handleConfirm");
+    expect((await events()).filter((e: any) => e.event === "meta_practice_started")).toEqual([
+      { ...landing[0], event: "meta_practice_started" },
+    ]);
+    const checkout = await page.evaluate(() => {
+      history.replaceState({}, "", "/pricing?province=ON");
+      return (window as any).readCheckout();
+    });
+    expect(checkout.analyticsContext).toMatchObject({ channel: "meta", metaAd: "ottawa-class2" });
+    expect(JSON.stringify([checkout, await events()])).not.toContain("discard");
+  } finally { await page.context().close(); }
+});
+
 it("rebuilds the WPI practice queue and history on a market switch", async () => {
   const page = await setup("wpi-class2-water-coll", false, "?country=US&state=OR");
   try {
