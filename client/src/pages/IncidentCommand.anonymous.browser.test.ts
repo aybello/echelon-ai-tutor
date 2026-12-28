@@ -30,6 +30,8 @@ const modules: Record<string, string> = {
 beforeAll(async () => {
   const bundle = await build({
     bundle: true,
+    // Ship the full browser fixture at production size, including on reload.
+    minify: true,
     write: false,
     format: "iife",
     jsx: "automatic",
