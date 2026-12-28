@@ -61,17 +61,19 @@ describe("pinned Class 3–4 Claude publication", () => {
     const protectedHashes = {
       ...counts.protectedHashes,
       "client/src/components/USPageLayout.css": "213a0b1b78abd48e2cd7b271e36a64437a059a7dcb63b7308ffd2e877c43f06c",
-      // Site language switch styles (EN | FR), added 2026-12-15; text contrast, pinned exam bar and phone menu alignment, 2026-12-23.
-      "client/src/index.css": "f8acea6844f245892bdf2f21b4b14c07f519452cb6f032aadeeb1f9de6b66e99",
+      // Responsive study navigation in c648b2fc8 changes presentation only; retain the original protected content pins.
+      "client/src/index.css": "23edc8f77bf7b4809ec622a992540f27a2156866e6a1ef6b10ba5bc12480d021",
       // Course finder single-level field (US one-course results), added 2026-12-15.
       "client/src/components/StudyWorkspace.css": "ba2ad3aa2382254fb82e0bcbee88a30ffdd7438b2cfa31f600ce34057b55c753",
       "client/src/pages/admin.css": "f8ce88e0513852addffaca22e5eb24100297bb1e40a6b698c45d996cdb220fb9",
+      // Historical CEU projection preserves the original approved presentation bytes.
       "client/src/pages/ContinuingEducationCourse.css": "3c791788f370ec2f7fda4b2c87d0d89162dad5a76d717accacbcef1f4803ae87",
       // The academy replaces the static lesson sample with a three-stage shift scenario.
       "client/src/pages/CeuOperatorLessonDemo.css": "99af84e4dee63a53967b4d15ade7eb86569f5c9f3c8314c585d8ce688fbfc0e6",
       // PR #381 changes the homepage, shared controls and course page presentation.
       "client/src/pages/Landing.css": "016ac7b0facdfeed4cb4e59a87a9bd29fb1fb057e6f9f038126ae6d9bd96e161",
-      "client/src/styles/FullSiteRedesign.css": "4c3eb57bc379aad734bed84d62b725f0b880279a4a33a1be23e2adff13b4d845",
+      // Responsive study navigation in c648b2fc8 replaced course-bar styling only.
+      "client/src/styles/FullSiteRedesign.css": "ec3b32571d3dd42161e2915b7c0f132b9ef6aa9cc68c6a99d69a5932ad806c32",
       "client/src/styles/PublicRedesign.css": "b8c15e4ece81cea4c6c4611cc539fdaf88778bd8c83e368b674d396c220aaeec",
       // The exam clock stays on screen in one slim row on phones. Presentation only.
       "client/src/components/MockExamShell.css": "eacd67138c73369aec5f8d4149df56a8e97e25bb272ad86e9475941fb2f4f03e",
