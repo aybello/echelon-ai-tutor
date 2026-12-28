@@ -52,6 +52,19 @@ describe("learner question revisions", () => {
       .toBe(practiceFingerprint("a", ["b"], 0, "c", [{ c: "e", l: "d" }]));
   });
 
+  it("keeps editorial history and encoded symbols out of the reviewed WPI solutions", () => {
+    for (const id of [108, 109, 123]) {
+      const edit = changes.find(q => q.bankKey === "wpi-class1-wastewater-coll" && q.questionNum === id);
+      expect(edit?.set.explanation, String(id)).toMatch(/L\/s/);
+      expect(JSON.stringify(edit?.set), String(id)).not.toMatch(/marked answer|\\u[0-9a-f]{4}/i);
+      expect(edit?.set.options).toBeUndefined();
+      if (id === 108) expect(edit?.set.steps?.length).toBe(3);
+    }
+    const plan = changes.find(q => q.bankKey === "wpi-class4-water" && q.questionNum === 403);
+    expect(plan?.set.steps?.length).toBeGreaterThan(0);
+    expect(JSON.stringify(plan?.set.steps)).not.toMatch(/previously marked/i);
+  });
+
   it("keeps every manifest entry unique, bounded and educational only", () => {
     const ids = new Set<string>();
     for (const { bankKey, questionNum, expect: hash, set } of changes) {

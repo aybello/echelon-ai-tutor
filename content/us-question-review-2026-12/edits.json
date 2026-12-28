@@ -13353,11 +13353,49 @@
   },
   {
     "bankKey": "wpi-class1-wastewater-coll",
+    "questionNum": 108,
+    "expect": "4f5f2846722232df835b83ba591f919fc49f565a24c1bb111c2fcc6272e135a6",
+    "set": {
+      "explanation": "Multiply the number of units by occupancy to get the population. Multiply by the daily volume per person, then divide by the number of seconds in a day. The average flow is about 3.6 L/s.",
+      "steps": [
+        {
+          "l": "Calculate population",
+          "c": "500 units × 2.5 persons/unit = 1,250 persons"
+        },
+        {
+          "l": "Calculate daily flow",
+          "c": "1,250 persons × 250 L/person/day = 312,500 L/day"
+        },
+        {
+          "l": "Convert to litres per second",
+          "c": "312,500 L/day ÷ 86,400 s/day ≈ 3.6 L/s"
+        }
+      ]
+    }
+  },
+  {
+    "bankKey": "wpi-class1-wastewater-coll",
+    "questionNum": 109,
+    "expect": "ae7465b0082a387695f8bb3faf1d6744bf710467e25d7b97697edacb69eada4a",
+    "set": {
+      "explanation": "Using the full cross-sectional area of the pipe, Q = v × A = 0.6 m/s × π × (0.1 m)². Convert the result to L/s and round only at the end. The unrounded value of 18.84955… L/s rounds to 18.8 L/s."
+    }
+  },
+  {
+    "bankKey": "wpi-class1-wastewater-coll",
     "questionNum": 115,
     "expect": "df77811932313b6b676cdd8da389622a9a0bdbc288e7fd03bbfe9ffd32ca911d",
     "set": {
       "concept": true,
       "steps": []
+    }
+  },
+  {
+    "bankKey": "wpi-class1-wastewater-coll",
+    "questionNum": 123,
+    "expect": "326f1d0f3d6d1b39fdfb36944600bdd5de22884420bd9f755f428c9736940a6b",
+    "set": {
+      "explanation": "Each of the 200 connections contributes an average of 0.5 L/s. Multiply their combined average of 100 L/s by the peaking factor of 3.5 to get the design peak flow of 350 L/s."
     }
   },
   {
@@ -20679,6 +20717,27 @@
     "set": {
       "explanation": "A compliance monitoring schedule links each required analyte to sampling locations, timing, methods and reporting deadlines. It helps staff detect gaps before a monitoring period closes.",
       "steps": []
+    }
+  },
+  {
+    "bankKey": "wpi-class4-water",
+    "questionNum": 403,
+    "expect": "d8deb2b8ffa4c7c7739ed2da5a2d8bd4bcdc4b6d9b31ecb0dbf531e46b58da88",
+    "set": {
+      "steps": [
+        {
+          "l": "Identify what happened",
+          "c": "Document the exceedance and investigate its root cause."
+        },
+        {
+          "l": "Connect action to cause",
+          "c": "Choose corrective measures that address the cause and reduce the chance of another exceedance."
+        },
+        {
+          "l": "Distinguish coordination from correction",
+          "c": "Coordination may support the work, but it does not by itself identify the cause or prevent recurrence."
+        }
+      ]
     }
   },
   {

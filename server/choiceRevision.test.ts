@@ -6,17 +6,31 @@ import california from "../content/us-choice-review-2026-12/california.json";
 import collection from "../content/us-choice-review-2026-12/collection-mock.json";
 import duplicates from "../content/us-choice-review-2026-12/collection-overlap.json";
 import originalDuplicates from "../content/us-question-review-2026-12/collection-overlap.json";
+import { dedicatedCaliforniaPools } from "./californiaDedicatedPools";
 import { projectCollection } from "./collectionMockPool";
 import { WPI_COLLECTION_BANK } from "./mockBlueprint";
 import { MAX_OPTION_CODE_UNITS } from "./practiceReviewEligibility";
-import { applyChoiceRevision, reviewedExamRow } from "./practiceRevision";
+import { reviewedExamRow as clarifiedRow } from "./examFormatClarifications";
+import { applyChoiceRevision, applyPracticeRevision, reviewedExamRow } from "./practiceRevision";
 import { usStudyRows } from "./usSharedPractice";
 
 const read = (path: string) => JSON.parse(readFileSync("content/" + path, "utf8"));
 const hash = (s: string) => createHash("sha256").update(s).digest("hex");
 
 describe("answer choice review", () => {
-  it("limits the review to unique educational edits across the 44 reviewed banks", () => {
+  it("clears the obsolete option-by-option walkthrough for the revised pipe roughness concept", () => {
+    const edit = changes.find(q => q.bankKey === "wpi-class2-wastewater-coll" && q.questionNum === 318);
+    expect(edit?.set.steps).toEqual([]);
+    expect(edit?.set.explanation).toMatch(/friction factor/i);
+  });
+
+  it("explains the shared benchmarking item without relying on a country-specific citation", () => {
+    const feedback = changes.find(q => q.bankKey === "wpi-class4-wastewater" && q.questionNum === 212);
+    expect(feedback?.set.explanation).toMatch(/benchmarking/i);
+    expect(feedback?.set.explanation).not.toMatch(/CWWA/);
+  });
+
+  it("limits the review to unique educational edits across all 47 reviewed banks", () => {
     const ids = new Set<string>();
     const banks = new Set<string>();
     for (const { bankKey, questionNum, expect: digest, set } of changes) {
@@ -33,8 +47,64 @@ describe("answer choice review", () => {
       ids.add(id);
       banks.add(bankKey);
     }
-    expect(banks.size).toBe(44);
-    expect(ids.size).toBe(9071);
+    expect(banks.size).toBe(47);
+    expect(ids.size).toBe(9445);
+  });
+
+  it("applies each state choice revision to its exact release without changing the scored response", async () => {
+    const { buildState } = await import(new URL("../scripts/us-practice-extensions.mjs", import.meta.url).href);
+    const { BANKS, mapRow } = await import(new URL("../scripts/lib/pennsylvaniaRelease.mjs", import.meta.url).href);
+    const expected = new Map([
+      ["co-water-treatment", 21], ["co-wastewater-treatment", 33],
+      ["ia-water-treatment", 32],
+      ["ms-water-treatment", 35], ["pa-class-e-water-distribution", 18],
+      ["vt-water-treatment", 34], ["vt-wastewater-treatment", 32],
+    ]);
+    type Source = { bankKey: string; questionNum: number; question: string; options: string[]; correctIndex: number;
+      explanation: string; steps?: unknown; isCalc: string };
+    const releases = new Map<string, Source[]>();
+    for (const state of ["CO", "IA", "MS", "VT"]) {
+      for (const course of buildState(state).courses) {
+        if (expected.has(course.key)) releases.set(course.key, [...course.baseline, ...course.added]);
+      }
+    }
+    // Pennsylvania has its own pinned release, outside the state extension packages.
+    const pa = "pa-class-e-water-distribution";
+    const bytes = readFileSync("content/us-banks/" + pa + "/questions/bank-500.json", "utf8");
+    const pin = BANKS.find((entry: { key: string }) => entry.key === pa);
+    expect(hash(bytes)).toBe(pin.sha256);
+    releases.set(pa, JSON.parse(bytes));
+    for (const [bank, count] of expected) {
+      const rows = releases.get(bank)!;
+      expect(rows.length, bank).toBe(500);
+      const edits = changes.filter(item => item.bankKey === bank);
+      expect(edits.length, bank).toBe(count);
+      for (const { questionNum: n, set } of edits) {
+        const raw = rows[n - 1];
+        const label = bank + "#" + n;
+        expect(raw.bankKey, label).toBe(bank);
+        expect(raw.questionNum, label).toBe(n);
+        expect(Object.keys(set), label).toEqual(["options"]);
+        // Compare against the choices already shown to learners, including earlier clarifications.
+        const before = applyPracticeRevision(bank, n, clarifiedRow(bank, n, raw));
+        expect(before.correctIndex, label).toBe(raw.correctIndex);
+        const parsed = reviewedExamRow(bank, n, raw);
+        const stored = reviewedExamRow(bank, n, mapRow(raw));
+        // Avoid printing question content in test output, even on source drift.
+        expect(parsed.isCalc, label).toBe("no");
+        expect(parsed.correctIndex, label).toBe(raw.correctIndex);
+        expect(stored.correctIndex, label).toBe(raw.correctIndex);
+        expect(parsed.options[raw.correctIndex] === before.options[before.correctIndex], label).toBe(true);
+        const settling = new Set(["co-water-treatment#43", "ia-water-treatment#39", "ms-water-treatment#38", "vt-water-treatment#38"]);
+        expect(parsed.options.filter((v, i) => v !== before.options[i]).length, label).toBe(settling.has(label) ? 1 : 3);
+        expect(JSON.stringify(parsed.options) === JSON.stringify(set.options), label).toBe(true);
+        expect(stored.options === JSON.stringify(set.options), label).toBe(true);
+        expect(parsed.question === before.question && parsed.explanation === before.explanation, label).toBe(true);
+        expect(reviewedExamRow(bank, n, parsed) === parsed, label).toBe(true);
+        const drift = { ...before, question: before.question + " (other version)" };
+        expect(applyChoiceRevision(bank, n, drift) === drift, label).toBe(true);
+      }
+    }
   });
 
   it.each([
@@ -164,6 +234,37 @@ describe("answer choice review", () => {
         expect(applyChoiceRevision(bank, number, changed)).toBe(changed);
       }
     }
+  });
+
+  it("matches the Class II collection additions without moving keys or explaining by option letter", () => {
+    const bank = "wpi-class2-wastewater-coll";
+    const rows = read("exam-bank-expansion/wpi-class2-water-coll/additions.json") as Array<{
+      questionNum: number; options: string[]; correctIndex: number; question: string; explanation: string;
+    }>;
+    for (const number of [2322, 2337, 2389]) {
+      const source = rows.find(item => item.questionNum === number)!;
+      const revised = reviewedExamRow(bank, number, source);
+      expect(revised.options).not.toEqual(source.options);
+      expect(revised.correctIndex).toBe(source.correctIndex);
+      expect(revised.explanation).toBe(source.explanation);
+      expect(new Set(revised.options).size).toBe(4);
+      expect(usStudyRows([source], bank, true)).toEqual([source]);
+      const drift = { ...source, question: source.question + " Revised" };
+      expect(applyChoiceRevision(bank, number, drift)).toBe(drift);
+    }
+    const feedback = changes.find(row => row.bankKey === bank && row.questionNum === 318)?.set.explanation;
+    expect(feedback).toMatch(/friction factor/i);
+    expect(feedback).not.toMatch(/\b(?:options?|choices?|answers?)\s+[A-D]\b/i);
+  });
+
+  it.each(["IV", "V"] as const)("keeps every mock-eligible Grade %s choice revision in its California pool", grade => {
+    const bank = `ca-wastewater-treatment-${grade.toLowerCase()}` as keyof typeof california;
+    const eligible = dedicatedCaliforniaPools[grade].versions;
+    const revised = changes
+      .filter(q => q.bankKey === bank && Object.hasOwn(eligible, q.questionNum))
+      .map(q => q.questionNum)
+      .sort((a, b) => a - b);
+    expect(Object.keys(california[bank]).map(Number)).toEqual(revised);
   });
 
   it("pins the actual revised California questions used by the grade selectors", () => {
