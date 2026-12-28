@@ -29,17 +29,17 @@ const fixtures: Record<string, string> = {
   "@/lib/trpc": `
     const empty=[]; const missed={questions:empty,total:0}; const access={hasAccess:false};
     const questions=Array.from({length:15},(_,i)=>({id:i+1,module:'Sécurité',difficulty:'medium',question:'Question synthétique '+(i+1),options:['Alpha','Bravo','Charlie','Delta'],correctIndex:0,explanation:'Explication synthétique.',isCalc:false}));
-    const meta={totalQuestions:250,modules:['Sécurité'],moduleTargets:null,formulaLinks:null};
+    const inventory=window.inventory??250;const meta={totalQuestions:inventory,modules:['Sécurité'],moduleTargets:null,formulaLinks:null};
     function data(path,input){
       if(path==='quiz.getBankMeta'){window.metaKeys.push(input.bankKey);return input.bankKey===window.expectedBank?meta:null;}
       if(path==='quiz.getModuleOverviews')return null;
-      if(path==='quiz.getQuestions')return {questions,locked:true,total:250};
+      if(path==='quiz.getQuestions')return {questions,locked:true,total:inventory};
       if(path==='stripe.checkAccess')return access;
       if(path==='quiz.getMissedQuestions')return missed;
       if(path==='auth.me'||path==='dashboardAuth.me')return null;
       return empty;
     }
-    const utils={client:{stripe:{checkAccess:{query:async()=>window.incomplete?{}:access}},quiz:{getRandomQuestions:{query:async input=>{window.questionInputs.push(input);return {questions:questions.filter(q=>!input.excludeIds.includes(q.id)),locked:true,total:250,hasMore:false};}}}},dashboard:{bookmarkedQuestions:{fetch:async()=>empty,invalidate:async()=>{}}}};
+    const utils={client:{stripe:{checkAccess:{query:async()=>window.incomplete?{}:access}},quiz:{getRandomQuestions:{query:async input=>{window.questionInputs.push(input);return {questions:questions.filter(q=>!input.excludeIds.includes(q.id)),locked:true,total:inventory,hasMore:false};}}}},dashboard:{bookmarkedQuestions:{fetch:async()=>empty,invalidate:async()=>{}}}};
     const proxy=(path='')=>new Proxy(()=>{}, {get:(_,key)=>{
       if(key==='useUtils')return ()=>utils;
       if(key==='useQuery')return input=>({data:data(path,input),isLoading:false,isFetching:false,isError:false,isSuccess:true,refetch:async()=>{}});
@@ -93,15 +93,16 @@ describe("registered Quebec free practice routes", () => {
     ...QUEBEC_PRACTICE_BANKS.filter(bank => bank.courseKey !== "qc-opa" && bank.courseKey !== "qc-ord")
       .map(bank => [bank.courseKey, bank.bankKey]),
   ];
-  it.each(routes)("reaches question 1 and the real 15-answer gate for %s", async (key, bankKey) => {
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const inventories = routes.flatMap(([key, bankKey]) => [250, 500].map(count => [key, bankKey, count] as const));
+  it.each(inventories)("reaches question 1 and the real 15-answer gate for %s (%s, %i)", async (key, bankKey, count) => {
+    const page = await browser.newPage({ viewport: count === 250 ? { width: 390, height: 844 } : { width: 1280, height: 860 } });
     page.setDefaultTimeout(4000);
     const errors: string[] = [];
     page.on("pageerror", error => errors.push(error.message));
     await page.route("**/*", r => r.request().isNavigationRequest() ? r.fulfill({ contentType: "text/html", body: '<!doctype html><div id="root"></div>' }) : r.abort());
     try {
       await page.goto(`https://route.echelon.test/quebec/pratique/${key}`);
-      await page.evaluate(bank => { (window as any).expectedBank = bank; }, bankKey);
+      await page.evaluate(data => { Object.assign(window, data); }, { expectedBank: bankKey, inventory: count });
       await page.addScriptTag({ content: script });
       const question = page.locator('[data-testid="practice-question"]');
       await question.waitFor();
@@ -120,7 +121,7 @@ describe("registered Quebec free practice routes", () => {
           await page.waitForFunction(old => document.querySelector('[data-testid="practice-question"]')?.getAttribute("data-question-id") !== old, ids.at(-1));
         }
       }
-      await page.getByText("250 questions de pratique avec explications", { exact: true }).waitFor();
+      await page.getByText(`${count} questions de pratique avec explications`, { exact: true }).waitFor();
       expect(new Set(ids).size).toBe(15);
       const text = await page.locator("body").innerText();
       expect(text).toContain("12 mois");

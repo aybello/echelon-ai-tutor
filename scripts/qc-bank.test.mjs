@@ -121,3 +121,13 @@ test('the answer-cue analyser reads French qualifiers, not English ones', () => 
   }]);
   assert.deepEqual(cues.qualifierTells, [1]);
 });
+
+test('an appended Québec batch has the same identities and permutations as continuous numbering', () => {
+  const first = buildBank(config, sources);
+  const added = buildBank({ ...config, startNumber: 251 }, sources);
+  const prefix = Array.from({ length: 250 }, () => conceptual.split('\n')[1]).join('\n');
+  const continuous = buildBank(config, { ...sources, 'conceptual.txt': [conceptual.split('\n')[0], prefix, conceptual].join('\n') });
+  assert.equal(added[0].itemId, 'QC-ESSAI-251');
+  assert.deepEqual(added, continuous.slice(250));
+  assert.equal(first[0].itemId, 'QC-ESSAI-001');
+});

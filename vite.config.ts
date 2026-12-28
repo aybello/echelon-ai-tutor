@@ -216,6 +216,7 @@ export default defineConfig(({ command }) => ({
       deny: ["**/.*", "**/ny-grade-practice/**", "**/content/us-banks/**", "**/content/us-banks-addenda/**", "**/content/us-banks-v2/**", "**/content/exam-bank-*/**", "**/content/ca-mock-review-2026-12/**",
         // Keep only the public practice profiles available to the Québec quiz.
         "**/content/qc-banks/**/questions/**", "**/content/qc-banks/**/source/**",
+        "**/content/qc-banks/**/expansion/**", "**/content/qc-banks/qc-500.json",
         "**/content/qc-banks/**/*.md", "**/content/qc-banks/**/{overviews,config,manifest}.json",
       ],
     },

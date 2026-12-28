@@ -62,3 +62,20 @@ it.each(["ow1", "ow2"])("keeps the %s draft and keys private while serving its p
   expect(profile.status).toBe(200);
   expect((await profile.json()).domains.length).toBeGreaterThan(0);
 });
+
+it.each(readdirSync("content/qc-banks", { withFileTypes: true })
+  .filter(entry => entry.isDirectory())
+  .map(entry => entry.name))("rejects private %s expansion sources", async id => {
+  for (const file of ["conceptual.txt", "calculations.txt"]) {
+    const path = resolve("content/qc-banks", id, "expansion", file);
+    expect(statSync(path).isFile()).toBe(true);
+    const response = await fetch(origin + "/@fs/" + path);
+    await response.body?.cancel();
+    expect(response.status, id + "/expansion/" + file).toBe(403);
+  }
+});
+
+it("keeps the held Québec supplement inventory off the Vite file surface", async () => {
+  const response = await fetch(origin + "/@fs/" + resolve("content/qc-banks/qc-500.json"));
+  expect(response.status).toBe(403);
+});

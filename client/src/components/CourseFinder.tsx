@@ -11,7 +11,7 @@ import { ArrowRight, BookOpen, MapPin } from "lucide-react";
 import { FINDER_FR, FINDER_PROVINCES, FINDER_TRACKS, getFinderCourses, getFinderLevelLabel, getFinderTrackLabel, getUSFinderCourses, resolveUSFinder, usStateHasNoCourses } from "@/lib/courseFinder";
 import { useSiteLanguage, useT } from "@/lib/siteLanguage";
 import QcCoursePurchase from "@/components/QcCoursePurchase";
-import { quebecBank } from "@shared/quebecBanks";
+import { quebecCalculationCount } from "@shared/quebecBanks";
 import { buildPricingHref, courseProvinceHref, funnelProvince } from "@shared/funnelNavigation";
 import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 import { US_STATE_NAMES } from "@shared/usStateNames";
@@ -194,10 +194,10 @@ export default function CourseFinder({ country = "canada", initialProvince, onPr
       )}
     </div>
     {isQuebecCourse && course && (() => {
-      const bank = quebecBank(course.courseKey);
+      const calculations = quebecCalculationCount(course.courseKey, questionCount);
       return <div id={`achat-${course.courseKey}`}>
         <p className="course-finder-scope" lang="fr">
-          {countLabel && <>{countLabel} questions de pratique en français{bank && questionCount === bank.count && `, dont ${bank.count - bank.conceptualCount} calculs`}. </>}
+          {countLabel && <>{countLabel} questions de pratique en français{calculations !== undefined && `, dont ${calculations} calculs`}. </>}
           Aperçu gratuit de 15 questions.
         </p>
         <QcCoursePurchase courseKey={course.courseKey} source="course-finder" />

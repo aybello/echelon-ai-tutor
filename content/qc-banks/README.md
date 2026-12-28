@@ -2,7 +2,11 @@
 
 Ces banques contiennent des questions de pratique originales pour les certificats OPA et ORD. Elles ne reproduisent pas les examens officiels et ne remplacent ni la formation obligatoire, ni l'apprentissage, ni les exigences de qualification du Québec. Echelon n'est ni affilié au ministère de l'Emploi et de la Solidarité sociale, ni approuvé par lui.
 
-## Contenu et portée
+## Complément privé de 251 à 500
+
+Les douze banques ont un complément en révision dans leur répertoire `expansion/`. Les comptes de 250 et les manifestes initiaux décrivent le premier lot. Les deux lots réunis donnent 500 exercices par cours. La publication reste distincte de cette préparation. Voir [les contrôles de la version à 500](../../docs/quebec-500-staging.md) et le manifeste `qc-500.json`. OW-3 demeure un parcours d'orientation.
+
+## Contenu et portée du premier lot
 
 | Répertoire | Certificat | Examen officiel | Banque Echelon |
 |---|---|---|---|

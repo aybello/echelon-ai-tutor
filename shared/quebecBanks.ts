@@ -102,10 +102,18 @@ export const QUEBEC_PRACTICE_BANKS = [
   },
 ] as const;
 
+// The original package counts above are pinned to its release manifests.
+// Only describe the additional calculations when the visible inventory matches.
+export function quebecCalculationCount(courseKey: string, visibleTotal: number | undefined) {
+  const bank = quebecBank(courseKey);
+  if (!bank || (visibleTotal !== bank.count && visibleTotal !== 2 * bank.count)) return undefined;
+  return (bank.count - bank.conceptualCount) * (visibleTotal / bank.count);
+}
+
 // Shared foundation, distinct passes. Disclose overlap before a second purchase.
 export function quebecPracticeNote(key: string): string | undefined {
   if (key === "qc-ocare" || key === "qc-ocare-uv") {
-    return "La plupart des questions sont communes aux cours OCaRE et OCaRE-UV. Choisissez OCaRE-UV si votre certificat porte sur le traitement par rayonnement UV. Chaque achat donne accès à un seul cours.";
+    return "Les cours OCaRE et OCaRE-UV ont une base commune et partagent une partie des questions. Choisissez OCaRE-UV si votre certificat porte sur le traitement par rayonnement UV. Chaque achat donne accès à un seul cours.";
   }
   return undefined;
 }

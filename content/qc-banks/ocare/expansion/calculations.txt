@@ -1,0 +1,59 @@
+@Aspects réglementaires|RQEP|Lecture réglementaire
+Sur 40 résultats de coliformes totaux obtenus en 30 jours consécutifs, 3 sont positifs. Quel pourcentage est négatif ?|Part négative = (effectif total - positifs) / effectif total × 100|(40-3)/40*100|%|1|7.5,90,97.5|h
+Un résultat d'arsenic de 0,007 mg/L est comparé à la norme de 0,010 mg/L. Quel écart reste-t-il en µg/L ?|Écart = (norme - mesure) × 1 000|(0.010-0.007)*1000|µg/L|0|7,17,30|h
+@Prélèvements d'échantillons|FICHEOCARE|Logistique des prélèvements
+Une tournée de 14 points comporte 2 flacons par point et 3 flacons de contrôle en tout. Combien faut-il emporter au minimum ?|Total = points × flacons par point + contrôles|14*2+3|flacons|0|28,17,30|m
+Un départ à 8 h 15 et une réception à 11 h 05 encadrent le transport. Quelle durée s'est écoulée ?|Durée = minutes à l'arrivée - minutes au départ|11*60+5-(8*60+15)|min|0|150,180,190|h
+Sur 32 emplacements prévus, 4 sont inaccessibles et 2 de ces 4 sont remplacés par des points équivalents. Quel taux de couverture obtient-on ?|Couverture = points couverts / points prévus × 100|(32-4+2)/32*100|%|2|87.5,90.63,96.88|h
+Un contrôle de volume porte sur 5 contenants de 0,25 L et 3 de 500 mL, tous pleins. Quel est leur contenu total en litres ?|Volume = première série + seconde série convertie en litres|5*0.25+3*500/1000|L|2|1.25,1.50,2|h
+L'équipe dispose de 160 minutes avant la fermeture du comptoir. Le trajet durera 58 minutes et le dépôt 12 minutes. Combien de visites complètes de 15 minutes restent possibles ?|Visites = (temps disponible - trajet - dépôt) / durée par visite|(160-58-12)/15|visites|0|7,10,8|h
+Deux véhicules parcourent 84 et 96 km pour une campagne de 12 sites. Quel kilométrage moyen par site faut-il imputer ?|Distance par site = somme des parcours / sites|(84+96)/12|km/site|1|7,8,7.5|m
+@Prélèvements d'échantillons|FICHEOCARE|Mesures comparées
+Un turbidimètre donne 1,24 UTN pour une référence à 1,20 UTN. Quel est le biais signé, lecture moins référence ?|Biais = indication - référence|1.24-1.20|UTN|2|0.24,0.4,2.44|m
+Deux mesures de dureté donnent 148 et 152 mg/L en CaCO₃. Quelle est leur moyenne arithmétique ?|Moyenne = somme / nombre de résultats|(148+152)/2|mg/L|0|4,148,300|m
+À une station, la conductivité passe de 450 à 495 µS/cm. Quelle est la hausse relative à la valeur initiale ?|Hausse relative = écart / valeur initiale × 100|(495-450)/450*100|%|1|9.1,4.5,110|h
+Un résultat de cuivre est donné à 0,064 mg/L, l'autre à 49 µg/L. De combien le premier dépasse-t-il le second en µg/L ?|Écart = premier résultat × 1 000 - second résultat|0.064*1000-49|µg/L|0|6,64,113|h
+@Situations hors normes|FICHEOCARE|Suivi de l'incident
+Une panne dure 1 h 36. L'équipe de relève arrive 42 minutes après le début. Combien de minutes de panne reste-t-il à son arrivée ?|Durée résiduelle = durée totale - délai d'arrivée|60+36-42|min|0|36,96,138|m
+Une réserve de 48 m³ doit conserver 12 m³ indisponibles. Le soutirage constant atteint 6 m³/h et la production est arrêtée. Quelle autonomie reste-t-il ?|Autonomie = volume disponible / débit|(48-12)/6|h|1|9,8,10|m
+Sur 240 logements visés par un avis, deux équipes en ont joint 105 et 92, dont 7 communs. Combien restent à joindre ?|Restants = total - contacts + doublons|240-105-92+7|logements|0|36,43,29|m
+Pendant une perte de télémétrie de 150 min, un poste enregistre une donnée par tranche complète de 5 min. Combien de données faut-il récupérer ?|Nombre de tranches = durée / pas|150/5|données|0|25,31,750|m
+Une fuite estimée à 0,8 L/s est maintenue 45 min avant isolement. Quel volume est perdu en m³ ?|Volume = débit × minutes × 60 / 1 000|0.8*45*60/1000|m³|2|3.6,21.6,36|h
+Une distribution d'appoint prévoit 3 L par personne et par jour pour 160 personnes durant 2 jours. Quel volume total est prévu ?|Volume = allocation × personnes × jours|3*160*2|L|0|320,480,640|m
+La pression chute de 410 à 246 kPa pendant le bris. Quel pourcentage de la pression initiale a été perdu ?|Perte relative = chute / pression initiale × 100|(410-246)/410*100|%|0|60,67,164|h
+Après un arrêt, 18 m³ manquent à la réserve. L'apport atteint 11 m³/h et les usagers retirent 5 m³/h. Quelle durée de remplissage prévoir ?|Durée = déficit / (apport - demande)|18/(11-5)|h|1|1.1,1.6,3.6|m
+@Installations de captage|FICHEOCARE|Exploitation du captage
+Le haut du tubage est à la cote 163,4 m. La surface au repos est à 8,7 m sous ce repère. Quelle est sa cote ?|Cote de l'eau = cote du repère - profondeur|163.4-8.7|m|1|163.4,172.1,171.1|m
+La sonde reste au même emplacement. Le rabattement atteint 5,6 m à la fin d'un essai. Vingt minutes après l'arrêt, la surface est remontée de 3,2 m. Quel rabattement résiduel subsiste, en pourcentage du rabattement de fin d'essai ?|Rabattement résiduel relatif = (rabattement maximal - remontée) / rabattement maximal × 100|(5.6-3.2)/5.6*100|%|1|57.1,75,133.3|h
+Un puits livre 180 L/min sous un rabattement de 6 m. Quelle est sa capacité spécifique en L/s par mètre ?|Capacité spécifique = débit en L/min / 60 / rabattement|180/60/6|L/s/m|2|3,18,30|m
+La pompe vide à l'essai une colonne d'eau de capacité utile 360 L. La nappe continue d'apporter 18 L/min et le débit de pompage reste à 30 L/min. Combien de minutes faut-il pour retirer ces 360 L de réserve dans ce modèle à débits constants ?|Temps de prélèvement sur la réserve = volume disponible / (débit pompé moins apport de la nappe)|360/(30-18)|min|0|12,36,48|h
+Une pompe fournit 3,6 m³/h pendant 35 minutes. Quel volume délivre-t-elle en litres ?|Volume = débit × durée en heures × 1 000|3.6*35/60*1000|L|0|126,1260,1750|h
+Au cours de 8 h de suivi, la pompe totalise 18 cycles de 12 min. Quel est son pourcentage de marche ?|Marche = minutes de fonctionnement / minutes observées × 100|18*12/(8*60)*100|%|0|27,36,22.5|h
+Un essai fournit 9 m³ pendant les 30 premières minutes puis 15 m³ en 90 min. Quel débit moyen sur l'ensemble de l'essai ?|Débit moyen = somme des volumes / somme des durées en heures|(9+15)*60/(30+90)|m³/h|1|10,14,18|h
+Après arrêt, la surface remonte de 3,6 m sur les 4,8 m de rabattement mesuré. Quelle fraction en pourcentage a été récupérée ?|Récupération = remontée / rabattement × 100|3.6/4.8*100|%|0|25,48,133|m
+Le tubage présente une section intérieure de 0,020 m². Une colonne de refoulement en occupe 15 %. Entre deux mesures, le niveau baisse de 2,5 m. Quel volume d'eau cette baisse représente-t-elle dans l'espace libre du tubage ?|Volume en litres = section du tubage × fraction libre × variation de niveau × 1 000|0.020*(1-0.15)*2.5*1000|L|1|7.5,35,50|h
+Un puits produit 72 m³ par jour, dont 27 m³ en période de pointe. Quel volume quotidien est fourni hors pointe ?|Hors pointe = production - volume de pointe|72-27|m³|0|27,49,99|m
+@Principaux traitements domestiques|FICHEOCARE|Suivi des appareils domestiques
+Un adoucisseur fait passer la dureté de 260 à 39 mg/L en CaCO₃. Quel pourcentage de dureté a été retiré ?|Réduction = (entrée - sortie) / entrée × 100|(260-39)/260*100|%|0|15,39,65|h
+Une unité domestique produit 12 L de perméat et rejette 28 L de concentrat. Quel est le rendement volumique en perméat rapporté à l'alimentation ?|Rendement = perméat / (perméat + concentrat) × 100|12/(12+28)*100|%|1|42.9,70,233.3|h
+@Réseau de distribution d'eau potable|FICHEOCARE|Conduites et volumes
+Une branche de 200 m de longueur a une section intérieure de 0,008 m². Quel volume contient-elle en litres ?|Volume = longueur × section × 1 000|200*0.008*1000|L|0|16,160,800|h
+Un réseau alimente 125 personnes à raison de 156 L par personne par jour. Quel est le volume journalier en m³ ?|Volume = population × allocation / 1 000|125*156/1000|m³|1|12.5,15.6,1.95|m
+La consommation mesurée de 84 m³ couvre 7 jours et 20 logements. Quelle moyenne par logement et par jour en litres ?|Moyenne = volume en litres / jours / logements|84*1000/7/20|L|0|420,1200,4200|m
+Une cuve de 6 m par 4 m perd 0,35 m de hauteur d'eau. Ses parois sont verticales. Quel volume a été soutiré en l'absence d'apport ?|Volume = surface au sol × baisse|6*4*0.35|m³|1|2.1,3.5,1.4|m
+Un tronçon de 360 m est parcouru à 0,6 m/s en régime uniforme. Quel temps de transit théorique en minutes ?|Temps = longueur / vitesse / 60|360/0.6/60|min|1|3.6,6,0.6|m
+Le débit est de 9 L/s dans une section de 0,015 m². Quelle est la vitesse moyenne ?|Vitesse = débit en m³/s / section|9/1000/0.015|m/s|2|0.14,1.67,6|m
+@Réseau de distribution d'eau potable|FICHEOCARE|Pressions de distribution
+Un château d'eau alimente un secteur. Au même point, la pression statique passe de 346 à 297 kPa. À quelle baisse du niveau de la tour cela correspond-il en prenant 9,8 kPa par mètre ?|Baisse du niveau = différence de pression statique / poids volumique|(346-297)/9.8|m|1|0.5,4.9,30.3|m
+Deux prises à même altitude affichent 375 et 330 kPa en écoulement dans une conduite uniforme de 300 m. Quelle perte par 100 m ?|Perte unitaire = écart × 100 / longueur|(375-330)*100/300|kPa/100 m|1|4.5,1.5,135|h
+La pression relative disponible vaut 245,25 kPa. Avec 9,81 kPa par mètre, quelle hauteur d'eau équivalente représente-t-elle ?|Hauteur = pression / 9,81|245.25/9.81|m|1|2.5,24,2.4|m
+Le manomètre de l'atelier affiche 320 kPa. Un étalonnage révèle qu'il majore la pression de 12 kPa. Quel gain est encore nécessaire pour obtenir la pression réelle de 355 kPa retenue pour cet exercice ?|Gain nécessaire = cible moins lecture corrigée du biais positif|355-(320-12)|kPa|0|35,59,67|m
+La perte linéaire est de 1,6 m et les pertes aux accessoires de 0,9 m. Quelle charge reste-t-il sur les 18 m disponibles à vitesse constante ?|Charge restante = charge initiale - pertes|18-1.6-0.9|m|1|16.4,17.3,20.5|m
+Un surpresseur fait passer la pression de 1,8 à 3,4 bar. Quel gain cela représente-t-il en kPa si 1 bar vaut 100 kPa ?|Gain = différence en bar × 100|(3.4-1.8)*100|kPa|0|16,340,520|h
+@Réseau de distribution d'eau potable|FICHEOCARE|Comptage et demande
+Un compteur passe de 9 984 m³ à 0016 m³ après un seul retour à zéro à 10 000 m³. Quel volume a circulé ?|Volume = seuil - ancien index + nouvel index|10000-9984+16|m³|0|16,31,9968|h
+Dans une zone recevant 540 m³, la réserve augmente de 18 m³ et les usages connus totalisent 480 m³. Quel volume reste inexpliqué ?|Écart = entrées - stockage supplémentaire - usages|540-18-480|m³|0|18,24,78|m
+Une conduite principale transporte 22 L/s. Deux antennes en retirent 6,5 et 4,2 L/s. Quel débit continue en aval en régime stable ?|Débit restant = entrée - soutirages|22-6.5-4.2|L/s|1|13.5,15.5,32.7|m
+Un réservoir livre 72 m³ en 24 heures à débit constant. Combien de litres distribue-t-il chaque minute ?|Débit = volume × 1 000 / 24 / 60|72*1000/24/60|L/min|0|3,30,3000|h
+Le débit de pointe atteint 12,6 m³/h pour une moyenne de 4,2 m³/h. Quel facteur multiplicatif sépare ces débits ?|Facteur = pointe / moyenne|12.6/4.2|fois|1|0.3,8.4,16.8|m
+La nuit, une baisse de 900 L est observée en 20 minutes dans un réservoir isolé des apports. Quel débit sortant moyen en L/s correspond à cette baisse ?|Débit = volume / (minutes × 60)|900/(20*60)|L/s|2|4.5,1.33,45|m
