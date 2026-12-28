@@ -5,10 +5,10 @@ import { currentSiteLanguage } from "@/lib/siteLanguage";
 // If not purchased, shows a paywall overlay with a Stripe checkout CTA
 // Usage: wrap the quiz content in <PurchaseGate examType="oit" productKey="oit" productName="OIT Practice Pass" price={49} />
 
-import { Fragment, useState } from "react";
+import { Fragment, useContext, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useSearch } from "wouter";
 import { checkoutMarket } from "@/lib/checkoutMarket";
-import { useReferralCheckout } from "@/components/adoption/ReferralCheckout";
+import { ReferralContext, useReferralCheckout } from "@/components/adoption/ReferralCheckout";
 import { trpc } from "@/lib/trpc";
 import { getAnonymousAnalyticsId } from "@/lib/anonymousAnalytics";
 import { getMarketingAttribution } from "@/lib/marketingAnalytics";
@@ -167,15 +167,79 @@ export default function PurchaseGate({
   );
   const certificateNote = quebecPracticeNote(productKey ?? "");
   const wastewater = quebecWastewaterBank(productKey);
+  const referralOffer = useContext(ReferralContext);
   const referral = useReferralCheckout(otherSite ? undefined : productKey, isQuebec || undefined, us);
+  // A later checkout error must not report against a different committed offer,
+  // including an offer that was removed/rechecked and then became available again.
+  const offerGeneration = useMemo(() => ({}), [referralOffer?.code, referralOffer?.status, referralOffer?.report, productKey, us, otherSite, isQuebec]);
+  const committedOffer = useRef<typeof offerGeneration | undefined>(undefined);
+  useLayoutEffect(() => {
+    committedOffer.current = offerGeneration;
+    return () => { committedOffer.current = undefined; };
+  }, [offerGeneration]);
+  const inFlight = useRef(false);
+  const redirecting = useRef(false);
+  const checkoutScope = useRef<QcStudyScope | undefined>(undefined);
+  const checkoutOffer = useRef<typeof offerGeneration | undefined>(undefined);
+  const [checkoutError, setCheckoutError] = useState<{ offer: typeof offerGeneration; message: string }>();
+  const [staleCheckoutWarning, setStaleCheckoutWarning] = useState(false);
+  useLayoutEffect(() => {
+    const onPageShow = (event: PageTransitionEvent) => {
+      // Only a completed checkout navigation owns this latch. A request that
+      // was still pending when the page was cached must remain protected.
+      if (event.persisted && redirecting.current) {
+        redirecting.current = false;
+        inFlight.current = false;
+      }
+    };
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, []);
   const createCheckout = trpc.stripe.createCheckoutSession.useMutation({
-    onError: error => referral.onError(error),
+    onError: error => {
+      if (!committedOffer.current) return;
+      const current = !checkoutScope.current || checkoutScope.current.isCurrent();
+      const sameOffer = checkoutOffer.current === committedOffer.current;
+      inFlight.current = false;
+      checkoutScope.current = undefined;
+      checkoutOffer.current = undefined;
+      if (!sameOffer) return;
+      if (current) referral.onError(error);
+      setCheckoutError({ offer: committedOffer.current, message: isQuebec ? "Le paiement n'a pas pu s'ouvrir. Veuillez réessayer." : "Checkout could not be opened. Please try again." });
+    },
+    onSuccess: data => {
+      if (!committedOffer.current) return;
+      const current = !checkoutScope.current || checkoutScope.current.isCurrent();
+      checkoutScope.current = undefined;
+      const attemptedOffer = checkoutOffer.current;
+      checkoutOffer.current = undefined;
+      if (data.url && attemptedOffer !== committedOffer.current) {
+        inFlight.current = false;
+        // The server may have created a live session for the previous offer.
+        // Do not redirect to it or automatically submit another checkout.
+        setStaleCheckoutWarning(true);
+        return;
+      }
+      if (!current || !data.url) {
+        inFlight.current = false;
+        if (attemptedOffer === committedOffer.current) {
+          setCheckoutError({ offer: committedOffer.current, message: isQuebec ? "Votre accès a changé ou doit être revérifié. Veuillez réessayer." : "Checkout could not be opened. Please try again." });
+        }
+        return;
+      }
+      redirecting.current = true;
+      window.location.href = data.url;
+    },
   });
 
   function handleCheckout() {
+    if (inFlight.current) return;
     if (isQuebec && (!qc.denied || !qc.studyScope?.isCurrent())) return;
     if (!offer.available || !referral.ready()) return;
-    const checkoutScope = isQuebec ? qc.studyScope : undefined;
+    inFlight.current = true;
+    checkoutScope.current = isQuebec ? qc.studyScope : undefined;
+    checkoutOffer.current = committedOffer.current;
+    setCheckoutError(undefined);
     createCheckout.mutate({
       productKey,
       ...(isQuebec ? { accessToken: qc.studyScope?.accessToken } : {}),
@@ -190,11 +254,6 @@ export default function PurchaseGate({
         ...getMarketingAttribution(window.location.pathname),
         province: (course?.examFamily === "qc-state" || isUSStudy || geoUS) ? "unknown" : jurisdiction === "NS" ? "nova-scotia" : jurisdiction === "ON" ? "ontario" : jurisdiction ? "western" : "unknown",
         surface: "purchase-gate",
-      },
-    }, {
-      onSuccess: data => {
-        if (checkoutScope && !checkoutScope.isCurrent()) return;
-        if (data.url) window.location.href = data.url;
       },
     });
   }
@@ -438,6 +497,9 @@ export default function PurchaseGate({
 
         {/* CTAs */}
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          {staleCheckoutWarning && <p role="alert">{isQuebec
+            ? "L’offre a changé pendant l’ouverture du paiement. Une session pour l’offre précédente a peut-être été créée, mais nous ne l’avons pas ouverte. Attendez son expiration avant de réessayer; si le paiement reste bloqué, contactez le soutien."
+            : "The offer changed while checkout was opening. A session for the previous offer may have been created, but we did not open it. Wait for it to expire before trying again; if checkout remains blocked, contact support."}</p>}
           {offer.available && otherSite ? (
             <a className="rounded-xl bg-blue-700 px-4 py-3 text-center font-bold text-white" href={otherSite}>
               {isQuebec ? "Continuer sur le site canadien" : us ? "Continue on the US site" : "Continue on the Canadian site"} →
@@ -468,7 +530,7 @@ export default function PurchaseGate({
           <p style={{ fontSize: 11, color: "#5B6B82", margin: "0 0 4px", textAlign: "center" }}>
             {isQuebec ? "Paiement unique · Accès de 12 mois après paiement · Sans abonnement" : "One-time payment · 12 months of access from successful payment · No subscription"}
           </p>
-          {createCheckout.isError && <p role="alert">{isQuebec ? "Le paiement n'a pas pu s'ouvrir. Veuillez réessayer." : "Checkout could not be opened. Please try again."}</p>}
+          {checkoutError?.offer === offerGeneration && <p role="alert">{checkoutError.message}</p>}
             </>
           ) : (
             <Link href={buildPricingHref(productKey, new URLSearchParams(searchString).get("province"), searchString)}>
