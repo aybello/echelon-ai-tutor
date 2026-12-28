@@ -62,6 +62,24 @@ test('12 banks, 6000 placements, 1600 calculations, no scoring or profile drift'
   );
 });
 
+test('ORD 22 limits the municipal competency question to systems covered by Chapter V', () => {
+  const q = item('ord', 22);
+  assert.match(q.question, /^Un réseau municipal assujetti au chapitre V du RQEP dessert des résidences\./);
+  assert.match(q.question, /suivi de routine/);
+  assert.equal(q.correctIndex, 2);
+});
+
+test('OW-1 382 asks the learner to infer concentration from the change in mixed COD', () => {
+  const q = item('ow1', 382);
+  assert.match(q.question, /faible débit/);
+  assert.match(q.question, /DCO du mélange augmente/);
+  assert.doesNotMatch(q.question, /forte DCO|très chargé|concentré/i);
+  assert.equal(q.correctIndex, 3);
+  assert.equal(q.options[3], 'Un apport concentré');
+  assert.doesNotMatch(q.options.join(' '), /charge croissante|dilution dominante/i);
+  assert.match(q.explanation, /concentration/);
+});
+
 test('municipal sampling, prior cargo, school fountains, UV fallback and gas response', () => {
   assert.match(item('ord', 22).correctAnswer, /lui-même reconnu compétent/);
   assert.match(item('ord', 93).correctAnswer, /supervision immédiate/);

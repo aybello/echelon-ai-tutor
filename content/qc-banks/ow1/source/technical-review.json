@@ -124,12 +124,14 @@
       "reason": "La charge massique peut aussi augmenter dans ce scénario. Il faut que le choix vise la nature de l’apport.",
       "evidence": "Flux massique = débit × concentration. Une forte teneur ajoutée à faible débit accroît aussi la charge.",
       "set": {
+        "question": "Un rejet industriel de faible débit rejoint l'affluent d'une station. Les autres apports restent stables. Après mélange complet et sans réaction, la DCO du mélange augmente fortement. Quel type d'apport industriel explique cette hausse ?",
         "options": [
           "Un apport d'eau claire",
-          "Une dilution dominante",
-          "Une eau de même DCO que le mélange initial",
+          "Un apport de sable inerte",
+          "Un apport de même DCO que l'affluent initial",
           "Un apport concentré"
-        ]
+        ],
+        "explanation": "La charge en DCO est le produit du débit par la concentration. Pour que la DCO du mélange augmente fortement malgré le faible débit du rejet, sa concentration en matières oxydables doit être bien supérieure à celle de l'affluent initial."
       }
     },
     {
