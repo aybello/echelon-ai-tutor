@@ -253,6 +253,12 @@ it("removes signed-in records when another tab changes to a guest", async () => 
 
 const player = "/continuing-education/ceu-basic-safety?resume=1";
 const course = ceuCourse("ceu-basic-safety")!;
+function singleQuestion() {
+  return [{
+    id: "synthetic", objective: "Resume a saved practice answer",
+    prompt: "Synthetic exercise", choices: ["One", "Two", "Three", "Four"],
+  }];
+}
 function finishedModules() {
   const record = newCeuRecord(course, "Synthetic Operator", "SYN-001");
   for (const module of Object.values(record.modules)) module.completedAt = record.updatedAt;
@@ -269,7 +275,7 @@ it.each([390, 1280])("hides the printable certificate while the next learner’s
       statement: "Echelon Institute pilot learning record. No approved CEUs, operator qualification or regulatory recognition awarded.",
     };
     rpc.records.set("a", graduate);
-    rpc.assessment = () => [{ id: "synthetic", prompt: "Synthetic exercise", choices: ["One", "Two", "Three", "Four"] }];
+    rpc.assessment = singleQuestion;
     const draft = finishedModules();
     draft.learnerName = "Synthetic Candidate";
     draft.operatorNumber = "SYN-002";
@@ -310,7 +316,7 @@ it.each([390, 1280])("hides the printable certificate while the next learner’s
 
 it("clears a saved exam on persisted history restore without losing the public preview", async () => {
   await fixture("", async (page, _other, rpc, context) => {
-    rpc.assessment = () => [{ id: "synthetic", prompt: "Synthetic exercise", choices: ["One", "Two", "Three", "Four"] }];
+    rpc.assessment = singleQuestion;
     const draft = finishedModules();
     draft.assessmentDraft = { attemptId: crypto.randomUUID(), answers: [1], flaggedQuestionIndexes: [0] };
     rpc.records.set("a", draft);

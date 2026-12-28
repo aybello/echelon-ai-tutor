@@ -104,6 +104,12 @@ test("mobile study and site menus keep keyboard focus on visible controls", asyn
   const lastAction = page.locator(".echelon-mobile-actions a").last();
   await lastAction.focus();
   await page.keyboard.press("Tab");
+  const close = page.getByRole("button", { name: "Close navigation menu" });
+  await expect(close).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(lastAction).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeFocused();
   await expect(page.locator(".echelon-mobile-menu")).toHaveCount(0);
   await expect(page.locator(".echelon-menu-backdrop")).toHaveCount(0);
 });

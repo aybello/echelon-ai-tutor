@@ -5,8 +5,9 @@ import { readFileSync } from "node:fs";
 
 let browser: Browser;
 let script: string;
+let css: string;
 // Include the production layers that change header geometry and menu visibility.
-const css = [
+const globalCss = [
   "client/src/styles/FullSiteRedesign.css",
   "client/src/index.css",
   "client/src/mobile-layout-repairs.css",
@@ -16,7 +17,7 @@ const css = [
 
 beforeAll(async () => {
   const result = await build({
-    absWorkingDir: process.cwd(), bundle: true, write: false, format: "iife", jsx: "automatic",
+    absWorkingDir: process.cwd(), bundle: true, write: false, outfile: "navigation.js", format: "iife", jsx: "automatic",
     define: { "process.env.NODE_ENV": '"production"' },
     alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
@@ -37,7 +38,10 @@ beforeAll(async () => {
         : "export const trpc={dashboardAuth:{me:{useQuery:()=>({data:null})}}}" }));
     } }],
   });
-  script = result.outputFiles[0].text;
+  // Keep styles imported by the real course toolbar in the focus fixture.
+  script = result.outputFiles.find(file => file.path.endsWith(".js"))!.text;
+  const componentCss = result.outputFiles.find(file => file.path.endsWith(".css"))!.text;
+  css = globalCss + "\n" + componentCss;
   browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || chromium.executablePath(), args: ["--no-sandbox"] });
 }, 30000);
 afterAll(async () => { await browser?.close(); });
