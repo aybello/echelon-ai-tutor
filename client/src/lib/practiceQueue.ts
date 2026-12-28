@@ -2,10 +2,11 @@
 export class PracticeQueue<T extends { id: number }> {
   private buffer: T[] = [];
   private pending: Promise<void> | null = null;
+  locked?: boolean;
   exhausted = false;
   total = 0;
   constructor(
-    private fetchPage: (excludeIds: number[]) => Promise<{ questions: T[]; total: number; hasMore?: boolean }>,
+    private fetchPage: (excludeIds: number[]) => Promise<{ questions: T[]; total: number; hasMore?: boolean; locked?: boolean }>,
     private seen = new Set<number>(),
   ) {}
   get size() { return this.buffer.length; }
@@ -15,6 +16,7 @@ export class PracticeQueue<T extends { id: number }> {
     this.pending = (async () => {
       const excluded = new Set([...this.seen, ...this.buffer.map(q => q.id)]);
       const page = await this.fetchPage([...excluded]);
+      this.locked = page.locked;
       this.total = page.total;
       const fresh = page.questions.filter(q => !excluded.has(q.id));
       this.buffer.push(...fresh);

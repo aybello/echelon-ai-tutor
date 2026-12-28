@@ -426,17 +426,30 @@ export function useQuizSession({
       enqueueObservation(page.cap, { action: complete ? "completed" : "abandoned" });
     }
   }, [enqueueObservation, canAct]);
+  const analyticsStartedRef = useRef(false);
+  const analyticsCompletedRef = useRef(false);
+
+  const resetAnalyticsTracking = useCallback(() => {
+    analyticsStartedRef.current = false;
+    analyticsCompletedRef.current = false;
+  }, []);
+
   const previousScope = useRef({ actorKey, usPractice });
+  const scopeChanged = previousScope.current.actorKey !== actorKey || previousScope.current.usPractice !== usPractice;
+  const retainedAnswers = scopeChanged ? 0 : history.length;
   useEffect(() => {
     // Do not carry an old answer or Back target across a market switch.
-    if (qcScope || (previousScope.current.actorKey === actorKey && previousScope.current.usPractice === usPractice)) return;
+    if (qcScope || !scopeChanged) return;
     previousScope.current = { actorKey, usPractice };
     setHistory([]);
+    setTrialDone(false);
+    resetAnalyticsTracking();
     setUsedIds(new Set());
     clearForwardNavigation();
     observedPages.current.clear();
     setActivityTracking(null);
-  }, [actorKey, usPractice, clearForwardNavigation, qcScope]);
+  }, [actorKey, usPractice, clearForwardNavigation, qcScope, scopeChanged, resetAnalyticsTracking]);
+
   const questionTracking = (current as (DBQuestion & { activityTracking?: AssessmentActivityCapability }) | null)?.activityTracking;
   const ownsActivityItem = Boolean(questionTracking?.tracking);
   useEffect(() => { setActivityTracking(questionTracking?.tracking ? questionTracking : null); }, [questionTracking]);
@@ -486,14 +499,6 @@ export function useQuizSession({
     setShowSteps(next);
   }, [confirmed, current, ownsActivityItem, observe, showSteps]);
   const analyticsMutation = trpc.funnelAnalytics.track.useMutation();
-  const analyticsStartedRef = useRef(false);
-  const analyticsCompletedRef = useRef(false);
-
-  const resetAnalyticsTracking = useCallback(() => {
-    analyticsStartedRef.current = false;
-    analyticsCompletedRef.current = false;
-  }, []);
-
   const trackQuizCompleted = useCallback((
     completedHistory: HistoryEntry[],
     completionReason: "session_limit" | "preview_gate" | "pool_exhausted",
@@ -539,9 +544,8 @@ export function useQuizSession({
 
   // ── Derived ────────────────────────────────────────────────────────────────
   const { correctCount, wrongCount } = summarizeHistory(history);
-  // Request sizing: quick10 is always 10; the free preview is always fixed at
-  // DEFAULT_SESSION_SIZE (so the counter/limit shown to a locked user can never
-  // disagree with the actual paywall); paid users get their configured setting.
+  // Request up to the full fixed preview even if the available sample is smaller.
+  // Preview display and completion use the actual first draw below.
   const configuredSessionSize =
     revisionFocus === "fresh" && trialUnlocked ? 1 :
     quizMode === "quick10"
@@ -639,7 +643,8 @@ export function useQuizSession({
   const [questionStatus, setQuestionStatus] = useState<"loading" | "error" | "empty" | undefined>(freeCourse ? undefined : "loading");
   const [questionError, setQuestionError] = useState("");
   const [availableQuestionCount, setAvailableQuestionCount] = useState(allQuestions.length);
-  const visited = useMemo(() => new Set<number>(), [usPractice]);
+  // A provisional draw must not exclude an item from the signed learner’s first page.
+  const visited = useMemo(() => new Set<number>(), [usPractice, qcScope ? undefined : actorKey]);
   // An unfilled QC replacement inherits only evidence of a drain for the
   // same configuration, never the retired queue or its rows.
   const drainedQcGeneration = useRef<number | null>(null);
@@ -687,12 +692,17 @@ export function useQuizSession({
   const seen = useMemo(() => ["standard", "quick10"].includes(quizMode) ? visited : new Set<number>(), [practiceQueueGeneration, quizMode, freeCourse, visited]);
   const activePracticeQueueGeneration = useRef(practiceQueueGeneration);
   activePracticeQueueGeneration.current = practiceQueueGeneration;
-  const [initialMissedTotal, setInitialMissedTotal] = useState<{ generation: number; total: number } | null>(null);
   // Review runs to exhaustion. Keep its first eligible total, not the badge or
   // a later page's shrinking latest-miss count, and never reuse a retired total.
+  const [initialMissedTotal, setInitialMissedTotal] = useState<{ generation: number; total: number } | null>(null);
+  // Regional filtering and previously seen IDs can shorten a fixed preview.
+  // Keep the first drawable count for this round, independent of later refills.
+  const [previewSize, setPreviewSize] = useState<{ generation: number; total: number } | null>(null);
   const sessionSize = quizMode === "missed" && trialUnlocked && !freeCourse
     ? (initialMissedTotal?.generation === practiceQueueGeneration ? initialMissedTotal.total : 0)
-    : configuredSessionSize;
+    : !trialUnlocked && quizMode === "standard" && previewSize?.generation === practiceQueueGeneration
+      ? Math.min(configuredSessionSize, previewSize.total)
+      : configuredSessionSize;
   const queue = useMemo(() => freeCourse || qcPaused ? null : new PracticeQueue<DBQuestion>(async excludeIds => {
     if (qcScope && !qcScope.isCurrent()) throw new Error("L’accès au cours a changé.");
     const page = await withPracticeQuestionTimeout(fetchRef.current({ bankKey: examType, module: selectedModule ?? undefined, topic: selectedTopic ?? undefined, calcOnly,
@@ -757,6 +767,13 @@ export function useQuizSession({
       const next = await queue.take(pool => qcScope && (!qcScope.isCurrent() || queue !== activeQueue.current) ? null : getAdaptiveNext(history, pool, trialUnlocked));
       if (!shouldApplyPracticeQueueResult(queue, activeQueue.current) || (qcScope && !qcScope.isCurrent())) return;
       if (qcScope) drainedQcGeneration.current = null; // This live queue now has its own result.
+      if (next && !qcScope && quizMode === "standard" && queue.locked && queue.total > 0) {
+        // The server counts before exclusions. An exhausted first page also
+        // tells us exactly how many questions remain after a partial restart.
+        const total = queue.exhausted ? Math.min(queue.total, retainedAnswers + queue.size + 1) : queue.total;
+        setPreviewSize(previous => previous?.generation === practiceQueueGeneration
+          ? previous : { generation: practiceQueueGeneration, total });
+      }
       setAvailableQuestionCount(queue.total);
       setCurrent(next);
       clearUI();
@@ -774,7 +791,7 @@ export function useQuizSession({
       setQuestionError(error instanceof Error ? error.message : "Questions could not be loaded.");
       setQuestionStatus("error");
     } finally { if (fetching.current === queue) fetching.current = null; }
-  }, [queue, history, trialUnlocked, clearUI, trackQuizCompleted, clearForwardNavigation, observeAcknowledgedFinish, qcScope]);
+  }, [queue, history, retainedAnswers, trialUnlocked, quizMode, practiceQueueGeneration, clearUI, trackQuizCompleted, clearForwardNavigation, observeAcknowledgedFinish, qcScope]);
   const requestNextRef = useRef(requestNext);
   requestNextRef.current = requestNext;
   const lastSetup = useRef<number | null>(null);
@@ -924,7 +941,7 @@ export function useQuizSession({
     }
 
     // Free (locked) users are capped at the free preview in every mode except
-    // quick10 (which self-limits at 10). sessionSize is clamped to 15 for them.
+    // quick10 (which self-limits at 10). sessionSize never exceeds 15 for them.
     if (!trialUnlocked && quizMode !== "quick10" && history.length >= sessionSize) {
       observeAcknowledgedFinish();
       trackQuizCompleted(history, "preview_gate");
