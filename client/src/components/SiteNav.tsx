@@ -10,7 +10,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useSearch } from "wouter";
 import {
   BookOpen, ChevronDown, CircleUserRound, FileCheck2, FlaskConical, Gamepad2,
-  Gauge, GraduationCap, LayoutDashboard, Menu, MessageCircleQuestion,
+  Gauge, GraduationCap, LayoutDashboard, Menu,
   NotebookTabs, ShieldCheck, Sigma, Sparkles, Waves, X, Zap,
 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
@@ -306,6 +306,10 @@ export default function SiteNav({
 }: SiteNavProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuTrigger = useRef<HTMLButtonElement>(null);
+  const menuDialog = useRef<HTMLDivElement>(null);
+  const menuClose = useRef<HTMLButtonElement>(null);
+  const globalNav = useRef<HTMLElement>(null);
+  const restoreDesktopFocus = useRef(false);
   const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
   const toolsContainer = useRef<HTMLDivElement>(null);
   const toolsTrigger = useRef<HTMLButtonElement>(null);
@@ -430,13 +434,71 @@ export default function SiteNav({
   }, [mobileToolsOpen]);
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    if (!menuOpen) {
+      if (restoreDesktopFocus.current) {
+        restoreDesktopFocus.current = false;
+        globalNav.current?.querySelector<HTMLElement>(".echelon-brand")?.focus();
+      }
+      return;
+    }
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const dialog = menuDialog.current;
+    if (!dialog) return () => { document.body.style.overflow = previousOverflow; };
+    const focusable = () => Array.from(dialog.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]'
+    )).filter(element => element.tabIndex >= 0 && !element.closest('[inert]') &&
+      element.getClientRects().length > 0 && getComputedStyle(element).visibility !== "hidden");
+    menuClose.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setMenuOpen(false);
+        requestAnimationFrame(() => menuTrigger.current?.focus());
+      } else if (event.key === "Tab") {
+        const controls = focusable();
+        const first = controls[0] ?? dialog;
+        const last = controls[controls.length - 1] ?? dialog;
+        if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    const onFocusIn = (event: FocusEvent) => {
+      if (!dialog.contains(event.target as Node)) (focusable()[0] ?? dialog).focus();
+    };
+    const isDesktopLayout = () => {
+      const desktopLinks = globalNav.current?.querySelector<HTMLElement>(".echelon-desktop-links");
+      return !!desktopLinks && getComputedStyle(desktopLinks).display !== "none";
+    };
+    let wasDesktop = isDesktopLayout();
+    const onResize = () => {
+      const isDesktop = isDesktopLayout();
+      const enteredDesktop = !wasDesktop && isDesktop;
+      wasDesktop = isDesktop;
+      if (enteredDesktop) {
+        restoreDesktopFocus.current = true;
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("focusin", onFocusIn);
+    window.addEventListener("resize", onResize);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("focusin", onFocusIn);
+      window.removeEventListener("resize", onResize);
+    };
   }, [menuOpen]);
 
   return (
     <header className={`echelon-site-header${learningMode ? " is-learning" : ""}`}>
-      <nav className="echelon-global-nav" aria-label={fr ? "Navigation principale" : "Global navigation"}>
+      <nav ref={globalNav} inert={menuOpen} className="echelon-global-nav" aria-label={fr ? "Navigation principale" : "Global navigation"}>
         <SiteHomeLink currentPath={currentPath} search={search} className="echelon-brand" aria-label={t("Echelon Institute home")}>
           <img src={ECHELON_LOGO_URL} alt="Echelon Institute logo" width={42} height={40} />
           <span className="echelon-brand-copy">
@@ -480,7 +542,7 @@ export default function SiteNav({
             <CircleUserRound size={17} aria-hidden="true" />
             <span>{t(isSignedIn ? "My account" : "Sign in")}</span>
           </Link>
-          <button type="button" className="echelon-menu-button" ref={menuTrigger} onClick={() => setMenuOpen((value) => !value)} onKeyDown={(event) => { if (event.key === "Escape") setMenuOpen(false); }} aria-expanded={menuOpen} aria-label={t(menuOpen ? "Close navigation menu" : "Open navigation menu")}>
+          <button type="button" className="echelon-menu-button" ref={menuTrigger} onClick={() => { if (menuOpen) { setMenuOpen(false); requestAnimationFrame(() => menuTrigger.current?.focus()); } else setMenuOpen(true); }} aria-expanded={menuOpen} aria-haspopup="dialog" aria-controls={menuOpen ? "echelon-mobile-navigation" : undefined} aria-label={t(menuOpen ? "Close navigation menu" : "Open navigation menu")}>
             {menuOpen ? <X size={21} /> : <Menu size={21} />}
           </button>
         </div>
@@ -565,11 +627,11 @@ export default function SiteNav({
 
       {menuOpen && (
         <>
-          <button type="button" className="echelon-menu-backdrop" tabIndex={-1} onClick={() => { setMenuOpen(false); menuTrigger.current?.focus(); }} aria-label={t("Close navigation menu")} />
-          <div className="echelon-mobile-menu" onKeyDown={event => { if (event.key === "Escape") { setMenuOpen(false); menuTrigger.current?.focus(); } }} onClickCapture={(event) => { if ((event.target as Element).closest("a")) setMenuOpen(false); }}>
+          <button type="button" className="echelon-menu-backdrop" tabIndex={-1} aria-hidden="true" onClick={() => { setMenuOpen(false); requestAnimationFrame(() => menuTrigger.current?.focus()); }} />
+          <div id="echelon-mobile-navigation" ref={menuDialog} className="echelon-mobile-menu" role="dialog" aria-modal="true" aria-label={t("Explore Echelon")} tabIndex={-1} onClickCapture={(event) => { if ((event.target as Element).closest("a")) setMenuOpen(false); }}>
             <div className="echelon-mobile-menu-heading">
               <div><strong>{t("Explore Echelon")}</strong><span>{t("Everything you need, in one place.")}</span></div>
-              <MessageCircleQuestion size={20} aria-hidden="true" />
+              <button ref={menuClose} type="button" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 40, height: 40, border: 0, background: "transparent", color: "inherit", cursor: "pointer" }} aria-label={t("Close navigation menu")} onClick={() => { setMenuOpen(false); requestAnimationFrame(() => menuTrigger.current?.focus()); }}><X size={20} aria-hidden="true" /></button>
             </div>
             <div className="echelon-mobile-links">
               {primaryLinks.filter(item => item.href !== "/us" && ((!isEmployerRoute && showCoursesMenu) || item.href !== "/#courses")).map((item) => (

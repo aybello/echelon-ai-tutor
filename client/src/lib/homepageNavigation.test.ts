@@ -50,7 +50,9 @@ function desktop(html: string) {
   return html.split('<div class="echelon-desktop-links">')[1].split('<div class="echelon-nav-actions">')[0];
 }
 function mobile(html: string) {
-  return html.split('<div class="echelon-mobile-menu"')[1];
+  const dialog = /<div\b[^>]*\bid="echelon-mobile-navigation"[^>]*>/.exec(html);
+  expect(dialog, "mobile navigation dialog should be rendered").not.toBeNull();
+  return html.slice(dialog!.index + dialog![0].length);
 }
 function labelsInOrder(html: string, labels: string[]) {
   let index = -1;
