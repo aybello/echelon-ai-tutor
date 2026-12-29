@@ -66,6 +66,9 @@ export const DATA_EXPLORER_EXCLUDED_TABLES = [
   "acquisition_spend", "exam_outcome_reviews",
   "recruitment_invitation_delivery",
   "mock_handoffs",
+  // Study-save receipts contain operation hashes and replay payloads. They are
+  // application-only idempotency records, never a generic admin dataset.
+  "study_save_receipts",
 ] as const;
 
 /**

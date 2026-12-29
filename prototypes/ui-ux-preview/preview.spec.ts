@@ -761,6 +761,8 @@ test("admin spend editing locks its currency and dates, cancels safely and reset
   await expect(page.getByLabel("Sales period")).toBeEnabled();
   await page.locator(".fi-header").getByRole("button", {name:"USD",exact:true}).click();
   await expect(detail.locator("select")).toHaveValue("");
+  // Currency keys remount FounderPanel, resetting its disclosure to closed.
+  await detail.locator(":scope > summary").click();
   await detail.locator("select").selectOption("US-TX");
   await page.getByLabel("Sales period").selectOption("7");
   await expect(detail.locator("select")).toHaveValue("");

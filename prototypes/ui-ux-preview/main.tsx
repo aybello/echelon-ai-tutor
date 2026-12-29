@@ -1,7 +1,6 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { observable } from "@trpc/server/observable";
 import { Router, useLocation } from "wouter";
 import { useHashLocation } from "wouter/use-hash-location";
 import { trpc } from "@/lib/trpc";
@@ -32,7 +31,8 @@ import Admin from "@/pages/Admin";
 import Account from "@/pages/Account";
 import FormulasWater1 from "@/pages/FormulasWater1";
 import FlashcardShell from "@/components/FlashcardShell";
-import { course, practiceQuestions, previewResult, resetPreviewCourse } from "./fixtures";
+import { course, practiceQuestions, resetPreviewCourse } from "./fixtures";
+import { createAppTrpcLinks } from "./trpcLinksFixture";
 import "@/index.css";
 import "./preview.css";
 import "./restoration-fonts.css";
@@ -46,13 +46,7 @@ new MutationObserver(localizePreviewImages).observe(document.documentElement,{ch
 // isolated even if it is served on an application origin or downloaded offline.
 window.fetch = async () => new Response("Preview only. Network requests are disabled.", { status: 403 });
 const queryClient = new QueryClient({defaultOptions:{ queries:{ retry:false } }});
-const client = trpc.createClient({links:[() => ({op}) => observable(observer => {
-  const timer = setTimeout(() => { try {
-    if (op.type === "mutation" && !["ceu.save", "quiz.logAttempt", "flashcard.updateProgress", "exam.startMock"].includes(op.path)) throw new Error("Preview only. External actions are disabled.");
-    observer.next({result:{data:previewResult(op.path,op.input)}}); observer.complete();
-  } catch(error) { observer.error(error as any); } }, 90);
-  return () => clearTimeout(timer);
-})]});
+const client = trpc.createClient({links:createAppTrpcLinks()});
 const questions = practiceQuestions.map(question => ({...question, isCalc:false}));
 function PracticePreview() {
   const quiz = useQuizSession({ examType:"class1-water",allQuestions:questions, freeCourse:true,freeTutorPreview:true });
@@ -75,6 +69,7 @@ function scrollPreviewSection(id: string) {
 }
 function Preview() {
   const [path,navigate] = useLocation();
+  const [ceuEpoch, setCeuEpoch] = useState(0);
   const view = path.split("?")[0];
   const equipment = view.startsWith("/equipment-lab/") ? findEquipment(view.slice("/equipment-lab/".length)) : undefined;
   useEffect(() => { window.scrollTo(0, 0); }, [view]);
@@ -134,7 +129,7 @@ function Preview() {
     :view === "/flashcards" ? <FlashcardShell questions={questions} examName="Class 1 Water Treatment" examType="class1-water" backPath="/class1-water" modules={["Coagulation & Flocculation", "Sedimentation"]} />
     :view === "/continuing-education-demo" ? <CeuOperatorLessonDemo />
     :view === "/continuing-education" ? <ContinuingEducation />
-    :view.startsWith("/continuing-education/") ? <><div className="preview-ceu-tools"><button onClick={() => { resetPreviewCourse(); void queryClient.invalidateQueries(); }}>Preview final exam with completed sample modules</button></div><ContinuingEducationCourse /></>
+    :view.startsWith("/continuing-education/") ? <><div className="preview-ceu-tools"><button onClick={() => { resetPreviewCourse(); setCeuEpoch(epoch => epoch + 1); }}>Preview final exam with completed sample modules</button></div><ContinuingEducationCourse key={ceuEpoch} /></>
     :view === "/mock" ? <MockExamShell title="Class 1 Water · Mock exam preview" badge="ONTARIO CLASS 1" examQuestions={10} examDuration={3600} passThreshold={.7} moduleTargets={{"Coagulation & Flocculation":10}} moduleColors={{"Coagulation & Flocculation":{bg:"#eff6ff",color:"#1d4ed8"}}} productKey="class1-water" currentPath="/class1-water-exam" practicePath="/class1-water" practiceLabel="Return to practice" freeAccess />
     :<PracticePreview />}</ErrorBoundary>
   </>;

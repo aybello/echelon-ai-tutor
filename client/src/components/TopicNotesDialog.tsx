@@ -86,6 +86,9 @@ export default function TopicNotesDialog({ courseLabel, position, onDismiss, ret
     element.showModal();
     region.scrollTop = lastScroll.current;
     return () => {
+      // Capture synchronously: a programmatic or just-finished scroll may not
+      // have dispatched its event before identity verification closes the modal.
+      lastScroll.current = region.scrollTop;
       element.close();
       returnFocus.current?.focus({ preventScroll: true });
     };
@@ -109,7 +112,7 @@ export default function TopicNotesDialog({ courseLabel, position, onDismiss, ret
         </button>
       </div>
       <div ref={body} className="quiz-notes-body" tabIndex={0}
-        onScroll={event => { if (!suspended) lastScroll.current = event.currentTarget.scrollTop; }} role="region" aria-label={t("notes.topicsAria")}>
+        onScroll={event => { if (!suspended && dialog.current?.open) lastScroll.current = event.currentTarget.scrollTop; }} role="region" aria-label={t("notes.topicsAria")}>
         {children}
       </div>
     </dialog>

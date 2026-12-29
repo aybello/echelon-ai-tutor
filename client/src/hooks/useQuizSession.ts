@@ -929,8 +929,10 @@ export function useQuizSession({
   view.current = { hasQuestion: !!current, questionStatus };
   useEffect(() => {
     if (!queue) return;
-    const resume = !!qcScope && lastSetup.current === practiceQueueGeneration &&
-      (!resumeContext || (resumeOwner.current?.ready && resumeOwner.current.context === resumeContext));
+    // Québec's credential boundary owns same-session rechecks. Resolving the
+    // generic save identity must not consume another first question or discard
+    // the retained presentation when that boundary verifies the same owner.
+    const resume = !!qcScope && lastSetup.current === practiceQueueGeneration;
     lastSetup.current = practiceQueueGeneration;
     activeQueue.current = queue;
     let cancelled = false;

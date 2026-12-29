@@ -177,22 +177,27 @@ describe("account tutor recovery", () => {
     })).rejects.toMatchObject({ code: "CONFLICT" });
   });
 
-  it("recovers an acknowledged session once without another provider call or increment", async () => {
+  it.each([false, true])("recovers a committed session once without another provider call or increment (lost acknowledgement: %s)", async lostAcknowledgement => {
     let receipt: unknown;
     const writeSession = vi.fn();
     const incrementProfile = vi.fn(async () => {});
+    const outsideIncrement = vi.fn(() => { throw new Error("Counter must be transactional"); });
     const db = {
       select: () => ({ from: () => ({ where: () => ({ limit: async () => receipt ? [receipt] : [] }) }) }),
-      transaction: async (write: (tx: unknown) => Promise<void>) => write({
-        insert: (table: unknown) => ({
-          values: async (row: unknown) => {
-            if (table === studySaveReceipts) receipt = row;
-            else if (table === aiChatSessions) writeSession(row);
-            else throw new Error("Unexpected insert");
-          },
-        }),
-      }),
-      update: () => ({ set: () => ({ where: incrementProfile }) }),
+      transaction: async (write: (tx: unknown) => Promise<void>) => {
+        await write({
+          insert: (table: unknown) => ({
+            values: async (row: unknown) => {
+              if (table === studySaveReceipts) receipt = row;
+              else if (table === aiChatSessions) writeSession(row);
+              else throw new Error("Unexpected insert");
+            },
+          }),
+          update: () => ({ set: () => ({ where: incrementProfile }) }),
+        });
+        if (lostAcknowledgement) throw new Error("Commit acknowledgement lost");
+      },
+      update: outsideIncrement,
     };
     vi.mocked(invokeLLM).mockClear();
     vi.mocked(getDb).mockResolvedValueOnce(db as never).mockResolvedValueOnce(db as never).mockResolvedValueOnce(db as never);
@@ -203,7 +208,54 @@ describe("account tutor recovery", () => {
     await expect(player.tutor.saveSession({ ...request, examType: "class1-water" })).rejects.toMatchObject({ code: "CONFLICT" });
     expect(writeSession).toHaveBeenCalledTimes(1);
     expect(incrementProfile).toHaveBeenCalledTimes(1);
+    expect(outsideIncrement).not.toHaveBeenCalled();
     expect(invokeLLM).toHaveBeenCalledTimes(1);
     expect(JSON.stringify(receipt)).not.toContain(messages[0].content);
+  });
+
+  it("rolls back the receipt and session when the profile counter fails, then safely retries", async () => {
+    let receipt: unknown;
+    let sessions: unknown[] = [];
+    let totalSessions = 0;
+    let failCounter = true;
+    const db = {
+      select: () => ({ from: () => ({ where: () => ({ limit: async () => receipt ? [receipt] : [] }) }) }),
+      transaction: async (write: (tx: unknown) => Promise<void>) => {
+        let pendingReceipt: unknown;
+        const pendingSessions: unknown[] = [];
+        let pendingCounter = 0;
+        await write({
+          insert: (table: unknown) => ({ values: async (row: unknown) => {
+            if (table === studySaveReceipts) pendingReceipt = row;
+            else if (table === aiChatSessions) pendingSessions.push(row);
+            else throw new Error("Unexpected insert");
+          } }),
+          update: () => ({ set: () => ({ where: async () => {
+            if (failCounter) throw new Error("Synthetic profile counter failure");
+            pendingCounter += 1;
+          } }) }),
+        });
+        receipt = pendingReceipt;
+        sessions = [...sessions, ...pendingSessions];
+        totalSessions += pendingCounter;
+      },
+      update: () => { throw new Error("Counter must be transactional"); },
+    };
+    vi.mocked(getDb).mockResolvedValueOnce(db as never).mockResolvedValueOnce(db as never).mockResolvedValueOnce(db as never);
+    const player = appRouter.createCaller(createAuthContext(12));
+    const request = { examType: "oit", expectedOwner: "user:12", operationId: randomUUID(), sessionStartMs: 1, messages };
+    expect(await player.tutor.saveSession(request)).toEqual({ saved: false });
+    expect(receipt).toBeUndefined();
+    expect(sessions).toHaveLength(0);
+    expect(totalSessions).toBe(0);
+    failCounter = false;
+    expect(await player.tutor.saveSession(request)).toEqual({
+      saved: true,
+      summary: "The learner reviewed chlorine residual and contact time calculations.",
+    });
+    expect(await player.tutor.saveSession(request)).toEqual({ saved: true });
+    expect(receipt).toBeDefined();
+    expect(sessions).toHaveLength(1);
+    expect(totalSessions).toBe(1);
   });
 });

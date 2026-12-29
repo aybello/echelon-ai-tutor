@@ -195,7 +195,7 @@ describe("Quick 10 account checks", () => {
       await page.getByRole("button", { name: /Read topic notes/ }).click();
       const body = page.locator(".quiz-notes-body");
       await body.getByText("Step 19", { exact: true }).waitFor();
-      await body.evaluate(el => { el.scrollTop = 345; });
+      await body.evaluate(el => { el.scrollTop = 345; el.dispatchEvent(new Event("scroll", { bubbles: true })); });
       await page.waitForFunction(() => document.querySelector(".quiz-notes-body")?.scrollTop === 345);
       const before = await calls(page);
       await interrupt(page);

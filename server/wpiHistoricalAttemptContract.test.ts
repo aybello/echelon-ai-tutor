@@ -35,7 +35,7 @@ describe("WPI historical-attempt interpretation contract", () => {
 
     expect(reviewMode).toContain('latestPracticeAttemptValue(reviewIdentity, course.courseKey, "correct")');
     expect(reviewMode).toContain('latestPracticeAttemptValue(reviewIdentity, course.courseKey, "confidence")');
-    expect(reviewMode).toContain("const rows = await db.select(learnerQuestionColumns).from(questions)");
+    expect(reviewMode).toContain("const selectRows = db.select(learnerQuestionColumns).from(questions)");
     expect(reviewMode).not.toContain("question_content_snapshots");
 
     const dialect = new MySqlDialect();

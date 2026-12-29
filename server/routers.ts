@@ -1679,20 +1679,31 @@ export const appRouter = router({
           if (receipt) {
             const result = await commitStudySave(db, receipt, async tx => {
               await tx.insert(aiChatSessions).values(session);
+              // The receipt must cover the profile counter too. A lost commit
+              // acknowledgement replays this transaction, not a later write.
+              if (resolvedUserId) {
+                await tx.update(studentProfiles)
+                  .set({ totalSessions: sql`${studentProfiles.totalSessions} + 1` })
+                  .where(eq(studentProfiles.userId, resolvedUserId));
+              } else if (resolvedEmail) {
+                await tx.update(studentProfiles)
+                  .set({ totalSessions: sql`${studentProfiles.totalSessions} + 1` })
+                  .where(eq(studentProfiles.studentEmail, resolvedEmail));
+              }
             });
             if (result.replay) return { saved: true };
           } else {
             await db.insert(aiChatSessions).values(session);
           }
 
-          // Increment totalSessions on the student profile (OAuth users only — OTP profiles use email)
-          if (resolvedUserId) {
+          // Legacy requests have no receipt; preserve their existing behavior.
+          if (!receipt && resolvedUserId) {
             await db
               .update(studentProfiles)
               .set({ totalSessions: sql`${studentProfiles.totalSessions} + 1` })
               .where(eq(studentProfiles.userId, resolvedUserId))
               .catch((err) => { console.error("[session] profile update failed:", err); }); // non-fatal
-          } else if (resolvedEmail) {
+          } else if (!receipt && resolvedEmail) {
             await db
               .update(studentProfiles)
               .set({ totalSessions: sql`${studentProfiles.totalSessions} + 1` })
