@@ -1,7 +1,19 @@
+import { simulateTabReturn } from "../../../e2e/fixtures/visibility";
 import { existsSync } from "node:fs";
 import { chromium, type Browser, type Page } from "@playwright/test";
 import { build } from "esbuild";
-import { afterAll, beforeAll, expect, it } from "vitest";
+import { afterAll, beforeAll, expect, it, vi } from "vitest";
+import { parse } from "cookie";
+import {
+  ECHELON_SESSION_COOKIE, issueVerifiedEmailSessionCookie, readVerifiedEmailFromRequest,
+} from "../../../server/_core/emailSession";
+import { planFlexBulkOnboarding, type FlexBulkRowInput } from "../../../server/teams/flexBulkOnboardingService";
+
+// Only the session codec and pure planner run on the server side of this fixture.
+vi.mock("../../../server/_core/env", () => ({ ENV: { cookieSecret: "synthetic-manager-browser-test-only", isProduction: true } }));
+vi.mock("../../../server/_core/access", () => ({ normalizeEmail: (email: string) => email.trim().toLowerCase() }));
+vi.mock("../../../server/db", () => ({ getDb: () => { throw new Error("No database in this fixture"); } }));
+vi.mock("../../../server/email", () => ({ sendCoursePassInvitationEmail: () => { throw new Error("No delivery in this fixture"); } }));
 
 // Real mounted dashboard, React effects, tRPC providers, QueryClient and exact
 // application POST adapter. Only unrelated panels and the HTTP boundary are
@@ -41,10 +53,12 @@ beforeAll(async () => {
       import {trpc} from '@/lib/trpc';
       import {createAppTrpcLinks} from '@/lib/trpcLinks';
       import OrgDashboard from '@/pages/OrgDashboard';
+      import {FlexLicencePanel} from './client/src/components/FlexLicencePanel';
       import {Toaster,toast} from 'sonner';
       import TeamTrainingHours from '@/pages/TeamTrainingHours';
       import TrainingHours from '@/pages/TrainingHours';
-      const Screen = location.pathname === '/team/training-hours' ? TeamTrainingHours :
+      const Screen = location.pathname === '/__flex' ? () => <FlexLicencePanel orgId={7}/> :
+        location.pathname === '/team/training-hours' ? TeamTrainingHours :
         location.pathname === '/training-hours' ? TrainingHours : OrgDashboard;
       const queryClient=new QueryClient({defaultOptions:{queries:{retry:false}}});
       // Simulate unchanged ordinary auth hints and both old/current org caches.
@@ -83,14 +97,39 @@ beforeAll(async () => {
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
-async function fixture(run: (page: Page) => Promise<void>, target = href) {
-  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
+const canada = "https://echeloninstitute.ca";
+type Manager = "A" | "B";
+async function signManager(page: Page, owner: Manager) {
+  let token = "";
+  const response = {
+    cookie(name: string, value: string) {
+      if (name === ECHELON_SESSION_COOKIE) token = value;
+    },
+  };
+  await issueVerifiedEmailSessionCookie(response as Parameters<typeof issueVerifiedEmailSessionCookie>[0],
+    owner.toLowerCase() + "@example.test");
+  await page.context().addCookies([{
+    name: ECHELON_SESSION_COOKIE, value: token, url: canada + "/", httpOnly: true, secure: true, sameSite: "Lax",
+  }]);
+}
+
+async function fixture(run: (page: Page) => Promise<void>, target = href, signed?: Manager) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
+  const page = await context.newPage();
   page.setDefaultTimeout(5000);
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
   try {
-    await page.addInitScript(() => {
+    if (signed) await signManager(page, signed);
+    if (target === canada + "/__flex") {
+      await page.exposeFunction("flexPreview", (rows: FlexBulkRowInput[]) =>
+        planFlexBulkOnboarding(rows, [1, 2, 3].map(id => ({
+          id, courseKey: "class1-water", status: "unused", activationDeadline: new Date("2030-01-01"),
+        })) as Parameters<typeof planFlexBulkOnboarding>[1], new Date("2026-01-01")).preview);
+    }
+    await page.addInitScript(signed => {
       const w = window as any;
+      const request = window.fetch.bind(window);
       const state: any = w.returnFixture = {
         owner: "A", calls: [], holds: new Set(["usTeam.checkoutStatus"]),
         overview(owner: string, orgId: number) {
@@ -108,6 +147,9 @@ async function fixture(run: (page: Page) => Promise<void>, target = href) {
         data(path: string, input: any, owner: string) {
           const orgId = owner === "B" ? 8 : 7;
           if (path === "usTeam.checkoutStatus") return { state: "ready", orgId };
+          if (path === "teamFlex.listLicences") return [1, 2, 3].map(id => ({
+            id, courseKey: "class1-water", termMonths: 3, status: "unused", activationDeadline: "2030-01-01",
+          }));
           if (path === "org.getOrgOverview") return state.overview(owner, input?.orgId ?? orgId);
           if (path === "training.managerSummary") return {
             orgId: input.orgId, usTeam: input.orgId !== 9, orgName: "Utility " + input.orgId,
@@ -137,11 +179,14 @@ async function fixture(run: (page: Page) => Promise<void>, target = href) {
           return null;
         },
       };
-      w.fetch = (url: string, init: RequestInit = {}) => {
+      w.fetch = async (url: string, init: RequestInit = {}) => {
         const parsed = new URL(String(url), location.href);
         const paths = decodeURIComponent(parsed.pathname.split("/").pop()!).split(",");
         const payload = JSON.parse(String(init.body ?? parsed.searchParams.get("input") ?? "{}"));
-        const owner = state.owner;
+        // The signed variant uses the actual request cookie, never the page's
+        // mock owner. Latch its identity at dispatch even if the cookie changes.
+        const owner = signed ? await (await request(url, { ...init, signal: undefined })).text() : state.owner;
+        if (signed && owner !== "A" && owner !== "B") throw new Error("Invalid synthetic session");
         return Promise.all(paths.map((path, index) => new Promise((resolve, reject) => {
           const input = payload[index]?.json;
           const value = state.data(path, input, owner);
@@ -149,16 +194,26 @@ async function fixture(run: (page: Page) => Promise<void>, target = href) {
             signal: init.signal, resolve: (data = value) => resolve({ result: { data: { json: data } } }),
             reject: () => reject(new Error("Synthetic late error")) };
           state.calls.push(call);
-          if (!state.holds.has(path)) call.resolve();
+          if (path === "teamFlex.previewBulkOnboarding") void w.flexPreview(input.rows).then(call.resolve, call.reject);
+          else if (!state.holds.has(path)) call.resolve();
         }))).then(results => new Response(JSON.stringify(results), { status: 200, headers: { "Content-Type": "application/json" } }));
       };
+    }, !!signed);
+    await page.route("**/*", async route => {
+      const request = route.request();
+      const url = new URL(request.url());
+      if (url.origin !== new URL(target).origin) return route.abort();
+      if (request.isNavigationRequest()) return route.fulfill({ contentType: "text/html", body: html });
+      if (!signed || !url.pathname.startsWith("/api/trpc/")) return route.abort();
+      const cookies = parse((await request.headerValue("cookie")) ?? "");
+      const email = await readVerifiedEmailFromRequest({ cookies } as Parameters<typeof readVerifiedEmailFromRequest>[0]);
+      const actor = email === "a@example.test" ? "A" : email === "b@example.test" ? "B" : "";
+      return route.fulfill({ status: actor ? 200 : 401, contentType: "text/plain", body: actor });
     });
-    await page.route("**/*", route => route.request().isNavigationRequest() && route.request().url().startsWith(new URL(target).origin + "/")
-      ? route.fulfill({ contentType: "text/html", body: html }) : route.abort());
     await page.goto(target);
     await run(page);
     expect(errors).toEqual([]);
-  } finally { await page.close(); }
+  } finally { await context.close(); }
 }
 async function calls(page: Page, path: string, count: number) {
   await expect.poll(() => page.evaluate(path => (window as any).returnFixture.calls.filter((call: any) => call.path === path).length, path)).toBe(count);
@@ -646,3 +701,238 @@ it.each(["/training-hours", "/team/training-hours?orgId=9"])("recovery keeps inv
     expect(await dates.last().inputValue()).toBe(end);
   }, origin + path);
 }, 18000);
+
+it("isolates two signed Canadian manager contexts through a late assignment and account change", async () => {
+  const email = (page: Page) => page.getByPlaceholder("Operator work email");
+  const name = (page: Page) => page.getByPlaceholder("e.g. Sample Learner 3");
+  const firstCourse = (page: Page) => page.locator("#assign-course-class1-water");
+  const nextCourse = (page: Page) => page.locator("#assign-course-class2-water");
+  const open = (page: Page) => page.getByRole("button", { name: "Assign Seat", exact: true }).click();
+  const submit = (page: Page) => page.getByRole("button", { name: "Add Operator", exact: true }).click();
+  const noRetiredData = async (page: Page) => {
+    const visibleAndStored = await page.evaluate(() => JSON.stringify({
+      text: document.body.innerText,
+      controls: Array.from(document.querySelectorAll<HTMLInputElement>("input,textarea,select"),
+        el => [el.value, el.getAttribute("aria-label"), el.title]),
+      local: { ...localStorage }, session: { ...sessionStorage },
+      notifications: (window as any).returnToastHistory(),
+    }));
+    expect(visibleAndStored).not.toMatch(/a@example\.test|a-operator@example\.test|A owned organization|A private operator|Retired Candidate|retired-seat@example\.test|Cached A/);
+  };
+  // Each fixture creates its own browser context and cookie jar.
+  await fixture(async first => {
+    await fixture(async other => {
+      expect(first.context()).not.toBe(other.context());
+      for (const [page, owner] of [[first, "A"], [other, "B"]] as const) {
+        await page.getByRole("heading", { name: owner + " owned organization", exact: true }).waitFor();
+        await page.getByText(owner + " private operator", { exact: true }).waitFor();
+        expect(await page.evaluate(() => document.cookie)).not.toContain(ECHELON_SESSION_COOKIE);
+        await page.evaluate(path => { (window as any).returnFixture.holds.add(path); }, assignmentPath);
+        await open(page);
+      }
+      await email(other).fill("independent-seat@example.test");
+      await nextCourse(other).click();
+      await email(first).fill("retired-seat@example.test");
+      await name(first).fill("Retired Candidate");
+      await firstCourse(first).click();
+      await submit(first);
+      expect((await mutationEvidence(first, assignmentPath, 1))[0]).toMatchObject({
+        owner: "A", input: { orgId: 7, expectedActorEmail: "a@example.test",
+          email: "retired-seat@example.test", courseKeys: ["class1-water"] },
+      });
+
+      // Change only the first cookie jar. A second tab in that context emits
+      // an actual cross-tab storage event while the A response remains held.
+      const signIn = await first.context().newPage();
+      try {
+        await signIn.route("**/*", route => route.request().url() === canada + "/__sign-in"
+          ? route.fulfill({ contentType: "text/html", body: "<title>Synthetic sign-in</title>" }) : route.abort());
+        await signIn.goto(canada + "/__sign-in");
+        await signManager(signIn, "B");
+        await signIn.evaluate(() => localStorage.setItem("echelon.identity-change.event", "c".repeat(32)));
+        await first.getByRole("heading", { name: "B owned organization", exact: true }).waitFor();
+        await first.getByText("B private operator", { exact: true }).waitFor();
+      } finally { await signIn.close(); }
+
+      await noRetiredData(first);
+      await open(first);
+      expect(await email(first).inputValue()).toBe("");
+      expect(await name(first).inputValue()).toBe("");
+      expect(await firstCourse(first).isChecked()).toBe(false);
+      await settle(first, assignmentPath, 0, false, { email: "retired-seat@example.test", enrollment: { status: "sent" } });
+      await noRetiredData(first);
+      await noRetiredData(other);
+      expect(await other.evaluate(() => localStorage.getItem("echelon.identity-change.event"))).toBeNull();
+      expect(await email(first).inputValue()).toBe("");
+      expect(await email(other).inputValue()).toBe("independent-seat@example.test");
+      expect(await nextCourse(other).isChecked()).toBe(true);
+      expect(await firstCourse(other).isChecked()).toBe(false);
+      await calls(other, assignmentPath, 0);
+
+      // Each signed B context remains usable and can only submit its own draft.
+      await email(first).fill("fresh-seat@example.test");
+      await nextCourse(first).click();
+      for (const [page, recipient, count] of [[first, "fresh-seat@example.test", 2], [other, "independent-seat@example.test", 1]] as const) {
+        await submit(page);
+        expect((await mutationEvidence(page, assignmentPath, count)).at(-1)).toMatchObject({
+          owner: "B", input: { orgId: 8, expectedActorEmail: "b@example.test", email: recipient, courseKeys: ["class2-water"] },
+        });
+        await settle(page, assignmentPath, count - 1, false, { email: recipient, enrollment: { status: "sent" } });
+        await page.getByRole("dialog").waitFor({ state: "detached" });
+        await noRetiredData(page);
+      }
+    }, canada + "/team", "B");
+  }, canada + "/team", "A");
+}, 40000);
+
+it("blocks stale Flex sends after a header-only paste, malformed address and duplicate replacement", async () => {
+  await fixture(async page => {
+    await page.getByRole("button", { name: "Bulk onboard", exact: true }).click();
+    const dialog = page.getByRole("dialog");
+    const validate = dialog.getByRole("button", { name: "Validate cohort", exact: true });
+    const send = dialog.getByRole("button", { name: /^Send \d+ invitations$/ });
+    const paste = async (rows: string) => {
+      await dialog.locator("textarea").fill(rows);
+      expect(await send.isDisabled()).toBe(true);
+      await dialog.getByRole("button", { name: "Import pasted rows" }).click();
+    };
+    await paste("prior@example.test,class1-water");
+    await validate.click();
+    await dialog.getByText("1 rows ready", { exact: true }).waitFor();
+    expect(await send.isEnabled()).toBe(true);
+    await paste("Operator Email,Course");
+    expect(await send.isDisabled()).toBe(true);
+    expect(await validate.isDisabled()).toBe(true);
+    expect(await dialog.locator('input[type="email"]').count()).toBe(0);
+
+    const recipients = ["email-first@example.test", "broken-address", "EMAIL-FIRST@example.test"];
+    await paste(["Email,Course", ...recipients.map(email => email + ",class1-water")].join("\n"));
+    await validate.click();
+    await dialog.getByText("Enter a valid operator email.", { exact: true }).waitFor();
+    await dialog.getByText("This operator and course appear more than once in the cohort.", { exact: true }).waitFor();
+    expect(await send.isDisabled()).toBe(true);
+    const previews = await mutationEvidence(page, "teamFlex.previewBulkOnboarding", 2);
+    expect(previews[1].input.rows.map((row: FlexBulkRowInput) => row.operatorEmail)).toEqual(recipients);
+    expect(await dialog.locator('input[type="email"]').evaluateAll(inputs => inputs.map(el => (el as HTMLInputElement).value)))
+      .toEqual(recipients);
+    await calls(page, "teamFlex.bulkInviteLicences", 0);
+  }, canada + "/__flex");
+}, 20000);
+
+async function returnToPrivateForm(page: Page, path: string) {
+  const target = page.url();
+  await page.goto("about:blank");
+  await page.goBack();
+  expect(page.url()).toBe(target);
+  await page.goForward();
+  expect(page.url()).toBe("about:blank");
+  await page.goBack();
+  expect(page.url()).toBe(target);
+  await calls(page, path, 0);
+}
+
+it("distinguishes an invalid signature and denied access from transport failures", async () => {
+  await fixture(async page => {
+    const name = page.getByLabel("Your full name");
+    const checked = page.getByRole("checkbox");
+    const sign = page.getByRole("button", { name: "Sign and freeze this record" });
+    const alert = page.locator(".attest-form [role=alert]");
+    await name.fill(" x ");
+    await checked.check();
+    expect(await sign.isDisabled()).toBe(true);
+    expect(await alert.innerText()).toContain("Your full name must be between 2 and 200 characters");
+    await calls(page, "training.attest", 0);
+    await name.fill("Fixture Supervisor");
+    await checked.check();
+    await page.evaluate(() => {
+      const request = window.fetch;
+      window.fetch = (url, init) => String(url).includes("training.attest")
+        ? Promise.resolve(Response.json([{ error: { json: { code: -32003, message: "Forbidden",
+          data: { code: "FORBIDDEN", httpStatus: 403, path: "training.attest" } } } }], { status: 403 }))
+        : request(url, init);
+    });
+    await sign.click();
+    await alert.waitFor();
+    expect(await alert.innerText()).toContain("Check your team access");
+    expect(await checked.isChecked()).toBe(false);
+    expect(await page.getByRole("button", { name: "Retry signature" }).count()).toBe(0);
+  }, canada + "/team/training-hours?orgId=9");
+});
+
+it.each([7, 9])("keeps the same signature on retry after a lost response in team %i", async orgId => {
+  const path = "training.attest";
+  await fixture(async page => {
+    const name = page.getByLabel("Your full name");
+    await name.fill("Fixture Supervisor");
+    const checked = page.getByRole("checkbox");
+    await checked.check();
+    await page.evaluate(path => { (window as any).returnFixture.holds.add(path); }, path);
+    const sign = page.getByRole("button", { name: "Sign and freeze this record" });
+    await sign.evaluate((button: HTMLButtonElement) => { button.click(); button.click(); });
+    await calls(page, path, 1);
+    const [original] = await mutationEvidence(page, path, 1);
+    expect(original.input).toMatchObject({ orgId, signedByName: "Fixture Supervisor", reviewVersion: "b".repeat(64) });
+    expect(original.input.requestId).toMatch(/^[0-9a-f-]{36}$/);
+    await simulateTabReturn(page);
+    await calls(page, path, 1);
+    await page.context().setOffline(true);
+    await settle(page, path, 0, true);
+    const alert = page.locator(".attest-form [role=alert]");
+    await alert.waitFor();
+    expect(await alert.innerText()).toContain("could not confirm");
+    expect(await name.inputValue()).toBe("Fixture Supervisor");
+    expect(await checked.isChecked()).toBe(true);
+    await page.context().setOffline(false);
+    await page.getByRole("button", { name: "Retry signature" }).click();
+    await calls(page, path, 2);
+    expect((await mutationEvidence(page, path, 2))[1].input).toEqual(original.input);
+    await settle(page, path, 1, false, { reportId: original.input.requestId });
+    await expect.poll(() => checked.isChecked()).toBe(false);
+    expect(await alert.count()).toBe(0);
+    await calls(page, path, 2);
+    await page.reload();
+    await name.waitFor();
+    await returnToPrivateForm(page, path);
+    await name.waitFor();
+    expect(await checked.isChecked()).toBe(false);
+    expect(await name.inputValue()).toBe("");
+    await calls(page, path, 0);
+  }, (orgId === 9 ? canada : origin) + "/team/training-hours?orgId=" + orgId);
+});
+
+it("requires fresh inventory after a dropped Flex reply and never sends twice", async () => {
+  const path = "teamFlex.bulkInviteLicences";
+  await fixture(async page => {
+    const open = page.getByRole("button", { name: "Bulk onboard", exact: true });
+    await open.click();
+    const dialog = page.getByRole("dialog");
+    const validate = dialog.getByRole("button", { name: "Validate cohort", exact: true });
+    await dialog.locator("textarea").fill("invitee@example.test,class1-water");
+    await dialog.getByRole("button", { name: "Import pasted rows" }).click();
+    await validate.click();
+    await dialog.getByText("1 rows ready", { exact: true }).waitFor();
+    await page.evaluate(path => { (window as any).returnFixture.holds.add(path); }, path);
+    const send = dialog.getByRole("button", { name: /^Send \d+ invitations$/ });
+    await send.evaluate((button: HTMLButtonElement) => { button.click(); button.click(); });
+    await calls(page, path, 1);
+    await simulateTabReturn(page);
+    await calls(page, path, 1);
+    await page.context().setOffline(true);
+    await settle(page, path, 0, true);
+    await dialog.getByText(/Delivery unconfirmed/).waitFor();
+    expect(await send.isDisabled()).toBe(true);
+    await page.context().setOffline(false);
+    expect(await dialog.locator('input[type="email"]').inputValue()).toBe("invitee@example.test");
+    await validate.click();
+    await calls(page, "teamFlex.previewBulkOnboarding", 2);
+    await dialog.getByText("1 rows ready", { exact: true }).waitFor();
+    await calls(page, path, 1);
+    await page.reload();
+    await open.waitFor();
+    await returnToPrivateForm(page, path);
+    await open.waitFor();
+    await calls(page, path, 0);
+    expect(await dialog.count()).toBe(0);
+    expect(await page.evaluate(() => JSON.stringify([localStorage, sessionStorage]))).not.toContain("invitee@example.test");
+  }, canada + "/__flex");
+}, 20000);

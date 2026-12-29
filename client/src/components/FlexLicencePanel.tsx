@@ -108,6 +108,7 @@ export function FlexLicencePanel({ orgId, usFlex = false }: FlexLicencePanelProp
   const [sentRows, setSentRows] = useState<BulkRow[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const uploadRevision = useRef(0);
+  const sendingRows = useRef(false);
 
   const licencesQuery = trpc.teamFlex.listLicences.useQuery({ orgId });
   const inviteMutation = trpc.teamFlex.inviteLicence.useMutation({
@@ -135,6 +136,7 @@ export function FlexLicencePanel({ orgId, usFlex = false }: FlexLicencePanelProp
   });
   const sendBulkMutation = trpc.teamFlex.bulkInviteLicences.useMutation({
     onSuccess: (data) => {
+      sendingRows.current = false;
       if (!data.preview.valid) {
         toast.error("Fix the highlighted rows before sending invitations.");
         return;
@@ -154,6 +156,7 @@ export function FlexLicencePanel({ orgId, usFlex = false }: FlexLicencePanelProp
       licencesQuery.refetch();
     },
     onError: (err) => {
+      sendingRows.current = false;
       toast.error(err.message);
       // A lost reply does not establish whether the invitations went out.
       licencesQuery.refetch();
@@ -284,6 +287,9 @@ export function FlexLicencePanel({ orgId, usFlex = false }: FlexLicencePanelProp
     previewMutation.mutate({ orgId, rows: bulkRows });
   };
   const sendRows = (rows: BulkRow[]) => {
+    // The pending render can lag a second click in the same event turn.
+    if (sendingRows.current) return;
+    sendingRows.current = true;
     // Consume the review even if the response is lost. In that case, require
     // an inventory check before the manager can attempt another send.
     previewMutation.reset();

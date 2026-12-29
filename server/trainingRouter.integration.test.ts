@@ -1,6 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { and, eq, inArray } from "drizzle-orm";
 import type { TrpcContext } from "./_core/context";
+import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
+import superjson from "superjson";
 import { appRouter } from "./routers";
 import { getDb } from "./db";
 import {
@@ -49,9 +51,14 @@ async function insertSubscription(email: string, tier: "class1" | "all-access", 
 }
 
 beforeAll(async () => {
-  if (!process.env.DATABASE_URL) return;
+  if (!process.env.DATABASE_URL) {
+    if (process.env.ECHELON_RUN_ISOLATED_INTEGRATION_TESTS === "true") {
+      throw new Error("Training recovery checks require the disposable MySQL fixture");
+    }
+    return;
+  }
   db = await getDb();
-  if (!db) return;
+  if (!db) throw new Error("Could not open the disposable training fixture");
   const termStart = new Date(Date.now() - 60_000);
   const termEnd = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
 
@@ -210,6 +217,31 @@ describe("training records database integrity", () => {
     expect(result.unassignedOperatorCount).toBeGreaterThanOrEqual(1);
   });
 
+  it("rejects inverted, invalid and overlong manager periods without recording an export", async () => {
+    if (!db) return;
+    const manager = appRouter.createCaller(makeCtx(MANAGER_A)).training;
+    const scope = { orgId: orgAId, operatorEmail: OPERATOR, courseKey: "class1-water" };
+    const from = new Date("2026-01-01T00:00:00Z");
+    const to = new Date("2026-01-02T00:00:00Z");
+    const invalid = new Date(Number.NaN);
+    for (const range of [
+      { from: to, to: from },
+      { from: invalid, to },
+      { from, to: invalid },
+      { from, to: new Date(from.getTime() + 5 * 365 * 86_400_000 + 1) },
+    ]) {
+      const rejected = { code: "BAD_REQUEST" };
+      await expect(manager.managerSummary({ orgId: orgAId, ...range })).rejects.toMatchObject(rejected);
+      await expect(manager.managerOperatorReport({ ...scope, ...range })).rejects.toMatchObject(rejected);
+      await expect(manager.managerCsv({ ...scope, ...range })).rejects.toMatchObject(rejected);
+    }
+    await expect(manager.managerOperatorReport({ ...scope, from, to })).resolves.toMatchObject({ ...scope, from, to });
+    const exportEvents = await db.select({ id: productAnalyticsEvents.id }).from(productAnalyticsEvents)
+      .where(and(eq(productAnalyticsEvents.emailHash, hashAnalyticsEmail(MANAGER_A)),
+        eq(productAnalyticsEvents.eventName, "training_hours_exported")));
+    expect(exportEvents).toHaveLength(0);
+  });
+
   it("expires stale heartbeats without crediting additional time", async () => {
     if (!db) return;
     const sessionKey = crypto.randomUUID();
@@ -274,6 +306,30 @@ describe("training records database integrity", () => {
     } as const;
     const [signed, retry] = await Promise.all([manager.attest(signature), manager.attest(signature)]);
     expect(retry).toEqual(signed);
+    // Real tRPC serialization and the same disposable InnoDB connection.
+    // Drop the HTTP reply only AFTER an independent read proves the commit.
+    const afterDrop = { ...signature, requestId: crypto.randomUUID() };
+    const receipts = () => db!.select({ id: trainingAttestations.reportId })
+      .from(trainingAttestations).where(eq(trainingAttestations.reportId, afterDrop.requestId));
+    const post = async (drop: boolean) => {
+      const response = await fetchRequestHandler({
+        endpoint: "/api/trpc", router: appRouter, createContext: () => makeCtx(MANAGER_A),
+        req: new Request("http://localhost/api/trpc/training.attest", {
+          method: "POST", headers: { "content-type": "application/json" },
+          body: superjson.stringify(afterDrop),
+        }),
+      });
+      expect(response.status).toBe(200);
+      expect(await receipts()).toEqual([{ id: afterDrop.requestId }]);
+      if (drop) {
+        await response.body?.cancel();
+        throw new TypeError("Connection lost after commit");
+      }
+      return (await response.json()).result.data.json.reportId;
+    };
+    await expect(post(true)).rejects.toThrow("Connection lost after commit");
+    expect(await Promise.all([post(false), post(false)])).toEqual([afterDrop.requestId, afterDrop.requestId]);
+    expect(await receipts()).toHaveLength(1);
     const [attestationEvent] = await db.select({ eventName: productAnalyticsEvents.eventName })
       .from(productAnalyticsEvents)
       .where(and(

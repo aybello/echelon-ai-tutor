@@ -42,6 +42,23 @@ import {
 } from "@shared/recruitmentAssessment";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+// The server binds an assignment UUID to one verified candidate and one
+// frozen form. The tab stores only a question index, never a candidate DTO.
+// Read it only after authorization, and treat it as untrusted navigation.
+const cursorKey = (assignmentId: string) => `recruitment:cursor:v1:${assignmentId}`;
+function timedCursor(view: RecruitmentCandidateView) {
+  try {
+    const raw = window.sessionStorage.getItem(cursorKey(view.assignmentId));
+    if (raw && /^\d+$/.test(raw) && Number(raw) < view.questions.length) return Number(raw);
+  } catch { /* Storage may be blocked. */ }
+  return 0;
+}
+function rememberCursor(assignmentId: string, index: number | null) {
+  try {
+    if (index === null) window.sessionStorage.removeItem(cursorKey(assignmentId));
+    else window.sessionStorage.setItem(cursorKey(assignmentId), String(index));
+  } catch { /* Navigation still works in memory. */ }
+}
 const DEADLINE_RECHECK_MIN_MS = 5000;
 const DEADLINE_RECHECK_MAX_MS = 30000;
 const DEADLINE_RECHECK_RETRIES = 3;
@@ -267,6 +284,7 @@ function CandidateAssessment({ assignmentId }: { assignmentId: string }) {
   const [now, setNow] = useState(() => performance.now());
   const [accepted, setAccepted] = useState(false);
   const [index, setIndex] = useState(0);
+  const cursorInitialized = useRef(false);
   const [message, setMessage] = useState("");
   const [saveState, setSaveState] = useState<
     "idle" | "saving" | "saved" | "error"
@@ -362,6 +380,7 @@ function CandidateAssessment({ assignmentId }: { assignmentId: string }) {
       entryConsumed.current = true;
       sessionEpoch.current += 1;
       clearCandidate();
+      rememberCursor(assignmentId, null);
       setIndex(0);
       setNeedsRefresh(true);
       setAuthRequired(code === "UNAUTHORIZED");
@@ -374,7 +393,7 @@ function CandidateAssessment({ assignmentId }: { assignmentId: string }) {
       );
       return true;
     },
-    [clearCandidate]
+    [assignmentId, clearCandidate]
   );
   const isReviewedViewCurrent = () =>
     live.current &&
@@ -436,6 +455,12 @@ function CandidateAssessment({ assignmentId }: { assignmentId: string }) {
     (next: RecruitmentCandidateView, receivedMs?: number) => {
       if (!mayAcceptReceipt(next)) return;
       invalidateCandidateReview(next);
+      if (next.status !== "active") {
+        rememberCursor(assignmentId, null);
+      } else if (!cursorInitialized.current && next.timeLimitMinutes !== null) {
+        cursorInitialized.current = true;
+        setIndex(timedCursor(next));
+      }
       const monotonicMs = performance.now();
       clock.current.merge(next, monotonicMs);
       if (isTerminal(next.status)) {
@@ -855,7 +880,8 @@ function CandidateAssessment({ assignmentId }: { assignmentId: string }) {
     }
   }
   function goTo(nextIndex: number) {
-    if (busy) return;
+    if (busy || !isReviewedViewCurrent() || view?.status !== "active") return;
+    if (view.timeLimitMinutes !== null) rememberCursor(assignmentId, nextIndex);
     setIndex(nextIndex);
     requestAnimationFrame(() => {
       if (live.current) questionHeading.current?.focus({ preventScroll: true });

@@ -57,19 +57,25 @@
     ]
   },
   {
-    "line": 214,
-    "count": 3,
-    "sha256": "228035b20ff7a073333f7b04f836f944cb34afd437dbe709479d6613df856ddd",
+    "line": 213,
+    "count": 2,
+    "sha256": "3ffff2f33e9a1610710ac44c4105b7357389c98d623a7be23e1b7db29581411c",
     "previous": []
   },
   {
-    "line": 220,
+    "line": 216,
+    "count": 6,
+    "sha256": "2dec9a72956786d21005a8053d4359f10ea9d773161c5495bc719f6dcbb934ba",
+    "previous": []
+  },
+  {
+    "line": 225,
     "count": 1,
     "sha256": "d9afbc41148f5f231ececb473d84dd1135397ebb259d7de0ebcc75677c8a028f",
     "previous": []
   },
   {
-    "line": 229,
+    "line": 234,
     "count": 2,
     "sha256": "bc45c4914150e7fd415c7288b1a27294912593f3978d8c6daa762be891daed29",
     "previous": [
@@ -79,7 +85,7 @@
     ]
   },
   {
-    "line": 252,
+    "line": 257,
     "count": 1,
     "sha256": "e4ee1c1572304abff99b045d60f94021d209514619c9ee42c21cbf7b761394eb",
     "previous": [
@@ -87,7 +93,7 @@
     ]
   },
   {
-    "line": 263,
+    "line": 268,
     "count": 9,
     "sha256": "423f8ff3419379c7a730ef1bb394b47e2feac1d0099afc334767b6321d5623c7",
     "previous": [
@@ -95,13 +101,13 @@
     ]
   },
   {
-    "line": 281,
+    "line": 286,
     "count": 1,
     "sha256": "32891383c6c823d433e48bcbfaeec1c5b6605f76644415d2ce18072fb92b59de",
     "previous": []
   },
   {
-    "line": 289,
+    "line": 294,
     "count": 1,
     "sha256": "eb42256ad1e59c6843132d72da35c6ad3afebfdd22cb35970704df04104a5f18",
     "previous": [
@@ -109,7 +115,7 @@
     ]
   },
   {
-    "line": 292,
+    "line": 297,
     "count": 1,
     "sha256": "1a890e99ac6dd8b054141a5df2a2dfe8be9c13eecbbe6e674624b0feb9e60fb7",
     "previous": [
@@ -117,7 +123,7 @@
     ]
   },
   {
-    "line": 302,
+    "line": 307,
     "count": 1,
     "sha256": "a4c3f09fce27701028b6f48c72b2c67236b734ccdffd55bc7849723171a416ec",
     "previous": [
@@ -125,7 +131,7 @@
     ]
   },
   {
-    "line": 304,
+    "line": 309,
     "count": 1,
     "sha256": "e19ebfcb6a756e8a0145ddfb5ef86827df2514ff210d2255b10a0d0574120180",
     "previous": [
@@ -133,7 +139,7 @@
     ]
   },
   {
-    "line": 315,
+    "line": 320,
     "count": 4,
     "sha256": "1e090369dd002e6a6c45136e89f2fb864e8f10358c36f8334bce4d732bd731f1",
     "previous": [
@@ -154,7 +160,7 @@
     ]
   },
   {
-    "line": 320,
+    "line": 325,
     "count": 1,
     "sha256": "df69dce628528dc60d53cfb27694572f45604679e9db843b757b4d3a1b4ba85d",
     "previous": [
@@ -170,7 +176,7 @@
     ]
   },
   {
-    "line": 360,
+    "line": 365,
     "count": 20,
     "sha256": "f4434753db3bb5786c67ffd63409da477d7dcb705b9f4bd908646ed40f52556f",
     "previous": [
@@ -179,7 +185,7 @@
     ]
   },
   {
-    "line": 382,
+    "line": 387,
     "count": 1,
     "sha256": "67d1fea8e44f53b805d77a4a3a2bf3e918e9b9f21dbf4cd8502c79fde6127cf7",
     "previous": [
@@ -187,7 +193,7 @@
     ]
   },
   {
-    "line": 385,
+    "line": 390,
     "count": 3,
     "sha256": "0cee595facef3aab080e8a2cc028a60ee1022331fa0b7383969e252d36d3341a",
     "previous": [
@@ -197,7 +203,7 @@
     ]
   },
   {
-    "line": 392,
+    "line": 397,
     "count": 5,
     "sha256": "64dfbc1048ece1609fa3569283853a661b96135e740c0e6488b69a07bb15dbca",
     "previous": [
@@ -209,13 +215,13 @@
     ]
   },
   {
-    "line": 400,
+    "line": 405,
     "count": 1,
     "sha256": "0a6fba914f9c38405863866bae3af28f7b91b7a08780a3752ceaf94b43cb71cc",
     "previous": []
   },
   {
-    "line": 404,
+    "line": 409,
     "count": 15,
     "sha256": "fff00b0b2743fecc3a5b398530f9915c94d2c5f0fd87a40624391497bc571f51",
     "previous": [
@@ -225,7 +231,7 @@
     ]
   },
   {
-    "line": 422,
+    "line": 427,
     "count": 1,
     "sha256": "0dbf7cbfcc66b7bfcbfdd9ef664f5761474acbc9f55a3d42892d2e742266a17c",
     "previous": [
@@ -235,7 +241,7 @@
     ]
   },
   {
-    "line": 424,
+    "line": 429,
     "count": 1,
     "sha256": "320df93b1f285076ef4c3045fc7e3c36f4f697444220de11e4ed9e7ae110917b",
     "previous": [
@@ -244,7 +250,7 @@
     ]
   },
   {
-    "line": 449,
+    "line": 454,
     "count": 9,
     "sha256": "fb4a990bd9d281dd244459f89c0d73e08724122bfeecad42013c2edbb142fa31",
     "previous": [
@@ -252,7 +258,7 @@
     ]
   },
   {
-    "line": 464,
+    "line": 469,
     "count": 13,
     "sha256": "3862a24501626527331571b34a3baa436b79eb0f45241e9e9712b33ccf1f7481",
     "previous": [
@@ -260,19 +266,19 @@
     ]
   },
   {
-    "line": 490,
+    "line": 495,
     "count": 4,
     "sha256": "2f2e576fed9f82ff1089d46e94554af81b5418378e599daa13d35b78dd3c13f2",
     "previous": []
   },
   {
-    "line": 673,
+    "line": 678,
     "count": 6,
     "sha256": "fb63202779503aed2cc9c1b62371d3d90ffb8221288e52c978c9d03ef716433c",
     "previous": []
   },
   {
-    "line": 702,
+    "line": 707,
     "count": 1,
     "sha256": "ba2858f76fbcc10d463969d7108fe217ecd9c5eaa25fcd51531e5b583c74ace6",
     "previous": [
@@ -280,7 +286,7 @@
     ]
   },
   {
-    "line": 704,
+    "line": 709,
     "count": 1,
     "sha256": "5194d6b267681899c1c169a1b99c5f2173b8424bd9edebbe22716e6ea21cfde7",
     "previous": [
@@ -288,9 +294,9 @@
     ]
   },
   {
-    "line": 706,
-    "count": 5,
-    "sha256": "a8a88970c17202ed88c7d893c477104e4d688f1d7810668d04dcb4532b884b76",
+    "line": 711,
+    "count": 13,
+    "sha256": "e7eb85abe5787dedd33186f920dd55b141d80c56e16eb8dea7ad6d253e2e5499",
     "previous": [
       "              {examDirty && <p className=\"ceu-exam-save-warning\" role=\"alert\">Your latest change has not saved. <button type=\"button\" onClick={() => saveExam(answers, flags)} disabled={pending}>Retry save</button></p>}",
       "              <footer className=\"ceu-exam-footer\"><button type=\"button\" className=\"ceu-back-button\" disabled={pending || currentQuestionIndex === 0} onClick={() => setCurrentQuestionIndex(index => index - 1)}><ArrowLeft size={18} /> Previous</button>{currentQuestionIndex === assessmentQuestions.length - 1 ? <button type=\"button\" className=\"ceu-primary-button\" disabled={pending || examDirty || !assessmentQuestions.every(item => answers[item.id] !== undefined)} onClick={() => { if (window.confirm(\"Submit your final exam? You can review your results after submission.\")) save.mutate({ courseKey, revision: record!.revision, action: { type: \"exam\", attemptId, answers: assessmentQuestions.map(item => answers[item.id]), } }); }}>Submit exam</button> : <button type=\"button\" className=\"ceu-primary-button\" disabled={pending} onClick={() => setCurrentQuestionIndex(index => index + 1)}>Next question <ArrowRight size={18} /></button>}</footer>"

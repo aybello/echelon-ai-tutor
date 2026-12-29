@@ -24,5 +24,21 @@
   [23, "client/src/components/academy/CoursePlayer.recovery.test.ts", "restores the first unanswered item"],
   [24, "client/src/pages/ProcessLab.browser.test.ts", "resumes the current lab unit"],
   [25, "client/src/pages/Blog.browser.test.ts", "recovery restores the journal search"],
-  [26, "client/src/components/admin/FounderReport.browser.test.ts", "recovery keeps a scoped spend draft"]
+  [26, "client/src/components/admin/FounderReport.browser.test.ts", "recovery keeps a scoped spend draft"],
+  [27, "client/src/components/academy/CoursePlayer.recovery.test.ts", "keeps an answer through HTTP 500"],
+  [28, "client/src/components/academy/CoursePlayer.recovery.test.ts", "requires review before a second Chromium tab"],
+  [29, "client/src/components/academy/CoursePlayer.recovery.test.ts", "recovers a lost draft acknowledgement"],
+  [30, "client/src/components/academy/CoursePlayer.recovery.test.ts", "submits one graded final"],
+  [31, "client/src/pages/RecruitmentAssessment.recovery.test.ts", "restores the exact saved step"],
+  [32, "client/src/pages/RecruitmentAssessment.recovery.test.ts", "gates an offline return"],
+  [33, "client/src/pages/RecruitmentAssessment.recovery.test.ts", "never restores a private question"],
+  [34, "client/src/pages/RecruitmentAssessment.recovery.test.ts", "reauthorizes question two"],
+  [35, "client/src/pages/RecruitmentAssessment.recovery.test.ts", "sends one save on double click"],
+  [36, "client/src/pages/OrgDashboard.usReturn.identity.browser.test.ts", "isolates two signed Canadian manager contexts"],
+  [37, "client/src/pages/OrgDashboard.usReturn.identity.browser.test.ts", "blocks stale Flex sends"],
+  [38, "client/src/pages/OrgDashboard.usReturn.identity.browser.test.ts", "requires fresh inventory after a dropped Flex reply"],
+  [39, "client/src/pages/OrgDashboard.usReturn.identity.browser.test.ts", "keeps the same signature on retry"],
+  [40, "client/src/pages/OrgDashboard.usReturn.identity.browser.test.ts", "distinguishes an invalid signature"],
+  [41, "client/src/pages/orgDashboardOrganizationIsolation.test.ts", "clearing the validated A cohort before B"],
+  [42, "server/tutor.memory.test.ts", "rejects message arrays just above each wire limit"]
 ]
