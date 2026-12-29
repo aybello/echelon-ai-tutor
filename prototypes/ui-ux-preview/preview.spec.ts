@@ -69,6 +69,8 @@ test("customer logo motion is seamless, hover-paused and static for reduced moti
 
   for (const width of [320, 390, 820, 1440]) {
     await page.setViewportSize({width, height:844});
+    await page.goto("/#/homepage");
+    await expect(customers).toBeVisible();
     const geometry = await customers.evaluate(element => {
       const viewport = element.querySelector(".trusted-organizations-viewport")!.getBoundingClientRect();
       const groups = [...element.querySelectorAll(".trusted-organizations-list")];
@@ -106,6 +108,8 @@ test("customer logo motion is seamless, hover-paused and static for reduced moti
   await page.emulateMedia({reducedMotion:"reduce"});
   for (const width of [320, 390, 820, 1440]) {
     await page.setViewportSize({width, height:844});
+    await page.goto("/#/homepage");
+    await expect(customers).toBeVisible();
     await expect(clone).toBeHidden();
     await expect(page.locator(".trusted-organizations-pause")).toBeHidden();
     await expect(original).toHaveCSS("animation-name", "none");
@@ -152,7 +156,7 @@ test("real homepage keeps the approved light technical design and both free OIT 
   await page.getByRole("button", {name:"Open navigation menu", exact:true}).click();
   await expect(page.locator(".echelon-mobile-links").getByRole("link", {name:"Continuing education", exact:true})).toHaveAttribute("href", "/continuing-education");
   await expect(page.locator(".echelon-mobile-resources").getByRole("link", {name:"Blog", exact:true})).toHaveAttribute("href", /^#?\/blog$/);
-  await page.getByRole("button", {name:"Close navigation menu", exact:true}).first().click();
+  await page.getByRole("dialog").getByRole("button", {name:"Close navigation menu", exact:true}).click();
   const previewTrigger = page.getByRole("button",{name:"New to the field? Try a free OIT preview",exact:true});
   await expect(previewTrigger).toHaveAttribute("aria-expanded", "false");
   await expect(previewTrigger).toHaveAttribute("aria-controls", "oit-preview-choice");
