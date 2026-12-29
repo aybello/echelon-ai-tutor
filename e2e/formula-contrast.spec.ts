@@ -57,7 +57,7 @@ test("mobile pricing and account actions keep white text on their dark backgroun
   await expect(pricing).toHaveCSS("color", "rgb(255, 255, 255)");
   await expect(pricing).toHaveCSS("background-color", "rgb(23, 87, 184)");
   await expect(page.locator(".echelon-mobile-actions a").last()).toHaveCSS("color", "rgb(255, 255, 255)");
-  await page.locator(".echelon-menu-button").click();
+  await page.getByRole("dialog", { name: "Explore Echelon" }).getByRole("button", { name: "Close navigation menu" }).click();
   await expect(pricing).toHaveCount(0);
 });
 

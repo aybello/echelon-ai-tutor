@@ -519,6 +519,8 @@ describe("build release provenance", () => {
         "content/ny-operator-review-2026-12",
         "content/question-review-2026-12/corrections.json",
         "content/us-reference-review-2026-12/corrections.json",
+        "content/qc-banks/ow1/practice-profiles.json",
+        "content/qc-banks/ow2/practice-profiles.json",
         "content/us-banks",
         "content/exam-bank-expansion",
         "content/exam-bank-gap-1000",

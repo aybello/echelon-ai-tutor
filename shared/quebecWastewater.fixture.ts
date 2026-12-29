@@ -1,7 +1,7 @@
 // Test data only. The published practice blueprints supply the taxonomy.
 // All row numbers, prompts, choices, steps and notes below are synthetic.
-import ow1 from "../content/qc-banks/ow1/practice-profiles.json";
-import ow2 from "../content/qc-banks/ow2/practice-profiles.json";
+import ow1 from "../content/qc-banks/ow1/practice-profiles.json" with { type: "json" };
+import ow2 from "../content/qc-banks/ow2/practice-profiles.json" with { type: "json" };
 
 const common = { stream: "wastewater-treatment", locale: "fr-CA", count: 250, calcCount: 50 };
 export const fixtureConfig = {
