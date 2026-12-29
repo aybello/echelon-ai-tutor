@@ -5,6 +5,8 @@ import { build } from "esbuild";
 let browser: Browser;
 let script: string;
 beforeAll(async () => {
+  const started = performance.now();
+  const mark = (phase: string) => console.info(`[paid-gate setup] ${phase}: ${Math.round(performance.now() - started)}ms`);
   const fixture: Record<string, string> = {
     "@/_core/hooks/useAuth": "export const useAuth=()=>({isAuthenticated:false,user:null,loading:false});",
     "@/hooks/useGeoRegion": "export const useGeoRegion=()=>({isUS:false});",
@@ -14,7 +16,10 @@ beforeAll(async () => {
     "@/lib/trpc": `import {useMutation} from '@tanstack/react-query';
       export const trpc={useUtils:()=>({client:{stripe:{checkAccess:{query:async input=>{window.calls.push({input,options:{enabled:true}});if(window.pending)return new Promise(()=>{});if(window.incomplete)return {hasAccess:true};return {hasAccess:window.allowed,recoveryOwner:window.allowed?'a'.repeat(64):undefined};}}}}}),quiz:{getBankMeta:{useQuery:()=>({data:{totalQuestions:250}})}},stripe:{createCheckoutSession:{useMutation:options=>useMutation({...options,mutationFn:input=>{window.checkouts.push(input);return new Promise((resolve,reject)=>{window.finishCheckout=()=>resolve({url:window.checkoutUrl||'https://checkout.echelon.test/synthetic'});window.failCheckout=()=>reject(Object.assign(new Error('synthetic'),{data:{code:'CONFLICT'}}));});}})},checkAccess:{useQuery:(input,options)=>{return {data:options.enabled?{hasAccess:window.allowed}:undefined,isLoading:window.pending};}}}};`,
   };
+  // Exercise the actual shipped React behavior without injecting development
+  // diagnostics and a multi-megabyte unminified bundle into every isolated page.
   const result = await build({ bundle: true, write: false, format: "iife", jsx: "automatic",
+    define: { "process.env.NODE_ENV": '"production"' }, minify: true,
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `import React,{useCallback,useLayoutEffect,useMemo,useState} from 'react';import {createRoot} from 'react-dom/client';import {QueryClient,QueryClientProvider} from '@tanstack/react-query';import {ReferralContext} from './client/src/components/adoption/ReferralCheckout';import PurchaseGate from './client/src/components/PurchaseGate';const client=new QueryClient({defaultOptions:{mutations:{retry:false}}});const root=createRoot(document.getElementById('root'));window.unmountGate=()=>root.unmount();window.mutationStatuses=()=>client.getMutationCache().getAll().map(m=>m.state.status);function Fixture(){const [code,setCode]=useState(window.withReferral?'synthetic-referral':null);const [status,setStatus]=useState('available');const report=useCallback(status=>{window.referralReports.push(status);setStatus(status);},[]);const remove=useCallback(()=>setCode(null),[]);window.setReferralCode=code=>{setCode(code);setStatus('available');};useLayoutEffect(()=>{window.committedReferral={code,status};},[code,status]);const referral=useMemo(()=>code?{code,status,remove,verify:()=>{},retry:()=>{},report}:null,[code,status,remove,report]);return <ReferralContext.Provider value={referral}><PurchaseGate examType={window.course} productKey={window.course} freeAccess={window.freeAccess}><p>Contenu payé vérifié</p></PurchaseGate></ReferralContext.Provider>};root.render(<QueryClientProvider client={client}><Fixture/></QueryClientProvider>);` },
     alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
     plugins: [{ name: "isolated-paid-gate", setup(b) {
@@ -23,7 +28,9 @@ beforeAll(async () => {
     } }],
   });
   script = result.outputFiles[0].text;
+  mark("bundle ready");
   browser = await chromium.launch({ executablePath: existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined, headless: true, args: ["--no-sandbox"] });
+  mark("browser ready");
   // The first Chromium context and React injection are cold on CI. Exercise
   // them in setup so the first timed case measures access, not browser startup.
   const warmup = await browser.newPage();
@@ -36,8 +43,10 @@ beforeAll(async () => {
       localStorage.setItem("echelon_access_token", "synthetic-signed-restore");
     });
     await warmup.addScriptTag({ content: script });
+    mark("warmup injected");
     await warmup.getByText("Contenu payé vérifié", { exact: true }).waitFor({ timeout: 4000 });
   } finally { await warmup.close(); }
+  mark("setup complete");
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 describe("paid courses without a local email", () => {

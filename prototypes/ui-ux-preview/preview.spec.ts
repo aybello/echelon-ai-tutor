@@ -58,7 +58,9 @@ test("customer logo motion runs, pauses on hover and resumes without a pause but
   await page.mouse.move(0, 0);
   const position = () => original.evaluate(element => element.getBoundingClientRect().left);
   const initial = await position();
-  await expect.poll(position).toBeLessThan(initial - 1);
+  // A live sample can start just before the 24-second wrap on a busy runner.
+  // The per-viewport geometry tests separately prove linear leftward travel.
+  await expect.poll(async () => Math.abs((await position()) - initial)).toBeGreaterThan(1);
 
   await customers.hover();
   await expect(original).toHaveCSS("animation-play-state", "paused");
