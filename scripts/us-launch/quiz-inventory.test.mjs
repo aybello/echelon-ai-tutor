@@ -132,6 +132,31 @@ test("a complete US catalogue cannot clear two empty learner quizzes", t => {
   assert.equal(deployedChecksPass(report()), false);
 });
 
+test("a complete catalogue still holds unexpected offers without exposing unknown keys", t => {
+  const { write, report, counts } = fixture(t);
+  write(treatment);
+  write(collection);
+  // Canadian-only offerings can appear on the same endpoint.
+  counts.set("oit", 500);
+  counts.set("class1-ww", 100); // different storage key
+  assert.equal(deployedChecksPass(report()), true);
+  for (const key of [
+    "fl-wastewater-treatment", // retired but previous buyers can still study
+    "us-path-tx-water", // bundle held out of checkout
+    "electrician-309a", // non-commercial course
+    "unrecognized-private-value",
+  ]) {
+    counts.set(key, 500);
+    const result = report();
+    assert.equal(deployedChecksPass(result), false, key);
+    assert.equal(result.inventory.unexpectedOffers, 1);
+    assert.equal(JSON.stringify(result.inventory).includes(key), false);
+    counts.delete(key);
+  }
+  counts.set("class1-ww", 99);
+  assert.equal(deployedChecksPass(report()), false);
+});
+
 test("drift in each learner count holds even with a valid product listing", t => {
   const { write, report } = fixture(t);
   write(collection);

@@ -215,6 +215,22 @@ export function sourceCatalogue() {
 }
 
 export function compareInventory(catalogue, inventory) {
+  // The public response also includes Canadian products. Check additional
+  // offers against the same eligibility rules as the endpoint. Counts use
+  // product keys on the wire and question bank keys in the selector.
+  const productsByKey = new Map(ALL_PRODUCTS.map(p => [p.key, p]));
+  let unexpectedOffers = 0;
+  for (const [key, count] of inventory) {
+    if (catalogue.products.has(key)) continue;
+    const product = productsByKey.get(key);
+    const course = product && getCourseByKey(key);
+    const available = course && selectCommercialAvailability(
+      [product],
+      new Map([[course.questionBankKey, count]])
+    );
+    if (!available?.length) unexpectedOffers++;
+  }
+
   const missing = [],
     insufficient = [],
     belowPracticeTarget = [],
@@ -246,6 +262,7 @@ export function compareInventory(catalogue, inventory) {
   ).length;
   return {
     listed,
+    unexpectedOffers,
     missing,
     insufficient,
     belowPracticeTarget,

@@ -175,6 +175,8 @@ done
 "${us_check[@]}" --deployed "$private_dir"
 ```
 
+Require `inventory.unexpectedOffers` to be zero. The public list may include Canadian courses that meet the existing checkout requirements. A retired course, a withheld bundle, a non-commercial product or an unknown offer requires reconciliation even if all 155 U.S. products match. Inspect the private capture against the integrated catalogue. Preserve prior buyers’ access.
+
 Review `inventory`, all 16 checks in `quizInventory` and all 14 checks in `canadianQuizInventory`. Require both source and time matches. The December 29 shared reference contains 12,673 U.S. practice positions across 14 courses, including 2,218 calculations. The full Canadian banks contain 14,107 positions, including 2,223 calculations. Inspect `belowPracticeTarget` separately from `mismatches`. For example, Class IV collection has 701 U.S. practice positions in a full bank of 1,000. A count of 499 falls short. A U.S. response of 1,000 could indicate a missing filter. A Canadian response of 701 could indicate that the filter was applied in both countries. These are reviewed reference counts, independent of the installed version. The default mock count does not establish a state-specific format.
 
 A quiz total, calculation count, conceptual count or default mock length that differs from the reviewed course holds the release. Missing, stale, malformed or wrong-course files block verification. Investigate the learner endpoint before considering any content import.

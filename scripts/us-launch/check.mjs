@@ -182,6 +182,7 @@ export function deployedChecksPass(report) {
     report.sourceAndTimeMatch === true &&
     report.canadianSourceAndTimeMatch === true &&
     report.inventory.listed === 200 &&
+    report.inventory.unexpectedOffers === 0 &&
     report.inventory.affectedSelections.length === 0 &&
     report.quizInventory.checked === 16 &&
     report.quizInventory.belowPracticeTarget.length === 0 &&
