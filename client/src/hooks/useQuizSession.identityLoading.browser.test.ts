@@ -286,7 +286,7 @@ describe("quiz actor identity versus strict save verification", () => {
       await expect.poll(async () => (await state(page)).scope).toBeNull();
       await expect
         .poll(() => page.getByRole("status").textContent())
-        .toContain("Local session score only");
+        .toContain("on this device only for now");
       await page.waitForTimeout(80);
       expect(await state(page)).toMatchObject({
         id: before.id,
@@ -373,7 +373,7 @@ describe("quiz actor identity versus strict save verification", () => {
       await expect.poll(async () => (await state(page)).history).toBe(0);
       await expect
         .poll(() => page.getByRole("status").textContent())
-        .toContain("Local session score only");
+        .toContain("on this device only for now");
       expect(fixture.activity).toEqual([]);
     } finally {
       fixture.release?.();

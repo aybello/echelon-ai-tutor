@@ -103,6 +103,21 @@ describe("practice recovery component in an offline intercepted browser", () => 
     expect(await page.getByRole("button", {name:"Retry pending answer",exact:true}).count()).toBe(0);
     expect(calls).toHaveLength(1); await page.close();
   });
+  it("shows a saved answer quietly and keeps amber for a save that needs attention", async () => {
+    const saved = await setup();
+    await saved.page.locator("#answer").click();
+    const good = saved.page.getByText("Answer saved to your course history.", {exact:true});
+    await good.waitFor();
+    // Good news is not drawn as a warning.
+    expect(await good.locator("xpath=..").getAttribute("class")).not.toContain("amber");
+    await saved.page.close();
+    const lost = await setup(true);
+    await lost.page.locator("#answer").click();
+    const warning = lost.page.getByText(/Save not confirmed/).first();
+    await warning.waitFor();
+    expect(await warning.locator("xpath=ancestor::*[@role='status'][1]").getAttribute("class")).toContain("bg-amber-50");
+    await lost.page.close();
+  });
   it("an undurable failed answer warning survives another answer succeeding", async () => {
     const { page, calls } = await setup(true);
     await page.evaluate(() => { const set = Storage.prototype.setItem; (window as any).restore = () => {Storage.prototype.setItem = set}; Storage.prototype.setItem = () => {throw Error('quota')}; });

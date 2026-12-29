@@ -562,7 +562,7 @@ export default function PurchaseGate({
             >
               {createCheckout.isPending ? (isQuebec ? "Ouverture du paiement…" : "Opening checkout…") : referral.action ?? (isQuebec ? `Acheter le cours - ${referral.price ?? offer.priceLabel} →` : endedPass ? `Renew 12-Month Exam Pass - ${referral.price ?? offer.priceLabel} →` : `Buy 12-Month Exam Pass - ${referral.price ?? offer.priceLabel} →`)}
             </button>
-          <p style={{ fontSize: 11, color: "#5B6B82", margin: "0 0 4px", textAlign: "center" }}>
+          <p style={{ fontSize: 12, color: "#5B6B82", margin: "0 0 4px", textAlign: "center" }}>
             {isQuebec ? "Paiement unique · Accès de 12 mois après paiement · Sans abonnement" : "One-time payment · 12 months of access from successful payment · No subscription"}
           </p>
           {checkoutError?.offer === offerGeneration && <p role="alert">{checkoutError.message}</p>}
@@ -629,18 +629,13 @@ export default function PurchaseGate({
               border: "1px solid #BFDBFE",
               color: "#1D4ED8",
               fontWeight: 700,
-              fontSize: 13,
+              fontSize: 14,
               textDecoration: "none",
-              marginBottom: 8,
+              minHeight: 44,
+              boxSizing: "border-box",
             }}
           >
-            {isQuebec ? "Déjà acheté? Rétablir mon accès →" : "🎫 Already purchased? Restore access →"}
-          </a>
-          <a
-            href={signInHref(`${window.location.pathname}${window.location.search}`)}
-            style={{ display: "block", textAlign: "center", color: "#5B6B82", fontWeight: 500, fontSize: 11 }}
-          >
-            {isQuebec ? "Me connecter à mon compte →" : "Log in to your account →"}
+            {isQuebec ? "Déjà acheté? Connectez-vous →" : "Already bought this course? Sign in →"}
           </a>
             </>
           )}

@@ -27,6 +27,8 @@ export const PRACTICE_STRINGS = {
   "practice.quick10": { en: "⚡ Quick 10", fr: "⚡ 10 rapides" },
   "practice.retryMistakeOne": { en: "🔁 Retry {count} mistake", fr: "🔁 Reprendre {count} erreur" },
   "practice.retryMistakeMany": { en: "🔁 Retry {count} mistakes", fr: "🔁 Reprendre {count} erreurs" },
+  // A retry holds 50 questions at most, so past that the number is the size of the retry, not the total.
+  "practice.retryMistakeLatest": { en: "🔁 Retry your latest {count} mistakes", fr: "🔁 Reprendre vos {count} dernières erreurs" },
   "practice.contentAria": { en: "Practice question and explanation", fr: "Question de pratique et explication" },
   "practice.loadingNext": { en: "Loading your next question…", fr: "Chargement de la prochaine question…" },
   "practice.confidencePrompt": { en: "Optional: how sure are you?", fr: "Facultatif : êtes-vous sûr de votre réponse?" },
@@ -90,11 +92,15 @@ export const PRACTICE_STRINGS = {
     en: "{count} missed questions waiting for a retry. Use Retry Mistakes in Practice options.",
     fr: "{count} questions manquées à reprendre. Utilisez Reprendre les erreurs dans les options de pratique.",
   },
+  "rail.missedLatest": {
+    en: "{count} or more missed questions are waiting for a retry. Retry Mistakes in Practice options takes the latest {count}.",
+    fr: "Au moins {count} questions manquées sont à reprendre. Reprendre les erreurs, dans les options de pratique, propose les {count} plus récentes.",
+  },
 
   // Save notices
   "save.localOnly": {
-    en: "Local session score only until a verified account is available.",
-    fr: "Résultat enregistré sur cet appareil seulement, jusqu'à ce qu'un compte vérifié soit disponible.",
+    en: "Your score is on this device only for now. It saves to your account once you are signed in.",
+    fr: "Votre résultat est conservé sur cet appareil pour le moment. Il sera enregistré dans votre compte une fois la connexion établie.",
   },
   "save.storageNoRetry": {
     en: "Browser recovery storage is unavailable. No retry was sent.",

@@ -37,11 +37,12 @@ export const NAV_LINKS = [
   { label: "US", href: "/us" },
 ];
 
+// Operator courses first: they are what most visitors come for. The free trades course closes the list.
 export const COURSE_LINKS = [
-  { label: "429A Machinist · Free", href: "/machinist-429a", description: "115 practice questions and a separate 135-question mock" },
   { label: "Ontario courses", href: "/#courses", description: "Operator certification preparation" },
   { label: "Western Canada", href: "/wpi", description: "WPI and provincial preparation" },
   { label: "309A Electrician", href: "/electrician-309a", description: "Ontario Certificate of Qualification preparation" },
+  { label: "429A Machinist · Free", href: "/machinist-429a", description: "115 practice questions and a separate 135-question mock" },
 ];
 
 export const RESOURCE_LINKS = [
@@ -553,7 +554,8 @@ export default function SiteNav({
           <div className="echelon-course-identity" title={identity?.title ?? tabTitle}>
             <div className="echelon-course-mark"><CourseMark track={course?.track} /></div>
             <div className="echelon-course-copy">
-              <small>{courseRegion}{showBankUnits ? " · US units" : ""}</small>
+              {/* With the site in French, say that this course itself is in English. A Quebec course is in French. */}
+              <small>{courseRegion}{showBankUnits ? " · US units" : ""}{language === "fr" && course && course.examFamily !== "qc-state" ? " · cours en anglais" : ""}</small>
               <span>{courseName}</span>
             </div>
           </div>

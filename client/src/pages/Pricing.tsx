@@ -1075,7 +1075,7 @@ const PRICING_STYLES = `
   }
   .province-wpi-tag {
     background: rgba(125,211,252,0.2); color: #7DD3FC;
-    font-size: 9px; font-weight: 700; padding: 1px 6px;
+    font-size: 12px; font-weight: 700; padding: 1px 6px;
     border-radius: 8px; letter-spacing: 0.04em;
   }
   .province-wpi-note {

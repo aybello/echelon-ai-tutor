@@ -19,25 +19,25 @@
 
 .homepage-teams-dashboard { margin: 0; padding: 20px; border: 1px solid #C7DAEF; border-radius: 10px; background: #fff; box-shadow: var(--home-shadow); min-width: 0; }
 .homepage-teams-dash-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--home-navy); font-size: 14px; }
-.homepage-teams-dash-head span { padding: 3px 8px; border-radius: 999px; background: #FEF3C7; color: #92400E; font-family: "IBM Plex Mono", monospace; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.homepage-teams-dash-head span { padding: 3px 8px; border-radius: 999px; background: #FEF3C7; color: #92400E; font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
 .homepage-teams-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 16px 0; }
 .homepage-teams-stats div { padding: 10px; border: 1px solid var(--home-border); border-radius: 8px; background: #F8FBFF; }
-.homepage-teams-stats dt { color: var(--home-muted); font-size: 11px; line-height: 1.3; }
+.homepage-teams-stats dt { color: var(--home-muted); font-size: 12px; line-height: 1.3; }
 .homepage-teams-stats dd { margin: 4px 0 0; color: var(--home-navy); font-family: Manrope, sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -.03em; }
 .homepage-teams-stats dd.is-alert { color: #B91C1C; }
 .homepage-teams-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.homepage-teams-table thead th { padding: 0 8px 8px 0; color: var(--home-muted); font-size: 11px; font-weight: 600; text-align: left; white-space: nowrap; }
+.homepage-teams-table thead th { padding: 0 8px 8px 0; color: var(--home-muted); font-size: 12px; font-weight: 600; text-align: left; white-space: nowrap; }
 .homepage-teams-table :is(th, td) { padding: 10px 8px 10px 0; border-top: 1px solid var(--home-border); vertical-align: middle; text-align: left; }
 .homepage-teams-table thead th { border-top: 0; }
 .homepage-teams-table tbody th span { display: block; color: var(--home-navy); font-weight: 700; }
-.homepage-teams-table tbody th small, .homepage-teams-table td small { display: block; color: var(--home-muted); font-size: 11px; font-weight: 400; }
+.homepage-teams-table tbody th small, .homepage-teams-table td small { display: block; color: var(--home-muted); font-size: 12px; font-weight: 400; }
 .homepage-teams-table td { color: var(--home-copy); }
 .homepage-teams-bar { display: block; width: 84px; height: 6px; border-radius: 99px; background: #E2E8F0; overflow: hidden; }
 .homepage-teams-bar span { display: block; height: 100%; border-radius: 99px; background: #0b5fa5; }
 .homepage-teams-bar span[data-status="stalled"] { background: #DC2626; }
 .homepage-teams-bar span[data-status="exam"] { background: #D97706; }
 .homepage-teams-bar span[data-status="ready"] { background: #15803D; }
-.homepage-teams-chip { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; background: #E0F2FE; color: #075985; }
+.homepage-teams-chip { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; background: #E0F2FE; color: #075985; }
 .homepage-teams-chip[data-status="ready"] { background: #DCFCE7; color: #166534; }
 .homepage-teams-chip[data-status="exam"] { background: #FEF3C7; color: #92400E; }
 .homepage-teams-chip[data-status="stalled"] { background: #FEE2E2; color: #991B1B; }

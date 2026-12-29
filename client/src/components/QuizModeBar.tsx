@@ -148,15 +148,15 @@ export default function QuizModeBar({
                     background: active ? "rgba(255,255,255,0.3)" : "rgba(255,255,255,0.15)",
                     borderRadius: 8,
                     padding: "1px 6px",
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: 700,
-                    lineHeight: 1.6,
+                    lineHeight: 1.5,
                   }}>
                     {card.badge}
                   </span>
                 )}
               </div>
-              <div className="qs-mode-card-desc" style={{ fontSize: 11, opacity: 0.75, marginTop: 1, lineHeight: 1.3 }}>
+              <div className="qs-mode-card-desc" style={{ fontSize: 12, opacity: 0.75, marginTop: 1, lineHeight: 1.3 }}>
                 {card.description}
               </div>
             </div>

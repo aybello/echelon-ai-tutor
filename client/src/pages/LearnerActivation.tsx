@@ -392,7 +392,7 @@ function ActivationFlow({ auth, oauth, usPractice }: {
             <CardContent className="p-6 sm:p-8">
               {resumedDraft && <div role="status" className="mb-4 text-sm text-blue-800">Resumed your diagnostic on this browser. <button type="button" disabled={submitDiagnostic.isPending} onClick={restartDiagnostic} className="underline">Restart diagnostic</button></div>}
               <p className="mb-4 text-xs text-slate-500">{draftSaved ? "Unfinished answers are saved on this browser only, not across devices." : "Unfinished answers could not be saved on this browser. This session may have ended in another tab, or storage is unavailable. Keep this page open; leaving or refreshing may lose this tab's work."}</p>
-              {activitySessionId && <p className="mb-4 text-xs text-slate-500">With activity tracking enabled, question views and answer selections are recorded separately from your final baseline. Earlier browser-only work is not reconstructed.</p>}
+              {activitySessionId && <p className="mb-4 text-xs text-slate-500">Echelon records the questions you open and the answers you pick, separately from your final baseline. Answers from an earlier visit that were saved only on this browser are not included.</p>}
               {questions.isLoading ? (
                 <div className="flex min-h-72 items-center justify-center"><Loader2 className="h-8 w-8 animate-spin text-blue-700" /></div>
               ) : questions.error ? (

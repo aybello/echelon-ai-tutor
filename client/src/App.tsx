@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Route, Switch, Redirect, useLocation, useSearch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import RouteLandmark from "./components/RouteLandmark";
+import SkipLink from "./components/SkipLink";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { SiteLanguageProvider } from "@/lib/siteLanguage";
 import { trpc } from "@/lib/trpc";
@@ -616,6 +617,7 @@ function App() {
       <ThemeProvider defaultTheme="light">
         <SiteLanguageProvider>
         <TooltipProvider>
+          <SkipLink />
           {/* Top of the screen. At the bottom, messages covered the Next question button. */}
           <Toaster position="top-center" />
           <GoogleAdsMeasurement />

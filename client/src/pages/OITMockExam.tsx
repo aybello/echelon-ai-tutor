@@ -39,13 +39,10 @@ export default function OITMockExam() {
   if (dbUnavailable) return <QuizSkeleton dbUnavailable />;
 
   return (
-    <>
-    <nav aria-label="OIT mock exam streams" className="bg-slate-50 px-5 py-3 text-center text-sm">
-      <Link href="/oit-ww-mock" className="font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-900">
-        Looking for Ontario OIT Wastewater? Open the separate Wastewater mock exam.
-      </Link>
-    </nav>
     <MockExamShell
+      // On the start screen, under the title. It used to sit above the site header on every exam screen.
+      introNotice={<>Looking for Ontario OIT Wastewater?{" "}
+        <Link href="/oit-ww-mock" className="font-semibold text-blue-800 underline underline-offset-4">Open the Wastewater mock exam</Link>.</>}
       title="Ontario OIT Water Mock Exam"
       badge="ONTARIO OPERATOR-IN-TRAINING · WATER"
       metaDescription={`Ontario OIT preparation. Echelon ${oitMockDescription("oit")}. Review your results by module.`}
@@ -72,6 +69,5 @@ export default function OITMockExam() {
       currentPath="/oit-mock"
       infoLine={`${totalQuestions} questions · Ontario OIT Water`}
     />
-    </>
   );
 }

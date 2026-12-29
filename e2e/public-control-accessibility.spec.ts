@@ -202,3 +202,82 @@ for (const path of ["/process", "/wastewater"]) {
     expect(overview.smallest).toBeGreaterThanOrEqual(12);
   });
 }
+
+test("the first Tab stop skips the menu and lands on the page's own heading", async ({ page }) => {
+  await page.goto("/pricing");
+  const heading = page.getByRole("heading", { level: 1 }).first();
+  await heading.waitFor();
+  const address = page.url();
+  await page.keyboard.press("Tab");
+  const skip = page.getByRole("link", { name: "Skip to content", exact: true });
+  await expect(skip).toBeFocused();
+  // Clipped to nothing until it has focus, then on screen and large enough to read.
+  const box = (await skip.boundingBox())!;
+  expect(box.y).toBeGreaterThanOrEqual(0);
+  expect(box.height).toBeGreaterThanOrEqual(44);
+  expect(box.width).toBeGreaterThan(100);
+  await page.keyboard.press("Enter");
+  await expect(heading).toBeFocused();
+  // The address keeps its own #section for the links that rely on one.
+  expect(page.url()).toBe(address);
+  // The next Tab carries on from the page, not from the menu again.
+  await page.keyboard.press("Tab");
+  expect(await page.evaluate(() => !!document.activeElement?.closest(".echelon-site-header"))).toBe(false);
+  await page.mouse.click(5, 300);
+  expect((await skip.boundingBox())!.height).toBeLessThanOrEqual(1);
+});
+
+test("French pages say they are French, and name an English-only course as English", async ({ page }) => {
+  // Start in French once. Later in this test the visitor switches to English.
+  await page.addInitScript(() => { if (!localStorage.getItem("echelon-site-language")) localStorage.setItem("echelon-site-language", "fr"); });
+  // Teams sets no page language of its own. It used to tell browsers it was English.
+  await page.goto("/teams");
+  await page.getByRole("heading", { level: 1 }).first().waitFor();
+  await expect(page.locator("html")).toHaveAttribute("lang", "fr-CA");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Aller au contenu", exact: true })).toBeFocused();
+
+  // A French menu over an English course: one line says the course is in English.
+  await page.goto("/formulas-water1?course=class1-water");
+  const course = page.locator(".echelon-course-bar .echelon-course-copy small");
+  await expect(course).toContainText("cours en anglais");
+
+  // In English there is nothing to explain.
+  await page.evaluate(() => localStorage.setItem("echelon-site-language", "en"));
+  await page.reload();
+  await expect(course).toBeVisible();
+  await expect(course).not.toContainText("cours en anglais");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});
+
+test("a wrong address shows the site menu and two ways on", async ({ page }) => {
+  const response = await page.goto("/this-page-does-not-exist");
+  expect(response!.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Page Not Found");
+  await expect(page.locator(".echelon-site-header")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Go to the home page", exact: true })).toHaveAttribute("href", "/");
+  const finder = page.getByRole("link", { name: "Find your course", exact: true }).last();
+  await expect(finder).toHaveAttribute("href", "/#find-course");
+  expect((await finder.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+});
+
+test("the jobs search lives in the page address and Back returns to the previous search", async ({ page }) => {
+  await page.goto("/jobs?province=on");
+  // An older province link still selects the province.
+  await expect(page.getByRole("button", { name: "Ontario", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await page.getByLabel("Job title or employer").fill("treatment operator");
+  await page.getByLabel("City or region").fill("Thunder Bay");
+  await page.getByRole("button", { name: /Search jobs/ }).click();
+  await expect(page).toHaveURL(/\/jobs\?province=ON&q=treatment\+operator&where=Thunder\+Bay$/);
+  await page.getByRole("button", { name: "Alberta", exact: true }).click();
+  await expect(page).toHaveURL(/province=AB/);
+  await page.goBack();
+  await expect(page).toHaveURL(/province=ON&q=treatment\+operator/);
+  await expect(page.getByRole("button", { name: "Ontario", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByLabel("Job title or employer")).toHaveValue("treatment operator");
+  // A shared link opens the same search.
+  await page.goto("/jobs?q=pump&where=Sudbury&province=BC");
+  await expect(page.getByLabel("Job title or employer")).toHaveValue("pump");
+  await expect(page.getByLabel("City or region")).toHaveValue("Sudbury");
+  await expect(page.getByRole("button", { name: "British Columbia", exact: true })).toHaveAttribute("aria-pressed", "true");
+});

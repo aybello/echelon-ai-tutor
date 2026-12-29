@@ -30,6 +30,11 @@ Use the existing CSS variables and scoped styles. The values below describe the 
 - When a tap opens something below the fold, bring it into view. The AI Tutor and a pre-selected exam pass both do this.
 - Let cards grow to their content. Avoid scrolling inside a card or a button.
 - Give every scrolling table a name and keyboard focus.
+- Keep text at 12px or larger. Give form fields 16px text on phones, because an iPhone zooms the whole page in for anything smaller.
+- Size anything a finger taps at 44px or more. Phones give every button and link a 36px floor in the base layer of [index.css](../../client/src/index.css), so a size class such as `min-h-11` takes effect. A rule outside a layer would override every such class.
+- Reserve the room of anything that arrives late, such as a list, a date or a price, so the content under it stays put. Aim for a layout-shift score under 0.1 on a slow phone.
+- The site serves its own [fonts](../../client/src/assets/fonts/README.md) and preloads the common ones. A font that arrives after the page has drawn lays the text out twice and makes the page jump. Keep one weight per `@font-face` rule so text keeps its current boldness.
+- Every page starts with the shared “Skip to content” link and has one main heading for it to land on. A screen with no visible title gets a visually hidden one.
 
 ## One practice quiz across exams
 

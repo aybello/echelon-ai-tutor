@@ -90,7 +90,9 @@ export default function PracticeSaveStatus({ courseKey }: { courseKey?: string }
     notifyPracticeSave(scope, removed ? t("save.dismissed") : t("save.dismissFailed"));
   }
   if (!pending.length && !message && !warnings.length && !unavailable) return null;
-  return <div role="status" aria-live="polite" className="border border-amber-200 bg-amber-50 px-4 py-2 text-sm text-slate-900">
+  // Amber means the learner should look at something. "Answer saved" is good news, so it stays quiet.
+  const attention = pending.length > 0 || warnings.length > 0 || unavailable;
+  return <div role="status" aria-live="polite" className={attention ? "border border-amber-200 bg-amber-50 px-4 py-2 text-sm text-slate-900" : "px-4 py-1 text-xs text-slate-600"}>
     {message && <p>{message}</p>}
     {unavailable && <p>{t("save.storageUnavailable")}</p>}
     {warnings.map(([id, warning]) => <p key={id}>{warning} {t("save.noDurable")}</p>)}

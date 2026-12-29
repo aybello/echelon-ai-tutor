@@ -31,9 +31,9 @@ describe("suggestNextStep: each rule", () => {
   it("rule 2: five or more missed questions suggests a review, with the count", () => {
     const step = suggestNextStep(withInput({ missedQuestionCount: 5 }));
     expect(step.rule).toBe("missed");
-    expect(step.message).toBe("Review your 5 missed questions.");
+    expect(step.message).toBe("You have 5 questions to retry in this course.");
     expect(step.action).toEqual({ type: "missed-questions" });
-    expect(suggestNextStep(withInput({ missedQuestionCount: 12 })).message).toBe("Review your 12 missed questions.");
+    expect(suggestNextStep(withInput({ missedQuestionCount: 12 })).message).toBe("You have 12 questions to retry in this course.");
   });
 
   it("rule 2 needs five: four missed questions is not enough", () => {

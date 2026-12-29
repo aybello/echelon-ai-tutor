@@ -3,6 +3,7 @@
  * Shown only on wide screens (CSS) and only while the AI tutor panel is closed.
  */
 import { useStudyText } from "@/lib/studyLocale";
+import { railMissedKey } from "@/lib/missedRetry";
 
 type Answered = { module?: string; correct?: boolean };
 
@@ -40,7 +41,7 @@ export default function PracticeSessionRail({ history, missedCount }: { history:
           })}
         </ul>
       )}
-      {missedCount > 0 && <p className="practice-rail-missed">{t(missedCount === 1 ? "rail.missedOne" : "rail.missedMany", { count: missedCount })}</p>}
+      {missedCount > 0 && <p className="practice-rail-missed">{t(railMissedKey(missedCount), { count: missedCount })}</p>}
     </aside>
   );
 }

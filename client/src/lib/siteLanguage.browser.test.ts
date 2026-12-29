@@ -7,7 +7,7 @@ let browser: Browser;
 let script: string;
 beforeAll(async () => {
   const result = await build({
-    bundle: true, write: false, format: "iife", jsx: "automatic",
+    bundle: true, write: false, format: "iife", jsx: "automatic", loader: { ".css": "empty" },
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import React from 'react';
       import { createRoot } from 'react-dom/client';

@@ -91,7 +91,7 @@ function ClaimContent({ isCurrent }: BillingLifetime) {
     onError: (error) => { if (isCurrent()) toast.error(error.message); },
   });
 
-  const courseName = pass?.courseName ?? invitation?.courseName ?? "your assigned course";
+  const courseName = pass?.courseName ?? invitation?.courseName ?? "Your assigned course";
   const termMonths = pass?.termMonths ?? invitation?.termMonths;
   const hasEnded = !!pass?.accessEndsAt && new Date(pass.accessEndsAt).getTime() <= now;
   const isActive = pass?.status === "active" && !hasEnded;

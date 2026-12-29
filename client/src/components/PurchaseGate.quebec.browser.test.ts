@@ -472,7 +472,8 @@ describe("what the gate tells a learner", () => {
       const gate = page.getByRole("dialog", { name: /^Unlock / });
       await gate.waitFor({ timeout: 4000 });
       expect(await gate.getByRole("button", { name: /^Buy 12-Month Exam Pass - US\$\d+ →$/ }).count()).toBe(1);
-      expect(await gate.getByRole("link", { name: /Already purchased\? Restore access/ }).count()).toBe(1);
+      expect(await gate.getByRole("link", { name: "Already bought this course? Sign in →" }).count()).toBe(1);
+      expect(await gate.getByRole("link", { name: /Log in|Restore/ }).count()).toBe(0);
       expect(await gate.getByText("Signed in as").count()).toBe(0);
       expect(await page.evaluate(() => (window as any).passTermCalls ?? 0)).toBe(0);
     } finally { await page.close(); }
@@ -493,7 +494,7 @@ describe("what the gate tells a learner", () => {
       const text = (await gate.textContent()) ?? "";
       expect(text).toMatch(/Your access to .+ ended on June 15, 2026\. Renew for US\$\d+ to open the full course for 12 more months\./);
       expect(text).toContain("Signed in as learner@example.test.");
-      expect(text).not.toContain("Restore access");
+      expect(text).not.toContain("Already bought this course?");
       expect(await gate.getByRole("link", { name: "Bought with a different email?" }).getAttribute("href")).toBe("/account");
       await gate.getByRole("button", { name: /^Renew 12-Month Exam Pass - US\$\d+ →$/ }).click();
       await page.waitForFunction(() => (window as any).checkouts.length === 1);
@@ -538,7 +539,7 @@ describe("what the gate tells a learner", () => {
       const gate = page.getByRole("dialog", { name: /^Débloquer / });
       await gate.waitFor({ timeout: 4000 });
       expect(await gate.getByRole("button", { name: /Acheter le cours/ }).count()).toBe(1);
-      expect(await gate.getByText(/Déjà acheté\? Rétablir mon accès/).count()).toBe(1);
+      expect(await gate.getByRole("link", { name: "Déjà acheté? Connectez-vous →" }).count()).toBe(1);
       expect(await gate.getByText("Signed in as").count()).toBe(0);
       expect(await page.evaluate(() => (window as any).passTermCalls ?? 0)).toBe(0);
     } finally { await page.close(); }

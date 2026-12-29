@@ -75,8 +75,9 @@ export function suggestNextStep(input: NextStepInput): NextStep {
   if (input.missedQuestionCount >= NEXT_STEP_MISSED_MINIMUM) {
     return {
       rule: "missed",
-      message: `Review your ${input.missedQuestionCount} missed questions.`,
-      buttonLabel: "Review missed questions",
+      // The count is for the whole course, so it can be larger than the mock just finished.
+      message: `You have ${input.missedQuestionCount} questions to retry in this course.`,
+      buttonLabel: "Retry missed questions",
       action: { type: "missed-questions" },
     };
   }

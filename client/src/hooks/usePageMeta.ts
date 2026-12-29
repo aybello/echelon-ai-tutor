@@ -48,6 +48,11 @@ export function usePageMeta({ title, description, keywords, path, usOnly, noinde
     const canonical = canonicalPage(hostnameFromAuthority(window.location.host), { indexable: !blocked || stagedQuebecLanding, path: path ?? route.path, usOnly });
     document.title = fullTitle;
     document.documentElement.lang = HTML_LANG[locale];
+    // A page with a language of its own (a Quebec course) keeps it. The site
+    // language provider sets the tag for every other page, including the few
+    // that never call this hook, and must not overwrite this one.
+    if (pageLocale) document.documentElement.dataset.fixedLang = pageLocale;
+    else delete document.documentElement.dataset.fixedLang;
     setMeta("description", description);
     if (keywords) setMeta("keywords", keywords); else document.querySelector('meta[name="keywords"]')?.remove();
     setMeta("og:title", fullTitle, true);
@@ -73,5 +78,6 @@ export function usePageMeta({ title, description, keywords, path, usOnly, noinde
         const el = document.createElement("link"); el.rel = "alternate"; el.hreflang = alternate.language; el.href = alternate.href; document.head.appendChild(el);
       }
     }
-  }, [title, description, keywords, path, usOnly, noindex, image, locale, location]);
+    return () => { delete document.documentElement.dataset.fixedLang; };
+  }, [title, description, keywords, path, usOnly, noindex, image, locale, pageLocale, location]);
 }

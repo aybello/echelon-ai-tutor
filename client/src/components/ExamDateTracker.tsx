@@ -127,7 +127,7 @@ export default function ExamDateTracker({ email, productKey, productLabel, color
             <div style={{ fontSize: 12, fontWeight: 800, color: urgencyColor }}>
               {getUrgencyLabel(days)}
             </div>
-            <div style={{ fontSize: 11, color: "#5B6B82", marginTop: 1 }}>
+            <div style={{ fontSize: 12, color: "#5B6B82", marginTop: 1 }}>
               {days >= 0 ? formatExamDate(examDate) : "Exam date passed"}
             </div>
           </div>
@@ -135,13 +135,13 @@ export default function ExamDateTracker({ email, productKey, productLabel, color
         <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
           <button
             onClick={() => { setDateInput(""); setShowPicker(true); }}
-            style={{ fontSize: 11, color: "#5B6B82", background: "rgba(30,41,59,0.8)", border: "1px solid #334155", borderRadius: 6, padding: "4px 10px", cursor: "pointer", fontFamily: "inherit", fontWeight: 600 }}
+            style={{ fontSize: 12, color: "#5B6B82", background: "rgba(30,41,59,0.8)", border: "1px solid #334155", borderRadius: 6, padding: "4px 10px", cursor: "pointer", fontFamily: "inherit", fontWeight: 600 }}
           >
             Change
           </button>
           <button
             onClick={() => removeExamDate.mutate({ email, productKey })}
-            style={{ fontSize: 11, color: "#5B6B82", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit" }}
+            style={{ fontSize: 12, color: "#5B6B82", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit" }}
           >
             ✕
           </button>
@@ -175,7 +175,7 @@ export default function ExamDateTracker({ email, productKey, productLabel, color
             </button>
             <button
               onClick={() => setShowPicker(false)}
-              style={{ fontSize: 11, color: "#5B6B82", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit" }}
+              style={{ fontSize: 12, color: "#5B6B82", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit" }}
             >
               Cancel
             </button>
@@ -224,12 +224,12 @@ export default function ExamDateTracker({ email, productKey, productLabel, color
           </button>
           <button
             onClick={() => setShowPicker(false)}
-            style={{ fontSize: 11, color: "#5B6B82", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit" }}
+            style={{ fontSize: 12, color: "#5B6B82", background: "none", border: "none", cursor: "pointer", fontFamily: "inherit" }}
           >
             Skip
           </button>
         </div>
-        <div style={{ fontSize: 11, color: "#475569", marginTop: 6 }}>
+        <div style={{ fontSize: 12, color: "#475569", marginTop: 6 }}>
           We'll show you a countdown and send study reminders. Optional — you can remove it anytime.
         </div>
       </div>
@@ -246,7 +246,7 @@ export default function ExamDateTracker({ email, productKey, productLabel, color
         display: "flex", alignItems: "center", gap: 6,
         background: "none", border: "1px dashed #334155",
         borderRadius: 8, padding: "6px 12px",
-        fontSize: 11, color: "#475569", cursor: "pointer",
+        fontSize: 12, color: "#475569", cursor: "pointer",
         fontFamily: "inherit", fontWeight: 600,
         transition: "border-color 0.15s, color 0.15s",
       }}

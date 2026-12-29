@@ -5,7 +5,7 @@ import { PersonalBillingSession, type BillingLifetime } from "@/components/Perso
 import { OperatorReceipts } from "@/components/OperatorReceipts";
 import { getAllCourses, getCoursesForFamily } from "@shared/courseRegistry";
 import { wastewaterStreamForProduct } from "@shared/wastewaterPaths";
-// Account.tsx — Restore Access / My Passes
+// Account.tsx — Sign in / My Account
 // Design: Light theme — white cards, #F1F5F9 background, slate text (matches site)
 import { useState, useEffect } from "react";
 import { useAuth } from "@/_core/hooks/useAuth";
@@ -121,7 +121,7 @@ function OtpAccessSection({ email }: { email: string }) {
         <span style={{ fontSize: 18 }}>📱</span>
         <div>
           <p style={{ color: "#1E293B", fontWeight: 700, fontSize: 12, margin: "0 0 2px" }}>{tr("Access on another device", "Accès sur un autre appareil")}</p>
-          <p style={{ color: "#5B6B82", fontSize: 11, margin: 0 }}>{tr("Use a 6-digit code sent to", "Utilisez un code à 6 chiffres envoyé à")} <strong>{email}</strong> {tr("to access your courses on mobile or another browser.", "pour accéder à vos cours sur un appareil mobile ou dans un autre navigateur.")}</p>
+          <p style={{ color: "#5B6B82", fontSize: 12, margin: 0 }}>{tr("Use a 6-digit code sent to", "Utilisez un code à 6 chiffres envoyé à")} <strong>{email}</strong> {tr("to access your courses on mobile or another browser.", "pour accéder à vos cours sur un appareil mobile ou dans un autre navigateur.")}</p>
         </div>
       </div>
       <a
@@ -147,8 +147,8 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
   const tr = useT();
   const EXAM_META = accountExamMeta(tr);
   usePageMeta({
-    title: tr("My Passes — Echelon Institute", "Mes accès — Echelon Institute"),
-    description: tr("Sign in with your checkout or team-invitation email and verify the six-digit inbox code to view your current Echelon Institute course access on any device.", "Connectez-vous avec l’adresse courriel utilisée pour le paiement ou l’invitation à rejoindre une équipe et vérifiez le code à six chiffres reçu par courriel pour consulter vos accès actuels aux cours d’Echelon Institute sur n’importe quel appareil."),
+    title: tr("My Account — Echelon Institute", "Mon compte — Echelon Institute"),
+    description: tr("Sign in with the email you bought with, or the one your team invited, to see your Echelon Institute courses on any device.", "Connectez-vous avec l’adresse courriel utilisée pour votre achat, ou celle où votre équipe vous a invité, pour retrouver vos cours Echelon Institute sur tout appareil."),
     keywords: "restore access, my passes, Echelon Institute account",
     noindex: true
   });
@@ -378,7 +378,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
         {/* Header */}
         <div style={{ textAlign: "left", marginBottom: 26 }}>
           <h1 style={{ fontSize: 30, fontWeight: 900, color: "#0F172A", margin: "0 0 10px", letterSpacing: "-0.02em" }}>
-            {isAnyAuthenticated ? (isPersonalBilling ? tr("Individual Billing & Passes", "Facturation & accès individuels") : tr("My Account", "Mon compte")) : tr("Restore Access", "Rétablir l’accès")}
+            {isAnyAuthenticated ? (isPersonalBilling ? tr("Individual Billing & Passes", "Facturation & accès individuels") : tr("My Account", "Mon compte")) : tr("Sign in", "Connexion")}
           </h1>
           <p style={{ fontSize: 15, color: "#475569", maxWidth: 600, margin: 0, lineHeight: 1.6 }}>
             {isPersonalBilling && isAnyAuthenticated
@@ -391,7 +391,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
               ? tr(`Signed in as ${emailSession}. Your receipts and active passes are shown below.`, `Connexion avec ${emailSession}. Vos reçus et vos accès actifs figurent ci-dessous.`)
               : isPersonalBilling
               ? tr("Sign in with the email you used at checkout to view your receipts.", "Connectez-vous avec l’adresse courriel utilisée lors du paiement pour consulter vos reçus.")
-              : tr("Sign in with your checkout or team-invitation email. Enter the six-digit code sent to that inbox to view your current access. The code verifies inbox ownership before showing paid course access.", "Connectez-vous avec l’adresse courriel utilisée pour le paiement ou l’invitation à rejoindre une équipe. Saisissez le code à six chiffres envoyé à cette adresse pour consulter vos accès actuels. Le code confirme que la boîte de réception vous appartient avant d’afficher vos accès aux cours payants.")}
+              : tr("Enter the email you bought with, or the one your team invited. If it matches an account, we will email you a six-digit code to sign in. There is no password.", "Entrez l’adresse courriel utilisée pour votre achat, ou celle où votre équipe vous a invité. Si elle correspond à un compte, nous vous enverrons un code à six chiffres pour vous connecter. Aucun mot de passe n’est requis.")}
           </p>
           {isPersonalBilling && isManager && (
             <Link href="/team" style={{ display: "inline-block", marginTop: 12, color: "#1D4ED8", fontSize: 13, fontWeight: 700 }}>
@@ -420,7 +420,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
               <div key={s.step} style={{ display: "flex", alignItems: "center", gap: 10, background: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: 12, padding: "10px 16px", flex: "1 1 160px", minWidth: 160, boxShadow: "0 1px 3px rgba(0,0,0,0.05)" }}>
                 <div className="step-badge" style={{ background: "#1D4ED8", color: "#fff" }}>{s.step}</div>
                 <div>
-                  <div style={{ fontSize: 11, color: "#5B6B82", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>{s.icon}</div>
+                  <div style={{ fontSize: 12, color: "#5B6B82", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>{s.icon}</div>
                   <div style={{ fontSize: 12, color: "#334155", fontWeight: 600, marginTop: 2 }}>{s.label}</div>
                 </div>
               </div>
@@ -433,7 +433,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
         <div className="account-card" style={{ padding: 28, marginBottom: 24 }}>
           <form onSubmit={handleSubmit}>
             <label htmlFor="restore-email" style={{ display: "block", fontSize: 13, fontWeight: 700, color: "#334155", marginBottom: 8, letterSpacing: "0.02em" }}>
-              {tr("Checkout or team-invitation email address", "Adresse courriel utilisée pour le paiement ou l’invitation à rejoindre une équipe")}
+              {tr("Email address", "Adresse courriel")}
             </label>
             <div className="restore-form-row" style={{ display: "flex", gap: 10 }}>
               <input
@@ -478,13 +478,12 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
           {/* Trust signals */}
           <div style={{ display: "flex", gap: 20, marginTop: 18, flexWrap: "wrap" }}>
             {[
-              { icon: "🔒", text: tr("Inbox verification protects your course access", "La vérification de votre boîte de réception protège votre accès aux cours") },
-              { icon: "🔢", text: tr("Six-digit inbox code for eligible accounts", "Code à six chiffres envoyé par courriel pour les comptes admissibles") },
-              { icon: "📱", text: tr("Works on any device or browser", "Fonctionne sur tout appareil ou navigateur") },
+              { icon: "🔒", text: tr("Only someone who can open your email can see your courses", "Seule une personne ayant accès à vos courriels peut voir vos cours") },
+              { icon: "📱", text: tr("Works on any phone or computer", "Fonctionne sur tout téléphone ou ordinateur") },
             ].map(t => (
               <div key={t.text} style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                <span style={{ fontSize: 12 }}>{t.icon}</span>
-                <span style={{ fontSize: 11, color: "#5B6B82", fontWeight: 500 }}>{t.text}</span>
+                <span style={{ fontSize: 13 }} aria-hidden="true">{t.icon}</span>
+                <span style={{ fontSize: 13, color: "#475569", fontWeight: 500 }}>{t.text}</span>
               </div>
             ))}
           </div>
@@ -509,7 +508,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
                       setTimeout(() => setCopiedEmail(false), 2000);
                     }}
                     title={tr("Copy email", "Copier l’adresse courriel")}
-                    style={{ background: "#DCFCE7", border: "1px solid #BBF7D0", borderRadius: 8, padding: "4px 10px", fontSize: 11, color: "#15803D", fontWeight: 700, cursor: "pointer", fontFamily: "inherit", flexShrink: 0 }}
+                    style={{ background: "#DCFCE7", border: "1px solid #BBF7D0", borderRadius: 8, padding: "4px 10px", fontSize: 12, color: "#15803D", fontWeight: 700, cursor: "pointer", fontFamily: "inherit", flexShrink: 0 }}
                   >
                     {copiedEmail ? tr("Copied!", "Copié !") : tr("Copy email", "Copier le courriel")}
                   </button>
@@ -521,7 +520,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
                 {/* Active Subscriptions */}
                 {personalSubscriptions.length > 0 && (
                   <div style={{ marginBottom: 24 }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>
+                    <div style={{ fontSize: 12, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>
                       {tr("🔄 Active Individual Subscriptions", "🔄 Abonnements individuels actifs")}
                     </div>
                     <div className="account-card" style={{ overflow: "hidden" }}>
@@ -545,8 +544,8 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
                                   <p style={{ color: "#0F172A", fontWeight: 800, fontSize: 14, margin: "0 0 3px" }}>{tierLabel}</p>
                                   <p style={{ color: "#5B6B82", fontSize: 12, margin: "0 0 4px" }}>{provinceLabel}</p>
                                   <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                                    <span style={{ fontSize: 11, color: "#15803D", fontWeight: 700, background: "#DCFCE7", border: "1px solid #BBF7D0", borderRadius: 6, padding: "2px 8px" }}>{tr("Active", "Actif")}</span>
-                                    <span style={{ fontSize: 11, color: "#5B6B82" }}>Renews {renewalDate}</span>
+                                    <span style={{ fontSize: 12, color: "#15803D", fontWeight: 700, background: "#DCFCE7", border: "1px solid #BBF7D0", borderRadius: 6, padding: "2px 8px" }}>{tr("Active", "Actif")}</span>
+                                    <span style={{ fontSize: 12, color: "#5B6B82" }}>Renews {renewalDate}</span>
                                     <span style={{ fontSize: 12, color: daysLeft < 30 ? "#B45309" : "#5B6B82" }}>{daysLeft} days remaining</span>
                                   </div>
                                 </div>
@@ -569,7 +568,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
                         );
                       })}
                       <div style={{ padding: "12px 24px", background: "#FAFAFA", borderTop: "1px solid #F1F5F9" }}>
-                        <p style={{ fontSize: 11, color: "#5B6B82", margin: 0 }}>
+                        <p style={{ fontSize: 12, color: "#5B6B82", margin: 0 }}>
                           {tr("Your subscription unlocks all included exam types below. To cancel, update payment, or view invoices, click \"Manage Subscription\" above.", "Votre abonnement vous donne accès à tous les types d’examens inclus ci-dessous. Pour annuler votre abonnement, mettre à jour votre mode de paiement ou consulter vos factures, cliquez sur \"Gérer l’abonnement\" ci-dessus.")}
                         </p>
                       </div>
@@ -580,7 +579,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
                 {/* Ontario passes */}
                 {ontarioPasses.length > 0 && (
                   <div style={{ marginBottom: 20 }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>
+                    <div style={{ fontSize: 12, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>
                       {tr("🍁 Ontario Certification Passes", "🍁 Accès aux préparations à la certification en Ontario")}
                     </div>
                     <div className="account-card" style={{ overflow: "hidden" }}>
@@ -596,7 +595,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
                                 </div>
                                 <div>
                                   <p style={{ color: "#0F172A", fontWeight: 700, fontSize: 13, margin: "0 0 3px" }}>{meta.label}</p>
-                                  <p style={{ color: "#5B6B82", fontSize: 11, margin: 0 }}>{tr("Unlimited practice · AI Tutor · Mock Exam · Flashcards", "Pratique illimitée · Tuteur IA · Examen blanc · Cartes mémoire")}</p>
+                                  <p style={{ color: "#5B6B82", fontSize: 12, margin: 0 }}>{tr("Unlimited practice · AI Tutor · Mock Exam · Flashcards", "Pratique illimitée · Tuteur IA · Examen blanc · Cartes mémoire")}</p>
                                   {accessLine(examType)}
                                 </div>
                               </div>
@@ -644,7 +643,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
 
                 {quebecPasses.length > 0 && (
                   <section lang="fr" aria-labelledby="quebec-passes" style={{ marginBottom: 20 }}>
-                    <h2 id="quebec-passes" style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>
+                    <h2 id="quebec-passes" style={{ fontSize: 12, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>
                       Cours du Québec
                     </h2>
                     <div className="account-card" style={{ overflow: "hidden" }}>
@@ -671,7 +670,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
                 {/* WPI passes */}
                 {wpiPasses.length > 0 && (
                   <div style={{ marginBottom: 20 }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>
+                    <div style={{ fontSize: 12, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>
                       {tr("🌊 WPI Certification Passes", "🌊 Accès aux préparations à la certification WPI")}
                     </div>
                     <div className="account-card" style={{ overflow: "hidden" }}>
@@ -688,7 +687,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
                                 </div>
                                 <div>
                                   <p style={{ color: "#0F172A", fontWeight: 700, fontSize: 13, margin: "0 0 3px" }}>{meta.label}</p>
-                                  <p style={{ color: "#5B6B82", fontSize: 11, margin: 0 }}>{tr("Unlimited practice · AI Tutor · Mock Exam · Flashcards", "Pratique illimitée · Tuteur IA · Examen blanc · Cartes mémoire")}</p>
+                                  <p style={{ color: "#5B6B82", fontSize: 12, margin: 0 }}>{tr("Unlimited practice · AI Tutor · Mock Exam · Flashcards", "Pratique illimitée · Tuteur IA · Examen blanc · Cartes mémoire")}</p>
                                   {accessLine(examType)}
                                 </div>
                               </div>
@@ -737,7 +736,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
                 {/* U.S. individual passes */}
                 {usPasses.length > 0 && (
                   <div style={{ marginBottom: 20 }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>
+                    <div style={{ fontSize: 12, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>
                       {tr("🇺🇸 US Operator Certification Passes", "🇺🇸 Accès aux préparations à la certification des opérateurs aux États-Unis")}
                     </div>
                     <div className="account-card" style={{ overflow: "hidden" }}>
@@ -755,7 +754,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
                                 </div>
                                 <div>
                                   <p style={{ color: "#0F172A", fontWeight: 700, fontSize: 13, margin: "0 0 3px" }}>{meta.label}</p>
-                                  <p style={{ color: "#5B6B82", fontSize: 11, margin: 0 }}>{pass ? tr("State editions · Practice · AI Tutor", "Éditions par État · Pratique · Tuteur IA") : tr("Unlimited practice · AI Tutor · Mock Exam · Flashcards", "Pratique illimitée · Tuteur IA · Examen blanc · Cartes mémoire")}</p>
+                                  <p style={{ color: "#5B6B82", fontSize: 12, margin: 0 }}>{pass ? tr("State editions · Practice · AI Tutor", "Éditions par État · Pratique · Tuteur IA") : tr("Unlimited practice · AI Tutor · Mock Exam · Flashcards", "Pratique illimitée · Tuteur IA · Examen blanc · Cartes mémoire")}</p>
                                   {accessLine(examType)}
                                 </div>
                               </div>
@@ -802,7 +801,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
                 {/* Unknown passes */}
                 {otherPasses.length > 0 && (
                   <div style={{ marginBottom: 20 }}>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>{tr("Other Passes", "Autres accès")}</div>
+                    <div style={{ fontSize: 12, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>{tr("Other Passes", "Autres accès")}</div>
                     <div className="account-card" style={{ overflow: "hidden" }}>
                       {otherPasses.map((examType: string) => (
                         <div key={examType} className="pass-row">
@@ -810,7 +809,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
                             <div style={{ width: 42, height: 42, borderRadius: 10, background: "#F1F5F9", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20 }}>📋</div>
                             <div>
                               <p style={{ color: "#0F172A", fontWeight: 700, fontSize: 13, margin: "0 0 3px" }}>{examType}</p>
-                              <p style={{ color: "#5B6B82", fontSize: 11, margin: 0 }}>{tr("Active pass", "Accès actif")}</p>
+                              <p style={{ color: "#5B6B82", fontSize: 12, margin: 0 }}>{tr("Active pass", "Accès actif")}</p>
                             </div>
                           </div>
                         </div>
@@ -941,7 +940,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
             <span style={{ fontSize: 18 }}>⭐</span>
             {tr("Rate Echelon on Google", "Évaluer Echelon sur Google")}
           </a>
-          <p style={{ fontSize: 11, color: "#5B6B82", marginTop: 6 }}>
+          <p style={{ fontSize: 12, color: "#5B6B82", marginTop: 6 }}>
             {tr("Your review helps other operators find quality training.", "Votre avis aide d’autres opérateurs à trouver une formation de qualité.")}
           </p>
         </div>}
@@ -949,7 +948,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
         {/* Clear device state / sign out */}
         <div style={{ marginTop: 40, borderTop: "1px solid #E2E8F0", paddingTop: 24, display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
           <p style={{ fontSize: 12, color: "#5B6B82", margin: 0, textAlign: "center" }}>
-            {tr("Using a shared or public device? Clear all saved access from this browser.", "Vous utilisez un appareil partagé ou public? Effacez tous les accès enregistrés dans ce navigateur.")}
+            {tr("On a shared or public computer? Forget this device to sign out and remove your saved access from this browser.", "Sur un ordinateur partagé ou public? Oubliez cet appareil pour vous déconnecter et retirer vos accès enregistrés de ce navigateur.")}
           </p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
             <button
@@ -960,7 +959,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
                 cursor: "pointer", fontFamily: "inherit",
               }}
             >
-              {tr("🗑️ Clear Device State", "🗑️ Effacer les données d’accès de l’appareil")}
+              {tr("Forget this device", "Oublier cet appareil")}
             </button>
             {isAnyAuthenticated && (
               <button
@@ -977,7 +976,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
           </div>
           <a
             href="mailto:abello@echeloninstitute.ca?subject=Account%20Help"
-            style={{ fontSize: 11, color: "#5B6B82", fontWeight: 500 }}
+            style={{ fontSize: 12, color: "#5B6B82", fontWeight: 500 }}
           >
             Need help? Contact abello@echeloninstitute.ca
           </a>
