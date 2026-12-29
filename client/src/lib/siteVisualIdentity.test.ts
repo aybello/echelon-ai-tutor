@@ -12,10 +12,14 @@ describe("Echelon technical visual identity", () => {
     const study = read("client/src/styles/StudyDesign.css");
     const admin = read("client/src/pages/admin.css");
 
-    expect(html).toContain("family=Manrope");
-    expect(html).toContain("family=Source+Sans+3");
-    expect(html).toContain("family=IBM+Plex+Mono");
-    for (const source of [html, system, study, admin]) {
+    // The site serves its own font files; the page preloads the common ones.
+    const fonts = read("client/src/styles/fonts.css");
+    for (const family of ["Manrope", "Source Sans 3", "IBM Plex Mono", "Sora"]) {
+      expect(fonts).toContain(`font-family: "${family}"`);
+    }
+    expect(html).toContain('href="/src/assets/fonts/manrope-latin-wght-normal.woff2"');
+    expect(html).toContain('href="/src/assets/fonts/source-sans-3-latin-wght-normal.woff2"');
+    for (const source of [html, system, study, admin, fonts]) {
       expect(source).not.toMatch(/DM[ +]Serif|Fraunces|Georgia/);
     }
     expect(system).toContain('font-family: Manrope');

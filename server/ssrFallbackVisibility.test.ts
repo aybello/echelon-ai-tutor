@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
 import { injectSeoIntoTemplate, META_MAP } from "./pageSsr";
@@ -106,12 +106,31 @@ describe("initial application loading display", () => {
     expect(alias.html).toContain('<meta name="robots" content="noindex, nofollow"');
     expect(prepareAppFallback(template, "/interactive-learning").html).toContain('content="index, follow"');
   });
-  it("keeps Sora identity without making the remote font sheet block first content", () => {
-    expect(template).toContain('rel="preload" as="style"');
-    expect(template).toContain("family=Sora");
+  it("serves the site's typefaces itself and asks for the common ones before the app script", () => {
+    // Fonts from another host arrived after the page had drawn, so text was laid out
+    // twice and the page jumped. They now come from the site, ahead of the app script.
+    expect(template).not.toContain("fonts.googleapis.com");
+    expect(template).not.toContain("fonts.gstatic.com");
     expect(template).not.toMatch(/\son[a-z]+\s*=/i);
-    expect(template).toContain('id="echelon-font-style"');
-    expect(template).toMatch(/<noscript>[\s\S]*rel="stylesheet"/);
+    const preloads = Array.from(
+      template.matchAll(/<link rel="preload" as="font" type="font\/woff2" crossorigin href="([^"]+)"/g), match => match[1]);
+    expect(preloads).toEqual([
+      "/src/assets/fonts/sora-latin-wght-normal.woff2",
+      "/src/assets/fonts/manrope-latin-wght-normal.woff2",
+      "/src/assets/fonts/source-sans-3-latin-wght-normal.woff2",
+    ]);
+    for (const file of preloads) expect(existsSync(`client${file}`), file).toBe(true);
+    expect(template.indexOf('rel="preload" as="font"')).toBeLessThan(template.indexOf('<script type="module"'));
+
+    const fonts = readFileSync("client/src/styles/fonts.css", "utf8");
+    for (const family of ["Sora", "Manrope", "Source Sans 3", "IBM Plex Mono"]) expect(fonts).toContain(`font-family: "${family}"`);
+    const files = Array.from(fonts.matchAll(/url\("\.\.\/assets\/fonts\/([^"]+)"\)/g), match => match[1]);
+    expect(files.length).toBeGreaterThan(40);
+    for (const file of files) expect(existsSync(`client/src/assets/fonts/${file}`), file).toBe(true);
+    // One weight per rule, as Google served them. A range would change how bold text looks.
+    expect(fonts).not.toMatch(/font-weight:\s*\d+\s+\d+/);
+    expect(fonts.match(/font-display: swap;/g)).toHaveLength(files.length);
+    expect(readFileSync("client/src/main.tsx", "utf8")).toContain('import "./styles/fonts.css";');
   });
   it("hides only the temporary server preview before app startup, not the app or route indicator", () => {
     expect(template).toContain('.echelon-boot-pending #root > [data-ssr-fallback="true"] { visibility:hidden; }');
