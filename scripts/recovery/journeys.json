@@ -40,5 +40,12 @@
   [39, "client/src/pages/OrgDashboard.usReturn.identity.browser.test.ts", "keeps the same signature on retry"],
   [40, "client/src/pages/OrgDashboard.usReturn.identity.browser.test.ts", "distinguishes an invalid signature"],
   [41, "client/src/pages/orgDashboardOrganizationIsolation.test.ts", "clearing the validated A cohort before B"],
-  [42, "server/tutor.memory.test.ts", "rejects message arrays just above each wire limit"]
+  [42, "server/tutor.memory.test.ts", "rejects message arrays just above each wire limit"],
+  [43, "client/src/pages/Quick10.refetch.browser.test.ts", "Quick 10 account checks"],
+  [44, "client/src/pages/USGuideQuiz.browser.test.ts", "Public guide Quick 10 recovery"],
+  [45, "client/src/pages/QcBankStudyRoute.browser.test.ts", "returns from French topic notes"],
+  [46, "client/src/pages/Machinist429ACourse.browser.test.ts", "keeps a free 429A Quick 10 in order"],
+  [47, "client/src/pages/WastewaterCourse.browser.test.ts", "rechecks access before returning to the same signed Quick 10"],
+  [48, "client/src/pages/WastewaterCourse.browser.test.ts", "when a second tab changes chapter and grades the same item differently"],
+  [49, "client/src/pages/Quick10.browser.test.ts", "loads the Quebec bank’s notes on request"]
 ]

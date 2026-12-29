@@ -469,12 +469,15 @@ export function useQuizSession({
   const paidSelection = authorized === true && !freeCourse && !qcScope && !selectedTopic;
   const resumeAddress = paidSelection ? JSON.stringify([examType, actorKey, !!usPractice, "paid-standard"]) : null;
   // Unknown, expired and cross-account grants cannot inherit a paid draft.
-  const resumeContext = quizMode === "standard" && !revisionFocus && !revisionSkill && !quizSettings.timedMode && !qcPaused &&
+  // Local courses such as 309A cannot use the server-issued Quick 10.
+  // Keep those drafts separate from ordinary practice, even at the same size.
+  const localQuick = quizMode === "quick10" && (freeCourse || qcScope?.fixedPreview);
+  const resumeContext = (quizMode === "standard" || localQuick) && !revisionFocus && !revisionSkill && !quizSettings.timedMode && !qcPaused &&
     (freeCourse || typeof authorized === "boolean") &&
     (actorKey !== "unverified" || (settledAnonymous.current && (freeCourse || authorized === false))) ?
     JSON.stringify([examType, actorKey, !!usPractice, freeCourse ? "free" : authorized ? "paid" : "preview",
       selectedModule, selectedTopic, calcOnly, quizSettings.difficulty, quizSettings.sessionSize,
-      revisionFocus, revisionSkill, !!qcScope?.fixedPreview]) : null;
+      revisionFocus, revisionSkill, !!qcScope?.fixedPreview, ...(localQuick ? ["quick10"] : [])]) : null;
   type ResumeOwner = { key: string; context: string; generation: number; ready: boolean };
   const resumeOwner = useRef<ResumeOwner | null>(null);
   const resumeFailed = useRef(false);
@@ -1178,6 +1181,7 @@ export function useQuizSession({
     }
     // Quick 10 stop: end session cleanly at 10 (never paywalled)
     if (quizMode === "quick10" && history.length >= 10) {
+      forgetDraft();
       observeAcknowledgedFinish();
       trackQuizCompleted(history, "session_limit");
       setCurrent(null);
@@ -1290,6 +1294,23 @@ export function useQuizSession({
   // ── Mode change ────────────────────────────────────────────────────────────
   const handleModeChange = useCallback(
     (mode: QuizMode) => {
+      // Both Quick 10 entry points must open the same recoverable round.
+      // Leave the current practice draft intact for the trip back.
+      if (mode === "quick10" && !freeCourse && !qcScope?.fixedPreview) {
+        const target = legacyQuick10Redirect(mode, examType, searchString);
+        if (target) {
+          navigateTo(target);
+          return;
+        }
+      }
+      if (freeCourse && (mode === "quick10" || quizMode === "quick10")) {
+        // The free bank has no standalone Quick 10 route. A reload needs
+        // the mode, but no identity, question or answer belongs in the URL.
+        const url = new URL(window.location.href);
+        if (mode === "standard") url.searchParams.delete("mode");
+        else url.searchParams.set("mode", mode);
+        navigateTo(url.pathname + url.search + url.hash, { replace: true });
+      }
       retireActivity();
       setRevisionSkill(undefined);
       setRevisionFocus(undefined);
@@ -1316,7 +1337,8 @@ export function useQuizSession({
         setCurrent(pickRandom(allQuestions));
       }
     },
-    [missedData, allQuestions, clearUI, resetAnalyticsTracking, queue, clearForwardNavigation, retireActivity],
+    [missedData, allQuestions, clearUI, resetAnalyticsTracking, queue, clearForwardNavigation, retireActivity,
+      freeCourse, qcScope, examType, searchString, navigateTo, quizMode],
   );
 
   // ── Settings apply ─────────────────────────────────────────────────────────

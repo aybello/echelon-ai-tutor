@@ -22,6 +22,7 @@ import { trpc } from "@/lib/trpc";
 import { CourseFrame } from "@/components/MachinistCoursePresentation";
 import { bindCourseSuite, CourseSuiteHost, type BoundCourseSuite } from "@/courseSuite/CourseSuiteHost";
 import { signedSplitDriver, type SignedAuthority, type SignedSession } from "@/courseSuite/SignedAssessments";
+import { readSignedQuick10 } from "@/courseSuite/signedQuick10";
 import { useSignedSession } from "@/courseSuite/useSignedSession";
 import { courseSuiteRegistry, courseSuiteTabs, type SuitePage } from "@shared/courseSuite";
 import { watchIdentityChanges } from "@shared/identityChange";
@@ -240,12 +241,25 @@ function Workspace({ binding, book, deny, learner, profile, treatment, outline, 
   const stream = `wastewater-${path.stream}` as const;
   const labContext = new URLSearchParams({ state: path.code, stream }).toString();
   const ny = path.code === "NY" && book.nyMockVersion === nyMockVersion;
-  const [topic, setTopic] = useState("all");
   const topics = profile && book.nyPractice?.[profile.track];
+  const practiceGrade = mockFormat?.grade ?? (guideGrade && grades.length === 1 ? neweaGrade(grades[0]) : undefined);
+  const quickKey = session.quick10 && (practiceGrade || !grades.length || (grades.length === 1 && sdGeneral(path.key, grades[0])))
+    ? session.quick10.key + ":" + (practiceGrade ?? "general") : undefined;
+  const restoreTopic = () => {
+    const prior = quickKey && topics ? readSignedQuick10(quickKey) : undefined;
+    if (!prior || prior.module !== saved.practiceModule) return "all";
+    return prior.topic === "chapters" || prior.topic === "math" || topics?.some(q => String(q.section) === prior.topic)
+      ? prior.topic : "all";
+  };
+  // Rebind the focus before the next grade's practice child mounts. An
+  // effect would first let the outgoing focus discard the incoming draft.
+  const [selected, setSelected] = useState(() => ({ key: quickKey, topic: restoreTopic() }));
+  const setTopic = (topic: string) => setSelected({ key: quickKey, topic });
+  if (selected.key !== quickKey) setTopic(restoreTopic());
+  const topic = selected.topic;
   const focused = topics?.filter(q => topic === "all" || (topic === "math" ? q.math : String(q.section) === topic));
   const practiceFocus = page === "practice" && focused?.length ? new Set(focused.map(q => q.id)) : undefined;
   function chooseGrade(grade: string) {
-    setTopic("all");
     const query = new URLSearchParams();
     if (learner) query.set("state", path.code);
     query.set("tab", page);
@@ -271,7 +285,8 @@ function Workspace({ binding, book, deny, learner, profile, treatment, outline, 
   }
   const mockGuidance = page === "mock" && editionMockGuidance(path.code, path.stream);
   const renderTools = (current: SignedSession, gradeWarning?: string) =>
-    <CourseSuiteHost binding={binding} mockFormat={mockFormat} session={{ ...current, practiceFocus, practiceArea }} page={page} onPage={changePage}
+    <CourseSuiteHost binding={binding} mockFormat={mockFormat} session={{ ...current, practiceFocus, practiceArea,
+      quick10: quickKey ? { key: quickKey, topic } : undefined }} page={page} onPage={changePage}
       renderVisual={area => <>
         <a className="inline-flex min-h-11 items-center font-semibold text-blue-800 underline"
           href={labLink(labContext, { us: true, course: wastewaterProductKey(path.stream),

@@ -8,6 +8,7 @@ import { QUEBEC_PRACTICE_BANKS } from "@shared/quebecBanks";
 // auth, telemetry and peripheral panels are synthetic. All network is blocked.
 let browser: Browser;
 let script: string;
+let styles: string;
 const fixtures: Record<string, string> = {
   "@/components/SiteNav": "export default ()=>null;",
   "@/components/AITutor": "export default ()=>null;",
@@ -32,7 +33,7 @@ const fixtures: Record<string, string> = {
     const inventory=window.inventory??250;const meta={totalQuestions:inventory,modules:['Sécurité'],moduleTargets:null,formulaLinks:null};
     function data(path,input){
       if(path==='quiz.getBankMeta'){window.metaKeys.push(input.bankKey);return input.bankKey===window.expectedBank?meta:null;}
-      if(path==='quiz.getModuleOverviews')return null;
+      if(path==='quiz.getModuleOverviews')return window.notesFixture??null;
       if(path==='quiz.getQuestions')return {questions,locked:true,total:inventory};
       if(path==='stripe.checkAccess')return access;
       if(path==='quiz.getMissedQuestions')return missed;
@@ -62,11 +63,76 @@ beforeAll(async () => {
     } }],
   });
   script = result.outputFiles.find(f => f.path.endsWith(".js"))!.text;
+  styles = result.outputFiles.find(f => f.path.endsWith(".css"))!.text;
   browser = await chromium.launch({ executablePath: existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined, headless: true, args: ["--no-sandbox"] });
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
 describe("registered Quebec free practice routes", () => {
+  it("returns from French topic notes to the same answered question on a short phone", async () => {
+    const page = await browser.newPage({ viewport: { width: 360, height: 640 } });
+    page.setDefaultTimeout(4000);
+    const url = "https://route.echelon.test/quebec/pratique/qc-opa";
+    await page.route("**/*", route => route.request().url() === url
+      ? route.fulfill({ contentType: "text/html", body: '<!doctype html><html lang="fr"><div id="root"></div></html>' })
+      : route.abort());
+    try {
+      await page.goto(url);
+      await page.evaluate(() => {
+        const note = {
+          intro: "Exemple de révision",
+          formulaHint: "Débit = volume / durée",
+          keyPoints: Array.from({ length: 16 }, (_, i) => ({ heading: "Étape " + (i + 1), body: "Vérifier le résultat." })),
+          examTips: ["Vérifier les unités."],
+        };
+        Object.assign(window, { expectedBank: "qc-opa-aqueduc", notesFixture: { Sécurité: note, Filtration: note } });
+      });
+      await page.addStyleTag({ content: styles });
+      await page.addScriptTag({ content: script });
+      const question = page.getByTestId("practice-question");
+      const answer = async () => {
+        await page.locator(".qs-option").first().click();
+        await page.getByRole("button", { name: "Confirmer la réponse", exact: true }).click();
+      };
+      await answer();
+      const first = await question.getAttribute("data-question-id");
+      await page.getByRole("button", { name: /Question suivante/ }).click();
+      await expect.poll(() => question.getAttribute("data-question-id")).not.toBe(first);
+      await answer();
+      const snapshot = () => page.evaluate(() => ({
+        id: document.querySelector('[data-testid="practice-question"]')?.getAttribute("data-question-id"),
+        stats: document.querySelector(".practice-session-stats")?.textContent,
+        choices: [...document.querySelectorAll(".qs-option")].map(option => option.getAttribute("aria-pressed")),
+        requests: (window as any).questionInputs.length,
+      }));
+      const before = await snapshot();
+      const trigger = page.getByRole("button", { name: "Lire les notes du sujet" });
+      await trigger.click();
+      const dialog = page.getByRole("dialog", { name: "Notes d’étude" });
+      await dialog.getByRole("button", { name: "Filtration" }).click();
+      await dialog.locator(".quiz-notes-selection:focus").waitFor();
+      const overview = dialog.getByRole("button", { name: /Aperçu du module — Filtration/ });
+      await overview.getByText("Réduire l’aperçu").waitFor();
+      await dialog.getByText("Formule clé", { exact: true }).waitFor();
+      await dialog.getByText("Conseils pour l’examen", { exact: true }).waitFor();
+      await overview.click();
+      await overview.getByText(/Consultez les notions clés/).waitFor();
+      await overview.click();
+      expect(await dialog.innerText()).not.toMatch(/Module Overview|Click to collapse|Key Formula|Watch for on the exam/i);
+      await dialog.locator(".quiz-notes-body").evaluate(node => { node.scrollTop = node.scrollHeight; });
+      const back = dialog.getByRole("button", { name: "Retour à la question 2" });
+      expect(await back.evaluate(node => {
+        const rect = node.getBoundingClientRect();
+        return rect.top >= 0 && rect.bottom <= innerHeight && rect.left >= 0 && rect.right <= innerWidth;
+      })).toBe(true);
+      await back.click();
+      await dialog.waitFor({ state: "detached" });
+      expect(await trigger.evaluate(node => document.activeElement === node)).toBe(true);
+      expect(await snapshot()).toEqual(before);
+      expect(page.url()).toBe(url);
+    } finally { await page.close(); }
+  });
+
   it("does not start a practice preview until a French retry confirms a denial", async () => {
     const page = await browser.newPage();
     page.setDefaultTimeout(4000);

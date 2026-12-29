@@ -38,6 +38,14 @@ describe("WPI notes routing and fallback", () => {
       expect(selected.match(/<button /g)).toHaveLength(6); // picker plus panel collapse
     }
   });
+  it("opens a single matching topic without asking the learner to choose it again", () => {
+    const topic = "Laboratory & Monitoring";
+    const html = render("Laboratory Analysis", topic, { [topic]: overviews[topic] });
+    expect(html).toContain("Readable Laboratory &amp; Monitoring notes");
+    expect(html).not.toContain("Choose a note topic");
+    expect(html).not.toContain("aria-pressed");
+    expect(html).toContain('aria-expanded="true"');
+  });
   it("offers a chooser for cross-topic chapters instead of guessing the first note", () => {
     expect(resolveStudyNotesTopics("wpi-class1-wastewater", "Treatment Process", topics).initialTopic).toBeNull();
     expect(render("Treatment Process")).toContain("choose a topic below");
