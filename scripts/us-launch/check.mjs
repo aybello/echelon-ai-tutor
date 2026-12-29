@@ -49,6 +49,21 @@ export function healthMatches(health, digest, now = Date.now(), commit) {
   );
 }
 
+// Both public hosts serve the same app. Never combine captures from two
+// revisions, even if each looks like an individually valid health response.
+export function compareDeploymentHealth(directory, digest, commit) {
+  const health = JSON.parse(read(directory, "health.json", true));
+  const canadian = JSON.parse(read(directory, "ca-health.json", true));
+  const now = Date.now();
+  return {
+    sourceAndTimeMatch: healthMatches(health, digest, now, commit),
+    canadianSourceAndTimeMatch:
+      healthMatches(canadian, digest, now, commit) &&
+      canadian.releaseKind === health?.releaseKind &&
+      canadian.release === health?.release,
+  };
+}
+
 // A complete commercial catalogue can coexist with empty learner quizzes.
 // Pin the calculation split and default mock length independently of the API.
 const wastewaterQuizzes = {
@@ -76,7 +91,28 @@ const sharedQuizzes = {
   "wpi-class4-water-dist": { totalQuestions: 909, calculationQuestions: 117, mockQuestions: 100 },
 };
 
-export function compareQuizInventory(directory, catalogue) {
+// Default Canadian practice uses the full visible bank. Pin its split
+// separately so a change to the U.S. filter cannot change this baseline.
+const canadianCalculations = {
+  "wpi-class1-wastewater": 178,
+  "wpi-class1-water-coll": 188,
+  "wpi-class2-wastewater": 180,
+  "wpi-class2-water-coll": 132,
+  "wpi-class2-water": 173,
+  "wpi-class2-water-dist": 179,
+  "wpi-class3-wastewater": 191,
+  "wpi-class3-water-coll": 101,
+  "wpi-class3-water": 203,
+  "wpi-class3-water-dist": 143,
+  "wpi-class4-wastewater": 197,
+  "wpi-class4-water-coll": 104,
+  "wpi-class4-water": 137,
+  "wpi-class4-water-dist": 117,
+};
+
+export function compareQuizInventory(directory, catalogue, market = "US") {
+  assert(market === "US" || market === "CA");
+  const canadian = market === "CA";
   const totals = catalogue.summary.wastewaterInventory;
   assert.deepEqual(
     Object.keys(totals).sort(),
@@ -86,26 +122,33 @@ export function compareQuizInventory(directory, catalogue) {
     isSharedUSBank(getCourseByKey(key).questionBankKey)
   );
   assert.deepEqual(keys.sort(), Object.keys(sharedQuizzes).sort());
+  assert.deepEqual(keys, Object.keys(canadianCalculations).sort());
   const mismatches = [];
   const belowPracticeTarget = [];
-  const quizzes = { ...wastewaterQuizzes, ...sharedQuizzes };
+  const quizzes = canadian ? sharedQuizzes : { ...wastewaterQuizzes, ...sharedQuizzes };
   for (const [key, split] of Object.entries(quizzes)) {
     const product = catalogue.products.get(key);
-    const totalQuestions = split.totalQuestions ?? totals[key];
-    if (Object.hasOwn(wastewaterQuizzes, key)) {
+    const totalQuestions = canadian
+      ? (key === "wpi-class4-wastewater" ? 1107 : 1000)
+      : split.totalQuestions ?? totals[key];
+    const calculationQuestions = canadian
+      ? canadianCalculations[key]
+      : split.calculationQuestions;
+    if (canadian || Object.hasOwn(wastewaterQuizzes, key)) {
       assert.equal(totalQuestions, product.expected);
     } else {
       assert(totalQuestions <= product.expected);
     }
     const target = Math.max(500, product.target, product.minimum);
-    assert(totalQuestions >= target && totalQuestions >= split.calculationQuestions);
+    assert(totalQuestions >= target && totalQuestions >= calculationQuestions);
     const expected = {
       totalQuestions,
-      calculationQuestions: split.calculationQuestions,
+      calculationQuestions,
       mockQuestions: split.mockQuestions,
-      conceptualCards: totalQuestions - split.calculationQuestions,
+      conceptualCards: totalQuestions - calculationQuestions,
     };
-    const envelope = JSON.parse(read(directory, key + ".json", true));
+    const file = (canadian ? "ca-" : "") + key + ".json";
+    const envelope = JSON.parse(read(directory, file, true));
     const quiz = envelope?.result?.data?.json;
     assert(quiz && typeof quiz === "object" && !Array.isArray(quiz));
     assert(!Object.hasOwn(envelope, "error") && quiz.courseKey === key);
@@ -120,10 +163,11 @@ export function compareQuizInventory(directory, catalogue) {
     const fields = Object.keys(expected).filter(f => quiz[f] !== expected[f]);
     if (fields.length) mismatches.push({ key, fields });
   }
+  const result = { checked: Object.keys(quizzes).length, belowPracticeTarget, mismatches };
+  // State/stream selections in this catalogue apply only to the US.
+  if (canadian) return result;
   return {
-    checked: Object.keys(quizzes).length,
-    belowPracticeTarget,
-    mismatches,
+    ...result,
     affectedSelections: catalogue.rows
       .filter(row =>
         row.products.some(p => mismatches.some(m => m.key === p.key))
@@ -134,12 +178,16 @@ export function compareQuizInventory(directory, catalogue) {
 
 export function deployedChecksPass(report) {
   return (
-    report.sourceAndTimeMatch &&
+    report.sourceAndTimeMatch === true &&
+    report.canadianSourceAndTimeMatch === true &&
     report.inventory.listed === 200 &&
     report.inventory.affectedSelections.length === 0 &&
     report.quizInventory.checked === 16 &&
     report.quizInventory.belowPracticeTarget.length === 0 &&
-    report.quizInventory.mismatches.length === 0
+    report.quizInventory.mismatches.length === 0 &&
+    report.canadianQuizInventory?.checked === 14 &&
+    report.canadianQuizInventory.belowPracticeTarget.length === 0 &&
+    report.canadianQuizInventory.mismatches.length === 0
   );
 }
 
@@ -242,7 +290,6 @@ async function run(mode, directory, ...extra) {
     } else {
       phase = "fresh health and inventory files";
       const { readAvailability } = await import("../audit-us-catalogue.ts");
-      const health = JSON.parse(read(directory, "health.json", true));
       const inventory = readAvailability(
         read(directory, "inventory.json", true)
       );
@@ -255,15 +302,13 @@ async function run(mode, directory, ...extra) {
         assert.equal(identity.releaseKind, "git-commit");
         report.commit = identity.release;
       }
-      report.sourceAndTimeMatch = healthMatches(
-        health,
-        report.source,
-        Date.now(),
-        report.commit
-      );
+      phase = "fresh US and Canadian health files";
+      Object.assign(report, compareDeploymentHealth(directory, report.source, report.commit));
       report.inventory = compareInventory(catalogue, inventory);
       phase = "fresh wastewater and shared US quiz inventory files";
       report.quizInventory = compareQuizInventory(directory, catalogue);
+      phase = "fresh Canadian shared quiz inventory files";
+      report.canadianQuizInventory = compareQuizInventory(directory, catalogue, "CA");
       pass = deployedChecksPass(report);
     }
   }

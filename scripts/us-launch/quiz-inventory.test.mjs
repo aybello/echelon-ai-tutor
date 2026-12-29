@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { compareInventory, sourceCatalogue } from "./catalogue.mjs";
-import { compareQuizInventory, deployedChecksPass } from "./check.mjs";
+import { compareDeploymentHealth, compareQuizInventory, deployedChecksPass } from "./check.mjs";
 
 safety.assertPreloaded();
 
@@ -49,28 +49,57 @@ const shared = [
   mockQuestions,
 }));
 
+// The default pool retains Canadian content. The water treatment calculation
+// counts in Classes II and III also differ from the U.S. practice pools.
+const canadian = shared.map(course => {
+  const totalQuestions = course.courseKey === "wpi-class4-wastewater" ? 1107 : 1000;
+  const calculationQuestions = {
+    "wpi-class2-water": 173,
+    "wpi-class3-water": 203,
+  }[course.courseKey] ?? course.calculationQuestions;
+  return {
+    ...course,
+    totalQuestions,
+    calculationQuestions,
+    conceptualCards: totalQuestions - calculationQuestions,
+  };
+});
+
 function fixture(t) {
   const directory = mkdtempSync(join(tmpdir(), "quiz-inventory-"));
   t.after(() => rmSync(directory, { recursive: true, force: true }));
-  const file = course => join(directory, course.courseKey + ".json");
-  const write = (course, overrides = {}) =>
+  const file = (course, prefix = "") =>
+    join(directory, prefix + course.courseKey + ".json");
+  const write = (course, overrides = {}, prefix = "") =>
     writeFileSync(
-      file(course),
+      file(course, prefix),
       JSON.stringify({
         result: { data: { json: { ...course, ...overrides } } },
       })
     );
   for (const course of shared) write(course);
+  const writeCanadian = (course, overrides) => write(course, overrides, "ca-");
+  for (const course of canadian) writeCanadian(course);
   const catalogue = sourceCatalogue();
   const counts = new Map(
     [...catalogue.products].map(([key, p]) => [key, p.expected])
   );
+  const commit = "a".repeat(40);
+  const writeHealth = (prefix, overrides = {}) => {
+    writeFileSync(join(directory, prefix + "health.json"), JSON.stringify({
+      status: "ok", releaseKind: "git-commit", release: commit,
+      ts: new Date().toISOString(), ...overrides,
+    }));
+  };
+  writeHealth("");
+  writeHealth("ca-");
   const report = () => ({
-    sourceAndTimeMatch: true,
+    ...compareDeploymentHealth(directory, "b".repeat(64), commit),
     inventory: compareInventory(catalogue, counts),
     quizInventory: compareQuizInventory(directory, catalogue),
+    canadianQuizInventory: compareQuizInventory(directory, catalogue, "CA"),
   });
-  return { file, write, report, counts };
+  return { file, write, writeCanadian, writeHealth, report, counts };
 }
 
 test("a complete US catalogue cannot clear two empty learner quizzes", t => {
@@ -207,4 +236,75 @@ test("all fourteen fresh shared responses must match the reviewed US split and d
   assert.throws(report);
   rmSync(file(course));
   assert.throws(report, { code: "ENOENT" });
+});
+
+test("a green US result cannot clear a filtered or unverified Canadian pool", t => {
+  const { write, writeCanadian, report } = fixture(t);
+  write(treatment);
+  write(collection);
+  const good = report();
+  assert.equal(deployedChecksPass(good), true);
+  assert.equal(deployedChecksPass({ ...good, canadianSourceAndTimeMatch: false }), false);
+  assert.equal(deployedChecksPass({ ...good, canadianQuizInventory: undefined }), false);
+  assert.equal(good.canadianQuizInventory.checked, 14);
+  assert.equal(deployedChecksPass({
+    ...good, canadianQuizInventory: { ...good.canadianQuizInventory, checked: 13 },
+  }), false);
+  for (const course of shared) {
+    writeCanadian(course);
+    const filtered = report();
+    assert.equal(deployedChecksPass(filtered), false);
+    assert.deepEqual(filtered.quizInventory.mismatches, []);
+    assert.deepEqual(filtered.inventory.affectedSelections, []);
+    assert.deepEqual(filtered.canadianQuizInventory.mismatches.map(m => m.key), [course.courseKey]);
+    writeCanadian(canadian.find(c => c.courseKey === course.courseKey));
+  }
+});
+
+test("Canadian quiz evidence must be complete, fresh and for the public course key", t => {
+  const { write, writeCanadian, report, file } = fixture(t);
+  write(treatment);
+  write(collection);
+  const course = canadian.find(c => c.courseKey === "wpi-class2-water");
+  writeCanadian(course, { calculationQuestions: 170, conceptualCards: 830, mockQuestions: 99 });
+  const wrong = report();
+  assert.equal(deployedChecksPass(wrong), false);
+  assert.deepEqual(wrong.canadianQuizInventory.mismatches, [{
+    key: course.courseKey,
+    fields: ["calculationQuestions", "mockQuestions", "conceptualCards"],
+  }]);
+  const alias = canadian.find(c => c.courseKey === "wpi-class4-water-coll");
+  writeCanadian(alias, { courseKey: "wpi-class4-wastewater-coll" });
+  assert.throws(report);
+  writeCanadian(alias);
+  const path = file(alias, "ca-");
+  utimesSync(path, 1, 1);
+  assert.throws(report);
+  writeFileSync(path, JSON.stringify({ error: {}, result: { data: { json: alias } } }));
+  assert.throws(report);
+  rmSync(path);
+  assert.throws(report);
+});
+
+test("both hosts must serve the same recent release", t => {
+  const { write, writeHealth, report } = fixture(t);
+  write(treatment);
+  write(collection);
+  assert.equal(deployedChecksPass(report()), true);
+  for (const overrides of [
+    { release: "c".repeat(40) },
+    { releaseKind: "source-sha256", release: "b".repeat(64) },
+    { ts: new Date(Date.now() - 16 * 60000).toISOString() },
+    { status: "error" },
+  ]) {
+    writeHealth("ca-", overrides);
+    const result = report();
+    assert.equal(result.sourceAndTimeMatch, true);
+    assert.equal(result.canadianSourceAndTimeMatch, false);
+    assert.equal(deployedChecksPass(result), false);
+  }
+  const archive = { releaseKind: "source-sha256", release: "b".repeat(64) };
+  writeHealth("", archive);
+  writeHealth("ca-", archive);
+  assert.equal(deployedChecksPass(report()), true);
 });

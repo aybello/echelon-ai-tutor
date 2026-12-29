@@ -145,7 +145,7 @@ Supply the verified deployment time in whole seconds in UTC, with a trailing `Z`
 
 ## 4. Compare the authorized deployment
 
-Collect fresh responses from the US host in the same shell. The files and the health timestamp must be recent. The checker allows 15 minutes for the capture and one minute of forward clock skew. Capture both wastewater passes and all 14 shared WPI quizzes alongside the commercial inventory. Recollect all 18 responses together if any file is stale or a request fails.
+Collect 33 fresh responses from the authorized integrated release in one private directory. The U.S. host supplies health, commercial inventory, two wastewater passes and 14 filtered WPI quizzes. The Canadian host supplies health and the same 14 WPI quizzes with the default pool. Omit `usPractice` entirely on the Canadian requests. Both hosts must report the same approved release kind and identifier. Recollect the set if any request fails or a file or health timestamp falls outside the 15-minute window. The checker allows one minute of forward clock skew.
 
 The shared checks require the U.S. practice filter and inventory work in `1d886ee26` or equivalent. A server that ignores `usPractice` can return a full commercial count even when the U.S. practice pool is short. Confirm this dependency on the integrated revision before interpreting a difference. Use course keys such as `wpi-class4-water-coll` for collection. The database uses a different name.
 
@@ -162,15 +162,20 @@ for key in us-ww-treatment us-ww-collection; do
     --get --data-urlencode "input={\"json\":{\"courseKey\":\"$key\"}}" \
     https://echelonpass.com/api/trpc/quiz.getCourseInventory -o "$private_dir/$key.json"
 done
+curl --fail --silent --show-error --max-time 30 -H 'Cache-Control: no-cache' \
+  https://echeloninstitute.ca/api/health -o "$private_dir/ca-health.json"
 for key in wpi-class{1..4}-{wastewater,water-coll} wpi-class{2..4}-{water,water-dist}; do
   curl --fail --silent --show-error --max-time 30 -H 'Cache-Control: no-cache' \
     --get --data-urlencode "input={\"json\":{\"courseKey\":\"$key\",\"usPractice\":true}}" \
     https://echelonpass.com/api/trpc/quiz.getCourseInventory -o "$private_dir/$key.json"
+  curl --fail --silent --show-error --max-time 30 -H 'Cache-Control: no-cache' \
+    --get --data-urlencode "input={\"json\":{\"courseKey\":\"$key\"}}" \
+    https://echeloninstitute.ca/api/trpc/quiz.getCourseInventory -o "$private_dir/ca-$key.json"
 done
 "${us_check[@]}" --deployed "$private_dir"
 ```
 
-Review both `inventory` and `quizInventory`. Require 16 quiz checks. The December 29 shared reference contains 12,673 U.S. practice positions across 14 courses, including 2,218 calculations. The full bank contains 14,107 positions. Inspect `belowPracticeTarget` separately from `mismatches`. For example, Class IV collection has 701 U.S. practice positions in a full bank of 1,000. A count of 499 falls short. A returned count of 1,000 also needs investigation because it could indicate a missing filter. These are reviewed reference counts, independent of the installed version. The default mock count does not establish a state-specific format.
+Review `inventory`, all 16 checks in `quizInventory` and all 14 checks in `canadianQuizInventory`. Require both source and time matches. The December 29 shared reference contains 12,673 U.S. practice positions across 14 courses, including 2,218 calculations. The full Canadian banks contain 14,107 positions, including 2,223 calculations. Inspect `belowPracticeTarget` separately from `mismatches`. For example, Class IV collection has 701 U.S. practice positions in a full bank of 1,000. A count of 499 falls short. A U.S. response of 1,000 could indicate a missing filter. A Canadian response of 701 could indicate that the filter was applied in both countries. These are reviewed reference counts, independent of the installed version. The default mock count does not establish a state-specific format.
 
 A quiz total, calculation count, conceptual count or default mock length that differs from the reviewed course holds the release. Missing, stale, malformed or wrong-course files block verification. Investigate the learner endpoint before considering any content import.
 
