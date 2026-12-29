@@ -1,14 +1,12 @@
 import { stateLevelLabel } from "@shared/seoCatalog";
-import { useParams, useSearch } from "wouter";
-import { lazy, Suspense } from "react";
-import { pennsylvaniaPartOne, pennsylvaniaStudySelection } from "@shared/pennsylvaniaTechnology";
+import { useParams } from "wouter";
 import { getCourseByKey } from "@shared/courseRegistry";
 import { isPaCourse } from "@shared/pennsylvaniaSession";
 import PennsylvaniaSession from "@/components/PennsylvaniaSession";
 import { usMockFormat } from "@shared/usMockFormat";
 import { statePracticeBank, PA_PRACTICE_MOCK, type StatePracticeCourseKey } from "@shared/pennsylvaniaBanks";
 import QuestionBankGames from "@/components/QuestionBankGames";
-import UsBankQuiz from "./UsBankQuiz";
+import UsBankPracticeRoute, { StudyCourseNotFound } from "./UsBankPracticeRoute";
 import MockExamShell from "@/components/MockExamShell";
 import FlashcardShell, { type FlashcardQuestion } from "@/components/FlashcardShell";
 import FlashcardErrorBoundary from "@/components/FlashcardErrorBoundary";
@@ -16,24 +14,13 @@ import PurchaseGate from "@/components/PurchaseGate";
 import QuizSkeleton from "@/components/QuizSkeleton";
 import { useQuestionBank, useMockExamMetadata } from "@/hooks/useQuestionBank";
 
-const PennsylvaniaTechnologyStudy = lazy(() => import("@/components/PennsylvaniaTechnologyStudy"));
-
-function PennsylvaniaPractice() {
-  const technology = pennsylvaniaStudySelection(useSearch());
-  if (!technology) return <UsBankQuiz courseKey={pennsylvaniaPartOne} />;
-  return <Suspense fallback={<QuizSkeleton />}>
-    <PennsylvaniaTechnologyStudy key={technology.id} technology={technology} />
-  </Suspense>;
-}
-
 type StudyTool = "practice" | "mock" | "flashcards" | "games";
 export default function UsBankStudyRoute({ tool }: { tool: StudyTool }) {
   const { courseKey = "" } = useParams<{ courseKey: string }>();
   const bank = statePracticeBank(courseKey);
   const course = getCourseByKey(courseKey);
-  if (!bank || !course?.isActive) return <main><h1>Course not found</h1><a href="/us/states">State preparation</a></main>;
-  if (tool === "practice" && bank.courseKey === pennsylvaniaPartOne) return <PennsylvaniaPractice />;
-  if (tool === "practice") return <UsBankQuiz key={courseKey} courseKey={bank.courseKey} />;
+  if (tool === "practice") return <UsBankPracticeRoute />;
+  if (!bank || !course?.isActive) return <StudyCourseNotFound />;
   if (tool === "mock" && isPaCourse(bank.courseKey)) {
     return <PennsylvaniaSession course={bank.courseKey} key={bank.courseKey}>
       <UsBankMock courseKey={bank.courseKey} />

@@ -29,6 +29,33 @@ describe("initial application loading display", () => {
     expect(template).toContain("prefers-reduced-motion:no-preference");
     expect(template).toContain("JavaScript is needed to open the study tools");
   });
+  it("shows the brand bar at once and, on a practice page, the course name and the outline of a question", () => {
+    const practice = root(prepareAppFallback(template, "/us/practice/fl-water-treatment-c").html);
+    expect(practice).toContain('<div class="app-shell--study"><div class="app-shell-bar" aria-hidden="true">Echelon Institute</div>');
+    expect(practice).toContain("<p>Loading Florida Drinking Water Treatment Class C questions…</p>");
+    expect(practice).toContain('<div class="app-shell-card" aria-hidden="true">');
+    // Nothing in the frame can be clicked: the only link is the no-script way home.
+    expect(practice.split("<noscript>")[0]).not.toMatch(/<a |<button|<nav|<h1/);
+    for (const path of ["/account", "/us/mock/fl-water-treatment-c", "/dashboard"]) {
+      const body = root(prepareAppFallback(template, path).html);
+      expect(body, path).toContain('<div class="app-shell-bar" aria-hidden="true">Echelon Institute</div><div class="app-loading" role="status"');
+      expect(body, path).not.toContain("app-shell-card");
+    }
+    expect(root(prepareAppFallback(template, "/quebec/pratique/qc-opa").html)).toContain('class="app-shell-bar"');
+    // The frame is styled in the page itself, so it needs no stylesheet or script to appear.
+    for (const rule of [".app-shell-bar {", ".app-shell--study .app-loading {", ".app-shell-card {"]) expect(template).toContain(rule);
+    expect(root(template)).toContain('<div class="app-shell-bar" aria-hidden="true">Echelon Institute</div>');
+  });
+  it("keeps the same frame while the app and the questions load", () => {
+    const loader = app.split("function PageLoader()")[1].split("function Router()")[0];
+    expect(loader).toContain('className="app-shell-bar" aria-hidden="true"');
+    expect(loader).toContain("<QuestionOutline />");
+    const skeleton = readFileSync("client/src/components/QuizSkeleton.tsx", "utf8");
+    expect(skeleton).toContain('className="app-shell--study"');
+    expect(skeleton).toContain("<QuestionOutline />");
+    expect(skeleton).toContain('"Loading questions…"');
+    expect(readFileSync("client/src/components/QuestionOutline.tsx", "utf8")).toContain('className="app-shell-card" aria-hidden="true"');
+  });
   it("preserves useful public server-rendered content and true missing-page navigation", () => {
     for (const html of [injectSeoIntoTemplate(template, META_MAP.get("/")!), prepareAppFallback(template, "/missing-page").html]) {
       expect(html).toContain('data-ssr-fallback="true"');

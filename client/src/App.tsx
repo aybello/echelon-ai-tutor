@@ -17,6 +17,7 @@ import { studyRouteJurisdiction } from "@/lib/checkoutJurisdiction";
 import { ReferralOffer } from "@/components/adoption/ReferralOffer";
 import { useProvince } from "@/hooks/useProvince";
 import Landing from "./pages/Landing";
+import { practiceCourseAt, QuestionOutline } from "./components/QuestionOutline";
 
 // ── Lazy-loaded pages (code splitting) ───────────────────────────────────────
 // Secondary pages load only when visited. The landing page stays eager so a
@@ -167,6 +168,7 @@ const FormulasWpiClass1Ww = lazy(() => import("./pages/FormulasWpiClass1Ww"));
 
 // US Class I (dedicated US-authored banks, separate from the Canadian WPI courses)
 const UsBankStudyRoute = lazy(() => import("./pages/UsBankStudyRoute"));
+const UsBankPracticeRoute = lazy(() => import("./pages/UsBankPracticeRoute"));
 const QuebecLanding = lazy(() => import("./pages/QuebecLanding"));
 const QcBankStudyRoute = lazy(() => import("./pages/QcBankStudyRoute"));
 const UsFormulaSheet = lazy(() => import("./pages/UsFormulaSheet"));
@@ -278,12 +280,19 @@ const Class4WastewaterCollMockExam = lazy(() => import("./pages/Class4Wastewater
 const Class4WastewaterCollFlashcards = lazy(() => import("./pages/Class4WastewaterCollFlashcards"));
 
 // ── Page loading fallback ─────────────────────────────────────────────────────
+// The same quiet frame the server sends before the app starts: the brand bar
+// where the site header will sit and, on a practice page, the outline of a
+// question. It stays in place until the page itself is ready.
 function PageLoader() {
+  const practice = practiceCourseAt(typeof window === "undefined" ? "" : window.location.pathname);
   return (
-    <main>
+    <main className={practice ? "app-shell--study" : undefined}>
+      <div className="app-shell-bar" aria-hidden="true">Echelon Institute</div>
       <div className="app-loading" role="status" aria-label="Loading page">
         <span className="app-loading-spinner" aria-hidden="true" />
+        {practice && <p>Loading {practice.displayName} questions…</p>}
       </div>
+      {practice && <QuestionOutline />}
     </main>
   );
 }
@@ -363,7 +372,7 @@ function Router() {
         <Route path={"/wpi-class1-water-mock"} component={WpiClass1WaterMockExam} />
         <Route path={"/us/wastewater/treatment"} component={USWastewaterStudy} />
         <Route path={"/us/wastewater/collection"} component={USWastewaterStudy} />
-        <Route path={"/us/practice/:courseKey"}>{() => <UsBankStudyRoute tool="practice" />}</Route>
+        <Route path={"/us/practice/:courseKey"}>{() => <UsBankPracticeRoute />}</Route>
         <Route path={"/us/mock/:courseKey"}>{() => <UsBankStudyRoute tool="mock" />}</Route>
         <Route path={"/us/flashcards/:courseKey"}>{() => <UsBankStudyRoute tool="flashcards" />}</Route>
         <Route path={"/us/games/:courseKey"}>{() => <UsBankStudyRoute tool="games" />}</Route>

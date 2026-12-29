@@ -32,9 +32,11 @@ describe("course-specific interactive navigation", () => {
       }
       if (statePracticeBank(course.courseKey)) {
         expect(course.quizPath).toBe(`/us/practice/${course.courseKey}`);
-        expect(app).toContain('<Route path={"/us/practice/:courseKey"}>{() => <UsBankStudyRoute tool="practice" />}</Route>');
-        expect(app).toContain('lazy(() => import("./pages/UsBankStudyRoute"))');
-        const route = readFileSync("client/src/pages/UsBankStudyRoute.tsx", "utf8");
+        // Practice is its own page, so a practice link does not download the mock, flashcards and games.
+        expect(app).toContain('<Route path={"/us/practice/:courseKey"}>{() => <UsBankPracticeRoute />}</Route>');
+        expect(app).toContain('lazy(() => import("./pages/UsBankPracticeRoute"))');
+        const route = readFileSync("client/src/pages/UsBankPracticeRoute.tsx", "utf8");
+        expect(route).not.toMatch(/MockExamShell|FlashcardShell|QuestionBankGames/);
         expect(route).toContain("const bank = statePracticeBank(courseKey)");
         expect(route).toContain('<UsBankQuiz key={courseKey} courseKey={bank.courseKey} />');
         const quiz = readFileSync("client/src/pages/UsBankQuiz.tsx", "utf8");

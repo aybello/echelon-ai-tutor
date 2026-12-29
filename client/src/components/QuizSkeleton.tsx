@@ -7,6 +7,7 @@
  * typically takes 8–15s), subsequent retries wait 15s each.
  */
 import { useState, useEffect, useRef } from "react";
+import { QuestionOutline } from "@/components/QuestionOutline";
 
 interface QuizSkeletonProps {
   dbUnavailable?: boolean;
@@ -118,20 +119,16 @@ export default function QuizSkeleton({ dbUnavailable = false, locale = "en" }: Q
     );
   }
 
+  // The same frame the reader has seen since the page opened: the brand bar
+  // and the outline of a question, so nothing jumps while the questions load.
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-      <div className="text-center space-y-4">
-        <div className="relative w-16 h-16 mx-auto">
-          <div className="absolute inset-0 rounded-full border-4 border-slate-200" />
-          <div className="absolute inset-0 rounded-full border-4 border-t-blue-600 animate-spin" />
-        </div>
-        <p className="text-slate-600 font-medium text-lg">
-          {fr ? "Chargement des questions…" : "Loading questions…"}
-        </p>
-        <p className="text-slate-500 text-sm">
-          {fr ? "Préparation de votre séance d'étude" : "Preparing your study session"}
-        </p>
+    <div className="app-shell--study">
+      <div className="app-shell-bar" aria-hidden="true">Echelon Institute</div>
+      <div className="app-loading" role="status">
+        <span className="app-loading-spinner" aria-hidden="true" />
+        <p>{fr ? "Chargement des questions…" : "Loading questions…"}</p>
       </div>
+      <QuestionOutline />
     </div>
   );
 }
