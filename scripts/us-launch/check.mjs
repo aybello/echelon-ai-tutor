@@ -33,6 +33,9 @@ function read(directory, name, fresh = false) {
 }
 
 export function healthMatches(health, digest, now = Date.now(), commit) {
+  // The health endpoint emits UTC via toISOString. Date.parse alone also
+  // accepts incomplete timestamps and silently normalizes invalid dates.
+  const time = typeof health?.ts === "string" ? Date.parse(health.ts) : NaN;
   return (
     health?.status === "ok" &&
     ((health.releaseKind === "source-sha256" &&
@@ -41,8 +44,8 @@ export function healthMatches(health, digest, now = Date.now(), commit) {
       (health.releaseKind === "git-commit" &&
         /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(commit) &&
         health.release === commit)) &&
-    typeof health.ts === "string" &&
-    recent(Date.parse(health.ts), now)
+    recent(time, now) &&
+    new Date(time).toISOString() === health.ts
   );
 }
 

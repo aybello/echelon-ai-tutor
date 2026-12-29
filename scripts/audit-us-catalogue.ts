@@ -15,7 +15,9 @@ import { waterPracticeForCourse, waterPracticeHref } from "../shared/usWaterPrac
 import { wastewaterPassHref, wastewaterPaths, wastewaterProductKey } from "../shared/wastewaterPaths";
 
 export function readAvailability(text: string) {
-  const products = JSON.parse(text)?.result?.data?.json?.products;
+  const response = JSON.parse(text);
+  assert(response && !Object.hasOwn(response, "error"), "Invalid inventory response");
+  const products = response.result?.data?.json?.products;
   assert(Array.isArray(products) && products.length > 0, "Expected the public product list");
   const counts = new Map<string, number>();
   for (const { key, questionCount } of products) {

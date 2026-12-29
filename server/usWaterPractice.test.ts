@@ -91,6 +91,14 @@ describe("State by state audit", () => {
       expect(new Set(editions.map(r => r.code)).size).toBe(24);
     } finally { vi.useRealTimers(); }
   });
+  it("rejects an inventory error even alongside otherwise usable product data", () => {
+    const result = { data: { json: { products: [{ key: "abc-water-distribution", questionCount: 500 }] } } };
+    expect(readAvailability(JSON.stringify({ result })).get("abc-water-distribution")).toBe(500);
+    for (const error of [{ code: -32603 }, null, false]) {
+      expect(() => readAvailability(JSON.stringify({ result, error }))).toThrow(/inventory response/i);
+    }
+  });
+
   it("compares explicit inventory and rejects bad feeds", () => {
     const feed = (keys: string[], count = 250) => JSON.stringify({ result: { data: { json: {
       products: keys.map(key => ({ key, questionCount: count })),

@@ -256,6 +256,21 @@ test("deployment identity requires a recent healthy response with the matching s
   assert(!healthMatches({ ...health, ts: "" }, digest, now));
 });
 
+test("health freshness requires the server's exact UTC timestamp, including at date boundaries", () => {
+  const release = "b".repeat(40);
+  const now = Date.parse("2027-03-01T00:05:00.000Z");
+  const matches = ts => healthMatches(
+    { status: "ok", releaseKind: "git-commit", release, ts }, undefined, now, release
+  );
+  assert(matches(new Date(now - 15 * 60000).toISOString()));
+  assert(matches(new Date(now + 60000).toISOString()));
+  assert(!matches(new Date(now - 15 * 60000 - 1).toISOString()));
+  assert(!matches(new Date(now + 60001).toISOString()));
+  for (const ts of ["2027-03-01", "2027-03-01T00:03:00", "2027-02-29T00:03:00.000Z", "bad", null]) {
+    assert.equal(matches(ts), false, "Reject incomplete, normalized or invalid timestamps");
+  }
+});
+
 test("two read-only queries request only the pinned banks", () => {
   const sql = readOnlyRequest();
   assert.equal(sql.match(/^SELECT /gm).length, 2);
