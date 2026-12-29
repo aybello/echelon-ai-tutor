@@ -364,7 +364,9 @@
 .public-redesign-faq .divide-y { border-color: var(--public-border) !important; border-radius: 6px !important; }
 .public-redesign-faq .divide-y > section { padding: 22px 0 !important; }
 .public-redesign-faq .divide-y h2 { color: var(--public-navy) !important; font-size: 18px !important; }
-.public-redesign-faq a { color: var(--public-teal) !important; }
+/* Only the page's own links. The site header sits inside this page, and a
+   page-wide rule turned its white account icon blue on a blue button. */
+.public-redesign-faq > section a { color: var(--public-teal) !important; }
 
 /* Search-first SEO routes share a clear course catalogue and disclosure panel. */
 .public-redesign-seo { background: var(--public-subtle) !important; }

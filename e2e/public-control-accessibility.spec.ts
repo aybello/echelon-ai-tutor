@@ -132,3 +132,73 @@ test("pricing announces province selection, updates it by keyboard, and preserve
   await expect(ontario).toHaveAttribute("aria-pressed", "true");
   await expect(bc).toHaveAttribute("aria-pressed", "false");
 });
+
+// Text colour against the nearest solid surface behind it, as a reader sees it.
+async function textContrast(locator: Locator) {
+  const [color, background] = await locator.evaluate(el => {
+    const solid = (value: string) => value !== "transparent" && !/rgba\(\s*\d+,\s*\d+,\s*\d+,\s*0(?:\.0+)?\s*\)/.test(value);
+    for (let node: Element | null = el; node; node = node.parentElement) {
+      const style = getComputedStyle(node);
+      if (solid(style.backgroundColor)) return [getComputedStyle(el).color, style.backgroundColor];
+    }
+    return [getComputedStyle(el).color, "rgb(255, 255, 255)"];
+  });
+  return contrast(color, background);
+}
+
+test("Incident Command headings stay readable on its light workspace", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/command");
+  const title = page.getByRole("heading", { level: 1, name: "Echelon Command" });
+  await expect(title).toBeVisible();
+  expect(await textContrast(title)).toBeGreaterThanOrEqual(4.5);
+  const headings = page.locator(".ec-workspace :is(h2, h3)");
+  await expect(headings.first()).toBeVisible();
+  expect(await headings.count()).toBeGreaterThanOrEqual(2);
+  for (const heading of await headings.all()) {
+    if (await heading.isVisible()) expect(await textContrast(heading), await heading.innerText()).toBeGreaterThanOrEqual(4.5);
+  }
+});
+
+for (const width of [390, 1280]) {
+  test(`the FAQ page leaves the site header's sign-in button readable at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/faq");
+    const account = page.locator(".echelon-site-header .echelon-account-link");
+    await expect(account).toBeVisible();
+    await expect(account).toHaveCSS("color", "rgb(255, 255, 255)");
+    expect(await textContrast(account)).toBeGreaterThanOrEqual(4.5);
+    // The page's own links keep the page link colour.
+    await expect(page.getByRole("link", { name: "Email Echelon" })).toHaveCSS("color", "rgb(23, 87, 184)");
+  });
+}
+
+for (const path of ["/process", "/wastewater"]) {
+  test(`${path} keeps its controls and labels readable on a phone`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(path);
+    const lab = page.getByRole("link", { name: /3D process lab/ });
+    await expect(lab).toBeVisible();
+    expect(await textContrast(lab)).toBeGreaterThanOrEqual(4.5);
+    // A visitor is not told about study hours they cannot record.
+    await expect(page.getByText(/record study hours|study-hours/i)).toHaveCount(0);
+    // The process map is a list of full-size buttons, with nothing wider than the screen.
+    const steps = page.locator(".snake-map__step");
+    await expect(steps).toHaveCount(7);
+    for (const step of await steps.all()) expect((await step.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    const measure = () => page.evaluate(() => ({
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+      smallest: Math.min(...Array.from(document.querySelectorAll<HTMLElement>(".process-main *, .ww-main *"))
+        .filter(el => el.offsetParent !== null && Array.from(el.childNodes).some(node => node.nodeType === 3 && node.textContent!.trim().length > 1))
+        .map(el => parseFloat(getComputedStyle(el).fontSize))),
+    }));
+    const map = await measure();
+    expect(map.overflow).toBeLessThanOrEqual(0);
+    expect(map.smallest).toBeGreaterThanOrEqual(12);
+    await page.getByRole("button", { name: /Full Overview/ }).click();
+    await expect(page.getByText("KEY POINTS").first()).toBeVisible();
+    const overview = await measure();
+    expect(overview.overflow).toBeLessThanOrEqual(0);
+    expect(overview.smallest).toBeGreaterThanOrEqual(12);
+  });
+}

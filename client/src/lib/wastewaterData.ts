@@ -75,7 +75,7 @@ export const WW_STEPS: WastewaterStep[] = [
     num: 3,
     label: "Biological Treatment",
     icon: "🦠",
-    color: "#059669",
+    color: "#047857",
     bg: "#D1FAE5",
     shortDesc: "Bacteria consume organics",
     fullDesc:
@@ -153,7 +153,7 @@ export const WW_STEPS: WastewaterStep[] = [
     num: 6,
     label: "Disinfection",
     icon: "☀️",
-    color: "#D97706",
+    color: "#A16207",
     bg: "#FEF9C3",
     shortDesc: "Pathogens inactivated",
     fullDesc:

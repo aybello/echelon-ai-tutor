@@ -1,0 +1,37 @@
+.snake-map { width: 100%; font-family: "Source Sans 3", system-ui, sans-serif; }
+.snake-map__svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.snake-map__svg text { font-family: Manrope, "Source Sans 3", system-ui, sans-serif; }
+.snake-map__pipe { animation: snake-map-flow .75s linear infinite; }
+.snake-map__node { cursor: pointer; }
+.snake-map__card { filter: drop-shadow(0 2px 8px rgba(15, 23, 42, .07)); }
+.snake-map__node:hover .snake-map__card,
+.snake-map__node:focus-visible .snake-map__card { filter: brightness(1.04) drop-shadow(0 6px 18px rgba(15, 23, 42, .15)); }
+@keyframes snake-map-flow { from { stroke-dashoffset: 20; } to { stroke-dashoffset: 0; } }
+
+/* Phone and tablet: the same steps as a list. */
+.snake-map__list { list-style: none; margin: 0; padding: 0; }
+.snake-map__step {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 12px;
+  border: 1.5px solid #e2e8f0; border-radius: 12px; background: #fff; color: #0f172a;
+  font: inherit; text-align: left; cursor: pointer;
+}
+.snake-map__step:hover { border-color: var(--tone); }
+.snake-map__step[aria-pressed="true"] { border: 2px solid var(--tone); background: var(--tint); }
+.snake-map__step:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; }
+.snake-map__step > svg { flex: none; color: #475569; }
+.snake-map__num {
+  flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px;
+  background: var(--tone); color: #fff; font-size: 13px; font-weight: 800;
+}
+.snake-map__icon { flex: none; font-size: 24px; line-height: 1; }
+.snake-map__label { flex: 1; min-width: 0; font-size: 15px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.snake-map__flow {
+  display: flex; align-items: center; gap: 10px; min-height: 36px; margin: 0; padding: 4px 0 4px 20px;
+  color: #475569; font-size: 13px; font-weight: 600; line-height: 1.3;
+}
+.snake-map__flow > span { color: var(--tone); font-size: 16px; font-weight: 800; }
+.snake-map__outcome { margin: 0; padding: 8px 0 0 20px; color: #047857; font-size: 14px; font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  .snake-map__pipe { animation: none; }
+}
