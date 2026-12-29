@@ -1,4 +1,6 @@
 import { useT } from "@/lib/siteLanguage";
+import { EndedPassList } from "@/components/EndedPassList";
+import { accessEndByCourse, endedPasses, passDate, passDaysLeft, usePassTerms } from "@/lib/passTerms";
 import { PersonalBillingSession, type BillingLifetime } from "@/components/PersonalBillingSession";
 import { OperatorReceipts } from "@/components/OperatorReceipts";
 import { getAllCourses, getCoursesForFamily } from "@shared/courseRegistry";
@@ -85,8 +87,10 @@ function MasteryBadge({ knownCount, totalCards }: { knownCount: number; totalCar
   if (!totalCards) return null;
   const pct = Math.round((knownCount / totalCards) * 100);
   const color = pct >= 80 ? "#16a34a" : pct >= 50 ? "#d97706" : "#94a3b8";
+  // The bar keeps its light colours. The words use darker ones that stay readable on white.
+  const textColor = pct >= 80 ? "#15803D" : pct >= 50 ? "#B45309" : "#5B6B82";
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11, color, fontWeight: 700 }}>
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12, color: textColor, fontWeight: 700 }}>
       <span style={{ display: "inline-block", width: 56, height: 4, borderRadius: 4, background: "#E2E8F0", overflow: "hidden" }}>
         <span style={{ display: "block", width: pct + "%", height: "100%", background: color, borderRadius: 4, transition: "width 0.4s ease" }} />
       </span>
@@ -252,6 +256,23 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
         ...(getSubscriptions.data?.unlockedExamTypes ?? []),
       ].filter((v, i, a) => a.indexOf(v) === i);
   const hasActiveAccess = unlockedExamTypes.length > 0;
+  // When each one-time pass ends, and the passes that already have. A learner
+  // can plan around the date, and an ended pass is named with a way to renew.
+  const passTerms = usePassTerms(isAnyAuthenticated && !ownerMismatch);
+  const accessEnds = accessEndByCourse(passTerms);
+  const endedPassList = endedPasses(passTerms, unlockedExamTypes);
+  const accessLine = (examType: string) => {
+    const end = accessEnds.get(examType);
+    if (!end) return null; // a team seat, a subscription, or a pass with no end date
+    const days = passDaysLeft(end);
+    const date = passDate(end, tr("en", "fr") === "fr");
+    return (
+      <p style={{ color: days <= 30 ? "#B45309" : "#475569", fontSize: 12, fontWeight: 600, margin: "3px 0 0" }}>
+        {tr(`Access until ${date}`, `Accès jusqu’au ${date}`)}
+        {days <= 30 && tr(` · ${days} day${days === 1 ? "" : "s"} left`, ` · ${days} jour${days === 1 ? "" : "s"} restant${days === 1 ? "" : "s"}`)}
+      </p>
+    );
+  };
 
   const getFlashcardProgress = trpc.flashcard.getAllProgress.useQuery(
     undefined,
@@ -475,6 +496,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
           <AccountCoursePasses key={submittedEmail} enabled={!isPersonalBilling} hasActiveAccess={hasActiveAccess}>
             {hasActiveAccess ? (
               <>
+                <EndedPassList passes={endedPassList} />
                 <div className="mb-6 flex flex-wrap items-center gap-3 rounded-xl border border-teal-200 bg-teal-50 p-4 text-teal-950">
                   <div className="min-w-0 flex-1 basis-48">
                     <p className="text-sm font-semibold [overflow-wrap:anywhere]">{submittedEmail}</p>
@@ -525,7 +547,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
                                   <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                                     <span style={{ fontSize: 11, color: "#15803D", fontWeight: 700, background: "#DCFCE7", border: "1px solid #BBF7D0", borderRadius: 6, padding: "2px 8px" }}>{tr("Active", "Actif")}</span>
                                     <span style={{ fontSize: 11, color: "#5B6B82" }}>Renews {renewalDate}</span>
-                                    <span style={{ fontSize: 11, color: daysLeft < 30 ? "#D97706" : "#94A3B8" }}>{daysLeft} days remaining</span>
+                                    <span style={{ fontSize: 12, color: daysLeft < 30 ? "#B45309" : "#5B6B82" }}>{daysLeft} days remaining</span>
                                   </div>
                                 </div>
                               </div>
@@ -575,6 +597,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
                                 <div>
                                   <p style={{ color: "#0F172A", fontWeight: 700, fontSize: 13, margin: "0 0 3px" }}>{meta.label}</p>
                                   <p style={{ color: "#5B6B82", fontSize: 11, margin: 0 }}>{tr("Unlimited practice · AI Tutor · Mock Exam · Flashcards", "Pratique illimitée · Tuteur IA · Examen blanc · Cartes mémoire")}</p>
+                                  {accessLine(examType)}
                                 </div>
                               </div>
                               <div className="pass-actions">
@@ -666,6 +689,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
                                 <div>
                                   <p style={{ color: "#0F172A", fontWeight: 700, fontSize: 13, margin: "0 0 3px" }}>{meta.label}</p>
                                   <p style={{ color: "#5B6B82", fontSize: 11, margin: 0 }}>{tr("Unlimited practice · AI Tutor · Mock Exam · Flashcards", "Pratique illimitée · Tuteur IA · Examen blanc · Cartes mémoire")}</p>
+                                  {accessLine(examType)}
                                 </div>
                               </div>
                               <div className="pass-actions">
@@ -732,6 +756,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
                                 <div>
                                   <p style={{ color: "#0F172A", fontWeight: 700, fontSize: 13, margin: "0 0 3px" }}>{meta.label}</p>
                                   <p style={{ color: "#5B6B82", fontSize: 11, margin: 0 }}>{pass ? tr("State editions · Practice · AI Tutor", "Éditions par État · Pratique · Tuteur IA") : tr("Unlimited practice · AI Tutor · Mock Exam · Flashcards", "Pratique illimitée · Tuteur IA · Examen blanc · Cartes mémoire")}</p>
+                                  {accessLine(examType)}
                                 </div>
                               </div>
                               <div className="pass-actions">
@@ -805,6 +830,27 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
                   >
                     {tr("Sign out and use a different email", "Se déconnecter et utiliser une autre adresse courriel")}
                   </button>
+                </div>
+              </>
+            ) : endedPassList.length > 0 ? (
+              /* The learner's passes have ended: say so and offer the renewal. */
+              <>
+                <EndedPassList passes={endedPassList} />
+                <div className="account-card" style={{ padding: "20px 24px", textAlign: "center" }}>
+                  <p style={{ color: "#475569", fontSize: 14, margin: "0 0 12px", lineHeight: 1.6 }}>
+                    {tr("Signed in as", "Connecté avec")} <span style={{ color: "#334155", fontWeight: 700, overflowWrap: "anywhere" }}>{submittedEmail}</span>. {tr("Bought another course with a different email?", "Vous avez acheté un autre cours avec une autre adresse courriel?")}
+                  </p>
+                  <button
+                    onClick={handleSwitchEmail}
+                    style={{ minHeight: 44, padding: "10px 18px", borderRadius: 8, border: "1.5px solid #1757B8", background: "#fff", color: "#10458F", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}
+                  >
+                    {tr("Sign out and use a different email", "Se déconnecter et utiliser une autre adresse courriel")}
+                  </button>
+                  <p style={{ margin: "14px 0 0" }}>
+                    <a href="mailto:abello@echeloninstitute.ca?subject=Restore%20Access%20Help&body=Hi%2C%20I%20need%20help%20restoring%20access.%20My%20purchase%20email%20was%3A%20" style={{ fontSize: 13, color: "#475569", fontWeight: 500 }}>
+                      {tr("Still stuck? Email abello@echeloninstitute.ca", "Toujours bloqué? Écrivez à abello@echeloninstitute.ca")}
+                    </a>
+                  </p>
                 </div>
               </>
             ) : (

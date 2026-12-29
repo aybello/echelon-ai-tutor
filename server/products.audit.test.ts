@@ -176,6 +176,14 @@ describe("shared/products.ts — price-change audit", () => {
     expect(getUnlockedExamTypes("bundle-does-not-exist")).toEqual([]);
   });
 
+  it("never repeats a word back to back in a product name", () => {
+    // A learner reads this name at checkout and on the receipt. Texas general
+    // water once read "... General Practice Practice Pass".
+    const doubled = ALL_PRODUCTS.filter(product => /\b(\w+) \1\b/i.test(product.name)).map(product => product.name);
+    expect(doubled).toEqual([]);
+    expect(ALL_PRODUCTS.find(product => product.key === "tx-water-c")?.name).toBe("Texas Class C Water General Practice Pass");
+  });
+
   it("EXPECTED_PRICES covers all products in INDIVIDUAL_PRODUCTS", () => {
     const coveredKeys = new Set(Object.keys(EXPECTED_PRICES));
     const missingKeys = INDIVIDUAL_PRODUCTS.map(p => p.key).filter(k => !coveredKeys.has(k));

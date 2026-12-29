@@ -8,6 +8,7 @@ const state = vi.hoisted(() => ({
   revision: [] as unknown[], countdown: null as unknown,
   view: "progress", plan: undefined as unknown,
   topicQuery: vi.fn(), activationQuery: vi.fn(), focus: "oit", requests: [] as string[],
+  passes: [] as { productKey: string; endsAt: Date | null; state: "active" | "ended" }[], unlocked: [] as string[],
 }));
 vi.mock("react", async importOriginal => {
   const actual = await importOriginal<typeof import("react")>();
@@ -50,6 +51,8 @@ vi.mock("@/lib/trpc", () => ({
             if (procedure === "revisionPlan") data = state.revision;
             if (procedure === "examCountdown") data = state.countdown;
             if (procedure === "aiSessionHistory") data = state.tutorRows;
+            if (procedure === "myPassTerms" && options?.enabled !== false) data = { passes: state.passes };
+            if (procedure === "auditMyEntitlements" && options?.enabled !== false) data = { unlockedExamTypes: state.unlocked };
             if (["dailyActivity", "recentSessions", "courseBreakdown", "difficultyBreakdown"].includes(String(procedure))) data = [];
             return { data, isLoading: false, isError: procedure === "aiSessionHistory" && state.tutorError, refetch: vi.fn() };
           },
@@ -76,6 +79,8 @@ beforeEach(() => {
   state.activationQuery.mockClear();
   state.requests = [];
   state.focus = "oit";
+  state.passes = [];
+  state.unlocked = [];
 });
 
 describe("learner dashboard scoped practice and history", () => {
@@ -215,5 +220,52 @@ describe("course-specific revision", () => {
     state.revision = [];
     state.plan = { recommendations: [], totalMissed: 12, latestMock: { score: 100, total: 100 } };
     expect(render()).not.toContain("revision=mock");
+  });
+});
+
+describe("when access ends", () => {
+  const DAY = 24 * 60 * 60 * 1000;
+  const inDays = (days: number) => new Date(Date.now() + days * DAY - 60_000);
+
+  it("shows the date beside the course, without a countdown while it is far away", () => {
+    state.passes = [{ productKey: "class1-water", endsAt: new Date("2031-03-03T12:00:00Z"), state: "active" }];
+    const html = render();
+    expect(html).toContain("access until March 3, 2031");
+    expect(html).not.toMatch(/days? left/);
+    expect(html).not.toContain("Your pass has ended");
+    expect(state.requests).toContain("access.myPassTerms");
+    expect(state.requests).not.toContain("access.auditMyEntitlements");
+  });
+
+  it.each([[10, "10 days left"], [1, "1 day left"]])("counts down in the last 30 days (%s)", (days, copy) => {
+    state.passes = [{ productKey: "class1-water", endsAt: inDays(days), state: "active" }];
+    expect(render()).toContain(copy);
+  });
+
+  it("says nothing for a pass that has no end date or belongs to another course", () => {
+    state.passes = [
+      { productKey: "class1-water", endsAt: null, state: "active" },
+      { productKey: "oit", endsAt: inDays(5), state: "active" },
+    ];
+    expect(render()).not.toContain("access until");
+  });
+
+  it("names an ended pass with its end date and a renewal link", () => {
+    state.passes = [
+      { productKey: "class1-water", endsAt: inDays(200), state: "active" },
+      { productKey: "oit", endsAt: new Date("2026-06-15T12:00:00Z"), state: "ended" },
+    ];
+    state.unlocked = ["class1-water"];
+    const html = render();
+    expect(html).toContain("Your pass has ended");
+    expect(html).toContain("Your access ended on June 15, 2026.");
+    expect(html).toMatch(/<a class="ended-passes-action" href="\/pricing\?product=oit[^"]*">Renew for 12 months · CA\$\d+<\/a>/);
+    expect(state.requests).toContain("access.auditMyEntitlements");
+  });
+
+  it("does not call a pass ended while its course is open another way", () => {
+    state.passes = [{ productKey: "oit", endsAt: new Date("2026-06-15T12:00:00Z"), state: "ended" }];
+    state.unlocked = ["oit", "class1-water"];
+    expect(render()).not.toContain("Your pass has ended");
   });
 });

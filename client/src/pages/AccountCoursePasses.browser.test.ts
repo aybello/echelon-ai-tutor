@@ -24,6 +24,7 @@ beforeAll(async () => {
             if(sessionStorage.fail === "yes") throw Error("Synthetic read failure");
             return JSON.parse(sessionStorage.rows||"[]");
           }
+          if(path === "access.myPassTerms") return {passes:JSON.parse(sessionStorage.passes||"[]")};
           if(path === "access.auditMyEntitlements") return {isManager:false,purchasedProductKeys:[],accessibleCourses:JSON.parse(sessionStorage.courses).map(courseKey=>({courseKey}))};
           if(path.startsWith("stripe.")) return {subscriptions:[],purchases:[],unlockedExamTypes:[]};
           return {};
@@ -54,7 +55,7 @@ beforeAll(async () => {
 },30000);
 afterAll(async()=>{await browser?.close();});
 
-async function fixture(rows: unknown[], run:(page:Page)=>Promise<void>, options:{width?:number;fail?:boolean;delay?:number;cached?:unknown[];personal?:boolean;active?:boolean;courses?:string[]}={}) {
+async function fixture(rows: unknown[], run:(page:Page)=>Promise<void>, options:{width?:number;fail?:boolean;delay?:number;cached?:unknown[];personal?:boolean;active?:boolean;courses?:string[];passes?:unknown[]}={}) {
   const page=await browser.newPage({viewport:{width:options.width??390,height:844},serviceWorkers:"block"});
   page.setDefaultTimeout(5000);
   await page.addInitScript(({rows,options})=>{
@@ -63,6 +64,7 @@ async function fixture(rows: unknown[], run:(page:Page)=>Promise<void>, options:
     sessionStorage.delay=String(options.delay??0);
     if(options.cached) sessionStorage.cached=JSON.stringify(options.cached);
     sessionStorage.courses=JSON.stringify(options.courses ?? (options.active ? ["class1-water"] : []));
+    sessionStorage.passes=JSON.stringify(options.passes ?? []);
   },{rows,options});
   await page.route("**/*",route=>{
     const url=new URL(route.request().url());
@@ -162,4 +164,47 @@ it("preserves the personal-billing view without displaying team invitations",asy
 });
 it("preserves the ordinary empty state after a successful empty inventory read",async()=>{
   await fixture([],async page=>{await page.getByRole("heading",{name:"No active passes or subscriptions"}).waitFor();});
+});
+
+const term = (productKey: string, endsAt: string | null, state = "active") => ({ productKey, endsAt, state });
+const daysAhead = (days: number) => new Date(Date.now() + days * 86_400_000 - 60_000).toISOString();
+it("shows when each paid course ends, and nothing for a course without an end date",async()=>{
+  await fixture([],async page=>{
+    await page.getByText("Class 1 Water Treatment Pass",{exact:true}).waitFor();
+    await page.getByText("Access until March 3, 2031",{exact:true}).waitFor();
+    expect(await page.getByText(/Access until/).count()).toBe(1);
+    expect(await page.getByText(/days? left/).count()).toBe(0);
+    expect(await page.getByText("Your pass has ended").count()).toBe(0);
+  },{courses:["class1-water","oit"],passes:[term("class1-water","2031-03-03T12:00:00Z"),term("oit",null)]});
+});
+it.each([[10,"Access until .+ · 10 days left"],[1,"Access until .+ · 1 day left"]] as const)("counts the days left in the last 30 days (%i)",async(days,copy)=>{
+  await fixture([],async page=>{
+    await page.getByText(new RegExp("^"+copy+"$")).waitFor();
+  },{active:true,passes:[term("class1-water",daysAhead(days))]});
+});
+it("names an ended pass above the active courses with its date and renewal",async()=>{
+  await fixture([],async page=>{
+    const ended=page.getByRole("region",{name:"Your pass has ended"});
+    await ended.waitFor();
+    expect(await ended.getByText("Your access ended on June 15, 2026.",{exact:true}).count()).toBe(1);
+    const renew=ended.getByRole("link",{name:/^Renew for 12 months · CA\$\d+$/});
+    expect(await renew.getAttribute("href")).toMatch(/^\/pricing\?product=oit(&|$)/);
+    expect(await page.getByText("Class 1 Water Treatment Pass",{exact:true}).count()).toBe(1);
+  },{active:true,passes:[term("class1-water","2031-03-03T12:00:00Z"),term("oit","2026-06-15T12:00:00Z","ended")]});
+});
+it("replaces the generic empty state when every pass has ended",async()=>{
+  await fixture([],async page=>{
+    await page.getByRole("heading",{name:"Passes that have ended"}).waitFor();
+    expect(await page.getByRole("link",{name:/^Renew for 12 months/}).count()).toBe(2);
+    expect(await page.getByRole("heading",{name:"No active passes or subscriptions"}).count()).toBe(0);
+    expect(await page.getByText("operator@example.test").count()).toBeGreaterThan(0);
+    expect(await page.getByRole("button",{name:"Sign out and use a different email"}).count()).toBe(1);
+  },{passes:[term("oit","2026-06-15T12:00:00Z","ended"),term("class1-water","2026-01-02T12:00:00Z","ended")]});
+});
+it("does not call a pass ended while its course is open another way",async()=>{
+  await fixture([],async page=>{
+    await page.getByText("Class 1 Water Treatment Pass",{exact:true}).waitFor();
+    expect(await page.getByText("Your pass has ended").count()).toBe(0);
+    expect(await page.getByText(/Access until/).count()).toBe(0);
+  },{active:true,passes:[term("class1-water","2026-06-15T12:00:00Z","ended")]});
 });

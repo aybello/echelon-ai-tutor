@@ -41,6 +41,8 @@ import {
 } from "chart.js";
 import { Bar, Doughnut, Line } from "react-chartjs-2";
 import { resolveCourseKey } from "@shared/courseRegistry";
+import { EndedPassList } from "@/components/EndedPassList";
+import { accessEndByCourse, endedPasses, passDate, passDaysLeft, usePassTerms } from "@/lib/passTerms";
 import {
   AlertTriangle,
   BarChart3,
@@ -214,6 +216,14 @@ export default function StudentDashboard() {
   };
 
   const overview = trpc.dashboard.overview.useQuery(selectedCourseKey ? { courseKey: selectedCourseKey } : undefined, { enabled: hasAccess, retry: false });
+  // End dates of the learner's passes. The date sits beside the course, and a
+  // pass that has ended is named with a renewal instead of a generic start screen.
+  // Asked only once this dashboard is the one on screen, like its other figures.
+  const passTerms = usePassTerms(hasAccess);
+  const hasEndedPass = passTerms.some(term => term.state === "ended");
+  const openCourses = trpc.access.auditMyEntitlements.useQuery(undefined, { enabled: hasAccess && hasEndedPass, retry: false, staleTime: 60_000 });
+  const endedPassList = openCourses.data ? endedPasses(passTerms, openCourses.data.unlockedExamTypes) : [];
+  const accessEnds = accessEndByCourse(passTerms);
   const dailyActivity = trpc.dashboard.dailyActivity.useQuery(undefined, { enabled: hasAccess, retry: false });
   const topicAccuracy = trpc.dashboard.topicAccuracy.useQuery(selectedCourseKey ? { courseKey: selectedCourseKey } : undefined, { enabled: hasAccess, retry: false });
   const courseBreakdown = trpc.dashboard.courseBreakdown.useQuery(undefined, { enabled: hasAccess, retry: false });
@@ -444,6 +454,7 @@ export default function StudentDashboard() {
   const reviewTopic = new URLSearchParams(dashboardSearch).get("reviewTopic");
   const reviewed = selectedCourseKey && topicAccuracy.data?.topics.find(row => row.name === reviewTopic);
   const lesson = studyPlan.data?.recommendations.find(item => item.lesson)?.lesson;
+  const focusAccessEnd = focusCourse ? accessEnds.get(focusCourse.courseKey) : undefined;
   const upcoming = focusCourse && examCountdown.data?.examName === focusCourse.courseKey ? examCountdown.data : null;
   const focusedReview = focusCourse && revisionAction(tr, focusCourse.quizPath, revision.data ?? [], upcoming?.daysUntil);
   const nextRecommendation = focusedReview ?? studyPlan.data?.recommendations?.[0];
@@ -470,6 +481,12 @@ export default function StudentDashboard() {
             <p style={{ color: "#5B6B82", fontSize: 14, marginTop: 4, marginBottom: 0 }}>
               {tr("Here's where you stand today.", "Voici où vous en êtes aujourd’hui.")}
             </p>
+            {focusCourse && focusAccessEnd && (
+              <p style={{ color: passDaysLeft(focusAccessEnd) <= 30 ? "#B45309" : "#475569", fontSize: 13, fontWeight: 600, margin: "6px 0 0" }}>
+                {focusCourse.shortName}: {tr(`access until ${passDate(focusAccessEnd)}`, `accès jusqu’au ${passDate(focusAccessEnd, true)}`)}
+                {passDaysLeft(focusAccessEnd) <= 30 && tr(` · ${passDaysLeft(focusAccessEnd)} day${passDaysLeft(focusAccessEnd) === 1 ? "" : "s"} left`, ` · ${passDaysLeft(focusAccessEnd)} jour${passDaysLeft(focusAccessEnd) === 1 ? "" : "s"} restant${passDaysLeft(focusAccessEnd) === 1 ? "" : "s"}`)}
+              </p>
+            )}
           </div>
           <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
             <a href={studyHref("/account")} style={{
@@ -501,6 +518,7 @@ export default function StudentDashboard() {
           </div>
         </div>
 
+        <EndedPassList passes={endedPassList} />
         <Quick10Button enabled={hasAccess} preferredCourseKey={selectedCourseKey} />
         <a className="mb-3 inline-flex min-h-11 items-center text-sm font-semibold text-blue-800 underline underline-offset-4" href="/offline-practice/index.html">{tr("Save 32 free questions for offline study", "Enregistrer 32 questions gratuites pour étudier hors ligne")}</a>
 

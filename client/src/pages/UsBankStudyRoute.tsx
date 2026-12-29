@@ -58,7 +58,7 @@ function UsBankMock({ courseKey }: { courseKey: StatePracticeCourseKey }) {
   if (isLoading) return <QuizSkeleton />;
   if (dbUnavailable) return <QuizSkeleton dbUnavailable />;
   return <MockExamShell
-    title={`${course.displayName} Practice Mock`}
+    title={`${course.displayName.replace(/ Practice$/, "")} Practice Mock`}
     badge={[bank.stateName, stateLevelLabel(courseKey)].filter(Boolean).join(" · ").toUpperCase()}
     noindex
     metaDescription={`Echelon practice session, not an official ${bank.stateName} exam blueprint or prediction.`}

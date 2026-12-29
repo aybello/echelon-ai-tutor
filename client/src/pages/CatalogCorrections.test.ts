@@ -39,6 +39,8 @@ const qcAccessQuery = vi.hoisted(() => vi.fn(() => {
 vi.mock("@/lib/trpc", () => ({ trpc: {
   useUtils: () => ({ client: { stripe: { checkAccess: { query: qcAccessQuery } } } }),
   quiz: { getBankMeta: { useQuery: () => ({ data: { totalQuestions: 650 } }) } },
+  dashboardAuth: { me: { useQuery: () => ({ data: null }) } },
+  access: { myPassTerms: { useQuery: () => ({ data: undefined }) } },
   stripe: {
     getCommercialAvailability: { useQuery: () => ({ data: state.catalogue }) },
     createCheckoutSession: { useMutation: () => ({ mutate: vi.fn(), isPending: false }) },

@@ -486,7 +486,8 @@ export const US_STATE_PRODUCTS: EchelonProduct[] = US_STATE_PRACTICE_BANKS.map((
   return {
     key: bank.courseKey,
     shortName: `${bank.stateCode} ${trackLabel}`,
-    name: `${bank.label} Practice Pass`,
+    // "Texas Class C Water General Practice" must not become "Practice Practice Pass".
+    name: `${bank.label.replace(/ Practice$/, "")} Practice Pass`,
     description: `Independent US ${trackLabel.toLowerCase()} operator exam preparation — original practice questions with worked solutions. Echelon is an independent preparation provider and is not endorsed by any state agency or certifying body. Confirm your state's current requirements. Adaptive difficulty, AI Tutor, score history. Unlimited attempts.`,
     currency: "usd",
     priceUSD,
