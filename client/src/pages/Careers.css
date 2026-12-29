@@ -107,6 +107,9 @@
   gap: 30px;
   margin-top: 32px;
 }
+/* On a phone the career links sit under the postings. While postings load, keep those
+   links below the screen so they are not pushed away when the list arrives. */
+@media (max-width: 950px) { .jobs-grid > section.is-loading { min-height: 100vh; } }
 .jobs-results-heading { display: flex; gap: 14px; justify-content: space-between; align-items: center; margin-bottom: 14px; }
 .jobs-results-heading h2 { font-size: 24px; font-weight: 750; line-height: 1.25; scroll-margin-top: 110px; }
 .jobs-results-heading h2 span { color: var(--job-copy); font-size: 18px; font-weight: 600; }
@@ -125,7 +128,9 @@
   line-height: 1.35;
   margin-bottom: 16px;
 }
-.jobs-notice svg { margin-top: 1px; }
+/* Information, not an alarm: the postings below it are still worth reading. */
+.jobs-notice-calm { border-color: var(--echelon-line, #d9e3ef); background: #f6f9fd; color: #24415f; }
+.jobs-notice svg { flex: none; margin-top: 1px; }
 .jobs-notice summary, .jobs-notice button { margin-top: 4px; font-weight: 650; width: fit-content; }
 .jobs-notice button, .jobs-notice summary:hover { text-decoration: underline; }
 .jobs-notice p { margin-top: 6px; }

@@ -31,6 +31,9 @@
 .changelog-date { font: 500 14px/1.5 "IBM Plex Mono", monospace; }
 .changelog-updated { margin-top: 20px; }
 .changelog-feed { --date-width: 194px; padding-block: 32px 96px; min-height: 45vh; }
+/* While the list loads, keep the footer below the screen. It used to sit in view and
+   then get pushed away when the entries arrived. */
+.changelog-feed.is-loading { min-height: 100vh; }
 .changelog-feed > p { margin-bottom: 20px; }
 .changelog-tools {
   display: flex;
