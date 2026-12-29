@@ -77,7 +77,7 @@ env -i PATH="$PATH" HOME=/tmp NODE_ENV=test JWT_SECRET=test-only-not-for-product
 
 ### Shared water question versions
 
-Use the secure, pre-display [learner-visible export](US-QUESTION-REPAIRS.md) with the stored bank keys and all ten specified fields. Only include learner-visible records. If supplied, `reviewStatus` must be `approved` or `unreviewed` on target rows. The checker reads from standard input and returns totals only.
+Use the secure, pre-display [learner-visible export](US-QUESTION-REPAIRS.md) with the stored bank keys and all ten specified fields. Only include learner-visible records. Include `topic` as text or null. The source does not pin topic labels, so the check validates the field type without comparing its text. If supplied, `reviewStatus` must be `approved` or `unreviewed` on target rows. The checker reads from standard input and returns totals only.
 
 ```sh
 node --require ./scripts/test-safety.cjs scripts/us-launch/wpi-water-versions.mjs < "$private_dir/questions.ndjson"

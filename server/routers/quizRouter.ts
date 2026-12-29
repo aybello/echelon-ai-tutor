@@ -132,12 +132,19 @@ export function parseLearnerQuestions(rows: (typeof questions.$inferSelect | Pic
   });
 }
 
+// Paged practice checks practiceRowEligible() before counting. For the
+// in-memory pool, use the delivery parser so a rejected row cannot inflate
+// the reported count or leave a chapter with no questions.
+function drawableUSPracticeRows(rows: Parameters<typeof parseLearnerQuestions>[0], bank: string) {
+  return usStudyRows(rows, bank, true).filter(row => parseLearnerQuestions([row]).length === 1);
+}
+
 // Count the same reviewed selection as fresh U.S. practice. Only metadata
 // leaves the server. This hint never changes payment or question access.
 async function sharedUSPracticeRows(db: NonNullable<Awaited<ReturnType<typeof getDb>>>, bank: string) {
   const rows = await db.select(learnerQuestionColumns).from(questions)
     .where(and(eq(questions.bankKey, bank), learnerVisibleQuestionFilter()));
-  return usStudyRows(rows, bank, true);
+  return drawableUSPracticeRows(rows, bank);
 }
 
 // A previous import can reuse an ID. Resolve only the small set of potential
@@ -196,7 +203,9 @@ async function questionWorkingSet({ input, ctx }: {
 
   // Return the regional practice total, but draw locked previews from the
   // original fixed membership below so changing market cannot refill a trial.
-  const eligible = usStudyRows(rows, course.questionBankKey, input.usPractice);
+  const eligible = input.usPractice && isSharedUSBank(course.questionBankKey)
+    ? drawableUSPracticeRows(rows, course.questionBankKey)
+    : rows;
   const total = eligible.length;
   const previewLimit = previewLimitForRequest(input);
   // For trial users, sample questions across all modules for a representative experience
@@ -378,10 +387,18 @@ export const quizRouter = router({
       if (rows.length === 0) return null;
       const row = rows[0];
       if (row.heldMatch || isHeldQuebecBank(row.bankKey)) return null;
-      // Per-field safe parse: a malformed JSON field returns null rather than crashing the whole response.
+      // A JSON value can parse successfully without being a list of chapter
+      // names. Ignore the whole invalid list so a partial list cannot hide
+      // valid chapters. The visible rows below supply the fallback.
       let modules: string[] = [];
-      try { modules = JSON.parse(row.modules) as string[]; }
-      catch (err) { console.error(`[getBankMeta] malformed modules for ${row.bankKey}:`, err); }
+      try {
+        const parsed: unknown = JSON.parse(row.modules);
+        if (Array.isArray(parsed) && parsed.every(label => typeof label === "string")) {
+          modules = parsed;
+        }
+      } catch {
+        console.error(`[getBankMeta] malformed modules for ${row.bankKey}`);
+      }
 
       // Do not advertise a module filter that cannot return a learner-visible
       // question. This prevents stale metadata from creating a blank practice

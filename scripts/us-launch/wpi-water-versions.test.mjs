@@ -9,7 +9,7 @@ const file = new URL("../../content/question-review-2026-12/corrections.json", i
 const edits = JSON.parse(readFileSync(file)).filter(edit => /^wpi-class[23]-water(-dist)?$/.test(edit.bankKey));
 function fixture(proposed = true) {
   return edits.map(({ bankKey, questionNum, expected, set }) => ({
-    bankKey, questionNum, ...expected, ...(proposed ? set : {}), steps: null, tip: null, isCalc: "no",
+    bankKey, questionNum, ...expected, ...(proposed ? set : {}), steps: null, topic: null, tip: null, isCalc: "no",
   }));
 }
 const compare = rows => compareWaterVersions(rows.map(row => JSON.stringify(row)));
@@ -62,6 +62,17 @@ test("fails closed on malformed input and returns only aggregate counts", async 
   });
   for (const changes of [{ steps: "{" }, { options: "{" }, { isCalc: null }, { steps: undefined }]) {
     assert.equal((await compare([{ ...rows[0], ...changes }])).malformed, 1);
+  }
+});
+
+test("requires a nullable text topic on each target without comparing unpinned labels", async () => {
+  const rows = fixture();
+  assert.equal((await compare(rows.map(row => ({ ...row, topic: "Module" })))).allProposed, true);
+  for (const topic of [undefined, false, 0, {}, []]) {
+    const result = await compare([{ ...rows[0], topic }, ...rows.slice(1)]);
+    assert.equal(result.allProposed, false);
+    assert.equal(result.malformed, 1);
+    assert.equal(result.proposed, 30);
   }
 });
 

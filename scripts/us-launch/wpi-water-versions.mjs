@@ -65,6 +65,7 @@ export async function compareWaterVersions(lines) {
           !options.every(o => typeof o === "string" && o.trim()) ||
           !(steps === null || Array.isArray(steps)) ||
           !["yes", "no", true, false].includes(row.isCalc) ||
+          !(row.topic === null || typeof row.topic === "string") ||
           !(row.tip === null || typeof row.tip === "string")) throw Error();
       // These source positions were conceptual with no extra working or hints.
       // Any newer learning material needs its own review.

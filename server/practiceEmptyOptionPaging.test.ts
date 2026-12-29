@@ -152,6 +152,25 @@ describe("practice eligible paging through the real router", () => {
     expect(fetch).toHaveBeenCalledTimes(2);
   });
 
+  it("matches the shared U.S. total to paid practice and omits malformed or regional rows", async () => {
+    const bankKey = "wpi-class2-water";
+    useBank([
+      question(91, { bankKey, options: '["A","B","C"]' }),
+      question(92, { bankKey, steps: "invalid" }),
+      question(93, { bankKey, correctIndex: -1 }),
+      question(94, { bankKey, explanation: "Ontario permit" }),
+      question(95, { bankKey }),
+      question(96, { bankKey, isCalc: "yes" }),
+    ]);
+    const input = { bankKey, usPractice: true } as const;
+    const page = await caller.getRandomQuestions(input);
+    expect(page).toMatchObject({ total: 2, locked: false, hasMore: false });
+    const full = await caller.getQuestions(input);
+    expect(full.questions.map(q => q.id)).toEqual([95, 96]);
+    expect(full.total).toBe(page.total);
+    expect((await caller.getQuestions({ bankKey })).questions.map(q => q.id)).toEqual([94, 95, 96]);
+  });
+
   it("rejects exactly parser-invalid options/steps without trimming or rewriting choices", async () => {
     const bad = ["broken", '[]', '["A","B","C"]', '["A","B","C","D","E"]', '["A",null,"C","D"]', '["A",7,"C","D"]', JSON.stringify(["A", "x".repeat(20001), "C", "D"])];
     useBank([...bad.map((options, i) => question(i + 1, { options })), question(20, { correctIndex: 4 }), question(21, { correctIndex: -1 }), question(22, { steps: "broken" }),
