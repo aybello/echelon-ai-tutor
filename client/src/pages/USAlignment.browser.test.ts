@@ -259,6 +259,25 @@ for (const width of [390, 1440]) {
   });
 }
 
+it("lands on the prices when Pricing is opened from another page", async () => {
+  const landed = () => {
+    const top = document.getElementById("course-prices")?.getBoundingClientRect().top;
+    return top !== undefined && top >= 68 && top < 200;
+  };
+  await fixture("/us/states/texas", 390, async page => {
+    await page.getByRole("link", { name: "View pricing", exact: true }).click();
+    await page.waitForURL("**/us/courses?state=TX#course-prices", { waitUntil: "commit" });
+    await page.waitForFunction(landed, undefined, { timeout: 5000 });
+    expect(await page.locator("[data-course-key]").first().textContent()).toContain("US$");
+  });
+  await fixture("/us/states", 390, async page => {
+    await page.getByRole("button", { name: "Open navigation menu" }).click();
+    await page.locator(".echelon-mobile-pricing-link").click();
+    await page.waitForURL("**/us/courses#course-prices", { waitUntil: "commit" });
+    await page.waitForFunction(landed, undefined, { timeout: 5000 });
+  });
+}, 20000);
+
 it("filters all stream links and retains valid state context", async () => {
   await fixture("/us?state=PA", 1440, async page => {
     const links = await page.locator(".us-stream-tile").evaluateAll(elements => elements.map(element => element.getAttribute("href")));

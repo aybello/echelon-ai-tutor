@@ -93,6 +93,17 @@ const LOGO_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663446228701/9KAR7
 // ─── Product definitions ───────────────────────────────────────────────────────────────────────
 // priceCAD is sourced from shared/products.ts via sharedPrice() — never hardcode prices here.
 // UI-only fields (color, bg, border, badge, features) live here as presentation metadata.
+/** Courses grouped under their price, lowest first, for the price list. */
+function pricesByAmount<T extends { key: string }>(products: T[], us: boolean): { price: string; courses: T[] }[] {
+  const rows = new Map<string, T[]>();
+  for (const product of products) {
+    const label = priceLabel(product.key, us);
+    if (label) rows.set(label, [...(rows.get(label) ?? []), product]);
+  }
+  const amount = (label: string) => Number(label.replace(/[^0-9.]/g, ""));
+  return Array.from(rows, ([price, courses]) => ({ price, courses })).sort((a, b) => amount(a.price) - amount(b.price));
+}
+
 interface Product {
   key: string;
   name: string;
@@ -1047,7 +1058,7 @@ const PRICING_STYLES = `
   }
   .pricing-hero p {
     font-size: 16px; color: #94A3B8; max-width: 520px;
-    margin: 0 auto 32px; line-height: 1.6;
+    margin: 0 auto 20px; line-height: 1.6;
   }
 
   /* Province selector */
@@ -1071,6 +1082,41 @@ const PRICING_STYLES = `
     margin-top: 12px; display: inline-block;
     background: rgba(125,211,252,0.1); border: 1px solid rgba(125,211,252,0.3);
     border-radius: 10px; padding: 8px 16px; font-size: 12px; color: #7DD3FC;
+  }
+
+  /* Price list: every price in view as soon as the page opens */
+  .pricing-price-list {
+    max-width: 720px; margin: 0 auto 20px; padding: 16px 18px 14px; text-align: left;
+    background: #fff; border: 1px solid #C7D9EF; border-radius: 8px;
+  }
+  .pricing-price-list h2 { margin: 0 0 4px; font-size: 19px; font-weight: 800; color: #0F172A; }
+  .pricing-price-list ul { list-style: none; margin: 0; padding: 0; }
+  .pricing-price-list li {
+    display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 4px 12px; align-items: start;
+    padding: 10px 0; border-top: 1px solid #E2E8F0;
+  }
+  .pricing-price-list li:first-child { border-top: 0; }
+  .pricing-price-amount {
+    font-family: Manrope, Arial, sans-serif; font-size: 20px; font-weight: 800; color: #0F172A;
+    line-height: 44px; font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .pricing-price-courses { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pricing-price-courses button {
+    min-height: 44px; padding: 8px 12px; border: 1.5px solid #627D98; border-radius: 6px;
+    background: #fff; color: #0F172A; font-family: inherit; font-size: 15px; font-weight: 600;
+    line-height: 1.25; text-align: left; cursor: pointer;
+  }
+  .pricing-price-courses button:hover { border-color: #1757B8; background: #EAF2FC; }
+  .pricing-price-courses button[aria-pressed="true"] {
+    border-color: #1757B8; background: #E3EFFD; color: #10458F; box-shadow: inset 0 0 0 1px #1757B8;
+  }
+  .pricing-hero .pricing-price-note { margin: 10px 0 0; max-width: none; font-size: 14px; line-height: 1.5; text-align: left; }
+  .pricing-hero .pricing-price-note a { font-weight: 700; }
+  .pricing-hero .province-wpi-note { font-size: 14px; }
+  .pricing-hero p a, .pricing-hero .province-wpi-note a { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 560px) {
+    .pricing-price-list li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .pricing-price-amount { line-height: 1.3; }
   }
 
   /* Content area */
@@ -1402,8 +1448,17 @@ export default function Pricing() {
   // page) should land on its price and buy button, not two screens above them.
   const arrivedWithCourse = useRef(Boolean(pricingSelection.requestedProductKey) && !window.location.hash);
   const passPickerRef = useRef<HTMLDivElement>(null);
+  // A course chosen in the price list opens its price card and buy button.
+  const choseFromPriceList = useRef(false);
   useEffect(() => {
-    if (!arrivedWithCourse.current || !selectedIndividualKey) return;
+    if (!selectedIndividualKey) return;
+    if (choseFromPriceList.current) {
+      choseFromPriceList.current = false;
+      arrivedWithCourse.current = false;
+      passPickerRef.current?.scrollIntoView({ block: "start" });
+      return;
+    }
+    if (!arrivedWithCourse.current) return;
     arrivedWithCourse.current = false;
     if (window.scrollY < 40) passPickerRef.current?.scrollIntoView({ block: "start" });
   }, [selectedIndividualKey]);
@@ -1416,6 +1471,54 @@ export default function Pricing() {
     ? inventory.countFor(selectedIndividualProduct.key) : undefined;
   const currentAnnualTiers = subProvince === "western" ? SUB_TIERS_WPI(tr) : SUB_TIERS_ONTARIO(tr);
   const selectedAnnualSubscription = currentAnnualTiers.find(tier => tier.tier === selectedAnnualTier);
+  // Prices are public catalogue facts, so the list renders before the live
+  // availability check returns. Once it has, the list shows exactly the
+  // courses the picker offers. Checkout still depends on the live response.
+  const listedProducts = commercialAvailability.data && !commercialAvailability.isError
+    ? relevantIndividualProducts
+    : INDIVIDUAL(tr).filter(product => product.available && offeredInContext(product.key));
+  const priceRows = pricesByAmount(listedProducts, isUSPreparation);
+  const choosePass = (key: string) => {
+    if (key === selectedIndividualKey) {
+      passPickerRef.current?.scrollIntoView({ block: "start" });
+      return;
+    }
+    choseFromPriceList.current = true;
+    navigate(buildPricingHref(key, selectedProvince, searchString));
+    funnelAnalytics.mutate({ event: "course_browsed", courseKey: key, surface: "course_picker", visitorId: getAnonymousAnalyticsId(), ...pricingAttribution });
+  };
+  // Canadian visitors choose a province first. US visitors see prices first,
+  // then the notes on how shared courses relate to state exams.
+  const priceList = (
+    <section className="pricing-price-list" aria-labelledby="pricing-price-list-heading">
+      <h2 id="pricing-price-list-heading">{isUSPreparation ? tr("Prices for courses shared across states", "Tarifs des cours communs à plusieurs États") : tr(`Prices for ${provinceInfo.name}`, `Tarifs pour ${provinceInfo.name}`)}</h2>
+      {priceRows.length > 0 ? (
+        <ul>
+          {priceRows.map(row => (
+            <li key={row.price}>
+              <span className="pricing-price-amount">{row.price}</span>
+              <span className="pricing-price-courses">
+                {row.courses.map(product => {
+                  const grade = localGrade(product.key);
+                  return <button type="button" key={product.key} aria-pressed={product.key === selectedIndividualKey} onClick={() => choosePass(product.key)}>{grade && `${grade} · `}{product.shortName}</button>;
+                })}
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="pricing-price-note" role="status">{commercialAvailability.isLoading ? tr("Checking live course availability…", "Vérification en temps réel de la disponibilité des cours…") : tr("No course is currently open for purchase", "Aucun cours n’est actuellement offert à l’achat")}</p>
+      )}
+      <p className="pricing-price-note">{tr("Choose a course to see what it includes and to buy. Every pass includes unlimited practice, the AI Tutor and step-by-step solutions. Plus applicable tax, calculated at checkout.", "Choisissez un cours pour voir ce qu’il comprend et l’acheter. Chaque accès comprend des exercices illimités, le Tuteur IA et des solutions étape par étape. Taxes applicables en sus, calculées au paiement.")}</p>
+      {isUSPreparation && (
+        <p className="pricing-price-note">
+          <Link href={`/us/courses${usStudyContext.state ? `?state=${usStudyContext.state.code}` : ""}#course-prices`}>
+            {tr("Looking for a course written for your state? See every US course and price →", "Vous cherchez un cours propre à votre État? Voir tous les cours et tarifs américains →")}
+          </Link>
+        </p>
+      )}
+    </section>
+  );
 
   return (
     <div className="pricing-page public-redesign public-redesign-pricing">
@@ -1431,24 +1534,16 @@ export default function Pricing() {
         {isUSPreparation ? (
           <p>{tr("Choose one course for 12 months of access from successful payment. Your pass includes unlimited practice, the AI Tutor and step-by-step solutions.", "Choisissez un cours pour 12 mois d’accès à compter de la confirmation du paiement. Votre accès comprend des exercices illimités, le Tuteur IA et des solutions étape par étape.")}</p>
         ) : (
-          <p>{tr("Choose a 12-month Individual Exam Pass for one certification course. Every paid pass includes unlimited practice, the AI Tutor, and step-by-step solutions.", "Choisissez un accès individuel de 12 mois à un examen pour un seul cours de certification. Chaque accès payant comprend des exercices illimités, le Tuteur IA et des solutions étape par étape.")}</p>
+          <p>{tr("One payment for one course. 12 months of access from successful payment. No subscription.", "Un paiement pour un cours. 12 mois d’accès à compter de la confirmation du paiement. Sans abonnement.")}</p>
         )}
-        <div style={{
-          display: "inline-flex", alignItems: "center", gap: 8,
-          background: "rgba(240,253,244,0.15)", border: "1.5px solid rgba(134,239,172,0.5)",
-          borderRadius: 10, padding: "10px 18px", marginTop: 12, marginBottom: 4,
-        }}>
-          <span style={{ fontSize: 16 }}><Gift size={28} color="#1757B8" aria-hidden="true" /></span>
-          <span style={{ fontSize: 14, fontWeight: 700, color: "#86EFAC" }}>{isUSPreparation ? tr("Try 15 free practice questions before you choose a course.", "Essayez 15 questions de pratique gratuites avant de choisir un cours.") : tr("Every course includes 15 free practice questions and 10 AI Tutor messages. OIT also includes 50 flashcards and 30 mock questions.", "Chaque cours comprend 15 questions de pratique gratuites et 10 messages du Tuteur IA. Le cours OIT comprend aussi 50 cartes mémoire et 30 questions d’examen blanc.")}</span>
-        </div>
-
+        {isUSPreparation && priceList}
         {isUSPreparation ? (
           <div className="province-selector" style={{ marginTop: 24 }}>
             <div className="province-selector-label">{tr("US exam preparation", "Préparation aux examens américains")}</div>
             <div className="province-wpi-note" style={{ maxWidth: 640, lineHeight: 1.6, textAlign: "left" }}>
-              <strong>{usStudyContext.state ? tr(`Study context: ${usStudyContext.state.name}`, `État sélectionné : ${usStudyContext.state.name}`) : tr("US study context: no valid state selected", "Contexte d’étude aux États-Unis : aucun État valide sélectionné")}</strong>
+              <strong>{usStudyContext.state ? tr(`Your state: ${usStudyContext.state.name}`, `Votre État : ${usStudyContext.state.name}`) : tr("No state selected", "Aucun État sélectionné")}</strong>
               {invalidUSState && <div role="alert">{tr("State not recognized. No state exam match is confirmed.", "État non reconnu. Aucune correspondance avec un examen de cet État n’est confirmée.")}</div>}
-              <div>{tr("Texas Class D Water is a separate state-specific course based on the public TCEQ topic scope. US Class I and shared WPI courses prepare you for standardized exam content, not for any one state's local rules. Confirm your local exam, stream, class, edition, and eligibility with your certifying authority before purchase. State context does not confirm exam fit.", "Texas Class D Water est un cours distinct propre à cet État, fondé sur les sujets d’examen publiés par la TCEQ. Les cours américains de classe I et les cours communs de WPI vous préparent au contenu des examens normalisés, et non aux règles locales d’un État en particulier. Avant l’achat, confirmez votre examen local, votre filière, votre classe, l’édition de l’examen et votre admissibilité auprès de votre organisme de certification. L’indication de votre État ne confirme pas que la préparation convient à votre examen.")}</div>
+              <div>{tr("Texas Class D Water is a separate state-specific course based on the public TCEQ topic scope. US Class I and shared WPI courses prepare you for standardized exam content, not for any one state's local rules. Confirm your local exam, stream, class, edition, and eligibility with your certifying authority before purchase. Choosing a state does not confirm that a course fits your exam.", "Texas Class D Water est un cours distinct propre à cet État, fondé sur les sujets d’examen publiés par la TCEQ. Les cours américains de classe I et les cours communs de WPI vous préparent au contenu des examens normalisés, et non aux règles locales d’un État en particulier. Avant l’achat, confirmez votre examen local, votre filière, votre classe, l’édition de l’examen et votre admissibilité auprès de votre organisme de certification. L’indication de votre État ne confirme pas que la préparation convient à votre examen.")}</div>
               <div style={{ marginTop: 8 }}><strong>{tr("All US exam passes, including shared WPI courses, are billed in US dollars (USD).", "Tous les cours de préparation aux examens américains, y compris les cours WPI communs, sont facturés en dollars américains (USD).")}</strong></div>
               <Link href={`/us/courses${usStudyContext.state ? `?state=${usStudyContext.state.code}` : ""}#course-prices`} style={{ display: "inline-block", marginTop: 10, color: "#BAE6FD" }}>
                 {tr("Browse state courses and prices →", "Voir les cours et les tarifs par État →")}
@@ -1492,6 +1587,16 @@ export default function Pricing() {
           )}
         </div>
         )}
+        {!isUSPreparation && priceList}
+
+        <div style={{
+          display: "inline-flex", alignItems: "center", gap: 8,
+          background: "rgba(240,253,244,0.15)", border: "1.5px solid rgba(134,239,172,0.5)",
+          borderRadius: 10, padding: "10px 18px", marginTop: 12, marginBottom: 4,
+        }}>
+          <span style={{ fontSize: 16 }}><Gift size={28} color="#1757B8" aria-hidden="true" /></span>
+          <span style={{ fontSize: 14, fontWeight: 700, color: "#86EFAC" }}>{isUSPreparation ? tr("Try 15 free practice questions before you choose a course.", "Essayez 15 questions de pratique gratuites avant de choisir un cours.") : tr("Every course includes 15 free practice questions and 10 AI Tutor messages. OIT also includes 50 flashcards and 30 mock questions.", "Chaque cours comprend 15 questions de pratique gratuites et 10 messages du Tuteur IA. Le cours OIT comprend aussi 50 cartes mémoire et 30 questions d’examen blanc.")}</span>
+        </div>
         <div style={{ marginTop: 16, fontSize: 13 }}>
           {isUSPreparation ? (
             <a href={(siteForHostname(host)?.region === "US" ? SITE_ORIGINS.CA : "") + "/pricing?province=ON"} style={{ color: "#BAE6FD" }}>
@@ -1512,8 +1617,7 @@ export default function Pricing() {
         {/* ── Buyer-led pricing decision ── */}
         <section style={{ maxWidth: 860, margin: "0 auto 40px" }} aria-labelledby="pricing-path-heading">
           <div style={{ textAlign: "center", marginBottom: 18 }}>
-            <p style={{ margin: 0, fontSize: 12, color: "#5B6B82", fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase" }}>{tr("Step 1", "Étape 1")}</p>
-            <h2 id="pricing-path-heading" style={{ margin: "6px 0 0", color: "#0F172A", fontSize: 26, fontWeight: 900 }}>{tr("Who is buying access?", "Qui achète l’accès?")}</h2>
+            <h2 id="pricing-path-heading" style={{ margin: 0, color: "#0F172A", fontSize: 26, fontWeight: 900 }}>{tr("Who is buying access?", "Qui achète l’accès?")}</h2>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))", gap: 16 }}>
             <button
@@ -1794,7 +1898,7 @@ export default function Pricing() {
                 </p>
               ) : (
                 <div style={{ padding: "24px", textAlign: "center", color: "#5B6B82", border: "1px dashed #CBD5E1", borderRadius: 12, background: "#F8FAFC" }}>
-                  {commercialAvailability.isLoading ? tr("Checking the verified question banks available for purchase…", "Vérification des banques de questions validées offertes à l’achat…") : commercialAvailability.isError ? tr("We could not check course availability. Please reload to retry.", "Impossible de vérifier la disponibilité des cours. Veuillez recharger la page pour réessayer.") : pricingSelection.requestedProductKey ? tr("Your requested course is not currently open for purchase. Choose another course explicitly or join the course launch list.", "Le cours demandé n’est actuellement pas offert à l’achat. Sélectionnez vous-même un autre cours ou inscrivez-vous à la liste de lancement du cours.") : tr("Pick an available course above to see one clear price and your checkout option.", "Choisissez un cours disponible ci-dessus pour voir un prix unique clairement indiqué et votre option de paiement.")}
+                  {commercialAvailability.isLoading ? tr("Checking the verified question banks available for purchase…", "Vérification des banques de questions validées offertes à l’achat…") : commercialAvailability.isError ? tr("We could not check course availability. Please reload to retry.", "Impossible de vérifier la disponibilité des cours. Veuillez recharger la page pour réessayer.") : pricingSelection.requestedProductKey ? tr("Your requested course is not currently open for purchase. Choose another course explicitly or join the course launch list.", "Le cours demandé n’est actuellement pas offert à l’achat. Sélectionnez vous-même un autre cours ou inscrivez-vous à la liste de lancement du cours.") : tr("Choose a course from the price list or the menu above to see what it includes and to buy.", "Choisissez un cours dans la liste de prix ou le menu ci-dessus pour voir ce qu’il comprend et l’acheter.")}
                 </div>
               )}
 
@@ -2286,9 +2390,9 @@ function ProductCard({
         {FLASHCARD_ROUTES[product.key] && (
           <Link href={courseProvinceHref(FLASHCARD_ROUTES[product.key], product.key, new URLSearchParams(searchString).get("province"), searchString)}>
             <span style={{
-              display: "block", textAlign: "center", fontSize: 12, fontWeight: 600,
-              color: product.color, textDecoration: "none", padding: "2px 0",
-              opacity: 0.75, cursor: "pointer",
+              display: "block", textAlign: "center", fontSize: 13, fontWeight: 600,
+              color: "#10458F", textDecoration: "underline", textUnderlineOffset: 3, padding: "6px 0",
+              cursor: "pointer",
             }}>
               {tr("🃏 Preview Flashcards", "🃏 Aperçu des cartes mémoire")}
             </span>

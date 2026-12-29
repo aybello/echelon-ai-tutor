@@ -6,7 +6,7 @@ import { nyStudyChoice } from "@/lib/usGradeLinks";
 import { nyWaterGrades } from "@shared/nyExamPrep";
 import NYGradeStudy from "@/components/NYGradeStudy";
 import { waterPracticeFromQuery } from "@shared/usWaterPractice";
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { alaskaPondHref } from "@/lib/usWastewaterLesson";
 import { trpc } from "@/lib/trpc";
 import WastewaterOffer, { WastewaterPassLink } from "@/components/WastewaterOffer";
@@ -88,6 +88,20 @@ function CourseCatalogue() {
     target?.focus({ preventScroll: true });
     target?.scrollIntoView({ block: "start" });
   }, [search, expandedPass]);
+  // "Pricing" in the menu and "View pricing" on a state page arrive from another
+  // page, where the browser makes no fragment jump of its own. Live inventory
+  // can also change the height above the prices after the first paint, so the
+  // jump repeats once it arrives unless the reader has already moved on.
+  const pricesJump = useRef<{ search: string; y: number } | null>(null);
+  useEffect(() => {
+    if (window.location.hash !== "#course-prices" || expandedPass) return;
+    const target = document.getElementById("course-prices");
+    if (!target) return;
+    const last = pricesJump.current;
+    if (last && last.search === search && Math.abs(window.scrollY - last.y) > 4) return;
+    target.scrollIntoView({ block: "start" });
+    pricesJump.current = { search, y: window.scrollY };
+  }, [search, expandedPass, inventory.live]);
   const draft = !invalidFilter && user?.role === "admin" && wastewaterPaths.find(p =>
     p.code === state?.code && "wastewater-" + p.stream === stream?.key);
   const courses = invalidFilter ? [] : state ? matchedUSCourses(state, stream?.key) : sharedUSCourses(stream?.key);
