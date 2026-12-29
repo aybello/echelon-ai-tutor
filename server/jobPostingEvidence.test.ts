@@ -100,6 +100,19 @@ describe("specific vacancy evidence, not title-only success", () => {
 });
 
 describe("HTML JobPosting structured records", () => {
+  it.each(["October 3, 2026", "3rd October 2026", "2026-10-03"])("keeps a date-only vacancy open throughout %s", async value => {
+    const direct = { ...job, closingAt: value };
+    const expected = { status: "verified", closingAt: new Date("2026-10-03T23:59:59.999Z") };
+    expect(await evaluate(structuredPostingFixture([record({ validThrough: value })]))).toMatchObject(expected);
+    expect(await evaluate(structuredPostingFixture([record()]), direct)).toMatchObject(expected);
+  });
+  it("expires a precise deadline earlier on the same day", async () => {
+    const validThrough = "2026-10-03T04:30:00-04:00";
+    const direct = { ...job, closingAt: validThrough };
+    const expected = { status: "expired", closingAt: new Date("2026-10-03T08:30:00Z") };
+    expect(await evaluate(structuredPostingFixture([record({ validThrough })]))).toMatchObject(expected);
+    expect(await evaluate(structuredPostingFixture([record()]), direct)).toMatchObject(expected);
+  });
   it("matches an exact role and sane hiring organization, even on a metadata-only page", async () => {
     expect(await evaluate(structuredPostingFixture([record({ validThrough: "2026-11-18" })]))).toMatchObject({ status: "verified", closingAt: new Date("2026-11-18T23:59:59.999Z"), postedAt: new Date("2026-07-02T00:00:00Z") });
     const { company: _company, ...noEmployerCandidate } = job;

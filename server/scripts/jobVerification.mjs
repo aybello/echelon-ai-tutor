@@ -9,7 +9,7 @@ import { matchPostingEvidence } from "./jobPostingEvidence.mjs";
 export function plainJobText(value = "") {
   return decodeHtmlEntities(value.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
 }
-export function sourceDate(value) {
+function validDate(value) {
   if (!value) return null;
   const date = new Date(value);
   return Number.isFinite(date.getTime()) ? date : null;
@@ -18,21 +18,31 @@ export function sourceDate(value) {
 // an explicitly timed deadline into the end of its calendar day.
 const ISO_INSTANT_PATTERN = "\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(?::\\d{2}(?:\\.\\d{1,3})?)?(?:Z|[+-]\\d{2}:?\\d{2})";
 const DATE_PATTERN = `(?:${ISO_INSTANT_PATTERN}|[A-Za-z]+\\s+\\d{1,2}(?:st|nd|rd|th)?(?:,)?\\s+\\d{4}|\\d{1,2}(?:st|nd|rd|th)?\\s+[A-Za-z]+(?:,)?\\s+\\d{4}|\\d{4}-\\d{2}-\\d{2}(?![T\\d]))`;
+const EXACT_DATE = new RegExp("^" + DATE_PATTERN + "$", "i");
+
+// Listings may supply a bare date directly instead of a labelled field.
+// Keep RSS timestamps, Date objects and other precise inputs on their original path.
+export function sourceDate(value) {
+  if (typeof value === "string" && EXACT_DATE.test(value.trim())) return jobCalendarDate(value.trim());
+  return validDate(value);
+}
+
 // Inspect only the immediate suffix, allowing punctuation wrappers before/after at.
 // These are rejection cues, not a natural-language time parser.
 const UNSUPPORTED_CLOSING_TIME = /^[\s,;:()[\]{}\-–—]*(?:T(?=\d)|at[\s,;:()[\]{}\-–—]*(?:\d|noon\b|midnight\b)|\d{1,2}(?:[:.h]|\s*[ap]\.?m\.?(?![a-z]))|noon\b|midnight\b)/i;
 
-function closingCalendarDate(value) {
+function jobCalendarDate(value) {
   const normalized = value.replace(/(\d)(st|nd|rd|th)\b/gi, "$1");
-  const date = sourceDate(normalized);
-  if (!date) return null;
   const isoDay = normalized.match(/^\d{4}-\d{2}-\d{2}/)?.[0];
+  // A written month otherwise parses at the refresh host's local midnight.
+  const date = validDate(isoDay ? normalized : normalized + " UTC");
+  if (!date) return null;
   if (isoDay) {
     // Validate the written calendar day, not the zoned instant's UTC day.
-    if (sourceDate(`${isoDay}T00:00:00Z`)?.toISOString().slice(0, 10) !== isoDay) return null;
+    if (validDate(`${isoDay}T00:00:00Z`)?.toISOString().slice(0, 10) !== isoDay) return null;
   } else {
     const day = normalized.match(/^(?:[A-Za-z]+\s+)?(\d{1,2})/)?.[1];
-    if (date.getDate() !== Number(day)) return null;
+    if (date.getUTCDate() !== Number(day)) return null;
   }
   return date;
 }
@@ -42,7 +52,7 @@ export function parseJobDates(text) {
   const parse = label => {
     const match = clean.match(new RegExp(`(?:${label})\\s*(?:date)?\\s*[:\\-]?\\s*(${DATE_PATTERN})`, "i"));
     if (!match) return null;
-    const date = sourceDate(match[1].replace(/(\d)(st|nd|rd|th)\b/gi, "$1"));
+    const date = jobCalendarDate(match[1]);
     return date ? { date, precise: /T\d{2}:/i.test(match[1]) } : null;
   };
   // Select the field before parsing its value: an unsupported first deadline
@@ -56,7 +66,7 @@ export function parseJobDates(text) {
   if (matched && (precise || !UNSUPPORTED_CLOSING_TIME.test(value.slice(matched.length)))) {
     // Ottawa's explicit Application Close label alone uses day/month/year.
     const dateValue = numeric ? `${numeric[3]}-${numeric[2].padStart(2, "0")}-${numeric[1].padStart(2, "0")}` : matched;
-    const date = closingCalendarDate(dateValue);
+    const date = jobCalendarDate(dateValue);
     if (date) closing = { date, precise };
   }
   return { postedAt: parse("posted|published|posting")?.date ?? null, closingAt: closing ? closing.precise ? closing.date : new Date(Date.UTC(closing.date.getUTCFullYear(), closing.date.getUTCMonth(), closing.date.getUTCDate(), 23, 59, 59, 999)) : null };
@@ -189,11 +199,20 @@ export async function fetchJobDocument(url, deps = {}) {
     throw new Error("Posting content verification unavailable");
   return { missing: false, text, raw, isPdf, finalUrl: destination, contentType: isPdf ? "application/pdf" : contentType };
 }
+// A date without a time remains open through the end of the written day.
+// Preserve explicit timestamps and already-parsed instants from the source.
+function sourceDeadline(value) {
+  if (typeof value === "string" && EXACT_DATE.test(value.trim())) {
+    return parseJobDates("Closing: " + value.trim()).closingAt;
+  }
+  return sourceDate(value);
+}
+
 export async function verifyJob(job, options = {}) {
   const now = options.now ?? new Date();
   const dates = parseJobDates(job.description ?? "");
   const postedAt = sourceDate(job.postedAt) ?? dates.postedAt;
-  let closingAt = sourceDate(job.closingAt) ?? dates.closingAt;
+  let closingAt = sourceDeadline(job.closingAt) ?? dates.closingAt;
   if (closingAt && closingAt < now) return { status: "expired", closingAt, postedAt };
   try {
     const document = await (options.fetchDocument ?? fetchJobDocument)(job.sourceUrl, { signal: options.signal });
@@ -203,9 +222,7 @@ export async function verifyJob(job, options = {}) {
     const evidence = matchPostingEvidence(job, document, { plainJobText, parseJobDates });
     if (!evidence) return { status: "unavailable", closingAt, postedAt };
     const recordDates = parseJobDates(evidence.text);
-    // Schema.org validThrough may be date-only or a precise timestamp. Date-only
-    // deadlines retain the existing end-of-day policy, not midnight expiry.
-    const structuredClosing = /^\d{4}-\d{2}-\d{2}$/.test(evidence.closingAt ?? "") ? parseJobDates(`Closing: ${evidence.closingAt}`).closingAt : sourceDate(evidence.closingAt);
+    const structuredClosing = sourceDeadline(evidence.closingAt);
     if (evidence.closingAt && !structuredClosing) return { status: "unavailable", closingAt, postedAt };
     const targetDates = { postedAt: sourceDate(evidence.postedAt) ?? recordDates.postedAt, closingAt: structuredClosing ?? recordDates.closingAt };
     closingAt = targetDates.closingAt ?? closingAt;

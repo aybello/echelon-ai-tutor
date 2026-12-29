@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { verifyJob, parseJobDates, fetchJobDocument, pdfToText } from "./scripts/jobVerification.mjs";
 import { fetchAndIngest } from "./scripts/fetchJobs.mjs";
@@ -31,6 +32,33 @@ describe("vacancy truth", () => {
   });
   it("retains inventory when a generic GRCA-style board has no matching vacancy evidence", async () => {
     expect((await verifyJob(job, { now, fetchDocument: async () => htmlPostingFixture("<h1>Current opportunities</h1><p>No current vacancies. Careers</p>") })).status).toBe("unavailable");
+  });
+  it.each([
+    { zone: "America/Toronto", offset: 240 },
+    { zone: "Pacific/Auckland", offset: -720 },
+  ])("keeps written vacancy dates in UTC and honors explicit offsets in $zone", ({ zone, offset }) => {
+    // Start Node in each zone so the parser uses the same clock as a scheduled refresh.
+    const output = execFileSync(process.execPath, [
+      "--require", "./scripts/test-safety.cjs", "--input-type=module", "--eval", `
+        import { parseJobDates, sourceDate } from "./server/scripts/jobVerification.mjs";
+        console.log(JSON.stringify({
+          offset: new Date("2026-07-02T00:00:00Z").getTimezoneOffset(),
+          bare: sourceDate("December 11, 2026"),
+          timed: sourceDate("December 11, 2026 17:00:00 -0500"),
+          written: parseJobDates("Posted: July 2, 2026 Closing: 20th September 2026"),
+          zoned: parseJobDates("Published: 2026-07-02T00:30:45+12:00 Closing: 2026-07-03T23:30:15-04:00"),
+          invalid: parseJobDates("Posting date: February 29th, 2026 Closing: 31 April 2026"),
+        }));
+      `,
+    ], { env: { NODE_ENV: "test", TZ: zone }, encoding: "utf8", stdio: "pipe" });
+    expect(JSON.parse(output)).toEqual({
+      offset,
+      bare: "2026-12-11T00:00:00.000Z",
+      timed: "2026-12-11T22:00:00.000Z",
+      written: { postedAt: "2026-07-02T00:00:00.000Z", closingAt: "2026-09-20T23:59:59.999Z" },
+      zoned: { postedAt: "2026-07-01T12:30:45.000Z", closingAt: "2026-07-04T03:30:15.000Z" },
+      invalid: { postedAt: null, closingAt: null },
+    });
   });
   it("retains future and open-until-filled postings and source dates", async () => {
     for (const deadline of ["Application Deadline: October 18, 2026", "Open until filled"]) {

@@ -121,6 +121,7 @@ describe("municipal water source recovery", () => {
         <td>Permanent Full-Time</td><td>Water and Waste Water</td><td>Plant, Newmarket, ON, CA</td><td>Utilities</td><td>December 11, 2026</td><td>December 24, 2026</td></tr></table>`,
     });
     expect(job.location).toBe("Newmarket, ON");
+    expect(job.postedAt).toEqual(new Date("2026-12-11T00:00:00Z"));
     const detail = `<h2>Technician - (928)</h2><div id="job-detail"><div id="job_details_ats_requisition_title">Technician</div>
       Department York Region <div id="job_details_f_close_date_0">December 24, 2026</div>
       <p>Please apply online by 5:00PM EST of the closing date indicated above.</p>
