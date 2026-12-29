@@ -174,6 +174,18 @@ jobs:
           NODE_ENV: test
           TSX_DISABLE_CACHE: "1"
           JWT_SECRET: test-only-not-for-production
+      - name: Interactive access, course navigation and U.S. purchase fixtures
+        run: >-
+          env -i PATH="$PATH" HOME=/tmp NODE_ENV=test
+          JWT_SECRET=test-only-not-for-production STRIPE_SECRET_KEY=sk_test_ci_placeholder
+          node --max-old-space-size=8192 --require ./scripts/test-safety.cjs ./node_modules/vitest/vitest.mjs run
+          --maxWorkers 1 --minWorkers 1 --no-file-parallelism
+          server/interactiveAccess.integration.test.ts
+          server/interactiveHttp.integration.test.ts
+          server/interactivePrivilegedAccess.integration.test.ts
+          server/usIndividualPurchase.integration.test.ts
+          client/src/components/formulaOrigin.integration.test.ts
+          client/src/lib/usBankDrills.integration.test.ts
       - name: US wastewater bank and regional draw checks
         run: env -i PATH="$PATH" HOME=/tmp NODE_ENV=test node --require ./scripts/test-safety.cjs --import tsx --test scripts/audit-us-wastewater.test.mjs
       # The course PR can be reviewed before the companion mock formats land.
@@ -477,6 +489,19 @@ jobs:
           ECHELON_CREW_MYSQL: "1"
           STRIPE_SECRET_KEY: sk_test_ci_placeholder
           STRIPE_WEBHOOK_SECRET: whsec_ci_placeholder
+      - name: Check practice writes, operator receipts, Flex recovery and follow-up claims
+        run: >-
+          env -i PATH="$PATH" HOME=/tmp CI=1 NODE_ENV=test
+          JWT_SECRET=test-only-not-for-production
+          ECHELON_TEST_DATABASE=I_UNDERSTAND_THIS_IS_A_DISPOSABLE_LOCAL_DATABASE
+          DATABASE_URL=mysql://root:root@127.0.0.1:3306/echelon_ci
+          AUDIT_INTEGRATION_TEST_DB=1 PRACTICE_MYSQL_TEST_DB=1
+          ECHELON_RUN_ISOLATED_INTEGRATION_TESTS=true
+          STRIPE_SECRET_KEY=sk_test_ci_placeholder STRIPE_WEBHOOK_SECRET=whsec_ci_placeholder
+          node --require ./scripts/test-safety.cjs ./node_modules/vitest/vitest.mjs run
+          --maxWorkers 1 --minWorkers 1 --no-file-parallelism
+          server/stripe/operatorReceipt.test.ts server/teams/flexPaymentRecovery.integration.test.ts
+          server/practiceAttemptStore.mysql.test.ts server/jobs/examCatchup.integration.test.ts
       - name: Database-backed US employer billing and access
         run: >-
           env -i PATH="$PATH" HOME=/tmp CI=1 NODE_ENV=test
