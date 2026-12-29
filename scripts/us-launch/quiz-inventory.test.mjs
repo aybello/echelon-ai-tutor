@@ -308,3 +308,17 @@ test("both hosts must serve the same recent release", t => {
   writeHealth("ca-", archive);
   assert.equal(deployedChecksPass(report()), true);
 });
+
+test("a health response reporting an error cannot verify either host", t => {
+  const { write, writeHealth, report } = fixture(t);
+  write(treatment);
+  write(collection);
+  for (const prefix of ["", "ca-"]) {
+    writeHealth(prefix, { error: "unavailable" });
+    const result = report();
+    assert.equal(prefix ? result.canadianSourceAndTimeMatch : result.sourceAndTimeMatch, false);
+    assert.equal(deployedChecksPass(result), false);
+    writeHealth(prefix, { capabilities: ["synthetic-feature-v1"] });
+    assert.equal(deployedChecksPass(report()), true);
+  }
+});

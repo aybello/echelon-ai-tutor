@@ -38,6 +38,7 @@ export function healthMatches(health, digest, now = Date.now(), commit) {
   const time = typeof health?.ts === "string" ? Date.parse(health.ts) : NaN;
   return (
     health?.status === "ok" &&
+    !Object.hasOwn(health, "error") &&
     ((health.releaseKind === "source-sha256" &&
       /^[a-f0-9]{64}$/.test(digest) &&
       health.release === digest) ||
