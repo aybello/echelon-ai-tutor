@@ -312,6 +312,21 @@ test("Jobs and Blog are reachable from the homepage and learning desktop navigat
   await expect(blog).toBeVisible();
   await expect(blog).toHaveAttribute("href", /^#?\/blog$/);
   await page.goto("/#/class1-water");
+  // The first question can exist before ownership/access settles and resets it.
+  // Reuse the identity suite's committed, idle scope + render-turn readiness.
+  await expect.poll(() => page.evaluate(async () => {
+    const ready = () => {
+      const state = window.__echelonPreviewPracticeReady?.();
+      const question = document.querySelector<HTMLElement>('[data-testid="practice-question"]');
+      return state?.ownershipReady && state.initialized && !state.questionStatus && state.questionId !== null
+        && question?.id && question.dataset.questionId === String(state.questionId)
+        ? `${question.id}:${state.questionId}` : null;
+    };
+    const before = ready();
+    if (!before) return false;
+    await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+    return ready() === before;
+  })).toBe(true);
   await page.getByRole("button", {name:"Resources", exact:true}).click();
   for (const {label, href} of [{label:"Jobs", href:/^#?\/jobs$/}, {label:"Blog", href:/^#?\/blog$/}]) {
     const link = page.locator("#echelon-resources-menu").getByRole("link", {name: new RegExp("^" + label + "\\b")});

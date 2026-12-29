@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { getQueryKey } from "@trpc/react-query";
 import { Router, useLocation } from "wouter";
 import { useHashLocation } from "wouter/use-hash-location";
 import { trpc } from "@/lib/trpc";
@@ -48,9 +49,35 @@ window.fetch = async () => new Response("Preview only. Network requests are disa
 const queryClient = new QueryClient({defaultOptions:{ queries:{ retry:false } }});
 const client = trpc.createClient({links:createAppTrpcLinks()});
 const questions = practiceQuestions.map(question => ({...question, isCalc:false}));
+declare global {
+  interface Window {
+    __echelonPreviewPracticeReady?: () => {
+      initialized: boolean; questionId: number | null; questionStatus: string | null; ownershipReady: boolean;
+    };
+  }
+}
 function PracticePreview() {
   const quiz = useQuizSession({ examType:"class1-water",allQuestions:questions, freeCourse:true,freeTutorPreview:true });
   useEffect(() => { if (!quiz.initialized) quiz.initialize(); }, [quiz.initialized,quiz.initialize]);
+  // Read-only review probe: do not interact with the transient question that
+  // precedes the real hook's identity/access scope reset. Never bypass that reset.
+  useEffect(() => {
+    const probe = () => {
+      const auth = queryClient.getQueryState<{ id?: number }>(getQueryKey(trpc.auth.me, undefined, "query"));
+      const dashboard = queryClient.getQueryState<{ email?: string }>(getQueryKey(trpc.dashboardAuth.me, undefined, "query"));
+      const access = queryClient.getQueryState<{ hasAccess?: boolean }>(getQueryKey(trpc.stripe.checkAccess,
+        { examType: "class1-water", email: undefined, accessToken: undefined }, "query"));
+      return {
+        initialized: quiz.initialized,
+        questionId: quiz.current?.id ?? null,
+        questionStatus: quiz.questionStatus ?? null,
+        ownershipReady: [auth, dashboard, access].every(query => query?.status === "success" && query.fetchStatus === "idle")
+          && auth?.data?.id === 1 && dashboard?.data?.email === "jordan@example.test" && access?.data?.hasAccess === true,
+      };
+    };
+    window.__echelonPreviewPracticeReady = probe;
+    return () => { if (window.__echelonPreviewPracticeReady === probe) delete window.__echelonPreviewPracticeReady; };
+  }, [quiz.initialized, quiz.current, quiz.questionStatus]);
   return <QuizShell currentPath="/class1-water" courseLabel="Ontario · Class 1 Water Treatment" courseTitle="Practice quiz" courseSubtitle="Illustrative sample questions for design review"
     {...quiz} onModuleChange={quiz.handleModuleChange} onCalcOnlyToggle={quiz.handleCalcOnlyToggle}
     onSelect={quiz.setSelected} onConfirm={quiz.handleConfirm} onNext={quiz.handleNext} onGoBack={quiz.goBack}
