@@ -29,11 +29,13 @@ for (const search of ["?country=US&state=PA", ""] as const) {
       return route.fulfill({ json: url.searchParams.has("batch") ? values : values[0] });
     });
     await page.goto(`/us/games/${course.courseKey}${search}`);
-    const nav = page.getByRole("navigation", { name: "Study navigation", exact: true });
+    // Games use the shared header, so its course tabs must carry the learner's state.
+    const nav = page.getByRole("navigation", { name: /study tools$/ }).filter({ visible: true });
     await expect(nav).toBeVisible();
-    await expect(nav.getByRole("link", { name: "← Practice questions", exact: true })).toHaveAttribute("href", course.quizPath + search);
+    await expect(nav.getByRole("link", { name: "Games", exact: true })).toHaveAttribute("aria-current", "page");
+    await expect(nav.getByRole("link", { name: "Practice", exact: true })).toHaveAttribute("href", course.quizPath + search);
     await expect(nav.getByRole("link", { name: "Flashcards", exact: true })).toHaveAttribute("href", course.flashcardPath! + search);
-    await expect(nav.getByRole("link", { name: "Mock exam", exact: true })).toHaveAttribute("href", course.mockExamPath + search);
+    await expect(nav.getByRole("link", { name: "Mock Exam", exact: true })).toHaveAttribute("href", course.mockExamPath + search);
     expect(errors).toEqual([]);
   });
 }

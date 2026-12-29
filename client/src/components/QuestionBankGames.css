@@ -4,31 +4,24 @@
   color: #102747;
   font-family: "Source Sans 3", sans-serif;
 }
-.bank-games nav[aria-label="Study navigation"] {
-  display: flex;
-  align-items: center;
-  gap: 2px clamp(12px, 2vw, 24px);
-  flex-wrap: wrap;
-  padding: 4px max(16px, (100% - 920px) / 2);
-  background: #101820;
-}
-.bank-games nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: white;
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-}
-.bank-games nav a:first-child { margin-right: auto; }
-.bank-games nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.bank-games nav a:focus-visible { outline: 2px solid white; outline-offset: 2px; }
 .bank-games__workspace {
   max-width: 952px;
   margin-inline: auto;
   padding: 22px 16px 56px;
   overflow-wrap: anywhere;
+}
+/* On a phone the course bar above already names the course. The heading stays for
+   screen readers and its room goes to the game, so the answers sit higher. */
+@media (max-width: 640px) {
+  .bank-games__workspace > header {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 .bank-games header p {
   color: var(--echelon-blue, #1757b8);
@@ -67,11 +60,9 @@
 .bank-games .interactive-drill__track:not(.interactive-drill__track--timer) { margin: 12px 0 14px; }
 .bank-games .interactive-drill__swipe { min-height: 60px; padding: 8px 12px; margin-bottom: 8px; }
 .bank-games .interactive-drill__instruction { font-size: 15px; margin-bottom: 10px; }
-.bank-games .interactive-drill__round-start { margin-bottom: 10px; }
+.bank-games .interactive-drill__round-start { margin-top: 10px; }
 .bank-games .interactive-drill__controls { margin-top: 12px; }
 @media (max-width: 420px) {
-  .bank-games nav[aria-label="Study navigation"] { padding-inline: 10px; gap: 8px; }
-  .bank-games nav a { font-size: 13px; }
   .bank-games__workspace { padding: 14px 10px 36px; }
   .bank-games .interactive-drill__layout { gap: 6px; }
   .bank-games .interactive-drill__activity { padding: 12px; }

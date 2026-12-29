@@ -19,10 +19,13 @@ beforeAll(async () => {
       `,
     },
     plugins: [{ name: "synthetic-bank", setup(b) {
-      b.onResolve({ filter: /^(wouter|@\/hooks\/(useQuestionBank|usePageMeta)|\.\/PurchaseGate)$/ }, args => ({ path: args.path, namespace: "fixture" }));
+      b.onResolve({ filter: /^(wouter|@\/hooks\/(useQuestionBank|usePageMeta)|\.\/PurchaseGate|\.\/SiteNav)$/ }, args => ({ path: args.path, namespace: "fixture" }));
       b.onLoad({ filter: /.*/, namespace: "fixture" }, args => ({
-        loader: "js",
+        loader: "js", resolveDir: process.cwd(),
         contents: {
+          // The shared header has its own tests. Here it only records the address it
+          // was given and takes the room the real one takes: 168px on a phone, 134px on desktop.
+          "./SiteNav": 'import {createElement} from "react";export default ({currentPath})=>{window.navPath=currentPath;return createElement("div",{"data-site-nav":"",style:{height:innerWidth<800?168:134}})}',
           "wouter": 'export const useSearch=()=>window.search, Link="a";',
           "./PurchaseGate": 'export default ({examType, productKey, backPath, children})=>{window.gate={examType,productKey,backPath};return children}',
           "@/hooks/usePageMeta": 'export const usePageMeta=()=>{};',
@@ -52,7 +55,7 @@ async function mount(courseKey: string, search: string, width: number, bank: obj
   await page.addStyleTag({ content: "body{margin:0}*{box-sizing:border-box}" + css });
   await page.evaluate(input => { Object.assign(window, input); }, { courseKey, search, bank });
   await page.addScriptTag({ content: js });
-  await page.getByRole("navigation", { name: "Study navigation" }).waitFor();
+  await page.locator("main").waitFor();
   return page;
 }
 
@@ -60,15 +63,20 @@ it.each([
   ["pa-class-e-water-distribution", "?country=US&state=PA", 320],
   ["limited-surface-water", "?province=ON", 390],
   ["tx-wastewater-d", "", 1440],
-] as const)("keeps %s study links and the same lettered choices in practice and timed games", async (key, context, width) => {
+] as const)("gives %s the shared course header and the same lettered choices in practice and timed games", async (key, context, width) => {
   const course = getCourseByKey(key)!;
   const page = await mount(key, context + (context ? "&" : "?") + "panel=notes&unrelated=1", width, { questions: [sample] });
   try {
     const backPath = course.quizPath + context;
     expect(await page.evaluate(() => (window as any).gate)).toEqual({ examType: key, productKey: course.productKey, backPath });
     expect(await page.evaluate(() => (window as any).request)).toEqual([course.questionBankKey, "full", "practice"]);
-    expect(await page.locator("nav a").evaluateAll(links => links.map(link => link.getAttribute("href"))))
-      .toEqual([backPath, course.flashcardPath! + context, course.mockExamPath + context]);
+    // One header for every study tool: the course tabs come from the shared header, which
+    // marks Games from this address and keeps the learner's state or province itself.
+    expect(await page.evaluate(() => (window as any).navPath))
+      .toBe(key === "limited-surface-water" ? "/limited-surface-water-games" : `/us/games/${key}`);
+    expect(await page.locator("[data-site-nav]").count()).toBe(1);
+    expect(await page.getByRole("navigation", { name: "Study navigation" }).count()).toBe(0);
+    expect(await page.getByRole("heading", { level: 1, name: course.displayName, exact: true }).count()).toBe(1);
     const options = page.getByRole("list", { name: "Question choices" });
     const labels = sample.options.map((option, i) => "ABCD"[i] + option);
     expect(await options.locator("li").allTextContents()).toEqual(labels);
@@ -93,10 +101,11 @@ it.each([
   } finally { await page.close(); }
 }, 15000);
 
-it.each([false, true])("keeps navigation when a game bank is empty or unavailable (error %s)", async error => {
+it.each([false, true])("keeps the course header when a game bank is empty or unavailable (error %s)", async error => {
   const page = await mount("limited-surface-water", "province=ON", 320, { questions: [], dbUnavailable: true, error });
   try {
-    expect(await page.getByRole("link", { name: "← Practice questions" }).getAttribute("href")).toBe("/limited-surface-water?province=ON");
+    expect(await page.evaluate(() => (window as any).navPath)).toBe("/limited-surface-water-games");
+    expect(await page.evaluate(() => (window as any).gate.backPath)).toBe("/limited-surface-water?province=ON");
     expect(await page.getByRole(error ? "alert" : "status").innerText()).toContain(error ? "couldn’t load" : "No questions");
     expect(await page.getByRole("button", { name: "Try again" }).count()).toBe(error ? 1 : 0);
     expect(await page.locator(".interactive-drill").count()).toBe(0);

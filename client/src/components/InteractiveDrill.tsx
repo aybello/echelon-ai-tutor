@@ -433,7 +433,7 @@ function Activity({ example, index, count, onPrevious, onNext, onRestart, onNewR
         {source && <SwipeOptions source={source} />}
         <p id={instructionId} className="interactive-drill__instruction">
           {(!valid && example.mode === "before-after" && example.options !== undefined ? undefined : example.instruction) || (example.mode === "rapid-swipe"
-            ? "Swipe left for No or right for Yes, or choose a button."
+            ? "Choose No or Yes, or swipe."
             : example.mode === "speed-match"
               ? "Choose one item from each column to make a pair."
               : "effects" in example
@@ -444,7 +444,6 @@ function Activity({ example, index, count, onPrevious, onNext, onRestart, onNewR
           <p className="interactive-drill__invalid" role="status">This activity is unavailable because its content is incomplete or ambiguous.</p>
         ) : example.mode === "rapid-swipe" ? (
           <>
-            {timerSeconds !== null && <button type="button" className="interactive-drill__round-start interactive-drill__secondary" onClick={onStartRound}>Start {timerSeconds}-second round</button>}
             <div className="interactive-drill__swipe" data-picked={picked ?? undefined} onPointerDown={handleSwipeStart} onPointerMove={handleSwipeMove} onPointerUp={handleSwipeEnd} onPointerCancel={handleSwipeCancel} onLostPointerCapture={handleSwipeCancel}>
               <span aria-hidden="true">← No</span>
               <span className="interactive-drill__swipe-token">Swipe to choose</span>
@@ -528,6 +527,8 @@ function Activity({ example, index, count, onPrevious, onNext, onRestart, onNewR
             <button type="button" className="interactive-drill__primary" onClick={onNewRound ?? onRestart}>{onNewRound ? "Next round →" : "Start again"}</button>
           )}
         </div>
+        {/* An extra, so it comes after the statement, its two answers and Next. */}
+        {valid && example.mode === "rapid-swipe" && timerSeconds !== null && <button type="button" className="interactive-drill__round-start interactive-drill__secondary" onClick={onStartRound}>Start {timerSeconds}-second round</button>}
       </div>
     </section>
   );
