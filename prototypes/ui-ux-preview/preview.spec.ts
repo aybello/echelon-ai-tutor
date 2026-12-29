@@ -38,7 +38,7 @@ test("homepage managed and public organization logos all load offline on phone, 
   }
 });
 
-test("customer logo motion is seamless, hover-paused and static for reduced motion without a pause button", async ({page}) => {
+test("customer logo motion runs, pauses on hover and resumes without a pause button", async ({page}) => {
   test.setTimeout(60000);
   await page.emulateMedia({reducedMotion:"no-preference"});
   await page.setViewportSize({width:1440, height:844});
@@ -68,10 +68,17 @@ test("customer logo motion is seamless, hover-paused and static for reduced moti
   // The marquee may wrap from its last frame to the first while CI is busy.
   // Movement in either direction across that boundary still proves it resumed.
   await expect.poll(async () => Math.abs((await position()) - resumed)).toBeGreaterThan(1);
+});
 
-  for (const width of [320, 390, 820, 1440]) {
+// Fresh pages keep repeated WebGL renders and viewport changes from consuming
+// one shared deadline. Each size retains all original geometry assertions.
+for (const width of [320, 390, 820, 1440]) {
+  test(`customer logo motion is seamless at ${width}px`, async ({page}) => {
+    test.setTimeout(60000);
+    await page.emulateMedia({reducedMotion:"no-preference"});
     await page.setViewportSize({width, height:844});
     await page.goto("/#/homepage");
+    const customers = page.locator(".trusted-organizations-customers");
     await expect(customers).toBeVisible();
     // Sample from one live document. A route remount between the visibility
     // assertion and locator.evaluate must wait for the section, not hang on
@@ -112,12 +119,17 @@ test("customer logo motion is seamless, hover-paused and static for reduced moti
     expect(Math.abs(geometry.samples[4].cloneTile - geometry.samples[0].firstTile)).toBeLessThan(1);
     expect(geometry.samples[5].firstTile).toBeCloseTo(geometry.samples[0].firstTile, 2);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-  }
+  });
 
-  await page.emulateMedia({reducedMotion:"reduce"});
-  for (const width of [320, 390, 820, 1440]) {
+  test(`customer logos are static for reduced motion at ${width}px`, async ({page}) => {
+    test.setTimeout(60000);
+    await page.emulateMedia({reducedMotion:"reduce"});
     await page.setViewportSize({width, height:844});
     await page.goto("/#/homepage");
+    const customers = page.locator(".trusted-organizations-customers");
+    const original = page.locator('.trusted-organizations-list:not([aria-hidden])');
+    const clone = page.locator('.trusted-organizations-list[aria-hidden="true"]');
+    const organizationCount = JSON.parse(await readFile(new URL("../../client/src/lib/trustedOrganizations.json", import.meta.url), "utf8")).length;
     await expect(customers).toBeVisible();
     await expect(clone).toBeHidden();
     await expect(page.locator(".trusted-organizations-pause")).toBeHidden();
@@ -132,8 +144,8 @@ test("customer logo motion is seamless, hover-paused and static for reduced moti
     })).toBe(true);
     await expect(page.locator(".trusted-organizations").getByRole("img")).toHaveCount(organizationCount);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-  }
-});
+  });
+}
 
 test("offline preview embeds and loads the approved Echelon font families without remote font URLs", async ({page}) => {
   const fonts = await readFile(new URL("./restoration-fonts.css", import.meta.url), "utf8");
