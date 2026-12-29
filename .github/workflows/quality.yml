@@ -110,6 +110,20 @@ jobs:
           DATABASE_URL=mysql://root:root@127.0.0.1:3306/echelon_ci
           JWT_SECRET=test-only-not-for-production
           node --require ./scripts/test-safety.cjs --test scripts/us-practice-250.test.mjs
+      - name: Verify US practice banks, quality, extensions and completed receipts offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          env -i PATH="$PATH" HOME=/tmp NODE_ENV=test \
+            node --require ./scripts/test-safety.cjs --test --test-reporter=tap \
+            scripts/us-bank.test.mjs scripts/us-course-quality.test.mjs \
+            scripts/us-practice-extensions.test.mjs scripts/us-practice-reconciliation.test.mjs 2>&1 | awk '
+              # Keep full question records from failed comparisons out of CI logs.
+              /^(not )?ok [0-9]+ - / { print }
+              /^# (tests|pass|fail|skipped|cancelled|todo) [0-9]+$/ { print }
+              /^# tests [0-9]+$/ { total=$3 }
+              /^# pass [0-9]+$/ { passed=$3 }
+              END { exit !(total >= 20 && passed == total) }'
       - name: Validate other US practice packages
         run: >-
           env -i PATH="$PATH" HOME=/tmp NODE_ENV=test
