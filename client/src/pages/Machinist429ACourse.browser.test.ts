@@ -195,7 +195,10 @@ describe('public free machinist actual React browser',()=>{
   await p.evaluate(()=>{const w=window as any;const rpc=w.__rpc;w.__rpc=async(name:string,input:any)=>{if(name==='finish'){await rpc(name,input);return new Promise(()=>{});}return rpc(name,input);};});
   await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();await p.getByRole('button',{name:'Start four-hour mock now',exact:true}).click();await p.getByRole('button',{name:'Finish mock…',exact:true}).click();await p.getByRole('button',{name:'Submit final answers',exact:true}).click();
   await p.evaluate(()=>{const key=Object.keys(sessionStorage).find(k=>k.startsWith('echelon:private:429a:'))!;const value=JSON.parse(sessionStorage.getItem(key)!);value.mock={kind:'submitted',ticket:'synthetic-receipt',attempt:value.mock.ticket,pos:0};sessionStorage.setItem(key,JSON.stringify(value));});
-  await p.getByRole('button',{name:'Notes',exact:true}).click();await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();await p.getByRole('button',{name:'Open submitted review',exact:true}).click();await p.getByText('0 / 135 · Below pass threshold',{exact:true}).waitFor();
+  await p.getByRole('button',{name:'Notes',exact:true}).click();
+  // Persistent tabs do not prove the pending Mock has unmounted. Observe Notes.
+  await p.getByTestId('machinist-notes').waitFor();
+  await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();await p.getByRole('button',{name:'Open submitted review',exact:true}).click();await p.getByText('0 / 135 · Below pass threshold',{exact:true}).waitFor();
  });});
 
  async function delayFinishReplies(p:Page){
