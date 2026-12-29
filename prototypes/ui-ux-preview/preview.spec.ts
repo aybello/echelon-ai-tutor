@@ -65,7 +65,9 @@ test("customer logo motion is seamless, hover-paused and static for reduced moti
   await page.mouse.move(0, 0);
   await expect(original).toHaveCSS("animation-play-state", "running");
   const resumed = await position();
-  await expect.poll(position).toBeLessThan(resumed - 1);
+  // The marquee may wrap from its last frame to the first while CI is busy.
+  // Movement in either direction across that boundary still proves it resumed.
+  await expect.poll(async () => Math.abs((await position()) - resumed)).toBeGreaterThan(1);
 
   for (const width of [320, 390, 820, 1440]) {
     await page.setViewportSize({width, height:844});

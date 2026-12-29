@@ -201,7 +201,7 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium
       - name: Deterministic unit and acceptance tests
         run: >-
-          node --require ./scripts/test-safety.cjs ./node_modules/vitest/vitest.mjs run --maxWorkers 2 --minWorkers 1
+          node --require ./scripts/test-safety.cjs ./node_modules/vitest/vitest.mjs run --maxWorkers 1 --minWorkers 1
           --shard=${{ matrix.shard }}
           --exclude '**/*.integration.test.ts'
           --exclude '**/*.mysql.test.ts'
