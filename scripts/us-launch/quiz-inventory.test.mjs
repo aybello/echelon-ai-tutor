@@ -24,6 +24,31 @@ const collection = {
   mockQuestions: 100,
 };
 
+// U.S. learner responses use course keys, including the four collection
+// aliases. These counts are independent of the commercial snapshot.
+const shared = [
+  ["wpi-class1-wastewater", 953, 178, 100],
+  ["wpi-class1-water-coll", 970, 188, 100],
+  ["wpi-class2-wastewater", 960, 180, 100],
+  ["wpi-class2-water-coll", 734, 132, 100],
+  ["wpi-class2-water", 942, 170, 100],
+  ["wpi-class2-water-dist", 931, 179, 100],
+  ["wpi-class3-wastewater", 931, 191, 100],
+  ["wpi-class3-water-coll", 773, 101, 100],
+  ["wpi-class3-water", 927, 201, 100],
+  ["wpi-class3-water-dist", 930, 143, 100],
+  ["wpi-class4-wastewater", 1072, 197, 110],
+  ["wpi-class4-water-coll", 701, 104, 100],
+  ["wpi-class4-water", 940, 137, 100],
+  ["wpi-class4-water-dist", 909, 117, 100],
+].map(([courseKey, totalQuestions, calculationQuestions, mockQuestions]) => ({
+  courseKey,
+  totalQuestions,
+  calculationQuestions,
+  conceptualCards: totalQuestions - calculationQuestions,
+  mockQuestions,
+}));
+
 function fixture(t) {
   const directory = mkdtempSync(join(tmpdir(), "quiz-inventory-"));
   t.after(() => rmSync(directory, { recursive: true, force: true }));
@@ -35,6 +60,7 @@ function fixture(t) {
         result: { data: { json: { ...course, ...overrides } } },
       })
     );
+  for (const course of shared) write(course);
   const catalogue = sourceCatalogue();
   const counts = new Map(
     [...catalogue.products].map(([key, p]) => [key, p.expected])
@@ -127,4 +153,58 @@ test("missing, stale, wrong-course or malformed captures cannot be verified", t 
     writeFileSync(file(collection), invalid);
     assert.throws(report);
   }
+});
+
+test("a commercial count cannot clear a short US practice set on a shared course", t => {
+  const { write, report, counts } = fixture(t);
+  write(treatment);
+  write(collection);
+  const course = shared.find(c => c.courseKey === "wpi-class4-water-coll");
+  assert.equal(counts.get(course.courseKey), 1000);
+  assert.equal(deployedChecksPass(report()), true);
+  write(course, { totalQuestions: 499, conceptualCards: 395 });
+  const short = report();
+  assert.deepEqual(short.inventory.affectedSelections, []);
+  assert.equal(deployedChecksPass(short), false);
+  assert(short.quizInventory.affectedSelections.length > 0);
+  assert.deepEqual(short.quizInventory.belowPracticeTarget, [
+    { key: course.courseKey, actual: 499, shortfall: 1 },
+  ]);
+  write(course, { totalQuestions: 1000, conceptualCards: 896 });
+  const raw = report();
+  assert.equal(deployedChecksPass(raw), false);
+  assert.deepEqual(raw.quizInventory.belowPracticeTarget, []);
+  assert.deepEqual(raw.quizInventory.mismatches, [
+    { key: course.courseKey, fields: ["totalQuestions", "conceptualCards"] },
+  ]);
+  write(course, { courseKey: "wpi-class4-wastewater-coll" });
+  assert.throws(report);
+});
+
+test("all fourteen fresh shared responses must match the reviewed US split and default mocks", t => {
+  const { write, report, file } = fixture(t);
+  write(treatment);
+  write(collection);
+  assert.equal(shared.length, 14);
+  for (const course of shared) {
+    write(course, {
+      calculationQuestions: course.calculationQuestions + 1,
+      conceptualCards: course.conceptualCards - 1,
+      mockQuestions: course.mockQuestions - 1,
+    });
+    const result = report();
+    assert.equal(deployedChecksPass(result), false);
+    assert.deepEqual(result.quizInventory.mismatches, [{
+      key: course.courseKey,
+      fields: ["calculationQuestions", "mockQuestions", "conceptualCards"],
+    }]);
+    write(course);
+  }
+  const course = shared[0];
+  utimesSync(file(course), 1, 1);
+  assert.throws(report);
+  write(course, { totalQuestions: "953" });
+  assert.throws(report);
+  rmSync(file(course));
+  assert.throws(report, { code: "ENOENT" });
 });
