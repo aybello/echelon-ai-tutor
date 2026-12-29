@@ -30,7 +30,8 @@ export function EndedPassList({ passes }: { passes: readonly PassTerm[] }) {
       </h2>
       <ul>
         {passes.map(pass => {
-          const offer = resolvePurchaseGateOffer({ productKey: pass.productKey, us: checkoutMarket(pass.productKey, "").us });
+          const { us } = checkoutMarket(pass.productKey, "");
+          const offer = resolvePurchaseGateOffer({ productKey: pass.productKey, us });
           const ended = passDate(pass.endsAt!, french);
           return (
             <li key={pass.productKey}>
@@ -39,7 +40,9 @@ export function EndedPassList({ passes }: { passes: readonly PassTerm[] }) {
                 <p>{tr(`Your access ended on ${ended}.`, `Votre accès a pris fin le ${ended}.`)}</p>
               </div>
               {offer.available ? (
-                <a className="ended-passes-action" href={buildPricingHref(pass.productKey)}>
+                // A WPI pass is sold in both countries. Say which one, or the US site's
+                // renewal opens the Canadian catalogue at a different price.
+                <a className="ended-passes-action" href={buildPricingHref(pass.productKey, null, us ? "country=US" : "")}>
                   {tr(`Renew for 12 months · ${offer.priceLabel}`, `Renouveler pour 12 mois · ${offer.priceLabel}`)}
                 </a>
               ) : (
