@@ -10,22 +10,23 @@ afterEach(() => { expect(pageErrors.splice(0), "Unhandled browser page errors").
 beforeAll(async () => {
   workspaceCss = (await Promise.all([
     "components/StudyWorkspace.css", "components/PracticeWorkspace.css", "components/QuizPage.css",
-    "components/FocusedPractice.css", "components/AITutor.css", "pages/Quick10.css",
+    "components/FocusedPractice.css", "components/AITutor.css", "components/TopicNotesDialog.css", "pages/Quick10.css",
   ].map(path => readFile(`${process.cwd()}/client/src/${path}`, "utf8")))).join("\n");
   const result = await build({ bundle: true, write: false, format: "iife", jsx: "automatic",
     loader: { ".css": "empty" },
     alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import React from 'react'; import {createRoot} from 'react-dom/client';
+      import {QueryClient, QueryClientProvider} from '@tanstack/react-query';
       import Quick10 from './client/src/pages/Quick10';
       import Quick10Button from './client/src/components/Quick10Button';
       import NextStepCard from './client/src/components/NextStepCard';
       createRoot(document.getElementById('root')).render(window.fixture==='cta'
         ? <><Quick10Button enabled={true} preferredCourseKey="electrician-309a"/><NextStepCard courseKey="electrician-309a"/></>
-        : <Quick10/>);
+        : <QueryClientProvider client={new QueryClient()}><Quick10/></QueryClientProvider>);
     ` },
     plugins: [{ name: "synthetic-quick10", setup(builder) {
-      builder.onResolve({filter:/^wouter$|^@\/lib\/trpc$|^@\/hooks\/usePageMeta$|^@\/components\/(AITutor|QuizGate|SiteNav|PracticeSaveStatus)$|^@\/hooks\/useAssessmentActivity$/}, args=>({path:args.path,namespace:"fixture"}));
+      builder.onResolve({filter:/^wouter$|^@\/lib\/trpc$|^@\/hooks\/usePageMeta$|^@\/components\/(AITutor|QuizGate|SiteNav)$|^@\/hooks\/useAssessmentActivity$/}, args=>({path:args.path,namespace:"fixture"}));
       builder.onLoad({filter:/.*/,namespace:"fixture"}, args=>({loader:"tsx",resolveDir:process.cwd(),contents: args.path==='wouter' ? `
         import React,{useState,useEffect} from 'react';
         const go=href=>{history.pushState({},'',href);dispatchEvent(new Event('popstate'))};
@@ -33,17 +34,31 @@ beforeAll(async () => {
         export function useSearch(){const [s,set]=useState(location.search);useEffect(()=>{const fn=()=>set(location.search);addEventListener('popstate',fn);return()=>removeEventListener('popstate',fn)},[]);return s}
         export const useLocation=()=>[location.pathname,go];
       ` : args.path==='@/lib/trpc' ? `
+        import { useState, useEffect } from 'react';
+        function useEmail() {
+          const [email,setEmail]=useState(window.actor||'synthetic-learner');
+          useEffect(()=>{const update=()=>setEmail(window.actor);addEventListener('synthetic-actor',update);return()=>removeEventListener('synthetic-actor',update)},[]);
+          return {data:{email}};
+        }
         window.saves=[];window.starts=[];window.nextQueries=[];window.tutorRenders=[];window.tutorMounts=0;
         window.feedbackSaves=[];window.suggestionSaves=[];window.pulseSaves=[];
         const courses=[{courseKey:'class1-water',shortName:'Water',displayName:'Water'},{courseKey:'class2-water',shortName:'Water II',displayName:'Water II'}];
-        export const trpc={auth:{me:{useQuery:()=>({data:null})}},dashboardAuth:{me:{useQuery:()=>({data:{email:'synthetic@example.test'}})}},featureRequests:{submit:{useMutation:options=>({isPending:false,mutate:input=>{window.suggestionSaves.push(input);if(window.failSuggestion)options.onError();else options.onSuccess({success:true})}})}},quick10:{courses:{useQuery:()=>({data:{courses:window.noCourses?[]:courses,currentCourseKey:window.noCourses?'electrician-309a':'class1-water'}})},
+        const catalogue=()=>({courses:window.noCourses?[]:courses,currentCourseKey:window.noCourses||window.fixture==='unsupported'?'electrician-309a':'class1-water'});
+        window.notesRequests=[];
+        const client={quick10:{courses:{query:async()=>catalogue()}},quiz:{getModuleOverviews:{query:async input=>{
+          window.notesRequests.push(input);
+          if(window.holdNotes)await new Promise(resolve=>{window.releaseNotes=resolve});
+          if(window.failNotes)throw Error('Synthetic notes failure');
+          return {Safety:{title:'Safety',intro:'Révision de la sécurité',keyPoints:[],examTips:[]}};
+        }}}};
+        export const trpc={useUtils:()=>({client}),auth:{me:{useQuery:()=>({data:null})}},dashboardAuth:{me:{useQuery:useEmail}},featureRequests:{submit:{useMutation:options=>({isPending:false,mutate:input=>{window.suggestionSaves.push(input);if(window.failSuggestion)options.onError();else options.onSuccess({success:true})}})}},quick10:{courses:{useQuery:()=>({data:catalogue()})},
           start:{useMutation:()=>({mutateAsync:async input=>{
             window.starts.push(input);
             const progress = input.resume && input.resume.sessionId===window.confirmed?.sessionId
               ? {answered:window.confirmed.count,correct:window.confirmed.score} : null;
             const ids=progress ? input.resume.questionIds.slice(progress.answered)
               : Array.from({length:input.firstAttemptsOnly?1:input.questionCount},(_,i)=>i+1);
-            return {courseKey:input.courseKey||'class1-water',courseName:'Synthetic water',locked:false,
+            return {courseKey:input.courseKey||'class1-water',courseName:'Synthetic water',locked:!!window.locked||window.fixture==='preview',
               attemptToken:'synthetic-receipt',progress,questions:ids.map(id=>({id,module:'Safety',
               difficulty:'medium',isCalc:false,question:'Synthetic question '+id,options:['Synthetic correct','Synthetic wrong']}))}
           }})},
@@ -69,14 +84,6 @@ beforeAll(async () => {
         }
       ` : args.path==='@/components/QuizGate' ? 'export default function Gate(){return null}'
         : args.path==='@/components/SiteNav' ? 'import React from "react"; export default function SiteNav(){return <header className="echelon-site-header"><nav aria-label="Echelon navigation">Course navigation</nav></header>}'
-        : args.path==='@/components/PracticeSaveStatus' ? `
-          import {useState,useEffect} from 'react';
-          export function useVerifiedPracticeSaveScope(courseKey){
-            const [identity,setIdentity]=useState(window.actor||'synthetic-learner');
-            useEffect(()=>{const update=()=>setIdentity(window.actor);addEventListener('synthetic-actor',update);return()=>removeEventListener('synthetic-actor',update)},[]);
-            return {identity,courseKey};
-          }
-        `
         : args.path==='@/hooks/useAssessmentActivity' ? 'export const useAssessmentActivity=()=>({observe:()=>{},retry:async()=>{},saveError:null});'
         : 'export const usePageMeta=()=>{};' }));
     }}],
@@ -95,12 +102,66 @@ async function setup(width:number, fixture="quiz", noCourses=false, failFirstAns
   await page.addScriptTag({content:script});return page;
 }
 describe('Quick 10 synthetic browser interactions',()=>{
+  it("loads the Quebec bank’s notes on request and retries without repeating an answer", async () => {
+    const page = await setup(390, "quiz", false, false, "?course=qc-opa");
+    try {
+      const requests = () => page.evaluate(() => (window as any).notesRequests);
+      const trigger = page.getByRole("button", { name: "Lire les notes du sujet" });
+      await page.getByTestId("practice-question").waitFor();
+      expect(await page.locator(".practice-page").getAttribute("lang")).toBe("fr-CA");
+      expect(await page.locator(".practice-position").innerText()).toBe("Question 1 sur 10");
+      expect(await page.getByRole("region", { name: "Question de pratique et explication" }).count()).toBe(1);
+      expect(await page.getByRole("combobox", { name: "Cours" }).inputValue()).toBe("qc-opa");
+      expect(await page.getByRole("link", { name: /Tableau de bord/ }).getAttribute("href")).toBe("/dashboard?course=qc-opa");
+      expect(await trigger.count()).toBe(0);
+      await page.getByRole("button", { name: /Synthetic wrong/ }).click();
+      await trigger.waitFor();
+      expect(await page.locator(".practice-result-label").innerText()).toContain("Mauvaise réponse");
+      expect(await page.getByRole("region", { name: "Solution détaillée" }).count()).toBe(1);
+      expect(await page.getByRole("button", { name: "Question suivante" }).count()).toBe(1);
+      expect(await page.getByRole("button", { name: "Demander au tuteur IA" }).count()).toBe(1);
+      expect(await requests()).toEqual([]);
+      await page.evaluate(() => { Object.assign(window, { holdNotes: true, failNotes: true }); });
+      await trigger.click();
+      const dialog = page.getByRole("dialog", { name: "Notes d’étude" });
+      expect(await dialog.getByRole("status").textContent()).toBe("Chargement des notes d’étude…");
+      await expect.poll(requests).toEqual([{ bankKey: "qc-opa-aqueduc" }]);
+      await page.evaluate(() => { (window as any).holdNotes = false; (window as any).releaseNotes(); });
+      await dialog.getByRole("alert").waitFor();
+      await page.evaluate(() => { (window as any).failNotes = false; });
+      await dialog.getByRole("button", { name: "Réessayer de charger les notes" }).click();
+      await dialog.getByText("Révision de la sécurité").waitFor();
+      expect(await requests()).toEqual([{ bankKey: "qc-opa-aqueduc" }, { bankKey: "qc-opa-aqueduc" }]);
+      await dialog.getByRole("button", { name: "Retour à la question 1" }).click();
+      await dialog.waitFor({ state: "detached" });
+      expect(await trigger.evaluate(el => el === document.activeElement)).toBe(true);
+      expect(await page.getByTestId("practice-question").innerText()).toBe("Synthetic question 1");
+      expect(await page.evaluate(() => [(window as any).starts.length, (window as any).saves.length])).toEqual([1, 1]);
+    } finally { await page.close(); }
+  });
+
+  it("keeps Quebec retry, feedback and results in French and preserves the course on return", async () => {
+    const page = await setup(390, "quiz", false, true, "?course=qc-opa&questions=1");
+    try {
+      await page.getByRole("button", { name: /Synthetic correct/ }).click();
+      const retry = page.getByRole("button", { name: "Renvoyer la réponse initiale A" });
+      await retry.waitFor();
+      expect(await page.getByRole("alert").innerText()).toContain("Impossible de joindre le serveur.");
+      await retry.click();
+      await page.getByRole("button", { name: "Voir mon résultat" }).click();
+      const result = page.getByRole("region", { name: "Votre résultat" });
+      expect(await result.innerText()).toContain("1 sur 1");
+      expect(await result.getByRole("link", { name: "Retour au tableau de bord" }).getAttribute("href")).toBe("/dashboard?course=qc-opa");
+    } finally { await page.close(); }
+  });
+
   it("refreshes the shared WPI round on a market switch without changing the course", async () => {
     const page = await setup(390, "quiz", false, false, "?course=wpi-class3-water&country=US&state=WA");
     try {
       const starts = () => page.evaluate(() => (window as any).starts);
       await page.getByText("Synthetic question 1", { exact: true }).waitFor();
       expect((await starts()).at(-1)).toMatchObject({ courseKey: "wpi-class3-water", usPractice: true });
+      expect(await page.getByRole("link", { name: /Dashboard/ }).getAttribute("href")).toBe("/dashboard?course=wpi-class3-water&country=US&state=WA");
       await page.evaluate(() => {
         history.pushState({}, "", "?course=wpi-class3-water&province=BC");
         dispatchEvent(new Event("popstate"));
@@ -371,6 +432,26 @@ describe('Quick 10 synthetic browser interactions',()=>{
   });
 });
 
+it("issues the eligible catalogue course explicitly on a bare entry with an unsupported focus", async () => {
+  const page = await setup(390, "unsupported", false, false, "");
+  try {
+    await page.getByText("Synthetic question 1", { exact: true }).waitFor();
+    expect(await page.getByRole("combobox").inputValue()).toBe("class1-water");
+    expect(await page.evaluate(() => (window as any).starts.map((s: any) => s.courseKey))).toEqual(["class1-water"]);
+  } finally { await page.close(); }
+});
+
+it("displays the actual OIT preview alongside the learner's two other courses", async () => {
+  const page = await setup(390, "preview", false, false, "?course=oit");
+  try {
+    await page.getByText(/trying the free preview/).waitFor();
+    expect(await page.getByRole("combobox").inputValue()).toBe("oit");
+    expect(await page.locator("option").evaluateAll(options => options.map(o => o.getAttribute("value"))))
+      .toEqual(["oit", "class1-water", "class2-water"]);
+    expect(await page.evaluate(() => (window as any).starts.map((s: any) => s.courseKey))).toEqual(["oit"]);
+  } finally { await page.close(); }
+});
+
 it("keeps first-attempt practice scoped when switching courses", async () => {
   const page = await setup(390, "quiz", false, false, "?course=class1-water&questions=new");
   try {
@@ -434,5 +515,43 @@ it("keeps the round hint private to one actor and drops it when the server decli
     expect(await page.evaluate(() => (window as any).starts.at(-1).resume)).toBeDefined();
     expect(await page.evaluate(() => (window as any).saves.length)).toBe(1);
     expect(await page.evaluate(() => JSON.stringify(sessionStorage))).not.toContain("quick10:v1:");
+  } finally { await page.close(); }
+}, 20000);
+
+it("uses a new OIT preview when paid access changes across a refresh", async () => {
+  const page = await setup(390, "quiz", false, false, "?course=oit");
+  try {
+    await page.getByRole("button", { name: /Synthetic correct/ }).click();
+    await page.getByRole("button", { name: "Next question" }).click();
+    const saved = await page.evaluate(() => (window as any).saves[0].sessionId);
+    await page.reload();
+    await page.evaluate(() => { (window as any).locked = true; });
+    await page.addScriptTag({ content: script });
+    await page.getByText(/couldn’t verify the previous round/).waitFor();
+    await page.getByText(/trying the free preview/).waitFor();
+    expect(await page.locator(".practice-position").innerText()).toBe("Question 1 of 10");
+    expect(await page.evaluate(() => (window as any).starts[0].resume)).toMatchObject({ sessionId: saved, locked: false });
+    expect(await page.evaluate(() => JSON.stringify(sessionStorage))).not.toContain(saved);
+    expect(await page.evaluate(() => (window as any).saves)).toEqual([]);
+  } finally { await page.close(); }
+}, 20000);
+
+it("keeps the confirmed OIT wastewater round usable when tab storage is full", async () => {
+  const page = await setup(390, "quiz", false, false, "?course=oit-ww");
+  try {
+    await page.evaluate(() => {
+      const write = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (key, value) {
+        if (key.startsWith("echelon:quick10:")) throw new DOMException("Full", "QuotaExceededError");
+        write.call(this, key, value);
+      };
+    });
+    await page.getByRole("button", { name: /Synthetic correct/ }).click();
+    await page.getByText(/Refreshing starts a new round/).waitFor();
+    await page.getByRole("button", { name: "Next question" }).click();
+    await page.getByText("Synthetic question 2", { exact: true }).waitFor();
+    expect(await page.evaluate(() => (window as any).saves.length)).toBe(1);
+    expect(await page.evaluate(() => (window as any).starts.length)).toBe(1);
+    expect(await page.evaluate(() => JSON.stringify([sessionStorage, localStorage]))).not.toContain("quick10:v1:");
   } finally { await page.close(); }
 }, 20000);

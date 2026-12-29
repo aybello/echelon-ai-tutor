@@ -6,8 +6,10 @@
  * Renders: intro paragraph, key concept cards, optional table, and exam tips.
  */
 
+import { ChevronDown, NotebookText } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import type { ModuleOverview } from "@/lib/questionTypes";
+import { useStudyText } from "@/lib/studyLocale";
 
 // Normalise legacy `keyTopics: string[]` shape into `keyPoints` so the component
 // never crashes on distribution/collection banks that were seeded with the old schema.
@@ -26,7 +28,6 @@ interface ModuleOverviewProps {
   moduleName: string;
   moduleColor?: string;
   moduleBg?: string;
-  moduleIcon?: string;
   defaultExpanded?: boolean;
   children?: ReactNode;
 }
@@ -36,10 +37,10 @@ export default function ModuleOverviewPanel({
   moduleName,
   moduleColor = "#0369A1",
   moduleBg = "#DBEAFE",
-  moduleIcon = "📚",
   defaultExpanded = true,
   children,
 }: ModuleOverviewProps) {
+  const t = useStudyText();
   const [expanded, setExpanded] = useState(defaultExpanded);
   // Normalise legacy keyTopics shape so we never crash on old-schema banks
   overview = normaliseOverview(overview as any);
@@ -56,6 +57,8 @@ export default function ModuleOverviewPanel({
     }}>
       {/* ── Header / toggle ── */}
       <button
+        type="button"
+        aria-expanded={expanded}
         onClick={() => setExpanded(v => !v)}
         style={{
           width: "100%",
@@ -71,34 +74,18 @@ export default function ModuleOverviewPanel({
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <span style={{
-            background: moduleColor,
-            color: "#fff",
-            borderRadius: 8,
-            padding: "4px 10px",
-            fontSize: 15,
-            lineHeight: 1,
-          }}>
-            {moduleIcon}
-          </span>
+          <NotebookText size={21} color={moduleColor} aria-hidden style={{ flexShrink: 0 }} />
           <div style={{ textAlign: "left" }}>
-            <div style={{ fontSize: 13, fontWeight: 800, color: moduleColor }}>
-              📖 Module Overview — {moduleName}
+            <div style={{ fontSize: 16, fontWeight: 750, color: "#172d48" }}>
+              {t("notes.overview", { module: moduleName })}
             </div>
-            <div style={{ fontSize: 11, color: "#5B6B82", marginTop: 1 }}>
-              {expanded ? "Click to collapse" : "Key concepts, formulas & exam tips — read before you start"}
+            <div style={{ fontSize: 13, color: "#425774", marginTop: 1 }}>
+              {t(expanded ? "notes.collapse" : "notes.expand")}
             </div>
           </div>
         </div>
-        <span style={{
-          fontSize: 18,
-          color: moduleColor,
-          transform: expanded ? "rotate(180deg)" : "rotate(0deg)",
-          transition: "transform 0.2s ease",
-          flexShrink: 0,
-        }}>
-          ▾
-        </span>
+        <ChevronDown size={20} aria-hidden color={moduleColor}
+          style={{ flexShrink: 0, transform: expanded ? "rotate(180deg)" : undefined }} />
       </button>
 
       {/* ── Expanded content ── */}
@@ -106,7 +93,7 @@ export default function ModuleOverviewPanel({
         <div style={{ padding: "20px 18px 18px" }}>
 
           {/* Intro */}
-          <p style={{ fontSize: 14, color: "#334155", lineHeight: 1.7, marginBottom: 18, marginTop: 0 }}>
+          <p style={{ fontSize: 16, color: "#233b58", lineHeight: 1.7, marginBottom: 18, marginTop: 0 }}>
             {overview.intro}
           </p>
 
@@ -122,12 +109,13 @@ export default function ModuleOverviewPanel({
               color: "#166534",
               fontWeight: 700,
             }}>
-              🧮 Key Formula: {overview.formulaHint}
+              <div>{t("notes.formula")}</div>
+              {overview.formulaHint}
             </div>
           )}
 
           {/* Key points */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 12, marginBottom: 18 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 280px), 1fr))", gap: 12, marginBottom: 18 }}>
             {overview.keyPoints.map((kp, i) => (
               <div key={i} style={{
                 background: "#F8FAFC",
@@ -135,10 +123,10 @@ export default function ModuleOverviewPanel({
                 padding: "12px 14px",
                 borderLeft: `3px solid ${moduleColor}`,
               }}>
-                <div style={{ fontSize: 12, fontWeight: 800, color: moduleColor, marginBottom: 5 }}>
+                <div style={{ fontSize: 15, fontWeight: 700, color: "#17385e", marginBottom: 5 }}>
                   {kp.heading}
                 </div>
-                <div style={{ fontSize: 13, color: "#475569", lineHeight: 1.6 }}>
+                <div style={{ fontSize: 15, color: "#344861", lineHeight: 1.6 }}>
                   {kp.body}
                 </div>
               </div>
@@ -147,7 +135,7 @@ export default function ModuleOverviewPanel({
 
           {/* Optional table */}
           {overview.tableHeadings && overview.tableRows && (
-            <div style={{ overflowX: "auto", marginBottom: 18 }}>
+            <div tabIndex={0} role="region" aria-label={moduleName} style={{ overflowX: "auto", marginBottom: 18 }}>
               <table style={{
                 width: "100%",
                 borderCollapse: "collapse",
@@ -197,12 +185,12 @@ export default function ModuleOverviewPanel({
             borderRadius: 10,
             padding: "12px 14px",
           }}>
-            <div style={{ fontSize: 12, fontWeight: 800, color: "#92400E", marginBottom: 8 }}>
-              ⚡ Watch for on the exam:
+            <div style={{ fontSize: 14, fontWeight: 750, color: "#92400E", marginBottom: 8 }}>
+              {t("notes.tips")}
             </div>
             <ul style={{ margin: 0, paddingLeft: 18 }}>
               {overview.examTips.map((tip, i) => (
-                <li key={i} style={{ fontSize: 12, color: "#78350F", lineHeight: 1.6, marginBottom: 3 }}>
+                <li key={i} style={{ fontSize: 14, color: "#78350F", lineHeight: 1.6, marginBottom: 3 }}>
                   {tip}
                 </li>
               ))}

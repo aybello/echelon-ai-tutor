@@ -1,4 +1,4 @@
-// Standard-practice navigation only. Never persist question text, answer keys,
+// Untimed practice navigation only. Never persist question text, answer keys,
 // capabilities, access tokens or identities. This record cannot authorize a read or save.
 export type ResumeItem = { id: number; selected: number | null; confidence: number | null; confirmed: boolean; signature: string };
 export type PracticeSelection = {
