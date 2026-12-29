@@ -145,15 +145,23 @@ Supply the verified deployment time in whole seconds in UTC, with a trailing `Z`
 
 ## 4. Compare the authorized deployment
 
-Collect fresh responses from the US host in the same shell. The files and the health timestamp must be recent. The checker allows 15 minutes for the capture and one minute of forward clock skew. Fetch again if either response is old.
+Collect fresh responses from the US host in the same shell. The files and the health timestamp must be recent. The checker allows 15 minutes for the capture and one minute of forward clock skew. Capture both wastewater quiz inventories alongside the commercial inventory. A complete listing can still lead to an empty quiz. Recapture all four responses together if any file is stale or a request fails.
 
 ```sh
+set -e
 curl --fail --silent --show-error --max-time 30 -H 'Cache-Control: no-cache' \
   https://echelonpass.com/api/health -o "$private_dir/health.json"
 curl --fail --silent --show-error --max-time 30 -H 'Cache-Control: no-cache' \
   https://echelonpass.com/api/trpc/stripe.getCommercialAvailability -o "$private_dir/inventory.json"
+for key in us-ww-treatment us-ww-collection; do
+  curl --fail --silent --show-error --max-time 30 -H 'Cache-Control: no-cache' \
+    --get --data-urlencode "input={\"json\":{\"courseKey\":\"$key\"}}" \
+    https://echelonpass.com/api/trpc/quiz.getCourseInventory -o "$private_dir/$key.json"
+done
 "${us_check[@]}" --deployed "$private_dir"
 ```
+
+Review both `inventory` and `quizInventory`. A quiz total, calculation count, conceptual count or default mock length that differs from the reviewed course holds the release. Missing, stale, malformed or wrong-course files block verification. Investigate the learner endpoint before considering any content import.
 
 For a source digest, compare with the independently exported approved source. For a Git identity, run against a clean Git checkout at that commit. The inventory must contain every offer within each selection. Investigate short mock pools and changes from the pinned counts, including benign additions. Reconcile those against reviewed source before changing expected counts. Verify authenticated learner access with an authorized test account after deployment without making a purchase.
 

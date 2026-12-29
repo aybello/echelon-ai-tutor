@@ -44,6 +44,57 @@ export function healthMatches(health, digest, now = Date.now(), commit) {
   );
 }
 
+// A complete commercial catalogue can coexist with empty learner quizzes.
+// Pin the calculation split and default mock length independently of the API.
+const reviewedQuizzes = {
+  "us-ww-treatment": { calculationQuestions: 148, mockQuestions: 100 },
+  "us-ww-collection": { calculationQuestions: 129, mockQuestions: 100 },
+};
+
+export function compareQuizInventory(directory, catalogue) {
+  const totals = catalogue.summary.wastewaterInventory;
+  assert.deepEqual(
+    Object.keys(totals).sort(),
+    Object.keys(reviewedQuizzes).sort()
+  );
+  const mismatches = [];
+  for (const [key, split] of Object.entries(reviewedQuizzes)) {
+    const totalQuestions = totals[key];
+    assert.equal(totalQuestions, catalogue.products.get(key).expected);
+    const expected = {
+      totalQuestions,
+      ...split,
+      conceptualCards: totalQuestions - split.calculationQuestions,
+    };
+    const envelope = JSON.parse(read(directory, key + ".json", true));
+    const quiz = envelope?.result?.data?.json;
+    assert(quiz && typeof quiz === "object" && !Array.isArray(quiz));
+    assert(!Object.hasOwn(envelope, "error") && quiz.courseKey === key);
+    for (const field of Object.keys(expected)) {
+      assert(Number.isSafeInteger(quiz[field]) && quiz[field] >= 0);
+    }
+    const fields = Object.keys(expected).filter(f => quiz[f] !== expected[f]);
+    if (fields.length) mismatches.push({ key, fields });
+  }
+  return {
+    mismatches,
+    affectedSelections: catalogue.rows
+      .filter(row =>
+        row.products.some(p => mismatches.some(m => m.key === p.key))
+      )
+      .map(row => row.code + "/" + row.stream),
+  };
+}
+
+export function deployedChecksPass(report) {
+  return (
+    report.sourceAndTimeMatch &&
+    report.inventory.listed === 200 &&
+    report.inventory.affectedSelections.length === 0 &&
+    report.quizInventory.mismatches.length === 0
+  );
+}
+
 const externalChecks = [
   "Confirm the production target and compare fresh private exports.",
   "Confirm expert and owner sign-off for published content, including the exact New York revision.",
@@ -163,10 +214,9 @@ async function run(mode, directory, ...extra) {
         report.commit
       );
       report.inventory = compareInventory(catalogue, inventory);
-      pass =
-        report.sourceAndTimeMatch &&
-        report.inventory.listed === 200 &&
-        report.inventory.affectedSelections.length === 0;
+      phase = "fresh wastewater quiz inventory files";
+      report.quizInventory = compareQuizInventory(directory, catalogue);
+      pass = deployedChecksPass(report);
     }
   }
   console.log(
