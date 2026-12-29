@@ -24,6 +24,20 @@ beforeAll(async () => {
   });
   script = result.outputFiles[0].text;
   browser = await chromium.launch({ executablePath: existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined, headless: true, args: ["--no-sandbox"] });
+  // The first Chromium context and React injection are cold on CI. Exercise
+  // them in setup so the first timed case measures access, not browser startup.
+  const warmup = await browser.newPage();
+  try {
+    await warmup.route("**/*", route => route.request().isNavigationRequest()
+      ? route.fulfill({ contentType: "text/html", body: '<!doctype html><div id="root"></div>' }) : route.abort());
+    await warmup.goto("https://paid-gate.echelon.test/us");
+    await warmup.evaluate(() => {
+      Object.assign(window, { course: "mi-wastewater-treatment", allowed: true, pending: false, calls: [] });
+      localStorage.setItem("echelon_access_token", "synthetic-signed-restore");
+    });
+    await warmup.addScriptTag({ content: script });
+    await warmup.getByText("Contenu payé vérifié", { exact: true }).waitFor({ timeout: 4000 });
+  } finally { await warmup.close(); }
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 describe("paid courses without a local email", () => {

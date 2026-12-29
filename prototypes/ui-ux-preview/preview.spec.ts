@@ -73,7 +73,12 @@ test("customer logo motion is seamless, hover-paused and static for reduced moti
     await page.setViewportSize({width, height:844});
     await page.goto("/#/homepage");
     await expect(customers).toBeVisible();
-    const geometry = await customers.evaluate(element => {
+    // Sample from one live document. A route remount between the visibility
+    // assertion and locator.evaluate must wait for the section, not hang on
+    // the old element while the browser's test deadline expires.
+    const geometryHandle = await page.waitForFunction(() => {
+      const element = document.querySelector(".trusted-organizations-customers");
+      if (!element) return false;
       const viewport = element.querySelector(".trusted-organizations-viewport")!.getBoundingClientRect();
       const groups = [...element.querySelectorAll(".trusted-organizations-list")];
       const animations = groups.map(group => group.getAnimations()[0]);
@@ -89,6 +94,8 @@ test("customer logo motion is seamless, hover-paused and static for reduced moti
       });
       return {viewportWidth:viewport.width, samples, timings:animations.map(animation => animation.effect!.getTiming())};
     });
+    const geometry = await geometryHandle.jsonValue();
+    if (!geometry) throw new Error("Customer organization geometry was unavailable");
     for (const timing of geometry.timings) {
       expect(timing.duration).toBe(24000);
       expect(timing.easing).toBe("linear");
