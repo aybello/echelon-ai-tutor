@@ -41,6 +41,7 @@ import {
 } from "chart.js";
 import { Bar, Doughnut, Line } from "react-chartjs-2";
 import { resolveCourseKey } from "@shared/courseRegistry";
+import { hostnameFromAuthority, siteForHostname } from "@shared/sitePolicy";
 import { EndedPassList } from "@/components/EndedPassList";
 import { accessEndByCourse, endedPasses, passDate, passDaysLeft, usePassTerms } from "@/lib/passTerms";
 import {
@@ -455,6 +456,10 @@ export default function StudentDashboard() {
   const reviewed = selectedCourseKey && topicAccuracy.data?.topics.find(row => row.name === reviewTopic);
   const lesson = studyPlan.data?.recommendations.find(item => item.lesson)?.lesson;
   const focusAccessEnd = focusCourse ? accessEnds.get(focusCourse.courseKey) : undefined;
+  // The offline pack is written for Canadian exams in metric units, so it is
+  // not offered on the US site or beside a US course.
+  const usStudy = siteForHostname(hostnameFromAuthority(globalThis.window?.location?.host))?.region === "US"
+    || focusCourse?.provinceOrRegion === "united-states" || Boolean(regionalSearch);
   const upcoming = focusCourse && examCountdown.data?.examName === focusCourse.courseKey ? examCountdown.data : null;
   const focusedReview = focusCourse && revisionAction(tr, focusCourse.quizPath, revision.data ?? [], upcoming?.daysUntil);
   const nextRecommendation = focusedReview ?? studyPlan.data?.recommendations?.[0];
@@ -520,7 +525,7 @@ export default function StudentDashboard() {
 
         <EndedPassList passes={endedPassList} />
         <Quick10Button enabled={hasAccess} preferredCourseKey={selectedCourseKey} />
-        <a className="mb-3 inline-flex min-h-11 items-center text-sm font-semibold text-blue-800 underline underline-offset-4" href="/offline-practice/index.html">{tr("Save 32 free questions for offline study", "Enregistrer 32 questions gratuites pour étudier hors ligne")}</a>
+        {!usStudy && <a className="mb-3 inline-flex min-h-11 items-center text-sm font-semibold text-blue-800 underline underline-offset-4" href="/offline-practice/index.html">{tr("Save 32 free questions for offline study", "Enregistrer 32 questions gratuites pour étudier hors ligne")}</a>}
 
         {pendingExamResult.data && !outcomeSaved && <section aria-labelledby="exam-followup-title" style={{ background: "#F0FDFA", border: "1px solid #99F6E4", borderRadius: 14, padding: "16px 18px", marginBottom: 20 }}>
           <h2 id="exam-followup-title" style={{ color: "#0F172A", fontSize: 16, fontWeight: 850, margin: 0 }}>{tr(`How did your ${pendingExamResult.data.courseName} exam go?`, `Comment s’est passé votre examen ${pendingExamResult.data.courseName}?`)}</h2>

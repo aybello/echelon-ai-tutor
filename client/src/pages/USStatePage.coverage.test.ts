@@ -41,7 +41,7 @@ function card(html: string, key: string) {
 }
 /** A free guide or practice card, found by its heading. */
 const freeCard = (html: string, heading: string) =>
-  html.split("<article").find(item => item.includes(`>${heading}</h3>`))!.split("</article>")[0];
+  html.split("<article").find(item => item.includes(`>${heading}</h3>`) || item.includes(`>${heading}</h4>`))!.split("</article>")[0];
 
 describe("Texas Class D state-page scope", () => {
   it("renders one combined Class D card rather than duplicating it for treatment and distribution", () => {
@@ -212,3 +212,49 @@ it.each([
   slug = stateSlug;
   expect(render().split('id="exam-details"')[1]).toContain(guidance);
 });
+
+describe("courses grouped by stream", () => {
+  const groups = (html: string) => [...html.matchAll(/<section data-stream-group="([^"]+)"/g)].map(match => match[1]);
+  const jumpLinks = (html: string) => (html.split('aria-label="Streams on this page"')[1]?.split("</nav>")[0] ?? "");
+
+  it("splits a long state list into one short list per stream, with links to jump between them", () => {
+    const html = render();
+    expect(groups(html)).toEqual(["water-treatment", "wastewater-treatment", "water-distribution", "wastewater-collection"]);
+    const counts = [...jumpLinks(html).matchAll(/href="#courses-([a-z-]+)"[^>]*>([^<]+)<span[^>]*>(\d+)<\/span>/g)];
+    expect(counts.map(match => match[1])).toEqual(groups(html));
+    expect(counts.map(match => match[2].trim())).toEqual(["Water Treatment", "Wastewater Treatment", "Water Distribution", "Wastewater Collection"]);
+    // The numbers beside the links add up to every card on the page.
+    const listed = html.split("data-stream-group=").slice(1).map(part => [...part.split("</section>")[0].matchAll(/<article/g)].length);
+    expect(counts.map(match => Number(match[3]))).toEqual(listed);
+    expect(listed.reduce((sum, count) => sum + count, 0)).toBe(17);
+    for (const key of groups(html)) expect(html).toContain(`<h3 id="courses-${key}"`);
+  });
+
+  it("puts each card under its stream heading, one level below it", () => {
+    const html = render();
+    const treatment = html.split('data-stream-group="water-treatment"')[1].split("</section>")[0];
+    expect(treatment).toContain('data-course-key="us-texas-class-d-water"');
+    expect(treatment).toContain('data-course-key="tx-water-c"');
+    expect(treatment).not.toContain('data-course-key="tx-wastewater');
+    expect(treatment).toMatch(/<h4 class="[^"]*">[^<]+<\/h4>/);
+    expect(html.split('id="courses"')[1].split('id="exam-details"')[0]).not.toMatch(/<article[^>]*>(?:(?!<\/article>).)*<h3/s);
+  });
+
+  it("brings the chosen stream to the top", () => {
+    search = "stream=wastewater-collection";
+    expect(groups(render())[0]).toBe("wastewater-collection");
+  });
+
+  it("offers jump links only when the list is long enough to need them", () => {
+    for (const state of ["texas", "california", "florida", "wyoming", "vermont", "hawaii"]) {
+      slug = state;
+      const html = render();
+      const cards = html.split("data-stream-group=").slice(1).reduce((sum, part) => sum + [...part.split("</section>")[0].matchAll(/<article/g)].length, 0);
+      const shown = jumpLinks(html) !== "";
+      expect(shown, state).toBe(groups(html).length > 1 && cards > 6);
+      // A single list needs no heading of its own and keeps the card heading level.
+      if (groups(html).length === 1) expect(html).not.toContain('id="courses-');
+    }
+  });
+});
+

@@ -86,13 +86,19 @@ export function inLadderOrder(courses: CourseEntry[]): CourseEntry[] {
     .sort((a, b) => rank(a.course) - rank(b.course) || a.index - b.index).map(item => item.course);
 }
 
+export type StateCardGroup = { key: USStreamKey; label: string; cards: StateCard[] };
+
 /**
  * Everything a learner can study for one state, one card each: courses, free
- * guides and multi-state passes. A chosen stream comes first.
+ * guides and multi-state passes. The cards sit under the stream each belongs
+ * to, so a state with many courses reads as four short lists. A chosen stream
+ * comes first, and a course that covers two streams is listed once, under the
+ * first of them.
  */
-export function usStateCards(state: USStateConfig, inventory: OperatorInventory, selected?: USStreamKey, neweaPracticeHref?: string, ny?: NYSelection): StateCard[] {
+export function usStateCardGroups(state: USStateConfig, inventory: OperatorInventory, selected?: USStreamKey, neweaPracticeHref?: string, ny?: NYSelection): StateCardGroup[] {
   const streams = [...US_STREAMS].sort((a, b) => Number(b.key === selected) - Number(a.key === selected));
-  const cards = streams.flatMap(stream => {
+  const listed = new Set<string>();
+  return streams.map(stream => {
     const courses = usCatalogueCourses(state, stream.key);
     const found: (StateCard | undefined)[] = inLadderOrder(courses).map(course => usCourseCardDetails(course, state, stream.key, ny));
     const edition = listedEdition(inventory, state.code, stream.key);
@@ -122,11 +128,8 @@ export function usStateCards(state: USStateConfig, inventory: OperatorInventory,
       key: "ak-pond", trackLabel: stream.label, ...FREE, displayName: "Wastewater Stabilization Pond Guide", levelLabel: "WWSP",
       description: "A free guide for Alaska’s separate stabilization pond exam.", href: alaskaPondHref,
     });
-    return found.filter(card => card !== undefined);
-  });
-  const unique = new Map<string, StateCard>();
-  for (const card of cards) {
-    if (!unique.has(card.key)) unique.set(card.key, card);
-  }
-  return [...unique.values()];
+    const cards = found.filter(card => card !== undefined).filter(card => !listed.has(card.key));
+    for (const card of cards) listed.add(card.key);
+    return { key: stream.key, label: stream.label, cards };
+  }).filter(group => group.cards.length > 0);
 }

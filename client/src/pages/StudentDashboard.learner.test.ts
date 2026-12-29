@@ -269,3 +269,19 @@ describe("when access ends", () => {
     expect(render()).not.toContain("Your pass has ended");
   });
 });
+
+describe("offline practice pack", () => {
+  const offline = "/offline-practice/index.html";
+  it("is offered beside a Canadian course", () => {
+    expect(render()).toContain(offline);
+  });
+  it.each(["course=fl-water-treatment-c", "course=wpi-class1-wastewater&country=US&state=OR"])("is not offered beside a US course, whose exam is not in metric units (%s)", search => {
+    state.search = search;
+    expect(render()).not.toContain(offline);
+  });
+  it("is not offered on the US site", () => {
+    vi.stubGlobal("window", { location: { host: "echelonpass.com" } });
+    try { expect(render()).not.toContain(offline); } finally { vi.unstubAllGlobals(); vi.stubGlobal("React", React); }
+  });
+});
+
