@@ -56,7 +56,12 @@ test("customer logo motion runs, pauses on hover and resumes without a pause but
   await expect(clone).toHaveAttribute("role", "presentation");
   await expect(clone.locator("a, button, [tabindex]")).toHaveCount(0);
   await page.mouse.move(0, 0);
-  const position = () => original.evaluate(element => element.getBoundingClientRect().left);
+  const position = () => original.evaluateAll(elements => {
+    if (elements.length !== 1) {
+      throw new Error(`Expected one original customer group, found ${elements.length}`);
+    }
+    return elements[0].getBoundingClientRect().left;
+  });
   const initial = await position();
   // A live sample can start just before the 24-second wrap on a busy runner.
   // The per-viewport geometry tests separately prove linear leftward travel.
