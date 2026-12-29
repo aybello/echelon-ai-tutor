@@ -31,7 +31,7 @@ try {
   if (missed.length || !journeys.length) {
     throw new Error("Missing or skipped recovery checks " + JSON.stringify(missed));
   }
-  console.log("Verified recovery for " + journeys.length + " recorded issues.");
+  console.log("Verified recovery for " + journeys.length + " required scenarios.");
 } finally {
   rmSync(folder, { recursive: true, force: true });
 }

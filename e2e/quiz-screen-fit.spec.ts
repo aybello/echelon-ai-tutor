@@ -1,9 +1,10 @@
+import { simulateTabReturn } from "./fixtures/visibility";
 import { test, expect, type Page, type Locator } from "@playwright/test";
 
 const explanation = Array.from({ length: 18 }, (_, i) => `Step ${i + 1}: Keep units consistent and verify the calculation.`).join("\n");
 const reply = "## Given\nFlow is 120 L/min.\n\n## Formula and why\nMultiply flow by time.\n\n## Substitute\n$120 \\times 60 = 7200$ L.\n\n## Check\n" + "The units and order of magnitude agree.\n\n".repeat(55);
 
-async function mockStudy(page: Page, waitForBank?: () => Promise<void>, paidCourse?: string) {
+async function mockStudy(page: Page, waitForBank?: () => Promise<void>, paidCourse?: string, receipt?: string) {
   await page.route("https://analytics.example.test/**", route => route.fulfill({ body: "" }));
   await page.route("**/api/trpc/**", async route => {
     const url = new URL(route.request().url());
@@ -24,10 +25,9 @@ async function mockStudy(page: Page, waitForBank?: () => Promise<void>, paidCour
       else if (path === "tutor.chat") value = { reply };
       if (path === "quiz.getRandomQuestions" && paidCourse) {
         const ids: number[] | undefined = (input?.[index] ?? input)?.json?.resumeIds;
-        if (ids) {
-          const bank = value as { questions: { id: number }[] };
-          bank.questions = bank.questions.filter(q => ids.includes(q.id));
-        }
+        const bank = value as { questions: { id: number; attemptToken?: string }[] };
+        if (ids) bank.questions = bank.questions.filter(q => ids.includes(q.id));
+        if (receipt) for (const question of bank.questions) question.attemptToken = receipt;
       }
       return { result: { data: { json: value } } };
     });
@@ -219,3 +219,93 @@ for (const [width, course, region] of [
     expect(attempts).toBe(2);
   });
 }
+
+test("paid practice recovery keeps a pending answer and offline selection through Back and Forward", async ({ page, context }) => {
+  // Only the synthetic RPC peer receives this fixture receipt. The real client
+  // still checks its expiry, course, learner and original operation ID.
+  const expiry = Buffer.from(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 3600 })).toString("base64url");
+  const receipt = `e30.${expiry}.fixture`;
+  await mockStudy(page, undefined, "class1-water", receipt);
+  const attempts: Record<string, unknown>[] = [];
+  const reissued: number[][] = [];
+  await page.route("**/api/trpc/**", async route => {
+    const request = route.request(), url = new URL(request.url());
+    const paths = decodeURIComponent(url.pathname.split("/api/trpc/")[1]).split(",");
+    if (paths.includes("quiz.logAttempt")) {
+      const body = request.postDataJSON();
+      const firstSend = !attempts.length;
+      paths.forEach((path, i) => { if (path === "quiz.logAttempt") attempts.push((body[i] ?? body).json); });
+      if (firstSend) return route.abort("connectionreset");
+    }
+    const index = paths.indexOf("quiz.getRandomQuestions");
+    if (index >= 0) {
+      const input = JSON.parse(url.searchParams.get("input")!);
+      const ids = (input[index] ?? input).json.resumeIds;
+      if (ids) reissued.push(ids);
+    }
+    return route.fallback();
+  });
+  await page.route("**/__study-break", route => route.fulfill({ contentType: "text/html", body: "<p>Study break</p>" }));
+  await page.goto("/__study-break");
+  await page.goto("/class1-water?province=ON");
+  const question = page.getByTestId("practice-question");
+  const next = page.getByRole("button", { name: /next question/i });
+  const retry = page.getByRole("button", { name: "Retry pending answer" });
+  await expect(question).toBeVisible();
+  const first = await question.getAttribute("data-question-id");
+  await page.locator(".qs-option").filter({ hasText: "7200 L" }).click();
+  await page.getByRole("button", { name: "Confirm Answer", exact: true }).click();
+  await expect(retry).toBeEnabled();
+  expect(attempts[0]).toMatchObject({ questionId: Number(first), selectedIndex: 0, attemptToken: receipt });
+
+  await context.setOffline(true);
+  await page.waitForFunction(() => !navigator.onLine);
+  await next.click();
+  await expect(question).not.toHaveAttribute("data-question-id", first!);
+  const second = await question.getAttribute("data-question-id");
+  const selection = page.locator(".qs-option").filter({ hasText: "1200 L" });
+  await selection.click();
+  await simulateTabReturn(page);
+  await expect(selection).toHaveAttribute("aria-pressed", "true");
+  await expect(question).toHaveAttribute("data-question-id", second!);
+  await page.getByRole("button", { name: /Back to previous answer/i }).click();
+  await expect(question).toHaveAttribute("data-question-id", first!);
+  await context.setOffline(false);
+  await page.waitForFunction(() => navigator.onLine);
+  await expect(retry).toBeEnabled();
+
+  // Leave the document with the second answer on the quiz's forward stack.
+  await page.goBack();
+  await expect(page.getByText("Study break")).toBeVisible();
+  let release!: () => void, checking = false;
+  const gate = new Promise<void>(resolve => { release = resolve; });
+  await page.route("**/api/trpc/**stripe.checkAccess**", async route => {
+    checking = true;
+    await gate;
+    return route.fallback();
+  });
+  try {
+    await page.goForward({ waitUntil: "domcontentloaded" });
+    await expect.poll(() => checking).toBe(true);
+    await expect(question).toHaveCount(0);
+    expect(reissued).toEqual([]);
+  } finally { release(); }
+  await expect(question).toHaveAttribute("data-question-id", first!);
+  await expect(page.locator(".practice-explanation")).toHaveAttribute("data-correct", "true");
+  expect(reissued).toContainEqual([Number(first), Number(second)]);
+  await next.click();
+  await expect(question).toHaveAttribute("data-question-id", second!);
+  await expect(selection).toHaveAttribute("aria-pressed", "true");
+  await expect(retry).toBeEnabled();
+  expect(attempts).toHaveLength(1);
+  await retry.evaluate((button: HTMLButtonElement) => { button.click(); button.click(); });
+  await expect(page.getByText("Answer confirmed saved to your course history.", { exact: true })).toBeVisible();
+  await expect(retry).toHaveCount(0);
+  // SuperJSON transports the first undefined grant as null with metadata.
+  // Replays must never persist or reuse a grant from the original request.
+  expect(attempts).toHaveLength(2);
+  const { accessToken, ...original } = attempts[0];
+  expect(accessToken).toBeNull();
+  expect(attempts[1]).not.toHaveProperty("accessToken");
+  expect(attempts[1]).toEqual(original);
+});

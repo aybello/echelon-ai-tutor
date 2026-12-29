@@ -1,3 +1,4 @@
+import { checkRecoveryFile, recoveryReporter } from "../scripts/recovery/ciRecovery";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
@@ -61,7 +62,10 @@ describe("CI browser runtime prerequisites", () => {
   it("keeps the interruption register in the unit, database and browser gates", () => {
     const read = (file: string) => readFileSync(new URL("../" + file, import.meta.url), "utf8");
     const journeys: [number, string, string][] = JSON.parse(read("scripts/recovery/journeys.json"));
-    expect(journeys.length).toBeGreaterThanOrEqual(26);
+    expect(journeys.length).toBeGreaterThanOrEqual(42);
+    expect(read("vitest.config.ts")).toContain('process.env.GITHUB_JOB === "unit"');
+    expect(read("vitest.config.ts")).toContain('reporters: ["default", recoveryReporter()]');
+    expect(job("unit")).toContain("--shard=${{ matrix.shard }}");
     expect(journeys.map(([id]) => id)).toEqual(journeys.map((_, i) => i + 1));
     const unit = job("unit");
     for (const [, file, title] of journeys) {
@@ -74,10 +78,40 @@ describe("CI browser runtime prerequisites", () => {
     expect(JSON.parse(read("package.json")).scripts["test:recovery"]).toBe(
       "node --require ./scripts/test-safety.cjs scripts/recovery/checkJourneys.mjs"
     );
-    for (const name of ["practicePaging", "trainingRouter", "learnerReliability"]) {
-      expect(job("database")).toContain("server/" + name + ".integration.test.ts");
+    const databaseSteps = job("database").split(/\n(?= {6}- )/);
+    for (const [name, flag] of [
+      ["practicePaging", "LEARNER_INTEGRATION_TEST_DB"],
+      ["trainingRouter", "ECHELON_RUN_ISOLATED_INTEGRATION_TESTS"],
+      ["teamFlexLifecycle", "ECHELON_RUN_ISOLATED_INTEGRATION_TESTS"],
+      ["learnerReliability", "LEARNER_INTEGRATION_TEST_DB"],
+      ["ceuLearning", "CEU_INTEGRATION_TEST_DB"],
+      ["stripe/paymentInvariant", "AUDIT_INTEGRATION_TEST_DB"],
+    ]) {
+      const step = databaseSteps.find(part => part.includes("server/" + name + ".integration.test.ts"));
+      expect(step, name).toContain(flag + (flag.startsWith("ECHELON_") ? ': "true"' : ': "1"'));
     }
-    expect(read("e2e/quiz-screen-fit.spec.ts")).toContain("practice recovery resumes after reload");
+    for (const [spec, title] of [
+      ["quiz-screen-fit", "practice recovery resumes after reload"],
+      ["quiz-screen-fit", "paid practice recovery keeps a pending answer"],
+      ["purchase-confirmation", "checkout return queues one status retry"],
+      ["purchase-confirmation", "checkout return verifies the original session"],
+    ]) {
+      const path = "e2e/" + spec + ".spec.ts";
+      expect(job("browser")).toContain(path);
+      expect(read(path)).toContain(title);
+    }
+  });
+
+  it("rejects an excluded file, a renamed case and a skipped parameter in a recovery shard", () => {
+    const file = "client/src/pages/RecruitmentAssessment.recovery.test.ts";
+    const name = "restores the question after tab suspension";
+    const run = (passed: boolean[]) => checkRecoveryFile(file,
+      passed.map((ok, i) => ({ name: name + " " + i, passed: ok })), [[2, file, name]]);
+    expect(run([true, true])).toEqual([2]);
+    expect(() => run([true, false])).toThrow(/recovery check 2/);
+    expect(() => checkRecoveryFile(file, [{ name: "changed title", passed: true }], [[2, file, name]]))
+      .toThrow(/recovery check 2/);
+    expect(() => recoveryReporter().onPathsCollected?.([file])).toThrow(/excluded before sharding/);
   });
 
   it("runs standalone blog binding recovery guards without ignoring failures", () => {

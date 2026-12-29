@@ -12,6 +12,8 @@ Merged, deployed, and production-proven are different states. A release is not c
 
 ## Interruption and recovery
 
+Record the [physical iOS and Android checks](project/RECOVERY.md#physical-devices-before-merge) on the staging candidate before merging changes to these journeys.
+
 Follow the [delivery checklist](project/DELIVERY.md#interruption-and-recovery). Require passing recovery evidence for changed stateful workflows. A successful HTTP response does not prove that a retry saved exactly one record.
 
 ### Study save rollout

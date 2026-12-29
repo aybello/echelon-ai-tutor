@@ -57,6 +57,21 @@ function TrainingReview({ orgId, isCurrent }: { orgId?: number; isCurrent: () =>
   const [confirmation, setConfirmation] = useState<{
     version: string; requestId: string; seconds: number;
   } | null>(null);
+  // The mutation state is rendered on the next tick. Block a second click
+  // synchronously, and keep the reviewed ID until the result is known.
+  const signing = useRef<string | null>(null);
+  const [uncertain, setUncertain] = useState<string | null>(null);
+  const [rejection, setRejection] = useState<string | null>(null);
+  const limits = [
+    [form.providerName, "Training provider", 2, 200],
+    [form.instructorName, "Instructor name", 2, 200],
+    [form.instructorContact, "Instructor contact", 3, 320],
+    [form.learningObjectives, "Learning objectives", 10, 2000],
+    [form.signedByName, "Your full name", 2, 200],
+    [form.signedRole, "Your job title", 2, 100],
+  ] as const;
+  const invalid = limits.find(([value, , min, max]) => value.trim().length < min || value.trim().length > max);
+  const retrySignature = !!confirmation && uncertain === confirmation.requestId;
   const confirmed = !!confirmation && confirmation.version === report.data?.reviewVersion;
   const [changed, setChanged] = useState<number | null>(null);
   useLayoutEffect(() => {
@@ -77,19 +92,32 @@ function TrainingReview({ orgId, isCurrent }: { orgId?: number; isCurrent: () =>
   }, [version, confirmation]);
   const attest = trpc.training.attest.useMutation<AbortSignal | undefined>({
     onMutate: beginAction,
+    onSettled: (_data, _error, input) => {
+      if (signing.current === input.requestId) signing.current = null;
+    },
     onSuccess: (result, _input, scope) => {
       if (!canComplete(scope)) return;
       setConfirmation(null);
       setChanged(null);
+      setUncertain(null);
       toast.success(`Record attested: ${result.reportId}`);
       void report.refetch();
     },
-    onError: (error, _input, scope) => {
+    onError: (error, input, scope) => {
       if (!canComplete(scope)) return;
       if (error.data?.code === "CONFLICT") {
         setChanged(confirmation?.seconds ?? null);
         setConfirmation(null);
         void report.refetch();
+      } else if (error.data && error.data.httpStatus >= 400 && error.data.httpStatus < 500 &&
+        error.data.httpStatus !== 408) {
+        setUncertain(null);
+        setConfirmation(null);
+        setRejection(error.data.httpStatus === 401 || error.data.httpStatus === 403
+          ? "Check your team access before signing this report."
+          : "Review the signing details and confirm again before submitting.");
+      } else {
+        setUncertain(input.requestId);
       }
       toast.error(error.message);
     },
@@ -106,7 +134,7 @@ function TrainingReview({ orgId, isCurrent }: { orgId?: number; isCurrent: () =>
       if (canComplete(scope)) toast.error(error instanceof Error ? error.message : "Could not download this CSV.");
     }
   };
-  useEffect(() => { setConfirmation(null); setChanged(null); }, [selected, from, to, form]);
+  useEffect(() => { setConfirmation(null); setChanged(null); setRejection(null); }, [selected, from, to, form]);
   const next = "/team/training-hours" + (orgId ? "?orgId=" + orgId : "");
   if (summary.isError && (summary.error.data?.code === "CONFLICT" || summary.error.data?.code === "FORBIDDEN")) {
     return <main className="mx-auto max-w-lg p-8"><h1>Choose a team you manage</h1>
@@ -125,6 +153,7 @@ function TrainingReview({ orgId, isCurrent }: { orgId?: number; isCurrent: () =>
         <fieldset disabled={attest.isPending} className="attest-form mt-7 rounded-2xl border border-emerald-200 bg-emerald-50 p-5"><h3 className="flex items-center gap-2 font-extrabold"><FileCheck2 className="h-5 w-5 text-emerald-700" />Sign and freeze a reviewed record</h3><p className="mt-2 text-xs leading-relaxed text-emerald-900">{usTeam ? "A manager can acknowledge the activity recorded here. Check with your state before claiming training credit." : "The supervisor-review duration applies Ontario’s normal daily cap and quarter-hour floor without automatically declaring the time eligible."}</p><div className="mt-4 grid gap-3 sm:grid-cols-2">{([ ["providerName", "Training provider"], ["instructorName", "Instructor / qualified trainer"], ["instructorContact", "Instructor email or phone"], ["signedByName", "Your full name"], ["signedRole", "Your job title"] ] as const).map(([key, label]) => <label key={key} className="text-xs font-bold">{label}<input value={form[key]} onChange={(event) => setForm((old) => ({ ...old, [key]: event.target.value }))} className="mt-1 w-full rounded-lg border border-emerald-200 bg-white p-2.5 text-sm" /></label>)}{!usTeam && <label className="text-xs font-bold sm:col-span-2">Signing authority<select value={form.signerAuthority} onChange={(event) => setForm((old) => ({ ...old, signerAuthority: event.target.value as typeof old.signerAuthority }))} className="mt-1 w-full rounded-lg border border-emerald-200 bg-white p-2.5 text-sm"><option value="manager_acknowledgement">Manager acknowledgement only</option><option value="oro">Overall Responsible Operator (ORO)</option><option value="oro_authorized_designate">ORO-authorized designate</option><option value="oro_manager_or_supervisor">Manager or supervisor of the ORO</option><option value="oro_authorized_training_coordinator">Training coordinator authorized by the ORO</option></select></label>}<label className="text-xs font-bold sm:col-span-2">Learning objectives<textarea rows={3} value={form.learningObjectives} onChange={(event) => setForm((old) => ({ ...old, learningObjectives: event.target.value }))} className="mt-1 w-full rounded-lg border border-emerald-200 bg-white p-2.5 text-sm" /></label></div><label className="mt-4 flex items-start gap-2 text-xs text-emerald-950"><input type="checkbox" checked={confirmed} disabled={attest.isPending || !version || report.isFetching}
           onChange={(event) => {
             setChanged(null);
+            setRejection(null);
             setConfirmation(event.target.checked && version && report.data
               ? { version, seconds: report.data.activeSeconds, requestId: crypto.randomUUID() } : null);
           }} className="mt-0.5" /><span>I reviewed this activity and confirm it was structured and job-related. {usTeam ? "This acknowledgment records a review of study activity. Only the relevant authority can grant credit." : "I understand that a manager acknowledgement does not create an Ontario OJT attestation."}</span></label>
@@ -133,6 +162,19 @@ function TrainingReview({ orgId, isCurrent }: { orgId?: number; isCurrent: () =>
               ? "Check the session details even if the total is unchanged."
               : `Previously ${changed} seconds, now ${report.data.activeSeconds} seconds.`}
           </p>}
-          <button disabled={attest.isPending || report.isFetching || !confirmed || !form.instructorName || !form.instructorContact || !form.learningObjectives.trim() || !form.signedByName || report.data.sessionCount === 0} onClick={() => reportInput && confirmed && confirmation && attest.mutate({ ...reportInput, ...form, requestId: confirmation.requestId, reviewVersion: confirmation.version, signerAuthority: usTeam ? "manager_acknowledgement" : form.signerAuthority, structuredAndJobRelatedConfirmed: true, confirmed: true })} className="mt-4 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-extrabold text-white disabled:opacity-40">{attest.isPending ? "Signing…" : "Sign and freeze this record"}</button></fieldset></>}</section></div></>}<p className="mt-5 text-xs text-slate-500">Echelon reports platform-recorded study time. The employer and applicable regulator determine whether it qualifies as OJT or continuing-education credit.</p></main></div>;
+          {confirmed && invalid && <p role="alert" className="mt-2 text-sm text-amber-900">
+            {invalid[1]} must be between {invalid[2]} and {invalid[3]} characters.
+          </p>}
+          {rejection && <p role="alert" className="mt-2 text-sm text-amber-900">{rejection}</p>}
+          {retrySignature && <p role="alert" className="mt-2 text-sm text-amber-900">
+            We could not confirm the signature. Retry with the same details to check or complete this record.
+          </p>}
+          <button disabled={attest.isPending || report.isFetching || !confirmed || !!invalid || report.data.sessionCount === 0} onClick={() => {
+            if (invalid || !reportInput || !confirmed || !confirmation || signing.current || !isCurrent()) return;
+            signing.current = confirmation.requestId;
+            attest.mutate({ ...reportInput, ...form, requestId: confirmation.requestId, reviewVersion: confirmation.version,
+              signerAuthority: usTeam ? "manager_acknowledgement" : form.signerAuthority,
+              structuredAndJobRelatedConfirmed: true, confirmed: true });
+          }} className="mt-4 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-extrabold text-white disabled:opacity-40">{attest.isPending ? "Signing…" : retrySignature ? "Retry signature" : "Sign and freeze this record"}</button></fieldset></>}</section></div></>}<p className="mt-5 text-xs text-slate-500">Echelon reports platform-recorded study time. The employer and applicable regulator determine whether it qualifies as OJT or continuing-education credit.</p></main></div>;
 }
 function Card({ label, value }: { label: string; value: string }) { return <div className="rounded-xl bg-slate-50 p-4"><div className="text-xs font-bold uppercase text-slate-500">{label}</div><div className="mt-1 text-xl font-black">{value}</div></div>; }

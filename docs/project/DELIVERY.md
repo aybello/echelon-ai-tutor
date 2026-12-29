@@ -55,6 +55,8 @@ Run focused checks as you work. Before handoff, compare the integrated result wi
 
 ## Interruption and recovery
 
+Use the [six-workflow matrix and staging device checklist](RECOVERY.md) for every affected flow. Check the result after a failed response as well as the saved state.
+
 For every change that saves work, resumes a session or depends on browser history, test what happens when the operator leaves and comes back. Write down what should survive, who can recover it and what must be discarded. Include an automated regression with the feature. For a defect, reproduce the original failure before checking the repair.
 
 1. Start a real interaction with synthetic data. Interrupt it before confirmation and after a successful write whose response is lost. Use the relevant triggers such as Back, refresh, suspension, a late response, a failed upload or loss of connectivity.

@@ -54,7 +54,9 @@ async function setup(page: Page, rpc: Rpc, state: "lesson" | "draft" | "certific
     return value ? { result: { data: superjson.serialize(value) } } : response;
   };
   const writes: { revision: number; action: LearnerAction }[] = [];
-  await page.route(saveUrl, async route => {
+  // All tabs share one versioned record. A page can still intercept an outage
+  // before the request reaches this store.
+  await page.context().route(saveUrl, async route => {
     const payload = route.request().postDataJSON();
     const { revision, action: input } = (payload[0] ?? payload).json;
     const action = learnerAction.parse(input);
@@ -177,6 +179,48 @@ it("offers a leave warning on Back and preserves the edit on cancel until retry"
   });
 }, 90000);
 
+it("recovers a lost draft acknowledgement once and rechecks the exam on browser Back and Forward", async () => {
+  await fixture("/__blank", async (page, _, rpc, context) => {
+    // Context routes run newest first. The store installed by setup commits
+    // the answer, then falls through to this one-shot response failure.
+    await context.route(saveUrl, route => route.abort("connectionreset"), { times: 1 });
+    const db = await setup(page, rpc);
+    const { attemptId } = db.get().assessmentDraft!;
+    await page.goto(origin + "/continuing-education?view=learning");
+    const resume = page.locator(".academy-record a").filter({ hasText: "Resume exam" });
+    await resume.click();
+    await question(page, 1).click();
+    await page.getByRole("radio").nth(2).click();
+    await page.locator(".ceu-save-status").filter({ hasText: "did not save" }).waitFor({ state: "attached" });
+    expect(db.writes).toHaveLength(1);
+    expect(db.writes[0]).toMatchObject({ revision: 2, action: { type: "examDraft", attemptId } });
+    expect(db.get().assessmentDraft!.answers[1]).toBe(2);
+    expect(db.get().revision).toBe(3);
+    await retry(page).click();
+    await page.locator(".ceu-save-status").filter({ hasText: "Answers saved" }).waitFor({ state: "attached" });
+    expect(db.writes).toEqual([db.writes[0], db.writes[0]]);
+    expect(db.get().revision).toBe(3);
+
+    const prompts: string[] = [];
+    page.on("dialog", dialog => { prompts.push(dialog.message()); return dialog.dismiss(); });
+    await page.goBack();
+    await resume.waitFor();
+    const read = rpc.hold("ceu.myRecord", "a");
+    await page.goForward();
+    await read.reached();
+    expect(await page.locator(".ceu-exam-question-card").count()).toBe(0);
+    read.release();
+    await page.locator(".ceu-exam-question-card").waitFor();
+    expect(await question(page, 2).getAttribute("aria-current")).toBe("step");
+    await question(page, 1).click();
+    expect(await page.getByRole("radio").nth(2).isChecked()).toBe(true);
+    expect(await retry(page).count()).toBe(0);
+    expect(prompts).toEqual([]);
+    expect(db.writes).toHaveLength(2);
+    expect(db.get().attempts).toHaveLength(0);
+  });
+}, 90000);
+
 it("discards offline answers and flags without replay or repeated prompts", async () => {
   await fixture("/__blank", async (page, _, rpc, context) => {
     const db = await setup(page, rpc);
@@ -201,6 +245,94 @@ it("discards offline answers and flags without replay or repeated prompts", asyn
     expect(await retry(page).count()).toBe(0);
     expect(prompts).toHaveLength(1);
     expect(db.writes).toEqual([]);
+  });
+}, 90000);
+
+it("keeps an answer through HTTP 500 and reconnect, saving it once on explicit retry", async () => {
+  await fixture("/__blank", async (page, _, rpc, context) => {
+    const db = await setup(page, rpc);
+    const { attemptId } = db.get().assessmentDraft!;
+    await page.goto(origin + player);
+    await question(page, 0).click();
+    await page.route(saveUrl, route => {
+      const payload = route.request().postDataJSON();
+      const failure = { error: superjson.serialize({
+        message: "Temporary failure", code: -32603,
+        data: { code: "INTERNAL_SERVER_ERROR", httpStatus: 500, path: "ceu.save" },
+      }) };
+      return route.fulfill({ status: 500, json: payload[0] ? [failure] : failure });
+    }, { times: 1 });
+    const failed = page.waitForResponse(response => response.url().includes("ceu.save") && response.status() === 500);
+    const choice = page.getByRole("radio").nth(2);
+    await choice.click();
+    await failed;
+    await page.locator(".ceu-save-status").filter({ hasText: "did not save" }).waitFor({ state: "attached" });
+    await context.setOffline(true);
+    await page.waitForFunction(() => !navigator.onLine);
+    await retry(page).click();
+    await page.locator(".ceu-save-status").filter({ hasText: "Reconnect and retry" }).waitFor({ state: "attached" });
+    expect(await choice.isChecked()).toBe(true);
+    const refresh = page.waitForResponse(response => response.url().includes("ceu.identity"));
+    await context.setOffline(false);
+    await refresh;
+    await retry(page).waitFor();
+    expect(await choice.isChecked()).toBe(true);
+    expect(db.get().assessmentDraft!.answers[0]).toBe(0);
+    expect(db.writes).toEqual([]);
+    await retry(page).click();
+    await page.locator(".ceu-save-status").filter({ hasText: "Answers saved" }).waitFor({ state: "attached" });
+    expect(db.writes).toHaveLength(1);
+    expect(db.writes[0]).toMatchObject({ revision: 2, action: { type: "examDraft", attemptId } });
+    expect(db.get().assessmentDraft!.answers[0]).toBe(2);
+    await page.reload();
+    await question(page, 0).click();
+    expect(await choice.isChecked()).toBe(true);
+  });
+}, 90000);
+
+it("requires review before a second Chromium tab can replace a conflicting final-exam answer", async () => {
+  await fixture("/__blank", async (page, other, rpc) => {
+    const db = await setup(page, rpc);
+    const { attemptId, manifest } = db.get().assessmentDraft!;
+    const { choices } = ceuExamQuestions(course, manifest)[0];
+    await Promise.all([page, other].map(async editor => {
+      await editor.goto(origin + player);
+      await question(editor, 0).click();
+      expect(await editor.getByRole("radio").first().isChecked()).toBe(true);
+    }));
+
+    // The first save has committed, but its response is still in flight when
+    // the second editor tries to save a different answer at the same revision.
+    const ack = rpc.hold("ceu.save", "a");
+    await page.getByRole("radio").nth(1).click();
+    await ack.reached();
+    const conflict = other.waitForResponse(response => response.url().includes("ceu.save") && response.status() === 409);
+    const choice = other.getByRole("radio").nth(2);
+    await choice.click();
+    await conflict;
+    const replace = other.getByRole("button", { name: "Replace conflicting answers with my edits" });
+    await replace.waitFor();
+    const comparison = await other.locator(".ceu-exam-review").textContent();
+    expect(comparison).toContain(`here “${choices[2]}”, saved “${choices[1]}”`);
+    expect(await choice.isChecked()).toBe(true);
+    expect(await choice.isDisabled()).toBe(true);
+    expect(await retry(other).count()).toBe(0);
+    ack.release();
+    await page.locator(".ceu-save-status").filter({ hasText: "Answers saved" }).waitFor({ state: "attached" });
+    expect(db.writes.map(write => write.revision)).toEqual([2, 2]);
+    expect(db.get().assessmentDraft!.answers[0]).toBe(1);
+    expect(db.get().revision).toBe(3);
+
+    await replace.click();
+    await other.locator(".ceu-save-status").filter({ hasText: "Answers saved" }).waitFor({ state: "attached" });
+    expect(db.writes.map(write => write.revision)).toEqual([2, 2, 3]);
+    expect(db.writes[2].action).toMatchObject({ type: "examDraft", attemptId });
+    expect(db.get().assessmentDraft!.answers[0]).toBe(2);
+    expect(db.get().assessmentDraft!.flaggedQuestionIndexes).toEqual([0]);
+    expect(db.get().attempts).toHaveLength(0);
+    await page.reload();
+    await question(page, 0).click();
+    expect(await page.getByRole("radio").nth(2).isChecked()).toBe(true);
   });
 }, 90000);
 
@@ -301,6 +433,30 @@ it("waits for the current slide on Back from the catalogue", async () => {
     expect(await next(page).count()).toBe(0);
     read.release();
     await slide.filter({ hasText: "Slide 4 of" }).waitFor();
+  });
+}, 90000);
+
+it("submits one graded final on a double click while the response is delayed", async () => {
+  await fixture("/__blank", async (page, _, rpc) => {
+    const db = await setup(page, rpc, "complete");
+    const { attemptId, answers } = db.get().assessmentDraft!;
+    await page.goto(origin + player);
+    await page.locator(".ceu-question-grid button").last().click();
+    const prompts: string[] = [];
+    page.on("dialog", dialog => { prompts.push(dialog.message()); return dialog.accept(); });
+    const ack = rpc.hold("ceu.save", "a");
+    const submit = page.getByRole("button", { name: "Submit exam" });
+    await submit.dblclick();
+    await ack.reached();
+    expect(await submit.isDisabled()).toBe(true);
+    expect(await page.locator(".ceu-result-hero").count()).toBe(0);
+    ack.release();
+    await page.locator(".ceu-result-hero").waitFor();
+    expect(prompts).toEqual([expect.stringMatching(/submit your final exam/i)]);
+    expect(db.writes).toEqual([{ revision: 2, action: { type: "exam", attemptId, answers } }]);
+    expect(db.get().attempts).toHaveLength(1);
+    expect(db.get().attempts[0]).toMatchObject({ id: attemptId, answers });
+    expect(db.get().revision).toBe(3);
   });
 }, 90000);
 

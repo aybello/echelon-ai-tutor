@@ -80,9 +80,11 @@ export async function fixture(view: string, run: (page: Page, other: Page, rpc: 
     return route.continue();
   });
   const page = await context.newPage(), other = await context.newPage();
-  page.on("pageerror", error => errors.push(error.message));
-  page.setDefaultTimeout(20000);
-  page.setDefaultNavigationTimeout(45000);
+  for (const tab of [page, other]) {
+    tab.on("pageerror", error => errors.push(error.message));
+    tab.setDefaultTimeout(20000);
+    tab.setDefaultNavigationTimeout(45000);
+  }
   try {
     await context.addCookies([{ name: "fixture_academy", value: "a", url: origin }]);
     await other.goto(origin + "/__blank");

@@ -210,7 +210,12 @@ function CourseWorkspace({ courseKey, restart }: { courseKey: string; restart: (
     },
     onError: () => setStatus("We could not create your learning record right now. Please try again."),
   });
+  // A second click can arrive before React paints the pending state.
+  const submittingFinal = useRef(false);
   const save = trpc.ceu.save.useMutation({
+    onSettled: (_result, _error, variables) => {
+      if (variables.action.type === "exam") submittingFinal.current = false;
+    },
     // Fail promptly offline. A paused mutation could replay a discarded edit.
     networkMode: "always",
     retry: false,
@@ -707,7 +712,15 @@ function CourseWorkspace({ courseKey, restart }: { courseKey: string; restart: (
                 <ExamReview conflict={conflict} base={record.assessmentDraft} local={edit}
                   questions={assessmentQuestions} retry={checkLatestExam} resolve={resolveExam} />
               ) : edit && <p className="ceu-exam-save-warning" role="alert">Your latest change has not saved. <button type="button" onClick={() => saveExam(edit)} disabled={pending}>Retry save</button></p>}
-              <footer className="ceu-exam-footer"><button type="button" className="ceu-back-button" disabled={pending || currentQuestionIndex === 0} onClick={() => setCurrentQuestionIndex(index => index - 1)}><ArrowLeft size={18} /> Previous</button>{currentQuestionIndex === assessmentQuestions.length - 1 ? <button type="button" className="ceu-primary-button" disabled={examLocked || !!edit || !assessmentQuestions.every(item => answers[item.id] !== undefined)} onClick={() => { if (window.confirm("Submit your final exam? You can review your results after submission.")) save.mutate({ courseKey, revision: record!.revision, action: { type: "exam", attemptId: record.assessmentDraft!.attemptId, answers: assessmentQuestions.map(item => answers[item.id]), } }); }}>Submit exam</button> : <button type="button" className="ceu-primary-button" disabled={pending} onClick={() => setCurrentQuestionIndex(index => index + 1)}>Next question <ArrowRight size={18} /></button>}</footer>
+              <footer className="ceu-exam-footer"><button type="button" className="ceu-back-button" disabled={pending || currentQuestionIndex === 0} onClick={() => setCurrentQuestionIndex(index => index - 1)}><ArrowLeft size={18} /> Previous</button>{currentQuestionIndex === assessmentQuestions.length - 1 ? <button type="button" className="ceu-primary-button" disabled={examLocked || !!edit || !assessmentQuestions.every(item => answers[item.id] !== undefined)} onClick={() => {
+                if (submittingFinal.current || !record?.assessmentDraft || examLocked || edit) return;
+                if (!window.confirm("Submit your final exam? You can review your results after submission.")) return;
+                submittingFinal.current = true;
+                save.mutate({ courseKey, revision: record.revision, action: {
+                  type: "exam", attemptId: record.assessmentDraft.attemptId,
+                  answers: assessmentQuestions.map(item => answers[item.id]),
+                } });
+              }}>Submit exam</button> : <button type="button" className="ceu-primary-button" disabled={pending} onClick={() => setCurrentQuestionIndex(index => index + 1)}>Next question <ArrowRight size={18} /></button>}</footer>
             </> : null}
           </section>
           <aside className="ceu-exam-sidebar">

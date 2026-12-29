@@ -143,6 +143,31 @@ describe("account tutor recovery", () => {
       .toEqual([messages[0], long, messages[0], long]);
   });
 
+  it("rejects message arrays just above each wire limit before storage or provider work", async () => {
+    const caller = appRouter.createCaller(createAuthContext(12)).tutor;
+    // At the exact limit, the owner check must run. This also keeps the
+    // positive parsing controls away from storage and provider calls.
+    const context = { examType: "oit", expectedOwner: "user:11" };
+    const turn = [...Array.from({ length: 10 }, () => messages).flat(), messages[0]];
+    const summary = [messages[1], ...Array.from({ length: 20 }, () => messages).flat()];
+    vi.mocked(getDb).mockClear();
+    vi.mocked(invokeLLM).mockClear();
+    mocks.enforceAiTutorDailyQuota.mockClear();
+    await expect(caller.chat({ ...context, messages: turn.slice(1) })).rejects.toMatchObject({ code: "CONFLICT" });
+    await expect(caller.saveSession({ ...context, sessionStartMs: 1, messages: summary.slice(1) }))
+      .rejects.toMatchObject({ code: "CONFLICT" });
+    const tooMany = (maximum: number) => ({
+      code: "BAD_REQUEST",
+      cause: { issues: [expect.objectContaining({ code: "too_big", path: ["messages"], maximum })] },
+    });
+    await expect(caller.chat({ ...context, messages: turn })).rejects.toMatchObject(tooMany(20));
+    await expect(caller.saveSession({ ...context, sessionStartMs: 1, messages: summary }))
+      .rejects.toMatchObject(tooMany(40));
+    expect(getDb).not.toHaveBeenCalled();
+    expect(invokeLLM).not.toHaveBeenCalled();
+    expect(mocks.enforceAiTutorDailyQuota).not.toHaveBeenCalled();
+  });
+
   it("refuses another learner’s chat history on both turn and summary endpoints", async () => {
     const caller = appRouter.createCaller(createAuthContext(12));
     const context = { examType: "oit", expectedOwner: "user:11" };
