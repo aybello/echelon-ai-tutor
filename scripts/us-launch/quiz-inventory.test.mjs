@@ -99,7 +99,7 @@ function fixture(t) {
     quizInventory: compareQuizInventory(directory, catalogue),
     canadianQuizInventory: compareQuizInventory(directory, catalogue, "CA"),
   });
-  return { file, write, writeCanadian, writeHealth, report, counts };
+  return { file, write, writeCanadian, writeHealth, report, counts, catalogue };
 }
 
 test("a complete US catalogue cannot clear two empty learner quizzes", t => {
@@ -156,6 +156,25 @@ test("a complete catalogue still holds unexpected offers without exposing unknow
   counts.set("class1-ww", 99);
   assert.equal(deployedChecksPass(report()), false);
 });
+
+for (const course of [treatment, collection]) {
+  test(`a shared source cannot redefine the reviewed ${course.courseKey} total`, t => {
+    const { catalogue, counts, write, report } = fixture(t);
+    write(treatment);
+    write(collection);
+    assert.equal(deployedChecksPass(report()), true);
+
+    // A missing non-calculation question can reduce the source catalogue,
+    // commercial inventory and learner counters together.
+    const key = course.courseKey;
+    const totalQuestions = course.totalQuestions - 1;
+    catalogue.summary.wastewaterInventory[key] = totalQuestions;
+    catalogue.products.get(key).expected = totalQuestions;
+    counts.set(key, totalQuestions);
+    write(course, { totalQuestions, conceptualCards: course.conceptualCards - 1 });
+    assert.throws(report, /reviewed wastewater inventory/);
+  });
+}
 
 test("drift in each learner count holds even with a valid product listing", t => {
   const { write, report } = fixture(t);

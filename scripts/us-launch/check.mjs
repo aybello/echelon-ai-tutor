@@ -66,10 +66,11 @@ export function compareDeploymentHealth(directory, digest, commit) {
 }
 
 // A complete commercial catalogue can coexist with empty learner quizzes.
-// Pin the calculation split and default mock length independently of the API.
+// The catalogue and both endpoints share the same source. Pin reviewed
+// distinct pass totals independently of that source (see WASTEWATER-COURSES.md).
 const wastewaterQuizzes = {
-  "us-ww-treatment": { calculationQuestions: 148, mockQuestions: 100 },
-  "us-ww-collection": { calculationQuestions: 129, mockQuestions: 100 },
+  "us-ww-treatment": { totalQuestions: 572, calculationQuestions: 148, mockQuestions: 100 },
+  "us-ww-collection": { totalQuestions: 617, calculationQuestions: 129, mockQuestions: 100 },
 };
 
 // Dec 29 reference for shared US practice after 1d886ee26. Commercial
@@ -129,9 +130,12 @@ export function compareQuizInventory(directory, catalogue, market = "US") {
   const quizzes = canadian ? sharedQuizzes : { ...wastewaterQuizzes, ...sharedQuizzes };
   for (const [key, split] of Object.entries(quizzes)) {
     const product = catalogue.products.get(key);
+    if (!canadian && Object.hasOwn(wastewaterQuizzes, key)) {
+      assert.equal(totals[key], split.totalQuestions, "Unexpected reviewed wastewater inventory for " + key);
+    }
     const totalQuestions = canadian
       ? (key === "wpi-class4-wastewater" ? 1107 : 1000)
-      : split.totalQuestions ?? totals[key];
+      : split.totalQuestions;
     const calculationQuestions = canadian
       ? canadianCalculations[key]
       : split.calculationQuestions;
