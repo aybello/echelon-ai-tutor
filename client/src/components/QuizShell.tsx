@@ -44,14 +44,15 @@ import { getCourseInteractiveHref, getCourseWorkspaceTabs } from "@/lib/courseNa
 import { missouriMockGrade } from "@shared/usMockFormat";
 import NextStepCard from "@/components/NextStepCard";
 import StudyNotesTopics from "@/components/StudyNotesTopics";
+import TopicNotesDialog, { useTopicNotesHistory, type NotesSource } from "./TopicNotesDialog";
 import PreviewStudyPlanPrompt from "@/components/PreviewStudyPlanPrompt";
-import { resolveStudyNotesTopics } from "@/lib/studyNotesTopics";
 import "./StudyWorkspace.css";
 import "./PracticeWorkspace.css";
 import "./QuizPage.css";
 import "./FocusedPractice.css";
 import type { QuizMode } from "./QuizModeBar";
 import { isQuick10Eligible, quick10Href } from "@/lib/nextStepHref";
+import { PracticeIdentityVerificationOwned } from "./PracticeIdentityVerification";
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 
@@ -135,6 +136,11 @@ export interface QuizShellProps {
   current: any;
   questionStatus?: "loading" | "error" | "empty";
   questionError?: string;
+  identityPaused?: boolean;
+  /** Opt in only when the route's live strict useQuizSession owns verification
+   * and supplies identityPaused. Does not grant identity or course access. */
+  ownsIdentityVerification?: boolean;
+  onRetryIdentity?: () => void;
   onRetryQuestions?: () => void;
   selected: number | null;
   confidence: number | null;
@@ -275,6 +281,9 @@ export default function QuizShell({
   noCalcQuestions = false,
   onCalcOnlyToggle,
   current,
+  identityPaused = false,
+  ownsIdentityVerification = false,
+  onRetryIdentity,
   questionStatus, questionError, onRetryQuestions,
   selected,
   confidence,
@@ -367,21 +376,8 @@ export default function QuizShell({
   }, [noCalcQuestions]);
 
   const [reportModalOpen, setReportModalOpen] = useState(false);
-  const [studyNotesOpen, setStudyNotesOpen] = useState(false);
-  // Closing the notes also clears a ?panel=notes deep link, otherwise the next
-  // module change would reopen them.
-  const closeStudyNotes = useCallback(() => {
-    setStudyNotesOpen(false);
-    try {
-      const url = new URL(window.location.href);
-      if (url.searchParams.get("panel") === "notes") {
-        url.searchParams.delete("panel");
-        window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
-      }
-    } catch {
-      // Closing must still work when browser history is unavailable.
-    }
-  }, []);
+  const notes = useTopicNotesHistory(current?.id, confirmed);
+  const notesTrigger = useRef<HTMLButtonElement>(null);
   const [studyNotesModule, setStudyNotesModule] = useState<string | null>(null);
   const [studyNotesPracticeModule, setStudyNotesPracticeModule] = useState<string | null>(null);
   const bookmarkScope = useVerifiedPracticeSaveScope(examType ?? "");
@@ -412,13 +408,11 @@ export default function QuizShell({
   const bookmarkReadUnavailable = !bookmarkScope || !examType || (ownsBookmarkRead && bookmarkRead.status === "error");
   const bookmarked = ownsBookmarkRead && bookmarkRead.status === "ready" && isQuestionBookmarked(bookmarkRead.bookmarks, current?.id);
 
-  const openStudyNotes = useCallback((practiceModule: string | null) => {
-    const courseKey = studySession?.notesKey ?? examType ?? currentPath.slice(1);
-    const resolution = resolveStudyNotesTopics(courseKey, practiceModule, Object.keys(moduleOverviews ?? {}));
+  function openStudyNotes(practiceModule: string | null, source: NotesSource) {
     setStudyNotesPracticeModule(practiceModule);
-    setStudyNotesModule(resolution.initialTopic);
-    setStudyNotesOpen(true);
-  }, [currentPath, examType, moduleOverviews, studySession?.notesKey]);
+    setStudyNotesModule(null);
+    notes.show(source);
+  }
 
   const dismissTutor = useCallback(() => {
     onTutorClose();
@@ -436,17 +430,25 @@ export default function QuizShell({
   // Course-workspace deep links open the requested learning surface directly.
   // Notes often arrive after cached questions, so this deliberately retries when
   // the note payload resolves instead of showing an inaccurate preparation state.
+  const linkedNotes = new URLSearchParams(search).get("panel") === "notes";
+  const notesReady = Boolean(moduleOverviews);
   useEffect(() => {
-    const panel = new URLSearchParams(window.location.search).get("panel");
-    if (panel === "notes") {
-      if (moduleOverviews) {
-        openStudyNotes(selectedModule);
-      }
+    if (linkedNotes && notesReady && !notes.open) openStudyNotes(selectedModule, "link");
+    if (!linkedNotes && notes.open === "link") notes.close();
+    // A topic selection and a refreshed copy of the same notes must not reopen the reader.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentPath, linkedNotes, notesReady]);
+  // A provisional queue can be replaced when access or a checkpoint
+  // resolves. Open the deep link only once the question is actually ready.
+  const readyForTutor = Boolean(current) && !questionStatus;
+  useEffect(() => {
+    if (readyForTutor && !tutorOpen && new URLSearchParams(window.location.search).get("panel") === "tutor") {
+      onTutorOpen();
     }
-    if (panel === "tutor") onTutorOpen();
-  // Retry when cached-question pages receive their independent notes payload.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentPath, moduleOverviews, selectedModule]);
+    // The parent creates new callbacks on each render. A manual close clears
+    // the URL, and an ordinary render should never reopen a dismissed panel.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentPath, search, readyForTutor]);
   const toggleBookmarkMutation = trpc.dashboard.toggleBookmark.useMutation({
     onMutate: (variables) => ({
       questionId: variables.questionId,
@@ -528,6 +530,12 @@ export default function QuizShell({
   // While the course offer is open over a timed question, the clock holds
   // still, so reading the offer never costs the learner their answer time.
   const offerOpenRef = useRef(false);
+  // Workspace Notes can cover a still unanswered question. Hold the existing
+  // countdown in place instead of starting a fresh timer on dismissal.
+  const readingNotes = useRef(false);
+  readingNotes.current = !!notes.open;
+  const identityPausedRef = useRef(identityPaused);
+  identityPausedRef.current = identityPaused;
 
   // Reset timer whenever the question changes or timed mode changes
   useEffect(() => {
@@ -542,7 +550,7 @@ export default function QuizShell({
     let remaining = timedSeconds;
     let fired = false;
     timerRef.current = setInterval(() => {
-      if (offerOpenRef.current) return;
+      if (identityPausedRef.current || offerOpenRef.current || readingNotes.current) return;
       remaining -= 1;
       setTimeLeft(remaining > 0 ? remaining : 0);
       if (remaining <= 0 && !fired) {
@@ -632,6 +640,21 @@ export default function QuizShell({
   const sessionTotal = sessionSize && sessionSize >= Math.max(position, history.length) ? sessionSize : null;
   const canGoBack = canNavigateToPreviousAnswer(history, current?.id, confirmed);
 
+  // Keep this shell and its countdown mounted, but never expose retained private
+  // practice content while the account is being checked or its old view retires.
+  if (identityPaused) return <StudyLocaleProvider locale={locale}>
+    <div className="practice-page learning-redesign">
+      <SiteNav key="practice-navigation" currentPath={currentPath} />
+      <main className="mx-auto max-w-3xl p-6 text-slate-900" role="status" aria-live="polite">
+        <h1 className="text-xl font-bold">{courseTitle}</h1>
+        <p>{locale === "fr" ? "Vérification de votre compte. Votre séance est en pause." : "Checking your account. Your practice is paused."}</p>
+        {onRetryIdentity && <button type="button" className="mt-4 min-h-11 underline" onClick={onRetryIdentity}>
+          {locale === "fr" ? "Vérifier le compte à nouveau" : "Retry account check"}
+        </button>}
+      </main>
+    </div>
+  </StudyLocaleProvider>;
+
   // Delivery failures and genuinely empty selections are separate from a
   // completed quiz session. Normal loading stays in the quiz workspace.
   if (shouldShowPracticeQuestionStatus(questionStatus)) {
@@ -653,7 +676,7 @@ export default function QuizShell({
     return (
       <StudyLocaleProvider locale={locale}>
       <div className="practice-page learning-redesign" style={{ minHeight: "100vh", background: "#F4F7FB", fontFamily: "'Sora', sans-serif" }}>
-        <SiteNav currentPath={currentPath} />{!studySession && <PracticeSaveStatus courseKey={examType} />}
+        <SiteNav key="practice-navigation" currentPath={currentPath} />{!studySession && <PracticeSaveStatus courseKey={examType} />}
         {showSessionFeedback && examType && (
           <FeedbackModal
             examType={examType}
@@ -816,7 +839,9 @@ export default function QuizShell({
         }
       `}</style>
 
-      <SiteNav currentPath={currentPath} />
+      <SiteNav key="practice-navigation" currentPath={currentPath}
+        onQuizNotes={!gate && !isQuestionLoading && canonicalCourse?.quizPath === currentPath
+          ? () => openStudyNotes(current.module ?? selectedModule, "workspace") : undefined} />
 
       <div className="practice-screen-main">
 
@@ -881,7 +906,6 @@ export default function QuizShell({
             moduleName={selectedModule}
             moduleColor={modules.find(m => m.name === selectedModule)?.color}
             moduleBg={modules.find(m => m.name === selectedModule)?.bg}
-            moduleIcon={modules.find(m => m.name === selectedModule)?.icon}
             defaultExpanded={false}
           />
         )}
@@ -940,7 +964,8 @@ export default function QuizShell({
               )}
 
               <div className="practice-resource-actions">
-                {moduleOverviews && <button type="button" onClick={() => openStudyNotes(current.module ?? null)}>{t("quiz.readTopicNotes")}</button>}
+                {moduleOverviews && <button type="button" ref={notesTrigger} aria-haspopup="dialog"
+                  onClick={() => openStudyNotes(current.module ?? null, "question")}>{t("quiz.readTopicNotes")}</button>}
                 {formulaLink && <a href={formulaLink} target="_blank" rel="noopener noreferrer">{t("practice.formulaSheet")}</a>}
                 {getPracticeGuidePath(currentPath) && <a href={getPracticeGuidePath(currentPath)!}>{t("guide.process")}</a>}
                 {processLab && <a href={processLab} target="_blank" rel="noopener noreferrer">{t("guide.processLab")} <span aria-hidden>↗</span></a>}
@@ -989,7 +1014,9 @@ export default function QuizShell({
       {/* Same shared panel and context for every course, in its own screen slot. */}
       {tutorOpen && renderAITutor && (
         <TutorPanelPlacement.Provider value="workspace">
-          <div ref={tutorSlotRef} className="practice-tutor-slot">{renderAITutor(dismissTutor)}</div>
+          <PracticeIdentityVerificationOwned.Provider value={ownsIdentityVerification}>
+            <div ref={tutorSlotRef} className="practice-tutor-slot">{renderAITutor(dismissTutor)}</div>
+          </PracticeIdentityVerificationOwned.Provider>
         </TutorPanelPlacement.Provider>
       )}
       {showSessionRail && (
@@ -1007,57 +1034,19 @@ export default function QuizShell({
       )}
 
       {/* ── Study Notes modal ── */}
-      {studyNotesOpen && moduleOverviews && (
-        <div
-          onClick={closeStudyNotes}
-          style={{
-            position: "fixed", inset: 0, zIndex: 1000,
-            background: "rgba(0,0,0,0.55)",
-            display: "flex", alignItems: "flex-start", justifyContent: "center",
-            padding: "40px 16px 40px",
-            overflowY: "auto",
-          }}
-        >
-          <div
-            onClick={e => e.stopPropagation()}
-            style={{
-              background: "#F8FAFC",
-              borderRadius: 18,
-              width: "100%",
-              maxWidth: 760,
-              boxShadow: "0 8px 40px rgba(0,0,0,0.18)",
-              fontFamily: "'Sora', sans-serif",
-              overflow: "hidden",
-            }}
-          >
-            {/* Modal header */}
-            <div style={{
-              display: "flex", alignItems: "center", justifyContent: "space-between",
-              padding: "18px 22px",
-              background: "#0F172A",
-              color: "#fff",
-            }}>
-              <div>
-                <div style={{ fontSize: 16, fontWeight: 800 }}>{t("notes.title")}</div>
-                <div style={{ fontSize: 12, opacity: 0.7, marginTop: 2 }}>{t("notes.subtitle")}</div>
-              </div>
-              <button
-                onClick={closeStudyNotes}
-                style={{ background: "none", border: "none", color: "#fff", fontSize: 22, cursor: "pointer", lineHeight: 1, padding: 4 }}
-              >✕</button>
-            </div>
-
-            <StudyNotesTopics
-              courseKey={studySession?.notesKey ?? examType ?? currentPath.slice(1)}
-              practiceModule={studyNotesPracticeModule}
-              selectedTopic={studyNotesModule}
-              overviews={moduleOverviews}
-              modules={modules}
-              onSelect={setStudyNotesModule}
-              renderSupplement={renderModuleSupplement ? topic => renderModuleSupplement(topic, { closeNotes: closeStudyNotes }) : undefined}
-            />
-          </div>
-        </div>
+      {notes.open && (
+        <TopicNotesDialog courseLabel={courseLabel} position={position} onDismiss={notes.close}
+          returnFocus={notes.open === "question" ? notesTrigger : questionRef}>
+          <StudyNotesTopics
+            courseKey={studySession?.notesKey ?? examType ?? currentPath.slice(1)}
+            practiceModule={studyNotesPracticeModule}
+            selectedTopic={studyNotesModule}
+            overviews={moduleOverviews ?? {}}
+            modules={modules}
+            onSelect={setStudyNotesModule}
+            renderSupplement={renderModuleSupplement ? topic => renderModuleSupplement(topic, { closeNotes: notes.close }) : undefined}
+          />
+        </TopicNotesDialog>
       )}
       {/* ── Gate overlay (paywall) — rendered on top of the quiz ── */}
       {gate}

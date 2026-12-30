@@ -3,6 +3,7 @@ import { recordAnswer, type BrowserMark } from "@/lib/browserRevision";
 import { revisionConcept } from "@shared/revisionConcepts";
 import GuidedCalculation from "@/components/GuidedCalculation";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type Ref, type ButtonHTMLAttributes } from 'react';
+import { readSignedQuick10, writeSignedQuick10 } from './signedQuick10';
 import { SectionQuickNotes } from './SectionNotes';
 import { TRPCClientError } from '@trpc/client';
 import PracticeOptions from '@/components/PracticeOptions';
@@ -43,6 +44,7 @@ export interface SignedAuthority {
 type Selections = { device?: string; pos: number; ticket: string; answers: (number | null)[] };
 export type SignedDraft = ({ kind: 'open' | 'sending' } & Selections) | { kind: 'submitted'; pos: number; ticket: string; attempt: string } | { kind: 'expired'; attempt?: string };
 export type SignedSession = {
+  quick10?: { key: string; topic: string };
   /** An optional course-specific practice filter. The source book and scoring stay unchanged. */
   practiceFocus?: ReadonlySet<string>;
   /** Available when a course can map a submitted mock area to a separate practice pool. */
@@ -158,11 +160,12 @@ function Options({ q, value, choose, locked = false }: { q: SuitePrompt; value: 
   </fieldset>;
 }
 type Mode = Extract<QuizMode, 'standard' | 'quick10' | 'missed'>;
-type Mark = Pick<PracticeFeedback, 'correct' | 'key' | 'explanation'>;
+type Mark = Pick<PracticeFeedback, 'correct' | 'key' | 'explanation'> | { correct: boolean };
 type Round = {
   mode: Mode;
   questions: readonly SuitePrompt[];
   cursor: number;
+  selection?: number | null;
   marks: Map<string, Mark>;
   revision: number;
 };
@@ -174,12 +177,37 @@ function Practice(props: Props) {
   if (!pool.length) return <p role="alert">The saved section is unavailable. Choose another practice section.</p>;
   // A grade or chapter change replaces even a short round that shared its first question.
   const scope = practiceFocus ? ['focus', ...pool.map(q => q.id)] : ['chapter', saved.practiceModule];
-  return <PracticeRound key={JSON.stringify(scope)} {...props} pool={pool} />;
+  return <PracticeRound key={JSON.stringify([props.session.quick10?.key, props.session.quick10?.topic, scope])} {...props} pool={pool} />;
 }
 
 function PracticeRound({ pool, study, session: b, authority, course, notice }: Props & { pool: SuitePrompt[] }) {
   const { saved: s, save } = b;
-  const [round, setRound] = useState<Round>({ mode: 'standard', questions: pool, cursor: 0, marks: new Map(), revision: 0 });
+  const key = b.quick10?.key;
+  const topic = b.quick10?.topic ?? '';
+  const [round, setRound] = useState<Round>(() => {
+    const saved = key ? readSignedQuick10(key) : undefined;
+    if (saved && saved.topic === topic && saved.module === s.practiceModule) {
+      const poolById = new Map(pool.map(q => [q.id, q]));
+      const questions = saved.ids.map(id => poolById.get(id));
+      if (questions.every((q): q is SuitePrompt => !!q) &&
+          saved.checked.every((correct, i) => s.seen.includes(saved.ids[i]) && s.grades?.[saved.ids[i]] === correct)) {
+        const marks = new Map(saved.checked.map((correct, i) => [saved.ids[i], { correct }] as const));
+        return { mode: 'quick10', questions, cursor: saved.cursor, selection: saved.selection, marks, revision: 0 };
+      }
+    }
+    return { mode: 'standard', questions: pool, cursor: 0, marks: new Map(), revision: 0 };
+  });
+  const [warning, setWarning] = useState(false);
+  useLayoutEffect(() => {
+    if (!key) return;
+    const active = round.mode === 'quick10' && round.cursor < round.questions.length;
+    const ok = writeSignedQuick10(key, active ? {
+      module: s.practiceModule, topic, ids: round.questions.map(q => q.id), cursor: round.cursor,
+      checked: round.questions.flatMap(q => round.marks.has(q.id) ? [round.marks.get(q.id)!.correct] : []),
+      selection: round.selection ?? null,
+    } : undefined);
+    setWarning(active && !ok);
+  }, [key, topic, s.practiceModule, round]);
   const { mode, questions, marks, revision } = round;
   const standard = mode === 'standard';
   const at = standard ? Math.max(0, questions.findIndex(item => item.id === s.pid)) : round.cursor;
@@ -198,7 +226,7 @@ function PracticeRound({ pool, study, session: b, authority, course, notice }: P
   const seen = new Set(s.seen);
   const missed = pool.filter(item => seen.has(item.id) && s.grades?.[item.id] === false);
   // Preserve the standard course position during quick and retry rounds.
-  // Retain only verified marks in memory. Never store tutor receipts in review data.
+  // Explanations and tutor receipts never enter the Quick 10 checkpoint.
   function begin(next: QuizMode, retry = missed) {
     if (next !== 'standard' && next !== 'quick10' && next !== 'missed') return;
     if ((next === 'quick10' && pool.length < 10) || (next === 'missed' && !retry.length)) return;
@@ -219,7 +247,7 @@ function PracticeRound({ pool, study, session: b, authority, course, notice }: P
   const history = questions.flatMap(item => {
     const mark = marks.get(item.id);
     return mark ? [{ module: labels[item.area], correct: mark.correct,
-      questionObj: { question: item.stem, options: item.options, correctIndex: mark.key, explanation: mark.explanation } }] : [];
+      questionObj: { question: item.stem, ...('key' in mark ? { options: item.options, correctIndex: mark.key, explanation: mark.explanation } : {}) } }] : [];
   });
   const mistakes = questions.filter(item => marks.get(item.id)?.correct === false);
   const title = course.displayName + ' · ' + course.access.label;
@@ -261,9 +289,12 @@ function PracticeRound({ pool, study, session: b, authority, course, notice }: P
           items={pool.map(item => ({ id: item.id, topic: labels[item.area] ?? item.area,
             seen: seen.has(item.id), mark: s.revision?.[item.id] }))}
           start={pid => { save({ pid }); begin("standard"); }} />}
+        {warning && <p role="alert">This tab could not save your place. Switching apps may restart Quick 10.</p>}
         <PracticeItem key={itemKey} b={b} authority={authority} q={q} inSuite module={lesson.title}
+          previous={mode === 'quick10' ? marks.get(q.id)?.correct : undefined}
+          initialPick={at === marks.size ? round.selection : null} onPick={mode === 'quick10' ? selection => setRound(prev => ({ ...prev, selection })) : undefined}
           questionRef={questionRef} onBack={at > 0 ? () => move(at - 1) : undefined}
-          onGraded={mark => setRound(prev => ({ ...prev, marks: new Map(prev.marks).set(q.id, mark) }))}
+          onGraded={mark => setRound(prev => ({ ...prev, selection: null, marks: new Map(prev.marks).set(q.id, mark) }))}
           onNext={() => move(at + 1)} nextLabel={last ? standard ? 'Start again' : 'See results' : 'Next Question'} />
         <div className="machinist-lesson"><SectionQuickNotes key={lesson.area} lesson={lesson} /></div>
         <div className="practice-quick-links" role="group" aria-label="Practice shortcuts">
@@ -277,16 +308,17 @@ function PracticeRound({ pool, study, session: b, authority, course, notice }: P
   </section>;
 }
 
-export function PracticeItem({ b, authority, q, inSuite = false, module, onNext, onBack, nextLabel, questionRef, onGraded }: {
+export function PracticeItem({ b, authority, q, inSuite = false, module, onNext, onBack, nextLabel, questionRef, onGraded, previous, initialPick, onPick }: {
+  previous?: boolean; initialPick?: number | null; onPick?: (choice: number) => void;
   b: SignedSession; authority: SignedAuthority; q: SuitePrompt; inSuite?: boolean; module: string;
   onNext: () => void; onBack?: () => void; nextLabel: string; questionRef?: Ref<HTMLParagraphElement>; onGraded?: (mark: Mark) => void;
 }) {
   const [confidence, setConfidence] = useState<number | null>(null);
   const feedbackRef = useRef<HTMLDivElement>(null);
-  const [pick, setPick] = useState<number | null>(null);
+  const [pick, setPick] = useState<number | null>(initialPick ?? null);
   const [fb, setFeedback] = useState<PracticeFeedback | null>(null);
   const { busy, error, run } = useCall(b);
-  const confirmed = fb !== null;
+  const confirmed = fb !== null || previous !== undefined;
   useEffect(() => {
     if (!confirmed) return;
     feedbackRef.current?.focus({ preventScroll: true });
@@ -312,10 +344,13 @@ export function PracticeItem({ b, authority, q, inSuite = false, module, onNext,
   const guided = inSuite && fb && !fb.correct ? revisionConcept(q.stem) : undefined;
   return <div className="qs-question-card">
     <PracticeQuestion question={q.stem} questionRef={questionRef} options={q.options} radio
-      module={module} selected={pick} answerKey={fb?.key} disabled={busy || (inSuite && !!fb)}
+      module={module} selected={pick} answerKey={fb?.key} disabled={busy || (inSuite && confirmed)}
       supplement={q.task != null && <p className="mb-3 text-sm text-slate-600">Task {q.task} · {q.topic}</p>}
-      onSelect={choice => { setPick(choice); setFeedback(null); }} />
+      onSelect={choice => { setPick(choice); onPick?.(choice); setFeedback(null); }} />
     <Notice busy={busy} error={error} />
+    {!fb && previous !== undefined && <div role="status" tabIndex={-1} ref={feedbackRef}>
+      {previous ? 'Your previous answer was correct.' : 'Your previous answer was incorrect.'} You can continue or review the quick notes below.
+    </div>}
     {fb && <PracticeFeedback selected={pick} answerKey={fb.key} answer={q.options[fb.key]!}
       explanation={fb.explanation} feedbackRef={feedbackRef}>
       {!inSuite && <strong>Answer: {q.options[fb.key]}</strong>}
@@ -332,7 +367,7 @@ export function PracticeItem({ b, authority, q, inSuite = false, module, onNext,
         <div className="practice-resource-actions practice-refresh"><button type="button" disabled={busy} onClick={answer} title="Renew access if your tutor session has expired">Refresh answer confirmation</button></div>
       </>}
     </PracticeFeedback>}
-    <PracticeActions selected={pick} confirmed={!!fb} disabled={busy} onConfirm={answer}
+    <PracticeActions selected={pick} confirmed={confirmed} disabled={busy} onConfirm={answer}
       onNext={onNext} onBack={onBack} nextLabel={nextLabel} confirmLabel={inSuite ? undefined : 'Check practice answer'}
       confidence={confidence} onConfidenceChange={inSuite ? setConfidence : undefined}
       accent={inSuite ? 'linear-gradient(135deg, #0369A1 0%, #0E7490 100%)' : undefined} />

@@ -69,6 +69,14 @@ export const FLASHCARD_STRINGS = {
     en: "Flashcard changes are waiting to save.",
     fr: "Les changements aux cartes sont en attente d'enregistrement.",
   },
+  "flash.checkingIdentity": {
+    en: "Checking which flashcard deck to open…",
+    fr: "Vérification du jeu de cartes à ouvrir…",
+  },
+  "flash.identityFailed": {
+    en: "We couldn’t verify your flashcard deck. Try again.",
+    fr: "Impossible de vérifier votre jeu de cartes. Réessayez.",
+  },
   "flash.retry": { en: "Retry", fr: "Réessayer" },
   "flash.retrySaving": { en: "Retry saving", fr: "Réessayer l'enregistrement" },
   "flash.progressSaved": {

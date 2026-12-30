@@ -786,6 +786,17 @@
         "tables": ["mock_handoffs"]
       },
       "verifierAllowMissingTables": ["mock_handoffs"]
+    },
+    {
+      "version": 96,
+      "tag": "0096_study_save_receipts",
+      "file": "drizzle/0096_study_save_receipts.sql",
+      "sha256": "91ceb26156121d01f29f4e801360299c1b8d36d55934920eb9aaffcab0176dc4",
+      "proposedOnly": true,
+      "standaloneApply": {
+        "tables": ["study_save_receipts"]
+      },
+      "verifierAllowMissingTables": ["study_save_receipts"]
     }
   ]
 }

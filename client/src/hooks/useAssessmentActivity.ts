@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { trpc } from "@/lib/trpc";
+import { createOperationDispatchGuard } from "@/lib/trpcLinks";
 import { learnerActivityPreference } from "@/lib/learnerActivityPreference";
 import { readAccessToken } from "@/lib/readAccessToken";
 import type { AssessmentActivityCapability, AssessmentActivityEvent } from "@shared/assessmentActivity";
@@ -26,16 +27,22 @@ function worker(outbox: AssessmentActivityOutbox, problem: "unavailable" | "inva
 /** Supplemental browser-only observations, not canonical results or cross-device resume.
  * Headers and the original server-issued capability alone authorize each delivery.
  * No completion or observed resume is invented by lifecycle hooks.
+ * Pause while actor identity is pending, retaining its queues until the same actor settles.
+ * An authoritative actor change still permanently retires the previous actor's queues.
  */
-export function useAssessmentActivity(tracking: AssessmentActivityCapability | null | undefined, actorKey = "") {
-  const mutation = trpc.assessmentActivity.record.useMutation();
-  const resume = trpc.assessmentActivity.resume.useMutation();
+export function useAssessmentActivity(tracking: AssessmentActivityCapability | null | undefined, actorKey = "", paused = false,
+  dispatchAuthority?: () => boolean) {
+  const dispatchGuard = useRef(createOperationDispatchGuard()).current;
+  const mutation = trpc.assessmentActivity.record.useMutation({ retry: false, networkMode: "always", trpc: dispatchGuard.trpc });
+  const resume = trpc.assessmentActivity.resume.useMutation({ retry: false, networkMode: "always", trpc: dispatchGuard.trpc });
   const send = useRef(mutation.mutateAsync);
   const hydrate = useRef(resume.mutateAsync);
   send.current = mutation.mutateAsync;
   hydrate.current = resume.mutateAsync;
-  const config = useRef({ tracking, actorKey });
-  config.current = { tracking, actorKey };
+  const config = useRef({ tracking, actorKey, paused, dispatchAuthority });
+  config.current = { tracking, actorKey, paused, dispatchAuthority };
+  const owner = useRef({ actorKey });
+  if (owner.current.actorKey !== actorKey) owner.current = { actorKey };
   const actor = useRef(actorKey);
   const retiredCapabilities = useRef(new Set<string>());
   const actorCapabilities = useRef(new Set<string>());
@@ -63,6 +70,9 @@ export function useAssessmentActivity(tracking: AssessmentActivityCapability | n
       actor.current = activeActor;
     }
     if (learnerActivityPreference() !== "allowed") { discardActor(); return null; }
+    // Preserve current workers during identity checks. Late real same-actor observations
+    // may still be queued through observeFor, but cannot trigger transport while paused.
+    if (makeCurrent && config.current.paused) return null;
     const parsed = assessmentActivityCapabilitySchema.safeParse(supplied);
     if (!parsed.success || retiredCapabilities.current.has(parsed.data.capability)) { if (makeCurrent) current.current = null; return null; }
     const cap = parsed.data;
@@ -81,19 +91,24 @@ export function useAssessmentActivity(tracking: AssessmentActivityCapability | n
     return next;
   }, [discardActor, report]);
   const flushState = useCallback(async (state: State): Promise<boolean> => {
-    if (state.stopped) return false;
+    // A pending worker owns its ORIGINAL scope, not the currently displayed capability.
+    // A dispatched acknowledgment may settle while paused, but never cross actors.
+    const originalOwner = owner.current;
+    // Capture the caller's original permission; never adopt a later actor's callback.
+    const originalAuthority = config.current.dispatchAuthority;
+    const active = () => {
+      if (learnerActivityPreference() !== "allowed") { discardActor(); return false; }
+      return mounted.current && owner.current === originalOwner && !state.stopped && config.current.actorKey === state.outbox.actorKey;
+    };
+    const ready = () => active() && !config.current.paused && originalAuthority?.() !== false;
+    if (!ready()) return false;
     if (state.inFlight) { state.requested = true; return true; }
     state.inFlight = true;
     let failed = false;
-    // A pending worker owns its ORIGINAL scope, not the currently displayed capability.
-    const active = () => {
-      if (learnerActivityPreference() !== "allowed") { discardActor(); return false; }
-      return mounted.current && !state.stopped && config.current.actorKey === state.outbox.actorKey;
-    };
     try {
-      if (!active()) return false;
+      if (!ready()) return false;
       if (!state.hydrated) {
-        const result = await hydrate.current({ capability: state.outbox.capability.capability, accessToken: readAccessToken() });
+        const result = await hydrate.current(dispatchGuard.bind({ capability: state.outbox.capability.capability, accessToken: readAccessToken() }, ready));
         if (!active()) return false;
         // tracking:false also means transient storage/rate-limit failure. Preserve the queue
         // and allow an honest retry; invalid capabilities remain rejected by the server.
@@ -105,12 +120,13 @@ export function useAssessmentActivity(tracking: AssessmentActivityCapability | n
         state.hydrated = true;
         persist(state);
       }
-      while (active() && state.outbox.queue.length) {
+      while (ready() && state.outbox.queue.length) {
         state.outbox = sequenceAssessmentActivityOutbox(state.outbox, state.sequence);
         state.sequence = Math.max(state.sequence, ...state.outbox.queue.map(event => (event.sequence ?? 1) + 1));
         persist(state); // Before the very first send, including assigned sequences.
         const events = state.outbox.queue.slice(0, 25) as AssessmentActivityEvent[];
-        const result = await send.current({ capability: state.outbox.capability.capability, events, accessToken: readAccessToken() });
+        if (!ready()) return false;
+        const result = await send.current(dispatchGuard.bind({ capability: state.outbox.capability.capability, events, accessToken: readAccessToken() }, ready));
         if (!active()) return false;
         if (!result.tracking || !result.recorded) { failed = true; return false; }
         state.outbox = acknowledgeAssessmentActivityOutbox(state.outbox, events);
@@ -123,14 +139,14 @@ export function useAssessmentActivity(tracking: AssessmentActivityCapability | n
       state.inFlight = false;
       const requested = state.requested;
       state.requested = false;
-      if (failed && active()) report(true);
+      if (failed && ready()) report(true);
       // A request arriving as a flush settles must not strand new observations.
-      if (requested && !failed && active() && state.outbox.queue.length) void flushState(state);
+      if (requested && !failed && ready() && state.outbox.queue.length) void flushState(state);
     }
-  }, [discardActor, persist, report]);
+  }, [discardActor, persist, report, dispatchGuard]);
   const flush = useCallback(async () => {
     ownState();
-    if (learnerActivityPreference() !== "allowed") return;
+    if (config.current.paused || learnerActivityPreference() !== "allowed") return;
     const activeActor = config.current.actorKey;
     const pending = pendingAssessmentActivityOutboxes(sessionStore(), activeActor);
     for (const outbox of pending.values) {
@@ -142,7 +158,7 @@ export function useAssessmentActivity(tracking: AssessmentActivityCapability | n
       workers.current.set(key, worker(outbox));
     }
     const results = await Promise.all([...workers.current.values()].map(flushState));
-    if (mounted.current && config.current.actorKey === activeActor && learnerActivityPreference() === "allowed") {
+    if (mounted.current && !config.current.paused && config.current.actorKey === activeActor && learnerActivityPreference() === "allowed") {
       report(Boolean(pending.problem) || results.some(result => !result));
     }
   }, [ownState, flushState, report]);
@@ -174,7 +190,7 @@ export function useAssessmentActivity(tracking: AssessmentActivityCapability | n
         for (const state of workers.current.values()) state.stopped = true;
       });
     };
-  }, [key, sessionId, actorKey, flush]);
+  }, [key, sessionId, actorKey, paused, flush]);
   useEffect(() => {
     const retry = () => { void flush(); };
     window.addEventListener("online", retry);

@@ -1,3 +1,5 @@
+import type { InteractiveRecordResultsInput } from "../shared/interactiveSessions";
+import { commitStudySave, studyReceipt } from "./studySaveReceipts";
 import { and, asc, eq, lte, sql } from "drizzle-orm";
 import { interactiveDailyActivity, interactiveItemProgress } from "../drizzle/schema";
 import { getDb } from "./db";
@@ -85,14 +87,19 @@ export interface ProgressSummary {
   modes: ModeProgress[];
 }
 
-/** Saves a batch of answers. Items must already be validated as belonging to the course. */
-export async function saveResults(learnerKey: string, courseKey: string, results: readonly AnswerResult[], localDate: string, now = new Date()) {
+/** Write only validated items. Bind the receipt to the original submission:
+ * the accepted date and published inventory can change before a retry. */
+export async function saveResults(
+  learnerKey: string, courseKey: string, results: readonly AnswerResult[],
+  localDate: string, now = new Date(),
+  submitted?: Pick<InteractiveRecordResultsInput, "operationId" | "results" | "localDate">,
+) {
   const db = await getDb();
   if (!db) throw new Error("Database unavailable");
-  if (results.length === 0) return { saved: 0 };
   // Each item update is an atomic upsert, including first-ever concurrent answers.
   // Keep the entire batch and its daily counters in one transaction: no partial saves.
-  await db.transaction(async tx => {
+  const write = async (tx: Parameters<Parameters<typeof db.transaction>[0]>[0]) => {
+    if (!results.length) return;
     for (const result of results) {
       const first = nextProgress(null, result.correct, now);
       const nextBox = result.correct ? sql`LEAST(4, ${interactiveItemProgress.box} + 1)` : sql`0`;
@@ -111,7 +118,19 @@ export async function saveResults(learnerKey: string, courseKey: string, results
     const correct = results.filter(r => r.correct).length;
     await tx.insert(interactiveDailyActivity).values({ learnerKey, activityDate: localDate, answered: results.length, correct })
       .onDuplicateKeyUpdate({ set: { answered: sql`${interactiveDailyActivity.answered} + ${results.length}`, correct: sql`${interactiveDailyActivity.correct} + ${correct}` } });
-  });
+  };
+  if (submitted?.operationId) {
+    const receipt = studyReceipt(submitted.operationId, "game", learnerKey, {
+      courseKey, localDate: submitted.localDate, results: submitted.results,
+    });
+    const { resultJson } = await commitStudySave(db, receipt, write, JSON.stringify(results.length));
+    const saved: unknown = resultJson === null ? null : JSON.parse(resultJson);
+    if (typeof saved !== "number" || !Number.isInteger(saved) || saved < 0 || saved > submitted.results.length) {
+      throw new Error("Invalid game save receipt");
+    }
+    return { saved };
+  }
+  if (results.length) await db.transaction(write);
   return { saved: results.length };
 }
 

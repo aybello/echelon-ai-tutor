@@ -56,7 +56,12 @@ test("customer logo motion runs, pauses on hover and resumes without a pause but
   await expect(clone).toHaveAttribute("role", "presentation");
   await expect(clone.locator("a, button, [tabindex]")).toHaveCount(0);
   await page.mouse.move(0, 0);
-  const position = () => original.evaluate(element => element.getBoundingClientRect().left);
+  const position = () => original.evaluateAll(elements => {
+    if (elements.length !== 1) {
+      throw new Error(`Expected one original customer group, found ${elements.length}`);
+    }
+    return elements[0].getBoundingClientRect().left;
+  });
   const initial = await position();
   // A live sample can start just before the 24-second wrap on a busy runner.
   // The per-viewport geometry tests separately prove linear leftward travel.
@@ -307,6 +312,21 @@ test("Jobs and Blog are reachable from the homepage and learning desktop navigat
   await expect(blog).toBeVisible();
   await expect(blog).toHaveAttribute("href", /^#?\/blog$/);
   await page.goto("/#/class1-water");
+  // The first question can exist before ownership/access settles and resets it.
+  // Reuse the identity suite's committed, idle scope + render-turn readiness.
+  await expect.poll(() => page.evaluate(async () => {
+    const ready = () => {
+      const state = window.__echelonPreviewPracticeReady?.();
+      const question = document.querySelector<HTMLElement>('[data-testid="practice-question"]');
+      return state?.ownershipReady && state.initialized && !state.questionStatus && state.questionId !== null
+        && question?.id && question.dataset.questionId === String(state.questionId)
+        ? `${question.id}:${state.questionId}` : null;
+    };
+    const before = ready();
+    if (!before) return false;
+    await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+    return ready() === before;
+  })).toBe(true);
   await page.getByRole("button", {name:"Resources", exact:true}).click();
   for (const {label, href} of [{label:"Jobs", href:/^#?\/jobs$/}, {label:"Blog", href:/^#?\/blog$/}]) {
     const link = page.locator("#echelon-resources-menu").getByRole("link", {name: new RegExp("^" + label + "\\b")});
@@ -761,6 +781,8 @@ test("admin spend editing locks its currency and dates, cancels safely and reset
   await expect(page.getByLabel("Sales period")).toBeEnabled();
   await page.locator(".fi-header").getByRole("button", {name:"USD",exact:true}).click();
   await expect(detail.locator("select")).toHaveValue("");
+  // Currency keys remount FounderPanel, resetting its disclosure to closed.
+  await detail.locator(":scope > summary").click();
   await detail.locator("select").selectOption("US-TX");
   await page.getByLabel("Sales period").selectOption("7");
   await expect(detail.locator("select")).toHaveValue("");

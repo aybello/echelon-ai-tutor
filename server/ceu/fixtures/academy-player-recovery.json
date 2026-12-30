@@ -1,0 +1,305 @@
+[
+  {
+    "line": 2,
+    "count": 5,
+    "sha256": "7590987313807789af20bab8a239f26c72436dfe2b1abbb37310f2ca4191552d",
+    "previous": []
+  },
+  {
+    "line": 129,
+    "count": 8,
+    "sha256": "ea6cbb7f532e0e7ce5985ba7d43e1a6f882fe0a1ab9f47a5ed12bef096748437",
+    "previous": [
+      "  return <CourseWorkspace key={params?.courseKey} courseKey={params?.courseKey ?? \"\"} />;"
+    ]
+  },
+  {
+    "line": 139,
+    "count": 1,
+    "sha256": "bf747890a0754c77052ae32f8db3ce4f87d195c593b5d0d3bd5608bc2f149872",
+    "previous": [
+      "function CourseWorkspace({ courseKey }: { courseKey: string }) {"
+    ]
+  },
+  {
+    "line": 144,
+    "count": 1,
+    "sha256": "4a5d4213251a1fa12156d08f28f8ccc757f35a530e62b33b1b7c5c4e97d3b622",
+    "previous": [
+      "    { enabled: identity.data?.signedIn === true, retry: false, refetchOnWindowFocus: false }"
+    ]
+  },
+  {
+    "line": 161,
+    "count": 3,
+    "sha256": "2cf32af81386ae594a194254c26fd27d0ec542371aac70b6334409166ffa5d84",
+    "previous": [
+      "  const [answers, setAnswers] = useState<Record<string, number>>({});",
+      "  const [flags, setFlags] = useState<number[]>([]);",
+      "  const [examDirty, setExamDirty] = useState(false);",
+      "  const [attemptId, setAttemptId] = useState<string>(() => crypto.randomUUID());"
+    ]
+  },
+  {
+    "line": 168,
+    "count": 5,
+    "sha256": "07a44d99ca1f6e0229f2c1240f27091e68b52ff92aeebf4a5c8afb1354bca941",
+    "previous": [
+      "  const record = recordQuery.data;"
+    ]
+  },
+  {
+    "line": 193,
+    "count": 1,
+    "sha256": "9f4d633b92a57f5e79ab50f324f0a5f319aa9c34e913daa724ce3261b4d602c0",
+    "previous": [
+      "    { enabled: view === \"exam\" && !!record?.assessmentDraft && allModulesComplete && !record.completion, retry: false, refetchOnWindowFocus: false }"
+    ]
+  },
+  {
+    "line": 213,
+    "count": 2,
+    "sha256": "3ffff2f33e9a1610710ac44c4105b7357389c98d623a7be23e1b7db29581411c",
+    "previous": []
+  },
+  {
+    "line": 216,
+    "count": 6,
+    "sha256": "2dec9a72956786d21005a8053d4359f10ea9d773161c5495bc719f6dcbb934ba",
+    "previous": []
+  },
+  {
+    "line": 225,
+    "count": 1,
+    "sha256": "d9afbc41148f5f231ececb473d84dd1135397ebb259d7de0ebcc75677c8a028f",
+    "previous": []
+  },
+  {
+    "line": 234,
+    "count": 2,
+    "sha256": "bc45c4914150e7fd415c7288b1a27294912593f3978d8c6daa762be891daed29",
+    "previous": [
+      "        setAttemptId(next.assessmentDraft!.attemptId);",
+      "        setAnswers({});",
+      "        setCurrentQuestionIndex(0);"
+    ]
+  },
+  {
+    "line": 257,
+    "count": 1,
+    "sha256": "e4ee1c1572304abff99b045d60f94021d209514619c9ee42c21cbf7b761394eb",
+    "previous": [
+      "        setExamDirty(false);"
+    ]
+  },
+  {
+    "line": 268,
+    "count": 9,
+    "sha256": "423f8ff3419379c7a730ef1bb394b47e2feac1d0099afc334767b6321d5623c7",
+    "previous": [
+      "      if (error.data?.code === \"CONFLICT\" && ![\"exam\", \"examDraft\"].includes(variables.action.type)) recordQuery.refetch();"
+    ]
+  },
+  {
+    "line": 286,
+    "count": 1,
+    "sha256": "32891383c6c823d433e48bcbfaeec1c5b6605f76644415d2ce18072fb92b59de",
+    "previous": []
+  },
+  {
+    "line": 294,
+    "count": 1,
+    "sha256": "eb42256ad1e59c6843132d72da35c6ad3afebfdd22cb35970704df04104a5f18",
+    "previous": [
+      "    if (view !== \"certificate\" || !record?.completion || pending || certificateTracked.current || record.audit.some(a => a.action === \"certificateViewed\")) return;"
+    ]
+  },
+  {
+    "line": 297,
+    "count": 1,
+    "sha256": "1a890e99ac6dd8b054141a5df2a2dfe8be9c13eecbbe6e674624b0feb9e60fb7",
+    "previous": [
+      "  }, [view, record, pending, courseKey]);"
+    ]
+  },
+  {
+    "line": 307,
+    "count": 1,
+    "sha256": "a4c3f09fce27701028b6f48c72b2c67236b734ccdffd55bc7849723171a416ec",
+    "previous": [
+      "  }, [view, course]);"
+    ]
+  },
+  {
+    "line": 309,
+    "count": 1,
+    "sha256": "e19ebfcb6a756e8a0145ddfb5ef86827df2514ff210d2255b10a0d0574120180",
+    "previous": [
+      "  useEffect(() => {"
+    ]
+  },
+  {
+    "line": 320,
+    "count": 4,
+    "sha256": "1e090369dd002e6a6c45136e89f2fb864e8f10358c36f8334bce4d732bd731f1",
+    "previous": [
+      "  useEffect(() => {",
+      "    if (!assessment.data || !record?.assessmentDraft) return;",
+      "    setAnswers(",
+      "      Object.fromEntries(",
+      "        assessment.data.flatMap((question, index) => {",
+      "          const answer = record.assessmentDraft?.answers[index];",
+      "          return answer === null || answer === undefined ? [] : [[question.id, answer]];",
+      "        })",
+      "      )",
+      "    );",
+      "    setFlags(record.assessmentDraft.flaggedQuestionIndexes ?? []);",
+      "    setAttemptId(record.assessmentDraft.attemptId);",
+      "    setExamDirty(false);",
+      "  }, [assessment.data, record?.assessmentDraft]);"
+    ]
+  },
+  {
+    "line": 325,
+    "count": 1,
+    "sha256": "df69dce628528dc60d53cfb27694572f45604679e9db843b757b4d3a1b4ba85d",
+    "previous": [
+      "  useEffect(() => {",
+      "    if (!examDirty) return;",
+      "    const warnBeforeUnload = (event: BeforeUnloadEvent) => {",
+      "      event.preventDefault();",
+      "      event.returnValue = \"\";",
+      "    };",
+      "    window.addEventListener(\"beforeunload\", warnBeforeUnload);",
+      "    return () => window.removeEventListener(\"beforeunload\", warnBeforeUnload);",
+      "  }, [examDirty]);"
+    ]
+  },
+  {
+    "line": 365,
+    "count": 20,
+    "sha256": "f4434753db3bb5786c67ffd63409da477d7dcb705b9f4bd908646ed40f52556f",
+    "previous": [
+      "  function saveExam(nextAnswers: Record<string, number>, nextFlags: number[]) {",
+      "    if (!record || !assessment.data || pending) return;"
+    ]
+  },
+  {
+    "line": 387,
+    "count": 1,
+    "sha256": "67d1fea8e44f53b805d77a4a3a2bf3e918e9b9f21dbf4cd8502c79fde6127cf7",
+    "previous": [
+      "      revision: record.revision,"
+    ]
+  },
+  {
+    "line": 390,
+    "count": 3,
+    "sha256": "0cee595facef3aab080e8a2cc028a60ee1022331fa0b7383969e252d36d3341a",
+    "previous": [
+      "        attemptId,",
+      "        answers: assessment.data.map(question => nextAnswers[question.id] ?? null),",
+      "        flaggedQuestionIndexes: nextFlags,"
+    ]
+  },
+  {
+    "line": 397,
+    "count": 5,
+    "sha256": "64dfbc1048ece1609fa3569283853a661b96135e740c0e6488b69a07bb15dbca",
+    "previous": [
+      "  function answerExam(questionId: string, choice: number) {",
+      "    const nextAnswers = { ...answers, [questionId]: choice };",
+      "    setAnswers(nextAnswers);",
+      "    setExamDirty(true);",
+      "    saveExam(nextAnswers, flags);"
+    ]
+  },
+  {
+    "line": 405,
+    "count": 1,
+    "sha256": "0a6fba914f9c38405863866bae3af28f7b91b7a08780a3752ceaf94b43cb71cc",
+    "previous": []
+  },
+  {
+    "line": 409,
+    "count": 15,
+    "sha256": "fff00b0b2743fecc3a5b398530f9915c94d2c5f0fd87a40624391497bc571f51",
+    "previous": [
+      "    setFlags(nextFlags);",
+      "    setExamDirty(true);",
+      "    saveExam(answers, nextFlags);"
+    ]
+  },
+  {
+    "line": 427,
+    "count": 1,
+    "sha256": "0dbf7cbfcc66b7bfcbfdd9ef664f5761474acbc9f55a3d42892d2e742266a17c",
+    "previous": [
+      "    setAnswers({});",
+      "    setFlags([]);",
+      "    setAttemptId(crypto.randomUUID());"
+    ]
+  },
+  {
+    "line": 429,
+    "count": 1,
+    "sha256": "320df93b1f285076ef4c3045fc7e3c36f4f697444220de11e4ed9e7ae110917b",
+    "previous": [
+      "    setSubmittedAttemptId(undefined);",
+      "    setExamDirty(false);"
+    ]
+  },
+  {
+    "line": 454,
+    "count": 9,
+    "sha256": "fb4a990bd9d281dd244459f89c0d73e08724122bfeecad42013c2edbb142fa31",
+    "previous": [
+      "    return !examDirty || window.confirm(\"Your latest final-exam answer has not saved. Leave and discard it?\");"
+    ]
+  },
+  {
+    "line": 469,
+    "count": 13,
+    "sha256": "3862a24501626527331571b34a3baa436b79eb0f45241e9e9712b33ccf1f7481",
+    "previous": [
+      "  if (courseQuery.isLoading) return <div className=\"ceu-loading ops-ceu-loading\">Loading course…</div>;"
+    ]
+  },
+  {
+    "line": 495,
+    "count": 4,
+    "sha256": "2f2e576fed9f82ff1089d46e94554af81b5418378e599daa13d35b78dd3c13f2",
+    "previous": []
+  },
+  {
+    "line": 678,
+    "count": 6,
+    "sha256": "fb63202779503aed2cc9c1b62371d3d90ffb8221288e52c978c9d03ef716433c",
+    "previous": []
+  },
+  {
+    "line": 707,
+    "count": 1,
+    "sha256": "ba2858f76fbcc10d463969d7108fe217ecd9c5eaa25fcd51531e5b583c74ace6",
+    "previous": [
+      "                <div className=\"ceu-question-top\"><span>Choose one answer.</span><button type=\"button\" className={`ceu-flag-button${flags.includes(currentQuestionIndex) ? \" is-flagged\" : \"\"}`} disabled={pending} onClick={() => toggleFlag(currentQuestionIndex)}><Flag size={17} /> {flags.includes(currentQuestionIndex) ? \"Flagged for review\" : \"Flag for review\"}</button></div>"
+    ]
+  },
+  {
+    "line": 709,
+    "count": 1,
+    "sha256": "5194d6b267681899c1c169a1b99c5f2173b8424bd9edebbe22716e6ea21cfde7",
+    "previous": [
+      "                <ChoiceList question={question} value={answers[question.id]} disabled={pending} onChange={choice => answerExam(question.id, choice)} />"
+    ]
+  },
+  {
+    "line": 711,
+    "count": 13,
+    "sha256": "e7eb85abe5787dedd33186f920dd55b141d80c56e16eb8dea7ad6d253e2e5499",
+    "previous": [
+      "              {examDirty && <p className=\"ceu-exam-save-warning\" role=\"alert\">Your latest change has not saved. <button type=\"button\" onClick={() => saveExam(answers, flags)} disabled={pending}>Retry save</button></p>}",
+      "              <footer className=\"ceu-exam-footer\"><button type=\"button\" className=\"ceu-back-button\" disabled={pending || currentQuestionIndex === 0} onClick={() => setCurrentQuestionIndex(index => index - 1)}><ArrowLeft size={18} /> Previous</button>{currentQuestionIndex === assessmentQuestions.length - 1 ? <button type=\"button\" className=\"ceu-primary-button\" disabled={pending || examDirty || !assessmentQuestions.every(item => answers[item.id] !== undefined)} onClick={() => { if (window.confirm(\"Submit your final exam? You can review your results after submission.\")) save.mutate({ courseKey, revision: record!.revision, action: { type: \"exam\", attemptId, answers: assessmentQuestions.map(item => answers[item.id]), } }); }}>Submit exam</button> : <button type=\"button\" className=\"ceu-primary-button\" disabled={pending} onClick={() => setCurrentQuestionIndex(index => index + 1)}>Next question <ArrowRight size={18} /></button>}</footer>"
+    ]
+  }
+]

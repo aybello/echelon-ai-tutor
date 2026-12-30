@@ -14,7 +14,8 @@ describe("study-note delivery", () => {
       quizShell.indexOf("const toggleBookmarkMutation"),
     );
 
-    expect(notesEffect).toContain("}, [currentPath, moduleOverviews, selectedModule]);");
+    expect(notesEffect).toContain('if (linkedNotes && notesReady && !notes.open) openStudyNotes(selectedModule, "link");');
+    expect(notesEffect).toContain("}, [currentPath, linkedNotes, notesReady]);");
     expect(notesEffect).not.toContain("Study notes are being prepared for this course.");
   });
 });

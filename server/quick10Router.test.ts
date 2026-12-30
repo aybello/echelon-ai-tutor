@@ -32,7 +32,7 @@ const bankRows = Array.from({ length: 60 }, (_, i) => ({
 }));
 
 /** A tiny stand-in for the database: each table returns the rows it was given. */
-function fakeDb(rowsByTable: Map<unknown, unknown[]>) {
+function fakeDb(rowsByTable: Map<unknown, unknown[]>, roundAttempts?: unknown[]) {
   return {
     select: (fields?: Record<string, unknown>) => ({
       from: (table: unknown) => {
@@ -41,6 +41,7 @@ function fakeDb(rowsByTable: Map<unknown, unknown[]>) {
         // A review read must select its own private comparison fields. Returning
         // every column here would mask a query that forgot the prompt or options.
         chain.then = (resolve: (v: unknown) => unknown) => {
+          if (roundAttempts && table === questionAttempts && fields?.correct && !fields.createdAt) return resolve(roundAttempts);
           const rows = rowsByTable.get(table) ?? [];
           if (table !== questions || !fields) return resolve(rows);
           return resolve(rows.map(row => Object.fromEntries(Object.entries(row as Record<string, unknown>)
@@ -301,5 +302,61 @@ describe("quick10.answer", () => {
   it("rejects an out-of-range answer or a malformed session id", async () => {
     await expect(caller().answer({ ...payload, selectedIndex: 4 })).rejects.toThrow();
     await expect(caller().answer({ ...payload, sessionId: "not-a-uuid" })).rejects.toThrow();
+  });
+});
+
+describe("Quick 10 resumption", () => {
+  const input = {
+    courseKey: "class1-water",
+    resume: {
+      locked: false, sessionId: "11111111-1111-4111-8111-111111111111",
+      questionIds: [8, 5, 4, 1, 7, 9, 2, 3, 10, 6],
+    },
+  };
+  const saved = [attemptRow(8, "yes", 2), attemptRow(5, "no", 1)];
+  function history(attempts = saved, round = saved) {
+    vi.mocked(getDb).mockResolvedValue(fakeDb(
+      new Map<unknown, unknown[]>([[questions, bankRows], [questionAttempts, attempts]]), round,
+    ) as never);
+  }
+  it.each([false, true])("issues a new receipt for only the unanswered suffix (first-try = %s)", async firstAttemptsOnly => {
+    history();
+    const result = await caller().start({ ...input, firstAttemptsOnly });
+    expect(result.progress).toEqual({ answered: 2, correct: 1 });
+    expect(result.questions.map(q => q.id)).toEqual(input.resume.questionIds.slice(2));
+    expect(issuePracticeReceipt).toHaveBeenCalledWith("class1-water", input.resume.questionIds.slice(2), "owner-1", false, expect.anything());
+    expect(JSON.stringify(result)).not.toMatch(/SECRET|correctIndex|explanation|selectedIndex/);
+    expect(quizRouter.createCaller).not.toHaveBeenCalled();
+  });
+  it("rejects a stale first-try order when another session has answered the next item", async () => {
+    history([...saved, attemptRow(4, "no", 0)]);
+    const result = await caller().start({ ...input, firstAttemptsOnly: true });
+    expect(result.progress).toBeNull();
+    expect(result.questions.every(q => ![4, 5, 8].includes(q.id))).toBe(true);
+  });
+  it("falls back to the preview after an entitlement change", async () => {
+    history();
+    vi.mocked(resolveAccessForRequest).mockResolvedValue(false);
+    const result = await caller().start(input);
+    const preview = buildPreviewSample(previewRowsForBank(bankRows, "class1-water"), FREE_TRIAL_LIMIT, "practice", 0);
+    expect(result.progress).toBeNull();
+    expect(result.locked).toBe(true);
+    expect(result.questions.every(q => preview.some(row => row.questionNum === q.id))).toBe(true);
+  });
+  it("requires a verified account and a matching prefix of saved answers", async () => {
+    history(saved, []);
+    expect((await caller().start(input)).progress).toBeNull();
+    history(saved, [...saved].reverse());
+    expect((await caller().start(input)).progress).toBeNull();
+    history();
+    vi.mocked(resolveLearningIdentity).mockResolvedValue({ userId: null, studentEmail: null } as never);
+    expect((await caller().start(input)).progress).toBeNull();
+  });
+  it.each([[8, 5, 8], [8, 5, 999999]])("ignores an invalid saved order %j", async (...questionIds) => {
+    history();
+    const result = await caller().start({ ...input, resume: { ...input.resume, questionIds } });
+    expect(result.progress).toBeNull();
+    expect(result.questions).toHaveLength(10);
+    expect(result.questions.every(q => q.id <= bankRows.length)).toBe(true);
   });
 });

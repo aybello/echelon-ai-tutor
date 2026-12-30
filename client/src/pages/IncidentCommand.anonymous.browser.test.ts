@@ -338,6 +338,7 @@ it.each(ALL_SCENARIOS.map(scenario => ({ title: scenario.title, scenario })))(
         const attempts = calls.filter(call => call.path === reviewPath);
         expect(attempts).toHaveLength(keyboard ? 2 : 1);
         expect(attempts[0].input).toMatchObject({
+          runId: expect.stringMatching(/^[0-9a-f-]{36}$/),
           scenarioId: scenario.id,
           decisions,
           elapsedSeconds: expect.any(Number),

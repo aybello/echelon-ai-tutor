@@ -170,14 +170,15 @@ type LearnerState = {
   oldRelease?: boolean; missingLessons?: boolean;
 };
 
-async function learnerFixture(run: (p: Page, open: (url: string) => Promise<void>, state: LearnerState) => Promise<void>) {
+async function learnerFixture(run: (p: Page, open: (url: string, target?: Page) => Promise<void>, state: LearnerState) => Promise<void>) {
   grants = [];
   const state: LearnerState = { studentEmail: null, calls: [], offline: false, attempts: [], reports: [] };
-  const page = await browser.newPage({ viewport: { width: 360, height: 780 } });
-  page.setDefaultTimeout(6000);
+  const context = await browser.newContext({ viewport: { width: 360, height: 780 } });
+  context.setDefaultTimeout(6000);
+  const page = await context.newPage();
   const errors: string[] = [];
   page.on("pageerror", e => errors.push(e.message));
-  await page.exposeFunction("reviewRpc", async (method: string, input: unknown) => {
+  await context.exposeFunction("reviewRpc", async (method: string, input: unknown) => {
     state.calls.push(method);
     if (state.offline) throw new Error("test offline");
     // Verify which signed review is sent, without invoking a tutor provider.
@@ -201,18 +202,18 @@ async function learnerFixture(run: (p: Page, open: (url: string) => Promise<void
     } catch (error) { return { failure: (error as { code?: string }).code }; }
   });
   const origin = "https://course.example.test";
-  await page.route("**/*", r => r.request().isNavigationRequest() && r.request().url().startsWith(origin + "/us/wastewater/")
+  await context.route("**/*", r => r.request().isNavigationRequest() && r.request().url().startsWith(origin + "/us/wastewater/")
     ? r.fulfill({ contentType: "text/html", body: '<!doctype html><meta name="viewport" content="width=device-width"><div id="root"></div>' })
     : r.abort());
-  const open = async (url: string) => {
-    await page.goto(origin + url);
-    await page.addStyleTag({ content: "body{margin:0}*{box-sizing:border-box}" + css });
-    await page.addScriptTag({ content: script });
+  const open = async (url: string, target = page) => {
+    await target.goto(origin + url);
+    await target.addStyleTag({ content: "body{margin:0}*{box-sizing:border-box}" + css });
+    await target.addScriptTag({ content: script });
   };
   try {
     await run(page, open, state);
     expect(errors).toEqual([]);
-  } finally { await page.close(); }
+  } finally { await context.close(); }
 }
 
 it("offers exactly the 35 supported editions without opening any paid packet on the picker", async () => {
@@ -1019,3 +1020,137 @@ it("keeps New Hampshire matching, math and essays separate from the signed treat
     expect(await toggle.count()).toBe(0);
   });
 }, 30000);
+
+it("rechecks access before returning to the same signed Quick 10, grade and focus", async () => {
+  await learnerFixture(async (page, open, state) => {
+    grants = ["us-ww-treatment"];
+    state.studentEmail = "round@example.test";
+    const route = wastewaterStudyHref("treatment", "NY") + "&tab=practice&grade=2A";
+    const button = (name: string) => page.getByRole("button", { name, exact: true });
+    const focus = page.getByRole("combobox", { name: "Practice focus" });
+    const question = page.getByTestId("practice-question");
+    const position = page.getByRole("heading", { name: "Question 2 of 10", exact: true });
+    const changeVisibility = (hidden: boolean) => page.evaluate(hidden => {
+      Object.defineProperty(document, "hidden", { value: hidden, configurable: true });
+      document.dispatchEvent(new Event("visibilitychange"));
+    }, hidden);
+    await open(route);
+    await focus.waitFor();
+    const section = await focus.locator("option").evaluateAll(rows => rows.map(row => row as HTMLOptionElement)
+      .find(row => /^\d+$/.test(row.value) && Number(row.textContent?.match(/\((\d+)\)$/)?.[1]) >= 10)?.value);
+    expect(section).toBeDefined();
+    await focus.selectOption(section!);
+    await page.locator(".suite-practice .practice-options summary").click();
+    await page.locator(".qs-mode-card").filter({ hasText: "Quick 10" }).click();
+    await page.getByRole("heading", { name: "Question 1 of 10", exact: true }).waitFor();
+    await page.getByRole("radio").first().check();
+    await button("Confirm Answer").click();
+    await button("Next Question").click();
+    await position.waitFor();
+    const prompt = await question.innerText();
+    await page.getByRole("radio").last().check();
+    const grade = page.getByRole("combobox", { name: "New York practice grade" });
+    await grade.selectOption("3A");
+    expect(await focus.inputValue()).toBe("all");
+    expect(await position.count()).toBe(0);
+    expect(await page.getByRole("radio").last().isChecked()).toBe(false);
+    await grade.selectOption("2A");
+    await position.waitFor();
+    expect(await focus.inputValue()).toBe(section);
+    expect(await question.innerText()).toBe(prompt);
+    expect(await page.getByRole("radio").last().isChecked()).toBe(true);
+    const opens = () => state.calls.filter(action => action === "open").length;
+    const count = opens();
+    await changeVisibility(true);
+    expect(await question.count()).toBe(0);
+    await changeVisibility(false);
+    await position.waitFor();
+    expect(opens()).toBeGreaterThan(count);
+    expect(await focus.inputValue()).toBe(section);
+    expect(await question.innerText()).toBe(prompt);
+    expect(await page.getByRole("radio").last().isChecked()).toBe(true);
+    await open(route);
+    await position.waitFor();
+    expect(await question.innerText()).toBe(prompt);
+    expect(await focus.inputValue()).toBe(section);
+    expect(await page.getByRole("radio").last().isChecked()).toBe(true);
+    await changeVisibility(true);
+    state.studentEmail = "different@example.test";
+    await changeVisibility(false);
+    await question.waitFor();
+    expect(await position.count()).toBe(0);
+    expect(await focus.inputValue()).toBe("all");
+    expect(await page.getByRole("radio").last().isChecked()).toBe(false);
+    await changeVisibility(true);
+    state.studentEmail = "round@example.test";
+    grants = [];
+    await changeVisibility(false);
+    await page.getByRole("heading", { name: "Check your Study Pass" }).waitFor();
+    expect(await question.count()).toBe(0);
+    expect(state.calls.filter(action => action === "practiceAnswer")).toHaveLength(1);
+    expect(state.calls).not.toContain("start");
+  });
+}, 20000);
+
+it("keeps a tab's Quick 10 when a second tab changes chapter and grades the same item differently", async () => {
+  await learnerFixture(async (page, open, state) => {
+    grants = ["us-ww-treatment"];
+    state.studentEmail = "parallel@example.test";
+    const route = wastewaterStudyHref("treatment", "NY") + "&tab=practice";
+    const button = (p: Page, name: string) => p.getByRole("button", { name, exact: true });
+    const question = page.getByTestId("practice-question");
+    const position = page.getByRole("heading", { name: "Question 2 of 10", exact: true });
+    await open(route);
+    await button(page, "Quick 10").click();
+    const first = await question.innerText();
+    await page.getByRole("radio").first().check();
+    await button(page, "Confirm Answer").click();
+    await button(page, "AI Tutor").waitFor();
+    const correct = await page.locator(".qs-option").evaluateAll(options => options.findIndex(option => option.getAttribute("data-result") === "correct"));
+    expect(correct).toBeGreaterThanOrEqual(0);
+    await button(page, "Next Question").click();
+    await position.waitFor();
+    const second = await question.innerText();
+    await page.getByRole("radio").last().check();
+
+    const other = await page.context().newPage();
+    const errors: string[] = [];
+    other.on("pageerror", error => errors.push(error.message));
+    // Set the shared standard cursor to the item already graded in the first
+    // tab so the second tab can explicitly practise it with a different answer.
+    const slot = await page.evaluate(() => {
+      const key = Object.keys(localStorage).find(k => k.startsWith("echelon.study:us-ww-ny-treatment:"))!;
+      const saved = JSON.parse(localStorage.getItem(key)!);
+      localStorage.setItem(key, JSON.stringify({ ...saved, pid: saved.seen[0] }));
+      return key;
+    });
+    await open(route, other);
+    expect(await other.getByTestId("practice-question").innerText()).toBe(first);
+    await other.getByRole("radio").nth(correct === 0 ? 1 : correct).check();
+    await button(other, "Confirm Answer").click();
+    await button(other, "AI Tutor").waitFor();
+    await other.locator(".suite-practice .practice-options summary").click();
+    await other.getByLabel("Module", { exact: true }).selectOption("2");
+    const shared = () => other.evaluate(key => localStorage.getItem(key)!, slot);
+    const latest = await shared();
+    const stored = JSON.parse(latest);
+    expect(stored.practiceModule).toBe("2");
+    expect(stored.grades[stored.seen[0]]).toBe(correct !== 0);
+    await page.bringToFront();
+    await open(route);
+    await position.waitFor();
+    await page.getByText(/Another tab updated this course/).waitFor();
+    expect(await question.innerText()).toBe(second);
+    expect(await page.getByRole("radio").last().isChecked()).toBe(true);
+    await button(page, "Confirm Answer").click();
+    await button(page, "Next Question").click();
+    await page.getByRole("heading", { name: "Question 3 of 10", exact: true }).waitFor();
+    expect(await shared()).toBe(latest);
+    await open(route);
+    await page.getByRole("heading", { name: "Question 3 of 10", exact: true }).waitFor();
+    expect(await shared()).toBe(latest);
+    expect(state.calls.filter(action => action === "practiceAnswer")).toHaveLength(3);
+    expect(state.attempts).toHaveLength(0);
+    expect(errors).toEqual([]);
+  });
+}, 20000);

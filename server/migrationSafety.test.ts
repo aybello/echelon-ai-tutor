@@ -326,6 +326,15 @@ describe("forward-only migration safety", () => {
         standaloneApply: { tables: ["mock_handoffs"] },
         verifierAllowMissingTables: ["mock_handoffs"],
       }),
+      expect.objectContaining({
+        version: 96,
+        tag: "0096_study_save_receipts",
+        file: "drizzle/0096_study_save_receipts.sql",
+        sha256: "91ceb26156121d01f29f4e801360299c1b8d36d55934920eb9aaffcab0176dc4",
+        proposedOnly: true,
+        standaloneApply: { tables: ["study_save_receipts"] },
+        verifierAllowMissingTables: ["study_save_receipts"],
+      }),
     ]);
     const baseline = await loadSchemaContract(manifest.baseline.contract);
     const baselineRaw = await readFile(
@@ -1076,7 +1085,7 @@ describe("forward-only migration safety", () => {
 
     expect(
       planForwardMigrations(manifest, rows).map(migration => migration.version)
-    ).toEqual([59, 60, 61, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95]);
+    ).toEqual([59, 60, 61, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96]);
   });
 });
 

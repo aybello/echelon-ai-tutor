@@ -1,3 +1,4 @@
+import { newStudySaveId } from "@/lib/studySaveId";
 import { createGameReporter, gameAnalyticsVisitor } from "@/lib/gameAnalytics";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
@@ -23,6 +24,7 @@ import {
   interactiveProgressResponseSchema,
   interactiveSessionResponseSchema,
   type InteractiveDifficulty,
+  type InteractiveRecordResultsInput,
 } from "@shared/interactiveSessions";
 import { withUSStudyContext } from "@shared/usStudyContext";
 import SiteHomeLink from "@/components/SiteHomeLink";
@@ -68,6 +70,23 @@ function isIdentityStorageHint(event: StorageEvent): boolean {
 }
 
 class PracticeVersionMismatch extends Error {}
+
+// A save can finish after the learner has gone Back. Retain failures in this
+// tab only, including their original operation IDs. Never put answers on disk.
+const failedBatches = new Set<InteractiveRecordResultsInput>();
+// A valid acknowledgment may exclude retired items. The stored count is
+// final for the operation, so explain the omission instead of retrying forever.
+const excludedResults = new Map<string, number>();
+const saveKey = (courseKey: string, owner?: string) => JSON.stringify([courseKey, owner]);
+const saveListeners = new Set<() => void>();
+function watchSaveNotices(listener: () => void) {
+  saveListeners.add(listener);
+  return () => { saveListeners.delete(listener); };
+}
+function rememberFailure(batch: InteractiveRecordResultsInput) {
+  failedBatches.add(batch);
+  for (const listener of saveListeners) listener();
+}
 
 type PracticeSelection = { family: "classic"; mode: DrillMode } | { family: "deep"; mode: DeepGameMode };
 const PRACTICE_GROUPS = [
@@ -124,10 +143,10 @@ function CoursePractice({ course }: { course: CourseEntry }) {
   const [replay, setReplay] = useState(false);
   const [savedTick, setSavedTick] = useState(0);
   const pendingResults = useRef<DrillResult[]>([]);
+  const pendingOwner = useRef<string | undefined>(undefined);
   const identityGeneration = useRef(0);
   const saveIdentity = useRef<string | undefined>(undefined);
   const inFlightSaves = useRef(0);
-  const failedSave = useRef(false);
   const [saveState, setSaveState] = useState<"ready" | "pending" | "saved" | "unsaved">("ready");
   const flushTimer = useRef<number | undefined>(undefined);
   const [chooserOpen, setChooserOpen] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 700px)").matches);
@@ -233,41 +252,89 @@ function CoursePractice({ course }: { course: CourseEntry }) {
   const progress = tokenMatches && !authBusy && online && !progressQuery.isError && progressQuery.fetchStatus === "idle" &&
     progressQuery.data?.stored && progressQuery.data.identityToken ? progressQuery.data : undefined;
   saveIdentity.current = progress?.identityToken;
-  const flushResults = useCallback(() => {
-    window.clearTimeout(flushTimer.current);
-    flushTimer.current = undefined;
-    const results = pendingResults.current.splice(0);
-    if (!results.length) return;
+  const hasFailedBatch = useSyncExternalStore(watchSaveNotices, () =>
+    !!progress?.identityToken && Array.from(failedBatches).some(batch =>
+      batch.courseKey === course.courseKey && batch.expectedIdentity === progress.identityToken
+    ), () => false);
+  const noticeKey = saveKey(course.courseKey, progress?.identityToken);
+  const excluded = useSyncExternalStore(watchSaveNotices,
+    () => excludedResults.get(noticeKey) ?? 0, () => 0);
+  const sendBatch = useCallback((batch: InteractiveRecordResultsInput) => {
     const generation = identityGeneration.current;
-    const expectedIdentity = saveIdentity.current;
-    if (!expectedIdentity) { failedSave.current = true; setSaveState("unsaved"); return; }
     inFlightSaves.current++;
     setSaveState("pending");
-    // Do not retry ambiguous transport failures: the server may already have committed.
-    // Instead keep the UI explicitly unsaved for this identity generation.
-    void transport.current.interactive.recordResults.mutate({
+    void transport.current.interactive.recordResults.mutate(batch).then(ack => {
+      if (!ack.stored || ack.saved + ack.ignored !== batch.results.length) {
+        rememberFailure(batch);
+        return;
+      }
+      if (ack.ignored) {
+        const key = saveKey(batch.courseKey, batch.expectedIdentity);
+        excludedResults.set(key, (excludedResults.get(key) ?? 0) + ack.ignored);
+        for (const listener of saveListeners) listener();
+      }
+      if (generation === identityGeneration.current) setSavedTick(value => value + 1);
+    }).catch(() => rememberFailure(batch)).finally(() => {
+      if (generation !== identityGeneration.current) return;
+      inFlightSaves.current--;
+      setSaveState(inFlightSaves.current || pendingResults.current.length ? "pending" : "saved");
+    });
+  }, []);
+  const takeBatch = useCallback((): InteractiveRecordResultsInput | undefined => {
+    window.clearTimeout(flushTimer.current);
+    flushTimer.current = undefined;
+    const expectedIdentity = pendingOwner.current;
+    const results = pendingResults.current.splice(0);
+    pendingOwner.current = undefined;
+    if (!results.length || !expectedIdentity) return;
+    // The server compares this original binding with the current session.
+    // Taking the queue synchronously makes hide + Back + cleanup one send.
+    return {
+      operationId: newStudySaveId(),
       courseKey: course.courseKey, expectedIdentity,
       results: results.map(({ exampleId, mode: resultMode, correct }) => ({ itemId: exampleId, mode: resultMode, correct })),
       localDate: localDateString(),
-    }).then(ack => {
-      if (generation !== identityGeneration.current) return;
-      if (!ack.stored || ack.saved !== results.length || ack.ignored !== 0) failedSave.current = true;
-      else setSavedTick(value => value + 1);
-    }).catch(() => {
-      if (generation === identityGeneration.current) failedSave.current = true;
-    }).finally(() => {
-      if (generation !== identityGeneration.current) return;
-      inFlightSaves.current--;
-      setSaveState(failedSave.current ? "unsaved" : inFlightSaves.current || pendingResults.current.length ? "pending" : "saved");
-    });
+    };
   }, [course.courseKey]);
+  const flushResults = useCallback(() => {
+    const batch = takeBatch();
+    if (!batch) return;
+    // A hide or route change can interrupt revalidation. Only send for
+    // a confirmed owner, otherwise offer a retry when they return.
+    if (saveIdentity.current === batch.expectedIdentity) sendBatch(batch);
+    else rememberFailure(batch);
+  }, [takeBatch, sendBatch]);
+  const holdResults = useCallback(() => {
+    const batch = takeBatch();
+    if (batch) rememberFailure(batch);
+  }, [takeBatch]);
+  const retryResults = () => {
+    if (!saveIdentity.current) return;
+    for (const batch of failedBatches) {
+      if (batch.courseKey !== course.courseKey || batch.expectedIdentity !== saveIdentity.current) continue;
+      failedBatches.delete(batch);
+      sendBatch(batch);
+    }
+    for (const listener of saveListeners) listener();
+  };
+  // A revalidation temporarily hides progress. Hold the queue until the
+  // refreshed binding settles, then flush only for the same learner.
+  useEffect(() => {
+    if (!progressQuery.isSuccess || progressQuery.isFetching || authBusy || !tokenMatches || !online) return;
+    const owner = progress?.identityToken;
+    if (!pendingOwner.current) return;
+    if (pendingOwner.current !== owner) holdResults();
+    else if (flushTimer.current === undefined) flushResults();
+  }, [progress, progressQuery.isSuccess, progressQuery.isFetching, authBusy, tokenMatches, online, holdResults, flushResults]);
   const recordResult = useCallback((result: DrillResult) => {
     if (!saveIdentity.current) { setSaveState("unsaved"); return; }
+    if (pendingOwner.current && pendingOwner.current !== saveIdentity.current) holdResults();
+    pendingOwner.current = saveIdentity.current;
     pendingResults.current.push(result);
     setSaveState("pending");
     if (pendingResults.current.length >= 5) flushResults();
     else if (flushTimer.current === undefined) flushTimer.current = window.setTimeout(flushResults, 4000);
-  }, [flushResults]);
+  }, [flushResults, holdResults]);
   useEffect(() => {
     const onHide = () => { if (document.visibilityState === "hidden") flushResults(); };
     document.addEventListener("visibilitychange", onHide);
@@ -275,26 +342,24 @@ function CoursePractice({ course }: { course: CourseEntry }) {
     return () => {
       document.removeEventListener("visibilitychange", onHide);
       window.removeEventListener("pagehide", flushResults);
-      window.clearTimeout(flushTimer.current);
-      pendingResults.current = [];
+      flushResults();
       identityGeneration.current++;
     };
   }, [flushResults]);
-  const saveNote = !progress || saveState === "unsaved" ? "Progress not saved" :
-    saveState === "pending" ? "Saving progress…" : saveState === "saved" ? "Progress saved" : "Ready to save results";
+  const saveNote = !progress || hasFailedBatch || saveState === "unsaved" ? "Progress not saved" :
+    saveState === "pending" ? "Saving progress…" : excluded ? "Some results were excluded" :
+    saveState === "saved" ? "Progress saved" : "Ready to save results";
 
   const refreshQueries = useCallback(() => {
     // Gate synchronously before cancellation or a fast/late transport completion.
     // Both query identities change even when a cookie sign-in keeps the same token.
     focusNextRound.current = false;
-    // Discard the old identity's queue BEFORE any new identity can render or write.
+    // Pause the timer until progress confirms which learner returned.
     identityGeneration.current++;
     saveIdentity.current = undefined;
     window.clearTimeout(flushTimer.current);
     flushTimer.current = undefined;
-    pendingResults.current = [];
     inFlightSaves.current = 0;
-    failedSave.current = false;
     setSaveState("ready");
     const obsolete = new Set(queryClient.getQueryCache().findAll({ queryKey: prefix }));
     flushSync(() => setAuthority(previous => ({ accessToken: readAccessToken(), revision: previous.revision + 1 })));
@@ -483,6 +548,15 @@ function CoursePractice({ course }: { course: CourseEntry }) {
             : progress.dueCount > 0 && <button type="button" className="interactive-drill__secondary" onClick={() => changeSession(() => setReplay(true))}>Review missed</button>}
         </div>}
         {selection.family === "classic" && catalog?.locked && <p className="course-interactive__preview">You’re practising with the available free preview. Course access determines which activities are available.</p>}
+        {hasFailedBatch && <button type="button" onClick={retryResults}>Retry saving results</button>}
+        {excluded > 0 && <p role="status" className="course-interactive__inventory">
+          {excluded === 1 ? "1 result was" : `${excluded} results were`} excluded because the activity was unavailable when saving.{" "}
+          <button type="button" onClick={() => {
+            excludedResults.delete(noticeKey);
+            setSaveState(previous => previous === "saved" ? "ready" : previous);
+            for (const listener of saveListeners) listener();
+          }}>Dismiss</button>
+        </p>}
         {session && <p className="course-interactive__inventory">{session.examples.length} in this round · {session.totalAvailableCount} available with these filters · {replay && progress ? "replaying items due for review · " : ""}{saveNote}</p>}
         {selection.family === "deep" && deep.session && <p className="course-interactive__inventory">{deep.session.tasks.length} {deep.session.mode === "exam-escape-room" ? "stages in this mission" : "activities in this round"}. In-session practice score only; these games do not add to saved six-game progress, streaks or due review. Leaving or refreshing resets this run.</p>}
         {selectedSession?.activityTracking?.tracking && <p className="course-interactive__inventory" role="status">Optional learning activity records choices, retries and explanations shown, not verified scores or reading time. Anonymous play remains unnamed.</p>}
@@ -510,7 +584,7 @@ function CoursePractice({ course }: { course: CourseEntry }) {
             <option value="off">Off</option>{[30, 60, 90].map(seconds => <option key={seconds} value={seconds}>{seconds} seconds</option>)}
           </select>{!locked && mode !== "rapid-swipe" && <small>Rapid Swipe only</small>}</label>
         </fieldset>
-        <p id="course-session-settings-note" className="course-interactive__settings-note">{catalog?.locked ? "Free preview: one fixed example per mode. Round settings require course access." : "Available settings apply immediately. Rounds use only published activities, so smaller banks may contain fewer than your selected size."}{" "}{saveNote}{saveState === "unsaved" ? ". Some answers could not be confirmed saved; they will not be retried automatically." : "."}</p>
+        <p id="course-session-settings-note" className="course-interactive__settings-note">{catalog?.locked ? "Free preview: one fixed example per mode. Round settings require course access." : "Available settings apply immediately. Rounds use only published activities, so smaller banks may contain fewer than your selected size."}{" "}{saveNote}{hasFailedBatch || saveState === "unsaved" ? ". Some answers could not be confirmed saved; they will not be retried automatically." : "."}</p>
         </details>}
       </div>
     </div>

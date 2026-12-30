@@ -40,7 +40,7 @@ beforeAll(async () => {
   browser = await chromium.launch({ headless: true });
 }, 30000);
 afterAll(async () => { await browser?.close(); });
-async function setup(loseAck = false) {
+async function setup(loseAck = false, waitForAttempt?: (attempt: number) => Promise<void> | undefined) {
   const context = await browser.newContext();
   const page = await context.newPage();
   const calls: Record<string, unknown>[] = [];
@@ -49,7 +49,9 @@ async function setup(loseAck = false) {
     if (url === "https://practice.invalid/") return route.fulfill({ contentType: "text/html", body: '<div id="root"></div>' });
     if (url === "https://practice.invalid/attempt") {
       calls.push(JSON.parse(route.request().postData()!));
-      if (loseAck && calls.length === 1) return route.abort("failed");
+      const attempt = calls.length;
+      await waitForAttempt?.(attempt);
+      if (loseAck && attempt === 1) return route.abort("failed");
       return route.fulfill({ contentType: "application/json", body: '{"success":true,"correct":true}' });
     }
     return route.abort("blockedbyclient");
@@ -59,6 +61,82 @@ async function setup(loseAck = false) {
   return { page, calls };
 }
 describe("practice recovery component in an offline intercepted browser", () => {
+  it("keeps an in-flight save durable without offering retry or dismissal until the response is lost", async () => {
+    let release!: () => void;
+    const held = new Promise<void>(resolve => { release = resolve; });
+    const { page, calls } = await setup(true, attempt => attempt === 1 ? held : undefined);
+    try {
+      const retry = page.getByRole("button", { name: "Retry pending answer", exact: true });
+      await page.locator("#answer").click();
+      await page.getByText("Saving answer…", { exact: true }).waitFor();
+      await expect.poll(() => calls.length).toBe(1);
+      expect(await page.evaluate(() => (window as any).pending())).toHaveLength(1);
+      expect(await retry.count()).toBe(0);
+      expect(await page.getByRole("button", { name: /Dismiss local warning/ }).count()).toBe(0);
+      expect(await page.getByText(/answer save awaiting confirmation/).count()).toBe(0);
+      release();
+      await page.getByText(/Save not confirmed/).first().waitFor();
+      await retry.click();
+      await page.getByText("Answer confirmed saved to your course history.", { exact: true }).waitFor();
+      expect(calls).toHaveLength(2);
+      expect(calls[1]).toEqual(calls[0]);
+      expect(await page.evaluate(() => (window as any).pending())).toEqual([]);
+    } finally {
+      release();
+      await page.context().close();
+    }
+  });
+  it("allows recovery of a failed answer while a different answer is still saving", async () => {
+    let release!: () => void;
+    const held = new Promise<void>(resolve => { release = resolve; });
+    const { page, calls } = await setup(true, attempt => attempt === 2 ? held : undefined);
+    try {
+      await page.locator("#answer").click();
+      await page.getByText(/Save not confirmed/).first().waitFor();
+      await page.locator("#answer").click();
+      await page.getByText("Saving answer…", { exact: true }).waitFor();
+      await expect.poll(() => calls.length).toBe(2);
+      expect(await page.evaluate(() => (window as any).pending())).toHaveLength(2);
+      const retry = page.getByRole("button", { name: "Retry pending answer", exact: true });
+      expect(await retry.count()).toBe(1);
+      await retry.click();
+      await page.getByText("Answer confirmed saved to your course history.", { exact: true }).waitFor();
+      expect(calls[2]).toEqual(calls[0]);
+      expect(await retry.count()).toBe(0);
+      expect(await page.evaluate(() => (window as any).pending())).toMatchObject([{ operationId: calls[1].operationId }]);
+      release();
+      await page.getByText("Answer saved to your course history.", { exact: true }).waitFor();
+      expect(calls).toHaveLength(3);
+      expect(await page.evaluate(() => (window as any).pending())).toEqual([]);
+    } finally {
+      release();
+      await page.context().close();
+    }
+  });
+  it("keeps the original answer available for manual retry after reloading mid-save", async () => {
+    let release!: () => void;
+    const held = new Promise<void>(resolve => { release = resolve; });
+    const { page, calls } = await setup(true, attempt => attempt === 1 ? held : undefined);
+    try {
+      await page.locator("#answer").click();
+      await page.getByText("Saving answer…", { exact: true }).waitFor();
+      await expect.poll(() => calls.length).toBe(1);
+      await page.reload();
+      release();
+      await page.addScriptTag({ content: script });
+      const retry = page.getByRole("button", { name: "Retry pending answer", exact: true });
+      await retry.waitFor();
+      expect(calls).toHaveLength(1);
+      await retry.click();
+      await page.getByText("Answer confirmed saved to your course history.", { exact: true }).waitFor();
+      expect(calls).toHaveLength(2);
+      expect(calls[1]).toEqual(calls[0]);
+      expect(await page.evaluate(() => (window as any).pending())).toEqual([]);
+    } finally {
+      release();
+      await page.context().close();
+    }
+  });
   it("initial HTTP and explicit retry use the exact same UUID/input after lost ack", async () => {
     const { page, calls } = await setup(true);
     await page.locator("#answer").click();

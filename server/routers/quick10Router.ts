@@ -71,6 +71,11 @@ export const quick10Router = router({
       accessToken: z.string().max(8192).optional(),
       questionCount: z.union([z.literal(1), z.literal(10)]).default(10),
       firstAttemptsOnly: z.boolean().optional(),
+      resume: z.object({
+        sessionId: z.string().uuid(),
+        questionIds: z.array(z.number().int().positive()).min(1).max(10),
+        locked: z.boolean(),
+      }).strict().optional(),
     }).optional())
     .mutation(async ({ ctx, input }) => {
       const db = await getDb();
@@ -131,10 +136,34 @@ export const quick10Router = router({
         }
       }
 
-      const picks = pickQuick10(candidates.map(q => ({ questionNum: q.id, module: q.module, q })), history).slice(0, input?.questionCount ?? 10);
+      // The browser supplies only navigation hints. A confirmed prefix must
+      // come from this learner's Quick 10 attempts in the same course. Recheck
+      // every remaining item against today's preview, market and first-try set.
+      const resume = input?.resume;
+      let progress: { answered: number; correct: number } | null = null;
+      let remaining: typeof parsed | undefined;
+      if (resume && (issued.userId || issued.studentEmail) && resume.locked === !hasAccess &&
+          resume.questionIds.length <= (input?.questionCount ?? 10) &&
+          new Set(resume.questionIds).size === resume.questionIds.length) {
+        const saved = await db.select({ questionId: questionAttempts.questionId, correct: questionAttempts.correct })
+          .from(questionAttempts)
+          .where(and(attemptIdentityFilter(issued.userId, issued.studentEmail),
+            eq(questionAttempts.courseKey, course.courseKey), eq(questionAttempts.bankKey, course.questionBankKey),
+            eq(questionAttempts.quizMode, "quick10"), eq(questionAttempts.sessionId, resume.sessionId)))
+          .orderBy(questionAttempts.id).limit(11);
+        const eligible = new Map(candidates.map(q => [q.id, q]));
+        const unanswered = resume.questionIds.slice(saved.length);
+        if (saved.length && saved.every((row, i) => row.questionId === resume.questionIds[i] &&
+              parsed.some(q => q.id === row.questionId)) && unanswered.every(id => eligible.has(id))) {
+          progress = { answered: saved.length, correct: saved.filter(row => row.correct === "yes").length };
+          remaining = unanswered.map(id => eligible.get(id)!);
+        }
+      }
+      const picks = remaining ?? pickQuick10(candidates.map(q => ({ questionNum: q.id, module: q.module, q })), history)
+        .slice(0, input?.questionCount ?? 10).map(p => p.question.q);
       const attribution = hasAccess ? await resolveAttemptAttribution(issued, course.courseKey) : undefined;
-      const attemptToken = await issuePracticeReceipt(course.questionBankKey, picks.map(p => p.question.q.id), actor.owner, !hasAccess, attribution);
-      const activityTracking = await issueAssessmentActivity(actor.context, { courseKey: course.courseKey, mode: "quick10", timed: false, items: practiceActivityItems(picks.map(p => p.question.q)) }, attribution);
+      const attemptToken = await issuePracticeReceipt(course.questionBankKey, picks.map(q => q.id), actor.owner, !hasAccess, attribution);
+      const activityTracking = await issueAssessmentActivity(actor.context, { courseKey: course.courseKey, mode: "quick10", timed: false, items: practiceActivityItems(picks) }, attribution);
 
       return {
         courseKey: course.courseKey,
@@ -142,9 +171,10 @@ export const quick10Router = router({
         locked: !hasAccess,
         attemptToken,
         activityTracking,
+        progress,
         // Deliberately no correctIndex, explanation, steps or tip: those come back from quick10.answer.
-        questions: picks.map(({ question }) => {
-          const { id, module, topic, difficulty, cognitiveLevel, isCalc, question: text, options } = question.q;
+        questions: picks.map(question => {
+          const { id, module, topic, difficulty, cognitiveLevel, isCalc, question: text, options } = question;
           return { id, module, topic, difficulty, cognitiveLevel, isCalc, question: text, options };
         }),
       };

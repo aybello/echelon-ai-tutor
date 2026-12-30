@@ -429,6 +429,16 @@ jobs:
           ECHELON_RUN_ISOLATED_INTEGRATION_TESTS: "true"
           STRIPE_SECRET_KEY: sk_test_ci_placeholder
           STRIPE_WEBHOOK_SECRET: whsec_ci_placeholder
+      - name: Database-backed practice receipt retries
+        run: >-
+          env -i PATH="$PATH" HOME=/tmp CI=1 NODE_ENV=test
+          JWT_SECRET=test-only-not-for-production
+          ECHELON_TEST_DATABASE=I_UNDERSTAND_THIS_IS_A_DISPOSABLE_LOCAL_DATABASE
+          DATABASE_URL=mysql://root:root@127.0.0.1:3306/echelon_ci
+          AUDIT_INTEGRATION_TEST_DB=1 PRACTICE_MYSQL_TEST_DB=1
+          node --require ./scripts/test-safety.cjs ./node_modules/vitest/vitest.mjs run
+          --maxWorkers 1 --minWorkers 1 --no-file-parallelism
+          server/practiceAttemptStore.mysql.test.ts
       - name: Database-backed free tutor quota and purchase receipt currency
         run: >-
           env -i PATH="$PATH" HOME=/tmp CI=1 NODE_ENV=test
@@ -668,6 +678,7 @@ jobs:
       - name: Browser-test the approved workspaces and offline review
         run: |
           git fetch --no-tags --depth=1 origin 7f6045098c044aea234b3788dd2df8c73f591172
+          node --require ./scripts/test-safety.cjs --import tsx --test prototypes/ui-ux-preview/trpcLinksFixture.test.mjs
           node --require ./scripts/test-safety.cjs --test prototypes/ui-ux-preview/prepare-media.test.mjs
           node prototypes/ui-ux-preview/prepare-media.mjs /tmp/echelon-preview-media
           node prototypes/ui-ux-preview/build-single-file.mjs /tmp/echelon-ui-preview.html

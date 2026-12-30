@@ -209,6 +209,9 @@ test("signed-in learner completes a lesson, passes the protected final and recei
       await expect(page.getByRole("radio", { name: question.choices[question.correctIndex], exact: true })).toBeChecked();
       await page.goto("/continuing-education?view=learning");
       await page.getByRole("link", { name: "Resume exam" }).click();
+      await expect(page.locator(".ceu-exam-status")).toContainText(`Question 2 of ${short.finalAssessment.length}`);
+      await expect(page.getByRole("button", { name: "Question 2", exact: true })).toHaveAttribute("aria-current", "step");
+      await page.getByRole("button", { name: "Question 1, answered", exact: true }).click();
       await expect(page.locator(".ceu-exam-question-card h1")).toHaveText(prompt);
       await expect(page.getByRole("radio", { name: question.choices[question.correctIndex], exact: true })).toBeChecked();
     } else {

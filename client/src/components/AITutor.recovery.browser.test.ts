@@ -20,8 +20,12 @@ const modules: Record<string, string> = {
       const reply=window.nextReply;window.nextReply=null;
       return {reply:reply??'Synthetic completed answer '+window.requests.length};
     }};
-    const save={mutate:input=>window.saves.push(JSON.parse(JSON.stringify(input)))};
-    export const trpc={tutor:{chat:{useMutation:()=>chat},saveSession:{useMutation:()=>save}},
+    const save={mutateAsync:async input=>{
+      window.saves.push(JSON.parse(JSON.stringify(input)));
+      if(window.saveFault==="network")throw new Error("Lost response");
+      return {saved:window.saveFault!=="declined"};
+    }};
+    export const trpc={auth:{me:{useQuery:()=>({data:null})}},tutor:{chat:{useMutation:()=>chat},saveSession:{useMutation:()=>save}},
       dashboardAuth:{me:{useQuery:()=>({data:{email:'operator@echelon.test'}})}}};`,
 };
 beforeAll(async () => {
@@ -35,6 +39,7 @@ beforeAll(async () => {
     define: { "process.env.NODE_ENV": '"test"' },
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import React,{useState} from 'react';import {createRoot} from 'react-dom/client';
+      import { Toaster } from 'sonner';
       import AITutor from './client/src/components/AITutor';
       import ReviewAITutor from './client/src/components/ReviewAITutor';
       window.requests=[];window.saves=[];window.activityInputs=[];window.failNext=true;
@@ -42,7 +47,8 @@ beforeAll(async () => {
         options={['A','B','C','D']} correctIndex={1} userAnswerIndex={0} examType={window.fixtureCourse} questionNum={731}/>;
         return open?<AITutor question={null} userAnswer={null}
         history={[]} patternMode={false} examType={window.fixtureCourse} onClose={()=>setOpen(false)}/>:<p>Tutor closed</p>;}
-      createRoot(document.getElementById('root')).render(<Fixture/>);` },
+      window.tutorRoot=createRoot(document.getElementById('root'));
+      window.tutorRoot.render(<><Toaster/><Fixture/></>);` },
     alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
     plugins: [{ name: "isolated-tutor-recovery", setup(builder) {
       builder.onResolve({ filter: /^(?:@\/|streamdown$)/ }, args => args.path in modules ? { path: args.path, namespace: "fixture" } : undefined);
@@ -309,3 +315,47 @@ for (const standalone of [false, true]) for (const phone of [false, true]) {
     } finally { await fixture.close(); }
   });
 }
+
+it.each(["class1-water", "us-class1-water"])("saves only the last 20 complete %s exchanges on unmount", async course => {
+  const fixture = await setup(false, course);
+  const { page } = fixture;
+  try {
+    await page.evaluate(() => { (window as any).failNext = false; });
+    for (let i = 1; i <= 21; i++) {
+      await send(page, "Step " + i);
+      await browserExpect(page.getByText("Synthetic completed answer " + i, { exact: true })).toBeVisible();
+    }
+    await page.evaluate(() => (window as any).tutorRoot.unmount());
+    const { saves } = await state(page);
+    expect(saves).toHaveLength(1);
+    expect(() => saveSchema.parse(saves[0])).not.toThrow();
+    expect(saves[0]).toMatchObject({ examType: course, expectedOwner: "email:operator@echelon.test" });
+    expect(saves[0].messages).toEqual(Array.from({ length: 20 }, (_, i) => [
+      { role: "user", content: "Step " + (i + 2) },
+      { role: "assistant", content: "Synthetic completed answer " + (i + 2) },
+    ]).flat());
+  } finally { await fixture.close(); }
+}, 20000);
+
+it.each(["network", "declined"])("shows a retry after close on a %s save failure", async fault => {
+  const fixture = await setup(true);
+  const { page } = fixture;
+  try {
+    await page.evaluate(fault => {
+      (window as any).failNext = false;
+      (window as any).saveFault = fault;
+    }, fault);
+    await send(page, "Explain dosage");
+    await page.getByText("Synthetic completed answer 1", { exact: true }).waitFor();
+    await page.getByRole("button", { name: "Close AI Tutor", exact: true }).click();
+    await page.getByText("Tutor closed").waitFor();
+    await page.getByText(/session summary wasn’t saved/).waitFor();
+    await page.evaluate(() => { (window as any).saveFault = null; });
+    await page.getByRole("button", { name: "Retry save" }).click();
+    const { saves, requests } = await state(page);
+    expect(requests).toHaveLength(1);
+    expect(saves).toHaveLength(2);
+    expect(saves[0]).toEqual(saves[1]);
+    expect(saves[0].operationId).toMatch(/^[0-9a-f-]{36}$/);
+  } finally { await fixture.close(); }
+});

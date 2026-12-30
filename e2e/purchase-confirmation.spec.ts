@@ -1,3 +1,4 @@
+import { simulateTabReturn } from "./fixtures/visibility";
 import { expect, test, type Page } from "@playwright/test";
 
 // Exercise the real page with controlled payment responses. No Stripe charge,
@@ -129,4 +130,97 @@ test("slow confirmation requests cannot overlap or exhaust retries in the backgr
   expect(calls()).toBe(2);
   release(ready);
   await expect(page.getByRole("button", { name: "Continue to Study Setup" })).toBeVisible();
+});
+
+// Install after the synthetic RPC handler. Observe each batched operation,
+// block external traffic, and require every billing POST to verify the same
+// return session. Checkout creation or a direct provider request fails the test.
+async function auditCheckoutReturn(page: Page) {
+  const checks: unknown[] = [];
+  const purchases: string[] = [];
+  await page.route("**/*", route => {
+    const req = route.request();
+    const url = new URL(req.url());
+    if (url.origin !== (process.env.E2E_BASE_URL ?? "http://127.0.0.1:3000")) {
+      if (/(^|\.)stripe\.com$/.test(url.hostname)) purchases.push(url.hostname);
+      return route.abort();
+    }
+    if (url.pathname.startsWith("/api/trpc/")) {
+      const names = decodeURIComponent(url.pathname.slice("/api/trpc/".length)).split(",");
+      names.forEach((name, index) => {
+        if (name === "stripe.verifySession") checks.push(req.postDataJSON()?.[index]?.json);
+        else if (/checkout/i.test(name) || (name.startsWith("stripe.") && req.method() === "POST")) purchases.push(name);
+      });
+    } else if (/^\/api\/.*(stripe|payment|checkout|purchase)/i.test(url.pathname)) {
+      purchases.push(url.pathname);
+      return route.abort();
+    }
+    return route.fallback();
+  });
+  return (expected: number) => {
+    expect(purchases).toEqual([]);
+    expect(checks).toEqual(Array.from({ length: expected }, () => ({ sessionId: "cs_test_confirmation" })));
+  };
+}
+
+test("checkout return verifies the original session across a tab switch, reload and Back/Forward", async ({ page }) => {
+  let recorded = false;
+  const calls = await mockConfirmation(page, () => recorded ? ready : pending);
+  const verifyOnly = await auditCheckoutReturn(page);
+  await page.route("**/__checkout-handoff", route => route.fulfill({ contentType: "text/html", body: "<title>Local handoff</title>" }));
+  await page.goto("/__checkout-handoff");
+  await openConfirmation(page);
+  const setup = page.getByRole("button", { name: "Continue to Study Setup" });
+  await expect(page.getByRole("status")).toContainText("do not need to purchase again");
+  await expect(setup).toHaveCount(0);
+  const other = await page.context().newPage();
+  await other.bringToFront();
+  await page.bringToFront();
+  await other.close();
+  await simulateTabReturn(page);
+  await page.clock.runFor(2100);
+  await expect.poll(calls).toBe(2);
+  await expect(page.getByRole("status")).toContainText("checking for your course access automatically");
+
+  await page.reload();
+  await expect.poll(async () => { await page.clock.runFor(100); return calls(); }).toBe(3);
+  await expect(page.getByRole("status")).toContainText("do not need to purchase again");
+  await expect(setup).toHaveCount(0);
+  await page.goBack();
+  await expect(page).toHaveTitle("Local handoff");
+  recorded = true;
+  await page.goForward();
+  await expect.poll(async () => { await page.clock.runFor(100); return calls(); }).toBe(4);
+  await expect(setup).toBeVisible();
+  await expect(page.getByRole("link", { name: /Sign in — OIT .*Practice Quiz/ })).toHaveAttribute("href", "/login/otp?next=%2Fquiz");
+  await page.clock.runFor(20_000);
+  verifyOnly(4);
+});
+
+test("checkout return queues one status retry across a dropped response, offline double tap and reconnect", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  let release!: (value: object) => void;
+  const held = new Promise<object>(resolve => { release = resolve; });
+  const calls = await mockConfirmation(page, n => n === 1 ? pending : n === 2 ? "disconnect" : held);
+  const verifyOnly = await auditCheckoutReturn(page);
+  await openConfirmation(page);
+  await expect(page.getByRole("status")).toContainText("checking for your course access automatically");
+  await page.clock.runFor(2100);
+  await expect(page.getByRole("status")).toContainText("Automatic checks have paused");
+  await page.context().setOffline(true);
+  try {
+    await expect.poll(() => page.evaluate(() => navigator.onLine)).toBe(false);
+    await page.getByRole("button", { name: "Check access again" }).dblclick();
+    await page.clock.runFor(10_000);
+    await expect(page.getByRole("status")).toContainText("do not need to purchase again");
+    await expect(page.getByRole("button", { name: "Continue to Study Setup" })).toHaveCount(0);
+    verifyOnly(2);
+  } finally { await page.context().setOffline(false); }
+  await expect.poll(async () => { await page.clock.runFor(100); return calls(); }).toBe(3);
+  await page.clock.runFor(20_000);
+  verifyOnly(3);
+  release(ready);
+  await expect(page.getByRole("button", { name: "Continue to Study Setup" })).toBeVisible();
+  await page.clock.runFor(20_000);
+  verifyOnly(3);
 });

@@ -225,6 +225,12 @@ describe("New York question delivery and grading", () => {
     expect(page.items[0].options[result.correctIndex]).toBeTruthy();
     expect(result.explanation.trim()).not.toBe("");
     expect(result.steps.length).toBeGreaterThan(0);
+    const graded = await rpc.answer({ ...scope, token: page.token, id, choice: 3, includeReview: true });
+    const mark = { id, choice: 3, review: graded.review! };
+    expect(await rpc.review({ ...scope, marks: [mark] })).toMatchObject([{ id, correctIndex: result.correctIndex }]);
+    await expect(rpc.review({ ...scope, marks: [{ ...mark, choice: 2 }] })).rejects.toMatchObject(invalid);
+    await expect(rpc.review({ ...scope, marks: [{ ...mark, id: ids[1] }] })).rejects.toMatchObject(invalid);
+    await expect(caller(other).rpc.review({ ...scope, marks: [mark] })).rejects.toMatchObject(denied);
     const timeout = await rpc.answer({ ...scope, token: page.token, id, choice: null });
     expect(timeout).toEqual({ ...result, feedback: null });
     await expect(rpc.answer({ ...scope, token: "missing", id, choice: null })).rejects.toMatchObject(invalid);
