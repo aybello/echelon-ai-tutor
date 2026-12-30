@@ -39,3 +39,67 @@ for (const search of ["?country=US&state=PA", ""] as const) {
     expect(errors).toEqual([]);
   });
 }
+
+for (const [key, search, practice] of [
+  ["class1-water", "?province=ON", "/class1-water?province=ON"],
+  ["wpi-class1-water", "?province=BC", undefined],
+] as const) {
+  test(`published course games use the shared course tabs: ${key}`, async ({ page }) => {
+    const course = getCourseByKey(key)!;
+    const errors: string[] = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await page.route("**/*", async route => {
+      const url = new URL(route.request().url());
+      if (url.origin !== new URL(test.info().project.use.baseURL!).origin || url.pathname.startsWith("/api/")) return route.abort();
+      return route.continue();
+    });
+    await page.goto(`/courses/${key}/interactive${search}`);
+    const nav = page.getByRole("navigation", { name: /study tools$/ }).filter({ visible: true });
+    await expect(nav.getByRole("link", { name: "Games", exact: true })).toHaveAttribute("aria-current", "page");
+    // The learner's province goes with them from games to every other tool.
+    for (const [name, path] of [["Practice", practice ?? course.quizPath], ["Mock Exam", course.mockExamPath], ["Flashcards", course.flashcardPath!]]) {
+      const href = new URL((await nav.getByRole("link", { name, exact: true }).getAttribute("href"))!, "https://site.test");
+      expect(href.pathname, name).toBe(new URL(path, "https://site.test").pathname);
+      expect(href.searchParams.get("province"), name).toBe(new URLSearchParams(search).get("province"));
+    }
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+    await expect(page.getByText("← Back to course practice")).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+}
+
+test("the last game answer is saved when a learner taps the Practice tab, without a page reload", async ({ page }) => {
+  const saves: any[] = [];
+  const example = (n: number) => ({ id: `sw-${n}`, mode: "rapid-swipe", prompt: `Synthetic statement ${n}`, correctAnswer: true, explanation: "Synthetic explanation." });
+  await page.route("**/*", async route => {
+    const request = route.request(), url = new URL(request.url());
+    if (url.origin !== new URL(test.info().project.use.baseURL!).origin) return route.abort();
+    if (!url.pathname.startsWith("/api/trpc/")) return url.pathname.startsWith("/api/") ? route.fulfill({ json: {} }) : route.continue();
+    const body = request.postDataJSON?.() ?? {};
+    const values = decodeURIComponent(url.pathname.split("/api/trpc/")[1]).split(",").map((name, i) => {
+      const input = body[i]?.json ?? body.json;
+      if (name === "interactive.recordResults") saves.push(input);
+      const data = name === "auth.me" ? null
+        : name === "dashboardAuth.me" ? { email: "games@echelon.test" }
+        : name === "interactive.getCatalog" ? { courseKey: "oit", available: true, locked: false, version: "v1", modes: ["rapid-swipe", "speed-match", "odd-one-out", "cause-effect", "tap-the-flaw", "before-after"].map(mode => ({ mode, totalCount: 2, topics: [], difficulties: [] })) }
+        : name === "interactive.startSession" ? { courseKey: "oit", available: true, locked: false, version: "v1", sessionId: "s-1", mode: "rapid-swipe", totalAvailableCount: 2, filters: { topicId: null, difficulty: null, requestedSize: 20 }, examples: [example(1), example(2)] }
+        : name === "interactive.getProgress" ? { identityToken: "account-a-binding", stored: true, today: { answered: 0, correct: 0, goal: 20 }, streakDays: 0, dueCount: 0, modes: [] }
+        : name === "interactive.recordResults" ? { stored: true, saved: input.results.length, ignored: 0 }
+        : name === "deepGames.getCatalog" ? { courseKey: "oit", available: false, version: null, modes: [], authoredTaskCount: 0, missionCount: 0 }
+        : name === "quiz.getQuestions" ? { total: 0, locked: false, questions: [] }
+        : {};
+      return { result: { data: { json: data } } };
+    });
+    return route.fulfill({ json: url.searchParams.has("batch") ? values : values[0] });
+  });
+  await page.goto("/courses/oit/interactive?province=ON");
+  await page.getByRole("button", { name: "Yes", exact: true }).click();
+  await page.evaluate(() => { (window as any).__sameDocument = true; });
+  // Leave straight away, well inside the four seconds the page waits before saving on its own.
+  const nav = page.getByRole("navigation", { name: /study tools$/ }).filter({ visible: true });
+  await nav.getByRole("link", { name: "Practice", exact: true }).click();
+  await expect(page).toHaveURL(/\/quiz\?province=ON$/);
+  await expect.poll(() => saves.length).toBe(1);
+  expect(saves[0]).toMatchObject({ courseKey: "oit", expectedIdentity: "account-a-binding", results: [{ itemId: "sw-1", mode: "rapid-swipe", correct: true }] });
+  expect(await page.evaluate(() => (window as any).__sameDocument)).toBe(true);
+});

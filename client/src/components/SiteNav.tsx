@@ -6,7 +6,7 @@ import { waterPracticeFromQuery } from "@shared/usWaterPractice";
 import { usPracticeNavigation } from "@/lib/usPracticeNavigation";
 import { regionalDiscoverySearch, hostnameFromAuthority, countryEntry, isEmployerPath, marketingRegion, siteForHostname } from "@shared/sitePolicy";
 import { LanguageSwitch, useSiteLanguage } from "@/lib/siteLanguage";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import { Link, useSearch } from "wouter";
 import {
   BookOpen, ChevronDown, CircleUserRound, FileCheck2, FlaskConical, Gamepad2,
@@ -155,6 +155,12 @@ interface SiteNavProps {
   authenticatedOverride?: boolean;
   /** Set false when the page has its own study tabs. */
   courseTools?: boolean;
+  /** Keep an active quiz mounted when its own Notes tab is opened. */
+  onQuizNotes?: () => void;
+  /** Quick 10 uses the course returned by its active round, not the URL hint. */
+  quick10CourseKey?: string;
+  /** Open the course tabs without reloading the page, for a tool that is still saving answers. */
+  softCourseTabs?: boolean;
 }
 
 /** US discovery links only; existing course workspaces keep their own context. */
@@ -304,7 +310,11 @@ export default function SiteNav({
   variant = "auto",
   authenticatedOverride,
   courseTools = true,
+  onQuizNotes,
+  quick10CourseKey,
+  softCourseTabs = false,
 }: SiteNavProps) {
+  const CourseTab = softCourseTabs ? Link : "a";
   const [menuOpen, setMenuOpen] = useState(false);
   const menuTrigger = useRef<HTMLButtonElement>(null);
   const menuDialog = useRef<HTMLDivElement>(null);
@@ -415,6 +425,24 @@ export default function SiteNav({
     : getMobileWorkspaceTabs(workspaceTabs);
   const activeTab = course ? getActiveWorkspaceTab(currentPath, course, search) : study?.active;
   const showBankUnits = stateBank && activeTab === "practice";
+
+  function notesControl(tab: { kind: string; href: string }) {
+    if (!onQuizNotes || !course || tab.kind !== "notes" || course.quizPath !== currentPath) return;
+    const [path, query] = tab.href.split("?");
+    if (path !== course.quizPath || new URLSearchParams(query).get("panel") !== "notes") return;
+    const activePath = quick10CourseKey === course.courseKey ? "/quick-10" : path;
+    return {
+      "aria-haspopup": "dialog" as const,
+      onClick(event: ReactMouseEvent<HTMLAnchorElement>) {
+        // Preserve normal links for a new tab, another course or a different tool.
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+            event.shiftKey || event.altKey || window.location.pathname.replace(/\/$/, "") !== activePath) return;
+        event.preventDefault();
+        setMobileToolsOpen(false);
+        onQuizNotes();
+      },
+    };
+  }
 
   useEffect(() => {
     setMenuOpen(false);
@@ -563,10 +591,10 @@ export default function SiteNav({
             {tabs.map((tab) => {
               const Icon = tabIcons[tab.kind];
               return (
-                <a key={tab.kind} href={tab.href} className={`echelon-course-tab${activeTab === tab.kind ? " is-active" : ""}`} aria-current={activeTab === tab.kind ? "page" : undefined} data-tool={tab.kind}>
+                <CourseTab key={tab.kind} href={tab.href} {...notesControl(tab)} className={`echelon-course-tab${activeTab === tab.kind ? " is-active" : ""}`} aria-current={activeTab === tab.kind ? "page" : undefined} data-tool={tab.kind}>
                   <Icon size={18} aria-hidden="true" />
                   <span>{tab.label}</span>
-                </a>
+                </CourseTab>
               );
             })}
           </nav>
@@ -574,10 +602,10 @@ export default function SiteNav({
             {mobilePrimaryTabs.map((tab) => {
               const Icon = tabIcons[tab.kind];
               return (
-                <a key={tab.kind} href={tab.href} className={`echelon-mobile-course-tab${activeTab === tab.kind ? " is-active" : ""}`} aria-current={activeTab === tab.kind ? "page" : undefined} data-tool={tab.kind}>
+                <CourseTab key={tab.kind} href={tab.href} className={`echelon-mobile-course-tab${activeTab === tab.kind ? " is-active" : ""}`} aria-current={activeTab === tab.kind ? "page" : undefined} data-tool={tab.kind}>
                   <Icon size={18} aria-hidden="true" />
                   <span>{tab.label}</span>
-                </a>
+                </CourseTab>
               );
             })}
             {mobileSecondaryTabs.length > 0 && (
@@ -603,10 +631,10 @@ export default function SiteNav({
                     {mobileSecondaryTabs.map((tab) => {
                       const Icon = tabIcons[tab.kind];
                       return (
-                        <a key={tab.kind} href={tab.href} className={`echelon-mobile-tool-link${activeTab === tab.kind ? " is-active" : ""}`} aria-current={activeTab === tab.kind ? "page" : undefined} data-tool={tab.kind}>
+                        <CourseTab key={tab.kind} href={tab.href} {...notesControl(tab)} className={`echelon-mobile-tool-link${activeTab === tab.kind ? " is-active" : ""}`} aria-current={activeTab === tab.kind ? "page" : undefined} data-tool={tab.kind}>
                           <Icon size={18} aria-hidden="true" />
                           <span>{tab.label}</span>
-                        </a>
+                        </CourseTab>
                       );
                     })}
                   </div>

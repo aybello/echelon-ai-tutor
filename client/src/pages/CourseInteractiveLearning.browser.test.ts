@@ -36,7 +36,7 @@ beforeAll(async () => {
     plugins: [{
       name: "isolated-course-practice",
       setup(builder) {
-        builder.onResolve({ filter: /^(wouter|@\/lib\/trpc|@\/hooks\/usePageMeta)$/ }, args => ({ path: args.path, namespace: "mock" }));
+        builder.onResolve({ filter: /^(wouter|@\/lib\/trpc|@\/hooks\/usePageMeta|@\/components\/SiteNav)$/ }, args => ({ path: args.path, namespace: "mock" }));
         builder.onLoad({ filter: /.*/, namespace: "mock" }, args => {
           const modules: Record<string, string> = {
             wouter: `
@@ -50,6 +50,8 @@ beforeAll(async () => {
               export const useSearch = () => useSyncExternalStore(subscribe,snapshot).search;
               export const Link = ({href,children,...props}) => React.createElement('a',{href,...props},children);
             `,
+            // The shared header has its own tests. Here it records its address and takes its real room.
+            "@/components/SiteNav": `import React from 'react'; export default ({currentPath})=>React.createElement('div',{'data-site-nav':currentPath,style:{height:innerWidth<700?168:134}});`,
             "@/hooks/usePageMeta": `export const usePageMeta = () => {};`,
             "@/lib/trpc": `
               import { useMutation, useQuery } from '@tanstack/react-query';
@@ -871,7 +873,9 @@ describe("CourseInteractiveLearning isolated browser", () => {
       await page.getByText("Synthetic Session explanation.", { exact: false }).waitFor();
       // Change only navigation context; this is not an entitlement refresh.
       await page.evaluate(() => (window as any).__setRoute("oit", "province=ON"));
-      await expect.poll(() => page.getByRole("link", { name: /back to course practice/i }).getAttribute("href")).toBe("/quiz?province=ON");
+      // The shared header reads the province from the address itself.
+      expect(await page.locator("[data-site-nav]").getAttribute("data-site-nav")).toBe("/courses/oit/interactive");
+      expect(await page.getByRole("link", { name: /back to course practice/i }).count()).toBe(0);
       expect(await page.getByText("Synthetic Session explanation.", { exact: false }).count()).toBe(1);
       expect(await page.getByRole("button", { name: "Yes", exact: true }).isDisabled()).toBe(true);
     });
