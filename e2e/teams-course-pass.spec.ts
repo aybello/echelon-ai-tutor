@@ -1,8 +1,9 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page, type Request as BrowserRequest } from "@playwright/test";
 import { scoredMockQuestionNums } from "../server/mockExamSession";
 import { createRequire } from "node:module";
 import { createHmac } from "node:crypto";
 import type { RowDataPacket } from "mysql2/promise";
+import { generalApiWaitMs, observeGeneralApiWindow, type GeneralApiWindows } from "./helpers/generalApiBudget";
 
 // Load the fixture driver through the preloaded test-safety connection guard.
 const mysql = createRequire(import.meta.url)("mysql2/promise") as typeof import("mysql2/promise");
@@ -96,38 +97,29 @@ async function waitForRecordedGuides(email: string, courseKey: string, minimum: 
 }
 
 function paceGeneralApiWindow(page: Page) {
-  let limit = 0;
-  let remaining = 0;
-  let windowEndsAt = 0;
+  const windows: GeneralApiWindows = new Map();
+  const inFlight = new Map<BrowserRequest, number>();
   const throttled: string[] = [];
+  page.on("request", request => {
+    if (request.url().includes("/api/trpc/")) inFlight.set(request, Date.now());
+  });
   page.on("response", response => {
     if (!response.url().includes("/api/trpc/")) return;
+    const requestStartedAt = inFlight.get(response.request());
+    inFlight.delete(response.request());
     if (response.status() === 429) throttled.push(response.url());
-    const headers = response.headers();
-    // General API: 300 per signed-in learner, 400 per signed-out address.
-    // OTP and other restricted operations have separate, smaller policies.
-    const nextLimit = Number(headers["ratelimit-limit"]);
-    if (nextLimit !== 300 && nextLimit !== 400) return;
-    const nextRemaining = Number(headers["ratelimit-remaining"]);
-    const resetSeconds = Number(headers["ratelimit-reset"]);
-    if (!Number.isFinite(nextRemaining) || !Number.isFinite(resetSeconds) || resetSeconds <= 0) return;
-    if (limit !== nextLimit || Date.now() >= windowEndsAt) {
-      limit = nextLimit;
-      remaining = limit;
-      windowEndsAt = 0;
-    }
-    remaining = Math.min(remaining, nextRemaining);
-    windowEndsAt = Math.max(windowEndsAt, Date.now() + resetSeconds * 1000);
+    if (requestStartedAt !== undefined) observeGeneralApiWindow(windows, response.headers(), Date.now(), requestStartedAt);
   });
+  page.on("requestfailed", request => inFlight.delete(request));
+  page.on("requestfinished", request => inFlight.delete(request));
   return async (headroom: number) => {
     expect(throttled, "The real API limiter must not reject this paced learner journey").toEqual([]);
     // Automation compresses study time. Wait before the next action, not after
-    // failed saves, without changing the learner, IP or production limiter.
-    if (remaining < headroom && windowEndsAt > Date.now()) {
-      await page.waitForTimeout(windowEndsAt - Date.now() + 250);
+    // failed saves. Real heartbeat/drain traffic continues throughout the wait.
+    let wait: number;
+    while ((wait = generalApiWaitMs(windows, headroom, inFlight.size, Date.now())) > 0) {
+      await page.waitForTimeout(wait + 250);
       expect(throttled, "The real API limiter must not reject this paced learner journey").toEqual([]);
-      remaining = limit;
-      windowEndsAt = 0;
     }
   };
 }
