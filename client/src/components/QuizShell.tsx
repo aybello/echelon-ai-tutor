@@ -135,6 +135,8 @@ export interface QuizShellProps {
   current: any;
   questionStatus?: "loading" | "error" | "empty";
   questionError?: string;
+  identityPaused?: boolean;
+  onRetryIdentity?: () => void;
   onRetryQuestions?: () => void;
   selected: number | null;
   confidence: number | null;
@@ -275,6 +277,8 @@ export default function QuizShell({
   noCalcQuestions = false,
   onCalcOnlyToggle,
   current,
+  identityPaused = false,
+  onRetryIdentity,
   questionStatus, questionError, onRetryQuestions,
   selected,
   confidence,
@@ -525,6 +529,8 @@ export default function QuizShell({
   // countdown in place instead of starting a fresh timer on dismissal.
   const readingNotes = useRef(false);
   readingNotes.current = !!notes.open;
+  const identityPausedRef = useRef(identityPaused);
+  identityPausedRef.current = identityPaused;
 
   // Reset timer whenever the question changes or timed mode changes
   useEffect(() => {
@@ -539,7 +545,7 @@ export default function QuizShell({
     let remaining = timedSeconds;
     let fired = false;
     timerRef.current = setInterval(() => {
-      if (offerOpenRef.current || readingNotes.current) return;
+      if (identityPausedRef.current || offerOpenRef.current || readingNotes.current) return;
       remaining -= 1;
       setTimeLeft(remaining > 0 ? remaining : 0);
       if (remaining <= 0 && !fired) {
@@ -629,6 +635,21 @@ export default function QuizShell({
   const sessionTotal = sessionSize && sessionSize >= Math.max(position, history.length) ? sessionSize : null;
   const canGoBack = canNavigateToPreviousAnswer(history, current?.id, confirmed);
 
+  // Keep this shell and its countdown mounted, but never expose retained private
+  // practice content while the account is being checked or its old view retires.
+  if (identityPaused) return <StudyLocaleProvider locale={locale}>
+    <div className="practice-page learning-redesign">
+      <SiteNav key="practice-navigation" currentPath={currentPath} />
+      <main className="mx-auto max-w-3xl p-6 text-slate-900" role="status" aria-live="polite">
+        <h1 className="text-xl font-bold">{courseTitle}</h1>
+        <p>{locale === "fr" ? "Vérification de votre compte. Votre séance est en pause." : "Checking your account. Your practice is paused."}</p>
+        {onRetryIdentity && <button type="button" className="mt-4 min-h-11 underline" onClick={onRetryIdentity}>
+          {locale === "fr" ? "Vérifier le compte à nouveau" : "Retry account check"}
+        </button>}
+      </main>
+    </div>
+  </StudyLocaleProvider>;
+
   // Delivery failures and genuinely empty selections are separate from a
   // completed quiz session. Normal loading stays in the quiz workspace.
   if (shouldShowPracticeQuestionStatus(questionStatus)) {
@@ -650,7 +671,7 @@ export default function QuizShell({
     return (
       <StudyLocaleProvider locale={locale}>
       <div className="practice-page learning-redesign" style={{ minHeight: "100vh", background: "#F4F7FB", fontFamily: "'Sora', sans-serif" }}>
-        <SiteNav currentPath={currentPath} />{!studySession && <PracticeSaveStatus courseKey={examType} />}
+        <SiteNav key="practice-navigation" currentPath={currentPath} />{!studySession && <PracticeSaveStatus courseKey={examType} />}
         {showSessionFeedback && examType && (
           <FeedbackModal
             examType={examType}
@@ -813,7 +834,7 @@ export default function QuizShell({
         }
       `}</style>
 
-      <SiteNav currentPath={currentPath}
+      <SiteNav key="practice-navigation" currentPath={currentPath}
         onQuizNotes={!gate && !isQuestionLoading && canonicalCourse?.quizPath === currentPath
           ? () => openStudyNotes(current.module ?? selectedModule, "workspace") : undefined} />
 

@@ -86,6 +86,8 @@ export default function Home() {
       onCalcOnlyToggle={session.handleCalcOnlyToggle}
       questionStatus={session.questionStatus}
       questionError={session.questionError}
+      identityPaused={session.identityPaused}
+      onRetryIdentity={session.retryIdentity}
       onRetryQuestions={session.retryQuestions}
       current={session.current}
       selected={session.selected}

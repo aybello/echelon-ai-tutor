@@ -210,6 +210,7 @@ export function onPracticeRetryConfirmed(observer: (item: PendingPracticeSave) =
 
 export async function retryPendingPracticeSave(storage: StorageLike, scope: PracticeSaveScope, operationId: string,
   save: (input: ReturnType<typeof practiceSaveInput>) => Promise<{ success: boolean }>, isScopeActive: () => boolean,
+  canReconcileAcknowledgement: () => boolean = isScopeActive,
 ): Promise<string> {
   const item = listPendingPracticeSaves(storage, scope).find(record => record.operationId === operationId);
   if (!item || !isScopeActive()) return "Account or course changed. No retry was sent.";
@@ -220,7 +221,9 @@ export async function retryPendingPracticeSave(storage: StorageLike, scope: Prac
     const result = await save(practiceSaveInput(item, accessToken));
     if (!result.success) return "Server did not confirm this answer. It remains pending; access or the original receipt may no longer be valid.";
     const cleared = removePendingPracticeSave(storage, operationId);
-    if (isScopeActive()) {
+    // This is local delivery of the exact original item, not authority to send
+    // another request. Observers must enforce their own owner/payload guards.
+    if (canReconcileAcknowledgement()) {
       for (const observer of retryObservers) {
         try { observer(item); } catch { /* Observation must never change the saved answer. */ }
       }

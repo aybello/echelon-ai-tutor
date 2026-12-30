@@ -34,7 +34,7 @@ import { onPracticeRetryConfirmed, practiceSaveInput, type PendingPracticeSave }
 import { usPracticeScope } from "@/lib/usPracticeScope";
 import { useLearningActivitySession } from "@/hooks/useLearningActivitySession";
 import { useAssessmentActivity, type ActivityObservation } from "@/hooks/useAssessmentActivity";
-import { useStablePracticeActorKey } from "@/components/PracticeSaveStatus";
+import { usePracticeDispatchReady, useStablePracticeActorKey } from "@/components/PracticeSaveStatus";
 import { assessmentActivityActions, type AssessmentActivityCapability } from "@shared/assessmentActivity";
 // ─── Constants ───────────────────────────────────────────────────────────────
 // Default/fallback session size; actual size comes from quizSettings.sessionSize
@@ -126,6 +126,8 @@ export interface UseQuizSessionReturn {
   questionStatus: "loading" | "error" | "empty" | undefined;
   questionError: string;
   retryQuestions: () => void;
+  identityPaused: boolean;
+  retryIdentity: () => void;
   availableQuestionCount: number;
 
   // ── Derived ────────────────────────────────────────────────────────────────
@@ -295,7 +297,6 @@ export function useQuizSession({
   const searchString = useSearch();
   const usPractice = usPracticeScope(examType, searchString);
   const _urlParams = new URLSearchParams(qcScope?.fixedPreview ? "" : searchString);
-  const canAct = useCallback(() => !qcScope || (!qcPaused && qcScope.isCurrent()), [qcScope, qcPaused]);
   const [, navigateTo] = useLocation();
   // Old links to the in-page Quick 10 now open the Quick 10 screen, which chooses the questions on the server.
   const legacyQuick10Target = legacyQuick10Redirect(_urlParams.get("mode"), examType, searchString);
@@ -409,8 +410,53 @@ export function useQuizSession({
   // Use the existing identity observer: a background nav recheck should not
   // discard the anonymous tab's active question or classify loading as signed out.
   const settledAnonymous = useRef(false);
-  const actorKey = useStablePracticeActorKey(examType, settledAnonymous);
-  const { observeFor: enqueueObservation, retry: retryActivity } = useAssessmentActivity(qcPaused ? null : activityTracking, actorKey);
+  const identityPending = useRef(true);
+  const actorKey = useStablePracticeActorKey(examType, settledAnonymous, identityPending);
+  const dispatchReady = usePracticeDispatchReady(examType);
+  const activityAuthIdentity = useMemo(() => {
+    try {
+      const actor = JSON.parse(actorKey) as { identity?: unknown };
+      return typeof actor.identity === "string" ? actor.identity : null;
+    } catch { return null; }
+  }, [actorKey]);
+  const authorized = qcScope ? !!qcScope.owner : accessData?.hasAccess;
+  const actionScope = JSON.stringify([examType, usPractice, actorKey, authorized]);
+  const actionLifetime = useRef({ scope: actionScope, generation: 0 });
+  if (actionLifetime.current.scope !== actionScope) {
+    actionLifetime.current = { scope: actionScope, generation: actionLifetime.current.generation + 1 };
+  }
+  const actionGeneration = actionLifetime.current.generation;
+  const mounted = useRef(true);
+  useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
+  const canAct = useCallback(() => mounted.current && (qcScope ? !qcPaused && qcScope.isCurrent() :
+    !identityPending.current && actionLifetime.current.generation === actionGeneration), [qcScope, qcPaused, actionGeneration]);
+  // A dispatched canonical write may acknowledge during a same-owner identity
+  // check. Retain that state, but keep observation dispatch behind canAct().
+  const canReconcileAnswer = useCallback(() => qcScope ? canAct() :
+    mounted.current && actionLifetime.current.generation === actionGeneration, [qcScope, canAct, actionGeneration]);
+  const identityPaused = !qcScope && identityPending.current;
+  const identityWaiters = useRef(new Set<() => void>());
+  useEffect(() => {
+    for (const release of identityWaiters.current) release();
+    identityWaiters.current.clear();
+  }, [identityPaused, actionGeneration]);
+  useEffect(() => () => {
+    for (const release of identityWaiters.current) release();
+    identityWaiters.current.clear();
+  }, []);
+  const waitForIdentity = useCallback(async () => {
+    // A first provisional read has no retained learner's choice to overwrite.
+    // Keep it private and action-blocked; defer only an established actor's read.
+    while (!qcScope && actorKey !== "unverified" && mounted.current && actionLifetime.current.generation === actionGeneration && identityPending.current) {
+      await new Promise<void>(resolve => identityWaiters.current.add(resolve));
+    }
+    return qcScope ? canAct() : mounted.current && actionLifetime.current.generation === actionGeneration &&
+      (actorKey === "unverified" || canAct());
+  }, [qcScope, actorKey, canAct, actionGeneration]);
+  const { observeFor: enqueueObservation, retry: retryActivity } = useAssessmentActivity(
+    qcPaused ? null : activityTracking, actorKey, identityPaused,
+    () => canAct() && (qcScope ? qcScope.isCurrent() : dispatchReady(actorKey)),
+  );
   // Exact-capability writes use the shared same-actor durable worker, including
   // late canonical acknowledgments and terminal Back/Next review.
   // A failed durable save keeps its exact original fields until this page closes.
@@ -443,7 +489,7 @@ export function useQuizSession({
   // Only reconcile an exact confirmed retry before the original page closes.
   // Preserve the existing terminal decision, actor boundary and observation opt-in.
   useEffect(() => onPracticeRetryConfirmed(item => {
-    if (!canAct() || actorKey !== JSON.stringify(item.scope)) return;
+    if (!canReconcileAnswer() || actorKey !== JSON.stringify(item.scope)) return;
     for (const page of observedPages.current.values()) {
       if (page.terminal || !page.observed) continue;
       const original = page.answers.get(item.questionId);
@@ -454,7 +500,7 @@ export function useQuizSession({
       settleObservedPages();
       return;
     }
-  }), [actorKey, canAct, settleObservedPages]);
+  }), [actorKey, canReconcileAnswer, settleObservedPages]);
   const analyticsStartedRef = useRef(false);
   const analyticsCompletedRef = useRef(false);
 
@@ -463,11 +509,13 @@ export function useQuizSession({
     analyticsCompletedRef.current = false;
   }, []);
 
-  const authorized = qcScope ? !!qcScope.owner : accessData?.hasAccess;
   // A paid session can change settings without changing its course URL.
   // Keep the draft address stable and reissue the IDs with the saved filters.
-  const paidSelection = authorized === true && !freeCourse && !qcScope && !selectedTopic;
-  const resumeAddress = paidSelection ? JSON.stringify([examType, actorKey, !!usPractice, "paid-standard"]) : null;
+  const paidSelection = authorized === true && !freeCourse && !qcScope;
+  // Preserve the old address for unfiltered/module sessions. Distinct URL topics
+  // get their own stable address, independent of the selected round settings.
+  const resumeAddress = paidSelection ? JSON.stringify([examType, actorKey, !!usPractice, "paid-standard",
+    ...(selectedTopic ? [selectedTopic] : [])]) : null;
   // Unknown, expired and cross-account grants cannot inherit a paid draft.
   // Local courses such as 309A cannot use the server-issued Quick 10.
   // Keep those drafts separate from ordinary practice, even at the same size.
@@ -511,6 +559,11 @@ export function useQuizSession({
     observedPages.current.clear();
     setActivityTracking(null);
   }, [actorKey, examType, usPractice, authorized, freeCourse, clearForwardNavigation, qcScope, scopeChanged, resetAnalyticsTracking]);
+  useEffect(() => {
+    // Pending acknowledgement state is private until this same actor is ready.
+    // Run after scope retirement so a replacement actor cannot adopt old pages.
+    if (!identityPaused) settleObservedPages();
+  }, [identityPaused, actionGeneration, settleObservedPages]);
 
   const questionTracking = (current as (DBQuestion & { activityTracking?: AssessmentActivityCapability }) | null)?.activityTracking;
   const ownsActivityItem = Boolean(questionTracking?.tracking);
@@ -622,6 +675,10 @@ export function useQuizSession({
     courseKey: examType,
     activityType: "quiz",
     enabled: !qcPaused && initialized && current !== null && !tutorOpen && !trialDone,
+    identityKey: qcScope ? undefined : actorKey,
+    pending: () => !qcScope && identityPending.current,
+    isCurrent: qcScope ? undefined : () => actionLifetime.current.generation === actionGeneration,
+    authIdentity: qcScope ? undefined : activityAuthIdentity,
     topic: selectedTopic ?? selectedModule ?? current?.topic ?? current?.module ?? null,
     unitsCompleted: history.length,
     score: correctCount,
@@ -701,6 +758,10 @@ export function useQuizSession({
   }, [tutorHasAccess, analyticsMutation, examType, freeTutorPreview, tutorOpen]);
 
   const utils = trpc.useUtils();
+  const retryIdentity = useCallback(() => {
+    void utils.auth.me.invalidate();
+    void utils.dashboardAuth.me.invalidate();
+  }, [utils]);
   const [revision, setRevision] = useState(0);
   const [questionStatus, setQuestionStatus] = useState<"loading" | "error" | "empty" | undefined>(freeCourse ? undefined : "loading");
   const [questionError, setQuestionError] = useState("");
@@ -755,12 +816,12 @@ export function useQuizSession({
     if (!page || page.terminal) return;
     page.answers.set(question.id, null);
     const settle = (saved: boolean) => {
-      if (!canAct() || observedPages.current.get(page.cap.capability) !== page) return;
+      if (!canReconcileAnswer() || observedPages.current.get(page.cap.capability) !== page || page.terminal) return;
       page.answers.set(question.id, saved === true ? true : queued ?? false);
       settleObservedPages();
     };
     void save.then(settle, () => settle(false));
-  }, [settleObservedPages, canAct, logAttemptFn, examType]);
+  }, [settleObservedPages, canReconcileAnswer, logAttemptFn, examType]);
   const practiceQueueGenerationRef = useRef(0);
   const practiceQueueGeneration = useMemo(() => {
     practiceQueueGenerationRef.current += 1;
@@ -787,6 +848,7 @@ export function useQuizSession({
       revision: revisionFocus, skill: revisionSkill,
       excludeIds, limit: revisionFocus === "fresh" ? 1 : Math.min(configuredSessionSize, 50), activityTimed: quizSettings.timedMode, accessToken: storedAccessTokenForAccess }));
     const active = shouldApplyPracticePageResult(practiceQueueGeneration, activePracticeQueueGeneration.current);
+    if (!qcScope && !await waitForIdentity()) return page;
     if (qcScope && (!active || !qcScope.isCurrent())) {
       throw new Error("L’accès au cours a changé.");
     }
@@ -828,7 +890,7 @@ export function useQuizSession({
     }
     return page;
   }, seen),
-    [freeCourse, examType, usPractice, selectedModule, selectedTopic, calcOnly, quizSettings.difficulty, quizMode, revisionFocus, revisionSkill, revision, storedAccessTokenForAccess, practiceQueueGeneration, registerQuestions, qcScope, qcPaused, waitingForAccess, seen]);
+    [freeCourse, examType, usPractice, selectedModule, selectedTopic, calcOnly, quizSettings.difficulty, quizMode, revisionFocus, revisionSkill, revision, storedAccessTokenForAccess, practiceQueueGeneration, registerQuestions, qcScope, qcPaused, waitingForAccess, seen, waitForIdentity]);
   const activeQueue = useRef(queue);
   activeQueue.current = queue;
   const retireActivity = useCallback(() => {
@@ -845,6 +907,7 @@ export function useQuizSession({
     setQuestionError("");
     try {
       const next = await queue.take(pool => qcScope && (!qcScope.isCurrent() || queue !== activeQueue.current) ? null : getAdaptiveNext(history, pool, trialUnlocked));
+      if (!qcScope && !await waitForIdentity()) return;
       if (!shouldApplyPracticeQueueResult(queue, activeQueue.current) || (qcScope && !qcScope.isCurrent())) return;
       if (qcScope) drainedQcGeneration.current = null; // This live queue now has its own result.
       if (next && !qcScope && quizMode === "standard" && queue.locked && queue.total > 0) {
@@ -869,11 +932,12 @@ export function useQuizSession({
         trackQuizCompleted(history, "pool_exhausted");
       }
     } catch (error) {
+      if (!qcScope && !await waitForIdentity()) return;
       if (!shouldApplyPracticeQueueResult(queue, activeQueue.current) || (qcScope && !qcScope.isCurrent())) return;
       setQuestionError(error instanceof Error ? error.message : "Questions could not be loaded.");
       setQuestionStatus("error");
     } finally { if (fetching.current === queue) fetching.current = null; }
-  }, [queue, history, retainedAnswers, trialUnlocked, quizMode, practiceQueueGeneration, clearUI, trackQuizCompleted, clearForwardNavigation, observeAcknowledgedFinish, qcScope, forgetDraft]);
+  }, [queue, history, retainedAnswers, trialUnlocked, quizMode, practiceQueueGeneration, clearUI, trackQuizCompleted, clearForwardNavigation, observeAcknowledgedFinish, qcScope, forgetDraft, waitForIdentity]);
   const requestNextRef = useRef(requestNext);
   requestNextRef.current = requestNext;
   // Rehydrate the visible question, review stack, and answered rows together.
@@ -948,6 +1012,7 @@ export function useQuizSession({
       const start = async () => {
         if (!resumeContext) { void requestNextRef.current("first"); return; }
         const key = await practiceResumeScope(resumeAddress ?? resumeContext, actorKey !== "unverified");
+        if (!qcScope && !await waitForIdentity()) return;
         if (!currentSetup()) return;
         if (key) {
           const owner = { key, context: resumeContext, generation: practiceQueueGeneration, ready: false };
@@ -985,6 +1050,7 @@ export function useQuizSession({
               for (let offset = 0; offset < ids.length; offset += 50) {
                 const batch = ids.slice(offset, offset + 50);
                 const page = await reissue(batch, selectedModule);
+                if (!qcScope && !await waitForIdentity()) return;
                 if (!currentSetup() || (qcScope && !qcScope.isCurrent())) return;
                 if (page.locked !== !authorized) break;
                 total = page.total;
@@ -1043,7 +1109,7 @@ export function useQuizSession({
     };
   }, [queue, clearForwardNavigation, observeAcknowledgedFinish, qcScope, practiceQueueGeneration, resumeContext, actorKey,
     authorized, examType, selectedModule, selectedTopic, calcOnly, usPractice, quizSettings.difficulty, storedAccessTokenForAccess,
-    paidSelection, resumeAddress, initialModule, initialCalcOnly, quizSettings.sessionSize]);
+    paidSelection, resumeAddress, initialModule, initialCalcOnly, quizSettings.sessionSize, waitForIdentity]);
 
   // ── Initialize (call once when allQuestions loads) ──────────────────────────
   const initialize = useCallback(() => {
@@ -1492,7 +1558,7 @@ export function useQuizSession({
 
   // A handler retained by a timer or child belongs to the grant that issued it.
   function guard<A extends unknown[]>(action: (...args: A) => void) {
-    return qcScope ? (...args: A) => { if (canAct()) action(...args); } : action;
+    return (...args: A) => { if (canAct()) action(...args); };
   }
 
   return {
@@ -1513,6 +1579,8 @@ export function useQuizSession({
     trialDone,
     trialUnlocked,
     missedCount,
+    identityPaused: identityPaused || (!qcScope && scopeChanged),
+    retryIdentity,
     questionStatus, questionError, retryQuestions: guard(() => {
       void retryActivity();
       if (resumeFailed.current) { setRevision(v => v + 1); return; }
@@ -1535,7 +1603,7 @@ export function useQuizSession({
     handleModuleChange: guard(handleModuleChange),
     handleTimeUp: guard(handleTimeUp),
     handleSettingsApply: guard(handleSettingsApply),
-    handleGateUnlocked,
+    handleGateUnlocked: guard(handleGateUnlocked),
     setSelected: guard(setSelected),
     setConfidence: guard(setConfidence),
     setShowSteps: guard(setShowStepsObserved),

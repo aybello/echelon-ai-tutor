@@ -4,12 +4,13 @@ import { toast } from "sonner";
  * Inspired by PocketPrep: icon cards in a horizontal row, not a floating pill bar.
  * Pass the return value of <QuizModeBar ... /> into QuizShell's `headerExtra` prop.
  */
-import { useCallback, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { trpc } from "@/lib/trpc";
+import { createOperationDispatchGuard } from "@/lib/trpcLinks";
 import { localeForCourse, studyText, type StudyStringKey } from "@shared/studyLocale";
 import { resolveCourseKey } from "@shared/courseRegistry";
 import { enqueuePracticeSave, removePendingPracticeSave, type PendingPracticeSave } from "@/lib/practiceSaveOutbox";
-import { notifyPracticeSave, useVerifiedPracticeSaveScope } from "./PracticeSaveStatus";
+import { notifyPracticeSave, usePracticeDispatchReady, usePracticeIdentityPending, useStablePracticeActorKey, useVerifiedPracticeSaveScope } from "./PracticeSaveStatus";
 
 export type QuizMode = "standard" | "quick10" | "missed" | "bookmarked" | "low-confidence";
 
@@ -200,11 +201,23 @@ export default function QuizModeBar({
 export function useAttemptLogger(examType: string, quizMode: QuizMode = "standard", roundKey: string | number = 0) {
   // A lost acknowledgement is ambiguous. Persist exact input and UUID before
   // the first send; recovery is an explicit action, never an automatic replay.
-  const logAttempt = trpc.quiz.logAttempt.useMutation({ retry: false });
+  const dispatchGuard = useRef(createOperationDispatchGuard()).current;
+  const logAttempt = trpc.quiz.logAttempt.useMutation({ retry: false, networkMode: "always", trpc: dispatchGuard.trpc });
   const locale = localeForCourse(resolveCourseKey(examType));
   const text = (key: StudyStringKey) => studyText(locale, key);
   const scope = useVerifiedPracticeSaveScope(examType);
   const actorKey = scope ? JSON.stringify(scope) : "unverified";
+  const retainedActor = useStablePracticeActorKey(examType);
+  const pending = usePracticeIdentityPending();
+  const active = useRef({ actor: retainedActor, generation: 0, pending });
+  active.current = { actor: retainedActor, pending,
+    generation: active.current.generation + (active.current.actor === retainedActor ? 0 : 1) };
+  const generation = active.current.generation;
+  const mounted = useRef(true);
+  useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
+  const dispatchReady = usePracticeDispatchReady(examType);
+  const canDispatch = () => mounted.current && !active.current.pending && active.current.generation === generation &&
+    active.current.actor === retainedActor && dispatchReady(retainedActor);
   // New rounds and changed verified actors must never reuse a prior run UUID.
   const sessionId = useMemo(() => crypto.randomUUID(), [examType, quizMode, roundKey, actorKey]);
 
@@ -217,6 +230,9 @@ export function useAttemptLogger(examType: string, quizMode: QuizMode = "standar
     confidenceLevel?: number | null;
     bookmarked?: boolean;
   }, onQueued?: (item: PendingPracticeSave) => void) {
+    // A retained callback cannot send under a pending or replacement identity.
+    // Verified guests intentionally still have no account-scoped durable outbox.
+    if (pending || !canDispatch()) return Promise.resolve(false);
     const confidenceMap: Record<number, "low" | "medium" | "high"> = { 1: "low", 2: "medium", 3: "high" };
     const confidence = params.confidenceLevel != null ? (confidenceMap[params.confidenceLevel] ?? null) : null;
 
@@ -241,7 +257,7 @@ export function useAttemptLogger(examType: string, quizMode: QuizMode = "standar
       bankKey: params.bankKey ?? examType, quizMode, sessionId, confidence,
       bookmarked: params.bookmarked ?? false,
     };
-    return logAttempt.mutateAsync(request).then(result => {
+    return logAttempt.mutateAsync(dispatchGuard.bind(request, canDispatch)).then(result => {
         if (item && result.success) {
           let removed = !durable;
           if (durable) { try { removed = removePendingPracticeSave(window.localStorage, item.operationId); } catch { /* retain warning */ } }

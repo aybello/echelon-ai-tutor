@@ -47,5 +47,14 @@
   [46, "client/src/pages/Machinist429ACourse.browser.test.ts", "keeps a free 429A Quick 10 in order"],
   [47, "client/src/pages/WastewaterCourse.browser.test.ts", "rechecks access before returning to the same signed Quick 10"],
   [48, "client/src/pages/WastewaterCourse.browser.test.ts", "when a second tab changes chapter and grades the same item differently"],
-  [49, "client/src/pages/Quick10.browser.test.ts", "loads the Quebec bank’s notes on request"]
+  [49, "client/src/pages/Quick10.browser.test.ts", "loads the Quebec bank’s notes on request"],
+  [50, "client/src/hooks/useQuizSession.selectionResume.browser.test.ts", "standard practice 10-question medium selection resume"],
+  [51, "client/src/hooks/useQuizSession.identityLoading.browser.test.ts", "pauses pending identity, retains the same learner choice and clears a different account choice"],
+  [52, "client/src/hooks/useQuizSession.identityRetry.browser.test.ts", "real identity and durable attempt retry"],
+  [53, "client/src/components/QuizShell.identityPause.browser.test.ts", "actual QuizShell identity pause"],
+  [54, "client/src/hooks/useAssessmentActivity.identityPause.test.ts", "assessment activity identity pause"],
+  [55, "client/src/hooks/useLearningActivitySession.identityPause.browser.test.ts", "learning recorder identity pause and owner lifetime"],
+  [56, "client/src/lib/trpcLinks.finalDispatch.test.ts", "practice operation final dispatch authority"],
+  [57, "client/src/lib/trpcLinks.finalDispatch.browser.test.ts", "production practice final dispatch identity guard"],
+  [58, "client/src/lib/practiceSaveOutbox.acknowledgement.test.ts", "practice retry acknowledgement-only reconciliation"]
 ]

@@ -1,5 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
+import { QueryClientContext } from "@tanstack/react-query";
 import { trpc } from "@/lib/trpc";
+import { createOperationDispatchGuard } from "@/lib/trpcLinks";
 import { listPendingPracticeSaves, practiceSaveRetryProblem, prunePracticeSaveAcknowledgements, removePendingPracticeSave, retryPendingPracticeSave, type PendingPracticeSave, type PracticeSaveScope } from "@/lib/practiceSaveOutbox";
 import { resolveCourseKey } from "@shared/courseRegistry";
 import { useStudyText } from "@/lib/studyLocale";
@@ -28,10 +30,40 @@ export function notifyPracticeSave(scope: PracticeSaveScope, message: string, op
   }
   for (const listener of listeners) listener();
 }
-export function useVerifiedPracticeSaveScope(courseKey: string): PracticeSaveScope | null {
+type IdentityRead = { isLoading?: boolean; isFetching?: boolean; isError?: boolean; status?: string; fetchStatus?: string };
+export function practiceIdentityPending(...reads: IdentityRead[]): boolean {
+  return reads.some(read => read.isLoading || read.isFetching || read.isError ||
+    (read.status !== undefined && read.status !== "success") ||
+    (read.fetchStatus !== undefined && read.fetchStatus !== "idle"));
+}
+export function usePracticeIdentityPending(): boolean {
   const oauth = trpc.auth.me.useQuery(undefined, { retry: false });
   const email = trpc.dashboardAuth.me.useQuery(undefined, { retry: false });
-  if (oauth.isLoading || email.isLoading || oauth.isFetching || email.isFetching || oauth.isError || email.isError) return null;
+  return practiceIdentityPending(oauth, email);
+}
+/** Read authoritative cache state at dispatch, even before React has rendered a
+ * refetch notification. No new auth requests or global identity state are used.
+ */
+export function usePracticeDispatchReady(courseKey: string) {
+  const client = useContext(QueryClientContext);
+  return (originalActor: string) => {
+    // Legacy embedded callers without React Query still use their live refs.
+    if (!client) return true;
+    const oauth = client.getQueryState<{ id: number } | null>([["auth", "me"], { type: "query" }]);
+    const email = client.getQueryState<{ email?: string } | null>([["dashboardAuth", "me"], { type: "query" }]);
+    if (!oauth || !email || oauth.isInvalidated || email.isInvalidated || practiceIdentityPending(oauth, email)) return false;
+    const identity = oauth.data ? `user:${oauth.data.id}` : email.data?.email?.trim().toLowerCase();
+    const course = resolveCourseKey(courseKey);
+    const actor = identity && course ? JSON.stringify({ identity, courseKey: course.courseKey }) : "unverified";
+    return actor === originalActor;
+  };
+}
+export function useVerifiedPracticeSaveScope(courseKey: string, passive = false): PracticeSaveScope | null {
+  // Presentation panels can hide and remount during an existing identity check.
+  // They observe that check, rather than starting another stale-cache refetch.
+  const oauth = trpc.auth.me.useQuery(undefined, { retry: false, ...(passive && { refetchOnMount: false }) });
+  const email = trpc.dashboardAuth.me.useQuery(undefined, { retry: false, ...(passive && { refetchOnMount: false }) });
+  if (practiceIdentityPending(oauth, email)) return null;
   // Match practiceIdentity: an OAuth account takes precedence over an OTP email.
   const identity = oauth.data ? `user:${oauth.data.id}` : email.data?.email?.trim().toLowerCase();
   const course = resolveCourseKey(courseKey);
@@ -42,14 +74,16 @@ export function useVerifiedPracticeSaveScope(courseKey: string): PracticeSaveSco
  * Initial loading/errors never establish an identity; logout/account changes
  * retire the prior queue as soon as their authoritative result settles.
  */
-export function useStablePracticeActorKey(courseKey: string, anonymous?: { current: boolean }): string {
-  const oauth = trpc.auth.me.useQuery(undefined, { retry: false });
-  const email = trpc.dashboardAuth.me.useQuery(undefined, { retry: false });
+export function useStablePracticeActorKey(courseKey: string, anonymous?: { current: boolean }, pending?: { current: boolean }, passive = false): string {
+  const oauth = trpc.auth.me.useQuery(undefined, { retry: false, ...(passive && { refetchOnMount: false }) });
+  const email = trpc.dashboardAuth.me.useQuery(undefined, { retry: false, ...(passive && { refetchOnMount: false }) });
   const settled = useRef("unverified");
+  const checking = practiceIdentityPending(oauth, email);
+  if (pending) pending.current = checking;
   if (oauth.isError || email.isError || oauth.isLoading || email.isLoading) {
     settled.current = "unverified";
     if (anonymous) anonymous.current = false;
-  } else if (!oauth.isFetching && !email.isFetching) {
+  } else if (!checking) {
     const identity = oauth.data ? `user:${oauth.data.id}` : email.data?.email?.trim().toLowerCase();
     const course = resolveCourseKey(courseKey);
     if (anonymous) anonymous.current = !!course && oauth.data === null && email.data !== undefined && !identity;
@@ -58,15 +92,20 @@ export function useStablePracticeActorKey(courseKey: string, anonymous?: { curre
   return settled.current;
 }
 export default function PracticeSaveStatus({ courseKey }: { courseKey?: string }) {
-  const scope = useVerifiedPracticeSaveScope(courseKey ?? "");
+  const scope = useVerifiedPracticeSaveScope(courseKey ?? "", true);
   const t = useStudyText();
+  const actor = useStablePracticeActorKey(courseKey ?? "", undefined, undefined, true);
+  const lifetime = useRef({ actor, generation: 0 });
+  if (lifetime.current.actor !== actor) lifetime.current = { actor, generation: lifetime.current.generation + 1 };
+  const dispatchReady = usePracticeDispatchReady(courseKey ?? "");
+  const dispatchGuard = useRef(createOperationDispatchGuard()).current;
   const activeScope = useRef<string | null>(null);
   activeScope.current = scope ? key(scope) : null;
   const mounted = useRef(true);
   const busy = useRef(false);
   const [retrying, setRetrying] = useState(false);
   const [, render] = useState(0);
-  const mutation = trpc.quiz.logAttempt.useMutation({ retry: false });
+  const mutation = trpc.quiz.logAttempt.useMutation({ retry: false, networkMode: "always", trpc: dispatchGuard.trpc });
   useEffect(() => {
     mounted.current = true;
     // Acknowledgement markers otherwise accumulate for the life of the browser profile.
@@ -88,10 +127,16 @@ export default function PracticeSaveStatus({ courseKey }: { courseKey?: string }
     if (!scope || busy.current || activeScope.current !== key(scope)) return;
     busy.current = true; setRetrying(true);
     const originalScope = scope;
-    const isActive = () => mounted.current && activeScope.current === key(originalScope);
+    const originalLifetime = lifetime.current;
+    const isActive = () => mounted.current && lifetime.current === originalLifetime &&
+      activeScope.current === key(originalScope) && dispatchReady(key(originalScope));
+    // A sent request can acknowledge while identity is pending or this panel is
+    // unmounted. Only notify exact-item observers; they independently enforce
+    // their own mounted owner/generation/payload guards before reconciliation.
+    const canReconcileAcknowledgement = () => lifetime.current === originalLifetime;
     try {
       const message = await retryPendingPracticeSave(window.localStorage, originalScope, item.operationId,
-        input => mutation.mutateAsync(input), isActive);
+        input => mutation.mutateAsync(dispatchGuard.bind(input, isActive)), isActive, canReconcileAcknowledgement);
       // Never show another learner's response in the currently active scope.
       notifyPracticeSave(originalScope, message);
     } catch { notifyPracticeSave(originalScope, t("save.storageNoRetry")); }

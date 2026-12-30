@@ -56,7 +56,7 @@ beforeAll(async () => {
           "@/lib/anonymousAnalytics": `export const getAnonymousAnalyticsId=()=>'synthetic-visitor';`,
           "@/components/QuizGate": `export const setTrialUnlocked=()=>{};`,
           "@/components/QuizSettingsDrawer": `export const DEFAULT_QUIZ_SETTINGS={sessionSize:window.config.sessionSize??15,difficulty:'all',timedMode:false,timedSeconds:60};`,
-          "@/components/PracticeSaveStatus": `export const useStablePracticeActorKey=()=>window.actor;`,
+          "@/components/PracticeSaveStatus": `export const useStablePracticeActorKey=(_course,_anonymous,pending)=>{if(pending)pending.current=false;return window.actor};export const usePracticeDispatchReady=()=>()=>true;`,
           "@/hooks/useAssessmentActivity": `const observeFor=()=>{};const retry=()=>Promise.resolve();export const useAssessmentActivity=()=>({observeFor,retry});`,
           "@/hooks/useLearningActivitySession": `export const useLearningActivitySession=()=>{};`,
           "@/components/QuizModeBar": `

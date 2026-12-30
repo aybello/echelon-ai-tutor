@@ -34,7 +34,13 @@ vi.mock("react", async original => {
 vi.mock("wouter", () => ({ useSearch: () => "", useLocation: () => ["", vi.fn()], Link: () => null }));
 vi.mock("sonner", () => ({ toast: Object.assign(vi.fn(), { error: vi.fn() }) }));
 vi.mock("@/components/QuizGate", () => ({ setTrialUnlocked: vi.fn() }));
-vi.mock("@/components/PracticeSaveStatus", () => ({ useStablePracticeActorKey: () => JSON.stringify({ identity: harness.actor, courseKey: "class1-water" }) }));
+vi.mock("@/components/PracticeSaveStatus", () => ({
+  useStablePracticeActorKey: (_course: string, _anonymous: unknown, pending?: { current: boolean }) => {
+    if (pending) pending.current = false;
+    return JSON.stringify({ identity: harness.actor, courseKey: "class1-water" });
+  },
+  usePracticeDispatchReady: () => () => true,
+}));
 vi.mock("@/components/QuizModeBar", () => ({ useAttemptLogger: () => harness.log }));
 vi.mock("@/hooks/useLearningActivitySession", () => ({ useLearningActivitySession: () => {} }));
 vi.mock("@/components/QuizSettingsDrawer", () => ({ DEFAULT_QUIZ_SETTINGS: { sessionSize: 2, difficulty: "all", timedMode: false } }));
