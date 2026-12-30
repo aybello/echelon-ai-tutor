@@ -8,8 +8,11 @@ import { trpc } from "@/lib/trpc";
  * The one-tap Quick 10 button at the top of the student dashboard. It starts ten questions for the course the
  * learner studied most recently. A learner with more than one course can switch course first.
  */
-export default function Quick10Button({ enabled, preferredCourseKey }: { enabled: boolean; preferredCourseKey?: string }) {
-  const courses = trpc.quick10.courses.useQuery(undefined, { enabled, retry: false, refetchOnWindowFocus: false });
+export default function Quick10Button({ enabled, preferredCourseKey, scope }: { enabled: boolean; preferredCourseKey?: string; scope?: string }) {
+  const courses = trpc.quick10.courses.useQuery(undefined, {
+    enabled, retry: false, refetchOnWindowFocus: false, refetchOnReconnect: false, gcTime: 0,
+    queryKeyHashFn: key => JSON.stringify([scope, key]),
+  });
   const [chosen, setChosen] = useState<string | null>(null);
 
   const list = (courses.data?.courses ?? []).filter(course => isQuick10Eligible(course.courseKey));

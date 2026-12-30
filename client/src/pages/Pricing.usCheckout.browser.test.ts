@@ -26,9 +26,11 @@ beforeAll(async () => {
         getMySubscriptions:empty,getMySubscriptionsForEmailSession:empty,
         createSubscriptionCheckout:mutateNothing,
         getCommercialAvailability:{useQuery:()=>{
-          const [failed,setFailed]=useState(window.statusFlag==="inventory-error");
+          const cached=window.statusFlag==="inventory-cached-error";
+          const [failed,setFailed]=useState(cached || window.statusFlag==="inventory-error");
+          const empty=window.statusFlag==="inventory-empty";
           return {
-            data:failed?undefined:{products:["us-class1-water","us-class1-water-dist","us-texas-class-d-water","wpi-class1-water","wpi-class1-water-dist","wpi-class2-water-dist","wpi-class3-water"].map(key=>({key,questionCount:200}))},
+            data:failed && !cached?undefined:{products:empty?[]:["us-class1-water","us-class1-water-dist","us-texas-class-d-water","wpi-class1-water","wpi-class1-water-dist","wpi-class2-water-dist","wpi-class3-water"].map(key=>({key,questionCount:200}))},
             isError:failed, isLoading:false, isFetching:false, refetch:()=>{window.retries=(window.retries||0)+1;setFailed(false);}
           };
         }},
@@ -47,7 +49,8 @@ beforeAll(async () => {
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import {createRoot} from "react-dom/client";
       import Pricing from "./client/src/pages/Pricing";
-      createRoot(document.getElementById("root")).render(<Pricing />);` },
+      import {SiteLanguageProvider} from "@/lib/siteLanguage";
+      createRoot(document.getElementById("root")).render(<SiteLanguageProvider><Pricing /></SiteLanguageProvider>);` },
     alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
     plugins: [{ name: "offline-pricing", setup(builder) {
       builder.onResolve({filter: /^@\//}, args => args.path in fixture ? {path: args.path, namespace: "fixture"} : undefined);
@@ -208,6 +211,8 @@ describe("US individual pricing checkout", {timeout: 20_000}, () => {
       const alert = list.getByRole("alert");
       await alert.waitFor();
       expect(await alert.textContent()).toContain("We could not check which courses are open for purchase.");
+      expect(await page.getByText("No course is currently open for purchase").count()).toBe(0);
+      expect(await page.locator(".pricing-trust-caption").textContent()).toContain("Course availability could not be verified");
       // Prices stay readable. Nothing looks clickable that would do nothing you can see.
       const course = list.getByRole("button", { name: /Class (III|3)|Class III/ }).first();
       expect(await course.isDisabled()).toBe(true);
@@ -220,12 +225,44 @@ describe("US individual pricing checkout", {timeout: 20_000}, () => {
       await alert.waitFor({ state: "detached" });
       expect(await page.evaluate(() => (window as any).retries)).toBe(1);
       expect(await course.isEnabled()).toBe(true);
+      expect(await page.locator(".pricing-trust-caption").textContent()).toContain("verified questions across");
       await course.click();
       await page.waitForURL(/product=wpi-class3-water/);
       const buy = page.getByRole("button", { name: /Buy course pass|^Get .*Pass/ }).first();
       await buy.waitFor();
       expect(await calls(page)).toEqual([]);
     } finally { await page.close(); }
+  });
+
+  it.each([
+    ["en-CA", "Course availability could not be verified", "No course is currently open for purchase", "verified questions across"],
+    ["fr-CA", "La disponibilité des cours n’a pas pu être vérifiée", "Aucun cours n’est actuellement offert à l’achat", "questions validées dans"],
+  ])("distinguishes a failed refresh with cached prices from a confirmed empty list in %s", async (locale, unavailable, empty, verified) => {
+    const url = "https://echeloninstitute.ca/pricing?province=BC&product=wpi-class1-water";
+    const page = await browser.newPage({ locale });
+    try {
+      await mount(page, url, "inventory-cached-error");
+      const caption = page.locator(".pricing-trust-caption");
+      const alert = page.locator(".pricing-price-alert");
+      await alert.waitFor();
+      expect(await caption.textContent()).toContain(unavailable);
+      expect(await page.getByText(empty).count()).toBe(0);
+      expect(await page.getByText(verified).count()).toBe(0);
+      expect(await page.locator("#individual-course-picker").inputValue()).toBe("");
+      await alert.getByRole("button").click();
+      await alert.waitFor({ state: "detached" });
+      expect(await caption.textContent()).toContain(verified);
+      expect(await page.locator("#individual-course-picker").inputValue()).toBe("wpi-class1-water");
+      expect(await calls(page)).toEqual([]);
+    } finally { await page.close(); }
+
+    const emptyPage = await browser.newPage({ locale });
+    try {
+      await mount(emptyPage, url, "inventory-empty");
+      expect(await emptyPage.locator(".pricing-trust-caption").textContent()).toContain(empty);
+      expect(await emptyPage.locator(".pricing-price-alert").count()).toBe(0);
+      expect(await calls(emptyPage)).toEqual([]);
+    } finally { await emptyPage.close(); }
   });
 
   it.each(["owned", "access-error", "inventory-error"])("blocks duplicate or unverified US checkout on %s", async flag => {

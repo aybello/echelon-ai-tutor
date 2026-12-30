@@ -1436,13 +1436,15 @@ export default function Pricing() {
   const visibleKeys = new Set(relevantIndividualProducts.map(product => product.key));
   const inventory = operatorInventory(commercialAvailability.isError ? undefined : commercialAvailability.data?.products.filter(product => visibleKeys.has(product.key)));
   const liveQuestionTotal = inventory.live ? inventory.questions : 0;
-  const liveCourseLabel = commercialAvailability.isLoading
-    ? tr("Checking live course availability…", "Vérification en temps réel de la disponibilité des cours…")
-    : liveQuestionTotal > 0
-      ? tr(`${liveQuestionTotal.toLocaleString("en-CA")} verified questions across ${relevantIndividualProducts.length} currently available course${relevantIndividualProducts.length === 1 ? "" : "s"}`, `${liveQuestionTotal.toLocaleString("fr-CA")} questions validées dans ${relevantIndividualProducts.length} cours actuellement offert${relevantIndividualProducts.length === 1 ? "" : "s"}`)
-      : relevantIndividualProducts.length
-        ? tr("Question counts are temporarily unavailable", "Le nombre de questions est temporairement indisponible")
-        : tr("No course is currently open for purchase", "Aucun cours n’est actuellement offert à l’achat");
+  const liveCourseLabel = commercialAvailability.isError
+    ? tr("Course availability could not be verified", "La disponibilité des cours n’a pas pu être vérifiée")
+    : commercialAvailability.isLoading || !commercialAvailability.data
+      ? tr("Checking live course availability…", "Vérification en temps réel de la disponibilité des cours…")
+      : liveQuestionTotal > 0
+        ? tr(`${liveQuestionTotal.toLocaleString("en-CA")} verified questions across ${relevantIndividualProducts.length} currently available course${relevantIndividualProducts.length === 1 ? "" : "s"}`, `${liveQuestionTotal.toLocaleString("fr-CA")} questions validées dans ${relevantIndividualProducts.length} cours actuellement offert${relevantIndividualProducts.length === 1 ? "" : "s"}`)
+        : relevantIndividualProducts.length
+          ? tr("Question counts are temporarily unavailable", "Le nombre de questions est temporairement indisponible")
+          : tr("No course is currently open for purchase", "Aucun cours n’est actuellement offert à l’achat");
 
   const { selectedProductKey } = availablePricingSelection(
     searchString, commercialAvailability.data ? liveProductKeys : undefined,
@@ -1521,7 +1523,7 @@ export default function Pricing() {
           ))}
         </ul>
       ) : (
-        <p className="pricing-price-note" role="status">{commercialAvailability.isLoading ? tr("Checking live course availability…", "Vérification en temps réel de la disponibilité des cours…") : tr("No course is currently open for purchase", "Aucun cours n’est actuellement offert à l’achat")}</p>
+        <p className="pricing-price-note" role="status">{liveCourseLabel}</p>
       )}
       <p className="pricing-price-note">{tr("Choose a course to see what it includes and to buy. Every pass includes unlimited practice, the AI Tutor and step-by-step solutions. Plus applicable tax, calculated at checkout.", "Choisissez un cours pour voir ce qu’il comprend et l’acheter. Chaque accès comprend des exercices illimités, le Tuteur IA et des solutions étape par étape. Taxes applicables en sus, calculées au paiement.")}</p>
       {isUSPreparation && (

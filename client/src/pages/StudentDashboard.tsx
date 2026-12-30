@@ -26,7 +26,7 @@ import { SuggestionButton } from "@/components/FeatureSuggestion";
 import GamesCard from "@/components/GamesCard";
 import { TutorGuideMark } from "@/components/TutorGuideMark";
 import "@/components/StudyWorkspace.css";
-import { useMemo, useRef, useState, useEffect } from "react";
+import { useId, useMemo, useRef, useState, useEffect } from "react";
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -126,10 +126,45 @@ export default function StudentDashboard() {
     noindex: true
   });
 
-  const { user, loading: authLoading, isAuthenticated } = useAuth();
+  const auth = useAuth();
+  const email = trpc.dashboardAuth.me.useQuery(undefined, { retry: false });
+  const emailSession = email.data?.email ?? null;
+  const owner = auth.user ? `user:${auth.user.id}` : emailSession ? `email:${emailSession}` : "guest";
+  const checking = Boolean(auth.loading || auth.identityPending || email.isLoading || email.isFetching || email.fetchStatus === "paused");
+  const failed = Boolean(auth.error || email.isError);
 
-  // Email OTP login state
-  const dashboardMe = trpc.dashboardAuth.me.useQuery();
+  // Keep the navigation mounted during checks. Reset learner drafts only when
+  // the account changes, never on an ordinary return to the same tab.
+  return (
+    <div className="learner-redesign learner-dashboard study-dashboard" style={{ fontFamily: "Sora, sans-serif", background: "#F8FAFC", minHeight: "100vh" }}>
+      <style>{DASHBOARD_RESPONSIVE_STYLES}</style>
+      <SiteNav currentPath="/dashboard" />
+      <LearnerDashboard key={owner} user={auth.user} emailSession={emailSession}
+        checking={checking} failed={failed} retry={() => { void auth.refresh(); void email.refetch(); }} />
+    </div>
+  );
+}
+
+function LearnerDashboard({ user, emailSession, checking, failed, retry }: {
+  user: ReturnType<typeof useAuth>["user"];
+  emailSession: string | null;
+  checking: boolean;
+  failed: boolean;
+  retry: () => void;
+}) {
+  const tr = useT();
+  const isAuthenticated = Boolean(user);
+  const authResolved = !checking && !failed;
+  // Scope the cache to this mount. Keep the tRPC keys intact for normal
+  // invalidation, but never accept a late result from a previous learner.
+  const scope = useId();
+  const scoped = {
+    gcTime: 0,
+    retry: false,
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
+    queryKeyHashFn: (key: readonly unknown[]) => JSON.stringify([scope, key]),
+  } as const;
   const sendOtp = trpc.dashboardAuth.sendOtp.useMutation();
   const verifyOtp = trpc.dashboardAuth.verifyOtp.useMutation();
   const { logout: handleDashboardLogout, isPending: logoutPending } = useLogout();
@@ -179,19 +214,18 @@ export default function StudentDashboard() {
   }, []);
 
   // Determine if the user is authenticated via either OAuth or email OTP
-  const emailSession = dashboardMe.data?.email ?? null;
   const signedIn = isAuthenticated || !!emailSession;
+  const verified = authResolved && signedIn;
   // Multi-state passes track activity in their own workspace. Wait for the
   // default course before starting any quiz metrics or diagnostic requests.
-  const studyFocus = trpc.dashboard.studyFocus.useQuery(undefined, { enabled: signedIn && !selectedCourseKey, retry: false });
+  const studyFocus = trpc.dashboard.studyFocus.useQuery(undefined, { ...scoped, enabled: verified && !selectedCourseKey });
   const waitingForFocus = signedIn && !selectedCourseKey && studyFocus.isLoading;
   const dashboardCourseKey = selectedCourseKey ?? studyFocus.data?.courseKey;
   const pass = wastewaterStreamForProduct(dashboardCourseKey);
   const dashboardDestination = pass
     ? safeCurrentDestination(`${wastewaterStudyHref(pass)}?${dashboardSearch}`)
     : `/dashboard${dashboardSearch ? `?${dashboardSearch}` : ""}`;
-  const hasAccess = signedIn && !waitingForFocus && !pass; // Standard quiz dashboard only
-  const authResolved = !authLoading && !dashboardMe.isLoading;
+  const hasAccess = verified && !waitingForFocus && !pass; // Standard quiz dashboard only
   const displayName = user?.name?.split(" ")[0] ?? emailSession?.split("@")[0] ?? "Operator";
 
   const handleSendOtp = async () => {
@@ -217,37 +251,38 @@ export default function StudentDashboard() {
     }
   };
 
-  const overview = trpc.dashboard.overview.useQuery(selectedCourseKey ? { courseKey: selectedCourseKey } : undefined, { enabled: hasAccess, retry: false });
+  const historyOptions = { ...scoped, enabled: hasAccess };
+  const overview = trpc.dashboard.overview.useQuery(selectedCourseKey ? { courseKey: selectedCourseKey } : undefined, historyOptions);
   // End dates of the learner's passes. The date sits beside the course, and a
   // pass that has ended is named with a renewal instead of a generic start screen.
   // Asked only once this dashboard is the one on screen, like its other figures.
-  const { passes, openCourses, sharedCourses, checking: checkingPasses } = usePassTerms(hasAccess);
+  const { passes, openCourses, sharedCourses, checking: checkingPasses } = usePassTerms(signedIn && !waitingForFocus && !pass);
   const endedPassList = endedPasses(passes, openCourses);
   const accessEnds = accessEndByCourse(passes, sharedCourses);
   // The date line keeps its place while the account is rechecked on a return to this tab.
   const hadAccessLine = useRef(false);
-  const dailyActivity = trpc.dashboard.dailyActivity.useQuery(undefined, { enabled: hasAccess, retry: false });
-  const topicAccuracy = trpc.dashboard.topicAccuracy.useQuery(selectedCourseKey ? { courseKey: selectedCourseKey } : undefined, { enabled: hasAccess, retry: false });
-  const courseBreakdown = trpc.dashboard.courseBreakdown.useQuery(undefined, { enabled: hasAccess, retry: false });
-  const difficultyBreakdown = trpc.dashboard.difficultyBreakdown.useQuery(undefined, { enabled: hasAccess, retry: false });
-  const recentSessions = trpc.dashboard.recentSessions.useQuery(selectedCourseKey ? { courseKey: selectedCourseKey } : undefined, { enabled: hasAccess, retry: false });
+  const dailyActivity = trpc.dashboard.dailyActivity.useQuery(undefined, historyOptions);
+  const topicAccuracy = trpc.dashboard.topicAccuracy.useQuery(selectedCourseKey ? { courseKey: selectedCourseKey } : undefined, historyOptions);
+  const courseBreakdown = trpc.dashboard.courseBreakdown.useQuery(undefined, historyOptions);
+  const difficultyBreakdown = trpc.dashboard.difficultyBreakdown.useQuery(undefined, historyOptions);
+  const recentSessions = trpc.dashboard.recentSessions.useQuery(selectedCourseKey ? { courseKey: selectedCourseKey } : undefined, historyOptions);
   const studyDay = localStudyDay(new Date());
   const examCountdown = trpc.dashboard.examCountdown.useQuery(
     dashboardCourseKey ? { courseKey: dashboardCourseKey, today: studyDay } : undefined,
-    { enabled: hasAccess && !!dashboardCourseKey, retry: false },
+    { ...scoped, enabled: hasAccess && !!dashboardCourseKey },
   );
   const revision = trpc.dashboard.revisionPlan.useQuery(
     { courseKey: dashboardCourseKey ?? "" },
-    { enabled: hasAccess && !!dashboardCourseKey, retry: false, staleTime: 0 },
+    { ...scoped, enabled: hasAccess && !!dashboardCourseKey, staleTime: 0 },
   );
-  const aiSessions = trpc.dashboard.aiSessionHistory.useQuery(undefined, { enabled: hasAccess, retry: false });
-  const recommendedResources = trpc.dashboard.recommendedResources.useQuery(selectedCourseKey ? { courseKey: selectedCourseKey } : undefined, { enabled: hasAccess, retry: false });
-  const readinessScore = trpc.dashboard.readinessScore.useQuery(selectedCourseKey ? { examType: selectedCourseKey } : undefined, { enabled: hasAccess, retry: false });
+  const aiSessions = trpc.dashboard.aiSessionHistory.useQuery(undefined, historyOptions);
+  const recommendedResources = trpc.dashboard.recommendedResources.useQuery(selectedCourseKey ? { courseKey: selectedCourseKey } : undefined, historyOptions);
+  const readinessScore = trpc.dashboard.readinessScore.useQuery(selectedCourseKey ? { examType: selectedCourseKey } : undefined, historyOptions);
   const outcomeCourseKey = dashboardCourseKey ?? "oit";
   const outcomeSaved = savedOutcome?.courseKey === outcomeCourseKey;
   const myExamOutcome = trpc.dashboard.myExamOutcome.useQuery(
     { courseKey: outcomeCourseKey },
-    { enabled: hasAccess, retry: false },
+    historyOptions,
   );
   const canSharePass = outcomeSaved
     ? savedOutcome?.result === "passed"
@@ -259,7 +294,7 @@ export default function StudentDashboard() {
       utils.dashboard.pendingExamResult.invalidate();
     },
   });
-  const pendingExamResult = trpc.dashboard.pendingExamResult.useQuery(undefined, { enabled: hasAccess, retry: false });
+  const pendingExamResult = trpc.dashboard.pendingExamResult.useQuery(undefined, historyOptions);
   const pendingDate = pendingExamResult.data?.courseKey === outcomeCourseKey ? pendingExamResult.data.examDate : undefined;
   // Older bookings fall outside the dashboard prompt window. Look up only a
   // result link's exact course, using the same verified identity as the server.
@@ -268,7 +303,7 @@ export default function StudentDashboard() {
     && !pendingExamResult.isLoading && !pendingDate);
   const booking = trpc.examDate.get.useQuery(
     { email: learnerEmail ?? "", productKey: selectedCourseKey ?? "" },
-    { enabled: needsBooking, retry: false },
+    { ...scoped, enabled: needsBooking },
   );
   const bookedDate = needsBooking && !booking.isError && booking.data?.productKey === outcomeCourseKey
     ? booking.data.examDate.slice(0, 10)
@@ -314,12 +349,12 @@ export default function StudentDashboard() {
   }, [requestedResult, selectedCourseKey, authResolved, hasAccess]);
   const openExamResult = (courseKey: string, result: "passed" | "failed") =>
     navigate(`/dashboard?course=${encodeURIComponent(courseKey)}&examResult=${result}`);
-  const studyPlan = trpc.dashboard.studyPlan.useQuery(selectedCourseKey ? { examType: selectedCourseKey } : undefined, { enabled: hasAccess, retry: false });
+  const studyPlan = trpc.dashboard.studyPlan.useQuery(selectedCourseKey ? { examType: selectedCourseKey } : undefined, historyOptions);
   // Unscoped activation chooses the first registered entitlement. A mixed
   // account can have a signed pass there even while studying a normal quiz.
   const activation = trpc.activation.status.useQuery(
     dashboardCourseKey ? { courseKey: dashboardCourseKey } : undefined,
-    { enabled: hasAccess && !!dashboardCourseKey, retry: false },
+    { ...scoped, enabled: hasAccess && !!dashboardCourseKey },
   );
 
   /* ── Activity chart data (last 30 days) ── */
@@ -410,14 +445,13 @@ export default function StudentDashboard() {
     }
   }, [authResolved, signedIn, dashboardDestination]);
 
-  /* ── Loading state ── */
-  if (authLoading || dashboardMe.isLoading || waitingForFocus) {
+  if (checking || failed || waitingForFocus) {
     return (
-      <div className="learner-redesign learner-dashboard" style={{ fontFamily: "Sora, sans-serif", background: "#F8FAFC", minHeight: "100vh" }}>
-        <SiteNav currentPath="/dashboard" />
-        <div style={{ maxWidth: 900, margin: "0 auto", padding: "80px 24px", textAlign: "center" }}>
-          <div style={{ color: "#475569", fontSize: 16 }}>{tr("Loading your dashboard…", "Chargement de votre tableau de bord…")}</div>
-        </div>
+      <div style={{ maxWidth: 900, margin: "0 auto", padding: "80px 24px", textAlign: "center", color: "#475569" }}>
+        {failed && !checking ? <div role="alert">
+          <p>{tr("We could not verify your sign-in.", "Nous n’avons pas pu vérifier votre connexion.")}</p>
+          <button type="button" className="min-h-11 underline" onClick={retry}>{tr("Try again", "Réessayer")}</button>
+        </div> : <div role="status">{tr("Loading your dashboard…", "Chargement de votre tableau de bord…")}</div>}
       </div>
     );
   }
@@ -426,14 +460,11 @@ export default function StudentDashboard() {
 
   if (!authResolved || !signedIn) {
     return (
-      <div className="learner-redesign learner-dashboard" style={{ fontFamily: "Sora, sans-serif", background: "#F8FAFC", minHeight: "100vh" }}>
-        <SiteNav currentPath="/dashboard" />
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: "60vh" }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: "60vh" }}>
           <div style={{ textAlign: "center", color: "#475569", fontSize: 14 }}>
             <div style={{ fontSize: 32, marginBottom: 12 }}>⏳</div>
             {tr("Redirecting to sign in…", "Redirection vers la page de connexion…")}
           </div>
-        </div>
       </div>
     );
   }
@@ -472,10 +503,7 @@ export default function StudentDashboard() {
   const stats = overview.data;
   const isLoading = overview.isLoading;
   return (
-    <div className="learner-redesign learner-dashboard study-dashboard" style={{ fontFamily: "Sora, sans-serif", background: "#F8FAFC", minHeight: "100vh" }}>
-      <style>{DASHBOARD_RESPONSIVE_STYLES}</style>
-      <SiteNav currentPath="/dashboard" />
-      <div className="study-dashboard-content" style={{ maxWidth: 1040, margin: "0 auto", padding: "28px 20px 100px" }}>
+    <div className="study-dashboard-content" style={{ maxWidth: 1040, margin: "0 auto", padding: "28px 20px 100px" }}>
 
         {/* ═══════════════════════════════════════════════════
             TOP SECTION: Welcome · Readiness · Countdown · Next Step
@@ -529,7 +557,7 @@ export default function StudentDashboard() {
         </div>
 
         <EndedPassList passes={endedPassList} checking={checkingPasses} />
-        <Quick10Button enabled={hasAccess} preferredCourseKey={selectedCourseKey} />
+        <Quick10Button scope={scope} enabled={hasAccess} preferredCourseKey={selectedCourseKey} />
         {!usStudy && <a className="mb-3 inline-flex min-h-11 items-center text-sm font-semibold text-blue-800 underline underline-offset-4" href="/offline-practice/index.html">{tr("Save 32 free questions for offline study", "Enregistrer 32 questions gratuites pour étudier hors ligne")}</a>}
 
         {pendingExamResult.data && !outcomeSaved && <section aria-labelledby="exam-followup-title" style={{ background: "#F0FDFA", border: "1px solid #99F6E4", borderRadius: 14, padding: "16px 18px", marginBottom: 20 }}>
@@ -1170,7 +1198,6 @@ export default function StudentDashboard() {
           <ReviewButton examType={selectedCourseKey ?? focusCourse?.courseKey ?? "general"} />
           <SuggestionButton courseKey={selectedCourseKey ?? focusCourse?.courseKey ?? "general"} />
         </div>
-      </div>
     </div>
   );
 }

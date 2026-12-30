@@ -15,8 +15,11 @@ export function FeatureSuggestionModal({ courseKey, source, onClose, onSubmitted
   const [followUpAllowed, setFollowUpAllowed] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
-  const emailSession = trpc.dashboardAuth.me.useQuery(undefined, { retry: false });
-  const account = trpc.auth.me.useQuery(undefined, { retry: false });
+  // The dashboard already observes both identities. Starting another check
+  // here would suspend its content and immediately close this dialog.
+  const identityOptions = { retry: false, refetchOnMount: source !== "dashboard" };
+  const emailSession = trpc.dashboardAuth.me.useQuery(undefined, identityOptions);
+  const account = trpc.auth.me.useQuery(undefined, identityOptions);
   const hasVerifiedEmail = Boolean(emailSession.data?.email || account.data?.email);
   const submit = trpc.featureRequests.submit.useMutation({
     onSuccess: () => { setError(""); setSaved(true); markSuggestionHandled(); onSubmitted?.(); },
