@@ -80,6 +80,9 @@ export default function WpiClass2WaterQuiz() {
       onCalcOnlyToggle={session.handleCalcOnlyToggle}
       questionStatus={session.questionStatus}
       questionError={session.questionError}
+      identityPaused={session.identityPaused}
+      ownsIdentityVerification
+      onRetryIdentity={session.retryIdentity}
       onRetryQuestions={session.retryQuestions}
       current={session.current}
       selected={session.selected}

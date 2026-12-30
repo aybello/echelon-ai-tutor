@@ -139,6 +139,7 @@ const snapshotSessionSchema = z.object({
 });
 
 export const trainingSnapshotSchema = z.object({
+  reviewVersion: z.string().length(64).optional(), // Absent on previously signed snapshots.
   version: z.literal(1), reportId: z.string().uuid(), orgId: z.number().int().positive(), operatorEmail: z.string().email(), operatorName: z.string().nullable(),
   courseKey: z.string().min(1), courseName: z.string().min(1), periodStart: z.string().datetime(), periodEnd: z.string().datetime(), signedAt: z.string().datetime(),
   summary: z.object({

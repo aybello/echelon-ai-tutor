@@ -200,8 +200,17 @@ export function practiceSaveInput(item: PendingPracticeSave, accessToken?: strin
     ...(accessToken ? { accessToken } : {}) };
 }
 
+// Same-tab observers may reconcile an existing, still-open activity page.
+// Never infer a successful retry from a storage change or a dismissed warning.
+const retryObservers = new Set<(item: PendingPracticeSave) => void>();
+export function onPracticeRetryConfirmed(observer: (item: PendingPracticeSave) => void) {
+  retryObservers.add(observer);
+  return () => { retryObservers.delete(observer); };
+}
+
 export async function retryPendingPracticeSave(storage: StorageLike, scope: PracticeSaveScope, operationId: string,
   save: (input: ReturnType<typeof practiceSaveInput>) => Promise<{ success: boolean }>, isScopeActive: () => boolean,
+  canReconcileAcknowledgement: () => boolean = isScopeActive,
 ): Promise<string> {
   const item = listPendingPracticeSaves(storage, scope).find(record => record.operationId === operationId);
   if (!item || !isScopeActive()) return "Account or course changed. No retry was sent.";
@@ -211,7 +220,15 @@ export async function retryPendingPracticeSave(storage: StorageLike, scope: Prac
     const accessToken = storage.getItem("echelon_access_token") ?? undefined;
     const result = await save(practiceSaveInput(item, accessToken));
     if (!result.success) return "Server did not confirm this answer. It remains pending; access or the original receipt may no longer be valid.";
-    return removePendingPracticeSave(storage, operationId)
+    const cleared = removePendingPracticeSave(storage, operationId);
+    // This is local delivery of the exact original item, not authority to send
+    // another request. Observers must enforce their own owner/payload guards.
+    if (canReconcileAcknowledgement()) {
+      for (const observer of retryObservers) {
+        try { observer(item); } catch { /* Observation must never change the saved answer. */ }
+      }
+    }
+    return cleared
       ? "Answer confirmed saved to your course history."
       : "Answer confirmed saved, but this browser could not clear its local warning. Dismiss the local record; no server history is deleted.";
   } catch { return "Save still unconfirmed. The original answer and retry ID are retained; no automatic retry was made."; }

@@ -5,7 +5,8 @@ import { appRouter } from "./routers";
 import { getDb } from "./db";
 import { signedHandoff } from "./signedMockHandoff";
 import { readRevisionPlan } from "./revisionPlan";
-import { mockHandoffs, examResults, questionAttempts, productAnalyticsEvents, questions, purchases, purchaseEmailOutbox } from "../drizzle/schema";
+import { commitStudySave, studyReceipt } from "./studySaveReceipts";
+import { commandRunHistory, studySaveReceipts, mockHandoffs, examResults, questionAttempts, productAnalyticsEvents, questions, purchases, purchaseEmailOutbox } from "../drizzle/schema";
 import { recordPurchaseWithConfirmation, deliverPurchaseEmails } from "./purchaseEmailOutbox";
 import type { TrpcContext } from "./_core/context";
 import { hashAnalyticsEmail } from "./analytics";
@@ -129,6 +130,32 @@ suite("learner reliability with a real database", () => {
       await expect(claim(winner)).rejects.toMatchObject({ code: "NOT_FOUND" });
     } finally {
       await db.delete(mockHandoffs).where(eq(mockHandoffs.sessionId, c.jti));
+    }
+  });
+
+  it("reuses a rolled-back study save ID and returns the winning review to both concurrent callers", async () => {
+    const guestId = randomUUID();
+    const receipt = studyReceipt(randomUUID(), "command", `guest:${guestId}`, { scenarioId: "qa" });
+    const history = () => db.select({ title: commandRunHistory.scenarioTitle }).from(commandRunHistory)
+      .where(eq(commandRunHistory.guestId, guestId));
+    const save = (title: string, fail = false) => commitStudySave(db, receipt, async tx => {
+      await tx.insert(commandRunHistory).values({
+        guestId, scenarioId: "qa", scenarioTitle: title, commandScore: 100, optimalCalls: 1, totalSteps: 1,
+      });
+      if (fail) throw new Error("Injected study save failure");
+    }, JSON.stringify({ title }));
+    try {
+      await expect(save("rolled back", true)).rejects.toThrow("Injected study save failure");
+      expect(await history()).toHaveLength(0);
+      const results = await Promise.all([save("Review A"), save("Review B")]);
+      expect(results.filter(result => !result.replay)).toHaveLength(1);
+      const winner = results[0].replay ? "Review B" : "Review A";
+      const expected = JSON.stringify({ title: winner });
+      expect(results.map(result => result.resultJson)).toEqual([expected, expected]);
+      expect(await history()).toEqual([{ title: winner }]);
+    } finally {
+      await db.delete(commandRunHistory).where(eq(commandRunHistory.guestId, guestId));
+      await db.delete(studySaveReceipts).where(eq(studySaveReceipts.operationId, receipt.operationId));
     }
   });
 

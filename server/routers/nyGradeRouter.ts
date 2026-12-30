@@ -48,6 +48,13 @@ const allowed = privateOnly.input(z.object({ path: z.string().min(1).max(64) }))
   const proofs = practiceProofs("echelon:" + scope, "ny-practice+jwt", nyRevision);
   return next({ ctx: { path, product, owner, scope, bank, proofs } });
 });
+// This receipt binds an already graded choice to this learner and bank
+// revision. It cannot authorize course access or a new answer.
+function reviewReceipt(owner: string, scope: string, id: number, choice: number | null) {
+  return createHmac("sha256", process.env.JWT_SECRET!)
+    .update(JSON.stringify(["ny-round-review-v1", owner, scope, id, choice])).digest("hex");
+}
+
 const bound = allowed.input(z.object({ owner: z.string().length(64), version: z.literal(nyRevision) }))
   .use(({ ctx, input, next }) => {
     if (input.owner !== ctx.owner) throw denied();
@@ -71,13 +78,28 @@ export const nyGradeRouter = router({
         return { id, module, question, difficulty, isCalc, options };
       }),
     })),
-  answer: bound.input(z.object({ id: item, token: z.string().max(4096), choice: z.number().int().min(0).max(3).nullable() }))
+  answer: bound.input(z.object({ id: item, includeReview: z.literal(true).optional(), token: z.string().max(4096), choice: z.number().int().min(0).max(3).nullable() }))
     .mutation(async ({ ctx, input }) => {
       if (!await permitsPracticeAttempt(input.token, ctx.scope, input.id, ctx.owner, true)) throw invalid();
       const { id, correctIndex, explanation, steps } = ctx.bank.questions[input.id-1];
       const feedback = input.choice === null ? null : await ctx.proofs.signPracticeTutorProof(ctx.owner, String(id), input.choice);
       if (feedback) void observePaidCourse(ctx, ctx.product, "paid_course_answered");
-      return { id, correctIndex, explanation, steps, feedback };
+      return { id, correctIndex, explanation, steps, feedback, ...(input.includeReview && {
+        review: reviewReceipt(ctx.owner, ctx.scope, id, input.choice),
+      }) };
+    }),
+  // Restore feedback without resubmitting answers or recording new attempts.
+  review: bound.input(z.object({ marks: z.array(z.object({
+    id: item, choice: z.number().int().min(0).max(3).nullable(),
+    review: z.string().regex(/^[0-9a-f]{64}$/),
+  })).min(1).max(50).refine(rows => new Set(rows.map(row => row.id)).size === rows.length) }))
+    .mutation(async ({ ctx, input }) => {
+      if (input.marks.some(row => row.review !== reviewReceipt(ctx.owner, ctx.scope, row.id, row.choice))) throw invalid();
+      return Promise.all(input.marks.map(async ({ id, choice }) => {
+        const { module, question, difficulty, isCalc, options, correctIndex, explanation, steps } = ctx.bank.questions[id - 1];
+        const feedback = choice === null ? null : await ctx.proofs.signPracticeTutorProof(ctx.owner, String(id), choice);
+        return { id, module, question, difficulty, isCalc, options, correctIndex, explanation, steps, feedback };
+      }));
     }),
   tutor: bound.input(z.object(courseTutorInput.shape)).mutation(async ({ ctx, input, signal }) => {
     const authority: CourseTutorAuthority = {

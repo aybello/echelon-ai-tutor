@@ -33,6 +33,12 @@ describe("exact historical CEU presentation projection", () => {
     expect(() => historicalCeuPresentationSource(tsxPath, tsx.replace("useAcademyResume(", "other("))).toThrow();
     expect(() => historicalCeuPresentationSource(tsxPath, tsx.replace('variant="overview"', 'variant="card"'))).toThrow();
   });
+  it.each(["guardTransport", "retry: false, refetchOnWindowFocus: false, refetchOnReconnect: false",
+    "useExamHistoryGuard(!!edit", "revision: base.revision", "firstPendingQuestion(record?.assessmentDraft)",
+    "saveSlide(failedSlide.slideIndex)", "setConflict({ latest })", "useCourseVerification(courseKey, recordQuery.data",
+  ])("rejects modified player recovery code at %s", change => {
+    expect(() => historicalCeuPresentationSource(tsxPath, tsx.replace(change, "changed"))).toThrow("Unexpected Academy recovery change");
+  });
   it("rejects any modified diagram stylesheet appendix", () => {
     expect(() => historicalCeuPresentationSource(cssPath, css.replace("margin: 28px 0 32px", "margin: 99px"))).toThrow();
   });

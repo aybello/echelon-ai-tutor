@@ -2,6 +2,7 @@ import { browserMark } from "@/lib/browserRevision";
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { z } from 'zod';
 import { flashcardProgressSchema, matchProgressSchema } from './StudyTools';
+import { readSignedQuick10 } from './signedQuick10';
 import type { SignedSession } from './SignedAssessments';
 
 type Book = { lessons: readonly { area: string }[]; practice: readonly { id: string; area: string }[] };
@@ -35,10 +36,30 @@ function progressSchema(snapshot: Snapshot) {
 }
 type Progress = ReturnType<typeof progressSchema>;
 
+const tabWarning = 'Another tab updated this course. Your Quick 10 and further changes stay in this tab. Reload after finishing to see the other tab’s progress.';
+
+// Each wastewater grade has its own Quick 10 in the same verified study
+// slot. Only the tab that holds the draft can have a conflicting round.
+function activeQuick10(slot: string, book: Book, tab: Saved, noSnapshot = false) {
+  try {
+    for (const key of Object.keys(sessionStorage)) {
+      if (!key.startsWith(slot + ':quick10:')) continue;
+      const draft = readSignedQuick10(key);
+      if (!draft || (!noSnapshot && draft.module !== tab.practiceModule) ||
+          (draft.module !== 'all' && !book.lessons.some(l => l.area === draft.module)) ||
+          !draft.ids.every(id => book.practice.some(q => q.id === id)) ||
+          !draft.checked.every((correct, i) => tab.seen.includes(draft.ids[i]) && tab.grades?.[draft.ids[i]] === correct)) continue;
+      return draft;
+    }
+  } catch { /* Tab storage unavailable. */ }
+}
+
 function restore(slot: string, book: Book, page: Saved['page'], snapshot: Snapshot, progress?: Progress) {
   const empty: Saved = { page, area: book.lessons[0]!.area, practiceModule: 'all', pid: '', seen: [], mock: null };
   let value = empty;
   let warning = '';
+  let shared: string | null = null;
+  let tabOnly = false;
   try {
     const raw = sessionStorage.getItem(slot);
     if (raw !== null) value = snapshot.parse(JSON.parse(raw));
@@ -48,11 +69,21 @@ function restore(slot: string, book: Book, page: Saved['page'], snapshot: Snapsh
   // and active tool even when a different tab has updated the study position.
   if (progress) {
     try {
-      const raw = localStorage.getItem(slot);
-      if (raw !== null) {
-        const stored = progress.parse(JSON.parse(raw));
-        const tool = value === empty && stored.page !== 'mock' ? stored.page : value.page;
-        value = { ...value, ...stored, page: tool, seen: [...value.seen, ...stored.seen], grades: { ...value.grades, ...stored.grades } };
+      shared = localStorage.getItem(slot);
+      if (shared !== null) {
+        const stored = progress.parse(JSON.parse(shared));
+        const quick = activeQuick10(slot, book, value, value === empty);
+        // Before the first grade this tab may only have a Quick 10 draft.
+        // A different course position must not replace its selected chapter.
+        if (quick && (value === empty ? stored.practiceModule !== quick.module
+          : JSON.stringify(progress.parse(value)) !== JSON.stringify({ ...stored, page: value.page }))) {
+          if (value === empty) value = { ...empty, practiceModule: quick.module };
+          tabOnly = true;
+          warning = tabWarning;
+        } else {
+          const tool = value === empty && stored.page !== 'mock' ? stored.page : value.page;
+          value = { ...value, ...stored, page: tool, seen: [...value.seen, ...stored.seen], grades: { ...value.grades, ...stored.grades } };
+        }
       }
     } catch { warning ||= 'Browser progress is unavailable. You can still study in this tab.'; }
   }
@@ -67,7 +98,7 @@ function restore(slot: string, book: Book, page: Saved['page'], snapshot: Snapsh
     value.revision = Object.fromEntries(Object.entries(value.revision).filter(([id]) => seen.has(id)));
   }
   if (!ids.has(value.pid)) value.pid = '';
-  return { value, warning };
+  return { value, warning, shared, tabOnly };
 }
 
 function matchesAttempt(mock: Saved['mock'], attempt: string) {
@@ -102,6 +133,8 @@ export function useSignedSession(slot: string, book: Book, questions: number, de
   const [initial] = useState(() => restore(slot, book, mode === 'review' ? 'home' : 'practice', snapshot, progress));
   const [saved, setSaved] = useState(initial.value);
   const current = useRef(saved);
+  const shared = useRef(initial.shared);
+  const tabOnly = useRef(initial.tabOnly);
   const mounted = useRef(false);
   const [warning, setWarning] = useState(initial.warning);
   const sync = useCallback(() => {
@@ -122,9 +155,18 @@ export function useSignedSession(slot: string, book: Book, questions: number, de
     if (change && change.kind !== 'submitted' && prior.mock?.kind === 'submitted' && matchesAttempt(change, prior.mock.attempt)) return false;
     const value = { ...prior, ...patch };
     if (changesMock) { delete value.startOperation; delete value.receiver; }
-    if (progress && !changesMock && value.page !== 'mock') {
-      try { localStorage.setItem(slot, JSON.stringify(progress.parse(value))); }
-      catch { setWarning('This browser could not save study progress beyond this tab.'); }
+    if (progress && !changesMock && value.page !== 'mock' && !tabOnly.current) {
+      try {
+        // The other tab may have saved while this view stayed mounted.
+        if (localStorage.getItem(slot) !== shared.current && activeQuick10(slot, book, prior)) {
+          tabOnly.current = true;
+          setWarning(tabWarning);
+        } else {
+          const next = JSON.stringify(progress.parse(value));
+          localStorage.setItem(slot, next);
+          shared.current = next;
+        }
+      } catch { setWarning('This browser could not save study progress beyond this tab.'); }
     }
     const persisted = commit(value);
     // A lost claim reply requires the same receiver ID even after a reload.
@@ -170,6 +212,7 @@ export function useSignedSession(slot: string, book: Book, questions: number, de
     return () => { mounted.current = false; window.removeEventListener(handoffEvent, receive); };
   }, [slot, sync, handoffEvent]);
   const session: SignedSession = { saved, save, denied, beginStart, retainStart, retainReceipt,
+    quick10: { key: slot + ':quick10', topic: '' },
     startLimitMessage: mode === 'free' ? 'This browser has reached its mock-start limit. Resume a saved mock or try again after four hours.' : undefined,
     changeModule: value => {
       const area = value ?? 'all';

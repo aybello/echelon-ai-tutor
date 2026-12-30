@@ -65,6 +65,7 @@ import { normalizeEmail } from "../_core/access";
 import { readFlexCheckoutStatus } from "../teams/flexCheckoutStatus";
 import {
   checkExtensionEligibility,
+  recoverRetakeExtensionCheckout,
   createRetakeExtensionCheckout,
 } from "../teams/flexExtensionService";
 
@@ -282,6 +283,10 @@ export const teamFlexRouter = router({
       const identity = requireVerifiedOperator(ctx);
       return checkExtensionEligibility(input.licenceId, identity);
     }),
+
+  recoverRetakeExtensionCheckout: publicProcedure
+    .input(z.object({ licenceId: z.number().int().positive() }).strict())
+    .mutation(({ ctx, input }) => recoverRetakeExtensionCheckout(input.licenceId, requireVerifiedOperator(ctx))),
 
   createRetakeExtensionCheckout: publicProcedure
     .input(z.object({ licenceId: z.number().int().positive() }))

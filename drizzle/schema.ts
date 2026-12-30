@@ -1279,6 +1279,16 @@ export const commandDrillQueue = mysqlTable("command_drill_queue", {
 export type CommandDrillQueue = typeof commandDrillQueue.$inferSelect;
 export type InsertCommandDrillQueue = typeof commandDrillQueue.$inferInsert;
 
+// One receipt per client operation, committed atomically with the associated
+// history or counters. Ownership and chat payloads are hashed; resultJson can
+// contain private Command decisions and reviews. Never expose via Data Explorer.
+export const studySaveReceipts = mysqlTable("study_save_receipts", {
+  operationId: varchar("operationId", { length: 36 }).primaryKey(),
+  payloadHash: varchar("payloadHash", { length: 64 }).notNull(),
+  resultJson: text("resultJson"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
 /**
  * Command run history — one row per completed scenario run.
  * Powers personal score timeline and the operator leaderboard.

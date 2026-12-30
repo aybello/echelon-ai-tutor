@@ -11,7 +11,8 @@ const origin = "https://course-pass-fixture.test";
 const activatePath = "teamFlex.activateLicence";
 const claimPath = "teamFlex.claimInvitation";
 const extensionPath = "teamFlex.createRetakeExtensionCheckout";
-type Scenario = "activate" | "claim" | "extension";
+const recoveryPath = "teamFlex.recoverRetakeExtensionCheckout";
+type Scenario = "activate" | "claim" | "extension" | "newPair" | "resumePair";
 const modules: Record<string, string> = {
   "@/components/LandingNav": "export default ()=>null;",
   "@/lib/learnerActivityPreference": "export const learnerActivityPreference=()=> 'off';",
@@ -74,7 +75,7 @@ async function fixture(scenario: Scenario, run: (page: Page) => Promise<void>) {
       const w = window as any;
       const state: any = w.claimFixture = {
         owner: "A", calls: [], batchHolds: new Set(), batches: [],
-        status: { A: scenario === "claim" ? "invited" : scenario === "extension" ? "active" : "assigned", B: "assigned" },
+        status: { A: scenario === "claim" ? "invited" : scenario === "activate" ? "assigned" : "active", B: "assigned" },
         scheduleBatch(dispatch: () => void, items: any[]) {
           return setTimeout(() => {
             if (!items.some(item => state.batchHolds.has(item.key.path))) return dispatch();
@@ -110,21 +111,27 @@ async function fixture(scenario: Scenario, run: (page: Page) => Promise<void>) {
             mockExamPath: owner === "A" ? "/us-class1-water-mock" : "/us-texas-class-d-water-mock",
             termMonths: 6, activationDeadline: "2099-01-01T00:00:00Z", accessEndsAt: "2099-07-01T00:00:00Z",
           }];
-          else if (path === "teamFlex.getRetakeExtensionEligibility") json = { eligible: owner === "A", priceCents: 4900 };
+          else if (path === "teamFlex.getRetakeExtensionEligibility") json = {
+            eligible: owner === "A" && scenario !== "resumePair", priceCents: 4900, pendingCheckout: scenario === "resumePair",
+          };
           else if (path === "teamFlex.activateLicence" || path === "teamFlex.claimInvitation") {
             state.status[owner] = path === "teamFlex.activateLicence" ? "active" : "assigned";
             json = { licenceId: id };
-          } else if (path === "teamFlex.createRetakeExtensionCheckout") {
+          } else if (path === "teamFlex.createRetakeExtensionCheckout" || path === "teamFlex.recoverRetakeExtensionCheckout") {
             // Deliberately ignore AbortSignal: already-dispatched success can
             // arrive after unmount. A finite watchdog prevents a hung fixture.
             json = await new Promise((resolve, reject) => {
               const timer = setTimeout(() => reject(new Error("Held extension response was not released")), 10000);
-              call.release = () => {
+              call.release = (licenceId = id) => {
                 clearTimeout(timer);
-                resolve({ url: location.origin + "/old-checkout?session_id=cs_old_A" });
+                const url = scenario === "extension" ? location.origin + "/old-checkout?session_id=cs_old_A" : "#open";
+                resolve({ state: "open", licenceId, url });
               };
             });
           } else throw new Error("Unexpected synthetic RPC: " + path);
+          if (path === "teamFlex.myLicences" && (scenario === "newPair" || scenario === "resumePair")) {
+            json.push({ ...json[0], id: 33, status: "expired", courseName: "Second pass" });
+          }
           call.settled = true;
           return { result: { data: { json } } };
         }));
@@ -225,3 +232,33 @@ it("ignores an already-dispatched extension success after account change without
     // fixture also asserts the original URL and zero attempted checkout navigations.
   });
 }, 20000);
+
+for (const scenario of ["newPair", "resumePair"] as const) {
+  it(`locks the picker and checks the returned pass before navigating for ${scenario}`, async () => {
+    await fixture(scenario, async page => {
+      const path = scenario === "newPair" ? extensionPath : recoveryPath;
+      const picker = page.getByLabel("Choose a Course Pass");
+      const action = page.getByRole("button", { name: /Buy 90-day Retake Extension|Check and resume checkout/ });
+      await picker.selectOption("11");
+      for (const licenceId of [33, 11]) {
+        await action.click();
+        await page.waitForFunction(path => (window as any).claimFixture.calls.some((call: any) =>
+          call.path === path && !call.settled && !!call.release), path);
+        expect(await picker.isDisabled()).toBe(true);
+        expect(await page.getByRole("button", { name: /Checking…|Opening secure checkout…/ }).isDisabled()).toBe(true);
+        await page.evaluate(({ path, licenceId }) => (window as any).claimFixture.calls.find((call: any) =>
+          call.path === path && !call.settled).release(licenceId), { path, licenceId });
+        if (licenceId === 33) {
+          await page.getByText(/Your Course Pass could not be confirmed/).waitFor();
+          await action.waitFor();
+          expect(await picker.inputValue()).toBe("11");
+          expect(await picker.isEnabled()).toBe(true);
+          expect(page.url()).toBe(origin + "/course-pass/claim");
+        } else {
+          await page.waitForURL(url => url.hash === "#open");
+          await page.evaluate(() => history.replaceState(null, "", location.pathname));
+        }
+      }
+    });
+  }, 20000);
+}

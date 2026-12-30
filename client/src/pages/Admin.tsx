@@ -1,4 +1,4 @@
-import {FounderPanel} from "@/components/admin/FounderReport";
+import {FounderPanel, reportingAccessLost} from "@/components/admin/FounderReport";
 import {FounderOverview} from "@/components/admin/FounderOverview";
 import {RefreshCw, CalendarDays, ChevronDown, AlertCircle, GraduationCap, Settings2} from "lucide-react";
 import { formatPurchaseAmount } from "@shared/purchaseCurrency";
@@ -272,8 +272,9 @@ function AdminWorkspace() {
     queryKeyHashFn:key=>JSON.stringify([user?.id,key]),
   });
   useEffect(() => {
-    if (founderQ.error) setSpendEditor(null);
+    if (reportingAccessLost(founderQ.error)) setSpendEditor(null);
   }, [founderQ.error]);
+  useEffect(() => { setSpendEditor(null); }, [user?.id]);
   const changeCurrency=(code:"cad"|"usd")=>{
     if(!spendEditor){setCurrency(code);setStudyRegion("");}
   };
@@ -848,8 +849,9 @@ function AdminWorkspace() {
             <details ref={founderRef} className="admin-report-details">
               <summary>Acquisition costs, course sales and verified results · {overviewDays} days</summary>
               {founderQ.isLoading && <p role="status">Loading paid course and team figures…</p>}
-              {founderQ.error && <p role="alert">Could not refresh this report. Check the reporting tables and retry.</p>}
-              {founderQ.data && !founderQ.error && <FounderPanel key={founderQ.data.days[0]}
+              {founderQ.error && <p role="alert">Could not refresh this report. Any figures shown are from the last successful load. Retry before saving.</p>}
+              {founderQ.data && !reportingAccessLost(founderQ.error) && <FounderPanel
+                key={JSON.stringify([user?.id, founderQ.data.days[0], founderQ.data.days.at(-1), currency])}
                 data={founderQ.data} onReview={()=>selectSection("examResults")} currency={currency}
                 changeCurrency={changeCurrency} region={studyRegion} setRegion={setStudyRegion}
                 editor={spendEditor} setEditor={setSpendEditor}/>}

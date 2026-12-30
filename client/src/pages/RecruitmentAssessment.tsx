@@ -42,6 +42,23 @@ import {
 } from "@shared/recruitmentAssessment";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+// The server binds an assignment UUID to one verified candidate and one
+// frozen form. The tab stores only a question index, never a candidate DTO.
+// Read it only after authorization, and treat it as untrusted navigation.
+const cursorKey = (assignmentId: string) => `recruitment:cursor:v1:${assignmentId}`;
+function timedCursor(view: RecruitmentCandidateView) {
+  try {
+    const raw = window.sessionStorage.getItem(cursorKey(view.assignmentId));
+    if (raw && /^\d+$/.test(raw) && Number(raw) < view.questions.length) return Number(raw);
+  } catch { /* Storage may be blocked. */ }
+  return 0;
+}
+function rememberCursor(assignmentId: string, index: number | null) {
+  try {
+    if (index === null) window.sessionStorage.removeItem(cursorKey(assignmentId));
+    else window.sessionStorage.setItem(cursorKey(assignmentId), String(index));
+  } catch { /* Navigation still works in memory. */ }
+}
 const DEADLINE_RECHECK_MIN_MS = 5000;
 const DEADLINE_RECHECK_MAX_MS = 30000;
 const DEADLINE_RECHECK_RETRIES = 3;
@@ -231,9 +248,13 @@ function CandidateAssessment({ assignmentId }: { assignmentId: string }) {
       }
     });
   }, [assignmentId, queryClient]);
+  const [needsRefresh, setNeedsRefresh] = useState(false);
   const query = trpc.recruitment.candidateGet.useQuery(
     { assignmentId },
     {
+      // Removing a query can cause its observer to recreate it. After a
+      // session change only the explicit, epoch-checked refresh may read.
+      enabled: !needsRefresh,
       retry: false,
       staleTime: Infinity,
       refetchOnWindowFocus: false,
@@ -263,6 +284,7 @@ function CandidateAssessment({ assignmentId }: { assignmentId: string }) {
   const [now, setNow] = useState(() => performance.now());
   const [accepted, setAccepted] = useState(false);
   const [index, setIndex] = useState(0);
+  const cursorInitialized = useRef(false);
   const [message, setMessage] = useState("");
   const [saveState, setSaveState] = useState<
     "idle" | "saving" | "saved" | "error"
@@ -271,7 +293,6 @@ function CandidateAssessment({ assignmentId }: { assignmentId: string }) {
   const [authRequired, setAuthRequired] = useState(false);
   const [forbidden, setForbidden] = useState(false);
   const [formWithdrawn, setFormWithdrawn] = useState(false);
-  const [needsRefresh, setNeedsRefresh] = useState(false);
   const [renderingConfirmation, setRenderingConfirmation] =
     useState<SubmissionConfirmation | null>(null);
   const confirmationRef = useRef<SubmissionConfirmation | null>(null);
@@ -328,7 +349,8 @@ function CandidateAssessment({ assignmentId }: { assignmentId: string }) {
     clock.current.clear();
     setView(null);
     setAccepted(false);
-    setIndex(0);
+    // Keep only the numeric cursor within this assignment's keyed mount.
+    // An authorized response supplies the questions, choices and deadline.
     setMessage("");
     setSaveState("idle");
     confirmationRef.current = null;
@@ -358,6 +380,8 @@ function CandidateAssessment({ assignmentId }: { assignmentId: string }) {
       entryConsumed.current = true;
       sessionEpoch.current += 1;
       clearCandidate();
+      rememberCursor(assignmentId, null);
+      setIndex(0);
       setNeedsRefresh(true);
       setAuthRequired(code === "UNAUTHORIZED");
       setForbidden(code === "FORBIDDEN");
@@ -369,7 +393,7 @@ function CandidateAssessment({ assignmentId }: { assignmentId: string }) {
       );
       return true;
     },
-    [clearCandidate]
+    [assignmentId, clearCandidate]
   );
   const isReviewedViewCurrent = () =>
     live.current &&
@@ -431,6 +455,12 @@ function CandidateAssessment({ assignmentId }: { assignmentId: string }) {
     (next: RecruitmentCandidateView, receivedMs?: number) => {
       if (!mayAcceptReceipt(next)) return;
       invalidateCandidateReview(next);
+      if (next.status !== "active") {
+        rememberCursor(assignmentId, null);
+      } else if (!cursorInitialized.current && next.timeLimitMinutes !== null) {
+        cursorInitialized.current = true;
+        setIndex(timedCursor(next));
+      }
       const monotonicMs = performance.now();
       clock.current.merge(next, monotonicMs);
       if (isTerminal(next.status)) {
@@ -582,17 +612,25 @@ function CandidateAssessment({ assignmentId }: { assignmentId: string }) {
     [assignmentId, handleAccessFailure, mergeServerView, utils]
   );
   useEffect(() => {
+    let visibleFallback: ReturnType<typeof setTimeout> | undefined;
     const revalidate = () => {
+      clearTimeout(visibleFallback);
       if (!live.current) return;
       entryConsumed.current = true;
       sessionEpoch.current += 1;
       clearCandidate();
       setNeedsRefresh(true);
-      setSessionRefreshPending(true);
+      setSessionRefreshPending(document.visibilityState !== "hidden");
     };
     const visibility = () => {
-      // Clear even while hidden, before an account-switched tab becomes visible.
-      revalidate();
+      // Evict immediately while hidden. Browsers usually deliver focus just
+      // after visibility returns. Let it start the read, with a fallback for
+      // tabs that become visible without a window focus event.
+      if (document.visibilityState === "hidden") revalidate();
+      else {
+        clearTimeout(visibleFallback);
+        visibleFallback = setTimeout(revalidate, 100);
+      }
     };
     const storage = (event: StorageEvent) => {
       if (event.key === null || event.key === "manus-runtime-user-info")
@@ -612,6 +650,7 @@ function CandidateAssessment({ assignmentId }: { assignmentId: string }) {
     window.addEventListener("storage", storage);
     document.addEventListener("visibilitychange", visibility);
     return () => {
+      clearTimeout(visibleFallback);
       unsubscribe();
       window.removeEventListener("focus", revalidate);
       window.removeEventListener("storage", storage);
@@ -841,7 +880,8 @@ function CandidateAssessment({ assignmentId }: { assignmentId: string }) {
     }
   }
   function goTo(nextIndex: number) {
-    if (busy) return;
+    if (busy || !isReviewedViewCurrent() || view?.status !== "active") return;
+    if (view.timeLimitMinutes !== null) rememberCursor(assignmentId, nextIndex);
     setIndex(nextIndex);
     requestAnimationFrame(() => {
       if (live.current) questionHeading.current?.focus({ preventScroll: true });

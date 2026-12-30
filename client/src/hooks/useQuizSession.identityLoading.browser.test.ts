@@ -59,9 +59,10 @@ beforeAll(async () => {
         window.renders.push({current:session.current?.id??null,scope,actor:window.actor});
         useEffect(()=>{window.committedSession=session;window.committedScope=scope});
         // Mirror QuizShell's early return: status/navigation disappear without current.
-        if(!session.current)return <p data-testid="loading">Loading synthetic question</p>;
-        return <main><NavigationObserver/><PracticeSaveStatus courseKey="oit"/>
-          <p data-testid="question">{session.current.question}</p></main>;
+        if(!session.current)return <p data-testid="loading" role="status">{session.identityPaused ? 'Checking your account. Your practice is paused.' : 'Loading synthetic question'}</p>;
+        return <main><NavigationObserver/>{session.identityPaused
+          ? <p role="status">Checking your account. Your practice is paused.</p>
+          : <><PracticeSaveStatus courseKey="oit"/><p data-testid="question">{session.current.question}</p></>}</main>;
       }
       createRoot(document.getElementById('root')).render(
         <trpc.Provider client={rpc} queryClient={client}><QueryClientProvider client={client}><App/></QueryClientProvider></trpc.Provider>
@@ -208,8 +209,8 @@ async function state(page: Page) {
     };
   });
 }
-async function settled(page: Page) {
-  const ready = () => page.evaluate(() => {
+async function settled(page: Page, owner = 101) {
+  const ready = () => page.evaluate(owner => {
     const w = window as any;
     const queries = w.identityQueries();
     const authoritativeIdle = Object.values(queries).every((query: any) =>
@@ -217,13 +218,13 @@ async function settled(page: Page) {
     );
     const navigation = w.navigationAuth;
     return Boolean(
-      authoritativeIdle && queries.auth.data?.id === 101 && queries.access.data?.hasAccess === true &&
+      authoritativeIdle && queries.auth.data?.id === owner && queries.access.data?.hasAccess === true &&
       navigation?.isFetchedAfterMount && navigation.status === "success" && navigation.fetchStatus === "idle" &&
       navigation.dataUpdatedAt === queries.auth.dataUpdatedAt &&
-      w.session?.current?.id && w.session.questionStatus === undefined && w.strictScope?.identity === "user:101" &&
+      w.session?.current?.id && w.session.questionStatus === undefined && w.strictScope?.identity === `user:${owner}` &&
       w.committedSession === w.session && w.committedScope === w.strictScope
     );
-  });
+  }, owner);
   // A current question and verified scope can coexist for one render before
   // the settled actor's queue-reset effect and SiteNav's mount refetch finish.
   // Start actions only after authoritative idle queries and their committed
@@ -286,7 +287,8 @@ describe("quiz actor identity versus strict save verification", () => {
       await expect.poll(async () => (await state(page)).scope).toBeNull();
       await expect
         .poll(() => page.getByRole("status").textContent())
-        .toContain("on this device only for now");
+        .toContain("Your practice is paused");
+      expect(await page.getByTestId("question").count()).toBe(0);
       await page.waitForTimeout(80);
       expect(await state(page)).toMatchObject({
         id: before.id,
@@ -332,6 +334,7 @@ describe("quiz actor identity versus strict save verification", () => {
         })
         .toBe(true);
       expect(fixture.questions).toBeGreaterThan(requests);
+      await settled(page, 202);
       await answer(page);
       const second = await state(page);
       const secondRequests = fixture.questions;
@@ -356,6 +359,58 @@ describe("quiz actor identity versus strict save verification", () => {
       await page.context().close();
     }
   });
+  it("pauses pending identity, retains the same learner choice and clears a different account choice", async () => {
+    const { page, fixture } = await setup();
+    try {
+      await settled(page);
+      await page.evaluate(() => {
+        const w = window as any;
+        w.session.setSelected(1);
+        w.session.setConfidence(2);
+      });
+      await expect.poll(async () => (await state(page)).selected).toBe(1);
+      const before = await state(page);
+      const requests = fixture.questions;
+      const auth = fixture.auth;
+      await page.evaluate(() => { (window as any).oldConfirm = (window as any).session.handleConfirm; });
+      fixture.held = true;
+      await page.evaluate(() => { void (window as any).refetchAuth(); });
+      await expect.poll(() => fixture.auth).toBe(auth + 1);
+      await expect.poll(async () => (await state(page)).scope).toBeNull();
+      await page.evaluate(() => {
+        const w = window as any;
+        w.session.setSelected(3);
+        w.session.setConfidence(3);
+        w.session.handleConfirm();
+        w.session.handleTimeUp();
+        w.session.handleNext();
+        w.session.goBack();
+        w.session.resetSession();
+        w.oldConfirm();
+      });
+      await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+      expect(await state(page)).toMatchObject({ id: before.id, actor: before.actor, history: 0, selected: 1, confirmed: false });
+      expect(await page.evaluate(() => (window as any).attempts)).toEqual([]);
+      expect(fixture.questions).toBe(requests);
+      fixture.held = false;
+      fixture.release?.();
+      await settled(page);
+      expect(await state(page)).toMatchObject({ id: before.id, history: 0, selected: 1, confirmed: false });
+      fixture.user = { id: 202 };
+      await page.evaluate(() => { void (window as any).refetchAuth(); });
+      await expect.poll(async () => (await state(page)).actor).toContain("user:202");
+      await expect.poll(async () => {
+        const s = await state(page);
+        return Boolean(s.id && s.id !== before.id && s.selected === null && s.history === 0 && !s.confirmed);
+      }).toBe(true);
+      await page.evaluate(() => { (window as any).oldConfirm(); });
+      expect(await page.evaluate(() => (window as any).attempts)).toEqual([]);
+    } finally {
+      fixture.held = false;
+      fixture.release?.();
+      await page.context().close();
+    }
+  });
   it("fails closed after an auth error instead of trusting cached save identity", async () => {
     const { page, fixture } = await setup();
     try {
@@ -373,7 +428,8 @@ describe("quiz actor identity versus strict save verification", () => {
       await expect.poll(async () => (await state(page)).history).toBe(0);
       await expect
         .poll(() => page.getByRole("status").textContent())
-        .toContain("on this device only for now");
+        .toContain("Your practice is paused");
+      expect(await page.getByTestId("question").count()).toBe(0);
       expect(fixture.activity).toEqual([]);
     } finally {
       fixture.release?.();

@@ -8,6 +8,9 @@ const harness = vi.hoisted(() => ({
   cursor: 0, childKey: undefined as string | null | undefined, mutations: [] as any[],
   deskReady: false,
   primaryOwner: true,
+  usFlex: false,
+  deliveries: [] as (boolean[] | "error" | "invalid")[],
+  holdPreview: false, finishPreview: () => {}, pendingBulk: false, retrying: false,
 }));
 vi.mock("react", async original => ({
   ...await original<typeof import("react")>(),
@@ -52,10 +55,10 @@ vi.mock("@/lib/trpc", () => ({ trpc: new Proxy({}, { get: (_target, namespace) =
         { id: 7, name: "Synthetic A", status: "active" }, { id: 8, name: "Synthetic B", status: "active" },
       ];
       if (procedure === "getOrgOverview") data = {
-        orgId, orgName: orgId === 8 ? "Synthetic B" : "Synthetic A", province: "ontario",
+        orgId, orgName: orgId === 8 ? "Synthetic B" : "Synthetic A", province: harness.usFlex ? "united-states" : "ontario",
         managerEmail: `manager-${orgId}@example.test`,
         isPrimaryOwner: harness.primaryOwner,
-        tier: "all-access", billingType: "stripe", stripeSubscriptionId: "synthetic-subscription",
+        tier: harness.usFlex ? "course-pass" : "all-access", billingType: harness.usFlex ? "course-pass" : "stripe", stripeSubscriptionId: "synthetic-subscription",
         status: "active", seatsTotal: 10, seatsAssigned: 1, seatsUsedThisTerm: 1,
         termEnd: new Date("2030-01-01"), termStart: new Date("2026-01-01"),
         activeThisWeek: 0, avgReadiness: 0, onTrackCount: 0,
@@ -66,23 +69,59 @@ vi.mock("@/lib/trpc", () => ({ trpc: new Proxy({}, { get: (_target, namespace) =
         courseKey: orgId === 8 ? "class1-water" : "class2-water",
       }];
       if (procedure === "listLicences") data = [{
-        id: orgId * 10, courseKey: "class1-water", termMonths: 3, status: "unused",
+        id: orgId * 10, courseKey: harness.usFlex ? "us-class1-water" : "class1-water", termMonths: harness.usFlex ? 6 : 3,
+        status: "unused",
         activationDeadline: new Date("2030-01-01"),
       }];
       if (namespace === "managedDesk" && procedure === "status" && harness.deskReady) data = { orgId, available: true, actorEmail: `manager-${orgId}@example.test` };
       return { data, isFetchedAfterMount: true, isSuccess: namespace !== "managedDesk" || harness.deskReady, isLoading: false, isFetching: false, isError: false, error: null, refetch: vi.fn() };
     },
-    useMutation: () => {
+    useMutation: (options?: any) => {
       const store = harness.active;
       const index = harness.cursor++;
       const mutation = store[index] ??= { data: undefined };
+      if (procedure === "bulkInviteLicences" && harness.pendingBulk) {
+        return { isPending: true, data: harness.retrying ? { results: [{ invitationSent: false }] } : undefined };
+      }
       return {
-        data: mutation.data, isPending: false, reset: () => { mutation.data = undefined; },
+        data: mutation.data, isError: !!mutation.error, variables: mutation.variables, isPending: !!mutation.pending,
+        reset: () => { mutation.data = mutation.variables = undefined; mutation.pending = mutation.error = false; },
         mutate: (input: any) => {
           harness.mutations.push({ namespace, procedure, input });
-          if (procedure === "previewBulkOnboarding") mutation.data = {
-            valid: true, requested: input.rows.length, rows: [], inventory: [],
-          };
+          if (procedure === "bulkInviteLicences") {
+            const outcome = harness.deliveries.shift();
+            if (outcome === undefined) throw new Error("Unexpected invitation attempt");
+            mutation.variables = input;
+            mutation.data = undefined;
+            mutation.error = outcome === "error";
+            if (outcome === "error") {
+              options?.onError?.(new Error("Connection lost"), input);
+              return;
+            }
+            const valid = outcome !== "invalid";
+            mutation.data = {
+              preview: {
+                valid, requested: input.rows.length, inventory: [],
+                rows: input.rows.map((row: any) => ({ ...row, valid, error: valid ? null : "No inventory" })),
+              },
+              results: outcome === "invalid" ? [] : input.rows.map((row: any, i: number) => ({
+                ...row, invitationSent: outcome[i], error: outcome[i] ? null : "Email delivery failed.",
+              })),
+            };
+            options?.onSuccess?.(mutation.data, input);
+          }
+          if (procedure === "previewBulkOnboarding") {
+            mutation.variables = input;
+            const finish = () => {
+              mutation.pending = false;
+              mutation.variables = input;
+              mutation.data = { valid: true, requested: input.rows.length, rows: [], inventory: [] };
+            };
+            if (harness.holdPreview) {
+              mutation.pending = true;
+              harness.finishPreview = finish;
+            } else finish();
+          }
         },
       };
     },
@@ -103,7 +142,7 @@ function elements(tree: any): any[] {
 function text(tree: any): string {
   if (Array.isArray(tree)) return tree.map(text).join("");
   if (React.isValidElement(tree)) return text((tree as any).props.children);
-  return typeof tree === "string" ? tree : "";
+  return typeof tree === "string" || typeof tree === "number" ? String(tree) : "";
 }
 function renderDashboard() {
   harness.active = harness.dashboard;
@@ -152,6 +191,10 @@ beforeEach(() => {
   harness.dashboard = []; harness.child = []; harness.active = []; harness.cursor = 0;
   harness.childKey = undefined; harness.mutations = []; harness.deskReady = false;
   harness.primaryOwner = true;
+  harness.deliveries = [];
+  harness.usFlex = harness.holdPreview = false;
+  harness.pendingBulk = harness.retrying = false;
+  harness.finishPreview = () => {};
   vi.stubGlobal("React", React);
 });
 afterEach(() => vi.unstubAllGlobals());
@@ -206,7 +249,7 @@ describe("organization-local pending forms", () => {
     elements(tree).find(element => element.props["aria-label"] === "Edit courses for Synthetic operator").props.onClick();
     tree = renderDashboard(); action(tree, "Save").props.onClick();
     expect(harness.mutations).toEqual([{ namespace: "org", procedure: "updateSeatCourse", input: {
-      orgId: 8, email: "shared-operator@echelon.test", courseKeys: ["class1-water"],
+      orgId: 8, expectedActorEmail: "manager-8@example.test", email: "shared-operator@echelon.test", courseKeys: ["class1-water"],
     } }]);
   });
 
@@ -285,7 +328,7 @@ describe("organization-local pending forms", () => {
     elements(tree).find(element => element.props["aria-label"] === "Edit courses for Synthetic operator").props.onClick();
     tree = changeOrg(renderDashboard(), 7); action(tree, "Save").props.onClick();
     expect(harness.mutations).toEqual([{ namespace: "org", procedure: "updateSeatCourse", input: {
-      orgId: 7, email: "shared-operator@echelon.test", courseKeys: ["class2-water"],
+      orgId: 7, expectedActorEmail: "manager-7@example.test", email: "shared-operator@echelon.test", courseKeys: ["class2-water"],
     } }]);
   });
 
@@ -306,6 +349,216 @@ describe("organization-local pending forms", () => {
     expect(action(tree, "Send 1 invitations").props.disabled).toBe(true);
     expect(elements(tree).find(element => element.props.type === "email").props.value).toBe("");
     expect(harness.mutations.filter(mutation => mutation.procedure === "bulkInviteLicences")).toEqual([]);
+  });
+
+  describe("Flex cohort review", () => {
+    function openCohort() {
+      const dashboard = startA();
+      const panel = () => renderFlex(dashboard);
+      action(panel(), "Bulk onboard").props.onClick();
+      const paste = (value: string) => {
+        input(panel(), props => props.rows === 4, value);
+        action(panel(), "Import pasted rows").props.onClick();
+      };
+      const upload = (read: () => Promise<string>) => elements(panel()).find(element =>
+        element.props.type === "file").props.onChange({ target: { files: [{ text: read }] } });
+      return { panel, paste, upload };
+    }
+
+    it.each([
+      ["operator@email.test,us-class1-water", ["operator@email.test"]],
+      ["work.email@example.test,us-class1-water\nsecond@example.test,us-class1-water", ["work.email@example.test", "second@example.test"]],
+      ["operator@email.test\nsecond@example.test", ["operator@email.test", "second@example.test"]],
+      ['"Operator Email","Course"\r\n"first@example.test","us-class1-water"', ["first@example.test"]],
+      ["operator_email\tcourse\nsecond@example.test\tus-class1-water", ["second@example.test"]],
+    ] as const)("preserves operator rows in %s", (source, expected) => {
+      harness.usFlex = true;
+      const { panel, paste } = openCohort();
+      paste(source);
+      action(panel(), "Validate cohort").props.onClick();
+      expect(harness.mutations).toHaveLength(1);
+      expect(harness.mutations[0].procedure).toBe("previewBulkOnboarding");
+      expect(harness.mutations[0].input.rows.map((row: any) => row.operatorEmail)).toEqual(expected);
+      expect(harness.mutations[0].input.rows.every((row: any) => row.courseKey === "us-class1-water")).toBe(true);
+    });
+
+    it("retires the prior review while typing and after a header-only import", () => {
+      const { panel, paste } = openCohort();
+      paste("original@example.test,class1-water");
+      action(panel(), "Validate cohort").props.onClick();
+      expect(action(panel(), "Send 1 invitations").props.disabled).toBe(false);
+      input(panel(), props => props.rows === 4, "Email,Course");
+      expect(action(panel(), "Send 1 invitations").props.disabled).toBe(true);
+      expect(action(panel(), "Validate cohort").props.disabled).toBe(true);
+      action(panel(), "Import pasted rows").props.onClick();
+      expect(action(panel(), "Send 0 invitations").props.disabled).toBe(true);
+      expect(action(panel(), "Validate cohort").props.disabled).toBe(true);
+      expect(harness.mutations).toHaveLength(1);
+    });
+
+    it("keeps a late preview from enabling a replacement cohort of the same size", () => {
+      const { panel, paste } = openCohort();
+      paste("old@example.test,class1-water");
+      harness.holdPreview = true;
+      action(panel(), "Validate cohort").props.onClick();
+      paste("new@example.test,class1-water");
+      harness.finishPreview();
+      expect(action(panel(), "Send 1 invitations").props.disabled).toBe(true);
+      expect(text(panel())).not.toContain("Inventory check");
+      harness.holdPreview = false;
+      action(panel(), "Validate cohort").props.onClick();
+      expect(action(panel(), "Send 1 invitations").props.disabled).toBe(false);
+      expect(harness.mutations.map(call => call.procedure)).toEqual(["previewBulkOnboarding", "previewBulkOnboarding"]);
+    });
+
+    it("retires stale rows when an upload begins and keeps the most recent file", async () => {
+      const { panel, paste, upload } = openCohort();
+      paste("old@example.test,class1-water");
+      action(panel(), "Validate cohort").props.onClick();
+      let finish!: (text: string) => void;
+      const first = upload(() => new Promise<string>(resolve => { finish = resolve; }));
+      expect(action(panel(), "Send 0 invitations").props.disabled).toBe(true);
+      await upload(async () => "operator@email.test,class1-water");
+      finish("late@example.test,class1-water");
+      await first;
+      expect(action(panel(), "Send 1 invitations").props.disabled).toBe(true);
+      action(panel(), "Validate cohort").props.onClick();
+      expect(harness.mutations[1].input.rows[0].operatorEmail).toBe("operator@email.test");
+      expect(harness.mutations.every(call => call.procedure === "previewBulkOnboarding")).toBe(true);
+    });
+
+    it("leaves no recipients ready after a failed read or header-only file", async () => {
+      const { panel, paste, upload } = openCohort();
+      for (const read of [async () => "Operator Work Email", async () => { throw new Error("Unreadable CSV"); }]) {
+        paste("old@example.test,class1-water");
+        action(panel(), "Validate cohort").props.onClick();
+        expect(action(panel(), "Send 1 invitations").props.disabled).toBe(false);
+        await upload(read);
+        expect(action(panel(), "Send 0 invitations").props.disabled).toBe(true);
+        expect(action(panel(), "Validate cohort").props.disabled).toBe(true);
+      }
+      expect(harness.mutations.map(call => call.procedure)).toEqual(["previewBulkOnboarding", "previewBulkOnboarding"]);
+    });
+
+    it.each([false, true])("locks the reviewed cohort while sending, including retries = %s", retrying => {
+      const { panel, paste } = openCohort();
+      paste("operator@example.test,class1-water");
+      action(panel(), "Validate cohort").props.onClick();
+      expect(action(panel(), "Send 1 invitations").props.disabled).toBe(false);
+      harness.pendingBulk = true;
+      harness.retrying = retrying;
+      const modal = dialog(panel(), "Bulk onboard Course Pass operators");
+      const editor = elements(modal).find(node => node.type === "fieldset");
+      expect(editor?.props.disabled).toBe(true);
+      const controls = elements(editor);
+      expect(controls.filter(node => node.props.onChange)).toHaveLength(4);
+      expect(controls.some(node => node.props.type === "file")).toBe(true);
+      expect(controls.some(node => node.props["aria-label"] === "Remove row 1")).toBe(true);
+      for (const label of ["Import pasted rows", "Upload CSV", "Add blank row"]) action(editor, label);
+      expect(action(modal, "Validate cohort").props.disabled).toBe(true);
+      expect(action(modal, "Sending…").props.disabled).toBe(true);
+      if (retrying) expect(action(modal, "Retry 1 failed").props.disabled).toBe(true);
+      const close = action(modal, "Close");
+      expect(controls).not.toContain(close);
+      expect(close.props.disabled).toBeFalsy();
+      close.props.onClick();
+      expect(dialog(panel(), "Bulk onboard Course Pass operators").props.open).toBe(false);
+      expect(harness.mutations.map(call => call.procedure)).toEqual(["previewBulkOnboarding"]);
+    });
+
+    function sendPair(usFlex: boolean, retry: boolean[] | "error" | "invalid") {
+      harness.usFlex = usFlex;
+      harness.deliveries = [[true, false], retry];
+      const { panel, paste } = openCohort();
+      paste("first@example.test\nsecond@example.test");
+      action(panel(), "Validate cohort").props.onClick();
+      const send = action(panel(), "Send 2 invitations");
+      expect(send.props.disabled).toBe(false);
+      send.props.onClick();
+      const modal = () => dialog(panel(), "Bulk onboard Course Pass operators");
+      const retryOne = action(modal(), "Retry 1 failed");
+      expect(retryOne.props.disabled).toBe(false);
+      retryOne.props.onClick();
+      const attempts = harness.mutations.filter(call => call.procedure === "bulkInviteLicences");
+      expect(attempts).toHaveLength(2);
+      expect(attempts[1].input.rows).toEqual([attempts[0].input.rows[1]]);
+      return { panel, modal, paste };
+    }
+
+    it.each([true, false])("retains both acknowledgements after retrying only the failed operator, US Flex = %s", usFlex => {
+      const { panel, modal, paste } = sendPair(usFlex, [true]);
+      expect(text(modal())).not.toContain("Not validated");
+      expect(text(modal())).not.toContain("rows ready");
+      expect(text(modal())).not.toContain("Inventory check");
+      expect(text(modal())).toContain("2 invitations sent");
+      expect(text(modal())).not.toContain("Send 0 invitations");
+      expect(text(modal())).toContain("first@example.test");
+      expect(text(modal())).toContain("second@example.test");
+      expect(text(modal())).not.toContain("Retry 1 failed");
+      action(modal(), "Close").props.onClick();
+      action(panel(), "Bulk onboard").props.onClick();
+      expect(text(modal())).toContain("2 invitations sent");
+      paste("replacement@example.test");
+      expect(text(modal())).not.toContain("invitations sent");
+      expect(text(modal())).not.toContain("first@example.test");
+      expect(action(modal(), "Send 1 invitations").props.disabled).toBe(true);
+    });
+
+    it("does not re-enable the original preview after a lost retry response", () => {
+      const { modal } = sendPair(true, "error");
+      expect(text(modal())).not.toContain("rows ready");
+      expect(text(modal())).toContain("1 invitation sent");
+      expect(text(modal())).toContain("Delivery unconfirmed");
+      expect(text(modal())).not.toContain("Retry 1 failed");
+      expect(action(modal(), "Send 1 invitations").props.disabled).toBe(true);
+      action(modal(), "Validate cohort").props.onClick();
+      expect(harness.mutations.at(-1)).toMatchObject({
+        procedure: "previewBulkOnboarding", input: { rows: [{ operatorEmail: "second@example.test" }] },
+      });
+      expect(text(modal())).not.toContain("Delivery unconfirmed");
+      expect(text(modal())).toContain("first@example.test");
+      expect(action(modal(), "Send 1 invitations").props.disabled).toBe(false);
+    });
+
+    it("requires a new review after the first response is lost, even when every row is unchanged", () => {
+      harness.deliveries = ["error"];
+      const { panel, paste } = openCohort();
+      paste("first@example.test");
+      action(panel(), "Validate cohort").props.onClick();
+      action(panel(), "Send 1 invitations").props.onClick();
+      expect(action(panel(), "Send 1 invitations").props.disabled).toBe(true);
+      expect(text(panel())).toContain("Delivery unconfirmed");
+      expect(text(panel())).not.toContain("rows ready");
+      action(panel(), "Validate cohort").props.onClick();
+      expect(action(panel(), "Send 1 invitations").props.disabled).toBe(false);
+      expect(harness.mutations.map(call => call.procedure)).toEqual([
+        "previewBulkOnboarding", "bulkInviteLicences", "previewBulkOnboarding",
+      ]);
+    });
+
+    it("keeps earlier successes when a repeated failure needs editing", () => {
+      const { modal } = sendPair(false, [false]);
+      expect(text(modal())).toContain("1 invitation sent");
+      expect(text(modal())).toContain("1 failed");
+      expect(text(modal())).not.toContain("rows ready");
+      expect(action(modal(), "Retry 1 failed").props.disabled).toBe(false);
+      input(modal(), props => props.type === "email", "corrected@example.test");
+      expect(text(modal())).toContain("first@example.test");
+      expect(text(modal())).not.toContain("Retry 1 failed");
+      expect(action(modal(), "Send 1 invitations").props.disabled).toBe(true);
+      action(modal(), "Validate cohort").props.onClick();
+      expect(harness.mutations.at(-1)?.input.rows.map((row: any) => row.operatorEmail)).toEqual(["corrected@example.test"]);
+    });
+
+    it("displays updated inventory problems without hiding a confirmed invitation", () => {
+      const { modal } = sendPair(true, "invalid");
+      expect(text(modal())).toContain("No inventory");
+      expect(text(modal())).toContain("first@example.test");
+      expect(text(modal())).toContain("1 invitation sent");
+      expect(action(modal(), "Send 1 invitations").props.disabled).toBe(true);
+      expect(text(modal())).not.toContain("Retry 1 failed");
+    });
+
   });
 
   it("clears the reviewed Flex single invitation on remount", () => {

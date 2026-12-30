@@ -1,3 +1,4 @@
+import { trainingPeriod } from "@/lib/trainingPeriod";
 import { Download, FileCheck2, LogIn, Printer } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link } from "wouter";
@@ -20,12 +21,31 @@ function MyStudyRecord({ us, isCurrent }: { us: boolean; isCurrent: () => boolea
   usePageMeta({ title: "My Training Hours — Echelon Institute", description: "Your platform-recorded study record." });
   const [from, setFrom] = useState(() => isoDate(new Date(Date.now() - 365 * 24 * 60 * 60 * 1000)));
   const [to, setTo] = useState(() => isoDate(new Date()));
-  const input = useMemo(() => ({ from: new Date(`${from}T00:00:00`), to: new Date(`${to}T23:59:59`) }), [from, to]);
-  const summary = trpc.training.mySummary.useQuery(input, { retry: false });
-  const csv = trpc.training.myCsv.useQuery(input, { enabled: false });
+  const period = useMemo(() => trainingPeriod(from, to), [from, to]);
+  const summary = trpc.training.mySummary.useQuery(period.input, { enabled: !!period.input, retry: false });
+  const csv = trpc.training.myCsv.useQuery(period.input, { enabled: false });
   const [exportError, setExportError] = useState("");
-  if (summary.isLoading) return <div className="learner-redesign learner-training min-h-screen bg-slate-50"><SiteNav currentPath="/training-hours" /><main className="mx-auto max-w-5xl px-5 py-20 text-slate-600">Loading your study record…</main></div>;
-  if (summary.isError || !summary.data) { const tooLarge = summary.error?.data?.code === "PAYLOAD_TOO_LARGE"; return <div className="learner-redesign learner-training min-h-screen bg-slate-50"><SiteNav currentPath="/training-hours" /><main className="mx-auto max-w-xl px-5 py-20 text-center"><LogIn className="mx-auto mb-5 h-10 w-10 text-blue-700" /><h1 className="text-3xl font-extrabold text-slate-900">{tooLarge ? "Choose a shorter reporting period" : "Verify your email to view your record"}</h1><p className="mt-3 text-slate-600">{tooLarge ? summary.error?.message : "Your training-hours record remains available after course access ends."}</p>{tooLarge ? <div className="mt-6 flex flex-wrap justify-center gap-3"><label className="text-xs font-bold">From<input type="date" value={from} onChange={(event) => setFrom(event.target.value)} className="ml-2 rounded-lg border p-2" /></label><label className="text-xs font-bold">To<input type="date" value={to} onChange={(event) => setTo(event.target.value)} className="ml-2 rounded-lg border p-2" /></label></div> : <Link href="/account?next=/training-hours" className="mt-7 inline-flex rounded-xl bg-blue-700 px-5 py-3 font-bold text-white">Sign in or restore access</Link>}</main></div>; }
+  if (period.error || summary.isError || !summary.data) {
+    const auth = !period.error && summary.error?.data?.code === "UNAUTHORIZED";
+    const tooLarge = summary.error?.data?.code === "PAYLOAD_TOO_LARGE";
+    return <div className="learner-redesign learner-training min-h-screen bg-slate-50">
+      <SiteNav currentPath="/training-hours" />
+      <main className="mx-auto max-w-xl px-5 py-20 text-center">
+        {auth ? <>
+          <LogIn className="mx-auto mb-5 h-10 w-10 text-blue-700" />
+          <h1 className="text-3xl font-extrabold text-slate-900">Verify your email to view your record</h1>
+          <p className="mt-3 text-slate-600">Your training-hours record remains available after course access ends.</p>
+          <Link href="/account?next=/training-hours" className="mt-7 inline-flex rounded-xl bg-blue-700 px-5 py-3 font-bold text-white">Sign in or restore access</Link>
+        </> : <>
+          <h1 className="text-3xl font-extrabold">{tooLarge ? "Choose a shorter reporting period" : "My Training Hours"}</h1>
+          <div className="my-5 flex flex-wrap justify-center gap-3"><label className="text-xs font-bold">From<input type="date" value={from} onChange={(event) => setFrom(event.target.value)} className="ml-2 rounded-lg border p-2" /></label><label className="text-xs font-bold">To<input type="date" value={to} onChange={(event) => setTo(event.target.value)} className="ml-2 rounded-lg border p-2" /></label></div>
+          {summary.isLoading ? <p role="status">Loading your study record…</p> :
+            <p role="alert">{period.error ?? (tooLarge ? summary.error?.message : "Could not load your record. Check the period and try again.")}</p>}
+          {!period.error && summary.isError && <button className="mt-4 underline" onClick={() => void summary.refetch()}>Retry</button>}
+        </>}
+      </main>
+    </div>;
+  }
   const data = summary.data;
   const exportCsv = async () => { const result = await csv.refetch(); if (!isCurrent()) return; if (result.data && !result.error) { setExportError(""); download(result.data.csv, result.data.filename); } else if (result.error) setExportError(result.error.message); };
   return <div className="learner-redesign learner-training min-h-screen bg-slate-50 text-slate-900"><SiteNav currentPath="/training-hours" /><style>{`@media print { .training-hours-actions, nav, details { display:none!important; } .training-record { box-shadow:none!important; border:0!important; } body { background:#fff!important; } }`}</style><main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">

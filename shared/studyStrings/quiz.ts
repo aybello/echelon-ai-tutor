@@ -20,6 +20,20 @@ export const QUIZ_STRINGS = {
 
   // Study aids
   "quiz.readTopicNotes": { en: "Read topic notes", fr: "Lire les notes du sujet" },
+  "quiz.notesHeading": { en: "Study notes", fr: "Notes d’étude" },
+  "quiz.backToQuestion": { en: "Back to question {current}", fr: "Retour à la question {current}" },
+  "notes.loading": { en: "Loading study notes…", fr: "Chargement des notes d’étude…" },
+  "notes.failed": { en: "We couldn’t load the study notes.", fr: "Impossible de charger les notes d’étude." },
+  "notes.retry": { en: "Retry loading notes", fr: "Réessayer de charger les notes" },
+  "notes.changeTopic": { en: "Browse all {count} topics", fr: "Parcourir les {count} sujets" },
+  "notes.overview": { en: "{module}", fr: "Aperçu du module — {module}" },
+  "notes.collapse": { en: "Hide overview", fr: "Réduire l’aperçu" },
+  "notes.expand": {
+    en: "Key concepts, formulas & exam tips — read before you start",
+    fr: "Consultez les notions clés, les formules et les conseils pour l’examen",
+  },
+  "notes.formula": { en: "Key Formula", fr: "Formule clé" },
+  "notes.tips": { en: "Exam tips", fr: "Conseils pour l’examen" },
   "quiz.askTutor": { en: "Ask the Tutor about this question", fr: "Poser une question au tuteur" },
   "quiz.explanation": { en: "Explanation", fr: "Explication" },
   "quiz.workedSolution": { en: "Worked solution", fr: "Solution détaillée" },

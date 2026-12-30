@@ -19,10 +19,10 @@ beforeAll(async () => {
  }}]});script=out.outputFiles.find(f=>f.path.endsWith('.js'))!.text;stylesheet=out.outputFiles.find(f=>f.path.endsWith('.css'))?.text ?? '';browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||process.env.CHROMIUM_PATH||undefined});
 },30000);
 afterAll(async()=>{await browser?.close();});
-async function fixture(fn:(p:Page)=>Promise<void>,role='admin',width=390){
+async function fixture(fn:(p:Page,reload:()=>Promise<void>)=>Promise<void>,role='admin',width=390){
  const p=await browser.newPage({viewport:{width,height:844}});p.setDefaultTimeout(5000);const errors:string[]=[];p.on('pageerror',e=>errors.push(e.message));
  await p.route('**/*',r=>{if(r.request().url().includes('/api/trpc'))errors.push('Unexpected background tRPC request');return r.request().isNavigationRequest()&&r.request().url()==='https://private.fixture.invalid/'?r.fulfill({contentType:'text/html',body:'<!doctype html><html><head><style>*{box-sizing:border-box}body{margin:0;font:16px Arial}button{min-height:44px}input{flex-shrink:0}select{max-width:100%}</style></head><body><div id="root"></div></body></html>'}):r.abort('blockedbyclient');});
- try {await p.goto('https://private.fixture.invalid/');await p.evaluate(role=>{
+ const mount=async()=>{await p.evaluate(role=>{
   const w=window as any;w.__user=role==='none'?null:{id:1,role};w.__calls=[];w.__phantom=[];
   const question=(id:string,area:string)=>({id,area,task:1,topic:'Synthetic layout check',stem:'Which synthetic reading is within the specified tolerance?',options:['First reading','Second reading','Third reading','Fourth reading']});
   const references=['drawing','layout','saw chart','drill chart','turning plan','milling plan','wheel marking','program'];
@@ -43,7 +43,13 @@ async function fixture(fn:(p:Page)=>Promise<void>,role='admin',width=390){
    if(name==='tutor')return {reply:'Fixture tutor reply for '+input.reference.id};
    throw Error('Unexpected synthetic API');
   };
- },role);await p.addStyleTag({content:stylesheet});await p.addScriptTag({content:script});await fn(p);expect(errors).toEqual([]);expect(await p.evaluate(()=>(window as any).__phantom)).toEqual([]);}finally{await p.close();}
+ },role);await p.addStyleTag({content:stylesheet});await p.addScriptTag({content:script});};
+ const checkServices=async()=>expect(await p.evaluate(()=>(window as any).__phantom)).toEqual([]);
+ try {
+  await p.goto('https://private.fixture.invalid/');await mount();
+  await fn(p,async()=>{await checkServices();await p.reload();await mount();});
+  expect(errors).toEqual([]);await checkServices();
+ }finally{await p.close();}
 }
 describe('public free machinist actual React browser',()=>{
  it('uses shared water-course cards and reveals answer styling only after server feedback',async()=>{for(const width of [320,390,1440])await fixture(async p=>{
@@ -189,7 +195,10 @@ describe('public free machinist actual React browser',()=>{
   await p.evaluate(()=>{const w=window as any;const rpc=w.__rpc;w.__rpc=async(name:string,input:any)=>{if(name==='finish'){await rpc(name,input);return new Promise(()=>{});}return rpc(name,input);};});
   await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();await p.getByRole('button',{name:'Start four-hour mock now',exact:true}).click();await p.getByRole('button',{name:'Finish mock…',exact:true}).click();await p.getByRole('button',{name:'Submit final answers',exact:true}).click();
   await p.evaluate(()=>{const key=Object.keys(sessionStorage).find(k=>k.startsWith('echelon:private:429a:'))!;const value=JSON.parse(sessionStorage.getItem(key)!);value.mock={kind:'submitted',ticket:'synthetic-receipt',attempt:value.mock.ticket,pos:0};sessionStorage.setItem(key,JSON.stringify(value));});
-  await p.getByRole('button',{name:'Notes',exact:true}).click();await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();await p.getByRole('button',{name:'Open submitted review',exact:true}).click();await p.getByText('0 / 135 · Below pass threshold',{exact:true}).waitFor();
+  await p.getByRole('button',{name:'Notes',exact:true}).click();
+  // Persistent tabs do not prove the pending Mock has unmounted. Observe Notes.
+  await p.getByTestId('machinist-notes').waitFor();
+  await p.getByRole('button',{name:'Mock Exam',exact:true}).first().click();await p.getByRole('button',{name:'Open submitted review',exact:true}).click();await p.getByText('0 / 135 · Below pass threshold',{exact:true}).waitFor();
  });});
 
  async function delayFinishReplies(p:Page){
@@ -414,3 +423,68 @@ describe('final response correlation and recovery',()=>{
   const btn=(name:string)=>p.getByRole('button',{name,exact:true});await p.getByRole('radio').nth(1).check();await btn('Confirm Answer').click();await btn('AI Tutor').click();const panel=p.locator('.ai-tutor-panel');await p.evaluate(()=>{const w=window as any,rpc=w.__rpc;w.__rpc=(n:string,i:any)=>{if(n==='tutor'){w.__rpc=rpc;throw Error('Confirm the practice answer again.');}return rpc(n,i);};});await panel.getByRole('textbox').fill('Explain this answer');await panel.getByRole('textbox').press('Enter');await panel.getByRole('button',{name:/retry/i}).waitFor();await p.keyboard.press('Escape');await p.evaluate(()=>{const w=window as any,rpc=w.__rpc;w.__rpc=async(n:string,i:any)=>{const v=await rpc(n,i);return n==='practiceAnswer'?{...v,tutorReceipt:'fresh-confirmation-proof'}:v;};});await btn('Refresh answer confirmation').click();await p.waitForFunction(()=>(window as any).__calls.filter((c:any)=>c.name==='practiceAnswer').length===2 && Array.from(document.querySelectorAll('button')).some(b=>b.textContent==='Refresh answer confirmation' && !b.disabled));await btn('AI Tutor').click();await panel.getByRole('textbox').fill('Explain with the fresh confirmation');await panel.getByRole('textbox').press('Enter');await panel.getByText('Fixture tutor reply for p-0',{exact:true}).waitFor();const calls=await p.evaluate(()=>(window as any).__calls);expect(calls.filter((c:any)=>c.name==='practiceAnswer').map((c:any)=>c.input.choice)).toEqual([1,1]);expect(calls.filter((c:any)=>c.name==='tutor').at(-1).input.reference.feedback).toBe('fresh-confirmation-proof');expect(await p.getByRole('radio').nth(1).isChecked()).toBe(true);expect(await p.evaluate(()=>Object.values(sessionStorage).join(''))).not.toContain('fresh-confirmation-proof');
  },'none');},15000);
 });
+
+it('keeps a free 429A Quick 10 in order across app switches without replaying a grade or storing a solution', async () => {
+  await fixture(async (page, reload) => {
+    const button = (name: string) => page.getByRole('button', { name, exact: true });
+    const question = (n: number) => page.getByRole('heading', { name: 'Question ' + n + ' of 10', exact: true });
+    const draft = () => page.evaluate(() => {
+      const key = Object.keys(sessionStorage).find(k => k.endsWith(':quick10'));
+      return key ? JSON.parse(sessionStorage.getItem(key)!) : null;
+    });
+    const graded = () => page.evaluate(() => (window as any).__calls
+      .filter((c: any) => c.name === 'practiceAnswer').map((c: any) => [c.input.id, c.input.choice]));
+    async function switchApps() {
+      const count = () => page.evaluate(() => (window as any).__calls.filter((c: any) => c.name === 'open').length);
+      const before = await count();
+      await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+      await page.getByText(/Course paused while this tab is inactive/).waitFor();
+      expect(await page.getByTestId('practice-question').count()).toBe(0);
+      await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+      await question(2).waitFor();
+      expect(await count()).toBeGreaterThan(before);
+    }
+
+    await button('Quick 10').click();
+    await question(1).waitFor();
+    const { ids } = await draft();
+    expect(new Set(ids).size).toBe(10);
+    await page.getByRole('radio').first().check();
+    await button('Confirm Answer').click();
+    await button('Next Question').click();
+    await question(2).waitFor();
+    await page.getByRole('radio').nth(1).check();
+    await switchApps();
+    expect(await draft()).toMatchObject({ ids, cursor: 1, checked: [false], selection: 1 });
+    expect(await page.getByRole('radio').nth(1).isChecked()).toBe(true);
+    await page.getByRole('button', { name: /Back to previous answer/ }).click();
+    await question(1).waitFor();
+    expect(await draft()).toMatchObject({ ids, cursor: 0, checked: [false], selection: 1 });
+    const beforeReload = await graded();
+    expect(beforeReload).toEqual([[ids[0], 0]]);
+    await reload();
+    await question(1).waitFor();
+    await page.getByText(/Your previous answer was incorrect/).waitFor();
+    expect(await page.getByRole('radio').nth(1).isChecked()).toBe(false);
+    await button('Next Question').click();
+    await question(2).waitFor();
+    expect(await page.getByRole('radio').nth(1).isChecked()).toBe(true);
+    expect(await graded()).toEqual([]);
+    await button('Confirm Answer').click();
+    await button('AI Tutor').waitFor();
+    await switchApps();
+    await page.getByText(/Your previous answer was correct/).waitFor();
+    expect(await draft()).toMatchObject({ ids, cursor: 1, checked: [false, true], selection: null });
+    expect(await page.getByRole('radio').first().isDisabled()).toBe(true);
+    expect(await button('Confirm Answer').count()).toBe(0);
+    expect(await button('AI Tutor').count()).toBe(0);
+    expect(await page.evaluate(() => Object.values(sessionStorage).join(''))).not.toMatch(
+      /synthetic-feedback|The selected reading|tolerance|options|explanation|tutorReceipt|correctIndex/);
+    await button('Next Question').click();
+    await question(3).waitFor();
+    expect([...beforeReload, ...await graded()]).toEqual([[ids[0], 0], [ids[1], 1]]);
+    await button('Return to course practice').click();
+    expect(await draft()).toBeNull();
+    expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('quick10');
+  });
+}, 20000);

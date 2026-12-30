@@ -1,0 +1,21 @@
+.ops-ceu-workspace .ceu-exam-review {
+  display: grid;
+  justify-content: stretch;
+  scroll-margin-top: 130px;
+  overflow-wrap: anywhere;
+}
+.ops-ceu-workspace .ceu-exam-review li {
+  list-style: disc;
+  margin: 0 0 8px 18px;
+}
+.ops-ceu-workspace .ceu-lesson-footer:has(.ceu-exam-save-warning) {
+  flex-wrap: wrap;
+}
+.ops-ceu-workspace .ceu-lesson-footer .ceu-exam-save-warning {
+  flex-basis: 100%;
+  margin: 0;
+  flex-wrap: wrap;
+}
+.ops-ceu-workspace .ceu-exam-save-warning button {
+  min-height: 44px;
+}

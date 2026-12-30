@@ -39,6 +39,30 @@ suite("practice slices and mock retirement with a real database", () => {
     await db.delete(questions).where(and(eq(questions.bankKey, bankKey), inArray(questions.questionNum, ids)));
     await db.delete(purchases).where(eq(purchases.email, email));
   });
+  it("reissues only requested, still-visible standard practice rows in their saved order", async () => {
+    const wanted = [ids[9], ids[2], ids[6]];
+    const read = () => learner.quiz.getRandomQuestions({ bankKey, module, resumeIds: wanted });
+    const page = await read();
+    expect(page.questions.map(q => q.id)).toEqual(wanted);
+    expect(page.questions.every(q => !!q.attemptToken)).toBe(true);
+    expect(page.total).toBe(80);
+    expect(page.hasMore).toBe(false);
+    const row = and(eq(questions.bankKey, bankKey), eq(questions.questionNum, wanted[1]));
+    try {
+      await db.update(questions).set({ reviewStatus: "rejected" }).where(row);
+      expect((await read()).questions.map(q => q.id)).toEqual([wanted[0], wanted[2]]);
+    } finally {
+      await db.update(questions).set({ reviewStatus: "approved" }).where(row);
+    }
+    const guest = appRouter.createCaller(ctx());
+    const preview = await guest.quiz.getRandomQuestions({ bankKey });
+    const allowed = new Set(preview.questions.map(q => q.id));
+    const outside = ids.find(id => !allowed.has(id))!;
+    const sample = preview.questions[0].id;
+    const locked = await guest.quiz.getRandomQuestions({ bankKey, resumeIds: [outside, sample] });
+    expect(locked.locked).toBe(true);
+    expect(locked.questions.map(q => q.id)).toEqual([sample]);
+  });
   it("returns unseen questions from the selected module after the first 50 answers", async () => {
     const first = await learner.quiz.getRandomQuestions({ bankKey, module, limit: 50 });
     expect(first.questions).toHaveLength(50);

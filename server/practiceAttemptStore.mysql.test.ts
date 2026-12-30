@@ -84,6 +84,48 @@ describe.skipIf(!enabled)("disposable MySQL practice persistence", () => {
     expect(profiles[0].currentStreak).toBe(1); expect(profiles[0].longestStreak).toBe(1);
     expect(await savePracticeAttempt(db, { ...attempt, userId: 99, operationPayloadHash: "different-actor" })).toEqual({ success: false });
   });
+  it("a committed practice attempt survives a discarded response and concurrent retries without changing its owner or payload", async () => {
+    const userId = 49901;
+    const studentEmail = "lost-response-49901@example.test";
+    const attempt: InsertQuestionAttempt = {
+      ...row(), userId, studentEmail,
+      operationPayloadHash: practiceOperationHash(`actor-${userId}`, input),
+    };
+    const [before] = await pool.query<any[]>("SELECT id FROM student_profiles WHERE userId=?", [userId]);
+    expect(before).toEqual([]);
+
+    // Commit first, then independently read durable state. The caller loses
+    // this acknowledgement and can recover only by replaying the same operation.
+    let response: Awaited<ReturnType<typeof savePracticeAttempt>> | undefined = await savePracticeAttempt(db, attempt);
+    const [committedRows] = await pool.query<any[]>("SELECT * FROM question_attempts WHERE operationId=?", [attempt.operationId]);
+    expect(committedRows).toHaveLength(1);
+    expect(committedRows[0].id).toBeGreaterThan(0);
+    expect(committedRows[0]).toMatchObject({
+      userId, studentEmail, operationId: attempt.operationId, operationPayloadHash: attempt.operationPayloadHash,
+      selectedIndex: input.selectedIndex, examType: input.examType, bankKey: input.bankKey, courseKey: input.examType,
+      questionId: input.questionId, quizMode: input.quizMode, sessionId: input.sessionId, topic: "Disinfection", correct: "yes",
+    });
+    const [committedProfiles] = await pool.query<any[]>("SELECT * FROM student_profiles WHERE userId=?", [userId]);
+    expect(committedProfiles).toHaveLength(1);
+    expect(committedProfiles[0].totalAttempts).toBe(1);
+    expect(JSON.parse(committedProfiles[0].topicAccuracy)).toEqual({ Disinfection: { correct: 1, total: 1 } });
+    response = undefined;
+    expect(response).toBeUndefined();
+
+    const retries = await Promise.all(Array.from({ length: 10 }, () => savePracticeAttempt(db, { ...attempt })));
+    expect(retries).toEqual(Array.from({ length: 10 }, () => ({ success: true, correct: true })));
+    expect(await savePracticeAttempt(db, {
+      ...attempt, userId: 49902, studentEmail: "changed-actor-49902@example.test",
+      operationPayloadHash: practiceOperationHash("actor-49902", input),
+    })).toEqual({ success: false });
+
+    const [replayedRows] = await pool.query<any[]>("SELECT * FROM question_attempts WHERE operationId=?", [attempt.operationId]);
+    expect(replayedRows).toEqual(committedRows); // Exact row ID, ownership and every stored payload field are unchanged.
+    const [replayedProfiles] = await pool.query<any[]>("SELECT * FROM student_profiles WHERE userId=?", [userId]);
+    expect(replayedProfiles).toEqual(committedProfiles); // Neither retries nor the rejected actor increment the profile.
+    const [changedActorProfiles] = await pool.query<any[]>("SELECT id FROM student_profiles WHERE userId=?", [49902]);
+    expect(changedActorProfiles).toEqual([]);
+  });
   it("concurrent distinct operations in one session do not lose profile increments", async () => {
     // Established profile: no missing-row locks can mask lost JSON updates.
     await Promise.all(Array.from({ length: 6 }, () => savePracticeAttempt(db, row())));

@@ -510,3 +510,33 @@ it("links plant instruments to the corresponding lab and only passes the public 
     }
   });
 }, 20000);
+
+it.each(["reload", "quiz-back"])("resumes the current lab unit and component after %s", async action => {
+  await fixture(390, async page => {
+    const start = "https://guide.test/process-lab?plant=wastewater&unit=aeration";
+    await page.goto(start);
+    const length = await page.evaluate(() => history.length);
+    await page.locator(".pl-step .pl-primary").click();
+    await page.getByRole("button", { name: /Bookmark unit/ }).click();
+    await page.locator(".pl-tabs button").nth(1).click();
+    await page.waitForURL(/unit=secondary.*part=1/);
+    expect(await page.evaluate(() => history.length)).toBe(length);
+    if (action === "reload") await page.reload();
+    else {
+      await page.getByRole("link", { name: "Practice quiz" }).click();
+      await page.getByTestId("practice-question").waitFor();
+      await page.goBack();
+    }
+    await page.locator(".pl-tabs button[aria-pressed=true]").waitFor();
+    expect(await page.locator(".pl-info h2").innerText()).toBe(parts.secondary[1][0]);
+    const readGuide = () => page.evaluate(() => JSON.parse(
+      localStorage.getItem("echelon_process_guides_v1")!
+    ).guides["wastewater-treatment"]);
+    expect(await readGuide()).toMatchObject({
+      lastStepId: "secondary", bookmarkedStepIds: ["secondary"],
+    });
+    await page.goto(start);
+    await page.locator(".pl-tabs").waitFor();
+    expect((await readGuide()).lastStepId).toBe("biological");
+  });
+}, 20000);

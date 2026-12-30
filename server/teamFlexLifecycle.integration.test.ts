@@ -28,9 +28,14 @@ let orgId = 0;
 let licenceId = 0;
 
 beforeAll(async () => {
-  if (!process.env.DATABASE_URL) return;
+  if (!process.env.DATABASE_URL) {
+    if (process.env.ECHELON_RUN_ISOLATED_INTEGRATION_TESTS === "true") {
+      throw new Error("Team Flex recovery checks require the disposable MySQL fixture");
+    }
+    return;
+  }
   const connection = await getDb();
-  if (!connection) return;
+  if (!connection) throw new Error("Could not open the disposable Team Flex fixture");
   db = connection;
 
   const now = new Date();
@@ -140,5 +145,40 @@ describe("Team Flex Course Pass lifecycle", () => {
     expect(finalManagerInventory).toEqual(expect.arrayContaining([
       expect.objectContaining({ id: licenceId, status: "active", invitedEmail: OPERATOR }),
     ]));
+  });
+
+  it("reserves only one pass and issues one invitation for concurrent duplicate cohorts", async () => {
+    if (!db) return;
+    const manager = appRouter.createCaller(makeCtx(MANAGER)).teamFlex;
+    const recipient = `bulk-${RUN_ID}@echelon-test.invalid`;
+    const courseKey = "class1-water";
+    // Give both requests room to succeed if the locked inventory check regresses.
+    await db.insert(teamFlexLicences).values([1, 2].map(index => ({
+      orderItemId: 9_900_000 + index, organizationId: orgId, courseKey, termMonths: 6,
+      status: "unused" as const, activationDeadline: new Date(Date.now() + 86_400_000),
+    })));
+    const row = { clientRowId: "first", operatorEmail: recipient, courseKey };
+    const inventory = async () => (await manager.listLicences({ orgId })).filter(pass => pass.courseKey === courseKey);
+    sendCoursePassInvitationEmail.mockClear();
+    const invalid = await manager.bulkInviteLicences({
+      orgId, rows: [row, { ...row, clientRowId: "second", operatorEmail: recipient.toUpperCase() },
+        { ...row, clientRowId: "third", operatorEmail: "Email" }],
+    });
+    expect(invalid.preview.valid).toBe(false);
+    expect(invalid.results).toHaveLength(0);
+    expect((await inventory()).filter(pass => pass.status === "unused")).toHaveLength(2);
+    expect(sendCoursePassInvitationEmail).not.toHaveBeenCalled();
+
+    const send = () => manager.bulkInviteLicences({ orgId, rows: [row] });
+    const results = await Promise.all([send(), send()]);
+    expect(results.flatMap(result => result.results)).toEqual([
+      expect.objectContaining({ invitationSent: true, operatorEmail: recipient }),
+    ]);
+    expect(results.find(result => !result.preview.valid)?.preview.rows[0].errorCode).toBe("duplicate_assignment");
+    expect((await send()).results).toHaveLength(0);
+    expect(sendCoursePassInvitationEmail).toHaveBeenCalledTimes(1);
+    const passes = await inventory();
+    expect(passes.filter(pass => pass.invitedEmail === recipient && pass.status === "invited")).toHaveLength(1);
+    expect(passes.filter(pass => pass.status === "unused")).toHaveLength(1);
   });
 });

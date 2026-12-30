@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { getAllActiveCourseKeys, wastewaterStreamForProduct } from "@shared/courseRegistry";
 import { chooseQuick10Course, isQuick10Eligible, legacyQuick10Redirect, nextStepHref, quick10Href } from "./nextStepHref";
 
 const water = { courseKey: "class1-water", quizPath: "/class1-water", mockExamPath: "/class1-water-mock" };
@@ -33,6 +34,16 @@ describe("quick10Href", () => {
 });
 
 describe("legacyQuick10Redirect", () => {
+  it("keeps the shortcut and practice options on the same bank across both markets", () => {
+    for (const key of getAllActiveCourseKeys()) {
+      if (key === "electrician-309a" || wastewaterStreamForProduct(key)) continue;
+      for (const search of ["", "?province=ON", "?country=US&state=TX"]) {
+        const target = legacyQuick10Redirect("quick10", key, search);
+        expect(target).toBe(quick10Href(key, search));
+        expect(new URL(target!, "https://study.example.test").searchParams.get("course")).toBe(key);
+      }
+    }
+  });
   it("sends an old ?mode=quick10 link to the Quick 10 screen for that course", () => {
     expect(legacyQuick10Redirect("quick10", "class1-water")).toBe("/quick-10?course=class1-water");
   });

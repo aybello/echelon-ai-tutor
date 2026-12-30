@@ -197,8 +197,14 @@ describe.skipIf(!enabled)("CEU database-backed self-paced lifecycle", () => {
       answers: ceuExamQuestions(course, r.assessmentDraft!.manifest).map(q => q.correctIndex),
     };
     const before = r.revision;
-    r = (await learner.save({ courseKey, revision: r.revision, action }))
-      .record;
+    const submit = () => learner.save({ courseKey, revision: before, action });
+    const [first, duplicate] = await Promise.all([submit(), submit()]);
+    r = first.record;
+    expect(duplicate.record).toEqual(r);
+    expect(r.revision).toBe(before + 1);
+    expect(r.attempts).toHaveLength(1);
+    expect(r.attempts[0].id).toBe(action.attemptId);
+    expect(await learner.myRecord({ courseKey })).toEqual(r);
     expect(r.completion).toMatchObject({
       name: "Example Learner",
       operatorNumber: "90000064",

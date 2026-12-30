@@ -1,3 +1,4 @@
+import "@/components/academy/examHistoryGuard";
 import { hostnameFromAuthority, siteForHostname } from "@shared/sitePolicy";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";

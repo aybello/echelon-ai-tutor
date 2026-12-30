@@ -14,6 +14,7 @@
     "check": "node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc --noEmit && tsc --noEmit -p tsconfig.scripts.json",
     "format": "prettier --write .",
     "test": "node --require ./scripts/test-safety.cjs ./node_modules/vitest/vitest.mjs run",
+    "test:recovery": "node --require ./scripts/test-safety.cjs scripts/recovery/checkJourneys.mjs",
     "test:e2e:teams": "node --require ./scripts/test-safety.cjs ./node_modules/@playwright/test/cli.js test e2e/teams-course-pass.spec.ts",
     "content:seed:2026": "node server/scripts/seedBlog2026.mjs",
     "db:push": "node scripts/db/refuseUnsafePush.mjs",
