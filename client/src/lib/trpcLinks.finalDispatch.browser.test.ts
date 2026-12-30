@@ -62,11 +62,11 @@ beforeAll(async () => {
 }, 30_000);
 afterAll(async () => { await browser?.close(); });
 
-type Fixture = { attempts: any[]; records: any[]; resumes: any[]; errors: string[]; blocked: string[]; releaseAuth?: () => void; releaseRecord?: () => void; holdRecord: boolean };
+type Fixture = { attempts: any[]; records: any[]; resumes: any[]; errors: string[]; blocked: string[]; releaseAuth?: () => void; releaseAuths: (() => void)[]; releaseRecord?: () => void; holdRecord: boolean };
 async function setup() {
   const context = await browser.newContext({ serviceWorkers: "block" });
   const page = await context.newPage(); page.setDefaultTimeout(2_000);
-  const f: Fixture = { attempts: [], records: [], resumes: [], errors: [], blocked: [], holdRecord: false };
+  const f: Fixture = { attempts: [], records: [], resumes: [], errors: [], blocked: [], releaseAuths: [], holdRecord: false };
   page.on("pageerror", error => f.errors.push(error.message));
   await context.route("**/*", async route => {
     const request = route.request(); const url = new URL(request.url());
@@ -78,7 +78,8 @@ async function setup() {
     const results = await Promise.all(names.map(async (name, i) => {
       const input: any = superjson.deserialize(batch ? raw[i] : raw);
       let data: unknown;
-      if (name === "auth.me") { await new Promise<void>(resolve => { f.releaseAuth = resolve; }); data = { id: 101 }; }
+      // Multiple identity rechecks can overlap while headers trigger another recheck.
+      if (name === "auth.me") { await new Promise<void>(resolve => { f.releaseAuths.push(resolve); f.releaseAuth = resolve; }); data = { id: 101 }; }
       else if (name === "dashboardAuth.me") data = null;
       else if (name === "quiz.logAttempt") { f.attempts.push(input); data = { success: true }; }
       else if (name === "assessmentActivity.resume") {
@@ -98,11 +99,15 @@ async function setup() {
 }
 const turn = (page: Page) => page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
 async function ready(page: Page, f: Fixture) {
-  f.releaseAuth?.(); f.releaseAuth = undefined;
+  await expect.poll(() => typeof f.releaseAuth).toBe("function");
+  // Release every held identity check; an overwritten single resolver would
+  // leave an earlier fetch pending and the query stuck on fetching.
+  f.releaseAuths.splice(0).forEach(release => release());
+  f.releaseAuth = undefined;
   await expect.poll(() => page.evaluate(() => (window as any).authState().fetchStatus)).toBe("idle");
   await turn(page);
 }
-async function cleanup(page: Page, f: Fixture) { f.releaseAuth?.(); f.releaseRecord?.(); await page.context().close(); expect(f.errors).toEqual([]); expect(f.blocked).toEqual([]); }
+async function cleanup(page: Page, f: Fixture) { f.releaseAuths.splice(0).forEach(release => release()); f.releaseAuth = undefined; f.releaseRecord?.(); await page.context().close(); expect(f.errors).toEqual([]); expect(f.blocked).toEqual([]); }
 
 describe("production practice final dispatch identity guard", () => {
   it("blocks canonical send after async headers start recheck, retains exact UUID, and guards manual retry too", async () => {
