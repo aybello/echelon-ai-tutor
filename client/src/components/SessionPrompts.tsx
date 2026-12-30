@@ -1,18 +1,22 @@
-import { useState } from "react";
+import { useState, type MutableRefObject } from "react";
 import { SuggestionInvitation } from "@/components/FeatureSuggestion";
 import ProductPulse from "@/components/ProductPulse";
 import { GOOGLE_REVIEW_URL, markAsReviewed, markReviewPromptShown, shouldShowReviewPrompt } from "@/lib/reviewFunnel";
-import { takeSessionPromptTurn } from "@/lib/sessionPrompts";
+import { takeSessionPromptTurn, type SessionPrompt } from "@/lib/sessionPrompts";
 import { useStudyText } from "@/lib/studyLocale";
 
 /**
  * The one request shown under "Session complete". A finished session used to
  * end with a suggestion box, a survey and a review link all at once.
  * `surveys` is false after a timed session, which only offers the review.
+ *
+ * `turnOf` belongs to the page and outlives this screen. The results are taken
+ * down while the account is rechecked, on every return to the tab, and coming
+ * back must not move on to the next request.
  */
-export function SessionPrompts({ courseKey, surveys }: { courseKey: string; surveys: boolean }) {
+export function SessionPrompts({ courseKey, surveys, turnOf }: { courseKey: string; surveys: boolean; turnOf: MutableRefObject<SessionPrompt | null> }) {
   const t = useStudyText();
-  const [turn] = useState(() => takeSessionPromptTurn());
+  const [turn] = useState(() => turnOf.current ??= takeSessionPromptTurn());
   if (turn === "suggestion") return surveys ? <SuggestionInvitation courseKey={courseKey} source="practice" /> : null;
   if (turn === "pulse") return surveys ? <ProductPulse courseKey={courseKey} source="practice" /> : null;
   if (!shouldShowReviewPrompt()) return null;

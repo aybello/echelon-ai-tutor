@@ -634,6 +634,7 @@ export const orgRouter = router({
         seatsUsedThisTerm,
         activeThisWeek: 0,
         avgReadiness: 0,
+        practiceRecorded: false,
         onTrackCount: 0,
         province: org.province,
         tier: org.tier,
@@ -726,6 +727,8 @@ export const orgRouter = router({
       seatsUsedThisTerm,
       activeThisWeek,
       avgReadiness,
+      // A little practice on a large team can average to 0%. That is not the same as none.
+      practiceRecorded: accuracyByMemberId.size > 0 || mockAccuracyByMemberId.size > 0,
       onTrackCount,
       province: org.province,
       tier: org.tier,

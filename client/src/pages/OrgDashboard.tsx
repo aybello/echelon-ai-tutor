@@ -26,6 +26,7 @@ import { useLogout } from "@/_core/hooks/useLogout";
 import { useState, useEffect, useLayoutEffect, useRef, type ComponentType, type SVGProps } from "react";
 import { flushSync } from "react-dom";
 import { PrivateTeamWorkspace } from "@/components/PrivateTeamWorkspace";
+import { teamStudyEstimate } from "@/lib/teamStudyEstimate";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -899,18 +900,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
     <MetricCard
       icon={Target}
       label="Avg Study Estimate"
-      // Zero means nobody has practised yet. That is "no data", not a failing score in red.
-      value={overview.avgReadiness > 0 ? `${overview.avgReadiness}%` : "—"}
-      sub={overview.avgReadiness > 0 ? "across all operators" : "No practice recorded yet"}
-      accent={
-        overview.avgReadiness >= 75
-          ? "text-green-600"
-          : overview.avgReadiness >= 50
-          ? "text-amber-600"
-          : overview.avgReadiness > 0
-          ? "text-red-600"
-          : "text-slate-500"
-      }
+      {...teamStudyEstimate(overview)}
     />
     <MetricCard
       icon={TrendingUp}

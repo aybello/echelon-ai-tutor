@@ -14,6 +14,7 @@ import StepSolution from "@/components/StepSolution";
 import ReportErrorModal from "@/components/ReportErrorModal";
 import FeedbackModal from "@/components/FeedbackModal";
 import { SessionPrompts } from "@/components/SessionPrompts";
+import type { SessionPrompt } from "@/lib/sessionPrompts";
 import { Link, useSearch } from "wouter";
 import PracticeSessionRail from "@/components/PracticeSessionRail";
 import { practiceLabLink } from "../lib/processLabLinks";
@@ -505,6 +506,9 @@ export default function QuizShell({
   // ── Session-complete feedback modal ──────────────────────────────────────────
   const [showSessionFeedback, setShowSessionFeedback] = useState(false);
   const didFinish = useRef(false);
+  // What this finished session asks for. The next question starts a new session's turn.
+  const promptTurn = useRef<SessionPrompt | null>(null);
+  useEffect(() => { if (current) promptTurn.current = null; }, [current]);
 
   // Results come first. Learners can request the feedback dialog after a session.
   const FEEDBACK_MIN_QUESTIONS = 5;
@@ -695,7 +699,7 @@ export default function QuizShell({
             {localStudy && <Link className="practice-interactive-link" href={localStudy.href}>{localStudy.link}</Link>}
         {interactiveHref && <Link href={interactiveHref} className="practice-interactive-link">{t("practice.playGames")}</Link>}
             {/* One request per finished session, in turn. Every learner can share an honest review, independent of quiz score. */}
-            {!studySession && <SessionPrompts courseKey={canonicalCourse?.courseKey ?? examType ?? "general"} surveys={timedSeconds <= 0} />}
+            {!studySession && <SessionPrompts courseKey={canonicalCourse?.courseKey ?? examType ?? "general"} surveys={timedSeconds <= 0} turnOf={promptTurn} />}
         </PracticeResults>
       </div>
       </StudyLocaleProvider>

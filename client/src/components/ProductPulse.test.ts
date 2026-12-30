@@ -25,7 +25,7 @@ describe("product pulse source contract", () => {
   it("does not invite feedback during an active practice or Quick 10 question", () => {
     expect(practice).toContain('if (!current && history.length > 0)');
     // Practice shows one request per finished session; a timed session offers no survey.
-    expect(practice).toContain('<SessionPrompts courseKey={canonicalCourse?.courseKey ?? examType ?? "general"} surveys={timedSeconds <= 0} />');
+    expect(practice).toContain('<SessionPrompts courseKey={canonicalCourse?.courseKey ?? examType ?? "general"} surveys={timedSeconds <= 0} turnOf={promptTurn} />');
     expect(practice.indexOf("<SessionPrompts")).toBeGreaterThan(practice.indexOf('if (!current && history.length > 0)'));
     expect(prompts).toContain('if (turn === "pulse") return surveys ? <ProductPulse courseKey={courseKey} source="practice" /> : null;');
     expect(quick10).toContain('phase === "done" && session');
