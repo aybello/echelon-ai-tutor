@@ -50,7 +50,7 @@ beforeAll(async () => {
         ["@/components/EndedPassList", "@/components/FeatureSuggestion", "@/components/ui/button", "@/components/ui/dialog"].includes(args.path) ? undefined : { path: args.path, namespace: "fixture" });
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, args => ({ resolveDir: process.cwd(), contents:
         args.path === "@/lib/trpc" ? `import {createTRPCReact} from '@trpc/react-query'; export const trpc=createTRPCReact();`
-        : args.path === "wouter" ? `export const Redirect=()=>null; export const useSearch=()=>'course=class1-water'; export const useLocation=()=>['/dashboard',()=>{}];`
+        : args.path === "wouter" ? `export const Redirect=()=>null; export const useSearch=()=>new URLSearchParams(location.search).toString()||'course=class1-water'; export const useLocation=()=>['/dashboard',()=>{}];`
         : stub(args.path) }));
     } }],
   });
@@ -70,17 +70,18 @@ const firstHistory = { id: 17, date: "2026-02-12", summary: "First learner synth
 const secondHistory = { id: 23, date: "2026-03-22", summary: "Second learner synthetic tutor summary" };
 
 /** `learner` is whoever the browser's sign-in cookie belongs to right now. */
-type Session = { learner: Learner; failIdentity?: boolean; passesFor?: Learner; held: Set<string>; release: Map<string, () => void>; calls: string[] };
+type Session = { learner: Learner; failIdentity?: boolean; failOAuth?: boolean; oauthUser?: { id: number; email: string; name: string }; passesFor?: Learner; held: Set<string>; release: Map<string, () => void>; calls: string[] };
 
 async function dashboard(run: (page: Page, session: Session) => Promise<void>, {
   width = 1280, height = 900, origin = CANADA, history = false, holdInitialHistory = false,
+  search = "", failIdentity = false, oauthUser = undefined as Session["oauthUser"], holdOAuth = false,
 } = {}) {
   const context = await browser.newContext({ viewport: { width, height } });
   const page = await context.newPage();
   page.setDefaultTimeout(4000);
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.stack ?? error.message));
-  const session: Session = { learner: first, held: new Set(holdInitialHistory ? historyReads : []), release: new Map(), calls: [] };
+  const session: Session = { learner: first, failIdentity, oauthUser, held: new Set([...holdInitialHistory ? historyReads : [], ...holdOAuth ? ["auth.me"] : []]), release: new Map(), calls: [] };
   await context.route("**/*", async route => {
     const url = new URL(route.request().url());
     if (url.origin !== origin) return route.abort("blockedbyclient");
@@ -88,6 +89,7 @@ async function dashboard(run: (page: Page, session: Session) => Promise<void>, {
     const name = url.pathname.slice(5);
     session.calls.push(name);
     if (session.failIdentity && name === "dashboardAuth.me") return route.fulfill({ status: 500, body: "synthetic failure" });
+    if (session.failOAuth && name === "auth.me") return route.fulfill({ status: 500, body: "synthetic failure" });
     // The server answers from the cookie on the request, not from when it replies.
     const { email, passes, openCourses } = (name === "access.myPassTerms" && session.passesFor) || session.learner;
     if (session.held.has(name)) await new Promise<void>(resolve => {
@@ -98,17 +100,18 @@ async function dashboard(run: (page: Page, session: Session) => Promise<void>, {
     const { id, date, summary } = email === first.email ? firstHistory : secondHistory;
     const examDate = date + "T12:00:00Z";
     const sitting = { id, result: "failed", examDate, readinessScoreAtOutcome: null, recordedAt: examDate };
-    const data = name === "dashboardAuth.me" ? { email }
+    const data = name === "auth.me" ? session.oauthUser ?? null
+      : name === "dashboardAuth.me" ? { email }
       : history && name === "dashboard.myExamOutcome" ? { ...sitting, sittings: [sitting] }
       : history && name === "dashboard.aiSessionHistory" ? [{ id, examType: "class1-water", sessionStart: examDate, messageCount: 2, topicsCovered: "", summary }]
-      : name === "access.myPassTerms" ? { learner: `email:${email}`, passes, openCourses, sharedCourses: [] }
+      : name === "access.myPassTerms" ? { learner: session.oauthUser ? `user:${session.oauthUser.id}` : `email:${email}`, passes, openCourses, sharedCourses: [] }
       : name === "access.auditMyEntitlements" ? { email, unlockedExamTypes: openCourses }
       : ["dailyActivity", "recentSessions", "courseBreakdown", "difficultyBreakdown", "aiSessionHistory", "revisionPlan"].some(part => name.endsWith(part)) ? []
       : null;
     return route.fulfill({ contentType: "application/json", body: JSON.stringify(data) }).catch(() => undefined);
   });
   try {
-    await page.goto(origin);
+    await page.goto(origin + search);
     await page.addScriptTag({ content: script });
     await run(page, session);
     expect(errors).toEqual([]);
@@ -148,6 +151,69 @@ async function changeInAnotherTab(page: Page, session: Session) {
 }
 
 describe("the dashboard after another learner signs in from a second tab", () => {
+  it("does not reuse a result link choice for a different verified learner", async () => {
+    await dashboard(async (page, session) => {
+      await greeting(page, "first").waitFor();
+      const result = page.getByRole("combobox", { name: "Result", exact: true });
+      await expect.poll(() => result.inputValue()).toBe("passed");
+      await returnToTab(page);
+      await greeting(page, "first").waitFor();
+      expect(await result.inputValue()).toBe("passed");
+      await page.reload();
+      await page.addScriptTag({ content: script });
+      await greeting(page, "first").waitFor();
+      expect(await result.inputValue()).toBe("passed");
+      await changeInAnotherTab(page, session);
+      await greeting(page, "second").waitFor();
+      await page.getByRole("button", { name: "Quiz progress and tutor history", exact: true }).click();
+      expect(await result.inputValue()).toBe("");
+      await page.getByLabel("Official exam date", { exact: true }).fill("2026-01-07");
+      expect(await page.getByRole("button", { name: "Save Result", exact: true }).isDisabled()).toBe(true);
+      expect(session.calls).not.toContain("dashboard.reportExamOutcome");
+      await page.reload();
+      await page.addScriptTag({ content: script });
+      await greeting(page, "second").waitFor();
+      if (!(await result.count())) await page.getByRole("button", { name: "Quiz progress and tutor history", exact: true }).click();
+      expect(await result.inputValue()).toBe("");
+    }, { search: "/dashboard?course=class1-water&examResult=passed" });
+  }, 15000);
+
+  it("keeps a verified OAuth learner's dashboard available if the separate email lookup fails", async () => {
+    await dashboard(async page => {
+      await greeting(page, "OAuth").waitFor();
+      await expiry(page).waitFor();
+      await renewal(page).waitFor();
+      expect(await page.getByRole("button", { name: "Try again", exact: true }).count()).toBe(0);
+    }, { failIdentity: true, oauthUser: { id: 17, email: "oauth@echelon.test", name: "OAuth Learner" } });
+  });
+
+  it("renders a verified OAuth learner when both identity lookups succeed", async () => {
+    await dashboard(async page => {
+      await greeting(page, "OAuth").waitFor();
+    }, { oauthUser: { id: 17, email: "oauth@echelon.test", name: "OAuth Learner" } });
+  });
+
+  it("hides learner details while the higher-priority OAuth identity is pending", async () => {
+    await dashboard(async (page, session) => {
+      await expect.poll(() => session.release.has("auth.me")).toBe(true);
+      expect(await greeting(page, "first").count()).toBe(0);
+      expect(await renewal(page).count()).toBe(0);
+      session.held.delete("auth.me");
+      session.release.get("auth.me")!();
+      await greeting(page, "OAuth").waitFor();
+    }, { oauthUser: { id: 17, email: "oauth@echelon.test", name: "OAuth Learner" }, holdOAuth: true });
+  });
+
+  it("does not fall back to the email identity after an OAuth lookup fails", async () => {
+    await dashboard(async (page, session) => {
+      session.failOAuth = true;
+      await returnToTab(page);
+      await page.getByRole("button", { name: "Try again", exact: true }).waitFor();
+      expect(await greeting(page, "first").count()).toBe(0);
+      expect(await greeting(page, "OAuth").count()).toBe(0);
+    }, { oauthUser: { id: 17, email: "oauth@echelon.test", name: "OAuth Learner" } });
+  });
+
   it("keeps history hidden after a failed identity check and recovers on retry", async () => {
     await dashboard(async (page, session) => {
       await openHistory(page, firstHistory);
