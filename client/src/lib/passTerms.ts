@@ -84,7 +84,8 @@ export function usePassTerms(enabled: boolean): LearnerPasses {
   const account = trpc.auth.me.useQuery(undefined, watching);
   const email = trpc.dashboardAuth.me.useQuery(undefined, watching);
   const utils = trpc.useUtils();
-  const confirmed = enabled && settled(account) && settled(email);
+  const emailSettledOrFailed = settled(email) || (email.isError && !email.isFetching && email.fetchStatus === "idle");
+  const confirmed = enabled && settled(account) && (account.data ? emailSettledOrFailed : settled(email));
   // The same order as the server: a full sign-in outranks an emailed code.
   const learner = !confirmed ? null
     : account.data ? `user:${account.data.id}`
@@ -108,7 +109,7 @@ export function usePassTerms(enabled: boolean): LearnerPasses {
   useEffect(() => { if (someoneElses) void refetch(); }, [someoneElses, learner, refetch]);
 
   const answer = mine ? query.data : undefined;
-  const failed = account.isError || email.isError || query.isError;
+  const failed = account.isError || (!account.data && email.isError) || query.isError;
   const waiting = enabled && !answer && !failed && (!confirmed || (learner !== null && query.isFetching !== false));
   return useMemo(() => ({
     passes: answer?.passes ?? [],

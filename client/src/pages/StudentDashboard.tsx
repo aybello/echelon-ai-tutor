@@ -131,7 +131,35 @@ export default function StudentDashboard() {
   const emailSession = email.data?.email ?? null;
   const owner = auth.user ? `user:${auth.user.id}` : emailSession ? `email:${emailSession}` : "guest";
   const checking = Boolean(auth.loading || auth.identityPending || email.isLoading || email.isFetching || email.fetchStatus === "paused");
-  const failed = Boolean(auth.error || email.isError);
+  // The server uses OAuth in preference to the separate email session. An
+  // email lookup failure cannot invalidate a successfully verified OAuth user.
+  const failed = Boolean(auth.error || (!auth.user && email.isError));
+  const search = useSearch();
+  const params = new URLSearchParams(search);
+  const result = dashboardExamResult(params);
+  const resultLink = result ? JSON.stringify([params.get("course"), result]) : "";
+  const [resultBinding, setResultBinding] = useState<{ link: string; owner: string; allowed: boolean }>();
+  useEffect(() => {
+    if (checking || failed || owner === "guest" || !resultLink) return;
+    let cancelled = false;
+    async function bindResult() {
+      try {
+        const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(owner));
+        const fingerprint = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+        if (cancelled) return;
+        const key = `echelon.dashboard.result-link:${resultLink}`;
+        const existing = sessionStorage.getItem(key);
+        if (!existing) sessionStorage.setItem(key, fingerprint);
+        setResultBinding({ link: resultLink, owner, allowed: !existing || existing === fingerprint });
+      } catch {
+        if (!cancelled) setResultBinding({ link: resultLink, owner, allowed: false });
+      }
+    }
+    void bindResult();
+    return () => { cancelled = true; };
+  }, [checking, failed, owner, resultLink]);
+  const allowLinkedResult = Boolean(resultLink && resultBinding?.link === resultLink && resultBinding.owner === owner && resultBinding.allowed);
+  const bindingPending = Boolean(resultLink && owner !== "guest" && (!resultBinding || resultBinding.link !== resultLink || resultBinding.owner !== owner));
 
   // Keep the navigation mounted during checks. Reset learner drafts only when
   // the account changes, never on an ordinary return to the same tab.
@@ -140,16 +168,17 @@ export default function StudentDashboard() {
       <style>{DASHBOARD_RESPONSIVE_STYLES}</style>
       <SiteNav currentPath="/dashboard" />
       <LearnerDashboard key={owner} user={auth.user} emailSession={emailSession}
-        checking={checking} failed={failed} retry={() => { void auth.refresh(); void email.refetch(); }} />
+        checking={checking || (!failed && bindingPending)} failed={failed} allowLinkedResult={allowLinkedResult} retry={() => { void auth.refresh(); void email.refetch(); }} />
     </div>
   );
 }
 
-function LearnerDashboard({ user, emailSession, checking, failed, retry }: {
+function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedResult, retry }: {
   user: ReturnType<typeof useAuth>["user"];
   emailSession: string | null;
   checking: boolean;
   failed: boolean;
+  allowLinkedResult: boolean;
   retry: () => void;
 }) {
   const tr = useT();
@@ -172,7 +201,7 @@ function LearnerDashboard({ user, emailSession, checking, failed, retry }: {
   const dashboardSearch = useSearch();
   const dashboardParams = new URLSearchParams(dashboardSearch);
   const requestedCourse = dashboardParams.get("course");
-  const requestedResult = dashboardExamResult(dashboardParams);
+  const requestedResult = allowLinkedResult ? dashboardExamResult(dashboardParams) : null;
   const selectedCourseKey = requestedCourse ? resolveCourseKey(requestedCourse)?.courseKey : undefined;
 
   const [dashboardView, setDashboardView] = useState<"study" | "progress">(requestedResult || dashboardParams.get("view") === "progress" ? "progress" : "study");

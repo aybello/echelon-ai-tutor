@@ -62,5 +62,7 @@
   [61, "client/src/pages/AccountCoursePasses.browser.test.ts", "one once the team seat ends"],
   [62, "client/src/components/PurchaseGate.keyboard.browser.test.ts", "keeps focus on the Buy button when the question count arrives late"],
   [63, "client/src/hooks/useQuizSession.identityLoading.browser.test.ts", "tells a settled guest that nothing is saved"],
-  [64, "client/src/hooks/useQuizSession.identityLoading.browser.test.ts", "keeps the save failure and retry wording for a verified learner"]
+  [64, "client/src/hooks/useQuizSession.identityLoading.browser.test.ts", "keeps the save failure and retry wording for a verified learner"],
+  [65, "client/src/pages/StudentDashboard.identity.browser.test.ts", "does not reuse a result link choice for a different verified learner"],
+  [66, "client/src/pages/StudentDashboard.identity.browser.test.ts", "keeps a verified OAuth learner's dashboard available if the separate email lookup fails"]
 ]
