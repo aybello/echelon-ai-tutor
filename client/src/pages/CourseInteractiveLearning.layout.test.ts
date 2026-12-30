@@ -91,6 +91,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 768, height: 900 
         expect(await nav.getByRole("button", { name: /^Exam Escape Room/ }).textContent()).toContain("2 published missions");
         expect(await nav.getByRole("button", { name: /^Rapid Swipe/ }).getAttribute("aria-current")).toBe("true");
         expect(await nav.getByRole("button", { name: /^Rapid Swipe/ }).locator(".course-interactive__count").evaluate(el => getComputedStyle(el).color)).toBe("rgb(0, 0, 0)");
+        // Every line of the chosen mode reads on its pale background, the description included.
+        expect(await nav.getByRole("button", { name: /^Rapid Swipe/ }).locator("small").evaluate(el => getComputedStyle(el).color)).toBe("rgb(0, 0, 0)");
         const chooserMetrics = await nav.evaluate(el => ({ height: el.getBoundingClientRect().height, scrollHeight: el.scrollHeight, overflow: getComputedStyle(el).overflowY }));
         expect(chooserMetrics.height).toBeLessThanOrEqual(mobile ? viewport.height * 0.64 + 1 : Math.min(760, viewport.height - 116));
         expect(chooserMetrics.overflow).toBe("auto");
