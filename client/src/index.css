@@ -234,6 +234,10 @@
 .echelon-account-link:hover { background: var(--echelon-navy-soft); }
 .echelon-menu-button { display: none; width: 40px; align-items: center; justify-content: center; border: 1px solid var(--echelon-line); background: #fff; color: var(--echelon-ink); }
 
+/* First keyboard stop on every page. Clipped to nothing until it has focus, so it never
+   shows in a long screenshot or a printout. */
+.skip-link { position: absolute; top: 0; left: 0; width: 1px; height: 1px; min-height: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link:focus, .skip-link:focus-visible { position: fixed; top: 8px; left: 8px; z-index: 10000; display: inline-flex; align-items: center; width: auto; height: auto; min-height: 44px; overflow: visible; clip-path: none; padding: 0 18px; border-radius: 10px; background: #0b1f33; color: #fff; font-family: Manrope, system-ui, sans-serif; font-size: 15px; font-weight: 750; text-decoration: none; box-shadow: var(--echelon-shadow-md); outline: 3px solid #fff; outline-offset: -6px; }
 /* EN | FR site language switch. Desktop: in the header. Phones: in the menu. */
 .echelon-language-switch { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--echelon-line); border-radius: 9px; background: #fff; }
 .echelon-language-switch button { min-width: 32px; min-height: 30px; border: 0; border-radius: 7px; background: transparent; color: var(--echelon-ink); font: inherit; font-size: 11px; font-weight: 750; letter-spacing: .03em; cursor: pointer; }
@@ -422,7 +426,7 @@
   .echelon-course-identity { padding: 9px 5px; gap: 10px; }
   .echelon-course-mark { width: 34px; height: 34px; border-radius: 10px; }
   .echelon-course-copy { gap: 2px; }
-  .echelon-course-copy small { font-size: 10px; }
+  .echelon-course-copy small { font-size: 12px; letter-spacing: .03em; }
   .echelon-course-copy span { font-size: 14px; }
   .echelon-course-tabs-desktop { display: none; }
   .echelon-course-tabs-mobile { display: flex; gap: 3px; }
@@ -432,7 +436,7 @@
     gap: 4px;
     padding: 4px;
     min-height: 48px;
-    font-size: 11.5px;
+    font-size: 12px;
     white-space: normal;
     text-align: center;
   }
@@ -546,13 +550,18 @@ img {
   height: auto;
 }
 
-/* Improve tap target sizes on mobile */
-@media (max-width: 640px) {
-  /* Ensure buttons and links have adequate tap targets */
-  button, a {
-    min-height: 36px;
+/* A floor for tap targets on phones. It lives in the base layer so that a page asking
+   for more (min-h-11 is 44px) gets it. Outside a layer this rule beat every Tailwind
+   size class, which pinned those buttons and links at 36px on phones. */
+@layer base {
+  @media (max-width: 640px) {
+    button, a {
+      min-height: 36px;
+    }
   }
+}
 
+@media (max-width: 640px) {
   /* Prevent text from being too small */
   input, select, textarea {
     font-size: 16px; /* Prevents iOS zoom on focus */

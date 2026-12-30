@@ -12,6 +12,7 @@
  * course never turns English.
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { HTML_LANG } from "@shared/studyLocale";
 import { useLocation } from "wouter";
 
 export type SiteLanguage = "en" | "fr";
@@ -73,6 +74,13 @@ export function SiteLanguageProvider({ children, initial }: { children: ReactNod
     // Entering the Quebec section without an explicit choice switches to French.
     if (!storedLanguage() && defaultSiteLanguage(location, []) === "fr") setLanguageState("fr");
   }, [location]);
+  // The document says which language it is written in, for screen readers and
+  // search engines. Pages set this through usePageMeta, but a few (Teams among
+  // them) never call it, so a French page used to announce itself as English.
+  // A page that fixes its own language marks the document, and is left alone.
+  useEffect(() => {
+    if (!document.documentElement.dataset.fixedLang) document.documentElement.lang = HTML_LANG[language];
+  }, [language, location]);
   const value = useMemo(() => ({ language, setLanguage }), [language, setLanguage]);
   activeLanguage = language;
   // Consumers subscribe with useT/useSiteLanguage. Keep the page tree mounted:

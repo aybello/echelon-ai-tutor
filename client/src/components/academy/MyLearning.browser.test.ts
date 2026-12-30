@@ -55,7 +55,7 @@ it.each([
   ["/us/courses", ".echelon-brand", "/us"],
   ["/us/teams", ".site-footer-brand", "/us"],
   ["/interactive-learning", ".interactive-learning__brand", "/"],
-  ["/courses/oit/interactive", ".interactive-learning__brand", "/"],
+  ["/courses/oit/interactive", ".echelon-brand", "/"],
   ["/quebec", ".echelon-brand", "/"],
 ])("returns home after clicking %s %s", async (path, selector, expected) => {
   await fixture("", async page => {

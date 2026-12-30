@@ -50,6 +50,7 @@ export const MOCK_EXAM_STRINGS = {
   },
   "mock.intro.statQuestions": { en: "Questions", fr: "Nombre de questions" },
   "mock.intro.statQuestionsValue": { en: "{count} MCQ", fr: "{count} à choix multiple" },
+  "mock.intro.statQuestionsFree": { en: "{free} free · {count} with a pass", fr: "{free} gratuites · {count} avec l'accès" },
   "mock.intro.statTimeLimit": { en: "Time Limit", fr: "Durée allouée" },
   "mock.intro.statHour": { en: "{count} Hour", fr: "{count} heure" },
   "mock.intro.statHours": { en: "{count} Hours", fr: "{count} heures" },

@@ -436,6 +436,9 @@ it("compares jars, resumes after a shared quiz and transfers only the dry dose t
     expect(await p.locator(".jt-feedback").textContent()).toContain(
       "Try again",
     );
+    // The page moves focus to this message on its next frame. Pressing a key before
+    // then could send it to the message, and the next jar would never be selected.
+    await p.locator(".jt-feedback:focus").waitFor();
     await p.locator(".jt-reads button").nth(3).press("Enter");
     await p.locator(".jt-choice .pl-primary").click();
     await p.locator(".pl-nav .pl-primary").click();

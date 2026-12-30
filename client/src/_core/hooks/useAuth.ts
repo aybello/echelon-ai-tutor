@@ -41,6 +41,7 @@ export function useAuth(options?: UseAuthOptions) {
       // When lazy=true and query is disabled, isLoading stays false so the
       // page renders immediately without a loading spinner.
       loading: meQuery.isLoading || isPending,
+      identityPending: meQuery.fetchStatus !== "idle",
       // A cached guest can be stale while the first check for this visit runs.
       checkingOnMount: meQuery.isFetching && !meQuery.isFetchedAfterMount,
       error: meQuery.error ?? logoutError ?? null,
@@ -51,6 +52,7 @@ export function useAuth(options?: UseAuthOptions) {
     meQuery.error,
     meQuery.isLoading,
     meQuery.isFetching,
+    meQuery.fetchStatus,
     meQuery.isFetchedAfterMount,
     logoutError,
     isPending,

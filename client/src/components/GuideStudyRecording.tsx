@@ -55,12 +55,17 @@ function Recording({ preferredCourse, topic, unitsCompleted = 0 }: GuideStudyRec
     topic,
     unitsCompleted,
   });
-  if (access.isLoading || access.isFetching)
+  if (access.isLoading || access.isFetching) {
+    // Most readers of a free guide are visitors with no study hours to record.
+    // Stay silent until a learner is known, so the page does not open on a
+    // notice about a feature the reader cannot use.
+    if (!access.data?.email) return null;
     return (
       <p role="status" className="p-2 text-sm text-slate-600">
         Checking study-hours access…
       </p>
     );
+  }
   if (access.isError)
     return (
       <p role="status" className="p-2 text-sm text-amber-800">
@@ -70,10 +75,11 @@ function Recording({ preferredCourse, topic, unitsCompleted = 0 }: GuideStudyRec
         </button>
       </p>
     );
-  if (!email || !courses.length)
+  if (!email) return null;
+  if (!courses.length)
     return (
       <p className="p-2 text-sm text-slate-600">
-        Sign in with an active course pass to record study hours.
+        Study hours are recorded once you have an active course pass.
       </p>
     );
   const messages = {

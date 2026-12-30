@@ -81,7 +81,7 @@ beforeAll(async () => {
         if (args.path.startsWith("@/lib/") && !["@/lib/trpc", "@/lib/reviewFunnel", "@/lib/practiceResources"].includes(args.path)) return;
         if (["@/components/PracticeSaveStatus", "@/components/PracticeOptions", "@/components/PracticeSessionRail",
           "@/components/TutorGuideMark", "@/lib/studyLocale", "@/lib/trpcLinks", "@/lib/class1OptionOrder",
-          "@/lib/practiceOptionText", "@/lib/usPracticeScope", "@/lib/courseNavigation", "@/lib/nextStepHref",
+          "@/lib/practiceOptionText", "@/lib/missedRetry", "@/lib/usPracticeScope", "@/lib/courseNavigation", "@/lib/nextStepHref",
           "@/lib/usWastewaterLesson", "@/lib/studySaveId", "@/lib/tutorInteraction", "@/lib/anonymousAnalytics",
           "@/lib/practiceResume", "@/lib/practiceQueue", "@/lib/practiceSaveOutbox", "@/lib/studyRecorder",
           "@/lib/authRetry", "@/lib/trpcTransformer"].includes(args.path)) return;
@@ -99,6 +99,7 @@ beforeAll(async () => {
           "@/hooks/useLearningActivitySession": `export const useLearningActivitySession=()=>{};`,
           "@/components/TutorAssistantMessage": `import React from 'react';export const preloadTutorMarkdown=()=>Promise.resolve();export const TutorAssistantMessage=({content})=><span>{content}</span>;`,
           "@/components/FeatureSuggestion": `export const SuggestionInvitation=()=>null;`,
+          "@/components/SessionPrompts": `export const SessionPrompts=()=>null;`,
           "@shared/usWastewaterRegionalOutline": `export const hasLocalWastewaterStudy=()=>false;`,
           "@/lib/reviewFunnel": `export const shouldShowReviewPrompt=()=>false;export const GOOGLE_REVIEW_URL='';export const markReviewPromptShown=()=>{};export const markAsReviewed=()=>{};`,
           "@/lib/practiceResources": `export const getPracticeGuidePath=()=>null;`,

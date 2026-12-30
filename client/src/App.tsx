@@ -5,8 +5,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Route, Switch, Redirect, useLocation, useSearch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import RouteLandmark from "./components/RouteLandmark";
+import SkipLink from "./components/SkipLink";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import { SiteLanguageProvider } from "@/lib/siteLanguage";
+import { SiteLanguageProvider, tr } from "@/lib/siteLanguage";
 import { trpc } from "@/lib/trpc";
 import PhoneCollectionModal from "./components/PhoneCollectionModal";
 import MarketingPageViewTracker from "./components/MarketingPageViewTracker";
@@ -18,6 +19,7 @@ import { studyRouteJurisdiction } from "@/lib/checkoutJurisdiction";
 import { ReferralOffer } from "@/components/adoption/ReferralOffer";
 import { useProvince } from "@/hooks/useProvince";
 import Landing from "./pages/Landing";
+import { practiceCourseAt, QuestionOutline } from "./components/QuestionOutline";
 
 // ── Lazy-loaded pages (code splitting) ───────────────────────────────────────
 // Secondary pages load only when visited. The landing page stays eager so a
@@ -168,6 +170,7 @@ const FormulasWpiClass1Ww = lazy(() => import("./pages/FormulasWpiClass1Ww"));
 
 // US Class I (dedicated US-authored banks, separate from the Canadian WPI courses)
 const UsBankStudyRoute = lazy(() => import("./pages/UsBankStudyRoute"));
+const UsBankPracticeRoute = lazy(() => import("./pages/UsBankPracticeRoute"));
 const QuebecLanding = lazy(() => import("./pages/QuebecLanding"));
 const QcBankStudyRoute = lazy(() => import("./pages/QcBankStudyRoute"));
 const UsFormulaSheet = lazy(() => import("./pages/UsFormulaSheet"));
@@ -279,12 +282,22 @@ const Class4WastewaterCollMockExam = lazy(() => import("./pages/Class4Wastewater
 const Class4WastewaterCollFlashcards = lazy(() => import("./pages/Class4WastewaterCollFlashcards"));
 
 // ── Page loading fallback ─────────────────────────────────────────────────────
+// The same quiet frame the server sends before the app starts: the brand bar
+// where the site header will sit and, on a practice page, the outline of a
+// question. It stays in place until the page itself is ready.
 function PageLoader() {
+  const path = typeof window === "undefined" ? "" : window.location.pathname;
+  const practice = practiceCourseAt(path);
+  // Study screens follow the course's language, not the site's: a Québec course is always French.
+  const french = /^\/quebec\/(?:pratique|examen|cartes)\//.test(path) || (!practice && tr("en", "fr") === "fr");
   return (
-    <main>
-      <div className="app-loading" role="status" aria-label="Loading page">
+    <main className={practice ? "app-shell--study" : undefined} lang={french ? "fr-CA" : undefined}>
+      <div className="app-shell-bar" aria-hidden="true">Echelon Institute</div>
+      <div className="app-loading" role="status" aria-label={french ? "Chargement de la page" : "Loading page"}>
         <span className="app-loading-spinner" aria-hidden="true" />
+        {practice && <p>{french ? `Chargement des questions : ${practice.displayName}…` : `Loading ${practice.displayName} questions…`}</p>}
       </div>
+      {practice && <QuestionOutline />}
     </main>
   );
 }
@@ -364,7 +377,7 @@ function Router() {
         <Route path={"/wpi-class1-water-mock"} component={WpiClass1WaterMockExam} />
         <Route path={"/us/wastewater/treatment"} component={USWastewaterStudy} />
         <Route path={"/us/wastewater/collection"} component={USWastewaterStudy} />
-        <Route path={"/us/practice/:courseKey"}>{() => <UsBankStudyRoute tool="practice" />}</Route>
+        <Route path={"/us/practice/:courseKey"}>{() => <UsBankPracticeRoute />}</Route>
         <Route path={"/us/mock/:courseKey"}>{() => <UsBankStudyRoute tool="mock" />}</Route>
         <Route path={"/us/flashcards/:courseKey"}>{() => <UsBankStudyRoute tool="flashcards" />}</Route>
         <Route path={"/us/games/:courseKey"}>{() => <UsBankStudyRoute tool="games" />}</Route>
@@ -608,6 +621,7 @@ function App() {
       <ThemeProvider defaultTheme="light">
         <SiteLanguageProvider>
         <TooltipProvider>
+          <SkipLink />
           {/* Top of the screen. At the bottom, messages covered the Next question button. */}
           <Toaster position="top-center" />
           <GoogleAdsMeasurement />

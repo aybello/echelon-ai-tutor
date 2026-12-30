@@ -65,6 +65,19 @@
       .app-loading-spinner { width:24px; height:24px; border:2px solid #e2e8f0; border-top-color:#2563eb; border-radius:50%; }
       @media (prefers-reduced-motion:no-preference) { .app-loading-spinner { animation:app-loading-spin .8s linear infinite; } }
       @keyframes app-loading-spin { to { transform:rotate(360deg); } }
+      /* The frame shown until the page is ready: the brand bar where the site header will sit, and on a study page the outline of a question. Nothing in it can be clicked. */
+      .app-shell-bar { box-sizing:border-box; height:60px; display:flex; align-items:center; padding:0 16px; background:#fff; border-bottom:1px solid #e2e8f0; color:#000; font:700 15px/1 system-ui,sans-serif; }
+      .app-shell-bar + .app-loading { min-height:calc(100vh - 60px); min-height:calc(100dvh - 60px); }
+      .app-shell--study { display:block; min-height:100vh; min-height:100dvh; background:#f3f7fc; }
+      .app-shell--study .app-loading { min-height:0; display:flex; justify-content:flex-start; align-items:center; gap:10px; box-sizing:border-box; max-width:792px; margin:0 auto; padding:18px 16px 12px; background:transparent; }
+      .app-shell--study .app-loading p { padding:0; text-align:left; }
+      .app-shell--study .app-loading-spinner { flex:none; width:18px; height:18px; }
+      .app-shell-card { box-sizing:border-box; max-width:760px; margin:0 16px; padding:20px; border:1px solid #e2e8f0; border-radius:12px; background:#fff; }
+      .app-shell-card > i { display:block; height:14px; margin:0 0 10px; border-radius:6px; background:#e2e8f0; }
+      .app-shell-card > i:nth-child(1) { width:38%; }
+      .app-shell-card > i:nth-child(3) { width:72%; margin-bottom:18px; }
+      .app-shell-card > b { display:block; height:52px; margin-top:12px; border:1px solid #e2e8f0; border-radius:10px; }
+      @media (min-width:792px) { .app-shell-card { margin:0 auto; } }
       [data-ssr-fallback="true"] { display:block; max-width:72rem; margin:0 auto; padding:1.5rem; color:#0f172a; font-family:'Sora',system-ui,sans-serif; line-height:1.7; }
       .ssr-brand { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; padding:1rem 0; }
       .ssr-brand>a { color:#0c4a6e; font-size:1.4rem; font-weight:800; text-decoration:none; }
@@ -78,15 +91,14 @@
     </style>
 
     <!-- Structured Data: injected dynamically by useStructuredData hook on each page -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link id="echelon-font-style" rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@700;800&family=Source+Sans+3:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" />
-    <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@700;800&family=Source+Sans+3:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" />
-    </noscript>
+    <!-- The three font files nearly every page draws with, asked for before the app's
+         script so text is laid out once. client/src/styles/fonts.css declares them. -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/src/assets/fonts/sora-latin-wght-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/src/assets/fonts/manrope-latin-wght-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/src/assets/fonts/source-sans-3-latin-wght-normal.woff2" />
   </head>
   <body>
-    <div id="root"><div class="app-loading" role="status" aria-label="Loading page"><span class="app-loading-spinner" aria-hidden="true"></span></div><noscript><p>JavaScript is needed to open the study tools. <a href="/">Return home</a>.</p></noscript></div>
+    <div id="root"><div class="app-shell-bar" aria-hidden="true">Echelon Institute</div><div class="app-loading" role="status" aria-label="Loading page"><span class="app-loading-spinner" aria-hidden="true"></span></div><noscript><p>JavaScript is needed to open the study tools. <a href="/">Return home</a>.</p></noscript></div>
     <script type="module" src="/src/main.tsx"></script>
     <!-- Block all sends until the allowlisted privacy boundary is installed. -->
     <script>window.echelonAnalyticsBeforeSend = function () { return false; };</script>

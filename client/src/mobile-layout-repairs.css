@@ -14,3 +14,44 @@
 
 /* Long state-resource URLs must wrap without widening phone pages. */
 .us-program { overflow-wrap: anywhere; }
+
+/* Fingers need about 44px. On phones these controls measured 36 to 40px: the formula
+   library's sheet links, filters, star and More buttons, and the footer links.
+   Mouse and trackpad layouts keep their tighter size. */
+@media (pointer: coarse) {
+  .formula-sheet-picker a,
+  .formulas-filter .cat-chip,
+  .formulas-intro button,
+  .learning-redesign-formula-card__header button,
+  .legacy-formula-page :where(button):not(.echelon-site-header *) { min-height: 44px !important; }
+  .learning-redesign-formula-card__header .formula-star { min-width: 44px !important; }
+  .site-footer .site-footer-links div { gap: 0; }
+  .site-footer .site-footer-links a { display: flex; align-items: center; min-height: 44px; }
+  .site-footer .site-footer-links strong { margin-bottom: 6px; }
+  /* The learner's own screens: dashboard header and study links, account buttons, practice shortcuts. */
+  .learner-dashboard .study-welcome :is(a, button),
+  .learner-dashboard .study-loop-details a,
+  .learner-dashboard .workspace-text-link,
+  .account-page :is(button, a),
+  .practice-quick-links :is(a, button) { min-height: 44px !important; }
+  /* The site header's own controls, on every page. Widths stay as they are so a small phone still fits them. */
+  .echelon-site-header .echelon-brand,
+  .echelon-site-header .echelon-nav-actions > :is(a, button) { min-height: 44px; }
+  /* Home page links and the equipment preview's round buttons. */
+  .homepage-footer-links a,
+  .homepage-text-link,
+  .homepage-preview-button,
+  .homepage-course-discovery__countries button,
+  .pump-preview__inspector .showcase-link { min-height: 44px; }
+  .pump-preview__step button,
+  .pump-preview__motion { min-width: 44px; min-height: 44px; }
+  .homepage-course-discovery .homepage-course-discovery__countries button,
+  .province-pills .province-pill,
+  .pricing-content button { min-height: 44px !important; }
+  /* Team manager: the view tabs and the actions on each operator. */
+  .manager-workspace .workspace-view-tabs button,
+  .manager-workspace .operator-actions button { min-height: 44px; }
+  .homepage-footer-links div { gap: 0; }
+  .homepage-footer-links a { display: flex; align-items: center; }
+  .homepage-footer-links strong { margin-bottom: 6px; }
+}

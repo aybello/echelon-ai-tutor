@@ -27,6 +27,8 @@ export const PRACTICE_STRINGS = {
   "practice.quick10": { en: "⚡ Quick 10", fr: "⚡ 10 rapides" },
   "practice.retryMistakeOne": { en: "🔁 Retry {count} mistake", fr: "🔁 Reprendre {count} erreur" },
   "practice.retryMistakeMany": { en: "🔁 Retry {count} mistakes", fr: "🔁 Reprendre {count} erreurs" },
+  // The count stops at 50, so from there it is a minimum, not a total.
+  "practice.retryMistakeAtLeast": { en: "🔁 Retry mistakes ({count} or more)", fr: "🔁 Reprendre les erreurs ({count} ou plus)" },
   "practice.contentAria": { en: "Practice question and explanation", fr: "Question de pratique et explication" },
   "practice.loadingNext": { en: "Loading your next question…", fr: "Chargement de la prochaine question…" },
   "practice.confidencePrompt": { en: "Optional: how sure are you?", fr: "Facultatif : êtes-vous sûr de votre réponse?" },
@@ -90,11 +92,20 @@ export const PRACTICE_STRINGS = {
     en: "{count} missed questions waiting for a retry. Use Retry Mistakes in Practice options.",
     fr: "{count} questions manquées à reprendre. Utilisez Reprendre les erreurs dans les options de pratique.",
   },
+  "rail.missedAtLeast": {
+    en: "{count} or more missed questions waiting for a retry. Use Retry Mistakes in Practice options.",
+    fr: "{count} questions manquées ou plus à reprendre. Utilisez Reprendre les erreurs dans les options de pratique.",
+  },
 
   // Save notices
-  "save.localOnly": {
-    en: "Local session score only until a verified account is available.",
-    fr: "Résultat enregistré sur cet appareil seulement, jusqu'à ce qu'un compte vérifié soit disponible.",
+  // Guest answers are scored but never stored, so nothing can move to an account later.
+  "save.guest": {
+    en: "You are not signed in, so your answers are not saved. Sign in to save your future answers.",
+    fr: "Vous n’êtes pas connecté : vos réponses ne sont pas enregistrées. Connectez-vous pour enregistrer vos prochaines réponses.",
+  },
+  "save.checking": {
+    en: "Checking your account. Answers are not being saved yet.",
+    fr: "Vérification de votre compte. Les réponses ne sont pas encore enregistrées.",
   },
   "save.storageNoRetry": {
     en: "Browser recovery storage is unavailable. No retry was sent.",

@@ -91,7 +91,7 @@ drizzle/
 
 **Philosophy:** Professional SaaS — Clean Dark-Accent. Slate background, white cards, blue primary, teal secondary.
 
-**Fonts:** `Sora` (body/display) + `Nunito` (score numbers) — loaded via Google Fonts CDN in `client/index.html`.
+**Fonts:** `Sora`, `Manrope`, `Source Sans 3` and `IBM Plex Mono`, served by the site itself. The files are in `client/src/assets/fonts`, `client/src/styles/fonts.css` declares them, and `client/index.html` preloads the three most pages need. See the [design guide](docs/project/DESIGN.md) for how each is used.
 
 **Color tokens** (defined in `client/src/index.css` `:root`):
 

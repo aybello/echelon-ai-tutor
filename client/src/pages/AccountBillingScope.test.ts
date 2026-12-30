@@ -12,12 +12,19 @@ vi.mock("@/components/SiteNav", () => ({ default: () => null }));
 vi.mock("@/components/ExamDateTracker", () => ({ default: () => null }));
 vi.mock("@/components/GamesPassButton", () => ({ default: () => null }));
 vi.mock("@/lib/trpc", () => ({
-  trpc: new Proxy({}, { get: (_target, namespace) => new Proxy({}, { get: (_target, procedure) => ({
+  trpc: new Proxy({}, { get: (_target, namespace) => namespace === "useUtils"
+    ? () => ({ auth: { me: { invalidate: vi.fn() } }, dashboardAuth: { me: { invalidate: vi.fn() } } })
+    : new Proxy({}, { get: (_target, procedure) => ({
     useQuery: (_input: unknown, options: unknown) => {
       state.queryCalls.push({ namespace, procedure, options });
       let data: unknown;
-      if (namespace === "dashboardAuth") data = { email: state.otp };
-      if (namespace === "access") data = { isManager: state.manager, purchasedProductKeys: state.purchases, accessibleCourses: [{ courseKey: "class4-ww" }], activeSubscriptions: state.subscriptions };
+      if (namespace === "auth" && procedure === "me") data = state.oauth ? { id: 1 } : null;
+      if (namespace === "dashboardAuth") data = state.otp ? { email: state.otp } : null;
+      if (namespace === "access" && procedure === "myPassTerms" && (state.oauth || state.otp)) data = {
+        learner: state.oauth ? "user:1" : `email:${state.otp}`,
+        passes: [], openCourses: [...state.purchases, "class4-ww"], sharedCourses: ["class4-ww"],
+      };
+      if (namespace === "access" && procedure === "auditMyEntitlements") data = { isManager: state.manager, purchasedProductKeys: state.purchases, accessibleCourses: [{ courseKey: "class4-ww" }], activeSubscriptions: state.subscriptions };
       if (namespace === "stripe" && procedure === "getMyPurchases") data = { purchases: [], unlockedExamTypes: [] };
       if (namespace === "stripe" && String(procedure).includes("getMySubscriptions")) data = { subscriptions: state.subscriptions, unlockedExamTypes: ["class4-ww"] };
       if (namespace === "flashcard") data = { progress: {} };

@@ -46,6 +46,14 @@ export function brandedShell(body: string, hostname?: string, path = "/"): strin
  */
 const practiceCourses = new Map(getAllCourses().filter(course => course.isActive).map(course => [course.quizPath, course]));
 
+/**
+ * What a reader sees before the app has loaded: the brand bar where the site
+ * header will sit and, on a practice page, the outline of a question. It is a
+ * quiet frame with nothing to click, so no navigation flashes past.
+ */
+const SHELL_BAR = '<div class="app-shell-bar" aria-hidden="true">Echelon Institute</div>';
+const QUESTION_OUTLINE = '<div class="app-shell-card" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b><b></b><b></b></div>';
+
 /** Existence is based on route knowledge, never on a failed database read. */
 export function prepareAppFallback(template: string, url: string, hostname?: string): { html: string; status: 200 | 404 } {
   const route = classifyAppRoute(url);
@@ -68,8 +76,9 @@ export function prepareAppFallback(template: string, url: string, hostname?: str
     ${canonical ? `<link rel="canonical" href="${escapeHtml(canonical)}" /><meta property="og:url" content="${escapeHtml(canonical)}" />` : ""}`;
   const body = missing
     ? brandedShell(`<h1>Page Not Found</h1><p>The page you are looking for does not exist.</p><p><a href="${isEmployerPath(route.path) ? marketingRegion(hostname, route.path) === "US" ? "/us/teams" : "/teams" : "/"}">Return home</a>.</p>`, hostname, route.path)
-    : quebecStudyPage ? `<div class="app-loading" role="status" aria-label="Chargement de la page"><span class="app-loading-spinner" aria-hidden="true"></span></div><noscript><p>JavaScript est nécessaire pour ouvrir les outils d'étude. <a href="/quebec">Retour aux cours du Québec</a>.</p></noscript>`
-    : `<div class="app-loading" role="status" aria-label="Loading page"><span class="app-loading-spinner" aria-hidden="true"></span>${practice ? `<p>Loading ${escapeHtml(practice.displayName)} questions…</p>` : ""}</div><noscript><p>JavaScript is needed to open the study tools. <a href="/">Return home</a>.</p></noscript>`;
+    : quebecStudyPage ? `${SHELL_BAR}<div class="app-loading" role="status" aria-label="Chargement de la page"><span class="app-loading-spinner" aria-hidden="true"></span></div><noscript><p>JavaScript est nécessaire pour ouvrir les outils d'étude. <a href="/quebec">Retour aux cours du Québec</a>.</p></noscript>`
+    : practice ? `<div class="app-shell--study">${SHELL_BAR}<div class="app-loading" role="status" aria-label="Loading page"><span class="app-loading-spinner" aria-hidden="true"></span><p>Loading ${escapeHtml(practice.displayName)} questions…</p></div>${QUESTION_OUTLINE}</div><noscript><p>JavaScript is needed to open the study tools. <a href="/">Return home</a>.</p></noscript>`
+    : `${SHELL_BAR}<div class="app-loading" role="status" aria-label="Loading page"><span class="app-loading-spinner" aria-hidden="true"></span></div><noscript><p>JavaScript is needed to open the study tools. <a href="/">Return home</a>.</p></noscript>`;
   const html = replaceAppRoot(replaceStaticHead(template, head, title), body);
   return { html: quebecStudyPage ? html.replace(/<html\b([^>]*)\blang="[^"]*"/, '<html$1lang="fr-CA"') : html, status: missing ? 404 : 200 };
 }

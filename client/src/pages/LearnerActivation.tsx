@@ -321,7 +321,7 @@ function ActivationFlow({ auth, oauth, usPractice }: {
           {STEP_LABELS.map((label, index) => (
             <div key={label} className="text-center">
               <div className={`mx-auto mb-2 h-2 rounded-full transition-colors ${index <= activeStep ? "bg-gradient-to-r from-blue-700 to-blue-500" : "bg-slate-200"}`} />
-              <span className={`text-[11px] font-bold sm:text-xs ${index <= activeStep ? "text-blue-800" : "text-slate-500"}`}>{label}</span>
+              <span className={`text-xs font-bold ${index <= activeStep ? "text-blue-800" : "text-slate-500"}`}>{label}</span>
             </div>
           ))}
         </div>
@@ -392,7 +392,7 @@ function ActivationFlow({ auth, oauth, usPractice }: {
             <CardContent className="p-6 sm:p-8">
               {resumedDraft && <div role="status" className="mb-4 text-sm text-blue-800">Resumed your diagnostic on this browser. <button type="button" disabled={submitDiagnostic.isPending} onClick={restartDiagnostic} className="underline">Restart diagnostic</button></div>}
               <p className="mb-4 text-xs text-slate-500">{draftSaved ? "Unfinished answers are saved on this browser only, not across devices." : "Unfinished answers could not be saved on this browser. This session may have ended in another tab, or storage is unavailable. Keep this page open; leaving or refreshing may lose this tab's work."}</p>
-              {activitySessionId && <p className="mb-4 text-xs text-slate-500">With activity tracking enabled, question views and answer selections are recorded separately from your final baseline. Earlier browser-only work is not reconstructed.</p>}
+              {activitySessionId && <p className="mb-4 text-xs text-slate-500">Echelon records the questions you open and the answers you pick, separately from your final baseline. Answers from an earlier visit that were saved only on this browser are not included.</p>}
               {questions.isLoading ? (
                 <div className="flex min-h-72 items-center justify-center"><Loader2 className="h-8 w-8 animate-spin text-blue-700" /></div>
               ) : questions.error ? (
@@ -436,7 +436,7 @@ function ActivationFlow({ auth, oauth, usPractice }: {
                     <p className="mt-3 max-w-xl text-sm leading-6 text-slate-200">This is where your plan begins. Echelon will update your priorities as you practise and complete mock exams.</p>
                   </div>
                   <div className="flex h-28 w-28 shrink-0 flex-col items-center justify-center rounded-full border-8 border-white/20 bg-white/10 shadow-inner">
-                    <span className="text-3xl font-black">{result.score}%</span><span className="text-[10px] font-bold uppercase tracking-widest text-blue-200">Baseline</span>
+                    <span className="text-3xl font-black">{result.score}%</span><span className="text-xs font-bold uppercase tracking-wider text-blue-100">Baseline</span>
                   </div>
                 </div>
               </div>

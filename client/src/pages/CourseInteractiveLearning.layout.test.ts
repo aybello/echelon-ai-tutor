@@ -26,11 +26,13 @@ beforeAll(async () => {
       createRoot(document.getElementById('root')).render(<QueryClientProvider client={new QueryClient()}><Course /></QueryClientProvider>);
     ` },
     plugins: [{ name: "isolated-layout", setup(builder) {
-      builder.onResolve({ filter: /^(wouter|@\/lib\/trpc|@\/hooks\/usePageMeta)$/ }, args => ({ path: args.path, namespace: "fixture" }));
+      builder.onResolve({ filter: /^(wouter|@\/lib\/trpc|@\/hooks\/usePageMeta|@\/components\/SiteNav)$/ }, args => ({ path: args.path, namespace: "fixture" }));
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, args => ({ loader: "js", resolveDir: process.cwd(), contents: {
         wouter: `import React from 'react';
           export const useLocation=()=>['/courses/oit/interactive',()=>{}];
           export const useRoute=()=>[true,{courseKey:'oit'}]; export const useSearch=()=>''; export const Link=({children,...props})=>React.createElement('a',props,children);`,
+        // The shared header has its own tests. Here it records its address and takes its real room.
+        "@/components/SiteNav": `import React from 'react'; export default ({currentPath})=>React.createElement('div',{'data-site-nav':currentPath,style:{height:innerWidth<700?168:134}});`,
         "@/hooks/usePageMeta": `export const usePageMeta=()=>{};`,
         "@/lib/trpc": `import {useMutation,useQuery} from '@tanstack/react-query';
           import {getQueryKey} from '@trpc/react-query';
@@ -89,6 +91,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 768, height: 900 
         expect(await nav.getByRole("button", { name: /^Exam Escape Room/ }).textContent()).toContain("2 published missions");
         expect(await nav.getByRole("button", { name: /^Rapid Swipe/ }).getAttribute("aria-current")).toBe("true");
         expect(await nav.getByRole("button", { name: /^Rapid Swipe/ }).locator(".course-interactive__count").evaluate(el => getComputedStyle(el).color)).toBe("rgb(0, 0, 0)");
+        // Every line of the chosen mode reads on its pale background, the description included.
+        expect(await nav.getByRole("button", { name: /^Rapid Swipe/ }).locator("small").evaluate(el => getComputedStyle(el).color)).toBe("rgb(0, 0, 0)");
         const chooserMetrics = await nav.evaluate(el => ({ height: el.getBoundingClientRect().height, scrollHeight: el.scrollHeight, overflow: getComputedStyle(el).overflowY }));
         expect(chooserMetrics.height).toBeLessThanOrEqual(mobile ? viewport.height * 0.64 + 1 : Math.min(760, viewport.height - 116));
         expect(chooserMetrics.overflow).toBe("auto");

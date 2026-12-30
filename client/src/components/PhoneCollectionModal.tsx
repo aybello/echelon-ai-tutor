@@ -63,6 +63,9 @@ export default function PhoneCollectionModal({ onComplete }: Props) {
     >
       <div
         className="pcm-card-wrap"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="pcm-title"
         style={{
           background: "#1E293B",
           border: "1px solid rgba(255,255,255,0.1)",
@@ -92,6 +95,7 @@ export default function PhoneCollectionModal({ onComplete }: Props) {
 
         {/* Heading */}
         <h2
+          id="pcm-title"
           style={{
             fontSize: 22,
             fontWeight: 800,
@@ -116,6 +120,7 @@ export default function PhoneCollectionModal({ onComplete }: Props) {
         {/* Form */}
         <form onSubmit={handleSubmit}>
           <label
+            htmlFor="pcm-phone"
             style={{
               display: "block",
               fontSize: 12,
@@ -129,7 +134,9 @@ export default function PhoneCollectionModal({ onComplete }: Props) {
             Phone Number
           </label>
           <input
+            id="pcm-phone"
             type="tel"
+            autoComplete="tel"
             value={phone}
             onChange={(e) => {
               setPhone(e.target.value);

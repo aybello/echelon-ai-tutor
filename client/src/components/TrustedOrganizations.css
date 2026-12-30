@@ -24,7 +24,7 @@
   margin: 0;
   color: var(--home-teal, #1757b8);
   font-family: "Source Sans 3", sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .12em;
   line-height: 1.4;
@@ -105,7 +105,7 @@
   .trusted-organizations-intro { display: block; text-align: center; }
   .trusted-organizations-logo { height: 90px; }
   .trusted-organizations-logo img { max-height: 42px; }
-  .trusted-organizations-mark figcaption { font-size: 11px; }
+  .trusted-organizations-mark figcaption { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .trusted-organizations-viewport { overflow: visible; }

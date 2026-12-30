@@ -298,7 +298,10 @@ describe("organization-local pending forms", () => {
     expect(dialog(tree, "Record Exam Result").props.open).toBe(false);
     expect(elements(tree).find(element => element.props.type === "date").props.value).toBe("");
     action(tree, "Save Result").props.onClick(); expect(harness.mutations).toEqual([]);
+    // The earlier "Failed" choice is gone, and no result is chosen for the manager.
     action(tree, "Record result").props.onClick(); tree = renderDashboard(); action(tree, "Save Result").props.onClick();
+    expect(harness.mutations).toEqual([]);
+    action(tree, "Passed").props.onClick(); tree = renderDashboard(); action(tree, "Save Result").props.onClick();
     expect(harness.mutations).toEqual([{ namespace: "org", procedure: "recordExamOutcome", input: {
       orgId: 8, memberEmail: "shared-operator@echelon.test", courseKey: "class1-water", result: "passed", examDate: undefined,
     } }]);

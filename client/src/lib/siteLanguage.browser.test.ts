@@ -7,7 +7,7 @@ let browser: Browser;
 let script: string;
 beforeAll(async () => {
   const result = await build({
-    bundle: true, write: false, format: "iife", jsx: "automatic",
+    bundle: true, write: false, format: "iife", jsx: "automatic", loader: { ".css": "empty" },
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import React from 'react';
       import { createRoot } from 'react-dom/client';
@@ -39,6 +39,8 @@ beforeAll(async () => {
         : args.path !== "@/lib/trpc" ? "export default ()=>null; export const MyCertificates=()=>null;"
         : `
           const values = {
+            'auth.me': {id:1,email:'learner@echelon.test'},
+            'access.myPassTerms': {learner:'user:1',passes:[],openCourses:['class1-water'],sharedCourses:[]},
             'dashboardAuth.me': {email:'learner@echelon.test'},
             'access.auditMyEntitlements': {isManager:false,accessibleCourses:[{courseKey:'class1-water'}],purchasedProductKeys:['class1-water']},
             'stripe.getMyPurchases': {purchases:[],unlockedExamTypes:['class1-water']},
@@ -47,7 +49,9 @@ beforeAll(async () => {
             'stripe.getMySubscriptionsForEmailSession': {subscriptions:[]},
             'flashcard.getAllProgress': {progress:{}},
           };
-          const branch = path => new Proxy({}, {get:(_,key)=> key==='useQuery' ? ()=>({data:values[path],isLoading:false,isError:false})
+          const branch = path => new Proxy({}, {get:(_,key)=> key==='useUtils' ? ()=>branch('')
+            : key==='invalidate' ? async()=>{}
+            : key==='useQuery' ? ()=>({data:values[path],isLoading:false,isError:false})
             : key==='useMutation' ? ()=>({isPending:false,mutate:input=>window.__writes.push(input)})
             : branch(path ? path+'.'+String(key) : String(key))});
           export const trpc=branch('');

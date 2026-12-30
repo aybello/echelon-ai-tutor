@@ -1,7 +1,6 @@
 import { createAppTrpcLinks } from "@/lib/trpcLinks";
 import { captureReferral } from "@/lib/referralOffer";
 import { startPrivacyAnalytics } from "@/lib/privacyAnalytics";
-import { enableFontStylesheet } from "@/lib/fontStylesheet";
 import { watchOtherTabLogout } from "@/lib/logout";
 import { startQcMockDraftWatcher } from "@/lib/qcMockDrafts";
 import { trpc } from "@/lib/trpc";
@@ -14,13 +13,13 @@ import { TRPCClientError } from "@trpc/client";
 import { createRoot } from "react-dom/client";
 import App from "./App";
 import { getLoginUrl } from "./const";
+import "./styles/fonts.css";
 import "./index.css";
 import "./mobile-layout-repairs.css";
 
 installChunkLoadRecovery(window);
 captureReferral();
 startPrivacyAnalytics(window, document);
-enableFontStylesheet(document);
 
 const queryClient = new QueryClient();
 watchOtherTabLogout(queryClient);

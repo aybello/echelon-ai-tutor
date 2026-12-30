@@ -63,7 +63,7 @@ export const STEPS: ProcessStep[] = [
     waterQuality: { Turbidity: "<0.3 NTU", pH: "Unchanged", Colour: "Clear", Contaminants: "Giardia & Cryptosporidium significantly reduced (partial log removal)" },
   },
   {
-    id: "disinfection", num: 6, label: "Disinfection", icon: "☀️", color: "#D97706", bg: "#FEF9C3",
+    id: "disinfection", num: 6, label: "Disinfection", icon: "☀️", color: "#A16207", bg: "#FEF9C3",
     shortDesc: "Pathogens are killed",
     fullDesc: "Disinfectants kill or inactivate pathogenic microorganisms (bacteria, viruses, protozoa) that survived earlier treatment. Chlorine is most common in Ontario — it also provides a residual that protects water in the distribution system.",
     equipment: "Chlorine Contact Chamber / UV Reactor",
@@ -72,7 +72,7 @@ export const STEPS: ProcessStep[] = [
     waterQuality: { Turbidity: "<0.3 NTU", pH: "6.5–8.5", Colour: "Crystal clear", Contaminants: "Pathogens inactivated" },
   },
   {
-    id: "distribution", num: 7, label: "Distribution", icon: "🏙️", color: "#059669", bg: "#D1FAE5",
+    id: "distribution", num: 7, label: "Distribution", icon: "🏙️", color: "#047857", bg: "#D1FAE5",
     shortDesc: "Safe water to the tap",
     fullDesc: "Treated water is pumped through transmission mains, distribution pipes, storage reservoirs, and service connections to reach homes and businesses. Maintaining adequate pressure and chlorine residual is critical throughout.",
     equipment: "Pumping Stations, Watermains, Storage Tanks",

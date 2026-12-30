@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
 import { injectSeoIntoTemplate, META_MAP } from "./pageSsr";
@@ -28,6 +28,33 @@ describe("initial application loading display", () => {
     expect(loader).not.toMatch(/<h1|<nav|<a /);
     expect(template).toContain("prefers-reduced-motion:no-preference");
     expect(template).toContain("JavaScript is needed to open the study tools");
+  });
+  it("shows the brand bar at once and, on a practice page, the course name and the outline of a question", () => {
+    const practice = root(prepareAppFallback(template, "/us/practice/fl-water-treatment-c").html);
+    expect(practice).toContain('<div class="app-shell--study"><div class="app-shell-bar" aria-hidden="true">Echelon Institute</div>');
+    expect(practice).toContain("<p>Loading Florida Drinking Water Treatment Class C questions…</p>");
+    expect(practice).toContain('<div class="app-shell-card" aria-hidden="true">');
+    // Nothing in the frame can be clicked: the only link is the no-script way home.
+    expect(practice.split("<noscript>")[0]).not.toMatch(/<a |<button|<nav|<h1/);
+    for (const path of ["/account", "/us/mock/fl-water-treatment-c", "/dashboard"]) {
+      const body = root(prepareAppFallback(template, path).html);
+      expect(body, path).toContain('<div class="app-shell-bar" aria-hidden="true">Echelon Institute</div><div class="app-loading" role="status"');
+      expect(body, path).not.toContain("app-shell-card");
+    }
+    expect(root(prepareAppFallback(template, "/quebec/pratique/qc-opa").html)).toContain('class="app-shell-bar"');
+    // The frame is styled in the page itself, so it needs no stylesheet or script to appear.
+    for (const rule of [".app-shell-bar {", ".app-shell--study .app-loading {", ".app-shell-card {"]) expect(template).toContain(rule);
+    expect(root(template)).toContain('<div class="app-shell-bar" aria-hidden="true">Echelon Institute</div>');
+  });
+  it("keeps the same frame while the app and the questions load", () => {
+    const loader = app.split("function PageLoader()")[1].split("function Router()")[0];
+    expect(loader).toContain('className="app-shell-bar" aria-hidden="true"');
+    expect(loader).toContain("<QuestionOutline />");
+    const skeleton = readFileSync("client/src/components/QuizSkeleton.tsx", "utf8");
+    expect(skeleton).toContain('className="app-shell--study"');
+    expect(skeleton).toContain("<QuestionOutline />");
+    expect(skeleton).toContain('"Loading questions…"');
+    expect(readFileSync("client/src/components/QuestionOutline.tsx", "utf8")).toContain('className="app-shell-card" aria-hidden="true"');
   });
   it("preserves useful public server-rendered content and true missing-page navigation", () => {
     for (const html of [injectSeoIntoTemplate(template, META_MAP.get("/")!), prepareAppFallback(template, "/missing-page").html]) {
@@ -79,12 +106,31 @@ describe("initial application loading display", () => {
     expect(alias.html).toContain('<meta name="robots" content="noindex, nofollow"');
     expect(prepareAppFallback(template, "/interactive-learning").html).toContain('content="index, follow"');
   });
-  it("keeps Sora identity without making the remote font sheet block first content", () => {
-    expect(template).toContain('rel="preload" as="style"');
-    expect(template).toContain("family=Sora");
+  it("serves the site's typefaces itself and asks for the common ones before the app script", () => {
+    // Fonts from another host arrived after the page had drawn, so text was laid out
+    // twice and the page jumped. They now come from the site, ahead of the app script.
+    expect(template).not.toContain("fonts.googleapis.com");
+    expect(template).not.toContain("fonts.gstatic.com");
     expect(template).not.toMatch(/\son[a-z]+\s*=/i);
-    expect(template).toContain('id="echelon-font-style"');
-    expect(template).toMatch(/<noscript>[\s\S]*rel="stylesheet"/);
+    const preloads = Array.from(
+      template.matchAll(/<link rel="preload" as="font" type="font\/woff2" crossorigin href="([^"]+)"/g), match => match[1]);
+    expect(preloads).toEqual([
+      "/src/assets/fonts/sora-latin-wght-normal.woff2",
+      "/src/assets/fonts/manrope-latin-wght-normal.woff2",
+      "/src/assets/fonts/source-sans-3-latin-wght-normal.woff2",
+    ]);
+    for (const file of preloads) expect(existsSync(`client${file}`), file).toBe(true);
+    expect(template.indexOf('rel="preload" as="font"')).toBeLessThan(template.indexOf('<script type="module"'));
+
+    const fonts = readFileSync("client/src/styles/fonts.css", "utf8");
+    for (const family of ["Sora", "Manrope", "Source Sans 3", "IBM Plex Mono"]) expect(fonts).toContain(`font-family: "${family}"`);
+    const files = Array.from(fonts.matchAll(/url\("\.\.\/assets\/fonts\/([^"]+)"\)/g), match => match[1]);
+    expect(files.length).toBeGreaterThan(40);
+    for (const file of files) expect(existsSync(`client/src/assets/fonts/${file}`), file).toBe(true);
+    // One weight per rule, as Google served them. A range would change how bold text looks.
+    expect(fonts).not.toMatch(/font-weight:\s*\d+\s+\d+/);
+    expect(fonts.match(/font-display: swap;/g)).toHaveLength(files.length);
+    expect(readFileSync("client/src/main.tsx", "utf8")).toContain('import "./styles/fonts.css";');
   });
   it("hides only the temporary server preview before app startup, not the app or route indicator", () => {
     expect(template).toContain('.echelon-boot-pending #root > [data-ssr-fallback="true"] { visibility:hidden; }');

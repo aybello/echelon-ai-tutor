@@ -74,8 +74,8 @@ beforeAll(async () => {
           // Real shell, question/feedback/actions/results, options, history rail,
           // locale, canonical course registry and U.S./OR presentation helpers.
           if (args.path.startsWith("@shared/") && args.path !== "@shared/usWastewaterRegionalOutline") return;
-          if (["@/components/PracticeOptions", "@/components/PracticeSessionRail", "@/lib/studyLocale",
-            "@/lib/class1OptionOrder", "@/lib/practiceOptionText", "@/lib/usPracticeScope",
+          if (["@/components/SessionPrompts", "@/lib/sessionPrompts", "@/components/PracticeOptions", "@/components/PracticeSessionRail", "@/lib/studyLocale",
+            "@/lib/class1OptionOrder", "@/lib/practiceOptionText", "@/lib/missedRetry", "@/lib/usPracticeScope",
             "@/lib/courseNavigation", "@/lib/nextStepHref", "@/lib/usWastewaterLesson"].includes(args.path)) return;
           return { path: args.path, namespace: "pr499-shell-pause-mock" };
         });
@@ -123,7 +123,8 @@ beforeAll(async () => {
               dashboard:{toggleBookmark:{useMutation:()=>({isPending:false,mutate:input=>window.shellAudit.mutations.push(input)})}}
             };
           ` };
-          if (args.path === "@/components/FeatureSuggestion") return { contents: "export const SuggestionInvitation=()=>null;" };
+          if (args.path === "@/components/FeatureSuggestion") return { contents: "import React from 'react'; export const SuggestionInvitation=()=>React.createElement('p',null,'One request: a suggestion');", resolveDir: process.cwd() };
+          if (args.path === "@/components/ProductPulse") return { contents: "import React from 'react'; export default ()=>React.createElement('p',null,'One request: a rating');", resolveDir: process.cwd() };
           if (args.path === "@shared/usWastewaterRegionalOutline") return { contents: "export const hasLocalWastewaterStudy=()=>false;" };
           if (args.path === "@/lib/reviewFunnel") return { contents: "export const shouldShowReviewPrompt=()=>false; export const GOOGLE_REVIEW_URL=''; export const markReviewPromptShown=()=>{}; export const markAsReviewed=()=>{};" };
           if (args.path === "@/lib/practiceResources") return { contents: "export const getPracticeGuidePath=()=>null;" };
@@ -272,6 +273,24 @@ for (const course of ["oit", "wpi-class2-water"] as const) {
         expect(await page.locator(".practice-misses").textContent()).toContain(explanationText);
         expect(fixture.pageErrors).toEqual([]);
         expect(fixture.unexpectedRequests).toEqual([]);
+      } finally { await context.close(); }
+    }, 15000);
+
+    it("asks for the same one thing each time the learner returns to a finished session", async () => {
+      const fixture = await setup(course, "complete");
+      const { page, context } = fixture;
+      try {
+        const request = page.getByText(/^One request:/);
+        expect(await request.allTextContents()).toEqual(["One request: a suggestion"]);
+        for (let i = 0; i < 2; i++) {
+          await pause(page);
+          await resume(page);
+          await page.getByRole("heading", { name: "Session Complete!" }).waitFor();
+          expect(await request.allTextContents()).toEqual(["One request: a suggestion"]);
+        }
+        // The turn passes once per finished session, not once per look at it.
+        expect(await page.evaluate(() => localStorage.getItem("echelon_session_prompt_turn"))).toBe("1");
+        expect(fixture.pageErrors).toEqual([]);
       } finally { await context.close(); }
     }, 15000);
 

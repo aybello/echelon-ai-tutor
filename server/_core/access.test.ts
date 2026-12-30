@@ -284,6 +284,20 @@ describe("resolveEntitlementsByEmail", () => {
     expect(r.sources).toContain("org_seat");
   });
 
+  it("marks the courses a team opens, and stops when the team term ends", async () => {
+    const past = new Date(0);
+    const ownPassEnded = { productKey: "class1-water", status: "active", accessExpiresAt: past };
+    mockDb([ownPassEnded, { productKey: "oit", status: "active", accessExpiresAt: FUTURE }], [], [], [orgSeat("class1-water")]);
+    const covered = await resolveEntitlementsByEmail("covered-operator@echelon.test");
+    expect([...covered.unlockedExamTypes].sort()).toEqual(["class1-water", "oit"]);
+    expect(covered.sharedExamTypes).toEqual(["class1-water"]);
+
+    mockDb([ownPassEnded], [], [], [{ ...orgSeat("class1-water"), orgTermEnd: past }]);
+    const ended = await resolveEntitlementsByEmail("covered-operator@echelon.test");
+    expect(ended.unlockedExamTypes).toEqual([]);
+    expect(ended.sharedExamTypes).toBeUndefined();
+  });
+
   it.each(["cancelled", "revoked"])("does not rescue a stale org subscription for a %s organization", async status => {
     mockDb([], [sub("class1", "ontario", "active", FUTURE, 701)], [], [{ ...orgSeat("class1-water"), orgStatus: status }]);
     const result = await resolveEntitlementsByEmail("revoked-seat@example.test");

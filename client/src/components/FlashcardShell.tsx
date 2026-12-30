@@ -421,7 +421,7 @@ function FlashcardDeck({ email, questions, examName, examType, backPath: courseP
           .fc-wrap { max-width: 100%; }
           .fc-header { padding: 12px 16px !important; }
           .fc-header-title { font-size: 14px !important; }
-          .fc-header-sub { font-size: 11px !important; }
+          .fc-header-sub { font-size: 12px !important; }
           .fc-options { margin: 12px 16px; }
           .fc-options > summary { flex-wrap: wrap; gap: 8px; }
           .fc-module-row { padding: 8px 16px !important; }
@@ -438,14 +438,14 @@ function FlashcardDeck({ email, questions, examName, examType, backPath: courseP
             {t("flash.back")}
           </Link>
           <div>
-            <div className="fc-header-title" style={{ color: "var(--echelon-ink)", fontWeight: 750, fontSize: "16px" }}>{t("flash.title", { examName })}</div>
+            <div className="fc-header-title" role="heading" aria-level={1} style={{ color: "var(--echelon-ink)", fontWeight: 750, fontSize: "16px" }}>{t("flash.title", { examName })}</div>
             <div className="fc-header-sub" style={{ color: "#5B6B82", fontSize: "12px" }}>{reviewing ? t("flash.cardCountMissedOnly", { count: deck.length }) : t("flash.cardCount", { count: deck.length })}</div>
           </div>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
           <span style={{ color: "#5B6B82", fontSize: "13px" }}>
             <span style={{ color: "#22c55e", fontWeight: 700 }}>{scopeSummary.gotIt}</span> {t("flash.masterySummary", { stillLearning: scopeSummary.stillLearning })}
-            {email && persistence.status === "saved" && <span style={{ color: "#475569", marginLeft: 6, fontSize: "11px" }}>{t("flash.savedBadge")}</span>}
+            {email && persistence.status === "saved" && <span style={{ color: "#475569", marginLeft: 6, fontSize: "12px" }}>{t("flash.savedBadge")}</span>}
           </span>
         </div>
       </div>

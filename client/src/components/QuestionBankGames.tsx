@@ -6,9 +6,11 @@ import { withUSStudyContext } from "@shared/usStudyContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useQuestionBank } from "@/hooks/useQuestionBank";
 import { adaptCourseQuestionsToInteractiveDrills } from "@/lib/courseInteractiveAdapter";
+import { getCourseWorkspaceTabs } from "@/lib/courseNavigation";
 import FlashcardErrorBoundary from "./FlashcardErrorBoundary";
 import { InteractiveDrill } from "./InteractiveDrill";
 import PurchaseGate from "./PurchaseGate";
+import SiteNav from "./SiteNav";
 import "./QuestionBankGames.css";
 
 // These drills use only the current course's authorized practice questions.
@@ -32,10 +34,11 @@ function BankActivities({ bankKey }: { bankKey: string }) {
 export default function QuestionBankGames({ course }: { course: CourseEntry }) {
   const search = useSearch();
   const province = funnelProvince(new URLSearchParams(search).get("province"));
-  const studyPath = (path: string) => course.examFamily === "ontario"
-    ? courseProvinceHref(path, course.courseKey, province, search)
-    : withUSStudyContext(path, course.productKey, search);
-  const backPath = studyPath(course.quizPath);
+  const backPath = course.examFamily === "ontario"
+    ? courseProvinceHref(course.quizPath, course.courseKey, province, search)
+    : withUSStudyContext(course.quizPath, course.productKey, search);
+  // The header finds the course, and marks its Games tab, from this address.
+  const gamesPath = getCourseWorkspaceTabs(course).find(tab => tab.kind === "games")?.href ?? window.location.pathname;
   usePageMeta({
     title: `${course.displayName} Interactive Drills`,
     description: `Quick games based on ${course.displayName} practice questions. Independent exam preparation.`,
@@ -44,20 +47,17 @@ export default function QuestionBankGames({ course }: { course: CourseEntry }) {
 
   return <FlashcardErrorBoundary examName={`${course.displayName} games`} backPath={backPath}>
     <PurchaseGate examType={course.courseKey} productKey={course.productKey} backPath={backPath}>
-      <main className="bank-games">
-        <nav aria-label="Study navigation">
-          <a href={backPath}>← Practice questions</a>
-          {course.flashcardPath && <a href={studyPath(course.flashcardPath)}>Flashcards</a>}
-          <a href={studyPath(course.mockExamPath)}>Mock exam</a>
-        </nav>
-        <div className="bank-games__workspace">
+      <div className="bank-games">
+        {/* The same header and course tabs as practice, flashcards and the mock exam. */}
+        <SiteNav currentPath={gamesPath} />
+        <main className="bank-games__workspace">
           <header>
             <p>Practice games</p>
             <h1>{course.displayName}</h1>
           </header>
           <BankActivities bankKey={course.questionBankKey} />
-        </div>
-      </main>
+        </main>
+      </div>
     </PurchaseGate>
   </FlashcardErrorBoundary>;
 }

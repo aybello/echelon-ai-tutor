@@ -37,11 +37,12 @@ export const NAV_LINKS = [
   { label: "US", href: "/us" },
 ];
 
+// Operator courses first: they are what most visitors come for. The free trades course closes the list.
 export const COURSE_LINKS = [
-  { label: "429A Machinist · Free", href: "/machinist-429a", description: "115 practice questions and a separate 135-question mock" },
   { label: "Ontario courses", href: "/#courses", description: "Operator certification preparation" },
   { label: "Western Canada", href: "/wpi", description: "WPI and provincial preparation" },
   { label: "309A Electrician", href: "/electrician-309a", description: "Ontario Certificate of Qualification preparation" },
+  { label: "429A Machinist · Free", href: "/machinist-429a", description: "115 practice questions and a separate 135-question mock" },
 ];
 
 export const RESOURCE_LINKS = [
@@ -158,6 +159,8 @@ interface SiteNavProps {
   onQuizNotes?: () => void;
   /** Quick 10 uses the course returned by its active round, not the URL hint. */
   quick10CourseKey?: string;
+  /** Open the course tabs without reloading the page, for a tool that is still saving answers. */
+  softCourseTabs?: boolean;
 }
 
 /** US discovery links only; existing course workspaces keep their own context. */
@@ -309,7 +312,9 @@ export default function SiteNav({
   courseTools = true,
   onQuizNotes,
   quick10CourseKey,
+  softCourseTabs = false,
 }: SiteNavProps) {
+  const CourseTab = softCourseTabs ? Link : "a";
   const [menuOpen, setMenuOpen] = useState(false);
   const menuTrigger = useRef<HTMLButtonElement>(null);
   const menuDialog = useRef<HTMLDivElement>(null);
@@ -577,7 +582,8 @@ export default function SiteNav({
           <div className="echelon-course-identity" title={identity?.title ?? tabTitle}>
             <div className="echelon-course-mark"><CourseMark track={course?.track} /></div>
             <div className="echelon-course-copy">
-              <small>{courseRegion}{showBankUnits ? " · US units" : ""}</small>
+              {/* With the site in French, say that this course itself is in English. A Quebec course is in French. */}
+              <small>{courseRegion}{showBankUnits ? " · US units" : ""}{language === "fr" && course && course.examFamily !== "qc-state" ? " · cours en anglais" : ""}</small>
               <span>{courseName}</span>
             </div>
           </div>
@@ -585,10 +591,10 @@ export default function SiteNav({
             {tabs.map((tab) => {
               const Icon = tabIcons[tab.kind];
               return (
-                <a key={tab.kind} href={tab.href} {...notesControl(tab)} className={`echelon-course-tab${activeTab === tab.kind ? " is-active" : ""}`} aria-current={activeTab === tab.kind ? "page" : undefined} data-tool={tab.kind}>
+                <CourseTab key={tab.kind} href={tab.href} {...notesControl(tab)} className={`echelon-course-tab${activeTab === tab.kind ? " is-active" : ""}`} aria-current={activeTab === tab.kind ? "page" : undefined} data-tool={tab.kind}>
                   <Icon size={18} aria-hidden="true" />
                   <span>{tab.label}</span>
-                </a>
+                </CourseTab>
               );
             })}
           </nav>
@@ -596,10 +602,10 @@ export default function SiteNav({
             {mobilePrimaryTabs.map((tab) => {
               const Icon = tabIcons[tab.kind];
               return (
-                <a key={tab.kind} href={tab.href} className={`echelon-mobile-course-tab${activeTab === tab.kind ? " is-active" : ""}`} aria-current={activeTab === tab.kind ? "page" : undefined} data-tool={tab.kind}>
+                <CourseTab key={tab.kind} href={tab.href} className={`echelon-mobile-course-tab${activeTab === tab.kind ? " is-active" : ""}`} aria-current={activeTab === tab.kind ? "page" : undefined} data-tool={tab.kind}>
                   <Icon size={18} aria-hidden="true" />
                   <span>{tab.label}</span>
-                </a>
+                </CourseTab>
               );
             })}
             {mobileSecondaryTabs.length > 0 && (
@@ -625,10 +631,10 @@ export default function SiteNav({
                     {mobileSecondaryTabs.map((tab) => {
                       const Icon = tabIcons[tab.kind];
                       return (
-                        <a key={tab.kind} href={tab.href} {...notesControl(tab)} className={`echelon-mobile-tool-link${activeTab === tab.kind ? " is-active" : ""}`} aria-current={activeTab === tab.kind ? "page" : undefined} data-tool={tab.kind}>
+                        <CourseTab key={tab.kind} href={tab.href} {...notesControl(tab)} className={`echelon-mobile-tool-link${activeTab === tab.kind ? " is-active" : ""}`} aria-current={activeTab === tab.kind ? "page" : undefined} data-tool={tab.kind}>
                           <Icon size={18} aria-hidden="true" />
                           <span>{tab.label}</span>
-                        </a>
+                        </CourseTab>
                       );
                     })}
                   </div>

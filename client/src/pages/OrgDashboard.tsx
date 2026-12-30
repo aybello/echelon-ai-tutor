@@ -26,6 +26,7 @@ import { useLogout } from "@/_core/hooks/useLogout";
 import { useState, useEffect, useLayoutEffect, useRef, type ComponentType, type SVGProps } from "react";
 import { flushSync } from "react-dom";
 import { PrivateTeamWorkspace } from "@/components/PrivateTeamWorkspace";
+import { teamStudyEstimate } from "@/lib/teamStudyEstimate";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -346,7 +347,8 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
   const [bulkMode, setBulkMode] = useState(false);
   const [revokeTarget, setRevokeTarget] = useState<string | null>(null);
   const [outcomeTarget, setOutcomeTarget] = useState<{ email: string; courseKey: string } | null>(null);
-  const [outcomeResult, setOutcomeResult] = useState<"passed" | "failed" | "no_show">("passed");
+  // No result is chosen for the manager. A default would be saved as a real pass.
+  const [outcomeResult, setOutcomeResult] = useState<"passed" | "failed" | "no_show" | "">("");
   const [outcomeDate, setOutcomeDate] = useState("");
   const [manageSeatsOpen, setManageSeatsOpen] = useState(false);
   const [newSeatCount, setNewSeatCount] = useState<number>(0);
@@ -379,7 +381,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
     setEditCourseKeys([]);
     setRevokeTarget(null);
     setOutcomeTarget(null);
-    setOutcomeResult("passed");
+    setOutcomeResult("");
     setOutcomeDate("");
     setManageSeatsOpen(false);
     setNewSeatCount(0);
@@ -731,7 +733,18 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
       (organizationQuery.data?.length === 1 ? organizationQuery.data[0].id : undefined);
     const recoveryOrg = organizationQuery.data?.find(org => org.id === billingOrgId);
     return (
-      <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center gap-4 px-6 text-center">
+      <div className="min-h-screen bg-slate-50 flex flex-col">
+      {/* A way back to the site. This screen used to be a dead end with no menu. */}
+      <header className="flex items-center justify-between gap-4 border-b border-slate-200 bg-white px-5 py-3">
+        <a href="/" className="flex min-h-[44px] items-center gap-2 text-base font-bold text-slate-900 no-underline">
+          <img src="/echelon-logo.webp" alt="" width={28} height={28} />Echelon Institute
+        </a>
+        <nav aria-label="Site" className="flex items-center gap-5 text-sm font-semibold">
+          <a href={usTeamSite() ? "/us/teams" : "/teams"} className="flex min-h-[44px] items-center text-slate-900 underline-offset-4 hover:underline">Teams</a>
+          <a href="/" className="flex min-h-[44px] items-center text-slate-900 underline-offset-4 hover:underline">Home</a>
+        </nav>
+      </header>
+      <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 py-12 text-center">
         <Building2 className="w-12 h-12 text-slate-500" />
         <h1 className="text-xl font-semibold text-slate-900">Manager Dashboard</h1>
         <p className="text-slate-500 max-w-sm">
@@ -757,6 +770,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
             <span className="text-blue-600 hover:text-blue-700 cursor-pointer">Get started</span>
           </Link>
         </p>
+      </div>
       </div>
     );
   }
@@ -886,15 +900,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
     <MetricCard
       icon={Target}
       label="Avg Study Estimate"
-      value={`${overview.avgReadiness}%`}
-      sub="across all operators"
-      accent={
-        overview.avgReadiness >= 75
-          ? "text-green-600"
-          : overview.avgReadiness >= 50
-          ? "text-amber-600"
-          : "text-red-600"
-      }
+      {...teamStudyEstimate(overview)}
     />
     <MetricCard
       icon={TrendingUp}
@@ -978,7 +984,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
                   : "bg-red-500"
               }
             />
-            <div className="flex justify-between text-[10px] text-slate-500 mt-1">
+            <div className="flex justify-between text-xs text-slate-500 mt-1">
               <span>0%</span>
               <span className="text-slate-500 font-medium">{termRemainingPct}% remaining</span>
               <span>100%</span>
@@ -1484,7 +1490,8 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
                               </> : <p>No additional study details are available yet.</p>}
                             </div>
                           </details>
-                          <div className="operator-actions flex flex-wrap items-center justify-end gap-1">
+                          {/* One tidy column on desktop, in line with "Study details". Cards on phones keep a wrapping row. */}
+                          <div className="operator-actions flex flex-wrap items-center gap-1 lg:flex-col lg:items-start lg:gap-0">
                             <Button variant="ghost" size="sm" className="h-7 px-2.5 text-xs"
                               disabled={resendEnrollment.isPending}
                               onClick={() => resendEnrollment.mutate({ ...orgInput, email: m.email })}>
@@ -1496,7 +1503,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
                               className="text-slate-500 hover:text-blue-600 hover:bg-blue-50 h-7 px-2.5 text-xs gap-1"
                               onClick={() => {
                                 setOutcomeTarget({ email: m.email, courseKey: m.courseKey ?? "" });
-                                setOutcomeResult("passed");
+                                setOutcomeResult("");
                                 setOutcomeDate("");
                               }}
                             >
@@ -1646,41 +1653,41 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
               </div>
               <div className="grid grid-cols-2 lg:grid-cols-6 gap-3">
                 <div className="bg-white/10 border border-white/10 rounded-xl p-3">
-                  <div className="text-[11px] text-blue-100">Onboarding or study started</div>
+                  <div className="text-xs text-blue-100">Onboarding or study started</div>
                   <div className="text-2xl font-bold mt-1">{readinessSummaryQuery.data.activationRate}%</div>
-                  <div className="text-[10px] text-blue-200 mt-1">{readinessSummaryQuery.data.learningActivated} learners</div>
+                  <div className="text-xs text-blue-200 mt-1">{readinessSummaryQuery.data.learningActivated} learners</div>
                 </div>
                 <div className="bg-white/10 border border-white/10 rounded-xl p-3">
-                  <div className="text-[11px] text-blue-100">Diagnostic complete</div>
+                  <div className="text-xs text-blue-100">Diagnostic complete</div>
                   <div className="text-2xl font-bold mt-1">{readinessSummaryQuery.data.diagnosticCompletionRate}%</div>
-                  <div className="text-[10px] text-blue-200 mt-1">{readinessSummaryQuery.data.diagnosticCompleted} baselines</div>
+                  <div className="text-xs text-blue-200 mt-1">{readinessSummaryQuery.data.diagnosticCompleted} baselines</div>
                 </div>
                 <div className="bg-white/10 border border-white/10 rounded-xl p-3">
-                  <div className="text-[11px] text-blue-100">Active · 30 days</div>
+                  <div className="text-xs text-blue-100">Active · 30 days</div>
                   <div className="text-2xl font-bold mt-1">{readinessSummaryQuery.data.activeThirtyDays}</div>
-                  <div className="text-[10px] text-blue-200 mt-1">unique learners</div>
+                  <div className="text-xs text-blue-200 mt-1">unique learners</div>
                 </div>
                 <div className="bg-white/10 border border-white/10 rounded-xl p-3">
-                  <div className="text-[11px] text-blue-100">Mock participation</div>
+                  <div className="text-xs text-blue-100">Mock participation</div>
                   <div className="text-2xl font-bold mt-1">{readinessSummaryQuery.data.mockParticipationRate}%</div>
-                  <div className="text-[10px] text-blue-200 mt-1">{readinessSummaryQuery.data.mockParticipants} learners</div>
+                  <div className="text-xs text-blue-200 mt-1">{readinessSummaryQuery.data.mockParticipants} learners</div>
                 </div>
                 <div className="bg-white/10 border border-white/10 rounded-xl p-3">
-                  <div className="text-[11px] text-blue-100">Questions completed</div>
+                  <div className="text-xs text-blue-100">Questions completed</div>
                   <div className="text-2xl font-bold mt-1">{readinessSummaryQuery.data.totalQuestions.toLocaleString()}</div>
-                  <div className="text-[10px] text-blue-200 mt-1">team total</div>
+                  <div className="text-xs text-blue-200 mt-1">team total</div>
                 </div>
                 <div className="bg-white/10 border border-white/10 rounded-xl p-3">
-                  <div className="text-[11px] text-blue-100">Accuracy change</div>
+                  <div className="text-xs text-blue-100">Accuracy change</div>
                   <div className="text-2xl font-bold mt-1">
                     {readinessSummaryQuery.data.accuracyChange === null
                       ? "—"
                       : `${readinessSummaryQuery.data.accuracyChange >= 0 ? "+" : ""}${readinessSummaryQuery.data.accuracyChange} pts`}
                   </div>
-                  <div className="text-[10px] text-blue-200 mt-1">same-course, post-baseline practice</div>
+                  <div className="text-xs text-blue-200 mt-1">same-course, post-baseline practice</div>
                 </div>
               </div>
-              <p className="text-[10px] text-blue-200 mt-4 leading-relaxed">
+              <p className="text-xs text-blue-200 mt-4 leading-relaxed">
                 Started includes onboarding completion or a recorded answer, not necessarily active study. Accuracy change compares the first completed diagnostic with later same-course practice: {readinessSummaryQuery.data.matchedLearnerCourses} matched learner-course samples and {readinessSummaryQuery.data.matchedPracticeAttempts} practice answers. These are coaching indicators, not official exam scores or pass guarantees.
               </p>
             </div>
@@ -2213,8 +2220,10 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
                 {(["passed", "failed", "no_show"] as const).map(r => (
                   <button
                     key={r}
+                    type="button"
+                    aria-pressed={outcomeResult === r}
                     onClick={() => setOutcomeResult(r)}
-                    className={`flex-1 py-2 rounded-lg text-xs font-semibold border transition-colors ${
+                    className={`flex-1 min-h-11 py-2 rounded-lg text-xs font-semibold border transition-colors ${
                       outcomeResult === r
                         ? r === "passed" ? "bg-green-600 border-green-600 text-white"
                           : r === "failed" ? "bg-red-600 border-red-600 text-white"
@@ -2246,14 +2255,14 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
               Cancel
             </Button>
             <Button
-              onClick={() => outcomeTarget && recordExamOutcome.mutate({
+              onClick={() => outcomeTarget && outcomeResult && recordExamOutcome.mutate({
                   ...orgInput,
                 memberEmail: outcomeTarget.email,
                 courseKey: outcomeTarget.courseKey,
                 result: outcomeResult,
                 examDate: outcomeDate || undefined,
               })}
-              disabled={recordExamOutcome.isPending}
+              disabled={recordExamOutcome.isPending || !outcomeResult}
               className="bg-blue-600 hover:bg-blue-700 text-white"
             >
               {recordExamOutcome.isPending ? "Saving..." : "Save Result"}

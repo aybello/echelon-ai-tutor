@@ -15,14 +15,14 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 function WQCard({ quality, color }: { quality: Record<string, string>; color: string }) {
   return (
     <div style={{ background: "#F8FAFC", borderRadius: 12, padding: "14px 16px", border: "1px solid #E5E7EB" }}>
-      <div style={{ fontSize: 10, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.1em", marginBottom: 10 }}>
+      <div style={{ fontSize: 12, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.1em", marginBottom: 10 }}>
         🚰 ILLUSTRATIVE READINGS
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
         {Object.entries(quality).map(([k, v]) => (
           <div key={k} style={{ background: "#fff", borderRadius: 8, padding: "8px 10px", border: "1px solid #F1F5F9" }}>
-            <div style={{ fontSize: 9, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase", marginBottom: 2 }}>{k}</div>
-            <div style={{ fontSize: 11, fontWeight: 600, color }}>{v}</div>
+            <div style={{ fontSize: 12, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase", marginBottom: 2 }}>{k}</div>
+            <div style={{ fontSize: 13, fontWeight: 600, color }}>{v}</div>
           </div>
         ))}
       </div>
@@ -41,7 +41,7 @@ function FlowMap({ active, onSelect }: { active: DistributionStep; onSelect: (s:
               onClick={() => onSelect(s)}
               style={{
                 flexShrink: 0,
-                width: 114,
+                width: 132,
                 padding: "12px 6px",
                 borderRadius: 14,
                 border: `2px solid ${active?.id === s.id ? s.color : "#E5E7EB"}`,
@@ -58,11 +58,11 @@ function FlowMap({ active, onSelect }: { active: DistributionStep; onSelect: (s:
             >
               <span style={{ fontSize: 22 }}>{s.icon}</span>
               <div style={{
-                fontSize: 10, fontWeight: 700,
+                fontSize: 12, fontWeight: 700,
                 color: active?.id === s.id ? s.color : "#0F172A",
                 textAlign: "center", lineHeight: 1.3,
               }}>{s.label}</div>
-              <div style={{ fontSize: 9, color: "#5B6B82", textAlign: "center", lineHeight: 1.3 }}>{s.shortDesc}</div>
+              <div style={{ fontSize: 12, color: "#5B6B82", textAlign: "center", lineHeight: 1.3 }}>{s.shortDesc}</div>
             </button>
             {i < DIST_STEPS.length - 1 && (
               <div style={{ flexShrink: 0, display: "flex", alignItems: "center" }}>
@@ -118,22 +118,31 @@ function StudyNotes() {
   return (
     <div style={{ minHeight: "100vh", background: "#F1F5F9", fontFamily: "'Sora', sans-serif" }}>
       <style>{`
+        .guide-diagram-hint { display: none; margin: 0 0 8px; color: #475569; font-size: 13px; }
+        .guide-diagram-scroll:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; }
         @keyframes flow    { 0%{stroke-dashoffset:30} 100%{stroke-dashoffset:0} }
         @keyframes ping    { 0%{r:8;opacity:0.8} 100%{r:18;opacity:0} }
         @keyframes fadeUp  { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
         .step-btn-hover { transition: all 0.2s; }
         .step-btn-hover:hover { transform: translateY(-3px); }
+        @media (max-width: 900px) {
+          .process-step-grid { grid-template-columns: minmax(0, 1fr) !important; }
+        }
         @media (max-width: 640px) {
           .process-main { padding: 12px 12px 60px !important; }
-          .process-step-grid { grid-template-columns: 1fr !important; }
-          .process-overview-row { grid-template-columns: 48px 1fr !important; }
-          .process-overview-row .overview-right-cols { display: none !important; }
+          .process-step-grid { grid-template-columns: minmax(0, 1fr) !important; }
+          .guide-diagram-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+          .guide-diagram-scroll > div { min-width: 760px; }
+          .guide-diagram-hint { display: block !important; }
+          .process-overview-row { grid-template-columns: 48px minmax(0, 1fr) !important; }
+          .process-overview-row .overview-right-cols { grid-column: 2; }
+          .process-overview-row .overview-right-cols button { min-height: 44px; }
           .process-view-toggles { padding: 8px 12px !important; flex-wrap: wrap !important; gap: 6px !important; }
           .process-view-toggles .stream-switcher { width: 100% !important; justify-content: center !important; margin-right: 0 !important; }
           .process-view-toggles .view-divider { display: none !important; }
           .process-view-toggles .view-btn { flex: 1 !important; text-align: center !important; min-height: 36px !important; }
           .process-flow-map-card { padding: 14px 12px !important; }
-          .process-flow-map-label { font-size: 9px !important; }
+          .process-flow-map-label { font-size: 12px !important; }
         }
       `}</style>
 
@@ -153,7 +162,7 @@ function StudyNotes() {
             border: `1px solid ${view === v ? "#0369A1" : "#E5E7EB"}`,
             background: view === v ? "#E0F2FE" : "transparent",
             color: view === v ? "#0369A1" : "#64748B",
-            fontSize: 11, fontWeight: 600, cursor: "pointer", fontFamily: "inherit",
+            fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit",
             transition: "all 0.15s",
           }}>{l}</button>
         ))}
@@ -167,8 +176,8 @@ function StudyNotes() {
           background: "#fff", borderRadius: 16, padding: "20px", marginBottom: 20,
           boxShadow: "0 2px 12px rgba(0,0,0,0.05)", border: "1px solid #E5E7EB",
         }}>
-          <div className="process-flow-map-label" style={{ fontSize: 10, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.1em", marginBottom: 14 }}>
-            WATER DISTRIBUTION SYSTEM — CLICK ANY STEP TO EXPLORE
+          <div className="process-flow-map-label" style={{ fontSize: 12, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.1em", marginBottom: 14 }}>
+            WATER DISTRIBUTION SYSTEM — SELECT ANY STEP TO EXPLORE
           </div>
           <FlowMap active={activeStep} onSelect={handleStepSelect} />
         </div>
@@ -179,7 +188,7 @@ function StudyNotes() {
             <div style={{ background: "#fff", borderRadius: 16, padding: "28px 24px", boxShadow: "0 2px 12px rgba(0,0,0,0.06)", border: "1px solid #E5E7EB" }}>
               <div style={{ marginBottom: 18 }}>
                 <div style={{ fontSize: 14, fontWeight: 800, color: "#0F172A", marginBottom: 4 }}>Complete Water Distribution System</div>
-                <div style={{ fontSize: 11, color: "#5B6B82" }}>All 7 stages from treatment plant to consumer tap — tap any step to open it in the Step Explorer</div>
+                <div style={{ fontSize: 13, color: "#5B6B82" }}>All 7 stages from treatment plant to consumer tap — tap any step to open it in the Step Explorer</div>
               </div>
               <DistributionMap
                 activeStepId={activeStep.id}
@@ -189,7 +198,7 @@ function StudyNotes() {
                 }}
               />
               <div style={{ marginTop: 24, borderTop: "1px solid #F1F5F9", paddingTop: 20 }}>
-                <div style={{ fontSize: 10, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.1em", marginBottom: 12 }}>CHLORINE RESIDUAL JOURNEY THROUGH DISTRIBUTION</div>
+                <div style={{ fontSize: 12, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.1em", marginBottom: 12 }}>CHLORINE RESIDUAL JOURNEY THROUGH DISTRIBUTION</div>
                 <div role="region" aria-label="Distribution system stages" tabIndex={0} style={{ display: "flex", alignItems: "center", gap: 0, overflowX: "auto" }}>
                   {[
                     { label: "Pump Station", value: "0.5–2.0 mg/L", color: "#0369A1", bg: "#E0F2FE" },
@@ -202,13 +211,13 @@ function StudyNotes() {
                   ].map((q, qi, arr) => (
                     <div key={qi} style={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
                       <div style={{ background: q.bg, border: `1px solid ${q.color}40`, borderRadius: 10, padding: "8px 12px", textAlign: "center", minWidth: 90 }}>
-                        <div style={{ fontSize: 11, fontWeight: 700, color: q.color, marginBottom: 2 }}>{q.label}</div>
-                        <div style={{ fontSize: 10, fontWeight: 600, color: "#374151" }}>{q.value}</div>
+                        <div style={{ fontSize: 13, fontWeight: 700, color: q.color, marginBottom: 2 }}>{q.label}</div>
+                        <div style={{ fontSize: 12, fontWeight: 600, color: "#374151" }}>{q.value}</div>
                       </div>
                       {qi < arr.length - 1 && (
                         <div style={{ display: "flex", alignItems: "center", padding: "0 4px" }}>
                           <div style={{ width: 16, height: 2, background: "#E2E8F0" }} />
-                          <span style={{ fontSize: 10, color: "#CBD5E1" }}>›</span>
+                          <span style={{ fontSize: 12, color: "#CBD5E1" }}>›</span>
                         </div>
                       )}
                     </div>
@@ -241,10 +250,10 @@ function StudyNotes() {
                     <div>
                       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                         <span style={{
-                          fontSize: 10, fontWeight: 700, color: activeStep.color,
+                          fontSize: 12, fontWeight: 700, color: activeStep.color,
                           background: activeStep.bg, padding: "3px 8px", borderRadius: 20,
                         }}>STEP {activeStep.num}</span>
-                        <span style={{ fontSize: 10, color: "#5B6B82" }}>{activeStep.equipment}</span>
+                        <span style={{ fontSize: 12, color: "#5B6B82" }}>{activeStep.equipment}</span>
                       </div>
                       <div style={{ fontSize: 18, fontWeight: 800, color: "#0F172A", marginTop: 2 }}>
                         {activeStep.label}
@@ -259,23 +268,26 @@ function StudyNotes() {
                   }}>
                     <span style={{ fontSize: 16 }}>👆</span>
                     <div>
-                      <div style={{ fontSize: 11, fontWeight: 700, color: activeStep.color }}>
+                      <div style={{ fontSize: 13, fontWeight: 700, color: activeStep.color }}>
                         Interactive Diagram
                       </div>
-                      <div style={{ fontSize: 10, color: "#5B6B82" }}>
-                        Click the labelled buttons on the diagram to learn about each component
+                      <div style={{ fontSize: 12, color: "#5B6B82" }}>
+                        Select a label on the diagram to learn about that part
                       </div>
                     </div>
                   </div>
 
                   {/* SVG diagram */}
-                  <div style={{ width: "100%" }}>
-                    <DistDiagramFor
-                      stepId={activeStep.id}
-                      color={activeStep.color}
-                      active={activeLabel}
-                      onClick={handleLabelClick}
-                    />
+                  <p className="guide-diagram-hint">Swipe sideways to see the whole diagram.</p>
+                  <div className="guide-diagram-scroll" role="region" aria-label="Step diagram" tabIndex={0} style={{ width: "100%" }}>
+                    <div style={{ width: "100%" }}>
+                      <DistDiagramFor
+                        stepId={activeStep.id}
+                        color={activeStep.color}
+                        active={activeLabel}
+                        onClick={handleLabelClick}
+                      />
+                    </div>
                   </div>
 
                   {/* Label info popup */}
@@ -303,7 +315,7 @@ function StudyNotes() {
                       padding: "12px 16px", border: "1px solid #E5E7EB",
                       animation: "fadeUp 0.25s ease both",
                     }}>
-                      <div style={{ fontSize: 11, color: "#5B6B82" }}>
+                      <div style={{ fontSize: 13, color: "#5B6B82" }}>
                         Detailed description coming soon for this component.
                       </div>
                     </div>
@@ -322,7 +334,7 @@ function StudyNotes() {
                   background: "#fff", borderRadius: 16, padding: "22px",
                   boxShadow: "0 2px 12px rgba(0,0,0,0.06)", border: "1px solid #E5E7EB",
                 }}>
-                  <div style={{ fontSize: 10, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.1em", marginBottom: 10 }}>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.1em", marginBottom: 10 }}>
                     WHAT HAPPENS HERE
                   </div>
                   <div style={{ fontSize: 13, color: "#374151", lineHeight: 1.75 }}>{activeStep.fullDesc}</div>
@@ -333,7 +345,7 @@ function StudyNotes() {
                   background: "#fff", borderRadius: 16, padding: "22px",
                   boxShadow: "0 2px 12px rgba(0,0,0,0.06)", border: "1px solid #E5E7EB",
                 }}>
-                  <div style={{ fontSize: 10, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.1em", marginBottom: 12 }}>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.1em", marginBottom: 12 }}>
                     ⚡ KEY EXAM POINTS
                   </div>
                   <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
@@ -342,7 +354,7 @@ function StudyNotes() {
                         <div style={{
                           width: 20, height: 20, borderRadius: "50%", background: activeStep.bg,
                           border: `2px solid ${activeStep.color}`, display: "flex", alignItems: "center",
-                          justifyContent: "center", fontSize: 9, fontWeight: 800,
+                          justifyContent: "center", fontSize: 12, fontWeight: 800,
                           color: activeStep.color, flexShrink: 0, marginTop: 1,
                         }}>{i + 1}</div>
                         <div style={{ fontSize: 12, color: "#374151", lineHeight: 1.55 }}>{pt}</div>
@@ -356,11 +368,11 @@ function StudyNotes() {
                   background: "#E0F2FE", borderRadius: 14, padding: "16px 18px",
                   border: "1px solid #BAE6FD", borderLeft: "4px solid #0369A1",
                 }}>
-                  <div style={{ fontSize: 10, fontWeight: 700, color: "#0369A1", letterSpacing: "0.1em", marginBottom: 6 }}>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: "#0369A1", letterSpacing: "0.1em", marginBottom: 6 }}>
                     EXAM GUIDANCE · ONTARIO CONTEXT
                   </div>
-                  <div style={{ fontSize: 11, color: "#0C4A6E", lineHeight: 1.65 }}>{activeStep.regulation}</div>
-                  <div style={{ fontSize: 9, color: "#5B6B82", lineHeight: 1.55, marginTop: 8 }}>
+                  <div style={{ fontSize: 13, color: "#0C4A6E", lineHeight: 1.65 }}>{activeStep.regulation}</div>
+                  <div style={{ fontSize: 12, color: "#5B6B82", lineHeight: 1.55, marginTop: 8 }}>
                     Confirm current requirements against the official legislation and your facility procedures.
                   </div>
                 </div>
@@ -420,32 +432,32 @@ function StudyNotes() {
                     <div>
                       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
                         <span style={{
-                          fontSize: 10, fontWeight: 700, color: s.color,
+                          fontSize: 12, fontWeight: 700, color: s.color,
                           background: s.bg, padding: "2px 8px", borderRadius: 20,
                         }}>STEP {s.num}</span>
                         <span style={{ fontSize: 13, fontWeight: 800, color: "#0F172A" }}>{s.label}</span>
                       </div>
-                      <div style={{ fontSize: 11, color: "#5B6B82", lineHeight: 1.6 }}>{s.fullDesc}</div>
+                      <div style={{ fontSize: 13, color: "#5B6B82", lineHeight: 1.6 }}>{s.fullDesc}</div>
                     </div>
                     <div className="overview-right-cols">
-                      <div style={{ fontSize: 10, fontWeight: 700, color: "#5B6B82", marginBottom: 8, letterSpacing: "0.08em" }}>
+                      <div style={{ fontSize: 12, fontWeight: 700, color: "#5B6B82", marginBottom: 8, letterSpacing: "0.08em" }}>
                         KEY POINTS
                       </div>
                       {s.keyPoints.slice(0, 3).map((p, pi) => (
-                        <div key={pi} style={{ fontSize: 11, color: "#374151", marginBottom: 5, display: "flex", gap: 6 }}>
+                        <div key={pi} style={{ fontSize: 13, color: "#374151", marginBottom: 5, display: "flex", gap: 6 }}>
                           <span style={{ color: s.color, fontWeight: 700 }}>›</span>{p}
                         </div>
                       ))}
                     </div>
                     <div className="overview-right-cols">
-                      <div style={{ fontSize: 11, fontWeight: 700, color: s.color, marginBottom: 6 }}>
+                      <div style={{ fontSize: 13, fontWeight: 700, color: s.color, marginBottom: 6 }}>
                         {Object.entries(s.waterQuality)[0]?.[0]}: {Object.entries(s.waterQuality)[0]?.[1]}
                       </div>
                       <button
                         onClick={() => { handleStepSelect(s); setView("learn"); }}
                         style={{
                           padding: "6px 14px", borderRadius: 8, border: `1px solid ${s.color}40`,
-                          background: s.bg, color: s.color, fontSize: 10, fontWeight: 700,
+                          background: s.bg, color: s.color, fontSize: 12, fontWeight: 700,
                           cursor: "pointer", fontFamily: "inherit", transition: "all 0.15s",
                         }}
                       >Explore →</button>

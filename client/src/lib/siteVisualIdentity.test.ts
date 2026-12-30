@@ -12,10 +12,14 @@ describe("Echelon technical visual identity", () => {
     const study = read("client/src/styles/StudyDesign.css");
     const admin = read("client/src/pages/admin.css");
 
-    expect(html).toContain("family=Manrope");
-    expect(html).toContain("family=Source+Sans+3");
-    expect(html).toContain("family=IBM+Plex+Mono");
-    for (const source of [html, system, study, admin]) {
+    // The site serves its own font files; the page preloads the common ones.
+    const fonts = read("client/src/styles/fonts.css");
+    for (const family of ["Manrope", "Source Sans 3", "IBM Plex Mono", "Sora"]) {
+      expect(fonts).toContain(`font-family: "${family}"`);
+    }
+    expect(html).toContain('href="/src/assets/fonts/manrope-latin-wght-normal.woff2"');
+    expect(html).toContain('href="/src/assets/fonts/source-sans-3-latin-wght-normal.woff2"');
+    for (const source of [html, system, study, admin, fonts]) {
       expect(source).not.toMatch(/DM[ +]Serif|Fraunces|Georgia/);
     }
     expect(system).toContain('font-family: Manrope');
@@ -136,5 +140,26 @@ describe("Echelon technical visual identity", () => {
     const usLanding = read("client/src/pages/USLanding.tsx");
     expect(usLanding).toContain("Try 10 free AI Tutor messages per course, with a daily allowance for active course-pass holders.");
     expect(usLanding).not.toContain("🤖");
+  });
+
+  it("keeps headings and header controls readable where one rule used to hide them", () => {
+    const learning = read("client/src/styles/LearningRedesign.css");
+    const learner = read("client/src/styles/LearnerRedesign.css");
+    const publicCss = read("client/src/styles/PublicRedesign.css");
+    const rulesFor = (css: string, selector: string) => css.split("}").filter(rule => rule.split("{")[0].includes(selector));
+
+    // Incident Command is a light workspace: nothing may force its headings white.
+    for (const rule of rulesFor(learning, ".command-page")) {
+      expect(rule).not.toMatch(/(?:^|[;{\s])color:\s*(?:#fff\b|#ffffff|white|#f7fbfc)/i);
+      expect(rule).not.toContain("--lr-deep");
+    }
+    // The 3D lab link is a white button with blue text, so no rule may fill it blue.
+    for (const rule of rulesFor(learning, ".guide-nav__actions a")) expect(rule).not.toMatch(/background/);
+    // Dark panels on learner pages keep white headings; the page rule would make them black.
+    expect(learner).toContain(".learner-redesign .text-white :is(h1, h2, h3, h4, h5, h6) { color: inherit !important; }");
+    // A page-wide link colour also recoloured the site header that sits inside the page.
+    for (const page of ["faq", "legal", "refund", "pricing", "about", "contact"]) {
+      expect(publicCss).not.toMatch(new RegExp(`\\.public-redesign-${page} a\\s*\\{[^}]*color`));
+    }
   });
 });

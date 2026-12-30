@@ -25,8 +25,10 @@ beforeAll(async () => {
       </Switch></QueryClientProvider>);
     ` },
     plugins: [{ name: "synthetic-transport", setup(builder) {
-      builder.onResolve({ filter: /^(@\/lib\/trpc|@\/hooks\/usePageMeta)$/ }, args => ({ path: args.path, namespace: "fixture" }));
+      builder.onResolve({ filter: /^(@\/lib\/trpc|@\/hooks\/usePageMeta|@\/components\/SiteNav)$/ }, args => ({ path: args.path, namespace: "fixture" }));
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, args => ({ loader: "js", resolveDir: process.cwd(), contents: {
+        // The shared header has its own tests. Here it only offers the Practice tab, which must not reload the page.
+        "@/components/SiteNav": `import React from 'react'; import {Link} from 'wouter'; export default ({softCourseTabs})=>React.createElement(softCourseTabs?Link:'a',{href:'/quiz'},'Practice tab');`,
         "@/hooks/usePageMeta": `export const usePageMeta=()=>{};`,
         "@/lib/trpc": `import {useMutation,useQuery} from '@tanstack/react-query';
           import {getQueryKey} from '@trpc/react-query';
@@ -260,13 +262,13 @@ describe("anonymous course engagement independent of progress", () => {
 });
 
 describe("small game batches survive navigation and revalidation", () => {
-  it.each([1, 2, 3, 4])("sends %i pending answers once on Back to course practice", async count => {
+  it.each([1, 2, 3, 4])("sends %i pending answers once on Back to course practice, now the Practice tab", async count => {
     await withPage(signedIn, async page => {
       for (let i = 0; i < count; i++) {
         if (i) await page.getByRole("button", { name: /Next activity/ }).click();
         await page.getByRole("button", { name: "Yes", exact: true }).click();
       }
-      await page.getByRole("link", { name: /Back to course practice/ }).click();
+      await page.getByRole("link", { name: "Practice tab" }).click();
       await page.getByText("Practice route").waitFor();
       await hidePage(page);
       expect(await page.evaluate(() => (window as any).__recorded)).toEqual([
@@ -305,7 +307,7 @@ describe("small game batches survive navigation and revalidation", () => {
 it("offers a failed navigation batch only on the original learner’s return", async () => {
   await withPage(signedIn, async page => {
     await page.getByRole("button", { name: "Yes", exact: true }).click();
-    await page.getByRole("link", { name: /Back to course practice/ }).click();
+    await page.getByRole("link", { name: "Practice tab" }).click();
     await page.getByText("Practice route").waitFor();
     await page.evaluate(() => {
       const w = window as any;

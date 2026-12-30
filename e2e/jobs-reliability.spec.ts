@@ -92,3 +92,43 @@ test("French mobile search combines location, keyword and province, keeps ATS li
   await expect(page.getByRole("heading", { name: "Aucune offre trouvée" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+for (const [layout, width, height] of [["phone", 390, 844], ["desktop", 1280, 900]] as const) {
+  test(`Back and Forward close a posting that belongs to another search (${layout})`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.route("**/api/trpc/**", route => {
+      const url = new URL(route.request().url());
+      const names = decodeURIComponent(url.pathname.split("/api/trpc/")[1]).split(",");
+      const inputs = JSON.parse(url.searchParams.get("input") ?? "{}");
+      return route.fulfill({ json: names.map((name, index) => {
+        const province = inputs[index]?.json?.province;
+        const job = { id: province === "BC" ? 2 : 1, title: `${province ?? "National"} Operator`, company: "Synthetic Authority", location: null, province: province ?? "ON", salary: null, jobType: null, sourceUrl: "https://example.test/job", sourceName: null, description: "Synthetic duties", postedAt: null, isFeatured: 0 };
+        const value = name === "jobs.listJobs" ? { jobs: [job], total: 1, page: 1, pageSize: 20, totalPages: 1 } : null;
+        return { result: { data: { json: value } } };
+      }) });
+    });
+    const choose = async (value: string, label: string) => layout === "phone"
+      ? page.getByRole("combobox", { name: "Province" }).selectOption(value)
+      : page.getByRole("button", { name: label, exact: true }).click();
+    await page.goto("/jobs");
+    await choose("ON", "Ontario");
+    await page.getByRole("button", { name: /ON Operator/ }).waitFor();
+    await choose("BC", "British Columbia");
+    await page.getByRole("button", { name: /BC Operator/ }).click();
+    const posting = page.getByRole("dialog");
+    await expect(posting.getByText("BC Operator")).toBeVisible();
+
+    await page.goBack();
+    await expect(page).toHaveURL(/province=ON/);
+    await expect(posting).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /ON Operator/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /1 posting · Ontario/ })).toBeVisible();
+    // The page behind the posting works again.
+    await page.getByRole("button", { name: /ON Operator/ }).click();
+    await expect(posting.getByText("ON Operator")).toBeVisible();
+    await page.goForward();
+    await expect(page).toHaveURL(/province=BC/);
+    await expect(posting).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /BC Operator/ })).toBeVisible();
+  });
+}

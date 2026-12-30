@@ -242,8 +242,15 @@ it("shows first-try accuracy, keeps a retake separate and edits only the selecte
     expect(await page.getByText("100% · 40/40").count()).toBe(1);
     expect(await page.getByRole("link", {name:/Try up to 10/}).getAttribute("href")).toBe("/quick-10?course=class1-water&questions=new");
     await page.getByRole("button", {name:"Record another sitting"}).click();
+    // No result is chosen for the learner. A new sitting cannot be saved as "Passed" by default.
+    const result = page.getByRole("combobox", {name:"Result", exact:true});
+    expect(await result.inputValue()).toBe("");
     const date = page.getByLabel("Official exam date");
     expect(await date.inputValue()).toBe("");
+    await date.fill("2024-12-01");
+    expect(await page.getByRole("button", {name:"Save Result"}).isDisabled()).toBe(true);
+    await result.selectOption("failed");
+    expect(await page.getByRole("button", {name:"Save Result"}).isDisabled()).toBe(false);
     await date.fill("2025-01-31");
     expect(await page.getByRole("button", {name:"Save Result"}).isDisabled()).toBe(true);
     await page.getByRole("button", {name:"Back to results"}).click();

@@ -101,10 +101,14 @@ export default function Changelog() {
             <h1 id="changelog-title">{t("Platform updates", "Nouveautés de la plateforme")}</h1>
             <p>{t("New courses, study tools and fixes, with the latest changes first.",
               "Nouveaux cours, outils d’étude et correctifs, du plus récent au plus ancien. Les annonces sont en anglais.")}</p>
-            {changelogUpdatedAt && <p className="changelog-updated">{t("Last updated:", "Dernière mise à jour :")} {changelogUpdatedAt}</p>}
+            {/* The date of the newest announcement, not of the site. The line keeps its
+                place while the list loads, so the page does not jump when the date arrives. */}
+            <p className="changelog-updated" aria-hidden={changelogUpdatedAt ? undefined : true}>
+              {changelogUpdatedAt ? <>{t("Latest entry:", "Dernière annonce :")} {changelogUpdatedAt}</> : "\u00a0"}
+            </p>
           </div>
         </header>
-        <div className="changelog-wrap changelog-feed">
+        <div className={`changelog-wrap changelog-feed${changelogQuery.isLoading ? " is-loading" : ""}`}>
           <p>
             {t("Older entries may describe retired products or prices.", "Certains produits ou tarifs annoncés ont pu changer.")}{" "}
             <Link href="/pricing">{t("See current pricing and terms", "Voir les tarifs et conditions en vigueur")}</Link>

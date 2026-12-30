@@ -33,6 +33,10 @@
   letter-spacing: -0.025em;
 }
 
+/* A dark panel supplies its own heading colour, as on the study setup and
+   baseline result screens. Without this the heading is black on navy. */
+.learner-redesign .text-white :is(h1, h2, h3, h4, h5, h6) { color: inherit !important; }
+
 .learner-redesign :is(button, input, select, textarea) {
   font-family: "Source Sans 3", system-ui, sans-serif !important;
 }

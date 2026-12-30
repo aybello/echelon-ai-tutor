@@ -166,13 +166,13 @@ function ReviewAITutor({ q, userAnswerIdx, examType, sessionToken, reviewToken, 
       ) : (
         <div style={{ background: "#F8FAFC", borderRadius: 10, border: "1.5px solid #E0E7FF", padding: "12px 14px", marginTop: 4 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 700, color: "#4338CA", letterSpacing: "0.06em" }}><TutorGuideMark size={13} /> {t("mock.tutor.label")}</span>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12, fontWeight: 700, color: "#4338CA", letterSpacing: "0.06em" }}><TutorGuideMark size={13} /> {t("mock.tutor.label")}</span>
             <button
               type="button"
               aria-label={t("mock.tutor.close")}
               title={t("mock.tutor.close")}
               onClick={closeTutor}
-              style={{ background: "none", border: "1px solid #C7D2FE", cursor: "pointer", color: "#4338CA", fontSize: 11, fontWeight: 700, padding: "4px 8px", borderRadius: 6 }}
+              style={{ background: "none", border: "1px solid #C7D2FE", cursor: "pointer", color: "#4338CA", fontSize: 12, fontWeight: 700, padding: "4px 8px", borderRadius: 6 }}
             >{t("mock.tutor.closeButton")}</button>
           </div>
           <div style={{ maxHeight: 200, overflowY: "auto", marginBottom: 8 }}>
@@ -384,6 +384,8 @@ export interface MockExamConfig {
    * are used as defaults when no stream is selected yet.
    */
   streamOptions?: StreamOption[];
+  /** A short note for the start screen only, such as a link to a sibling exam. */
+  introNotice?: ReactNode;
 }
 
 interface ExamAnswer {
@@ -518,6 +520,7 @@ function MockExamWorkspace({
   stream: streamProp,
   scoreExamType: scoreExamTypeProp,
   streamOptions,
+  introNotice,
   renderQuestionSupplement,
 }: MockExamConfig & { scoredQuestions: number; region?: ReturnType<typeof regionalMockState>; municipalGrade?: MunicipalGrade;
   extendedChoice?: ExtendedState; extended: boolean }) {
@@ -1333,7 +1336,7 @@ function MockExamWorkspace({
                   <div style={{ fontSize: 16, fontWeight: 800, color: opt.color, marginBottom: 8 }}>{opt.label}</div>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 4, justifyContent: "center" }}>
                     {Object.keys(opt.moduleTargets).map(mod => (
-                      <span key={mod} style={{ padding: "2px 8px", borderRadius: 20, background: opt.bg, color: opt.color, fontSize: 10, fontWeight: 700 }}>{mod}</span>
+                      <span key={mod} style={{ padding: "2px 8px", borderRadius: 20, background: opt.bg, color: opt.color, fontSize: 12, fontWeight: 700 }}>{mod}</span>
                     ))}
                   </div>
                 </button>
@@ -1374,10 +1377,11 @@ function MockExamWorkspace({
             <div className="mes-intro-card" style={{ background: "#fff", borderRadius: 20, padding: "40px 36px", boxShadow: "0 4px 24px rgba(0,0,0,0.08)", textAlign: "center" }}>
               {/* Icon + badge */}
               <div style={{ width: 72, height: 72, borderRadius: 20, background: `linear-gradient(135deg, ${accentColor}, ${accentColor2})`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 32, margin: "0 auto 16px" }}>📝</div>
-              <div style={{ display: "inline-block", padding: "4px 14px", borderRadius: 20, background: `${accentColor}18`, color: accentColor, fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", marginBottom: 12 }}>
+              <div style={{ display: "inline-block", padding: "4px 14px", borderRadius: 20, background: `${accentColor}18`, color: accentColor, fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", marginBottom: 12 }}>
                 {badge}
               </div>
               <h1 style={{ fontSize: 24, fontWeight: 900, color: "#0F172A", margin: "0 0 8px" }}>{title}</h1>
+              {introNotice && <p className="mb-4 text-sm leading-relaxed text-slate-600">{introNotice}</p>}
               {qcProfile && <p className="mb-4 text-sm"><Link className="font-semibold text-blue-800 underline" href={currentPath}>Changer de parcours</Link></p>}
               {municipal ? gradeChoice("intro") : region === "HI" ? <p className="mb-5 text-sm leading-relaxed text-slate-600">
                 Hawaii allows three hours for 110 questions. This practice exam follows the WPI scoring model
@@ -1418,7 +1422,7 @@ function MockExamWorkspace({
               {/* Province selector */}
               {showProvinceSelector && (
                 <div style={{ marginBottom: 24, textAlign: "left" }}>
-                  <label style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.08em", display: "block", marginBottom: 8 }}>{t("mock.intro.yourProvince")}</label>
+                  <label style={{ fontSize: 12, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.08em", display: "block", marginBottom: 8 }}>{t("mock.intro.yourProvince")}</label>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                     {provinceOptions.map(p => (
                       <button
@@ -1429,7 +1433,7 @@ function MockExamWorkspace({
                           border: `2px solid ${selectedProvince === p.value ? accentColor : "#E2E8F0"}`,
                           background: selectedProvince === p.value ? `${accentColor}12` : "#F8FAFC",
                           color: selectedProvince === p.value ? accentColor : "#64748B",
-                          fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: "inherit",
+                          fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit",
                         }}
                       >
                         {p.label}
@@ -1452,7 +1456,11 @@ function MockExamWorkspace({
               {/* Stats grid */}
               <div className="mes-stats-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 28 }}>
                 {[
-                  { icon: "📝", label: t("mock.intro.statQuestions"), value: california || municipalGrade === "TX-MIX" || productKeyProp === "de-wastewater-treatment" ? `${EXAM_QUESTIONS} items` : t("mock.intro.statQuestionsValue", { count: EXAM_QUESTIONS }) },
+                  { icon: "📝", label: t("mock.intro.statQuestions"), value: california || municipalGrade === "TX-MIX" || productKeyProp === "de-wastewater-treatment" ? `${EXAM_QUESTIONS} items`
+                    // A visitor's free run stops at the preview limit, so the tile says so instead of promising the full exam.
+                    : freeQuestionLimit !== undefined && accessData?.hasAccess === false && !hasPaidAccess
+                      ? t("mock.intro.statQuestionsFree", { free: freeQuestionLimit, count: EXAM_QUESTIONS })
+                      : t("mock.intro.statQuestionsValue", { count: EXAM_QUESTIONS }) },
                   { icon: "⏱️", label: t("mock.intro.statTimeLimit"), value: california ? `${Math.floor(EXAM_DURATION / 3600)} h${EXAM_DURATION % 3600 ? " " + EXAM_DURATION % 3600 / 60 + " min" : ""}`
                     : t(EXAM_DURATION >= 7200 ? "mock.intro.statHours" : "mock.intro.statHour", { count: examHours(EXAM_DURATION) }) },
                   { icon: "🎯", label: practiceScoring || mockStudyState(search) || canonicalCourse?.examFamily === "us-state" ? "Practice target" : t("mock.intro.statPassMark"), value: california ? `${california.minimum}/${california.points} + ${california.mathMinimum}/${california.mathCount} math` : weighted ? "70/100 points"
@@ -1463,7 +1471,7 @@ function MockExamWorkspace({
                 ].map(({ icon, label, value }) => (
                   <div key={label} style={{ padding: "14px 16px", borderRadius: 12, background: "#F8FAFC", border: "1px solid #E2E8F0" }}>
                     <div style={{ fontSize: 20, marginBottom: 4 }}>{icon}</div>
-                    <div style={{ fontSize: 10, color: "#5B6B82", fontWeight: 600, marginBottom: 2 }}>{label}</div>
+                    <div style={{ fontSize: 12, color: "#5B6B82", fontWeight: 600, marginBottom: 2 }}>{label}</div>
                     <div style={{ fontSize: 14, fontWeight: 800, color: "#0F172A" }}>{value}</div>
                   </div>
                 ))}
@@ -1471,10 +1479,10 @@ function MockExamWorkspace({
 
               {/* Module distribution */}
               {Object.keys(moduleTargets).length > 0 && <div style={{ background: "#F8FAFC", borderRadius: 12, padding: "14px 16px", marginBottom: 28, textAlign: "left" }}>
-                <div style={{ fontSize: 11, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.08em", marginBottom: 10 }}>{t("mock.intro.distribution")}</div>
+                <div style={{ fontSize: 12, fontWeight: 700, color: "#5B6B82", letterSpacing: "0.08em", marginBottom: 10 }}>{t("mock.intro.distribution")}</div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                   {Object.entries(moduleTargets).map(([mod, n]) => (
-                    <span key={mod} style={{ padding: "3px 8px", borderRadius: 20, background: moduleColors[mod]?.bg ?? "#E0F2FE", color: moduleColors[mod]?.color ?? accentColor, fontSize: 10, fontWeight: 600 }}>
+                    <span key={mod} style={{ padding: "3px 8px", borderRadius: 20, background: moduleColors[mod]?.bg ?? "#E0F2FE", color: moduleColors[mod]?.color ?? accentColor, fontSize: 12, fontWeight: 600 }}>
                       {mod}: {n}
                     </span>
                   ))}
@@ -1539,6 +1547,7 @@ function MockExamWorkspace({
     return (
       <div className="study-mock-workspace learning-redesign" style={{ minHeight: "100vh" }}>
         <SiteNav currentPath={currentPath} />
+        <h1 className="sr-only">{title}</h1>
         <div style={{ maxWidth: 700, margin: "0 auto", padding: "32px 20px 80px" }}>
             {!!scoredResult?.unavailableCount && <p role="status" className="mb-3 rounded bg-amber-50 p-3 text-amber-900">
               {weighted ? `${scoredResult.unavailableCount} points are unavailable. The exam remains out of ${scoredTotal} points.`
@@ -1584,18 +1593,19 @@ function MockExamWorkspace({
               <button
                 disabled={startMock.isPending || saveStatus === "saving" || (saveStatus === "error" && !saveError.includes("expired"))}
                 onClick={() => { resultSavedRef.current = false; startExam(); }}
-                style={{ padding: "12px 28px", borderRadius: 10, background: "rgba(255,255,255,0.2)", color: "#fff", border: "2px solid rgba(255,255,255,0.4)", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}
+                style={{ padding: "12px 28px", borderRadius: 10, background: "transparent", color: "#fff", border: "2px solid #fff", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}
               >
                 {t("mock.results.retake")}
               </button>
               <button
                 onClick={() => setShowReview(v => !v)}
-                style={{ padding: "12px 28px", borderRadius: 10, background: "rgba(255,255,255,0.15)", color: "#fff", border: "2px solid rgba(255,255,255,0.3)", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}
+                // The useful next step, so it is the one solid button on the coloured card.
+                style={{ padding: "12px 28px", borderRadius: 10, background: "#fff", color: "#0F172A", border: "2px solid #fff", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}
               >
                 {showReview ? t("mock.results.hideAnswers") : t("mock.results.reviewAnswers")}
               </button>
               <Link href={practicePath}>
-                <button style={{ padding: "12px 28px", borderRadius: 10, background: "rgba(255,255,255,0.1)", color: "#fff", border: "2px solid rgba(255,255,255,0.25)", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
+                <button style={{ padding: "12px 28px", borderRadius: 10, background: "transparent", color: "#fff", border: "2px solid #fff", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}>
                   {t("mock.results.practiceMode")}
                 </button>
               </Link>
@@ -1619,7 +1629,7 @@ function MockExamWorkspace({
             ].map(({ label, value, color, bg }) => (
               <div key={label} style={{ background: bg, borderRadius: 14, padding: "16px 12px", textAlign: "center" }}>
                 <div style={{ fontSize: 28, fontWeight: 900, color }}>{value}</div>
-                <div style={{ fontSize: 11, color, fontWeight: 600 }}>{label}</div>
+                <div style={{ fontSize: 12, color, fontWeight: 600 }}>{label}</div>
               </div>
             ))}
           </div>
@@ -1754,6 +1764,7 @@ function MockExamWorkspace({
   return (
     <div className="study-mock-workspace learning-redesign" style={{ minHeight: "100vh" }}>
       <SiteNav currentPath={currentPath} />
+      <h1 className="sr-only">{title}</h1>
       {/* Sticky header */}
       <div className="mes-active-bar" style={{ position: "sticky", top: 0, zIndex: 100, background: "#fff", borderBottom: "1px solid #E2E8F0", padding: "10px 20px" }}>
         <div className="mes-active-header" style={{ maxWidth: 1100, margin: "0 auto", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
@@ -1805,10 +1816,10 @@ function MockExamWorkspace({
         {/* Mobile-only progress bar — hidden on desktop where the navigator sidebar is visible */}
         <div className="mes-mobile-progress" style={{ maxWidth: 1100, margin: "6px auto 0", display: "none" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 4 }}>
-            <span style={{ fontSize: 11, fontWeight: 600, color: "#5B6B82" }}>
+            <span style={{ fontSize: 12, fontWeight: 600, color: "#5B6B82" }}>
               {t("mock.active.answeredOfTotal", { answered, total: questions.length })}
             </span>
-            <span style={{ fontSize: 11, fontWeight: 600, color: flagged.length > 0 ? "#92400E" : "#5B6B82" }}>
+            <span style={{ fontSize: 12, fontWeight: 600, color: flagged.length > 0 ? "#92400E" : "#5B6B82" }}>
               {flagged.length > 0 ? t("mock.active.flaggedCount", { count: flagged.length }) : t("mock.active.questionOfTotal", { current: currentIdx + 1, total: questions.length })}
             </span>
           </div>
@@ -1825,14 +1836,6 @@ function MockExamWorkspace({
         </div>
       </div>
 
-      {transferable && !previewSession && !legacyDraft && !legacyAnonymousSession && (
-        <div className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-between gap-2 px-5 pt-3 text-sm text-slate-600">
-          <span>{locale === "fr" ? "Le temps continue pendant le transfert." : "Your exam timer keeps running during a transfer."}</span>
-          <button type="button" className="rounded-lg border bg-white px-3 py-2 font-semibold text-blue-800 disabled:opacity-60"
-            disabled={!!moving || timeLeft <= 30} onClick={() => void saveAndSwitch()}>
-            {locale === "fr" ? "Enregistrer et changer d’appareil" : "Save and switch device"}
-          </button>
-        </div>)}
       {gradeChoice("active")}
       {lengthSwitch(true)}
       {activitySaveError && <p role="status" style={{ maxWidth: 1100, margin: "12px auto", padding: "0 20px", color: "#92400E", fontSize: 12 }}>
@@ -1842,7 +1845,7 @@ function MockExamWorkspace({
         {/* Question card */}
         <div ref={questionCardRef} className="mes-question-card" style={{ background: "#fff", borderRadius: 16, padding: "28px 28px 24px", boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
           {/* Module badge */}
-          <div style={{ display: "inline-block", padding: "3px 10px", borderRadius: 20, background: moduleColors[currentQ.module]?.bg ?? "#E0F2FE", color: moduleColors[currentQ.module]?.color ?? accentColor, fontSize: 11, fontWeight: 700, marginBottom: 16 }}>
+          <div style={{ display: "inline-block", padding: "3px 10px", borderRadius: 20, background: moduleColors[currentQ.module]?.bg ?? "#E0F2FE", color: moduleColors[currentQ.module]?.color ?? accentColor, fontSize: 12, fontWeight: 700, marginBottom: 16 }}>
             {currentQ.module}{weighted && " · " + pointsLabel(currentIdx)}
           </div>
           {/* Question text */}
@@ -1953,7 +1956,7 @@ function MockExamWorkspace({
                     border: isCurrent ? `2px solid ${accentColor}` : "1px solid #E2E8F0",
                     background: isCurrent ? `${accentColor}18` : isFlaggedQ ? "#FEF9C3" : isAnswered ? "#DCFCE7" : "#F8FAFC",
                     color: isCurrent ? accentColor : isFlaggedQ ? "#A16207" : isAnswered ? "#15803D" : "#5B6B82",
-                    fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: "inherit",
+                    fontSize: 12, fontWeight: 700, cursor: "pointer", fontFamily: "inherit",
                   }}
                 >
                   {i + 1}
@@ -1969,7 +1972,7 @@ function MockExamWorkspace({
             ].map(({ color, textColor, label }) => (
               <div key={label} style={{ display: "flex", alignItems: "center", gap: 6 }}>
                 <div style={{ width: 12, height: 12, borderRadius: 3, background: color, border: "1px solid #E2E8F0" }} />
-                <span style={{ fontSize: 10, color: textColor, fontWeight: 600 }}>{label}</span>
+                <span style={{ fontSize: 12, color: textColor, fontWeight: 600 }}>{label}</span>
               </div>
             ))}
           </div>
@@ -1981,6 +1984,17 @@ function MockExamWorkspace({
           </button>
         </details>
       </div>
+
+      {/* A tool for the learner who moves to another device mid-exam. It sits under the
+          question, in the space the grid leaves at the foot of the page, out of the reading path. */}
+      {transferable && !previewSession && !legacyDraft && !legacyAnonymousSession && (
+        <div className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-between gap-2 px-5 pb-10 text-sm text-slate-600" style={{ marginTop: -56 }}>
+          <span>{locale === "fr" ? "Le temps continue pendant le transfert." : "Your exam timer keeps running during a transfer."}</span>
+          <button type="button" className="rounded-lg border bg-white px-3 py-2 font-semibold text-blue-800 disabled:opacity-60" style={{ minHeight: 44 }}
+            disabled={!!moving || timeLeft <= 30} onClick={() => void saveAndSwitch()}>
+            {locale === "fr" ? "Enregistrer et changer d’appareil" : "Save and switch device"}
+          </button>
+        </div>)}
 
       {showPreviewGate && (
         <QuizGate

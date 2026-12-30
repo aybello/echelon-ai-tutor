@@ -3,7 +3,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { ALL_PRODUCTS, PRODUCT_STUDY_PATHS } from "@shared/products";
+import { ALL_PRODUCTS, PRODUCT_STUDY_PATHS, formatProductPrice } from "@shared/products";
 import { buildPricingHref } from "@shared/funnelNavigation";
 import { usCourseFit } from "@/components/USCourseFit";
 import { matchedUSCourses, US_STATE_CONFIGS, usCatalogueCourses, sharedUSCourses } from "@shared/usExamRouting";
@@ -120,7 +120,7 @@ describe("explicit US study context on existing individual pricing", () => {
     expect(render()).toContain("Buy course pass · US$129");
     setSearch("product=wpi-class3-water&state=WA");
     const html = render();
-    expect(html).toContain("Study context: Washington");
+    expect(html).toContain("Your state: Washington");
     expect(html).toContain("Buy course pass · US$179");
     expect(html).toContain('href="/wpi-class3-water?country=US&amp;state=WA"');
     for (const query of ["province=ON", "province=BC&product=wpi-class3-water", "product=class1-water"]) {
@@ -152,10 +152,10 @@ describe("explicit US study context on existing individual pricing", () => {
     setSearch(`product=wpi-class3-water&country=US&state=${identity.code}`);
     const html = render();
     expect(html).toContain("US exam preparation");
-    expect(html).toContain(`Study context: ${identity.name}`);
+    expect(html).toContain(`Your state: ${identity.name}`);
     expect(html).toContain("standardized exam content, not for any one state");
     expect(html).toContain("Confirm your local exam, stream, class, edition, and eligibility");
-    expect(html).toContain("State context does not confirm exam fit");
+    expect(html).toContain("Choosing a state does not confirm that a course fits your exam");
     expect(html).not.toContain("Canadian dollars (CAD)");
     for (const label of ["Select Your Province", "British Columbia", "EOCP", "BC / AB / SK / MB", "Canada-specific", "Prices in USD"]) expect(html).not.toContain(label);
     expect(html).toContain('<option value="wpi-class3-water" selected="">');
@@ -188,7 +188,7 @@ describe("explicit US study context on existing individual pricing", () => {
     expect(canadian).toMatch(new RegExp(`<option value="${key}" selected="">[^<]+CA\\$149</option>`));
     expect(canadian).toContain("Get WPI Class I");
     expect(canadian).toContain(`href="/${key}?province=BC"`);
-    expect(canadian).not.toContain("Study context: New York");
+    expect(canadian).not.toContain("Your state: New York");
     expect(canadian).not.toContain("View this WPI pass on our Canadian site");
   });
 
@@ -214,7 +214,7 @@ describe("explicit US study context on existing individual pricing", () => {
     expect(html).toContain(`Buy course pass · US$${[0, 79, 129, 179, 229][tier]}`);
     expect(html).not.toContain("CA$");
     expect(html).toContain(`href="${PRODUCT_STUDY_PATHS[product.key].quizPath}?country=US&amp;state=NY"`);
-    expect(html).toContain("Study context: New York");
+    expect(html).toContain("Your state: New York");
     for (const label of ["British Columbia", "EOCP", "BC / AB / SK / MB"]) expect(html).not.toContain(label);
   });
 
@@ -222,15 +222,15 @@ describe("explicit US study context on existing individual pricing", () => {
     setSearch(`product=wpi-class3-water&country=US&state=${invalid}`);
     const html = render();
     expect(html).toContain("State not recognized. No state exam match is confirmed");
-    expect(html).toContain("US study context: no valid state selected");
+    expect(html).toContain("No state selected");
     expect(html).toContain('href="/wpi-class3-water?country=US"');
-    expect(html).not.toContain("Study context: Washington");
+    expect(html).not.toContain("Your state: Washington");
   });
 
   it("accepts optional state without asserting any local exam match", () => {
     setSearch("product=wpi-class3-water&country=US");
     const html = render();
-    expect(html).toContain("US study context: no valid state selected");
+    expect(html).toContain("No state selected");
     expect(html).not.toContain("State not recognized");
     expect(html).toContain('href="/wpi-class3-water?country=US"');
   });
@@ -244,7 +244,7 @@ describe("explicit US study context on existing individual pricing", () => {
       expect(html).toContain(`<option value="${product.key}" selected="">`);
       expect(html).toContain(product.key === "wpi-class3-water" ? "Buy course pass · US$179" : "Buy course pass · US$129");
       expect(html).not.toContain("CA$");
-      expect(html).toContain("Study context: Washington");
+      expect(html).toContain("Your state: Washington");
       expect(html).toContain(`href="${PRODUCT_STUDY_PATHS[product.key].quizPath}?country=US&amp;state=WA"`);
     }
     expect(pricingSource).toContain("navigate(buildPricingHref(e.target.value, selectedProvince, searchString))");
@@ -266,7 +266,7 @@ describe("explicit US study context on existing individual pricing", () => {
     setSearch(search);
     const html = render();
     expect(html).toContain("Select Your Province");
-    expect(html).not.toContain("Study context: Washington");
+    expect(html).not.toContain("Your state: Washington");
     expect(html).not.toContain("US exam preparation");
   });
 
@@ -287,4 +287,57 @@ it("shows the local credential for the selected state and WPI class at purchase"
   expect(html).toContain('<option value="wpi-class4-wastewater" selected="">Class 1 · ');
   setSearch("product=wpi-class4-wastewater&country=US&state=CA");
   expect(render()).not.toContain("California · Class 1");
+});
+
+describe("price list shown as soon as the page opens", () => {
+  const priceList = (html: string) => html.split('class="pricing-price-list"')[1].split("</section>")[0];
+  const price = (key: string) => formatProductPrice(ALL_PRODUCTS.find(product => product.key === key)!);
+
+  it("shows every Ontario price before a course is chosen", () => {
+    setSearch("province=ON");
+    const html = render();
+    const list = priceList(html);
+    expect(list).toContain("Prices for Ontario");
+    for (const key of ["oit", "class1-water", "class2-water", "class3-water", "class4-water", "wqa"]) expect(list).toContain(price(key));
+    expect(list).toContain("CA$49");
+    expect(list).not.toContain("US$");
+    expect(list.match(/<li>/g)!.length).toBeLessThan(list.match(/<button /g)!.length);
+    expect(html.indexOf('class="pricing-price-list"')).toBeLessThan(html.indexOf("Who is buying access?"));
+    expect(html).toContain('<option value="" selected="">');
+  });
+
+  it("marks the chosen course and keeps the same price on its card", () => {
+    setSearch("province=ON&product=class1-water");
+    const html = render();
+    expect(priceList(html)).toMatch(/<button type="button" aria-pressed="true">[^<]*Class 1 Water<\/button>/);
+    expect(html).toContain('<option value="class1-water" selected="">');
+  });
+
+  it("lists only courses open for purchase once availability is known, and prices while it loads", () => {
+    setSearch("province=ON");
+    state.products = [{ key: "class1-water", questionCount: 400 }];
+    const open = priceList(render());
+    expect(open).toContain(price("class1-water"));
+    expect(open).not.toContain(price("oit"));
+    expect(open.match(/<button /g)).toHaveLength(1);
+    state.ready = false;
+    const loading = priceList(render());
+    expect(loading).toContain(price("oit"));
+    expect(loading).toContain(price("class4-water"));
+    state.ready = true;
+    state.products = [];
+    expect(priceList(render())).toContain("No course is currently open for purchase");
+  });
+
+  it("shows US prices first, in US dollars, with the way to state courses", () => {
+    setSearch("country=US&state=TX");
+    const html = render();
+    const list = priceList(html);
+    expect(list).toContain("Prices for courses shared across states");
+    expect(list).toContain("US$79");
+    expect(list).toContain("US$129");
+    expect(list).not.toContain("CA$");
+    expect(list).toContain('href="/us/courses?state=TX#course-prices"');
+    expect(html.indexOf('class="pricing-price-list"')).toBeLessThan(html.indexOf("Your state: Texas"));
+  });
 });

@@ -60,6 +60,10 @@ it.each(["with", "without"])("keeps one accessible main through Suspense resolvi
         import { StrictMode, Suspense, lazy, useState } from "react";
         import { createRoot } from "react-dom/client";
         import RouteLandmark from "./client/src/components/RouteLandmark";
+        // This page has no practice address, so the loader shows its plain form.
+        const practiceCourseAt = () => undefined;
+        const QuestionOutline = () => null;
+        const tr = english => english;
         ${pageLoader}
         function ResolvedPage() {
           return ${landmarkOwnership === "with"

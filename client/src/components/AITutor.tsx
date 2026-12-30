@@ -256,20 +256,20 @@ function TutorDrawer({ question, userAnswer, history, patternMode, onClose, exam
               <TutorGuideMark mode={patternMode ? 'analysis' : 'tutor'} size={20} color='#fff' />
             </div>
             <div><div style={{ fontSize: 13, fontWeight: 700 }}>{patternMode ? t('tutor.patternTitle') : t('tutor.title')}</div>
-              <div style={{ fontSize: 10, opacity: 0.8 }}>{patternMode ? t('tutor.patternSubtitle') : t('tutor.subtitle')}</div></div>
+              <div style={{ fontSize: 12, opacity: 0.8 }}>{patternMode ? t('tutor.patternSubtitle') : t('tutor.subtitle')}</div></div>
           </div>
           <button type='button' aria-label={t('tutor.closeLabel')} onClick={handleClose}
             style={{ background: 'rgba(255,255,255,0.15)', border: '1px solid rgba(255,255,255,0.38)', color: '#fff', minWidth: 78, height: 30, borderRadius: 8, cursor: 'pointer', fontSize: 12, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'inherit' }}>{t('tutor.close')}</button>
         </div>
-        {patternMode && <div style={{ background: 'rgba(255,255,255,0.15)', borderRadius: 8, padding: '8px 12px', fontSize: 11 }}>{t('tutor.patternBanner')}</div>}
+        {patternMode && <div style={{ background: 'rgba(255,255,255,0.15)', borderRadius: 8, padding: '8px 12px', fontSize: 12 }}>{t('tutor.patternBanner')}</div>}
       </div>
 
       {!patternMode && question && (
         <div className='ai-tutor-context' style={{ padding: '12px 18px', background: '#F8FAFC', borderBottom: '1px solid #E5E7EB', flexShrink: 0 }}>
-          <div style={{ fontSize: 11, fontWeight: 700, color: '#5B6B82', letterSpacing: '0.1em', marginBottom: 3 }}>{t('tutor.currentQuestion')}</div>
-          <div style={{ fontSize: 11, fontWeight: 600, color: '#0F172A', lineHeight: 1.4 }}>{question.module}{(question as any).difficulty ? ` — ${(question as any).difficulty}` : ''}</div>
-          {(question as any).formula && <div style={{ fontFamily: "'JetBrains Mono', 'Fira Code', 'Courier New', monospace", fontSize: 11, color: '#1D4ED8', fontWeight: 700, background: '#EFF6FF', padding: '4px 8px', borderRadius: 6, marginTop: 4 }}>{(question as any).formula}</div>}
-          {(question as any).isCalc && <div style={{ fontSize: 10, marginTop: 6, color: '#475569' }}>{t('tutor.calcHint')}</div>}
+          <div style={{ fontSize: 12, fontWeight: 700, color: '#5B6B82', letterSpacing: '0.1em', marginBottom: 3 }}>{t('tutor.currentQuestion')}</div>
+          <div style={{ fontSize: 12, fontWeight: 600, color: '#0F172A', lineHeight: 1.4 }}>{question.module}{(question as any).difficulty ? ` — ${(question as any).difficulty}` : ''}</div>
+          {(question as any).formula && <div style={{ fontFamily: "'JetBrains Mono', 'Fira Code', 'Courier New', monospace", fontSize: 12, color: '#1D4ED8', fontWeight: 700, background: '#EFF6FF', padding: '4px 8px', borderRadius: 6, marginTop: 4 }}>{(question as any).formula}</div>}
+          {(question as any).isCalc && <div style={{ fontSize: 12, marginTop: 6, color: '#475569' }}>{t('tutor.calcHint')}</div>}
         </div>
       )}
       <div className='ai-tutor-messages' role='log' tabIndex={0} aria-label={t('tutor.conversationLabel')} ref={chatRef}
@@ -287,10 +287,10 @@ function TutorDrawer({ question, userAnswer, history, patternMode, onClose, exam
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   <span style={{ color: '#DC2626', fontWeight: 600 }}>⚠️ {m.content}</span>
                   {!adapter && isTutorPurchasePrompt(m.content) ? (
-                    <a href='/pricing' style={{ padding: '6px 12px', borderRadius: 8, background: '#1D4ED8', color: '#fff', fontWeight: 700, alignSelf: 'flex-start', fontSize: 11, textDecoration: 'none', fontFamily: 'inherit' }}>{t('tutor.unlockFullAccess')}</a>
+                    <a href='/pricing' style={{ padding: '6px 12px', borderRadius: 8, background: '#1D4ED8', color: '#fff', fontWeight: 700, alignSelf: 'flex-start', fontSize: 12, textDecoration: 'none', fontFamily: 'inherit' }}>{t('tutor.unlockFullAccess')}</a>
                   ) : exhausted || isTutorAllowanceMessage(m.content) ? null : lastUserMsg && i === messages.length - 1 ? (
                     <button type='button' onClick={() => { void sendMessage(lastUserMsg, messages, true); }}
-                      style={{ padding: '6px 12px', borderRadius: 8, background: '#1D4ED8', color: '#fff', fontSize: 11, border: 'none', cursor: 'pointer', alignSelf: 'flex-start', fontFamily: 'inherit', fontWeight: 700 }}>{t('tutor.retry')}</button>
+                      style={{ padding: '6px 12px', borderRadius: 8, background: '#1D4ED8', color: '#fff', fontSize: 12, border: 'none', cursor: 'pointer', alignSelf: 'flex-start', fontFamily: 'inherit', fontWeight: 700 }}>{t('tutor.retry')}</button>
                   ) : null}
                 </div>
               ) : m.role === 'assistant' ? <TutorAssistantMessage content={m.content} /> : <span style={{ whiteSpace: 'pre-wrap' }}>{m.content}</span>}
@@ -305,16 +305,16 @@ function TutorDrawer({ question, userAnswer, history, patternMode, onClose, exam
         </div>}
       </div>
       <div className='ai-tutor-prompts' style={{ padding: '10px 16px', borderTop: '1px solid #F1F5F9', flexShrink: 0 }}>
-        <div style={{ fontSize: 11, fontWeight: 700, color: '#5B6B82', marginBottom: 6 }}>{t("tutor.quickPromptsHeading")}</div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>{QUICK.map(q => (
+        <div style={{ fontSize: 12, fontWeight: 700, color: '#5B6B82', marginBottom: 6 }}>{t("tutor.quickPromptsHeading")}</div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>{QUICK.map(q => (
           <button key={q} type='button' onClick={() => sendMessage(q)} disabled={unavailable}
-            style={{ padding: '5px 10px', borderRadius: 20, border: '1px solid #E5E7EB', background: '#F8FAFC', color: '#374151', fontSize: 10, fontWeight: 500, cursor: unavailable ? 'not-allowed' : 'pointer', opacity: unavailable ? 0.5 : 1, fontFamily: 'inherit', transition: 'all 0.15s' }}>{q}</button>
+            style={{ minHeight: 36, padding: '7px 12px', borderRadius: 20, border: '1px solid #CBD5E1', background: '#F8FAFC', color: '#1F2937', fontSize: 13, fontWeight: 500, cursor: unavailable ? 'not-allowed' : 'pointer', opacity: unavailable ? 0.5 : 1, fontFamily: 'inherit', transition: 'all 0.15s' }}>{q}</button>
         ))}</div>
       </div>
       {draftError && <p role='alert' style={{ margin: 0, padding: '8px 16px', color: '#B91C1C', fontSize: 12 }}>{draftError}</p>}
       <div className='ai-tutor-composer' style={{ padding: '12px 16px', borderTop: '1px solid #E5E7EB', display: 'flex', gap: 8, flexShrink: 0 }}>
         <input autoFocus={covering} value={input} onChange={e => { setInput(e.target.value); setDraftError(null); }} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) sendMessage(input); }} aria-label={t('tutor.askLabel')} placeholder={t('tutor.askPlaceholder')} disabled={unavailable}
-          style={{ flex: 1, padding: '10px 14px', borderRadius: 10, border: '1px solid #E5E7EB', fontSize: 12, outline: 'none', background: '#F8FAFC', color: '#0F172A', fontFamily: 'inherit' }} />
+          style={{ flex: 1, minWidth: 0, padding: '10px 14px', borderRadius: 10, border: '1px solid #CBD5E1', fontSize: 14, outline: 'none', background: '#F8FAFC', color: '#0F172A', fontFamily: 'inherit' }} />
         <button type='button' onClick={() => sendMessage(input)} disabled={unavailable || !input.trim()}
           style={{ padding: '10px 16px', borderRadius: 10, border: 'none', background: input.trim() && !unavailable ? '#1D4ED8' : '#E5E7EB', color: input.trim() && !unavailable ? '#fff' : '#94A3B8', fontSize: 12, fontWeight: 700, cursor: input.trim() && !unavailable ? 'pointer' : 'not-allowed', fontFamily: 'inherit', transition: 'all 0.15s' }}>{t('tutor.send')}</button>
       </div>

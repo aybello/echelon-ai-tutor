@@ -39,6 +39,9 @@ const qcAccessQuery = vi.hoisted(() => vi.fn(() => {
 vi.mock("@/lib/trpc", () => ({ trpc: {
   useUtils: () => ({ client: { stripe: { checkAccess: { query: qcAccessQuery } } } }),
   quiz: { getBankMeta: { useQuery: () => ({ data: { totalQuestions: 650 } }) } },
+  auth: { me: { useQuery: () => ({ data: null }) } },
+  dashboardAuth: { me: { useQuery: () => ({ data: null }) } },
+  access: { myPassTerms: { useQuery: () => ({ data: undefined }) } },
   stripe: {
     getCommercialAvailability: { useQuery: () => ({ data: state.catalogue }) },
     createCheckoutSession: { useMutation: () => ({ mutate: vi.fn(), isPending: false }) },
@@ -58,7 +61,7 @@ vi.mock("@/hooks/useQuestionBank", () => ({
 }));
 vi.mock("@/components/MockExamShell", () => ({ default: (props: any) => {
   state.mockProps = props;
-  return createElement("section", null, createElement("h1", null, props.title), props.infoLine);
+  return createElement("section", null, createElement("h1", null, props.title), props.introNotice, props.infoLine);
 } }));
 vi.mock("@/components/FlashcardShell", () => ({ default: (props: any) => {
   state.flashcardProps = props;

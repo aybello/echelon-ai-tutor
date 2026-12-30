@@ -1076,6 +1076,11 @@ it("transfers question position, marks and remaining time to an empty browser se
     await page.getByRole("button",{name:/Bravo/}).click();
     await page.getByRole("button",{name:"Next →"}).click();
     await page.getByRole("button",{name:/Flag/i}).first().click();
+    // The device switch is a tool under the question. It used to sit above every question.
+    expect(await page.evaluate(() => {
+      const named = (name: string) => Array.from(document.querySelectorAll("button")).find(button => button.textContent!.trim() === name)!;
+      return Boolean(named("Next →").compareDocumentPosition(named("Save and switch device")) & Node.DOCUMENT_POSITION_FOLLOWING);
+    })).toBe(true);
     await page.getByRole("button",{name:"Save and switch device"}).click();
     await page.getByText(/Saved. Open this same exam/).waitFor();
     await page.evaluate(()=>sessionStorage.clear());

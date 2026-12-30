@@ -25,6 +25,7 @@ vi.mock("react", async importOriginal => ({
       state.slots[index] = typeof value === "function" ? value(state.slots[index]) : value;
     }];
   },
+  useMemo: (read: () => unknown) => read(),
   useEffect: vi.fn(), useLayoutEffect: vi.fn(), useRef: (initial: unknown) => ({ current: initial }),
 }));
 // This direct-invocation harness mocks React hooks. Language reactivity is tested
@@ -56,11 +57,18 @@ vi.mock("@/lib/googleAds", () => ({ adsMeasurement: () => null }));
 vi.mock("../../../server/_core/env", () => ({ ENV: { isProduction: false } }));
 vi.mock("../../../server/_core/access", () => ({ normalizeEmail: (email: string) => email.trim().toLowerCase() }));
 vi.mock("@/lib/trpc", () => ({
-  trpc: new Proxy({}, { get: (_target, namespace) => new Proxy({}, { get: (_target, procedure) => ({
+  trpc: new Proxy({}, { get: (_target, namespace) => namespace === "useUtils"
+    ? () => ({ auth: { me: { invalidate: vi.fn() } }, dashboardAuth: { me: { invalidate: vi.fn() } } })
+    : new Proxy({}, { get: (_target, procedure) => ({
     useQuery: () => {
       let data: unknown;
-      if (namespace === "dashboardAuth") data = { email: state.otp };
-      if (namespace === "access") data = { isManager: state.manager, accessibleCourses: state.courses.map(courseKey => ({ courseKey })), purchasedProductKeys: state.courses };
+      if (namespace === "auth" && procedure === "me") data = state.oauth ? { id: 1 } : null;
+      if (namespace === "dashboardAuth") data = state.otp ? { email: state.otp } : null;
+      if (namespace === "access" && procedure === "myPassTerms" && (state.oauth || state.otp)) data = {
+        learner: state.oauth ? "user:1" : `email:${state.otp}`,
+        passes: [], openCourses: state.courses, sharedCourses: [],
+      };
+      if (namespace === "access" && procedure === "auditMyEntitlements") data = { isManager: state.manager, accessibleCourses: state.courses.map(courseKey => ({ courseKey })), purchasedProductKeys: state.courses };
       if (namespace === "stripe" && procedure === "getMyPurchases") data = { purchases: [], unlockedExamTypes: state.courses };
       if (namespace === "stripe" && procedure === "operatorReceipts") data = [{
         id: 1, course: "Archived practice pass", createdAt: new Date("2025-06-01"), status: "paid", amount: 4900, currency: "cad",

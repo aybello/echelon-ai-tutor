@@ -102,7 +102,7 @@
   .pump-preview__inspector, .tutor-example { padding: 14px 16px 7px; }
   .pump-preview__row { position: relative; display: block; }
   .pump-preview__row strong { display: block; padding-right: 96px; font-size: 18px; }
-  .pump-preview__counter { display: block; margin: 4px 0 0; font-size: 11px; }
+  .pump-preview__counter { display: block; margin: 4px 0 0; font-size: 12px; }
   .pump-preview__step { position: absolute; top: 0; right: 0; }
   .pump-preview__row p { font-size: 15px; }
   .tutor-example p { font-size: 15px; padding: 12px; }

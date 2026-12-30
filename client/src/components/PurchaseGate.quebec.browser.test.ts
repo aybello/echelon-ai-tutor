@@ -14,7 +14,7 @@ beforeAll(async () => {
     "@/lib/anonymousAnalytics": "export const getAnonymousAnalyticsId=()=>undefined;",
     "@/lib/marketingAnalytics": "export const getMarketingAttribution=()=>({});",
     "@/lib/trpc": `import {useMutation} from '@tanstack/react-query';
-      export const trpc={useUtils:()=>({client:{stripe:{checkAccess:{query:async input=>{window.calls.push({input,options:{enabled:true}});if(window.pending)return new Promise(()=>{});if(window.incomplete)return {hasAccess:true};return {hasAccess:window.allowed,recoveryOwner:window.allowed?'a'.repeat(64):undefined};}}}}}),quiz:{getBankMeta:{useQuery:()=>({data:{totalQuestions:250}})}},stripe:{createCheckoutSession:{useMutation:options=>useMutation({...options,mutationFn:input=>{window.checkouts.push(input);return new Promise((resolve,reject)=>{window.finishCheckout=()=>resolve({url:window.checkoutUrl||'https://checkout.echelon.test/synthetic'});window.failCheckout=()=>reject(Object.assign(new Error('synthetic'),{data:{code:'CONFLICT'}}));});}})},checkAccess:{useQuery:(input,options)=>{return {data:options.enabled?{hasAccess:window.allowed}:undefined,isLoading:window.pending};}}}};`,
+      export const trpc={useUtils:()=>({client:{stripe:{checkAccess:{query:async input=>{window.calls.push({input,options:{enabled:true}});if(window.pending)return new Promise(()=>{});if(window.incomplete)return {hasAccess:true};return {hasAccess:window.allowed,recoveryOwner:window.allowed?'a'.repeat(64):undefined};}}}}}),quiz:{getBankMeta:{useQuery:()=>({data:{totalQuestions:250}})}},auth:{me:{useQuery:()=>({data:null})}},dashboardAuth:{me:{useQuery:()=>({data:window.signedInEmail?{email:window.signedInEmail}:null})}},access:{myPassTerms:{useQuery:(input,options)=>{if(options.enabled)window.passTermCalls=(window.passTermCalls||0)+1;return {data:options.enabled?{learner:'email:'+window.signedInEmail,passes:window.passTerms||[],openCourses:[],sharedCourses:[]}:undefined};}}},stripe:{createCheckoutSession:{useMutation:options=>useMutation({...options,mutationFn:input=>{window.checkouts.push(input);return new Promise((resolve,reject)=>{window.finishCheckout=()=>resolve({url:window.checkoutUrl||'https://checkout.echelon.test/synthetic'});window.failCheckout=()=>reject(Object.assign(new Error('synthetic'),{data:{code:'CONFLICT'}}));});}})},checkAccess:{useQuery:(input,options)=>{return {data:options.enabled?{hasAccess:window.allowed}:undefined,isLoading:window.pending};}}}};`,
   };
   // Exercise the actual shipped React behavior without injecting development
   // diagnostics and a multi-megabyte unminified bundle into every isolated page.
@@ -455,4 +455,118 @@ describe("Quebec token-only paid gate", () => {
       } finally { await page.close(); }
     });
   }
+});
+
+describe("what the gate tells a learner", () => {
+  const blank = (page: import("@playwright/test").Page) => page.route("**/*", route => route.request().isNavigationRequest()
+    ? route.fulfill({ contentType: "text/html", body: '<!doctype html><div id="root"></div>' }) : route.abort());
+  const ended = [{ productKey: "mi-wastewater-treatment", endsAt: "2026-06-15T16:00:00.000Z", state: "ended" }];
+
+  it("offers a visitor the pass, a way to restore a purchase, and never asks for pass dates", async () => {
+    const page = await browser.newPage();
+    await blank(page);
+    try {
+      await page.goto("https://paid-gate.echelon.test/us");
+      await page.evaluate(() => Object.assign(window, { course: "mi-wastewater-treatment", allowed: false, calls: [], checkouts: [] }));
+      await page.addScriptTag({ content: script });
+      const gate = page.getByRole("dialog", { name: /^Unlock / });
+      await gate.waitFor({ timeout: 4000 });
+      expect(await gate.getByRole("button", { name: /^Buy 12-Month Exam Pass - US\$\d+ →$/ }).count()).toBe(1);
+      expect(await gate.getByRole("link", { name: "Already bought this course? Sign in →" }).count()).toBe(1);
+      expect(await gate.getByRole("link", { name: /Log in|Restore/ }).count()).toBe(0);
+      expect(await gate.getByText("Signed in as").count()).toBe(0);
+      expect(await page.evaluate(() => (window as any).passTermCalls ?? 0)).toBe(0);
+    } finally { await page.close(); }
+  });
+
+  it("tells a signed-in learner that the pass ended, when, and how to renew", async () => {
+    const page = await browser.newPage({ timezoneId: "America/Toronto" });
+    await blank(page);
+    try {
+      await page.goto("https://paid-gate.echelon.test/us");
+      await page.evaluate(passTerms => Object.assign(window, {
+        course: "mi-wastewater-treatment", allowed: false, calls: [], checkouts: [],
+        signedInEmail: "learner@example.test", passTerms,
+      }), ended);
+      await page.addScriptTag({ content: script });
+      const gate = page.getByRole("dialog", { name: "Your pass has ended" });
+      await gate.waitFor({ timeout: 4000 });
+      const text = (await gate.textContent()) ?? "";
+      expect(text).toMatch(/Your pass for .+ ended on June 15, 2026\. Renew for US\$\d+ to open the full course for 12 more months\./);
+      expect(text).toContain("Signed in as learner@example.test.");
+      expect(text).not.toContain("Already bought this course?");
+      expect(await gate.getByRole("link", { name: "Bought with a different email?" }).getAttribute("href")).toBe("/account");
+      await gate.getByRole("button", { name: /^Renew 12-Month Exam Pass - US\$\d+ →$/ }).click();
+      await page.waitForFunction(() => (window as any).checkouts.length === 1);
+      expect(await page.evaluate(() => (window as any).checkouts[0].productKey)).toBe("mi-wastewater-treatment");
+    } finally { await page.close(); }
+  });
+
+  it("keeps the ordinary offer for a signed-in learner whose ended pass was for another course", async () => {
+    const page = await browser.newPage();
+    await blank(page);
+    try {
+      await page.goto("https://paid-gate.echelon.test/us");
+      await page.evaluate(() => Object.assign(window, {
+        course: "mi-wastewater-treatment", allowed: false, calls: [], checkouts: [], signedInEmail: "learner@example.test",
+        passTerms: [
+          { productKey: "pa-water-treatment", endsAt: "2026-06-15T16:00:00.000Z", state: "ended" },
+          { productKey: "mi-wastewater-treatment", endsAt: null, state: "active" },
+        ],
+      }));
+      await page.addScriptTag({ content: script });
+      const gate = page.getByRole("dialog", { name: /^Unlock / });
+      await gate.waitFor({ timeout: 4000 });
+      expect(await gate.getByRole("button", { name: /^Buy 12-Month Exam Pass/ }).count()).toBe(1);
+      expect(await gate.getByText("Signed in as").count()).toBe(1);
+      expect(await page.evaluate(() => (window as any).passTermCalls)).toBeGreaterThan(0);
+    } finally { await page.close(); }
+  });
+
+  it("leaves the Quebec gate in French and does not look up pass dates", async () => {
+    const page = await browser.newPage();
+    await blank(page);
+    try {
+      await page.goto("https://paid-gate.echelon.test/quebec/cartes/qc-opa");
+      await page.evaluate(() => {
+        Object.assign(window, {
+          course: "qc-opa", allowed: false, calls: [], checkouts: [], signedInEmail: "learner@example.test",
+          passTerms: [{ productKey: "qc-opa", endsAt: "2026-06-15T16:00:00.000Z", state: "ended" }],
+        });
+        localStorage.setItem("echelon_access_token", "synthetic-original");
+      });
+      await page.addScriptTag({ content: script });
+      const gate = page.getByRole("dialog", { name: /^Débloquer / });
+      await gate.waitFor({ timeout: 4000 });
+      expect(await gate.getByRole("button", { name: /Acheter le cours/ }).count()).toBe(1);
+      expect(await gate.getByRole("link", { name: "Déjà acheté? Connectez-vous →" }).count()).toBe(1);
+      expect(await gate.getByText("Signed in as").count()).toBe(0);
+      expect(await page.evaluate(() => (window as any).passTermCalls ?? 0)).toBe(0);
+    } finally { await page.close(); }
+  });
+
+  it("takes focus when it opens, closes with Escape, and ignores Escape while checkout is opening", async () => {
+    const page = await browser.newPage();
+    await blank(page);
+    try {
+      await page.goto("https://paid-gate.echelon.test/us");
+      await page.evaluate(() => {
+        Object.assign(window, { course: "mi-wastewater-treatment", allowed: false, calls: [], checkouts: [] });
+        history.pushState(null, "", "/us/study");
+      });
+      await page.addScriptTag({ content: script });
+      const gate = page.getByRole("dialog", { name: /^Unlock / });
+      await gate.waitFor({ timeout: 4000 });
+      expect(await gate.evaluate(node => node === document.activeElement)).toBe(true);
+      await gate.getByRole("button", { name: /^Buy 12-Month Exam Pass/ }).click();
+      await page.getByRole("button", { name: "Opening checkout…" }).waitFor();
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(150);
+      expect(new URL(page.url()).pathname).toBe("/us/study");
+      await page.evaluate(() => (window as any).failCheckout());
+      await gate.getByRole("button", { name: /^Buy 12-Month Exam Pass/ }).waitFor();
+      await page.keyboard.press("Escape");
+      await page.waitForURL("https://paid-gate.echelon.test/us");
+    } finally { await page.close(); }
+  });
 });

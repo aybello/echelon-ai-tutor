@@ -1,6 +1,7 @@
 import JobQualificationCheck from "@/components/JobQualificationCheck";
-import { jobsProvince } from "@/lib/jobQualifications";
+import { jobsQueryHref, readJobsQuery } from "@/lib/jobsSearchUrl";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useSearch } from "wouter";
 import SiteFooter from "@/components/SiteFooter";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Dialog, DialogClose, DialogOverlay, DialogPortal, DialogTitle } from "@/components/ui/dialog";
@@ -10,7 +11,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { tr, currentSiteLanguage, useT } from "@/lib/siteLanguage";
 import {
   AlertTriangle, ArrowRight, ArrowUpRight, Banknote, Building2, Calendar,
-  ChevronLeft, ChevronRight, Clock, ExternalLink, Globe, MapPin, Route,
+  ChevronLeft, ChevronRight, Clock, ExternalLink, Globe, Info, MapPin, Route,
   Search, SearchX, X,
 } from "lucide-react";
 import "./Careers.css";
@@ -237,12 +238,17 @@ function BoardStatus() {
   if (!stats.isStale) return lastCheck ? (
     <p className="jobs-checked">{t("Last checked", "Dernière vérification")} · {lastCheck}</p>
   ) : null;
+  // Say what happened and what to do about it. The listings below are still worth reading,
+  // so this is information, not an alarm.
+  const partial = stats.expectedSourceCount > 0 && stats.refreshedSourceCount < stats.expectedSourceCount;
   return (
-    <div className="jobs-notice" role="status">
-      <AlertTriangle />
+    <div className="jobs-notice jobs-notice-calm" role="status">
+      <Info />
       <div>
-        <strong>{t("Updates are incomplete.", "Mise à jour incomplète.")}</strong>{" "}
-        {t("Check availability on the employer’s site.", "Vérifiez la disponibilité sur le site de l’employeur.")}
+        {partial
+          ? t("Some employer sites could not be checked in the latest update.", "Certains sites d’employeurs n’ont pas pu être vérifiés lors de la dernière mise à jour.")
+          : t("These postings have not been checked in the last few hours.", "Ces offres n’ont pas été vérifiées au cours des dernières heures.")}{" "}
+        {t("Before you apply, confirm on the employer’s site that the job is still open.", "Avant de postuler, confirmez sur le site de l’employeur que le poste est toujours offert.")}
         <details>
           <summary>{t("Source status", "État des sources")}</summary>
           {stats.expectedSourceCount > 0 && <p>{t(
@@ -290,6 +296,21 @@ function JobResources({ province }: { province: Province }) {
 }
 
 const emptySearch = { keyword: "", location: "" };
+const PROVINCE_VALUES = PROVINCES.map(place => place.value);
+
+function readAddress() {
+  const query = readJobsQuery(typeof window === "undefined" ? "" : window.location.search, PROVINCE_VALUES);
+  return { ...query, province: query.province as Province };
+}
+
+/** A new search is a new step for Back. A correction replaces the current one. */
+function writeAddress(query: { keyword: string; location: string; province: Province; page: number }, mode: "push" | "replace" = "push") {
+  const { pathname, search, hash } = window.location;
+  const href = jobsQueryHref(pathname, search, query) + hash;
+  if (href === pathname + search + hash) return;
+  if (mode === "push") window.history.pushState(window.history.state, "", href);
+  else window.history.replaceState(window.history.state, "", href);
+}
 
 export default function Careers() {
   const t = useT();
@@ -302,13 +323,12 @@ export default function Careers() {
     keywords: "water operator jobs Canada, wastewater operator jobs, water treatment jobs, operator in training",
   });
 
-  const [province, setProvince] = useState<Province>(() => {
-    const requested = typeof window === "undefined" ? null : jobsProvince(window.location.search);
-    return PROVINCES.find(place => place.value === requested)?.value ?? null;
-  });
-  const [draft, setDraft] = useState(emptySearch);
-  const [search, setSearch] = useState(emptySearch);
-  const [page, setPage] = useState(1);
+  // The search lives in the page address: it can be bookmarked or shared, and Back returns to it.
+  const [initial] = useState(() => readAddress());
+  const [province, setProvince] = useState<Province>(initial.province);
+  const [draft, setDraft] = useState({ keyword: initial.keyword, location: initial.location });
+  const [search, setSearch] = useState({ keyword: initial.keyword, location: initial.location });
+  const [page, setPage] = useState(initial.page);
   const [selectedJob, setSelectedJob] = useState<Job | null>(null);
   const jobTriggerRef = useRef<HTMLButtonElement | null>(null);
   const resultsRef = useRef<HTMLHeadingElement>(null);
@@ -327,13 +347,33 @@ export default function Careers() {
   const scope = [search.keyword, search.location, province ? provinceName(province) : ""].filter(Boolean);
 
   useEffect(() => {
-    if (correctingPage && !isFetching) setPage(totalPages);
-  }, [correctingPage, isFetching, totalPages]);
+    if (!correctingPage || isFetching) return;
+    // An address can ask for a page that no longer exists. Correct it in place, not as a new step.
+    setPage(totalPages);
+    writeAddress({ ...search, province, page: totalPages }, "replace");
+  }, [correctingPage, isFetching, totalPages, search, province]);
+
+  // The address decides what is on screen. Back, Forward and links to another
+  // search all land here, and a posting opened from the previous one is closed.
+  const address = useSearch();
+  const shownAddress = useRef(address);
+  useEffect(() => {
+    if (shownAddress.current === address) return;
+    shownAddress.current = address;
+    const next = readAddress();
+    setProvince(next.province);
+    setDraft({ keyword: next.keyword, location: next.location });
+    setSearch({ keyword: next.keyword, location: next.location });
+    setPage(next.page);
+    setSelectedJob(null);
+  }, [address]);
 
   function apply(nextProvince: Province) {
+    const next = { keyword: draft.keyword.trim(), location: draft.location.trim() };
     setProvince(nextProvince);
-    setSearch({ keyword: draft.keyword.trim(), location: draft.location.trim() });
+    setSearch(next);
     setPage(1);
+    writeAddress({ ...next, province: nextProvince, page: 1 });
   }
 
   function reset() {
@@ -341,11 +381,13 @@ export default function Careers() {
     setSearch(emptySearch);
     setProvince(null);
     setPage(1);
+    writeAddress({ ...emptySearch, province: null, page: 1 });
     keywordRef.current?.focus();
   }
 
   function showPage(next: number) {
     setPage(next);
+    writeAddress({ ...search, province, page: next });
     resultsRef.current?.focus({ preventScroll: true });
     resultsRef.current?.scrollIntoView({ block: "start" });
   }
@@ -400,7 +442,7 @@ export default function Careers() {
           </form>
 
           <div className="jobs-grid">
-            <section aria-labelledby="jobs-results">
+            <section aria-labelledby="jobs-results" className={loading ? "is-loading" : undefined}>
               <div className="jobs-results-heading">
                 <h2 tabIndex={-1} ref={resultsRef} id="jobs-results" aria-live="polite">
                   {loading || !data ? t("Job postings", "Offres d’emploi")

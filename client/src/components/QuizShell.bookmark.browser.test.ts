@@ -58,7 +58,9 @@ beforeAll(async () => {
             "@shared/usWaterPractice",
             // The locale catalogue is pure and has no runtime dependency, so the
             // real one runs here and this test checks the real English wording.
-            "@/lib/studyLocale", "@shared/studyLocale", "@/lib/practiceOptionText", "@shared/revisionConcepts"].includes(args.path)) return;
+            "@/lib/studyLocale", "@shared/studyLocale", "@/lib/practiceOptionText", "@shared/revisionConcepts",
+            // Pure wording helpers for the retry count. Nothing to isolate.
+            "@/lib/missedRetry"].includes(args.path)) return;
           return { path: args.path, namespace: "mock" };
         });
         builder.onLoad({ filter: /.*/, namespace: "mock" }, args => {
@@ -73,6 +75,7 @@ beforeAll(async () => {
             export const Link=({href,children,...props})=><a href={href} {...props} onClick={event=>{event.preventDefault();history.pushState({},'',href)}}>{children}</a>;
           ` };
           if (args.path === "@/components/FeatureSuggestion") return { contents: `export const SuggestionInvitation=()=>null;` };
+          if (args.path === "@/components/SessionPrompts") return { contents: `export const SessionPrompts=()=>null;` };
           if (args.path === "@/components/PracticeSaveStatus") return { contents: `
             import {useSyncExternalStore} from 'react';
             const subscribe=fn=>{window.auditListeners.add(fn);return()=>window.auditListeners.delete(fn)};

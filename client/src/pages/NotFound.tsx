@@ -1,59 +1,41 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle, Home } from "lucide-react";
-import { useLocation } from "wouter";
+import SiteNav from "@/components/SiteNav";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { useT } from "@/lib/siteLanguage";
 
+/** A wrong address still gets the site menu and two useful ways on. */
 export default function NotFound() {
+  const t = useT();
   usePageMeta({
     title: "Page Not Found",
     description: "The page you're looking for doesn't exist.",
     noindex: true
   });
 
-  const [, setLocation] = useLocation();
-
-  const handleGoHome = () => {
-    setLocation("/");
-  };
-
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100">
-      <Card className="w-full max-w-lg mx-4 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
-        <CardContent className="pt-8 pb-8 text-center">
-          <div className="flex justify-center mb-6">
-            <div className="relative">
-              <div className="absolute inset-0 bg-red-100 rounded-full animate-pulse" />
-              <AlertCircle className="relative h-16 w-16 text-red-500" />
-            </div>
-          </div>
-
-          <h1 className="text-4xl font-bold text-slate-900 mb-2">404</h1>
-
-          <h2 className="text-xl font-semibold text-slate-700 mb-4">
-            Page Not Found
-          </h2>
-
-          <p className="text-slate-600 mb-8 leading-relaxed">
-            Sorry, the page you are looking for doesn't exist.
-            <br />
-            It may have been moved or deleted.
-          </p>
-
-          <div
-            id="not-found-button-group"
-            className="flex flex-col sm:flex-row gap-3 justify-center"
-          >
-            <Button
-              onClick={handleGoHome}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg"
-            >
-              <Home className="w-4 h-4 mr-2" />
-              Go Home
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
+    <div className="min-h-screen" style={{ background: "var(--echelon-canvas)" }}>
+      <SiteNav currentPath="/404" variant="marketing" />
+      <main className="mx-auto max-w-xl px-5 py-16 text-center sm:py-24">
+        <p className="text-sm font-bold uppercase tracking-widest" style={{ color: "var(--echelon-blue)" }}>{t("Error 404", "Erreur 404")}</p>
+        <h1 className="mt-3 text-3xl font-extrabold sm:text-4xl" style={{ color: "var(--echelon-ink)", fontFamily: "Manrope, system-ui, sans-serif" }}>
+          {t("Page Not Found", "Page introuvable")}
+        </h1>
+        <p className="mt-4 text-base leading-relaxed text-slate-700">
+          {t(
+            "This address does not match a page on the site. The link may be out of date, or the address may have a typing mistake.",
+            "Cette adresse ne correspond à aucune page du site. Le lien est peut-être périmé, ou l’adresse contient une erreur.",
+          )}
+        </p>
+        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <a href="/" className="inline-flex min-h-[48px] items-center justify-center rounded-lg px-6 text-base font-bold text-white no-underline"
+            style={{ background: "var(--echelon-blue)" }}>
+            {t("Go to the home page", "Aller à l’accueil")}
+          </a>
+          <a href="/#find-course" className="inline-flex min-h-[48px] items-center justify-center rounded-lg border bg-white px-6 text-base font-bold no-underline"
+            style={{ borderColor: "var(--echelon-line)", color: "var(--echelon-ink)" }}>
+            {t("Find your course", "Trouver mon cours")}
+          </a>
+        </div>
+      </main>
     </div>
   );
 }

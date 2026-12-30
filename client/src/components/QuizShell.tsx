@@ -1,6 +1,7 @@
 /** Shared practice screen. Course pages supply content, tools and session actions. */
 import { Calculator, Clock3, Flag, LockKeyhole, Sparkles } from "lucide-react";
 import { class1DisplayLetter } from "@/lib/class1OptionOrder";
+import { retryMistakeKey } from "@/lib/missedRetry";
 import { practiceOptionText } from "@/lib/practiceOptionText";
 import React, { useState, useEffect, useRef, useCallback, type ReactNode } from "react";
 import { toast } from "sonner";
@@ -12,9 +13,8 @@ import { PracticeHeader, PracticeQuestion, PracticeFeedback, PracticeActions } f
 import StepSolution from "@/components/StepSolution";
 import ReportErrorModal from "@/components/ReportErrorModal";
 import FeedbackModal from "@/components/FeedbackModal";
-import { SuggestionInvitation } from "@/components/FeatureSuggestion";
-import ProductPulse from "@/components/ProductPulse";
-import { shouldShowReviewPrompt, GOOGLE_REVIEW_URL, markReviewPromptShown, markAsReviewed } from "@/lib/reviewFunnel";
+import { SessionPrompts } from "@/components/SessionPrompts";
+import type { SessionPrompt } from "@/lib/sessionPrompts";
 import { Link, useSearch } from "wouter";
 import PracticeSessionRail from "@/components/PracticeSessionRail";
 import { practiceLabLink } from "../lib/processLabLinks";
@@ -506,6 +506,9 @@ export default function QuizShell({
   // ── Session-complete feedback modal ──────────────────────────────────────────
   const [showSessionFeedback, setShowSessionFeedback] = useState(false);
   const didFinish = useRef(false);
+  // What this finished session asks for. The next question starts a new session's turn.
+  const promptTurn = useRef<SessionPrompt | null>(null);
+  useEffect(() => { if (current) promptTurn.current = null; }, [current]);
 
   // Results come first. Learners can request the feedback dialog after a session.
   const FEEDBACK_MIN_QUESTIONS = 5;
@@ -694,39 +697,9 @@ export default function QuizShell({
             {revisionReturn && <a className="inline-flex min-h-11 items-center font-semibold text-blue-800 underline" href={revisionReturn}>{locale === "fr" ? "Retour au plan de révision" : "Back to revision plan"}</a>}
             {canonicalCourse?.courseKey && <NextStepCard courseKey={canonicalCourse.courseKey} className="mb-4 text-left" forceDocumentNavigation />}
             {localStudy && <Link className="practice-interactive-link" href={localStudy.href}>{localStudy.link}</Link>}
-            {!studySession && timedSeconds <= 0 && <SuggestionInvitation courseKey={canonicalCourse?.courseKey ?? examType ?? "general"} source="practice" />}
-            {!studySession && timedSeconds <= 0 && <ProductPulse courseKey={canonicalCourse?.courseKey ?? examType ?? "general"} source="practice" />}
         {interactiveHref && <Link href={interactiveHref} className="practice-interactive-link">{t("practice.playGames")}</Link>}
-            {/* Every learner can share an honest review, independent of quiz score. */}
-            {!studySession && shouldShowReviewPrompt() && (
-              <a
-                href={GOOGLE_REVIEW_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => { markReviewPromptShown(); markAsReviewed(); }}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: 8,
-                  padding: "12px 20px",
-                  borderRadius: 12,
-                  background: "#FEF9C3",
-                  border: "1.5px solid #FDE047",
-                  color: "#713F12",
-                  fontSize: 14,
-                  fontWeight: 700,
-                  textDecoration: "none",
-                  marginBottom: 12,
-                  fontFamily: "inherit",
-                  width: "100%",
-                  boxSizing: "border-box",
-                }}
-              >
-                <span style={{ fontSize: 18 }}>⭐</span>
-                {t("practice.shareGoogle")}
-              </a>
-            )}
+            {/* One request per finished session, in turn. Every learner can share an honest review, independent of quiz score. */}
+            {!studySession && <SessionPrompts courseKey={canonicalCourse?.courseKey ?? examType ?? "general"} surveys={timedSeconds <= 0} turnOf={promptTurn} />}
         </PracticeResults>
       </div>
       </StudyLocaleProvider>
@@ -766,7 +739,7 @@ export default function QuizShell({
     <div className="practice-quick-links" role="group" aria-label={t("practice.quickLinksAria")}>
       {interactiveHref && <Link href={interactiveHref} className="practice-interactive-link">{t("practice.playGames")}</Link>}
       {isQuick10Eligible(canonicalCourse?.courseKey) ? <Link href={quick10Href(canonicalCourse!.courseKey, search)}>{t("practice.quick10")}</Link> : onModeChange && <button type="button" className="practice-mode-shortcut" onClick={() => onModeChange("quick10")}>{t("practice.quick10")}</button>}
-      {missedCount > 0 && onModeChange && <button type="button" className="practice-mode-shortcut" onClick={() => onModeChange("missed")}>{t(missedCount === 1 ? "practice.retryMistakeOne" : "practice.retryMistakeMany", { count: missedCount })}</button>}
+      {missedCount > 0 && onModeChange && <button type="button" className="practice-mode-shortcut" onClick={() => onModeChange("missed")}>{t(retryMistakeKey(missedCount), { count: missedCount })}</button>}
     </div>
   );
 
@@ -818,14 +791,14 @@ export default function QuizShell({
           /* Module pills wrap into readable rows instead of clipping off-screen. */
           .qs-module-pills-row { display: flex !important; gap: 5px !important; overflow-x: visible !important; flex-wrap: wrap !important; row-gap: 5px !important; padding-bottom: 4px !important; margin-top: 8px !important; width: 100% !important; }
           .qs-module-pills-row::-webkit-scrollbar { display: none !important; }
-          .qs-module-pills-row button { font-size: 10px !important; padding: 4px 9px !important; flex-shrink: 0 !important; white-space: nowrap !important; }
+          .qs-module-pills-row button { font-size: 12px !important; padding: 4px 9px !important; flex-shrink: 0 !important; white-space: nowrap !important; }
           /* Compact mode cards on mobile */
           .qs-mode-bar-wrap { gap: 6px !important; width: 100% !important; }
           .qs-mode-card { min-width: 0 !important; padding: 8px 10px !important; flex: 1 1 0 !important; }
           .qs-mode-card-icon { width: 28px !important; height: 28px !important; font-size: 14px !important; border-radius: 8px !important; }
-          .qs-mode-card-label { font-size: 11px !important; }
+          .qs-mode-card-label { font-size: 12px !important; }
           .qs-mode-card-desc { display: none !important; }
-          .qs-mode-settings-btn { padding: 8px 10px !important; font-size: 11px !important; }
+          .qs-mode-settings-btn { padding: 8px 10px !important; font-size: 12px !important; }
           /* Question card */
           .qs-question-card { padding: 16px 14px 14px !important; }
           .qs-session-card { padding: 28px 18px !important; }

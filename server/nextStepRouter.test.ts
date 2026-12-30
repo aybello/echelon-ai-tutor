@@ -45,7 +45,7 @@ describe("dashboard.nextStep", () => {
     const result = await caller().nextStep({ courseKey: "class1-water", timezoneOffsetMinutes: 300 });
     expect(result.courseKey).toBe("class1-water");
     expect(result.step.rule).toBe("missed");
-    expect(result.step.message).toBe("Review your 6 missed questions.");
+    expect(result.step.message).toBe("You have 6 questions to retry in this course.");
     expect(gatherNextStepInput).toHaveBeenCalledWith(expect.anything(), { userId: null, email: "learner@example.com" }, "class1-water", { timezoneOffsetMinutes: 300 });
   });
 

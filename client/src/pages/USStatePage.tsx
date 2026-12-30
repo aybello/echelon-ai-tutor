@@ -12,7 +12,7 @@ import { usePageMeta } from "@/hooks/usePageMeta";
 import { useStructuredData } from "@/hooks/useStructuredData";
 import { hasNeweaPractice, neweaGrade, neweaHref } from "@/lib/newea";
 import { getStateBySlug, getUSProgramCoverage, resolveUSProgram, US_RESEARCH_CHECKED_DATE, US_STREAMS } from "@/lib/stateConfig";
-import { usStateCards } from "@/lib/usStateCourses";
+import { usStateCardGroups } from "@/lib/usStateCourses";
 import { wastewaterStudy } from "@/lib/wastewaterStudy";
 import { wastewaterProductKey } from "@shared/wastewaterPaths";
 import { listedEdition } from "@/lib/wastewaterOffer";
@@ -62,10 +62,11 @@ export default function USStatePage() {
   const ny = nyStudyChoice(state?.code, query);
   const regional = hasNeweaPractice(state?.code, selected?.key);
   const regionalGrade = (regional && neweaGrade(requestedGrade)) || undefined;
-  const cards = useMemo(
-    () => state ? usStateCards(state, inventory, selected?.key, regionalGrade && neweaHref(state.code, regionalGrade), ny) : [],
+  const groups = useMemo(
+    () => state ? usStateCardGroups(state, inventory, selected?.key, regionalGrade && neweaHref(state.code, regionalGrade), ny) : [],
     [state, inventory, selected, regionalGrade, ny, nextChange],
   );
+  const cards = useMemo(() => groups.flatMap(group => group.cards), [groups]);
   const path = `/us/states/${params.slug}`;
   useStructuredData(state ? [{
     "@context": "https://schema.org",
@@ -145,25 +146,43 @@ export default function USStatePage() {
       </CatalogueHeading>
       <USMockFinder key={[state.code, selected?.key, requestedCourse, ny?.grade].join(":")} state={state} initialStream={selected?.key}
         product={chosen?.courseKey} grade={ny?.grade} nextChange={nextChange} />
-      <CourseGrid>
-        {cards.map(card => (
-          <CourseCard
-            key={card.key}
-            courseKey={card.courseKey}
-            trackLabel={card.trackLabel}
-            displayName={card.displayName}
-            levelLabel={card.levelLabel}
-            count={card.courseKey && <CoursePracticeCount courseKey={card.courseKey} inventory={inventory} />}
-            description={card.description}
-            price={card.price}
-            term={card.term}
-            href={card.href}
-            linkLabel={card.linkLabel}
-          >
-            {card.lesson && <a href={card.lesson.href} className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-blue-700 underline">{card.lesson.label}</a>}
-          </CourseCard>
-        ))}
-      </CourseGrid>
+      {/* A state can list 17 courses. Each stream gets its own short list, with links to jump between them. */}
+      {groups.length > 1 && cards.length > 6 && (
+        <nav aria-label="Streams on this page" className="mt-6 flex flex-wrap gap-2">
+          {groups.map(group => (
+            <a key={group.key} href={`#courses-${group.key}`} className="inline-flex min-h-11 items-center rounded-full border border-slate-300 bg-white px-4 text-sm font-bold text-slate-900 hover:border-blue-700">
+              {group.label} <span className="ml-2 font-semibold text-slate-600">{group.cards.length}</span>
+            </a>
+          ))}
+        </nav>
+      )}
+      {groups.map(group => (
+        <section key={group.key} data-stream-group={group.key} aria-labelledby={groups.length > 1 ? `courses-${group.key}` : undefined} className={groups.length > 1 ? "mt-10" : undefined}>
+          {groups.length > 1 && (
+            <h3 id={`courses-${group.key}`} className="scroll-mt-24 text-xl font-black tracking-tight text-slate-950">{group.label}</h3>
+          )}
+          <CourseGrid tight={groups.length > 1}>
+            {group.cards.map(card => (
+              <CourseCard
+                key={card.key}
+                headingLevel={groups.length > 1 ? 4 : 3}
+                courseKey={card.courseKey}
+                trackLabel={card.trackLabel}
+                displayName={card.displayName}
+                levelLabel={card.levelLabel}
+                count={card.courseKey && <CoursePracticeCount courseKey={card.courseKey} inventory={inventory} />}
+                description={card.description}
+                price={card.price}
+                term={card.term}
+                href={card.href}
+                linkLabel={card.linkLabel}
+              >
+                {card.lesson && <a href={card.lesson.href} className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-blue-700 underline">{card.lesson.label}</a>}
+              </CourseCard>
+            ))}
+          </CourseGrid>
+        </section>
+      ))}
     </section>
     <section id="exam-details" className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-16">
       <CatalogueHeading eyebrow="Exam details" title={`How ${state.name} certifies operators`}>

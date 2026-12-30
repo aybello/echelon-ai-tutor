@@ -278,6 +278,18 @@ describe("InteractiveDrill in an isolated browser", () => {
     expect(await button(page, "Yes").isDisabled()).toBe(false);
   }));
 
+  it("puts one instruction and the two answers before Next, and the timed round after it", async () => withDrill(async page => {
+    await expectHeading(page, "Synthetic plain one");
+    // A statement without its own instruction gets one short line.
+    expect((await page.locator(".interactive-drill__instruction").innerText()).trim()).toBe("Choose No or Yes, or swipe.");
+    // The timed round is an extra. It used to sit between the statement and its answers.
+    const order = await page.locator(".interactive-drill__content button").evaluateAll(buttons => buttons.map(button => button.textContent!.trim()));
+    expect(order).toEqual(["No", "Yes", "Previous", "Next activity →", "Start 30-second round"]);
+  }, [
+    { id: "plain-one", mode: "rapid-swipe", prompt: "Synthetic plain one", correctAnswer: true, explanation: "Synthetic plain explanation." },
+    { id: "plain-two", mode: "rapid-swipe", prompt: "Synthetic plain two", correctAnswer: false, explanation: "Synthetic plain explanation." },
+  ]));
+
   it("accepts deliberate touch swipes but ignores short, vertical, cancelled, and mouse gestures", async () => withDrill(async page => {
     await expectHeading(page, "Synthetic swipe one");
     const swipe = page.locator(".interactive-drill__swipe");

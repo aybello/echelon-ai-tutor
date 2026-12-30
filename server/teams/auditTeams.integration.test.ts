@@ -414,7 +414,7 @@ suite("October 3 team boundary regressions (isolated synthetic database)", () =>
     const caller = appRouter.createCaller(ctx(manager));
     // Organization-wide readiness includes the operator's valid 100/100 mock
     // in another assigned course: 161/201 × 50% + 200/600 × 25% + 15% + 10% = 73%.
-    expect(await caller.org.getOrgOverview({ orgId })).toMatchObject({ avgReadiness: 73, onTrackCount: 0 });
+    expect(await caller.org.getOrgOverview({ orgId })).toMatchObject({ avgReadiness: 73, practiceRecorded: true, onTrackCount: 0 });
     expect(await caller.orgIntel.getTeamReadinessSummary({ orgId })).toMatchObject({ avgReadiness: 73, examReadyCount: 0 });
     expect((await caller.orgIntel.getOperatorReadiness({ orgId })).operators).toEqual(expect.arrayContaining([
       expect.objectContaining({ id: memberId, readinessScore: 73, mockExamsCompleted: 5, operatorStatus: "active" }),

@@ -1,3 +1,4 @@
+import { listPassTerms } from "./passTerms";
 import { usStudyRows } from "./usSharedPractice";
 import { canTransferMock, closeTransfer, moveMock, transferForm, transferInput } from "./mockHandoff";
 import { observePaidCourse } from "./paidCourseActivation";
@@ -260,6 +261,12 @@ export const appRouter = router({
         identityType: identity.type,
       };
     }),
+
+    /**
+     * End dates of the caller's own one-time passes, so the account page can
+     * show "Access until" and offer a renewal after a pass ends. Display only.
+     */
+    myPassTerms: publicProcedure.query(({ ctx }) => listPassTerms(resolveVerifiedIdentity(ctx))),
   }),
 
   admin: adminRouter,

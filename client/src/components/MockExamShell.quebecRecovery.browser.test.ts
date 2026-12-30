@@ -41,6 +41,7 @@ const modules: Record<string, string> = {
     }}},stripe:{checkAccess:{query:async input=>{const token=input.accessToken;const allowed=token==='restore-a'||token==='restore-b';window.accessCalls.push({input});
       if(window.incomplete && window.accessCalls.length===1)return {hasAccess:true};
       return {hasAccess:allowed,recoveryOwner:allowed?(token==='restore-a'?'a'.repeat(64):'b'.repeat(64)):undefined};}}}}}),quiz:{getBankMeta:{useQuery:()=>({data:{totalQuestions:250}})}},
+      auth:{me:{useQuery:()=>({data:null})}},dashboardAuth:{me:{useQuery:()=>({data:null})}},access:{myPassTerms:{useQuery:()=>({data:undefined})}},
       stripe:{createCheckoutSession:{useMutation:()=>({mutate:()=>{throw Error('Unexpected checkout')},isPending:false})},checkAccess:{useQuery:(input,options)=>{
       const token=input.accessToken;const allowed=options.enabled&&(token==='restore-a'||token==='restore-b');
 

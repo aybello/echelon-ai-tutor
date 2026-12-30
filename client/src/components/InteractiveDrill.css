@@ -352,7 +352,8 @@
     transition: none;
   }
 }
-.interactive-drill__round-start { margin-bottom: 14px; }
+/* The timed round is an extra: it sits under Next, away from the two answers. */
+.interactive-drill__round-start { display: block; margin: 14px 0 0; }
 .interactive-drill__round { margin-top: 24px; }
 .interactive-drill__round h3 { overflow-wrap: anywhere; }
 .interactive-drill__round-end { margin-top: 16px; }
@@ -420,7 +421,7 @@
 .course-interactive .interactive-drill__secondary { border-color: #8db6dd; }
 .course-interactive .interactive-drill__primary:disabled,
 .course-interactive .interactive-drill__secondary:disabled { border-color: #cad5df; background: #edf1f5; }
-.course-interactive .interactive-drill__round-start { margin-bottom: 10px; }
+.course-interactive .interactive-drill__round-start { margin-top: 10px; }
 .course-interactive .interactive-drill__round { margin-top: 8px; }
 .course-interactive .interactive-drill__round h3 { margin: 12px 0 8px; font-size: 21px; line-height: 1.25; }
 .course-interactive .interactive-drill__round p { margin: 8px 0; }

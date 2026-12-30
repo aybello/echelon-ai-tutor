@@ -127,7 +127,9 @@ describe("bounded company positioning alignment", () => {
     expect(updates).toContain("refetchOnWindowFocus: true");
     expect(updates).toContain("latestChangelogTimestamp(changelogQuery.data ?? [])");
     expect(updates).toContain("entries={changelogQuery.data}");
-    expect(updates).toContain('{t("Last updated:", "Dernière mise à jour :")} {changelogUpdatedAt}');
+    // The date is the newest announcement's, so the label says so.
+    expect(updates).toContain('{t("Latest entry:", "Dernière annonce :")} {changelogUpdatedAt}');
+    expect(updates).not.toContain("Last updated:");
     expect(updates).toContain("Older entries may describe retired products or prices");
   });
 

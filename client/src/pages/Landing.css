@@ -43,7 +43,7 @@
 .homepage-hero { max-width: 1440px; min-height: 560px; margin: 0 auto; padding: clamp(34px, 4vw, 64px) clamp(20px, 4vw, 56px) 48px; display: grid; grid-template-columns: minmax(0, .9fr) minmax(420px, 1.1fr); align-items: center; gap: clamp(32px, 4vw, 64px); }
 .homepage-hero-visual { min-width: 0; align-self: stretch; overflow: hidden; border-radius: 4px; background: #e6eef8; }
 .echelon-homepage .course-path-hero { max-width: 600px; }
-.homepage-kicker { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 18px; color: var(--home-teal); font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 500; letter-spacing: .055em; line-height: 1.4; text-transform: uppercase; }
+.homepage-kicker { display: inline-flex; align-items: center; gap: 7px; margin: 0 0 18px; color: var(--home-teal); font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 500; letter-spacing: .055em; line-height: 1.4; text-transform: uppercase; }
 .echelon-homepage .course-path-hero h1 { max-width: 620px; margin: 0; color: var(--home-navy); font-family: Manrope, sans-serif; font-size: clamp(42px, 5vw, 68px); font-weight: 800; letter-spacing: -.058em; line-height: 1.06; }
 .echelon-homepage .course-path-hero h1 span { color: var(--home-navy); background: none; -webkit-text-fill-color: currentColor; }
 .echelon-homepage .course-path-intro { max-width: 550px; margin: 24px 0 0; color: var(--home-copy); font-size: clamp(18px, 1.65vw, 21px); font-weight: 400; line-height: 1.55; }
@@ -63,7 +63,7 @@
 
 .homepage-preview-choice { max-width: 520px; margin-top: 18px; padding: 16px; border: 1px solid var(--home-border); border-radius: 7px; background: #fff; box-shadow: var(--home-shadow); }
 .homepage-preview-choice-heading { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
-.homepage-preview-choice-heading .homepage-kicker { margin-bottom: 5px; font-size: 10px; }
+.homepage-preview-choice-heading .homepage-kicker { margin-bottom: 5px; font-size: 12px; }
 .homepage-preview-choice-heading strong { display: block; color: var(--home-navy); font-size: 15px; line-height: 1.4; }
 .homepage-preview-choice-heading button { padding: 4px 0; border: 0; background: none; color: var(--home-muted); font-size: 12px; text-decoration: underline; cursor: pointer; }
 .homepage-preview-choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
@@ -179,7 +179,7 @@
 .homepage-contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .homepage-contact-card input, .homepage-contact-card select, .homepage-contact-card textarea { width: 100%; min-height: 43px; padding: 10px 11px; border: 1px solid var(--home-control-border); border-radius: 4px; box-sizing: border-box; background: #fff; color: var(--home-ink); font-size: 15px; }
 .homepage-contact-card textarea { min-height: 104px; resize: vertical; }
-.homepage-contact-card label > small { color: var(--home-muted); font-size: 11px; font-weight: 500; }
+.homepage-contact-card label > small { color: var(--home-muted); font-size: 12px; font-weight: 500; }
 .homepage-contact-card :is(input, select, textarea):focus { border-color: var(--home-teal); outline: 3px solid rgba(23,87,184,.17); }
 .homepage-contact-card :is(input, select, textarea)[aria-invalid="true"] { border-color: #b34949; }
 .homepage-field-error { color: #a33434; font-size: 12px; font-weight: 600; line-height: 1.4; }
@@ -204,7 +204,7 @@
 .homepage-footer-links strong { margin-bottom: 3px; color: #fff; font-size: 12px; }
 .homepage-footer-links a { color: #d0dce1; font-size: 13px; text-decoration: none; }
 .homepage-footer-links a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
-.homepage-footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 42px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12); color: #b7c7cf; font-size: 11px; line-height: 1.5; }
+.homepage-footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 42px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12); color: #b7c7cf; font-size: 12px; line-height: 1.5; }
 
 @media (max-width: 1040px) {
   .homepage-hero { grid-template-columns: minmax(0, 1fr) minmax(360px, .9fr); gap: 42px; }
@@ -414,11 +414,11 @@
   .homepage-hero { padding: 28px 20px; gap: 24px; }
   .echelon-homepage .course-path-hero h1 { max-width: 100%; font-size: clamp(32px, 10vw, 46px); line-height: 1.12; }
   .echelon-homepage .course-path-intro { font-size: 16px; line-height: 1.45; margin-top: 16px; }
-  .homepage-hero .homepage-kicker { font-size: 10px; letter-spacing: .08em; margin-bottom: 12px; }
+  .homepage-hero .homepage-kicker { font-size: 12px; letter-spacing: .08em; margin-bottom: 12px; }
   .homepage-hero-actions { display: flex; margin-top: 20px; gap: 8px; }
   .homepage-hero-actions :is(.homepage-primary-button,.homepage-secondary-button) { width: auto; flex: 1 1 auto; min-height: 46px; padding: 0 11px; font-size: 14px; gap: 5px; }
   .homepage-hero-actions .homepage-secondary-button svg { display: none; }
-  .echelon-homepage .homepage-hero .homepage-kicker { font-size: 10px; }
+  .echelon-homepage .homepage-hero .homepage-kicker { font-size: 12px; }
   .homepage-hero .homepage-showcase { border-radius: 14px; }
   .homepage-hero .homepage-hero-note { margin-top: 10px; font-size: 13px; }
   .homepage-finder-section { padding: 28px 20px 20px; }

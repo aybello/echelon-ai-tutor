@@ -15,7 +15,8 @@ describe("daily live journey checks", () => {
   });
 
   it("does not add inline document-head event handlers that production CSP blocks", () => {
-    expect(documentHead).toContain('rel="stylesheet"');
+    // Fonts are preloaded from the site itself, with no handler to switch them on.
+    expect(documentHead).toContain('rel="preload" as="font"');
     expect(documentHead).not.toMatch(/\son[a-z]+\s*=/i);
   });
 

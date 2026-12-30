@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import React, { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
@@ -30,6 +32,9 @@ describe("Process Guide keyboard controls", () => {
   it("Process Map cards expose the same named keyboard contract", () => {
     vi.stubGlobal("React", React);
     const html = renderToStaticMarkup(createElement(ProcessMap, { onStepClick: vi.fn() }));
-    expect(html).toContain('role="button"'); expect(html).toContain('tabindex="0"'); expect(html).toContain(":focus-visible");
+    expect(html).toContain('role="button"'); expect(html).toContain('tabindex="0"'); expect(html).toContain('class="snake-map__node process-label-button"');
+    // The visible focus ring is in the stylesheets, not in the markup.
+    expect(readFileSync(resolve(process.cwd(), "client/src/components/SnakeProcessMap.css"), "utf8")).toContain(".snake-map__node:focus-visible .snake-map__card");
+    expect(readFileSync(resolve(process.cwd(), "client/src/index.css"), "utf8")).toContain(".process-label-button:focus-visible { outline: 3px solid");
   });
 });
