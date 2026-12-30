@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import { purchases } from "../drizzle/schema";
 import { getProductByKey } from "../shared/products";
+import { getEntitlementsForIdentity, identityEmail, type VerifiedIdentity } from "./_core/accessService";
 import { getDb } from "./db";
 
 export type PassTerm = {
@@ -44,11 +45,36 @@ export function summarizePassTerms(rows: readonly PurchaseTermRow[], now = new D
   return Array.from(terms.values());
 }
 
-/** Pass terms for one verified learner email. An unverified caller has none. */
-export async function listPassTerms(email: string | null | undefined): Promise<PassTerm[]> {
-  if (!email) return [];
+/**
+ * One learner's own passes together with everything they can open today.
+ *
+ * `learner` names whose answer this is. A browser shared by two people can hold
+ * one person's answer after the other has signed in, so the page compares it
+ * with the account on screen before showing anything.
+ */
+export type PassTermsAnswer = {
+  learner: string | null;
+  passes: PassTerm[];
+  /** Every course that opens for this learner, from any source. */
+  openCourses: string[];
+  /** Those a team or subscription opens, so a personal end date is not the whole story. */
+  sharedCourses: string[];
+};
+
+/** The account a page sees: a full sign-in outranks an emailed code, as access does. */
+export function learnerKey(identity: VerifiedIdentity): string | null {
+  if (identity.type === "oauth") return `user:${identity.userId}`;
+  return identity.type === "otp" && identity.email ? `email:${identity.email}` : null;
+}
+
+/** Pass terms for one verified learner. A visitor has none, and nothing is read. */
+export async function listPassTerms(identity: VerifiedIdentity): Promise<PassTermsAnswer> {
+  const learner = learnerKey(identity);
+  const email = identityEmail(identity);
+  const none: PassTermsAnswer = { learner, passes: [], openCourses: [], sharedCourses: [] };
+  if (!email) return none;
   const db = await getDb();
-  if (!db) return [];
+  if (!db) return none;
   const rows = await db
     .select({
       productKey: purchases.productKey,
@@ -58,5 +84,9 @@ export async function listPassTerms(email: string | null | undefined): Promise<P
     })
     .from(purchases)
     .where(eq(purchases.email, email));
-  return summarizePassTerms(rows);
+  const passes = summarizePassTerms(rows);
+  if (!passes.length) return none;
+  // The same resolver that opens the courses decides what counts as open here.
+  const access = await getEntitlementsForIdentity(identity);
+  return { learner, passes, openCourses: access.unlockedExamTypes, sharedCourses: access.sharedExamTypes ?? [] };
 }

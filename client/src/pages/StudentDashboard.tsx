@@ -26,7 +26,7 @@ import { SuggestionButton } from "@/components/FeatureSuggestion";
 import GamesCard from "@/components/GamesCard";
 import { TutorGuideMark } from "@/components/TutorGuideMark";
 import "@/components/StudyWorkspace.css";
-import { useMemo, useState, useEffect } from "react";
+import { useMemo, useRef, useState, useEffect } from "react";
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -221,11 +221,11 @@ export default function StudentDashboard() {
   // End dates of the learner's passes. The date sits beside the course, and a
   // pass that has ended is named with a renewal instead of a generic start screen.
   // Asked only once this dashboard is the one on screen, like its other figures.
-  const passTerms = usePassTerms(hasAccess);
-  const hasEndedPass = passTerms.some(term => term.state === "ended");
-  const openCourses = trpc.access.auditMyEntitlements.useQuery(undefined, { enabled: hasAccess && hasEndedPass, retry: false, staleTime: 60_000 });
-  const endedPassList = openCourses.data ? endedPasses(passTerms, openCourses.data.unlockedExamTypes) : [];
-  const accessEnds = accessEndByCourse(passTerms);
+  const { passes, openCourses, sharedCourses, checking: checkingPasses } = usePassTerms(hasAccess);
+  const endedPassList = endedPasses(passes, openCourses);
+  const accessEnds = accessEndByCourse(passes, sharedCourses);
+  // The date line keeps its place while the account is rechecked on a return to this tab.
+  const hadAccessLine = useRef(false);
   const dailyActivity = trpc.dashboard.dailyActivity.useQuery(undefined, { enabled: hasAccess, retry: false });
   const topicAccuracy = trpc.dashboard.topicAccuracy.useQuery(selectedCourseKey ? { courseKey: selectedCourseKey } : undefined, { enabled: hasAccess, retry: false });
   const courseBreakdown = trpc.dashboard.courseBreakdown.useQuery(undefined, { enabled: hasAccess, retry: false });
@@ -459,6 +459,7 @@ export default function StudentDashboard() {
   // A course is shown by its name. Newer courses have no entry in the short label list, and their internal key is not a name.
   const examLabel = (examType: string) => EXAM_TYPE_LABELS(tr)[examType] ?? resolveCourseKey(examType)?.shortName ?? examType;
   const focusAccessEnd = focusCourse ? accessEnds.get(focusCourse.courseKey) : undefined;
+  if (!checkingPasses) hadAccessLine.current = Boolean(focusAccessEnd);
   // The offline pack is written for Canadian exams in metric units, so it is
   // not offered on the US site or beside a US course.
   const usStudy = siteForHostname(hostnameFromAuthority(globalThis.window?.location?.host))?.region === "US"
@@ -495,6 +496,7 @@ export default function StudentDashboard() {
                 {passDaysLeft(focusAccessEnd) <= 30 && tr(` · ${passDaysLeft(focusAccessEnd)} day${passDaysLeft(focusAccessEnd) === 1 ? "" : "s"} left`, ` · ${passDaysLeft(focusAccessEnd)} jour${passDaysLeft(focusAccessEnd) === 1 ? "" : "s"} restant${passDaysLeft(focusAccessEnd) === 1 ? "" : "s"}`)}
               </p>
             )}
+            {checkingPasses && hadAccessLine.current && <p aria-hidden="true" style={{ fontSize: 13, margin: "6px 0 0" }}>&nbsp;</p>}
           </div>
           <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
             <a href={studyHref("/account")} style={{
@@ -526,7 +528,7 @@ export default function StudentDashboard() {
           </div>
         </div>
 
-        <EndedPassList passes={endedPassList} />
+        <EndedPassList passes={endedPassList} checking={checkingPasses} />
         <Quick10Button enabled={hasAccess} preferredCourseKey={selectedCourseKey} />
         {!usStudy && <a className="mb-3 inline-flex min-h-11 items-center text-sm font-semibold text-blue-800 underline underline-offset-4" href="/offline-practice/index.html">{tr("Save 32 free questions for offline study", "Enregistrer 32 questions gratuites pour étudier hors ligne")}</a>}
 

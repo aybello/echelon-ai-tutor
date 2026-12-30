@@ -5,7 +5,7 @@ import { currentSiteLanguage } from "@/lib/siteLanguage";
 // If not purchased, shows a paywall overlay with a Stripe checkout CTA
 // Usage: wrap the quiz content in <PurchaseGate examType="oit" productKey="oit" productName="OIT Practice Pass" price={49} />
 
-import { Fragment, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useSearch } from "wouter";
 import { checkoutMarket } from "@/lib/checkoutMarket";
 import { ReferralContext, useReferralCheckout } from "@/components/adoption/ReferralCheckout";
@@ -22,7 +22,7 @@ import { usesStateMockAccess } from "@shared/stateMockAccess";
 import { buildAuthoritativeOfferFeatures } from "@/lib/courseOfferFeatures";
 import { sharedWpiCheckoutSelection, readIndividualCheckoutContext } from "@/lib/checkoutJurisdiction";
 import { getStoredAccessToken, useQcAccess, type QcStudyScope } from "@/hooks/useQcAccess";
-import { passDate, usePassTerms } from "@/lib/passTerms";
+import { endedPassFor, passDate, usePassTerms } from "@/lib/passTerms";
 
 /** Read the email stored after a completed purchase or sign-in for access lookup. */
 function getStoredEmail(): string {
@@ -183,18 +183,21 @@ export default function PurchaseGate({
   const signedInEmail = user?.email ?? emailSession.data?.email ?? null;
   // A learner whose 12 months are over is told so, and offered a renewal,
   // instead of being asked to "restore" a purchase they are signed in with.
-  const passTerms = usePassTerms(Boolean(signedInEmail) && !isQuebec && !bypass);
-  const endedPass = passTerms.find(term => term.productKey === productKey && term.state === "ended" && term.endsAt !== null);
+  const { passes } = usePassTerms(Boolean(signedInEmail) && !isQuebec && !bypass);
+  const endedPass = endedPassFor(passes, productKey);
   const inFlight = useRef(false);
   const redirecting = useRef(false);
   // The gate is announced as a dialog: it takes focus when it opens and Escape
   // leaves it, like its close button. It is not modal, the site menu stays usable.
   const gateCard = useRef<HTMLDivElement | null>(null);
   const leaveGate = useRef<() => void>(() => {});
-  const focusGate = (node: HTMLDivElement | null) => {
-    if (node && gateCard.current !== node) node.focus({ preventScroll: true });
+  // One function for the life of the gate. A new one on each render makes React
+  // detach and reattach it, which pulled focus off the Buy button every time a
+  // late answer (question count, account) redrew the card.
+  const focusGate = useCallback((node: HTMLDivElement | null) => {
+    if (node) node.focus({ preventScroll: true });
     gateCard.current = node;
-  };
+  }, []);
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape" || event.defaultPrevented || !gateCard.current || inFlight.current) return;
@@ -503,7 +506,7 @@ export default function PurchaseGate({
         </h2>
         <p style={{ color: "#5B6B82", fontSize: 14, lineHeight: 1.6, margin: "0 0 20px" }}>
           {endedPass && !isQuebec
-            ? `Your access to ${course?.displayName ?? offer.productName} ended on ${passDate(endedPass.endsAt!)}.${offer.available ? ` Renew for ${referral.price ?? offer.priceLabel} to open the full course for 12 more months.` : " Checkout is temporarily unavailable for this course."}`
+            ? `Your pass for ${course?.displayName ?? offer.productName} ended on ${passDate(endedPass.endsAt!)}.${offer.available ? ` Renew for ${referral.price ?? offer.priceLabel} to open the full course for 12 more months.` : " Checkout is temporarily unavailable for this course."}`
             : offer.available
             ? (isQuebec ? `Accès à ce cours pendant 12 mois après paiement, pour ${referral.price ?? offer.priceLabel}` : `Get 12 months of course access from successful payment for ${referral.price ?? offer.priceLabel}`)
             : (isQuebec ? "Le paiement est temporairement indisponible pour ce cours." : "Checkout is temporarily unavailable for this course.")}

@@ -258,9 +258,11 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
   const hasActiveAccess = unlockedExamTypes.length > 0;
   // When each one-time pass ends, and the passes that already have. A learner
   // can plan around the date, and an ended pass is named with a way to renew.
-  const passTerms = usePassTerms(isAnyAuthenticated && !ownerMismatch);
-  const accessEnds = accessEndByCourse(passTerms);
-  const endedPassList = endedPasses(passTerms, unlockedExamTypes);
+  // Personal Billing lists only what the learner bought, but a course their team
+  // keeps open needs no renewal, so that check uses every course they can open.
+  const { passes, openCourses, sharedCourses, checking: checkingPasses } = usePassTerms(isAnyAuthenticated && !ownerMismatch);
+  const accessEnds = accessEndByCourse(passes, isPersonalBilling ? [] : sharedCourses);
+  const endedPassList = endedPasses(passes, openCourses);
   const accessLine = (examType: string) => {
     const end = accessEnds.get(examType);
     if (!end) return null; // a team seat, a subscription, or a pass with no end date
@@ -495,7 +497,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
           <AccountCoursePasses key={submittedEmail} enabled={!isPersonalBilling} hasActiveAccess={hasActiveAccess}>
             {hasActiveAccess ? (
               <>
-                <EndedPassList passes={endedPassList} />
+                <EndedPassList passes={endedPassList} checking={checkingPasses} />
                 <div className="mb-6 flex flex-wrap items-center gap-3 rounded-xl border border-teal-200 bg-teal-50 p-4 text-teal-950">
                   <div className="min-w-0 flex-1 basis-48">
                     <p className="text-sm font-semibold [overflow-wrap:anywhere]">{submittedEmail}</p>
@@ -834,7 +836,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
             ) : endedPassList.length > 0 ? (
               /* The learner's passes have ended: say so and offer the renewal. */
               <>
-                <EndedPassList passes={endedPassList} />
+                <EndedPassList passes={endedPassList} checking={checkingPasses} />
                 <div className="account-card" style={{ padding: "20px 24px", textAlign: "center" }}>
                   <p style={{ color: "#475569", fontSize: 14, margin: "0 0 12px", lineHeight: 1.6 }}>
                     {tr("Signed in as", "Connecté avec")} <span style={{ color: "#334155", fontWeight: 700, overflowWrap: "anywhere" }}>{submittedEmail}</span>. {tr("Bought another course with a different email?", "Vous avez acheté un autre cours avec une autre adresse courriel?")}
@@ -852,6 +854,9 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
                   </p>
                 </div>
               </>
+            ) : checkingPasses ? (
+              /* Do not say there is nothing here before the answer about ended passes is in. */
+              <p role="status" className="account-card" style={{ padding: 24, textAlign: "center", color: "#475569", fontSize: 14 }}>{tr("Checking your passes…", "Vérification de vos accès…")}</p>
             ) : (
               /* No active access — purchase history may still exist. */
               <div className="account-card" style={{ padding: 36, textAlign: "center" }}>

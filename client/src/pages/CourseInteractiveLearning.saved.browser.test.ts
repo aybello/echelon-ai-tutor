@@ -262,7 +262,7 @@ describe("anonymous course engagement independent of progress", () => {
 });
 
 describe("small game batches survive navigation and revalidation", () => {
-  it.each([1, 2, 3, 4])("sends %i pending answers once when the Practice tab is opened", async count => {
+  it.each([1, 2, 3, 4])("sends %i pending answers once on Back to course practice, now the Practice tab", async count => {
     await withPage(signedIn, async page => {
       for (let i = 0; i < count; i++) {
         if (i) await page.getByRole("button", { name: /Next activity/ }).click();

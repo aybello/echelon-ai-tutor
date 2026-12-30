@@ -105,6 +105,8 @@ export type ResolvedEntitlements = {
   unlockedExamTypes: string[];
   purchasedProductKeys: string[];
   usTeamProductKeys?: string[];
+  /** Courses open through a team or subscription, whatever the learner also bought. Display only. */
+  sharedExamTypes?: string[];
   activeSubscriptionRows: Array<{
     tier: string;
     province: string;
@@ -429,6 +431,8 @@ export async function resolveEntitlementsByEmail(
         examType => !examType.startsWith("wpi-") || isNovaScotiaCourseSupported(examType),
       )
     : allExamTypes;
+  const shared = new Set([...subscriptionExamTypes, ...orgSeatExamTypes, ...flexExamTypes]);
+  const sharedExamTypes = entitledExamTypes.filter(examType => shared.has(examType));
 
   return {
     email: normalised,
@@ -436,6 +440,7 @@ export async function resolveEntitlementsByEmail(
     unlockedExamTypes: entitledExamTypes,
     purchasedProductKeys: activePurchaseKeys,
     ...(usTeamProductKeys.size ? { usTeamProductKeys: [...usTeamProductKeys] } : {}),
+    ...(sharedExamTypes.length ? { sharedExamTypes } : {}),
     activeSubscriptionRows,
     isManager,
     sources,

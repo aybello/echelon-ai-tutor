@@ -1,7 +1,10 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const getDb = vi.hoisted(() => vi.fn(async () => null));
+const { getDb, entitlements } = vi.hoisted(() => ({ getDb: vi.fn(), entitlements: vi.fn() }));
 vi.mock("./db", () => ({ getDb }));
+vi.mock("./_core/accessService", async importOriginal => ({
+  ...await importOriginal<typeof import("./_core/accessService")>(), getEntitlementsForIdentity: entitlements,
+}));
 
 import { listPassTerms, summarizePassTerms } from "./passTerms";
 
@@ -53,15 +56,40 @@ describe("summarizePassTerms", () => {
 });
 
 describe("listPassTerms", () => {
-  it("has nothing for a caller without a verified email, and reads nothing", async () => {
-    expect(await listPassTerms(null)).toEqual([]);
-    expect(await listPassTerms(undefined)).toEqual([]);
-    expect(await listPassTerms("")).toEqual([]);
+  const otp = { type: "otp", email: "learner@echelon.test" } as const;
+  const oauth = { type: "oauth", userId: 7, email: "learner@echelon.test", user: { id: 7, email: "learner@echelon.test" } } as const;
+  const withPurchases = (rows: unknown[]) => getDb.mockResolvedValue({ select: () => ({ from: () => ({ where: async () => rows }) }) } as never);
+  beforeEach(() => { getDb.mockReset().mockResolvedValue(null as never); entitlements.mockReset(); });
+
+  it("has nothing for a visitor, and reads nothing", async () => {
+    expect(await listPassTerms({ type: "anonymous" })).toEqual({ learner: null, passes: [], openCourses: [], sharedCourses: [] });
     expect(getDb).not.toHaveBeenCalled();
+    expect(entitlements).not.toHaveBeenCalled();
   });
 
-  it("has nothing while the database is unavailable", async () => {
-    expect(await listPassTerms("learner@example.test")).toEqual([]);
-    expect(getDb).toHaveBeenCalledTimes(1);
+  it("names whose answer it is, with a full sign-in ahead of an emailed code", async () => {
+    expect((await listPassTerms(otp)).learner).toBe("email:learner@echelon.test");
+    expect((await listPassTerms(oauth)).learner).toBe("user:7");
+  });
+
+  it("does not resolve access for a learner who bought nothing", async () => {
+    withPurchases([]);
+    expect(await listPassTerms(otp)).toMatchObject({ passes: [], openCourses: [] });
+    expect(entitlements).not.toHaveBeenCalled();
+  });
+
+  it("returns the complete list of open courses with the passes, and marks those a team opens", async () => {
+    withPurchases([row("class1-water", -100)]);
+    entitlements.mockResolvedValue({ unlockedExamTypes: ["class1-water", "oit"], sharedExamTypes: ["class1-water"] });
+    expect(await listPassTerms(oauth)).toMatchObject({
+      passes: [{ productKey: "class1-water", state: "ended" }], openCourses: ["class1-water", "oit"], sharedCourses: ["class1-water"],
+    });
+    expect(entitlements).toHaveBeenCalledWith(oauth);
+  });
+
+  it("shows the course closed again once the team seat ends", async () => {
+    withPurchases([row("class1-water", -100)]);
+    entitlements.mockResolvedValue({ unlockedExamTypes: [] });
+    expect(await listPassTerms(otp)).toMatchObject({ passes: [{ state: "ended" }], openCourses: [], sharedCourses: [] });
   });
 });

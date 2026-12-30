@@ -57,5 +57,10 @@
   [56, "client/src/lib/trpcLinks.finalDispatch.test.ts", "practice operation final dispatch authority"],
   [57, "client/src/lib/trpcLinks.finalDispatch.browser.test.ts", "production practice final dispatch identity guard"],
   [58, "client/src/lib/practiceSaveOutbox.acknowledgement.test.ts", "practice retry acknowledgement-only reconciliation"],
-  [59, "client/src/components/AITutor.identityVerification.browser.test.ts", "settles finite identity reads, removes private DOM and blocks answers during refetch, resumes once and retires a foreign learner"]
+  [59, "client/src/components/AITutor.identityVerification.browser.test.ts", "settles finite identity reads, removes private DOM and blocks answers during refetch, resumes once and retires a foreign learner"],
+  [60, "client/src/pages/StudentDashboard.identity.browser.test.ts", "the dashboard after another learner signs in from a second tab"],
+  [61, "client/src/pages/AccountCoursePasses.browser.test.ts", "one once the team seat ends"],
+  [62, "client/src/components/PurchaseGate.keyboard.browser.test.ts", "keeps focus on the Buy button when the question count arrives late"],
+  [63, "client/src/hooks/useQuizSession.identityLoading.browser.test.ts", "tells a settled guest that nothing is saved"],
+  [64, "client/src/hooks/useQuizSession.identityLoading.browser.test.ts", "keeps the save failure and retry wording for a verified learner"]
 ]

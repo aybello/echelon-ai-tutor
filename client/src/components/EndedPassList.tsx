@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from "react";
 import { resolvePurchaseGateOffer } from "@shared/checkoutOffer";
 import { resolveCourseKey } from "@shared/courseRegistry";
 import { buildPricingHref } from "@shared/funnelNavigation";
@@ -19,12 +20,20 @@ export function passCourseName(productKey: string): string {
  * A learner whose 12 months are over sees what happened instead of a paywall
  * that treats them as a stranger.
  */
-export function EndedPassList({ passes }: { passes: readonly PassTerm[] }) {
+export function EndedPassList({ passes, checking = false }: { passes: readonly PassTerm[]; checking?: boolean }) {
   const tr = useT();
-  if (!passes.length) return null;
+  const section = useRef<HTMLElement>(null);
+  const space = useRef(0);
+  useLayoutEffect(() => {
+    if (section.current) space.current = section.current.offsetHeight + parseFloat(getComputedStyle(section.current).marginBottom || "0");
+    else if (!checking) space.current = 0;
+  });
+  // The list goes away while the account is rechecked, which happens on every
+  // return to the tab. Its space stays, so the page does not jump twice.
+  if (!passes.length) return checking && space.current ? <div aria-hidden="true" style={{ height: space.current }} /> : null;
   const french = tr("en", "fr") === "fr";
   return (
-    <section className="ended-passes" aria-labelledby="ended-passes-title">
+    <section ref={section} className="ended-passes" aria-labelledby="ended-passes-title">
       <h2 id="ended-passes-title">
         {passes.length === 1 ? tr("Your pass has ended", "Votre accès a pris fin") : tr("Passes that have ended", "Accès ayant pris fin")}
       </h2>
@@ -37,7 +46,7 @@ export function EndedPassList({ passes }: { passes: readonly PassTerm[] }) {
             <li key={pass.productKey}>
               <div>
                 <strong>{passCourseName(pass.productKey)}</strong>
-                <p>{tr(`Your access ended on ${ended}.`, `Votre accès a pris fin le ${ended}.`)}</p>
+                <p>{tr(`This pass ended on ${ended}.`, `Cet accès a pris fin le ${ended}.`)}</p>
               </div>
               {offer.available ? (
                 // A WPI pass is sold in both countries. Say which one, or the US site's
