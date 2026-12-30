@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { scoredMockQuestionNums } from "../server/mockExamSession";
 import { createRequire } from "node:module";
+import { createHmac } from "node:crypto";
 import type { RowDataPacket } from "mysql2/promise";
 
 // Load the fixture driver through the preloaded test-safety connection guard.
@@ -95,19 +96,26 @@ async function waitForRecordedGuides(email: string, courseKey: string, minimum: 
 }
 
 function paceGeneralApiWindow(page: Page) {
-  let remaining = 100;
+  let limit = 0;
+  let remaining = 0;
   let windowEndsAt = 0;
   const throttled: string[] = [];
   page.on("response", response => {
     if (!response.url().includes("/api/trpc/")) return;
     if (response.status() === 429) throttled.push(response.url());
     const headers = response.headers();
-    // OTP has a separate 10-request policy. Only track the general API window.
-    if (headers["ratelimit-limit"] !== "100") return;
+    // General API: 300 per signed-in learner, 400 per signed-out address.
+    // OTP and other restricted operations have separate, smaller policies.
+    const nextLimit = Number(headers["ratelimit-limit"]);
+    if (nextLimit !== 300 && nextLimit !== 400) return;
     const nextRemaining = Number(headers["ratelimit-remaining"]);
     const resetSeconds = Number(headers["ratelimit-reset"]);
     if (!Number.isFinite(nextRemaining) || !Number.isFinite(resetSeconds) || resetSeconds <= 0) return;
-    if (Date.now() >= windowEndsAt) remaining = 100;
+    if (limit !== nextLimit || Date.now() >= windowEndsAt) {
+      limit = nextLimit;
+      remaining = limit;
+      windowEndsAt = 0;
+    }
     remaining = Math.min(remaining, nextRemaining);
     windowEndsAt = Math.max(windowEndsAt, Date.now() + resetSeconds * 1000);
   });
@@ -117,7 +125,8 @@ function paceGeneralApiWindow(page: Page) {
     // failed saves, without changing the learner, IP or production limiter.
     if (remaining < headroom && windowEndsAt > Date.now()) {
       await page.waitForTimeout(windowEndsAt - Date.now() + 250);
-      remaining = 100;
+      expect(throttled, "The real API limiter must not reject this paced learner journey").toEqual([]);
+      remaining = limit;
       windowEndsAt = 0;
     }
   };
@@ -432,30 +441,76 @@ test(`${COURSE_NAME}: invitation, activation, mock recovery and manager reportin
 test.describe("paid practice paging and saved review", () => {
   const email = "practice-e2e-learner@echelon.test";
   const bankKey = "class3-water-dist";
-  test.beforeAll(async () => {
-    const db = await mysql.createConnection(process.env.DATABASE_URL!);
-  try {
-    await db.execute("INSERT INTO purchases (email, productKey, productName, amountCAD, stripeSessionId) VALUES (?, ?, 'Practice browser QA', 9900, 'cs_practice_browser_qa')", [email, bankKey]);
-    // Reproduce metadata left behind by an import: the advertised topic no
-    // longer exists on any visible question. Only actual modules should appear.
-    await db.execute("INSERT INTO question_bank_meta (bankKey, modules, totalQuestions) VALUES (?, ?, 85) ON DUPLICATE KEY UPDATE modules = VALUES(modules), totalQuestions = VALUES(totalQuestions)", [bankKey, JSON.stringify(["Retired module"])]);
-    for (let i = 0; i < 85; i++) {
-      await db.execute("INSERT INTO questions (bankKey, questionNum, module, difficulty, question, options, correctIndex, explanation, reviewStatus, isCalc) VALUES (?, ?, ?, 'hard', ?, ?, 0, 'Browser practice QA.', 'approved', 'yes')", [
-        bankKey, 960001 + i, i < 75 ? "Paging module" : "Rare module", `Browser practice item ${i + 1}`, '["Correct practice answer","Wrong B","Wrong C","Wrong D"]',
-      ]);
-    }
-    await db.execute("INSERT INTO bookmarks (studentEmail, bankKey, questionId) VALUES (?, ?, 960081)", [email, bankKey]);
-    await db.execute("INSERT INTO question_attempts (studentEmail, examType, bankKey, courseKey, questionId, topic, correct, confidence) VALUES (?, ?, ?, ?, 960082, 'Rare module', 'no', 'low')", [email, bankKey, bankKey, bankKey]);
-  } finally { await db.end(); }
+  const practiceTest = test.extend<{ practiceDb: Awaited<ReturnType<typeof mysql.createConnection>> }>({
+    practiceDb: async ({ page }, use) => {
+      const emailHash = createHmac("sha256", process.env.JWT_SECRET!).update(`assessment-activity:v1:email:${email}`).digest("hex");
+      const db = await mysql.createConnection(process.env.DATABASE_URL!);
+      let restoreMetadata = false;
+      let ownsLearner = false;
+      let metadata: RowDataPacket[] = [];
+      try {
+        [metadata] = await db.execute<RowDataPacket[]>("SELECT modules, totalQuestions FROM question_bank_meta WHERE bankKey = ?", [bankKey]);
+        // Fail on unexpected existing fixtures; never mask a leaked purchase
+        // with INSERT IGNORE/upsert or delete somebody else's question rows.
+        const [existing] = await db.execute<RowDataPacket[]>("SELECT questionNum FROM questions WHERE bankKey = ? AND questionNum BETWEEN 960001 AND 960085", [bankKey]);
+        expect(existing).toHaveLength(0);
+        // A bookmark, OTP or activity row can exist without a purchase/profile.
+        // Check every later cleanup scope before claiming this synthetic owner.
+        const [learners] = await db.execute<RowDataPacket[]>(`
+          SELECT 'purchases' AS source FROM purchases WHERE email = ?
+          UNION ALL SELECT 'student_profiles' FROM student_profiles WHERE studentEmail = ?
+          UNION ALL SELECT 'assessment_activity_sessions' FROM assessment_activity_sessions WHERE emailHash = ? AND courseKey = ?
+          UNION ALL SELECT 'learning_activity_sessions' FROM learning_activity_sessions WHERE studentEmail = ? AND courseKey = ?
+          UNION ALL SELECT 'question_attempts' FROM question_attempts WHERE studentEmail = ? AND bankKey = ?
+          UNION ALL SELECT 'bookmarks' FROM bookmarks WHERE studentEmail = ? AND bankKey = ?
+          UNION ALL SELECT 'learner_onboarding' FROM learner_onboarding WHERE studentEmail = ? AND courseKey = ?
+          UNION ALL SELECT 'email_otp_codes' FROM email_otp_codes WHERE email = ?
+        `, [email, email, emailHash, bankKey, email, bankKey, email, bankKey, email, bankKey, email, bankKey, email]);
+        expect(learners).toHaveLength(0);
+        ownsLearner = true;
+        await db.execute("INSERT INTO purchases (email, productKey, productName, amountCAD, stripeSessionId) VALUES (?, ?, 'Practice browser QA', 9900, 'cs_practice_browser_qa')", [email, bankKey]);
+        // Reproduce metadata left behind by an import: the advertised topic no
+        // longer exists on any visible question. Only actual modules should appear.
+        restoreMetadata = true;
+        await db.execute("INSERT INTO question_bank_meta (bankKey, modules, totalQuestions) VALUES (?, ?, 85) ON DUPLICATE KEY UPDATE modules = VALUES(modules), totalQuestions = VALUES(totalQuestions)", [bankKey, JSON.stringify(["Retired module"])]);
+        for (let i = 0; i < 85; i++) {
+          await db.execute("INSERT INTO questions (bankKey, questionNum, module, difficulty, question, options, correctIndex, explanation, reviewStatus, isCalc) VALUES (?, ?, ?, 'hard', ?, ?, 0, 'Browser practice QA.', 'approved', 'yes')", [
+            bankKey, 960001 + i, i < 75 ? "Paging module" : "Rare module", `Browser practice item ${i + 1}`, '["Correct practice answer","Wrong B","Wrong C","Wrong D"]',
+          ]);
+        }
+        await db.execute("INSERT INTO bookmarks (studentEmail, bankKey, questionId) VALUES (?, ?, 960081)", [email, bankKey]);
+        await db.execute("INSERT INTO question_attempts (studentEmail, examType, bankKey, courseKey, questionId, topic, correct, confidence) VALUES (?, ?, ?, ?, 960082, 'Rare module', 'no', 'low')", [email, bankKey, bankKey, bankKey]);
+        await use(db);
+      } finally {
+        try {
+          // Stop late browser writes before restoring the shared bank metadata.
+          await page.close();
+          if (ownsLearner) {
+            await db.execute("DELETE FROM assessment_activity_events WHERE sessionId IN (SELECT sessionId FROM assessment_activity_sessions WHERE emailHash = ? AND courseKey = ?)", [emailHash, bankKey]);
+            await db.execute("DELETE FROM assessment_activity_sessions WHERE emailHash = ? AND courseKey = ?", [emailHash, bankKey]);
+            await db.execute("DELETE FROM learning_activity_sessions WHERE studentEmail = ? AND courseKey = ?", [email, bankKey]);
+            await db.execute("DELETE FROM question_attempts WHERE studentEmail = ? AND bankKey = ?", [email, bankKey]);
+            await db.execute("DELETE FROM bookmarks WHERE studentEmail = ? AND bankKey = ?", [email, bankKey]);
+            await db.execute("DELETE FROM student_profiles WHERE studentEmail = ?", [email]);
+            await db.execute("DELETE FROM learner_onboarding WHERE studentEmail = ? AND courseKey = ?", [email, bankKey]);
+            await db.execute("DELETE FROM email_otp_codes WHERE email = ?", [email]);
+            await db.execute("DELETE FROM purchases WHERE email = ? AND stripeSessionId = 'cs_practice_browser_qa'", [email]);
+            await db.execute("DELETE FROM questions WHERE bankKey = ? AND questionNum BETWEEN 960001 AND 960085", [bankKey]);
+          }
+          if (restoreMetadata) {
+            if (metadata.length) await db.execute("UPDATE question_bank_meta SET modules = ?, totalQuestions = ? WHERE bankKey = ?", [metadata[0].modules, metadata[0].totalQuestions, bankKey]);
+            else await db.execute("DELETE FROM question_bank_meta WHERE bankKey = ?", [bankKey]);
+          }
+        } finally { await db.end(); }
+      }
+    },
   });
 
   // These are independent journeys. The combined automation exceeds three
   // real request windows; keep both cases bounded without relaxing the limiter.
-  test("paid practice continues past 50 questions", async ({ page }) => {
+  practiceTest("paid practice continues past 50 questions", async ({ page, practiceDb: db }) => {
     test.setTimeout(180_000);
-    const db = await mysql.createConnection(process.env.DATABASE_URL!);
     const paceApi = paceGeneralApiWindow(page);
-    try {
     await page.setExtraHTTPHeaders({ "X-Forwarded-For": "192.0.2.30" });
     await page.addInitScript(() => {
       localStorage.setItem("echelon_qbank_class3-water-dist", JSON.stringify({ questions: [{ id: 42, question: "Legacy private cached question" }] }));
@@ -502,6 +557,10 @@ test.describe("paid practice paging and saved review", () => {
         await expect(feedback).toBeVisible();
         await feedback.getByRole("button", { name: "Not now", exact: true }).click();
         await expect(feedback).toHaveCount(0);
+        // Completion and the next paid queue are separate request bursts.
+        // Measured with guarded per-operation writes: the restart adds nine
+        // requests after completion, so reserve its own budget before clicking.
+        await paceApi(15);
         await page.getByRole("button", { name: /New Session/ }).click();
       }
     }
@@ -516,10 +575,9 @@ test.describe("paid practice paging and saved review", () => {
     expect(await page.evaluate(() => localStorage.getItem("practice_progress_sentinel"))).toBe("keep");
     await expect(page.getByText("Legacy private cached question", { exact: true })).toHaveCount(0);
     await paceApi(0);
-    } finally { await db.end(); }
   });
 
-  test("paid practice loads saved review slices and reconciles direct topic links", async ({ page }) => {
+  practiceTest("paid practice loads saved review slices and reconciles direct topic links", async ({ page, practiceDb }) => {
     const paceApi = paceGeneralApiWindow(page);
     await page.setExtraHTTPHeaders({ "X-Forwarded-For": "192.0.2.30" });
     // Retain the same learner/IP and observe its real remaining budget before

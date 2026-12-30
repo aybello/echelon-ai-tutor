@@ -19,6 +19,7 @@ import { localeForCourse, studyText, type StudyLocale, type StudyStringKey } fro
 import { resolveCourseKey } from "@shared/courseRegistry";
 import type { LabFocus } from "@shared/processLab";
 import { useStudyLocale } from "@/lib/studyLocale";
+import { PracticeIdentityVerificationOwned } from "./PracticeIdentityVerification";
 
 type Send = (input: { messages: TutorHistoryMessage[] }, signal: AbortSignal) => Promise<{ reply: string }>;
 export interface TutorAdapter {
@@ -43,8 +44,10 @@ export default function AITutor(props: Props) {
 }
 // These hooks and credentials belong only to the existing product-backed path.
 function AccountTutor(props: Props) {
-  const account = trpc.auth.me.useQuery(undefined, { retry: false, staleTime: 0, refetchOnWindowFocus: false });
-  const email = trpc.dashboardAuth.me.useQuery(undefined, { retry: false, staleTime: 0, refetchOnWindowFocus: false });
+  const parentOwnsVerification = useContext(PracticeIdentityVerificationOwned);
+  const mountObservation = parentOwnsVerification ? { refetchOnMount: false as const } : {};
+  const account = trpc.auth.me.useQuery(undefined, { retry: false, staleTime: 0, refetchOnWindowFocus: false, ...mountObservation });
+  const email = trpc.dashboardAuth.me.useQuery(undefined, { retry: false, staleTime: 0, refetchOnWindowFocus: false, ...mountObservation });
   const locale = localeForCourse(resolveCourseKey(props.examType));
   const close = useRef(props.onClose);
   close.current = props.onClose;

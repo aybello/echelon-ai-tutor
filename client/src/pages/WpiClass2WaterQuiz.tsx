@@ -81,6 +81,7 @@ export default function WpiClass2WaterQuiz() {
       questionStatus={session.questionStatus}
       questionError={session.questionError}
       identityPaused={session.identityPaused}
+      ownsIdentityVerification
       onRetryIdentity={session.retryIdentity}
       onRetryQuestions={session.retryQuestions}
       current={session.current}

@@ -56,5 +56,6 @@
   [55, "client/src/hooks/useLearningActivitySession.identityPause.browser.test.ts", "learning recorder identity pause and owner lifetime"],
   [56, "client/src/lib/trpcLinks.finalDispatch.test.ts", "practice operation final dispatch authority"],
   [57, "client/src/lib/trpcLinks.finalDispatch.browser.test.ts", "production practice final dispatch identity guard"],
-  [58, "client/src/lib/practiceSaveOutbox.acknowledgement.test.ts", "practice retry acknowledgement-only reconciliation"]
+  [58, "client/src/lib/practiceSaveOutbox.acknowledgement.test.ts", "practice retry acknowledgement-only reconciliation"],
+  [59, "client/src/components/AITutor.identityVerification.browser.test.ts", "settles finite identity reads, removes private DOM and blocks answers during refetch, resumes once and retires a foreign learner"]
 ]

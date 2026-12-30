@@ -52,6 +52,7 @@ import "./QuizPage.css";
 import "./FocusedPractice.css";
 import type { QuizMode } from "./QuizModeBar";
 import { isQuick10Eligible, quick10Href } from "@/lib/nextStepHref";
+import { PracticeIdentityVerificationOwned } from "./PracticeIdentityVerification";
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 
@@ -136,6 +137,9 @@ export interface QuizShellProps {
   questionStatus?: "loading" | "error" | "empty";
   questionError?: string;
   identityPaused?: boolean;
+  /** Opt in only when the route's live strict useQuizSession owns verification
+   * and supplies identityPaused. Does not grant identity or course access. */
+  ownsIdentityVerification?: boolean;
   onRetryIdentity?: () => void;
   onRetryQuestions?: () => void;
   selected: number | null;
@@ -278,6 +282,7 @@ export default function QuizShell({
   onCalcOnlyToggle,
   current,
   identityPaused = false,
+  ownsIdentityVerification = false,
   onRetryIdentity,
   questionStatus, questionError, onRetryQuestions,
   selected,
@@ -1009,7 +1014,9 @@ export default function QuizShell({
       {/* Same shared panel and context for every course, in its own screen slot. */}
       {tutorOpen && renderAITutor && (
         <TutorPanelPlacement.Provider value="workspace">
-          <div ref={tutorSlotRef} className="practice-tutor-slot">{renderAITutor(dismissTutor)}</div>
+          <PracticeIdentityVerificationOwned.Provider value={ownsIdentityVerification}>
+            <div ref={tutorSlotRef} className="practice-tutor-slot">{renderAITutor(dismissTutor)}</div>
+          </PracticeIdentityVerificationOwned.Provider>
         </TutorPanelPlacement.Provider>
       )}
       {showSessionRail && (

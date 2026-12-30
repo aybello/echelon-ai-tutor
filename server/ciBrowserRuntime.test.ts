@@ -33,6 +33,21 @@ describe("Quality Gate dependencies", () => {
     expect(job("database")).toMatch(/- &baseline[\s\S]*?db:verify-schema --strict[\s\S]*?db:reset-forward-rehearsal/);
     expect(job("browser")).toMatch(/mailpit:[\s\S]*?- \*baseline[\s\S]*?Seed the Teams Course Pass browser journey/);
   });
+
+  it("requires the real practice receipt retry suite on the disposable MySQL service", () => {
+    const phases = job("database").split(/\n(?= {6}- )/)
+      .filter(phase => phase.startsWith("      - name: Database-backed practice receipt retries\n"));
+    expect(phases).toHaveLength(1);
+    const phase = phases[0];
+    expect(phase).toContain('env -i PATH="$PATH" HOME=/tmp CI=1 NODE_ENV=test');
+    expect(phase).toContain("ECHELON_TEST_DATABASE=I_UNDERSTAND_THIS_IS_A_DISPOSABLE_LOCAL_DATABASE");
+    expect(phase).toContain("DATABASE_URL=mysql://root:root@127.0.0.1:3306/echelon_ci");
+    expect(phase).toContain("AUDIT_INTEGRATION_TEST_DB=1 PRACTICE_MYSQL_TEST_DB=1");
+    expect(phase).toContain("node --require ./scripts/test-safety.cjs ./node_modules/vitest/vitest.mjs run");
+    expect(phase).toContain("--maxWorkers 1 --minWorkers 1 --no-file-parallelism");
+    expect(phase).toContain("server/practiceAttemptStore.mysql.test.ts");
+    expect(phase).not.toMatch(/continue-on-error|if:|\|\||--(?:testNamePattern|exclude|passWithNoTests)/);
+  });
 });
 
 describe("CI browser runtime prerequisites", () => {
