@@ -23,7 +23,7 @@ beforeAll(async () => {
       import { observable } from '@trpc/server/observable';
       import { trpc } from '@/lib/trpc';
       import { useQuizSession } from './client/src/hooks/useQuizSession';
-      import PracticeSaveStatus, { useVerifiedPracticeSaveScope } from './client/src/components/PracticeSaveStatus';
+      import PracticeSaveStatus, { notifyPracticeSave, useVerifiedPracticeSaveScope } from './client/src/components/PracticeSaveStatus';
       Math.random=()=>0;
       Object.defineProperty(navigator,'doNotTrack',{value:'1',configurable:true});
       window.attempts=[]; window.scopes=[]; window.mounts=0; window.unmounts=0;
@@ -42,6 +42,7 @@ beforeAll(async () => {
           .then(data=>{if(active){observer.next({result:{data}});observer.complete()}},error=>{if(active)observer.error(error)});
         return ()=>{active=false};
       })]});
+      window.notifyPracticeSave=notifyPracticeSave;
       window.refetchAuth=()=>client.refetchQueries({queryKey:authKey,exact:true});
       function NavigationObserver(){
         // SiteNav mounts only inside QuizShell's current-question branch. Its
@@ -118,7 +119,7 @@ type Fixture = {
   release?: () => void;
   activity: string[];
 };
-async function setup() {
+async function setup(start: Partial<Fixture> = {}) {
   const context = await browser.newContext();
   const page = await context.newPage();
   const fixture: Fixture = {
@@ -128,6 +129,7 @@ async function setup() {
     questions: 0,
     held: false,
     activity: [],
+    ...start,
   };
   await page.route("**/*", async route => {
     const url = new URL(route.request().url());
@@ -431,6 +433,38 @@ describe("quiz actor identity versus strict save verification", () => {
         .toContain("Your practice is paused");
       expect(await page.getByTestId("question").count()).toBe(0);
       expect(fixture.activity).toEqual([]);
+    } finally {
+      fixture.release?.();
+      await page.context().close();
+    }
+  });
+  it("tells a settled guest that nothing is saved, and that signing in saves future answers only", async () => {
+    const { page, fixture } = await setup({ user: null });
+    try {
+      await page.getByTestId("question").waitFor();
+      const status = page.getByRole("status");
+      await expect.poll(() => status.textContent()).toBe("You are not signed in, so your answers are not saved. Sign in to save your future answers.");
+      expect(await page.getByText("Your practice is paused").count()).toBe(0);
+      // Checking again must not tell someone who may be signed in that they are not.
+      fixture.held = true;
+      const checks = fixture.auth;
+      await page.evaluate(() => { void (window as any).refetchAuth(); });
+      await expect.poll(() => fixture.auth).toBe(checks + 1);
+      await expect.poll(() => page.getByText("You are not signed in").count()).toBe(0);
+    } finally {
+      fixture.release?.();
+      await page.context().close();
+    }
+  });
+  it("keeps the save failure and retry wording for a verified learner, never the guest message", async () => {
+    const { page, fixture } = await setup();
+    try {
+      await settled(page);
+      await page.evaluate(() => (window as any).notifyPracticeSave((window as any).strictScope, "Your answer was not saved.", { operationId: "synthetic-op", unavailable: true }));
+      const status = page.getByRole("status");
+      await expect.poll(() => status.textContent()).toContain("Your answer was not saved.");
+      expect(await status.textContent()).not.toContain("not signed in");
+      expect(await page.getByTestId("question").count()).toBe(1);
     } finally {
       fixture.release?.();
       await page.context().close();

@@ -136,3 +136,24 @@ test("an ordinary component error is not disguised as an update or automatically
   expect(documents).toBe(1);
   expect(await page.evaluate(() => sessionStorage.getItem("echelon:chunk-retry"))).toBeNull();
 });
+
+// A slow connection shows the loading screen for seconds, so it must speak the course's language.
+for (const [name, module, path, words, lang] of [
+  ["a Québec course", "QcBankStudyRoute", "/quebec/pratique/qc-ord", /^Chargement des questions : .+\(ORD\).*…$/, "fr-CA"],
+  ["an Ontario course", "Class2WaterQuiz", "/class2-water", /^Loading Class 2 .+ questions…$/, null],
+] as const) {
+  test(`${name} loads in its own language on a slow connection, whatever the site language`, async ({ page }) => {
+    await mockStudy(page);
+    await page.addInitScript(language => localStorage.setItem("echelon-site-language", language), lang ? "en" : "fr");
+    let arrive = () => {};
+    const slow = new Promise<void>(resolve => { arrive = resolve; });
+    await page.route(`**/assets/${module}-*.js`, async route => { await slow; await route.continue(); });
+    await page.goto(path, { waitUntil: "commit" });
+    const loading = page.locator("main .app-loading");
+    await expect(loading.locator("p")).toHaveText(words);
+    await expect(loading).toHaveAttribute("aria-label", lang ? "Chargement de la page" : "Loading page");
+    expect(await loading.evaluate(el => el.closest("main")!.getAttribute("lang"))).toBe(lang);
+    arrive();
+    await expect(loading).toHaveCount(0);
+  });
+}

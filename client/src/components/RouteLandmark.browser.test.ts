@@ -63,6 +63,7 @@ it.each(["with", "without"])("keeps one accessible main through Suspense resolvi
         // This page has no practice address, so the loader shows its plain form.
         const practiceCourseAt = () => undefined;
         const QuestionOutline = () => null;
+        const tr = english => english;
         ${pageLoader}
         function ResolvedPage() {
           return ${landmarkOwnership === "with"

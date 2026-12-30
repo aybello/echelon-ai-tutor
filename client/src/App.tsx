@@ -7,7 +7,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import RouteLandmark from "./components/RouteLandmark";
 import SkipLink from "./components/SkipLink";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import { SiteLanguageProvider } from "@/lib/siteLanguage";
+import { SiteLanguageProvider, tr } from "@/lib/siteLanguage";
 import { trpc } from "@/lib/trpc";
 import PhoneCollectionModal from "./components/PhoneCollectionModal";
 import MarketingPageViewTracker from "./components/MarketingPageViewTracker";
@@ -286,13 +286,16 @@ const Class4WastewaterCollFlashcards = lazy(() => import("./pages/Class4Wastewat
 // where the site header will sit and, on a practice page, the outline of a
 // question. It stays in place until the page itself is ready.
 function PageLoader() {
-  const practice = practiceCourseAt(typeof window === "undefined" ? "" : window.location.pathname);
+  const path = typeof window === "undefined" ? "" : window.location.pathname;
+  const practice = practiceCourseAt(path);
+  // Study screens follow the course's language, not the site's: a Québec course is always French.
+  const french = /^\/quebec\/(?:pratique|examen|cartes)\//.test(path) || (!practice && tr("en", "fr") === "fr");
   return (
-    <main className={practice ? "app-shell--study" : undefined}>
+    <main className={practice ? "app-shell--study" : undefined} lang={french ? "fr-CA" : undefined}>
       <div className="app-shell-bar" aria-hidden="true">Echelon Institute</div>
-      <div className="app-loading" role="status" aria-label="Loading page">
+      <div className="app-loading" role="status" aria-label={french ? "Chargement de la page" : "Loading page"}>
         <span className="app-loading-spinner" aria-hidden="true" />
-        {practice && <p>Loading {practice.displayName} questions…</p>}
+        {practice && <p>{french ? `Chargement des questions : ${practice.displayName}…` : `Loading ${practice.displayName} questions…`}</p>}
       </div>
       {practice && <QuestionOutline />}
     </main>

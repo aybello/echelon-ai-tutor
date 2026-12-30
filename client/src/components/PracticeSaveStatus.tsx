@@ -94,7 +94,9 @@ export function useStablePracticeActorKey(courseKey: string, anonymous?: { curre
 export default function PracticeSaveStatus({ courseKey }: { courseKey?: string }) {
   const scope = useVerifiedPracticeSaveScope(courseKey ?? "", true);
   const t = useStudyText();
-  const actor = useStablePracticeActorKey(courseKey ?? "", undefined, undefined, true);
+  const guest = useRef(false);
+  const checking = useRef(false);
+  const actor = useStablePracticeActorKey(courseKey ?? "", guest, checking, true);
   const lifetime = useRef({ actor, generation: 0 });
   if (lifetime.current.actor !== actor) lifetime.current = { actor, generation: lifetime.current.generation + 1 };
   const dispatchReady = usePracticeDispatchReady(courseKey ?? "");
@@ -115,7 +117,8 @@ export default function PracticeSaveStatus({ courseKey }: { courseKey?: string }
     window.addEventListener("storage", changed);
     return () => { mounted.current = false; activeScope.current = null; listeners.delete(changed); window.removeEventListener("storage", changed); };
   }, []);
-  if (!scope) return <p role="status" className="px-4 py-2 text-xs">{t("save.localOnly")}</p>;
+  // Say "not signed in" only once that is settled. During a check, or if it fails, the learner may well be signed in.
+  if (!scope) return <p role="status" className="px-4 py-2 text-xs">{t(guest.current && !checking.current ? "save.guest" : "save.checking")}</p>;
   let pending: PendingPracticeSave[] = [];
   let unavailable = false;
   try {

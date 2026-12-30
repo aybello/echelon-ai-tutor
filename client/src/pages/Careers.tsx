@@ -1,6 +1,7 @@
 import JobQualificationCheck from "@/components/JobQualificationCheck";
 import { jobsQueryHref, readJobsQuery } from "@/lib/jobsSearchUrl";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useSearch } from "wouter";
 import SiteFooter from "@/components/SiteFooter";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Dialog, DialogClose, DialogOverlay, DialogPortal, DialogTitle } from "@/components/ui/dialog";
@@ -352,18 +353,20 @@ export default function Careers() {
     writeAddress({ ...search, province, page: totalPages }, "replace");
   }, [correctingPage, isFetching, totalPages, search, province]);
 
-  // Back and Forward move between searches.
+  // The address decides what is on screen. Back, Forward and links to another
+  // search all land here, and a posting opened from the previous one is closed.
+  const address = useSearch();
+  const shownAddress = useRef(address);
   useEffect(() => {
-    const restore = () => {
-      const next = readAddress();
-      setProvince(next.province);
-      setDraft({ keyword: next.keyword, location: next.location });
-      setSearch({ keyword: next.keyword, location: next.location });
-      setPage(next.page);
-    };
-    window.addEventListener("popstate", restore);
-    return () => window.removeEventListener("popstate", restore);
-  }, []);
+    if (shownAddress.current === address) return;
+    shownAddress.current = address;
+    const next = readAddress();
+    setProvince(next.province);
+    setDraft({ keyword: next.keyword, location: next.location });
+    setSearch({ keyword: next.keyword, location: next.location });
+    setPage(next.page);
+    setSelectedJob(null);
+  }, [address]);
 
   function apply(nextProvince: Province) {
     const next = { keyword: draft.keyword.trim(), location: draft.location.trim() };

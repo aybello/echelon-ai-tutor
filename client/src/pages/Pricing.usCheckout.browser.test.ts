@@ -25,10 +25,13 @@ beforeAll(async () => {
       export const trpc={funnelAnalytics:{track:mutateNothing},stripe:{
         getMySubscriptions:empty,getMySubscriptionsForEmailSession:empty,
         createSubscriptionCheckout:mutateNothing,
-        getCommercialAvailability:{useQuery:()=>({
-          data:{products:["us-class1-water","us-class1-water-dist","us-texas-class-d-water","wpi-class1-water","wpi-class1-water-dist","wpi-class2-water-dist","wpi-class3-water"].map(key=>({key,questionCount:200}))},
-          isError:window.statusFlag==="inventory-error"
-        })},
+        getCommercialAvailability:{useQuery:()=>{
+          const [failed,setFailed]=useState(window.statusFlag==="inventory-error");
+          return {
+            data:failed?undefined:{products:["us-class1-water","us-class1-water-dist","us-texas-class-d-water","wpi-class1-water","wpi-class1-water-dist","wpi-class2-water-dist","wpi-class3-water"].map(key=>({key,questionCount:200}))},
+            isError:failed, isLoading:false, isFetching:false, refetch:()=>{window.retries=(window.retries||0)+1;setFailed(false);}
+          };
+        }},
         checkAccess:{useQuery:({examType})=>{
           const [failed,retry]=useState(window.statusFlag==="access-error");
           return {isError:failed, refetch:()=>retry(false),data:{hasAccess:examType===window.owned}};
@@ -191,6 +194,37 @@ describe("US individual pricing checkout", {timeout: 20_000}, () => {
       expect(await calls(page)).toEqual([]);
       await link.click();
       await page.waitForURL(expected);
+    } finally { await page.close(); }
+  });
+
+  it.each([
+    ["Canada", "https://echeloninstitute.ca/pricing?province=BC", 390, 844], ["Canada", "https://echeloninstitute.ca/pricing?province=BC", 1280, 900],
+    ["the US", "https://echelonpass.com/pricing?country=US&state=WA", 390, 844], ["the US", "https://echelonpass.com/pricing?country=US&state=WA", 1280, 900],
+  ] as const)("says beside the price list in %s that courses could not be checked, and recovers (%s, %i wide)", async (_, url, width, height) => {
+    const page = await browser.newPage({ viewport: { width, height } });
+    try {
+      await mount(page, url, "inventory-error");
+      const list = page.getByRole("region", { name: /^Prices for/ });
+      const alert = list.getByRole("alert");
+      await alert.waitFor();
+      expect(await alert.textContent()).toContain("We could not check which courses are open for purchase.");
+      // Prices stay readable. Nothing looks clickable that would do nothing you can see.
+      const course = list.getByRole("button", { name: /Class (III|3)|Class III/ }).first();
+      expect(await course.isDisabled()).toBe(true);
+      const before = page.url();
+      await course.click({ force: true });
+      expect(page.url()).toBe(before);
+      expect(await page.getByRole("button", { name: /Buy course pass|^Get .*Pass/ }).count()).toBe(0);
+
+      await alert.getByRole("button", { name: "Try again" }).click();
+      await alert.waitFor({ state: "detached" });
+      expect(await page.evaluate(() => (window as any).retries)).toBe(1);
+      expect(await course.isEnabled()).toBe(true);
+      await course.click();
+      await page.waitForURL(/product=wpi-class3-water/);
+      const buy = page.getByRole("button", { name: /Buy course pass|^Get .*Pass/ }).first();
+      await buy.waitFor();
+      expect(await calls(page)).toEqual([]);
     } finally { await page.close(); }
   });
 

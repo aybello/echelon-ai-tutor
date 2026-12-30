@@ -227,6 +227,43 @@ test("the first Tab stop skips the menu and lands on the page's own heading", as
   expect((await skip.boundingBox())!.height).toBeLessThanOrEqual(1);
 });
 
+for (const [layout, width, height] of [["phone", 390, 844], ["desktop", 1280, 900]] as const) {
+  test(`skipping the menu on US Courses keeps the state and stream choices ahead (${layout})`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/us/courses?country=US");
+    const heading = page.getByRole("heading", { level: 1 }).first();
+    await heading.waitFor();
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Enter");
+    await expect(heading).toBeFocused();
+    await expect(heading).toBeInViewport();
+    // The next stop is the first choice on the page, not something further down.
+    await page.keyboard.press("Tab");
+    expect(await page.evaluate(() => {
+      const first = document.querySelector<HTMLElement>(".us-page select, .us-page a[href], .us-page button, .us-page input");
+      return first === document.activeElement;
+    })).toBe(true);
+  });
+
+  test(`skipping the menu on a paid course lands on the paywall, not the preview behind it (${layout})`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.route("**/api/trpc/**", route => {
+      const names = decodeURIComponent(new URL(route.request().url()).pathname.split("/api/trpc/")[1]).split(",");
+      const results = names.map(name => ({ result: { data: { json: name === "stripe.checkAccess" ? { hasAccess: false } : name === "quiz.getBankMeta" ? { totalQuestions: 500 } : null } } }));
+      return route.fulfill({ json: new URL(route.request().url()).searchParams.has("batch") ? results : results[0] });
+    });
+    await page.goto("/us/games/fl-water-treatment-c");
+    const gate = page.getByRole("dialog");
+    await expect(gate).toBeVisible();
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    const skip = page.getByRole("link", { name: "Skip to content", exact: true });
+    await skip.focus();
+    await page.keyboard.press("Enter");
+    await expect(gate).toBeFocused();
+    expect(await page.evaluate(() => !document.activeElement?.closest("[inert]"))).toBe(true);
+  });
+}
+
 test("French pages say they are French, and name an English-only course as English", async ({ page }) => {
   // Start in French once. Later in this test the visitor switches to English.
   await page.addInitScript(() => { if (!localStorage.getItem("echelon-site-language")) localStorage.setItem("echelon-site-language", "fr"); });

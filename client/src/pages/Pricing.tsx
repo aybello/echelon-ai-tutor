@@ -1106,7 +1106,12 @@ const PRICING_STYLES = `
     background: #fff; color: #0F172A; font-family: inherit; font-size: 15px; font-weight: 600;
     line-height: 1.25; text-align: left; cursor: pointer;
   }
-  .pricing-price-courses button:hover { border-color: #1757B8; background: #EAF2FC; }
+  .pricing-price-courses button:hover:not(:disabled) { border-color: #1757B8; background: #EAF2FC; }
+  .pricing-price-courses button:disabled { cursor: default; border-color: #E2E8F0; background: #F8FAFC; color: #475569; }
+  .pricing-price-alert { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 0 0 14px; padding: 12px 16px; border: 1px solid #F3D9A4; border-radius: 12px; background: #FFFBEB; text-align: left; }
+  .pricing-price-alert p { flex: 1 1 16rem; margin: 0; color: #713F12; font-size: 14px; line-height: 1.5; }
+  .pricing-price-alert button { min-height: 44px; padding: 8px 18px; border: 1.5px solid #1757B8; border-radius: 10px; background: #fff; color: #10458F; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .pricing-price-alert button:disabled { cursor: default; opacity: .7; }
   .pricing-price-courses button[aria-pressed="true"] {
     border-color: #1757B8; background: #E3EFFD; color: #10458F; box-shadow: inset 0 0 0 1px #1757B8;
   }
@@ -1492,6 +1497,15 @@ export default function Pricing() {
   const priceList = (
     <section className="pricing-price-list" aria-labelledby="pricing-price-list-heading">
       <h2 id="pricing-price-list-heading">{isUSPreparation ? tr("Prices for courses shared across states", "Tarifs des cours communs à plusieurs États") : tr(`Prices for ${provinceInfo.name}`, `Tarifs pour ${provinceInfo.name}`)}</h2>
+      {/* Checkout needs the live check. When it fails, say so here, where the learner is choosing. */}
+      {commercialAvailability.isError && (
+        <div role="alert" className="pricing-price-alert">
+          <p>{tr("We could not check which courses are open for purchase. You can still read the prices. Try again to choose a course.", "Nous n’avons pas pu vérifier quels cours sont offerts à l’achat. Les tarifs restent affichés. Réessayez pour choisir un cours.")}</p>
+          <button type="button" disabled={commercialAvailability.isFetching} onClick={() => void commercialAvailability.refetch()}>
+            {commercialAvailability.isFetching ? tr("Checking…", "Vérification…") : tr("Try again", "Réessayer")}
+          </button>
+        </div>
+      )}
       {priceRows.length > 0 ? (
         <ul>
           {priceRows.map(row => (
@@ -1500,7 +1514,7 @@ export default function Pricing() {
               <span className="pricing-price-courses">
                 {row.courses.map(product => {
                   const grade = localGrade(product.key);
-                  return <button type="button" key={product.key} aria-pressed={product.key === selectedIndividualKey} onClick={() => choosePass(product.key)}>{grade && `${grade} · `}{product.shortName}</button>;
+                  return <button type="button" key={product.key} disabled={commercialAvailability.isError} aria-pressed={product.key === selectedIndividualKey} onClick={() => choosePass(product.key)}>{grade && `${grade} · `}{product.shortName}</button>;
                 })}
               </span>
             </li>

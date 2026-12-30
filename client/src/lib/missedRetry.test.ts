@@ -12,12 +12,17 @@ describe("wording for missed questions", () => {
     expect(railMissedKey(49)).toBe("rail.missedMany");
   });
 
-  it("says 'latest' once the number is only the size of one retry", () => {
-    expect(retryMistakeKey(MISSED_RETRY_LIMIT)).toBe("practice.retryMistakeLatest");
-    expect(railMissedKey(MISSED_RETRY_LIMIT)).toBe("rail.missedLatest");
-    expect(practiceStrings["practice.retryMistakeLatest"].en).toBe("🔁 Retry your latest {count} mistakes");
-    expect(practiceStrings["rail.missedLatest"].en).toContain("{count} or more missed questions");
-    for (const key of ["practice.retryMistakeLatest", "rail.missedLatest"] as const) expect(practiceStrings[key].fr).toContain("{count}");
+  // The count stops at 50 and the retry itself is drawn at random from every
+  // open mistake, so the wording may not promise a total, a size or an order.
+  it("says '50 or more' at the limit, and promises neither an order nor a size", () => {
+    expect(retryMistakeKey(MISSED_RETRY_LIMIT)).toBe("practice.retryMistakeAtLeast");
+    expect(railMissedKey(MISSED_RETRY_LIMIT)).toBe("rail.missedAtLeast");
+    const button = practiceStrings["practice.retryMistakeAtLeast"], rail = practiceStrings["rail.missedAtLeast"];
+    expect(button.en).toBe("🔁 Retry mistakes ({count} or more)");
+    expect(button.fr).toBe("🔁 Reprendre les erreurs ({count} ou plus)");
+    expect(rail.en).toContain("{count} or more missed questions");
+    expect(rail.fr).toContain("{count} questions manquées ou plus");
+    for (const text of [button, rail]) expect(`${text.en} ${text.fr}`).not.toMatch(/latest|newest|recent|dernière|récent/i);
   });
 
   it("uses the same limit the practice session asks the server for", () => {
