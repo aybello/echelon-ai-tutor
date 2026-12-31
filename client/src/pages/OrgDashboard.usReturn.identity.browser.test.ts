@@ -1,5 +1,6 @@
 import { simulateTabReturn } from "../../../e2e/fixtures/visibility";
 import { existsSync } from "node:fs";
+import { createRequire } from "node:module";
 import { chromium, type Browser, type Page } from "@playwright/test";
 import { build } from "esbuild";
 import { afterAll, beforeAll, expect, it, vi } from "vitest";
@@ -44,7 +45,7 @@ const modules: Record<string, string> = {
 };
 beforeAll(async () => {
   const bundle = await build({
-    bundle: true, write: false, format: "iife", jsx: "automatic", outfile: "return.js",
+    bundle: true, minifyWhitespace: true, minifyIdentifiers: true, write: false, format: "iife", jsx: "automatic", outfile: "return.js",
     define: { "process.env.NODE_ENV": '"production"' },
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import {createRoot} from 'react-dom/client';
@@ -82,7 +83,11 @@ beforeAll(async () => {
       window.unmountReturn=()=>root.unmount();
       window.mountReturn=mountReturn;
       mountReturn();` },
-    alias: { "@": process.cwd() + "/client/src", "@shared": process.cwd() + "/shared" },
+    alias: {
+      "@": process.cwd() + "/client/src", "@shared": process.cwd() + "/shared",
+      // Use Lucide's single-file distribution instead of resolving each icon in the barrel.
+      "lucide-react": createRequire(import.meta.url).resolve("lucide-react"),
+    },
     plugins: [{ name: "us-return-fixture", setup(builder) {
       builder.onResolve({ filter: /^@\// }, args => args.path in modules ? { path: args.path, namespace: "fixture" } : undefined);
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, args => ({ loader: "tsx", contents: modules[args.path], resolveDir: process.cwd() }));
@@ -91,8 +96,9 @@ beforeAll(async () => {
   const js = bundle.outputFiles.find(file => file.path.endsWith(".js"))!.text;
   const css = bundle.outputFiles.find(file => file.path.endsWith(".css"))?.text ?? "";
   html = `<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style><div id="root"></div><div id="notifications"></div><script>${js.replace(/<\/script/gi, "<\\/script")}</script>`;
+  // Default to the Chromium revision installed by Playwright in the Quality Gate.
   const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || process.env.UI_TEST_CHROMIUM_PATH ||
-    (existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined);
+    (!process.env.CI && !existsSync(chromium.executablePath()) && existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined);
   browser = await chromium.launch({ executablePath, headless: true, args: ["--no-sandbox"] });
 }, 30000);
 afterAll(async () => { await browser?.close(); });
