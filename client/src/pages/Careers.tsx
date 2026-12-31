@@ -1,3 +1,4 @@
+import { jobsEntry, useJobsReturn } from "@/hooks/useJobsReturn";
 import JobQualificationCheck from "@/components/JobQualificationCheck";
 import { jobsQueryHref, readJobsQuery } from "@/lib/jobsSearchUrl";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
@@ -92,7 +93,11 @@ export function JobModal({ job, onClose, returnFocusTo }: { job: Job; onClose: (
           aria-describedby={undefined}
           onCloseAutoFocus={event => {
             event.preventDefault();
-            returnFocusTo?.focus({ preventScroll: true });
+            // The original button is recreated when reloading an open posting.
+            const trigger = returnFocusTo?.isConnected === false || !returnFocusTo
+              ? document.querySelector<HTMLButtonElement>(`button[data-job-focus="${job.id}"]`)
+              : returnFocusTo;
+            trigger?.focus({ preventScroll: true });
           }}
           className="public-redesign-dialog jobs-modal fixed bottom-0 left-1/2 z-[9999] w-full -translate-x-1/2 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 sm:max-w-2xl max-h-[92vh] sm:max-h-[85vh] bg-white sm:rounded-2xl rounded-t-2xl shadow-2xl flex flex-col overflow-hidden"
         >
@@ -201,7 +206,7 @@ function JobCard({ job, onClick }: { job: Job; onClick: (event: MouseEvent<HTMLB
   const type = schedule(job.jobType);
   return (
     <li>
-      <button type="button" aria-haspopup="dialog" className="jobs-card" onClick={onClick}>
+      <button type="button" aria-haspopup="dialog" data-job-focus={job.id} className="jobs-card" onClick={onClick}>
         {job.isFeatured ? <span className="jobs-featured">{tr("Featured", "En vedette")}</span> : null}
         <span className="jobs-title">{job.title}</span>
         {job.company && <span className="jobs-company">{job.company}</span>}
@@ -303,13 +308,22 @@ function readAddress() {
   return { ...query, province: query.province as Province };
 }
 
+// A shared URL owns the filters. Restore focus and a posting only for the
+// exact search and page recorded in this history entry.
+function matchingJobsEntry(query: ReturnType<typeof readAddress>) {
+  const entry = jobsEntry("CA");
+  return entry && entry.page === query.page && entry.region === (query.province ?? "") &&
+    entry.search.keyword === query.keyword && entry.search.location === query.location ? entry : undefined;
+}
+
 /** A new search is a new step for Back. A correction replaces the current one. */
 function writeAddress(query: { keyword: string; location: string; province: Province; page: number }, mode: "push" | "replace" = "push") {
   const { pathname, search, hash } = window.location;
   const href = jobsQueryHref(pathname, search, query) + hash;
   if (href === pathname + search + hash) return;
-  if (mode === "push") window.history.pushState(window.history.state, "", href);
-  else window.history.replaceState(window.history.state, "", href);
+  const { jobs: _jobs, jobDetail: _detail, ...state } = window.history.state ?? {};
+  if (mode === "push") window.history.pushState(state, "", href);
+  else window.history.replaceState(state, "", href);
 }
 
 export default function Careers() {
@@ -329,8 +343,10 @@ export default function Careers() {
   const [draft, setDraft] = useState({ keyword: initial.keyword, location: initial.location });
   const [search, setSearch] = useState({ keyword: initial.keyword, location: initial.location });
   const [page, setPage] = useState(initial.page);
-  const [selectedJob, setSelectedJob] = useState<Job | null>(null);
+  const [saved, setSaved] = useState(() => matchingJobsEntry(initial));
+  const [selectedId, setSelectedId] = useState<number | null>(() => saved ? history.state?.jobDetail ?? null : null);
   const jobTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const closing = useRef(false);
   const resultsRef = useRef<HTMLHeadingElement>(null);
   const keywordRef = useRef<HTMLInputElement>(null);
 
@@ -365,8 +381,53 @@ export default function Careers() {
     setDraft({ keyword: next.keyword, location: next.location });
     setSearch({ keyword: next.keyword, location: next.location });
     setPage(next.page);
-    setSelectedJob(null);
+    const entry = matchingJobsEntry(next);
+    setSaved(entry);
+    setSelectedId(entry ? history.state?.jobDetail ?? null : null);
   }, [address]);
+
+  useJobsReturn(saved, { board: "CA", region: province ?? "", page, search }, !!data && !loading);
+  const selectedJob = jobs.find(job => job.id === selectedId);
+  useEffect(() => {
+    // A listing may have expired between opening the detail and returning.
+    if (selectedId == null || selectedJob || loading || !data) return;
+    if (history.state?.jobDetail === selectedId) {
+      const { jobDetail: _expired, ...state } = history.state;
+      history.replaceState(state, "");
+    }
+    setSelectedId(null);
+  }, [selectedId, selectedJob, data, loading]);
+  useEffect(() => {
+    function restoreDetail() {
+      closing.current = false;
+      const entry = matchingJobsEntry(readAddress());
+      setSaved(entry);
+      setSelectedId(entry ? history.state?.jobDetail ?? null : null);
+    }
+    window.addEventListener("popstate", restoreDetail);
+    return () => window.removeEventListener("popstate", restoreDetail);
+  }, []);
+
+  function openJob(job: Job, trigger: HTMLButtonElement) {
+    jobTriggerRef.current = trigger;
+    try {
+      if (!history.state?.jobDetail && matchingJobsEntry(readAddress())) {
+        history.pushState({ ...history.state, jobDetail: job.id }, "");
+      }
+    } catch { /* In restricted browsers the normal close action still works. */ }
+    setSelectedId(job.id);
+  }
+
+  function closeJob() {
+    if (closing.current) return;
+    if (history.state?.jobDetail === selectedId) {
+      // Radix can dispatch both an outside dismissal and an overlay click.
+      closing.current = true;
+      history.back();
+    } else {
+      setSelectedId(null);
+    }
+  }
 
   function apply(nextProvince: Province) {
     const next = { keyword: draft.keyword.trim(), location: draft.location.trim() };
@@ -396,7 +457,7 @@ export default function Careers() {
     <div className="public-redesign public-redesign-careers">
       <SiteNav currentPath="/jobs" />
       {selectedJob && (
-        <JobModal job={selectedJob} onClose={() => setSelectedJob(null)} returnFocusTo={jobTriggerRef.current} />
+        <JobModal job={selectedJob} onClose={closeJob} returnFocusTo={jobTriggerRef.current} />
       )}
       <main className="jobs-board">
         <header className="jobs-hero">
@@ -480,10 +541,7 @@ export default function Careers() {
               {!loading && jobs.length > 0 && (
                 <ul className="jobs-list">
                   {jobs.map(job => (
-                    <JobCard key={job.id} job={job} onClick={event => {
-                      jobTriggerRef.current = event.currentTarget;
-                      setSelectedJob(job);
-                    }} />
+                    <JobCard key={job.id} job={job} onClick={event => openJob(job, event.currentTarget)} />
                   ))}
                 </ul>
               )}

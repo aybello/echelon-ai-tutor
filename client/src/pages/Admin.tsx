@@ -15,7 +15,7 @@ import { EmployerInsights } from "@/components/adoption/EmployerInsights";
 import { SessionBoundary } from "@/components/adoption/SessionBoundary";
 import { trpc } from "@/lib/trpc";
 import { getLoginUrl } from "@/const";
-import { Link } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import ChangelogManager from "@/components/ChangelogManager";
 import ManagedDeskAdmin from "@/components/ManagedDeskAdmin";
@@ -108,6 +108,16 @@ const SUB_VIEWS: Partial<Record<Tab, { id: Tab; label: string }[]>> = {
   leads: [{ id: "leads", label: "All leads" }, { id: "trials", label: "Trial signups" }, { id: "waitlist", label: "Waitlist" }],
   learners: [{ id: "learners", label: "Activity" }, { id: "scores", label: "Mock exam scores" }],
 };
+
+const adminSections = [
+  ...ADMIN_NAVIGATION.flatMap(group => group.tabs.map(tab => tab.id)),
+  ...Object.values(SUB_VIEWS).flatMap(views => views.map(view => view.id)),
+];
+
+function adminSection(search: string): Tab {
+  const choices = new URLSearchParams(search).getAll("view");
+  return (choices.length === 1 && adminSections.find(id => id === choices[0])) || "insights";
+}
 
 const EXAM_TYPE_LABELS: Record<string, string> = {
   // OIT
@@ -239,7 +249,8 @@ function AdminWorkspace() {
   });
 
   const { user, loading } = useAuth();
-  const [activeTab, setActiveTab] = useState<Tab>("insights");
+  const [, navigate] = useLocation();
+  const activeTab = adminSection(useSearch());
   const [navigationOpen, setNavigationOpen] = useState(false);
   const [isMobileNavigation, setIsMobileNavigation] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 1023px)").matches);
   const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
@@ -458,9 +469,17 @@ function AdminWorkspace() {
   });
   const learnerRefresh = useLearnerActivityRefresh();
 
+  // Browser Back and Forward follow the same rules as the sidebar.
+  useEffect(() => {
+    if (activeTab !== "insights") {
+      setSpendEditor(null);
+      setStudyRegion("");
+    }
+    setNavigationOpen(false);
+  }, [activeTab]);
+
   const selectSection = (section: Tab) => {
-    if(section!=="insights"){setSpendEditor(null);setStudyRegion("");}
-    setActiveTab(section);
+    if (section !== activeTab) navigate(section === "insights" ? "/admin" : `/admin?view=${section}`);
     setNavigationOpen(false);
   };
 

@@ -1,3 +1,4 @@
+import { useGuideReturn } from "@/lib/guideReturn";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, useSearch } from "wouter";
 import {
@@ -174,6 +175,7 @@ function Lab({
   first: PathKey;
   start?: UnitId;
 }) {
+  const guideList = useGuideReturn();
   const t = useT(),
     params = new URLSearchParams(search);
   // A valid originating pass takes priority over the host and regional hints.
@@ -826,10 +828,10 @@ function Lab({
         )}
         <div className="pl-footer">
           <div className="pl-row">
-            <a href={link("/guides")}>
+            <Link href={link("/guides")} state={{ guideList }}>
               <ArrowLeft />
               {t("All study guides", "Tous les guides")}
-            </a>
+            </Link>
             {city ? (
               <>
                 <a

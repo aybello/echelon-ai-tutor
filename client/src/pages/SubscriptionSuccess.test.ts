@@ -3,6 +3,9 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { Router } from 'wouter';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const fixture = vi.hoisted(() => ({ result: undefined as any, error: false, meta: undefined as any }));
+vi.mock('@/components/PersonalBillingSession', () => ({
+  PersonalBillingSession: ({ children }: any) => children({ isCurrent: () => true, returning: false }),
+}));
 vi.mock('@/components/LandingNav', () => ({ default: () => null }));
 vi.mock('@/hooks/usePageMeta', () => ({ usePageMeta: (meta: any) => { fixture.meta = meta; } }));
 vi.mock('@/lib/trpc', () => ({ trpc: { stripe: { verifySubscriptionSession: {
@@ -43,10 +46,30 @@ describe('SubscriptionSuccess actual page presentation', () => {
     else fixture.result = { ...paid, paid: false };
     const html = render();
     expect(html).toContain('Payment not confirmed');
+    expect(html).toContain('Check access again');
+    expect(html).toContain('href="/account?billing=personal"');
+    expect(html).not.toContain('/pricing');
     expect(html).toContain('href="/login/otp"');
     expect(html).not.toContain('Subscription Activated');
     expect(html).not.toContain('Your subscription includes');
     expect(html).not.toContain('Redirecting');
+    expect(localStorage.setItem).not.toHaveBeenCalled();
+  });
+  it.each(['', '?session_id=one&session_id=two'])('avoids retry for an ambiguous receipt %s', search => {
+    window.location.search = search;
+    fixture.error = true;
+    const html = render();
+    expect(html).toContain('href="/login/otp"');
+    expect(html).not.toContain('Check access again');
+    expect(localStorage.setItem).not.toHaveBeenCalled();
+  });
+  it('a matching identity without a current plan can recheck but cannot unlock or buy twice', () => {
+    fixture.result = { ...paid, requiresSignIn: false };
+    const html = render();
+    expect(html).toContain('Payment confirmed');
+    expect(html).toContain('Check access again');
+    expect(html).toContain('href="/account?billing=personal"');
+    expect(html).not.toMatch(/login\/otp|Start Studying|Subscription Activated|Your subscription includes|\/pricing/);
     expect(localStorage.setItem).not.toHaveBeenCalled();
   });
   it('anonymous paid receipt confirms payment, not identity or a fresh term', () => {
@@ -65,6 +88,9 @@ describe('SubscriptionSuccess actual page presentation', () => {
     fixture.result = { ...paid, email: 'fixture@example.test', tier: 'class2', province: 'western', examTypes: ['wpi-water-2'], requiresSignIn: false };
     const html = render();
     expect(html).toContain('Subscription Activated!');
+    expect(html).not.toContain('Redirecting');
+    expect(html).not.toContain('Check access again');
+    expect(html).toContain('href="/account?billing=personal"');
     expect(html).toContain('Class 2 All-Access');
     expect(html).toContain('Western Canada (WPI)');
     expect(html).toContain('href="/wpi-class2-water"');

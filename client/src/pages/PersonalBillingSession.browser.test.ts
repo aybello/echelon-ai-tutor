@@ -36,6 +36,7 @@ beforeAll(async () => {
       import {createAppTrpcLinks} from '@/lib/trpcLinks';
       import CoursePassClaim from '@/pages/CoursePassClaim';
       import Account from '@/pages/Account';
+      import SubscriptionSuccess from '@/pages/SubscriptionSuccess';
       import PurchaseSuccess from '@/pages/PurchaseSuccess';
       const client = trpc.createClient({links:createAppTrpcLinks()});
       const cache = new QueryClient({defaultOptions:{queries:{staleTime:Infinity}}});
@@ -47,6 +48,7 @@ beforeAll(async () => {
         {id:7,courseName:'Stale course',status:'assigned',termMonths:6},
       ]);
       const Page = location.pathname === '/course-pass/claim' ? CoursePassClaim :
+        location.pathname === '/subscription-success' ? SubscriptionSuccess :
         location.pathname === '/account' ? Account : PurchaseSuccess;
       createRoot(document.getElementById("root")).render(
         <trpc.Provider queryClient={cache} client={client}>
@@ -89,7 +91,7 @@ async function fixture(path: string, scenario: "loaded" | "hold" | "offline" | "
             await new Promise(resolve => { w.release = resolve; });
           }
           if (path === "access.auditMyEntitlements" && scenario === "offline") throw new Error("offline");
-          if (scenario === "hold" && owner === "a" && (path === "access.auditMyEntitlements" || path === "stripe.verifySession")) {
+          if (scenario === "hold" && owner === "a" && (path === "access.auditMyEntitlements" || path === "stripe.verifySession" || path === "stripe.verifySubscriptionSession")) {
             await new Promise(resolve => { w.release = resolve; });
           }
           if (path === "teamFlex.claimInvitation" || path === "teamFlex.activateLicence") {
@@ -109,6 +111,10 @@ async function fixture(path: string, scenario: "loaded" | "hold" | "offline" | "
             path === "access.auditMyEntitlements" ? {
               email: scenario === "mismatch" ? "different@example.test" : email,
               accessibleCourses: [{courseKey: productKey}], purchasedProductKeys: [productKey], isManager: false,
+            } :
+            path === "stripe.verifySubscriptionSession" ? {
+              paid: true, requiresSignIn: owner !== "a", email: owner === "a" ? email : "",
+              tier: "class2", province: "western", examTypes: owner === "a" ? ["wpi-water-2"] : [],
             } :
             path === "stripe.verifySession" ? {
               paid: true, email: owner === "a" ? email : "", productKey: "us-class1-water", requiresSignIn: owner !== "a",
@@ -211,5 +217,17 @@ it.each(["offline","mismatch"] as const)("offers recovery instead of an empty ac
   await fixture("/account", scenario, async page => {
     await page.getByRole("button",{name:"Check again"}).waitFor();
     expect(await page.locator("body").innerText()).not.toMatch(/No active passes|Browse Practice Passes|a@example.test|Class I Water Treatment Practice Pass/);
+  });
+}, 20000);
+
+it("retires delayed subscription access when the verifying session changes", async () => {
+  await fixture("/subscription-success?session_id=cs_fixture", "hold", async page => {
+    await page.waitForFunction(() => !!(window as any).release);
+    await switchUser(page, false);
+    await page.getByText("Sign in with your subscription email", { exact: false }).waitFor();
+    await page.evaluate(() => (window as any).release());
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    expect(await page.locator("body").innerText()).not.toMatch(/Subscription Activated|Start Studying/);
+    expect(await page.evaluate(() => localStorage.getItem("echelon_subscription_email"))).toBeNull();
   });
 }, 20000);

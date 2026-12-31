@@ -14,6 +14,11 @@ const LIMIT = 101;
 type Entry = { revision: string; updated: number; draft: PracticeResumeDraft };
 const safeScope = (s: string) => /^[ps]:[a-f0-9]{64}$/.test(s);
 
+/** Keep the paid practice lookup identical in the quiz and learner workspace. */
+export function paidPracticeAddress(examType: string, actorKey: string, usPractice: boolean, selectedTopic?: string | null) {
+  return JSON.stringify([examType, actorKey, usPractice, "paid-standard", ...(selectedTopic ? [selectedTopic] : [])]);
+}
+
 /** Verified accounts may resume in a new tab; anonymous practice stays in its own tab. */
 export async function practiceResumeScope(identityAndContext: string, durable = false): Promise<string | null> {
   if (!identityAndContext) return null;
@@ -79,6 +84,24 @@ function read(store: Storage, key: string): Entry | null {
     return { revision: v.revision, updated: v.updated, draft };
   } catch { store.removeItem(key); return null; }
 }
+/** Preview position only. Never copy a draft into a new tab until the quiz
+ * opens, and never expose a stored answer, topic, or item ID to the dashboard. */
+export async function paidPracticePosition(address: string) {
+  const scope = await practiceResumeScope(address, true);
+  if (!scope) return null;
+  try {
+    const key = PREFIX + scope;
+    const draft = (read(sessionStorage, key) ?? read(localStorage, key))?.draft;
+    if (!draft?.selection) return null;
+    const total = draft.selection.sessionSize;
+    const current = draft.current.confirmed
+      ? draft.history.findIndex(item => item.id === draft.current.id) + 1
+      : draft.history.length + 1;
+    if (current < 1 || current > total || draft.history.length > total) return null;
+    return { current, total };
+  } catch { return null; }
+}
+
 export function readPracticeResume(scope: string): PracticeResumeDraft | null {
   if (!safeScope(scope)) return null;
   try {

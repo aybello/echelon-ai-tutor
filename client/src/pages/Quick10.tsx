@@ -22,7 +22,7 @@ import { useAssessmentActivity } from "@/hooks/useAssessmentActivity";
 import type { AssessmentActivityCapability } from "@shared/assessmentActivity";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useT } from "@/lib/siteLanguage";
-import { chooseQuick10Course, quick10Href } from "@/lib/nextStepHref";
+import { chooseQuick10Course, quick10DashboardHref, quick10Href } from "@/lib/nextStepHref";
 import { readAccessToken } from "@/lib/readAccessToken";
 import { practiceResumeScope } from "@/lib/practiceResume";
 import { trpc } from "@/lib/trpc";
@@ -30,7 +30,6 @@ import type { ModuleOverview, Question } from "@/lib/questionTypes";
 import { StudyLocaleProvider, useStudyText } from "@/lib/studyLocale";
 import { withClass4CollectionNotes } from "@/lib/studyNotesTopics";
 import { HTML_LANG, localeForCourse, studyText } from "@shared/studyLocale";
-import { withUSStudyContext } from "@shared/usStudyContext";
 import { usPracticeScope } from "@/lib/usPracticeScope";
 import { getCourseByKey, resolveCourseKey, type CourseEntry } from "@shared/courseRegistry";
 
@@ -399,7 +398,7 @@ function Quick10Round({ owner, paused }: { owner: string; paused: boolean }) {
     && !listed.some(item => item.courseKey === navigationCourse.courseKey)
     ? [navigationCourse, ...listed] : listed;
   const dashboardHref = navigationCourse
-    ? withUSStudyContext(`/dashboard?course=${encodeURIComponent(navigationCourse.courseKey)}${firstAttemptsOnly ? "&view=progress" : ""}`, navigationCourse.courseKey, search)
+    ? quick10DashboardHref(navigationCourse.courseKey, search, firstAttemptsOnly)
     : "/dashboard";
   const courseControls = (
     <div className="quick10-header-actions">

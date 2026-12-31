@@ -24,7 +24,7 @@ describe("course workspace navigation", () => {
     expect(tabs.map((tab) => tab.kind)).toEqual([
       "practice", "mock", "flashcards", "games", "notes", "formulas", "tutor", "progress",
     ]);
-    expect(tabs.find((tab) => tab.kind === "progress")?.href).toBe("/dashboard?course=class2-water");
+    expect(tabs.find((tab) => tab.kind === "progress")?.href).toBe("/dashboard?course=class2-water&view=progress");
 
     const mobileTabs = getMobileWorkspaceTabs(tabs);
     expect(mobileTabs.primaryTabs.map((tab) => tab.kind)).toEqual(["practice", "mock", "flashcards"]);

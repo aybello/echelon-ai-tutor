@@ -1,6 +1,7 @@
 import { ArrowRight, Bookmark, Box, Beaker, Waves, FlaskConical, TestTubes, Activity, Gauge, Building2, CheckCircle2, ChevronDown, Clock3, Search } from "lucide-react";
-import { useState } from "react";
-import { Link, useSearch } from "wouter";
+import { useLayoutEffect, useRef, useState, type MouseEvent } from "react";
+import { useGuideReturn, type GuideReturn } from "@/lib/guideReturn";
+import { Link, useLocation, useSearch } from "wouter";
 import SiteFooter from "@/components/SiteFooter";
 import GuideIcon from "@/components/GuideIcon";
 import LandingNav from "@/components/LandingNav";
@@ -21,10 +22,54 @@ export default function Guides() {
     description: t("Explore water and wastewater processes. Save your place, check your understanding and find related exam practice.", "Explorez les procédés de traitement de l’eau, enregistrez votre progression et exercez-vous. Les guides sont en anglais."),
   });
   const context = useSearch();
+  const [, navigate] = useLocation();
   const { link, lab, settlingLab, turbidityLab, isUS, originCourse } = guideNavigation(context, typeof window === "undefined" ? undefined : window.location.hostname);
   const { guides, sessionOnly } = useGuideOverview();
-  const [search, setSearch] = useState("");
-  const [saved, setSaved] = useState(false);
+  const prior = useGuideReturn();
+  const [search, setSearch] = useState(prior?.search ?? "");
+  const [saved, setSaved] = useState(prior?.saved ?? false);
+  const library = useRef<HTMLElement>(null);
+  const [arrival] = useState(prior);
+
+  // Replacing the current entry keeps Back useful without adding a stop per keystroke.
+  function remember(guideList: GuideReturn) {
+    window.history.replaceState({ ...window.history.state, guideList }, "");
+  }
+  function filter(text: string, savedOnly: boolean) {
+    setSearch(text);
+    setSaved(savedOnly);
+    remember({ search: text, saved: savedOnly });
+  }
+  function resultLink(target: string) {
+    return {
+      "data-guide-return": target,
+      onClick: (event: MouseEvent<HTMLAnchorElement>) => {
+        // Wouter passes only ordinary clicks here. Modified clicks still open
+        // the guide independently. Bind both entries to the same position.
+        const anchor = event.currentTarget;
+        if (event.defaultPrevented || anchor.origin !== window.location.origin) return;
+        event.preventDefault();
+        const guideList = { search, saved, target, offset: anchor.getBoundingClientRect().top };
+        remember(guideList);
+        navigate(anchor.pathname + anchor.search + anchor.hash, { state: { guideList } });
+      },
+    };
+  }
+  useLayoutEffect(() => {
+    if (!arrival?.target) return;
+    const frame = requestAnimationFrame(() => {
+      const item = Array.from(library.current?.querySelectorAll<HTMLElement>("[data-guide-return]") ?? [])
+        .find(el => el.dataset.guideReturn === arrival.target);
+      const control = item ?? library.current?.querySelector<HTMLInputElement>('input[type="search"]');
+      if (!control) return;
+      const group = control.closest("details");
+      if (group) group.open = true;
+      control.focus({ preventScroll: true });
+      const y = Math.max(100, Math.min(arrival.offset ?? innerHeight / 3, innerHeight - 100));
+      window.scrollBy({ top: control.getBoundingClientRect().top - y, behavior: "instant" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [arrival]);
   const query = search.trim().toLowerCase();
   const filtered = saved || !!query;
   const activities = [
@@ -84,14 +129,14 @@ export default function Guides() {
     const steps = matches.length || !guideMatches ? matches : available;
     return steps.length ? [{ guide, record, steps }] : [];
   });
-  const body = <main className="guide-library">
+  const body = <main ref={library} className="guide-library">
     <header className="guide-library-hero"><div className="guide-library-shell">
       <div>
         <div className="guide-library-kicker">{t("Operator study guides", "Guides d’étude pour opérateurs")}</div>
         <h1>{t("Follow the flow.", "Suivez le parcours de l’eau.")} <span>{t("Learn the process.", "Comprenez le procédé.")}</span></h1>
         <p>{t("Trace water through the plant, inspect the equipment and test your understanding one step at a time.", "Explorez l’usine et son équipement, puis vérifiez vos connaissances à chaque étape. Les guides sont en anglais.")}</p>
         {recent && last ? <div className="guide-library-resume">
-          <Link href={recent.id==="water-distribution"||recent.id==="wastewater-collection"?destinationFor(recent,last):link(recent.route,true)} className="guide-library-cta">{t("Continue learning", "Reprendre l’étude")} <ArrowRight size={17} aria-hidden /></Link>
+          <Link {...resultLink("recent")} href={recent.id==="water-distribution"||recent.id==="wastewater-collection"?destinationFor(recent,last):link(recent.route,true)} className="guide-library-cta">{t("Continue learning", "Reprendre l’étude")} <ArrowRight size={17} aria-hidden /></Link>
           <div lang="en"><strong>{recent.title}</strong><span>{GUIDE_STEPS[recent.id][last].label}</span></div>
         </div> : <a className="guide-library-cta" href="#guide-catalogue">{t("Explore all guides", "Explorer les guides")} <ArrowRight size={17} aria-hidden /></a>}
         <div className="guide-library-progress">
@@ -102,11 +147,11 @@ export default function Guides() {
       <div className="guide-library-model">
         <TeamsWaterworks />
         <div>
-          <Link href={labLink(context, { us: isUS, course: originCourse?.courseKey })}>
+          <Link {...resultLink("lab")} href={labLink(context, { us: isUS, course: originCourse?.courseKey })}>
             <Box size={18} aria-hidden />{t("Explore the 3D process lab", "Explorer le laboratoire 3D (en anglais)")}
           </Link>
         </div>
-        <Link href={link(GUIDE_BY_ID["wastewater-treatment"].route, true, "secondary")}>
+        <Link {...resultLink("clarifier")} href={link(GUIDE_BY_ID["wastewater-treatment"].route, true, "secondary")}>
           {t("How does a clarifier separate solids?", "Comment un clarificateur sépare-t-il les solides ?")} <ArrowRight size={16} aria-hidden />
         </Link>
       </div>
@@ -115,11 +160,11 @@ export default function Guides() {
       <div className="guide-library-controls">
         <h2 id="guide-heading">{t("Process guides", "Guides des procédés")}</h2>
         <label><Search aria-hidden size={18} />
-          <input type="search" value={search} onChange={e => setSearch(e.target.value)}
+          <input type="search" value={search} maxLength={150} onChange={e => filter(e.target.value, saved)}
             aria-label={t("Search guides and topics", "Rechercher des guides et des sujets")}
             placeholder={t("Find a topic or guide", "Chercher un sujet en anglais")} />
         </label>
-        <button type="button" aria-pressed={saved} onClick={() => setSaved(!saved)}>
+        <button type="button" aria-pressed={saved} onClick={() => filter(search, !saved)}>
           <Bookmark size={16} aria-hidden fill={saved ? "currentColor" : "none"} />{t("Saved", "Enregistrés")} ({bookmarks})
         </button>
       </div>
@@ -128,7 +173,7 @@ export default function Guides() {
         {filtered && activities.length > 0 && (activities.length === 1
           ? t(" · 1 lab activity", " · 1 activité de laboratoire")
           : t(` · ${activities.length} lab activities`, ` · ${activities.length} activités de laboratoire`))}
-        {filtered && <button type="button" onClick={() => { setSearch(""); setSaved(false); }}>{t("Show all", "Tout afficher")}</button>}
+        {filtered && <button type="button" onClick={() => filter("", false)}>{t("Show all", "Tout afficher")}</button>}
         {!results.length && !activities.length && <p>{saved && !bookmarks
           ? t("Use the bookmark button in a guide to save a topic here.", "Utilisez le signet dans un guide pour enregistrer un sujet ici.")
           : t("Try another topic, such as filtration or SCADA.", "Essayez un autre sujet, comme filtration ou SCADA.")}</p>}
@@ -145,17 +190,17 @@ export default function Guides() {
               {municipal&&<span><Box size={15} aria-hidden/>3D</span>}
               <span><Clock3 size={15} aria-hidden /> {guide.estimatedMinutes} min</span>
             </div>
-            <h3 lang="en"><Link href={destination}>{guide.title}</Link></h3>
+            <h3 lang="en"><Link {...resultLink(guide.id)} href={destination}>{guide.title}</Link></h3>
             <p lang="en">{guide.description}</p>
             <details key={query + saved} open={filtered || undefined}>
               <summary>{t(`Topics (${steps.length})`, `Sujets (${steps.length})`)} <ChevronDown size={16} aria-hidden /></summary>
-              {steps.map(([id, step]) => <Link href={destinationFor(guide,id)} key={id}>
+              {steps.map(([id, step]) => <Link {...resultLink(guide.id + ":" + id)} href={destinationFor(guide,id)} key={id}>
                 <span lang="en">{step.label}</span>
                 {record?.completedStepIds.includes(id) && <CheckCircle2 size={16} aria-label={t("Completed", "Terminé")} />}
                 {record?.bookmarkedStepIds.includes(id) && <Bookmark size={15} fill="currentColor" aria-label={t("Saved", "Enregistré")} />}
               </Link>)}
             </details>
-            <Link className="guide-library-open" href={destination}>
+            <Link {...resultLink(guide.id + ":open")} className="guide-library-open" href={destination}>
               {count === guide.stepCount ? t("Review guide", "Réviser le guide") : record?.lastStepId ? t("Continue guide", "Continuer le guide") : t("Start guide", "Commencer le guide")}
               <span className="sr-only"> {guide.title}</span> <ArrowRight size={16} aria-hidden />
             </Link>
@@ -169,7 +214,7 @@ export default function Guides() {
           {activities.map(({href, label, icon: Icon, description}) => (
             <article key={href}>
               <span><Icon size={21} aria-hidden /></span>
-              <h3><Link href={href}>{label} <ArrowRight size={16} aria-hidden /></Link></h3>
+              <h3><Link {...resultLink(href)} href={href}>{label} <ArrowRight size={16} aria-hidden /></Link></h3>
               <p>{description}</p>
             </article>
           ))}

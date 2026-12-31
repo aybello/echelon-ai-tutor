@@ -20,6 +20,7 @@ beforeAll(async () => {
       const queries = {
         "dashboardAuth.me": sessionStorage.verified ? {email} : null,
         "dashboard.studyFocus": {courseKey:"oit"},
+        "quick10.courses": JSON.parse(sessionStorage.courses || "null"),
         "dashboard.dailyActivity": [], "dashboard.recentSessions": [], "dashboard.aiSessionHistory": [],
         "dashboard.difficultyBreakdown": [], "dashboard.courseBreakdown": [],
         "dashboard.pendingExamResult": JSON.parse(sessionStorage.pending || "null"),
@@ -51,7 +52,7 @@ beforeAll(async () => {
       export const trpc = branch("");
     `,
   };
-  for (const name of ["SiteNav", "LandingNav", "StudyHomeCard", "Quick10Button", "GamesCard", "GamesPassButton", "ExamDateTracker"]) {
+  for (const name of ["SiteNav", "LandingNav", "GamesCard", "GamesPassButton", "ExamDateTracker"]) {
     mocks["@/components/" + name] = "export default ()=>null;";
   }
   const result = await build({
@@ -63,8 +64,23 @@ beforeAll(async () => {
       const Account = () => <AccountContent isCurrent={() => true} returning={false} />;
       import OtpLogin from "./client/src/pages/OtpLogin";
       import StudentDashboard from "./client/src/pages/StudentDashboard";
+      import {paidPracticeAddress,practiceResumeScope,writePracticeResume} from "./client/src/lib/practiceResume";
+      async function seedPracticePosition() {
+        if (!sessionStorage.resumeOIT) return;
+        delete sessionStorage.resumeOIT;
+        const actor = JSON.stringify({identity:"learner@example.test",courseKey:"oit"});
+        const scope = await practiceResumeScope(paidPracticeAddress("oit",actor,false),true);
+        const item = {signature:"aabbccdd",confidence:null};
+        writePracticeResume(scope, {
+          history:[{...item,id:1,confirmed:true,selected:0}],
+          current:{...item,id:2,confirmed:false,selected:null},forward:[],
+          selection:{sessionSize:15,difficulty:"all",module:null,calcOnly:false},
+        });
+      };
       const Page = location.pathname === "/account" ? Account : location.pathname === "/login/otp" ? OtpLogin : StudentDashboard;
-      createRoot(document.getElementById("root")).render(<QueryClientProvider client={new QueryClient()}><Page/></QueryClientProvider>);
+      seedPracticePosition().then(() =>
+        createRoot(document.getElementById("root")).render(<QueryClientProvider client={new QueryClient()}><Page/></QueryClientProvider>)
+      );
     ` },
     alias: { "@": process.cwd() + "/client/src", "@shared": process.cwd() + "/shared" },
     plugins: [{ name: "offline-dashboard", setup(builder) {
@@ -262,3 +278,54 @@ it("shows first-try accuracy, keeps a retake separate and edits only the selecte
     expect(await saves(page)).toEqual([{ courseKey:"class1-water", result:"failed", examDate:"2025-01-30", editId:1 }]);
   });
 }, 15_000);
+
+it("switches the entire study workspace and keeps Progress through reload, Back and Forward without a write", async () => {
+  await fixture(async page => {
+    await page.addInitScript(() => {
+      sessionStorage.verified = "yes";
+      sessionStorage.resumeOIT = "yes";
+      sessionStorage.courses = JSON.stringify({
+        currentCourseKey: "oit",
+        courses: [{courseKey:"oit",displayName:"OIT Water"}, {courseKey:"class1-water",displayName:"Class 1 Water"}],
+      });
+    });
+    await page.goto(origin + "/dashboard?course=oit&province=ON");
+    const courses = page.getByRole("combobox", { name: "My course" });
+    const quick = page.getByRole("link", { name: /Quick 10/ });
+    const progress = page.getByRole("button", { name: /Progress/i });
+    const study = page.getByRole("button", { name: "Study", exact:true });
+    const href = async (locator: typeof quick) => new URL((await locator.getAttribute("href"))!, origin);
+    expect((await href(quick)).searchParams.get("course")).toBe("oit");
+    expect((await href(quick)).searchParams.get("province")).toBe("ON");
+    const resume = page.getByRole("link", {name:"Resume question 2"});
+    await resume.waitFor();
+    expect((await href(resume)).searchParams.get("province")).toBe("ON");
+    expect(await page.getByRole("progressbar", {name:"Practice position"}).getAttribute("max")).toBe("15");
+    await courses.selectOption("class1-water");
+    expect(await resume.count()).toBe(0);
+    expect(await quick.count()).toBe(1);
+    expect((await href(quick)).searchParams.get("course")).toBe("class1-water");
+    expect((await href(page.getByRole("link", { name: /Continue studying/ }))).pathname).toBe("/class1-water");
+    expect((await href(page.getByRole("link", { name: /Mock Exam/i }).first())).pathname).toBe("/class1-water-mock");
+    expect(new URL(page.url()).searchParams.get("course")).toBe("class1-water");
+    await progress.click();
+    expect(new URL(page.url()).searchParams.get("view")).toBe("progress");
+    await page.reload();
+    await page.getByRole("region", {name:"Your progress"}).waitFor();
+    expect(await progress.getAttribute("aria-pressed")).toBe("true");
+    expect(await quick.count()).toBe(0);
+    expect(await courses.inputValue()).toBe("class1-water");
+    await page.goBack();
+    await quick.waitFor();
+    expect(await study.getAttribute("aria-pressed")).toBe("true");
+    await page.goBack();
+    await page.waitForFunction(() => document.querySelector("select")?.value === "oit");
+    expect((await href(quick)).searchParams.get("course")).toBe("oit");
+    await resume.waitFor();
+    await page.goForward();
+    await page.goForward();
+    await page.getByRole("region", {name:"Your progress"}).waitFor();
+    expect(await courses.inputValue()).toBe("class1-water");
+    expect(await saves(page)).toEqual([]);
+  });
+});

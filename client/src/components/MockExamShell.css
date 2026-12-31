@@ -58,3 +58,28 @@
 .mes-navigator button[aria-current="step"] { box-shadow: 0 0 0 2px rgba(8,127,120,.18); }
 .mes-results-hero-btns :is(button, a) { transition: transform 150ms ease, background-color 150ms ease; }
 .mes-results-hero-btns :is(button, a):hover { transform: translateY(-1px); }
+
+.mes-review-heading, [data-review-item] { scroll-margin-top: 9rem; }
+.mes-review-heading { margin: 0 0 14px; font: 800 1.3rem/1.25 Manrope, sans-serif; }
+.mes-review-filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.mes-review-filters button, .mes-review-back {
+  min-height: 44px;
+  padding: 8px 13px;
+  border: 1px solid var(--echelon-line, #d9e3ef);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  background: #fff;
+  color: #33465f;
+}
+.mes-review-filters button[aria-pressed="true"] {
+  color: var(--echelon-blue, #1757b8);
+  background: #eaf2ff;
+  border-color: currentColor;
+}
+.mes-review-back { margin-block: 6px; border: none; padding-inline: 0; color: var(--echelon-blue, #1757b8); }
+.mes-review-filters button:hover, .mes-review-back:hover { text-decoration: underline; }
+@media (max-width: 520px) {
+  .mes-review-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mes-review-filters button { padding-inline: 4px; }
+}

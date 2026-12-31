@@ -13,6 +13,8 @@ describe("Pricing commercial availability", () => {
   });
 
   it("routes US inquiries and Canadian team purchases to their own pages", () => {
-    expect(source).toContain('window.location.href = isUSPreparation ? "/us/teams" : "/teams"');
+    expect(source).toContain('const teamsHref = isUSPreparation ? `/us/teams${discovery}` : "/teams"');
+    expect(source).toContain('window.location.href = teamsHref');
+    expect(source).toContain('href={teamsHref}');
   });
 });

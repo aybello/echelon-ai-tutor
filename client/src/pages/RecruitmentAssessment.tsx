@@ -135,7 +135,7 @@ export default function RecruitmentAssessment({
     noindex: true,
   });
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="candidate-assessment min-h-screen bg-slate-50 text-slate-900">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-8">
           <a
@@ -306,6 +306,18 @@ function CandidateAssessment({ assignmentId }: { assignmentId: string }) {
     failures: number;
   } | null>(null);
   const questionHeading = useRef<HTMLHeadingElement | null>(null);
+  const questionCard = useRef<HTMLElement | null>(null);
+  const questionBar = useRef<HTMLDivElement | null>(null);
+  const questionGrid = useRef<HTMLElement | null>(null);
+
+  function revealQuestionTarget(target: HTMLElement | null, focus: HTMLElement | null) {
+    if (!target || !focus) return;
+    // A long deadline, narrow viewport or larger text may wrap the pinned bar.
+    target.style.scrollMarginTop = `${(questionBar.current?.offsetHeight ?? 0) + 12}px`;
+    focus.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "start", behavior: "instant" });
+  }
+
 
   useLayoutEffect(() => {
     live.current = true;
@@ -884,7 +896,7 @@ function CandidateAssessment({ assignmentId }: { assignmentId: string }) {
     if (view.timeLimitMinutes !== null) rememberCursor(assignmentId, nextIndex);
     setIndex(nextIndex);
     requestAnimationFrame(() => {
-      if (live.current) questionHeading.current?.focus({ preventScroll: true });
+      if (live.current) revealQuestionTarget(questionCard.current, questionHeading.current);
     });
   }
   const loginLink = signInHref(`/recruitment/${assignmentId}`);
@@ -1205,14 +1217,23 @@ function CandidateAssessment({ assignmentId }: { assignmentId: string }) {
           <p className="mt-2 text-sm font-medium text-blue-700">
             Difficulty: {recruitmentDifficultyLabel(view.difficultyMode)}
           </p>
-        </div>
-        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3">
-          <p className="flex items-center gap-2 text-xs text-slate-500">
-            <Clock className="h-4 w-4" aria-hidden="true" />
-            {view.timeLimitMinutes === null
-              ? "Invitation deadline"
-              : "Time remaining"}
+          <p className="mt-1 text-xs text-slate-500">
+            Display estimate; server deadline applies
           </p>
+        </div>
+      </div>
+      <div
+        ref={questionBar}
+        className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-2 py-2 shadow-sm sm:px-4"
+      >
+        <span className="text-sm font-semibold text-slate-900">
+          <span className="sr-only sm:not-sr-only">Question </span>{index + 1} of {view.questionCount}
+        </span>
+        <div className="flex items-center gap-1.5 rounded-lg bg-blue-50 px-2 py-2 text-blue-900">
+          <Clock className="h-4 w-4" aria-hidden="true" />
+          <span className="hidden text-xs sm:inline">
+            {view.timeLimitMinutes === null ? "Invitation deadline" : "Time remaining"}
+          </span>
           <p
             role="timer"
             aria-label={
@@ -1220,16 +1241,22 @@ function CandidateAssessment({ assignmentId }: { assignmentId: string }) {
                 ? `Invitation expires ${date(view.deadlineMs)}`
                 : "Time remaining"
             }
-            className={`mt-1 text-lg font-semibold tabular-nums ${displayDeadlineReached ? "text-amber-800" : "text-slate-900"}`}
+            className={`text-sm font-semibold tabular-nums sm:text-base ${displayDeadlineReached ? "text-amber-800" : "text-slate-900"}`}
           >
             {view.timeLimitMinutes === null
               ? date(view.deadlineMs)
               : timeRemaining(view.deadlineMs - estimatedServerNow)}
           </p>
-          <p className="mt-1 text-xs text-slate-500">
-            Display estimate; server deadline applies
-          </p>
         </div>
+        <Button
+          type="button"
+          variant="outline"
+          aria-controls="assessment-question-grid"
+          className="min-h-11 px-3 text-sm"
+          onClick={() => revealQuestionTarget(questionGrid.current, questionGrid.current)}
+        >
+          Questions
+        </Button>
       </div>
       {networkNotice}
       {error && (
@@ -1262,12 +1289,13 @@ function CandidateAssessment({ assignmentId }: { assignmentId: string }) {
       )}
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_240px]">
         <section
-          className={`${card} space-y-6`}
+          ref={questionCard}
+          className={`${card} min-w-0 space-y-5 [overflow-wrap:anywhere]`}
           aria-labelledby="candidate-question-heading"
         >
           <div className="flex flex-wrap justify-between gap-2">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-              Question {index + 1} of {view.questionCount} · {question.module}
+              {question.module}
             </p>
             <p
               role="status"
@@ -1329,7 +1357,7 @@ function CandidateAssessment({ assignmentId }: { assignmentId: string }) {
               No answer is selected until saved by the server.
             </span>
           </div>
-          <div className="flex items-center justify-between gap-3 border-t border-slate-200 pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
             <Button
               type="button"
               variant="outline"
@@ -1364,7 +1392,10 @@ function CandidateAssessment({ assignmentId }: { assignmentId: string }) {
           </div>
         </section>
         <aside
-          className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
+          ref={questionGrid}
+          tabIndex={-1}
+          id="assessment-question-grid"
+          className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm focus-visible:ring-2 focus-visible:ring-blue-700"
           aria-label="Question navigation"
         >
           <div>

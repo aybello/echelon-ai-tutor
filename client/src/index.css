@@ -249,6 +249,15 @@
 
 .echelon-courses,
 .echelon-resources { position: relative; }
+.echelon-courses { display: flex; align-items: center; }
+.echelon-courses > a.echelon-nav-link { padding-right: 2px; }
+.echelon-courses > button.echelon-nav-link { padding-inline: 6px; }
+.echelon-courses .echelon-courses-menu { left: 0; right: auto; max-height: calc(100dvh - 84px); overflow-y: auto; }
+@media (1160px < width < 1360px) {
+  .echelon-site-header .echelon-nav-link { padding-inline: 6px; }
+  .echelon-site-header .echelon-brand-copy small { display: none; }
+  .echelon-site-header :is(.echelon-dashboard-link, .echelon-account-link) span { display: none; }
+}
 .echelon-courses-menu,
 .echelon-resources-menu {
   position: absolute;
@@ -368,6 +377,9 @@
   .echelon-course-tab { flex-direction: column; gap: 3px; min-height: 50px; font-size: 12px; }
 }
 .echelon-menu-backdrop { position: fixed; inset: 64px 0 0; z-index: 201; width: 100%; border: 0; background: rgba(11, 31, 58, 0.48); backdrop-filter: blur(2px); }
+/* The dialog owns the live actions. Hide the duplicate controls in the
+   inert header while keeping the brand and the menu's return point in place. */
+.echelon-global-nav[inert] .echelon-nav-actions { opacity: 0; }
 .echelon-mobile-menu {
   position: absolute;
   z-index: 202;
@@ -375,6 +387,8 @@
   right: 12px;
   width: min(370px, calc(100vw - 24px));
   max-height: calc(100vh - 88px);
+  max-height: calc(100dvh - 88px);
+  overscroll-behavior: contain;
   overflow-y: auto;
   padding: 14px;
   border: 1px solid var(--echelon-line);
@@ -386,18 +400,37 @@
 .echelon-mobile-menu-heading div { display: flex; flex-direction: column; gap: 3px; }
 .echelon-mobile-menu-heading strong { color: var(--echelon-ink); font-size: 14px; }
 .echelon-mobile-menu-heading span { color: var(--echelon-muted); font-size: 10px; }
-.echelon-mobile-links { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 12px 0; }
-.echelon-mobile-links a, .echelon-mobile-country { display: flex; align-items: center; min-height: 44px; padding: 0 4px; border-radius: 9px; color: var(--echelon-copy); font-size: 14px; font-weight: 650; text-decoration: none; }
-.echelon-mobile-country { margin-bottom: 8px; }
-.echelon-mobile-links a:hover, .echelon-mobile-links a.is-active { color: var(--echelon-blue); background: #eff6ff; }
-.echelon-mobile-resources { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 12px 0; border-top: 1px solid var(--echelon-line); }
-.echelon-mobile-resources > span { grid-column: 1 / -1; margin-bottom: 3px; color: var(--echelon-muted); font-size: 9px; font-weight: 750; letter-spacing: 0.09em; text-transform: uppercase; }
-.echelon-mobile-resources a { padding: 7px 4px; color: var(--echelon-copy); font-size: 11px; font-weight: 600; text-decoration: none; }
-.echelon-mobile-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 12px; border-top: 1px solid var(--echelon-line); }
-.echelon-mobile-actions a { min-height: 40px; display: flex; align-items: center; justify-content: center; gap: 7px; border-radius: 9px; color: var(--echelon-blue); background: #eff6ff; font-size: 11px; font-weight: 750; text-decoration: none; }
-.echelon-mobile-actions .echelon-mobile-pricing-link { grid-column: 1 / -1; color: #fff; background: var(--echelon-teal); }
+.echelon-mobile-menu :is(a, summary, button):focus-visible { outline: 3px solid var(--echelon-blue); outline-offset: 1px; }
+.echelon-mobile-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-block: 14px; }
+.echelon-mobile-actions a { min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 6px; text-align: center; border-radius: 8px; color: var(--echelon-blue); background: #eff6ff; font-size: 14px; font-weight: 700; text-decoration: none; }
+.echelon-mobile-actions .echelon-mobile-pricing-link { color: #fff; background: var(--echelon-teal); }
 .echelon-mobile-actions a:last-child { color: #fff; background: var(--echelon-navy); }
-
+.echelon-mobile-menu .echelon-mobile-actions .echelon-mobile-finder { grid-column: 1 / -1; justify-content: space-between; padding-inline: 14px; background: #eaf2ff; color: #114b9e; }
+.echelon-mobile-actions a:last-child:nth-child(even) { grid-column: 1 / -1; }
+.echelon-mobile-links :is(a, summary), .echelon-mobile-country { display: flex; gap: 8px; align-items: center; min-height: 44px; padding: 5px 6px; color: var(--echelon-ink); font-size: 14px; font-weight: 650; text-decoration: none; overflow-wrap: anywhere; }
+.echelon-mobile-links > * { border-top: 1px solid var(--echelon-line); }
+.echelon-mobile-links > a, .echelon-mobile-links summary { justify-content: space-between; cursor: pointer; }
+.echelon-mobile-links summary::-webkit-details-marker { display: none; }
+.echelon-mobile-links details[open] > summary svg { transform: rotate(180deg); }
+.echelon-mobile-links :is(summary:hover,a:hover,a[aria-current]), .echelon-mobile-country:hover { color: var(--echelon-blue); background: #eff6ff; }
+.echelon-mobile-resources { padding: 0 6px 6px; }
+.echelon-mobile-menu .echelon-mobile-resources a { min-height: 44px; color: var(--echelon-copy); font-weight: 550; }
+.echelon-mobile-community { display: flex; justify-content: space-between; flex-wrap: wrap; padding-block: 3px; }
+.echelon-mobile-region { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 8px 6px 0; gap: 4px; color: var(--echelon-muted); border-top: 1px solid var(--echelon-line); font-size: 13px; font-weight: 600; }
+.echelon-mobile-region > * { justify-self: end; }
+.echelon-mobile-region > span { justify-self: start; }
+.echelon-mobile-region .echelon-language-switch { margin: 0; }
+.echelon-mobile-region .echelon-language-switch button { min-height: 44px; }
+.echelon-mobile-region a { color: var(--echelon-blue); }
+@media (max-width: 320px) {
+  .echelon-mobile-actions { grid-template-columns: minmax(0, 1fr); }
+  .echelon-mobile-community { justify-content: start; gap: 4px; }
+}
+@media (max-width: 280px) {
+  .echelon-mobile-region { grid-template-columns: minmax(0, 1fr); }
+  .echelon-mobile-region > * { justify-self: start; }
+  .echelon-site-header .echelon-brand-copy { display: none; }
+}
 @media (1160px < width <= 1280px) {
   .echelon-site-header.is-learning .echelon-nav-link { padding-inline: 6px; }
   .echelon-site-header.is-learning .echelon-brand-copy small { display: none; }

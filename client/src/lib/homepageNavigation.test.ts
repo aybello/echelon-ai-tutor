@@ -63,7 +63,7 @@ function labelsInOrder(html: string, labels: string[]) {
   }
 }
 
-const homeLabels = ["Courses", "Continuing education", "Teams", "US", "Resources"];
+const homeLabels = ["Find my course", "Continuing education", "Teams", "US", "Resources"];
 
 
 describe("shared Canadian navigation", () => {
@@ -79,10 +79,9 @@ describe("shared Canadian navigation", () => {
       labelsInOrder(desktop(render(path)), homeLabels);
     }
     const us = desktop(render("/us"));
-    labelsInOrder(us, ["Teams", "Jobs", "Blog", "US", "Resources"]);
-    // The US homepage has its own course finder, so its menu has no Courses entry.
-    expect(us).not.toContain(">Courses");
-    expect(us).not.toContain('href="/us/courses');
+    labelsInOrder(us, ["Find my course", "Teams", "Jobs", "Blog", "US", "Resources"]);
+    expect(us).toContain('href="/us/courses">Find my course</a>');
+    expect(us).not.toContain('href="/#find-course"');
     for (const href of ["/partnerships", "/jobs", "/blog"]) expect(us).not.toContain(`href="${href}"`);
     expect(us).toContain('href="https://echelonpass.com/"');
   });
@@ -157,24 +156,22 @@ describe("shared Canadian navigation", () => {
     expect(COURSE_LINKS.map(({ href }) => href)).toEqual(["/#courses", "/wpi", "/electrician-309a", "/machinist-429a"]);
   });
 
-  it("keeps mobile Continuing education prominent and Blog in Resources", () => {
+  it.each(["/", "/about", "/jobs", "/blog", "/guides"])("leads with the finder and account actions on %s and groups every secondary link once", path => {
     state.openMenus = true;
-    const menu = mobile(render());
-    const primary = menu.split('<div class="echelon-mobile-links">')[1].split('<div class="echelon-mobile-resources">')[0];
-    labelsInOrder(primary, homeLabels.slice(0, -1));
-    expect(primary).toContain('href="/continuing-education"');
-    for (const href of ["/partnerships", "/jobs", "/blog"]) expect(primary).not.toContain(`href="${href}"`);
-    const resources = menu.split("<span>Resources</span>")[1].split('<div class="echelon-mobile-actions">')[0];
-    for (const item of RESOURCE_LINKS.filter(item => item.href !== "/continuing-education")) expect(resources).toContain(`href="${item.href}"`);
-    expect(resources).toContain('href="/blog"');
-    for (const item of COURSE_LINKS) expect(menu).toContain(`href="${item.href}"`);
-  });
-
-  it("keeps mobile primary navigation consistent away from home", () => {
-    state.openMenus = true;
-    const primary = mobile(render("/about")).split('<div class="echelon-mobile-links">')[1].split('<div class="echelon-mobile-resources">')[0];
-    labelsInOrder(primary, homeLabels.slice(0, -1));
-    expect(primary).toContain('href="/continuing-education"');
+    const menu = mobile(render(path));
+    const actions = menu.split('<div class="echelon-mobile-actions">')[1].split('<div class="echelon-mobile-links">')[0];
+    labelsInOrder(actions, ["Find my course", "Pricing"]);
+    expect(actions).toContain("Sign in</a>");
+    expect(actions).toContain('href="/#find-course"');
+    expect(actions).toContain('href="/pricing"');
+    for (const href of ["/partnerships", "/jobs", "/blog"]) expect(actions).not.toContain(`href="${href}"`);
+    const group = (name: string) => menu.split(`<summary>${name}`)[1].split("</details>")[0];
+    for (const item of RESOURCE_LINKS.filter(item => item.href !== "/about")) expect(group("Study resources")).toContain(`href="${item.href}"`);
+    for (const item of COURSE_LINKS) expect(group("Course options")).toContain(`href="${item.href}"`);
+    for (const href of ["/teams", "/partnerships", "/municipal-solutions"]) expect(group("For employers")).toContain(`href="${href}"`);
+    for (const href of ["/blog", "/jobs", "/about"]) expect(menu.split('class="echelon-mobile-community">')[1]).toContain(`href="${href}"`);
+    const targets = Array.from(menu.matchAll(/<a[^>]* href="([^"]+)"/g), m => m[1]);
+    expect(new Set(targets).size).toBe(targets.length);
   });
 });
 

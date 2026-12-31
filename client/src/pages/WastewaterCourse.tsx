@@ -8,7 +8,9 @@ import { nyExamProfile, nyMockVersion, type NYExamProfile } from "@shared/nyExam
 import { treatmentMockProfile, treatmentMockProfiles, treatmentMockVersion, type TreatmentMockProfile } from "@shared/treatmentGradeMock";
 import { outlineMockProfile, outlineMockProfiles, outlineMockVersion, type OutlineGradeProfile } from "@shared/outlineGradeMock";
 import { sdExamGuide, sdGeneral, sdMockProfile, sdMockProfiles, sdMockVersion, type SDMockProfile } from "@shared/sdWastewaterMock";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import type { ReadingPosition } from "@/courseSuite/SectionNotes";
+import { useHistoryState } from "wouter/use-browser-location";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { TRPCClientError } from "@trpc/client";
 import { Link, useLocation, useSearch } from "wouter";
@@ -205,6 +207,37 @@ function RegionalSettings({ path, selected, choose, invalid, ready }: {
   </section>;
 }
 
+// The history entry holds no identity, credential, answer or navigation URL.
+// Resolve its marker only inside an already verified owner/course/edition/grade.
+function useReadingPosition(scope: string) {
+  const state = useHistoryState<{ reading?: ReadingPosition & { marker: string } } | null>();
+  const cached = useRef<{ scope: string; marker: string } | null>(null);
+  function marker(create: boolean) {
+    if (cached.current?.scope === scope) return cached.current.marker;
+    const key = scope + ":reading";
+    try {
+      const previous = sessionStorage.getItem(key);
+      if (previous) return previous;
+    } catch { /* Tab storage is optional. */ }
+    if (!create) return;
+    const value = crypto.randomUUID();
+    cached.current = { scope, marker: value };
+    try { sessionStorage.setItem(key, value); } catch { /* In-memory return still works. */ }
+    return value;
+  }
+  const reading = state?.reading;
+  const position = reading && typeof reading.marker === "string" && reading.marker === marker(false)
+    && Number.isFinite(reading.offset) && typeof reading.expanded === "boolean" ? reading : undefined;
+  return {
+    position,
+    remember: (place: ReadingPosition) => ({ ...history.state, reading: { ...place, marker: marker(true) } }),
+    forget: () => {
+      const { reading: _reading, ...other } = history.state ?? {};
+      history.replaceState(other, "");
+    },
+  };
+}
+
 function Workspace({ binding, book, deny, learner, profile, treatment, outline, sd, base, slot }: GradeSelection & {
   learner: boolean;
   slot: string; base: ReturnType<typeof useSignedSession>;
@@ -243,6 +276,9 @@ function Workspace({ binding, book, deny, learner, profile, treatment, outline, 
   const ny = path.code === "NY" && book.nyMockVersion === nyMockVersion;
   const topics = profile && book.nyPractice?.[profile.track];
   const practiceGrade = mockFormat?.grade ?? (guideGrade && grades.length === 1 ? neweaGrade(grades[0]) : undefined);
+  const reading = useReadingPosition(slot + ":" + JSON.stringify(grades));
+  const source = learner && !invalid && reading.position
+    ? binding.study.lessons.find(l => l.area === reading.position?.area) : undefined;
   const quickKey = session.quick10 && (practiceGrade || !grades.length || (grades.length === 1 && sdGeneral(path.key, grades[0])))
     ? session.quick10.key + ":" + (practiceGrade ?? "general") : undefined;
   const restoreTopic = () => {
@@ -278,10 +314,20 @@ function Workspace({ binding, book, deny, learner, profile, treatment, outline, 
     session.changeModule(chapter);
     changePage("practice");
   } : undefined;
-  function practiceSection(area: string) {
+  function lessonHref(next: "practice" | "notes") {
+    const query = new URLSearchParams(search);
+    query.set("tab", next);
+    return wastewaterStudyHref(path.stream) + "?" + query;
+  }
+  function practiceSection(area: string, position?: ReadingPosition) {
     session.changeModule(area);
     if (profile) setTopic("chapters");
-    changePage("practice");
+    if (learner && !invalid && position) {
+      const state = reading.remember(position);
+      navigate(lessonHref("notes"), { replace: true, state });
+      navigate(lessonHref("practice"), { state });
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } else changePage("practice");
   }
   const mockGuidance = page === "mock" && editionMockGuidance(path.code, path.stream);
   const renderTools = (current: SignedSession, gradeWarning?: string) =>
@@ -302,14 +348,21 @@ function Workspace({ binding, book, deny, learner, profile, treatment, outline, 
               {book.references.find(r => r.area === area)?.sources.map(s =>
                 <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer">{s.title} ↗</a>)}
             </details>
-            <CollectionStudyCases path={path} book={book} onPractice={practiceSection} />
+            <CollectionStudyCases path={path} book={book} onPractice={(target, button) => practiceSection(target, {
+              area, fieldCase: button.dataset.fieldCase, expanded: false, offset: button.getBoundingClientRect().top,
+            })} />
           </aside>
         : <WastewaterLessonDiagram key={area} area={area} stream={path.stream} />}
       </>}
       answered={saved.seen.length} toolPrefix="ww-course" persistProgress={learner}
       flashcards={saved.flashcards} game={saved.game} onFlashcards={flashcards => save({ flashcards })}
       onGame={game => save({ game })} onPracticeSection={practiceSection}
+      readingPosition={source ? reading.position : undefined} onLeavePosition={reading.forget}
       notice={<>
+        {page === "practice" && source && <button type="button" className="section-return"
+          onClick={() => navigate(lessonHref("notes"), { replace: true, state: history.state })}>
+          ← Back to Section {source.area} · {source.title}{practiceGrade ? " · Grade " + practiceGrade : ""}
+        </button>}
         {warning && <p role="status">{warning}</p>}
         {gradeWarning && <p role="status">{gradeWarning}</p>}
         {page === "mock" && path.code === "NH" && path.stream === "treatment" && !current.saved.mock && book.nhWritten?.length
@@ -350,7 +403,7 @@ function Workspace({ binding, book, deny, learner, profile, treatment, outline, 
           </>}
           {page === "mock" && <p>Each grade has a separate attempt in this tab. Switching grades keeps the timer running.</p>}
         </section>}
-        {learner && page === "practice" && !saved.seen.length && <p className="ww-intro">
+        {learner && !source && page === "practice" && !saved.seen.length && <p className="ww-intro">
           Confirm an answer for feedback and AI Tutor.{" "}
           <button type="button" onClick={() => changePage("home")}>Explore {path.state} study notes</button>
         </p>}

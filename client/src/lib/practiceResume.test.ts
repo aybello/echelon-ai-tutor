@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import {
-  clearPracticeResume, practiceItemSignature, practiceResumeScope, readPracticeResume, writePracticeResume,
+  clearPracticeResume, paidPracticeAddress, paidPracticePosition, practiceItemSignature, practiceResumeScope, readPracticeResume, writePracticeResume,
   type PracticeResumeDraft, type ResumeItem,
 } from "./practiceResume";
 
@@ -104,4 +104,24 @@ it("accepts only the available untimed practice settings, without retaining extr
     expect(readPracticeResume(key)).toEqual(cleanDraft);
   }
   expect(JSON.stringify([...disk.data])).not.toContain("private");
+});
+
+
+it("provides only a matching course’s position without claiming the draft for this tab", async () => {
+  const actor = JSON.stringify({ identity: "synthetic@example.test", courseKey: "oit" });
+  const address = paidPracticeAddress("oit", actor, false);
+  expect(address).toBe(JSON.stringify(["oit", actor, false, "paid-standard"]));
+  expect(paidPracticeAddress("oit", actor, false, null)).toBe(address);
+  const filtered = paidPracticeAddress("oit", actor, false, "Treatment");
+  expect(filtered).not.toBe(address);
+  expect(filtered).not.toBe(paidPracticeAddress("oit", actor, false, "Collection"));
+  const scope = (await practiceResumeScope(address, true))!;
+  writePracticeResume(scope, { ...draft(2), selection: { sessionSize: 15, module: null, calcOnly: false, difficulty: "all" } });
+  tab = new MemoryStorage();
+  vi.stubGlobal("sessionStorage", tab);
+  expect(await paidPracticePosition(address)).toEqual({ current: 2, total: 15 });
+  expect(await paidPracticePosition(paidPracticeAddress("oit", "other-actor", false))).toBeNull();
+  expect(await paidPracticePosition(paidPracticeAddress("oit", actor, true))).toBeNull();
+  expect(await paidPracticePosition(paidPracticeAddress("wt", actor, false))).toBeNull();
+  expect(tab.data.size).toBe(0);
 });

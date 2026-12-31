@@ -70,7 +70,6 @@
 }
 
 .learner-account-page .account-page::before,
-.learner-dashboard .study-dashboard-content::before,
 .learner-training main::before,
 .learner-record main::before,
 .learner-course-pass main::before,
@@ -85,8 +84,8 @@
   text-transform: uppercase;
 }
 
-.learner-account-page .account-page::before { content: "LEARNER ACCESS / ACCOUNT"; }
-.learner-dashboard .study-dashboard-content::before { content: "LEARNER WORKSPACE / STUDY PROGRESS"; }
+.learner-account-page .account-page::before { content: attr(data-account-label); }
+
 .learner-training main::before { content: "LEARNER RECORD / PLATFORM ACTIVITY"; }
 .learner-record main::before { content: "VERIFIED RECORD / READ ONLY"; }
 .learner-course-pass main::before { content: "COURSE PASS / ACCESS STATUS"; }
@@ -281,32 +280,181 @@
 
 /* Progress dashboard. */
 .learner-dashboard .study-dashboard-content { max-width: 1120px !important; }
-.learner-dashboard .study-welcome {
-  padding: 24px;
+.learner-dashboard .dashboard-course-header {
+  margin-bottom: 20px;
+}
+.learner-dashboard .dashboard-greeting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.learner-dashboard .dashboard-greeting h1 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.15rem, 2.4vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+.learner-dashboard .dashboard-links { position: relative; flex: none; }
+.learner-dashboard .dashboard-links summary,
+.learner-dashboard .study-launches summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: 12px;
+  color: var(--learner-teal-dark);
+  font-size: 0.94rem;
+  line-height: 1.4;
+  font-weight: 700;
+}
+.learner-dashboard summary:focus-visible {
+  outline: 3px solid var(--learner-teal);
+  outline-offset: 2px;
+}
+.learner-dashboard .dashboard-links > div {
+  background: white;
   border: 1px solid var(--learner-line);
-  border-left: 5px solid var(--learner-teal);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px #10305c17;
+  padding: 8px;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 4;
+  width: min(250px, 85vw);
+}
+.learner-dashboard .dashboard-links :is(a, button) {
+  color: var(--learner-deep-navy);
+  display: flex;
+  align-items: center;
+  width: 100%;
   border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 8px 22px rgba(16, 37, 63, 0.05);
+  min-height: 44px;
+  padding: 8px 12px;
+  text-decoration: none;
+  font-weight: 650;
 }
-.learner-dashboard .study-welcome h1 { font-size: clamp(1.55rem, 3vw, 2rem) !important; }
-.learner-dashboard .study-welcome :is(a, button) {
-  border-color: var(--learner-line) !important;
-  border-radius: 6px !important;
-  color: var(--learner-navy) !important;
+.learner-dashboard .dashboard-links :is(a, button):hover { background: var(--learner-teal-soft); }
+.learner-dashboard .dashboard-course-switch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.65fr);
+  gap: 16px;
+  align-items: end;
 }
-.learner-dashboard .study-welcome a.study-training-link {
-  background: var(--learner-teal-soft) !important;
-  border-color: #bed2ed !important;
-  color: var(--learner-teal) !important;
+.learner-dashboard .dashboard-course-switch label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 0.9rem;
+  color: #405973;
+  font-weight: 700;
+}
+.learner-dashboard .dashboard-course-switch select {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  padding: 10px;
+  border: 1px solid #c3d5ea;
+  background: white;
+  border-radius: 10px;
+  font-size: 1rem;
+  color: var(--learner-deep-navy);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  opacity: 1;
 }
 .learner-dashboard .workspace-view-tabs {
-  border-bottom-color: var(--learner-line) !important;
-  margin-bottom: 22px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-self: end;
+  padding: 4px;
+  gap: 0;
+  background: #e1eaf7;
+  border-radius: 12px;
+  border: 0;
+  margin: 0;
+}
+.learner-dashboard .workspace-view-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #324c69;
+  padding: 6px;
+  line-height: 1.25;
 }
 .learner-dashboard .workspace-view-tabs button[aria-pressed="true"] {
-  border-color: var(--learner-teal) !important;
-  color: var(--learner-teal) !important;
+  background: white;
+  color: var(--learner-teal-dark);
+  box-shadow: 0 2px 5px #0d417119;
+}
+.learner-dashboard .study-launches {
+  padding: 18px 24px 6px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  background: white;
+  border: 1px solid var(--learner-line);
+}
+.learner-dashboard .study-launches h2 { margin: 0 0 12px; font-size: 1.11rem; font-weight: 800; }
+.learner-dashboard .study-launches > div,
+.learner-dashboard .study-launches details > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  column-gap: 24px;
+}
+.learner-dashboard .study-launches a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  border-top: 1px solid #dce7f2;
+  font-size: 1rem;
+  padding: 10px 0;
+  text-decoration: none;
+  color: #203d60;
+  font-weight: 650;
+}
+.learner-dashboard .study-launches a::after {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+  transform: rotate(45deg);
+  flex: none;
+  margin-left: auto;
+  margin-right: 6px;
+}
+.learner-dashboard .study-launches a:hover { color: var(--learner-teal); text-decoration: underline; }
+.learner-dashboard .study-launches a svg { color: var(--learner-teal); flex: none; }
+.learner-dashboard .study-home-copy { min-width: 0; overflow-wrap: anywhere; }
+.learner-dashboard .study-home-copy progress {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 8px;
+  margin-top: 12px;
+  background-color: #e1eaf7;
+  color: var(--learner-teal);
+  border: none;
+}
+.learner-dashboard .study-home-copy progress::-webkit-progress-bar { background-color: #e1eaf7; }
+.learner-dashboard .study-home-copy progress::-webkit-progress-value { background-color: var(--learner-teal); border-radius: 8px; }
+.learner-dashboard .study-home-copy progress::-moz-progress-bar { background-color: var(--learner-teal); border-radius: 8px; }
+@media (max-width: 680px) {
+  .learner-dashboard .dashboard-course-switch { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .learner-dashboard .study-dashboard-content { padding-top: 12px !important; }
+  .learner-dashboard .dashboard-course-header { margin-bottom: 14px; }
+  .learner-dashboard .dashboard-greeting { margin-bottom: 4px; }
+  .learner-dashboard .study-launches { padding: 16px 18px 4px; }
+  .learner-dashboard .study-home-card { padding: 16px 18px; margin-bottom: 14px; gap: 12px; }
+  .learner-dashboard .study-home-card p { line-height: 1.45; }
+  .learner-dashboard .study-home-card h2 { margin: 5px 0; }
 }
 .learner-dashboard :is(.dashboard-metrics-grid > div, .dashboard-action-card, .dashboard-section-title ~ *, .study-loop-details, .study-loop-details > section) {
   border-radius: 8px !important;
@@ -336,11 +484,10 @@
 /* Shared home card as the decisive next-action panel. */
 .learner-redesign .study-home-card {
   position: relative;
-  overflow: hidden;
   border: 1px solid #d4e3f4 !important;
-  border-left: 5px solid var(--learner-teal) !important;
-  border-radius: 8px !important;
-  background: linear-gradient(135deg, #fff 0%, #f1f7ff 100%) !important;
+  border-top: 4px solid var(--learner-teal) !important;
+  border-radius: 14px !important;
+  background: #fff !important;
   box-shadow: 0 12px 28px rgba(16, 37, 63, 0.07) !important;
 }
 .learner-redesign .study-home-card h2 { color: var(--learner-navy) !important; }
@@ -436,7 +583,6 @@
   .learner-subscription-card { padding: 32px 22px !important; }
   .learner-account-page .account-page,
   .learner-dashboard .study-dashboard-content { padding-inline: 16px !important; }
-  .learner-dashboard .study-welcome { padding: 18px; }
   .learner-training main,
   .learner-record main,
   .learner-course-pass main,
