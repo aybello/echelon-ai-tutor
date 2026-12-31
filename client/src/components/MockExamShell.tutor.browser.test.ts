@@ -3,6 +3,8 @@ import { chromium, expect as browserExpect, type Browser, type Page } from "@pla
 import { build } from "esbuild";
 import { createRequire } from "node:module";
 import { readFile } from "node:fs/promises";
+// Load the server schema with the other test dependencies, before browser setup.
+import { appRouter } from "../../../server/routers";
 
 // Real React shell + pure helpers/CSS; auth, gates, telemetry and every RPC are
 // in-process synthetic fixtures. No application server, database or model runs.
@@ -87,11 +89,11 @@ const modules: Record<string, string> = {
 
 beforeAll(async () => {
   // Input parsing only; the real resolver is never called.
-  const { appRouter } = await import("../../../server/routers");
   const procedures = appRouter._def.procedures as unknown as Record<string, { _def: { inputs: { parse: (input: unknown) => unknown }[] } }>;
   chatSchema = procedures["tutor.chat"]._def.inputs[0];
   const result = await build({
     absWorkingDir: process.cwd(), bundle: true, write: false, format: "iife", jsx: "automatic", outfile: "fixture.js",
+    minifyWhitespace: true, minifyIdentifiers: true,
     loader: { ".woff": "dataurl", ".woff2": "dataurl", ".ttf": "dataurl" },
     define: { "process.env.NODE_ENV": '"test"' },
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `

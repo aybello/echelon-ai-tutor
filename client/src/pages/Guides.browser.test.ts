@@ -2,6 +2,7 @@ import { chromium, type Browser, type Page } from "@playwright/test";
 import { build } from "esbuild";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 
 let browser: Browser;
 const scripts = new Map<string, string>();
@@ -47,7 +48,13 @@ beforeAll(async () => {
     } }],
   });
   for (const file of result.outputFiles) if (file.path.endsWith(".js")) scripts.set("/" + file.path.split("/").pop(), file.text);
-  css = ["FullSiteRedesign", "TeamsRedesign", "LearningRedesign"].map(name => readFileSync("client/src/styles/" + name + ".css", "utf8")).join("\n")
+  // The lab link uses Tailwind utilities alongside the redesign styles.
+  const require = createRequire(`${process.cwd()}/package.json`);
+  const { compile } = createRequire(require.resolve("@tailwindcss/vite"))("@tailwindcss/node");
+  const sheet = await compile('@import "tailwindcss";', { base: process.cwd(), onDependency() {} });
+  const nav = readFileSync("client/src/components/GuideNav.tsx", "utf8");
+  css = sheet.build([...new Set(nav.match(/[a-zA-Z0-9_:-]+/g) ?? [])])
+    + ["FullSiteRedesign", "TeamsRedesign", "LearningRedesign"].map(name => readFileSync("client/src/styles/" + name + ".css", "utf8")).join("\n")
     + result.outputFiles.find(file => file.path.endsWith(".css"))!.text;
   browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || chromium.executablePath(), args: ["--no-sandbox"] });
 }, 30000);
