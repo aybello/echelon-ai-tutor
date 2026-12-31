@@ -1,3 +1,4 @@
+import type { Page } from "@playwright/test";
 import { expect, test } from "./mediaFixture";
 import { course } from "./fixtures";
 import { createHash } from "node:crypto";
@@ -174,6 +175,20 @@ test("offline preview embeds and loads the approved Echelon font families withou
   })).toEqual(expect.arrayContaining(["Manrope", "Source Sans 3"]));
 });
 
+async function checkMobileDestinations(page: Page) {
+  const menu = page.getByRole("dialog", {name:"Explore Echelon", exact:true});
+  const blog = menu.locator(".echelon-mobile-community").getByRole("link", {name:"Blog", exact:true});
+  await expect(blog).toBeVisible();
+  await expect(blog).toHaveAttribute("href", "#/blog");
+  const resources = menu.locator("details").filter({has:page.locator("summary", {hasText:/^Study resources\s*$/})});
+  await expect(resources).not.toHaveAttribute("open", "");
+  await resources.locator("summary").click();
+  await expect(resources).toHaveAttribute("open", "");
+  const education = resources.getByRole("link", {name:"Continuing education", exact:true});
+  await expect(education).toBeVisible();
+  await expect(education).toHaveAttribute("href", "#/continuing-education");
+}
+
 test("real homepage keeps the approved light technical design and both free OIT entry points on a phone", async ({page}) => {
   await page.setViewportSize({width:390,height:844});
   await page.goto("/#/homepage");
@@ -182,8 +197,7 @@ test("real homepage keeps the approved light technical design and both free OIT 
   await expect(heroTitle).toHaveCSS("font-family", /Manrope/);
   await expect.poll(() => page.locator(".echelon-brand img").evaluate((image: HTMLImageElement) => image.naturalWidth > 0)).toBe(true);
   await page.getByRole("button", {name:"Open navigation menu", exact:true}).click();
-  await expect(page.locator(".echelon-mobile-links").getByRole("link", {name:"Continuing education", exact:true})).toHaveAttribute("href", "/continuing-education");
-  await expect(page.locator(".echelon-mobile-resources").getByRole("link", {name:"Blog", exact:true})).toHaveAttribute("href", /^#?\/blog$/);
+  await checkMobileDestinations(page);
   await page.getByRole("dialog").getByRole("button", {name:"Close navigation menu", exact:true}).click();
   const previewTrigger = page.getByRole("button",{name:"New to the field? Try a free OIT preview",exact:true});
   await expect(previewTrigger).toHaveAttribute("aria-expanded", "false");
@@ -342,8 +356,7 @@ test("restored navigation keeps account controls on screen on a narrow laptop", 
   await expect(trigger).toBeVisible();
   expect(await page.locator(".echelon-nav-actions").evaluate(element => element.getBoundingClientRect().right <= window.innerWidth)).toBe(true);
   await trigger.click();
-  await expect(page.locator(".echelon-mobile-links").getByRole("link", {name:"Continuing education", exact:true})).toBeVisible();
-  await expect(page.locator(".echelon-mobile-resources").getByRole("link", {name:"Blog", exact:true})).toBeVisible();
+  await checkMobileDestinations(page);
   await expect(page.locator(".echelon-mobile-actions").getByRole("link", {name:/My account|Sign in/})).toBeVisible();
 });
 
@@ -451,10 +464,20 @@ test("learner gets one primary step with charts in Progress", async ({page}) => 
   await expect(page.getByRole("region",{name:"Study activity and history"})).toBeVisible();
 });
 
+async function openManagerReport(page: Page) {
+  const report = page.locator(".manager-workspace .team-outcomes-report");
+  await expect(report).toBeHidden();
+  await page.getByRole("button",{name:"Reports and outcomes",exact:true}).click();
+  await expect(report).toBeVisible();
+  const grid = report.locator(".manager-summary-grid");
+  await expect(grid).toBeVisible();
+  await expect(grid.locator(":scope > *")).toHaveCount(4);
+  expect(await grid.evaluate(element => getComputedStyle(element).gridTemplateColumns.split(" ").length)).toBe(4);
+}
+
 test("manager can find a learner and inspect study details without a second active table", async ({page}) => {
   await page.goto("/#/team");
   await expect(page.getByRole("heading",{name:"Your operators"})).toBeVisible();
-  expect(await page.locator(".manager-workspace main > .grid").first().evaluate(element => getComputedStyle(element).gridTemplateColumns.split(" ").length)).toBe(4);
   await expect(page.locator(".manager-roster").getByText("Assigned · not started",{exact:true})).toBeVisible();
   await page.getByLabel("Find an operator").fill("Lee");
   await expect(page.locator(".manager-roster tbody tr")).toHaveCount(1);
@@ -463,8 +486,8 @@ test("manager can find a learner and inspect study details without a second acti
   await page.locator(".manager-roster tbody tr").filter({hasText:"Jordan Mercer"}).locator("summary").click();
   await expect(page.getByText("Recent mocks: 73%",{exact:false})).toBeVisible();
   await page.screenshot({path:"test-results/ui-workspace/manager-dashboard.png",fullPage:true});
-  await page.getByRole("button",{name:"Reports and outcomes",exact:true}).click();
-  await expect(page.locator(".team-outcomes-report")).toBeVisible();
+  await openManagerReport(page);
+  await expect(page).toHaveURL(/\?view=reports#\/team$/);
   const coursePassProgress=page.getByRole("table",{name:"Course Pass study progress"});
   await expect(coursePassProgress).toBeVisible();
   await expect(coursePassProgress.getByRole("row").filter({hasText:"taylor@example.test"})).toContainText("100");
@@ -472,6 +495,8 @@ test("manager can find a learner and inspect study details without a second acti
   await expect(page.getByRole("heading",{name:"Your operators"})).toHaveCount(0);
   await page.getByRole("button",{name:"Operators and access",exact:true}).click();
   await expect(coursePassProgress).toBeHidden();
+  await expect(page).toHaveURL("/#/team");
+  await expect(page.getByRole("heading",{name:"Your operators"})).toBeVisible();
 });
 
 test("CEU remains a self-paced lesson, final exam and certificate flow", async ({page}) => {
@@ -656,7 +681,9 @@ test("admin keeps all eighteen destinations in five native navigation sections",
     await page.keyboard.press("Space");
     await expect(disclosure).not.toHaveAttribute("open", "");
   }
+  await expect(page).toHaveURL(/\?view=changelog#\/admin$/);
   await navigation.getByRole("button", {name:"Business overview",exact:true}).click();
+  await expect(page).toHaveURL("/#/admin");
   await expect(page.getByRole("heading", {name:"Overview",exact:true})).toBeVisible();
 });
 
@@ -916,7 +943,7 @@ test("downloaded HTML works offline with the same styled screens", async ({page,
   await expect(page.getByRole("heading", {name:"Find your course"})).toBeVisible();
   await page.getByRole("button", {name:"Manager dashboard",exact:true}).click();
   await expect(page.getByRole("heading", {name:"Your operators"})).toBeVisible();
-  expect(await page.locator(".manager-workspace main > .grid").first().evaluate(element => getComputedStyle(element).gridTemplateColumns.split(" ").length)).toBe(4);
+  await openManagerReport(page);
   await page.getByRole("button", {name:"Practice",exact:true}).first().click();
   await expect(page.locator(".qs-question-card")).toBeVisible();
 });

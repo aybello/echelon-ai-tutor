@@ -94,7 +94,7 @@ test("French mobile search combines location, keyword and province, keeps ATS li
 });
 
 for (const [layout, width, height] of [["phone", 390, 844], ["desktop", 1280, 900]] as const) {
-  test(`Back and Forward close a posting that belongs to another search (${layout})`, async ({ page }) => {
+  test(`Back and Forward restore each search and only its own posting (${layout})`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.route("**/api/trpc/**", route => {
       const url = new URL(route.request().url());
@@ -118,17 +118,36 @@ for (const [layout, width, height] of [["phone", 390, 844], ["desktop", 1280, 90
     const posting = page.getByRole("dialog");
     await expect(posting.getByText("BC Operator")).toBeVisible();
 
+    // A posting has its own entry. Back first closes it on the same search.
+    await page.goBack();
+    await expect(page).toHaveURL(/province=BC/);
+    await expect(posting).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /BC Operator/ })).toBeFocused();
     await page.goBack();
     await expect(page).toHaveURL(/province=ON/);
     await expect(posting).toHaveCount(0);
     await expect(page.getByRole("button", { name: /ON Operator/ })).toBeVisible();
     await expect(page.getByRole("heading", { name: /1 posting · Ontario/ })).toBeVisible();
-    // The page behind the posting works again.
-    await page.getByRole("button", { name: /ON Operator/ }).click();
-    await expect(posting.getByText("ON Operator")).toBeVisible();
+    // Traverse the existing entries before a new posting replaces forward history.
     await page.goForward();
     await expect(page).toHaveURL(/province=BC/);
     await expect(posting).toHaveCount(0);
     await expect(page.getByRole("button", { name: /BC Operator/ })).toBeVisible();
+    await page.goForward();
+    await expect(page).toHaveURL(/province=BC/);
+    await expect(posting.getByText("BC Operator")).toBeVisible();
+
+    // Jump straight to a different search using the browser history menu.
+    await page.evaluate(() => history.go(-2));
+    await expect(page).toHaveURL(/province=ON/);
+    await expect(posting).toHaveCount(0);
+    await page.getByRole("button", { name: /ON Operator/ }).click();
+    await expect(posting.getByText("ON Operator")).toBeVisible();
+    await page.goBack();
+    await expect(posting).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /ON Operator/ })).toBeFocused();
+    await page.goForward();
+    await expect(page).toHaveURL(/province=ON/);
+    await expect(posting.getByText("ON Operator")).toBeVisible();
   });
 }
