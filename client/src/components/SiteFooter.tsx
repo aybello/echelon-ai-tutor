@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "wouter";
 import { useSiteLanguage } from "@/lib/siteLanguage";
 import { countryEntry, regionalDiscoverySearch, hostnameFromAuthority, isEmployerPath, siteForHostname } from "@shared/sitePolicy";
+import { TRADES, tradeForPath } from "@shared/trades";
 import SiteHomeLink from "./SiteHomeLink";
 import "./SiteFooter.css";
 
@@ -50,6 +51,29 @@ export default function SiteFooter({ note, locale: fixedLocale, us, currentPath,
     );
   }
   const locale = fixedLocale ?? language;
+  const tradeId = tradeForPath(currentPath ?? globalThis.window?.location?.pathname ?? "/");
+  const trade = tradeId && tradeId !== "water" ? TRADES.find(item => item.id === tradeId) : undefined;
+  if (trade) {
+    const fr = locale === "fr";
+    return (
+      <footer className="site-footer" lang={fr ? "fr" : undefined}>
+        <div className="site-footer-main">
+          <SiteHomeLink className="site-footer-brand" aria-label={fr ? "Accueil Echelon Institute" : "Echelon Institute home"}>
+            <img className="site-footer-logo" src={ECHELON_LOGO_URL} alt="" width={30} height={30} />
+            <div><strong>Echelon Institute</strong><p>{fr ? "Préparation aux examens propulsée par l'IA pour les métiers spécialisés." : "AI-powered exam preparation for the skilled trades."}</p></div>
+          </SiteHomeLink>
+          <nav className="site-footer-links" aria-label={fr ? "Navigation du pied de page" : "Footer navigation"}>
+            <div><strong>{fr ? trade.name.fr : trade.name.en}</strong>{trade.links.map(link => <Link key={link.href} href={link.href}>{fr ? link.label.fr : link.label.en}</Link>)}<Link href={fr ? "/quebec#qc-certificats" : "/#find-course"}>{fr ? "Trouver mon cours" : "Find your course"}</Link></div>
+            <div><strong>{fr ? "Aide" : "Support"}</strong><Link href="/about">{fr ? "À propos d'Echelon" : "About Echelon"}</Link><Link href="/refund">{fr ? "Politique de remboursement" : "Refund policy"}</Link><Link href="/privacy">{fr ? "Confidentialité" : "Privacy"}</Link><Link href="/terms">{fr ? "Conditions" : "Terms"}</Link></div>
+          </nav>
+        </div>
+        <div className="site-footer-bottom">
+          <span>© {new Date().getFullYear()} Echelon Institute. {fr ? "Tous droits réservés." : "All rights reserved."}</span>
+          {note && <span>{note}</span>}
+        </div>
+      </footer>
+    );
+  }
   if (locale === "fr") return (
     <footer className="site-footer" lang="fr">
       <div className="site-footer-main">

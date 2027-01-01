@@ -2,6 +2,7 @@ import { getCourseSeoContent } from "@shared/courseSeoContent";
 import { courseDiscovery } from "@shared/courseDiscovery";
 import { CoursePracticeCount, TradePracticeCount } from "@/components/CoursePracticeCount";
 import { useOperatorInventory } from "@/hooks/useOperatorInventory";
+import { Electrician309AExam, Electrician309AFreeAndFaq } from "@/components/electrician309a/CoursePageSections";
 import { useUSExamSchedule } from "@/hooks/useUSExamSchedule";
 import type { OperatorInventory } from "@shared/operatorInventory";
 import { Link, Redirect, useRoute, useSearch } from "wouter";
@@ -23,6 +24,7 @@ import { readUSStudyContext } from "@shared/usStudyContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useStructuredData } from "@/hooks/useStructuredData";
 import { resolveCourseKey } from "@shared/courseRegistry";
+import { tradeForCourse } from "@shared/trades";
 import { buildPricingHref, courseProvinceHref, individualCheckoutState } from "@shared/funnelNavigation";
 import { getStateByCode } from "@shared/usExamRouting";
 import { checkoutMarket } from "@/lib/checkoutMarket";
@@ -165,6 +167,8 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
   const electrician = course.courseKey === "electrician-309a";
   const discovery = courseDiscovery(course, us);
   const { guidance } = discovery;
+  // Region pages list operator courses only, so another trade's page sits directly under Home.
+  const region = tradeForCourse(course.courseKey) === "water" ? { label: discovery.regionLabel, href: discovery.regionPath } : undefined;
   // A US course is bought here. Canadian passes keep the pricing page, where
   // the province is confirmed before checkout.
   const buysHere = us && !otherSite && hasReleasedUSPass(course.courseKey);
@@ -222,15 +226,15 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
-          {
+          ...(region ? [{
             "@type": "ListItem",
             position: 2,
-            name: discovery.regionLabel,
-            item: `${siteUrl}${discovery.regionPath}`,
-          },
+            name: region.label,
+            item: `${siteUrl}${region.href}`,
+          }] : []),
           {
             "@type": "ListItem",
-            position: 3,
+            position: region ? 3 : 2,
             name: course.displayName,
             item: `${siteUrl}${course.path}`,
           },
@@ -263,7 +267,7 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
           <Breadcrumbs
             items={[
               { label: "Home", href: "/" },
-              { label: discovery.regionLabel, href: discovery.regionPath },
+              ...(region ? [region] : []),
               { label: course.displayName },
             ]}
           />
@@ -343,7 +347,8 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
         </div>
       </section>
 
-      {example && (
+      {example && electrician && <Electrician309AExam example={example} />}
+      {example && !electrician && (
         <section
           aria-labelledby="course-example-heading"
           className="mx-auto max-w-6xl px-6 pt-12"
@@ -429,6 +434,7 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
           </a>}
         </article>
       </section>
+      {example && electrician && <Electrician309AFreeAndFaq example={example} />}
     </CataloguePage>
   );
 }

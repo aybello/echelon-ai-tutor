@@ -1,4 +1,4 @@
-import { resolveCourseKey, type CourseEntry, type TrackType } from "./courseRegistry";
+import { getAllCourses, resolveCourseKey, type CourseEntry, type TrackType } from "./courseRegistry";
 
 /**
  * The trades Echelon teaches.
@@ -20,6 +20,8 @@ export interface Trade {
   detail: { en: string; fr: string };
   /** Where a visitor starts. Water starts in the course finder on the homepage. */
   start: string;
+  /** Links for the menu and footer on this trade's pages. Water keeps the site's full menus. */
+  links: readonly { label: { en: string; fr: string }; detail: { en: string; fr: string }; href: string }[];
 }
 
 export const TRADES: readonly Trade[] = [
@@ -28,12 +30,18 @@ export const TRADES: readonly Trade[] = [
     name: { en: "Water & wastewater", fr: "Eau potable et eaux usées" },
     detail: { en: "Find an operator course below", fr: "Choisissez un cours ci-dessous" },
     start: "/#find-course",
+    links: [],
   },
   {
     id: "electrician",
     name: { en: "Electrician", fr: "Électricien" },
     detail: { en: "Ontario 309A · Red Seal", fr: "Ontario 309A · Sceau rouge (anglais)" },
     start: "/electrician-309a",
+    links: [
+      { label: { en: "About the 309A course", fr: "À propos du cours 309A" }, detail: { en: "Exam facts, price and what is included", fr: "Examen, prix et contenu (en anglais)" }, href: "/courses/electrician-309a" },
+      { label: { en: "Practise 309A free", fr: "Exercices 309A gratuits" }, detail: { en: "15 questions with no account", fr: "15 questions sans compte (en anglais)" }, href: "/electrician-309a" },
+      { label: { en: "309A formula sheet", fr: "Formules 309A" }, detail: { en: "Free, with worked examples", fr: "Gratuit, avec exemples (en anglais)" }, href: "/electrician-309a-formulas" },
+    ],
   },
   {
     // A free course with its own page and questions. It has no product or registry entry.
@@ -41,6 +49,9 @@ export const TRADES: readonly Trade[] = [
     name: { en: "Machinist", fr: "Machiniste" },
     detail: { en: "Ontario 429A · Free", fr: "Ontario 429A · Gratuit (anglais)" },
     start: "/machinist-429a",
+    links: [
+      { label: { en: "Machinist 429A course", fr: "Cours de machiniste 429A" }, detail: { en: "Lessons, practice and a mock exam, all free", fr: "Leçons, exercices et examen blanc gratuits (en anglais)" }, href: "/machinist-429a" },
+    ],
   },
 ];
 
@@ -76,4 +87,16 @@ export function tradeForCourse(key?: string | null): TradeId | undefined {
  */
 export function isWaterCourse(course?: Pick<CourseEntry, "track"> | null): boolean {
   return !!course && tradeOf(course) === "water";
+}
+
+/** The trade a page belongs to, from its address. A page about no single course has none. */
+export function tradeForPath(path: string): TradeId | undefined {
+  const page = path.split(/[?#]/)[0].replace(/\/$/, "") || "/";
+  const start = TRADES.find(trade => trade.start === page);
+  if (start) return start.id;
+  const courseKey = /^\/courses\/([a-z0-9-]+)(?:\/|$)/.exec(page)?.[1];
+  if (courseKey) return tradeForCourse(courseKey);
+  const course = getAllCourses().find(entry =>
+    [entry.quizPath, entry.mockExamPath, entry.flashcardPath, entry.formulaPath].includes(page) || page === `${entry.quizPath}-games`);
+  return course && tradeOf(course);
 }

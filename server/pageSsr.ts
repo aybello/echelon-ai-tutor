@@ -4,6 +4,9 @@ import { OIT_FORMAT, oitPracticeSummary, OWWCO_OIT_URL } from "../shared/ontario
 import { preferUSCourseView } from "../shared/usStudyContext";
 import { getCourseSeoContent } from "../shared/courseSeoContent";
 import { courseDiscovery } from "../shared/courseDiscovery";
+import {
+  ELECTRICIAN_309A_EXAM_FACTS, ELECTRICIAN_309A_EXAM_SECTIONS, ELECTRICIAN_309A_EXAM_SOURCE, ELECTRICIAN_309A_FAQ, ELECTRICIAN_309A_FREE_TOOLS,
+} from "../shared/electrician309aPage";
 import { buildPricingHref } from "../shared/funnelNavigation";
 import { usJournal } from "../shared/operatorJournal";
 import { blogPosting } from "../shared/blogPosting";
@@ -318,6 +321,20 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <h2>Formulas for the 309A Exam</h2>
       <p>Review Ohm's law, power, power factor, three-phase line and phase values, transformer ratios, motor speed and voltage drop. The sheet separates the formulas the Red Seal exam supplies from the ones to learn.</p>
       <p><a href="${SITE_URL}/electrician-309a">Practise 15 questions free</a>.</p>
+    `,
+  },
+  {
+    path: "/machinist-429a",
+    title: "Free 429A / Red Seal Machinist Course | Echelon Institute",
+    description: "Eight study lessons, 115 original practice questions and a separate 135-question four-hour mock. Free, with no account or checkout.",
+    h1: "Free Ontario 429A Machinist Course",
+    changefreq: "monthly",
+    priority: "0.7",
+    bodyHtml: `
+      <h2>What You Get</h2>
+      <p>Eight study lessons, 115 original practice questions, flashcards and a separate 135-question mock exam with a four-hour limit. Everything is free and opens without an account.</p>
+      <h2>Independent Preparation</h2>
+      <p>Echelon writes its own questions. This course is not affiliated with Skilled Trades Ontario or the Red Seal Program. Confirm your eligibility, fees and booking with Skilled Trades Ontario.</p>
     `,
   },
   {
@@ -812,6 +829,19 @@ function buildRegionPageMeta(page: RegionSeoPage): PageMeta {
   };
 }
 
+/** The same exam facts, free tools and answers the app shows on the 309A page. */
+function electrician309aPageHtml(): string {
+  return `<h2>The Exam at a Glance</h2>
+      <ul>${ELECTRICIAN_309A_EXAM_FACTS.map(fact => `<li>${escapeHtml(fact.value)} ${escapeHtml(fact.label)}</li>`).join("")}</ul>
+      <h2>Where the Questions Come From</h2>
+      <ul>${ELECTRICIAN_309A_EXAM_SECTIONS.map(section => `<li>${escapeHtml(section.name)}: ${section.questions} questions. ${escapeHtml(section.covers)}.</li>`).join("")}</ul>
+      <p>Source: <a href="${ELECTRICIAN_309A_EXAM_SOURCE.href}">${escapeHtml(ELECTRICIAN_309A_EXAM_SOURCE.label)}</a>, checked January 2027.</p>
+      <h2>Free to Use Now</h2>
+      <ul>${ELECTRICIAN_309A_FREE_TOOLS.map(tool => `<li><a href="${SITE_URL}${escapeHtml(tool.href)}">${escapeHtml(tool.label)}</a>. ${escapeHtml(tool.text)}</li>`).join("")}</ul>
+      ${ELECTRICIAN_309A_FAQ.map(item => `<h2>${escapeHtml(item.question)}</h2>
+      <p>${escapeHtml(item.answer)}</p>`).join("")}`;
+}
+
 function buildCoursePageMeta(course: CourseSeoPage, usOffer?: EchelonProduct): PageMeta {
   const cents = usOffer ? productUnitAmountCents(usOffer) : course.priceCAD;
   const currency = usOffer ? "USD" : courseCurrencyCode(course);
@@ -864,6 +894,7 @@ function buildCoursePageMeta(course: CourseSeoPage, usOffer?: EchelonProduct): P
       <p>${escapeHtml(example.explanation)}</p>
       <h2>${escapeHtml(example.faqQuestion)}</h2>
       <p>${escapeHtml(example.faqAnswer)}</p>` : ""}
+      ${course.courseKey === "electrician-309a" ? electrician309aPageHtml() : ""}
       <h2>What Is Included</h2>
       <p>Start with a free 15-question preview. ${fullBank}Full access includes course-specific practice, explanations, weak-topic tracking, a timed mock exam, study tools, and AI-supported explanations.</p>
       <h2>Individual Exam Pass</h2>
@@ -1419,6 +1450,14 @@ export function registerPageSsrRoutes(
     } catch {
       res.status(503).set({ "Cache-Control": "no-store", "X-Robots-Tag": "noindex, follow" }).send("Préparation Québec temporairement indisponible.");
     }
+  });
+
+  // Short address for ads and print. It stays temporary until the destination has proven itself,
+  // because browsers remember a permanent redirect. Campaign details continue to the course page.
+  app.get("/electrician", (req: Request, res: Response) => {
+    const query = req.originalUrl.includes("?") ? req.originalUrl.slice(req.originalUrl.indexOf("?")) : "";
+    const site = siteForHostname(publicDocumentHost(req))?.region === "US" ? SITE_ORIGINS.CA : "";
+    res.set("Cache-Control", "no-store").redirect(302, `${site}/courses/electrician-309a${query}`);
   });
 
   // A course replaced by separate courses sends its old sales page to the new list.
