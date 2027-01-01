@@ -394,7 +394,7 @@ function Quick10Round({ owner, paused }: { owner: string; paused: boolean }) {
   // SiteNav resolves course tabs from registered study paths, not /quick-10.
   const navigationCourse = course ?? getCourseByKey(courseKey ?? "");
   const listed = catalogue?.courses ?? [];
-  const courseList = navigationCourse?.isActive && navigationCourse.courseKey !== "electrician-309a"
+  const courseList = navigationCourse?.isActive
     && !listed.some(item => item.courseKey === navigationCourse.courseKey)
     ? [navigationCourse, ...listed] : listed;
   const dashboardHref = navigationCourse

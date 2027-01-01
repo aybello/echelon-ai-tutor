@@ -1,8 +1,9 @@
-import { useEffect, useId, useState } from "react";
+import { useContext, useEffect, useId, useState } from "react";
 import { Lightbulb } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { PracticeIdentityVerificationOwned } from "./PracticeIdentityVerification";
 import { canInviteSuggestion, markSuggestionHandled } from "@/lib/featureSuggestionPrompt";
 
 type SuggestionSource = "dashboard" | "quick10" | "practice";
@@ -15,9 +16,11 @@ export function FeatureSuggestionModal({ courseKey, source, onClose, onSubmitted
   const [followUpAllowed, setFollowUpAllowed] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
-  // The dashboard already observes both identities. Starting another check
-  // here would suspend its content and immediately close this dialog.
-  const identityOptions = { retry: false, refetchOnMount: source !== "dashboard" };
+  // The dashboard, and a practice page that owns its account check, already
+  // observe both identities. Starting another check here would suspend their
+  // content and immediately close this dialog.
+  const pageOwnsCheck = useContext(PracticeIdentityVerificationOwned);
+  const identityOptions = { retry: false, refetchOnMount: source !== "dashboard" && !pageOwnsCheck };
   const emailSession = trpc.dashboardAuth.me.useQuery(undefined, identityOptions);
   const account = trpc.auth.me.useQuery(undefined, identityOptions);
   const hasVerifiedEmail = Boolean(emailSession.data?.email || account.data?.email);

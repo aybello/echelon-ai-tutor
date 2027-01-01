@@ -2,32 +2,26 @@ import { describe, expect, it } from "vitest";
 import { execFileSync } from "node:child_process";
 import { sql } from "drizzle-orm";
 import { MySqlDialect } from "drizzle-orm/mysql-core";
-import { ELECTRICIAN_309A_PROGRAM_KEY } from "../shared/certificationPrograms";
 import { resolveCourseKey } from "../shared/courseRegistry";
 import { readPracticeReviewCounts } from "./practiceReviewEligibility";
 
 const dialect = new MySqlDialect();
 const identity = { userId: 7, email: "learner@example.test" };
-const bank = { id: 20, programKey: ELECTRICIAN_309A_PROGRAM_KEY, bankKey: "electrician-309a",
-  releaseChannel: "beta", active: 1, commercialEligibility: 0, teamEligibility: 0, publishedAt: "2026-10-17" };
-const question = { id: 9001, bankVersionId: 20, bankItemNumber: 101, module: "A",
-  contentStatus: "beta_approved", publicEligibility: 1 };
+const question = { bankKey: "electrician-309a", questionNum: 1101, reviewStatus: "approved" };
 const attempt = { id: 1, userId: 7, studentEmail: "learner@example.test", courseKey: "electrician-309a",
-  bankKey: "electrician-309a", examType: "electrician-309a", topic: "A", questionId: 101,
-  correct: "no", confidence: "low", createdAt: "2026-10-17 12:00:00" };
+  bankKey: "electrician-309a", examType: "electrician-309a", topic: "Motor starters", questionId: 1101,
+  correct: "no", confidence: "low", createdAt: "2027-01-10 12:00:00" };
 
 type Row = Record<string, string | number | null>;
 // SELECT-only CTEs execute compiled application SQL in memory, never a live DB.
-function fixtureDb(attempts: Row[] = [attempt], certRows: Row[] = [question], banks: Row[] = [bank],
-  ordinary: Row[] = [{ bankKey: "oit", questionNum: 101, reviewStatus: "approved" }]) {
+function fixtureDb(attempts: Row[] = [attempt], bank: Row[] = [question]) {
   const cte = (name: string, rows: Row[], template: Row) => {
     const columns = Object.keys(template);
     return `${name}(${columns.join(",")}) AS (${rows.length ? rows.map(row =>
       `SELECT ${columns.map(key => row[key] == null ? "NULL" : typeof row[key] === "number" ? row[key] : `'${String(row[key]).replaceAll("'", "''")}'`).join(",")}`).join(" UNION ALL ")
       : `SELECT ${columns.map(() => "NULL").join(",")} WHERE 0`})`;
   };
-  const prefix = "WITH " + [cte("question_attempts", attempts, attempt), cte("certification_questions", certRows, question),
-    cte("certification_bank_versions", banks, bank), cte("questions", ordinary, { bankKey: "", questionNum: 0, reviewStatus: "" })].join(",") + " ";
+  const prefix = "WITH " + [cte("question_attempts", attempts, attempt), cte("questions", bank, question)].join(",") + " ";
   return { select: (fields: any) => ({ from: (table: any) => {
     let join = sql``;
     const builder = {
@@ -43,14 +37,21 @@ function fixtureDb(attempts: Row[] = [attempt], certRows: Row[] = [question], ba
 }
 
 describe("course-family practice review counts", () => {
-  it("counts public beta bank item numbers rather than certification row IDs, including course aliases", async () => {
+  it("counts 309A reviews from the shared question table, including by course alias", async () => {
     for (const key of ["electrician-309a", "electrician-309a-demo"]) {
       expect(await readPracticeReviewCounts(fixtureDb(), identity, key)).toEqual({ totalMissed: 1, totalLowConf: 1 });
     }
   });
+  it("never attaches an answer from the retired 309A bank to a question, even if its number is used again", async () => {
+    const retired = { ...attempt, questionId: 101 };
+    for (const bank of [[question], [{ ...question, questionNum: 101 }, question]]) {
+      expect(await readPracticeReviewCounts(fixtureDb([retired], bank), identity, "electrician-309a"))
+        .toEqual({ totalMissed: 0, totalLowConf: 0 });
+    }
+  });
   it("latest timestamp wins over ID and latest correct clears missed while retaining low confidence", async () => {
-    const attempts = [attempt, { ...attempt, id: 2, correct: "yes", createdAt: "2026-10-17 13:00:00" },
-      { ...attempt, id: 99, createdAt: "2026-10-17 11:00:00" }];
+    const attempts = [attempt, { ...attempt, id: 2, correct: "yes", createdAt: "2027-01-10 13:00:00" },
+      { ...attempt, id: 99, createdAt: "2027-01-10 11:00:00" }];
     expect(await readPracticeReviewCounts(fixtureDb(attempts), identity, "electrician-309a"))
       .toEqual({ totalMissed: 0, totalLowConf: 1 });
   });
@@ -60,23 +61,17 @@ describe("course-family practice review counts", () => {
     expect(await readPracticeReviewCounts(fixtureDb([attempt, { ...attempt, id: 2, correct: "yes", confidence: "high" }]), identity, "electrician-309a"))
       .toEqual({ totalMissed: 0, totalLowConf: 0 });
   });
-  it.each(["draft", "technical_approved", "rejected", "retired"])("excludes %s content", async contentStatus => {
-    expect(await readPracticeReviewCounts(fixtureDb([attempt], [{ ...question, contentStatus }]), identity, "electrician-309a"))
+  it.each(["in_review", "rejected"])("excludes %s content", async reviewStatus => {
+    expect(await readPracticeReviewCounts(fixtureDb([attempt], [{ ...question, reviewStatus }]), identity, "electrician-309a"))
       .toEqual({ totalMissed: 0, totalLowConf: 0 });
   });
-  it("excludes private and removed questions", async () => {
-    for (const rows of [[{ ...question, publicEligibility: 0 }], []]) {
+  it("excludes removed questions and another bank with the same number", async () => {
+    for (const rows of [[], [{ ...question, bankKey: "oit" }]]) {
       expect(await readPracticeReviewCounts(fixtureDb([attempt], rows), identity, "electrician-309a"))
         .toEqual({ totalMissed: 0, totalLowConf: 0 });
     }
   });
-  it.each([{ active: 0 }, { releaseChannel: "internal" }, { releaseChannel: "retired" },
-    { commercialEligibility: 1 }, { teamEligibility: 1 }, { programKey: "another-program" }, { bankKey: "another-bank" }])(
-    "excludes ineligible bank %j", async override => {
-      expect(await readPracticeReviewCounts(fixtureDb([attempt], [question], [{ ...bank, ...override }]), identity, "electrician-309a"))
-        .toEqual({ totalMissed: 0, totalLowConf: 0 });
-    });
-  it("ignores other learners, another course, and database row IDs", async () => {
+  it("ignores other learners, another course and another question", async () => {
     const unrelated = [{ ...attempt, id: 2, userId: 99, studentEmail: "other@example.test", correct: "yes" },
       { ...attempt, id: 3, courseKey: "oit", correct: "yes" }, { ...attempt, id: 4, questionId: 9001, correct: "yes" }];
     expect(await readPracticeReviewCounts(fixtureDb([attempt, ...unrelated]), identity, "electrician-309a"))
@@ -93,11 +88,11 @@ describe("course-family practice review counts", () => {
       const course = resolveCourseKey(key)!;
       const canonical = course.courseKey;
       const ordinaryAttempt = { ...attempt, courseKey: canonical, bankKey: course.questionBankKey, examType: canonical };
-      expect(await readPracticeReviewCounts(fixtureDb([ordinaryAttempt], [], [],
-        [{ bankKey: course.questionBankKey, questionNum: 101, reviewStatus: "approved" }]), identity, key))
+      expect(await readPracticeReviewCounts(fixtureDb([ordinaryAttempt],
+        [{ bankKey: course.questionBankKey, questionNum: 1101, reviewStatus: "approved" }]), identity, key))
         .toEqual({ totalMissed: 1, totalLowConf: 1 });
-      expect(await readPracticeReviewCounts(fixtureDb([ordinaryAttempt], [], [],
-        [{ bankKey: course.questionBankKey, questionNum: 101, reviewStatus: "rejected" }]), identity, key))
+      expect(await readPracticeReviewCounts(fixtureDb([ordinaryAttempt],
+        [{ bankKey: course.questionBankKey, questionNum: 1101, reviewStatus: "rejected" }]), identity, key))
         .toEqual({ totalMissed: 0, totalLowConf: 0 });
     });
 });

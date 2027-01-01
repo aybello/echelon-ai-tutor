@@ -46,7 +46,7 @@ vi.mock("../db", () => ({
 }));
 vi.mock("./access", () => ({
   normalizeEmail: (email: string) => email.trim().toLowerCase(),
-  FREE_EXAM_TYPES: new Set(["electrician-309a"]),
+  FREE_EXAM_TYPES: new Set(),
   resolveEntitlementsByEmail: state.resolveEntitlements,
   resolveAccess: state.resolveAccess,
   resolveAccessByEmail: state.resolveAccessByEmail,

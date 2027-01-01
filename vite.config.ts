@@ -213,11 +213,15 @@ export default defineConfig(({ command }) => ({
     ],
     fs: {
       strict: true,
+      // A pattern that names a file must end in *. Vite checks some requests as "file.json?raw".
       deny: ["**/.*", "**/ny-grade-practice/**", "**/content/us-banks/**", "**/content/us-banks-addenda/**", "**/content/us-banks-v2/**", "**/content/exam-bank-*/**", "**/content/ca-mock-review-2026-12/**",
         // Keep only the public practice profiles available to the Québec quiz.
         "**/content/qc-banks/**/questions/**", "**/content/qc-banks/**/source/**",
-        "**/content/qc-banks/**/expansion/**", "**/content/qc-banks/qc-500.json",
-        "**/content/qc-banks/**/*.md", "**/content/qc-banks/**/{overviews,config,manifest}.json",
+        "**/content/qc-banks/**/expansion/**", "**/content/qc-banks/qc-500.json*",
+        "**/content/qc-banks/**/*.md*", "**/content/qc-banks/**/{overviews,config,manifest}.json*",
+        // The private 309A package, wherever it is unzipped. Vite ignores letter case here.
+        "**/electrician-309a-private/**", "**/{practice-500,mock-300,cards-168}.json*",
+        "**/server/private/electrician309a*.json*", "**/*309a*.{zip,7z,tar,tgz,gz}*",
       ],
     },
   },

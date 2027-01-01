@@ -75,6 +75,8 @@ const EXPECTED_PRICES: Record<string, number> = {
   "class2-wastewater-coll": 14900,
   "class3-wastewater-coll": 24900,
   "class4-wastewater-coll": 29900,
+  // Ontario — skilled trades
+  "electrician-309a":        9900,
   // Quebec
   "qc-opa":                  9900,
   "qc-ord":                  9900,
@@ -166,9 +168,9 @@ describe("shared/products.ts — price-change audit", () => {
     ]);
   });
 
-  it("grandfathers All-Access to every canonical individual course", () => {
+  it("grandfathers All-Access to every water and wastewater course, not skilled trades", () => {
     expect(new Set(getUnlockedExamTypes("bundle-all-access"))).toEqual(
-      new Set(ALL_INDIVIDUAL_EXAM_TYPES),
+      new Set(ALL_INDIVIDUAL_EXAM_TYPES.filter(examType => examType !== "electrician-309a")),
     );
   });
 

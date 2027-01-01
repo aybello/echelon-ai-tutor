@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, expect, it } from "vitest";
-import { mkdtempSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
 import { createServer, type ViteDevServer } from "vite";
 
 let server: ViteDevServer;
@@ -43,6 +43,27 @@ it("rejects private environment files", async () => {
   }
 });
 
+// The 309A package is private and CI never has it, so synthetic files stand in for it.
+it.each(["content/electrician-309a-private/practice-500.json", "content/electrician-309a-private/mock-300.json",
+  "content/electrician-309a-private/cards-168.json", "content/electrician-309a-private/release.json",
+  "electrician-309A-private/other-copy.json", "content/309A package/mock-300.json",
+  "server/private/electrician309aMockPool.json", "server/private/electrician309aCards.json",
+  "309A package.zip", "electrician-309a-private.zip"])("rejects the private 309A file %s in every form", async name => {
+  const directory = mkdtempSync(resolve("vite-private-fixture-"));
+  try {
+    const file = resolve(directory, name);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, '{"marker":"TEST_ONLY_PRIVATE_MARKER"}\n', { flag: "wx" });
+    for (const query of ["", "?raw", "?import", "?import&raw", "?url", "?inline"]) {
+      const response = await fetch(`${origin}/@fs/${encodeURI(file)}${query}`);
+      expect(response.status, query).toBe(403);
+      expect(await response.text(), query).not.toContain("TEST_ONLY_PRIVATE_MARKER");
+    }
+  } finally {
+    rmSync(directory, { recursive: true });
+  }
+});
+
 it("still serves legitimate shared application modules", async () => {
   const response = await fetch(`${origin}/@fs/${resolve("shared/usStateNames.ts")}`);
   expect(response.status).toBe(200);
@@ -54,9 +75,11 @@ it.each(["ow1", "ow2"])("keeps the %s draft and keys private while serving its p
   const base = origin + "/@fs/" + resolve("content/qc-banks", id);
   for (const file of ["questions/bank-250.json", "source/conceptual.txt", "source/calculations.txt",
     "REVIEW.md", "config.json", "manifest.json", "overviews.json"]) {
-    const response = await fetch(base + "/" + file);
-    await response.body?.cancel();
-    expect(response.status, id + "/" + file).toBe(403);
+    for (const query of ["", "?import&raw"]) {
+      const response = await fetch(base + "/" + file + query);
+      await response.body?.cancel();
+      expect(response.status, id + "/" + file + query).toBe(403);
+    }
   }
   const profile = await fetch(base + "/practice-profiles.json");
   expect(profile.status).toBe(200);
@@ -76,6 +99,9 @@ it.each(readdirSync("content/qc-banks", { withFileTypes: true })
 });
 
 it("keeps the held Québec supplement inventory off the Vite file surface", async () => {
-  const response = await fetch(origin + "/@fs/" + resolve("content/qc-banks/qc-500.json"));
-  expect(response.status).toBe(403);
+  for (const query of ["", "?import&raw"]) {
+    const response = await fetch(origin + "/@fs/" + resolve("content/qc-banks/qc-500.json") + query);
+    await response.body?.cancel();
+    expect(response.status, query).toBe(403);
+  }
 });

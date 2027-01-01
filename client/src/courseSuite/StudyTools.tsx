@@ -35,7 +35,7 @@ export const flashcardProgressSchema = z.object({
 export const matchProgressSchema = z.object({ roundIndex: cursor, picked: cursor.nullable(), matched: pairIndices, misses: pairIndices });
 export type FlashcardProgress = z.infer<typeof flashcardProgressSchema>;
 export type MatchProgress = z.infer<typeof matchProgressSchema>;
-export type ToolProps<T> = { onExit: () => void; initialState?: T; onStateChange?: (state: T) => void; testId?: string };
+export type ToolProps<T> = { onExit: () => void; initialState?: T; onStateChange?: (state: T) => void; testId?: string; exitLabel?: string };
 
 function clampIndex(index: number, length: number) {
   return Number.isSafeInteger(index) ? Math.max(0, Math.min(index, length - 1)) : 0;
@@ -92,7 +92,7 @@ export function FlashcardDeck({ deck, onExit, initialState, onStateChange, testI
   );
 }
 
-export function MatchGame({ rounds, onExit, initialState, onStateChange, testId }: ToolProps<MatchProgress> & { rounds: readonly MatchRound[] }) {
+export function MatchGame({ rounds, onExit, initialState, onStateChange, testId, exitLabel = 'Back to notes' }: ToolProps<MatchProgress> & { rounds: readonly MatchRound[] }) {
   const [{ roundIndex, picked, matched, misses }, update] = useProgress<MatchProgress>(() => {
     const roundIndex = clampIndex(initialState?.roundIndex ?? 0, rounds.length);
     const saved = initialState?.roundIndex === roundIndex ? initialState : undefined;
@@ -196,7 +196,7 @@ export function MatchGame({ rounds, onExit, initialState, onStateChange, testId 
         {finished && roundIndex < rounds.length - 1 && <button type='button' onClick={() => resetRound(roundIndex + 1)}>Next round <ArrowRight aria-hidden='true' /></button>}
         {finished && roundIndex > 0 && roundIndex === rounds.length - 1 && <button type='button' onClick={() => resetRound(0)}>Start from round 1</button>}
         <button type='button' onClick={() => resetRound(roundIndex)}><RotateCcw aria-hidden='true' />{finished ? 'Play this round again' : 'Restart round'}</button>
-        <button type='button' onClick={onExit}><BookOpen aria-hidden='true' />Back to notes</button>
+        <button type='button' onClick={onExit}><BookOpen aria-hidden='true' />{exitLabel}</button>
       </div>
       {finished && <div className='match-review'>
         <h3>Review your matches</h3>

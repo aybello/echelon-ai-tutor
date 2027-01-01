@@ -25,11 +25,17 @@ export function getCourseInteractiveHref(courseKey: string | undefined, search: 
   return withUSStudyContext(path, course.courseKey, search);
 }
 
+/** Courses with a games page of their own, built from their practice bank. */
+const DEDICATED_GAMES_PATHS: Readonly<Record<string, string>> = {
+  "limited-surface-water": "/limited-surface-water-games",
+  "electrician-309a": "/electrician-309a-games",
+};
+
 /** Separate generated bank drills from the published interactive catalogue. */
 function courseGamesPath(course: CourseEntry): string | undefined {
   if (!course.isActive) return undefined;
   if (wastewaterStreamForProduct(course.courseKey)) return course.quizPath + "?tab=games";
-  if (course.courseKey === "limited-surface-water") return "/limited-surface-water-games";
+  if (Object.hasOwn(DEDICATED_GAMES_PATHS, course.courseKey)) return DEDICATED_GAMES_PATHS[course.courseKey];
   if (statePracticeBank(course.courseKey)) return `/us/games/${course.courseKey}`;
   return getCourseInteractiveHref(course.courseKey, "");
 }
@@ -51,7 +57,7 @@ export function getCourseForPath(path: string, search = path.split("?")[1]?.spli
   const current = cleanPath(path);
   const gameKey = /^\/us\/games\/([a-z0-9-]+)$/.exec(current)?.[1]
     ?? /^\/courses\/([a-z0-9-]+)\/interactive$/.exec(current)?.[1]
-    ?? (current === "/limited-surface-water-games" ? "limited-surface-water" : undefined);
+    ?? Object.keys(DEDICATED_GAMES_PATHS).find(key => DEDICATED_GAMES_PATHS[key] === current);
   if (gameKey) {
     const course = resolveCourseKey(gameKey);
     return course && courseGamesPath(course) === current ? course : undefined;

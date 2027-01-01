@@ -53,7 +53,7 @@ import { isHeldQuebecBank } from "../shared/quebecStudyBanks";
 import { qcProfileSchema, MockReviewTooLargeError, scoredMockQuestionNums, activeMockQuestion, issueMockSession, issuedMockQuestions, issueMockReviewToken, mockOwner, mockSpecification, verifyMockReviewContext, verifyMockSession, validateMockSubmission, selectMockQuestions, shortenMockTargets, MOCK_SUBMISSION_GRACE_MS } from "./mockExamSession";
 import { ontarioWastewaterMockProfile } from "../shared/ontarioWastewaterMock";
 import { selectWastewaterMockQuestions } from "./wastewaterMockAreaResolver";
-import { ELECTRICIAN_309A_MODULES } from "../shared/electrician309aBlueprint";
+import { drawElectrician309aMock, electrician309aMockPool, readElectrician309aTimesSeen, type Electrician309aMockPool } from "./electrician309aMockPool";
 import { clearIdentityCookies } from "./_core/logout";
 import { invokeTutorLLM } from "./tutorLLM";
 import { getResourcesForProfile, formatResourcesForPrompt } from "./resourceIndex";
@@ -62,7 +62,7 @@ import { notifyOwner } from "./_core/notification";
 import { systemRouter } from "./_core/systemRouter";
 import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
 import { getDb } from "./db";
-import { waitlist, questionErrorReports, trialEmails, examResults, contactSubmissions, users, examDates, userFeedback, aiChatSessions, studentProfiles, questions, questionAttempts, certificationBankVersions, certificationQuestions } from "../drizzle/schema";
+import { waitlist, questionErrorReports, trialEmails, examResults, contactSubmissions, users, examDates, userFeedback, aiChatSessions, studentProfiles, questions, questionAttempts } from "../drizzle/schema";
 import { and, desc, eq, inArray, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
@@ -108,7 +108,6 @@ import { machinistReviewRouter } from "./routers/machinistReviewRouter";
 import { machinistCourseRouter } from "./routers/machinistCourseRouter";
 import { nyGradeRouter } from "./routers/nyGradeRouter";
 import { wastewaterCourseRouter } from "./routers/wastewaterCourseRouter";
-import { electricianReviewRouter } from "./routers/electricianReviewRouter";
 import { ceuRouter } from "./routers/ceuRouter";
 import { trainingRouter } from "./routers/trainingRouter";
 import { certificatesRouter } from "./routers/certificatesRouter";
@@ -123,7 +122,6 @@ import { leadCourseSource, PA_GENERAL_KEY, resolveLeadCourse } from "./leadCours
 import { checkoutOrigin, hostnameFromAuthority, siteForHostname } from "../shared/sitePolicy";
 import { ENV } from "./_core/env";
 import { sendPreviewStudyPlanEmail } from "./previewStudyPlanEmail";
-import { ELECTRICIAN_309A_PROGRAM_KEY } from "../shared/certificationPrograms";
 import { learnerVisibleQuestionFilter } from "./questionGovernance";
 import { assertLearnerStateAllowed } from "./_core/assessmentOnlySession";
 
@@ -297,7 +295,6 @@ export const appRouter = router({
   machinistCourse: machinistCourseRouter,
   wastewaterCourse: wastewaterCourseRouter,
   nyGrade: nyGradeRouter,
-  electricianReview: electricianReviewRouter,
   training: trainingRouter,
   ceu: ceuRouter,
   certificates: certificatesRouter,
@@ -593,48 +590,51 @@ export const appRouter = router({
         const identity = await resolveLearningIdentity(mockContext);
         let targets: Record<string, number> = {};
         let preview = false;
+        let form309A: { pool: Electrician309aMockPool; timesSeen: ReadonlyMap<number, number> } | undefined;
         let blueprintVersion = 1;
         let pool: { id: number; module: string; blueprintObjective?: string | null; reviewStatus?: string | null; isCalc?: boolean; cognitiveLevel?: string | null; difficulty?: string | null; topic?: string | null; question: string; options: string[]; correctIndex: number; explanation: string | null; steps?: { l: string; c: string }[] | null; tip?: string | null; diagramId?: string | null; diagramAlt?: string | null }[];
-        if (spec.courseKey === "electrician-309a") {
-          const result = await electricianReviewRouter.createCaller(ctx).get309ABetaPractice();
-          pool = result.questions;
-          targets = Object.fromEntries(ELECTRICIAN_309A_MODULES.map(m => [`${m.code}. ${m.title}`, m.weightPercent]));
-        } else {
-          const caller = quizRouter.createCaller(ctx);
-          const hasAccess = await resolveAccessForRequest(ctx, spec.courseKey, { accessToken: input.accessToken });
-          void observePaidCourse(mockContext, spec.courseKey, hasAccess ? "paid_course_granted" : "paid_course_denied");
-          preview = !hasAccess;
-          if (preview && !["oit", "oit-ww"].includes(spec.courseKey)) {
-            throw new TRPCError({ code: "FORBIDDEN", message: "An active course pass is required to start this mock exam." });
-          }
-          if (qcCourse && !identity.userId && !identity.studentEmail) {
-            throw new TRPCError({ code: "FORBIDDEN", message: "Please verify your course access before starting this mock exam." });
-          }
-          if (preview) {
-            pool = (await caller.getQuestions({ bankKey: spec.bankKey, previewSurface: "mock", accessToken: input.accessToken })).questions;
-          } else {
-            const db = await getDb();
-            if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
-            if (ontarioWastewaterMockProfile(spec.bankKey)) {
-              // Existing governance columns are read only for this mock path.
-              // They are never returned in active questions or practice payloads.
-              const rows = await db.select({ ...learnerQuestionColumns, blueprintObjective: questions.blueprintObjective, reviewStatus: questions.reviewStatus }).from(questions)
-                .where(and(eq(questions.bankKey, spec.bankKey), learnerVisibleQuestionFilter()));
-              const byNumber = new Map(rows.map(row => [row.questionNum, row]));
-              pool = parseLearnerQuestions(rows).map(question => ({ ...question,
-                blueprintObjective: byNumber.get(question.id)?.blueprintObjective,
-                reviewStatus: byNumber.get(question.id)?.reviewStatus,
-              }));
-            } else {
-              const rows = await db.select(learnerQuestionColumns).from(questions)
-                .where(and(eq(questions.bankKey, spec.bankKey), learnerVisibleQuestionFilter()));
-              pool = parseLearnerQuestions(usStudyRows(rows, spec.bankKey, !!input.studyState || input.usPractice));
-            }
-          }
-          const metadata = await caller.getBankMeta({ bankKey: spec.bankKey });
-          targets = metadata?.moduleTargets ?? {};
-          blueprintVersion = metadata?.blueprintVersion ?? 1;
+        const caller = quizRouter.createCaller(ctx);
+        const hasAccess = await resolveAccessForRequest(ctx, spec.courseKey, { accessToken: input.accessToken });
+        void observePaidCourse(mockContext, spec.courseKey, hasAccess ? "paid_course_granted" : "paid_course_denied");
+        preview = !hasAccess;
+        if (preview && !["oit", "oit-ww"].includes(spec.courseKey)) {
+          throw new TRPCError({ code: "FORBIDDEN", message: "An active course pass is required to start this mock exam." });
         }
+        if (qcCourse && !identity.userId && !identity.studentEmail) {
+          throw new TRPCError({ code: "FORBIDDEN", message: "Please verify your course access before starting this mock exam." });
+        }
+        if (preview) {
+          pool = (await caller.getQuestions({ bankKey: spec.bankKey, previewSurface: "mock", accessToken: input.accessToken })).questions;
+        } else {
+          const db = await getDb();
+          if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
+          if (spec.courseKey === "electrician-309a") {
+            // Forms come only from the reserved pool, never from practice questions.
+            const reserved = await electrician309aMockPool();
+            if (!reserved) {
+              throw new TRPCError({ code: "PRECONDITION_FAILED", message: "The 309A mock exam is temporarily unavailable. Practice questions, flashcards and notes remain available." });
+            }
+            pool = reserved.questions;
+            form309A = { pool: reserved, timesSeen: await readElectrician309aTimesSeen(db, identity) };
+          } else if (ontarioWastewaterMockProfile(spec.bankKey)) {
+            // Existing governance columns are read only for this mock path.
+            // They are never returned in active questions or practice payloads.
+            const rows = await db.select({ ...learnerQuestionColumns, blueprintObjective: questions.blueprintObjective, reviewStatus: questions.reviewStatus }).from(questions)
+              .where(and(eq(questions.bankKey, spec.bankKey), learnerVisibleQuestionFilter()));
+            const byNumber = new Map(rows.map(row => [row.questionNum, row]));
+            pool = parseLearnerQuestions(rows).map(question => ({ ...question,
+              blueprintObjective: byNumber.get(question.id)?.blueprintObjective,
+              reviewStatus: byNumber.get(question.id)?.reviewStatus,
+            }));
+          } else {
+            const rows = await db.select(learnerQuestionColumns).from(questions)
+              .where(and(eq(questions.bankKey, spec.bankKey), learnerVisibleQuestionFilter()));
+            pool = parseLearnerQuestions(usStudyRows(rows, spec.bankKey, !!input.studyState || input.usPractice));
+          }
+        }
+        const metadata = await caller.getBankMeta({ bankKey: spec.bankKey });
+        targets = metadata?.moduleTargets ?? {};
+        blueprintVersion = metadata?.blueprintVersion ?? 1;
         const count = preview ? 30 : spec.scoredCount;
         if (!preview && count < 100 && statePracticeBank(spec.courseKey)) targets = shortenMockTargets(targets, count);
         const blueprint = preview ? null : mockBlueprintForBank(spec.bankKey, blueprintVersion);
@@ -666,7 +666,7 @@ export const appRouter = router({
         }
         const wastewaterProfile = preview ? null : ontarioWastewaterMockProfile(spec.bankKey);
         const attribution = preview ? undefined : await resolveAttemptAttribution(identity, spec.courseKey);
-        const transferable = !preview && spec.courseKey !== "electrician-309a" &&
+        const transferable = !preview &&
           Boolean(identity.userId || identity.studentEmail) && await canTransferMock();
         const drawForm = () => {
           let selected: typeof pool;
@@ -679,6 +679,13 @@ export const appRouter = router({
               selected = drawQuebecWastewaterMock(spec.courseKey, spec.qcProfile, pool);
             } catch {
               throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Certaines compétences ne comptent pas assez de questions pour cette simulation. La pratique reste accessible." });
+            }
+          } else if (form309A) {
+            try {
+              selected = drawElectrician309aMock(form309A.pool.questions, form309A.timesSeen);
+            } catch (error) {
+              console.error("[startMock] Reserved 309A pool is short", error);
+              throw new TRPCError({ code: "PRECONDITION_FAILED", message: "A complete 309A mock exam is temporarily unavailable. Practice questions, flashcards and notes remain available." });
             }
           } else if (grade?.startsWith("OH-")) {
             // Draw the whole form inside the same class pool so the hidden
@@ -781,7 +788,7 @@ export const appRouter = router({
         try {
           form = drawForm();
         } catch (error) {
-          if (!(spec.pretestState || spec.extendedState || spec.municipalGrade === "WS3" || spec.municipalGrade?.startsWith("OH-") || spec.municipalGrade?.startsWith("IN-")) || !(error instanceof MockReviewTooLargeError)) throw error;
+          if (!(form309A || spec.pretestState || spec.extendedState || spec.municipalGrade === "WS3" || spec.municipalGrade?.startsWith("OH-") || spec.municipalGrade?.startsWith("IN-")) || !(error instanceof MockReviewTooLargeError)) throw error;
           if (regionalWater) pool = compactWaterPool(pool, { ...targets, ...regionalWater.targets }, spec.count);
           if ((spec.pretestState === "HI" || spec.extendedState) && blueprint)
             pool = compactClassifiedPool(pool, selectBlueprintQuestions(pool, blueprint, count), spec.count);
@@ -922,22 +929,7 @@ export const appRouter = router({
         if (new Set(questionNums).size !== questionNums.length) {
           throw new TRPCError({ code: "BAD_REQUEST", message: "Each exam question must appear exactly once." });
         }
-        const availableRows = input.bankKey === "electrician-309a"
-          ? await db.select({
-              questionNum: certificationQuestions.bankItemNumber,
-              correctIndex: certificationQuestions.correctIndex,
-              module: certificationQuestions.module,
-              topic: certificationQuestions.topic,
-              difficulty: certificationQuestions.difficulty,
-              explanation: certificationQuestions.explanation,
-            })
-            .from(certificationQuestions)
-            .innerJoin(certificationBankVersions, eq(certificationQuestions.bankVersionId, certificationBankVersions.id))
-            .where(and(eq(certificationBankVersions.programKey, ELECTRICIAN_309A_PROGRAM_KEY),
-              eq(certificationBankVersions.bankKey, input.bankKey), eq(certificationBankVersions.releaseChannel, "beta"),
-              eq(certificationBankVersions.active, true), inArray(certificationQuestions.bankItemNumber, questionNums),
-              eq(certificationQuestions.contentStatus, "beta_approved"), eq(certificationQuestions.publicEligibility, true)))
-          : await db
+        const availableRows = await db
           .select({
             questionNum: questions.questionNum,
             correctIndex: questions.correctIndex,
@@ -954,8 +946,14 @@ export const appRouter = router({
           ));
 
         const availableQuestionNums = new Set(availableRows.map(q => q.questionNum));
+        const pool309A = manifest.courseKey === "electrician-309a" ? await electrician309aMockPool() : undefined;
+        // Without the pool nothing can be checked. Refuse before any write, and before
+        // a saved result goes out with an empty review, so the same answers can be sent again.
+        if (pool309A === null) {
+          throw new TRPCError({ code: "PRECONDITION_FAILED", message: "The 309A mock exam is temporarily unavailable, so your result cannot be shown yet. Your answers remain in this tab. Please try again in a minute." });
+        }
         for (const row of issuedQuestions ?? []) {
-          const status = supplementalReviewStatus(manifest, row);
+          const status = supplementalReviewStatus(manifest, row, pool309A);
           if (status === true) availableQuestionNums.add(row.questionNum);
           if (status === false) availableQuestionNums.delete(row.questionNum);
         }
@@ -1036,7 +1034,7 @@ export const appRouter = router({
               // loses this insert and cannot write duplicate analytics.
               await tx.insert(examResults).values({
                 sessionId: input.sessionId, userId: identity.userId, studentEmail: identity.studentEmail,
-                examType: resultExamType(manifest.examType), stream: manifest.qcProfile || /ww|wastewater|water-coll/.test(manifest.courseKey) ? "wastewater" : "water", score: correct, total,
+                examType: resultExamType(manifest.examType), stream: manifest.courseKey === "electrician-309a" ? null : manifest.qcProfile || /ww|wastewater|water-coll/.test(manifest.courseKey) ? "wastewater" : "water", score: correct, total,
                 passed: passed ? "yes" : "no", timeTakenSeconds: Math.floor((Math.min(Date.now(), manifest.deadline) - manifest.startedAt) / 1000),
                 moduleBreakdown: JSON.stringify(moduleBreakdown), calcOnly: input.calcOnly ? "yes" : "no",
                 bankKey: storageBankKey, courseKey: manifest.courseKey,
@@ -1367,7 +1365,7 @@ export const appRouter = router({
             throw new TRPCError({ code: "BAD_REQUEST", message: "A complete answer-review context is required." });
           }
           // A finalized review permit does not expand the learner's current preview.
-          if (isFreePreview && course.examFamily === "qc-state") {
+          if (isFreePreview && (course.examFamily === "qc-state" || isElectrician309A)) {
             const rows = await db.select({ questionNum: questions.questionNum, module: questions.module, isCalc: questions.isCalc })
               .from(questions).where(and(eq(questions.bankKey, course.questionBankKey), learnerVisibleQuestionFilter())).orderBy(questions.questionNum);
             if (!quebecPreviewRows(rows).some(row => row.questionNum === input.questionNum)) {
@@ -1381,32 +1379,21 @@ export const appRouter = router({
             if (manifest.courseKey !== course.courseKey) {
               throw new TRPCError({ code: "BAD_REQUEST", message: "This answer review does not match the selected course." });
             }
-            const [available] = isElectrician309A
-              ? await db
-                .select({ questionNum: certificationQuestions.bankItemNumber })
-                .from(certificationQuestions)
-                .innerJoin(certificationBankVersions, eq(certificationQuestions.bankVersionId, certificationBankVersions.id))
-                .where(and(
-                  eq(certificationBankVersions.programKey, ELECTRICIAN_309A_PROGRAM_KEY),
-                  eq(certificationBankVersions.bankKey, course.questionBankKey),
-                  eq(certificationBankVersions.releaseChannel, "beta"),
-                  eq(certificationBankVersions.active, true),
-                  eq(certificationQuestions.bankItemNumber, input.questionNum),
-                  eq(certificationQuestions.contentStatus, "beta_approved"),
-                  eq(certificationQuestions.publicEligibility, true),
-                ))
-                .limit(1)
-              : await db
-                .select({ questionNum: questions.questionNum })
-                .from(questions)
-                .where(and(
-                  eq(questions.bankKey, course.questionBankKey),
-                  eq(questions.questionNum, input.questionNum),
-                  learnerVisibleQuestionFilter(),
-                ))
-                .limit(1);
+            const [available] = await db
+              .select({ questionNum: questions.questionNum })
+              .from(questions)
+              .where(and(
+                eq(questions.bankKey, course.questionBankKey),
+                eq(questions.questionNum, input.questionNum),
+                learnerVisibleQuestionFilter(),
+              ))
+              .limit(1);
             const issued = issuedMockQuestions(manifest)?.find(question => question.questionNum === input.questionNum);
-            const supplemental = issued ? supplementalReviewStatus(manifest, issued) : undefined;
+            const pool309A = isElectrician309A ? await electrician309aMockPool() : undefined;
+            if (pool309A === null) {
+              throw new TRPCError({ code: "PRECONDITION_FAILED", message: "The AI Tutor cannot open this mock exam question right now. Please try again in a minute." });
+            }
+            const supplemental = issued ? supplementalReviewStatus(manifest, issued, pool309A) : undefined;
             if (!(supplemental ?? !!available)) {
               throw new TRPCError({ code: "BAD_REQUEST", message: "The selected course question could not be verified." });
             }
@@ -1426,52 +1413,26 @@ export const appRouter = router({
               isCalc: issued.isCalc,
             };
           } else {
-          const [stored] = isElectrician309A
-            ? await db
-              .select({
-                questionNum: certificationQuestions.bankItemNumber,
-                module: certificationQuestions.module,
-                topic: certificationQuestions.topic,
-                question: certificationQuestions.question,
-                options: certificationQuestions.options,
-                correctIndex: certificationQuestions.correctIndex,
-                explanation: certificationQuestions.explanation,
-                steps: certificationQuestions.steps,
-                tip: certificationQuestions.tip,
-                isCalc: certificationQuestions.isCalc,
-              })
-              .from(certificationQuestions)
-              .innerJoin(certificationBankVersions, eq(certificationQuestions.bankVersionId, certificationBankVersions.id))
-              .where(and(
-                eq(certificationBankVersions.programKey, ELECTRICIAN_309A_PROGRAM_KEY),
-                eq(certificationBankVersions.bankKey, course.questionBankKey),
-                eq(certificationBankVersions.releaseChannel, "beta"),
-                eq(certificationBankVersions.active, true),
-                eq(certificationQuestions.bankItemNumber, input.questionNum),
-                eq(certificationQuestions.contentStatus, "beta_approved"),
-                eq(certificationQuestions.publicEligibility, true),
-              ))
-              .limit(1)
-            : await db
-              .select({
-                questionNum: questions.questionNum,
-                module: questions.module,
-                topic: questions.topic,
-                question: questions.question,
-                options: questions.options,
-                correctIndex: questions.correctIndex,
-                explanation: questions.explanation,
-                steps: questions.steps,
-                tip: questions.tip,
-                isCalc: questions.isCalc,
-              })
-              .from(questions)
-              .where(and(
-                eq(questions.bankKey, course.questionBankKey),
-                eq(questions.questionNum, input.questionNum),
-                learnerVisibleQuestionFilter(),
-              ))
-              .limit(1);
+          const [stored] = await db
+            .select({
+              questionNum: questions.questionNum,
+              module: questions.module,
+              topic: questions.topic,
+              question: questions.question,
+              options: questions.options,
+              correctIndex: questions.correctIndex,
+              explanation: questions.explanation,
+              steps: questions.steps,
+              tip: questions.tip,
+              isCalc: questions.isCalc,
+            })
+            .from(questions)
+            .where(and(
+              eq(questions.bankKey, course.questionBankKey),
+              eq(questions.questionNum, input.questionNum),
+              learnerVisibleQuestionFilter(),
+            ))
+            .limit(1);
           if (!stored) {
             throw new TRPCError({ code: "BAD_REQUEST", message: "The selected course question could not be verified." });
           }

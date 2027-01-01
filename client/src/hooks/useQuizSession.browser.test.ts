@@ -16,7 +16,7 @@ beforeAll(async () => {
       resolveDir: process.cwd(),
       loader: "tsx",
       contents: `
-      import React, { useEffect } from 'react';
+      import React from 'react';
       import { flushSync } from 'react-dom';
       import { createRoot } from 'react-dom/client';
       import { useQuizSession } from './client/src/hooks/useQuizSession';
@@ -27,9 +27,8 @@ beforeAll(async () => {
       const nativeSetTimeout=window.setTimeout.bind(window);
       window.setTimeout=(callback,delay,...args)=>nativeSetTimeout(()=>{if(delay===800)window.timedCallbackCount++;callback(...args)},delay);
       function App(){
-        const session=useQuizSession({examType:window.course,allQuestions:window.free?window.bank:[],freeCourse:window.free});
+        const session=useQuizSession({examType:window.course,allQuestions:[]});
         window.session=session;
-        useEffect(()=>{if(window.free&&!session.initialized)session.initialize()},[session.initialized]);
         return <pre id="state">{JSON.stringify({id:session.current?.id,selected:session.selected,confirmed:session.confirmed,history:session.history.map(h=>h.questionId),status:session.questionStatus,module:session.selectedModule,calc:session.calcOnly,mode:session.quizMode})}</pre>;
       }
       const root=createRoot(document.getElementById('root'));
@@ -102,7 +101,7 @@ beforeAll(async () => {
 afterAll(async () => {
   await browser?.close();
 });
-async function setup(course: string, free = false, search = "", hasAccess = true, actor?: string, previewCount?: number) {
+async function setup(course: string, search = "", hasAccess = true, actor?: string, previewCount?: number) {
   const context = await browser.newContext();
   const page = await context.newPage();
   await context.route("**/*", route =>
@@ -115,14 +114,14 @@ async function setup(course: string, free = false, search = "", hasAccess = true
   );
   await page.goto("https://practice.echelon.test/" + search);
   await page.evaluate(
-    ({ course, free, hasAccess, actor, previewCount }) => {
-      Object.assign(window, { course, free, access: { hasAccess }, actor, previewCount });
+    ({ course, hasAccess, actor, previewCount }) => {
+      Object.assign(window, { course, access: { hasAccess }, actor, previewCount });
       localStorage.setItem(
         "echelon_subscription_email",
         "practice@echelon.test"
       );
     },
-    { course, free, hasAccess, actor, previewCount }
+    { course, hasAccess, actor, previewCount }
   );
   await page.addScriptTag({ content: script });
   await page.waitForFunction(() => Boolean((window as any).session?.current?.id), undefined, { timeout: 1000 });
@@ -139,7 +138,7 @@ async function action(page: Page, name: string, value?: unknown) {
   }, { name, value });
 }
 it("rebuilds the WPI practice queue and history on a market switch", async () => {
-  const page = await setup("wpi-class2-water-coll", false, "?country=US&state=OR");
+  const page = await setup("wpi-class2-water-coll", "?country=US&state=OR");
   try {
     const requests = () => page.evaluate(() => (window as any).requests);
     expect((await requests())[0]).toMatchObject({ bankKey: "wpi-class2-water-coll", usPractice: true });
@@ -158,15 +157,10 @@ it("rebuilds the WPI practice queue and history on a market switch", async () =>
   }
 });
 
-const courses = [
-  ["class1-water", false],
-  ["wpi-class1-water", false],
-  ["us-class1-water", false],
-  ["electrician-309a", true],
-] as const;
-describe.each(courses)("%s timed answer-state lifecycle", (course, free) => {
+const courses = ["class1-water", "wpi-class1-water", "us-class1-water", "electrician-309a"];
+describe.each(courses)("%s timed answer-state lifecycle", course => {
   it("does not skip the next unanswered question when Next beats timed auto-advance", async () => {
-    const page = await setup(course, free);
+    const page = await setup(course);
     try {
       await action(page, "setSelected", 2);
       await action(page, "handleTimeUp");
@@ -193,7 +187,7 @@ describe.each(courses)("%s timed answer-state lifecycle", (course, free) => {
     }
   });
   it("does not advance a freshly reset session from an earlier question's timer", async () => {
-    const page = await setup(course, free);
+    const page = await setup(course);
     try {
       await action(page, "handleTimeUp");
       await action(page, "resetSession");
@@ -228,7 +222,7 @@ describe.each(courses)("%s timed answer-state lifecycle", (course, free) => {
   ])(
     "keeps the fresh %s selection when an old timed answer is pending",
     async (_label, name, value) => {
-      const page = await setup(course, free);
+      const page = await setup(course);
       try {
         // These assertions cover a pending timed answer, not an unanswered
         // timeout (which intentionally has no canonical attempt to log).
@@ -263,7 +257,7 @@ describe.each(courses)("%s timed answer-state lifecycle", (course, free) => {
     }
   );
   it("stops timed feedback auto-advance when navigating back and preserves saved answers", async () => {
-    const page = await setup(course, free);
+    const page = await setup(course);
     try {
       const firstQuestion = await page.evaluate(
         () => (window as any).session.current.id
@@ -302,7 +296,7 @@ describe.each(courses)("%s timed answer-state lifecycle", (course, free) => {
     }
   });
   it("still advances once after normal expiry and logs the latest answer only once", async () => {
-    const page = await setup(course, free);
+    const page = await setup(course);
     try {
       const original = await page.evaluate(
         () => (window as any).session.current.id
@@ -340,7 +334,7 @@ describe.each(courses)("%s timed answer-state lifecycle", (course, free) => {
     }
   });
   it("does not request another paged question after the hook unmounts", async () => {
-    const page = await setup(course, free);
+    const page = await setup(course);
     try {
       await action(page, "setSelected", 2);
       await action(page, "handleTimeUp");
@@ -372,7 +366,7 @@ describe.each(courses)("%s timed answer-state lifecycle", (course, free) => {
 
 describe("locked finite-preview navigation", () => {
   it("returns the delivered final preview question after Back instead of showing an empty state", async () => {
-    const page = await setup("oit", false, "", false);
+    const page = await setup("oit", "", false);
     try {
       for (let index = 0; index < 14; index += 1) {
         await action(page, "setSelected", 2);
@@ -413,7 +407,7 @@ describe("locked finite-preview navigation", () => {
 describe("standard practice interruption and resume", () => {
   it("keeps a short locked preview at three questions across reloads without replaying answers", async () => {
     const course = "us-texas-class-d-water";
-    const page = await setup(course, false, "?country=US&state=TX", false, undefined, 3);
+    const page = await setup(course, "?country=US&state=TX", false, undefined, 3);
     try {
       const snapshot = () => page.evaluate(() => {
         const { session, attempts } = window as any;
@@ -429,7 +423,7 @@ describe("standard practice interruption and resume", () => {
       const reload = async () => {
         await page.reload();
         await page.evaluate(course => {
-          Object.assign(window, { course, free: false, access: { hasAccess: false }, previewCount: 3 });
+          Object.assign(window, { course, access: { hasAccess: false }, previewCount: 3 });
         }, course);
         await page.addScriptTag({ content: script });
         await expect.poll(async () => (await snapshot()).current).toBeTruthy();
@@ -460,7 +454,7 @@ describe("standard practice interruption and resume", () => {
   it("reopens a paid 30-question session with its selected difficulty and no duplicate attempts", async () => {
     const course = "us-texas-class-d-water";
     const actor = "operator@example.test";
-    const page = await setup(course, false, "", true, actor);
+    const page = await setup(course, "", true, actor);
     try {
       const snapshot = () => page.evaluate(() => {
         const { session, attempts } = window as any;
@@ -480,7 +474,7 @@ describe("standard practice interruption and resume", () => {
       const next = await page.context().newPage();
       await next.goto(page.url());
       await next.evaluate(({ course, actor }) => {
-        Object.assign(window, { course, actor, free: false, access: { hasAccess: true } });
+        Object.assign(window, { course, actor, access: { hasAccess: true } });
       }, { course, actor });
       await next.addScriptTag({ content: script });
       await expect.poll(() => next.evaluate(() => (window as any).session.current?.id)).toBeTruthy();
@@ -495,7 +489,7 @@ describe("standard practice interruption and resume", () => {
       // settings. An obsolete filter must not strand a valid paid learner.
       await next.reload();
       await next.evaluate(({ course, actor, withdrawn }) => {
-        Object.assign(window, { course, actor, withdrawn, free: false, access: { hasAccess: true } });
+        Object.assign(window, { course, actor, withdrawn, access: { hasAccess: true } });
       }, { course, actor, withdrawn: before.current });
       await next.addScriptTag({ content: script });
       await expect.poll(() => next.evaluate(() => (window as any).session.current?.id)).toBeTruthy();
@@ -513,7 +507,7 @@ describe("standard practice interruption and resume", () => {
     async interruption => {
       const course = "oit-ww";
       const actor = "first@echelon.test";
-      const page = await setup(course, false, "", true, actor);
+      const page = await setup(course, "", true, actor);
       try {
         const snapshot = () => page.evaluate(() => {
           const session = (window as any).session;
@@ -531,7 +525,7 @@ describe("standard practice interruption and resume", () => {
         // a blank HTML shell. Repeat that bootstrap on each *new document*.
         const bootstrap = async () => {
           await page.evaluate(({ course, actor }) => {
-            Object.assign(window, { course, actor, free: false, access: { hasAccess: true } });
+            Object.assign(window, { course, actor, access: { hasAccess: true } });
           }, { course, actor });
           await page.addScriptTag({ content: script });
           await expect.poll(async () => (await snapshot()).current).toBeTruthy();
@@ -584,7 +578,7 @@ it.each(["withdrawn item", "different account"] as const)(
   async reason => {
     const course = "oit-ww";
     const actor = "first@echelon.test";
-    const page = await setup(course, false, "", true, actor);
+    const page = await setup(course, "", true, actor);
     try {
       await action(page, "setSelected", 2);
       await action(page, "handleConfirm");
@@ -592,7 +586,7 @@ it.each(["withdrawn item", "different account"] as const)(
       const withdrawn = await page.evaluate(() => (window as any).session.history[0].questionId);
       await page.reload();
       await page.evaluate(({ course, actor, reason, withdrawn }) => {
-        Object.assign(window, { course, free: false, access: { hasAccess: true },
+        Object.assign(window, { course, access: { hasAccess: true },
           actor: reason === "different account" ? "second@echelon.test" : actor,
           withdrawn: reason === "withdrawn item" ? withdrawn : undefined,
         });
@@ -627,7 +621,7 @@ it.each([
   const course = "us-texas-class-d-water";
   const actor = "operator@example.test";
   const search = "?country=US&state=TX";
-  const page = await setup(course, false, search + (startedInPumps ? "&module=Pumps" : ""), true, actor);
+  const page = await setup(course, search + (startedInPumps ? "&module=Pumps" : ""), true, actor);
   try {
     const read = (p: Page) => p.evaluate(() => {
       const {session, attempts} = window as any;
@@ -649,7 +643,7 @@ it.each([
     if (reopen === "reload") await returned.reload();
     else await returned.goto("https://practice.echelon.test/" + search + (reopen === "Pumps link" ? "&module=Pumps" : ""));
     await returned.evaluate(({ course, actor }) => {
-      Object.assign(window, { course, actor, free: false, access: { hasAccess: true } });
+      Object.assign(window, { course, actor, access: { hasAccess: true } });
     }, { course, actor });
     await returned.addScriptTag({ content: script });
     await expect.poll(async () => (await read(returned)).current).toBeTruthy();
@@ -668,11 +662,11 @@ it.each([
 
 it("retains the sole preview question when a late identity check confirms a guest", async () => {
   const course = "us-texas-class-d-water";
-  const page = await setup(course, false, "", false, undefined, 1);
+  const page = await setup(course, "", false, undefined, 1);
   try {
     await page.reload();
     await page.evaluate(course => {
-      Object.assign(window, { course, free: false, authLoading: true, access: { hasAccess: false }, previewCount: 1 });
+      Object.assign(window, { course, authLoading: true, access: { hasAccess: false }, previewCount: 1 });
     }, course);
     await page.addScriptTag({ content: script });
     await expect.poll(() => page.evaluate(() => (window as any).session.current?.id)).toBe(1);
@@ -691,11 +685,11 @@ it("retains the sole preview question when a late identity check confirms a gues
 
 it("waits for initial access and draws a diagnostic topic once when the guest lookup resolves late", async () => {
   const course = "class3-water-dist";
-  const page = await setup(course, false, "?topic=Topic%20A");
+  const page = await setup(course, "?topic=Topic%20A");
   try {
     await page.reload();
     await page.evaluate(course => {
-      Object.assign(window, { course, free: false, authLoading: true, accessLoading: true });
+      Object.assign(window, { course, authLoading: true, accessLoading: true });
     }, course);
     await page.addScriptTag({ content: script });
     await page.locator("#state").waitFor();

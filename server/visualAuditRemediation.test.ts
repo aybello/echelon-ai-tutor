@@ -7,10 +7,9 @@ function source(relativePath: string): string {
 }
 
 describe("live visual-audit remediation", () => {
-  it("keeps the free 309A course public and discoverable while the bank develops", () => {
+  it("keeps the 309A course public and discoverable", () => {
     const app = source("client/src/App.tsx");
     const nav = source("client/src/components/SiteNav.tsx");
-    const practice = source("client/src/pages/Electrician309APractice.tsx");
     const mock = source("client/src/pages/Electrician309AMockExam.tsx");
     const flashcards = source("client/src/pages/Electrician309AFlashcards.tsx");
     const server = source("server/_core/index.ts");
@@ -19,7 +18,6 @@ describe("live visual-audit remediation", () => {
     const pageSsr = source("server/pageSsr.ts");
 
     expect(nav).toContain('{ label: "309A Electrician"');
-    expect(practice).not.toContain("noindex: true");
     expect(mock).not.toContain("noindex");
     expect(flashcards).not.toContain("noindex: true");
     expect(server).not.toContain('"X-Robots-Tag", "noindex, nofollow"');

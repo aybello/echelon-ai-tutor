@@ -25,7 +25,17 @@ export function courseDiscovery(course: CourseSeoPage, us: boolean) {
           jurisdictionLabel: "United States",
         }
       : course;
-  const guidance = ontario
+  const guidance: { href: string; label: string; text: string; also?: { href: string; label: string } } = course.courseKey === "electrician-309a"
+    ? {
+        href: "https://red-seal.ca/eng/trades/const-elect.shtml",
+        label: "Red Seal Construction Electrician",
+        also: {
+          href: "https://www.skilledtradesontario.ca/trade-information/electrician-construction-and-maintenance/",
+          label: "Skilled Trades Ontario 309A",
+        },
+        text: "Ontario 309A candidates write the Red Seal Construction Electrician exam. Check the current exam outline with the Red Seal Program, and eligibility, fees and booking with Skilled Trades Ontario. This is an independent study course. It is not affiliated with Skilled Trades Ontario, the Red Seal Program or CSA.",
+      }
+    : ontario
     ? {
         href: WPI_OFFICIAL_SOURCES.ontario,
         label: "OWWCO exam requirements",

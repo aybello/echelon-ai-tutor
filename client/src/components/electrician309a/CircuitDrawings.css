@@ -1,0 +1,89 @@
+/* Circuit drawings for Electrician 309A. Every drawing is at most 300px wide at
+   its natural size, where its smallest label is 13px, so it fits a question card
+   on a 390px phone. It can shrink by 7%, which keeps labels at 12px or more.
+   In a narrower space the named region around it scrolls sideways instead. */
+.circuit-drawing {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--echelon-line, #d9e3ef);
+  border-radius: 14px;
+  background: #fff;
+  color: #0f172a;
+  text-align: left;
+}
+.circuit-drawing-title {
+  padding: 12px 14px 0;
+  color: #0f172a;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.circuit-drawing-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  padding: 10px 0 12px;
+}
+.circuit-drawing-scroll:focus-visible {
+  outline: 3px solid var(--echelon-focus, #1757b8);
+  outline-offset: -3px;
+  border-radius: 13px;
+}
+.circuit-drawing svg.circuit-drawing-svg {
+  display: block;
+  width: 100%;
+  min-width: calc(var(--cd-width) * .93);
+  max-width: calc(var(--cd-width) * 1.15);
+  height: auto;
+  margin: 0 auto;
+}
+.circuit-drawing.is-compact svg.circuit-drawing-svg { max-width: var(--cd-width); }
+.circuit-drawing-note {
+  margin: 0;
+  padding: 0 14px 12px;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.circuit-drawing-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}
+
+.cd-paper { fill: #fff; }
+.cd-line { fill: none; stroke: #0f172a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cd-thin { fill: none; stroke: #0f172a; stroke-width: 1.5; stroke-linecap: round; }
+.cd-bus { fill: none; stroke: #0f172a; stroke-width: 5; stroke-linecap: butt; }
+.cd-body { fill: #fff; stroke: #0f172a; stroke-width: 2; }
+.cd-block { fill: #f3f7fc; stroke: #0f172a; stroke-width: 2; }
+.cd-dash { fill: none; stroke: #475569; stroke-width: 1.5; stroke-dasharray: 6 5; }
+.cd-solid { fill: #0f172a; stroke: none; }
+.cd-gap { fill: #fff; stroke: none; }
+.cd-hatch { fill: #e2e8f0; stroke: #475569; stroke-width: 1.5; }
+.cd-measure { fill: none; stroke: #1757b8; stroke-width: 1.5; }
+.cd-measure-head { fill: #1757b8; stroke: none; }
+.cd-fault { fill: none; stroke: #b91c1c; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.cd-point { fill: #fff; stroke: #1757b8; stroke-width: 2; }
+.circuit-drawing text {
+  fill: #0f172a;
+  font-family: "Source Sans 3", "Source Sans Pro", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+.circuit-drawing text.cd-small { font-size: 13px; font-weight: 500; fill: #334155; }
+.circuit-drawing text.cd-sign { font-size: 19px; font-weight: 700; }
+.circuit-drawing text.cd-point-number { font-size: 13px; font-weight: 700; fill: #10458f; }
+.circuit-drawing text.cd-fault-label { fill: #b91c1c; font-weight: 700; }
+
+@media (forced-colors: active) {
+  .circuit-drawing svg.circuit-drawing-svg { forced-color-adjust: none; background: #fff; }
+}

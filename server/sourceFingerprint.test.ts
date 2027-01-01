@@ -215,6 +215,7 @@ describe("functional source SHA256 contract", () => {
         "server/.env",
         "server/secrets/token.json",
         "server/private/local.pem",
+        "content/electrician-309a-private/practice-500.json",
         "scripts/run.log",
         "shared/types.tsbuildinfo",
       ])
@@ -224,6 +225,9 @@ describe("functional source SHA256 contract", () => {
         true
       );
       expect(isSourceFingerprintPath("server/../private.txt")).toBe(false);
+      // The build asks about the folder itself. Its committed neighbour still counts.
+      expect(isSourceFingerprintPath("content/electrician-309a-private")).toBe(false);
+      expect(isSourceFingerprintPath("content/electrician-309a/release.json")).toBe(true);
     } finally {
       removeTempTree(root);
     }

@@ -77,6 +77,8 @@ const FLEX_ELIGIBLE_ANNUAL_PRICES_CAD: Record<string, number> = {
 
 export const INDIVIDUAL_PRICES_CAD: Record<string, number> = {
   ...FLEX_ELIGIBLE_ANNUAL_PRICES_CAD,
+  // Ontario skilled trades. Individual passes only, so not in the Flex list above.
+  "electrician-309a": 9900,
   "qc-opa": 9900,
   "qc-ord": 9900,
   "qc-ost": 9900,

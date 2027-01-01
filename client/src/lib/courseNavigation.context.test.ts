@@ -65,7 +65,7 @@ describe("game access from the study workspace", () => {
   it("resolves every available Games tab back to its exact course and marks it current", () => {
     for (const course of getAllCourses().filter(item => item.isActive)) {
       const games = getCourseWorkspaceTabs(course).filter(tab => tab.kind === "games");
-      if (course.examFamily === "qc-state" || course.courseKey === "electrician-309a") {
+      if (course.examFamily === "qc-state") {
         expect(games, course.courseKey).toHaveLength(0);
         continue;
       }
@@ -92,12 +92,19 @@ describe("game access from the study workspace", () => {
     expect(nav).toContain('href="' + course.quizPath + '?tab=games&amp;state=NY" class="echelon-course-tab is-active" aria-current="page"');
   });
 
-  it("links Limited Surface Water from desktop and mobile to its own practice games", () => {
+  it.each(["limited-surface-water", "electrician-309a"])("links %s from desktop and mobile to its own practice games", key => {
     state.menuOpen = true;
     state.search = "province=ON";
-    const nav = renderNav("/limited-surface-water");
-    expect(nav.match(/href="\/limited-surface-water-games\?province=ON"/g)).toHaveLength(2);
-    expect(nav).not.toContain("/courses/limited-surface-water/interactive");
+    const nav = renderNav(`/${key}`);
+    expect(nav.match(new RegExp(`href="/${key}-games\\?province=ON"`, "g"))).toHaveLength(2);
+    expect(nav).not.toContain(`/courses/${key}/interactive`);
+  });
+
+  it("gives 309A a Formulas tab for its own sheet", () => {
+    const course = resolveCourseKey("electrician-309a")!;
+    const formulas = getCourseWorkspaceTabs(course).find(tab => tab.kind === "formulas");
+    expect(formulas?.href).toBe("/electrician-309a-formulas?course=electrician-309a");
+    expect(getActiveWorkspaceTab("/electrician-309a-formulas", course)).toBe("formulas");
   });
 
   it.each(["/us/games/oit", "/courses/tx-wastewater-d/interactive", "/courses/electrician-309a/interactive",

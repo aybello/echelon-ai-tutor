@@ -141,8 +141,8 @@ function LearningPaths({ us, context }: { us: boolean; context: string }) {
     {
       icon: Wrench,
       title: t("Ontario skilled trades", "Métiers spécialisés en Ontario"),
-      description: t("Try free practice questions and mock exams for Ontario’s construction electrician and machinist qualifications.",
-        "Accédez gratuitement aux exercices et aux examens blancs en anglais pour les métiers d’électricien et de machiniste en Ontario."),
+      description: t("Prepare for Ontario’s construction electrician exam, with 15 free practice questions. Machinist practice and mock exams are free.",
+        "Préparez-vous en anglais à l’examen d’électricien en Ontario, avec 15 questions gratuites. Les exercices et les examens blancs de machiniste sont gratuits."),
       links: [
         ["/electrician-309a", t("Electrician 309A", "Électricien 309A")],
         ["/machinist-429a", t("Machinist 429A", "Machiniste 429A")],

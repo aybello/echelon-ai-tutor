@@ -97,8 +97,6 @@ export interface UseQuizSessionConfig {
   /** Provided only by the keyed Quebec route, after a settled access decision. */
   qcScope?: QcPracticeScope;
   qcPaused?: boolean;
-  /** Deliberately free courses use the standard workspace without a trial gate. */
-  freeCourse?: boolean;
   /** Let this course expose the AI Tutor during its free preview. Defaults to
    *  true: every course offers a free AI Tutor preview, and the server enforces
    *  the per-course free-message cap. Pass false to hide the tutor entirely. */
@@ -201,19 +199,6 @@ export function summarizeHistory(history: HistoryEntry[]): {
 }
 
 /**
- * A locked preview is a fixed, small sample. Applying module or calculation
- * filters to that sample can leave a learner with no question even though the
- * paid course bank has questions in that category. Keep those filters for
- * active passes and deliberately free courses only.
- */
-export function canUsePracticeFilters(
-  freeCourse: boolean,
-  trialUnlocked: boolean,
-): boolean {
-  return freeCourse || trialUnlocked;
-}
-
-/**
  * Preserve a deep-linked paid filter until the server has finished deciding
  * whether the learner has a pass. Clearing it before that decision can make a
  * paid learner lose a valid bookmarked, topic, or calculation selection.
@@ -290,7 +275,6 @@ export function useQuizSession({
   allQuestions,
   qcScope,
   qcPaused = false,
-  freeCourse = false,
   freeTutorPreview = true,
 }: UseQuizSessionConfig): UseQuizSessionReturn {
   // ── URL params ─────────────────────────────────────────────────────────────
@@ -355,7 +339,7 @@ export function useQuizSession({
   // ── Trial / gate state ─────────────────────────────────────────────────────
   // Paid access must be confirmed by the server. Browser flags are not an
   // entitlement source because they can outlive a refunded or expired pass.
-  const [trialUnlocked, setTrialUnlockedState] = useState(qcScope ? !!qcScope.owner : freeCourse);
+  const [trialUnlocked, setTrialUnlockedState] = useState(!!qcScope?.owner);
   const [trialDone, setTrialDone] = useState(false);
 
   // ── Server-side access check — lifts gate for paid users on any device ─────
@@ -386,13 +370,13 @@ export function useQuizSession({
   // relocked even when this browser still contains an older unlock flag.
   useEffect(() => {
     if (!qcScope && accessData) {
-      const unlocked = freeCourse || accessData.hasAccess === true;
+      const unlocked = accessData.hasAccess === true;
       setTrialUnlockedState(unlocked);
       if (unlocked) {
         setTrialUnlocked();
       }
     }
-  }, [accessData, freeCourse, qcScope]);
+  }, [accessData, qcScope]);
 
   // ── Quiz mode & settings ───────────────────────────────────────────────────
   const [quizMode, setQuizMode] = useState<QuizMode>(initialMode);
@@ -400,8 +384,8 @@ export function useQuizSession({
   // An explicit mode/module change exits that focus.
   const [revisionSkill, setRevisionSkill] = useState(initialTopic ? _urlParams.get("skill") ?? undefined : undefined);
   const [revisionFocus, setRevisionFocus] = useState<"mock" | "fresh" | undefined>(
-    !freeCourse && initialMode === "missed" && _urlParams.get("revision") === "mock" ? "mock"
-      : !freeCourse && initialMode === "standard" && initialTopic && _urlParams.get("revision") === "fresh" ? "fresh" : undefined,
+    initialMode === "missed" && _urlParams.get("revision") === "mock" ? "mock"
+      : initialMode === "standard" && initialTopic && _urlParams.get("revision") === "fresh" ? "fresh" : undefined,
   );
   const [quizSettings, setQuizSettings] =
     useState<QuizSettings>(DEFAULT_QUIZ_SETTINGS);
@@ -511,18 +495,18 @@ export function useQuizSession({
 
   // A paid session can change settings without changing its course URL.
   // Keep the draft address stable and reissue the IDs with the saved filters.
-  const paidSelection = authorized === true && !freeCourse && !qcScope;
+  const paidSelection = authorized === true && !qcScope;
   // Preserve the old address for unfiltered/module sessions. Distinct URL topics
   // get their own stable address, independent of the selected round settings.
   const resumeAddress = paidSelection ? paidPracticeAddress(examType, actorKey, !!usPractice, selectedTopic) : null;
   // Unknown, expired and cross-account grants cannot inherit a paid draft.
-  // Local courses such as 309A cannot use the server-issued Quick 10.
+  // A fixed Québec preview cannot use the server-issued Quick 10.
   // Keep those drafts separate from ordinary practice, even at the same size.
-  const localQuick = quizMode === "quick10" && (freeCourse || qcScope?.fixedPreview);
+  const localQuick = quizMode === "quick10" && qcScope?.fixedPreview;
   const resumeContext = (quizMode === "standard" || localQuick) && !revisionFocus && !revisionSkill && !quizSettings.timedMode && !qcPaused &&
-    (freeCourse || typeof authorized === "boolean") &&
-    (actorKey !== "unverified" || (settledAnonymous.current && (freeCourse || authorized === false))) ?
-    JSON.stringify([examType, actorKey, !!usPractice, freeCourse ? "free" : authorized ? "paid" : "preview",
+    typeof authorized === "boolean" &&
+    (actorKey !== "unverified" || (settledAnonymous.current && authorized === false)) ?
+    JSON.stringify([examType, actorKey, !!usPractice, authorized ? "paid" : "preview",
       selectedModule, selectedTopic, calcOnly, quizSettings.difficulty, quizSettings.sessionSize,
       revisionFocus, revisionSkill, !!qcScope?.fixedPreview, ...(localQuick ? ["quick10"] : [])]) : null;
   type ResumeOwner = { key: string; context: string; generation: number; ready: boolean };
@@ -533,7 +517,6 @@ export function useQuizSession({
     resumeOwner.current = null;
     resumeFailed.current = false;
   }, []);
-  const resumeInitialized = useRef(false);
   const previousScope = useRef({ actorKey, examType, usPractice, authorized });
   const scopeChanged = previousScope.current.actorKey !== actorKey || previousScope.current.examType !== examType ||
     previousScope.current.usPractice !== usPractice || previousScope.current.authorized !== authorized;
@@ -546,10 +529,6 @@ export function useQuizSession({
     setConfirmed(false);
     setSelectedState(null);
     setConfidenceState(null);
-    if (freeCourse) {
-      resumeInitialized.current = false;
-      setInitialized(false);
-    }
     setHistory([]);
     setTrialDone(false);
     resetAnalyticsTracking();
@@ -557,7 +536,7 @@ export function useQuizSession({
     clearForwardNavigation();
     observedPages.current.clear();
     setActivityTracking(null);
-  }, [actorKey, examType, usPractice, authorized, freeCourse, clearForwardNavigation, qcScope, scopeChanged, resetAnalyticsTracking]);
+  }, [actorKey, examType, usPractice, authorized, clearForwardNavigation, qcScope, scopeChanged, resetAnalyticsTracking]);
   useEffect(() => {
     // Pending acknowledgement state is private until this same actor is ready.
     // Run after scope retirement so a replacement actor cannot adopt old pages.
@@ -573,7 +552,6 @@ export function useQuizSession({
   const startedCapabilities = useRef(new Set<string>());
   const previousQuestionCapability = useRef<string | undefined>(undefined);
   useEffect(() => {
-    if (freeCourse) registerQuestions(allQuestions);
     const previous = previousQuestionCapability.current;
     if (previous && previous !== questionTracking?.capability) {
       const page = observedPages.current.get(previous);
@@ -581,7 +559,7 @@ export function useQuizSession({
       settleObservedPages();
     }
     previousQuestionCapability.current = questionTracking?.capability;
-  }, [allQuestions, freeCourse, questionTracking, registerQuestions, settleObservedPages]);
+  }, [questionTracking, settleObservedPages]);
   const presentationRef = useRef("");
   useEffect(() => {
     if (!canAct() || !current || !ownsActivityItem) return;
@@ -640,22 +618,6 @@ export function useQuizSession({
     );
   const missedCount = missedData?.total ?? 0;
 
-  // ── Bookmarked questions data ──────────────────────────────────────────────
-  const { data: bookmarkedData } = trpc.dashboard.bookmarkedQuestions.useQuery(
-    { examType },
-    { enabled: freeCourse && quizMode === "bookmarked", refetchOnWindowFocus: false },
-  );
-  const bookmarkedIds = useMemo(() => new Set((bookmarkedData ?? []).map(r => r.questionId).filter((id): id is number => id != null)), [bookmarkedData]);
-
-  // ── Low-confidence questions data ─────────────────────────────────────────
-  // Uses the dedicated lowConfidenceQuestions endpoint (confidence = "low"),
-  // not missedQuestions (incorrect answers) — these are distinct concepts.
-  const { data: lowConfidenceData } = trpc.dashboard.lowConfidenceQuestions.useQuery(
-    { examType, limit: 100 },
-    { enabled: freeCourse && quizMode === "low-confidence", refetchOnWindowFocus: false },
-  );
-  const lowConfidenceIds = useMemo(() => new Set((lowConfidenceData ?? []).map(r => r.questionId).filter((id): id is number => id != null)), [lowConfidenceData]);
-
   // ── Derived ────────────────────────────────────────────────────────────────
   const { correctCount, wrongCount } = summarizeHistory(history);
   // Request up to the full fixed preview even if the available sample is smaller.
@@ -668,7 +630,9 @@ export function useQuizSession({
       ? DEFAULT_SESSION_SIZE
       : (quizSettings.sessionSize ?? DEFAULT_SESSION_SIZE);
 
-  const practiceFiltersEnabled = canUsePracticeFilters(freeCourse, trialUnlocked);
+  // A locked preview is a fixed, small sample. Filtering it by module or calculation could
+  // leave a learner with no question even though the paid bank has some, so only a pass can.
+  const practiceFiltersEnabled = trialUnlocked;
 
   useLearningActivitySession({
     courseKey: examType,
@@ -692,10 +656,6 @@ export function useQuizSession({
       qs = allQuestions.filter(
         (q) => missedSet.has(q.id) && !usedIds.has(q.id),
       );
-    } else if (quizMode === "bookmarked" && bookmarkedIds.size > 0) {
-      qs = allQuestions.filter((q) => bookmarkedIds.has(q.id) && !usedIds.has(q.id));
-    } else if (quizMode === "low-confidence" && lowConfidenceIds.size > 0) {
-      qs = allQuestions.filter((q) => lowConfidenceIds.has(q.id) && !usedIds.has(q.id));
     } else {
       if (selectedModule)
         qs = qs.filter((q) => q.module === selectedModule);
@@ -710,7 +670,7 @@ export function useQuizSession({
       if (filtered.length > 0) qs = filtered;
     }
     return qs;
-  }, [allQuestions, usedIds, selectedModule, selectedTopic, calcOnly, quizMode, missedIds, bookmarkedIds, lowConfidenceIds, quizSettings.difficulty]);
+  }, [allQuestions, usedIds, selectedModule, selectedTopic, calcOnly, quizMode, missedIds, quizSettings.difficulty]);
 
   // ── Clear UI state helper ──────────────────────────────────────────────────
   const clearUI = useCallback(() => {
@@ -762,17 +722,17 @@ export function useQuizSession({
     void utils.dashboardAuth.me.invalidate();
   }, [utils]);
   const [revision, setRevision] = useState(0);
-  const [questionStatus, setQuestionStatus] = useState<"loading" | "error" | "empty" | undefined>(freeCourse ? undefined : "loading");
+  const [questionStatus, setQuestionStatus] = useState<"loading" | "error" | "empty" | undefined>("loading");
   const [questionError, setQuestionError] = useState("");
   const [availableQuestionCount, setAvailableQuestionCount] = useState(allQuestions.length);
   // A provisional draw must not exclude an item from the signed learner’s first page.
   // A guest can resume a preview, never a paid checkpoint. Resolving an
   // anonymous identity must not draw a second paid set for the same topic.
-  const anonymousReady = !qcScope && (freeCourse || authorized === false) && settledAnonymous.current;
+  const anonymousReady = !qcScope && authorized === false && settledAnonymous.current;
   // Let the initial access check settle before drawing a provisional page.
   // A background refresh does not pause the learner. On error the questions
   // endpoint still makes its own access decision.
-  const waitingForAccess = !qcScope && !freeCourse && accessLoading === true;
+  const waitingForAccess = !qcScope && accessLoading === true;
   const visited = useMemo(() => new Set<number>(), [examType, usPractice, qcScope ? undefined : actorKey,
     qcScope ? undefined : authorized, anonymousReady]);
   // An unfilled QC replacement inherits only evidence of a drain for the
@@ -826,7 +786,7 @@ export function useQuizSession({
     practiceQueueGenerationRef.current += 1;
     return practiceQueueGenerationRef.current;
   }, [queueConfig]);
-  const seen = useMemo(() => ["standard", "quick10"].includes(quizMode) ? visited : new Set<number>(), [practiceQueueGeneration, quizMode, freeCourse, visited]);
+  const seen = useMemo(() => ["standard", "quick10"].includes(quizMode) ? visited : new Set<number>(), [practiceQueueGeneration, quizMode, visited]);
   const activePracticeQueueGeneration = useRef(practiceQueueGeneration);
   activePracticeQueueGeneration.current = practiceQueueGeneration;
   // Review runs to exhaustion. Keep its first eligible total, not the badge or
@@ -835,12 +795,12 @@ export function useQuizSession({
   // Regional filtering and previously seen IDs can shorten a fixed preview.
   // Keep the first drawable count for this round, independent of later refills.
   const [previewSize, setPreviewSize] = useState<{ generation: number; total: number } | null>(null);
-  const sessionSize = quizMode === "missed" && trialUnlocked && !freeCourse
+  const sessionSize = quizMode === "missed" && trialUnlocked
     ? (initialMissedTotal?.generation === practiceQueueGeneration ? initialMissedTotal.total : 0)
     : !trialUnlocked && quizMode === "standard" && previewSize?.generation === practiceQueueGeneration
       ? Math.min(configuredSessionSize, previewSize.total)
       : configuredSessionSize;
-  const queue = useMemo(() => freeCourse || qcPaused || waitingForAccess ? null : new PracticeQueue<DBQuestion>(async excludeIds => {
+  const queue = useMemo(() => qcPaused || waitingForAccess ? null : new PracticeQueue<DBQuestion>(async excludeIds => {
     if (qcScope && !qcScope.isCurrent()) throw new Error("L’accès au cours a changé.");
     const page = await withPracticeQuestionTimeout(fetchRef.current({ bankKey: examType, module: selectedModule ?? undefined, topic: selectedTopic ?? undefined, calcOnly,
       ...(usPractice && { usPractice }), difficulty: quizSettings.difficulty, reviewMode: quizMode === "quick10" ? "standard" : quizMode,
@@ -889,7 +849,7 @@ export function useQuizSession({
     }
     return page;
   }, seen),
-    [freeCourse, examType, usPractice, selectedModule, selectedTopic, calcOnly, quizSettings.difficulty, quizMode, revisionFocus, revisionSkill, revision, storedAccessTokenForAccess, practiceQueueGeneration, registerQuestions, qcScope, qcPaused, waitingForAccess, seen, waitForIdentity]);
+    [examType, usPractice, selectedModule, selectedTopic, calcOnly, quizSettings.difficulty, quizMode, revisionFocus, revisionSkill, revision, storedAccessTokenForAccess, practiceQueueGeneration, registerQuestions, qcScope, qcPaused, waitingForAccess, seen, waitForIdentity]);
   const activeQueue = useRef(queue);
   activeQueue.current = queue;
   const retireActivity = useCallback(() => {
@@ -944,7 +904,7 @@ export function useQuizSession({
   const restoreView = (draft: PracticeResumeDraft, questions: DBQuestion[], eligibleTotal = 0) => {
     // A resume lookup bypasses the first draw. Its count covers the whole
     // eligible preview before the server narrows the request to saved IDs.
-    const preview = !freeCourse && !qcScope && authorized === false;
+    const preview = !qcScope && authorized === false;
     if (preview && (!Number.isSafeInteger(eligibleTotal) || eligibleTotal < questions.length)) return false;
     const roundSize = preview ? Math.min(configuredSessionSize, eligibleTotal) : configuredSessionSize;
     const rows = new Map(questions.map(q => [q.id, q]));
@@ -970,7 +930,7 @@ export function useQuizSession({
     setSelectedState(q.selected);
     setConfidenceState(q.confidence);
     setConfirmed(q.confirmed);
-    setTrialDone(!freeCourse && authorized === false && prior.length >= roundSize);
+    setTrialDone(authorized === false && prior.length >= roundSize);
     setShowSteps(false);
     setTutorOpenState(false);
     forwardNavigationRef.current = draft.forward.map(i => ({
@@ -1110,35 +1070,9 @@ export function useQuizSession({
     authorized, examType, selectedModule, selectedTopic, calcOnly, usPractice, quizSettings.difficulty, storedAccessTokenForAccess,
     paidSelection, resumeAddress, initialModule, initialCalcOnly, quizSettings.sessionSize, waitForIdentity]);
 
-  // ── Initialize (call once when allQuestions loads) ──────────────────────────
-  const initialize = useCallback(() => {
-    if (!freeCourse || initialized || allQuestions.length === 0 || resumeInitialized.current) return;
-    resumeInitialized.current = true;
-    // Prefer medium/hard for trial phase
-    const trialPool = allQuestions.filter(
-      (q) => q.difficulty === "medium" || q.difficulty === "hard",
-    );
-    const startPool = trialPool.length >= 15 ? trialPool : allQuestions;
-    setCurrent(pickRandom(startPool));
-    setInitialized(true);
-  }, [freeCourse, initialized, allQuestions]);
-
-  const freeQuestionsRef = useRef(allQuestions);
-  freeQuestionsRef.current = allQuestions;
-  const freeBankReady = freeCourse && initialized && allQuestions.length > 0;
-  useEffect(() => {
-    if (!freeBankReady || !resumeContext) return;
-    let cancelled = false;
-    void (async () => {
-      const key = await practiceResumeScope(resumeContext, actorKey !== "unverified");
-      if (!key || cancelled || liveContext.current !== resumeContext) return;
-      const owner = { key, context: resumeContext, generation: practiceQueueGeneration, ready: true };
-      const draft = readPracticeResume(key);
-      if (draft && !restoreViewRef.current(draft, freeQuestionsRef.current)) clearPracticeResume(key);
-      resumeOwner.current = owner;
-    })();
-    return () => { cancelled = true; };
-  }, [freeBankReady, resumeContext, actorKey, practiceQueueGeneration]);
+  // Course pages still call this once their bank loads. The server-issued queue above
+  // draws the first question, so there is nothing left to start.
+  const initialize = useCallback(() => {}, []);
 
   useEffect(() => {
     const owner = resumeOwner.current;
@@ -1363,20 +1297,12 @@ export function useQuizSession({
     (mode: QuizMode) => {
       // Both Quick 10 entry points must open the same recoverable round.
       // Leave the current practice draft intact for the trip back.
-      if (mode === "quick10" && !freeCourse && !qcScope?.fixedPreview) {
+      if (mode === "quick10" && !qcScope?.fixedPreview) {
         const target = legacyQuick10Redirect(mode, examType, searchString);
         if (target) {
           navigateTo(target);
           return;
         }
-      }
-      if (freeCourse && (mode === "quick10" || quizMode === "quick10")) {
-        // The free bank has no standalone Quick 10 route. A reload needs
-        // the mode, but no identity, question or answer belongs in the URL.
-        const url = new URL(window.location.href);
-        if (mode === "standard") url.searchParams.delete("mode");
-        else url.searchParams.set("mode", mode);
-        navigateTo(url.pathname + url.search + url.hash, { replace: true });
       }
       retireActivity();
       setRevisionSkill(undefined);
@@ -1405,7 +1331,7 @@ export function useQuizSession({
       }
     },
     [missedData, allQuestions, clearUI, resetAnalyticsTracking, queue, clearForwardNavigation, retireActivity,
-      freeCourse, qcScope, examType, searchString, navigateTo, quizMode],
+      qcScope, examType, searchString, navigateTo],
   );
 
   // ── Settings apply ─────────────────────────────────────────────────────────
@@ -1585,7 +1511,7 @@ export function useQuizSession({
       if (resumeFailed.current) { setRevision(v => v + 1); return; }
       void requestNext(current && confirmed ? "advance" : "first");
     }),
-    availableQuestionCount: freeCourse ? allQuestions.length : availableQuestionCount,
+    availableQuestionCount,
 
     // Derived
     correctCount,

@@ -8,10 +8,8 @@ import { US_TEAM_LIBRARY } from "../shared/usTeamLibrary";
 import type { TeamStreamTier } from "../shared/teamPricing";
 import { US_COMMERCIAL_RELEASE_KEYS } from "../shared/usCommercialRelease";
 
-/** Courses that may be learner-visible but cannot enter individual checkout. */
-export const NON_COMMERCIAL_PRODUCT_KEYS = [
-  "electrician-309a",
-] as const;
+/** Courses that may be learner-visible but cannot enter individual checkout. None today. */
+export const NON_COMMERCIAL_PRODUCT_KEYS: readonly string[] = [];
 const NON_COMMERCIAL_PRODUCT_KEY_SET = new Set<string>(NON_COMMERCIAL_PRODUCT_KEYS);
 
 /**
@@ -46,6 +44,9 @@ export const COMMERCIAL_RELEASE_PRODUCT_KEYS = [
   "wpi-class4-water-coll",
   "class1-water-dist",
   "limited-surface-water",
+  // Ontario construction electrician, sold to individuals only. Checkout opens
+  // once its practice bank is visible and meets the minimum below.
+  "electrician-309a",
   "class2-water-dist",
   "class3-water-dist",
   "class4-water-dist",

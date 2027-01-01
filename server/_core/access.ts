@@ -25,10 +25,10 @@ import { DELEGATED_MANAGER_ROLE, listCurrentDelegatedOrganizations } from "../te
 export const FREE_TRIAL_LIMIT = 15;
 
 /**
- * Course keys with a deliberately free learner beta bypass the standard
- * 15-question preview gate. All others receive the regular free preview.
+ * Course keys that bypass the standard 15-question preview gate. None do:
+ * every course needs a pass beyond its free preview.
  */
-export const FREE_EXAM_TYPES = new Set<string>(["electrician-309a"]);
+export const FREE_EXAM_TYPES: ReadonlySet<string> = new Set<string>();
 
 /**
  * AI Tutor is free for ALL exam types — users hit the 15-question quiz gate

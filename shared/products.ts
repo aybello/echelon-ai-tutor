@@ -277,6 +277,15 @@ export const INDIVIDUAL_PRODUCTS: EchelonProduct[] = [
     priceCAD: 4900,
     examTypes: ["limited-surface-water"],
   },
+  // ── Ontario skilled trades ─────────────────────────────────────────────────
+  {
+    key: "electrician-309a",
+    shortName: "309A Electrician",
+    name: "Ontario 309A Construction Electrician Pass",
+    description: "Ontario 309A Construction Electrician — original practice questions, timed mock exams weighted to the published Red Seal task counts, circuit drawings, flashcards, notes and a formula sheet. Independent preparation; not affiliated with Skilled Trades Ontario, the Red Seal Program or CSA. It teaches code principles and does not reproduce Canadian Electrical Code rules or tables. AI Tutor and score history. Unlimited attempts.",
+    priceCAD: 9900,
+    examTypes: ["electrician-309a"],
+  },
   // ── Ontario Water Distribution sub-courses ─────────────────────────────────
   {
     key: "class1-water-dist",
@@ -651,6 +660,7 @@ export const PRODUCT_STUDY_PATHS: Record<string, ProductStudyPaths> = {
   "wpi-class4-water-coll":  { quizPath: "/wpi-class4-water-coll",     mockPath: "/wpi-class4-water-coll-mock" },
   "class1-water-dist":      { quizPath: "/class1-water-dist",         mockPath: "/class1-water-dist-mock" },
   "limited-surface-water":  { quizPath: "/limited-surface-water",     mockPath: "/limited-surface-water-mock" },
+  "electrician-309a":       { quizPath: "/electrician-309a",          mockPath: "/electrician-309a-mock" },
   "class2-water-dist":      { quizPath: "/class2-water-dist",         mockPath: "/class2-water-dist-mock" },
   "class3-water-dist":      { quizPath: "/class3-water-dist",         mockPath: "/class3-water-dist-mock" },
   "class4-water-dist":      { quizPath: "/class4-water-dist",         mockPath: "/class4-water-dist-mock" },
@@ -671,9 +681,10 @@ export function getUnlockedExamTypes(productKey: string): string[] {
 
   // The historical All-Access bundle was sold as every course on the
   // platform. Resolve it dynamically so newly renamed or added canonical
-  // exam types do not silently disappear from grandfathered access.
+  // exam types do not silently disappear from grandfathered access. It covered
+  // water and wastewater operators only, so skilled-trades courses stay out.
   if (product.key === "bundle-all-access") {
-    return [...ALL_INDIVIDUAL_EXAM_TYPES];
+    return ALL_INDIVIDUAL_EXAM_TYPES.filter(examType => examType !== "electrician-309a");
   }
 
   return [...product.examTypes];

@@ -129,6 +129,21 @@ export function previewResult(path: string, input: any): any {
     }
     case "exam.startMock": return { sessionId: "demo-mock", token: "sample-only", examType: "class1-water", preview: false, deadline: Date.now()+3600000, duration:3600, questions: Array.from({length:10},(_,index) => ({ id:index+1, module:"Coagulation & Flocculation", question: practiceQuestions[0].question, options:practiceQuestions[0].options })) };
     case "quiz.logAttempt": return { success: true };
+    // The same page shape and filters as the server, over the sample questions only.
+    // One question a page, the last first, so choosing the first module always has one left.
+    case "quiz.getRandomQuestions": {
+      const inReview = (input.reviewMode ?? "standard") === "standard";
+      const rows = practiceQuestions.filter(question => inReview
+        && (!input.resumeIds || input.resumeIds.includes(question.id))
+        && !(input.excludeIds ?? []).includes(question.id)
+        && (!input.module || question.module === input.module)
+        && (!input.topic || question.module === input.topic)
+        && !input.calcOnly
+        && ((input.difficulty ?? "all") === "all" || question.difficulty === input.difficulty));
+      const activityTracking = { tracking: false as const };
+      const page = input.resumeIds ? rows : rows.slice(-1);
+      return { questions: page.map(question => ({ ...question, isCalc: false, attemptToken: "preview", activityTracking })), activityTracking, locked: false, total: rows.length, hasMore: rows.length > page.length, topicUnavailable: false };
+    }
     case "quiz.getMissedQuestions": case "quiz.getBookmarkIds": return [];
     default: return null;
   }

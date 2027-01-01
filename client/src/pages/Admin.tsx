@@ -149,6 +149,8 @@ const EXAM_TYPE_LABELS: Record<string, string> = {
   class1: "Class 1 (Legacy)",
   // WQA
   wqa: "WQA",
+  // Ontario skilled trades
+  "electrician-309a": "309A Electrician",
   // WPI Water Treatment
   "wpi-class1-water": "WPI Class I Water",
   "wpi-class2-water": "WPI Class II Water",
@@ -195,6 +197,7 @@ const EXAM_TYPE_COLORS: Record<string, { bg: string; color: string }> = {
   "class4-wastewater-coll": { bg: "#FEE2E2", color: "#B91C1C" },
   class1: { bg: "#F1F5F9", color: "#475569" },
   wqa: { bg: "#EDE9FE", color: "#6D28D9" },
+  "electrician-309a": { bg: "#FEF3C7", color: "#92400E" },
   "wpi-class1-water": { bg: "#FEF9C3", color: "#A16207" },
   "wpi-class2-water": { bg: "#FEF9C3", color: "#A16207" },
   "wpi-class3-water": { bg: "#FEF9C3", color: "#A16207" },

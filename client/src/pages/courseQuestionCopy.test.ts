@@ -9,7 +9,7 @@ import { quebecBank, QUEBEC_PRACTICE_BANKS } from "../../../shared/quebecBanks";
 const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
 const qcKeys: string[] = QUEBEC_PRACTICE_BANKS.map(bank => bank.courseKey);
 const standard = INDIVIDUAL_PRODUCTS.filter(product =>
-  !product.key.startsWith("us-") && !qcKeys.includes(product.key) && product.key !== "limited-surface-water",
+  !product.key.startsWith("us-") && !qcKeys.includes(product.key) && !["limited-surface-water", "electrician-309a"].includes(product.key),
 );
 const pricing = read("client/src/pages/Pricing.tsx");
 
@@ -94,8 +94,10 @@ describe("released standard-course question copy", () => {
   it("preserves separate 309A inventory and mock length and OIT flashcard and mock counts", () => {
     const electrician = META_MAP.get("/electrician-309a");
     const oit = META_MAP.get("/oit")?.bodyHtml;
-    expect(electrician?.description).toContain("500 original practice questions");
-    expect(electrician?.bodyHtml).toContain("100-question timed mock exam");
+    expect(electrician?.description).toContain("Try 15 practice questions free");
+    expect(electrician?.bodyHtml).toContain("Each mock has 100 questions, a four-hour limit and a 70% pass mark.");
+    // The live count comes from the availability feed, so no page or card states one by hand.
+    expect(pricingBlock("electrician-309a")).not.toMatch(/\d+ (?:original )?practice questions/);
     expect(oit).toContain("400+ flashcards");
     expect(oit).toContain("Water mock: 100 questions · 3 hours");
     expect(oit).toContain("Wastewater mock: 50 questions · 1 hour");

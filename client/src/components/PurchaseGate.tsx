@@ -424,10 +424,10 @@ export default function PurchaseGate({
           aria-label={isQuebec ? "Retour" : "Go back"}
           style={{
             position: "absolute",
-            top: 14,
-            right: 14,
-            width: 32,
-            height: 32,
+            top: 8,
+            right: 8,
+            width: 44,
+            height: 44,
             borderRadius: "50%",
             background: "#F1F5F9",
             border: "1px solid #E2E8F0",
@@ -595,6 +595,7 @@ export default function PurchaseGate({
             <button
               style={{
                 width: "100%",
+                minHeight: 44,
                 padding: "10px 0",
                 borderRadius: 10,
                 background: "transparent",
@@ -654,6 +655,7 @@ export default function PurchaseGate({
           border: "none",
           color: "#5B6B82",
           fontSize: 13,
+          minHeight: 44,
           cursor: "pointer",
           fontFamily: "inherit",
           fontWeight: 500,

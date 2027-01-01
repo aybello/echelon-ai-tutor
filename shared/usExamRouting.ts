@@ -105,7 +105,7 @@ export function isSharedProgram(evidence: USProgramEvidence, now?: Date): boolea
  */
 export function getUSProgramCoverage(evidence: USProgramEvidence, now?: Date): USProgramCoverage {
   const program = resolveUSProgram(evidence, now);
-  if (program.examSystem === "wpi-standardized" && isSharedProgram(program)) {
+  if (program.examSystem === "wpi-standardized" && isSharedProgram(program, now)) {
     return {
       kind: "wpi-direct",
       label: "WPI Direct",
@@ -113,7 +113,7 @@ export function getUSProgramCoverage(evidence: USProgramEvidence, now?: Date): U
       hasSharedCourse: true,
     };
   }
-  if (program.examSystem === "mixed" && isSharedProgram(program)) {
+  if (program.examSystem === "mixed" && isSharedProgram(program, now)) {
     return {
       kind: "state-with-wpi-component",
       label: "State program + WPI component",

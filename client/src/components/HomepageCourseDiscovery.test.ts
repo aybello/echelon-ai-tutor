@@ -127,7 +127,7 @@ describe("HomepageCourseDiscovery actual render", () => {
         expect(await page.getByLabel("3. Level").isDisabled()).toBe(true);
         expect(await page.getByRole("link", { name: "Looking for a US exam?" }).count()).toBe(0);
         expect(await page.getByRole("link", { name: /309A/ }).count()).toBe(1);
-        expect(await page.getByRole("link", { name: /Electrician.*309A.*Free/ }).getAttribute("href")).toBe("/electrician-309a");
+        expect(await page.getByRole("link", { name: /Electrician.*309A.*Red Seal/ }).getAttribute("href")).toBe("/electrician-309a");
         expect(await page.getByRole("link", { name: /Machinist.*429A.*Free/ }).getAttribute("href")).toBe("/machinist-429a");
         expect(await page.locator(".homepage-course-discovery__trade").count()).toBe(2);
         const provinceTop = (await page.getByLabel("1. Province").boundingBox())!.y;

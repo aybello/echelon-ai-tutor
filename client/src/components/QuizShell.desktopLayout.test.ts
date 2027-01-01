@@ -29,7 +29,7 @@ vi.mock("@/components/QuizSkeleton", () => ({ default: () => null }));
 vi.mock("@/components/PracticeQuestionStatus", () => ({ default: () => null }));
 
 import QuizShell, { type QuizShellProps } from "./QuizShell";
-import { Electrician309ADiagram } from "./electrician309a/Electrician309ADiagrams";
+import { renderElectrician309ADrawing } from "./electrician309a/course";
 
 const noop = () => {};
 function render(overrides: Partial<QuizShellProps> = {}) {
@@ -169,26 +169,24 @@ describe("the practice feedback sequence", () => {
     expect(html).not.toContain("B. Second");
   });
 
-  it("keeps repeated trade figures upright with distinct SVG references in the missed review", () => {
+  it("keeps repeated circuit drawings upright with distinct references in the missed review", () => {
     const html = render({
       current: null, examType: "electrician-309a", wrongCount: 2,
       history: [1, 2].map(id => ({
-        correct: false, questionObj: { ...current, id, diagramId: "309A-D03", options: ["A) First", "B) Second"] },
+        correct: false, questionObj: { ...current, id, diagramId: "E03", options: ["A) First", "B) Second"] },
       })),
-      renderQuestionSupplement: q => q.diagramId === "309A-D03"
-        ? React.createElement(Electrician309ADiagram, { id: q.diagramId }) : null,
+      renderQuestionSupplement: renderElectrician309ADrawing,
     });
     expect(html.match(/<figure /g)).toHaveLength(2);
     expect(html).toContain("<strong>Second</strong>");
     const figures = [...html.matchAll(/<figure [^]*?<\/figure>/g)].map(match => match[0]);
     const ids = new Set<string>();
     for (const figure of figures) {
-      const instance = figure.match(/<title id="([^"]+)-title"/)?.[1];
+      const instance = figure.match(/<figcaption id="([^"]+)-title"/)?.[1];
       expect(instance).toBeDefined();
-      expect(figure).toContain(`aria-labelledby="${instance}-title ${instance}-desc"`);
-      expect(figure).toContain(`<desc id="${instance}-desc"`);
-      expect(figure).toContain(`url(#${instance}-arrow)`);
-      expect(figure).toContain(`<marker id="${instance}-arrow"`);
+      expect(figure).toContain(`aria-labelledby="${instance}-title"`);
+      expect(figure).toContain(`aria-describedby="${instance}-description"`);
+      expect(figure).toContain(`<p id="${instance}-description"`);
       ids.add(instance!);
     }
     expect(ids.size).toBe(2);

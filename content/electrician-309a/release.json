@@ -1,0 +1,30 @@
+{
+ "releaseKey": "electrician-309a-20270101",
+ "reviewAttribution": "owner-authorized-ai-reviewed:2027-01-01",
+ "moduleTargets": {
+  "A. Performs common occupational skills": 11,
+  "B. Installs, services and maintains generating, distribution and service systems": 28,
+  "C. Installs, services and maintains wiring systems": 30,
+  "D. Installs, services and maintains motors and control systems": 21,
+  "E. Installs, services and maintains signalling and communication systems": 10
+ },
+ "practice": {
+  "file": "practice-500.json",
+  "count": 500,
+  "sha256": "6fc141cadac7029e24b6e44d41b92a976a95a3dfdbed58cc8331fa74a8133fe8"
+ },
+ "mock": {
+  "file": "mock-300.json",
+  "count": 300,
+  "version": "309a-mock-20270101",
+  "sha256": "841e6a39323624232953e20eec9a0f2d45613b52c2164dc3977f3bfc5df4c9bd",
+  "rowsSha256": "c20715f1fd62956aef6178172ed0bd17b545dc2d29270382fbf39f14d1095a44"
+ },
+ "cards": {
+  "file": "cards-168.json",
+  "count": 168,
+  "sha256": "159666c1256cbcaa3f08fa6e74a0c3beeb235dea2dd1e91ff1baf9d51efc9559",
+  "rowsSha256": "096f4f942cd47d652fcd85822d66b49081bdf1f8a514a6cd7d672698a6b42591"
+ },
+ "packageSha256": "5bd051a0857809a4e1aa6ab3d13c8c874af946b56ad053930de538753a9354a3"
+}

@@ -26,7 +26,7 @@ vi.mock("../db", () => ({ getDb: () => { throw new Error("No database may be cal
 const APPLICANT = "applicant-a@example.test";
 const LEARNER = "learner-b@example.test";
 const COURSE = "class1-water";
-const FREE_COURSE = "electrician-309a";
+const TRADES_COURSE = "electrician-309a";
 function entitlements(email: string, courses: string[] = []) {
   return { email, hasAnyAccess: courses.length > 0, isManager: false, unlockedExamTypes: courses,
     purchasedProductKeys: courses, activeSubscriptionRows: [], sources: [] };
@@ -104,10 +104,10 @@ describe("assessment-only central study boundary", () => {
     expect(state.resolveAccessByEmail).not.toHaveBeenCalled();
   });
 
-  it("denies a free beta before any free-access fallback without changing the assigned capability", async () => {
+  it("denies 309A, once open to everyone, without changing the assigned capability", async () => {
     const { ctx } = await context();
     const capability = { ...ctx.assessmentOnlySession };
-    await expectDenied(ctx, FREE_COURSE, await oldLearnerToken());
+    await expectDenied(ctx, TRADES_COURSE, await oldLearnerToken());
     expect(ctx.assessmentOnlySession).toEqual(capability);
     expect(ctx.assessmentOnlySession).toMatchObject({ candidateEmail: APPLICANT, courseKey: COURSE });
     expect(state.resolveAccessByEmail).not.toHaveBeenCalled();
@@ -188,9 +188,9 @@ describe("assessment-only central study boundary", () => {
     await expectDenied(ctx, COURSE, token);
   });
 
-  it("preserves anonymous free beta access when there is no applicant capability", async () => {
+  it("gives an anonymous visitor no full access to 309A", async () => {
     const { ctx } = await context({ applicant: false });
-    await expect(assertAccess(ctx, FREE_COURSE)).resolves.toBeUndefined();
-    await expect(resolveAccessForRequest(ctx, FREE_COURSE)).resolves.toBe(true);
+    await expect(assertAccess(ctx, TRADES_COURSE)).rejects.toMatchObject({ code: "FORBIDDEN" });
+    await expect(resolveAccessForRequest(ctx, TRADES_COURSE)).resolves.toBe(false);
   });
 });

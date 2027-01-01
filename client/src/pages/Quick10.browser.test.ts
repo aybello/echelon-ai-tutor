@@ -22,7 +22,7 @@ beforeAll(async () => {
       import Quick10Button from './client/src/components/Quick10Button';
       import NextStepCard from './client/src/components/NextStepCard';
       createRoot(document.getElementById('root')).render(window.fixture==='cta'
-        ? <><Quick10Button enabled={true} preferredCourseKey="electrician-309a"/><NextStepCard courseKey="electrician-309a"/></>
+        ? <><Quick10Button enabled={true} preferredCourseKey="machinist-429a"/><NextStepCard courseKey="machinist-429a"/></>
         : <QueryClientProvider client={new QueryClient()}><Quick10/></QueryClientProvider>);
     ` },
     plugins: [{ name: "synthetic-quick10", setup(builder) {
@@ -43,7 +43,7 @@ beforeAll(async () => {
         window.saves=[];window.starts=[];window.nextQueries=[];window.tutorRenders=[];window.tutorMounts=0;
         window.feedbackSaves=[];window.suggestionSaves=[];window.pulseSaves=[];
         const courses=[{courseKey:'class1-water',shortName:'Water',displayName:'Water'},{courseKey:'class2-water',shortName:'Water II',displayName:'Water II'}];
-        const catalogue=()=>({courses:window.noCourses?[]:courses,currentCourseKey:window.noCourses||window.fixture==='unsupported'?'electrician-309a':'class1-water'});
+        const catalogue=()=>({courses:window.noCourses?[]:courses,currentCourseKey:window.noCourses||window.fixture==='unsupported'?'machinist-429a':'class1-water'});
         window.notesRequests=[];
         const client={quick10:{courses:{query:async()=>catalogue()}},quiz:{getModuleOverviews:{query:async input=>{
           window.notesRequests.push(input);
@@ -420,7 +420,7 @@ describe('Quick 10 synthetic browser interactions',()=>{
       expect(new URL(page.url()).pathname).toBe('/quick-10');
     }finally{await page.close()}
   },30000);
-  it('falls back from selected 309A and suppresses its unsupported next-step flow',async()=>{
+  it('falls back from an unsupported selection and suppresses its unsupported next-step flow',async()=>{
     const page=await setup(390,'cta');
     try{
       await page.getByRole('link',{name:/Quick 10/}).waitFor();

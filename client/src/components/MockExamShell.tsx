@@ -334,8 +334,6 @@ export interface MockExamConfig {
   price?: number;
   /** Optional feature bullets for paywall */
   features?: string[];
-  /** Deliberately free course mock; bypasses the standard purchase gate. */
-  freeAccess?: boolean;
   /** Let a learner answer this many mock-exam questions before the checkout gate. */
   freeQuestionLimit?: number;
   /**
@@ -504,7 +502,6 @@ function MockExamWorkspace({
   productName: productNameProp,
   price: priceProp,
   features,
-  freeAccess = false,
   freeQuestionLimit,
   practicePath,
   practiceLabel,
@@ -576,7 +573,7 @@ function MockExamWorkspace({
       refetchOnWindowFocus: false,
     },
   );
-  const hasPaidAccess = verifiedRecovery ? !!qc.proof : freeAccess || accessData?.hasAccess === true;
+  const hasPaidAccess = verifiedRecovery ? !!qc.proof : accessData?.hasAccess === true;
 
   usePageMeta({
     title,
@@ -1314,7 +1311,7 @@ function MockExamWorkspace({
         productName={productNameProp}
         price={priceProp}
         features={features}
-        freeAccess={freeAccess || freeQuestionLimit !== undefined}
+        freeAccess={freeQuestionLimit !== undefined}
         backPath={practicePath}
       >
         <div className="study-mock-workspace learning-redesign" style={{ minHeight: "100vh" }}>
@@ -1399,7 +1396,7 @@ function MockExamWorkspace({
         productName={productName}
         price={price}
         features={features}
-        freeAccess={freeAccess || freeQuestionLimit !== undefined}
+        freeAccess={freeQuestionLimit !== undefined}
         backPath={practicePath}
       >
         <div className="study-mock-workspace learning-redesign" style={{ minHeight: "100vh" }}>
@@ -1536,7 +1533,7 @@ function MockExamWorkspace({
                   setSelectedAnonymousKey(anonymousDraftKey);
                 }}>Continue legacy anonymous attempt</button>
               </div>}
-              {productKey !== "electrician-309a" && (user || qc.proof || accessData?.hasAccess || storedEmailForAccess || initialAccessToken || transferNotice) && <div className="mb-4">
+              {(user || qc.proof || accessData?.hasAccess || storedEmailForAccess || initialAccessToken || transferNotice) && <div className="mb-4">
                 {transferNotice && <p role="status" className="mb-2 text-sm text-slate-700">{transferNotice}</p>}
                 <button className="rounded-xl border border-slate-300 w-full px-3 py-3 text-sm font-semibold text-blue-800" disabled={!!moving || startMock.isPending || !activityActorKey}
                   onClick={() => void startExam(true)}>{locale === "fr" ? "Reprendre un examen transféré" : "Resume a transferred exam"}</button>
@@ -1714,7 +1711,7 @@ function MockExamWorkspace({
           {!authLoading && trackingActorKey === activityActorKey && (
             <div key={JSON.stringify([activityActorKey, productKey, sessionId, sessionToken, reviewToken])}
               hidden={!showReview}
-              style={{ display: showReview ? undefined : "none", background: "#fff", borderRadius: 16, padding: "20px 24px", marginBottom: 24, boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
+              style={{ display: showReview ? undefined : "none", background: "#fff", borderRadius: 16, padding: "20px clamp(12px, 4vw, 24px)", marginBottom: 24, boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
               <h2 ref={reviewHeading} tabIndex={-1} className="mes-review-heading">{t("mock.review.heading")}</h2>
               <div className="mes-review-filters" role="group" aria-label={t("mock.review.filter")}>
                 {filters.map(([key, label, includes]) =>
@@ -1743,6 +1740,7 @@ function MockExamWorkspace({
                       <span style={{ fontSize: 16, flexShrink: 0 }}>{!reviewAvailable ? "ℹ️" : wasSkipped ? "⏭️" : isCorrect ? "✅" : "❌"}</span>
                       <div style={{ fontSize: 13, fontWeight: 600, color: "#0F172A", lineHeight: 1.5 }}>Q{i + 1}. {q.question}</div>
                     </div>
+                    {showReview && renderQuestionSupplement?.(q)}
                     {weighted && <p className="mb-2 text-xs text-slate-600">{pointsLabel(i)}</p>}
                     {q.scored === false && <p className="mb-2 text-xs text-slate-600">{t("mock.review.unscoredItem")}</p>}
                     {!reviewAvailable ? <div style={{ fontSize: 12, color: "#5B6B82" }}>{t("mock.review.unavailable")}</div> : <>

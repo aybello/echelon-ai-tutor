@@ -78,7 +78,7 @@ export default function ScoreHistory({ sessionId, examType, stream, calcOnly }: 
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <div style={{ fontSize: 14, fontWeight: 700, color: "#0F172A" }}>📈 {title}</div>
           {calcOnly && (
-            <span style={{ fontSize: 10, fontWeight: 700, color: "#7C3AED", background: "#F5F3FF", padding: "2px 8px", borderRadius: 6, border: "1px solid #DDD6FE" }}>🧮 {french ? "Calculs" : "Math Practice"}</span>
+            <span style={{ fontSize: 12, fontWeight: 700, color: "#7C3AED", background: "#F5F3FF", padding: "2px 8px", borderRadius: 6, border: "1px solid #DDD6FE" }}>🧮 {french ? "Calculs" : "Math Practice"}</span>
           )}
         </div>
         {trendIcon && (
@@ -121,7 +121,7 @@ export default function ScoreHistory({ sessionId, examType, stream, calcOnly }: 
       </div>
 
       {/* Pennsylvania history may mix the general practice mock and state sessions. */}
-      <div style={{ fontSize: 10, color: "#5B6B82", marginBottom: 12, textAlign: "right" }}>
+      <div style={{ fontSize: 12, color: "#5B6B82", marginBottom: 12, textAlign: "right" }}>
         {french
           ? <>Seuil de réussite de la simulation : {threshold} % &nbsp;|&nbsp; {history.length === 1 ? "Dernière tentative" : `${history.length} dernières tentatives`}</>
           : <>{isPaCourse(examType) ? "Pass mark varies by test" : "Pass mark: 70%"} &nbsp;|&nbsp; Last {history.length} attempt{history.length !== 1 ? "s" : ""}</>}
@@ -167,16 +167,16 @@ export default function ScoreHistory({ sessionId, examType, stream, calcOnly }: 
                   <span style={{ fontSize: 18, fontWeight: 800, color: passed ? "#15803D" : "#B91C1C" }}>
                     {Math.round(pct * 100)}%
                   </span>
-                  <span style={{ fontSize: 11, color: "#5B6B82" }}>
+                  <span style={{ fontSize: 12, color: "#5B6B82" }}>
                     {r.score}/{r.total} {french ? "bonnes réponses" : "correct"}
                   </span>
                   {isLatest && (
-                    <span style={{ fontSize: 10, fontWeight: 700, color: "#7C3AED", background: "#F5F3FF", padding: "2px 6px", borderRadius: 6 }}>
+                    <span style={{ fontSize: 12, fontWeight: 700, color: "#7C3AED", background: "#F5F3FF", padding: "2px 6px", borderRadius: 6 }}>
                       {french ? "Dernière" : "Latest"}
                     </span>
                   )}
                 </div>
-                <div style={{ fontSize: 11, color: "#5B6B82", marginTop: 2 }}>
+                <div style={{ fontSize: 12, color: "#5B6B82", marginTop: 2 }}>
                   {formatDate(r.createdAt, french)} &nbsp;·&nbsp; {formatTime(r.timeTakenSeconds)}
                   {r.stream && <span> &nbsp;·&nbsp; {french
                     ? (r.stream === "wastewater" ? "Eaux usées" : "Eau potable")

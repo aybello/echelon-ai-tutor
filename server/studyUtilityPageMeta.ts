@@ -451,7 +451,7 @@ export function getStudyUtilityPageMeta(): StudyUtilityPageMeta[] {
   for (const course of getAllCourses()) {
     // Quebec tools and signed wastewater tabs use private, noindex app routes.
     if (!course.isActive || course.examFamily === "qc-state" || wastewaterStreamForProduct(course.courseKey)) continue;
-    // Skip the 309A mock/flashcards — those are hand-authored in pageSsr.ts already.
+    // The 309A mock, flashcards and formula sheet are hand-written in pageSsr.ts.
     if (course.courseKey === "electrician-309a") continue;
     push(mockPageMeta(course));
     push(flashcardPageMeta(course));

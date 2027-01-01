@@ -52,7 +52,7 @@ export const websiteSchema = {
   name: "Echelon Institute",
   url: SITE_URL,
   description:
-    "AI-powered exam prep for the skilled-trades workforce, starting with water and wastewater. Canadian courses and supported US preparation, plus free Ontario 309A practice and mock exams.",
+    "AI-powered exam prep for the skilled-trades workforce, starting with water and wastewater. Canadian courses and supported US preparation, plus Ontario 309A Construction Electrician preparation.",
   publisher: { "@id": `${SITE_URL}/#organization` },
   inLanguage: "en-CA",
 };
@@ -94,12 +94,12 @@ const faqs = [
   {
     question: "How can I try Echelon before paying?",
     answer:
-      "Paid operator courses include a free practice preview without an account or credit card. Full access to those courses requires an Individual Exam Pass or an assigned team licence. Ontario 309A practice and mock exams are free.",
+      "Paid courses include a free practice preview without an account or credit card. Full access to operator courses requires an Individual Exam Pass or an assigned team licence. Ontario 309A requires an Individual Exam Pass.",
   },
   {
     question: "How does individual access work?",
     answer:
-      "For paid operator courses, an Individual Exam Pass is a one-time payment for one selected course with 12 months of access from successful payment. Current course pricing is shown on the pricing page. Ontario 309A practice and mock exams are free.",
+      "An Individual Exam Pass is a one-time payment for one selected course with 12 months of access from successful payment. Current course pricing is shown on the pricing page.",
   },
   {
     question: "Which certifications are supported?",
@@ -109,7 +109,7 @@ const faqs = [
   {
     question: "Is Echelon affiliated with a certifying authority?",
     answer:
-      "No. Echelon Institute is an independent exam-preparation provider and is not affiliated with or endorsed by OWWCO, MOECP, EOCP, WPI, or a provincial certifying authority.",
+      "No. Echelon Institute is an independent exam-preparation provider and is not affiliated with or endorsed by OWWCO, MOECP, EOCP, WPI, Skilled Trades Ontario, the Red Seal Program, CSA, or a provincial certifying authority.",
   },
   {
     question: "Does Echelon guarantee an exam result?",

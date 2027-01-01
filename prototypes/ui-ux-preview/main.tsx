@@ -59,7 +59,7 @@ declare global {
   }
 }
 function PracticePreview() {
-  const quiz = useQuizSession({ examType:"class1-water",allQuestions:questions, freeCourse:true,freeTutorPreview:true });
+  const quiz = useQuizSession({ examType:"class1-water",allQuestions:questions, freeTutorPreview:true });
   useEffect(() => { if (!quiz.initialized) quiz.initialize(); }, [quiz.initialized,quiz.initialize]);
   // Read-only review probe: do not interact with the transient question that
   // precedes the real hook's identity/access scope reset. Never bypass that reset.
@@ -81,7 +81,7 @@ function PracticePreview() {
     return () => { if (window.__echelonPreviewPracticeReady === probe) delete window.__echelonPreviewPracticeReady; };
   }, [quiz.initialized, quiz.current, quiz.questionStatus]);
   return <QuizShell currentPath="/class1-water" courseLabel="Ontario · Class 1 Water Treatment" courseTitle="Practice quiz" courseSubtitle="Illustrative sample questions for design review"
-    {...quiz} onModuleChange={quiz.handleModuleChange} onCalcOnlyToggle={quiz.handleCalcOnlyToggle}
+    {...quiz} ownsIdentityVerification onModuleChange={quiz.handleModuleChange} onCalcOnlyToggle={quiz.handleCalcOnlyToggle}
     onSelect={quiz.setSelected} onConfirm={quiz.handleConfirm} onNext={quiz.handleNext} onGoBack={quiz.goBack}
     onConfidenceChange={quiz.setConfidence} onToggleSteps={() => quiz.setShowSteps(show => !show)}
     onTutorOpen={() => quiz.setTutorOpen(true)} onTutorClose={() => quiz.setTutorOpen(false)} onResetSession={quiz.resetSession}
@@ -174,7 +174,7 @@ function Preview() {
     :view === "/continuing-education-demo" ? <CeuOperatorLessonDemo />
     :view === "/continuing-education" ? <ContinuingEducation />
     :view.startsWith("/continuing-education/") ? <><div className="preview-ceu-tools"><button onClick={() => { resetPreviewCourse(); setCeuEpoch(epoch => epoch + 1); }}>Preview final exam with completed sample modules</button></div><ContinuingEducationCourse key={ceuEpoch} /></>
-    :view === "/mock" ? <MockExamShell title="Class 1 Water · Mock exam preview" badge="ONTARIO CLASS 1" examQuestions={10} examDuration={3600} passThreshold={.7} moduleTargets={{"Coagulation & Flocculation":10}} moduleColors={{"Coagulation & Flocculation":{bg:"#eff6ff",color:"#1d4ed8"}}} productKey="class1-water" currentPath="/class1-water-exam" practicePath="/class1-water" practiceLabel="Return to practice" freeAccess />
+    :view === "/mock" ? <MockExamShell title="Class 1 Water · Mock exam preview" badge="ONTARIO CLASS 1" examQuestions={10} examDuration={3600} passThreshold={.7} moduleTargets={{"Coagulation & Flocculation":10}} moduleColors={{"Coagulation & Flocculation":{bg:"#eff6ff",color:"#1d4ed8"}}} productKey="class1-water" currentPath="/class1-water-exam" practicePath="/class1-water" practiceLabel="Return to practice" />
     :<PracticePreview />}</ErrorBoundary>
   </>;
 }

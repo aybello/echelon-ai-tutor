@@ -140,7 +140,7 @@ export default function LimitedSurfaceWaterQuiz() {
           priceLabel="CA$49"
           paidFeatures={[
             `${bankTotal.toLocaleString()} Ontario Limited System Surface Water questions — unlimited attempts`,
-            "Timed mock exam (100 questions, 2 hrs)",
+            "Timed mock exam (100 questions, 3 hrs)",
             "AI Tutor explanations on every question",
             "Module-by-module performance tracking",
           ]}

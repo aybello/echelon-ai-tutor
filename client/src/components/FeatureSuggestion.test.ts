@@ -2,7 +2,7 @@ import React, { type ReactElement, type ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 const hooks = vi.hoisted(() => ({ cursor: 0, state: [] as unknown[], options: {} as any, pending: false, email: null as string | null, mutate: vi.fn(), handled: vi.fn() }));
-vi.mock("react", async original => ({ ...await original<typeof import("react")>(), useId: () => "suggestion", useEffect: () => {}, useState(initial: unknown) { const i = hooks.cursor++; if (!(i in hooks.state)) hooks.state[i] = initial; return [hooks.state[i], (next: unknown) => { hooks.state[i] = typeof next === "function" ? next(hooks.state[i]) : next; }]; } }));
+vi.mock("react", async original => ({ ...await original<typeof import("react")>(), useContext: () => false, useId: () => "suggestion", useEffect: () => {}, useState(initial: unknown) { const i = hooks.cursor++; if (!(i in hooks.state)) hooks.state[i] = initial; return [hooks.state[i], (next: unknown) => { hooks.state[i] = typeof next === "function" ? next(hooks.state[i]) : next; }]; } }));
 vi.mock("@/lib/trpc", () => ({ trpc: { dashboardAuth: { me: { useQuery: () => ({ data: { email: hooks.email } }) } }, auth: { me: { useQuery: () => ({ data: null }) } }, featureRequests: { submit: { useMutation: (options: any) => { hooks.options = options; return { mutate: hooks.mutate, isPending: hooks.pending }; } } } } }));
 vi.mock("@/lib/featureSuggestionPrompt", () => ({ canInviteSuggestion: () => true, markSuggestionHandled: hooks.handled }));
 import { FeatureSuggestionModal, SuggestionButton } from "./FeatureSuggestion";

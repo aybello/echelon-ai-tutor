@@ -1184,7 +1184,8 @@ it("returns from section practice to the same verified lesson, grade and reading
     await practise.waitFor();
     await page.waitForFunction(() => document.activeElement?.classList.contains("section-notes-primary"));
     expect(await page.locator("#notes-heading").innerText()).toBe(title);
-    expect(Math.abs(await practise.evaluate(el => el.getBoundingClientRect().top) - y)).toBeLessThan(45);
+    // Focus returns first and the scroll follows in the next frame, so wait for the place itself.
+    await expect.poll(async () => Math.abs(await practise.evaluate(el => el.getBoundingClientRect().top) - y)).toBeLessThan(45);
     await practise.click();
     await back.waitFor();
     await page.goBack();

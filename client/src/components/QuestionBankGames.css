@@ -36,6 +36,33 @@
   letter-spacing: -.025em;
   margin: 6px 0 14px;
 }
+.bank-games__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.bank-games__choices button {
+  flex: 1 1 140px;
+  max-width: 240px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--echelon-line, #d9e3ef);
+  border-radius: 10px;
+  background: white;
+  color: #102747;
+  font-size: 15px;
+  font-weight: 700;
+}
+.bank-games__choices button[aria-pressed="true"] {
+  border-color: var(--echelon-blue, #1757b8);
+  background: #eaf1fc;
+  color: #114586;
+}
+.bank-games__choices button:focus-visible {
+  outline: 3px solid var(--echelon-blue, #1757b8);
+  outline-offset: 3px;
+}
 .bank-games__notice {
   border: 1px solid var(--echelon-line, #d9e3ef);
   background: white;
@@ -68,3 +95,5 @@
   .bank-games .interactive-drill__activity { padding: 12px; }
   .bank-games .interactive-drill__source-options li { padding: 4px 8px; }
 }
+/* The correct option and its explanation are separate lines. */
+.bank-games .interactive-drill__feedback { white-space: pre-line; }

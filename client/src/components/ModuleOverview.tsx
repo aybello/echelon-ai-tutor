@@ -115,7 +115,7 @@ export default function ModuleOverviewPanel({
           )}
 
           {/* Key points */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 280px), 1fr))", gap: 12, marginBottom: 18 }}>
+          {overview.keyPoints.length > 0 && <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 280px), 1fr))", gap: 12, marginBottom: 18 }}>
             {overview.keyPoints.map((kp, i) => (
               <div key={i} style={{
                 background: "#F8FAFC",
@@ -131,7 +131,7 @@ export default function ModuleOverviewPanel({
                 </div>
               </div>
             ))}
-          </div>
+          </div>}
 
           {/* Optional table */}
           {overview.tableHeadings && overview.tableRows && (
@@ -179,7 +179,7 @@ export default function ModuleOverviewPanel({
           )}
 
           {/* Exam tips */}
-          <div style={{
+          {overview.examTips.length > 0 && <div style={{
             background: "#FFFBEB",
             border: "1.5px solid #FCD34D",
             borderRadius: 10,
@@ -195,7 +195,7 @@ export default function ModuleOverviewPanel({
                 </li>
               ))}
             </ul>
-          </div>
+          </div>}
 
           {children && <div style={{ marginTop: 18 }}>{children}</div>}
 

@@ -1,13 +1,13 @@
 import './test-safety.cjs';
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, writeFileSync, rmSync, symlinkSync, lstatSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync, symlinkSync, lstatSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
-import { scanPrivacyText, scanTrackedTree } from "./privacyGuard.mjs";
+import { scanPrivacyPath, scanPrivacyText, scanTrackedTree } from "./privacyGuard.mjs";
 
 const guard = fileURLToPath(new URL("./privacyGuard.mjs", import.meta.url));
 
@@ -30,6 +30,60 @@ test("blocks account identifiers, provider secrets, private exports and private-
   const databaseUrl = ["mysql://user:secret", "private-db.invalid-host.com/data"].join("@");
   const text = `cus_${"A1".repeat(12)} sk_live_${"aB7".repeat(12)} ${privateKey} ${databaseUrl}`;
   assert.deepEqual(scanPrivacyText(text, "billing-export.csv").map(row => row.category).sort(), ["billing-identifier", "credential-literal", "database-credential-url", "private-export-file"]);
+});
+
+test("blocks the private 309A package by path and by content, and allows its committed record", () => {
+  const root = mkdtempSync(join(tmpdir(), "privacy-309a-"));
+  try {
+    execFileSync("git", ["init", "--quiet"], { cwd: root });
+    const track = (file, text) => {
+      mkdirSync(dirname(join(root, file)), { recursive: true });
+      writeFileSync(join(root, file), text);
+      execFileSync("git", ["add", "--force", file], { cwd: root });
+    };
+    track("content/electrician-309a/release.json", JSON.stringify({ practice: { file: "practice-500.json", sha256: "0".repeat(64) } }));
+    track("content/309a/questions/batch-a.json", '[{"id":"309A-D01","correctIndex":1}]');
+    assert.deepEqual(scanTrackedTree(root).findings, []);
+    const id = letter => ["309A", letter, "001"].join("-");
+    const leaks = {
+      "content/electrician-309a-private/release.json": "{}",
+      "content/electrician-309a/practice-500.json": "[]",
+      "server/private/electrician309aMockPool.json": "{}",
+      "server/private/electrician309aCards.json": "[]",
+      "electrician-309a-package.zip": "synthetic",
+      "docs/renamed-practice.json": JSON.stringify([{ itemId: id("P") }]),
+      "docs/renamed-cards.json": JSON.stringify([{ id: id("F") }]),
+      "docs/renamed-mock.json": JSON.stringify([{ num: 90000 + 1, options: [], correctIndex: 1 }], null, 1),
+    };
+    for (const [file, text] of Object.entries(leaks)) track(file, text);
+    for (const staged of [false, true]) {
+      const { findings } = scanTrackedTree(root, { staged });
+      assert.deepEqual(new Set(findings.map(finding => finding.file)), new Set(Object.keys(leaks)));
+      assert.ok(findings.every(finding => finding.category === "private-309a-content"));
+    }
+    assert.equal(spawnSync(process.execPath, [guard], { cwd: root }).status, 1);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test("git ignores the private 309A package and this repository tracks none of it", () => {
+  const root = fileURLToPath(new URL("..", import.meta.url));
+  const names = ["practice-500.json", "mock-300.json", "cards-168.json"];
+  const ignored = [
+    ...[...names, "release.json"].flatMap(name => [`content/electrician-309a-private/${name}`, `electrician-309a-private/${name}`, `content/electrician-309A-private/${name}`]),
+    // Unzipped one level off, or under another folder name.
+    ...names.flatMap(name => [name, `content/${name}`, `content/309A package/${name}`]),
+    "server/private/electrician309aMockPool.json", "server/private/electrician309aCards.json",
+    ...["zip", "7z", "tar", "tgz", "tar.gz"].flatMap(type => [`electrician-309a-private.${type}`, `309A package.${type}`, `content/Electrician-309A-private (1).${type}`]),
+  ];
+  assert.deepEqual(execFileSync("git", ["check-ignore", "--no-index", ...ignored], { cwd: root, encoding: "utf8" }).trim().split("\n"), ignored);
+  // The answer-free record and the code that loads the package must stay committed.
+  for (const file of ["content/electrician-309a/release.json", "scripts/electrician-309a-release.mjs", "server/electrician309aPrivate.ts"]) {
+    assert.equal(spawnSync("git", ["check-ignore", "--no-index", "--quiet", file], { cwd: root }).status, 1, file);
+  }
+  // Paths only, to stay quick. The guard itself also reads every tracked file in the same workflow.
+  const tracked = execFileSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }).split("\0").filter(Boolean);
+  assert.ok(tracked.length > 0);
+  assert.deepEqual(tracked.flatMap(scanPrivacyPath).filter(finding => finding.category === "private-309a-content"), []);
 });
 
 test("all tracked text is scanned, CLI exits nonzero without echoing an accidental identifier", () => {

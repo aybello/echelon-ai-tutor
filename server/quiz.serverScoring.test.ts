@@ -112,19 +112,17 @@ describe("quiz.logAttempt — server scoring", () => {
     expect(insertInto).not.toHaveBeenCalled();
   });
 
-  it("scores the free governed 309A bank using its active public beta table", async () => {
+  it("scores 309A from the shared question table, like every other course", async () => {
     const { db, insertValues, selectWhere } = makeDb();
     vi.mocked(getDb).mockResolvedValue(db);
     const { owner } = await practiceIdentity(makeCtx());
-    const attemptToken = await issuePracticeReceipt("electrician-309a", [101], owner, false);
-    const result = await appRouter.createCaller(makeCtx()).quiz.logAttempt({ ...BASE_INPUT, bankKey: "electrician-309a", attemptToken });
+    const attemptToken = await issuePracticeReceipt("electrician-309a", [1101], owner, false);
+    const result = await appRouter.createCaller(makeCtx()).quiz.logAttempt({ ...BASE_INPUT, questionId: 1101, bankKey: "electrician-309a", attemptToken });
     expect(result).toEqual({ success: true, correct: true });
     expect(insertValues).toHaveBeenCalledWith(expect.objectContaining({ bankKey: "electrician-309a", courseKey: "electrician-309a" }));
     const sql = new MySqlDialect().sqlToQuery(selectWhere.mock.calls[0][0]);
-    expect(sql.sql).toContain("certification_bank_versions");
-    expect(sql.sql).toContain("programKey");
-    expect(sql.params).toContain("beta_approved");
-    expect(sql.params).toContain("beta");
+    expect(sql.sql).not.toContain("certification_");
+    expect(sql.params).toEqual(expect.arrayContaining(["electrician-309a", 1101]));
   });
 
   it("rejects paid receipts after entitlement is revoked", async () => {
