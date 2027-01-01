@@ -59,7 +59,7 @@ declare global {
   }
 }
 function PracticePreview() {
-  const quiz = useQuizSession({ examType:"class1-water",allQuestions:questions, freeCourse:true,freeTutorPreview:true });
+  const quiz = useQuizSession({ examType:"class1-water",allQuestions:questions, freeTutorPreview:true });
   useEffect(() => { if (!quiz.initialized) quiz.initialize(); }, [quiz.initialized,quiz.initialize]);
   // Read-only review probe: do not interact with the transient question that
   // precedes the real hook's identity/access scope reset. Never bypass that reset.
@@ -174,7 +174,7 @@ function Preview() {
     :view === "/continuing-education-demo" ? <CeuOperatorLessonDemo />
     :view === "/continuing-education" ? <ContinuingEducation />
     :view.startsWith("/continuing-education/") ? <><div className="preview-ceu-tools"><button onClick={() => { resetPreviewCourse(); setCeuEpoch(epoch => epoch + 1); }}>Preview final exam with completed sample modules</button></div><ContinuingEducationCourse key={ceuEpoch} /></>
-    :view === "/mock" ? <MockExamShell title="Class 1 Water · Mock exam preview" badge="ONTARIO CLASS 1" examQuestions={10} examDuration={3600} passThreshold={.7} moduleTargets={{"Coagulation & Flocculation":10}} moduleColors={{"Coagulation & Flocculation":{bg:"#eff6ff",color:"#1d4ed8"}}} productKey="class1-water" currentPath="/class1-water-exam" practicePath="/class1-water" practiceLabel="Return to practice" freeAccess />
+    :view === "/mock" ? <MockExamShell title="Class 1 Water · Mock exam preview" badge="ONTARIO CLASS 1" examQuestions={10} examDuration={3600} passThreshold={.7} moduleTargets={{"Coagulation & Flocculation":10}} moduleColors={{"Coagulation & Flocculation":{bg:"#eff6ff",color:"#1d4ed8"}}} productKey="class1-water" currentPath="/class1-water-exam" practicePath="/class1-water" practiceLabel="Return to practice" />
     :<PracticePreview />}</ErrorBoundary>
   </>;
 }
