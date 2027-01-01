@@ -1,6 +1,7 @@
 import { texasReserved } from "../shared/texasPractice";
 import { technicianReserve } from "../shared/municipalMock";
 import { ELECTRICIAN_309A_MOCK_NUMBERS } from "../shared/electrician309aBlueprint";
+import { TEXAS_ELECTRICIAN, TEXAS_ELECTRICIAN_MOCK_NUMBERS } from "../shared/texasElectricianBlueprint";
 import type { IssuedMockQuestion } from "./mockExamSession";
 
 // These numbers exist in signed mock review, never in the regular quiz bank.
@@ -18,7 +19,8 @@ export function isStateMockReserve(course: string, id: number) {
     || (course === "ut-water-treatment" && id >= 81001 && id <= 81999)
     || (course === "nm-water-treatment" && id >= 80001 && id <= 80999)
     || (course === "nc-water-treatment" && id >= 50001 && id <= 59999)
-    || (course === "electrician-309a" && id >= ELECTRICIAN_309A_MOCK_NUMBERS.first && id <= ELECTRICIAN_309A_MOCK_NUMBERS.last);
+    || (course === "electrician-309a" && id >= ELECTRICIAN_309A_MOCK_NUMBERS.first && id <= ELECTRICIAN_309A_MOCK_NUMBERS.last)
+    || (course === TEXAS_ELECTRICIAN.courseKey && id >= TEXAS_ELECTRICIAN_MOCK_NUMBERS.first && id <= TEXAS_ELECTRICIAN_MOCK_NUMBERS.last);
 }
 
 export type ReserveRow = {

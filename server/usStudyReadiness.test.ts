@@ -7,7 +7,7 @@ import { adaptCourseQuestionsToInteractiveDrills } from "../client/src/lib/cours
 import { purchasedCourseNavigation } from "../client/src/pages/accountAccess";
 import { US_STATE_PRACTICE_BANKS } from "../shared/pennsylvaniaBanks";
 import { ALL_PRODUCTS, getAllUnlockedExamTypes } from "../shared/products";
-import { REPLACED_US_COURSES, US_COMMERCIAL_RELEASE_KEYS } from "../shared/usCommercialRelease";
+import { REPLACED_US_COURSES, US_TRADE_RELEASE_KEYS, US_COMMERCIAL_RELEASE_KEYS } from "../shared/usCommercialRelease";
 import { getStateByCode, US_STATE_CONFIGS, usCatalogueCourses, usCourseHref } from "../shared/usExamRouting";
 import { getUsFormulaCategories, US_FORMULA_STREAMS } from "../shared/usFormulaSheets";
 import { FREE_TRIAL_LIMIT } from "./_core/access";
@@ -23,7 +23,9 @@ type SourceRow = Omit<StoredRow, "id" | "options"> & { options: string[]; correc
 
 describe("US individual course access and study content", () => {
   it("offers a USD route in every state and a study destination for every USD pass", () => {
-    const products = ALL_PRODUCTS.filter(product => product.currency === "usd" && !Object.hasOwn(REPLACED_US_COURSES, product.key));
+    const products = ALL_PRODUCTS.filter(product => product.currency === "usd" && !Object.hasOwn(REPLACED_US_COURSES, product.key)
+      // Trade courses are outside the operator catalogue. server/texasElectrician.test.ts covers them.
+      && !US_TRADE_RELEASE_KEYS.includes(product.key));
     const expected = [...US_COMMERCIAL_RELEASE_KEYS, "us-class1-water", "us-class1-water-dist", "us-texas-class-d-water"];
     expect(products.map(product => product.key).sort()).toEqual([...expected, "us-ww-treatment", "us-ww-collection"].sort());
     const reachable = new Set(usCatalogueCourses().map(course => course.courseKey));

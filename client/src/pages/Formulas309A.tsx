@@ -3,52 +3,17 @@
 // formula is on the official sheet handed out in the exam, and the worked steps are stored so the test can
 // recompute each one. Root 3 is 1.73 and pi is 3.14 throughout, as on the official sheet.
 
-import { useEffect, useRef, useState } from "react";
-import {
-  Activity, BatteryCharging, Cable, Cog, GitFork, Repeat2, Search, SlidersHorizontal, Spline, Triangle, Zap,
-  type LucideIcon,
-} from "lucide-react";
-import { Link } from "wouter";
+import { Activity, BatteryCharging, Cable, Cog, GitFork, Repeat2, SlidersHorizontal, Spline, Triangle, Zap } from "lucide-react";
+import ElectricianFormulaSheet, { filterFormulas, type ElectricianFormulaCategory, type SheetFilter } from "@/components/ElectricianFormulaSheet";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import SiteNav from "@/components/SiteNav";
 import { useT } from "@/lib/siteLanguage";
-
-// ── TYPES ────────────────────────────────────────────────────────────────────
-export interface WorkedStep {
-  find: string;
-  /** Arithmetic only, so the test can evaluate it. */
-  work: string;
-  result: string;
-  /** True when the result shown is rounded. */
-  rounded?: boolean;
-}
-export interface Formula309A {
-  name: string;
-  formula: string;
-  variables: { sym: string; desc: string }[];
-  when: string;
-  example: { problem: string; steps: WorkedStep[]; answer: string };
-  mistake: string;
-  /** Names of the matching entries on the official sheet. Empty means the learner has to remember it. */
-  official: string[];
-  /** Where the printed wording on the official sheet can mislead. */
-  trap?: string;
-}
-export interface FormulaCategory309A {
-  id: string;
-  label: string;
-  icon: LucideIcon;
-  color: string;
-  bg: string;
-  formulas: Formula309A[];
-}
 
 // ── OFFICIAL SOURCES ─────────────────────────────────────────────────────────
 const OFFICIAL_EXAM_PAGE = "https://red-seal.ca/eng/trades/constelectric/exam-information.shtml";
 const OFFICIAL_FORMULA_PDF = "https://red-seal.ca/_conf/assets/custom/docms/const-elect/formulas.pdf";
 
 // ── FORMULA DATA ─────────────────────────────────────────────────────────────
-export const FORMULA_309A_CATEGORIES: FormulaCategory309A[] = [
+export const FORMULA_309A_CATEGORIES: ElectricianFormulaCategory[] = [
   {
     id: "ohms-law-power",
     label: "Ohm's law and power",
@@ -748,34 +713,44 @@ export const FORMULA_309A_CATEGORIES: FormulaCategory309A[] = [
   },
 ];
 
-type SheetFilter = "all" | "supplied" | "remember";
+export const filterFormulas309A = (search: string, sheet: SheetFilter, categoryId: string | null) =>
+  filterFormulas(FORMULA_309A_CATEGORIES, search, sheet, categoryId);
 
-const isSupplied = (formula: Formula309A) => formula.official.length > 0;
+const textLink = { display: "inline-flex", alignItems: "center", minHeight: 44, fontSize: 15, color: "#1757B8", fontWeight: 600, textDecoration: "underline" };
 
-/** Lower-case text and drop spaces so "E=I×R", "e = i x r" and "kva" all match. */
-const searchable = (text: string) => text.toLowerCase().replace(/[×*]/g, "x").replace(/\s+/g, "");
-
-export function filterFormulas309A(search: string, sheet: SheetFilter, categoryId: string | null) {
-  const query = searchable(search);
-  return FORMULA_309A_CATEGORIES
-    .filter(category => !categoryId || category.id === categoryId)
-    .map(category => ({
-      ...category,
-      formulas: category.formulas.filter(formula => {
-        if (sheet !== "all" && isSupplied(formula) !== (sheet === "supplied")) return false;
-        if (!query) return true;
-        return [
-          category.label, formula.name, formula.formula, formula.when, formula.mistake, formula.trap ?? "",
-          ...formula.official, ...formula.variables.map(variable => `${variable.sym} ${variable.desc}`),
-        ].some(text => searchable(text).includes(query));
-      }),
-    }))
-    .filter(category => category.formulas.length > 0);
+/** The official sheet and its two traps. */
+function OfficialSheet() {
+  return (
+      <section aria-labelledby="official-sheet" lang="en" className="electrician-formulas-sheet" style={{
+        background: "#fff", borderRadius: 12, border: "1px solid #D9E3EF", marginBottom: 28,
+      }}>
+        <h2 id="official-sheet" style={{ margin: "0 0 8px", fontSize: 20, fontWeight: 700, color: "#1E293B" }}>
+          The sheet you get in the exam
+        </h2>
+        <p style={{ margin: "0 0 12px", fontSize: 15, lineHeight: 1.55, color: "#334155" }}>
+          This is for the Red Seal Construction Electrician exam, called 309A in Ontario. A short formula sheet comes with it.
+          It uses 1.73 for √3 and 3.14 for π, and so does this page. Open the real one before exam day so you know where
+          each line is.
+        </p>
+        <div style={{ display: "flex", flexWrap: "wrap", columnGap: 24, marginBottom: 12 }}>
+          <a href={OFFICIAL_FORMULA_PDF} target="_blank" rel="noopener noreferrer" style={textLink}>Official formula sheet (PDF, red-seal.ca)</a>
+          <a href={OFFICIAL_EXAM_PAGE} target="_blank" rel="noopener noreferrer" style={textLink}>Exam information on red-seal.ca</a>
+        </div>
+        <h3 style={{ margin: "0 0 8px", fontSize: 16, fontWeight: 700, color: "#1E293B" }}>Two lines that catch people out</h3>
+        <ul style={{ margin: 0, paddingLeft: 20, listStyle: "disc", fontSize: 15, lineHeight: 1.55, color: "#334155" }}>
+          <li style={{ marginBottom: 8 }}>
+            <strong>Kilovolt-amperes needs dividing by 1,000.</strong> The sheet prints line voltage × line current × √3 and calls it
+            kVA. That multiplication gives VA. At 600 V and 72 A it comes to 74,736 VA, which is 74.7 kVA.
+          </li>
+          <li>
+            <strong>Percent impedance goes in as a decimal.</strong> The short-circuit line divides by %Z. For a 4.5% transformer,
+            divide by 0.045. With 180 A of full-load current that gives 4,000 A. Dividing by 4.5 gives 40 A, which is less than full load.
+          </li>
+        </ul>
+      </section>
+  );
 }
 
-const stepText = (step: WorkedStep) => `${step.find} = ${step.work} ${step.rounded ? "≈" : "="} ${step.result}`;
-
-// ── RENDER ────────────────────────────────────────────────────────────────────
 export default function Formulas309A() {
   const t = useT();
   usePageMeta({
@@ -783,263 +758,19 @@ export default function Formulas309A() {
     description: "Free formula sheet for the Red Seal Construction Electrician exam: Ohm's law, power, three-phase, transformer, motor and voltage drop formulas.",
     path: "/electrician-309a-formulas",
   });
-
-  const [search, setSearch] = useState("");
-  const [sheet, setSheet] = useState<SheetFilter>("all");
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
-
-  const searchBox = useRef<HTMLInputElement>(null);
-
-  // The page loads after the browser has looked for the anchor, so a link to a group has to be followed here.
-  useEffect(() => {
-    const id = window.location.hash.slice(1);
-    if (FORMULA_309A_CATEGORIES.some(category => category.id === id)) document.getElementById(id)?.scrollIntoView();
-  }, []);
-
-  const filtered = filterFormulas309A(search, sheet, activeCategory);
-  const shown = filtered.reduce((sum, category) => sum + category.formulas.length, 0);
   const all = FORMULA_309A_CATEGORIES.flatMap(category => category.formulas);
-  const suppliedCount = all.filter(isSupplied).length;
-  const sheetOptions: { value: SheetFilter; label: string }[] = [
-    { value: "all", label: t(`All ${all.length}`, `Toutes (${all.length})`) },
-    { value: "supplied", label: t(`Given in the exam (${suppliedCount})`, `Fournies à l'examen (${suppliedCount})`) },
-    { value: "remember", label: t(`Remember these (${all.length - suppliedCount})`, `À retenir (${all.length - suppliedCount})`) },
-  ];
-  const clearFilters = () => { setSearch(""); setSheet("all"); setActiveCategory(null); searchBox.current?.focus(); };
-
-  const chip = (active: boolean, color = "#1757B8", bg = "#EFF6FF") => ({
-    display: "inline-flex", alignItems: "center", gap: 6, minHeight: 44,
-    padding: "6px 14px", borderRadius: 20, fontSize: 14, cursor: "pointer",
-    border: `1.5px solid ${active ? color : "#CBD5E1"}`,
-    background: active ? bg : "#fff", color: active ? color : "#475569", fontWeight: active ? 700 : 500,
-  });
-  const headerLink = {
-    display: "inline-flex", alignItems: "center", minHeight: 44, padding: "4px 16px", borderRadius: 20,
-    background: "rgba(255,255,255,0.15)", border: "1px solid rgba(255,255,255,0.45)", color: "#fff", fontSize: 14,
-    textDecoration: "none",
-  };
-  const textLink = { display: "inline-flex", alignItems: "center", minHeight: 44, fontSize: 15, color: "#1757B8", fontWeight: 600, textDecoration: "underline" };
-
-  return (
-    <div className="legacy-formula-page formulas-309a" style={{ minHeight: "100vh", background: "#F8FAFC", fontFamily: "'Sora', sans-serif" }}>
-      <style>{`
-        .formulas-309a a:focus-visible, .formulas-309a button:focus-visible, .formulas-309a input:focus-visible {
-          outline: 3px solid #1757B8; outline-offset: 2px;
-        }
-        .formulas-309a .formulas-309a-hero a:focus-visible { outline-color: #fff; }
-        .formulas-309a-card { padding: 20px 24px; }
-        .formulas-309a-sheet { padding: 20px 24px; }
-        @media (max-width: 640px) {
-          .formulas-309a-hero { padding: 28px 16px !important; }
-          .formulas-309a-card, .formulas-309a-sheet { padding: 16px; }
-        }
-      `}</style>
-
-      <SiteNav currentPath="/electrician-309a-formulas" />
-
-      {/* Header */}
-      <div className="formulas-309a-hero" style={{
-        background: "linear-gradient(135deg, #1D4ED8 0%, #0369A1 60%, #1757B8 100%)",
-        padding: "48px 24px 40px", color: "#fff",
-      }}>
-        <div style={{ maxWidth: 900, margin: "0 auto" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16, flexWrap: "wrap" }}>
-            <Link href="/electrician-309a" style={headerLink}>{t("← 309A practice", "← Exercices 309A")}</Link>
-            <Link href="/electrician-309a-mock" style={headerLink}>{t("Mock exam →", "Examen simulé →")}</Link>
-          </div>
-          <h1 style={{ fontSize: "clamp(24px, 5vw, 36px)", fontWeight: 800, margin: 0, letterSpacing: "-0.02em" }}>
-            {t("Electrician 309A formula sheet", "Formules pour l'électricien 309A")}
-          </h1>
-          <p style={{ fontSize: 16, marginTop: 8, marginBottom: 0 }}>
-            {t(
-              `${all.length} formulas in ${FORMULA_309A_CATEGORIES.length} groups. ${suppliedCount} use the official sheet you get in the exam. The other ${all.length - suppliedCount} you need to remember.`,
-              `${all.length} formules en ${FORMULA_309A_CATEGORIES.length} groupes. ${suppliedCount} figurent sur la feuille officielle remise à l'examen. Les ${all.length - suppliedCount} autres sont à retenir. Le contenu est en anglais.`,
-            )}
-          </p>
-        </div>
-      </div>
-
-      <div style={{ maxWidth: 900, margin: "0 auto", padding: "32px 16px 64px" }}>
-
-        {/* The official sheet and its two traps */}
-        <section aria-labelledby="official-sheet" lang="en" className="formulas-309a-sheet" style={{
-          background: "#fff", borderRadius: 12, border: "1px solid #D9E3EF", marginBottom: 28,
-        }}>
-          <h2 id="official-sheet" style={{ margin: "0 0 8px", fontSize: 20, fontWeight: 700, color: "#1E293B" }}>
-            The sheet you get in the exam
-          </h2>
-          <p style={{ margin: "0 0 12px", fontSize: 15, lineHeight: 1.55, color: "#334155" }}>
-            This is for the Red Seal Construction Electrician exam, called 309A in Ontario. A short formula sheet comes with it.
-            It uses 1.73 for √3 and 3.14 for π, and so does this page. Open the real one before exam day so you know where
-            each line is.
-          </p>
-          <div style={{ display: "flex", flexWrap: "wrap", columnGap: 24, marginBottom: 12 }}>
-            <a href={OFFICIAL_FORMULA_PDF} target="_blank" rel="noopener noreferrer" style={textLink}>Official formula sheet (PDF, red-seal.ca)</a>
-            <a href={OFFICIAL_EXAM_PAGE} target="_blank" rel="noopener noreferrer" style={textLink}>Exam information on red-seal.ca</a>
-          </div>
-          <h3 style={{ margin: "0 0 8px", fontSize: 16, fontWeight: 700, color: "#1E293B" }}>Two lines that catch people out</h3>
-          <ul style={{ margin: 0, paddingLeft: 20, listStyle: "disc", fontSize: 15, lineHeight: 1.55, color: "#334155" }}>
-            <li style={{ marginBottom: 8 }}>
-              <strong>Kilovolt-amperes needs dividing by 1,000.</strong> The sheet prints line voltage × line current × √3 and calls it
-              kVA. That multiplication gives VA. At 600 V and 72 A it comes to 74,736 VA, which is 74.7 kVA.
-            </li>
-            <li>
-              <strong>Percent impedance goes in as a decimal.</strong> The short-circuit line divides by %Z. For a 4.5% transformer,
-              divide by 0.045. With 180 A of full-load current that gives 4,000 A. Dividing by 4.5 gives 40 A, which is less than full load.
-            </li>
-          </ul>
-        </section>
-
-        {/* Search */}
-        <label htmlFor="formula-309a-search" style={{ display: "block", fontSize: 14, fontWeight: 600, color: "#1E293B", marginBottom: 8 }}>
-          {t("Search formulas, symbols or topics", "Chercher une formule, un symbole ou un sujet (en anglais)")}
-        </label>
-        <input
-          id="formula-309a-search"
-          ref={searchBox}
-          type="search"
-          value={search}
-          onChange={event => setSearch(event.target.value)}
-          style={{
-            width: "100%", minHeight: 48, padding: "12px 16px", borderRadius: 10, border: "1.5px solid #CBD5E1",
-            fontSize: 16, boxSizing: "border-box", marginBottom: 16, fontFamily: "inherit", background: "#fff",
-          }}
-        />
-
-        {/* On the official sheet or not */}
-        <div role="group" aria-label={t("Show by exam sheet", "Filtrer selon la feuille d'examen")} style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
-          {sheetOptions.map(option => (
-            <button key={option.value} type="button" aria-pressed={sheet === option.value}
-              onClick={() => setSheet(option.value)} style={chip(sheet === option.value)}>{option.label}</button>
-          ))}
-        </div>
-
-        {/* Group filter chips */}
-        <div role="group" aria-label={t("Show by topic", "Filtrer par sujet")} style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
-          <button type="button" aria-pressed={activeCategory === null} onClick={() => setActiveCategory(null)}
-            style={chip(activeCategory === null)}>{t("All topics", "Tous les sujets")}</button>
-          {FORMULA_309A_CATEGORIES.map(category => {
-            const active = activeCategory === category.id;
-            return (
-              <button key={category.id} type="button" lang="en" aria-pressed={active}
-                onClick={() => setActiveCategory(active ? null : category.id)}
-                style={chip(active, category.color, category.bg)}>
-                <category.icon aria-hidden="true" size={16} />{category.label}
-              </button>
-            );
-          })}
-        </div>
-        <p role="status" style={{ margin: "0 0 28px", fontSize: 14, color: "#475569" }}>
-          {t(`Showing ${shown} of ${all.length} formulas`, `${shown} formules affichées sur ${all.length}`)}
-        </p>
-
-        {/* Formula groups */}
-        {filtered.map(category => (
-          <section key={category.id} id={category.id} aria-labelledby={`${category.id}-heading`} lang="en" style={{ marginBottom: 40, scrollMarginTop: 80 }}>
-            <div style={{
-              display: "flex", alignItems: "center", gap: 10, marginBottom: 16,
-              paddingBottom: 10, borderBottom: `2px solid ${category.color}22`,
-            }}>
-              <category.icon aria-hidden="true" size={22} color={category.color} style={{ flexShrink: 0 }} />
-              <h2 id={`${category.id}-heading`} style={{ margin: 0, fontSize: 20, fontWeight: 700, color: category.color }}>{category.label}</h2>
-              <span style={{
-                marginLeft: "auto", fontSize: 13, color: category.color, background: category.bg, whiteSpace: "nowrap",
-                padding: "2px 10px", borderRadius: 12, border: `1px solid ${category.color}33`,
-              }}>{category.formulas.length} formula{category.formulas.length !== 1 ? "s" : ""}</span>
-            </div>
-
-            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-              {category.formulas.map(formula => {
-                const supplied = isSupplied(formula);
-                return (
-                  <article key={formula.name} className="formulas-309a-card" style={{
-                    background: "#fff", borderRadius: 12, border: "1px solid #E2E8F0", boxShadow: "0 1px 4px rgba(0,0,0,0.04)",
-                  }}>
-                    <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 10, flexWrap: "wrap", marginBottom: 10 }}>
-                      <h3 style={{ margin: 0, fontWeight: 700, fontSize: 17, color: "#1E293B" }}>{formula.name}</h3>
-                      <span style={{
-                        fontSize: 13, fontWeight: 700, padding: "2px 10px", borderRadius: 12,
-                        border: `1px ${supplied ? "solid #86EFAC" : "dashed #B45309"}`,
-                        background: supplied ? "#F0FDF4" : "#FFFBEB", color: supplied ? "#166534" : "#92400E",
-                      }}>{supplied ? "Given in the exam" : "Remember this one"}</span>
-                    </div>
-                    <div style={{
-                      background: category.bg, border: `1px solid ${category.color}33`, borderRadius: 8, padding: "10px 14px",
-                      marginBottom: 12, fontFamily: "'IBM Plex Mono', monospace", fontSize: 16, lineHeight: 1.5, color: category.color, fontWeight: 600,
-                      overflowWrap: "anywhere",
-                    }}>{formula.formula}</div>
-                    {supplied && (
-                      <div style={{ fontSize: 13, color: "#475569", marginBottom: 12 }}>
-                        On the official sheet: {formula.official.join("; ")}
-                      </div>
-                    )}
-
-                    <ul style={{ listStyle: "none", margin: "0 0 12px", padding: 0 }}>
-                      {formula.variables.map(variable => (
-                        <li key={variable.sym} style={{ fontSize: 14, lineHeight: 1.5, color: "#475569", marginBottom: 3 }}>
-                          <span style={{ fontWeight: 600, color: "#1E293B", fontFamily: "'IBM Plex Mono', monospace" }}>{variable.sym}</span>
-                          {": "}{variable.desc}
-                        </li>
-                      ))}
-                    </ul>
-
-                    <p style={{ fontSize: 14, lineHeight: 1.55, color: "#334155", margin: "0 0 12px" }}>
-                      <strong>Use it when:</strong> {formula.when}
-                    </p>
-
-                    {formula.trap && (
-                      <p style={{
-                        fontSize: 14, lineHeight: 1.55, color: "#92400E", background: "#FFFBEB", margin: "0 0 12px",
-                        borderRadius: 6, padding: "10px 12px", borderLeft: "3px solid #B45309",
-                      }}>
-                        <strong>Trap on the official sheet:</strong> {formula.trap}
-                      </p>
-                    )}
-
-                    <div style={{
-                      background: "#F8FAFC", borderRadius: 8, padding: "12px 14px", marginBottom: 12, border: "1px solid #E2E8F0",
-                    }}>
-                      <h4 style={{ margin: "0 0 6px", fontSize: 13, fontWeight: 700, color: "#475569" }}>Worked example</h4>
-                      <p style={{ fontSize: 14, lineHeight: 1.55, color: "#334155", margin: "0 0 6px" }}>{formula.example.problem}</p>
-                      <ol style={{ listStyle: "none", margin: "0 0 6px", padding: 0 }}>
-                        {formula.example.steps.map(step => (
-                          <li key={step.find} style={{
-                            fontSize: 14, lineHeight: 1.55, color: "#475569", fontFamily: "'IBM Plex Mono', monospace", overflowWrap: "anywhere",
-                          }}>{stepText(step)}</li>
-                        ))}
-                      </ol>
-                      <p style={{ fontSize: 15, fontWeight: 700, color: "#166534", margin: 0 }}>Answer: {formula.example.answer}</p>
-                    </div>
-
-                    <p style={{
-                      fontSize: 14, lineHeight: 1.55, color: "#0C4A6E", background: "#F0F9FF", margin: 0,
-                      borderRadius: 6, padding: "10px 12px", borderLeft: "3px solid #0369A1",
-                    }}>
-                      <strong>Common mistake:</strong> {formula.mistake}
-                    </p>
-                  </article>
-                );
-              })}
-            </div>
-          </section>
-        ))}
-
-        {filtered.length === 0 && (
-          <div style={{ textAlign: "center", padding: "40px 20px", color: "#475569" }}>
-            <Search aria-hidden="true" size={32} style={{ margin: "0 auto 12px" }} />
-            <p style={{ fontSize: 16, margin: "0 0 16px" }}>
-              {t("No formulas match. Try a shorter word or clear the filters.", "Aucune formule trouvée. Essayez un mot plus court ou effacez les filtres.")}
-            </p>
-            <button type="button" onClick={clearFilters} style={chip(true)}>{t("Clear filters", "Effacer les filtres")}</button>
-          </div>
-        )}
-
-        <p lang="en" style={{ fontSize: 14, lineHeight: 1.55, color: "#475569", margin: 0, borderTop: "1px solid #D9E3EF", paddingTop: 20 }}>
-          This is an independent study sheet. Echelon Institute is not affiliated with the Red Seal Program, any apprenticeship authority or
-          CSA. The sheet does not reproduce Canadian Electrical Code rules or tables, and the real exam refers to the code book. Official
-          sheet checked on red-seal.ca on January 1, 2027. It can change, so look at the current one before you write.
-        </p>
-      </div>
-    </div>
-  );
+  const suppliedCount = all.filter(formula => formula.official?.length).length;
+  return <ElectricianFormulaSheet
+    categories={FORMULA_309A_CATEGORIES}
+    path="/electrician-309a-formulas"
+    practice={{ href: "/electrician-309a", label: t("309A practice", "Exercices 309A") }}
+    mock={{ href: "/electrician-309a-mock", label: t("Mock exam", "Examen simulé") }}
+    title={t("Electrician 309A formula sheet", "Formules pour l'électricien 309A")}
+    intro={t(
+      `${all.length} formulas in ${FORMULA_309A_CATEGORIES.length} groups. ${suppliedCount} use the official sheet you get in the exam. The other ${all.length - suppliedCount} you need to remember.`,
+      `${all.length} formules en ${FORMULA_309A_CATEGORIES.length} groupes. ${suppliedCount} figurent sur la feuille officielle remise à l'examen. Les ${all.length - suppliedCount} autres sont à retenir. Le contenu est en anglais.`,
+    )}
+    notice={<OfficialSheet />}
+    limits="This is an independent study sheet. Echelon Institute is not affiliated with the Red Seal Program, any apprenticeship authority or CSA. The sheet does not reproduce Canadian Electrical Code rules or tables, and the real exam refers to the code book. Official sheet checked on red-seal.ca on January 1, 2027. It can change, so look at the current one before you write."
+  />;
 }

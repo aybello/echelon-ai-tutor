@@ -169,7 +169,7 @@ describe("rendered Electrician 309A formula sheet", () => {
 
   it("prints the status, working and answer on each card and states the course limits", () => {
     const html = render();
-    const supplied = formulas.filter(formula => formula.official.length > 0).length;
+    const supplied = formulas.filter(formula => formula.official!.length > 0).length;
     expect(html.match(/>Given in the exam</g)).toHaveLength(supplied);
     expect(html.match(/>Remember this one</g)).toHaveLength(formulas.length - supplied);
     expect(html.match(/Common mistake:/g)).toHaveLength(formulas.length);

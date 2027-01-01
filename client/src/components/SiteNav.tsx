@@ -18,7 +18,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { getActiveWorkspaceTab, getCourseForPath, getCourseWorkspaceTabs, getMobileWorkspaceTabs, isSharedFormulaPath, regionalWpiStudySearch } from "@/lib/courseNavigation";
 import { buildPricingHref, courseProvinceHref, signInHref } from "@shared/funnelNavigation";
 import { resolveCourseKey, type CourseEntry } from "@shared/courseRegistry";
-import { TRADES, tradeForPath, tradeOf } from "@shared/trades";
+import { tradeMenuForPath, tradeOf } from "@shared/trades";
 import { TRADE_ICONS } from "@/lib/tradeIcons";
 import { frenchCodeList, quebecCourseCodes } from "@shared/quebecCourseCodes";
 import { readUSStudyContext } from "@shared/usStudyContext";
@@ -125,7 +125,7 @@ const tabIcons = {
 /** Use the bank's own jurisdiction even when discovery left another state in the URL. */
 function stateCourseIdentity(course: CourseEntry, bank: ReturnType<typeof statePracticeBank>) {
   const label = bank?.label ?? course.displayName;
-  const state = bank?.stateName ?? (course.courseKey === "us-texas-class-d-water" ? "Texas" : undefined);
+  const state = bank?.stateName ?? (["us-texas-class-d-water", "tx-journeyman-electrician"].includes(course.courseKey) ? "Texas" : undefined);
   if (!state || !label.startsWith(state + " ")) {
     return { region: "United States", name: label, title: label };
   }
@@ -376,7 +376,8 @@ export default function SiteNav({
   const catalogue = usCatalogueDestination(currentPath, search, hostname, inventory);
   const regionalCoursesHref = catalogue?.href ?? (regionalUS ? `/us/courses${discoveryContext}` : undefined);
   const quebec = course?.examFamily === "qc-state" || (!regionalUS && (path === "/quebec" || path.startsWith("/quebec/") || new URLSearchParams(search).get("province")?.toUpperCase() === "QC"));
-  const finderHref = quebec ? "/quebec#qc-certificats" : regionalCoursesHref ?? "/#find-course";
+  // Filled in below for another US trade, whose course is not in the operator catalogue.
+  const operatorFinderHref = quebec ? "/quebec#qc-certificats" : regionalCoursesHref ?? "/#find-course";
   const showCoursesMenu = !regionalCoursesHref || quebec;
   const resourcesHref = `/us/resources${discoveryContext}`;
   const usCommunity = [
@@ -384,8 +385,11 @@ export default function SiteNav({
     { label: "Blog", href: `/us/blog${discoveryContext}` },
   ];
   // Another trade's pages keep the site's menu but drop what is only for water operators.
-  const tradeId = course ? tradeOf(course) : tradeForPath(currentPath);
-  const otherTrade = standardMenu && tradeId && tradeId !== "water" ? TRADES.find(trade => trade.id === tradeId) : undefined;
+  // On the dashboard the address names no course, so use the course that is open.
+  const tradeMenu = isEmployerRoute ? undefined : tradeMenuForPath(course?.quizPath ?? currentPath);
+  const otherTrade = tradeMenu?.us === regionalUS ? tradeMenu.trade : undefined;
+  const usTrade = regionalUS ? otherTrade : undefined;
+  const finderHref = usTrade ? onUSHost ? "/#find-course" : "/us#find-course" : operatorFinderHref;
   const aboutResource = RESOURCE_LINKS.find(item => item.href === "/about")!;
   const resourceLinks = otherTrade ? [
     ...otherTrade.links.map(link => ({ label: fr ? link.label.fr : link.label.en, href: link.href, description: fr ? link.detail.fr : link.detail.en })),
@@ -424,6 +428,7 @@ export default function SiteNav({
   const guideOnly = !course && catalogue?.guideOnly;
   const pricingLabel = t(guideOnly ? "Free guide" : "Pricing");
   const pricingHref = course ? buildPricingHref(course.courseKey, courseProvince, search)
+    : usTrade ? `${usTrade.start}#exam-pass`
     : guideOnly ? `${regionalCoursesHref}#free-study`
     : regionalCoursesHref ? `${regionalCoursesHref}#course-prices`
     : quebec ? "/quebec#qc-certificats" : "/pricing";
@@ -557,7 +562,7 @@ export default function SiteNav({
             : <a className="echelon-nav-link" href={finderHref}>{t("Find my course")}</a>}
           {standardMenu && !otherTrade && <Link href="/continuing-education" className={`echelon-nav-link${isPathActive(currentPath, "/continuing-education") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/continuing-education") ? "page" : undefined}>{t("Continuing education")}</Link>}
           {!isEmployerRoute && !otherTrade && <Link href={teamsHref} className={`echelon-nav-link${isPathActive(currentPath, "/teams") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/teams") ? "page" : undefined}>{t("Teams")}</Link>}
-          {regionalUS ? usCommunity.map(item => {
+          {usTrade ? null : regionalUS ? usCommunity.map(item => {
             const active = isPathActive(currentPath, item.href.split("?")[0]);
             return <Link key={item.label} href={item.href} className={`echelon-nav-link${active ? " is-active" : ""}`} aria-current={active ? "page" : undefined}>{t(item.label)}</Link>;
           }) : isEmployerRoute && <>

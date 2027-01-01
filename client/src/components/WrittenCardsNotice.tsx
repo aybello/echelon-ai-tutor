@@ -2,7 +2,7 @@ import SiteNav from "@/components/SiteNav";
 import { signInHref } from "@shared/funnelNavigation";
 
 /** Shown in place of the written cards when they could not be opened. */
-export default function CardsNotice({ locked, onRetry, currentPath }: { locked: boolean; onRetry: () => void; currentPath?: string }) {
+export default function WrittenCardsNotice({ locked, onRetry, currentPath }: { locked: boolean; onRetry: () => void; currentPath?: string }) {
   const notice = <div role="alert" style={{ maxWidth: 640, margin: "24px auto", padding: 20, border: "1px solid #D9E3EF", borderRadius: 14, background: "#fff", color: "#102747", fontSize: 16, lineHeight: 1.55 }}>
     <p style={{ margin: 0 }}>{locked
       ? "We could not confirm your course pass for these cards. Sign in with the email you used to buy it, then try again."

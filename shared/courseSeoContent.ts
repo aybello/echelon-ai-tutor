@@ -73,6 +73,19 @@ const examples: Readonly<Record<string, CourseSeoContent>> = {
       "It teaches the principles behind the code. It does not reproduce or drill Canadian Electrical Code rules and tables. The real exam refers to the code book, so practise finding rules and tables in your own copy as well.",
   },
 
+  // Texas skilled trades
+  "tx-journeyman-electrician": {
+    focus:
+      "Work through the 10 topics on the Texas Journeyman outline, from services and grounding to motors, pools and solar. Practice spotting which rule a question is asking about, finding it in your code book and keeping the calculation in order.",
+    question:
+      "Lights in a store draw 14 A at 120 V and stay on for ten hours a day. What is the smallest standard breaker for them?",
+    explanation:
+      "A load that runs for three hours or more is continuous, so count it at 125%. 14 × 1.25 = 17.5 A, and the next standard size is 20 A. A 15 A breaker covers the 14 A but leaves out the 125%.",
+    faqQuestion: "How do I get faster at finding rules in the code book?",
+    faqAnswer:
+      "After each question, look up the section named in the explanation before you move on. You get about two minutes a question on the NEC Knowledge part, so knowing which article to open saves the most time.",
+  },
+
   // Ontario water treatment
   "class1-water": {
     focus:

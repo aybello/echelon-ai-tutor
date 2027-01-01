@@ -47,6 +47,7 @@ import {
 import { verifySubscriptionToken } from "./subscriptionToken";
 import { getCourseByKey, getAllCourses } from "../../shared/courseRegistry";
 import type { CourseEntry } from "../../shared/courseRegistry";
+import { isElectricianCourse } from "../../shared/electricianCourses";
 import { assertLearnerStateAllowed } from "./assessmentOnlySession";
 
 // ---------------------------------------------------------------------------
@@ -305,7 +306,7 @@ export async function resolveAccessForRequest(
   if (identity.type !== "anonymous") {
     if (opts?.privilegedInteractiveAccess === true && identity.type === "oauth" && ctx.user) {
       const course = getCourseByKey(examType);
-      if (course?.isActive && course.courseKey === examType && examType !== "electrician-309a") {
+      if (course?.isActive && course.courseKey === examType && !isElectricianCourse(examType)) {
         // Only this explicit game path receives server-authenticated privileges.
         const result = await resolveAccess({ ...identity.user, role: ctx.user.role, openId: ctx.user.openId }, examType);
         return result.hasAccess;

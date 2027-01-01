@@ -107,6 +107,12 @@ const Electrician309AMockExam = lazy(() => import("./pages/Electrician309AMockEx
 const Electrician309AFlashcards = lazy(() => import("./pages/Electrician309AFlashcards"));
 const Electrician309AGames = lazy(() => import("./pages/Electrician309AGames"));
 const Formulas309A = lazy(() => import("./pages/Formulas309A"));
+// US trades: Texas Journeyman Electrician
+const TexasElectricianPractice = lazy(() => import("./pages/TexasElectricianPractice"));
+const TexasElectricianMockExam = lazy(() => import("./pages/TexasElectricianMockExam"));
+const TexasElectricianFlashcards = lazy(() => import("./pages/TexasElectricianFlashcards"));
+const TexasElectricianGames = lazy(() => import("./pages/TexasElectricianGames"));
+const TexasElectricianFormulas = lazy(() => import("./pages/TexasElectricianFormulas"));
 
 // Ontario Class mock exams
 const Class1MockExam = lazy(() => import("./pages/Class1MockExam"));
@@ -517,6 +523,11 @@ function Router() {
         <Route path={"/electrician-309a-flashcards"} component={Electrician309AFlashcards} />
         <Route path={"/electrician-309a-games"} component={Electrician309AGames} />
         <Route path={"/electrician-309a-formulas"} component={Formulas309A} />
+        <Route path={"/us/texas-electrician"} component={TexasElectricianPractice} />
+        <Route path={"/us/texas-electrician-mock"} component={TexasElectricianMockExam} />
+        <Route path={"/us/texas-electrician-flashcards"} component={TexasElectricianFlashcards} />
+        <Route path={"/us/texas-electrician-games"} component={TexasElectricianGames} />
+        <Route path={"/us/texas-electrician-formulas"} component={TexasElectricianFormulas} />
         <Route path={"/admin"} component={Admin} />
         <Route path={"/pricing"} component={Pricing} />
         <Route path={"/continuing-education-demo"} component={CeuOperatorLessonDemo} />

@@ -1,9 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
-import { getTableName, sql, type Table } from "drizzle-orm";
-import { MySqlDialect } from "drizzle-orm/mysql-core";
-import { bookmarks, examResults, flashcardProgressState, purchases, questionAttempts, questionContentSnapshots, questions } from "../drizzle/schema";
+import { bookmarks, examResults, questionAttempts, questions } from "../drizzle/schema";
 import { courseDiscovery } from "../shared/courseDiscovery";
 import {
   ELECTRICIAN_309A_MOCK_NUMBERS, ELECTRICIAN_309A_PRACTICE_NUMBERS, ELECTRICIAN_309A_TASK_COUNTS, ELECTRICIAN_309A_TASKS,
@@ -19,6 +17,7 @@ import { selectCommercialAvailability } from "./commercialAvailability";
 import { attemptCourseFilter } from "./courseActivityScope";
 import { DATA_EXPLORER_COLUMN_CLASSIFICATIONS } from "./dataExplorerColumns";
 import { getDb } from "./db";
+import { compile, electricianTestDb, type FakeDbOptions, type StoredRow, type StoredSet } from "./electricianDb.fixture";
 import { seededRandom, syntheticCards, syntheticMockPool, syntheticPracticeRows, syntheticStoredRows } from "./electrician309a.fixture";
 import { parseElectrician309aCards } from "./electrician309aCards";
 import { electrician309aPrivateSource } from "./electrician309aPrivate";
@@ -46,10 +45,7 @@ vi.mock("./stripe/paymentSchemaReadiness", () => ({ assertIndividualPaymentSchem
 vi.mock("../content/electrician-309a/release.json", async () =>
   ({ default: (await import("./electrician309a.fixture")).syntheticPackage().record }));
 
-type StoredRow = ReturnType<typeof syntheticStoredRows>[number];
-type StoredSet = "mock" | "cards";
 const COURSE = "electrician-309a";
-const dialect = new MySqlDialect();
 const sha256 = (value: string) => createHash("sha256").update(value).digest("hex");
 const pool = syntheticMockPool().questions;
 const taskOf = new Map(pool.map(row => [row.num, row.task]));
@@ -57,62 +53,10 @@ const practiceRows = syntheticPracticeRows();
 const reserved = (id: number) => id >= ELECTRICIAN_309A_MOCK_NUMBERS.first && id <= ELECTRICIAN_309A_MOCK_NUMBERS.last;
 const isPractice = (id: number) => id >= ELECTRICIAN_309A_PRACTICE_NUMBERS.first && id <= ELECTRICIAN_309A_PRACTICE_NUMBERS.last;
 
-type Filter = Parameters<MySqlDialect["sqlToQuery"]>[0];
-const compile = (filter?: Filter) => filter ? dialect.sqlToQuery(filter) : { sql: "", params: [] as unknown[] };
-/** Apply only the question-number conditions of a compiled filter. */
-function byNumber(where: ReturnType<typeof compile>) {
-  const conditions = [...where.sql.matchAll(/`questionNum` (?:(not )?in \(([^)]*)\)|= \?)/g)].map(match => {
-    const start = where.sql.slice(0, match.index).split("?").length - 1;
-    const size = match[2] ? match[2].split("?").length - 1 : 1;
-    return { not: Boolean(match[1]), ids: new Set(where.params.slice(start, start + size)) };
-  });
-  return (id: number) => conditions.every(({ not, ids }) => ids.has(id) !== not);
-}
-/** Read one learner's rows from a fake database. The real access code decides who is entitled. */
-function useDb(options: { pass?: boolean; visible?: number; attempts?: { questionId: number; times: number }[]; knownIds?: string[]; stored?: (set: StoredSet) => StoredRow[] } = {}) {
-  const inserted: { table: unknown; values: any }[] = [];
-  const filters: { table: unknown; sql: string; params: unknown[] }[] = [];
-  const answer = (source: unknown, fields: Record<string, unknown> | undefined, where: ReturnType<typeof compile>) => {
-    // Compare names: one test reloads the modules, which makes new table objects.
-    const table = [purchases, questions, questionAttempts, questionContentSnapshots, flashcardProgressState].find(known => getTableName(known) === getTableName(source as Table));
-    if (table === purchases) return options.pass ? [{
-      id: 1, email: "learner@example.test", productKey: COURSE, status: "active",
-      accessExpiresAt: new Date(Date.now() + 86_400_000), createdAt: new Date(),
-    }] : [];
-    if (table === questions) {
-      if (fields && "questionCount" in fields) return [{ bankKey: COURSE, questionCount: options.visible ?? 500 }];
-      const wanted = byNumber(where);
-      const rows = practiceRows.slice(0, options.visible ?? 500).filter(row => wanted(row.questionNum));
-      return fields && "total" in fields ? [{ total: rows.length }] : rows;
-    }
-    if (table === questionAttempts && fields && "times" in fields) {
-      return (options.attempts ?? []).map(row => ({ questionNum: row.questionId, times: row.times }));
-    }
-    if (table === questionContentSnapshots) {
-      const set = (["mock", "cards"] as const).find(name => where.params.includes(`electrician-309a-${name}`));
-      if (!set || !where.params.includes("electrician-309a-20270101-private")) return [];
-      return (options.stored ?? syntheticStoredRows)(set);
-    }
-    if (table === flashcardProgressState && options.knownIds) {
-      return [{ id: 1, email: "learner@example.test", examType: COURSE, knownIds: JSON.stringify(options.knownIds), totalCards: 200 }];
-    }
-    return [];
-  };
-  const db: any = {
-    select: (fields?: Record<string, unknown>) => ({ from: (table: unknown) => {
-      let where = compile();
-      const chain: any = { then: (resolve: (rows: unknown) => unknown, reject: (error: unknown) => unknown) =>
-        Promise.resolve().then(() => answer(table, fields, where)).then(resolve, reject) };
-      for (const step of ["innerJoin", "leftJoin", "orderBy", "groupBy", "limit", "for"]) chain[step] = () => chain;
-      chain.as = (name: string) => new Proxy({}, { get: (_target, field) => field === "getSQL" ? () => sql.raw(name) : sql.raw(`${name}.${String(field)}`) });
-      chain.where = (filter?: Filter) => { where = compile(filter); filters.push({ table, ...where }); return chain; };
-      return chain;
-    } }),
-    insert: (table: unknown) => ({ values: async (values: unknown) => { inserted.push({ table, values }); return [{ insertId: 1 }]; } }),
-    transaction: async (work: (tx: unknown) => Promise<unknown>) => work(db),
-  };
+function useDb(options: FakeDbOptions = {}) {
+  const { db, ...log } = electricianTestDb({ courseKey: COURSE, releaseKey: "electrician-309a-20270101", practiceRows, storedRows: syntheticStoredRows }, options);
   vi.mocked(getDb).mockResolvedValue(db);
-  return { inserted, filters };
+  return log;
 }
 
 const context = (learner: boolean) => ({

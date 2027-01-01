@@ -1,6 +1,7 @@
 import type { CourseSeoPage } from "./seoCatalog";
 import { WPI_OFFICIAL_SOURCES } from "./wpiContent";
 import { getCourseByKey } from "./courseRegistry";
+import { TEXAS_ELECTRICIAN } from "./texasElectricianBlueprint";
 import { shortAuthorityName } from "./usProgramSummary";
 import { getStateBySlug, type USStateConfig } from "./usExamRouting";
 
@@ -34,6 +35,13 @@ export function courseDiscovery(course: CourseSeoPage, us: boolean) {
           label: "Find your apprenticeship office",
         },
         text: "This course prepares you for the Red Seal Construction Electrician exam, known as 309A in Ontario. Your provincial or territorial apprenticeship office handles eligibility, fees and booking, and can tell you which code book edition you will use. This is an independent study course. It is not affiliated with the Red Seal Program, any apprenticeship authority or CSA.",
+      }
+    : course.courseKey === TEXAS_ELECTRICIAN.courseKey
+    ? {
+        href: "https://www.tdlr.texas.gov/electricians/apply/individuals/journeyman-electrician.htm",
+        label: "TDLR Journeyman Electrician license",
+        also: { href: TEXAS_ELECTRICIAN.sourceUrl, label: "PSI exam bulletin" },
+        text: "The Texas Department of Licensing and Regulation approves you for the exam, and PSI runs it. Check your on-the-job hours, the fees and what you may bring before you book.",
       }
     : ontario
     ? {

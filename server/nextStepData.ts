@@ -11,6 +11,8 @@ import { normalizeWpiClass4Module, WPI_CLASS4_BANK } from "./mockBlueprint";
 import { readPracticeReviewCounts } from "./practiceReviewEligibility";
 import type { getDb } from "./db";
 import { ELECTRICIAN_309A_MOCK_NUMBERS, ELECTRICIAN_309A_TASKS } from "../shared/electrician309aBlueprint";
+import { TEXAS_ELECTRICIAN, TEXAS_ELECTRICIAN_MOCK_NUMBERS } from "../shared/texasElectricianBlueprint";
+import { texasElectricianMockPool } from "./texasElectrician";
 import type { NextStepInput } from "../shared/nextStep";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -88,6 +90,26 @@ export async function gatherNextStepInput(
       .groupBy(questionAttempts.topic);
     for (const r of mockRows) {
       const name = ELECTRICIAN_309A_TASKS.find(task => task.title === r.topic)?.module;
+      if (!name) continue;
+      const entry = merged.get(name) ?? { attempts: 0, correct: 0 };
+      entry.attempts += Number(r.attempts); entry.correct += Number(r.correct ?? 0);
+      merged.set(name, entry);
+    }
+  }
+  // A Texas electrician mock also uses only reserved questions. Each question number belongs to one area.
+  if (course.courseKey === TEXAS_ELECTRICIAN.courseKey) {
+    const mockRows = await db.select({
+      questionId: questionAttempts.questionId,
+      attempts: sql<number>`COUNT(*)`,
+      correct: sql<number>`SUM(CASE WHEN ${questionAttempts.correct} = 'yes' THEN 1 ELSE 0 END)`,
+    }).from(questionAttempts)
+      .where(and(identityWhere, attemptCourseFilter(course.courseKey), eq(questionAttempts.quizMode, "mock"),
+        between(questionAttempts.questionId, TEXAS_ELECTRICIAN_MOCK_NUMBERS.first, TEXAS_ELECTRICIAN_MOCK_NUMBERS.last)))
+      .groupBy(questionAttempts.questionId);
+    const pool = mockRows.length ? await texasElectricianMockPool() : null;
+    const areas = new Map(pool?.questions.map(question => [question.id, question.module]));
+    for (const r of mockRows) {
+      const name = areas.get(r.questionId);
       if (!name) continue;
       const entry = merged.get(name) ?? { attempts: 0, correct: 0 };
       entry.attempts += Number(r.attempts); entry.correct += Number(r.correct ?? 0);

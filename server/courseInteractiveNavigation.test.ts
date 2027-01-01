@@ -81,7 +81,7 @@ describe("course-specific interactive navigation", () => {
       expect(examType, course.quizPath).toBeTruthy();
       expect(resolveCourseKey(examType!)?.courseKey, course.quizPath).toBe(course.courseKey);
       const href = getCourseInteractiveHref(examType, "");
-      if (course.courseKey === "electrician-309a") {
+      if (["electrician-309a", "tx-journeyman-electrician"].includes(course.courseKey)) {
         expect(href).toBeUndefined();
         continue;
       }

@@ -7,6 +7,12 @@ import { courseDiscovery } from "../shared/courseDiscovery";
 import {
   ELECTRICIAN_309A_EXAM_FACTS, ELECTRICIAN_309A_EXAM_SECTIONS, ELECTRICIAN_309A_EXAM_SOURCE, ELECTRICIAN_309A_FAQ, ELECTRICIAN_309A_FREE_TOOLS,
 } from "../shared/electrician309aPage";
+import {
+  TEXAS_ELECTRICIAN_EXAM_PARTS, TEXAS_ELECTRICIAN_EXAM_SECTIONS, TEXAS_ELECTRICIAN_EXAM_SOURCE, TEXAS_ELECTRICIAN_FAQ, TEXAS_ELECTRICIAN_FREE_TOOLS,
+  TEXAS_ELECTRICIAN_LIMITS, TEXAS_ELECTRICIAN_PASS_RATE,
+} from "../shared/texasElectricianPage";
+import { ELECTRICIAN_309A } from "../shared/electrician309aBlueprint";
+import { TEXAS_ELECTRICIAN, TEXAS_ELECTRICIAN_PARTS } from "../shared/texasElectricianBlueprint";
 import { buildPricingHref } from "../shared/funnelNavigation";
 import { usJournal } from "../shared/operatorJournal";
 import { blogPosting } from "../shared/blogPosting";
@@ -228,6 +234,12 @@ function buildPricingJsonLd(): string {
 const PRICE_309A = formatCad(INDIVIDUAL_PRICES_CAD["electrician-309a"]);
 const LIMITS_309A = "This is an independent study course. It is not affiliated with the Red Seal Program, any apprenticeship authority or CSA. It teaches code principles but does not reproduce or drill Canadian Electrical Code rules and tables. The real exam refers to the code book, so study your own copy as well.";
 
+const TEXAS_ELECTRICIAN_PRODUCT = getReleasedUSProduct(TEXAS_ELECTRICIAN.courseKey)!;
+const TEXAS_ELECTRICIAN_PRICE = formatProductPrice(TEXAS_ELECTRICIAN_PRODUCT);
+const TEXAS_ELECTRICIAN_PATH = getCourseByKey(TEXAS_ELECTRICIAN.courseKey)!.quizPath;
+const TEXAS_ELECTRICIAN_PASS_LINE = `a course pass: ${TEXAS_ELECTRICIAN_PRICE} for 12 months, in one payment. <a href="${SITE_ORIGINS.US}${TEXAS_ELECTRICIAN_PATH}">Try 15 practice questions free</a> first.`;
+const texasPart = (part: (typeof TEXAS_ELECTRICIAN_PARTS)["knowledge" | "calculations"]) => `${part.name}: ${part.questions} questions in ${part.minutes} minutes`;
+
 /** All static public page metadata */
 const BASE_STATIC_PAGE_META: PageMeta[] = [
   {
@@ -321,6 +333,65 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <h2>Formulas for the Exam</h2>
       <p>Review Ohm's law, power, power factor, three-phase line and phase values, transformer ratios, motor speed and voltage drop. The sheet separates the formulas the Red Seal exam supplies from the ones to learn.</p>
       <p><a href="${SITE_URL}/electrician-309a">Practise 15 questions free</a>.</p>
+    `,
+  },
+  {
+    path: TEXAS_ELECTRICIAN_PATH, usOnly: true,
+    title: "Texas Journeyman Electrician Practice Questions | Echelon Institute",
+    description: `Practice for the Texas Journeyman Electrician exam on the 2026 code. Try 15 questions free, then get 500 practice questions, two timed mock exams and flashcards for ${TEXAS_ELECTRICIAN_PRICE}.`,
+    h1: "Texas Journeyman Electrician Practice Questions",
+    changefreq: "weekly",
+    priority: "0.9",
+    bodyHtml: `
+      <h2>Start With 15 Free Questions</h2>
+      <p>Try 15 practice questions, 10 AI Tutor messages, the study notes and the formula sheet with no account or credit card.</p>
+      <h2>What the Pass Adds</h2>
+      <p>${TEXAS_ELECTRICIAN_PRICE} for 12 months, in one payment, for one learner. It adds the rest of the 500 practice questions, timed mock exams for both parts, written flashcards and games.</p>
+      <h2>What This Course Does Not Cover</h2>
+      <p>${escapeHtml(TEXAS_ELECTRICIAN_LIMITS)}</p>
+      <p><a href="${SITE_ORIGINS.US}/courses/${TEXAS_ELECTRICIAN.courseKey}">See the full course page</a>.</p>
+    `,
+  },
+  {
+    path: `${TEXAS_ELECTRICIAN_PATH}-mock`, usOnly: true,
+    title: "Texas Journeyman Electrician Mock Exams | Echelon Institute",
+    description: "Timed mock exams for both parts of the Texas Journeyman Electrician exam, NEC Knowledge and Calculations, matched to the published question counts.",
+    h1: "Texas Journeyman Electrician Mock Exams",
+    changefreq: "weekly",
+    priority: "0.8",
+    bodyHtml: `
+      <h2>Two Parts, Two Clocks</h2>
+      <p>${texasPart(TEXAS_ELECTRICIAN_PARTS.knowledge)}. ${texasPart(TEXAS_ELECTRICIAN_PARTS.calculations)}. You need ${TEXAS_ELECTRICIAN.passMarkPercent}% on each part, so each one has its own mock exam, timer and score.</p>
+      <p>As on the real exam, a few questions in each part are not scored. Results show a score for each topic on the outline.</p>
+      <h2>Included With the Course Pass</h2>
+      <p>The mock exams need ${TEXAS_ELECTRICIAN_PASS_LINE}</p>
+    `,
+  },
+  {
+    path: `${TEXAS_ELECTRICIAN_PATH}-flashcards`, usOnly: true,
+    title: "Texas Journeyman Electrician Flashcards | Echelon Institute",
+    description: "Written flashcards for the Texas Journeyman Electrician exam, organized by the 10 topics on the outline. Included with the course pass.",
+    h1: "Texas Journeyman Electrician Flashcards",
+    changefreq: "weekly",
+    priority: "0.8",
+    bodyHtml: `
+      <h2>Review Each Topic on the Outline</h2>
+      <p>Review services, feeders, branch circuits, wiring methods, equipment, motors, special occupancies and renewable energy with short written cards. Each card names the code section to look up.</p>
+      <h2>Included With the Course Pass</h2>
+      <p>Flashcards need ${TEXAS_ELECTRICIAN_PASS_LINE}</p>
+    `,
+  },
+  {
+    path: `${TEXAS_ELECTRICIAN_PATH}-formulas`, usOnly: true,
+    title: "Texas Journeyman Electrician Formula Sheet | Echelon Institute",
+    description: "Free formula sheet for the Texas Journeyman Electrician Calculations exam: dwelling loads, voltage drop, motors, box fill, conduit fill and transformers.",
+    h1: "Texas Journeyman Electrician Formula Sheet",
+    changefreq: "monthly",
+    priority: "0.7",
+    bodyHtml: `
+      <h2>Formulas for the Calculations Exam</h2>
+      <p>Review power, three-phase, dwelling loads, voltage drop, conductor sizing, motors, transformers, box fill and raceway fill, each with a worked example. The sheet names the code section or table to open for the values you look up.</p>
+      <p><a href="${SITE_ORIGINS.US}${TEXAS_ELECTRICIAN_PATH}">Practice 15 questions free</a>.</p>
     `,
   },
   {
@@ -842,6 +913,22 @@ function electrician309aPageHtml(): string {
       <p>${escapeHtml(item.answer)}</p>`).join("")}`;
 }
 
+/** The same exam facts, free tools and answers the app shows on the Texas electrician page. */
+function texasElectricianPageHtml(): string {
+  return `<h2>The Exam at a Glance</h2>
+      <ul>${TEXAS_ELECTRICIAN_EXAM_PARTS.map(part => `<li>${escapeHtml(part.name)}: ${part.facts.map(fact => `${escapeHtml(fact.value)} ${escapeHtml(fact.label)}`).join(", ")}</li>`).join("")}</ul>
+      <p>${escapeHtml(TEXAS_ELECTRICIAN_PASS_RATE.text)} <a href="${TEXAS_ELECTRICIAN_PASS_RATE.href}">See the TDLR figures</a>.</p>
+      <h2>Where the Questions Come From</h2>
+      <ul>${TEXAS_ELECTRICIAN_EXAM_SECTIONS.map(section => `<li>${escapeHtml(section.name)}: ${section.questions} scored questions. ${escapeHtml(section.covers)}.</li>`).join("")}</ul>
+      <p>Source: <a href="${TEXAS_ELECTRICIAN_EXAM_SOURCE.href}">${escapeHtml(TEXAS_ELECTRICIAN_EXAM_SOURCE.label)}</a>, checked January 2027.</p>
+      <h2>Free to Use Now</h2>
+      <ul>${TEXAS_ELECTRICIAN_FREE_TOOLS.map(tool => `<li><a href="${SITE_ORIGINS.US}${escapeHtml(tool.href)}">${escapeHtml(tool.label)}</a>. ${escapeHtml(tool.text)}</li>`).join("")}</ul>
+      ${TEXAS_ELECTRICIAN_FAQ.map(item => `<h2>${escapeHtml(item.question)}</h2>
+      <p>${escapeHtml(item.answer)}</p>`).join("")}
+      <h2>What This Course Does Not Cover</h2>
+      <p>${escapeHtml(TEXAS_ELECTRICIAN_LIMITS)}</p>`;
+}
+
 function buildCoursePageMeta(course: CourseSeoPage, usOffer?: EchelonProduct): PageMeta {
   const cents = usOffer ? productUnitAmountCents(usOffer) : course.priceCAD;
   const currency = usOffer ? "USD" : courseCurrencyCode(course);
@@ -894,7 +981,7 @@ function buildCoursePageMeta(course: CourseSeoPage, usOffer?: EchelonProduct): P
       <p>${escapeHtml(example.explanation)}</p>
       <h2>${escapeHtml(example.faqQuestion)}</h2>
       <p>${escapeHtml(example.faqAnswer)}</p>` : ""}
-      ${course.courseKey === "electrician-309a" ? electrician309aPageHtml() : ""}
+      ${course.courseKey === ELECTRICIAN_309A.courseKey ? electrician309aPageHtml() : course.courseKey === TEXAS_ELECTRICIAN.courseKey ? texasElectricianPageHtml() : ""}
       <h2>What Is Included</h2>
       <p>Start with a free 15-question preview. ${fullBank}Full access includes course-specific practice, explanations, weak-topic tracking, a timed mock exam, study tools, and AI-supported explanations.</p>
       <h2>Individual Exam Pass</h2>
@@ -1456,8 +1543,9 @@ export function registerPageSsrRoutes(
   // because browsers remember a permanent redirect. Campaign details continue to the course page.
   app.get("/electrician", (req: Request, res: Response) => {
     const query = req.originalUrl.includes("?") ? req.originalUrl.slice(req.originalUrl.indexOf("?")) : "";
-    const site = siteForHostname(publicDocumentHost(req))?.region === "US" ? SITE_ORIGINS.CA : "";
-    res.set("Cache-Control", "no-store").redirect(302, `${site}/courses/electrician-309a${query}`);
+    // Each site has its own electrician course.
+    const courseKey = siteForHostname(publicDocumentHost(req))?.region === "US" ? TEXAS_ELECTRICIAN.courseKey : ELECTRICIAN_309A.courseKey;
+    res.set("Cache-Control", "no-store").redirect(302, `/courses/${courseKey}${query}`);
   });
 
   // A course replaced by separate courses sends its old sales page to the new list.

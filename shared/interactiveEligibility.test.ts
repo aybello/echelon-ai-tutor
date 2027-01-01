@@ -14,7 +14,7 @@ describe("trusted interactive course eligibility", () => {
 
   it("preserves the exact canonical cohort without loading independent-bank labels at runtime", () => {
     const expected = getAllCourses()
-      .filter(course => course.isActive && course.courseKey !== "electrician-309a" &&
+      .filter(course => course.isActive && !["electrician-309a", "tx-journeyman-electrician"].includes(course.courseKey) &&
         !statePracticeBank(course.courseKey) && !standaloneKeys.includes(course.courseKey) &&
         course.courseKey !== "limited-surface-water")
       .map(course => course.courseKey)

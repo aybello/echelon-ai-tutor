@@ -129,9 +129,9 @@ describe("HomepageCourseDiscovery actual render", () => {
         expect(await page.getByRole("link", { name: /Electrician/ }).count()).toBe(1);
         expect(await page.getByRole("link", { name: /Electrician.*Red Seal.*Across Canada/ }).getAttribute("href")).toBe("/electrician-309a");
         expect(await page.getByRole("link", { name: /Machinist.*429A.*Free/ }).getAttribute("href")).toBe("/machinist-429a");
-        expect(await page.locator(".homepage-course-discovery__trade").count()).toBe(2);
+        expect(await canada.locator(".homepage-course-discovery__trade").count()).toBe(2);
         const provinceTop = (await page.getByLabel("1. Province").boundingBox())!.y;
-        for (const link of await page.locator(".homepage-course-discovery__trade").all()) {
+        for (const link of await canada.locator(".homepage-course-discovery__trade").all()) {
           expect((await link.boundingBox())!.y).toBeLessThan(provinceTop);
         }
         expect((await page.locator(".homepage-course-discovery__trade").allTextContents()).join(' ')).not.toMatch(/games/i);
@@ -162,6 +162,8 @@ describe("HomepageCourseDiscovery actual render", () => {
       expect(await us.isVisible()).toBe(true);
       expect(await us.getAttribute("id")).toBe(await usTab.getAttribute("aria-controls"));
       expect(await us.getByRole("combobox").count()).toBe(3);
+      expect(await us.getByRole("link", { name: /Electrician.*Texas.*Journeyman/ }).getAttribute("href")).toBe("/courses/tx-journeyman-electrician");
+      expect(await us.locator(".homepage-course-discovery__trade").count()).toBe(1);
       expect(await us.getByLabel("1. State").isEnabled()).toBe(true);
       expect(await us.getByLabel("2. System").isDisabled()).toBe(true);
       expect(await us.getByLabel("3. Level").isDisabled()).toBe(true);

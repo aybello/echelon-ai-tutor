@@ -182,6 +182,26 @@ const REGISTRY: CourseEntry[] = [
     aliases: ["electrician-309a-demo"],
     isActive: true,
   },
+  // ── Texas Skilled Trades ──────────────────────────────────────────────────
+  {
+    courseKey: "tx-journeyman-electrician",
+    displayName: "Texas Journeyman Electrician",
+    shortName: "Texas Journeyman",
+    provinceOrRegion: "united-states",
+    examFamily: "us-state",
+    track: "construction-electrician",
+    classLevel: 0,
+    quizPath: "/us/texas-electrician",
+    mockExamPath: "/us/texas-electrician-mock",
+    flashcardPath: "/us/texas-electrician-flashcards",
+    formulaPath: "/us/texas-electrician-formulas",
+    productKey: "tx-journeyman-electrician",
+    subscriptionTier: "all-access",
+    questionBankKey: "tx-journeyman-electrician",
+    teamAssignable: false,
+    aliases: [],
+    isActive: true,
+  },
   // ── Ontario OIT ──────────────────────────────────────────────────────────
   {
     courseKey: "oit",

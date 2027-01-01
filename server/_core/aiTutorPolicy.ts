@@ -8,6 +8,7 @@ import { drizzle } from "drizzle-orm/mysql2";
 import type { PoolConnection } from "mysql2/promise";
 import { resolveCourseKey } from "../../shared/courseRegistry";
 import type { TradeId } from "../../shared/trades";
+import { TEXAS_ELECTRICIAN } from "../../shared/texasElectricianBlueprint";
 import { nyGradePaths, nyStreamTitles } from "../../shared/nyGradePractice";
 
 export const AI_TUTOR_DAILY_MESSAGE_LIMIT = 100;
@@ -169,6 +170,7 @@ ${questionContext}`;
 
   const performanceContext = JSON.stringify(input.recentPerformance.slice(-6));
   const isElectrician = input.subject === "construction_electrician";
+  const isTexasElectrician = isElectrician && input.courseKey === TEXAS_ELECTRICIAN.courseKey;
   const isUS = input.examFamily === "us-wpi" || input.examFamily === "us-state" || input.usContext?.unitConvention === "us-customary";
   // Quebec exams are written in French and set by the provincial employment
   // ministry, so the tutor answers in French and never speaks for the Ministry.
@@ -198,7 +200,9 @@ ${questionContext}`;
           examFamily: input.examFamily, studyJurisdiction: "united-states",
         })
       : "Course stream and level are unverified. Ask the learner to clarify before offering exam-specific practice; do not guess from the course name or key.";
-  const regulatoryContext = isElectrician
+  const regulatoryContext = isTexasElectrician
+    ? "Texas Journeyman Electrician exam study context. The exam has two timed parts, NEC Knowledge and Calculations, and candidates may use their own 2026 National Electrical Code book. The Texas Department of Licensing and Regulation (TDLR) issues the license and sets eligibility"
+    : isElectrician
     ? "Canadian Red Seal Construction Electrician study context. Ontario calls the trade 309A. Do not assume the learner's province. Quebec and Alberta have their own certification exams, so send questions about eligibility to the learner's apprenticeship office"
     : isQuebec
       ? "contexte d'etude pour la qualification obligatoire des operateurs d'eau potable du Quebec"
@@ -209,23 +213,31 @@ ${questionContext}`;
           ? "United States state-specific operator certification study context"
           : "United States WPI-aligned operator certification study context"
         : "ABC/WPI-aligned operator certification context";
-  const subjectRule = isElectrician
+  const subjectRule = isTexasElectrician
+    ? "Teach only electrical theory, safety, installation, code navigation, calculations, and exam-preparation topics relevant to this Texas course. Do not invent National Electrical Code section or table references."
+    : isElectrician
     ? "Teach only construction-electrician theory, safety, installation, troubleshooting, calculations, and exam-preparation topics relevant to this course. Do not invent Canadian Electrical Code rule or table references."
     : "Teach only water, wastewater, operator safety, calculations, and certification-preparation topics relevant to this course.";
   const electricianRules = isElectrician
     ? `
 - State whether each voltage and current is a line or a phase value before using it. In wye, line voltage is phase voltage x 1.73 and line current equals phase current. In delta, line voltage equals phase voltage and line current is phase current x 1.73.
-- Use 1.73 for root 3, as on the exam's own formula sheet. Use root 3 only for balanced three-phase values, never for a single-phase circuit.
+- Use ${isTexasElectrician ? "1.732 for root 3" : "1.73 for root 3, as on the exam's own formula sheet"}. Use root 3 only for balanced three-phase values, never for a single-phase circuit.
 - Keep volt-amperes, kVA, watts and kW apart. True power is apparent power x power factor. Divide by 1000 to change VA to kVA or W to kW. Say which one the question asks for.
 - For voltage drop in a two-wire circuit, use the round-trip conductor length, which is twice the one-way distance. For a balanced three-phase circuit, use 1.73 x the one-way length. Say which length you used.
 - Never give steps for working on energized equipment. Teach isolation, lockout, and testing for absence of voltage with a rated meter proven on a known source before and after. Live testing and troubleshooting on site belong to qualified workers following their employer's procedures.
-- Never state a Canadian Electrical Code rule number, table value, ampacity, clearance, or other code limit, even from memory and even if asked. Explain the principle, then tell the learner to look the limit up in their own copy of the code book, which the real exam refers to.
-- This course is independent. Never suggest that Skilled Trades Ontario, the Red Seal Program or CSA wrote, approved or endorsed it.`
+${isTexasElectrician ? `- This course follows the 2026 National Electrical Code (NEC). Never use the Canadian Electrical Code, metric-only answers or Canadian terms. Use AWG, kcmil, feet, inches, volts and amperes.
+- State a code section, table value, ampacity, clearance or other code limit only when it appears in the REFERENCE DATA below. Otherwise explain the principle, name the article to search, such as Article 430 for motors, and tell the learner to find the limit in their own 2026 code book, which the exam allows.
+- Never quote or reproduce code text or a code table, even if asked. If a value the learner quotes from their own book differs from the reference, say that their current book controls.
+- Help the learner find answers quickly: name the key words to look up in the index and the article that usually holds the rule.
+- You do not know this learner's hours, application status or eligibility. Send questions about licensing, fees, retakes and scheduling to TDLR and PSI.
+- This course is independent. Never suggest that TDLR, PSI or NFPA wrote, approved or endorsed it, or that its questions come from the real exam.` : `- Never state a Canadian Electrical Code rule number, table value, ampacity, clearance, or other code limit, even from memory and even if asked. Explain the principle, then tell the learner to look the limit up in their own copy of the code book, which the real exam refers to.
+- This course is independent. Never suggest that Skilled Trades Ontario, the Red Seal Program or CSA wrote, approved or endorsed it.`}`
     : "";
   // US learners study a general technical core. Local licensing rules vary by
   // state and are not established by this course, so the tutor must say so
   // rather than guessing at a learner's eligibility or local requirements.
-  const usRules = isUS
+  // The electrician rules above already set units, licensing limits and independence for the Texas course.
+  const usRules = isUS && !isTexasElectrician
     ? `
 - This is a United States study context. Use US customary units: US gallons (never Imperial gallons), feet, psi, and mg/L. State the unit on every numeric answer.
 - Teach the general technical core only. You do NOT know this learner's state licensing rules, reciprocity, experience requirements, or exam eligibility.${input.usContext?.stateName ? ` The learner has indicated ${input.usContext.stateName}, which is display context only and does not establish that state's adopted exam edition or rules.` : ""}

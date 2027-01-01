@@ -8,6 +8,7 @@ import { isInternalBuyerEmail } from "../shared/revenueReporting";
 import { interactiveModeSchema, type InteractiveSessionResponse } from "../shared/interactiveSessions";
 import { gameActivityInputSchema, type GameActivitySummary } from "../shared/gameAnalytics";
 import { getCourseByKey } from "../shared/courseRegistry";
+import { isElectricianCourse } from "../shared/electricianCourses";
 import { persistAnalyticsEvent } from "./analytics";
 import { getDb } from "./db";
 
@@ -40,7 +41,7 @@ export function verifyGameCapability(token: string, ctx: TrpcContext, visitorId:
     const cap = capabilitySchema.parse(JSON.parse(Buffer.from(body, "base64url").toString("utf8")));
     const course = getCourseByKey(cap.course);
     const identity = gameIdentity(ctx, visitorId);
-    if (cap.expires < Date.now() || !course?.isActive || course.courseKey === "electrician-309a" || cap.player !== identity?.player || cap.kind !== identity.kind) return null;
+    if (cap.expires < Date.now() || !course?.isActive || isElectricianCourse(course.courseKey) || cap.player !== identity?.player || cap.kind !== identity.kind) return null;
     return cap;
   } catch { return null; }
 }

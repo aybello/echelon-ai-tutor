@@ -1,0 +1,41 @@
+{
+ "releaseKey": "tx-journeyman-electrician-20270101",
+ "reviewAttribution": "owner-authorized-ai-reviewed:2027-01-01",
+ "moduleTargets": {
+  "Definitions, theory, plans": 5,
+  "Services, service equipment, separately derived systems": 10,
+  "Feeders": 6,
+  "Branch circuits and conductors": 14,
+  "Wiring methods and materials": 12,
+  "Equipment and devices": 12,
+  "Motors and generators": 7,
+  "Control devices and disconnecting means": 2,
+  "Special occupancies, equipment, conditions": 9,
+  "Renewable energy": 3
+ },
+ "practice": {
+  "file": "practice-500.json",
+  "count": 500,
+  "sha256": "2e3510cdea9b2b72dd086911f57688eb1c5f68d0d011ef4b0998564269996466"
+ },
+ "mock": {
+  "file": "mock-255.json",
+  "count": 255,
+  "version": "tx-electrician-mock-20270101",
+  "neverTogether": [
+   [
+    90086,
+    90096
+   ]
+  ],
+  "sha256": "3b367c576083443d9b1bc43eb10ce1f5492c35657b7583c72cff5357e1ae8d4f",
+  "rowsSha256": "176c527f72c5812cac3869688e2f6ea37083e8e2266be16198e1c1803639b379"
+ },
+ "cards": {
+  "file": "cards-180.json",
+  "count": 180,
+  "sha256": "5c4c71e8e513c4a4aa187c99b29254724f97cf05393cc9814bc38a5b46967b7b",
+  "rowsSha256": "5827d5cf0d13e63a7a5bb6959091edbe3221633eb41e96035888b99d4c28961b"
+ },
+ "packageSha256": "ac75125fe252afd7deb8e404c97d579397d128388454e45830507d5fd8546e03"
+}

@@ -151,6 +151,7 @@ const EXAM_TYPE_LABELS: Record<string, string> = {
   wqa: "WQA",
   // Ontario skilled trades
   "electrician-309a": "Red Seal Electrician (309A)",
+  "tx-journeyman-electrician": "Texas Journeyman Electrician",
   // WPI Water Treatment
   "wpi-class1-water": "WPI Class I Water",
   "wpi-class2-water": "WPI Class II Water",
@@ -198,6 +199,7 @@ const EXAM_TYPE_COLORS: Record<string, { bg: string; color: string }> = {
   class1: { bg: "#F1F5F9", color: "#475569" },
   wqa: { bg: "#EDE9FE", color: "#6D28D9" },
   "electrician-309a": { bg: "#FEF3C7", color: "#92400E" },
+  "tx-journeyman-electrician": { bg: "#FFEDD5", color: "#9A3412" },
   "wpi-class1-water": { bg: "#FEF9C3", color: "#A16207" },
   "wpi-class2-water": { bg: "#FEF9C3", color: "#A16207" },
   "wpi-class3-water": { bg: "#FEF9C3", color: "#A16207" },

@@ -1,5 +1,5 @@
 import { getCourseByKey } from "./courseRegistry";
-import { US_STATE_PRODUCTS } from "./products";
+import { US_STATE_PRODUCTS, US_TRADE_PRODUCTS } from "./products";
 
 /** Owner-authorized December 11 release. New banks require a separate explicit addition. */
 export const US_COMMERCIAL_RELEASE_KEYS = [
@@ -100,10 +100,15 @@ export const REPLACED_US_COURSES: Readonly<Record<string, { page: string; course
     courses: ["fl-wastewater-treatment-d", "fl-wastewater-treatment-c", "fl-wastewater-treatment-b", "fl-wastewater-treatment-a"],
   },
 };
-const released = new Set<string>(US_COMMERCIAL_RELEASE_KEYS);
+/**
+ * Trades other than water. They are kept apart from the operator list above, because that
+ * list also fills the operator catalogue, where an electrician course does not belong.
+ */
+export const US_TRADE_RELEASE_KEYS: readonly string[] = US_TRADE_PRODUCTS.map(product => product.key);
+const released = new Set<string>([...US_COMMERCIAL_RELEASE_KEYS, ...US_TRADE_RELEASE_KEYS]);
 
 /** Presentation eligibility only. Checkout separately rechecks live bank inventory. */
 export function getReleasedUSProduct(key: string) {
   if (!released.has(key) || !getCourseByKey(key)?.isActive) return undefined;
-  return US_STATE_PRODUCTS.find(product => product.key === key && product.currency === "usd" && (product.priceUSD ?? 0) > 0);
+  return [...US_STATE_PRODUCTS, ...US_TRADE_PRODUCTS].find(product => product.key === key && product.currency === "usd" && (product.priceUSD ?? 0) > 0);
 }

@@ -199,7 +199,7 @@ function TutorDrawer({ question, userAnswer, history, patternMode, onClose, exam
       });
     } else {
       const studyLocale = readTutorStudyLocale(examType, typeof window === 'undefined' ? '' : window.location.search);
-      initMsg = examType === 'electrician-309a' ? t('tutor.intro.electrician309a') : t('tutor.intro.operator', { region: t(studyLocale.usCountry === 'US' ? 'tutor.region.us' : 'tutor.region.canadian') });
+      initMsg = examType === 'electrician-309a' ? t('tutor.intro.electrician309a') : examType === 'tx-journeyman-electrician' ? t('tutor.intro.texasElectrician') : t('tutor.intro.operator', { region: t(studyLocale.usCountry === 'US' ? 'tutor.region.us' : 'tutor.region.canadian') });
     }
     setMessages([{ role: 'assistant', content: initMsg }]);
   }, []);

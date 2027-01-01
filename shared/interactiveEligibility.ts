@@ -1,3 +1,4 @@
+import { isElectricianCourse } from "./electricianCourses";
 import { getAllActiveCourseKeys, getCourseByKey, wastewaterStreamForProduct } from "./courseRegistry";
 
 /** Independent state SQL question banks have no trusted interactive game release. */
@@ -10,7 +11,7 @@ export function isInteractiveCourseEligible(courseKey: string): boolean {
     course?.examFamily === "qc-state" ||
     // Ontario Limited System Surface Water has no reviewed interactive game release yet.
     courseKey === "limited-surface-water";
-  return !!course?.isActive && courseKey !== "electrician-309a" && !independentStateBank;
+  return !!course?.isActive && !isElectricianCourse(courseKey) && !independentStateBank;
 }
 
 /** The same canonical cohort must be compiled and validated at runtime. */

@@ -16,6 +16,7 @@ import { QUEBEC_PRACTICE_BANKS } from "./quebecBanks";
 
 import { isNovaScotiaCourseSupported } from "./novaScotiaPreparation";
 import { US_STATE_PRACTICE_BANKS } from "./pennsylvaniaBanks";
+import { TEXAS_ELECTRICIAN, TEXAS_ELECTRICIAN_MOCK_POOL_SIZE } from "./texasElectricianBlueprint";
 import { tradeForCourse } from "./trades";
 import { wastewaterPassName, wastewaterPaths, wastewaterProductKey, wastewaterStreams, wastewaterStudyHref } from "./wastewaterPaths";
 import { US_SHARED_WPI_PRICES, US_STATE_USD_TIERS, usStateUsdPriceCents } from "./usStatePricing";
@@ -506,6 +507,21 @@ export const US_STATE_PRODUCTS: EchelonProduct[] = US_STATE_PRACTICE_BANKS.map((
   } satisfies EchelonProduct;
 });
 
+// ── US trades other than water (USD) ──────────────────────────────────────────
+// One product for each course. Owner set the Texas electrician price on January 1, 2027.
+export const US_TRADE_PRODUCTS: EchelonProduct[] = [
+  {
+    key: TEXAS_ELECTRICIAN.courseKey,
+    shortName: "Texas Journeyman",
+    name: "Texas Journeyman Electrician Pass",
+    description: `12 months of independent prep for both parts of the Texas Journeyman Electrician exam, written for the ${TEXAS_ELECTRICIAN.codeEdition} code. Practice questions with explanations, timed mock exams from ${TEXAS_ELECTRICIAN_MOCK_POOL_SIZE} separate questions, flashcards, games and AI Tutor. Not affiliated with TDLR, PSI or NFPA. The code book is not included.`,
+    currency: "usd",
+    priceUSD: 9900,
+    priceCAD: 9900, // defensive mirror; sale currency is USD
+    examTypes: [TEXAS_ELECTRICIAN.courseKey],
+  },
+];
+
 // ── US individual "certification path" bundles (USD) ──────────────────────────
 //
 // Where a state publishes a true level ladder, an operator can buy the whole
@@ -595,6 +611,7 @@ export function getProductByKey(key: string): EchelonProduct | EchelonBundle | u
     INDIVIDUAL_PRODUCTS.find(p => p.key === key) ??
     US_WASTEWATER_PRODUCTS.find(p => p.key === key) ??
     US_STATE_PRODUCTS.find(p => p.key === key) ??
+    US_TRADE_PRODUCTS.find(p => p.key === key) ??
     US_STATE_BUNDLES.find(b => b.key === key) ??
     BUNDLES.find(b => b.key === key)
   );
@@ -617,7 +634,7 @@ export function formatPriceCAD(cents: number): string {
 // US state banks are included so checkout validation and entitlement resolve,
 // but they remain gated by the commercial release allowlist (unpurchasable
 // until explicitly released).
-export const ALL_PRODUCTS = [...INDIVIDUAL_PRODUCTS, ...US_STATE_PRODUCTS, ...US_WASTEWATER_PRODUCTS];
+export const ALL_PRODUCTS = [...INDIVIDUAL_PRODUCTS, ...US_STATE_PRODUCTS, ...US_WASTEWATER_PRODUCTS, ...US_TRADE_PRODUCTS];
 
 /** Every currently supported individual course, deduplicated. */
 export const ALL_INDIVIDUAL_EXAM_TYPES = Array.from(
@@ -662,6 +679,7 @@ export const PRODUCT_STUDY_PATHS: Record<string, ProductStudyPaths> = {
   "class1-water-dist":      { quizPath: "/class1-water-dist",         mockPath: "/class1-water-dist-mock" },
   "limited-surface-water":  { quizPath: "/limited-surface-water",     mockPath: "/limited-surface-water-mock" },
   "electrician-309a":       { quizPath: "/electrician-309a",          mockPath: "/electrician-309a-mock" },
+  "tx-journeyman-electrician": { quizPath: "/us/texas-electrician",   mockPath: "/us/texas-electrician-mock" },
   "class2-water-dist":      { quizPath: "/class2-water-dist",         mockPath: "/class2-water-dist-mock" },
   "class3-water-dist":      { quizPath: "/class3-water-dist",         mockPath: "/class3-water-dist-mock" },
   "class4-water-dist":      { quizPath: "/class4-water-dist",         mockPath: "/class4-water-dist-mock" },

@@ -4,8 +4,8 @@ import FlashcardShell, { type FlashcardQuestion } from "@/components/FlashcardSh
 import PurchaseGate from "@/components/PurchaseGate";
 import QuizSkeleton from "@/components/QuizSkeleton";
 import { ELECTRICIAN_309A_PASS_FEATURES, ELECTRICIAN_309A_SECTIONS } from "@/components/electrician309a/course";
-import Electrician309ACardsNotice from "@/components/electrician309a/CardsNotice";
-import { useElectrician309ACards } from "@/hooks/useElectrician309ACards";
+import WrittenCardsNotice from "@/components/WrittenCardsNotice";
+import { useWrittenCards } from "@/hooks/useWrittenCards";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { ELECTRICIAN_309A_TASKS } from "@shared/electrician309aBlueprint";
 
@@ -13,13 +13,13 @@ const TASK_TITLES = new Map(ELECTRICIAN_309A_TASKS.map(task => [task.code, task.
 
 /** The cards come from flashcard.getWrittenCards, which checks for a pass before it sends any text. */
 function WrittenDeck() {
-  const { cards, isLoading, locked, unavailable, retry } = useElectrician309ACards();
+  const { cards, isLoading, locked, unavailable, retry } = useWrittenCards("electrician-309a");
   const questions = useMemo<FlashcardQuestion[]>(() => cards.map(card => ({
     id: card.id, module: card.module, topic: card.task, question: card.front, options: [card.back], correctIndex: 0, explanation: "",
   })), [cards]);
   if (isLoading) return <QuizSkeleton />;
   if (locked || unavailable || !questions.length) {
-    return <Electrician309ACardsNotice locked={locked} onRetry={retry} currentPath="/electrician-309a-flashcards" />;
+    return <WrittenCardsNotice locked={locked} onRetry={retry} currentPath="/electrician-309a-flashcards" />;
   }
   return <FlashcardShell
     questions={questions}

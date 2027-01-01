@@ -1,4 +1,5 @@
 import { getAllCourses, getCourseByKey, type CourseEntry } from "./courseRegistry";
+import { TEXAS_ELECTRICIAN } from "./texasElectricianBlueprint";
 import { tradeForCourse } from "./trades";
 import { INDIVIDUAL_PRODUCTS } from "./products";
 import { statePracticeBank } from "./pennsylvaniaBanks";
@@ -172,7 +173,7 @@ function stateExamName(displayName: string): string {
 function levelLabel(course: CourseEntry): string {
   if (statePracticeBank(course.courseKey)) return stateLevelLabel(course.courseKey);
   if (course.track === "water-quality") return "Specialty certification";
-  if (course.track === "construction-electrician") return "Red Seal trade certification";
+  if (course.track === "construction-electrician") return course.allProvinces ? "Red Seal trade certification" : "Journeyman license exam";
   if (course.classLevel === 0) return "Entry level";
   return course.examFamily === "western" || course.examFamily === "us-wpi"
     ? `Class ${["", "I", "II", "III", "IV"][course.classLevel]}`
@@ -190,7 +191,7 @@ const coursePageProduct = (course: CourseEntry) =>
 
 /** The state a US course is written for. A multi-state course has none. */
 function courseState(course: CourseEntry) {
-  const code = course.courseKey === "us-texas-class-d-water" ? "TX" : statePracticeBank(course.courseKey)?.stateCode;
+  const code = course.courseKey === "us-texas-class-d-water" || course.courseKey === TEXAS_ELECTRICIAN.courseKey ? "TX" : statePracticeBank(course.courseKey)?.stateCode;
   return US_STATE_NAMES.find(state => state.code === code);
 }
 
@@ -209,7 +210,8 @@ export const COURSE_SEO_PAGES: CourseSeoPage[] = getAllCourses()
       : isUS
         ? state?.name ?? "United States"
         : "WPI-aligned jurisdictions";
-    const trackLabel = isOntario && course.track === "water-distribution"
+    const texasElectrician = course.courseKey === TEXAS_ELECTRICIAN.courseKey;
+    const trackLabel = texasElectrician ? "Electrician" : isOntario && course.track === "water-distribution"
       ? "Water Distribution and Supply"
       : TRACK_LABELS[course.track];
     const level = levelLabel(course);
@@ -225,6 +227,8 @@ export const COURSE_SEO_PAGES: CourseSeoPage[] = getAllCourses()
       title: national ? `${heading} (${national.localName})` : heading,
       description: national
         ? `Try 15 free ${examName} practice questions (${national.localName}). Study with circuit drawings, worked solutions and timed mock exams built on the published exam outline.`
+        : texasElectrician
+        ? `Try 15 free ${examName} practice questions written for the ${TEXAS_ELECTRICIAN.codeEdition} code. Study both parts of the exam with worked solutions, flashcards and timed mock exams.`
         : stateCourse
         ? heading === examName
           ? `Try 15 free questions from ${examName}, then study with worked solutions and a timed mock exam.`

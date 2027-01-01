@@ -2,6 +2,7 @@ import { boundReviewSchema, receiptSchema, verifyReceipt, canonicalSha256 } from
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import { getCourseByKey } from "../../../shared/courseRegistry";
+import { isElectricianCourse } from "../../../shared/electricianCourses";
 import { causeEffectFit, type CauseEffectChoiceItem } from "../../../shared/interactiveCauseEffect";
 import { interactiveDifficultySchema, interactiveDrillExampleSchema, interactiveSafeIdSchema, type InteractiveDifficulty, type InteractiveDrillExample } from "../../../shared/interactiveSessions";
 import { ENGINE_LIMITS } from "./schema";
@@ -94,7 +95,7 @@ export function compileOverlays(overlays: Iterable<unknown>, courseKey?: string,
   const overlayIds = new Set<string>();
   const course = (key: string) => {
     const known = getCourseByKey(key);
-    if (!known?.isActive || known.courseKey !== key || key === "electrician-309a") throw new Error(`Overlay course is not eligible: ${key}`);
+    if (!known?.isActive || known.courseKey !== key || isElectricianCourse(key)) throw new Error(`Overlay course is not eligible: ${key}`);
     let entry = courses.get(key);
     if (!entry) courses.set(key, entry = { additions: [], replacements: new Map() });
     return entry;

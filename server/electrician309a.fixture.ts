@@ -23,7 +23,7 @@ export function seededRandom(seed: number) {
 }
 
 const SYLLABLES = ["ba", "con", "dre", "fil", "gor", "hel", "jun", "kir", "lam", "mot", "nes", "pol", "quer", "rus", "sten", "tov", "ul", "ves", "wim", "zan"];
-function filler(random: () => number, length: number, syllables = 1) {
+export function filler(random: () => number, length: number, syllables = 1) {
   let text = "Synthetic";
   while (true) {
     const word = Array.from({ length: syllables + Math.floor(random() * 2) }, () => SYLLABLES[Math.floor(random() * SYLLABLES.length)]).join("");

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "wouter";
 import { useSiteLanguage } from "@/lib/siteLanguage";
 import { countryEntry, regionalDiscoverySearch, hostnameFromAuthority, isEmployerPath, siteForHostname } from "@shared/sitePolicy";
-import { TRADES, tradeForPath } from "@shared/trades";
+import { tradeMenuForPath } from "@shared/trades";
 import SiteHomeLink from "./SiteHomeLink";
 import "./SiteFooter.css";
 
@@ -26,7 +26,9 @@ export default function SiteFooter({ note, locale: fixedLocale, us, currentPath,
   const { language } = useSiteLanguage();
   const onUSHost = siteForHostname(hostnameFromAuthority(globalThis.window?.location?.host))?.region === "US";
   const employer = isEmployerPath(currentPath ?? globalThis.window?.location?.pathname ?? "/");
+  const tradeMenu = employer ? undefined : tradeMenuForPath(currentPath ?? globalThis.window?.location?.pathname ?? "/");
   if (us || onUSHost) {
+    const usTrade = tradeMenu?.us ? tradeMenu.trade : undefined;
     const links: USFooterLinks = us && us !== true ? us : {};
     // Employer pages arrange team training. They never point at learner prices.
     const context = regionalDiscoverySearch(currentPath ?? globalThis.window?.location?.pathname ?? "/", search ?? globalThis.window?.location?.search);
@@ -35,24 +37,24 @@ export default function SiteFooter({ note, locale: fixedLocale, us, currentPath,
         <div className="site-footer-main">
           <SiteHomeLink currentPath={currentPath} search={search} className="site-footer-brand" aria-label="Echelon Institute home">
             <img className="site-footer-logo" src={ECHELON_LOGO_URL} alt="" width={30} height={30} />
-            <div><strong>Echelon Institute</strong><p>AI-powered exam preparation and interactive learning for water and wastewater operators.</p></div>
+            <div><strong>Echelon Institute</strong><p>{usTrade ? "AI-powered exam preparation for the skilled trades." : "AI-powered exam preparation and interactive learning for water and wastewater operators."}</p></div>
           </SiteHomeLink>
           <nav className="site-footer-links" aria-label="Footer navigation">
-            {!employer && <div><strong>Explore</strong><Link href={links.states ?? "/us/states"}>Find your state</Link><Link href={links.courses ?? "/us/courses"}>US courses</Link><Link href={links.resources ?? "/us/resources"}>Study resources</Link><Link href={`/us/formulas${context}`}>Formula library</Link></div>}
-            <div><strong>Teams</strong><Link href={`/us/teams${context}`}>Team training</Link><Link href="/team/login">Manager sign-in</Link><a href={countryEntry("CA", employer)} referrerPolicy="no-referrer">Canada</a>{!onUSHost && <a href={countryEntry("US", employer)} referrerPolicy="no-referrer">US site</a>}</div>
-            <div><strong>Resources</strong><Link href={`/us/jobs${context}`}>Operator jobs</Link><Link href={`/us/blog${context}`}>US blog</Link><Link href={onUSHost ? `/about${context}` : "/about"}>About Echelon</Link><Link href="/refund">Refund policy</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div>
+            {usTrade && <div><strong>{usTrade.name.en}</strong>{usTrade.links.map(link => <Link key={link.href} href={link.href}>{link.label.en}</Link>)}<a href={onUSHost ? "/#find-course" : "/us#find-course"}>Find your course</a></div>}
+            {!employer && !usTrade && <div><strong>Explore</strong><Link href={links.states ?? "/us/states"}>Find your state</Link><Link href={links.courses ?? "/us/courses"}>US courses</Link><Link href={links.resources ?? "/us/resources"}>Study resources</Link><Link href={`/us/formulas${context}`}>Formula library</Link></div>}
+            <div><strong>{usTrade ? "Country" : "Teams"}</strong>{!usTrade && <><Link href={`/us/teams${context}`}>Team training</Link><Link href="/team/login">Manager sign-in</Link></>}<a href={countryEntry("CA", employer)} referrerPolicy="no-referrer">Canada</a>{!onUSHost && <a href={countryEntry("US", employer)} referrerPolicy="no-referrer">US site</a>}</div>
+            <div><strong>{usTrade ? "Support" : "Resources"}</strong>{!usTrade && <><Link href={`/us/jobs${context}`}>Operator jobs</Link><Link href={`/us/blog${context}`}>US blog</Link></>}<Link href={onUSHost ? `/about${context}` : "/about"}>About Echelon</Link><Link href="/refund">Refund policy</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div>
           </nav>
         </div>
         <div className="site-footer-bottom">
           <span>© {new Date().getFullYear()} Echelon Institute. All rights reserved.</span>
-          <span>{note ?? US_DISCLAIMER}</span>
+          <span>{note ?? (usTrade ? "Independent exam preparation. Not affiliated with or endorsed by any licensing agency or exam company." : US_DISCLAIMER)}</span>
         </div>
       </footer>
     );
   }
   const locale = fixedLocale ?? language;
-  const tradeId = tradeForPath(currentPath ?? globalThis.window?.location?.pathname ?? "/");
-  const trade = tradeId && tradeId !== "water" ? TRADES.find(item => item.id === tradeId) : undefined;
+  const trade = tradeMenu?.us ? undefined : tradeMenu?.trade;
   if (trade) {
     const fr = locale === "fr";
     return (
