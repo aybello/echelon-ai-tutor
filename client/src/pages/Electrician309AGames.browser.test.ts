@@ -160,7 +160,7 @@ describe("309A games", () => {
     const page = await open(390, "/electrician-309a-games?game=matching", true);
     try {
       const alert = page.getByRole("alert");
-      expect(await alert.innerText()).toContain("could not confirm your 309A pass");
+      expect(await alert.innerText()).toContain("could not confirm your course pass");
       expect(await alert.getByRole("link", { name: "Sign in" }).getAttribute("href")).toContain("/account?next=");
       await alert.getByRole("button", { name: "Try again" }).click();
       expect(await page.evaluate(() => (window as any).retried)).toBe(true);
