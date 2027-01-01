@@ -319,12 +319,12 @@ export const TEXAS_FORMULA_CATEGORIES: ElectricianFormulaCategory[] = [
         name: "Feeder neutral of a house",
         formula: "Neutral VA = 120 V loads + (range + dryer) × 0.70",
         variables: [
-          { sym: "120 V loads", desc: "Lighting, small-appliance and 120 V appliances, after demand factors (VA)" },
+          { sym: "120 V loads", desc: "Lighting, small-appliance and 120 V appliances, after demand factors (VA). This assumes they are split evenly between the two lines" },
           { sym: "range + dryer", desc: "Their demand loads (VA)" },
         ],
         when: "You need the neutral load of a 120/240 V house feeder or service. Loads at 240 V only add nothing.",
         example: {
-          problem: "After demand factors, a house has 7,200 VA of 120 V loads, an 8,000 VA range and a 5,000 VA dryer. What is the neutral load at 240 V?",
+          problem: "After demand factors, a house has 7,200 VA of 120 V loads, split evenly between the two lines. It also has an 8,000 VA range and a 5,000 VA dryer, both 120/240 V. What is the neutral load at 240 V?",
           steps: [
             { find: "Neutral VA", work: "7,200 + (8,000 + 5,000) × 0.70", result: "16,300 VA" },
             { find: "I", work: "16,300 ÷ 240", result: "67.9 A", rounded: true },
