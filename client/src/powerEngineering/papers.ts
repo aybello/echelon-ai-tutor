@@ -52,20 +52,24 @@ export function paperFormat(paper: Paper) {
   } as const;
 }
 
-// Relative shares use counted objectives for fourth class and the mapped groups
-// of syllabus headings elsewhere. Distribute remainders in syllabus order on ties.
+// First Class multiple-choice topics vary widely in breadth. Weight them by
+// the square root of the objective count to leave space for narrow topics.
+// Use largest remainders, breaking equal shares in syllabus order.
 export function practicePlan(paper: Paper) {
   const { practiceTarget } = paperFormat(paper);
   const rows: ReadonlyArray<readonly [string, string, number]> =
     syllabus[paper];
-  const total = rows.reduce((sum, row) => sum + row[2], 0);
-  const remainder = rows.map(([, , weight], i) => ({
+  const weights = rows.map(([, , weight]) =>
+    paper === "1B3" || paper === "1B4" ? Math.sqrt(weight) : weight
+  );
+  const total = weights.reduce((sum, weight) => sum + weight, 0);
+  const count = weights.map(weight =>
+    Math.floor((weight * practiceTarget) / total)
+  );
+  const remainder = weights.map((weight, i) => ({
     i,
     part: (weight * practiceTarget) % total,
   }));
-  const count = rows.map(([, , weight]) =>
-    Math.floor((weight * practiceTarget) / total)
-  );
   const leftover = practiceTarget - count.reduce((sum, n) => sum + n, 0);
   for (const { i } of remainder
     .sort((a, b) => b.part - a.part || a.i - b.i)

@@ -70,3 +70,16 @@ it("requires teaching content in every Fourth Class section", () => {
     ).toBe(true);
   }
 });
+
+it("matches the First Class objective counts and editorial practice mix", () => {
+  const counts = (paper: "1B3" | "1B4") =>
+    practicePlan(paper).map(row => row.planned);
+  expect(counts("1B3")).toEqual([31, 40, 13, 22, 26, 22, 25, 36, 36, 31, 18]);
+  expect(counts("1B4")).toEqual([
+    16, 13, 18, 18, 26, 13, 23, 24, 37, 9, 18, 26, 21, 16, 22,
+  ]);
+  expect(
+    practicePlan("1B3").find(row => row.code === "7g and 7h")?.planned
+  ).toBe(25);
+  expect(practicePlan("1B4").find(row => row.code === "8i")?.planned).toBe(37);
+});
