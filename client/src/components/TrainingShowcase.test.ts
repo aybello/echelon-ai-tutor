@@ -101,7 +101,17 @@ describe("finished training showcase", () => {
     expect(us).not.toMatch(/href="\/(?:pricing|partnerships|us\/courses)/);
   });
 
-  it.each(["/partnerships", "/partnerships#contact", "/teams", "/team/login", "/us/teams", "/US/TEAMS/?state=TX", "/course-pass/claim"])("keeps %s in the employer funnel across regions", path => {
+  it.each([
+    "/partnerships",
+    "/partnerships#contact",
+    "/municipal-solutions",
+    "/municipal-solutions/?state=TX#contact",
+    "/teams",
+    "/team/login",
+    "/us/teams",
+    "/US/TEAMS/?state=TX",
+    "/course-pass/claim",
+  ])("keeps %s in the employer funnel across regions", path => {
     expect(isEmployerPath(path)).toBe(true);
     expect(countryEntry("US", isEmployerPath(path))).toBe("https://echelonpass.com/us/teams");
     expect(countryEntry("CA", isEmployerPath(path))).toBe("https://echeloninstitute.ca/teams");
