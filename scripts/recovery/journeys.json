@@ -64,5 +64,6 @@
   [63, "client/src/hooks/useQuizSession.identityLoading.browser.test.ts", "tells a settled guest that nothing is saved"],
   [64, "client/src/hooks/useQuizSession.identityLoading.browser.test.ts", "keeps the save failure and retry wording for a verified learner"],
   [65, "client/src/pages/StudentDashboard.identity.browser.test.ts", "does not reuse a result link choice for a different verified learner"],
-  [66, "client/src/pages/StudentDashboard.identity.browser.test.ts", "keeps a verified OAuth learner's dashboard available if the separate email lookup fails"]
+  [66, "client/src/pages/StudentDashboard.identity.browser.test.ts", "keeps a verified OAuth learner's dashboard available if the separate email lookup fails"],
+  [67, "client/src/pages/TexasElectricianMockExam.browser.test.ts", "keeps answers and place through a reload and a visit to the other part, then saves one result after a lost reply"]
 ]
