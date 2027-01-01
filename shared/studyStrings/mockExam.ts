@@ -156,6 +156,11 @@ export const MOCK_EXAM_STRINGS = {
 
   // ── Answer review ─────────────────────────────────────────────────────────
   "mock.review.heading": { en: "Question Review", fr: "Révision des questions" },
+  "mock.review.all": { en: "All", fr: "Toutes" },
+  "mock.review.missed": { en: "Missed", fr: "Incorrectes" },
+  "mock.review.filter": { en: "Filter questions", fr: "Filtrer les questions" },
+  "mock.review.empty": { en: "No questions in this filter.", fr: "Aucune question dans ce filtre." },
+  "mock.review.back": { en: "Back to results", fr: "Retour aux résultats" },
   "mock.review.unscoredItem": {
     en: "Unscored practice item — excluded from your score and readiness.",
     fr: "Question d'entraînement non notée — exclue de votre note et de votre état de préparation.",

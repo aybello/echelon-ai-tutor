@@ -28,7 +28,7 @@ import { useAttemptLogger, type QuizMode } from "@/components/QuizModeBar";
 import { DEFAULT_QUIZ_SETTINGS, type QuizSettings } from "@/components/QuizSettingsDrawer";
 import type { DBQuestion } from "@/hooks/useQuestionBank";
 import type { QcStudyScope } from "@/hooks/useQcAccess";
-import { clearPracticeResume, practiceItemSignature, practiceResumeScope, readPracticeResume, writePracticeResume, type PracticeResumeDraft, type ResumeItem } from "@/lib/practiceResume";
+import { clearPracticeResume, paidPracticeAddress, practiceItemSignature, practiceResumeScope, readPracticeResume, writePracticeResume, type PracticeResumeDraft, type ResumeItem } from "@/lib/practiceResume";
 import { PracticeQueue } from "@/lib/practiceQueue";
 import { onPracticeRetryConfirmed, practiceSaveInput, type PendingPracticeSave } from "@/lib/practiceSaveOutbox";
 import { usPracticeScope } from "@/lib/usPracticeScope";
@@ -498,8 +498,7 @@ export function useQuizSession({
   const paidSelection = authorized === true && !qcScope;
   // Preserve the old address for unfiltered/module sessions. Distinct URL topics
   // get their own stable address, independent of the selected round settings.
-  const resumeAddress = paidSelection ? JSON.stringify([examType, actorKey, !!usPractice, "paid-standard",
-    ...(selectedTopic ? [selectedTopic] : [])]) : null;
+  const resumeAddress = paidSelection ? paidPracticeAddress(examType, actorKey, !!usPractice, selectedTopic) : null;
   // Unknown, expired and cross-account grants cannot inherit a paid draft.
   // A fixed Québec preview cannot use the server-issued Quick 10.
   // Keep those drafts separate from ordinary practice, even at the same size.

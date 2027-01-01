@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getAllActiveCourseKeys, wastewaterStreamForProduct } from "@shared/courseRegistry";
-import { chooseQuick10Course, isQuick10Eligible, legacyQuick10Redirect, nextStepHref, quick10Href } from "./nextStepHref";
+import { chooseQuick10Course, isQuick10Eligible, legacyQuick10Redirect, nextStepHref, quick10DashboardHref, quick10Href } from "./nextStepHref";
 
 const water = { courseKey: "class1-water", quizPath: "/class1-water", mockExamPath: "/class1-water-mock" };
 
@@ -27,6 +27,25 @@ describe("nextStepHref", () => {
 });
 
 describe("quick10Href", () => {
+  it("keeps an explicit Canadian choice on shared banks when practising on the US site", () => {
+    const key = "wpi-class3-water";
+    const search = "?country=CA&token=ignore&state=WA";
+    const course = { courseKey: key, quizPath: "/" + key, mockExamPath: "/" + key + "-mock" };
+    expect(quick10Href(key, search)).toBe("/quick-10?course=wpi-class3-water&country=CA");
+    expect(quick10DashboardHref(key, search, true)).toBe("/dashboard?course=wpi-class3-water&view=progress&country=CA");
+    expect(nextStepHref({ type: "missed-questions" }, course, search)).toBe("/wpi-class3-water?mode=missed&country=CA");
+    expect(nextStepHref({ type: "mock-exam" }, course, search)).toBe("/wpi-class3-water-mock?country=CA");
+    expect(quick10Href("class1-water", search)).toBe("/quick-10?course=class1-water");
+  });
+
+  it("keeps the selected province through Progress and Quick 10 without forwarding private parameters", () => {
+    const search = "?province=AB&token=ignore&view=bad&course=oit";
+    expect(quick10Href("wpi-class3-water", search, "new")).toBe("/quick-10?course=wpi-class3-water&questions=new&province=AB");
+    expect(quick10DashboardHref("wpi-class3-water", search, true)).toBe("/dashboard?course=wpi-class3-water&view=progress&province=AB");
+    expect(quick10Href("wpi-class4-water-dist", "?province=NS&country=US")).toBe("/pricing?province=NS");
+    expect(quick10DashboardHref("oit", "?province=ON", false)).toBe("/dashboard?course=oit&province=ON");
+    expect(quick10DashboardHref("wpi-class3-water", "?country=US&state=WA", false)).toBe("/dashboard?course=wpi-class3-water&country=US&state=WA");
+  });
   it("carries the course and, optionally, a one-question limit", () => {
     expect(quick10Href("oit")).toBe("/quick-10?course=oit");
     expect(quick10Href("oit", "", 1)).toBe("/quick-10?course=oit&questions=1");

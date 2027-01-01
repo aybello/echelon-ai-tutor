@@ -341,7 +341,7 @@ function FlashcardDeck({ email, questions, examName, examType, backPath: courseP
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", padding: "48px 24px" }}>
         <div style={{ background: "#fff", borderRadius: "18px", padding: "48px 40px", maxWidth: "480px", width: "100%", textAlign: "center", border: "1px solid var(--echelon-line)", boxShadow: "var(--echelon-shadow-md)" }}>
           <div style={{ fontSize: "56px", marginBottom: "16px" }}>🎉</div>
-          <h2 style={{ fontSize: "28px", fontWeight: 800, color: "#0f172a", marginBottom: "8px" }}>{t("flash.sessionComplete")}</h2>
+          <h1 style={{ fontSize: "28px", fontWeight: 800, color: "#0f172a", marginBottom: "8px" }}>{t("flash.sessionComplete")}</h1>
           <p style={{ color: "#5B6B82", fontSize: "16px", marginBottom: "32px" }}>{t("flash.reviewedAll", { total: reviewedTotal })}</p>
           <div style={{ display: "flex", gap: "16px", justifyContent: "center", marginBottom: "32px" }}>
             <div style={{ background: "#DCFCE7", borderRadius: "12px", padding: "16px 24px" }}>
@@ -432,7 +432,7 @@ function FlashcardDeck({ email, questions, examName, examType, backPath: courseP
             {t("flash.back")}
           </Link>
           <div>
-            <div className="fc-header-title" role="heading" aria-level={1} style={{ color: "var(--echelon-ink)", fontWeight: 750, fontSize: "16px" }}>{t("flash.title", { examName })}</div>
+            <h1 className="fc-header-title" style={{ margin: 0, lineHeight: 1.35, color: "var(--echelon-ink)", fontWeight: 750, fontSize: "16px" }}>{t("flash.title", { examName })}</h1>
             <div className="fc-header-sub" style={{ color: "#5B6B82", fontSize: "12px" }}>{reviewing ? t("flash.cardCountMissedOnly", { count: deck.length }) : t("flash.cardCount", { count: deck.length })}</div>
           </div>
         </div>
@@ -488,7 +488,7 @@ function FlashcardDeck({ email, questions, examName, examType, backPath: courseP
           <div style={{ background: "#0047AB", height: "100%", width: progress + "%", transition: "width 0.3s ease", borderRadius: "4px" }} />
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", marginTop: "4px" }}>
-          <span style={{ color: "#5B6B82", fontSize: "12px" }}>{t("flash.cardCounter", { current: Math.min(index + 1, deck.length), total: deck.length })}</span>
+          <span aria-live="polite" aria-atomic="true" style={{ color: "#5B6B82", fontSize: "12px" }}>{t("flash.cardCounter", { current: Math.min(index + 1, deck.length), total: deck.length })}</span>
           <span style={{ color: "#5B6B82", fontSize: "12px" }}>{t("flash.percentComplete", { percent: progress })}</span>
         </div>
       </div>

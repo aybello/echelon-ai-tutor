@@ -291,10 +291,14 @@ it("filters all stream links and retains valid state context", async () => {
 it("keeps the mobile global menu in the US course path and supports dismissal", async () => {
   await fixture("/us/states/texas", 390, async page => {
     await page.getByRole("button", { name: "Open navigation menu" }).click();
-    expect(await page.locator(".echelon-mobile-links a").allTextContents()).toEqual(["Teams", "Resources", "Jobs", "Blog"]);
-    expect(await page.locator(".echelon-mobile-links a").evaluateAll(links => links.map(a => a.getAttribute("href")))).toEqual([
-      "/us/teams?state=TX", "/us/resources?state=TX", "/us/jobs?state=TX", "/us/blog?state=TX",
-    ]);
+    const dialog = page.getByRole("dialog");
+    expect(await dialog.getByRole("link", { name: "Find my course" }).getAttribute("href")).toBe("/us/courses?state=TX");
+    for (const [label, path] of [["For employers", "teams"], ["Jobs", "jobs"], ["Blog", "blog"]]) {
+      expect(await dialog.getByRole("link", { name: label, exact: true }).getAttribute("href")).toBe(`/us/${path}?state=TX`);
+    }
+    await dialog.getByText("Study resources", {exact:true}).click();
+    expect(await dialog.locator('a[href="/us/resources?state=TX"]').count()).toBe(1);
+    expect(await dialog.getByRole("link", { name: "US study resources" }).isVisible()).toBe(true);
     expect(await page.locator(".echelon-mobile-menu").getByText("Course options").count()).toBe(0);
     expect(await page.locator(".echelon-mobile-pricing-link").getAttribute("href")).toBe("/us/courses?state=TX#course-prices");
     await page.getByRole("dialog").getByRole("button", { name: "Close navigation menu", exact: true }).click();
@@ -328,7 +332,7 @@ for (const width of [320, 390, 1440]) {
       expect(await page.locator('a[href^="mailto:"]').count()).toBeGreaterThan(0);
       if (width < 1000) await page.getByRole('button', {name:'Open navigation menu'}).click();
       expect(await page.locator('a[href*="/pricing"], a[href*="#course-prices"], a[href*="/us/courses"]').count()).toBe(0);
-      if (width < 1000) expect(await page.locator('.echelon-mobile-menu a[href="https://echeloninstitute.ca/partnerships"]').count()).toBe(1);
+      if (width < 1000) expect(await page.locator('.echelon-mobile-menu a[href="https://echeloninstitute.ca/teams"]').count()).toBe(1);
     }, "echelonpass.com");
     await fixture("/us/resources", width, async page => {
       expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toBe('https://echelonpass.com/us/resources');
@@ -379,7 +383,8 @@ for (const width of [390, 1440]) it(`retains state and stream through Resources 
     expect(await resources.getAttribute("href")).toBe("/us/resources?state=TX&stream=water-distribution");
     if (width < 1000) {
       await page.getByRole("button", {name: "Open navigation menu"}).click();
-      expect(await page.locator('.echelon-mobile-links a').filter({hasText: "Resources"}).getAttribute("href")).toBe("/us/resources?state=TX&stream=water-distribution");
+      await page.getByRole("dialog").getByText("Study resources", {exact:true}).click();
+      expect(await page.getByRole("dialog").getByRole("link", {name:"US study resources"}).getAttribute("href")).toBe("/us/resources?state=TX&stream=water-distribution");
       await page.getByRole("dialog").getByRole("button", {name: "Close navigation menu", exact:true}).click();
     }
     await resources.click();

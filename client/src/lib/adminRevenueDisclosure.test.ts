@@ -5,14 +5,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const h = vi.hoisted(() => ({
   tab: "insights", data: undefined as any, kpis: undefined as any, loading: false, error: null as Error | null,
 }));
-vi.mock("react", async original => {
-  const actual = await original<typeof import("react")>();
-  return { ...actual, useState: (initial: unknown) => actual.useState(initial === "insights" ? h.tab : initial) };
-});
 vi.mock("@/_core/hooks/useAuth", () => ({ useAuth: () => ({ user: { role: "admin", name: "Fixture admin" }, loading: false }) }));
 vi.mock("@/hooks/usePageMeta", () => ({ usePageMeta: vi.fn() }));
 vi.mock("@/const", () => ({ getLoginUrl: () => "/login" }));
-vi.mock("wouter", () => ({ Link: ({ children }: any) => React.createElement("span", null, children) }));
+vi.mock("wouter", () => ({ useSearch: () => "view=" + h.tab, useLocation: () => ["/admin", vi.fn()], Link: ({ children }: any) => React.createElement("span", null, children) }));
 vi.mock("@/components/SiteNav", () => ({ ECHELON_LOGO_URL: "/fixture-logo.svg" }));
 vi.mock("@/components/AdminLearnerActivity", () => ({ default: () => null, useLearnerActivityRefresh: () => ({ refresh: vi.fn(), isRefreshing: false }) }));
 vi.mock("@/components/AdminGamesActivity", () => ({ default: () => null }));
@@ -105,5 +101,14 @@ describe("Admin paid-course report disclosure", () => {
       expect(report).toContain("A missing answer alone does not establish a lockout.");
       expect(report).toContain("Review purchases");
     });
+  }
+});
+
+it("restores permitted parent and child sections and rejects unrelated or ambiguous views", () => {
+  for (const [view, title] of [["errors", "Error reports"], ["scores", "Learners"], ["trials", "Captured leads"],
+    ["__proto__", "Business overview"], ["errors&view=revenue", "Business overview"]]) {
+    h.tab = view;
+    const html = renderToStaticMarkup(React.createElement(Admin));
+    expect(html.match(/class="admin-sidebar-button" aria-current="page"[\s\S]*?<span>([^<]+)<\/span>/)?.[1]).toBe(title);
   }
 });

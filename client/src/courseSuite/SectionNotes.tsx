@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { BookOpen, Calculator, CheckCircle2, ChevronLeft, ChevronRight, Lightbulb, ListChecks, TriangleAlert } from 'lucide-react';
 import { workedExampleSteps, type StudyLesson } from '@shared/courseSuite';
 import './SectionNotes.css';
@@ -105,15 +105,47 @@ export function SectionQuickNotes({ lesson }: { lesson: StudyLesson }) {
   </details>;
 }
 
+export type ReadingPosition = { area: string; offset: number; expanded: boolean; fieldCase?: string };
+
 type NotesProps = {
+  position?: ReadingPosition;
+  onLeavePosition?: () => void;
   lessons: readonly StudyLesson[]; answered: number; total: number; intro: string; testId?: string;
   renderVisual?: (area: string) => ReactNode;
-  practiceCounts?: Readonly<Record<string, number>>; onPracticeSection?: (area: string) => void;
+  practiceCounts?: Readonly<Record<string, number>>; onPracticeSection?: (area: string, position: ReadingPosition) => void;
 };
 
 /** Section list, then one section at a time with previous/next and a practice link. */
-export function StudyNotesBook({ lessons, answered, total, intro, testId, practiceCounts, onPracticeSection, renderVisual }: NotesProps) {
-  const [open, setOpen] = useState<string | null>(null);
+export function StudyNotesBook({ position, onLeavePosition, lessons, answered, total, intro, testId, practiceCounts, onPracticeSection, renderVisual }: NotesProps) {
+  const [open, setSection] = useState<string | null>(position?.area ?? null);
+  const action = useRef<HTMLButtonElement>(null);
+  function setOpen(area: string | null) {
+    if (position) onLeavePosition?.();
+    setSection(area);
+  }
+  const initial = useRef(position);
+  useLayoutEffect(() => {
+    const primary = action.current;
+    const place = initial.current;
+    if (!primary || !place) return;
+    const cases = primary.closest("section")?.querySelectorAll<HTMLButtonElement>("[data-field-case]");
+    const field = place.fieldCase && cases ? Array.from(cases).find(b => b.dataset.fieldCase === place.fieldCase) : undefined;
+    const button = field ?? primary;
+    if (field) {
+      const panel = field.closest("details");
+      if (panel) panel.open = true;
+    }
+    const details = primary.closest("section")?.querySelector<HTMLDetailsElement>(".section-notes-full");
+    if (details) details.open = place.expanded;
+    button.focus({ preventScroll: true });
+    // History traversal can restore scroll after React commits. Use the action
+    // as an anchor even if the user rotated their phone while practising.
+    const frame = requestAnimationFrame(() => {
+      const top = Math.min(Math.max(0, place.offset), Math.max(0, innerHeight - button.offsetHeight));
+      window.scrollBy({ top: button.getBoundingClientRect().top - top, behavior: "instant" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const heading = useRef<HTMLHeadingElement>(null);
   const index = open === null ? -1 : lessons.findIndex(l => l.area === open);
   const lesson = index >= 0 ? lessons[index]! : null;
@@ -151,7 +183,11 @@ export function StudyNotesBook({ lessons, answered, total, intro, testId, practi
     <h2 id='notes-heading' ref={heading} tabIndex={-1}>{lesson.title}</h2>
     <SectionNotesBody lesson={lesson} visual={renderVisual?.(lesson.area)} />
     <div className='section-notes-actions'>
-      {onPracticeSection && <button type='button' className='section-notes-primary' onClick={() => onPracticeSection(lesson.area)}>
+      {onPracticeSection && <button type='button' className='section-notes-primary' ref={action} onClick={({ currentTarget }) => onPracticeSection(lesson.area, {
+        area: lesson.area,
+        offset: currentTarget.getBoundingClientRect().top,
+        expanded: !!currentTarget.closest('section')?.querySelector('.section-notes-full[open]'),
+      })}>
         Practise Section {lesson.area}{count ? ` (${count} questions)` : ''}
       </button>}
       <div className='section-notes-pager'>

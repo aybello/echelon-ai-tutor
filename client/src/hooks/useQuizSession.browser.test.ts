@@ -7,6 +7,8 @@ let script: string;
 beforeAll(async () => {
   const result = await build({
     bundle: true,
+    minifyWhitespace: true,
+    minifyIdentifiers: true,
     write: false,
     format: "iife",
     jsx: "automatic",
@@ -122,23 +124,18 @@ async function setup(course: string, search = "", hasAccess = true, actor?: stri
     { course, hasAccess, actor, previewCount }
   );
   await page.addScriptTag({ content: script });
-  await expect
-    .poll(() => page.evaluate(() => (window as any).session.current?.id))
-    .toBeTruthy();
+  await page.waitForFunction(() => Boolean((window as any).session?.current?.id), undefined, { timeout: 1000 });
   return page;
 }
 async function action(page: Page, name: string, value?: unknown) {
-  await page.evaluate(
-    ({ name, value }) => (window as any).session[name](value),
-    { name, value }
-  );
-  // Wait for React's committed render, rather than retaining an earlier callback.
-  await page.evaluate(
-    () =>
-      new Promise<void>(resolve =>
-        requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
-      )
-  );
+  // Keep the action and both frames in one browser call. The next action
+  // must see React's committed render, including its updated callbacks.
+  await page.evaluate(async ({ name, value }) => {
+    await (window as any).session[name](value);
+    await new Promise<void>(resolve =>
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+    );
+  }, { name, value });
 }
 it("rebuilds the WPI practice queue and history on a market switch", async () => {
   const page = await setup("wpi-class2-water-coll", "?country=US&state=OR");

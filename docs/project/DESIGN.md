@@ -36,6 +36,13 @@ Use the existing CSS variables and scoped styles. The values below describe the 
 - The site serves its own [fonts](../../client/src/assets/fonts/README.md) and preloads the common ones. A font that arrives after the page has drawn lays the text out twice and makes the page jump. Keep one weight per `@font-face` rule so text keeps its current boldness.
 - Every page starts with the shared “Skip to content” link and has one main heading for it to land on. A screen with no visible title gets a visually hidden one.
 
+## Preserve the task across screens
+
+- Use one course selection for every study action. A tool link should open the named view and retain the verified course, region and grade. A language change keeps the market. A country change keeps a public task such as Teams and drops private context.
+- Restore the originating control and position after returning from a lesson, detail or review. Keep free text out of URLs. Validate private state against the current identity, organization, course and edition before restoring it.
+- Keep timers, the selected question and recovery actions in view. Defer unrelated prompts. After payment, make verification and receipts easy to find and avoid sending the customer through checkout again.
+- Test the complete route from a real entry point on mobile and desktop. Include Back, Forward, reload, keyboard focus, interrupted requests and a changed session. Recheck shared controls in both countries and both languages.
+
 ## One practice quiz across exams
 
 Use the Ontario [Class 1 quiz](../../client/src/pages/Class1WaterQuiz.tsx) as the reference for US course practice. Use [QuizShell](../../client/src/components/QuizShell.tsx) for course banks and [USGuideQuiz](../../client/src/pages/USGuideQuiz.tsx) for free US lesson sets. A free set opens its own question page. Signed courses keep their grading and access checks while sharing the [question, feedback and action controls](../../client/src/components/PracticeQuiz.tsx), session rail and results. Keep the learner’s selected course, state, grade and practice mode in the return links.

@@ -168,6 +168,7 @@ describe('Quick 10 synthetic browser interactions',()=>{
       });
       await expect.poll(async () => (await starts()).length).toBe(2);
       expect((await starts()).at(-1)).not.toHaveProperty("usPractice");
+      expect(await page.getByRole("link", { name: /Dashboard/ }).getAttribute("href")).toBe("/dashboard?course=wpi-class3-water&province=BC");
     } finally { await page.close(); }
   });
 

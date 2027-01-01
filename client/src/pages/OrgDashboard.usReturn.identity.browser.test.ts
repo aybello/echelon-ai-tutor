@@ -1,5 +1,6 @@
 import { simulateTabReturn } from "../../../e2e/fixtures/visibility";
 import { existsSync } from "node:fs";
+import { createRequire } from "node:module";
 import { chromium, type Browser, type Page } from "@playwright/test";
 import { build } from "esbuild";
 import { afterAll, beforeAll, expect, it, vi } from "vitest";
@@ -44,7 +45,7 @@ const modules: Record<string, string> = {
 };
 beforeAll(async () => {
   const bundle = await build({
-    bundle: true, write: false, format: "iife", jsx: "automatic", outfile: "return.js",
+    bundle: true, minifyWhitespace: true, minifyIdentifiers: true, write: false, format: "iife", jsx: "automatic", outfile: "return.js",
     define: { "process.env.NODE_ENV": '"production"' },
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import {createRoot} from 'react-dom/client';
@@ -82,7 +83,11 @@ beforeAll(async () => {
       window.unmountReturn=()=>root.unmount();
       window.mountReturn=mountReturn;
       mountReturn();` },
-    alias: { "@": process.cwd() + "/client/src", "@shared": process.cwd() + "/shared" },
+    alias: {
+      "@": process.cwd() + "/client/src", "@shared": process.cwd() + "/shared",
+      // Use Lucide's single-file distribution instead of resolving each icon in the barrel.
+      "lucide-react": createRequire(import.meta.url).resolve("lucide-react"),
+    },
     plugins: [{ name: "us-return-fixture", setup(builder) {
       builder.onResolve({ filter: /^@\// }, args => args.path in modules ? { path: args.path, namespace: "fixture" } : undefined);
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, args => ({ loader: "tsx", contents: modules[args.path], resolveDir: process.cwd() }));
@@ -91,8 +96,9 @@ beforeAll(async () => {
   const js = bundle.outputFiles.find(file => file.path.endsWith(".js"))!.text;
   const css = bundle.outputFiles.find(file => file.path.endsWith(".css"))?.text ?? "";
   html = `<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style><div id="root"></div><div id="notifications"></div><script>${js.replace(/<\/script/gi, "<\\/script")}</script>`;
+  // Default to the Chromium revision installed by Playwright in the Quality Gate.
   const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || process.env.UI_TEST_CHROMIUM_PATH ||
-    (existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined);
+    (!process.env.CI && !existsSync(chromium.executablePath()) && existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined);
   browser = await chromium.launch({ executablePath, headless: true, args: ["--no-sandbox"] });
 }, 30000);
 afterAll(async () => { await browser?.close(); });
@@ -113,7 +119,7 @@ async function signManager(page: Page, owner: Manager) {
   }]);
 }
 
-async function fixture(run: (page: Page) => Promise<void>, target = href, signed?: Manager) {
+async function fixture(run: (page: Page) => Promise<void>, target = href, signed?: Manager, multi = false) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
   const page = await context.newPage();
   page.setDefaultTimeout(5000);
@@ -127,7 +133,7 @@ async function fixture(run: (page: Page) => Promise<void>, target = href, signed
           id, courseKey: "class1-water", status: "unused", activationDeadline: new Date("2030-01-01"),
         })) as Parameters<typeof planFlexBulkOnboarding>[1], new Date("2026-01-01")).preview);
     }
-    await page.addInitScript(signed => {
+    await page.addInitScript(({ signed, multi }) => {
       const w = window as any;
       const request = window.fetch.bind(window);
       const state: any = w.returnFixture = {
@@ -145,6 +151,16 @@ async function fixture(run: (page: Page) => Promise<void>, target = href, signed
             status: "assigned", operatorStatus: "not_started", accuracy: null, courseKeys: [], courseKey: null };
         },
         data(path: string, input: any, owner: string) {
+          if (multi) {
+            if (path === "org.listManagedOrganizations") return [
+              { id: 7, name: "A owned organization", status: "active" },
+              { id: 8, name: "Second organization", status: "active" },
+            ];
+            if (input?.orgId === 8) {
+              if (path === "org.getOrgOverview") return { ...state.overview("A", 8), isPrimaryOwner: false, orgName: "Second organization" };
+              if (path === "org.listMembers") return [state.member("B")];
+            }
+          }
           const orgId = owner === "B" ? 8 : 7;
           if (path === "usTeam.checkoutStatus") return { state: "ready", orgId };
           if (path === "teamFlex.listLicences") return [1, 2, 3].map(id => ({
@@ -198,7 +214,7 @@ async function fixture(run: (page: Page) => Promise<void>, target = href, signed
           else if (!state.holds.has(path)) call.resolve();
         }))).then(results => new Response(JSON.stringify(results), { status: 200, headers: { "Content-Type": "application/json" } }));
       };
-    }, !!signed);
+    }, { signed: !!signed, multi });
     await page.route("**/*", async route => {
       const request = route.request();
       const url = new URL(request.url());
@@ -936,3 +952,58 @@ it("requires fresh inventory after a dropped Flex reply and never sends twice", 
     expect(await page.evaluate(() => JSON.stringify([localStorage, sessionStorage]))).not.toContain("invitee@example.test");
   }, canada + "/__flex");
 }, 20000);
+
+it.each([origin, canada])("restores the manager section and safe filters through reload, Back and Forward on %s", async host => {
+  await fixture(async page => {
+    await page.getByText("A private operator", { exact: true }).waitFor();
+    const reports = page.getByRole("button", { name: "Reports and outcomes", exact: true });
+    const stage = page.getByRole("combobox", { name: "Study activity" });
+    const search = page.getByPlaceholder("Name or email", { exact: true });
+    const filter = page.getByLabel("Filter operators", { exact: true });
+    await search.fill("a-operator@example.test");
+    await stage.selectOption("assigned");
+    await reports.click();
+    expect(page.url()).toBe(host + "/team?view=reports");
+    expect(await page.evaluate(() => JSON.stringify(history.state))).not.toContain("a-operator");
+    await filter.selectOption("not_started");
+    await page.reload();
+    await page.getByText(/Command Centre team scores are unavailable/).waitFor();
+    expect(await reports.getAttribute("aria-pressed")).toBe("true");
+    expect(await filter.inputValue()).toBe("not_started");
+    await page.goBack();
+    await stage.waitFor();
+    expect(await stage.inputValue()).toBe("assigned");
+    expect(await search.inputValue()).toBe("");
+    await page.goForward();
+    await page.getByText(/Command Centre team scores are unavailable/).waitFor();
+    expect(await filter.inputValue()).toBe("not_started");
+  }, host + "/team");
+}, 18000);
+
+it("revalidates the organization and role after changing teams and revisiting a previous section", async () => {
+  await fixture(async page => {
+    const roster = page.getByRole("button", { name: "Operators and access", exact: true });
+    const search = page.getByPlaceholder("Name or email", { exact: true });
+    const stage = page.getByRole("combobox", { name: "Study activity" });
+    const other = page.getByText("B private operator", { exact: true });
+    await page.getByText("A private operator", { exact: true }).waitFor();
+    await search.fill("a-operator@example.test");
+    await stage.selectOption("assigned");
+    await page.getByRole("button", { name: "Managers", exact: true }).click();
+    await page.getByRole("button", { name: "Reports and outcomes" }).click();
+    await page.getByRole("banner").getByRole("combobox").click();
+    await page.getByRole("option", { name: /Second organization/ }).click();
+    await other.waitFor();
+    expect(await stage.inputValue()).toBe("all");
+    expect(await search.inputValue()).toBe("");
+    await page.goBack();
+    await other.waitFor();
+    expect(await roster.getAttribute("aria-pressed")).toBe("true");
+    expect(await page.getByRole("button", { name: "Managers", exact: true }).count()).toBe(0);
+    await page.reload();
+    await other.waitFor();
+    expect(await stage.inputValue()).toBe("all");
+    expect(await page.locator("body").innerText()).not.toContain("A private operator");
+    expect(await roster.getAttribute("aria-pressed")).toBe("true");
+  }, canada + "/team", undefined, true);
+}, 18000);

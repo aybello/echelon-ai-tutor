@@ -9,9 +9,8 @@ import { useLogout } from "@/_core/hooks/useLogout";
  *
  * Layout (light theme — matches rest of echeloninstitute.ca):
  *   - Header: org name, term end, status badge, Manage Seats + Manage Billing buttons
- *   - 4 metric cards: Seats Assigned, Active This Week, Avg Study Estimate, Strong Indicators
- *   - Attention panel: at-risk (exam approaching) + stalled operators
- *   - Operator roster table with per-row assign/revoke actions
+ *   - Seat availability, assignment and searchable roster
+ *   - Reports with metrics, approaching exams and stalled operators
  *   - Assign Seat modal (single email or bulk paste)
  *   - Manage Seats modal (update seat count, Stripe proration)
  *
@@ -92,6 +91,10 @@ import { getManagerLearnerCourses } from "@/lib/managerLearnerAccess";
 import { ProductEmptyState, ProductErrorState, ProductLoadingState } from "@/components/ProductState";
 import { FlexLicencePanel } from "@/components/FlexLicencePanel";
 import { CertificatesPanel } from "@/components/CertificatesPanel";
+import {
+  defaultManagerFilters, managerFiltersFor, managerHref, managerViewFor,
+  type ManagerView, type ManagerFilters,
+} from "@/lib/managerNavigation";
 import "@/components/StudyWorkspace.css";
 import { filterRosterMembers, getOperatorStudyStage } from "@/lib/managerRoster";
 import { FlexProgressDashboard } from "@/components/FlexProgressDashboard";
@@ -188,8 +191,15 @@ function MetricCard({
 
 type UsOrder = { sessionId: string; orgId: number };
 
+function clearManagerLocation() {
+  const { pathname, search } = window.location;
+  if (pathname === "/team" && (window.history.state?.managerFilters || new URLSearchParams(search).has("view"))) {
+    window.history.replaceState(null, "", managerHref(search, "operators"));
+  }
+}
+
 function UsTeamReturnBoundary({ sessionId }: { sessionId: string }) {
-  return <PrivateTeamWorkspace>{isCurrent =>
+  return <PrivateTeamWorkspace onRetire={clearManagerLocation}>{isCurrent =>
     <UsTeamReturnGeneration sessionId={sessionId} isCurrent={isCurrent} />
   }</PrivateTeamWorkspace>;
 }
@@ -308,7 +318,7 @@ export default function OrgDashboardRoute() {
   }
   // An identity hint or a history restore must retire the entire Canadian
   // workspace too, including its private query cache and pending forms.
-  if (!usTeamSite()) return <PrivateTeamWorkspace>{() => <OrgDashboard />}</PrivateTeamWorkspace>;
+  if (!usTeamSite()) return <PrivateTeamWorkspace onRetire={clearManagerLocation}>{() => <OrgDashboard />}</PrivateTeamWorkspace>;
   return <OrgDashboard />;
 }
 
@@ -324,18 +334,10 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
     ? confirmedFlexOrder.orgId : undefined;
   // Keep organization reads and private inventory behind the exact checkout return.
   const verifyingCheckout = checkingUsOrder || (!!flexReturn && !confirmedFlexOrgId);
-  const [managerView, setManagerView] = useState<"operators" | "reports" | "recruitment" | "desk" | "managers">(() =>
-    new URLSearchParams(search).get("view") === "desk" ? "desk" : new URLSearchParams(search).get("view") === "hiring" ? "recruitment" : "operators"
-  );
-  useEffect(() => {
-    const view = new URLSearchParams(search).get("view");
-    if (view === "desk") setManagerView("desk");
-    else if (view === "hiring") setManagerView("recruitment");
-    else if (view === "operators") setManagerView("operators");
-    else if (view === "reports") setManagerView("reports");
-  }, [search]);
+  const [requestedView, setRequestedView] = useState(() => managerViewFor(search));
+  const [filters, setFilters] = useState(defaultManagerFilters);
+  const { stage: rosterStage, status: intelFilter, sort: intelSortKey, direction: intelSortDir } = filters;
   const [rosterSearch, setRosterSearch] = useState("");
-  const [rosterStage, setRosterStage] = useState<"all" | "assigned" | "studying">("all");
   const [assignOpen, setAssignOpen] = useState(false);
   const [assignEmail, setAssignEmail] = useState("");
   const [assignName, setAssignName] = useState("");
@@ -350,6 +352,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
   // No result is chosen for the manager. A default would be saved as a real pass.
   const [outcomeResult, setOutcomeResult] = useState<"passed" | "failed" | "no_show" | "">("");
   const [outcomeDate, setOutcomeDate] = useState("");
+  const [planOpen, setPlanOpen] = useState(false);
   const [manageSeatsOpen, setManageSeatsOpen] = useState(false);
   const [newSeatCount, setNewSeatCount] = useState<number>(0);
   const [showWelcomeBanner, setShowWelcomeBanner] = useState(!!usOrder);
@@ -365,12 +368,18 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
   const [selectedOrgId, setSelectedOrgId] = useState<number | undefined>(usOrder?.orgId);
   const [assessmentMember, setAssessmentMember] = useState<{ orgId: number; memberId: number; label: string } | null>(null);
   const organizationQuery = trpc.org.listManagedOrganizations.useQuery(undefined, { retry: false, enabled: !verifyingCheckout });
-  const selection = { orgId: selectedOrgId ?? confirmedFlexOrgId };
+  // Multiple organizations never share a default. Restore only an id in the
+  // server's current list, and never override a verified checkout return.
+  const historySelection = typeof window !== "undefined" ? window.history?.state?.managerFilters?.orgId : undefined;
+  const restoredOrgId = organizationQuery.data && organizationQuery.data.length > 1
+    ? organizationQuery.data.find(org => org.id === historySelection)?.id
+    : undefined;
+  const selection = { orgId: selectedOrgId ?? confirmedFlexOrgId ?? restoredOrgId };
   function clearManagerDrafts() {
     setShowWelcomeBanner(false);
+    setPlanOpen(false);
     setRosterSearch("");
-    setRosterStage("all");
-    setIntelFilter("all");
+    setFilters(defaultManagerFilters);
     setAssignOpen(false);
     setAssignEmail("");
     setAssignName("");
@@ -392,13 +401,16 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
   }
   function handleOrganizationChange(value: string) {
     const nextOrgId = Number(value);
-    if (nextOrgId === selectedOrgId) return;
+    if (nextOrgId === selection.orgId) return;
     clearManagerDrafts();
-    setManagerView("operators");
+    setRequestedView("operators");
     setSelectedOrgId(nextOrgId);
+    navigate(managerHref(search, "operators"), {
+      replace: true, state: { managerFilters: { orgId: nextOrgId, ...defaultManagerFilters } },
+    });
   }
   const orgChooser = organizationQuery.data && organizationQuery.data.length > 1 ? (
-    <div className="space-y-2"><Label>Organization</Label><Select value={selectedOrgId ? String(selectedOrgId) : undefined} onValueChange={handleOrganizationChange}>
+    <div className="space-y-2"><Label>Organization</Label><Select value={selection.orgId ? String(selection.orgId) : undefined} onValueChange={handleOrganizationChange}>
       <SelectTrigger className="min-w-[220px]"><SelectValue placeholder="Choose an organization" /></SelectTrigger>
       <SelectContent>{organizationQuery.data.map(org => <SelectItem key={org.id} value={String(org.id)}>{org.name}{managerPlanLabel(org)} ({org.status})</SelectItem>)}</SelectContent>
     </Select></div>
@@ -443,9 +455,42 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
     if (draftOwner.current && draftOwner.current !== managerScope) clearManagerDrafts();
     draftOwner.current = managerScope;
   }, [managerScope]);
-  useEffect(() => {
-    if (overviewQuery.data?.province === "united-states" && managerView === "recruitment") setManagerView("operators");
-  }, [overviewQuery.data?.province, managerView]);
+  const managerView: ManagerView =
+    (requestedView === "recruitment" && overviewQuery.data?.province === "united-states") ||
+    (requestedView === "managers" && !overviewQuery.data?.isPrimaryOwner)
+      ? "operators" : requestedView;
+  useLayoutEffect(() => {
+    if (!managerScope) return;
+    const view = managerViewFor(search);
+    setRequestedView(view);
+    const prior = window.history?.state?.managerFilters;
+    const restored = managerFiltersFor(prior, orgInput.orgId);
+    setFilters(restored);
+    // Back can return to an entry created before an organization switch.
+    // Keep the verified selection on reload and discard the old filters.
+    if (prior && orgInput.orgId && prior.orgId !== orgInput.orgId) {
+      window.history.replaceState({
+        ...window.history.state, managerFilters: { orgId: orgInput.orgId, ...restored },
+      }, "");
+    }
+  }, [search, managerScope, orgInput.orgId]);
+
+  function setManagerView(view: ManagerView, feedback = false) {
+    setRequestedView(view);
+    navigate(managerHref(search, view, feedback), {
+      replace: view === managerView,
+      state: { managerFilters: { orgId: orgInput.orgId, ...filters } },
+    });
+  }
+  function filterOperators(change: Partial<ManagerFilters>) {
+    const next = { ...filters, ...change };
+    setFilters(next);
+    // Update this entry in place. Back returns to the prior section, and
+    // typing into the private search box never alters the URL or history.
+    window.history.replaceState({
+      ...window.history.state, managerFilters: { orgId: orgInput.orgId, ...next },
+    }, "");
+  }
 
   const deskAvailable = overviewQuery.isSuccess && !overviewQuery.isError && Boolean(overviewQuery.data?.managerEmail)
     && deskDeniedIdentity !== deskIdentity
@@ -605,9 +650,6 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
   const exportCSVQuery = trpc.orgIntel.exportTeamCSV.useQuery(orgInput, { enabled: false });
   const commandCohortQuery = trpc.orgIntel.getCommandCohortSummary.useQuery(orgInput, { retry: false, enabled: hasSeatContract && managerView === "reports" });
 
-  const [intelSortKey, setIntelSortKey] = useState<"readinessScore" | "accuracy" | "totalAttempts" | "lastActive">("readinessScore");
-  const [intelSortDir, setIntelSortDir] = useState<"asc" | "desc">("desc");
-  const [intelFilter, setIntelFilter] = useState<"all" | "at_risk" | "not_started" | "exam_ready">("all");
   const [reminderSent, setReminderSent] = useState<Set<string>>(new Set());
   const reminderKey = (email: string) => deskIdentity + ":" + email.trim().toLowerCase();
 
@@ -729,7 +771,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
     // more helpful message rather than a generic sign-in prompt.
     const isPostPurchaseTimeout = isPostPurchase && isUnauth;
     // Owned lapsed organizations remain discoverable for billing-only recovery.
-    const billingOrgId = selectedOrgId ??
+    const billingOrgId = selection.orgId ??
       (organizationQuery.data?.length === 1 ? organizationQuery.data[0].id : undefined);
     const recoveryOrg = organizationQuery.data?.find(org => org.id === billingOrgId);
     return (
@@ -823,7 +865,21 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
   const hasCanadianStripe = !usTeam && overview.isPrimaryOwner && hasSeatContract &&
     (overview.billingType === "stripe" || overview.billingType === "stripe-6m") && !!overview.stripeSubscriptionId;
   const minimumSeatIncrease = Math.max(5, overview.seatsTotal + 1, licencesUsedThisTerm);
-  const canIncreaseSeats = Number.isInteger(newSeatCount) && newSeatCount >= minimumSeatIncrease && newSeatCount <= 500;
+  const canIncreaseSeats = hasCanadianStripe && Number.isInteger(newSeatCount) && newSeatCount >= minimumSeatIncrease && newSeatCount <= 500;
+
+  const openSeatIncrease = () => {
+    if (!hasCanadianStripe || minimumSeatIncrease > 500) return;
+    setNewSeatCount(minimumSeatIncrease);
+    setManageSeatsOpen(true);
+  };
+  const addSeats = usTeam ? extraSeatRequest
+    : hasCanadianStripe && minimumSeatIncrease <= 500
+      ? <button type="button" className="workspace-text-link min-h-11" onClick={openSeatIncrease}>Add more seats</button>
+      : overview.isPrimaryOwner
+        ? <a className="min-h-11 content-center text-blue-700 underline" href="mailto:abello@echeloninstitute.ca?subject=Team%20seat%20request">Contact support about seats</a>
+        : <span>Ask the plan owner about additional seats.</span>;
+  const assignable = Math.max(0, Math.min(licencesAvailableThisTerm, seatsAvailable));
+  const attentionCount = attention.atRisk.length + attention.stalled.length;
 
   // Progress through the current subscription term
   const termProgressPct = (() => {
@@ -940,67 +996,14 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
         </div>
       )}
 
-      {/* Term progress bar — full-width strip below welcome banner, above header */}
-      {managerView !== "desk" && hasSeatContract && termRemainingPct !== null && overview.termEnd && (
-        <div className="teams-redesign__term-strip bg-white border-b border-slate-100 px-6 py-3">
-          <div className="max-w-6xl mx-auto">
-            <div className="flex items-center justify-between mb-1.5">
-              <div className="flex items-center gap-1.5 text-xs text-slate-500">
-                <CalendarDays className="w-3.5 h-3.5" />
-                <span>{sixMonthPlan ? "All Streams · billed every 6 months" : "Annual access"}</span>
-                {overview.termStart && (
-                  <span className="text-slate-500">
-                    · Started {formatDate(overview.termStart)}
-                  </span>
-                )}
-              </div>
-              <div className="flex items-center gap-2 text-xs">
-                <span
-                  className={
-                    termRemainingPct <= 10
-                      ? "text-red-600 font-semibold"
-                      : termRemainingPct <= 25
-                      ? "text-amber-600 font-medium"
-                      : "text-slate-500"
-                  }
-                >
-                  {termDays !== null && termDays > 0
-                    ? `${termDays} day${termDays === 1 ? "" : "s"} remaining`
-                    : "Expired"}
-                </span>
-                <span className="text-slate-500">·</span>
-                <span className="text-slate-500">{termEndLabel} {formatDate(overview.termEnd)}</span>
-              </div>
-            </div>
-            <Progress
-              aria-label="Contract time remaining"
-              value={termRemainingPct}
-              className="h-2 bg-slate-100"
-              indicatorClassName={
-                termRemainingPct > 50
-                  ? "bg-green-600"
-                  : termRemainingPct > 25
-                  ? "bg-amber-500"
-                  : "bg-red-500"
-              }
-            />
-            <div className="flex justify-between text-xs text-slate-500 mt-1">
-              <span>0%</span>
-              <span className="text-slate-500 font-medium">{termRemainingPct}% remaining</span>
-              <span>100%</span>
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* Header */}
       <header className="teams-dashboard-header bg-white border-b border-slate-200 px-4 sm:px-6 py-4 shadow-sm">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-2 flex-wrap">
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-3">
             <div className="manager-organization-icon w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center flex-shrink-0">
               <Building2 className="w-5 h-5 text-white" />
             </div>
-            <div>
+            <div className="min-w-0">
               <h1 className="text-base font-semibold text-slate-900 leading-tight [overflow-wrap:anywhere]">{overview.orgName}</h1>
               <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
                 <span>Manager Dashboard</span>
@@ -1018,7 +1021,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
               </div>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-2 max-sm:w-full">
             <Badge
               className={
                 overview.status === "active"
@@ -1031,16 +1034,26 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
               {overview.status === "active" ? "Active" : overview.status === "past_due" ? "Past Due" : "Cancelled"}
             </Badge>
             {orgChooser}
-            {/* Bug fix: Manage Seats button wired to updateTeamSeats */}
+            <Button
+              type="button"
+              variant="outline"
+              className="ml-auto min-h-11 sm:hidden"
+              aria-controls="team-plan-controls"
+              aria-expanded={planOpen}
+              onClick={() => setPlanOpen(open => !open)}
+            >
+              <Settings aria-hidden="true" className="mr-1.5 size-4" />
+              Manage plan
+              <ChevronRight aria-hidden="true" className={`ml-1 size-4 ${planOpen ? "-rotate-90" : "rotate-90"}`} />
+            </Button>
+          </div>
+          <div id="team-plan-controls" className={`${planOpen ? "grid" : "hidden"} w-full flex-wrap items-center gap-2 sm:flex sm:w-auto`}>
             {hasCanadianStripe && (
               <Button
                 variant="outline"
                 size="sm"
-                className="text-slate-600 border-slate-200 hover:bg-slate-50 hidden sm:flex"
-                onClick={() => {
-                  setNewSeatCount(minimumSeatIncrease);
-                  setManageSeatsOpen(true);
-                }}
+                className="min-h-11 text-slate-600 border-slate-200 hover:bg-slate-50"
+                onClick={openSeatIncrease}
                 disabled={minimumSeatIncrease > 500}
               >
                 <Settings className="w-4 h-4 mr-1.5" />
@@ -1052,7 +1065,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
               <Button
                 variant="outline"
                 size="sm"
-                className="text-slate-600 border-slate-200 hover:bg-slate-50 flex"
+                className="min-h-11 text-slate-600 border-slate-200 hover:bg-slate-50 flex"
                 onClick={() => billingPortal.mutate({ scope: "team", orgId: overview.orgId })}
                 disabled={billingPortal.isPending}
               >
@@ -1060,15 +1073,18 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
                 {billingPortal.isPending ? "Opening..." : "Manage Billing"}
               </Button>
             )}
-            {usSubscription && <Button size="sm" variant="outline" onClick={() => {
-              flushSync(() => setManagerView("operators"));
+            {usSubscription && <Button size="sm" variant="outline" className="min-h-11" onClick={() => {
+              flushSync(() => {
+                setPlanOpen(false);
+                setManagerView("operators");
+              });
               document.getElementById("certificates")?.scrollIntoView({ block: "start" });
             }}>License renewals</Button>}
-            <a href="mailto:abello@echeloninstitute.ca" className="text-xs font-medium text-blue-700 underline px-2 py-2">Team support</a>
+            <a href="mailto:abello@echeloninstitute.ca" className="min-h-11 content-center text-center text-sm font-medium text-blue-700 underline px-2 py-2">Team support</a>
             <Button
               variant="outline"
               size="sm"
-              className="text-blue-700 border-blue-200 hover:bg-blue-50 hidden sm:flex"
+              className="min-h-11 text-blue-700 border-blue-200 hover:bg-blue-50"
               onClick={() => navigate(trainingPath)}
             >
               <ClipboardList className="w-4 h-4 mr-1.5" />
@@ -1077,7 +1093,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
             <Button
               variant="ghost"
               size="sm"
-              className="text-slate-500 hover:text-slate-700"
+              className="min-h-11 text-slate-500 hover:text-slate-700"
               onClick={logout}
               disabled={logoutPending}
             >
@@ -1089,12 +1105,9 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
       </header>
 
       {selfStudyCourses.length > 0 && (
-        <section aria-label="Your learner access" className="border-b border-blue-100 bg-blue-50 px-4 py-4 sm:px-6">
-          <div className="max-w-6xl mx-auto flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h2 className="text-sm font-bold text-blue-950">Your learner seat is ready</h2>
-              <p className="mt-1 text-sm text-blue-800">Open your assigned course material from the learner workspace. Your manager dashboard remains available here.</p>
-            </div>
+        <section aria-label="Your learner access" className="border-b border-blue-100 bg-blue-50 px-4 py-2 sm:px-6">
+          <div className="max-w-6xl mx-auto flex flex-wrap gap-x-3 items-center">
+            <h2 className="text-sm font-bold text-blue-950">Your learner seat is ready</h2>
             <div className="flex flex-wrap gap-2">
               {selfStudyCourses.map(course => (
                 <Link key={course.courseKey} href={course.quizPath} className="inline-flex items-center rounded-lg bg-blue-700 px-3 py-2 text-xs font-bold text-white hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2">
@@ -1107,16 +1120,22 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
         </section>
       )}
 
-      <main className={`teams-dashboard-main max-w-6xl mx-auto px-4 sm:px-6 ${managerView === "desk" ? "py-4 space-y-4" : "py-6 sm:py-8 space-y-6 sm:space-y-8"}`}>
+      <main className="teams-dashboard-main max-w-6xl mx-auto px-4 sm:px-6 py-4 space-y-4">
 
+        <nav className="workspace-view-tabs manager-view-tabs" aria-label="Manager dashboard views">
+          <button type="button" aria-pressed={managerView === "operators"} onClick={() => setManagerView("operators")}>Operators<span className="max-sm:sr-only"> and access</span></button>
+          <button type="button" aria-pressed={managerView === "reports"} onClick={() => setManagerView("reports")}>Reports<span className="max-sm:sr-only"> and outcomes</span></button>
+          {!usTeam && <button type="button" aria-pressed={managerView === "recruitment"} onClick={() => setManagerView("recruitment")}>Recruitment<span className="max-sm:sr-only"> assessments</span></button>}
+          {overview.isPrimaryOwner && <button type="button" aria-pressed={managerView === "managers"} onClick={() => setManagerView("managers")}>Managers</button>}
+          <button type="button" aria-pressed={managerView === "desk"} onClick={() => setManagerView("desk")}>Training Desk {deskAvailable && <FeatureAnnouncementNewLabel />}</button>
+        </nav>
         <FeatureAnnouncements audience="manager" identityKey={overview.managerEmail} organizationId={overview.orgId}
-          compact={managerView === "desk"}
-          available={deskAvailable} onTryFeature={() => { setManagerView("desk"); navigate("/team?view=desk"); }}
+          compact
+          available={deskAvailable} onTryFeature={() => setManagerView("desk")}
           onFeedback={() => {
             if (!deskAvailable) return;
             setDeskFeedbackRequest(old => ({ key: deskIdentity, count: old.key === deskIdentity ? old.count + 1 : 1 }));
-            setManagerView("desk");
-            navigate("/team?view=desk#desk-feedback");
+            setManagerView("desk", true);
           }}
           onEvent={event => {
             if (!deskAvailable || event.announcementId !== "training-desk-v1") return;
@@ -1132,16 +1151,6 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
             });
           }} />
 
-        {/* Metric cards */}
-        {managerView !== "desk" && seatMetricGrid}
-
-        <nav className={`workspace-view-tabs${managerView === "desk" ? " workspace-view-tabs--desk" : ""}`} aria-label="Manager dashboard views" style={managerView === "desk" ? { marginBottom: 0 } : undefined}>
-          <button type="button" aria-pressed={managerView === "operators"} onClick={() => setManagerView("operators")}>Operators and access</button>
-          <button type="button" aria-pressed={managerView === "reports"} onClick={() => setManagerView("reports")}>Reports and outcomes</button>
-          {!usTeam && <button type="button" aria-pressed={managerView === "recruitment"} onClick={() => setManagerView("recruitment")}>Recruitment assessments</button>}
-          {overview.isPrimaryOwner && <button type="button" aria-pressed={managerView === "managers"} onClick={() => setManagerView("managers")}>Managers</button>}
-          <button type="button" aria-pressed={managerView === "desk"} onClick={() => setManagerView("desk")}>Training Desk {deskAvailable && <FeatureAnnouncementNewLabel />}</button>
-        </nav>
         {managerView === "managers" && overview.isPrimaryOwner && <ManagerAccess key={deskIdentity} owner={overview.managerEmail} orgId={overview.orgId} orgName={overview.orgName}/>}
         {managerView === "desk" && (deskAvailable
           ? <ManagedTrainingDesk key={deskIdentity} orgId={overview.orgId} identityKey={deskStatus.data!.actorEmail}
@@ -1175,110 +1184,22 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
         {!usTeam && managerView === "recruitment" && (hasSeatContract ? <RecruitmentPanel key={overview.orgId} orgId={overview.orgId} /> : <section className="rounded-xl border border-slate-200 bg-white p-6"><h2 className="text-lg font-semibold text-slate-900">Recruitment assessments</h2><p className="mt-2 text-sm text-slate-600">This first version uses existing Annual team seats. Flex-only recruitment assessments are not available yet. Your current team access is unchanged.</p><a className="mt-3 inline-block text-sm font-semibold text-blue-700 underline" href="mailto:abello@echeloninstitute.ca">Contact team support</a></section>)}
         {managerView === "operators" && <section aria-label="Operator management" className="manager-operators">
         {hasSeatContract && <>
-        {/* Pass rate summary: same definition as the Exam results panel on the Reports tab */}
-        {passRateQuery.data && passRateQuery.data.total > 0 && (
-          <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 flex items-center justify-between">
-            <div>
-              <p className="text-sm font-semibold text-blue-900">Pass rate this term</p>
-              <p className="text-xs text-blue-800 mt-0.5">
-                {passRateQuery.data.passed} of {passRateQuery.data.total} who sat the exam passed (first recorded result per operator and course
-                {passRateQuery.data.noShow ? `; ${passRateQuery.data.noShow} no-show${passRateQuery.data.noShow === 1 ? "" : "s"} not counted` : ""}).
-                Results are entered by managers and are not verified.
-              </p>
-            </div>
-            <span className="text-3xl font-bold text-blue-900">{passRateQuery.data.passRate}%</span>
-          </div>
-        )}
-
-        {/* Needs Focus panel — operators below the strong-indicator threshold */}
-        {needsFocusMembers.length > 0 && (
-          <div className="bg-orange-50 border border-orange-200 rounded-xl p-5">
-            <div className="flex items-center gap-2 text-orange-700 font-semibold text-sm mb-3">
-              <AlertTriangle className="w-4 h-4" />
-              {needsFocusMembers.length} Operator{needsFocusMembers.length === 1 ? "" : "s"} Need{needsFocusMembers.length === 1 ? "s" : ""} Focus
-              <span className="text-orange-400 font-normal text-xs ml-1">Below 80% study estimate</span>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {needsFocusMembers.map(m => (
-                <div key={m.id} className="flex items-center justify-between bg-white border border-orange-100 rounded-lg px-3 py-2.5">
-                  <div className="min-w-0">
-                    {m.name && <div className="text-sm font-medium text-slate-800 truncate">{m.name}</div>}
-                    <div className={`text-xs truncate ${m.name ? "text-slate-500" : "text-sm font-medium text-slate-800"}`}>{m.email}</div>
-                  </div>
-                  <span className={`ml-3 flex-shrink-0 text-sm font-bold ${
-                    (m.accuracy ?? 0) >= 50 ? "text-amber-600" : "text-red-600"
-                  }`}>{m.accuracy !== null ? `${m.accuracy}%` : "—"}</span>
-                </div>
-              ))}
-            </div>
-            <p className="text-xs text-orange-500 mt-3">
-              Consider reaching out to these operators or adjusting their study schedule.
-            </p>
-          </div>
-        )}
-
-        {/* Attention panel */}
-        {(attention.atRisk.length > 0 || attention.stalled.length > 0) && (
-          <div className="bg-amber-50 border border-amber-200 rounded-xl p-6 space-y-4">
-            <div className="flex items-center gap-2 text-amber-700 font-medium">
-              <AlertTriangle className="w-5 h-5" />
-              Needs Attention ({attention.atRisk.length + attention.stalled.length})
-            </div>
-            {attention.atRisk.length > 0 && (
-              <div>
-                <p className="text-xs text-amber-600 uppercase tracking-wider mb-2 font-semibold">Exam approaching — study estimate needs attention</p>
-                <div className="space-y-2">
-                  {attention.atRisk.map(op => (
-                    <div key={`${op.memberId}:${op.courseKey}`} className="flex items-center justify-between bg-white border border-amber-100 rounded-lg px-4 py-3">
-                      <div>
-                        <div className="text-sm font-medium text-slate-800">{op.email}</div>
-                        <div className="text-xs text-slate-500">
-                          {op.courseLabel} · Exam in {op.daysUntilExam} day{op.daysUntilExam === 1 ? "" : "s"} · {op.courseAccuracy}% course practice accuracy
-                        </div>
-                      </div>
-                      <Badge className="bg-red-50 text-red-700 border-red-200 text-xs">At Risk</Badge>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-            {attention.stalled.length > 0 && (
-              <div>
-                <p className="text-xs text-amber-600 uppercase tracking-wider mb-2 font-semibold">Stalled operators</p>
-                <div className="space-y-2">
-                  {attention.stalled.map(op => (
-                    <div key={op.email} className="flex items-center justify-between bg-white border border-amber-100 rounded-lg px-4 py-3">
-                      <div>
-                        <div className="text-sm font-medium text-slate-800">{op.email}</div>
-                        <div className="text-xs text-slate-500">
-                          {op.reason === "never_started"
-                            ? "Never started — assigned 7+ days ago"
-                            : `Inactive for ${op.daysSinceActivity} day${op.daysSinceActivity === 1 ? "" : "s"}`}
-                        </div>
-                      </div>
-                      <Badge className="bg-slate-100 text-slate-500 border-slate-200 text-xs">
-                        <Clock className="w-3 h-3 mr-1" />
-                        {op.reason === "never_started" ? "Never Started" : "Inactive"}
-                      </Badge>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-
         {usAccessPaused && <p role="status" className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
           Course assignment and study reminders are unavailable. Check the paid term and course availability with team support.
         </p>}
         {/* Roster */}
         <div>
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <div><h2 className="text-lg font-semibold text-slate-900">Your operators</h2><p className="text-sm text-slate-500 mt-1">Assigned access and recorded study activity in one place.</p></div>
+            <div>
+              <h2 className="text-lg font-semibold text-slate-900">Your operators</h2>
+              <p className="text-sm font-medium text-slate-700 mt-1">
+                {assignable} of {overview.seatsTotal} seats available for new operators
+              </p>
+            </div>
             <Button
               onClick={() => setAssignOpen(true)}
-              disabled={seatsAvailable <= 0 || usAccessPaused}
-              className="bg-blue-600 hover:bg-blue-700 text-white"
+              disabled={seatsAvailable <= 0 || usAccessPaused || !hasActiveSeatAccess}
+              className="min-h-11 bg-blue-600 hover:bg-blue-700 text-white max-sm:w-full"
               size="sm"
             >
               <UserPlus className="w-4 h-4 mr-1" />
@@ -1286,12 +1207,21 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
             </Button>
           </div>
 
+          {!usTeam && !hasActiveSeatAccess ? (
+            <p role="status" className="text-sm text-amber-900">Assignment requires an active seat term. Check your plan or contact team support.</p>
+          ) : !usAccessPaused && assignable === 0 ? (
+            <p role="status" className="text-sm text-slate-700">
+              {seatsAvailable <= 0 ? "All seats are in use." : "All named licences have been used this term. Previously assigned operators may still be reactivated."} {addSeats}
+            </p>
+          ) : null}
           {activeMembers.length > 0 && <div className="manager-roster-filters">
             <label>Find an operator<input type="search" value={rosterSearch} onChange={event => setRosterSearch(event.target.value)} placeholder="Name or email" /></label>
-            <label>Study activity<select value={rosterStage} onChange={event => setRosterStage(event.target.value as typeof rosterStage)}><option value="all">All operators</option><option value="assigned">Assigned · not started</option><option value="studying">Studying</option></select></label>
+            <label>Study activity<select value={rosterStage} onChange={event => filterOperators({ stage: event.target.value as typeof rosterStage })}><option value="all">All operators</option><option value="assigned">Assigned · not started</option><option value="studying">Studying</option></select></label>
             <span role="status">{displayedMembers.length} of {activeMembers.length} operators</span>
           </div>}
-          <p className="text-sm text-slate-500 mb-3">Use study activity to see who has started practising.</p>
+          {attentionCount > 0 && <button type="button" className="workspace-text-link mb-2 min-h-11 text-sm" onClick={() => setManagerView("reports")}>
+            Review {attentionCount} study {attentionCount === 1 ? "alert" : "alerts"} in Reports
+          </button>}
           {membersQuery.isLoading ? <div role="status" className="p-6 text-slate-600">Loading your operators…</div> : membersQuery.isError ? <div role="alert" className="p-6 text-slate-600">Your operator list could not load. <button type="button" className="workspace-text-link" onClick={() => membersQuery.refetch()}>Retry</button></div> : activeMembers.length === 0 ? (
             <div className="bg-white border border-dashed border-slate-300 rounded-xl p-12 text-center shadow-sm">
               <div className="w-14 h-14 rounded-full bg-blue-50 flex items-center justify-center mx-auto mb-4">
@@ -1301,20 +1231,6 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
               <p className="text-xs text-slate-500 mb-5 max-w-xs mx-auto">
                 Assign seats to your operators so they can start studying. Each operator gets their own login and progress tracking.
               </p>
-              <Button
-                onClick={() => setAssignOpen(true)}
-                disabled={seatsAvailable <= 0 || usAccessPaused}
-                className="bg-blue-600 hover:bg-blue-700 text-white"
-                size="sm"
-              >
-                <UserPlus className="w-4 h-4 mr-1.5" />
-                Assign Your First Seat
-              </Button>
-              {seatsAvailable === 0 && (
-                <p className="text-xs text-amber-600 mt-3">
-                  All seats are in use. {usTeam ? extraSeatRequest : <Link href="/teams"><span className="underline cursor-pointer">Add more seats</span></Link>}
-                </p>
-              )}
             </div>
           ) : (
             <div className="manager-roster bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm overflow-x-auto">
@@ -1574,6 +1490,154 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
         {/* ── Phase 5: Team Intelligence Sections ─────────────────────────── */}
 
         <section className="team-outcomes-report" data-view-active={managerView === "reports"}>
+        {hasSeatContract && <div className="space-y-4 mb-5">
+          {seatMetricGrid}
+      {hasSeatContract && termRemainingPct !== null && overview.termEnd && (
+        <div className="teams-redesign__term-strip bg-white border-b border-slate-100 px-6 py-3">
+          <div className="max-w-6xl mx-auto">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+                <CalendarDays className="w-3.5 h-3.5" />
+                <span>{sixMonthPlan ? "All Streams · billed every 6 months" : "Annual access"}</span>
+                {overview.termStart && (
+                  <span className="text-slate-500">
+                    · Started {formatDate(overview.termStart)}
+                  </span>
+                )}
+              </div>
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span
+                  className={
+                    termRemainingPct <= 10
+                      ? "text-red-600 font-semibold"
+                      : termRemainingPct <= 25
+                      ? "text-amber-600 font-medium"
+                      : "text-slate-500"
+                  }
+                >
+                  {termDays !== null && termDays > 0
+                    ? `${termDays} day${termDays === 1 ? "" : "s"} remaining`
+                    : "Expired"}
+                </span>
+                <span className="text-slate-500">·</span>
+                <span className="text-slate-500">{termEndLabel} {formatDate(overview.termEnd)}</span>
+              </div>
+            </div>
+            <Progress
+              aria-label="Contract time remaining"
+              value={termRemainingPct}
+              className="h-2 bg-slate-100"
+              indicatorClassName={
+                termRemainingPct > 50
+                  ? "bg-green-600"
+                  : termRemainingPct > 25
+                  ? "bg-amber-500"
+                  : "bg-red-500"
+              }
+            />
+            <div className="flex justify-between text-xs text-slate-500 mt-1">
+              <span>0%</span>
+              <span className="text-slate-500 font-medium">{termRemainingPct}% remaining</span>
+              <span>100%</span>
+            </div>
+          </div>
+        </div>
+      )}
+
+        {/* Pass rate summary: same definition as the Exam results panel on the Reports tab */}
+        {passRateQuery.data && passRateQuery.data.total > 0 && (
+          <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 flex items-center justify-between">
+            <div>
+              <p className="text-sm font-semibold text-blue-900">Pass rate this term</p>
+              <p className="text-xs text-blue-800 mt-0.5">
+                {passRateQuery.data.passed} of {passRateQuery.data.total} who sat the exam passed (first recorded result per operator and course
+                {passRateQuery.data.noShow ? `; ${passRateQuery.data.noShow} no-show${passRateQuery.data.noShow === 1 ? "" : "s"} not counted` : ""}).
+                Results are entered by managers and are not verified.
+              </p>
+            </div>
+            <span className="text-3xl font-bold text-blue-900">{passRateQuery.data.passRate}%</span>
+          </div>
+        )}
+
+        {/* Needs Focus panel — operators below the strong-indicator threshold */}
+        {needsFocusMembers.length > 0 && (
+          <div className="bg-orange-50 border border-orange-200 rounded-xl p-5">
+            <div className="flex items-center gap-2 text-orange-700 font-semibold text-sm mb-3">
+              <AlertTriangle className="w-4 h-4" />
+              {needsFocusMembers.length} Operator{needsFocusMembers.length === 1 ? "" : "s"} Need{needsFocusMembers.length === 1 ? "s" : ""} Focus
+              <span className="text-orange-400 font-normal text-xs ml-1">Below 80% study estimate</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {needsFocusMembers.map(m => (
+                <div key={m.id} className="flex items-center justify-between bg-white border border-orange-100 rounded-lg px-3 py-2.5">
+                  <div className="min-w-0">
+                    {m.name && <div className="text-sm font-medium text-slate-800 truncate">{m.name}</div>}
+                    <div className={`text-xs truncate ${m.name ? "text-slate-500" : "text-sm font-medium text-slate-800"}`}>{m.email}</div>
+                  </div>
+                  <span className={`ml-3 flex-shrink-0 text-sm font-bold ${
+                    (m.accuracy ?? 0) >= 50 ? "text-amber-600" : "text-red-600"
+                  }`}>{m.accuracy !== null ? `${m.accuracy}%` : "—"}</span>
+                </div>
+              ))}
+            </div>
+            <p className="text-xs text-orange-500 mt-3">
+              Consider reaching out to these operators or adjusting their study schedule.
+            </p>
+          </div>
+        )}
+
+        {/* Attention panel */}
+        {(attention.atRisk.length > 0 || attention.stalled.length > 0) && (
+          <div className="bg-amber-50 border border-amber-200 rounded-xl p-6 space-y-4">
+            <div className="flex items-center gap-2 text-amber-700 font-medium">
+              <AlertTriangle className="w-5 h-5" />
+              Needs Attention ({attention.atRisk.length + attention.stalled.length})
+            </div>
+            {attention.atRisk.length > 0 && (
+              <div>
+                <p className="text-xs text-amber-600 uppercase tracking-wider mb-2 font-semibold">Exam approaching — study estimate needs attention</p>
+                <div className="space-y-2">
+                  {attention.atRisk.map(op => (
+                    <div key={`${op.memberId}:${op.courseKey}`} className="flex items-center justify-between bg-white border border-amber-100 rounded-lg px-4 py-3">
+                      <div>
+                        <div className="text-sm font-medium text-slate-800">{op.email}</div>
+                        <div className="text-xs text-slate-500">
+                          {op.courseLabel} · Exam in {op.daysUntilExam} day{op.daysUntilExam === 1 ? "" : "s"} · {op.courseAccuracy}% course practice accuracy
+                        </div>
+                      </div>
+                      <Badge className="bg-red-50 text-red-700 border-red-200 text-xs">At Risk</Badge>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            {attention.stalled.length > 0 && (
+              <div>
+                <p className="text-xs text-amber-600 uppercase tracking-wider mb-2 font-semibold">Stalled operators</p>
+                <div className="space-y-2">
+                  {attention.stalled.map(op => (
+                    <div key={op.email} className="flex items-center justify-between bg-white border border-amber-100 rounded-lg px-4 py-3">
+                      <div>
+                        <div className="text-sm font-medium text-slate-800">{op.email}</div>
+                        <div className="text-xs text-slate-500">
+                          {op.reason === "never_started"
+                            ? "Never started — assigned 7+ days ago"
+                            : `Inactive for ${op.daysSinceActivity} day${op.daysSinceActivity === 1 ? "" : "s"}`}
+                        </div>
+                      </div>
+                      <Badge className="bg-slate-100 text-slate-500 border-slate-200 text-xs">
+                        <Clock className="w-3 h-3 mr-1" />
+                        {op.reason === "never_started" ? "Never Started" : "Inactive"}
+                      </Badge>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        </div>}
         {showFlex && overview.orgId && <FlexProgressDashboard key={`progress-${overview.orgId}`} orgId={overview.orgId} usFlex={usFlex} />}
         {showFlex && overview.orgId && <FlexLearnerDrilldowns key={overview.orgId} orgId={overview.orgId} />}
         {assessmentMember?.orgId === overview.orgId && <div className="mt-4">
@@ -1740,7 +1804,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
                 <select
                   aria-label="Filter operators"
                   value={intelFilter}
-                  onChange={e => setIntelFilter(e.target.value as typeof intelFilter)}
+                  onChange={e => filterOperators({ status: e.target.value as typeof intelFilter })}
                   className="text-xs border border-slate-200 rounded-lg px-2 py-1.5 bg-white text-slate-600"
                 >
                   <option value="all">All operators</option>
@@ -1751,7 +1815,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
                 <select
                   aria-label="Sort operators"
                   value={intelSortKey}
-                  onChange={e => setIntelSortKey(e.target.value as typeof intelSortKey)}
+                  onChange={e => filterOperators({ sort: e.target.value as typeof intelSortKey })}
                   className="text-xs border border-slate-200 rounded-lg px-2 py-1.5 bg-white text-slate-600"
                 >
                   <option value="readinessScore">Sort: Study Estimate</option>
@@ -1762,7 +1826,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
                 <button
                   type="button"
                   aria-label={intelSortDir === "asc" ? "Sort highest first" : "Sort lowest first"}
-                  onClick={() => setIntelSortDir(d => d === "asc" ? "desc" : "asc")}
+                  onClick={() => filterOperators({ direction: intelSortDir === "asc" ? "desc" : "asc" })}
                   className="p-1.5 border border-slate-200 rounded-lg bg-white text-slate-500 hover:text-slate-700"
                 >
                   <ArrowUpDown className="w-3.5 h-3.5" />
@@ -1989,14 +2053,13 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
         )}
 
         {/* Footer links */}
-        <div className="flex items-center gap-4 text-xs text-slate-500 pt-4 border-t border-slate-200">
-          {usTeam && !usFlex ? extraSeatRequest : <Link href={usFlex ? "/us/teams?plan=flex#team-plans" : "/teams"}>
+        <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 pt-4 border-t border-slate-200">
+          {hasSeatContract ? (managerView !== "operators" || assignable > 0 || !hasActiveSeatAccess ? addSeats : null) : <Link href={usFlex ? "/us/teams?plan=flex#team-plans" : "/teams"}>
             <span className="hover:text-slate-600 cursor-pointer flex items-center gap-1">
               <ExternalLink className="w-3 h-3" />
-              {hasSeatContract ? "Add more seats" : "Buy more Course Passes"}
+              Buy more Course Passes
             </span>
           </Link>}
-          <span>·</span>
           <span>{hasSeatContract ? `${termLabel} term ends ${formatDate(overview.termEnd)}` : "Course Pass dates are shown per licence"}</span>
         </div>
       </main>
@@ -2127,7 +2190,7 @@ export function OrgDashboard({ usOrder }: { usOrder?: UsOrder } = {}) {
       </Dialog>}
 
       {/* Manage Seats modal — wires updateTeamSeats mutation */}
-      {!usTeam && hasSeatContract && <Dialog open={manageSeatsOpen} onOpenChange={setManageSeatsOpen}>
+      {hasCanadianStripe && <Dialog open={manageSeatsOpen} onOpenChange={setManageSeatsOpen}>
         <DialogContent className="bg-white border-slate-200 max-w-sm">
           <DialogHeader>
             <DialogTitle className="text-slate-900">{sixMonthPlan ? "Add six-month seats" : "Add Annual Seats"}</DialogTitle>

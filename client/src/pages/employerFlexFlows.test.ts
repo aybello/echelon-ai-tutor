@@ -406,12 +406,20 @@ describe("manager product terms and existing server contracts", () => {
     expect(manager).toContain('billingPortal.mutate({ scope: "team", orgId: overview.orgId })');
     expect(manager).toContain('billingPortal.mutate({ ...orgInput, scope: "team" })');
   });
+  it("does not mount a paid seat form for a delegated manager", () => {
+    state.renderDialogs = true;
+    state.overview.isPrimaryOwner = false;
+    expect(renderManager()).not.toContain('min="11"');
+    expect(button("Add Seats")).toBeUndefined();
+  });
   it.each([4, 7, 9, 10, 10.5, 501])("disables unsupported seat quantity %s", count => {
+    state.overview.isPrimaryOwner = true;
     state.renderDialogs = true; state.seatCount = count; renderManager();
     expect(button("Add Seats").disabled).toBe(true);
     button("Add Seats").onClick(); expect(state.mutations).toEqual([]);
   });
   it("allows only a valid increase and explains support-only renewal reductions", () => {
+    state.overview.isPrimaryOwner = true;
     state.renderDialogs = true; state.seatCount = 11;
     const html = renderManager();
     expect(html).toContain('min="11"'); expect(html).toContain('max="500"');
@@ -420,6 +428,7 @@ describe("manager product terms and existing server contracts", () => {
     expect(state.mutations).toEqual([{ namespace: "stripe", procedure: "updateTeamSeats", input: { orgId: 7, seats: 11 } }]);
   });
   it("enforces the five-seat and used-licence floors", () => {
+    state.overview.isPrimaryOwner = true;
     state.renderDialogs = true; state.overview.seatsTotal = 2; state.overview.seatsUsedThisTerm = 3; state.seatCount = 4;
     expect(renderManager()).toContain('min="5"'); expect(button("Add Seats").disabled).toBe(true);
     state.buttons = []; state.overview.seatsUsedThisTerm = 8; state.seatCount = 7;

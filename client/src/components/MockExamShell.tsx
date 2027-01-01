@@ -695,6 +695,37 @@ function MockExamWorkspace({
   const [timeLeft, setTimeLeft] = useState(EXAM_DURATION);
   const [flagged, setFlagged] = useState<number[]>([]);
   const [showReview, setShowReview] = useState(false);
+  const [reviewFilter, setReviewFilter] = useState<"all" | "missed" | "skipped" | "flagged">("all");
+  const reviewHeading = useRef<HTMLHeadingElement>(null);
+  const reviewToggle = useRef<HTMLButtonElement>(null);
+  const reviewReturn = useRef<HTMLElement | null>(null);
+  const reviewVisible = showReview && !authLoading && trackingActorKey === activityActorKey;
+  useEffect(() => {
+    setReviewFilter("all");
+    reviewReturn.current = null;
+  }, [sessionId, activityActorKey, productKey, reviewToken]);
+  useEffect(() => {
+    if (!reviewVisible) return;
+    const previous = reviewReturn.current;
+    const target = previous?.isConnected && !previous.hidden ? previous : reviewHeading.current;
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: "start" });
+  }, [reviewVisible]);
+
+  function closeReview() {
+    const heading = reviewHeading.current;
+    // Save a reference within this mounted review, never the answer or transcript.
+    const items = heading?.parentElement?.querySelectorAll<HTMLElement>("[data-review-item]:not([hidden])");
+    // A Back control can be far from the tutor or explanation just used.
+    // Prefer that interaction, falling back to the visible reading position.
+    if (!reviewReturn.current?.isConnected || reviewReturn.current.hidden) {
+      reviewReturn.current = (heading && heading.getBoundingClientRect().bottom < 0 && items)
+        ? Array.from(items).find(item => item.getBoundingClientRect().bottom > 110) ?? null : null;
+    }
+    setShowReview(false);
+    reviewToggle.current?.focus({ preventScroll: true });
+    reviewToggle.current?.scrollIntoView({ block: "center" });
+  }
   const [reportModal, setReportModal] = useState<{ id: number; text: string; module: string } | null>(null);
   const [showFeedbackModal, setShowFeedbackModal] = useState(false);
   const [selectedProvince, setSelectedProvince] = useState<string>(() => {
@@ -1248,11 +1279,11 @@ function MockExamWorkspace({
 
   // Ask for feedback once the learner has had time to read their score and weak topics.
   useEffect(() => {
-    if (examState !== "results" || !results) return;
+    if (examState !== "results" || !results || showReview) return;
     if (!shouldShowReviewPrompt()) return;
     const timer = setTimeout(() => setShowFeedbackModal(true), 25_000);
     return () => clearTimeout(timer);
-  }, [examState, results]);
+  }, [examState, results, showReview]);
 
   const currentQ = questions[currentIdx];
   const multiple = municipalGrade === "TX-MIX" && currentQ && texasReserved(productKey, currentQ.id);
@@ -1531,6 +1562,16 @@ function MockExamWorkspace({
   // ── RESULTS SCREEN ──────────────────────────────────────────────────────────
   if (examState === "results" && results) {
     const { correct, pct, passed, sortedModules } = results;
+    // Filters describe items available for review only. The signed score and
+    // weighted/scored-only result summaries above the review never change.
+    const filters = [
+      ["all", t("mock.review.all"), () => true],
+      ["missed", t("mock.review.missed"), (i: number) => questions[i].correct !== undefined &&
+        answers[i]?.selected != null && answers[i].selected !== questions[i].correct],
+      ["skipped", t("mock.results.statSkipped"), (i: number) => answers[i]?.selected === null],
+      ["flagged", t("mock.results.statFlagged"), (i: number) => flagged.includes(i)],
+    ] as const;
+    const matches = filters.find(([key]) => key === reviewFilter)![2];
     const mathCorrect = california && questions.filter((q, i) =>
       i >= california.count - california.mathCount && q.correct != null && answers[i]?.selected === q.correct).length;
     const correctItems = weighted
@@ -1595,7 +1636,15 @@ function MockExamWorkspace({
                 {t("mock.results.retake")}
               </button>
               <button
-                onClick={() => setShowReview(v => !v)}
+                ref={reviewToggle}
+                aria-expanded={reviewVisible}
+                onClick={() => {
+                  if (showReview) closeReview();
+                  else {
+                    setShowFeedbackModal(false);
+                    setShowReview(true);
+                  }
+                }}
                 // The useful next step, so it is the one solid button on the coloured card.
                 style={{ padding: "12px 28px", borderRadius: 10, background: "#fff", color: "#0F172A", border: "2px solid #fff", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }}
               >
@@ -1663,14 +1712,30 @@ function MockExamWorkspace({
             <div key={JSON.stringify([activityActorKey, productKey, sessionId, sessionToken, reviewToken])}
               hidden={!showReview}
               style={{ display: showReview ? undefined : "none", background: "#fff", borderRadius: 16, padding: "20px clamp(12px, 4vw, 24px)", marginBottom: 24, boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
-              <div style={{ fontSize: 13, fontWeight: 700, color: "#0F172A", marginBottom: 16 }}>{t("mock.review.heading")}</div>
+              <h2 ref={reviewHeading} tabIndex={-1} className="mes-review-heading">{t("mock.review.heading")}</h2>
+              <div className="mes-review-filters" role="group" aria-label={t("mock.review.filter")}>
+                {filters.map(([key, label, includes]) =>
+                  <button type="button" key={key} aria-pressed={key === reviewFilter}
+                    onClick={() => {
+                      if (reviewFilter !== key) reviewReturn.current = null;
+                      setReviewFilter(key);
+                    }}>
+                    {label} ({questions.filter((_, i) => includes(i)).length})
+                  </button>
+                )}
+              </div>
+              <button type="button" className="mes-review-back" onClick={closeReview}>{t("mock.review.back")}</button>
+              {!questions.some((_, i) => matches(i)) && <p role="status">{t("mock.review.empty")}</p>}
               {questions.map((q, i) => {
                 const a = answers[i];
                 const reviewAvailable = q.correct !== undefined;
                 const isCorrect = reviewAvailable && a?.selected === q.correct;
                 const wasSkipped = a?.selected === null;
                 return (
-                  <div key={q.id} style={{ marginBottom: 16, padding: "14px 16px", borderRadius: 12, background: !reviewAvailable ? "#F8FAFC" : wasSkipped ? "#FFF7ED" : isCorrect ? "#F0FDF4" : "#FFF1F2", border: `1px solid ${!reviewAvailable ? "#E2E8F0" : wasSkipped ? "#FED7AA" : isCorrect ? "#BBF7D0" : "#FECDD3"}` }}>
+                  <div key={q.id} hidden={!matches(i)} data-review-item={i} tabIndex={-1}
+                    onFocusCapture={event => { reviewReturn.current = event.currentTarget; }}
+                    onPointerDownCapture={event => { reviewReturn.current = event.currentTarget; }}
+                    style={{ marginBottom: 16, padding: "14px 16px", borderRadius: 12, background: !reviewAvailable ? "#F8FAFC" : wasSkipped ? "#FFF7ED" : isCorrect ? "#F0FDF4" : "#FFF1F2", border: `1px solid ${!reviewAvailable ? "#E2E8F0" : wasSkipped ? "#FED7AA" : isCorrect ? "#BBF7D0" : "#FECDD3"}` }}>
                     <div style={{ display: "flex", gap: 8, alignItems: "flex-start", marginBottom: 8 }}>
                       <span style={{ fontSize: 16, flexShrink: 0 }}>{!reviewAvailable ? "ℹ️" : wasSkipped ? "⏭️" : isCorrect ? "✅" : "❌"}</span>
                       <div style={{ fontSize: 13, fontWeight: 600, color: "#0F172A", lineHeight: 1.5 }}>Q{i + 1}. {q.question}</div>
@@ -1692,12 +1757,14 @@ function MockExamWorkspace({
                       </details>
                     )}
                     {(!isCorrect || wasSkipped) && (
-                      <ReviewAITutor q={q} userAnswerIdx={wasSkipped ? null : (a.selected ?? null)} examType={productKey} sessionToken={sessionToken} reviewToken={reviewToken} visible={showReview} t={t} />
+                      <ReviewAITutor q={q} userAnswerIdx={wasSkipped ? null : (a.selected ?? null)} examType={productKey} sessionToken={sessionToken} reviewToken={reviewToken} visible={reviewVisible && matches(i)} t={t} />
                     )}
                     </>}
                   </div>
                 );
               })}
+              {questions.filter((_, i) => matches(i)).length > 2 &&
+                <button type="button" className="mes-review-back" onClick={closeReview}>{t("mock.review.back")}</button>}
             </div>
           )}
 
@@ -1718,7 +1785,7 @@ function MockExamWorkspace({
             onClose={() => setReportModal(null)}
           />
         )}
-        {showFeedbackModal && (
+        {showFeedbackModal && !showReview && (
           <FeedbackModal
             examType={scoreExamType ?? productKey}
             feedbackType="mock_exam"

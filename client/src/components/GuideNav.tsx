@@ -1,3 +1,4 @@
+import { useGuideReturn } from "@/lib/guideReturn";
 import { ArrowRight, Bookmark, Box, Check, CircleHelp, LayoutGrid } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearch } from "wouter";
@@ -35,6 +36,7 @@ const LEVELS = ["oit", "1", "2", "3", "4"] as const;
 
 export default function GuideNav({ guideId, currentStepId, currentStepLabel, totalSteps }: GuideNavProps) {
   const t = useT();
+  const guideList = useGuideReturn();
   const progress = useGuideProgress(guideId, totalSteps, currentStepId);
   const { isUS, link, course, practice, originCourse } = useGuideCourse(guideId, currentStepId, progress);
   const search = useSearch();
@@ -58,10 +60,10 @@ export default function GuideNav({ guideId, currentStepId, currentStepLabel, tot
     <h1 className="sr-only" lang="en">{GUIDE_BY_ID[guideId].title}</h1>
     <GuideStudyRecording preferredCourse={labCourse?.courseKey} topic={currentStepLabel} unitsCompleted={progress.record.completedStepIds.length} />
     <div className="guide-nav__top">
-      <Link href={link("/guides")} className="guide-nav__hub-label"><LayoutGrid size={17} aria-hidden />{t("All guides", "Tous les guides")}</Link>
+      <Link state={{ guideList }} href={link("/guides")} className="guide-nav__hub-label"><LayoutGrid size={17} aria-hidden />{t("All guides", "Tous les guides")}</Link>
       <div className="guide-nav__rail" lang="en" ref={rail}>
         {GUIDE_REGISTRY.map(item =>
-          <Link key={item.id} href={link(item.route)} aria-current={guideId === item.id ? "page" : undefined}>
+          <Link key={item.id} state={{ guideList }} href={link(item.route)} aria-current={guideId === item.id ? "page" : undefined}>
             <GuideIcon guideId={item.id} size={15} /> {item.shortTitle}
           </Link>)}
       </div>

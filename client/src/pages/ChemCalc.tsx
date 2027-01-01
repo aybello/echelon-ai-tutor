@@ -1,3 +1,4 @@
+import { useGuideReturn } from "@/lib/guideReturn";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, useSearch } from "wouter";
 import {
@@ -72,6 +73,7 @@ function readPart(p: URLSearchParams) {
     : null;
 }
 export default function ChemCalc() {
+  const guideList = useGuideReturn();
   const t = useT(),
     search = useSearch(),
     params = new URLSearchParams(search);
@@ -538,10 +540,10 @@ export default function ChemCalc() {
         </section>
         <section className="pl-card ic-study">
           <div className="ic-flex">
-            <a href={link("/guides")}>
+            <Link href={link("/guides")} state={{ guideList }}>
               <ArrowLeft />
-              All study guides
-            </a>
+              {t("All study guides", "Tous les guides")}
+            </Link>
             <a href={link("/pumping", true, "cutaway")}>Pumping systems</a>
             <Link href={jarLab}>Jar test</Link>
             <Link href={residualLab}>Chlorine residual</Link>

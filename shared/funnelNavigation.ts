@@ -13,7 +13,7 @@ import { getActiveIndividualProductByKey } from "./products";
 import { quebecBank } from "./quebecBanks";
 import { hostnameFromAuthority, marketingRegion, siteForHostname } from "./sitePolicy";
 import { usStateIdentity } from "./usStateNames";
-import { readUSStudyContext, withUSStudyContext } from "./usStudyContext";
+import { isSharedUSBank, readUSStudyContext, withUSStudyContext } from "./usStudyContext";
 import { REPLACED_US_COURSES, getReleasedUSProduct } from "./usCommercialRelease";
 import { combinedUSWaterPracticeScope, getStateByCode, getStateBySlug, selectedUSCatalogueCourse, sharedUSCourses, US_STREAMS, usCatalogueCourses, type USStateConfig } from "./usExamRouting";
 import { statePracticeBank } from "./pennsylvaniaBanks";
@@ -25,6 +25,26 @@ export type FunnelProvince = typeof FUNNEL_PROVINCES[number];
 export function funnelProvince(value?: string | null): FunnelProvince | undefined {
   const code = value?.toUpperCase();
   return FUNNEL_PROVINCES.find(province => province === code);
+}
+
+/** Keep a deliberate Canadian practice choice on a shared bank when
+ * visiting the US site. Use on internal study links only, never checkout. */
+export function canadianPracticeHref(path: string, courseKey: string | undefined, search: string): string | undefined {
+  const course = courseKey && resolveCourseKey(courseKey);
+  if (!course || !course.isActive || !isSharedUSBank(course.questionBankKey) || !path.startsWith("/")) return;
+  const query = new URLSearchParams(search);
+  const canada = query.getAll("country").length === 1 && query.get("country") === "CA";
+  const province = hasNovaScotiaProvince(query) ? "NS"
+    : (!query.has("country") || canada) && query.getAll("province").length === 1
+      ? funnelProvince(query.get("province")) : undefined;
+  if (!province && !canada) return;
+  if (province === "NS" && !isNovaScotiaCourseSupported(course.courseKey)) return buildPricingHref(undefined, "NS");
+  const url = new URL(path, "https://echelon.invalid");
+  if (url.origin !== "https://echelon.invalid") return;
+  for (const key of ["province", "country", "state"]) url.searchParams.delete(key);
+  if (province) url.searchParams.set("province", province);
+  else url.searchParams.set("country", "CA");
+  return url.pathname + url.search + url.hash;
 }
 
 function productProvince(productKey: string, province?: string | null): FunnelProvince {
@@ -304,6 +324,10 @@ export function safeCurrentDestination(destination: string): string {
   }
   if (hasNovaScotiaProvince(url.searchParams)) {
     params.set("province", "NS");
+  } else if ((url.pathname === "/dashboard" || url.pathname === "/quick-10") &&
+      !params.has("province") && url.searchParams.getAll("country").length === 1 &&
+      url.searchParams.get("country") === "CA" && isSharedUSBank(resolveCourseKey(params.get("course") ?? "")?.questionBankKey ?? "")) {
+    params.set("country", "CA");
   } else if (url.searchParams.get("country") === "US") {
     params.set("country", "US");
     const state = usStateIdentity(url.searchParams.get("state"));
@@ -322,6 +346,9 @@ export function safeCurrentDestination(destination: string): string {
     const mock = getCoursesForFamily("us-state").find(course => course.mockExamPath === url.pathname);
     const grade = mock && municipalSelection(mock.courseKey, url.searchParams);
     if (grade && grade !== "invalid") params.set("grade", grade);
+  }
+  if (url.pathname === "/dashboard" && url.searchParams.getAll("view").length === 1 && url.searchParams.get("view") === "progress") {
+    params.set("view", "progress");
   }
   if (url.pathname === "/dashboard" && params.has("course")) {
     const result = dashboardExamResult(url.searchParams);

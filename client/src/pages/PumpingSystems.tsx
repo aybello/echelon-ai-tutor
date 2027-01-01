@@ -1,3 +1,4 @@
+import { useGuideReturn } from "@/lib/guideReturn";
 import { lazy, Suspense, useRef, useState } from "react";
 import { Link, useSearch } from "wouter";
 import {
@@ -93,6 +94,7 @@ function Lab({
   search: string;
   host?: string;
 }) {
+  const guideList = useGuideReturn();
   const t = useT();
   const [step, setStep] = useState<Step>(first.step);
   const [view, setView] = useState<View>(first.view);
@@ -485,9 +487,9 @@ function Lab({
         <Diagnostics us={us} apply={apply} />
         <section className="pl-card rig-links">
           <div className="pl-row">
-            <a href={link("/guides")}>
+            <Link href={link("/guides")} state={{ guideList }}>
               <ArrowLeft /> {t("All study guides", "Tous les guides")}
-            </a>
+            </Link>
             <a href={link("/distribution-guide")}>Water distribution</a>
             <a href={link("/collection-guide")}>Wastewater collection</a>
             <a href={link("/process-lab")}>

@@ -8,11 +8,9 @@ import RouteLandmark from "./components/RouteLandmark";
 import SkipLink from "./components/SkipLink";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { SiteLanguageProvider, tr } from "@/lib/siteLanguage";
-import { trpc } from "@/lib/trpc";
-import PhoneCollectionModal from "./components/PhoneCollectionModal";
+import { PhoneGate } from "./components/PhoneCollectionModal";
 import MarketingPageViewTracker from "./components/MarketingPageViewTracker";
 import GoogleAdsMeasurement from "./components/GoogleAdsNotice";
-import { useAuth } from "./_core/hooks/useAuth";
 import { lazy, Suspense, useLayoutEffect } from "react";
 import { isNovaScotiaCourseSurface, isNovaScotiaPathSupported } from "@shared/novaScotiaPreparation";
 import { studyRouteJurisdiction } from "@/lib/checkoutJurisdiction";
@@ -594,25 +592,6 @@ function NovaScotiaCourseGuard() {
   }, [location, navigate, savedProvince, search]);
 
   return <Router />;
-}
-
-/**
- * PhoneGate — renders a mandatory phone collection modal for any authenticated
- * user who hasn't yet provided a phone number. Cannot be dismissed.
- */
-function PhoneGate() {
-  const { user, loading } = useAuth();
-  const utils = trpc.useUtils();
-
-  // Only show after auth is resolved, user is logged in, and phone is missing
-  if (loading || !user) return null;
-  if ((user as any).phone) return null;
-
-  return (
-    <PhoneCollectionModal
-      onComplete={() => utils.auth.me.invalidate()}
-    />
-  );
 }
 
 function App() {

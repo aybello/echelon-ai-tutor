@@ -13,11 +13,13 @@ import { trpc } from "@/lib/trpc";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { Redirect, useLocation, useSearch } from "wouter";
 import { wastewaterStreamForProduct, wastewaterStudyHref } from "@shared/wastewaterPaths";
-import { dashboardExamResult, safeCurrentDestination, signInHref } from "@shared/funnelNavigation";
+import { canadianPracticeHref, courseProvinceHref, dashboardExamResult, funnelProvince, individualCheckoutState, safeCurrentDestination, signInHref } from "@shared/funnelNavigation";
 import { notifyIdentityChange } from "@shared/identityChange";
 import SiteNav from "@/components/SiteNav";
-import { withUSStudyContext } from "@shared/usStudyContext";
+import { mockStudyState } from "@shared/usMockFormat";
+import { isSharedUSBank, withUSStudyContext } from "@shared/usStudyContext";
 import { regionalWpiStudySearch } from "@/lib/courseNavigation";
+import { useDashboardPosition } from "@/hooks/useDashboardPosition";
 import StudyHomeCard from "@/components/StudyHomeCard";
 import Quick10Button from "@/components/Quick10Button";
 import { isQuick10Eligible, quick10Href } from "@/lib/nextStepHref";
@@ -45,8 +47,9 @@ import { hostnameFromAuthority, siteForHostname } from "@shared/sitePolicy";
 import { EndedPassList } from "@/components/EndedPassList";
 import { accessEndByCourse, endedPasses, passDate, passDaysLeft, usePassTerms } from "@/lib/passTerms";
 import {
-  AlertTriangle,
   BarChart3,
+  AlertTriangle,
+  RotateCcw,
   BookOpen,
   CalendarDays,
   ClipboardCheck,
@@ -55,7 +58,6 @@ import {
   Gauge,
   GraduationCap,
   ListChecks,
-  RotateCcw,
   Target,
 } from "lucide-react";
 
@@ -101,7 +103,9 @@ const SLATE_800 = "#F1F5F9";
 const SLATE_900 = "#FFFFFF";
 
 const DASHBOARD_RESPONSIVE_STYLES = `
-  .dashboard-metrics-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .dashboard-metrics-grid { display: grid; grid-template-columns: minmax(0, 1.8fr) repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .dashboard-readiness { grid-row: span 2; }
+  .dashboard-countdown { grid-column: span 2; }
   .dashboard-two-column { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
   .dashboard-two-one { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
   .dashboard-action-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 24px; }
@@ -110,10 +114,12 @@ const DASHBOARD_RESPONSIVE_STYLES = `
   .dashboard-section-title { display: flex; align-items: center; gap: 8px; }
   @media (max-width: 820px) {
     .dashboard-metrics-grid, .dashboard-action-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dashboard-readiness { grid-column: span 2; grid-row: auto; }
     .dashboard-two-column, .dashboard-two-one { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 520px) {
     .dashboard-metrics-grid, .dashboard-action-grid { grid-template-columns: minmax(0, 1fr); }
+    .dashboard-readiness, .dashboard-countdown { grid-column: auto; }
     .dashboard-mobile-actions { width: 100%; flex-wrap: wrap; }
     .dashboard-mobile-actions > a { flex: 1; text-align: center; }
   }
@@ -205,7 +211,7 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
   const requestedResult = allowLinkedResult ? dashboardExamResult(dashboardParams) : null;
   const selectedCourseKey = requestedCourse ? resolveCourseKey(requestedCourse)?.courseKey : undefined;
 
-  const [dashboardView, setDashboardView] = useState<"study" | "progress">(requestedResult || dashboardParams.get("view") === "progress" ? "progress" : "study");
+  const dashboardView = requestedResult || (dashboardParams.getAll("view").length === 1 && dashboardParams.get("view") === "progress") ? "progress" : "study";
   const [otpEmail, setOtpEmail] = useState("");
   const [otpCode, setOtpCode] = useState("");
   const [otpStep, setOtpStep] = useState<"email" | "code">("email");
@@ -249,14 +255,27 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
   // Multi-state passes track activity in their own workspace. Wait for the
   // default course before starting any quiz metrics or diagnostic requests.
   const studyFocus = trpc.dashboard.studyFocus.useQuery(undefined, { ...scoped, enabled: verified && !selectedCourseKey });
-  const waitingForFocus = signedIn && !selectedCourseKey && studyFocus.isLoading;
-  const dashboardCourseKey = selectedCourseKey ?? studyFocus.data?.courseKey;
+  const waitingForFocus = signedIn && !selectedCourseKey &&
+    (studyFocus.isLoading || (!studyFocus.data && studyFocus.fetchStatus === "paused"));
+  const focusedKey = selectedCourseKey ?? studyFocus.data?.courseKey;
+  const available = trpc.quick10.courses.useQuery(undefined, {
+    ...scoped, enabled: verified && !waitingForFocus && !wastewaterStreamForProduct(focusedKey),
+  });
+  const listReady = verified && !available.isError && !available.isLoading && !available.isFetching && available.fetchStatus !== "paused";
+  const courses = listReady ? (available.data?.courses ?? []).filter(course => isQuick10Eligible(course.courseKey)) : [];
+  const current = courses.find(course => course.courseKey === available.data?.currentCourseKey);
+  const dashboardCourseKey = focusedKey ?? current?.courseKey ?? courses[0]?.courseKey;
   const pass = wastewaterStreamForProduct(dashboardCourseKey);
   const dashboardDestination = pass
     ? safeCurrentDestination(`${wastewaterStudyHref(pass)}?${dashboardSearch}`)
     : `/dashboard${dashboardSearch ? `?${dashboardSearch}` : ""}`;
   const hasAccess = verified && !waitingForFocus && !pass; // Standard quiz dashboard only
-  const displayName = user?.name?.split(" ")[0] ?? emailSession?.split("@")[0] ?? "Operator";
+  const position = useDashboardPosition(
+    hasAccess && courses.some(course => course.courseKey === dashboardCourseKey) ? dashboardCourseKey : undefined,
+    dashboardSearch,
+    user ? `user:${user.id}` : emailSession?.trim().toLowerCase(),
+  );
+  const displayName = (user ? user.name?.trim().split(/\s+/)[0] : emailSession?.split("@")[0]) || "Operator";
 
   const handleSendOtp = async () => {
     setOtpError("");
@@ -373,13 +392,12 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
   useEffect(() => {
     // The email opens an editable form. Only the Save Result button submits it.
     if (!requestedResult || !authResolved || !hasAccess) return;
-    setDashboardView("progress");
     const timer = window.setTimeout(() => document.getElementById("exam-result")?.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
     return () => window.clearTimeout(timer);
   }, [requestedResult, selectedCourseKey, authResolved, hasAccess]);
   const openExamResult = (courseKey: string, result: "passed" | "failed") =>
     navigate(`/dashboard?course=${encodeURIComponent(courseKey)}&examResult=${result}`);
-  const studyPlan = trpc.dashboard.studyPlan.useQuery(selectedCourseKey ? { examType: selectedCourseKey } : undefined, historyOptions);
+  const studyPlan = trpc.dashboard.studyPlan.useQuery(dashboardCourseKey ? { examType: dashboardCourseKey } : undefined, historyOptions);
   // Unscoped activation chooses the first registered entitlement. A mixed
   // account can have a signed pass there even while studying a normal quiz.
   const activation = trpc.activation.status.useQuery(
@@ -499,18 +517,56 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
     );
   }
 
-  const focusCourse = (selectedCourseKey ? resolveCourseKey(selectedCourseKey) : undefined)
-    ?? (studyFocus.data?.courseKey ? resolveCourseKey(studyFocus.data.courseKey) : undefined)
+  const focusCourse = (dashboardCourseKey ? resolveCourseKey(dashboardCourseKey) : undefined)
     ?? (activation.data?.course.courseKey ? resolveCourseKey(activation.data.course.courseKey) : undefined);
   const tradeCourse = focusCourse?.track === "construction-electrician";
   const regionalSearch = regionalWpiStudySearch(focusCourse, dashboardSearch);
+  const hostRegion = siteForHostname(hostnameFromAuthority(globalThis.window?.location?.host))?.region;
+  // Shared WPI banks can use the US question pool even without a state-specific mock.
+  const sharedUSStudy = Boolean(focusCourse?.isActive && isSharedUSBank(focusCourse.questionBankKey) &&
+    (individualCheckoutState(focusCourse.productKey, mockStudyState(dashboardSearch)) ||
+     (!dashboardParams.has("province") && !dashboardParams.has("state") &&
+      dashboardParams.getAll("country").length === 1 && dashboardParams.get("country") === "US")));
+  // A switch is a new study context. Never copy another course’s result,
+  // selected topic, token or arbitrary search parameters into it.
+  const province = funnelProvince(dashboardParams.get("province"));
+  function dashboardHref(view: "study" | "progress", key?: string) {
+    const params = new URLSearchParams();
+    if (key) params.set("course", key);
+    if (view === "progress") params.set("view", "progress");
+    const path = "/dashboard" + (params.size ? "?" + params : "");
+    if (!key) return path;
+    const course = resolveCourseKey(key);
+    const changing = key !== focusCourse?.courseKey;
+    const search = changing && course?.examFamily === "ontario" ? "" : dashboardSearch;
+    if (changing && (course?.examFamily === "us-state" || course?.examFamily === "us-wpi")) {
+      return courseProvinceHref(path, key, undefined, new URLSearchParams({country:"US", state: dashboardParams.get("state") ?? ""}).toString());
+    }
+    if (!changing && !province && !dashboardParams.has("country")) return path;
+    const canadian = canadianPracticeHref(path, key, search);
+    if (canadian) return canadian;
+    return courseProvinceHref(path, key, changing && course?.examFamily === "ontario" ? "ON" : province, search);
+  }
+  function setDashboardView(view: "study" | "progress") {
+    if (dashboardView !== view) navigate(dashboardHref(view, dashboardCourseKey));
+  }
   function studyHref(path: string) {
-    if (!regionalSearch || !focusCourse) return path;
-    // Recommendations may point outside this course. Scope only the final
-    // study links, after their mode and topic parameters have been added.
+    if (!focusCourse) return path;
     const [target] = path.split(/[?#]/, 1);
-    if (target !== focusCourse.quizPath && target !== focusCourse.mockExamPath && target !== "/account") return path;
-    return withUSStudyContext(path, focusCourse.courseKey, regionalSearch);
+    if (target !== focusCourse.quizPath && target !== focusCourse.mockExamPath &&
+        target !== `/activate/${encodeURIComponent(focusCourse.courseKey)}` && target !== "/account") return path;
+    if (regionalSearch) return withUSStudyContext(path, focusCourse.courseKey, regionalSearch);
+    if (target === focusCourse.quizPath || target === focusCourse.mockExamPath) {
+      const canadian = canadianPracticeHref(path, focusCourse.courseKey, dashboardSearch);
+      if (canadian) return canadian;
+      if (sharedUSStudy && (target === focusCourse.quizPath || hostRegion === "CA")) {
+        return withUSStudyContext(path, focusCourse.courseKey, dashboardSearch);
+      }
+    }
+    if (province || focusCourse.examFamily === "us-state" || focusCourse.examFamily === "us-wpi") {
+      return courseProvinceHref(path, focusCourse.courseKey, province, dashboardSearch);
+    }
+    return path;
   }
   // Topic totals are scoped only by selectedCourseKey, not the primary study
   // focus. Never attach an all-course topic aggregate to one course's quiz.
@@ -524,91 +580,112 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
   if (!checkingPasses) hadAccessLine.current = Boolean(focusAccessEnd);
   // The offline pack is written for Canadian exams in metric units, so it is
   // not offered on the US site or beside a US course.
-  const usStudy = siteForHostname(hostnameFromAuthority(globalThis.window?.location?.host))?.region === "US"
+  const usStudy = hostRegion === "US" || sharedUSStudy
     || focusCourse?.provinceOrRegion === "united-states" || Boolean(regionalSearch);
   const upcoming = focusCourse && examCountdown.data?.examName === focusCourse.courseKey ? examCountdown.data : null;
   const focusedReview = focusCourse && revisionAction(tr, focusCourse.quizPath, revision.data ?? [], upcoming?.daysUntil);
   const nextRecommendation = focusedReview ?? studyPlan.data?.recommendations?.[0];
   const focusedWeakRecommendation = studyPlan.data?.recommendations.find(recommendation => recommendation.type === "weak_topic");
   const setupNeeded = Boolean(!focusedReview && focusCourse && activation.data && activation.data.status !== "completed");
+  const resume = focusCourse && (upcoming?.daysUntil ?? 2) > 1 ? position : null;
+  const primaryHref = resume && focusCourse
+    ? studyHref(focusCourse.quizPath)
+    : setupNeeded && focusCourse
+      ? studyHref(`/activate/${encodeURIComponent(focusCourse.courseKey)}`)
+      : studyHref(nextRecommendation?.actionHref ?? focusCourse?.quizPath ?? "/account");
   const stats = overview.data;
   const isLoading = overview.isLoading;
   return (
     <div className="study-dashboard-content" style={{ maxWidth: 1040, margin: "0 auto", padding: "28px 20px 100px" }}>
 
-        {/* ═══════════════════════════════════════════════════
-            TOP SECTION: Welcome · Readiness · Countdown · Next Step
-        ═══════════════════════════════════════════════════ */}
-
-        {/* Header row */}
-        <div className="study-welcome" style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", flexWrap: "wrap", gap: 12, marginBottom: 24 }}>
-          <div>
-            <h1 style={{ color: "#0F172A", fontSize: 26, fontWeight: 900, margin: 0, letterSpacing: "-0.03em" }}>
-              Welcome back{displayName ? `, ${displayName.split(" ")[0]}` : ""}
-            </h1>
-            <p style={{ color: "#5B6B82", fontSize: 14, marginTop: 4, marginBottom: 0 }}>
-              {tr("Here's where you stand today.", "Voici où vous en êtes aujourd’hui.")}
+        <header className="dashboard-course-header">
+          <div className="dashboard-greeting">
+            <h1>{tr("Welcome back", "Bon retour")}{displayName ? `, ${displayName.split(" ")[0]}` : ""}</h1>
+            <details className="dashboard-links"
+              onBlur={event => {
+                if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+              }}
+              onKeyDown={event => {
+                if (event.key === "Escape") {
+                  event.currentTarget.open = false;
+                  event.currentTarget.querySelector("summary")?.focus();
+                }
+              }}>
+              <summary>{tr("Shortcuts", "Raccourcis")}</summary>
+              <div>
+                <a href={studyHref("/account")}>{tr("My Courses", "Mes cours")}</a>
+                <a className="study-training-link" href="/continuing-education?view=learning">{tr("Operator Academy", "Académie des opérateurs")}</a>
+                <a className="study-training-link" href="/training-hours">{tr("My Training Hours", "Mes heures de formation")}</a>
+                <button type="button" onClick={handleDashboardLogout} disabled={logoutPending}>
+                  {logoutPending ? tr("Signing out…", "Déconnexion en cours…") : tr("Log Out", "Se déconnecter")}
+                </button>
+              </div>
+            </details>
+          </div>
+          <div className="dashboard-course-switch">
+            <div>
+              <label htmlFor="active-study-course">{tr("My course", "Mon cours")}</label>
+              <select id="active-study-course" value={focusCourse?.courseKey ?? ""}
+                disabled={!courses.some(c => c.courseKey !== focusCourse?.courseKey)}
+                onChange={event => navigate(dashboardHref(dashboardView, event.currentTarget.value))}>
+                {!courses.some(c => c.courseKey === focusCourse?.courseKey) &&
+                  <option value={focusCourse?.courseKey ?? ""}>{focusCourse?.displayName ?? tr("My courses", "Mes cours")}</option>}
+                {courses.map(c => <option key={c.courseKey} value={c.courseKey}>{c.displayName || c.shortName}</option>)}
+              </select>
+            </div>
+            <nav className="workspace-view-tabs" aria-label={tr("Dashboard views", "Vues du tableau de bord")}>
+              <button type="button" aria-pressed={dashboardView === "study"} onClick={() => setDashboardView("study")}>
+                <BookOpen size={17} aria-hidden />{tr("Study", "Étudier")}
+              </button>
+              <button type="button" aria-label={tr("Quiz progress and tutor history", "Progression dans les quiz et historique du tuteur")}
+                aria-pressed={dashboardView === "progress"} onClick={() => setDashboardView("progress")}>
+                <BarChart3 size={17} aria-hidden />{tr("Progress", "Progression")}
+              </button>
+            </nav>
+          </div>
+          {focusCourse && focusAccessEnd && (
+            <p style={{ color: passDaysLeft(focusAccessEnd) <= 30 ? "#B45309" : "#475569", fontSize: 13, fontWeight: 600, margin: "6px 0 0" }}>
+              {focusCourse.shortName}: {tr(`access until ${passDate(focusAccessEnd)}`, `accès jusqu’au ${passDate(focusAccessEnd, true)}`)}
+              {passDaysLeft(focusAccessEnd) <= 30 && tr(` · ${passDaysLeft(focusAccessEnd)} day${passDaysLeft(focusAccessEnd) === 1 ? "" : "s"} left`, ` · ${passDaysLeft(focusAccessEnd)} jour${passDaysLeft(focusAccessEnd) === 1 ? "" : "s"} restant${passDaysLeft(focusAccessEnd) === 1 ? "" : "s"}`)}
             </p>
-            {focusCourse && focusAccessEnd && (
-              <p style={{ color: passDaysLeft(focusAccessEnd) <= 30 ? "#B45309" : "#475569", fontSize: 13, fontWeight: 600, margin: "6px 0 0" }}>
-                {focusCourse.shortName}: {tr(`access until ${passDate(focusAccessEnd)}`, `accès jusqu’au ${passDate(focusAccessEnd, true)}`)}
-                {passDaysLeft(focusAccessEnd) <= 30 && tr(` · ${passDaysLeft(focusAccessEnd)} day${passDaysLeft(focusAccessEnd) === 1 ? "" : "s"} left`, ` · ${passDaysLeft(focusAccessEnd)} jour${passDaysLeft(focusAccessEnd) === 1 ? "" : "s"} restant${passDaysLeft(focusAccessEnd) === 1 ? "" : "s"}`)}
-              </p>
-            )}
-            {checkingPasses && hadAccessLine.current && <p aria-hidden="true" style={{ fontSize: 13, margin: "6px 0 0" }}>&nbsp;</p>}
-          </div>
-          <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-            <a href={studyHref("/account")} style={{
-              background: "#fff", border: "1px solid #E2E8F0", borderRadius: 8,
-              padding: "7px 14px", color: "#475569", fontSize: 13, fontWeight: 600, cursor: "pointer",
-              textDecoration: "none", display: "inline-block",
-            }}>
-              <BookOpen size={14} style={{ display: "inline", marginRight: 6, verticalAlign: -2 }} aria-hidden="true" />
-              {tr("My Courses", "Mes cours")}
-            </a>
-            <a className="study-training-link inline-flex min-h-11 items-center rounded-lg border border-teal-200 bg-teal-50 px-3 text-sm font-bold text-teal-900" href="/continuing-education?view=learning">
-              {tr("Operator Academy", "Académie des opérateurs")}
-            </a>
-            <a className="study-training-link" href="/training-hours" style={{
-              background: "#EFF6FF", border: "1px solid #BFDBFE", borderRadius: 8,
-              padding: "7px 14px", color: "#1D4ED8", fontSize: 13, fontWeight: 700, cursor: "pointer",
-              textDecoration: "none", display: "inline-block",
-            }}>
-              <ClipboardCheck size={14} style={{ display: "inline", marginRight: 6, verticalAlign: -2 }} aria-hidden="true" />
-              {tr("My Training Hours", "Mes heures de formation")}
-            </a>
-            <button
-              onClick={handleDashboardLogout}
-              disabled={logoutPending}
-              style={{ background: "#fff", border: "1px solid #E2E8F0", borderRadius: 8, padding: "7px 14px", color: "#5B6B82", fontSize: 13, fontWeight: 600, cursor: "pointer" }}
-            >
-              {logoutPending ? tr("Signing out…", "Déconnexion en cours…") : tr("Log Out", "Se déconnecter")}
-            </button>
-          </div>
-        </div>
+          )}
+          {checkingPasses && hadAccessLine.current && <p aria-hidden="true" style={{ fontSize: 13, margin: "6px 0 0" }}>&nbsp;</p>}
+          {available.isError && <p role="alert">{tr("Your course list couldn’t load.", "Impossible de charger vos cours.")}{" "}
+            <button type="button" className="workspace-text-link" onClick={() => void available.refetch()}>{tr("Retry", "Réessayer")}</button>
+          </p>}
+        </header>
 
         <EndedPassList passes={endedPassList} checking={checkingPasses} />
-        <Quick10Button scope={scope} enabled={hasAccess} preferredCourseKey={selectedCourseKey} />
-        {/* The offline set and the crew challenge are water questions, so the electrician course leaves them out. */}
-        {!usStudy && !tradeCourse && <a className="mb-3 inline-flex min-h-11 items-center text-sm font-semibold text-blue-800 underline underline-offset-4" href="/offline-practice/index.html">{tr("Save 32 free questions for offline study", "Enregistrer 32 questions gratuites pour étudier hors ligne")}</a>}
-
-        {pendingExamResult.data && !outcomeSaved && <section aria-labelledby="exam-followup-title" style={{ background: "#F0FDFA", border: "1px solid #99F6E4", borderRadius: 14, padding: "16px 18px", marginBottom: 20 }}>
-          <h2 id="exam-followup-title" style={{ color: "#0F172A", fontSize: 16, fontWeight: 850, margin: 0 }}>{tr(`How did your ${pendingExamResult.data.courseName} exam go?`, `Comment s’est passé votre examen ${pendingExamResult.data.courseName}?`)}</h2>
-          <p style={{ color: "#475569", fontSize: 13, lineHeight: 1.55, margin: "6px 0 12px" }}>{tr("Your result helps us improve the preparation for the next operators, pass or not.", "Votre résultat nous aide à améliorer la préparation pour les prochains opérateurs, que vous ayez réussi ou non.")}</p>
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-            <button type="button" onClick={() => openExamResult(pendingExamResult.data!.courseKey, "passed")} style={{ padding: "9px 14px", border: 0, borderRadius: 8, background: "#0F766E", color: "#fff", fontSize: 13, fontWeight: 800, cursor: "pointer" }}>{tr("I passed", "J’ai réussi")}</button>
-            <button type="button" onClick={() => openExamResult(pendingExamResult.data!.courseKey, "failed")} style={{ padding: "9px 14px", border: "1.5px solid #0F172A", borderRadius: 8, background: "#fff", color: "#0F172A", fontSize: 13, fontWeight: 800, cursor: "pointer" }}>{tr("I didn't pass this time", "Je n’ai pas réussi cette fois")}</button>
-          </div>
-        </section>}
+        {/* The offline set is water questions, so the electrician course leaves it out. */}
+        {!usStudy && !tradeCourse && (!focusCourse?.isActive || dashboardView === "progress") &&
+          <a className="mb-3 inline-flex min-h-11 items-center text-sm font-semibold text-blue-800 underline underline-offset-4" href="/offline-practice/index.html">{tr("Save 32 free questions for offline study", "Enregistrer 32 questions gratuites pour étudier hors ligne")}</a>}
+        {dashboardView === "study" && <>
         {activation.isLoading || studyPlan.isLoading ? <div role="status" style={{ padding: 28, marginBottom: 24 }}>{tr("Finding your next study step…", "Recherche de votre prochaine étape d’étude…")}</div> : <StudyHomeCard
+          progress={resume}
           course={focusCourse?.displayName ?? tr("Your courses", "Vos cours")}
           title={setupNeeded ? tr("Build your study plan", "Créez votre plan d’étude") : nextRecommendation?.title ?? (focusCourse ? tr("Pick up your next study session", "Passez à votre prochaine séance d’étude") : tr("Choose your course", "Choisissez votre cours"))}
           description={setupNeeded ? tr("A short diagnostic can help focus your practice. If you want to get started straight away, try a Quick 10.", "Un court test diagnostique peut vous aider à cibler votre pratique. Si vous voulez commencer tout de suite, essayez une série de 10 questions rapides.") : nextRecommendation?.description ?? tr("Practise, review the explanation and keep building your understanding.", "Exercez-vous, revoyez l’explication et continuez d’approfondir vos connaissances.")}
-          href={setupNeeded && focusCourse ? `/activate/${encodeURIComponent(focusCourse.courseKey)}` : studyHref(nextRecommendation?.actionHref ?? focusCourse?.quizPath ?? "/account")}
+          href={primaryHref}
           actionLabel={setupNeeded ? (activation.data?.status === "not_started" ? tr("Set up my plan", "Configurer mon plan") : tr("Continue setup", "Poursuivre la configuration")) : nextRecommendation?.action ?? (focusCourse ? tr("Continue studying", "Continuer à étudier") : tr("Choose a course", "Choisir un cours"))}
-          secondaryHref={focusCourse && (upcoming?.daysUntil ?? 2) > 1 ? (isQuick10Eligible(focusCourse.courseKey) ? quick10Href(focusCourse.courseKey, dashboardSearch) : studyHref(`${focusCourse.quizPath}?mode=quick10`)) : undefined}
           weeklyGoal={activation.data?.profile?.weeklyQuestionGoal}
         />}
+        {focusCourse?.isActive && <section className="study-launches" aria-labelledby="start-session-title">
+          <h2 id="start-session-title">{tr("Start a session", "Commencer une séance")}</h2>
+          <div>
+            {isQuick10Eligible(focusCourse.courseKey) ?
+              <Quick10Button scope={scope} enabled={hasAccess} activeCourse={focusCourse} search={dashboardSearch} /> :
+              <a href={studyHref(`${focusCourse.quizPath}?mode=quick10`)}>{tr("Quick 10", "10 questions rapides")}</a>}
+            {primaryHref !== studyHref(focusCourse.mockExamPath) && <a href={studyHref(focusCourse.mockExamPath)}><ClipboardCheck size={19} aria-hidden />{tr("Mock Exam", "Examen blanc")}</a>}
+          </div>
+          <details>
+            <summary>{tr("More study tools", "Autres outils d’étude")}</summary>
+            <div>
+              <a href={studyHref(focusedWeakRecommendation?.actionHref ?? `${focusCourse.quizPath}?mode=standard`)}>{focusedWeakRecommendation ? tr("Review Weak Topics", "Revoir les sujets moins bien maîtrisés") : tr("Focused Practice", "Pratique ciblée")}</a>
+              <a href={studyHref(`${focusCourse.quizPath}?mode=missed`)}>{tr("Review Missed", "Revoir les erreurs")}</a>
+              {!usStudy && <a href="/offline-practice/index.html">{tr("Save 32 free questions for offline study", "Enregistrer 32 questions gratuites pour étudier hors ligne")}</a>}
+            </div>
+          </details>
+        </section>}
         {hasAccess && focusCourse && <RevisionPlan
           key={focusCourse.courseKey + (upcoming?.examDate ?? "")}
           course={focusCourse} search={regionalSearch || dashboardSearch} topics={revision.data ?? []}
@@ -642,20 +719,22 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
         </a>}
         {hasAccess && <GamesCard courseKey={focusCourse?.courseKey} courseName={focusCourse?.shortName} />}
         {(studyPlan.isError || activation.isError) && <p role="alert" style={{ color: "#9a3412", fontSize: 14 }}>{tr("Your personalized plan could not load. Your course is still available.", "Impossible de charger votre plan personnalisé. Votre cours est toujours accessible.")} <button type="button" className="workspace-text-link" onClick={() => { void studyPlan.refetch(); void activation.refetch(); }}>{tr("Retry plan", "Réessayer de charger le plan")}</button></p>}
-        <nav className="workspace-view-tabs" aria-label={tr("Dashboard views", "Vues du tableau de bord")}>
-          <button type="button" aria-pressed={dashboardView === "study"} onClick={() => setDashboardView("study")}>{tr("Study", "Étudier")}</button>
-          <button type="button" aria-pressed={dashboardView === "progress"} onClick={() => setDashboardView("progress")}>{tr("Quiz progress and tutor history", "Progression dans les quiz et historique du tuteur")}</button>
-        </nav>
-        {dashboardView === "progress" && <details style={{ color: "#475569", fontSize: 13, lineHeight: 1.6, margin: "12px 0 20px" }}>
-          <summary style={{ cursor: "pointer", padding: "12px 0", fontWeight: 600 }}>{tr("These numbers come from your quiz answers. How they are counted", "Ces chiffres proviennent de vos réponses aux quiz. Comment ils sont calculés")}</summary>
-          {tr("Question totals, accuracy, daily activity and recent answer sessions cover quiz answers only. Saved tutor sessions are listed separately. The study streak and profile session count may include other recorded study tools. Game observations are tracked separately and are not added to quiz accuracy or readiness.", "Le nombre total de questions, le taux de bonnes réponses, l’activité quotidienne et les séances de réponses récentes portent uniquement sur les réponses aux quiz. Les séances enregistrées avec le tuteur sont présentées séparément. La série de jours d’étude consécutifs et le nombre de séances du profil peuvent inclure l’utilisation enregistrée d’autres outils d’étude. Les observations de jeu sont suivies séparément et ne sont pas prises en compte dans le taux de bonnes réponses aux quiz ni dans le niveau de préparation.")}
-        </details>}
+        </>}
+
         {dashboardView === "progress" && <section aria-label={tr("Your progress", "Votre progression")}>
-        {/* Top row: Readiness ring + Countdown + Key stats */}
+        {!selectedCourseKey && <div className="mb-3 text-sm text-slate-700">
+          {tr("Quiz totals and topics include all courses.", "Les totaux et les sujets de quiz incluent tous les cours.")}{" "}
+          {focusCourse && <>
+            {tr(`Readiness and exam date are for ${focusCourse.shortName}.`, `La préparation et la date d’examen concernent ${focusCourse.shortName}.`)}{" "}
+            <a className="workspace-text-link" href={dashboardHref("progress", focusCourse.courseKey)}>
+              {tr("Show only this course", "Afficher ce cours seulement")}
+            </a>
+          </>}
+        </div>}
         <div className="dashboard-metrics-grid">
 
           {/* Readiness Score */}
-          <div style={{ background: "#fff", borderRadius: 16, padding: "20px 18px", border: "1px solid #E2E8F0", gridColumn: "span 1" }}>
+          <div className="dashboard-readiness" style={{ background: "#fff", borderRadius: 16, padding: "20px 18px", border: "1px solid #E2E8F0" }}>
             <div style={{ color: "#5B6B82", fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12 }}>{tr("Quiz-based Readiness Estimate", "Estimation du niveau de préparation selon les quiz")}</div>
             {readinessScore.isLoading ? (
               <Skeleton height={80} />
@@ -665,18 +744,18 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
               <>
                 <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
                   {/* Ring */}
-                  <svg width="64" height="64" viewBox="0 0 64 64">
+                  <svg className="shrink-0" width="64" height="64" viewBox="0 0 64 64">
                     <circle cx="32" cy="32" r="26" fill="none" stroke="#E2E8F0" strokeWidth="7" />
                     <circle
                       cx="32" cy="32" r="26" fill="none"
-                      stroke={readinessScore.data.score >= 80 ? "#22C55E" : readinessScore.data.score >= 60 ? "#14B8A6" : "#EF4444"}
+                      stroke={readinessScore.data.score >= 80 ? "#16764F" : readinessScore.data.score >= 60 ? "#08786F" : "#BE303D"}
                       strokeWidth="7"
                       strokeDasharray={`${(readinessScore.data.score / 100) * 163.4} 163.4`}
                       strokeLinecap="round"
                       transform="rotate(-90 32 32)"
                     />
                     <text x="32" y="37" textAnchor="middle" fontSize="15" fontWeight="900" fontFamily="Sora,sans-serif"
-                      fill={readinessScore.data.score >= 80 ? "#22C55E" : readinessScore.data.score >= 60 ? "#14B8A6" : "#EF4444"}>
+                      fill={readinessScore.data.score >= 80 ? "#16764F" : readinessScore.data.score >= 60 ? "#08786F" : "#BE303D"}>
                       {readinessScore.data.score}%
                     </text>
                   </svg>
@@ -706,8 +785,39 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
             )}
           </div>
 
+          {/* Questions Answered */}
+          <div style={{ background: "#fff", borderRadius: 16, padding: "20px 18px", border: "1px solid #E2E8F0" }}>
+            <div style={{ color: "#5B6B82", fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12 }}>{tr("Quiz Questions Answered", "Questions de quiz auxquelles vous avez répondu")}</div>
+            {isLoading ? <Skeleton height={50} /> : (
+              <>
+                <div style={{ color: "#1757B8", fontSize: 34, fontWeight: 900, fontFamily: "Sora,sans-serif", lineHeight: 1 }}>{stats?.totalAttempts ?? 0}</div>
+                <div style={{ color: "#5B6B82", fontSize: 12, marginTop: 6, display: "flex", alignItems: "center", gap: 5 }}>
+                  {tr(`Study streak · ${stats?.currentStreak ?? 0} ${stats?.currentStreak === 1 ? "day" : "days"}`, `Série d’étude · ${stats?.currentStreak ?? 0} ${stats?.currentStreak === 1 ? "jour" : "jours"}`)} <Flame size={13} color="#995306" aria-hidden="true" />
+                </div>
+              </>
+            )}
+          </div>
+
+          {/* Overall Accuracy */}
+          <div style={{ background: "#fff", borderRadius: 16, padding: "20px 18px", border: "1px solid #E2E8F0" }}>
+            <div style={{ color: "#5B6B82", fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12 }}>{tr("Quiz Accuracy", "Taux de bonnes réponses aux quiz")}</div>
+            {isLoading ? <Skeleton height={50} /> : (
+              <>
+                <div style={{
+                  fontSize: 34, fontWeight: 900, fontFamily: "Sora,sans-serif", lineHeight: 1,
+                  color: (stats?.overallAccuracy ?? 0) >= 70 ? "#16764F" : (stats?.overallAccuracy ?? 0) >= 50 ? "#995306" : "#BE303D",
+                }}>
+                  {stats?.overallAccuracy ?? 0}%
+                </div>
+                <div style={{ color: "#5B6B82", fontSize: 12, marginTop: 6 }}>
+                  {stats?.totalSessions ?? 0} {selectedCourseKey ? tr("quiz answer sessions", "séances de quiz") : tr("recorded profile sessions", "séances du profil")}
+                </div>
+              </>
+            )}
+          </div>
+
           {/* Exam Countdown */}
-          <div style={{ background: "#fff", borderRadius: 16, padding: "20px 18px", border: "1px solid #E2E8F0", gridColumn: "span 1" }}>
+          <div className="dashboard-countdown" style={{ background: "#fff", borderRadius: 16, padding: "20px 18px", border: "1px solid #E2E8F0" }}>
             <div style={{ color: "#5B6B82", fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12 }}>{tr("Exam Countdown", "Compte à rebours avant l’examen")}</div>
             {examCountdown.isLoading ? (
               <Skeleton height={80} />
@@ -733,7 +843,7 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
                     setExamDateMutation.mutate({ email: learnerEmail, productKey: focusCourse.courseKey, examDate: inlineExamDate });
                   }}
                   disabled={!inlineExamDate || inlineExamDate < studyDay || inlineDateSaving}
-                  style={{ width: "100%", padding: "8px", borderRadius: 8, border: "none", background: inlineExamDate ? "#3B82F6" : "#E2E8F0", color: inlineExamDate ? "#fff" : "#94A3B8", fontSize: 12, fontWeight: 700, cursor: inlineExamDate ? "pointer" : "not-allowed", fontFamily: "inherit" }}
+                  style={{ width: "100%", padding: "8px", borderRadius: 8, border: "none", background: inlineExamDate ? "#1757B8" : "#E2E8F0", color: inlineExamDate ? "#fff" : "#94A3B8", fontSize: 12, fontWeight: 700, cursor: inlineExamDate ? "pointer" : "not-allowed", fontFamily: "inherit" }}
                 >
                   {inlineDateSaving ? tr("Saving…", "Enregistrement…") : tr("Set Exam Date", "Fixer la date d’examen")}
                 </button>
@@ -748,7 +858,7 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
                 <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginBottom: 6 }}>
                   <span style={{
                     fontSize: 32, fontWeight: 900, fontFamily: "Sora,sans-serif", lineHeight: 1,
-                    color: examCountdown.data.daysUntil <= 7 ? "#EF4444" : examCountdown.data.daysUntil <= 14 ? "#F59E0B" : "#14B8A6",
+                    color: examCountdown.data.daysUntil <= 7 ? "#BE303D" : examCountdown.data.daysUntil <= 14 ? "#995306" : "#08786F",
                   }}>
                     {examCountdown.data.daysUntil}
                   </span>
@@ -756,47 +866,28 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
                 </div>
                 {examCountdown.data.daysUntil > 1 && <div style={{
                   display: "inline-block", padding: "3px 10px", borderRadius: 6, fontSize: 12, fontWeight: 700,
-                  background: examCountdown.data.paceStatus === "on_track" ? "#22C55E20" : examCountdown.data.paceStatus === "needs_more" ? "#F59E0B20" : "#EF444420",
-                  color: examCountdown.data.paceStatus === "on_track" ? "#22C55E" : examCountdown.data.paceStatus === "needs_more" ? "#F59E0B" : "#EF4444",
+                  background: examCountdown.data.paceStatus === "on_track" ? "#16764F20" : examCountdown.data.paceStatus === "needs_more" ? "#99530620" : "#BE303D20",
+                  color: examCountdown.data.paceStatus === "on_track" ? "#16764F" : examCountdown.data.paceStatus === "needs_more" ? "#995306" : "#BE303D",
                 }}>
                   {examCountdown.data.paceStatus === "on_track" ? tr("On Track", "En bonne voie") : examCountdown.data.paceStatus === "needs_more" ? tr("Needs More", "Pratique supplémentaire requise") : tr("Falling Behind", "En retard")}
                 </div>}
               </>
             )}
           </div>
-
-          {/* Questions Answered */}
-          <div style={{ background: "#fff", borderRadius: 16, padding: "20px 18px", border: "1px solid #E2E8F0" }}>
-            <div style={{ color: "#5B6B82", fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12 }}>{tr("Quiz Questions Answered", "Questions de quiz auxquelles vous avez répondu")}</div>
-            {isLoading ? <Skeleton height={50} /> : (
-              <>
-                <div style={{ color: "#3B82F6", fontSize: 34, fontWeight: 900, fontFamily: "Sora,sans-serif", lineHeight: 1 }}>{stats?.totalAttempts ?? 0}</div>
-                <div style={{ color: "#5B6B82", fontSize: 12, marginTop: 6, display: "flex", alignItems: "center", gap: 5 }}>
-                  {stats?.currentStreak ?? 0} day recorded study streak <Flame size={13} color="#F59E0B" aria-hidden="true" />
-                </div>
-              </>
-            )}
-          </div>
-
-          {/* Overall Accuracy */}
-          <div style={{ background: "#fff", borderRadius: 16, padding: "20px 18px", border: "1px solid #E2E8F0" }}>
-            <div style={{ color: "#5B6B82", fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 12 }}>{tr("Quiz Accuracy", "Taux de bonnes réponses aux quiz")}</div>
-            {isLoading ? <Skeleton height={50} /> : (
-              <>
-                <div style={{
-                  fontSize: 34, fontWeight: 900, fontFamily: "Sora,sans-serif", lineHeight: 1,
-                  color: (stats?.overallAccuracy ?? 0) >= 70 ? "#22C55E" : (stats?.overallAccuracy ?? 0) >= 50 ? "#F59E0B" : "#EF4444",
-                }}>
-                  {stats?.overallAccuracy ?? 0}%
-                </div>
-                <div style={{ color: "#5B6B82", fontSize: 12, marginTop: 6 }}>
-                  {stats?.totalSessions ?? 0} {selectedCourseKey ? "quiz answer sessions" : "recorded profile sessions"}
-                </div>
-              </>
-            )}
-          </div>
         </div>
 
+        </section>}
+        {dashboardView === "progress" && <details style={{ color: "#475569", fontSize: 13, lineHeight: 1.6, margin: "12px 0 20px" }}>
+          <summary style={{ cursor: "pointer", padding: "12px 0", fontWeight: 600 }}>{tr("These numbers come from your quiz answers. How they are counted", "Ces chiffres proviennent de vos réponses aux quiz. Comment ils sont calculés")}</summary>
+          {tr("Question totals, accuracy, daily activity and recent answer sessions cover quiz answers only. Saved tutor sessions are listed separately. The study streak and profile session count may include other recorded study tools. Game observations are tracked separately and are not added to quiz accuracy or readiness.", "Le nombre total de questions, le taux de bonnes réponses, l’activité quotidienne et les séances de réponses récentes portent uniquement sur les réponses aux quiz. Les séances enregistrées avec le tuteur sont présentées séparément. La série de jours d’étude consécutifs et le nombre de séances du profil peuvent inclure l’utilisation enregistrée d’autres outils d’étude. Les observations de jeu sont suivies séparément et ne sont pas prises en compte dans le taux de bonnes réponses aux quiz ni dans le niveau de préparation.")}
+        </details>}
+        {pendingExamResult.data && !outcomeSaved && <section aria-labelledby="exam-followup-title" style={{ background: "#F0FDFA", border: "1px solid #99F6E4", borderRadius: 14, padding: "16px 18px", marginBottom: 20 }}>
+          <h2 id="exam-followup-title" style={{ color: "#0F172A", fontSize: 16, fontWeight: 850, margin: 0 }}>{tr(`How did your ${pendingExamResult.data.courseName} exam go?`, `Comment s’est passé votre examen ${pendingExamResult.data.courseName}?`)}</h2>
+          <p style={{ color: "#475569", fontSize: 13, lineHeight: 1.55, margin: "6px 0 12px" }}>{tr("Your result helps us improve the preparation for the next operators, pass or not.", "Votre résultat nous aide à améliorer la préparation pour les prochains opérateurs, que vous ayez réussi ou non.")}</p>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <button type="button" onClick={() => openExamResult(pendingExamResult.data!.courseKey, "passed")} style={{ padding: "9px 14px", border: 0, borderRadius: 8, background: "#0F766E", color: "#fff", fontSize: 13, fontWeight: 800, cursor: "pointer" }}>{tr("I passed", "J’ai réussi")}</button>
+            <button type="button" onClick={() => openExamResult(pendingExamResult.data!.courseKey, "failed")} style={{ padding: "9px 14px", border: "1.5px solid #0F172A", borderRadius: 8, background: "#fff", color: "#0F172A", fontSize: 13, fontWeight: 800, cursor: "pointer" }}>{tr("I didn't pass this time", "Je n’ai pas réussi cette fois")}</button>
+          </div>
         </section>}
         {dashboardView === "study" && <details className="study-loop-details"><summary>{tr("How your study plan works", "Fonctionnement de votre plan d’étude")}</summary>
         {studyPlan.data && (() => {
@@ -931,50 +1022,12 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
         </div>
 
         </>}
-        {dashboardView === "study" && <section aria-label={tr("More study actions", "Autres actions d’étude")}>
-        {/* ═══════════════════════════════════════════════════
-            MIDDLE SECTION: Action Cards
-        ═══════════════════════════════════════════════════ */}
-
-        <div className="dashboard-action-grid">
-
-          {/* Use this course's scoped study plan, rather than cross-course topic totals. */}
-          <a href={studyHref(focusedWeakRecommendation?.actionHref ?? `${focusCourse?.quizPath ?? "/account"}?mode=standard`)} style={{ textDecoration: "none" }}>
-            <div className="dashboard-action-card" style={{ background: "#fff", borderRadius: 16, padding: "20px 18px", height: "100%", boxSizing: "border-box" }}>
-              <AlertTriangle size={27} color="currentColor" style={{ marginBottom: 12 }} aria-hidden="true" />
-              <div style={{ color: "#33465f", fontSize: 15, fontWeight: 800, marginBottom: 4 }}>{focusedWeakRecommendation ? tr("Review Weak Topics", "Revoir les sujets moins bien maîtrisés") : tr("Focused Practice", "Pratique ciblée")}</div>
-              <div style={{ color: "#33465f", fontSize: 12, lineHeight: 1.4 }}>{focusedWeakRecommendation?.description ?? tr("Build your topic results with practice in this course.", "Exercez-vous dans ce cours pour obtenir des résultats par sujet.")}</div>
-            </div>
-          </a>
-
-          {/* Take Mock Exam */}
-          <a href={studyHref(focusCourse?.mockExamPath ?? "/account")} style={{ textDecoration: "none" }}>
-            <div className="dashboard-action-card" style={{ background: "#fff", borderRadius: 16, padding: "20px 18px", cursor: "pointer", height: "100%", boxSizing: "border-box" }}>
-              <ClipboardCheck size={27} color="currentColor" style={{ marginBottom: 12 }} aria-hidden="true" />
-              <div style={{ color: "#33465f", fontSize: 15, fontWeight: 800, marginBottom: 4 }}>{tr("Take Mock Exam", "Passer un examen blanc")}</div>
-              <div style={{ color: "#33465f", fontSize: 12, lineHeight: 1.4 }}>{tr("Simulate real exam conditions and track your score.", "Simulez les conditions réelles de l’examen et suivez votre score.")}</div>
-            </div>
-          </a>
-
-          {/* Review Missed Questions */}
-          <a href={studyHref(`${focusCourse?.quizPath ?? "/account"}?mode=missed`)} style={{ textDecoration: "none" }}>
-            <div className="dashboard-action-card" style={{ background: "#fff", borderRadius: 16, padding: "20px 18px", cursor: "pointer", height: "100%", boxSizing: "border-box" }}>
-              <RotateCcw size={27} color="currentColor" style={{ marginBottom: 12 }} aria-hidden="true" />
-              <div style={{ color: "#33465f", fontSize: 15, fontWeight: 800, marginBottom: 4 }}>{tr("Review Missed", "Revoir les questions manquées")}</div>
-              <div style={{ color: "#33465f", fontSize: 12, lineHeight: 1.4 }}>
-                {studyPlan.data?.totalMissed ? `${studyPlan.data.totalMissed} questions to review.` : tr("Practice questions you got wrong.", "Exercez-vous avec les questions auxquelles vous avez mal répondu.")}
-              </div>
-            </div>
-          </a>
-        </div>
-
-        </section>}
         {dashboardView === "progress" && <section aria-label={tr("Study activity and history", "Activité et historique d’étude")}>
         {/* ═══════════════════════════════════════════════════
             BOTTOM SECTION: Performance · Topics · AI Tutor · Flashcards
         ═══════════════════════════════════════════════════ */}
 
-        {/* Row 1: Daily Activity + Topic Accuracy */}
+        <p className="mb-3 text-sm text-slate-600">{tr("Daily activity, difficulty and tutor history include all courses.", "L’activité quotidienne, les niveaux de difficulté et l’historique du tuteur incluent tous les cours.")}</p>
         <div className="dashboard-two-column">
 
           {/* Daily Activity */}

@@ -14,6 +14,12 @@ const live = new Set(ALL_PRODUCTS.map(product => product.key));
 // Quebec uses its French direct-purchase landing, not provincial pricing.
 const CAD_FUNNEL_PRODUCTS = ALL_PRODUCTS.filter(product => (product.currency ?? "cad") === "cad" && !quebecBank(product.key));
 
+it.each(["/dashboard", "/quick-10"])("retains explicit Canadian shared-bank study context through sign-in on %s", page => {
+  const course = page + "?course=wpi-class3-water";
+  expect(safeCurrentDestination(course + "&country=CA&state=WA&token=ignore")).toBe(course + "&country=CA");
+  expect(safeCurrentDestination(page + "?course=class1-water&country=CA")).toBe(page + "?course=class1-water");
+});
+
 describe("canonical individual funnel context", () => {
   it.each([
     ["FL", "D"], ["IN", "I-SP"], ...["A", "B", "C", "D"].map(grade => ["MI", grade]),

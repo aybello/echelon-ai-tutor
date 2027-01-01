@@ -60,7 +60,7 @@ export function regionalDiscoverySearch(rawPath: string, search = ""): string {
 
 /** A country switch is a clean entry link, never a token/session continuation. */
 export function countryEntry(region: SiteRegion, employer = false): string {
-  return SITE_ORIGINS[region] + (employer ? region === "US" ? "/us/teams" : "/partnerships" : "/");
+  return SITE_ORIGINS[region] + (employer ? region === "US" ? "/us/teams" : "/teams" : "/");
 }
 
 /** This classifies a known document, not whether a route exists. */

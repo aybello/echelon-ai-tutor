@@ -11,13 +11,9 @@ const state = vi.hoisted(() => ({
   passes: [] as { productKey: string; endsAt: Date | null; state: "active" | "ended" }[], unlocked: [] as string[],
   shared: [] as string[], owner: "",
 }));
-vi.mock("react", async importOriginal => {
-  const actual = await importOriginal<typeof import("react")>();
-  return { ...actual, useState: (initial: unknown) => actual.useState(initial === "study" ? state.view : initial) };
-});
 vi.mock("wouter", () => ({
   Redirect: ({ to }: { to: string }) => createElement("a", { href: to }, "Redirect"),
-  useSearch: () => state.search, useLocation: () => ["/dashboard", vi.fn()],
+  useSearch: () => state.view === "progress" ? state.search + "&view=progress" : state.search, useLocation: () => ["/dashboard", vi.fn()],
 }));
 vi.mock("@/hooks/usePageMeta", () => ({ usePageMeta: vi.fn() }));
 vi.mock("@/_core/hooks/useAuth", () => ({ useAuth: () => ({ user: null, loading: false, isAuthenticated: false }) }));
@@ -113,6 +109,24 @@ describe("learner dashboard scoped practice and history", () => {
     },
   );
 
+  it.each([
+    ["wpi-class3-water", "country=US&state=WA", "echeloninstitute.ca"],
+    ["wpi-class1-wastewater", "country=US", "echeloninstitute.ca"],
+    ["wpi-class3-water", "country=CA", "echelonpass.com"],
+  ])("keeps the chosen practice pool for %s (%s) on %s", (key, market, host) => {
+    vi.stubGlobal("window", { location: { hostname: host, host } });
+    try {
+      state.search = "course=" + key + "&" + market + "&token=ignore";
+      state.view = "study";
+      const html = render().replaceAll("&amp;", "&");
+      expect(html).toContain('href="/' + key + '?' + market + '">Next action');
+      expect(html).toContain('href="/' + key + '?mode=missed&' + market + '"');
+      expect(html).toContain('href="/' + key + '-mock?' + market + '"');
+      expect(html).not.toContain("token=ignore");
+      expect(html).not.toContain("/offline-practice/index.html");
+    } finally { vi.unstubAllGlobals(); }
+  });
+
   it.each(["", "&country=US", "&country=US&state=NV", "&country=US&state=OR&state=NV"])(
     "leaves the ordinary Class I treatment mock unchanged without a matching state (%s)", search => {
       state.search = "course=wpi-class1-wastewater" + search;
@@ -141,6 +155,8 @@ describe("learner dashboard scoped practice and history", () => {
     expect(html).not.toMatch(/href="[^\"]*\?topic=/);
     expect(html).toContain("Open a course dashboard from My Courses for topic practice.");
     expect(state.topicQuery).toHaveBeenCalledWith(undefined);
+    expect(html).toContain("Quiz totals and topics include all courses.");
+    expect(html).toContain('href="/dashboard?course=oit&amp;view=progress">Show only this course');
   });
 
   it.each([
@@ -198,6 +214,7 @@ describe("learner dashboard scoped practice and history", () => {
 });
 
 describe("course-specific revision", () => {
+  beforeEach(() => { state.view = "study"; });
   it("links to one fresh calculation with only the valid US context", () => {
     state.search = "course=wpi-class1-wastewater&country=US&state=OR&token=drop";
     state.revision = [{ topic: "Math & flow", concept: "overflow", due: true, first: 5, right: 3, mockMisses: 1 }];

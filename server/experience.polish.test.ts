@@ -44,7 +44,9 @@ describe("post-purchase continuation", () => {
 
   it("routes an unverified subscription receipt to existing OTP without a fallback unlock", () => {
     expect(subscriptionSuccessSource).toContain('requiresSignIn ? "/login/otp" : quizPath');
-    expect(subscriptionSuccessSource).toContain('if (!accessWritten || requiresSignIn) return;');
+    expect(subscriptionSuccessSource).toContain('{accessWritten && !noCurrentPlan && <Link');
+    expect(subscriptionSuccessSource).toContain('data.paid && !data.requiresSignIn && data.examTypes.length > 0');
+    expect(subscriptionSuccessSource).not.toMatch(/setInterval|setLocation\(|location\.(?:href\s*=|assign|replace)/);
     const fallback = subscriptionSuccessSource.slice(subscriptionSuccessSource.indexOf('onSuccess:'), subscriptionSuccessSource.indexOf('// Fire the verification'));
     expect(fallback).toContain('setRequiresSignIn(true)');
     expect(fallback).not.toContain('localStorage.setItem');

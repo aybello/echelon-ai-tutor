@@ -167,6 +167,12 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
   const search = useSearch();
   const managerDestination = managerAccountDestination(search);
   const isPersonalBilling = managerDestination === null;
+  // The default manager redirect is also /team. Only name a manager task
+  // when one explicit, validated destination actually requested it.
+  const nextValues = new URLSearchParams(search).getAll("next");
+  const teamSignIn = !isPersonalBilling && nextValues.length === 1 &&
+    managerDestination === sanitizeAccountNext(nextValues[0]);
+
   const { user, isAuthenticated, logout, loading, error: authError } = useAuth();
 
   // FIX 3: Detect verified email session (OTP/magic-link users who are not OAuth-authenticated)
@@ -376,12 +382,19 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
         }
       `}</style>
 
-      <div className="account-page">
+      <div className="account-page" data-account-label={
+        teamSignIn ? tr("Team access / Account", "Accès équipe / Compte")
+        : isPersonalBilling ? tr("My purchases / Receipts", "Mes achats / Reçus")
+        : tr("Learner access / Account", "Accès apprenant / Compte")
+      }>
 
         {/* Header */}
         <div style={{ textAlign: "left", marginBottom: 26 }}>
           <h1 style={{ fontSize: 30, fontWeight: 900, color: "#0F172A", margin: "0 0 10px", letterSpacing: "-0.02em" }}>
-            {isAnyAuthenticated ? (isPersonalBilling ? tr("Individual Billing & Passes", "Facturation & accès individuels") : tr("My Account", "Mon compte")) : tr("Sign in", "Connexion")}
+            {isAnyAuthenticated ? (isPersonalBilling ? tr("Individual Billing & Passes", "Facturation & accès individuels") : tr("My Account", "Mon compte"))
+              : teamSignIn ? tr("Sign in to manage your team", "Connectez-vous pour gérer votre équipe")
+              : isPersonalBilling ? tr("Sign in for your receipts", "Connectez-vous pour obtenir vos reçus")
+              : tr("Sign in", "Connexion")}
           </h1>
           <p style={{ fontSize: 15, color: "#475569", maxWidth: 600, margin: 0, lineHeight: 1.6 }}>
             {isPersonalBilling && isAnyAuthenticated
@@ -392,6 +405,8 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
               ? tr("View your receipts, passes, subscriptions and team seats.", "Consultez vos reçus, vos accès, vos abonnements et vos places d’équipe.")
               : emailSession
               ? tr(`Signed in as ${emailSession}. Your receipts and active passes are shown below.`, `Connexion avec ${emailSession}. Vos reçus et vos accès actifs figurent ci-dessous.`)
+              : teamSignIn
+              ? tr("Use your team administrator email. We’ll send a six-digit code to open your team dashboard.", "Utilisez le courriel associé à la gestion de votre équipe. Un code à six chiffres vous permettra d’ouvrir votre tableau de bord.")
               : isPersonalBilling
               ? tr("Sign in with the email you used at checkout to view your receipts.", "Connectez-vous avec l’adresse courriel utilisée lors du paiement pour consulter vos reçus.")
               : tr("Enter the email you bought with, or the one your team invited. If it matches an account, we will email you a six-digit code to sign in. There is no password.", "Entrez l’adresse courriel utilisée pour votre achat, ou celle où votre équipe vous a invité. Si elle correspond à un compte, nous vous enverrons un code à six chiffres pour vous connecter. Aucun mot de passe n’est requis.")}
@@ -403,11 +418,12 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
           )}
         </div>
 
+        {isAnyAuthenticated && <OperatorReceipts key={submittedEmail} expanded={isPersonalBilling || !hasActiveAccess} />}
         {isAnyAuthenticated && <a href="/community" className="mb-5 flex min-h-12 flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-100 bg-blue-50 px-5 py-3 text-sm text-blue-900">
           <strong>{tr("Operator community", "Communauté des opérateurs")}</strong>
           <span>{tr("Study with coworkers and share Echelon", "Étudier et partager Echelon avec vos collègues")} →</span>
         </a>}
-        {isAnyAuthenticated && <OperatorReceipts key={submittedEmail} expanded={isPersonalBilling || !hasActiveAccess} />}
+
 
         {/* Operator's own tracked certificates (renders only when some are on file) */}
         {isAnyAuthenticated && <MyCertificates />}
@@ -416,9 +432,10 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
         {!isAnyAuthenticated && (
           <div style={{ display: "flex", gap: 16, marginBottom: 32, justifyContent: "center", flexWrap: "wrap" }}>
             {[
-              { step: "1", label: tr("Enter your purchase email", "Saisissez l’adresse courriel utilisée pour l’achat"), icon: "✉️" },
+              { step: "1", label: teamSignIn ? tr("Enter your team email", "Saisissez le courriel de gestion") : tr("Enter your purchase email", "Saisissez l’adresse courriel utilisée pour l’achat"), icon: "✉️" },
               { step: "2", label: tr("Verify the code in your inbox", "Vérifiez le code reçu par courriel"), icon: "🔍" },
-              { step: "3", label: tr("View your current passes", "Consultez vos accès actuels"), icon: "✅" },
+              { step: "3", label: teamSignIn ? tr("Open your team dashboard", "Ouvrez le tableau de bord d’équipe")
+                : isPersonalBilling ? tr("View your receipts", "Consultez vos reçus") : tr("View your current passes", "Consultez vos accès actuels"), icon: "✅" },
             ].map(s => (
               <div key={s.step} style={{ display: "flex", alignItems: "center", gap: 10, background: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: 12, padding: "10px 16px", flex: "1 1 160px", minWidth: 160, boxShadow: "0 1px 3px rgba(0,0,0,0.05)" }}>
                 <div className="step-badge" style={{ background: "#1D4ED8", color: "#fff" }}>{s.step}</div>
@@ -436,11 +453,15 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
         <div className="account-card" style={{ padding: 28, marginBottom: 24 }}>
           <form onSubmit={handleSubmit}>
             <label htmlFor="restore-email" style={{ display: "block", fontSize: 13, fontWeight: 700, color: "#334155", marginBottom: 8, letterSpacing: "0.02em" }}>
-              {tr("Email address", "Adresse courriel")}
+              {teamSignIn ? tr("Team administrator email", "Courriel de gestion de l’équipe")
+                : isPersonalBilling ? tr("Checkout email", "Courriel utilisé lors du paiement")
+                : tr("Email address", "Adresse courriel")}
             </label>
             <div className="restore-form-row" style={{ display: "flex", gap: 10 }}>
               <input
                 id="restore-email"
+                aria-invalid={!!emailError}
+                aria-describedby={emailError ? "restore-error" : undefined}
                 type="email"
                 value={email}
                 onChange={(e) => { setEmail(e.target.value); setEmailError(""); }}
@@ -474,7 +495,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
               </button>
             </div>
             {emailError && (
-              <p style={{ marginTop: 8, fontSize: 12, color: "#B91C1C", fontWeight: 600 }}>{emailError}</p>
+              <p id="restore-error" role="alert" style={{ marginTop: 8, fontSize: 12, color: "#B91C1C", fontWeight: 600 }}>{emailError}</p>
             )}
           </form>
 
@@ -908,10 +929,10 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
         )}
 
         {/* First-time visitor prompt */}
-        {!isAnyAuthenticated && (
+        {!isAnyAuthenticated && !teamSignIn && !isPersonalBilling && (
           <div style={{ textAlign: "center", marginTop: 8 }}>
             <p style={{ color: "#5B6B82", fontSize: 13 }}>
-              Don't have a pass yet?{" "}
+              {tr("Don't have a pass yet?", "Vous n’avez pas encore d’accès ?")}{" "}
               <Link href="/pricing">
                 <span style={{ color: "#1D4ED8", fontWeight: 700, cursor: "pointer" }}>{tr("Browse Practice Passes →", "Voir les accès à la pratique →")}</span>
               </Link>

@@ -491,3 +491,16 @@ describe("US lesson and practice navigation", () => {
     expect(renderNav("/class1-water")).not.toContain('href="/us/resources?state=AK"');
   });
 });
+
+it("Progress links open the report for every workspace and preserve only a safe view through sign-in", async () => {
+  const {safeCurrentDestination} = await import("@shared/funnelNavigation");
+  const courses = getAllCourses().filter(course => course.isActive && !["us-ww-treatment","us-ww-collection"].includes(course.courseKey));
+  for(const course of courses){
+    const route = getCourseWorkspaceTabs(course).find(tab => tab.kind === "progress")?.href;
+    expect(route).toBe(`/dashboard?course=${course.courseKey}&view=progress`);
+    expect(getActiveWorkspaceTab(route!, course)).toBe("progress");
+    expect(safeCurrentDestination(route! + "&token=drop")).toBe(route);
+  }
+  expect(safeCurrentDestination("/dashboard?course=oit&view=progress&view=study")).toBe("/dashboard?course=oit");
+  expect(safeCurrentDestination("/dashboard?course=oit&view=other")).toBe("/dashboard?course=oit");
+});

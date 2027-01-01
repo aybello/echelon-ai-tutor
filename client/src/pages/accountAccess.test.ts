@@ -488,6 +488,9 @@ describe("canonical purchased-course destinations", () => {
   it("keeps pending fulfillment from presenting course access or study setup", () => {
     const markup = verifiedPurchase({ fulfillmentPending: true });
     expect(markup).toContain("Your payment is confirmed");
+    expect(markup).toContain("Check access again");
+    expect(markup).toContain("/account?billing=personal");
+    expect(markup).not.toContain('href="/pricing"');
     expect(markup).not.toContain("/activate/");
     expect(markup).not.toContain("%2Fclass3-water-dist");
   });

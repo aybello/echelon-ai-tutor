@@ -348,3 +348,37 @@ it("sends one save on double click and reconciles a lost response with a read", 
     ]);
   });
 }, 20000);
+
+it.each([320, 390, 1280])("keeps the current prompt, clock and first choice visible after a jump on a %ipx screen", async width => {
+  const view = timedView(5000);
+  view.questions = Array.from({ length: 25 }, (_, i) => ({
+    ...view.questions[0], id: "q" + (i + 1), prompt: "Timed question " + (i + 1),
+  }));
+  view.questionCount = 25;
+  await timedJourney([view], async (page, requests) => {
+    await page.setViewportSize({ width, height: 640 });
+    // The fixture strips Tailwind. Force the same long mobile page and sticky
+    // timer geometry here so a focus without scroll would fail.
+    await page.addStyleTag({ content: `
+      main > .sticky {position:sticky;top:0;background:white}
+      [aria-labelledby=candidate-question-heading][role=radiogroup] {min-height:650px}
+      #assessment-question-grid button {min-height:46px;min-width:44px}
+    ` });
+    for (const n of [20, 2]) {
+      await page.getByRole("button", { name: "Questions", exact: true }).click();
+      const jump = page.getByRole("button", { name: new RegExp("^Question " + n + ",") });
+      if (n === 20) await jump.click();
+      else await jump.press("Enter");
+      await page.waitForFunction(id => document.activeElement?.id === id, "candidate-question-heading");
+      const prompt = page.getByRole("heading", { name: "Timed question " + n, exact: true });
+      const timer = (await page.getByRole("timer").boundingBox())!;
+      const heading = (await prompt.boundingBox())!;
+      const first = (await page.getByRole("radio", { name: "First" }).boundingBox())!;
+      expect(timer.y).toBeGreaterThanOrEqual(0);
+      expect(heading.y).toBeGreaterThanOrEqual(timer.y + timer.height);
+      expect(first.y + first.height).toBeLessThanOrEqual(640);
+    }
+    expect(await page.getByRole("radio", { name: "Second" }).isChecked()).toBe(true);
+    expect(requests).toEqual([read]);
+  });
+});

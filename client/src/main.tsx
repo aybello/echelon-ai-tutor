@@ -16,6 +16,7 @@ import { getLoginUrl } from "./const";
 import "./styles/fonts.css";
 import "./index.css";
 import "./mobile-layout-repairs.css";
+import "./styles/WorkspaceNavigation.css";
 
 installChunkLoadRecovery(window);
 captureReferral();

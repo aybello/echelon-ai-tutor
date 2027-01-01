@@ -23,13 +23,14 @@ beforeAll(async () => {
       import React from 'react';
       import { createRoot } from 'react-dom/client';
       import SiteNav from './client/src/components/SiteNav';
+      import { SiteLanguageProvider } from './client/src/lib/siteLanguage';
       const root = createRoot(document.getElementById('root'));
       window.renderFixture = (path = '/formulas-water1', show = true) => root.render(<>
         <a href='/before' id='before'>Before header</a>
-        {show && <SiteNav currentPath={path} />}
+        {show && <SiteLanguageProvider initial="en"><SiteNav currentPath={path} /></SiteLanguageProvider>}
         <main><button id='behind'>Page button</button><a href='/after' id='after'>Page link</a></main>
       </>);
-      window.renderFixture();` },
+      window.renderFixture(location.pathname === "/" ? undefined : location.pathname);` },
     plugins: [{ name: "mock-services", setup(builder) {
       builder.onResolve({ filter: /(?:lib\/trpc|_core\/hooks\/useAuth)$/ }, args => ({ path: args.path, namespace: "fixture" }));
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, args => ({ loader: "js", contents: args.path.endsWith("useAuth")
@@ -42,16 +43,16 @@ beforeAll(async () => {
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
-async function fixture(check: (page: Page) => Promise<void>, shellClass = "") {
+async function fixture(check: (page: Page) => Promise<void>, shellClass = "", path = "/") {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
   const page = await context.newPage();
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.message));
   await context.route("**/*", route => route.request().resourceType() === "document"
-    ? route.fulfill({ contentType: "text/html", body: `<html><head><style>${css}</style></head><body><div class="${shellClass}"><div id="root"></div></div><script>${script}</script></body></html>` })
+    ? route.fulfill({ contentType: "text/html", body: `<html><head><style>*{box-sizing:border-box}body{margin:0}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}${css}</style></head><body><div class="${shellClass}"><div id="root"></div></div><script>${script}</script></body></html>` })
     : route.abort());
   try {
-    await page.goto("https://navigation.example.test/");
+    await page.goto("https://navigation.example.test" + path);
     await page.locator(".echelon-menu-button").waitFor();
     await check(page);
     expect(errors).toEqual([]);
@@ -67,7 +68,7 @@ it("contains forward and backward focus, including programmatic focus, until Esc
     const close = dialog.getByRole("button", { name: "Close navigation menu" });
     expect(await dialog.getAttribute("aria-modal")).toBe("true");
     expect(await close.evaluate(el => el === document.activeElement)).toBe(true);
-    const last = dialog.locator(".echelon-mobile-actions a").last();
+    const last = dialog.getByRole("button", { name: "Français" });
     await page.keyboard.press("Shift+Tab");
     expect(await last.evaluate(el => el === document.activeElement)).toBe(true);
     await page.keyboard.press("Tab");
@@ -199,4 +200,76 @@ it("restores focus after close and backdrop, and releases resources on route cha
     await page.locator("#behind").focus();
     expect(await page.locator("#behind").evaluate(el => el === document.activeElement)).toBe(true);
   });
+});
+
+for (const [path, state] of [["/us/jobs", "TX"], ["/us/courses", "WA"]]) {
+  for (const width of [320, 1440]) {
+    it(`preserves ${state} course finder and pricing when switching EN → FR → EN at ${width}px`, async () => {
+      const query = `?state=${state}&stream=water-treatment`;
+      await fixture(async page => {
+        await page.setViewportSize({ width, height: 750 });
+        const phone = width === 320;
+        if (phone) await page.getByRole("button", { name: "Open navigation menu" }).click();
+        const scope = page.locator(phone ? ".echelon-mobile-menu" : ".echelon-global-nav");
+        const pricing = scope.locator(phone ? ".echelon-mobile-pricing-link" : ".echelon-pricing-link");
+        for (const lang of ["en", "fr", "en"]) {
+          await scope.locator(`button[lang="${lang}"]`).click();
+          const finder = scope.getByRole("link", { name: lang === "en" ? "Find my course" : "Trouver mon cours" });
+          expect(await finder.getAttribute("href")).toBe("/us/courses" + query);
+          expect(await pricing.textContent()).toBe(lang === "en" ? "Pricing" : "Tarifs");
+          expect(await pricing.getAttribute("href")).toBe("/us/courses" + query + "#course-prices");
+          expect(await scope.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+        }
+      }, "", path + query);
+    });
+  }
+}
+
+it("keeps expanded actions reachable at a 160 CSS pixel viewport (320 px at double zoom)", async () => {
+  await fixture(async page => {
+    await page.setViewportSize({ width: 160, height: 350 });
+    const menu = page.locator(".echelon-menu-button");
+    await menu.focus();
+    await page.keyboard.press("Enter");
+    const dialog = page.getByRole("dialog");
+    for (const summary of await dialog.locator("summary").all()) {
+      await summary.focus();
+      await page.keyboard.press("Enter");
+    }
+    await dialog.getByRole("button", { name: "Français" }).click();
+    expect(await dialog.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+    expect(await dialog.evaluate(el => el.getBoundingClientRect().left)).toBeGreaterThanOrEqual(0);
+    expect(await menu.evaluate(el => el.getBoundingClientRect().right)).toBeLessThanOrEqual(160);
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(() => document.activeElement?.classList.contains("echelon-menu-button"));
+  }, "echelon-system-shell", "/jobs");
+});
+
+it("keeps French desktop actions from overlapping navigation", async () => {
+  await fixture(async page => {
+    for (const width of [1161, 1280, 1360, 1440]) {
+      await page.setViewportSize({ width, height: 840 });
+      await page.locator('.echelon-global-nav button[lang="fr"]').click();
+      const gaps = await page.evaluate(() => {
+        const rect = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+        const links = document.querySelector(".echelon-desktop-links")!;
+        return [links.firstElementChild!.getBoundingClientRect().left - rect(".echelon-brand").right,
+          rect(".echelon-nav-actions").left - links.lastElementChild!.getBoundingClientRect().right];
+      });
+      expect(Math.min(...gaps), `width ${width}`).toBeGreaterThanOrEqual(0);
+    }
+  }, "echelon-system-shell", "/jobs");
+});
+
+it("retains Québec certificates in the finder and pricing when the visitor changes language", async () => {
+  await fixture(async page => {
+    await page.locator(".echelon-menu-button").click();
+    const dialog = page.getByRole("dialog");
+    for (const lang of ["fr", "en"]) {
+      await dialog.locator(`button[lang="${lang}"]`).click();
+      expect(await dialog.locator(".echelon-mobile-finder").getAttribute("href")).toBe("/quebec#qc-certificats");
+      expect(await dialog.locator(".echelon-mobile-pricing-link").getAttribute("href")).toBe("/quebec#qc-certificats");
+      expect(await dialog.locator(".echelon-mobile-pricing-link").textContent()).toBe(lang === "fr" ? "Tarifs" : "Pricing");
+    }
+  }, "echelon-system-shell", "/quebec");
 });

@@ -49,7 +49,7 @@ const fixtures: Record<string, string> = {
     }});export const trpc=proxy();`,
 };
 beforeAll(async () => {
-  const result = await build({ bundle: true, write: false, format: "iife", jsx: "automatic", outfile: "fixture.js",
+  const result = await build({ bundle: true, minifyWhitespace: true, minifyIdentifiers: true, write: false, format: "iife", jsx: "automatic", outfile: "fixture.js",
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import React from 'react';import {createRoot} from 'react-dom/client';import {Route} from 'wouter';
       import {QueryClient,QueryClientProvider} from '@tanstack/react-query';import {Toaster} from 'sonner';
@@ -73,12 +73,14 @@ describe("registered Quebec free practice routes", () => {
     const page = await browser.newPage({ viewport: { width: 360, height: 640 } });
     page.setDefaultTimeout(4000);
     const url = "https://route.echelon.test/quebec/pratique/qc-opa";
-    await page.route("**/*", route => route.request().url() === url
-      ? route.fulfill({ contentType: "text/html", body: '<!doctype html><html lang="fr"><div id="root"></div></html>' })
-      : route.abort());
+    const fixtureUrl = new URL("/fixture.js", url).href;
+    await page.route("**/*", route => {
+      if (route.request().url() === fixtureUrl) return route.fulfill({ contentType: "text/javascript", body: script });
+      if (route.request().url() === url) return route.fulfill({ contentType: "text/html", body: `<!doctype html><html lang="fr"><style>${styles}</style><div id="root"></div><script src="/fixture.js"></script></html>` });
+      return route.abort();
+    });
     try {
-      await page.goto(url);
-      await page.evaluate(() => {
+      await page.addInitScript(() => {
         const note = {
           intro: "Exemple de révision",
           formulaHint: "Débit = volume / durée",
@@ -87,8 +89,7 @@ describe("registered Quebec free practice routes", () => {
         };
         Object.assign(window, { expectedBank: "qc-opa-aqueduc", notesFixture: { Sécurité: note, Filtration: note } });
       });
-      await page.addStyleTag({ content: styles });
-      await page.addScriptTag({ content: script });
+      await page.goto(url);
       const question = page.getByTestId("practice-question");
       const answer = async () => {
         await page.locator(".qs-option").first().click();
@@ -110,11 +111,13 @@ describe("registered Quebec free practice routes", () => {
       await trigger.click();
       const dialog = page.getByRole("dialog", { name: "Notes d’étude" });
       await dialog.getByRole("button", { name: "Filtration" }).click();
-      await dialog.locator(".quiz-notes-selection:focus").waitFor();
       const overview = dialog.getByRole("button", { name: /Aperçu du module — Filtration/ });
-      await overview.getByText("Réduire l’aperçu").waitFor();
-      await dialog.getByText("Formule clé", { exact: true }).waitFor();
-      await dialog.getByText("Conseils pour l’examen", { exact: true }).waitFor();
+      await Promise.all([
+        dialog.locator(".quiz-notes-selection:focus").waitFor(),
+        overview.getByText("Réduire l’aperçu").waitFor(),
+        dialog.getByText("Formule clé", { exact: true }).waitFor(),
+        dialog.getByText("Conseils pour l’examen", { exact: true }).waitFor(),
+      ]);
       await overview.click();
       await overview.getByText(/Consultez les notions clés/).waitFor();
       await overview.click();
