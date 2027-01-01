@@ -65,7 +65,7 @@ const ANSWERS: Record<string, number> = {
   "Motor efficiency": ((7.5 * 746) / 6300) * 100,
   "Voltage drop, single-phase or DC": (((65 * 2) / 1000) * 3.3 * 18 * 100) / 240,
   "Voltage drop, three-phase": 1.73 * 60 * 0.65 * 0.09,
-  "Distance between offset bends": 180 * 2.6,
+  "Distance between offset bends": 180 * 2.61,
   "Shrink in an offset": 250 * 0.27,
   "Reading a 4 to 20 mA signal": ((13.6 - 4) / 16) * 120 - 20,
   "Cold-weather voltage of a solar string": 12 * 41.5 * 1.14,
@@ -116,9 +116,9 @@ describe("Electrician 309A formula content", () => {
     expect(named("Available short-circuit current").mistake).toContain(`${180 / 4.5} A`);
     expect(named("Cold-weather voltage of a solar string").mistake).toContain(`${12 * 41.5} V`);
     expect(named("Battery run time").mistake).toContain(`${(200 * 48) / 1200} hours`);
-    for (const [angle, factor] of [[22.5, 2.6], [30, 2.0], [45, 1.4], [60, 1.2]]) {
-      expect(Number((1 / Math.sin((angle * Math.PI) / 180)).toFixed(1))).toBe(factor);
-      expect(named("Distance between offset bends").variables[2].desc).toContain(`${factor.toFixed(1)} for ${angle}°`);
+    for (const [angle, factor] of [[22.5, 2.61], [30, 2.0], [45, 1.41], [60, 1.15]]) {
+      expect(Number((1 / Math.sin((angle * Math.PI) / 180)).toFixed(2))).toBe(factor);
+      expect(named("Distance between offset bends").variables[2].desc).toContain(`${factor.toFixed(2)} for ${angle}°`);
     }
     for (const [angle, factor] of [[22.5, 0.2], [30, 0.27], [45, 0.41]]) {
       expect(Number(Math.tan((angle * Math.PI) / 360).toFixed(2))).toBe(factor);

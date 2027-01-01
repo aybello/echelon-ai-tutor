@@ -633,13 +633,13 @@ export const FORMULA_309A_CATEGORIES: FormulaCategory309A[] = [
         variables: [
           { sym: "L", desc: "Distance between the two bend marks (mm)" },
           { sym: "D", desc: "Depth of the offset (mm)" },
-          { sym: "multiplier", desc: "1 ÷ sin of the bend angle: 2.6 for 22.5°, 2.0 for 30°, 1.4 for 45°, 1.2 for 60°" },
+          { sym: "multiplier", desc: "1 ÷ sin of the bend angle: 2.61 for 22.5°, 2.00 for 30°, 1.41 for 45°, 1.15 for 60°" },
         ],
         when: "Both bends use the same angle and the conduit has to move sideways to clear something.",
         example: {
           problem: "An offset has to be 180 mm deep with two 22.5° bends. How far apart are the marks?",
-          steps: [{ find: "L", work: "180 × 2.6", result: "468 mm" }],
-          answer: "468 mm",
+          steps: [{ find: "L", work: "180 × 2.61", result: "469.8 mm" }],
+          answer: "469.8 mm, so mark 470 mm",
         },
         mistake: "Laying out with one angle's multiplier and bending at another. The marks and the bender have to use the same angle.",
         official: [],

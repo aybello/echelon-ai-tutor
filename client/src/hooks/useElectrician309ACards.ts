@@ -8,14 +8,17 @@ export function useElectrician309ACards() {
   });
   const query = trpc.flashcard.getWrittenCards.useQuery(
     { courseKey: "electrician-309a", accessToken },
-    { staleTime: 0, gcTime: 0, refetchOnMount: "always", retry: 2, retryDelay: 1500 },
+    // The cards do not change during a visit. Loading them again on every return to the tab
+    // could only interrupt the learner.
+    { staleTime: 0, gcTime: 0, refetchOnMount: "always", refetchOnWindowFocus: false, refetchOnReconnect: false, retry: 2, retryDelay: 1500 },
   );
   return {
     cards: query.data?.cards ?? [],
     isLoading: query.isLoading,
     /** The server did not find a pass, so it sent no card text. */
     locked: query.data?.locked === true,
-    unavailable: query.isError || query.data?.available === false,
+    /** Cards already on screen stay usable when a later refresh fails. */
+    unavailable: query.data ? query.data.available === false : query.isError,
     retry: () => void query.refetch(),
   };
 }

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { z } from "zod";
 import QuestionBankGames from "@/components/QuestionBankGames";
@@ -26,13 +26,16 @@ function MatchingCards() {
   const [, navigate] = useLocation();
   const { cards, isLoading, locked, unavailable, retry } = useElectrician309ACards();
   const [saved] = useState(readSavedGame);
+  // The latest position, so the game reopens where it was if it ever has to close during this visit.
+  const latest = useRef(saved.progress);
   const rounds = useMemo(() => dealMatchRounds(cards, saved.seed), [cards, saved.seed]);
   const save = (progress: MatchProgress) => {
+    latest.current = progress;
     try { sessionStorage.setItem(SAVE_KEY, JSON.stringify({ seed: saved.seed, progress })); } catch { /* The round still plays. */ }
   };
   if (isLoading) return <p role="status">Loading cards…</p>;
   if (locked || unavailable || !rounds.length) return <CardsNotice locked={locked} onRetry={retry} />;
-  return <MatchGame rounds={rounds} initialState={saved.progress} onStateChange={save} testId="electrician-match-game"
+  return <MatchGame rounds={rounds} initialState={latest.current} onStateChange={save} testId="electrician-match-game"
     exitLabel="Open flashcards" onExit={() => navigate("/electrician-309a-flashcards")} />;
 }
 

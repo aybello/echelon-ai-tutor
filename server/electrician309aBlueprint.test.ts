@@ -12,6 +12,8 @@ import {
   electrician309aModuleLabel,
   isRetiredElectrician309aQuestion,
 } from "../shared/electrician309aBlueprint";
+import { MySqlDialect } from "drizzle-orm/mysql-core";
+import { examCourseFilter } from "./courseActivityScope";
 import { electrician309aDrawingFor } from "../shared/electrician309aDrawings";
 import { checkElectrician309aPackage, findQuoted309aText } from "../scripts/electrician309aPackageCheck";
 import { syntheticCards, syntheticMockPool, syntheticPracticeFile } from "./electrician309a.fixture";
@@ -155,5 +157,13 @@ describe("309A package checks", () => {
       expect((id >= 1001 && id <= 1500) || (id >= 90_001 && id <= 90_300), String(id)).toBe(true);
       expect(electrician309aDrawingFor(id)).toMatch(/^E(?:0[1-9]|1\d|2[0-2])$/);
     }
+  });
+});
+
+describe("309A mock results", () => {
+  const where = (course: string) => new MySqlDialect().sqlToQuery(examCourseFilter(course)).sql;
+  it("leaves out scores from the retired free mock, which were saved as water", () => {
+    expect(where("electrician-309a")).toMatch(/`stream` is null/);
+    expect(where("limited-surface-water")).not.toMatch(/`stream` is null/);
   });
 });

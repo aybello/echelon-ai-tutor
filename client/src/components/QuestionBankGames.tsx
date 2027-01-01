@@ -18,7 +18,11 @@ import "./QuestionBankGames.css";
 const ROUND_SIZE = 10;
 
 function BankActivities({ bankKey, standAlone }: { bankKey: string; standAlone: boolean }) {
-  const { questions, isLoading, dbUnavailable, error } = useQuestionBank(bankKey, "full", "practice");
+  const { questions: loaded, isLoading, dbUnavailable, error } = useQuestionBank(bankKey, "full", "practice");
+  // The bank is fetched again when the learner returns to the tab, and a large bank answers with a new
+  // random set. Keep the first set for the whole visit, so the question on screen never changes.
+  const [questions, keep] = useState(loaded);
+  if (!questions?.length && loaded?.length) keep(loaded);
   const examples = useMemo(() => {
     const all = [...adaptCourseQuestionsToInteractiveDrills(questions, { standAloneQuestions: standAlone }).examples];
     // A large deck is dealt in short mixed rounds, in a new order on each visit.
@@ -35,8 +39,8 @@ function BankActivities({ bankKey, standAlone }: { bankKey: string; standAlone: 
   const rounds = Math.max(1, Math.ceil(examples.length / ROUND_SIZE));
   const dealt = useMemo(() => standAlone
     ? examples.slice((round % rounds) * ROUND_SIZE, (round % rounds + 1) * ROUND_SIZE) : examples, [examples, round, rounds, standAlone]);
-  if (isLoading) return <p role="status">Loading activities…</p>;
-  if (dbUnavailable && error) {
+  if (isLoading && !questions?.length) return <p role="status">Loading activities…</p>;
+  if (!questions?.length && dbUnavailable && error) {
     return <div className="bank-games__notice" role="alert">
       <p>We couldn’t load the practice questions for these games.</p>
       <button type="button" onClick={() => window.location.reload()}>Try again</button>
@@ -97,7 +101,7 @@ export default function QuestionBankGames({ course, matching, standAlone = false
             <button type="button" aria-pressed={!showMatching} onClick={() => choose()}>Rapid Swipe</button>
             <button type="button" aria-pressed={showMatching} onClick={() => choose("matching")}>Matching cards</button>
           </div>}
-          {showMatching ? matching : <BankActivities bankKey={course.questionBankKey} standAlone={standAlone} />}
+          {showMatching ? matching : <BankActivities key={course.questionBankKey} bankKey={course.questionBankKey} standAlone={standAlone} />}
         </main>
       </div>
     </PurchaseGate>

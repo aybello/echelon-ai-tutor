@@ -604,7 +604,7 @@ export const ELECTRICIAN_309A_NOTES: Record<Electrician309AModuleCode, Electrici
         "Addressable devices report individually. Two devices sharing an address, or a wrong one, give communication trouble or point responders to the wrong place.",
         "Before testing, notify the monitoring station and the occupants, and disable linked actions such as elevator recall or suppression release. Restore everything afterward.",
         "Passive infrared motion detectors work best when people cross the field of view. Keep them away from heaters, sun and moving drapes.",
-        "Locks on exit doors must release on fire alarm and on power loss. An electromagnetic lock is fail-safe by nature, since it holds only while powered.",
+        "People must always be able to leave. A lock that holds an exit door shut, such as an electromagnetic lock, must release on fire alarm and on power loss.",
         "For a camera, check light, lens and field of view first. No picture on a network camera usually comes down to power over Ethernet, cable or address.",
       ] },
       { heading: "Data, sound, video and nurse-call systems", task: "E-27", subtasks: ["E-27.01", "E-27.02", "E-27.03", "E-27.04"], points: [

@@ -18,16 +18,24 @@ beforeAll(async () => {
       `,
     },
     plugins: [{ name: "synthetic-course", setup(b) {
-      b.onResolve({ filter: /^(@\/hooks\/(useQuestionBank|usePageMeta|useElectrician309ACards)|\.\/PurchaseGate|\.\/SiteNav|@\/components\/SiteNav)$/ }, args => ({ path: args.path, namespace: "fixture" }));
+      b.onResolve({ filter: /^(@\/hooks\/(useQuestionBank|usePageMeta)|@\/lib\/trpc|\.\/PurchaseGate|\.\/SiteNav|@\/components\/SiteNav)$/ }, args => ({ path: args.path, namespace: "fixture" }));
       b.onLoad({ filter: /.*/, namespace: "fixture" }, args => ({
         loader: "js", resolveDir: process.cwd(),
         contents: args.path.endsWith("SiteNav") ? 'export default ({currentPath})=>{window.navPath=currentPath;return null}' : {
           "./PurchaseGate": 'export default ({productKey,features,children})=>{window.gate={productKey,features};return children}',
           "@/hooks/usePageMeta": 'export const usePageMeta=()=>{};',
-          "@/hooks/useQuestionBank": `const questions=Array.from({length:24},(_,i)=>({id:1001+i,question:"Synthetic question "+i+". What does it do?",options:["Alpha "+i,"Bravo "+i,"Charlie "+i,"Delta "+i],correctIndex:i%4,explanation:"Synthetic reason "+i+"."}));
-            export const useQuestionBank=(...args)=>{window.request=args;return {questions}};`,
-          "@/hooks/useElectrician309ACards": `const cards=["A","B","C"].flatMap(s=>[1,2,3,4].map(n=>({id:"309A-F-"+s+n,module:s+". Synthetic",task:s+"-"+n,front:"Front "+s+n,back:"Back "+s+n})));
-            export const useElectrician309ACards=()=>({cards:window.locked?[]:cards,isLoading:false,locked:!!window.locked,unavailable:false,retry(){window.retried=true}});`,
+          // "refresh" stands for the reload that follows a return to the tab: another random set of the bank.
+          "@/hooks/useQuestionBank": `import {useEffect,useState} from "react";
+            const deal=set=>Array.from({length:24},(_,i)=>({id:1001+i+100*set,question:"Synthetic question "+(i+100*set)+". What does it do?",options:["Alpha "+i,"Bravo "+i,"Charlie "+i,"Delta "+i],correctIndex:i%4,explanation:"Synthetic reason "+i+"."}));
+            export const useQuestionBank=(...args)=>{window.request=args;const [questions,set]=useState(()=>deal(0));
+              useEffect(()=>{const on=()=>set(deal(1));addEventListener("refresh",on);return()=>removeEventListener("refresh",on)},[]);return {questions}};`,
+          // The page's own card hook runs for real. Only the server answer is made up.
+          "@/lib/trpc": `import {useEffect,useState} from "react";
+            const cards=["A","B","C"].flatMap(s=>[1,2,3,4].map(n=>({id:"309A-F-"+s+n,module:s+". Synthetic",task:s+"-"+n,front:"Front "+s+n,back:"Back "+s+n})));
+            const answer=()=>({data:{available:true,locked:!!window.locked,total:12,cards:window.locked?[]:cards},isLoading:false,isError:false});
+            export const trpc={flashcard:{getWrittenCards:{useQuery:(input,options)=>{window.cardOptions=options;const [state,set]=useState(answer);
+              useEffect(()=>{const on=event=>set(old=>({...old,...event.detail}));addEventListener("cards",on);return()=>removeEventListener("cards",on)},[]);
+              return {...state,refetch:()=>{window.retried=true;set(answer())}}}}}};`,
         }[args.path]!,
       }));
     }}],
@@ -110,6 +118,43 @@ describe("309A games", () => {
       await game.getByText("Round 1 of 3.").waitFor();
     } finally { await page.context().close(); }
   }, 20000);
+
+  it("keeps the question on screen when the bank is loaded again on a return to the tab", async () => {
+    const page = await open(390);
+    try {
+      const drill = page.locator(".interactive-drill");
+      await page.getByRole("button", { name: "Yes", exact: true }).click();
+      await page.getByRole("button", { name: /Next activity/ }).click();
+      await drill.getByText("Activity 2 of 10").waitFor();
+      const before = await drill.locator("h2").innerText();
+      await page.evaluate(() => dispatchEvent(new Event("refresh")));
+      await page.waitForTimeout(150);
+      expect(await drill.innerText()).toContain("Activity 2 of 10");
+      expect(await drill.locator("h2").innerText()).toBe(before);
+    } finally { await page.context().close(); }
+  }, 10000);
+
+  it("keeps the matching round through a failed card refresh, and after the cards were gone", async () => {
+    const page = await open(390, "/electrician-309a-games?game=matching");
+    try {
+      const game = page.getByTestId("electrician-match-game");
+      await match(page, 5);
+      await page.getByRole("button", { name: /Next round/ }).click();
+      await match(page, 2);
+      expect(await page.evaluate(() => (window as any).cardOptions.refetchOnWindowFocus)).toBe(false);
+      // A failed refresh leaves the earlier cards in memory, so nothing changes on screen.
+      await page.evaluate(() => dispatchEvent(new CustomEvent("cards", { detail: { isError: true } })));
+      await page.waitForTimeout(150);
+      expect(await game.innerText()).toMatch(/Round 2 of 3\.[\s\S]*2 of 5 matched/);
+      // If the cards do go, Try again returns to the same place.
+      await page.evaluate(() => dispatchEvent(new CustomEvent("cards", { detail: { data: undefined, isError: true } })));
+      await page.getByRole("button", { name: "Try again" }).click();
+      await game.waitFor();
+      expect(await game.innerText()).toMatch(/Round 2 of 3\.[\s\S]*2 of 5 matched/);
+      await match(page, 1);
+      expect(await page.evaluate(() => JSON.parse(sessionStorage.getItem("echelon_309a_matching")!).progress)).toMatchObject({ roundIndex: 1 });
+    } finally { await page.context().close(); }
+  }, 15000);
 
   it("asks a learner whose pass was not found to sign in, without showing a card", async () => {
     const page = await open(390, "/electrician-309a-games?game=matching", true);

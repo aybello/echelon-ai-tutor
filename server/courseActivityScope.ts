@@ -1,5 +1,5 @@
 import { TRPCError } from "@trpc/server";
-import { and, eq, inArray, notInArray, or, sql, gte, lt, type SQL } from "drizzle-orm";
+import { and, eq, inArray, isNull, notInArray, or, sql, gte, lt, type SQL } from "drizzle-orm";
 import { examResults, questionAttempts } from "../drizzle/schema";
 import { resolveCourseKey } from "../shared/courseRegistry";
 import { ELECTRICIAN_309A_PRACTICE_NUMBERS } from "../shared/electrician309aBlueprint";
@@ -56,7 +56,10 @@ export function examCourseFilter(key: string, stream?: "water" | "wastewater") {
   const resolvedKey = key === "class1" && stream === "wastewater" ? "class1-ww" : key;
   const { course } = courseActivityScope(resolvedKey);
   const recordedKey = sql`COALESCE(NULLIF(${examResults.courseKey}, ''), NULLIF(${examResults.bankKey}, ''), ${examResults.examType})`;
-  return matchCourse(resolvedKey, recordedKey, eq(examResults.stream, course.courseKey === "class1-ww" ? "wastewater" : "water"));
+  const matches = matchCourse(resolvedKey, recordedKey, eq(examResults.stream, course.courseKey === "class1-ww" ? "wastewater" : "water"));
+  // The retired free 309A mock saved its scores as "water". The current one saves no stream,
+  // so old scores stay stored but never appear as results on the new questions.
+  return course.courseKey === "electrician-309a" ? and(matches, isNull(examResults.stream))! : matches;
 }
 
 export function attemptIdentityFilter(userId: number | null, email: string | null) {

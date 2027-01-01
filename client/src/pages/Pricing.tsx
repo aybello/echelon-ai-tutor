@@ -1463,7 +1463,11 @@ export default function Pricing() {
   }
   const visibleKeys = new Set(relevantIndividualProducts.map(product => product.key));
   const inventory = operatorInventory(commercialAvailability.isError ? undefined : commercialAvailability.data?.products.filter(product => visibleKeys.has(product.key)));
-  const liveQuestionTotal = inventory.live ? inventory.questions : 0;
+  // The inventory counts water and wastewater banks. The electrician course is sold here too, so its questions count toward this page's total.
+  const tradeCounts = new Map((commercialAvailability.isError ? [] : commercialAvailability.data?.products ?? [])
+    .filter(product => visibleKeys.has(product.key) && resolveCourseKey(product.key)?.track === "construction-electrician")
+    .map(product => [product.key, product.questionCount]));
+  const liveQuestionTotal = inventory.live ? [...tradeCounts.values()].reduce((sum, count) => sum + count, inventory.questions) : 0;
   const liveCourseLabel = commercialAvailability.isError
     ? tr("Course availability could not be verified", "La disponibilité des cours n’a pas pu être vérifiée")
     : commercialAvailability.isLoading || !commercialAvailability.data
@@ -1505,7 +1509,7 @@ export default function Pricing() {
   // 309A stays out of the operator totals, so its count comes straight from the live feed.
   const selectedQuestionCount = selectedIndividualProduct?.key === "electrician-309a"
     ? commercialAvailability.data?.products.find(product => product.key === "electrician-309a")?.questionCount
-    : inventory.live && selectedIndividualProduct ? inventory.countFor(selectedIndividualProduct.key) : undefined;
+    : inventory.live && selectedIndividualProduct ? tradeCounts.get(selectedIndividualProduct.key) ?? inventory.countFor(selectedIndividualProduct.key) : undefined;
   const currentAnnualTiers = subProvince === "western" ? SUB_TIERS_WPI(tr) : SUB_TIERS_ONTARIO(tr);
   const selectedAnnualSubscription = currentAnnualTiers.find(tier => tier.tier === selectedAnnualTier);
   // Prices are public catalogue facts, so the list renders before the live

@@ -26,7 +26,7 @@ node scripts/electrician-309a-release.mjs --package="$HOME/electrician-309a-priv
 1. **Check the package.** Run `--mode=dry-run`. Expect `questions: 500`, `mockQuestions: 300`, `flashcards: 168` and `result: passed`. This takes a few seconds because it also draws 300 trial mock exams.
 2. **Check the database.** Run `--mode=preflight`. Expect `state: absent`. Copy `packageSha256` and `targetSha256`, and keep both values after the release.
 3. **Load everything, with practice hidden.** Set `CONFIRM_309A_PACKAGE` and `CONFIRM_309A_TARGET` to those two values, then run `--mode=stage`. Expect `state: hidden, changed: 500, privateRows: 468`.
-4. **Deploy the merged commit.** Confirm `/api/health` shows it.
+4. **Deploy the merged commit, at a quiet hour.** Anyone halfway through an old free 309A mock exam will lose it. Confirm `/api/health` shows it.
 5. **Show the questions.** With the same two settings, run `--mode=publish`. Expect `state: visible, changed: 500`.
 6. **Verify.** Run `--mode=verify`. Expect `state: visible`.
 7. **Delete your copy.** After the live checks below pass, delete the zip file and the `$HOME/electrician-309a-private/` folder. The site reads the database, not these files.
@@ -37,8 +37,9 @@ Between steps 4 and 5 the course page is up but has no practice questions, and c
 
 - `https://echeloninstitute.ca/courses/electrician-309a` shows CA$99 and does not say "free beta".
 - `https://echeloninstitute.ca/electrician-309a` gives a visitor 15 questions and no more.
-- The mock exam asks a visitor for a pass. With an admin account, it starts with 100 questions and a 4-hour timer.
-- The flashcards, games and formula sheet open. Circuit drawings show inside questions.
+- The mock exam, flashcards and games ask a visitor for a pass. **An admin account does not count as a pass**, so an admin who tries to start the mock is refused. That is correct, not a fault.
+- The formula sheet opens for everyone. Circuit drawings show inside questions.
+- The owner or Claude checks the paid mock exam, flashcards and games with an account that holds a 309A pass. Do not create a pass or a payment for this.
 - Checkout opens at CA$99. Do not complete a payment.
 
 ## If something is wrong
