@@ -144,7 +144,7 @@ function LearningPaths({ us, context }: { us: boolean; context: string }) {
       description: t("Prepare for Ontario’s construction electrician exam, with 15 free practice questions. Machinist practice and mock exams are free.",
         "Préparez-vous en anglais à l’examen d’électricien en Ontario, avec 15 questions gratuites. Les exercices et les examens blancs de machiniste sont gratuits."),
       links: [
-        ["/electrician-309a", t("Electrician 309A", "Électricien 309A")],
+        ["/electrician-309a", t("Red Seal electrician", "Électricien, Sceau rouge")],
         ["/machinist-429a", t("Machinist 429A", "Machiniste 429A")],
       ],
     },

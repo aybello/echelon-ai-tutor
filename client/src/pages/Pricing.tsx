@@ -32,7 +32,8 @@ import { getStateByCode, usCatalogueCourses, usLocalExamLabel } from "@shared/us
 import { sharedWpiCheckoutSelection, readIndividualCheckoutContext } from "@/lib/checkoutJurisdiction";
 import USCourseFit from "@/components/USCourseFit";
 import { usCatalogueProduct } from "@/lib/usCoursePass";
-import { resolveCourseKey } from "@shared/courseRegistry";
+import { isAllProvincesCourse, resolveCourseKey } from "@shared/courseRegistry";
+import { tradeForCourse } from "@shared/trades";
 import { hostnameFromAuthority, regionalDiscoverySearch, SITE_ORIGINS, siteForHostname } from "@shared/sitePolicy";
 import { getSubscriptionExamTypes, EXAM_LABELS } from "@/lib/examMeta";
 import { useProvince } from "@/hooks/useProvince";
@@ -465,9 +466,9 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
   },
   {
     key: "electrician-309a",
-    name: tr("Ontario 309A Construction Electrician Pass", "Accès au cours d’électricien en construction 309A de l’Ontario"),
-    shortName: tr("309A Electrician", "Électricien 309A"),
-    description: tr("Red Seal Construction Electrician exam prep for Ontario 309A: services and grounding, wiring, motors and controls, and signalling. It teaches code principles and does not reproduce Canadian Electrical Code rules or tables.", "Préparation en anglais à l’examen du Sceau rouge pour le 309A de l’Ontario : branchements et mise à la terre, câblage, moteurs et commandes, signalisation. Le cours enseigne les principes du code et ne reproduit pas les règles ni les tableaux du Code canadien de l’électricité."),
+    name: tr("Red Seal Construction Electrician Pass", "Accès au cours d’électricien en construction, Sceau rouge"),
+    shortName: tr("Red Seal Electrician", "Électricien, Sceau rouge"),
+    description: tr("Prep for the Red Seal Construction Electrician exam, called 309A in Ontario: services and grounding, wiring, motors and controls, and signalling. It teaches code principles and does not reproduce Canadian Electrical Code rules or tables.", "Préparation en anglais à l’examen du Sceau rouge d’électricien en construction, appelé 309A en Ontario : branchements et mise à la terre, câblage, moteurs et commandes, signalisation. Le cours enseigne les principes du code et ne reproduit pas les règles ni les tableaux du Code canadien de l’électricité."),
     priceCAD: sharedPrice("electrician-309a"),
     examTypes: ["electrician-309a"],
     badge: tr("New", "Nouveau"),
@@ -1448,6 +1449,7 @@ export default function Pricing() {
       if (key === "us-texas-class-d-water" && pricingSearch.has("state") && !texas && pricingSelection.requestedProductKey !== key) return false;
       return course && usCatalogueProduct(course)?.key === key;
     }
+    if (isAllProvincesCourse(key)) return true;
     if (selectedProvince === "NS") return isNovaScotiaCourseSupported(key);
     if (isWpi) return key.startsWith("wpi-");
     return !key.startsWith("wpi-") && !key.startsWith("us-");
@@ -1463,9 +1465,9 @@ export default function Pricing() {
   }
   const visibleKeys = new Set(relevantIndividualProducts.map(product => product.key));
   const inventory = operatorInventory(commercialAvailability.isError ? undefined : commercialAvailability.data?.products.filter(product => visibleKeys.has(product.key)));
-  // The inventory counts water and wastewater banks. The electrician course is sold here too, so its questions count toward this page's total.
+  // The inventory counts water and wastewater banks. Other trades are sold here too, so their questions count toward this page's total.
   const tradeCounts = new Map((commercialAvailability.isError ? [] : commercialAvailability.data?.products ?? [])
-    .filter(product => visibleKeys.has(product.key) && resolveCourseKey(product.key)?.track === "construction-electrician")
+    .filter(product => visibleKeys.has(product.key) && (tradeForCourse(product.key) ?? "water") !== "water")
     .map(product => [product.key, product.questionCount]));
   const liveQuestionTotal = inventory.live ? [...tradeCounts.values()].reduce((sum, count) => sum + count, inventory.questions) : 0;
   const liveCourseLabel = commercialAvailability.isError
@@ -1631,9 +1633,10 @@ export default function Pricing() {
               </button>
             ))}
           </div>
-          {isWpi && (
+          {/* These notes are about water exams. They do not apply to a Red Seal course. */}
+          {isWpi && !isAllProvincesCourse(selectedIndividualKey) && (
             <div className="province-wpi-note">
-              {selectedProvince === "NS" ? <>{NOVA_SCOTIA_PREPARATION_NOTE} <a href={NOVA_SCOTIA_EXAM_GUIDANCE_URL}>{tr("Official exam guidance", "Directives officielles sur les examens")}</a></> : <><strong>{provinceInfo.certBody}</strong> {tr("— WPI standardized exams apply. All question banks are aligned with WPI Need-to-Know Criteria.", "— Les examens normalisés de WPI s’appliquent. Toutes les banques de questions sont conformes aux critères de connaissances essentielles de WPI.")}</>}
+              {selectedProvince === "NS" ? <>{NOVA_SCOTIA_PREPARATION_NOTE} <a href={NOVA_SCOTIA_EXAM_GUIDANCE_URL}>{tr("Official exam guidance", "Directives officielles sur les examens")}</a></> : <><strong>{provinceInfo.certBody}</strong> {tr("— WPI standardized exams apply to water and wastewater courses, and those question banks are aligned with WPI Need-to-Know Criteria.", "— Les examens normalisés de WPI s’appliquent aux cours d’eau potable et d’eaux usées, et leurs banques de questions sont conformes aux critères de connaissances essentielles de WPI.")}</>}
             </div>
           )}
         </div>

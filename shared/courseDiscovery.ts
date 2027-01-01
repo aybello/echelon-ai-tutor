@@ -30,10 +30,10 @@ export function courseDiscovery(course: CourseSeoPage, us: boolean) {
         href: "https://red-seal.ca/eng/trades/const-elect.shtml",
         label: "Red Seal Construction Electrician",
         also: {
-          href: "https://www.skilledtradesontario.ca/trade-information/electrician-construction-and-maintenance/",
-          label: "Skilled Trades Ontario 309A",
+          href: "https://red-seal.ca/eng/contact/contact.shtml",
+          label: "Find your apprenticeship office",
         },
-        text: "Ontario 309A candidates write the Red Seal Construction Electrician exam. Check the current exam outline with the Red Seal Program, and eligibility, fees and booking with Skilled Trades Ontario. This is an independent study course. It is not affiliated with Skilled Trades Ontario, the Red Seal Program or CSA.",
+        text: "This course prepares you for the Red Seal Construction Electrician exam, known as 309A in Ontario. Your provincial or territorial apprenticeship office handles eligibility, fees and booking, and can tell you which code book edition you will use. This is an independent study course. It is not affiliated with the Red Seal Program, any apprenticeship authority or CSA.",
       }
     : ontario
     ? {

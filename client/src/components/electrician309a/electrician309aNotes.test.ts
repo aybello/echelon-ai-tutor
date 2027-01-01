@@ -68,7 +68,7 @@ describe("309A study notes", () => {
     for (const fine of ["600-208Y/120 V", "joins 4-5-6", "4-20 mA", "CSA Z462", "4-to-1 rule"]) expect(fine).not.toMatch(CODE_CITATION);
     for (const text of notes.map(n => JSON.stringify(n))) expect(text).not.toMatch(CODE_CITATION);
     expect(ELECTRICIAN_309A_NOTES_LIMITS).toContain("do not reproduce Canadian Electrical Code rules or tables");
-    expect(ELECTRICIAN_309A_NOTES_LIMITS).toContain("not affiliated with Skilled Trades Ontario, the Red Seal Program or CSA");
+    expect(ELECTRICIAN_309A_NOTES_LIMITS).toContain("not affiliated with the Red Seal Program, any apprenticeship authority or CSA");
   });
 
   it("keeps the worked-example arithmetic right", () => {

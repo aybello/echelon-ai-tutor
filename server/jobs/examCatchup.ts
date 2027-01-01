@@ -5,6 +5,7 @@ import {
   trialEmails, userFeedback, type ExamDate,
 } from "../../drizzle/schema";
 import { resolveCourseKey } from "../../shared/courseRegistry";
+import { isWaterCourse } from "../../shared/trades";
 import {
   EXAM_FOLLOWUP_INTERVALS, EXAM_FOLLOWUP_MAX_DAYS_AFTER, normalizeExamDateKey, parseReminderHistory,
 } from "../examDateRecords";
@@ -67,7 +68,7 @@ export function chooseExamCatchups(
   for (const [email, row] of latest) {
     if (invalid.has(email) || tied.has(email) || row.examDate >= until || exclusions.optedOut.has(email)) continue;
     const course = courseFor(row.productKey);
-    if (!course?.isActive || course.track === "construction-electrician") continue;
+    if (!course?.isActive || !isWaterCourse(course)) continue;
     if (row.courseKey && courseFor(row.courseKey)?.courseKey !== course.courseKey) continue;
     try {
       normalizeExamDateKey(email, course.courseKey);

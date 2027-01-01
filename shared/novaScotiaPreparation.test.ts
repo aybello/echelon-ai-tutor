@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getAllCourses } from "./courseRegistry";
+import { getAllCourses, isAllProvincesCourse } from "./courseRegistry";
 import { ALL_PRODUCTS } from "./products";
 import { US_COMMERCIAL_RELEASE_KEYS } from "./usCommercialRelease";
 import { readTutorStudyLocale } from "./usStudyContext";
@@ -7,7 +7,9 @@ import { isNovaScotiaCheckoutAllowed, isNovaScotiaCourseSupported, isNovaScotiaC
 import { availablePricingSelection, buildPricingHref, courseProvinceHref, funnelProvince, individualCheckoutCancelPath, readPricingSelection, safeCurrentDestination } from "./funnelNavigation";
 
 describe("Nova Scotia individual-course context", () => {
-  const supported = getAllCourses().filter(course => isNovaScotiaCourseSupported(course.courseKey));
+  // Red Seal courses are not part of the water matrix. electricianAcrossCanada.test.ts covers them.
+  const waterCourses = getAllCourses().filter(course => !isAllProvincesCourse(course.courseKey));
+  const supported = waterCourses.filter(course => isNovaScotiaCourseSupported(course.courseKey));
   const live = new Set(ALL_PRODUCTS.map(product => product.key));
   it("keeps explicit NS scope on price, cancellation and sign-in links for every US bank", () => {
     const origin = "https://echelonpass.com";
@@ -43,7 +45,7 @@ describe("Nova Scotia individual-course context", () => {
   });
 
   it("admits only the published Nova Scotia class-and-stream matrix across the registry", () => {
-    for (const course of getAllCourses()) {
+    for (const course of waterCourses) {
       const expected = course.isActive
         && course.examFamily === "western"
         && course.classLevel >= 1
@@ -52,7 +54,7 @@ describe("Nova Scotia individual-course context", () => {
       expect(isNovaScotiaCourseSupported(course.courseKey)).toBe(expected);
     }
   });
-  it.each(["oit", "oit-ww", "wqa", "class1-water", "electrician-309a", "wpi-class4-water-dist", "wpi-class4-water-coll", "us-class1-water"])("does not silently route unsupported %s to Ontario or BC", key => {
+  it.each(["oit", "oit-ww", "wqa", "class1-water", "wpi-class4-water-dist", "wpi-class4-water-coll", "us-class1-water"])("does not silently route unsupported %s to Ontario or BC", key => {
     expect(isNovaScotiaCourseSupported(key)).toBe(false);
     expect(readPricingSelection(`product=${key}&province=NS`)).toEqual({ province: "NS", requestedProductKey: "" });
     expect(buildPricingHref(key, "NS")).toBe("/pricing?province=NS");

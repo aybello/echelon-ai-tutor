@@ -29,7 +29,7 @@ describe("premium homepage contracts", () => {
     for (const phrase of ["More than a question bank", "01 / Understand", "02 / Practise by doing", "03 / Rehearse the exam", "AI tutor follow-up questions", "Interactive learning games", "progress tracking"]) expect(landing).toContain(phrase);
     expect(teams).toContain("see who is ready and who has stalled");
     expect(landing).toContain("Water OIT and Ontario Class 1 Water also include five deeper games");
-    expect(landing).toContain("Ontario 309A has question drills and a matching game");
+    expect(landing).toContain("Red Seal Electrician has question drills and a matching game");
     expect(landing).toContain('href="/courses/oit/interactive"');
     expect(landing).toContain('className="homepage-learning-stages"');
   });

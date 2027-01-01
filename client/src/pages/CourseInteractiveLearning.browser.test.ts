@@ -706,7 +706,7 @@ describe("CourseInteractiveLearning isolated browser", () => {
 
   it("sends 309A learners to the course’s own games page without querying the bank", async () => {
     await withCourse("electrician-309a", {}, async page => {
-      await heading(page, "Ontario 309A Construction Electrician").waitFor();
+      await heading(page, "Red Seal Construction Electrician").waitFor();
       expect(await page.getByRole("link", { name: "Open the 309A games" }).getAttribute("href")).toBe("/electrician-309a-games");
       expect(await calls(page)).toEqual([]);
       expect(await contentCalls(page)).toEqual([]);

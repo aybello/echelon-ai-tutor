@@ -1,4 +1,4 @@
-import { getAllCourses, resolveCourseKey, type ExamFamily } from "./courseRegistry";
+import { getAllCourses, isAllProvincesCourse, resolveCourseKey, type ExamFamily } from "./courseRegistry";
 import { hostnameFromAuthority, siteForHostname } from "./sitePolicy";
 
 /** A conflicting second province or a US display hint must not mask an explicit NS selection. */
@@ -52,6 +52,8 @@ function courseForNovaScotiaPath(pathname: string) {
 
 export function isNovaScotiaCourseSupported(courseKey: string): boolean {
   const course = resolveCourseKey(courseKey);
+  // The limits below are about the province's water exams. The Red Seal exam is used across Canada.
+  if (course?.isActive && isAllProvincesCourse(courseKey)) return true;
   if (!course?.isActive || course.examFamily !== "western" || course.classLevel < 1) return false;
   if (course.track === "water-treatment" || course.track === "wastewater-treatment") return course.classLevel <= 4;
   if (course.track === "water-distribution" || course.track === "wastewater-collection") return course.classLevel <= 3;

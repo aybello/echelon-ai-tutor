@@ -11,13 +11,15 @@ import { Link, useSearch } from "wouter";
 import {
   ArrowRight, BookOpen, ChevronDown, CircleUserRound, FileCheck2, FlaskConical, Gamepad2,
   Gauge, GraduationCap, LayoutDashboard, Menu,
-  NotebookTabs, ShieldCheck, Sigma, Sparkles, Waves, X, Zap,
+  NotebookTabs, ShieldCheck, Sigma, Sparkles, Waves, X,
 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { getActiveWorkspaceTab, getCourseForPath, getCourseWorkspaceTabs, getMobileWorkspaceTabs, isSharedFormulaPath, regionalWpiStudySearch } from "@/lib/courseNavigation";
 import { buildPricingHref, courseProvinceHref, signInHref } from "@shared/funnelNavigation";
 import { resolveCourseKey, type CourseEntry } from "@shared/courseRegistry";
+import { TRADES, tradeForPath, tradeOf } from "@shared/trades";
+import { TRADE_ICONS } from "@/lib/tradeIcons";
 import { frenchCodeList, quebecCourseCodes } from "@shared/quebecCourseCodes";
 import { readUSStudyContext } from "@shared/usStudyContext";
 import { statePracticeBank } from "@shared/pennsylvaniaBanks";
@@ -41,7 +43,7 @@ export const NAV_LINKS = [
 export const COURSE_LINKS = [
   { label: "Ontario courses", href: "/#courses", description: "Operator certification preparation" },
   { label: "Western Canada", href: "/wpi", description: "WPI and provincial preparation" },
-  { label: "309A Electrician", href: "/electrician-309a", description: "Ontario Certificate of Qualification preparation" },
+  { label: "Red Seal Electrician", href: "/electrician-309a", description: "Red Seal exam prep. 309A in Ontario" },
   { label: "429A Machinist · Free", href: "/machinist-429a", description: "115 practice questions and a separate 135-question mock" },
 ];
 
@@ -74,8 +76,8 @@ const NAV_FR: Record<string, string> = {
   "Operator learning articles and updates": "Articles et nouvelles pour opérateurs",
   "Ontario courses": "Cours de l'Ontario (en anglais)", "Operator certification preparation": "Préparation à la certification",
   "Western Canada": "Ouest canadien (en anglais)", "WPI and provincial preparation": "Préparation WPI et provinciale",
-  "429A Machinist · Free": "Machiniste 429A · Gratuit (en anglais)", "309A Electrician": "Électricien 309A (en anglais)",
-  "Ontario Certificate of Qualification preparation": "Préparation au certificat de qualification de l'Ontario",
+  "429A Machinist · Free": "Machiniste 429A · Gratuit (en anglais)", "Red Seal Electrician": "Électricien, Sceau rouge (en anglais)",
+  "Red Seal exam prep. 309A in Ontario": "Préparation à l’examen du Sceau rouge. 309A en Ontario",
   "115 practice questions and a separate 135-question mock": "115 questions de pratique et un examen blanc de 135 questions",
   "Practice": "Pratique", "Mock exam": "Examen blanc", "Mock Exam": "Examen blanc", "Flashcards": "Cartes mémoire",
   "Formulas": "Formules", "Games": "Jeux", "Notes": "Notes", "AI Tutor": "Tuteur IA", "Study notes": "Notes d'étude", "Progress": "Progrès", "More": "Plus",
@@ -147,7 +149,8 @@ function CourseMark({ track }: { track?: CourseEntry["track"] }) {
       </svg>
     );
   }
-  const Icon = track === "construction-electrician" ? Zap : track?.includes("water") ? Waves : FlaskConical;
+  const trade = track && tradeOf({ track });
+  const Icon = trade && trade !== "water" ? TRADE_ICONS[trade] : track?.includes("water") ? Waves : FlaskConical;
   return <Icon size={22} aria-hidden="true" />;
 }
 
@@ -380,7 +383,14 @@ export default function SiteNav({
     { label: "Jobs", href: `/us/jobs${discoveryContext}` },
     { label: "Blog", href: `/us/blog${discoveryContext}` },
   ];
-  const resourceLinks = regionalUS ? [
+  // Another trade's pages keep the site's menu but drop what is only for water operators.
+  const tradeId = course ? tradeOf(course) : tradeForPath(currentPath);
+  const otherTrade = standardMenu && tradeId && tradeId !== "water" ? TRADES.find(trade => trade.id === tradeId) : undefined;
+  const aboutResource = RESOURCE_LINKS.find(item => item.href === "/about")!;
+  const resourceLinks = otherTrade ? [
+    ...otherTrade.links.map(link => ({ label: fr ? link.label.fr : link.label.en, href: link.href, description: fr ? link.detail.fr : link.detail.en })),
+    aboutResource,
+  ] : regionalUS ? [
     { label: "US study resources", href: resourcesHref, description: "Guides, formulas and exam references" },
     ...RESOURCE_LINKS.filter(item => item.href !== "/career").map(item => {
       if (item.href === "/continuing-education") return { ...item, label: "Noncredit learning", description: "Lessons without state CEU approval" };
@@ -404,7 +414,7 @@ export default function SiteNav({
     isDedicatedUSCourse ? `${usContext.state?.name ?? "United States"} / US Class I`
     : isSharedUSCourse ? `${usContext.state?.name ?? "US"} / Shared WPI`
     : course?.examFamily === "qc-state" ? "Québec"
-    : course?.examFamily === "western" ? "WPI / Western Canada" : "Ontario"
+    : course?.examFamily === "western" ? "WPI / Western Canada" : course?.allProvinces ? "Canada" : "Ontario"
   );
   const courseName = study?.shortName ?? identity?.name ?? (
     course?.examFamily === "qc-state" ? course.shortName.replace(/^QC /, "") : course?.shortName
@@ -418,8 +428,8 @@ export default function SiteNav({
     : regionalCoursesHref ? `${regionalCoursesHref}#course-prices`
     : quebec ? "/quebec#qc-certificats" : "/pricing";
   const courseMenuLinks = fr || quebec ? [...QUEBEC_COURSE_LINKS, ...tl(COURSE_LINKS)] : COURSE_LINKS;
-  const mobileTools = regionalUS ? resourceLinks : RESOURCE_LINKS;
-  const communityLinks = regionalUS ? usCommunity : NAV_LINKS.filter(item => item.href === "/jobs" || item.href === "/blog");
+  const mobileTools = regionalUS || otherTrade ? resourceLinks : RESOURCE_LINKS;
+  const communityLinks = otherTrade ? [] : regionalUS ? usCommunity : NAV_LINKS.filter(item => item.href === "/jobs" || item.href === "/blog");
   const aboutLink = mobileTools.find(item => item.href.split("?")[0] === "/about")!;
   const PricingLink = !course && regionalCoursesHref ? "a" : Link;
   const workspaceTabs = course ? getCourseWorkspaceTabs(course).map(tab => ({ ...tab, label: t(tab.label), href: courseProvinceHref(tab.href, course.courseKey, courseProvince, search) })) : [];
@@ -545,8 +555,8 @@ export default function SiteNav({
           {isEmployerRoute ? <Link href={teamsHref} className="echelon-nav-link">{t("Team training")}</Link> : learningMode ? <Link href="/account" className="echelon-nav-link">{t("My courses")}</Link> : showCoursesMenu
             ? <CoursesMenu currentPath={currentPath} links={courseMenuLinks} finderHref={finderHref} label={t("Find my course")} options={t("Course options")} />
             : <a className="echelon-nav-link" href={finderHref}>{t("Find my course")}</a>}
-          {standardMenu && <Link href="/continuing-education" className={`echelon-nav-link${isPathActive(currentPath, "/continuing-education") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/continuing-education") ? "page" : undefined}>{t("Continuing education")}</Link>}
-          {!isEmployerRoute && <Link href={teamsHref} className={`echelon-nav-link${isPathActive(currentPath, "/teams") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/teams") ? "page" : undefined}>{t("Teams")}</Link>}
+          {standardMenu && !otherTrade && <Link href="/continuing-education" className={`echelon-nav-link${isPathActive(currentPath, "/continuing-education") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/continuing-education") ? "page" : undefined}>{t("Continuing education")}</Link>}
+          {!isEmployerRoute && !otherTrade && <Link href={teamsHref} className={`echelon-nav-link${isPathActive(currentPath, "/teams") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/teams") ? "page" : undefined}>{t("Teams")}</Link>}
           {regionalUS ? usCommunity.map(item => {
             const active = isPathActive(currentPath, item.href.split("?")[0]);
             return <Link key={item.label} href={item.href} className={`echelon-nav-link${active ? " is-active" : ""}`} aria-current={active ? "page" : undefined}>{t(item.label)}</Link>;
@@ -694,7 +704,7 @@ export default function SiteNav({
                   {mobileTools.filter(item => item !== aboutLink).map(item => <Link key={item.href} href={item.href}>{t(item.label)}</Link>)}
                 </div>
               </details>
-              {regionalUS ? !isEmployerRoute && <Link href={teamsHref}>{t("For employers")} <ArrowRight size={16} aria-hidden="true" /></Link> : (
+              {otherTrade ? null : regionalUS ? !isEmployerRoute && <Link href={teamsHref}>{t("For employers")} <ArrowRight size={16} aria-hidden="true" /></Link> : (
                 <details>
                   <summary>{t("For employers")} <ChevronDown size={17} aria-hidden="true" /></summary>
                   <div className="echelon-mobile-resources">

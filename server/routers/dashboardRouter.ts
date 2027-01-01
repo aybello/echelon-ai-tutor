@@ -22,6 +22,7 @@ import { z } from "zod";
 import { resolveEntitlementsByEmail } from "../_core/access";
 import { resolvePrimaryStudyFocus } from "../_core/studyFocus";
 import { getCourseByKey, resolveCourseKey } from "../../shared/courseRegistry";
+import { tradeForCourse } from "../../shared/trades";
 import { learnerVisibleQuestionFilter } from "../questionGovernance";
 import { resolveSitting, sittingDay, sittingStart } from "../outcomeEvidence";
 import { calculateReadinessSnapshot, readAttemptAccuracy } from "../readinessSnapshot";
@@ -574,7 +575,7 @@ export const dashboardRouter = router({
     }
 
     // Every indexed resource is about water or wastewater.
-    if (resolveCourseKey(examType)?.track === "construction-electrician") return [];
+    if ((tradeForCourse(examType) ?? "water") !== "water") return [];
     const profile = await readCourseLearnerProfile(db, { userId, email }, examType);
     weakTopics = profile.weakTopics;
 

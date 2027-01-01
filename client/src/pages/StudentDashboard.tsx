@@ -43,6 +43,7 @@ import {
 } from "chart.js";
 import { Bar, Doughnut, Line } from "react-chartjs-2";
 import { resolveCourseKey } from "@shared/courseRegistry";
+import { isWaterCourse } from "@shared/trades";
 import { hostnameFromAuthority, siteForHostname } from "@shared/sitePolicy";
 import { EndedPassList } from "@/components/EndedPassList";
 import { accessEndByCourse, endedPasses, passDate, passDaysLeft, usePassTerms } from "@/lib/passTerms";
@@ -75,7 +76,7 @@ ChartJS.register(
 
 /* ── Exam type labels (shared with Admin) ── */
 const EXAM_TYPE_LABELS = (tr: ReturnType<typeof useT>) : Record<string, string> => ({
-  "electrician-309a": tr("309A Electrician", "Électricien 309A"),
+  "electrician-309a": tr("Red Seal Electrician", "Électricien, Sceau rouge"),
   oit: tr("OIT Water", "OIT Eau potable"), "oit-ww": tr("OIT Wastewater", "OIT Eaux usées"),
   "class1-water": tr("Class 1 Water", "Classe 1 Eau potable"), "class2-water": tr("Class 2 Water", "Classe 2 Eau potable"),
   "class3-water": tr("Class 3 Water", "Classe 3 Eau potable"), "class4-water": tr("Class 4 Water", "Classe 4 Eau potable"),
@@ -519,7 +520,8 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
 
   const focusCourse = (dashboardCourseKey ? resolveCourseKey(dashboardCourseKey) : undefined)
     ?? (activation.data?.course.courseKey ? resolveCourseKey(activation.data.course.courseKey) : undefined);
-  const tradeCourse = focusCourse?.track === "construction-electrician";
+  // A learner with no course yet still sees the operator dashboard.
+  const tradeCourse = !!focusCourse && !isWaterCourse(focusCourse);
   const regionalSearch = regionalWpiStudySearch(focusCourse, dashboardSearch);
   const hostRegion = siteForHostname(hostnameFromAuthority(globalThis.window?.location?.host))?.region;
   // Shared WPI banks can use the US question pool even without a state-specific mock.

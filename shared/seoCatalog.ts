@@ -1,4 +1,5 @@
 import { getAllCourses, getCourseByKey, type CourseEntry } from "./courseRegistry";
+import { tradeForCourse } from "./trades";
 import { INDIVIDUAL_PRODUCTS } from "./products";
 import { statePracticeBank } from "./pennsylvaniaBanks";
 import { getReleasedUSProduct } from "./usCommercialRelease";
@@ -200,7 +201,10 @@ export const COURSE_SEO_PAGES: CourseSeoPage[] = getAllCourses()
     const state = courseState(course);
     const isOntario = course.examFamily === "ontario";
     const isUS = course.examFamily === "us-wpi" || course.examFamily === "us-state";
-    const jurisdictionLabel = isOntario
+    const national = course.allProvinces;
+    const jurisdictionLabel = national
+      ? "Across Canada"
+      : isOntario
       ? "Ontario"
       : isUS
         ? state?.name ?? "United States"
@@ -210,8 +214,7 @@ export const COURSE_SEO_PAGES: CourseSeoPage[] = getAllCourses()
       : TRACK_LABELS[course.track];
     const level = levelLabel(course);
     const stateCourse = Boolean(statePracticeBank(course.courseKey));
-    // The 309A course already has the province in its name.
-    const examName = isOntario ? `Ontario ${course.displayName.replace(/^Ontario /, "").replace(" — ", " ")}`
+    const examName = national ? course.displayName : isOntario ? `Ontario ${course.displayName.replace(/^Ontario /, "").replace(" — ", " ")}`
       : stateCourse ? stateExamName(course.displayName) : course.displayName;
     // A mixed review spans several licenses, so it is not named after one exam.
     const heading = examName.endsWith("General Practice") ? examName : `${examName} Exam Prep`;
@@ -219,8 +222,10 @@ export const COURSE_SEO_PAGES: CourseSeoPage[] = getAllCourses()
       courseKey: course.courseKey,
       path: `/courses/${course.courseKey}`,
       displayName: course.displayName,
-      title: heading,
-      description: stateCourse
+      title: national ? `${heading} (${national.localName})` : heading,
+      description: national
+        ? `Try 15 free ${examName} practice questions (${national.localName}). Study with circuit drawings, worked solutions and timed mock exams built on the published exam outline.`
+        : stateCourse
         ? heading === examName
           ? `Try 15 free questions from ${examName}, then study with worked solutions and a timed mock exam.`
           : `Try 15 free ${examName} practice questions, then study with worked solutions and a timed mock exam.`
@@ -235,8 +240,8 @@ export const COURSE_SEO_PAGES: CourseSeoPage[] = getAllCourses()
       mockExamPath: course.mockExamPath,
       flashcardPath: course.flashcardPath,
       formulaPath: course.formulaPath,
-      regionPath: isOntario ? "/canada/ontario" : state ? `/us/states/${state.slug}` : isUS ? "/us" : "/wpi",
-      regionLabel: isOntario ? "Ontario exam prep" : state ? `${state.name} exam prep` : isUS ? "US exam prep" : "WPI exam prep",
+      regionPath: national ? "/#find-course" : isOntario ? "/canada/ontario" : state ? `/us/states/${state.slug}` : isUS ? "/us" : "/wpi",
+      regionLabel: national ? "Courses" : isOntario ? "Ontario exam prep" : state ? `${state.name} exam prep` : isUS ? "US exam prep" : "WPI exam prep",
     };
   });
 
@@ -252,7 +257,7 @@ export function getCourseSeoPage(courseKey: string): CourseSeoPage | undefined {
 export function getCoursesForRegion(page: RegionSeoPage): CourseSeoPage[] {
   return COURSE_SEO_PAGES.filter(course =>
     page.courseFamily === "ontario"
-      ? course.jurisdictionLabel === "Ontario" && course.courseKey !== "electrician-309a"
+      ? course.jurisdictionLabel === "Ontario" && tradeForCourse(course.courseKey) === "water"
       : course.jurisdictionLabel === "WPI-aligned jurisdictions"
   );
 }

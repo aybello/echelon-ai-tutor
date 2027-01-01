@@ -21,7 +21,7 @@ const home = META_MAP.get("/")!;
 const aboutMeta = META_MAP.get("/about")!;
 const faqMeta = META_MAP.get("/faq")!;
 // 309A was free until the 2027 rewrite. No public page may still say so.
-const free309a = /free Ontario 309A|309A practice and mock exams are free/i;
+const free309a = /free (?:Ontario 309A|Red Seal)|(?:309A|Red Seal Electrician) practice and mock exams are free/i;
 const positioning = "AI-powered exam prep for the skilled-trades workforce, starting with water and wastewater";
 
 describe("bounded company positioning alignment", () => {
@@ -33,7 +33,7 @@ describe("bounded company positioning alignment", () => {
     for (const value of [landing, template, home.description, websiteSchema.description]) {
       expect(value).toContain(positioning);
       expect(value).toContain("Canadian courses and supported US preparation");
-      expect(value).toContain("Ontario 309A Construction Electrician preparation");
+      expect(value).toContain("Red Seal Construction Electrician preparation (309A in Ontario)");
       expect(value).not.toMatch(free309a);
     }
     for (const meta of [home, aboutMeta, faqMeta]) {
@@ -53,7 +53,7 @@ describe("bounded company positioning alignment", () => {
     expect(serverOrganization.areaServed).toEqual(organizationSchema.areaServed);
     expect(organizationSchema.areaServed.map(area => area.name)).toEqual(["Canada", "United States"]);
     expect(organizationSchema.areaServed[1].description).toContain("Supported operator");
-    expect(organizationSchema.knowsAbout).toContain("Ontario 309A Construction Electrician exam preparation");
+    expect(organizationSchema.knowsAbout).toContain("Red Seal Construction Electrician exam preparation");
     expect(websiteSchema.inLanguage).toBe("en-CA");
     expect(courseCatalogSchema.numberOfItems).toBe(COURSE_SEO_PAGES.length);
     expect(courseCatalogSchema.itemListElement.map(entry => entry.item.offers.price)).toEqual(
@@ -71,7 +71,7 @@ describe("bounded company positioning alignment", () => {
         expect(answer).toMatch(/Individual Exam Pass|Paid courses/);
         expect(answer).not.toMatch(free309a);
       }
-      expect(answers.some(answer => answer.includes("Ontario 309A requires an Individual Exam Pass"))).toBe(true);
+      expect(answers.some(answer => answer.includes("Red Seal Electrician requires an Individual Exam Pass"))).toBe(true);
     }
     for (const source of [landing, home.bodyHtml!, faqMeta.bodyHtml!, buildLlmsTxt()]) {
       expect(source).not.toMatch(free309a);

@@ -779,8 +779,8 @@ const stepText = (step: WorkedStep) => `${step.find} = ${step.work} ${step.round
 export default function Formulas309A() {
   const t = useT();
   usePageMeta({
-    title: "Ontario 309A Electrician Formula Sheet",
-    description: "Free formula sheet for the Ontario 309A Construction Electrician exam: Ohm's law, power, three-phase, transformer, motor and voltage drop formulas.",
+    title: "Red Seal Electrician Formula Sheet",
+    description: "Free formula sheet for the Red Seal Construction Electrician exam: Ohm's law, power, three-phase, transformer, motor and voltage drop formulas.",
     path: "/electrician-309a-formulas",
   });
 
@@ -869,7 +869,7 @@ export default function Formulas309A() {
             The sheet you get in the exam
           </h2>
           <p style={{ margin: "0 0 12px", fontSize: 15, lineHeight: 1.55, color: "#334155" }}>
-            Ontario 309A candidates write the Red Seal Construction Electrician exam. A short formula sheet comes with it.
+            This is for the Red Seal Construction Electrician exam, called 309A in Ontario. A short formula sheet comes with it.
             It uses 1.73 for √3 and 3.14 for π, and so does this page. Open the real one before exam day so you know where
             each line is.
           </p>
@@ -1035,7 +1035,7 @@ export default function Formulas309A() {
         )}
 
         <p lang="en" style={{ fontSize: 14, lineHeight: 1.55, color: "#475569", margin: 0, borderTop: "1px solid #D9E3EF", paddingTop: 20 }}>
-          This is an independent study sheet. Echelon Institute is not affiliated with Skilled Trades Ontario, the Red Seal Program or
+          This is an independent study sheet. Echelon Institute is not affiliated with the Red Seal Program, any apprenticeship authority or
           CSA. The sheet does not reproduce Canadian Electrical Code rules or tables, and the real exam refers to the code book. Official
           sheet checked on red-seal.ca on January 1, 2027. It can change, so look at the current one before you write.
         </p>

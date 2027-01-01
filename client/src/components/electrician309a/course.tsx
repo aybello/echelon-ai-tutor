@@ -39,7 +39,7 @@ export function renderElectrician309ADrawing(question: { id?: number; diagramId?
 /** What the course is and is not. Shown once, under the practice question. */
 export function Electrician309ALimits() {
   return <p style={{ margin: "16px 0 0", color: "#475569", fontSize: 13, lineHeight: 1.55 }}>
-    Independent study course, not affiliated with Skilled Trades Ontario, the Red Seal Program or CSA. It teaches code
+    Independent study course, not affiliated with the Red Seal Program, any apprenticeship authority or CSA. It teaches code
     principles but does not reproduce or drill Canadian Electrical Code rules and tables. The real exam refers to the
     code book, so practise finding rules in your own copy too.
   </p>;

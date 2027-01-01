@@ -29,6 +29,6 @@ describe("309A course parts", () => {
 
   it("states the course limits plainly", () => {
     const text = renderToStaticMarkup(React.createElement(course.Electrician309ALimits)).replace(/\s+/g, " ");
-    for (const phrase of ["not affiliated with Skilled Trades Ontario, the Red Seal Program or CSA", "does not reproduce or drill Canadian Electrical Code rules and tables", "The real exam refers to the code book"]) expect(text).toContain(phrase);
+    for (const phrase of ["not affiliated with the Red Seal Program, any apprenticeship authority or CSA", "does not reproduce or drill Canadian Electrical Code rules and tables", "The real exam refers to the code book"]) expect(text).toContain(phrase);
   });
 });

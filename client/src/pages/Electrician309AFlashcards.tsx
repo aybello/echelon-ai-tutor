@@ -23,7 +23,7 @@ function WrittenDeck() {
   }
   return <FlashcardShell
     questions={questions}
-    examName="Ontario 309A Electrician"
+    examName="Red Seal Electrician"
     examType="electrician-309a"
     backPath="/electrician-309a"
     modules={ELECTRICIAN_309A_SECTIONS.map(section => section.name)}
@@ -39,11 +39,11 @@ function WrittenDeck() {
 
 export default function Electrician309AFlashcards() {
   usePageMeta({
-    title: "Ontario 309A Electrician Flashcards",
-    description: "Written flashcards for the Ontario 309A Construction Electrician exam, organized by exam section. Included with the 309A pass.",
+    title: "Red Seal Electrician Flashcards",
+    description: "Written flashcards for the Red Seal Construction Electrician exam, organized by exam section. Included with the course pass.",
     path: "/electrician-309a-flashcards",
   });
-  return <FlashcardErrorBoundary examName="Ontario 309A Electrician" backPath="/electrician-309a">
+  return <FlashcardErrorBoundary examName="Red Seal Electrician" backPath="/electrician-309a">
     <PurchaseGate examType="electrician-309a" productKey="electrician-309a" features={ELECTRICIAN_309A_PASS_FEATURES} backPath="/electrician-309a">
       <WrittenDeck />
     </PurchaseGate>

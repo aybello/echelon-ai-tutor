@@ -24,7 +24,7 @@ export const EXAM_LABELS: Record<string, string> = {
   "class4-water-dist": "Class 4 Water Distribution and Supply",
   "class4-wastewater-coll": "Class 4 Wastewater Collection",
   wqa: "Water Quality Analyst (WQA)",
-  "electrician-309a": "Ontario 309A Construction Electrician",
+  "electrician-309a": "Red Seal Construction Electrician",
   "wpi-class1-water": "WPI Class I Water Treatment",
   "wpi-class1-wastewater": "WPI Class I Wastewater Treatment",
   "wpi-class1-water-dist": "WPI Class I Water Distribution",

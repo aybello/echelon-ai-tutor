@@ -5,6 +5,7 @@ import { META_MAP } from "../../../server/pageSsr";
 import { operatorInventory } from "../../../shared/operatorInventory";
 import { BUNDLES, INDIVIDUAL_PRODUCTS } from "../../../shared/products";
 import { quebecBank, QUEBEC_PRACTICE_BANKS } from "../../../shared/quebecBanks";
+import { TRADES } from "../../../shared/trades";
 
 const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
 const qcKeys: string[] = QUEBEC_PRACTICE_BANKS.map(bank => bank.courseKey);
@@ -88,7 +89,8 @@ describe("released standard-course question copy", () => {
       expect(discovery).toContain(`format(inventory.${region})`);
     }
     expect(discovery).not.toContain("1,000+ practice questions");
-    expect(discovery).toContain('href="/electrician-309a"');
+    expect(discovery).toContain("TRADES.map(");
+    expect(TRADES.map(trade => trade.start)).toEqual(["/#find-course", "/electrician-309a", "/machinist-429a"]);
   });
 
   it("preserves separate 309A inventory and mock length and OIT flashcard and mock counts", () => {

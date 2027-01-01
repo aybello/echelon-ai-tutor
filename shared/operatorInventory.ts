@@ -1,4 +1,5 @@
 import { resolveCourseKey } from "./courseRegistry";
+import { isWaterCourse } from "./trades";
 import snapshot from "./operatorQuestionCounts.json";
 
 type ProductCount = { key: string; questionCount: number };
@@ -22,7 +23,7 @@ function summarize(products: readonly ProductCount[], live: boolean) {
       continue; // A retired bank must not invalidate the rest of the snapshot.
     }
     if (!Number.isSafeInteger(questionCount) || questionCount <= 0) return;
-    if (course.track === "construction-electrician") continue;
+    if (!isWaterCourse(course)) continue;
     const bank = course.questionBankKey;
     if (counts.has(bank)) {
       if (counts.get(bank) !== questionCount) return;

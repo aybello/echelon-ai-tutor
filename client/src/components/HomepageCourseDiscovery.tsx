@@ -1,9 +1,11 @@
 import { inventoryDate } from "@shared/operatorInventory";
 import { FinderInventory } from "@/hooks/useOperatorInventory";
 import { useContext, useId, type KeyboardEvent } from "react";
-import { ArrowUpRight, Cog, Droplets, Zap } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useLocation, useSearch } from "wouter";
 import type { ExamFamily } from "@shared/courseRegistry";
+import { TRADES } from "@shared/trades";
+import { TRADE_ICONS } from "@/lib/tradeIcons";
 import CourseFinder from "./CourseFinder";
 import { useT } from "@/lib/siteLanguage";
 import "./HomepageCourseDiscovery.css";
@@ -109,26 +111,18 @@ export default function HomepageCourseDiscovery({
         tabIndex={0}
       >
         <div className="homepage-course-discovery__paths">
-          <div className="homepage-course-discovery__water">
-            <Droplets size={22} aria-hidden="true" />
-            <div><strong>{t("Water & wastewater", "Eau potable et eaux usées")}</strong>
-              <span>{t("Find an operator course below", "Choisissez un cours ci-dessous")}</span>
-            </div>
-          </div>
-          <a className="homepage-course-discovery__trade" href="/electrician-309a">
-            <Zap size={21} aria-hidden="true" />
-            <div><strong>{t("Electrician", "Électricien")}</strong>
-              <span>{t("Ontario 309A · Red Seal", "Ontario 309A · Sceau rouge (anglais)")}</span>
-            </div>
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-          <a className="homepage-course-discovery__trade" href="/machinist-429a">
-            <Cog size={22} aria-hidden="true" />
-            <div><strong>{t("Machinist", "Machiniste")}</strong>
-              <span>{t("Ontario 429A · Free", "Ontario 429A · Gratuit (anglais)")}</span>
-            </div>
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
+          {TRADES.map(trade => {
+            const Icon = TRADE_ICONS[trade.id];
+            const label = <div><strong>{t(trade.name.en, trade.name.fr)}</strong>
+              <span>{t(trade.detail.en, trade.detail.fr)}</span>
+            </div>;
+            // Water's course finder is already open just below.
+            return trade.id === "water"
+              ? <div key={trade.id} className="homepage-course-discovery__water"><Icon size={22} aria-hidden="true" />{label}</div>
+              : <a key={trade.id} className="homepage-course-discovery__trade" href={trade.start}>
+                <Icon size={22} aria-hidden="true" />{label}<ArrowUpRight size={16} aria-hidden="true" />
+              </a>;
+          })}
         </div>
         {country === "canada" && <CourseFinder initialProvince={initialProvince} onProvinceSelected={onProvinceSelected} onCourseSelected={onCourseSelected} />}
       </div>

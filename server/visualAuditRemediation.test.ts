@@ -17,7 +17,7 @@ describe("live visual-audit remediation", () => {
     expect(app).toContain('<Route path={"/electrician-309a"}');
     const pageSsr = source("server/pageSsr.ts");
 
-    expect(nav).toContain('{ label: "309A Electrician"');
+    expect(nav).toContain('{ label: "Red Seal Electrician"');
     expect(mock).not.toContain("noindex");
     expect(flashcards).not.toContain("noindex: true");
     expect(server).not.toContain('"X-Robots-Tag", "noindex, nofollow"');

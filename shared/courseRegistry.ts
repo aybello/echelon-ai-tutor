@@ -51,6 +51,15 @@ export interface CourseEntry {
   provinceOrRegion: ProvinceOrRegion;
   /** Regulatory exam family */
   examFamily: ExamFamily;
+  /**
+   * Every province and territory uses this exam for the Red Seal, so the course is
+   * shown to learners across Canada. Family and province keep their meaning for access,
+   * history and links that already exist.
+   */
+  allProvinces?: {
+    /** What the exam or trade is called locally, for people who search for that name. */
+    localName: string;
+  };
   /** Track within the exam family */
   track: TrackType;
   /** Numeric class level (1–4, or 0 for OIT) */
@@ -155,8 +164,9 @@ const REGISTRY: CourseEntry[] = [
   // ── Ontario Skilled Trades ────────────────────────────────────────────────
   {
     courseKey: "electrician-309a",
-    displayName: "Ontario 309A Construction Electrician",
-    shortName: "Ontario 309A Electrician",
+    displayName: "Red Seal Construction Electrician",
+    shortName: "Red Seal Electrician",
+    allProvinces: { localName: "309A in Ontario" },
     provinceOrRegion: "ontario",
     examFamily: "ontario",
     track: "construction-electrician",
@@ -3282,6 +3292,11 @@ export function getCourseByAlias(alias: string): CourseEntry | undefined {
  */
 export function resolveCourseKey(key: string): CourseEntry | undefined {
   return BY_KEY.get(key) ?? BY_ALIAS.get(key);
+}
+
+/** True for a course whose exam is used across Canada. */
+export function isAllProvincesCourse(key: string): boolean {
+  return resolveCourseKey(key)?.allProvinces !== undefined;
 }
 
 /**

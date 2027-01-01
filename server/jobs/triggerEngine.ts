@@ -25,7 +25,7 @@ import {
 import { eq, and, desc, gte, sql, or, isNull } from "drizzle-orm";
 import { invokeLLM } from "../_core/llm";
 import { ENV } from "../_core/env";
-import { resolveCourseKey } from "../../shared/courseRegistry";
+import { tradeForCourse } from "../../shared/trades";
 import { resolveEntitlementsByEmail } from "../_core/access";
 import { resolvePrimaryStudyFocus } from "../_core/studyFocus";
 import nodemailer, { type Transporter, type SendMailOptions } from "nodemailer";
@@ -72,7 +72,7 @@ interface StudentData {
 // ── Product Labels (shared with examReminders) ──────────────────────────────
 
 const PRODUCT_LABELS: Record<string, string> = {
-  "electrician-309a": "Ontario 309A Construction Electrician",
+  "electrician-309a": "Red Seal Construction Electrician",
   oit: "OIT",
   "oit-ww": "OIT Wastewater",
   "class1-water": "Class 1 Water Treatment",
@@ -223,7 +223,7 @@ async function generateEmailBody(
     messages: [
       {
         role: "system",
-        content: `You are the Echelon Institute study coach. Write a short, warm, personalized email body (3-4 paragraphs, ~150 words max) for ${electrician ? "an Ontario construction electrician (309A) exam student" : "a water/wastewater operator exam student"}.
+        content: `You are the Echelon Institute study coach. Write a short, warm, personalized email body (3-4 paragraphs, ~150 words max) for ${electrician ? "a Red Seal Construction Electrician exam student in Canada" : "a water/wastewater operator exam student"}.
 
 RULES:
 - Address the student by first name
@@ -565,7 +565,7 @@ export async function runTriggerEngine(assertOwned: () => Promise<void> = async 
 
       // Generate personalized email via LLM
       const firstName = (name ?? "").split(" ")[0] || "there";
-      const electrician = resolveCourseKey(studentData.examProductKey ?? currentExamType)?.track === "construction-electrician";
+      const electrician = tradeForCourse(studentData.examProductKey ?? currentExamType) === "electrician";
       const emailBody = await generateEmailBody(trigger, firstName, electrician);
       const emailHtml = wrapEmailHtml(emailBody, trigger.subject, electrician);
 

@@ -53,7 +53,7 @@ beforeAll(async () => {
         builder.onResolve({ filter: /^sonner$|^wouter$|^@\/components\/|^@\/lib\/|^@shared\// }, args => {
           if (args.path === "@/lib/usWastewaterLesson" || args.path === "@shared/usMockFormat") return;
           // Navigation stays real, including its pure eligibility dependency.
-          if (["@/components/NextStepCard", "@/lib/nextStepHref", "@/lib/readAccessToken", "@/lib/courseNavigation", "@shared/funnelNavigation", "@shared/equipmentStudy", "@shared/interactiveEligibility", "@shared/courseRegistry", "@shared/usStudyContext", "@shared/pennsylvaniaBanks",
+          if (["@/components/NextStepCard", "@/lib/nextStepHref", "@/lib/readAccessToken", "@/lib/courseNavigation", "@shared/funnelNavigation", "@shared/equipmentStudy", "@shared/interactiveEligibility", "@shared/courseRegistry", "@shared/trades", "@shared/usStudyContext", "@shared/pennsylvaniaBanks",
             "@/lib/usPracticeScope", "@shared/sitePolicy", "@shared/usExamRouting",
             "@shared/usWaterPractice", "@shared/novaScotiaPreparation",
             // The locale catalogue is pure and has no runtime dependency, so the

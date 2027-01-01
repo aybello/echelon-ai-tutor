@@ -111,8 +111,8 @@ export const TUTOR_STRINGS = {
     fr: "Reprenons cela ensemble.\n\nVous avez choisi **{selected}** — {reason}\n\nLa bonne réponse est **{correct}**.\n\nVoulez-vous que je présente la solution étape par étape, ou que j'explique d'abord la notion de base?",
   },
   "tutor.intro.electrician309a": {
-    en: "Hi! I'm your Echelon 309A AI Tutor — here to help you study for the Ontario Construction Electrician exam.\n\nI can explain electrical concepts, walk through calculations, interpret the course diagrams, and help you understand *why* an answer is right or wrong.\n\nWhat would you like to work on?",
-    fr: "Bonjour! Je suis votre tuteur IA Echelon 309A, ici pour vous aider à préparer l'examen d'électricien en construction de l'Ontario.\n\nJe peux expliquer les notions d'électricité, détailler les calculs, interpréter les schémas du cours et vous aider à comprendre *pourquoi* une réponse est bonne ou mauvaise.\n\nSur quoi voulez-vous travailler?",
+    en: "Hi! I'm your Echelon AI Tutor, here to help you study for the Red Seal Construction Electrician exam.\n\nI can explain electrical concepts, walk through calculations, interpret the course diagrams, and help you understand *why* an answer is right or wrong.\n\nWhat would you like to work on?",
+    fr: "Bonjour! Je suis votre tuteur IA Echelon, ici pour vous aider à préparer l'examen d'électricien en construction du Sceau rouge.\n\nJe peux expliquer les notions d'électricité, détailler les calculs, interpréter les schémas du cours et vous aider à comprendre *pourquoi* une réponse est bonne ou mauvaise.\n\nSur quoi voulez-vous travailler?",
   },
   "tutor.intro.operator": {
     en: "Hi! I'm your Echelon AI Tutor. I'm here to help you master your {region} water and wastewater operator certification exam.\n\nI can explain concepts, walk through calculations step by step, and help you understand *why* answers are right or wrong.\n\nWhat would you like to work on?",

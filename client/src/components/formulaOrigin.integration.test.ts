@@ -149,19 +149,19 @@ describe("client FAQ hydration copy", () => {
   });
   it("qualifies supported certifications without implying broad trade availability", () => {
     const answer = answers.get("Which certifications are supported?")!;
-    for (const phrase of ["starting with water and wastewater", "Ontario 309A Construction Electrician", "supported US jurisdictions", "not every trade or exam is offered", "full, partial, or limited"]) expect(answer).toContain(phrase);
+    for (const phrase of ["starting with water and wastewater", "Red Seal Construction Electrician", "supported US jurisdictions", "not every trade or exam is offered", "full, partial, or limited"]) expect(answer).toContain(phrase);
   });
   it("states individual and Teams Flex terms and keeps 309A out of team plans", () => {
     const answer = answers.get("How long does access last?")!;
     expect(answer).toContain("12 months of access to one selected course from successful payment");
     expect(answer).toContain("New Teams Flex passes give each operator 6 months of access from activation. Activate within 12 months of purchase.");
-    expect(answer).toContain("Team plans do not include Ontario 309A.");
+    expect(answer).toContain("Team plans do not include Red Seal Electrician.");
   });
   it("offers the free preview on paid courses and never calls 309A free", () => {
     const answer = answers.get("Can I try Echelon before paying?")!;
     expect(answer).toContain("Paid courses include 15 free practice questions");
-    expect(answer).toContain("Ontario 309A requires an Individual Exam Pass.");
-    for (const value of answers.values()) expect(value).not.toMatch(/309A[^.]* free/);
+    expect(answer).toContain("Red Seal Electrician requires an Individual Exam Pass.");
+    for (const value of answers.values()) expect(value).not.toMatch(/(?:309A|Red Seal Electrician)[^.]* free/);
     expect(answer).not.toContain("every course");
   });
   it("makes inclusions course-specific and leaves the refund policy paragraph unchanged", () => {

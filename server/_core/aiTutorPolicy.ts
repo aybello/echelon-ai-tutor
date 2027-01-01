@@ -7,6 +7,7 @@ import { getDb } from "../db";
 import { drizzle } from "drizzle-orm/mysql2";
 import type { PoolConnection } from "mysql2/promise";
 import { resolveCourseKey } from "../../shared/courseRegistry";
+import type { TradeId } from "../../shared/trades";
 import { nyGradePaths, nyStreamTitles } from "../../shared/nyGradePractice";
 
 export const AI_TUTOR_DAILY_MESSAGE_LIMIT = 100;
@@ -98,6 +99,15 @@ export interface TutorPerformanceContext {
   confidence: number | null;
 }
 
+export type TutorSubject = "water_operator" | "construction_electrician" | "machining";
+
+/** What the tutor teaches in each trade. A new trade does not compile without one. */
+export const TUTOR_SUBJECTS: Record<TradeId, { subject: TutorSubject; summary: string }> = {
+  water: { subject: "water_operator", summary: "water/wastewater" },
+  electrician: { subject: "construction_electrician", summary: "construction-electrician" },
+  machinist: { subject: "machining", summary: "machinist" },
+};
+
 export function buildTutorSystemPrompt(input: {
   /** Canonical server-resolved identity; never infer stream/level from a slug. */
   courseKey?: string;
@@ -109,7 +119,7 @@ export function buildTutorSystemPrompt(input: {
    * cannot type a state name to unlock jurisdiction-specific advice.
    */
   usContext?: { stateName: string | null; unitConvention: "us-customary" } | null;
-  subject?: "water_operator" | "construction_electrician" | "machining";
+  subject?: TutorSubject;
   question: TutorQuestionContext | null;
   selectedIndex: number | null;
   patternMode: boolean;
@@ -189,7 +199,7 @@ ${questionContext}`;
         })
       : "Course stream and level are unverified. Ask the learner to clarify before offering exam-specific practice; do not guess from the course name or key.";
   const regulatoryContext = isElectrician
-    ? "Ontario Construction Electrician (309A) study context"
+    ? "Canadian Red Seal Construction Electrician study context. Ontario calls the trade 309A. Do not assume the learner's province. Quebec and Alberta have their own certification exams, so send questions about eligibility to the learner's apprenticeship office"
     : isQuebec
       ? "contexte d'etude pour la qualification obligatoire des operateurs d'eau potable du Quebec"
       : input.examFamily === "ontario"

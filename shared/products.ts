@@ -16,6 +16,7 @@ import { QUEBEC_PRACTICE_BANKS } from "./quebecBanks";
 
 import { isNovaScotiaCourseSupported } from "./novaScotiaPreparation";
 import { US_STATE_PRACTICE_BANKS } from "./pennsylvaniaBanks";
+import { tradeForCourse } from "./trades";
 import { wastewaterPassName, wastewaterPaths, wastewaterProductKey, wastewaterStreams, wastewaterStudyHref } from "./wastewaterPaths";
 import { US_SHARED_WPI_PRICES, US_STATE_USD_TIERS, usStateUsdPriceCents } from "./usStatePricing";
 import { INDIVIDUAL_PRICES_CAD } from "./pricingCatalogue";
@@ -281,8 +282,8 @@ export const INDIVIDUAL_PRODUCTS: EchelonProduct[] = [
   {
     key: "electrician-309a",
     shortName: "309A Electrician",
-    name: "Ontario 309A Construction Electrician Pass",
-    description: "Ontario 309A Construction Electrician — original practice questions, timed mock exams weighted to the published Red Seal task counts, circuit drawings, flashcards, notes and a formula sheet. Independent preparation; not affiliated with Skilled Trades Ontario, the Red Seal Program or CSA. It teaches code principles and does not reproduce Canadian Electrical Code rules or tables. AI Tutor and score history. Unlimited attempts.",
+    name: "Red Seal Construction Electrician Pass",
+    description: "Red Seal Construction Electrician — original practice questions, timed mock exams weighted to the published Red Seal task counts, circuit drawings, flashcards, notes and a formula sheet. Independent preparation; not affiliated with the Red Seal Program, any apprenticeship authority or CSA. It teaches code principles and does not reproduce Canadian Electrical Code rules or tables. AI Tutor and score history. Unlimited attempts.",
     priceCAD: 9900,
     examTypes: ["electrician-309a"],
   },
@@ -674,18 +675,22 @@ export const PRODUCT_STUDY_PATHS: Record<string, ProductStudyPaths> = {
   }])),
 };
 
+/**
+ * The historical All-Access bundle was sold as every course on the platform,
+ * which then meant water and wastewater operators. Resolve it dynamically so
+ * renamed or added operator courses do not silently disappear from
+ * grandfathered access. It names water, so a new trade is never given away.
+ */
+export function allAccessExamTypes(examTypes: readonly string[]): string[] {
+  return examTypes.filter(examType => tradeForCourse(examType) === "water");
+}
+
 /** Given a product key, return all exam types it unlocks */
 export function getUnlockedExamTypes(productKey: string): string[] {
   const product = getProductByKey(productKey);
   if (!product) return [];
 
-  // The historical All-Access bundle was sold as every course on the
-  // platform. Resolve it dynamically so newly renamed or added canonical
-  // exam types do not silently disappear from grandfathered access. It covered
-  // water and wastewater operators only, so skilled-trades courses stay out.
-  if (product.key === "bundle-all-access") {
-    return ALL_INDIVIDUAL_EXAM_TYPES.filter(examType => examType !== "electrician-309a");
-  }
+  if (product.key === "bundle-all-access") return allAccessExamTypes(ALL_INDIVIDUAL_EXAM_TYPES);
 
   return [...product.examTypes];
 }

@@ -567,7 +567,7 @@ describe("309A sale", () => {
     expect(session.mode).toBe("payment");
     expect(session.line_items).toHaveLength(1);
     expect(session.line_items![0]).toMatchObject({ quantity: 1, price_data: {
-      currency: "cad", unit_amount: 9900, product_data: { name: "Ontario 309A Construction Electrician Pass" },
+      currency: "cad", unit_amount: 9900, product_data: { name: "Red Seal Construction Electrician Pass" },
     } });
     expect(session.metadata).toMatchObject({ product_key: COURSE });
   });
@@ -589,18 +589,18 @@ describe("309A sale", () => {
 describe("309A public pages", () => {
   const page = getCourseSeoPage(COURSE)!;
 
-  it("describes an Ontario Red Seal trade, not an entry-level operator exam", () => {
+  it("describes a national Red Seal trade, not an entry-level operator exam", () => {
     expect(page).toMatchObject({
-      heading: "Ontario 309A Construction Electrician Exam Prep", levelLabel: "Red Seal trade certification",
+      heading: "Red Seal Construction Electrician Exam Prep", levelLabel: "Red Seal trade certification",
       trackLabel: "Construction Electrician", priceCAD: 9900, currency: "cad", formulaPath: "/electrician-309a-formulas",
     });
     expect(page.title + page.description).not.toContain("Ontario Ontario");
     const { guidance } = courseDiscovery(page, false);
     expect(guidance.href).toContain("red-seal.ca");
-    expect(guidance.also?.href).toContain("skilledtradesontario.ca");
+    expect(guidance.also?.href).toBe("https://red-seal.ca/eng/contact/contact.shtml");
     expect(JSON.stringify(guidance)).not.toMatch(/OWWCO|[Ww]ater/);
     const html = STATIC_PAGE_META.find(meta => meta.path === page.path)!.bodyHtml!;
-    for (const text of ["CA$99 CAD", "red-seal.ca", "skilledtradesontario.ca", "not affiliated with Skilled Trades Ontario, the Red Seal Program or CSA", "does not reproduce or drill Canadian Electrical Code"]) {
+    for (const text of ["CA$99 CAD", "red-seal.ca", "red-seal.ca/eng/contact", "not affiliated with the Red Seal Program", "does not reproduce or drill Canadian Electrical Code"]) {
       expect(html).toContain(text);
     }
   });

@@ -2,6 +2,7 @@ import { regionalDiscoverySearch, canonicalPage, countryEntry, isEmployerPath, m
 import { replaceAppRoot } from "./replaceAppRoot";
 import { classifyAppRoute } from "../shared/appRoutes";
 import { getAllCourses, resolveCourseKey } from "../shared/courseRegistry";
+import { TRADES, tradeForPath } from "../shared/trades";
 import { frenchCodeList, quebecCourseCodes } from "../shared/quebecCourseCodes";
 
 export function escapeHtml(value: string): string {
@@ -25,15 +26,19 @@ export function brandedShell(body: string, hostname?: string, path = "/"): strin
   const employer = isEmployerPath(path);
   const context = regionalDiscoverySearch(path);
   const catalogue = `/us/courses${context}`;
-  const community = us
+  const tradeId = us || employer ? undefined : tradeForPath(path);
+  const trade = tradeId && tradeId !== "water" ? TRADES.find(item => item.id === tradeId) : undefined;
+  const community = trade ? "" : us
     ? `<a href="${escapeHtml(`/us/jobs${context}`)}">Jobs</a><a href="${escapeHtml(`/us/blog${context}`)}">Blog</a>`
     : '<a href="/blog">Blog</a>';
-  const links = employer
+  const links = trade
+    ? trade.links.map(link => `<a href="${escapeHtml(link.href)}">${escapeHtml(link.label.en)}</a>`).join("") + '<a href="/#find-course">All courses</a><a href="/pricing">Pricing</a>'
+    : employer
     ? `<a href="${us ? "/us/teams" : "/teams"}">Team training</a><a href="/team/login">Manager sign-in</a>`
     : us ? `<a href="${escapeHtml(catalogue)}">US courses</a><a href="${escapeHtml(`/us/states${context}`)}">Find your state</a><a href="${escapeHtml(`/us/resources${context}`)}">Resources</a><a href="${escapeHtml(`/us/teams${context}`)}">Team training</a><a href="${escapeHtml(catalogue)}#course-prices">Pricing</a>`
-    : `<a href="/oit">Ontario OIT</a><a href="/canada/ontario">Ontario courses</a><a href="/wpi">WPI-aligned courses</a><a href="/electrician-309a">Ontario 309A prep</a><a href="/pricing">Pricing</a>`;
+    : `<a href="/oit">Ontario OIT</a><a href="/canada/ontario">Ontario courses</a><a href="/wpi">WPI-aligned courses</a><a href="/electrician-309a">Red Seal Electrician prep</a><a href="/pricing">Pricing</a>`;
   return `<div data-ssr-fallback="true" id="ssr-page-shell">
-    <header class="ssr-brand"><a href="${employer ? us ? "/us/teams" : "/teams" : "/"}">Echelon Institute</a><span>Exam prep for water and wastewater operators</span></header>
+    <header class="ssr-brand"><a href="${employer ? us ? "/us/teams" : "/teams" : "/"}">Echelon Institute</a><span>${trade ? "Exam prep for the skilled trades" : "Exam prep for water and wastewater operators"}</span></header>
     <div class="ssr-content">${body}</div>
     <nav class="ssr-nav" aria-label="Site navigation">${links}${community}<a href="${countryEntry(siteForHostname(hostname)?.region === "US" ? "CA" : "US", employer)}" referrerpolicy="no-referrer">${siteForHostname(hostname)?.region === "US" ? "Canada" : "US"}</a><a href="/account">Sign in</a></nav>
   </div>`;
@@ -67,7 +72,7 @@ export function prepareAppFallback(template: string, url: string, hostname?: str
   const practice = route.kind === "public" && !quebecStudyPage ? practiceCourses.get(route.path) : undefined;
   const hidden = missing || privatePage || activityPage || quebecStudyPage || Boolean(practice);
   const title = practice ? `${practice.displayName} Practice Questions | Echelon Institute` : quebecStudyPage ? `Pratique ${quebecCodes} | Echelon Institute` : missing ? "Page Not Found | Echelon Institute" : "Skilled Trades Study Resources | Echelon Institute";
-  const description = practice ? `Try free ${practice.displayName} practice questions with an explanation for every answer. No account or credit card needed.` : quebecStudyPage ? `Questions de pratique, examen blanc et cartes de révision en français pour ${quebecCourse ? `le certificat ${quebecCodes}` : `les certificats ${quebecCodes}`} du Québec.` : missing ? "The requested page does not exist. Browse Echelon courses and study resources." : "AI-powered exam prep for the skilled-trades workforce, starting with water and wastewater. Canadian courses and supported US preparation, plus Ontario 309A Construction Electrician preparation.";
+  const description = practice ? `Try free ${practice.displayName} practice questions with an explanation for every answer. No account or credit card needed.` : quebecStudyPage ? `Questions de pratique, examen blanc et cartes de révision en français pour ${quebecCourse ? `le certificat ${quebecCodes}` : `les certificats ${quebecCodes}`} du Québec.` : missing ? "The requested page does not exist. Browse Echelon courses and study resources." : "AI-powered exam prep for the skilled-trades workforce, starting with water and wastewater. Canadian courses and supported US preparation, plus Red Seal Construction Electrician preparation (309A in Ontario).";
   const canonical = !hidden ? canonicalPage(hostname, { indexable: true, path: route.path })?.href : null;
   const head = `<meta name="description" content="${escapeHtml(description)}" />
     <meta name="robots" content="${practice ? "noindex, follow" : hidden ? "noindex, nofollow" : "index, follow"}" />

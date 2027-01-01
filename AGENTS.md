@@ -25,7 +25,7 @@ Read and apply the [delivery playbook](docs/project/DELIVERY.md) without waiting
 | Task | Start here |
 | --- | --- |
 | Routing, regional audiences and language | [App routes](client/src/App.tsx), [site policy](shared/sitePolicy.ts), [site language](client/src/lib/siteLanguage.tsx) |
-| Study, tutor and question content | [Course registry](shared/courseRegistry.ts), [course onboarding](docs/course-suite-onboarding.md), [question governance](server/questionGovernance.ts) |
+| Study, tutor and question content | [Trades](shared/trades.ts), [course registry](shared/courseRegistry.ts), [course onboarding](docs/course-suite-onboarding.md), [question governance](server/questionGovernance.ts) |
 | Purchases, team access and pricing | [Commercial availability](server/commercialAvailability.ts), [products](shared/products.ts), [team pricing](shared/teamPricing.ts) |
 | Interface, equipment and accessibility | [Design references and checks](docs/project/DESIGN.md) |
 | Platform and US sales | [Architecture reference](ARCHITECTURE.md), [US sales design](architecture.md), [US requirements](requirements.md). The first two filenames differ only by case. |
