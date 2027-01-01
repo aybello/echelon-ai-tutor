@@ -47,7 +47,7 @@ beforeAll(async () => {
     alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
     plugins: [{ name: "synthetic-dashboard", setup(builder) {
       builder.onResolve({ filter: /^react-chartjs-2$|^@\/lib\/trpc$|^@\/hooks\/usePageMeta$|^@\/components\// }, args =>
-        ["@/components/EndedPassList", "@/components/FeatureSuggestion", "@/components/ui/button", "@/components/ui/dialog"].includes(args.path) ? undefined : { path: args.path, namespace: "fixture" });
+        ["@/components/EndedPassList", "@/components/FeatureSuggestion", "@/components/PracticeIdentityVerification", "@/components/ui/button", "@/components/ui/dialog"].includes(args.path) ? undefined : { path: args.path, namespace: "fixture" });
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, args => ({ resolveDir: process.cwd(), contents:
         args.path === "@/lib/trpc" ? `import {createTRPCReact} from '@trpc/react-query'; export const trpc=createTRPCReact();`
         : stub(args.path) }));
