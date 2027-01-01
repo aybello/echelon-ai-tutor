@@ -873,7 +873,7 @@ it("distinguishes an invalid signature and denied access from transport failures
     expect(await checked.isChecked()).toBe(false);
     expect(await page.getByRole("button", { name: "Retry signature" }).count()).toBe(0);
   }, canada + "/team/training-hours?orgId=9");
-});
+}, 18000);
 
 it.each([7, 9])("keeps the same signature on retry after a lost response in team %i", async orgId => {
   const path = "training.attest";

@@ -261,7 +261,18 @@ const DEFAULT_GRADIENT = "linear-gradient(135deg, #0369A1 0%, #0E7490 100%)";
 // ─── Component ───────────────────────────────────────────────────────────────
 
 
-export default function QuizShell({
+/**
+ * A page that pauses here while it checks the account already watches that check.
+ * The header, paywall and prompts come and go with the pause. If each one started
+ * its own check when it returned, that check would pause the page again, forever.
+ */
+export default function QuizShell(props: QuizShellProps) {
+  return <PracticeIdentityVerificationOwned.Provider value={props.ownsIdentityVerification ?? false}>
+    <QuizShellView {...props} />
+  </PracticeIdentityVerificationOwned.Provider>;
+}
+
+function QuizShellView({
   currentPath,
   courseLabel,
   courseTitle,
@@ -282,7 +293,6 @@ export default function QuizShell({
   onCalcOnlyToggle,
   current,
   identityPaused = false,
-  ownsIdentityVerification = false,
   onRetryIdentity,
   questionStatus, questionError, onRetryQuestions,
   selected,
@@ -987,9 +997,7 @@ export default function QuizShell({
       {/* Same shared panel and context for every course, in its own screen slot. */}
       {tutorOpen && renderAITutor && (
         <TutorPanelPlacement.Provider value="workspace">
-          <PracticeIdentityVerificationOwned.Provider value={ownsIdentityVerification}>
-            <div ref={tutorSlotRef} className="practice-tutor-slot">{renderAITutor(dismissTutor)}</div>
-          </PracticeIdentityVerificationOwned.Provider>
+          <div ref={tutorSlotRef} className="practice-tutor-slot">{renderAITutor(dismissTutor)}</div>
         </TutorPanelPlacement.Provider>
       )}
       {showSessionRail && (

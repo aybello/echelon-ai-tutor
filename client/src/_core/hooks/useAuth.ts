@@ -1,7 +1,8 @@
 import { getLoginUrl } from "@/const";
 import { trpc } from "@/lib/trpc";
 import { useLogout } from "./useLogout";
-import { useEffect, useMemo } from "react";
+import { useContext, useEffect, useMemo } from "react";
+import { PracticeIdentityVerificationOwned } from "@/components/PracticeIdentityVerification";
 
 type UseAuthOptions = {
   redirectOnUnauthenticated?: boolean;
@@ -21,8 +22,12 @@ export function useAuth(options?: UseAuthOptions) {
     options ?? {};
   const { logout, isPending, error: logoutError } = useLogout();
 
+  // A practice page that owns the account check is already running it. An empty
+  // cache still loads; only a second check on every remount is avoided.
+  const pageOwnsCheck = useContext(PracticeIdentityVerificationOwned);
   const meQuery = trpc.auth.me.useQuery(undefined, {
     retry: false,
+    ...(pageOwnsCheck && { refetchOnMount: false }),
     refetchOnWindowFocus: false,
     // When lazy=true, disable the query entirely on mount so no DB call is made.
     // The query will still fire if the cache already has data from a previous
