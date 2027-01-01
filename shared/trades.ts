@@ -35,12 +35,12 @@ export const TRADES: readonly Trade[] = [
   {
     id: "electrician",
     name: { en: "Electrician", fr: "Électricien" },
-    detail: { en: "Ontario 309A · Red Seal", fr: "Ontario 309A · Sceau rouge (anglais)" },
+    detail: { en: "Red Seal · Across Canada", fr: "Sceau rouge · Partout au Canada (anglais)" },
     start: "/electrician-309a",
     links: [
-      { label: { en: "About the 309A course", fr: "À propos du cours 309A" }, detail: { en: "Exam facts, price and what is included", fr: "Examen, prix et contenu (en anglais)" }, href: "/courses/electrician-309a" },
-      { label: { en: "Practise 309A free", fr: "Exercices 309A gratuits" }, detail: { en: "15 questions with no account", fr: "15 questions sans compte (en anglais)" }, href: "/electrician-309a" },
-      { label: { en: "309A formula sheet", fr: "Formules 309A" }, detail: { en: "Free, with worked examples", fr: "Gratuit, avec exemples (en anglais)" }, href: "/electrician-309a-formulas" },
+      { label: { en: "About the electrician course", fr: "À propos du cours d’électricien" }, detail: { en: "Exam facts, price and what is included", fr: "Examen, prix et contenu (en anglais)" }, href: "/courses/electrician-309a" },
+      { label: { en: "Practise free", fr: "Exercices gratuits" }, detail: { en: "15 questions with no account", fr: "15 questions sans compte (en anglais)" }, href: "/electrician-309a" },
+      { label: { en: "Electrician formula sheet", fr: "Formules pour électriciens" }, detail: { en: "Free, with worked examples", fr: "Gratuit, avec exemples (en anglais)" }, href: "/electrician-309a-formulas" },
     ],
   },
   {

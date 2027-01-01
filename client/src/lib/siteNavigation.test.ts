@@ -129,7 +129,7 @@ describe("primary navigation hierarchy", () => {
     expect(COURSE_LINKS).toEqual([
       { label: "Ontario courses", href: "/#courses", description: "Operator certification preparation" },
       { label: "Western Canada", href: "/wpi", description: "WPI and provincial preparation" },
-      { label: "309A Electrician", href: "/electrician-309a", description: "Ontario Certificate of Qualification preparation" },
+      { label: "Red Seal Electrician", href: "/electrician-309a", description: "Red Seal exam prep. 309A in Ontario" },
       { label: "429A Machinist · Free", href: "/machinist-429a", description: "115 practice questions and a separate 135-question mock" },
     ]);
   });

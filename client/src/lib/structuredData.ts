@@ -41,7 +41,7 @@ export const organizationSchema = {
     "wastewater operator certification exam preparation",
     "Ontario operator-in-training exam preparation",
     "Water Professionals International exam preparation",
-    "Ontario 309A Construction Electrician exam preparation",
+    "Red Seal Construction Electrician exam preparation",
   ],
 };
 
@@ -52,7 +52,7 @@ export const websiteSchema = {
   name: "Echelon Institute",
   url: SITE_URL,
   description:
-    "AI-powered exam prep for the skilled-trades workforce, starting with water and wastewater. Canadian courses and supported US preparation, plus Ontario 309A Construction Electrician preparation.",
+    "AI-powered exam prep for the skilled-trades workforce, starting with water and wastewater. Canadian courses and supported US preparation, plus Red Seal Construction Electrician preparation (309A in Ontario).",
   publisher: { "@id": `${SITE_URL}/#organization` },
   inLanguage: "en-CA",
 };
@@ -94,7 +94,7 @@ const faqs = [
   {
     question: "How can I try Echelon before paying?",
     answer:
-      "Paid courses include a free practice preview without an account or credit card. Full access to operator courses requires an Individual Exam Pass or an assigned team licence. Ontario 309A requires an Individual Exam Pass.",
+      "Paid courses include a free practice preview without an account or credit card. Full access to operator courses requires an Individual Exam Pass or an assigned team licence. Red Seal Electrician requires an Individual Exam Pass.",
   },
   {
     question: "How does individual access work?",
@@ -104,7 +104,7 @@ const faqs = [
   {
     question: "Which certifications are supported?",
     answer:
-      "Echelon provides Ontario-specific OIT and Class 1–4 operator preparation, WPI-aligned Class I–IV courses for treatment, distribution, and collection candidates in Canada and supported US jurisdictions, and Ontario 309A Construction Electrician preparation. Availability varies by course and jurisdiction; confirm current requirements with your certifying authority.",
+      "Echelon provides Ontario-specific OIT and Class 1–4 operator preparation, WPI-aligned Class I–IV courses for treatment, distribution, and collection candidates in Canada and supported US jurisdictions, and Red Seal Construction Electrician preparation (309A in Ontario). Availability varies by course and jurisdiction; confirm current requirements with your certifying authority.",
   },
   {
     question: "Is Echelon affiliated with a certifying authority?",

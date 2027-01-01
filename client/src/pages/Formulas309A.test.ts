@@ -175,7 +175,7 @@ describe("rendered Electrician 309A formula sheet", () => {
     expect(html.match(/Common mistake:/g)).toHaveLength(formulas.length);
     expect(html).toContain("I short circuit = 180 ÷ 0.045 = 4,000 A");
     expect(html).toContain("kVA = 74,736 ÷ 1,000 ≈ 74.7 kVA");
-    expect(html).toContain("not affiliated with Skilled Trades Ontario, the Red Seal Program or");
+    expect(html).toContain("not affiliated with the Red Seal Program, any apprenticeship authority or");
     expect(html).toContain("does not reproduce Canadian Electrical Code rules or tables");
     expect(html.match(/<h1/g)).toHaveLength(1);
   });

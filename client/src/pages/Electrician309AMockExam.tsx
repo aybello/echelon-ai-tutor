@@ -4,17 +4,17 @@ import { ELECTRICIAN_309A_PASS_FEATURES, ELECTRICIAN_309A_SECTIONS, renderElectr
 import { useMockExamMetadata } from "@/hooks/useQuestionBank";
 import { ELECTRICIAN_309A, ELECTRICIAN_309A_MOCK_POOL_SIZE, ELECTRICIAN_309A_TASKS } from "@shared/electrician309aBlueprint";
 
-const DESCRIPTION = "A 100-question Ontario 309A Construction Electrician mock exam with a four-hour limit, weighted to the published Red Seal task counts. Included with the 309A pass.";
+const DESCRIPTION = "A 100-question Red Seal Construction Electrician mock exam with a four-hour limit, weighted to the published Red Seal task counts. Included with the course pass.";
 
 export default function Electrician309AMockExam() {
   const { isLoading, dbUnavailable } = useMockExamMetadata("electrician-309a");
   if (isLoading) return <QuizSkeleton />;
   if (dbUnavailable) return <QuizSkeleton dbUnavailable />;
   return <MockExamShell
-    title="Ontario 309A Electrician Mock Exam"
-    badge="ONTARIO 309A · CONSTRUCTION ELECTRICIAN"
+    title="Red Seal Electrician Mock Exam"
+    badge="RED SEAL · CONSTRUCTION ELECTRICIAN"
     metaDescription={DESCRIPTION}
-    metaKeywords="Ontario 309A mock exam, Construction Electrician practice exam, Red Seal electrician practice test"
+    metaKeywords="Red Seal electrician mock exam, 309A mock exam, Construction Electrician practice exam, Red Seal electrician practice test"
     examQuestions={ELECTRICIAN_309A.examQuestions}
     examDuration={ELECTRICIAN_309A.examDurationMinutes * 60}
     passThreshold={ELECTRICIAN_309A.passMarkPercent / 100}

@@ -101,7 +101,7 @@ describe("renderPurchaseConfirmationEmail", () => {
   });
 
   it("includes 309A practice, flashcards, notes and its formula sheet, but no published games", () => {
-    const result = render({ productKey: "electrician-309a", productName: "Ontario 309A Construction Electrician Pass" });
+    const result = render({ productKey: "electrician-309a", productName: "Red Seal Construction Electrician Pass" });
     expect(hrefs(result.html)).toEqual([
       `${SITE}/account`, `${SITE}/electrician-309a`, `${SITE}/electrician-309a-mock`,
       `${SITE}/electrician-309a-flashcards`, `${SITE}/electrician-309a?panel=notes`,

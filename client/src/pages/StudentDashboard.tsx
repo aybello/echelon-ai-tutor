@@ -76,7 +76,7 @@ ChartJS.register(
 
 /* ── Exam type labels (shared with Admin) ── */
 const EXAM_TYPE_LABELS = (tr: ReturnType<typeof useT>) : Record<string, string> => ({
-  "electrician-309a": tr("309A Electrician", "Électricien 309A"),
+  "electrician-309a": tr("Red Seal Electrician", "Électricien, Sceau rouge"),
   oit: tr("OIT Water", "OIT Eau potable"), "oit-ww": tr("OIT Wastewater", "OIT Eaux usées"),
   "class1-water": tr("Class 1 Water", "Classe 1 Eau potable"), "class2-water": tr("Class 2 Water", "Classe 2 Eau potable"),
   "class3-water": tr("Class 3 Water", "Classe 3 Eau potable"), "class4-water": tr("Class 4 Water", "Classe 4 Eau potable"),

@@ -613,7 +613,7 @@ export const appRouter = router({
             // Forms come only from the reserved pool, never from practice questions.
             const reserved = await electrician309aMockPool();
             if (!reserved) {
-              throw new TRPCError({ code: "PRECONDITION_FAILED", message: "The 309A mock exam is temporarily unavailable. Practice questions, flashcards and notes remain available." });
+              throw new TRPCError({ code: "PRECONDITION_FAILED", message: "The electrician mock exam is temporarily unavailable. Practice questions, flashcards and notes remain available." });
             }
             pool = reserved.questions;
             form309A = { pool: reserved, timesSeen: await readElectrician309aTimesSeen(db, identity) };
@@ -686,7 +686,7 @@ export const appRouter = router({
               selected = drawElectrician309aMock(form309A.pool.questions, form309A.timesSeen);
             } catch (error) {
               console.error("[startMock] Reserved 309A pool is short", error);
-              throw new TRPCError({ code: "PRECONDITION_FAILED", message: "A complete 309A mock exam is temporarily unavailable. Practice questions, flashcards and notes remain available." });
+              throw new TRPCError({ code: "PRECONDITION_FAILED", message: "A complete electrician mock exam is temporarily unavailable. Practice questions, flashcards and notes remain available." });
             }
           } else if (grade?.startsWith("OH-")) {
             // Draw the whole form inside the same class pool so the hidden
@@ -951,7 +951,7 @@ export const appRouter = router({
         // Without the pool nothing can be checked. Refuse before any write, and before
         // a saved result goes out with an empty review, so the same answers can be sent again.
         if (pool309A === null) {
-          throw new TRPCError({ code: "PRECONDITION_FAILED", message: "The 309A mock exam is temporarily unavailable, so your result cannot be shown yet. Your answers remain in this tab. Please try again in a minute." });
+          throw new TRPCError({ code: "PRECONDITION_FAILED", message: "The electrician mock exam is temporarily unavailable, so your result cannot be shown yet. Your answers remain in this tab. Please try again in a minute." });
         }
         for (const row of issuedQuestions ?? []) {
           const status = supplementalReviewStatus(manifest, row, pool309A);

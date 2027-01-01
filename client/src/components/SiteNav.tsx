@@ -43,7 +43,7 @@ export const NAV_LINKS = [
 export const COURSE_LINKS = [
   { label: "Ontario courses", href: "/#courses", description: "Operator certification preparation" },
   { label: "Western Canada", href: "/wpi", description: "WPI and provincial preparation" },
-  { label: "309A Electrician", href: "/electrician-309a", description: "Ontario Certificate of Qualification preparation" },
+  { label: "Red Seal Electrician", href: "/electrician-309a", description: "Red Seal exam prep. 309A in Ontario" },
   { label: "429A Machinist · Free", href: "/machinist-429a", description: "115 practice questions and a separate 135-question mock" },
 ];
 
@@ -76,8 +76,8 @@ const NAV_FR: Record<string, string> = {
   "Operator learning articles and updates": "Articles et nouvelles pour opérateurs",
   "Ontario courses": "Cours de l'Ontario (en anglais)", "Operator certification preparation": "Préparation à la certification",
   "Western Canada": "Ouest canadien (en anglais)", "WPI and provincial preparation": "Préparation WPI et provinciale",
-  "429A Machinist · Free": "Machiniste 429A · Gratuit (en anglais)", "309A Electrician": "Électricien 309A (en anglais)",
-  "Ontario Certificate of Qualification preparation": "Préparation au certificat de qualification de l'Ontario",
+  "429A Machinist · Free": "Machiniste 429A · Gratuit (en anglais)", "Red Seal Electrician": "Électricien, Sceau rouge (en anglais)",
+  "Red Seal exam prep. 309A in Ontario": "Préparation à l’examen du Sceau rouge. 309A en Ontario",
   "115 practice questions and a separate 135-question mock": "115 questions de pratique et un examen blanc de 135 questions",
   "Practice": "Pratique", "Mock exam": "Examen blanc", "Mock Exam": "Examen blanc", "Flashcards": "Cartes mémoire",
   "Formulas": "Formules", "Games": "Jeux", "Notes": "Notes", "AI Tutor": "Tuteur IA", "Study notes": "Notes d'étude", "Progress": "Progrès", "More": "Plus",
@@ -414,7 +414,7 @@ export default function SiteNav({
     isDedicatedUSCourse ? `${usContext.state?.name ?? "United States"} / US Class I`
     : isSharedUSCourse ? `${usContext.state?.name ?? "US"} / Shared WPI`
     : course?.examFamily === "qc-state" ? "Québec"
-    : course?.examFamily === "western" ? "WPI / Western Canada" : "Ontario"
+    : course?.examFamily === "western" ? "WPI / Western Canada" : course?.allProvinces ? "Canada" : "Ontario"
   );
   const courseName = study?.shortName ?? identity?.name ?? (
     course?.examFamily === "qc-state" ? course.shortName.replace(/^QC /, "") : course?.shortName

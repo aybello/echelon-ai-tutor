@@ -8,7 +8,7 @@ import { sdGeneral, sdMockProfile } from "./sdWastewaterMock";
 import { waterPracticeForCourse, waterPracticeFromQuery, waterPracticeHref } from "./usWaterPractice";
 import { wastewaterEdition, wastewaterPassHref, wastewaterStreamForProduct, wastewaterStudyHref, wastewaterStreams } from "./wastewaterPaths";
 import { hasNovaScotiaProvince, isNovaScotiaCourseSupported } from "./novaScotiaPreparation";
-import { getCoursesForFamily, resolveCourseKey } from "./courseRegistry";
+import { getCoursesForFamily, isAllProvincesCourse, resolveCourseKey } from "./courseRegistry";
 import { getActiveIndividualProductByKey } from "./products";
 import { quebecBank } from "./quebecBanks";
 import { hostnameFromAuthority, marketingRegion, siteForHostname } from "./sitePolicy";
@@ -50,6 +50,7 @@ export function canadianPracticeHref(path: string, courseKey: string | undefined
 function productProvince(productKey: string, province?: string | null): FunnelProvince {
   const requested = funnelProvince(province);
   if (requested === "NS") return requested;
+  if (isAllProvincesCourse(productKey)) return requested ?? "ON";
   // Dedicated US courses are not provincial. They keep the shared non-Ontario
   // default purely so existing links stay well formed; the US context on the
   // link is what actually identifies them.
@@ -117,7 +118,7 @@ export function readPricingSelection(search: string) {
   // existing province rules unchanged.
   const compatible = product && (province !== "NS" || isNovaScotiaCourseSupported(product.key)) && (product.key.startsWith("us-")
     ? readUSStudyContext(search).isUS
-    : product.key.startsWith("wpi-") ? province !== "ON" : province === "ON");
+    : isAllProvincesCourse(product.key) || (product.key.startsWith("wpi-") ? province !== "ON" : province === "ON"));
   return { province, requestedProductKey: compatible ? product.key : "" };
 }
 

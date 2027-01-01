@@ -97,7 +97,7 @@ const USStates = lazy(() => import("./pages/USStates"));
 const USStatePage = lazy(() => import("./pages/USStatePage"));
 const USCourses = lazy(() => import("./pages/USCourses"));
 
-// Skilled-trades expansion — standard Ontario 309A course family
+// Skilled-trades expansion — Red Seal electrician course, 309A in Ontario
 const WastewaterCourse = lazy(() => import("./pages/WastewaterCourse"));
 const USWastewaterStudy = lazy(() => import("./pages/USWastewaterStudy"));
 const Machinist429AReview = lazy(() => import("./pages/Machinist429AReview"));

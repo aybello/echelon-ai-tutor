@@ -226,7 +226,7 @@ function buildPricingJsonLd(): string {
 }
 
 const PRICE_309A = formatCad(INDIVIDUAL_PRICES_CAD["electrician-309a"]);
-const LIMITS_309A = "This is an independent study course. It is not affiliated with Skilled Trades Ontario, the Red Seal Program or CSA. It teaches code principles but does not reproduce or drill Canadian Electrical Code rules and tables. The real exam refers to the code book, so study your own copy as well.";
+const LIMITS_309A = "This is an independent study course. It is not affiliated with the Red Seal Program, any apprenticeship authority or CSA. It teaches code principles but does not reproduce or drill Canadian Electrical Code rules and tables. The real exam refers to the code book, so study your own copy as well.";
 
 /** All static public page metadata */
 const BASE_STATIC_PAGE_META: PageMeta[] = [
@@ -234,19 +234,19 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
     path: "/",
     title: "AI-Powered Exam Prep for Skilled Trades | Echelon Institute",
     description:
-      "AI-powered exam prep for the skilled-trades workforce, starting with water and wastewater. Canadian courses and supported US preparation, plus Ontario 309A Construction Electrician preparation.",
+      "AI-powered exam prep for the skilled-trades workforce, starting with water and wastewater. Canadian courses and supported US preparation, plus Red Seal Construction Electrician preparation (309A in Ontario).",
     h1: "AI-Powered Exam Prep for Skilled Trades",
     jsonLd: buildOrganizationJsonLd(),
     bodyHtml: `
       <h2>Exam Preparation for the Skilled-Trades Workforce</h2>
-      <p>Echelon Institute is an independent Canadian provider of AI-powered exam preparation for the skilled-trades workforce, starting with water and wastewater. Explore Canadian operator courses, preparation for supported US jurisdictions, and Ontario 309A Construction Electrician preparation. Availability varies by course and jurisdiction.</p>
+      <p>Echelon Institute is an independent Canadian provider of AI-powered exam preparation for the skilled-trades workforce, starting with water and wastewater. Explore Canadian operator courses, preparation for supported US jurisdictions, and Red Seal Construction Electrician preparation (309A in Ontario). Availability varies by course and jurisdiction.</p>
 
       <h2>What's Included</h2>
       <p>${escapeHtml(inventoryAnswer)}</p>
       <p>Course-specific practice questions, flashcards, study notes and mock exams help structure your preparation. Inclusions and question totals vary by course. Check the matching course page for its study tools and the pricing page for paid access terms.</p>
 
       <h2>Courses Available</h2>
-      <p>Echelon covers Ontario OIT and Class 1–4 Water Treatment, Water Distribution and Supply, Wastewater Treatment, and Wastewater Collection. WPI-aligned Class I–IV preparation is also available for Western Canadian candidates and supported US jurisdictions. Ontario <a href="${SITE_URL}/electrician-309a">309A Construction Electrician preparation</a> is also available. Certifying authorities control eligibility, exam content, and certification requirements.</p>
+      <p>Echelon covers Ontario OIT and Class 1–4 Water Treatment, Water Distribution and Supply, Wastewater Treatment, and Wastewater Collection. WPI-aligned Class I–IV preparation is also available for Western Canadian candidates and supported US jurisdictions. <a href="${SITE_URL}/electrician-309a">Red Seal Construction Electrician preparation (309A in Ontario)</a> is also available across Canada. Certifying authorities control eligibility, exam content, and certification requirements.</p>
 
       <ul>${REGION_SEO_PAGES.map(region => `<li><a href="${region.path}">${escapeHtml(region.name)} operator exam prep</a></li>`).join("")}
         ${isQuebecLandingActive() ? '<li><a href="/quebec" lang="fr-CA">Québec – préparation en eau potable</a></li>' : ""}
@@ -264,9 +264,9 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
   },
   {
     path: "/electrician-309a",
-    title: "Ontario 309A Electrician Exam Prep | Echelon Institute",
-    description: `Prepare for the Ontario 309A Construction Electrician exam. Try 15 practice questions free, then get full practice, timed mock exams, flashcards and notes for ${PRICE_309A}.`,
-    h1: "Ontario 309A Construction Electrician Exam Prep",
+    title: "Red Seal Electrician Exam Prep (309A in Ontario) | Echelon Institute",
+    description: `Prepare for the Red Seal Construction Electrician exam, known as 309A in Ontario. Try 15 practice questions free, then get full practice, timed mock exams, flashcards and notes for ${PRICE_309A}.`,
+    h1: "Red Seal Construction Electrician Exam Prep (309A in Ontario)",
     changefreq: "weekly",
     priority: "0.9",
     bodyHtml: `
@@ -278,47 +278,47 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
       <p>Each mock has 100 questions, a four-hour limit and a 70% pass mark. It follows the question count that the Red Seal Program publishes for each of the 28 tasks. Mock questions are kept separate from practice.</p>
       <h2>What This Course Does Not Cover</h2>
       <p>${LIMITS_309A}</p>
-      <p><a href="${SITE_URL}/courses/electrician-309a">See the 309A course page</a>.</p>
+      <p><a href="${SITE_URL}/courses/electrician-309a">See the full course page</a>.</p>
     `,
   },
   {
     path: "/electrician-309a-mock",
-    title: "Ontario 309A Electrician Mock Exam | Echelon Institute",
-    description: "A 100-question Ontario 309A Construction Electrician mock exam with a four-hour limit, weighted to the published Red Seal task counts. Included with the 309A pass.",
-    h1: "Ontario 309A Construction Electrician Mock Exam",
+    title: "Red Seal Electrician Mock Exam | Echelon Institute",
+    description: "A 100-question Red Seal Construction Electrician mock exam with a four-hour limit, weighted to the published Red Seal task counts. Included with the course pass.",
+    h1: "Red Seal Construction Electrician Mock Exam",
     changefreq: "weekly",
     priority: "0.8",
     bodyHtml: `
       <h2>Weighted to the Published Task Counts</h2>
       <p>Each mock draws 100 original questions using the number the Red Seal Program publishes for each of the 28 tasks. You have four hours, question flags and results for each section. The pass mark is 70%.</p>
-      <h2>Included With the 309A Pass</h2>
-      <p>The mock exam needs a 309A pass: ${PRICE_309A} for 12 months, in one payment. <a href="${SITE_URL}/electrician-309a">Try 15 practice questions free</a> first.</p>
+      <h2>Included With the Course Pass</h2>
+      <p>The mock exam needs a course pass: ${PRICE_309A} for 12 months, in one payment. <a href="${SITE_URL}/electrician-309a">Try 15 practice questions free</a> first.</p>
       <p>${LIMITS_309A}</p>
     `,
   },
   {
     path: "/electrician-309a-flashcards",
-    title: "Ontario 309A Electrician Flashcards | Echelon Institute",
-    description: "Written flashcards for the Ontario 309A Construction Electrician exam, organized by exam section. Included with the 309A pass.",
-    h1: "Ontario 309A Construction Electrician Flashcards",
+    title: "Red Seal Electrician Flashcards | Echelon Institute",
+    description: "Written flashcards for the Red Seal Construction Electrician exam, organized by exam section. Included with the course pass.",
+    h1: "Red Seal Construction Electrician Flashcards",
     changefreq: "weekly",
     priority: "0.8",
     bodyHtml: `
       <h2>Review Each Section of the Exam</h2>
       <p>Review occupational skills, distribution and services, wiring systems, motors and controls, and signalling and communications with short written cards.</p>
-      <h2>Included With the 309A Pass</h2>
-      <p>Flashcards need a 309A pass: ${PRICE_309A} for 12 months, in one payment. <a href="${SITE_URL}/electrician-309a">Try 15 practice questions free</a> first.</p>
+      <h2>Included With the Course Pass</h2>
+      <p>Flashcards need a course pass: ${PRICE_309A} for 12 months, in one payment. <a href="${SITE_URL}/electrician-309a">Try 15 practice questions free</a> first.</p>
     `,
   },
   {
     path: "/electrician-309a-formulas",
-    title: "Ontario 309A Electrician Formula Sheet | Echelon Institute",
-    description: "Free formula sheet for the Ontario 309A Construction Electrician exam: Ohm's law, power, three-phase, transformer, motor and voltage drop formulas.",
-    h1: "Ontario 309A Construction Electrician Formula Sheet",
+    title: "Red Seal Electrician Formula Sheet | Echelon Institute",
+    description: "Free formula sheet for the Red Seal Construction Electrician exam: Ohm's law, power, three-phase, transformer, motor and voltage drop formulas.",
+    h1: "Red Seal Construction Electrician Formula Sheet",
     changefreq: "monthly",
     priority: "0.7",
     bodyHtml: `
-      <h2>Formulas for the 309A Exam</h2>
+      <h2>Formulas for the Exam</h2>
       <p>Review Ohm's law, power, power factor, three-phase line and phase values, transformer ratios, motor speed and voltage drop. The sheet separates the formulas the Red Seal exam supplies from the ones to learn.</p>
       <p><a href="${SITE_URL}/electrician-309a">Practise 15 questions free</a>.</p>
     `,
@@ -390,7 +390,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
           <tr><td>Ontario Class 2 — any stream, or Water Quality Analyst</td><td>${formatCad(INDIVIDUAL_PRICES_CAD["class2-water"])}</td><td>12 months</td></tr>
           <tr><td>Ontario Class 3 — any stream</td><td>${formatCad(INDIVIDUAL_PRICES_CAD["class3-water"])}</td><td>12 months</td></tr>
           <tr><td>Ontario Class 4 — any stream</td><td>${formatCad(INDIVIDUAL_PRICES_CAD["class4-water"])}</td><td>12 months</td></tr>
-          <tr><td><a href="${SITE_URL}/courses/electrician-309a">Ontario 309A Construction Electrician</a></td><td>${PRICE_309A}</td><td>12 months</td></tr>
+          <tr><td><a href="${SITE_URL}/courses/electrician-309a">Red Seal Construction Electrician</a></td><td>${PRICE_309A}</td><td>12 months</td></tr>
         </tbody>
       </table>
       <p><a href="${SITE_URL}/canada/ontario">Browse every Ontario course</a>.</p>
@@ -496,7 +496,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
 
       <h2>What you can study</h2>
       <p>Find water and wastewater exam preparation for <a href="${SITE_URL}/#find-course">Canada</a>, <a href="${SITE_URL}/quebec#qc-certificats">Québec in French</a> and <a href="${SITE_URL}/us/states">supported US states</a>. Explore the <a href="${SITE_URL}/career">operator career map</a> and <a href="${SITE_URL}/continuing-education">continuing education courses</a>.</p>
-      <p>Ontario trades learners can prepare for the <a href="${SITE_URL}/electrician-309a">309A Construction Electrician</a> exam and practise for free with <a href="${SITE_URL}/machinist-429a">Machinist 429A</a> questions and mock exams.</p>
+      <p>Trades learners can prepare for the <a href="${SITE_URL}/electrician-309a">Red Seal Construction Electrician</a> exam and practise for free with <a href="${SITE_URL}/machinist-429a">Machinist 429A</a> questions and mock exams.</p>
       <p>Echelon is an independent exam preparation provider. Confirm current requirements with your certifying authority and check <a href="${SITE_URL}/pricing">current pricing and terms</a>.</p>
 
       <h2>Contact Us</h2>
@@ -626,7 +626,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
     path: "/faq",
     title: "FAQ — Echelon Institute | Skilled Trades Exam Prep Questions",
     description:
-      "Questions about Echelon's AI-powered exam prep for skilled trades, starting with water and wastewater: Canadian courses, supported US preparation and Ontario 309A Construction Electrician preparation.",
+      "Questions about Echelon's AI-powered exam prep for skilled trades, starting with water and wastewater: Canadian courses, supported US preparation and Red Seal Construction Electrician preparation (309A in Ontario).",
     h1: "Frequently Asked Questions",
     jsonLd: JSON.stringify(publicFaqSchema(faqRows)),
     bodyHtml: `
@@ -1369,7 +1369,7 @@ Echelon Institute is independent. It is not affiliated with or endorsed by OWWCO
 - Ontario-specific OIT, Water Quality Analyst, and Class 1–4 preparation for water treatment, water distribution and supply, wastewater treatment, and wastewater collection
 - WPI-aligned Class I–IV preparation for water treatment, wastewater treatment, water distribution, and wastewater collection
 - Province guides for British Columbia, Alberta, Saskatchewan, and Manitoba explain where to confirm current requirements
-- Ontario 309A Construction Electrician preparation (${PRICE_309A} for 12 months, individual pass only), independent of Skilled Trades Ontario, the Red Seal Program and CSA. Not every trade or exam is offered.
+- Red Seal Construction Electrician preparation (309A in Ontario) (${PRICE_309A} for 12 months, individual pass only), independent of Skilled Trades Ontario, the Red Seal Program and CSA. Not every trade or exam is offered.
 
 ## Ontario Operator-in-Training
 ${OIT_FORMAT.en.official}

@@ -173,7 +173,7 @@ describe("quick10.start", () => {
 
   it("serves 309A like any other course", async () => {
     const result = await caller().start({ courseKey: "electrician-309a" });
-    expect(result).toMatchObject({ courseKey: "electrician-309a", courseName: "Ontario 309A Construction Electrician" });
+    expect(result).toMatchObject({ courseKey: "electrician-309a", courseName: "Red Seal Construction Electrician" });
     expect(result.questions).toHaveLength(10);
     expect(JSON.stringify(result.questions)).not.toMatch(/correctIndex|explanation|SECRET/);
   });

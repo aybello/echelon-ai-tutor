@@ -199,7 +199,7 @@ ${questionContext}`;
         })
       : "Course stream and level are unverified. Ask the learner to clarify before offering exam-specific practice; do not guess from the course name or key.";
   const regulatoryContext = isElectrician
-    ? "Ontario Construction Electrician (309A) study context"
+    ? "Canadian Red Seal Construction Electrician study context. Ontario calls the trade 309A. Do not assume the learner's province. Quebec and Alberta have their own certification exams, so send questions about eligibility to the learner's apprenticeship office"
     : isQuebec
       ? "contexte d'etude pour la qualification obligatoire des operateurs d'eau potable du Quebec"
       : input.examFamily === "ontario"

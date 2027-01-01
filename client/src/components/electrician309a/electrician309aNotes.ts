@@ -19,7 +19,7 @@ export type Electrician309ANotes = Omit<StudyLesson, "topics"> & {
 };
 
 export const ELECTRICIAN_309A_NOTES_LIMITS =
-  "These notes teach the trade principles behind the exam. They do not reproduce Canadian Electrical Code rules or tables. The real exam refers to the Code book, so practise finding rules in it as well. This is an independent course. It is not affiliated with Skilled Trades Ontario, the Red Seal Program or CSA.";
+  "These notes teach the trade principles behind the exam. They do not reproduce Canadian Electrical Code rules or tables. The real exam refers to the Code book, so practise finding rules in it as well. This is an independent course. It is not affiliated with the Red Seal Program, any apprenticeship authority or CSA.";
 
 const MEMORIZE = "Not on the exam formula sheet, so memorize it";
 
@@ -410,7 +410,7 @@ export const ELECTRICIAN_309A_NOTES: Record<Electrician309AModuleCode, Electrici
         "Fed from the lighting circuit, the unit also responds when only that lighting breaker trips. Fed from a receptacle circuit, it would leave the area dark.",
         "Remote heads run at battery voltage, so voltage drop is large. Count every remote head's wattage against the unit's output and size the cable for the run.",
         "Aim heads along the exit path, not into people's eyes, and cover changes of direction, stairs and doors. Check the result on battery power with normal lighting off.",
-        "New exit signs in Ontario use the green running-man pictogram; older buildings may still have red EXIT signs.",
+        "New exit signs use the green running-man pictogram; older buildings may still have red EXIT signs.",
         "The building and fire codes set the run time and test intervals. A full-duration discharge test finds weak batteries that a quick press of the test button misses.",
         "A unit that lights on test but fades in minutes has a weak battery. One that stays dark on test but has good battery voltage needs its lamps, fuse or transfer circuit checked.",
         "Central battery and inverter systems feed many luminaires from one point. Keep emergency circuits separate from normal wiring so one fault cannot take out both.",

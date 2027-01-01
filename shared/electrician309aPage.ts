@@ -42,12 +42,28 @@ export const ELECTRICIAN_309A_FAQ = [
     answer: "Yes. 15 practice questions, the study notes and the formula sheet are free. You don't need an account or a credit card.",
   },
   {
-    question: "Is the 309A exam the Red Seal exam?",
-    answer: "Yes. Ontario 309A candidates write the Red Seal Construction Electrician exam. Skilled Trades Ontario handles eligibility, fees and booking.",
+    question: "Does it work for my province?",
+    answer: "Every province and territory uses this exam for the Red Seal, and most use it as the final certification exam. Your apprenticeship office decides who can write it and books the exam.",
+  },
+  {
+    question: "I'm in Ontario. Is this the 309A exam?",
+    answer: "Yes. Ontario calls the trade Electrician, Construction and Maintenance, or 309A. Its candidates write the Red Seal Construction Electrician exam.",
+  },
+  {
+    question: "What about Alberta and Quebec?",
+    answer: "Alberta apprentices certify through Alberta's own period exams, and the Red Seal is an optional extra. In Quebec, you need a Quebec certificate first. This course prepares you for the Red Seal exam, not for the Alberta period exams or the Quebec qualification exam.",
+  },
+  {
+    question: "Is the course in French?",
+    answer: "No. The course is in English. The Red Seal exam itself is offered in English or French.",
   },
   {
     question: "Are these real exam questions?",
-    answer: "No. Echelon writes its own questions and follows the published exam outline. We are independent and not affiliated with the Red Seal Program or Skilled Trades Ontario.",
+    answer: "No. Echelon writes its own questions and follows the published exam outline. We are independent and not affiliated with the Red Seal Program or any apprenticeship authority.",
+  },
+  {
+    question: "Which version of the exam does it follow?",
+    answer: "The outline used for today's exams. Red Seal has published a newer standard, but its new exams are still being developed.",
   },
   {
     question: "How long does a pass last?",

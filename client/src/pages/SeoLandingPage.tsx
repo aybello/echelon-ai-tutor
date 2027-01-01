@@ -23,7 +23,7 @@ import { US_STATE_NAMES } from "@shared/usStateNames";
 import { readUSStudyContext } from "@shared/usStudyContext";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useStructuredData } from "@/hooks/useStructuredData";
-import { resolveCourseKey } from "@shared/courseRegistry";
+import { isAllProvincesCourse, resolveCourseKey } from "@shared/courseRegistry";
 import { tradeForCourse } from "@shared/trades";
 import { buildPricingHref, courseProvinceHref, individualCheckoutState } from "@shared/funnelNavigation";
 import { getStateByCode } from "@shared/usExamRouting";
@@ -181,7 +181,7 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
   else pricingContext.delete("country");
   const pricingHref = buildPricingHref(
     course.courseKey,
-    family === "ontario" ? "ON" : pricingContext.get("province"),
+    family === "ontario" && !isAllProvincesCourse(course.courseKey) ? "ON" : pricingContext.get("province"),
     pricingContext.toString(),
   );
   usePageMeta({

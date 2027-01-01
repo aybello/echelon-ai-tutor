@@ -27,8 +27,8 @@ const FORMULA_LINKS = Object.fromEntries(ELECTRICIAN_309A_SECTIONS.map(section =
 
 export default function Electrician309APractice() {
   usePageMeta({
-    title: "Ontario 309A Electrician Exam Prep | Echelon Institute",
-    description: "Prepare for the Ontario 309A Construction Electrician exam. Try 15 practice questions free, then get full practice, timed mock exams, flashcards and notes.",
+    title: "Red Seal Electrician Exam Prep (309A in Ontario) | Echelon Institute",
+    description: "Prepare for the Red Seal Construction Electrician exam, known as 309A in Ontario. Try 15 practice questions free, then get full practice, timed mock exams, flashcards and notes.",
     path: "/electrician-309a",
   });
   const { questions, modules, totalQuestions, isLoading, dbUnavailable } = useQuestionBank("electrician-309a", "lazy");
@@ -40,9 +40,9 @@ export default function Electrician309APractice() {
   return <QuizShell
     examType="electrician-309a"
     currentPath="/electrician-309a"
-    courseLabel="Ontario 309A · Construction Electrician"
-    courseTitle="Ontario 309A Electrician Practice"
-    courseSubtitle={`${totalQuestions.toLocaleString("en-CA")} questions · Ontario 309A Construction Electrician`}
+    courseLabel="Red Seal · Construction Electrician"
+    courseTitle="Red Seal Electrician Practice"
+    courseSubtitle={`${totalQuestions.toLocaleString("en-CA")} questions · Red Seal Construction Electrician`}
     headerGradient="linear-gradient(135deg, #1E3A5F 0%, #0047AB 52%, #087C99 100%)"
     headerIcon="⚡"
     headerActions={[

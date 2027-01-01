@@ -282,8 +282,8 @@ export const INDIVIDUAL_PRODUCTS: EchelonProduct[] = [
   {
     key: "electrician-309a",
     shortName: "309A Electrician",
-    name: "Ontario 309A Construction Electrician Pass",
-    description: "Ontario 309A Construction Electrician — original practice questions, timed mock exams weighted to the published Red Seal task counts, circuit drawings, flashcards, notes and a formula sheet. Independent preparation; not affiliated with Skilled Trades Ontario, the Red Seal Program or CSA. It teaches code principles and does not reproduce Canadian Electrical Code rules or tables. AI Tutor and score history. Unlimited attempts.",
+    name: "Red Seal Construction Electrician Pass",
+    description: "Red Seal Construction Electrician — original practice questions, timed mock exams weighted to the published Red Seal task counts, circuit drawings, flashcards, notes and a formula sheet. Independent preparation; not affiliated with the Red Seal Program, any apprenticeship authority or CSA. It teaches code principles and does not reproduce Canadian Electrical Code rules or tables. AI Tutor and score history. Unlimited attempts.",
     priceCAD: 9900,
     examTypes: ["electrician-309a"],
   },

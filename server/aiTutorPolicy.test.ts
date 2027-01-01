@@ -50,7 +50,7 @@ describe("AI Tutor server-owned policy", () => {
 
   it("uses construction-electrician grounding for the shared 309A course", () => {
     const prompt = buildTutorSystemPrompt({
-      courseName: "Ontario 309A Construction Electrician",
+      courseName: "Red Seal Construction Electrician",
       examFamily: "ontario",
       subject: "construction_electrician",
       question: null,
@@ -59,7 +59,8 @@ describe("AI Tutor server-owned policy", () => {
       recentPerformance: [],
     });
 
-    expect(prompt).toContain("Ontario Construction Electrician (309A)");
+    expect(prompt).toContain("Canadian Red Seal Construction Electrician study context");
+    expect(prompt).toContain("Do not assume the learner's province");
     expect(prompt).toContain("Do not invent Canadian Electrical Code rule or table references");
     expect(prompt).not.toContain("Teach only water, wastewater");
   });

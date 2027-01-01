@@ -124,7 +124,7 @@ function getReminderHtml(
 
 // Map productKey to a human-readable label (mirrors EXAM_META in Account.tsx)
 const PRODUCT_LABELS: Record<string, string> = {
-  "electrician-309a": "Ontario 309A Construction Electrician",
+  "electrician-309a": "Red Seal Construction Electrician",
   oit: "OIT Practice Pass",
   "oit-ww": "OIT Wastewater Practice Pass",
   "class1-water": "Class 1 Water Treatment Pass",

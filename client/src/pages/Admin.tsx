@@ -150,7 +150,7 @@ const EXAM_TYPE_LABELS: Record<string, string> = {
   // WQA
   wqa: "WQA",
   // Ontario skilled trades
-  "electrician-309a": "309A Electrician",
+  "electrician-309a": "Red Seal Electrician (309A)",
   // WPI Water Treatment
   "wpi-class1-water": "WPI Class I Water",
   "wpi-class2-water": "WPI Class II Water",
