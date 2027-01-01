@@ -2,6 +2,7 @@ import { chromium, type Browser, type Page } from "@playwright/test";
 import { build } from "esbuild";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 
 let browser: Browser;
 const scripts = new Map<string, string>();
@@ -47,7 +48,13 @@ beforeAll(async () => {
     } }],
   });
   for (const file of result.outputFiles) if (file.path.endsWith(".js")) scripts.set("/" + file.path.split("/").pop(), file.text);
-  css = ["FullSiteRedesign", "TeamsRedesign", "LearningRedesign"].map(name => readFileSync("client/src/styles/" + name + ".css", "utf8")).join("\n")
+  // The lab link uses Tailwind utilities alongside the redesign styles.
+  const require = createRequire(`${process.cwd()}/package.json`);
+  const { compile } = createRequire(require.resolve("@tailwindcss/vite"))("@tailwindcss/node");
+  const sheet = await compile('@import "tailwindcss";', { base: process.cwd(), onDependency() {} });
+  const nav = readFileSync("client/src/components/GuideNav.tsx", "utf8");
+  css = sheet.build([...new Set(nav.match(/[a-zA-Z0-9_:-]+/g) ?? [])])
+    + ["FullSiteRedesign", "TeamsRedesign", "LearningRedesign"].map(name => readFileSync("client/src/styles/" + name + ".css", "utf8")).join("\n")
     + result.outputFiles.find(file => file.path.endsWith(".css"))!.text;
   browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || chromium.executablePath(), args: ["--no-sandbox"] });
 }, 30000);
@@ -233,3 +240,38 @@ it("opens both municipal guides, resumes a network topic and preserves the US st
   expect(Object.fromEntries(query)).toEqual({country:"US",state:"NY",stream:"water-distribution",plant:"supply"});
  });
 },25000);
+
+it.each([390, 1366])("restores the filtered guide and focus with Back and All guides at %i", async width => {
+  await fixture(width, async page => {
+    await page.goto("https://guide.test/guides");
+    const search = page.getByRole("searchbox");
+    await search.fill("filtration");
+    const result = page.getByRole("link", { name: "Filtration", exact: true });
+    await result.click({timeout: 1200});
+    const all = page.getByRole("link", { name: "All guides", exact: true });
+    await all.waitFor();
+    await page.goBack();
+    expect(await search.inputValue()).toBe("filtration");
+    await page.waitForFunction(() => document.activeElement?.querySelector("span")?.textContent === "Filtration", undefined, { timeout: 1200 });
+    const offset = await result.evaluate(element => element.getBoundingClientRect().top);
+    await result.click({timeout: 1200});
+    expect(await page.evaluate(() => history.state.guideList.offset)).toBeCloseTo(offset, 0);
+    await page.getByRole("button", { name: "Bookmark this topic" }).click();
+    await all.click();
+    expect(await search.inputValue()).toBe("filtration");
+    const saved = page.getByRole("button", { name: /Saved \(1\)/ });
+    await saved.click({ timeout: 1200 });
+    await page.locator(".guide-library-card details a").filter({ hasText: "Filtration" }).click();
+    await all.waitFor();
+    expect(await page.locator(".guide-nav__actions a").evaluate(a => getComputedStyle(a).backgroundColor)).toBe("rgb(255, 255, 255)");
+    await all.click();
+    expect(await saved.getAttribute("aria-pressed")).toBe("true");
+    expect(await search.inputValue()).toBe("filtration");
+    expect(page.url()).not.toContain("filtration");
+    await page.reload();
+    expect(await search.inputValue()).toBe("filtration");
+    await page.getByRole("button", { name: "Show all" }).click();
+    expect(await search.inputValue()).toBe("");
+    expect(await page.locator(".guide-library-card").count()).toBe(7);
+  });
+});

@@ -23,7 +23,7 @@ function stub(path: string) {
 
 beforeAll(async () => {
   const result = await build({
-    bundle: true, write: false, format: "iife", jsx: "automatic", loader: { ".css": "empty" },
+    bundle: true, minifyWhitespace: true, minifyIdentifiers: true, write: false, format: "iife", jsx: "automatic", loader: { ".css": "empty" },
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
       import { createRoot } from 'react-dom/client';
       import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -46,11 +46,10 @@ beforeAll(async () => {
     ` },
     alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
     plugins: [{ name: "synthetic-dashboard", setup(builder) {
-      builder.onResolve({ filter: /^wouter$|^react-chartjs-2$|^@\/lib\/trpc$|^@\/hooks\/usePageMeta$|^@\/components\// }, args =>
+      builder.onResolve({ filter: /^react-chartjs-2$|^@\/lib\/trpc$|^@\/hooks\/usePageMeta$|^@\/components\// }, args =>
         ["@/components/EndedPassList", "@/components/FeatureSuggestion", "@/components/ui/button", "@/components/ui/dialog"].includes(args.path) ? undefined : { path: args.path, namespace: "fixture" });
       builder.onLoad({ filter: /.*/, namespace: "fixture" }, args => ({ resolveDir: process.cwd(), contents:
         args.path === "@/lib/trpc" ? `import {createTRPCReact} from '@trpc/react-query'; export const trpc=createTRPCReact();`
-        : args.path === "wouter" ? `export const Redirect=()=>null; export const useSearch=()=>new URLSearchParams(location.search).toString()||'course=class1-water'; export const useLocation=()=>['/dashboard',()=>{}];`
         : stub(args.path) }));
     } }],
   });
@@ -74,14 +73,16 @@ type Session = { learner: Learner; failIdentity?: boolean; failOAuth?: boolean; 
 
 async function dashboard(run: (page: Page, session: Session) => Promise<void>, {
   width = 1280, height = 900, origin = CANADA, history = false, holdInitialHistory = false,
-  search = "", failIdentity = false, oauthUser = undefined as Session["oauthUser"], holdOAuth = false,
+  // Progress is URL-backed. Use the real router and an explicit course on initial load.
+  search = "/dashboard?course=class1-water", failIdentity = false, oauthUser = undefined as Session["oauthUser"], holdOAuth = false,
+  passesFor = undefined as Session["passesFor"],
 } = {}) {
   const context = await browser.newContext({ viewport: { width, height } });
   const page = await context.newPage();
   page.setDefaultTimeout(4000);
   const errors: string[] = [];
   page.on("pageerror", error => errors.push(error.stack ?? error.message));
-  const session: Session = { learner: first, failIdentity, oauthUser, held: new Set([...holdInitialHistory ? historyReads : [], ...holdOAuth ? ["auth.me"] : []]), release: new Map(), calls: [] };
+  const session: Session = { learner: first, failIdentity, oauthUser, passesFor, held: new Set([...holdInitialHistory ? historyReads : [], ...holdOAuth ? ["auth.me"] : []]), release: new Map(), calls: [] };
   await context.route("**/*", async route => {
     const url = new URL(route.request().url());
     if (url.origin !== origin) return route.abort("blockedbyclient");
@@ -137,6 +138,7 @@ function historyRows(page: Page, learner: typeof firstHistory) {
 async function openHistory(page: Page, learner: typeof firstHistory) {
   await page.getByRole("button", { name: "Quiz progress and tutor history", exact: true }).click();
   for (const row of historyRows(page, learner)) await row.waitFor();
+  expect(new URL(page.url()).searchParams.get("view")).toBe("progress");
 }
 
 async function expectFirstHistoryGone(page: Page) {
@@ -406,14 +408,13 @@ describe("the dashboard after another learner signs in from a second tab", () =>
   it("shows nobody's passes when the answer belongs to someone other than the name on screen", async () => {
     await dashboard(async (page, session) => {
       // The sign-in changed between two requests: this page still greets the first learner.
-      session.passesFor = { ...second, passes: [ENDED] };
       await greeting(page, "first").waitFor();
       await expect.poll(() => session.calls.filter(name => name === "access.myPassTerms").length).toBeGreaterThan(0);
       await page.waitForTimeout(200);
       expect(await page.getByText(/ended on/).count()).toBe(0);
       // One more try, then it waits for the next account check instead of asking forever.
       expect(session.calls.filter(name => name === "access.myPassTerms").length).toBeLessThanOrEqual(2);
-    });
+    }, { passesFor: { ...second, passes: [ENDED] } });
   });
 
   it("brings the same learner's passes back after an ordinary return to the tab", async () => {

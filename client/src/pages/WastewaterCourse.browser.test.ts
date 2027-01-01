@@ -394,6 +394,12 @@ it("links Indiana and Michigan collection field cases to their own practice chap
         expect(await page.locator("select[aria-label=Module]").inputValue()).toBe(question.area);
         expect(new URL(page.url()).searchParams.get("state")).toBe(code);
         expect(new URL(page.url()).searchParams.get("tab")).toBe("practice");
+        await page.getByRole("button", { name: /Back to Section 1/ }).click();
+        await card.getByRole("button", { name: /^Practise / }).waitFor();
+        expect(await card.getByRole("button").evaluate(el => el === document.activeElement)).toBe(true);
+        await page.getByRole("button", { name: "All sections" }).click();
+        await page.locator(".section-notes-list").waitFor();
+        expect(await page.evaluate(() => history.state?.reading)).toBeUndefined();
       }
     }
     await open(wastewaterStudyHref("collection", "MA") + "&tab=notes");
@@ -1152,5 +1158,52 @@ it("keeps a tab's Quick 10 when a second tab changes chapter and grades the same
     expect(state.calls.filter(action => action === "practiceAnswer")).toHaveLength(3);
     expect(state.attempts).toHaveLength(0);
     expect(errors).toEqual([]);
+  });
+}, 20000);
+
+it("returns from section practice to the same verified lesson, grade and reading position", async () => {
+  await learnerFixture(async (page, open, state) => {
+    grants = ["us-ww-treatment"];
+    state.studentEmail = "reader@example.test";
+    const url = wastewaterStudyHref("treatment", "NY") + "&tab=notes&grade=2A";
+    await open(url);
+    await page.locator(".section-notes-card").nth(1).click();
+    const title = await page.locator("#notes-heading").innerText();
+    const practise = page.getByRole("button", { name: /Practise Section 2 / });
+    await practise.scrollIntoViewIfNeeded();
+    const y = await practise.evaluate(el => el.getBoundingClientRect().top);
+    await practise.click();
+    const back = page.getByRole("button", { name: /Back to Section 2/ });
+    await back.waitFor();
+    expect(await back.textContent()).toContain(title);
+    expect(new URL(page.url()).searchParams.get("grade")).toBe("2A");
+    await page.getByRole("radio").first().check();
+    await page.getByRole("button", {name:"Confirm Answer",exact:true}).click();
+    await page.getByRole("button", {name:"AI Tutor",exact:true}).waitFor();
+    await back.click();
+    await practise.waitFor();
+    await page.waitForFunction(() => document.activeElement?.classList.contains("section-notes-primary"));
+    expect(await page.locator("#notes-heading").innerText()).toBe(title);
+    expect(Math.abs(await practise.evaluate(el => el.getBoundingClientRect().top) - y)).toBeLessThan(45);
+    await practise.click();
+    await back.waitFor();
+    await page.goBack();
+    await practise.waitFor();
+    expect(await page.locator("#notes-heading").innerText()).toBe(title);
+    await page.goForward();
+    await back.waitFor();
+    await page.reload();
+    await page.addStyleTag({ content: "body{margin:0}*{box-sizing:border-box}" + css });
+    await page.addScriptTag({ content: script });
+    await back.waitFor();
+    expect(state.calls.filter(method => method === "practiceAnswer")).toHaveLength(1);
+    expect(await page.evaluate(() => JSON.stringify(history.state))).not.toMatch(/@|ticket|answer|explanation/i);
+    state.studentEmail = "other@example.test";
+    await page.evaluate(() => window.dispatchEvent(new StorageEvent("storage", {
+      key: "echelon.identity-change.event", newValue: crypto.randomUUID().replaceAll("-", ""),
+    })));
+    await page.waitForFunction(() => !document.querySelector(".section-return"));
+    await page.getByRole("button", {name:"Notes", exact:true}).click();
+    await page.locator(".section-notes-list").waitFor();
   });
 }, 20000);

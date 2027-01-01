@@ -1,3 +1,4 @@
+import type { ReadingPosition } from "./SectionNotes";
 import type { ComponentType, ReactNode } from 'react';
 import { courseSuiteTabs, durationLabel, prepareCourseStudy, type CourseSuiteDefinition, type CourseSuiteMetadata, type CourseSuiteRegistry, type PreparedCourseStudy, type Flashcard, type StudyLesson, type SuitePage, type SuitePrompt } from '@shared/courseSuite';
 import { CourseHeading, CourseTabs, type CourseStat } from '@/components/MachinistCoursePresentation';
@@ -43,7 +44,7 @@ export function bindCourseSuite<A, P>(registry: CourseSuiteRegistry,
   return { course, owner: adapter.owner, authority: adapter.assessment, tutor: adapter.tutor, study, driver };
 }
 
-export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered, flashcards, game, onFlashcards, onGame, notice, toolPrefix = 'course-suite', onPracticeSection, renderVisual, persistProgress, mockFormat }: {
+export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered, flashcards, game, onFlashcards, onGame, notice, toolPrefix = 'course-suite', onPracticeSection, readingPosition, onLeavePosition, renderVisual, persistProgress, mockFormat }: {
   /** Omitted selects the base exam. Null requires a valid choice before opening a mock. */
   mockFormat?: MockFormat | null;
   persistProgress?: boolean;
@@ -51,7 +52,9 @@ export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered
   flashcards?: FlashcardProgress; game?: MatchProgress; onFlashcards: (s: FlashcardProgress) => void; onGame: (s: MatchProgress) => void; notice?: ReactNode; toolPrefix?: string;
   renderVisual?: (area: string) => ReactNode;
   /** Opens practice filtered to one section, from that section's notes. */
-  onPracticeSection?: (area: string) => void;
+  onPracticeSection?: (area: string, position: ReadingPosition) => void;
+  readingPosition?: ReadingPosition;
+  onLeavePosition?: () => void;
 }) {
   const { course, study, driver: { Practice, Mock } } = binding;
   const exam = mockFormat ? { ...course.exam, ...mockFormat } : course.exam;
@@ -77,6 +80,7 @@ export function CourseSuiteHost<A, P>({ binding, session, page, onPage, answered
     flashcards: { stats: [{ value: study.deck.length, label: 'cards' }, sections], view: <FlashcardDeck persistProgress={persistProgress} deck={study.deck} testId={`${toolPrefix}-flashcards`} initialState={flashcards} onStateChange={onFlashcards} onExit={exit} /> },
     games: { stats: [{ value: study.rounds.length, label: 'rounds' }, sections], view: <MatchGame rounds={study.rounds} testId={`${toolPrefix}-match-game`} initialState={game} onStateChange={onGame} onExit={exit} /> },
     home: { stats: [sections, done], view: <StudyNotes lessons={study.lessons} total={study.practice.length} answered={answered} testId={`${toolPrefix}-notes`}
+      position={readingPosition} onLeavePosition={onLeavePosition}
       practiceCounts={practiceCounts} onPracticeSection={onPracticeSection} renderVisual={renderVisual}
       intro={`${study.lessons.length} sections. Open one to study its key facts, formulas and a worked example, then practise its questions. ${mockIntro}`} /> },
   };

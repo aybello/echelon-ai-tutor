@@ -7,7 +7,7 @@ import { trpc } from "@/lib/trpc";
 type Props = { children: (isCurrent: () => boolean) => ReactNode };
 
 /** Private records, forms and checkout state belong to one signed-in visit. */
-export function PrivateTeamWorkspace({ children }: Props) {
+export function PrivateTeamWorkspace({ children, onRetire }: Props & { onRetire?: () => void }) {
   const context = trpc.useUtils();
   const [generation, setGeneration] = useState(0);
   const revision = useRef(0);
@@ -20,7 +20,10 @@ export function PrivateTeamWorkspace({ children }: Props) {
       // Invalidate completion permission before synchronously removing every
       // private panel, draft, selected org, confirmation and scoped query cache.
       const next = ++revision.current;
-      flushSync(() => setGeneration(next));
+      flushSync(() => {
+        setGeneration(next);
+        onRetire?.();
+      });
     };
     const pageshow = (event: PageTransitionEvent) => { if (event.persisted) retire(); };
     const stop = watchIdentityChanges(retire);
@@ -30,7 +33,7 @@ export function PrivateTeamWorkspace({ children }: Props) {
       stop();
       window.removeEventListener("pageshow", pageshow);
     };
-  }, []);
+  }, [onRetire]);
   return <PrivateGeneration key={generation} isCurrent={isCurrent} context={context}>{children}</PrivateGeneration>;
 }
 

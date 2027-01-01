@@ -35,6 +35,8 @@ import FlashcardShell from "@/components/FlashcardShell";
 import { course, practiceQuestions, resetPreviewCourse } from "./fixtures";
 import { createAppTrpcLinks } from "./trpcLinksFixture";
 import "@/index.css";
+import "@/mobile-layout-repairs.css";
+import "@/styles/WorkspaceNavigation.css";
 import "./preview.css";
 import "./restoration-fonts.css";
 import { restorationLogo } from "./restoration-brand";
@@ -94,6 +96,21 @@ function scrollPreviewSection(id: string) {
   const element = document.getElementById(id);
   if(element) window.scrollTo({top:element.getBoundingClientRect().top + window.scrollY - 90,behavior:"instant"});
 }
+// Wouter's hash navigation inherits the previous search when the next route
+// has no query. Drop the old section on return to Overview or Operators,
+// preserving the prior history entry for Back and the current filter state.
+function usePreviewLocation(): ReturnType<typeof useHashLocation> {
+  const [path, navigate] = useHashLocation();
+  return [path, (to, options) => {
+    navigate(to, options);
+    if (to.includes("?") || !window.location.search) return;
+    const current = new URL(window.location.href);
+    if (!current.searchParams.has("view")) return;
+    current.searchParams.delete("view");
+    window.history.replaceState(window.history.state, "", current);
+  }];
+}
+
 function Preview() {
   const [path,navigate] = useLocation();
   const [ceuEpoch, setCeuEpoch] = useState(0);
@@ -161,4 +178,4 @@ function Preview() {
     :<PracticePreview />}</ErrorBoundary>
   </>;
 }
-createRoot(document.getElementById("root")!).render(<trpc.Provider client={client} queryClient={queryClient}><QueryClientProvider client={queryClient}><ThemeProvider defaultTheme="light"><TooltipProvider><Router hook={useHashLocation}><Preview /></Router><Toaster /></TooltipProvider></ThemeProvider></QueryClientProvider></trpc.Provider>);
+createRoot(document.getElementById("root")!).render(<trpc.Provider client={client} queryClient={queryClient}><QueryClientProvider client={queryClient}><ThemeProvider defaultTheme="light"><TooltipProvider><Router hook={usePreviewLocation} hrefs={href => "#" + href}><Preview /></Router><Toaster /></TooltipProvider></ThemeProvider></QueryClientProvider></trpc.Provider>);

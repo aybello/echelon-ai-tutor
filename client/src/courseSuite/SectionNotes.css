@@ -118,3 +118,23 @@
 /* Notes placed inside another panel (for example a module overview) drop the card frame. */
 .section-notes.section-notes-embedded { width: 100%; padding: 0; border: 0; border-radius: 0; background: transparent; }
 .section-notes.section-notes-embedded .section-notes-body { margin-top: 0; }
+
+.section-return {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: 0 12px;
+  padding: 8px 12px;
+  color: #17458b;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 700;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.section-return:hover { background: #dbeafe; }
+.section-return:focus-visible { outline: 3px solid #1757b8; outline-offset: 2px; }

@@ -47,7 +47,7 @@ const cases = {
 export default function CollectionStudyCases({ path, book, onPractice }: {
   path: WastewaterPath;
   book: { practice: readonly { id: string; area: string }[]; lessons: readonly { area: string }[] };
-  onPractice: (area: string) => void;
+  onPractice: (area: string, source: HTMLButtonElement) => void;
 }) {
   if (path.stream !== "collection" || (path.code !== "MI" && path.code !== "IN")) return null;
   return <section className="ww-field-cases" aria-label={path.state + " collection field cases"}>
@@ -61,7 +61,7 @@ export default function CollectionStudyCases({ path, book, onPractice }: {
           <summary>Check your answer</summary>
           <p>{solution}</p>
           {source && <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a>}
-          {area && book.lessons.some(lesson => lesson.area === area) && <button type="button" onClick={() => onPractice(area)}>
+          {area && book.lessons.some(lesson => lesson.area === area) && <button type="button" data-field-case={chapter} onClick={event => onPractice(area, event.currentTarget)}>
             Practise {practice} <ArrowRight size={16} aria-hidden="true" />
           </button>}
         </details>

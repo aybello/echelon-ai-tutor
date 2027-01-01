@@ -28,7 +28,7 @@ vi.mock("wouter", () => ({
 import SiteNav, { COURSE_LINKS, NAV_LINKS, RESOURCE_LINKS } from "../components/SiteNav";
 
 const PRIMARY_LABELS = [
-  "Courses",
+  "Find my course",
   "Continuing education",
   "Teams",
   "US",
@@ -76,6 +76,17 @@ function expectLabelsInOrder(html: string, labels: string[]) {
 }
 
 describe("primary navigation hierarchy", () => {
+  it.each([
+    ["echeloninstitute.ca", "/teams", "https://echelonpass.com/us/teams"],
+    ["echelonpass.com", "/us/teams", "https://echeloninstitute.ca/teams"],
+  ])("switches employer sites from %s with a clean Teams URL", (host, path, target) => {
+    vi.stubGlobal("window", { location: { host, hash: "" } });
+    authState.search = "state=TX&stream=water-treatment&session_id=private&token=private";
+    const links = desktopLinks(path, "marketing");
+    expect(links).toContain(`href="${target}" referrerPolicy="no-referrer"`);
+    expect(links).not.toContain("private");
+  });
+
   it.each([
     ["AZ", "us-class1-water-dist"], ["AZ", "wpi-class2-water"],
     ["AZ", "wpi-class4-wastewater"], ["AZ", "wpi-class3-water-coll"],
@@ -146,6 +157,12 @@ describe("primary navigation hierarchy", () => {
 });
 
 describe("Pricing funnel protection", () => {
+  it.each(["/purchase-success", "/subscription-success"])("keeps the pricing shortcut out of %s", path => {
+    const html = renderNavigation(path, "marketing");
+    expect(html).not.toContain('class="echelon-pricing-link');
+    expect(html).not.toContain('href="/pricing"');
+  });
+
   it("shows individual Pricing as a right-side conversion action for learner routes", () => {
     const html = renderNavigation("/");
     expect(html).toContain(

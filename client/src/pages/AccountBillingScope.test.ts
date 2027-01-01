@@ -155,3 +155,31 @@ describe("personal billing UI without changing team membership or terms", () => 
     expect(teamSource).not.toContain("billingPortal.mutate(orgInput)");
   });
 });
+
+describe("sign-in intent and receipt recovery", () => {
+  it.each([["next=%2Fteam", "Sign in to manage your team"], ["billing=personal", "Sign in for your receipts"]])("explains %s before asking for a code", (search, title) => {
+    state.search = search;
+    state.oauth = false;
+    state.otp = null;
+    const markup = render();
+    expect(markup).toContain(title);
+    expect(markup).toContain(search.startsWith("next") ? "Team access / Account" : "My purchases / Receipts");
+    expect(markup).not.toContain("Learner access / Account");
+    expect(markup).not.toContain("Browse Practice Passes");
+    expect(markup).not.toContain("View your current passes");
+  });
+  it.each(["", "next=%2Fteams", "next=%2Fteam&next=%2Fteam", "next=https%3A%2F%2Fexample.test"])("keeps ordinary sign-in for %s", search => {
+    state.search = search;
+    state.otp = null;
+    const markup = render();
+    expect(markup).toMatch(/<h1[^>]*>Sign in<\/h1>/);
+    expect(markup).toContain("Enter the email you bought with, or the one your team invited.");
+    expect(markup).not.toContain("Sign in to manage your team");
+    expect(markup).not.toContain("Sign in for your receipts");
+  });
+  it("keeps an empty personal receipt history above optional promotions", () => {
+    const markup = render();
+    expect(markup).toContain("No individual receipts yet");
+    expect(markup.indexOf("No individual receipts yet")).toBeLessThan(markup.indexOf("Operator community"));
+  });
+});

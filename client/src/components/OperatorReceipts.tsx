@@ -111,7 +111,23 @@ function ReceiptList({ expanded }: { expanded: boolean }) {
       </button>.
     </div>
   );
-  if (history.isFetching || !history.data?.length) return null;
+  if (history.isFetching || history.isLoading) return (
+    <p role="status" className="mb-5 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700">
+      {tr("Loading your receipts…", "Chargement de vos reçus…")}
+    </p>
+  );
+  if (!history.data?.length) return expanded ? (
+    <section className="mb-5 flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-5" aria-labelledby="no-receipts">
+      <ReceiptText className="mt-1 shrink-0 text-blue-700" size={22} aria-hidden />
+      <div>
+        <h2 id="no-receipts" className="text-base font-bold text-slate-900">{tr("No individual receipts yet", "Aucun reçu individuel pour le moment")}</h2>
+        <p className="mt-1 text-sm text-slate-700">{tr("Individual purchases appear here under the email used at checkout. Team invoices are in the manager dashboard.", "Vos achats individuels figurent ici sous le courriel utilisé lors du paiement. Les factures d’équipe se trouvent dans le tableau de bord de gestion.")}</p>
+        <button type="button" className="mt-1 min-h-11 text-sm font-semibold text-blue-700 underline" onClick={() => void history.refetch()}>
+          {tr("Check again", "Vérifier de nouveau")}
+        </button>
+      </div>
+    </section>
+  ) : null;
   const other = {
     disputed: tr("Disputed", "Contesté"),
     refunded: tr("Refunded", "Remboursé"),

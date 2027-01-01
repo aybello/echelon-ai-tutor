@@ -55,3 +55,51 @@
   .homepage-footer-links a { display: flex; align-items: center; }
   .homepage-footer-links strong { margin-bottom: 6px; }
 }
+
+/* The course picker has a separate link and disclosure button. */
+.echelon-courses { display: flex; align-items: center; }
+.echelon-courses > a.echelon-nav-link { padding-right: 2px; }
+.echelon-courses > button.echelon-nav-link { padding-inline: 6px; }
+.echelon-courses .echelon-courses-menu { left: 0; right: auto; max-height: calc(100dvh - 84px); overflow-y: auto; }
+@media (1160px < width < 1360px) {
+  .echelon-site-header .echelon-nav-link { padding-inline: 6px; }
+  .echelon-site-header .echelon-brand-copy small { display: none; }
+  .echelon-site-header :is(.echelon-dashboard-link, .echelon-account-link) span { display: none; }
+}
+
+/* The dialog owns the live actions. Hide the duplicate controls in the
+   inert header while keeping the brand and the menu's return point in place. */
+.echelon-global-nav[inert] .echelon-nav-actions { opacity: 0; }
+.echelon-mobile-menu { max-height: calc(100dvh - 88px); overscroll-behavior: contain; }
+.echelon-mobile-menu :is(a, summary, button):focus-visible { outline: 3px solid var(--echelon-blue); outline-offset: 1px; }
+.echelon-mobile-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-block: 14px; border-top: 0; }
+.echelon-mobile-actions a { min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 6px; text-align: center; border-radius: 8px; color: var(--echelon-blue); background: #eff6ff; font-size: 14px; font-weight: 700; text-decoration: none; }
+.echelon-mobile-actions .echelon-mobile-pricing-link { grid-column: auto; }
+.echelon-mobile-menu .echelon-mobile-actions .echelon-mobile-finder { grid-column: 1 / -1; justify-content: space-between; padding-inline: 14px; background: #eaf2ff; color: #114b9e; }
+.echelon-mobile-actions a:last-child:nth-child(even) { grid-column: 1 / -1; }
+.echelon-mobile-links { display: block; padding: 0; }
+.echelon-mobile-country { margin-bottom: 0; }
+.echelon-mobile-links :is(a, summary), .echelon-mobile-country { border-radius: 0; display: flex; gap: 8px; align-items: center; min-height: 44px; padding: 5px 6px; color: var(--echelon-ink); font-size: 14px; font-weight: 650; text-decoration: none; overflow-wrap: anywhere; }
+.echelon-mobile-links > * { border-top: 1px solid var(--echelon-line); }
+.echelon-mobile-links > a, .echelon-mobile-links summary { justify-content: space-between; cursor: pointer; }
+.echelon-mobile-links summary::-webkit-details-marker { display: none; }
+.echelon-mobile-links details[open] > summary svg { transform: rotate(180deg); }
+.echelon-mobile-links :is(summary:hover,a:hover,a[aria-current]), .echelon-mobile-country:hover { color: var(--echelon-blue); background: #eff6ff; }
+.echelon-mobile-resources { display: block; padding: 0 6px 6px; border-top: 0; }
+.echelon-mobile-menu .echelon-mobile-resources a { min-height: 44px; color: var(--echelon-copy); font-weight: 550; }
+.echelon-mobile-community { display: flex; justify-content: space-between; flex-wrap: wrap; padding-block: 3px; }
+.echelon-mobile-region { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 8px 6px 0; gap: 4px; color: var(--echelon-muted); border-top: 1px solid var(--echelon-line); font-size: 13px; font-weight: 600; }
+.echelon-mobile-region > * { justify-self: end; }
+.echelon-mobile-region > span { justify-self: start; }
+.echelon-mobile-region .echelon-language-switch { margin: 0; }
+.echelon-mobile-region .echelon-language-switch button { min-height: 44px; }
+.echelon-mobile-region a { color: var(--echelon-blue); }
+@media (max-width: 320px) {
+  .echelon-mobile-actions { grid-template-columns: minmax(0, 1fr); }
+  .echelon-mobile-community { justify-content: start; gap: 4px; }
+}
+@media (max-width: 280px) {
+  .echelon-mobile-region { grid-template-columns: minmax(0, 1fr); }
+  .echelon-mobile-region > * { justify-self: start; }
+  .echelon-site-header .echelon-brand-copy { display: none; }
+}

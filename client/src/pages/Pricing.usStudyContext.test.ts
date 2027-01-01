@@ -88,10 +88,32 @@ describe("explicit US study context on existing individual pricing", () => {
     expect(usCourseFit("us-ww-treatment", "TX")?.kind).toBe("unconfirmed");
   });
 
-  it("offers an explicit US/Texas route from ordinary Canadian pricing", () => {
+  it("opens the US finder from Canadian pricing without preselecting a state or pass", () => {
     window.location.host = "echeloninstitute.ca";
     setSearch("province=ON");
-    expect(render()).toContain('href="https://echelonpass.com/pricing?country=US&amp;state=TX&amp;product=us-texas-class-d-water"');
+    expect(render()).toContain('href="https://echelonpass.com/us/courses" referrerPolicy="no-referrer"');
+    expect(render()).not.toContain('country=US&amp;state=TX');
+  });
+  it("keeps the selected state and stream in both US journeys without copying unrelated search parameters", () => {
+    setSearch("country=US&state=WA&stream=water-treatment&token=private");
+    const html = render();
+    expect(html).toContain('href="/us/courses?state=WA&amp;stream=water-treatment#course-prices"');
+    expect(html).toContain('href="/us/teams?state=WA&amp;stream=water-treatment"');
+    expect(html).toContain("Browse Washington courses and prices");
+    expect(html).not.toContain("Texas");
+    expect(html).not.toContain("token=private");
+  });
+  it("lists matching state passes first while keeping unavailable passes unselected", () => {
+    setSearch("country=US&state=TX&stream=water-treatment");
+    const firstOption = render().match(/<option value="[^"]+"[^>]*>[^<]*US\$[^<]+<\/option>/)?.[0];
+    expect(firstOption).toContain('value="us-texas-class-d-water"');
+    expect(firstOption).toContain("US$129");
+    state.products = state.products.filter(product => product.key !== "us-texas-class-d-water");
+    setSearch("country=US&state=TX&stream=water-treatment&product=us-texas-class-d-water");
+    const html = render();
+    expect(html).not.toContain('<option value="us-texas-class-d-water"');
+    expect(html).toContain("Your requested course is not currently open for purchase");
+    expect(html).not.toContain("Buy course pass ·");
   });
   it.each(["us-class1-water", "us-class1-water-dist", "us-texas-class-d-water"])("uses the USD price for %s, including the selected button and study links", key => {
     setSearch(`country=US&state=TX&product=${key}`);
@@ -103,12 +125,13 @@ describe("explicit US study context on existing individual pricing", () => {
     expect(html).not.toContain("Canadian dollars (CAD)");
     expect(html).not.toContain("All prices and checkout charges");
     expect(html).not.toContain("Prices and checkout are in CAD");
-    expect(html).toContain("It cannot be assigned through Teams");
+    expect(html).not.toContain("It cannot be assigned through Teams");
+    expect(html).toContain("Check team availability");
     expect(html).toContain("separate state-specific course");
     expect(html).toContain(`href="/${key}?country=US&amp;state=TX"`);
     expect(html).toContain(`href="/${key}-flashcards?country=US&amp;state=TX"`);
     expect(html).toContain('href="/us/courses?state=TX#course-prices"');
-    expect(html).toContain('href="/us/teams"');
+    expect(html).toContain('href="/us/teams?state=TX"');
     expect(html).not.toContain("Build a team plan");
   });
 

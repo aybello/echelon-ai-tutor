@@ -3,6 +3,8 @@ import { chromium, expect as browserExpect, type Browser, type Page } from "@pla
 import { build } from "esbuild";
 import { createRequire } from "node:module";
 import { readFile } from "node:fs/promises";
+// Load the server schema with the other test dependencies, before browser setup.
+import { appRouter } from "../../../server/routers";
 
 // Real React shell + pure helpers/CSS; auth, gates, telemetry and every RPC are
 // in-process synthetic fixtures. No application server, database or model runs.
@@ -87,11 +89,11 @@ const modules: Record<string, string> = {
 
 beforeAll(async () => {
   // Input parsing only; the real resolver is never called.
-  const { appRouter } = await import("../../../server/routers");
   const procedures = appRouter._def.procedures as unknown as Record<string, { _def: { inputs: { parse: (input: unknown) => unknown }[] } }>;
   chatSchema = procedures["tutor.chat"]._def.inputs[0];
   const result = await build({
     absWorkingDir: process.cwd(), bundle: true, write: false, format: "iife", jsx: "automatic", outfile: "fixture.js",
+    minifyWhitespace: true, minifyIdentifiers: true,
     loader: { ".woff": "dataurl", ".woff2": "dataurl", ".ttf": "dataurl" },
     define: { "process.env.NODE_ENV": '"test"' },
     stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
@@ -120,7 +122,7 @@ beforeAll(async () => {
 }, 30000);
 afterAll(async () => { await browser?.close(); });
 
-async function setup(phone: boolean, course = "class2-water", search = "") {
+async function setup(phone: boolean, course = "class2-water", search = "", mixed = false) {
   const context = await browser.newContext({ viewport: phone ? { width: 390, height: 844 } : { width: 1440, height: 900 }, isMobile: phone, hasTouch: phone, serviceWorkers: "block" });
   const page = await context.newPage();
   page.setDefaultTimeout(3500);
@@ -143,6 +145,10 @@ async function setup(phone: boolean, course = "class2-water", search = "") {
   await page.getByRole("button", { name: /Start Exam/ }).waitFor();
   const intro = await page.locator("body").innerText();
   await page.getByRole("button", { name: /Start Exam/ }).click();
+  if (mixed) {
+    await page.getByRole("button", { name: "Flag for review", exact: true }).click();
+    await page.locator(".mes-option-btn").first().click();
+  }
   await page.getByRole("button", { name: "Submit ✓", exact: true }).click();
   await page.getByRole("button", { name: "Review Answers", exact: true }).click();
   return { page, intro, async close() {
@@ -436,4 +442,51 @@ for (const phone of [false, true]) it(`preserves overlong inline mock draft and 
     expect(requests[1].messages.at(-1).content).toBe("y".repeat(2_000));
     expect(requests[1].messages.some((message: any) => message.content === long)).toBe(false);
   } finally { await fixture.close(); }
+});
+
+it("moves to the review, filters without losing a tutor draft, and returns to results", async () => {
+  const {page, close} = await setup(true);
+  try {
+    const heading = page.getByRole("heading", {name:"Question Review"});
+    await browserExpect(heading).toBeFocused();
+    await browserExpect(heading).toBeInViewport();
+    await page.getByRole("button",{name:"Skipped (2)"}).click();
+    await openTutor(page);
+    const followup = card(page).getByPlaceholder("Ask a follow-up question…");
+    await followup.fill("Synthetic draft");
+    await page.getByRole("button",{name:"Missed (0)"}).click();
+    await browserExpect(card(page)).toBeHidden();
+    await browserExpect(page.getByText("No questions in this filter.")).toBeVisible();
+    await page.getByRole("button",{name:"Skipped (2)"}).click();
+    await browserExpect(followup).toHaveValue("Synthetic draft");
+    await followup.focus();
+    await page.getByRole("button",{name:"Back to results",exact:true}).first().click();
+    const open = page.getByRole("button",{name:"Review Answers", exact:true});
+    await browserExpect(open).toBeFocused();
+    await browserExpect(open).toBeInViewport();
+    await open.click();
+    await browserExpect(page.getByRole("button",{name:"Skipped (2)"})).toHaveAttribute("aria-pressed","true");
+    await browserExpect(card(page)).toBeFocused();
+    await browserExpect(followup).toHaveValue("Synthetic draft");
+    expect(await tutorRequests(page)).toHaveLength(1);
+  } finally { await close(); }
+});
+
+it("keeps incorrect and flagged questions distinct from unanswered questions in a mixed review", async () => {
+  const {page, close} = await setup(false, "class2-water", "", true);
+  try {
+    await page.getByRole("button", {name:"Missed (1)"}).click();
+    await browserExpect(card(page)).toBeVisible();
+    await browserExpect(card(page,1059)).toBeHidden();
+    await page.getByRole("button", {name:"Skipped (1)"}).click();
+    await browserExpect(card(page)).toBeHidden();
+    await browserExpect(card(page,1059)).toBeVisible();
+    await page.getByRole("button", {name:"Flagged (1)"}).click();
+    await browserExpect(card(page)).toBeVisible();
+    await browserExpect(card(page,1059)).toBeHidden();
+    await page.getByRole("button", {name:"All (2)"}).click();
+    await browserExpect(card(page)).toBeVisible();
+    await browserExpect(card(page,1059)).toBeVisible();
+    expect(await page.evaluate(() => (window as any).requests.filter((r: any) => r.kind === "submit").length)).toBe(1);
+  } finally { await close(); }
 });

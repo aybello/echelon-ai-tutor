@@ -28,12 +28,12 @@ import { ALL_PRODUCTS as SHARED_PRODUCTS, PRODUCT_STUDY_PATHS, formatProductPric
 import { availablePricingSelection, buildPricingHref, courseProvinceHref, readPricingSelection, requestedPricingKey } from "@shared/funnelNavigation";
 import { isNovaScotiaCourseSupported, NOVA_SCOTIA_EXAM_GUIDANCE_URL, NOVA_SCOTIA_PREPARATION_NOTE } from "@shared/novaScotiaPreparation";
 import { readUSStudyContext } from "@shared/usStudyContext";
-import { getStateByCode, usLocalExamLabel } from "@shared/usExamRouting";
+import { getStateByCode, usCatalogueCourses, usLocalExamLabel } from "@shared/usExamRouting";
 import { sharedWpiCheckoutSelection, readIndividualCheckoutContext } from "@/lib/checkoutJurisdiction";
 import USCourseFit from "@/components/USCourseFit";
 import { usCatalogueProduct } from "@/lib/usCoursePass";
 import { resolveCourseKey } from "@shared/courseRegistry";
-import { hostnameFromAuthority, SITE_ORIGINS, siteForHostname } from "@shared/sitePolicy";
+import { hostnameFromAuthority, regionalDiscoverySearch, SITE_ORIGINS, siteForHostname } from "@shared/sitePolicy";
 import { getSubscriptionExamTypes, EXAM_LABELS } from "@/lib/examMeta";
 import { useProvince } from "@/hooks/useProvince";
 import {
@@ -1350,6 +1350,9 @@ export default function Pricing() {
   useUSExamSchedule(pricingState ? pricingState.code : undefined);
   const localGrade = (key: string) => pricingState && usLocalExamLabel(pricingState, resolveCourseKey(key));
   const invalidUSState = isUSPreparation && new URLSearchParams(searchString).has("state") && !usStudyContext.state;
+  const discovery = regionalDiscoverySearch("/pricing", searchString);
+  const teamsHref = isUSPreparation ? `/us/teams${discovery}` : "/teams";
+  const texas = usStudyContext.state?.code === "TX";
   // BC is a legacy WPI routing default, not a US learner's certifying authority.
   const provinceInfo = PROVINCES(tr).find(p => p.code === selectedProvince)!;
   const funnelAnalytics = trpc.funnelAnalytics.track.useMutation();
@@ -1425,6 +1428,9 @@ export default function Pricing() {
   const offeredInContext = (key: string) => {
     if (isUSPreparation) {
       const course = resolveCourseKey(key);
+      // Honour explicit links with the existing exam-fit warning, but do not
+      // promote a Texas-specific course in another state's general picker.
+      if (key === "us-texas-class-d-water" && pricingSearch.has("state") && !texas && pricingSelection.requestedProductKey !== key) return false;
       return course && usCatalogueProduct(course)?.key === key;
     }
     if (selectedProvince === "NS") return isNovaScotiaCourseSupported(key);
@@ -1433,6 +1439,13 @@ export default function Pricing() {
   };
   const liveIndividualProducts = INDIVIDUAL(tr).filter(product => liveProductKeys.has(product.key));
   const relevantIndividualProducts = liveIndividualProducts.filter(product => offeredInContext(product.key));
+  // Prioritize the finder’s exact matches without changing availability or
+  // selecting a different product on a learner's behalf.
+  if (pricingState) {
+    const stream = new URLSearchParams(discovery).get("stream") ?? undefined;
+    const matches = new Set(usCatalogueCourses(pricingState, stream).map(course => course.courseKey));
+    relevantIndividualProducts.sort((a, b) => Number(matches.has(b.key)) - Number(matches.has(a.key)));
+  }
   const visibleKeys = new Set(relevantIndividualProducts.map(product => product.key));
   const inventory = operatorInventory(commercialAvailability.isError ? undefined : commercialAvailability.data?.products.filter(product => visibleKeys.has(product.key)));
   const liveQuestionTotal = inventory.live ? inventory.questions : 0;
@@ -1559,11 +1572,12 @@ export default function Pricing() {
             <div className="province-wpi-note" style={{ maxWidth: 640, lineHeight: 1.6, textAlign: "left" }}>
               <strong>{usStudyContext.state ? tr(`Your state: ${usStudyContext.state.name}`, `Votre État : ${usStudyContext.state.name}`) : tr("No state selected", "Aucun État sélectionné")}</strong>
               {invalidUSState && <div role="alert">{tr("State not recognized. No state exam match is confirmed.", "État non reconnu. Aucune correspondance avec un examen de cet État n’est confirmée.")}</div>}
-              <div>{tr("Texas Class D Water is a separate state-specific course based on the public TCEQ topic scope. US Class I and shared WPI courses prepare you for standardized exam content, not for any one state's local rules. Confirm your local exam, stream, class, edition, and eligibility with your certifying authority before purchase. Choosing a state does not confirm that a course fits your exam.", "Texas Class D Water est un cours distinct propre à cet État, fondé sur les sujets d’examen publiés par la TCEQ. Les cours américains de classe I et les cours communs de WPI vous préparent au contenu des examens normalisés, et non aux règles locales d’un État en particulier. Avant l’achat, confirmez votre examen local, votre filière, votre classe, l’édition de l’examen et votre admissibilité auprès de votre organisme de certification. L’indication de votre État ne confirme pas que la préparation convient à votre examen.")}</div>
-              <div style={{ marginTop: 8 }}><strong>{tr("All US exam passes, including shared WPI courses, are billed in US dollars (USD).", "Tous les cours de préparation aux examens américains, y compris les cours WPI communs, sont facturés en dollars américains (USD).")}</strong></div>
-              <Link href={`/us/courses${usStudyContext.state ? `?state=${usStudyContext.state.code}` : ""}#course-prices`} style={{ display: "inline-block", marginTop: 10, color: "#BAE6FD" }}>
-                {tr("Browse state courses and prices →", "Voir les cours et les tarifs par État →")}
-              </Link>
+              <div style={{ marginBlock: 8 }}><strong>{tr("All US exam passes, including shared WPI courses, are billed in US dollars (USD).", "Tous les cours de préparation aux examens américains, y compris les cours WPI communs, sont facturés en dollars américains (USD).")}</strong></div>
+              <a href={`/us/courses${discovery}#course-prices`} style={{ display: "inline-block", marginBottom: 10, color: "#BAE6FD", textDecoration: "underline" }}>
+                {usStudyContext.state ? tr(`Browse ${usStudyContext.state.name} courses and prices →`, `Cours et tarifs pour cet État (${usStudyContext.state.name}) →`) : tr("Browse state courses and prices →", "Voir les cours et les tarifs par État →")}
+              </a>
+              {texas && <div>{tr("Texas Class D Water is a separate state-specific course based on the public TCEQ topic scope.", "Texas Class D Water est un cours distinct propre à cet État, fondé sur les sujets d’examen publiés par la TCEQ.")}</div>}
+              <div>{tr("US Class I and shared WPI courses prepare you for standardized exam content, not for any one state's local rules. Confirm your local exam, stream, class, edition, and eligibility with your certifying authority before purchase. Choosing a state does not confirm that a course fits your exam.", "Les cours américains de classe I et les cours communs de WPI couvrent le contenu des examens normalisés. Vérifiez votre examen, votre filière, votre classe, votre édition et votre admissibilité auprès de votre organisme de certification avant l’achat. La sélection d’un État ne confirme pas que la préparation convient à votre examen.")}</div>
             </div>
           </div>
         ) : (
@@ -1619,11 +1633,11 @@ export default function Pricing() {
               {tr("Looking for Canadian preparation?", "Vous cherchez une préparation aux examens canadiens?")}
             </a>
           ) : (
-            <a href={(siteForHostname(host)?.region === "CA" ? SITE_ORIGINS.US : "") + "/pricing?country=US&state=TX&product=us-texas-class-d-water"} style={{ color: "#BAE6FD" }}>
-              {tr("US preparation, including Texas Class D Water →", "Préparation aux examens américains, y compris Texas Class D Water →")}
+            <a href={(siteForHostname(host)?.region === "CA" ? SITE_ORIGINS.US : "") + "/us/courses"} referrerPolicy="no-referrer" style={{ color: "#BAE6FD" }}>
+              {tr("Find a US course by state →", "Trouver un cours américain par État →")}
             </a>
           )}
-          {isUSPreparation && <p>{tr("Texas is currently an individual Exam Pass only. It cannot be assigned through Teams.", "Le cours du Texas est offert uniquement à titre individuel. On ne peut pas l’attribuer par Teams.")} <Link href="/us/states" style={{ color: "#BAE6FD" }}>{tr("Check your state’s exam route", "Vérifiez le parcours d’examen de votre État")}</Link>.</p>}
+          {isUSPreparation && <p><Link href={`/us/states${discovery}`} style={{ color: "#BAE6FD" }}>{tr("Check your state’s exam route", "Vérifiez le parcours d’examen de votre État")}</Link> · <Link href={teamsHref} style={{ color: "#BAE6FD" }}>{tr("Check team availability", "Vérifier les offres pour les équipes")}</Link></p>}
         </div>
       </div>
 
@@ -1654,7 +1668,7 @@ export default function Pricing() {
               type="button"
               onClick={() => {
                 funnelAnalytics.mutate({ event: "buyer_path_selected", buyerType: "team", visitorId: getAnonymousAnalyticsId(), ...pricingAttribution });
-                window.location.href = isUSPreparation ? "/us/teams" : "/teams";
+                window.location.href = teamsHref;
               }}
               style={{ textAlign: "left", cursor: "pointer", fontFamily: "inherit", padding: 22, borderRadius: 16, background: buyerType === "team" ? "linear-gradient(135deg, #F0FDFA, #ECFEFF)" : "#fff", border: buyerType === "team" ? "2px solid #0D9488" : "1.5px solid #E2E8F0", boxShadow: buyerType === "team" ? "0 10px 24px rgba(13,148,136,0.12)" : "none" }}
             >
@@ -2147,7 +2161,7 @@ export default function Pricing() {
           {isUSPreparation ? tr("Check US team training options by state and certification stream. Managers can assign courses and review operator progress.", "Consultez les options de formation par État et par volet de certification. Les gestionnaires peuvent attribuer des cours et suivre les progrès des opérateurs.") : tr("Individual Exam Passes provide 12 months of course-specific access. Teams Flex, Teams 6-Month and Teams Annual options are available for organizations that need named operator licences.", "Les accès individuels à l’examen donnent accès à un cours précis pendant 12 mois. Les options Teams Flex, Équipes 6 mois et Teams Annual sont offertes aux organisations qui ont besoin de licences nominatives pour leurs opérateurs.")}
         </p>
         <a
-          href={isUSPreparation ? "/us/teams" : "/teams"}
+          href={teamsHref}
           className="pricing-team-cta"
           style={{
             marginTop: 8,

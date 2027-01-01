@@ -31,8 +31,8 @@ export default function PurchaseSuccess() {
 export function PurchaseConfirmation({ isCurrent }: BillingLifetime) {
   const tr = useT();
   usePageMeta({
-    title: tr("Purchase Successful", "Achat réussi"),
-    description: tr("Your purchase was successful. Thank you for choosing Echelon Institute.", "Votre achat a été effectué avec succès. Merci d’avoir choisi Echelon Institute."),
+    title: tr("Purchase confirmation", "Confirmation de l’achat"),
+    description: tr("Check your payment and course access.", "Vérifiez votre paiement et votre accès aux cours."),
     noindex: true
   });
 
@@ -123,7 +123,7 @@ export function PurchaseConfirmation({ isCurrent }: BillingLifetime) {
   }, [fulfillmentPending, fulfillmentAttempts, sessionId, verificationFailed, verifySession.isPending]);
 
   const retryVerification = () => {
-    if (!sessionId || verifySession.isPending) return;
+    if (!sessionId || verifySession.isPending || !isCurrent()) return;
     setFulfillmentAttempts(0);
     setVerificationFailed(false);
     verifySession.mutate({ sessionId });
@@ -134,6 +134,17 @@ export function PurchaseConfirmation({ isCurrent }: BillingLifetime) {
       style={{ padding: "10px 20px", borderRadius: 8, border: "none", background: "#1D4ED8", color: "#fff", fontSize: 14, fontWeight: 700, cursor: verifySession.isPending ? "wait" : "pointer", fontFamily: "inherit" }}>
       {verifySession.isPending ? tr("Checking access…", "Vérification de vos accès…") : tr("Check access again", "Vérifier de nouveau vos accès")}
     </button>
+  );
+  const recovery = (
+    <div className="my-4 flex flex-col items-center gap-2">
+      {sessionId && retryButton}
+      <Link className="inline-flex min-h-11 items-center font-semibold text-blue-700 underline" href="/account?billing=personal">
+        {tr("My purchases and receipts", "Mes achats et mes reçus")}
+      </Link>
+      <a className="inline-flex min-h-11 items-center text-sm text-blue-700 underline" href="mailto:abello@echeloninstitute.ca">
+        {tr("Contact support", "Contacter le soutien")}
+      </a>
+    </div>
   );
   const showCurrent = !requiresSignIn && purchaseCurrent === true;
   const purchasedCourse = verified && (requiresSignIn || showCurrent)
@@ -187,8 +198,7 @@ export function PurchaseConfirmation({ isCurrent }: BillingLifetime) {
             <p style={{ color: "#5B6B82", fontSize: 14, lineHeight: 1.6, marginBottom: 20 }}>
               {tr("We could not verify your payment right now. If Stripe charged your card, do not purchase again. Check again or contact us for help.", "Nous n’avons pas pu vérifier votre paiement pour le moment. Si Stripe a débité votre carte, ne refaites pas l’achat. Relancez la vérification ou contactez-nous pour obtenir de l’aide.")}
             </p>
-            {sessionId && retryButton}
-            <p><a href="mailto:abello@echeloninstitute.ca">{tr("Contact support", "Contacter le soutien")}</a></p>
+            {recovery}
           </>
         ) : (
           <>
@@ -212,7 +222,7 @@ export function PurchaseConfirmation({ isCurrent }: BillingLifetime) {
             </h1>
             <p role="status" aria-live="polite" style={{ color: "#5B6B82", fontSize: 14, lineHeight: 1.6, margin: "0 0 8px" }}>
               {fulfillmentPending ? (
-                <>Your payment is confirmed. You do not need to purchase again. {verifySession.isPending
+                <>{tr("Your payment is confirmed. You do not need to purchase again.", "Votre paiement est confirmé. Vous n’avez pas besoin de payer de nouveau.")}{" "}{verifySession.isPending
                   ? tr("Checking whether your course access is ready…", "Vérification de la disponibilité de votre accès au cours…")
                   : waitingForRetry
                     ? tr("Your course access is not confirmed yet. Automatic checks have paused. Check again below, or contact support if access is still unavailable.", "Votre accès au cours n’est pas encore confirmé. Les vérifications automatiques sont en pause. Relancez la vérification ci-dessous ou contactez le soutien si l’accès est toujours indisponible.")
@@ -228,7 +238,7 @@ export function PurchaseConfirmation({ isCurrent }: BillingLifetime) {
                 </>
               )}
             </p>
-            {fulfillmentPending && waitingForRetry && <div style={{ margin: "16px 0" }}>{retryButton}</div>}
+            {fulfillmentPending && recovery}
 
             {requiresSignIn && !fulfillmentPending && <p style={{ color: "#334155", fontSize: 14 }}>
               {tr("Sign in with the email used at checkout and verify the six-digit inbox code to check current access. No payment is needed to check access.", "Connectez-vous avec l’adresse courriel utilisée lors du paiement et validez le code à six chiffres reçu par courriel pour vérifier vos accès actuels. Aucun paiement n’est requis pour vérifier vos accès.")}
@@ -351,6 +361,7 @@ export function PurchaseConfirmation({ isCurrent }: BillingLifetime) {
               </div>
             ))}
 
+            {!fulfillmentPending && <>
             <div style={{ fontSize: 12, color: "#475569", lineHeight: 1.6 }}>
               {tr("Questions? Email", "Des questions ? Écrivez à")}{" "}
               <a href="mailto:abello@echeloninstitute.ca" style={{ color: "#1D4ED8" }}>
@@ -358,7 +369,7 @@ export function PurchaseConfirmation({ isCurrent }: BillingLifetime) {
               </a>
             </div>
 
-            <div style={{ marginTop: 24, display: "flex", gap: 12, justifyContent: "center" }}>
+            <div style={{ marginTop: 24, display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center" }}>
               {!fulfillmentPending && purchasedCourse && !wastewater && (
                 <Link href={purchasedCourse.activationPath}>
                   <button
@@ -407,6 +418,7 @@ export function PurchaseConfirmation({ isCurrent }: BillingLifetime) {
                 </button>
               </Link>
             </div>
+            </>}
           </>
         )}
       </div>

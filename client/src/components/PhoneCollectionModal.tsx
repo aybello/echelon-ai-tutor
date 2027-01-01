@@ -1,10 +1,24 @@
 /**
  * PhoneCollectionModal — mandatory phone number collection.
- * Shown to any authenticated user whose `phone` field is null.
+ * Shown outside candidate assessments when an authenticated account lacks a phone number.
  * Cannot be dismissed — the user must submit a valid phone number to proceed.
  */
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
+
+import { useRoute } from "wouter";
+import { useAuth } from "@/_core/hooks/useAuth";
+
+// Recruitment uses the verified invitation identity. An unrelated account
+// prompt must never cover a running exam, including a resumed invitation.
+// The normal account requirement returns as soon as the candidate leaves.
+export function PhoneGate() {
+  const [candidate] = useRoute("/recruitment/:assignmentId");
+  const { user, loading } = useAuth();
+  const utils = trpc.useUtils();
+  if (candidate || loading || !user || user.phone) return null;
+  return <PhoneCollectionModal onComplete={() => utils.auth.me.invalidate()} />;
+}
 
 interface Props {
   onComplete: () => void;

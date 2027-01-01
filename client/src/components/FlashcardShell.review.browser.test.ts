@@ -181,3 +181,22 @@ it.each(["class1-water", "us-class1-water"])("holds %s ratings for the verified 
     await page.close();
   }
 });
+
+it("announces card position under one deck heading without exposing the answer before a flip", async () => {
+  const page = await openDeck("class1-water", 390);
+  try {
+    const heading = page.getByRole("heading", {level:1, name:"Flashcards: Study"});
+    await browserExpect(heading).toBeVisible();
+    await browserExpect(page.getByRole("heading",{level:1})).toHaveCount(1);
+    const current = page.locator(".fc-progress-row [aria-live=polite]");
+    await browserExpect(current).toHaveText("Card 1 of 3");
+    const card = page.getByTestId("flashcard-study-card");
+    await browserExpect(card).toHaveAccessibleDescription(/Question/);
+    await browserExpect(card).not.toHaveAccessibleDescription(/Test explanation/);
+    await card.press("Enter");
+    await browserExpect(card).toHaveAccessibleDescription(/Test explanation/);
+    await page.getByRole("button", {name:"Got It!",exact:true}).press("Enter");
+    await browserExpect(current).toHaveText("Card 2 of 3");
+    await browserExpect(card).not.toHaveAccessibleDescription(/Test explanation/);
+  } finally { await page.close(); }
+});

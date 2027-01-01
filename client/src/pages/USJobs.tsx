@@ -1,3 +1,4 @@
+import { jobsEntry, useJobsReturn } from "@/hooks/useJobsReturn";
 import USJobRequirements from "@/components/USJobRequirements";
 import { usJobExamReference } from "@/lib/usJobRequirements";
 import { useState } from "react";
@@ -36,11 +37,20 @@ export default function USJobs() {
   const query = new URLSearchParams(useSearch());
   const state = query.getAll("state").length === 1 ? usStateIdentity(query.get("state")) : undefined;
   const stream = query.getAll("stream").length === 1 ? US_STREAMS.find(s => s.key === query.get("stream")) : undefined;
-  const [text, setText] = useState("");
-  const [limit, setLimit] = useState(pageSize);
+  const region = directoryPath(state?.code ?? "", stream?.key ?? "");
+  const [saved] = useState(() => {
+    const entry = jobsEntry("US");
+    return entry?.region === region ? entry : undefined;
+  });
+  const [text, setText] = useState(saved?.search.keyword ?? "");
+  const [limit, setLimit] = useState((saved?.page ?? 1) * pageSize);
   const { data, isLoading, isError, refetch, isFetching } = trpc.jobs.usOpenings.useQuery(undefined, {
     retry: false, staleTime: 60_000, refetchInterval: 5 * 60_000,
   });
+
+  useJobsReturn(saved, {
+    board: "US", region, page: limit / pageSize, search: { keyword: text, location: "" },
+  }, !!data && !isError);
 
   const keywords = text.trim().toLowerCase().split(/\s+/);
   const matches = isError ? [] : (data?.jobs ?? []).filter(job => {
@@ -60,7 +70,7 @@ export default function USJobs() {
   };
 
   // Only the public state and stream reach external boards. The text field
-  // filters these listings locally, without adding a search to browser history.
+  // filters these listings locally, without adding search text to the URL.
   const role = stream ? terms[stream.key] : "water operator";
   const gov = new URLSearchParams({ keyword: role });
   const indeed = new URLSearchParams({ q: role });
@@ -144,7 +154,7 @@ export default function USJobs() {
                       <span className="usj-posted"><CalendarDays size={15} aria-hidden="true" />
                         <time dateTime={job.posted}>Posted {displayDate(job.posted)}</time></span>
                     </div>
-                    <h3><a href={job.href} target="_blank" rel="noopener noreferrer">
+                    <h3><a data-job-focus={job.id} href={job.href} target="_blank" rel="noopener noreferrer">
                       {job.title}<ArrowUpRight size={20} aria-hidden="true" />
                     </a></h3>
                     <div className="usj-meta">

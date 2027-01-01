@@ -1,5 +1,5 @@
 import { getAllCourses, resolveCourseKey, wastewaterStreamForProduct, type CourseEntry } from "@shared/courseRegistry";
-import { courseProvinceHref, funnelProvince } from "@shared/funnelNavigation";
+import { courseProvinceHref, dashboardExamResult, funnelProvince } from "@shared/funnelNavigation";
 import { readUSStudyContext, usCatalogueHref, withUSStudyContext } from "@shared/usStudyContext";
 import { usCourseHref } from "@shared/usExamRouting";
 import { mockStudyState, regionalMockState } from "@shared/usMockFormat";
@@ -132,7 +132,7 @@ export function getCourseWorkspaceTabs(course: CourseEntry): CourseWorkspaceTab[
 
   tabs.push(
     { label: "AI Tutor", href: `${course.quizPath}?panel=tutor`, kind: "tutor" },
-    { label: "Progress", href: `/dashboard?course=${encodeURIComponent(course.courseKey)}`, kind: "progress" },
+    { label: "Progress", href: `/dashboard?course=${encodeURIComponent(course.courseKey)}&view=progress`, kind: "progress" },
   );
 
   return tabs;
@@ -164,6 +164,6 @@ export function getActiveWorkspaceTab(path: string, course: CourseEntry, search?
   if (course.flashcardPath && current === cleanPath(course.flashcardPath)) return "flashcards";
   if (course.formulaPath && current === cleanPath(course.formulaPath)) return "formulas";
   if (current === courseGamesPath(course)) return "games";
-  if (current === "/dashboard") return "progress";
+  if (current === "/dashboard" && ((params.getAll("view").length === 1 && params.get("view") === "progress") || dashboardExamResult(params))) return "progress";
   return null;
 }

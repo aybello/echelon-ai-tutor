@@ -460,6 +460,18 @@ for (const course of ["class3-water-dist", "qc-opa"]) {
           page.getByRole("link", {name:detour === "hub" ? "All study guides" : "Echelon Command",exact:true}).click(),
         ]);
         expect(Object.fromEntries(new URL(page.url()).searchParams)).toEqual({course});
+        // The hub now stays in the same document. Clicking All study guides
+        // starts the first recorder, which must finish before the return visit.
+        let previousSession: string | undefined;
+        if (detour === "hub") {
+          await expect.poll(async () => (await calls(page)).filter(c => c.path === "training.complete").length).toBe(1);
+          const training = (await calls(page)).filter(c => c.path.startsWith("training."));
+          const starts = training.filter(c => c.path === "training.start");
+          expect(starts).toHaveLength(1);
+          expect(starts[0].input).toMatchObject({courseKey:course,activityType:"process_guide",sessionKey:expect.any(String)});
+          previousSession = starts[0].input.sessionKey;
+          expect(training.every(c => c.owner === "A" && c.input.sessionKey === previousSession)).toBe(true);
+        }
         const link = page.getByRole("link", {name:/^Explore the 3D process lab/});
         const href = await link.getAttribute("href");
         expect(href).toContain(`course=${course}`);
@@ -490,8 +502,13 @@ for (const course of ["class3-water-dist", "qc-opa"]) {
           await returned.locator(".pl-stages").getByRole("button", {name:unit}).click();
         }
         await returned.getByRole("button", {name:"Select part",exact:true}).click();
-        await expect.poll(async () => (await calls(returned)).filter(c => c.path === "training.start").length).toBe(1);
-        expect((await calls(returned)).find(c => c.path === "training.start").input).toMatchObject({courseKey:course,activityType:"process_guide"});
+        const starts = async () => (await calls(returned)).filter(c => c.path === "training.start");
+        const expectedStarts = detour === "hub" ? 2 : 1;
+        await expect.poll(async () => (await starts()).length).toBe(expectedStarts);
+        const fresh = (await starts())[expectedStarts - 1];
+        expect(fresh.owner).toBe("A");
+        expect(fresh.input).toMatchObject({courseKey:course,activityType:"process_guide",sessionKey:expect.any(String)});
+        expect(fresh.input.sessionKey).not.toBe(previousSession);
         if (course === "qc-opa") {
           expect(await returned.getByRole("button", {name:"Ask AI Tutor",exact:true}).count()).toBe(0);
           expect(await returned.getByText("Use your course for French tutoring.", {exact:true}).count()).toBe(1);
