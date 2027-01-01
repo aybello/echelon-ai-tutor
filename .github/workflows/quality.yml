@@ -147,7 +147,7 @@ jobs:
         run: >-
           env -i PATH="$PATH" HOME=/tmp NODE_ENV=test CI=1
           ECHELON_TEST_DATABASE=I_UNDERSTAND_THIS_IS_A_DISPOSABLE_LOCAL_DATABASE
-          node --require ./scripts/test-safety.cjs --test scripts/electrician-309a-release.test.mjs
+          node --require ./scripts/test-safety.cjs --test scripts/electrician-309a-release.test.mjs scripts/tx-journeyman-electrician-release.test.mjs
       - name: Validate the complete governed 309A content package
         run: |
           pnpm 309a:validate:full

@@ -64,6 +64,9 @@ export const COMMERCIAL_RELEASE_PRODUCT_KEYS = [
   "us-class1-water-dist",
   // Texas Class D, released after governed content review and activation.
   "us-texas-class-d-water",
+  // Texas Journeyman Electrician, sold to individuals only. Checkout opens once its
+  // practice bank is visible and meets the minimum below.
+  "tx-journeyman-electrician",
   "qc-opa",
   "qc-ord",
   "qc-ost",

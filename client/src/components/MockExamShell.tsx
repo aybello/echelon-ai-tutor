@@ -6,7 +6,10 @@ import { usesStateMockAccess } from "@shared/stateMockAccess";
 import "./MockExamShell.css";
 import { californiaRule, michiganPoints, mockItemPoints, technicianPoints, municipalMock, municipalSelection, type MunicipalGrade } from "@shared/municipalMock";
 import MunicipalMockPicker from "./MunicipalMockPicker";
+import StepSolution from "./StepSolution";
+import { isElectricianCourse } from "@shared/electricianCourses";
 import "./MockExamScoring.css";
+import "./MockReviewSteps.css";
 // MockExamShell — unified mock exam UI shared by all Ontario and WPI exam pages.
 // Full feature parity: ScoreHistory, usePageMeta, stats grid, weakest-first module sort,
 // timer colour changes, province selector, report modal, flag/review system.
@@ -241,6 +244,8 @@ export interface ExamQuestion {
   correct?: number;
   scored?: boolean;
   explanation?: string;
+  /** Worked steps of a calculation. Like the explanation, present only after scoring. */
+  steps?: { l: string; c: string }[];
   diagramId?: string | null;
   diagramAlt?: string | null;
 }
@@ -287,7 +292,7 @@ export interface StreamOption {
 }
 
 export type ExamProductKey =
-  | "class1" | "wqa" | "oit" | "oit-ww" | "electrician-309a"
+  | "class1" | "wqa" | "oit" | "oit-ww" | "electrician-309a" | "tx-journeyman-electrician"
   | "class1-water" | "class1-ww" | "class2-water" | "class2-ww"
   | "class3-water" | "class3-ww" | "class4-water" | "class4-ww"
   | "wpi-class1-water" | "wpi-class2-water" | "wpi-class3-water" | "wpi-class4-water"
@@ -437,12 +442,13 @@ export default function MockExamShell(config: MockExamConfig) {
   const extraGrade = params.has("grade") && !municipalGrade &&
     (params.getAll("country").includes("US") || /^\/us[/-]/.test(config.currentPath) ||
       params.getAll("grade").some(value => value.startsWith("OH-")));
+  const choiceRequired = municipalMock(config.productKey)?.choiceRequired;
   if (municipalGrade === "invalid" || extraGrade || (municipalGrade && params.getAll("mode").includes("extended"))) {
     return <main className="mx-auto max-w-xl p-6">
-      <h1 className="text-xl font-bold">Check your {config.stream === "wastewater" ? "wastewater" : "water"} exam selection</h1>
-      <p className="my-4">This link has a conflicting state or grade. Your saved exams are still available.</p>
+      <h1 className="text-xl font-bold">Check your {isElectricianCourse(config.productKey) ? "" : config.stream === "wastewater" ? "wastewater " : "water "}exam selection</h1>
+      <p className="my-4">This link has a conflicting state or {choiceRequired ? "exam part" : "grade"}. Your saved exams are still available.</p>
       <Link className="underline" href={withUSStudyContext(config.currentPath, config.productKey, extraGrade ? search : "")}>
-        {extraGrade ? "Return to the course exam" : "Choose a grade"}
+        {extraGrade ? "Return to the course exam" : choiceRequired ? "Choose a part" : "Choose a grade"}
       </Link>
     </main>;
   }
@@ -757,8 +763,8 @@ function MockExamWorkspace({
       setQuestions(previous => previous.map(question => {
         const review = reviewByQuestion.get(question.id);
         return !review || review.correctIndex == null
-          ? { ...question, scored: review?.scored, correct: undefined, explanation: undefined }
-          : { ...question, scored: review.scored, correct: review.correctIndex, explanation: review.explanation ?? undefined };
+          ? { ...question, scored: review?.scored, correct: undefined, explanation: undefined, steps: undefined }
+          : { ...question, scored: review.scored, correct: review.correctIndex, explanation: review.explanation ?? undefined, steps: review.steps ?? undefined };
       }));
       setScoredResult({
         ...result,
@@ -1489,7 +1495,7 @@ function MockExamWorkspace({
                     : freeQuestionLimit !== undefined && accessData?.hasAccess === false && !hasPaidAccess
                       ? t("mock.intro.statQuestionsFree", { free: freeQuestionLimit, count: EXAM_QUESTIONS })
                       : t("mock.intro.statQuestionsValue", { count: EXAM_QUESTIONS }) },
-                  { icon: "⏱️", label: t("mock.intro.statTimeLimit"), value: california ? `${Math.floor(EXAM_DURATION / 3600)} h${EXAM_DURATION % 3600 ? " " + EXAM_DURATION % 3600 / 60 + " min" : ""}`
+                  { icon: "⏱️", label: t("mock.intro.statTimeLimit"), value: california || municipal?.choiceRequired ? `${Math.floor(EXAM_DURATION / 3600)} h${EXAM_DURATION % 3600 ? " " + EXAM_DURATION % 3600 / 60 + " min" : ""}`
                     : t(EXAM_DURATION >= 7200 ? "mock.intro.statHours" : "mock.intro.statHour", { count: examHours(EXAM_DURATION) }) },
                   { icon: "🎯", label: practiceScoring || mockStudyState(search) || canonicalCourse?.examFamily === "us-state" ? "Practice target" : t("mock.intro.statPassMark"), value: california ? `${california.minimum}/${california.points} + ${california.mathMinimum}/${california.mathCount} math` : weighted ? "70/100 points"
                     : `${Math.round(passThreshold * 100)}% (${Math.ceil(Math.round(passThreshold * 100) * scoredQuestions / 100)}/${scoredQuestions})` },
@@ -1626,7 +1632,7 @@ function MockExamWorkspace({
               })}
             </div>
             {practiceScoring && !previewSession && <p>{practiceScoring}</p>}
-            {scoredResult && questions.length > scoredResult.total && <p>{t("mock.results.unscoredExcluded", { count: questions.length - scoredResult.total })}</p>}
+            {scoredResult && questions.length > scoredResult.total && <p style={{ margin: "0 0 16px" }}>{t("mock.results.unscoredExcluded", { count: questions.length - scoredResult.total })}</p>}
             <div className="mes-results-hero-btns" style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
               <button
                 disabled={startMock.isPending || saveStatus === "saving" || (saveStatus === "error" && !saveError.includes("expired"))}
@@ -1681,7 +1687,7 @@ function MockExamWorkspace({
           </div>
 
           {/* Score history */}
-          {!legacyAnonymousSession && <ScoreHistory sessionId={sessionId} examType={scoreExamType ?? productKey} stream={stream} />}
+          {!legacyAnonymousSession && <ScoreHistory sessionId={sessionId} examType={scoreExamType ?? productKey} stream={stream} municipalGrade={municipalGrade} />}
 
           {/* Module breakdown — weakest first */}
           <div style={{ background: "#fff", borderRadius: 16, padding: "24px", marginBottom: 24, boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
@@ -1754,6 +1760,7 @@ function MockExamWorkspace({
                       }} style={{ fontSize: 12, color: "#5B6B82", lineHeight: 1.5, marginBottom: 4 }}>
                         <summary style={{ cursor: "pointer", fontWeight: 600 }}>{t("mock.review.showExplanation")}</summary>
                         <div style={{ whiteSpace: "pre-line" }}>{q.explanation}</div>
+                        {!!q.steps?.length && <div className="mes-review-steps"><StepSolution steps={q.steps} locale={locale} /></div>}
                       </details>
                     )}
                     {(!isCorrect || wasSkipped) && (

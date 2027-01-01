@@ -55,6 +55,28 @@ export const TRADES: readonly Trade[] = [
   },
 ];
 
+/** The trades with a US course. Same rules as above. The US site is in English, so the French words are only a fallback. */
+export const US_TRADES: readonly Trade[] = [
+  {
+    id: "water",
+    name: { en: "Water & wastewater", fr: "Eau potable et eaux usées" },
+    detail: { en: "Find an operator course below", fr: "Choisissez un cours ci-dessous" },
+    start: "/#find-course",
+    links: [],
+  },
+  {
+    id: "electrician",
+    name: { en: "Electrician", fr: "Électricien" },
+    detail: { en: "Texas · Journeyman", fr: "Texas · Compagnon (anglais)" },
+    start: "/courses/tx-journeyman-electrician",
+    links: [
+      { label: { en: "Texas Journeyman Electrician", fr: "Électricien compagnon du Texas" }, detail: { en: "Exam facts, price and what is included", fr: "Examen, prix et contenu (en anglais)" }, href: "/courses/tx-journeyman-electrician" },
+      { label: { en: "Practice free", fr: "Exercices gratuits" }, detail: { en: "15 questions with no account", fr: "15 questions sans compte (en anglais)" }, href: "/us/texas-electrician" },
+      { label: { en: "Electrician formula sheet", fr: "Formules pour électriciens" }, detail: { en: "Free, with worked examples", fr: "Gratuit, avec exemples (en anglais)" }, href: "/us/texas-electrician-formulas" },
+    ],
+  },
+];
+
 /**
  * Every exam track belongs to one trade. This is the only place that says which,
  * so a new track does not compile until someone decides. Province and class
@@ -89,14 +111,33 @@ export function isWaterCourse(course?: Pick<CourseEntry, "track"> | null): boole
   return !!course && tradeOf(course) === "water";
 }
 
+function courseForPage(page: string): CourseEntry | undefined {
+  const courseKey = /^\/courses\/([a-z0-9-]+)(?:\/|$)/.exec(page)?.[1];
+  if (courseKey) return resolveCourseKey(courseKey);
+  return getAllCourses().find(entry =>
+    [entry.quizPath, entry.mockExamPath, entry.flashcardPath, entry.formulaPath].includes(page) || page === `${entry.quizPath}-games`);
+}
+
+const pageOf = (path: string) => path.split(/[?#]/)[0].replace(/\/$/, "") || "/";
+
 /** The trade a page belongs to, from its address. A page about no single course has none. */
 export function tradeForPath(path: string): TradeId | undefined {
-  const page = path.split(/[?#]/)[0].replace(/\/$/, "") || "/";
+  const page = pageOf(path);
   const start = TRADES.find(trade => trade.start === page);
   if (start) return start.id;
-  const courseKey = /^\/courses\/([a-z0-9-]+)(?:\/|$)/.exec(page)?.[1];
-  if (courseKey) return tradeForCourse(courseKey);
-  const course = getAllCourses().find(entry =>
-    [entry.quizPath, entry.mockExamPath, entry.flashcardPath, entry.formulaPath].includes(page) || page === `${entry.quizPath}-games`);
+  const course = courseForPage(page);
   return course && tradeOf(course);
+}
+
+/**
+ * The menu and footer for a page of another trade, in the country it belongs to.
+ * Water pages have none, because they keep the site's full menus.
+ */
+export function tradeMenuForPath(path: string): { trade: Trade; us: boolean } | undefined {
+  const id = tradeForPath(path);
+  if (!id || id === "water") return undefined;
+  const family = courseForPage(pageOf(path))?.examFamily;
+  const us = family === "us-state" || family === "us-wpi";
+  const trade = (us ? US_TRADES : TRADES).find(item => item.id === id);
+  return trade && { trade, us };
 }

@@ -151,3 +151,9 @@ electrician309aCards.json
 *309[Aa]*.tar
 *309[Aa]*.tgz
 *309[Aa]*.gz
+# The same holds for the Texas Journeyman Electrician package.
+tx-journeyman-electrician-private/
+mock-255.json
+cards-180.json
+texas-electrician*.zip
+tx-journeyman-electrician*.zip

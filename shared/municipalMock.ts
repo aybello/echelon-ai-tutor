@@ -1,5 +1,6 @@
 import { texasCourses } from "./texasPractice";
 import { illinoisGrades } from "./illinoisMock";
+import { TEXAS_ELECTRICIAN, TEXAS_ELECTRICIAN_PART_KEYS, TEXAS_ELECTRICIAN_PARTS } from "./texasElectricianBlueprint";
 import { californiaOral, utahTreatmentGrades, utahTreatmentTargets } from "./dedicatedWater";
 
 // Public settings for the existing state-specific mock routes. Oral and written
@@ -8,7 +9,7 @@ export const ncGrades = ["A-Surface", "B-Surface", "C-Surface", "A-Well", "B-Wel
 export const ohioGrades = ["OH-A", "OH-I", "OH-II", "OH-III"] as const;
 export const indianaGrades = ["IN-I", "IN-II", "IN-III", "IN-IV"] as const;
 export const vermontGrades = ["VT-I", "VT-II", "VT-III", "VT-IV"] as const;
-export const municipalGrades = ["D", "I-SP", "C", "I", "II", "III", "IV", "V", "WS3", ...ncGrades, ...ohioGrades, ...indianaGrades, ...utahTreatmentGrades, ...illinoisGrades, ...vermontGrades, "TX-MIX"] as const;
+export const municipalGrades = ["D", "I-SP", "C", "I", "II", "III", "IV", "V", "WS3", ...ncGrades, ...ohioGrades, ...indianaGrades, ...utahTreatmentGrades, ...illinoisGrades, ...vermontGrades, "TX-MIX", "TX-NEC", "TX-CALC"] as const;
 export type MunicipalGrade = typeof municipalGrades[number];
 export type GradeChoice = MunicipalGrade | "A" | "B" | "T5";
 type Choice = { label: string; description: string } & (
@@ -19,6 +20,8 @@ type Choice = { label: string; description: string } & (
 );
 export type MunicipalProfile = {
   code: string; state: string; standard: string; standardDescription?: string; choices: readonly Choice[];
+  /** The course has no general form. Every mock is one of the choices. */
+  choiceRequired?: true;
 };
 const general = "General practice · 100 questions";
 // California State Water Board WWTP examination information, Grades I–V.
@@ -85,6 +88,15 @@ function dedicatedCalifornia(grade: "I" | "IV" | "V"): [string, MunicipalProfile
 }
 
 const profiles = new Map<string, MunicipalProfile>([
+  // PSI gives the exam in two parts, each with its own clock and its own pass mark.
+  [TEXAS_ELECTRICIAN.courseKey, {
+    code: "TX", state: "Texas", standard: "Choose a part", choiceRequired: true,
+    choices: TEXAS_ELECTRICIAN_PART_KEYS.map(key => {
+      const part = TEXAS_ELECTRICIAN_PARTS[key];
+      return { grade: part.grade, label: part.name, count: part.questions, scoredCount: part.scored, hours: part.minutes / 60,
+        description: `${part.questions} questions in ${part.minutes} minutes. ${part.scored} of them are scored, and you need ${TEXAS_ELECTRICIAN.passMarkPercent}%.` };
+    }),
+  }],
   dedicatedCalifornia("I"), dedicatedCalifornia("IV"), dedicatedCalifornia("V"),
   ["ca-water-treatment-t5", {
     code: "CA", state: "California", standard: "General practice · 100 multiple-choice questions",

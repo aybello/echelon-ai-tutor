@@ -29,6 +29,7 @@ export function getCourseInteractiveHref(courseKey: string | undefined, search: 
 const DEDICATED_GAMES_PATHS: Readonly<Record<string, string>> = {
   "limited-surface-water": "/limited-surface-water-games",
   "electrician-309a": "/electrician-309a-games",
+  "tx-journeyman-electrician": "/us/texas-electrician-games",
 };
 
 /** Separate generated bank drills from the published interactive catalogue. */

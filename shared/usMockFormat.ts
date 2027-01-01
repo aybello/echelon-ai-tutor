@@ -51,7 +51,8 @@ export function regionalMockState(courseKey: string, state?: string, now?: Date)
 }
 
 function scoredOnly(count: number, hours = 3, passThreshold = 0.7): USMockFormat {
-  return { count, scoredCount: count, duration: hours * hour, passThreshold };
+  // Whole seconds, so 110 minutes written as hours stays exact.
+  return { count, scoredCount: count, duration: Math.round(hours * hour), passThreshold };
 }
 
 /** Overrides for full mocks only. Practice sets, preview limits and access stay course-owned. */

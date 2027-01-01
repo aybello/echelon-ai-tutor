@@ -6,6 +6,8 @@ import { publicProcedure, router } from "../_core/trpc";
 import { resolveAccessForRequest } from "../_core/accessService";
 import { assertLearnerStateAllowed } from "../_core/assessmentOnlySession";
 import { ELECTRICIAN_309A_CARD_COUNT, electrician309aCards } from "../electrician309aCards";
+import { TEXAS_ELECTRICIAN_CARD_COUNT, texasElectricianCards } from "../texasElectrician";
+import { ELECTRICIAN_COURSE_KEYS, isElectricianCourse } from "../../shared/electricianCourses";
 import { getDb } from "../db";
 import { learnerVisibleQuestionFilter } from "../questionGovernance";
 import { QUEBEC_STUDY_BANKS } from "../../shared/quebecStudyBanks";
@@ -32,15 +34,20 @@ const updateInput = courseInput.extend({
     .max(1000),
   totalCards: z.number().int().min(0).max(20000),
 });
-const WRITTEN_DECK = "electrician-309a";
+/** Each electrician course has a deck of written cards, kept apart from its practice questions. */
+const WRITTEN_DECKS = {
+  "electrician-309a": { idPrefix: "309A-F-", count: ELECTRICIAN_309A_CARD_COUNT, load: electrician309aCards },
+  "tx-journeyman-electrician": { idPrefix: "TXE-F-", count: TEXAS_ELECTRICIAN_CARD_COUNT, load: texasElectricianCards },
+} as const;
 /**
  * Cards marked known in the retired 309A deck were saved as plain question
  * numbers. They stay stored, but only the written deck's text IDs are counted.
  */
 function inCurrentDeck(examType: string, saved: { knownIds: string[]; totalCards: number }) {
-  if (examType !== WRITTEN_DECK) return saved;
-  const knownIds = saved.knownIds.filter(id => id.startsWith("309A-F-"));
-  return { knownIds, totalCards: Math.max(knownIds.length, ELECTRICIAN_309A_CARD_COUNT) };
+  if (!isElectricianCourse(examType)) return saved;
+  const deck = WRITTEN_DECKS[examType];
+  const knownIds = saved.knownIds.filter(id => id.startsWith(deck.idPrefix));
+  return { knownIds, totalCards: Math.max(knownIds.length, deck.count) };
 }
 
 function parseIds(raw: string): string[] {
@@ -73,19 +80,22 @@ async function database() {
     });
   return db;
 }
+/** What every written deck has. A deck may add its own label, such as a task or a code section. */
+type WrittenCard = { id: string; module: string; front: string; back: string; task?: string; section?: string };
+
 export const flashcardRouter = router({
   /**
-   * The written 309A flashcards, for pass holders only. They are kept on the
+   * The written flashcards of an electrician course, for pass holders only. They are kept on the
    * server because a deck bundled with the page could be read without a pass.
    * A visitor gets the size of the deck and no card text.
    */
   getWrittenCards: publicProcedure
-    .input(z.object({ courseKey: z.literal(WRITTEN_DECK), accessToken: z.string().max(8192).optional() }))
+    .input(z.object({ courseKey: z.enum(ELECTRICIAN_COURSE_KEYS), accessToken: z.string().max(8192).optional() }))
     .query(async ({ input, ctx }) => {
       assertLearnerStateAllowed(ctx);
       ctx.res.setHeader("Cache-Control", "private, no-store");
       const locked = !(await resolveAccessForRequest(ctx, input.courseKey, { accessToken: input.accessToken }));
-      const cards = await electrician309aCards();
+      const cards: readonly WrittenCard[] | null = await WRITTEN_DECKS[input.courseKey].load();
       return { available: cards !== null, locked, total: cards?.length ?? 0, cards: locked ? [] : cards ?? [] };
     }),
   getProgress: publicProcedure
@@ -296,11 +306,12 @@ export const flashcardRouter = router({
         saved.totalCards = total && total >= saved.knownCount ? total : 0;
       }
     }
-    const writtenDeckIds = grouped.get(WRITTEN_DECK);
-    if (writtenDeckIds) {
-      const { knownIds, totalCards } = inCurrentDeck(WRITTEN_DECK, { knownIds: [...writtenDeckIds], totalCards: 0 });
-      if (knownIds.length) progress[WRITTEN_DECK] = { knownCount: knownIds.length, totalCards };
-      else delete progress[WRITTEN_DECK];
+    for (const courseKey of ELECTRICIAN_COURSE_KEYS) {
+      const savedIds = grouped.get(courseKey);
+      if (!savedIds) continue;
+      const { knownIds, totalCards } = inCurrentDeck(courseKey, { knownIds: [...savedIds], totalCards: 0 });
+      if (knownIds.length) progress[courseKey] = { knownCount: knownIds.length, totalCards };
+      else delete progress[courseKey];
     }
     return { progress };
   }),

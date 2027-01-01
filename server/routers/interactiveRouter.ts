@@ -9,6 +9,7 @@ import type { AssessmentActivityIssue } from "../../shared/assessmentActivity";
 import { ENV } from "../_core/env";
 import { TRPCError } from "@trpc/server";
 import { getCourseByKey } from "../../shared/courseRegistry";
+import { isElectricianCourse } from "../../shared/electricianCourses";
 import {
   interactiveCatalogInputSchema, interactiveCatalogResponseSchema,
   interactiveStartSessionInputSchema, interactiveSessionResponseSchema,
@@ -58,8 +59,8 @@ const noStoreProcedure = publicProcedure.use(({ ctx, next }) => {
 });
 function canonicalCourse(courseKey: string) {
   const course = getCourseByKey(courseKey);
-  // No aliases or implicit fallback, including 309A, whose games are drills built from its own practice questions.
-  if (!course?.isActive || course.courseKey === "electrician-309a") {
+  // No aliases or implicit fallback, including electrician courses, whose games are drills built from their own practice questions.
+  if (!course?.isActive || isElectricianCourse(course.courseKey)) {
     throw new TRPCError({ code: "BAD_REQUEST", message: "Unknown or unavailable interactive course." });
   }
   return course;

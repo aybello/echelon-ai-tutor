@@ -38,6 +38,7 @@ import { conceptCandidates, reviewedExamRow } from "../practiceRevision";
 import { mockSpecification } from "../mockExamSession";
 import { questionDrawing } from "../questionDrawing";
 import { isRetiredElectrician309aQuestion } from "../../shared/electrician309aBlueprint";
+import { isElectricianCourse } from "../../shared/electricianCourses";
 import { waterStudyNotes } from "../usWaterStudyNotes";
 
 export const OIT_PREVIEW_LIMITS = {
@@ -54,7 +55,7 @@ export const OIT_PREVIEW_CALC_MINIMUMS = {
 
 export type OitPreviewSurface = keyof typeof OIT_PREVIEW_LIMITS;
 
-/** One fixed preview of 15. No surface adds a question. Used by Québec courses and 309A. */
+/** One fixed preview of 15. No surface adds a question. Used by Québec courses and electrician courses. */
 export function quebecPreviewRows<T extends { module: string; isCalc: string | null }>(rows: T[], surface: OitPreviewSurface = "practice"): T[] {
   const membership = buildPreviewSample(rows, FREE_TRIAL_LIMIT, "practice");
   return surface === "flashcards" ? membership.filter(row => row.isCalc !== "yes") : membership;
@@ -311,7 +312,7 @@ async function questionWorkingSet({ input, ctx }: {
       ? OIT_PREVIEW_CALC_MINIMUMS[surface]
       : 0;
     const candidates = previewRowsForBank(rows, input.bankKey);
-    visible = course.examFamily === "qc-state" || course.courseKey === "electrician-309a" ? quebecPreviewRows(candidates, surface) : buildPreviewSample(
+    visible = course.examFamily === "qc-state" || isElectricianCourse(course.courseKey) ? quebecPreviewRows(candidates, surface) : buildPreviewSample(
       surface === "mock" && ["oit", "oit-ww"].includes(examType)
         ? candidates.filter(row => parseLearnerQuestions([row]).length === 1)
         : candidates,
@@ -345,8 +346,8 @@ export const quizRouter = router({
   getQuestions: publicProcedure.input(questionWorkingSetInput).query(opts => questionWorkingSet(opts)),
   // The interactive fallback uses POST so access tokens never enter URLs.
   getInteractiveQuestions: publicProcedure.input(questionWorkingSetInput).mutation(opts => {
-    // 309A is not part of the published game engine. Its own games page reads getQuestions.
-    if (resolveCourseKey(opts.input.bankKey)?.courseKey === "electrician-309a") {
+    // Electrician courses are not part of the published game engine. Their own games pages read getQuestions.
+    if (isElectricianCourse(resolveCourseKey(opts.input.bankKey)?.courseKey)) {
       throw new TRPCError({ code: "FORBIDDEN", message: "Interactive questions are unavailable for this course." });
     }
     return questionWorkingSet(opts, true);

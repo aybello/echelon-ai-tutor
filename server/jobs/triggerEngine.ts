@@ -73,6 +73,7 @@ interface StudentData {
 
 const PRODUCT_LABELS: Record<string, string> = {
   "electrician-309a": "Red Seal Construction Electrician",
+  "tx-journeyman-electrician": "Texas Journeyman Electrician",
   oit: "OIT",
   "oit-ww": "OIT Wastewater",
   "class1-water": "Class 1 Water Treatment",

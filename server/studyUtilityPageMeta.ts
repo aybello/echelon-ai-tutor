@@ -17,6 +17,7 @@ import { wastewaterStreamForProduct } from "../shared/wastewaterPaths";
  */
 
 import { getAllCourses, type CourseEntry } from "../shared/courseRegistry";
+import { isElectricianCourse } from "../shared/electricianCourses";
 import { mathInventory } from "../shared/operatorInventory";
 import { MUNICIPAL_SOLUTIONS_META } from "../shared/municipalSolutionsMeta";
 import { statePracticeBank } from "../shared/pennsylvaniaBanks";
@@ -451,8 +452,8 @@ export function getStudyUtilityPageMeta(): StudyUtilityPageMeta[] {
   for (const course of getAllCourses()) {
     // Quebec tools and signed wastewater tabs use private, noindex app routes.
     if (!course.isActive || course.examFamily === "qc-state" || wastewaterStreamForProduct(course.courseKey)) continue;
-    // The 309A mock, flashcards and formula sheet are hand-written in pageSsr.ts.
-    if (course.courseKey === "electrician-309a") continue;
+    // The electrician mock, flashcards and formula sheets are hand-written in pageSsr.ts.
+    if (isElectricianCourse(course.courseKey)) continue;
     push(mockPageMeta(course));
     push(flashcardPageMeta(course));
     push(formulaPageMeta(course));

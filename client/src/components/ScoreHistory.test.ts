@@ -10,8 +10,12 @@ beforeAll(() => { vi.stubGlobal("React", React); });
 afterAll(() => { vi.unstubAllGlobals(); });
 
 vi.mock("@/lib/trpc", () => ({
-  trpc: { exam: { getHistory: { useQuery: ({ examType }: { examType: string }) => ({
-    data: examType.startsWith("qc-") ? [
+  trpc: { exam: { getHistory: { useQuery: ({ examType, municipalGrade }: { examType: string; municipalGrade?: string }) => ({
+    // Like the server: a named Texas electrician part returns only that part. NEC Knowledge was saved last.
+    data: examType === "tx-journeyman-electrician" ? [
+      { id: 4, score: 40, total: 56, passed: "yes", createdAt: "2026-12-28" },
+      { id: 3, score: 15, total: 24, passed: "no", createdAt: "2026-12-27" },
+    ].filter(row => !municipalGrade || row.total === (municipalGrade === "TX-CALC" ? 24 : 56)) : examType.startsWith("qc-") ? [
       { id: 2, score: examType === "qc-ow2" ? 24 : 30, total: examType === "qc-ow2" ? 40 : 50, passed: "yes", stream: examType.startsWith("qc-ow") ? "wastewater" : "water", createdAt: "2026-12-26" },
       { id: 1, score: examType === "qc-ow2" ? 22 : 28, total: examType === "qc-ow2" ? 40 : 50, passed: "no", createdAt: "2026-12-25" },
     ] : [
@@ -45,3 +49,13 @@ it.each([...QUEBEC_PRACTICE_BANKS.map(bank => bank.courseKey), "qc-ow1", "qc-ow2
     expect(html).not.toMatch(/70%|Pass mark|Latest|correct|Your Score History|Improving/);
   },
 );
+
+it.each([
+  ["TX-CALC", "Your Calculations Scores", "15/24 correct", /40\/56|NEC Knowledge/],
+  ["TX-NEC", "Your NEC Knowledge Scores", "40/56 correct", /15\/24|Calculations/],
+] as const)("shows only the Texas electrician part just finished: %s", (municipalGrade, title, result, other) => {
+  const html = renderToStaticMarkup(createElement(ScoreHistory, { sessionId: "test", examType: "tx-journeyman-electrician", municipalGrade }));
+  expect(html).toContain(title);
+  expect(html).toContain(result);
+  expect(html).not.toMatch(other);
+});

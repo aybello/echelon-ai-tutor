@@ -2,7 +2,7 @@ import { regionalDiscoverySearch, canonicalPage, countryEntry, isEmployerPath, m
 import { replaceAppRoot } from "./replaceAppRoot";
 import { classifyAppRoute } from "../shared/appRoutes";
 import { getAllCourses, resolveCourseKey } from "../shared/courseRegistry";
-import { TRADES, tradeForPath } from "../shared/trades";
+import { tradeMenuForPath } from "../shared/trades";
 import { frenchCodeList, quebecCourseCodes } from "../shared/quebecCourseCodes";
 
 export function escapeHtml(value: string): string {
@@ -26,13 +26,16 @@ export function brandedShell(body: string, hostname?: string, path = "/"): strin
   const employer = isEmployerPath(path);
   const context = regionalDiscoverySearch(path);
   const catalogue = `/us/courses${context}`;
-  const tradeId = us || employer ? undefined : tradeForPath(path);
-  const trade = tradeId && tradeId !== "water" ? TRADES.find(item => item.id === tradeId) : undefined;
+  const tradeMenu = employer ? undefined : tradeMenuForPath(path);
+  // A Canadian course read on the US site keeps the US links, as it always has.
+  const trade = tradeMenu && (tradeMenu.us || !us) ? tradeMenu.trade : undefined;
+  const finder = tradeMenu?.us && siteForHostname(hostname)?.region !== "US" ? "/us#find-course" : "/#find-course";
+  const prices = trade && tradeMenu?.us ? `${trade.start}#exam-pass` : "/pricing";
   const community = trade ? "" : us
     ? `<a href="${escapeHtml(`/us/jobs${context}`)}">Jobs</a><a href="${escapeHtml(`/us/blog${context}`)}">Blog</a>`
     : '<a href="/blog">Blog</a>';
   const links = trade
-    ? trade.links.map(link => `<a href="${escapeHtml(link.href)}">${escapeHtml(link.label.en)}</a>`).join("") + '<a href="/#find-course">All courses</a><a href="/pricing">Pricing</a>'
+    ? trade.links.map(link => `<a href="${escapeHtml(link.href)}">${escapeHtml(link.label.en)}</a>`).join("") + `<a href="${finder}">All courses</a><a href="${escapeHtml(prices)}">Pricing</a>`
     : employer
     ? `<a href="${us ? "/us/teams" : "/teams"}">Team training</a><a href="/team/login">Manager sign-in</a>`
     : us ? `<a href="${escapeHtml(catalogue)}">US courses</a><a href="${escapeHtml(`/us/states${context}`)}">Find your state</a><a href="${escapeHtml(`/us/resources${context}`)}">Resources</a><a href="${escapeHtml(`/us/teams${context}`)}">Team training</a><a href="${escapeHtml(catalogue)}#course-prices">Pricing</a>`

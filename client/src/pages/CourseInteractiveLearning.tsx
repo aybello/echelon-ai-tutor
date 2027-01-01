@@ -17,6 +17,7 @@ import type { DeepGameMode } from "@shared/deepGames";
 import { LOGOUT_EVENT_KEY } from "@/lib/logout";
 import { trpc } from "@/lib/trpc";
 import { getCourseByKey, type CourseEntry } from "@shared/courseRegistry";
+import { isElectricianCourse } from "@shared/electricianCourses";
 import { funnelProvince } from "@shared/funnelNavigation";
 import { watchIdentityChanges } from "@shared/identityChange";
 import { getCourseForPath } from "@/lib/courseNavigation";
@@ -627,7 +628,7 @@ export default function CourseInteractiveLearning() {
           {!course && <p className="interactive-learning__description">This course could not be found or is not currently active.</p>}
         </section>
         {course && <section className="interactive-learning__practice" aria-label={`${course.displayName} activities`}>
-          {course.courseKey === "electrician-309a" ? <p className="course-interactive__status" role="status">Games for this course are on their own page. <Link href="/electrician-309a-games">Open the 309A games</Link></p> : <CoursePractice key={course.courseKey} course={course} />}
+          {isElectricianCourse(course.courseKey) ? <p className="course-interactive__status" role="status">Games for this course are on their own page. <Link href={`${course.quizPath}-games`}>Open the electrician games</Link></p> : <CoursePractice key={course.courseKey} course={course} />}
         </section>}
         {/* Below the game: worth having, but not between a learner and the first question. */}
         {course && <details className="course-interactive__details">

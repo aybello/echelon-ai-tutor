@@ -10,7 +10,8 @@ import { isCurrentStatement, isCurrentTechnicianItem } from "./stateMixedMock";
 import { isStateMockReserve } from "./stateMockReserve";
 import { isCurrentWs3Supplement } from "./ws3Pool";
 import { isCurrentCaliforniaSupplement } from "./californiaGradePool";
-import type { Electrician309aMockPool } from "./electrician309aMockPool";
+import { isElectricianCourse } from "../shared/electricianCourses";
+import type { ReservedMockPool } from "./electricianMock";
 
 // Undefined leaves the existing live database visibility check in charge.
 // Reserved numbers on a grade form must match the reviewed server bank even
@@ -18,8 +19,8 @@ import type { Electrician309aMockPool } from "./electrician309aMockPool";
 export function supplementalReviewStatus(
   form: Pick<MockManifest, "courseKey" | "municipalGrade">,
   row: IssuedMockQuestion,
-  /** The loaded 309A pool. Only 309A forms need it. */
-  electrician309a?: Electrician309aMockPool | null,
+  /** The loaded pool of an electrician course. No other form needs it. */
+  electricianPool?: ReservedMockPool | null,
 ): boolean | undefined {
   if (!isStateMockReserve(form.courseKey, row.questionNum)) return;
   if (form.courseKey === "de-wastewater-treatment") return isCurrentStatement(row, form.municipalGrade);
@@ -27,8 +28,8 @@ export function supplementalReviewStatus(
     return isCurrentTechnicianItem(row);
   if (texasReserved(form.courseKey, row.questionNum))
     return form.municipalGrade === "TX-MIX" && currentTexasResponse(form.courseKey, row);
-  // The whole 309A form is reserved and has no state grade.
-  if (form.courseKey === "electrician-309a") return electrician309a?.bank.isCurrent(row) ?? false;
+  // Every question of an electrician mock is reserved.
+  if (isElectricianCourse(form.courseKey)) return electricianPool?.bank.isCurrent(row) ?? false;
   if (!form.municipalGrade) return;
   if (form.courseKey === "il-wastewater-treatment") return form.municipalGrade.startsWith("IL-") && isCurrentIllinois(row);
   if (form.courseKey === "in-wastewater-treatment")

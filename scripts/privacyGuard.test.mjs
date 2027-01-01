@@ -65,6 +65,26 @@ test("blocks the private 309A package by path and by content, and allows its com
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
 
+test("blocks the private Texas electrician package by path and by content, and git ignores it", () => {
+  const category = "private-texas-electrician-content";
+  for (const file of ["content/tx-journeyman-electrician-private/release.json", "docs/mock-255.json", "docs/cards-180.json", "texas-electrician-package.zip", "tx-journeyman-electrician.tar.gz"]) {
+    assert.ok(scanPrivacyPath(file).some(finding => finding.category === category), file);
+  }
+  const id = letter => ["TXE", letter, "001"].join("-");
+  for (const row of [{ itemId: id("P") }, { id: id("F") }]) {
+    assert.ok(scanPrivacyText(JSON.stringify([row]), "docs/renamed.json").some(finding => finding.category === category));
+  }
+  const allowed = ["content/tx-journeyman-electrician/release.json", "scripts/tx-journeyman-electrician-release.mjs", "server/texasElectrician.ts"];
+  assert.deepEqual(allowed.flatMap(scanPrivacyPath), []);
+  const root = fileURLToPath(new URL("..", import.meta.url));
+  const ignored = [
+    ...["practice-500.json", "mock-255.json", "cards-180.json", "release.json"].flatMap(name => [`content/tx-journeyman-electrician-private/${name}`, `tx-journeyman-electrician-private/${name}`]),
+    "mock-255.json", "content/Texas package/cards-180.json", "texas-electrician-package.zip", "tx-journeyman-electrician-private.zip",
+  ];
+  assert.deepEqual(execFileSync("git", ["check-ignore", "--no-index", ...ignored], { cwd: root, encoding: "utf8" }).trim().split("\n").map(line => line.replaceAll('"', "")), ignored);
+  for (const file of allowed) assert.equal(spawnSync("git", ["check-ignore", "--no-index", "--quiet", file], { cwd: root }).status, 1, file);
+});
+
 test("git ignores the private 309A package and this repository tracks none of it", () => {
   const root = fileURLToPath(new URL("..", import.meta.url));
   const names = ["practice-500.json", "mock-300.json", "cards-168.json"];

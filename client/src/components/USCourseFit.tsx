@@ -1,5 +1,6 @@
 import { useT } from "@/lib/siteLanguage";
 import { getCourseByKey } from "@shared/courseRegistry";
+import { isElectricianCourse } from "@shared/electricianCourses";
 import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 import { getStateByCode, independentUSPracticeCourses, matchedUSCourses, usLocalExamLabel } from "@shared/usExamRouting";
 import { wastewaterEdition, wastewaterStreamForProduct } from "@shared/wastewaterPaths";
@@ -41,6 +42,14 @@ export default function USCourseFit({ courseKey, stateCode }: { courseKey: strin
   const tr = useT();
   const fit = usCourseFit(courseKey, stateCode);
   if (!fit) return null;
+  // The rest of this box compares water operator grades. An electrician course names its one exam.
+  if (isElectricianCourse(courseKey)) return <div data-course-fit="electrician" style={{
+    background: "#F1F5F9", borderLeft: "3px solid #1757B8", borderRadius: 6, padding: "9px 12px", marginBottom: 10,
+    textAlign: "left", fontSize: 14, lineHeight: 1.5, color: "#334155",
+  }}>
+    <strong style={{ display: "block", color: "#0F172A" }}>{tr("For the Texas Journeyman exam only", "Pour l’examen de compagnon du Texas uniquement")}</strong>
+    {tr("Check your eligibility with TDLR before you buy.", "Vérifiez votre admissibilité auprès du TDLR avant l’achat.")}
+  </div>;
   const { kind, grade, state, ownState, texas } = fit;
   const label = kind === "standardized"
     ? tr(`${state} · WPI class match`, `${state} · Classe WPI confirmée`)

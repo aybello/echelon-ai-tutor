@@ -13,7 +13,7 @@ import { quebecBank, QC_PRACTICE_MOCK } from "../shared/quebecBanks";
 import { resolveCourseKey } from "../shared/courseRegistry";
 import { issuedPracticeThreshold, usMockFormat } from "../shared/usMockFormat";
 import { extendedStates } from "../shared/extendedMock";
-import { californiaRule, municipalGrades, type MunicipalGrade } from "../shared/municipalMock";
+import { californiaRule, municipalGrades, municipalMock, type MunicipalGrade } from "../shared/municipalMock";
 import {
   TEXAS_CLASS_D_WATER_COURSE_KEY,
   TEXAS_CLASS_D_WATER_MOCK_DURATION_SECONDS,
@@ -130,6 +130,8 @@ export function mockSpecification(courseKey: string, studyState?: string, now?: 
     throw new TRPCError({ code: "BAD_REQUEST", message: "Extended practice is unavailable for this exam." });
   if (grade && (format?.municipalGrade !== grade || course.courseKey !== courseKey))
     throw new TRPCError({ code: "BAD_REQUEST", message: "Choose a valid exam grade for this course." });
+  if (!grade && municipalMock(course.courseKey)?.choiceRequired)
+    throw new TRPCError({ code: "BAD_REQUEST", message: "Choose which part of the exam to practice." });
   return {
     courseKey: course.courseKey, bankKey: course.questionBankKey,
     examType: course.courseKey === "class1-water" ? "class1" : course.courseKey,

@@ -54,6 +54,10 @@ import { qcProfileSchema, MockReviewTooLargeError, scoredMockQuestionNums, activ
 import { ontarioWastewaterMockProfile } from "../shared/ontarioWastewaterMock";
 import { selectWastewaterMockQuestions } from "./wastewaterMockAreaResolver";
 import { drawElectrician309aMock, electrician309aMockPool, readElectrician309aTimesSeen, type Electrician309aMockPool } from "./electrician309aMockPool";
+import { reservedMockPool } from "./electricianMock";
+import { drawTexasElectricianMock, readTexasElectricianTimesSeen, texasElectricianMockPool, type TexasElectricianMockPool } from "./texasElectrician";
+import { isElectricianCourse } from "../shared/electricianCourses";
+import { TEXAS_ELECTRICIAN, TEXAS_ELECTRICIAN_PARTS, texasElectricianPartForGrade, type TexasElectricianPart } from "../shared/texasElectricianBlueprint";
 import { clearIdentityCookies } from "./_core/logout";
 import { invokeTutorLLM } from "./tutorLLM";
 import { getResourcesForProfile, formatResourcesForPrompt } from "./resourceIndex";
@@ -592,6 +596,7 @@ export const appRouter = router({
         let targets: Record<string, number> = {};
         let preview = false;
         let form309A: { pool: Electrician309aMockPool; timesSeen: ReadonlyMap<number, number> } | undefined;
+        let formTexas: { pool: TexasElectricianMockPool; part: TexasElectricianPart; timesSeen: ReadonlyMap<number, number> } | undefined;
         let blueprintVersion = 1;
         let pool: { id: number; module: string; blueprintObjective?: string | null; reviewStatus?: string | null; isCalc?: boolean; cognitiveLevel?: string | null; difficulty?: string | null; topic?: string | null; question: string; options: string[]; correctIndex: number; explanation: string | null; steps?: { l: string; c: string }[] | null; tip?: string | null; diagramId?: string | null; diagramAlt?: string | null }[];
         const caller = quizRouter.createCaller(ctx);
@@ -617,6 +622,14 @@ export const appRouter = router({
             }
             pool = reserved.questions;
             form309A = { pool: reserved, timesSeen: await readElectrician309aTimesSeen(db, identity) };
+          } else if (spec.courseKey === TEXAS_ELECTRICIAN.courseKey) {
+            const part = texasElectricianPartForGrade(spec.municipalGrade);
+            const reserved = part && await texasElectricianMockPool();
+            if (!reserved) {
+              throw new TRPCError({ code: "PRECONDITION_FAILED", message: "The electrician mock exam is temporarily unavailable. Practice questions, flashcards and notes remain available." });
+            }
+            pool = reserved.questions;
+            formTexas = { pool: reserved, part, timesSeen: await readTexasElectricianTimesSeen(db, identity) };
           } else if (ontarioWastewaterMockProfile(spec.bankKey)) {
             // Existing governance columns are read only for this mock path.
             // They are never returned in active questions or practice payloads.
@@ -674,7 +687,8 @@ export const appRouter = router({
           let generalPractice = false;
           let pretestPool = pool;
           const grade = spec.municipalGrade;
-          let ohioPretest: typeof pool | undefined;
+          // Unscored questions that came with the form, when its own draw chose them.
+          let drawnPretest: typeof pool | undefined;
           if (spec.qcProfile) {
             try {
               selected = drawQuebecWastewaterMock(spec.courseKey, spec.qcProfile, pool);
@@ -688,12 +702,21 @@ export const appRouter = router({
               console.error("[startMock] Reserved 309A pool is short", error);
               throw new TRPCError({ code: "PRECONDITION_FAILED", message: "A complete electrician mock exam is temporarily unavailable. Practice questions, flashcards and notes remain available." });
             }
+          } else if (formTexas) {
+            try {
+              const form = drawTexasElectricianMock(formTexas.pool, formTexas.part, formTexas.timesSeen);
+              selected = form.scored;
+              drawnPretest = form.unscored;
+            } catch (error) {
+              console.error("[startMock] Reserved Texas electrician pool is short", error);
+              throw new TRPCError({ code: "PRECONDITION_FAILED", message: "A complete electrician mock exam is temporarily unavailable. Practice questions, flashcards and notes remain available." });
+            }
           } else if (grade?.startsWith("OH-")) {
             // Draw the whole form inside the same class pool so the hidden
             // questions cannot be identified by topic or borrowed from another class.
             const form = selectOhioMock(spec.courseKey, grade, pool);
             selected = form.slice(0, count);
-            ohioPretest = form.slice(count);
+            drawnPretest = form.slice(count);
           } else if (grade && californiaRule(spec.courseKey, grade)) {
             selected = selectCaliforniaGradeQuestions(spec.courseKey, grade, pool);
           } else if (grade && spec.courseKey === "ut-water-treatment") {
@@ -748,7 +771,7 @@ export const appRouter = router({
           }
           if (grade === "TX-MIX") selected = mixTexasResponses(spec.courseKey, selected);
           const selectedIds = new Set(selected.map(q => q.id));
-          const pretest = ohioPretest ?? selectMockQuestions(pretestPool.filter(q => !selectedIds.has(q.id)), {}, preview ? 0 : spec.count - spec.scoredCount);
+          const pretest = drawnPretest ?? selectMockQuestions(pretestPool.filter(q => !selectedIds.has(q.id)), {}, preview ? 0 : spec.count - spec.scoredCount);
           if (selected.length + pretest.length !== (preview ? 30 : spec.count)) {
             throw new TRPCError({ code: "PRECONDITION_FAILED", message: "A complete question set is temporarily unavailable." });
           }
@@ -789,7 +812,7 @@ export const appRouter = router({
         try {
           form = drawForm();
         } catch (error) {
-          if (!(form309A || spec.pretestState || spec.extendedState || spec.municipalGrade === "WS3" || spec.municipalGrade?.startsWith("OH-") || spec.municipalGrade?.startsWith("IN-")) || !(error instanceof MockReviewTooLargeError)) throw error;
+          if (!(form309A || formTexas || spec.pretestState || spec.extendedState || spec.municipalGrade === "WS3" || spec.municipalGrade?.startsWith("OH-") || spec.municipalGrade?.startsWith("IN-")) || !(error instanceof MockReviewTooLargeError)) throw error;
           if (regionalWater) pool = compactWaterPool(pool, { ...targets, ...regionalWater.targets }, spec.count);
           if ((spec.pretestState === "HI" || spec.extendedState) && blueprint)
             pool = compactClassifiedPool(pool, selectBlueprintQuestions(pool, blueprint, count), spec.count);
@@ -825,9 +848,10 @@ export const appRouter = router({
     getHistory: publicProcedure
       .input(z.object({
         sessionId: z.string().min(1).max(64),
-        examType: z.enum(["class1", "wqa", "oit", "oit-ww", "class1-water", "class1-ww", "class2-water", "class2-ww", "class3-water", "class3-ww", "class4-water", "class4-ww", "wpi-class1-water", "wpi-class2-water", "wpi-class3-water", "wpi-class4-water", "wpi-class1-wastewater", "wpi-class2-wastewater", "wpi-class3-wastewater", "wpi-class4-wastewater", "wpi-class1-water-dist", "wpi-class2-water-dist", "wpi-class3-water-dist", "wpi-class4-water-dist", "wpi-class1-water-coll", "wpi-class2-water-coll", "wpi-class3-water-coll", "wpi-class4-water-coll", "class1-water-dist", "limited-surface-water", "class2-water-dist", "class3-water-dist", "class4-water-dist", "class1-wastewater-coll", "class2-wastewater-coll", "class3-wastewater-coll", "class4-wastewater-coll", "us-class1-water", "us-class1-water-dist", "us-texas-class-d-water", "pa-class-e-water-distribution", "pa-wastewater-collection-e4", "fl-water-distribution-l3", "ca-wastewater-collection-csm1", "ca-water-distribution-d1", "ca-water-treatment-t1", "ca-water-treatment-t2", "ca-water-treatment-t3", "ca-water-treatment-t4", "ca-water-treatment-t5", "ca-water-distribution-d2", "ca-water-distribution-d3", "ca-water-distribution-d4", "ca-water-distribution-d5", "ca-wastewater-treatment-i", "ca-wastewater-treatment-iv", "ca-wastewater-treatment-v", "ca-wastewater-collection-csm2", "ca-wastewater-collection-csm3", "ca-wastewater-collection-csm4", "fl-water-treatment-c", "fl-water-treatment-d", "fl-water-treatment-b", "fl-water-treatment-a", "fl-water-distribution-l2", "fl-water-distribution-l1", "fl-wastewater-treatment-d", "fl-wastewater-treatment-c", "fl-wastewater-treatment-b", "fl-wastewater-treatment-a", "nm-cs1-wastewater-collection", "pa-wastewater-treatment-part1-general", "tx-wastewater-d", "tx-wastewater-treatment-c", "tx-wastewater-b", "tx-wastewater-a", "tx-water-c", "tx-water-b", "tx-water-a", "ut-water-distribution-d1", "la-water-distribution", "de-wastewater-treatment", "ky-water-treatment-surface", "ky-water-treatment-groundwater", "ne-water-operator-grade-iv", "nd-water-distribution", "nm-water-distribution-ds1", "wi-wastewater-general", "newea-collection-grade-1", "tx-water-c-distribution", "tx-water-c-groundwater", "tx-water-c-surface", "tx-water-b-distribution", "tx-water-b-groundwater", "tx-water-b-surface", "tx-wastewater-collection-i", "tx-wastewater-collection-ii", "tx-wastewater-collection-iii", "pa-water-treatment", "ca-wastewater-treatment", "wi-water-treatment", "wi-water-distribution", "ut-water-treatment", "ky-water-distribution", "de-water-treatment", "de-water-distribution", "ne-water-treatment", "nm-water-treatment", "nm-wastewater-treatment", "fl-wastewater-treatment", "ne-wastewater-treatment", "wi-wastewater-ss-basic", "ky-wastewater-treatment", "ky-wastewater-collection", "ut-wastewater-treatment", "ut-wastewater-collection", "oh-water-treatment", "oh-water-distribution", "oh-wastewater-treatment", "oh-wastewater-collection", "nc-water-treatment", "nc-water-distribution", "nc-wastewater-treatment", "nc-wastewater-collection", "abc-water-treatment", "abc-water-distribution", "abc-wastewater-treatment", "abc-wastewater-collection", "il-water-supply", "il-wastewater-treatment", "il-wastewater-collection", "mi-water-treatment", "mi-water-distribution", "mi-wastewater-treatment", "ny-water-treatment", "ny-water-distribution", "in-water-treatment", "in-water-distribution", "in-wastewater-treatment", "mn-water-supply", "mn-wastewater-treatment", "mn-wastewater-collection", "ok-water-treatment", "ok-water-distribution", "ok-wastewater-treatment", "ok-wastewater-collection", "la-water-treatment", "la-wastewater-treatment", "la-wastewater-collection", "nd-water-treatment", "nd-wastewater-treatment", "nd-wastewater-collection", "ks-water-supply", "ks-wastewater-treatment", "wv-water-treatment", "wv-water-distribution", "wv-wastewater-treatment", "ri-wastewater-treatment", "ar-wastewater-treatment", "co-water-treatment", "co-water-distribution", "co-wastewater-treatment", "co-wastewater-collection", "ia-water-treatment", "ia-water-distribution", "ia-wastewater-treatment", "ia-wastewater-collection", "ms-water-treatment", "ms-water-distribution", "ms-wastewater-treatment", "ms-wastewater-collection", "mo-water-treatment", "mo-water-distribution", "mo-wastewater-treatment", "mo-wastewater-collection", "vt-water-treatment", "vt-water-distribution", "vt-wastewater-treatment", "vt-wastewater-collection", "electrician-309a", "qc-opa", "qc-ord", "qc-ost", "qc-otufd", "qc-otund", "qc-oschv", "qc-ouca", "qc-odci", "qc-ocare", "qc-ocare-uv", "qc-ow1", "qc-ow2"]).refine(key => !isHeldQuebecBank(key)),
+        examType: z.enum(["class1", "wqa", "oit", "oit-ww", "class1-water", "class1-ww", "class2-water", "class2-ww", "class3-water", "class3-ww", "class4-water", "class4-ww", "wpi-class1-water", "wpi-class2-water", "wpi-class3-water", "wpi-class4-water", "wpi-class1-wastewater", "wpi-class2-wastewater", "wpi-class3-wastewater", "wpi-class4-wastewater", "wpi-class1-water-dist", "wpi-class2-water-dist", "wpi-class3-water-dist", "wpi-class4-water-dist", "wpi-class1-water-coll", "wpi-class2-water-coll", "wpi-class3-water-coll", "wpi-class4-water-coll", "class1-water-dist", "limited-surface-water", "class2-water-dist", "class3-water-dist", "class4-water-dist", "class1-wastewater-coll", "class2-wastewater-coll", "class3-wastewater-coll", "class4-wastewater-coll", "us-class1-water", "us-class1-water-dist", "us-texas-class-d-water", "pa-class-e-water-distribution", "pa-wastewater-collection-e4", "fl-water-distribution-l3", "ca-wastewater-collection-csm1", "ca-water-distribution-d1", "ca-water-treatment-t1", "ca-water-treatment-t2", "ca-water-treatment-t3", "ca-water-treatment-t4", "ca-water-treatment-t5", "ca-water-distribution-d2", "ca-water-distribution-d3", "ca-water-distribution-d4", "ca-water-distribution-d5", "ca-wastewater-treatment-i", "ca-wastewater-treatment-iv", "ca-wastewater-treatment-v", "ca-wastewater-collection-csm2", "ca-wastewater-collection-csm3", "ca-wastewater-collection-csm4", "fl-water-treatment-c", "fl-water-treatment-d", "fl-water-treatment-b", "fl-water-treatment-a", "fl-water-distribution-l2", "fl-water-distribution-l1", "fl-wastewater-treatment-d", "fl-wastewater-treatment-c", "fl-wastewater-treatment-b", "fl-wastewater-treatment-a", "nm-cs1-wastewater-collection", "pa-wastewater-treatment-part1-general", "tx-wastewater-d", "tx-wastewater-treatment-c", "tx-wastewater-b", "tx-wastewater-a", "tx-water-c", "tx-water-b", "tx-water-a", "ut-water-distribution-d1", "la-water-distribution", "de-wastewater-treatment", "ky-water-treatment-surface", "ky-water-treatment-groundwater", "ne-water-operator-grade-iv", "nd-water-distribution", "nm-water-distribution-ds1", "wi-wastewater-general", "newea-collection-grade-1", "tx-water-c-distribution", "tx-water-c-groundwater", "tx-water-c-surface", "tx-water-b-distribution", "tx-water-b-groundwater", "tx-water-b-surface", "tx-wastewater-collection-i", "tx-wastewater-collection-ii", "tx-wastewater-collection-iii", "pa-water-treatment", "ca-wastewater-treatment", "wi-water-treatment", "wi-water-distribution", "ut-water-treatment", "ky-water-distribution", "de-water-treatment", "de-water-distribution", "ne-water-treatment", "nm-water-treatment", "nm-wastewater-treatment", "fl-wastewater-treatment", "ne-wastewater-treatment", "wi-wastewater-ss-basic", "ky-wastewater-treatment", "ky-wastewater-collection", "ut-wastewater-treatment", "ut-wastewater-collection", "oh-water-treatment", "oh-water-distribution", "oh-wastewater-treatment", "oh-wastewater-collection", "nc-water-treatment", "nc-water-distribution", "nc-wastewater-treatment", "nc-wastewater-collection", "abc-water-treatment", "abc-water-distribution", "abc-wastewater-treatment", "abc-wastewater-collection", "il-water-supply", "il-wastewater-treatment", "il-wastewater-collection", "mi-water-treatment", "mi-water-distribution", "mi-wastewater-treatment", "ny-water-treatment", "ny-water-distribution", "in-water-treatment", "in-water-distribution", "in-wastewater-treatment", "mn-water-supply", "mn-wastewater-treatment", "mn-wastewater-collection", "ok-water-treatment", "ok-water-distribution", "ok-wastewater-treatment", "ok-wastewater-collection", "la-water-treatment", "la-wastewater-treatment", "la-wastewater-collection", "nd-water-treatment", "nd-wastewater-treatment", "nd-wastewater-collection", "ks-water-supply", "ks-wastewater-treatment", "wv-water-treatment", "wv-water-distribution", "wv-wastewater-treatment", "ri-wastewater-treatment", "ar-wastewater-treatment", "co-water-treatment", "co-water-distribution", "co-wastewater-treatment", "co-wastewater-collection", "ia-water-treatment", "ia-water-distribution", "ia-wastewater-treatment", "ia-wastewater-collection", "ms-water-treatment", "ms-water-distribution", "ms-wastewater-treatment", "ms-wastewater-collection", "mo-water-treatment", "mo-water-distribution", "mo-wastewater-treatment", "mo-wastewater-collection", "vt-water-treatment", "vt-water-distribution", "vt-wastewater-treatment", "vt-wastewater-collection", "electrician-309a", "tx-journeyman-electrician", "qc-opa", "qc-ord", "qc-ost", "qc-otufd", "qc-otund", "qc-oschv", "qc-ouca", "qc-odci", "qc-ocare", "qc-ocare-uv", "qc-ow1", "qc-ow2"]).refine(key => !isHeldQuebecBank(key)),
         stream: z.enum(["water", "wastewater"]).optional(),
         calcOnly: z.boolean().optional(), // filter to only Math Practice sessions
+        municipalGrade: z.enum([TEXAS_ELECTRICIAN_PARTS.knowledge.grade, TEXAS_ELECTRICIAN_PARTS.calculations.grade]).optional(),
       }))
       .query(async ({ input, ctx }) => {
         const { userId, studentEmail } = await resolveLearningIdentity(ctx);
@@ -852,6 +876,9 @@ export const appRouter = router({
         if (input.calcOnly !== undefined) {
           conditions.push(eq(examResults.calcOnly, input.calcOnly ? "yes" : "no"));
         }
+        // Results do not store the part. Each Texas electrician part has its own scored length, which identifies it.
+        const part = input.examType === TEXAS_ELECTRICIAN.courseKey ? texasElectricianPartForGrade(input.municipalGrade) : undefined;
+        if (part) conditions.push(eq(examResults.total, TEXAS_ELECTRICIAN_PARTS[part].scored));
 
         const results = await db
           .select()
@@ -947,18 +974,21 @@ export const appRouter = router({
           ));
 
         const availableQuestionNums = new Set(availableRows.map(q => q.questionNum));
-        const pool309A = manifest.courseKey === "electrician-309a" ? await electrician309aMockPool() : undefined;
+        const electricianPool = await reservedMockPool(manifest.courseKey);
         // Without the pool nothing can be checked. Refuse before any write, and before
         // a saved result goes out with an empty review, so the same answers can be sent again.
-        if (pool309A === null) {
+        if (electricianPool === null) {
           throw new TRPCError({ code: "PRECONDITION_FAILED", message: "The electrician mock exam is temporarily unavailable, so your result cannot be shown yet. Your answers remain in this tab. Please try again in a minute." });
         }
         for (const row of issuedQuestions ?? []) {
-          const status = supplementalReviewStatus(manifest, row, pool309A);
+          const status = supplementalReviewStatus(manifest, row, electricianPool);
           if (status === true) availableQuestionNums.add(row.questionNum);
           if (status === false) availableQuestionNums.delete(row.questionNum);
         }
         const questionMap = new Map((issuedQuestions ?? availableRows).map(q => [q.questionNum, q]));
+        // Electrician calculations come with worked steps, which the review shows under the explanation.
+        const issuedSteps = isElectricianCourse(manifest.courseKey)
+          ? new Map(issuedQuestions?.map(q => [q.questionNum, q.steps])) : undefined;
         // The answer key becomes available only after the server has scored the
         // complete, signed attempt. Retired questions remain visibly unavailable
         // rather than receiving a fabricated answer or explanation.
@@ -969,6 +999,7 @@ export const appRouter = router({
             scored: scoredIds.has(answer.questionNum),
             correctIndex: q?.correctIndex ?? null,
             explanation: q?.explanation ?? null,
+            ...(issuedSteps && { steps: q ? issuedSteps.get(answer.questionNum) ?? null : null }),
           };
         });
         const existingResponse = (saved: NonNullable<typeof existing>) => ({
@@ -1035,7 +1066,7 @@ export const appRouter = router({
               // loses this insert and cannot write duplicate analytics.
               await tx.insert(examResults).values({
                 sessionId: input.sessionId, userId: identity.userId, studentEmail: identity.studentEmail,
-                examType: resultExamType(manifest.examType), stream: manifest.courseKey === "electrician-309a" ? null : manifest.qcProfile || /ww|wastewater|water-coll/.test(manifest.courseKey) ? "wastewater" : "water", score: correct, total,
+                examType: resultExamType(manifest.examType), stream: isElectricianCourse(manifest.courseKey) ? null : manifest.qcProfile || /ww|wastewater|water-coll/.test(manifest.courseKey) ? "wastewater" : "water", score: correct, total,
                 passed: passed ? "yes" : "no", timeTakenSeconds: Math.floor((Math.min(Date.now(), manifest.deadline) - manifest.startedAt) / 1000),
                 moduleBreakdown: JSON.stringify(moduleBreakdown), calcOnly: input.calcOnly ? "yes" : "no",
                 bankKey: storageBankKey, courseKey: manifest.courseKey,
@@ -1328,7 +1359,7 @@ export const appRouter = router({
         // Bound total prompt size by dropping the oldest turns instead of
         // rejecting a valid long conversation outright.
         const conversation = boundTutorHistory(input.messages);
-        const isElectrician309A = course.courseKey === "electrician-309a";
+        const isElectrician = isElectricianCourse(course.courseKey);
 
         const hasPaidAccess = await resolveAccessForRequest(ctx, course.courseKey, {
           accessToken: input.accessToken,
@@ -1366,7 +1397,7 @@ export const appRouter = router({
             throw new TRPCError({ code: "BAD_REQUEST", message: "A complete answer-review context is required." });
           }
           // A finalized review permit does not expand the learner's current preview.
-          if (isFreePreview && (course.examFamily === "qc-state" || isElectrician309A)) {
+          if (isFreePreview && (course.examFamily === "qc-state" || isElectrician)) {
             const rows = await db.select({ questionNum: questions.questionNum, module: questions.module, isCalc: questions.isCalc })
               .from(questions).where(and(eq(questions.bankKey, course.questionBankKey), learnerVisibleQuestionFilter())).orderBy(questions.questionNum);
             if (!quebecPreviewRows(rows).some(row => row.questionNum === input.questionNum)) {
@@ -1390,11 +1421,11 @@ export const appRouter = router({
               ))
               .limit(1);
             const issued = issuedMockQuestions(manifest)?.find(question => question.questionNum === input.questionNum);
-            const pool309A = isElectrician309A ? await electrician309aMockPool() : undefined;
-            if (pool309A === null) {
+            const electricianPool = await reservedMockPool(course.courseKey);
+            if (electricianPool === null) {
               throw new TRPCError({ code: "PRECONDITION_FAILED", message: "The AI Tutor cannot open this mock exam question right now. Please try again in a minute." });
             }
-            const supplemental = issued ? supplementalReviewStatus(manifest, issued, pool309A) : undefined;
+            const supplemental = issued ? supplementalReviewStatus(manifest, issued, electricianPool) : undefined;
             if (!(supplemental ?? !!available)) {
               throw new TRPCError({ code: "BAD_REQUEST", message: "The selected course question could not be verified." });
             }

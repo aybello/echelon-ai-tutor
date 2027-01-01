@@ -82,7 +82,7 @@ describe("personal billing UI without changing team membership or terms", () => 
   ])("restores %s with a usable U.S. study action", (productKey, label, path) => {
     state.purchases = [productKey];
     const html = render();
-    expect(html).toContain("US Operator Certification Passes");
+    expect(html).toContain("US Exam Passes");
     expect(html).toContain(label);
     expect(html).toContain(`href="${path}"`);
     expect(html).toContain("Mock Exam");
@@ -91,7 +91,7 @@ describe("personal billing UI without changing team membership or terms", () => 
     state.purchases = [productKey]; state.subscriptions = [];
     const course = getCourseByKey(productKey)!;
     const html = render();
-    expect(html).toContain("US Operator Certification Passes");
+    expect(html).toContain("US Exam Passes");
     expect(html).toContain(`href="${course.quizPath}"`);
     expect(html).toContain(`href="${course.mockExamPath}"`);
     expect(html).not.toContain("Other Passes");

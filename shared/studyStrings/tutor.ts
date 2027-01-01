@@ -114,6 +114,10 @@ export const TUTOR_STRINGS = {
     en: "Hi! I'm your Echelon AI Tutor, here to help you study for the Red Seal Construction Electrician exam.\n\nI can explain electrical concepts, walk through calculations, interpret the course diagrams, and help you understand *why* an answer is right or wrong.\n\nWhat would you like to work on?",
     fr: "Bonjour! Je suis votre tuteur IA Echelon, ici pour vous aider à préparer l'examen d'électricien en construction du Sceau rouge.\n\nJe peux expliquer les notions d'électricité, détailler les calculs, interpréter les schémas du cours et vous aider à comprendre *pourquoi* une réponse est bonne ou mauvaise.\n\nSur quoi voulez-vous travailler?",
   },
+  "tutor.intro.texasElectrician": {
+    en: "Hi! I'm your Echelon AI Tutor, here to help you study for the Texas Journeyman Electrician exam.\n\nI can explain electrical concepts, walk through calculations, help you find rules in your own 2026 code book, and show you *why* an answer is right or wrong.\n\nWhat would you like to work on?",
+    fr: "Bonjour! Je suis votre tuteur IA Echelon, ici pour vous aider à préparer l'examen d'électricien compagnon du Texas.\n\nJe peux expliquer les notions d'électricité, détailler les calculs, vous aider à trouver les règles dans votre propre code de 2026 et vous montrer *pourquoi* une réponse est bonne ou mauvaise.\n\nSur quoi voulez-vous travailler?",
+  },
   "tutor.intro.operator": {
     en: "Hi! I'm your Echelon AI Tutor. I'm here to help you master your {region} water and wastewater operator certification exam.\n\nI can explain concepts, walk through calculations step by step, and help you understand *why* answers are right or wrong.\n\nWhat would you like to work on?",
     fr: "Bonjour! Je suis votre tuteur IA Echelon. Je suis là pour vous aider à réussir votre examen de certification d'opérateur en eau potable et en eaux usées {region}.\n\nJe peux expliquer les notions, détailler les calculs étape par étape et vous aider à comprendre *pourquoi* une réponse est bonne ou mauvaise.\n\nSur quoi voulez-vous travailler?",

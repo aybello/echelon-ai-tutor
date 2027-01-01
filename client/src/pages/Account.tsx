@@ -4,6 +4,7 @@ import { accessEndByCourse, endedPasses, passDate, passDaysLeft, usePassTerms } 
 import { PersonalBillingSession, type BillingLifetime } from "@/components/PersonalBillingSession";
 import { OperatorReceipts } from "@/components/OperatorReceipts";
 import { getAllCourses, getCoursesForFamily } from "@shared/courseRegistry";
+import { tradeForCourse } from "@shared/trades";
 import { wastewaterStreamForProduct } from "@shared/wastewaterPaths";
 // Account.tsx — Sign in / My Account
 // Design: Light theme — white cards, #F1F5F9 background, slate text (matches site)
@@ -348,6 +349,8 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
     );
   }
 
+  // The community is for water operators. Someone whose passes are all in another trade does not need it.
+  const otherTradeOnly = unlockedExamTypes.length > 0 && !unlockedExamTypes.some((t: string) => (tradeForCourse(t) ?? "water") === "water");
   const ontarioPasses = unlockedExamTypes.filter((t: string) => EXAM_META[t]?.track === "Ontario");
   const wpiPasses = unlockedExamTypes.filter((t: string) => EXAM_META[t]?.track === "WPI");
   const usPasses = unlockedExamTypes.filter((t: string) => EXAM_META[t]?.track === "US");
@@ -419,7 +422,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
         </div>
 
         {isAnyAuthenticated && <OperatorReceipts key={submittedEmail} expanded={isPersonalBilling || !hasActiveAccess} />}
-        {isAnyAuthenticated && <a href="/community" className="mb-5 flex min-h-12 flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-100 bg-blue-50 px-5 py-3 text-sm text-blue-900">
+        {isAnyAuthenticated && !otherTradeOnly && <a href="/community" className="mb-5 flex min-h-12 flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-100 bg-blue-50 px-5 py-3 text-sm text-blue-900">
           <strong>{tr("Operator community", "Communauté des opérateurs")}</strong>
           <span>{tr("Study with coworkers and share Echelon", "Étudier et partager Echelon avec vos collègues")} →</span>
         </a>}
@@ -761,7 +764,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
                 {usPasses.length > 0 && (
                   <div style={{ marginBottom: 20 }}>
                     <div style={{ fontSize: 12, fontWeight: 700, color: "#5B6B82", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 10, paddingLeft: 4 }}>
-                      {tr("🇺🇸 US Operator Certification Passes", "🇺🇸 Accès aux préparations à la certification des opérateurs aux États-Unis")}
+                      {tr("🇺🇸 US Exam Passes", "🇺🇸 Accès aux préparations d’examen aux États-Unis")}
                     </div>
                     <div className="account-card" style={{ overflow: "hidden" }}>
                       {usPasses.map((examType: string) => {
@@ -968,7 +971,7 @@ export function AccountContent({ isCurrent, returning }: BillingLifetime) {
             {tr("Rate Echelon on Google", "Évaluer Echelon sur Google")}
           </a>
           <p style={{ fontSize: 12, color: "#5B6B82", marginTop: 6 }}>
-            {tr("Your review helps other operators find quality training.", "Votre avis aide d’autres opérateurs à trouver une formation de qualité.")}
+            {otherTradeOnly ? tr("Your review helps other learners find quality training.", "Votre avis aide d’autres apprenants à trouver une formation de qualité.") : tr("Your review helps other operators find quality training.", "Votre avis aide d’autres opérateurs à trouver une formation de qualité.")}
           </p>
         </div>}
 
