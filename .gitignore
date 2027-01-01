@@ -134,3 +134,6 @@ docs/us-launch/state-dossiers/.nm-wastewater-treatment-research-notes.md
 
 # Isolated, fictional UI preview output
 .ui-preview-build/
+
+# Power engineering course packages and editorial evidence are private.
+/content/power-engineering-private/

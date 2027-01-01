@@ -1,0 +1,22 @@
+{
+  "stage": 0,
+  "paper": "4A",
+  "status": "review",
+  "bankSha256": "37d8bd7dff368ced63bb7ad1376f2dd2e735369e78753698744e00814c49459f",
+  "subtask": {
+    "4A-A.1": 20,
+    "4A-A.11": 20
+  },
+  "difficulty": {
+    "easy": 9,
+    "medium": 23,
+    "hard": 8
+  },
+  "pool": {
+    "practice": 40
+  },
+  "items": 40,
+  "calculations": 10,
+  "calculationPercent": 25.0,
+  "diagramReferences": 3
+}
