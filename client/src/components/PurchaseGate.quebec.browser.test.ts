@@ -47,7 +47,9 @@ beforeAll(async () => {
     await warmup.getByText("Contenu payé vérifié", { exact: true }).waitFor({ timeout: 4000 });
   } finally { await warmup.close(); }
   mark("setup complete");
-}, 30000);
+  // Cold CI runners can take more than 30s to launch Chromium on this
+  // heavier gate bundle. Keep test assertions unchanged.
+}, 90000);
 afterAll(async () => { await browser?.close(); });
 describe("paid courses without a local email", () => {
   it.each([
