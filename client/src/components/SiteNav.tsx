@@ -11,13 +11,15 @@ import { Link, useSearch } from "wouter";
 import {
   ArrowRight, BookOpen, ChevronDown, CircleUserRound, FileCheck2, FlaskConical, Gamepad2,
   Gauge, GraduationCap, LayoutDashboard, Menu,
-  NotebookTabs, ShieldCheck, Sigma, Sparkles, Waves, X, Zap,
+  NotebookTabs, ShieldCheck, Sigma, Sparkles, Waves, X,
 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { getActiveWorkspaceTab, getCourseForPath, getCourseWorkspaceTabs, getMobileWorkspaceTabs, isSharedFormulaPath, regionalWpiStudySearch } from "@/lib/courseNavigation";
 import { buildPricingHref, courseProvinceHref, signInHref } from "@shared/funnelNavigation";
 import { resolveCourseKey, type CourseEntry } from "@shared/courseRegistry";
+import { tradeOf } from "@shared/trades";
+import { TRADE_ICONS } from "@/lib/tradeIcons";
 import { frenchCodeList, quebecCourseCodes } from "@shared/quebecCourseCodes";
 import { readUSStudyContext } from "@shared/usStudyContext";
 import { statePracticeBank } from "@shared/pennsylvaniaBanks";
@@ -147,7 +149,8 @@ function CourseMark({ track }: { track?: CourseEntry["track"] }) {
       </svg>
     );
   }
-  const Icon = track === "construction-electrician" ? Zap : track?.includes("water") ? Waves : FlaskConical;
+  const trade = track && tradeOf({ track });
+  const Icon = trade && trade !== "water" ? TRADE_ICONS[trade] : track?.includes("water") ? Waves : FlaskConical;
   return <Icon size={22} aria-hidden="true" />;
 }
 

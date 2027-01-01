@@ -7,6 +7,7 @@
 import { renderEchelonEmail } from "../emailDesign";
 import { escapeHtml } from "../staticHead";
 import type { StudyLocale } from "../../shared/studyLocale";
+import { tradeForCourse } from "../../shared/trades";
 
 const SITE_URL = "https://echeloninstitute.ca";
 const TEXT = "background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;";
@@ -31,7 +32,7 @@ export function renderExamFollowupEmail(input: {
   const subject = fr
     ? (input.isReminder ? `Rappel : comment s'est passé votre examen ${input.courseName}?` : `Comment s'est passé votre examen ${input.courseName}?`)
     : (input.isReminder ? `Reminder: how did your ${input.courseName} exam go?` : `How did your ${input.courseName} exam go?`);
-  const electrician = input.courseKey === "electrician-309a";
+  const operator = (tradeForCourse(input.courseKey) ?? "water") === "water";
   const passed = examResultUrl(input.courseKey, "passed");
   const failed = examResultUrl(input.courseKey, "failed");
   const html = renderEchelonEmail({
@@ -39,8 +40,8 @@ export function renderExamFollowupEmail(input: {
     headingHtml: fr ? "Comment s'est passé votre examen?" : "How did your exam go?",
     bodyHtml: `
 <p style="margin:0 0 16px;${TEXT}">${fr
-      ? `Votre examen ${name} était prévu le ${escapeHtml(date)}. Que vous ayez réussi ou non, votre résultat nous aide à améliorer la préparation pour les prochains ${electrician ? "candidats" : "opérateurs"}.`
-      : `Your ${name} exam was set for ${escapeHtml(date)}. Pass or not, your result helps us improve the preparation for the next ${electrician ? "candidates" : "operators"}.`}</p>
+      ? `Votre examen ${name} était prévu le ${escapeHtml(date)}. Que vous ayez réussi ou non, votre résultat nous aide à améliorer la préparation pour les prochains ${operator ? "opérateurs" : "candidats"}.`
+      : `Your ${name} exam was set for ${escapeHtml(date)}. Pass or not, your result helps us improve the preparation for the next ${operator ? "operators" : "candidates"}.`}</p>
 <p style="margin:0 0 20px;${TEXT}">${fr
       ? "Choisissez votre résultat. Vous pourrez aussi nous dire en une minute ce qui vous a aidé et ce qu'il faudrait ajouter."
       : "Pick your result. You can also tell us in a minute what helped and what we should add."}</p>

@@ -4,6 +4,7 @@ import {
   type TrackType,
 } from "@shared/courseRegistry";
 import { readUSStudyContext } from "@shared/usStudyContext";
+import { isWaterCourse } from "@shared/trades";
 import {
   regionalDiscoverySearch,
   siteForHostname,
@@ -125,7 +126,7 @@ export function labLink(search: string, options: LabOptions = {}): string {
   }
   const course = resolveCourseKey(options.course ?? "");
   const active =
-    course?.isActive && course.track !== "construction-electrician"
+    course?.isActive && isWaterCourse(course)
       ? course
       : undefined;
   const usHost =

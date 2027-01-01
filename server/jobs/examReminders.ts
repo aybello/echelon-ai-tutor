@@ -3,6 +3,7 @@ import { and, eq } from "drizzle-orm";
 import { EXAM_FOLLOWUP_INTERVALS, EXAM_FOLLOWUP_MAX_DAYS_AFTER, EXAM_REMINDER_INTERVALS, parseReminderHistory, recordExamReminder } from "../examDateRecords";
 import { examOutcomes } from "../../drizzle/schema";
 import { resolveCourseKey } from "../../shared/courseRegistry";
+import { tradeForCourse } from "../../shared/trades";
 import { localeForCourse } from "../../shared/studyLocale";
 import { renderExamFollowupEmail } from "./examFollowupEmail";
 import type { Database } from "../stripe/eventLedger";
@@ -114,7 +115,7 @@ function getReminderHtml(
 <p style="margin:0 0 6px;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
                 To remove your exam date, visit your <a href="${accountUrl}" style="background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;text-decoration:underline;">Account page</a>.
               </p>
-<p style="margin:12px 0 0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Echelon Institute · Canada's AI-powered exam prep for ${productKey === "electrician-309a" ? "skilled trades" : "water &amp; wastewater operators"}</p>
+<p style="margin:12px 0 0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">Echelon Institute · Canada's AI-powered exam prep for ${(tradeForCourse(productKey) ?? "water") === "water" ? "water &amp; wastewater operators" : "skilled trades"}</p>
 
 `,
       titleHtml: `Echelon Institute`

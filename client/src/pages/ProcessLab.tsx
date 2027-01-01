@@ -31,6 +31,7 @@ import { guideNavigation } from "@/lib/guideNavigation";
 import { GUIDE_BY_ID } from "@/lib/guideRegistry";
 import { guideSteps, labLink } from "@/lib/processLabLinks";
 import { resolveCourseKey } from "@shared/courseRegistry";
+import { isWaterCourse } from "@shared/trades";
 import {
   incidents,
   lessonFor,
@@ -96,7 +97,7 @@ function lessonCourse(
   // A related unit (e.g. tower storage) still belongs to the learner’s starting pass.
   if (
     active?.isActive &&
-    active.track !== "construction-electrician" &&
+    isWaterCourse(active) &&
     ((active.provinceOrRegion === "united-states") === us ||
       active.examFamily === "western")
   )

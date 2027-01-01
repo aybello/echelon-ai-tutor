@@ -16,6 +16,7 @@ import { QUEBEC_PRACTICE_BANKS } from "./quebecBanks";
 
 import { isNovaScotiaCourseSupported } from "./novaScotiaPreparation";
 import { US_STATE_PRACTICE_BANKS } from "./pennsylvaniaBanks";
+import { tradeForCourse } from "./trades";
 import { wastewaterPassName, wastewaterPaths, wastewaterProductKey, wastewaterStreams, wastewaterStudyHref } from "./wastewaterPaths";
 import { US_SHARED_WPI_PRICES, US_STATE_USD_TIERS, usStateUsdPriceCents } from "./usStatePricing";
 import { INDIVIDUAL_PRICES_CAD } from "./pricingCatalogue";
@@ -674,18 +675,22 @@ export const PRODUCT_STUDY_PATHS: Record<string, ProductStudyPaths> = {
   }])),
 };
 
+/**
+ * The historical All-Access bundle was sold as every course on the platform,
+ * which then meant water and wastewater operators. Resolve it dynamically so
+ * renamed or added operator courses do not silently disappear from
+ * grandfathered access. It names water, so a new trade is never given away.
+ */
+export function allAccessExamTypes(examTypes: readonly string[]): string[] {
+  return examTypes.filter(examType => tradeForCourse(examType) === "water");
+}
+
 /** Given a product key, return all exam types it unlocks */
 export function getUnlockedExamTypes(productKey: string): string[] {
   const product = getProductByKey(productKey);
   if (!product) return [];
 
-  // The historical All-Access bundle was sold as every course on the
-  // platform. Resolve it dynamically so newly renamed or added canonical
-  // exam types do not silently disappear from grandfathered access. It covered
-  // water and wastewater operators only, so skilled-trades courses stay out.
-  if (product.key === "bundle-all-access") {
-    return ALL_INDIVIDUAL_EXAM_TYPES.filter(examType => examType !== "electrician-309a");
-  }
+  if (product.key === "bundle-all-access") return allAccessExamTypes(ALL_INDIVIDUAL_EXAM_TYPES);
 
   return [...product.examTypes];
 }

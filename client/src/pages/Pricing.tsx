@@ -33,6 +33,7 @@ import { sharedWpiCheckoutSelection, readIndividualCheckoutContext } from "@/lib
 import USCourseFit from "@/components/USCourseFit";
 import { usCatalogueProduct } from "@/lib/usCoursePass";
 import { resolveCourseKey } from "@shared/courseRegistry";
+import { tradeForCourse } from "@shared/trades";
 import { hostnameFromAuthority, regionalDiscoverySearch, SITE_ORIGINS, siteForHostname } from "@shared/sitePolicy";
 import { getSubscriptionExamTypes, EXAM_LABELS } from "@/lib/examMeta";
 import { useProvince } from "@/hooks/useProvince";
@@ -1463,9 +1464,9 @@ export default function Pricing() {
   }
   const visibleKeys = new Set(relevantIndividualProducts.map(product => product.key));
   const inventory = operatorInventory(commercialAvailability.isError ? undefined : commercialAvailability.data?.products.filter(product => visibleKeys.has(product.key)));
-  // The inventory counts water and wastewater banks. The electrician course is sold here too, so its questions count toward this page's total.
+  // The inventory counts water and wastewater banks. Other trades are sold here too, so their questions count toward this page's total.
   const tradeCounts = new Map((commercialAvailability.isError ? [] : commercialAvailability.data?.products ?? [])
-    .filter(product => visibleKeys.has(product.key) && resolveCourseKey(product.key)?.track === "construction-electrician")
+    .filter(product => visibleKeys.has(product.key) && (tradeForCourse(product.key) ?? "water") !== "water")
     .map(product => [product.key, product.questionCount]));
   const liveQuestionTotal = inventory.live ? [...tradeCounts.values()].reduce((sum, count) => sum + count, inventory.questions) : 0;
   const liveCourseLabel = commercialAvailability.isError

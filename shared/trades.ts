@@ -1,0 +1,79 @@
+import { resolveCourseKey, type CourseEntry, type TrackType } from "./courseRegistry";
+
+/**
+ * The trades Echelon teaches.
+ *
+ * A trade organizes the site: names, icons, links and which study tools make
+ * sense. It never decides price, checkout, access, currency or team seats. Those
+ * stay with the product, the purchase and the course.
+ *
+ * Do not add a trade here until the owner has approved it for the public site.
+ * There is no "hidden" switch, because a hidden entry still reaches pages,
+ * search and price lists that build themselves from shared data.
+ */
+export type TradeId = "water" | "electrician" | "machinist";
+
+export interface Trade {
+  id: TradeId;
+  name: { en: string; fr: string };
+  /** One short line under the name. */
+  detail: { en: string; fr: string };
+  /** Where a visitor starts. Water starts in the course finder on the homepage. */
+  start: string;
+}
+
+export const TRADES: readonly Trade[] = [
+  {
+    id: "water",
+    name: { en: "Water & wastewater", fr: "Eau potable et eaux usées" },
+    detail: { en: "Find an operator course below", fr: "Choisissez un cours ci-dessous" },
+    start: "/#find-course",
+  },
+  {
+    id: "electrician",
+    name: { en: "Electrician", fr: "Électricien" },
+    detail: { en: "Ontario 309A · Red Seal", fr: "Ontario 309A · Sceau rouge (anglais)" },
+    start: "/electrician-309a",
+  },
+  {
+    // A free course with its own page and questions. It has no product or registry entry.
+    id: "machinist",
+    name: { en: "Machinist", fr: "Machiniste" },
+    detail: { en: "Ontario 429A · Free", fr: "Ontario 429A · Gratuit (anglais)" },
+    start: "/machinist-429a",
+  },
+];
+
+/**
+ * Every exam track belongs to one trade. This is the only place that says which,
+ * so a new track does not compile until someone decides. Province and class
+ * cannot answer it: Ontario and level zero describe both OIT and 309A.
+ */
+const TRADE_OF_TRACK: Record<TrackType, TradeId> = {
+  "water-treatment": "water",
+  "wastewater-treatment": "water",
+  "water-distribution": "water",
+  "wastewater-collection": "water",
+  "water-quality": "water",
+  oit: "water",
+  "construction-electrician": "electrician",
+};
+
+export function tradeOf(course: Pick<CourseEntry, "track">): TradeId {
+  return TRADE_OF_TRACK[course.track];
+}
+
+/** Accepts a course key or an old alias. An unknown course has no trade. */
+export function tradeForCourse(key?: string | null): TradeId | undefined {
+  const course = key ? resolveCourseKey(key) : undefined;
+  return course && tradeOf(course);
+}
+
+/**
+ * Operator guides, the process lab, equipment lessons, the community and the
+ * operator question counts are about water. Ask for water by name, so the next
+ * trade does not inherit them.
+ */
+export function isWaterCourse(course?: Pick<CourseEntry, "track"> | null): boolean {
+  return !!course && tradeOf(course) === "water";
+}

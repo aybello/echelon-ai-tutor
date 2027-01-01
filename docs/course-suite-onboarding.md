@@ -20,6 +20,10 @@ Keep answer keys, scoring, attempt deadlines, first-submission locks and review 
 
 For signed-split courses, `all` is reserved for the unfiltered practice view and cannot be a section ID. The server publication gate also rejects unsupported locales. A resumed active packet must match its saved ticket. Submitted reports must agree with their item selections, declared pass threshold and complete unique per-section counts. Reject inconsistent packets rather than replacing the server's grade. Progress adapters must refuse stale mock writes after a matching accepted receipt and return false so the controller does not send an unnecessary finish retry; explicit discard remains available.
 
+## Place the course in a trade
+
+A new exam track does not compile until [the trade list](../shared/trades.ts) says which trade it belongs to. Use `isWaterCourse` or `tradeForCourse` for anything that depends on the trade, such as guides, labs, wording or counts. Use the course key only for behaviour that belongs to that one exam. Products, prices, access and team seats do not read the trade, apart from old All-Access passes, which open water courses only.
+
 ## Access, accounting and release
 
 The suite does not grant paid access, create a price, activate a certification or change team entitlements. Bind the appropriate existing server access policy separately. The free machinist adapter retains no-sign-in access and the existing ten lifetime free tutor messages per course. Provider failures release the existing reservation; a concise retry shares the original reservation.

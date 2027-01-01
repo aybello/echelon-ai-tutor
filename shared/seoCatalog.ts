@@ -1,4 +1,5 @@
 import { getAllCourses, getCourseByKey, type CourseEntry } from "./courseRegistry";
+import { tradeForCourse } from "./trades";
 import { INDIVIDUAL_PRODUCTS } from "./products";
 import { statePracticeBank } from "./pennsylvaniaBanks";
 import { getReleasedUSProduct } from "./usCommercialRelease";
@@ -252,7 +253,7 @@ export function getCourseSeoPage(courseKey: string): CourseSeoPage | undefined {
 export function getCoursesForRegion(page: RegionSeoPage): CourseSeoPage[] {
   return COURSE_SEO_PAGES.filter(course =>
     page.courseFamily === "ontario"
-      ? course.jurisdictionLabel === "Ontario" && course.courseKey !== "electrician-309a"
+      ? course.jurisdictionLabel === "Ontario" && tradeForCourse(course.courseKey) === "water"
       : course.jurisdictionLabel === "WPI-aligned jurisdictions"
   );
 }

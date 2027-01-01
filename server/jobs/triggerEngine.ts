@@ -25,7 +25,7 @@ import {
 import { eq, and, desc, gte, sql, or, isNull } from "drizzle-orm";
 import { invokeLLM } from "../_core/llm";
 import { ENV } from "../_core/env";
-import { resolveCourseKey } from "../../shared/courseRegistry";
+import { tradeForCourse } from "../../shared/trades";
 import { resolveEntitlementsByEmail } from "../_core/access";
 import { resolvePrimaryStudyFocus } from "../_core/studyFocus";
 import nodemailer, { type Transporter, type SendMailOptions } from "nodemailer";
@@ -565,7 +565,7 @@ export async function runTriggerEngine(assertOwned: () => Promise<void> = async 
 
       // Generate personalized email via LLM
       const firstName = (name ?? "").split(" ")[0] || "there";
-      const electrician = resolveCourseKey(studentData.examProductKey ?? currentExamType)?.track === "construction-electrician";
+      const electrician = tradeForCourse(studentData.examProductKey ?? currentExamType) === "electrician";
       const emailBody = await generateEmailBody(trigger, firstName, electrician);
       const emailHtml = wrapEmailHtml(emailBody, trigger.subject, electrician);
 

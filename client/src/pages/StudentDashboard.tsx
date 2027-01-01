@@ -43,6 +43,7 @@ import {
 } from "chart.js";
 import { Bar, Doughnut, Line } from "react-chartjs-2";
 import { resolveCourseKey } from "@shared/courseRegistry";
+import { isWaterCourse } from "@shared/trades";
 import { hostnameFromAuthority, siteForHostname } from "@shared/sitePolicy";
 import { EndedPassList } from "@/components/EndedPassList";
 import { accessEndByCourse, endedPasses, passDate, passDaysLeft, usePassTerms } from "@/lib/passTerms";
@@ -519,7 +520,8 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
 
   const focusCourse = (dashboardCourseKey ? resolveCourseKey(dashboardCourseKey) : undefined)
     ?? (activation.data?.course.courseKey ? resolveCourseKey(activation.data.course.courseKey) : undefined);
-  const tradeCourse = focusCourse?.track === "construction-electrician";
+  // A learner with no course yet still sees the operator dashboard.
+  const tradeCourse = !!focusCourse && !isWaterCourse(focusCourse);
   const regionalSearch = regionalWpiStudySearch(focusCourse, dashboardSearch);
   const hostRegion = siteForHostname(hostnameFromAuthority(globalThis.window?.location?.host))?.region;
   // Shared WPI banks can use the US question pool even without a state-specific mock.

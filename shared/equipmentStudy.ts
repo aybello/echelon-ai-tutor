@@ -1,4 +1,5 @@
 import { resolveCourseKey } from "./courseRegistry";
+import { isWaterCourse } from "./trades";
 import { withUSStudyContext } from "./usStudyContext";
 
 export interface EquipmentFocus {
@@ -101,7 +102,7 @@ export function equipmentCourse(key?: string | null) {
   return course &&
     course.isActive &&
     course.examFamily !== "qc-state" &&
-    course.track !== "construction-electrician"
+    isWaterCourse(course)
     ? course
     : undefined;
 }
