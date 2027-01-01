@@ -28,7 +28,7 @@ export const TEXAS_ELECTRICIAN_NOTES: Record<TexasElectricianAreaCode, TexasElec
       "Main, system and supply-side bonding jumpers do related jobs in different places. The place gives the jumper its name.",
       "A source is separately derived only if its circuit conductors have no direct connection to another source, other than through grounding and bonding. Check the neutral before you decide.",
       "Read the question for volts to ground or volts between lines. On 480Y/277 V, they are 277 V and 480 V.",
-      "Know these cold: volts = amps x ohms, watts = volts x amps, and three-phase watts = line volts x line amps x 1.732 x power factor.",
+      "Know these cold: volts = amps x ohms, volt-amperes = volts x amps, and watts = volt-amperes x power factor. For three phase, multiply by 1.732 as well.",
       "On drawings, a one-line diagram shows what feeds what. Use the scaled floor plan for distance and the panel schedule for circuit details.",
     ],
     workedExamples: [

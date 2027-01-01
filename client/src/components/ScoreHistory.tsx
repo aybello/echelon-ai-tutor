@@ -6,7 +6,7 @@ import { trpc } from "@/lib/trpc";
 import { isPaCourse } from "@shared/pennsylvaniaSession";
 import { quebecStudyBank, type QuebecStudyKey } from "@shared/quebecStudyBanks";
 import { QC_PRACTICE_MOCK } from "@shared/quebecBanks";
-import { TEXAS_ELECTRICIAN, TEXAS_ELECTRICIAN_PART_KEYS, TEXAS_ELECTRICIAN_PARTS } from "@shared/texasElectricianBlueprint";
+import { TEXAS_ELECTRICIAN, TEXAS_ELECTRICIAN_PARTS, texasElectricianPartForGrade } from "@shared/texasElectricianBlueprint";
 
 interface ScoreHistoryProps {
   sessionId: string;
@@ -14,6 +14,8 @@ interface ScoreHistoryProps {
   stream?: "water" | "wastewater";
   /** The current attempt's score (0–1) — excluded from the history list since it's already shown in the hero */
   currentResultId?: number;
+  /** The form just finished. The two Texas electrician parts are separate exams, so each keeps its own history. */
+  municipalGrade?: string;
   /** If true, only shows Math Practice (calc-only) sessions */
   calcOnly?: boolean;
 }
@@ -30,18 +32,15 @@ function formatTime(seconds: number | null): string {
   return `${m}m ${s.toString().padStart(2, "0")}s`;
 }
 
-export default function ScoreHistory({ sessionId, examType, stream, calcOnly }: ScoreHistoryProps) {
-  const { data: saved, isLoading } = trpc.exam.getHistory.useQuery(
-    { sessionId, examType, stream, calcOnly },
+export default function ScoreHistory({ sessionId, examType, stream, calcOnly, municipalGrade }: ScoreHistoryProps) {
+  const part = examType === TEXAS_ELECTRICIAN.courseKey ? texasElectricianPartForGrade(municipalGrade) : undefined;
+  const { data: history, isLoading } = trpc.exam.getHistory.useQuery(
+    { sessionId, examType, stream, calcOnly, ...(part && { municipalGrade: TEXAS_ELECTRICIAN_PARTS[part].grade }) },
     { enabled: !!sessionId }
   );
 
   const bank = quebecStudyBank(examType);
   const french = !!bank;
-  // The two Texas electrician parts are separate exams. Show only the part just finished, which its scored length identifies.
-  const part = examType === TEXAS_ELECTRICIAN.courseKey
-    ? TEXAS_ELECTRICIAN_PART_KEYS.find(key => TEXAS_ELECTRICIAN_PARTS[key].scored === saved?.[0]?.total) : undefined;
-  const history = part ? saved?.filter(result => result.total === TEXAS_ELECTRICIAN_PARTS[part].scored) : saved;
   const title = french ? "Historique des résultats" : part ? `Your ${TEXAS_ELECTRICIAN_PARTS[part].name} Scores` : "Your Score History";
   const threshold = bank && "passPercent" in bank ? bank.passPercent : Math.round(QC_PRACTICE_MOCK.passThreshold * 100);
   if (isLoading) {

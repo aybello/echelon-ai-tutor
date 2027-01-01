@@ -1687,7 +1687,7 @@ function MockExamWorkspace({
           </div>
 
           {/* Score history */}
-          {!legacyAnonymousSession && <ScoreHistory sessionId={sessionId} examType={scoreExamType ?? productKey} stream={stream} />}
+          {!legacyAnonymousSession && <ScoreHistory sessionId={sessionId} examType={scoreExamType ?? productKey} stream={stream} municipalGrade={municipalGrade} />}
 
           {/* Module breakdown — weakest first */}
           <div style={{ background: "#fff", borderRadius: 16, padding: "24px", marginBottom: 24, boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>

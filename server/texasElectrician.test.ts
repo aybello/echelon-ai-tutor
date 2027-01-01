@@ -70,6 +70,24 @@ beforeEach(() => {
 });
 afterEach(() => vi.mocked(Math.random).mockRestore?.());
 
+describe("Texas electrician score history", () => {
+  const history = (input: object) => learner().exam.getHistory({ sessionId: "test", examType: COURSE, ...input } as never);
+
+  it.each([["TX-NEC", 56], ["TX-CALC", 24]] as const)("reads the last results of one part only: %s", async (municipalGrade, scored) => {
+    const { filters } = useDb();
+    await history({ municipalGrade });
+    const [read] = filters.filter(filter => filter.table === examResults);
+    expect(read.sql).toContain("`total` = ?");
+    expect(read.params).toContain(scored);
+  });
+
+  it("leaves every other course's history unfiltered by length", async () => {
+    const { filters } = useDb();
+    await learner().exam.getHistory({ sessionId: "test", examType: "oit", municipalGrade: "TX-CALC" } as never);
+    expect(filters.filter(filter => filter.table === examResults)[0].sql).not.toContain("`total` = ?");
+  });
+});
+
 describe("Texas electrician outline", () => {
   it("matches the December 2026 bulletin", () => {
     expect(TEXAS_ELECTRICIAN_PARTS).toEqual({

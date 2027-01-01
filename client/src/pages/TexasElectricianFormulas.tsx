@@ -21,13 +21,13 @@ export const TEXAS_FORMULA_CATEGORIES: ElectricianFormulaCategory[] = [
     formulas: [
       {
         name: "Current of a single-phase load",
-        formula: "I = P ÷ E",
+        formula: "I = VA ÷ E",
         variables: [
           { sym: "I", desc: "Current (A)" },
-          { sym: "P", desc: "Load (W or VA)" },
+          { sym: "VA", desc: "Load in volt-amperes. For a heater, watts and volt-amperes are the same" },
           { sym: "E", desc: "Voltage the load is connected to (V)" },
         ],
-        when: "You have a load in watts or volt-amperes and need amperes. Almost every sizing question starts here.",
+        when: "You have a load in volt-amperes and need amperes. If the load is in watts and has a power factor, divide the watts by the power factor first.",
         example: {
           problem: "A 9,000 W electric heater is connected at 240 V, single phase. What current does it draw?",
           steps: [{ find: "I", work: "9,000 ÷ 240", result: "37.5 A" }],
