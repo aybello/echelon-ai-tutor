@@ -24,48 +24,6 @@ export type CertificationSourceUsage =
   | "permission_granted"
   | "licensed_access_required";
 
-export type CertificationBankReleaseChannel =
-  | "internal"
-  | "beta"
-  | "public"
-  | "retired";
-
-export type CertificationContentStatus =
-  | "draft"
-  | "editorial_approved"
-  | "technical_approved"
-  | "beta_approved"
-  | "rejected"
-  | "retired";
-
-export interface CertificationBankVersionGovernance {
-  programKey: string;
-  bankKey: string;
-  versionKey: string;
-  blueprintVersion: string;
-  releaseChannel: CertificationBankReleaseChannel;
-  active: boolean;
-  commercialEligibility: boolean;
-  teamEligibility: boolean;
-  retiredAt: string | null;
-}
-
-export interface GovernedCertificationContent {
-  programKey: string;
-  blueprintVersion: string;
-  sourceId: string;
-  contentStatus: CertificationContentStatus;
-  publicEligibility: boolean;
-  retiredAt: string | null;
-}
-
-export interface CertificationSourceGovernance {
-  id: string;
-  usage: CertificationSourceUsage;
-  verifiedAt: string;
-  approvedForQuestionAuthoring: boolean;
-}
-
 export interface CertificationProgramSource {
   id: string;
   title: string;
@@ -150,7 +108,10 @@ export const ELECTRICIAN_309A_PROGRAM: CertificationProgram = {
     credentialCode: "309A",
     redSeal: true,
   },
-  lifecycle: "closed_beta",
+  // Free beta until the 2027 rewrite. Sold since then as an ordinary course:
+  // its questions are in the shared `questions` table, and the rows left in the
+  // certification_* tables are history only.
+  lifecycle: "commercial",
   currentBlueprintVersion: ELECTRICIAN_309A_BLUEPRINT_VERSION,
   blueprints: [
     {
@@ -162,6 +123,7 @@ export const ELECTRICIAN_309A_PROGRAM: CertificationProgram = {
       sourceIds: [
         "red-seal-trade-page",
         "red-seal-current-exam-weightings",
+        "red-seal-exam-information",
         "red-seal-exam-prep-guide",
         "skilled-trades-ontario-309a",
       ],
@@ -188,6 +150,16 @@ export const ELECTRICIAN_309A_PROGRAM: CertificationProgram = {
       usage: "public_official_reference",
       approvedForQuestionAuthoring: true,
       notes: "Canonical Major Work Activity and task weighting for the current exam.",
+    },
+    {
+      id: "red-seal-exam-information",
+      title: "Construction Electrician exam information",
+      publisher: "Red Seal Program",
+      url: "https://red-seal.ca/eng/trades/constelectric/exam-information.shtml",
+      verifiedAt: "2027-01-01",
+      usage: "public_official_reference",
+      approvedForQuestionAuthoring: true,
+      notes: "Publishes the number of exam questions for each of the 28 tasks.",
     },
     {
       id: "red-seal-exam-prep-guide",
@@ -224,7 +196,7 @@ export const ELECTRICIAN_309A_PROGRAM: CertificationProgram = {
   launch: {
     publicPreviewApproved: true,
     publicDeliveryApproved: true,
-    sellable: false,
+    sellable: true,
     teamAssignable: false,
   },
 };
@@ -259,35 +231,6 @@ export function isCertificationQuestionPubliclyDeliverable(
   return surface === "practice"
     ? question.approvedForPractice
     : question.approvedForMock;
-}
-
-/**
- * A public preview is a limited, clearly labelled product demonstration. It is
- * deliberately separate from learner practice and mock delivery: it cannot
- * create an entitlement, become sellable, or be assigned to a Team.
- */
-export function isCertificationQuestionPublicPreviewable(
-  program: CertificationProgram,
-  question: CertificationQuestionGovernance,
-): boolean {
-  if (program.lifecycle !== "public_preview" && program.lifecycle !== "closed_beta") return false;
-  if (!program.launch.publicPreviewApproved) return false;
-  if (question.programKey !== program.programKey) return false;
-  if (question.blueprintVersion !== program.currentBlueprintVersion) return false;
-  if (!question.sourceVerifiedAt) return false;
-  if (question.reviewStatus === "rejected") return false;
-  return question.retiredAt === null;
-}
-
-export function selectCertificationQuestionsForPublicPreview<
-  T extends CertificationQuestionGovernance,
->(questions: readonly T[], programKey: string): T[] {
-  const program = getCertificationProgram(programKey);
-  if (!program) return [];
-
-  return questions.filter((question) =>
-    isCertificationQuestionPublicPreviewable(program, question),
-  );
 }
 
 /**
@@ -326,55 +269,6 @@ export function selectCertificationQuestionsForInternalReview<
       question.blueprintVersion === program.currentBlueprintVersion &&
       question.reviewStatus !== "rejected" &&
       question.retiredAt === null,
-  );
-}
-
-/**
- * The governed free beta is a release channel, not a commerce entitlement.
- * Every gate is repeated here so an active bank alone can never expose draft,
- * stale, unlicensed, commercial, Teams, rejected, or retired content.
- */
-export function isCertificationContentBetaDeliverable(
-  program: CertificationProgram,
-  bank: CertificationBankVersionGovernance,
-  item: GovernedCertificationContent,
-  source: CertificationSourceGovernance | undefined,
-): boolean {
-  if (program.lifecycle !== "public_preview" && program.lifecycle !== "closed_beta") return false;
-  if (!program.launch.publicPreviewApproved) return false;
-  if (!program.launch.publicDeliveryApproved) return false;
-  if (program.launch.sellable || program.launch.teamAssignable) return false;
-  if (bank.programKey !== program.programKey || bank.bankKey !== program.bankKey) return false;
-  if (bank.blueprintVersion !== program.currentBlueprintVersion) return false;
-  if (!bank.active || bank.releaseChannel !== "beta") return false;
-  if (bank.commercialEligibility || bank.teamEligibility || bank.retiredAt !== null) return false;
-  if (item.programKey !== program.programKey) return false;
-  if (item.blueprintVersion !== program.currentBlueprintVersion) return false;
-  if (item.contentStatus !== "beta_approved" || !item.publicEligibility) return false;
-  if (item.retiredAt !== null) return false;
-  if (!source || source.id !== item.sourceId || !source.verifiedAt) return false;
-  if (!source.approvedForQuestionAuthoring) return false;
-  return source.usage === "public_official_reference" || source.usage === "permission_granted";
-}
-
-export function selectCertificationContentForBeta<
-  T extends GovernedCertificationContent,
->(
-  items: readonly T[],
-  programKey: string,
-  bank: CertificationBankVersionGovernance,
-  sources: readonly CertificationSourceGovernance[],
-): T[] {
-  const program = getCertificationProgram(programKey);
-  if (!program) return [];
-  const sourcesById = new Map(sources.map((source) => [source.id, source]));
-  return items.filter((item) =>
-    isCertificationContentBetaDeliverable(
-      program,
-      bank,
-      item,
-      sourcesById.get(item.sourceId),
-    ),
   );
 }
 

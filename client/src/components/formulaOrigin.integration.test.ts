@@ -151,23 +151,21 @@ describe("client FAQ hydration copy", () => {
     const answer = answers.get("Which certifications are supported?")!;
     for (const phrase of ["starting with water and wastewater", "Ontario 309A Construction Electrician", "supported US jurisdictions", "not every trade or exam is offered", "full, partial, or limited"]) expect(answer).toContain(phrase);
   });
-  it("preserves paid operator and Teams Flex terms with the free 309A exception", () => {
+  it("states individual and Teams Flex terms and keeps 309A out of team plans", () => {
     const answer = answers.get("How long does access last?")!;
-    expect(answer).toContain("For paid operator courses");
     expect(answer).toContain("12 months of access to one selected course from successful payment");
     expect(answer).toContain("New Teams Flex passes give each operator 6 months of access from activation. Activate within 12 months of purchase.");
-    expect(answer).toContain("Ontario 309A practice and mock exams are free.");
+    expect(answer).toContain("Team plans do not include Ontario 309A.");
   });
-  it("limits the paid preview claim and explicitly preserves free 309A practice and mocks", () => {
+  it("offers the free preview on paid courses and never calls 309A free", () => {
     const answer = answers.get("Can I try Echelon before paying?")!;
-    expect(answer).toContain("Paid operator courses include 15 free practice questions");
-    expect(answer).toContain("Individual Exam Pass or an assigned team licence");
-    expect(answer).toContain("Ontario 309A practice and mock exams are free.");
+    expect(answer).toContain("Paid courses include 15 free practice questions");
+    expect(answer).toContain("Ontario 309A requires an Individual Exam Pass.");
+    for (const value of answers.values()) expect(value).not.toMatch(/309A[^.]* free/);
     expect(answer).not.toContain("every course");
   });
   it("makes inclusions course-specific and leaves the refund policy paragraph unchanged", () => {
     expect(answers.get("What does Echelon include?")).toContain("Course inclusions and question totals vary by course.");
-    expect(answers.get("What does Echelon include?")).toContain("not every tool is included in Ontario 309A preparation");
     expect(answers.get("How do refunds work?")).toBe("Refund eligibility depends on the product and timing. Review the Refund Policy before purchase or contact abello@echeloninstitute.ca.");
   });
 });

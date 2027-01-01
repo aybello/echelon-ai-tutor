@@ -704,10 +704,10 @@ describe("CourseInteractiveLearning isolated browser", () => {
     });
   });
 
-  it("does not query the bank for the 309A beta", async () => {
+  it("sends 309A learners to the course’s own games page without querying the bank", async () => {
     await withCourse("electrician-309a", {}, async page => {
       await heading(page, "Ontario 309A Construction Electrician").waitFor();
-      await page.getByText(/interactive practice is not available for the 309A beta/i).waitFor();
+      expect(await page.getByRole("link", { name: "Open the 309A games" }).getAttribute("href")).toBe("/electrician-309a-games");
       expect(await calls(page)).toEqual([]);
       expect(await contentCalls(page)).toEqual([]);
       expect(await page.getByRole("link", { name: /back to course practice/i }).getAttribute("href")).toBe("/electrician-309a");

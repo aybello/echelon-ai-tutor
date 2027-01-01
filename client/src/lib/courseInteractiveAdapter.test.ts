@@ -208,6 +208,17 @@ describe("adaptCourseQuestionsToInteractiveDrills", () => {
     }
   });
 
+  it("accepts ordinary wording from a bank whose questions stand alone, but never a question that needs a drawing or steps", () => {
+    const standAlone = { ...first(), question: "A fictional motor hums and its shaft stays still. What stops it?" };
+    const option = { standAloneQuestions: true };
+    expect(adaptCourseQuestionsToInteractiveDrills([standAlone]).validQuestionCount).toBe(0);
+    const result = adaptCourseQuestionsToInteractiveDrills([standAlone], option);
+    expect(swipe(result.examples)[0].source?.question).toBe(standAlone.question);
+    for (const extra of [{ diagramId: "E03" }, { steps: [{ l: "Step 1", c: "Context" }] }, { question: "In the circuit shown, what stops it?" }]) {
+      expect(adaptCourseQuestionsToInteractiveDrills([{ ...standAlone, ...extra }], option).validQuestionCount).toBe(0);
+    }
+  });
+
   it("does not use questions from earlier calls or another course", () => {
     const courseA = first();
     const courseB = second();

@@ -64,7 +64,7 @@ beforeAll(async () => {
           return { path: args.path, namespace: "mock" };
         });
         builder.onLoad({ filter: /.*/, namespace: "mock" }, args => {
-          if (args.path === "@/lib/nextStepHref") return { contents: `export const isQuick10Eligible=key=>key && key!=="electrician-309a"; export const quick10Href=(key,search)=>"/quick-10?course="+key;` };
+          if (args.path === "@/lib/nextStepHref") return { contents: `export const isQuick10Eligible=key=>Boolean(key); export const quick10Href=(key,search)=>"/quick-10?course="+key;` };
           if (args.path === "sonner") return { contents: `
             window.toasts=[];
             export const toast=Object.assign(message=>window.toasts.push(message), {error(message){window.toasts.push(message)},warning(message){window.toasts.push(message)}});
@@ -187,14 +187,13 @@ describe("QuizShell saved bookmark state in an isolated browser", () => {
     });
   }
 
-  it("runs Retry and 309A ordinary Quick 10 through the active session handler", async () => {
+  it("runs Retry through the active session handler and opens the 309A Quick 10 screen", async () => {
     const page = await setup();
     try {
       await page.getByRole("button", {name: /Retry 2 mistakes/}).click();
       expect(await page.evaluate(() => (window as any).changedMode)).toBe("missed");
       await page.evaluate(() => (window as any).showCourse("electrician-309a"));
-      await page.getByRole("button", {name: /Quick 10/}).click();
-      expect(await page.evaluate(() => (window as any).changedMode)).toBe("quick10");
+      expect(await page.getByRole("link", {name: /Quick 10/}).getAttribute("href")).toBe("/quick-10?course=electrician-309a");
     } finally { await page.close(); }
   });
   it("renders the durable bookmark for each displayed question", async () => {

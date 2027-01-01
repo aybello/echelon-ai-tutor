@@ -28,9 +28,12 @@ describe("commercial availability", () => {
     ]);
   });
 
-  it("keeps a future 309A catalogue product out of individual checkout until a separate commercial approval", () => {
-    expect(NON_COMMERCIAL_PRODUCT_KEYS).toContain("electrician-309a");
-    expect(new Set<string>(COMMERCIAL_RELEASE_PRODUCT_KEYS).has("electrician-309a")).toBe(false);
+  it("sells 309A only once its practice bank reaches the minimum, and blocks no other course by name", () => {
+    expect(NON_COMMERCIAL_PRODUCT_KEYS).toEqual([]);
+    for (const [questionCount, released] of [[undefined, 0], [MINIMUM_LIVE_QUESTION_COUNT - 1, 0], [MINIMUM_LIVE_QUESTION_COUNT, 1]] as const) {
+      const counts = new Map(questionCount === undefined ? [] : [["electrician-309a", questionCount]]);
+      expect(selectCommercialAvailability([{ key: "electrician-309a" }], counts)).toHaveLength(released);
+    }
     expect(COMMERCIAL_RELEASE_PRODUCT_KEYS.every((key) =>
       ALL_PRODUCTS.some((product) => product.key === key),
     )).toBe(true);

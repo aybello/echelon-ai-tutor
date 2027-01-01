@@ -171,8 +171,11 @@ describe("quick10.start", () => {
     await expect(caller().start()).rejects.toMatchObject({ code: "BAD_REQUEST" });
   });
 
-  it("refuses the 309A course, which keeps its own flow", async () => {
-    await expect(caller().start({ courseKey: "electrician-309a" })).rejects.toMatchObject({ code: "FORBIDDEN" });
+  it("serves 309A like any other course", async () => {
+    const result = await caller().start({ courseKey: "electrician-309a" });
+    expect(result).toMatchObject({ courseKey: "electrician-309a", courseName: "Ontario 309A Construction Electrician" });
+    expect(result.questions).toHaveLength(10);
+    expect(JSON.stringify(result.questions)).not.toMatch(/correctIndex|explanation|SECRET/);
   });
 
   it("reads the learner's history only for the verified identity, never a typed email", async () => {
@@ -200,12 +203,12 @@ describe("quick10.courses", () => {
     vi.mocked(resolvePrimaryStudyFocus).mockResolvedValue({ courseKey: null, examType: null, source: "none" } as never);
     expect((await caller().courses()).currentCourseKey).toBe("class1-water");
   });
-  it("never lists 309A", async () => {
+  it("lists 309A for a learner who has a pass", async () => {
     vi.mocked(getAccessibleCoursesForIdentity).mockResolvedValue([course("electrician-309a"), course("class1-water")] as never);
     vi.mocked(resolvePrimaryStudyFocus).mockResolvedValue({ courseKey: "electrician-309a", examType: "electrician-309a", source: "attempts" } as never);
     const result = await caller().courses();
-    expect(result.courses.map(c => c.courseKey)).toEqual(["class1-water"]);
-    expect(result.currentCourseKey).toBe("class1-water");
+    expect(result.courses.map(c => c.courseKey)).toEqual(["electrician-309a", "class1-water"]);
+    expect(result.currentCourseKey).toBe("electrician-309a");
   });
 });
 
@@ -294,9 +297,9 @@ describe("quick10.answer", () => {
     expect(await caller().answer(payload)).toEqual({ saved: false });
   });
 
-  it("refuses the 309A course", async () => {
-    await expect(caller().answer({ ...payload, courseKey: "electrician-309a" })).rejects.toMatchObject({ code: "FORBIDDEN" });
-    expect(logAttempt).not.toHaveBeenCalled();
+  it("saves a 309A answer through the one attempt store before revealing anything", async () => {
+    await caller().answer({ ...payload, courseKey: "electrician-309a" });
+    expect(logAttempt).toHaveBeenCalledWith(expect.objectContaining({ bankKey: "electrician-309a", quizMode: "quick10" }));
   });
 
   it("rejects an out-of-range answer or a malformed session id", async () => {

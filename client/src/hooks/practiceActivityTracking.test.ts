@@ -4,7 +4,7 @@ const harness = vi.hoisted(() => ({
   actor: "user:7",
   cells: [] as any[], cursor: 0, effects: [] as (() => void)[], dirty: false,
   events: [] as any[], pages: [] as any[], saves: [] as ((saved: boolean) => void)[],
-  fetch: vi.fn(), log: vi.fn(), observeFor: vi.fn(), freeQuestions: [] as any[],
+  fetch: vi.fn(), log: vi.fn(), observeFor: vi.fn(),
 }));
 vi.mock("react", async original => {
   const actual = await original<typeof import("react")>();
@@ -52,7 +52,6 @@ vi.mock("@/lib/trpc", () => ({ trpc: {
   stripe: { checkAccess: { useQuery: () => ({ data: access }) } },
   funnelAnalytics: { track: { useMutation: () => analytics } },
   quiz: { getMissedQuestions: { useQuery: () => ({ data: undefined, refetch: vi.fn() }) } },
-  dashboard: { bookmarkedQuestions: { useQuery: () => ({}) }, lowConfidenceQuestions: { useQuery: () => ({}) } },
   useUtils: () => ({ client: { quiz: { getRandomQuestions: { query: harness.fetch } } } }),
 } }));
 const access = { hasAccess: true };
@@ -62,11 +61,10 @@ const question = { id: 7, module: "Safety", question: "Prompt", options: ["A", "
 const cap = (id: string) => ({ tracking: true as const, sessionId: id, capability: id, nextSequence: 2, expiresAt: "2026-11-19T12:00:00Z", source: "observed" as const });
 const delivered = (id: number, capability: string) => ({ ...question, id, activityTracking: cap(capability), attemptToken: `receipt-${id}` });
 let view: ReturnType<typeof useQuizSession>;
-let freeCourse = false;
 async function render() {
   for (let pass = 0; pass < 35; pass++) {
     harness.dirty = false; harness.cursor = 0;
-    view = useQuizSession({ examType: "class1-water", allQuestions: harness.freeQuestions, freeCourse });
+    view = useQuizSession({ examType: "class1-water", allQuestions: [] });
     harness.effects.splice(0).forEach(effect => effect());
     for (let micro = 0; micro < 12; micro++) await Promise.resolve();
     if (!harness.dirty) return;
@@ -81,12 +79,11 @@ async function answer(timed = false) {
 const terminals = () => harness.events.filter(event => ["completed", "abandoned"].includes(event.action));
 beforeEach(() => {
   harness.actor = "user:7";
-  harness.cells = []; harness.effects = []; harness.events = []; harness.pages = []; harness.saves = []; harness.freeQuestions = [];
+  harness.cells = []; harness.effects = []; harness.events = []; harness.pages = []; harness.saves = [];
   harness.observeFor.mockReset().mockImplementation((target: any, event: any) => harness.events.push({ cap: target?.capability, ...event }));
   harness.fetch.mockReset().mockImplementation(async () => harness.pages.shift() ?? { questions: [], total: 0, hasMore: false, locked: false });
   harness.log.mockReset().mockImplementation(() => new Promise<boolean>(resolve => harness.saves.push(resolve)));
   vi.stubGlobal("localStorage", { getItem: () => null });
-  freeCourse = false;
 });
 afterEach(() => {
   for (const cell of harness.cells) cell?.cleanup?.();
@@ -186,12 +183,6 @@ describe("real practice handlers with asynchronous canonical acknowledgments", (
     expect(harness.log).not.toHaveBeenCalled(); expect(view.wrongCount).toBe(0);
     expect(harness.events).toContainEqual({ cap: "timeout", action: "timed_out", itemId: "1" });
     expect(terminals()).toEqual([{ cap: "timeout", action: "abandoned" }]);
-  });
-  it("adopts a server-delivered capability in the free local branch without issuing fake tracking", async () => {
-    freeCourse = true; harness.freeQuestions = [delivered(1, "free-server")];
-    await render(); view.initialize(); await render(); await answer();
-    expect(harness.events).toContainEqual({ cap: "free-server", action: "answer_submitted", itemId: "1", chosenAnswer: "0", observedCorrect: true });
-    expect(harness.fetch).not.toHaveBeenCalled();
   });
 });
 

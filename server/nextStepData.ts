@@ -3,13 +3,14 @@
  * streaks, answered questions, missed questions, exam dates and mock exam results.
  * It reads only. It writes nothing.
  */
-import { and, desc, eq, gte, or, sql } from "drizzle-orm";
+import { and, between, desc, eq, gte, or, sql } from "drizzle-orm";
 import { examDates, examResults, questionAttempts, questions } from "../drizzle/schema";
 import { readOverallLearnerActivity } from "./courseLearnerProfile";
 import { attemptCourseFilter, attemptIdentityFilter, courseActivityScope, examCourseFilter } from "./courseActivityScope";
 import { normalizeWpiClass4Module, WPI_CLASS4_BANK } from "./mockBlueprint";
 import { readPracticeReviewCounts } from "./practiceReviewEligibility";
 import type { getDb } from "./db";
+import { ELECTRICIAN_309A_MOCK_NUMBERS, ELECTRICIAN_309A_TASKS } from "../shared/electrician309aBlueprint";
 import type { NextStepInput } from "../shared/nextStep";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -58,26 +59,42 @@ export async function gatherNextStepInput(
   // Missed questions: the same eligibility the Missed Questions quiz uses.
   const { totalMissed } = await readPracticeReviewCounts(db, identity, course.courseKey);
 
-  // Module accuracy for this course. The 309A course keeps its own flow and is not scored here.
-  let modules: NextStepInput["modules"] = [];
-  if (course.courseKey !== "electrician-309a") {
-    const rows = await db.select({
-      module: questions.module,
+  // Module accuracy for this course.
+  const rows = await db.select({
+    module: questions.module,
+    attempts: sql<number>`COUNT(*)`,
+    correct: sql<number>`SUM(CASE WHEN ${questionAttempts.correct} = 'yes' THEN 1 ELSE 0 END)`,
+  }).from(questionAttempts)
+    .innerJoin(questions, and(eq(questions.bankKey, course.questionBankKey), eq(questions.questionNum, questionAttempts.questionId)))
+    .where(and(identityWhere, attemptCourseFilter(course.courseKey)))
+    .groupBy(questions.module);
+  const merged = new Map<string, { attempts: number; correct: number }>();
+  for (const r of rows) {
+    const name = course.questionBankKey === WPI_CLASS4_BANK ? normalizeWpiClass4Module(r.module) : r.module;
+    const entry = merged.get(name) ?? { attempts: 0, correct: 0 };
+    entry.attempts += Number(r.attempts); entry.correct += Number(r.correct ?? 0);
+    merged.set(name, entry);
+  }
+  // A 309A mock uses only reserved questions, which are not in the practice bank,
+  // so the join above misses them. Their saved topic is the official task.
+  if (course.courseKey === "electrician-309a") {
+    const mockRows = await db.select({
+      topic: questionAttempts.topic,
       attempts: sql<number>`COUNT(*)`,
       correct: sql<number>`SUM(CASE WHEN ${questionAttempts.correct} = 'yes' THEN 1 ELSE 0 END)`,
     }).from(questionAttempts)
-      .innerJoin(questions, and(eq(questions.bankKey, course.questionBankKey), eq(questions.questionNum, questionAttempts.questionId)))
-      .where(and(identityWhere, attemptCourseFilter(course.courseKey)))
-      .groupBy(questions.module);
-    const merged = new Map<string, { attempts: number; correct: number }>();
-    for (const r of rows) {
-      const name = course.questionBankKey === WPI_CLASS4_BANK ? normalizeWpiClass4Module(r.module) : r.module;
+      .where(and(identityWhere, attemptCourseFilter(course.courseKey), eq(questionAttempts.quizMode, "mock"),
+        between(questionAttempts.questionId, ELECTRICIAN_309A_MOCK_NUMBERS.first, ELECTRICIAN_309A_MOCK_NUMBERS.last)))
+      .groupBy(questionAttempts.topic);
+    for (const r of mockRows) {
+      const name = ELECTRICIAN_309A_TASKS.find(task => task.title === r.topic)?.module;
+      if (!name) continue;
       const entry = merged.get(name) ?? { attempts: 0, correct: 0 };
       entry.attempts += Number(r.attempts); entry.correct += Number(r.correct ?? 0);
       merged.set(name, entry);
     }
-    modules = [...merged].map(([name, v]) => ({ name, ...v }));
   }
+  const modules: NextStepInput["modules"] = [...merged].map(([name, v]) => ({ name, ...v }));
 
   // The nearest upcoming exam saved for this course.
   let daysUntilExam: number | null = null;

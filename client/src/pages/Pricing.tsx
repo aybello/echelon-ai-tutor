@@ -464,6 +464,21 @@ const INDIVIDUAL = (tr: ReturnType<typeof useT>) : Product[] => [
     features: [tr("Timed mock exam", "Examen blanc chronométré"), tr("Formula sheet", "Feuille de formules"), tr("AI Tutor", "Tuteur IA"), "flashcards", tr("Module study notes", "Notes d’étude par module")],
   },
   {
+    key: "electrician-309a",
+    name: tr("Ontario 309A Construction Electrician Pass", "Accès au cours d’électricien en construction 309A de l’Ontario"),
+    shortName: tr("309A Electrician", "Électricien 309A"),
+    description: tr("Red Seal Construction Electrician exam prep for Ontario 309A: services and grounding, wiring, motors and controls, and signalling. It teaches code principles and does not reproduce Canadian Electrical Code rules or tables.", "Préparation en anglais à l’examen du Sceau rouge pour le 309A de l’Ontario : branchements et mise à la terre, câblage, moteurs et commandes, signalisation. Le cours enseigne les principes du code et ne reproduit pas les règles ni les tableaux du Code canadien de l’électricité."),
+    priceCAD: sharedPrice("electrician-309a"),
+    examTypes: ["electrician-309a"],
+    badge: tr("New", "Nouveau"),
+    badgeColor: "#16A34A",
+    color: "#92400E",
+    bg: "#FFFBEB",
+    border: "#FDE68A",
+    available: true,
+    features: [tr("100-question mock exams, 4 hours", "Examens blancs de 100 questions, 4 heures"), tr("Circuit drawings", "Schémas de circuits"), tr("Formula sheet", "Feuille de formules"), tr("AI Tutor", "Tuteur IA"), tr("Flashcards", "Cartes mémoire"), tr("Study notes", "Notes d’étude")],
+  },
+  {
     key: "wpi-class1-water",
     name: tr("WPI Class I Water Treatment Practice Pass", "Accès aux exercices WPI de traitement de l’eau de classe I"),
     shortName: tr("WPI Class I Water", "WPI eau classe I"),
@@ -1474,8 +1489,10 @@ export default function Pricing() {
     && selectedProductKey.startsWith("wpi-") && liveIndividualProducts.some(product => product.key === selectedProductKey && product.available)
     ? SITE_ORIGINS.CA + buildPricingHref(selectedProductKey, selectedProvince)
     : undefined;
-  const selectedQuestionCount = inventory.live && selectedIndividualProduct
-    ? inventory.countFor(selectedIndividualProduct.key) : undefined;
+  // 309A stays out of the operator totals, so its count comes straight from the live feed.
+  const selectedQuestionCount = selectedIndividualProduct?.key === "electrician-309a"
+    ? commercialAvailability.data?.products.find(product => product.key === "electrician-309a")?.questionCount
+    : inventory.live && selectedIndividualProduct ? inventory.countFor(selectedIndividualProduct.key) : undefined;
   const currentAnnualTiers = subProvince === "western" ? SUB_TIERS_WPI(tr) : SUB_TIERS_ONTARIO(tr);
   const selectedAnnualSubscription = currentAnnualTiers.find(tier => tier.tier === selectedAnnualTier);
   // Prices are public catalogue facts, so the list renders before the live
@@ -2304,7 +2321,7 @@ function ProductCard({
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginBottom: 10 }}>
           <span style={{
             background: product.bg, color: product.color,
-            fontSize: 10, fontWeight: 700, padding: "3px 9px", borderRadius: 6,
+            fontSize: 12, fontWeight: 700, padding: "3px 9px", borderRadius: 6,
             letterSpacing: "0.06em", textTransform: "uppercase", flexShrink: 0,
           }}>
             {tr("Practice Pass", "Accès à la pratique")}
@@ -2312,7 +2329,7 @@ function ProductCard({
           <span style={{ flex: 1 }} />
           {questionCount && (
             <span style={{
-              fontSize: 11, fontWeight: 600, color: product.color,
+              fontSize: 12, fontWeight: 600, color: product.color,
               background: product.bg, borderRadius: 6, padding: "2px 8px", flexShrink: 0,
             }}>
               {questionCount} Q
@@ -2321,7 +2338,7 @@ function ProductCard({
           {displayBadge && (
             <span style={{
               background: displayBadgeColor, color: "#fff",
-              fontSize: 9, fontWeight: 700, padding: "3px 8px", borderRadius: 20,
+              fontSize: 12, fontWeight: 700, padding: "3px 8px", borderRadius: 20,
               letterSpacing: "0.05em", textTransform: "uppercase", flexShrink: 0,
             }}>
               {displayBadge}
@@ -2343,7 +2360,7 @@ function ProductCard({
           <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginBottom: 10 }}>
             {displayFeatures.map(f => (
               <span key={f} style={{
-                fontSize: 10, color: product.color, background: product.bg,
+                fontSize: 12, color: product.color, background: product.bg,
                 borderRadius: 20, padding: "2px 8px", fontWeight: 500,
               }}>{f}</span>
             ))}
@@ -2363,7 +2380,7 @@ function ProductCard({
             </span>
             {product.available && (
               <span style={{
-                marginLeft: "auto", fontSize: 11, fontWeight: 600, color: "#15803D",
+                marginLeft: "auto", fontSize: 12, fontWeight: 600, color: "#15803D",
                 background: "#F0FDF4", border: "1px solid #86EFAC",
                 borderRadius: 6, padding: "3px 8px", whiteSpace: "nowrap",
               }}>{tr("15 free ✓", "15 gratuites ✓")}</span>
@@ -2371,7 +2388,7 @@ function ProductCard({
           </div>
           <span style={{
             display: "inline-block",
-            fontSize: 11, color: "#5B6B82", fontWeight: 500,
+            fontSize: 12, color: "#5B6B82", fontWeight: 500,
             background: "#F8FAFC", border: "1px solid #E2E8F0",
             borderRadius: 20, padding: "2px 10px",
           whiteSpace: "nowrap",
@@ -2391,7 +2408,7 @@ function ProductCard({
           </a>
         ) : <CheckoutButton
           productKey={product.key}
-          label={usPricingSearch ? tr(`Buy course pass · ${price}`, `Acheter le cours · ${price}`) : `Get ${product.shortName} Pass →`}
+          label={usPricingSearch ? tr(`Buy course pass · ${price}`, `Acheter le cours · ${price}`) : tr(`Get ${product.shortName} Pass →`, `Obtenir l’accès · ${product.shortName} →`)}
           usCourseHref={usPricingSearch ? quizHref : undefined}
           usPricingSearch={usPricingSearch}
           disabled={!product.available}

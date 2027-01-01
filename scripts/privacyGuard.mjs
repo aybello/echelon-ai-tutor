@@ -49,6 +49,12 @@ function syntheticEmail(value) {
     || /\.(test|example|invalid)$/.test(domain);
 }
 
+// The rebuilt 309A questions, answers, mock pool and cards are sold, and this repository is public. They are loaded
+// from a private package and must never be tracked, in any folder or as a zip. The retired bank in content/309a is public.
+const PRIVATE_309A_PATH = /(?:^|\/)electrician-309a-private(?:\/|$)|(?:^|\/)electrician309a(?:MockPool|Cards)\.json$|(?:^|\/)(?:practice-500|mock-300|cards-168)\.json$|309a[^/]*\.(?:zip|tgz|tar|gz|7z)$/i;
+// The same content under another name: a practice item, a card, or a reserved mock number beside an answer key.
+const PRIVATE_309A_CONTENT = /\b(?:itemId|id)["']?\s*:\s*["']309A-[PF]-\d{3}["']|["']num["']\s*:\s*90\d{3}\b[\s\S]{0,4000}?["']correctIndex["']\s*:/;
+
 /** Findings deliberately contain no matched text, hash, line or customer data. */
 export function scanPrivacyPath(file) {
   const counts = new Map();
@@ -56,6 +62,7 @@ export function scanPrivacyPath(file) {
   const pathCaseIdentifiers = prohibitedCaseIdentifierCount(file);
   if (pathCaseIdentifiers) counts.set("prohibited-case-identifier", pathCaseIdentifiers);
   if (/(?:^|\/)(?:customer|recipient|billing|stripe|learner)[-_]?(?:export|dump|contacts|records)\.(?:json|csv|sql|tsv)$/i.test(file)) add("private-export-file");
+  if (PRIVATE_309A_PATH.test(file)) add("private-309a-content");
   const reportFile = pathCaseIdentifiers ? "[redacted-path]" : file;
   return [...counts].map(([category, count]) => ({ file: reportFile, category, count }));
 }
@@ -66,6 +73,7 @@ function scanPrivacyContent(text, file) {
   const reportFile = prohibitedCaseIdentifierCount(file) ? "[redacted-path]" : file;
   const prohibitedCaseIdentifiers = prohibitedCaseIdentifierCount(text);
   if (prohibitedCaseIdentifiers) counts.set("prohibited-case-identifier", prohibitedCaseIdentifiers);
+  if (PRIVATE_309A_CONTENT.test(text)) add("private-309a-content");
   const databaseUrls = [...text.matchAll(/\b(?:mysql|postgres(?:ql)?):\/\/[^\s"'<>`]+/g)];
   for (const match of text.matchAll(EMAIL)) {
     if (databaseUrls.some(url => match.index >= url.index && match.index < url.index + url[0].length)) continue;

@@ -25,7 +25,8 @@ import { getCourseByKey, resolveCourseKey } from "../../shared/courseRegistry";
 import { learnerVisibleQuestionFilter } from "../questionGovernance";
 import { resolveSitting, sittingDay, sittingStart } from "../outcomeEvidence";
 import { calculateReadinessSnapshot, readAttemptAccuracy } from "../readinessSnapshot";
-import { attemptCourseFilter, examCourseFilter } from "../courseActivityScope";
+import { answersToCurrentQuestions, attemptCourseFilter, examCourseFilter } from "../courseActivityScope";
+import { ELECTRICIAN_309A_PRACTICE_NUMBERS } from "../../shared/electrician309aBlueprint";
 import { readRevisionPlan } from "../revisionPlan";
 import { assertAccess, resolveAccessForRequest } from "../_core/accessService";
 import { gatherNextStepInput } from "../nextStepData";
@@ -572,6 +573,8 @@ export const dashboardRouter = router({
       examType = examRow?.examType ?? "oit";
     }
 
+    // Every indexed resource is about water or wastewater.
+    if (resolveCourseKey(examType)?.track === "construction-electrician") return [];
     const profile = await readCourseLearnerProfile(db, { userId, email }, examType);
     weakTopics = profile.weakTopics;
 
@@ -713,7 +716,7 @@ export const dashboardRouter = router({
       const identity = resolveDashboardIdentity(ctx);
       const course = resolveCourseKey(input.courseKey);
       // Only the regular, active course bank is served by getRandomQuestions.
-      if (!course?.isActive || course.track === "construction-electrician" ||
+      if (!course?.isActive ||
           !(await resolveAccessForRequest(ctx, course.courseKey))) return [];
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "SERVICE_UNAVAILABLE", message: "Revision history unavailable." });
@@ -769,7 +772,10 @@ export const dashboardRouter = router({
       ? eq(bookmarks.userId, userId)
       : eq(bookmarks.studentEmail, email!);
     const bmWhere = focusedCourse
-      ? and(bmIdentityWhere, eq(bookmarks.bankKey, focusedCourse.questionBankKey))
+      ? and(bmIdentityWhere, eq(bookmarks.bankKey, focusedCourse.questionBankKey),
+        // Bookmarks from the retired 309A bank stay stored but have nothing to open.
+        focusedCourse.courseKey === "electrician-309a"
+          ? gte(bookmarks.questionId, ELECTRICIAN_309A_PRACTICE_NUMBERS.first) : undefined)
       : bmIdentityWhere;
     const [bookmarkRow] = await db
       .select({ count: sql<number>`COUNT(*)` })
@@ -847,7 +853,7 @@ export const dashboardRouter = router({
       return db
         .select({ id: questionAttempts.id, questionId: questionAttempts.questionId, examType: questionAttempts.examType, topic: questionAttempts.topic, difficulty: questionAttempts.difficulty, confidence: questionAttempts.confidence, createdAt: questionAttempts.createdAt })
         .from(questionAttempts)
-        .where(and(identityWhere, eq(questionAttempts.correct, "no"), input.examType ? eq(questionAttempts.examType, input.examType) : undefined))
+        .where(and(identityWhere, eq(questionAttempts.correct, "no"), answersToCurrentQuestions(), input.examType ? eq(questionAttempts.examType, input.examType) : undefined))
         .orderBy(desc(questionAttempts.createdAt))
         .limit(input.limit);
     }),
@@ -866,7 +872,7 @@ export const dashboardRouter = router({
       return db
         .select({ id: questionAttempts.id, questionId: questionAttempts.questionId, examType: questionAttempts.examType, topic: questionAttempts.topic, difficulty: questionAttempts.difficulty, confidence: questionAttempts.confidence, createdAt: questionAttempts.createdAt })
         .from(questionAttempts)
-        .where(and(identityWhere, eq(questionAttempts.confidence, "low"), input.examType ? eq(questionAttempts.examType, input.examType) : undefined))
+        .where(and(identityWhere, eq(questionAttempts.confidence, "low"), answersToCurrentQuestions(), input.examType ? eq(questionAttempts.examType, input.examType) : undefined))
         .orderBy(desc(questionAttempts.createdAt))
         .limit(input.limit);
     }),

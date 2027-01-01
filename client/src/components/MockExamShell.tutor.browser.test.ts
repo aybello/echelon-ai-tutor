@@ -100,7 +100,7 @@ beforeAll(async () => {
       window.requests=[];window.activityInputs=[];window.examNumber=0;window.tutorNumber=0;window.pendingTutors=[];
       createRoot(document.getElementById('root')).render(<QueryClientProvider client={new QueryClient()}><MockExamShell title="Synthetic mock" badge="Fixture"
         examQuestions={2} examDuration={3600} passThreshold={0.7} moduleTargets={{Treatment:2}} moduleColors={{}}
-        productKey={window.fixtureCourse} freeAccess practicePath="/class2-water" practiceLabel="Practice" currentPath="/class2-water-mock"/></QueryClientProvider>);` },
+        productKey={window.fixtureCourse} practicePath="/class2-water" practiceLabel="Practice" currentPath="/class2-water-mock"/></QueryClientProvider>);` },
     alias: { "@": `${process.cwd()}/client/src`, "@shared": `${process.cwd()}/shared` },
     plugins: [{ name: "isolated-mock-tutor", setup(builder) {
       builder.onResolve({ filter: /^(?:@\/|wouter$|sonner$)/ }, args => args.path in modules ? { path: args.path, namespace: "fixture" } : undefined);

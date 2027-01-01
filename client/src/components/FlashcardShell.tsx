@@ -5,7 +5,6 @@ import { useFlashcardPersistence } from "@/hooks/useFlashcardPersistence";
 // Persists mastery state (got it/still learning) per verified learner and course
 
 import { useState, useMemo, useCallback, useEffect, useId, useRef } from "react";
-import type { ReactNode } from "react";
 import { Link, useSearch } from "wouter";
 import { withUSStudyContext } from "@shared/usStudyContext";
 import { trpc } from "@/lib/trpc";
@@ -40,7 +39,6 @@ export interface FlashcardQuestion {
   difficulty?: string;
   steps?: { l: string; c: string }[];
   tip?: string;
-  diagramId?: string | null;
   /** Calculation questions are excluded from flashcard decks */
   isCalc?: boolean;
   type?: string;
@@ -49,12 +47,10 @@ export interface FlashcardQuestion {
 export interface FlashcardCardContent {
   kicker?: string;
   topic?: string;
-  title?: string;
   prompt: string;
   answer: string;
-  explanation: string;
-  takeaway?: string;
-  diagramNote?: string;
+  /** Names the back of a written card, which has no "correct" option. */
+  answerLabel?: string;
 }
 
 interface FlashcardShellProps {
@@ -69,10 +65,8 @@ interface FlashcardShellProps {
   productKey?: string;
   /** Whether the learner may dismiss the gate for another preview block. */
   allowMorePreview?: boolean;
-  /** Optional course-specific study-card projection from governed question data. */
+  /** Front and back of a written card, for a course whose cards are not exam questions. */
   cardContent?: (card: FlashcardQuestion) => FlashcardCardContent;
-  /** Optional course-specific visual shown on the front of the card. */
-  renderFrontSupplement?: (card: FlashcardQuestion) => ReactNode;
 }
 
 function shuffleArr<T>(arr: T[]): T[] {
@@ -158,7 +152,7 @@ export default function FlashcardShell(props: FlashcardShellProps) {
   return <FlashcardDeck key={JSON.stringify([props.examType, email])} {...props} email={email} />;
 }
 
-function FlashcardDeck({ email, questions, examName, examType, backPath: coursePath, modules, freeFlipLimit, productKey, allowMorePreview = true, cardContent, renderFrontSupplement }: FlashcardShellProps & { email: string }) {
+function FlashcardDeck({ email, questions, examName, examType, backPath: coursePath, modules, freeFlipLimit, productKey, allowMorePreview = true, cardContent }: FlashcardShellProps & { email: string }) {
   const backPath = withUSStudyContext(coursePath, productKey ?? examType, useSearch());
   // Remove calculation questions once, before any deck operations
   const conceptualQuestions = useMemo(() => filterConceptual(questions), [questions]);
@@ -214,10 +208,10 @@ function FlashcardDeck({ email, questions, examName, examType, backPath: courseP
   const difficulty = card?.difficulty ?? "medium";
   const diffStyle = DIFF_COLOR[difficulty] ?? DIFF_COLOR.medium;
   const projectedContent = card ? cardContent?.(card) : undefined;
-  const frontSupplement = card ? renderFrontSupplement?.(card) : undefined;
   const displayPrompt = projectedContent?.prompt ?? questionText;
   const displayAnswer = projectedContent?.answer ?? answerText;
-  const displayExplanation = projectedContent?.explanation ?? explanation;
+  // A written card has no difficulty rating and no separate explanation.
+  const displayExplanation = projectedContent ? "" : explanation;
   useLearningActivitySession({
     courseKey: examType,
     activityType: "flashcards",
@@ -434,7 +428,7 @@ function FlashcardDeck({ email, questions, examName, examType, backPath: courseP
       {/* Header */}
       <div className="fc-header" style={{ background: "#fff", borderBottom: "1px solid var(--echelon-line)", padding: "16px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "12px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-          <Link href={backPath} style={{ background: "#F8FAFC", border: "1px solid var(--echelon-line)", color: "#475569", borderRadius: "8px", padding: "8px 14px", fontSize: "13px", cursor: "pointer", textDecoration: "none" }}>
+          <Link href={backPath} style={{ background: "#F8FAFC", border: "1px solid var(--echelon-line)", color: "#475569", borderRadius: "8px", padding: "0 14px", minHeight: "44px", display: "inline-flex", alignItems: "center", fontSize: "13px", cursor: "pointer", textDecoration: "none" }}>
             {t("flash.back")}
           </Link>
           <div>
@@ -514,7 +508,7 @@ function FlashcardDeck({ email, questions, examName, examType, backPath: courseP
               data-testid="flashcard-study-card"
               onClick={handleFlip}
               aria-pressed={flipped}
-              aria-describedby={flipped ? `${faceId}-answer ${faceId}-explanation` : `${faceId}-prompt`}
+              aria-describedby={flipped ? `${faceId}-answer${displayExplanation ? ` ${faceId}-explanation` : ""}` : `${faceId}-prompt`}
               aria-label={flipped ? t("flash.hideAnswer") : t("flash.revealAnswer")}
               style={{ background: "none", border: "none", padding: 0, width: "100%", textAlign: "left" }}
             >
@@ -524,26 +518,16 @@ function FlashcardDeck({ email, questions, examName, examType, backPath: courseP
                   <span style={{ background: "#f1f5f9", color: "#475569", borderRadius: "8px", padding: "4px 10px", fontSize: "12px", fontWeight: 600 }}>
                     {projectedContent?.kicker ?? card.module}
                   </span>
-                  <span style={{ background: diffStyle.bg, color: diffStyle.fg, borderRadius: "8px", padding: "4px 10px", fontSize: "12px", fontWeight: 600 }}>
+                  {!projectedContent && <span style={{ background: diffStyle.bg, color: diffStyle.fg, borderRadius: "8px", padding: "4px 10px", fontSize: "12px", fontWeight: 600 }}>
                     {difficulty}
-                  </span>
+                  </span>}
                 </div>
                 {projectedContent?.topic && (
                   <div style={{ color: "#0047AB", fontSize: "13px", fontWeight: 750, marginBottom: "10px" }}>
                     {projectedContent.topic}
                   </div>
                 )}
-                {projectedContent?.title && (
-                  <div style={{ color: "#0f172a", fontSize: "20px", fontWeight: 800, lineHeight: 1.25, marginBottom: "10px" }}>
-                    {projectedContent.title}
-                  </div>
-                )}
-                {frontSupplement && (
-                  <div style={{ marginBottom: "18px", width: "100%" }}>
-                    {frontSupplement}
-                  </div>
-                )}
-                <div id={`${faceId}-prompt`} data-testid="flashcard-prompt" style={{ fontSize: projectedContent ? "15px" : "18px", fontWeight: projectedContent ? 500 : 600, color: "#0f172a", lineHeight: 1.5, flex: 1, display: "flex", alignItems: projectedContent ? "flex-start" : "center" }}>
+                <div id={`${faceId}-prompt`} data-testid="flashcard-prompt" style={{ fontSize: "18px", fontWeight: 600, color: "#0f172a", lineHeight: 1.5, flex: 1, display: "flex", alignItems: "center" }}>
                   {displayPrompt}
                 </div>
                 <div style={{ marginTop: "12px", color: "#5B6B82", fontSize: "13px", textAlign: "center" }}>
@@ -554,25 +538,15 @@ function FlashcardDeck({ email, questions, examName, examType, backPath: courseP
               <div aria-hidden={!flipped} className={"fc-face fc-back" + (projectedContent ? " fc-face-projected" : "")}>
                 <div style={{ marginBottom: "12px" }}>
                   <span style={{ background: "rgba(255,255,255,0.15)", color: "#93c5fd", borderRadius: "8px", padding: "4px 10px", fontSize: "12px", fontWeight: 600 }}>
-                    {t("flash.correctAnswer")}
+                    {projectedContent?.answerLabel ?? t("flash.correctAnswer")}
                   </span>
                 </div>
-                <div id={`${faceId}-answer`} style={{ fontSize: "20px", fontWeight: 800, color: "#ffffff", marginBottom: "16px", lineHeight: 1.4 }}>
+                <div id={`${faceId}-answer`} style={{ fontSize: projectedContent ? "18px" : "20px", fontWeight: projectedContent ? 600 : 800, color: "#ffffff", marginBottom: "16px", lineHeight: 1.45, ...(projectedContent && { flex: 1, display: "flex", alignItems: "center" }) }}>
                   {displayAnswer}
                 </div>
-                <div id={`${faceId}-explanation`} style={{ fontSize: "14px", color: "#bfdbfe", lineHeight: 1.6 }}>
+                {displayExplanation && <div id={`${faceId}-explanation`} style={{ fontSize: "14px", color: "#bfdbfe", lineHeight: 1.6 }}>
                   {displayExplanation}
-                </div>
-                {projectedContent?.takeaway && (
-                  <div style={{ marginTop: "16px", borderTop: "1px solid rgba(255,255,255,0.16)", paddingTop: "14px", color: "#fff", fontSize: "13px", lineHeight: 1.5 }}>
-                    <strong>{t("flash.keyTakeaway")}</strong> {projectedContent.takeaway}
-                  </div>
-                )}
-                {projectedContent?.diagramNote && (
-                  <div style={{ marginTop: "10px", color: "#BFDBFE", fontSize: "12px", lineHeight: 1.45 }}>
-                    {projectedContent.diagramNote}
-                  </div>
-                )}
+                </div>}
                 <div style={{ marginTop: "16px", color: "#BFDBFE", fontSize: "12px", textAlign: "center" }}>
                   {t("flash.tapToFlipBack")}
                 </div>
@@ -642,7 +616,7 @@ function FlashcardDeck({ email, questions, examName, examType, backPath: courseP
             {t("flash.prev")}
           </button>
           <button
-            style={{ background: "#fff", border: "1px solid var(--echelon-line)", color: "#5B6B82", borderRadius: "10px", padding: "10px 20px", fontSize: "13px", cursor: "pointer" }}
+            style={{ background: "#fff", border: "1px solid var(--echelon-line)", color: "#5B6B82", borderRadius: "10px", padding: "10px 20px", minHeight: "44px", fontSize: "13px", cursor: "pointer" }}
             onClick={handleFlip}
           >
             {flipped ? t("flash.showQuestion") : t("flash.showAnswer")}

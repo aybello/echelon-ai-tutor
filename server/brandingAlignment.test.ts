@@ -20,7 +20,8 @@ const about = readFileSync("client/src/pages/About.tsx", "utf8");
 const home = META_MAP.get("/")!;
 const aboutMeta = META_MAP.get("/about")!;
 const faqMeta = META_MAP.get("/faq")!;
-const free309a = "Ontario 309A practice and mock exams are free.";
+// 309A was free until the 2027 rewrite. No public page may still say so.
+const free309a = /free Ontario 309A|309A practice and mock exams are free/i;
 const positioning = "AI-powered exam prep for the skilled-trades workforce, starting with water and wastewater";
 
 describe("bounded company positioning alignment", () => {
@@ -32,7 +33,8 @@ describe("bounded company positioning alignment", () => {
     for (const value of [landing, template, home.description, websiteSchema.description]) {
       expect(value).toContain(positioning);
       expect(value).toContain("Canadian courses and supported US preparation");
-      expect(value).toContain("free Ontario 309A practice and mock exams");
+      expect(value).toContain("Ontario 309A Construction Electrician preparation");
+      expect(value).not.toMatch(free309a);
     }
     for (const meta of [home, aboutMeta, faqMeta]) {
       const html = injectSeoIntoTemplate(template, meta);
@@ -59,20 +61,20 @@ describe("bounded company positioning alignment", () => {
     );
   });
 
-  it("limits paid-access requirements and keeps the free 309A exception in FAQs and fallback copy", () => {
+  it("states paid-access requirements and never calls 309A free in FAQs and fallback copy", () => {
     const clientAnswers = faqSchema.mainEntity.map(question => question.acceptedAnswer.text);
     const serverAnswers = JSON.parse(faqMeta.jsonLd!).mainEntity.map((question: { acceptedAnswer: { text: string } }) => question.acceptedAnswer.text) as string[];
     for (const answers of [clientAnswers, serverAnswers]) {
       const accessAnswers = answers.filter(answer => /Exam Pass|before paying|free practice/.test(answer));
       expect(accessAnswers.length).toBeGreaterThanOrEqual(2);
       for (const answer of accessAnswers) {
-        expect(answer).toMatch(/[Pp]aid operator courses/);
-        expect(answer).toContain(free309a);
+        expect(answer).toMatch(/Individual Exam Pass|Paid courses/);
+        expect(answer).not.toMatch(free309a);
       }
+      expect(answers.some(answer => answer.includes("Ontario 309A requires an Individual Exam Pass"))).toBe(true);
     }
     for (const source of [landing, home.bodyHtml!, faqMeta.bodyHtml!, buildLlmsTxt()]) {
-      expect(source).toContain(free309a);
-      expect(source).toMatch(/[Pp]aid operator courses/);
+      expect(source).not.toMatch(free309a);
       expect(source).not.toContain("400+ concept flashcards");
     }
     expect(landing).toContain("12 months of access to one selected course from successful payment");

@@ -4,7 +4,7 @@ import { getCourseByKey, getRouteForCourse } from "@shared/courseRegistry";
 import { FREE_EXAM_TYPES, resolveAccess } from "./_core/access";
 
 describe("Ontario 309A standard Echelon course", () => {
-  it("is registered as an active free course with the canonical study-tool route family", () => {
+  it("is registered as an active individual course with the canonical study-tool route family", () => {
     const course = getCourseByKey("electrician-309a");
     expect(course).toMatchObject({
       courseKey: "electrician-309a",
@@ -13,15 +13,16 @@ describe("Ontario 309A standard Echelon course", () => {
       quizPath: "/electrician-309a",
       mockExamPath: "/electrician-309a-mock",
       flashcardPath: "/electrician-309a-flashcards",
+      formulaPath: "/electrician-309a-formulas",
       teamAssignable: false,
       isActive: true,
     });
     expect(getRouteForCourse("electrician-309a")!.mockExamPath).toBe("/electrician-309a-mock");
   });
 
-  it("keeps the complete 309A standard course free without a purchase entitlement", async () => {
-    expect(FREE_EXAM_TYPES.has("electrician-309a")).toBe(true);
-    await expect(resolveAccess(null, "electrician-309a")).resolves.toEqual({ hasAccess: true, isOwner: false });
+  it("needs a purchase, like every other course", async () => {
+    expect(FREE_EXAM_TYPES.has("electrician-309a")).toBe(false);
+    await expect(resolveAccess(null, "electrician-309a")).resolves.toEqual({ hasAccess: false, isOwner: false });
   });
 
   it("uses shared quiz, mock, and flashcard components instead of the old standalone practice surface", () => {
@@ -33,10 +34,11 @@ describe("Ontario 309A standard Echelon course", () => {
     expect(practice).toContain("renderModuleSupplement");
     expect(mock).toContain("MockExamShell");
     expect(mock).toContain("renderQuestionSupplement");
-    expect(mock).toContain("freeAccess");
+    expect(mock).not.toContain("freeAccess");
     expect(flashcards).toContain("FlashcardShell");
-    expect(flashcards).toContain("selectElectrician309AFlashcards");
-    expect(flashcards).toContain("renderFrontSupplement");
+    expect(flashcards).toContain("PurchaseGate");
+    expect(flashcards).toContain("flashcard.getWrittenCards");
+    for (const page of [practice, mock, flashcards]) expect(page).not.toMatch(/freeCourse|useElectrician309ABank|electricianReview/);
     expect(practice).not.toContain("ElectricianCourseWorkspace");
     expect(mock).not.toContain("ElectricianCourseWorkspace");
   });

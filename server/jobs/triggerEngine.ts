@@ -25,6 +25,7 @@ import {
 import { eq, and, desc, gte, sql, or, isNull } from "drizzle-orm";
 import { invokeLLM } from "../_core/llm";
 import { ENV } from "../_core/env";
+import { resolveCourseKey } from "../../shared/courseRegistry";
 import { resolveEntitlementsByEmail } from "../_core/access";
 import { resolvePrimaryStudyFocus } from "../_core/studyFocus";
 import nodemailer, { type Transporter, type SendMailOptions } from "nodemailer";
@@ -71,6 +72,7 @@ interface StudentData {
 // ── Product Labels (shared with examReminders) ──────────────────────────────
 
 const PRODUCT_LABELS: Record<string, string> = {
+  "electrician-309a": "Ontario 309A Construction Electrician",
   oit: "OIT",
   "oit-ww": "OIT Wastewater",
   "class1-water": "Class 1 Water Treatment",
@@ -213,14 +215,15 @@ function evaluateTriggers(student: StudentData): TriggerResult | null {
 
 async function generateEmailBody(
   trigger: TriggerResult,
-  studentName: string
+  studentName: string,
+  electrician = false
 ): Promise<string> {
   const response = await invokeLLM({
     maxTokens: 512,
     messages: [
       {
         role: "system",
-        content: `You are the Echelon Institute study coach. Write a short, warm, personalized email body (3-4 paragraphs, ~150 words max) for a water/wastewater operator exam student. 
+        content: `You are the Echelon Institute study coach. Write a short, warm, personalized email body (3-4 paragraphs, ~150 words max) for ${electrician ? "an Ontario construction electrician (309A) exam student" : "a water/wastewater operator exam student"}.
 
 RULES:
 - Address the student by first name
@@ -248,7 +251,7 @@ RULES:
 export function escapeStudyEmail(value: string): string {
   return value.replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]!);
 }
-function wrapEmailHtml(body: string, subject: string): string {
+function wrapEmailHtml(body: string, subject: string, electrician = false): string {
   const paragraphs = body
     .split("\n\n")
     .filter(Boolean)
@@ -276,7 +279,7 @@ function wrapEmailHtml(body: string, subject: string): string {
             </p>
 `,
       footerHtml: `<p style="margin:0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
-              Echelon Institute · Canada's AI-powered exam prep for water &amp; wastewater operators
+              Echelon Institute · Canada's AI-powered exam prep for ${electrician ? "skilled trades" : "water &amp; wastewater operators"}
             </p>
 `,
       titleHtml: `Echelon Institute`
@@ -562,8 +565,9 @@ export async function runTriggerEngine(assertOwned: () => Promise<void> = async 
 
       // Generate personalized email via LLM
       const firstName = (name ?? "").split(" ")[0] || "there";
-      const emailBody = await generateEmailBody(trigger, firstName);
-      const emailHtml = wrapEmailHtml(emailBody, trigger.subject);
+      const electrician = resolveCourseKey(studentData.examProductKey ?? currentExamType)?.track === "construction-electrician";
+      const emailBody = await generateEmailBody(trigger, firstName, electrician);
+      const emailHtml = wrapEmailHtml(emailBody, trigger.subject, electrician);
 
       // Issue R: reserve the cooldown BEFORE sending.
       // This prevents duplicate sends if sendMail throws — the next engine run

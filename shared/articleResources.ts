@@ -85,8 +85,8 @@ export const ARTICLE_RESOURCES = new Map<string, Reading>([
   [
     "ontario-309a-electrician-exam-study-guide",
     canada("Practise Ontario 309A exam questions", {
-      label: "Free 309A electrician practice",
-      href: "/electrician-309a",
+      label: "Ontario 309A electrician course, with 15 free questions",
+      href: "/courses/electrician-309a",
     }),
   ],
   [

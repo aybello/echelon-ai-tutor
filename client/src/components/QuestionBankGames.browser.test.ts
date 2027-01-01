@@ -26,7 +26,7 @@ beforeAll(async () => {
           // The shared header has its own tests. Here it only records the address it
           // was given and takes the room the real one takes: 168px on a phone, 134px on desktop.
           "./SiteNav": 'import {createElement} from "react";export default ({currentPath})=>{window.navPath=currentPath;return createElement("div",{"data-site-nav":"",style:{height:innerWidth<800?168:134}})}',
-          "wouter": 'export const useSearch=()=>window.search, Link="a";',
+          "wouter": 'export const useSearch=()=>window.search, useLocation=()=>[location.pathname,()=>{}], Link="a";',
           "./PurchaseGate": 'export default ({examType, productKey, backPath, children})=>{window.gate={examType,productKey,backPath};return children}',
           "@/hooks/usePageMeta": 'export const usePageMeta=()=>{};',
           "@/hooks/useQuestionBank": 'export const useQuestionBank=(...args)=>{window.request=args;return window.bank};',

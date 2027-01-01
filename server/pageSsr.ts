@@ -222,18 +222,21 @@ function buildPricingJsonLd(): string {
   ]);
 }
 
+const PRICE_309A = formatCad(INDIVIDUAL_PRICES_CAD["electrician-309a"]);
+const LIMITS_309A = "This is an independent study course. It is not affiliated with Skilled Trades Ontario, the Red Seal Program or CSA. It teaches code principles but does not reproduce or drill Canadian Electrical Code rules and tables. The real exam refers to the code book, so study your own copy as well.";
+
 /** All static public page metadata */
 const BASE_STATIC_PAGE_META: PageMeta[] = [
   {
     path: "/",
     title: "AI-Powered Exam Prep for Skilled Trades | Echelon Institute",
     description:
-      "AI-powered exam prep for the skilled-trades workforce, starting with water and wastewater. Canadian courses and supported US preparation, plus free Ontario 309A practice and mock exams.",
+      "AI-powered exam prep for the skilled-trades workforce, starting with water and wastewater. Canadian courses and supported US preparation, plus Ontario 309A Construction Electrician preparation.",
     h1: "AI-Powered Exam Prep for Skilled Trades",
     jsonLd: buildOrganizationJsonLd(),
     bodyHtml: `
       <h2>Exam Preparation for the Skilled-Trades Workforce</h2>
-      <p>Echelon Institute is an independent Canadian provider of AI-powered exam preparation for the skilled-trades workforce, starting with water and wastewater. Explore Canadian operator courses, preparation for supported US jurisdictions, and free Ontario 309A Construction Electrician practice and mock exams. Availability varies by course and jurisdiction.</p>
+      <p>Echelon Institute is an independent Canadian provider of AI-powered exam preparation for the skilled-trades workforce, starting with water and wastewater. Explore Canadian operator courses, preparation for supported US jurisdictions, and Ontario 309A Construction Electrician preparation. Availability varies by course and jurisdiction.</p>
 
       <h2>What's Included</h2>
       <p>${escapeHtml(inventoryAnswer)}</p>
@@ -246,7 +249,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
         ${isQuebecLandingActive() ? '<li><a href="/quebec" lang="fr-CA">Québec – préparation en eau potable</a></li>' : ""}
       </ul>
       <h2>Free to Start</h2>
-      <p>Paid operator courses include 15 free practice questions and 10 AI Tutor messages. OIT learners can also try 50 flashcards and 30 mock-exam questions — no account or credit card required. Full access to paid operator courses requires an Individual Exam Pass for 12 months from successful payment or an assigned team licence. Ontario 309A practice and mock exams are free.</p>
+      <p>Paid courses include 15 free practice questions and 10 AI Tutor messages. OIT learners can also try 50 flashcards and 30 mock-exam questions — no account or credit card required. Full access to a paid course requires an Individual Exam Pass for 12 months from successful payment or, for operator courses, an assigned team licence.</p>
 
       <h2>Team Plans for Utilities</h2>
       <p>Echelon offers bulk seat pricing for utilities, municipalities, and training organizations. Team plans include a shared admin dashboard and volume discounts. Contact us at <a href="mailto:abello@echeloninstitute.ca">abello@echeloninstitute.ca</a> or visit <a href="${SITE_URL}/pricing">our pricing page</a> to learn more.</p>
@@ -259,51 +262,62 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
   {
     path: "/electrician-309a",
     title: "Ontario 309A Electrician Exam Prep | Echelon Institute",
-    description: "Free Ontario 309A Construction Electrician exam preparation with 500 original practice questions, study guides, concept diagrams, flashcards and a 100-question mock exam.",
+    description: `Prepare for the Ontario 309A Construction Electrician exam. Try 15 practice questions free, then get full practice, timed mock exams, flashcards and notes for ${PRICE_309A}.`,
     h1: "Ontario 309A Construction Electrician Exam Prep",
     changefreq: "weekly",
     priority: "0.9",
-    jsonLd: buildWebPageJsonLd({
-      path: "/electrician-309a",
-      title: "Ontario 309A Electrician Exam Prep | Echelon Institute",
-      description: "Free, blueprint-aligned Ontario 309A Construction Electrician practice and study tools.",
-      h1: "Ontario 309A Construction Electrician Exam Prep",
-    }),
     bodyHtml: `
-      <h2>A Complete 309A Study Workspace</h2>
-      <p>Prepare with 500 original multiple-choice questions, a 100-question timed mock exam, explanation-backed flashcards, module study guides and 16 original concept diagrams.</p>
-      <h2>Weighted to the Published Construction Electrician Blueprint</h2>
-      <p>The course follows the five current Major Work Activities: common occupational skills; generating, distribution and service systems; wiring systems; motors and control systems; and signalling and communication systems.</p>
-      <h2>Learn the Process, Not Just the Answer</h2>
-      <p>Every module connects safe work sequences, system relationships, troubleshooting logic and worked calculations. Diagram-backed questions help learners trace distribution, bonding, transformers, wiring, motor controls, drives, automation and signalling systems.</p>
-      <h2>Independent Exam Preparation</h2>
-      <p>Echelon Institute is an independent training provider and is not affiliated with Skilled Trades Ontario or the Red Seal Program. Candidates should confirm current eligibility and examination requirements with the applicable authority.</p>
+      <h2>Start With 15 Free Questions</h2>
+      <p>Try 15 practice questions, 10 AI Tutor messages, the study notes and the formula sheet with no account or credit card.</p>
+      <h2>What the Pass Adds</h2>
+      <p>${PRICE_309A} for 12 months, in one payment, for one learner. It adds the rest of the practice questions, timed mock exams, circuit drawings, written flashcards and games.</p>
+      <h2>Mock Exams Built Like the Real One</h2>
+      <p>Each mock has 100 questions, a four-hour limit and a 70% pass mark. It follows the question count that the Red Seal Program publishes for each of the 28 tasks. Mock questions are kept separate from practice.</p>
+      <h2>What This Course Does Not Cover</h2>
+      <p>${LIMITS_309A}</p>
+      <p><a href="${SITE_URL}/courses/electrician-309a">See the 309A course page</a>.</p>
     `,
   },
   {
     path: "/electrician-309a-mock",
     title: "Ontario 309A Electrician Mock Exam | Echelon Institute",
-    description: "Take a free 100-question Ontario 309A Construction Electrician mock exam with a four-hour timer and module-level results.",
+    description: "A 100-question Ontario 309A Construction Electrician mock exam with a four-hour limit, weighted to the published Red Seal task counts. Included with the 309A pass.",
     h1: "Ontario 309A Construction Electrician Mock Exam",
     changefreq: "weekly",
     priority: "0.8",
     bodyHtml: `
-      <h2>Blueprint-Weighted Exam Practice</h2>
-      <p>The mock exam selects 100 original questions across the five published Construction Electrician Major Work Activities, with a four-hour timer, question flags and module-level scoring.</p>
-      <p><a href="${SITE_URL}/electrician-309a">Return to the complete 309A study workspace</a> for targeted practice, study guides, diagrams and flashcards.</p>
+      <h2>Weighted to the Published Task Counts</h2>
+      <p>Each mock draws 100 original questions using the number the Red Seal Program publishes for each of the 28 tasks. You have four hours, question flags and results for each section. The pass mark is 70%.</p>
+      <h2>Included With the 309A Pass</h2>
+      <p>The mock exam needs a 309A pass: ${PRICE_309A} for 12 months, in one payment. <a href="${SITE_URL}/electrician-309a">Try 15 practice questions free</a> first.</p>
+      <p>${LIMITS_309A}</p>
     `,
   },
   {
     path: "/electrician-309a-flashcards",
     title: "Ontario 309A Electrician Flashcards | Echelon Institute",
-    description: "Study Ontario 309A Construction Electrician concepts with free explanation-backed flashcards organized by exam module.",
+    description: "Written flashcards for the Ontario 309A Construction Electrician exam, organized by exam section. Included with the 309A pass.",
     h1: "Ontario 309A Construction Electrician Flashcards",
     changefreq: "weekly",
     priority: "0.8",
     bodyHtml: `
-      <h2>Concept Review by 309A Module</h2>
-      <p>Review occupational skills, distribution and services, wiring systems, motors and controls, and signalling and communications using explanation-backed concept cards.</p>
-      <p><a href="${SITE_URL}/electrician-309a">Return to the complete 309A study workspace</a> for practice sessions, study guides, diagrams and the full mock exam.</p>
+      <h2>Review Each Section of the Exam</h2>
+      <p>Review occupational skills, distribution and services, wiring systems, motors and controls, and signalling and communications with short written cards.</p>
+      <h2>Included With the 309A Pass</h2>
+      <p>Flashcards need a 309A pass: ${PRICE_309A} for 12 months, in one payment. <a href="${SITE_URL}/electrician-309a">Try 15 practice questions free</a> first.</p>
+    `,
+  },
+  {
+    path: "/electrician-309a-formulas",
+    title: "Ontario 309A Electrician Formula Sheet | Echelon Institute",
+    description: "Free formula sheet for the Ontario 309A Construction Electrician exam: Ohm's law, power, three-phase, transformer, motor and voltage drop formulas.",
+    h1: "Ontario 309A Construction Electrician Formula Sheet",
+    changefreq: "monthly",
+    priority: "0.7",
+    bodyHtml: `
+      <h2>Formulas for the 309A Exam</h2>
+      <p>Review Ohm's law, power, power factor, three-phase line and phase values, transformer ratios, motor speed and voltage drop. The sheet separates the formulas the Red Seal exam supplies from the ones to learn.</p>
+      <p><a href="${SITE_URL}/electrician-309a">Practise 15 questions free</a>.</p>
     `,
   },
   {
@@ -359,6 +373,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
           <tr><td>Ontario Class 2 — any stream, or Water Quality Analyst</td><td>${formatCad(INDIVIDUAL_PRICES_CAD["class2-water"])}</td><td>12 months</td></tr>
           <tr><td>Ontario Class 3 — any stream</td><td>${formatCad(INDIVIDUAL_PRICES_CAD["class3-water"])}</td><td>12 months</td></tr>
           <tr><td>Ontario Class 4 — any stream</td><td>${formatCad(INDIVIDUAL_PRICES_CAD["class4-water"])}</td><td>12 months</td></tr>
+          <tr><td><a href="${SITE_URL}/courses/electrician-309a">Ontario 309A Construction Electrician</a></td><td>${PRICE_309A}</td><td>12 months</td></tr>
         </tbody>
       </table>
       <p><a href="${SITE_URL}/canada/ontario">Browse every Ontario course</a>.</p>
@@ -464,7 +479,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
 
       <h2>What you can study</h2>
       <p>Find water and wastewater exam preparation for <a href="${SITE_URL}/#find-course">Canada</a>, <a href="${SITE_URL}/quebec#qc-certificats">Québec in French</a> and <a href="${SITE_URL}/us/states">supported US states</a>. Explore the <a href="${SITE_URL}/career">operator career map</a> and <a href="${SITE_URL}/continuing-education">continuing education courses</a>.</p>
-      <p>Ontario trades learners can practise for free with <a href="${SITE_URL}/electrician-309a">Electrician 309A</a> and <a href="${SITE_URL}/machinist-429a">Machinist 429A</a> questions and mock exams.</p>
+      <p>Ontario trades learners can prepare for the <a href="${SITE_URL}/electrician-309a">309A Construction Electrician</a> exam and practise for free with <a href="${SITE_URL}/machinist-429a">Machinist 429A</a> questions and mock exams.</p>
       <p>Echelon is an independent exam preparation provider. Confirm current requirements with your certifying authority and check <a href="${SITE_URL}/pricing">current pricing and terms</a>.</p>
 
       <h2>Contact Us</h2>
@@ -594,7 +609,7 @@ const BASE_STATIC_PAGE_META: PageMeta[] = [
     path: "/faq",
     title: "FAQ — Echelon Institute | Skilled Trades Exam Prep Questions",
     description:
-      "Questions about Echelon's AI-powered exam prep for skilled trades, starting with water and wastewater: Canadian courses, supported US preparation and free Ontario 309A practice and mock exams.",
+      "Questions about Echelon's AI-powered exam prep for skilled trades, starting with water and wastewater: Canadian courses, supported US preparation and Ontario 309A Construction Electrician preparation.",
     h1: "Frequently Asked Questions",
     jsonLd: JSON.stringify(publicFaqSchema(faqRows)),
     bodyHtml: `
@@ -856,7 +871,7 @@ function buildCoursePageMeta(course: CourseSeoPage, usOffer?: EchelonProduct): P
       <h2>Start the Free Preview</h2>
       <p><a href="${course.quizPath}${us ? "?country=US" : ""}">Try the first 15 questions</a> with no account or credit card required.</p>
       <h2>Certification Requirements</h2>
-      <p>${escapeHtml(guidance.text)} <a href="${escapeHtml(guidance.href)}">${escapeHtml(guidance.label)}</a>.</p>
+      <p>${escapeHtml(guidance.text)} <a href="${escapeHtml(guidance.href)}">${escapeHtml(guidance.label)}</a>${guidance.also ? ` · <a href="${escapeHtml(guidance.also.href)}">${escapeHtml(guidance.also.label)}</a>` : ""}.</p>
       <p>Echelon provides independent preparation. Only your certifying authority can issue a certificate.</p>
     `,
   };
@@ -1315,7 +1330,7 @@ ${full ? "\n## State guides\n" + states + "\n" : ""}`;
 
 ${inventoryAnswer}
 
-Paid operator courses include 15 free practice questions and 10 AI Tutor messages. OIT also includes 50 flashcards and 30 mock-exam questions without an account or credit card. For paid operator courses, an Individual Exam Pass is a one-time payment for one selected course and 12 months of access from successful payment, or access can come through an assigned team licence. Ontario 309A practice and mock exams are free.
+Paid courses include 15 free practice questions and 10 AI Tutor messages. OIT also includes 50 flashcards and 30 mock-exam questions without an account or credit card. An Individual Exam Pass is a one-time payment for one selected course and 12 months of access from successful payment. Access to operator courses can also come through an assigned team licence.
 
 Echelon Institute is independent. It is not affiliated with or endorsed by OWWCO, MECP, EOCP, Water Professionals International (WPI), or a provincial or US state certifying authority. Official authority documents control eligibility, exam content, permitted references, and certification decisions.
 
@@ -1323,7 +1338,7 @@ Echelon Institute is independent. It is not affiliated with or endorsed by OWWCO
 - Ontario-specific OIT, Water Quality Analyst, and Class 1–4 preparation for water treatment, water distribution and supply, wastewater treatment, and wastewater collection
 - WPI-aligned Class I–IV preparation for water treatment, wastewater treatment, water distribution, and wastewater collection
 - Province guides for British Columbia, Alberta, Saskatchewan, and Manitoba explain where to confirm current requirements
-- Ontario 309A Construction Electrician preparation; practice and mock exams are free. Not every trade or exam is offered.
+- Ontario 309A Construction Electrician preparation (${PRICE_309A} for 12 months, individual pass only), independent of Skilled Trades Ontario, the Red Seal Program and CSA. Not every trade or exam is offered.
 
 ## Ontario Operator-in-Training
 ${OIT_FORMAT.en.official}

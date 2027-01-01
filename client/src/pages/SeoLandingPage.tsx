@@ -1,6 +1,6 @@
 import { getCourseSeoContent } from "@shared/courseSeoContent";
 import { courseDiscovery } from "@shared/courseDiscovery";
-import { CoursePracticeCount } from "@/components/CoursePracticeCount";
+import { CoursePracticeCount, TradePracticeCount } from "@/components/CoursePracticeCount";
 import { useOperatorInventory } from "@/hooks/useOperatorInventory";
 import { useUSExamSchedule } from "@/hooks/useUSExamSchedule";
 import type { OperatorInventory } from "@shared/operatorInventory";
@@ -162,6 +162,7 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
   const product = us ? usPricedProduct(base) ?? getReleasedUSProduct(course.courseKey) : base;
   const siteUrl = us ? SITE_ORIGINS.US : SITE_URL;
   const example = getCourseSeoContent(course.courseKey);
+  const electrician = course.courseKey === "electrician-309a";
   const discovery = courseDiscovery(course, us);
   const { guidance } = discovery;
   // A US course is bought here. Canadian passes keep the pricing page, where
@@ -198,7 +199,7 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
         about: [
           course.trackLabel,
           discovery.jurisdictionLabel,
-          "operator certification exam preparation",
+          electrician ? "Red Seal exam preparation" : "operator certification exam preparation",
         ],
         provider: {
           "@type": "EducationalOrganization",
@@ -238,7 +239,14 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
     ])
   );
 
-  const tools = [
+  const tools = electrician ? [
+    "A free 15-question preview with no account or credit card",
+    "Practice questions with circuit drawings, worked calculations and weak-topic tracking",
+    "100-question mock exams with a 4-hour timer, weighted to the published Red Seal task counts",
+    "Written flashcards, question drills and a matching game",
+    "Study notes for all 28 exam tasks and a formula sheet with worked examples",
+    "AI-supported explanations for difficult concepts and calculations",
+  ] : [
     "A free 15-question preview with no account or credit card",
     "Course-specific practice with explanations and weak-topic tracking",
     "A timed mock exam for a realistic readiness check",
@@ -282,7 +290,7 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
                 {discovery.description}
               </p>
               <div className="mt-3 text-blue-800">
-                <CoursePracticeCount courseKey={course.courseKey} inventory={inventory} />
+                {electrician ? <TradePracticeCount courseKey={course.courseKey} /> : <CoursePracticeCount courseKey={course.courseKey} inventory={inventory} />}
               </div>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
@@ -319,7 +327,8 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
                   Get this Exam Pass
                 </a>
               )}
-              <div className="mt-5 border-t border-slate-200 pt-5 text-sm leading-6 text-slate-600">
+              {/* Team plans cover operator courses, so the 309A pass does not offer one. */}
+              {!electrician && <div className="mt-5 border-t border-slate-200 pt-5 text-sm leading-6 text-slate-600">
                 Need {us ? "licenses" : "licences"} for a utility or municipality?{" "}
                 <Link
                   href={us ? "/us/teams" : "/teams"}
@@ -328,7 +337,7 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
                   Explore Echelon Teams
                 </Link>
                 .
-              </div>
+              </div>}
             </aside>
           </div>
         </div>
@@ -388,6 +397,11 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
               </li>
             ))}
           </ul>
+          {electrician && <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 leading-6 text-slate-800">
+            <strong>What it does not cover:</strong> the course teaches code principles but does not reproduce or drill
+            Canadian Electrical Code rules and tables. The real exam refers to the code book, so practise finding rules
+            in your own copy too.
+          </p>}
         </article>
         <article className="rounded-2xl bg-slate-950 p-7 text-white">
           <BookOpenCheck size={30} className="text-blue-300" />
@@ -407,6 +421,12 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
           >
             <Building2 size={17} /> {guidance.label}
           </a>
+          {guidance.also && <a
+            href={guidance.also.href}
+            className="mt-4 flex w-fit items-center gap-2 font-bold text-blue-300 hover:underline"
+          >
+            <Building2 size={17} /> {guidance.also.label}
+          </a>}
         </article>
       </section>
     </CataloguePage>

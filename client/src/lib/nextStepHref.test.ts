@@ -36,7 +36,7 @@ describe("quick10Href", () => {
 describe("legacyQuick10Redirect", () => {
   it("keeps the shortcut and practice options on the same bank across both markets", () => {
     for (const key of getAllActiveCourseKeys()) {
-      if (key === "electrician-309a" || wastewaterStreamForProduct(key)) continue;
+      if (wastewaterStreamForProduct(key)) continue;
       for (const search of ["", "?province=ON", "?country=US&state=TX"]) {
         const target = legacyQuick10Redirect("quick10", key, search);
         expect(target).toBe(quick10Href(key, search));
@@ -47,21 +47,21 @@ describe("legacyQuick10Redirect", () => {
   it("sends an old ?mode=quick10 link to the Quick 10 screen for that course", () => {
     expect(legacyQuick10Redirect("quick10", "class1-water")).toBe("/quick-10?course=class1-water");
   });
-  it("leaves other modes, unknown courses and 309A alone", () => {
+  it("leaves other modes and unknown courses alone", () => {
     expect(legacyQuick10Redirect("missed", "class1-water")).toBeNull();
     expect(legacyQuick10Redirect(null, "class1-water")).toBeNull();
     expect(legacyQuick10Redirect("quick10", "no-such-course")).toBeNull();
-    expect(legacyQuick10Redirect("quick10", "electrician-309a")).toBeNull();
     expect(legacyQuick10Redirect("quick10", undefined)).toBeNull();
   });
 });
 
 describe("Quick 10 CTA eligibility", () => {
-  it("does not let selected 309A override an eligible fallback", () => {
-    expect(chooseQuick10Course(["electrician-309a", "class1-water"], ["class1-water"])).toBe("class1-water");
-    expect(chooseQuick10Course(["electrician-309a"], ["class1-water"])).toBe("class1-water");
-    expect(chooseQuick10Course(["electrician-309a"], [])).toBeNull();
-    expect(isQuick10Eligible("electrician-309a")).toBe(false);
+  it("does not let an unsupported selection override an eligible fallback", () => {
+    expect(chooseQuick10Course(["machinist-429a", "class1-water"], ["class1-water"])).toBe("class1-water");
+    expect(chooseQuick10Course(["machinist-429a"], ["class1-water"])).toBe("class1-water");
+    expect(chooseQuick10Course(["machinist-429a"], [])).toBeNull();
+    expect(chooseQuick10Course(["electrician-309a"], ["class1-water"])).toBe("electrician-309a");
+    expect(isQuick10Eligible("electrician-309a")).toBe(true);
     expect(isQuick10Eligible("no-such-course")).toBe(false);
   });
 });

@@ -4,10 +4,10 @@ import type { NextStepAction } from "@shared/nextStep";
 
 type CoursePaths = { courseKey: string; quizPath: string; mockExamPath: string };
 
-/** Quick 10 is scored practice, not interactive games; 309A retains its own quiz. */
+/** Quick 10 is scored practice, not interactive games. */
 export function isQuick10Eligible(courseKey: string | null | undefined): boolean {
   const course = courseKey ? resolveCourseKey(courseKey) : undefined;
-  return Boolean(course?.isActive && course.courseKey !== "electrician-309a");
+  return Boolean(course?.isActive);
 }
 /** Prefer a supported selection, then a supported enrolled fallback. */
 export function chooseQuick10Course(preferred: readonly (string | null | undefined)[], available: readonly string[]): string | null {
@@ -39,12 +39,11 @@ export function nextStepHref(action: NextStepAction, course: CoursePaths, search
 
 /**
  * The old in-page Quick 10 (`?mode=quick10` on a quiz page) is replaced by the /quick-10 screen. Returns where an old
- * link should go, or null when the page should not redirect (any other mode, an unknown course, or 309A, which keeps
- * its own flow).
+ * link should go, or null when the page should not redirect (any other mode or an unknown course).
  */
 export function legacyQuick10Redirect(mode: string | null, examType: string | undefined, search = ""): string | null {
   if (mode !== "quick10" || !examType) return null;
   const course = resolveCourseKey(examType);
-  if (!course?.isActive || course.courseKey === "electrician-309a") return null;
+  if (!course?.isActive) return null;
   return quick10Href(course.courseKey, search);
 }

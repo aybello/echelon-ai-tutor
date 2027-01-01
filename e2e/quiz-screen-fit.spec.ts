@@ -40,7 +40,7 @@ async function mockStudy(page: Page, waitForBank?: () => Promise<void>, paidCour
         })),
       };
       else if (path === "quiz.getMissedQuestions") value = { questions: [], total: 0 };
-      else if (path === "quiz.getRandomQuestions" || path === "quiz.getQuestions" || path === "electricianReview.get309ABetaPractice") value = {
+      else if (path === "quiz.getRandomQuestions" || path === "quiz.getQuestions") value = {
         questions: Array.from({ length: 20 }, (_, i) => ({ id: i + 1, module: "Math & Calculations", difficulty: "medium", question: "A pump delivers 120 L/min. How much water does it deliver in one hour?", options: ["7200 L", "120 L", "2 L", "1200 L"], correctIndex: 0, correctAnswer: 0, explanation, isCalc: true })), total: 20, hasMore: false, locked: false,
       };
       else if (path === "tutor.chat") value = { reply };
@@ -416,7 +416,7 @@ test("closing a direct notes link keeps the course and province without going ba
 });
 
 for (const [path, course] of [
-  ["/quiz", "oit"], ["/oit-ww", "oit-ww"],
+  ["/quiz", "oit"], ["/oit-ww", "oit-ww"], ["/electrician-309a", "electrician-309a"],
   ["/us-texas-class-d-water?country=US&state=TX", "us-texas-class-d-water"],
 ] as const) {
   test(`both Quick 10 entrances use the same course round on ${course}`, async ({ page }) => {
@@ -432,27 +432,6 @@ for (const [path, course] of [
     await expect(page.getByText("Short practice 1", { exact: true })).toBeVisible();
   });
 }
-
-test("309A keeps its own Quick 10 including a selected answer through reload", async ({ page }) => {
-  await mockStudy(page, undefined, "electrician-309a");
-  await page.goto("/electrician-309a");
-  await page.locator(".practice-options summary").click();
-  await page.locator(".qs-mode-card").filter({ hasText: "Quick 10" }).click();
-  await expect(page).toHaveURL(/\/electrician-309a\?mode=quick10$/);
-  const question = page.getByTestId("practice-question");
-  const choice = page.locator(".qs-question-card button[aria-pressed]").first();
-  await choice.click();
-  await page.getByRole("button", { name: "Confirm Answer", exact: true }).click();
-  await page.getByRole("button", { name: /next question/i }).click();
-  await choice.click();
-  const id = await question.getAttribute("data-question-id");
-  const stats = page.locator(".practice-session-stats");
-  const before = await stats.innerText();
-  await page.reload();
-  await expect(choice).toHaveAttribute("aria-pressed", "true");
-  await expect(question).toHaveAttribute("data-question-id", id!);
-  expect(await stats.innerText()).toBe(before);
-});
 
 test("Quick 10 keeps its own question when reading from the course menu and answer", async ({ page }) => {
   await page.setViewportSize({ width: 374, height: 768 });

@@ -22,14 +22,13 @@ import { bankKeyToExamType, FREE_TRIAL_LIMIT } from "../_core/access";
 import { resolveAccessForRequest } from "../_core/accessService";
 import { getDb } from "../db";
 import { resolveLearningIdentity } from "../_core/learningIdentity";
-import { ELECTRICIAN_309A_PROGRAM_KEY } from "../../shared/certificationPrograms";
-import { questionAttempts, studentProfiles, questions, certificationQuestions, certificationBankVersions, questionBankMeta, moduleOverviews, bookmarks } from "../../drizzle/schema";
+import { questionAttempts, studentProfiles, questions, questionBankMeta, moduleOverviews, bookmarks } from "../../drizzle/schema";
 import { and, eq, desc, sql, gte, inArray, notInArray, or, getTableColumns } from "drizzle-orm";
 import { z } from "zod";
 import { resolveCourseKey } from "../../shared/courseRegistry";
 import { HELD_QC_WASTEWATER_KEYS, isHeldQuebecBank } from "../../shared/quebecStudyBanks";
 import { quebecWastewaterBank } from "../../shared/quebecWastewater";
-import { attemptCourseFilter, attemptIdentityFilter, courseActivityScope } from "../courseActivityScope";
+import { answersToCurrentQuestions, courseActivityScope } from "../courseActivityScope";
 import { usPracticeSolution } from "../usPracticeSolution";
 import { learnerVisibleQuestionFilter } from "../questionGovernance";
 import { reconcileLearnerBankModules } from "../../shared/learnerBankModules";
@@ -37,6 +36,8 @@ import { ontarioWastewaterMockProfile } from "../../shared/ontarioWastewaterMock
 import { reviewedCentralChapters } from "../centralCourseReview";
 import { conceptCandidates, reviewedExamRow } from "../practiceRevision";
 import { mockSpecification } from "../mockExamSession";
+import { questionDrawing } from "../questionDrawing";
+import { isRetiredElectrician309aQuestion } from "../../shared/electrician309aBlueprint";
 import { waterStudyNotes } from "../usWaterStudyNotes";
 
 export const OIT_PREVIEW_LIMITS = {
@@ -53,6 +54,7 @@ export const OIT_PREVIEW_CALC_MINIMUMS = {
 
 export type OitPreviewSurface = keyof typeof OIT_PREVIEW_LIMITS;
 
+/** One fixed preview of 15. No surface adds a question. Used by Québec courses and 309A. */
 export function quebecPreviewRows<T extends { module: string; isCalc: string | null }>(rows: T[], surface: OitPreviewSurface = "practice"): T[] {
   const membership = buildPreviewSample(rows, FREE_TRIAL_LIMIT, "practice");
   return surface === "flashcards" ? membership.filter(row => row.isCalc !== "yes") : membership;
@@ -233,10 +235,11 @@ export function parseLearnerQuestions(rows: (typeof questions.$inferSelect | Pic
       const r = reviewedExamRow(raw.bankKey, raw.questionNum, raw);
       const options = readMockOptions(r.options);
       if (!options || r.correctIndex < 0 || r.correctIndex >= options.length) return [];
+      const drawing = questionDrawing(r.bankKey, r.questionNum);
       return [{ id: r.questionNum, module: r.bankKey === WPI_CLASS4_BANK ? normalizeWpiClass4Module(r.module) : r.module, cognitiveLevel: r.cognitiveLevel, difficulty: r.difficulty, question: r.question,
         options, correctIndex: r.correctIndex,
         ...usPracticeSolution(r.bankKey, r.questionNum, r.explanation, r.steps ? JSON.parse(r.steps) : undefined),
-        tip: r.tip ?? undefined, isCalc: r.isCalc === "yes", topic: r.topic ?? undefined }];
+        tip: r.tip ?? undefined, isCalc: r.isCalc === "yes", topic: r.topic ?? undefined, ...(drawing && { diagramId: drawing }) }];
     } catch { return []; }
   });
 }
@@ -308,7 +311,7 @@ async function questionWorkingSet({ input, ctx }: {
       ? OIT_PREVIEW_CALC_MINIMUMS[surface]
       : 0;
     const candidates = previewRowsForBank(rows, input.bankKey);
-    visible = course.examFamily === "qc-state" ? quebecPreviewRows(candidates, surface) : buildPreviewSample(
+    visible = course.examFamily === "qc-state" || course.courseKey === "electrician-309a" ? quebecPreviewRows(candidates, surface) : buildPreviewSample(
       surface === "mock" && ["oit", "oit-ww"].includes(examType)
         ? candidates.filter(row => parseLearnerQuestions([row]).length === 1)
         : candidates,
@@ -342,7 +345,7 @@ export const quizRouter = router({
   getQuestions: publicProcedure.input(questionWorkingSetInput).query(opts => questionWorkingSet(opts)),
   // The interactive fallback uses POST so access tokens never enter URLs.
   getInteractiveQuestions: publicProcedure.input(questionWorkingSetInput).mutation(opts => {
-    // 309A is served by its beta-controlled route, not the generic question bank.
+    // 309A is not part of the published game engine. Its own games page reads getQuestions.
     if (resolveCourseKey(opts.input.bankKey)?.courseKey === "electrician-309a") {
       throw new TRPCError({ code: "FORBIDDEN", message: "Interactive questions are unavailable for this course." });
     }
@@ -671,19 +674,7 @@ export const quizRouter = router({
         // Learner clients receive questionNum as their question id. Verify it
         // inside the supplied bank so an identical number in another course
         // can never be used for scoring.
-        const [questionRow] = course.courseKey === "electrician-309a"
-          ? await db.select({ correctIndex: certificationQuestions.correctIndex, topic: certificationQuestions.topic,
-              difficulty: certificationQuestions.difficulty, module: certificationQuestions.module })
-            .from(certificationQuestions)
-            .innerJoin(certificationBankVersions, eq(certificationQuestions.bankVersionId, certificationBankVersions.id))
-            .where(and(eq(certificationBankVersions.programKey, ELECTRICIAN_309A_PROGRAM_KEY),
-              eq(certificationBankVersions.bankKey, course.questionBankKey),
-              eq(certificationBankVersions.releaseChannel, "beta"), eq(certificationBankVersions.active, true),
-              eq(certificationBankVersions.commercialEligibility, false), eq(certificationBankVersions.teamEligibility, false),
-              eq(certificationQuestions.bankItemNumber, input.questionId),
-              eq(certificationQuestions.contentStatus, "beta_approved"), eq(certificationQuestions.publicEligibility, true)))
-            .limit(1)
-          : await db
+        const [questionRow] = await db
           .select({ correctIndex: questions.correctIndex, topic: questions.topic, difficulty: questions.difficulty, module: questions.module })
           .from(questions)
           .where(and(
@@ -776,7 +767,7 @@ export const quizRouter = router({
         const allRows = await db
           .select({ questionId: questionAttempts.questionId, correct: questionAttempts.correct })
           .from(questionAttempts)
-          .where(allCondition)
+          .where(and(allCondition, answersToCurrentQuestions()))
           .orderBy(desc(questionAttempts.createdAt))
           .limit(input.limit * 10); // fetch enough to cover all questions
         // For each questionId, keep only the most recent attempt result
@@ -817,6 +808,7 @@ export const quizRouter = router({
     .query(async ({ input, ctx }) => {
       try {
         assertLearnerStateAllowed(ctx);
+        if (isRetiredElectrician309aQuestion(input.examType, input.questionId)) return { count: 0 };
         const db = await getDb();
         if (!db) return { count: 0 };
         const userId = ctx.user?.id ?? null;
@@ -919,7 +911,7 @@ export const quizRouter = router({
             correct: questionAttempts.correct,
           })
           .from(questionAttempts)
-          .where(condition)
+          .where(and(condition, answersToCurrentQuestions()))
           .orderBy(desc(questionAttempts.createdAt))
           .limit(2000);
 

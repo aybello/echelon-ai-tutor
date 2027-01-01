@@ -60,6 +60,19 @@ const examples: Readonly<Record<string, CourseSeoContent>> = {
       "Appearance alone cannot establish water quality. Review the required monitoring results, equipment status and operating records for the specific system.",
   },
 
+  // Ontario skilled trades
+  "electrician-309a": {
+    focus:
+      "Work through the 28 tasks on the Red Seal Construction Electrician outline, from services and grounding to wiring, motor controls and signalling. Practise reading a circuit, naming the fault that fits the meter readings and choosing line or phase values before you calculate.",
+    question:
+      "A balanced three-phase heater draws 25 A per line at 208 V. Its power factor is 1. How much power does it use?",
+    explanation:
+      "Three-phase power is line voltage × line current × 1.73 × power factor. 208 × 25 × 1.73 × 1 = 8,996 W, or about 9.0 kW. Leaving out 1.73 gives 5.2 kW, a common mistake.",
+    faqQuestion: "Does this course cover the Canadian Electrical Code?",
+    faqAnswer:
+      "It teaches the principles behind the code. It does not reproduce or drill Canadian Electrical Code rules and tables. The real exam refers to the code book, so practise finding rules and tables in your own copy as well.",
+  },
+
   // Ontario water treatment
   "class1-water": {
     focus:

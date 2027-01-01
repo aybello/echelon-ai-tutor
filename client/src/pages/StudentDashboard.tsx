@@ -73,6 +73,7 @@ ChartJS.register(
 
 /* ── Exam type labels (shared with Admin) ── */
 const EXAM_TYPE_LABELS = (tr: ReturnType<typeof useT>) : Record<string, string> => ({
+  "electrician-309a": tr("309A Electrician", "Électricien 309A"),
   oit: tr("OIT Water", "OIT Eau potable"), "oit-ww": tr("OIT Wastewater", "OIT Eaux usées"),
   "class1-water": tr("Class 1 Water", "Classe 1 Eau potable"), "class2-water": tr("Class 2 Water", "Classe 2 Eau potable"),
   "class3-water": tr("Class 3 Water", "Classe 3 Eau potable"), "class4-water": tr("Class 4 Water", "Classe 4 Eau potable"),
@@ -501,6 +502,7 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
   const focusCourse = (selectedCourseKey ? resolveCourseKey(selectedCourseKey) : undefined)
     ?? (studyFocus.data?.courseKey ? resolveCourseKey(studyFocus.data.courseKey) : undefined)
     ?? (activation.data?.course.courseKey ? resolveCourseKey(activation.data.course.courseKey) : undefined);
+  const tradeCourse = focusCourse?.track === "construction-electrician";
   const regionalSearch = regionalWpiStudySearch(focusCourse, dashboardSearch);
   function studyHref(path: string) {
     if (!regionalSearch || !focusCourse) return path;
@@ -587,7 +589,8 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
 
         <EndedPassList passes={endedPassList} checking={checkingPasses} />
         <Quick10Button scope={scope} enabled={hasAccess} preferredCourseKey={selectedCourseKey} />
-        {!usStudy && <a className="mb-3 inline-flex min-h-11 items-center text-sm font-semibold text-blue-800 underline underline-offset-4" href="/offline-practice/index.html">{tr("Save 32 free questions for offline study", "Enregistrer 32 questions gratuites pour étudier hors ligne")}</a>}
+        {/* The offline set and the crew challenge are water questions, so the electrician course leaves them out. */}
+        {!usStudy && !tradeCourse && <a className="mb-3 inline-flex min-h-11 items-center text-sm font-semibold text-blue-800 underline underline-offset-4" href="/offline-practice/index.html">{tr("Save 32 free questions for offline study", "Enregistrer 32 questions gratuites pour étudier hors ligne")}</a>}
 
         {pendingExamResult.data && !outcomeSaved && <section aria-labelledby="exam-followup-title" style={{ background: "#F0FDFA", border: "1px solid #99F6E4", borderRadius: 14, padding: "16px 18px", marginBottom: 20 }}>
           <h2 id="exam-followup-title" style={{ color: "#0F172A", fontSize: 16, fontWeight: 850, margin: 0 }}>{tr(`How did your ${pendingExamResult.data.courseName} exam go?`, `Comment s’est passé votre examen ${pendingExamResult.data.courseName}?`)}</h2>
@@ -633,10 +636,10 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
             <a className="inline-flex min-h-11 items-center rounded-lg bg-teal-800 px-4 text-sm font-bold text-white hover:bg-teal-900" href={withUSStudyContext(lesson.href, studyPlan.data?.examType, dashboardSearch)}>Open 3D lesson →</a>
           </section>
         )}
-        <a href="/community" className="mb-5 flex min-h-12 flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-100 bg-blue-50 px-5 py-3 text-blue-900">
+        {!tradeCourse && <a href="/community" className="mb-5 flex min-h-12 flex-wrap items-center justify-between gap-2 rounded-xl border border-blue-100 bg-blue-50 px-5 py-3 text-blue-900">
           <strong>{tr("Weekly crew challenge", "Défi de la semaine en équipe")}</strong>
           <span className="text-sm">{tr("Invite coworkers or recommend Teams", "Inviter des collègues ou recommander Teams")} →</span>
-        </a>
+        </a>}
         {hasAccess && <GamesCard courseKey={focusCourse?.courseKey} courseName={focusCourse?.shortName} />}
         {(studyPlan.isError || activation.isError) && <p role="alert" style={{ color: "#9a3412", fontSize: 14 }}>{tr("Your personalized plan could not load. Your course is still available.", "Impossible de charger votre plan personnalisé. Votre cours est toujours accessible.")} <button type="button" className="workspace-text-link" onClick={() => { void studyPlan.refetch(); void activation.refetch(); }}>{tr("Retry plan", "Réessayer de charger le plan")}</button></p>}
         <nav className="workspace-view-tabs" aria-label={tr("Dashboard views", "Vues du tableau de bord")}>

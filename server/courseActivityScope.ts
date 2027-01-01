@@ -1,7 +1,8 @@
 import { TRPCError } from "@trpc/server";
-import { and, eq, inArray, or, sql, gte, lt, type SQL } from "drizzle-orm";
+import { and, eq, inArray, notInArray, or, sql, gte, lt, type SQL } from "drizzle-orm";
 import { examResults, questionAttempts } from "../drizzle/schema";
 import { resolveCourseKey } from "../shared/courseRegistry";
+import { ELECTRICIAN_309A_PRACTICE_NUMBERS } from "../shared/electrician309aBlueprint";
 
 /** Course identity wins over old bank/history names. Never merge regulatory families. */
 export function courseActivityScope(key: string, options?: { requireActive?: boolean }) {
@@ -27,6 +28,8 @@ function matchCourse(key: string, recordedKey: SQL, legacyStream: SQL) {
     : exact;
 }
 
+/** Every saved answer that belongs to the course's CURRENT questions. Answers to
+ * the retired 309A bank stay stored but never count toward the new questions. */
 export function attemptCourseFilter(key: string) {
   const { course } = courseActivityScope(key);
   const recordedKey = sql`COALESCE(NULLIF(${questionAttempts.courseKey}, ''), NULLIF(${questionAttempts.bankKey}, ''), ${questionAttempts.examType})`;
@@ -35,7 +38,18 @@ export function attemptCourseFilter(key: string) {
   const topics = course.courseKey === "class1-ww"
     ? ["Wastewater Treatment", "Wastewater Collection"]
     : ["Water Treatment", "Water Distribution"];
-  return matchCourse(key, recordedKey, inArray(questionAttempts.topic, topics));
+  const matches = matchCourse(key, recordedKey, inArray(questionAttempts.topic, topics));
+  return course.courseKey === "electrician-309a"
+    ? and(matches, gte(questionAttempts.questionId, ELECTRICIAN_309A_PRACTICE_NUMBERS.first))!
+    : matches;
+}
+
+/** Keep answers to the retired 309A bank out of review lists that are not
+ * limited to one course. Their numbers no longer identify a question. */
+export function answersToCurrentQuestions() {
+  const { keys } = courseActivityScope("electrician-309a");
+  return or(notInArray(questionAttempts.examType, keys),
+    gte(questionAttempts.questionId, ELECTRICIAN_309A_PRACTICE_NUMBERS.first))!;
 }
 
 export function examCourseFilter(key: string, stream?: "water" | "wastewater") {

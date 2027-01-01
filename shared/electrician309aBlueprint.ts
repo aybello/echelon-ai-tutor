@@ -15,6 +15,7 @@ import {
  * Primary sources:
  * - https://red-seal.ca/eng/trades/const-elect.shtml
  * - https://red-seal.ca/eng/trades/constelectric/previous/exam-weightings.shtml
+ * - https://red-seal.ca/eng/trades/constelectric/exam-information.shtml
  * - https://red-seal.ca/eng/resources/exam-prep-guide.shtml
  * - https://www.skilledtradesontario.ca/trade-information/electrician-construction-and-maintenance/
  */
@@ -33,14 +34,24 @@ export const ELECTRICIAN_309A = {
   examDurationMinutes: 240,
   passMarkPercent: 70,
   standardStatus: "current-exam-previous-rsos" as const,
-  sourceCheckedAt: "2026-08-15",
+  sourceCheckedAt: "2027-01-01",
 } as const;
+
+/** Red Seal page that prints the number of exam questions for each task. */
+export const ELECTRICIAN_309A_TASK_COUNT_SOURCE_URL =
+  "https://red-seal.ca/eng/trades/constelectric/exam-information.shtml";
 
 export type Electrician309AModuleCode = "A" | "B" | "C" | "D" | "E";
 
 export interface Electrician309ATask {
   code: string;
   title: string;
+  /**
+   * Questions on the real exam for this task, as published under "Exam
+   * Breakdown" on ELECTRICIAN_309A_TASK_COUNT_SOURCE_URL. Use these counts,
+   * never a rounded percentage: B-15 is 12% of 28 questions but is printed as 4.
+   */
+  examQuestions: number;
   /** Percent of the parent Major Work Activity, as published by Red Seal. */
   parentWeightPercent: number;
 }
@@ -61,12 +72,12 @@ export const ELECTRICIAN_309A_MODULES: readonly Electrician309AModule[] = [
     examQuestions: 11,
     weightPercent: 11,
     tasks: [
-      { code: "A-1", title: "Performs safety-related functions", parentWeightPercent: 20 },
-      { code: "A-2", title: "Uses tools and equipment", parentWeightPercent: 19 },
-      { code: "A-3", title: "Organizes work", parentWeightPercent: 19 },
-      { code: "A-4", title: "Fabricates and installs support components", parentWeightPercent: 21 },
-      { code: "A-5", title: "Commissions and decommissions electrical systems", parentWeightPercent: 16 },
-      { code: "A-6", title: "Uses communication and mentoring techniques", parentWeightPercent: 5 },
+      { code: "A-1", title: "Performs safety-related functions", examQuestions: 2, parentWeightPercent: 20 },
+      { code: "A-2", title: "Uses tools and equipment", examQuestions: 2, parentWeightPercent: 19 },
+      { code: "A-3", title: "Organizes work", examQuestions: 2, parentWeightPercent: 19 },
+      { code: "A-4", title: "Fabricates and installs support components", examQuestions: 2, parentWeightPercent: 21 },
+      { code: "A-5", title: "Commissions and decommissions electrical systems", examQuestions: 2, parentWeightPercent: 16 },
+      { code: "A-6", title: "Uses communication and mentoring techniques", examQuestions: 1, parentWeightPercent: 5 },
     ],
   },
   {
@@ -75,15 +86,15 @@ export const ELECTRICIAN_309A_MODULES: readonly Electrician309AModule[] = [
     examQuestions: 28,
     weightPercent: 28,
     tasks: [
-      { code: "B-7", title: "Consumer/supply services and metering equipment", parentWeightPercent: 14 },
-      { code: "B-8", title: "Protection devices", parentWeightPercent: 15 },
-      { code: "B-9", title: "Power distribution equipment", parentWeightPercent: 15 },
-      { code: "B-10", title: "Power conditioning, UPS and surge suppression systems", parentWeightPercent: 8 },
-      { code: "B-11", title: "Bonding, grounding and ground-fault systems", parentWeightPercent: 13 },
-      { code: "B-12", title: "Power generation and conversion systems", parentWeightPercent: 8 },
-      { code: "B-13", title: "Renewable energy generating and storage systems", parentWeightPercent: 8 },
-      { code: "B-14", title: "High-voltage systems", parentWeightPercent: 7 },
-      { code: "B-15", title: "Transformers", parentWeightPercent: 12 },
+      { code: "B-7", title: "Consumer/supply services and metering equipment", examQuestions: 4, parentWeightPercent: 14 },
+      { code: "B-8", title: "Protection devices", examQuestions: 4, parentWeightPercent: 15 },
+      { code: "B-9", title: "Power distribution equipment", examQuestions: 4, parentWeightPercent: 15 },
+      { code: "B-10", title: "Power conditioning, UPS and surge suppression systems", examQuestions: 2, parentWeightPercent: 8 },
+      { code: "B-11", title: "Bonding, grounding and ground-fault systems", examQuestions: 4, parentWeightPercent: 13 },
+      { code: "B-12", title: "Power generation and conversion systems", examQuestions: 2, parentWeightPercent: 8 },
+      { code: "B-13", title: "Renewable energy generating and storage systems", examQuestions: 2, parentWeightPercent: 8 },
+      { code: "B-14", title: "High-voltage systems", examQuestions: 2, parentWeightPercent: 7 },
+      { code: "B-15", title: "Transformers", examQuestions: 4, parentWeightPercent: 12 },
     ],
   },
   {
@@ -92,12 +103,12 @@ export const ELECTRICIAN_309A_MODULES: readonly Electrician309AModule[] = [
     examQuestions: 30,
     weightPercent: 30,
     tasks: [
-      { code: "C-16", title: "Raceways, conductors, cables and enclosures", parentWeightPercent: 30 },
-      { code: "C-17", title: "Branch circuitry and devices", parentWeightPercent: 28 },
-      { code: "C-18", title: "HVAC systems", parentWeightPercent: 14 },
-      { code: "C-19", title: "Electric heating systems", parentWeightPercent: 14 },
-      { code: "C-20", title: "Exit and emergency lighting systems", parentWeightPercent: 10 },
-      { code: "C-21", title: "Cathodic protection systems", parentWeightPercent: 4 },
+      { code: "C-16", title: "Raceways, conductors, cables and enclosures", examQuestions: 9, parentWeightPercent: 30 },
+      { code: "C-17", title: "Branch circuitry and devices", examQuestions: 9, parentWeightPercent: 28 },
+      { code: "C-18", title: "HVAC systems", examQuestions: 4, parentWeightPercent: 14 },
+      { code: "C-19", title: "Electric heating systems", examQuestions: 4, parentWeightPercent: 14 },
+      { code: "C-20", title: "Exit and emergency lighting systems", examQuestions: 3, parentWeightPercent: 10 },
+      { code: "C-21", title: "Cathodic protection systems", examQuestions: 1, parentWeightPercent: 4 },
     ],
   },
   {
@@ -106,10 +117,10 @@ export const ELECTRICIAN_309A_MODULES: readonly Electrician309AModule[] = [
     examQuestions: 21,
     weightPercent: 21,
     tasks: [
-      { code: "D-22", title: "Motor starters and controls", parentWeightPercent: 38 },
-      { code: "D-23", title: "Drives", parentWeightPercent: 18 },
-      { code: "D-24", title: "Motors", parentWeightPercent: 28 },
-      { code: "D-25", title: "Automated control systems", parentWeightPercent: 16 },
+      { code: "D-22", title: "Motor starters and controls", examQuestions: 8, parentWeightPercent: 38 },
+      { code: "D-23", title: "Drives", examQuestions: 4, parentWeightPercent: 18 },
+      { code: "D-24", title: "Motors", examQuestions: 6, parentWeightPercent: 28 },
+      { code: "D-25", title: "Automated control systems", examQuestions: 3, parentWeightPercent: 16 },
     ],
   },
   {
@@ -118,9 +129,9 @@ export const ELECTRICIAN_309A_MODULES: readonly Electrician309AModule[] = [
     examQuestions: 10,
     weightPercent: 10,
     tasks: [
-      { code: "E-26", title: "Signalling systems", parentWeightPercent: 44 },
-      { code: "E-27", title: "Communication systems", parentWeightPercent: 26 },
-      { code: "E-28", title: "Integrated control systems", parentWeightPercent: 30 },
+      { code: "E-26", title: "Signalling systems", examQuestions: 4, parentWeightPercent: 44 },
+      { code: "E-27", title: "Communication systems", examQuestions: 3, parentWeightPercent: 26 },
+      { code: "E-28", title: "Integrated control systems", examQuestions: 3, parentWeightPercent: 30 },
     ],
   },
 ] as const;
@@ -131,8 +142,38 @@ export const ELECTRICIAN_309A_MODULE_WEIGHTS: Readonly<Record<Electrician309AMod
     number
   >;
 
+/** Exact stored module name, used by practice rows, the mock pool, flashcards and notes. */
+export const electrician309aModuleLabel = (module: Pick<Electrician309AModule, "code" | "title">) =>
+  `${module.code}. ${module.title}`;
+
+/** Every task with its official question count and the stored name of its module. */
+export const ELECTRICIAN_309A_TASKS: readonly (Electrician309ATask & { module: string })[] =
+  ELECTRICIAN_309A_MODULES.flatMap((module) =>
+    module.tasks.map((task) => ({ ...task, module: electrician309aModuleLabel(module) })));
+
+export const ELECTRICIAN_309A_TASK_COUNTS: Readonly<Record<string, number>> =
+  Object.fromEntries(ELECTRICIAN_309A_TASKS.map((task) => [task.code, task.examQuestions]));
+
+/**
+ * Practice questions use 1001 to 1500. Numbers 1 to 500 belonged to the retired
+ * free bank: answers, bookmarks and cards saved under them stay stored, but must
+ * never be read as work on the current questions. Reserved mock questions use
+ * their own numbers, so one can never be mistaken for a practice question.
+ * Never reuse a number for a different question.
+ */
+export const ELECTRICIAN_309A_PRACTICE_NUMBERS = { first: 1001, last: 1500 } as const;
+export const ELECTRICIAN_309A_MOCK_NUMBERS = { first: 90001, last: 90999 } as const;
+/** Three forms' worth of every task. */
+export const ELECTRICIAN_309A_MOCK_POOL_SIZE = 300;
+
+/** True only for 309A numbers from the retired bank. */
+export const isRetiredElectrician309aQuestion = (courseKey: string, questionNum: number) =>
+  (courseKey === "electrician-309a" || courseKey === "electrician-309a-demo")
+  && questionNum < ELECTRICIAN_309A_PRACTICE_NUMBERS.first;
+
 export const ELECTRICIAN_309A_SOURCE_URLS = [
   "https://red-seal.ca/eng/trades/const-elect.shtml",
+  ELECTRICIAN_309A_TASK_COUNT_SOURCE_URL,
   "https://red-seal.ca/eng/trades/constelectric/previous/exam-weightings.shtml",
   "https://red-seal.ca/eng/resources/exam-prep-guide.shtml",
   "https://www.skilledtradesontario.ca/trade-information/electrician-construction-and-maintenance/",

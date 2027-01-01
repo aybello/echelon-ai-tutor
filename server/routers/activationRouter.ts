@@ -1,5 +1,6 @@
 import { isSharedUSBank, usStudyRows } from "../usSharedPractice";
 import { hasReviewedItems, reviewedExamRow } from "../practiceRevision";
+import { questionDrawing } from "../questionDrawing";
 import { observePaidCourse } from "../paidCourseActivation";
 import { parseExamCalendarDate, upsertExamDate, removeExamDate } from "../examDateRecords";
 import { createHash } from "node:crypto";
@@ -76,6 +77,9 @@ async function resolveCourseForRequest(ctx: Parameters<typeof resolveVerifiedIde
   return course;
 }
 
+/** The baseline shows text only, so it leaves out questions that need a circuit drawing. */
+const textOnly = (bank: string, questionNum: number) => !questionDrawing(bank, questionNum);
+
 // Only reviewed banks need a private version check. Strip the key and
 // solution before diagnostic selection, activity tracking and serialization.
 async function diagnosticPool(db: NonNullable<Awaited<ReturnType<typeof getDb>>>, bank: string, usPractice = false) {
@@ -84,7 +88,9 @@ async function diagnosticPool(db: NonNullable<Awaited<ReturnType<typeof getDb>>>
     question: questions.question, options: questions.options,
   };
   const visible = and(eq(questions.bankKey, bank), learnerVisibleQuestionFilter());
-  if (!hasReviewedItems(bank) && !(usPractice && isSharedUSBank(bank))) return db.select(fields).from(questions).where(visible);
+  if (!hasReviewedItems(bank) && !(usPractice && isSharedUSBank(bank))) {
+    return (await db.select(fields).from(questions).where(visible)).filter(row => textOnly(bank, row.questionNum));
+  }
   const stored = await db.select({
     ...fields, tip: questions.tip, topic: questions.topic, correctIndex: questions.correctIndex, explanation: questions.explanation, steps: questions.steps,
   }).from(questions).where(visible);
@@ -303,7 +309,8 @@ export const activationRouter = router({
         learnerVisibleQuestionFilter(),
       ));
       const membership = input.usPractice && isSharedUSBank(course.questionBankKey)
-        ? await diagnosticPool(db, course.questionBankKey, true) : rows;
+        ? await diagnosticPool(db, course.questionBankKey, true)
+        : rows.filter(row => textOnly(course.questionBankKey, row.questionNum));
       const expectedQuestionIds = selectDiagnosticQuestionNumbers(membership, diagnosticSeed(identity, course.courseKey));
       const submittedQuestionIds = input.answers.map(answer => answer.questionId);
       if (

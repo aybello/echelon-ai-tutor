@@ -3,7 +3,9 @@ import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { and, count, eq, inArray, sql } from "drizzle-orm";
 import { publicProcedure, router } from "../_core/trpc";
+import { resolveAccessForRequest } from "../_core/accessService";
 import { assertLearnerStateAllowed } from "../_core/assessmentOnlySession";
+import { ELECTRICIAN_309A_CARD_COUNT, electrician309aCards } from "../electrician309aCards";
 import { getDb } from "../db";
 import { learnerVisibleQuestionFilter } from "../questionGovernance";
 import { QUEBEC_STUDY_BANKS } from "../../shared/quebecStudyBanks";
@@ -30,6 +32,17 @@ const updateInput = courseInput.extend({
     .max(1000),
   totalCards: z.number().int().min(0).max(20000),
 });
+const WRITTEN_DECK = "electrician-309a";
+/**
+ * Cards marked known in the retired 309A deck were saved as plain question
+ * numbers. They stay stored, but only the written deck's text IDs are counted.
+ */
+function inCurrentDeck(examType: string, saved: { knownIds: string[]; totalCards: number }) {
+  if (examType !== WRITTEN_DECK) return saved;
+  const knownIds = saved.knownIds.filter(id => id.startsWith("309A-F-"));
+  return { knownIds, totalCards: Math.max(knownIds.length, ELECTRICIAN_309A_CARD_COUNT) };
+}
+
 function parseIds(raw: string): string[] {
   const value = JSON.parse(raw);
   return z.array(idSchema).max(20000).parse(value);
@@ -61,6 +74,20 @@ async function database() {
   return db;
 }
 export const flashcardRouter = router({
+  /**
+   * The written 309A flashcards, for pass holders only. They are kept on the
+   * server because a deck bundled with the page could be read without a pass.
+   * A visitor gets the size of the deck and no card text.
+   */
+  getWrittenCards: publicProcedure
+    .input(z.object({ courseKey: z.literal(WRITTEN_DECK), accessToken: z.string().max(8192).optional() }))
+    .query(async ({ input, ctx }) => {
+      assertLearnerStateAllowed(ctx);
+      ctx.res.setHeader("Cache-Control", "private, no-store");
+      const locked = !(await resolveAccessForRequest(ctx, input.courseKey, { accessToken: input.accessToken }));
+      const cards = await electrician309aCards();
+      return { available: cards !== null, locked, total: cards?.length ?? 0, cards: locked ? [] : cards ?? [] };
+    }),
   getProgress: publicProcedure
     .input(courseInput)
     .query(async ({ input, ctx }) => {
@@ -78,10 +105,10 @@ export const flashcardRouter = router({
         )
         .limit(1);
       if (state)
-        return {
+        return inCurrentDeck(input.examType, {
           knownIds: parseIds(state.knownIds),
           totalCards: state.totalCards,
-        };
+        });
       const legacy = await db
         .select()
         .from(flashcardProgress)
@@ -92,10 +119,10 @@ export const flashcardRouter = router({
           )
         );
       const knownIds = [...new Set(legacy.flatMap(r => parseIds(r.knownIds)))];
-      return {
+      return inCurrentDeck(input.examType, {
         knownIds,
         totalCards: Math.max(knownIds.length, ...legacy.map(r => r.totalCards)),
-      };
+      });
     }),
   // Old replacement snapshots cannot safely express changes from a sampled deck.
   saveProgress: publicProcedure.input(z.unknown()).mutation(() => {
@@ -176,8 +203,10 @@ export const flashcardRouter = router({
             });
           return {
             success: true,
-            knownIds: parseIds(state.knownIds),
-            totalCards: state.totalCards,
+            ...inCurrentDeck(input.examType, {
+              knownIds: parseIds(state.knownIds),
+              totalCards: state.totalCards,
+            }),
           };
         }
         const known = new Set(parseIds(state.knownIds));
@@ -207,7 +236,7 @@ export const flashcardRouter = router({
           .update(flashcardProgressState)
           .set({ knownIds: raw, totalCards })
           .where(eq(flashcardProgressState.id, state.id));
-        return { success: true, knownIds, totalCards };
+        return { success: true, ...inCurrentDeck(input.examType, { knownIds, totalCards }) };
       });
     }),
   getAllProgress: publicProcedure.query(async ({ ctx }) => {
@@ -238,11 +267,14 @@ export const flashcardRouter = router({
     for (const row of await db
       .select()
       .from(flashcardProgressState)
-      .where(eq(flashcardProgressState.email, email)))
+      .where(eq(flashcardProgressState.email, email))) {
+      const ids = parseIds(row.knownIds);
+      grouped.set(row.examType, new Set(ids));
       progress[row.examType] = {
-        knownCount: parseIds(row.knownIds).length,
+        knownCount: ids.length,
         totalCards: row.totalCards,
       };
+    }
     // A practice session only samples the bank. Saved deck sizes (including
     // pre-expansion ones) are not the denominator for whole-course mastery.
     const started = QUEBEC_STUDY_BANKS.filter(bank => Object.hasOwn(progress, bank.courseKey));
@@ -263,6 +295,12 @@ export const flashcardRouter = router({
         // Suppress a stale badge if the visible bank cannot back the saved total.
         saved.totalCards = total && total >= saved.knownCount ? total : 0;
       }
+    }
+    const writtenDeckIds = grouped.get(WRITTEN_DECK);
+    if (writtenDeckIds) {
+      const { knownIds, totalCards } = inCurrentDeck(WRITTEN_DECK, { knownIds: [...writtenDeckIds], totalCards: 0 });
+      if (knownIds.length) progress[WRITTEN_DECK] = { knownCount: knownIds.length, totalCards };
+      else delete progress[WRITTEN_DECK];
     }
     return { progress };
   }),

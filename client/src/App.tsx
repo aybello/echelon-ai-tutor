@@ -107,6 +107,8 @@ const Machinist429ACourse = lazy(() => import("./pages/Machinist429ACourse"));
 const Electrician309APractice = lazy(() => import("./pages/Electrician309APractice"));
 const Electrician309AMockExam = lazy(() => import("./pages/Electrician309AMockExam"));
 const Electrician309AFlashcards = lazy(() => import("./pages/Electrician309AFlashcards"));
+const Electrician309AGames = lazy(() => import("./pages/Electrician309AGames"));
+const Formulas309A = lazy(() => import("./pages/Formulas309A"));
 
 // Ontario Class mock exams
 const Class1MockExam = lazy(() => import("./pages/Class1MockExam"));
@@ -515,6 +517,8 @@ function Router() {
         <Route path={"/electrician-309a"} component={Electrician309APractice} />
         <Route path={"/electrician-309a-mock"} component={Electrician309AMockExam} />
         <Route path={"/electrician-309a-flashcards"} component={Electrician309AFlashcards} />
+        <Route path={"/electrician-309a-games"} component={Electrician309AGames} />
+        <Route path={"/electrician-309a-formulas"} component={Formulas309A} />
         <Route path={"/admin"} component={Admin} />
         <Route path={"/pricing"} component={Pricing} />
         <Route path={"/continuing-education-demo"} component={CeuOperatorLessonDemo} />

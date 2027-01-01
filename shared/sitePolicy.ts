@@ -75,7 +75,9 @@ export function canonicalPage(hostname: string | undefined, document: { indexabl
   const sharedOffer = document.usOnly !== false && usHost && courseSlug && course?.isActive && Object.hasOwn(US_SHARED_WPI_PRICES, courseSlug);
   const employerAlias = usHost && US_TEAM_ALIASES.includes(path);
   const region: SiteRegion = document.usOnly || usCourse || sharedOffer || path === "/us" || path.startsWith("/us/") || employerAlias || (usHost && path === "/") ? "US" : "CA";
-  const canonicalPath = path === "/us" ? "/" : employerAlias ? "/us/teams" : path;
+  // The 309A practice page was indexed before its course page existed. Search engines now get one page.
+  const canonicalPath = path === "/us" ? "/" : employerAlias ? "/us/teams"
+    : path === "/electrician-309a" ? "/courses/electrician-309a" : path;
   return { region, path: canonicalPath, href: SITE_ORIGINS[region] + canonicalPath, locale: region === "US" ? "en_US" : "en_CA" };
 }
 

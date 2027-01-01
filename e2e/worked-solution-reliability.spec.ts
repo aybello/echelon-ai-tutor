@@ -4,8 +4,8 @@ const formula = "Load per leg = 360 kg ÷ 2 = 180 kg.";
 const questionText = "A 360 kg enclosure is lifted level by two vertical sling legs that share the load equally. Ignoring sling weight, what load does each leg carry?";
 const identify = "Total balanced load = 360 kg and number of equal vertical legs = 2.";
 
-// Same batched tRPC response envelope as quiz-screen-fit.spec.ts; the beta
-// endpoint reproduces q20's actual route through the shared StepSolution.
+// Same batched tRPC response envelope as quiz-screen-fit.spec.ts. Practice
+// delivers the question, and the shared StepSolution draws its steps.
 async function mockStudy(page: Page, steps: unknown) {
   await page.route("**/*", async route => {
     const url = new URL(route.request().url());
@@ -17,8 +17,10 @@ async function mockStudy(page: Page, steps: unknown) {
         else if (path === "stripe.checkAccess") value = { hasAccess: true, unlockedExamTypes: ["electrician-309a"] };
         else if (path === "quiz.getMissedQuestions") value = { questions: [], total: 0 };
         else if (path === "quiz.getBookmarks" || path === "quiz.getLowConfidenceQuestions") value = [];
-        else if (path === "electricianReview.get309ABetaPractice") value = {
-          questions: [{ id: 20, module: "A", taskCode: "A-2", topic: "Balanced lifting load", difficulty: "medium", question: questionText, options: ["90 kg", "120 kg", "180 kg", "360 kg"], correctIndex: 2, explanation: "With two vertical legs sharing a balanced load equally, each leg carries one-half of the total load.", steps, isCalc: true }], total: 1,
+        else if (path === "quiz.getBankMeta") value = { modules: ["A. Performs common occupational skills"], totalQuestions: 500 };
+        else if (path === "quiz.getModuleOverviews") value = null;
+        else if (path === "quiz.getRandomQuestions") value = {
+          questions: [{ id: 1020, module: "A. Performs common occupational skills", topic: "Balanced lifting load", difficulty: "medium", question: questionText, options: ["90 kg", "120 kg", "180 kg", "360 kg"], correctIndex: 2, explanation: "With two vertical legs sharing a balanced load equally, each leg carries one-half of the total load.", steps, isCalc: true }], total: 1, hasMore: false, locked: false,
         };
         return { result: { data: { json: value } } };
       });
@@ -33,7 +35,7 @@ async function mockStudy(page: Page, steps: unknown) {
 
 const cases: { name: string; steps: unknown; labels: string[]; bodies: string[]; omitted?: string }[] = [
   { name: "canonical", steps: [{ l: "Identify", c: identify }, { l: "Calculate", c: formula }], labels: ["IDENTIFY", "CALCULATE"], bodies: [identify, formula] },
-  { name: "legacy beta q20 aliases", steps: [{ label: "Identify", content: identify }, { label: "Calculate", content: formula }], labels: ["IDENTIFY", "CALCULATE"], bodies: [identify, formula] },
+  { name: "label and content aliases", steps: [{ label: "Identify", content: identify }, { label: "Calculate", content: formula }], labels: ["IDENTIFY", "CALCULATE"], bodies: [identify, formula] },
   // Non-empty strings are supported legacy bodies. Whitespace and malformed objects are not.
   { name: "malformed objects mixed with valid steps", steps: [null, 42, "  ", identify, {}, { l: {}, c: { unsafe: "value" } }, { label: "Calculate", content: formula }], labels: ["CALCULATE"], bodies: [identify, formula] },
   { name: "missing fields", steps: [{ l: "Bodyless entry" }, { label: "Empty body", content: "" }, { content: formula }], labels: [], bodies: [formula], omitted: "Bodyless entry" },

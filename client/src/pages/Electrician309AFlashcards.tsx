@@ -1,48 +1,51 @@
 import { useMemo } from "react";
-import FlashcardShell from "@/components/FlashcardShell";
-import type { FlashcardQuestion } from "@/components/FlashcardShell";
 import FlashcardErrorBoundary from "@/components/FlashcardErrorBoundary";
+import FlashcardShell, { type FlashcardQuestion } from "@/components/FlashcardShell";
+import PurchaseGate from "@/components/PurchaseGate";
 import QuizSkeleton from "@/components/QuizSkeleton";
-import {
-  ELECTRICIAN_309A_DIAGRAMS,
-  Electrician309ADiagram,
-  type Electrician309ADiagramId,
-} from "@/components/electrician309a/Electrician309ADiagrams";
-import { useElectrician309ABank } from "@/hooks/useElectrician309ABank";
+import { ELECTRICIAN_309A_PASS_FEATURES, ELECTRICIAN_309A_SECTIONS } from "@/components/electrician309a/course";
+import Electrician309ACardsNotice from "@/components/electrician309a/CardsNotice";
+import { useElectrician309ACards } from "@/hooks/useElectrician309ACards";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import {
-  buildElectrician309AFlashcard,
-  selectElectrician309AFlashcards,
-} from "@/lib/electrician309aFlashcards";
+import { ELECTRICIAN_309A_TASKS } from "@shared/electrician309aBlueprint";
 
-function renderElectrician309AFlashcardDiagram(card: FlashcardQuestion) {
-  const diagramId = card.diagramId;
-  if (!diagramId || !(diagramId in ELECTRICIAN_309A_DIAGRAMS)) return null;
-  return <Electrician309ADiagram id={diagramId as Electrician309ADiagramId} />;
+const TASK_TITLES = new Map(ELECTRICIAN_309A_TASKS.map(task => [task.code, task.title]));
+
+/** The cards come from flashcard.getWrittenCards, which checks for a pass before it sends any text. */
+function WrittenDeck() {
+  const { cards, isLoading, locked, unavailable, retry } = useElectrician309ACards();
+  const questions = useMemo<FlashcardQuestion[]>(() => cards.map(card => ({
+    id: card.id, module: card.module, topic: card.task, question: card.front, options: [card.back], correctIndex: 0, explanation: "",
+  })), [cards]);
+  if (isLoading) return <QuizSkeleton />;
+  if (locked || unavailable || !questions.length) {
+    return <Electrician309ACardsNotice locked={locked} onRetry={retry} currentPath="/electrician-309a-flashcards" />;
+  }
+  return <FlashcardShell
+    questions={questions}
+    examName="Ontario 309A Electrician"
+    examType="electrician-309a"
+    backPath="/electrician-309a"
+    modules={ELECTRICIAN_309A_SECTIONS.map(section => section.name)}
+    cardContent={card => ({
+      kicker: `Section ${card.module.charAt(0)}`,
+      topic: `${card.topic} · ${TASK_TITLES.get(card.topic ?? "") ?? card.module}`,
+      prompt: card.question ?? "",
+      answer: card.options[0] ?? "",
+      answerLabel: "Answer",
+    })}
+  />;
 }
 
 export default function Electrician309AFlashcards() {
   usePageMeta({
     title: "Ontario 309A Electrician Flashcards",
-    description: "Study Ontario 309A Construction Electrician concepts with explanation-backed flashcards organized by the current exam blueprint.",
+    description: "Written flashcards for the Ontario 309A Construction Electrician exam, organized by exam section. Included with the 309A pass.",
     path: "/electrician-309a-flashcards",
   });
-  const bank = useElectrician309ABank();
-  const flashcards = useMemo(
-    () => selectElectrician309AFlashcards(bank.questions),
-    [bank.questions],
-  );
-  if (bank.isLoading) return <QuizSkeleton />;
-  if (bank.dbUnavailable) return <QuizSkeleton dbUnavailable />;
-  return <FlashcardErrorBoundary>
-    <FlashcardShell
-      questions={flashcards.map((question) => ({ ...question, difficulty: question.difficulty ?? undefined }))}
-      examName="Ontario 309A Construction Electrician"
-      examType="electrician-309a"
-      backPath="/electrician-309a"
-      modules={bank.modules}
-      cardContent={buildElectrician309AFlashcard}
-      renderFrontSupplement={renderElectrician309AFlashcardDiagram}
-    />
+  return <FlashcardErrorBoundary examName="Ontario 309A Electrician" backPath="/electrician-309a">
+    <PurchaseGate examType="electrician-309a" productKey="electrician-309a" features={ELECTRICIAN_309A_PASS_FEATURES} backPath="/electrician-309a">
+      <WrittenDeck />
+    </PurchaseGate>
   </FlashcardErrorBoundary>;
 }

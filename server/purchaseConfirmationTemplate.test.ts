@@ -100,13 +100,14 @@ describe("renderPurchaseConfirmationEmail", () => {
     expectLinkParity(result);
   });
 
-  it("includes 309A practice, flashcards and notes, but no games or unrelated formula sheet", () => {
+  it("includes 309A practice, flashcards, notes and its formula sheet, but no published games", () => {
     const result = render({ productKey: "electrician-309a", productName: "Ontario 309A Construction Electrician Pass" });
     expect(hrefs(result.html)).toEqual([
       `${SITE}/account`, `${SITE}/electrician-309a`, `${SITE}/electrician-309a-mock`,
       `${SITE}/electrician-309a-flashcards`, `${SITE}/electrician-309a?panel=notes`,
+      `${SITE}/electrician-309a-formulas`,
     ]);
-    expect(result.text).not.toMatch(/games|formula sheet|water & wastewater operators/i);
+    expect(result.text).not.toMatch(/games|water & wastewater operators/i);
     expectLinkParity(result);
   });
 

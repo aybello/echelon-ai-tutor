@@ -171,6 +171,7 @@ function stateExamName(displayName: string): string {
 function levelLabel(course: CourseEntry): string {
   if (statePracticeBank(course.courseKey)) return stateLevelLabel(course.courseKey);
   if (course.track === "water-quality") return "Specialty certification";
+  if (course.track === "construction-electrician") return "Red Seal trade certification";
   if (course.classLevel === 0) return "Entry level";
   return course.examFamily === "western" || course.examFamily === "us-wpi"
     ? `Class ${["", "I", "II", "III", "IV"][course.classLevel]}`
@@ -209,7 +210,8 @@ export const COURSE_SEO_PAGES: CourseSeoPage[] = getAllCourses()
       : TRACK_LABELS[course.track];
     const level = levelLabel(course);
     const stateCourse = Boolean(statePracticeBank(course.courseKey));
-    const examName = isOntario ? `Ontario ${course.displayName.replace(" — ", " ")}`
+    // The 309A course already has the province in its name.
+    const examName = isOntario ? `Ontario ${course.displayName.replace(/^Ontario /, "").replace(" — ", " ")}`
       : stateCourse ? stateExamName(course.displayName) : course.displayName;
     // A mixed review spans several licenses, so it is not named after one exam.
     const heading = examName.endsWith("General Practice") ? examName : `${examName} Exam Prep`;
@@ -246,10 +248,11 @@ export function getCourseSeoPage(courseKey: string): CourseSeoPage | undefined {
   return COURSE_SEO_PAGES.find(page => page.courseKey === courseKey);
 }
 
+/** Region pages list water and wastewater operator courses only. */
 export function getCoursesForRegion(page: RegionSeoPage): CourseSeoPage[] {
   return COURSE_SEO_PAGES.filter(course =>
     page.courseFamily === "ontario"
-      ? course.jurisdictionLabel === "Ontario"
+      ? course.jurisdictionLabel === "Ontario" && course.courseKey !== "electrician-309a"
       : course.jurisdictionLabel === "WPI-aligned jurisdictions"
   );
 }

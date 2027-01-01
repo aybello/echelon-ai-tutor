@@ -164,7 +164,7 @@ const REGISTRY: CourseEntry[] = [
     quizPath: "/electrician-309a",
     mockExamPath: "/electrician-309a-mock",
     flashcardPath: "/electrician-309a-flashcards",
-    formulaPath: null,
+    formulaPath: "/electrician-309a-formulas",
     productKey: "electrician-309a",
     subscriptionTier: "all-access",
     questionBankKey: "electrician-309a",

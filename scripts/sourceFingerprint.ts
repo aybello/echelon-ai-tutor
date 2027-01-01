@@ -67,6 +67,11 @@ const EXCLUDED_NAMES = new Set([
   "secrets",
   ".secrets",
 ]);
+/**
+ * The private 309A package, unzipped here only to load the live database. Git
+ * ignores it and no build or runtime code reads it, so it is not source.
+ */
+const PRIVATE_PACKAGE = "content/electrician-309a-private";
 const REQUIRED_FILES = [
   "package.json",
   "pnpm-lock.yaml",
@@ -90,6 +95,8 @@ export function isSourceFingerprintPath(path: string): boolean {
   if (
     parts.some(part => !part || part === "." || part === ".." || excluded(part))
   )
+    return false;
+  if (path === PRIVATE_PACKAGE || path.startsWith(`${PRIVATE_PACKAGE}/`))
     return false;
   if (parts.length > 1) return SOURCE_DIRECTORIES.has(parts[0]);
   return (

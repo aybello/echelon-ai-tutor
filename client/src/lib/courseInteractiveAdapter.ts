@@ -3,6 +3,12 @@ import type { ChoiceDrillExample, DrillExample, RapidSwipeExample } from "../com
 export interface CourseInteractiveAdapterOptions {
   /** @deprecated Automatic speed matching is disabled until pairs are authored and verified. */
   includeSpeedMatch?: boolean;
+  /**
+   * The bank was written so each question stands alone, and its checker rejects references to option positions.
+   * Rapid Swipe shows the whole question with every lettered choice in source order, so words such as "it" or
+   * "both" stay clear. Questions with a drawing or worked steps are still left out.
+   */
+  standAloneQuestions?: boolean;
 }
 
 export interface CourseInteractiveAdapterResult {
@@ -22,11 +28,13 @@ type ValidQuestion = {
 const key = (text: string) => text.trim().replace(/\s+/g, " ").toLowerCase();
 const nonemptyString = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
 
+const SOURCE_REFERENCE = /\b(?:diagram|figure|image|illustration|table|chart|graph|picture|photo|photograph|passage|excerpt|case study|attachment|appendix|video|audio|depicted|pictured|shown)\b/i;
+
 // A choice's meaning must not depend on its position or another choice. Keep
 // this deliberately conservative: an ambiguous reference is not a safe drill.
 function hasUnsafeReference(text: string): boolean {
   return /\b(?:above|below|preceding|aforementioned|previous(?:ly)?|latter|former|respectively)\b/i.test(text) ||
-    /\b(?:diagram|figure|image|illustration|table|chart|graph|picture|photo|photograph|passage|excerpt|case study|attachment|appendix|video|audio|depicted|pictured|shown)\b/i.test(text) ||
+    SOURCE_REFERENCE.test(text) ||
     /\b(?:refer(?:ring)? to|as (?:shown|described|indicated|provided))\b/i.test(text) ||
     /\b(?:both|all|none|neither|either)\b/i.test(text) ||
     /\b(?:following|given)\s+(?:information|data|scenario|situation|case|example)\b/i.test(text) ||
@@ -81,7 +89,7 @@ function sameAlias(record: Record<string, unknown>, names: readonly string[], va
   return supplied.every(name => valid(record[name]) && record[name] === first) ? first : undefined;
 }
 
-function parseQuestion(value: unknown, sourceIndex: number): ValidQuestion | undefined {
+function parseQuestion(value: unknown, sourceIndex: number, standAlone: boolean): ValidQuestion | undefined {
   if (value === null || typeof value !== "object" || Array.isArray(value)) return undefined;
   const record = value as Record<string, unknown>;
   // If a visibility flag is present, require an unambiguous boolean value.
@@ -101,7 +109,8 @@ function parseQuestion(value: unknown, sourceIndex: number): ValidQuestion | und
   if (typeof correctIndex !== "number" || correctIndex < 0 || correctIndex >= options.length) return undefined;
   // Duplicate option text makes the proposed answer impossible to score fairly.
   if (new Set(options.map(key)).size !== options.length) return undefined;
-  if ([question, ...options, record.explanation].some(hasUnsafeReference)) return undefined;
+  const unsafe = standAlone ? (text: string) => SOURCE_REFERENCE.test(text) : hasUnsafeReference;
+  if ([question, ...options, record.explanation].some(unsafe)) return undefined;
   // Only plain, unlabelled choices can be given the same A/B/C labels used by
   // the source quiz; reject prelabelled or unusually large sets rather than
   // duplicating or changing labels.
@@ -158,9 +167,9 @@ function beforeAfterAnswer(item: ValidQuestion): "before" | "after" | undefined 
  */
 export function adaptCourseQuestionsToInteractiveDrills(
   questions: readonly unknown[],
-  _options: CourseInteractiveAdapterOptions = {},
+  options: CourseInteractiveAdapterOptions = {},
 ): CourseInteractiveAdapterResult {
-  const valid = questions.map(parseQuestion).filter((question): question is ValidQuestion => question !== undefined);
+  const valid = questions.map((question, index) => parseQuestion(question, index, options.standAloneQuestions === true)).filter((question): question is ValidQuestion => question !== undefined);
   const examples: DrillExample[] = valid.map((item): RapidSwipeExample => {
     // Source order must not reveal the answer (the old even/odd rule did).
     // Hash the source text, not its answer key or position, for stable presentation.

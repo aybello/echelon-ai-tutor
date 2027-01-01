@@ -154,7 +154,9 @@ describe("regional initial HTML", () => {
       titles.add(title);
       if (course.regionPath === "/canada/ontario") {
         expect(title).toContain("Ontario");
-        expect(html).toContain("owwco.ca/preparing-for-your-exam/");
+        const trade = course.courseKey === "electrician-309a";
+        expect(html).toContain(trade ? "red-seal.ca/eng/trades/const-elect.shtml" : "owwco.ca/preparing-for-your-exam/");
+        if (trade) expect(html).not.toContain("owwco.ca");
       }
       const example = getCourseSeoContent(course.courseKey)!;
       const text = html.replaceAll("&#39;", "'").replaceAll("&amp;", "&").replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&quot;", '"');

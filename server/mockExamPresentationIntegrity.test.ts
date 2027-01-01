@@ -10,10 +10,6 @@ const shellSource = readFileSync(
   resolve(process.cwd(), "client/src/components/MockExamShell.tsx"),
   "utf8"
 );
-const electricianRouterSource = readFileSync(
-  resolve(process.cwd(), "server/routers/electricianReviewRouter.ts"),
-  "utf8"
-);
 const uiPreviewSource = readFileSync(
   resolve(process.cwd(), "prototypes/ui-ux-preview/main.tsx"),
   "utf8"
@@ -37,7 +33,7 @@ describe("mock exam presentation integrity", () => {
       ).not.toMatch(/\buseQuestionBank\s*\(/);
       expect(
         source,
-        `${filename} must not request the key-bearing 309A practice endpoint`
+        `${filename} must not use the retired 309A practice endpoint`
       ).not.toMatch(/\buseElectrician309ABank\s*\(/);
       expect(
         source,
@@ -54,19 +50,6 @@ describe("mock exam presentation integrity", () => {
         `${filename} must not map explanations into browser mock data`
       ).not.toMatch(/\bexplanation\s*:\s*q\.explanation/);
     }
-
-    expect(electricianRouterSource).toContain("get309ABetaMetadata");
-    expect(electricianRouterSource).toContain(".select({ total: count() })");
-    expect(electricianRouterSource).not.toContain(
-      "get309ABetaMetadata: publicProcedure.query(async ({ ctx"
-    );
-    const metadataProcedure = electricianRouterSource
-      .split("get309ABetaMetadata:")[1]
-      ?.split("get309ABetaPractice:")[0];
-    expect(metadataProcedure).toBeDefined();
-    expect(metadataProcedure).not.toMatch(
-      /certificationQuestions\.(?:question|options|correctIndex|explanation|steps|tip)/
-    );
   });
 
   it("does not advertise a two-hour timer for mock exams issued with the standard three-hour duration", () => {

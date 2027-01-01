@@ -118,7 +118,7 @@ export default function HomepageCourseDiscovery({
           <a className="homepage-course-discovery__trade" href="/electrician-309a">
             <Zap size={21} aria-hidden="true" />
             <div><strong>{t("Electrician", "Électricien")}</strong>
-              <span>{t("Ontario 309A · Free", "Ontario 309A · Gratuit (anglais)")}</span>
+              <span>{t("Ontario 309A · Red Seal", "Ontario 309A · Sceau rouge (anglais)")}</span>
             </div>
             <ArrowUpRight size={16} aria-hidden="true" />
           </a>

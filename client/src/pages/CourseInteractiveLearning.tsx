@@ -627,7 +627,7 @@ export default function CourseInteractiveLearning() {
           {!course && <p className="interactive-learning__description">This course could not be found or is not currently active.</p>}
         </section>
         {course && <section className="interactive-learning__practice" aria-label={`${course.displayName} activities`}>
-          {course.courseKey === "electrician-309a" ? <p className="course-interactive__status" role="status">Interactive practice is not available for the 309A beta yet. Please use the course practice page instead.</p> : <CoursePractice key={course.courseKey} course={course} />}
+          {course.courseKey === "electrician-309a" ? <p className="course-interactive__status" role="status">Games for this course are on their own page. <Link href="/electrician-309a-games">Open the 309A games</Link></p> : <CoursePractice key={course.courseKey} course={course} />}
         </section>}
         {/* Below the game: worth having, but not between a learner and the first question. */}
         {course && <details className="course-interactive__details">
