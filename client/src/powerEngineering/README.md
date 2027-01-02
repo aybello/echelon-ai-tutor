@@ -75,3 +75,15 @@ Place drawing-dependent controls inside `AssessmentDrawing`. They appear only af
 ## Formula sheets in the offline reader
 
 Use `fourthClassLessons` for 4A and 4B. For other papers, pass the matching verified sheet to `sectionLessons` alongside the topics when one exists. Paper 1B1 has no sheet. Verify the package digest and paper version before adapting the files. The reader groups each entry once under its syllabus section, including entries that span several subtopics. It preserves units, guidance, examples and common errors in the formula note. Omitting the sheet still supports a notes-only review.
+
+## Fixed practice previews
+
+The offline server adapter `practiceCatalog` expects one complete multiple-choice paper. Include the 4A pilot exactly once. Verify the package digests, the independently retained drawing index, images and ordered preview IDs before binding them to one immutable release version. It checks the 15 pinned places against the stable topic selection and rejects a changed list. Filtering, retrying or reordering the source cannot replenish a preview.
+
+The host must authenticate and authorize each operation and supply a fresh Canadian grant. The catalog holds no account records and cannot authenticate a caller. Keep source material, preview IDs and marking data on the server. Send only the authorized output of `list` to practice. Resolve a required drawing with `drawing`, using `BoilerDrawing` for 4A and `AssessmentDrawing` for figures. Check each submitted selection with `forGrading` in the same authorized operation as the existing grader. Preserve the option order.
+
+Use `practiceKeys` with an opaque account key, paper, release version and current access mode. Key the mounted practice subtree by `mount`, load progress by `saved` and use `quick10` as the Quick 10 storage key. Clear the view while checking access. Drop stale responses, filters and active state whenever the scope changes, including paid to preview. Remove the departing account's practice checkpoints from both sessionStorage and localStorage on sign-out.
+
+This adapter has no public route. The shared study validator still expects complete course material. Before enabling a preview, provide a separate scoped binding and a drawing slot that keeps controls unavailable until the required drawing is ready. Keep full-source validation intact.
+
+For individual written practice use `writtenPracticeCatalog` with the verified practice slots, prompt-only source and corresponding ordered pins. It checks all 19 positions, syllabus coverage and 20 marks per problem before returning any rows. A preview has 15 positions. The response carries only the prompt, topic and part requirements. Leave incomplete papers unavailable. This read path is separate from timed seven-problem offers, attempt storage and post-submission guides.

@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { practiceTopics } from "./practiceTopics";
+import { practiceKeys, practiceTopics } from "./practiceTopics";
 import type { SignedSession } from "../courseSuite/SignedAssessments";
 
 const items = ["8b", "8a", "8a"].map((topic, i) => ({
@@ -91,5 +91,41 @@ it("keeps subjects with similar labels distinct", () => {
     const menu = practiceTopics(paper, rows);
     expect(menu.select(first).practiceFocus).toEqual(new Set([rows[0].id]));
     expect(menu.select(second).practiceFocus).toEqual(new Set([rows[1].id]));
+  }
+});
+
+it("isolates mounted rounds and saved practice when an access scope changes", () => {
+  const scope = {
+    ownerKey: "a",
+    version: "v",
+    paper: "1B4",
+    mode: "paid",
+  } as const;
+  const keys = practiceKeys(scope);
+  expect(practiceKeys({ ...scope })).toEqual(keys);
+  expect(new Set(Object.values(keys)).size).toBe(3);
+  for (const change of [
+    { ownerKey: "b" },
+    { version: "v2" },
+    { paper: "1B3" },
+    { mode: "preview" },
+    { ownerKey: "a/v", version: "v" },
+  ] as const) {
+    const next = practiceKeys({ ...scope, ...change });
+    for (const value of Object.values(next))
+      expect(Object.values(keys)).not.toContain(value);
+  }
+  expect(practiceKeys({ ...scope, ownerKey: "a/v" })).not.toEqual(
+    practiceKeys({ ...scope, version: "v/v" })
+  );
+  for (const change of [
+    { ownerKey: " " },
+    { version: "" },
+    { paper: "1A1" },
+    { mode: "unknown" },
+  ]) {
+    expect(() =>
+      practiceKeys({ ...scope, ...change } as typeof scope)
+    ).toThrow();
   }
 });

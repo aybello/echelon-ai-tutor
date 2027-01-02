@@ -56,3 +56,33 @@ export function practiceTopics(
     },
   };
 }
+
+// The host supplies an opaque per-account key and a verified access snapshot.
+// Remount the whole practice view, including any pending feedback request.
+export function practiceKeys(scope: {
+  ownerKey: string;
+  paper: Paper;
+  version: string;
+  mode: "paid" | "preview";
+}) {
+  const { ownerKey, paper, version, mode } = scope;
+  if (
+    typeof ownerKey !== "string" ||
+    !ownerKey.trim() ||
+    typeof version !== "string" ||
+    !version.trim() ||
+    typeof paper !== "string" ||
+    !Object.hasOwn(syllabus, paper) ||
+    paperFormat(paper).kind !== "multiple-choice" ||
+    (mode !== "paid" && mode !== "preview")
+  )
+    throw new Error("Invalid practice session");
+  const identity = JSON.stringify([ownerKey, paper, version, mode]);
+  const saved = "pe:practice:" + identity;
+  return {
+    mount: "pe:round:" + identity,
+    saved,
+    // useSignedSession discovers active tab drafts under this slot prefix.
+    quick10: saved + ":quick10:practice",
+  };
+}
