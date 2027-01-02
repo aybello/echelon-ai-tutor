@@ -87,3 +87,29 @@ Use `practiceKeys` with an opaque account key, paper, release version and curren
 This adapter has no public route. The shared study validator still expects complete course material. Before enabling a preview, provide a separate scoped binding and a drawing slot that keeps controls unavailable until the required drawing is ready. Keep full-source validation intact.
 
 For individual written practice use `writtenPracticeCatalog` with the verified practice slots, prompt-only source and corresponding ordered pins. It checks all 19 positions, syllabus coverage and 20 marks per problem before returning any rows. A preview has 15 positions. The response carries only the prompt, topic and part requirements. Leave incomplete papers unavailable. This read path is separate from timed seven-problem offers, attempt storage and post-submission guides.
+
+### Saved practice (standalone)
+
+Use `practiceCatalog(...).bookmarks(mapping)` only with a verified bank key,
+release mapping and independent cumulative history. Keep retired numbers in
+history. Never derive a dashboard number from an ID suffix, list order or a
+database row offset. Authenticate the account and refresh the Canadian grant
+for each operation. Pass that account's dashboard rows to `read`. Apply the
+explicit state returned by `set` for that same account and bank. The adapter
+performs no database operations and grants no access.
+
+Mount `PracticeBookmarks` with the currently displayed item ID, the verified
+practice list and the active signed session. Withhold the control without a
+confirmed item or grant. Quick 10 and retry rounds have their own positions, so
+the standard session's saved position cannot identify their active item. The
+shared driver needs to expose that item before placing these controls inside
+it. Use an abortable read and an explicit save or remove. Retry reads back
+the current state after a lost reply.
+
+Pass the selection from `onReview` as a fixed snapshot to `BookmarkRound`.
+Render the signed practice driver with its child session. Exit to the original
+session on return. Standard review position and Quick 10 drafts are scoped by
+account, paper, release, access and filter. Scores still use the base session.
+Clear the entire scoped subtree on an identity or grant change. An empty
+selection stays empty. No route, active bank, dashboard mutation or product
+is registered here.

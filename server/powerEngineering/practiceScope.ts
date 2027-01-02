@@ -79,10 +79,17 @@ export function practiceScope<T extends { id: string; topic: string }>(
       throw new Error("Unavailable practice item");
   }
 
+  function rows(grant: PracticeGrant) {
+    return scope(grant) === "paid" ? all : preview;
+  }
   return {
+    paper,
+    version,
+    ids: [...byId.keys()],
     requireItem,
-    rows(grant: PracticeGrant) {
-      return scope(grant) === "paid" ? all : preview;
+    rows,
+    rowIds(grant: PracticeGrant) {
+      return rows(grant).map(q => q.id);
     },
   };
 }

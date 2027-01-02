@@ -278,3 +278,29 @@ it("rejects malformed drawing collections even on a paper without figures", () =
   expect(() => practiceCatalog({ ...source, drawings: "" as never })).toThrow();
   expect(() => practiceCatalog({ ...source, assets: {} as never })).toThrow();
 });
+
+it("binds dashboard numbers to the catalog without exposing unlisted items", () => {
+  const { source, grant } = fixture();
+  const entries = source.practice.map(({ id }, i) => ({
+    id,
+    questionId: 60000 - i,
+  }));
+  const bankKey = "fixture";
+  const bookmarks = practiceCatalog(source).bookmarks({
+    paper: source.paper,
+    version: source.version,
+    bankKey,
+    entries,
+    history: entries.map(e => ({ ...e })),
+  });
+  const id = source.previewIds[0];
+  const q = bookmarks.set(grant, id, true);
+  const match = q.questionId;
+  entries[0].questionId = -1;
+  const rows = [
+    { examType: bankKey, questionId: match },
+    { examType: bankKey, questionId: entries.at(-1)!.questionId },
+  ];
+  expect(bookmarks.read(grant, { owner: grant.owner, rows })).toEqual([id]);
+  expect(bookmarks.set(grant, id, false)).toEqual({ ...q, bookmarked: false });
+});

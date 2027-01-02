@@ -9,6 +9,7 @@ import {
 } from "../../client/src/powerEngineering/practiceTopics";
 import { syllabus } from "../../client/src/powerEngineering/topics";
 import { practiceScope, nonblank, type PracticeGrant } from "./practiceScope";
+import { practiceBookmarks, type BookmarkMapping } from "./bookmarks";
 import { assessmentFigure } from "./assessmentFigure";
 
 type PracticeSource = {
@@ -124,6 +125,9 @@ export function practiceCatalog(source: PracticeSource) {
   const figures = bindDrawings(source);
 
   return {
+    bookmarks(mapping: BookmarkMapping) {
+      return practiceBookmarks(access, mapping);
+    },
     list(grant: PracticeGrant) {
       const rows = access.rows(grant);
       const drawings = rows.flatMap(({ id }) => {
