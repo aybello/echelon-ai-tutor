@@ -22,13 +22,29 @@ beforeAll(async () => {
    if(req.type==="save")writes++;
    const response=await a(req);
    if(req.type===drop){drop="";throw Error("Lost response")}
-   if(drop==="wait"&&req.type==="save"){drop="";await new Promise(r=>release=r)}
+   if((drop==="wait"&&req.type==="save")||(drop==="wait-resume"&&req.type==="resume")){
+    drop="";
+    await new Promise(r=>release=r);
+    release=undefined;
+   }
    return response;
   }
   const root=createRoot(document.querySelector("main"));
   function render(name){root.render(<WrittenPractice scopeKey={name} attemptId="trial" host={name==="A"?host:b} nunavut/>)}
   window.fixture={render,lose:type=>drop=type,finish:()=>release(),written:()=>writes,expire(){now+=210*60000;window.dispatchEvent(new Event("online"))},
-  async other(){const {snapshot}=await a({type:"resume",attemptId:"trial"});await a({type:"save",attemptId:"trial",expectedRevision:snapshot.state.revision,id:"p1",typed:"Other edit",sketch:[]})}};
+  waiting:()=>!!release, advance:ms=>now+=ms,
+  hidden(value){
+   Object.defineProperty(document,"hidden",{configurable:true,value});
+   document.dispatchEvent(new Event("visibilitychange"));
+  },
+  async saved(){
+   const {snapshot}=await a({type:"resume",attemptId:"trial"});
+   return snapshot.entries[0];
+  },
+  async other(typed="Other edit",sketch=[]){
+   const {snapshot}=await a({type:"resume",attemptId:"trial"});
+   await a({type:"save",attemptId:"trial",expectedRevision:snapshot.state.revision,id:"p1",typed,sketch});
+  }};
   render("A");`,
     },
     bundle: true,
@@ -225,5 +241,208 @@ it("offers recovery after a stalled response, ignoring its late arrival", async 
     await p.getByText("Saved", { exact: true }).waitFor();
     await p.evaluate("fixture.finish()");
     expect(await p.getByLabel("Your answer").inputValue()).toBe("B");
+  });
+});
+it.each([390, 1440])(
+  "recovers the first failed load on reconnect at %d",
+  async width => {
+    await run(width, async p => {
+      await start(p, 1);
+      await p.getByLabel("Your answer").fill("A");
+      await action(p, "Save now");
+      await p.getByText("Saved", { exact: true }).waitFor();
+      await p.evaluate("fixture.render('B')");
+      await p.getByText("0 of 5 started").waitFor();
+      await p.evaluate("fixture.lose('resume'); fixture.render('A')");
+      await p.getByRole("alert").waitFor();
+      await p.evaluate("window.dispatchEvent(new Event('online'))");
+      await p.getByRole("timer").waitFor();
+      expect(await p.getByLabel("Your answer").inputValue()).toBe("A");
+      expect(await p.evaluate("fixture.written()")).toBe(1);
+    });
+  }
+);
+it.each([390, 1440])(
+  "queues reconnect during the first load and retrieves newer work at %d",
+  async width => {
+    await run(width, async p => {
+      await action(p, "Question 2");
+      await p.getByRole("button", { name: "Start question 2" }).waitFor();
+      await p.evaluate("fixture.render('B')");
+      await p.getByRole("button", { name: "Start question 1" }).waitFor();
+      await p.evaluate("fixture.lose('wait-resume'); fixture.render('A')");
+      await p.waitForFunction("fixture.waiting()");
+      await p.evaluate("fixture.other('A')");
+      await p.evaluate(
+        "window.dispatchEvent(new Event('online')); fixture.finish()"
+      );
+      expect(await p.getByLabel("Your answer").inputValue()).toBe("A");
+      expect(await p.evaluate("fixture.written()")).toBe(0);
+    });
+  }
+);
+it.each([390, 1440])(
+  "flushes a draft before suspension and checks expiry on return at %d",
+  async width => {
+    await run(width, async p => {
+      await start(p, 1);
+      await p.clock.install();
+      await p.clock.pauseAt(new Date(Date.now() + 10_000));
+      const field = p.getByLabel("Your answer");
+      await field.fill("A");
+      await p.evaluate("fixture.hidden(true)");
+      expect(await p.evaluate("fixture.written()")).toBe(1);
+      await p.evaluate("fixture.expire(); fixture.hidden(false)");
+      await p.getByText("Review your work").waitFor();
+      expect(await field.inputValue()).toBe("A");
+      expect(await field.isEditable()).toBe(false);
+      expect(await p.evaluate("fixture.written()")).toBe(1);
+    });
+  }
+);
+it.each([390, 1440])(
+  "checks the next hidden save against a competing edit at %d",
+  async width => {
+    await run(width, async p => {
+      await start(p, 1);
+      await p.clock.install();
+      await p.clock.pauseAt(new Date(Date.now() + 10_000));
+      const field = p.getByLabel("Your answer");
+      await p.evaluate("fixture.lose('wait')");
+      await field.fill("A");
+      await action(p, "Save now");
+      await p.waitForFunction("fixture.waiting()");
+      await field.fill("B");
+      await p.evaluate("fixture.other('C')");
+      await p.evaluate("fixture.hidden(true); fixture.finish()");
+      await p.getByText("Review changes").waitFor();
+      expect(await field.inputValue()).toBe("B");
+      expect(await p.evaluate("fixture.saved()")).toMatchObject({ typed: "C" });
+      await action(p, "Use saved version");
+      expect(await field.inputValue()).toBe("C");
+      expect(await p.evaluate("fixture.written()")).toBe(2);
+    });
+  }
+);
+it.each([390, 1440])(
+  "keeps newer edits after losing the previous save response at %d",
+  async width => {
+    await run(width, async p => {
+      await start(p, 1);
+      await p.clock.install();
+      const field = p.getByLabel("Your answer");
+      await p.evaluate("fixture.lose('wait')");
+      await field.fill("A");
+      await action(p, "Save now");
+      await field.fill("B");
+      await p.clock.fastForward(20_000);
+      await action(p, "Retry");
+      await p.getByText("Saved", { exact: true }).waitFor();
+      await p.evaluate("fixture.finish()");
+      expect(await field.inputValue()).toBe("B");
+      expect(await p.evaluate("fixture.written()")).toBe(2);
+      expect(await p.evaluate("fixture.saved()")).toEqual({
+        id: "p1",
+        typed: "B",
+        sketch: [],
+      });
+    });
+  }
+);
+it("keeps a real sketch conflict after a lost save response", async () => {
+  await run(390, async p => {
+    await start(p, 1);
+    const field = p.getByLabel("Your answer");
+    await p.evaluate("fixture.lose('save')");
+    await field.fill("A");
+    await action(p, "Save now");
+    await p.getByRole("alert").waitFor();
+    await field.fill("B");
+    await p.evaluate("fixture.other('A', [[[0,1]]])");
+    await action(p, "Retry");
+    await p.getByText("Review changes").waitFor();
+    await p.evaluate("fixture.hidden(true)");
+    expect(await p.evaluate("fixture.written()")).toBe(1);
+    expect(await field.inputValue()).toBe("B");
+    await action(p, "Use saved version");
+    expect(await field.inputValue()).toBe("A");
+    await p.getByText("1 stroke", { exact: true }).waitFor();
+  });
+});
+it("preserves a deliberate clear in a second tab after a lost reply", async () => {
+  await run(390, async p => {
+    await start(p, 1);
+    const field = p.getByLabel("Your answer");
+    await p.evaluate("fixture.lose('save')");
+    await field.fill("A");
+    await action(p, "Save now");
+    await p.getByRole("alert").waitFor();
+    await field.fill("B");
+    await p.evaluate("fixture.other('')");
+    await action(p, "Retry");
+    await p.getByText("Review changes", { exact: true }).waitFor();
+    await p.evaluate("window.dispatchEvent(new Event('pageshow'))");
+    await p.getByText("Review changes", { exact: true }).waitFor();
+    expect(await field.inputValue()).toBe("B");
+    expect(await p.evaluate("fixture.written()")).toBe(1);
+    await action(p, "Use saved version");
+    expect(await field.inputValue()).toBe("");
+  });
+});
+
+it("ignores a previous learner’s delayed save on a new workspace", async () => {
+  await run(390, async p => {
+    await start(p, 1);
+    const field = p.getByLabel("Your answer");
+    await p.evaluate("fixture.lose('wait')");
+    await field.fill("A");
+    await action(p, "Save now");
+    await p.waitForFunction("fixture.waiting()");
+    await p.evaluate("fixture.render('B')");
+    await p.getByText("0 of 5 started").waitFor();
+    await start(p, 1);
+    await field.fill("B");
+    await action(p, "Save now");
+    await p.getByText("Saved", { exact: true }).waitFor();
+    await p.evaluate("fixture.finish()");
+    await p.waitForFunction("!fixture.waiting()");
+    expect(await field.inputValue()).toBe("B");
+    expect(await p.getByRole("alert").count()).toBe(0);
+    await p.evaluate("fixture.render('A')");
+    await p.getByText("Sample area 1").waitFor();
+    await p.waitForFunction("document.querySelector('textarea')?.value==='A'");
+    expect(await p.evaluate("fixture.written()")).toBe(1);
+  });
+});
+
+it("retrieves a committed manual submission after its reply is lost", async () => {
+  await run(1440, async p => {
+    for (const n of [1, 2, 3, 4, 7]) await start(p, n);
+    await action(p, "Submit paper");
+    await p.evaluate("fixture.lose('submit')");
+    await action(p, "Confirm submission");
+    await p.getByRole("alert").waitFor();
+    expect(await p.getByText("Marking guide").count()).toBe(0);
+    await action(p, "Retry");
+    await p.getByText("Review your work").waitFor();
+    await p.getByText("Guide 7").waitFor();
+    expect(await p.getByLabel("Your answer").isEditable()).toBe(false);
+    expect(await p.getByRole("timer").count()).toBe(0);
+  });
+});
+
+it("lets the host seal the paper as the countdown runs out without a reconnect", async () => {
+  await run(390, async p => {
+    await p.clock.install();
+    await start(p, 1);
+    await p.evaluate(
+      "fixture.advance(210*60000-2000);window.dispatchEvent(new Event('pageshow'))"
+    );
+    await p.getByText("00:00:02", { exact: true }).waitFor();
+    await p.evaluate("fixture.advance(2000)");
+    await p.clock.runFor(3500);
+    await p.getByText("Review your work").waitFor();
+    await p.getByText("Guide 1").waitFor();
+    expect(await p.getByRole("timer").count()).toBe(0);
   });
 });

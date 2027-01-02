@@ -6,7 +6,14 @@ import type {
   WrittenSnapshot,
 } from "./writtenHost";
 type Entry = WrittenSnapshot["entries"][number];
-type Draft = { base: Entry; edit: Entry };
+type Draft = { base: Entry; baseVersion: string; edit: Entry };
+
+// A second tab can clear a field back to its earlier value. Compare the
+// revision of this entry, independently of changes to other questions.
+function version(state: WrittenSnapshot["state"], id: string) {
+  const item = state.work.find(w => w.id === id);
+  return JSON.stringify([item?.typedRevisionId, item?.sketchRevisionId]);
+}
 function same(a: Entry, b: Entry) {
   return (
     a.id === b.id &&
@@ -28,6 +35,7 @@ export function useWritten(attemptId: string, host: WrittenHost) {
   const wakeRequested = useRef(false);
   const [refresh, requestRefresh] = useState(false);
   const inFlight = useRef<WrittenRequest | undefined>(undefined);
+  const unconfirmed = useRef<Entry | undefined>(undefined);
   const local = useRef<Draft | undefined>(undefined);
   const state = snapshot?.state;
   const closed = !!state?.submission;
@@ -42,9 +50,10 @@ export function useWritten(attemptId: string, host: WrittenHost) {
     setDraft(value);
   }
   function edit(patch: { typed: string } | { sketch: Sketch }) {
-    if (!entry || !shown || locked) return;
+    if (!state || !entry || !shown || locked) return;
     replace({
       base: local.current?.base ?? entry,
+      baseVersion: local.current?.baseVersion ?? version(state, entry.id),
       edit: { ...shown, ...patch },
     });
   }
@@ -62,6 +71,7 @@ export function useWritten(attemptId: string, host: WrittenHost) {
     let timeout: number | undefined;
     requestRefresh(false);
     inFlight.current = action;
+    if (action.type === "save") unconfirmed.current = action;
     setPending(true);
     setError(false);
     try {
@@ -98,19 +108,21 @@ export function useWritten(attemptId: string, host: WrittenHost) {
       tick();
       setSnapshot(next);
       setConflict(false);
+      // A retry may be the first confirmation of a timed-out save. Only
+      // rebase newer edits if the host confirms both media from that save.
+      const sentEdit = unconfirmed.current;
+      unconfirmed.current = undefined;
       if (current && saved) {
         if (same(current.edit, saved)) replace(undefined);
         else if (!next.state.submission) {
-          const ack =
-            action.type === "save" &&
-            !response.conflict &&
-            same(saved, {
-              id: action.id,
-              typed: action.typed,
-              sketch: action.sketch,
-            });
-          if (ack) replace({ base: saved, edit: current.edit });
-          else if (!same(current.base, saved)) setConflict(true);
+          const baseVersion = version(next.state, saved.id);
+          if (sentEdit && !response.conflict && same(saved, sentEdit))
+            replace({ base: saved, baseVersion, edit: current.edit });
+          else if (
+            baseVersion !== current.baseVersion ||
+            !same(current.base, saved)
+          )
+            setConflict(true);
         }
       }
       if (response.conflict && !next.state.submission && !current)
@@ -146,10 +158,11 @@ export function useWritten(attemptId: string, host: WrittenHost) {
     };
   }, []);
   useEffect(() => {
-    if (!state || closed) return;
-    const interval = window.setInterval(tick, 500);
+    if (closed) return;
+    // A reconnect can also recover a failed or stalled initial load.
+    const interval = state ? window.setInterval(tick, 500) : undefined;
     function wake() {
-      tick();
+      if (state) tick();
       if (!document.hidden) resume();
     }
     document.addEventListener("visibilitychange", wake);
@@ -179,8 +192,21 @@ export function useWritten(attemptId: string, host: WrittenHost) {
   const urgent = seconds <= 3;
   useEffect(() => {
     if (!dirty || conflict || blocked || error || pending) return;
+    // Background timers may stop. Flush now, including when an earlier
+    // request finishes while the page is already hidden.
+    if (document.hidden) {
+      save();
+      return;
+    }
+    function flush() {
+      if (document.hidden) save();
+    }
+    document.addEventListener("visibilitychange", flush);
     const wait = window.setTimeout(save, urgent ? 80 : 600);
-    return () => window.clearTimeout(wait);
+    return () => {
+      document.removeEventListener("visibilitychange", flush);
+      window.clearTimeout(wait);
+    };
   }, [dirty, urgent, conflict, blocked, error, pending, state]);
   useEffect(() => {
     if (!draft || closed) return;
@@ -193,7 +219,13 @@ export function useWritten(attemptId: string, host: WrittenHost) {
   }, [draft, closed]);
   function resolve(keep: boolean) {
     replace(
-      keep && entry && draft ? { base: entry, edit: draft.edit } : undefined
+      keep && state && entry && draft
+        ? {
+            base: entry,
+            baseVersion: version(state, entry.id),
+            edit: draft.edit,
+          }
+        : undefined
     );
     setConflict(false);
   }
