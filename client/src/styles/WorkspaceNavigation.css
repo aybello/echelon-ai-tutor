@@ -59,6 +59,17 @@
   font-weight: 650;
 }
 .learner-dashboard .dashboard-links :is(a, button):hover { background: var(--learner-teal-soft); }
+.learner-dashboard .dashboard-trades { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.learner-dashboard .dashboard-trades button {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px;
+  border: 1.5px solid #cbd5e1; border-radius: 999px; background: #fff; color: #0f172a; font: 700 14px/1.3 Manrope, system-ui, sans-serif; cursor: pointer;
+}
+.learner-dashboard .dashboard-trades svg { color: #1757b8; }
+.learner-dashboard .dashboard-trades button:hover { border-color: #1757b8; background: #eff6ff; }
+.learner-dashboard .dashboard-trades button[aria-pressed="true"] { border-color: #1757b8; background: #1757b8; color: #fff; }
+.learner-dashboard .dashboard-trades button[aria-pressed="true"] svg { color: #fff; }
+.learner-dashboard .dashboard-trades button:focus-visible { outline: 3px solid #1757b8; outline-offset: 2px; }
+
 .learner-dashboard .dashboard-course-switch {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(320px, 0.65fr);

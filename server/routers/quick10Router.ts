@@ -22,6 +22,7 @@ import { resolveEntitlementsByEmail } from "../_core/access";
 import { resolveLearningIdentity } from "../_core/learningIdentity";
 import { resolvePrimaryStudyFocus } from "../_core/studyFocus";
 import { resolveCourseKey } from "../../shared/courseRegistry";
+import { tradeOf, type TradeId } from "../../shared/trades";
 import { attemptCourseFilter, attemptIdentityFilter, courseActivityScope } from "../courseActivityScope";
 import { usPracticeSolution } from "../usPracticeSolution";
 import { learnerVisibleQuestionFilter } from "../questionGovernance";
@@ -44,15 +45,23 @@ export const quick10Router = router({
    */
   courses: publicProcedure.query(async ({ ctx }) => {
     const identity = resolveVerifiedIdentity(ctx);
-    if (identity.type === "anonymous") return { courses: [], currentCourseKey: null as string | null };
+    if (identity.type === "anonymous") return { courses: [], currentCourseKey: null as string | null, currentByTrade: {} as Partial<Record<TradeId, string>> };
     const accessible = await getAccessibleCoursesForIdentity(identity);
     const focus = await resolvePrimaryStudyFocus({ email: identity.email, unlockedExamTypes: accessible.map(c => c.courseKey) });
     const current = accessible.find(c => c.courseKey === focus.courseKey)?.courseKey
       ?? (focus.courseKey ? resolveCourseKey(focus.courseKey)?.courseKey ?? null : null)
       ?? accessible[0]?.courseKey ?? null;
+    // Where the dashboard opens when the learner switches trade: the same rules, inside that trade.
+    const byTrade = Map.groupBy(accessible, tradeOf);
+    const currentByTrade: Partial<Record<TradeId, string>> = {};
+    if (byTrade.size > 1) for (const [trade, inTrade] of byTrade) {
+      const own = await resolvePrimaryStudyFocus({ email: identity.email, unlockedExamTypes: inTrade.map(c => c.courseKey) });
+      currentByTrade[trade] = inTrade.find(c => c.courseKey === own.courseKey)?.courseKey ?? inTrade[0].courseKey;
+    }
     return {
       courses: accessible.map(c => ({ courseKey: c.courseKey, displayName: c.displayName, shortName: c.shortName })),
       currentCourseKey: current,
+      currentByTrade,
     };
   }),
 

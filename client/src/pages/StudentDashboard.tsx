@@ -43,7 +43,8 @@ import {
 } from "chart.js";
 import { Bar, Doughnut, Line } from "react-chartjs-2";
 import { resolveCourseKey } from "@shared/courseRegistry";
-import { isWaterCourse } from "@shared/trades";
+import { TRADES, isWaterCourse, tradeForCourse, type TradeId } from "@shared/trades";
+import { TRADE_ICONS } from "@/lib/tradeIcons";
 import { hostnameFromAuthority, siteForHostname } from "@shared/sitePolicy";
 import { EndedPassList } from "@/components/EndedPassList";
 import { accessEndByCourse, endedPasses, passDate, passDaysLeft, usePassTerms } from "@/lib/passTerms";
@@ -303,7 +304,13 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
   };
 
   const historyOptions = { ...scoped, enabled: hasAccess };
-  const overview = trpc.dashboard.overview.useQuery(selectedCourseKey ? { courseKey: selectedCourseKey } : undefined, historyOptions);
+  // Without a chosen course the figures cover every course in the trade on screen, never two trades added together.
+  // The course list decides the trade when nothing else does, so wait for it once instead of counting twice.
+  const trade = tradeForCourse(dashboardCourseKey);
+  const tradeOptions = { ...historyOptions, enabled: hasAccess && (!!focusedKey || !available.isLoading) };
+  const inTrade = trade ? { trade } : undefined;
+  const studyScope = selectedCourseKey ? { courseKey: selectedCourseKey } : inTrade;
+  const overview = trpc.dashboard.overview.useQuery(studyScope, tradeOptions);
   // End dates of the learner's passes. The date sits beside the course, and a
   // pass that has ended is named with a renewal instead of a generic start screen.
   // Asked only once this dashboard is the one on screen, like its other figures.
@@ -312,11 +319,11 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
   const accessEnds = accessEndByCourse(passes, sharedCourses);
   // The date line keeps its place while the account is rechecked on a return to this tab.
   const hadAccessLine = useRef(false);
-  const dailyActivity = trpc.dashboard.dailyActivity.useQuery(undefined, historyOptions);
-  const topicAccuracy = trpc.dashboard.topicAccuracy.useQuery(selectedCourseKey ? { courseKey: selectedCourseKey } : undefined, historyOptions);
-  const courseBreakdown = trpc.dashboard.courseBreakdown.useQuery(undefined, historyOptions);
-  const difficultyBreakdown = trpc.dashboard.difficultyBreakdown.useQuery(undefined, historyOptions);
-  const recentSessions = trpc.dashboard.recentSessions.useQuery(selectedCourseKey ? { courseKey: selectedCourseKey } : undefined, historyOptions);
+  const dailyActivity = trpc.dashboard.dailyActivity.useQuery(inTrade, tradeOptions);
+  const topicAccuracy = trpc.dashboard.topicAccuracy.useQuery(studyScope, tradeOptions);
+  const courseBreakdown = trpc.dashboard.courseBreakdown.useQuery(inTrade, tradeOptions);
+  const difficultyBreakdown = trpc.dashboard.difficultyBreakdown.useQuery(inTrade, tradeOptions);
+  const recentSessions = trpc.dashboard.recentSessions.useQuery(studyScope, tradeOptions);
   const studyDay = localStudyDay(new Date());
   const examCountdown = trpc.dashboard.examCountdown.useQuery(
     dashboardCourseKey ? { courseKey: dashboardCourseKey, today: studyDay } : undefined,
@@ -326,7 +333,7 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
     { courseKey: dashboardCourseKey ?? "" },
     { ...scoped, enabled: hasAccess && !!dashboardCourseKey, staleTime: 0 },
   );
-  const aiSessions = trpc.dashboard.aiSessionHistory.useQuery(undefined, historyOptions);
+  const aiSessions = trpc.dashboard.aiSessionHistory.useQuery(inTrade, tradeOptions);
   const recommendedResources = trpc.dashboard.recommendedResources.useQuery(selectedCourseKey ? { courseKey: selectedCourseKey } : undefined, historyOptions);
   const readinessScore = trpc.dashboard.readinessScore.useQuery(selectedCourseKey ? { examType: selectedCourseKey } : undefined, historyOptions);
   const outcomeCourseKey = dashboardCourseKey ?? "oit";
@@ -523,6 +530,13 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
     ?? (activation.data?.course.courseKey ? resolveCourseKey(activation.data.course.courseKey) : undefined);
   // A learner with no course yet still sees the operator dashboard.
   const tradeCourse = !!focusCourse && !isWaterCourse(focusCourse);
+  // Someone with two trades switches between them, and sees one trade's courses at a time.
+  const myTrades = TRADES.filter(item => courses.some(course => tradeForCourse(course.courseKey) === item.id));
+  const switchTrades = myTrades.length > 1;
+  const tradeCourses = switchTrades && trade ? courses.filter(course => tradeForCourse(course.courseKey) === trade) : courses;
+  const tradeName = TRADES.find(item => item.id === trade)?.name;
+  const courseInTrade = (id: TradeId) => available.data?.currentByTrade?.[id]
+    ?? courses.find(course => tradeForCourse(course.courseKey) === id)?.courseKey;
   const regionalSearch = regionalWpiStudySearch(focusCourse, dashboardSearch);
   const hostRegion = siteForHostname(hostnameFromAuthority(globalThis.window?.location?.host))?.region;
   // Shared WPI banks can use the US question pool even without a state-specific mock.
@@ -617,23 +631,35 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
               <summary>{tr("Shortcuts", "Raccourcis")}</summary>
               <div>
                 <a href={studyHref("/account")}>{tr("My Courses", "Mes cours")}</a>
-                <a className="study-training-link" href="/continuing-education?view=learning">{tr("Operator Academy", "Académie des opérateurs")}</a>
-                <a className="study-training-link" href="/training-hours">{tr("My Training Hours", "Mes heures de formation")}</a>
+                {/* Operator training and training hours are for water operators. */}
+                {!tradeCourse && <>
+                  <a className="study-training-link" href="/continuing-education?view=learning">{tr("Operator Academy", "Académie des opérateurs")}</a>
+                  <a className="study-training-link" href="/training-hours">{tr("My Training Hours", "Mes heures de formation")}</a>
+                </>}
                 <button type="button" onClick={handleDashboardLogout} disabled={logoutPending}>
                   {logoutPending ? tr("Signing out…", "Déconnexion en cours…") : tr("Log Out", "Se déconnecter")}
                 </button>
               </div>
             </details>
           </div>
+          {switchTrades && <div className="dashboard-trades" role="group" aria-label={tr("My trades", "Mes métiers")}>
+            {myTrades.map(item => {
+              const Icon = TRADE_ICONS[item.id];
+              return <button key={item.id} type="button" aria-pressed={item.id === trade}
+                onClick={() => { if (item.id !== trade) navigate(dashboardHref(dashboardView, courseInTrade(item.id))); }}>
+                <Icon size={18} aria-hidden />{tr(item.name.en, item.name.fr)}
+              </button>;
+            })}
+          </div>}
           <div className="dashboard-course-switch">
             <div>
               <label htmlFor="active-study-course">{tr("My course", "Mon cours")}</label>
               <select id="active-study-course" value={focusCourse?.courseKey ?? ""}
-                disabled={!courses.some(c => c.courseKey !== focusCourse?.courseKey)}
+                disabled={!tradeCourses.some(c => c.courseKey !== focusCourse?.courseKey)}
                 onChange={event => navigate(dashboardHref(dashboardView, event.currentTarget.value))}>
-                {!courses.some(c => c.courseKey === focusCourse?.courseKey) &&
+                {!tradeCourses.some(c => c.courseKey === focusCourse?.courseKey) &&
                   <option value={focusCourse?.courseKey ?? ""}>{focusCourse?.displayName ?? tr("My courses", "Mes cours")}</option>}
-                {courses.map(c => <option key={c.courseKey} value={c.courseKey}>{c.displayName || c.shortName}</option>)}
+                {tradeCourses.map(c => <option key={c.courseKey} value={c.courseKey}>{c.displayName || c.shortName}</option>)}
               </select>
             </div>
             <nav className="workspace-view-tabs" aria-label={tr("Dashboard views", "Vues du tableau de bord")}>
@@ -726,7 +752,9 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
 
         {dashboardView === "progress" && <section aria-label={tr("Your progress", "Votre progression")}>
         {!selectedCourseKey && <div className="mb-3 text-sm text-slate-700">
-          {tr("Quiz totals and topics include all courses.", "Les totaux et les sujets de quiz incluent tous les cours.")}{" "}
+          {switchTrades && tradeName
+            ? tr(`Quiz totals and topics include all your ${tradeName.en.toLowerCase()} courses.`, `Les totaux et les sujets de quiz incluent tous vos cours du métier « ${tradeName.fr} ».`)
+            : tr("Quiz totals and topics include all courses.", "Les totaux et les sujets de quiz incluent tous les cours.")}{" "}
           {focusCourse && <>
             {tr(`Readiness and exam date are for ${focusCourse.shortName}.`, `La préparation et la date d’examen concernent ${focusCourse.shortName}.`)}{" "}
             <a className="workspace-text-link" href={dashboardHref("progress", focusCourse.courseKey)}>
@@ -1030,7 +1058,9 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
             BOTTOM SECTION: Performance · Topics · AI Tutor · Flashcards
         ═══════════════════════════════════════════════════ */}
 
-        <p className="mb-3 text-sm text-slate-600">{tr("Daily activity, difficulty and tutor history include all courses.", "L’activité quotidienne, les niveaux de difficulté et l’historique du tuteur incluent tous les cours.")}</p>
+        <p className="mb-3 text-sm text-slate-600">{switchTrades && tradeName
+          ? tr(`Daily activity, difficulty and tutor history include all your ${tradeName.en.toLowerCase()} courses.`, `L’activité quotidienne, les niveaux de difficulté et l’historique du tuteur incluent tous vos cours du métier « ${tradeName.fr} ».`)
+          : tr("Daily activity, difficulty and tutor history include all courses.", "L’activité quotidienne, les niveaux de difficulté et l’historique du tuteur incluent tous les cours.")}</p>
         <div className="dashboard-two-column">
 
           {/* Daily Activity */}
