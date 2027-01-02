@@ -1,7 +1,23 @@
-import { describe, expect, it } from "vitest";
-import { hashAnalyticsAnonymousId, hashAnalyticsEmail, resolveAnalyticsHashes } from "./analytics";
+import { describe, expect, it, vi } from "vitest";
+import { hashAnalyticsAnonymousId, hashAnalyticsEmail, resolveAnalyticsHashes, trackEvent } from "./analytics";
+
+const save = vi.hoisted(() => vi.fn());
+vi.mock("./db", () => ({ getDb: async () => ({ insert: () => ({ values: save }) }) }));
 
 describe("pseudonymous analytics identity", () => {
+  it("retains the hash without logging short buyer email addresses", async () => {
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    try {
+      const email = "a@example.test";
+      await trackEvent("checkout_completed", { email, extra: { channel: "meta" } });
+      expect(save).toHaveBeenCalledWith(expect.objectContaining({ emailHash: hashAnalyticsEmail(email) }));
+      expect(log).toHaveBeenCalledWith(expect.stringContaining("checkout_completed"));
+      expect(JSON.stringify(log.mock.calls)).not.toMatch(/@|emailHash|example\.test/);
+    } finally {
+      log.mockRestore();
+    }
+  });
+
   it("hashes browser journeys deterministically without colliding with email hashes", () => {
     const visitor = hashAnalyticsAnonymousId("11111111-2222-4333-8444-555555555555");
     expect(visitor).toMatch(/^[a-f0-9]{64}$/);

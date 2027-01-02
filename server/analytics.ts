@@ -20,6 +20,9 @@ export type AnalyticsEventName =
   | "restore_access_completed"
   | "pricing_viewed"
   | "plant_tour_engagement"
+  | "meta_landing"
+  | "meta_practice_started"
+  | "meta_preview_signup"
   | "marketing_page_viewed"
   | "buyer_path_selected"
   /**
@@ -154,8 +157,9 @@ export async function persistAnalyticsEvent(payload: AnalyticsEvent): Promise<vo
       orgId: payload.orgId ?? null,
       metadata: payload.extra ? JSON.stringify(payload.extra) : null,
     });
-  } catch (error) {
-    console.warn("[analytics] persistence failed", error);
+  } catch {
+    // Database errors can include query parameters and identity hashes.
+    console.warn("[analytics] persistence failed");
   }
 }
 
@@ -177,14 +181,10 @@ export async function trackEvent(
       ...payload,
       extra: payload.extra ? { ...payload.extra } : undefined,
     };
-    // Browser IDs are never emitted to application logs.
+    // Keep browser identifiers and buyer addresses out of application logs.
     delete payload.anonymousId;
     delete payload.identityHash;
-    // Mask email before logging — applies to every caller without requiring
-    // each call site to remember to redact. Pattern: abc@example.com → abc***@example.com
-    if (payload.email) {
-      payload.email = payload.email.replace(/(^.{3}).+@/, '$1***@');
-    }
+    delete payload.email;
     // Structured log line — parseable by any log aggregator
     console.log(`[analytics] ${JSON.stringify(payload)}`);
     await persistAnalyticsEvent(persistedPayload);

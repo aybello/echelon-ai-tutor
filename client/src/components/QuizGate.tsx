@@ -177,6 +177,7 @@ export default function QuizGate({
     }
     if (!productKey || !diagnostic || diagnostic.total === 0) return;
     sendStudyPlan.mutate({
+      metaAd: getMarketingAttribution().metaAd,
       email,
       phone: planPhone.trim() || undefined,
       productKey,

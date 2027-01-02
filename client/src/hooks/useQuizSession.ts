@@ -22,6 +22,7 @@ import { quebecWastewaterBank } from "@shared/quebecWastewater";
 import { legacyQuick10Redirect } from "@/lib/nextStepHref";
 import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
+import { metaPracticeEvent } from "./useMetaPracticeStart";
 import { getAnonymousAnalyticsId } from "@/lib/anonymousAnalytics";
 import { setTrialUnlocked } from "@/components/QuizGate";
 import { useAttemptLogger, type QuizMode } from "@/components/QuizModeBar";
@@ -486,10 +487,12 @@ export function useQuizSession({
     }
   }), [actorKey, canReconcileAnswer, settleObservedPages]);
   const analyticsStartedRef = useRef(false);
+  const metaPracticeRef = useRef(false);
   const analyticsCompletedRef = useRef(false);
 
   const resetAnalyticsTracking = useCallback(() => {
     analyticsStartedRef.current = false;
+    metaPracticeRef.current = false;
     analyticsCompletedRef.current = false;
   }, []);
 
@@ -1093,6 +1096,15 @@ export function useQuizSession({
     analyticsStartedRef.current = true;
     analyticsMutation.mutate({ event: "quiz_started", examType, quizMode, visitorId: getAnonymousAnalyticsId() });
   }, [analyticsMutation, current, examType, initialized, quizMode, canAct]);
+
+  // A direct ad link can load the first question without any interaction.
+  // Count the first submitted choice, including timed answers but never an empty timeout.
+  useEffect(() => {
+    if (metaPracticeRef.current || history.at(-1)?.selectedOption == null || !canAct()) return;
+    metaPracticeRef.current = true;
+    const event = metaPracticeEvent();
+    if (event) analyticsMutation.mutate(event);
+  }, [analyticsMutation, history, canAct]);
 
   // ── Confirm answer (step 1: lock answer, show explanation) ─────────────────
   const handleConfirm = useCallback(() => {

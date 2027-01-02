@@ -21,6 +21,7 @@ import { useOperatorInventory } from "@/hooks/useOperatorInventory";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
+import { useMetaPracticeStart } from "@/hooks/useMetaPracticeStart";
 import { CourseFrame } from "@/components/MachinistCoursePresentation";
 import { bindCourseSuite, CourseSuiteHost, type BoundCourseSuite } from "@/courseSuite/CourseSuiteHost";
 import { signedSplitDriver, type SignedAuthority, type SignedSession } from "@/courseSuite/SignedAssessments";
@@ -89,6 +90,7 @@ type GradeSelection = { profile?: NYExamProfile; treatment?: TreatmentMockProfil
 function Study({ api, scope, book, deny, learner, profile, treatment, outline }: Verified & GradeSelection & {
   api: Client; learner: boolean;
 }) {
+  const recordFirstAnswer = useMetaPracticeStart();
   const slot = [learner ? "echelon.study" : "echelon:review", scope.key, scope.version, encodeURIComponent(scope.owner)].join(":");
   const base = useSignedSession(slot, book, book.suite.exam.questions, deny, { mode: learner ? "paid" : "review" });
   const grades = new URLSearchParams(useSearch()).getAll("grade");
@@ -111,7 +113,11 @@ function Study({ api, scope, book, deny, learner, profile, treatment, outline }:
       return bindCourseSuite(courseSuiteRegistry, {
         owner: scope.owner, key: scope.key, metadata: book.suite,
         assessment: {
-          practiceAnswer: (id, choice) => api.practiceAnswer.mutate({ ...scope, id, choice }),
+          practiceAnswer: async (id, choice) => {
+            const feedback = await api.practiceAnswer.mutate({ ...scope, id, choice });
+            if (learner && feedback.id === id) recordFirstAnswer();
+            return feedback;
+          },
           start: () => api.start.mutate(examScope),
           resume: (ticket, device) => api.resume.mutate({ ...examScope, ticket, device }),
           ...(learner && book.transferEnabled ? {
@@ -133,7 +139,7 @@ function Study({ api, scope, book, deny, learner, profile, treatment, outline }:
         cards: { [sources.cards]: book.cards },
       });
     } catch { return null; }
-  }, [api, scope, book, deny, profile, treatment, outline, sd, learner]);
+  }, [api, scope, book, deny, profile, treatment, outline, sd, learner, recordFirstAnswer]);
   if (!result) return <p role="alert">This edition could not be verified. Reload to check its sources.</p>;
   return <Workspace profile={profile} treatment={treatment} outline={outline} sd={sd} slot={slot} base={base}
     learner={learner} binding={result} book={book} deny={deny} />;

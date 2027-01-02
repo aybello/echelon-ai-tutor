@@ -56,11 +56,12 @@ export function paidChannel(params: URLSearchParams): Channel {
   const paid = /^(cpc|ppc|paid|paid[-_ ]?(social|search)|cpm)$/i.test(
     params.get("utm_medium")?.trim() ?? ""
   );
+  const googleClicks = ["gclid", "gbraid", "wbraid"];
   if (paid && /^(meta|facebook|instagram|fb|ig)$/.test(source ?? ""))
-    return "meta";
+    return googleClicks.some(key => params.has(key)) ? "unknown" : "meta";
   if (
     (paid && /^(google|googleads|adwords)$/.test(source ?? "")) ||
-    ["gclid", "gbraid", "wbraid"].some(key =>
+    googleClicks.some(key =>
       /^[a-zA-Z0-9_-]{1,256}$/.test(params.get(key) ?? "")
     )
   )

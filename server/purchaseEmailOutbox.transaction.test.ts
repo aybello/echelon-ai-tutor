@@ -21,12 +21,14 @@ describe("recordPurchaseWithConfirmation", () => {
       productName: "OIT Practice Pass",
       amountCAD: 4900,
       stripeSessionId: "cs_atomic_purchase",
+      utmSource: "meta", utmMedium: "paid_social", utmCampaign: "ei.meta.v1:ottawa-class2",
       accessExpiresAt: new Date("2027-09-21T14:30:00.000Z"),
     });
 
     expect(transaction).toHaveBeenCalledTimes(1);
     expect(purchaseValues).toHaveBeenCalledWith(expect.objectContaining({
       stripeSessionId: "cs_atomic_purchase",
+      utmSource: "meta", utmMedium: "paid_social", utmCampaign: "ei.meta.v1:ottawa-class2",
       accessExpiresAt: new Date("2027-09-21T14:30:00.000Z"),
     }));
     expect(purchaseValues).toHaveBeenCalledWith(expect.not.objectContaining({
@@ -36,6 +38,7 @@ describe("recordPurchaseWithConfirmation", () => {
       stripeSessionId: "cs_atomic_purchase",
       payload: expect.stringContaining('"paymentCurrency":"cad"'),
     }));
+    expect(outboxValues.mock.calls[0][0].payload).not.toMatch(/ottawa-class2|utmCampaign|paid_social/);
     expect(purchaseEmailOutbox.stripeSessionId.name).toBe("stripeSessionId");
   });
 

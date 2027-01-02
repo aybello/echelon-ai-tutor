@@ -1,10 +1,11 @@
 import { resolveCourseKey } from "../../../shared/courseRegistry";
+import { matchMetaAd } from "../../../shared/metaCampaigns";
 import { learnerActivityPreference } from "@/lib/learnerActivityPreference";
-import { useEffect } from "react";
-import { useLocation } from "wouter";
+import { useEffect, useRef } from "react";
+import { useLocation, useSearch } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { getAnonymousAnalyticsId } from "@/lib/anonymousAnalytics";
-import { getMarketingAttribution } from "@/lib/marketingAnalytics";
+import { clearMarketingAttribution, getMarketingAttribution, hasAcquisitionSignals } from "@/lib/marketingAnalytics";
 
 export const MARKETING_PAGE_IDS = [
   "home",
@@ -52,12 +53,31 @@ export function marketingPageIdForPath(path: string): MarketingPageId | null {
  */
 export default function MarketingPageViewTracker() {
   const [path] = useLocation();
+  const search = useSearch();
+  const lastAd = useRef<string | undefined>(undefined);
   const track = trpc.funnelAnalytics.track.useMutation();
 
   useEffect(() => {
     const page = marketingPageIdForPath(path);
-    if (!page || learnerActivityPreference() === "denied") return;
-    const attribution = getMarketingAttribution(path);
+    const params = new URLSearchParams(window.location.search);
+    // Ottawa goes straight to practice. Record only its tagged arrival, never
+    // an ordinary practice page view, path or query string.
+    if (learnerActivityPreference() === "denied") {
+      clearMarketingAttribution();
+      lastAd.current = undefined;
+      return;
+    }
+    if (!page && !hasAcquisitionSignals(params)) return;
+    const { metaAd, ...attribution } = getMarketingAttribution(path);
+    const entry = metaAd && matchMetaAd(params) === metaAd ? metaAd : undefined;
+    if (entry && entry !== lastAd.current) {
+      const visitorId = getAnonymousAnalyticsId();
+      if (visitorId !== "browser-storage-unavailable") {
+        track.mutate({ event: "meta_landing", metaAd: entry, visitorId });
+      }
+    }
+    lastAd.current = entry;
+    if (!page) return;
     const courseKey = page === "course-detail" ? resolveCourseKey(path.split("/")[2])?.courseKey : undefined;
     if (page === "course-detail" && !courseKey) return;
     if (page === "us-state" && attribution.region === "unknown") return;
@@ -81,7 +101,7 @@ export default function MarketingPageViewTracker() {
   // Tracking must run once for each client-side path change. The mutation
   // identity is intentionally excluded to avoid duplicate events.
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [path]);
+  }, [path, search]);
 
   return null;
 }

@@ -1144,8 +1144,8 @@ describe("Individual Exam Pass fulfillment", () => {
     expect(response.statusCode).toBe(200);
   });
 
-  it("keeps a fulfilled pass terminal when analytics and owner notification fail", async () => {
-    mockGetDb.mockResolvedValue(dbWithNoOrganization());
+  it("retains one paid campaign order across analytics failure and a webhook retry", async () => {
+    mockGetDb.mockResolvedValue(dbWithPurchaseLookupSequence([], [{ id: 19 }]));
     mockRecordPurchase.mockResolvedValue(undefined);
     mockNotifyOwner.mockRejectedValue(new Error("Owner notification unavailable"));
     mockTrackEvent.mockRejectedValue(new Error("Analytics unavailable"));
@@ -1154,12 +1154,15 @@ describe("Individual Exam Pass fulfillment", () => {
       type: "checkout.session.completed",
       created: 1_800_000_000,
       data: { object: {
-        id: "cs_observability_failure",
+        id: "cs_live_observability_failure",
         mode: "payment",
         payment_status: "paid",
+        currency: "cad",
         amount_total: 4900,
         payment_intent: "pi_observability_failure",
         metadata: {
+          analytics_market: "CA", analytics_channel: "meta", analytics_meta_ad: "ottawa-class2",
+          utm_campaign: "unreviewed-url-value",
           product_key: "oit",
           product_name: "OIT Practice Pass",
           entitlement_type: INDIVIDUAL_EXAM_PASS_ENTITLEMENT_TYPE,
@@ -1172,6 +1175,13 @@ describe("Individual Exam Pass fulfillment", () => {
     const response = makeResponse();
     await captureWebhookHandler()(makeRequest(), response);
 
+    const replay = makeResponse();
+    await captureWebhookHandler()(makeRequest(), replay);
+    expect(replay.statusCode).toBe(200);
+    expect(mockRecordPurchase.mock.calls[0][1]).toMatchObject({
+      utmSource: "meta", utmMedium: "paid_social", utmCampaign: "ei.meta.v1:ottawa-class2",
+    });
+    expect(JSON.stringify(mockRecordPurchase.mock.calls[0][1])).not.toContain("unreviewed-url-value");
     expect(mockRecordPurchase).toHaveBeenCalledTimes(1);
     expect(response.statusCode).toBe(200);
     expect(response.body).toEqual({ received: true });

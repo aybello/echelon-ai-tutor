@@ -18,6 +18,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { trpc } from "@/lib/trpc";
+import { getMarketingAttribution } from "@/lib/marketingAnalytics";
 import { getAnonymousAnalyticsId } from "@/lib/anonymousAnalytics";
 import { buildPreviewDiagnostic } from "@shared/previewDiagnostic";
 import { resolveCourseKey } from "@shared/courseRegistry";
@@ -163,6 +164,7 @@ export default function PreviewStudyPlanPrompt({
     }
     if (!productKey || !diagnostic || diagnostic.total === 0) return;
     sendPlan.mutate({
+      metaAd: getMarketingAttribution().metaAd,
       email: trimmed,
       phone: phone.trim() || undefined,
       productKey,

@@ -11,7 +11,8 @@ export function clearLearnerStorage(storage: Storage): void {
   for (let i = 0; i < storage.length; i++) {
     const key = storage.key(i);
     if (key && key !== LOGOUT_EVENT_KEY && key !== IDENTITY_CHANGE_EVENT_KEY &&
-      (key.startsWith("echelon_") || key.startsWith("echelon.") || key === "manus-runtime-user-info")) {
+      (key.startsWith("echelon_") || key.startsWith("echelon.") || key === "manus-runtime-user-info" ||
+        key === "echelon:marketing-source" || key === "echelon:paid-channel")) {
       keys.push(key);
     }
   }
