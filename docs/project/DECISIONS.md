@@ -39,6 +39,8 @@ A training illustration of a facility does not establish an endorsement or a com
 
 ## 4. Treat outcomes and communication as separate events
 
+**2 January 2027 · Electrician ads.** Canada and Texas each have one electrician ad label, kept in [the ad list](../../shared/metaCampaigns.ts). It earns credit only when the ad lands on that course page or its free questions. The founder report shows electrician ads on their own row, apart from water ads, and prepares the link to use. `/electrician` keeps the ad tags when it sends a visitor to the right course.
+
 **28 December 2026 · Meta campaign reporting.** The last tagged arrival in a tab replaces the previous attribution. Only a recognized link on its intended storefront can earn market credit. Exclude signed-in administrators and respect measurement refusals. Keep the approved code with a paid individual order so a lost analytics write can be recovered. Conflicting completion evidence prevents attribution. Never use the code for pricing or access. The [founder report](../../server/founderMetrics.ts) separates Canadian and US sales and sends no events to Meta.
 
 An exam date, a sent message, a reply and a saved exam result describe different events. Preserve the learner's explicit save step. For the one-time six-month follow-up, use the [review procedure](../exam-followup-review.md) for eligibility, suppression, recipient review and send evidence. Store private lists outside the repository. A code change or a preview cannot establish that anyone received a message.
