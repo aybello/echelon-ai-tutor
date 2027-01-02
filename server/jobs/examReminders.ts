@@ -120,7 +120,7 @@ function getReminderHtml(
 
 `,
       titleHtml: `Echelon Institute`,
-      lang: about?.lang,
+      lang: about?.englishLang,
     });
 }
 
@@ -269,3 +269,5 @@ export async function deliverCurrentExamReminder(
   for (const pending of intervals) await recordExamReminder(db, current, pending);
   return delivered;
 }
+
+export { getReminderHtml };

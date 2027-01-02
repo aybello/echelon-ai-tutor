@@ -13,7 +13,8 @@ export type CourseEmail = {
   region: SiteRegion;
   origin: string;
   locale: StudyLocale;
-  lang: "en-CA" | "en-US" | "fr-CA";
+  /** The language tag for an email written in English. Only an email that is really written in French may say fr-CA. */
+  englishLang: "en-CA" | "en-US";
   trade: TradeId;
   /** Opens this course's own dashboard. */
   dashboardUrl: string;
@@ -27,7 +28,7 @@ export function courseEmail(courseKey?: string | null): CourseEmail | undefined 
   const locale = localeForCourse(course);
   return {
     course, region, origin, locale, trade: tradeOf(course), name: course.displayName,
-    lang: locale === "fr" ? "fr-CA" : region === "US" ? "en-US" : "en-CA",
+    englishLang: region === "US" ? "en-US" : "en-CA",
     dashboardUrl: `${origin}/dashboard?course=${encodeURIComponent(course.courseKey)}`,
   };
 }

@@ -296,7 +296,7 @@ function wrapEmailHtml(body: string, subject: string, about?: CourseEmail): stri
             </p>
 `,
       titleHtml: `Echelon Institute`,
-      lang: about?.lang,
+      lang: about?.englishLang,
     });
 }
 

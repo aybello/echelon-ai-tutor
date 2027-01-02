@@ -6,6 +6,7 @@ const llm = vi.hoisted(() => ({ invokeLLM: vi.fn() }));
 vi.mock("./_core/llm", () => llm);
 
 import { renderExamFollowupEmail } from "./jobs/examFollowupEmail";
+import { getReminderHtml } from "./jobs/examReminders";
 import { evaluateTriggers, generateEmailBody, nextSitting, wrapEmailHtml } from "./jobs/triggerEngine";
 
 const US = "https://echelonpass.com", CA = "https://echeloninstitute.ca";
@@ -38,6 +39,16 @@ describe("one course decides the whole email", () => {
       expect(pageLinks(html).length).toBeGreaterThan(0);
       for (const link of pageLinks(html)) expect(link, key).toMatch(new RegExp(`^${site}/`));
     }
+  });
+
+  it("says French only when the email is written in French", () => {
+    const tag = (html: string) => html.match(/<html lang="([^"]+)"/)?.[1];
+    const reminder = (key: string) => getReminderHtml("learner@example.test", courseEmail(key)!.name, key, 7, "2027-03-01T12:00:00Z");
+    const study = (key: string) => wrapEmailHtml("Keep going.", "Study note", courseEmail(key));
+    // Quebec reminders and study notes are still written in English, so they must not claim to be French.
+    for (const render of [reminder, study]) expect([tag(render("qc-opa")), tag(render("class2-water")), tag(render("tx-water-c-distribution"))]).toEqual(["en-CA", "en-CA", "en-US"]);
+    expect(tag(followup("qc-opa"))).toBe("fr-CA");
+    expect(pageLinks(reminder("tx-water-c-distribution")).every(link => link.startsWith(`${US}/`))).toBe(true);
   });
 
   it("never calls a Texas electrician a Red Seal student in Canada", async () => {

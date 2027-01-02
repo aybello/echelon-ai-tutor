@@ -28,7 +28,7 @@ export function renderExamFollowupEmail(input: {
 }): { subject: string; html: string } {
   const fr = input.locale === "fr";
   const name = escapeHtml(input.courseName);
-  const date = input.examDate.toLocaleDateString(input.locale === "fr" ? "fr-CA" : courseEmail(input.courseKey)?.lang ?? "en-CA", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+  const date = input.examDate.toLocaleDateString(input.locale === "fr" ? "fr-CA" : courseEmail(input.courseKey)?.englishLang ?? "en-CA", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
   const subject = fr
     ? (input.isReminder ? `Rappel : comment s'est passé votre examen ${input.courseName}?` : `Comment s'est passé votre examen ${input.courseName}?`)
     : (input.isReminder ? `Reminder: how did your ${input.courseName} exam go?` : `How did your ${input.courseName} exam go?`);
@@ -37,7 +37,7 @@ export function renderExamFollowupEmail(input: {
   const passed = examResultUrl(input.courseKey, "passed");
   const failed = examResultUrl(input.courseKey, "failed");
   const html = renderEchelonEmail({
-    lang: fr ? "fr-CA" : about?.lang ?? "en-CA",
+    lang: fr ? "fr-CA" : about?.englishLang ?? "en-CA",
     headingHtml: fr ? "Comment s'est passé votre examen?" : "How did your exam go?",
     bodyHtml: `
 <p style="margin:0 0 16px;${TEXT}">${fr
