@@ -187,9 +187,9 @@
     {
       "stage": 6,
       "status": "private-review",
-      "revision": "duties6",
-      "packageSha256": "720ae563abd0444eed25cfc2a6e6fa019d273f6a10f31959d10cc7b9ac08e009",
-      "bytes": 10217194,
+      "revision": "roles6",
+      "packageSha256": "fdf4fe73c9d497839c7e11e83f2d8c8ca837e65a87f3b9888c5c2503f9651c3d",
+      "bytes": 10401544,
       "papers": {
         "1A1": {
           "practice": 19,
@@ -230,10 +230,10 @@
           "cardsSha256": "b0d3cecafebc322bf7e9f9efd27eb3444cf9ca27891e5825456a4f4ec6a80bd7"
         },
         "1B2": {
-          "practice": 16,
-          "practiceSha256": "6012df407d66b07cbdca20a1caf7510754f5f6436155f04ef37da7fc5cbf8353",
-          "reserved": 17,
-          "reservedSha256": "5d984d72117853ffd26e39b4485bc260e421bd3e7e5be482aeba3668eec88974",
+          "practice": 19,
+          "practiceSha256": "24c17c27f5aef2b46d7c60a02077f8836376b15bb546fb84c9fb5a74baed71ac",
+          "reserved": 21,
+          "reservedSha256": "b0bb0057270e7ed16142649b5c750da83b4dc0dc0ef8b956fa6df3f4fcc6f8d1",
           "cards": 9,
           "cardsSha256": "c090ff9e5529921181e67c7f9cc354f01c35b4781c5266616ebf518ded7f0ea2"
         }

@@ -47,3 +47,11 @@ In the jurisdiction reference, choose a province and then an exam paper where na
 The optional section callback uses the same immutable version and paper as the guide. It runs for attempted items after submission commits. Self-assessment groups marks by syllabus section, with 20 possible marks per started item. Unfilled places reduce the paper total but are never assigned to a topic. The suggested review section has the lowest percentage below full marks, with ties resolved in syllabus order. Missing or inconsistent metadata leaves the paper total available without section suggestions.
 
 The British Columbia guide identifies the dates of the two consolidations consulted and displays the required source notice. Retain the notice with any separate reproduction. The older rewrite provision needs current confirmation. Ontario regular rewrites and reinstatement follow separate rules in the supplied map.
+
+## Offline course checks
+
+Use `resolveSyllabus` to look up a national paper against the reviewed inventory. Carry the class edition between papers. A revision to a package, its member hashes or its counts requires a fresh comparison with the applicable syllabus before updating that class’s digest. The digest covers the JSON serialization of the class’s inventory records in stage order. The Fourth Class printing and its effective date differ. First Class keeps one edition across the change in exam format. A mapped paper can still be empty.
+
+`server/powerEngineering/study.ts` adapts lesson notes to the existing study tools and checks a complete multiple-choice paper offline. Use the numbered section as the area and retain the syllabus key as the topic. Fourth Class uses the local section label for both. Keep learner-facing titles in words. Validate figure references separately against the exact private package and keep reserved images with the reserved pool. Neither an accepted subject nor a successful check registers a course. The paper version, authorization, answer mapping and figure delivery still need independent server checks.
+
+`server/powerEngineering/tutor.ts` supplies paper-specific instructions for future use. It makes no provider calls. Bind the existing server identity, grant, attempt state and verified review context before using it. Keep the tutor unavailable during a timed paper.

@@ -11,7 +11,7 @@ const count = z.number().int().positive().max(100000);
 const schema = z.object({
   key: z.string().max(64).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), version: ref,
   route: z.string().max(256).regex(/^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*$/), displayName: text,
-  locale: z.enum(['en', 'fr']), subject: z.enum(['machining', 'water-operations', 'electrical']), tutorIntroduction: text,
+  locale: z.enum(['en', 'fr']), subject: z.enum(['machining', 'water-operations', 'electrical', 'power-engineering']), tutorIntroduction: text,
   family: z.enum(['signed-split', 'standard']), access: z.object({ authority: ref, label: text }).strict(),
   sources: z.object({ practice: ref, mock: ref, lessons: ref, cards: ref }).strict(),
   sections: z.array(suiteItemId).min(1).max(1024), practiceCount: count,
