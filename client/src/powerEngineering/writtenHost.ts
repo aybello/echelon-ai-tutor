@@ -6,7 +6,7 @@ export type WrittenSnapshot = {
   nowMs: number;
   prompts: readonly { id: string; text: string }[];
   entries: readonly { id: string; typed: string; sketch: Sketch }[];
-  guides?: readonly { id: string; text: string }[];
+  guides?: readonly { id: string; text: string; section?: string }[];
 };
 
 export type WrittenRequest =

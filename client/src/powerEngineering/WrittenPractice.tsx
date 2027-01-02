@@ -6,7 +6,8 @@ import {
   WRITTEN_RULES as rules,
   type WrittenAttempt,
 } from "./writtenAttempt";
-import type { WrittenHost } from "./writtenHost";
+import type { WrittenHost, WrittenSnapshot } from "./writtenHost";
+import { writtenSections } from "./writtenSections";
 import { useWritten } from "./useWritten";
 import "./tools.css";
 import "./written.css";
@@ -38,9 +39,11 @@ function clock(seconds: number) {
 }
 function Review({
   state,
+  guides,
   nunavut,
 }: {
   state: WrittenAttempt;
+  guides: WrittenSnapshot["guides"];
   nunavut?: boolean;
 }) {
   const [marks, setMarks] = useState<Record<string, string>>({});
@@ -57,6 +60,7 @@ function Review({
           state.work.map(w => ({ id: w.id, points: Number(marks[w.id]) }))
         )
       : null;
+  const feedback = writtenSections(score, guides);
   return (
     <section className="pe-panel pe-grade">
       <h3>Self-assessment</h3>
@@ -99,6 +103,37 @@ function Review({
               (score.meetsNunavutPracticeTarget ? "Reached" : "Below") +
               " the Nunavut 70% study target. Confirm the applicable mark with the chief inspector."}
         </p>
+      )}
+      {feedback && (
+        <section className="pe-breakdown" aria-label="Syllabus results">
+          <h4>Marks by section</h4>
+          {feedback.revisit && (
+            <p className="pe-tip">
+              <strong>Review first</strong> · {feedback.revisit.title}
+            </p>
+          )}
+          {feedback.rows.length > 0 && (
+            <dl>
+              {feedback.rows.map(row => (
+                <div key={row.code}>
+                  <dt>
+                    <strong>{row.code}</strong> · {row.title}
+                  </dt>
+                  <dd>
+                    {row.points} / {row.maximum}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {feedback.missing > 0 && (
+            <p>
+              You started {rules.limit - feedback.missing} of {rules.limit}.
+              Each missing attempt counts as zero in the total.
+            </p>
+          )}
+          <p>Section marks cover attempted questions only.</p>
+        </section>
       )}
       <small>Self-assessment stays on this page and is lost on reload.</small>
     </section>
@@ -363,7 +398,11 @@ function Workspace({ attemptId, host, nunavut }: Props) {
               </article>
             </div>
             {closed ? (
-              <Review state={state} nunavut={nunavut} />
+              <Review
+                state={state}
+                guides={snapshot?.guides}
+                nunavut={nunavut}
+              />
             ) : (
               slots === 0 && (
                 <section className="pe-panel pe-grade">

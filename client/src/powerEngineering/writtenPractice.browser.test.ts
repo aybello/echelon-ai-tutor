@@ -14,7 +14,9 @@ beforeAll(async () => {
   import {WrittenPractice} from "./client/src/powerEngineering/WrittenPractice";
   import {createWrittenFixture} from "./client/src/powerEngineering/writtenFixture.test-support";
   let now=1000;
-  const a=createWrittenFixture(()=>now);
+  const a=createWrittenFixture(()=>now, id=>({
+    p1:"1a", p2:"1b", p3:"1c and 1d", p4:"1c and 1d", p5:"1f and 1l", p6:"1g", p7:"1e and 1h"
+  })[id]);
   const b=createWrittenFixture(()=>now);
   let drop="",release;
   let writes=0;
@@ -112,6 +114,7 @@ it.each([390, 1440])(
       await start(p, 7);
       await action(p, "Submit paper");
       expect(await p.getByText("Marking guide").count()).toBe(0);
+      expect(await p.getByText(/Rankine and Brayton/).count()).toBe(0);
       await action(p, "Confirm submission");
       await p.getByText("Guide 7").waitFor();
       expect(await p.getByLabel("Your answer").isEditable()).toBe(false);
@@ -124,6 +127,22 @@ it.each([390, 1440])(
       expect(score).toContain("65 / 100");
       expect(score).toContain("Reached the national");
       expect(score).toContain("Below the Nunavut");
+      const results = p.getByRole("region", { name: "Syllabus results" });
+      expect(await results.locator("dd").allTextContents()).toEqual([
+        "13 / 20",
+        "26 / 40",
+        "13 / 20",
+        "13 / 20",
+      ]);
+      expect(await results.locator(".pe-tip").innerText()).toContain(
+        "Rankine and Brayton"
+      );
+      await p.locator(".pe-grade input").first().fill("20");
+      expect(await results.count()).toBe(0);
+      await action(p, "Check my score");
+      expect(await results.locator(".pe-tip").innerText()).toContain(
+        "Non-flow processes"
+      );
     });
   }
 );
@@ -193,6 +212,15 @@ it("locks an expired attempt on reconnect and separates unconfirmed work", async
     expect(await p.locator("details").textContent()).toContain("Pending");
     expect(await p.getByRole("timer").count()).toBe(0);
     expect(await p.getByText("Guide 1").isVisible()).toBe(true);
+    await p.locator(".pe-grade input").fill("20");
+    await action(p, "Check my score");
+    expect(await p.locator(".pe-grade [role=status]").innerText()).toContain(
+      "20 / 100"
+    );
+    const results = p.getByRole("region", { name: "Syllabus results" });
+    expect(await results.innerText()).toContain("You started 1 of 5");
+    expect(await results.locator("dd").allTextContents()).toEqual(["20 / 20"]);
+    expect(await results.innerText()).not.toContain("Review first");
   });
 });
 

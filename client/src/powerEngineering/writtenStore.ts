@@ -1,3 +1,4 @@
+import { syllabus } from "./topics";
 import { isSketch } from "./sketch";
 import { updateWrittenAttempt, type WrittenAttempt } from "./writtenAttempt";
 import type {
@@ -73,7 +74,11 @@ export function bindWrittenHost(
   scope: WrittenScope,
   store: WrittenStore,
   now: () => number,
-  content: { prompt(id: string): string; guide(id: string): string }
+  content: {
+    prompt(id: string): string;
+    guide(id: string): string;
+    section?(id: string): string | undefined;
+  }
 ): WrittenHost {
   const key = Object.freeze({ ...scope });
   if (
@@ -83,7 +88,7 @@ export function bindWrittenHost(
     )
   )
     throw new Error("Invalid written scope");
-  const { prompt, guide } = content;
+  const { prompt, guide, section } = content;
 
   return async input => {
     if (input.attemptId !== key.attemptId) throw new Error("Wrong attempt");
@@ -126,7 +131,22 @@ export function bindWrittenHost(
       prompts: state.prompts.map(({ id }) => ({ id, text: prompt(id) })),
     };
     if (state.submission) {
-      snapshot.guides = state.work.map(({ id }) => ({ id, text: guide(id) }));
+      const guides = state.work.map(({ id }) => ({ id, text: guide(id) }));
+      snapshot.guides = guides;
+      if (section) {
+        // Optional syllabus data must not strand a committed submission.
+        // Guide delivery and transaction failures still propagate.
+        try {
+          snapshot.guides = guides.map(item => {
+            const code = section(item.id);
+            return code && syllabus[key.paper].some(([k]) => k === code)
+              ? { ...item, section: code }
+              : item;
+          });
+        } catch {
+          snapshot.guides = guides;
+        }
+      }
     }
     return { snapshot: structuredClone(snapshot), conflict };
   };

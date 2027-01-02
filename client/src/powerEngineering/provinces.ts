@@ -55,6 +55,7 @@ export interface ProvinceGuide {
   /** Classes described in the source. A listing does not promise a sitting. */
   readonly classes: readonly Level[];
   readonly notice: string;
+  readonly attribution?: string;
   readonly rules: Readonly<
     Record<RuleName, ProvinceRule> & Partial<Record<ExtraRule, ProvinceRule>>
   >;
@@ -245,7 +246,8 @@ const ontario: ProvinceGuide = {
       "https://www.tssa.org/downloads/operating-engineers-fee-schedule"
     ),
     rewrite: rule(
-      "Wait 60 days before rewriting. Use the module breakdown on a failed multiple-choice report to plan review. TSSA offers neither multiple-choice re-marking nor essay reviews.",
+      "Wait 60 days to rewrite a failed regular paper. The separate reinstatement exam for a certificate expired over 12 months has no rewrite. Use the module breakdown on a failed multiple-choice report to plan review. TSSA offers neither multiple-choice re-marking nor essay reviews.",
+      tssa,
       "https://www.ontario.ca/laws/regulation/010219",
       tssaGuide,
       tssaFaq
@@ -313,6 +315,8 @@ const bcThird =
   "https://www.technicalsafetybc.ca/technologies/boilers-pressure-vessels/power-engineer-certification/third-class";
 const bc: ProvinceGuide = {
   name: "British Columbia",
+  attribution:
+    "These materials contain information that has been derived from information originally made available by the Province of British Columbia at: http://www.bclaws.gov.bc.ca and this information is being used in accordance with the King's Printer Licence – British Columbia available at: https://www.bclaws.gov.bc.ca/standards/Licence.html. They have not, however, been produced in affiliation with, or with the endorsement of, the Province of British Columbia and THESE MATERIALS ARE NOT AN OFFICIAL VERSION.",
   language: "en",
   examSystem: "SOPEEC",
   classes: fiveClasses,
@@ -337,8 +341,8 @@ const bc: ProvinceGuide = {
       "From January 1, 2027, add GST to these amounts. Evaluation costs $137. Each paper or rewrite costs $226 for a First Class paper exam or $203 for an in-person digital exam in Second through Fifth. Granting fees are $580 for First, $484 for Second, $339 for Third and $244 for Fourth or Fifth.",
       "https://files.technicalsafetybc.ca/v3/assets/bltdec2ded849740f4d/blt861aaa849865aa11/6ab172ada70e8fbe73f28572/Fee_Schedule_-_Boiler_Pressure_Vessels_-_2027.pdf"
     ),
-    rewrite: rule(
-      "Wait 30 days after the first failure. After the second, the provincial safety manager can change the wait. Get permission for a fourth or later attempt.",
+    rewrite: confirmWithRegulator(
+      "Confirm the wait before booking. The September 27, 2022 text of B.C. Reg. 105/2004, s. 3, sets 30 days after the first failure. After a second or later failure, the provincial safety manager may set conditions on the wait. The Technical Safety BC class guidance separately calls for permission for a fourth or later attempt.",
       "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/18_105_2004",
       bcThird
     ),
@@ -354,13 +358,13 @@ const bc: ProvinceGuide = {
       "https://assets.contentstack.io/v3/assets/bltdec2ded849740f4d/blt5c63f76206dc5a4f/63153da3ff41d90f53a57b5a/Technical_Safety_BC_-_In_Person_Exams.pdf"
     ),
     law: rule(
-      "Locate the Safety Standards Act, Safety Standards General Regulation and Power Engineers, Boiler, Pressure Vessel and Refrigeration Safety Regulation. Use the last to match certificate scope to the plant. BC legislation © Province of British Columbia. These notes are not an official version.",
+      "Read the Safety Standards Act and Safety Standards General Regulation alongside the Power Engineers, Boiler, Pressure Vessel and Refrigeration Safety Regulation (B.C. Reg. 104/2004, current to December 22, 2026). In sections 20, 24 and 44, match the plant to the role. At a Fourth Class power plant, a Fifth Class engineer can take a shift, but the chief needs Fourth Class or higher. Distinguish the power engineer’s shift inspection in section 11(1) from preparing equipment for a safety officer in section 64. BC legislation © Province of British Columbia.",
       "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/17_104_2004",
       "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/18_105_2004",
       "https://www.bclaws.gov.bc.ca/standards/Licence.html"
     ),
     editions: confirmWithRegulator(
-      "The Echelon map identifies CSA B51:24 and B52:23. Check the current provincial regulation and the separate class reference list before choosing an extract.",
+      "Section 4 and Schedule item 5 of B.C. Reg. 104/2004 adopt CSA B51:24 and B52:23 in the December 22, 2026 text. Check the current class reference list separately for the extracts permitted in the exam.",
       "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/17_104_2004",
       "https://www.technicalsafetybc.ca/apply-for/certification/exam-information/reference-materials"
     ),
@@ -382,8 +386,9 @@ const bc: ProvinceGuide = {
       "https://www.technicalsafetybc.ca/technologies/boilers-pressure-vessels/power-engineer-certification/fourth-class"
     ),
     3: confirmWithRegulator(
-      "Check Third Class entry and experience requirements directly with Technical Safety BC before booking. Use the class page to confirm your prior credential and role.",
-      bcThird
+      "For Third Class certification, section 17 of B.C. Reg. 104/2004 lists a Fourth Class or equivalent Canadian credential route with 12, 24 or 36 months of experience while holding it. The role and plant type determine the period. Separate routes and credits apply. Confirm the route and when you may write with Technical Safety BC before booking.",
+      bcThird,
+      "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/17_104_2004"
     ),
     2: rule(
       "Hold a Third Class certificate or accepted equivalent. The usual 24 months of qualifying experience may be reduced by nine months for an approved course or 12 for a mechanical engineering degree.",

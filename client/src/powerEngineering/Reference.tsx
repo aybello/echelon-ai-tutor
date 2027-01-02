@@ -129,9 +129,19 @@ export function JurisdictionReference() {
       <section className="pe-panel">
         <h3 aria-live="polite" aria-atomic="true">
           {guide.name}
-          {paper && " · " + paperLabel(paper)}
+          {paper && (
+            <>
+              {" · "}
+              <span style={{ whiteSpace: "nowrap" }}>{paperLabel(paper)}</span>
+            </>
+          )}
         </h3>
         <p>{guide.notice}</p>
+        {guide.attribution && (
+          <aside aria-label="Source notice" className="pe-tip">
+            {guide.attribution}
+          </aside>
+        )}
         <RuleGroup
           title={
             fr ? "À confirmer avec l’autorité" : "Confirm with the regulator"

@@ -82,6 +82,26 @@
   grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
   gap: 12px;
 }
+.pe-written .pe-breakdown {
+  margin: 18px 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--edge);
+}
+.pe-written .pe-breakdown dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--edge);
+  overflow-wrap: anywhere;
+}
+.pe-written .pe-breakdown dd {
+  margin: 0;
+  white-space: nowrap;
+  color: #0b4b83;
+  font: 600 16px var(--mono);
+}
 .pe-written .pe-grade input {
   padding: 8px;
 }

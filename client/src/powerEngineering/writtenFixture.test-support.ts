@@ -3,7 +3,10 @@ import type { WrittenHost } from "./writtenHost";
 import { bindWrittenHost, type WrittenRecord } from "./writtenStore";
 
 // A single pre-seeded, isolated attempt. Production must never use this store.
-export function createWrittenFixture(now: () => number): WrittenHost {
+export function createWrittenFixture(
+  now: () => number,
+  section?: (id: string) => string | undefined
+): WrittenHost {
   const prompts = Array.from({ length: WRITTEN_RULES.offered }, (_, i) => ({
     id: "p" + (i + 1),
     compulsory: i === 6,
@@ -24,6 +27,7 @@ export function createWrittenFixture(now: () => number): WrittenHost {
     {
       prompt: id => "Sample area " + id.slice(1),
       guide: id => "Guide " + id.slice(1),
+      section,
     }
   );
 }

@@ -170,6 +170,56 @@ describe("written host fixture", () => {
     }
   );
 
+  it("projects section codes only for attempted work on the bound paper", async () => {
+    let now = start;
+    const reads: string[] = [];
+    const host = createWrittenFixture(
+      () => now,
+      id => {
+        reads.push(id);
+        return id === "p3" ? "1a" : "2a";
+      }
+    );
+    const initial = await host(save());
+    const other = await host({
+      ...resume,
+      type: "attempt",
+      id: "p4",
+      expectedRevision: initial.snapshot.state.revision,
+    });
+    expect(other.snapshot.guides).toBeUndefined();
+    expect(reads).toEqual([]);
+    now = deadline;
+    const { snapshot } = await host(resume);
+    expect(reads).toEqual(["p3", "p4"]);
+    expect(snapshot.guides).toEqual([
+      { id: "p3", text: "Guide 3", section: "1a" },
+      { id: "p4", text: "Guide 4" },
+    ]);
+  });
+
+  it("retains committed guides when optional section lookup fails", async () => {
+    const host = createWrittenFixture(
+      () => start,
+      id => {
+        if (id === "p2") throw new Error("Section unavailable");
+        return "1a";
+      }
+    );
+    const ids = ["p1", "p2", "p3", "p4", "p7"];
+    for (const [i, id] of ids.entries())
+      await host({ ...resume, type: "attempt", id, expectedRevision: i });
+    const { snapshot } = await host({
+      ...resume,
+      type: "submit",
+      expectedRevision: 5,
+    });
+    expect(snapshot.guides).toEqual(
+      ids.map(id => ({ id, text: "Guide " + id.slice(1) }))
+    );
+    expect((await host(resume)).snapshot).toEqual(snapshot);
+  });
+
   it("finalizes an empty attempt on late resume without unlocking any guides", async () => {
     let now = start;
     const host = createWrittenFixture(() => now);

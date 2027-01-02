@@ -278,7 +278,20 @@ it.each([390, 1440])(
       expect(await paper.locator("option[value='5th']").count()).toBe(0);
       await paper.selectOption("1A1");
       expect(await panel.innerText()).toContain("210 minutes");
+      expect(await panel.innerText()).toContain("reinstatement exam");
+      await province.selectOption("BC");
+      await paper.selectOption("3A-1");
+      const notice = panel.getByRole("complementary", {
+        name: "Source notice",
+      });
+      expect(await notice.isVisible()).toBe(true);
+      expect(await notice.innerText()).toContain("NOT AN OFFICIAL VERSION");
+      expect(await panel.innerText()).toContain("12, 24 or 36 months");
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth)
+      ).toBe(width);
       await province.selectOption("SK");
+      expect(await notice.count()).toBe(0);
       expect(await paper.inputValue()).toBe("");
       await paper.selectOption("3A-1");
       expect(await panel.innerText()).toMatch(/optional/i);

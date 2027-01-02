@@ -73,6 +73,28 @@ describe("Power Engineering jurisdiction notes", () => {
     expect(provinceGuides.ON.classes).not.toContain(5);
   });
 
+  it("distinguishes regular rewrites, reinstatement and dated guidance", () => {
+    const { ON, BC } = provinceGuides;
+    expect(ON.rules.rewrite.text).toMatch(
+      /60 days.*regular paper.*reinstatement.*over 12 months has no rewrite/
+    );
+    expect(BC.rules.rewrite.status).toBe("confirm");
+    expect(BC.rules.rewrite.text).toMatch(
+      /2022.*30 days.*second or later.*separately.*fourth/
+    );
+    expect(BC.rules.rewrite.sources[0]).toContain("18_105_2004");
+    expect(BC.rules.law.text).toMatch(
+      /December 22, 2026.*Fifth Class.*shift.*chief.*11\(1\).*64/
+    );
+    expect(BC.rules.law.sources[0]).toContain("17_104_2004");
+    expect(BC.byClass?.[3]?.text).toMatch(/section 17.*12, 24 or 36/);
+    expect(BC.rules.editions?.text).toMatch(/Schedule item 5.*separately/);
+    expect(BC.attribution).toContain("King's Printer Licence");
+    expect(BC.attribution).toContain(
+      "THESE MATERIALS ARE NOT AN OFFICIAL VERSION."
+    );
+  });
+
   it("keeps local calculator and extract restrictions separate", () => {
     const { AB, ON, BC, SK, MB } = provinceGuides;
     expect(ON.rules.examDay.text).toMatch(
