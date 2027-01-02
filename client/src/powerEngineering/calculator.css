@@ -1,0 +1,103 @@
+.pe-calc {
+  position: sticky;
+  bottom: 10px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: 6px;
+  margin-top: 1rem;
+  pointer-events: none;
+}
+.pe-calc > * {
+  pointer-events: auto;
+}
+.pe-tools .pe-calc > button {
+  background: #163c68;
+  color: white;
+  box-shadow: 0 4px 18px #0e2a4633;
+  border: 0;
+}
+.pe-calc > section {
+  position: fixed;
+  right: max(4vw, calc((100vw - 1032px) / 2));
+  bottom: 68px;
+  width: min(92vw, 368px);
+  max-height: calc(100dvh - 76px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: white;
+  border: 1px solid #b8c9df;
+  box-shadow: 0 8px 36px #0e2a462b;
+  padding: 12px;
+  border-radius: 16px;
+}
+.pe-tools .pe-calc button {
+  padding: 6px;
+  min-width: 0;
+  font-size: 16px;
+  min-height: 44px;
+}
+.pe-tools .pe-calc > button {
+  padding: 9px 15px;
+}
+.pe-calc .pe-row,
+.pe-calc .pe-grid {
+  display: grid;
+  gap: 5px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 5px 0;
+}
+.pe-calc .pe-row {
+  grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
+}
+.pe-tools .pe-calc label {
+  margin-top: 8px;
+}
+.pe-tools .pe-calc input {
+  padding: 6px 10px;
+  margin-top: 4px;
+  font-size: 18px;
+}
+.pe-tools .pe-calc output {
+  display: block;
+  min-height: 38px;
+  text-align: right;
+  font: 600 21px/1.36 var(--mono);
+  padding: 4px 0;
+  color: #0f4676;
+  overflow-wrap: anywhere;
+}
+.pe-tools .pe-calc .pe-grid button {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.pe-tools .pe-calc .pe-grid .pe-equals {
+  background: var(--pe-blue);
+  color: #fff;
+}
+.pe-calc .pe-grid button:last-child:not(.pe-equals),
+.pe-calc .pe-row button:not([aria-pressed="true"]) {
+  background: #eff5fc;
+}
+.pe-tools .pe-calc small {
+  display: block;
+  font-size: 14px;
+  margin-top: 8px;
+  color: var(--muted);
+}
+@media (max-width: 375px) {
+  .pe-tools .pe-calc .pe-row button {
+    font-size: 14px;
+    padding-inline: 2px;
+  }
+}
+
+.pe-calc .pe-readout {
+  position: sticky;
+  top: -12px;
+  background: white;
+  padding-top: 1px;
+  z-index: 1;
+  border-bottom: 1px solid var(--edge);
+}

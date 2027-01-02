@@ -1,0 +1,245 @@
+{
+  "asOf": "2027-01-02",
+  "scope": "Offline inventory. Stage 1 counts exclude the 40 pilot items in Stage 0. No publication or access grant.",
+  "stages": [
+    {
+      "stage": 0,
+      "status": "private-review",
+      "revision": "pilot",
+      "packageSha256": "cd177026c67231ef782684f939726bc987b678b5349a71d78c87fc7f9a3143ff",
+      "bytes": 38897,
+      "papers": {
+        "4A": {
+          "practice": 40,
+          "practiceSha256": "37d8bd7dff368ced63bb7ad1376f2dd2e735369e78753698744e00814c49459f",
+          "reserved": 0
+        }
+      }
+    },
+    {
+      "stage": 1,
+      "status": "private-review",
+      "revision": "illustration01",
+      "packageSha256": "b4bbe863196380cecb22daebde121cf4628c5b98ed9096275200ac314d361a05",
+      "bytes": 17277446,
+      "papers": {
+        "4A": {
+          "practice": 460,
+          "practiceSha256": "496cf58ddd153973c1d3879a45f5c7dea3969f53798ac1da3c1cbd5729a3e7bd",
+          "reserved": 300,
+          "reservedSha256": "582ef813db0f779861e9d21e651a497caee48b17ad20a039575e020f8bad3473",
+          "cards": 72,
+          "cardsSha256": "299cc60f90d61ad6f34c503a27b0869808ba4f2e98827eaa1246110cd05b8455"
+        },
+        "4B": {
+          "practice": 500,
+          "practiceSha256": "29e1a24cef4be19f5ad7be899deee51ac66882aa64e539d58ac946d54e39c047",
+          "reserved": 300,
+          "reservedSha256": "8d99f709f4b48adb3bec53f4da269f94b91c3b4789e948bd057f32d484771f0e",
+          "cards": 72,
+          "cardsSha256": "37491652ba7b0e4e93cb42c8fa7911a442fc997c47817041305bb02d33332683"
+        }
+      },
+      "additionalPracticeFromPilot": {
+        "4A": 40
+      }
+    },
+    {
+      "stage": 2,
+      "status": "private-review",
+      "revision": "sheets3",
+      "packageSha256": "c581640297da579aa7b45903a919befe96c5570ad3fd8538b45080eec1c36e92",
+      "bytes": 13105552,
+      "papers": {
+        "3A-1": {
+          "practice": 400,
+          "practiceSha256": "4998ffbabe346c18b708b4cda635925f25f91e87ce8fff1477cccf57c3e40fb1",
+          "reserved": 200,
+          "reservedSha256": "6df1fd878c4d3e51d80a6de1d22de17adf568d07ca211380b37138fa24bb08ed",
+          "cards": 28,
+          "cardsSha256": "8ea5b5accca4fbe3f3cfb455aecc2dcf64bb80bf3aab4c85b23448298380abc1"
+        },
+        "3A-2": {
+          "practice": 400,
+          "practiceSha256": "3c53b78dd9f7c7c4e1ec07126bcaa4c8fca120ab878b7e7deaa6ac250f3a4d85",
+          "reserved": 200,
+          "reservedSha256": "43a67220d51507d75087518ecd544dae204b83c840730a75b987f158afc0644a",
+          "cards": 49,
+          "cardsSha256": "6c081ecc37082b9aef4a288e7d4dc0415cb5cbfe1efb2ce4c0402e3c9659a712"
+        },
+        "3B-1": {
+          "practice": 400,
+          "practiceSha256": "303e3645ed48eed17f528dfcd3298404bde9dc55498092d75568ebf0820fe0ec",
+          "reserved": 200,
+          "reservedSha256": "ac6ef47a04a36b57fb9773dad3e530105c6cafea52c9397e8f51ce1450e0ebc2",
+          "cards": 39,
+          "cardsSha256": "78b3c0c2ecbb417c940af27b04b2f37e12bfe1ca3745f50e1912081de49f93bb"
+        },
+        "3B-2": {
+          "practice": 400,
+          "practiceSha256": "1ca9b5dfb9d326440242800d22f8e31936656a82e098a2d527c9fb058f240e0e",
+          "reserved": 200,
+          "reservedSha256": "b5f4bbe92da0d890ca6befe7663c8b846647b282265571adcc92d00a37ad4a03",
+          "cards": 44,
+          "cardsSha256": "162d2f3c35f0921b45021d3769325c9fc3e6feeeaf5e05872d88b4b3576b7c3e"
+        }
+      }
+    },
+    {
+      "stage": 3,
+      "status": "private-review",
+      "revision": "sheets5",
+      "packageSha256": "4711c1b929ca801ef6434a274964ed7ca1210c693d44f9562cb40f985fd16a7e",
+      "bytes": 3153376,
+      "papers": {
+        "5th": {
+          "practice": 400,
+          "practiceSha256": "414fc050b32951d2403c3d719201d081877845908e66b7829030ce29eb1c7ba6",
+          "reserved": 200,
+          "reservedSha256": "d982b5510bc00978eb38c9c2775f8406df8de54f66dae7a042b92e21e566318b",
+          "cards": 96,
+          "cardsSha256": "68ac76e27d3d8320fc1edcdf187bcc2eb5d1245a416f895c5bc60df8225c9e3f"
+        }
+      }
+    },
+    {
+      "stage": 4,
+      "status": "private-review",
+      "revision": "second29",
+      "packageSha256": "c9204643bcb664c9d5c92f668fe465028665bfdadf9efa44dfcf6bc2d8508a9f",
+      "bytes": 21545838,
+      "papers": {
+        "2A1": {
+          "practice": 228,
+          "practiceSha256": "a860525ac5c909477f99cf04283fcf372ac8dc48e2a2ced030327069950a81f7",
+          "reserved": 152,
+          "reservedSha256": "9599e7f1df0608e1038a8a036d1b1a8267bcbe6ce48b31233cbc22efd1452da1",
+          "cards": 25,
+          "cardsSha256": "4b60a99ef97167206da07e8042ae41a598263ec350decf320ffe39b3ab1d63d4"
+        },
+        "2A2": {
+          "practice": 300,
+          "practiceSha256": "d566db319146e68f5fa9841a792bc7272efdb0dae1b539223088528ca7be4f9f",
+          "reserved": 200,
+          "reservedSha256": "7d4e17546e66fe75cae7c9bc8a3b793c5fae24988f5ad1610df22cb5f307c770",
+          "cards": 21,
+          "cardsSha256": "5a7b000a3b349c023e7b6991d3c95019ba2f3964d8e6be0b8ea4432b315770a5"
+        },
+        "2A3": {
+          "practice": 300,
+          "practiceSha256": "e5b1b6efbb47c349be5ab54b7d6e025f0860083d9a23b4503b2e862651702069",
+          "reserved": 200,
+          "reservedSha256": "1b2df86f1a959735525149580e1e972b30682a6c46ca3639aeb2abf407e323c9",
+          "cards": 24,
+          "cardsSha256": "bd031f97c65042e9d0c4fd17566443864d77f002495ab1a991216c9999751e29"
+        },
+        "2B1": {
+          "practice": 298,
+          "practiceSha256": "6c3dd42dc7d69710ed2104fd8c4d4b490fb4384451c62d7a36aa4d60dc824085",
+          "reserved": 200,
+          "reservedSha256": "9162886fd91bfe1cb0c6bf1d1e5f5e12a47c52cccca10b5e77372a5ca5ee25a3",
+          "cards": 36,
+          "cardsSha256": "af6a88610622b67596b36b35650106bbe4b47519dd1991c8ee826005d94b9fd1"
+        },
+        "2B2": {
+          "practice": 300,
+          "practiceSha256": "99f4adf041ce1831233f8b419bd4d862acd12b24b9e29212ab3bfd9eaa370032",
+          "reserved": 200,
+          "reservedSha256": "a40158503f88de9e551adc8ab968b1ec7bc7a80b2471023219442f0ad3e57e47",
+          "cards": 32,
+          "cardsSha256": "1bee981e452d4173fd671226a15fd3cb191edcdc92f1348fee18c26fddf3b9c5"
+        },
+        "2B3": {
+          "practice": 300,
+          "practiceSha256": "35a8613a7bf94354c4fe5af97fe8b8b0e1c97f60fc90b04079506a3d484ea9b7",
+          "reserved": 200,
+          "reservedSha256": "f303fa1cc1965f5dc9e0e63faa2e74c58d0945a69a474bb5a6822f916c482063",
+          "cards": 25,
+          "cardsSha256": "632dc0d6ddd6102cdea8aa2eb5d9aec405659b5e1b62efa4839064ad42d809f7"
+        }
+      }
+    },
+    {
+      "stage": 5,
+      "status": "private-review",
+      "revision": "first25",
+      "packageSha256": "1b34b96c7547131371270ff1255962a87f48a34ba18fe3595a740552265ec7ca",
+      "bytes": 7055031,
+      "papers": {
+        "1B3": {
+          "practice": 300,
+          "practiceSha256": "9bda3a992e434314d806ad8fd07d9d3c7e1b91603f6ea22d2ac21deadb280a90",
+          "reserved": 200,
+          "reservedSha256": "6eae7702648ddb0a0c69488fceffe25cfc86fe6f24f0c37196513c7402cd1d83",
+          "cards": 11,
+          "cardsSha256": "35d00439d1480965e7b5f8a853fa21f798a7ba1380a4fa8cb504f158998fcbaa"
+        },
+        "1B4": {
+          "practice": 300,
+          "practiceSha256": "7aa9d35f05d149bb6dca63ba2fbe8503abbd6bc070b3be9b9caa0804ff931536",
+          "reserved": 200,
+          "reservedSha256": "b79ba489c8ecc82017bb7238e7289e6e8fadbf90bcc80ba7d14810db30d26200",
+          "cards": 15,
+          "cardsSha256": "5595e5b9e3f0a4c48e2a0d3270e3d8a8e929efdbc1a990feab65149eb85e5c15"
+        }
+      }
+    },
+    {
+      "stage": 6,
+      "status": "private-review",
+      "revision": "records6",
+      "packageSha256": "3a83df6f19f74591f98877dfc179dc2096316dcb3652fa4843147b8f81544c9c",
+      "bytes": 10658623,
+      "papers": {
+        "1A1": {
+          "practice": 19,
+          "practiceSha256": "90674cc2eb345f08217b65be6c4c134ed51b0cded265a2bbfc879cae1ce99ade",
+          "reserved": 21,
+          "reservedSha256": "9983cb5e70eb1cee7b4e6304368aa4f7af6bd541838fb35766803ecb29c66c75",
+          "cards": 9,
+          "cardsSha256": "a3a5ab71aeddff092ac09fac45734ab2408f04800706921a51de76030aa80c47"
+        },
+        "1A2": {
+          "practice": 19,
+          "practiceSha256": "ce5d1d82bcfeb8224fdecc8579192d8aaa222431495ef1abca8d1d8663a41737",
+          "reserved": 21,
+          "reservedSha256": "3c3d2d716def00a0c690a6efef1762a86380e85c28fd1aec30ac2789ab28eb6c",
+          "cards": 11,
+          "cardsSha256": "118863a82e85607bf60bc9ad6b7ee0bacb672cd9d0d70af46617820687784962"
+        },
+        "1A3": {
+          "practice": 19,
+          "practiceSha256": "1fef4290d894c8ed5079ee8298686f68cfd65c9c51a3e68522951e5701d580cf",
+          "reserved": 21,
+          "reservedSha256": "f82df1d04a625414bba6181183cd56a0fc029759f9d33a7f3466770ce5e50a33",
+          "cards": 12,
+          "cardsSha256": "9ab3019222f66dfdbf0fc1a34fec5cf971f85c4f35c5f4af5b187d2207aac635"
+        },
+        "1A4": {
+          "practice": 19,
+          "practiceSha256": "46ec8ccc350e4511a1a17e49228c3da4bdab60d562dbddadcf5180517812ab74",
+          "reserved": 21,
+          "reservedSha256": "22ca608fb906511c5cf02eb60834d3565c3f0a85c7d613cc622f6090f5293931",
+          "cards": 6,
+          "cardsSha256": "8319c1ccfc72142cf482703fb4370dc88dc20d7ee94da1402d269d944731be84"
+        },
+        "1B1": {
+          "practice": 11,
+          "practiceSha256": "6e2b94fe48fc0fc1fbbca1ec3460c368565353d1bade1057069b6d62bcb629af",
+          "reserved": 12,
+          "reservedSha256": "10cc08ff9f512197cc20bf3d9ac2ef160ce16373c2f1e1877c62ec074f90df5f",
+          "cards": 8,
+          "cardsSha256": "b0d3cecafebc322bf7e9f9efd27eb3444cf9ca27891e5825456a4f4ec6a80bd7"
+        },
+        "1B2": {
+          "practice": 19,
+          "practiceSha256": "24c17c27f5aef2b46d7c60a02077f8836376b15bb546fb84c9fb5a74baed71ac",
+          "reserved": 21,
+          "reservedSha256": "b0bb0057270e7ed16142649b5c750da83b4dc0dc0ef8b956fa6df3f4fcc6f8d1",
+          "cards": 9,
+          "cardsSha256": "c090ff9e5529921181e67c7f9cc354f01c35b4781c5266616ebf518ded7f0ea2"
+        }
+      }
+    }
+  ]
+}

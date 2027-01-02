@@ -1,0 +1,137 @@
+.pe-feedback {
+  --pe-hit: #087663;
+  --pe-miss: #c26514;
+  --pe-blank: #b5c3d7;
+  overflow-wrap: anywhere;
+}
+.pe-outcome-head {
+  margin: 20px 0;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr 1fr;
+}
+.pe-summary {
+  display: grid;
+  align-content: center;
+  gap: 16px;
+}
+.pe-summary > div:first-child,
+.pe-summary p,
+.pe-summary p span,
+.pe-feedback .pe-next small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pe-summary > div:first-child,
+.pe-summary p {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.pe-summary b {
+  font:
+    800 clamp(39px, 6vw, 54px)/1.1 Manrope,
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.pe-summary > div:first-child span,
+.pe-summary p {
+  color: #40536a;
+  font-size: 16px;
+}
+.pe-summary p span:before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.pe-outcomes {
+  display: flex;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.pe-summary .pe-outcomes {
+  height: 16px;
+}
+.pe-outcomes span:first-child,
+.pe-summary p span:first-child:before {
+  background: var(--pe-hit);
+}
+.pe-outcomes span:nth-child(2),
+.pe-summary p span:nth-child(2):before {
+  background: var(--pe-miss);
+}
+.pe-outcomes span:last-child,
+.pe-summary p span:last-child:before {
+  background: var(--pe-blank);
+}
+.pe-feedback .pe-next {
+  background: #e8f1ff;
+  border-color: #c6daf7;
+}
+.pe-feedback .pe-next small {
+  font-weight: 700;
+  color: #154e98;
+}
+.pe-feedback .pe-next h3 {
+  margin: 10px 0 4px;
+}
+.pe-next p:last-child {
+  margin-top: 12px;
+}
+.pe-feedback .pe-next button {
+  margin-top: 14px;
+  background: var(--pe-blue);
+  border-color: transparent;
+  color: white;
+}
+.pe-feedback .pe-next button:hover {
+  background: #103f85;
+}
+.pe-breakdown h4 {
+  background: #edf3fa;
+  padding: 10px 12px;
+  margin: 18px 0 0;
+  border-radius: 6px;
+}
+.pe-breakdown ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pe-breakdown li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22% 196px;
+  align-items: center;
+  gap: 26px;
+  padding: 15px 0;
+  border-top: 1px solid var(--edge);
+}
+.pe-breakdown li > span {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 16px;
+  color: #40536a;
+}
+@media (max-width: 850px) {
+  .pe-outcome-head {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .pe-breakdown li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .pe-breakdown li > span {
+    text-align: left;
+  }
+  .pe-breakdown li .pe-outcomes {
+    height: 6px;
+    order: 3;
+  }
+  .pe-next button {
+    width: 100%;
+  }
+}
