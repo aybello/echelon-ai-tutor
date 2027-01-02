@@ -162,15 +162,15 @@
     {
       "stage": 5,
       "status": "private-review",
-      "revision": "first15",
-      "packageSha256": "6e284b46fba436e285d4df9f781e298df0674f3a65b7858e180e623dc31093ca",
-      "bytes": 5830912,
+      "revision": "first16",
+      "packageSha256": "d71bf34fe1699968f061dc177f9c5a24958fbf0a6d0d7c2268824583dc290178",
+      "bytes": 5913564,
       "papers": {
         "1B3": {
           "practice": 233,
           "practiceSha256": "548b6b0b068d78e89e8df75a730acaf8e74ffe1810f40e4eaa8ca8d5403e73b0",
-          "reserved": 151,
-          "reservedSha256": "6640bc16352e2c4dfe2e518f600442c782b744700ed32449543a6cdff3bc9cfe",
+          "reserved": 157,
+          "reservedSha256": "21e4189324d8566c5da66a1f58b98b91a8ca7ec7251626af1d80eb711867c7e1",
           "cards": 11,
           "cardsSha256": "35d00439d1480965e7b5f8a853fa21f798a7ba1380a4fa8cb504f158998fcbaa"
         },
@@ -187,9 +187,9 @@
     {
       "stage": 6,
       "status": "private-review",
-      "revision": "sheets6",
-      "packageSha256": "1b9995a1dac71308441ee1f0cec837dd07d7b8db2b96098bcfb1ee7bacb9bedb",
-      "bytes": 9985655,
+      "revision": "tech6",
+      "packageSha256": "b712c798c99ce1317901deb55387681bf11e5ab95ae1fe2152c1bb84fae56931",
+      "bytes": 10039634,
       "papers": {
         "1A1": {
           "practice": 19,
@@ -230,10 +230,10 @@
           "cardsSha256": "b0d3cecafebc322bf7e9f9efd27eb3444cf9ca27891e5825456a4f4ec6a80bd7"
         },
         "1B2": {
-          "practice": 10,
-          "practiceSha256": "eaf0302141ed9f39e9ebf34cfda0aa65fd252990e82e2e32b702bb15e6ac80ab",
-          "reserved": 10,
-          "reservedSha256": "ae9edb62db7624320a63d4e2a4f1f88f48291fd40008fc2f15f6d98bf1e288d8",
+          "practice": 11,
+          "practiceSha256": "943d64fcaabe6d7cff889d5af34ca1d68f325e0096c87a12c639de96e92d7386",
+          "reserved": 13,
+          "reservedSha256": "a0a498d88d7a16e21e43f0b707469d07b3573b8c7fbbffd6aa0e0cae1b7f1736",
           "cards": 9,
           "cardsSha256": "c090ff9e5529921181e67c7f9cc354f01c35b4781c5266616ebf518ded7f0ea2"
         }
