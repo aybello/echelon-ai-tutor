@@ -16,7 +16,7 @@ const editions = {
     printed: "2024-11",
     source: "https://www.sopeec.org/syllabus/second-class/",
     manifest:
-      "a732fbf53cacdaac83d35c09837119308de7e6db3f892ecf4d318ffd19366555",
+      "4c7d2c4c171fa1009ab0f4696c717e624d452f77756a27761e2e4b9b33f2d05f",
   },
   3: {
     printed: "2022-11",
