@@ -162,23 +162,23 @@
     {
       "stage": 5,
       "status": "private-review",
-      "revision": "first18",
-      "packageSha256": "5ca185fdaf0a2fea7dac2a459ca91db050f1549709489100a3d1b59d573532b6",
-      "bytes": 6117554,
+      "revision": "first21",
+      "packageSha256": "350fd0205d88f602303e4464b19643addc56ed909237bdc397dc718303c41003",
+      "bytes": 6501969,
       "papers": {
         "1B3": {
-          "practice": 239,
-          "practiceSha256": "94a8dcfc208bcac928f5a84f3be941c26d6d1843480dd55dc9c4d2e8d79db3e5",
-          "reserved": 157,
-          "reservedSha256": "21e4189324d8566c5da66a1f58b98b91a8ca7ec7251626af1d80eb711867c7e1",
+          "practice": 274,
+          "practiceSha256": "9fa5069401f6dddd080a6f9bc58c8a6915ffad499f7a750e128e974f7c2de88c",
+          "reserved": 175,
+          "reservedSha256": "d7a7bdf0f50979f8c2da4bd1db0ec089fe6e6d277bb8bd7f25813d5161adc030",
           "cards": 11,
           "cardsSha256": "35d00439d1480965e7b5f8a853fa21f798a7ba1380a4fa8cb504f158998fcbaa"
         },
         "1B4": {
-          "practice": 288,
-          "practiceSha256": "7b0e13353ca0c3a8787ebd42e67e1e5d3e7b921f2187c0b8561cf21b1f744a23",
-          "reserved": 189,
-          "reservedSha256": "77d48d8907b4c2dddbef146c63a6ca07e72aa0bfa5ca6fa3df11117effefba0c",
+          "practice": 300,
+          "practiceSha256": "7aa9d35f05d149bb6dca63ba2fbe8503abbd6bc070b3be9b9caa0804ff931536",
+          "reserved": 200,
+          "reservedSha256": "b79ba489c8ecc82017bb7238e7289e6e8fadbf90bcc80ba7d14810db30d26200",
           "cards": 15,
           "cardsSha256": "5595e5b9e3f0a4c48e2a0d3270e3d8a8e929efdbc1a990feab65149eb85e5c15"
         }
@@ -187,9 +187,9 @@
     {
       "stage": 6,
       "status": "private-review",
-      "revision": "basin6",
-      "packageSha256": "fc359af15267ad2d9f73edf6c5d74077426b3785f0e169c265b39a333060d0d1",
-      "bytes": 10107604,
+      "revision": "criteria6",
+      "packageSha256": "36369a7f4a1821af0ba692297c055b9423c6d6e0892855c575a9fca283247093",
+      "bytes": 10127771,
       "papers": {
         "1A1": {
           "practice": 19,
@@ -230,10 +230,10 @@
           "cardsSha256": "b0d3cecafebc322bf7e9f9efd27eb3444cf9ca27891e5825456a4f4ec6a80bd7"
         },
         "1B2": {
-          "practice": 15,
-          "practiceSha256": "0111e7f53c8f18c920228062848b6dbc3875609771de5c47b2d34f5f9b29bdd7",
-          "reserved": 14,
-          "reservedSha256": "6f836cb415ddec6b52fc08b7fe86ac2e984bee1fef6630eda808e03eea452697",
+          "practice": 16,
+          "practiceSha256": "6012df407d66b07cbdca20a1caf7510754f5f6436155f04ef37da7fc5cbf8353",
+          "reserved": 15,
+          "reservedSha256": "31b4bd55bc23424e4bc9b1fa816ddb67b0d1307b8a9b65e984fa2854c065790e",
           "cards": 9,
           "cardsSha256": "c090ff9e5529921181e67c7f9cc354f01c35b4781c5266616ebf518ded7f0ea2"
         }
