@@ -10,7 +10,7 @@ const editions = {
     source:
       "https://www.sopeec.org/media/4wgp4xhy/syllabus1stclassrevised2014.pdf",
     manifest:
-      "3165b9fc2dc5a4c74bbc531d423f671016c6f57e63b9c056275738f29e009f4b",
+      "2551609712f83864ebaeba1ad35bb15ec3f7cb17dc37a57063d2b643b8749458",
   },
   2: {
     printed: "2024-11",

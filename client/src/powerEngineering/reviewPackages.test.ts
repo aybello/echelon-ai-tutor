@@ -59,8 +59,8 @@ it("records only counts and hashes and keeps the pilot separate from Stage 1", (
   expect(covered.get("1B1/reserved")).toBe(12);
   expect(covered.get("2A1/practice")).toBe(228);
   expect(covered.get("2A1/reserved")).toBe(152);
-  expect(covered.get("1B3/practice")).toBe(295);
-  expect(covered.get("1B3/reserved")).toBe(185);
-  expect(items).toBe(8681);
+  expect(covered.get("1B3/practice")).toBe(300);
+  expect(covered.get("1B3/reserved")).toBe(200);
+  expect(items).toBe(8701);
   expect(cards).toBe(644);
 });
