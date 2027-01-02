@@ -14,12 +14,15 @@ export interface PricingTradeChoice {
   opensCourse?: boolean;
 }
 
-/** Visitors pick a trade, then see only its passes. With one trade on sale there is nothing to choose. */
+/**
+ * Visitors pick a trade, then see only its passes. With one trade on sale there is nothing to choose,
+ * unless an old link opened a trade that is no longer sold. Then the other trade is the way out.
+ */
 export default function PricingTrades({ choices, current, onChoose }: {
   choices: readonly PricingTradeChoice[]; current: TradeId; onChoose?: (choice: PricingTradeChoice) => void;
 }) {
   const t = useT();
-  if (choices.length < 2) return null;
+  if (choices.every(choice => choice.trade.id === current)) return null;
   return (
     <nav className="pricing-trades" aria-label={t("Choose your trade", "Choisissez votre métier")}>
       <ul>

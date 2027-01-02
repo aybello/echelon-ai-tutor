@@ -422,6 +422,9 @@ describe("price list shown as soon as the page opens", () => {
     const closed = render();
     expect(priceList(closed)).toContain("No course is currently open for purchase");
     expect(priceList(closed)).not.toContain("Class 1 Water");
+    // The passes still on sale stay one tap away.
+    expect(tradeLink(closed, "Water &amp; wastewater")).toContain('href="/pricing?province=ON"');
+    expect(tradeLink(closed, "Electrician")).toBe("");
     setSearch("country=US&state=TX");
     expect(trades(render())).toBe("");
     // While the live check loads, the catalogue prices still show.
