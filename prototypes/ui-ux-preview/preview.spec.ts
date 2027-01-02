@@ -940,7 +940,7 @@ test("downloaded HTML works offline with the same styled screens", async ({page,
   test.skip(!process.env.UI_PREVIEW_HTML, "Build the single-file review artifact first.");
   await context.setOffline(true);
   await page.goto(pathToFileURL(process.env.UI_PREVIEW_HTML!).href);
-  await expect(page.getByRole("heading", {name:"What’s your trade?"})).toBeVisible();
+  await expect(page.getByRole("heading", {name:"Find your course"})).toBeVisible();
   await page.getByRole("button", {name:"Manager dashboard",exact:true}).click();
   await expect(page.getByRole("heading", {name:"Your operators"})).toBeVisible();
   await openManagerReport(page);
