@@ -1,3 +1,5 @@
+import { courseEmail, courseEmailTagline } from './courseEmail';
+import { SITE_ORIGINS } from '../shared/sitePolicy';
 import { describe, it, vi, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -89,7 +91,7 @@ describe('approved app email design: actual source senders with mocked SMTP', ()
     }
     const designPath=path.resolve('server/emailDesign.ts');
     const design=fs.existsSync(designPath)?new Function('exports',ts.transpileModule(fs.readFileSync(designPath,'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText+';return exports;')({}):{};
-    const dependencies={...design,nodemailer,tradeForCourse,ENV:{smtpHost:'smtp.example.invalid',smtpPort:'587',smtpUser:'sender@example.invalid',smtpPass:'SYNTHETIC_NOT_A_PASSWORD'},createTransporter:(nodemailer as any).createTransport};
+    const dependencies={...design,nodemailer,tradeForCourse,courseEmail,courseEmailTagline,SITE_ORIGINS,ENV:{smtpHost:'smtp.example.invalid',smtpPort:'587',smtpUser:'sender@example.invalid',smtpPass:'SYNTHETIC_NOT_A_PASSWORD'},createTransporter:(nodemailer as any).createTransport};
     const dashboard=await privateFunction('server/routers/dashboardAuthRouter.ts','sendOtpEmail',dependencies);
     await run('dashboard-otp',()=>dashboard(inbox,'123456'));
     const exam=await privateFunction('server/jobs/examReminders.ts','getReminderHtml',dependencies);
