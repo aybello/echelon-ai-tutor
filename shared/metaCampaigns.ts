@@ -11,6 +11,7 @@ export const metaMarkets = [
   { id: "vancouver", name: "Metro Vancouver" },
   { id: "toronto-peel", name: "Toronto / Peel" },
   { id: "ottawa", name: "Ottawa" },
+  { id: "ca-electricians", name: "Electricians, all of Canada" },
 ] as const;
 
 type CanadianMarketId = typeof metaMarkets[number]["id"];
@@ -25,35 +26,55 @@ const metaAds = {
   "peel-booth": ["toronto-peel", gta, "ge_booth_feed"],
   "toronto-highland": ["toronto-peel", gta, "highland_creek_feed"],
   "ottawa-class2": ["ottawa", "ottawa_wwt2", "ropec_class2"],
+  "ca-electricians": ["ca-electricians", "ca_electricians", "electrician_practice"],
 } as const satisfies Record<string, readonly [CanadianMarketId, string, string]>;
+
+/** Where each trade's ads may land. An electrician ad on a water page, or the reverse, was built wrong. */
+const operatorPages: readonly string[] = ["/", "/class2-ww"];
+const canadianElectricianPages: readonly string[] = ["/courses/electrician-309a", "/electrician-309a"];
+const texasElectricianPages: readonly string[] = ["/courses/tx-journeyman-electrician", "/us/texas-electrician"];
 
 // These are reserved reporting labels. A state page may exist before any
 // individual course is offered for sale. This list never controls availability.
-type USMarketId = "US" | `US-${USStateCode}`;
-type USAd = `us-${Lowercase<USStateCode> | "national"}-operators`;
-const usAds = [
-  { id: "US", name: "Nationwide", path: "/", key: "national" },
-  ...US_STATE_NAMES.map(state => ({
-    id: `US-${state.code}` as const, name: state.name,
-    path: "/us/states/" + state.slug, key: state.code.toLowerCase(),
-  })),
-].map(({ id, name, path, key }) => ({
-  id: id as USMarketId, name, path, code: `us-${key}-operators` as USAd,
-  campaign: `us_${key}_operators`,
-}));
-const usCreative = "operator_practice";
+type USMarketId = "US" | `US-${USStateCode}` | "US-TX-electricians";
+type USAd = `us-${Lowercase<USStateCode> | "national"}-operators` | "us-tx-electricians";
+interface USAdEntry {
+  id: USMarketId; name: string; code: USAd; campaign: string; creative: string;
+  /** The first page is the one in the generated link. */
+  pages: readonly string[]; state?: USStateCode;
+}
+const usAds: readonly USAdEntry[] = [
+  // The US home page also has a /us alias.
+  { id: "US", name: "Nationwide", code: "us-national-operators", campaign: "us_national_operators",
+    creative: "operator_practice", pages: ["/", "/us"] },
+  { id: "US-TX-electricians", name: "Texas electricians", code: "us-tx-electricians", campaign: "us_tx_electricians",
+    creative: "electrician_practice", pages: texasElectricianPages, state: "TX" },
+  ...US_STATE_NAMES.map((state): USAdEntry => {
+    const key = state.code.toLowerCase() as Lowercase<USStateCode>;
+    return { id: `US-${state.code}`, name: state.name, code: `us-${key}-operators`, campaign: `us_${key}_operators`,
+      creative: "operator_practice", pages: ["/us/states/" + state.slug], state: state.code };
+  }),
+];
 export const usMetaMarkets = usAds.map(({ id, name }) => ({ id, name }));
 
 /** Generate the same tags the landing tracker recognizes. Never accept a custom URL. */
-export function usMetaLink(id: string) {
-  const ad = usAds.find(entry => entry.id === id);
-  if (!ad) return;
-  const url = new URL(ad.path, SITE_ORIGINS.US);
+function taggedLink(origin: string, page: string, campaign: string, creative: string) {
+  const url = new URL(page, origin);
   url.search = new URLSearchParams({
-    utm_source: "meta", utm_medium: "paid_social",
-    utm_campaign: ad.campaign, utm_content: usCreative,
+    utm_source: "meta", utm_medium: "paid_social", utm_campaign: campaign, utm_content: creative,
   }).toString();
   return url.href;
+}
+export function usMetaLink(id: string) {
+  const ad = usAds.find(entry => entry.id === id);
+  return ad && taggedLink(SITE_ORIGINS.US, ad.pages[0], ad.campaign, ad.creative);
+}
+/** Canadian operator ads already run with their own saved links. Only newer ads are prepared here. */
+export const canadianMetaLinks = metaMarkets.filter(market => market.id === "ca-electricians");
+export function canadianMetaLink(id: string) {
+  if (!canadianMetaLinks.some(market => market.id === id)) return;
+  const [, campaign, creative] = metaAds["ca-electricians"];
+  return taggedLink(SITE_ORIGINS.CA, canadianElectricianPages[0], campaign, creative);
 }
 
 type CanadianAd = keyof typeof metaAds;
@@ -94,7 +115,8 @@ export function matchMetaAd(params: URLSearchParams): MetaAd | undefined {
     ["gclid", "gbraid", "wbraid"].some(key => params.has(key))) return;
   const campaign = single("utm_campaign");
   const creative = single("utm_content");
-  if (creative === usCreative) return usAds.find(ad => ad.campaign === campaign)?.code;
+  const us = usAds.find(ad => ad.campaign === campaign && ad.creative === creative);
+  if (us) return us.code;
   return (Object.keys(metaAds) as CanadianAd[]).find(id =>
     metaAds[id][1] === campaign && metaAds[id][2] === creative);
 }
@@ -104,13 +126,12 @@ export function matchMetaAd(params: URLSearchParams): MetaAd | undefined {
 export function metaAdEntry(params: URLSearchParams, path: string, market: Market) {
   const ad = metaAdInMarket(matchMetaAd(params), market);
   if (!ad) return;
-  if (market === "CA") return path === "/" || path === "/class2-ww" ? ad : undefined;
+  if (market === "CA") return (ad === "ca-electricians" ? canadianElectricianPages : operatorPages).includes(path) ? ad : undefined;
   const target = usAds.find(item => item.code === ad);
-  // The US home page also has a /us alias. Generate its canonical root link.
-  if (!target || (target.path !== path && !(target.id === "US" && path === "/us"))) return;
+  if (!target?.pages.includes(path)) return;
   if (params.has("province") || params.getAll("country").some(country => country !== "US") ||
     params.getAll("country").length > 1 || params.getAll("state").length > 1) return;
   const state = params.get("state");
-  if (state !== null && target.id !== "US-" + state.toUpperCase()) return;
+  if (state !== null && target.state !== state.toUpperCase()) return;
   return ad;
 }

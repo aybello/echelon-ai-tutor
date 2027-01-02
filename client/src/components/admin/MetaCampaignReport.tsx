@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { usMetaLink, usMetaMarkets } from "@shared/metaCampaigns";
+import { canadianMetaLink, canadianMetaLinks, usMetaLink, usMetaMarkets } from "@shared/metaCampaigns";
 import type { readFounderReport } from "../../../../server/founderMetrics";
 import "./MetaCampaignReport.css";
 
@@ -21,20 +21,22 @@ const counts = [
   ["newCustomers", "New buyers"],
 ] as const;
 
-function USCampaignLink() {
-  const [target, setTarget] = useState("US");
-  const link = usMetaLink(target);
+function CampaignLink({ us }: { us: boolean }) {
+  const targets = us ? usMetaMarkets : canadianMetaLinks;
+  const country = us ? "US" : "Canadian";
+  const [target, setTarget] = useState<string>(targets[0].id);
+  const link = us ? usMetaLink(target) : canadianMetaLink(target);
   const instructions = useId();
   return <details className="meta-link-builder">
-    <summary>Prepare a US ad link</summary>
+    <summary>Prepare a {country} ad link</summary>
     <p id={instructions}>Choose the target market, then select and copy the link. Check course availability before running an ad.</p>
     <div>
       <label>Target market
         <select value={target} onChange={event => setTarget(event.currentTarget.value)}>
-          {usMetaMarkets.map(market => <option key={market.id} value={market.id}>{market.name}</option>)}
+          {targets.map(market => <option key={market.id} value={market.id}>{market.name}</option>)}
         </select>
       </label>
-      {link ? <label>Tagged US link
+      {link ? <label>Tagged {country} link
         <textarea readOnly value={link} rows={3} spellCheck={false} aria-describedby={instructions}
           onFocus={event => event.currentTarget.select()} onClick={event => event.currentTarget.select()} />
       </label> : <p role="alert">Select a supported market to generate a link.</p>}
@@ -48,11 +50,9 @@ export function MetaCampaignReport(props: Props) {
   const us = currency === "usd";
   return <section className="meta-markets">
     <h2 id={heading}>Meta ads by {us ? "US" : "Canadian"} market</h2>
-    {us && <>
-      {markets.length === 0 && <p>No tagged US activity for {days[0]} through {days.at(-1)} UTC.
-        Markets appear here once they have recorded activity.</p>}
-      <USCampaignLink />
-    </>}
+    {us && markets.length === 0 && <p>No tagged US activity for {days[0]} through {days.at(-1)} UTC.
+      Markets appear here once they have recorded activity.</p>}
+    <CampaignLink key={currency} us={us} />
     {markets.length > 0 && <MarketComparison key={currency + days.join(",")} {...props} heading={heading} />}
   </section>;
 }

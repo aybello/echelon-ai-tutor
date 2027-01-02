@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { matchMetaAd, metaAdCountry, metaAdMarket, usMetaLink, usMetaMarkets } from "../../../shared/metaCampaigns";
+import { canadianMetaLink, canadianMetaLinks, matchMetaAd, metaAdCountry, metaAdMarket, usMetaLink, usMetaMarkets } from "../../../shared/metaCampaigns";
 import { US_STATE_NAMES } from "../../../shared/usStateNames";
 import { getStateBySlug } from "../../../shared/usExamRouting";
+import { getCourseByKey } from "../../../shared/courseRegistry";
 import { getMarketingAttribution, paidCheckoutContext } from "./marketingAnalytics";
 
 const tags = [
@@ -147,9 +148,9 @@ function openUS(target: string) {
 }
 
 describe("US state and nationwide operator links", () => {
-  it("provides exactly one link for every state and one for nationwide ads", () => {
+  it("provides one link for every state, one for nationwide ads and one for Texas electricians", () => {
     const targets = new Set(usMetaMarkets.map(market => usMetaLink(market.id)));
-    expect(targets.size).toBe(51);
+    expect(targets.size).toBe(52);
     expect(targets.has(undefined)).toBe(false);
     for (const key of ["CA", "US-XX", "US-__proto__", "https://elsewhere.example.test"]) {
       expect(usMetaLink(key)).toBeUndefined();
@@ -222,6 +223,64 @@ describe("US state and nationwide operator links", () => {
     location.search = tx.search;
     expect(getMarketingAttribution().metaAd).toBe("us-tx-operators");
     Object.assign(location, { origin: "https://echeloninstitute.ca", pathname: "/pricing", search: "" });
+    expect(getMarketingAttribution().metaAd).toBeUndefined();
+  });
+});
+
+describe("electrician ads in both countries", () => {
+  const ads = [
+    { market: "ca-electricians", country: "CA", link: canadianMetaLink("ca-electricians")!, course: "electrician-309a", checkout: "/pricing", search: "?product=electrician-309a&province=BC" },
+    { market: "US-TX-electricians", country: "US", link: usMetaLink("US-TX-electricians")!, course: "tx-journeyman-electrician", checkout: "/courses/tx-journeyman-electrician", search: "" },
+  ] as const;
+  function arrive(link: string, pathname?: string) {
+    const url = new URL(link);
+    const browser = setup(url.search);
+    Object.assign(browser.location, { origin: url.origin, pathname: pathname ?? url.pathname });
+    return browser;
+  }
+
+  it("offers the exact links to put in the ads", () => {
+    expect(ads.map(ad => ad.link)).toEqual([
+      "https://echeloninstitute.ca/courses/electrician-309a?utm_source=meta&utm_medium=paid_social&utm_campaign=ca_electricians&utm_content=electrician_practice",
+      "https://echelonpass.com/courses/tx-journeyman-electrician?utm_source=meta&utm_medium=paid_social&utm_campaign=us_tx_electricians&utm_content=electrician_practice",
+    ]);
+    expect(canadianMetaLinks.map(market => market.id)).toEqual(["ca-electricians"]);
+    expect(canadianMetaLink("calgary")).toBeUndefined();
+  });
+
+  it.each(ads)("credits $market from the course page or its free questions, through to checkout", ad => {
+    for (const path of [`/courses/${ad.course}`, getCourseByKey(ad.course)!.quizPath]) {
+      const { location } = arrive(ad.link, path);
+      const arrival = getMarketingAttribution();
+      expect(arrival.channel, path).toBe("meta");
+      expect(metaAdMarket(arrival.metaAd)).toBe(ad.market);
+      expect(metaAdCountry(arrival.metaAd)).toBe(ad.country);
+      Object.assign(location, { pathname: ad.checkout, search: ad.search });
+      expect(paidCheckoutContext()).toMatchObject({ analyticsContext: { channel: "meta", market: ad.country, metaAd: arrival.metaAd } });
+    }
+  });
+
+  it.each(ads)("never counts $market from a water page, the other country or another state", ad => {
+    for (const path of ["/", "/class2-ww", "/us", "/us/states/texas", "/pricing"]) {
+      arrive(ad.link, path);
+      expect(getMarketingAttribution().metaAd, path).toBeUndefined();
+    }
+    const other = arrive(ad.link);
+    other.location.origin = ad.country === "CA" ? "https://echelonpass.com" : "https://echeloninstitute.ca";
+    expect(getMarketingAttribution().metaAd).toBeUndefined();
+    if (ad.country === "US") {
+      arrive(ad.link + "&state=TX");
+      expect(getMarketingAttribution().metaAd).toBe("us-tx-electricians");
+      arrive(ad.link + "&state=OK");
+      expect(getMarketingAttribution().metaAd).toBeUndefined();
+    }
+  });
+
+  it("keeps water ads off the electrician pages", () => {
+    arrive(usMetaLink("US-TX")!, "/courses/tx-journeyman-electrician");
+    expect(getMarketingAttribution().metaAd).toBeUndefined();
+    const { location } = setup(link(tags[0][1], tags[0][2]));
+    location.pathname = "/courses/electrician-309a";
     expect(getMarketingAttribution().metaAd).toBeUndefined();
   });
 });

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { metaAdEntry, metaMarkets, usMetaLink, usMetaMarkets } from "../shared/metaCampaigns";
+import { canadianMetaLink, metaAdEntry, metaMarkets, usMetaLink, usMetaMarkets } from "../shared/metaCampaigns";
 import { paidChannel } from "../shared/marketingDimensions";
 import { hashAnalyticsAnonymousId, hashAnalyticsEmail } from "./analytics";
 import { founderSales, reportingWindow } from "./founderMetrics";
@@ -54,6 +54,8 @@ it.each([
   ["CA", "https://echeloninstitute.ca/class2-ww?utm_source=meta&utm_medium=paid_social&utm_campaign=ottawa_wwt2&utm_content=ropec_class2", "ottawa"],
   ["US", usMetaLink("US-NC")!, "US-NC"],
   ["US", usMetaLink("US")!, "US"],
+  ["CA", canadianMetaLink("ca-electricians")!, "ca-electricians"],
+  ["US", usMetaLink("US-TX-electricians")!, "US-TX-electricians"],
 ] as const)("credits one order from a reviewed %s link with and without completion events (%s)", (market, href, target) => {
   const url = new URL(href);
   url.searchParams.set("fbclid", "discard-this");
@@ -122,6 +124,7 @@ describe("Canadian Meta campaign markets", () => {
       { ...metaMarkets[1], ...zero, visitors: 1 },
       { ...metaMarkets[2], ...zero, visitors: 2, practiceStarts: 1, signups: 1 },
       { ...metaMarkets[3], ...zero, practiceStarts: 1 },
+      { ...metaMarkets[4], ...zero },
     ]);
     expect(JSON.stringify(result)).not.toMatch(/@|[a-f0-9]{64}|metaAd|emailHash|anonymousHash|toronto-humber/);
   });
@@ -215,6 +218,22 @@ describe("US Meta campaign markets", () => {
     const result = report([], [order(1, saved), usOrder(2, us), usOrder(3, saved), usOrder(4, { ...us, receiptSite: "CA" })]);
     expect(result.metaMarkets[0]).toMatchObject({ orders: 1, revenueCents: 4900 });
     expect(result.usMetaMarkets).toEqual([{ id: "US-NC", name: "North Carolina", ...zero, orders: 1, revenueCents: 4900 }]);
+  });
+
+  it("credits electrician ads to their own row in each country, apart from water ads in the same place", () => {
+    const texas = usOrder(2, { ...saved, utmCampaign: "ei.meta.v1:us-tx-electricians", productKey: "tx-journeyman-electrician", amountCAD: 9900, receiptState: "TX" });
+    const canada = order(1, { ...saved, utmCampaign: "ei.meta.v1:ca-electricians", productKey: "electrician-309a", amountCAD: 9900 });
+    const result = report([
+      activity("meta_landing", "us-tx-electricians", "US"), activity("meta_landing", "us-tx-operators", "US"),
+      activity("meta_practice_started", "ca-electricians", "CA"),
+    ], [canada, texas]);
+    expect(result.usMetaMarkets).toEqual([
+      { id: "US-TX-electricians", name: "Texas electricians", ...zero, visitors: 1, orders: 1, revenueCents: 9900 },
+      { id: "US-TX", name: "Texas", ...zero, visitors: 1 },
+    ]);
+    expect(result.metaMarkets.filter(row => row.orders || row.practiceStarts)).toEqual([
+      { id: "ca-electricians", name: "Electricians, all of Canada", ...zero, practiceStarts: 1, orders: 1, revenueCents: 9900, newCustomers: 1 },
+    ]);
   });
 
   it("shows only measured targets and counts national, state and Canadian events separately", () => {

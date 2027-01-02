@@ -100,7 +100,7 @@ describe("Canadian Meta markets", () => {
       const original = await channels.innerText();
       await page.getByRole("button", { name: "Load tagged markets" }).click();
       expect(await markets.getByRole("rowheader").allTextContents()).toEqual([
-        "Calgary", "Metro Vancouver", "Toronto / Peel", "Ottawa",
+        "Calgary", "Metro Vancouver", "Toronto / Peel", "Ottawa", "Electricians, all of Canada",
       ]);
       const row = markets.getByRole("row", { name: /Calgary/ });
       expect((await row.getByRole("cell").allInnerTexts()).slice(0, 6)).toEqual(["42", "19", "7", "2", "1", "CA$125.50"]);
@@ -165,7 +165,8 @@ describe("US Meta markets", () => {
       expect(await link.isVisible()).toBe(false);
       await summary.click();
       const target = page.getByRole("combobox", { name: "Target market", exact: true });
-      expect(await target.locator("option").count()).toBe(51);
+      expect(await target.locator("option").count()).toBe(52);
+      expect(await target.locator("option").nth(1).innerText()).toBe("Texas electricians");
       expect(await target.inputValue()).toBe("US");
       expect(new URL(await link.inputValue()).pathname).toBe("/");
       expect(await link.isEditable()).toBe(false);
@@ -180,6 +181,19 @@ describe("US Meta markets", () => {
       expect(await link.isVisible()).toBe(false);
       expect(requests).toEqual([]);
       expect(await page.evaluate(() => (window as any).__writes)).toEqual([]);
+    } finally { await page.close(); }
+  });
+
+  it("prepares the Canadian electrician link without mixing in US targets", async () => {
+    const page = await mount();
+    try {
+      await page.getByRole("button", { name: "Load tagged markets" }).click();
+      await page.getByText("Prepare a Canadian ad link", { exact: true }).click();
+      const target = page.getByRole("combobox", { name: "Target market", exact: true });
+      expect(await target.locator("option").allTextContents()).toEqual(["Electricians, all of Canada"]);
+      expect(await page.getByLabel("Tagged Canadian link").inputValue()).toBe("https://echeloninstitute.ca/courses/electrician-309a?utm_source=meta&utm_medium=paid_social&utm_campaign=ca_electricians&utm_content=electrician_practice");
+      await page.getByRole("button", { name: "USD", exact: true }).click();
+      expect(await page.getByText("Prepare a Canadian ad link").count()).toBe(0);
     } finally { await page.close(); }
   });
 

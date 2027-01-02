@@ -9,7 +9,7 @@ const PRIVACY_MAIL = "mailto:abello@echeloninstitute.ca?subject=Demande%20de%20c
 export default function PrivacyFr() {
   return (
     <>
-      <LegalHeader title="Confidentialité et sécurité" updated="Mise à jour le 28 décembre 2026" />
+      <LegalHeader title="Confidentialité et sécurité" updated="Mise à jour le 2 janvier 2027" />
 
       <LegalSection title="1. Qui nous sommes">
         <p>Echelon Institute est une plateforme indépendante de préparation aux examens pour les opérateurs en eau potable et en eaux usées au Canada et aux États-Unis. Nous ne sommes pas une autorité de certification.</p>
