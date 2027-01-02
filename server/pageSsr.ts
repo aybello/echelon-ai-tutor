@@ -238,6 +238,10 @@ const TEXAS_ELECTRICIAN_PRODUCT = getReleasedUSProduct(TEXAS_ELECTRICIAN.courseK
 const TEXAS_ELECTRICIAN_PRICE = formatProductPrice(TEXAS_ELECTRICIAN_PRODUCT);
 const TEXAS_ELECTRICIAN_PATH = getCourseByKey(TEXAS_ELECTRICIAN.courseKey)!.quizPath;
 const TEXAS_ELECTRICIAN_PASS_LINE = `a course pass: ${TEXAS_ELECTRICIAN_PRICE} for 12 months, in one payment. <a href="${SITE_ORIGINS.US}${TEXAS_ELECTRICIAN_PATH}">Try 15 practice questions free</a> first.`;
+/** Passes for US trades other than water, for the US pricing page. */
+const US_TRADE_PRICES_HTML = `
+      <h2>Electrician</h2>
+      <p><a href="/courses/${TEXAS_ELECTRICIAN.courseKey}">Texas Journeyman Electrician</a>: ${TEXAS_ELECTRICIAN_PRICE} for 12 months, in one payment.</p>`;
 const texasPart = (part: (typeof TEXAS_ELECTRICIAN_PARTS)["knowledge" | "calculations"]) => `${part.name}: ${part.questions} questions in ${part.minutes} minutes`;
 
 /** All static public page metadata */
@@ -1243,7 +1247,9 @@ export function regionalPageMeta(meta: PageMeta, hostname?: string, search = "")
     meta = buildCoursePageMeta(offer.course, offer.product);
   } else if (usHost && !offer && (meta.path === "/pricing" || meta.path === "/wpi" || meta.path.startsWith("/courses/wpi-"))) {
     // US pricing, WPI discovery and Canadian-only WPI links open the US catalogue.
-    meta = META_MAP.get("/us/courses")!;
+    const catalogue = META_MAP.get("/us/courses")!;
+    // The catalogue lists operator courses. Pricing offers every US trade.
+    meta = meta.path === "/pricing" ? { ...catalogue, bodyHtml: `${US_TRADE_PRICES_HTML}${catalogue.bodyHtml ?? ""}` } : catalogue;
   }
   const selected = usHost && meta.path === "/" ? STATIC_PAGE_META.find(item => item.path === "/us")!
     : usHost && US_TEAM_ALIASES.includes(meta.path) ? STATIC_PAGE_META.find(item => item.path === "/us/teams")! : meta;

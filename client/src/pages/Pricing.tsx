@@ -33,7 +33,9 @@ import { sharedWpiCheckoutSelection, readIndividualCheckoutContext } from "@/lib
 import USCourseFit from "@/components/USCourseFit";
 import { usCatalogueProduct } from "@/lib/usCoursePass";
 import { isAllProvincesCourse, resolveCourseKey } from "@shared/courseRegistry";
-import { tradeForCourse } from "@shared/trades";
+import { TRADES, US_TRADES, tradeForCourse } from "@shared/trades";
+import { getReleasedUSProduct, US_TRADE_RELEASE_KEYS } from "@shared/usCommercialRelease";
+import PricingTrades, { type PricingTradeChoice } from "@/components/PricingTrades";
 import { hostnameFromAuthority, regionalDiscoverySearch, SITE_ORIGINS, siteForHostname } from "@shared/sitePolicy";
 import { getSubscriptionExamTypes, EXAM_LABELS } from "@/lib/examMeta";
 import { useProvince } from "@/hooks/useProvince";
@@ -1441,7 +1443,13 @@ export default function Pricing() {
   );
   const liveProductKeys = useMemo(() => new Set(liveQuestionCounts.keys()), [liveQuestionCounts]);
   // Offer only courses with a price in the selected catalogue.
-  const offeredInContext = (key: string) => {
+  const tradeOf = (key: string) => tradeForCourse(key) ?? "water";
+  // A link to one course opens its trade. Everyone else starts with water, which most visitors want.
+  // A US trade course is sold from its own course page, so its trade never opens here.
+  const trade = !isUSPreparation && pricingSelection.requestedProductKey ? tradeOf(pricingSelection.requestedProductKey) : "water";
+  const isWater = trade === "water";
+  const offeredInContext = (key: string) => inMarket(key) && tradeOf(key) === trade;
+  const inMarket = (key: string) => {
     if (isUSPreparation) {
       const course = resolveCourseKey(key);
       // Honour explicit links with the existing exam-fit warning, but do not
@@ -1521,6 +1529,23 @@ export default function Pricing() {
     ? relevantIndividualProducts
     : INDIVIDUAL(tr).filter(product => product.available && offeredInContext(product.key));
   const priceRows = pricesByAmount(listedProducts, isUSPreparation);
+  // Offer a trade once it has a pass on sale in this market. Until the live check returns, go by the catalogue.
+  const onSale = (key: string) => !commercialAvailability.data || commercialAvailability.isError || liveProductKeys.has(key);
+  // As with Texas Class D Water, a visitor who chose another state is not offered a Texas course. State course keys start with the state.
+  const inChosenState = (key: string) => !usStudyContext.state || key.startsWith(`${usStudyContext.state.code.toLowerCase()}-`);
+  const tradeChoices = (isUSPreparation ? US_TRADES : TRADES).flatMap((item): PricingTradeChoice[] => {
+    if (item.id === "water") return [{ trade: item, href: isWater ? `/pricing?${searchString}` : buildPricingHref("", selectedProvince, searchString) }];
+    const courseKey = isUSPreparation
+      ? US_TRADE_RELEASE_KEYS.find(key => tradeOf(key) === item.id && onSale(key) && inChosenState(key))
+      : INDIVIDUAL(tr).find(product => product.available && inMarket(product.key) && tradeOf(product.key) === item.id && onSale(product.key))?.key;
+    const offer = courseKey && (isUSPreparation ? getReleasedUSProduct(courseKey) : SHARED_PRODUCTS.find(product => product.key === courseKey));
+    return offer ? [{ trade: item, href: buildPricingHref(courseKey, selectedProvince, searchString), price: formatProductPrice(offer), opensCourse: isUSPreparation }] : [];
+  });
+  const openTrade = trade === "water" ? undefined : TRADES.find(item => item.id === trade);
+  const tradePicker = <PricingTrades choices={tradeChoices} current={trade} onChoose={({ trade: chosen }) => {
+    // Show the trade's prices from the top. Only a link to one course jumps down to its buy button.
+    if (chosen.id !== trade) arrivedWithCourse.current = false;
+  }} />;
   const choosePass = (key: string) => {
     if (key === selectedIndividualKey) {
       passPickerRef.current?.scrollIntoView({ block: "start" });
@@ -1534,7 +1559,7 @@ export default function Pricing() {
   // then the notes on how shared courses relate to state exams.
   const priceList = (
     <section className="pricing-price-list" aria-labelledby="pricing-price-list-heading">
-      <h2 id="pricing-price-list-heading">{isUSPreparation ? tr("Prices for courses shared across states", "Tarifs des cours communs à plusieurs États") : tr(`Prices for ${provinceInfo.name}`, `Tarifs pour ${provinceInfo.name}`)}</h2>
+      <h2 id="pricing-price-list-heading">{isUSPreparation ? tr("Prices for courses shared across states", "Tarifs des cours communs à plusieurs États") : openTrade ? tr(`${openTrade.name.en} exam pass`, `${openTrade.name.fr} : accès à l’examen`) : tr(`Prices for ${provinceInfo.name}`, `Tarifs pour ${provinceInfo.name}`)}</h2>
       {/* Checkout needs the live check. When it fails, say so here, where the learner is choosing. */}
       {commercialAvailability.isError && (
         <div role="alert" className="pricing-price-alert">
@@ -1565,7 +1590,7 @@ export default function Pricing() {
       {isUSPreparation && (
         <p className="pricing-price-note">
           <Link href={`/us/courses${usStudyContext.state ? `?state=${usStudyContext.state.code}` : ""}#course-prices`}>
-            {tr("Looking for a course written for your state? See every US course and price →", "Vous cherchez un cours propre à votre État? Voir tous les cours et tarifs américains →")}
+            {tr("Looking for a course written for your state? See every US operator course and price →", "Vous cherchez un cours propre à votre État? Voir tous les cours d’opérateur et tarifs américains →")}
           </Link>
         </p>
       )}
@@ -1581,14 +1606,15 @@ export default function Pricing() {
 
       {/* ── Hero ── */}
       <div className="pricing-hero">
-        <div className="pricing-hero-badge">{isUSPreparation ? tr("US operator certification preparation", "Préparation à la certification des opérateurs aux États-Unis") : isUS ? tr("US Water & Wastewater Operator Certification", "Certification des opérateurs en eau potable & en eaux usées aux États-Unis") : tr("Canadian Water & Wastewater Operator Certification", "Certification des opérateurs en eau potable & en eaux usées au Canada")}</div>
+        <div className="pricing-hero-badge">{isUSPreparation ? tr("US operator certification preparation", "Préparation à la certification des opérateurs aux États-Unis") : isUS ? tr("US Water & Wastewater Operator Certification", "Certification des opérateurs en eau potable & en eaux usées aux États-Unis") : openTrade ? tr(`${openTrade.name.en} exam preparation across Canada`, `${openTrade.name.fr} : préparation à l’examen partout au Canada`) : tr("Canadian Water & Wastewater Operator Certification", "Certification des opérateurs en eau potable & en eaux usées au Canada")}</div>
         <h1>{isUSPreparation ? <>{tr("Choose Your US Exam", "Choisissez votre préparation")}<br />{tr("Preparation.", "aux examens américains.")}</> : <>{tr("Invest in Your Certification.", "Investissez dans votre certification.")}<br />{tr("One Exam Pass. 12 Months to Study.", "Un accès. 12 mois pour étudier.")}</>}</h1>
         {isUSPreparation ? (
           <p>{tr("Choose one course for 12 months of access from successful payment. Your pass includes unlimited practice, the AI Tutor and step-by-step solutions.", "Choisissez un cours pour 12 mois d’accès à compter de la confirmation du paiement. Votre accès comprend des exercices illimités, le Tuteur IA et des solutions étape par étape.")}</p>
         ) : (
           <p>{tr("One payment for one course. 12 months of access from successful payment. No subscription.", "Un paiement pour un cours. 12 mois d’accès à compter de la confirmation du paiement. Sans abonnement.")}</p>
         )}
-        {isUSPreparation && priceList}
+        {tradePicker}
+        {(isUSPreparation || !isWater) && priceList}
         {isUSPreparation ? (
           <div className="province-selector" style={{ marginTop: 24 }}>
             <div className="province-selector-label">{tr("US exam preparation", "Préparation aux examens américains")}</div>
@@ -1603,8 +1629,8 @@ export default function Pricing() {
               <div>{tr("US Class I and shared WPI courses prepare you for standardized exam content, not for any one state's local rules. Confirm your local exam, stream, class, edition, and eligibility with your certifying authority before purchase. Choosing a state does not confirm that a course fits your exam.", "Les cours américains de classe I et les cours communs de WPI couvrent le contenu des examens normalisés. Vérifiez votre examen, votre filière, votre classe, votre édition et votre admissibilité auprès de votre organisme de certification avant l’achat. La sélection d’un État ne confirme pas que la préparation convient à votre examen.")}</div>
             </div>
           </div>
-        ) : (
-        /* Canadian province selector */
+        ) : isWater && (
+        /* Canadian province selector. Operator certificates differ by province. */
         <div className="province-selector">
           <div className="province-selector-label">{tr("Select Your Province", "Sélectionnez votre province")}</div>
           <div className="province-pills">
@@ -1633,15 +1659,14 @@ export default function Pricing() {
               </button>
             ))}
           </div>
-          {/* These notes are about water exams. They do not apply to a Red Seal course. */}
-          {isWpi && !isAllProvincesCourse(selectedIndividualKey) && (
+          {isWpi && (
             <div className="province-wpi-note">
               {selectedProvince === "NS" ? <>{NOVA_SCOTIA_PREPARATION_NOTE} <a href={NOVA_SCOTIA_EXAM_GUIDANCE_URL}>{tr("Official exam guidance", "Directives officielles sur les examens")}</a></> : <><strong>{provinceInfo.certBody}</strong> {tr("— WPI standardized exams apply to water and wastewater courses, and those question banks are aligned with WPI Need-to-Know Criteria.", "— Les examens normalisés de WPI s’appliquent aux cours d’eau potable et d’eaux usées, et leurs banques de questions sont conformes aux critères de connaissances essentielles de WPI.")}</>}
             </div>
           )}
         </div>
         )}
-        {!isUSPreparation && priceList}
+        {!isUSPreparation && isWater && priceList}
 
         <div style={{
           display: "inline-flex", alignItems: "center", gap: 8,
@@ -1649,14 +1674,14 @@ export default function Pricing() {
           borderRadius: 10, padding: "10px 18px", marginTop: 12, marginBottom: 4,
         }}>
           <span style={{ fontSize: 16 }}><Gift size={28} color="#1757B8" aria-hidden="true" /></span>
-          <span style={{ fontSize: 14, fontWeight: 700, color: "#86EFAC" }}>{isUSPreparation ? tr("Try 15 free practice questions before you choose a course.", "Essayez 15 questions de pratique gratuites avant de choisir un cours.") : tr("Every course includes 15 free practice questions and 10 AI Tutor messages. OIT also includes 50 flashcards and 30 mock questions.", "Chaque cours comprend 15 questions de pratique gratuites et 10 messages du Tuteur IA. Le cours OIT comprend aussi 50 cartes mémoire et 30 questions d’examen blanc.")}</span>
+          <span style={{ fontSize: 14, fontWeight: 700, color: "#86EFAC" }}>{isUSPreparation || !isWater ? tr("Try 15 free practice questions before you choose a course.", "Essayez 15 questions de pratique gratuites avant de choisir un cours.") : tr("Every course includes 15 free practice questions and 10 AI Tutor messages. OIT also includes 50 flashcards and 30 mock questions.", "Chaque cours comprend 15 questions de pratique gratuites et 10 messages du Tuteur IA. Le cours OIT comprend aussi 50 cartes mémoire et 30 questions d’examen blanc.")}</span>
         </div>
         <div style={{ marginTop: 16, fontSize: 13 }}>
           {isUSPreparation ? (
             <a href={(siteForHostname(host)?.region === "US" ? SITE_ORIGINS.CA : "") + "/pricing?province=ON"} style={{ color: "#BAE6FD" }}>
               {tr("Looking for Canadian preparation?", "Vous cherchez une préparation aux examens canadiens?")}
             </a>
-          ) : (
+          ) : isWater && (
             <a href={(siteForHostname(host)?.region === "CA" ? SITE_ORIGINS.US : "") + "/us/courses"} referrerPolicy="no-referrer" style={{ color: "#BAE6FD" }}>
               {tr("Find a US course by state →", "Trouver un cours américain par État →")}
             </a>
@@ -1668,8 +1693,8 @@ export default function Pricing() {
       {/* ── Content ── */}
       <div className="pricing-content">
 
-        {/* ── Buyer-led pricing decision ── */}
-        <section style={{ maxWidth: 860, margin: "0 auto 40px" }} aria-labelledby="pricing-path-heading">
+        {/* ── Buyer-led pricing decision. Team plans cover operator courses only. ── */}
+        {isWater && <section style={{ maxWidth: 860, margin: "0 auto 40px" }} aria-labelledby="pricing-path-heading">
           <div style={{ textAlign: "center", marginBottom: 18 }}>
             <h2 id="pricing-path-heading" style={{ margin: 0, color: "#0F172A", fontSize: 26, fontWeight: 900 }}>{tr("Who is buying access?", "Qui achète l’accès?")}</h2>
           </div>
@@ -1708,9 +1733,9 @@ export default function Pricing() {
               {tr("Your existing subscription remains active and grandfathered.", "Votre abonnement actuel reste actif et conserve ses conditions d’origine.")} <Link href="/account"><strong>{tr("Manage it in your account →", "Gérez-le dans votre compte →")}</strong></Link>
             </div>
           )}
-        </section>
+        </section>}
 
-        {buyerType === "team" && (
+        {isWater && buyerType === "team" && (
           <TeamSeatCalculator />
         )}
 
@@ -1897,7 +1922,7 @@ export default function Pricing() {
         </div>
 
         {/* ── Individual Practice Passes — collapsible ── */}
-        <div style={{ display: buyerType === "individual" ? "block" : "none", marginTop: 24, marginBottom: 24 }}>
+        <div style={{ display: buyerType === "individual" || !isWater ? "block" : "none", marginTop: 24, marginBottom: 24 }}>
           <div style={{ padding: "18px 20px", background: "#EFF6FF", border: "1.5px solid #BFDBFE", borderRadius: 12 }}>
             <div style={{ fontSize: 17, fontWeight: 850, color: "#0F172A" }}>{tr("Choose your Individual Exam Pass", "Choisissez votre accès individuel à l’examen")}</div>
             <p style={{ margin: "5px 0 0", color: "#475569", fontSize: 13 }}>{tr("Select a currently available course that matches your upcoming exam. One-time payment; 12 months of access from successful payment.", "Choisissez un cours actuellement offert qui correspond à votre prochain examen. Paiement unique; 12 mois d'accès à partir du paiement.")}</p>
@@ -1905,7 +1930,7 @@ export default function Pricing() {
           {showIndividual && (
             <div style={{ marginTop: 8, padding: "4px 0" }}>
               <div ref={passPickerRef} style={{ margin: "20px 0 24px", scrollMarginTop: 16 }}>
-<label htmlFor="individual-course-picker" style={{ display: "block", fontSize: 13, fontWeight: 800, color: "#334155", marginBottom: 8 }}>{isUSPreparation ? tr("Select your stream and class", "Sélectionnez votre filière et votre classe") : tr("Select your jurisdiction, stream, and certification level", "Sélectionnez votre territoire de compétence, votre filière et votre niveau de certification")}</label>
+<label htmlFor="individual-course-picker" style={{ display: "block", fontSize: 13, fontWeight: 800, color: "#334155", marginBottom: 8 }}>{isUSPreparation ? tr("Select your stream and class", "Sélectionnez votre filière et votre classe") : !isWater ? tr("Select your course", "Sélectionnez votre cours") : tr("Select your jurisdiction, stream, and certification level", "Sélectionnez votre territoire de compétence, votre filière et votre niveau de certification")}</label>
                 <select
                   id="individual-course-picker"
                   value={selectedIndividualKey}

@@ -169,3 +169,27 @@ test("the in-quiz offer opens over the quiz and closes back to the same question
   await expect(question).toBeVisible();
   expect(server.checkoutCalls).toEqual([]);
 });
+
+for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 900 }]) {
+  test(`Pricing and the free questions both open the electrician price box at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await serve(page, { course: "tx-journeyman-electrician", checkoutCalls: [] });
+    const pass = page.locator("#exam-pass");
+    const priceBoxIsInView = async () => {
+      await expect(page).toHaveURL(/\/courses\/tx-journeyman-electrician#exam-pass$/);
+      await expect(pass).toContainText("US$99");
+      await expect.poll(async () => (await pass.boundingBox())!.y).toBeLessThan(viewport.height / 3);
+      expect((await pass.boundingBox())!.y).toBeGreaterThanOrEqual(0);
+    };
+    await page.goto("/pricing?country=US");
+    const trades = page.getByRole("navigation", { name: "Choose your trade" });
+    await expect(trades.getByRole("link", { name: /Water & wastewater/ })).toHaveAttribute("aria-current", "true");
+    await trades.getByRole("link", { name: /Electrician.*US\$99/ }).click();
+    await priceBoxIsInView();
+    await page.goBack();
+    await expect(trades).toBeVisible();
+    await page.goto("/us/texas-electrician");
+    await page.getByRole("link", { name: "Unlock all questions" }).first().click();
+    await priceBoxIsInView();
+  });
+}

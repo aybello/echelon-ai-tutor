@@ -363,4 +363,69 @@ describe("price list shown as soon as the page opens", () => {
     expect(list).toContain('href="/us/courses?state=TX#course-prices"');
     expect(html.indexOf('class="pricing-price-list"')).toBeLessThan(html.indexOf("Your state: Texas"));
   });
+
+  const trades = (html: string) => /<nav class="pricing-trades"[\s\S]*?<\/nav>/.exec(html)?.[0] ?? "";
+  const tradeLink = (html: string, name: string) => new RegExp(`<a (?:(?!<a )[\\s\\S])*?<strong>${name}</strong>[\\s\\S]*?</a>`).exec(trades(html))?.[0] ?? "";
+
+  it("offers the Texas electrician pass beside US water prices, and sells it on its own page", () => {
+    for (const search of ["", "country=US&state=TX"]) {
+      setSearch(search);
+      const html = render();
+      expect(tradeLink(html, "Water &amp; wastewater"), search).toContain('aria-current="true"');
+      const electrician = tradeLink(html, "Electrician");
+      expect(electrician).toContain('href="/courses/tx-journeyman-electrician#exam-pass"');
+      expect(electrician).toContain("Texas · Journeyman · US$99");
+      expect(electrician).not.toMatch(/aria-current|CA\$/);
+      expect(priceList(html)).not.toMatch(/Electrician/);
+      expect(html.indexOf("pricing-trades")).toBeLessThan(html.indexOf('class="pricing-price-list"'));
+    }
+  });
+
+  it("does not promote the Texas electrician course to a visitor who chose another state", () => {
+    setSearch("country=US&state=AL");
+    const html = render();
+    expect(trades(html)).toBe("");
+    expect(priceList(html)).toContain("US$79");
+  });
+
+  it("keeps each Canadian trade to its own passes, in every province", () => {
+    window.location.host = "echeloninstitute.ca";
+    for (const province of ["ON", "BC", "AB", "SK", "MB", "NS"]) {
+      setSearch(`province=${province}`);
+      const water = render();
+      expect(tradeLink(water, "Water &amp; wastewater"), province).toContain('aria-current="true"');
+      expect(tradeLink(water, "Electrician")).toContain(`href="/pricing?product=electrician-309a&amp;province=${province}"`);
+      expect(tradeLink(water, "Electrician")).toContain("Red Seal · Across Canada · CA$99");
+      expect(priceList(water)).not.toContain("Electrician");
+      expect(water).not.toContain('<option value="electrician-309a"');
+      expect(water).toContain("Select Your Province");
+      expect(water).toContain("For my team");
+
+      setSearch(`product=electrician-309a&province=${province}`);
+      const electrician = render();
+      expect(tradeLink(electrician, "Electrician")).toContain('aria-current="true"');
+      expect(tradeLink(electrician, "Water &amp; wastewater")).toContain(`href="/pricing?province=${province}"`);
+      expect(priceList(electrician).match(/<button /g)).toHaveLength(1);
+      expect(priceList(electrician)).toMatch(/CA\$99[\s\S]*aria-pressed="true">Red Seal Electrician/);
+      expect(electrician).toContain('<option value="electrician-309a" selected="">');
+      expect(electrician).toContain("Electrician exam preparation across Canada");
+      expect(electrician).not.toMatch(/Select Your Province|For my team|Water &amp; Wastewater Operator Certification|OIT also includes/);
+    }
+  });
+
+  it("never offers a trade that has no pass on sale, and never swaps in another course", () => {
+    window.location.host = "echeloninstitute.ca";
+    state.products = [{ key: "class1-water", questionCount: 400 }];
+    setSearch("province=ON");
+    expect(trades(render())).toBe("");
+    setSearch("product=electrician-309a&province=ON");
+    const closed = render();
+    expect(priceList(closed)).toContain("No course is currently open for purchase");
+    expect(priceList(closed)).not.toContain("Class 1 Water");
+    setSearch("country=US&state=TX");
+    expect(trades(render())).toBe("");
+    // While the live check loads, the catalogue prices still show.
+    state.ready = false;
+    expect(tradeLink(render(), "Electrician")).toContain("US$99");
+  });
 });
