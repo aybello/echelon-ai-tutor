@@ -1,4 +1,5 @@
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
+import { createSignedMock } from "../signedMock";
 import { practiceMix } from "../../client/src/powerEngineering/papers";
 import { syllabus } from "../../client/src/powerEngineering/topics";
 import { reserveSelector } from "./reserve";
@@ -136,4 +137,85 @@ it("requires every topic even when its parent section is represented", () => {
   for (const q of pool.filter((q, i) => i % 2 === 0 && q.topic === "1a"))
     q.topic = "1b";
   expect(run).toThrow(/coverage/);
+});
+
+it("resumes and reviews the same complete form through the shared signed engine", async () => {
+  const { pool, record } = sample();
+  const mock = pool.map((q, i) => ({
+    ...q,
+    stem: "Fixture " + i,
+    options: ["w", "x", "y", "z"],
+    key: i % 4,
+    explanation: "Fixture",
+    steps: [],
+  }));
+  vi.stubEnv("JWT_SECRET", "local-only-power-mock-fixture");
+  try {
+    const engine = createSignedMock({
+      version: "fixture",
+      issuer: "power-form-test",
+      type: "offline",
+      areas: syllabus["4B"].map(([area]) => area),
+      questions: record.itemsPerForm,
+      seconds: record.durationMinutes * 60,
+      passPercent: record.passPercent,
+      poolSize: mock.length,
+      data: () => ({ mock }),
+      prompt: ({ id, area, topic, stem, options }) => ({
+        id,
+        area,
+        topic,
+        stem,
+        options,
+      }),
+      selectFromShuffled: reserveSelector("4B", mock, record),
+    });
+    const owner = "fixture-owner";
+    const start = await engine.startMock(owner);
+    const shown = start.items.map(q => q.id).sort();
+    expect(
+      record.forms.map(form => [...form.questionIds].sort())
+    ).toContainEqual(shown);
+    for (const q of start.items)
+      expect(Object.keys(q).sort()).toEqual([
+        "area",
+        "id",
+        "options",
+        "stem",
+        "topic",
+      ]);
+    expect(await engine.resumeMock(owner, start.ticket)).toMatchObject({
+      status: "active",
+      deadline: start.deadline,
+      items: start.items,
+    });
+    const choices = start.items.map((q, i) =>
+      i < 65 ? mock.find(x => x.id === q.id)!.key : null
+    );
+    const result = await engine.finishMock(owner, start.ticket, choices);
+    if (result.status !== "submitted")
+      throw new Error("Expected an in-time submission");
+    expect(result).toMatchObject({
+      correct: 65,
+      unanswered: 35,
+      total: 100,
+      passed: true,
+    });
+    expect(result.breakdown).toHaveLength(12);
+    for (const section of result.breakdown) {
+      expect(section.total).toBeGreaterThan(0);
+      expect(section.total).toBe(
+        start.items.filter(q => q.area === section.area).length
+      );
+      expect(section.correct).toBe(
+        start.items.slice(0, 65).filter(q => q.area === section.area).length
+      );
+    }
+    expect(await engine.finishMock(owner, start.ticket, choices)).toEqual(
+      result
+    );
+    expect(await engine.readReview(owner, result.ticket)).toEqual(result);
+  } finally {
+    vi.unstubAllEnvs();
+  }
 });

@@ -86,8 +86,8 @@ it("tracks both partial First Class written pools before any full form exists", 
   expect(draft.packages).toHaveLength(1);
   expect(draft.packages[0]).toMatchObject({
     stage: 6,
-    practice: 6,
-    reserved: 7,
+    practice: 11,
+    reserved: 12,
     practiceSha256: expect.stringMatching(/^[a-f0-9]{64}$/),
     reservedSha256: expect.stringMatching(/^[a-f0-9]{64}$/),
   });
