@@ -16,6 +16,15 @@ function storage(initial: Record<string, string> = {}): Storage {
 
 afterEach(() => vi.unstubAllGlobals());
 describe("shared-device identity cleanup", () => {
+  it("clears the departing buyer's campaign without changing their ad preference", () => {
+    const data = storage({
+      "echelon.meta-ad.v1": "calgary-levels", "echelon:paid-channel": "meta",
+      "echelon:marketing-source": "campaign", "echelon:ads-choice:v1": "denied",
+    });
+    clearLearnerStorage(data);
+    expect(data.length).toBe(1);
+    expect(data.getItem("echelon:ads-choice:v1")).toBe("denied");
+  });
   it("clears legacy tokens, all bank-cache versions and exam drafts while keeping unrelated preferences", () => {
     const data = storage({
       echelon_access_token: "token", echelon_subscription_tier: "tier",

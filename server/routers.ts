@@ -121,6 +121,7 @@ import { deepGamesRouter } from "./routers/deepGamesRouter";
 import { assessmentActivityRouter } from "./routers/assessmentActivityRouter";
 import { sendContactEmail } from "./email";
 import { trackEvent } from "./analytics";
+import { metaAdInput, recordMetaPreviewSignup } from "./metaAttribution";
 import { resolveCourseKey } from "../shared/courseRegistry";
 import { isWaterCourse, tradeOf } from "../shared/trades";
 import { leadCourseSource, PA_GENERAL_KEY, resolveLeadCourse } from "./leadCourse";
@@ -137,6 +138,7 @@ import { assertLearnerStateAllowed } from "./_core/assessmentOnlySession";
  * reached through router internals.
  */
 export const studyPlanCaptureInput = z.object({
+  metaAd: metaAdInput,
   email: z.string().email("Please enter a valid email address"),
   // Collected alongside email so a warm lead can be reached by more than one
   // channel. Optional at the gate: demanding it before any value is delivered
@@ -491,6 +493,7 @@ export const appRouter = router({
             // Records which course earned the lead, so follow-up is targeted.
             source,
           });
+          if (ctx.user?.role !== "admin") await recordMetaPreviewSignup(ctx.req, input.metaAd, email);
           await notifyOwner({
             title: "Preview study plan requested",
             content: input.stage === "in_preview"

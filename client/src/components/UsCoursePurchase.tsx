@@ -16,6 +16,7 @@ import { isNovaScotiaCheckoutAllowed } from "@shared/novaScotiaPreparation";
 import { readIndividualCheckoutContext } from "@/lib/checkoutJurisdiction";
 import { learnerActivityPreference } from "@/lib/learnerActivityPreference";
 import USCourseFit from "./USCourseFit";
+import { paidChannel } from "@shared/marketingDimensions";
 import "./UsCoursePurchase.css";
 
 // Only the four NY launch links can replace the generic catalogue source.
@@ -28,7 +29,7 @@ function launchCampaign(stream: WastewaterStream) {
   if (exact("utm_source", "google") && exact("utm_medium", "cpc")) {
     return { utmSource: "google", utmMedium: "cpc", utmCampaign };
   }
-  if (exact("utm_source", "meta") && exact("utm_medium", "paid_social")) {
+  if (exact("utm_source", "meta") && exact("utm_medium", "paid_social") && paidChannel(params) === "meta") {
     return { utmSource: "meta", utmMedium: "paid_social", utmCampaign };
   }
 }
@@ -145,6 +146,10 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
         inFlight.current = true;
         setError("");
         const campaign = wastewater && stateCode === "NY" ? launchCampaign(wastewater) : undefined;
+        // Keep the existing NY launch payload intact. Other wastewater visits
+        // carry attribution only when a recognized Meta link was seen in this tab.
+        const paid = paidCheckoutContext();
+        const includePaid = !wastewater || (!campaign && !!paid.analyticsContext?.metaAd);
         const candidateState = wastewater ? stateCode : waterPracticeForCourse(stateCode, courseKey)?.state
           ?? sharedWpiCheckoutState(courseKey, stateCode, window.location.host);
         // A state prop can survive a picker change or an ambiguous public URL.
@@ -153,7 +158,7 @@ export default function UsCoursePurchase({ courseKey, stateCode, describedBy, so
           ? candidateState : undefined;
         checkout.mutate({
           productKey: courseKey,
-          ...(wastewater ? {} : paidCheckoutContext()),
+          ...(includePaid ? paid : {}),
           ...referral.payload,
           ...(campaign ?? { utmSource: source }),
           ...(studyState ? { studyState } : {}),

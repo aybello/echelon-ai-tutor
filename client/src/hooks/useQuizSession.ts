@@ -22,6 +22,7 @@ import { quebecWastewaterBank } from "@shared/quebecWastewater";
 import { legacyQuick10Redirect } from "@/lib/nextStepHref";
 import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
+import { metaPracticeEvent } from "./useMetaPracticeStart";
 import { getAnonymousAnalyticsId } from "@/lib/anonymousAnalytics";
 import { setTrialUnlocked } from "@/components/QuizGate";
 import { useAttemptLogger, type QuizMode } from "@/components/QuizModeBar";
@@ -486,10 +487,12 @@ export function useQuizSession({
     }
   }), [actorKey, canReconcileAnswer, settleObservedPages]);
   const analyticsStartedRef = useRef(false);
+  const metaPracticeRef = useRef(false);
   const analyticsCompletedRef = useRef(false);
 
   const resetAnalyticsTracking = useCallback(() => {
     analyticsStartedRef.current = false;
+    metaPracticeRef.current = false;
     analyticsCompletedRef.current = false;
   }, []);
 
@@ -1094,6 +1097,19 @@ export function useQuizSession({
     analyticsMutation.mutate({ event: "quiz_started", examType, quizMode, visitorId: getAnonymousAnalyticsId() });
   }, [analyticsMutation, current, examType, initialized, quizMode, canAct]);
 
+  // A direct ad link can load the first question without any interaction, and a
+  // return visit can restore earlier answers. Count only a choice submitted now.
+  const recordFirstAnswer = () => {
+    if (metaPracticeRef.current || !canAct()) return;
+    metaPracticeRef.current = true;
+    try {
+      const event = metaPracticeEvent();
+      if (event) analyticsMutation.mutate(event);
+    } catch { /* Optional measurement must not interrupt grading. */ }
+  };
+  const recordFirstAnswerRef = useRef(recordFirstAnswer);
+  recordFirstAnswerRef.current = recordFirstAnswer;
+
   // ── Confirm answer (step 1: lock answer, show explanation) ─────────────────
   const handleConfirm = useCallback(() => {
     if (selected === null || !current || confirmed) return;
@@ -1115,6 +1131,7 @@ export function useQuizSession({
       : null;
     // Log attempt to backend
     saveCanonicalAnswer(current, selected, confLevel);
+    recordFirstAnswerRef.current();
 
     // Refetch missed questions if wrong
     if (!isCorrect) setTimeout(() => { if (!qcScope || qcScope.isCurrent()) void refetchMissed(); }, 500);
@@ -1450,6 +1467,7 @@ export function useQuizSession({
     if (effectiveSelected !== null) {
       if (ownsActivityItem) observe({ action: "answer_submitted", itemId: String(current.id), chosenAnswer: String(effectiveSelected), observedCorrect: effectiveSelected === correctIdx });
       saveCanonicalAnswer(current, effectiveSelected, confLevel);
+      recordFirstAnswerRef.current();
     } else if (ownsActivityItem && (assessmentActivityActions as readonly string[]).includes("timed_out")) {
       observe({ action: "timed_out" as typeof assessmentActivityActions[number], itemId: String(current.id) });
     }

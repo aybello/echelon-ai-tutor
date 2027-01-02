@@ -1,6 +1,7 @@
 import { canadianAnnualPrice } from "./stripe/canadianAnnualPrice.fixture";
 import { resetTeamPriceCache } from "./stripe/teamGraduatedPrice";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { paymentDimensions } from "./marketingDimensions";
 import { stripeRouter } from "./routers/stripeRouter";
 import { teamFlexRouter } from "./routers/teamFlexRouter";
 import type { TrpcContext } from "./_core/context";
@@ -34,6 +35,106 @@ beforeEach(() => {
   mocks.availability.mockResolvedValue(ALL_PRODUCTS.map(product => ({ key: product.key, questionCount: 400 })));
   mocks.paymentSchemaReady.mockResolvedValue(undefined);
   mocks.track.mockResolvedValue(undefined);
+});
+
+it.each([
+  ["echeloninstitute.ca", "ottawa-class2", "class3-water", "cad"],
+  ["echelonpass.com", "us-tx-operators", "wpi-class3-water", "usd"],
+])("keeps signed-in admin checks out of Meta conversions on %s", async (host, metaAd, productKey, currency) => {
+  const client = stripeRouter.createCaller({
+    user: { role: "admin", id: 7, email: "review@example.test" }, studentEmail: null,
+    req: { headers: { host, origin: "https://" + host, "x-echelon-activity": "allowed" }, protocol: "https" },
+    res: {},
+  } as unknown as TrpcContext);
+  await client.createCheckoutSession({
+    productKey, ...(currency === "cad" ? { province: "ON" as const } : { studyState: "TX" }),
+    analyticsContext: { source: "campaign", channel: "meta", device: "mobile", province: "unknown",
+      surface: "pricing", metaAd },
+  });
+  const params = mocks.create.mock.calls[0][0];
+  expect(params.line_items[0].price_data.currency).toBe(currency);
+  expect(params.metadata.analytics_meta_ad).toBeUndefined();
+  expect(params.metadata.analytics_channel).toBe("unknown");
+});
+
+it.each([
+  {}, { "x-echelon-activity": "denied" },
+  { "x-echelon-activity": "allowed", dnt: "1" }, { "x-echelon-activity": "allowed", "sec-gpc": "1" },
+])("respects measurement preferences for legacy Meta links %j", async headers => {
+  const host = "echelonpass.com";
+  const client = stripeRouter.createCaller({
+    user: null, studentEmail: null,
+    req: { headers: { host, origin: "https://" + host, ...headers }, protocol: "https" }, res: {},
+  } as unknown as TrpcContext);
+  await client.createCheckoutSession({
+    productKey: "wpi-class3-water", studyState: "NY",
+    utmSource: "meta", utmMedium: "paid_social", utmCampaign: "ny_ww_treatment",
+  });
+  expect(mocks.create.mock.calls[0][0].metadata).toMatchObject({
+    analytics_channel: "unknown", utm_source: "", utm_medium: "", utm_campaign: "",
+  });
+});
+
+describe("Canadian individual campaign attribution", () => {
+  it.each([
+    ["allowed", "meta", "ottawa-class2", "ottawa-class2"],
+    ["denied", "meta", "ottawa-class2", undefined],
+    ["allowed", "google", "ottawa-class2", undefined],
+    ["allowed", "meta", "arbitrary", undefined],
+    ["allowed", "meta", "us-ca-operators", undefined],
+    ["allowed", "meta", 123, undefined],
+  ] as const)("keeps pricing independent of %s / %s / %s", async (preference, channel, hint, expected) => {
+    const host = "echeloninstitute.ca";
+    const client = stripeRouter.createCaller({
+      user: null, studentEmail: null,
+      req: { headers: { host, origin: "https://" + host, "x-echelon-activity": preference }, protocol: "https" },
+      res: {},
+    } as unknown as TrpcContext);
+    await client.createCheckoutSession({
+      productKey: "class3-water", province: "ON",
+      analyticsContext: { source: "campaign", channel, device: "mobile", province: "ontario",
+        surface: "pricing", metaAd: hint as string },
+    });
+    const params = mocks.create.mock.calls[0][0];
+    expect(params.line_items[0].price_data.unit_amount).toBe(ALL_PRODUCTS.find(p => p.key === "class3-water")!.priceCAD);
+    expect(params.metadata.analytics_meta_ad).toBe(expected);
+    expect(paymentDimensions(params.metadata)).toEqual({
+      market: "CA", region: "CA-ON", channel: preference === "allowed" ? channel : "unknown",
+      ...(expected ? { metaAd: expected } : {}),
+    });
+  });
+});
+
+describe("US individual campaign attribution", () => {
+  it.each([
+    ["allowed", "meta", "us-nc-operators", "us-nc-operators"],
+    ["allowed", "meta", "us-national-operators", "us-national-operators"],
+    ["allowed", "meta", "us-ca-operators", "us-ca-operators"],
+    ["denied", "meta", "us-ca-operators", undefined],
+    ["allowed", "meta", "ottawa-class2", undefined],
+    ["allowed", "google", "us-ca-operators", undefined],
+    ["allowed", "meta", "us-zz-operators", undefined],
+  ] as const)("validates %s / %s / %s against the actual US checkout", async (preference, channel, hint, expected) => {
+    const host = "echelonpass.com";
+    const client = stripeRouter.createCaller({
+      user: null, studentEmail: null,
+      req: { headers: { host, origin: "https://" + host, "x-echelon-activity": preference }, protocol: "https" },
+      res: {},
+    } as unknown as TrpcContext);
+    await client.createCheckoutSession({
+      productKey: "wpi-class3-water", studyState: "TX",
+      analyticsContext: { source: "campaign", channel, device: "mobile", province: "unknown",
+        surface: "quiz-gate", market: "CA", region: "US-TX", metaAd: hint },
+    });
+    const params = mocks.create.mock.calls[0][0];
+    expect(params.line_items[0].price_data).toMatchObject({ currency: "usd", unit_amount: 17900 });
+    expect(params.metadata).toMatchObject({ checkout_site: "US", analytics_market: "US" });
+    expect(params.metadata.analytics_meta_ad).toBe(expected);
+    expect(paymentDimensions(params.metadata)).toEqual({
+      market: "US", channel: preference === "allowed" ? channel : "unknown", region: "US-TX",
+      ...(expected ? { metaAd: expected } : {}),
+    });
+  });
 });
 
 describe("individual checkout funnel cancellation", () => {

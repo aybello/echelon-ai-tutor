@@ -1,0 +1,53 @@
+.meta-markets { container-type: inline-size; margin: 20px 0; }
+.meta-markets .founder-scroll { scroll-padding-top: 44px; }
+.meta-markets thead { position: sticky; top: 0; z-index: 1; }
+.meta-markets td > span { display: none; }
+.meta-markets .founder-scroll input:not([type=checkbox]) {
+  box-sizing: border-box;
+  width: 7.5rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.meta-markets output { font-weight: 700; color: #08665d; }
+.meta-link-builder { margin: 10px 0; padding: 4px 12px; background: #f4f8fa; border-radius: 8px; }
+.meta-link-builder > div { display: grid; grid-template-columns: minmax(190px, 1fr) minmax(0, 3fr); align-items: start; gap: 12px; }
+.meta-link-builder select, .meta-link-builder textarea { box-sizing: border-box; }
+.meta-link-builder textarea {
+  width: 100%;
+  resize: vertical;
+  field-sizing: content;
+  padding: 9px 10px;
+  color: #173548;
+  background: white;
+  border: 1px solid #97acb8;
+  border-radius: 6px;
+  font: 13px/1.5 "IBM Plex Mono", monospace;
+  overflow-wrap: anywhere;
+}
+@container (max-width: 650px) {
+  .meta-link-builder > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+
+/* Keep each market and its spend control together in narrower report panels. */
+@container (max-width: 920px) {
+  .meta-markets .founder-scroll { max-height: none; overflow: visible; }
+  .meta-markets table { display: block; }
+  .meta-markets thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .meta-markets tbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .meta-markets tbody tr { display: block; background: #f4f8fa; padding: 12px; border-radius: 8px; }
+  .meta-markets tbody :is(th,td) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding: 6px 0;
+    border: none;
+  }
+  .meta-markets tbody th { font-size: 15px; border-bottom: 1px solid var(--echelon-line, #d9e3ef); }
+  .meta-markets td > span { display: inline; color: #465c6c; text-align: left; }
+}
+@container (max-width: 530px) {
+  .meta-markets tbody { grid-template-columns: minmax(0, 1fr); }
+}

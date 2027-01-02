@@ -1,5 +1,6 @@
 import { isUsTeamOrganization } from "../../shared/usTeamBilling";
 import { asPaymentMetadata, checkoutDimensions, checkoutHash, dimensions } from "../marketingDimensions";
+import { metaActivityAllowed, metaAdForRequest, metaAdInput } from "../metaAttribution";
 import { observePaidCourse } from "../paidCourseActivation";
 import type Stripe from "stripe";
 import { REFERRAL_CODE_PATTERN, REFERRAL_DISCOUNT_CENTS } from "../../shared/referral";
@@ -160,6 +161,7 @@ export const stripeRouter = router({
       visitorId: z.string().min(16).max(128).optional(),
       analyticsContext: z.object({
         ...dimensions,
+        metaAd: metaAdInput,
         source: z.enum(["campaign", "direct", "organic", "referral", "social"]),
         device: z.enum(["desktop", "mobile", "tablet"]),
         province: z.enum(["ontario", "western", "nova-scotia", "unknown"]),
@@ -262,11 +264,15 @@ export const stripeRouter = router({
       if (trustedReferrer && !isPublicUSCheckoutContext(trustedReferrer)) cancelUrl.searchParams.delete("state");
       const checkoutState = usSite ? individualCheckoutState(product.key, cancelUrl.searchParams.get("state")) : undefined;
       const guestState = publicStudyState(checkoutState);
-      const channel = input.analyticsContext?.channel ?? (
+      const requestedChannel = input.analyticsContext?.channel ?? (
         input.utmMedium === "cpc" && input.utmSource === "google" ? "google" :
         input.utmMedium === "paid_social" && input.utmSource === "meta" ? "meta" : "unknown"
       );
-      const analytics = checkoutDimensions(usSite ? "US" : "CA", { ...input.analyticsContext, channel },
+      const allowMeta = ctx.user?.role !== "admin" && metaActivityAllowed(ctx.req);
+      const channel = requestedChannel === "meta" && !allowMeta ? "unknown" : requestedChannel;
+      const metaAd = channel === "meta" ? metaAdForRequest(ctx.req, input.analyticsContext?.metaAd) : undefined;
+      const omitMetaTags = !allowMeta && (requestedChannel === "meta" || input.utmSource === "meta");
+      const analytics = checkoutDimensions(usSite ? "US" : "CA", { ...input.analyticsContext, channel, metaAd },
         usSite ? checkoutState ?? studyState : product.key.startsWith("qc-") ? "QC" : requestedProvince);
 
       if (input.referralCode) userEmail = await verifiedOfferEmail(ctx, input.referralCode, input.email);
@@ -301,9 +307,9 @@ export const stripeRouter = router({
           product_name: product.name,
           user_id: ctx.user?.id?.toString() ?? "",
           customer_email: userEmail ?? "",
-          utm_source: input.utmSource ?? "",
-          utm_medium: input.utmMedium ?? "",
-          utm_campaign: input.utmCampaign ?? "",
+          utm_source: omitMetaTags ? "" : input.utmSource ?? "",
+          utm_medium: omitMetaTags ? "" : input.utmMedium ?? "",
+          utm_campaign: omitMetaTags ? "" : input.utmCampaign ?? "",
           currency,
           catalogue_version: CATALOGUE_VERSION,
           analytics_identity_hash: input.visitorId ? hashAnalyticsAnonymousId(input.visitorId) : "",

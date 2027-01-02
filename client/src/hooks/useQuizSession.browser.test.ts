@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { chromium, type Browser, type Page } from "@playwright/test";
 import { build } from "esbuild";
+import { usMetaLink } from "../../../shared/metaCampaigns";
 
 let browser: Browser;
 let script: string;
@@ -20,6 +21,10 @@ beforeAll(async () => {
       import { flushSync } from 'react-dom';
       import { createRoot } from 'react-dom/client';
       import { useQuizSession } from './client/src/hooks/useQuizSession';
+      import MarketingPageViewTracker from './client/src/components/MarketingPageViewTracker';
+      import { paidCheckoutContext } from './client/src/lib/marketingAnalytics';
+      window.readCheckout = paidCheckoutContext;
+      window.events=[];
       Math.random=()=>0;
       window.bank = Array.from({length:15}, (_,i)=>({id:i+1,module:i<4?'Safety':'Pumps',topic:i%2?'Topic B':'Topic A',difficulty:'medium',question:'Synthetic '+(i+1),options:['A','B','C','D'],correctIndex:2,explanation:'Synthetic explanation',isCalc:i%2===0}));
       window.attempts=[]; window.requests=[];
@@ -39,7 +44,7 @@ beforeAll(async () => {
         flushSync(() => window.session.handleTimeUp());
         flushSync(() => window.session.goBack());
       };
-      window.rerender=()=>root.render(<App/>);
+      window.rerender=()=>root.render(<><MarketingPageViewTracker/>{!location.pathname.startsWith("/us/states/") && <App/>}</>);
       window.rerender();
     `,
     },
@@ -82,7 +87,7 @@ beforeAll(async () => {
             const unavailableActivity={useMutation:()=>unavailableMutation};
             export const trpc={useUtils:()=>utils,auth:{me:anonymousIdentity},dashboardAuth:{me:{useQuery:()=>window.actor ? {...anonymousQuery,data:{email:window.actor}} : anonymousQuery}},
               assessmentActivity:{record:unavailableActivity,resume:unavailableActivity},stripe:{checkAccess:{useQuery:()=>({data:window.access,isLoading:window.accessLoading})}},
-              funnelAnalytics:{track:{useMutation:()=>({mutate(){}})}},quiz:{getMissedQuestions:{useQuery:()=>({data:{total:1,questionIds:[2]},refetch:()=>Promise.resolve()})}},
+              funnelAnalytics:{track:{useMutation:()=>({mutate(input){window.events.push(input)}})}},quiz:{getMissedQuestions:{useQuery:()=>({data:{total:1,questionIds:[2]},refetch:()=>Promise.resolve()})}},
               dashboard:{bookmarkedQuestions:{useQuery:()=>({data:[{questionId:3}]})},lowConfidenceQuestions:{useQuery:()=>({data:[{questionId:4}]})}}};`,
             };
             return { contents: modules[args.path] };
@@ -101,18 +106,19 @@ beforeAll(async () => {
 afterAll(async () => {
   await browser?.close();
 });
-async function setup(course: string, search = "", hasAccess = true, actor?: string, previewCount?: number) {
+async function setup(course: string, search = "", hasAccess = true, actor?: string, previewCount?: number, origin = "https://practice.echelon.test") {
   const context = await browser.newContext();
   const page = await context.newPage();
+  // Exercise the real storefront checks with a synthetic document and no network.
   await context.route("**/*", route =>
-    route.request().url().startsWith("https://practice.echelon.test/")
+    route.request().url().startsWith(origin + "/")
       ? route.fulfill({
           contentType: "text/html",
           body: '<div id="root"></div>',
         })
       : route.abort("blockedbyclient")
   );
-  await page.goto("https://practice.echelon.test/" + search);
+  await page.goto(origin + "/" + search);
   await page.evaluate(
     ({ course, hasAccess, actor, previewCount }) => {
       Object.assign(window, { course, access: { hasAccess }, actor, previewCount });
@@ -124,7 +130,9 @@ async function setup(course: string, search = "", hasAccess = true, actor?: stri
     { course, hasAccess, actor, previewCount }
   );
   await page.addScriptTag({ content: script });
-  await page.waitForFunction(() => Boolean((window as any).session?.current?.id), undefined, { timeout: 1000 });
+  // A state page has no practice session yet. Its tagged arrival is the first event.
+  await page.waitForFunction(ad => ad ? (window as any).events?.length > 0 : Boolean((window as any).session?.current?.id),
+    search.startsWith("us/states/"), { timeout: 1000 });
   return page;
 }
 async function action(page: Page, name: string, value?: unknown) {
@@ -137,6 +145,97 @@ async function action(page: Page, name: string, value?: unknown) {
     );
   }, { name, value });
 }
+it("distinguishes a tagged Ottawa arrival from an answer and carries it to checkout", async () => {
+  const page = await setup("class2-ww",
+    "class2-ww?province=ON&utm_source=meta&utm_medium=paid_social&utm_campaign=ottawa_wwt2&utm_content=ropec_class2&fbclid=discard", false, undefined, undefined, "https://echeloninstitute.ca");
+  try {
+    const events = () => page.evaluate(() => (window as any).events);
+    const landing = (await events()).filter((e: any) => e.event === "meta_landing");
+    expect(landing).toEqual([{ event: "meta_landing", metaAd: "ottawa-class2", visitorId: expect.any(String) }]);
+    expect((await events()).some((e: any) => e.event === "marketing_page_viewed" || e.event === "meta_practice_started")).toBe(false);
+    await action(page, "handleTimeUp");
+    expect((await events()).some((e: any) => e.event === "meta_practice_started")).toBe(false);
+    await action(page, "handleNext");
+    await action(page, "setSelected", 0);
+    await action(page, "handleConfirm");
+    await action(page, "handleNext");
+    await action(page, "setSelected", 2);
+    await action(page, "handleConfirm");
+    expect((await events()).filter((e: any) => e.event === "meta_practice_started")).toEqual([
+      { ...landing[0], event: "meta_practice_started" },
+    ]);
+    const checkout = await page.evaluate(() => {
+      history.replaceState({}, "", "/pricing?province=ON");
+      return (window as any).readCheckout();
+    });
+    expect(checkout.analyticsContext).toMatchObject({ channel: "meta", metaAd: "ottawa-class2" });
+    expect(JSON.stringify([checkout, await events()])).not.toContain("discard");
+  } finally { await page.context().close(); }
+});
+
+it("credits an ad for a new answer, never for practice restored from an earlier visit", async () => {
+  const origin = "https://echeloninstitute.ca";
+  const tagged = "class2-ww?province=ON&utm_source=meta&utm_medium=paid_social&utm_campaign=ottawa_wwt2&utm_content=ropec_class2";
+  const page = await setup("class2-ww", "class2-ww?province=ON", true, "synthetic@learner.test", undefined, origin);
+  try {
+    for (const answer of [0, 2]) {
+      await action(page, "setSelected", answer);
+      await action(page, "handleConfirm");
+      await action(page, "handleNext");
+    }
+    const earlier = await page.evaluate(() => (window as any).session.history.map((entry: any) => entry.questionId));
+    expect(earlier).toHaveLength(2);
+    // The learner comes back later through an ad and finds the earlier answers waiting.
+    const next = await page.context().newPage();
+    await next.goto(origin + "/" + tagged);
+    await next.evaluate(() => {
+      Object.assign(window, { course: "class2-ww", actor: "synthetic@learner.test", access: { hasAccess: true } });
+    });
+    await next.addScriptTag({ content: script });
+    await expect.poll(() => next.evaluate(() => (window as any).session?.history.map((entry: any) => entry.questionId))).toEqual(earlier);
+    const names = () => next.evaluate(() => (window as any).events.map((e: any) => e.event).filter((name: string) => name.startsWith("meta_")));
+    await action(next, "goBack");
+    await action(next, "handleNext");
+    expect(await names()).toEqual(["meta_landing"]);
+    await action(next, "setSelected", 0);
+    await action(next, "handleConfirm");
+    await action(next, "handleNext");
+    await action(next, "setSelected", 0);
+    await action(next, "handleConfirm");
+    expect(await names()).toEqual(["meta_landing", "meta_practice_started"]);
+  } finally { await page.context().close(); }
+});
+
+it("keeps a US state ad through a practice answer and an untagged pricing link", async () => {
+  const url = new URL(usMetaLink("US-NC")!);
+  const page = await setup("nc-water-treatment", url.pathname.slice(1) + url.search, false, undefined, undefined, url.origin);
+  try {
+    const events = () => page.evaluate(() => (window as any).events);
+    const landed = (await events()).filter((e: any) => e.event === "meta_landing");
+    expect(landed).toEqual([{ event: "meta_landing", metaAd: "us-nc-operators", visitorId: expect.any(String) }]);
+    expect(await events()).toContainEqual(expect.objectContaining({
+      event: "marketing_page_viewed", market: "US", region: "US-NC", channel: "meta",
+    }));
+    await page.evaluate(() => {
+      history.pushState({}, "", "/us/practice/nc-water-treatment?country=US&state=NC");
+      (window as any).rerender();
+    });
+    await expect.poll(() => page.evaluate(() => (window as any).session?.current?.id)).toBeTruthy();
+    await action(page, "setSelected", 2);
+    await action(page, "handleConfirm");
+    expect((await events()).filter((e: any) => e.event.startsWith("meta_"))).toEqual([
+      landed[0], { ...landed[0], event: "meta_practice_started" },
+    ]);
+    const checkout = await page.evaluate(() => {
+      history.replaceState({}, "", "/pricing?country=US&state=NC");
+      return (window as any).readCheckout();
+    });
+    expect(checkout.analyticsContext).toMatchObject({
+      channel: "meta", metaAd: "us-nc-operators", market: "US", region: "US-NC",
+    });
+  } finally { await page.context().close(); }
+});
+
 it("rebuilds the WPI practice queue and history on a market switch", async () => {
   const page = await setup("wpi-class2-water-coll", "?country=US&state=OR");
   try {

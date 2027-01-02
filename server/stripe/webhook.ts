@@ -1,4 +1,4 @@
-import { checkoutHash, paymentDimensions } from "../marketingDimensions";
+import { checkoutHash, metaPurchaseFields, paymentDimensions } from "../marketingDimensions";
 import { isUsTeamOrganization, isUsTeamSubscription, stripeObjectId } from "./usTeamContract";
 import { createHash } from "node:crypto";
 import { individualCheckoutState } from "../../shared/funnelNavigation";
@@ -272,6 +272,9 @@ export function registerStripeWebhook(app: Express) {
             customerName: webhookCustomerName, productKey, productName: productName ?? productKey,
             // Preserve the actual native or historical receipt currency.
             amountCAD: amountPaidCents, paymentCurrency, stripeSessionId, stripePaymentIntentId,
+            // Save the bounded tag with the order. Analytics after commit can fail
+            // and the payment guard deliberately skips those events on replay.
+            ...metaPurchaseFields(session),
             // The language the buyer checked out in, for the receipt only.
             emailLocale: session.metadata?.site_locale === "fr" ? "fr" : "en",
             ...(usCheckout ? {

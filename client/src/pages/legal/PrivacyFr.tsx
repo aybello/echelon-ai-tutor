@@ -9,7 +9,7 @@ const PRIVACY_MAIL = "mailto:abello@echeloninstitute.ca?subject=Demande%20de%20c
 export default function PrivacyFr() {
   return (
     <>
-      <LegalHeader title="Confidentialité et sécurité" updated="Mise à jour le 21 décembre 2026" />
+      <LegalHeader title="Confidentialité et sécurité" updated="Mise à jour le 2 janvier 2027" />
 
       <LegalSection title="1. Qui nous sommes">
         <p>Echelon Institute est une plateforme indépendante de préparation aux examens pour les opérateurs en eau potable et en eaux usées au Canada et aux États-Unis. Nous ne sommes pas une autorité de certification.</p>
@@ -78,6 +78,7 @@ export default function PrivacyFr() {
       </LegalSection>
 
       <LegalSection title="8. Témoins et stockage pour l'analyse">
+        <p>Lorsque la mesure de l’activité est permise, nous conservons dans votre onglet, pour la durée de la session, un code court associé à une publicité Meta reconnue au Canada ou aux États-Unis. Un nouveau lien de campagne remplace l’attribution précédente. Les administrateurs d’Echelon peuvent comparer les visites, les débuts de pratique, les nouvelles demandes de plan d’étude et les achats de cours par campagne. Nous utilisons un hachage à sens unique du courriel pour les nouvelles demandes. Nous transmettons le code de la publicité à Stripe lors du paiement individuel et le conservons avec la commande payée. Ces rapports ne transmettent aucun événement à Meta. Le refus de la mesure et les signaux Do Not Track et Global Privacy Control désactivent cette attribution.</p>
         <p>Les administrateurs autorisés d'Echelon peuvent consulter l'activité d'apprentissage enregistrée ainsi que les dates et méthodes des connexions réussies, afin de soutenir les apprenants et d'exploiter le service. Les nouveaux rapports internes de connexion conservent un identifiant de compte dérivé par le serveur ou un hachage à sens unique du courriel vérifié, la méthode et l'heure, et non les mots de passe, codes, jetons, adresses IP, historiques de navigation ni le texte des conversations avec le tuteur. Ils respectent les refus de mesure existants, Do Not Track et Global Privacy Control. L'historique des connexions peut être incomplet; le temps d'étude enregistré n'est pas le temps total passé en ligne. Ces rapports ne sont pas transmis à des services publicitaires ou d'analyse publique.</p>
         <p>Nous pouvons conserver une invitation à un groupe ou un code de parrainage dans le stockage de session de votre onglet pendant la connexion ou le paiement. Si vous vérifiez votre courriel pour une offre de parrainage, un témoin signé qui contient votre courriel et le code de l’offre peut confirmer cette vérification pendant 30 minutes au maximum.</p>
         <p>Echelon utilise des témoins pour maintenir votre session après la connexion. Les rapports internes sur le produit conservent aussi, dans le stockage local, un identifiant de navigateur pseudonyme persistant; le serveur le hache avant d'enregistrer les événements. Les catégories d'acquisition sont conservées pour la session du navigateur. Vous pouvez effacer les témoins et le stockage local dans les paramètres de votre navigateur; la <a href="/account" style={LINK}>page Compte</a> offre aussi des commandes de déconnexion.</p>
