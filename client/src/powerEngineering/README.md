@@ -113,3 +113,21 @@ account, paper, release, access and filter. Scores still use the base session.
 Clear the entire scoped subtree on an identity or grant change. An empty
 selection stays empty. No route, active bank, dashboard mutation or product
 is registered here.
+
+### Flashcards and matching games (standalone)
+
+Call `useStudyProgress(scope, study)` in an authorized parent with the existing
+study deck and rounds. Pass its `flashcards`, `game`, `onFlashcards` and
+`onGame` to the shared tools through the course host. Use the returned `key`
+for the mounted tools, display `warning` as an alert and use
+`persistProgress={false}` to label this progress as tab-only. Keep these two
+checkpoints separate from the practice snapshot so another tab cannot replace
+them while saving an unrelated action.
+
+Supply an opaque owner key, the paper, the immutable release version and the
+verified access mode. The ordered IDs, sections and round boundaries identify
+the meaning of each saved position. Change the release version whenever
+content changes. Unmount while access is unresolved. Clear the departing
+account's `pe:study:` entries from tab storage at sign-out. The host remains
+responsible for access and release verification. This hook contains no deck
+content and makes no requests.
