@@ -10,6 +10,7 @@ import { TEXAS_ELECTRICIAN_MOCK_POOL_SIZE } from "@shared/texasElectricianBluepr
 import { TEXAS_ELECTRICIAN_LIMITS } from "@shared/texasElectricianPage";
 import { useUSExamSchedule } from "@/hooks/useUSExamSchedule";
 import type { OperatorInventory } from "@shared/operatorInventory";
+import { useEffect, useRef } from "react";
 import { Link, Redirect, useRoute, useSearch } from "wouter";
 import {
   ArrowRight,
@@ -225,6 +226,12 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
     path: course.path,
     usOnly: us,
   });
+  // "Unlock all questions" and Pricing link straight to the pass. The browser looks for it
+  // before this page has drawn it, so go there once it exists.
+  const passRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (window.location.hash === "#exam-pass") passRef.current?.scrollIntoView({ block: "start" });
+  }, [course.path]);
   useStructuredData(
     graph([
       {
@@ -339,7 +346,7 @@ function CoursePage({ course }: { course: CourseSeoPage }) {
                 </a>
               </div>
             </div>
-            <aside id="exam-pass" aria-label="Individual Exam Pass" className="scroll-mt-20 rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm">
+            <aside id="exam-pass" ref={passRef} aria-label="Individual Exam Pass" className="scroll-mt-20 rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm">
               <p className="text-sm font-semibold text-slate-500">
                 Individual Exam Pass
               </p>

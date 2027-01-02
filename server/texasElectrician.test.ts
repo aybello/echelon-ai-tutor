@@ -22,7 +22,7 @@ import { electricianTestDb, type FakeDbOptions } from "./electricianDb.fixture";
 import { seededRandom } from "./electrician309a.fixture";
 import { issuedMockQuestions, mockOwner, scoredMockQuestionNums, verifyMockSession } from "./mockExamSession";
 import { gatherNextStepInput } from "./nextStepData";
-import { STATIC_PAGE_META } from "./pageSsr";
+import { regionalPageMeta, STATIC_PAGE_META } from "./pageSsr";
 import { appRouter } from "./routers";
 import { isStateMockReserve } from "./stateMockReserve";
 import { brandedShell } from "./staticHead";
@@ -69,6 +69,19 @@ beforeEach(() => {
   ENV.cookieSecret = "unit-test-secret-not-production";
 });
 afterEach(() => vi.mocked(Math.random).mockRestore?.());
+
+describe("Pricing before the app loads", () => {
+  const pricing = (host: string) => regionalPageMeta(STATIC_PAGE_META.find(page => page.path === "/pricing")!, host).bodyHtml ?? "";
+
+  it("lists the Texas electrician pass on the US site only", () => {
+    const us = pricing("echelonpass.com");
+    expect(us).toContain('<a href="/courses/tx-journeyman-electrician">Texas Journeyman Electrician</a>: US$99 for 12 months');
+    expect(us).not.toContain("CA$");
+    expect(pricing("echeloninstitute.ca")).not.toContain("Texas Journeyman");
+    // The operator catalogue itself stays about water and wastewater.
+    expect(regionalPageMeta(STATIC_PAGE_META.find(page => page.path === "/us/courses")!, "echelonpass.com").bodyHtml).not.toContain("Texas Journeyman");
+  });
+});
 
 describe("Texas electrician score history", () => {
   const history = (input: object) => learner().exam.getHistory({ sessionId: "test", examType: COURSE, ...input } as never);
