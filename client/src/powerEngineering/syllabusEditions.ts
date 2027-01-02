@@ -10,13 +10,13 @@ const editions = {
     source:
       "https://www.sopeec.org/media/4wgp4xhy/syllabus1stclassrevised2014.pdf",
     manifest:
-      "cce354cc757ff404d27e1320c22a212c39ad667acf0eaf9d840d860d062c72ea",
+      "59ca1b573e275a772d7e07bffade89ba456f9c5fa72818cc901941f408dcb84e",
   },
   2: {
     printed: "2024-11",
     source: "https://www.sopeec.org/syllabus/second-class/",
     manifest:
-      "02b77638a326b2a13b982a023c93cd14eb6e0a5fb85a26a1bc549000287fc997",
+      "a732fbf53cacdaac83d35c09837119308de7e6db3f892ecf4d318ffd19366555",
   },
   3: {
     printed: "2022-11",
