@@ -1,0 +1,118 @@
+.pe-drawing {
+  color: #0c2340;
+  font:
+    17px/1.45 "Source Sans 3",
+    sans-serif;
+  background: #fff;
+  border: 1px solid var(--echelon-line, #d9e3ef);
+  border-radius: 14px;
+  min-width: 0;
+  max-width: 100%;
+  container-type: inline-size;
+}
+.pe-drawing figure,
+.pe-drawing p {
+  margin: 0;
+}
+.pe-drawing figure > figcaption,
+.pe-drawing [role="group"],
+.pe-drawing button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pe-drawing figure > figcaption {
+  padding: 10px 14px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 17px;
+}
+.pe-drawing strong {
+  font:
+    800 18px Manrope,
+    sans-serif;
+}
+.pe-drawing button {
+  justify-content: center;
+  cursor: pointer;
+  border: 1px solid #bdcde0;
+  background: white;
+  color: var(--echelon-blue, #1757b8);
+  border-radius: 10px;
+  font:
+    600 16px "Source Sans 3",
+    sans-serif;
+  padding: 8px 10px;
+  min-height: 44px;
+  min-width: 44px;
+}
+.pe-drawing button svg {
+  width: 18px;
+  height: 18px;
+}
+.pe-drawing button:hover:not([aria-disabled="true"]) {
+  background: #e8f1ff;
+  border-color: currentColor;
+}
+.pe-drawing button[aria-disabled="true"] {
+  cursor: default;
+  color: #71849b;
+  background: #f5f7fa;
+}
+.pe-drawing output {
+  text-align: center;
+  min-width: 5ch;
+  font:
+    500 15px "IBM Plex Mono",
+    monospace;
+}
+.pe-drawing-view {
+  box-sizing: content-box;
+  overflow: auto;
+  --pe-view-height: min(58vh, 600px);
+  max-height: var(--pe-view-height);
+  border-block: 1px solid var(--echelon-line, #d9e3ef);
+}
+.pe-drawing-view img {
+  display: block;
+  margin-inline: auto;
+  max-width: none;
+  height: auto;
+}
+.pe-drawing summary {
+  padding: 12px 16px;
+  min-height: 44px;
+  color: #154e98;
+  cursor: pointer;
+  font-weight: 600;
+}
+.pe-drawing details p {
+  margin: 0 16px 16px;
+  max-width: 72ch;
+  overflow-wrap: anywhere;
+  color: #32475f;
+}
+.pe-drawing-status {
+  min-height: 185px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 12px;
+}
+.pe-drawing :focus-visible,
+.pe-drawing:focus-visible {
+  outline: 3px solid var(--echelon-blue, #1757b8);
+  outline-offset: 2px;
+}
+.pe-drawing .pe-drawing-view:focus-visible {
+  outline-offset: -3px;
+}
+@container (max-width: 350px) {
+  .pe-drawing figure > figcaption {
+    padding: 10px 12px;
+  }
+  .pe-drawing [role="group"] {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+}

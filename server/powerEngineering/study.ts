@@ -2,6 +2,7 @@ import {
   defineCourseSuite,
   validateCourseSuiteSources,
   type CourseSuiteDefinition,
+  type StudyFormula,
   type StudyLesson,
 } from "../../shared/courseSuite";
 import {
@@ -68,12 +69,87 @@ function required(text: string) {
   return text;
 }
 
+export type FormulaSheet = {
+  paper: string;
+  version: string;
+  entries: readonly {
+    key: string;
+    title: string;
+    formula: string;
+    units: string;
+    use: string;
+    example: string;
+    mistake: string;
+  }[];
+};
+
+// These sheet keys cover topics that the syllabus combines or subdivides.
+// Resolve them once per section, never once per matching subtopic.
+const formulaAliases: Partial<Record<Paper, readonly string[]>> = {
+  "3A-2": ["7d", "7e", "8d", "10a", "10b", "10c", "10d", "10e", "10f"],
+  "3B-1": ["13e", "15a", "15b"],
+  "3B-2": ["19a", "19b", "22b"],
+  "2B2": ["16g"],
+  "1A1": ["1c", "1d", "1e", "1f", "1h", "1l"],
+  "1A2": ["2i", "2j"],
+  "1B2": ["6g"],
+};
+
+function sectionFormulas(
+  paper: Paper,
+  sheet: FormulaSheet | undefined,
+  groups: ReadonlyMap<string, Topic[]>
+) {
+  const formulas = new Map<string, StudyFormula[]>();
+  if (sheet === undefined) return formulas;
+  if (
+    paper === "1B1" ||
+    sheet?.paper !== paper ||
+    typeof sheet.version !== "string" ||
+    !sheet.version.trim() ||
+    !Array.isArray(sheet.entries) ||
+    !sheet.entries.length
+  )
+    throw new Error("Invalid Power Engineering formula sheet");
+
+  const allowed = new Set<string>([
+    ...syllabus[paper].map(([key]) => key),
+    ...(formulaAliases[paper] ?? []),
+  ]);
+  const seen = new Set<string>();
+  for (const entry of sheet.entries) {
+    const key = required(entry?.key);
+    const topic = /^(.+)-(?:0[1-9]|[1-9]\d)$/.exec(key)?.[1];
+    if (!topic || !allowed.has(topic) || seen.has(key))
+      throw new Error("Invalid or duplicate formula key");
+    seen.add(key);
+    const area = areaFor(paper, topic);
+    if (!groups.has(area)) throw new Error("Missing formula section");
+    const entries = formulas.get(area) ?? [];
+    entries.push({
+      name: required(entry.title),
+      formula: required(entry.formula),
+      note: [
+        `Units: ${required(entry.units)}`,
+        `Use: ${required(entry.use)}`,
+        `Example: ${required(entry.example)}`,
+        `Mistake: ${required(entry.mistake)}`,
+      ].join(" "),
+    });
+    formulas.set(area, entries);
+  }
+  return formulas;
+}
+
 // Topics keep their own goals and examples inside a numbered syllabus section.
 // Fourth Class already has notes by section and uses its own drawing references.
 export function sectionLessons(
   paper: Paper,
-  topics: readonly Topic[]
+  topics: readonly Topic[],
+  sheet?: FormulaSheet
 ): StudyLesson[] {
+  if (!Object.hasOwn(syllabus, paper))
+    throw new Error("Unknown Power Engineering paper");
   if (paperFormat(paper).level === 4)
     throw new Error("Use the Fourth Class section notes");
   const index = new Map(topics.map(t => [t.key, t]));
@@ -94,6 +170,7 @@ export function sectionLessons(
     groups.set(area, group);
   }
 
+  const formulas = sectionFormulas(paper, sheet, groups);
   return Array.from(groups, ([area, group]) => ({
     area,
     title: required(group[0].subject),
@@ -110,6 +187,7 @@ export function sectionLessons(
     workedExample: required(group[0].example),
     mistakes: group.map(t => required(t.mistake)),
     takeaway: group[0].principle,
+    ...(formulas.has(area) ? { formulas: formulas.get(area)! } : {}),
   }));
 }
 
