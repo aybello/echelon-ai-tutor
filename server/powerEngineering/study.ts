@@ -8,6 +8,10 @@ import {
   paperFormat,
   type Paper,
 } from "../../client/src/powerEngineering/papers";
+import {
+  areaFor,
+  checkPaperId,
+} from "../../client/src/powerEngineering/practiceTopics";
 import { syllabus } from "../../client/src/powerEngineering/topics";
 
 import {
@@ -62,13 +66,6 @@ function required(text: string) {
   if (typeof text !== "string" || !text.trim())
     throw new Error("Incomplete Power Engineering note");
   return text;
-}
-
-function areaFor(paper: Paper, key: string) {
-  if (paperFormat(paper).level === 4 || paper === "5th") return key;
-  const section = key.match(/^\d+/)?.[0];
-  if (!section) throw new Error("Missing syllabus section");
-  return section;
 }
 
 // Topics keep their own goals and examples inside a numbered syllabus section.
@@ -147,15 +144,9 @@ export function checkStudySources(
     areas.some((k, i) => !k || k !== def.sections[i])
   )
     throw new Error("Unexpected Power Engineering sections");
-  const checkId = (id: string, marker: string) => {
-    const prefix = "PE-" + paper + "-" + marker + "-";
-    const suffix = id.slice(prefix.length);
-    if (!id.startsWith(prefix) || !/^\d{4}$/.test(suffix) || suffix === "0000")
-      throw new Error("Unexpected paper or pool");
-  };
   const cardCounts = new Map<string, number>();
   for (const card of source.cards) {
-    checkId(card.id, "F");
+    checkPaperId(paper, card.id, "F");
     cardCounts.set(card.area, (cardCounts.get(card.area) ?? 0) + 1);
   }
   if (def.sections.some(area => (cardCounts.get(area) ?? 0) < 6))
@@ -166,7 +157,7 @@ export function checkStudySources(
   ] as const) {
     const represented = new Set<string>();
     for (const item of source[pool]) {
-      checkId(item.id, marker);
+      checkPaperId(paper, item.id, marker);
       if (
         Object.keys(item).some(
           k => !["id", "area", "stem", "options", "topic"].includes(k)

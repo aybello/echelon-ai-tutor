@@ -23,7 +23,7 @@ it("links every national paper to its class printing and exact inventory", async
       expect(result.id).toBe(`SOPEEC-${level}-${result.printed}`);
       previous = result.id;
       expect(result.source).toMatch(/^https:\/\/www\.sopeec\.org\//);
-      expect(result.hasBank).toBe(paper !== "1B1");
+      expect(result.hasBank).toBe(true);
       expect(result.packages).toHaveLength(paper === "4A" ? 2 : 1);
       for (const entry of result.packages) {
         const source = inventory.stages[entry.stage];
@@ -78,5 +78,20 @@ it("holds only the affected class until the revised scope is checked", async () 
   expect(await resolveSyllabus("4A", null, update.slice(1))).toEqual(held);
   expect(await resolveSyllabus("4A", null, [update[1], update[1]])).toEqual(
     held
+  );
+});
+
+it("tracks both partial First Class written pools before any full form exists", async () => {
+  const draft = await mapped("1B1");
+  expect(draft.packages).toHaveLength(1);
+  expect(draft.packages[0]).toMatchObject({
+    stage: 6,
+    practice: 3,
+    reserved: 4,
+    practiceSha256: expect.stringMatching(/^[a-f0-9]{64}$/),
+    reservedSha256: expect.stringMatching(/^[a-f0-9]{64}$/),
+  });
+  expect(draft.packages[0].practiceSha256).not.toEqual(
+    draft.packages[0].reservedSha256
   );
 });
