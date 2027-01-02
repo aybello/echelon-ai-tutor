@@ -116,7 +116,9 @@ describe("HomepageCourseDiscovery actual render", () => {
     it(`defaults to Canada, with one heading and separate trade/team links at ${width}px`, async () => {
       const page = await render({ width, initialProvince: "on" });
       try {
-        expect(await page.getByRole("heading", { name: "Find your course", exact: true }).count()).toBe(1);
+        expect(await page.getByRole("heading", { name: "What’s your trade?", exact: true }).count()).toBe(1);
+        // Water starts chosen, and it is the one card that is not a link.
+        expect(await page.getByRole("list", { name: "Trades" }).locator('[aria-current="true"]').innerText()).toContain("Water & wastewater");
         const tabs = page.getByRole("tablist", { name: "Exam country" });
         expect(await tabs.getByRole("tab").allTextContents()).toEqual(["Canada", "United States"]);
         expect(await page.getByRole("tab", { name: "Canada", selected: true }).count()).toBe(1);
@@ -127,7 +129,7 @@ describe("HomepageCourseDiscovery actual render", () => {
         expect(await page.getByLabel("3. Level").isDisabled()).toBe(true);
         expect(await page.getByRole("link", { name: "Looking for a US exam?" }).count()).toBe(0);
         expect(await page.getByRole("link", { name: /Electrician/ }).count()).toBe(1);
-        expect(await page.getByRole("link", { name: /Electrician.*Red Seal.*Across Canada/ }).getAttribute("href")).toBe("/electrician-309a");
+        expect(await page.getByRole("link", { name: /Electrician.*Red Seal.*Across Canada/ }).getAttribute("href")).toBe("/courses/electrician-309a");
         expect(await page.getByRole("link", { name: /Machinist.*429A.*Free/ }).getAttribute("href")).toBe("/machinist-429a");
         expect(await canada.locator(".homepage-course-discovery__trade").count()).toBe(2);
         const provinceTop = (await page.getByLabel("1. Province").boundingBox())!.y;

@@ -212,7 +212,7 @@ test("real homepage keeps the approved light technical design and both free OIT 
   await expect(previewTrigger).toHaveAttribute("aria-expanded", "false");
   await expect(previewTrigger).toBeFocused();
   await expect(page.locator(".homepage-hero").getByRole("link",{name:"Find your course",exact:true})).toHaveAttribute("href", "#find-course");
-  await expect(page.locator("#courses").getByRole("heading",{name:"Find your course",exact:true})).toBeVisible();
+  await expect(page.locator("#courses").getByRole("heading",{name:"What’s your trade?",exact:true})).toBeVisible();
   await expect(page.locator("#courses").getByLabel("1. Province")).toBeEnabled();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.screenshot({path:"test-results/ui-workspace/homepage-mobile.png",fullPage:true});
@@ -940,7 +940,7 @@ test("downloaded HTML works offline with the same styled screens", async ({page,
   test.skip(!process.env.UI_PREVIEW_HTML, "Build the single-file review artifact first.");
   await context.setOffline(true);
   await page.goto(pathToFileURL(process.env.UI_PREVIEW_HTML!).href);
-  await expect(page.getByRole("heading", {name:"Find your course"})).toBeVisible();
+  await expect(page.getByRole("heading", {name:"What’s your trade?"})).toBeVisible();
   await page.getByRole("button", {name:"Manager dashboard",exact:true}).click();
   await expect(page.getByRole("heading", {name:"Your operators"})).toBeVisible();
   await openManagerReport(page);

@@ -111,6 +111,7 @@ After deployment, run `pnpm exec tsx scripts/verifyRegionalSeo.ts` from the rele
 
 **23 December 2026** · The owner's instruction: "The site needs to be uniform."
 
+- **Visitors choose a trade first.** The homepage asks "What's your trade?" with Water already chosen and its course finder open below. "Find my course" stays one click away in the menu, beside a Trades menu that lists the same trades on computers and phones. Both read [one list](../../shared/trades.ts). A trade's page opens on its own country's site.
 - **A province, a state and a course page share their parts.** [CatalogueParts](../../client/src/components/CatalogueParts.tsx) holds the header, title band, requirements panel, course card and footer. Change the part, not one country's page. This replaces the separate US state layout and its second menu.
 - **Every course on sale has a public page.** [The catalogue](../../shared/seoCatalog.ts) includes each released US state course. Releasing another needs its own [study example](../../shared/usStateCourseExamples.ts), and the test recalculates every worked answer.
 - **Independence is stated once on a page and in the footer.** Course cards do not repeat it. This replaces the warning on each US card. A course opened from a state that does not use its exam still shows [that note](../../client/src/components/USCourseFit.tsx) beside the buy button, and stays on sale.

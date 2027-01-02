@@ -266,6 +266,16 @@
 .echelon-resource-link:hover { background: var(--echelon-surface-soft); }
 .echelon-resource-link span { font-size: 12px; font-weight: 750; }
 .echelon-resource-link small { color: var(--echelon-muted); font-size: 10px; line-height: 1.4; }
+/* The Trades menu. Phones show the same list, open, inside the site menu. */
+.echelon-trades { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.echelon-trade-link { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 12px; align-items: center; }
+.echelon-trade-link span { font-size: 15px; }
+.echelon-trade-link small { font-size: 13px; }
+.echelon-trade-link svg { grid-row: 1 / span 2; color: var(--echelon-blue); }
+.echelon-trade-link[aria-current="true"] { background: #eff6ff; }
+.echelon-trade-shortcuts { display: flex; flex-wrap: wrap; gap: 0 14px; padding: 0 12px 6px 44px; }
+.echelon-trade-shortcuts a { display: inline-flex; align-items: center; min-height: 32px; color: var(--echelon-blue); font-size: 13px; font-weight: 650; text-decoration: none; }
+.echelon-trade-shortcuts a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Study tools share the masthead's width and sit below the global menu. */
 .echelon-course-bar {
@@ -393,6 +403,11 @@
 .echelon-mobile-resources { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 12px 0; border-top: 1px solid var(--echelon-line); }
 .echelon-mobile-resources > span { grid-column: 1 / -1; margin-bottom: 3px; color: var(--echelon-muted); font-size: 9px; font-weight: 750; letter-spacing: 0.09em; text-transform: uppercase; }
 .echelon-mobile-resources a { padding: 7px 4px; color: var(--echelon-copy); font-size: 11px; font-weight: 600; text-decoration: none; }
+.echelon-mobile-trades { grid-column: 1 / -1; padding-bottom: 6px; border-bottom: 1px solid var(--echelon-line); }
+.echelon-mobile-trades > strong { display: block; padding: 2px 4px 4px; color: var(--echelon-ink); font-size: 14px; }
+.echelon-mobile-trades .echelon-trade-link { display: grid; padding: 8px 4px; gap: 1px 12px; }
+.echelon-mobile-trades .echelon-trade-shortcuts { padding: 0 4px 4px 36px; gap: 0 18px; }
+.echelon-mobile-trades .echelon-trade-shortcuts a { min-height: 44px; padding: 0; color: var(--echelon-blue); font-size: 14px; }
 .echelon-mobile-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 12px; border-top: 1px solid var(--echelon-line); }
 .echelon-mobile-actions a { min-height: 40px; display: flex; align-items: center; justify-content: center; gap: 7px; border-radius: 9px; color: var(--echelon-blue); background: #eff6ff; font-size: 11px; font-weight: 750; text-decoration: none; }
 .echelon-mobile-actions .echelon-mobile-pricing-link { grid-column: 1 / -1; color: #fff; background: var(--echelon-teal); }

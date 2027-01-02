@@ -1,10 +1,11 @@
 import { inventoryDate } from "@shared/operatorInventory";
 import { FinderInventory } from "@/hooks/useOperatorInventory";
 import { useContext, useId, type KeyboardEvent } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { useLocation, useSearch } from "wouter";
 import type { ExamFamily } from "@shared/courseRegistry";
-import { TRADES, US_TRADES, type Trade } from "@shared/trades";
+import { TRADES, US_TRADES, tradePageHref, type Trade } from "@shared/trades";
+import type { SiteRegion } from "@shared/sitePolicy";
 import { TRADE_ICONS } from "@/lib/tradeIcons";
 import CourseFinder from "./CourseFinder";
 import { useT } from "@/lib/siteLanguage";
@@ -25,23 +26,28 @@ const COUNTRIES = [
 type Country = (typeof COUNTRIES)[number]["id"];
 
 /** One card for each trade. Each country lists only the trades it has a course for. */
-function TradePaths({ trades }: { trades: readonly Trade[] }) {
+function TradePaths({ trades, region }: { trades: readonly Trade[]; region: SiteRegion }) {
   const t = useT();
   return (
-    <div className="homepage-course-discovery__paths">
+    <ul className="homepage-course-discovery__paths" aria-label={t("Trades", "Métiers")}>
       {trades.map(trade => {
         const Icon = TRADE_ICONS[trade.id];
-        const label = <div><strong>{t(trade.name.en, trade.name.fr)}</strong>
-          <span>{t(trade.detail.en, trade.detail.fr)}</span>
-        </div>;
-        // Water's course finder is already open just below.
-        return trade.id === "water"
-          ? <div key={trade.id} className="homepage-course-discovery__water"><Icon size={22} aria-hidden="true" />{label}</div>
-          : <a key={trade.id} className="homepage-course-discovery__trade" href={trade.start}>
-            <Icon size={22} aria-hidden="true" />{label}<ArrowUpRight size={16} aria-hidden="true" />
-          </a>;
+        const chosen = trade.id === "water";
+        const body = <>
+          <span className="homepage-course-discovery__icon"><Icon size={22} aria-hidden="true" /></span>
+          <span className="homepage-course-discovery__trade-text">
+            <strong>{t(trade.name.en, trade.name.fr)}</strong>
+            <span>{t(trade.detail.en, trade.detail.fr)}</span>
+          </span>
+          {chosen ? <Check size={18} aria-hidden="true" /> : <ArrowRight size={18} aria-hidden="true" />}
+        </>;
+        // Water starts chosen, with its course finder open just below. Every other trade opens its own page.
+        return <li key={trade.id}>
+          {chosen ? <div className="homepage-course-discovery__water" aria-current="true">{body}</div>
+            : <a className="homepage-course-discovery__trade" href={tradePageHref(trade, region, window.location.hostname)}>{body}</a>}
+        </li>;
       })}
-    </div>
+    </ul>
   );
 }
 
@@ -91,9 +97,22 @@ export default function HomepageCourseDiscovery({
     event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[nextIndex]?.focus();
   };
 
+  // Operators only. The other trades state their own counts on their own pages.
+  const operatorHeading = <div className="homepage-course-discovery__operator">
+    <h3>{t("Find your operator course", "Trouvez votre cours d’opérateur")}</h3>
+    <p className="homepage-course-discovery__inventory">
+      <strong>{format(inventory.questions)} {t("operator practice questions", "questions de pratique pour les opérateurs")}</strong>
+      <span>{format(inventory.canada)} {t("for Canada", "pour le Canada")} · {format(inventory.us)} {t("for the US", "pour les États-Unis")}</span>
+      {!inventory.live && <small>{t(`As of ${inventoryDate("en")}`, `Au ${inventoryDate("fr")}`)}</small>}
+    </p>
+  </div>;
+
   return (
     <div className="homepage-course-discovery">
-      <h2 className="homepage-course-discovery__title">{t("Find your course", "Trouvez votre cours")}</h2>
+      <div className="homepage-course-discovery__heading">
+        <h2 className="homepage-course-discovery__title">{t("What’s your trade?", "Quel est votre métier?")}</h2>
+        <p>{t("Choose one to see its exams, free questions and prices.", "Choisissez-en un pour voir ses examens, ses questions gratuites et ses prix.")}</p>
+      </div>
       <div
         className="homepage-course-discovery__countries"
         role="tablist"
@@ -116,12 +135,6 @@ export default function HomepageCourseDiscovery({
         ))}
       </div>
 
-      <p className="homepage-course-discovery__inventory">
-        <strong>{format(inventory.questions)} {t("operator practice questions", "questions de pratique pour les opérateurs")}</strong>
-        <span>{format(inventory.canada)} {t("for Canada", "pour le Canada")} · {format(inventory.us)} {t("for the US", "pour les États-Unis")}</span>
-        {!inventory.live && <small>{t(`As of ${inventoryDate("en")}`, `Au ${inventoryDate("fr")}`)}</small>}
-      </p>
-
       {/* Selections live in separate URL keys, so switching never discards either path. */}
       <div
         className="homepage-course-discovery__panel"
@@ -131,7 +144,8 @@ export default function HomepageCourseDiscovery({
         hidden={country !== "canada"}
         tabIndex={0}
       >
-        <TradePaths trades={TRADES} />
+        <TradePaths trades={TRADES} region="CA" />
+        {country === "canada" && operatorHeading}
         {country === "canada" && <CourseFinder initialProvince={initialProvince} onProvinceSelected={onProvinceSelected} onCourseSelected={onCourseSelected} />}
       </div>
 
@@ -143,8 +157,8 @@ export default function HomepageCourseDiscovery({
         hidden={country !== "us"}
         tabIndex={0}
       >
-        <TradePaths trades={US_TRADES} />
-        <p className="homepage-course-discovery__intro">{t("Choose where you write your operator exam, your system and your level.", "Choisissez où vous passez votre examen, votre domaine et votre niveau.")}</p>
+        <TradePaths trades={US_TRADES} region="US" />
+        {country === "us" && operatorHeading}
         {country === "us" && <CourseFinder country="us" />}
       </div>
 

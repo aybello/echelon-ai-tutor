@@ -1,4 +1,5 @@
 import { getAllCourses, resolveCourseKey, type CourseEntry, type TrackType } from "./courseRegistry";
+import { SITE_ORIGINS, siteForHostname, type SiteRegion } from "./sitePolicy";
 
 /**
  * The trades Echelon teaches.
@@ -28,7 +29,7 @@ export const TRADES: readonly Trade[] = [
   {
     id: "water",
     name: { en: "Water & wastewater", fr: "Eau potable et eaux usées" },
-    detail: { en: "Find an operator course below", fr: "Choisissez un cours ci-dessous" },
+    detail: { en: "OIT to Class 4, WPI and Québec", fr: "OIT à la classe 4, WPI et Québec" },
     start: "/#find-course",
     links: [],
   },
@@ -36,7 +37,7 @@ export const TRADES: readonly Trade[] = [
     id: "electrician",
     name: { en: "Electrician", fr: "Électricien" },
     detail: { en: "Red Seal · Across Canada", fr: "Sceau rouge · Partout au Canada (anglais)" },
-    start: "/electrician-309a",
+    start: "/courses/electrician-309a",
     links: [
       { label: { en: "About the electrician course", fr: "À propos du cours d’électricien" }, detail: { en: "Exam facts, price and what is included", fr: "Examen, prix et contenu (en anglais)" }, href: "/courses/electrician-309a" },
       { label: { en: "Practise free", fr: "Exercices gratuits" }, detail: { en: "15 questions with no account", fr: "15 questions sans compte (en anglais)" }, href: "/electrician-309a" },
@@ -60,7 +61,7 @@ export const US_TRADES: readonly Trade[] = [
   {
     id: "water",
     name: { en: "Water & wastewater", fr: "Eau potable et eaux usées" },
-    detail: { en: "Find an operator course below", fr: "Choisissez un cours ci-dessous" },
+    detail: { en: "Operator exams by state", fr: "Examens d’opérateur par État (anglais)" },
     start: "/#find-course",
     links: [],
   },
@@ -76,6 +77,15 @@ export const US_TRADES: readonly Trade[] = [
     ],
   },
 ];
+
+/**
+ * Where a trade's own page opens. A Canadian course belongs on the Canadian site and a US course on the US site,
+ * so a link shown on the other site goes across. A preview copy is neither, and keeps the visitor where they are.
+ */
+export function tradePageHref(trade: Trade, region: SiteRegion, hostname?: string): string {
+  const here = siteForHostname(hostname)?.region;
+  return here && here !== region ? SITE_ORIGINS[region] + trade.start : trade.start;
+}
 
 /**
  * Every exam track belongs to one trade. This is the only place that says which,
