@@ -30,7 +30,7 @@ vi.mock("wouter", () => ({
   Link: ({ children, ...props }: { children: React.ReactNode; href: string }) => createElement("a", props, children),
 }));
 
-import SiteNav, { COURSE_LINKS, NAV_LINKS, RESOURCE_LINKS } from "../components/SiteNav";
+import SiteNav, { NAV_LINKS, RESOURCE_LINKS } from "../components/SiteNav";
 
 beforeEach(() => {
   vi.stubGlobal("React", React);
@@ -63,7 +63,9 @@ function labelsInOrder(html: string, labels: string[]) {
   }
 }
 
-const homeLabels = ["Find my course", "Continuing education", "Teams", "US", "Resources"];
+/** Every trade, with Water's shortcuts. */
+const TRADE_HREFS = ["/#courses", "/?province=on#find-course", "/wpi", "/courses/electrician-309a", "/machinist-429a"];
+const homeLabels = ["Find my course", "Trades", "Continuing education", "Teams", "US", "Resources"];
 
 
 describe("shared Canadian navigation", () => {
@@ -79,7 +81,7 @@ describe("shared Canadian navigation", () => {
       labelsInOrder(desktop(render(path)), homeLabels);
     }
     const us = desktop(render("/us"));
-    labelsInOrder(us, ["Find my course", "Teams", "Jobs", "Blog", "US", "Resources"]);
+    labelsInOrder(us, ["Find my course", "Trades", "Teams", "Jobs", "Blog", "US", "Resources"]);
     expect(us).toContain('href="/us/courses">Find my course</a>');
     expect(us).not.toContain('href="/#find-course"');
     for (const href of ["/partnerships", "/jobs", "/blog"]) expect(us).not.toContain(`href="${href}"`);
@@ -104,8 +106,7 @@ describe("shared Canadian navigation", () => {
       else expect(links).toContain('href="/partnerships"');
     }
     expect(html).not.toMatch(/href="\/(?:pricing|us\/courses)|#course-prices|echelon-(?:mobile-)?pricing-link/);
-    expect(html).not.toContain('aria-controls="echelon-courses-menu"');
-    expect(mobile(html)).not.toContain("<span>Course options</span>");
+    expect(html).not.toMatch(/echelon-trade|>Trades/);
     expect(html).toContain('href="/team" class="echelon-dashboard-link');
     expect(mobile(html)).toContain('href="/team"');
   });
@@ -128,14 +129,15 @@ describe("shared Canadian navigation", () => {
 
   it("uses My courses for an explicitly requested learning header", () => {
     const links = desktop(render("/", { variant: "learning" }));
-    labelsInOrder(links, ["My courses", ...homeLabels.slice(1)]);
+    labelsInOrder(links, ["My courses", ...homeLabels.slice(2)]);
+    expect(links).not.toContain(">Trades");
     expect(links).toContain('href="/continuing-education"');
   });
 
   it("keeps the same destinations throughout the Canadian site", () => {
     state.openMenus = true;
     const home = desktop(render());
-    for (const item of [...COURSE_LINKS, ...RESOURCE_LINKS]) expect(home).toContain(`href="${item.href}"`);
+    for (const href of [...TRADE_HREFS, ...RESOURCE_LINKS.map(item => item.href)]) expect(home).toContain(`href="${href}"`);
     const homeResources = home.split('aria-label="Resource options">')[1];
     expect(homeResources).toContain('href="/blog" class="echelon-resource-link"');
     const otherResources = desktop(render("/about")).split('aria-label="Resource options">')[1];
@@ -153,7 +155,6 @@ describe("shared Canadian navigation", () => {
     expect(RESOURCE_LINKS.map(({ href }) => href)).toEqual([
       "/continuing-education", "/guides", "/equipment-lab", "/formulas", "/career", "/command", "/about",
     ]);
-    expect(COURSE_LINKS.map(({ href }) => href)).toEqual(["/#courses", "/wpi", "/electrician-309a", "/machinist-429a"]);
   });
 
   it.each(["/", "/about", "/jobs", "/blog", "/guides"])("leads with the finder and account actions on %s and groups every secondary link once", path => {
@@ -167,11 +168,53 @@ describe("shared Canadian navigation", () => {
     for (const href of ["/partnerships", "/jobs", "/blog"]) expect(actions).not.toContain(`href="${href}"`);
     const group = (name: string) => menu.split(`<summary>${name}`)[1].split("</details>")[0];
     for (const item of RESOURCE_LINKS.filter(item => item.href !== "/about")) expect(group("Study resources")).toContain(`href="${item.href}"`);
-    for (const item of COURSE_LINKS) expect(group("Course options")).toContain(`href="${item.href}"`);
+    // The trades are listed open, never behind another tap.
+    const trades = menu.split('class="echelon-mobile-trades"')[1].split("</section>")[0];
+    expect(trades).not.toContain("<details");
+    for (const href of TRADE_HREFS) expect(trades).toContain(`href="${href}"`);
     for (const href of ["/teams", "/partnerships", "/municipal-solutions"]) expect(group("For employers")).toContain(`href="${href}"`);
     for (const href of ["/blog", "/jobs", "/about"]) expect(menu.split('class="echelon-mobile-community">')[1]).toContain(`href="${href}"`);
     const targets = Array.from(menu.matchAll(/<a[^>]* href="([^"]+)"/g), m => m[1]);
     expect(new Set(targets).size).toBe(targets.length);
+  });
+});
+
+describe("Trades menu", () => {
+  const items = (html: string) => Array.from(html.matchAll(/<a href="([^"]+)" class="echelon-resource-link echelon-trade-link"( aria-current="true")?/g), m => [m[1], !!m[2]]);
+
+  it("keeps the course finder one click away, beside the menu", () => {
+    for (const path of ["/", "/about", "/wpi"]) expect(desktop(render(path)), path).toContain('<a class="echelon-nav-link" href="/#find-course">Find my course</a>');
+  });
+
+  it("marks the trade of the page being viewed, on computers and phones", () => {
+    state.openMenus = true;
+    for (const [path, trade] of [["/class1-water", "/#courses"], ["/courses/electrician-309a", "/courses/electrician-309a"], ["/machinist-429a", "/machinist-429a"], ["/about", undefined]] as const) {
+      const html = render(path, { variant: "marketing" });
+      for (const menu of [desktop(html), mobile(html)]) {
+        expect(items(menu).filter(([, current]) => current).map(([href]) => href), path).toEqual(trade ? [trade] : []);
+        expect(items(menu)).toHaveLength(3);
+      }
+    }
+  });
+
+  it("lists only trades with a US course on the US site, and opens each on its own site", () => {
+    state.openMenus = true;
+    for (const [host, water, electrician] of [
+      ["echelonpass.com", "/#find-course", "/courses/tx-journeyman-electrician"],
+      ["echeloninstitute.ca", "/us#find-course", "https://echelonpass.com/courses/tx-journeyman-electrician"],
+    ]) {
+      vi.stubGlobal("window", { location: { host, hash: "", pathname: "/us" } });
+      const html = render("/us");
+      for (const menu of [desktop(html), mobile(html)]) expect(items(menu), host).toEqual([[water, false], [electrician, false]]);
+      expect(html).not.toMatch(/machinist|309a/i);
+    }
+  });
+
+  it("opens Water on the Québec certificates from a Québec page", () => {
+    state.openMenus = true;
+    const quebec = desktop(render("/quebec"));
+    expect(items(quebec)[0]).toEqual(["/quebec#courses", false]);
+    expect(quebec).toContain('href="/quebec#qc-certificats">Find my course</a>');
   });
 });
 

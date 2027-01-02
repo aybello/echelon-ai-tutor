@@ -25,10 +25,11 @@ vi.mock("wouter", () => ({
     createElement("a", props, children),
 }));
 
-import SiteNav, { COURSE_LINKS, NAV_LINKS, RESOURCE_LINKS } from "../components/SiteNav";
+import SiteNav, { NAV_LINKS, RESOURCE_LINKS } from "../components/SiteNav";
 
 const PRIMARY_LABELS = [
   "Find my course",
+  "Trades",
   "Continuing education",
   "Teams",
   "US",
@@ -124,16 +125,6 @@ describe("primary navigation hierarchy", () => {
     ]);
   });
 
-  it("keeps all grouped course destinations available to mobile navigation", () => {
-    // Operator courses lead the menu. The free trades course closes it.
-    expect(COURSE_LINKS).toEqual([
-      { label: "Ontario courses", href: "/#courses", description: "Operator certification preparation" },
-      { label: "Western Canada", href: "/wpi", description: "WPI and provincial preparation" },
-      { label: "Red Seal Electrician", href: "/electrician-309a", description: "Red Seal exam prep. 309A in Ontario" },
-      { label: "429A Machinist · Free", href: "/machinist-429a", description: "115 practice questions and a separate 135-question mock" },
-    ]);
-  });
-
   it("does not duplicate Partnerships inside Resources", () => {
     expect(RESOURCE_LINKS.some((link) => link.href === "/partnerships")).toBe(false);
   });
@@ -145,7 +136,7 @@ describe("primary navigation hierarchy", () => {
   it("keeps the same public destinations available alongside My courses in learning mode", () => {
     const links = desktopLinks("/class1-water", "learning");
     expect(links).toContain("My courses");
-    expectLabelsInOrder(links, ["My courses", ...PRIMARY_LABELS.slice(1)]);
+    expectLabelsInOrder(links, ["My courses", ...PRIMARY_LABELS.slice(2)]);
   });
 
   it("keeps secondary links out of the main row and retains the direct employer route", () => {

@@ -6,7 +6,7 @@ import { waterPracticeFromQuery } from "@shared/usWaterPractice";
 import { usPracticeNavigation } from "@/lib/usPracticeNavigation";
 import { regionalDiscoverySearch, hostnameFromAuthority, countryEntry, isEmployerPath, marketingRegion, siteForHostname } from "@shared/sitePolicy";
 import { LanguageSwitch, useSiteLanguage } from "@/lib/siteLanguage";
-import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import { Link, useSearch } from "wouter";
 import {
   ArrowRight, BookOpen, ChevronDown, CircleUserRound, FileCheck2, FlaskConical, Gamepad2,
@@ -18,9 +18,8 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { getActiveWorkspaceTab, getCourseForPath, getCourseWorkspaceTabs, getMobileWorkspaceTabs, isSharedFormulaPath, regionalWpiStudySearch } from "@/lib/courseNavigation";
 import { buildPricingHref, courseProvinceHref, signInHref } from "@shared/funnelNavigation";
 import { resolveCourseKey, type CourseEntry } from "@shared/courseRegistry";
-import { tradeMenuForPath, tradeOf } from "@shared/trades";
+import { TRADES, US_TRADES, tradeForPath, tradeMenuForPath, tradeOf, tradePageHref, type TradeId } from "@shared/trades";
 import { TRADE_ICONS } from "@/lib/tradeIcons";
-import { frenchCodeList, quebecCourseCodes } from "@shared/quebecCourseCodes";
 import { readUSStudyContext } from "@shared/usStudyContext";
 import { statePracticeBank } from "@shared/pennsylvaniaBanks";
 import { getStateByCode, selectedUSCatalogueCourse, usCatalogueCourses } from "@shared/usExamRouting";
@@ -39,12 +38,10 @@ export const NAV_LINKS = [
   { label: "US", href: "/us" },
 ];
 
-// Operator courses first: they are what most visitors come for. The free trades course closes the list.
-export const COURSE_LINKS = [
-  { label: "Ontario courses", href: "/#courses", description: "Operator certification preparation" },
-  { label: "Western Canada", href: "/wpi", description: "WPI and provincial preparation" },
-  { label: "Red Seal Electrician", href: "/electrician-309a", description: "Red Seal exam prep. 309A in Ontario" },
-  { label: "429A Machinist · Free", href: "/machinist-429a", description: "115 practice questions and a separate 135-question mock" },
+/** Shortcuts under Water in the Trades menu. */
+export const WATER_LINKS = [
+  { label: "Ontario", href: "/?province=on#find-course" },
+  { label: "Western Canada", href: "/wpi" },
 ];
 
 export const RESOURCE_LINKS = [
@@ -74,11 +71,7 @@ const NAV_FR: Record<string, string> = {
   "Echelon Command": "Echelon Command", "Incident response practice": "Pratique d'intervention",
   "About Echelon": "À propos d'Echelon", "Our learning approach": "Notre approche",
   "Operator learning articles and updates": "Articles et nouvelles pour opérateurs",
-  "Ontario courses": "Cours de l'Ontario (en anglais)", "Operator certification preparation": "Préparation à la certification",
-  "Western Canada": "Ouest canadien (en anglais)", "WPI and provincial preparation": "Préparation WPI et provinciale",
-  "429A Machinist · Free": "Machiniste 429A · Gratuit (en anglais)", "Red Seal Electrician": "Électricien, Sceau rouge (en anglais)",
-  "Red Seal exam prep. 309A in Ontario": "Préparation à l’examen du Sceau rouge. 309A en Ontario",
-  "115 practice questions and a separate 135-question mock": "115 questions de pratique et un examen blanc de 135 questions",
+  "Trades": "Métiers", "Ontario": "Ontario (en anglais)", "Western Canada": "Ouest canadien (en anglais)",
   "Practice": "Pratique", "Mock exam": "Examen blanc", "Mock Exam": "Examen blanc", "Flashcards": "Cartes mémoire",
   "Formulas": "Formules", "Games": "Jeux", "Notes": "Notes", "AI Tutor": "Tuteur IA", "Study notes": "Notes d'étude", "Progress": "Progrès", "More": "Plus",
   "More study tools": "Plus d’outils d’étude", "Close navigation menu": "Fermer le menu", "Open navigation menu": "Ouvrir le menu",
@@ -88,16 +81,9 @@ const NAV_FR: Record<string, string> = {
   "US study resources": "Ressources d’étude américaines", "Noncredit learning": "Formation non créditée",
   "Guides, formulas and exam references": "Guides, formules et documents d’examen",
   "Lessons without state CEU approval": "Cours sans approbation de crédits par l’État",
-  "Course options": "Cours offerts", "Admin dashboard": "Tableau de bord admin", "Echelon Institute home": "Accueil Echelon Institute",
+  "Admin dashboard": "Tableau de bord admin", "Echelon Institute home": "Accueil Echelon Institute",
 };
-/** "OPA et ORD, en français", from the live Quebec courses in the registry. */
-function quebecMenuDescription(): string {
-  const list = frenchCodeList(quebecCourseCodes());
-  return list ? `${list}, en français` : "Certificats de qualification, en français";
-}
-const QUEBEC_COURSE_LINKS = [
-  { label: "Cours du Québec", href: "/quebec#qc-certificats", description: quebecMenuDescription() },
-];
+const QUEBEC_LINK = { label: "Québec, en français", href: "/quebec#qc-certificats" };
 
 const MUNICIPAL_LINK = { label: "Municipal solutions", href: "/municipal-solutions", description: "Custom software and automation for utilities" };
 const PUBLIC_RESOURCE_LINKS = [
@@ -237,53 +223,53 @@ function isPathActive(currentPath: string, href: string): boolean {
   return href === "/" ? current === "/" : current === href || current.startsWith(`${href}/`);
 }
 
-function CoursesMenu({ currentPath, links, finderHref, label, options }: { currentPath: string; links: typeof COURSE_LINKS; finderHref: string; label: string; options: string }) {
-  const [open, setOpen] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const active = links.some((item) => isPathActive(currentPath, item.href));
-  const closeWithFocus = () => {
-    setOpen(false);
-    requestAnimationFrame(() => triggerRef.current?.focus());
-  };
+interface TradeItem {
+  id: TradeId; label: string; description: string; href: string; current: boolean;
+  links: readonly { label: string; href: string }[];
+}
 
-  useEffect(() => {
-    const close = (event: MouseEvent) => {
-      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false);
-    };
-    document.addEventListener("mousedown", close);
-    return () => document.removeEventListener("mousedown", close);
-  }, []);
-
+/** The same trades, in the same order, in the menu on computers and phones. */
+function TradeList({ items, onNavigate }: { items: readonly TradeItem[]; onNavigate?: () => void }) {
   return (
-    <div className="echelon-courses" ref={rootRef} onKeyDown={(event) => { if (open && event.key === "Escape") { event.preventDefault(); closeWithFocus(); } }}>
-      <a className={`echelon-nav-link${active ? " is-active" : ""}`} href={finderHref}>{label}</a>
-      <button ref={triggerRef} type="button" className="echelon-nav-link" aria-label={options} onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-controls={open ? "echelon-courses-menu" : undefined}>
-        <ChevronDown size={14} aria-hidden="true" />
-      </button>
-      {open && (
-        <div id="echelon-courses-menu" className="echelon-courses-menu" aria-label={options}>
-          {links.map((item) => (
-            <a key={item.href} href={item.href} className="echelon-resource-link" aria-current={isPathActive(currentPath, item.href) ? "page" : undefined} onClick={() => setOpen(false)}>
+    <ul className="echelon-trades">
+      {items.map(item => {
+        const Icon = TRADE_ICONS[item.id];
+        return (
+          <li key={item.id}>
+            <a href={item.href} className="echelon-resource-link echelon-trade-link" aria-current={item.current ? "true" : undefined} onClick={onNavigate}>
+              <Icon size={20} aria-hidden="true" />
               <span>{item.label}</span>
               <small>{item.description}</small>
             </a>
-          ))}
-        </div>
-      )}
+            {item.links.length > 0 && <div className="echelon-trade-shortcuts">
+              {item.links.map(link => <a key={link.href} href={link.href} onClick={onNavigate}>{link.label}</a>)}
+            </div>}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** One click still opens the course finder. The menu beside it lists every trade. */
+function TradesMenu({ items, finderHref, finderLabel, label }: { items: readonly TradeItem[]; finderHref: string; finderLabel: string; label: string }) {
+  const { open, setOpen, rootRef, triggerRef, onKeyDown } = useDropdown();
+  return (
+    <div className="echelon-courses" ref={rootRef} onKeyDown={onKeyDown}>
+      <a className="echelon-nav-link" href={finderHref}>{finderLabel}</a>
+      <button ref={triggerRef} type="button" className="echelon-nav-link" onClick={() => setOpen(value => !value)} aria-expanded={open} aria-controls={open ? "echelon-trades-menu" : undefined}>
+        {label} <ChevronDown size={14} aria-hidden="true" />
+      </button>
+      {open && <div id="echelon-trades-menu" className="echelon-courses-menu"><TradeList items={items} onNavigate={() => setOpen(false)} /></div>}
     </div>
   );
 }
 
-function ResourcesMenu({ currentPath, onNavigate, links = RESOURCE_LINKS, label = "Resources" }: { currentPath: string; onNavigate?: () => void; links?: typeof RESOURCE_LINKS; label?: string }) {
+/** Opens and closes a header menu. A click elsewhere or Escape closes it, and Escape returns to its button. */
+function useDropdown() {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const active = links.some((item) => isPathActive(currentPath, item.href));
-  const closeWithFocus = () => {
-    setOpen(false);
-    requestAnimationFrame(() => triggerRef.current?.focus());
-  };
 
   useEffect(() => {
     const close = (event: MouseEvent) => {
@@ -293,8 +279,21 @@ function ResourcesMenu({ currentPath, onNavigate, links = RESOURCE_LINKS, label 
     return () => document.removeEventListener("mousedown", close);
   }, []);
 
+  const onKeyDown = (event: ReactKeyboardEvent) => {
+    if (!open || event.key !== "Escape") return;
+    event.preventDefault();
+    setOpen(false);
+    requestAnimationFrame(() => triggerRef.current?.focus());
+  };
+  return { open, setOpen, rootRef, triggerRef, onKeyDown };
+}
+
+function ResourcesMenu({ currentPath, onNavigate, links = RESOURCE_LINKS, label = "Resources" }: { currentPath: string; onNavigate?: () => void; links?: typeof RESOURCE_LINKS; label?: string }) {
+  const { open, setOpen, rootRef, triggerRef, onKeyDown } = useDropdown();
+  const active = links.some((item) => isPathActive(currentPath, item.href));
+
   return (
-    <div className="echelon-resources" ref={rootRef} onKeyDown={(event) => { if (open && event.key === "Escape") { event.preventDefault(); closeWithFocus(); } }}>
+    <div className="echelon-resources" ref={rootRef} onKeyDown={onKeyDown}>
       <button ref={triggerRef} type="button" className={`echelon-nav-link${active ? " is-active" : ""}`} onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-controls={open ? "echelon-resources-menu" : undefined}>
         {label} <ChevronDown size={14} aria-hidden="true" />
       </button>
@@ -378,7 +377,6 @@ export default function SiteNav({
   const quebec = course?.examFamily === "qc-state" || (!regionalUS && (path === "/quebec" || path.startsWith("/quebec/") || new URLSearchParams(search).get("province")?.toUpperCase() === "QC"));
   // Filled in below for another US trade, whose course is not in the operator catalogue.
   const operatorFinderHref = quebec ? "/quebec#qc-certificats" : regionalCoursesHref ?? "/#find-course";
-  const showCoursesMenu = !regionalCoursesHref || quebec;
   const resourcesHref = `/us/resources${discoveryContext}`;
   const usCommunity = [
     { label: "Jobs", href: `/us/jobs${discoveryContext}` },
@@ -432,7 +430,14 @@ export default function SiteNav({
     : guideOnly ? `${regionalCoursesHref}#free-study`
     : regionalCoursesHref ? `${regionalCoursesHref}#course-prices`
     : quebec ? "/quebec#qc-certificats" : "/pricing";
-  const courseMenuLinks = fr || quebec ? [...QUEBEC_COURSE_LINKS, ...tl(COURSE_LINKS)] : COURSE_LINKS;
+  const currentTrade = course ? tradeOf(course) : tradeForPath(currentPath);
+  // Another US trade's page already sends "Find my course" to the homepage, so Water opens the operator courses.
+  const waterHref = usTrade ? "/us/courses" : regionalUS ? onUSHost ? "/#find-course" : "/us#find-course" : quebec ? "/quebec#courses" : "/#courses";
+  const tradeItems: TradeItem[] = (regionalUS ? US_TRADES : TRADES).map(trade => ({
+    id: trade.id, label: fr ? trade.name.fr : trade.name.en, description: fr ? trade.detail.fr : trade.detail.en,
+    href: trade.id === "water" ? waterHref : tradePageHref(trade, regionalUS ? "US" : "CA", hostname), current: trade.id === currentTrade,
+    links: trade.id !== "water" || regionalUS ? [] : [...(fr && !quebec ? [QUEBEC_LINK] : []), ...tl(WATER_LINKS)],
+  }));
   const mobileTools = regionalUS || otherTrade ? resourceLinks : RESOURCE_LINKS;
   const communityLinks = otherTrade ? [] : regionalUS ? usCommunity : NAV_LINKS.filter(item => item.href === "/jobs" || item.href === "/blog");
   const aboutLink = mobileTools.find(item => item.href.split("?")[0] === "/about")!;
@@ -557,9 +562,8 @@ export default function SiteNav({
         </SiteHomeLink>
 
         <div className="echelon-desktop-links">
-          {isEmployerRoute ? <Link href={teamsHref} className="echelon-nav-link">{t("Team training")}</Link> : learningMode ? <Link href="/account" className="echelon-nav-link">{t("My courses")}</Link> : showCoursesMenu
-            ? <CoursesMenu currentPath={currentPath} links={courseMenuLinks} finderHref={finderHref} label={t("Find my course")} options={t("Course options")} />
-            : <a className="echelon-nav-link" href={finderHref}>{t("Find my course")}</a>}
+          {isEmployerRoute ? <Link href={teamsHref} className="echelon-nav-link">{t("Team training")}</Link> : learningMode ? <Link href="/account" className="echelon-nav-link">{t("My courses")}</Link>
+            : <TradesMenu items={tradeItems} finderHref={finderHref} finderLabel={t("Find my course")} label={t("Trades")} />}
           {standardMenu && !otherTrade && <Link href="/continuing-education" className={`echelon-nav-link${isPathActive(currentPath, "/continuing-education") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/continuing-education") ? "page" : undefined}>{t("Continuing education")}</Link>}
           {!isEmployerRoute && !otherTrade && <Link href={teamsHref} className={`echelon-nav-link${isPathActive(currentPath, "/teams") ? " is-active" : ""}`} aria-current={isPathActive(currentPath, "/teams") ? "page" : undefined}>{t("Teams")}</Link>}
           {usTrade ? null : regionalUS ? usCommunity.map(item => {
@@ -695,13 +699,11 @@ export default function SiteNav({
               {isAdmin && <Link href="/admin" className="echelon-admin-link"><ShieldCheck size={17} aria-hidden="true" /> {t("Admin dashboard")}</Link>}
             </div>
             <div className="echelon-mobile-links">
-              {!isEmployerRoute && showCoursesMenu && (
-                <details>
-                  <summary>{t("Course options")} <ChevronDown size={17} aria-hidden="true" /></summary>
-                  <div className="echelon-mobile-resources">
-                    {courseMenuLinks.map(item => <a key={item.href} href={item.href}>{item.label}</a>)}
-                  </div>
-                </details>
+              {!isEmployerRoute && (
+                <section className="echelon-mobile-trades" aria-labelledby="echelon-mobile-trades-title">
+                  <strong id="echelon-mobile-trades-title">{t("Trades")}</strong>
+                  <TradeList items={tradeItems} />
+                </section>
               )}
               <details>
                 <summary>{t("Study resources")} <ChevronDown size={17} aria-hidden="true" /></summary>

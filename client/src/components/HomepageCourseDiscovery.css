@@ -31,11 +31,11 @@
   letter-spacing: -.035em;
 }
 
-.homepage-course-discovery .homepage-course-discovery__intro {
-  margin: 16px 0 0;
+.homepage-course-discovery__heading p {
+  margin: 6px 0 0;
   color: #41566d;
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.5;
 }
 
 .homepage-course-discovery .homepage-course-discovery__countries {
@@ -92,7 +92,7 @@
 }
 
 .homepage-course-discovery .course-finder-fields {
-  margin: 22px 0 18px;
+  margin: 18px 0;
 }
 
 .homepage-course-discovery .course-finder-fields label {
@@ -138,46 +138,58 @@
 .homepage-course-discovery__panel, .homepage-course-discovery__team { grid-column: 1 / -1; min-width: 0; }
 .homepage-course-discovery__paths {
   display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
   gap: 12px;
-  margin: 22px 0;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
 }
-.homepage-course-discovery .homepage-course-discovery__paths > :is(div, a) {
+.homepage-course-discovery__paths li { display: flex; min-width: 0; }
+.homepage-course-discovery .homepage-course-discovery__paths li > :is(div, a) {
   display: flex;
+  flex: 1;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   min-width: 0;
-  padding: 16px 18px;
+  padding: 16px;
   background: #fff;
   color: var(--discovery-ink);
-  border: 1px solid var(--discovery-line);
-  border-radius: var(--echelon-radius-control, 10px);
+  border: 1.5px solid var(--discovery-line);
+  border-radius: 12px;
   text-decoration: none;
   text-align: left;
   line-height: 1.3;
 }
-.homepage-course-discovery .homepage-course-discovery__paths > .homepage-course-discovery__water,
-.homepage-course-discovery .homepage-course-discovery__trade:hover {
+.homepage-course-discovery .homepage-course-discovery__paths li > .homepage-course-discovery__water {
   background: #eff6ff;
   border-color: var(--discovery-blue);
+  box-shadow: inset 0 0 0 1px var(--discovery-blue);
 }
+.homepage-course-discovery .homepage-course-discovery__trade:hover { background: #eff6ff; border-color: var(--discovery-blue); }
 .homepage-course-discovery__paths svg { flex-shrink: 0; color: var(--discovery-blue); }
-.homepage-course-discovery__trade svg:last-child { margin-left: auto; }
-.homepage-course-discovery__paths strong { font: 750 16px/1.3 Manrope, system-ui, sans-serif; letter-spacing: -.02em; }
-.homepage-course-discovery__paths span { display: block; margin-top: 4px; color: #44566e; font-size: 14px; }
-.homepage-course-discovery__team { margin-top: 4px; }
-@media (max-width: 850px) {
-  .homepage-course-discovery__paths { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 16px 0; }
-  .homepage-course-discovery .homepage-course-discovery__paths > .homepage-course-discovery__water { grid-column: 1 / -1; padding: 12px; }
-  .homepage-course-discovery .homepage-course-discovery__paths > a { padding: 12px; align-items: start; gap: 8px; }
+.homepage-course-discovery__icon { display: grid; flex-shrink: 0; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: #e3effd; }
+.homepage-course-discovery__water .homepage-course-discovery__icon { background: #fff; }
+.homepage-course-discovery__trade-text { flex: 1; min-width: 0; }
+.homepage-course-discovery__trade-text strong { display: block; font: 750 17px/1.3 Manrope, system-ui, sans-serif; letter-spacing: -.02em; }
+.homepage-course-discovery__trade-text span { display: block; margin-top: 3px; color: #44566e; font-size: 14px; line-height: 1.4; }
+.homepage-course-discovery__operator { margin-top: 26px; }
+.homepage-course-discovery .homepage-course-discovery__operator h3 {
+  margin: 0;
+  color: var(--discovery-ink);
+  font: 750 20px/1.3 Manrope, "Source Sans 3", system-ui, sans-serif;
+  letter-spacing: -.025em;
 }
+.homepage-course-discovery__team { margin-top: 4px; }
 @media (max-width: 680px) {
   .homepage-course-discovery { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .homepage-course-discovery__countries { margin-top: 12px; }
-  .homepage-course-discovery .homepage-course-discovery__paths > a { flex-wrap: wrap; gap: 5px; }
-  .homepage-course-discovery__trade div { width: 100%; order: 1; }
-  .homepage-course-discovery__paths strong { font-size: 15px; }
-  .homepage-course-discovery__paths span { font-size: 13px; }
+  /* The cards say enough here. Keep the operator finder's first step on the first screen. */
+  .homepage-course-discovery__heading p { display: none; }
+  .homepage-course-discovery__paths { gap: 8px; margin-top: 12px; }
+  .homepage-course-discovery .homepage-course-discovery__paths li > :is(div, a) { gap: 12px; padding: 8px 12px; }
+  .homepage-course-discovery__icon { width: 36px; height: 36px; }
+  .homepage-course-discovery__trade-text strong { font-size: 16px; }
+  .homepage-course-discovery__operator { margin-top: 20px; }
 }
 .homepage-course-discovery .homepage-course-discovery__team a {
   display: inline-flex;
@@ -228,12 +240,11 @@
 .homepage-course-discovery .course-finder select { min-width: 0; }
 
 .homepage-course-discovery .homepage-course-discovery__inventory {
-  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   gap: 4px 18px;
   align-items: baseline;
-  margin: 12px 0 0;
+  margin: 6px 0 0;
   color: #38526b;
   font-size: 16px;
   line-height: 1.45;

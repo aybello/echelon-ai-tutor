@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { getAllCourses, type CourseEntry } from "./courseRegistry";
 import { ALL_INDIVIDUAL_EXAM_TYPES, allAccessExamTypes, getUnlockedExamTypes } from "./products";
-import { TRADES, isWaterCourse, tradeForCourse, tradeOf } from "./trades";
+import { TRADES, US_TRADES, isWaterCourse, tradeForCourse, tradeOf, tradePageHref } from "./trades";
 
 describe("one list of trades", () => {
   it("places every course, generated rows and old aliases included, in exactly one listed trade", () => {
@@ -33,6 +33,15 @@ describe("one list of trades", () => {
       for (const text of [trade.name, trade.detail]) expect(text.en && text.fr, trade.id).toBeTruthy();
       expect(trade.start).toMatch(/^\/[a-z0-9#-]/);
     }
+  });
+
+  it("opens a trade's page on its own country's site, and stays put on a preview copy", () => {
+    const canada = TRADES.find(trade => trade.id === "electrician")!, texas = US_TRADES.find(trade => trade.id === "electrician")!;
+    expect(tradePageHref(canada, "CA", "echeloninstitute.ca")).toBe("/courses/electrician-309a");
+    expect(tradePageHref(canada, "CA", "www.echelonpass.com")).toBe("https://echeloninstitute.ca/courses/electrician-309a");
+    expect(tradePageHref(texas, "US", "echelonpass.com")).toBe("/courses/tx-journeyman-electrician");
+    expect(tradePageHref(texas, "US", "echeloninstitute.ca")).toBe("https://echelonpass.com/courses/tx-journeyman-electrician");
+    for (const host of [undefined, "localhost", "preview.example.test"]) expect(tradePageHref(canada, "CA", host)).toBe("/courses/electrician-309a");
   });
 });
 

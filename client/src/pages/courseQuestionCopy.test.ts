@@ -89,10 +89,10 @@ describe("released standard-course question copy", () => {
       expect(discovery).toContain(`format(inventory.${region})`);
     }
     expect(discovery).not.toContain("1,000+ practice questions");
-    expect(discovery).toContain("<TradePaths trades={TRADES} />");
-    expect(discovery).toContain("<TradePaths trades={US_TRADES} />");
+    expect(discovery).toContain('<TradePaths trades={TRADES} region="CA" />');
+    expect(discovery).toContain('<TradePaths trades={US_TRADES} region="US" />');
     expect(US_TRADES.map(trade => trade.start)).toEqual(["/#find-course", "/courses/tx-journeyman-electrician"]);
-    expect(TRADES.map(trade => trade.start)).toEqual(["/#find-course", "/electrician-309a", "/machinist-429a"]);
+    expect(TRADES.map(trade => trade.start)).toEqual(["/#find-course", "/courses/electrician-309a", "/machinist-429a"]);
   });
 
   it("preserves separate 309A inventory and mock length and OIT flashcard and mock counts", () => {

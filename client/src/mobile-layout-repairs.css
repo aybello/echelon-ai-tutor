@@ -56,11 +56,26 @@
   .homepage-footer-links strong { margin-bottom: 6px; }
 }
 
-/* The course picker has a separate link and disclosure button. */
+/* The finder link and the Trades menu sit side by side. */
 .echelon-courses { display: flex; align-items: center; }
-.echelon-courses > a.echelon-nav-link { padding-right: 2px; }
-.echelon-courses > button.echelon-nav-link { padding-inline: 6px; }
 .echelon-courses .echelon-courses-menu { left: 0; right: auto; max-height: calc(100dvh - 84px); overflow-y: auto; }
+
+/* The Trades menu. Phones show the same list, open, inside the site menu. */
+.echelon-trades { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.echelon-trade-link { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 12px; align-items: center; }
+.echelon-trade-link span { font-size: 15px; }
+.echelon-trade-link small { font-size: 13px; }
+.echelon-trade-link svg { grid-row: 1 / span 2; color: var(--echelon-blue); }
+.echelon-trade-link[aria-current="true"] { background: #eff6ff; }
+.echelon-trade-shortcuts { display: flex; flex-wrap: wrap; gap: 0 14px; padding: 0 12px 6px 44px; }
+.echelon-trade-shortcuts a { display: inline-flex; align-items: center; min-height: 32px; color: var(--echelon-blue); font-size: 13px; font-weight: 650; text-decoration: none; }
+.echelon-trade-shortcuts a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.echelon-mobile-trades { grid-column: 1 / -1; padding-bottom: 6px; border-bottom: 1px solid var(--echelon-line); }
+.echelon-mobile-trades > strong { display: block; padding: 2px 4px 4px; color: var(--echelon-ink); font-size: 14px; }
+.echelon-mobile-trades .echelon-trade-link { display: grid; padding: 8px 4px; gap: 1px 12px; }
+.echelon-mobile-trades .echelon-trade-shortcuts { padding: 0 4px 4px 36px; gap: 0 18px; }
+.echelon-mobile-trades .echelon-trade-shortcuts a { min-height: 44px; padding: 0; color: var(--echelon-blue); font-size: 14px; }
+
 @media (1160px < width < 1360px) {
   .echelon-site-header .echelon-nav-link { padding-inline: 6px; }
   .echelon-site-header .echelon-brand-copy small { display: none; }

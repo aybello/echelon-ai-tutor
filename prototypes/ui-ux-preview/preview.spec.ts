@@ -212,7 +212,7 @@ test("real homepage keeps the approved light technical design and both free OIT 
   await expect(previewTrigger).toHaveAttribute("aria-expanded", "false");
   await expect(previewTrigger).toBeFocused();
   await expect(page.locator(".homepage-hero").getByRole("link",{name:"Find your course",exact:true})).toHaveAttribute("href", "#find-course");
-  await expect(page.locator("#courses").getByRole("heading",{name:"Find your course",exact:true})).toBeVisible();
+  await expect(page.locator("#courses").getByRole("heading",{name:"What’s your trade?",exact:true})).toBeVisible();
   await expect(page.locator("#courses").getByLabel("1. Province")).toBeEnabled();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.screenshot({path:"test-results/ui-workspace/homepage-mobile.png",fullPage:true});
