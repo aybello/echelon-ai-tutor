@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { getCourseByKey } from "../shared/courseRegistry";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { questionAttempts, questions } from "../drizzle/schema";
 import { reviewedClarifications as clarifications } from "./examFormatClarifications";
@@ -188,7 +189,7 @@ describe("quick10.courses", () => {
   const course = (courseKey: string) => ({ courseKey, displayName: `${courseKey} full`, shortName: courseKey });
   it("gives an anonymous visitor nothing", async () => {
     const anon = quick10Router.createCaller({ user: null, studentEmail: null, req: {}, res: {} } as unknown as TrpcContext);
-    expect(await anon.courses()).toEqual({ courses: [], currentCourseKey: null });
+    expect(await anon.courses()).toEqual({ courses: [], currentCourseKey: null, currentByTrade: {} });
     expect(getAccessibleCoursesForIdentity).not.toHaveBeenCalled();
   });
   it("lists the courses a learner can open and picks the one studied most recently", async () => {
@@ -202,6 +203,15 @@ describe("quick10.courses", () => {
     vi.mocked(getAccessibleCoursesForIdentity).mockResolvedValue([course("class1-water")] as never);
     vi.mocked(resolvePrimaryStudyFocus).mockResolvedValue({ courseKey: null, examType: null, source: "none" } as never);
     expect((await caller().courses()).currentCourseKey).toBe("class1-water");
+  });
+  it("names where each trade opens for a learner with two, and nothing extra for a learner with one", async () => {
+    const real = ["oit", "class1-water", "electrician-309a"].map(key => getCourseByKey(key)!);
+    vi.mocked(resolvePrimaryStudyFocus).mockImplementation(async ({ unlockedExamTypes }) =>
+      ({ courseKey: unlockedExamTypes.includes("class1-water") ? "class1-water" : unlockedExamTypes[0], examType: null, source: "recent_activity" }));
+    vi.mocked(getAccessibleCoursesForIdentity).mockResolvedValue(real);
+    expect((await caller().courses()).currentByTrade).toEqual({ water: "class1-water", electrician: "electrician-309a" });
+    vi.mocked(getAccessibleCoursesForIdentity).mockResolvedValue(real.slice(0, 2));
+    expect((await caller().courses()).currentByTrade).toEqual({});
   });
   it("lists 309A for a learner who has a pass", async () => {
     vi.mocked(getAccessibleCoursesForIdentity).mockResolvedValue([course("electrician-309a"), course("class1-water")] as never);

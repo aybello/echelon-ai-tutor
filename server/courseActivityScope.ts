@@ -1,7 +1,8 @@
 import { TRPCError } from "@trpc/server";
 import { and, eq, inArray, isNull, notInArray, or, sql, gte, lt, type SQL } from "drizzle-orm";
-import { examResults, questionAttempts } from "../drizzle/schema";
-import { resolveCourseKey } from "../shared/courseRegistry";
+import { aiChatSessions, examResults, questionAttempts } from "../drizzle/schema";
+import { getAllCourses, resolveCourseKey } from "../shared/courseRegistry";
+import { tradeOf, type TradeId } from "../shared/trades";
 import { ELECTRICIAN_309A_PRACTICE_NUMBERS } from "../shared/electrician309aBlueprint";
 
 /** Course identity wins over old bank/history names. Never merge regulatory families. */
@@ -42,6 +43,27 @@ export function attemptCourseFilter(key: string) {
   return course.courseKey === "electrician-309a"
     ? and(matches, gte(questionAttempts.questionId, ELECTRICIAN_309A_PRACTICE_NUMBERS.first))!
     : matches;
+}
+
+/** Every name a trade's courses have been saved under. */
+const keysOfTrades = (included: (trade: TradeId) => boolean) => [...new Set(getAllCourses().filter(course => included(tradeOf(course)))
+  .flatMap(course => [course.courseKey, course.questionBankKey, ...course.aliases]))];
+
+/** Old records carry names no course uses any more. All of them predate the second trade, so they are about water. */
+function matchTrade(trade: TradeId, recordedKey: SQL) {
+  return trade === "water" ? notInArray(recordedKey, keysOfTrades(other => other !== "water"))
+    : inArray(recordedKey, keysOfTrades(other => other === trade));
+}
+
+/** Every saved answer in one trade, so a learner with two never sees them added together. */
+export function attemptTradeFilter(trade: TradeId) {
+  const recordedKey = sql`COALESCE(NULLIF(${questionAttempts.courseKey}, ''), NULLIF(${questionAttempts.bankKey}, ''), ${questionAttempts.examType})`;
+  return trade === "water" ? matchTrade(trade, recordedKey) : and(matchTrade(trade, recordedKey), answersToCurrentQuestions())!;
+}
+
+/** Tutor chats of one trade. A chat saved without a course belongs to every trade. */
+export function tutorTradeFilter(trade: TradeId) {
+  return or(isNull(aiChatSessions.examType), eq(aiChatSessions.examType, "general"), matchTrade(trade, sql`${aiChatSessions.examType}`))!;
 }
 
 /** Keep answers to the retired 309A bank out of review lists that are not

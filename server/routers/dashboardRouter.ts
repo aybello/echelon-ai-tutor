@@ -10,7 +10,7 @@ import { equipmentContext } from "../../shared/equipmentContext";
  */
 import { publicProcedure, router } from "../_core/trpc";
 import { getDb } from "../db";
-import { readCourseLearnerProfile, readOverallLearnerActivity } from "../courseLearnerProfile";
+import { countAnswerSessions, readCourseLearnerProfile, readOverallLearnerActivity } from "../courseLearnerProfile";
 import { readPracticeReviewCounts } from "../practiceReviewEligibility";
 import { READINESS_MODEL_VERSION } from "../_core/readiness";
 import { questionAttempts, studentProfiles, aiChatSessions, examDates, questions, bookmarks, examOutcomes, examResults, userFeedback } from "../../drizzle/schema";
@@ -22,17 +22,25 @@ import { z } from "zod";
 import { resolveEntitlementsByEmail } from "../_core/access";
 import { resolvePrimaryStudyFocus } from "../_core/studyFocus";
 import { getCourseByKey, resolveCourseKey } from "../../shared/courseRegistry";
-import { tradeForCourse } from "../../shared/trades";
+import { tradeForCourse, type TradeId } from "../../shared/trades";
 import { learnerVisibleQuestionFilter } from "../questionGovernance";
 import { resolveSitting, sittingDay, sittingStart } from "../outcomeEvidence";
 import { calculateReadinessSnapshot, readAttemptAccuracy } from "../readinessSnapshot";
-import { answersToCurrentQuestions, attemptCourseFilter, examCourseFilter } from "../courseActivityScope";
+import { answersToCurrentQuestions, attemptCourseFilter, attemptTradeFilter, examCourseFilter, tutorTradeFilter } from "../courseActivityScope";
 import { ELECTRICIAN_309A_PRACTICE_NUMBERS } from "../../shared/electrician309aBlueprint";
 import { readRevisionPlan } from "../revisionPlan";
 import { assertAccess, resolveAccessForRequest } from "../_core/accessService";
 import { gatherNextStepInput } from "../nextStepData";
 import { suggestNextStep, type NextStepInput } from "../../shared/nextStep";
 import { assertLearnerStateAllowed } from "../_core/assessmentOnlySession";
+
+const trade = z.enum(["water", "electrician", "machinist"] satisfies [TradeId, ...TradeId[]]).optional();
+const tradeScope = z.object({ trade }).optional();
+/** One course when the learner opened one. Otherwise every course in one trade, or everything for an older client. */
+const studyScope = z.object({ courseKey: z.string().optional(), trade }).optional();
+function inStudyScope(scope: z.infer<typeof studyScope>) {
+  return scope?.courseKey ? attemptCourseFilter(scope.courseKey) : scope?.trade && attemptTradeFilter(scope.trade);
+}
 
 /**
  * Resolves the dashboard identity from the tRPC context.
@@ -217,15 +225,14 @@ export const dashboardRouter = router({
    * Overview stats — hero numbers for the dashboard
    */
   overview: publicProcedure
-    .input(z.object({ courseKey: z.string().optional() }).optional())
+    .input(studyScope)
     .query(async ({ ctx, input }) => {
     const { userId, email } = await resolveDashboardIdentity(ctx);
     const db = await getDb();
     if (!db) return null;
 
-    const profile = input?.courseKey
-      ? await readCourseLearnerProfile(db, { userId, email }, input.courseKey)
-      : null;
+    const scope = inStudyScope(input);
+    const answerSessions = scope && await countAnswerSessions(db, and(attemptsWhere(userId, email), scope));
     const overallActivity = await readOverallLearnerActivity(db, { userId, email });
 
     // Get overall accuracy from attempts (works for both paths)
@@ -235,7 +242,7 @@ export const dashboardRouter = router({
         correct: sql<number>`SUM(CASE WHEN ${questionAttempts.correct} = 'yes' THEN 1 ELSE 0 END)`,
       })
       .from(questionAttempts)
-      .where(input?.courseKey ? and(attemptsWhere(userId, email), attemptCourseFilter(input.courseKey)) : attemptsWhere(userId, email));
+      .where(and(attemptsWhere(userId, email), scope));
 
     const total = Number(accuracyRow?.total ?? 0);
     const correct = Number(accuracyRow?.correct ?? 0);
@@ -245,14 +252,14 @@ export const dashboardRouter = router({
       overallAccuracy: total > 0 ? Math.round((correct / total) * 100) : 0,
       currentStreak: overallActivity.currentStreak,
       longestStreak: overallActivity.longestStreak,
-      totalSessions: profile?.totalSessions ?? overallActivity.totalSessions,
+      totalSessions: answerSessions ?? overallActivity.totalSessions,
     };
   }),
 
   /**
    * Daily activity — question count per day for the last 30 days
    */
-  dailyActivity: publicProcedure.query(async ({ ctx }) => {
+  dailyActivity: publicProcedure.input(tradeScope).query(async ({ ctx, input }) => {
     const { userId, email } = await resolveDashboardIdentity(ctx);
     const db = await getDb();
     if (!db) return [];
@@ -261,7 +268,7 @@ export const dashboardRouter = router({
     thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
 
     // Use Drizzle ORM for parameterized query (no sql.raw)
-    const identityWhere = attemptsWhere(userId, email);
+    const identityWhere = and(attemptsWhere(userId, email), inStudyScope(input));
 
     const result = await db.execute(sql`
       SELECT DATE_FORMAT(createdAt, '%Y-%m-%d') AS day, COUNT(*) AS total,
@@ -284,7 +291,7 @@ export const dashboardRouter = router({
   /**
    * Topic accuracy breakdown — per-topic correct/total
    */
-  topicAccuracy: publicProcedure.input(z.object({ courseKey: z.string().optional() }).optional()).query(async ({ ctx, input }) => {
+  topicAccuracy: publicProcedure.input(studyScope).query(async ({ ctx, input }) => {
     const { userId, email } = await resolveDashboardIdentity(ctx);
     const db = await getDb();
     if (!db) return { topics: [], weakTopics: [], strongTopics: [] };
@@ -297,7 +304,7 @@ export const dashboardRouter = router({
         correct: sql<number>`SUM(CASE WHEN ${questionAttempts.correct} = 'yes' THEN 1 ELSE 0 END)`,
       })
       .from(questionAttempts)
-      .where(and(attemptsWhere(userId, email), input?.courseKey ? attemptCourseFilter(input.courseKey) : undefined))
+      .where(and(attemptsWhere(userId, email), inStudyScope(input)))
       .groupBy(questionAttempts.topic)
       .orderBy(desc(sql`COUNT(*)`));
 
@@ -323,7 +330,7 @@ export const dashboardRouter = router({
   /**
    * Per-course breakdown — accuracy and count by examType
    */
-  courseBreakdown: publicProcedure.query(async ({ ctx }) => {
+  courseBreakdown: publicProcedure.input(tradeScope).query(async ({ ctx, input }) => {
     const { userId, email } = await resolveDashboardIdentity(ctx);
     const db = await getDb();
     if (!db) return [];
@@ -335,7 +342,7 @@ export const dashboardRouter = router({
         correct: sql<number>`SUM(CASE WHEN ${questionAttempts.correct} = 'yes' THEN 1 ELSE 0 END)`,
       })
       .from(questionAttempts)
-      .where(attemptsWhere(userId, email))
+      .where(and(attemptsWhere(userId, email), inStudyScope(input)))
       .groupBy(questionAttempts.examType)
       .orderBy(desc(sql`COUNT(*)`));
 
@@ -350,7 +357,7 @@ export const dashboardRouter = router({
   /**
    * Difficulty breakdown — easy/medium/hard accuracy
    */
-  difficultyBreakdown: publicProcedure.query(async ({ ctx }) => {
+  difficultyBreakdown: publicProcedure.input(tradeScope).query(async ({ ctx, input }) => {
     const { userId, email } = await resolveDashboardIdentity(ctx);
     const db = await getDb();
     if (!db) return [];
@@ -362,7 +369,7 @@ export const dashboardRouter = router({
         correct: sql<number>`SUM(CASE WHEN ${questionAttempts.correct} = 'yes' THEN 1 ELSE 0 END)`,
       })
       .from(questionAttempts)
-      .where(attemptsWhere(userId, email))
+      .where(and(attemptsWhere(userId, email), inStudyScope(input)))
       .groupBy(questionAttempts.difficulty);
 
     return rows.map((r) => ({
@@ -380,7 +387,7 @@ export const dashboardRouter = router({
    * (all new rows). Legacy rows (sessionId IS NULL) fall back to the original
    * 30-minute gap clustering so old data still renders correctly.
    */
-  recentSessions: publicProcedure.input(z.object({ courseKey: z.string().optional() }).optional()).query(async ({ ctx, input }) => {
+  recentSessions: publicProcedure.input(studyScope).query(async ({ ctx, input }) => {
     const { userId, email } = await resolveDashboardIdentity(ctx);
     const db = await getDb();
     if (!db) return [];
@@ -396,7 +403,7 @@ export const dashboardRouter = router({
         correct: sql<number>`SUM(CASE WHEN ${questionAttempts.correct} = 'yes' THEN 1 ELSE 0 END)`,
       })
       .from(questionAttempts)
-      .where(and(attemptsWhere(userId, email), input?.courseKey ? attemptCourseFilter(input.courseKey) : undefined, sql`${questionAttempts.sessionId} IS NOT NULL`))
+      .where(and(attemptsWhere(userId, email), inStudyScope(input), sql`${questionAttempts.sessionId} IS NOT NULL`))
       .groupBy(questionAttempts.sessionId, questionAttempts.examType, questionAttempts.quizMode)
       .orderBy(desc(sql`MIN(${questionAttempts.createdAt})`))
       .limit(10);
@@ -422,7 +429,7 @@ export const dashboardRouter = router({
         quizMode: questionAttempts.quizMode,
       })
       .from(questionAttempts)
-      .where(and(attemptsWhere(userId, email), input?.courseKey ? attemptCourseFilter(input.courseKey) : undefined, sql`${questionAttempts.sessionId} IS NULL`))
+      .where(and(attemptsWhere(userId, email), inStudyScope(input), sql`${questionAttempts.sessionId} IS NULL`))
       .orderBy(desc(questionAttempts.createdAt))
       .limit(200);
 
@@ -498,7 +505,7 @@ export const dashboardRouter = router({
   /**
    * Saved tutor history for the current verified identity, never an account/email union.
    */
-  aiSessionHistory: publicProcedure.query(async ({ ctx }) => {
+  aiSessionHistory: publicProcedure.input(tradeScope).query(async ({ ctx, input }) => {
     const { userId, email } = resolveDashboardIdentity(ctx);
     const db = await getDb();
     if (!db) {
@@ -520,7 +527,7 @@ export const dashboardRouter = router({
         summary: aiChatSessions.summary,
       })
       .from(aiChatSessions)
-      .where(identityWhere)
+      .where(and(identityWhere, input?.trade && tutorTradeFilter(input.trade)))
       .orderBy(desc(aiChatSessions.sessionStart), desc(aiChatSessions.id))
       .limit(10);
 
