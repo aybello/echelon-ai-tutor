@@ -9,7 +9,7 @@ const state = vi.hoisted(() => ({
   view: "progress", plan: undefined as unknown,
   topicQuery: vi.fn(), activationQuery: vi.fn(), focus: "oit", requests: [] as string[],
   passes: [] as { productKey: string; endsAt: Date | null; state: "active" | "ended" }[], unlocked: [] as string[],
-  shared: [] as string[], owner: "",
+  shared: [] as string[], owner: "", courses: [] as string[], byTrade: {} as Record<string, string>, queries: {} as Record<string, unknown>,
 }));
 vi.mock("wouter", () => ({
   Redirect: ({ to }: { to: string }) => createElement("a", { href: to }, "Redirect"),
@@ -36,7 +36,12 @@ vi.mock("@/lib/trpc", () => ({
         get: (_target, procedure) => ({
           useQuery: (input: unknown, options?: { enabled?: boolean }) => {
             if (options?.enabled !== false) state.requests.push(String(namespace) + "." + String(procedure));
+            state.queries[String(procedure)] = input;
             let data: unknown;
+            if (namespace === "quick10" && procedure === "courses" && state.courses.length) data = {
+              courses: state.courses.map(courseKey => ({ courseKey, displayName: resolveCourseKey(courseKey)!.displayName })),
+              currentCourseKey: state.focus, currentByTrade: state.byTrade,
+            };
             if (namespace === "dashboardAuth" && procedure === "me") data = { email: "learner-fixture@echelon.test" };
             if (procedure === "topicAccuracy") {
               state.topicQuery(input);
@@ -60,6 +65,7 @@ vi.mock("@/lib/trpc", () => ({
   }),
 }));
 
+import { resolveCourseKey } from "@shared/courseRegistry";
 import StudentDashboard from "./StudentDashboard";
 const render = () => renderToStaticMarkup(createElement(StudentDashboard));
 
@@ -80,6 +86,66 @@ beforeEach(() => {
   state.unlocked = [];
   state.shared = [];
   state.owner = "email:learner-fixture@echelon.test";
+  state.courses = [];
+  state.byTrade = {};
+  state.queries = {};
+});
+
+describe("one trade at a time", () => {
+  const figures = ["overview", "topicAccuracy", "recentSessions", "dailyActivity", "courseBreakdown", "difficultyBreakdown", "aiSessionHistory"];
+  const options = (html: string) => Array.from(html.split('id="active-study-course"')[1].split("</select>")[0].matchAll(/value="([^"]+)"/g), m => m[1]);
+
+  it("counts only the trade on screen, for every figure", () => {
+    state.search = "";
+    state.courses = ["oit", "class1-water", "electrician-309a"];
+    const water = render();
+    for (const name of figures) expect(state.queries[name], name).toEqual({ trade: "water" });
+    expect(water).toContain("include all your water &amp; wastewater courses.");
+    expect(options(water)).toEqual(["oit", "class1-water"]);
+
+    state.focus = "electrician-309a";
+    const electrician = render();
+    for (const name of figures) expect(state.queries[name], name).toEqual({ trade: "electrician" });
+    expect(electrician).toContain("include all your electrician courses.");
+    expect(options(electrician)).toEqual(["electrician-309a"]);
+  });
+
+  it("keeps a chosen course's own figures inside its trade", () => {
+    state.search = "course=electrician-309a";
+    state.courses = ["oit", "electrician-309a"];
+    render();
+    for (const name of ["overview", "topicAccuracy", "recentSessions"]) expect(state.queries[name], name).toEqual({ courseKey: "electrician-309a" });
+    for (const name of ["dailyActivity", "difficultyBreakdown", "aiSessionHistory"]) expect(state.queries[name], name).toEqual({ trade: "electrician" });
+  });
+
+  it("offers the switch only to someone with two trades", () => {
+    state.search = "";
+    state.courses = ["oit", "class1-water"];
+    expect(render()).not.toContain("My trades");
+    state.courses = ["oit", "electrician-309a"];
+    const html = render();
+    const trades = html.split('aria-label="My trades"')[1].split('class="dashboard-course-switch"')[0];
+    expect(Array.from(trades.matchAll(/aria-pressed="(true|false)"/g), m => m[1])).toEqual(["true", "false"]);
+    expect(trades).toMatch(/Water &amp; wastewater[\s\S]*Electrician/);
+  });
+
+  it("asks for an exam result only when it knows which exam", () => {
+    state.search = "";
+    state.focus = "";
+    const html = render();
+    expect(html).not.toContain("Did you write your official exam?");
+    expect(state.requests).not.toContain("dashboard.myExamOutcome");
+    state.focus = "class1-water";
+    expect(render()).toContain("Did you write your official exam?");
+  });
+
+  it("leaves operator training out of an electrician's shortcuts", () => {
+    for (const [focus, shown] of [["electrician-309a", false], ["tx-journeyman-electrician", false], ["class1-water", true]] as const) {
+      state.search = "course=" + focus;
+      const html = render();
+      for (const href of ["/continuing-education?view=learning", "/training-hours"]) expect(html.includes(`href="${href}"`), focus).toBe(shown);
+    }
+  });
 });
 
 describe("learner dashboard scoped practice and history", () => {
@@ -154,7 +220,7 @@ describe("learner dashboard scoped practice and history", () => {
     const html = render();
     expect(html).not.toMatch(/href="[^\"]*\?topic=/);
     expect(html).toContain("Open a course dashboard from My Courses for topic practice.");
-    expect(state.topicQuery).toHaveBeenCalledWith(undefined);
+    expect(state.topicQuery).toHaveBeenCalledWith({ trade: "water" });
     expect(html).toContain("Quiz totals and topics include all courses.");
     expect(html).toContain('href="/dashboard?course=oit&amp;view=progress">Show only this course');
   });

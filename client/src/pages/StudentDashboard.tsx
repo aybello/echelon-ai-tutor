@@ -336,11 +336,12 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
   const aiSessions = trpc.dashboard.aiSessionHistory.useQuery(inTrade, tradeOptions);
   const recommendedResources = trpc.dashboard.recommendedResources.useQuery(selectedCourseKey ? { courseKey: selectedCourseKey } : undefined, historyOptions);
   const readinessScore = trpc.dashboard.readinessScore.useQuery(selectedCourseKey ? { examType: selectedCourseKey } : undefined, historyOptions);
-  const outcomeCourseKey = dashboardCourseKey ?? "oit";
+  // With no course there is no exam to report. Never file a result under a course the learner didn't choose.
+  const outcomeCourseKey = dashboardCourseKey ?? "";
   const outcomeSaved = savedOutcome?.courseKey === outcomeCourseKey;
   const myExamOutcome = trpc.dashboard.myExamOutcome.useQuery(
     { courseKey: outcomeCourseKey },
-    historyOptions,
+    { ...historyOptions, enabled: hasAccess && !!outcomeCourseKey },
   );
   const canSharePass = outcomeSaved
     ? savedOutcome?.result === "passed"
@@ -973,7 +974,7 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
         })()}
 
         </details>}
-        {dashboardView === "progress" && <>
+        {dashboardView === "progress" && !!outcomeCourseKey && <>
         <div style={{
           background: "#fff", border: "1px solid #E2E8F0", borderRadius: 14,
           padding: "16px 18px", marginBottom: 20,
