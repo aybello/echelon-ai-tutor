@@ -130,6 +130,8 @@ describe("overall streak stays independent of course mastery", () => {
     const profile = await quizRouter.createCaller(ctx).getStudentProfile({ examType: "oit" });
     expect(profile).toMatchObject({ currentStreak: 6, longestStreak: 17, totalAttempts: 5, weakTopics: ["Safety"] });
     expect(await dashboardRouter.createCaller(ctx).overview({ courseKey: "oit" })).toMatchObject({ currentStreak: 6, longestStreak: 17, totalAttempts: 5, totalSessions: 1 });
+    // A trade counts its own sessions. The saved profile adds every trade together.
+    expect(await dashboardRouter.createCaller(ctx).overview({ trade: "water" })).toMatchObject({ currentStreak: 6, longestStreak: 17, totalAttempts: 5, totalSessions: 1 });
     expect(await dashboardRouter.createCaller(ctx).overview()).toMatchObject({ currentStreak: 6, longestStreak: 17, totalSessions: 12 });
   });
 });

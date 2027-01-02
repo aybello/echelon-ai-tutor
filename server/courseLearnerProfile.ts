@@ -1,4 +1,4 @@
-import { and, eq, isNull, or, sql } from "drizzle-orm";
+import { and, eq, isNull, or, sql, type SQL } from "drizzle-orm";
 import { questionAttempts, studentProfiles } from "../drizzle/schema";
 import { attemptCourseFilter, attemptIdentityFilter } from "./courseActivityScope";
 import type { getDb } from "./db";
@@ -30,6 +30,11 @@ export async function readCourseLearnerProfile(
   const rows = await db.select({ topic: questionAttempts.topic, total: sql<number>`COUNT(*)`,
     correct: sql<number>`SUM(CASE WHEN ${questionAttempts.correct} = 'yes' THEN 1 ELSE 0 END)`,
   }).from(questionAttempts).where(scope).groupBy(questionAttempts.topic);
+  return buildCourseLearnerProfile(rows, await countAnswerSessions(db, scope));
+}
+
+/** How many quiz sessions a set of saved answers came from. */
+export async function countAnswerSessions(db: NonNullable<Awaited<ReturnType<typeof getDb>>>, scope: SQL | undefined) {
   // Match recentSessions: explicit groups include exam/mode; legacy-only rows
   // form consecutive same-exam runs with gaps strictly below 30 minutes.
   // Window the scoped legacy ledger in SQL, not an unbounded JS history load.
@@ -46,7 +51,7 @@ export async function readCourseLearnerProfile(
     ) AS legacy_activity WHERE previousAt IS NULL OR examType <> previousExam
       OR TIMESTAMPDIFF(MICROSECOND, previousAt, createdAt) >= 1800000000)), 0)` })
     .from(questionAttempts).where(scope);
-  return buildCourseLearnerProfile(rows, sessions?.total ?? 0);
+  return Number(sessions?.total ?? 0);
 }
 
 /** Overall activity is still maintained by the existing practice updater.

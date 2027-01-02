@@ -221,7 +221,7 @@ describe("learner dashboard scoped practice and history", () => {
     expect(html).not.toMatch(/href="[^\"]*\?topic=/);
     expect(html).toContain("Open a course dashboard from My Courses for topic practice.");
     expect(state.topicQuery).toHaveBeenCalledWith({ trade: "water" });
-    expect(html).toContain("Quiz totals and topics include all courses.");
+    expect(html).toContain("Quiz totals and topics include all your water &amp; wastewater courses.");
     expect(html).toContain('href="/dashboard?course=oit&amp;view=progress">Show only this course');
   });
 

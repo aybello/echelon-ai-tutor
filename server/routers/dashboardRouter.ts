@@ -10,7 +10,7 @@ import { equipmentContext } from "../../shared/equipmentContext";
  */
 import { publicProcedure, router } from "../_core/trpc";
 import { getDb } from "../db";
-import { readCourseLearnerProfile, readOverallLearnerActivity } from "../courseLearnerProfile";
+import { countAnswerSessions, readCourseLearnerProfile, readOverallLearnerActivity } from "../courseLearnerProfile";
 import { readPracticeReviewCounts } from "../practiceReviewEligibility";
 import { READINESS_MODEL_VERSION } from "../_core/readiness";
 import { questionAttempts, studentProfiles, aiChatSessions, examDates, questions, bookmarks, examOutcomes, examResults, userFeedback } from "../../drizzle/schema";
@@ -231,9 +231,8 @@ export const dashboardRouter = router({
     const db = await getDb();
     if (!db) return null;
 
-    const profile = input?.courseKey
-      ? await readCourseLearnerProfile(db, { userId, email }, input.courseKey)
-      : null;
+    const scope = inStudyScope(input);
+    const answerSessions = scope && await countAnswerSessions(db, and(attemptsWhere(userId, email), scope));
     const overallActivity = await readOverallLearnerActivity(db, { userId, email });
 
     // Get overall accuracy from attempts (works for both paths)
@@ -243,7 +242,7 @@ export const dashboardRouter = router({
         correct: sql<number>`SUM(CASE WHEN ${questionAttempts.correct} = 'yes' THEN 1 ELSE 0 END)`,
       })
       .from(questionAttempts)
-      .where(and(attemptsWhere(userId, email), inStudyScope(input)));
+      .where(and(attemptsWhere(userId, email), scope));
 
     const total = Number(accuracyRow?.total ?? 0);
     const correct = Number(accuracyRow?.correct ?? 0);
@@ -253,7 +252,7 @@ export const dashboardRouter = router({
       overallAccuracy: total > 0 ? Math.round((correct / total) * 100) : 0,
       currentStreak: overallActivity.currentStreak,
       longestStreak: overallActivity.longestStreak,
-      totalSessions: profile?.totalSessions ?? overallActivity.totalSessions,
+      totalSessions: answerSessions ?? overallActivity.totalSessions,
     };
   }),
 

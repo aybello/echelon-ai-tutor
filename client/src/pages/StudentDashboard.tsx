@@ -753,7 +753,7 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
 
         {dashboardView === "progress" && <section aria-label={tr("Your progress", "Votre progression")}>
         {!selectedCourseKey && <div className="mb-3 text-sm text-slate-700">
-          {switchTrades && tradeName
+          {tradeName
             ? tr(`Quiz totals and topics include all your ${tradeName.en.toLowerCase()} courses.`, `Les totaux et les sujets de quiz incluent tous vos cours du métier « ${tradeName.fr} ».`)
             : tr("Quiz totals and topics include all courses.", "Les totaux et les sujets de quiz incluent tous les cours.")}{" "}
           {focusCourse && <>
@@ -842,7 +842,7 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
                   {stats?.overallAccuracy ?? 0}%
                 </div>
                 <div style={{ color: "#5B6B82", fontSize: 12, marginTop: 6 }}>
-                  {stats?.totalSessions ?? 0} {selectedCourseKey ? tr("quiz answer sessions", "séances de quiz") : tr("recorded profile sessions", "séances du profil")}
+                  {stats?.totalSessions ?? 0} {studyScope ? tr("quiz answer sessions", "séances de quiz") : tr("recorded profile sessions", "séances du profil")}
                 </div>
               </>
             )}
@@ -1059,7 +1059,7 @@ function LearnerDashboard({ user, emailSession, checking, failed, allowLinkedRes
             BOTTOM SECTION: Performance · Topics · AI Tutor · Flashcards
         ═══════════════════════════════════════════════════ */}
 
-        <p className="mb-3 text-sm text-slate-600">{switchTrades && tradeName
+        <p className="mb-3 text-sm text-slate-600">{tradeName
           ? tr(`Daily activity, difficulty and tutor history include all your ${tradeName.en.toLowerCase()} courses.`, `L’activité quotidienne, les niveaux de difficulté et l’historique du tuteur incluent tous vos cours du métier « ${tradeName.fr} ».`)
           : tr("Daily activity, difficulty and tutor history include all courses.", "L’activité quotidienne, les niveaux de difficulté et l’historique du tuteur incluent tous les cours.")}</p>
         <div className="dashboard-two-column">
