@@ -1,3 +1,4 @@
+import { courseEmail } from "./courseEmail";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
@@ -572,7 +573,7 @@ describe("309A public pages", () => {
 
 describe("309A emails", () => {
   it("writes to an electrician, not a water operator", () => {
-    expect(wrapEmailHtml("Keep going.", "Study note", true)).not.toMatch(/water|operator/i);
+    expect(wrapEmailHtml("Keep going.", "Study note", courseEmail(COURSE))).not.toMatch(/water|operator/i);
     expect(wrapEmailHtml("Keep going.", "Study note")).toContain("water &amp; wastewater operators");
     const followup = (courseKey: string) => renderExamFollowupEmail({
       courseKey, courseName: "Course", examDate: new Date("2027-03-01T12:00:00Z"), isReminder: false, locale: "en",

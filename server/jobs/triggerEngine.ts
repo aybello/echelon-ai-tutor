@@ -25,7 +25,11 @@ import {
 import { eq, and, desc, gte, sql, or, isNull } from "drizzle-orm";
 import { invokeLLM } from "../_core/llm";
 import { ENV } from "../_core/env";
-import { tradeForCourse } from "../../shared/trades";
+import { attemptCourseFilter } from "../courseActivityScope";
+import { courseEmail, courseEmailTagline, type CourseEmail } from "../courseEmail";
+import { readCourseLearnerProfile } from "../courseLearnerProfile";
+import { resolveCourseKey } from "../../shared/courseRegistry";
+import { SITE_ORIGINS } from "../../shared/sitePolicy";
 import { resolveEntitlementsByEmail } from "../_core/access";
 import { resolvePrimaryStudyFocus } from "../_core/studyFocus";
 import nodemailer, { type Transporter, type SendMailOptions } from "nodemailer";
@@ -103,11 +107,17 @@ const PRODUCT_LABELS: Record<string, string> = {
   "wpi-class4-wastewater-coll": "WPI Class IV Wastewater Collection",
 };
 
+/** The learner's next exam date for one course. Rows arrive soonest first. Another course's date never counts. */
+export function nextSitting<T extends { productKey: string }>(upcoming: readonly T[], courseKey?: string): T | undefined {
+  return courseKey ? upcoming.find(row => resolveCourseKey(row.productKey)?.courseKey === courseKey) : undefined;
+}
+
 // ── Trigger Evaluation ──────────────────────────────────────────────────────
 
 function evaluateTriggers(student: StudentData): TriggerResult | null {
   const { profile, examDate, recentAttempts, recentCorrectRate, previousCorrectRate } = student;
-  const examLabel = PRODUCT_LABELS[student.examProductKey ?? profile?.examType ?? ""] ?? "your exam";
+  const examKey = student.examProductKey ?? profile?.examType ?? "";
+  const examLabel = PRODUCT_LABELS[examKey] ?? courseEmail(examKey)?.name ?? "your exam";
 
   // 1. STRUGGLING — recent accuracy < 50% with at least 20 attempts in last 7 days
   if (
@@ -217,20 +227,22 @@ function evaluateTriggers(student: StudentData): TriggerResult | null {
 async function generateEmailBody(
   trigger: TriggerResult,
   studentName: string,
-  electrician = false
+  about?: CourseEmail
 ): Promise<string> {
+  const link = about?.dashboardUrl ?? SITE_ORIGINS.CA;
   const response = await invokeLLM({
     maxTokens: 512,
     messages: [
       {
         role: "system",
-        content: `You are the Echelon Institute study coach. Write a short, warm, personalized email body (3-4 paragraphs, ~150 words max) for ${electrician ? "a Red Seal Construction Electrician exam student in Canada" : "a water/wastewater operator exam student"}.
+        content: `You are the Echelon Institute study coach. Write a short, warm, personalized email body (3-4 paragraphs, ~150 words max) for ${about && about.trade !== "water" ? `a ${about.name} exam student in ${about.region === "US" ? "the United States" : "Canada"}` : "a water/wastewater operator exam student"}.
 
 RULES:
 - Address the student by first name
 - Be encouraging, never condescending
 - Include 1-2 specific, actionable study tips based on the context
-- End with a clear call-to-action linking to https://echeloninstitute.ca
+- End with a clear call-to-action linking to ${link}
+- Talk only about this one exam
 - Do NOT include a subject line — only the body
 - Do NOT include "Dear" or "Hi" salutation — start directly with the student's name
 - Write in plain text (no HTML, no markdown)
@@ -245,14 +257,14 @@ RULES:
 
   return (
     (response.choices?.[0]?.message?.content as string | undefined)?.trim() ??
-    `${studentName}, keep up the great work with your exam prep! Visit https://echeloninstitute.ca to continue studying.\n\n— The Echelon Institute Team`
+    `${studentName}, keep up the great work with your exam prep! Visit ${link} to continue studying.\n\n— The Echelon Institute Team`
   );
 }
 
 export function escapeStudyEmail(value: string): string {
   return value.replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]!);
 }
-function wrapEmailHtml(body: string, subject: string, electrician = false): string {
+function wrapEmailHtml(body: string, subject: string, about?: CourseEmail): string {
   const paragraphs = body
     .split("\n\n")
     .filter(Boolean)
@@ -270,7 +282,7 @@ function wrapEmailHtml(body: string, subject: string, electrician = false): stri
 
             ${paragraphs}
             <div style="margin:24px 0 8px;background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
-<a href="https://echeloninstitute.ca" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
+<a href="${about?.dashboardUrl ?? SITE_ORIGINS.CA}" style="display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;padding:13px 24px;background-color:#0F172A;color:#FFFFFF;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
                 Continue Studying
               </a>
 </div>
@@ -280,10 +292,11 @@ function wrapEmailHtml(body: string, subject: string, electrician = false): stri
             </p>
 `,
       footerHtml: `<p style="margin:0;background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;">
-              Echelon Institute · Canada's AI-powered exam prep for ${electrician ? "skilled trades" : "water &amp; wastewater operators"}
+              Echelon Institute · ${escapeStudyEmail(about ? courseEmailTagline(about) : "Canada's AI-powered exam prep for water & wastewater operators")}
             </p>
 `,
-      titleHtml: `Echelon Institute`
+      titleHtml: `Echelon Institute`,
+      lang: about?.lang,
     });
 }
 
@@ -422,6 +435,26 @@ export async function runTriggerEngine(assertOwned: () => Promise<void> = async 
 
       if (!profileRow) continue; // No profile = never studied
 
+      // Resolve current primary study focus (avoids stale profileRow.examType)
+      let currentExamType = profileRow.examType; // fallback
+      try {
+        const entitlements = await resolveEntitlementsByEmail(email);
+        if (entitlements.unlockedExamTypes.length > 0) {
+          const focus = await resolvePrimaryStudyFocus({
+            email,
+            unlockedExamTypes: entitlements.unlockedExamTypes,
+          });
+          if (focus.examType) currentExamType = focus.examType;
+        }
+      } catch {
+        // fail open — use profileRow.examType as fallback
+      }
+
+      // One email is about one course. Its statistics, exam date, site and wording all come from that course, so a
+      // learner with two exams never gets one exam's name beside the other's results.
+      const about = courseEmail(currentExamType);
+      const own = about && await readCourseLearnerProfile(db, { userId: userId ?? null, email }, about.course.courseKey);
+
       // Parse profile JSON fields
       const topicAccuracy = (() => {
         try { return JSON.parse(profileRow.topicAccuracy) as Record<string, { correct: number; total: number }>; }
@@ -445,6 +478,7 @@ export async function runTriggerEngine(assertOwned: () => Promise<void> = async 
             userId
               ? eq(questionAttempts.userId, userId)
               : eq(questionAttempts.studentEmail, studentEmail!),
+            about && attemptCourseFilter(about.course.courseKey),
             gte(questionAttempts.createdAt, sevenDaysAgo)
           )
         );
@@ -464,6 +498,7 @@ export async function runTriggerEngine(assertOwned: () => Promise<void> = async 
             userId
               ? eq(questionAttempts.userId, userId)
               : eq(questionAttempts.studentEmail, studentEmail!),
+            about && attemptCourseFilter(about.course.courseKey),
             gte(questionAttempts.createdAt, fourteenDaysAgo),
             sql`${questionAttempts.createdAt} < ${sevenDaysAgo}`
           )
@@ -474,28 +509,13 @@ export async function runTriggerEngine(assertOwned: () => Promise<void> = async 
           ? prevRows.filter((r) => r.correct === "yes").length / prevRows.length
           : null;
 
-      // Fetch exam date
-      const [examDateRow] = await db
+      // The next sitting of this course. A past date, or another course's date, never starts a countdown.
+      const upcoming = await db
         .select()
         .from(examDates)
-        .where(eq(examDates.email, email))
-        .orderBy(desc(examDates.examDate))
-        .limit(1);
-
-      // Resolve current primary study focus (avoids stale profileRow.examType)
-      let currentExamType = profileRow.examType; // fallback
-      try {
-        const entitlements = await resolveEntitlementsByEmail(email);
-        if (entitlements.unlockedExamTypes.length > 0) {
-          const focus = await resolvePrimaryStudyFocus({
-            email,
-            unlockedExamTypes: entitlements.unlockedExamTypes,
-          });
-          if (focus.examType) currentExamType = focus.examType;
-        }
-      } catch {
-        // fail open — use profileRow.examType as fallback
-      }
+        .where(and(eq(examDates.email, email), gte(examDates.examDate, new Date(now.toISOString().slice(0, 10)))))
+        .orderBy(examDates.examDate);
+      const examDateRow = nextSitting(upcoming, about?.course.courseKey);
 
       // Build student data
       const studentData: StudentData = {
@@ -505,14 +525,14 @@ export async function runTriggerEngine(assertOwned: () => Promise<void> = async 
         email,
         profile: {
           examType: currentExamType,
-          weakTopics,
-          strongTopics,
-          totalAttempts: profileRow.totalAttempts,
-          totalSessions: profileRow.totalSessions,
+          weakTopics: own?.weakTopics ?? weakTopics,
+          strongTopics: own?.strongTopics ?? strongTopics,
+          totalAttempts: own?.totalAttempts ?? profileRow.totalAttempts,
+          totalSessions: own?.totalSessions ?? profileRow.totalSessions,
           currentStreak: profileRow.currentStreak,
           longestStreak: profileRow.longestStreak,
           lastActiveDate: profileRow.lastActiveDate,
-          topicAccuracy,
+          topicAccuracy: own?.topicAccuracy ?? topicAccuracy,
         },
         examDate: examDateRow?.examDate ?? null,
         examProductKey: examDateRow?.productKey ?? null,
@@ -566,9 +586,8 @@ export async function runTriggerEngine(assertOwned: () => Promise<void> = async 
 
       // Generate personalized email via LLM
       const firstName = (name ?? "").split(" ")[0] || "there";
-      const electrician = tradeForCourse(studentData.examProductKey ?? currentExamType) === "electrician";
-      const emailBody = await generateEmailBody(trigger, firstName, electrician);
-      const emailHtml = wrapEmailHtml(emailBody, trigger.subject, electrician);
+      const emailBody = await generateEmailBody(trigger, firstName, about);
+      const emailHtml = wrapEmailHtml(emailBody, trigger.subject, about);
 
       // Issue R: reserve the cooldown BEFORE sending.
       // This prevents duplicate sends if sendMail throws — the next engine run

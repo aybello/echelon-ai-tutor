@@ -7,15 +7,15 @@
 import { renderEchelonEmail } from "../emailDesign";
 import { escapeHtml } from "../staticHead";
 import type { StudyLocale } from "../../shared/studyLocale";
-import { tradeForCourse } from "../../shared/trades";
+import { SITE_ORIGINS } from "../../shared/sitePolicy";
+import { courseEmail } from "../courseEmail";
 
-const SITE_URL = "https://echeloninstitute.ca";
 const TEXT = "background-color:#FFFFFF;color:#1E293B;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.65;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;";
 const FOOT = "background-color:#F8FAFC;color:#475569;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-word;";
 const BUTTON = "display:inline-block;vertical-align:middle;box-sizing:border-box;max-width:100%;min-height:50px;margin:0 8px 10px 0;padding:13px 22px;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;text-align:center;text-decoration:none;";
 
 export function examResultUrl(courseKey: string, result: "passed" | "failed"): string {
-  return `${SITE_URL}/dashboard?course=${encodeURIComponent(courseKey)}&examResult=${result}#exam-result`;
+  return `${courseEmail(courseKey)?.origin ?? SITE_ORIGINS.CA}/dashboard?course=${encodeURIComponent(courseKey)}&examResult=${result}#exam-result`;
 }
 
 export function renderExamFollowupEmail(input: {
@@ -28,15 +28,16 @@ export function renderExamFollowupEmail(input: {
 }): { subject: string; html: string } {
   const fr = input.locale === "fr";
   const name = escapeHtml(input.courseName);
-  const date = input.examDate.toLocaleDateString(fr ? "fr-CA" : "en-CA", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+  const date = input.examDate.toLocaleDateString(input.locale === "fr" ? "fr-CA" : courseEmail(input.courseKey)?.lang ?? "en-CA", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
   const subject = fr
     ? (input.isReminder ? `Rappel : comment s'est passé votre examen ${input.courseName}?` : `Comment s'est passé votre examen ${input.courseName}?`)
     : (input.isReminder ? `Reminder: how did your ${input.courseName} exam go?` : `How did your ${input.courseName} exam go?`);
-  const operator = (tradeForCourse(input.courseKey) ?? "water") === "water";
+  const about = courseEmail(input.courseKey), site = about?.origin ?? SITE_ORIGINS.CA;
+  const operator = (about?.trade ?? "water") === "water";
   const passed = examResultUrl(input.courseKey, "passed");
   const failed = examResultUrl(input.courseKey, "failed");
   const html = renderEchelonEmail({
-    lang: fr ? "fr-CA" : "en-CA",
+    lang: fr ? "fr-CA" : about?.lang ?? "en-CA",
     headingHtml: fr ? "Comment s'est passé votre examen?" : "How did your exam go?",
     bodyHtml: `
 <p style="margin:0 0 16px;${TEXT}">${fr
@@ -58,8 +59,8 @@ export function renderExamFollowupEmail(input: {
       ? `Vous recevez ce courriel parce que vous avez indiqué une date d'examen pour ${name} sur Echelon Institute.`
       : `You're receiving this because you set an exam date for ${name} on Echelon Institute.`}</p>
 <p style="margin:0;${FOOT}">${fr
-      ? `Pour retirer votre date d'examen, visitez votre <a href="${SITE_URL}/account" style="${FOOT}text-decoration:underline;">page Compte</a>.`
-      : `To remove your exam date, visit your <a href="${SITE_URL}/account" style="${FOOT}text-decoration:underline;">Account page</a>.`}</p>
+      ? `Pour retirer votre date d'examen, visitez votre <a href="${site}/account" style="${FOOT}text-decoration:underline;">page Compte</a>.`
+      : `To remove your exam date, visit your <a href="${site}/account" style="${FOOT}text-decoration:underline;">Account page</a>.`}</p>
 `,
   });
   return { subject, html };
