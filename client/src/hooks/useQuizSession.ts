@@ -1097,14 +1097,18 @@ export function useQuizSession({
     analyticsMutation.mutate({ event: "quiz_started", examType, quizMode, visitorId: getAnonymousAnalyticsId() });
   }, [analyticsMutation, current, examType, initialized, quizMode, canAct]);
 
-  // A direct ad link can load the first question without any interaction.
-  // Count the first submitted choice, including timed answers but never an empty timeout.
-  useEffect(() => {
-    if (metaPracticeRef.current || history.at(-1)?.selectedOption == null || !canAct()) return;
+  // A direct ad link can load the first question without any interaction, and a
+  // return visit can restore earlier answers. Count only a choice submitted now.
+  const recordFirstAnswer = () => {
+    if (metaPracticeRef.current || !canAct()) return;
     metaPracticeRef.current = true;
-    const event = metaPracticeEvent();
-    if (event) analyticsMutation.mutate(event);
-  }, [analyticsMutation, history, canAct]);
+    try {
+      const event = metaPracticeEvent();
+      if (event) analyticsMutation.mutate(event);
+    } catch { /* Optional measurement must not interrupt grading. */ }
+  };
+  const recordFirstAnswerRef = useRef(recordFirstAnswer);
+  recordFirstAnswerRef.current = recordFirstAnswer;
 
   // ── Confirm answer (step 1: lock answer, show explanation) ─────────────────
   const handleConfirm = useCallback(() => {
@@ -1127,6 +1131,7 @@ export function useQuizSession({
       : null;
     // Log attempt to backend
     saveCanonicalAnswer(current, selected, confLevel);
+    recordFirstAnswerRef.current();
 
     // Refetch missed questions if wrong
     if (!isCorrect) setTimeout(() => { if (!qcScope || qcScope.isCurrent()) void refetchMissed(); }, 500);
@@ -1462,6 +1467,7 @@ export function useQuizSession({
     if (effectiveSelected !== null) {
       if (ownsActivityItem) observe({ action: "answer_submitted", itemId: String(current.id), chosenAnswer: String(effectiveSelected), observedCorrect: effectiveSelected === correctIdx });
       saveCanonicalAnswer(current, effectiveSelected, confLevel);
+      recordFirstAnswerRef.current();
     } else if (ownsActivityItem && (assessmentActivityActions as readonly string[]).includes("timed_out")) {
       observe({ action: "timed_out" as typeof assessmentActivityActions[number], itemId: String(current.id) });
     }

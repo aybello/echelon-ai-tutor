@@ -173,6 +173,39 @@ it("distinguishes a tagged Ottawa arrival from an answer and carries it to check
   } finally { await page.context().close(); }
 });
 
+it("credits an ad for a new answer, never for practice restored from an earlier visit", async () => {
+  const origin = "https://echeloninstitute.ca";
+  const tagged = "class2-ww?province=ON&utm_source=meta&utm_medium=paid_social&utm_campaign=ottawa_wwt2&utm_content=ropec_class2";
+  const page = await setup("class2-ww", "class2-ww?province=ON", true, "synthetic@learner.test", undefined, origin);
+  try {
+    for (const answer of [0, 2]) {
+      await action(page, "setSelected", answer);
+      await action(page, "handleConfirm");
+      await action(page, "handleNext");
+    }
+    const earlier = await page.evaluate(() => (window as any).session.history.map((entry: any) => entry.questionId));
+    expect(earlier).toHaveLength(2);
+    // The learner comes back later through an ad and finds the earlier answers waiting.
+    const next = await page.context().newPage();
+    await next.goto(origin + "/" + tagged);
+    await next.evaluate(() => {
+      Object.assign(window, { course: "class2-ww", actor: "synthetic@learner.test", access: { hasAccess: true } });
+    });
+    await next.addScriptTag({ content: script });
+    await expect.poll(() => next.evaluate(() => (window as any).session?.history.map((entry: any) => entry.questionId))).toEqual(earlier);
+    const names = () => next.evaluate(() => (window as any).events.map((e: any) => e.event).filter((name: string) => name.startsWith("meta_")));
+    await action(next, "goBack");
+    await action(next, "handleNext");
+    expect(await names()).toEqual(["meta_landing"]);
+    await action(next, "setSelected", 0);
+    await action(next, "handleConfirm");
+    await action(next, "handleNext");
+    await action(next, "setSelected", 0);
+    await action(next, "handleConfirm");
+    expect(await names()).toEqual(["meta_landing", "meta_practice_started"]);
+  } finally { await page.context().close(); }
+});
+
 it("keeps a US state ad through a practice answer and an untagged pricing link", async () => {
   const url = new URL(usMetaLink("US-NC")!);
   const page = await setup("nc-water-treatment", url.pathname.slice(1) + url.search, false, undefined, undefined, url.origin);
