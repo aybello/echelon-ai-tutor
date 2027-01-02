@@ -1,14 +1,18 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { fourthANotes, fourthAFormulas } from "./fourthA";
 import { fourthBNotes, fourthBFormulas } from "./fourthB";
 import {
   provinceGuides,
   provinceResearch,
   type ProvinceCode,
-  type ProvinceRule,
 } from "./provinces";
+import {
+  paperLabel,
+  provinceSelection,
+  type RuleEntry,
+} from "./provinceSelection";
 
-const labels: Record<string, [string, string]> = {
+const labels: Record<string, [string, string?]> = {
   authority: ["Regulator", "Autorité"],
   eligibility: ["Eligibility", "Admissibilité"],
   booking: ["Booking", "Inscription"],
@@ -23,43 +27,63 @@ const labels: Record<string, [string, string]> = {
   study: ["Study", "Révision"],
   transfer: ["Transfer", "Équivalence"],
   language: ["Language", "Langue"],
+  papers: ["Pass mark per paper"],
+  syllabus: ["Syllabus version"],
+  code: ["Fourth Class code practice"],
+  written: ["Written exam instructions"],
+  changes: ["Changes to 1B3 and 1B4"],
+  day: ["Exam day"],
 };
 
-function Rule({
-  label,
-  rule,
+function RuleGroup({
+  title,
+  entries,
   fr,
 }: {
-  label: string;
-  rule: ProvinceRule;
+  title: string;
+  entries: RuleEntry[];
   fr: boolean;
 }) {
+  const id = useId();
+  if (!entries.length) return null;
   return (
-    <article className="pe-rule">
-      <h4>{label}</h4>
-      {rule.status === "confirm" && (
-        <strong>
-          {fr ? "À confirmer avec l’autorité" : "Confirm with the regulator"}
-        </strong>
-      )}
-      <p>{rule.text}</p>
-      <small>
-        {fr ? "Fiche du" : "Map checked"} {rule.checkedOn}
-      </small>
-      <div className="pe-links">
-        {rule.sources.map((url, i) => (
-          <a key={url} rel="noopener noreferrer" target="_blank" href={url}>
-            {fr ? "Source" : "Reference"} {i + 1} ↗
-          </a>
-        ))}
-      </div>
-    </article>
+    <section aria-labelledby={id}>
+      <h3 id={id}>{title}</h3>
+      {entries.map(({ key, rule }) => {
+        const label =
+          labels[key]?.[fr ? 1 : 0] ?? (fr ? "Classe " : "Class ") + key;
+        return (
+          <article className="pe-rule" key={key}>
+            <h4>{label}</h4>
+            <p>{rule.text}</p>
+            <small>
+              {fr ? "Fiche du" : "Map checked"} {rule.checkedOn}
+            </small>
+            <div className="pe-links">
+              {rule.sources.map((url, i) => (
+                <a
+                  key={url}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  href={url}
+                  aria-label={`${fr ? "Source" : "Reference"} ${i + 1} · ${label} · ${title}`}
+                >
+                  {fr ? "Source" : "Reference"} {i + 1} ↗
+                </a>
+              ))}
+            </div>
+          </article>
+        );
+      })}
+    </section>
   );
 }
 
 export function JurisdictionReference() {
   const [code, pick] = useState<ProvinceCode>("AB");
-  const guide = provinceGuides[code];
+  const [requested, choose] = useState("");
+  const { guide, paper, papers, confirm, mapped, study, national } =
+    provinceSelection(code, requested);
   const fr = guide.language === "fr";
   return (
     <div className="pe-layout pe-reference" lang={guide.language}>
@@ -68,7 +92,10 @@ export function JurisdictionReference() {
           {fr ? "Province ou territoire" : "Province or territory"}
           <select
             value={code}
-            onChange={e => pick(e.target.value as ProvinceCode)}
+            onChange={e => {
+              pick(e.target.value as ProvinceCode);
+              choose("");
+            }}
           >
             {Object.entries(provinceGuides).map(([key, g]) => (
               <option key={key} value={key}>
@@ -77,22 +104,58 @@ export function JurisdictionReference() {
             ))}
           </select>
         </label>
+        {papers.length > 0 && (
+          <label>
+            Exam paper
+            <select value={paper ?? ""} onChange={e => choose(e.target.value)}>
+              <option value="">All classes</option>
+              {papers.map(id => (
+                <option key={id} value={id}>
+                  {paperLabel(id)}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        {national && (
+          <p className="pe-tip">
+            <strong>Study format</strong>
+            <br />
+            {national.summary} Confirm local availability before booking.
+          </p>
+        )}
         <p className="pe-tip">{provinceResearch[guide.language]}</p>
       </section>
       <section className="pe-panel">
-        <h3>{guide.name}</h3>
+        <h3 aria-live="polite" aria-atomic="true">
+          {guide.name}
+          {paper && " · " + paperLabel(paper)}
+        </h3>
         <p>{guide.notice}</p>
-        {Object.entries(guide.rules).map(([key, rule]) => (
-          <Rule key={key} rule={rule} label={labels[key][fr ? 1 : 0]} fr={fr} />
-        ))}
-        {Object.entries(guide.byClass ?? {}).map(([n, rule]) => (
-          <Rule
-            key={n}
-            rule={rule}
-            label={fr ? "Classe " + n : "Class " + n}
-            fr={fr}
+        <RuleGroup
+          title={
+            fr ? "À confirmer avec l’autorité" : "Confirm with the regulator"
+          }
+          entries={confirm}
+          fr={fr}
+        />
+        <RuleGroup
+          title={fr ? "Conseils de révision" : "Study guidance"}
+          entries={study}
+          fr={fr}
+        />
+        <RuleGroup
+          title={fr ? "Règles de la fiche" : "Mapped rules"}
+          entries={mapped}
+          fr={fr}
+        />
+        {national && (
+          <RuleGroup
+            title="National study guidance"
+            entries={national.notes}
+            fr={false}
           />
-        ))}
+        )}
       </section>
     </div>
   );

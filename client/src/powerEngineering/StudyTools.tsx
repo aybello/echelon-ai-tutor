@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Waves, Flame, BookOpen, MapPin } from "lucide-react";
+import { Calculator } from "./Calculator";
 import { Boiler } from "./Boiler";
 import { SteamTable } from "./SteamTable";
 import { FourthReference, JurisdictionReference } from "./Reference";
@@ -76,6 +77,7 @@ export function StudyTools() {
           </div>
         ))}
         <footer>{current.credit}</footer>
+        <Calculator />
       </div>
     </section>
   );

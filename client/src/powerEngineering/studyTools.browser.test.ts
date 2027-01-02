@@ -98,11 +98,12 @@ it("keeps each paper and province distinct while switching study tools", async (
       }
     }
     await btn("Exam rules").click();
-    expect(await selector.locator("option").count()).toBe(13);
-    await selector.selectOption("ON");
+    const province = page.getByRole("combobox", { name: /Province/ });
+    expect(await province.locator("option").count()).toBe(13);
+    await province.selectOption("ON");
     const info = page.locator(".pe-reference:visible");
     expect(await info.innerText()).toContain("TSSA");
-    await selector.selectOption("QC");
+    await province.selectOption("QC");
     expect(await info.getAttribute("lang")).toBe("fr");
     expect(await info.innerText()).toContain("Québec");
     expect(await info.innerText()).not.toContain("TSSA");
@@ -113,3 +114,185 @@ it("keeps each paper and province distinct while switching study tools", async (
     await page.close();
   }
 });
+
+it.each([320, 390, 1440])(
+  "keeps the calculator separate from the lookup at %d px",
+  async width => {
+    const page = await browser.newPage({ viewport: { width, height: 844 } });
+    try {
+      const calls: string[] = [];
+      await page.route("**/*", r => {
+        calls.push(r.request().resourceType());
+        return r.abort();
+      });
+      await page.setContent(html);
+      const key = (name: string) =>
+        page.getByRole("button", { name, exact: true });
+      const screen = page.getByRole("textbox", { name: "Expression" });
+      const result = page.getByRole("status", { name: "Result" });
+      const pressure = page.locator("input").first();
+      await pressure.fill("450");
+      await key("Calculator").click();
+      await screen.fill("2+3");
+      await screen.press("Enter");
+      expect(await result.innerText()).toBe("5");
+      await screen.evaluate(el =>
+        (el as HTMLInputElement).setSelectionRange(2, 3)
+      );
+      await key("4").click();
+      expect(await screen.inputValue()).toBe("2+4");
+      await key("Calculate").click();
+      expect(await result.innerText()).toBe("6");
+      await key("Multiply").click();
+      await key("7").click();
+      await key("Calculate").click();
+      expect(await result.innerText()).toBe("42");
+      await key("Close").click();
+      const toggle = key("Calculator");
+      expect(await toggle.evaluate(el => el === document.activeElement)).toBe(
+        true
+      );
+      await key("Exam rules").click();
+      await toggle.click();
+      expect(await result.innerText()).toBe("42");
+      await page.keyboard.press("Escape");
+      expect(await toggle.isVisible()).toBe(true);
+      await key("Steam tables").click();
+      expect(await pressure.inputValue()).toBe("450");
+      expect(calls).toEqual([]);
+    } finally {
+      await page.close();
+    }
+  }
+);
+
+it.each([320, 390, 1440])(
+  "keeps scientific controls usable in landscape at %d px",
+  async width => {
+    const page = await browser.newPage({ viewport: { width, height: 844 } });
+    try {
+      const calls: string[] = [];
+      await page.route("**/*", r => {
+        calls.push(r.request().resourceType());
+        return r.abort();
+      });
+      await page.setContent(html);
+      const key = (name: string) =>
+        page.getByRole("button", { name, exact: true });
+      const screen = page.getByRole("textbox", { name: "Expression" });
+      const result = page.getByRole("status", { name: "Result" });
+      const pressure = page.locator("input").first();
+      await pressure.fill("450");
+      await key("Calculator").click();
+      const toggle = key("Calculator");
+      await key("Scientific").click();
+      await key("Radians").click();
+      await screen.fill("sin(pi/2)");
+      await screen.press("Enter");
+      expect(await result.innerText()).toBe("1");
+      await screen.press("+");
+      await screen.press("3");
+      await screen.press("Enter");
+      expect(await result.innerText()).toBe("4");
+      await screen.fill("2/0");
+      await screen.press("Enter");
+      expect(await page.getByRole("alert").innerText()).toMatch(/divide/);
+      expect(await result.innerText()).toBe("");
+      await key("Delete").click();
+      await key("2").click();
+      await key("Calculate").click();
+      expect(await result.innerText()).toBe("1");
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth)
+      ).toBe(width);
+      await page.setViewportSize({ width, height: 320 });
+      await key("Calculate").click();
+      const bounds = await result.boundingBox();
+      expect(bounds!.y).toBeGreaterThanOrEqual(0);
+      expect(bounds!.y + bounds!.height).toBeLessThan(320);
+      await page.keyboard.press("Escape");
+      expect(await toggle.isVisible()).toBe(true);
+      await key("Steam tables").click();
+      expect(await pressure.inputValue()).toBe("450");
+      expect(calls).toEqual([]);
+    } finally {
+      await page.close();
+    }
+  }
+);
+
+it("keeps Ans stable while editing and refreshes it for new calculations", async () => {
+  const page = await browser.newPage();
+  try {
+    await page.route("**/*", r => r.abort());
+    await page.setContent(html);
+    const key = (name: string) =>
+      page.getByRole("button", { name, exact: true });
+    const screen = page.getByRole("textbox", { name: "Expression" });
+    const result = page.getByRole("status", { name: "Result" });
+    await key("Calculator").click();
+    await screen.fill("6");
+    await screen.press("Enter");
+    await screen.press("+");
+    await screen.press("3");
+    await screen.press("Enter");
+    await screen.press("Enter");
+    expect(await result.innerText()).toBe("9");
+    await screen.press("Backspace");
+    await screen.press("4");
+    await screen.press("Enter");
+    expect(await result.innerText()).toBe("10");
+    await screen.fill("Ans*3");
+    await screen.press("Enter");
+    expect(await result.innerText()).toBe("30");
+    await screen.press("2");
+    expect(await screen.inputValue()).toBe("2");
+    await screen.fill("1.7976931348623157E308");
+    await screen.press("Enter");
+    expect(Number(await result.innerText())).toBe(Number.MAX_VALUE);
+    await screen.fill("2".repeat(161));
+    await screen.press("Enter");
+    expect(await page.getByRole("alert").innerText()).toContain("Shorten");
+    await screen.fill("Ans/2");
+    await screen.press("Enter");
+    expect(Number(await result.innerText()) / Number.MAX_VALUE).toBeCloseTo(
+      0.5
+    );
+  } finally {
+    await page.close();
+  }
+});
+
+it.each([390, 1440])(
+  "shows local paper guidance without carrying it into Québec at %d",
+  async width => {
+    const page = await browser.newPage({ viewport: { width, height: 844 } });
+    try {
+      await page.route("**/*", r => r.abort());
+      await page.setContent(html);
+      await page.getByRole("button", { name: "Exam rules" }).click();
+      const province = page.getByRole("combobox", { name: /Province/ });
+      const paper = page.getByRole("combobox", { name: "Exam paper" });
+      const panel = page.locator(".pe-reference:visible");
+      await province.selectOption("ON");
+      expect(await paper.locator("option[value='5th']").count()).toBe(0);
+      await paper.selectOption("1A1");
+      expect(await panel.innerText()).toContain("210 minutes");
+      await province.selectOption("SK");
+      expect(await paper.inputValue()).toBe("");
+      await paper.selectOption("3A-1");
+      expect(await panel.innerText()).toMatch(/optional/i);
+      await province.selectOption("NU");
+      expect(await paper.count()).toBe(0);
+      expect(await panel.innerText()).toContain("70%");
+      await province.selectOption("QC");
+      expect(await panel.getAttribute("lang")).toBe("fr");
+      expect(await panel.innerText()).not.toContain("National study guidance");
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth)
+      ).toBe(width);
+    } finally {
+      await page.close();
+    }
+  }
+);

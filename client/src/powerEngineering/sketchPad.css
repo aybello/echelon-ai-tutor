@@ -1,0 +1,88 @@
+.pe-sketch {
+  display: grid;
+  min-width: 0;
+  gap: 0.625rem;
+  color: #203955;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.pe-sketch__hint {
+  margin: 0;
+  color: #465b72;
+}
+
+.pe-sketch__sheet {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  outline: 1px solid #829ab4;
+  outline-offset: -1px;
+  border-radius: 0.625rem;
+  background: #fff radial-gradient(circle, #d4deec 1px, transparent 1px) 0 0 /
+    5% 6.66667%;
+}
+
+.pe-sketch__sheet[data-drawable="true"] {
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.pe-sketch__sheet path {
+  fill: none;
+  stroke: #15375d;
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pe-sketch__controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pe-sketch__controls [role="status"] {
+  flex: 1 1 6rem;
+  font-size: 0.9375rem;
+}
+
+.pe-sketch__controls button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.625rem;
+  border: 1px solid #829ab4;
+  background: #fff;
+  font: inherit;
+  font-weight: 600;
+  color: #164b9c;
+  cursor: pointer;
+}
+
+.pe-sketch__controls button:enabled:hover {
+  background: #eef5ff;
+}
+
+.pe-sketch__controls button:focus-visible {
+  outline: 3px solid #1757b8;
+  outline-offset: 2px;
+}
+
+.pe-sketch__controls button:disabled {
+  background: #f5f7fa;
+  color: #64748b;
+  border-color: #d9e3ef;
+  cursor: default;
+}
+
+@media (forced-colors: active) {
+  .pe-sketch__sheet path {
+    stroke: CanvasText;
+  }
+}
