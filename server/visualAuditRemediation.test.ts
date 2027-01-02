@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { TRADES } from "../shared/trades";
 
 function source(relativePath: string): string {
   return readFileSync(resolve(process.cwd(), relativePath), "utf8");
@@ -9,7 +10,6 @@ function source(relativePath: string): string {
 describe("live visual-audit remediation", () => {
   it("keeps the 309A course public and discoverable", () => {
     const app = source("client/src/App.tsx");
-    const nav = source("client/src/components/SiteNav.tsx");
     const mock = source("client/src/pages/Electrician309AMockExam.tsx");
     const flashcards = source("client/src/pages/Electrician309AFlashcards.tsx");
     const server = source("server/_core/index.ts");
@@ -17,7 +17,10 @@ describe("live visual-audit remediation", () => {
     expect(app).toContain('<Route path={"/electrician-309a"}');
     const pageSsr = source("server/pageSsr.ts");
 
-    expect(nav).toContain('{ label: "Red Seal Electrician"');
+    // The menu and the homepage both read the list of trades.
+    const electrician = TRADES.find(trade => trade.id === "electrician")!;
+    expect(electrician.start).toBe("/courses/electrician-309a");
+    expect(electrician.links.map(link => link.href)).toContain("/electrician-309a");
     expect(mock).not.toContain("noindex");
     expect(flashcards).not.toContain("noindex: true");
     expect(server).not.toContain('"X-Robots-Tag", "noindex, nofollow"');
